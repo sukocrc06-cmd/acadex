@@ -30,7 +30,7 @@ const { test, summary } = makeRunner();
 
 /* ---------------- A: kaynak ---------------- */
 test('A1 pano: ?inceleme= ilk görünümü acadexsunum yapar; #sekme ve derin bağlantılardan sonra (en son) gelir', () => {
-  const i = dash.indexOf("if (deepLinkParams.get('inceleme')) currentActiveTab = 'acadexsunum';");
+  const i = dash.indexOf("if (deepLinkParams.get('inceleme') || (window.axIncelemeParca && window.axIncelemeParca())) currentActiveTab = 'acadexsunum';");
   assert.ok(i > 0, 'inceleme derin bağlantısı yok');
   assert.ok(i > dash.indexOf('if (hashView) currentActiveTab = hashView;'), '#sekme sonra gelirse inceleme ezilir');
   assert.ok(i < dash.indexOf('switchDashboardView(currentActiveTab);\n    axNavInstall(currentActiveTab);'), 'görünüm açılmadan önce');
@@ -72,13 +72,53 @@ test('A5 auth.js sonraHedef: sonra=inceleme belirteci bir kez verir ve siler; bo
   const kod = auth.slice(auth.indexOf('const SONRA_HEDEF'), auth.indexOf('async function getPostLoginDestination'));
   const kos = (search, on) => { const { c, ss } = ortam(search); for (const k in on || {}) ss.set(k, on[k]); vm.runInContext(kod + '\nwindow.sonraHedef = sonraHedef;', c); return { h: c.window.sonraHedef, ss }; };
   let r = kos('?sonra=inceleme', { 'acadex.inceleme': TOK });
-  assert.equal(r.h(), 'dashboard.html?inceleme=' + TOK); assert.equal(r.ss.size, 0, 'iki anahtar da silinir'); assert.equal(r.h(), null, 'ikinci okuma yok');
+  assert.equal(r.h(), 'dashboard.html#inceleme=' + TOK, '#65: girişten dönüş parçayla (HTTP isteğine girmez)'); assert.equal(r.ss.size, 0, 'iki anahtar da silinir'); assert.equal(r.h(), null, 'ikinci okuma yok');
   r = kos('?sonra=inceleme', { 'acadex.inceleme': 'x"><script>' }); assert.equal(r.h(), null); assert.equal(r.ss.size, 0);
   r = kos('?sonra=inceleme'); assert.equal(r.h(), null);
   r = kos('?sonra=ingilizce'); assert.equal(r.h(), 'ingilizce/'); r = kos('?sonra=formulo'); assert.equal(r.h(), 'formulo/');
   r = kos('?sonra=https://kotu.example'); assert.equal(r.h(), null, 'açık yönlendirme yok');
   const g = auth.slice(auth.indexOf('async function getPostLoginDestination'), auth.indexOf('/* GERI TUSU'));
   assert.ok(/if \(!acc\.ok\) \{ try \{ sessionStorage\.removeItem\('acadex\.inceleme'\);/.test(g), 'erişimsiz hesapta belirteç bırakılmaz');
+});
+
+/* ---------------- #65: parça taşıması ve Referrer-Policy (kaynak) ---------------- */
+const PARCA = html.slice(html.indexOf('(function () {\n      var t = null;'), html.indexOf('</script>', html.indexOf('window.axIncelemeParca = function')));
+test('A6 #65 yeni bağlantı /…#inceleme=; parça betiği <head>\'in ilk betiği; ibBoot önce parçayı (bir kez) sonra eski sorguyu okur; pano ve giriş kapısı da parçayı tanır', () => {
+  assert.ok(ink.includes("url: location.origin + location.pathname + '#inceleme=' + encodeURIComponent(r.data.token)"), 'yeni bağlantı parça biçiminde değil');
+  assert.ok(!/'\?inceleme='/.test(ink), 'eski sorgu biçimli bağlantı üretimi kaldı');
+  const bas = html.slice(0, html.indexOf('</head>'));
+  assert.ok(bas.indexOf('window.axIncelemeParca = function') > 0 && bas.indexOf('window.axIncelemeParca = function') < bas.indexOf('<script', bas.indexOf('<script') + 1), 'parça betiği başka bir betikten sonra');
+  assert.ok(bas.indexOf('<meta name="referrer" content="no-referrer">') > 0 && bas.indexOf('<meta name="referrer"') < bas.indexOf('<link'), 'referrer meta ilk kaynaktan önce değil');
+  const b = ink.slice(ink.indexOf('var ibBoot = '), ink.indexOf('var ibDlg'));
+  assert.ok(b.includes("t = (window.axIncelemeParca && window.axIncelemeParca(true)) || new URLSearchParams(location.search).get('inceleme');"));
+  const f = html.slice(html.indexOf('window.axGirisAdresi = function'), html.indexOf('// Route guard'));
+  assert.ok(f.includes("(window.axIncelemeParca && window.axIncelemeParca()) || new URLSearchParams(location.search).get('inceleme')"));
+  assert.ok(!/localStorage/.test(PARCA), 'parça betiği localStorage kullanmaz');
+});
+test('A7 #65 parça betiği (vm): #inceleme= alınır ve adresten senkron silinir (sorgu/state korunur); al=true bir kez verir; öteki #görünüm parçalarına dokunmaz', () => {
+  const kos = (hash, search) => {
+    const L = { hash, search: search || '', pathname: '/dashboard' }, H = { state: { axv: 'x' }, cagri: [] }, olay = {};
+    H.replaceState = (st, _, u) => { H.cagri.push([st, u]); L.hash = ''; };
+    const c = { location: L, history: H, addEventListener: (ad, f) => { olay[ad] = f; } }; c.window = c; L.reload = () => { c.yeniden = (c.yeniden || 0) + 1; };
+    vm.createContext(c); vm.runInContext(PARCA, c); return { c, H, L, olay };
+  };
+  let k = kos('#inceleme=' + TOK, '?x=1');
+  assert.deepEqual(k.H.cagri, [[{ axv: 'x' }, '/dashboard?x=1']], 'adresten silinmedi ya da state/sorgu bozuldu');
+  assert.equal(k.c.axIncelemeParca(), TOK); assert.equal(k.c.axIncelemeParca(true), TOK); assert.equal(k.c.axIncelemeParca(), null, 'ikinci kez verildi');
+  for (const h of ['#acadexsunum', '#home', '', '#x-inceleme=' + TOK]) { k = kos(h); assert.equal(k.H.cagri.length, 0, h); assert.equal(k.c.axIncelemeParca(), null, h); }
+  k = kos('#inceleme=kisa'); assert.equal(k.c.axIncelemeParca(), 'kisa', 'bozuk değer ibBoot\'a gider (güvenli hata), adreste kalmaz'); assert.equal(k.H.cagri.length, 1);
+  k = kos('#inceleme=' + 'a'.repeat(5000)); assert.equal(k.c.axIncelemeParca().length, 200, 'sınırsız değer tutulmaz');
+  k = kos(''); k.L.hash = '#inceleme=' + TOK; k.olay.hashchange(); assert.equal(k.c.yeniden, 1, 'açık panoya yapıştırılan bağlantı yeniden yüklenmeli');
+  k.L.hash = '#cards'; k.olay.hashchange(); assert.equal(k.c.yeniden, 1, 'görünüm parçası yeniden yükletmez');
+});
+const HEADERS = read('_headers');
+const kural = (yol) => { const m = new RegExp('^' + yol.replace(/[.]/g, '\\.') + '\\n((?:[ \\t]+.+\\n?)+)', 'm').exec(HEADERS); return m ? m[1] : ''; };
+test('A8 #65 _headers: /dashboard ve /dashboard.html HTTP yanıtında Referrer-Policy: no-referrer; öteki başlık/önbellek kuralları yerinde; paketleyici _headers\'ı dist\'e alır', () => {
+  for (const y of ['/dashboard', '/dashboard.html']) assert.match(kural(y), /^\s+Referrer-Policy: no-referrer$/m, y);
+  assert.match(kural('/admin'), /X-Frame-Options: DENY/); assert.match(kural('/admin'), /Referrer-Policy: same-origin/); assert.match(kural('/panel'), /Referrer-Policy: same-origin/);
+  assert.match(kural('/js/\\*'), /Cache-Control: no-cache, must-revalidate/); assert.match(kural('/sw.js'), /Service-Worker-Allowed: \//);
+  assert.equal((HEADERS.match(/^\/dashboard(\.html)?$/gm) || []).length, 2, 'tek tanım');
+  assert.ok(read('tools/cloudflare-paketle.js').includes("'_headers'"));
 });
 
 /* ---------------- B: gerçek sayfalar, ayrı Chrome profilleri ---------------- */
@@ -114,7 +154,7 @@ const SAHTE = `(function () {
       var s = oturum(); T.rpc.push(ad);
       if (/save|presentation_share|review_link|comment_resolve/.test(ad)) T.yazim.push('rpc.' + ad);
       if (ad !== 'review_open') return zincir('rpc.' + ad);
-      T.acilis.push(s ? s.user.id : null);
+      T.acilis.push(s ? s.user.id : null); T.adresRpc = location.href;      /* #65: RPC anındaki adres */
       var t = a && a.p_token;
       if (t === '${GECERLI}') return Promise.resolve({ data: { presentation_id: '${PID}', role: s && s.user.id === '${SAHIP}' ? 'owner' : 'reviewer', link_role: 'reviewer', title: 'İnceleme destesi', notlar: false,
         version: { id: '${VID}', version_no: 1, name: 'Sürüm bir', snapshot: ${JSON.stringify(SNAP)} } }, error: null });
@@ -128,13 +168,20 @@ const SAHTE = `(function () {
 })();`;
 
 const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+const ISTEK = [];
+/* #65: yerel sunucu _headers kurallarını Cloudflare Pages gibi uygular (tam yol ya da sonda *); canlı başlık C1'de ayrıca */
+const BASLIK = HEADERS.split(/\n\s*\n/).map((b) => b.split('\n').filter((x) => x && !/^\s*#/.test(x))).filter((b) => b.length > 1 && !/^\s/.test(b[0]))
+  .map((b) => ({ yol: b[0].trim(), h: b.slice(1).map((x) => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }) }));
+const baslikFor = (yol) => { const o = {}; for (const k of BASLIK) if (k.yol === yol || (k.yol.endsWith('*') && yol.startsWith(k.yol.slice(0, -1)))) for (const [a, d] of k.h) o[a.toLowerCase()] = d; return o; };
+const sunucuda = (tok) => ISTEK.filter((x) => x.url.includes(tok) || x.ref.includes(tok)).map((x) => (x.url.includes(tok) ? 'adres ' : 'referer ') + x.url.split('?')[0]);
 const sunucu = () => new Promise((res) => {
   const s = http.createServer((req, rs) => {
-    let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+    ISTEK.push({ url: req.url, ref: req.headers.referer || '' });      /* #65: Cloudflare erişim kaydının karşılığı */
+    let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]); const hb = baslikFor(p);
     if (p === '/__bos') { rs.writeHead(200, { 'content-type': 'text/html' }); return rs.end('<!doctype html><title>bos</title>'); }
     if (p === '/' ) p = '/index.html'; if (!path.extname(p)) p += '.html';      /* Cloudflare Pages: /dashboard → dashboard.html */
     const f = path.join(ROOT, path.normalize(p)); if (!f.startsWith(ROOT)) { rs.writeHead(403); return rs.end(); }
-    fs.readFile(f, (e, b) => { if (e) { rs.writeHead(404); return rs.end(); } rs.writeHead(200, { 'content-type': TUR[path.extname(f)] || 'application/octet-stream' }); rs.end(b); });
+    fs.readFile(f, (e, b) => { if (e) { rs.writeHead(404); return rs.end(); } rs.writeHead(200, Object.assign({ 'content-type': TUR[path.extname(f)] || 'application/octet-stream' }, hb)); rs.end(b); });
   });
   s.listen(0, '127.0.0.1', () => res(s));
 });
@@ -182,7 +229,7 @@ const DURUM = (tok) => `
   return { yol: location.pathname, arama: location.search, hash: location.hash, sekme: typeof currentActiveTab !== 'undefined' ? currentActiveTab : null, axv: history.state && history.state.axv,
     gorunum: !!(v && v.offsetParent !== null), pencere: !!(dl && dl.open), metin: dl ? dl.textContent.replace(/\\s+/g, ' ').slice(0, 400) : '',
     duzenlenebilir: dl ? dl.querySelectorAll('[contenteditable="true"], [data-el], .sx-el[draggable]').length : -1, no: dl && dl.querySelector('[data-ib-no]') ? dl.querySelector('[data-ib-no]').textContent : '',
-    toast: toast ? toast.textContent : '', T: window.__test ? { rpc: window.__test.rpc.slice(), yazim: window.__test.yazim.slice(), acilis: window.__test.acilis.slice() } : null,
+    toast: toast ? toast.textContent : '', T: window.__test ? { rpc: window.__test.rpc.slice(), adresRpc: window.__test.adresRpc || null, yazim: window.__test.yazim.slice(), acilis: window.__test.acilis.slice() } : null,
     ls: depo(localStorage).indexOf(${JSON.stringify(tok)}) >= 0, ss: depo(sessionStorage).indexOf(${JSON.stringify(tok)}) >= 0, ssInceleme: (function () { try { return sessionStorage.getItem('acadex.inceleme'); } catch (e) { return 'hata'; } })(),
     desteDb: (function () { try { return localStorage.getItem('acadex.sunum.' + ${JSON.stringify(INCELEYICI)} + '.list') || ''; } catch (e) { return ''; } })().indexOf(${JSON.stringify(PID)}) >= 0 };`;
 const sizinti = (K, tok) => {
@@ -198,7 +245,7 @@ const hazirla = async () => { if (!SRV) { SRV = await sunucu(); KOK = 'http://12
 test('B1 oturumlu inceleyici, yeni profil, /dashboard?inceleme= (Cloudflare adresi): elle seçim olmadan Acadex Sunum + salt okunur pencere; belirteç adresten silinir; tek açılış; yazım yok', async () => {
   if (!CHROME) return yok('B1'); await hazirla(); const K = await krom(KOK, 'b1');
   try {
-    await K.oturum(INCELEYICI); K.konsol.length = 0;
+    await K.oturum(INCELEYICI); K.konsol.length = 0; ISTEK.length = 0;
     await K.git(KOK + '/dashboard?inceleme=' + GECERLI);
     assert.ok(await K.bekleKosul(PENCERE, 25000), 'inceleme penceresi açılmadı: ' + JSON.stringify(await K.ev(DURUM(GECERLI))));
     await bekle(1500); const r = await K.ev(DURUM(GECERLI));
@@ -208,6 +255,8 @@ test('B1 oturumlu inceleyici, yeni profil, /dashboard?inceleme= (Cloudflare adre
     assert.deepEqual(r.T.acilis, [INCELEYICI], 'review_open tek sefer ve inceleyici oturumuyla');
     assert.deepEqual(r.T.yazim, [], 'inceleyici yazım yaptı'); assert.equal(r.desteDb, false, 'inceleyici destesi düzenleyici/sahip olarak listeye girdi');
     assert.equal(r.ls, false, 'localStorage'); assert.equal(r.ss, false, 'sessionStorage');
+    /* #65: eski sorgu bağlantısı ilk belge isteğinde sunucuya (Cloudflare kaydına) gider — kaçınılmaz; no-referrer ile alt kaynaklar onu Referer'da taşımaz */
+    assert.deepEqual(sunucuda(GECERLI), ['adres /dashboard'], 'eski bağlantı: belge isteği dışında sunucuya giden belirteç');
     /* görünüm değişimi ve yenileme ikinci açılış yapmaz */
     const r2 = await K.ev(`Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), function (x) { x.close(); }); switchDashboardView('home'); await new Promise(function (r) { setTimeout(r, 400); }); switchDashboardView('acadexsunum'); await new Promise(function (r) { setTimeout(r, 1500); }); ${DURUM(GECERLI)}`);
     assert.equal(r2.pencere, false, 'görünüme dönünce yeniden açıldı'); assert.equal(r2.T.acilis.length, 1);
@@ -269,6 +318,94 @@ test('B7 derin bağlantısız açılış değişmedi: /dashboard → ana sayfa, 
     await K.git(KOK + '/dashboard#acadexsunum'); await K.bekleKosul('window.__axNavInstalled', 20000); await bekle(1000);
     r = await K.ev(DURUM('-')); assert.equal(r.sekme, 'acadexsunum'); assert.equal(r.pencere, false); assert.equal(r.T.acilis.length, 0);
   } finally { await K.kapat(); }
+});
+
+/* ---------------- #65: parça bağlantısı (/dashboard#inceleme=) ---------------- */
+const temiz = (r, tok) => { assert.equal(r.arama.indexOf(tok), -1, 'belirteç sorguda'); assert.equal(r.hash.indexOf(tok), -1, 'belirteç parçada'); };
+test('B8 #65 oturumlu, yeni profil, /dashboard#inceleme=: Acadex Sunum + salt okunur pencere; belirteç hiçbir HTTP isteğine (adres/Referer) girmez; parça RPC\'den önce silinir; geri/yenileme/görünüm değişimi ikinci kez açmaz', async () => {
+  if (!CHROME) return yok('B8'); await hazirla(); const K = await krom(KOK, 'b8');
+  try {
+    await K.oturum(INCELEYICI); K.konsol.length = 0; ISTEK.length = 0;
+    await K.git(KOK + '/dashboard#inceleme=' + GECERLI);
+    assert.ok(await K.bekleKosul(PENCERE, 25000), 'inceleme penceresi açılmadı: ' + JSON.stringify(await K.ev(DURUM(GECERLI))));
+    await bekle(1500); const r = await K.ev(DURUM(GECERLI));
+    assert.equal(r.yol, '/dashboard'); assert.equal(r.arama, ''); temiz(r, GECERLI); assert.equal(r.sekme, 'acadexsunum'); assert.equal(r.axv, 'acadexsunum'); assert.ok(r.gorunum);
+    assert.ok(/Salt okunur sürüm/.test(r.metin), r.metin); assert.equal(r.no, '1 / 2'); assert.equal(r.duzenlenebilir, 0);
+    assert.deepEqual(r.T.acilis, [INCELEYICI]); assert.deepEqual(r.T.yazim, []); assert.equal(r.ls, false); assert.equal(r.ss, false);
+    assert.ok(r.T.adresRpc && r.T.adresRpc.indexOf(GECERLI) < 0, 'review_open sırasında belirteç adres çubuğundaydı');
+    assert.deepEqual(sunucuda(GECERLI), [], 'parça bağlantısı sunucuya gitti: ' + JSON.stringify(sunucuda(GECERLI)));
+    /* görünüm değişimi + geri tuşu + yenileme */
+    const r2 = await K.ev(`Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), function (x) { x.close(); }); switchDashboardView('home'); await new Promise(function (r) { setTimeout(r, 500); }); history.back(); await new Promise(function (r) { setTimeout(r, 1500); }); ${DURUM(GECERLI)}`);
+    assert.equal(r2.sekme, 'acadexsunum', 'geri tuşu sunuma dönmedi'); assert.equal(r2.pencere, false, 'geri tuşuyla yeniden açıldı'); assert.equal(r2.T.acilis.length, 1); temiz(r2, GECERLI);
+    await K.ev('location.reload(); return 1;'); await bekle(300); await K.bekleKosul("typeof currentActiveTab !== 'undefined' && window.__axNavInstalled", 20000); await bekle(1500);
+    const r3 = await K.ev(DURUM(GECERLI)); assert.equal(r3.pencere, false, 'yenileyince yeniden açıldı'); assert.equal(r3.T.acilis.length, 0); temiz(r3, GECERLI);
+    assert.deepEqual(sunucuda(GECERLI), []); sizinti(K, GECERLI);
+  } finally { await K.kapat(); }
+});
+
+test('B9 #65 oturumsuz, yeni profil, /dashboard.html#inceleme=: giriş ?sonra=inceleme (belirteç yalnız sekme deposunda), girişten sonra aynı inceleme parçayla açılır; hiçbir HTTP isteği belirteç taşımaz', async () => {
+  if (!CHROME) return yok('B9'); await hazirla(); const K = await krom(KOK, 'b9');
+  try {
+    await K.oturum(null); ISTEK.length = 0;
+    await K.git(KOK + '/dashboard.html#inceleme=' + GECERLI);
+    assert.ok(await K.bekleKosul("/\\/login(\\.html)?$/.test(location.pathname)", 20000), 'girişe yönlenmedi');
+    await bekle(800); const g = await K.ev(DURUM(GECERLI));
+    assert.equal(g.arama, '?sonra=inceleme'); assert.equal(g.hash, ''); assert.equal(g.ssInceleme, GECERLI); assert.equal(g.ls, false);
+    await K.ev(`localStorage.setItem('__test_oturum', ${JSON.stringify(JSON.stringify({ id: INCELEYICI, email: 'inceleyici@ornek.test', is_anonymous: false }))}); location.reload(); return 1;`);
+    assert.ok(await K.bekleKosul(PENCERE, 25000), 'girişten sonra inceleme açılmadı: ' + JSON.stringify(await K.ev(DURUM(GECERLI))));
+    await bekle(1500); const r = await K.ev(DURUM(GECERLI));
+    assert.equal(r.yol, '/dashboard.html'); assert.equal(r.arama, ''); temiz(r, GECERLI); assert.equal(r.sekme, 'acadexsunum'); assert.ok(/Salt okunur sürüm/.test(r.metin));
+    assert.deepEqual(r.T.acilis, [INCELEYICI]); assert.equal(r.ssInceleme, null); assert.equal(r.ss, false); assert.equal(r.ls, false);
+    assert.deepEqual(sunucuda(GECERLI), [], 'giriş öncesi ya da sonrası sunucuya giden belirteç: ' + JSON.stringify(sunucuda(GECERLI)));
+    sizinti(K, GECERLI);
+  } finally { await K.kapat(); }
+});
+
+test('B10 #65 parça: bozuk biçim (RPC yok) ve geri alınmış belirteç güvenli "geçersiz" iletisi; açık panoya yapıştırılan parça bağlantısı (yalnız hashchange) yeniden yükleyip açılır', async () => {
+  if (!CHROME) return yok('B10'); await hazirla(); const K = await krom(KOK, 'b10');
+  try {
+    await K.oturum(INCELEYICI); ISTEK.length = 0;
+    for (const [tok, rpc] of [['xyz-bozuk', 0], [GERI_ALINMIS, 1]]) {
+      await K.git(KOK + '/__bos'); await bekle(300); await K.git(KOK + '/dashboard#inceleme=' + tok);
+      assert.ok(await K.bekleKosul("/geçersiz|invalid/i.test((document.querySelector('#axu-layer [data-toast-t]') || {}).textContent || '')", 25000), tok.slice(0, 3) + ': ileti yok ' + JSON.stringify(await K.ev(DURUM(tok))));
+      const r = await K.ev(DURUM(tok)); assert.equal(r.pencere, false); assert.equal(r.sekme, 'acadexsunum'); temiz(r, tok); assert.equal(r.T.acilis.length, rpc, tok.slice(0, 3) + ' rpc'); assert.deepEqual(r.T.yazim, []);
+      assert.deepEqual(sunucuda(tok), []); sizinti(K, tok);
+    }
+    /* aynı belge açıkken parça değişir (yapıştırma): hashchange → yeniden yükleme → açılış */
+    await K.git(KOK + '/__bos'); await bekle(300); await K.git(KOK + '/dashboard'); await K.bekleKosul('window.__axNavInstalled', 20000); await bekle(800);
+    await K.ev(`window.__eskiBelge = 1; location.hash = '#inceleme=${GECERLI}'; return 1;`);
+    assert.ok(await K.bekleKosul(PENCERE, 25000), 'yapıştırılan bağlantı açılmadı');
+    await bekle(800); const e = await K.ev('return !!window.__eskiBelge;'); const r = await K.ev(DURUM(GECERLI));
+    assert.equal(e, false, 'yeniden yüklenmedi'); temiz(r, GECERLI); assert.deepEqual(r.T.acilis, [INCELEYICI]);
+    assert.deepEqual(sunucuda(GECERLI), []); sizinti(K, GECERLI);
+  } finally { await K.kapat(); }
+});
+
+test('B11 #65 öteki derin bağlantılar değişmedi: ?tab=cards, #cards, ?tab=docs#inceleme= (inceleme en son); parça yoksa review_open yok; Referrer-Policy: no-referrer yerel başlıkta ve meta\'da', async () => {
+  if (!CHROME) return yok('B11'); await hazirla(); const K = await krom(KOK, 'b11');
+  try {
+    await K.oturum(INCELEYICI);
+    await K.git(KOK + '/dashboard?tab=cards'); await K.bekleKosul('window.__axNavInstalled', 20000); await bekle(800);
+    let r = await K.ev(DURUM('-')); assert.equal(r.sekme, 'cards'); assert.equal(r.T.acilis.length, 0);
+    await K.git(KOK + '/__bos'); await bekle(300); await K.git(KOK + '/dashboard#cards'); await K.bekleKosul('window.__axNavInstalled', 20000); await bekle(800);
+    r = await K.ev(DURUM('-')); assert.equal(r.sekme, 'cards'); assert.equal(r.hash, '#cards'); assert.equal(r.T.acilis.length, 0);
+    ISTEK.length = 0; await K.git(KOK + '/__bos'); await bekle(300); await K.git(KOK + '/dashboard?tab=docs#inceleme=' + GECERLI);
+    assert.ok(await K.bekleKosul(PENCERE, 25000), 'açılmadı'); await bekle(800);
+    r = await K.ev(DURUM(GECERLI)); assert.equal(r.sekme, 'acadexsunum'); temiz(r, GECERLI); assert.deepEqual(r.T.acilis, [INCELEYICI]); assert.deepEqual(sunucuda(GECERLI), []);
+    const h = await K.ev(`var x = await fetch('/dashboard', { cache: 'no-store' }); return [x.headers.get('referrer-policy'), document.querySelector('meta[name=referrer]').content];`);
+    assert.deepEqual(h, ['no-referrer', 'no-referrer'], 'yerel başlık/meta');
+    sizinti(K, GECERLI);
+  } finally { await K.kapat(); }
+});
+
+/* ---------------- C: canlı başlık (yalnız okur; yayından önce DOĞRULANMADI) ---------------- */
+test('C1 #65 canlı https://acadex.com.tr/dashboard Referrer-Policy (CANLI_BASLIK=1 ile; yoksa ATLANDI)', async () => {
+  if (process.env.CANLI_BASLIK !== '1') return console.log('  ATLANDI  C1: CANLI_BASLIK=1 verilmedi. Canlı başlık DOĞRULANMADI.');
+  for (const y of ['/dashboard', '/dashboard.html']) {
+    const x = await fetch('https://acadex.com.tr' + y, { redirect: 'manual', cache: 'no-store' });
+    const v = x.headers.get('referrer-policy'); console.log('        canlı ' + y + ' → ' + x.status + ' referrer-policy: ' + v);
+    if (x.status < 300) assert.equal(v, 'no-referrer', y + ' canlıda no-referrer değil (yayın bekliyor olabilir)');
+  }
 });
 
 (async () => { try { await summary(); } finally { if (SRV) SRV.close(); } })();

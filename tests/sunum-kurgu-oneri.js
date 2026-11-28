@@ -84,7 +84,7 @@ test('A3 seçiciyi yalnız oneriKullan ve oneriGeri yazar; oneriAl yalnız düğ
 test('A4 #38 korunur: plotBirak aynı; üretim yolu kurguyu seçiciden okumaya devam eder; web kapalı yol kurguyu yok sayar', () => {
   assert.match(ink, /var plotBirak = function \(\) \{ plotRun\+\+; outlineNo\+\+; plotHazir = false; akisTemizle\(\); \};\n {2}plot\.addEventListener\('cancel', plotBirak\); plot\.addEventListener\('close', plotBirak\);/);
   assert.match(ink, /story: sy \? sy\.value : 'auto', web: !wb \|\| wb\.checked/);
-  assert.match(ink, /fn\('sunum-research', \{ action: 'research', topic: tp, story: o\.story \|\| 'auto', slideCount: o\.n/);
+  assert.match(ink, /fn\('sunum-research', (?:urIstek\()?\{ action: 'research', topic: tp, story: o\.story \|\| 'auto', slideCount: o\.n/);      /* #66: urIstek yalnız talimat/profil ekler */
   assert.ok(!/story/.test(cut('  var legacyTopic = function (tp, o, title) {', '\n  };\n')), 'legacyTopic kurgu kullanmaya başladı: web kapalı açıklaması yeniden düşünülmeli');
 });
 

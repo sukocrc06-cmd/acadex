@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <script>
+    // #65: yeni inceleme bağlantısı belirteci adres parçasında gelir (/dashboard#inceleme=…): HTTP isteğine,
+    // Referer'a ve Cloudflare kayıtlarına girmez. Başka hiçbir betik çalışmadan alınır ve adresten silinir;
+    // pano, axGirisAdresi ve ibBoot yalnız axIncelemeParca ile okur (al=true bir kez verir). Eski ?inceleme= yolu değişmedi.
+    (function () {
+      var t = null;
+      try { var m = /^#inceleme=(.{0,200})/.exec(location.hash); if (m) { t = m[1]; history.replaceState(history.state, '', location.pathname + location.search); } } catch (e) { /* eski tarayıcı */ }
+      window.axIncelemeParca = function (al) { var v = t; if (al) t = null; return v; };
+      // açık panoya yapıştırılan bağlantı belge yüklemez (yalnız parça değişir): yeniden yükle, yukarıdaki yol alsın
+      window.addEventListener('hashchange', function () { if (/^#inceleme=/.test(location.hash)) location.reload(); });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="description" content="Acadex Portal - Student Dashboard. Study cards, summaries, and lecture tools.">
   <title data-i18n="common.dashboard">Dashboard — Acadex</title>
@@ -90,7 +103,7 @@
     // adresine yazılmaz; yalnız bu sekmenin sessionStorage'ına, auth.js (sonraHedef) panele geri verir.
     window.axGirisAdresi = function () {
       try {
-        const t = new URLSearchParams(location.search).get('inceleme');
+        const t = (window.axIncelemeParca && window.axIncelemeParca()) || new URLSearchParams(location.search).get('inceleme');
         if (t && /^[0-9a-f]{48}$/.test(t)) { sessionStorage.setItem('acadex.inceleme', t); return 'login.html?sonra=inceleme'; }
       } catch (e) { /* gizli pencere */ }
       return 'login.html';
@@ -1542,6 +1555,7 @@
 <label class="sx-f" data-srcf="doc"><span>hangi belge?</span><select data-pl-doc=""></select></label>
 <p class="sx-f-note" data-srcf="doc" data-docnote="" hidden></p>
 <label class="sx-f" data-srcf="topic" hidden><span>konu</span><input type="text" maxlength="80" data-pl-topic="" placeholder="ör. Merkez bankasının para politikası araçları"></label>
+<label class="sx-f" data-srcf="topic" hidden><span>Acadia’ya not (isteğe bağlı)</span><input type="text" maxlength="200" data-pl-not="" placeholder="ör. KOBİ örneklerine ağırlık ver, terimleri sade anlat"></label>
 <label class="sx-chk" data-srcf="topic" hidden><input type="checkbox" data-pl-web="" checked><span><b>webde araştır</b><small>güncel kaynaklardan yazar, rakamları kaynakla karşılaştırır, sona kaynakça ekler</small></span></label>
 <p class="sx-f-note" data-srcf="cards" hidden data-cardsnote=""></p>
 <fieldset class="sx-f sx-tones"><legend>anlatım</legend>

@@ -382,7 +382,7 @@ async function checkSessionAndLoadProfile() {
 
     // #62 (B1): inceleme bağlantısı (?inceleme=) doğrudan Acadex Sunum'a iner. Görünüm açılınca
     // loadAcadexSunum -> boot -> ibBoot (acadex-ink.js) belirteci bir kez okur ve adresten siler.
-    if (deepLinkParams.get('inceleme')) currentActiveTab = 'acadexsunum';
+    if (deepLinkParams.get('inceleme') || (window.axIncelemeParca && window.axIncelemeParca())) currentActiveTab = 'acadexsunum';      /* #65: #inceleme= parçası */
 
     // Load default tab view content
     switchDashboardView(currentActiveTab);

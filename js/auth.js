@@ -34,7 +34,7 @@ const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/' };
 function sonraHedef() {
   try {
     const s = sessionStorage.getItem('acadex.sonra'); sessionStorage.removeItem('acadex.sonra');
-    if (s === 'inceleme') { const t = sessionStorage.getItem('acadex.inceleme') || ''; sessionStorage.removeItem('acadex.inceleme'); return /^[0-9a-f]{48}$/.test(t) ? 'dashboard.html?inceleme=' + t : null; }
+    if (s === 'inceleme') { const t = sessionStorage.getItem('acadex.inceleme') || ''; sessionStorage.removeItem('acadex.inceleme'); return /^[0-9a-f]{48}$/.test(t) ? 'dashboard.html#inceleme=' + t : null; }      /* #65: parça, HTTP isteğine girmez */
     return SONRA_HEDEF[s] || null;
   } catch (e) { return null; }
 }

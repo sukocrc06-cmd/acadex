@@ -576,6 +576,8 @@ window.AX_EN = {
 "konu yaz": "write a topic",
 "serbest başlık": "free title",
 "konu": "topic",
+"Acadia’ya not (isteğe bağlı)": "note to Acadia (optional)",
+"ör. KOBİ örneklerine ağırlık ver, terimleri sade anlat": "e.g. focus on small-business examples, explain terms simply",
 "webde araştır": "research the web",
 "güncel kaynaklardan yazar, rakamları kaynakla karşılaştırır, sona kaynakça ekler": "writes from current sources, checks numbers against sources, adds references at the end",
 "anlatım": "narration",

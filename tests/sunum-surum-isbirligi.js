@@ -590,7 +590,7 @@ const BIRIM = TOHUM(false) + `
   R.otoSay = P.svListe(D()).filter(function (v) { return v.oto; }).length; R.elleSay = P.svListe(D()).filter(function (v) { return !v.oto; }).length;
   /* bağlantı */
   var bk = await P.ibBaglantiKur('reviewer', V1.dbId, 99, false), be = await P.ibBaglantiKur('editor', null, -5, true), bv = await P.ibBaglantiKur('reviewer', V1.dbId, 0, false);
-  R.bk = { ok: bk.ok && bv.ok, url: /[?]inceleme=[0-9a-f]{48}$/.test(bk.url), be: be.ok, ortak: S.store.meta(D().id).ortak };
+  R.bk = { ok: bk.ok && bv.ok, url: /#inceleme=[0-9a-f]{48}$/.test(bk.url) && bk.url.indexOf('?') < 0,      /* #65: parça; HTTP isteğine giren sorgu yok */ be: be.ok, ortak: S.store.meta(D().id).ortak };
   await ayar({ hataKod: '42501' }); R.byetki = (await P.ibBaglantiKur('reviewer', V1.dbId, 7)).hata; await ayar({ hataKod: '22023' }); R.bgec = (await P.ibBaglantiKur('reviewer', V1.dbId, 7)).hata; await ayar({ hataKod: null });
   var cu = window.currentUser; window.currentUser = { id: 'u-capraz', is_anonymous: true }; var nR = window.__rpcSay;
   R.mis = [(await P.ibBaglantiKur('reviewer', V1.dbId, 7)).hata, (await P.ibYorumYaz(D().dbId, { body: 'x' })).hata, (await P.ibGeriAl(bk.id)).hata, (await P.ibCoz(bk.id, true)).hata]; window.currentUser = cu;
@@ -766,7 +766,7 @@ test('E1 uçtan uca 1440/1024/390 + EN: sürüm kaydet, karşılaştır, geri y�
     assert.equal(E.geri.metin, true, t('geri yükleme')); assert.equal(E.geri.li, 2, t('otomatik sürüm')); assert.ok(en ? /automatic/.test(E.geri.oto) && /Version restored/.test(E.geri.dur) : /otomatik/.test(E.geri.oto) && /Sürüm geri yüklendi/.test(E.geri.dur), t(E.geri.dur));
     assert.equal(E.geriAl, true, t('geri al'));
     assert.equal(E.surumsuz.link, false, t('sürümsüz inceleyici bağlantısı')); assert.ok(E.surumsuz.dur.length > 10, t('sürümsüz uyarı'));
-    assert.equal(E.surumSecenek, 1, t('yalnız hesaptaki sürüm seçilebilir')); assert.match(E.link.url, /[?]inceleme=[0-9a-f]{48}$/, t('bağlantı')); assert.equal(E.link.li, 1);
+    assert.equal(E.surumSecenek, 1, t('yalnız hesaptaki sürüm seçilebilir')); assert.match(E.link.url, /#inceleme=[0-9a-f]{48}$/, t('bağlantı (#65: parça)')); assert.equal(E.link.li, 1);
     assert.deepEqual([E.iptal.coz, E.iptal.buton, E.iptal.url], [1, 0, false], t('geri alma ' + JSON.stringify(E.iptal))); assert.ok(en ? /revoked/.test(E.iptal.dur) : /geri alındı; erişim kesildi/.test(E.iptal.dur), t(E.iptal.dur));
     assert.equal(E.rpc.filter((x) => x.rpc === 'review_link_create').length, 1, t('sürümsüz istek gönderilmemeli'));
     assert.deepEqual([E.yeni.farkli, E.yeni.baslik, E.yeni.eskiMetin, E.yeni.eskiListede], [true, true, true, true], t('yeni deste ' + JSON.stringify(E.yeni))); assert.equal(E.yeni.kontrol, -1);
