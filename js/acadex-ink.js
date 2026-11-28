@@ -9687,7 +9687,7 @@ var SBX = (function () {
   var ibBaslatildi = false;
   var ibBoot = async function () {
     if (ibBaslatildi) return; var t = null; try { t = new URLSearchParams(location.search).get('inceleme'); } catch (_) {} if (!t) return; ibBaslatildi = true;
-    try { var q = new URLSearchParams(location.search); q.delete('inceleme'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); } catch (_) {}      /* belirteç adres çubuğunda kalmaz */
+    try { var q = new URLSearchParams(location.search); q.delete('inceleme'); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); } catch (_) {}      /* belirteç adres çubuğunda kalmaz; #62: pano geçmiş kaydı (axv) korunur */
     if (!/^[0-9a-f]{48}$/.test(t)) { say(pqT(IB_HATA.gecersiz[0], IB_HATA.gecersiz[1])); return; }
     var I = ibIstemci(); if (I.hata) { say(pqT(IB_HATA[I.hata][0], IB_HATA[I.hata][1])); return; }
     var r = await I.c.rpc('review_open', { p_token: t }); if (r.error) { var h = ibHata(r.error); say(pqT(IB_HATA[h][0], IB_HATA[h][1])); return; }

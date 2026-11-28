@@ -235,8 +235,8 @@ async function checkSessionAndLoadProfile() {
   try {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) {
-      // Redirect back to login if unauthenticated
-      window.location.replace('login.html');
+      // Redirect back to login if unauthenticated (#62: inceleme bağlantısı korunur, dashboard.html axGirisAdresi)
+      window.location.replace(window.axGirisAdresi ? window.axGirisAdresi() : 'login.html');
       return;
     }
 
@@ -379,6 +379,10 @@ async function checkSessionAndLoadProfile() {
       const hashView = axNavHashView();
       if (hashView) currentActiveTab = hashView;
     }
+
+    // #62 (B1): inceleme bağlantısı (?inceleme=) doğrudan Acadex Sunum'a iner. Görünüm açılınca
+    // loadAcadexSunum -> boot -> ibBoot (acadex-ink.js) belirteci bir kez okur ve adresten siler.
+    if (deepLinkParams.get('inceleme')) currentActiveTab = 'acadexsunum';
 
     // Load default tab view content
     switchDashboardView(currentActiveTab);

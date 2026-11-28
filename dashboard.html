@@ -86,16 +86,25 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/supabase-config.js"></script>
   <script>
+    // #62 (B1): oturumsuz gelen inceleme bağlantısı girişten sonra kaybolmasın. Belirteç giriş
+    // adresine yazılmaz; yalnız bu sekmenin sessionStorage'ına, auth.js (sonraHedef) panele geri verir.
+    window.axGirisAdresi = function () {
+      try {
+        const t = new URLSearchParams(location.search).get('inceleme');
+        if (t && /^[0-9a-f]{48}$/.test(t)) { sessionStorage.setItem('acadex.inceleme', t); return 'login.html?sonra=inceleme'; }
+      } catch (e) { /* gizli pencere */ }
+      return 'login.html';
+    };
     // Route guard: redirect to login if no session is active
     (async function checkSession() {
       try {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (!session) {
-          window.location.replace('login.html');
+          window.location.replace(window.axGirisAdresi());
         }
       } catch (e) {
         console.error("Auth guard error", e);
-        window.location.replace('login.html');
+        window.location.replace(window.axGirisAdresi());
       }
     })();
   </script>

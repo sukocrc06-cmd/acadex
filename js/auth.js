@@ -25,12 +25,18 @@ function getMsg(key, defaultVal) {
 // o dönüş login.html'e parametresiz düşer) panel yerine oraya dönülür.
 // FORMULO (08.11.2026): formulo/ kapısı da aynı yolu kullanır (?sonra=formulo).
 // Yalnız listedeki hedefler kabul edilir (açık yönlendirme yok).
+// #62 (B1): ?sonra=inceleme: dashboard.html (axGirisAdresi) inceleme belirtecini bu sekmenin
+// sessionStorage'ına koyar; girişten sonra bir kez okunup silinir ve panelin inceleme adresine dönülür.
 const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/' };
 (function () {
-  try { const s = new URLSearchParams(window.location.search).get('sonra'); if (s && SONRA_HEDEF[s]) sessionStorage.setItem('acadex.sonra', s); } catch (e) { /* gizli pencere */ }
+  try { const s = new URLSearchParams(window.location.search).get('sonra'); if (s && (SONRA_HEDEF[s] || s === 'inceleme')) sessionStorage.setItem('acadex.sonra', s); } catch (e) { /* gizli pencere */ }
 })();
 function sonraHedef() {
-  try { const s = sessionStorage.getItem('acadex.sonra'); sessionStorage.removeItem('acadex.sonra'); return SONRA_HEDEF[s] || null; } catch (e) { return null; }
+  try {
+    const s = sessionStorage.getItem('acadex.sonra'); sessionStorage.removeItem('acadex.sonra');
+    if (s === 'inceleme') { const t = sessionStorage.getItem('acadex.inceleme') || ''; sessionStorage.removeItem('acadex.inceleme'); return /^[0-9a-f]{48}$/.test(t) ? 'dashboard.html?inceleme=' + t : null; }
+    return SONRA_HEDEF[s] || null;
+  } catch (e) { return null; }
 }
 
 async function getPostLoginDestination(userId) {
@@ -38,7 +44,7 @@ async function getPostLoginDestination(userId) {
     // Kapalı beta (js/acadex-erisim.js): izinsiz hesap oturumdan çıkarılır.
     if (window.acadexAccess) {
       const acc = await window.acadexAccess.check(userId);
-      if (!acc.ok) { await supabaseClient.auth.signOut(); return 'login.html?erisim=yok'; }
+      if (!acc.ok) { try { sessionStorage.removeItem('acadex.inceleme'); } catch (e) { /* gizli pencere */ } await supabaseClient.auth.signOut(); return 'login.html?erisim=yok'; }
     }
     return sonraHedef() || 'dashboard.html';
   } catch (e) {
