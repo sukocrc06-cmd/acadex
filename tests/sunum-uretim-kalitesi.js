@@ -48,13 +48,14 @@ const FR0 = FR.replace(/ {8}\/\* #66: çıkarım maddesi[^\n]*\n[^\n]*\n/, ''); 
 const fromResearch0 = new Function('arr', 'txt', FR0 + ';return fromResearch;')(arr, txt);
 const ICERIK = Function('return ' + cut(ink, '  var ICERIK = {', '\n  };\n').replace('  var ICERIK = ', '') + '\n}')();
 const QA_ONERI = Function('return ' + cut(ink, '  var QA_ONERI = {', '\n  };\n').replace(/^ {2}var QA_ONERI = /, '') + '\n}')();
+const kyNorm = new Function(ink.match(/  var kyNorm = function[^\n]+/)[0] + ';return kyNorm;')();
 const titleOf = new Function(cut(ink, '  var titleOf = function (s) {', '  var fitThumbs') + ';return titleOf;')();
 const titleKey = new Function(ink.match(/  var titleKey = function[^\n]+/)[0] + ';return titleKey;')();
 const kunyeSahibi = new Function(ink.match(/  var kunyeSahibi = function[^\n]+/)[0] + ';return kunyeSahibi;')();
 const DECOR = { mark: 1, arrow: 1, rect: 1, ellipse: 1 };
 const ANL = cut(ink, '  var qaKok = function', '  /* ---------- PHASE 6: BİRLEŞİK DENETİM');
 const QI = cut(ink, '  var qaIcerik = function (d) {', '  var qaTeknik = function');
-const istemci = new Function('arr', 'titleKey', 'titleOf', 'ICERIK', 'DECOR', 'kunyeSahibi', 'deckKey', ANL + QI + ';return { qaKalite: qaKalite, qaIcerik: qaIcerik, QK_DOLGU: QK_DOLGU, QK_GENEL: QK_GENEL };')(arr, titleKey, titleOf, ICERIK, DECOR, kunyeSahibi, () => 'k');
+const istemci = new Function('arr', 'titleKey', 'titleOf', 'ICERIK', 'DECOR', 'kunyeSahibi', 'deckKey', 'kyNorm', 'idGuncel', 'kyKayit', ANL + QI + ';return { qaKalite: qaKalite, qaIcerik: qaIcerik, QK_DESTEK: QK_DESTEK, qkDestek: qkDestek, QK_DOLGU: QK_DOLGU, QK_GENEL: QK_GENEL };')(arr, titleKey, titleOf, ICERIK, DECOR, kunyeSahibi, () => 'k', kyNorm, (r) => !!(r && r.kontrol && r.kontrol.guncel), () => ({}));
 /* urIstek: gerçek hkTemiz/hkGonder; hkVarsayilan yalnız kayıtlı profili döndüren taklit */
 const HK = [cut(ink, '  var SD_PROFIL = {', '  var HK_ALAN'), ink.match(/  var HK_HASSAS = [^\n]+/)[0], ink.match(/  var hkHassas = [^\n]+/)[0], cut(ink, '  var hkTemiz = function (p) {', '  var hkHassas'),
   ink.match(/  var hkGonder = function[^\n]+/)[0], cut(ink, '  var urIstek = function (b, o) {', '  var makeOutline0')].join('\n');
@@ -192,15 +193,15 @@ test('C5 grafik ve tablo maddeleri atılmaz; alıntı metni bağlaç dahil bireb
   assert.equal(r.eko + r.dolgu, 0); assert.deepEqual([ch.bullets, tb.bullets], [once[0].bullets, once[1].bullets]); assert.deepEqual(ch.chart, once[0].chart);
   const qu = L('Bir alıntı', ['Finally, the machine will think for us'], { kind: 'quote' }); F.urKalite([qu], 'en'); assert.deepEqual(qu.bullets, ['Finally, the machine will think for us'], 'alıntı birebir kalır (bağlaç silinmez)');
 });
-test('C6 sonuç: önceki asetatlarda geçmeyen ayırt edici sayı taşıyan madde atılır; yıl, istatistik/grafik/tablo değerleri sayılır', () => {
+test('C6 sonuç (#67): önceki asetatlarda geçmeyen ayırt edici sayı taşıyan madde SAYILIR, silinmez; yıl, istatistik/grafik/tablo değerleri sayılır', () => {
   const d = [L('Giriş: uyku ve bellek', ['Uyku bilgiyi pekiştirir', 'Uykusuz grup %40 daha az hatırladı']), ST('Rakamlarla uyku', [['7-9 saat', 'önerilen süre'], ['%62', 'uykulu grubun başarısı']]),
     C('Hatırlama oranı (%)', ['Uykulu', 'Uykusuz'], [62, 37.5], '%', ['Fark tek gecede oluştu']),
     L('Sonuç ve çıkarımlar', ['Uykusuz grup %40 daha az hatırladı', 'Uykulu grubun %62 başarısı 37,5 ile karşılaştırıldı', 'Uykusuzluk her yıl 411 milyar dolarlık kayba yol açıyor', 'Bulgular 2019 yılından beri tekrarlanıyor'])];
-  const r = F.urKalite(d, 'tr');
-  assert.equal(r.sonucYeni, 1); assert.ok(!d[3].bullets.some((b) => /411/.test(b))); assert.ok(d[3].bullets.some((b) => /2019/.test(b)), 'yıl yeni iddia sayılmaz');
+  const d0 = kopya(d), r = F.urKalite(d, 'tr');
+  assert.equal(r.sonucYeni, 1); assert.deepEqual(d, d0, 'deste değişmez'); assert.ok(d[3].bullets.some((b) => /411/.test(b)), 'yeni sayı korunur'); assert.ok(d[3].bullets.some((b) => /2019/.test(b)), 'yıl yeni iddia sayılmaz');
   assert.ok(d[3].bullets.some((b) => /37,5/.test(b)), 'grafik değeri önceden görülmüş');
   const iki = [L('A konusu', ['x bir', 'y iki']), L('B konusu', ['z üç', 'w dört']), L('Sonuç', ['%55 yeni oran', '%66 yeni oran'])];
-  F.urKalite(iki, 'tr'); assert.equal(iki[2].bullets.length, 2, 'sonuç iki maddenin altına inmez');
+  assert.equal(F.urKalite(iki, 'tr').sonucYeni, 2, 'iki madde ayrı sayılır'); assert.deepEqual(iki[2].bullets, ['%55 yeni oran', '%66 yeni oran']);
   const iki0 = [L('A konusu', ['x bir', 'y iki']), L('B konusu', ['z üç', 'w dört']), L('Sonuç', ['Deniz seviyesi 21 santimetre yükseldi', 'a b', 'c d'])];
   assert.equal(F.urKalite(iki0, 'tr').sonucYeni, 0, 'SINIRLILIK: yüzdesiz iki haneli tam sayı (21) sigNums gereği ayırt edici sayılmaz');
   const kisa = [L('A', ['%10 bir', 'iki']), L('Sonuç', ['%99 yeni', 'üç', 'dört'])]; assert.equal(F.urKalite(kisa, 'tr').sonucYeni, 0, 'iki asetatlı destede sonuç denetimi yok');
@@ -423,7 +424,8 @@ test('F2 anlatı ve niyet: beklenen otomatik kurgu; profil kitle satırına, tal
 test('F3 her senaryoda hedeflenen kusur azalır, hiçbiri artmaz; toplam önce > sonra', () => {
   let o = 0, z = 0;
   SONUC.forEach(({ sen, once, sonra }) => { Object.keys(once).forEach((k) => assert.ok(sonra[k] <= once[k], sen.ad + '/' + sen.lang + ' ' + k + ' arttı'));
-    ['TITLE_ECHO', 'CONCLUSION_NEW_CLAIM', 'DUPLICATE_IMAGE', 'UNLABELED_CHART', 'BAGLAC'].forEach((k) => assert.equal(sonra[k], 0, sen.ad + '/' + sen.lang + ' ' + k));
+    ['TITLE_ECHO', 'DUPLICATE_IMAGE', 'UNLABELED_CHART', 'BAGLAC'].forEach((k) => assert.equal(sonra[k], 0, sen.ad + '/' + sen.lang + ' ' + k));
+    assert.equal(sonra.CONCLUSION_NEW_CLAIM, once.CONCLUSION_NEW_CLAIM, sen.ad + '/' + sen.lang + ' #67: sonuçtaki yeni sayı silinmez, uyarı sürer');
     o += Object.values(once).reduce((a, b) => a + b, 0); z += Object.values(sonra).reduce((a, b) => a + b, 0); });
   assert.ok(z < o / 3, 'toplam kusur en az üçte bire inmeli: ' + o + ' → ' + z);
 });
@@ -441,12 +443,12 @@ test('F5 değişmezler: asetat sayısı, tür, başlık, src, grafik değerleri 
     const a = sayilar(ham); sayilar(gecen).forEach((v) => assert.ok(a.has(v), ad + ' yeni sayı ' + v));
   });
 });
-test('F6 doğruluk ölçütü: tarih, yüzde ve ölçüler birebir korunur (yalnız sonuçtaki yeni sayı düşer)', () => {
+test('F6 doğruluk ölçütü: tarih, yüzde ve ölçüler birebir korunur; #67: sonuçtaki yeni sayı da korunur', () => {
   const tut = (sen, ...t) => { const r = SONUC.find((x) => x.sen === sen); const metin = JSON.stringify(r.gecen); t.forEach((v) => assert.ok(metin.includes(v), sen.konu + ' kayıp: ' + v)); };
   tut(SEN[0], '%40', '48 gönüllü', '62', '37'); tut(SEN[1], '40%', '48 volunteers', '60 words'); tut(SEN[4], '%18', '2,4 milyon TL', '14 ay');
   tut(SEN[8], '1769', '1785', '1830'); tut(SEN[10], '0,2 derece', '1.2', '-0.2', '1951–1980'); tut(SEN[12], '12400', '11800', '"MW"'); tut(SEN[14], '1969', '1983', '1991', '2007', '2019', '2030');
-  assert.ok(!/411/.test(JSON.stringify(SONUC[0].gecen)) && !/411/.test(JSON.stringify(SONUC[1].gecen))); assert.ok(!/%25|25%/.test(JSON.stringify(SONUC[4].gecen.slice(-1))));
-  assert.ok(!/21[.,]4 (santimetre|centimetres)/.test(JSON.stringify(SONUC[10].gecen.concat(SONUC[11].gecen))));
+  assert.ok(/411/.test(JSON.stringify(SONUC[0].gecen)) && /411/.test(JSON.stringify(SONUC[1].gecen))); assert.ok(/%25|25%/.test(JSON.stringify(SONUC[4].gecen.slice(-1))));
+  assert.ok(/21,4 santimetre/.test(JSON.stringify(SONUC[10].gecen)) && /21\.4 centimetres/.test(JSON.stringify(SONUC[11].gecen)));
 });
 test('F7 önce/sonra tablosu (8 kategori × TR/EN)', () => {
   const ks = Object.keys(SONUC[0].once), satir = [['senaryo'].concat(ks.map((k) => OLCU[k] || 'bağlaç')).join(' | ')];
@@ -457,6 +459,7 @@ test('F7 önce/sonra tablosu (8 kategori × TR/EN)', () => {
   console.log('        ' + satir.join('\n        ') + '\n        sunucu sayaçları (16 deste): ' + JSON.stringify(kal));
   assert.equal(top.sonra.GENERIC_TITLE, top.once.GENERIC_TITLE, 'genel başlık otomatik değişmez, yalnız önerilir');
   assert.ok(top.sonra.GENERIC_TITLE > 0, 'genel başlık önerisi görünür kalır');
+  assert.equal(top.sonra.CONCLUSION_NEW_CLAIM, top.once.CONCLUSION_NEW_CLAIM, '#67: sonuçtaki yeni sayı silinmez'); assert.ok(top.sonra.CONCLUSION_NEW_CLAIM > 0, '#67: uyarı görünür kalır');
 });
 
 /* ================================ G · BOYUT, YOĞUNLUK, KAYNAK ================================ */
@@ -467,7 +470,8 @@ test('G1 5/10/20 asetat (TR/EN): sayı korunur, sonuç kuralı yalnız son aseta
     const h = boy(lang, n), g = kopya(h), t0 = process.hrtime.bigint(), r = F.urKalite(g, lang), ms = Number(process.hrtime.bigint() - t0) / 1e6;
     assert.equal(g.length, n); assert.ok(ms < 20, lang + n + ' ' + ms.toFixed(1) + ' ms');
     g.slice(0, -1).forEach((s, i) => assert.equal(s.bullets.length + (s.bullets.length < h[i].bullets.length ? 1 : 0) >= Math.min(2, h[i].bullets.length), true));
-    assert.ok(r.sonucYeni <= 1, 'sonuç kuralı tek asetat');
+    const hs = new Set(F.sigNums(h[n - 1].bullets.join(' '))), gs = new Set(F.sigNums(g[n - 1].bullets.join(' '))); hs.forEach((v) => assert.ok(gs.has(v), lang + n + ' #67: sonuç sayısı korunur ' + v));
+    assert.ok(r.sonucYeni <= h[n - 1].bullets.length, 'sonuç kuralı yalnız son asetat');
     const kk = kodlar(deste(SEN.find((s) => s.lang === lang).konu, istemciDeste(SEN.find((s) => s.lang === lang).konu, fromResearch({ slides: g }).items)));
     ['TITLE_ECHO', 'DUPLICATE_IMAGE', 'UNLABELED_CHART', 'DUPLICATE_SLIDE', 'OPENING_OFF_TOPIC'].forEach((k) => assert.ok(!kk.some((x) => x.startsWith(k + '@')), lang + n + ' ' + k + ' ' + kk.join(',')));
   }));
@@ -486,6 +490,77 @@ test('G3 kaynaksız ve uyarılı içerik: src boş kalır, warn/why işaretleri 
   assert.deepEqual(d[2].warn.map((w) => d[2].bullets[w]), ['Kaynaksız iddialar dikkatle okunmalı'], 'sonuçta düşen madde warn sırasını kaydırır');
   const it = fromResearch({ slides: d }).items; assert.deepEqual(it[0].warnI, [0, 1]); assert.deepEqual(it[0].src, []);
   assert.ok(!/verified|dogrulan|durum/.test(cut(srv, 'const urKalite = ', 'async function groq')), 'son geçiş doğrulama durumu yazmaz');
+});
+
+/* ================================ K · #67 SONUÇTA YENİ SAYI: SİLME YOK, YALNIZ UYARI ================================ */
+const once3 = () => [L('Uyku ve bellek', ['Uykusuz grup %40 daha az hatırladı', 'Ölçüm 2019 yılında yapıldı'], { src: [1] }), ST('Rakamlarla uyku', [['%62', 'uykulu grubun başarısı']], { src: [2] }),
+  C('Hatırlama oranı (%)', ['Uykulu', 'Uykusuz'], [62, 37.5], '%', ['Fark tek gecede oluştu'], { src: [2] }), L('Isınma dönemi', ['1951–1980 ortalamasına göre 0,2 derece belirsizlik', 'Tablo 412 puanı gösteriyor'], { table: null, src: [3] })];
+const sonL = (b, o) => L('Sonuç ve çıkarımlar', b, Object.assign({ src: [1, 4] }, o));
+/* istemci: aynı içerik, yeni sayılı madde ayrı ul öğesinde (destek bağları öğe düzeyinde) */
+const istemciSon = (yeniEl, src) => [asetat('cover', 'Uyku ve bellek', []), LS('Uyku ve bellek deneyi', ['Uykusuz grup %40 daha az hatırladı', 'Ölçüm 2019 yılında yapıldı']),
+  LS('Deneyin bulguları', ['Uykulu grubun başarısı %62 oldu', 'Fark tek gecede oluştu']),
+  asetat('list', 'Sonuç ve çıkarımlar', [ul('Uyku öğrenmenin parçasıdır'), yeniEl], src ? { src: src } : {})];
+const bul = (d) => { const b = []; istemci.qaKalite(d, b); return b.filter((z) => z.code === 'CONCLUSION_NEW_CLAIM'); };
+const YENI = 'Uykusuzluk yılda 411 milyar dolar kayba yol açıyor';
+test('K1 #67 sonuçta ilk kez geçen KAYNAKLI sayı korunur; uyarı info ve "kaynağa bağlı, henüz doğrulanmadı" der', () => {
+  const d = once3().concat([sonL(['Uyku öğrenmenin parçasıdır', YENI], { src: [1, 4] })]), d0 = kopya(d), r = F.urKalite(d, 'tr');
+  assert.equal(r.sonucYeni, 1); assert.deepEqual(d, d0, 'sunucu geçişi sonuç asetatını değiştirmez');
+  const e = el('ul', { text: YENI, iddia: [{ cid: 'c1', text: YENI, durum: 'unverified', kanit: [{ sid: 's4', pid: 'p1' }] }] }), dk = deste('Uyku ve bellek', istemciSon(e, ['s1', 's4'])), dk0 = kopya(dk);
+  const f = bul(dk); assert.equal(f.length, 1); assert.deepEqual([f[0].severity, f[0].slide, f[0].el, f[0].why], ['info', 4, e.id, istemci.QK_DESTEK.bagli[0]]); assert.deepEqual(dk, dk0, 'istemci denetimi desteyi değiştirmez');
+  const e2 = el('ul', { text: YENI }), f2 = bul(deste('Uyku ve bellek', istemciSon(e2, ['s1']))); assert.equal(f2[0].why, istemci.QK_DESTEK.bagli[0], 'iddia kaydı yoksa asetat kaynağı da "bağlı" sayılır, doğrulandı değil');
+});
+test('K2 #67 sonuçta ilk kez geçen KAYNAKSIZ sayı da korunur ama uyarı "kaynak bağı yok; incelemen gerekir" der', () => {
+  const d = once3().concat([sonL(['Uyku öğrenmenin parçasıdır', YENI], { src: [] })]), d0 = kopya(d), r = F.urKalite(d, 'tr');
+  assert.equal(r.sonucYeni, 1); assert.deepEqual(d, d0); assert.deepEqual(d[4].src, []);
+  const e = el('ul', { text: YENI }), f = bul(deste('Uyku ve bellek', istemciSon(e, undefined)));
+  assert.equal(f.length, 1); assert.equal(f[0].why, istemci.QK_DESTEK.yok[0]); assert.equal(f[0].severity, 'info');
+});
+test('K3 #67 önceki asetatlarda geçen sayılar uyarı üretmez (sunucu ve istemci); biçim farkı (%62 / 62) aynı sayılır', () => {
+  const d = once3().concat([sonL(['Uykusuz grup %40 daha az hatırladı ve bu fark kalıcı', 'Uykulu grubun %62 başarısı 37,5 ile karşılaştırıldı'])]);
+  assert.equal(F.urKalite(d, 'tr').sonucYeni, 0);
+  assert.deepEqual(bul(deste('Uyku ve bellek', istemciSon(ul('Uykulu grubun %62 başarısı %40 farkla korunmalı'), ['s1']))), []);
+});
+test('K4 #67 yıl, tarih aralığı, yüzde ve birimli ölçü: yıl/dönem uyarı vermez, yeni % ve yeni birimli ölçü uyarır; hiçbiri silinmez', () => {
+  const b = ['Ölçüm 2019 yılında tekrarlandı', '1951–1980 dönemi temel alındı', 'Belirsizlik 0,2 derece kaldı', 'Katılım %25 arttı', 'Maliyet 2,4 milyon TL oldu'];
+  const d = once3().concat([sonL(b)]), r = F.urKalite(d, 'tr'); assert.equal(r.sonucYeni, 2, 'yalnız %25 ve 2,4 milyon TL'); assert.deepEqual(d[4].bullets, b);
+  const kk = (t) => bul(deste('Uyku ve bellek', istemciSon(ul(t), ['s1']))).length;
+  assert.deepEqual([kk('Ölçüm 2019 yılında tekrarlandı'), kk('1951–1980 dönemi temel alındı'), kk('Katılım %25 arttı'), kk('Maliyet 2,4 milyon TL oldu')], [0, 0, 1, 1]);
+});
+test('K5 #67 grafik ve tablo değerleri bozulmaz; önceki grafik/tablo/istatistik değeri sonuçta uyarı üretmez', () => {
+  const tb = L('Puan tablosu', ['Gruplar karşılaştırıldı', 'Fark belirgin'], { kind: 'list', table: { headers: ['Grup', 'Puan'], rows: [['Uykulu', '412'], ['Uykusuz', '250']] }, src: [2] });
+  const d = once3().slice(0, 3).concat([tb, sonL(['Uykulu grup 412 puana ulaştı', 'Uykusuz grup 37,5 oranında kaldı', 'Uykulu grubun %62 başarısı belirleyici'])]), d0 = kopya(d), r = F.urKalite(d, 'tr');
+  assert.equal(r.sonucYeni, 0); assert.deepEqual([d[2].chart, d[3].table, d[1].stats], [d0[2].chart, d0[3].table, d0[1].stats]); assert.deepEqual(d, d0);
+});
+test('K6 #67 kaynak, iddia, warn ve why bağları değişmez; sonuçtaki warn dizini aynı maddeyi gösterir', () => {
+  const d = once3().concat([sonL(['Uyku öğrenmenin parçasıdır', YENI, 'Bulgular 2019 yılından beri tekrarlanıyor'], { src: [1, 4], warn: [1], why: { 1: 'sayı kaynakta bulunamadı' }, prov: [[{ n: 1 }], [{ n: 4 }], []] })]);
+  const d0 = kopya(d); F.urKalite(d, 'tr'); const z = d[4];
+  assert.deepEqual([z.src, z.warn, z.why, z.prov], [d0[4].src, d0[4].warn, d0[4].why, d0[4].prov]); assert.equal(z.bullets[z.warn[0]], YENI);
+  const e = el('ul', { text: YENI, warn: [YENI], why: { [YENI]: 'sayı kaynakta bulunamadı' }, iddia: [{ cid: 'c9', text: YENI, durum: 'unverified', kanit: [] }] }), dk = deste('Uyku ve bellek', istemciSon(e, ['s1'])), dk0 = kopya(dk);
+  const f = bul(dk); assert.equal(f[0].why, istemci.QK_DESTEK.uyari[0], 'anlam denetimi işareti önce gelir'); assert.deepEqual(dk, dk0, 'iddia/warn/why/src değişmez'); assert.equal(dk.slides[3].els[2].iddia[0].durum, 'unverified');
+});
+test('K7 #67 ikinci kalite geçişi aynı sonucu verir (sayaç ve deste)', () => {
+  const d = once3().concat([sonL(['Sonuç olarak, uyku öğrenmenin parçasıdır', YENI, 'Katılım %25 arttı'])]); const r1 = F.urKalite(d, 'tr'), d1 = kopya(d), r2 = F.urKalite(d, 'tr');
+  assert.deepEqual(d, d1); assert.equal(r2.sonucYeni, r1.sonucYeni); assert.equal(r1.sonucYeni, 2); assert.equal(d[4].bullets[0], 'Uyku öğrenmenin parçasıdır', 'bağlaç temizliği (#66) sürer');
+});
+test('K8 #67 destek durumu yalnız var olan bağlardan okunur: güncel #50 sonucu aynen, bayat sonuç "bağlı"ya düşer; hiçbir metin sahte doğrulama demez', () => {
+  const kur = (kontrol, bayat) => bul(deste('Uyku ve bellek', istemciSon(el('ul', { text: YENI, iddia: [Object.assign({ cid: 'c2', text: YENI, durum: 'unverified', kanit: [{ sid: 's4', pid: 'p2' }], kontrol }, bayat ? { bayat: 1 } : {})] }), ['s4'])))[0].why;
+  const Q = istemci.QK_DESTEK;
+  assert.equal(kur({ durum: 'supported', guncel: true }), Q.supported[0]); assert.equal(kur({ durum: 'contradicted', guncel: true }), Q.contradicted[0]); assert.equal(kur({ durum: 'unsupported', guncel: true }), Q.unsupported[0]);
+  assert.equal(kur({ durum: 'supported', guncel: false }), Q.bagli[0], 'bayat kontrol sonucu gösterilmez'); assert.equal(kur({ durum: 'supported', guncel: true }, true), Q.bagli[0], 'bayat iddia');
+  assert.equal(kur({ durum: null, kod: 'karisik', guncel: true }), Q.bagli[0]); assert.equal(kur({ durum: 'verified', guncel: true }), Q.bagli[0], 'bilinmeyen durum taşınmaz');
+  ['bagli', 'yok', 'uyari'].forEach((k) => { assert.ok(!/doğrulandı|doğrulanmış|verified(?! yet)|onaylandı/i.test(Q[k][0] + ' ' + Q[k][1].replace('not verified yet', '')), k); });
+  Object.keys(Q).forEach((k) => assert.ok(Q[k][0] && Q[k][1] && Q[k][0] !== Q[k][1], k + ' TR/EN'));
+});
+test('K9 #67 kaynak: sunucu sonuç maddesini silmez; istemci idGuncel ile okur, metin/iddia/durum yazmaz; EN sözlükte; qaIcerik yalnız info', () => {
+  const blok = cut(srv, 'const urKalite = (slides: any[], lang: string) => {', '\n};\n'), sonuc = blok.slice(blok.indexOf('const si = slides.length - 1'), blok.indexOf('const gor = new Set'));
+  assert.ok(!/at\(son|splice|\.bullets\s*=/.test(sonuc), 'sonuç bölümünde silme/atama yok'); assert.match(sonuc, /r\.sonucYeni\+\+/);
+  assert.match(srv, /YALNIZ SAYILIR, silinmez \(#67\)/);
+  const qd = cut(ink, '  var qkDestek = function', '  var qaKalite = function'); assert.match(qd, /idGuncel\(r, kyKayit\(d\)\)/); assert.match(qd, /\^\(supported\|contradicted\|unsupported\)\$/);
+  assert.ok(!/\.(durum|kontrol|text|warn|why|iddia|src)\s*=[^=]/.test(qd), 'qkDestek yazmaz');
+  assert.match(ink, /Object\.keys\(QK_DESTEK\)\.forEach\(function \(c\) \{ ek\[QK_DESTEK\[c\]\[0\]\] = QK_DESTEK\[c\]\[1\]; \}\);/);
+  assert.match(QA_ONERI.CONCLUSION_NEW_CLAIM[0], /otomatik değiştirilmedi/); assert.match(QA_ONERI.CONCLUSION_NEW_CLAIM[1], /Nothing was changed automatically/); assert.equal(ICERIK.CONCLUSION_NEW_CLAIM[0], 'info');
+  const d = deste('Uyku ve bellek', istemciSon(ul(YENI), undefined)), d0 = kopya(d), q = istemci.qaIcerik(d);
+  assert.ok(q.bulgu.some((z) => z.code === 'CONCLUSION_NEW_CLAIM' && z.why === istemci.QK_DESTEK.yok[0])); assert.notEqual(q.durum, 'failed'); assert.deepEqual(d, d0);
 });
 
 /* ================================ H · MALİYET ================================ */

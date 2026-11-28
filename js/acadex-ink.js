@@ -11354,6 +11354,19 @@ var SBX = (function () {
   var QK_BIRIM = /%|‰|[₺$€£¥]|(?:^|[^\p{L}])(?:tl|usd|eur|dolar|avro|euro|lira|bin|milyon|milyar|trilyon|thousand|million|billion|trillion|kg|ton|tonnes?|km|mw|gw|twh|kwh|°c|derece|yüzde|percent|oran\p{L}*|rates?|kişi|people|adet|units?|puan|points?|gün|days?|saat|hours?|dakika|dk|minutes?|saniye|sn|seconds?|ay|months?|yıl\p{L}*|years?)(?![\p{L}])|\([^)]{1,24}\)/iu;
   var qkSay = function (t) { return (String(t || '').match(/%?\d+(?:[.,]\d+)*%?/g) || []).filter(function (x) { var y = x.replace(/%/g, ''); return !/^(1[5-9]|20)\d{2}$/.test(y) && (/[.,%]/.test(x) || y.length >= 3); })
     .map(function (x) { return x.replace(/%/g, '').replace(/,/g, '.') + (x.indexOf('%') >= 0 ? '%' : ''); }); };
+  /* #67: CONCLUSION_NEW_CLAIM yanında var olan bağlardan destek durumu (yalnız okur, karar vermez): anlam denetimi işareti (e.warn) >
+     güncel #50 kanıt kontrolü sonucu (idGuncel) > kaynağa bağlı ama kontrol edilmemiş (#49 kanıt parçası ya da asetat src) > bağ yok.
+     "Kaynağa bağlı" doğrulandı demek değildir; hiçbiri silme ya da değiştirme gerekçesi değildir. */
+  var QK_DESTEK = { uyari: ['anlam denetimi bu sayıyı işaretledi', 'the meaning check flagged this figure'], supported: ['kanıt kontrolü: kaynak parçası destekliyor', 'evidence check: a source excerpt supports it'],
+    contradicted: ['kanıt kontrolü: kaynakla çelişiyor', 'evidence check: it conflicts with the source'], unsupported: ['kanıt kontrolü: bakılan kaynaklarda yok', 'evidence check: not found in the sources checked'],
+    bagli: ['kaynağa bağlı, henüz doğrulanmadı', 'linked to a source, not verified yet'], yok: ['kaynak bağı yok; incelemen gerekir', 'no source link; needs your review'] };
+  var qkDestek = function (d, sl, e, line) {
+    var n = kyNorm(line); if (!e) return 'yok';
+    if (arr(e.warn).some(function (w) { return kyNorm(w) === n; })) return 'uyari';
+    var r = arr(e.iddia).filter(function (x) { return x && !x.bayat && kyNorm(x.text) === n; })[0];
+    if (r && r.kontrol && /^(supported|contradicted|unsupported)$/.test(r.kontrol.durum) && idGuncel(r, kyKayit(d))) return r.kontrol.durum;
+    return (r && arr(r.kanit).length) || arr(sl && sl.src).length ? 'bagli' : 'yok';
+  };
   var qaKalite = function (d, bulgu) {
     var S = [], bas = d && typeof d.title === 'string' ? d.title : '';
     var add = function (c, n, el) { bulgu.push({ code: c, severity: ICERIK[c][0], slide: n, el: el || null }); };
@@ -11397,7 +11410,8 @@ var SBX = (function () {
         y.satir.forEach(function (l) { var k = qaKok(l.t); if (k.length >= 4) onceK.push(k); });
       });
       var yeni = son.satir.filter(function (l) { return qkSay(l.t).some(function (v) { return !once[v] && !once[v.replace(/%$/, '')] && !once[v + '%']; }); })[0];
-      if (yeni) add('CONCLUSION_NEW_CLAIM', son.n, yeni.el);
+      if (yeni) { var ysl = d.slides[son.n - 1], ye = arr(ysl.els).filter(function (e) { return e && e.id === yeni.el; })[0];
+        bulgu.push({ code: 'CONCLUSION_NEW_CLAIM', severity: ICERIK.CONCLUSION_NEW_CLAIM[0], slide: son.n, el: yeni.el || null, why: QK_DESTEK[qkDestek(d, ysl, ye, yeni.t)][0] }); }      /* #67: madde silinmez; destek durumu why satırında */
       var ayni = son.satir.filter(function (l) { var k = qaKok(l.t); return k.length >= 4 && onceK.some(function (o) { return k.filter(function (w) { return o.indexOf(w) >= 0; }).length / k.length >= 0.8; }); }).length;
       if (son.satir.length >= 2 && ayni >= Math.ceil(son.satir.length / 2)) add('CONCLUSION_REPEAT', son.n);
     }
@@ -11521,7 +11535,7 @@ var SBX = (function () {
     DUPLICATE_IMAGE: ['Görsellerden birini değiştir ya da kaldır; ilgisiz görsel yerine yazı düzeni daha temizdir.', 'Change or remove one of the images; a text layout is cleaner than an unrelated picture.'],
     UNLABELED_CHART: ['Grafiğin başlığına ölçtüğü büyüklüğü ve birimini yaz (ör. “Enflasyon (%), 2020–2024”).', 'Add the quantity and unit to the chart title (e.g. “Inflation (%), 2020–2024”).'],
     OPENING_OFF_TOPIC: ['Açılış asetatında konuyu ve sunumun amacını söyle.', 'State the topic and the purpose of the talk on the opening slide.'],
-    CONCLUSION_NEW_CLAIM: ['Sonuçta yeni sayı verme; bu bilgiyi önceki bir asetata taşı ya da kaynağıyla kontrol et.', 'Do not introduce new figures in the conclusion; move it to an earlier slide or check it against its source.'],
+    CONCLUSION_NEW_CLAIM: ['Bu sayı sonuçta ilk kez geçiyor; kaynağıyla kontrol et, istersen önceki bir asetata taşı. İçerik otomatik değiştirilmedi.', 'This figure first appears in the conclusion; check it against its source and, if you like, move it to an earlier slide. Nothing was changed automatically.'],
     CONCLUSION_REPEAT: ['Sonuç maddelerini önceki asetatları tekrar etmeden, açılıştaki soruya yanıt verecek biçimde yeniden yaz.', 'Rewrite the conclusion so it answers the opening question instead of repeating earlier slides.'],
     LOW_CONTRAST: ['Yazı rengini ya da asetatın zeminini değiştir; şablon renkleri kendiliğinden değiştirilmez.', 'Change the text colour or the slide background; theme colours are never changed automatically.'],
     HIERARCHY_INVERTED: ['Başlığı büyüt ya da gövde yazısını küçült; başlık asetatın en büyük yazısı olmalı.', 'Enlarge the title or shrink the body text; the title should be the largest text on the slide.'],
@@ -11756,6 +11770,7 @@ var SBX = (function () {
     Object.keys(ICERIK).forEach(function (c) { ek[ICERIK[c][1]] = ICERIK[c][2]; });
     Object.keys(KALITE_EN).forEach(function (c) { ek[KALITE_TR[c]] = KALITE_EN[c]; });
     Object.keys(QA_ONERI).forEach(function (c) { ek[QA_ONERI[c][0]] = QA_ONERI[c][1]; }); ek[QA_GENEL[0]] = QA_GENEL[1];
+    Object.keys(QK_DESTEK).forEach(function (c) { ek[QK_DESTEK[c][0]] = QK_DESTEK[c][1]; });      /* #67 */
     Object.keys(ek).forEach(function (k) { if (A[k] == null) A[k] = ek[k]; });
   };
   /* pencere durumu: süzgeç, seçili bulgu, açık önizleme, son onarım (deste değil; yalnız bu oturumun ekranı) */

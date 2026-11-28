@@ -707,7 +707,8 @@ const urStoryAuto = (topic: string, talimat: string): string => { const t = `${t
    dolgu: bilgi taşımayan kalıp cümle ("günümüzde giderek önem kazanmaktadır", "plays a crucial role") — sayısı yoksa,
      kalıp çıkınca 4 kökten azı kalıyorsa ve listede en az 2 madde kalırsa atılır; madde başındaki "Sonuç olarak," silinir.
    sonucYeni: son asetat (istem onu sonuç ister; dropRepeats/dropEchoes onu atlıyor) liste ise önceki asetatlarda geçmeyen
-     ayırt edici sayı (sigNums: yıl hariç) taşıyan madde atılır; en az 2 madde kalmalı. Yeni iddia sonuca girmez, doğrulanmış olsa da.
+     ayırt edici sayı (sigNums: yıl hariç) taşıyan madde YALNIZ SAYILIR, silinmez (#67): önceki asetatta geçmemek kaynaksız ya da
+     yanlış demek değildir. Uyarı istemcide CONCLUSION_NEW_CLAIM (info, destek durumuyla); karar kullanıcının.
    gorselCift: aynı görsel sorgusu/varlığı iki asetatta — ikincisi boşalır (alakasız tekrar yerine temiz yazı düzeni).
    ciftBaslik / genel: yalnız sayılır (başlık deterministik yeniden yazılamaz; istemci qaKalite önerir). */
 const UR_DOLGU = /(?:günümüz(?:de|ün|dünyasında)[^.]{0,60}?(?:giderek |gittikçe )?önem kazan\p{L}*|büyük (?:bir )?önem taşı\p{L}*|(?:çok|son derece|oldukça) önemli(?:dir| bir (?:konudur|yer tutar))|hayati (?:bir )?(?:önem|rol)\p{L}*(?: (?:oyna|taşı)\p{L}*)?|kritik (?:bir )?rol oyna\p{L}*|vazgeçilmez bir parçası\p{L}*|plays? an? (?:crucial|vital|key|pivotal|important|significant) role|in today'?s (?:world|fast-paced world|modern world|society)|(?:is|are) (?:very|extremely|increasingly) important|it is (?:important|essential|worth) (?:to note|noting)|cannot be overstated)/iu;
@@ -731,7 +732,7 @@ const urKalite = (slides: any[], lang: string) => {
   const si = slides.length - 1, son: any = slides[si];
   if (si >= 2 && son && son.kind === "list" && Array.isArray(son.bullets)) {
     const once = new Set<string>(); slides.slice(0, si).forEach((x: any) => [x.title, ...(x.bullets || []), ...(x.stats || []).map((y: any) => `${y.value} ${y.label}`), ...((x.chart && x.chart.values) || []).map(String), ...((x.table && x.table.rows) || []).flat()].forEach((t: string) => sigNums(String(t)).forEach((v) => once.add(v))));
-    for (let i = son.bullets.length - 1; i >= 0 && son.bullets.length > 2; i--) { const v = sigNums(son.bullets[i]); if (v.length && v.some((x) => !once.has(x))) { at(son, i); r.sonucYeni++; } }
+    son.bullets.forEach((b: string) => { const v = sigNums(String(b || "")); if (v.length && v.some((x) => !once.has(x))) r.sonucYeni++; });      /* #67: tespit, silme yok */
   }
   const gor = new Set<string>();
   slides.forEach((s: any) => { const im = s.image; if (!im) return; const ks = [im.entity ? "e:" + im.entity.toLocaleLowerCase("en") : "", im.q ? "q:" + kok5(im.q).sort().join(" ") : ""].filter((x) => x && x.length > 2);
