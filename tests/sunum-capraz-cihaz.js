@@ -68,10 +68,10 @@ if (!CHROME) {
         const n0 = H.LOG.length, y0 = H.YAZIM.length, sl0 = SL(), u0 = P().updated_at, snap0 = JSON.stringify(P().share_snapshot || null);
         if (ozel === 'araya') H.AYAR.araya = () => H.cKaydet('MADDE-C');
         H.AYAR.hata = ozel === 'hata';
-        const r = prof === 'V' ? await kos(mod + ad + '.html', mod + 'V' + ad, sayfaV(port, P().share_token)) : await kos(mod + ad + '.html', mod + prof, sayfa(font, port, ad === 'A3' && mod === 'gecik' ? 3000 : 0, govde));
+        const r = prof === 'V' ? await kos(mod + ad + '.html', mod + 'V' + ad, sayfaV(port, H.tok()))      /* #59: belirteç korumalı tabloda */ : await kos(mod + ad + '.html', mod + prof, sayfa(font, port, ad === 'A3' && mod === 'gecik' ? 3000 : 0, govde));
         H.AYAR.hata = false; H.AYAR.araya = null;
-        const log = H.LOG.slice(n0).filter((x) => x.op && x.op !== 'select');
-        OUT[ad] = Object.assign(r, { yazmalar: log.map((x) => x.t + ':' + x.op + (x.keys ? '[' + x.keys.sort().join(',') + ']' : '') + (x.f.includes('updated_at') ? '?surum' : '')), yazim: H.YAZIM.slice(y0),
+        const log = H.LOG.slice(n0).filter((x) => (x.op && x.op !== 'select') || /^presentation_(save_atomic|share_set|share_revoke)$/.test(x.rpc || ''));      /* #59: deste kaydı ve paylaşım RPC ile */
+        OUT[ad] = Object.assign(r, { yazmalar: log.map((x) => x.rpc ? 'rpc:' + x.rpc : x.t + ':' + x.op + (x.keys ? '[' + x.keys.sort().join(',') + ']' : '') + (x.f.includes('updated_at') ? '?surum' : '')), yazim: H.YAZIM.slice(y0),
           slaytDegisti: SL() !== sl0, slayt: SL(), snapDegisti: JSON.stringify(P().share_snapshot || null) !== snap0, snap: JSON.stringify(P().share_snapshot || null), snapSurum: (P().share_snapshot || {}).surum || null,
           icerikSurum: (H.DB.presentation_slides.find((x) => x.presentation_id === P().id && x.order_index === 0) || { content: {} }).content.surum || null, u0, u1: P().updated_at });
       }
@@ -100,12 +100,12 @@ if (!CHROME) {
     assert.ok(has(R.V1.metin, 'MADDE-A2'), 'izleyici güncel içeriği görmeli');
   });
   X('X3 görüntü yenilemesi presentation_slides\'a dokunmaz; içerik sürümü değişmez (updated_at tetikleyiciyle değişir)', (R) => {
-    ['B1', 'B3', 'B5'].forEach((ad) => { assert.equal(R[ad].slaytDegisti && ad !== 'B3', false, ad + ': asetatlar değişti'); assert.ok(!R[ad].yazmalar.some((y) => /^presentation_slides:/.test(y)), ad + ': ' + R[ad].yazmalar.join(' ')); });
+    ['B1', 'B3', 'B5'].forEach((ad) => { assert.equal(R[ad].slaytDegisti && ad !== 'B3', false, ad + ': asetatlar değişti'); assert.ok(!R[ad].yazmalar.some((y) => /^presentation_slides:|^rpc:presentation_save_atomic/.test(y)), ad + ': ' + R[ad].yazmalar.join(' ')); });
     assert.notEqual(R.B1.u1, R.B1.u0, 'tablo tetikleyicisi updated_at\'i değiştirir (bilinen sınır)');
   });
   X('X4 A eski yerel kopyayla (işaretli) yeniden açılır — liste geç gelse bile — hesaba normal kayıt yapmaz, B\'nin içeriği korunur', (R) => {
     assert.ok(has(R.B2.slayt, 'MADDE-B2'));
-    assert.ok(!R.A3.yazmalar.some((y) => /^presentation_slides:|slide_count/.test(y)), R.A3.yazmalar.join(' ')); assert.equal(R.A3.slaytDegisti, false); assert.ok(has(R.A3.slayt, 'MADDE-B2'), 'B\'nin içeriği hesapta kalmalı');
+    assert.ok(!R.A3.yazmalar.some((y) => /^presentation_slides:|slide_count|^rpc:presentation_save_atomic/.test(y)), R.A3.yazmalar.join(' ')); assert.equal(R.A3.slaytDegisti, false); assert.ok(has(R.A3.slayt, 'MADDE-B2'), 'B\'nin içeriği hesapta kalmalı');
     assert.ok(has(R.V2.metin, 'MADDE-B2'));
   });
   X('X5 yenileme sırasında başka cihaz kaydeder: eski görüntü yazılmaz; güncel sürüm okunur, sığdırılır, yeniden denenir', (R) => {
@@ -123,11 +123,11 @@ if (!CHROME) {
     assert.ok(has(R.V4.metin, 'MADDE-A5'));
   });
   X('X8 normal paylaşım ve kayıt: güncel görüntü normal kayıtla yazılır; içerikte sürüm, işaret yalnız atlanınca', (R) => {
-    assert.ok(R.A1.yazmalar.some((y) => /share_snapshot,share_token/.test(y))); assert.ok(R.B2.yazim.some((x) => x.kaynak === 'push' && has(x.metin, 'MADDE-B2')), 'B artık paylaşımı bilir: düzenlemesi görüntüyü de yeniler');
+    assert.ok(R.A1.yazmalar.includes('rpc:presentation_share_set'), R.A1.yazmalar.join(' '));      /* #59: belirteci sunucu üretir */ assert.ok(R.B2.yazim.some((x) => x.kaynak === 'push' && has(x.metin, 'MADDE-B2')), 'B artık paylaşımı bilir: düzenlemesi görüntüyü de yeniler');
     assert.ok(!has(R.B2.slayt, '"snapBekle":1')); assert.equal(R.B2.snapSurum, R.B2.icerikSurum);
   });
   X('X11 eski yerel kopya (işaretli) ve hesapta başka bekleyen içerik: eski kopyadan görüntü yazılmaz, asetatlara dokunulmaz', (R) => {
-    assert.ok(has(R.Q1.slayt, 'MADDE-Q') && has(R.Q1.slayt, 'MADDE-P')); assert.ok(!R.P2.yazmalar.some((y) => /^presentation_slides:|slide_count/.test(y)), R.P2.yazmalar.join(' ')); assert.equal(R.P2.slaytDegisti, false);
+    assert.ok(has(R.Q1.slayt, 'MADDE-Q') && has(R.Q1.slayt, 'MADDE-P')); assert.ok(!R.P2.yazmalar.some((y) => /^presentation_slides:|slide_count|^rpc:presentation_save_atomic/.test(y)), R.P2.yazmalar.join(' ')); assert.equal(R.P2.slaytDegisti, false);
     R.P2.yazim.forEach((x) => assert.ok(has(x.metin, 'MADDE-Q'), 'eski kopyadan görüntü yazıldı')); assert.ok(R.P2.sonra.metin.includes('MADDE-P'));
     if (!has(R.V5.metin, 'MADDE-Q')) assert.ok(!has(R.V5.metin, 'MADDE-P') || R.P2.yazim.length === 0, 'izleyici ya eski geçerli görüntüyü ya güncel içeriği görmeli');
   });
@@ -135,9 +135,9 @@ if (!CHROME) {
   test('X10 kaynak: açılış kaydetmez; yenileme yalnız share_snapshot; var olan destede satır asetatlardan sonra; fetchDeck paylaşım ve işaret okur', () => {
     const i = ink.indexOf('  var yaziUyum = function () {'), yu = ink.slice(i, ink.indexOf('\n  };\n', i));
     assert.ok(!/dirty\(\)|saveNow\(\)|store\.push/.test(yu));
-    assert.ok(ink.includes("var sh = await c.from('presentations').select('share_token').eq('id', m.dbId).maybeSingle(); if (!sh.error && sh.data && sh.data.share_token) d.share = sh.data.share_token;"));
+    assert.ok(ink.includes("if (!m.ortak || m.ortak === 'owner') { var sh = await c.rpc('presentation_share_get', { p_presentation: m.dbId }); if (!sh.error && sh.data) d.share = sh.data; }"));      /* #59 */
     assert.ok(ink.includes('if (c0 && c0.snapBekle) d.snapBekle = 1;'));
-    assert.ok(ink.includes('rows[0].content.surum = surum; if (!sn && d.share && d.dbId) rows[0].content.snapBekle = 1;'));
+    assert.ok(ink.includes('if (!sn && d.share && d.dbId) rows[0].content.snapBekle = 1;')); assert.ok(ink.includes("await c.rpc('presentation_save_atomic', {")); assert.ok(!/content\.surum = /.test(ink));      /* #59: içerik sürümünü sunucu yazar */
     /* Phase 2 (#20): yalnız sunum-research edge function'ı değişebilir; migration, RPC ve öteki fonksiyonlar değişmez */
     let st = ''; try { st = require('node:child_process').execFileSync('git', ['status', '--porcelain', '--untracked-files=all', '--', 'supabase'], { cwd: ROOT }).toString(); } catch (e) { st = 'git yok'; }
     const degisen = st.split('\n').filter(Boolean).map((l) => l.slice(3));

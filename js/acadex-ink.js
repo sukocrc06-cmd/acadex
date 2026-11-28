@@ -6490,7 +6490,7 @@ var SBX = (function () {
   var W = 960, H = 540;
 
   /* toast */
-  var toast = Q('[data-toast]'), toastT = Q('[data-toast-t]'), toastB = Q('[data-toast-b]'), toastA = Q('[data-toast-a]'), tT = 0, undoFn = null;
+  var toast = Q('[data-toast]'), toastT = Q('[data-toast-t]'), toastB = Q('[data-toast-b]'), toastA = Q('[data-toast-a]'), tT = 0, undoFn = null, cakismaSon = null;
   LY.appendChild(toast);
   var say = function (t, undo, href, label) {
     toastT.textContent = t; undoFn = undo || null; toastB.hidden = !undo;
@@ -6498,7 +6498,7 @@ var SBX = (function () {
     toast.hidden = false; clearTimeout(tT); tT = setTimeout(function () { toast.hidden = true; undoFn = null; }, 5600);
   };
   toastB.addEventListener('click', function () { if (undoFn) undoFn(); toast.hidden = true; undoFn = null; });
-  toastA.addEventListener('click', function (e) { var h = toastA.getAttribute('href') || ''; if (h === '#sx-yazi-tipi') { e.preventDefault(); toast.hidden = true; yaziTipiTekrar(); return; } if (h === '#sx-tasma') { e.preventDefault(); toast.hidden = true; if (tasmaGit.length) go(tasmaGit[0] - 1); return; } if (h.charAt(0) === '#' && typeof switchDashboardView === 'function') { e.preventDefault(); toast.hidden = true; switchDashboardView(h.slice(1)); } });
+  toastA.addEventListener('click', function (e) { var h = toastA.getAttribute('href') || ''; if (h === '#sx-yazi-tipi') { e.preventDefault(); toast.hidden = true; yaziTipiTekrar(); return; } if (h === '#sx-tasma') { e.preventDefault(); toast.hidden = true; if (tasmaGit.length) go(tasmaGit[0] - 1); return; } if (h === '#sx-cakisma') { e.preventDefault(); toast.hidden = true; if (cakismaSon) openDeck(cakismaSon, true); return; } if (h.charAt(0) === '#' && typeof switchDashboardView === 'function') { e.preventDefault(); toast.hidden = true; switchDashboardView(h.slice(1)); } });
   /* Şablon yazısı yüklenemedi (P1): kurtarılabilir bildirim; "Yeniden dene" yüklemeyi baştan çalıştırır, başarırsa yeniden sığdırır. */
   var yaziTipiUyar = function () { say('Şablon yazı tipi yüklenemedi; varsayılan yazı tipiyle gösteriliyor.', null, '#sx-yazi-tipi', 'Yeniden dene'); };
   /* Yazı doğrulaması bitti: yeniden sığdırma tek yoldan, yaziSonra → yaziUyum üzerinden yapılır (çift sığdırma yok). */
@@ -9664,16 +9664,17 @@ var SBX = (function () {
     var r = await I.c.from('presentation_comments').insert(row); return r.error ? { ok: false, hata: ibHata(r.error) } : { ok: true };
   };
   var ibCoz = async function (id, coz) { var I = ibIstemci(); if (I.hata) return { ok: false, hata: I.hata }; var r = await I.c.rpc('comment_resolve', { p_id: id, p_cozuldu: !!coz }); return r.error ? { ok: false, hata: ibHata(r.error) } : { ok: true }; };
-  /* çakışma: ortak destede hesaptaki içerik sürümü bu cihazın bildiğinden farklıysa yazılmaz; yerel iş "çakışma kopyası" olarak ayrı desteye
-     kaydedilir, hesaptaki korunur (ikisi de kalır). Denetim ile yazım arasında kısa bir pencere kalır (TOCTOU; raporda). */
-  var ibCakisma = async function (c, d) {
-    var m = store.meta(d.id); if (!m || !m.ortak || !d.dbId) return false;
-    var r = await c.from('presentation_slides').select('surum:content->>surum').eq('presentation_id', d.dbId).eq('order_index', 0).maybeSingle(); if (r.error) throw r.error;
-    var uzak = (r.data && r.data.surum) || null; if (uzak === (m.surum || null)) return false;
+  /* çakışma: hesaptaki içerik sürümü bu cihazın bildiğinden farklıysa yazılmaz. #59 (28.11.2026): bunu artık sunucu söyler
+     (presentation_save_atomic; kilit + sürüm denetimi + yazım aynı işlemde, ön okuma yok). Yerel iş "çakışma kopyası" olarak ayrı desteye
+     kaydedilip açılır (yereli kopya olarak tut); hesaptaki sürüm değişmez, bildirimdeki düğme onu açar (en son sürümü yükle).
+     Kopya kaydedilemezse hiçbir şey açılmaz: yerel iş ve bekleyen işareti bu destede kalır. */
+  var ibCakisma = function (d, m) {
+    m = m || store.meta(d.id); if (!m || !d.dbId) return false;
     var k = clone(d); k.id = uid(); k.dbId = null; delete k.share; delete k.snapBekle; k.title = (String(d.title || pqT('Adsız sunum', 'Untitled')) + ' ' + pqT('(çakışma kopyası)', '(conflict copy)')).slice(0, 140); k.updated = Date.now();
-    if (S(store.k('d.' + k.id), k, kaliciJSON)) { store.list.unshift({ id: k.id, dbId: null, title: k.title, n: k.slides.length, updated: k.updated, bekleyen: 1 }); delete m.bekleyen; m.updated = 0; store.putList(); }
-    say(pqT('Bu sunum başka biri tarafından da değiştirildi. Senin değişikliklerin “çakışma kopyası” olarak ayrı kaydedildi; hesaptaki sürümün üzerine yazılmadı.', 'Someone else changed this presentation too. Your changes were saved separately as a “conflict copy”; the account version was not overwritten.'));
-    setTimeout(function () { if (deck.id === m.id) openDeck(m.id, true); paintDecks(); }, 0);
+    if (!S(store.k('d.' + k.id), k, kaliciJSON)) { say(pqT('Bu sunum başka bir yerde de değişti; hesaptaki sürümün üzerine yazılmadı. Çakışma kopyası kaydedilemedi (tarayıcı alanı dolu): değişikliklerin bu destede duruyor.', 'This presentation was changed elsewhere too; the account version was not overwritten. The conflict copy could not be saved (browser storage full): your changes stay in this deck.')); return true; }
+    store.list.unshift({ id: k.id, dbId: null, title: k.title, n: k.slides.length, updated: k.updated, bekleyen: 1 }); delete m.bekleyen; m.updated = 0; store.putList(); cakismaSon = m.id;
+    setTimeout(function () { if (deck.id === m.id) openDeck(k.id); paintDecks(); }, 0);
+    say(pqT('Bu sunum başka bir yerde de değişti; hesaptaki sürümün üzerine yazılmadı. Senin değişikliklerin “çakışma kopyası” olarak kaydedildi ve açıldı.', 'This presentation was changed elsewhere too; the account version was not overwritten. Your changes were saved and opened as a “conflict copy”.'), null, '#sx-cakisma', pqT('Hesaptaki son sürümü aç', 'Open latest version'));
     return true;
   };
   /* ortak deste açılmadan önce rol yeniden sorulur: erişim kesildiyse hesaptan boş deste çekilip yerel kopyanın üzerine yazılmaz */
@@ -13599,9 +13600,9 @@ var SBX = (function () {
     var n = snapDeneme[d.id] = (snapDeneme[d.id] || 0) + 1; if (n > 3) return null;
     var yerel = function () { delete d.snapBekle; S(store.k('d.' + d.id), d, kaliciJSON); }, okunan = null;
     snapUcus = (async function () {
-      var p = await c.from('presentations').select('updated_at,share_token,surum:share_snapshot->>surum').eq('id', d.dbId).maybeSingle();
+      var p = await c.from('presentations').select('updated_at,shared_at,surum:share_snapshot->>surum').eq('id', d.dbId).maybeSingle();
       if (p.error) return 'hata';
-      if (!p.data || !p.data.share_token) return 'paylasimYok';
+      if (!p.data || !p.data.shared_at) return 'paylasimYok';      /* #59: belirteç korumalı tabloda; paylaşım işareti shared_at */
       var r = await c.from('presentation_slides').select('content,speaker_notes').eq('presentation_id', d.dbId).order('order_index', { ascending: true });
       if (r.error) return 'hata';
       var K = r.data && r.data[0] && r.data[0].content && r.data[0].content.surum; okunan = r.data;
@@ -13626,7 +13627,6 @@ var SBX = (function () {
     return snapUcus;
   };
   var snapKur = function (d) { var T = d.tema; return { v: 1, fonts: T ? [T.hf, T.bf].filter(Boolean) : [], slides: d.slides.map(function (s) { return { bg: s.bg || 'clear', st: temaSty(s), dk: T && T.dark && s.bg !== 'navy' ? 1 : 0, html: (zeminKoyu = koyuMu(s), temaDekor(s).concat(mkPay(d, s.els), temaAlt(s)).map(function (e) { return elHTML(e, false); }).join('')) }; }) }; zeminKoyu = 0; };
-  var newToken = function () { var a = new Uint8Array(24); crypto.getRandomValues(a); return btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   var shDlg = Q('[data-sharedlg]'), shFrom = null;
   var shLink = function (t) { return location.origin + '/izle.html?k=' + t; };
   var shPaint = function (state, msg) {
@@ -13645,25 +13645,25 @@ var SBX = (function () {
     shPaint('busy', 'kontrol ediliyor…');
     try {
       await shReady();
-      var r = await sbc().from('presentations').select('share_token').eq('id', deck.dbId).maybeSingle(); if (r.error) throw r.error;
-      deck.share = (r.data && r.data.share_token) || null; saveNow();
+      var r = await sbc().rpc('presentation_share_get', { p_presentation: deck.dbId }); if (r.error) throw r.error;      /* #59: belirteç yalnız sahibe, RPC ile */
+      deck.share = r.data || null; saveNow();
       shPaint('', deck.share ? 'Bu sunum paylaşımda. Bağlantıyı kopyalayıp gönderebilirsin.' : 'Bu sunum henüz paylaşılmadı.');
       (deck.share ? Q('[data-sh-copy]', shDlg) : Q('[data-sh-on]', shDlg)).focus();
-    } catch (e) { console.warn('acadex-sunum: paylaşım', e); shPaint('', MISSING(e) ? 'Paylaşım özelliği henüz veritabanında açık değil.' : String(e.message || e)); }
+    } catch (e) { console.warn('acadex-sunum: paylaşım', e && e.code); shPaint('', MISSING(e) ? 'Paylaşım özelliği henüz veritabanında açık değil.' : e && e.code === '42501' ? 'Paylaşım bağlantısını yalnız sunumun sahibi görür ve yönetir.' : String(e.message || e)); }      /* #59: düzenleyici/inceleyici belirteci göremez */
   });
   Q('[data-sh-on]', shDlg).addEventListener('click', async function () {
     shPaint('busy', 'bağlantı oluşturuluyor…');
     try {
-      await shReady(); await yaziHazirSoz(); var t = newToken(), sn = snapOf(deck);
+      await shReady(); await yaziHazirSoz(); var sn = snapOf(deck);
       if (!sn) { yaziTipiUyar(); throw new Error('şablon yazı tipi bu cihazda yüklenemedi, görüntü taşabilirdi. Bildirimdeki “Yeniden dene” ile yazı tipini yükleyip tekrar paylaş.'); }
-      var r = await sbc().from('presentations').update({ share_token: t, share_snapshot: sn, shared_at: new Date().toISOString() }).eq('id', deck.dbId); if (r.error) throw r.error;
-      deck.share = t; saveNow(); shPaint('', 'Bağlantı hazır. Kopyalayıp hocana ya da arkadaşına gönder.'); Q('[data-sh-copy]', shDlg).focus();
-    } catch (e) { console.warn('acadex-sunum: paylaş', e); shPaint('', 'Bağlantı oluşturulamadı: ' + String(e.message || e)); }
+      var r = await sbc().rpc('presentation_share_set', { p_presentation: deck.dbId, p_snapshot: sn, p_yenile: false }); if (r.error) throw r.error;      /* #59: belirteci sunucu üretir */
+      if (!r.data) throw new Error('bağlantı alınamadı'); deck.share = r.data; saveNow(); shPaint('', 'Bağlantı hazır. Kopyalayıp hocana ya da arkadaşına gönder.'); Q('[data-sh-copy]', shDlg).focus();
+    } catch (e) { console.warn('acadex-sunum: paylaş', e && e.code); shPaint('', e && e.code === '42501' ? 'Bağlantıyı yalnız sunumun sahibi oluşturabilir.' : 'Bağlantı oluşturulamadı: ' + String(e.message || e)); }
   });
   Q('[data-sh-off]', shDlg).addEventListener('click', async function () {
     shPaint('busy', 'paylaşım kapatılıyor…');
-    try { var r = await sbc().from('presentations').update({ share_token: null, share_snapshot: null, shared_at: null }).eq('id', deck.dbId); if (r.error) throw r.error; deck.share = null; saveNow(); shPaint('', 'Paylaşım kapandı; eski bağlantı artık açılmaz.'); Q('[data-sh-on]', shDlg).focus(); }
-    catch (e) { shPaint('', 'Kapatılamadı: ' + String(e.message || e)); }
+    try { var r = await sbc().rpc('presentation_share_revoke', { p_presentation: deck.dbId }); if (r.error) throw r.error; deck.share = null; saveNow(); shPaint('', 'Paylaşım kapandı; eski bağlantı artık açılmaz.'); Q('[data-sh-on]', shDlg).focus(); }
+    catch (e) { shPaint('', e && e.code === '42501' ? 'Paylaşımı yalnız sunumun sahibi kapatabilir.' : 'Kapatılamadı: ' + String(e.message || e)); }
   });
   Q('[data-sh-copy]', shDlg).addEventListener('click', function () {
     var inp = Q('[data-sh-link]', shDlg), done = function () { Q('[data-sh-note]', shDlg).textContent = 'Bağlantı kopyalandı.'; };
@@ -13743,8 +13743,8 @@ var SBX = (function () {
       store.busy = true; setCloud('hesabına yazılıyor…');
       var u0 = d.updated;
       try {
-        var row = { title: (d.title || 'Adsız sunum').slice(0, 140), theme: 'ink', slide_count: d.slides.length, language: d.lang || 'tr', source_type: d.source || 'blank', updated_at: new Date().toISOString() };
-        var sn = d.share && d.dbId ? snapOf(d) : null, surum = uid(); if (sn) { sn.surum = surum; row.share_snapshot = sn; } else if (d.share && d.dbId) d.snapBekle = 1;      /* görüntü yoksa hesaptaki son geçerli görüntü kalır */
+        var row = { title: (d.title || 'Adsız sunum').slice(0, 140), language: d.lang || 'tr', source_type: d.source || 'blank' };      /* #59: sahip, tema, asetat sayısı, zaman ve sürümü sunucu yazar */
+        var sn = d.share && d.dbId ? snapOf(d) : null; if (sn) row.share_snapshot = sn; else if (d.share && d.dbId) d.snapBekle = 1;      /* görüntü yoksa hesaptaki son geçerli görüntü kalır */
         /* Kalite: yönetmen 0-100 puan ve sorun listesi döndürüyordu ama hiçbir
            yere yazılmıyordu; quality_score sütunu bu yüzden hep boştu (13.11.2026). */
         if (d.quality && typeof d.quality.score === 'number') { row.quality_score = Math.max(0, Math.min(100, Math.round(d.quality.score))); row.quality_report = d.quality; }
@@ -13753,35 +13753,36 @@ var SBX = (function () {
         /* Phase 5: görsel denetimin kısa özeti (.gorsel) yalnız zaten yapılan bu kayda eklenir; ayrı kayıt ya da yeniden ölçüm yok */
         if (row.quality_report && row.quality_report !== d.quality) { var gq = gorselOzet(d); if (gq) row.quality_report.gorsel = gq; }
         if (isUuid(d.sourceId)) row.source_id = d.sourceId;
-        var yeniSatir = !d.dbId; if (!yeniSatir && (await ibCakisma(c, d))) throw new Error('cakisma');      /* #58: ortak destede sessiz üzerine yazma yok */
-        if (yeniSatir) { row.user_id = u.id; var r = await c.from('presentations').insert(row).select('id').single(); if (r.error) throw r.error; d.dbId = r.data.id; }
-        var del = await c.from('presentation_slides').delete().eq('presentation_id', d.dbId); if (del.error) throw del.error;
-        if (d.slides.length) {
-          d.slides.forEach(iddiaTazele);
-          var rows = d.slides.map(function (sl, i) {
-            return { presentation_id: d.dbId, order_index: i, title: (titleOf(sl) || '').slice(0, 200), speaker_notes: sl.notes || '', layout_type: LT[sl.lay] || 'title-content',
-              content: Object.assign({ ink: 1, id: sl.id, lay: sl.lay || null, v: sl.v || 0, bg: sl.bg || 'clear', els: JSON.parse(JSON.stringify(sl.els, kaliciJSON)), text: bodyOf(sl) }, sl.gorsel ? { gorsel: sl.gorsel } : {}, kySrc(sl)) };      /* #49: asetatın kaynak bağları (sid) */      /* asıl boyutlar (kaliciJSON); görsel ipucu ve sonucu (Phase 2) */
-          });
+        d.slides.forEach(iddiaTazele);
+        var rows = d.slides.map(function (sl) {
+          return { title: (titleOf(sl) || '').slice(0, 200), speaker_notes: sl.notes || '', layout_type: LT[sl.lay] || 'title-content',
+            content: Object.assign({ ink: 1, id: sl.id, lay: sl.lay || null, v: sl.v || 0, bg: sl.bg || 'clear', els: JSON.parse(JSON.stringify(sl.els, kaliciJSON)), text: bodyOf(sl) }, sl.gorsel ? { gorsel: sl.gorsel } : {}, kySrc(sl)) };      /* #49: asetatın kaynak bağları (sid) */      /* asıl boyutlar (kaliciJSON); görsel ipucu ve sonucu (Phase 2) */
+        });
+        if (rows.length) {
           /* Şablon için ayrı sütun yok; ilk asetatın content'ine yazılır, sunumla birlikte taşınır. */
           if (d.tema && d.tema.def) rows[0].content.tema = d.tema.def; if (d.marka) rows[0].content.marka = d.marka; if (d.kitle) rows[0].content.kitle = d.kitle;      /* #58 */
           /* #49 (8.1): kaynak kaydı da her kayıtta O ANKİ ilk asetatta (yeni sütun/tablo yok); ilk asetat silinse ya da yer değiştirse de taşınır */
           if (arr(d.kaynaklar).length) rows[0].content.kaynaklar = d.kaynaklar;
-          /* İçerik sürümü ve bekleyen görüntü işareti de ilk asetatta taşınır (yeni sütun yok, 18B): her cihaz görüntünün
-             hangi içerikten kurulduğunu (share_snapshot.surum) ve bekleyip beklemediğini hesaptan öğrenir. */
-          rows[0].content.surum = surum; if (!sn && d.share && d.dbId) rows[0].content.snapBekle = 1;
-          var ins = await c.from('presentation_slides').insert(rows); if (ins.error) throw ins.error;
+          /* bekleyen görüntü işareti ilk asetatta taşınır (18B); içerik sürümünü (content.surum) #59'dan beri SUNUCU yazar */
+          if (!sn && d.share && d.dbId) rows[0].content.snapBekle = 1;
         }
-        /* Var olan destede satır EN SON yazılır: satırın yeni sürümü (updated_at) asetatların tamamlandığını gösterir;
-           görüntü yenileyen öbür cihaz yarım yazılmış içerikten görüntü kurup daha yenisinin üzerine yazamaz (snapTazele). */
-        if (!yeniSatir) { var r2 = await c.from('presentations').update(row).eq('id', d.dbId); if (r2.error) throw r2.error; }
-        if (sn) delete d.snapBekle;
-        var m = store.meta(d.id); if (m && d.updated === u0) delete m.bekleyen;      /* gönderim sırasında yeni yerel kayıt yoksa iş hesapta */
-        if (m) { m.surum = d.slides.length ? surum : null; m.dbId = d.dbId; m.remote = Date.now(); m.updated = m.remote; if (!S(store.k('d.' + d.id), d, kaliciJSON)) m.updated = 0; store.putList(); }      /* #56 (28.11.2026): yerel alan doluysa yerelde eski kopya kalır; updated 0 → sonraki açılış hesaptan (eski kopya üstüne açılmaz) */
-        setCloud('hesabına kaydedildi');
+        /* #59 (28.11.2026): kayıt TEK RPC: satır kilidi + sürüm karşılaştırması + asetat değişimi aynı işlemde; ya hepsi ya hiçbiri.
+           Sürümü sunucu üretir. Bu cihaz hesaptaki sürümü bilmiyorsa (meta'da surum anahtarı yok) kayıt kendiliğinden kabul edilmez: çakışma. */
+        var m = store.meta(d.id), bilinen = !!m && Object.prototype.hasOwnProperty.call(m, 'surum');
+        var r = await c.rpc('presentation_save_atomic', { p_presentation: d.dbId || null, p_bilinen: bilinen, p_expected: (m && m.surum) || null, p_meta: row, p_slides: rows }); if (r.error) throw r.error;
+        var o = r.data || {};
+        if (o.durum === 'cakisma') { ibCakisma(d, m); setCloud('hesapta daha yeni bir sürüm var; üzerine yazılmadı', true); }      /* yerel iş kopyada, hesap değişmedi; yeniden deneme yok */
+        else if (o.durum === 'ok' && isUuid(o.id)) {
+          d.dbId = o.id; if (sn) delete d.snapBekle;
+          if (m && d.updated === u0) delete m.bekleyen;      /* gönderim sırasında yeni yerel kayıt yoksa iş hesapta */
+          if (m) { m.surum = o.surum || null; m.dbId = d.dbId; m.remote = Date.now(); m.updated = m.remote; if (!S(store.k('d.' + d.id), d, kaliciJSON)) m.updated = 0; store.putList(); }      /* #56 (28.11.2026): yerel alan doluysa yerelde eski kopya kalır; updated 0 → sonraki açılış hesaptan (eski kopya üstüne açılmaz) */
+          setCloud('hesabına kaydedildi');
+        } else throw new Error('yanit');
       } catch (e) {
-        console.warn('acadex-sunum: hesaba yazılamadı', e);
+        console.warn('acadex-sunum: hesaba yazılamadı', e && e.code);      /* #59: yalnız kod */
         if (MISSING(e)) { store.cloud = false; setCloud('yalnızca bu tarayıcıda', true); }
-        else setCloud('hesaba yazılamadı; bu tarayıcıda duruyor', true);
+        else if (e && e.code === '42501') setCloud('bu sunuma yazma iznin yok; değişikliklerin bu tarayıcıda duruyor', true);
+        else setCloud('hesaba yazılamadı; değişikliklerin bu tarayıcıda duruyor', true);      /* #59: bekleyen işaret ve sürüm değişmez; kendiliğinden yeniden deneme yok */
       }
       store.busy = false; if (store.again) { var nx = store.again; store.again = false; store.push(nx); }
     },
@@ -13813,7 +13814,7 @@ var SBX = (function () {
       /* paylaşım bağı ve bekleyen görüntü işareti hesaptan gelir (18B): başka cihaz da görüntünün beklediğini bilir */
       if (c0 && c0.snapBekle) d.snapBekle = 1;
       m.surum = (c0 && c0.surum) || null;
-      var sh = await c.from('presentations').select('share_token').eq('id', m.dbId).maybeSingle(); if (!sh.error && sh.data && sh.data.share_token) d.share = sh.data.share_token;
+      if (!m.ortak || m.ortak === 'owner') { var sh = await c.rpc('presentation_share_get', { p_presentation: m.dbId }); if (!sh.error && sh.data) d.share = sh.data; }      /* #59: belirteç yalnız sahibe (düzenleyici sormaz) */
       /* Buluttan dönen puanın parmak izi yoktur; asetatlar yüklendikten sonra
          hesaplanır, böylece bundan sonraki her düzenleme "bayat" görünür. */
       if (d.quality) d.qualityKey = deckKey(d);

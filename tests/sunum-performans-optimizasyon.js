@@ -201,7 +201,7 @@ const tarayici = async () => {
   const Hs = yeniSunucu({ senkron: true }); let gelen = 0;
   Hs.srv.on('request', (req) => { req.on('data', (c) => { gelen += c.length; }); });
   await new Promise((r) => Hs.srv.listen(0, '127.0.0.1', r));
-  const yazim = (a) => Hs.LOG.slice(a).filter((x) => x.op && x.op !== 'select').length;
+  const yazim = (a) => Hs.LOG.slice(a).filter((x) => (x.op && x.op !== 'select') || /^presentation_(save_atomic|share_set|share_revoke)$/.test(x.rpc || '')).length;      /* #59: deste kaydı RPC ile, o da yazımdır */
   let OUT = [];
   try {
     OUT = await kosCDP(W, 'perf.html', 'perf', hazir(sayfa('ok', Hs.srv.address().port, 0, GOVDE(TEKRAR))), async (gonder, bekle, ifade) => {
@@ -217,7 +217,7 @@ const tarayici = async () => {
         const s = await ifade('window.__gezSon(' + JSON.stringify(o) + ')'); r.gez = { hesap: yazim(L0), bayt: gelen - g0, yerel: s.ls, updated: s.u1 !== o.u0, bekleyen: [o.b0, s.b1], undo: [o.un, s.un], cur: [s.cur, s.yerelCur] };
         /* düzenleme: tek gerçek düzenleme hesaba bir kez gider */
         const L1 = Hs.LOG.length, g1 = gelen, iz0 = await ifade('window.__iz()'); await ifade('JSON.stringify((window.__P.go(1), window.__P.duzenle(window.__S.deck().slides[1].els.filter(function (e) { return (e.type === "ul" || e.type === "t") && e.text && !e.muted && !e.dz; })[0].id, "Değişen metin satırı")))'); await bekle(2600);
-        r.duz = { hesap: yazim(L1), bayt: gelen - g1, satir: Hs.LOG.slice(L1).filter((x) => x.t === 'presentation_slides' && x.op === 'insert').length };
+        r.duz = { hesap: yazim(L1), bayt: gelen - g1, satir: Hs.LOG.slice(L1).filter((x) => x.rpc === 'presentation_save_atomic' && Array.isArray(x.a.p_slides) && x.a.p_slides.length === r.n).length, dogrudan: Hs.LOG.slice(L1).filter((x) => x.op && x.op !== 'select').length };      /* #59: satır + bütün asetatlar tek RPC'de; tabloya doğrudan yazım yok */
         Object.assign(r, { kayit: await ifade('window.__kayit()') }); await bekle(2600);
         const iz1 = await ifade('window.__iz()'), y = await ifade('window.__yukle()'), iz2 = await ifade('window.__iz()');
         r.yukle = y; const es = (x, z) => require('node:util').isDeepStrictEqual(JSON.parse(x), JSON.parse(z));      /* hesap (jsonb) anahtar sırasını değiştirir; içerik eşitliği sınanır */
@@ -248,7 +248,7 @@ const tarayici = async () => {
       assert.ok(r.gez.yerel.deste <= 2, r.ad + ' gezinmede yerel deste yazımı ' + r.gez.yerel.deste); });
   });
   test('B2 tek düzenleme hesaba bir kez gider (deste satırı + asetatlar tek seferde); kayıt/yükleme sid, kaynak, iddia, görsel kaybetmez', () => {
-    OUT.forEach((r) => { assert.ok(r.duz.hesap >= 2 && r.duz.satir === 1, r.ad + ' düzenleme: ' + JSON.stringify(r.duz));
+    OUT.forEach((r) => { assert.ok(r.duz.hesap === 1 && r.duz.satir === 1 && r.duz.dogrudan === 0, r.ad + ' düzenleme: ' + JSON.stringify(r.duz));      /* #59: tek atomik kayıt */
       Object.keys(r.koruma).forEach((k) => assert.ok(r.koruma[k], r.ad + ' kayıt-yükleme kaybı: ' + k));
       assert.equal(r.yukle.n, r.n, r.ad + ' yüklenen asetat'); if (r.kaynak) { assert.equal(r.yukle.kaynak, r.kaynak, r.ad + ' kaynak'); assert.ok(r.yukle.src > 0, r.ad + ' sl.src'); }
       if (r.foto) assert.equal(r.yukle.foto, r.foto, r.ad + ' fotoğraf'); });
