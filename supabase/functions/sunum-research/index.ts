@@ -298,7 +298,7 @@ const pickPassages = (text: string, keys: string[], budget: number): string => {
     for (const k of keys) if (low.includes(k)) sc += 2;
     if (/\d{2,}/.test(p)) sc += 1;                                           // rakam/tarih taşıyan paragraf sunuma malzeme olur
     if (p.length < 120) sc -= 1;
-    return { p: p.slice(0, 900), i, sc };
+    return { p: p.slice(0, Math.min(900, budget)), i, sc };      /* #73: dar bütçede uzun paragraf hiç seçilmeyip özete düşmesin */
   });
   const top = [...scored].sort((a, b) => b.sc - a.sc || a.i - b.i); const pick: typeof scored = []; let used = 0;
   for (const x of top) { if (used + x.p.length > budget) continue; pick.push(x); used += x.p.length; if (used > budget * 0.92) break; }
@@ -769,11 +769,70 @@ async function groq(key: string, model: string, sys: string, user: string, maxTo
    gizli yok), kullanıcı kimliği + konu/dil/talimat özetine bağlı, 30 dk. Göç/RPC yok; günlükte yalnız durum kodu. */
 const TOPIC_MAX = 250, GQ_GIRDI_HARF = 30000, GQ_BLOK_UST = 13000, GQ_BLOK_ALT = 3000, DEVAM_MS = 30 * 60 * 1000;
 const gqBlok = (sys: string, bas: string) => Math.max(0, Math.min(GQ_BLOK_UST, GQ_GIRDI_HARF - sys.length - bas.length));
-const gqKucult = (blok: number, hata: any) => {      /* 413 yanıtından yeni blok boyu; aynı boy asla */
+/* #73: 413 yanıtından yeni blok bütçesi; aynı boy asla. Eski kural yalnız bloğu Limit/Requested oranıyla küçültüyordu: sabit
+   istem (≈4,6 bin tahmini token) hiç küçülmediği için ikinci deneme de 413 alıyordu (V1 benchmark 05/21/25, iki yazım da 413).
+   Şimdi Groq'un saydığı (Requested) ile bizim tahminimizin oranı k bulunur; sabit kısım düşülür, kalan bloğa verilir. Kalan alt
+   sınırdan küçükse ikinci istek hiç gönderilmez (harf 0). İleti okunamazsa eskisi gibi ×0,6. */
+const gqKucult = (blok: number, hata: any, sabit = 0, gonderilen = 0) => {
   const m = /Limit\s*(\d+)\D+Requested\s*(\d+)/i.exec(String(hata?.error?.message || ""));
   const x = m ? Number(m[1]) : 0, y = m ? Number(m[2]) : 0;
-  const r = x > 0 && y > x ? (x / y) * 0.9 : 0.6;
-  return Math.floor(blok * Math.min(r, 0.9));
+  if (!(x > 0 && y > x)) return { harf: Math.floor(blok * 0.6), tok: Math.floor(gonderilen * 0.6) };
+  if (!(sabit > 0 && gonderilen > 0)) { const r = Math.min((x / y) * 0.9, 0.9); return { harf: Math.floor(blok * r), tok: Math.floor(gonderilen * r) }; }
+  const k = y / (sabit + gonderilen), tok = Math.floor((x * 0.9) / k - sabit);
+  return tok > 0 ? { harf: Math.floor(blok * Math.min(0.9, tok / gonderilen)), tok } : { harf: 0, tok: 0 };
+};
+
+/* ===================== #73 (Phase 17A) — KAYNAK BÜTÇESİ (token tahmini · öncelikli seçim · elenen kaydı) =====================
+   V1 benchmark (29.11.2026) 05/21/25: 7–8 kaynak, 72–116 bin harf; karakter bütçesi (GQ_GIRDI_HARF) İngilizce yoğunluğunu
+   varsayıyordu: Türkçe kaynak metni harf başına ~%30 daha çok token tutar, 15,6 bin harflik istem tek başına TPM'nin yarısı.
+   Kural: çağrıdan önce bütün istem (istem + başlık + blok) gqTok ile ≤ GQ_TOK_HEDEF. Kaynak metni önce temizlenir (görsel,
+   bağlantı adresi, vurgu işareti token yer, bilgi taşımaz). Sıra: kurumsal/akademik (TRUSTED) > konu sözcüğü örtüşmesi > alt
+   başlık; aynı alan adı ikinci kez geriye düşer, aynı haber (sameStory) kopya diye elenir. Kaynak başına en az KB_MIN harf
+   kalmıyorsa en düşük öncelikli kaynak düşer; hiçbiri sığmazsa çağrı yapılmaz. Kimlikler (id) değişmez; elenen kaynak yanıtın
+   sources listesine, doğrulama dizinine ve kaynakçaya girmez, engine.butce.elenen'de adıyla durur. Model/çağrı sayısı aynı. */
+const GQ_TPM = 8000, GQ_TOK_HEDEF = 6800, KB_MIN = 700, KB_UST = 3000;
+/* tahmini token: Groq'un 413'te saydığına yakın (14.11 canlı: 8282 Requested ≈ ×1,1 bu tahmin); o200k'dan ~%10–25 yüksek */
+const gqTok = (s: string): number => {
+  let n = 0;
+  for (const m of String(s || "").matchAll(/[\p{L}\p{M}]+|\p{N}+|\s+|[^\p{L}\p{M}\p{N}\s]/gu)) {
+    const w = m[0];
+    if (/^\s/.test(w)) n += w.length > 1 ? 1 : 0;
+    else if (/^\p{N}/u.test(w)) n += Math.ceil(w.length / 3);
+    else if (/^[\p{L}\p{M}]/u.test(w)) n += /[^\x00-\x7f]/.test(w) ? Math.ceil(w.length / 3) : Math.ceil(w.length / 5) + (w.length > 12 ? 1 : 0);
+    else n += 1;
+  }
+  return n;
+};
+const kaynakTemiz = (t: string): string => String(t || "")
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+  .replace(/\[([^\]\n]{0,200})\]\((?:https?:|\/)[^)\s]*\)/g, "$1")
+  .replace(/https?:\/\/\S+/g, " ")
+  .replace(/\*{2,}|_{2,}/g, "").replace(/^#{1,6}[ \t]*/gm, "")
+  .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
+type KbSecim = { blok: string; tok: number; tutulan: number[]; elenen: { id: number; title: string; site: string; neden: string; oncelik: string }[] };
+const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number, tokB: number): KbSecim => {
+  const kd = srcs.map((s, i) => {
+    const t = kaynakTemiz(s.text), low = t.slice(0, 12000).toLocaleLowerCase("tr"), h = String(s.site || hostOf(s.url));
+    const birincil = TRUSTED.test(h) ? 1 : 0, ilgi = keys.length ? keys.filter((k) => low.includes(k)).length / keys.length : 0;
+    return { s: { ...s, text: t }, i, h, birincil, puan: 2 * birincil + 3 * ilgi + 0.5 * aspHit(aspects, s.title + " " + t.slice(0, 12000)) };
+  }).sort((a, b) => b.puan - a.puan || a.i - b.i);
+  const ele = (x: typeof kd[number], neden: string) => ({ id: x.s.id, title: x.s.title, site: x.s.site, neden, oncelik: x.birincil ? "yuksek" : "normal" });
+  const aday: typeof kd = [], elenen: KbSecim["elenen"] = [];
+  for (const x of kd) { if (aday.some((y) => sameStory(y.s.text, x.s.text))) elenen.push(ele(x, "kopya")); else aday.push(x); }
+  const host: Record<string, number> = {};      /* bağımsızlık: aynı alan adının ikinci kaynağı geriye */
+  aday.forEach((x) => { if (host[x.h]) x.puan -= 1; host[x.h] = 1; });
+  aday.sort((a, b) => b.puan - a.puan || a.i - b.i);
+  const yap = (k: number, per: number) => aday.slice(0, k).map((x) => x.s).sort((a, b) => a.id - b.id)
+    .map((s) => `[${s.id}] ${s.title} (${s.site}${s.date ? ", " + s.date.slice(0, 10) : ""})\n${pickPassages(s.text, keys, per) || s.snippet.slice(0, per)}`).join("\n\n");
+  for (let k = aday.length; k >= 1; k--) {
+    let per = Math.min(KB_UST, Math.floor(harfB / k));
+    for (let d = 0; d < 8 && per >= KB_MIN; d++) {
+      const b = yap(k, per), t = gqTok(b);
+      if (t <= tokB && b.length <= harfB + 120 * k) return { blok: b, tok: t, tutulan: aday.slice(0, k).map((x) => x.s.id).sort((p, q) => p - q), elenen: [...elenen, ...aday.slice(k).map((x) => ele(x, "butce"))] };
+      per = Math.floor(per * Math.min(0.95, tokB / t, (harfB + 120 * k) / b.length));
+    }
+  }
+  return { blok: "", tok: 0, tutulan: [], elenen: [...elenen, ...aday.map((x) => ele(x, "butce"))] };
 };
 const gqBekle = (h: string | null | undefined) => { const n = Number(h); return Number.isFinite(n) && n > 0 ? Math.min(3600, Math.ceil(n)) : null; };
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -1757,7 +1816,7 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
 
     let srcs: Src[] = [];
     let queries: string[] = [topic]; let topicEn = "", wikiT = "", wikiE = "", ask = ""; let aspects: string[] = [];
-    const engine = { queries: 1, web: 0, wiki: 0 };
+    const engine: { queries: number; web: number; wiki: number; butce?: unknown; sayi?: unknown } = { queries: 1, web: 0, wiki: 0 };
     const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(topic, lang, niyet.talimat || "");
     const dv = !docText && body?.devam ? await devamCoz(gizli, body.devam, u.user.id, oz) : null;
     if (!docText && body?.devam && !dv) return J({ error: "Devam paketi geçersiz ya da süresi doldu; araştırmayı yeniden başlat.", code: "devam_gecersiz" }, 400);
@@ -1843,7 +1902,7 @@ Rules:
 - Every fact, number, date and name must come from the sources. If the sources do not contain something, leave it out. Never invent numbers.
 - Label every number exactly as the source does: a measured/realised value is not a forecast, a target is not a result, an estimate is not an official figure. Name who reported it (e.g. "TÜİK ölçümü", "ENAG hesaplaması", "TCMB tahmini").
 - Sources may be in another language; translate faithfully into ${L}, keep proper names and numbers unchanged.
-- Write ${nc} content slides (cover and closing are added separately). Tone: ${tone}.
+- Write ${nc} content slides (cover and closing are added separately): exactly ${nc} items in "slides". Every section the USER INSTRUCTIONS ask for gets its own slide before any optional one; never a filler slide to reach the count. Tone: ${tone}.
 ${niyet.kitle ? `- AUDIENCE: ${niyet.kitle}. Fit vocabulary, depth, examples and tone to this audience (it overrides "Tone" and the ACADEMIC DEPTH defaults where they differ); it never changes facts or numbers.\n` : ""}${UR_YOGUN[niyet.yogunluk] ? `- DENSITY (overrides the bullet counts and lengths below): ${UR_YOGUN[niyet.yogunluk]}.\n` : ""}- ${story} Follow the arc only as far as the sources support it: merge or skip a stage rather than invent content for it. Slide titles should make this arc visible. Every title is a specific claim or topic (never generic like "Giriş", "Introduction", "Genel Bakış"), unique, max 9 words.
 - COVERAGE: before writing, plan the deck so that it tells the whole story, as far as the sources allow: (1) what it is and the context/background, (2) the key people, organisations or actors by name, (3) how it happened or how it works — the chronology or mechanism, (4) the key numbers, (5) the results, impact or legacy. A deck that is only a list of numbers is a failure: at most 2 slides may be "stat" or "chart". Draw on at least 3 different sources when that many are given.
 - ANSWER THE TOPIC AS PHRASED: if the topic asks how, or for ways, methods, strategies or solutions, most body slides present those ways one by one (what it is, evidence from the sources, limits) — background data about the problem takes at most two slides. If the sources do not cover such ways, say so on the critical slide instead of filling the deck with background.
@@ -1885,14 +1944,19 @@ ${niyet.kitle ? `- AUDIENCE: ${niyet.kitle}. Fit vocabulary, depth, examples and
 - "image" = a picture that would genuinely help this slide, or empty strings if the slide is a chart/table/stat. "q": ENGLISH stock-photo query, 3-6 concrete visual words naming a physical object, place or scene that a camera can photograph, with its period or material ("ancient greek silver coin museum", not "ancient greece" or "economy"); no abstract or action words (growth, deployment, expansion, development, market, cost) — name the physical subject itself ("solar panel farm aerial", "wind turbines offshore"). "entity": the exact English Wikipedia article title if the slide is mainly about one specific person, machine, product, building, place, organisation or event (e.g. "ENIAC", "Grace Hopper"); otherwise "".
 - "cover_image" = same shape, for the cover slide of the whole deck.
 Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""},"slides":[{"title":"","kind":"list|two|time|stat|chart|quote|table","bullets":[""],"heads":["",""],"n1":0,"stats":[{"value":"","label":""}],"chart":{"type":"bar|line|pie","labels":[""],"values":[0],"unit":""},"table":{"headers":[""],"rows":[[""]]},"notes":"","image":{"q":"","entity":""},"src":[1]}]}`;
-    // Kaynak bütçesi: toplam ~18 bin karakter, kaynak başına en çok 3 bin.
+    // Kaynak bütçesi: #73 kaynakSec (token tahmini + öncelik); kaynak başına en çok 3 bin harf.
     // Paragraflar konu + sorgu sözcükleriyle puanlanıp seçilir.
     const keys = keysOf([topic, topicEn, ...queries, ...aspects].join(" "));
     const plan = (ask ? `\nAUDIENCE EXPECTS: ${ask}` : "") + (aspects.length ? `\nASPECTS: ${aspects.join("; ")}` : "") + (niyet.talimat ? `\nUSER INSTRUCTIONS: ${niyet.talimat}` : "");      /* #66: üç deneme de aynı satırı taşır */
-    const srcBlock = (total: number) => {
-      const per = Math.min(3000, Math.floor(total / Math.max(1, srcs.length)));
-      return docText ? `[1] ${srcs[0].title}\n${docText.slice(0, Math.min(14000, total))}`
-        : srcs.map((s) => `[${s.id}] ${s.title} (${s.site}${s.date ? ", " + s.date.slice(0, 10) : ""})\n${pickPassages(s.text, keys, per) || s.snippet}`).join("\n\n");
+    /* #73: blok kaynakSec ile token bütçesine göre kurulur; aynı (harf, token) bütçesi bir kez hesaplanır, son seçim `sec`te */
+    let sec: KbSecim = { blok: "", tok: 0, tutulan: [], elenen: [] }; const sbOn = new Map<string, KbSecim>();
+    const srcBlock = (total: number, tokB: number) => {
+      const an = total + "|" + tokB; let x = sbOn.get(an);
+      if (!x && docText) { let m = Math.min(14000, total), b = "";
+        for (let d = 0; d < 8 && m > 0; d++) { b = `[1] ${srcs[0].title}\n${docText.slice(0, m)}`; const t = gqTok(b); if (t <= tokB) break; b = ""; m = Math.floor(m * Math.min(0.95, tokB / t)); }
+        x = { blok: b, tok: gqTok(b), tutulan: b ? [1] : [], elenen: [] }; }
+      if (!x) x = kaynakSec(srcs, keys, aspects, total, tokB);
+      sbOn.set(an, x); sec = x; return x.blok;
     };
     /* TOKEN BÜTÇESİ (canlı log, 14.11.2026): Groq ücretsiz katmanda model başına
        dakikada 8000 token. 18 bin karakterlik kaynak bloğu 8282 token tuttu, büyük
@@ -1901,28 +1965,33 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        inilir. */
     const bas = `TOPIC: ${topic}${plan}\n\nSOURCES:\n`;
     let blok = gqBlok(sys, bas);      /* #72: çağrıdan önce girdi bütçesi; istem uzunsa kaynak bloğu kısalır, model değişmez */
+    const sabit = gqTok(sys) + gqTok(bas); let tokB = GQ_TOK_HEDEF - sabit;      /* #73: harf bütçesine ek token bütçesi; istem + başlık sabit, blok kalanla */
+    const butce = () => ({ tpm: GQ_TPM, hedef: GQ_TOK_HEDEF, sabit, tok: sabit + sec.tok, blok: sec.blok.length, kaynak: srcs.length, tutulan: sec.tutulan, elenen: sec.elenen.slice(0, 12), yazim: gqSay });
     const devamYanit = async (kod: string, ileti: string, status: number, ek: Record<string, unknown> = {}) => {
       const pk = docText || !srcs.length ? null : await devamPaket(gizli, u.user.id, oz, { srcs, queries, topicEn, ask, aspects, web: engine.web, wiki: engine.wiki }).catch(() => null);
-      return J({ error: ileti, code: kod, durum: "hata", yazim: gqSay, ...ek, ...(pk ? { devam: pk } : {}) }, status);
+      return J({ error: ileti, code: kod, durum: "hata", yazim: gqSay, butce: butce(), ...ek, ...(pk ? { devam: pk } : {}) }, status);
     };
     let gqSay = 0;
     if (blok < GQ_BLOK_ALT) return devamYanit("too_large", "Konu notu ve kaynaklar yazım sınırına sığmıyor; notu kısaltıp yeniden dene.", 413);
-    gqSay++; let g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok), 7000);
+    if (tokB <= 0 || !srcBlock(blok, tokB)) return devamYanit("too_large", "Kaynaklar yazım sınırına sığmıyor: istem ve konu notu modelin dakikalık sınırının çoğunu tutuyor; notu kısaltıp yeniden dene.", 413);      /* #73: çağrı yok */
+    gqSay++; let g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
     if (!g.ok && g.status === 413) {
-      const yeni = gqKucult(Math.min(blok, srcBlock(blok).length), g.data);      /* bütçe değil gerçekten gönderilen boy küçülür */
+      const ilk = sec, yeni = gqKucult(ilk.blok.length, g.data, sabit, ilk.tok);      /* #73: gerçekten gönderilen blok; sabit istem düşülür */
       console.warn("groq 120b 413");      /* #56: gövde/limit sayısı günlüğe yazılmaz */
-      if (yeni < GQ_BLOK_ALT) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);
-      blok = yeni; gqSay++; g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok), 7000);
+      const nb = Math.min(blok, yeni.harf), ok2 = yeni.harf >= GQ_BLOK_ALT && yeni.tok > 0 && srcBlock(nb, yeni.tok);
+      if (!ok2 || sec.blok.length >= ilk.blok.length) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);      /* #73: boşa ikinci istek yok */
+      blok = nb; tokB = yeni.tok; gqSay++; g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
       if (!g.ok && g.status === 413) return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413);
     }
     if (!g.ok && g.status === 429) { console.warn("groq 429"); return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) }); }
     // Yedek: küçük model yalnız sunucu hatasında (5xx); 413/429'da aynı isteği başka modele yinelemek kotayı boşa harcar.
-    if (!g.ok && g.status >= 500 && gqSay < 2) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; g = await groq(gKey, "openai/gpt-oss-20b", sys, bas + srcBlock(Math.min(blok, 9000)), 6000); }
+    if (!g.ok && g.status >= 500 && gqSay < 2) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; g = await groq(gKey, "openai/gpt-oss-20b", sys, bas + srcBlock(Math.min(blok, 9000), tokB), 6000); }
     if (!g.ok && g.status === 429) return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) });
     if (!g.ok) return devamYanit("write_failed", "Acadia sunumu yazamadı", 502, { status: g.status });
     let out: any = null;
     try { out = JSON.parse(g.data?.choices?.[0]?.message?.content || ""); } catch { out = null; }
     if (!out || !Array.isArray(out.slides) || !out.slides.length) return J({ error: "Acadia yanıtı okunamadı" }, 502);
+    engine.butce = butce(); if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));      /* #73: modelin görmediği kaynak kanıt değildir; kaynakçaya ve doğrulamaya girmez */
     const imgOf = (x: any) => ({ q: String(x?.q || "").slice(0, 80).trim(), entity: String(x?.entity || "").slice(0, 80).trim() });
 
     // ---------- doğrulama: sunucuda, kaynak metniyle ----------
@@ -2184,6 +2253,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
     const body2 = slides.map((x: any) => [x.title, ...(x.bullets || []), ...(x.stats || []).map((y: any) => y.label), ...((x.table?.rows || []).flat())].join(" ")).join(" ");
     const focus = { aspects: aspects.length, sources: aspects.filter((a) => aspHit([a], srcs.map((x) => x.text).join(" ").slice(0, 200000))).length, covered: aspects.filter((a) => aspHit([a], body2)).length };
     console.log(`sunum arastirma: konu ${topic.length} | sorgular ${queries.length} | alt basliklar ${aspects.length} | kaynak ${srcs.length} | odak ${focus.covered}/${focus.aspects} (kaynakta ${focus.sources}) | anlati ${JSON.stringify(anlati)} | kalite ${JSON.stringify(kalite)} | niyet ${niyet.talimat.length}/${niyet.profil ? Object.keys(niyet.profil).length : 0}`);
+    engine.sayi = { istenen: nc, uretilen: slides.length };      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
     return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [] } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });
   } catch (e) {
     console.error("sunum-research", String((e as Error)?.name || "hata").slice(0, 40));      /* #56: istisna metni/yığını (adres, içerik) günlüğe ve yanıta girmez */

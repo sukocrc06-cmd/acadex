@@ -3145,6 +3145,7 @@ window.AX_EN = {
 "kaynak belgede geçmiyor": "not in the source document",
 "kaynak cümlesi kayıtlı değil": "the source sentence isn't recorded",
 "kaynak; sona kaynakça eklendi": "sources; references were added at the end",
+"kaynak istek bütçesine sığmadı, kullanılmadı (denetim listesinde)": "sources did not fit the request budget and were not used (listed in the audit)",
 "kaynakta böyle bir şey yok": "there's nothing like that in the source",
 "kaynakta yok": "not in the source",
 "kaynağa bağlı": "grounded in the source",

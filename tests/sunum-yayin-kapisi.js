@@ -297,10 +297,14 @@ const istek = async (h, govde) => { const lg = console.log, w = console.warn, e 
 const GOVDE = (ek) => Object.assign({ action: 'research', topic: 'Karşıyaka kentsel ısı adası', slideCount: 6, language: 'tr', meaningCheck: false, expandNotes: false }, ek || {});
 
 test('F1 (madde 10, 11) 413: aynı boy yeniden gönderilmez — "Limit/Requested" oranıyla bir kez küçülür; küçük model çağrılmaz', async () => {
-  const f = sahte([{ status: 413, msg: 'Request too large for model openai/gpt-oss-120b on tokens per minute (TPM): Limit 8000, Requested 12000, please reduce your message size' }, { status: 200 }]);
+  /* #73: senaryo 12000 → 8400. Sabit istem artık düşüldüğü için "Requested 12000" bu istemle sığmaz (aşağıda: ikinci istek hiç
+     yok); sığan bir 413'te sınır aynı formülle ve daha sıkı (8000/8400 oranı) sınanır. */
+  const f = sahte([{ status: 413, msg: 'Request too large for model openai/gpt-oss-120b on tokens per minute (TPM): Limit 8000, Requested 8400, please reduce your message size' }, { status: 200 }]);
   const r = await istek(isleyici(f), GOVDE()); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200));
   assert.equal(f.yazim.length, 2, JSON.stringify(f.yazim)); assert.ok(f.yazim.every((y) => y.model === 'openai/gpt-oss-120b'));
-  assert.ok(f.yazim[1].blok <= f.yazim[0].blok * (8000 / 12000) * 0.9 + 400, f.yazim.map((y) => y.blok).join(' → '));
+  assert.ok(f.yazim[1].blok <= f.yazim[0].blok * (8000 / 8400) * 0.9 + 400, f.yazim.map((y) => y.blok).join(' → '));
+  const z = sahte([{ status: 413, msg: 'Limit 8000, Requested 12000' }, { status: 200 }]); const zr = await istek(isleyici(z), GOVDE());
+  assert.equal(zr.status, 413); assert.equal(zr.j.code, 'too_large'); assert.equal(z.yazim.length, 1, 'sığmayacak ikinci istek gönderilmez'); assert.ok(zr.j.devam && zr.j.devam.sig);
   const f0 = sahte([]); await istek(isleyici(f0), GOVDE()); assert.equal(f.tavily, f0.tavily, 'arama sayısı 413 yüzünden artmaz'); assert.equal(f.plan, f0.plan);
 });
 test('F2 413 → 413: durur, too_large (413) + devam paketi; en çok 2 yazım isteği; okunamayan ileti ×0,6', async () => {
@@ -355,7 +359,7 @@ test('F8 (madde 11) maliyet: yazım zinciri en çok 2 Groq isteği; sunucuda gro
 });
 
 test('F9 (R1 madde 2) toplam Groq sınırı: yedi senaryonun yazım ve toplam Groq istek sayısı tabloda; 413 → 5xx üçüncü isteği başlatmaz', async () => {
-  const T = '120b', K = '20b', B413 = { status: 413, msg: 'Limit 8000, Requested 12000' };
+  const T = '120b', K = '20b', B413 = { status: 413, msg: 'Limit 8000, Requested 8400' }, B413Z = { status: 413, msg: 'Limit 8000, Requested 12000' };      /* #73 */
   const S = [
     ['120B başarılı', [{ status: 200 }], 1, 200, [T]],
     ['120B → 413 → küçük 120B başarılı', [B413, { status: 200 }], 2, 200, [T, T]],
@@ -363,7 +367,8 @@ test('F9 (R1 madde 2) toplam Groq sınırı: yedi senaryonun yazım ve toplam Gr
     ['120B → 429', [{ status: 429, retry: '9' }], 1, 429, [T]],
     ['120B → 5xx → 20B başarılı', [{ status: 503 }, { status: 200 }], 2, 200, [T, K]],
     ['120B → 413 → küçük 120B → 5xx', [B413, { status: 503 }, { status: 200 }], 2, 502, [T, T]],
-    ['devam isteği → 429', null, 1, 429, [T]]];
+    ['devam isteği → 429', null, 1, 429, [T]],
+    ['120B → 413 (sığmaz) → ikinci istek yok', [B413Z, { status: 200 }], 1, 413, [T]]];      /* #73 */
   const pk = (await istek(isleyici(sahte([{ status: 429 }])), GOVDE())).j.devam; assert.ok(pk && pk.sig);
   const satir = [];
   for (const [ad, yanit, beklenen, kod, model] of S) {
