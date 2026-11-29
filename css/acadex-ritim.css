@@ -1,0 +1,20 @@
+/* ==========================================================================
+   ACADEX · ana sayfa TEK RİTİM (css/acadex-ritim.css), 29.11.2026 — bkz. js/acadex-ritim.js
+   html.ax-ritim: kapı açık (hareketi azalt / zayıf cihaz değil). html.ax-gsap: GSAP yüklendi.
+   html.ax-hazir: başlık bölündü ya da yedek moda geçildi (başlık görünür).
+   ========================================================================== */
+/* Lenis kaydırırken tarayıcının kendi yumuşak kaydırması karışmasın */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto!important}
+
+/* hero başlığı: eski mürekkep silme + alt çizgi çizimi yerine tek hareket (kelime kelime) */
+html.ax-ritim [data-hero] h1.ink-title{animation:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.ax-ritim [data-hero] h1 .ink-load{animation:none!important}
+html.ax-ritim:not(.ax-hazir) [data-hero] h1{visibility:hidden}
+.ax-kelime{display:inline-block}
+
+/* düğme mıknatısı: konumu GSAP taşır, CSS yalnız gölgeyi aynı eğriyle değiştirir */
+html.ax-gsap .ax-mik{transition:box-shadow var(--d-slow) var(--ease),background-color var(--d) var(--ease)}
+
+/* hero zemin ışığı fareye uyar (transform kaydırmaya bağlı --hp'de; bu ayrı translate) */
+html.ax-gsap [data-hero]::before{translate:calc(var(--ax-mx,0) * -40px) calc(var(--ax-my,0) * -30px)}

@@ -210,8 +210,9 @@ mark.hl{background-color:transparent;color:inherit}
 .js-story .prog-fill{transform-origin:top;transform:scaleY(var(--sp,0))}
 /* ================= PREMIUM MOTION LAYER (overrides earlier rules) ================= */
 :root{
---d-fast:.2s;--d:.45s;--d-slow:.8s;
---ease:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);
+--d-fast:.2s;--d:.45s;--d-slow:.9s;
+/* 29.11.2026 tek ritim: js/acadex-ritim.js RITIM ile aynı (expo.out, .9s); --ease-io da aynı eğri */
+--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.16,1,.3,1);
 --move-s:10px;--move-m:22px;--lift:-2px;
 interpolate-size:allow-keywords;
 }
@@ -1354,6 +1355,9 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <link rel="stylesheet" href="css/acadex-formulo.css">
 <link rel="stylesheet" href="css/acadex-dert.css">
 <link rel="stylesheet" href="css/acadex-sahne-canli.css">
+<!-- tek ritim (29.11.2026): GSAP + Lenis + React Bits uyarlamaları; erken yüklenir ki başlık ve .rise kapısı ilk boyamadan önce kurulsun -->
+<link rel="stylesheet" href="css/acadex-ritim.css">
+<script src="js/acadex-ritim.js"></script>
 </head>
 <body>
 <div data-acx-root="" style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #0D1838; font-size: 17px; line-height: 1.6; background: #EEF1F6">
@@ -2929,7 +2933,8 @@ transform:translateY(calc(var(--hp,0) * 90px))}
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
       }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-      root.querySelectorAll('.rise,.rise-s,.hl-scroll,.mark-in,.idc').forEach(function (el) { io.observe(el); });
+      /* 29.11.2026: tek ritim açıksa .rise / .rise-s girişini js/acadex-ritim.js (GSAP, bölüm başına tek hareket) verir */
+      root.querySelectorAll(window.AXRITIM && AXRITIM.aktif ? '.hl-scroll,.mark-in,.idc' : '.rise,.rise-s,.hl-scroll,.mark-in,.idc').forEach(function (el) { io.observe(el); });
       offs.push(function () { io.disconnect(); });
 
       /* ---------- Hero, cinematic: pin while the camera moves in (desktop, enough height) ---------- */
@@ -3700,7 +3705,9 @@ transform:translateY(calc(var(--hp,0) * 90px))}
       }
 
       /* ---------- Smooth wheel scrolling (desktop mouse/trackpad only) ---------- */
-      if (desktop && finePointer && !lite) {
+      /* 29.11.2026: Lenis (js/acadex-ritim.js) varken tekerleği ve sayfa içi bağlantıları o yönetir */
+      if (window.AXRITIM && AXRITIM.lenisVar) { glideTo = AXRITIM.kaydir; offs.push(function () { glideTo = null; }); }
+      else if (desktop && finePointer && !lite) {
         var sTarget = window.scrollY, sCur = window.scrollY, sRun = 0, sLast = 0, sSet = -1;
         var sMax = function () { return Math.max(0, doc.scrollHeight - window.innerHeight); };
         doc.style.scrollBehavior = 'auto'; /* we animate ourselves; native smooth would fight every step */
