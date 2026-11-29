@@ -536,8 +536,8 @@ const kromKos = () => KROM || (KROM = (async () => {
 const ekranTest = (ad, fn) => test(ad, async () => { const K = await kromKos(); if (!K) { console.log('    · ATLANDI (Chrome yok; CHROME_BIN ile yol verin) — GEÇTİ sayılmadı'); return; } fn(K); });
 ekranTest('E3 gerçek Chrome 1440 TR: düğme, yan panel açılır, çalışma alanı daralır ama kullanılabilir; onay → tek istek → önizleme → uygula → geri al; kapı kapalı; konsol hatası yok', (K) => {
   const T = K.tr; assert.ok(!T.hata, T.hata); assert.deepEqual(T.hataK, []); assert.equal(T.dugme, '✎ sohbetle düzenle'); assert.equal(T.kapaliIlk, true);
-  assert.deepEqual(T.acik, { gizli: false, sinif: true, aria: 'true', odak: true }); const o = T.olc0; assert.equal(o.en, 1440); assert.equal(o.pad, '396px');
-  assert.ok(o.sag <= o.en && o.gen >= 360 && o.gen <= 400, 'yan panel: ' + JSON.stringify(o)); assert.ok(o.sahne && o.sahne.gen >= 400 && o.sahne.sag <= o.sol + 1, 'sahne panelin solunda ve kullanılabilir: ' + JSON.stringify(o));
+  assert.deepEqual(T.acik, { gizli: false, sinif: true, aria: 'true', odak: true }); const o = T.olc0; assert.equal(o.en, 1440); assert.ok(Math.abs(parseFloat(o.pad) - (o.en / 3 + 24)) <= 1, 'dolgu ≈ ekranın 1/3ü + 24 (#70 §8): ' + o.pad);
+  assert.ok(o.sag <= o.en && Math.abs(o.gen - o.en / 3) <= 2, 'yan panel ≈ ekranın 1/3ü (#70 §8): ' + JSON.stringify(o)); assert.ok(o.sahne && o.sahne.gen >= 400 && o.sahne.sag <= o.sol + 1, 'sahne panelin solunda ve kullanılabilir: ' + JSON.stringify(o));
   [T.olc0, T.olc1, T.olc2].forEach((x) => { assert.ok(x.yatay <= T.yatay0 + 1 && x.pYatay <= 1 && x.logYatay <= 1, 'yatay taşma: ' + JSON.stringify(x)); assert.equal(x.tasan, 0); assert.equal(x.logTasan, 0); });
   assert.deepEqual(T.onay, { st: 'confirming', istek: 0, metin: true, dugme: true }); assert.deepEqual(T.oneri, { st: 'proposal_ready', istek: 1, as: 1, uygula: true, duzen: true, yeniden: true, vazgec: true, deste: true, govdeTam: true });
   assert.equal(T.cevrilir, 0); assert.deepEqual([T.uyg.st, T.uyg.degisti, T.uyg.son, T.uyg.geri], ['applied', true, true, true]); assert.match(T.uyg.yeni, /planlı biçimde ele alınmalı/); assert.equal(T.geri.metin, true);
@@ -550,7 +550,7 @@ ekranTest('E4 gerçek Chrome 390 EN: alt panel taşmaz, sayfa yatay kaymaz, aray
   [E.olc0, E.olc1, E.olc2].forEach((x) => { assert.ok(x.yatay <= E.yatay0 + 1 && x.pYatay <= 1 && x.logYatay <= 1, 'yatay taşma: ' + JSON.stringify(x)); assert.equal(x.tasan, 0); assert.equal(x.logTasan, 0); });
   assert.deepEqual([E.onay.st, E.onay.istek, E.oneri.st, E.oneri.istek, E.uyg.st, E.geri.metin, E.kapi.hata, E.kapi2.istek], ['confirming', 0, 'proposal_ready', 1, 'applied', true, 'kapali', 2]); assert.match(E.uyg.yeni, /planned jointly/);
   const R2 = K.trDar, G2 = K.enGenis; [R2, G2].forEach((x) => { assert.ok(!x.hata, x.hata); assert.deepEqual(x.hataK, []); assert.deepEqual([x.oneri.istek, x.uyg.st, x.geri.metin], [1, 'applied', true]); [x.olc0, x.olc1, x.olc2].forEach((y) => assert.ok(y.yatay <= x.yatay0 + 1 && y.tasan === 0 && y.logTasan === 0, JSON.stringify(y))); });
-  assert.deepEqual(G2.eksik, []); assert.equal(G2.olc0.pad, '396px');
+  assert.deepEqual(G2.eksik, []); assert.ok(Math.abs(parseFloat(G2.olc0.pad) - (1440 / 3 + 24)) <= 1, G2.olc0.pad);
 });
 
 /* ========================================================================== G. sentetik senaryolar (sıfır ölçütleri) */

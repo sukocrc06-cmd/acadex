@@ -4775,6 +4775,25 @@ window.AX_EN = {
 "Ayda <b>{#}</b> sınav": "<b>{#}</b> exams a month",
 "Ayda <b>{#}</b> Acadia mesajı": "<b>{#}</b> Acadia messages a month",
 "<b>{#} GB</b> dosya alanı": "<b>{#} GB</b> file storage",
-"Sınav haftasında <b>öncelikli sıra</b>": "<b>Priority queue</b> during exam week"
+"Sınav haftasında <b>öncelikli sıra</b>": "<b>Priority queue</b> during exam week",
+"Maddeler zaten kısa; Acadia değişiklik önermedi, asetat aynı kaldı.": "The bullets are already short; Acadia suggested no change, the slide stayed the same.",
+"Acadia ek bir şey önermedi; asetat aynı kaldı.": "Acadia suggested nothing new; the slide stayed the same.",
+"Başka asetata geçtin; Acadia’nın önerisi uygulanmadı. O asetata dönüp yeniden dene.": "You moved to another slide; Acadia’s suggestion was not applied. Go back to that slide and try again.",
+"Asetat sen beklerken değişti; öneri uygulanmadı. Yeniden dene.": "The slide changed while you were waiting; the suggestion was not applied. Try again.",
+"Veri kimliği (yer/ölçü/durum/dönem/formül) değişmiş.": "The data identity (place/measure/status/period/formula) changed.",
+"Yazı kalın yapıldı.": "Text made bold.",
+"Kalınlık kaldırıldı.": "Bold removed.",
+"Sola hizalandı.": "Aligned left.",
+"Ortalandı.": "Centered.",
+"Sağa hizalandı.": "Aligned right.",
+"Uygulandı.": "Applied.",
+"Yazı {#} boyuna büyütüldü.": "Text enlarged to size {#}.",
+"Yazı {#} boyuna küçültüldü.": "Text reduced to size {#}.",
+"Yazı en küçük boyda (10).": "Text is already at the smallest size (10).",
+"Nesne zaten bu renkte.": "The object already has this color.",
+"Nesne zaten en önde.": "The object is already in front.",
+"Nesne zaten en arkada.": "The object is already at the back.",
+"Nesne zaten {*}.": "The object is already {*}.",
+"Asetat zaten {*} zeminde.": "The slide already has the {*} background."
 }
 };

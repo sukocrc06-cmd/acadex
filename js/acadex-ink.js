@@ -7315,7 +7315,8 @@ var SBX = (function () {
   if (temaKutu) temaKutu.addEventListener('click', function (ev) {
     if (ev.target.closest('[data-temaekle]')) { temaIn.value = ''; temaIn.click(); return; }
     var b = ev.target.closest('[data-tema]'); if (!b) return; var id = b.getAttribute('data-tema');
-    temaSec(id ? TEMALAR.concat(temaBenim(), deck.tema ? [deck.tema] : []).filter(function (t) { return t.id === id; })[0] : null);
+    if ((deck.tema ? deck.tema.id : '') === id) return;      /* #70 §9: şablon seçimi tek geri al adımı (aynı şablon adım yazmaz) */
+    pushTm(); temaSec(id ? TEMALAR.concat(temaBenim(), deck.tema ? [deck.tema] : []).filter(function (t) { return t.id === id; })[0] : null);
     /* yazı tipi geç gelirse sığdırma eski ölçüyle kalmasın */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { renderStage(); renderThumbs(); });
   });
@@ -8807,17 +8808,21 @@ var SBX = (function () {
      Başlık biçimli (Her Sözcük Büyük) başlıkta denetlenmez; kısaltmalar onDenetle'de (idKimlik) yine denetlenir */
   var sdAdlar = function (t) { var out = [], s = String(t || '');
     s.replace(/[\p{L}\p{N}'’-]+/gu, function (w, i) { var on = s.slice(0, i), oz = on.replace(/[\s"“”«»(\[]+$/, ''), bas = !oz || /[.!?:;•·–—-]$/.test(oz) || /\n[\s"“(]*$/.test(on);
+      if (w.length < 2 || /°\s*$/.test(on) || (/\d\s*$/.test(on) && /^[A-Za-z]{1,4}\d?$/.test(w))) return w;      /* #70: "46,66 °C", "354 Mt", "2024 Q4" birim/dönemdir, ad değil (K7); dönem ve birim edFark'ta denetlenir */
       if (!bas && /^[A-ZÇĞİÖŞÜ]/.test(w)) { var k = idKat(w).replace(/['’].*$/, '').split(/[^a-z0-9]+/)[0]; if (k && out.indexOf(k) < 0) out.push(k); } return w; });
     return out; };
   var sdSozler = function (t) { return idKat(t).match(/[a-z0-9]+/g) || []; };
   var sdBasHarf = function (t) { var W = String(t).match(/\p{L}{4,}/gu) || []; return W.length >= 2 && W.filter(function (w) { return /^[A-ZÇĞİÖŞÜ]/.test(w); }).length / W.length >= 0.6; };
   /* Türkçe ekle kurulan neden (-dığı için) ve koşul (-sa/-se) onDenetle sözcük listesinde yok; sohbet yeniden yazımı bunları da korur (28.11.2026) */
   var SD_NEDEN_EK = /[a-z]{2,}(dig|dug|tig|tug)[iu][a-z]{0,3} icin(?=[^a-z]|$)/g, SD_KOSUL_EK = /[a-z]{2,}(ir|ur|ar|er|az|ez|di|du|ti|tu|mis|mus|acak|ecek|yor)s[ae](k|niz|lar|ler|m|n)?(?=[^a-z]|$)/g;
+  /* #70 (K7): yazı öğesindeki kısa başlık satırı (Her Sözcük Büyük) yeni metinde h gibi sayılır (eski ad yine aranır: küçük harfe çevrilmesi kayıp değil); bulunan ad sdAd.w'de (ret iletisinde gösterilir) */
+  var sdBasSat = function (t) { return String(t || '').split('\n').filter(function (l) { return !(l.split(/\s+/).length <= 10 && sdBasHarf(l)); }).join('\n'); };
   var sdAd = function (eski, yeni, pm, tip) {
+    sdAd.w = '';
     if (tip === 'h' && (sdBasHarf(yeni) || sdBasHarf(eski))) return null;
-    var sz = sdSozler(eski + '\n' + pm + '\n' + ON_EK.kaynaklarda.join(' ')), yz = sdSozler(yeni), es = function (w, L) { return L.some(function (z) { return w.length < 4 ? z === w : kokEs(w, z); }); };
-    if (sdAdlar(yeni).some(function (w) { return !es(w, sz); })) return 'yeni';
-    if (sdAdlar(eski).some(function (w) { return !es(w, yz); })) return 'eksik';
+    var sz = sdSozler(eski + '\n' + pm + '\n' + ON_EK.kaynaklarda.join(' ')), yz = sdSozler(yeni), es = function (w, L) { return L.some(function (z) { return w.length < 4 ? z === w : kokEs(w, z); }); }, w;
+    if ((w = sdAdlar(sdBasSat(yeni)).filter(function (w) { return !es(w, sz); })[0])) { sdAd.w = w; return 'yeni'; }
+    if ((w = sdAdlar(eski).filter(function (w) { return !es(w, yz); })[0])) { sdAd.w = w; return 'eksik'; }
     return null;
   };
   var sdPm = function (kn, reg) { return arr(kn).map(function (k) { var p = reg[k.sid] && arr(reg[k.sid].parca).filter(function (x) { return x.pid === k.pid; })[0]; return p ? p.metin : ''; }).join('\n'); };
@@ -8894,6 +8899,7 @@ var SBX = (function () {
   var sdHed = function (x, y, neden) { return { slide_id: x.s.id, element_id: String(x.e.id), expected_text_hash: kyHash(x.e.text), operation: 'replace_text', replacement_text: y, reason: neden }; };
   /* öneri denetimi: deste, gerçek kimlik, sınırlar, hash, güvenlik; yapısal işler kendi denetimiyle, öteki her yeniden yazım onDenetle (sayı, olgu, olumsuzluk + onKutup, koşul, neden, karşılaştırma, mutlak, kısaltma) + sdAd */
   var sdDenetle = function (K, d) {
+    sdDenetle.w = '';
     if (!K || !d || K.deste !== d) return 'deste';
     var H = arr(K.hedefler), reg = kyKayit(d), gr = {}, ng = 0, gor = {}, i, h;
     if (!H.length) return 'hedef'; if (H.length > SD_TOP) return 'sinir';
@@ -8917,6 +8923,8 @@ var SBX = (function () {
       if (onSay(SD_NEDEN_EK, e.text) !== onSay(SD_NEDEN_EK, y)) return 'neden';
       if (onSay(SD_KOSUL_EK, e.text) !== onSay(SD_KOSUL_EK, y)) return 'kosul';
       if (sdAd(e.text, y, sdPm(kn, reg), e.type)) return 'ad';
+      /* #70 §8: veri kimliği (yer/ölçü/durum/dönem/formül) değişen sohbet önerisi reddedilir; ad denetiminden sonra, aynı edFark kuralları */
+      var F = typeof edFark === 'function' ? edFark(e.text, y, { mod: 'chat' }).filter(function (f) { return f.p0; }) : []; if (F.length) { sdDenetle.w = F[0].neden; return 'veri'; }
     }
     return null;
   };
@@ -9045,7 +9053,9 @@ var SBX = (function () {
   var SD_HATA_TR = { kapali: 'Akıllı editör şu an kapalı; hiçbir şey gönderilmedi. Yerel işlemler (tekrar azaltma, basit kısaltma, madde bölme, terim değiştirme, madde sırası, açıklama) çalışıyor.', kota: 'Öneri hizmetinin kotası doldu.', sinir: 'Çok sık öneri istendi; birkaç dakika sonra yeniden dene.',
     zaman: 'Öneri zaman aşımına uğradı.', hata: 'Öneri hizmetine ulaşılamadı.', yanit: 'Öneri hizmetinin yanıtı geçersizdi; öneri gösterilmedi.', gecersiz: 'İstek geçersiz sayıldı.', sigmadi: 'Seçilen metinler gönderim sınırına sığmıyor; hiçbir şey gönderilmedi. Daha az asetat ya da öğe seç.',
     reddedildi: 'Öneri güvenlik denetiminden geçmedi; uygulanmadı.', bayat: 'Öneri bayatladı; uygulanmadı.', uzun: 'Komut 400 karakteri aşıyor; kısalt.', mesgul: 'Önceki istek sürüyor.' };
-  var SD_RED_TR = { deste: 'Sunum değişti.', sinir: 'Toplu düzenleme sınırı aşıldı.', yapi: 'Yapısal değişiklik denetimden geçmedi.', terim: 'Terim değişikliği güvenli değil.' };
+  var SD_RED_TR = { deste: 'Sunum değişti.', sinir: 'Toplu düzenleme sınırı aşıldı.', yapi: 'Yapısal değişiklik denetimden geçmedi.', terim: 'Terim değişikliği güvenli değil.', veri: 'Veri kimliği (yer/ölçü/durum/dönem/formül) değişmiş.' };
+  /* ret iletisi + somut ayrıntı (#70: hangi ad, hangi veri) */
+  var sdRedMetin = function (n) { if (!n) return ''; var m = ON_RED_TR[n] || SD_RED_TR[n] || '', w = n === 'ad' ? sdAd.w && '“' + sdAd.w + '”' : n === 'veri' ? sdDenetle.w : ''; return w ? m + ' ' + w : m; };
   var SD_BAYAT_TR = { deste: 'Sunum değişti.', asetat: 'Asetat değişti ya da silindi.', oge: 'Öğe silindi.', metin: 'Öğenin metni değişti.', kaynak: 'Kaynak ya da parça değişti.' };
   var SD_YOK_TR = { veri: 'Grafik ve tablo verisini sohbetle değiştirmiyorum. Veriyi öğeyi seçip elle düzenleyebilirsin; yanındaki metni kısaltmamı ya da netleştirmemi isteyebilirsin.',
     gorsel: 'Görsel ekleyip değiştirmiyorum. Görseli düzenleyicide elle değiştirebilirsin; asetattaki metni düzenlememi isteyebilirsin.',
@@ -9058,11 +9068,14 @@ var SBX = (function () {
     'terim-yok': 'Bu terimi düzenlenebilir metinlerde tam sözcük olarak bulamadım; hiçbir şey değişmedi.', 'terim-ek': 'Terim yalnız ekli biçimde geçiyor; ek uyumu bozulmasın diye değiştirmedim.', 'terim-cift': 'Hangi terimi hangisiyle değiştireyim? Tırnakla yaz: "eski terim" yerine "yeni terim".',
     'sira-liste': 'Sıralamak için tek bir madde listesi seç.', 'sira-ayni': 'Maddeler zaten bu sırada; hiçbir şey değişmedi.', red: 'Yerel öneri denetimden geçmedi; hiçbir şey değişmedi.', bos: 'Bu metinlerde güvenle yapılacak yerel bir değişiklik bulamadım.' };
   var sdIsMesgul = function () { return SH.durum === 'sending' || SH.durum === 'thinking' || SH.durum === 'applying'; };
+  /* #70: kullanıcı iletisinin kendi durumu. Onay beklerken hiçbir şey gitmemiştir: "gönderildi" yazılmaz */
+  var SD_MS_TR = { gonderiliyor: 'Gönderiliyor', onay: 'Gönderim onayı bekleniyor', bekleniyor: 'Gönderildi · yanıt bekleniyor', oneri: 'Öneri hazır', basarisiz: 'Başarısız oldu', gonderildi: 'Gönderildi', iptal: 'Gönderilmedi' };
+  var sdUSt = function (st) { var u = SH.sonU; if (u) u.st = st || ({ sending: 'gonderiliyor', confirming: 'onay', thinking: 'bekleniyor', proposal_ready: 'oneri', failed: 'basarisiz', stale: 'basarisiz', cancelled: 'iptal' }[SH.durum] || 'gonderildi'); };
   /* yeni deste → sohbet silinir (paintMeta'dan çağrılır) */
-  var sdDeste = function () { if (SH.deste === deck) return; var ac = SH.acik; SH = { deste: deck, log: [], cift: [], durum: 'idle', son: null, bekle: null, I: null, A: null, ozel: false, duzen: false, red: null, oturum: SH.oturum + 1, acik: ac }; sdBoya(); };
+  var sdDeste = function () { if (SH.deste === deck) return; var ac = SH.acik; SH = { deste: deck, log: [], cift: [], durum: 'idle', son: null, bekle: null, I: null, A: null, ozel: false, duzen: false, red: null, oturum: SH.oturum + 1, acik: ac, dar: SH.dar }; sdBoya(); };
   var sdEkle = function (m, ozet) { SH.log.push(m); if (ozet != null) { var u = ''; for (var i = SH.log.length - 1; i >= 0; i--) if (SH.log[i].m === 'user') { u = SH.log[i].t; break; } SH.cift.push({ u: String(u).slice(0, 2 * SD_KOMUT), a: String(ozet).slice(0, 600) }); if (SH.cift.length > SD_CIFT) SH.cift.shift(); } };
   var sdSor = function (A, h, sec, ozet) { SH.bekle = { A: A }; SH.durum = 'clarification_required'; sdEkle({ m: 'clarify', h: h, sec: sec || [] }, ozet); };
-  var sdHataEkle = function (kod, neden, nedenTR) { SH.durum = kod === 'bayat' ? 'stale' : 'failed'; sdEkle({ m: 'error', kod: kod, h: '<p class="qa-no" data-sh-hata="' + X(kod) + '"><span>' + (SD_HATA_TR[kod] || SD_HATA_TR.hata) + '</span>' + (neden && nedenTR ? ' <small data-sh-neden="' + X(neden) + '">' + nedenTR + '</small>' : '') + ' <span>Sunum değişmedi.</span></p>' }, 'hata:' + kod); };
+  var sdHataEkle = function (kod, neden, nedenTR) { SH.durum = kod === 'bayat' ? 'stale' : 'failed'; sdEkle({ m: 'error', kod: kod, h: '<p class="qa-no" data-sh-hata="' + X(kod) + '"><span>' + (SD_HATA_TR[kod] || SD_HATA_TR.hata) + '</span>' + (neden && nedenTR ? ' <small data-sh-neden="' + X(neden) + '">' + X(nedenTR) + '</small>' : '') + ' <span>Sunum değişmedi.</span></p>' }, 'hata:' + kod); };
   var sdBilgi = function (h, ozet, durum) { SH.durum = durum || 'idle'; sdEkle({ m: 'assistant', h: h }, ozet); };
   /* niyet işleme: soru, desteklenmeyen, hedef sorunları, açıklama, yerel öneri, model onayı. Soru ve açıklama sıfır değişiklik */
   var sdIlerle = function (A) {
@@ -9096,24 +9109,24 @@ var SBX = (function () {
   var sdGonder = function (metin, sec) {
     sdDeste(); if (sdIsMesgul()) return false;
     var B = SH.bekle;
-    if (sec) { SH.bekle = null; sdEkle({ m: 'user', t: sec.t }); SH.durum = 'sending'; sdIlerle(sec.v.metin != null ? sdAnla(sec.v.metin, deck, B, SH) : Object.assign({}, B ? B.A : {}, sec.v)); sdBoya(); return true; }
+    if (sec) { SH.bekle = null; sdEkle(SH.sonU = { m: 'user', t: sec.t, st: 'gonderiliyor' }); SH.durum = 'sending'; sdIlerle(sec.v.metin != null ? sdAnla(sec.v.metin, deck, B, SH) : Object.assign({}, B ? B.A : {}, sec.v)); sdUSt(); sdBoya(); return true; }
     metin = String(metin == null ? '' : metin).trim(); if (!metin) return false;
     if (metin.length > SD_KOMUT) { sdHataEkle('uzun'); sdBoya(); return false; }
-    SH.bekle = null; sdEkle({ m: 'user', t: metin }); SH.durum = 'sending';
-    sdIlerle(sdAnla(metin, deck, B, SH)); sdBoya(); return true;
+    SH.bekle = null; sdEkle(SH.sonU = { m: 'user', t: metin, st: 'gonderiliyor' }); SH.durum = 'sending';
+    sdIlerle(sdAnla(metin, deck, B, SH)); sdUSt(); sdBoya(); return true;
   };
   var sdOnayla = function (cagir) {
     if (SH.durum !== 'confirming' || !SH.I || !SH.A) return null;
     var A = SH.A, I = sdIstek(A, deck, SH.ozel, SH), o = SH.oturum; SH.I = I;
-    if (!I.sigar) { sdHataEkle('sigmadi'); sdBoya(); return null; }
-    SH.durum = 'thinking'; sdBoya();
+    if (!I.sigar) { sdHataEkle('sigmadi'); sdUSt(); sdBoya(); return null; }
+    SH.durum = 'thinking'; sdUSt(); sdBoya();
     return sdModel(A, I, deck, cagir).then(function (r) {
       if (SH.oturum !== o) return r;      /* deste değişti: yanıt atılır */
-      if (r.durum !== 'tamam') { sdHataEkle(r.durum, r.neden, r.neden ? (ON_RED_TR[r.neden] || SD_RED_TR[r.neden] || '') : ''); }
+      if (r.durum !== 'tamam') { sdHataEkle(r.durum, r.neden, sdRedMetin(r.neden)); }
       else if (r.K) { SH.son = r.K; SH.duzen = false; SH.red = null; SH.durum = 'proposal_ready'; sdEkle({ m: 'plan', K: r.K }, 'oneri:groq:' + r.K.hedefler.length); }
       else if (r.R.niyet === 'clarify') sdSor(A, '<p data-sh-soru="model" data-no-i18n>' + X(r.R.soru.question) + '</p>', r.R.soru.options.map(function (z) { return { h: sdUs(z), t: z, v: { metin: z } }; }), r.R.mesaj);
       else sdBilgi('<p data-sh-model="' + X(r.R.niyet) + '" data-no-i18n>' + X(r.R.mesaj) + '</p>', r.R.mesaj, 'idle');
-      sdBoya(); return r;
+      sdUSt(); sdBoya(); return r;
     });
   };
   var sdKartPlan = function (K, akt) {
@@ -9131,7 +9144,7 @@ var SBX = (function () {
     if (K.sinir.length) h += '<p><small>Sınırlar</small></p><ul class="on-l">' + onListe(K.sinir, yr) + '</ul>';
     h += '<p class="sxd-sub" style="margin:6px 0 0" data-sh-sinir>Yalnız bu öğelerin metni değişir; konum, boyut, yazı tipi, renk, grafik, tablo, görsel, kaynakça ve notlar aynı kalır. Değişen iddialar doğrulanmadı sayılır. Hepsi birlikte uygulanır ve tek adımda geri alınır.</p>';
     if (!akt) return h + '</div>';
-    if (SH.duzen) return h + (SH.red ? '<p class="qa-no" data-sh-red="' + X(SH.red) + '"><span>Düzenleme denetimden geçmedi.</span> <small>' + (ON_RED_TR[SH.red] || SD_RED_TR[SH.red] || '') + '</small></p>' : '') + '<div class="sxd-acts"><button type="button" class="sxd-b sm" data-sh-duzenvaz>vazgeç</button><button type="button" class="sxd-b sm pri" data-sh-duzenok>denetle ve kullan</button></div></div>';
+    if (SH.duzen) return h + (SH.red ? '<p class="qa-no" data-sh-red="' + X(SH.red) + '"><span>Düzenleme denetimden geçmedi.</span> <small>' + X(sdRedMetin(SH.red)) + '</small></p>' : '') + '<div class="sxd-acts"><button type="button" class="sxd-b sm" data-sh-duzenvaz>vazgeç</button><button type="button" class="sxd-b sm pri" data-sh-duzenok>denetle ve kullan</button></div></div>';
     return h + '<div class="sxd-acts"><button type="button" class="sxd-b sm pri" data-sh-uygula>Uygula</button><button type="button" class="sxd-b sm" data-sh-duzen>Öneriyi düzenle</button><button type="button" class="sxd-b sm" data-sh-yeniden>Yeniden öner</button><button type="button" class="sxd-b sm" data-sh-vazgec>Vazgeç</button></div></div>';
   };
   var sdKartOnay = function (m, akt) {
@@ -9154,7 +9167,7 @@ var SBX = (function () {
   };
   var sdKart = function (m, akt) {
     var b = '<li class="sh-m sh-' + m.m + '" data-sh-m="' + (m.m === 'onay' ? 'plan' : m.m) + '"' + (m.m === 'onay' ? ' data-sh-onay-m' : '') + '>';
-    if (m.m === 'user') return b + '<p data-no-i18n>' + X(m.t) + '</p></li>';
+    if (m.m === 'user') return b + '<p data-no-i18n>' + X(m.t) + '</p>' + (m.st ? '<small class="sh-ms" data-sh-ms="' + m.st + '">' + sdSp(SD_MS_TR[m.st]) + '</small>' : '') + '</li>';
     if (m.m === 'clarify') return b + m.h + (akt && SH.durum === 'clarification_required' && m.sec.length ? '<div class="sxd-acts sh-sec">' + m.sec.map(function (z, i) { return '<button type="button" class="sxd-b sm" data-sh-sec="' + i + '">' + z.h + '</button>'; }).join('') + '</div>' : '') + '</li>';
     if (m.m === 'onay') return b + sdKartOnay(m, akt && SH.durum === 'confirming') + '</li>';
     if (m.m === 'plan') return b + sdKartPlan(m.K, akt && SH.durum === 'proposal_ready' && SH.son === m.K) + '</li>';
@@ -9175,10 +9188,11 @@ var SBX = (function () {
   var sdTikla = function (t) {
     var a = function (k) { return t.hasAttribute(k); };
     if (a('data-sh-kapat')) { sdAc(false); return; }
+    if (a('data-sh-daralt')) { sdDar(!SH.dar); return; }
     if (a('data-sh-sec')) { var m = SH.log[SH.log.length - 1], z = m && m.m === 'clarify' && m.sec[+t.getAttribute('data-sh-sec')]; if (z) sdGonder(null, { t: z.t || t.textContent.trim(), v: z.v }); return; }
     if (a('data-sh-onay')) { sdOnayla(); return; }
-    if (a('data-sh-vazgec')) { if (SH.durum === 'confirming' || SH.durum === 'proposal_ready') { SH.durum = 'cancelled'; SH.I = null; SH.son = null; sdEkle({ m: 'assistant', h: '<p data-sh-vazgecildi>' + sdSp('Vazgeçildi; sunum değişmedi.') + '</p>' }, 'vazgecildi'); } sdBoya(); return; }
-    if (a('data-sh-yeniden')) { if (SH.durum !== 'proposal_ready' || !SH.son) return; var A = Object.assign({}, SH.son.A, { model: 1, onceki: null }); SH.son = null; sdEkle({ m: 'user', t: t.textContent.trim() }); sdIlerle(A); sdBoya(); return; }
+    if (a('data-sh-vazgec')) { if (SH.durum === 'confirming' || SH.durum === 'proposal_ready') { if (SH.durum === 'confirming') sdUSt('iptal'); SH.durum = 'cancelled'; SH.I = null; SH.son = null; sdEkle({ m: 'assistant', h: '<p data-sh-vazgecildi>' + sdSp('Vazgeçildi; sunum değişmedi.') + '</p>' }, 'vazgecildi'); } sdBoya(); return; }
+    if (a('data-sh-yeniden')) { if (SH.durum !== 'proposal_ready' || !SH.son) return; var A = Object.assign({}, SH.son.A, { model: 1, onceki: null }); SH.son = null; sdEkle(SH.sonU = { m: 'user', t: t.textContent.trim(), st: 'gonderiliyor' }); sdIlerle(A); sdUSt(); sdBoya(); return; }
     if (a('data-sh-duzen')) { if (SH.durum === 'proposal_ready') { SH.duzen = true; SH.red = null; } sdBoya(); return; }
     if (a('data-sh-duzenvaz')) { SH.duzen = false; SH.red = null; sdBoya(); return; }
     if (a('data-sh-duzenok')) {
@@ -9192,21 +9206,31 @@ var SBX = (function () {
       SH.durum = 'applying'; var r = sdUygula(SH.son, onOrtam());
       if (r.before) { SH.durum = 'applied'; sdEkle({ m: 'result', R: r }, 'uygulandi:' + r.oge); paintKalite(); say('Değişiklik uygulandı.', undo); }
       else if (r.hata === 'bayat') sdHataEkle('bayat', r.neden, SD_BAYAT_TR[r.neden]);
-      else sdHataEkle(r.hata === 'gecersiz' ? 'reddedildi' : 'hata', r.neden, r.neden ? (ON_RED_TR[r.neden] || SD_RED_TR[r.neden] || '') : '');
+      else sdHataEkle(r.hata === 'gecersiz' ? 'reddedildi' : 'hata', r.neden, sdRedMetin(r.neden));
       sdBoya(); return;
     }
     if (a('data-sh-geri')) { var R = SH.log[SH.log.length - 1]; if (R && R.m === 'result' && undoS[undoS.length - 1] === R.R.before) { undo(); SH.durum = 'cancelled'; SH.son = null; sdEkle({ m: 'assistant', h: '<p data-sh-geri-son>' + sdSp('Değişiklik geri alındı.') + '</p>' }, 'geri alindi'); } sdBoya(); return; }
   };
   var sdAc = function (ac) {
     var P = Q('[data-sh]'), b = Q('[data-sh-ac]'); if (!P) return; sohbetSozluk(); sdDeste();
-    SH.acik = ac = ac == null ? P.hidden : !!ac; P.hidden = !ac; root.classList.toggle('sh-acik', ac); if (b) b.setAttribute('aria-expanded', String(ac));
-    if (typeof applyScale === 'function') { applyScale(); fitThumbs(); }      /* panel sahneyi daraltır: ölçek yalnız pencere boyutunda yenileniyordu, sahne panelin altına taşıyordu (28.11.2026) */
+    SH.acik = ac = ac == null ? P.hidden : !!ac; P.hidden = !ac; if (b) b.setAttribute('aria-expanded', String(ac));
+    sdDar(ac ? !!SH.dar : false, 1);      /* panel sahneyi daraltır: ölçek yalnız pencere boyutunda yenileniyordu, sahne panelin altına taşıyordu (28.11.2026) */
     var ta = P.querySelector('[data-sh-in]'); ta.placeholder = gqDil() === 'en' ? 'e.g. shorten slide 3' : 'örn. 3. slaytı kısalt';
     sdBoya(); if (ac) ta.focus(); else if (b) b.focus();
   };
+  /* #70: daraltılmış panel yalnız başlık şerididir; sahne tam genişliğe döner. Kapatmak sohbeti silmez */
+  var sdDar = function (dar, ic) {
+    var P = Q('[data-sh]'); if (!P) return; if (!ic) SH.dar = !!dar;
+    P.classList.toggle('sh-dar', !!dar); root.classList.toggle('sh-acik', !P.hidden && !dar); root.classList.toggle('sh-acik-dar', !P.hidden && !!dar);
+    var d = P.querySelector('[data-sh-daralt]'); if (d) { d.setAttribute('aria-expanded', String(!dar)); d.setAttribute('aria-label', dar ? 'Genişlet' : 'Daralt'); }      /* ok işareti CSS'te: çevrilecek yazı değil */
+    if (typeof applyScale === 'function') { applyScale(); fitThumbs(); }      /* panel sahneyi daraltır: ölçek yalnız pencere boyutunda yenileniyordu, sahne panelin altına taşıyordu (28.11.2026) */
+  };
   var sdCss = function () {
     if (document.getElementById('ax-sh-css')) return; var st = document.createElement('style'); st.id = 'ax-sh-css';
-    st.textContent = '.sx-sh{position:fixed;right:12px;top:72px;bottom:12px;width:380px;max-width:calc(100vw - 24px);z-index:60;display:flex;flex-direction:column;background:#FFFDF7;border:1.5px solid #1A2A5C;border-radius:16px;box-shadow:4px 5px 0 #1A2A5C;color:#0D1838;font:14px/1.45 "Instrument Sans",system-ui,sans-serif;box-sizing:border-box}' +
+    /* #70: style.css .dashboard-view-section.active{transform:translateY(0)} bölümü fixed öğelerin kapsayıcısı yapıyordu: panel
+       görünüm alanına değil 1300+ px'lik bölüme göre konumlanıyor, yazma kutusu ekranın altında kalıyordu (29.11.2026) */
+    st.textContent = '#acadexsunum-view.axu.active{transform:none}#sunum.sunum{--sh-w:clamp(320px,33.333vw,560px)}' +
+      '.sx-sh{position:fixed;right:12px;top:72px;bottom:12px;width:var(--sh-w);max-width:calc(100vw - 24px);z-index:60;display:flex;flex-direction:column;background:#FFFDF7;border:1.5px solid #1A2A5C;border-radius:16px;box-shadow:4px 5px 0 #1A2A5C;color:#0D1838;font:14px/1.45 "Instrument Sans",system-ui,sans-serif;box-sizing:border-box}' +
       '.sx-sh[hidden]{display:none}.sx-sh *{box-sizing:border-box}.sx-sh .sh-ust{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1.5px dashed #E4DCC8}.sx-sh .sh-ust b{font:800 16px "Bricolage Grotesque",sans-serif}' +
       '.sx-sh .sh-hedef{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4B5675;font-size:12.5px}.sx-sh .sh-x{width:32px;height:32px;border:0;border-radius:50%;background:#F1ECDF;color:#1A2A5C;font-size:18px;cursor:pointer;flex:none}' +
       '.sx-sh .sh-log{list-style:none;margin:0;padding:10px 12px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px}.sx-sh .sh-m{margin:0;padding:8px 10px;border-radius:12px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}' +
@@ -9215,8 +9239,14 @@ var SBX = (function () {
       '.sx-sh .sh-alt{padding:8px 12px 12px;border-top:1.5px dashed #E4DCC8}.sx-sh .sh-alt textarea{width:100%;min-height:56px;resize:vertical;font:inherit;padding:8px;border:1.5px solid #E4DCC8;border-radius:10px;background:#fff}' +
       '.sx-sh .sh-alt-r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.sx-sh .sh-alt-r small{color:#4B5675;min-width:0;overflow-wrap:anywhere}.sx-sh .sh-ozel{display:flex;gap:6px;align-items:flex-start;margin:4px 0}.sx-sh .on-duz textarea{width:100%}' +
       '.sx-sh .sxd-acts{justify-content:flex-start}.sx-sh .sh-sec .sxd-b{text-align:left;max-width:100%;overflow-wrap:anywhere}' +
-      '@media (min-width:1101px){#sunum.sunum.sh-acik{padding-right:396px}}' +      /* .sunum: :is(#acadexsunum-view.axu,…) .sunum dolgusu (1,2,0) bunu eziyordu (28.11.2026) */
-      '@media (max-width:720px){.sx-sh{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:72vh;border-radius:16px 16px 0 0;box-shadow:0 -4px 0 #1A2A5C}}';
+      '.sx-sh .sh-ms{display:block;margin-top:2px;font-size:11px;opacity:.8}.sx-sh .sh-ms[data-sh-ms="basarisiz"]{opacity:1;color:#FFB4A8;font-weight:700}' +
+      '.sx-sh .sh-dz{width:32px;height:32px;border:0;border-radius:50%;background:#F1ECDF;color:#1A2A5C;font-size:15px;cursor:pointer;flex:none}.sx-sh .sh-dz::before{content:"▾"}.sx-sh.sh-dar .sh-dz::before{content:"▴"}' +
+      '.sx-sh.sh-dar{bottom:auto}.sx-sh.sh-dar .sh-log,.sx-sh.sh-dar .sh-alt{display:none}.sx-sh.sh-dar .sh-ust{border-bottom:0}' +
+      '@media (min-width:861px){#sunum.sunum.sh-acik{padding-right:calc(var(--sh-w) + 24px)}}' +
+      /* #70 §8: panel açıkken kalan genişlik ≤1280 düzenine düşer (araç kutusu sahnenin altına); yoksa 1440'ta sahne 375 px'e iniyordu, 1280'den dar */
+      '@media (min-width:861px) and (max-width:1920px){#sunum.sunum.sh-acik .sx-desk{grid-template-columns:150px minmax(0,1fr)}#sunum.sunum.sh-acik .sx-box{grid-column:1 / -1;position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 22px}#sunum.sunum.sh-acik .sx-box > .hd{grid-column:1 / -1}}' +      /* .sunum: :is(#acadexsunum-view.axu,…) .sunum dolgusu (1,2,0) bunu eziyordu (28.11.2026) */
+      /* #70 §8: dar ekranda katlanan panel alta yapışık kalır (genel .sh-dar{bottom:auto} onu ekran dışına atıyordu) */
+      '@media (max-width:860px){.sx-sh{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:min(56vh,520px);border-radius:16px 16px 0 0;box-shadow:0 -4px 0 #1A2A5C}.sx-sh.sh-dar{height:auto;bottom:0}#sunum.sunum.sh-acik{padding-bottom:calc(min(56vh,520px) + 24px)}#sunum.sunum.sh-acik-dar{padding-bottom:84px}}';
     document.head.appendChild(st);
   };
   var sohbetSozluk = function () {
@@ -9225,6 +9255,7 @@ var SBX = (function () {
     var ek = { 'Sohbetle düzenle': 'Edit by chat', '✎ sohbetle düzenle': '✎ edit by chat', 'Kapat': 'Close', 'Gönder': 'Send', 'Hedef:': 'Target:', '{#}. asetat': 'slide {#}', '{#}–{#}. asetatlar': 'slides {#}–{#}', 'önceki:': 'previous:', 'şimdiki:': 'current:',
       'Sunumun metnini doğal dille düzenle. Önce öneri gösteririm; sen onaylamadan hiçbir şey değişmez.': 'Edit the presentation text in plain language. I show a proposal first; nothing changes until you approve.',
       'Örnek: “3. slaytı kısalt”, “sonuç bölümünü güçlendir”, “bu slaytı öğrenciler için sadeleştir”, “neden zayıf, henüz değiştirme”.': 'Examples: “shorten slide 3”, “strengthen the conclusion section”, “simplify this slide for students”, “why is it weak, don\'t change yet”.',
+      'Gönderiliyor': 'Sending', 'Gönderim onayı bekleniyor': 'Waiting for send approval', 'Gönderildi · yanıt bekleniyor': 'Sent · waiting for reply', 'Öneri hazır': 'Proposal ready', 'Başarısız oldu': 'Failed', 'Gönderildi': 'Sent', 'Gönderilmedi': 'Not sent', 'Daralt': 'Collapse', 'Genişlet': 'Expand',
       'Gönderiliyor…': 'Sending…', 'Düşünüyorum…': 'Thinking…', 'Gönderim onayı bekleniyor.': 'Waiting for send approval.', 'Yanıtını bekliyorum.': 'Waiting for your answer.', 'Öneri hazır; onayını bekliyor.': 'Proposal ready; waiting for your approval.', 'Uygulanıyor…': 'Applying…', 'Uygulandı.': 'Applied.', 'Öneri bayatladı.': 'The proposal is stale.', 'Olmadı; sunum değişmedi.': 'That did not work; the presentation did not change.', 'Vazgeçildi.': 'Cancelled.',
       'Akıllı editör şu an kapalı; hiçbir şey gönderilmedi. Yerel işlemler (tekrar azaltma, basit kısaltma, madde bölme, terim değiştirme, madde sırası, açıklama) çalışıyor.': 'The smart editor is off right now; nothing was sent. Local actions (reducing repetition, simple shortening, splitting bullets, replacing terms, bullet order, explanations) still work.',
       'Seçilen metinler gönderim sınırına sığmıyor; hiçbir şey gönderilmedi. Daha az asetat ya da öğe seç.': 'The selected texts do not fit the send limit; nothing was sent. Pick fewer slides or elements.', 'Öneri bayatladı; uygulanmadı.': 'The proposal is stale; it was not applied.', 'Komut 400 karakteri aşıyor; kısalt.': 'The command is over 400 characters; shorten it.', 'Önceki istek sürüyor.': 'The previous request is still running.',
@@ -9266,8 +9297,8 @@ var SBX = (function () {
   };
   (function () {
     if (Q('[data-sh]')) return; sdCss();
-    root.insertAdjacentHTML('beforeend', '<aside class="sx-sh ax-sxd" id="ax-sh" data-sh hidden aria-label="Sohbetle düzenle" data-sh-st="idle"><header class="sh-ust"><b>Sohbetle düzenle</b><span class="sh-hedef" data-sh-hedef></span><button type="button" class="sh-x" data-sh-kapat aria-label="Kapat">×</button></header>' +
-      '<ol class="sh-log" data-sh-log aria-live="polite"></ol><form class="sh-alt" data-sh-form><textarea data-sh-in rows="2" maxlength="' + SD_KOMUT + '" aria-label="Sohbetle düzenle" data-no-i18n></textarea><div class="sh-alt-r"><small data-sh-durum role="status"></small><button type="submit" class="sxd-b sm pri" data-sh-gonder>Gönder</button></div></form></aside>');
+    root.insertAdjacentHTML('beforeend', '<aside class="sx-sh ax-sxd" id="ax-sh" data-sh hidden aria-label="Sohbetle düzenle" data-sh-st="idle"><header class="sh-ust"><b>Sohbetle düzenle</b><span class="sh-hedef" data-sh-hedef></span><button type="button" class="sh-dz" data-sh-daralt aria-label="Daralt" aria-expanded="true" aria-controls="ax-sh-log"></button><button type="button" class="sh-x" data-sh-kapat aria-label="Kapat">×</button></header>' +
+      '<ol class="sh-log" id="ax-sh-log" data-sh-log aria-live="polite"></ol><form class="sh-alt" data-sh-form><textarea data-sh-in rows="2" maxlength="' + SD_KOMUT + '" aria-label="Sohbetle düzenle" data-no-i18n></textarea><div class="sh-alt-r"><small data-sh-durum role="status"></small><button type="submit" class="sxd-b sm pri" data-sh-gonder>Gönder</button></div></form></aside>');
     var P = Q('[data-sh]'), ta = P.querySelector('[data-sh-in]');
     P.addEventListener('click', function (e) { var t = e.target.closest('button'); if (t && P.contains(t)) sdTikla(t); });
     P.addEventListener('change', function (e) { if (e.target.hasAttribute('data-sh-ozel') && SH.durum === 'confirming') { SH.ozel = !!e.target.checked; SH.I = sdIstek(SH.A, deck, SH.ozel, SH); sdBoya(); } });
@@ -9899,7 +9930,7 @@ var SBX = (function () {
     if (b.hasAttribute('data-hk-is')) { var a = +D.querySelector('[data-hk-a]').value, c2 = +D.querySelector('[data-hk-b]').value; if (c2 - a + 1 > SD_AS || c2 < a) { pqDurum(pqT('En çok 5 asetatlık bir aralık seç.', 'Choose a range of at most 5 slides.'), 1); return; } if (!pqKirliMi()) return; D.close(); hkKomut(at('data-hk-is'), a, c2); return; }
     /* koç */
     if (b.hasAttribute('data-kc-as')) { PQ.kc.as = +at('data-kc-as'); PQ.kc.oneri = null; pqBoya(); return; }
-    if (b.hasAttribute('data-kc-ozel-ok')) { if (!kcOzelSure(D.querySelector('[data-kc-ozel]').value)) { pqDurum(pqT('1–180 dakika arası bir süre yaz.', 'Enter 1–180 minutes.'), 1); return; } pqBoya(); return; }
+    if (b.hasAttribute('data-kc-ozel-ok')) { if (!kcOzelSure(D.querySelector('[data-kc-ozel]').value)) { pqDurum(pqT('1–180 dakika arası bir süre yaz.', 'Enter 1–180 minutes.'), 1); return; } pqDurum(pqT('Toplam süre ', 'Total time set to ') + Math.floor(+D.querySelector('[data-kc-ozel]').value) + pqT(' dakika olarak ayarlandı.', ' minutes.')); pqBoya(); return; }      /* #70 §9: başarıda eski hata iletisi kalmasın */
     if (b.hasAttribute('data-kc-prova-ac')) { var sel = Q('[data-rh-goal]', rh); if ([5, 10, 15, 20].indexOf(KC.dk) >= 0) sel.value = String(KC.dk); else kcOzelSure(KC.dk); D.close(); rhOpen(Q('[data-pq-ac]')); return; }
     if (b.hasAttribute('data-kc-oner')) { var i = PQ.kc.as, k2 = kcKoc(deck, i); PQ.kc.oneri = { i: i, sid: deck.slides[i].id, metin: kcNotMetni(k2) }; pqBoya(); return; }
     if (b.hasAttribute('data-kc-vazgec')) { PQ.kc.oneri = null; pqBoya(); return; }
@@ -9980,8 +10011,9 @@ var SBX = (function () {
   /* ---------- selection, drag, resize, text editing ---------- */
   var selEl = function () { return selId ? stage.querySelector('[data-id="' + selId + '"]') : null; };
   var selObj = function () { var s = cur(); if (!s || !selId) return null; for (var i = 0; i < s.els.length; i++) if (s.els[i].id === selId) return s.els[i]; return null; };
-  var LAB = { viz: 'çizim', h: 'başlık', t: 'metin', ul: 'madde listesi', rect: 'kutu', ellipse: 'daire', arrow: 'ok', mark: 'vurgu', img: 'görsel', chart: 'grafik', table: 'tablo', math: 'formül', mmd: 'diyagram' };
-  var paintSel = function () { var o = selObj(); Q('[data-selsec]').classList.toggle('off', !o); Q('[data-seln]').textContent = o ? LAB[o.type] : 'nesne yok'; };
+  var LAB = { icon: 'ikon', viz: 'çizim', h: 'başlık', t: 'metin', ul: 'madde listesi', rect: 'kutu', ellipse: 'daire', arrow: 'ok', mark: 'vurgu', img: 'görsel', chart: 'grafik', table: 'tablo', math: 'formül', mmd: 'diyagram' };
+  var paintSel = function () { var o = selObj(), k = Q('[data-selsec]'); k.classList.toggle('off', !o); Q('[data-seln]').textContent = o ? LAB[o.type] : 'nesne yok · önce asetatta bir nesneye tıkla';
+    Q('[data-selsec]').querySelectorAll('[data-op],[data-col]').forEach(function (b) { if (o) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); }); };
   var select = function (id) { QA('.sx-el.sel', stage).forEach(function (x) { x.classList.remove('sel'); }); selId = id; var el = selEl(); if (el) el.classList.add('sel'); paintSel(); };
   var commitEdit = function () {
     if (!editId) return; var el = stage.querySelector('[data-id="' + editId + '"]'), s = cur(), o = null;
@@ -10060,8 +10092,24 @@ var SBX = (function () {
   });
 
   /* ---------- pencil box ---------- */
+  /* #70 (§9): seçili nesne düğmeleri sessiz kalmaz. Seçim yoksa ya da işlem bir şey değiştirmeyecekse nedeni söylenir. */
+  var SEC_YOK = 'Önce asetatta bir nesneye tıkla; bu düğmeler seçili nesneyi değiştirir.';
+  var YAZISIZ = { img: 1, viz: 1, mmd: 1 }, HIZA_TR = { left: 'sola hizalı', center: 'ortalı', right: 'sağa hizalı' };
+  var opBos = function (k, o, i, s) {
+    if (YAZISIZ[o.type] && /^(bigger|smaller|bold|left|center|right)$/.test(k)) return 'Bu ayar ' + LAB[o.type] + ' için geçerli değil; yazı boyutu, kalınlık ve hizalama yalnız yazılı nesnelerde çalışır.';
+    if (k === 'bigger' && o.size >= 160) return 'Yazı en büyük boyda (160).';
+    if (k === 'smaller' && o.size <= 10) return 'Yazı en küçük boyda (10).';
+    if (HIZA_TR[k] && (o.align || 'left') === k) return 'Nesne zaten ' + HIZA_TR[k] + '.';
+    if (k === 'front' && i === s.els.length - 1) return 'Nesne zaten en önde.';
+    if (k === 'back' && i === 0) return 'Nesne zaten en arkada.';
+    return ''; };
+  var buyuk = function (t) { return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1); };
+  var opSonuc = function (k, o) { var a = LAB[o.type] || 'nesne';
+    a = buyuk(a); return { bigger: 'Yazı ' + o.size + ' boyuna büyütüldü.', smaller: 'Yazı ' + o.size + ' boyuna küçültüldü.', bold: o.bold ? 'Yazı kalın yapıldı.' : 'Kalınlık kaldırıldı.', left: 'Sola hizalandı.', center: 'Ortalandı.', right: 'Sağa hizalandı.',
+      front: a + ' en öne alındı.', back: a + ' en arkaya alındı.', dup: a + ' çoğaltıldı.' }[k] || 'Uygulandı.'; };
   var op = function (k) {
-    var s = cur(), o = selObj(); if (!s || !o) return; var i = s.els.indexOf(o);
+    var s = cur(), o = selObj(); if (!s || !o) { say(SEC_YOK); return; } var i = s.els.indexOf(o);
+    var bos = opBos(k, o, i, s); if (bos) { say(bos); return; }      /* #70 (§9): etkisiz tık geri al adımı yazmaz, nedenini söyler */
     if (k === 'del' && kunyeSahibi(s, o)) { say('Fotoğrafın künyesi tek başına silinmez; fotoğrafı seçip silersen künyesiyle birlikte gider.'); return; }
     push();
     if (k === 'bigger') boyYazar(o, Math.min(160, o.size + 2));
@@ -10073,12 +10121,16 @@ var SBX = (function () {
     else if (k === 'dup') { var c = clone(o); fitKopya(o, c); c.id = uid(); c.x += 16; c.y += 16; iddiaYenile(s, null, [c]); s.els.push(c); selId = c.id;      /* #49: kopyanın iddiası kendi kimliğini alır */ var kc = kunyesi(s, o); if (kc) { var cc = clone(kc); fitKopya(kc, cc); cc.id = uid(); cc.x += 16; cc.y += 16; c.creditId = cc.id; s.els.push(cc); } }
     else if (k === 'del') { var kd = kunyesi(s, o); s.els.splice(i, 1); if (kd) s.els.splice(s.els.indexOf(kd), 1); selId = null; renderStage(); refreshThumb(); dirty(); stage.focus(); say(LAB[o.type] + ' silindi.', undo); return; }
     renderStage(); refreshThumb(); dirty(); var el = selEl(); if (el) el.focus({ preventScroll: true });
+    say(opSonuc(k, o), undo);
   };
   QA('[data-op]').forEach(function (b) { b.addEventListener('click', function () { op(b.getAttribute('data-op')); }); });
   QA('[data-col]').forEach(function (b) { b.addEventListener('click', function () {
-    var o = selObj(); if (!o) return; push(); var c = b.getAttribute('data-col');
-    if (o.type === 'rect' || o.type === 'ellipse') o.fill = c === '#FFFFFF' ? '#FFFFFF' : c + (c === '#0D1838' ? '' : '33'); else o.color = c;
-    renderStage(); refreshThumb(); dirty();
+    var o = selObj(); if (!o) { say(SEC_YOK); return; } var c = b.getAttribute('data-col'), dolgu = o.type === 'rect' || o.type === 'ellipse', yeni = dolgu ? (c === '#FFFFFF' ? '#FFFFFF' : c + (c === '#0D1838' ? '' : '33')) : c;
+    if (YAZISIZ[o.type]) { say('Renk ' + LAB[o.type] + ' için geçerli değil; yazı, şekil, tablo ve grafikte çalışır.'); return; }
+    if (String((dolgu ? o.fill : o.color) || '').toUpperCase() === yeni.toUpperCase()) { say('Nesne zaten bu renkte.'); return; }
+    var z0 = zeminKoyu; zeminKoyu = koyuMu(cur()) ? 1 : 0; var g0 = renkSec(o);
+    push(); if (dolgu) o.fill = yeni; else o.color = c; var g1 = renkSec(o); zeminKoyu = z0;
+    renderStage(); refreshThumb(); dirty(); say(buyuk(LAB[o.type] || 'nesne') + ' rengi değişti.' + (!dolgu && g0 === g1 ? ' Koyu zeminde lacivert ve beyaz yazı aynı (beyaz) görünür; fark açık zeminde çıkar.' : ''), undo);
   }); });
   var ensureSlide = function () { if (!cur()) { deck.slides.push({ id: uid(), bg: 'clear', notes: '', els: [] }); deck.cur = deck.slides.length - 1; renderAll(); } return cur(); };
   var addEl = function (e) { push(); var s = ensureSlide(); s.els.push(e); selId = e.id; renderStage(); refreshThumb(); paintMeta(); dirty(); var el = selEl(); if (el) { el.focus({ preventScroll: true }); if (/^(h|t|ul)$/.test(e.type)) startEdit(el); } };
@@ -10476,6 +10528,25 @@ var SBX = (function () {
       if (e.type === 't' && e.bold && v.length <= 40 && sj >= 0 && !els[sj].bold) { out.push(v + ': ' + els[sj].text); kul[sj] = 1; return; }
       if (v.length > 2) out.push(v); });
     return out; };
+  /* #70 (K6): düzen değişince [n] atıfı düşmez. LAY.table hücreleri txt → stripMd'den geçer ve "[1]" silinir;
+     atıf önce kendi hücresine (kaynak satırı/hücre aynı sırada), yine yoksa tablonun altındaki açıklamaya, o da yoksa
+     ayrı "Kaynak:" satırına geri konur. Değer, birim, grafik ve tablo verisi değişmez; yalnız atıf metni eklenir. */
+  var ATIF_RE = /\[\d+(?:\s*[,–-]\s*\d+)*\]/g;
+  var elMetni = function (e) { if (!e || e.muted || e.dz) return ''; if (e.type === 'table' && e.table) return [].concat(arr(e.table.headers), [].concat.apply([], arr(e.table.rows).map(arr))).join(' '); var v = String(e.text || ''); return e.type === 'chart' || e.type === 'img' || /^\s*\d{1,2}\s*$/.test(v) ? '' : v; };   /* "01" gündem numarası veri değildir */
+  var atifNo = function (t) { var o = []; (String(t || '').match(ATIF_RE) || []).forEach(function (m) { (m.match(/\d+/g) || []).forEach(function (n) { if (o.indexOf(n) < 0) o.push(n); }); }); return o; };
+  /* düşen sayı uyarısı: oran (3:1) tek değer, gösterim metindeki biçimle (442,2) */
+  var duzSay = function (t) { var o = [], RO = /\d+(?:[.,]\d+)?\s*:\s*\d+(?:[.,]\d+)?/g; t = String(t || '').replace(ATIF_RE, ' ').replace(RO, function (m) { o.push({ k: 'r' + m.replace(/\s+/g, '').replace(',', '.'), ham: m.replace(/\s+/g, '') }); return ' '; });
+    return o.concat(bvSayilar(t).map(function (x) { return { k: 'n' + x.v, ham: x.ham }; })); };
+  var atifKoru = function (s, eski, veri) {
+    var yok = function () { var var1 = atifNo(arr(s.els).map(elMetni).join(' ')); return atifNo(eski).filter(function (n) { return var1.indexOf(n) < 0; }); };
+    if (!yok().length) return '';
+    var tb = arr(s.els).filter(function (e) { return e.type === 'table' && e.table; })[0];
+    if (tb && veri && arr(veri.rows).length) arr(tb.table.rows).forEach(function (r, i) { var r0 = arr(arr(veri.rows)[i]); arr(r).forEach(function (h, j) { var a = String(r0[j] == null ? '' : txt(r0[j]) === h ? r0[j] : '').match(ATIF_RE); if (a && String(h).indexOf(a[0]) < 0) r[j] = String(h) + ' ' + a.join(' '); }); });
+    var kal = yok(); if (!kal.length) return 'hücre';
+    var tag = '[' + kal.join(', ') + ']', alt = tb && arr(s.els).filter(function (e) { return e.type === 't' && !e.muted && !e.dz && e.y > tb.y; }).pop();
+    if (alt) { alt.text = String(alt.text || '').replace(/\s+$/, '') + ' ' + tag; return 'açıklama'; }
+    s.els.push(E('t', 70, 486, 820, 28, { text: (typeof curLang === 'function' && curLang() === 'en' ? 'Source: ' : 'Kaynak: ') + tag, size: 14, color: SOFT }));
+    return 'satır'; };
   var laysEl = Q('[data-lays]');
   laysEl.innerHTML = DUZENLER.map(function (d, i) { return (i && DUZENLER[i - 1].g === d.g ? '' : '<b class="sx-lays-g">' + X(d.g) + '</b>') + '<button type="button" class="sx-lay" data-lay="' + d.k + '" data-dz="' + i + '">' + wfSVG(d) + '<span>' + X(d.l) + '</span></button>'; }).join('');
   laysEl.addEventListener('click', function (e) {
@@ -10492,7 +10563,13 @@ var SBX = (function () {
     /* Fotoğraf yeni düzene taşınır (Phase 2): eskiden düzen değişince fotoğraf sessizce kayboluyordu. Yeni düzenin yuvasına
        sığarsa künyesi ve kaynak bilgisiyle konur; sığmazsa kaldırıldığı söylenir (geri al getirir). */
     var fotolar = s.els.filter(function (x) { return x.type === 'img' && x.src; }), kun0 = fotolar.map(function (x) { var kc = s.els.filter(function (y) { return y.id === x.creditId; })[0]; return kc ? kc.text : ''; }), fnot = '';
-    s.els = alt || LAY[k].f(t || (k === 'end' ? 'Teşekkürler' : 'Başlık'), bl, c); s.lay = k; s.v = alt ? v : 0; yaziFit(s); selId = null;
+    var eskiMetin = arr(s.els).map(elMetni).join('\n'), eskiSay = duzSay(eskiMetin);
+    s.els = alt || LAY[k].f(t || (k === 'end' ? 'Teşekkürler' : 'Başlık'), bl, c); s.lay = k; s.v = alt ? v : 0;
+    var atifYer = atifKoru(s, eskiMetin, c.data), yeniSay = duzSay(arr(s.els).map(elMetni).join('\n')).map(function (x) { return x.k; }), gd = {},
+      dusen = eskiSay.filter(function (x) { var i = yeniSay.indexOf(x.k); if (i < 0) return !gd[x.k] && (gd[x.k] = 1); yeniSay.splice(i, 1); return false; }).map(function (x) { return x.ham; });
+    if (atifYer) not += atifYer === 'hücre' ? ' Atıflar tablo hücrelerinde korundu.' : ' Atıflar ' + (atifYer === 'açıklama' ? 'tablo açıklamasına' : 'kaynak satırına') + ' taşındı.';
+    if (dusen.length) not += ' Dikkat: ' + dusen.slice(0, 4).join(', ') + ' bu düzende görünmüyor; geri al ile önceki düzene dönebilirsin.';
+    yaziFit(s); selId = null;
     if (fotolar.length) { var fp = fotolar.slice(0, 2).map(fotoGeri), fy = gorselSec(s, fp, fp.length > 1 && k === 'list' && !s.v ? 'iki' : '', fp[0].alt);
       if (fy) { gorselUygula(s, fy, []); s.els.filter(function (x) { return x.type === 'img' && x.src; }).forEach(function (x, j) { var kc = s.els.filter(function (y) { return y.id === x.creditId; })[0]; if (kc && kun0[j]) { kc.text = kun0[j]; kunyeUydur(s, kc); } }); }
       else fnot = ' Fotoğraf bu düzende yazıya sığmadığı için kaldırıldı; geri al ile geri getirebilirsin.'; }
@@ -10500,7 +10577,8 @@ var SBX = (function () {
     say('Asetat “' + d.l + '” düzenine geçti; başlığın ve yazıların taşındı.' + (v && !alt ? ' Bu düzen için madde sayısı uymadı, klasik liste kullanıldı.' : '') + not + fnot, undo);
   });
   QA('[data-bg]').forEach(function (b) { b.addEventListener('click', function () {
-    var s = ensureSlide(); push(); s.bg = b.getAttribute('data-bg');
+    var s = ensureSlide(), BG_TR = { clear: 'açık', blue: 'mavi', navy: 'lacivert' }; if ((s.bg || 'clear') === b.getAttribute('data-bg')) { say('Asetat zaten ' + BG_TR[b.getAttribute('data-bg')] + ' zeminde.'); return; }      /* #70 §9: boş geri al adımı yazma */
+    push(); s.bg = b.getAttribute('data-bg');
     s.els.forEach(function (e) { if (s.bg === 'navy' && e.color === NAVY) e.color = '#FFFFFF'; else if (s.bg !== 'navy' && e.color === '#FFFFFF' && e.type !== 'rect') e.color = NAVY; });
     renderStage(); refreshThumb(); dirty();
   }); });
@@ -10585,7 +10663,14 @@ var SBX = (function () {
     return b;
   };
   var AI = {
-    short: function (s) { var n = 0; s.els.forEach(function (e) { if (e.muted) return; if (e.type === 'ul') { var v = e.text.split('\n').map(shortLine).join('\n'); if (v !== e.text) { e.text = v; n++; } } else if (e.type === 't' && sentences(e.text).length > 1) { e.text = sentences(e.text)[0]; n++; } }); return n ? 'Maddeler ve metinler kısaltıldı.' : 'Kısaltılacak uzun bir şey bulamadım.'; },
+    /* #70 (K1): yerel kısaltma ilk cümleyi tutup kalanını atmaz. Her madde/cümle ayrı kısalır, atıfı geri eklenir; sayı, dönem,
+       birim, yer, atıf ya da durum kaybettiren kısaltma (edFark p0) o satırda yapılmaz, satır olduğu gibi kalır. */
+    short: function (s) {
+      var n = 0, kor = 0, kisa = function (l) { if (!l.trim()) return l; var c = edAtifTasi(l, [shortLine(l)])[0]; if (c === l || c.length >= l.length) return l; if (edP0(edFark(l, c, { mod: 'short' }))) { kor++; return l; } return c; };
+      s.els.forEach(function (e) { if (e.muted || (e.type !== 'ul' && e.type !== 't') || !e.text) return;
+        var v = e.type === 'ul' ? e.text.split('\n').map(kisa).join('\n') : sentences(e.text).map(kisa).join(' ');
+        if (v !== e.text) { var w0 = e.warn, y0 = e.why; e.text = v; e.warn = null; e.why = null; edUyariTasi(e, w0, y0); n++; } });
+      return n ? 'Maddeler ve metinler kısaltıldı.' + (kor ? ' ' + kor + ' satır veri kaybı olmadan kısaltılamadığı için olduğu gibi kaldı.' : '') : kor ? 'Güvenle kısaltacak bir şey bulamadım; içerik korundu (kısaltma sayı, dönem ya da atıf düşürüyordu).' : 'Kısaltılacak uzun bir şey bulamadım.'; },
     rich: function (s) { var u = null; s.els.forEach(function (e) { if (e.type === 'ul' && !u) u = e; }); var t = titleOf(s) || 'bu konu'; if (u) { u.text = (u.muted ? '' : u.text + '\n') + 'Örnek: ' + t.toLocaleLowerCase('tr') + ' için gerçek hayattan bir örnek ekle'; u.muted = false; } else s.els.push(E('t', 90, 440, 780, 40, { text: 'Örnek: ' + t.toLocaleLowerCase('tr') + ' için gerçek hayattan bir örnek ekle', size: 20, color: SOFT })); return 'Acadia’ya şu an ulaşılamadı; örnek için yer açtım, sen doldur.'; },
     list: function (s) { var n = 0; s.els.forEach(function (e) { if (e.type === 't' && !e.muted && sentences(e.text).length > 1) { e.type = 'ul'; e.text = sentences(e.text).map(function (x) { return x.replace(/\.$/, ''); }).join('\n'); e.h = Math.max(e.h, 200); n++; } }); return n ? 'Paragraf maddelere bölündü.' : 'Bu asetatta maddeye çevrilecek uzun bir paragraf yok.'; },
     note: function (s, quiet) {
@@ -10660,6 +10745,8 @@ var SBX = (function () {
     if (maxW && w.length > maxW + 4) { var cut = w.slice(0, maxW).join(' '), bi = -1, mm, rx = /[,;:](?=\s)|\s[–—](?=\s)/g; while ((mm = rx.exec(cut))) bi = mm.index; var cl = bi > 0 ? cut.slice(0, bi) : cut; t = bi > 0 && cl.split(/\s+/).length >= Math.ceil(maxW * .55) ? cl : cut + '…'; }
     return t.replace(/[.;,:]+$/, '');
   };
+  /* #70 (K1/K3): sözcük sınırında kesmek değer/ölçü/yer düşürecekse satır kesilmeden kalır (A: "… yüzey sıcaklığı maksimum 46,66 °C") */
+  var tidyKoru = function (l, maxW) { var x = tidyLine(l, maxW), y = tidyLine(l, 0); return x !== y && edP0(edFark(y, x, { mod: 'short' })) ? y : x; };
   var addQ = function (s, text) {
     var bottom = 120;
     s.els.forEach(function (e) { if (!DECOR[e.type] && !e.muted && e.type !== 'h') bottom = Math.max(bottom, e.y + Math.min(e.h, measureH(e, s) || e.h)); });
@@ -10671,6 +10758,116 @@ var SBX = (function () {
     var q = E('t', 70, Math.round(bottom + 8), 820, 44, { text: text, size: 22, color: BLUE, bold: true }); s.els.push(q); settle(s, q); return q;
   };
   var diffEls = function (a, b) { var m = {}; a.els.forEach(function (e) { m[e.id] = e; }); return b.els.filter(function (e) { var o = m[e.id]; return !o || o.text !== e.text || o.type !== e.type; }).map(function (e) { return e.id; }); };
+  /* ---------- #70 GÜVENLİ DÜZENLEME (29.11.2026) ----------
+     Kısalt / zenginleştir / konuşmacı notu / soru ve sohbet editörü için eski ↔ yeni karşılaştırması. #69 yardımcılarıyla
+     (bvSayilar, bvBirim, bvYerler, kbDurum, kbOlcu, kbQ) ve sayıya bağlı cümle düzeyinde bakar; yerel, ağ/model yok, metne
+     dokunmaz. p0: veri kimliği ya da kaynak kaybı (önizlemede açık onay ister); öteki yalnız uyarı. Belirsizde bulgu yok ya
+     da yalnız uyarı (küçük tam sayı, olumsuzluk, kesinlik sözcüğü). mod: short | rich | note | q | chat (chat yalnız
+     onDenetle'nin bakmadığı yer/ölçüm/durum/çeyrek/formül/getiri). */
+  /* #69 KB_ROI'ye ek, yalnız düzenleme farkında: "%300 getiri sağladı" biçimi (yatırım ile getiri arasına sözcük girince KB_ROI tutmaz) */
+  var ED_GETIRI = /(?:^|[^\p{L}])getiri(?:si|yi)?\s+(?:sağla|getir|elde et|yarat)\p{L}*|%\s?\d+(?:[.,]\d+)?\s+(?:getiri|k[âa]r)(?![\p{L}])/iu;
+  var ED_KESIN = /(?:^|[^\p{L}])(?:kesinlikle|şüphesiz|mutlaka|her zaman|asla|garanti\p{L}*|kanıtl[aı]\p{L}*|definitely|certainly|always|never|guarantee\p{L}*|proves?|proven)(?![\p{L}])/iu;
+  var ED_GENIS = /(?:^|[^\p{L}])(?:tüm|bütün|hepsi|her (?:kent|şehir|ülke|şirket|sektör|bölge)\p{L}*|evrensel\p{L}*|all|every|universal(?:ly)?)(?![\p{L}])/iu;
+  var ED_ZARAR = /(?:^|[^\p{L}])(?:zarar\p{L}*|net loss|losses|loss)(?![\p{L}])/iu;
+  var ED_LTV = [/(?:^|[^\p{L}])cac\s*(?:[\/÷]|bölü|divided by|over)\s*ltv(?![\p{L}])/iu, /=\s*[^.=\n]{0,24}(?:^|[^\p{L}])ltv\s*[−×*+-]\s*cac(?![\p{L}])/iu,
+    /(?:^|[^\p{L}])ltv\s+(?:minus|eksi|times|çarpı)\s+cac(?![\p{L}])/iu, /(?:^|[^\p{L}])cac['’]?n[iı]n\s+ltv['’]?y?[ea]\s+(?:bölün|oran)/iu, /(?:^|[^\p{L}])ltv['’]?n[iı]n\s+cac['’]?[dt][ea]n\s+çıkar/iu];
+  var ED_OLDU = /(?:^|[^\p{L}])(?:oldu|olmuştur|aşıldı|aştı|tamamlandı|kuruldu|was|became|exceeded)(?![\p{L}])/iu;      /* hedef/tahmin değerinin gerçekleşmiş gibi yazılması (KB_GERCEK'e ek, yalnız #70) */
+  var edEs = function (a, b) { return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); };
+  var edSay = function (t) { var s = bvM(bvEtiket(t)); return bvSayilar(s).map(function (x) { return { v: x.v, yil: x.yil, b: bvBirim(s, x), ham: x.ham }; }); };
+  var edCumleler = function (t) { return kbCumle(bvEtiket(t)).map(function (c) { return { c: c, n: edSay(c) }; }); };
+  var ED_OLCU_TR = { surface: 'yüzey', air: 'hava', installed_capacity: 'kurulu güç', generation: 'üretim' }, ED_DURUM_TR = { actual: 'gerçekleşen', target: 'hedef', forecast: 'tahmin', cumulative: 'dönem toplamı', estimate: 'yaklaşık' };
+  var edFark = function (eski, yeni, o) {
+    o = o || {}; eski = String(eski || ''); yeni = String(yeni || '');
+    var mod = o.mod || 'rich', nt = mod === 'note' || mod === 'q', ch = mod === 'chat', ref = nt ? String(o.ref || '') : eski + '\n' + String(o.src || ''), out = [], gor = {};
+    var ek = function (kod, p0, v, neden) { if (gor[kod + '|' + v]) return; gor[kod + '|' + v] = 1; out.push({ kod: kod, p0: !!p0, v: String(v), neden: neden }); };
+    var nE = edSay(eski), nY = edSay(yeni), nR = edSay(ref), CY = edCumleler(yeni), CR = edCumleler(ref);
+    var icinde = function (L, x) { return L.some(function (z) { return edEs(z.v, x.v); }); };
+    var kucuk = function (x) { return !x.b && x.v === Math.round(x.v) && x.v <= 10; };      /* "3 nokta", "2 kaynak": bağlam sayısı, veri sayılmaz */
+    var capa = function (fn) { CY.forEach(function (z) { z.n.forEach(function (x) { if (x.yil || kucuk(x)) return; var r = CR.filter(function (q) { return icinde(q.n, x); }); if (r.length) fn(z, x, r); }); }); };
+    if (!ch) {
+      /* 1. sayı / dönem kaybı */
+      if (mod === 'short' || mod === 'rich') nE.forEach(function (x) { if (icinde(nY, x) || kucuk(x)) return;
+        if (x.yil) { ek('DONEM_DUSTU', 1, x.ham, x.ham + ' dönemi yeni metinde yok.'); } else ek('SAYI_DUSTU', 1, x.ham, x.ham + (x.b ? ' ' + x.b : '') + ' değeri yeni metinde yok.'); });
+      /* 2. aynı değer başka birimle */
+      nY.forEach(function (x) { if (!x.b) return; var r = nR.filter(function (z) { return edEs(z.v, x.v) && z.b; }); if (r.length && !r.some(function (z) { return z.b === x.b; })) ek('BIRIM_DEGISTI', 1, x.ham, x.ham + ' için birim ' + r[0].b + ' iken ' + x.b + ' yazılmış.'); });
+      /* 3. yeni sayı / yıl */
+      nY.forEach(function (x) { if (icinde(nR, x)) return;
+        if (mod === 'rich') { ek('SAYI_YENI', 0, x.ham, x.ham + (o.src ? ' kaynak belgede geçmiyor' : ' eski metinde yoktu') + '; doğrula.'); return; }
+        if (x.yil) { if (nt) ek('YIL_YENI', 1, x.ham, x.ham + ' yılı asetatta ya da kaynakta yok.'); return; }
+        if (kucuk(x)) { if (nt) ek('SAYI_YENI', 0, x.ham, x.ham + ' asetatta geçmiyor; doğrula.'); return; }
+        ek('SAYI_YENI', 1, x.ham, x.ham + (x.b ? ' ' + x.b : '') + (nt ? ' asetatta ya da kaynakta yok.' : ' eski metinde yoktu; kısaltma yeni sayı eklememeli.')); });
+      /* 4. dönem: dönem toplamı tek yıla, ya da başka yıla bağlanmış (aynı değer) */
+      capa(function (z, x, r) { var yy = bvYillar(z.c); if (!yy.length) return;
+        var kum = r.filter(function (q) { return bvYillar(q.c).length >= 2 && BV_KUM.test(q.c); })[0];
+        if (kum && yy.length === 1 && !BV_KUM.test(z.c)) { ek('DONEM_DARALDI', 1, x.ham, x.ham + ' kaynakta ' + bvYillar(kum.c).join('–') + ' dönemi toplamı; yeni metin onu ' + yy[0] + ' yılına bağlıyor.'); return; }
+        var ry = []; r.forEach(function (q) { ry = ry.concat(bvYillar(q.c)); }); if (ry.length && yy.some(function (y) { return ry.indexOf(y) < 0; })) ek('DONEM_DEGISTI', 1, x.ham, x.ham + ' için dönem ' + ry.join('/') + ' iken ' + yy.join('/') + ' yazılmış.'); });
+    }
+    /* 5. ölçüm kapsamı (yüzey ↔ hava, kurulu güç ↔ üretim) aynı sayı için */
+    capa(function (z, x, r) { var a = kbOlcu(z.c), b = r.map(function (q) { return kbOlcu(q.c); }).filter(Boolean); if (a && b.length && b.indexOf(a) < 0) ek('OLCU_DEGISTI', 1, x.ham, x.ham + ' ' + ED_OLCU_TR[b[0]] + ' ölçümü iken ' + ED_OLCU_TR[a] + ' diye yazılmış.'); });
+    if (mod === 'short' || mod === 'rich' || ch) [[BV_YUZ, 'yüzey'], [KB_HAVA, 'hava'], [BV_KAP, 'kurulu güç'], [BV_URE, 'üretim']].forEach(function (p) { if (p[0].test(eski) && !p[0].test(yeni) && nE.length) ek('OLCU_DUSTU', mod !== 'rich', p[1], '“' + p[1] + '” ölçüm kapsamı yeni metinde yok.'); });
+    /* 6. değer durumu (gerçekleşen / hedef / tahmin) aynı sayı için */
+    capa(function (z, x, r) { var a = kbDurum(z.c), b = r.map(function (q) { return kbDurum(q.c); }).filter(Boolean);
+      if (!a && (b[0] === 'target' || b[0] === 'forecast') && ED_OLDU.test(z.c)) a = 'actual';
+      if (a && b.length && b.indexOf(a) < 0) ek('DURUM_DEGISTI', 1, x.ham, x.ham + ' ' + ED_DURUM_TR[b[0]] + ' değer iken ' + ED_DURUM_TR[a] + ' diye yazılmış.');
+      else if (!a && b.length && b[0] !== 'estimate' && (mod === 'short' || ch)) ek('DURUM_DUSTU', 1, x.ham, x.ham + ' için “' + ED_DURUM_TR[b[0]] + '” niteliği yeni metinde yok.'); });
+    /* 7. yer */
+    if (!nt) bvYerler(eski).forEach(function (y) { if (!bvAnar(yeni, y)) ek('YER_DUSTU', 1, y, '“' + y + '” yeri yeni metinde yok.'); });
+    if (!ch) bvYerler(yeni).forEach(function (y) { if (!bvAnar(ref, y)) ek('YER_YENI', mod !== 'rich', y, '“' + y + '” yeri ' + (nt ? 'asetatta ya da kaynakta' : 'eski metinde') + ' yok.'); });
+    /* 8. atıf */
+    if (mod === 'short' || mod === 'rich') { var aE = atifNo(eski), aY = atifNo(yeni);
+      aE.forEach(function (n) { if (aY.indexOf(n) < 0) ek('ATIF_DUSTU', 1, '[' + n + ']', '[' + n + '] atıfı yeni metinde yok; değer kaynaksız kalır.'); });
+      aY.forEach(function (n) { if (aE.indexOf(n) < 0) ek('ATIF_YENI', 0, '[' + n + ']', 'Yeni atıf [' + n + ']: kaynağın bunu söylediğini doğrula.'); }); }
+    /* 9. çeyrek */
+    var qE = kbQ(eski), qY = kbQ(yeni), qR = kbQ(ref);
+    if (mod === 'short' || ch) qE.forEach(function (q) { if (qY.indexOf(q) < 0) ek('CEYREK_DUSTU', 1, 'Q' + q, 'Q' + q + ' dönemi yeni metinde yok.'); });
+    if (nt) qY.forEach(function (q) { if (qR.indexOf(q) < 0) ek('CEYREK_YENI', 1, 'Q' + q, 'Q' + q + ' verisi asetatta yok.'); });
+    /* 10. getiri / kâr / zarar çıkarımı (olumsuz cümle sayılmaz) */
+    var yeniIddia = function (re) { return !re.test(ref) && CY.filter(function (z) { return re.test(z.c) && !KB_OLUMSUZ.test(z.c); })[0]; }, gi = yeniIddia(KB_ROI) || yeniIddia(ED_GETIRI), zi = yeniIddia(ED_ZARAR);
+    if (gi) ek('GETIRI_YENI', 1, gi.c.slice(0, 60), 'Kaynaksız getiri/kârlılık çıkarımı: “' + gi.c.slice(0, 90) + '”.');
+    if (zi) ek('ZARAR_YENI', 1, zi.c.slice(0, 60), 'Asetatta olmayan zarar/kayıp iddiası: “' + zi.c.slice(0, 90) + '”.');
+    /* 11. LTV/CAC formülü ters ya da yanlış işlemle */
+    ED_LTV.forEach(function (re) { var m = bvM(yeni).match(re); if (m && !re.test(bvM(ref))) ek('FORMUL_TERS', 1, m[0].trim(), 'LTV/CAC = LTV ÷ CAC; yeni metin “' + m[0].trim() + '” diyor.'); });
+    if (ch) return out;
+    /* 12. kesinlik / kapsam genişlemesi (uyarı) */
+    [[ED_KESIN, 'kesinlik'], [ED_GENIS, 'kapsam']].forEach(function (p) { var w = CY.filter(function (z) { return p[0].test(z.c); })[0]; if (w && !p[0].test(nt ? ref : eski)) ek('KESIN_YENI', 0, p[1], 'Yeni ' + p[1] + ' ifadesi: “' + w.c.slice(0, 80) + '”; kanıt bunu taşıyor mu?'); });
+    if (mod === 'short') {
+      /* 13. anahtar cümle, terim, olumsuzluk (uyarı) */
+      var kY = kbKok(yeni); kbCumle(bvEtiket(eski)).forEach(function (c) { var k = kbKok(c); if (k.length >= 2 && !kbOrtak(k, kY)) ek('CUMLE_DUSTU', 0, c.slice(0, 40), 'Cümle düştü: “' + c.slice(0, 80) + '”.'); });
+      (eski.match(/(?:^|[^\p{L}])([A-ZÇĞİÖŞÜ]{2,}[A-Za-z0-9]*)(?![\p{L}])/gu) || []).forEach(function (w) { w = w.replace(/^[^\p{L}]+/u, ''); if (yeni.indexOf(w) < 0) ek('TERIM_DUSTU', 0, w, '“' + w + '” terimi yeni metinde yok.'); });
+      if (onKutup(eski, yeni)) ek('KUTUP', 0, '', 'Olumsuzluk değişmiş olabilir; anlamı kontrol et.');
+    }
+    /* genel soru (sayı ya da özel ad/terim yok: "Bu bulgu sizce neyi değiştirmeli?") konu dışı sayılmaz (K5) */
+    if (mod === 'q') { var kq = kbKok(yeni), ozel = nY.length || /[\p{L}\d,;]\s+[A-ZÇĞİÖŞÜ]/u.test(yeni.replace(/^\s*soru\s*:\s*/i, '')); if (ozel && kq.length >= 2 && !kbOrtak(kq, kbKok(ref))) ek('KONU', 0, '', 'Soru asetatın konusuyla örtüşmüyor.'); }
+    return out;
+  };
+  var edP0 = function (F) { return arr(F).filter(function (f) { return f.p0; }).length; };
+  /* asetat içerik imzası: kimlik, düzen, not, öğe kimliği/türü/metni/verisi; boyut ve konum (fitSlide, settle) ile uyarı/iddia kaydı dışarıda (K8) */
+  var edImza = function (s) { return s ? JSON.stringify([s.id, s.lay || '', String(s.notes || ''), arr(s.els).map(function (e) { return e ? [e.id, e.type, typeof e.text === 'string' ? e.text : '', !!e.muted, e.table || null, e.chart || null, e.latex || '', e.src || ''] : null; })]) : ''; };
+  /* model satırları tidyLine'dan [n]'siz döner: eski satırdaki atıf en çok kök paylaşan yeni satıra geri eklenir */
+  var edAtifTasi = function (eski, lines) {
+    var hepsi = function () { return atifNo(lines.join(' ')); }, kk = lines.map(kbKok);
+    String(eski || '').split('\n').forEach(function (l) { (l.match(ATIF_RE) || []).forEach(function (tag) { var h = hepsi(); if (atifNo(tag).every(function (n) { return h.indexOf(n) >= 0; })) return;
+      var k0 = kbKok(l), bi = lines.length - 1, bv = 0; kk.forEach(function (k, i) { var v = kbOrtak(k0, k); if (v > bv) { bv = v; bi = i; } }); if (bi >= 0) lines[bi] = String(lines[bi]).replace(/\s+$/, '') + ' ' + tag; }); });
+    return lines; };
+  /* eski sarı satırların sayısı yeni satırda sürüyorsa uyarı ve nedeni taşınır (warn/why denetimsiz silinmez) */
+  var edUyariTasi = function (e, w0, y0) {
+    if (!w0 || !w0.length) return; var keys = {}; w0.forEach(function (l) { numKey(l).forEach(function (n) { keys[n] = (y0 && y0[l]) || 'doğrula'; }); });
+    var warn = arr(e.warn).slice(), why = e.why || {};
+    String(e.text || '').split('\n').forEach(function (l) { if (warn.indexOf(l) >= 0) return; var n = numKey(l).filter(function (q) { return keys[q]; })[0]; if (n) { warn.push(l); why[l] = keys[n]; } });
+    e.warn = warn.length ? warn : null; e.why = warn.length ? why : null; };
+  /* yeni kesin/getiri iddiası satırı da sarı (zenginleştir) */
+  var edIddiaIsaret = function (e, before) {
+    var warn = arr(e.warn).slice(), why = e.why || {};
+    String(e.text || '').split('\n').forEach(function (l) { if (warn.indexOf(l) >= 0 || KB_OLUMSUZ.test(l)) return; var r = [[KB_ROI, 'kaynaksız getiri çıkarımı'], [ED_GETIRI, 'kaynaksız getiri çıkarımı'], [ED_KESIN, 'yeni kesin iddia'], [ED_GENIS, 'kapsam genişledi']].filter(function (p) { return p[0].test(l) && !p[0].test(before); })[0]; if (r) { warn.push(l); why[l] = r[1] + ', doğrula'; } });
+    e.warn = warn.length ? warn : null; e.why = warn.length ? why : null; };
+  var edTum = function (k, s, work) {
+    var o = {}, orig = {}, n = 0; s.els.forEach(function (e) { orig[e.id] = e; });
+    var ref = [deck.title || '', titleOf(s), bodyOf(s), s.notes || '', work._srcT || ''].join('\n'), mod = k === 'list' ? 'short' : k === 'note' ? 'rich' : k;
+    work.els.forEach(function (e) { if (e.type !== 'ul' && e.type !== 't') return; var x = orig[e.id], a = x && !x.muted ? String(x.text || '') : ''; if (x && a === e.text) return;
+      var F = edFark(a, e.text, { mod: mod, ref: ref, src: work._srcT }); if (F.length) { o[e.id] = F; n += F.length; } });
+    /* eski not kanıt değildir: yanlış dönem taşıyan eski notla uyuşmayan doğru yeni not uyarı almasın (#70, B: 354 Mt) */
+    if (String(work.notes || '') !== String(s.notes || '')) { var F = edFark(s.notes, work.notes, { mod: 'note', ref: [deck.title || '', titleOf(s), bodyOf(s), work._srcT || ''].join('\n') }); if (F.length) { o._not = F; n += F.length; } }
+    o._n = n; return o; };
   var sxCss = function () {
     if (document.getElementById('ax-sx2-css')) return;
     var st = document.createElement('style'); st.id = 'ax-sx2-css';
@@ -10682,7 +10879,10 @@ var SBX = (function () {
       '.ax-sxd .pv-row{margin:0 0 12px}.ax-sxd .pv-row h4{margin:0 0 6px;font:700 15px "Bricolage Grotesque",sans-serif;color:#2F6BFF}' +
       '.ax-sxd .pv-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
       '.ax-sxd .pv-old,.ax-sxd .pv-new{border-radius:12px;padding:10px 12px 6px;font-size:14.5px;line-height:1.4}' +
+      /* #70 (§9): seçimsiz düğmeler soluk ama tıklanır; tık nedenini söyler (css/acadex-ink.css pointer-events:none'ı açar) */
+      ':is(#acadexsunum-view.axu,#axu-layer) .sx-selsec.off .sx-row{pointer-events:auto;cursor:help}' +
       '.ax-sxd .pv-old{background:#F3F0E7;color:#6A7593}.ax-sxd .pv-new{background:#EEF3FF;border:1.5px solid #9DB8FF}' +
+      '.ax-sxd .pv-bul{margin:6px 0 0;padding:0 0 0 18px;font-size:13.5px;line-height:1.4}.ax-sxd .pv-bul li.p0{color:#B42318}.ax-sxd .pv-bul li.uy{color:#8A5A00}.ax-sxd .pv-yerel{color:#8A5A00;font-weight:600}.ax-sxd .pv-onay{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:14px;color:#B42318;font-weight:600}' +
       '.ax-sxd .pv-k{display:block;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}' +
       '.ax-sxd ul{margin:0;padding-left:1.1em}.ax-sxd li{margin:0 0 .4em}' +
       '.ax-sxd li.warn{background:#FFF1C2;border-radius:4px;box-shadow:0 0 0 2px #FFF1C2}' +
@@ -10724,21 +10924,30 @@ var SBX = (function () {
   };
   var sxDlg = function () { sxCss(); var d = document.createElement('dialog'); d.className = 'sx-dlg ax-sxd'; document.body.appendChild(d); return d; };
   var pvDlg = null;
-  var preview = function (k, s, work, changed, msg, apply, again) {
-    if (!pvDlg) { pvDlg = sxDlg(); pvDlg.setAttribute('aria-labelledby', 'axpv-t'); pvDlg.addEventListener('close', function () { var f = pvDlg._on; pvDlg._on = null; if (f) f(pvDlg.returnValue); }); }
-    var NM = { rich: 'zenginleştir', short: 'kısalt', list: 'maddeye çevir' }, orig = {}; s.els.forEach(function (e) { orig[e.id] = e; });
+  var edQaP0 = function () { try { return arr(qaIcerik(deck).bulgu).filter(function (x) { return x && x.severity === 'error'; }).length; } catch (_) { return 0; } };
+  var edBulguHtml = function (L) { return L && L.length ? '<ul class="pv-bul">' + L.map(function (f) { return '<li class="' + (f.p0 ? 'p0' : 'uy') + '" data-pv-kod="' + X(f.kod) + '">' + (f.p0 ? '<b>Kritik</b> · ' : '') + X(f.neden) + '</li>'; }).join('') + '</ul>' : ''; };
+  var preview = function (k, s, work, changed, msg, apply, again, F) {
+    F = F || edTum(k, s, work); var nP0 = 0; Object.keys(F).forEach(function (q) { if (q !== '_n') nP0 += edP0(F[q]); });
+    if (!pvDlg) { pvDlg = sxDlg(); pvDlg.setAttribute('aria-labelledby', 'axpv-t'); pvDlg.addEventListener('close', function () { var f = pvDlg._on; pvDlg._on = null; if (f) f(pvDlg.returnValue); });
+      /* #70: karar düğmeye basıldığı anda verilir. Yalnız 'close' olayına bağlıyken olay gelmediğinde pencere kapanıyor, öneri sessizce uygulanmıyordu (Chrome, sonda) */
+      pvDlg.addEventListener('submit', function (e) { var v = e.submitter && e.submitter.value; if (!v) return; e.preventDefault(); var f = pvDlg._on; pvDlg._on = null; pvDlg.close(v); if (f) f(v); }); }
+    var NM = { rich: 'zenginleştir', short: 'kısalt', list: 'maddeye çevir', note: 'konuşmacı notu', q: 'soru' }, orig = {}; s.els.forEach(function (e) { orig[e.id] = e; });
     var li = function (t, e) { return '<ul>' + String(t || '').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var w = e && e.warn && e.warn.indexOf(l) >= 0; return '<li' + (w ? ' class="warn" title="' + X((e.why && e.why[l]) || 'doğrula') + '"' : '') + '>' + X(l) + '</li>'; }).join('') + '</ul>'; };
     var anyWarn = false;
     var rows = work.els.filter(function (e) { return changed.indexOf(e.id) >= 0 && (e.type === 'ul' || e.type === 't'); }).map(function (e) {
       var o = orig[e.id], hd = headOf(work, e); if (e.warn && e.warn.length) anyWarn = true;
-      return '<section class="pv-row">' + (hd ? '<h4>' + X(hd) + '</h4>' : '') + '<div class="pv-two"><div class="pv-old"><span class="pv-k">şimdi</span>' + (o && o.text && !o.muted ? li(o.text) : '<p style="margin:0 0 6px">boş</p>') + '</div><div class="pv-new"><span class="pv-k">Acadia önerisi</span>' + li(e.text, e) + '</div></div></section>';
+      return '<section class="pv-row">' + (hd ? '<h4>' + X(hd) + '</h4>' : '') + '<div class="pv-two"><div class="pv-old"><span class="pv-k">şimdi</span>' + (o && o.text && !o.muted ? li(o.text) : '<p style="margin:0 0 6px">boş</p>') + '</div><div class="pv-new"><span class="pv-k">Acadia önerisi</span>' + li(e.text, e) + '</div></div>' + edBulguHtml(F[e.id]) + '</section>';
     }).join('');
+    if (String(work.notes || '') !== String(s.notes || '')) rows += '<section class="pv-row" data-pv-not><h4>Konuşmacı notu' + (work._yerel ? ' · <span class="pv-yerel">yerel taslak, Acadia’ya ulaşılamadı</span>' : '') + '</h4><div class="pv-two"><div class="pv-old"><span class="pv-k">şimdi</span>' + (s.notes ? '<p style="margin:0 0 6px">' + X(s.notes) + '</p>' : '<p style="margin:0 0 6px">boş</p>') + '</div><div class="pv-new"><span class="pv-k">' + (work._yerel ? 'taslak' : 'Acadia önerisi') + '</span><p style="margin:0 0 6px">' + X(work.notes || '') + '</p></div></div>' + edBulguHtml(F._not) + '</section>';
     var sub = k === 'rich' ? (work._src ? 'Kaynak: <b>' + X(work._src) + '</b>. Acadia yalnızca bu belgedeki bilgileri kullandı.' : 'Bu sunuma bağlı bir kaynak belge yok; Acadia genel bilgiyle yazdı.') : 'Asetata koymadan önce karşılaştır.';
     pvDlg.innerHTML = '<form method="dialog" class="sxd-in"><button class="sxd-x" value="x" aria-label="Kapat">×</button><span class="sxd-eyb">Acadia · ' + NM[k] + '</span><h3 id="axpv-t">Asetata koymadan önce bak</h3><p class="sxd-sub">' + sub + ' Sığmayan madde olursa konuşmacı notuna taşınır.</p>' + rows +
       (anyWarn ? '<p class="sxd-hint">Sarı satırlardaki sayılar ' + (work._src ? 'kaynak belgede geçmiyor' : 'eski metinde yoktu') + '; asetata koyduktan sonra da sarı kalır, doğrulayınca düzelt.</p>' : '') +
-      '<div class="sxd-acts"><button class="sxd-b" value="no">vazgeç</button><button class="sxd-b" value="again">tekrar dene</button><button class="sxd-b pri" value="ok">asetata koy</button></div></form>';
+      (nP0 ? '<label class="pv-onay"><input type="checkbox" data-pv-onay> ' + nP0 + ' kritik kaybı/değişikliği gördüm, yine de uygula</label>' : '') +
+      '<div class="sxd-acts"><button class="sxd-b" value="no">vazgeç</button><button class="sxd-b" value="again">tekrar dene</button><button class="sxd-b pri" value="ok"' + (nP0 ? ' disabled' : '') + '>asetata koy</button></div></form>';
     pvDlg._on = function (v) { if (v === 'ok') apply(); else if (v === 'again') again(); };
-    pvDlg.showModal(); var ok = pvDlg.querySelector('[value=ok]'); if (ok) ok.focus();
+    var ok = pvDlg.querySelector('[value=ok]'), cb = pvDlg.querySelector('[data-pv-onay]');      /* #70: kritik bulguda açık onay olmadan uygulanmaz */
+    if (cb && ok) cb.addEventListener('change', function () { ok.disabled = !cb.checked; });
+    pvDlg.showModal(); (cb || ok) && (cb || ok).focus();
   };
   var REMOTE = {
     rich: function (s) {
@@ -10749,12 +10958,13 @@ var SBX = (function () {
           var c = capOf(t.el), before = t.el.muted ? '' : (t.el.text || '');
           return fn('generate-slide-content', { action: 'enrich', language: lang, topic: deck.title || ttl, slideTitle: ttl + (t.hint ? ' — ' + t.hint : ''), currentText: before, maxBullets: c.b, maxWords: c.w, sourceText: src ? src.text : '' }).then(function (d) {
             var raw = d && (d.content || d.text); if (!raw) throw new Error('boş');
-            var lines = String(raw).split('\n').map(function (l) { return tidyLine(l, c.w); }).filter(function (l) { return l.length > 2; }).slice(0, c.b);
+            var lines = String(raw).split('\n').map(function (l) { return tidyKoru(l, c.w); }).filter(function (l) { return l.length > 2; }).slice(0, c.b);
             if (!lines.length) throw new Error('boş');
+            var w0 = t.el.warn, y0 = t.el.why; edAtifTasi(before, lines);      /* #70 (K3): tidyLine [n]'yi siler; eski atıf geri eklenir */
             if (t.el.type === 't') { t.el.type = 'ul'; t.el.h = Math.max(t.el.h, 160); }
-            t.el.text = lines.join('\n'); t.el.muted = false; markNums(t.el, before, src && src.text);
+            t.el.text = lines.join('\n'); t.el.muted = false; markNums(t.el, before, src && src.text); edUyariTasi(t.el, w0, y0); edIddiaIsaret(t.el, before);
           });
-        })).then(function () { s._src = src ? src.name : ''; return src ? 'Acadia asetatı kaynağından zenginleştirdi.' : 'Acadia asetatı zenginleştirdi.'; });
+        })).then(function () { s._src = src ? src.name : ''; s._srcT = src ? src.text : ''; return src ? 'Acadia asetatı kaynağından zenginleştirdi.' : 'Acadia asetatı zenginleştirdi.'; });
       });
     },
     short: function (s) {
@@ -10764,15 +10974,16 @@ var SBX = (function () {
         var n = t.el.text.split('\n').filter(Boolean).length, c = capOf(t.el);
         return fn('generate-slide-content', { action: 'shorten', language: curLang(), topic: deck.title || titleOf(s), slideTitle: titleOf(s), currentText: t.el.text, maxBullets: Math.max(2, Math.min(6, Math.max(n, sentences(t.el.text).length))), maxWords: Math.min(10, c.w) }).then(function (d) {
           var raw = d && d.content; if (!raw) throw new Error('boş');
-          var lines = String(raw).split('\n').map(function (l) { return tidyLine(l, 10); }).filter(function (l) { return l.length > 2; }); if (!lines.length) throw new Error('boş');
+          var lines = String(raw).split('\n').map(function (l) { return tidyKoru(l, 10); }).filter(function (l) { return l.length > 2; }); if (!lines.length) throw new Error('boş');
+          var eski = t.el.text, w0 = t.el.warn, y0 = t.el.why; edAtifTasi(eski, lines);      /* #70 (K1): atıf geri eklenir; uyarı sayısı süren satırda kalır */
           if (t.el.type === 't' && lines.length === 1) t.el.text = lines[0]; else { t.el.type = 'ul'; t.el.text = lines.join('\n'); }
-          t.el.warn = null; t.el.why = null;
+          t.el.warn = null; t.el.why = null; edUyariTasi(t.el, w0, y0);
         });
       })).then(function () { return 'Acadia maddeleri kısalttı.'; });
     },
     note: function (s) {
       return fn('generate-slide-content', { action: 'notes', language: curLang(), topic: deck.title || titleOf(s), slideTitle: titleOf(s), currentText: bodyOf(s) }).then(function (d) {
-        var n = d && (d.notes || d.content); if (!n) throw new Error('boş'); s.notes = String(n).trim(); notesEl.value = s.notes; return 'Acadia konuşmacı notunu yazdı; altta düzenleyebilirsin.';
+        var n = d && (d.notes || d.content); if (!n) throw new Error('boş'); s.notes = String(n).trim(); return 'Acadia konuşmacı notunu yazdı; altta düzenleyebilirsin.';
       });
     },
     q: function (s) {
@@ -10782,36 +10993,42 @@ var SBX = (function () {
       });
     }
   };
-  var PREV = { rich: 1, short: 1, list: 1 };
+  var PREV = { rich: 1, short: 1, list: 1, note: 1 };      /* #70 (K4): not hiç doğrudan yazılmaz; soru yalnız bulgu varsa önizlemeye */
+  var ED_AYNI = { short: 'Maddeler zaten kısa; Acadia değişiklik önermedi, asetat aynı kaldı.', rich: 'Acadia ek bir şey önermedi; asetat aynı kaldı.' };
   QA('[data-ai]').forEach(function (b) { b.addEventListener('click', function () {
     var s = cur(); if (!s) { say('Önce bir asetat koy.'); return; } if (b.disabled) return; commitEdit();
-    var k = b.getAttribute('data-ai'), sid = s.id, work = clone(s);
+    var k = b.getAttribute('data-ai'), sid = s.id, work = clone(s), d0 = deck, imza0 = edImza(s);      /* #70 (K8) */
     var busy = function (on) { b.classList.toggle('busy', on); b.disabled = on; };
     busy(true);
     var run = REMOTE[k] ? REMOTE[k](work).catch(function (err) {
       console.warn('acadex-sunum: Acadia', k, err);
       if (k === 'rich') return null;
-      return yaziHazirSoz().then(function () { work = clone(s); var m = AI[k](work);
-        if (k === 'note') m = 'Acadia’ya ulaşılamadı; not maddelerinden yazıldı.'; if (k === 'q') m = 'Acadia’ya ulaşılamadı; genel bir soru ekledim.'; if (k === 'short') m = 'Acadia’ya ulaşılamadı; maddeleri ben kısalttım.';
+      return yaziHazirSoz().then(function () { work = clone(s); var m = AI[k](work, true);
+        if (k === 'note') { work._yerel = 1; m = 'Acadia’ya ulaşılamadı; aşağıdaki not yalnız asetat maddelerinden yerel taslak.'; }      /* #70 (K4): sessiz yedek yok, önizlemede etiketli */ if (k === 'q') m = 'Acadia’ya ulaşılamadı; genel bir soru ekledim.'; if (k === 'short') m = 'Acadia’ya ulaşılamadı; maddeleri ben kısalttım.';
         return m; });
     }) : new Promise(function (res) { setTimeout(res, calm ? 0 : 250); }).then(yaziHazirSoz).then(function () { return AI[k](work); });      /* addQ ölçer: doğrulanmış yazıyla (P1) */
     run.then(function (m) {
       busy(false);
       if (m === null) { say('Acadia’ya şu an ulaşılamadı; asetat değişmedi. Biraz sonra tekrar dene.'); return; }
-      if (!cur() || cur().id !== sid) return;
+      if (!cur() || cur().id !== sid) { say('Başka asetata geçtin; Acadia’nın önerisi uygulanmadı. O asetata dönüp yeniden dene.'); return; }
+      var bayat = function () { var t = null; if (deck === d0) deck.slides.forEach(function (x) { if (x.id === sid) t = x; }); return !t || edImza(t) !== imza0 ? (say('Asetat sen beklerken değişti; öneri uygulanmadı. Yeniden dene.'), true) : false; };
+      if (bayat()) return;
       var changed = diffEls(s, work);
-      if (!changed.length && work.notes === s.notes) { say(m); return; }
+      if (!changed.length && work.notes === s.notes) { say(ED_AYNI[k] && !/bulamadım|yok/.test(m) ? ED_AYNI[k] : m); return; }      /* #70 §9: değişmeyen öneri "kısalttı" demez */
+      var F = edTum(k, s, work);
       var apply = function () {
         if (!yaziHazirMi() || yaziKuyruk.length) { yaziSonra(apply, 'ai:' + sid); return; }      /* settle ölçer: doğrulanmış yazıyla (P1) */
+        if (bayat()) return;      /* #70 (K8): önizleme açıkken ya da ertelenmişken asetat değiştiyse uygulanmaz */
         var tgt = null; deck.slides.forEach(function (x) { if (x.id === sid) tgt = x; }); if (!tgt) return;
-        var before = snap(); delete work._src; fitAktar(tgt.els, work.els); tgt.els = work.els; tgt.notes = work.notes;
+        var p0once = edQaP0(); var before = snap(); delete work._src; delete work._srcT; delete work._yerel; fitAktar(tgt.els, work.els); tgt.els = work.els; tgt.notes = work.notes;
         var moved = 0; tgt.els.forEach(function (e) { if (changed.indexOf(e.id) >= 0) moved += settle(tgt, e).length; });
         if (cur() === tgt) notesEl.value = tgt.notes || '';
         undoS.push(before); if (undoS.length > 60) undoS.shift(); redoS = []; paintHist();
         if (cur() === tgt) renderStage(); refreshThumb(); dirty();
-        say(m + (moved ? ' ' + moved + ' madde sığmadı, konuşmacı notuna taşındı.' : ''), undo);
+        var p0 = edQaP0() - p0once; paintKalite();      /* #70: uygulamadan sonra #69 denetimi */
+        say(m + (moved ? ' ' + moved + ' madde sığmadı, konuşmacı notuna taşındı.' : '') + (p0 > 0 ? ' Dikkat: denetimde ' + p0 + ' yeni kritik bulgu var; kalite penceresine bak.' : ''), undo);
       };
-      if (PREV[k] && changed.length) preview(k, s, work, changed, m, apply, function () { b.click(); }); else apply();
+      if ((PREV[k] && (changed.length || k === 'note')) || (k === 'q' && F._n)) preview(k, s, work, changed, m, apply, function () { b.click(); }, F); else apply();
     }, function (err) { busy(false); console.warn('acadex-sunum: Acadia', k, err); say('Bir şeyler ters gitti; asetat değişmedi.'); });
   }); });
   /* ---------- asetat denetçisi (pencere: openAudit; bulgular: Phase 6 birleşik denetim) ---------- */
@@ -11365,7 +11582,7 @@ var SBX = (function () {
       if (!ad) return;
       b.seri.push({ ad: bvK(ad), birim: birim, d: sm[0].split(/\s*[\/→]\s*/).map(function (v) { return +v.replace(',', '.'); }) });
     });
-    return b;
+    return typeof kbKur === 'function' ? kbKur(t, b) : b;      /* #69: yillik, kaynakIstek */
   };
   /* sentetik talimatta kullanıcı verisini taşıyan asetat web kaynağına bağlanmaz (yalnız kavram/formül asetatı bağlı kalır) */
   var bvVeri = function (t, B) {
@@ -11511,6 +11728,352 @@ var SBX = (function () {
     return bulgu.slice(n0).filter(function (z) { return z.severity === 'error'; }).length;
   };
   /* #68 son */
+  /* #69 (Phase 14) KANIT · METRİK · İDDİA BÜTÜNLÜĞÜ. Benchmark (29.11, #68 sonrası 56,3/100): not 2015–2025 toplamını
+     2024'e taşıdı, 2025'te gerçekleşen ~40 GW "39,9 GW hedefleniyor" oldu, LTV/CAC tablosunda Q4 yoktu, %30→%50 "%20
+     artış" diye yazıldı, LTV/CAC'den yatırım getirisi çıkarıldı, kaynakta nüfus için geçen %70 mekânsal dağılım oldu.
+     Yerel: ağ/model yok; metne/nota/iddiaya/durum'a dokunmaz, yalnız bulgu. Veri kimliği (kbKimlik) her denetimde
+     metinden + deck.butunluk'tan türetilir, saklanmaz (düzenlemeyle bayatlamaz). Belirsizde bulgu yok ya da yalnız uyarı. */
+  /* görevdeki TABLE_DATA_INCOMPLETE / CHART_DATA_MISMATCH adları teknik önekle (TABLE_/CHART_) başlıyordu: içerik kodu teknik önek taşımaz (sunum-teknik-qa T2) */
+  var KB_KOD = ['VALUE_STATUS_CHANGED', 'SERIES_VALUE_CHANGED', 'DATA_TABLE_INCOMPLETE', 'NOTES_FACT_CONFLICT', 'SERIES_PERIOD_MISSING', 'UNSUPPORTED_NUMERIC_CLAIM', 'CALCULATION_MISMATCH', 'VISUAL_DATA_MISMATCH', 'CLAIM_SCOPE_TOO_BROAD', 'REQUESTED_SOURCE_MISSING'];
+  var KB_HEDEF = /hedef|planlan|(?:^|[^\p{L}])plan(?![\p{L}])|target|planned/iu;
+  var KB_TAHMIN = /tahmin|öngörül|bekleniyor|beklenen|forecast|expected|projected|projeksiyon/iu;
+  var KB_GERCEK = /ulaştı|ulaşmış|ulaşıldı|gerçekleşti|gerçekleşmiş|gerçekleşen|yükseldi|yükselmiş|reached|achieved|rose to|stood at/iu;
+  var KB_YAK = /yaklaşık|civar|≈|~|(?:^|[^\p{L}])(?:about|approximately|around|nearly|roughly)(?![\p{L}])/iu;
+  var KB_ROI = /yatırım getiri|(?:^|[^\p{L}])ROI(?![\p{L}])|return on investment|k[âa]rlılı|k[âa]rlı(?![\p{L}])|k[âa]rlıdır|profitab|k[âa]r marj|profit margin/iu;
+  var KB_MARJ = /k[âa]r marj|profit margin/iu;
+  var KB_ORAN = /ltv\s*[\/:]\s*cac|(?:^|[^\d.,])\d+(?:[.,]\d+)?\s*:\s*1(?![\d.,])/i;
+  var KB_OLUMSUZ = /göstermez|kanıtlamaz|kanıt değil|değildir|(?:^|[^\p{L}])değil(?![\p{L}])|yetmez|anlamına gelmez|tek başına|(?:^|[^\p{L}])(?:not|cannot|alone)(?![\p{L}])|n['’]t(?![\p{L}])/iu;
+  var KB_ARTIS = /(?:^|[^\p{L}])(?:art[ıa]|arttı|yüksel|büyü|increas|rise|rose|grow|grew|boost|rais)/iu;
+  var KB_PUAN = /puan|(?:^|[^\p{L}])(?:pp|points?)(?![\p{L}])|percentage point/iu;
+  var KB_AYNI = /aynı dönem|aynı süre|same period|boyunca|throughout|toplam|total/iu;
+  var KB_HAVA = /(?:^|[^\p{L}])(?:hava|air)(?![\p{L}])/iu;
+  var KB_STOP = { olara: 1, olduğ: 1, olmas: 1, bunla: 1, bunun: 1, şimdi: 1, sonra: 1, kadar: 1, ancak: 1, ayrıc: 1, göste: 1, arası: 1, yakla: 1, kayna: 1, erişi: 1,
+    which: 1, their: 1, there: 1, these: 1, those: 1, about: 1, other: 1, would: 1, could: 1, after: 1, being: 1, while: 1, where: 1 };
+  var KB_KISA = /^(?:USD|EUR|TRY|GBP|GW|MW|KW|GWH|TWH|MWH|KWH|MWP|GWP|LTV|CAC|SAAS|APA|PDF|URL|ROI|KPI|PPTX|GSYH|GDP|CO2)$/;
+  var kbCumle = function (t) { return bvM(t).split(/(?<=[.!?])\s+|\n+/).filter(function (c) { return c.trim(); }); };
+  var kbKok = function (t) {
+    var m = bvK(bvM(t)).replace(/[âà]/g, 'a').replace(/[îì]/g, 'i').replace(/[ûù]/g, 'u').match(/[\p{L}]{5,}/gu) || [], o = [];
+    m.forEach(function (w) { w = w.slice(0, 5); if (!KB_STOP[w] && o.indexOf(w) < 0) o.push(w); });
+    return o;
+  };
+  var kbOrtak = function (a, b) { return a.filter(function (w) { return b.indexOf(w) >= 0; }).length; };
+  /* dil: işlev sözcüğü sayımı (TR ↔ EN kök karşılaştırması anlamsız; o durumda kök koşulu aranmaz ya da bulgu verilmez) */
+  var kbDil = function (t) {
+    var s = ' ' + bvK(t) + ' ', tr = (s.match(/\s(?:ve|bir|bu|ile|için|olarak|da|de|ise|en|ya)(?=[\s,.;:])/g) || []).length, en = (s.match(/\s(?:the|and|of|in|to|by|is|are|with|for|a|an)(?=[\s,.;:])/g) || []).length;
+    if (tr !== en) return tr > en ? 'tr' : 'en';
+    return /[çğışöü]/.test(s) ? 'tr' : '';
+  };
+  var kbSayi = function (t) { return bvSayilar(t).filter(function (x) { return !x.yil; }); };
+  var kbQ = function (t) { var o = [], m, re = /(?:^|[^\p{L}\p{N}])[ÇQ]([1-4])(?![\p{N}])/gu, s = bvM(t); while ((m = re.exec(s))) if (o.indexOf(+m[1]) < 0) o.push(+m[1]); return o; };
+  /* parantez içindeki birim: "(GW)", "(USD)", "(bin USD)", "(%)" */
+  var kbBirimAd = function (t) {
+    var m, re = /\(\s*([^()]{1,16}?)\s*\)/g, s = bvM(t);
+    while ((m = re.exec(s))) {
+      for (var i = 0; i < BV_BIRIM.length; i++) if (BV_BIRIM[i][0].test(m[1]) && m[1].replace(BV_BIRIM[i][0], '').trim() === '') return BV_BIRIM[i][1];
+      if (/^(?:bin |thousand )?(?:USD|TL|EUR|TRY|\$|€)$/i.test(m[1])) return m[1].toUpperCase();
+      if (m[1] === '%') return '%';
+    }
+    return '';
+  };
+  var kbKatla = function (t) { return bvK(t).replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[âà]/g, 'a').replace(/[îì]/g, 'i').replace(/[ûù]/g, 'u'); };
+  /* talimattan #69 künyesi: yıllık seri aralığı, adıyla istenen birincil kaynak kısaltmaları (bvKur'a eklenir; metin saklanmaz) */
+  var kbKur = function (not, b) {
+    var t = String(not || ''), y = bvYillar(t);
+    if (/yıllık|her yıl|yıl yıl|annual|yearly|year[- ]by[- ]year/i.test(t) && y.length >= 2) { var a = Math.min.apply(null, y), z = Math.max.apply(null, y); if (z > a) b.yillik = [a, z]; }
+    var ad = arr(b.seri).map(function (S) { return S.ad; }), k = [];
+    t.split(/[.;\n]+/).forEach(function (par) {
+      if (!/kaynak|source|birincil|primary|resmi|official/i.test(par)) return;
+      var m, re = /(?:^|[^\p{L}])([A-ZÇĞİÖŞÜ]{3,6})(?![\p{L}\p{N}])/gu;
+      while ((m = re.exec(par))) { var w = m[1]; if (KB_KISA.test(kbKatla(w).toUpperCase()) || ad.indexOf(bvK(w)) >= 0 || k.indexOf(w) >= 0) continue; k.push(w); }
+    });
+    if (k.length) b.kaynakIstek = k.slice(0, 8);
+    return b;
+  };
+  /* satırlar: #68 bvSatirlar + kısa etiket (yıl taşıyabilir: "2025 hedefi") + tablo başlığı; "01" numara öğesi satır değil */
+  var kbSatirlar = function (s) {
+    var els = arr(s && s.els);
+    return bvSatirlar(s).filter(function (z) {
+      var i = els.indexOf(z.e), p = els[i - 1], pt = p && !p.muted && (p.type === 't' || p.type === 'h') && typeof p.text === 'string' ? bvEtiket(p.text) : '';
+      z.lb = z.e && z.e.type === 't' && pt && pt !== z.bas && pt.split(/\s+/).length <= 6 && !kbSayi(pt).length && !/[.!?]$/.test(pt) ? pt : '';
+      z.hd = z.e && z.e.type === 'table' && z.e.table ? arr(z.e.table.headers).join(' ') : '';
+      return !/^\s*\d{1,2}\s*$/.test(z.t);
+    });
+  };
+  /* satırın dönemi: önce satır, sonra etiket, tablo başlığı, asetat başlığı */
+  var kbDonem = function (z) {
+    var adim = [z.t, z.lb, z.hd, z.bas];
+    for (var i = 0; i < adim.length; i++) {
+      var y = bvYillar(adim[i] || ''), q = kbQ(adim[i] || '');
+      if (y.length || q.length) return { yil: y, q: q, kum: y.length >= 2 && (BV_KUM.test(bvM(adim[i])) || /toplam|total/i.test(z.t + ' ' + z.lb)), i: i };
+    }
+    return { yil: [], q: [], kum: false, i: -1 };
+  };
+  var kbDurum = function (t, D) {
+    if (KB_GERCEK.test(t)) return 'actual';
+    if (KB_HEDEF.test(t)) return 'target';
+    if (KB_TAHMIN.test(t)) return 'forecast';
+    if (D && D.kum) return 'cumulative';
+    if (KB_YAK.test(t)) return 'estimate';
+    return '';
+  };
+  var kbOlcu = function (t) { return BV_YUZ.test(t) ? 'surface' : KB_HAVA.test(t) ? 'air' : BV_KAP.test(t) ? 'installed_capacity' : BV_URE.test(t) ? 'generation' : ''; };
+  var kbHucreler = function (e, bas) {
+    var T = e.table, H = arr(T.headers), out = [];
+    arr(T.rows).forEach(function (r, i) {
+      r = arr(r); var lab = String(r[0] == null ? '' : r[0]);
+      r.forEach(function (c, j) {
+        var t = String(c == null ? '' : c), h = String(H[j] == null ? '' : H[j]), x = kbSayi(t)[0];
+        if (!x) return;
+        var cy = bvYillar(t), hy = bvYillar(h), ly = bvYillar(lab), cq = kbQ(t), hq = kbQ(h), lq = kbQ(lab);
+        out.push({ v: x.v, ham: x.ham, t: t, i: i, j: j, lab: lab, h: h, yil: cy.length ? cy : hy.length ? hy : ly, q: cq.length ? cq : hq.length ? hq : lq,
+          birim: bvBirim(bvM(t), x) || kbBirimAd(lab) || kbBirimAd(h) || kbBirimAd(bas), hedef: KB_HEDEF.test(t) || KB_TAHMIN.test(t) });
+      });
+    });
+    return out;
+  };
+  var kbNoktalar = function (e, bas) { var L = arr(e.chart.labels); return arr(e.chart.data).map(function (v, j) { var l = String(L[j] == null ? '' : L[j]); return { v: +v, ham: String(v), lab: l, yil: bvYillar(l), q: kbQ(l), birim: kbBirimAd(bas) }; }).filter(function (p) { return isFinite(p.v); }); };
+  /* destenin veri kimliği (§3): metric · value · unit · period · geographic_scope · measurement_scope · status · provenance ·
+     source_id · series_id. Saklanmaz; EK GÖREV değişmezlik testleri ve inceleme için. */
+  var kbKimlik = function (d) {
+    var B = d && d.butunluk && typeof d.butunluk === 'object' ? d.butunluk : null, out = [], sidN = {};
+    arr(d && d.kaynaklar).forEach(function (k) { if (k && typeof k.sid === 'string') sidN[k.n] = k.sid; });
+    var kaynak = function (z) { var o = []; arr(z.kanit).forEach(function (x) { if (x && x.sid && o.indexOf(x.sid) < 0) o.push(x.sid); }); (String(z.ham || z.t).match(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g) || []).forEach(function (m) { (m.match(/\d+/g) || []).forEach(function (q) { var sid = sidN[+q]; if (sid && o.indexOf(sid) < 0) o.push(sid); }); }); return o; };
+    arr(d && d.slides).forEach(function (s, i) {
+      if (!s || !Array.isArray(s.els) || s.lay === 'cover' || s.lay === 'refs' || s.lay === 'end') return;
+      var n = i + 1;
+      kbSatirlar(s).forEach(function (z) {
+        var ctx = (z.lb + ' ' + z.c).trim(), V = B ? bvVeri(z.c, B) : null, src = kaynak(z), geo = bvYerler(z.c + ' ' + z.bas).join(','), ol = kbOlcu(ctx + ' ' + z.bas);
+        var prov = V || (B && bvTurev(z.c, B)) ? (B.sentetik ? 'synthetic' : 'user_provided') : src.length ? 'external' : '';
+        var hucre = z.e.type === 'table' && z.e.table ? kbHucreler(z.e, z.bas).filter(function (c) { return arr(z.e.table.rows)[c.i] && arr(z.e.table.rows)[c.i].join(' · ') === z.t; }) : null;
+        var D = kbDonem(z), tt = bvM(z.t);
+        var bir = function (x, yil, q, birim, hedef) {
+          out.push({ slide: n, el: z.e.id || null, metric: kbKok(ctx).slice(0, 4).join(' '), value: x.v, unit: birim, period: yil.length ? yil.join('–') : q.map(function (k) { return 'Q' + k; }).join('–'),
+            geographic_scope: geo, measurement_scope: ol, status: hedef ? 'target' : kbDurum(z.t + ' ' + z.lb, D), provenance: prov, source_id: src.join(','), series_id: V ? V.ad : '' });
+        };
+        if (hucre) hucre.forEach(function (c) { bir(c, c.yil, c.q, c.birim, c.hedef); });
+        else kbSayi(z.t).forEach(function (x) { bir(x, D.yil, D.q, bvBirim(tt, x) || kbBirimAd(z.lb + ' ' + z.hd + ' ' + z.bas), false); });
+      });
+      kbCumle(s.notes).forEach(function (c) {
+        kbSayi(c).forEach(function (x) { out.push({ slide: n, not: 1, metric: kbKok(c).slice(0, 4).join(' '), value: x.v, unit: bvBirim(c, x), period: bvYillar(c).join('–') || kbQ(c).map(function (k) { return 'Q' + k; }).join('–'), geographic_scope: bvYerler(c).join(','), measurement_scope: kbOlcu(c), status: kbDurum(c), provenance: '', source_id: '', series_id: '' }); });
+      });
+    });
+    return out;
+  };
+  var kbYil = function (d) { var t = d && +d.updated; return (t > 0 ? new Date(t) : new Date()).getFullYear(); };
+  /* bulgu üretir; dönen sayı P0 (error) bulgu sayısıdır */
+  var kbBulgu = function (d, bulgu) {
+    var B = d && d.butunluk && typeof d.butunluk === 'object' ? d.butunluk : null, n0 = bulgu.length, gor = {};
+    var add = function (c, n, el, why) { var k = c + '@' + (n == null ? why : n); if (gor[k]) return; gor[k] = 1; bulgu.push({ code: c, severity: ICERIK[c][0], slide: n, el: el || null, why: why ? String(why).slice(0, 200) : undefined }); };
+    var P = {}, SP = {}, HEP = [], sidN = {}, kay = '';
+    arr(d && d.kaynaklar).forEach(function (k) {
+      if (!k || typeof k.sid !== 'string') return;
+      sidN[k.n] = k.sid; kay += ' ' + [k.baslik, k.apa, k.site, k.url].filter(Boolean).join(' ');
+      arr(k.parca).forEach(function (p) { if (p && typeof p.metin === 'string') { var c = kbCumle(p.metin); P[p.pid] = c; SP[k.sid] = (SP[k.sid] || []).concat(c); HEP = HEP.concat(c); } });
+    });
+    var refs = function (t) { var o = []; (String(t).match(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g) || []).forEach(function (m) { (m.match(/\d+/g) || []).forEach(function (q) { if (sidN[+q] && o.indexOf(sidN[+q]) < 0) o.push(sidN[+q]); }); }); return o; };
+    var havuz = function (z, s) {
+      var a = [], b = [], g = {};
+      arr(z && z.kanit).forEach(function (x) { if (x && P[x.pid] && !g[x.pid]) { g[x.pid] = 1; a = a.concat(P[x.pid]); } });
+      refs(z ? z.ham || z.t : '').concat(arr(s.src)).forEach(function (sid) { if (typeof sid === 'string' && SP[sid] && !g[sid]) { g[sid] = 1; b = b.concat(SP[sid]); } });
+      return [a, b, HEP];
+    };
+    var esit = function (a, b, yak) { return Math.abs(a - b) < 1e-9 || (yak && Math.abs(a - b) <= 0.025 * Math.max(Math.abs(a), Math.abs(b))); };
+    var icerik = function (s) { return s && Array.isArray(s.els) && s.lay !== 'cover' && s.lay !== 'refs' && s.lay !== 'end'; };
+    var YL = arr(B && B.yillik).length === 2 ? B.yillik : null;      /* kayıtlı künyede alan hep dizi (boş [] = istek yok) */
+    var yilD = kbYil(d), SER = arr(B && B.seri), QH = arr(B && B.donem).length && /^Ç/.test(B.donem[0]) ? 'Ç' : 'Q';
+    var seriAd = function (t) { var k = bvK(t); if (/[\/÷]/.test(k)) return null; var es = SER.filter(function (S) { return new RegExp('(?:^|[^\\p{L}])' + S.ad + '(?![\\p{L}])', 'u').test(k); }); return es.length === 1 ? es[0] : null; };
+    var oranAd = function (t) { var m = /(?:^|[^\p{L}])([\p{L}]{2,})\s*[\/÷]\s*([\p{L}]{2,})(?![\p{L}])/u.exec(bvM(t)); return m ? [bvK(m[1]), bvK(m[2])] : null; };
+    var serDeger = function (S, k, v) { var b = arr(S.d)[k - 1]; return b == null || Math.abs(v - b) < 1e-9 || Math.abs(v - b * 1000) < 1e-6; };
+    var tol = function (ham) { var dec = (String(ham).split(/[.,]/)[1] || '').length; return Math.max(0.5 * Math.pow(10, -dec), 0.005) + 1e-9; };
+    /* durum: satır hedef/plan/tahmin diyor, kaynak aynı değer + birim + yıl için gerçekleşen diyor */
+    var durumBak = function (n, el, metin, ctx, birimYedek, yillar, z, s) {
+      if (KB_GERCEK.test(metin) || !(KB_HEDEF.test(metin + ' ' + ctx) || KB_TAHMIN.test(metin + ' ' + ctx))) return;
+      var tt = bvM(metin), mk = kbKok(metin + ' ' + ctx), md = kbDil(metin + ' ' + ctx), H = havuz(z, s), bulundu = 0;
+      /* yan cümle: hedef işareti ve yıl sayının kendi yan cümlesinden ("toplam 442,2 TWh … ve 2025 hedefi 39,9 GW" iki ayrı olgu) */
+      var yan = function (x) { var a = 0, b = tt.length, re = /[,;]|\s(?:ve|ile|and|while|iken)\s/g, m; while ((m = re.exec(tt))) { if (m.index < x.bas) a = m.index + m[0].length; else if (m.index >= x.son) { b = m.index; break; } } return tt.slice(a, b); };
+      kbSayi(metin).forEach(function (x) {
+        if (bulundu) return;
+        var u = bvBirim(tt, x) || birimYedek; if (!u) return;
+        var yc = yan(x), kendi = KB_HEDEF.test(yc) || KB_TAHMIN.test(yc);
+        if (!kendi && !(ctx && (KB_HEDEF.test(ctx) || KB_TAHMIN.test(ctx)) && kbSayi(metin).length === 1)) return;
+        var yy = bvYillar(yc).length ? bvYillar(yc) : yillar; if (!yy.length) return;
+        var Y = Math.max.apply(null, yy);
+        for (var h = 0; h < H.length && !bulundu; h++) {
+          var E = H[h].filter(function (c) {
+            if (bvYillar(c).indexOf(Y) < 0 || !KB_GERCEK.test(c) || KB_HEDEF.test(c) || KB_TAHMIN.test(c)) return false;
+            var cd = kbDil(c); if (cd && md && cd === md && !kbOrtak(kbKok(c), mk)) return false;
+            return kbSayi(c).some(function (y) { return bvBirim(c, y) === u && esit(y.v, x.v, KB_YAK.test(c) || KB_YAK.test(metin)); });
+          });
+          if (E.length) { bulundu = 1; add('VALUE_STATUS_CHANGED', n, el, x.ham + ' ' + u + ' hedef/plan diye yazılmış; kaynakta ' + Y + ' için gerçekleşen: “' + E[0].trim().slice(0, 110) + '”'); }
+        }
+        if (!bulundu && Y < yilD) { bulundu = 1; add('UNSUPPORTED_NUMERIC_CLAIM', n, el, x.ham + ' ' + u + ' ' + Y + ' için hedef/plan diye yazılmış; dönem geçti, gerçekleşen değeri kaynakla doğrula'); }
+      });
+    };
+    var TUM = [], PAR = [];      /* bütün satırlar + not cümleleri; %X→%Y çiftleri */
+    var ciftler = function (t) {
+      var s = bvM(t), o = [], m, re = [/%\s*(\d+(?:,\d+)?)\s*['’]?\s*(?:[dt][ae]n|n[dt][ae]n)\s+%\s*(\d+(?:,\d+)?)\s*['’]?\s*y?[ae](?![\p{L}])/gu,
+        /from\s+(\d+(?:\.\d+)?)\s*%\s+to\s+(\d+(?:\.\d+)?)\s*%/gi, /%?\s*(\d+(?:[.,]\d+)?)\s*%?\s*(?:→|->|⇒)\s*%?\s*(\d+(?:[.,]\d+)?)\s*%?/g];
+      re.forEach(function (r) { while ((m = r.exec(s))) { if (m[0].indexOf('%') < 0) continue; var a = +m[1].replace(',', '.'), b = +m[2].replace(',', '.'); if (a !== b && o.every(function (p) { return p.a !== a || p.b !== b; })) o.push({ a: a, b: b, ham: m[0].trim() }); } });
+      return o;
+    };
+    var sl = arr(d && d.slides);
+    sl.forEach(function (s, i) {
+      if (!icerik(s)) return;
+      var n = i + 1, Z = kbSatirlar(s);
+      Z.forEach(function (z) { var ctx = (z.lb + ' ' + z.c + ' ' + z.hd).trim(); TUM.push({ n: n, z: z, t: z.t, ctx: ctx, bas: z.bas, s: s }); ciftler(z.t).forEach(function (p) { p.n = n; p.kok = kbKok(ctx + ' ' + z.bas); PAR.push(p); }); });
+      var bas0 = (Z[0] && Z[0].bas) || '';
+      kbCumle(s.notes).forEach(function (c) { TUM.push({ n: n, not: 1, t: c, ctx: c, bas: bas0, s: s }); ciftler(c).forEach(function (p) { p.n = n; p.kok = kbKok(c + ' ' + bas0); PAR.push(p); }); });
+    });
+    /* --- asetat başına denetim --- */
+    var OLGU = [];      /* görsel ↔ metin karşılaştırması: {n, tip, v, birim, yil, q, kok, ham} */
+    var yillikVar = 0;
+    sl.forEach(function (s, i) {
+      if (!icerik(s)) return;
+      var n = i + 1, Z = kbSatirlar(s), bas = (Z[0] && Z[0].bas) || '', slOran = KB_ORAN.test(bas) || Z.some(function (z) { return KB_ORAN.test(z.t) || /ltv|cac/i.test(z.t); });
+      var notlar = kbCumle(s.notes), lsGor = {};
+      Z.forEach(function (z) {
+        var e = z.e, eid = e && e.id, ctx = (z.lb + ' ' + z.hd + ' ' + z.bas).trim(), D = kbDonem(z), tt = bvM(z.t);
+        /* tablo: kullanıcı serisi, kapsama, oran satırı, durum */
+        if (e.type === 'table' && e.table) {
+          if (z !== Z.filter(function (w) { return w.e === e; })[0]) return;      /* tablo bir kez (ilk satırında) */
+          var hc = kbHucreler(e, bas), kap = {}, rows = arr(e.table.rows);
+          hc.forEach(function (c) {
+            var S = seriAd(c.lab) || seriAd(c.h); if (!S || c.q.length !== 1) return;
+            (kap[S.ad] = kap[S.ad] || {})[c.q[0]] = 1;
+            if (!serDeger(S, c.q[0], c.v)) add('SERIES_VALUE_CHANGED', n, eid, S.ad + ' ' + QH + c.q[0] + ': tabloda ' + c.ham + ', verilen ' + S.d[c.q[0] - 1]);
+          });
+          rows.forEach(function (r, ri) {
+            var o = oranAd(String(arr(r)[0] || '')); if (!o) return;
+            var satir = function (ad) { for (var k = 0; k < rows.length; k++) if (k !== ri && new RegExp('^\\s*' + ad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'u').test(bvK(arr(rows[k])[0]))) return k; return -1; };
+            var ia = satir(o[0]), ib = satir(o[1]), Sa = SER.filter(function (S) { return S.ad === o[0]; })[0], Sb = SER.filter(function (S) { return S.ad === o[1]; })[0];
+            hc.filter(function (c) { return c.i === ri; }).forEach(function (c) {
+              if (Sa && Sb && c.q.length === 1) (kap[o[0] + '/' + o[1]] = kap[o[0] + '/' + o[1]] || {})[c.q[0]] = 1;
+              var A = hc.filter(function (x) { return x.i === ia && x.j === c.j; })[0], Bv = hc.filter(function (x) { return x.i === ib && x.j === c.j; })[0], bek = null;
+              if (A && Bv && Bv.v) bek = A.v / Bv.v; else if (Sa && Sb && c.q.length === 1 && arr(Sb.d)[c.q[0] - 1]) bek = Sa.d[c.q[0] - 1] / Sb.d[c.q[0] - 1];
+              if (bek != null && Math.abs(c.v - bek) > tol(c.ham)) add('CALCULATION_MISMATCH', n, eid, o[0].toUpperCase() + '/' + o[1].toUpperCase() + ' ' + (c.h || '') + ': tabloda ' + c.ham + ', hesap ' + (Math.round(bek * 100) / 100));
+            });
+          });
+          var eks = [];
+          Object.keys(kap).forEach(function (a) { var S = SER.filter(function (x) { return x.ad === a; })[0] || SER.filter(function (x) { return x.ad === a.split('/')[0]; })[0]; var L = Math.min(4, arr(S && S.d).length); for (var k = 1; k <= L; k++) if (!kap[a][k] && eks.indexOf(QH + k) < 0) eks.push(QH + k); });
+          if (eks.length && arr(B && B.donem).length) add('DATA_TABLE_INCOMPLETE', n, eid, 'tabloda ' + eks.join(', ') + ' yok (' + Object.keys(kap).map(function (a) { return a.toUpperCase(); }).join(', ') + ')');
+          hc.forEach(function (c) {
+            if (c.hedef) durumBak(n, eid, c.t, c.lab + ' ' + c.h, c.birim, c.yil.length ? c.yil : bvYillar(bas), z, s);
+            if (c.birim && (c.yil.length === 1 || c.q.length === 1)) OLGU.push({ n: n, tip: 'tablo', v: c.v, ham: c.ham, birim: c.birim, yil: c.yil.length === 1 ? c.yil[0] : null, q: c.q.length === 1 ? c.q[0] : null, kok: kbKok(c.lab + ' ' + bas) });
+          });
+          if (YL) { var ty = []; hc.forEach(function (c) { if (c.yil.length === 1 && ty.indexOf(c.yil[0]) < 0) ty.push(c.yil[0]); }); if (ty.length >= 2) yillikBak(n, eid, ty, 'tabloda'); }
+          return;
+        }
+        if (e.type === 'chart' && e.chart) {
+          var pt = kbNoktalar(e, bas), S = seriAd(bas), kp = {};
+          pt.forEach(function (p) {
+            if (S && p.q.length === 1) { kp[p.q[0]] = 1; if (!serDeger(S, p.q[0], p.v)) add('SERIES_VALUE_CHANGED', n, eid, S.ad + ' ' + QH + p.q[0] + ': grafikte ' + p.ham + ', verilen ' + S.d[p.q[0] - 1]); }
+            if (p.birim && (p.yil.length === 1 || p.q.length === 1)) OLGU.push({ n: n, tip: 'grafik', v: p.v, ham: p.ham, birim: p.birim, yil: p.yil.length === 1 ? p.yil[0] : null, q: p.q.length === 1 ? p.q[0] : null, kok: kbKok(bas) });
+          });
+          if (S && Object.keys(kp).length && arr(B && B.donem).length) { var ge = []; for (var k = 1; k <= Math.min(4, arr(S.d).length); k++) if (!kp[k]) ge.push(QH + k); if (ge.length) add('DATA_TABLE_INCOMPLETE', n, eid, 'grafikte ' + ge.join(', ') + ' yok (' + S.ad.toUpperCase() + ')'); }
+          if (YL) { var gy = []; pt.forEach(function (p) { if (p.yil.length === 1 && gy.indexOf(p.yil[0]) < 0) gy.push(p.yil[0]); }); if (gy.length >= 2) yillikBak(n, eid, gy, 'grafikte'); }
+          return;
+        }
+        var sx = kbSayi(z.t);
+        /* liste satırında kullanıcı serisi (tek dönem + tek değer) */
+        var S2 = seriAd(z.lb + ' ' + z.t), q2 = kbQ(z.lb + ' ' + z.t);
+        if (S2 && q2.length === 1 && sx.length === 1) { (lsGor[S2.ad] = lsGor[S2.ad] || {})[q2[0]] = 1; if (!serDeger(S2, q2[0], sx[0].v)) add('SERIES_VALUE_CHANGED', n, eid, S2.ad + ' ' + QH + q2[0] + ': asetatta ' + sx[0].ham + ', verilen ' + S2.d[q2[0] - 1]); }
+        var o2 = oranAd(z.lb + ' ' + z.t);
+        if (o2 && q2.length === 1 && sx.length === 1 && !/%/.test(z.t)) {
+          var Sa2 = SER.filter(function (S) { return S.ad === o2[0]; })[0], Sb2 = SER.filter(function (S) { return S.ad === o2[1]; })[0];
+          if (Sa2 && Sb2 && arr(Sb2.d)[q2[0] - 1]) { var be = Sa2.d[q2[0] - 1] / Sb2.d[q2[0] - 1]; if (Math.abs(sx[0].v - be) > tol(sx[0].ham)) add('CALCULATION_MISMATCH', n, eid, o2[0].toUpperCase() + '/' + o2[1].toUpperCase() + ' ' + QH + q2[0] + ': asetatta ' + sx[0].ham + ', hesap ' + (Math.round(be * 100) / 100)); }
+        }
+        /* durum */
+        durumBak(n, eid, z.t, z.lb, kbBirimAd(z.lb + ' ' + z.hd + ' ' + z.bas), D.yil, z, s);
+        /* metindeki olgular: sırayla yıl → değer eşlemesi (etiketteki yıl başlangıç) */
+        var cur = bvYillar(z.lb).length === 1 ? bvYillar(z.lb)[0] : null, cq = kbQ(z.lb + ' ' + z.t).length === 1 ? kbQ(z.lb + ' ' + z.t)[0] : null;
+        bvSayilar(z.t).forEach(function (x) {
+          if (x.yil) { cur = x.v; return; }
+          var u = bvBirim(tt, x); if (u && (cur != null || cq != null)) OLGU.push({ n: n, tip: 'metin', v: x.v, ham: x.ham, birim: u, yil: cur, q: cur == null ? cq : null, kok: kbKok(z.lb + ' ' + z.c) });
+        });
+        /* kaynaktaki sayı başka bir ölçüt için geçiyor (yalnız aynı dilde; TR ↔ EN kök karşılaştırması yapılmaz) */
+        var atif = arr(z.kanit).length || refs(z.ham || z.t).length, H = atif ? havuz(z, s) : null, mk = kbKok(z.lb + ' ' + z.c + ' ' + z.bas), md = kbDil(z.lb + ' ' + z.c + ' ' + z.bas);
+        if (H) sx.forEach(function (x) {
+          var u = bvBirim(tt, x); if (u !== '%') return;
+          var E = H[0].concat(H[1]).filter(function (c) { return kbSayi(c).some(function (y) { return Math.abs(y.v - x.v) < 1e-9 && bvBirim(c, y) === '%'; }); });
+          if (!E.length) return;
+          var aral = E.filter(function (c) { return new RegExp('(?:^|[^\\d.,])' + x.ham.replace(/[.,]/g, '[.,]') + '\\s*%?\\s*[-–]\\s*%?\\s*\\d|\\d\\s*%?\\s*[-–]\\s*%?\\s*' + x.ham.replace(/[.,]/g, '[.,]') + '\\s*%').test(c); });
+          var cp = ciftler(z.t).filter(function (p) { return p.a === x.v || p.b === x.v; })[0];
+          if (cp && aral.length === E.length && !E.some(function (c) { return ciftler(c).some(function (p) { return p.a === cp.a && p.b === cp.b; }); })) { add('UNSUPPORTED_NUMERIC_CLAIM', n, eid, '%' + cp.a + '→%' + cp.b + ': kaynakta yalnız “' + aral[0].trim().slice(0, 80) + '” aralığı var (başka ölçüt; artış ya da hedef değil)'); return; }
+          if (!md || E.some(function (c) { var cd = kbDil(c); return !cd || cd !== md || kbOrtak(kbKok(c), mk) > 0; })) return;
+          var tm = Z.filter(function (w) { return w !== z && kbSayi(w.t).some(function (y) { return bvBirim(bvM(w.t), y) === '%' && Math.abs(y.v + x.v - 100) < 1e-9; }); })[0];
+          add('UNSUPPORTED_NUMERIC_CLAIM', n, eid, '%' + x.ham + ' kaynakta başka bir ölçüt için geçiyor: “' + E[0].trim().slice(0, 90) + '”' + (tm ? '; tamamlayıcı %' + (100 - x.v) + ' de bu değere dayanıyor' : ''));
+        });
+      });
+      Object.keys(lsGor).forEach(function (a) { var S = SER.filter(function (x) { return x.ad === a; })[0], g = Object.keys(lsGor[a]).length, L = Math.min(4, arr(S && S.d).length), ek = []; for (var k = 1; k <= L; k++) if (!lsGor[a][k]) ek.push(QH + k); if (g >= 2 && ek.length && arr(B && B.donem).length) add('SERIES_PERIOD_MISSING', n, null, a + ' için ' + ek.join(', ') + ' yok'); });
+      /* not ↔ asetat (§6): aynı değer, farklı dönem / toplam → tek yıl / yüzey → hava; not durumu ve kapsamı da satır kurallarıyla */
+      notlar.forEach(function (c) {
+        var ny = bvYillar(c), nq = kbQ(c), nk = kbKok(c), nd = kbDil(c);
+        kbSayi(c).forEach(function (x) {
+          if (x.v < 10 && x.v % 1 === 0) return;
+          var u = bvBirim(c, x);
+          Z.forEach(function (z) {
+            if (z.e.type === 'table' || z.e.type === 'chart') return;
+            var tt = bvM(z.t), es = kbSayi(z.t).filter(function (y) { var w = bvBirim(tt, y); return Math.abs(y.v - x.v) < 1e-9 && !(u && w && u !== w); })[0];
+            if (!es) return;
+            var zd = kbDil(z.t + ' ' + z.bas); if (zd && nd && zd === nd && !kbOrtak(nk, kbKok(z.lb + ' ' + z.c + ' ' + z.bas))) return;
+            var D = kbDonem(z);
+            if (D.kum && D.yil.length >= 2) {
+              var a = Math.min.apply(null, D.yil), b = Math.max.apply(null, D.yil);
+              if (ny.length && ny.every(function (y) { return y >= a && y <= b; }) && !(ny.indexOf(a) >= 0 && ny.indexOf(b) >= 0) && !BV_KUM.test(c) && !KB_AYNI.test(c)) add('NOTES_FACT_CONFLICT', n, z.e.id, 'asetatta ' + a + '–' + b + ' dönemi toplamı (' + es.ham + '); not bunu ' + ny.join(', ') + ' yılına taşıyor');
+            } else if (D.yil.length && ny.length && !ny.some(function (y) { return D.yil.indexOf(y) >= 0; })) add('NOTES_FACT_CONFLICT', n, z.e.id, es.ham + ': asetatta ' + D.yil.join(', ') + ', notta ' + ny.join(', '));
+            else if (D.q.length && nq.length && !nq.some(function (q) { return D.q.indexOf(q) >= 0; })) add('NOTES_FACT_CONFLICT', n, z.e.id, es.ham + ': asetatta ' + D.q.map(function (q) { return QH + q; }).join(', ') + ', notta ' + nq.map(function (q) { return QH + q; }).join(', '));
+            if ((u === '°C' || bvBirim(tt, es) === '°C') && BV_YUZ.test(z.c + ' ' + z.bas) && KB_HAVA.test(c) && !BV_YUZ.test(c)) add('NOTES_FACT_CONFLICT', n, z.e.id, es.ham + ' °C asetatta yüzey sıcaklığı; not hava sıcaklığı diyor');
+          });
+        });
+        durumBak(n, null, c, '', kbBirimAd(bas), ny.length ? ny : bvYillar(bas), null, s);
+      });
+      /* kapsam: LTV/CAC (ya da n:1 oranı) bağlamında yatırım getirisi / kârlılık iddiası */
+      Z.map(function (z) { return { t: z.t, el: z.e.id }; }).concat(notlar.map(function (c) { return { t: c, el: null, not: 1 }; })).forEach(function (r) {
+        var m = KB_ROI.exec(r.t); if (!m || KB_OLUMSUZ.test(r.t) || !(KB_ORAN.test(r.t) || slOran)) return;
+        if (KB_MARJ.test(m[0]) && SER.some(function (S) { return /marj|margin/.test(S.ad); })) return;
+        add('CLAIM_SCOPE_TOO_BROAD', n, r.el, (r.not ? 'not: ' : '') + '“' + m[0].trim() + '” — LTV/CAC tek başına getiri ya da kârlılık kanıtı değildir');
+      });
+    });
+    function yillikBak(n, eid, ys, yer) {
+      yillikVar = 1;
+      var a = YL[0], b = YL[1], ek = []; for (var y = a; y <= b; y++) if (ys.indexOf(y) < 0) ek.push(y);
+      if (ek.length) add('SERIES_PERIOD_MISSING', n, eid, 'istenen ' + a + '–' + b + ' yıllık seri; ' + yer + ' yalnız ' + ys.slice().sort().join(', ') + ' (' + ek.length + ' yıl eksik)');
+    }
+    if (YL && !yillikVar) add('SERIES_PERIOD_MISSING', null, null, 'istenen ' + YL[0] + '–' + YL[1] + ' yıllık seri hiçbir grafik ya da tabloda yok');
+    /* hesap: %X→%Y (yüzde puan farkı) "%Z artış" diye göreli değişim gibi yazılmış; aynı cümlede a→b ile %Z göreli değişim tutmuyor */
+    TUM.forEach(function (r) {
+      if (!KB_ARTIS.test(r.t) || KB_PUAN.test(r.t)) return;
+      var tt = bvM(r.t), ns = bvSayilar(r.t).filter(function (x) { return !x.yil; }), yz = ns.filter(function (x) { return bvBirim(tt, x) === '%'; }), kend = ciftler(r.t);
+      var Zs = yz.filter(function (x) { return !kend.some(function (p) { return p.a === x.v || p.b === x.v; }); });
+      if (Zs.length !== 1) return;
+      var Z = Zs[0], rk = kbKok(r.ctx + ' ' + r.bas), el = r.z ? r.z.e.id : null, tag = r.not ? 'not: ' : '';
+      var p = PAR.filter(function (p) { return Math.abs(p.b - p.a - Z.v) < 1e-9 && (kend.indexOf(p) >= 0 || p.n === r.n || kbOrtak(p.kok, rk) >= 1); })[0] || kend.filter(function (p) { return Math.abs(p.b - p.a - Z.v) < 1e-9; })[0];
+      if (p) { var rel = Math.round((p.b / p.a - 1) * 1000) / 10; if (p.a && Math.abs(Z.v - rel) > Math.max(1, 0.02 * Math.abs(rel))) { add('CALCULATION_MISMATCH', r.n, el, tag + '%' + p.a + '→%' + p.b + ' = +' + (p.b - p.a) + ' puan; göreli değişim %' + String(rel).replace('.', ',') + ' — “%' + Z.ham + ' art…” göreli artış gibi okunuyor'); return; } }
+      var ab = ns.filter(function (x) { return x !== Z && bvBirim(tt, x) !== '%'; });
+      if (ab.length === 2 && ab[0].v > 0 && bvBirim(tt, ab[0]) === bvBirim(tt, ab[1])) {
+        var g = Math.abs(ab[1].v / ab[0].v - 1) * 100;
+        if (Math.abs(Z.v - g) > Math.max(1, 0.02 * g)) add('CALCULATION_MISMATCH', r.n, el, tag + ab[0].ham + ' → ' + ab[1].ham + ' göreli değişim %' + (Math.round(g * 10) / 10).toString().replace('.', ',') + '; metin %' + Z.ham + ' diyor');
+      }
+    });
+    /* görsel ↔ metin ve grafik ↔ tablo: aynı ölçüt (≥2 ortak kök), aynı dönem ve birim, farklı değer; görsel kendi içinde karşılaştırılmaz (LTV ≠ CAC) */
+    var YER = { tablo: 'tabloda', grafik: 'grafikte', metin: 'metinde' };
+    OLGU.forEach(function (a) {
+      if (a.tip === 'metin') return;
+      OLGU.forEach(function (b) {
+        if (!(b.tip === 'metin' || (a.tip === 'grafik' && b.tip === 'tablo')) || a.birim !== b.birim || a.yil !== b.yil || a.q !== b.q || (a.yil == null && a.q == null)) return;
+        if (kbOrtak(a.kok, b.kok) < 2 || Math.abs(a.v - b.v) <= 0.005 * Math.max(Math.abs(a.v), Math.abs(b.v))) return;
+        if (OLGU.some(function (c) { return c !== a && c.n === a.n && c.tip === a.tip && c.birim === a.birim && c.yil === a.yil && c.q === a.q && Math.abs(c.v - b.v) <= 0.005 * Math.max(Math.abs(c.v), Math.abs(b.v)); })) return;      /* aynı görselde bu değer başka satırda var */
+        add('VISUAL_DATA_MISMATCH', a.n, null, YER[a.tip] + ' ' + (a.yil || QH + a.q) + ' = ' + a.ham + ' ' + a.birim + '; asetat ' + b.n + ' ' + YER[b.tip] + ' ' + b.ham);
+      });
+    });
+    /* adıyla istenen birincil kaynak kaynakçada yok */
+    if (B && arr(B.kaynakIstek).length && !B.sentetik) {
+      var kk = kbKatla(kay), yok = arr(B.kaynakIstek).filter(function (w) { return kk.indexOf(kbKatla(w)) < 0; });
+      if (yok.length) add('REQUESTED_SOURCE_MISSING', null, null, yok.join(', ') + ' kaynakçada yok');
+    }
+    return bulgu.slice(n0).filter(function (z) { return z.severity === 'error'; }).length;
+  };
+  /* #69 son */
   var qaKok = function (t) { var m = String(t || '').toLocaleLowerCase('tr').match(/[\p{L}\p{N}]{4,}/gu) || []; return m.map(function (w) { return w.slice(0, 5); }).filter(function (w, i, a) { return a.indexOf(w) === i; }); };
   var qaAnlati = function (s, n, bulgu, sira) {
     var lay = s.lay, v = s.v || 0, t = titleOf(s), yapi = /^(cover|end|refs)$/.test(lay) || (lay === 'list' && (v === 10 || /^(gündem|içindekiler|akış|sunum akışı|agenda|outline|contents)\b/i.test(String(t || '').trim())));
@@ -11625,7 +12188,8 @@ var SBX = (function () {
      tek geri alma adımı olarak yazılır, hata olursa eski değerler geri konur. Metin, sıra, grafik, tablo, sayı, kaynak,
      görsel değişmez. Kendiliğinden onarım yok, toplu onarım yok, görsel bulgu düzeltilmez. Ağ isteği yok. */
   var QA_KRITIK = { DECK_EMPTY: 1, DECK_SKELETON: 1, EXPORT_FAILED: 1, PDF_PAGE_MISMATCH: 1,
-    SECTION_DROPPED: 1, PERIOD_CHANGED: 1, METRIC_MISLABELED: 1, UNIT_CHANGED: 1, CUMULATIVE_AS_ANNUAL: 1, GEO_MISMATCH: 1, SYNTHETIC_CITED: 1 };      /* #68: veri bütünlüğü P0 */
+    SECTION_DROPPED: 1, PERIOD_CHANGED: 1, METRIC_MISLABELED: 1, UNIT_CHANGED: 1, CUMULATIVE_AS_ANNUAL: 1, GEO_MISMATCH: 1, SYNTHETIC_CITED: 1,      /* #68: veri bütünlüğü P0 */
+    VALUE_STATUS_CHANGED: 1, SERIES_VALUE_CHANGED: 1, DATA_TABLE_INCOMPLETE: 1, NOTES_FACT_CONFLICT: 1 };      /* #69: kanıt/metrik P0 */
   var QA_PRI = ['kritik', 'yuksek', 'orta', 'dusuk'], QA_ONEM = { error: 3, warning: 2, info: 1 };
   var QA_PRI_TR = { kritik: 'Kritik', yuksek: 'Yüksek', orta: 'Orta', dusuk: 'Düşük' };
   var QA_KAYNAK = ['technical', 'content', 'visual'];
@@ -11681,7 +12245,18 @@ var SBX = (function () {
     GEO_MISMATCH: ['error', 'satırdaki yer, bağlı kaynağın yeriyle uyuşmuyor', 'the place in the line does not match its linked source'],
     SYNTHETIC_CITED: ['error', 'kurgusal veri gerçek bir kaynağa atfedilmiş', 'fictional data is cited to a real source'],
     NOTES_SOURCES_CONFLICT: ['error', 'kaynakça notu verilerin kaynaklardan geldiğini söylüyor; veri kurgusal', 'the references note says the data came from the sources; the data is fictional'],
-    CITATION_NOT_IN_SOURCES: ['warning', 'metindeki yazar atfı kaynak kaydında yok', 'an in-text author citation is not in the source record']
+    CITATION_NOT_IN_SOURCES: ['warning', 'metindeki yazar atfı kaynak kaydında yok', 'an in-text author citation is not in the source record'],
+    /* #69 (Phase 14): kanıt · metrik · iddia; error = P0, warning = P1 */
+    VALUE_STATUS_CHANGED: ['error', 'kaynakta gerçekleşen değer hedef/plan/tahmin diye yazılmış', 'a realised value in the source is written as a target/plan/forecast'],
+    SERIES_VALUE_CHANGED: ['error', 'verilen seri değeri değişmiş', 'a provided series value was changed'],
+    DATA_TABLE_INCOMPLETE: ['error', 'tablo/grafikte verilen dönemlerden biri eksik', 'a provided period is missing from the table/chart'],
+    NOTES_FACT_CONFLICT: ['error', 'konuşmacı notu asetattaki değerin dönemini ya da ölçüsünü değiştiriyor', 'the speaker notes change the period or measure of a slide value'],
+    SERIES_PERIOD_MISSING: ['warning', 'istenen serinin dönemleri eksik', 'periods of the requested series are missing'],
+    UNSUPPORTED_NUMERIC_CLAIM: ['warning', 'sayı kaynakta bu iddia için geçmiyor ya da doğrulanamıyor', 'the number is not in the source for this claim or cannot be verified'],
+    CALCULATION_MISMATCH: ['warning', 'hesap tutmuyor (oran, yüzde puan ↔ göreli değişim)', 'a calculation does not match (ratio, percentage points vs relative change)'],
+    VISUAL_DATA_MISMATCH: ['warning', 'grafik/tablo değeri metindeki ya da öteki görseldeki değerle tutmuyor', 'a chart/table value does not match the text or the other visual'],
+    CLAIM_SCOPE_TOO_BROAD: ['warning', 'iddia veriden geniş (LTV/CAC → getiri/kârlılık)', 'the claim is broader than the data (LTV/CAC → return/profitability)'],
+    REQUESTED_SOURCE_MISSING: ['warning', 'adıyla istenen kaynak kaynakçada yok', 'a source requested by name is not in the references']
   };
   var KALITE_EN = { slide_count_mismatch: 'slide count does not match your request', duplicate_titles: 'the same title on several slides',
     weak_speaker_notes: 'speaker notes are short', dense_slides: 'some slides are too dense', visual_repetition: 'the same layout back to back',
@@ -11785,7 +12360,17 @@ var SBX = (function () {
     GEO_MISMATCH: ['Satırı doğru yerin kaynağına bağla ya da yeri düzelt.', 'Link the line to a source for the right place, or correct the place.'],
     SYNTHETIC_CITED: ['Kurgusal değerlerden kaynak atfını kaldır; kaynaklar yalnız kavram ve formülü desteklesin.', 'Remove source citations from fictional values; sources should only support concepts and formulas.'],
     NOTES_SOURCES_CONFLICT: ['Kaynakça notunda verilerin kurgusal olduğunu söyle.', 'Say in the references note that the data is fictional.'],
-    CITATION_NOT_IN_SOURCES: ['Atfı kaynakçaya ekle ya da metinden çıkar.', 'Add the citation to the references or remove it from the text.']
+    CITATION_NOT_IN_SOURCES: ['Atfı kaynakçaya ekle ya da metinden çıkar.', 'Add the citation to the references or remove it from the text.'],
+    VALUE_STATUS_CHANGED: ['Değeri kaynaktaki durumuyla (gerçekleşen) yaz; hedef ise hedefin kaynağını ekle.', 'Write the value with its status in the source (actual); if it is a target, cite the target source.'],
+    SERIES_VALUE_CHANGED: ['Değeri verdiğin seriyle birebir aynı yap.', 'Make the value identical to the series you provided.'],
+    DATA_TABLE_INCOMPLETE: ['Eksik dönemi tabloya/grafiğe ekle; veri yoksa nedenini yaz.', 'Add the missing period to the table/chart; if there is no data, say why.'],
+    NOTES_FACT_CONFLICT: ['Notu asetattaki dönem ve ölçüyle aynı yaz.', 'Align the notes with the period and measure on the slide.'],
+    SERIES_PERIOD_MISSING: ['Serinin bütün dönemlerini göster ya da eksikleri belirt.', 'Show every period of the series or state which are missing.'],
+    UNSUPPORTED_NUMERIC_CLAIM: ['Sayıyı bu iddiayı söyleyen bir kaynakla destekle ya da çıkar.', 'Support the number with a source that states this claim, or remove it.'],
+    CALCULATION_MISMATCH: ['Hesabı yeniden yap; yüzde puan farkını göreli değişimden ayır.', 'Recompute; distinguish percentage points from relative change.'],
+    VISUAL_DATA_MISMATCH: ['Grafik, tablo ve metni aynı değere getir.', 'Make the chart, the table and the text show the same value.'],
+    CLAIM_SCOPE_TOO_BROAD: ['İddiayı oranın gösterdiğiyle sınırla; getiri/kâr için ayrı veri gerekir.', 'Limit the claim to what the ratio shows; return/profit needs separate data.'],
+    REQUESTED_SOURCE_MISSING: ['İstenen kaynağı ekle ya da kullanılamadığını belirt.', 'Add the requested source or state that it could not be used.']
   };
   var QA_GENEL = ['Asetatı açıp bu bulguyu gözden geçir.', 'Open the slide and review this finding.'];
   var qaOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
@@ -11817,6 +12402,7 @@ var SBX = (function () {
     });
     qaKalite(d, out.bulgu);      /* #66: yalnız info; aşağıdaki "yerel" durumu yalnız info dışını sayar */
     var p0 = typeof bvBulgu === 'function' ? bvBulgu(d, out.bulgu) : 0;      /* #68: veri bütünlüğü; metne dokunmaz */
+    p0 += typeof kbBulgu === 'function' ? kbBulgu(d, out.bulgu) : 0;      /* #69: kanıt · metrik · iddia; metne dokunmaz */
     var bit = function () { if (p0) { out.durum = 'error'; out.not = 'Veri bütünlüğü hatası: ' + p0 + ' kritik bulgu (görsel onay tek başına yeterli değil)' + (out.not ? ' · ' + out.not : ''); } return out; };
     var yerel = out.bulgu.some(function (z) { return z.severity !== 'info'; });
     if (q == null) return bit();
@@ -13026,7 +13612,7 @@ var SBX = (function () {
   stripsEl.addEventListener('dragover', function (e) { var li = e.target.closest('.sx-strip'); if (sFrom < 0 || !li) return; e.preventDefault(); QA('.over', stripsEl).forEach(function (x) { x.classList.remove('over'); }); li.classList.add('over'); });
   stripsEl.addEventListener('drop', function (e) { var li = e.target.closest('.sx-strip'); if (sFrom < 0 || !li) return; e.preventDefault(); var to = +li.getAttribute('data-i'), s = strips.splice(sFrom, 1)[0]; strips.splice(to, 0, s); sFrom = -1; paintStrips(); });
   stripsEl.addEventListener('dragend', function () { sFrom = -1; QA('.dragging,.over', stripsEl).forEach(function (x) { x.classList.remove('dragging', 'over'); }); });
-  Q('[data-strip-add]', plot).addEventListener('click', function () { strips.splice(Math.max(1, strips.length - 1), 0, { t: 'yeni asetat', k: 'list', b: [] }); paintStrips(); var ins = stripsEl.querySelectorAll('[data-st-t]'); ins[Math.max(1, strips.length - 2)].select(); });
+  Q('[data-strip-add]', plot).addEventListener('click', function () { strips.splice(Math.max(1, strips.length - 1), 0, { t: 'yeni asetat', k: 'list', b: [] }); paintStrips(); var ins = stripsEl.querySelectorAll('[data-st-t]'), yeni = ins[Math.max(1, strips.length - 2)] || ins[ins.length - 1]; if (yeni) yeni.select(); });
   Q('[data-pl-back]', plot).addEventListener('click', function () { step(1); plot.querySelector('input[name=pl-src]:checked').focus(); });
   Q('[data-pl-back2]', plot).addEventListener('click', function () { step(2); });
   /* fotoğraf aramasının İngilizce karşılığı: bilinen Türkçe terimler çevrilir, İngilizce konu olduğu gibi kalır; ikisi de değilse '' */
@@ -13600,7 +14186,7 @@ var SBX = (function () {
     if (mode === 'append') deck.slides = deck.slides.concat(made); else deck.slides = made;
     if (kyR.kaynaklar.length) deck.kaynaklar = kyR.kaynaklar; else if (mode !== 'append') delete deck.kaynaklar;      /* #49: yeni basım eski kaydı siler, ekleme kipi birleştirir */
     if (mode !== 'append') { var bv0 = plotMeta.butunluk, sy0 = plotMeta.sayi || {};      /* #68: bütünlük künyesi; QA (bvBulgu) okur, deckKey'e girmez */
-      if (bv0 || sy0.istek) deck.butunluk = { sentetik: !!(bv0 && bv0.sentetik), talep: arr(bv0 && bv0.talep), donem: arr(bv0 && bv0.donem), yil: arr(bv0 && bv0.yil), seri: arr(bv0 && bv0.seri), soyulan: arr(bv0 && bv0.soyulan),
+      if (bv0 || sy0.istek) deck.butunluk = { sentetik: !!(bv0 && bv0.sentetik), talep: arr(bv0 && bv0.talep), donem: arr(bv0 && bv0.donem), yil: arr(bv0 && bv0.yil), seri: arr(bv0 && bv0.seri), soyulan: arr(bv0 && bv0.soyulan), yillik: arr(bv0 && bv0.yillik), kaynakIstek: arr(bv0 && bv0.kaynakIstek),
         birlesen: arr(sy0.birlesen), cikan: arr(sy0.cikan), kritikCikan: arr(sy0.kritikCikan), gundemYok: sy0.gundemYok ? 1 : 0, fazla: +sy0.fazla || 0 }; else delete deck.butunluk; }
     if (!deck.title || mode !== 'append') deck.title = plotMeta.title || deck.title;
     if (plotMeta.lang) deck.lang = plotMeta.lang;

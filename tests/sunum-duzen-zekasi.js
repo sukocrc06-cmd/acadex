@@ -333,7 +333,9 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   assert.match(cut('  var temaSec = function (T) {', '\n  };\n'), /deck\.temaEl = 1; fitIzKur\(\); deck\.tema = [^\n]+\n[\s\S]*yaziSonra\(function \(\) \{\}, 'uyum'\);/);
   assert.match(ink, /var T = deck\.tema; fitIzKur\(\); temaHazir\(T\);/);
   /* sığdırma ve ölçüm yapan her yol yazı kapısından geçer */
-  ['placePhoto(s0, p, imQ.value.trim()); yaziFit(s0);', 's.v = alt ? v : 0; yaziFit(s);'].forEach((x) => assert.ok(ink.includes(x), 'düzenleyici sığdırması beklemeli: ' + x));
+  ['placePhoto(s0, p, imQ.value.trim()); yaziFit(s0);'].forEach((x) => assert.ok(ink.includes(x), 'düzenleyici sığdırması beklemeli: ' + x));
+  /* #70: düzen değişince önce atıf/sayı karşılaştırması (atifKoru, duzSay), sonra sığdırma */
+  { const a = ink.indexOf('s.lay = k; s.v = alt ? v : 0;'), b = ink.indexOf('yaziFit(s); selId = null;', a); assert.ok(a > 0 && b > a && b - a < 1600, 'düzenleyici sığdırması beklemeli: s.v = alt ? v : 0; … yaziFit(s);'); }
   /* Phase 2: otomatik fotoğraf yerleştirme yuva motorundan geçer; ölçüm yalnız doğrulanmış yazıyla (gorselSec kapısı, yanıtlar yaziSonra içinde) */
   assert.match(ink, /var gorselSec = function \(sl, ps, bic, alt\) \{\n    if \(!yaziHazirMi\(\)\) return null;/);
   assert.match(ink, /var dn = null; if \(hazir\) \{ for \(var k = 0; k < fs\.length && !dn; k\+\+\) dn = yuvaDene\(/);
@@ -345,7 +347,7 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   assert.match(ink, /var apply = function \(\) \{\n        if \(!yaziHazirMi\(\) \|\| yaziKuyruk\.length\) \{ yaziSonra\(apply, 'ai:' \+ sid\); return; \}/);
   assert.match(ink, /return yaziHazirSoz\(\)\.then\(function \(\) \{ addQ\(s, 'Soru: '/);
   assert.match(ink, /setTimeout\(res, calm \? 0 : 250\); \}\)\.then\(yaziHazirSoz\)\.then\(function \(\) \{ return AI\[k\]\(work\); \}\);/);
-  assert.match(ink, /return yaziHazirSoz\(\)\.then\(function \(\) \{ work = clone\(s\); var m = AI\[k\]\(work\);/);
+  assert.match(ink, /return yaziHazirSoz\(\)\.then\(function \(\) \{ work = clone\(s\); var m = AI\[k\]\(work(?:, true)?\);/);      /* #70 (K4): ağ hatası yedeği yerel diye işaretlenir */
   assert.equal((ink.match(/\bsettle\(/g) || []).length, 3, 'settle çağıranları: addQ ×2, Acadia apply (hepsi kapıdan geçer; denetçinin düzelt\'i Phase 6 ile kalktı)');
   assert.equal((ink.match(/\baddQ\(/g) || []).length, 2, 'addQ çağıranları: AI.q ve REMOTE.q (ikisi de kapıdan geçer)');
   /* #18: paylaşım görüntüsü yalnız doğrulanmış şablon yazısıyla sığdırılmış açık desteden; yoksa hesaptaki görüntü kalır */

@@ -67,7 +67,7 @@ test('acadex-ink: zenginleştir kutu kapasitesi, kolon başlığı ve önizlemey
   const ink = read('js/acadex-ink.js');
   assert.match(ink, /maxBullets: c\.b, maxWords: c\.w, sourceText:/);
   assert.match(ink, /slideTitle: ttl \+ \(t\.hint \? ' — ' \+ t\.hint : ''\)/);
-  assert.match(ink, /var PREV = \{ rich: 1, short: 1, list: 1 \};/);
+  assert.match(ink, /var PREV = \{ rich: 1, short: 1, list: 1, note: 1 \};/);      /* #70 (K4): not da hep önizlemeye */
   assert.match(ink, /Asetata sığmayanlar: /);
   assert.ok(!/E\('t', 70, 466, 820, 44/.test(ink), 'soru artık sabit y=466 a basılmamalı');
   assert.match(ink, /data-audit>✓ asetatları denetle/);

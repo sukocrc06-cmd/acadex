@@ -1,0 +1,2030 @@
+{
+ "_": "#69: post-#68 canlı benchmark (29.11.2026) PPTX metninden yeniden kuruldu; sunucu yanıtı elle yazıldı, kaynak pasajlarının bir kısmı vekil (etiketli); deste gerçek boru hattından (KB_YENILE=1). Kişisel veri yok. B kaynak [1] pasajı enerji.gov TUEP (gerçek, #68), [3] ilk pasaj gerçek (aa/trt), ikinci pasaj ve [5] pasajı vekil. Gerçekleşen 40 GW (ember 2026, gerçek) yalnız B+ çeşidinde (ek kaynak).",
+ "konu": "Türkiye'de 2015–2025 Güneş ve Rüzgâr Enerjisinin Gelişimi",
+ "not": "Birincil kaynak öncelikli (TEİAŞ, EPDK, Enerji Bakanlığı). Sayılarda birim, dönem, kaynak yaz. Kurulu güç (MW/MWp) ile üretimi (GWh) karıştırma; % ayrı. 2015-2025 yıllık karşılaştırma serisini grafikle göster. Grafik gerçek veriyle; veri yoksa tahmin yok; sonuçta yeni sayı yok.",
+ "ekKaynak": {
+  "id": 7,
+  "title": "Türkiye Elektrik Görünümü 2026",
+  "url": "https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2026/",
+  "site": "ember-energy.org",
+  "date": "2026",
+  "apa": "ember-energy.org. (2026). Türkiye Elektrik Görünümü 2026. Erişim tarihi: 29 Kasım 2026. https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2026/",
+  "parca": [
+   {
+    "metin": "rüzgar ve güneş birlikte 6,5 GW’lık yeni kapasiteye ulaşarak rekor seviyede kurulum gerçekleştirilmiştir. 2025 yılı sonunda rüzgar ve güneşin toplam kurulu gücü yaklaşık 40 GW’a ulaşmıştır.\n\nSon yıllarda rekor seviyede yeni santral devreye alınmış olsa da, Türkiye’nin yenilenebilir enerji",
+    "yer": null,
+    "tur": "pasaj"
+   }
+  ]
+ },
+ "sunucu": {
+  "title": "Türkiye'de 2015–2025 Güneş ve Rüzgâr Enerjisinin Gelişimi",
+  "engine": {
+   "queries": 4,
+   "web": 6,
+   "wiki": 0
+  },
+  "slides": [
+   {
+    "kind": "list",
+    "bullets": [
+     "Toplam üretim: 442,2 TWh, 2015-2025 dönemi boyunca güneş ve rüzgârdan elde edilen elektrik miktarı",
+     "Bu değer, aynı dönemde yaklaşık 354 Mt karbon emisyonunun önlenmesine eşdeğerdir",
+     "Kaynak: aa.com.tr, 2024"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "title": "Güneş ve rüzgâr enerjisinin 2015-2025 üretim hacmi 442,2 TWh",
+    "notes": "2015‑2025 döneminde güneş ve rüzgârdan elde edilen toplam elektrik 442,2 TWh oldu. Bu miktar, aynı süre içinde yaklaşık 354 Mt karbon emisyonunun önüne geçildiği anlamına geliyor. Örneğin, 2024 yılında bu üretim sayesinde 354 milyon ton karbon salınımı engellendi. Böylece yenilenebilir enerji, karbon ayak izimizi ciddi ölçüde azaltıyor. Şimdi kurulu güç verilerine geçelim.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Toplam üretim: 442,2 TWh, 2015-2025 dönemi boyunca güneş ve rüzgârdan elde edilen elektrik miktarı",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Bu değer, aynı dönemde yaklaşık 354 Mt karbon emisyonunun önlenmesine eşdeğerdir",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Kaynak: aa.com.tr, 2024",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "list",
+    "bullets": [
+     "Kurulu güç: santralin aynı anda üretebileceği en yüksek güç, MW ya da GW ile ölçülür.",
+     "Elektrik üretimi: belirli bir sürede üretilen enerji, GWh ya da TWh ile ölçülür.",
+     "Kaynak: Enerji ve Tabii Kaynaklar Bakanlığı tanımları."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "title": "Kurulu güç tanımı ve ölçüm çerçevesi",
+    "notes": "Kurulu güç kapasiteyi, üretim ise gerçekleşen enerjiyi anlatır; ikisini karıştırmamak gerekir.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Kurulu güç: santralin aynı anda üretebileceği en yüksek güç, MW ya da GW ile ölçülür.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 1,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Elektrik üretimi: belirli bir sürede üretilen enerji, GWh ya da TWh ile ölçülür.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 1,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Kaynak: Enerji ve Tabii Kaynaklar Bakanlığı tanımları.",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "chart",
+    "bullets": [
+     "2022 sonunda 10,9 GW, 2024 sonunda 19,8 GW kurulu güç"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5
+    ],
+    "warn": [],
+    "title": "2022-2024 yıllarında güneş kurulu gücü artışı (GW)",
+    "chart": {
+     "type": "bar",
+     "labels": [
+      "2022",
+      "2024"
+     ],
+     "values": [
+      10.9,
+      19.8
+     ],
+     "unit": "GW"
+    },
+    "notes": "Güneş kurulu gücü 2022 sonunda 10,9 GW iken 2024 sonunda 19,8 GW’a çıktı. Bu iki yıl arasında %82’lik bir artış gerçekleşti. Rüzgâr verileri yıllık bazda mevcut olmadığından grafiğe eklenmedi.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "2022 sonunda 10,9 GW, 2024 sonunda 19,8 GW kurulu güç",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "table",
+    "bullets": [
+     "2025 sonu toplam kapasite 39,9 GW olarak hedefleniyor"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "title": "2025 itibarıyla toplam rüzgâr-güneş kapasitesi",
+    "table": {
+     "headers": [
+      "Kaynak",
+      "2025 Kapasite (GW)"
+     ],
+     "rows": [
+      [
+       "Güneş",
+       "19,8 (2024 sonu)"
+      ],
+      [
+       "Rüzgâr",
+       "Veri yok"
+      ],
+      [
+       "Toplam (güneş+rüzgâr)",
+       "≈ 39,9 (plan)"
+      ]
+     ]
+    },
+    "notes": "PWC raporuna göre 2025 sonu için toplam güneş‑rüzgâr kapasitesi 39,9 GW olarak hedefleniyor. Bu, mevcut güneş kapasitesinin yaklaşık iki katına işaret ediyor.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "2025 sonu toplam kapasite 39,9 GW olarak hedefleniyor",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "time",
+    "bullets": [
+     "2015-2025: 442,2 TWh toplam güneş+rüzgâr üretimi",
+     "2022: Güneş kurulu gücü 10,9 GW",
+     "2024: Güneş kurulu gücü 19,8 GW, rekor artış",
+     "2025 hedefi: Toplam 39,9 GW"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     5
+    ],
+    "warn": [],
+    "title": "2015-2025 dönemi kronolojisi",
+    "notes": "Kronolojide on yıllık toplam üretimin 442,2 TWh olduğu, güneş kurulu gücünün 2022’de 10,9 GW, 2024’te 19,8 GW olduğu ve 2025 hedefinin 39,9 GW olduğu görülüyor.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "2015-2025: 442,2 TWh toplam güneş+rüzgâr üretimi",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "2022: Güneş kurulu gücü 10,9 GW",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "2024: Güneş kurulu gücü 19,8 GW, rekor artış",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 3,
+      "text": "2025 hedefi: Toplam 39,9 GW",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "list",
+    "bullets": [
+     "Rüzgâr kurulu gücünün yıllık serisi kaynaklarda eksik.",
+     "Yıllık üretim kırılımı yerine dönem toplamı kullanıldı.",
+     "2025 sonrası tahminler plan bazlıdır, gerçekleşme belirsizliği taşır"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     4,
+     6
+    ],
+    "warn": [],
+    "title": "Veri eksikliği ve sınırlamaları",
+    "notes": "Veri boşlukları nedeniyle bazı karşılaştırmalar sınırlı kaldı.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Rüzgâr kurulu gücünün yıllık serisi kaynaklarda eksik.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Yıllık üretim kırılımı yerine dönem toplamı kullanıldı.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "2025 sonrası tahminler plan bazlıdır, gerçekleşme belirsizliği taşır",
+      "kanit": []
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": 1,
+    "title": "TÜRKİYE ULUSAL ENERJİ PLANI",
+    "url": "https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "site": "enerji.gov.tr",
+    "date": "",
+    "apa": "enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 29 Kasım 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "parca": [
+     {
+      "metin": "faaliyeti temsil eden ve enerji talebini oluşturan bir büyüklüktür. Türkiye Enerji Modelinde yoğun enerji tüketen ya da toplam üretilen ürün miktarı tek bir büyüklük ile temsil edilebilen sanayi alt sektörleri aşağıdaki kırılımlar bazında yer almaktadır. • Demir Çelik • Demir Dışı Metal • Kağıt",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "enerjisinin nihai enerji tüketimi içindeki payı %24,9 oranına erişmekte, • Enerji yoğunluğu %35,3 oranında azalmakta, • Elektrik kurulu gücü; o Toplamda 189,7 GW’a, YÖNETİCİ ÖZETİ TÜRKİYE ULUSAL ENERJİ PLANI, 2022 vi o Güneş enerjisinde 52,9 GW’a, o Rüzgar enerjisinde 29,6 GW’a, o Nükleer",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Dünyada ve Türkiye'de Güneş Enerjisi Sektörü",
+    "url": "https://www.pwc.com.tr/dunyada-ve-turkiyede-gunes-enerjisi-sektoru",
+    "site": "pwc.com.tr",
+    "date": "",
+    "apa": "pwc.com.tr. (t.y.). Dünyada ve Türkiye'de Güneş Enerjisi Sektörü. Erişim tarihi: 29 Kasım 2026. https://www.pwc.com.tr/dunyada-ve-turkiyede-gunes-enerjisi-sektoru",
+    "parca": []
+   },
+   {
+    "id": 3,
+    "title": "Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti",
+    "url": "https://www.aa.com.tr/tr/ekonomi/turkiye-10-yilda-gunes-ve-ruzgardan-442-2-teravatsaat-elektrik-uretti",
+    "site": "aa.com.tr",
+    "date": "2024",
+    "apa": "aa.com.tr. (2024). Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. Erişim tarihi: 29 Kasım 2026. https://www.aa.com.tr/tr/ekonomi/turkiye-10-yilda-gunes-ve-ruzgardan-442-2-teravatsaat-elektrik-uretti",
+    "parca": [
+     {
+      "metin": "Türkiye, 2015 ile 2025 arasında güneş ve rüzgardan toplam 442,2 teravatsaat elektrik üretti.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "Bu üretim sayesinde 2015-2025 döneminde yaklaşık 354 milyon ton karbon emisyonunun önüne geçildi.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Türkiye güneş enerjisi görünümü",
+    "url": "https://solar3gw.org/turkiye-gunes-enerjisi",
+    "site": "solar3gw.org",
+    "date": "2020",
+    "apa": "solar3gw.org. (2020). Türkiye güneş enerjisi görünümü. Erişim tarihi: 29 Kasım 2026. https://solar3gw.org/turkiye-gunes-enerjisi",
+    "parca": []
+   },
+   {
+    "id": 5,
+    "title": "Türkiye Elektrik Görünümü 2025",
+    "url": "https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2025/",
+    "site": "ember-energy.org",
+    "date": "2024",
+    "apa": "ember-energy.org. (2024). Türkiye Elektrik Görünümü 2025. Erişim tarihi: 29 Kasım 2026. https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2025/",
+    "parca": [
+     {
+      "metin": "Türkiye’nin güneş kurulu gücü 2022 sonunda 10,9 GW iken 2024 sonunda 19,8 GW’a yükselmiştir.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "Türkiye yenilenebilir enerji pazar görünümü",
+    "url": "https://www.ey.com/tr_tr/insights/energy-resources/turkiye-yenilenebilir-enerji",
+    "site": "ey.com",
+    "date": "",
+    "apa": "ey.com. (t.y.). Türkiye yenilenebilir enerji pazar görünümü. Erişim tarihi: 29 Kasım 2026. https://www.ey.com/tr_tr/insights/energy-resources/turkiye-yenilenebilir-enerji",
+    "parca": []
+   }
+  ]
+ },
+ "deste": {
+  "title": "Türkiye'de 2015–2025 Güneş ve Rüzgâr Enerjisinin Gelişimi",
+  "lang": "tr",
+  "slides": [
+   {
+    "id": "mx171oxh3js1",
+    "lay": "cover",
+    "bg": "navy",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Türkiye'de 2015–2025 Güneş ve Rüzgâr Enerjisinin Gelişimi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Güneş ve rüzgâr enerjisinin 2015-2025 üretim hacmi 442,2 TWh, Kurulu güç tanımı ve ölçüm çerçevesi, 2022-2024 yıllarında güneş kurulu gücü artışı (GW), 2025 itibarıyla toplam rüzgâr-güneş kapasitesi. Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx171oxhac3c",
+      "type": "h",
+      "x": 80,
+      "y": 150,
+      "w": 800,
+      "h": 150,
+      "text": "Türkiye'de 2015–2025 Güneş ve Rüzgâr Enerjisinin Gelişimi",
+      "size": 55,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhs9pb",
+      "type": "mark",
+      "x": 80,
+      "y": 300,
+      "w": 300,
+      "h": 22,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhkzsv",
+      "type": "t",
+      "x": 80,
+      "y": 340,
+      "w": 800,
+      "h": 40,
+      "text": "Kamu Yönetimi · Deneme Öğrenci",
+      "size": 22,
+      "color": "#6A7593",
+      "align": "left",
+      "bold": false
+     }
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171oxhs03k",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Akışı tek nefeste anlat: Güneş ve rüzgâr enerjisinin 2015-2025 üretim hacmi 442,2 TWh, Kurulu güç tanımı ve ölçüm çerçevesi, 2022-2024 yıllarında güneş kurulu gücü artışı (GW), 2025 itibarıyla toplam rüzgâr-güneş kapasitesi ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+    "els": [
+     {
+      "id": "mx171oxh0bla",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Gündem",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxh953f",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhyxwy",
+      "type": "h",
+      "x": 70,
+      "y": 160,
+      "w": 64,
+      "h": 99,
+      "text": "01",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhdpg4",
+      "type": "t",
+      "x": 144,
+      "y": 164,
+      "w": 321,
+      "h": 95,
+      "text": "Güneş ve rüzgâr enerjisinin 2015-2025 üretim hacmi 442,2 TWh",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhcgkl",
+      "type": "rect",
+      "x": 70,
+      "y": 264,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxh8est",
+      "type": "h",
+      "x": 70,
+      "y": 273,
+      "w": 64,
+      "h": 99,
+      "text": "02",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhiz1t",
+      "type": "t",
+      "x": 144,
+      "y": 277,
+      "w": 321,
+      "h": 95,
+      "text": "Kurulu güç tanımı ve ölçüm çerçevesi",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxha1vw",
+      "type": "rect",
+      "x": 70,
+      "y": 377,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhik8u",
+      "type": "h",
+      "x": 70,
+      "y": 386,
+      "w": 64,
+      "h": 99,
+      "text": "03",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhkosq",
+      "type": "t",
+      "x": 144,
+      "y": 390,
+      "w": 321,
+      "h": 95,
+      "text": "2022-2024 yıllarında güneş kurulu gücü artışı (GW)",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhhme1",
+      "type": "h",
+      "x": 495,
+      "y": 160,
+      "w": 64,
+      "h": 99,
+      "text": "04",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxh7m8q",
+      "type": "t",
+      "x": 569,
+      "y": 164,
+      "w": 321,
+      "h": 95,
+      "text": "2025 itibarıyla toplam rüzgâr-güneş kapasitesi",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhfgxn",
+      "type": "rect",
+      "x": 495,
+      "y": 264,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhb3n5",
+      "type": "h",
+      "x": 495,
+      "y": 273,
+      "w": 64,
+      "h": 99,
+      "text": "05",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhr7k1",
+      "type": "t",
+      "x": 569,
+      "y": 277,
+      "w": 321,
+      "h": 95,
+      "text": "2015-2025 dönemi kronolojisi",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxh46f5",
+      "type": "rect",
+      "x": 495,
+      "y": 377,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhjf63",
+      "type": "h",
+      "x": 495,
+      "y": 386,
+      "w": 64,
+      "h": 99,
+      "text": "06",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhgv5t",
+      "type": "t",
+      "x": 569,
+      "y": 390,
+      "w": 321,
+      "h": 95,
+      "text": "Veri eksikliği ve sınırlamaları",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     }
+    ],
+    "v": 10
+   },
+   {
+    "id": "mx171oxhbqzs",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "2015‑2025 döneminde güneş ve rüzgârdan elde edilen toplam elektrik 442,2 TWh oldu. Bu miktar, aynı süre içinde yaklaşık 354 Mt karbon emisyonunun önüne geçildiği anlamına geliyor. Örneğin, 2024 yılında bu üretim sayesinde 354 milyon ton karbon salınımı engellendi. Böylece yenilenebilir enerji, karbon ayak izimizi ciddi ölçüde azaltıyor. Şimdi kurulu güç verilerine geçelim.",
+    "els": [
+     {
+      "id": "mx171oxh0p2q",
+      "type": "h",
+      "x": 70,
+      "y": 150,
+      "w": 290,
+      "h": 250,
+      "text": "Güneş ve rüzgâr enerjisinin 2015-2025 üretim hacmi 442,2 TWh",
+      "size": 36,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxh8fes",
+      "type": "mark",
+      "x": 70,
+      "y": 120,
+      "w": 120,
+      "h": 14,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhg1qn",
+      "type": "rect",
+      "x": 388,
+      "y": 70,
+      "w": 4,
+      "h": 400,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171oxhnkbh",
+      "type": "ul",
+      "x": 420,
+      "y": 80,
+      "w": 470,
+      "h": 390,
+      "text": "Toplam üretim: 442,2 TWh, 2015-2025 dönemi boyunca güneş ve rüzgârdan elde edilen elektrik miktarı\nBu değer, aynı dönemde yaklaşık 354 Mt karbon emisyonunun önlenmesine eşdeğerdir\nKaynak: aa.com.tr, 2024 [3]",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "clz2tqi1f4bwxy",
+        "text": "Toplam üretim: 442,2 TWh, 2015-2025 dönemi boyunca güneş ve rüzgârdan elde edilen elektrik miktarı",
+        "h": "4u33hdd6onw7",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wphb7l91mot87x",
+          "pid": "pojivjh11gh7z7",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c1ltz8fqwvgrp4",
+        "text": "Bu değer, aynı dönemde yaklaşık 354 Mt karbon emisyonunun önlenmesine eşdeğerdir",
+        "h": "5ozcxm1m7y3y2",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wphb7l91mot87x",
+          "pid": "p1sjkkkc1egg4dy",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c8zdv88obxmr2",
+        "text": "Kaynak: aa.com.tr, 2024",
+        "h": "115ava3stwnjp",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "v": 9,
+    "src": [
+     "wphb7l91mot87x"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:sigmaz"
+    }
+   },
+   {
+    "id": "mx171oxhjjvc",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Kurulu güç kapasiteyi, üretim ise gerçekleşen enerjiyi anlatır; ikisini karıştırmamak gerekir.",
+    "els": [
+     {
+      "id": "mx171oxhyd7t",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Kurulu güç tanımı ve ölçüm çerçevesi",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhwpvq",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhho1z",
+      "type": "rect",
+      "x": 70,
+      "y": 164,
+      "w": 253,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171oxhbyw0",
+      "type": "t",
+      "x": 70,
+      "y": 184,
+      "w": 253,
+      "h": 66,
+      "text": "Kurulu güç",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171oxhkkg5",
+      "type": "rect",
+      "x": 70,
+      "y": 258,
+      "w": 44,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhdnwn",
+      "type": "t",
+      "x": 70,
+      "y": 274,
+      "w": 253,
+      "h": 214,
+      "text": "Santralin aynı anda üretebileceği en yüksek güç, MW ya da GW ile ölçülür.",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1vomyo112wfjuh",
+        "text": "Kurulu güç: santralin aynı anda üretebileceği en yüksek güç, MW ya da GW ile ölçülür.",
+        "h": "1n3dje816jhebu",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wf2ymqfmtspxb",
+          "pid": "p1pc9zi2hphyfw",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171oxhkuo3",
+      "type": "rect",
+      "x": 353,
+      "y": 164,
+      "w": 253,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171oxhlln3",
+      "type": "t",
+      "x": 353,
+      "y": 184,
+      "w": 253,
+      "h": 66,
+      "text": "Elektrik üretimi",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "iddia": [
+       {
+        "cid": "cd5w6aqq14qgi",
+        "text": "Elektrik üretimi: belirli bir sürede üretilen enerji, GWh ya da TWh ile ölçülür.",
+        "h": "m0j7wijwkeh2",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wf2ymqfmtspxb",
+          "pid": "p1pc9zi2hphyfw",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171oxhrn4l",
+      "type": "rect",
+      "x": 353,
+      "y": 258,
+      "w": 44,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxh7r0w",
+      "type": "t",
+      "x": 353,
+      "y": 274,
+      "w": 253,
+      "h": 214,
+      "text": "Belirli bir sürede üretilen enerji, GWh ya da TWh ile ölçülür.",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhp6zw",
+      "type": "rect",
+      "x": 636,
+      "y": 164,
+      "w": 253,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171oxh5x0q",
+      "type": "t",
+      "x": 636,
+      "y": 184,
+      "w": 253,
+      "h": 66,
+      "text": "Kaynak",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171oxhj2wq",
+      "type": "rect",
+      "x": 636,
+      "y": 258,
+      "w": 44,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhf3cr",
+      "type": "t",
+      "x": 636,
+      "y": 274,
+      "w": 253,
+      "h": 214,
+      "text": "Enerji ve Tabii Kaynaklar Bakanlığı tanımları. [1]",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cd2fya71pooba1",
+        "text": "Kaynak: Enerji ve Tabii Kaynaklar Bakanlığı tanımları.",
+        "h": "1eesnkfsvc5al",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "v": 7,
+    "src": [
+     "wf2ymqfmtspxb"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171oxhl3ay",
+    "lay": "chart",
+    "bg": "clear",
+    "notes": "Güneş kurulu gücü 2022 sonunda 10,9 GW iken 2024 sonunda 19,8 GW’a çıktı. Bu iki yıl arasında %82’lik bir artış gerçekleşti. Rüzgâr verileri yıllık bazda mevcut olmadığından grafiğe eklenmedi.",
+    "els": [
+     {
+      "id": "mx171oxhpioz",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "2022-2024 yıllarında güneş kurulu gücü artışı (GW)",
+      "size": 34,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhlh75",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhmhm1",
+      "type": "chart",
+      "x": 90,
+      "y": 146,
+      "w": 780,
+      "h": 316,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "chart": {
+       "type": "bar",
+       "labels": [
+        "2022",
+        "2024"
+       ],
+       "data": [
+        10.9,
+        19.8
+       ]
+      },
+      "iddia": [
+       {
+        "cid": "c1ljjw7ceaofn4",
+        "text": "2022: 10.9",
+        "h": "1aulsfh13j41e5",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1dc7oix1t2m03j",
+        "text": "2024: 19.8",
+        "h": "1nhn16zb7th3r",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171oxhzqyo",
+      "type": "t",
+      "x": 90,
+      "y": 470,
+      "w": 780,
+      "h": 40,
+      "text": "2022 sonunda 10,9 GW, 2024 sonunda 19,8 GW kurulu güç [5]",
+      "size": 18,
+      "color": "#6A7593",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cts5wwv1cmv3ep",
+        "text": "2022 sonunda 10,9 GW, 2024 sonunda 19,8 GW kurulu güç",
+        "h": "ygcj2nsliic1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w4woc7jcy7qxz",
+          "pid": "pfa879uc1uiq",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "src": [
+     "w4woc7jcy7qxz"
+    ]
+   },
+   {
+    "id": "mx171oxhg4xk",
+    "lay": "table",
+    "bg": "clear",
+    "notes": "PWC raporuna göre 2025 sonu için toplam güneş‑rüzgâr kapasitesi 39,9 GW olarak hedefleniyor. Bu, mevcut güneş kapasitesinin yaklaşık iki katına işaret ediyor.",
+    "els": [
+     {
+      "id": "mx171oxhyij2",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "2025 itibarıyla toplam rüzgâr-güneş kapasitesi",
+      "size": 38,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhmbtd",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhh8sk",
+      "type": "table",
+      "x": 70,
+      "y": 150,
+      "w": 820,
+      "h": 320,
+      "text": "",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "table": {
+       "headers": [
+        "Kaynak",
+        "2025 Kapasite (GW)"
+       ],
+       "rows": [
+        [
+         "Güneş",
+         "19,8 (2024 sonu)"
+        ],
+        [
+         "Rüzgâr",
+         "Veri yok"
+        ],
+        [
+         "Toplam (güneş+rüzgâr)",
+         "≈ 39,9 (plan)"
+        ]
+       ]
+      },
+      "iddia": [
+       {
+        "cid": "c1r4iz7ugnowx6",
+        "text": "Güneş · 19,8 (2024 sonu)",
+        "h": "boype7v461tp",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1unosym13fmqf4",
+        "text": "Rüzgâr · Veri yok",
+        "h": "pxgoyi1oqps94",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "ceipj112o2job",
+        "text": "Toplam (güneş+rüzgâr) · ≈ 39,9 (plan)",
+        "h": "28di70zsasxe",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171oxhpodp",
+      "type": "t",
+      "x": 70,
+      "y": 478,
+      "w": 820,
+      "h": 34,
+      "text": "2025 sonu toplam kapasite 39,9 GW olarak hedefleniyor [2]",
+      "size": 15,
+      "color": "#6A7593",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1vn4n5rmeyjzj",
+        "text": "2025 sonu toplam kapasite 39,9 GW olarak hedefleniyor",
+        "h": "1xala9d151n5x5",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "src": [
+     "wwq56hbm0kq1p"
+    ]
+   },
+   {
+    "id": "mx171oxhnmsw",
+    "lay": "time",
+    "bg": "clear",
+    "notes": "Kronolojide on yıllık toplam üretimin 442,2 TWh olduğu, güneş kurulu gücünün 2022’de 10,9 GW, 2024’te 19,8 GW olduğu ve 2025 hedefinin 39,9 GW olduğu görülüyor.",
+    "els": [
+     {
+      "id": "mx171oxhcjwa",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "2015-2025 dönemi kronolojisi",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhamx9",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhs316",
+      "type": "rect",
+      "x": 70,
+      "y": 322,
+      "w": 820,
+      "h": 4,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhxbzr",
+      "type": "rect",
+      "x": 170.5,
+      "y": 306,
+      "w": 4,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxh56uf",
+      "type": "ellipse",
+      "x": 163.5,
+      "y": 315,
+      "w": 18,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0D1838"
+     },
+     {
+      "id": "mx171oxhg48f",
+      "type": "rect",
+      "x": 70,
+      "y": 152,
+      "w": 308,
+      "h": 154,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhaccc",
+      "type": "t",
+      "x": 84,
+      "y": 164,
+      "w": 280,
+      "h": 30,
+      "text": "2015-2025",
+      "size": 20,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171oxh9a4q",
+      "type": "t",
+      "x": 84,
+      "y": 198,
+      "w": 280,
+      "h": 100,
+      "text": "442,2 TWh toplam güneş+rüzgâr üretimi",
+      "size": 18,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c11gc8afmxn1l",
+        "text": "2015-2025: 442,2 TWh toplam güneş+rüzgâr üretimi",
+        "h": "8m8rb4vcslly",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wphb7l91mot87x",
+          "pid": "pojivjh11gh7z7",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171oxh0xjs",
+      "type": "rect",
+      "x": 375.5,
+      "y": 326,
+      "w": 4,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxhwiqz",
+      "type": "ellipse",
+      "x": 368.5,
+      "y": 315,
+      "w": 18,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0D1838"
+     },
+     {
+      "id": "mx171oxhqt98",
+      "type": "rect",
+      "x": 223.5,
+      "y": 342,
+      "w": 308,
+      "h": 154,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#D9EFE3"
+     },
+     {
+      "id": "mx171oxhvgnw",
+      "type": "t",
+      "x": 237.5,
+      "y": 354,
+      "w": 280,
+      "h": 30,
+      "text": "2022",
+      "size": 20,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171oxhzhcq",
+      "type": "t",
+      "x": 237.5,
+      "y": 388,
+      "w": 280,
+      "h": 100,
+      "text": "Güneş kurulu gücü 10,9 GW",
+      "size": 18,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1vgrz9cuykbr",
+        "text": "2022: Güneş kurulu gücü 10,9 GW",
+        "h": "1hm17di806qtk",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w4woc7jcy7qxz",
+          "pid": "pfa879uc1uiq",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171oxhbj82",
+      "type": "rect",
+      "x": 580.5,
+      "y": 306,
+      "w": 4,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxh4sqs",
+      "type": "ellipse",
+      "x": 573.5,
+      "y": 315,
+      "w": 18,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0D1838"
+     },
+     {
+      "id": "mx171oxhfjw8",
+      "type": "rect",
+      "x": 428.5,
+      "y": 152,
+      "w": 308,
+      "h": 154,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F6E7C4"
+     },
+     {
+      "id": "mx171oxhkdbp",
+      "type": "t",
+      "x": 442.5,
+      "y": 164,
+      "w": 280,
+      "h": 30,
+      "text": "2024",
+      "size": 20,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171oxhzycy",
+      "type": "t",
+      "x": 442.5,
+      "y": 198,
+      "w": 280,
+      "h": 100,
+      "text": "Güneş kurulu gücü 19,8 GW, rekor artış",
+      "size": 18,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1qhi1sp1p8egk9",
+        "text": "2024: Güneş kurulu gücü 19,8 GW, rekor artış",
+        "h": "1w72c1g1dao1sm",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w4woc7jcy7qxz",
+          "pid": "pfa879uc1uiq",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171oxhwag2",
+      "type": "rect",
+      "x": 785.5,
+      "y": 326,
+      "w": 4,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171oxh87f4",
+      "type": "ellipse",
+      "x": 778.5,
+      "y": 315,
+      "w": 18,
+      "h": 18,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0D1838"
+     },
+     {
+      "id": "mx171oxhxd3v",
+      "type": "rect",
+      "x": 582,
+      "y": 342,
+      "w": 308,
+      "h": 154,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F4DDDA"
+     },
+     {
+      "id": "mx171oxhrv1k",
+      "type": "t",
+      "x": 596,
+      "y": 354,
+      "w": 280,
+      "h": 30,
+      "text": "2025 hedefi",
+      "size": 20,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171oxh2cdk",
+      "type": "t",
+      "x": 596,
+      "y": 388,
+      "w": 280,
+      "h": 100,
+      "text": "Toplam 39,9 GW [2, 3, 5]",
+      "size": 18,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c18bbki31ef4c2v",
+        "text": "2025 hedefi: Toplam 39,9 GW",
+        "h": "1s10jnl10s2hs1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "v": 4,
+    "src": [
+     "wwq56hbm0kq1p",
+     "wphb7l91mot87x",
+     "w4woc7jcy7qxz"
+    ]
+   },
+   {
+    "id": "mx171oxh8nu6",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Veri boşlukları nedeniyle bazı karşılaştırmalar sınırlı kaldı.",
+    "els": [
+     {
+      "id": "mx171oxhetct",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Veri eksikliği ve sınırlamaları",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhuley",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhiz18",
+      "type": "ul",
+      "x": 90,
+      "y": 160,
+      "w": 780,
+      "h": 340,
+      "text": "Rüzgâr kurulu gücünün yıllık serisi kaynaklarda eksik.\nYıllık üretim kırılımı yerine dönem toplamı kullanıldı.\n2025 sonrası tahminler plan bazlıdır, gerçekleşme belirsizliği taşır [2, 4, 6]",
+      "size": 26,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1ppexbb2q3nnn",
+        "text": "Rüzgâr kurulu gücünün yıllık serisi kaynaklarda eksik.",
+        "h": "1on5wxdm1pbwf",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "csqf6cw53vgik",
+        "text": "Yıllık üretim kırılımı yerine dönem toplamı kullanıldı.",
+        "h": "1fvw2dbcz5mp1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "cls0ajs1edwajg",
+        "text": "2025 sonrası tahminler plan bazlıdır, gerçekleşme belirsizliği taşır",
+        "h": "9mem121jerwio",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "src": [
+     "wwq56hbm0kq1p",
+     "w1eemvxfpxa95",
+     "wf5t3xbgzc6gv"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171oxhe339",
+    "lay": "refs",
+    "bg": "clear",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx171oxhywr5",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Kaynakça",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxha97j",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhvc43",
+      "type": "ul",
+      "x": 70,
+      "y": 146,
+      "w": 820,
+      "h": 370,
+      "text": "[1] enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 29 Kasım 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf\n[2] pwc.com.tr. (t.y.). Dünyada ve Türkiye'de Güneş Enerjisi Sektörü. Erişim tarihi: 29 Kasım 2026. https://www.pwc.com.tr/dunyada-ve-turkiyede-gunes-enerjisi-sektoru\n[3] aa.com.tr. (2024). Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. Erişim tarihi: 29 Kasım 2026. https://www.aa.com.tr/tr/ekonomi/turkiye-10-yilda-gunes-ve-ruzgardan-442-2-teravatsaat-elektrik-uretti\n[4] solar3gw.org. (2020). Türkiye güneş enerjisi görünümü. Erişim tarihi: 29 Kasım 2026. https://solar3gw.org/turkiye-gunes-enerjisi\n[5] ember-energy.org. (2024). Türkiye Elektrik Görünümü 2025. Erişim tarihi: 29 Kasım 2026. https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2025/\n[6] ey.com. (t.y.). Türkiye yenilenebilir enerji pazar görünümü. Erişim tarihi: 29 Kasım 2026. https://www.ey.com/tr_tr/insights/energy-resources/turkiye-yenilenebilir-enerji",
+      "size": 13,
+      "color": "#2A3550",
+      "align": "left",
+      "bold": false
+     }
+    ]
+   },
+   {
+    "id": "mx171oxh72yk",
+    "lay": "end",
+    "bg": "navy",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Rüzgâr kurulu gücünün yıllık serisi kaynaklarda eksik, Yıllık üretim kırılımı yerine dönem toplamı kullanıldı, 2025 sonrası tahminler plan bazlıdır, gerçekleşme belirsizliği…. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx171oxhb706",
+      "type": "h",
+      "x": 80,
+      "y": 150,
+      "w": 800,
+      "h": 110,
+      "text": "Teşekkürler",
+      "size": 64,
+      "color": "#0D1838",
+      "align": "center",
+      "bold": false
+     },
+     {
+      "id": "mx171oxhxbm0",
+      "type": "mark",
+      "x": 330,
+      "y": 262,
+      "w": 300,
+      "h": 20,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171oxha8zd",
+      "type": "t",
+      "x": 80,
+      "y": 300,
+      "w": 800,
+      "h": 50,
+      "text": "Sorular?",
+      "size": 28,
+      "color": "#2F6BFF",
+      "align": "center",
+      "bold": false
+     }
+    ]
+   }
+  ],
+  "kaynaklar": [
+   {
+    "sid": "wf2ymqfmtspxb",
+    "n": 1,
+    "tur": "web",
+    "baslik": "TÜRKİYE ULUSAL ENERJİ PLANI",
+    "url": "https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "site": "enerji.gov.tr",
+    "tarih": "",
+    "apa": "enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 29 Kasım 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiyeUlusalEnerjiPlan%C4%B1.pdf",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "official",
+     "tur": "resmi",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "8jx86zyrn7bd"
+    },
+    "parca": [
+     {
+      "pid": "p1n84fnxh69yvb",
+      "metin": "faaliyeti temsil eden ve enerji talebini oluşturan bir büyüklüktür. Türkiye Enerji Modelinde yoğun enerji tüketen ya da toplam üretilen ürün miktarı tek bir büyüklük ile temsil edilebilen sanayi alt sektörleri aşağıdaki kırılımlar bazında yer almaktadır. • Demir Çelik • Demir Dışı Metal • Kağıt",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1pc9zi2hphyfw",
+      "metin": "enerjisinin nihai enerji tüketimi içindeki payı %24,9 oranına erişmekte, • Enerji yoğunluğu %35,3 oranında azalmakta, • Elektrik kurulu gücü; o Toplamda 189,7 GW’a, YÖNETİCİ ÖZETİ TÜRKİYE ULUSAL ENERJİ PLANI, 2022 vi o Güneş enerjisinde 52,9 GW’a, o Rüzgar enerjisinde 29,6 GW’a, o Nükleer",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wwq56hbm0kq1p",
+    "n": 2,
+    "tur": "web",
+    "baslik": "Dünyada ve Türkiye'de Güneş Enerjisi Sektörü",
+    "url": "https://www.pwc.com.tr/dunyada-ve-turkiyede-gunes-enerjisi-sektoru",
+    "site": "pwc.com.tr",
+    "tarih": "",
+    "apa": "pwc.com.tr. (t.y.). Dünyada ve Türkiye'de Güneş Enerjisi Sektörü. Erişim tarihi: 29 Kasım 2026. https://www.pwc.com.tr/dunyada-ve-turkiyede-gunes-enerjisi-sektoru",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "c2n0xbtjrmef"
+    },
+    "parca": []
+   },
+   {
+    "sid": "wphb7l91mot87x",
+    "n": 3,
+    "tur": "web",
+    "baslik": "Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti",
+    "url": "https://www.aa.com.tr/tr/ekonomi/turkiye-10-yilda-gunes-ve-ruzgardan-442-2-teravatsaat-elektrik-uretti",
+    "site": "aa.com.tr",
+    "tarih": "2024",
+    "apa": "aa.com.tr. (2024). Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. Erişim tarihi: 29 Kasım 2026. https://www.aa.com.tr/tr/ekonomi/turkiye-10-yilda-gunes-ve-ruzgardan-442-2-teravatsaat-elektrik-uretti",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "trusted_known",
+     "tur": "haber",
+     "yil": 2024,
+     "tarih": "var",
+     "imza": "1npvkfxkuhg9z"
+    },
+    "parca": [
+     {
+      "pid": "pojivjh11gh7z7",
+      "metin": "Türkiye, 2015 ile 2025 arasında güneş ve rüzgardan toplam 442,2 teravatsaat elektrik üretti.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1sjkkkc1egg4dy",
+      "metin": "Bu üretim sayesinde 2015-2025 döneminde yaklaşık 354 milyon ton karbon emisyonunun önüne geçildi.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1eemvxfpxa95",
+    "n": 4,
+    "tur": "web",
+    "baslik": "Türkiye güneş enerjisi görünümü",
+    "url": "https://solar3gw.org/turkiye-gunes-enerjisi",
+    "site": "solar3gw.org",
+    "tarih": "2020",
+    "apa": "solar3gw.org. (2020). Türkiye güneş enerjisi görünümü. Erişim tarihi: 29 Kasım 2026. https://solar3gw.org/turkiye-gunes-enerjisi",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "unknown",
+     "tur": "bilinmiyor",
+     "yil": 2020,
+     "tarih": "var",
+     "imza": "3jxmkarzxu8k"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w4woc7jcy7qxz",
+    "n": 5,
+    "tur": "web",
+    "baslik": "Türkiye Elektrik Görünümü 2025",
+    "url": "https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2025/",
+    "site": "ember-energy.org",
+    "tarih": "2024",
+    "apa": "ember-energy.org. (2024). Türkiye Elektrik Görünümü 2025. Erişim tarihi: 29 Kasım 2026. https://ember-energy.org/tr/latest-insights/turkiye-elektrik-gorunumu-2025/",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "unknown",
+     "tur": "bilinmiyor",
+     "yil": 2024,
+     "tarih": "var",
+     "imza": "1c1b5d03n50py"
+    },
+    "parca": [
+     {
+      "pid": "pfa879uc1uiq",
+      "metin": "Türkiye’nin güneş kurulu gücü 2022 sonunda 10,9 GW iken 2024 sonunda 19,8 GW’a yükselmiştir.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wf5t3xbgzc6gv",
+    "n": 6,
+    "tur": "web",
+    "baslik": "Türkiye yenilenebilir enerji pazar görünümü",
+    "url": "https://www.ey.com/tr_tr/insights/energy-resources/turkiye-yenilenebilir-enerji",
+    "site": "ey.com",
+    "tarih": "",
+    "apa": "ey.com. (t.y.). Türkiye yenilenebilir enerji pazar görünümü. Erişim tarihi: 29 Kasım 2026. https://www.ey.com/trtr/insights/energy-resources/turkiye-yenilenebilir-enerji",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "8f0ewb86hebt"
+    },
+    "parca": []
+   }
+  ]
+ },
+ "_qa69once": {
+  "durum": "error",
+  "bulgu": [
+   "SOURCE_STALE@3",
+   "SOURCE_STALE@7",
+   "LONG_BULLETS@9",
+   "TITLE_ECHO@7",
+   "SECTION_DROPPED@null"
+  ]
+ }
+}
