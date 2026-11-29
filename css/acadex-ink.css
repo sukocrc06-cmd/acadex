@@ -6160,6 +6160,11 @@ body.acx .t-arrow path{stroke-dashoffset:0 !important;transition:none !important
 :is(#acadexsunum-view.axu,#axu-layer) .sx-f select,:is(#acadexsunum-view.axu,#axu-layer) .sx-f input[type=text]{width:100%;min-height:44px;padding:8px 10px;border:1.4px solid #C9D1E1;border-radius:6px;background:#fff;font:inherit;font-size:14.5px;color:var(--navy)}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-f select:focus,:is(#acadexsunum-view.axu,#axu-layer) .sx-f input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.18)}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-f-note{margin:0 0 12px;font-size:14px;color:var(--muted)}
+/* #68: Acadia'ya not 1000 harfe çıktı — çok satırlı alan + sayaç */
+:is(#acadexsunum-view.axu,#axu-layer) .sx-f textarea[data-pl-not]{display:block;box-sizing:border-box;width:100%;min-height:72px;max-height:220px;resize:vertical;padding:8px 10px;border:1.4px solid #C9D1E1;border-radius:6px;background:#fff;font:inherit;font-size:14.5px;line-height:1.4;color:var(--navy)}
+:is(#acadexsunum-view.axu,#axu-layer) .sx-f textarea[data-pl-not]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.18)}
+:is(#acadexsunum-view.axu,#axu-layer) .sx-pl-say{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);text-align:right}
+:is(#acadexsunum-view.axu,#axu-layer) .sx-pl-say.sx-pl-say-on{color:#B42318;font-weight:600}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-f-note[hidden]{display:none}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-tones{display:flex;flex-wrap:wrap;gap:6px}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-tones legend{width:100%}

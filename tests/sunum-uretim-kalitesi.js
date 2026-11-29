@@ -2,7 +2,7 @@
    ACADEX — SUNUM ÜRETİM KALİTESİ TESTLERİ (tests/sunum-uretim-kalitesi.js)
 
    NEDEN VAR (28.11.2026, #66 Phase 13):
-     - sunum-research tek üretim çağrısına NİYET taşır: kullanıcı notu (instructions, ≤300) ve #58 kitle profili (yalnız
+     - sunum-research tek üretim çağrısına NİYET taşır: kullanıcı notu (instructions, ≤1000, #68) ve #58 kitle profili (yalnız
        SD_PROFIL değerleri). İstem dinleyiciyi artık "Business Faculty student" diye sabitlemez; öncelik açık talimat >
        kitle profili > varsayılan. İki yeni anlatı (hipotez, neden) yalnız açık işaretle otomatik seçilir.
      - Üretimden sonra DETERMİNİSTİK son geçiş urKalite (#44'ten sonra, anlam denetiminden önce): başlığı yineleyen madde,
@@ -58,7 +58,7 @@ const QI = cut(ink, '  var qaIcerik = function (d) {', '  var qaTeknik = functio
 const istemci = new Function('arr', 'titleKey', 'titleOf', 'ICERIK', 'DECOR', 'kunyeSahibi', 'deckKey', 'kyNorm', 'idGuncel', 'kyKayit', ANL + QI + ';return { qaKalite: qaKalite, qaIcerik: qaIcerik, QK_DESTEK: QK_DESTEK, qkDestek: qkDestek, QK_DOLGU: QK_DOLGU, QK_GENEL: QK_GENEL };')(arr, titleKey, titleOf, ICERIK, DECOR, kunyeSahibi, () => 'k', kyNorm, (r) => !!(r && r.kontrol && r.kontrol.guncel), () => ({}));
 /* urIstek: gerçek hkTemiz/hkGonder; hkVarsayilan yalnız kayıtlı profili döndüren taklit */
 const HK = [cut(ink, '  var SD_PROFIL = {', '  var HK_ALAN'), ink.match(/  var HK_HASSAS = [^\n]+/)[0], ink.match(/  var hkHassas = [^\n]+/)[0], cut(ink, '  var hkTemiz = function (p) {', '  var hkHassas'),
-  ink.match(/  var hkGonder = function[^\n]+/)[0], cut(ink, '  var urIstek = function (b, o) {', '  var makeOutline0')].join('\n');
+  ink.match(/  var hkGonder = function[^\n]+/)[0], ink.match(/  var UR_NOT_MAX = [^\n]+/)[0], cut(ink, '  var urIstek = function (b, o) {', '  var makeOutline0')].join('\n');      /* #68: urNot urIstek'in dışında */
 const urIstekYap = (kayitli) => new Function('hkVarsayilan', HK + ';return urIstek;')(() => kayitli);
 const KOD = ['GENERIC_TITLE', 'TITLE_ECHO', 'FILLER_TEXT', 'DUPLICATE_SLIDE', 'DUPLICATE_IMAGE', 'UNLABELED_CHART', 'OPENING_OFF_TOPIC', 'CONCLUSION_NEW_CLAIM', 'CONCLUSION_REPEAT'];
 
@@ -116,8 +116,8 @@ test('A6 sıra: urKalite #44 geçişinden sonra, anlam denetimi ve parcaKur\'dan
   assert.ok(!/console\.\w+\([^\n]*niyet\.talimat\}/.test(srv), 'talimat günlüğe yazılmaz');
   assert.ok(srv.includes('return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [] } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });'));
 });
-test('A7 arayüz: not alanı yalnız "konu yaz" kaynağında, ≤200; EN karşılıkları var; iki üretim isteği urIstek ile', () => {
-  assert.match(html, /<label class="sx-f" data-srcf="topic" hidden><span>Acadia’ya not \(isteğe bağlı\)<\/span><input type="text" maxlength="200" data-pl-not=""/);
+test('A7 arayüz: not alanı yalnız "konu yaz" kaynağında, ≤1000 (#68: çok satırlı alan + sayaç); EN karşılıkları var; iki üretim isteği urIstek ile', () => {
+  assert.match(html, /<label class="sx-f" data-srcf="topic" hidden><span>Acadia’ya not \(isteğe bağlı\)<\/span><textarea rows="3" maxlength="1000" data-pl-not=""[^>]*>[^<]*<\/textarea><small[^>]*data-pl-not-say=""[^>]*>0 \/ 1000<\/small>/);
   assert.ok(en.includes('"Acadia’ya not (isteğe bağlı)": "note to Acadia (optional)"'));
   assert.ok(en.includes('"ör. KOBİ örneklerine ağırlık ver, terimleri sade anlat":'));
   assert.equal((ink.match(/fn\('sunum-research', urIstek\(\{/g) || []).length, 2);
@@ -126,9 +126,9 @@ test('A7 arayüz: not alanı yalnız "konu yaz" kaynağında, ≤200; EN karşı
 });
 
 /* ================================ B · NİYET ================================ */
-test('B1 urTalimat: denetim karakteri, <>` temizlenir, boşluk sadeleşir, 300 harf; metin olmayan → ""', () => {
+test('B1 urTalimat: denetim karakteri, <>` temizlenir, boşluk sadeleşir, 1000 harf (#68); metin olmayan → ""', () => {
   assert.equal(F.urTalimat('  KOBİ\u0000 örneklerine <b>ağırlık</b>\n ver `x`  '), 'KOBİ örneklerine b ağırlık /b ver x');
-  assert.equal(F.urTalimat('a'.repeat(500)).length, F.UR_TALIMAT_MAX);
+  assert.equal(F.UR_TALIMAT_MAX, 1000); assert.equal(F.urTalimat('a'.repeat(1500)).length, F.UR_TALIMAT_MAX);
   [null, undefined, 42, {}, ['x']].forEach((x) => assert.equal(F.urTalimat(x), ''));
 });
 test('B2 urProfil: yalnız SD_PROFIL anahtar ve değerleri; serbest/izin/bilinmeyen düşer; dizi ya da boş → null', () => {
@@ -151,11 +151,11 @@ test('B4 urStoryAuto: açık işaret → hipotez/neden (TR ekli biçimler, EN); 
     .forEach(([t, k]) => assert.equal(F.urStoryAuto(t, ''), k, t));
   assert.equal(F.urStoryAuto('Kahve tüketimi', 'olası nedenleri ve sonuçları anlat'), 'neden', 'talimat da işaret verir');
 });
-test('B5 istemci urIstek: not temizlenir (≤200); profil yalnız izinle, izin ve serbest gitmez; boşsa alan yok', () => {
+test('B5 istemci urIstek: not temizlenir (≤1000, #68); profil yalnız izinle, izin ve serbest gitmez; boşsa alan yok', () => {
   const b0 = { action: 'research', topic: 'x' };
   const yok = urIstekYap(null)(kopya(b0), { not: '   ' }); assert.deepEqual(yok, b0, 'boş not ve profil yok → istek aynı');
-  const r = urIstekYap({ kitle: 'yonetici', amac: 'karar', serbest: 'bütçe odaklı', izin: true })(kopya(b0), { not: 'KOBİ <örnekleri>\n' + 'x'.repeat(400) });
-  assert.equal(r.instructions.length, 200); assert.ok(!/[<>\n]/.test(r.instructions));
+  const r = urIstekYap({ kitle: 'yonetici', amac: 'karar', serbest: 'bütçe odaklı', izin: true })(kopya(b0), { not: 'KOBİ <örnekleri>\n' + 'x'.repeat(1400) });
+  assert.equal(r.instructions.length, 1000); assert.ok(!/[<>\n]/.test(r.instructions));
   assert.deepEqual(r.profil, { kitle: 'yonetici', amac: 'karar' }, 'izin ve serbest not gitmez');
   const iz = urIstekYap({ kitle: 'yonetici', izin: false })(kopya(b0), {}); assert.equal(iz.profil, undefined, 'izinsiz profil gitmez');
   const ys = urIstekYap({ serbest: 'yalnız not', izin: true })(kopya(b0), {}); assert.equal(ys.profil, undefined, 'yalnız serbest notlu profil → alan yok');

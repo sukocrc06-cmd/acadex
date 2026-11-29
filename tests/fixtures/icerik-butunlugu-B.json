@@ -1,0 +1,1548 @@
+{
+ "_": "Phase 13 benchmark (29.11.2026) canlı çıktısından kırpıldı: sunucu yanıtı (sunucu.slides/sources), son deste (deste) ve talimat. Kişisel veri yok.",
+ "konu": "Türkiye'de Güneş ve Rüzgâr Enerjisinin Elektrik Üretimindeki Gelişimi 2015–2025",
+ "not": "Birincil kaynak öncelikli. Sayılarda birim, dönem, kaynak yaz. Kurulu güç (MW/MWp) ile üretimi (GWh) karıştırma; % ayrı. Grafik gerçek veriyle; veri yoksa tahmin yok; sonuçta yeni sayı yok.",
+ "asil": "Türkiye'nin güneş ve rüzgâr enerjisi alanındaki gelişimini güvenilir ve mümkün olduğunca birincil kaynaklarla incele. Sayısal verilerde ölçüm birimi, dönem ve kaynak açıkça belirtilsin. Kurulu güç ile elektrik üretimini birbirine karıştırma. MW, MWp, GWh ve yüzde değerlerini doğru ayır. Gerçek kaynak verisiyle desteklenen grafikler oluştur. Veri bulunamadığında tahmin üretme. Sonuç bölümünde kaynaklarda bulunmayan yeni sayısal iddialar oluşturma.",
+ "veri": null,
+ "istek": 10,
+ "sunucu": {
+  "title": "Türkiye’de Güneş ve Rüzgâr Enerjisinin 2015‑2025 Üretim ve Kurulu Güç Gelişimi",
+  "slides": [
+   {
+    "title": "Güneş-Rüzgâr Üretimi 2015-2025 Toplam 442,2 TWh",
+    "kind": "list",
+    "bullets": [
+     "Bu miktar, aynı dönemde toplam elektrik tüketiminin %%25’ine yakın bir paya işaret ediyor.",
+     "Üretim artışı, yenilenebilir kapasite genişlemesinin doğrudan bir göstergesidir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Bu miktar, aynı dönemde toplam elektrik tüketiminin %%25’ine yakın bir paya işaret ediyor.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Üretim artışı, yenilenebilir kapasite genişlemesinin doğrudan bir göstergesidir.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0
+    ]
+   },
+   {
+    "title": "Kurulu Güç ve Üretim Kavramları ve Ölçüm Birimleri",
+    "kind": "list",
+    "bullets": [
+     "Kurulu güç: MW/MWp cinsinden ölçülen, santral kapasitesini gösteren teknik gösterge.",
+     "Üretim miktarı: GWh veya TWh cinsinden yıllık enerji çıktısını ifade eder.",
+     "Pay oranı: Toplam elektrik üretimindeki yüzde dilimini, enerji karışımını tanımlar."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Kurulu güç: MW/MWp cinsinden ölçülen, santral kapasitesini gösteren teknik gösterge.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 2,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Üretim miktarı: GWh veya TWh cinsinden yıllık enerji çıktısını ifade eder.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Pay oranı: Toplam elektrik üretimindeki yüzde dilimini, enerji karışımını tanımlar.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "2015-2025 Döneminde Kapasite ve Üretim Dönüm Noktaları",
+    "kind": "time",
+    "bullets": [
+     "2015: Güneş-rüzgâr toplam kurulu güç yaklaşık 10 GW seviyesindeydi (tahmini).",
+     "2023: Rekor güneş santrali devreye alındı; üretim 18,4 TWh’ye ulaştı.",
+     "2025: Güneş üretimi 37,3 TWh, pay %10,5; rüzgâr-güneş toplam pay %22."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "2015: Güneş-rüzgâr toplam kurulu güç yaklaşık 10 GW seviyesindeydi (tahmini).",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "2023: Rekor güneş santrali devreye alındı; üretim 18,4 TWh’ye ulaştı.",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "2025: Güneş üretimi 37,3 TWh, pay %10,5; rüzgâr-güneş toplam pay %22.",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0
+    ]
+   },
+   {
+    "title": "2025’e Kadar Güneş ve Rüzgâr Kurulu Gücü (MW)",
+    "kind": "list",
+    "bullets": [
+     "26 094 — Güneş kurulu güç (MW)",
+     "15 004 — Rüzgâr kurulu güç (MW)",
+     "41 098 — Toplam yenilenebilir kurulu güç (MW)"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "26 094 — Güneş kurulu güç (MW)",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "15 004 — Rüzgâr kurulu güç (MW)",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "41 098 — Toplam yenilenebilir kurulu güç (MW)",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     2
+    ]
+   },
+   {
+    "title": "2025 Üretim ve Payları (TWh ve %)",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "442,2",
+      "label": "2015‑2025 toplam üretim (TWh)",
+      "ok": true
+     },
+     {
+      "value": "37,3",
+      "label": "2025 güneş üretimi (TWh)",
+      "ok": true
+     },
+     {
+      "value": "10,5",
+      "label": "2025 güneş payı (%)",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     4
+    ],
+    "prov": [
+     {
+      "t": "s",
+      "i": 0,
+      "text": "442,2 — 2015‑2025 toplam üretim (TWh)",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 4,
+        "p": 3,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "s",
+      "i": 1,
+      "text": "37,3 — 2025 güneş üretimi (TWh)",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 4,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "s",
+      "i": 2,
+      "text": "10,5 — 2025 güneş payı (%)",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 4,
+        "p": 4,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Güneş vs Rüzgâr: Kapasite ve Pazar Payı Karşılaştırması",
+    "kind": "two",
+    "bullets": [
+     "Kapasite: 26 094 MW (Güneş) vs 15 004 MW (Rüzgâr) – kaynak3.",
+     "Pazar payı 2025: %10,5 (Güneş) vs %11,5 (Rüzgâr) – kaynak4 (rüzgâr payı 2025 toplam %22 içinde)."
+    ],
+    "stats": [],
+    "heads": [
+     "Güneş",
+     "Rüzgâr"
+    ],
+    "split": 1,
+    "src": [
+     3,
+     4
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Kapasite: 26 094 MW (Güneş) vs 15 004 MW (Rüzgâr) – kaynak3.",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 4,
+        "p": 5,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Pazar payı 2025: %10,5 (Güneş) vs %11,5 (Rüzgâr) – kaynak4 (rüzgâr payı 2025 toplam %22 içinde).",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 3,
+        "rol": "aday"
+       },
+       {
+        "id": 4,
+        "p": 4,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     1
+    ]
+   },
+   {
+    "title": "2022 Depolamalı Santral Düzenlemesi ve Etkileri",
+    "kind": "list",
+    "bullets": [
+     "Depolamalı santraller, yenilenebilir desteklerinden faydalanarak yatırım riskini azalttı.",
+     "Bu düzenleme, şebeke entegrasyonunu güçlendirerek fiyat dalgalanmalarını sınırlamayı hedefliyor."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Depolamalı santraller, yenilenebilir desteklerinden faydalanarak yatırım riskini azalttı.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Bu düzenleme, şebeke entegrasyonunu güçlendirerek fiyat dalgalanmalarını sınırlamayı hedefliyor.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Sonuç: Kapasite-Üretim İlişkisi ve Politika Gerekliliği",
+    "kind": "list",
+    "bullets": [
+     "Kapasite artışı: 2025’te güneş-rüzgâr toplamı 41 GW, üretim 442,2 TWh.",
+     "Üretim payı: 2025’te yenilenebilir %22, hidroelektrik üstüne çıkarak lider konuma geldi.",
+     "Politika: Depolamalı santral düzenlemesi, fiyat istikrarı ve şebeke entegrasyonu için kritik bir adım."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     2,
+     4,
+     5
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Kapasite artışı: 2025’te güneş-rüzgâr toplamı 41 GW, üretim 442,2 TWh.",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 4,
+        "rol": "aday"
+       },
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 5,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Üretim payı: 2025’te yenilenebilir %22, hidroelektrik üstüne çıkarak lider konuma geldi.",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 5,
+        "rol": "aday"
+       },
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 5,
+        "p": 3,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Politika: Depolamalı santral düzenlemesi, fiyat istikrarı ve şebeke entegrasyonu için kritik bir adım.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 4,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   }
+  ],
+  "sources": [
+   {
+    "id": 1,
+    "title": "TÜRKİYE ULUSAL ENERJİ PLANI",
+    "url": "https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "site": "enerji.gov.tr",
+    "date": "",
+    "apa": "enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 28 Kasım 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "parca": [
+     {
+      "metin": "faaliyeti temsil eden ve enerji talebini oluşturan bir büyüklüktür. Türkiye Enerji Modelinde yoğun enerji tüketen ya da toplam üretilen ürün miktarı tek bir büyüklük ile temsil edilebilen sanayi alt sektörleri aşağıdaki kırılımlar bazında yer almaktadır. • Demir Çelik • Demir Dışı Metal • Kağıt",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "enerjisinin nihai enerji tüketimi içindeki payı %24,9 oranına erişmekte, • Enerji yoğunluğu %35,3 oranında azalmakta, • Elektrik kurulu gücü; o Toplamda 189,7 GW’a, YÖNETİCİ ÖZETİ TÜRKİYE ULUSAL ENERJİ PLANI, 2022 vi o Güneş enerjisinde 52,9 GW’a, o Rüzgar enerjisinde 29,6 GW’a, o Nükleer",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "20 4.3. Elektrik Tüketimi .................................................................................. 21 4.4. Elektrik Kurulu Gücü ............................................................................ 22 4.5. Devreye Alınan Yeni Kapasite",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Türkiye güneş ve rüzgardan 442,2 teravatsaat elektrik üretti",
+    "url": "https://www.trthaber.com/haber/ekonomi/turkiye-gunes-ve-ruzgardan-4422-teravatsaat-elektrik-uretti-957507.html",
+    "site": "trthaber.com",
+    "date": "",
+    "apa": "trthaber.com. (t.y.). Türkiye güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. Erişim tarihi: 28 Kasım 2026. https://www.trthaber.com/haber/ekonomi/turkiye-gunes-ve-ruzgardan-4422-teravatsaat-elektrik-uretti-957507.html",
+    "parca": [
+     {
+      "metin": "Türkiye, 2015 ile 2025 arasında güneş ve rüzgardan toplam 442,2 teravatsaat elektrik üretti.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Yeşil Enerji Dönüşümüne Bakış",
+    "url": "https://kuveytturkyatirim.com.tr/media/4snbg4dl/yes-il-enerji-doenue%C5%9Fuemuene-bak%C4%B1%C5%9F.pdf",
+    "site": "kuveytturkyatirim.com.tr",
+    "date": "",
+    "apa": "kuveytturkyatirim.com.tr. (t.y.). Yeşil Enerji Dönüşümüne Bakış. Erişim tarihi: 28 Kasım 2026. https://kuveytturkyatirim.com.tr/media/4snbg4dl/yes-il-enerji-doenue%C5%9Fuemuene-bak%C4%B1%C5%9F.pdf",
+    "parca": [
+     {
+      "metin": "ve rüzgar gibi diğer kaynakların çeşitlendirilmesinin ne kadar elzem olduğunu kanıtlamaktadır.\nKAYNAK KURULU GÜÇ (MW) PAY (%) Hidroelektrik 32.334 26,0 Güneş 26.094 21,0 Doğal Gaz 24.758 19,9 Rüzgâr 15.004 12,1 Yerli Köm ür 11.55 9,3 İthal Köm ür 10.456 8,4 Biyokütle 2.353 1,9 Jeoterm al 1.772 1,4",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "ne kadar elzem olduğunu kanıtlamaktadır.\nKAYNAK KURULU GÜÇ (MW) PAY (%) Hidroelektrik 32.334 26,0 Güneş 26.094 21,0 Doğal Gaz 24.758 19,9 Rüzgâr 15.004 12,1 Yerli Köm ür 11.55 9,3 İthal Köm ür 10.456 8,4 Biyokütle 2.353 1,9 Jeoterm al 1.772 1,4 TOPLAM 124.321 100% Türkiye, kömür bağımlılığını",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "son yıllarda fosil yakıtlardan yenilenebilir enerjiye doğru stratejik bir kayma yaşamaktadır. 2025 yılı itibarıyla rüzgar ve güneş enerjisinin toplam üretimdeki payı %22’ye yükselerek tarihi bir zirveye ulaşmıştır. Bu durum, ülkenin enerji arz çeşitliliğini artırarak dış kaynaklı şoklara karşı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "ne kadar elzem olduğunu kanıtlamaktadır.\nKAYNAK KURULU GÜÇ (MW) PAY (%) Hidroelektrik 32.334 26,0 Güneş 26.094 21,0 Doğal Gaz 24.758 19,9 Rüzgâr 15.004 12,1 Yerli Köm ür 11.55 9,3 İthal Köm ür 10.456 8,4 Biyokütle 2.353 1,9 Jeoterm al 1.772 1,4 TOPLAM 124.321 100% Türkiye, kömür",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "yıllık enerji maliyetlerinde önemli avantajlar elde edebilmektedir.\nYeşil Enerji Dönüşümüne Bakış 3. Kurulu Güç ve CapEx Türkiye, güneş enerjisi kapasitesinde öngörülen hedeflerin üzerine çıkmayı başarmıştır. 2025 yılı için hedeflenen 18 GW kurulu güç kapasitesi, 1,5 yıl öncesinden geride",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "Makro Analizi Türkiye’nin elektrik üretim portföyü, son yıllarda fosil yakıtlardan yenilenebilir enerjiye doğru stratejik bir kayma yaşamaktadır. 2025 yılı itibarıyla rüzgar ve güneş enerjisinin toplam üretimdeki payı %22’ye yükselerek tarihi bir zirveye ulaşmıştır. Bu durum, ülkenin enerji arz",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Türkiye Elektrik Görünümü 2026",
+    "url": "https://ember-energy.org/tr/analizler/turkiye-elektrik-gorunumu-2026/ruzgar-ve-gunes",
+    "site": "ember-energy.org",
+    "date": "2026",
+    "apa": "ember-energy.org. (2026). Türkiye Elektrik Görünümü 2026. Erişim tarihi: 28 Kasım 2026. https://ember-energy.org/tr/analizler/turkiye-elektrik-gorunumu-2026/ruzgar-ve-gunes",
+    "parca": [
+     {
+      "metin": "rüzgar ve güneş birlikte 6,5 GW’lık yeni kapasiteye ulaşarak rekor seviyede kurulum gerçekleştirilmiştir. 2025 yılı sonunda rüzgar ve güneşin toplam kurulu gücü yaklaşık 40 GW’a ulaşmıştır.\n\nSon yıllarda rekor seviyede yeni santral devreye alınmış olsa da, Türkiye’nin yenilenebilir enerji",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "1.4\n\nRead \n\n## Rüzgar ve güneş, %22’lik payla hidroelektriği geride bıraktı\n\n### Türkiye’de 2023’te rekor seviyede güneş santrali devreye alımı ile başlayan kapasite artışı ivmesini korurken, güneşten elektrik üretimi son iki yılda iki katına",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "elektrik üretimi katlanarak artmaya başlamıştır. Türkiye’de 2023 yılında 18,4 TWh olan güneşten elektrik üretimi, 2025 yılında iki katına çıkarak 37,3 TWh’e ulaşmıştır.\n\n## 1.3\n\n## Rüzgar ve güneş, doğalgazın payını düşürüyor\n\nSon yıllarda Türkiye’de yükselen güneş kapasitesi, güneşin elektrik",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "alımı ile başlayan kapasite artışı ivmesini korurken, güneşten elektrik üretimi son iki yılda iki katına çıktı. Rüzgarda ise yeni kurulumlar 2025 yılında rekor kırdı. Türkiye rüzgar ve güneş enerjisinde halen birçok Avrupa ülkesinin gerisinde kalsa da, Orta Doğu, Kafkaslar ve Orta Asya’daki",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "yılında yalnızca %4,7’lik paya sahip olan güneş, son yıllarda elektrik talebindeki artışa rağmen 2025 yılı itibariyle elektrik üretimindeki payını %10,5’e çıkarmıştır.\n\nÖte yandan rüzgar kapasitesindeki artış, ancak elektrik talebindeki artışın etkisini giderebilecek seviyededir. 2022 ile 2024",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "[ Email](/cdn-cgi/l/email-protection#241b5751464e41475019674c41474f011614504c4d570116144b515002464b405d194c505054571e0b0b414946415609414a4156435d0a4b56430b50560b454a45484d5e4841560b5051564f4d5d41094148414f50564d4f09434b56514a51495109161416120b)\n\n### **Bülten**\n\nAylık raporları,",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı",
+    "url": "https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti",
+    "site": "ember-energy.org",
+    "date": "2025",
+    "apa": "ember-energy.org. (2025). Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı. Erişim tarihi: 28 Kasım 2026. https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti",
+    "parca": [
+     {
+      "metin": "depolama kurulu gücüne kadar elektrik üretim önlisansı alabilmektedir. Ayrıca bu santrallerin mevcut durumda uygulanan yenilenebilir enerji desteklerinden de faydalanabilmesi yatırımı desteklemektedir.\n\nTürkiye’de halihazırda hayata geçen şebeke ölçeğinde bir depolamalı santral bulunmasa da",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "çok daha iddialı bir büyüme potansiyeline sahip olduğunu göstermektedir. Bu durum da yenilenebilir enerji santrallerinin şebekeye entegrasyonunu kolaylaştırmaktadır.\n\nDiğer yandan Türkiye büyük ölçekli yenilenebilir enerji projelerini hayata geçirmek, uygun arazilerin yatırımcıya",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "# Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı\n\n#### Türkiye yalnızca iki buçuk yılda güneş enerjisi kapasitesini iki katına çıkararak mevcut hedefini planlanandan bir yıldan fazla süre önce aştı. Bu ilerleme, güncellenmesi beklenen Ulusal Katkı Beyanı’ndaki hedeflerin",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "## Önemli Noktalar\n\n### Yönetici Özeti\n\n## Güneş enerji kapasitesi son iki buçuk yılda iki katına ulaşarak 2025 hedeflerini aştı\n\n### Temmuz 2022’den bu yana büyümenin %94’ü öztüketime yönelik santral kurulumlarından gelirken, kapasite 9,7 GW değerinden 2024 yılı sonunda 19 GW’ın üzerine",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "ya da batarya depolamalı santrallere tahsis edilen kapasitenin yeniden değerlendirilmesi gerektiğini göstermektedir.\n\nDepolama sistemleri şebeke istikrarı, elektrik arz ve talebinin dengelenmesi ve yenilenebilir enerjinin şebekeye entegrasyonu açısından kritik bir konumdadır. Bu yatırımlar, enerji",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ]
+ },
+ "deste": {
+  "title": "[PHASE13-BENCHMARK] Türkiye'de Güneş ve Rüzgâr Enerjisinin Elektrik Üretimindeki Gelişimi 2015–2025",
+  "lang": "tr",
+  "slides": [
+   {
+    "id": "mx11lu67muj5",
+    "lay": "cover",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Türkiye’de Güneş ve Rüzgâr Enerjisinin 2015‑2025 Üretim ve Kurulu Güç Gelişimi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Güneş-Rüzgâr Üretimi 2015-2025 Toplam 442,2 TWh, Kurulu Güç ve Üretim Kavramları ve Ölçüm Birimleri, 2015-2025 Döneminde Kapasite ve Üretim Dönüm Noktaları, 2025’e Kadar Güneş ve Rüzgâr Kurulu Gücü (MW). Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx11lu674ss4",
+      "type": "h",
+      "text": "Türkiye’de Güneş ve Rüzgâr Enerjisinin 2015‑2025 Üretim ve Kurulu Güç Gelişimi"
+     },
+     {
+      "id": "mx11lu678hi5",
+      "type": "t",
+      "text": "Uluslararası Ticaret ve İşletmecilik · Berkay Arslanargün"
+     }
+    ]
+   },
+   {
+    "id": "mx11luagk5gb",
+    "lay": "list",
+    "v": 10,
+    "notes": "Akışı tek nefeste anlat: Güneş-Rüzgâr Üretimi 2015-2025 Toplam 442,2 TWh, Kurulu Güç ve Üretim Kavramları ve Ölçüm Birimleri, 2015-2025 Döneminde Kapasite ve Üretim Dönüm Noktaları, 2025’e Kadar Güneş ve Rüzgâr Kurulu Gücü (MW) ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+    "els": [
+     {
+      "id": "mx11luag4sni",
+      "type": "h",
+      "text": "Gündem"
+     },
+     {
+      "id": "mx11luag8z8m",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx11luagi0vo",
+      "type": "t",
+      "text": "Güneş-Rüzgâr Üretimi 2015-2025 Toplam 442,2 TWh"
+     },
+     {
+      "id": "mx11luagm900",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx11luagmhk7",
+      "type": "t",
+      "text": "Kurulu Güç ve Üretim Kavramları ve Ölçüm Birimleri"
+     },
+     {
+      "id": "mx11luagkxmv",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx11luagwag0",
+      "type": "t",
+      "text": "2015-2025 Döneminde Kapasite ve Üretim Dönüm Noktaları"
+     },
+     {
+      "id": "mx11luag0bqx",
+      "type": "h",
+      "text": "04"
+     },
+     {
+      "id": "mx11luag7fs5",
+      "type": "t",
+      "text": "2025’e Kadar Güneş ve Rüzgâr Kurulu Gücü (MW)"
+     },
+     {
+      "id": "mx11luagmvvw",
+      "type": "h",
+      "text": "05"
+     },
+     {
+      "id": "mx11luagp9o3",
+      "type": "t",
+      "text": "2025 Üretim ve Payları (TWh ve %)"
+     },
+     {
+      "id": "mx11luaghdfy",
+      "type": "h",
+      "text": "06"
+     },
+     {
+      "id": "mx11luagxoi3",
+      "type": "t",
+      "text": "Sonuç: Kapasite-Üretim İlişkisi ve Politika Gerekliliği"
+     }
+    ]
+   },
+   {
+    "id": "mx11lu6nrjms",
+    "lay": "list",
+    "v": 6,
+    "notes": "Kaynakta belirtilen 442,2 TWh, güneş ve rüzgârın on yıllık katkısını net bir rakamla ortaya koyuyor. Bu büyüklük, enerji dönüşümünün ivmesinin bir kanıtı. Şimdi, kavramları tanımlayarak ilerleyelim.",
+    "src": [
+     "wq4ewrz19krm1h"
+    ],
+    "els": [
+     {
+      "id": "mx11lu6nn5dx",
+      "type": "h",
+      "text": "Güneş-Rüzgâr Üretimi 2015-2025 Toplam 442,2 TWh"
+     },
+     {
+      "id": "mx11lu6n8pf7",
+      "type": "t",
+      "text": "Bu miktar, aynı dönemde toplam elektrik tüketiminin %%25’ine yakın bir paya işaret ediyor. [2]",
+      "iddia": [
+       {
+        "cid": "c18e4t8r13q8hn3",
+        "text": "Bu miktar, aynı dönemde toplam elektrik tüketiminin %%25’ine yakın bir paya işaret ediyor.",
+        "h": "1l5b2581kkaqjw",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Bu miktar, aynı dönemde toplam elektrik tüketiminin %%25’ine yakın bir paya işaret ediyor. [2]"
+      ]
+     },
+     {
+      "id": "mx11lu6ne0nk",
+      "type": "t",
+      "text": "Üretim artışı, yenilenebilir kapasite genişlemesinin doğrudan bir göstergesidir.",
+      "iddia": [
+       {
+        "cid": "c1ap6d7y1tqwlao",
+        "text": "Üretim artışı, yenilenebilir kapasite genişlemesinin doğrudan bir göstergesidir.",
+        "h": "m6i7kkt49qya",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lwiwukfw",
+      "type": "t",
+      "text": "Fotoğraf: Raka A. Wicaksono / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11lu6oz8a9",
+    "lay": "list",
+    "v": 7,
+    "notes": "Kurulu güç, MW/MWp cinsinden ölçülür ve santral kapasitesini gösterir. Üretim miktarı ise GWh veya TWh cinsinden yıllık enerji çıktısını ifade eder. Pay oranı, toplam elektrik üretimindeki yüzde dilimini tanımlar. Bu tanımlar, ilerleyen slaytlarda kullanılan verilerin doğru yorumlanmasını sağlar. Tanımları netleştirdikten sonra, tarihsel gelişime göz atalım.",
+    "src": [
+     "wf2ymqfmtspxb"
+    ],
+    "els": [
+     {
+      "id": "mx11lu6ouvyu",
+      "type": "h",
+      "text": "Kurulu Güç ve Üretim Kavramları ve Ölçüm Birimleri"
+     },
+     {
+      "id": "mx11lu6or23k",
+      "type": "t",
+      "text": "Kurulu güç"
+     },
+     {
+      "id": "mx11lu6oqfeh",
+      "type": "t",
+      "text": "MW/MWp cinsinden ölçülen, santral kapasitesini gösteren teknik gösterge.",
+      "iddia": [
+       {
+        "cid": "ci912xl1075jth",
+        "text": "Kurulu güç: MW/MWp cinsinden ölçülen, santral kapasitesini gösteren teknik gösterge.",
+        "h": "nbwra61bp0ed6",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wf2ymqfmtspxb",
+          "pid": "p1f53dspoc6oul",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lu6ox9yp",
+      "type": "t",
+      "text": "Üretim miktarı",
+      "iddia": [
+       {
+        "cid": "c18546e08tq4xi",
+        "text": "Üretim miktarı: GWh veya TWh cinsinden yıllık enerji çıktısını ifade eder.",
+        "h": "xd8n8ts0umz",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wf2ymqfmtspxb",
+          "pid": "p1n84fnxh69yvb",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lu6o9cpk",
+      "type": "t",
+      "text": "GWh veya TWh cinsinden yıllık enerji çıktısını ifade eder."
+     },
+     {
+      "id": "mx11lu6o87yt",
+      "type": "t",
+      "text": "Pay oranı"
+     },
+     {
+      "id": "mx11lu6om6ve",
+      "type": "t",
+      "text": "Toplam elektrik üretimindeki yüzde dilimini, enerji karışımını tanımlar. [1]",
+      "iddia": [
+       {
+        "cid": "c1vi2o64p89sww",
+        "text": "Pay oranı: Toplam elektrik üretimindeki yüzde dilimini, enerji karışımını tanımlar.",
+        "h": "1b0mnty11gea2g",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wf2ymqfmtspxb",
+          "pid": "p1pc9zi2hphyfw",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lwi84a4c",
+      "type": "t",
+      "text": "Fotoğraf: Jon Moore / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11lu7su5td",
+    "lay": "time",
+    "v": 2,
+    "notes": "2015’te güneş-rüzgâr toplam kurulu güç yaklaşık 10 GW seviyesindeydi. 2023’te rekor güneş santrali devreye alındı ve üretim 18,4 TWh’ye ulaştı. 2025’te güneş üretimi 37,3 TWh, pay %10,5; rüzgâr-güneş toplam pay %22. Kaynaklar, kapasitenin iki katına çıktığını ve üretimin iki katına yükseldiğini gösteriyor. Şimdi, kurulu güç verilerine bakalım.",
+    "src": [
+     "w1dwmhzv1qintp5"
+    ],
+    "els": [
+     {
+      "id": "mx11lu7sims9",
+      "type": "h",
+      "text": "2015-2025 Döneminde Kapasite ve Üretim Dönüm Noktaları"
+     },
+     {
+      "id": "mx11lu7s3gm7",
+      "type": "t",
+      "text": "2015"
+     },
+     {
+      "id": "mx11lu7sjrnp",
+      "type": "t",
+      "text": "Güneş-rüzgâr toplam kurulu güç yaklaşık 10 GW seviyesindeydi (tahmini).",
+      "iddia": [
+       {
+        "cid": "c10ri08o1f1zppe",
+        "text": "2015: Güneş-rüzgâr toplam kurulu güç yaklaşık 10 GW seviyesindeydi (tahmini).",
+        "h": "t8z8hm1lfn2to",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1dwmhzv1qintp5",
+          "pid": "p2j8vn71xit6bn",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Güneş-rüzgâr toplam kurulu güç yaklaşık 10 GW seviyesindeydi (tahmini)."
+      ]
+     },
+     {
+      "id": "mx11lu7sj6dj",
+      "type": "t",
+      "text": "2023"
+     },
+     {
+      "id": "mx11lu7st3lh",
+      "type": "t",
+      "text": "Rekor güneş santrali devreye alındı; üretim 18,4 TWh’ye ulaştı.",
+      "iddia": [
+       {
+        "cid": "csqmm6h1kneqvz",
+        "text": "2023: Rekor güneş santrali devreye alındı; üretim 18,4 TWh’ye ulaştı.",
+        "h": "b0nvfz1kfpfyn",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1dwmhzv1qintp5",
+          "pid": "pdb5qsi1mdmupu",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lu7s78pl",
+      "type": "t",
+      "text": "2025"
+     },
+     {
+      "id": "mx11lu7slf91",
+      "type": "t",
+      "text": "Güneş üretimi 37,3 TWh, pay %10,5; rüzgâr-güneş toplam pay %22. [4]",
+      "iddia": [
+       {
+        "cid": "c1ntcqveh0yjua",
+        "text": "2025: Güneş üretimi 37,3 TWh, pay %10,5; rüzgâr-güneş toplam pay %22.",
+        "h": "xz64831b20v3b",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1dwmhzv1qintp5",
+          "pid": "p45ps7x1sn48sd",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11lu8p8cc6",
+    "lay": "list",
+    "v": 2,
+    "notes": "2025’e kadar güneş 26 094 MW, rüzgâr 15 004 MW ve toplam yenilenebilir 41 098 MW kurulu güç var. Bu rakamlar, kapasite artışının somut ölçütüdür. 2025 yılında rüzgar ve güneş enerjisinin toplam üretimdeki payı %22’ye yükselerek tarihi bir zirveye ulaşmıştır. Üretim rakamlarıyla ilişkilendirelim.",
+    "src": [
+     "w1n38q7c3yj71g"
+    ],
+    "els": [
+     {
+      "id": "mx11lu8pdtg4",
+      "type": "h",
+      "text": "2025’e Kadar Güneş ve Rüzgâr Kurulu Gücü (MW)"
+     },
+     {
+      "id": "mx11lu8py378",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx11lu8pit5a",
+      "type": "t",
+      "text": "26 094 — Güneş kurulu güç (MW)",
+      "iddia": [
+       {
+        "cid": "c1sm9j6rh6wlpj",
+        "text": "26 094 — Güneş kurulu güç (MW)",
+        "h": "1hiprqqlqqiqi",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1n38q7c3yj71g",
+          "pid": "p18a14oese3mte",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lu8pxm6b",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx11lu8p7bxw",
+      "type": "t",
+      "text": "15 004 — Rüzgâr kurulu güç (MW)",
+      "iddia": [
+       {
+        "cid": "cobqjvy1lw42zq",
+        "text": "15 004 — Rüzgâr kurulu güç (MW)",
+        "h": "1h8dcl1cco3tp",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1n38q7c3yj71g",
+          "pid": "p1qqhlwdt9hlq7",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11lu8puzks",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx11lu8pai9i",
+      "type": "t",
+      "text": "41 098 — Toplam yenilenebilir kurulu güç (MW) [3]",
+      "iddia": [
+       {
+        "cid": "chlaip9qdvps9",
+        "text": "41 098 — Toplam yenilenebilir kurulu güç (MW)",
+        "h": "14t4gg81qzphxa",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1n38q7c3yj71g",
+          "pid": "p1mn2k881bp5sco",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "41 098 — Toplam yenilenebilir kurulu güç (MW) [3]"
+      ]
+     },
+     {
+      "id": "mx11lwj4pogw",
+      "type": "t",
+      "text": "Fotoğraf: Bernd 📷 Dittrich / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11lu9ch0um",
+    "lay": "stat",
+    "v": 4,
+    "notes": "2025 dönemi toplam üretimi 442,2 TWh, güneş üretimi 37,3 TWh ve güneş payı %10,5 olarak veriliyor. 2015 ile 2025 arasında güneş ve rüzgardan toplam 442,2 TWh elektrik üretilmiş. 2023’te rekor seviyede güneş santrali devreye alındı ve üretim 18,4 TWh’ye ulaştı. Şimdi, güneş ve rüzgârı karşılaştıracağız.",
+    "src": [
+     "wq4ewrz19krm1h",
+     "w1dwmhzv1qintp5"
+    ],
+    "els": [
+     {
+      "id": "mx11lu9c51rx",
+      "type": "h",
+      "text": "2025 Üretim ve Payları (TWh ve %)"
+     },
+     {
+      "id": "mx11lu9c1m03",
+      "type": "h",
+      "text": "442,2"
+     },
+     {
+      "id": "mx11lu9cjqes",
+      "type": "t",
+      "text": "2015‑2025 toplam üretim (TWh)",
+      "iddia": [
+       {
+        "cid": "c1gfv2xe1mw3rdw",
+        "text": "442,2 — 2015‑2025 toplam üretim (TWh)",
+        "h": "w85qv91i37e5d",
+        "tur": "istatistik",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "aday"
+         },
+         {
+          "sid": "w1dwmhzv1qintp5",
+          "pid": "p19g8ca61fpcwbs",
+          "rol": "aday"
+         }
+        ],
+        "es": "mx11lu9c1m03"
+       }
+      ]
+     },
+     {
+      "id": "mx11lu9c4qt3",
+      "type": "h",
+      "text": "37,3"
+     },
+     {
+      "id": "mx11lu9cu8yc",
+      "type": "t",
+      "text": "2025 güneş üretimi (TWh)",
+      "iddia": [
+       {
+        "cid": "ckv538c41lts",
+        "text": "37,3 — 2025 güneş üretimi (TWh)",
+        "h": "745b5kmux52i",
+        "tur": "istatistik",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "aday"
+         },
+         {
+          "sid": "w1dwmhzv1qintp5",
+          "pid": "p45ps7x1sn48sd",
+          "rol": "aday"
+         }
+        ],
+        "es": "mx11lu9c4qt3"
+       }
+      ]
+     },
+     {
+      "id": "mx11lu9cufrr",
+      "type": "h",
+      "text": "10,5"
+     },
+     {
+      "id": "mx11lu9cchw3",
+      "type": "t",
+      "text": "2025 güneş payı (%) [2, 4]",
+      "iddia": [
+       {
+        "cid": "c1nj06lt1xfxymh",
+        "text": "10,5 — 2025 güneş payı (%)",
+        "h": "g8ojiw1b4h8qy",
+        "tur": "istatistik",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "aday"
+         },
+         {
+          "sid": "w1dwmhzv1qintp5",
+          "pid": "p18wdjbhyrkc71",
+          "rol": "aday"
+         }
+        ],
+        "es": "mx11lu9cufrr"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11luaghcuh",
+    "lay": "list",
+    "v": 8,
+    "notes": "Bu üç temel bulgu, 2015‑2025 döneminde kapasite‑üretim dinamiğinin güçlü bir büyüme gösterdiğini ve düzenleyici çerçevenin bu büyümeyi desteklediğini vurguluyor. Veriler 2025 yılına kadar günceldir; daha yeni veriler henüz mevcut değildir.",
+    "src": [
+     "w1n38q7c3yj71g",
+     "wq4ewrz19krm1h",
+     "w1dwmhzv1qintp5",
+     "w19yj1uvg24li5"
+    ],
+    "els": [
+     {
+      "id": "mx11luagztyz",
+      "type": "h",
+      "text": "Sonuç: Kapasite-Üretim İlişkisi ve Politika Gerekliliği"
+     },
+     {
+      "id": "mx11luagun7v",
+      "type": "h",
+      "text": "1"
+     },
+     {
+      "id": "mx11luagw9cs",
+      "type": "t",
+      "text": "Kapasite artışı: 2025’te güneş-rüzgâr toplamı 41 GW, üretim 442,2 TWh.",
+      "iddia": [
+       {
+        "cid": "c8m7x1olemj1i",
+        "text": "Kapasite artışı: 2025’te güneş-rüzgâr toplamı 41 GW, üretim 442,2 TWh.",
+        "h": "x03om41d459y4",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1n38q7c3yj71g",
+          "pid": "p140zpd21tmth1y",
+          "rol": "aday"
+         },
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "aday"
+         },
+         {
+          "sid": "w19yj1uvg24li5",
+          "pid": "ptccbtewk97yg",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11luagcfkq",
+      "type": "h",
+      "text": "2"
+     },
+     {
+      "id": "mx11luag7meu",
+      "type": "t",
+      "text": "Üretim payı: 2025’te yenilenebilir %22, hidroelektrik üstüne çıkarak lider konuma geldi. [2, 3, 4, 5]",
+      "iddia": [
+       {
+        "cid": "cvcr42d14hez0t",
+        "text": "Üretim payı: 2025’te yenilenebilir %22, hidroelektrik üstüne çıkarak lider konuma geldi.",
+        "h": "1ct643fp3bgn9",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1n38q7c3yj71g",
+          "pid": "p1izxeljuwvrlx",
+          "rol": "aday"
+         },
+         {
+          "sid": "wq4ewrz19krm1h",
+          "pid": "p9adhkdoggxmn",
+          "rol": "aday"
+         },
+         {
+          "sid": "w19yj1uvg24li5",
+          "pid": "p19dwtlj28i04x",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11luagnq7o",
+      "type": "h",
+      "text": "3"
+     },
+     {
+      "id": "mx11luaguntk",
+      "type": "t",
+      "text": "Politika: Depolamalı santral düzenlemesi, fiyat istikrarı ve şebeke entegrasyonu için kritik bir adım.",
+      "iddia": [
+       {
+        "cid": "c1d1fs2b1pv4ayz",
+        "text": "Politika: Depolamalı santral düzenlemesi, fiyat istikrarı ve şebeke entegrasyonu için kritik bir adım.",
+        "h": "19f2ytdveri7x",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w19yj1uvg24li5",
+          "pid": "p1aw09m4e08mf6",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11luago71o",
+    "lay": "refs",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx11luagwy80",
+      "type": "h",
+      "text": "Kaynakça"
+     },
+     {
+      "id": "mx11luag3ikh",
+      "type": "ul",
+      "text": "[1] enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 28 Kasım 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf\n[2] trthaber.com. (t.y.). Türkiye güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. Erişim tarihi: 28 Kasım 2026. https://www.trthaber.com/haber/ekonomi/turkiye-gunes-ve-ruzgardan-4422-teravatsaat-elektrik-uretti-957507.html\n[3] kuveytturkyatirim.com.tr. (t.y.). Yeşil Enerji Dönüşümüne Bakış. Erişim tarihi: 28 Kasım 2026. https://kuveytturkyatirim.com.tr/media/4snbg4dl/yes-il-enerji-doenue%C5%9Fuemuene-bak%C4%B1%C5%9F.pdf\n[4] ember-energy.org. (2026). Türkiye Elektrik Görünümü 2026. Erişim tarihi: 28 Kasım 2026. https://ember-energy.org/tr/analizler/turkiye-elektrik-gorunumu-2026/ruzgar-ve-gunes\n[5] ember-energy.org. (2025). Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı. Erişim tarihi: 28 Kasım 2026. https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti"
+     }
+    ]
+   },
+   {
+    "id": "mx11luagswdg",
+    "lay": "end",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Kapasite artışı, Üretim payı, Politika. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx11luagz8k9",
+      "type": "h",
+      "text": "Teşekkürler"
+     },
+     {
+      "id": "mx11luagmfzn",
+      "type": "t",
+      "text": "Sorular?"
+     }
+    ]
+   }
+  ],
+  "kaynaklar": [
+   {
+    "sid": "wf2ymqfmtspxb",
+    "n": 1,
+    "tur": "web",
+    "baslik": "TÜRKİYE ULUSAL ENERJİ PLANI",
+    "url": "https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "site": "enerji.gov.tr",
+    "tarih": "",
+    "apa": "enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 28 Kasım 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiyeUlusalEnerjiPlan%C4%B1.pdf",
+    "parca": [
+     {
+      "pid": "p1n84fnxh69yvb",
+      "metin": "faaliyeti temsil eden ve enerji talebini oluşturan bir büyüklüktür. Türkiye Enerji Modelinde yoğun enerji tüketen ya da toplam üretilen ürün miktarı tek bir büyüklük ile temsil edilebilen sanayi alt sektörleri aşağıdaki kırılımlar bazında yer almaktadır. • Demir Çelik • Demir Dışı Metal • Kağıt",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1pc9zi2hphyfw",
+      "metin": "enerjisinin nihai enerji tüketimi içindeki payı %24,9 oranına erişmekte, • Enerji yoğunluğu %35,3 oranında azalmakta, • Elektrik kurulu gücü; o Toplamda 189,7 GW’a, YÖNETİCİ ÖZETİ TÜRKİYE ULUSAL ENERJİ PLANI, 2022 vi o Güneş enerjisinde 52,9 GW’a, o Rüzgar enerjisinde 29,6 GW’a, o Nükleer",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1f53dspoc6oul",
+      "metin": "20 4.3. Elektrik Tüketimi .................................................................................. 21 4.4. Elektrik Kurulu Gücü ............................................................................ 22 4.5. Devreye Alınan Yeni Kapasite",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wq4ewrz19krm1h",
+    "n": 2,
+    "tur": "web",
+    "baslik": "Türkiye güneş ve rüzgardan 442,2 teravatsaat elektrik üretti",
+    "url": "https://www.trthaber.com/haber/ekonomi/turkiye-gunes-ve-ruzgardan-4422-teravatsaat-elektrik-uretti-957507.html",
+    "site": "trthaber.com",
+    "tarih": "",
+    "apa": "trthaber.com. (t.y.). Türkiye güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. Erişim tarihi: 28 Kasım 2026. https://www.trthaber.com/haber/ekonomi/turkiye-gunes-ve-ruzgardan-4422-teravatsaat-elektrik-uretti-957507.html",
+    "parca": [
+     {
+      "pid": "p9adhkdoggxmn",
+      "metin": "Türkiye, 2015 ile 2025 arasında güneş ve rüzgardan toplam 442,2 teravatsaat elektrik üretti.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1n38q7c3yj71g",
+    "n": 3,
+    "tur": "web",
+    "baslik": "Yeşil Enerji Dönüşümüne Bakış",
+    "url": "https://kuveytturkyatirim.com.tr/media/4snbg4dl/yes-il-enerji-doenue%C5%9Fuemuene-bak%C4%B1%C5%9F.pdf",
+    "site": "kuveytturkyatirim.com.tr",
+    "tarih": "",
+    "apa": "kuveytturkyatirim.com.tr. (t.y.). Yeşil Enerji Dönüşümüne Bakış. Erişim tarihi: 28 Kasım 2026. https://kuveytturkyatirim.com.tr/media/4snbg4dl/yes-il-enerji-doenue%C5%9Fuemuene-bak%C4%B1%C5%9F.pdf",
+    "parca": [
+     {
+      "pid": "p18a14oese3mte",
+      "metin": "ve rüzgar gibi diğer kaynakların çeşitlendirilmesinin ne kadar elzem olduğunu kanıtlamaktadır.\nKAYNAK KURULU GÜÇ (MW) PAY (%) Hidroelektrik 32.334 26,0 Güneş 26.094 21,0 Doğal Gaz 24.758 19,9 Rüzgâr 15.004 12,1 Yerli Köm ür 11.55 9,3 İthal Köm ür 10.456 8,4 Biyokütle 2.353 1,9 Jeoterm al 1.772 1,4",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1qqhlwdt9hlq7",
+      "metin": "ne kadar elzem olduğunu kanıtlamaktadır.\nKAYNAK KURULU GÜÇ (MW) PAY (%) Hidroelektrik 32.334 26,0 Güneş 26.094 21,0 Doğal Gaz 24.758 19,9 Rüzgâr 15.004 12,1 Yerli Köm ür 11.55 9,3 İthal Köm ür 10.456 8,4 Biyokütle 2.353 1,9 Jeoterm al 1.772 1,4 TOPLAM 124.321 100% Türkiye, kömür bağımlılığını",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1mn2k881bp5sco",
+      "metin": "son yıllarda fosil yakıtlardan yenilenebilir enerjiye doğru stratejik bir kayma yaşamaktadır. 2025 yılı itibarıyla rüzgar ve güneş enerjisinin toplam üretimdeki payı %22’ye yükselerek tarihi bir zirveye ulaşmıştır. Bu durum, ülkenin enerji arz çeşitliliğini artırarak dış kaynaklı şoklara karşı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1pxv76gjynil2",
+      "metin": "ne kadar elzem olduğunu kanıtlamaktadır.\nKAYNAK KURULU GÜÇ (MW) PAY (%) Hidroelektrik 32.334 26,0 Güneş 26.094 21,0 Doğal Gaz 24.758 19,9 Rüzgâr 15.004 12,1 Yerli Köm ür 11.55 9,3 İthal Köm ür 10.456 8,4 Biyokütle 2.353 1,9 Jeoterm al 1.772 1,4 TOPLAM 124.321 100% Türkiye, kömür",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p140zpd21tmth1y",
+      "metin": "yıllık enerji maliyetlerinde önemli avantajlar elde edebilmektedir.\nYeşil Enerji Dönüşümüne Bakış 3. Kurulu Güç ve CapEx Türkiye, güneş enerjisi kapasitesinde öngörülen hedeflerin üzerine çıkmayı başarmıştır. 2025 yılı için hedeflenen 18 GW kurulu güç kapasitesi, 1,5 yıl öncesinden geride",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1izxeljuwvrlx",
+      "metin": "Makro Analizi Türkiye’nin elektrik üretim portföyü, son yıllarda fosil yakıtlardan yenilenebilir enerjiye doğru stratejik bir kayma yaşamaktadır. 2025 yılı itibarıyla rüzgar ve güneş enerjisinin toplam üretimdeki payı %22’ye yükselerek tarihi bir zirveye ulaşmıştır. Bu durum, ülkenin enerji arz",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1dwmhzv1qintp5",
+    "n": 4,
+    "tur": "web",
+    "baslik": "Türkiye Elektrik Görünümü 2026",
+    "url": "https://ember-energy.org/tr/analizler/turkiye-elektrik-gorunumu-2026/ruzgar-ve-gunes",
+    "site": "ember-energy.org",
+    "tarih": "2026",
+    "apa": "ember-energy.org. (2026). Türkiye Elektrik Görünümü 2026. Erişim tarihi: 28 Kasım 2026. https://ember-energy.org/tr/analizler/turkiye-elektrik-gorunumu-2026/ruzgar-ve-gunes",
+    "parca": [
+     {
+      "pid": "p2j8vn71xit6bn",
+      "metin": "rüzgar ve güneş birlikte 6,5 GW’lık yeni kapasiteye ulaşarak rekor seviyede kurulum gerçekleştirilmiştir. 2025 yılı sonunda rüzgar ve güneşin toplam kurulu gücü yaklaşık 40 GW’a ulaşmıştır.\n\nSon yıllarda rekor seviyede yeni santral devreye alınmış olsa da, Türkiye’nin yenilenebilir enerji",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pdb5qsi1mdmupu",
+      "metin": "1.4\n\nRead \n\n## Rüzgar ve güneş, %22’lik payla hidroelektriği geride bıraktı\n\n### Türkiye’de 2023’te rekor seviyede güneş santrali devreye alımı ile başlayan kapasite artışı ivmesini korurken, güneşten elektrik üretimi son iki yılda iki katına",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p45ps7x1sn48sd",
+      "metin": "elektrik üretimi katlanarak artmaya başlamıştır. Türkiye’de 2023 yılında 18,4 TWh olan güneşten elektrik üretimi, 2025 yılında iki katına çıkarak 37,3 TWh’e ulaşmıştır.\n\n## 1.3\n\n## Rüzgar ve güneş, doğalgazın payını düşürüyor\n\nSon yıllarda Türkiye’de yükselen güneş kapasitesi, güneşin elektrik",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p19g8ca61fpcwbs",
+      "metin": "alımı ile başlayan kapasite artışı ivmesini korurken, güneşten elektrik üretimi son iki yılda iki katına çıktı. Rüzgarda ise yeni kurulumlar 2025 yılında rekor kırdı. Türkiye rüzgar ve güneş enerjisinde halen birçok Avrupa ülkesinin gerisinde kalsa da, Orta Doğu, Kafkaslar ve Orta Asya’daki",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p18wdjbhyrkc71",
+      "metin": "yılında yalnızca %4,7’lik paya sahip olan güneş, son yıllarda elektrik talebindeki artışa rağmen 2025 yılı itibariyle elektrik üretimindeki payını %10,5’e çıkarmıştır.\n\nÖte yandan rüzgar kapasitesindeki artış, ancak elektrik talebindeki artışın etkisini giderebilecek seviyededir. 2022 ile 2024",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1du5ski1iavyx6",
+      "metin": "[ Email](/cdn-cgi/l/email-protection#241b5751464e41475019674c41474f011614504c4d570116144b515002464b405d194c505054571e0b0b414946415609414a4156435d0a4b56430b50560b454a45484d5e4841560b5051564f4d5d41094148414f50564d4f09434b56514a51495109161416120b)\n\n### **Bülten**\n\nAylık raporları,",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w19yj1uvg24li5",
+    "n": 5,
+    "tur": "web",
+    "baslik": "Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı",
+    "url": "https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti",
+    "site": "ember-energy.org",
+    "tarih": "2025",
+    "apa": "ember-energy.org. (2025). Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı. Erişim tarihi: 28 Kasım 2026. https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti",
+    "parca": [
+     {
+      "pid": "pzqtm9dycztdb",
+      "metin": "depolama kurulu gücüne kadar elektrik üretim önlisansı alabilmektedir. Ayrıca bu santrallerin mevcut durumda uygulanan yenilenebilir enerji desteklerinden de faydalanabilmesi yatırımı desteklemektedir.\n\nTürkiye’de halihazırda hayata geçen şebeke ölçeğinde bir depolamalı santral bulunmasa da",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pa3nmx0nkdqdu",
+      "metin": "çok daha iddialı bir büyüme potansiyeline sahip olduğunu göstermektedir. Bu durum da yenilenebilir enerji santrallerinin şebekeye entegrasyonunu kolaylaştırmaktadır.\n\nDiğer yandan Türkiye büyük ölçekli yenilenebilir enerji projelerini hayata geçirmek, uygun arazilerin yatırımcıya",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "ptccbtewk97yg",
+      "metin": "# Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı\n\n#### Türkiye yalnızca iki buçuk yılda güneş enerjisi kapasitesini iki katına çıkararak mevcut hedefini planlanandan bir yıldan fazla süre önce aştı. Bu ilerleme, güncellenmesi beklenen Ulusal Katkı Beyanı’ndaki hedeflerin",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p19dwtlj28i04x",
+      "metin": "## Önemli Noktalar\n\n### Yönetici Özeti\n\n## Güneş enerji kapasitesi son iki buçuk yılda iki katına ulaşarak 2025 hedeflerini aştı\n\n### Temmuz 2022’den bu yana büyümenin %94’ü öztüketime yönelik santral kurulumlarından gelirken, kapasite 9,7 GW değerinden 2024 yılı sonunda 19 GW’ın üzerine",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1aw09m4e08mf6",
+      "metin": "ya da batarya depolamalı santrallere tahsis edilen kapasitenin yeniden değerlendirilmesi gerektiğini göstermektedir.\n\nDepolama sistemleri şebeke istikrarı, elektrik arz ve talebinin dengelenmesi ve yenilenebilir enerjinin şebekeye entegrasyonu açısından kritik bir konumdadır. Bu yatırımlar, enerji",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ]
+ }
+}

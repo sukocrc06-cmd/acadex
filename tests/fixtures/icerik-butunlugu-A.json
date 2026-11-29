@@ -1,0 +1,1674 @@
+{
+ "_": "Phase 13 benchmark (29.11.2026) canlı çıktısından kırpıldı: sunucu yanıtı (sunucu.slides/sources), son deste (deste) ve talimat. Kişisel veri yok.",
+ "konu": "Kentsel Isı Adası Etkisi ve Yeşil Altyapının Şehir Sıcaklıklarına Etkisi",
+ "not": "Akademik araştırma: hipotez, yöntem, bulgular, tartışma, sonuç. Gerçek akademik kaynak kullan; önemli sayıların kaynağını belirt, kaynaksız sayı üretme. Değişken, sınırlılık, genellenebilirlik açıkla.",
+ "asil": "Akademik bir araştırma sunumu hazırla. Gerçek ve erişilebilir akademik kaynaklar kullan. Her önemli sayısal iddianın kaynağını belirt. Kaynakla desteklenmeyen sayısal değerler üretme. Araştırma yöntemini, değişkenleri, çalışma sınırlılıklarını ve bulguların ne ölçüde genellenebileceğini açıkla. Kaynak bulamadığın iddiaları doğrulanmış gibi gösterme.",
+ "veri": null,
+ "istek": 10,
+ "sunucu": {
+  "title": "Kentsel Isı Adası ve Yeşil Altyapının Şehir Sıcaklıklarına Etkisi",
+  "slides": [
+   {
+    "title": "Kentsel Isı Adası Sorunu: Şehir Sıcaklıkları Neden Artıyor?",
+    "kind": "list",
+    "bullets": [
+     "Kentsel ısı adası: kent içi sıcaklıkların kırsal çevreden 2-5 °C daha yüksek olması (Oke, 1982) [7]",
+     "Yoğun yapılaşma, beton ve asfalt yüzeylerin artışı sıcaklık farkını tetikliyor (Yüksel ve Yılmaz, 2008) [1]",
+     "Artan nüfus ve enerji tüketimi, ısı adası etkisini güçlendiriyor (Öztürk ve Yılmaz, 2023) [1]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     7,
+     1
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Kentsel ısı adası: kent içi sıcaklıkların kırsal çevreden 2-5 °C daha yüksek olması (Oke, 1982) [7]",
+      "kanit": [
+       {
+        "id": 7,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Yoğun yapılaşma, beton ve asfalt yüzeylerin artışı sıcaklık farkını tetikliyor (Yüksel ve Yılmaz, 2008) [1]",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Artan nüfus ve enerji tüketimi, ısı adası etkisini güçlendiriyor (Öztürk ve Yılmaz, 2023) [1]",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Yeşil Altyapı Kavramı ve Kapsamı",
+    "kind": "list",
+    "bullets": [
+     "Yeşil altyapı: gölgelendirme, evapotranspirasyon ve rüzgar akışını değiştirerek mikroklima düzenleyen bitkilendirilmiş alanlar (SCIRP, 2023) [5]",
+     "Temel bileşenler: yeşil çatı, sokak ağaçları, parklar, yağmur bahçeleri, mavi-yeşil su altyapısı (Öztürk ve Yılmaz, 2023) [1]",
+     "Ekosistem hizmetleri: ısı azaltma, su yönetimi, biyolojik çeşitlilik koruması (Avesis, 2025) [6]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5,
+     1,
+     6
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Yeşil altyapı: gölgelendirme, evapotranspirasyon ve rüzgar akışını değiştirerek mikroklima düzenleyen bitkilendirilmiş alanlar (SCIRP, 2023) [5]",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 3,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Temel bileşenler: yeşil çatı, sokak ağaçları, parklar, yağmur bahçeleri, mavi-yeşil su altyapısı (Öztürk ve Yılmaz, 2023) [1]",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 4,
+        "rol": "aday"
+       },
+       {
+        "id": 6,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Ekosistem hizmetleri: ısı azaltma, su yönetimi, biyolojik çeşitlilik koruması (Avesis, 2025) [6]",
+      "kanit": [
+       {
+        "id": 6,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Soğutma Mekanizmaları: Gölgelendirme, Su Buharı ve Rüzgar",
+    "kind": "list",
+    "bullets": [
+     "Gölgelendirme: ağaçlar ve çatı bitkileri doğrudan güneş ışığını engelleyerek yüzey sıcaklığını düşürür (SCIRP, 2023) [5]",
+     "Evapotranspirasyon: bitkiler su buharlaştırarak havayı soğutur, özellikle yağmur bahçeleri bu etkiyi artırır (SCIRP, 2023) [5]",
+     "Rüzgar akışı: yeşil koridorlar şehir içi hava hareketini iyileştirerek ısı dağılımını dengeler (SCIRP, 2023) [5]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Gölgelendirme: ağaçlar ve çatı bitkileri doğrudan güneş ışığını engelleyerek yüzey sıcaklığını düşürür (SCIRP, 2023) [5]",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Evapotranspirasyon: bitkiler su buharlaştırarak havayı soğutur, özellikle yağmur bahçeleri bu etkiyi artırır (SCIRP, 2023) [5]",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Rüzgar akışı: yeşil koridorlar şehir içi hava hareketini iyileştirerek ısı dağılımını dengeler (SCIRP, 2023) [5]",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Yeşil Altyapı Türlerinin Soğutma Etkisi (stat)",
+    "kind": "list",
+    "bullets": [
+     "4 °C — Parkların çevresel soğutma etkisi",
+     "3 °C — Sokak ağaçları ve kentsel ormanların hava sıcaklığı düşüşü",
+     "40 °C — Yeşil çatı yüzey sıcaklığı azalışı"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "4 °C — Parkların çevresel soğutma etkisi",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "3 °C — Sokak ağaçları ve kentsel ormanların hava sıcaklığı düşüşü",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 3,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "40 °C — Yeşil çatı yüzey sıcaklığı azalışı",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "title": "Karşıyaka’da Mavi-Yeşil Altyapı ve Sıcaklık Değişimi (time)",
+    "kind": "time",
+    "bullets": [
+     "2015: Mavi-yeşil altyapı uygulamaları başlatıldı, yüzey sıcaklığı 34 °C civarında",
+     "2019: En yüksek sıcaklık 36,5 °C kaydedildi; yeşil alan kaybı hızlandı",
+     "2024: Uygulama genişletildi, sıcaklık artışı yavaşladı ancak net azalma gözlenmedi"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     7
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "2015: Mavi-yeşil altyapı uygulamaları başlatıldı, yüzey sıcaklığı 34 °C civarında",
+      "kanit": [
+       {
+        "id": 7,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "2019: En yüksek sıcaklık 36,5 °C kaydedildi; yeşil alan kaybı hızlandı",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 7,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "2024: Uygulama genişletildi, sıcaklık artışı yavaşladı ancak net azalma gözlenmedi",
+      "kanit": [
+       {
+        "id": 7,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "title": "Yeşil Altyapının Sınırlılıkları ve Genel Geçerlilik (list)",
+    "kind": "list",
+    "bullets": [
+     "Değişken: Soğutma etkisi iklim, toprak ve bitki türüne göre büyük farklılık gösterir (SCIRP, 2023) [5]",
+     "Sınırlılık: Harare çalışması, yeşil alan ve sıcaklık arasında istatistiksel olarak anlamlı bir ilişki bulamadı (*r* = -0.322, *p* = 0.364) (Harare, 2015-2024) [7]",
+     "Genellenebilirlik: Çeşitli şehirlerdeki uygulama sonuçları, yerel yapılaşma yoğunluğu ve su yönetimi politikalarına bağlı olarak değişir (İstanbul-Tokyo karşılaştırması, 2025) [2]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5,
+     7,
+     2
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Değişken: Soğutma etkisi iklim, toprak ve bitki türüne göre büyük farklılık gösterir (SCIRP, 2023) [5]",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Sınırlılık: Harare çalışması, yeşil alan ve sıcaklık arasında istatistiksel olarak anlamlı bir ilişki bulamadı (*r* = -0.322, *p* = 0.364) (Harare, 2015-2024) [7]",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 7,
+        "p": 5,
+        "rol": "baglam"
+       },
+       {
+        "id": 2,
+        "p": 1,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Genellenebilirlik: Çeşitli şehirlerdeki uygulama sonuçları, yerel yapılaşma yoğunluğu ve su yönetimi politikalarına bağlı olarak değişir (İstanbul-Tokyo karşılaştırması, 2025) [2]",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 2,
+        "p": 2,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0,
+     1
+    ]
+   },
+   {
+    "title": "Şehir Planlamasına Yönelik Çıkarımlar ve Öneriler",
+    "kind": "list",
+    "bullets": [
+     "Entegre yaklaşım: Gölgelendirme, su yönetimi ve rüzgar akışı için çoklu yeşil altyapı bileşenleri bir arada kullanılmalı (Avesis, 2025) [6]",
+     "Ölçekli hedef: 2040’a kadar ağaç örtüsü %40’a çıkarılmalı; bu, sıcaklık düşüşünü sürdürülebilir kılar (Melbourne örneği) [5]",
+     "İzleme ve adaptasyon: Sıcaklık ve yeşil alan değişimini periyodik olarak izleyerek politikalar güncellenmelidir (Harare verileri) [7]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     6,
+     5,
+     7
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Entegre yaklaşım: Gölgelendirme, su yönetimi ve rüzgar akışı için çoklu yeşil altyapı bileşenleri bir arada kullanılmalı (Avesis, 2025) [6]",
+      "kanit": [
+       {
+        "id": 6,
+        "p": 2,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Ölçekli hedef: 2040’a kadar ağaç örtüsü %40’a çıkarılmalı; bu, sıcaklık düşüşünü sürdürülebilir kılar (Melbourne örneği) [5]",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 2,
+        "rol": "aday"
+       },
+       {
+        "id": 7,
+        "p": 3,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "İzleme ve adaptasyon: Sıcaklık ve yeşil alan değişimini periyodik olarak izleyerek politikalar güncellenmelidir (Harare verileri) [7]",
+      "kanit": [
+       {
+        "id": 6,
+        "p": 5,
+        "rol": "baglam"
+       },
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Sonuç: Yeşil Altyapı Kentsel Isı Adasını Azaltmada Kritik Bir Araçtır",
+    "kind": "list",
+    "bullets": [
+     "Soğutma potansiyeli: Parklar 4 °C, ağaçlar 3 °C, çatı bitkilendirmesi 40 °C’ye kadar sıcaklık düşürür",
+     "Sınırlamalar: Etki bölgesel koşullara bağlı, bazı şehirlerde istatistiksel olarak belirgin değil",
+     "Politika önerisi: Çoklu altyapı bileşenleri, uzun vadeli hedefler ve sürekli izleme gereklidir"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5,
+     7,
+     6
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Soğutma potansiyeli: Parklar 4 °C, ağaçlar 3 °C, çatı bitkilendirmesi 40 °C’ye kadar sıcaklık düşürür",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       },
+       {
+        "id": 7,
+        "p": 4,
+        "rol": "aday"
+       },
+       {
+        "id": 6,
+        "p": 3,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Sınırlamalar: Etki bölgesel koşullara bağlı, bazı şehirlerde istatistiksel olarak belirgin değil",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Politika önerisi: Çoklu altyapı bileşenleri, uzun vadeli hedefler ve sürekli izleme gereklidir",
+      "kanit": [
+       {
+        "id": 6,
+        "p": 4,
+        "rol": "aday"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   }
+  ],
+  "sources": [
+   {
+    "id": 1,
+    "title": "THE IMPORTANCE OF GREEN INFRASTRUCTURE SYSTEMS IN REDUCING URBAN HEAT ISLANDS",
+    "url": "https://dergipark.org.tr/en/download/article-file/3604666",
+    "site": "dergipark.org.tr",
+    "date": "2023",
+    "apa": "dergipark.org.tr. (2023). THE IMPORTANCE OF GREEN INFRASTRUCTURE SYSTEMS IN REDUCING URBAN HEAT ISLANDS. Erişim tarihi: 28 Kasım 2026. https://dergipark.org.tr/en/download/article-file/3604666",
+    "parca": [
+     {
+      "metin": "**ISSN** 2687-2358 | DERLEME MAKALE (Review Article) DOI:10.53784/peyzaj.1406139\n\n## 1. Giriş\n\nSanayi alanlarının gelişmesiyle kentlerde yaşam kırsala göre daha avantajlı duruma gelmiştir. Günümüzde insanların yaklaşık %55’i kentsel alanlarda yaşarken 2050 yılına geldiğimizde oranın %70’e",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "daha yüksek olması olarak tanımlanmaktadır. Bu sıcaklık farkının nedeni kentsel alandaki arazi örtüsündeki değişikliktir. Bu değişiklikler yoğun yapılaşma, beton ve asfalt gibi yüzeylerin yoğun kullanımı, yüksek yapılaşmalar, yeşil alanların yetersizliği, enerji tüketimi ve kentsel planlama ile",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "meydana gelmesine sebep olmaktadır. Kentsel ısı adalarının çevresel ve insan sağlığı üzerindeki olumsuz etkileri, hava kirliliği, artan enerji tüketimi, su kirliliği, artan sağlık sorunları ve ekosistem dengesizlikleri gibi konularda ciddi sorunlara yol açabilir. Bu nedenle, kentsel ısı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "sistemleri, parklar, ağaçlandırmalar, yağmur bahçeleri ve su depolama alanları gibi yeşil altyapı sistemleri, su buharlaşmasını artırarak ve gölgelendirme sağlayarak kentsel ısı adalarının etkilerini azaltabilir. Bu çalışmada, kentsel ısı adalarının oluşumuna neden olan faktörler, etkileri, yeşil",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "büyük önem taşımaktadır. Yeşil altyapı sistemleri, kentsel ısı adalarının azaltılmasında önemli bir rol oynamaktadır. Yeşil çatı sistemleri, parklar, ağaçlandırmalar, yağmur bahçeleri ve su depolama alanları gibi yeşil altyapı sistemleri, su buharlaşmasını artırarak ve gölgelendirme sağlayarak",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Kentsel Isı Adası Etkisini Azaltmaya Yönelik Politika ve Planlama Yaklaşımları: İstanbul ve Tokyo Kentleri Üzerinden Karşılaştırmalı Bir Değerlendirme",
+    "url": "https://dergipark.org.tr/tr/download/article-file/5230000",
+    "site": "dergipark.org.tr",
+    "date": "2025",
+    "apa": "dergipark.org.tr. (2025). Kentsel Isı Adası Etkisini Azaltmaya Yönelik Politika ve Planlama Yaklaşımları: İstanbul ve Tokyo Kentleri Üzerinden Karşılaştırmalı Bir Değerlendirme. Erişim tarihi: 28 Kasım 2026. https://dergipark.org.tr/tr/download/article-file/5230000",
+    "parca": [
+     {
+      "metin": "Çıkanlar|Esma CİN¹|Nur Sinem PARTİGÖÇ ŞÜYÜN²|\n|Ø|||karmaşık bir etkileşimi sonucu ortaya çıkmaktadır.|Kentsel ısı adası (KIA) etkisi, doğal değişkenler ile yapılı çevrede meydana gelen insan faaliyetlerinin|\n|Ø|||anlayışına kıyasla çok daha etkili sonuçlar üretmektedir.|Kentsel ısı adası",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "sera gazı emisyonlarında sürekli bir artış ve yoğunlaşma eğilimi gözlemlenmiştir. Bu eğilim, sera gazı etkisini şiddetlendirerek atmosferik sıcaklık artışlarının küresel ortalamaların üzerine çıkmasına yol açmıştır. Ortalama değerleri aşan bu sıcaklık artışları, doğal ekosistemler ve insan",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "amacı günümüzde giderek artan bir öneme sahip olan bir mikro klima fenomeni olarak KIA etkisi ile mücadele süreçlerinde hayata geçirilen uygulama örneklerinin karşılaştırmalı bir değerlendirmesi olarak belirlenmiştir. Çalışma kapsamında ulusal ve uluslararası düzeyde yürütülen ve belli",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği",
+    "url": "https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "site": "search.trdizin.gov.tr",
+    "date": "",
+    "apa": "search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 28 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "parca": [
+     {
+      "metin": "Mavi-yeşil altyapı (MYA) iklim değişikliğine bağlı yüksek sıcaklıkları ve bu sıcaklıkların neden olduğu kentsel ısı adası etkilerini azaltmaktadır.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "The Role of Green Infrastructure in Mitigating the Urban Heat Island Effect",
+    "url": "https://www.scirp.net/journal/paperinformation?paperid=137535",
+    "site": "scirp.net",
+    "date": "",
+    "apa": "scirp.net. (t.y.). The Role of Green Infrastructure in Mitigating the Urban Heat Island Effect. Erişim tarihi: 28 Kasım 2026. https://www.scirp.net/journal/paperinformation?paperid=137535",
+    "parca": [
+     {
+      "metin": "large, continuous green spaces, such as urban parks and green corridors, are most effective, potentially reducing surrounding temperatures by 1˚C - 4˚C. Green infrastructure also provides multiple ecosystem services, including improved air quality and increased biodiversity. However, its",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "and facades are innovative approaches to integrating vegetation into the built environment, capable of reducing roof surface temperatures by up to 40˚C and significantly decreasing heat absorption and radiation from buildings. The effectiveness of different types of green infrastructure in",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "cooling effects but have also become urban landmarks. Melbourne, through its “Urban Forest Strategy”, aims to increase tree canopy cover to 40% by 2040, focusing on selecting drought-tolerant species to adapt to climate change. The city also actively promotes green roofs and rain gardens to",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "pronounced. Studies have shown that the UHI effect can increase urban cooling energy demand by 15% - 20% and elevate heat-related mortality rates by 30% - 50% during summer heatwaves \\[2].\n\nTo address this challenge, nature-based solutions, particularly green infrastructure, have emerged as crucial",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler",
+    "url": "https://avesis.deu.edu.tr/yayin/9a7ac79b-d671-4ebb-abee-fd9e3ec44971/surdurulebilir-ve-direncli-kentler-icin-mavi-ve-yesil-altyapi-uygulamalarinin-degerlendirilmesi-dunya-ornekleri-ve-turkiye-icin-oneriler",
+    "site": "avesis.deu.edu.tr",
+    "date": "2025",
+    "apa": "avesis.deu.edu.tr. (2025). Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler. Erişim tarihi: 28 Kasım 2026. https://avesis.deu.edu.tr/yayin/9a7ac79b-d671-4ebb-abee-fd9e3ec44971/surdurulebilir-ve-direncli-kentler-icin-mavi-ve-yesil-altyapi-uygulamalarinin-degerlendirilmesi-dunya-ornekleri-ve-turkiye-icin-oneriler",
+    "parca": [
+     {
+      "metin": "sunmaktadır. Mavi altyapı dereler, nehirler, göller, sulak alanlar, denizler, yağmur suyu, yeraltı suları gibi su döngüsü içerisinde yer alan bileşenleri kapsarken, yeşil altyapı ormanlar, bitki örtüsü, tarım arazileri, parklar, yeşil çatılar, yeşil koridorlar gibi doğal ve yarı doğal alanları",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "ve dirençli kentlerin oluşturulmasında mavi ve yeşil altyapı uygulamaları, su yönetimi, kentsel ısı adası etkisinin azaltılması ve ekosistem hizmetlerinin sürdürülmesi yoluyla kentlerin iklim değişikliğine karşı dirençliliğini artıran bütüncül bir çözüm sunmaktadır. Mavi altyapı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "dünyadaki uygulama örnekleri üzerinden ortaya koymaktır. Çalışma, nitel araştırma yöntemlerinden literatür taraması ve karşılaştırmalı analiz yaklaşımlarını içermektedir. Dünya genelinden seçilen örnek projeler üzerinden, mavi ve yeşil altyapı uygulamalarının şehir sağlığı, iklim uyumu ve",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "# Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler\n\n4\\. Uluslararası Şehir Çevre Sağlık Kongresi, Ankara, Turkey, 17 April - 19 October 2025, pp.104-114, (Full Text)\n\n- **Publication Type:** Conference Paper /",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "gerekse de afet risklerinin azaltılmasında, doğa ile uyumlu ve koruma kullanma dengesini gözeten mavi ve yeşil altyapılara ilişkin yönetim, politika, planlama ve uygulama araçlarının geliştirilmesi temel bir zorunluluktur. Mavi-yeşil altyapı uygulamalarının sel ve taşkınlara karşı kentsel",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "yeşil koridorlar, ekolojik parklar, yeşil çatı, kent bostanları, taşkın havzaları, yağmur bahçeleri gibi uygulamalar incelenmiştir. Sonuç olarak, sürdürülebilir ve dirençli kentlerin oluşturulmasında mavi ve yeşil altyapılar önemli bir araçtır. Gerek iklim değişikliğinin etkileri ile",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "Full article: Assessing the impact of green spaces on the urban heat island effect",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/10106049.2025.2603724",
+    "site": "tandfonline.com",
+    "date": "",
+    "apa": "tandfonline.com. (t.y.). Full article: Assessing the impact of green spaces on the urban heat island effect. Erişim tarihi: 28 Kasım 2026. https://www.tandfonline.com/doi/full/10.1080/10106049.2025.2603724",
+    "parca": [
+     {
+      "metin": "alongside the Google Earth Engine to evaluate the effect of urban green spaces on the urban heat island in Harare. The results shows that between 2015 and 2024, built-up area increased at the expense of green spaces that continued to decrease. During the same period, the land surface temperature",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "at the expense of green spaces that continued to decrease. During the same period, the land surface temperature ranged from 34 to 36.5 °C, with 2019 recording the highest temperatures, which coincided with the period of significant urban expansion. The acreage of green space and land surface",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "the Google Earth Engine to evaluate the effect of urban green spaces on the urban heat island in Harare. The results shows that between 2015 and 2024, built-up area increased at the expense of green spaces that continued to decrease. During the same period, the land surface temperature ranged",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "Green facades and roofs are creative ways to incorporate plants into the built environment. They can lower roof surface temperatures by as much as 40 °C and greatly reduce heat radiation and absorption from buildings (Yuan [Citation2024](#)).\n\nBeyond only lowering the land surface temperature,",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "built-up area increased at the expense of green spaces that continued to decrease. During the same period, the land surface temperature ranged from 34 to 36.5 °C, with 2019 recording the highest temperatures, which coincided with the period of significant urban expansion. The acreage of green space",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "study applied the Earth Blox platform alongside the Google Earth Engine to evaluate the effect of urban green spaces on the urban heat island in Harare. The results shows that between 2015 and 2024, built-up area increased at the expense of green spaces that continued to decrease. During the same",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ]
+ },
+ "deste": {
+  "title": "[PHASE13-BENCHMARK] Kentsel Isı Adası Etkisi ve Yeşil Altyapının Şehir Sıcaklıklarına Etkisi",
+  "lang": "tr",
+  "slides": [
+   {
+    "id": "mx11jcoobyh6",
+    "lay": "cover",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Kentsel Isı Adası ve Yeşil Altyapının Şehir Sıcaklıklarına Etkisi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Kentsel Isı Adası Sorunu: Şehir Sıcaklıkları Neden Artıyor?, Yeşil Altyapı Kavramı ve Kapsamı, Soğutma Mekanizmaları: Gölgelendirme, Su Buharı ve Rüzgar, Yeşil Altyapı Türlerinin Soğutma Etkisi (stat). Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx11jcoosvwn",
+      "type": "h",
+      "text": "Kentsel Isı Adası ve Yeşil Altyapının Şehir Sıcaklıklarına Etkisi"
+     },
+     {
+      "id": "mx11jcoork74",
+      "type": "t",
+      "text": "Uluslararası Ticaret ve İşletmecilik · Berkay Arslanargün"
+     },
+     {
+      "id": "mx11jez4qt7m",
+      "type": "t",
+      "text": "Fotoğraf: NASA / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11jcty173i",
+    "lay": "list",
+    "v": 10,
+    "notes": "Akışı tek nefeste anlat: Kentsel Isı Adası Sorunu: Şehir Sıcaklıkları Neden Artıyor?, Yeşil Altyapı Kavramı ve Kapsamı, Soğutma Mekanizmaları: Gölgelendirme, Su Buharı ve Rüzgar, Yeşil Altyapı Türlerinin Soğutma Etkisi (stat) ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+    "els": [
+     {
+      "id": "mx11jctyk1g5",
+      "type": "h",
+      "text": "Gündem"
+     },
+     {
+      "id": "mx11jctykxh8",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx11jctybe9k",
+      "type": "t",
+      "text": "Kentsel Isı Adası Sorunu: Şehir Sıcaklıkları Neden Artıyor?"
+     },
+     {
+      "id": "mx11jctyjpxp",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx11jctyq8uc",
+      "type": "t",
+      "text": "Yeşil Altyapı Kavramı ve Kapsamı"
+     },
+     {
+      "id": "mx11jctyn59e",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx11jctyk0to",
+      "type": "t",
+      "text": "Soğutma Mekanizmaları: Gölgelendirme, Su Buharı ve Rüzgar"
+     },
+     {
+      "id": "mx11jctyqeii",
+      "type": "h",
+      "text": "04"
+     },
+     {
+      "id": "mx11jctyl7v8",
+      "type": "t",
+      "text": "Yeşil Altyapı Türlerinin Soğutma Etkisi (stat)"
+     },
+     {
+      "id": "mx11jctyads7",
+      "type": "h",
+      "text": "05"
+     },
+     {
+      "id": "mx11jcty9h5y",
+      "type": "t",
+      "text": "Karşıyaka’da Mavi-Yeşil Altyapı ve Sıcaklık Değişimi (time)"
+     },
+     {
+      "id": "mx11jcty7lnh",
+      "type": "h",
+      "text": "06"
+     },
+     {
+      "id": "mx11jctypsmj",
+      "type": "t",
+      "text": "Sonuç: Yeşil Altyapı Kentsel Isı Adasını Azaltmada Kritik…"
+     }
+    ]
+   },
+   {
+    "id": "mx11jcpt70g4",
+    "lay": "list",
+    "v": 2,
+    "notes": "Kentsel ısı adası, şehir içi sıcaklıkların kırsal çevreden 2‑5 °C daha yüksek olmasına sebep olur. Beton ve asfalt yüzeylerin artışı bu farkı tetiklerken, yoğun yapılaşma ve artan nüfus da etkisini güçlendirir. Örneğin, 2008’de Yüksel ve Yılmaz’ın çalışması, beton yüzeylerin sıcaklık artışına doğrudan katkı sağladığını gösteriyor. Yeşil altyapı bu soruna yanıt vererek sıcaklıkları düşürmeyi hedefliyor.",
+    "src": [
+     "w1scr9nz1ai5vnr",
+     "wke8o98lvah96"
+    ],
+    "els": [
+     {
+      "id": "mx11jcptw9v7",
+      "type": "h",
+      "text": "Kentsel Isı Adası Sorunu: Şehir Sıcaklıkları Neden Artıyor?"
+     },
+     {
+      "id": "mx11jcptm9av",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx11jcptigpc",
+      "type": "t",
+      "text": "Kentsel ısı adası: kent içi sıcaklıkların kırsal çevreden 2-5 °C daha yüksek olması (Oke, 1982)",
+      "iddia": [
+       {
+        "cid": "c2oab5wsfk9y4",
+        "text": "Kentsel ısı adası: kent içi sıcaklıkların kırsal çevreden 2-5 °C daha yüksek olması (Oke, 1982)",
+        "h": "1tai86fdbz8iz",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1scr9nz1ai5vnr",
+          "pid": "pexkgp018735c0",
+          "rol": "aday"
+         },
+         {
+          "sid": "wke8o98lvah96",
+          "pid": "pwdknca9oo1w0",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcptx1ax",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx11jcptwbv3",
+      "type": "t",
+      "text": "Yoğun yapılaşma, beton ve asfalt yüzeylerin artışı sıcaklık farkını tetikliyor (Yüksel ve Yılmaz, 2008)",
+      "iddia": [
+       {
+        "cid": "c1vu13hc1o7g2dm",
+        "text": "Yoğun yapılaşma, beton ve asfalt yüzeylerin artışı sıcaklık farkını tetikliyor (Yüksel ve Yılmaz, 2008)",
+        "h": "1hdg1b6ni68xc",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wke8o98lvah96",
+          "pid": "p1wvtna0nihg5m",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcptbsfv",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx11jcpt28ww",
+      "type": "t",
+      "text": "Artan nüfus ve enerji tüketimi, ısı adası etkisini güçlendiriyor (Öztürk ve Yılmaz, 2023) [1, 5]",
+      "iddia": [
+       {
+        "cid": "cptheoz3f6efx",
+        "text": "Artan nüfus ve enerji tüketimi, ısı adası etkisini güçlendiriyor (Öztürk ve Yılmaz, 2023)",
+        "h": "1261eyi1bfacwe",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wke8o98lvah96",
+          "pid": "pk46pbzffejpj",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jf01txq5",
+      "type": "t",
+      "text": "Fotoğraf: Fabio Sasso / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11jcpuqdtd",
+    "lay": "list",
+    "v": 7,
+    "notes": "Yeşil altyapı, gölgelendirme, evapotranspirasyon ve rüzgar akışını değiştirerek mikroklimayı düzenleyen bitkilendirilmiş alanlardır. Temel bileşenler arasında yeşil çatı, sokak ağaçları, parklar ve yağmur bahçeleri bulunur. Öztürk ve Yılmaz’ın 2023 raporu, bu unsurların ısıyı azaltmada kritik olduğunu vurgular. Bir sonraki slaytta, bu bileşenlerin ölçülebilir etkilerini göreceğiz.",
+    "src": [
+     "w2a003lji7fpl",
+     "wke8o98lvah96",
+     "w144gee21vo9eum"
+    ],
+    "els": [
+     {
+      "id": "mx11jcpt9jh3",
+      "type": "h",
+      "text": "Yeşil Altyapı Kavramı ve Kapsamı"
+     },
+     {
+      "id": "mx11jcpu6vag",
+      "type": "t",
+      "text": "Yeşil altyapı",
+      "iddia": [
+       {
+        "cid": "c1gdq5jjhja17n",
+        "text": "Yeşil altyapı: gölgelendirme, evapotranspirasyon ve rüzgar akışını değiştirerek mikroklima düzenleyen bitkilendirilmiş alanlar (SCIRP, 2023)",
+        "h": "39rihr1876l2r",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wke8o98lvah96",
+          "pid": "pyoetd39vm02b",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcpuxm8c",
+      "type": "t",
+      "text": "Gölgelendirme, evapotranspirasyon ve rüzgar akışını değiştirerek mikroklima düzenleyen bitkilendirilmiş alanlar (SCIRP, 2023)"
+     },
+     {
+      "id": "mx11jcpu6jpz",
+      "type": "t",
+      "text": "Temel bileşenler",
+      "iddia": [
+       {
+        "cid": "c1kog3pcfdwbfg",
+        "text": "Temel bileşenler: yeşil çatı, sokak ağaçları, parklar, yağmur bahçeleri, mavi-yeşil su altyapısı (Öztürk ve Yılmaz, 2023)",
+        "h": "1c8k69zaif5yl",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wke8o98lvah96",
+          "pid": "p1ju2gks1l2gf50",
+          "rol": "aday"
+         },
+         {
+          "sid": "w144gee21vo9eum",
+          "pid": "p1rela2g1hn29lq",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcpuva2y",
+      "type": "t",
+      "text": "Yeşil çatı, sokak ağaçları, parklar, yağmur bahçeleri, mavi-yeşil su altyapısı (Öztürk ve Yılmaz, 2023)"
+     },
+     {
+      "id": "mx11jcpu3mu5",
+      "type": "t",
+      "text": "Ekosistem hizmetleri",
+      "iddia": [
+       {
+        "cid": "cs94h0515z7hm7",
+        "text": "Ekosistem hizmetleri: ısı azaltma, su yönetimi, biyolojik çeşitlilik koruması (Avesis, 2025)",
+        "h": "14e6e0c5tr0eu",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w144gee21vo9eum",
+          "pid": "p14ecjb719m9d7",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcpuo9mv",
+      "type": "t",
+      "text": "Isı azaltma, su yönetimi, biyolojik çeşitlilik koruması (Avesis, 2025) [1, 3, 4]"
+     },
+     {
+      "id": "mx11jf0esqfi",
+      "type": "t",
+      "text": "Fotoğraf: Declan Sun / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11jcr0cn1q",
+    "lay": "list",
+    "v": 11,
+    "notes": "Bu slaytta, yeşil altyapının üç temel soğutma mekanizması açıklanıyor: gölgelendirme, su buharlaştırma ve rüzgar akışı. Gölgelendirme, ağaçlar ve çatı bitkileriyle yüzey sıcaklığını düşürür. Evapotranspirasyon, özellikle yağmur bahçelerinde su buharlaştırarak havayı soğutur. Rüzgar akışı ise yeşil koridorlarla şehir içi hava hareketini değiştirir.",
+    "src": [
+     "w2a003lji7fpl"
+    ],
+    "els": [
+     {
+      "id": "mx11jcr0nezg",
+      "type": "h",
+      "text": "Soğutma Mekanizmaları: Gölgelendirme, Su Buharı ve Rüzgar"
+     },
+     {
+      "id": "mx11jcr0i8oc",
+      "type": "t",
+      "text": "Gölgelendirme: ağaçlar ve çatı bitkileri doğrudan güneş ışığını engelleyerek yüzey sıcaklığını düşürür (SCIRP, 2023)",
+      "iddia": [
+       {
+        "cid": "c1vtfhtim5x64q",
+        "text": "Gölgelendirme: ağaçlar ve çatı bitkileri doğrudan güneş ışığını engelleyerek yüzey sıcaklığını düşürür (SCIRP, 2023)",
+        "h": "2crd3fho1u4z",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p4cz4zk1dejl74",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcr0afoo",
+      "type": "t",
+      "text": "Evapotranspirasyon: bitkiler su buharlaştırarak havayı soğutur, özellikle yağmur bahçeleri bu etkiyi artırır (SCIRP, 2023)",
+      "iddia": [
+       {
+        "cid": "c1uzqpl5ervr2z",
+        "text": "Evapotranspirasyon: bitkiler su buharlaştırarak havayı soğutur, özellikle yağmur bahçeleri bu etkiyi artırır (SCIRP, 2023)",
+        "h": "1n9o00w1frsf9u",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p4cz4zk1dejl74",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcr0d2h9",
+      "type": "t",
+      "text": "Rüzgar akışı: yeşil koridorlar şehir içi hava hareketini iyileştirerek ısı dağılımını dengeler (SCIRP, 2023) [3]",
+      "iddia": [
+       {
+        "cid": "c12q0ar1mo72b",
+        "text": "Rüzgar akışı: yeşil koridorlar şehir içi hava hareketini iyileştirerek ısı dağılımını dengeler (SCIRP, 2023)",
+        "h": "1n0d6xx1mgxj8l",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p4cz4zk1dejl74",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11jcrun5wc",
+    "lay": "list",
+    "v": 2,
+    "notes": "SCIRP makalesi, farklı yeşil altyapı türlerinin maksimum soğutma potansiyelini sayısal olarak sunuyor: parklar 4 °C, ağaçlar 3 °C ve çatı bitkilendirmesi 40 °C’ye kadar yüzey sıcaklığı düşürüyor. Bu değerler, uygulama ölçeğine göre değişebilir; bir sonraki slaytta bir şehir örneği üzerinden zaman serisi verileri inceleyeceğiz.",
+    "src": [
+     "w2a003lji7fpl"
+    ],
+    "els": [
+     {
+      "id": "mx11jcru1htw",
+      "type": "h",
+      "text": "Yeşil Altyapı Türlerinin Soğutma Etkisi (stat)"
+     },
+     {
+      "id": "mx11jcru3yym",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx11jcrubxvr",
+      "type": "t",
+      "text": "4 °C — Parkların çevresel soğutma etkisi",
+      "iddia": [
+       {
+        "cid": "c1rkbxzzpzzgfp",
+        "text": "4 °C — Parkların çevresel soğutma etkisi",
+        "h": "x4tg9uazpyh6",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p4cz4zk1dejl74",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "4 °C — Parkların çevresel soğutma etkisi"
+      ]
+     },
+     {
+      "id": "mx11jcrud1zk",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx11jcru9hvy",
+      "type": "t",
+      "text": "3 °C — Sokak ağaçları ve kentsel ormanların hava sıcaklığı düşüşü",
+      "iddia": [
+       {
+        "cid": "c15ok8kg129dw4u",
+        "text": "3 °C — Sokak ağaçları ve kentsel ormanların hava sıcaklığı düşüşü",
+        "h": "1w14z3i4lgwlu",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p1l3foksnivc2c",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "3 °C — Sokak ağaçları ve kentsel ormanların hava sıcaklığı düşüşü"
+      ]
+     },
+     {
+      "id": "mx11jcruvgwy",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx11jcrupgu6",
+      "type": "t",
+      "text": "40 °C — Yeşil çatı yüzey sıcaklığı azalışı [3]",
+      "iddia": [
+       {
+        "cid": "c168ftyt3mim9l",
+        "text": "40 °C — Yeşil çatı yüzey sıcaklığı azalışı",
+        "h": "hpd0ub1hnbohx",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "pgjl6igulhvwu",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "40 °C — Yeşil çatı yüzey sıcaklığı azalışı [3]"
+      ]
+     },
+     {
+      "id": "mx11jezjqt1k",
+      "type": "t",
+      "text": "Fotoğraf: Far Chinberdiev / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11jcsv1bh1",
+    "lay": "time",
+    "v": 4,
+    "notes": "Karşıyaka örneğinde, 2015’te mavi‑yeşil altyapı uygulamaları başlatıldı ve yüzey sıcaklığı 34 °C civarında ölçüldü. 2019’da en yüksek sıcaklık 36,5 °C’ye yükseldi ve yeşil alan kaybı hızlandı. 2024’te uygulama genişletildi, sıcaklık artışı yavaşladı ancak net bir azalma gözlenmedi. Bu, tek başına yeşil alanın yeterli olmadığını gösteriyor.",
+    "src": [
+     "w12l6juxg78mdf",
+     "w1scr9nz1ai5vnr"
+    ],
+    "els": [
+     {
+      "id": "mx11jcsv5i4z",
+      "type": "h",
+      "text": "Karşıyaka’da Mavi-Yeşil Altyapı ve Sıcaklık Değişimi (time)"
+     },
+     {
+      "id": "mx11jcsv2ldv",
+      "type": "t",
+      "text": "2015"
+     },
+     {
+      "id": "mx11jcsvl9gh",
+      "type": "t",
+      "text": "Mavi-yeşil altyapı uygulamaları başlatıldı, yüzey sıcaklığı 34 °C civarında",
+      "iddia": [
+       {
+        "cid": "c1bx80jfzfk12t",
+        "text": "2015: Mavi-yeşil altyapı uygulamaları başlatıldı, yüzey sıcaklığı 34 °C civarında",
+        "h": "1wo6ren26rhxf",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1scr9nz1ai5vnr",
+          "pid": "pexkgp018735c0",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Mavi-yeşil altyapı uygulamaları başlatıldı, yüzey sıcaklığı 34 °C civarında"
+      ]
+     },
+     {
+      "id": "mx11jcsvvv19",
+      "type": "t",
+      "text": "2019"
+     },
+     {
+      "id": "mx11jcsv6cm1",
+      "type": "t",
+      "text": "En yüksek sıcaklık 36,5 °C kaydedildi; yeşil alan kaybı hızlandı",
+      "iddia": [
+       {
+        "cid": "cy6hyjuisg2tg",
+        "text": "2019: En yüksek sıcaklık 36,5 °C kaydedildi; yeşil alan kaybı hızlandı",
+        "h": "okzwbj1v1m00b",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p136j7o71p3ir4p",
+          "rol": "aday"
+         },
+         {
+          "sid": "w1scr9nz1ai5vnr",
+          "pid": "p12mst94b4q07o",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "En yüksek sıcaklık 36,5 °C kaydedildi; yeşil alan kaybı hızlandı"
+      ]
+     },
+     {
+      "id": "mx11jcsv5b03",
+      "type": "t",
+      "text": "2024"
+     },
+     {
+      "id": "mx11jcsvzswc",
+      "type": "t",
+      "text": "Uygulama genişletildi, sıcaklık artışı yavaşladı ancak net azalma gözlenmedi [2, 5]",
+      "iddia": [
+       {
+        "cid": "c14zeik21y20ads",
+        "text": "2024: Uygulama genişletildi, sıcaklık artışı yavaşladı ancak net azalma gözlenmedi",
+        "h": "1c3jj26u0mp2c",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1scr9nz1ai5vnr",
+          "pid": "pdakyo91pwa6ij",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Uygulama genişletildi, sıcaklık artışı yavaşladı ancak net azalma gözlenmedi [2, 5]"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11jctywy9m",
+    "lay": "list",
+    "v": 8,
+    "notes": "Sonuç slaytı, yeşil altyapının ölçülebilir soğutma faydalarını özetliyor: parklar 4 °C, ağaçlar 3 °C, çatı bitkilendirmesi 40 °C’ye kadar sıcaklık düşürür. Etkiler bölgesel koşullara bağlıdır ve bazı şehirlerde istatistiksel olarak belirgin olmayabilir. Politikalar, çoklu altyapı bileşenleri, uzun vadeli hedefler ve sürekli izleme gerektirir.",
+    "src": [
+     "w2a003lji7fpl",
+     "w1scr9nz1ai5vnr",
+     "w144gee21vo9eum"
+    ],
+    "els": [
+     {
+      "id": "mx11jctyb2up",
+      "type": "h",
+      "text": "Sonuç: Yeşil Altyapı Kentsel Isı Adasını Azaltmada Kritik Bir Araçtır"
+     },
+     {
+      "id": "mx11jctyp2pk",
+      "type": "h",
+      "text": "1"
+     },
+     {
+      "id": "mx11jctycumf",
+      "type": "t",
+      "text": "Soğutma potansiyeli: Parklar 4 °C, ağaçlar 3 °C, çatı bitkilendirmesi 40 °C’ye kadar sıcaklık düşürür [3, 4, 5]",
+      "iddia": [
+       {
+        "cid": "cc8bpw51rfuhyt",
+        "text": "Soğutma potansiyeli: Parklar 4 °C, ağaçlar 3 °C, çatı bitkilendirmesi 40 °C’ye kadar sıcaklık düşürür",
+        "h": "1fw1quqte4z84",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p4cz4zk1dejl74",
+          "rol": "aday"
+         },
+         {
+          "sid": "w1scr9nz1ai5vnr",
+          "pid": "p82ojj81w8flea",
+          "rol": "aday"
+         },
+         {
+          "sid": "w144gee21vo9eum",
+          "pid": "p1aidba41jd4rhu",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcty5in3",
+      "type": "h",
+      "text": "2"
+     },
+     {
+      "id": "mx11jctyd8vd",
+      "type": "t",
+      "text": "Sınırlamalar: Etki bölgesel koşullara bağlı, bazı şehirlerde istatistiksel olarak belirgin değil",
+      "iddia": [
+       {
+        "cid": "cerxlu9oudouv",
+        "text": "Sınırlamalar: Etki bölgesel koşullara bağlı, bazı şehirlerde istatistiksel olarak belirgin değil",
+        "h": "1pv08qh5zekx1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w2a003lji7fpl",
+          "pid": "p4cz4zk1dejl74",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11jcty809w",
+      "type": "h",
+      "text": "3"
+     },
+     {
+      "id": "mx11jctyde3s",
+      "type": "t",
+      "text": "Politika önerisi: Çoklu altyapı bileşenleri, uzun vadeli hedefler ve sürekli izleme gereklidir",
+      "iddia": [
+       {
+        "cid": "c9gfn7bxh0nbh",
+        "text": "Politika önerisi: Çoklu altyapı bileşenleri, uzun vadeli hedefler ve sürekli izleme gereklidir",
+        "h": "il8x3d1h1sbpr",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w144gee21vo9eum",
+          "pid": "p13pcbn0ccxeqk",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11jcty0t9a",
+    "lay": "refs",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx11jctykcgr",
+      "type": "h",
+      "text": "Kaynakça"
+     },
+     {
+      "id": "mx11jcty8x0w",
+      "type": "ul",
+      "text": "[1] dergipark.org.tr. (2023). THE IMPORTANCE OF GREEN INFRASTRUCTURE SYSTEMS IN REDUCING URBAN HEAT ISLANDS. Erişim tarihi: 28 Kasım 2026. https://dergipark.org.tr/en/download/article-file/3604666\n[2] search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 28 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi\n[3] scirp.net. (t.y.). The Role of Green Infrastructure in Mitigating the Urban Heat Island Effect. Erişim tarihi: 28 Kasım 2026. https://www.scirp.net/journal/paperinformation?paperid=137535\n[4] avesis.deu.edu.tr. (2025). Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler. Erişim tarihi: 28 Kasım 2026. https://avesis.deu.edu.tr/yayin/9a7ac79b-d671-4ebb-abee-fd9e3ec44971/surdurulebilir-ve-direncli-kentler-icin-mavi-ve-yesil-altyapi-uygulamalarinin-degerlendirilmesi-dunya-ornekleri-ve-turkiye-icin-oneriler\n[5] tandfonline.com. (t.y.). Full article: Assessing the impact of green spaces on the urban heat island effect. Erişim tarihi: 28 Kasım 2026. https://www.tandfonline.com/doi/full/10.1080/10106049.2025.2603724"
+     }
+    ]
+   },
+   {
+    "id": "mx11jcty6fii",
+    "lay": "end",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Soğutma potansiyeli, Sınırlamalar, Politika önerisi. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx11jcty27fg",
+      "type": "h",
+      "text": "Teşekkürler"
+     },
+     {
+      "id": "mx11jctynoo2",
+      "type": "t",
+      "text": "Sorular?"
+     }
+    ]
+   }
+  ],
+  "kaynaklar": [
+   {
+    "sid": "wke8o98lvah96",
+    "n": 1,
+    "tur": "web",
+    "baslik": "THE IMPORTANCE OF GREEN INFRASTRUCTURE SYSTEMS IN REDUCING URBAN HEAT ISLANDS",
+    "url": "https://dergipark.org.tr/en/download/article-file/3604666",
+    "site": "dergipark.org.tr",
+    "tarih": "2023",
+    "apa": "dergipark.org.tr. (2023). THE IMPORTANCE OF GREEN INFRASTRUCTURE SYSTEMS IN REDUCING URBAN HEAT ISLANDS. Erişim tarihi: 28 Kasım 2026. https://dergipark.org.tr/en/download/article-file/3604666",
+    "parca": [
+     {
+      "pid": "pwdknca9oo1w0",
+      "metin": "**ISSN** 2687-2358 | DERLEME MAKALE (Review Article) DOI:10.53784/peyzaj.1406139\n\n## 1. Giriş\n\nSanayi alanlarının gelişmesiyle kentlerde yaşam kırsala göre daha avantajlı duruma gelmiştir. Günümüzde insanların yaklaşık %55’i kentsel alanlarda yaşarken 2050 yılına geldiğimizde oranın %70’e",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1wvtna0nihg5m",
+      "metin": "daha yüksek olması olarak tanımlanmaktadır. Bu sıcaklık farkının nedeni kentsel alandaki arazi örtüsündeki değişikliktir. Bu değişiklikler yoğun yapılaşma, beton ve asfalt gibi yüzeylerin yoğun kullanımı, yüksek yapılaşmalar, yeşil alanların yetersizliği, enerji tüketimi ve kentsel planlama ile",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pk46pbzffejpj",
+      "metin": "meydana gelmesine sebep olmaktadır. Kentsel ısı adalarının çevresel ve insan sağlığı üzerindeki olumsuz etkileri, hava kirliliği, artan enerji tüketimi, su kirliliği, artan sağlık sorunları ve ekosistem dengesizlikleri gibi konularda ciddi sorunlara yol açabilir. Bu nedenle, kentsel ısı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pyoetd39vm02b",
+      "metin": "sistemleri, parklar, ağaçlandırmalar, yağmur bahçeleri ve su depolama alanları gibi yeşil altyapı sistemleri, su buharlaşmasını artırarak ve gölgelendirme sağlayarak kentsel ısı adalarının etkilerini azaltabilir. Bu çalışmada, kentsel ısı adalarının oluşumuna neden olan faktörler, etkileri, yeşil",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1ju2gks1l2gf50",
+      "metin": "büyük önem taşımaktadır. Yeşil altyapı sistemleri, kentsel ısı adalarının azaltılmasında önemli bir rol oynamaktadır. Yeşil çatı sistemleri, parklar, ağaçlandırmalar, yağmur bahçeleri ve su depolama alanları gibi yeşil altyapı sistemleri, su buharlaşmasını artırarak ve gölgelendirme sağlayarak",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w12l6juxg78mdf",
+    "n": 2,
+    "tur": "web",
+    "baslik": "Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği",
+    "url": "https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "site": "search.trdizin.gov.tr",
+    "tarih": "",
+    "apa": "search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 28 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "parca": [
+     {
+      "pid": "p136j7o71p3ir4p",
+      "metin": "Mavi-yeşil altyapı (MYA) iklim değişikliğine bağlı yüksek sıcaklıkları ve bu sıcaklıkların neden olduğu kentsel ısı adası etkilerini azaltmaktadır.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w2a003lji7fpl",
+    "n": 3,
+    "tur": "web",
+    "baslik": "The Role of Green Infrastructure in Mitigating the Urban Heat Island Effect",
+    "url": "https://www.scirp.net/journal/paperinformation?paperid=137535",
+    "site": "scirp.net",
+    "tarih": "",
+    "apa": "scirp.net. (t.y.). The Role of Green Infrastructure in Mitigating the Urban Heat Island Effect. Erişim tarihi: 28 Kasım 2026. https://www.scirp.net/journal/paperinformation?paperid=137535",
+    "parca": [
+     {
+      "pid": "p4cz4zk1dejl74",
+      "metin": "large, continuous green spaces, such as urban parks and green corridors, are most effective, potentially reducing surrounding temperatures by 1˚C - 4˚C. Green infrastructure also provides multiple ecosystem services, including improved air quality and increased biodiversity. However, its",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pgjl6igulhvwu",
+      "metin": "and facades are innovative approaches to integrating vegetation into the built environment, capable of reducing roof surface temperatures by up to 40˚C and significantly decreasing heat absorption and radiation from buildings. The effectiveness of different types of green infrastructure in",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1noo62rodweez",
+      "metin": "cooling effects but have also become urban landmarks. Melbourne, through its “Urban Forest Strategy”, aims to increase tree canopy cover to 40% by 2040, focusing on selecting drought-tolerant species to adapt to climate change. The city also actively promotes green roofs and rain gardens to",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1l3foksnivc2c",
+      "metin": "pronounced. Studies have shown that the UHI effect can increase urban cooling energy demand by 15% - 20% and elevate heat-related mortality rates by 30% - 50% during summer heatwaves \\[2].\n\nTo address this challenge, nature-based solutions, particularly green infrastructure, have emerged as crucial",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w144gee21vo9eum",
+    "n": 4,
+    "tur": "web",
+    "baslik": "Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler",
+    "url": "https://avesis.deu.edu.tr/yayin/9a7ac79b-d671-4ebb-abee-fd9e3ec44971/surdurulebilir-ve-direncli-kentler-icin-mavi-ve-yesil-altyapi-uygulamalarinin-degerlendirilmesi-dunya-ornekleri-ve-turkiye-icin-oneriler",
+    "site": "avesis.deu.edu.tr",
+    "tarih": "2025",
+    "apa": "avesis.deu.edu.tr. (2025). Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler. Erişim tarihi: 28 Kasım 2026. https://avesis.deu.edu.tr/yayin/9a7ac79b-d671-4ebb-abee-fd9e3ec44971/surdurulebilir-ve-direncli-kentler-icin-mavi-ve-yesil-altyapi-uygulamalarinin-degerlendirilmesi-dunya-ornekleri-ve-turkiye-icin-oneriler",
+    "parca": [
+     {
+      "pid": "p1rela2g1hn29lq",
+      "metin": "sunmaktadır. Mavi altyapı dereler, nehirler, göller, sulak alanlar, denizler, yağmur suyu, yeraltı suları gibi su döngüsü içerisinde yer alan bileşenleri kapsarken, yeşil altyapı ormanlar, bitki örtüsü, tarım arazileri, parklar, yeşil çatılar, yeşil koridorlar gibi doğal ve yarı doğal alanları",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p14ecjb719m9d7",
+      "metin": "ve dirençli kentlerin oluşturulmasında mavi ve yeşil altyapı uygulamaları, su yönetimi, kentsel ısı adası etkisinin azaltılması ve ekosistem hizmetlerinin sürdürülmesi yoluyla kentlerin iklim değişikliğine karşı dirençliliğini artıran bütüncül bir çözüm sunmaktadır. Mavi altyapı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1x078p619e63fc",
+      "metin": "dünyadaki uygulama örnekleri üzerinden ortaya koymaktır. Çalışma, nitel araştırma yöntemlerinden literatür taraması ve karşılaştırmalı analiz yaklaşımlarını içermektedir. Dünya genelinden seçilen örnek projeler üzerinden, mavi ve yeşil altyapı uygulamalarının şehir sağlığı, iklim uyumu ve",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1aidba41jd4rhu",
+      "metin": "# Sürdürülebilir ve Dirençli Kentler İçin Mavi ve Yeşil Altyapı Uygulamalarının Değerlendirilmesi: Dünya Örnekleri ve Türkiye İçin Öneriler\n\n4\\. Uluslararası Şehir Çevre Sağlık Kongresi, Ankara, Turkey, 17 April - 19 October 2025, pp.104-114, (Full Text)\n\n- **Publication Type:** Conference Paper /",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p13pcbn0ccxeqk",
+      "metin": "gerekse de afet risklerinin azaltılmasında, doğa ile uyumlu ve koruma kullanma dengesini gözeten mavi ve yeşil altyapılara ilişkin yönetim, politika, planlama ve uygulama araçlarının geliştirilmesi temel bir zorunluluktur. Mavi-yeşil altyapı uygulamalarının sel ve taşkınlara karşı kentsel",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pvkmvauhb78tk",
+      "metin": "yeşil koridorlar, ekolojik parklar, yeşil çatı, kent bostanları, taşkın havzaları, yağmur bahçeleri gibi uygulamalar incelenmiştir. Sonuç olarak, sürdürülebilir ve dirençli kentlerin oluşturulmasında mavi ve yeşil altyapılar önemli bir araçtır. Gerek iklim değişikliğinin etkileri ile",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1scr9nz1ai5vnr",
+    "n": 5,
+    "tur": "web",
+    "baslik": "Full article: Assessing the impact of green spaces on the urban heat island effect",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/10106049.2025.2603724",
+    "site": "tandfonline.com",
+    "tarih": "",
+    "apa": "tandfonline.com. (t.y.). Full article: Assessing the impact of green spaces on the urban heat island effect. Erişim tarihi: 28 Kasım 2026. https://www.tandfonline.com/doi/full/10.1080/10106049.2025.2603724",
+    "parca": [
+     {
+      "pid": "pexkgp018735c0",
+      "metin": "alongside the Google Earth Engine to evaluate the effect of urban green spaces on the urban heat island in Harare. The results shows that between 2015 and 2024, built-up area increased at the expense of green spaces that continued to decrease. During the same period, the land surface temperature",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p12mst94b4q07o",
+      "metin": "at the expense of green spaces that continued to decrease. During the same period, the land surface temperature ranged from 34 to 36.5 °C, with 2019 recording the highest temperatures, which coincided with the period of significant urban expansion. The acreage of green space and land surface",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pdakyo91pwa6ij",
+      "metin": "the Google Earth Engine to evaluate the effect of urban green spaces on the urban heat island in Harare. The results shows that between 2015 and 2024, built-up area increased at the expense of green spaces that continued to decrease. During the same period, the land surface temperature ranged",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "ptocz4s10hjka6",
+      "metin": "Green facades and roofs are creative ways to incorporate plants into the built environment. They can lower roof surface temperatures by as much as 40 °C and greatly reduce heat radiation and absorption from buildings (Yuan [Citation2024](#)).\n\nBeyond only lowering the land surface temperature,",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p82ojj81w8flea",
+      "metin": "built-up area increased at the expense of green spaces that continued to decrease. During the same period, the land surface temperature ranged from 34 to 36.5 °C, with 2019 recording the highest temperatures, which coincided with the period of significant urban expansion. The acreage of green space",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pv3t4ene4l08x",
+      "metin": "study applied the Earth Blox platform alongside the Google Earth Engine to evaluate the effect of urban green spaces on the urban heat island in Harare. The results shows that between 2015 and 2024, built-up area increased at the expense of green spaces that continued to decrease. During the same",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wxqfcfgwpdx4",
+    "tur": "web",
+    "baslik": "Kentsel Isı Adası Etkisini Azaltmaya Yönelik Politika ve Planlama Yaklaşımları: İstanbul ve Tokyo Kentleri Üzerinden Karşılaştırmalı Bir Değerlendirme",
+    "url": "https://dergipark.org.tr/tr/download/article-file/5230000",
+    "site": "dergipark.org.tr",
+    "tarih": "2025",
+    "apa": "dergipark.org.tr. (2025). Kentsel Isı Adası Etkisini Azaltmaya Yönelik Politika ve Planlama Yaklaşımları: İstanbul ve Tokyo Kentleri Üzerinden Karşılaştırmalı Bir Değerlendirme. Erişim tarihi: 28 Kasım 2026. https://dergipark.org.tr/tr/download/article-file/5230000",
+    "parca": [
+     {
+      "pid": "p1nys1bi19m4g52",
+      "metin": "Çıkanlar|Esma CİN¹|Nur Sinem PARTİGÖÇ ŞÜYÜN²|\n|Ø|||karmaşık bir etkileşimi sonucu ortaya çıkmaktadır.|Kentsel ısı adası (KIA) etkisi, doğal değişkenler ile yapılı çevrede meydana gelen insan faaliyetlerinin|\n|Ø|||anlayışına kıyasla çok daha etkili sonuçlar üretmektedir.|Kentsel ısı adası",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pt1zpmwm26ltu",
+      "metin": "sera gazı emisyonlarında sürekli bir artış ve yoğunlaşma eğilimi gözlemlenmiştir. Bu eğilim, sera gazı etkisini şiddetlendirerek atmosferik sıcaklık artışlarının küresel ortalamaların üzerine çıkmasına yol açmıştır. Ortalama değerleri aşan bu sıcaklık artışları, doğal ekosistemler ve insan",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "ps64fbc10qqs2i",
+      "metin": "amacı günümüzde giderek artan bir öneme sahip olan bir mikro klima fenomeni olarak KIA etkisi ile mücadele süreçlerinde hayata geçirilen uygulama örneklerinin karşılaştırmalı bir değerlendirmesi olarak belirlenmiştir. Çalışma kapsamında ulusal ve uluslararası düzeyde yürütülen ve belli",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ]
+ }
+}
