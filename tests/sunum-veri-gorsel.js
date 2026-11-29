@@ -249,6 +249,117 @@ test('B11 kaynak sözleşmesi: sunucu TB_SUTUN 6 / TB_SATIR 8 = istemci TB_SATIR
   assert.match(ink, /p0 \+= typeof vgBulgu === 'function' \? vgBulgu\(d, out\.bulgu\) : 0;/);
 });
 
+/* ---------- D: #71-R1 çok serili grafikte her seri ayrı denetlenir ---------- */
+const NOT4 = 'Yalnız Q1-Q4: gelir USD 240/275/310/360; gider USD 200/210/220/230; cac USD 300/276/270/250; ltv USD 900/980/1080/1185';
+const S4 = [['Gelir', [240, 275, 310, 360]], ['Gider', [200, 210, 220, 230]], ['CAC', [300, 276, 270, 250]], ['LTV', [900, 980, 1080, 1185]]];
+/* çok serili grafik: data = ilk seri (sunucu seriesOf / chartEl gibi); f ile seriler bozulur */
+const cok = (ss, f, ek) => { const S = kopya(ss).map(([ad, d, b]) => ({ ad, birim: b || 'USD', data: d })); if (f) f(S);
+  return graf(Object.assign({ type: 'bar', labels: ['Q1', 'Q2', 'Q3', 'Q4'], unit: 'USD', name: S[0].ad, data: S[0].data.slice(), series: S }, ek || {})); };
+const tum = (d) => { const b = [], p0 = K.bvBulgu(d, b) + K.kbBulgu(d, b) + K.vgBulgu(d, b); return { p0, b, kod: (c) => b.filter((z) => z.code === c), at: b.map((z) => z.severity[0] + ':' + z.code + '@' + z.slide + ' ' + (z.why || '')) }; };
+const dd = (el, not, ekEls, ek) => mini([baslik('Birim ekonomisi (USD)')].concat(ekEls || [], [el]), not || NOT4, ek);
+const RV = ['SERIES_VALUE_CHANGED', 'DATA_TABLE_INCOMPLETE', 'METRIC_MISLABELED', 'UNIT_CHANGED', 'ZERO_FOR_MISSING', 'UNSUPPORTED_NUMERIC_CLAIM', 'VISUAL_DATA_MISMATCH', 'SYNTHETIC_CITED', 'USER_DATA_CITED', 'MIXED_UNIT_AXIS', 'AXIS_UNIT_MISSING'];
+const temiz = (r, ad) => assert.deepEqual(r.b.filter((z) => RV.includes(z.code)).map((z) => z.code), [], ad + ': ' + r.at.join(' | '));
+
+test('D1 (R1) tek serili grafik değişmedi: doğru seri bulgusuz; değer/dönem hatası eski iletiyle; benchmark destelerinde kod listesi aynı', () => {
+  const tek = (data, lab) => mini([baslik('Gelir (USD)'), graf({ type: 'bar', labels: lab || ['Q1', 'Q2', 'Q3', 'Q4'], data })], NOT4);
+  temiz(tum(tek([240, 275, 310, 360])), 'doğru');
+  const v = tum(tek([240, 275, 999, 360])); assert.deepEqual(v.kod('SERIES_VALUE_CHANGED').map((z) => z.why), ['gelir Q3: grafikte 999, verilen 310']); assert.equal(v.p0, 1);
+  const q = tum(tek([240, 275, null, 360])); assert.deepEqual(q.kod('DATA_TABLE_INCOMPLETE').map((z) => z.why), ['grafikte Q3 yok (GELIR)']);
+  /* önceki sürümle (git HEAD, R1 öncesi) karşılaştırıldı: 6 fixture + 6 tek seri vakada bulgular birebir (rapor §4) */
+  const L = { A: 'SECTION_DROPPED,UNSUPPORTED_NUMERIC_CLAIM,UNSUPPORTED_NUMERIC_CLAIM,CALCULATION_MISMATCH', B: 'SECTION_DROPPED,NOTES_FACT_CONFLICT,SERIES_PERIOD_MISSING,UNSUPPORTED_NUMERIC_CLAIM,SERIES_PERIOD_MISSING,UNSUPPORTED_NUMERIC_CLAIM,REQUESTED_SOURCE_MISSING', C: 'SECTION_DROPPED,DATA_TABLE_INCOMPLETE,CLAIM_SCOPE_TOO_BROAD' };
+  ['A', 'B', 'C'].forEach((k) => assert.equal(tum(fx(k)).b.map((z) => z.code).join(','), L[k], k));
+});
+
+test('D2 (R1) iki seri: yalnız ikinci serinin değeri değişti → SERIES_VALUE_CHANGED (P0) ikinci seriyi adıyla söyler; ilk seri doğru diye geçmez', () => {
+  const r = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].data[1] = 215; })));
+  const z = r.kod('SERIES_VALUE_CHANGED'); assert.equal(z.length, 1, r.at.join(' | ')); assert.equal(z[0].severity, 'error'); assert.equal(z[0].why, 'gider Q2: grafikte 215, verilen 210'); assert.ok(r.p0 >= 1);
+  /* R1 öncesi: kbNoktalar yalnız c.data (ilk seri) okuyordu ve başlıktaki iki ad (gelir+gider değil) seriAd'ı boşaltıyordu → bulgu yoktu */
+});
+
+test('D3 (R1) ikinci seri dönem kaybeder (null ya da kısa veri) → DATA_TABLE_INCOMPLETE yalnız o seri için', () => {
+  const a = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].data[2] = null; })));
+  assert.deepEqual(a.kod('DATA_TABLE_INCOMPLETE').map((z) => z.why), ['grafikte Q3 yok (GIDER)'], a.at.join(' | '));
+  const b = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].data = S[1].data.slice(0, 3); })));
+  assert.deepEqual(b.kod('DATA_TABLE_INCOMPLETE').map((z) => z.why), ['grafikte Q4 yok (GIDER)'], b.at.join(' | '));
+  assert.equal(b.kod('SERIES_VALUE_CHANGED').length, 0, 'kalan değerler doğru');
+  /* eklenen dönem: talimatta Q4 yok, grafik uydurmuş → uyarı (belirsiz: seri Q2'den başlıyor olabilir) */
+  const c = tum(dd(cok([['Gelir', [240, 275, 310, 360]], ['Gider', [200, 210, 220, 230]]]), 'Yalnız Q1-Q4: gelir USD 240/275/310/360; gider USD 200/210/220'));
+  const u = c.kod('UNSUPPORTED_NUMERIC_CLAIM'); assert.equal(u.length, 1, c.at.join(' | ')); assert.equal(u[0].severity, 'warning'); assert.match(u[0].why, /^gider Q4: grafikte 230, talimatta bu dönem için değer yok/);
+});
+
+test('D4 (R1) ikinci seride null→0: verisi olmayan dönem 0 → ZERO_FOR_MISSING tek bulgu (#69 + #71 yinelenmez); verilen değer 0 olursa SERIES_VALUE_CHANGED', () => {
+  const N3 = 'Yalnız Q1-Q4: gelir USD 240/275/310/360; gider USD 200/210/220';
+  const a = tum(dd(cok([['Gelir', [240, 275, 310, 360]], ['Gider', [200, 210, 220, 0]]]), N3, [{ id: 't', type: 't', text: 'Q4 gider verisi yok.' }]));
+  const z = a.kod('ZERO_FOR_MISSING'); assert.equal(z.length, 1, a.at.join(' | ')); assert.match(z[0].why, /gider Q4: grafikte 0/); assert.equal(z[0].severity, 'warning');
+  /* yalnız #71 yolu (talimatta seri yok, metin "veri yok" diyor): ikinci seri de taranır, gerekçede serinin adı */
+  const v = bul(K.vgBulgu, dd(cok([['Gelir', [240, 275, 310, 360]], ['Gider', [200, 210, 220, 0]]]), '', [{ id: 't', type: 't', text: 'Q4 gider verisi yok.' }]));
+  assert.deepEqual(v.kod('ZERO_FOR_MISSING').map((x) => x.why), ['Gider Q4: grafikte 0, destede "veri yok"']);
+  const b = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].data[3] = 0; })));
+  assert.deepEqual(b.kod('SERIES_VALUE_CHANGED').map((x) => x.why), ['gider Q4: grafikte 0, verilen 230'], b.at.join(' | '));
+});
+
+test('D5 (R1) ikinci seri yanlış birim → UNIT_CHANGED (P0); "bin" düşmüş ama değerler ×1000 ise bulgu yok; tanınmayan birim karşılaştırılmaz', () => {
+  const a = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].birim = '%'; })));
+  assert.deepEqual(a.kod('UNIT_CHANGED').map((z) => z.why), ['gider: grafikte “%”, verilen “USD”'], a.at.join(' | ')); assert.equal(a.kod('UNIT_CHANGED')[0].severity, 'error');
+  const b = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].birim = 'bin USD'; }))); assert.equal(b.kod('UNIT_CHANGED').length, 1, '×1000 iddiası: ' + b.at.join(' | '));
+  const NB = 'Yalnız Q1-Q4: gelir bin USD 240/275/310/360; gider bin USD 200/210/220/230';
+  const c = tum(dd(cok([['Gelir', [240, 275, 310, 360], 'bin USD'], ['Gider', [200000, 210000, 220000, 230000], 'USD']], null, { unit: 'bin USD' }), NB));
+  assert.equal(c.kod('UNIT_CHANGED').length + c.kod('SERIES_VALUE_CHANGED').length, 0, 'USD ×1000 = bin USD: ' + c.at.join(' | '));
+  const d = tum(dd(cok([['Gelir', [240, 275, 310, 360], 'bin USD'], ['Gider', [200, 210, 220, 230], 'USD']], null, { unit: 'bin USD' }), NB));
+  assert.deepEqual(d.kod('UNIT_CHANGED').map((z) => z.why), ['gider: grafikte “USD”, verilen “bin USD”'], d.at.join(' | '));
+  const e = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].birim = 'adet'; }))); assert.equal(e.kod('UNIT_CHANGED').length, 0, 'tanınmayan birim → karşılaştırma yok');
+});
+
+test('D6 (R1) dört seri: her seri ayrı denetlenir (yalnız k. seri bozulunca bulgu yalnız onu söyler); karışan seri METRIC_MISLABELED; sırasız dönem uyarı', () => {
+  const ad = ['gelir', 'gider', 'cac', 'ltv'];
+  for (let k = 0; k < 4; k++) {
+    const r = tum(dd(cok(S4, (S) => { S[k].data[k] += 7; if (k === 0) { /* data = ilk seri */ } })));
+    const z = r.kod('SERIES_VALUE_CHANGED'); assert.equal(z.length, 1, k + ': ' + r.at.join(' | '));
+    assert.ok(z[0].why.startsWith(ad[k] + ' Q' + (k + 1) + ':'), z[0].why); ad.filter((a, j) => j !== k).forEach((a) => assert.ok(!z[0].why.includes(a + ' Q'), a));
+  }
+  const hep = tum(dd(cok(S4, (S) => S.forEach((x, k) => { x.data[k] += 7; })))).kod('SERIES_VALUE_CHANGED');
+  assert.equal(hep.length, 1, 'öğe başına kod bir kez'); assert.deepEqual(hep[0].why.split('; ').map((w) => w.split(' ')[0]), ad, hep[0].why);
+  /* ilk seri c.data'dan da okunur: c.data bozuk, series[0] doğru → yine bulgu yok değil, seri verisi esas */
+  const m = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].data = S4[0][1].slice(); })));
+  assert.deepEqual(m.kod('METRIC_MISLABELED').map((z) => z.why), ['grafikte “Gider” serisi gelir değerlerini taşıyor'], m.at.join(' | ')); assert.equal(m.kod('SERIES_VALUE_CHANGED').length, 0, 'karışma ayrı söylenir');
+  const sir = (d) => cok(S4.slice(0, 2), (S) => S.forEach((x) => { x.data = [0, 2, 1, 3].map((j) => x.data[j]); }), { labels: ['Q1', 'Q3', 'Q2', 'Q4'] });
+  const o = tum(dd(sir())); assert.equal(o.kod('SERIES_VALUE_CHANGED').length, 0, 'değerler dönemleriyle doğru'); assert.deepEqual(o.kod('VISUAL_DATA_MISMATCH').map((z) => [z.severity, z.why]), [['warning', 'grafik dönemleri sırasız: Q1, Q3, Q2, Q4']]);
+  const p = tum(dd(cok(S4.slice(0, 2), null, { labels: ['Q1', 'Q3', 'Q2', 'Q4'] }))); assert.ok(p.kod('SERIES_VALUE_CHANGED').length === 1, 'konumla eşlenmiş değer dönemle tutmaz: ' + p.at.join(' | '));
+});
+
+test('D7 (R1) bütün seriler doğru → yanlış pozitif yok; kullanıcı serisi olmayan / adı tam tutmayan ("Hedef CAC") seri denetlenmez; köken: sentetik atıf, kullanıcı verisine atıf', () => {
+  temiz(tum(dd(cok(S4.slice(0, 2)))), '2 seri');
+  temiz(tum(dd(cok(S4))), '4 seri');
+  temiz(tum(dd(cok([['Gelir (USD)', [240, 275, 310, 360]], ['Gider (USD)', [200, 210, 220, 230]]]))), 'adda birim parantezi');
+  temiz(tum(dd(cok([['CAC', [300, 276, 270, 250]], ['Hedef CAC', [290, null, 260, 240]], ['Rakip LTV', [850, 900, 950, 1000]], ['LTV', [900, 980, 1080, 1185]]]))), 'kullanıcı dışı seriler');
+  temiz(tum(dd(cok([['Türkiye', [3, 4, 5, 6]], ['AB', [2, 3, 4, 5]]], null, { labels: ['2022', '2020', '2024', '2021'], unit: '%' }), '')), 'talimatsız dış seri, sırasız yıllar');
+  temiz(tum(dd(cok(S4.slice(0, 2), null, { labels: ['Kuzey', 'Güney', 'Doğu', 'Batı'] }))), 'dönemsiz kategoriler');
+  /* sentetik deste: kullanıcı serisi grafiğin kendi kanıtıyla web kaynağına bağlı → SYNTHETIC_CITED (#68 kodu); kanıt yoksa yok */
+  const NS = 'Şirket ve veri kurgusal. ' + NOT4, g = cok(S4.slice(0, 2)); g.iddia = [{ cid: 'c1', text: 'x', kanit: [{ sid: 'k1', pid: 'p1' }] }];
+  assert.deepEqual(tum(dd(g, NS)).kod('SYNTHETIC_CITED').map((z) => z.why), ['kurgusal gelir serisi web kaynağına bağlı; kurgusal gider serisi web kaynağına bağlı']);
+  temiz(tum(dd(cok(S4.slice(0, 2)), NS)), 'sentetik, kanıtsız');
+  /* gerçek deste: bütün seriler birebir talimattan, grafik "kullanici" işaretsiz, asetatta atıf → USER_DATA_CITED uyarı (tek); işaretliyse #71 söyler, yinelenmez */
+  const at = [{ id: 't', type: 't', text: 'Kaynak: sektör raporu [1].' }];
+  const u1 = tum(dd(cok(S4.slice(0, 2)), null, at)); assert.deepEqual(u1.kod('USER_DATA_CITED').map((z) => z.severity), ['warning'], u1.at.join(' | '));
+  const u2 = tum(dd(cok(S4.slice(0, 2), null, { kaynak: 'kullanici' }), null, at)); assert.equal(u2.kod('USER_DATA_CITED').length, 1, u2.at.join(' | '));
+  const u3 = tum(dd(cok(S4.slice(0, 2), (S) => { S[1].data[0] = 205; }), null, at)); assert.equal(u3.kod('USER_DATA_CITED').length, 0, 'değeri değişen seri kullanıcı verisi sayılmaz');
+});
+
+test('D8 (R1) QA çok serili grafiğe/tabloya dokunmaz: bütün D vakalarında deste birebir aynı', () => {
+  const V = [dd(cok(S4)), dd(cok(S4, (S) => { S[1].data[1] = 1; S[2].birim = '%'; S[3].data[3] = null; })), dd(cok(S4.slice(0, 2), (S) => { S[1].data = S4[0][1].slice(); })),
+    dd(cok([['Gelir', [240, 275, 310, 360]], ['Gider', [200, 210, 220, 0]]]), 'Yalnız Q1-Q4: gelir USD 240/275/310/360; gider USD 200/210/220', [{ id: 't', type: 't', text: 'Q4 gider verisi yok.' }]),
+    dd(cok(S4.slice(0, 2)), null, [{ id: 'tb', type: 'table', table: { headers: ['Ölçüt', 'Q1', 'Q2', 'Q3', 'Q4'], rows: [['Gelir', '240', '275', '310', '360'], ['Gider', '200', '210', '220', '230']] } }])];
+  V.forEach((d, i) => { const once = JSON.stringify(d); tum(d); assert.equal(JSON.stringify(d), once, 'vaka ' + i); });
+});
+
+test('D9 (R1) editör/PDF çizimi = QA\'nın denetlediği seriler: chartSVG ilk 4 seriyi çizer, kbSeriler de ilk 4\'ü; 5. seri ikisinde de yok; kaynak sözleşmesi', () => {
+  const c = cok(S4.concat([['Fazla', [1, 2, 3, 4]]])).chart, s = G.chartSVG(c, 520, 330);
+  assert.equal((s.match(/data-lejant/g) || []).length, 4); assert.ok(!/Fazla/.test(s));
+  const r = tum(dd(cok(S4.concat([['Gelir', [1, 2, 3, 4]]])))); temiz(r, '5. seri (çizilmez) denetlenmez');
+  assert.match(ink, /var kbSeriler = function \(c\)[^\n]*slice\(0, 4\)/); assert.match(ink, /var serP = CSp\.ser\.slice\(0, 4\)/); assert.match(ink, /SR = CS\.ser\.slice\(0, 4\)/);
+  assert.ok(!/kbNoktalar\(e, bas\), S = seriAd\(bas\)/.test(ink), 'yalnız ilk seri yolu kalmadı');
+});
+
 /* ---------- C: uçtan uca Chrome + gerçek PptxGenJS ---------- */
 let CH = null; try { CH = require('./_capraz-duzenek.js'); } catch (e) { CH = null; }
 const BUNDLE = [process.env.PPTXGEN_BUNDLE, path.join(ROOT, 'node_modules/pptxgenjs/dist/pptxgen.bundle.js')].filter(Boolean).find((p) => fs.existsSync(p)) || null;

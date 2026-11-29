@@ -11883,7 +11883,14 @@ var SBX = (function () {
     });
     return out;
   };
-  var kbNoktalar = function (e, bas) { var L = arr(e.chart.labels); return arr(e.chart.data).map(function (v, j) { var l = String(L[j] == null ? '' : L[j]); return { v: v == null || typeof v === 'boolean' || String(v).trim() === '' || !isFinite(+v) ? null : +v, ham: String(v), lab: l, yil: bvYillar(l), q: kbQ(l), birim: kbBirimAd(bas) }; }).filter(function (p) { return p.v !== null; }); };      /* #71: null eskiden +null = 0 sayılıyordu */
+  var kbNoktalar = function (e, bas, D) { var L = arr(e.chart.labels); return arr(D || e.chart.data).map(function (v, j) { var l = String(L[j] == null ? '' : L[j]); return { v: v == null || typeof v === 'boolean' || String(v).trim() === '' || !isFinite(+v) ? null : +v, ham: String(v), lab: l, yil: bvYillar(l), q: kbQ(l), birim: kbBirimAd(bas) }; }).filter(function (p) { return p.v !== null; }); };      /* #71: null eskiden +null = 0 sayılıyordu; R1: D = seri verisi */
+  /* #71-R1: grafiğin serileri ayrı ayrı (en çok 4); tek seride ad başlıktan (önceki davranış), çok seride yalnız serinin kendi adından */
+  var kbSeriler = function (c) { var ss = arr(c.series).filter(function (x) { return x && arr(x.data).length; }); return ss.length > 1 ? ss.slice(0, 4).map(function (x) { return { ad: String(x.ad || ''), birim: String(x.birim || c.unit || ''), data: arr(x.data), cok: 1 }; }) : [{ ad: String(c.name || ''), birim: String(c.unit || ''), data: arr(c.data), cok: 0 }]; };
+  /* birim karşılaştırması: taban (para/%), "bin" ölçeği, "/ay"; tanınmayan birim '' (karşılaştırılmaz) */
+  var kbBirimTaban = function (u) { var t = String(u || ''), k = t.replace(/\b(?:bin|thousand)\b/gi, '').replace(/\/\s*ay\b|per month/gi, '').trim(), b = k ? kbBirimAd('(' + k + ')') : '';
+    return { b: b.replace('$', 'USD').replace('€', 'EUR').replace('TRY', 'TL'), bin: /\b(?:bin|thousand)\b/i.test(t), ay: /\/\s*ay\b|per month/i.test(t) }; };
+  /* etiketlerin dönem anahtarı (yıl·10 + çeyrek); karışık ya da dönemsiz etiket null */
+  var kbSiraAnahtar = function (L) { var o = L.map(function (l) { var y = bvYillar(l), q = kbQ(l); return y.length > 1 || q.length > 1 || (!y.length && !q.length) ? null : (y.length ? y[0] * 10 : 0) + (q.length ? q[0] : 0); }); return o.some(function (x) { return x === null; }) ? null : o; };
   /* destenin veri kimliği (§3): metric · value · unit · period · geographic_scope · measurement_scope · status · provenance ·
      source_id · series_id. Saklanmaz; EK GÖREV değişmezlik testleri ve inceleme için. */
   var kbKimlik = function (d) {
@@ -11935,6 +11942,8 @@ var SBX = (function () {
     var yilD = kbYil(d), SER = arr(B && B.seri), QH = arr(B && B.donem).length && /^Ç/.test(B.donem[0]) ? 'Ç' : 'Q';
     var seriAd = function (t) { var k = bvK(t); if (/[\/÷]/.test(k)) return null; var es = SER.filter(function (S) { return new RegExp('(?:^|[^\\p{L}])' + S.ad + '(?![\\p{L}])', 'u').test(k); }); return es.length === 1 ? es[0] : null; };
     var oranAd = function (t) { var m = /(?:^|[^\p{L}])([\p{L}]{2,})\s*[\/÷]\s*([\p{L}]{2,})(?![\p{L}])/u.exec(bvM(t)); return m ? [bvK(m[1]), bvK(m[2])] : null; };
+    /* R1: çok serili grafikte seri adı birim parantezi dışında birebir ("Hedef CAC" CAC serisi değildir; eşleşmeyen seri denetlenmez) */
+    var seriTam = function (t) { var k = bvK(t).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim(); return k ? SER.filter(function (S) { return S.ad === k; })[0] || null : null; };
     var serDeger = function (S, k, v) { var b = arr(S.d)[k - 1]; return b == null || Math.abs(v - b) < 1e-9 || Math.abs(v - b * 1000) < 1e-6; };
     var tol = function (ham) { var dec = (String(ham).split(/[.,]/)[1] || '').length; return Math.max(0.5 * Math.pow(10, -dec), 0.005) + 1e-9; };
     /* durum: satır hedef/plan/tahmin diyor, kaynak aynı değer + birim + yıl için gerçekleşen diyor */
@@ -12016,13 +12025,40 @@ var SBX = (function () {
           return;
         }
         if (e.type === 'chart' && e.chart) {
-          var pt = kbNoktalar(e, bas), S = seriAd(bas), kp = {};
-          pt.forEach(function (p) {
-            if (S && p.q.length === 1) { kp[p.q[0]] = 1; if (!serDeger(S, p.q[0], p.v)) add('SERIES_VALUE_CHANGED', n, eid, S.ad + ' ' + QH + p.q[0] + ': grafikte ' + p.ham + ', verilen ' + S.d[p.q[0] - 1]); }
-            if (p.birim && (p.yil.length === 1 || p.q.length === 1)) OLGU.push({ n: n, tip: 'grafik', v: p.v, ham: p.ham, birim: p.birim, yil: p.yil.length === 1 ? p.yil[0] : null, q: p.q.length === 1 ? p.q[0] : null, kok: kbKok(bas) });
+          /* #71-R1: her seri bağımsız (ilk serinin doğru olması ötekileri doğru saymaz); kod öğe başına bir kez, gerekçede seriler sırayla */
+          var SR = kbSeriler(e.chart), GK = {}, gk = function (c, w) { (GK[c] = GK[c] || []).push(w); }, gy = [], eslesen = 0, hepsiKul = SR.length > 0;
+          SR.forEach(function (sr) {
+            var pt = kbNoktalar(e, bas, sr.data), S = sr.cok ? seriTam(sr.ad) : seriAd(bas) || (sr.ad ? seriAd(sr.ad) : null), kp = {}, ilk = {}, fark = [], ad = S ? S.ad : sr.ad;
+            var bu = function (c, w) { if (!ilk[c]) { ilk[c] = 1; gk(c, w); } };
+            pt.forEach(function (p) {
+              if (S && p.q.length === 1) { kp[p.q[0]] = 1;
+                if (p.q[0] > arr(S.d).length) bu(p.v === 0 ? 'ZERO_FOR_MISSING' : 'UNSUPPORTED_NUMERIC_CLAIM', S.ad + ' ' + QH + p.q[0] + ': grafikte ' + p.ham + ', talimatta bu dönem için değer yok');      /* eklenen dönem: belirsiz → uyarı */
+                else if (!serDeger(S, p.q[0], p.v)) fark.push(p); }
+              if (p.yil.length === 1 && gy.indexOf(p.yil[0]) < 0) gy.push(p.yil[0]);
+              var pb = sr.cok && kbBirimAd('(' + sr.birim + ')') || p.birim;
+              if (pb && (p.yil.length === 1 || p.q.length === 1)) OLGU.push({ n: n, tip: 'grafik', v: p.v, ham: p.ham, birim: pb, yil: p.yil.length === 1 ? p.yil[0] : null, q: p.q.length === 1 ? p.q[0] : null, kok: kbKok((sr.cok ? sr.ad + ' ' : '') + bas) });
+            });
+            if (!S) { hepsiKul = 0; return; }
+            eslesen++;
+            /* karışan seri: adı S, değerleri bütünüyle başka bir kullanıcı serisinin */
+            var es = fark.length ? SER.filter(function (T) { return T !== S && pt.filter(function (p) { return p.q.length === 1 && p.q[0] <= arr(S.d).length; }).every(function (p) { return arr(T.d)[p.q[0] - 1] != null && serDeger(T, p.q[0], p.v); }); })[0] : null;
+            if (es) bu('METRIC_MISLABELED', 'grafikte “' + sr.ad + '” serisi ' + es.ad + ' değerlerini taşıyor');
+            else if (fark.length) bu('SERIES_VALUE_CHANGED', S.ad + ' ' + QH + fark[0].q[0] + ': grafikte ' + fark[0].ham + ', verilen ' + S.d[fark[0].q[0] - 1]);
+            if (!pt.length || fark.length || pt.some(function (p) { return p.q.length !== 1 || p.q[0] > arr(S.d).length; })) hepsiKul = 0;
+            if (Object.keys(kp).length && arr(B && B.donem).length) { var ge = []; for (var k = 1; k <= Math.min(4, arr(S.d).length); k++) if (!kp[k]) ge.push(QH + k); if (ge.length) bu('DATA_TABLE_INCOMPLETE', 'grafikte ' + ge.join(', ') + ' yok (' + S.ad.toUpperCase() + ')'); }
+            /* birim: yalnız ikisi de tanınan birimse; "bin" düşüp değerler ×1000 değilse ya da taban/dönem farklıysa */
+            var ub = kbBirimTaban(sr.birim), vb = kbBirimTaban(S.birim), kat = pt.some(function (p) { return p.q.length === 1 && arr(S.d)[p.q[0] - 1] != null && Math.abs(p.v - S.d[p.q[0] - 1] * 1000) < 1e-6 && Math.abs(p.v - S.d[p.q[0] - 1]) > 1e-9; });
+            if (ub.b && vb.b && (ub.b !== vb.b || ub.ay !== vb.ay || (ub.bin !== vb.bin && !(vb.bin && !ub.bin && kat)))) bu('UNIT_CHANGED', S.ad + ': grafikte “' + sr.birim + '”, verilen “' + S.birim + '”');
+            /* köken: sentetik destede kullanıcı serisi grafiğin kendi kanıtıyla kaynağa bağlı */
+            if (B && B.sentetik && arr(z.kanit).length) bu('SYNTHETIC_CITED', 'kurgusal ' + ad + ' serisi web kaynağına bağlı');
           });
-          if (S && Object.keys(kp).length && arr(B && B.donem).length) { var ge = []; for (var k = 1; k <= Math.min(4, arr(S.d).length); k++) if (!kp[k]) ge.push(QH + k); if (ge.length) add('DATA_TABLE_INCOMPLETE', n, eid, 'grafikte ' + ge.join(', ') + ' yok (' + S.ad.toUpperCase() + ')'); }
-          if (YL) { var gy = []; pt.forEach(function (p) { if (p.yil.length === 1 && gy.indexOf(p.yil[0]) < 0) gy.push(p.yil[0]); }); if (gy.length >= 2) yillikBak(n, eid, gy, 'grafikte'); }
+          /* etiket sırası: kullanıcı serisi taşıyan grafikte dönemler ne artan ne azalan (değerler dönemle eşlenir; çizim sırası yanıltır) */
+          var sa = eslesen ? kbSiraAnahtar(arr(e.chart.labels).map(String)) : null;
+          if (sa && sa.length >= 3 && sa.some(function (v, j) { return j && v <= sa[j - 1]; }) && sa.some(function (v, j) { return j && v >= sa[j - 1]; })) gk('VISUAL_DATA_MISMATCH', 'grafik dönemleri sırasız: ' + arr(e.chart.labels).join(', '));
+          /* bütün seriler birebir kullanıcı verisi, grafik "kullanici" işaretsiz ve asetatta atıf var (sentetik olmayan deste; #71 USER_DATA_CITED ile aynı ölçüt) */
+          if (hepsiKul && eslesen === SR.length && !(B && B.sentetik) && e.chart.kaynak !== 'kullanici' && (arr(s.src).length || Z.some(function (w) { return /\[\d+(?:\s*[,–-]\s*\d+)*\]/.test(String(w.ham || w.t)); }))) gk('USER_DATA_CITED', 'grafik değerleri talimattaki serilerle birebir; asetatta kaynak atfı var');
+          Object.keys(GK).forEach(function (c) { if (!bulgu.some(function (w) { return w.code === c && w.slide === n; })) add(c, n, eid, GK[c].join('; ')); });      /* #68'in aynı asetattaki kodu yinelenmez */
+          if (YL && gy.length >= 2) yillikBak(n, eid, gy, 'grafikte');
           return;
         }
         var sx = kbSayi(z.t);
@@ -12138,7 +12174,7 @@ var SBX = (function () {
   var VG_YOK = /veri(?:si)? yok|bilinmiyor|açıklanmadı|no data|not available|n\/a/i;
   var vgBulgu = function (d, bulgu) {
     var B = d && d.butunluk && typeof d.butunluk === 'object' ? d.butunluk : null, n0 = bulgu.length, gor = {}, sl = arr(d && d.slides);
-    var add = function (c, n, el, why, sev) { var k = c + '@' + n + '@' + (el || ''); if (gor[k]) return; gor[k] = 1; bulgu.push({ code: c, severity: sev || ICERIK[c][0], slide: n, el: el || null, why: why ? String(why).slice(0, 200) : undefined }); };
+    var add = function (c, n, el, why, sev) { var k = c + '@' + n + '@' + (el || ''); if (gor[k] || bulgu.slice(0, n0).some(function (w) { return w.code === c && w.slide === n && w.el === (el || null); })) return; gor[k] = 1;      /* R1: #69 aynı öğeye söylediyse yinelenmez */ bulgu.push({ code: c, severity: sev || ICERIK[c][0], slide: n, el: el || null, why: why ? String(why).slice(0, 200) : undefined }); };
     var metin = function (e) { return !e || e.muted || e.dz || e.type === 'chart' || e.type === 'img' ? '' : e.type === 'table' && e.table ? [].concat(arr(e.table.headers), [].concat.apply([], arr(e.table.rows).map(arr))).join(' ') : String(e.text || ''); };
     /* verisi olmadığı söylenen dönemler (yıl / çeyrek), bütün destede */
     var yokY = {}, yokQ = {};
@@ -12157,6 +12193,9 @@ var SBX = (function () {
         grafikVar = 1; var c = e.chart, ty = String(c.type || 'bar').toLowerCase(), L = arr(c.labels).map(String), V = chartVals(c);
         /* eksik → 0 */
         V.forEach(function (v, j) { if (v === 0 && yokMu(L[j] || '')) add('ZERO_FOR_MISSING', n, e.id, (L[j] || (j + 1)) + ': grafikte 0, destede "veri yok"'); });
+        /* R1: öteki seriler de (ilk seri c.data'dır; gerekçede serinin adı) */
+        var sz = arr(c.series).length > 1 ? arr(c.series).slice(0, 4).map(function (x) { var j = chartVals({ data: arr(x && x.data) }).findIndex(function (v, j) { return v === 0 && yokMu(L[j] || ''); }); return j < 0 ? '' : String(x.ad || '') + ' ' + (L[j] || (j + 1)); }).filter(Boolean) : [];
+        if (sz.length) add('ZERO_FOR_MISSING', n, e.id, sz.join('; ') + ': grafikte 0, destede "veri yok"');
         /* tek eksende iki birim: etiket sonekleri açıkça farklıysa hata; kullanıcı serilerinin adlarıyla (birimleri farklı) uyarı */
         var ek = []; L.forEach(function (l) { var m = l.match(/\(([^)]{1,20})\)\s*$/); if (m && ek.indexOf(m[1].trim()) < 0) ek.push(m[1].trim()); });
         var tekE = !/pie|doughnut|pasta|ring/.test(ty);
