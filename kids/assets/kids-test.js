@@ -8,6 +8,10 @@
    HİÇBİR ŞEY yüklenmez: ne Supabase kütüphanesi ne test düğmesi. Oturum varsa kütüphane ve
    /js/acadex-test.js yüklenir; o dosya kişi ekipte değilse yine hiçbir şey çizmez.
    Kids sayfaları: ACADEX_TEST_SAYFA (sayfa listesi, o anki ekran, adres + konu/durak).
+   29.11.2026: Kids'e acadex.com.tr oturumu olmayan tarayıcıdan (ana ekrana eklenmiş Kids, telefon, giriş
+   kartı) giren test ekibi için gizli giriş: adres /kids/#test ya da sol üst köşeye 3 sn içinde 7 dokunuş.
+   Giriş penceresi Supabase'e e-posta + şifre ya da e-posta bağlantısıyla girer; hesap tp_members'ta yoksa
+   oturum hemen kapatılır. Çocuk cihazında tetiklenmedikçe kütüphane yine yüklenmez.
    ========================================================================== */
 (function (W) {
   'use strict';
@@ -29,6 +33,68 @@
     if (!!W.KIDS_EKIP !== onceki) { try { D.dispatchEvent(new CustomEvent('kids:ekip', { detail: W.KIDS_EKIP })); } catch (e) { } }
   }
   function oturumEposta() { try { var j = JSON.parse(W.localStorage.getItem(LS)), s = j && (j.currentSession || j); return s && s.user && s.user.email ? String(s.user.email).toLowerCase() : ''; } catch (e) { return ''; } }
+  function yukle(src) { return new Promise(function (ok, no) { var s = D.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; D.head.appendChild(s); }); }
+  function istemci() { return (W.supabase && W.supabase.createClient ? Promise.resolve() : yukle('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js')).then(function () { if (!W.supabaseClient) W.supabaseClient = W.supabase.createClient(URL_, ANAHTAR); return W.supabaseClient; }); }
+
+  /* ---------- test ekibi girişi (oturum yokken de açılabilir) ---------- */
+  var gp = null;
+  function girisKapat() { if (gp) { gp.remove(); gp = null; } if (/^#test$/i.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } } }
+  function girisAc() {
+    if (gp) return;
+    var css = D.createElement('style'); css.textContent = '.kxt{position:fixed;inset:0;z-index:2147483000;background:rgba(15,20,40,.55);display:grid;place-items:center;padding:16px;font:15px/1.45 Nunito,system-ui,sans-serif}.kxt>div{width:min(380px,100%);background:#fff;color:#1E2230;border-radius:18px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}.kxt h2{margin:0 0 4px;font:800 19px Baloo\\ 2,Nunito,sans-serif}.kxt p{margin:0 0 12px;color:#5A6175;font-size:13.5px}.kxt label{display:grid;gap:4px;margin:8px 0;font-weight:700;font-size:13px}.kxt input{font:inherit;padding:10px 12px;border:1.5px solid #D8DDE8;border-radius:10px}.kxt .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.kxt button{font:inherit;font-weight:800;border-radius:10px;padding:10px 14px;border:1.5px solid #D8DDE8;background:#fff;cursor:pointer}.kxt button.p{background:#2F6BFF;border-color:#2F6BFF;color:#fff}.kxt .m{min-height:20px;font-size:13px;font-weight:700}.kxt .m.h{color:#C0392B}.kxt .m.o{color:#1F9D63}';
+    gp = D.createElement('div'); gp.className = 'kxt'; gp.setAttribute('role', 'dialog'); gp.setAttribute('aria-modal', 'true'); gp.setAttribute('aria-label', 'Test ekibi girişi'); gp.appendChild(css);
+    var ic = D.createElement('div'); gp.appendChild(ic); D.body.appendChild(gp);
+    var eposta = oturumEposta();
+    if (eposta && W.KIDS_EKIP) {
+      ic.innerHTML = '<h2>Test ekibi</h2><p>Bu cihazda <b></b> olarak test ekibindesin. Bildir düğmesi sol altta; geliştirmedeki bölümler açık.</p><p>Bu cihaz bir çocuğa verilecekse test oturumunu kapat.</p><div class="r"><button type="button" class="p" data-k>Tamam</button><button type="button" data-cik>Test oturumunu kapat</button></div><div class="m"></div>';
+      ic.querySelector('b').textContent = eposta;
+    } else {
+      ic.innerHTML = '<h2>Test ekibi girişi</h2><p>Acadex hesabınla giriş yap. Yalnızca test ekibindeki hesaplar kabul edilir; Bildir düğmesi ve geliştirmedeki bölümler açılır.</p>' +
+        '<form><label>E-posta<input type="email" name="e" autocomplete="username" required></label><label>Şifre<input type="password" name="s" autocomplete="current-password"></label>' +
+        '<div class="r"><button class="p" type="submit">Giriş yap</button><button type="button" data-bag>Şifresiz: e-postama bağlantı gönder</button><button type="button" data-k>Vazgeç</button></div></form><div class="m" role="status"></div>';
+    }
+    var msg = function (t, c) { var m = ic.querySelector('.m'); m.textContent = t; m.className = 'm ' + (c || ''); };
+    var acildi = Date.now(); /* açan dokunuşun ardından gelen click arka plana düşüp pencereyi kapatmasın */
+    gp.addEventListener('click', function (e) { if ((e.target === gp && Date.now() - acildi > 700) || e.target.closest('[data-k]')) girisKapat(); });
+    var cik = ic.querySelector('[data-cik]');
+    if (cik) cik.onclick = function () { msg('Kapatılıyor…'); istemci().then(function (c) { return c.auth.signOut(); }).catch(function () { }).then(function () { try { W.localStorage.removeItem(LS); } catch (e) { } ekipYaz(''); location.reload(); }); };
+    var dogrula = function (c, e) {
+      return c.from('tp_members').select('email').eq('email', e).maybeSingle().then(function (r) {
+        if (r && r.data) { ekipYaz(e); msg('Hoş geldin! Test ekibi olarak giriş yapıldı.', 'o'); setTimeout(function () { girisKapat(); location.reload(); }, 700); return; }
+        return c.auth.signOut().catch(function () { }).then(function () { try { W.localStorage.removeItem(LS); } catch (er) { } ekipYaz(''); msg('Bu hesap test ekibinde değil; oturum kapatıldı.', 'h'); });
+      });
+    };
+    var f = ic.querySelector('form');
+    if (f && eposta) { msg('Oturum bulundu (' + eposta + '), test ekibi kontrol ediliyor…'); istemci().then(function (c) { return dogrula(c, eposta); }).catch(function () { msg('Kontrol edilemedi; internet bağlantısını dene.', 'h'); }); }
+    if (!f) return;
+    setTimeout(function () { f.e.focus(); }, 50);
+    f.onsubmit = function (ev) {
+      ev.preventDefault(); var e = String(f.e.value || '').trim().toLowerCase(), s = f.s.value;
+      if (!e || !s) { msg('E-posta ve şifreyi yaz ya da e-posta bağlantısını kullan.', 'h'); return; }
+      msg('Giriş yapılıyor…');
+      istemci().then(function (c) { return c.auth.signInWithPassword({ email: e, password: s }).then(function (r) { if (r.error) throw r.error; return dogrula(c, e); }); })
+        .catch(function (er) { var t = String((er && er.message) || er); msg(/Invalid login|credentials/i.test(t) ? 'E-posta ya da şifre yanlış.' : /fetch|network/i.test(t) ? 'İnternet bağlantısı yok gibi görünüyor.' : (er && er.type === 'error' ? 'Giriş servisine ulaşılamadı; internet bağlantısını dene.' : 'Giriş yapılamadı: ' + t), 'h'); });
+    };
+    ic.querySelector('[data-bag]').onclick = function () {
+      var e = String(f.e.value || '').trim().toLowerCase(); if (!e) { msg('Önce e-postanı yaz.', 'h'); f.e.focus(); return; }
+      msg('Gönderiliyor…');
+      istemci().then(function (c) { return c.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/kids/#test' } }); })
+        .then(function (r) { if (r && r.error) throw r.error; msg('Bağlantı gönderildi. E-postadaki bağlantıyı BU cihazda aç.', 'o'); }, function (er) { msg('Gönderilemedi: ' + ((er && er.message) || er), 'h'); });
+    };
+  }
+  /* tetikleyiciler: #test adresi ya da sol üst köşeye 3 sn içinde 7 dokunuş */
+  var dok = [];
+  W.addEventListener('pointerdown', function (e) { if (e.clientX > 64 || e.clientY > 64) return; var t = Date.now(); dok = dok.filter(function (x) { return t - x < 3000; }); dok.push(t); if (dok.length >= 7) { dok = []; girisAc(); } }, true);
+  var hashBak = function () { if (/^#test$/i.test(location.hash)) { if (D.body) girisAc(); else D.addEventListener('DOMContentLoaded', girisAc); } };
+  W.addEventListener('hashchange', hashBak);
+  /* e-posta bağlantısından dönüş: Supabase belirteci adreste; istemci oturumu kaydeder, sonra ekip kontrolü */
+  if (/access_token=|type=magiclink/.test(location.hash)) {
+    istemci().then(function (c) { return c.auth.getSession(); }).then(function (r) { var u = r && r.data && r.data.session && r.data.session.user; if (u && u.email) { location.replace(location.pathname + location.search + '#test'); location.reload(); } }).catch(function () { });
+    return;
+  }
+  hashBak();
+  W.KIDS_TEST_GIRIS = girisAc;
+
   if (!oturumVar()) { try { W.localStorage.removeItem(EKIP_LS); } catch (e) { } W.KIDS_EKIP = null; return; }
   (function () { var e = oturumEposta(), k = ''; try { k = W.localStorage.getItem(EKIP_LS) || ''; } catch (er) { } if (e && k === e) W.KIDS_EKIP = { email: e }; })();
 
@@ -66,11 +132,9 @@
   st.textContent = '#axt .fab{left:max(12px,env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;z-index:70!important}';
   D.head.appendChild(st);
 
-  function yukle(src) { return new Promise(function (ok, no) { var s = D.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; D.head.appendChild(s); }); }
   setTimeout(function () {
-    (W.supabase && W.supabase.createClient ? Promise.resolve() : yukle('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'))
+    istemci()
       .then(function () {
-        if (!W.supabaseClient) W.supabaseClient = W.supabase.createClient(URL_, ANAHTAR);
         var e = oturumEposta();
         if (e) W.supabaseClient.from('tp_members').select('email').eq('email', e).maybeSingle().then(function (r) { ekipYaz(r && r.data ? e : ''); }, function () { });
         return yukle('/js/acadex-test.js');

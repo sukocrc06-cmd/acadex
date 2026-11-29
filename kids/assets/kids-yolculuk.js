@@ -20,7 +20,16 @@
    dağılmaz; dokunmatik cihazda kaydırma yokken yıldız döngüsü seyrekleşir (pil). Hareketi azalt açıksa GSAP hiç
    yüklenmez; her sahne bitmiş hâliyle durur (CSS'in varsayılanı bitmiş hâldir).
    Çizimler Acadex'in kendi çizimleri (kids-ciz, kids-resim, kids-uzay); dış kaynak yok.
-   W.KIDS_YOLCULUK = { kur, durum }
+   29.11.2026 tek ritim: bütün hareketler RITIM'i kullanır (GSAP varsayılanı, Lenis, CSS --kr-egri/--kr-sure
+   kids-yolculuk.css'te; expo.out = cubic-bezier(.16,1,.3,1)). Her bölümde tek hareket: eski bölümler
+   GSAP'le tek seferde gelir (girisler; kids-scroll'un CSS girişi bu sayfada kapalı). Lenis (kids-lenis.js)
+   yumuşak tekerlek, ScrollTrigger ile aynı saatte; tanıtım gizliyken (oyun/panel) kapatılır.
+   React Bits'ten uyarlanan üç efekt, React'siz: başlıkta harf harf giriş (SplitText → harfler),
+   düğmelerde mıknatıs (Magnet → miknatis), zeminde fareye uyan yıldızlar (Particles hover → fare).
+   29.11.2026 (2): yukarıdaki dört sahnenin oturtma/scrub/snap zaman çizelgeleri kaldırıldı (dalış, kart
+   dönüşümü, kaydırınca patlayan balonlar, gelen otobüs dahil). Her ekranda sahne içeriği diğer bölümler
+   gibi tek seferde gelir; çizimler CSS'teki bitmiş hâlinde durur. Balonlar dokununca yine patlar.
+   W.KIDS_YOLCULUK = { kur, durum, ritim }
    ========================================================================== */
 (function (W) {
   'use strict';
@@ -32,7 +41,11 @@
   if (SAKIN) H.classList.add('kyo-statik');
 
   var SOZ = { ust: 'Merhaba! Hadi uçalım! 🚀', nasil: 'Bir günü birlikte izleyelim!', bakis: 'Herkes kazanıyor!', baslangic: 'Üç adımda başla!', dene: 'Hadi, sen de oyna!', yas: 'Her yaşa bir dünya!', 'icerik-konular': '22 gezegen seni bekliyor!', fiyat: 'Kreşine gelelim mi?', sss: 'Merak ettiğin bir şey var mı?' };
-  var kok, rehber, balon, evrenT, efektT, nebula, gs = null, ST = null, durum = { gsap: false, sahne: '' };
+  var kok, rehber, balon, evrenT, efektT, nebula, gs = null, ST = null, durum = { gsap: false, lenis: false, sahne: '' };
+  /* tek ritim: aynı eğri, aynı süre, aynı aralık (CSS karşılığı kids-yolculuk.css → --kr-egri, --kr-sure) */
+  var RITIM = { ease: 'expo.out', sure: 0.9, ara: 0.06 };
+  function ritimEgri(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }   /* expo.out, Lenis için */
+  var fare = { x: 0, y: 0 }, lenis = null;
 
   /* ---------------- çizimleri yerleştir ---------------- */
   function cizimler() {
@@ -68,10 +81,11 @@
   function yildizCiz(t) {
     var sy = W.scrollY || 0; ectx.clearRect(0, 0, ew, eh);
     for (var i = 0; i < Y.length; i++) {
-      var s = Y[i], y = ((s.y - sy * s.h) % (eh * 3) + eh * 3) % (eh * 3); if (y > eh + 4) continue;
+      /* fare: yakın katman (büyük h) daha çok kayar, derinlik hissi (React Bits Particles hover) */
+      var s = Y[i], y = ((s.y - sy * s.h - fare.y * s.h * 60) % (eh * 3) + eh * 3) % (eh * 3), x = s.x - fare.x * s.h * 60; if (y > eh + 4) continue;
       var p = SAKIN ? 0.85 : 0.55 + 0.45 * Math.sin(t / 1000 * (1 + s.h * 3) + s.f);
-      ectx.globalAlpha = p; ectx.fillStyle = s.c; ectx.beginPath(); ectx.arc(s.x, y, s.r, 0, 6.283); ectx.fill();
-      if (s.r > 1.8 && p > 0.9) { ectx.globalAlpha = (p - 0.9) * 6; ectx.fillRect(s.x - s.r * 3, y - 0.5, s.r * 6, 1); ectx.fillRect(s.x - 0.5, y - s.r * 3, 1, s.r * 6); }
+      ectx.globalAlpha = p; ectx.fillStyle = s.c; ectx.beginPath(); ectx.arc(x, y, s.r, 0, 6.283); ectx.fill();
+      if (s.r > 1.8 && p > 0.9) { ectx.globalAlpha = (p - 0.9) * 6; ectx.fillRect(x - s.r * 3, y - 0.5, s.r * 6, 1); ectx.fillRect(x - 0.5, y - s.r * 3, 1, s.r * 6); }
     }
     ectx.globalAlpha = 1;
   }
@@ -141,7 +155,7 @@
   }
 
   /* ---------------- astronot rehber ---------------- */
-  var bolumler = [], simdiki = null, sonKay = 0, ucusZ = 0, dalisAktif = false;
+  var bolumler = [], simdiki = null, sonKay = 0, ucusZ = 0;
   function rehberKur() {
     rehber = D.createElement('div'); rehber.className = 'kyo-rehber'; rehber.setAttribute('aria-hidden', 'true');
     rehber.innerHTML = '<div class="kyo-r-ic">' + (W.KIDS_UZAY ? W.KIDS_UZAY.astronotHtml('kedi') : '') + '</div><p class="kyo-r-balon"></p>';
@@ -166,7 +180,7 @@
       var renk = bul.getAttribute('data-ky-renk') || RENK[bul.id] || '#2A1E66';
       if (nebula) nebula.style.setProperty('--kyo-a', renk);
       soyle(bul.getAttribute('data-ky-soz') || SOZ[bul.id] || 'Hadi buraya!'); selam();
-    } else if (ilerleme > 0.86 && !dalisAktif) { soyle('Hadi buraya! 👇'); rehber.classList.add('kyo-isaret'); }
+    } else if (ilerleme > 0.86) { soyle('Hadi buraya! 👇'); rehber.classList.add('kyo-isaret'); }
     else rehber.classList.remove('kyo-isaret');
   }
   var RENK = { nasil: '#3B2A8A', bakis: '#24407A', baslangic: '#2B5A7A', dene: '#1F5F5A', yas: '#6A3A7A', 'icerik-konular': '#7A4A2A', fiyat: '#4A2A86', sss: '#1A1B57' };
@@ -206,128 +220,111 @@
   }
 
   /* ---------------- GSAP sahneleri ---------------- */
-  function gsapYukle() {
+  function betik(src, var_) {
     return new Promise(function (ok, no) {
-      if (W.gsap && W.ScrollTrigger) return ok();
-      var s = D.createElement('script'); s.src = '/kids/assets/kids-gsap.js'; s.async = true;
-      s.onload = function () { W.gsap && W.ScrollTrigger ? ok() : no(new Error('gsap yok')); }; s.onerror = no; D.head.appendChild(s);
+      if (var_()) return ok();
+      var s = D.createElement('script'); s.src = src; s.async = true;
+      s.onload = function () { var_() ? ok() : no(new Error(src + ' boş')); }; s.onerror = no; D.head.appendChild(s);
       setTimeout(function () { no(new Error('zaman aşımı')); }, 8000);
     });
   }
+  /* Lenis yüklenmezse sayfa doğal kaydırmayla sürer; GSAP yüklenmezse sade mod */
+  function gsapYukle() {
+    var l = betik('/kids/assets/kids-lenis.js', function () { return !!W.Lenis; }).catch(function (e) { if (W.console) console.warn('Lenis yok, doğal kaydırma:', e && e.message); });
+    return Promise.all([betik('/kids/assets/kids-gsap.js', function () { return !!(W.gsap && W.ScrollTrigger); }), l]);
+  }
+
+  /* ---------------- Lenis: yumuşak tekerlek, ScrollTrigger ile tek saat ---------------- */
+  function lenisAc() {
+    if (lenis || !W.Lenis || !gs || kok.hidden || SAKIN) return;
+    lenis = new W.Lenis({
+      duration: RITIM.sure, easing: ritimEgri, autoRaf: false, allowNestedScroll: true,
+      /* oyun pencereleri, açılır pencereler, kaydırılan kutular kendi kaydırmasını korur */
+      prevent: function (n) { return !!(n.matches && n.matches('dialog,[role="dialog"],.ktf,.kr-katman,.ku,[data-lenis-prevent]')); }
+    });
+    lenis.on('scroll', ST.update);
+    durum.lenis = true;
+  }
+  /* durdurulmuş Lenis tekerleği yutar: tanıtım gizlenince (oyun, panel) tamamen kapatılır */
+  function lenisKapat() { if (lenis) { lenis.destroy(); lenis = null; durum.lenis = false; } }
+  function lenisKur() {
+    if (!W.Lenis) return;
+    gs.ticker.add(function (t) { if (lenis) lenis.raf(t * 1000); });
+    gs.ticker.lagSmoothing(0);
+    lenisAc();
+    if (W.MutationObserver) new MutationObserver(function () { if (kok.hidden) lenisKapat(); else lenisAc(); }).observe(kok, { attributes: true, attributeFilter: ['hidden'] });
+    /* sayfa içi bağlantılar (Nasıl çalışır, Teklif…) aynı ritimle kayar; görünüm adresleri (#giris, #oyna) dokunulmaz */
+    kok.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1);
+      var hedef = id && D.getElementById(id);
+      if (!lenis || !hedef || !kok.contains(hedef) || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+      e.preventDefault(); lenis.scrollTo(hedef);   /* Lenis bölümün scroll-margin-top'unu (60px) kendisi uygular */
+    });
+  }
+
+  /* ---------------- React Bits uyarlamaları (React'siz) ---------------- */
+  /* başlık: harfler sırayla maskeden yükselir (SplitText). Ekran okuyucu yine tek başlık okur. */
+  function harfler(h) {
+    if (!h || h.dataset.harf) return [];
+    h.dataset.harf = '1'; h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    var hepsi = [];
+    h.querySelectorAll('.kyo-dev-a, .kyo-dev-k').forEach(function (p) {
+      var m = p.textContent; p.textContent = ''; p.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < m.length; i++) { var c = D.createElement('span'); c.className = 'kyo-harf'; c.textContent = m[i]; p.appendChild(c); hepsi.push(c); }
+    });
+    return hepsi;
+  }
+  /* düğmeler: imleci hafifçe izler, bırakınca yerine döner (Magnet); yalnız fare */
+  function miknatis() {
+    kok.querySelectorAll('.kl-dugme, .kl-teklif').forEach(function (b) {
+      if (b.dataset.mik) return; b.dataset.mik = '1'; b.classList.add('kyo-mik-d');
+      var qx = gs.quickTo(b, 'x', { duration: RITIM.sure, ease: RITIM.ease }), qy = gs.quickTo(b, 'y', { duration: RITIM.sure, ease: RITIM.ease });
+      b.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) / 4); qy((e.clientY - r.top - r.height / 2) / 4);
+      });
+      b.addEventListener('pointerleave', function () { qx(0); qy(0); });
+    });
+  }
+  /* zemin: yıldız katmanları fareye yumuşakça uyar (yildizCiz fare'yi okur) */
+  function fareZemin() {
+    var qx = gs.quickTo(fare, 'x', { duration: RITIM.sure, ease: RITIM.ease }), qy = gs.quickTo(fare, 'y', { duration: RITIM.sure, ease: RITIM.ease });
+    W.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || kok.hidden) return;
+      qx(e.clientX / W.innerWidth * 2 - 1); qy(e.clientY / W.innerHeight * 2 - 1);
+    }, { passive: true });
+  }
+
+  /* eski bölümler: her bölüm tek hareket, başlık ve kartları birlikte aşağıdan gelir.
+     Seçiciler kids-scroll.js'teki GIRIS/BASLIK ile aynı (o giriş bu sayfada kapalı). */
+  var GIRIS = '.kl-bolum>h2,.kl-dene h2,.kkn-bas>h2,.kt2-sol>h2,.kl-soz>*,.kl-adimlar>li,.kl-guvenler>li,.kl-sss>details,.kt2-kart,.kl-dene-oyun,.kkn-bas>p,.kl-alt,.kb-sekmeler,.kb-paneller,.kl-dene-yazi>p,.kl-dene-yazi>.kl-dugme';
+  /* 29.11 (2): uzay sahneleri de tek giriş; oturtma (pin), kaydırmayla oynatma (scrub), yakalama (snap), dalış yok */
+  function girisler() {
+    gs.utils.toArray('#icerik > section:not(.kyo-hero)').forEach(function (sec) {
+      var o = sec.classList.contains('kyo-sahne') ? sec.querySelectorAll('.kyo-icerik > *')
+        : [].filter.call(sec.querySelectorAll(GIRIS), function (el) { return !el.closest('.kt2-kart') || el.classList.contains('kt2-kart'); });
+      if (!o.length) return;
+      /* 27.11 dersi: bitiş değeri açıkça verilir, gs.from gizli hâli bitiş sanmasın */
+      gs.fromTo(o, { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: RITIM.ara, scrollTrigger: { trigger: sec, start: 'top 80%', once: true } });
+    });
+  }
+
   function sahneler() {
     gs = W.gsap; ST = W.ScrollTrigger; gs.registerPlugin(ST); durum.gsap = true;
+    gs.defaults({ ease: RITIM.ease, duration: RITIM.sure });
     /* telefonda adres çubuğu kayınca yalnız yükseklik değişir: yenileme yok (zıplama/titreme olmasın) */
     ST.config({ ignoreMobileResize: true });
     H.classList.add('kyo-gsap');
+    lenisKur();
     var mm = gs.matchMedia();
-    /* ortak: el çizimi sloganlar, bölüm açılışları (her ekranda) */
+    /* ortak (her ekranda): başlık harfleri, bölüm girişleri */
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      D.querySelectorAll('.kyo-el').forEach(function (svg) {
-        var t = svg.querySelector('text'), c = svg.querySelectorAll('.kyo-cizgi');
-        var tl = gs.timeline({ scrollTrigger: { trigger: svg, start: 'top 85%', toggleActions: 'play none none reverse' } });
-        if (t) tl.fromTo(t, { strokeDashoffset: 1400, fillOpacity: 0 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut' }).to(t, { fillOpacity: 1, duration: 0.4 }, '-=0.3');
-        c.forEach(function (p) { tl.fromTo(p, { strokeDashoffset: function () { return +p.style.getPropertyValue('--L') || 300; } }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' }, '-=0.2'); });
-      });
-      /* eski bölümler: başlık ve kartlar aşağıdan esneyerek gelir */
-      /* 27.11.2026: bu öğeler kids-scroll'un eski girişinde de (.kl-gir: opacity 0) işaretliydi. gs.from bitiş değeri
-         olarak o anki gizli hâli alıyor, adımlar telefon/tablette (ve GSAP geç yüklenince masaüstünde) görünmez
-         kalıyordu. Artık eski giriş bu öğeleri bırakır, bitiş değerleri açıkça verilir. */
-      gs.utils.toArray('.kl-adimlar>li, .kl-guvenler>li, .kyo-adim>li').forEach(function (el, i) {
-        el.classList.remove('kl-gir', 'kl-geldi');
-        gs.fromTo(el, { y: 50, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(2)', delay: (i % 4) * 0.08, scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } });
-      });
+      var h = harfler(D.querySelector('.kyo-dev'));
+      if (h.length) gs.fromTo(h, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, stagger: RITIM.ara, delay: 0.1 });
+      girisler();
     });
+    mm.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', function () { miknatis(); fareZemin(); });
 
-    /* geniş ekran sahneleri. oto=false: fare/izleme dörtgeni — sahne ekrana oturur, kaydırdıkça oynar,
-       etikete yakalanır. oto=true: dokunmatik tablet — oturma ve yakalama yok, bölüm görününce sahne
-       kendiliğinden bir kez oynar (iOS/Android'de parmakla kaydırma hiç geri çekilmez). */
-    function sahneKur(oto) {
-      var ortak = function (sec, uzun) {
-        if (oto) return { trigger: sec, start: 'top 72%', toggleActions: 'play none none none' };
-        return { trigger: sec, start: 'top top', end: '+=' + uzun, pin: sec.querySelector('.kyo-pin'), scrub: 1, anticipatePin: 1, snap: W.KY_OTURTMA === false ? false : { snapTo: 'labelsDirectional', duration: { min: 0.25, max: 0.8 }, delay: 0.12, ease: 'power1.inOut' } };
-      };
-      var reh = oto ? {} : rehber;   /* tablette rehber köşesinde kalır */
-
-      /* 1 · dalış */
-      var s1 = D.querySelector('#kyo-okul');
-      if (s1) {
-        var gz = s1.querySelector('.kyo-dalis'), ic = s1.querySelector('.kyo-icerik');
-        var tl1 = gs.timeline({ scrollTrigger: oto ? ortak(s1) : Object.assign(ortak(s1, '160%'), { onEnter: function () { dalisAktif = true; }, onLeave: function () { dalisAktif = false; }, onEnterBack: function () { dalisAktif = true; }, onLeaveBack: function () { dalisAktif = false; } }) });
-        tl1.addLabel('bas')
-          .fromTo(gz, { scale: 0.35, rotate: -20, opacity: 1 }, { scale: 1, rotate: 0, duration: 1, ease: 'power2.out' })
-          .fromTo(reh, { x: 0, y: 0, scale: 1 }, { x: function () { var r = rehber.getBoundingClientRect(); return W.innerWidth / 2 - (r.left + r.width / 2); }, y: function () { var r = rehber.getBoundingClientRect(); return W.innerHeight / 2 - (r.top + r.height / 2); }, scale: 0.3, duration: 1, ease: 'power2.in' }, '<0.2')
-          .addLabel('dalis')
-          .to(gz, { scale: 12, duration: 1.2, ease: 'power3.in' })
-          .to(gz, { opacity: 0, duration: 0.4 }, '-=0.35')
-          .set(reh, { x: 0, y: 0, scale: 1 })
-          .fromTo(ic.children, { y: 70, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, stagger: 0.12, duration: 0.8, ease: 'back.out(1.8)' }, '-=0.1')
-          .fromTo(s1.querySelectorAll('.kyo-ok .kyo-cizgi'), { strokeDashoffset: function (i, p) { return +p.style.getPropertyValue('--L') || 200; } }, { strokeDashoffset: 0, duration: 0.6 }, '-=0.4')
-          .addLabel('son');
-      }
-
-      /* 2 · gezegen → giriş kartı */
-      var s2 = D.querySelector('#kyo-giris');
-      if (s2) {
-        var kart = s2.querySelector('.kyo-mkart'), kgz = s2.querySelector('.kyo-mkart-gz'), parcalar = s2.querySelectorAll('.kyo-mkart-ic > *'), metin = s2.querySelectorAll('.kyo-metin > *');
-        var tl2 = gs.timeline({ scrollTrigger: ortak(s2, '150%') });
-        tl2.addLabel('bas')
-          .from(metin, { x: -60, opacity: 0, stagger: 0.1, duration: 0.6, ease: 'power2.out' })
-          .fromTo(kart, { width: 230, height: 230, borderRadius: 115, backgroundColor: 'rgba(255,255,255,0)', borderColor: 'rgba(255,255,255,0)', boxShadow: '0 0 0 rgba(11,16,51,0)' }, { width: 230, height: 230, duration: 0.3 }, '<')
-          .fromTo(kgz, { x: 0, y: 0, scale: 1.6, rotate: -30, opacity: 1, xPercent: 0, yPercent: 0 }, { rotate: 20, duration: 0.8 }, '<')
-          .addLabel('donus')
-          .to(kart, { width: 300, height: 410, borderRadius: 34, backgroundColor: '#FFFFFF', borderColor: '#23304D', boxShadow: '0 10px 0 #23304D', duration: 1, ease: 'power2.inOut' })
-          .to(kgz, { scale: 0.32, xPercent: 115, yPercent: -125, rotate: 0, duration: 1, ease: 'power2.inOut' }, '<')
-          .fromTo(parcalar, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.15, duration: 0.6, ease: 'back.out(2.2)' }, '-=0.2')
-          .addLabel('son');
-      }
-
-      /* 3 · söyle: mikrofon, balonlar yükselir, sırayla patlar */
-      var s3 = D.querySelector('#kyo-soyle');
-      if (s3) {
-        var mik = s3.querySelector('.kyo-mik'), bl = gs.utils.toArray(s3.querySelectorAll('.kyo-balon')), baslik = s3.querySelectorAll('.kyo-icerik > h2, .kyo-icerik > .kyo-alt');
-        var tl3 = gs.timeline({ scrollTrigger: oto ? ortak(s3) : Object.assign(ortak(s3, '180%'), { onUpdate: function (self) {
-          var p = self.progress; bl.forEach(function (b, i) { var esik = 0.55 + i * 0.08; if (p > esik && !b.classList.contains('kyo-patladi') && self.direction > 0) balonPatlat(b); if (p < esik - 0.02 && self.direction < 0 && b.classList.contains('kyo-patladi')) balonOnar(b); });
-        } }) });
-        tl3.addLabel('bas')
-          .from(baslik, { y: 40, opacity: 0, stagger: 0.1, duration: 0.5 })
-          .fromTo(mik, { scale: 0, rotate: -25 }, { scale: 1, rotate: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' }, '<')
-          .fromTo(bl, { y: 420, scaleY: 1.25, scaleX: 0.8, opacity: 0 }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, stagger: 0.12, duration: 1, ease: 'back.out(2.4)' })
-          .addLabel('yukseldi')
-          .to({}, { duration: 2.2 })
-          .addLabel('son');
-        /* tablet: balonlar yükselince sırayla kendiliğinden patlar */
-        if (oto) bl.forEach(function (b, i) { tl3.call(function () { balonPatlat(b); }, null, 'yukseldi+=' + (0.3 + i * 0.35).toFixed(2)); });
-      }
-
-      /* 4 · masal: kitap açılır, otobüs gelir, kart, tren, kuş */
-      var s4 = D.querySelector('#kyo-masal');
-      if (s4) {
-        var sol = s4.querySelector('.kyo-sayfa-sol'), sag = s4.querySelector('.kyo-sayfa-sag'), kk = s4.querySelector('.kyo-kelime-kart'), bus = s4.querySelector('.kyo-a-bus'), train = s4.querySelector('.kyo-a-train'), bird = s4.querySelector('.kyo-a-bird'), yol = s4.querySelector('.kyo-yol');
-        var tl4 = gs.timeline({ scrollTrigger: ortak(s4, '200%') });
-        tl4.addLabel('bas')
-          .fromTo(sol, { rotateY: 80, opacity: 0 }, { rotateY: 0, opacity: 1, duration: 0.7, ease: 'power2.out' })
-          .fromTo(sag, { rotateY: -80, opacity: 0 }, { rotateY: 0, opacity: 1, duration: 0.7, ease: 'power2.out' }, '<0.1')
-          .fromTo(yol, { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, '<')
-          .fromTo(bus, { x: function () { return -W.innerWidth * 0.7; }, opacity: 1 }, { x: 0, duration: 1.2, ease: 'power3.out' })
-          .fromTo(kk, { scale: 0, rotate: -8 }, { scale: 1, rotate: 0, duration: 0.6, ease: 'back.out(2.5)' })
-          .addLabel('otobus')
-          .to(bus, { x: -230, duration: 0.8, ease: 'power2.inOut' }, '+=0.4')
-          .fromTo(train, { x: function () { return W.innerWidth * 0.7; }, opacity: 1 }, { x: 230, duration: 1.1, ease: 'power3.out' }, '<0.2')
-          .addLabel('tren')
-          .fromTo(bird, { x: function () { return -W.innerWidth * 0.6; }, y: 40, opacity: 0 }, { x: 0, y: -10, opacity: 1, duration: 1.1, ease: 'sine.out' }, '+=0.2')
-          .addLabel('son');
-      }
-      return function () { gs.set(rehber, { clearProps: 'transform' }); };
-    }
-    mm.add('(min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', function () { return sahneKur(false); });
-    mm.add('(min-width: 761px) and (pointer: coarse) and (prefers-reduced-motion: no-preference), (min-width: 761px) and (pointer: none) and (prefers-reduced-motion: no-preference)', function () { return sahneKur(true); });
-
-    /* telefon: oturma yok, sahneler açılınca bir kez oynar */
-    mm.add('(max-width: 760px) and (prefers-reduced-motion: no-preference)', function () {
-      gs.utils.toArray('.kyo-sahne .kyo-icerik > *').forEach(function (el) { gs.from(el, { y: 40, opacity: 0, duration: 0.6, ease: 'back.out(1.6)', scrollTrigger: { trigger: el, start: 'top 88%' } }); });
-      var bl = gs.utils.toArray('.kyo-balon'); if (bl.length) gs.from(bl, { y: 200, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'back.out(2.2)', scrollTrigger: { trigger: '.kyo-balonlar', start: 'top 85%' } });
-      var bus = D.querySelector('.kyo-a-bus'); if (bus) gs.from(bus, { xPercent: -600, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.kyo-yol-alan', start: 'top 85%' } });
-    });
     W.addEventListener('load', function () { ST.refresh(); });
     D.addEventListener('kids:gorunum', function (e) { if (e.detail === 'tanitim') setTimeout(function () { ST.refresh(); }, 50); });
   }
@@ -344,5 +341,5 @@
     gsapYukle().then(sahneler, function (e) { H.classList.add('kyo-statik'); if (W.console) console.warn('Uzay yolculuğu sade modda:', e && e.message); });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', kur); else kur();
-  W.KIDS_YOLCULUK = { kur: kur, durum: function () { return durum; } };
+  W.KIDS_YOLCULUK = { kur: kur, durum: function () { return durum; }, ritim: RITIM };
 })(window);
