@@ -43,9 +43,11 @@ const F = loadFromSource(SRV_PATH, ['numTokens', 'pctOf', 'sigNums', 'kelimeSay'
 const arr = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => String(x == null ? '' : x).trim();
 const FR = cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:');
-const fromResearch = new Function('arr', 'txt', FR + ';return fromResearch;')(arr, txt);
+/* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
+const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
+const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', FR + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
 const FR0 = FR.replace(/ {8}\/\* #66: çıkarım maddesi[^\n]*\n[^\n]*\n/, '');      /* #66 öncesi istemci (önce/sonra ölçüsü) */
-const fromResearch0 = new Function('arr', 'txt', FR0 + ';return fromResearch;')(arr, txt);
+const fromResearch0 = new Function('arr', 'txt', 'chartNum', 'chartSay', FR0 + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
 const ICERIK = Function('return ' + cut(ink, '  var ICERIK = {', '\n  };\n').replace('  var ICERIK = ', '') + '\n}')();
 const QA_ONERI = Function('return ' + cut(ink, '  var QA_ONERI = {', '\n  };\n').replace(/^ {2}var QA_ONERI = /, '') + '\n}')();
 const kyNorm = new Function(ink.match(/  var kyNorm = function[^\n]+/)[0] + ';return kyNorm;')();

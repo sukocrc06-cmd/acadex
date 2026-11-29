@@ -40,7 +40,9 @@ const FX = {};
 /* ---------- istemci dilimleri ---------- */
 const arr = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => String(x == null ? '' : x).trim();
-const fromResearch = new Function('arr', 'txt', cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt);
+/* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
+const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
+const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
 const shape = new Function(cut(ink, '  var shape = function (out, o, title) {', '  /* opts:') + ';return shape;')();
 const ICERIK = Function('return ' + cut(ink, '  var ICERIK = {', '\n  };\n').replace('  var ICERIK = ', '') + '\n}')();
 const QA_ONERI = Function('return ' + cut(ink, '  var QA_ONERI = {', '\n  };\n').replace(/^ {2}var QA_ONERI = /, '') + '\n}')();

@@ -6962,8 +6962,8 @@ var SBX = (function () {
     ],
     /* grafik + çıkarımlar: grafik solda, yazarın 2-3 kısa çıkarımı sağda kutularda */
     chart: [
-      function (t, b, c) { var d = (c && c.data) || {}, ins = arr(b).filter(Boolean).slice(0, 3); if (ins.length < 2 || chartVals(d).length < 2 || ins.some(function (x) { return String(x).length > 150; })) return null;
-        var n = ins.length, rh = Math.floor((330 - (n - 1) * 12) / n), out = head(t).concat([E('chart', 70, 150, 510, 330, { chart: { type: d.type || 'bar', labels: arr(d.labels), data: chartVals(d) } })]);
+      function (t, b, c) { var d = (c && c.data) || {}, ins = arr(b).filter(Boolean).slice(0, 3); if (ins.length < 2 || chartSay(d) < 2 || ins.some(function (x) { return String(x).length > 150; })) return null;
+        var n = ins.length, rh = Math.floor((330 - (n - 1) * 12) / n), out = head(t).concat([E('chart', 70, 150, 510, 330, { chart: chartEl(d) })]);
         ins.forEach(function (x, i) { var y = 150 + i * (rh + 12); out.push(E('rect', 606, y, 284, rh, { fill: TINT[i % 4] })); out.push(E('rect', 606, y, 6, rh, { fill: BLUE })); out.push(E('t', 626, y + 12, 250, rh - 24, { text: x, size: n > 2 ? 16 : 18 })); });
         return out; }
     ],
@@ -7065,32 +7065,63 @@ var SBX = (function () {
   var LAILE = { 0: 'k', 1: 's', 7: 's', 8: 's', 12: 's', 2: 'r', 5: 'r', 10: 'r', 3: 'v', 11: 'v', 4: 'g', 9: 'b', 6: 't' };
   /* ---------- özetten taşınan zenginlik: grafik, tablo, formül, diyagram ---------- */
   var PAL = ['#2F6BFF', '#E8B53A', '#1E8A55', '#C9483B', '#7A5AF8', '#0D1838', '#6A7593'];
-  var chartVals = function (c) { var d = arr(c.data).length ? arr(c.data) : (arr(c.datasets)[0] && arr(arr(c.datasets)[0].data)) || arr(c.values); return d.map(function (v) { return Number(String(v).replace(',', '.')) || 0; }); };
+  /* #71 (Phase 15): eksik değer null kalır (eskiden "|| 0" ile 0 çiziliyordu: 2023 verisi yok → 2023 = 0). Sayım chartSay ile. */
+  var chartNum = function (v) { if (v == null || typeof v === 'boolean' || String(v).trim() === '') return null; var x = Number(String(v).replace(',', '.')); return isFinite(x) ? x : null; };
+  var chartVals = function (c) { var d = arr(c.data).length ? arr(c.data) : (arr(c.datasets)[0] && arr(arr(c.datasets)[0].data)) || arr(c.values); return d.map(chartNum); };
+  var chartSay = function (c) { return chartVals(c || {}).filter(function (v) { return v !== null; }).length; };
+  /* grafiğin serileri: c.series [{ad, birim, data}] yalnız aynı birimdekiler tek eksende; ötekiler "ayri" (çizilmez, söylenir) */
+  var chartSeri = function (c) { var ss = arr(c.series).filter(function (x) { return x && arr(x.data).length; }), b0 = ss.length ? txt(ss[0].birim || c.unit || '') : txt(c.unit || '');
+    if (ss.length < 2) return { ser: [{ ad: txt((ss[0] && ss[0].ad) || c.name || ''), data: chartVals(c) }], birim: b0, ayri: [] };
+    var ayn = ss.filter(function (x) { return txt(x.birim || '') === b0; });
+    return { ser: ayn.map(function (x) { return { ad: txt(x.ad || ''), data: arr(x.data).map(chartNum) }; }), birim: b0, ayri: ss.filter(function (x) { return ayn.indexOf(x) < 0; }).map(function (x) { return txt(x.ad || '') + (x.birim ? ' (' + txt(x.birim) + ')' : ''); }) }; };
+  /* veri öğesine taşınan grafik alanları (birim, seri adı, seriler, köken); düzen değişince kaybolmaz */
+  var chartEl = function (d) { var o = { type: d.type || 'bar', labels: arr(d.labels), data: chartVals(d) }; if (d.unit) o.unit = txt(d.unit); if (d.name) o.name = txt(d.name); if (d.kaynak) o.kaynak = d.kaynak; if (arr(d.series).length > 1) o.series = arr(d.series).map(function (x) { return { ad: txt(x.ad || ''), birim: txt(x.birim || ''), data: arr(x.data).map(chartNum) }; }); return o; };
+  /* yıl etiketlerinde atlanan yıllar (2022, 2024 → 2023): çizgi kesik çizilir, asetatta söylenir; ara yıl uydurulmaz */
+  var chartYilBosluk = function (labs) { var y = labs.map(function (l) { var m = String(l).match(/^\s*((?:19|20)\d{2})\s*$/); return m ? +m[1] : null; }); if (y.length < 2 || y.some(function (v) { return v === null; })) return [];
+    var o = []; for (var i = 1; i < y.length; i++) for (var k = y[i - 1] + 1; k < y[i] && o.length < 12; k++) o.push(k); return o; };
+  var chartSatir = function (l) { l = String(l); if (l.length <= 16) return [l]; var c = l.lastIndexOf(' ', 16); if (c < 4) c = 16; var a = l.slice(0, c).trim(), b = l.slice(c).trim(); return [a, b.length > 16 ? b.slice(0, 15) + '…' : b]; };
   var chartLabels = function (c, n) { var l = arr(c.labels).map(function (x) { return txt(x); }); while (l.length < n) l.push(String(l.length + 1)); return l.slice(0, n); };
   var fmtN = function (v) { return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('tr-TR') : (Math.round(v * 100) / 100).toLocaleString('tr-TR'); };
   var chartSVG = function (c, w, h) {
-    var vals = chartVals(c).slice(0, 12), n = vals.length; if (!n) return '<span class="ph">grafik verisi yok</span>';
+    var vals = chartVals(c).slice(0, 12), n = vals.length, dolu = vals.filter(function (v) { return v !== null; }); if (!dolu.length) return '<span class="ph">grafik verisi yok</span>';
     var labs = chartLabels(c, n), type = String(c.type || 'bar').toLowerCase(), out = '';
     /* Halka: tek bir yüzde (0-100) iz üstünde yay olarak; açıklama listesi yok (25.11.2026). */
-    if (type === 'ring') { var rv = Math.max(0, Math.min(100, vals[0])), rr0 = Math.min(w, h) / 2 - 10, cx0 = (w / 2).toFixed(1), cy0 = (h / 2).toFixed(1), cev = 2 * Math.PI * rr0;
+    if (type === 'ring') { var rv = Math.max(0, Math.min(100, dolu[0])), rr0 = Math.min(w, h) / 2 - 10, cx0 = (w / 2).toFixed(1), cy0 = (h / 2).toFixed(1), cev = 2 * Math.PI * rr0;
       return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="100%"><circle cx="' + cx0 + '" cy="' + cy0 + '" r="' + rr0.toFixed(1) + '" fill="none" stroke="' + temaRenk('#E4E8F1') + '" stroke-width="12"/><circle cx="' + cx0 + '" cy="' + cy0 + '" r="' + rr0.toFixed(1) + '" fill="none" stroke="' + temaRenk(BLUE) + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (cev * rv / 100).toFixed(1) + ' ' + cev.toFixed(1) + '" transform="rotate(-90 ' + cx0 + ' ' + cy0 + ')"/></svg>'; }
     if (/pie|doughnut|pasta/.test(type)) {
       var tot = vals.reduce(function (a, b) { return a + Math.max(0, b); }, 0) || 1, cx = h / 2, cy = h / 2, r = h / 2 - 12, a0 = -Math.PI / 2;
       vals.forEach(function (v, i) { var a1 = a0 + Math.max(0, v) / tot * Math.PI * 2, lg = a1 - a0 > Math.PI ? 1 : 0;
         out += '<path d="M' + cx + ' ' + cy + ' L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + lg + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) + ' Z" fill="' + PAL[i % PAL.length] + '" stroke="#fff" stroke-width="2"/>'; a0 = a1; });
       if (/doughnut/.test(type)) out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .55) + '" fill="#fff"/>';
-      labs.forEach(function (l, i) { var y = 24 + i * 28; out += '<rect x="' + (h + 24) + '" y="' + (y - 12) + '" width="14" height="14" rx="3" fill="' + PAL[i % PAL.length] + '"/><text x="' + (h + 46) + '" y="' + y + '" font-size="17" fill="#0D1838">' + X(l) + ' · ' + fmtN(vals[i]) + ' (%' + Math.round(Math.max(0, vals[i]) / tot * 100) + ')</text>'; });
+      labs.forEach(function (l, i) { var y = 24 + i * 28; out += '<rect x="' + (h + 24) + '" y="' + (y - 12) + '" width="14" height="14" rx="3" fill="' + PAL[i % PAL.length] + '"/><text x="' + (h + 46) + '" y="' + y + '" font-size="17" fill="#0D1838">' + X(l) + ' · ' + (vals[i] === null ? 'veri yok' : fmtN(vals[i]) + ' (%' + Math.round(Math.max(0, vals[i]) / tot * 100) + ')') + '</text>'; });
     } else {
-      var L = 56, R = 16, T = 18, B = 46, max = Math.max.apply(null, vals.concat([0])), min = Math.min.apply(null, vals.concat([0])), span = (max - min) || 1;
-      var y = function (v) { return T + (h - T - B) * (1 - (v - min) / span); }, x = function (i) { return L + (w - L - R) * (i + .5) / n; }, bw = Math.min(70, (w - L - R) / n * .62);
+      /* #71: birim eksen başlığında, çok seride açıklama, eksik değer boşluk ("—", 0 değil), atlanan yıl kesik çizgi + not,
+         uzun etiket iki satır (eskiden 15 harfte kesiliyordu). Taban 0'ı içerir (yanıltıcı kırpılmış eksen yok). */
+      var CS = chartSeri(c), SR = CS.ser.slice(0, 4).map(function (x) { return x.data.slice(0, n); }), tum = [].concat.apply([], SR).filter(function (v) { return v !== null; }), bos = chartYilBosluk(labs), ns = SR.length;
+      var iki = labs.some(function (l) { return chartSatir(l).length > 1; }), ust = CS.birim || ns > 1 || bos.length || CS.ayri.length;
+      var L = 56, R = 16, T = ust ? 36 : 18, B = iki ? 62 : 46, max = Math.max.apply(null, tum.concat([0])), min = Math.min.apply(null, tum.concat([0])), span = (max - min) || 1, fs = n > 8 ? 12 : 14;
+      var y = function (v) { return T + (h - T - B) * (1 - (v - min) / span); }, x = function (i) { return L + (w - L - R) * (i + .5) / n; }, bw = Math.min(70, (w - L - R) / n * .62), sw = bw / ns, RN = ['#2F6BFF', '#E8B53A', '#1E8A55', '#C9483B'];
       for (var g = 0; g <= 4; g++) { var gv = min + span * g / 4, gy = y(gv); out += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#E3DECF"/><text x="' + (L - 8) + '" y="' + (gy + 5).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6A7593">' + fmtN(gv) + '</text>'; }
-      if (/line|çizgi/.test(type)) {
-        out += '<path d="' + vals.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ') + '" fill="none" stroke="#2F6BFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-        vals.forEach(function (v, i) { out += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="5" fill="#2F6BFF"/><text x="' + x(i).toFixed(1) + '" y="' + (y(v) - 12).toFixed(1) + '" text-anchor="middle" font-size="14" fill="#0D1838">' + fmtN(v) + '</text>'; });
-      } else {
-        vals.forEach(function (v, i) { var y0 = y(Math.max(0, min)), yv = y(v); out += '<rect x="' + (x(i) - bw / 2).toFixed(1) + '" y="' + Math.min(y0, yv).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yv)).toFixed(1) + '" rx="4" fill="' + (i === vals.indexOf(max) ? '#2F6BFF' : '#9DB8FF') + '"/><text x="' + x(i).toFixed(1) + '" y="' + (Math.min(y0, yv) - 8).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1838">' + fmtN(v) + '</text>'; });
-      }
-      labs.forEach(function (l, i) { out += '<text x="' + x(i).toFixed(1) + '" y="' + (h - 18) + '" text-anchor="middle" font-size="14" fill="#2A3550">' + X(l.length > 16 ? l.slice(0, 15) + '…' : l) + '</text>'; });
+      if (CS.birim) out += '<text data-birim x="8" y="14" font-size="13" font-weight="700" fill="#6A7593">' + X(CS.birim) + '</text>';
+      var lx = CS.birim ? 16 + CS.birim.length * 7.5 : 8;
+      if (ns > 1) CS.ser.slice(0, 4).forEach(function (sr, si) { out += '<rect x="' + lx.toFixed(1) + '" y="4" width="12" height="12" rx="2" fill="' + RN[si] + '"/><text data-lejant x="' + (lx + 16).toFixed(1) + '" y="14" font-size="13" fill="#0D1838">' + X(sr.ad || ('Seri ' + (si + 1))) + '</text>'; lx += 28 + Math.min(24, (sr.ad || 'Seri 1').length) * 7; });
+      var notU = [].concat(bos.length ? [bos.length <= 3 ? bos.join(', ') + ' verisi yok' : 'yalnız verisi olan yıllar'] : [], CS.ayri.length ? ['ayrı birim: ' + CS.ayri.join(', ')] : []).join(' · ');
+      if (notU) out += '<text data-not x="' + (w - R) + '" y="14" text-anchor="end" font-size="12" fill="#6A7593">' + X(notU) + '</text>';
+      var y0 = y(Math.max(0, min));
+      SR.forEach(function (sv, si) {
+        var renk = si ? RN[si] : '#2F6BFF';
+        if (/line|çizgi/.test(type)) {
+          var d = '', son = -1;
+          sv.forEach(function (v, i) { if (v === null) { son = -1; return; } d += (son < 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(v).toFixed(1) + ' '; son = i; });
+          out += '<path d="' + d.trim() + '" fill="none" stroke="' + renk + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"' + (bos.length ? ' stroke-dasharray="10 6"' : '') + '/>';
+          sv.forEach(function (v, i) { if (v === null) return; out += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="5" fill="' + renk + '"/><text x="' + x(i).toFixed(1) + '" y="' + (y(v) - 12 - (ns > 1 && si % 2 ? -26 : 0)).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" fill="#0D1838">' + fmtN(v) + '</text>'; });
+        } else {
+          sv.forEach(function (v, i) { var bx = x(i) - bw / 2 + si * sw; if (v === null) return; var yv = y(v), dol = ns > 1 ? renk : i === vals.indexOf(max) ? '#2F6BFF' : '#9DB8FF';
+            out += '<rect x="' + bx.toFixed(1) + '" y="' + Math.min(y0, yv).toFixed(1) + '" width="' + (sw - (ns > 1 ? 2 : 0)).toFixed(1) + '" height="' + Math.max(1, Math.abs(y0 - yv)).toFixed(1) + '" rx="4" fill="' + dol + '"/><text x="' + (bx + sw / 2).toFixed(1) + '" y="' + (Math.min(y0, yv) - 8).toFixed(1) + '" text-anchor="middle" font-size="' + (ns > 1 ? 12 : fs) + '" font-weight="700" fill="#0D1838">' + fmtN(v) + '</text>'; });
+        }
+      });
+      for (var bi = 0; bi < n; bi++) if (SR.every(function (sv) { return sv[bi] === null || sv[bi] === undefined; })) out += '<text data-bos x="' + x(bi).toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" text-anchor="middle" font-size="12" fill="#6A7593">— veri yok</text>';
+      labs.forEach(function (l, i) { var sa = chartSatir(l); out += '<text x="' + x(i).toFixed(1) + '" y="' + (h - (iki ? 34 : 18)) + '" text-anchor="middle" font-size="' + fs + '" fill="#2A3550">' + sa.map(function (p, j) { return '<tspan x="' + x(i).toFixed(1) + '" dy="' + (j ? 16 : 0) + '">' + X(p) + '</tspan>'; }).join('') + '</text>'; });
     }
     out = out.replace(/#2F6BFF/g, temaRenk(BLUE)).replace(/#9DB8FF/g, temaRenk('#9DB8FF'));      /* çubuk ve çizgi şablonun vurgu rengini alır */
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="100%" font-family="Instrument Sans, Arial, sans-serif">' + out + '</svg>';
@@ -7099,15 +7130,16 @@ var SBX = (function () {
      İlk sütun ölçüt adıdır, rozetlenmez. Metin değişmez; PPTX düz yazıyı basar. */
   var ROZET = [[/^(?:✓|✔|yes|evet|var|var\.|available|supported|desteklenir)$/i, 'ok'], [/^(?:✕|✗|✘|no|hayır|yok|none|not supported|desteklenmez)$/i, 'no'], [/^(?:high|very high|yüksek|çok yüksek|strong|güçlü)$/i, 'hi'], [/^(?:medium|moderate|orta|partial|kısmen|mixed)$/i, 'mid'], [/^(?:low|very low|düşük|çok düşük|weak|zayıf)$/i, 'lo']];
   var rozet = function (c) { var v = String(c || '').trim(); for (var i = 0; i < ROZET.length; i++) if (ROZET[i][0].test(v)) return '<span class="sx-pill sx-pill-' + ROZET[i][1] + '">' + X(v) + '</span>'; return X(c); };
+  var TB_SATIR = 8;      /* sunucu sunum-research TB_SATIR ile aynı */
   var tableHTML = function (t, size) {
-    var hd = arr(t.headers).map(txt), rows = arr(t.rows).slice(0, 6).map(function (r) { return arr(r).map(txt); });
+    var hd = arr(t.headers).map(txt), rows = arr(t.rows).slice(0, TB_SATIR).map(function (r) { return arr(r).map(txt); });      /* #71: 6 satır Q1–Q4 × ölçüt tablosunu kesiyordu */
     /* Başlık satırı şablonun vurgu rengiyle dolu, yazısı zıt renkte (hazır taslakların tablo iskeleti). */
     var ac = temaRenk(BLUE), th = '<th style="background:' + ac + ';color:' + (kontrast('#FFFFFF', ac) >= 3 ? '#FFFFFF' : NAVY) + ';border-bottom-color:' + ac + '">';
     return '<table class="sx-tb" style="font-size:' + (size || 18) + 'px">' + (hd.length ? '<thead><tr>' + hd.map(function (c) { return th + X(c) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c, ci) { return '<td>' + (ci ? rozet(c) : X(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   };
   var mathHTML = function (latex) { if (window.katex && latex) { try { return window.katex.renderToString(latex, { displayMode: true, throwOnError: false }); } catch (e) {} } return X(latex || ''); };
-  LAY.chart = { l: 'grafik', f: function (t, b, c) { var d = (c && c.data) || {}; return head(t).concat([E('chart', 90, 146, 780, 316, { chart: { type: d.type || 'bar', labels: arr(d.labels), data: chartVals(d) } }), E('t', 90, 470, 780, 40, b && b[0] ? { text: b[0], size: 18, color: SOFT } : { text: 'grafiğin söylediğini bir cümleyle yaz', size: 18, color: SOFT, muted: true })]); } };
-  LAY.table = { l: 'tablo', f: function (t, b, c) { var d = (c && c.data) || { headers: ['başlık', 'başlık'], rows: [['', '']] }; var out = head(t).concat([E('table', 70, 150, 820, b && b[0] ? 320 : 340, { table: { headers: arr(d.headers).map(txt), rows: arr(d.rows).slice(0, 6).map(function (r) { return arr(r).map(txt); }) }, size: arr(d.rows).length > 4 || arr(d.headers).length > 4 ? 16 : arr(d.rows).length <= 2 ? 27 : arr(d.rows).length === 3 ? 23 : 19 })]);   /* 2 satırlık tablo asetatın üçte birini dolduruyordu */ if (b && b[0]) out.push(E('t', 70, 478, 820, 34, { text: b[0], size: 15, color: SOFT })); return out; } };
+  LAY.chart = { l: 'grafik', f: function (t, b, c) { var d = (c && c.data) || {}; return head(t).concat([E('chart', 90, 146, 780, 316, { chart: chartEl(d) }), E('t', 90, 470, 780, 40, b && b[0] ? { text: b[0], size: 18, color: SOFT } : { text: 'grafiğin söylediğini bir cümleyle yaz', size: 18, color: SOFT, muted: true })]); } };
+  LAY.table = { l: 'tablo', f: function (t, b, c) { var d = (c && c.data) || { headers: ['başlık', 'başlık'], rows: [['', '']] }; var out = head(t).concat([E('table', 70, 150, 820, b && b[0] ? 320 : 340, { table: { headers: arr(d.headers).map(txt), rows: arr(d.rows).slice(0, TB_SATIR).map(function (r) { return arr(r).map(txt); }) }, size: arr(d.rows).length > 6 || arr(d.headers).length > 5 ? 14 : arr(d.rows).length > 4 || arr(d.headers).length > 4 ? 16 : arr(d.rows).length <= 2 ? 27 : arr(d.rows).length === 3 ? 23 : 19 })]);   /* 2 satırlık tablo asetatın üçte birini dolduruyordu */ if (b && b[0]) out.push(E('t', 70, 478, 820, 34, { text: b[0], size: 15, color: SOFT })); return out; } };
   LAY.math = { l: 'formül', f: function (t, b, c) { var fs = arr(c && c.data).slice(0, 3), out = head(t), hh = fs.length > 1 ? Math.floor(340 / fs.length) : 300;
     fs.forEach(function (f, i) { var y = 150 + i * hh; out.push(E('math', 70, y, 520, hh - 16, { latex: f.latex || '', size: fs.length > 2 ? 22 : 28 })); var vars = arr(f.variables).slice(0, 4).map(function (v) { return txt(v.symbol) + ': ' + txt(v.meaning); }).filter(function (x) { return x.length > 2; }); out.push(E('t', 610, y, 290, hh - 16, { text: (f.name ? txt(f.name) + (vars.length ? '\n' : '') : '') + vars.join('\n'), size: 16, color: SOFT })); });
     if (!fs.length) out.push(E('math', 70, 160, 820, 200, { latex: 'a^2 + b^2 = c^2', size: 32, muted: true })); return out; } };
@@ -10513,8 +10545,26 @@ var SBX = (function () {
       return ik.filter(Boolean).length >= 2 ? { headers: EN ? ['Item', 'Detail'] : ['Başlık', 'Ayrıntı'], rows: b.map(function (x, i) { return ik[i] ? [ik[i][1].trim(), ik[i][2].trim()] : ['', x]; }) } : { headers: ['#', EN ? 'Detail' : 'Ayrıntı'], rows: b.map(function (x, i) { return [String(i + 1), x]; }) }; }
     if (k === 'chart') { var sc = sayiCek(b); if (sc.length < 2) return null; return { type: 'bar', labels: sc.map(function (o) { return o.br && o.br !== '%' ? o.l + ' (' + o.br + ')' : o.l; }), data: sc.map(function (o) { return o.v; }) }; }
     return null; };
+  /* #71: tablodan grafik. Satırlar (ya da dönemler satırdaysa sütunlar) seridir; hücre birebir sayı değilse seri alınmaz (tahmin yok).
+     Seriler birime göre gruplanır, yalnız ilk birim grubu tek eksende çizilir; ayrı birimli seriler tabloda kalır ve söylenir. */
+  var TG_DON = /^\s*(?:(?:19|20)\d{2}|[QÇ][1-4](?:\s*(?:19|20)?\d{2})?|H[12])\s*$/i, TG_BOS = /^\s*(?:|—|–|-|n\/a|na|veri yok|yok|no data)\s*$/i;
+  var tgSayi = function (h) { h = String(h == null ? '' : h).replace(/\[\d+(?:\s*[,–-]\s*\d+)*\]/g, '').trim(); if (TG_BOS.test(h)) return null; if (/^-?\d{1,3}[.,]\d{3}$/.test(h)) return undefined; /* 1.185 / 1,185: binlik mi ondalık mı belirsiz → tahmin yok */ return /^-?\d+(?:[.,]\d+)?$/.test(h) ? +h.replace(',', '.') : undefined; };
+  var tgAd = function (h) { var m = String(h || '').trim().match(/^(.+?)\s*\(([^)]{1,20})\)\s*$/); return m ? { ad: m[1].trim(), birim: m[2].trim() } : { ad: String(h || '').trim(), birim: '' }; };
+  var tabloGrafik = function (t) {
+    var hd = arr(t && t.headers).map(txt), rows = arr(t && t.rows).map(function (r) { return arr(r).map(txt); }); if (hd.length < 3 || rows.length < 1) return null;
+    var donSatir = rows.filter(function (r) { return TG_DON.test(r[0] || ''); }).length >= 2, labels, ser = [];
+    if (donSatir) { labels = rows.map(function (r) { return r[0]; }); hd.slice(1).forEach(function (h, j) { ser.push({ a: tgAd(h), d: rows.map(function (r) { return tgSayi(r[j + 1]); }) }); }); }
+    else { labels = hd.slice(1); rows.forEach(function (r) { ser.push({ a: tgAd(r[0]), d: labels.map(function (l, j) { return tgSayi(r[j + 1]); }) }); }); }
+    ser = ser.filter(function (x) { return x.a.ad && x.d.every(function (v) { return v !== undefined; }) && x.d.filter(function (v) { return v !== null; }).length >= 2; });
+    if (!ser.length || labels.length < 2) return null;
+    var b0 = ser[0].a.birim, ayn = ser.filter(function (x) { return x.a.birim === b0; }).slice(0, 4), kal = ser.filter(function (x) { return ayn.indexOf(x) < 0; });
+    var d = { type: labels.every(function (l) { return TG_DON.test(l); }) ? 'line' : 'bar', labels: labels, data: ayn[0].d, unit: b0, name: ayn[0].a.ad };
+    if (ayn.length > 1) d.series = ayn.map(function (x) { return { ad: x.a.ad, birim: x.a.birim, data: x.d }; });
+    var EN = typeof curLang === 'function' && curLang() === 'en';
+    return { data: d, not: (EN ? ' Chart drawn from the table: ' : ' Grafik tablodan çizildi: ') + ayn.map(function (x) { return x.a.ad; }).join(', ') + (kal.length ? (EN ? '; different units stay out of this axis: ' : '; farklı birimdekiler aynı eksene konmadı: ') + kal.map(function (x) { return x.a.ad + (x.a.birim ? ' (' + x.a.birim + ')' : ''); }).join(', ') + '.' : '.') };
+  };
   var duzenOlur = function (s, d) { var n = arr(s.b).filter(Boolean).length, var0 = dataKind(s, d.k) || (s.dataAsil && dataKind({ data: s.dataAsil }, d.k));
-    if (d.k === 'chart' && !var0 && sayiCek(s.b).length < 2) return { ok: false, neden: 'maddelerde aynı birimden en az iki sayı yok' };
+    if (d.k === 'chart' && !var0 && sayiCek(s.b).length < 2 && !arr(s.els).some(function (e) { return e.type === 'table' && e.table && tabloGrafik(e.table); })) return { ok: false, neden: 'maddelerde aynı birimden en az iki sayı yok' };
     if ((d.k === 'table' || d.k === 'diagram') && !var0 && n < 2) return { ok: false, neden: 'en az iki madde gerekir' };
     if (d.k === 'math' && !var0) return { ok: false, neden: 'formül verisi yok' };
     return { ok: true, neden: '' }; };
@@ -10555,6 +10605,7 @@ var SBX = (function () {
     var t = titleOf(s), bl = slaytMaddeleri(s), c = { zorla: 1 }, not = '';
     /* asetatta zaten veri varsa (grafik, tablo, diyagram, formül) o kullanılır; yoksa maddeler dönüştürülür */
     s.els.forEach(function (x) { if (x.type === 'chart' && x.chart && k === 'chart') c.data = x.chart; if (x.type === 'table' && x.table && k === 'table') c.data = x.table; if (x.type === 'mmd' && (x.svg || x.code) && k === 'diagram') c.data = { svg: x.svg, mermaid: x.code }; if (x.type === 'math' && x.latex && k === 'math') (c.data = c.data || []).push({ latex: x.latex }); });
+    if (!c.data && k === 'chart') { var tbx = s.els.filter(function (x) { return x.type === 'table' && x.table && !x.muted; })[0], tg = tbx ? tabloGrafik(tbx.table) : null; if (tg) { c.data = tg.data; not = tg.not; } }
     if (!c.data && (k === 'chart' || k === 'table')) { c.data = donustur(k, bl); if (!c.data) { say(k === 'chart' ? 'Grafik için asetatta aynı birimden en az iki sayı yok; önce sayıları yaz ya da başka düzen seç.' : 'Tablo için en az iki madde gerekir.'); return; } not = k === 'chart' ? ' Sayılar maddelerden alındı; grafiği kontrol et.' : ' Maddeler tabloya çevrildi.'; }
     if (!c.data && k === 'diagram') { k = 'list'; v = 12; not = ' Diyagram verisi yoktu; maddeler numaralı süreç akışına çevrildi.'; }
     if (!c.data && k === 'math') { say('Bu asetatta formül yok; formül düzeni boş açılmaz.'); return; }
@@ -11177,7 +11228,7 @@ var SBX = (function () {
         /* basılmış (üretilmiş) destede kalan yer tutucu hatadır; düzenleyicide elle eklenmiş ya da elle kurulan destede uyarı */
         if (e.muted && /^(h|t|ul|math)$/.test(e.type)) { yer = true; add('PLACEHOLDER_LEFT', yol && !elle ? 'error' : 'warning', n, e.id); }
         if (e.muted) return;
-        if (e.type === 'chart' && !chartVals(e.chart || {}).length) add('CHART_EMPTY', null, n, e.id);
+        if (e.type === 'chart' && !chartSay(e.chart)) add('CHART_EMPTY', null, n, e.id);
         if (e.type === 'table') { var tb = e.table || {}, nc = Math.max(arr(tb.headers).length, arr(tb.rows).reduce(function (m, r) { return Math.max(m, arr(r).length); }, 0)); if (!nc) add('TABLE_EMPTY', null, n, e.id); }
         if (e.type === 'img') {
           var u = String(e.src || '');
@@ -11787,6 +11838,7 @@ var SBX = (function () {
       while ((m = re.exec(par))) { var w = m[1]; if (KB_KISA.test(kbKatla(w).toUpperCase()) || ad.indexOf(bvK(w)) >= 0 || k.indexOf(w) >= 0) continue; k.push(w); }
     });
     if (k.length) b.kaynakIstek = k.slice(0, 8);
+    var gi = typeof vgIstek === 'function' ? vgIstek(t) : []; if (gi.length) b.gorselIstek = gi;      /* #71: açıkça istenen grafik/tablo */
     return b;
   };
   /* satırlar: #68 bvSatirlar + kısa etiket (yıl taşıyabilir: "2025 hedefi") + tablo başlığı; "01" numara öğesi satır değil */
@@ -11831,7 +11883,7 @@ var SBX = (function () {
     });
     return out;
   };
-  var kbNoktalar = function (e, bas) { var L = arr(e.chart.labels); return arr(e.chart.data).map(function (v, j) { var l = String(L[j] == null ? '' : L[j]); return { v: +v, ham: String(v), lab: l, yil: bvYillar(l), q: kbQ(l), birim: kbBirimAd(bas) }; }).filter(function (p) { return isFinite(p.v); }); };
+  var kbNoktalar = function (e, bas) { var L = arr(e.chart.labels); return arr(e.chart.data).map(function (v, j) { var l = String(L[j] == null ? '' : L[j]); return { v: v == null || typeof v === 'boolean' || String(v).trim() === '' || !isFinite(+v) ? null : +v, ham: String(v), lab: l, yil: bvYillar(l), q: kbQ(l), birim: kbBirimAd(bas) }; }).filter(function (p) { return p.v !== null; }); };      /* #71: null eskiden +null = 0 sayılıyordu */
   /* destenin veri kimliği (§3): metric · value · unit · period · geographic_scope · measurement_scope · status · provenance ·
      source_id · series_id. Saklanmaz; EK GÖREV değişmezlik testleri ve inceleme için. */
   var kbKimlik = function (d) {
@@ -12074,6 +12126,55 @@ var SBX = (function () {
     return bulgu.slice(n0).filter(function (z) { return z.severity === 'error'; }).length;
   };
   /* #69 son */
+  /* #71 (Phase 15) GRAFİK · TABLO DENETİMİ. Yalnız bulgu: metne, veriye, nota, durum'a dokunmaz; ağ/model yok. Belirsiz durum uyarıdır;
+     yalnız etiketlerde açıkça iki farklı "(birim)" varsa MIXED_UNIT_AXIS hata olur. */
+  var VG_RET = /(?:yapma|kullanma|koyma|ekleme)(?![kl])|(?:^|[^\p{L}])istem(?:e|i)|olmasın|gerek yok|without|no (?:chart|table)|don't|do not/iu;
+  var vgIstek = function (t) { var o = [];
+    String(t || '').split(/[.;\n]+/).forEach(function (c) { if (VG_RET.test(c)) return;
+      if (/(?:^|[^\p{L}])(?:grafi[kğ]|chart|graph)/iu.test(c) && o.indexOf('grafik') < 0) o.push('grafik');
+      if (/(?:^|[^\p{L}])(?:tablo|table)/iu.test(c) && o.indexOf('tablo') < 0) o.push('tablo'); });
+    return o; };
+  var VG_BIRIM = /%|\([^)]{1,24}\)|(?:^|[^\p{L}])(?:USD|EUR|TL|GW|MW|kW|MWp|TWh|GWh|MWh|kWh|Mt|ton|kişi|adet|km|kg|milyon|milyar|bin|million|billion|thousand|people|saat|hours)(?![\p{L}])|[$€₺°]/iu;
+  var VG_YOK = /veri(?:si)? yok|bilinmiyor|açıklanmadı|no data|not available|n\/a/i;
+  var vgBulgu = function (d, bulgu) {
+    var B = d && d.butunluk && typeof d.butunluk === 'object' ? d.butunluk : null, n0 = bulgu.length, gor = {}, sl = arr(d && d.slides);
+    var add = function (c, n, el, why, sev) { var k = c + '@' + n + '@' + (el || ''); if (gor[k]) return; gor[k] = 1; bulgu.push({ code: c, severity: sev || ICERIK[c][0], slide: n, el: el || null, why: why ? String(why).slice(0, 200) : undefined }); };
+    var metin = function (e) { return !e || e.muted || e.dz || e.type === 'chart' || e.type === 'img' ? '' : e.type === 'table' && e.table ? [].concat(arr(e.table.headers), [].concat.apply([], arr(e.table.rows).map(arr))).join(' ') : String(e.text || ''); };
+    /* verisi olmadığı söylenen dönemler (yıl / çeyrek), bütün destede */
+    var yokY = {}, yokQ = {};
+    sl.forEach(function (s) { arr(s && s.els).map(metin).concat([String((s && s.notes) || '')]).join('\n').split(/[.;\n]+/).forEach(function (c) { if (!VG_YOK.test(c)) return; bvYillar(c).forEach(function (y) { yokY[y] = 1; }); kbQ(c).forEach(function (q) { yokQ[q] = 1; }); }); });
+    var yokMu = function (l) { return bvYillar(l).some(function (y) { return yokY[y]; }) || kbQ(l).some(function (q) { return yokQ[q]; }); };
+    var grafikVar = 0, tabloVar = 0, adBirim = {};
+    arr(B && B.seri).forEach(function (S) { if (S && S.ad) adBirim[S.ad] = String(S.birim || ''); });
+    sl.forEach(function (s, i) {
+      if (!s || !Array.isArray(s.els)) return;
+      var n = i + 1, yazi = s.els.map(metin).join(' '), bas = String((typeof titleOf === 'function' ? titleOf(s) : '') || '');
+      s.els.forEach(function (e) {
+        if (!e || e.muted || e.dz) return;
+        if (e.type === 'table' && e.table) { tabloVar = 1; var hd = arr(e.table.headers);
+          arr(e.table.rows).forEach(function (r) { arr(r).forEach(function (c, j) { if (j && String(c).trim() === '0' && yokMu(String(hd[j] || '') + ' ' + String(arr(r)[0] || ''))) add('ZERO_FOR_MISSING', n, e.id, String(arr(r)[0] || '') + ' · ' + String(hd[j] || '') + ': tabloda 0, destede "veri yok"'); }); }); return; }
+        if (e.type !== 'chart' || !e.chart) return;
+        grafikVar = 1; var c = e.chart, ty = String(c.type || 'bar').toLowerCase(), L = arr(c.labels).map(String), V = chartVals(c);
+        /* eksik → 0 */
+        V.forEach(function (v, j) { if (v === 0 && yokMu(L[j] || '')) add('ZERO_FOR_MISSING', n, e.id, (L[j] || (j + 1)) + ': grafikte 0, destede "veri yok"'); });
+        /* tek eksende iki birim: etiket sonekleri açıkça farklıysa hata; kullanıcı serilerinin adlarıyla (birimleri farklı) uyarı */
+        var ek = []; L.forEach(function (l) { var m = l.match(/\(([^)]{1,20})\)\s*$/); if (m && ek.indexOf(m[1].trim()) < 0) ek.push(m[1].trim()); });
+        var tekE = !/pie|doughnut|pasta|ring/.test(ty);
+        if (tekE && ek.length > 1) add('MIXED_UNIT_AXIS', n, e.id, 'aynı eksende ' + ek.join(' · '), 'error');
+        else if (tekE && !arr(c.series).length) { var bu = {}; L.forEach(function (l) { var k = bvK(l); Object.keys(adBirim).forEach(function (a) { if (new RegExp('(?:^|[^\\p{L}])' + a + '(?![\\p{L}])', 'u').test(k)) bu[adBirim[a]] = (bu[adBirim[a]] || []).concat([a.toUpperCase()]); }); });
+          if (Object.keys(bu).length > 1) add('MIXED_UNIT_AXIS', n, e.id, Object.keys(bu).map(function (b) { return bu[b].join('/') + (b ? ' (' + b + ')' : ''); }).join(' · ') + ' aynı eksende'); }
+        /* birim: eksen başlığı (c.unit / seri birimi) yoksa başlıkta, etikette ya da asetat yazısında aranır */
+        if (tekE && !c.unit && !arr(c.series).some(function (x) { return x && x.birim; }) && !VG_BIRIM.test(bas + ' ' + L.join(' ') + ' ' + yazi)) add('AXIS_UNIT_MISSING', n, e.id, (bas || 'grafik') + ': birim yok');
+        /* kullanıcı verisi + atıf */
+        if (c.kaynak === 'kullanici' && !(B && B.sentetik) && (/\[\d+(?:\s*[,–-]\s*\d+)*\]/.test(yazi) || arr(s.src).length)) add('USER_DATA_CITED', n, e.id, 'grafik değerleri talimattan; asetatta kaynak atfı var');
+      });
+    });
+    /* tek bulgu: eksik istenen görseller birlikte söylenir (asetat başına kod bir kez) */
+    var eksikG = arr(B && B.gorselIstek).filter(function (g) { return (g === 'grafik' && !grafikVar) || (g === 'tablo' && !tabloVar); });
+    if (eksikG.length) add('REQUESTED_VISUAL_MISSING', null, null, 'talimatta ' + eksikG.join(' ve ') + ' istendi, destede yok');
+    return bulgu.slice(n0).filter(function (z) { return z.severity === 'error'; }).length;
+  };
+  /* #71 son */
   var qaKok = function (t) { var m = String(t || '').toLocaleLowerCase('tr').match(/[\p{L}\p{N}]{4,}/gu) || []; return m.map(function (w) { return w.slice(0, 5); }).filter(function (w, i, a) { return a.indexOf(w) === i; }); };
   var qaAnlati = function (s, n, bulgu, sira) {
     var lay = s.lay, v = s.v || 0, t = titleOf(s), yapi = /^(cover|end|refs)$/.test(lay) || (lay === 'list' && (v === 10 || /^(gündem|içindekiler|akış|sunum akışı|agenda|outline|contents)\b/i.test(String(t || '').trim())));
@@ -12256,7 +12357,14 @@ var SBX = (function () {
     CALCULATION_MISMATCH: ['warning', 'hesap tutmuyor (oran, yüzde puan ↔ göreli değişim)', 'a calculation does not match (ratio, percentage points vs relative change)'],
     VISUAL_DATA_MISMATCH: ['warning', 'grafik/tablo değeri metindeki ya da öteki görseldeki değerle tutmuyor', 'a chart/table value does not match the text or the other visual'],
     CLAIM_SCOPE_TOO_BROAD: ['warning', 'iddia veriden geniş (LTV/CAC → getiri/kârlılık)', 'the claim is broader than the data (LTV/CAC → return/profitability)'],
-    REQUESTED_SOURCE_MISSING: ['warning', 'adıyla istenen kaynak kaynakçada yok', 'a source requested by name is not in the references']
+    REQUESTED_SOURCE_MISSING: ['warning', 'adıyla istenen kaynak kaynakçada yok', 'a source requested by name is not in the references'],
+    /* #71 (Phase 15) grafik · tablo. Öteki durumlar var olan kodlarla: veriyle uyuşmayan grafik SERIES_VALUE_CHANGED/VISUAL_DATA_MISMATCH,
+       eksik seri/dönem DATA_TABLE_INCOMPLETE/SERIES_PERIOD_MISSING, kaybolan atıf #49/#68 kaynak kodları, PDF/PPTX EXPORT_* */
+    REQUESTED_VISUAL_MISSING: ['warning', 'talimatta istenen grafik/tablo destede yok', 'a chart/table asked for in the instructions is not in the deck'],
+    AXIS_UNIT_MISSING: ['warning', 'grafiğin birimi eksende, başlıkta ya da etikette yok', 'the chart unit is not on the axis, title or labels'],
+    MIXED_UNIT_AXIS: ['warning', 'farklı birimdeki değerler aynı eksende', 'values with different units share one axis'],
+    ZERO_FOR_MISSING: ['warning', 'verisi olmadığı söylenen dönem 0 diye gösterilmiş', 'a period said to have no data is shown as 0'],
+    USER_DATA_CITED: ['warning', 'kullanıcının verdiği değerler dış kaynağa bağlanmış görünüyor', 'user-provided values appear attributed to an external source']
   };
   var KALITE_EN = { slide_count_mismatch: 'slide count does not match your request', duplicate_titles: 'the same title on several slides',
     weak_speaker_notes: 'speaker notes are short', dense_slides: 'some slides are too dense', visual_repetition: 'the same layout back to back',
@@ -12370,7 +12478,12 @@ var SBX = (function () {
     CALCULATION_MISMATCH: ['Hesabı yeniden yap; yüzde puan farkını göreli değişimden ayır.', 'Recompute; distinguish percentage points from relative change.'],
     VISUAL_DATA_MISMATCH: ['Grafik, tablo ve metni aynı değere getir.', 'Make the chart, the table and the text show the same value.'],
     CLAIM_SCOPE_TOO_BROAD: ['İddiayı oranın gösterdiğiyle sınırla; getiri/kâr için ayrı veri gerekir.', 'Limit the claim to what the ratio shows; return/profit needs separate data.'],
-    REQUESTED_SOURCE_MISSING: ['İstenen kaynağı ekle ya da kullanılamadığını belirt.', 'Add the requested source or state that it could not be used.']
+    REQUESTED_SOURCE_MISSING: ['İstenen kaynağı ekle ya da kullanılamadığını belirt.', 'Add the requested source or state that it could not be used.'],
+    REQUESTED_VISUAL_MISSING: ['Veri yeterliyse grafik/tablo düzenine geç; değilse eksik veriyi belirt.', 'Switch to a chart/table layout if the data is enough; otherwise state what is missing.'],
+    AXIS_UNIT_MISSING: ['Birimi başlığa ya da grafiğin açıklamasına yaz.', 'Add the unit to the title or the chart caption.'],
+    MIXED_UNIT_AXIS: ['Her birimi ayrı grafikte ya da tabloda göster.', 'Show each unit in its own chart or in a table.'],
+    ZERO_FOR_MISSING: ['Eksik dönemi 0 yazmak yerine boş bırak ve "veri yok" de.', 'Leave the missing period empty and say "no data" instead of 0.'],
+    USER_DATA_CITED: ['Kullanıcı verisini "kullanıcının verdiği veri" diye etiketle; kaynak yalnız gerçekten bu değerleri veriyorsa kalsın.', 'Label user data as provided by the user; keep a source only if it really gives these values.']
   };
   var QA_GENEL = ['Asetatı açıp bu bulguyu gözden geçir.', 'Open the slide and review this finding.'];
   var qaOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
@@ -12403,6 +12516,7 @@ var SBX = (function () {
     qaKalite(d, out.bulgu);      /* #66: yalnız info; aşağıdaki "yerel" durumu yalnız info dışını sayar */
     var p0 = typeof bvBulgu === 'function' ? bvBulgu(d, out.bulgu) : 0;      /* #68: veri bütünlüğü; metne dokunmaz */
     p0 += typeof kbBulgu === 'function' ? kbBulgu(d, out.bulgu) : 0;      /* #69: kanıt · metrik · iddia; metne dokunmaz */
+    p0 += typeof vgBulgu === 'function' ? vgBulgu(d, out.bulgu) : 0;      /* #71: grafik · tablo; metne dokunmaz */
     var bit = function () { if (p0) { out.durum = 'error'; out.not = 'Veri bütünlüğü hatası: ' + p0 + ' kritik bulgu (görsel onay tek başına yeterli değil)' + (out.not ? ' · ' + out.not : ''); } return out; };
     var yerel = out.bulgu.some(function (z) { return z.severity !== 'info'; });
     if (q == null) return bit();
@@ -12895,7 +13009,7 @@ var SBX = (function () {
   var gorselAd = function (t) { return txt(t).replace(/\s*\((?:slide|slayt|sayfa|page)s?\s*\d+(?:\s*[\/–-]\s*\d+)*\)\s*$/i, '').replace(/^(?:tablo|table|şekil|figure|diyagram|diagram|grafik|chart)\s*\d+\s*[.:–-]\s*/i, '').trim(); };
   var cardVisuals = function (c, lang) {
     var en = lang === 'en', out = [];
-    arr(c.charts).filter(function (x) { return chartVals(x).length >= 2; }).slice(0, 2).forEach(function (x) { out.push({ t: gorselAd(x.title) || (en ? 'In numbers' : 'Rakamlarla'), k: 'chart', b: x.caption || x.description ? [txt(x.caption || x.description)] : [], data: { type: x.type || 'bar', labels: chartLabels(x, chartVals(x).length), data: chartVals(x) } }); });
+    arr(c.charts).filter(function (x) { return chartSay(x) >= 2; }).slice(0, 2).forEach(function (x) { out.push({ t: gorselAd(x.title) || (en ? 'In numbers' : 'Rakamlarla'), k: 'chart', b: x.caption || x.description ? [txt(x.caption || x.description)] : [], data: { type: x.type || 'bar', labels: chartLabels(x, chartVals(x).length), data: chartVals(x) } }); });
     arr(c.tables).filter(function (x) { return arr(x.rows).length; }).slice(0, 2).forEach(function (x) { out.push({ t: gorselAd(x.title) || (en ? 'At a glance' : 'Bir bakışta'), k: 'table', b: [], data: { headers: arr(x.headers).map(txt), rows: arr(x.rows).slice(0, 6).map(function (r) { return arr(r).map(txt); }) } }); });
     var fs = arr(c.formulas).filter(function (f) { return f && f.latex; });
     for (var i = 0; i < Math.min(fs.length, 6); i += 3) out.push({ t: i ? (en ? 'More formulas' : 'Diğer formüller') : (en ? 'Key formulas' : 'Temel formüller'), k: 'math', b: [], data: fs.slice(i, i + 3) });
@@ -12912,7 +13026,7 @@ var SBX = (function () {
      olarak çıkıyordu — 13 asetatın 2'si böyleydi. Şeritte veri yoksa o tür
      seçilemez; yine de veri olmadan gelirse basarken madde listesine düşer. */
   var dataKind = function (s, k) {
-    if (k === 'chart') return !!(s.data && chartVals(s.data).length >= 2);
+    if (k === 'chart') return !!(s.data && chartSay(s.data) >= 2);
     if (k === 'table') return !!(s.data && arr(s.data.rows).some(function (r) { return arr(r).some(function (c) { return txt(c); }); }));
     if (k === 'math') return arr(s.data).length > 0;
     if (k === 'diagram') return !!(s.data && (s.data.svg || s.data.mermaid));
@@ -13149,7 +13263,7 @@ var SBX = (function () {
       b = b.map(function (v) { return v.replace(/%%(?=\d)/g, '%').replace(/,\s*src\s*\d+(?:\s*,\s*\d+)*(?=\s*\))/gi, '').replace(/\s*\(\s*src\s*\d+(?:\s*,\s*\d+)*\s*\)/gi, ''); });      /* #68: "%%25" ve "(…, src 1)" görünür hataları */
       var s = { t: txt(x.title).replace(/\s*\((?:stat|time|list|chart|table|two|quote|swot)\)\s*$/i, '') || 'Asetat', k: 'list', b: b, notes: txt(x.notes), img: x.image && (x.image.q || x.image.entity) ? { q: txt(x.image.q), entity: txt(x.image.entity) } : null, src: arr(x.src), warnI: arr(x.warn).filter(function (i) { return b[i]; }), why: x.why || {}, fixed: arr(x.fixed), pv: pvB };
       if (k === 'stat' && st.length >= 3) { s.k = 'stat'; s.b = st.slice(0, 3).map(function (v) { return txt(v.value) + ' — ' + txt(v.label); }); s.data = { stats: st.slice(0, 3) }; s.warnI = []; s.pv = pvS.slice(0, 3); }
-      else if (k === 'chart' && x.chart && arr(x.chart.values).length >= 2) { s.k = 'chart'; s.data = { type: x.chart.type || 'bar', labels: arr(x.chart.labels).map(txt), data: arr(x.chart.values) }; s.b = b.length ? b.slice(0, 3) : x.chart.unit ? ['(' + txt(x.chart.unit) + ')'] : [];      /* 2-3 çıkarım varsa grafik yanında kutularda (VARY.chart) */
+      else if (k === 'chart' && x.chart && chartSay(x.chart) >= 2) { s.k = 'chart'; s.data = { type: x.chart.type || 'bar', labels: arr(x.chart.labels).map(txt), data: arr(x.chart.values).map(chartNum) }; if (x.chart.unit) s.data.unit = txt(x.chart.unit).slice(0, 24); if (x.chart.name) s.data.name = txt(x.chart.name).slice(0, 40); if (x.chart.kaynak === 'kullanici') s.data.kaynak = 'kullanici';      /* #71: birim eksen başlığına, köken (kullanıcı verisi) QA'ya */ s.b = b.length ? b.slice(0, 3) : x.chart.unit ? ['(' + txt(x.chart.unit) + ')'] : [];      /* 2-3 çıkarım varsa grafik yanında kutularda (VARY.chart) */
         /* #66: çıkarım maddesi varken birim hiçbir yerde kalmıyordu (çizim ve PPTX birim taşımaz); başlıkta ya da etikette yoksa başlığa eklenir */
         var un = txt(x.chart.unit).slice(0, 24), unK = un.toLocaleLowerCase('tr'); if (b.length && un && (s.t + ' ' + s.data.labels.join(' ')).toLocaleLowerCase('tr').indexOf(unK) < 0) s.t += ' (' + un + ')';
         /* #49: grafiğin çıkarım maddesindeki anlam uyarısı düşüyordu; yalnız basılan maddelerinki kalır */ s.warnI = b.length ? s.warnI.filter(function (i) { return i < s.b.length; }) : []; s.pv = b.length ? pvB.slice(0, 3) : []; s.pvC = arr(x.chart.values).map(function (v, i) { return pm0.c[i] || []; }); }
@@ -13820,7 +13934,8 @@ var SBX = (function () {
     var sl = arr(d.slides).map(function (x) {
       var ch = x.els.filter(function (e) { return e.type === 'chart' && !e.muted && e.chart; })[0], cv = ch ? chartVals(ch.chart) : [];      /* #38: grafiğin rakamları da yinelenen rakam ölçütüne girer */
       var co = { text: bodyOf(x) || '', design_variant: x.lay || 'section', look: (x.lay || 'section') + ':' + (x.v || 0), has_visual: gorselVar(x), placeholder: yerTutucu(x) };
-      if (cv.length >= 2) co.chart = { type: 'bar', labels: cv.map(function (v, i) { return String(arr(ch.chart.labels)[i] || i + 1); }), data: cv };
+      var cl = cv.map(function (v, i) { return String(arr(ch.chart.labels)[i] || i + 1); }).filter(function (l, i) { return cv[i] !== null; }); cv = cv.filter(function (v) { return v !== null; });
+      if (cv.length >= 2) co.chart = { type: 'bar', labels: cl, data: cv };
       return { title: titleOf(x) || '', speaker_notes: x.notes || '', content: co };
     });
     if (!sl.length) return;
@@ -14186,7 +14301,7 @@ var SBX = (function () {
     if (mode === 'append') deck.slides = deck.slides.concat(made); else deck.slides = made;
     if (kyR.kaynaklar.length) deck.kaynaklar = kyR.kaynaklar; else if (mode !== 'append') delete deck.kaynaklar;      /* #49: yeni basım eski kaydı siler, ekleme kipi birleştirir */
     if (mode !== 'append') { var bv0 = plotMeta.butunluk, sy0 = plotMeta.sayi || {};      /* #68: bütünlük künyesi; QA (bvBulgu) okur, deckKey'e girmez */
-      if (bv0 || sy0.istek) deck.butunluk = { sentetik: !!(bv0 && bv0.sentetik), talep: arr(bv0 && bv0.talep), donem: arr(bv0 && bv0.donem), yil: arr(bv0 && bv0.yil), seri: arr(bv0 && bv0.seri), soyulan: arr(bv0 && bv0.soyulan), yillik: arr(bv0 && bv0.yillik), kaynakIstek: arr(bv0 && bv0.kaynakIstek),
+      if (bv0 || sy0.istek) deck.butunluk = { sentetik: !!(bv0 && bv0.sentetik), talep: arr(bv0 && bv0.talep), donem: arr(bv0 && bv0.donem), yil: arr(bv0 && bv0.yil), seri: arr(bv0 && bv0.seri), soyulan: arr(bv0 && bv0.soyulan), yillik: arr(bv0 && bv0.yillik), kaynakIstek: arr(bv0 && bv0.kaynakIstek), gorselIstek: arr(bv0 && bv0.gorselIstek),
         birlesen: arr(sy0.birlesen), cikan: arr(sy0.cikan), kritikCikan: arr(sy0.kritikCikan), gundemYok: sy0.gundemYok ? 1 : 0, fazla: +sy0.fazla || 0 }; else delete deck.butunluk; }
     if (!deck.title || mode !== 'append') deck.title = plotMeta.title || deck.title;
     if (plotMeta.lang) deck.lang = plotMeta.lang;
@@ -14528,13 +14643,17 @@ var SBX = (function () {
             var ko = e.kaynak && e.kaynak.w > 0 && e.kaynak.h > 0 ? e.kaynak.w / e.kaynak.h : 0, nr = e.kap ? e.oran || 1.5 : ko || await oranOf(isrc) || (box.h ? box.w / box.h : 1);
             sl.addImage({ data: isrc, x: box.x, y: box.y, w: box.h * nr, h: box.h, sizing: { type: 'cover', w: box.w, h: box.h } }); }   /* w/h fotoğrafın kendi oranını taşır; adresli fotoğraf önceden indirildi */
           else if (e.type === 'chart') {
-            var ch = e.chart || {}, vals = chartVals(ch); if (!vals.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; } var ty = String(ch.type || 'bar').toLowerCase();
-            if (ty === 'ring') { var rv0 = Math.max(0, Math.min(100, vals[0])); sl.addChart(pp.ChartType.doughnut, [{ name: titleOf(s) || 'Oran', labels: ['', ''], values: [rv0, 100 - rv0] }], Object.assign({}, box, { chartColors: [hex(temaRenk(BLUE)), 'E4E8F1'], showLegend: false, showValue: false, holeSize: 78 })); continue; }
+            var ch = e.chart || {}, vals = chartVals(ch), vd = vals.filter(function (v) { return v !== null; }); if (!vd.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; } var ty = String(ch.type || 'bar').toLowerCase();
+            if (ty === 'ring') { var rv0 = Math.max(0, Math.min(100, vd[0])); sl.addChart(pp.ChartType.doughnut, [{ name: titleOf(s) || 'Oran', labels: ['', ''], values: [rv0, 100 - rv0] }], Object.assign({}, box, { chartColors: [hex(temaRenk(BLUE)), 'E4E8F1'], showLegend: false, showValue: false, holeSize: 78 })); continue; }
             var ct = /doughnut/.test(ty) ? pp.ChartType.doughnut : /pie|pasta/.test(ty) ? pp.ChartType.pie : /line|çizgi/.test(ty) ? pp.ChartType.line : pp.ChartType.bar;
             /* #47: pptxgenjs çubuk/çizgi değer etiketini "#,##0" yazar, 0,4 PowerPoint'te "0", 24,5 "25" görünürdü (editör chartSVG/fmtN
                ondalığı gösterir). Ondalıklı seride etiket en çok 2 haneli ondalık taşır; tam sayılı seri ve pasta/halka (General) aynı kalır. */
-            var ond = ct === pp.ChartType.bar || ct === pp.ChartType.line ? vals.reduce(function (m, v) { var k = String(v).split('.')[1]; return Math.max(m, k ? Math.min(2, k.length) : 0); }, 0) : 0;
-            sl.addChart(ct, [{ name: titleOf(s) || 'Seri', labels: chartLabels(ch, vals.length), values: vals }], Object.assign({}, box, { barDir: 'col', chartColors: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut ? PAL.map(function (c) { return c.slice(1); }) : ['2F6BFF'], showValue: true, dataLabelFontSize: 10, catAxisLabelFontSize: 10, valAxisLabelFontSize: 9, showLegend: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut, legendPos: 'r', legendFontSize: 10, lineSize: 3 }, ond ? { dataLabelFormatCode: '#,##0.' + '0'.repeat(ond) } : {}));
+            var ond = ct === pp.ChartType.bar || ct === pp.ChartType.line ? [].concat.apply([], chartSeri(ch).ser.map(function (x) { return x.data; })).reduce(function (m, v) { var k = v === null ? '' : String(v).split('.')[1]; return Math.max(m, k ? Math.min(2, k.length) : 0); }, 0) : 0;
+            /* #71: yerli grafik düzenlenebilir veriyle: seri adı ölçüt (birim), aynı birimli seriler birlikte, ayrı birim ayrı eksene konmaz
+               (editör çizimiyle aynı chartSeri), eksik değer boş hücre + "gap" (0 değil), birim değer ekseni başlığında. */
+            var CSp = ct === pp.ChartType.bar || ct === pp.ChartType.line ? chartSeri(ch) : { ser: [{ ad: txt(ch.name || ''), data: vals }], birim: txt(ch.unit || ''), ayri: [] }, nL = vals.length;
+            var serP = CSp.ser.slice(0, 4).map(function (x, xi) { var ad = x.ad || (CSp.ser.length > 1 ? 'Seri ' + (xi + 1) : titleOf(s) || 'Seri'); return { name: ad + (CSp.birim && ad.indexOf(CSp.birim) < 0 ? ' (' + CSp.birim + ')' : ''), labels: chartLabels(ch, nL), values: x.data.slice(0, nL).concat(Array(Math.max(0, nL - x.data.length)).fill(null)) }; });
+            sl.addChart(ct, serP, Object.assign({}, box, { barDir: 'col', chartColors: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut ? PAL.map(function (c) { return c.slice(1); }) : ['2F6BFF', 'E8B53A', '1E8A55', 'C9483B'].slice(0, Math.max(1, serP.length)), showValue: true, dataLabelFontSize: 10, catAxisLabelFontSize: 10, valAxisLabelFontSize: 9, showLegend: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut || serP.length > 1, legendPos: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut ? 'r' : 't', legendFontSize: 10, lineSize: 3, displayBlanksAs: 'gap' }, CSp.birim && ct !== pp.ChartType.pie && ct !== pp.ChartType.doughnut ? { showValAxisTitle: true, valAxisTitle: CSp.birim, valAxisTitleFontSize: 10, valAxisTitleColor: '6A7593' } : {}, ond ? { dataLabelFormatCode: '#,##0.' + '0'.repeat(ond) } : {}));
           }
           else if (e.type === 'table') {
             var tb = e.table || {}, hd = arr(tb.headers), rows = arr(tb.rows), nc = Math.max(hd.length, rows.reduce(function (m, r) { return Math.max(m, arr(r).length); }, 0)); if (!nc) { qaK.push(['EXPORT_TABLE_SKIPPED', si, e.id]); continue; }
