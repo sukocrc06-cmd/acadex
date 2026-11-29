@@ -756,7 +756,41 @@ async function groq(key: string, model: string, sys: string, user: string, maxTo
     }),
   });
   let d: any = null; try { d = await r.json(); } catch { d = null; }
-  return { ok: r.ok, status: r.status, data: d };
+  return { ok: r.ok, status: r.status, data: d, retry: r.status === 429 ? r.headers.get("retry-after") : null };      /* #72: 429 bekleme süresi (yalnız başlık) */
+}
+
+/* ===================== #72 (Phase 16) — YAZIM BÜTÇESİ · 413/429 · GÜVENLİ DEVAM =====================
+   Canlı B (29.11.2026): 120b 13 bin harf → 413, 9 bin → 413, 20b → 429 = tek araştırmada 3 Groq isteği, istemciye 502.
+   Kural: çağrıdan önce girdi bütçesi (GQ_GIRDI_HARF; istem + başlık + kaynak bloğu) deterministik; 413'te aynı boy yeniden
+   gönderilmez: hata iletisindeki "Limit X, Requested Y" oranıyla bir kez küçülür (okunamazsa ×0,6), alt sınırın altına
+   düşecekse hiç gönderilmez → too_large. 429'da hiçbir ek çağrı yok → rate_limited (+ retry-after). Küçük model yedeği yalnız
+   5xx'te. En çok 2 yazım isteği (önce 3). Hata yanıtı imzalı devam paketi taşır: kaynaklar yeniden aranmaz (Tavily/planlayıcı
+   çağrısı yok), kullanıcı elle "devam et" der. Paket: HMAC-SHA256 (anahtar mevcut SUPABASE_SERVICE_ROLE_KEY'den türetilir; yeni
+   gizli yok), kullanıcı kimliği + konu/dil/talimat özetine bağlı, 30 dk. Göç/RPC yok; günlükte yalnız durum kodu. */
+const TOPIC_MAX = 250, GQ_GIRDI_HARF = 30000, GQ_BLOK_UST = 13000, GQ_BLOK_ALT = 3000, DEVAM_MS = 30 * 60 * 1000;
+const gqBlok = (sys: string, bas: string) => Math.max(0, Math.min(GQ_BLOK_UST, GQ_GIRDI_HARF - sys.length - bas.length));
+const gqKucult = (blok: number, hata: any) => {      /* 413 yanıtından yeni blok boyu; aynı boy asla */
+  const m = /Limit\s*(\d+)\D+Requested\s*(\d+)/i.exec(String(hata?.error?.message || ""));
+  const x = m ? Number(m[1]) : 0, y = m ? Number(m[2]) : 0;
+  const r = x > 0 && y > x ? (x / y) * 0.9 : 0.6;
+  return Math.floor(blok * Math.min(r, 0.9));
+};
+const gqBekle = (h: string | null | undefined) => { const n = Number(h); return Number.isFinite(n) && n > 0 ? Math.min(3600, Math.ceil(n)) : null; };
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const devamAnahtar = async (gizli: string) => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode("sunum-devam|" + gizli)), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+const devamOzet = async (topic: string, lang: string, talimat: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(topic + "|" + lang + "|" + talimat))).slice(0, 32);
+async function devamPaket(gizli: string, uid: string, oz: string, ic: Record<string, unknown>, simdi = Date.now()) {
+  if (!gizli) return null;
+  const p = JSON.stringify({ v: 1, uid, oz, exp: simdi + DEVAM_MS, ...ic });
+  return { p, sig: hex(await crypto.subtle.sign("HMAC", await devamAnahtar(gizli), new TextEncoder().encode(p))) };
+}
+async function devamCoz(gizli: string, d: any, uid: string, oz: string, simdi = Date.now()) {
+  if (!gizli || !d || typeof d.p !== "string" || typeof d.sig !== "string" || !/^[0-9a-f]{64}$/.test(d.sig) || d.p.length > 600000) return null;
+  const sig = new Uint8Array(d.sig.match(/../g)!.map((h: string) => parseInt(h, 16)));
+  if (!(await crypto.subtle.verify("HMAC", await devamAnahtar(gizli), sig, new TextEncoder().encode(d.p)))) return null;
+  let x: any = null; try { x = JSON.parse(d.p); } catch { return null; }
+  if (!x || x.v !== 1 || x.uid !== uid || x.oz !== oz || !(Number(x.exp) > simdi) || !Array.isArray(x.srcs) || x.srcs.length < 2) return null;
+  return x;
 }
 
 /* ===================== PHASE 3 — GEMINI ANLAMSAL PLANLAYICI (GÖLGE, VARSAYILAN KAPALI) =====================
@@ -1700,7 +1734,9 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
     const gKey = Deno.env.get("GROQ_API_KEY");
     const docText = String(body?.sourceText || "").slice(0, 24000).trim();
     if (!gKey) return J({ error: "GROQ_API_KEY tanımlı değil" }, 500);
-    const topic = String(body?.topic || "").slice(0, 160).trim();
+    const topic0 = String(body?.topic || "").trim();
+    if (topic0.length > TOPIC_MAX) return J({ error: `Konu en çok ${TOPIC_MAX} harf olabilir (${topic0.length} yazıldı)`, code: "topic_too_long", max: TOPIC_MAX }, 400);      /* #72: sessiz kesme yok (önce 160'ta kesiliyordu) */
+    const topic = topic0;
     if (topic.length < 2) return J({ error: "Konu boş" }, 400);
     const n = Math.max(3, Math.min(14, Number(body?.slideCount) || 7));
     /* #68: istemci kaynakça ve gündemi düşüp kaç içerik asetatına yer olduğunu söyler (contentCount); fazlası istemcide sessizce
@@ -1722,9 +1758,16 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
     let srcs: Src[] = [];
     let queries: string[] = [topic]; let topicEn = "", wikiT = "", wikiE = "", ask = ""; let aspects: string[] = [];
     const engine = { queries: 1, web: 0, wiki: 0 };
+    const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(topic, lang, niyet.talimat || "");
+    const dv = !docText && body?.devam ? await devamCoz(gizli, body.devam, u.user.id, oz) : null;
+    if (!docText && body?.devam && !dv) return J({ error: "Devam paketi geçersiz ya da süresi doldu; araştırmayı yeniden başlat.", code: "devam_gecersiz" }, 400);
     if (docText) {
       const dt = String(body?.sourceTitle || topic).slice(0, 200);
       srcs = [{ id: 1, title: dt, url: "", site: "", date: "", text: docText, snippet: docText.slice(0, 1400) }];
+    } else if (dv) {      /* #72: imzalı paketten; arama, planlayıcı ve Tavily yeniden çağrılmaz */
+      srcs = dv.srcs.slice(0, 12).map((x: any, i: number) => ({ id: Number(x?.id) || i + 1, title: String(x?.title || "").slice(0, 200), url: String(x?.url || ""), site: String(x?.site || ""), date: String(x?.date || ""), text: String(x?.text || "").slice(0, 20000), snippet: String(x?.snippet || "").slice(0, 1400) }));
+      queries = (Array.isArray(dv.queries) ? dv.queries : [topic]).map(String).slice(0, 4); topicEn = String(dv.topicEn || ""); ask = String(dv.ask || ""); aspects = (Array.isArray(dv.aspects) ? dv.aspects : []).map(String).slice(0, 6);
+      engine.queries = queries.length; engine.web = Number(dv.web) || 0; engine.wiki = Number(dv.wiki) || 0;
     } else {
       // 1) Konuyu arama sorgularına aç. Tek sorgu (konu cümlesinin kendisi)
       //    dar ve tek dilli sonuç veriyordu; küçük model hızlıdır, düşerse
@@ -1856,14 +1899,27 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        model 413 verdi ve deste küçük modelle yazıldı. Blok 13 bine indi; yine 413
        gelirse büyük model 9 binle bir kez daha denenir, küçük modele ondan sonra
        inilir. */
-    const user = `TOPIC: ${topic}${plan}\n\nSOURCES:\n` + srcBlock(13000);
-
-    let g = await groq(gKey, "openai/gpt-oss-120b", sys, user, 7000);
-    if (!g.ok && g.status === 413) g = await groq(gKey, "openai/gpt-oss-120b", sys, `TOPIC: ${topic}${plan}\n\nSOURCES:\n` + srcBlock(9000), 7000);
-    // Yedek: küçük model + yarı bütçe. Büyük model meşgulken ya da istek
-    // dakikalık token sınırına takıldığında aynı isteği yinelemek işe yaramaz.
-    if (!g.ok) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ g = await groq(gKey, "openai/gpt-oss-20b", sys, `TOPIC: ${topic}${plan}\n\nSOURCES:\n` + srcBlock(9000), 6000); }
-    if (!g.ok) return J({ error: "Acadia sunumu yazamadı", status: g.status }, 502);
+    const bas = `TOPIC: ${topic}${plan}\n\nSOURCES:\n`;
+    let blok = gqBlok(sys, bas);      /* #72: çağrıdan önce girdi bütçesi; istem uzunsa kaynak bloğu kısalır, model değişmez */
+    const devamYanit = async (kod: string, ileti: string, status: number, ek: Record<string, unknown> = {}) => {
+      const pk = docText || !srcs.length ? null : await devamPaket(gizli, u.user.id, oz, { srcs, queries, topicEn, ask, aspects, web: engine.web, wiki: engine.wiki }).catch(() => null);
+      return J({ error: ileti, code: kod, durum: "hata", yazim: gqSay, ...ek, ...(pk ? { devam: pk } : {}) }, status);
+    };
+    let gqSay = 0;
+    if (blok < GQ_BLOK_ALT) return devamYanit("too_large", "Konu notu ve kaynaklar yazım sınırına sığmıyor; notu kısaltıp yeniden dene.", 413);
+    gqSay++; let g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok), 7000);
+    if (!g.ok && g.status === 413) {
+      const yeni = gqKucult(Math.min(blok, srcBlock(blok).length), g.data);      /* bütçe değil gerçekten gönderilen boy küçülür */
+      console.warn("groq 120b 413");      /* #56: gövde/limit sayısı günlüğe yazılmaz */
+      if (yeni < GQ_BLOK_ALT) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);
+      blok = yeni; gqSay++; g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok), 7000);
+      if (!g.ok && g.status === 413) return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413);
+    }
+    if (!g.ok && g.status === 429) { console.warn("groq 429"); return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) }); }
+    // Yedek: küçük model yalnız sunucu hatasında (5xx); 413/429'da aynı isteği başka modele yinelemek kotayı boşa harcar.
+    if (!g.ok && g.status >= 500 && gqSay < 2) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; g = await groq(gKey, "openai/gpt-oss-20b", sys, bas + srcBlock(Math.min(blok, 9000)), 6000); }
+    if (!g.ok && g.status === 429) return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) });
+    if (!g.ok) return devamYanit("write_failed", "Acadia sunumu yazamadı", 502, { status: g.status });
     let out: any = null;
     try { out = JSON.parse(g.data?.choices?.[0]?.message?.content || ""); } catch { out = null; }
     if (!out || !Array.isArray(out.slides) || !out.slides.length) return J({ error: "Acadia yanıtı okunamadı" }, 502);

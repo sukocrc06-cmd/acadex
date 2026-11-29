@@ -1,0 +1,1251 @@
+{
+ "aciklama": "#72 Phase 16: canlı bağımsız benchmark destesi (29.11.2026, #71-R2 canlıda). Kişisel ad ve kimlikler ayıklandı. Acadex QA bu desteye 96/92 ve pass:true verdi; bağımsız değerlendirme A 49 / C 73 NOT READY.",
+ "konu": "Sentetik SaaS Girişimi Performans Analizi: Gelir, Müşteri Yaşam Boyu Değeri, Müşteri Edinme Maliyeti ve Birim Ekonomi",
+ "not": "Bu vaka ve bütün sayısal veriler kurgusaldır; gerçek şirket veya müşteri verisi değildir.\n\n| Dönem | Gelir (bin USD) | LTV (USD) | CAC (USD) |\n|---|---:|---:|---:|\n| Q1 | 240 | 900 | 300 |\n| Q2 | 275 | 980 | 276 |\n| Q3 | 310 | 1080 | 270 |\n| Q4 | 360 | 1185 | 250 |\n\nHer dönem için LTV/CAC = LTV ÷ CAC oranını hesapla: 3,00; 3,55; 4,00; 4,74. Bütün dönemleri içeren düzenlenebilir tablo ve gelir grafiği üret. Farklı birimli gelir, LTV ve CAC değerlerini aynı eksene koyma. Formülü görünür bir slaytta açıkla. Sentetik veri ibaresini kapakta ve ilgili grafik/tablo slaytlarında göster. Verileri harici kaynaklara atfetme. Sentetik veriyi gerçek müşteri davranışı veya telemetri kanıtı gibi anlatma. Gelir artışından tek başına ölçeklenebilirlik, LTV/CAC'den tek başına kârlılık veya pozitif ROI çıkarma. Kullanıcı girdisinde bulunmayan örnek, sayı ve süre ekleme.",
+ "ton": "kurumsal",
+ "ayar": {
+  "konu": "Sentetik SaaS Girişimi Performans Analizi: Gelir, Müşteri Yaşam Boyu Değeri, Müşteri Edinme Maliyeti ve Birim Ekonomi",
+  "ton": "kurumsal",
+  "dil": "tr",
+  "asetat": 10,
+  "not": "Bu vaka ve bütün sayısal veriler kurgusaldır; gerçek şirket veya müşteri verisi değildir.\n\n| Dönem | Gelir (bin USD) | LTV (USD) | CAC (USD) |\n|---|---:|---:|---:|\n| Q1 | 240 | 900 | 300 |\n| Q2 | 275 | 980 | 276 |\n| Q3 | 310 | 1080 | 270 |\n| Q4 | 360 | 1185 | 250 |\n\nHer dönem için LTV/CAC = LTV ÷ CAC oranını hesapla: 3,00; 3,55; 4,00; 4,74. Bütün dönemleri içeren düzenlenebilir tablo ve gelir grafiği üret. Farklı birimli gelir, LTV ve CAC değerlerini aynı eksene koyma. Formülü görünür bir slaytta açıkla. Sentetik veri ibaresini kapakta ve ilgili grafik/tablo slaytlarında göster. Verileri harici kaynaklara atfetme. Sentetik veriyi gerçek müşteri davranışı veya telemetri kanıtı gibi anlatma. Gelir artışından tek başına ölçeklenebilirlik, LTV/CAC'den tek başına kârlılık veya pozitif ROI çıkarma. Kullanıcı girdisinde bulunmayan örnek, sayı ve süre ekleme.",
+  "notUzunluk": 863,
+  "izinliCagri": {
+   "sunum-research:research": 1,
+   "sunum-research:notes": 2,
+   "sunum-research:illustrate": 2,
+   "sunum-research:track": 30,
+   "acadia-presentation-director:critique": 1
+  },
+  "baslangic": "2026-11-29T12:54:48.554Z",
+  "bitis": "2026-11-29T12:56:08.854Z"
+ },
+ "qaCanli": [
+  "SECTION_DROPPED@0",
+  "SLIDE_COUNT_UNDER@0",
+  "slide_count_mismatch@0",
+  "UNVERIFIED_NUMBERS@2",
+  "NOTES_UNSUPPORTED_CLAIM@3",
+  "UNVERIFIED_NUMBERS@3",
+  "UNVERIFIED_NUMBERS@4",
+  "UNVERIFIED_NUMBERS@5",
+  "OPENING_OFF_TOPIC@2",
+  "SOURCE_UNDATED@2",
+  "CONCLUSION_NEW_CLAIM@5"
+ ],
+ "deste": {
+  "id": "mx1udhrj7hmm",
+  "title": "Sentetik SaaS Girişimi Performans Analizi",
+  "slides": [
+   {
+    "id": "mx1udu4nuhbf",
+    "lay": "cover",
+    "bg": "navy",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Sentetik SaaS Girişimi Performans Analizi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: LTV/CAC formülü ve örnek hesaplamalar, Gelir trend grafiği (Q1-Q4) (bin USD), Performans metrikleri karşılaştırmalı tablo, Temel çıkarımlar: Ölçek, kârlılık ve risk. Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx1udvkunldv",
+      "type": "img",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 540,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "src": "https://images.unsplash.com/photo-1590971862391-06cac0657603?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8c3ludGhldGljJTIwU2FhUyUyMGRhc2hib2FyZCUyMHNjcmVlbnxlbnwxfDB8fHwxNzk1OTU2OTI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "black flat screen computer monitor",
+      "credit": "Joan Gamell",
+      "creditUrl": "https://unsplash.com/photos/black-flat-screen-computer-monitor-XU1L22IUKnc?utm_source=acadex&utm_medium=referral",
+      "creditId": "mx1udvkueb9r",
+      "kap": 1,
+      "oran": 1.5,
+      "kaynak": {
+       "saglayici": "Unsplash",
+       "id": "XU1L22IUKnc",
+       "sayfa": "https://unsplash.com/photos/black-flat-screen-computer-monitor-XU1L22IUKnc?utm_source=acadex&utm_medium=referral",
+       "yazar": "Joan Gamell",
+       "lisans": "Unsplash License",
+       "lisansUrl": "https://unsplash.com/license",
+       "w": 6015,
+       "h": 4010
+      }
+     },
+     {
+      "id": "mx1udvkum1vx",
+      "type": "rect",
+      "x": 56,
+      "y": 128,
+      "w": 700,
+      "h": 286,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0B1220D9",
+      "dz": 1
+     },
+     {
+      "id": "mx1udvkuz3pr",
+      "type": "rect",
+      "x": 596,
+      "y": 508,
+      "w": 348,
+      "h": 26,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0B122099",
+      "dz": 1
+     },
+     {
+      "id": "mx1udu4n2gzu",
+      "type": "h",
+      "x": 84,
+      "y": 156,
+      "w": 640,
+      "h": 150,
+      "text": "Sentetik SaaS Girişimi Performans Analizi",
+      "size": 50,
+      "color": "#FFFFFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu4nwvko",
+      "type": "mark",
+      "x": 84,
+      "y": 316,
+      "w": 160,
+      "h": 14,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu4n2imm",
+      "type": "t",
+      "x": 84,
+      "y": 346,
+      "w": 640,
+      "h": 40,
+      "text": "Test Bölümü · Test Kullanıcı",
+      "size": 20,
+      "color": "#D6DCEA",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udvkueb9r",
+      "type": "t",
+      "x": 600,
+      "y": 512,
+      "w": 340,
+      "h": 18,
+      "text": "Fotoğraf: Joan Gamell / Unsplash · Unsplash License",
+      "size": 11,
+      "color": "#FFFFFF",
+      "align": "right",
+      "bold": false
+     }
+    ],
+    "imgq": {
+     "q": "synthetic SaaS dashboard screen",
+     "entity": ""
+    },
+    "gorsel": {
+     "q": "synthetic SaaS dashboard screen",
+     "entity": "",
+     "durum": "hit",
+     "yuva": "tam",
+     "skor": 0.49
+    }
+   },
+   {
+    "id": "mx1udu62cnk5",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Formül basit bir bölme işlemidir; burada her çeyrek için LTV ve CAC değerleri kullanıcı tarafından sağlanmıştır. Hesaplamalar, oranların zaman içinde yükseldiğini gösteriyor. Ancak yüksek oran tek başına kârlılık garantisi vermez. Şimdi gelir trendini görselleştirelim.",
+    "els": [
+     {
+      "id": "mx1udu62gtvn",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "LTV/CAC formülü ve örnek hesaplamalar",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu62ibl8",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu623l6y",
+      "type": "ul",
+      "x": 90,
+      "y": 160,
+      "w": 436,
+      "h": 340,
+      "text": "Formül: LTV ÷ CAC = LTV/CAC oranı\nÖrnek Q1: 900 ÷ 300 = 3,00\nÖrnek Q4: 1185 ÷ 250 = 4,74 [1]\nKritik ölçüt: LTV/CAC oranı, bir müşteriyi edinmek için harcanan doların yaşam boyu değerine dönüşümünü gösterir.",
+      "size": 26,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Örnek Q1: 900 ÷ 300 = 3,00",
+       "Örnek Q4: 1185 ÷ 250 = 4,74 [1]"
+      ],
+      "why": {
+       "Örnek Q1: 900 ÷ 300 = 3,00": "İfade eksik",
+       "Örnek Q4: 1185 ÷ 250 = 4,74 [1]": "Veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "cqdb7b1qj1gir",
+        "text": "Formül: LTV ÷ CAC = LTV/CAC oranı",
+        "h": "12th1n6nod95",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1tpls571qdxs0n",
+          "pid": "pif8x1t91ey6r",
+          "rol": "baglam"
+         }
+        ]
+       },
+       {
+        "cid": "c1c4z87l1njgya1",
+        "text": "Örnek Q1: 900 ÷ 300 = 3,00",
+        "h": "cp4k2w1p39tty",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1tpls571qdxs0n",
+          "pid": "p1m3dni3p996rv",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c16upoyq14sest2",
+        "text": "Örnek Q4: 1185 ÷ 250 = 4,74",
+        "h": "1dv1kjvpnfbv3",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1tpls571qdxs0n",
+          "pid": "p1qz2fap1a0fme3",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c1ry92xk1qkexn0",
+        "text": "Kritik ölçüt: LTV/CAC oranı, bir müşteriyi edinmek için harcanan doların yaşam boyu değerine dönüşümünü gösterir.",
+        "h": "1u2kbzqk62lk2",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1tpls571qdxs0n",
+          "pid": "puururt12g7g5l",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1udvlaucrg",
+      "type": "img",
+      "x": 550,
+      "y": 160,
+      "w": 360,
+      "h": 271,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "src": "https://images.unsplash.com/photo-1691440604411-c667eb8f8d0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8Y2FsY3VsYXRvciUyMHdpdGglMjBkb2xsYXIlMjBzaWdufGVufDF8MHx8fDE3OTU5NTY5Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "a black dollar sign on a blue background",
+      "credit": "Woliul Hasan",
+      "creditUrl": "https://unsplash.com/photos/a-black-dollar-sign-on-a-blue-background-bUbk6ge6Ze0?utm_source=acadex&utm_medium=referral",
+      "creditId": "mx1udvlayyaa",
+      "kaynak": {
+       "saglayici": "Unsplash",
+       "id": "bUbk6ge6Ze0",
+       "sayfa": "https://unsplash.com/photos/a-black-dollar-sign-on-a-blue-background-bUbk6ge6Ze0?utm_source=acadex&utm_medium=referral",
+       "yazar": "Woliul Hasan",
+       "lisans": "Unsplash License",
+       "lisansUrl": "https://unsplash.com/license",
+       "w": 6500,
+       "h": 4902
+      }
+     },
+     {
+      "id": "mx1udvlayyaa",
+      "type": "t",
+      "x": 550,
+      "y": 435,
+      "w": 360,
+      "h": 22,
+      "text": "Fotoğraf: Woliul Hasan / Unsplash · Unsplash License",
+      "size": 12,
+      "color": "#6A7593",
+      "align": "right",
+      "bold": false
+     }
+    ],
+    "src": [
+     "w1tpls571qdxs0n"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "hit",
+     "yuva": "sag",
+     "skor": 0.72
+    }
+   },
+   {
+    "id": "mx1udu64z23c",
+    "lay": "chart",
+    "bg": "clear",
+    "notes": "Çeyrek bazlı gelir grafiği, lineer bir yükseliş trendi gösteriyor. Ancak bu artış, ölçeklenebilirlik, maliyet yapısı ve kârlılık gibi kritik faktörleri yansıtmaz. Örneğin, Ücretli Arama, İçerik SEO ve Tavsiye kanallarının CAC değerleri farklılık göstererek LTV/CAC oranını etkileyebilir. Bu nedenle gelir artışı tek başına karar verici değildir.",
+    "els": [
+     {
+      "id": "mx1udu642rhz",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Gelir trend grafiği (Q1-Q4) (bin USD)",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu64yz7j",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu64aufn",
+      "type": "chart",
+      "x": 90,
+      "y": 146,
+      "w": 780,
+      "h": 316,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "chart": {
+       "type": "line",
+       "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+       ],
+       "data": [
+        240,
+        275,
+        310,
+        360
+       ],
+       "unit": "bin USD",
+       "kaynak": "kullanici"
+      },
+      "iddia": [
+       {
+        "cid": "cj3vklp13mkejt",
+        "text": "Q1: 240",
+        "h": "kkkr61wdg507",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c171ioy2qxrz0",
+        "text": "Q2: 275",
+        "h": "8paxj6x0qy5c",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "cbbhsifr4ch5n",
+        "text": "Q3: 310",
+        "h": "59z4a5xo1rw7",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1gb3nzo111n54",
+        "text": "Q4: 360",
+        "h": "agu44dybcl31",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx1udu64ht3g",
+      "type": "t",
+      "x": 90,
+      "y": 470,
+      "w": 780,
+      "h": 40,
+      "text": "Grafik: Çeyrek bazlı gelir artışı lineer bir yükseliş gösteriyor.",
+      "size": 18,
+      "color": "#6A7593",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Grafik: Çeyrek bazlı gelir artışı lineer bir yükseliş gösteriyor."
+      ],
+      "why": {
+       "Grafik: Çeyrek bazlı gelir artışı lineer bir yükseliş gösteriyor.": "Veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c18kqgp5jiekqv",
+        "text": "Grafik: Çeyrek bazlı gelir artışı lineer bir yükseliş gösteriyor.",
+        "h": "3wup6v4c12kj",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx1udu64n1yn",
+    "lay": "table",
+    "bg": "clear",
+    "notes": "Performans metrikleri karşılaştırmalı tablo, geliri, LTV, CAC ve LTV/CAC oranını tek bakışta sunar. Tablo, bu metriklerin çeyrek bazlı değişimini göstererek performansın bütünsel bir resmini çizer. Örneğin, 3:1 oranı alt sınır olarak kabul edilirken, 3‑5 kat arası sağlıklı, 5 katın üstü ise yetersiz yatırım olarak değerlendirilir. Veriler sentetik olduğundan gerçek işletme kararları için kullanılmamalıdır.",
+    "els": [
+     {
+      "id": "mx1udu64zenp",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Performans metrikleri karşılaştırmalı tablo",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu64ok7f",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu64d534",
+      "type": "table",
+      "x": 70,
+      "y": 150,
+      "w": 820,
+      "h": 320,
+      "text": "",
+      "size": 16,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "table": {
+       "headers": [
+        "Kriter",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+       ],
+       "rows": [
+        [
+         "Gelir (bin USD)",
+         "240",
+         "275",
+         "310",
+         "360"
+        ],
+        [
+         "LTV (USD)",
+         "900",
+         "980",
+         "1080",
+         "1185"
+        ],
+        [
+         "CAC (USD)",
+         "300",
+         "276",
+         "270",
+         "250"
+        ],
+        [
+         "LTV/CAC",
+         "3,00",
+         "3,55",
+         "4,00",
+         "4,74"
+        ]
+       ]
+      },
+      "iddia": [
+       {
+        "cid": "codfu0zsqe7et",
+        "text": "Gelir (bin USD) · 240 · 275 · 310 · 360",
+        "h": "1s8jw3z1daf5ez",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "cpuy4sz18wdba7",
+        "text": "LTV (USD) · 900 · 980 · 1080 · 1185",
+        "h": "1xe2qfisub46",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1hm9f377qvx3r",
+        "text": "CAC (USD) · 300 · 276 · 270 · 250",
+        "h": "wsotflaqr12f",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c7c0kwx1u1iy3f",
+        "text": "LTV/CAC · 3,00 · 3,55 · 4,00 · 4,74",
+        "h": "1c5pb201vh50o0",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx1udu64w5h0",
+      "type": "t",
+      "x": 70,
+      "y": 478,
+      "w": 820,
+      "h": 34,
+      "text": "Tablo: Çeyrek bazlı tüm kritik metrikler tek bakışta karşılaştırılıyor.",
+      "size": 15,
+      "color": "#6A7593",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Tablo: Çeyrek bazlı tüm kritik metrikler tek bakışta karşılaştırılıyor."
+      ],
+      "why": {
+       "Tablo: Çeyrek bazlı tüm kritik metrikler tek bakışta karşılaştırılıyor.": "Veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1g03d1c1gl9na",
+        "text": "Tablo: Çeyrek bazlı tüm kritik metrikler tek bakışta karşılaştırılıyor.",
+        "h": "qnapbc4nas7e",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx1udu65oa7d",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Gelir artışı, LTV/CAC yükselişi ve risk uyarısı üç temel çıkarımı bir araya getiriyor. İlk başta %50’lik büyüme, sadece bir gelir trendi olarak görülmeli; ölçeklenebilirlik sinyali değil, bir artış göstergesidir. İkinci olarak, 3,00‑4,74 aralığındaki LTV/CAC, kârlılık potansiyelini işaret eder ama tek başına yatırım getirisi garantisi vermez. Son olarak, yüksek LTV/CAC oranı maliyet yapısı ve müşteri tutma süresi göz önüne alınmadan yanıltıcı olabilir. Bu üç nokta, girişimin performansını değerlendirirken dengeli bir bakış açısı gerektirir.",
+    "els": [
+     {
+      "id": "mx1udu649zf5",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Temel çıkarımlar: Ölçek, kârlılık ve risk",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu64uchh",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu64dh3p",
+      "type": "rect",
+      "x": 70,
+      "y": 164,
+      "w": 114,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx1udu6537wr",
+      "type": "t",
+      "x": 70,
+      "y": 184,
+      "w": 114,
+      "h": 66,
+      "text": "Gelir artışı",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "warn": [
+       "Gelir artışı"
+      ],
+      "why": {
+       "Gelir artışı": "İfade eksik"
+      },
+      "iddia": [
+       {
+        "cid": "c1tn8ftsvghaa0",
+        "text": "Gelir artışı: %50 büyüme ölçeklenebilirlik sinyali değil, sadece gelir trendidir.",
+        "h": "254nvc1qxls80",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx1udu65x93x",
+      "type": "rect",
+      "x": 70,
+      "y": 258,
+      "w": 27,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1udu65skam",
+      "type": "t",
+      "x": 70,
+      "y": 274,
+      "w": 114,
+      "h": 214,
+      "text": "%50 büyüme ölçeklenebilirlik sinyali değil, sadece gelir trendidir.",
+      "size": 17,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "%50 büyüme ölçeklenebilirlik sinyali değil, sadece gelir trendidir."
+      ],
+      "why": {
+       "%50 büyüme ölçeklenebilirlik sinyali değil, sadece gelir trendidir.": "İfade eksik"
+      }
+     },
+     {
+      "id": "mx1udu65c1a5",
+      "type": "rect",
+      "x": 204,
+      "y": 164,
+      "w": 114,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx1udu65s4si",
+      "type": "t",
+      "x": 204,
+      "y": 184,
+      "w": 114,
+      "h": 66,
+      "text": "LTV/CAC yükselişi",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "warn": [
+       "LTV/CAC yükselişi"
+      ],
+      "why": {
+       "LTV/CAC yükselişi": "İfade eksik"
+      },
+      "iddia": [
+       {
+        "cid": "c1pmuo371vh10vj",
+        "text": "LTV/CAC yükselişi: 3,00-4,74 aralığı kârlılık potansiyelini gösterir, fakat tek başına ROI garantilemez.",
+        "h": "kz73rmk8i5ja",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx1udu65e7de",
+      "type": "rect",
+      "x": 204,
+      "y": 258,
+      "w": 27,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1udu650rg3",
+      "type": "t",
+      "x": 204,
+      "y": 274,
+      "w": 114,
+      "h": 214,
+      "text": "3,00-4,74 aralığı kârlılık potansiyelini gösterir, fakat tek başına ROI garantilemez.",
+      "size": 17,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "3,00-4,74 aralığı kârlılık potansiyelini gösterir, fakat tek başına ROI garantilemez."
+      ],
+      "why": {
+       "3,00-4,74 aralığı kârlılık potansiyelini gösterir, fakat tek başına ROI garantilemez.": "İfade eksik"
+      }
+     },
+     {
+      "id": "mx1udu65tafj",
+      "type": "rect",
+      "x": 337,
+      "y": 164,
+      "w": 114,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx1udu65aknc",
+      "type": "t",
+      "x": 337,
+      "y": 184,
+      "w": 114,
+      "h": 66,
+      "text": "Risk uyarısı",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "iddia": [
+       {
+        "cid": "cigdun7unebh",
+        "text": "Risk uyarısı: Yüksek LTV/CAC oranı, maliyet yapısı ve müşteri tutma süresi analiz edilmeden yanıltıcı olabilir.",
+        "h": "oqscqqdj1w9g",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx1udu655z74",
+      "type": "rect",
+      "x": 337,
+      "y": 258,
+      "w": 27,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1udu65c6gw",
+      "type": "t",
+      "x": 337,
+      "y": 274,
+      "w": 114,
+      "h": 214,
+      "text": "Yüksek LTV/CAC oranı, maliyet yapısı ve müşteri tutma süresi analiz edilmeden yanıltıcı olabilir.",
+      "size": 17,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu65ef19",
+      "type": "rect",
+      "x": 471,
+      "y": 164,
+      "w": 114,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx1udu65zrsi",
+      "type": "t",
+      "x": 471,
+      "y": 184,
+      "w": 114,
+      "h": 66,
+      "text": "Gelir artışı",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "warn": [
+       "Gelir artışı"
+      ],
+      "why": {
+       "Gelir artışı": "İfade eksik"
+      },
+      "iddia": [
+       {
+        "cid": "c28botj1uqzvrx",
+        "text": "Gelir artışı: Q1 240 bin USD’den Q4 360 bin USD’ye %50 yükselmiş, büyüme potansiyelini gösteriyor.",
+        "h": "254nvc1qxls80",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx1udu65oxrj",
+      "type": "rect",
+      "x": 471,
+      "y": 258,
+      "w": 27,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1udu65birj",
+      "type": "t",
+      "x": 471,
+      "y": 274,
+      "w": 114,
+      "h": 214,
+      "text": "Q1 240 bin USD’den Q4 360 bin USD’ye %50 yükselmiş, büyüme potansiyelini gösteriyor.",
+      "size": 17,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Q1 240 bin USD’den Q4 360 bin USD’ye %50 yükselmiş, büyüme potansiyelini gösteriyor."
+      ],
+      "why": {
+       "Q1 240 bin USD’den Q4 360 bin USD’ye %50 yükselmiş, büyüme potansiyelini gösteriyor.": "İfade eksik"
+      }
+     },
+     {
+      "id": "mx1udvlihdp7",
+      "type": "img",
+      "x": 610,
+      "y": 160,
+      "w": 300,
+      "h": 200,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "src": "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8YnVzaW5lc3MlMjBjaGFydHxlbnwxfDB8fHwxNzk1OTE0NDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "stock market chart displayed on laptop screen",
+      "credit": "Markus Winkler",
+      "creditUrl": "https://unsplash.com/photos/stock-market-chart-displayed-on-laptop-screen-IrRbSND5EUc?utm_source=acadex&utm_medium=referral",
+      "creditId": "mx1udvli2lh0",
+      "kaynak": {
+       "saglayici": "Unsplash",
+       "id": "IrRbSND5EUc",
+       "sayfa": "https://unsplash.com/photos/stock-market-chart-displayed-on-laptop-screen-IrRbSND5EUc?utm_source=acadex&utm_medium=referral",
+       "yazar": "Markus Winkler",
+       "lisans": "Unsplash License",
+       "lisansUrl": "https://unsplash.com/license",
+       "w": 3999,
+       "h": 2666
+      }
+     },
+     {
+      "id": "mx1udvli2lh0",
+      "type": "t",
+      "x": 610,
+      "y": 364,
+      "w": 300,
+      "h": 34,
+      "text": "Fotoğraf: Markus Winkler / Unsplash · Unsplash License",
+      "size": 12,
+      "color": "#6A7593",
+      "align": "right",
+      "bold": false
+     }
+    ],
+    "v": 7,
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "hit",
+     "yuva": "yan",
+     "skor": 0.63
+    }
+   },
+   {
+    "id": "mx1udu65vnsa",
+    "lay": "refs",
+    "bg": "clear",
+    "notes": "Listeyi sesli okuma. Bu destedeki sayısal veriler kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler. İsteyenle bağlantıları paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx1udu65fpzz",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Kaynakça",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu652kmg",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu65y4y1",
+      "type": "ul",
+      "x": 70,
+      "y": 146,
+      "w": 820,
+      "h": 370,
+      "text": "[1] metricgate.com. (t.y.). LTV:CAC Oranı: Ne Anlama Gelir ve Hedef Değerler Nelerdir?. Erişim tarihi: 29 Kasım 2026. https://metricgate.com/blogs/tr/ltv-to-cac-ratio-interpretation",
+      "size": 17,
+      "color": "#2A3550",
+      "align": "left",
+      "bold": false
+     }
+    ]
+   },
+   {
+    "id": "mx1udu65t6cz",
+    "lay": "end",
+    "bg": "navy",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Gelir artışı, LTV/CAC yükselişi, Risk uyarısı. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx1udu65exqz",
+      "type": "h",
+      "x": 80,
+      "y": 150,
+      "w": 800,
+      "h": 110,
+      "text": "Teşekkürler",
+      "size": 64,
+      "color": "#0D1838",
+      "align": "center",
+      "bold": false
+     },
+     {
+      "id": "mx1udu65xw0t",
+      "type": "mark",
+      "x": 330,
+      "y": 262,
+      "w": 300,
+      "h": 20,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1udu651dba",
+      "type": "t",
+      "x": 80,
+      "y": 300,
+      "w": 800,
+      "h": 50,
+      "text": "Sorular?",
+      "size": 28,
+      "color": "#2F6BFF",
+      "align": "center",
+      "bold": false
+     }
+    ]
+   }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+   "id": "ax-pitch",
+   "ad": "Pitch",
+   "src": "Acadex · pitch (özgün)",
+   "def": {
+    "id": "ax-pitch",
+    "ad": "Pitch",
+    "bg": "#F8FAFC",
+    "ink": "#0F172A",
+    "head": "#0F172A",
+    "acc": "#4F46E5",
+    "accs": [
+     "#4F46E5",
+     "#0EA5E9",
+     "#10B981",
+     "#F59E0B"
+    ],
+    "hf": "Inter",
+    "bf": "Inter",
+    "src": "Acadex · pitch (özgün)",
+    "navy": "#0F172A",
+    "bic": {
+     "dz": "yok",
+     "kutu": "golge",
+     "r": 14
+    }
+   },
+   "bic": {
+    "dz": "yok",
+    "kutu": "golge",
+    "r": 14
+   },
+   "dark": false,
+   "ink": "#0F172A",
+   "head": "#0F172A",
+   "acc": "#4F46E5",
+   "hf": "Inter",
+   "bf": "Inter",
+   "soft": "#636976",
+   "line": null,
+   "hfP": null,
+   "bfP": null,
+   "bg": {
+    "clear": "#F8FAFC",
+    "blue": "#E9EAFA",
+    "navy": "#0F172A"
+   },
+   "tint": [
+    "#DBDBF8",
+    "#D0ECF9",
+    "#D1EFE7",
+    "#F7EAD3"
+   ]
+  },
+  "lang": "tr",
+  "kaynaklar": [
+   {
+    "sid": "w1tpls571qdxs0n",
+    "n": 1,
+    "tur": "web",
+    "baslik": "LTV:CAC Oranı: Ne Anlama Gelir ve Hedef Değerler Nelerdir?",
+    "url": "https://metricgate.com/blogs/tr/ltv-to-cac-ratio-interpretation",
+    "site": "metricgate.com",
+    "tarih": "",
+    "apa": "metricgate.com. (t.y.). LTV:CAC Oranı: Ne Anlama Gelir ve Hedef Değerler Nelerdir?. Erişim tarihi: 29 Kasım 2026. https://metricgate.com/blogs/tr/ltv-to-cac-ratio-interpretation",
+    "erisim": "29 Kasım 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "1bv2q2mv1ye08"
+    },
+    "parca": [
+     {
+      "pid": "p1m3dni3p996rv",
+      "metin": "sayısına bölünmesidir. Bu oran, edinim bütçesini uzun vadeli brüt kâra ne kadar verimli dönüştürdüğünüzü gösterir.\n\nKlasik SaaS kıyaslama ölçütü **3:1** düzeyindedir. 1'in altında, her edinimde sermaye tüketirsiniz. 1 ile 3 arasında sınırda kalırsınız: Büyüme vardır, ancak yavaş ve zorludur. 3 ile 5",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1qz2fap1a0fme3",
+      "metin": "|\n| &gt; 5.0 | **Yetersiz yatırım**: Verimli ancak potansiyelden daha yavaş büyüyor | Harcamaları agresif bir şekilde artırın. Oranın 3-4 kat seviyelerine gerilemesini kabul edin. |\n\n## Geri Ödeme Süresi: Oranın Sessiz Ortağı\n\n48 aylık geri ödeme süresine sahip 5:1 LTV:CAC oranı, 12",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "puururt12g7g5l",
+      "metin": "**LTV/CAC oranı**, abonelik ekonomisindeki en kritik tekil ölçüttür: Bir müşteriyi edinmek için harcanan her bir doların, o müşterinin yaşam döngüsü boyunca üç, beş veya sıfır dolar olarak geri dönüp",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pif8x1t91ey6r",
+      "metin": "3 kat eşiğinin üzerindeki her dolar, masada bıraktığınız bir büyüme payıdır.\n\n## LTV Doğru Şekilde Nasıl Hesaplanır? (Sağkalım Temelli)\n\nYalın LTV formülü olan `ARPU / churn_rate`, kayıp oranının sonsuza kadar sabit kalacağını varsayar. Gerçek kohortlar bu şekilde davranmaz. Erken dönemdeki kayıplar",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ],
+  "butunluk": {
+   "sentetik": true,
+   "talep": [
+    "tablo",
+    "table",
+    "grafik",
+    "chart",
+    "formül",
+    "formul",
+    "kurgusal",
+    "sentetik",
+    "fiction",
+    "synthetic"
+   ],
+   "donem": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "yil": [],
+   "seri": [],
+   "soyulan": [],
+   "yillik": [],
+   "kaynakIstek": [],
+   "gorselIstek": [
+    "grafik",
+    "tablo"
+   ],
+   "formul": [],
+   "birlesen": [],
+   "cikan": [],
+   "kritikCikan": [],
+   "gundemYok": 0,
+   "fazla": 0
+  },
+  "quality": {
+   "score": 92,
+   "issues": [
+    "slide_count_mismatch"
+   ],
+   "pass": true
+  },
+  "yol": {
+   "k": "research",
+   "yedek": 0,
+   "kaynak": 1,
+   "istek": 10,
+   "tam": 1,
+   "uret": [
+    "mx1udu4nuhbf",
+    "mx1udu62cnk5",
+    "mx1udu64z23c",
+    "mx1udu64n1yn",
+    "mx1udu65oa7d",
+    "mx1udu65vnsa",
+    "mx1udu65t6cz"
+   ]
+  },
+  "updated": 1795956929859,
+  "qualityKey": "7|cover:Sentetik SaaS Girişimi Performans Analizi:366|list:LTV/CAC formülü ve örnek hesaplamalar:269|chart:Gelir trend grafiği (Q1-Q4) (bin USD):345|table:Performans metrikleri karşılaştırmalı tablo:409|list:Temel çıkarımlar: Ölçek, kârlılık ve risk:546|refs:Kaynakça:216|end:Teşekkürler:229"
+ }
+}

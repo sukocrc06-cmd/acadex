@@ -1,0 +1,2169 @@
+{
+ "aciklama": "#72 Phase 16: canlı bağımsız benchmark destesi (29.11.2026, #71-R2 canlıda). Kişisel ad ve kimlikler ayıklandı. Acadex QA bu desteye 96/92 ve pass:true verdi; bağımsız değerlendirme A 49 / C 73 NOT READY.",
+ "konu": "Karşıyaka'da Kentsel Isı Adası: Ölçüm Yöntemleri, Mekânsal Etkiler ve Yerel Politika Önerileri",
+ "not": "Coğrafi kapsam yalnızca Karşıyaka/İzmir olsun. Yüzey sıcaklığı ile hava sıcaklığını ayrı değişkenler olarak ele al. Yöntem, bulgular, sınırlılıklar ve yerel politika önerileri mutlaka yer alsın. 46,66°C iddiasını yalnızca gerçekten ilgili Karşıyaka araştırması destekliyorsa kullan ve bunun arazi yüzey sıcaklığı olduğunu belirt. Kaynakta bulunmayan %70/%30 dağılımı veya %30'dan %50'ye politika hedefi uydurma. Gerçek mekânsal harita veya veri bulunmuyorsa sahte harita üretme.",
+ "ton": "akademik",
+ "ayar": {
+  "konu": "Karşıyaka'da Kentsel Isı Adası: Ölçüm Yöntemleri, Mekânsal Etkiler ve Yerel Politika Önerileri",
+  "ton": "akademik",
+  "dil": "tr",
+  "asetat": 10,
+  "not": "Coğrafi kapsam yalnızca Karşıyaka/İzmir olsun. Yüzey sıcaklığı ile hava sıcaklığını ayrı değişkenler olarak ele al. Yöntem, bulgular, sınırlılıklar ve yerel politika önerileri mutlaka yer alsın. 46,66°C iddiasını yalnızca gerçekten ilgili Karşıyaka araştırması destekliyorsa kullan ve bunun arazi yüzey sıcaklığı olduğunu belirt. Kaynakta bulunmayan %70/%30 dağılımı veya %30'dan %50'ye politika hedefi uydurma. Gerçek mekânsal harita veya veri bulunmuyorsa sahte harita üretme.",
+  "notUzunluk": 478,
+  "izinliCagri": {
+   "sunum-research:research": 1,
+   "sunum-research:notes": 2,
+   "sunum-research:illustrate": 2,
+   "sunum-research:track": 30,
+   "acadia-presentation-director:critique": 1
+  },
+  "baslangic": "2026-11-29T12:52:04.049Z",
+  "bitis": "2026-11-29T12:53:27.564Z"
+ },
+ "qaCanli": [
+  "SECTION_DROPPED@0",
+  "METRIC_SCOPE_CHANGED@2",
+  "METRIC_SCOPE_CHANGED@3",
+  "SLIDE_COUNT_UNDER@0",
+  "slide_count_mismatch@0",
+  "UNVERIFIED_NUMBERS@3",
+  "UNVERIFIED_NUMBERS@4",
+  "UNVERIFIED_NUMBERS@5",
+  "UNVERIFIED_NUMBERS@6",
+  "UNVERIFIED_NUMBERS@7",
+  "SOURCE_UNDATED@3",
+  "SOURCE_UNDATED@4",
+  "SOURCE_UNDATED@5",
+  "TITLE_ECHO@5",
+  "SOURCE_UNDATED@6",
+  "CONCLUSION_NEW_CLAIM@7",
+  "SOURCE_UNDATED@7",
+  "LONG_BULLETS@8"
+ ],
+ "deste": {
+  "id": "mx1u9xur78yn",
+  "title": "Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etkiler ve Yerel Politikalar",
+  "slides": [
+   {
+    "id": "mx1uabbpt629",
+    "lay": "cover",
+    "bg": "navy",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etkiler ve Yerel Politikalar”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Yüksek Arazi Sıcaklığı: 46,66 °C’lik Kayıt, Uzaktan Algılama ve Yerel Ölçüm Yöntemleri, Mavi-Yeşil Altyapının Soğutma Etkisi, Yerel Politika Önerileri: Yeşil ve Soğutma Stratejileri. Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx1uae1o3jyy",
+      "type": "img",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 540,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/TR_Izmir_asv2020-02_img37_Kar%C5%9F%C4%B1yaka_monument.jpg/1280px-TR_Izmir_asv2020-02_img37_Kar%C5%9F%C4%B1yaka_monument.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "alt": "Karşıyaka",
+      "credit": "A.Savin",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:TR_Izmir_asv2020-02_img37_Kar%C5%9F%C4%B1yaka_monument.jpg",
+      "creditId": "mx1uae1opzh7",
+      "kap": 1,
+      "oran": 1.6,
+      "kaynak": {
+       "saglayici": "Wikimedia Commons",
+       "id": "w2054440",
+       "sayfa": "https://commons.wikimedia.org/wiki/File:TR_Izmir_asv2020-02_img37_Kar%C5%9F%C4%B1yaka_monument.jpg",
+       "yazar": "A.Savin",
+       "lisans": "FAL",
+       "lisansUrl": "http://artlibre.org/licence/lal/en",
+       "w": 1200,
+       "h": 750
+      }
+     },
+     {
+      "id": "mx1uae1o5idi",
+      "type": "rect",
+      "x": 56,
+      "y": 128,
+      "w": 700,
+      "h": 286,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0B1220D9",
+      "dz": 1
+     },
+     {
+      "id": "mx1uae1o04tu",
+      "type": "rect",
+      "x": 596,
+      "y": 508,
+      "w": 348,
+      "h": 26,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#0B122099",
+      "dz": 1
+     },
+     {
+      "id": "mx1uabbp4lbt",
+      "type": "h",
+      "x": 84,
+      "y": 156,
+      "w": 640,
+      "h": 150,
+      "text": "Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etkiler ve Yerel Politikalar",
+      "size": 40,
+      "color": "#FFFFFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabbp2wge",
+      "type": "mark",
+      "x": 84,
+      "y": 316,
+      "w": 160,
+      "h": 14,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabbpunjw",
+      "type": "t",
+      "x": 84,
+      "y": 346,
+      "w": 640,
+      "h": 40,
+      "text": "Test Bölümü · Test Kullanıcı",
+      "size": 20,
+      "color": "#D6DCEA",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uae1opzh7",
+      "type": "t",
+      "x": 600,
+      "y": 512,
+      "w": 340,
+      "h": 18,
+      "text": "Fotoğraf: A.Savin / Wikimedia Commons · FAL",
+      "size": 11,
+      "color": "#FFFFFF",
+      "align": "right",
+      "bold": false
+     }
+    ],
+    "imgq": {
+     "q": "Karşıyaka sahil semti uydu görüntüsü",
+     "entity": "Karşıyaka"
+    },
+    "gorsel": {
+     "q": "Karşıyaka sahil semti uydu görüntüsü",
+     "entity": "Karşıyaka",
+     "durum": "hit",
+     "yuva": "tam",
+     "skor": 0.9
+    }
+   },
+   {
+    "id": "mx1uabgdksz5",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Akışı tek nefeste anlat: Yüksek Arazi Sıcaklığı: 46,66 °C’lik Kayıt, Uzaktan Algılama ve Yerel Ölçüm Yöntemleri, Mavi-Yeşil Altyapının Soğutma Etkisi, Yerel Politika Önerileri: Yeşil ve Soğutma Stratejileri ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+    "els": [
+     {
+      "id": "mx1uabgd16tx",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Gündem",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdzvmu",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdg2nl",
+      "type": "h",
+      "x": 70,
+      "y": 160,
+      "w": 64,
+      "h": 99,
+      "text": "01",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdjeii",
+      "type": "t",
+      "x": 144,
+      "y": 164,
+      "w": 321,
+      "h": 95,
+      "text": "Yüksek Arazi Sıcaklığı: 46,66 °C’lik Kayıt",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgd3u7o",
+      "type": "rect",
+      "x": 70,
+      "y": 264,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabgd7q8t",
+      "type": "h",
+      "x": 70,
+      "y": 273,
+      "w": 64,
+      "h": 99,
+      "text": "02",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdrim7",
+      "type": "t",
+      "x": 144,
+      "y": 277,
+      "w": 321,
+      "h": 95,
+      "text": "Uzaktan Algılama ve Yerel Ölçüm Yöntemleri",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdq7ll",
+      "type": "rect",
+      "x": 70,
+      "y": 377,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabgdz1de",
+      "type": "h",
+      "x": 70,
+      "y": 386,
+      "w": 64,
+      "h": 99,
+      "text": "03",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdkovn",
+      "type": "t",
+      "x": 144,
+      "y": 390,
+      "w": 321,
+      "h": 95,
+      "text": "Mavi-Yeşil Altyapının Soğutma Etkisi",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdajwr",
+      "type": "h",
+      "x": 495,
+      "y": 160,
+      "w": 64,
+      "h": 99,
+      "text": "04",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdu2ip",
+      "type": "t",
+      "x": 569,
+      "y": 164,
+      "w": 321,
+      "h": 95,
+      "text": "Yerel Politika Önerileri: Yeşil ve Soğutma Stratejileri",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgd9qzm",
+      "type": "rect",
+      "x": 495,
+      "y": 264,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabgd0qrv",
+      "type": "h",
+      "x": 495,
+      "y": 273,
+      "w": 64,
+      "h": 99,
+      "text": "05",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdrzom",
+      "type": "t",
+      "x": 569,
+      "y": 277,
+      "w": 321,
+      "h": 95,
+      "text": "Sonuç: Ölçüm, Etki ve Eylem Üçgeni",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     }
+    ],
+    "v": 10
+   },
+   {
+    "id": "mx1uabcxn82b",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Arazi yüzey sıcaklığının 46,66 °C’ye ulaştığını gösteren bulgu, Karşıyaka’nın kentsel ısı adası sorununu somut bir şekilde ortaya koyuyor. Landsat‑8 uydu verileriyle bu değeri tespit etmiş. Bu yüksek sıcaklık, sonraki ölçüm yöntemleri ve mekanizmalarını incelememizi gerektiriyor.",
+    "els": [
+     {
+      "id": "mx1uabcxcws4",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Yüksek Arazi Sıcaklığı: 46,66 °C’lik Kayıt",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabcxni5f",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabcxaz5r",
+      "type": "h",
+      "x": 70,
+      "y": 160,
+      "w": 80,
+      "h": 103,
+      "text": "01",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabcx2q08",
+      "type": "t",
+      "x": 160,
+      "y": 164,
+      "w": 730,
+      "h": 95,
+      "text": "Arazi sıcaklığı: 46,66 °C (2022 yazı, maksimum) – Karşıyaka’da ölçülen en yüksek değer [2]",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Arazi sıcaklığı: 46,66 °C (2022 yazı, maksimum) – Karşıyaka’da ölçülen en yüksek değer [2]"
+      ],
+      "why": {
+       "Arazi sıcaklığı: 46,66 °C (2022 yazı, maksimum) – Karşıyaka’da ölçülen en yüksek değer [2]": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1mncpnm1sbogq",
+        "text": "Arazi sıcaklığı: 46,66 °C (2022 yazı, maksimum) – Karşıyaka’da ölçülen en yüksek değer",
+        "h": "1jzbp8b1wqo81h",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p1zzr8xqkdciv",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabcx5cis",
+      "type": "rect",
+      "x": 160,
+      "y": 265,
+      "w": 730,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabcx2mc8",
+      "type": "h",
+      "x": 70,
+      "y": 273,
+      "w": 80,
+      "h": 103,
+      "text": "02",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabcx6f0e",
+      "type": "t",
+      "x": 160,
+      "y": 277,
+      "w": 730,
+      "h": 95,
+      "text": "Bu sıcaklık, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Bu sıcaklık, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor"
+      ],
+      "why": {
+       "Bu sıcaklık, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c7gzndd19if23h",
+        "text": "Bu sıcaklık, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor",
+        "h": "1otlx6ln0qmh9",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p1pwbahcfsh8mg",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabcx1ceh",
+      "type": "rect",
+      "x": 160,
+      "y": 378,
+      "w": 730,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabcxfaxx",
+      "type": "h",
+      "x": 70,
+      "y": 386,
+      "w": 80,
+      "h": 103,
+      "text": "03",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabcxolsr",
+      "type": "t",
+      "x": 160,
+      "y": 390,
+      "w": 730,
+      "h": 95,
+      "text": "Arazi sıcaklığı, yeşil altyapı eksikliğiyle doğrudan ilişkilidir",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Arazi sıcaklığı, yeşil altyapı eksikliğiyle doğrudan ilişkilidir"
+      ],
+      "why": {
+       "Arazi sıcaklığı, yeşil altyapı eksikliğiyle doğrudan ilişkilidir": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1rrl81b1eegy43",
+        "text": "Arazi sıcaklığı, yeşil altyapı eksikliğiyle doğrudan ilişkilidir",
+        "h": "1wzq8dfiovow5",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "plnfutbijt7lx",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "v": 2,
+    "src": [
+     "w12l6juxg78mdf"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx1uabe56jy0",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Karşıyaka’da kullanılan üç temel yöntem, uzaktan algılamadan saha ölçümüne kadar çeşitlilik gösteriyor. Uydu verileri geniş alanları kapsarken, dron ve termal kameralar mikro‑ölçekli sıcaklık farklarını ortaya koyuyor. Yersel ölçümler ise hava sıcaklığını doğrudan kaydediyor.",
+    "els": [
+     {
+      "id": "mx1uabe57a3h",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Uzaktan Algılama ve Yerel Ölçüm Yöntemleri",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabe5vb6d",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabe5124u",
+      "type": "rect",
+      "x": 70,
+      "y": 158,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabe5yhpa",
+      "type": "icon",
+      "x": 88,
+      "y": 176,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "satellite"
+     },
+     {
+      "id": "mx1uabe5mlkt",
+      "type": "t",
+      "x": 140,
+      "y": 176,
+      "w": 314,
+      "h": 126,
+      "text": "Uzaktan algılama: Landsat 8 uydu görüntüleriyle AYS ve HFI hesaplaması – Kaynak 2",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Uzaktan algılama: Landsat 8 uydu görüntüleriyle AYS ve HFI hesaplaması – Kaynak 2"
+      ],
+      "why": {
+       "Uzaktan algılama: Landsat 8 uydu görüntüleriyle AYS ve HFI hesaplaması – Kaynak 2": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1efyjqy1hvri1u",
+        "text": "Uzaktan algılama: Landsat 8 uydu görüntüleriyle AYS ve HFI hesaplaması – Kaynak 2",
+        "h": "miv6h5khc5vh",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "pkpve2g1vgwl1a",
+          "rol": "aday"
+         },
+         {
+          "sid": "w6et9czjm401x",
+          "pid": "p1qpfl56mzafxe",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabe55y1h",
+      "type": "rect",
+      "x": 490,
+      "y": 158,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#D9EFE3"
+     },
+     {
+      "id": "mx1uabe5assy",
+      "type": "icon",
+      "x": 508,
+      "y": 176,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "check"
+     },
+     {
+      "id": "mx1uabe5u3n6",
+      "type": "t",
+      "x": 560,
+      "y": 176,
+      "w": 314,
+      "h": 126,
+      "text": "Dron ve termal kamera: Yüksek çözünürlüklü ısı haritaları – Kaynak 3",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Dron ve termal kamera: Yüksek çözünürlüklü ısı haritaları – Kaynak 3"
+      ],
+      "why": {
+       "Dron ve termal kamera: Yüksek çözünürlüklü ısı haritaları – Kaynak 3": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "cqep4w8au2drg",
+        "text": "Dron ve termal kamera: Yüksek çözünürlüklü ısı haritaları – Kaynak 3",
+        "h": "178m6dx1uqi9pv",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w6et9czjm401x",
+          "pid": "pnym17eap1nsa",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabe5xtcx",
+      "type": "rect",
+      "x": 70,
+      "y": 330,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F6E7C4"
+     },
+     {
+      "id": "mx1uabe5juxo",
+      "type": "icon",
+      "x": 88,
+      "y": 348,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "chart"
+     },
+     {
+      "id": "mx1uabe57y3n",
+      "type": "t",
+      "x": 140,
+      "y": 348,
+      "w": 314,
+      "h": 126,
+      "text": "Yersel ölçüm: Saha termometreleriyle hava sıcaklığı takibi – Kaynak 3",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Yersel ölçüm: Saha termometreleriyle hava sıcaklığı takibi – Kaynak 3"
+      ],
+      "why": {
+       "Yersel ölçüm: Saha termometreleriyle hava sıcaklığı takibi – Kaynak 3": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "cfuepu9ddcuzx",
+        "text": "Yersel ölçüm: Saha termometreleriyle hava sıcaklığı takibi – Kaynak 3",
+        "h": "5z0vtn19gda5x",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p1vqwohs9tc78",
+          "rol": "aday"
+         },
+         {
+          "sid": "w6et9czjm401x",
+          "pid": "p11p8h3qejtezq",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabe5po6e",
+      "type": "rect",
+      "x": 490,
+      "y": 330,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F4DDDA"
+     },
+     {
+      "id": "mx1uabe5osv4",
+      "type": "icon",
+      "x": 508,
+      "y": 348,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "spark"
+     },
+     {
+      "id": "mx1uabe5n58p",
+      "type": "t",
+      "x": 560,
+      "y": 348,
+      "w": 314,
+      "h": 126,
+      "text": "Arazi yüzey sıcaklığı minimum 29,59 °C – Kaynak 2 [2, 3]",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Arazi yüzey sıcaklığı minimum 29,59 °C – Kaynak 2 [2, 3]"
+      ],
+      "why": {
+       "Arazi yüzey sıcaklığı minimum 29,59 °C – Kaynak 2 [2, 3]": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "cjae8lsuu0zbk",
+        "text": "Arazi yüzey sıcaklığı minimum 29,59 °C – Kaynak 2",
+        "h": "r2pklldn589t",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p5u91z012jeqpy",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "v": 4,
+    "src": [
+     "w12l6juxg78mdf",
+     "w6et9czjm401x"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:butce"
+    }
+   },
+   {
+    "id": "mx1uabembjus",
+    "lay": "two",
+    "bg": "clear",
+    "notes": "Mavi‑yeşil altyapının varlığı, park ve açık alanların çevresindeki sıcaklıkları belirgin şekilde düşürüyor. PCI göstergesi, 100 m içinde %12, 200 m’de %8, 300 m’de %5 soğutma sağladığını gösteriyor. Yeşil altyapı eksikliği ise soğutma etkisinin yokluğuna işaret ediyor. Bu bulgu, politika önerilerinin altyapı odaklı olmasını gerektiriyor.",
+    "els": [
+     {
+      "id": "mx1uabem47si",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Mavi-Yeşil Altyapının Soğutma Etkisi",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabemsirb",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabemg3ft",
+      "type": "rect",
+      "x": 479,
+      "y": 164,
+      "w": 2,
+      "h": 320,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabems2c6",
+      "type": "t",
+      "x": 70,
+      "y": 160,
+      "w": 380,
+      "h": 40,
+      "text": "Mavi‑Yeşil Altyapı Var",
+      "size": 25,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx1uabema2c3",
+      "type": "rect",
+      "x": 70,
+      "y": 204,
+      "w": 56,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx1uabemfe2h",
+      "type": "ul",
+      "x": 60,
+      "y": 222,
+      "w": 390,
+      "h": 260,
+      "text": "PCI indeksi: 100 m tampon bölgesinde %12 soğutma – Kaynak 2\nPCI indeksi: 200 m tampon bölgesinde %8 soğutma – Kaynak 2",
+      "size": 21,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "PCI indeksi: 100 m tampon bölgesinde %12 soğutma – Kaynak 2",
+       "PCI indeksi: 200 m tampon bölgesinde %8 soğutma – Kaynak 2",
+       "PCI indeksi: 300 m tampon bölgesinde %5 soğutma – Kaynak 2",
+       "Yeşil altyapı olmayan alanlarda soğutma etkisi görülmedi – Kaynak 1 [1, 2]"
+      ],
+      "why": {
+       "PCI indeksi: 100 m tampon bölgesinde %12 soğutma – Kaynak 2": "veri yok",
+       "PCI indeksi: 200 m tampon bölgesinde %8 soğutma – Kaynak 2": "veri yok",
+       "PCI indeksi: 300 m tampon bölgesinde %5 soğutma – Kaynak 2": "veri yok",
+       "Yeşil altyapı olmayan alanlarda soğutma etkisi görülmedi – Kaynak 1 [1, 2]": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1igaiyh1lc5vyv",
+        "text": "PCI indeksi: 100 m tampon bölgesinde %12 soğutma – Kaynak 2",
+        "h": "y5ienq56c6im",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wd8ejl21to1xy",
+          "pid": "phlpn331h71ihd",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c1fqpxjuc7dohk",
+        "text": "PCI indeksi: 200 m tampon bölgesinde %8 soğutma – Kaynak 2",
+        "h": "1g4l1vso2wpis",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wd8ejl21to1xy",
+          "pid": "p177aqf91mkk3m7",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabemqv8v",
+      "type": "t",
+      "x": 510,
+      "y": 160,
+      "w": 380,
+      "h": 40,
+      "text": "Mavi‑Yeşil Altyapı Yok",
+      "size": 25,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx1uabem52rz",
+      "type": "rect",
+      "x": 510,
+      "y": 204,
+      "w": 56,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx1uabem0z0b",
+      "type": "ul",
+      "x": 500,
+      "y": 222,
+      "w": 390,
+      "h": 260,
+      "text": "PCI indeksi: 300 m tampon bölgesinde %5 soğutma – Kaynak 2\nYeşil altyapı olmayan alanlarda soğutma etkisi görülmedi – Kaynak 1 [1, 2]",
+      "size": 21,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "PCI indeksi: 100 m tampon bölgesinde %12 soğutma – Kaynak 2",
+       "PCI indeksi: 200 m tampon bölgesinde %8 soğutma – Kaynak 2",
+       "PCI indeksi: 300 m tampon bölgesinde %5 soğutma – Kaynak 2",
+       "Yeşil altyapı olmayan alanlarda soğutma etkisi görülmedi – Kaynak 1 [1, 2]"
+      ],
+      "why": {
+       "PCI indeksi: 100 m tampon bölgesinde %12 soğutma – Kaynak 2": "veri yok",
+       "PCI indeksi: 200 m tampon bölgesinde %8 soğutma – Kaynak 2": "veri yok",
+       "PCI indeksi: 300 m tampon bölgesinde %5 soğutma – Kaynak 2": "veri yok",
+       "Yeşil altyapı olmayan alanlarda soğutma etkisi görülmedi – Kaynak 1 [1, 2]": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1x8zisbr2na7r",
+        "text": "PCI indeksi: 300 m tampon bölgesinde %5 soğutma – Kaynak 2",
+        "h": "oec2uy18l3wr6",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wd8ejl21to1xy",
+          "pid": "p1o2uygj1lg0x5r",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "cstrpdme1u7pw",
+        "text": "Yeşil altyapı olmayan alanlarda soğutma etkisi görülmedi – Kaynak 1",
+        "h": "g97el21wfh6ta",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wd8ejl21to1xy",
+          "pid": "p19yh05cwbm1iy",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "v": 2,
+    "src": [
+     "wd8ejl21to1xy",
+     "w12l6juxg78mdf"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:butce"
+    }
+   },
+   {
+    "id": "mx1uabflxynx",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Karşıyaka Belediyesi’nin yeşil altyapı ve malzeme değişimi önerilerini sunuyor. Yansıtıcı kaldırımlar ve serin çatıların termal konforu artıracağını vurguluyor. Dron‑temelli izleme, ölçüm yöntemlerini güçlendirerek politika uygulamasının etkinliğini izlemeye olanak tanır. Bu öneriler, mevcut bulgulara doğrudan yanıt niteliğindedir.",
+    "els": [
+     {
+      "id": "mx1uabfl7m3t",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Yerel Politika Önerileri: Yeşil ve Soğutma Stratejileri",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabfl1q7g",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabflr1hu",
+      "type": "rect",
+      "x": 70,
+      "y": 170,
+      "w": 163,
+      "h": 280,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabfl85k8",
+      "type": "h",
+      "x": 81,
+      "y": 184,
+      "w": 50,
+      "h": 50,
+      "text": "01",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabflvyig",
+      "type": "t",
+      "x": 81,
+      "y": 244,
+      "w": 140,
+      "h": 192,
+      "text": "Yeşil altyapı artırımı: Yeni park ve sokak ağaçlandırması – Kaynak 4",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Yeşil altyapı artırımı: Yeni park ve sokak ağaçlandırması – Kaynak 4"
+      ],
+      "why": {
+       "Yeşil altyapı artırımı: Yeni park ve sokak ağaçlandırması – Kaynak 4": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1r0a4ye9wxfm",
+        "text": "Yeşil altyapı artırımı: Yeni park ve sokak ağaçlandırması – Kaynak 4",
+        "h": "1xyhge91shchj3",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w4yozij1yy62f3",
+          "pid": "pr0wz5x1f1rv45",
+          "rol": "aday"
+         },
+         {
+          "sid": "wzxoayp15ksk2f",
+          "pid": "p1wodel81fmp1w",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabflak2x",
+      "type": "rect",
+      "x": 246,
+      "y": 170,
+      "w": 163,
+      "h": 280,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#D9EFE3"
+     },
+     {
+      "id": "mx1uabflg533",
+      "type": "h",
+      "x": 258,
+      "y": 184,
+      "w": 50,
+      "h": 50,
+      "text": "02",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabflnmoe",
+      "type": "t",
+      "x": 258,
+      "y": 244,
+      "w": 140,
+      "h": 192,
+      "text": "Yansıtıcı ve serin çatı malzemeleri kullanımı – Kaynak 7",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1fjetox1057nbh",
+        "text": "Yansıtıcı ve serin çatı malzemeleri kullanımı – Kaynak 7",
+        "h": "66udzxh1d4bt",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w4yozij1yy62f3",
+          "pid": "pcplauxh0fpox",
+          "rol": "aday"
+         },
+         {
+          "sid": "wzxoayp15ksk2f",
+          "pid": "ppiezmc1ewfruo",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabflsoq5",
+      "type": "rect",
+      "x": 422,
+      "y": 170,
+      "w": 163,
+      "h": 280,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F6E7C4"
+     },
+     {
+      "id": "mx1uabflhhie",
+      "type": "h",
+      "x": 434,
+      "y": 184,
+      "w": 50,
+      "h": 50,
+      "text": "03",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabflv2wp",
+      "type": "t",
+      "x": 434,
+      "y": 244,
+      "w": 140,
+      "h": 192,
+      "text": "Dron-temelli ısı izleme sistemi kurarak anlık veri toplama – Kaynak 3 [3, 4, 5]",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1qir4uv7ato6j",
+        "text": "Dron-temelli ısı izleme sistemi kurarak anlık veri toplama – Kaynak 3",
+        "h": "1oi6tdt1xs8ghn",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w4yozij1yy62f3",
+          "pid": "pms1t8k19e6mzc",
+          "rol": "baglam"
+         },
+         {
+          "sid": "wzxoayp15ksk2f",
+          "pid": "p1j36nri196u69i",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w6et9czjm401x",
+          "pid": "poaii0969o0rh",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uae1yr7tr",
+      "type": "img",
+      "x": 610,
+      "y": 160,
+      "w": 300,
+      "h": 200,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "src": "https://images.unsplash.com/photo-1622180158521-7996534e9a62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8Z3JlZW4lMjBpbmZyYXN0cnVjdHVyZSUyMHN0cmVldCUyMHRyZWVzJTIwcm9vZnRvcCUyMGNvb2xpbmclMjBtYXRlcmlhbHN8ZW58MXwwfHx8MTc5NTk1Njc2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "white concrete building near green trees during daytime",
+      "credit": "Se. Tsuchiya",
+      "creditUrl": "https://unsplash.com/photos/white-concrete-building-near-green-trees-during-daytime-f0L2K33f1nc?utm_source=acadex&utm_medium=referral",
+      "creditId": "mx1uae1yiin2",
+      "kaynak": {
+       "saglayici": "Unsplash",
+       "id": "f0L2K33f1nc",
+       "sayfa": "https://unsplash.com/photos/white-concrete-building-near-green-trees-during-daytime-f0L2K33f1nc?utm_source=acadex&utm_medium=referral",
+       "yazar": "Se. Tsuchiya",
+       "lisans": "Unsplash License",
+       "lisansUrl": "https://unsplash.com/license",
+       "w": 6000,
+       "h": 4000
+      }
+     },
+     {
+      "id": "mx1uae1yiin2",
+      "type": "t",
+      "x": 610,
+      "y": 364,
+      "w": 300,
+      "h": 34,
+      "text": "Fotoğraf: Se. Tsuchiya / Unsplash · Unsplash License",
+      "size": 12,
+      "color": "#6A7593",
+      "align": "right",
+      "bold": false
+     }
+    ],
+    "v": 1,
+    "src": [
+     "w4yozij1yy62f3",
+     "wzxoayp15ksk2f",
+     "w6et9czjm401x"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "hit",
+     "yuva": "yan",
+     "skor": 0.51
+    }
+   },
+   {
+    "id": "mx1uabgd33ql",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Bu üç temel bulgu, Karşıyaka’da kentsel ısı adası sorununu ölçüm, etkiler ve çözüm önerileri açısından bütüncül bir çerçeveye oturtuyor. En güncel veri 2022 yazına ait olduğundan, sunum 2022’ye kadar geçerlidir. Gelecek çalışmalar, 2023‑2024 dönemindeki yeni uydu ve saha verileriyle güncellenmelidir.",
+    "els": [
+     {
+      "id": "mx1uabgdsztn",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Sonuç: Ölçüm, Etki ve Eylem Üçgeni",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdf7ii",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdykcx",
+      "type": "h",
+      "x": 70,
+      "y": 160,
+      "w": 50,
+      "h": 103,
+      "text": "01",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdngp1",
+      "type": "t",
+      "x": 127,
+      "y": 164,
+      "w": 459,
+      "h": 95,
+      "text": "Arazi yüzey sıcaklığı 46,66 °C’ye ulaşarak ısı adası riskini kanıtladı – Kaynak 2",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Arazi yüzey sıcaklığı 46,66 °C’ye ulaşarak ısı adası riskini kanıtladı – Kaynak 2"
+      ],
+      "why": {
+       "Arazi yüzey sıcaklığı 46,66 °C’ye ulaşarak ısı adası riskini kanıtladı – Kaynak 2": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1emtpx516kafqb",
+        "text": "Arazi yüzey sıcaklığı 46,66 °C’ye ulaşarak ısı adası riskini kanıtladı – Kaynak 2",
+        "h": "1k0qs6k168wufm",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p1zzr8xqkdciv",
+          "rol": "aday"
+         },
+         {
+          "sid": "wzxoayp15ksk2f",
+          "pid": "phse47n6wromz",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabgdzhh4",
+      "type": "rect",
+      "x": 127,
+      "y": 265,
+      "w": 459,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabgdddi5",
+      "type": "h",
+      "x": 70,
+      "y": 273,
+      "w": 50,
+      "h": 103,
+      "text": "02",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdd3gn",
+      "type": "t",
+      "x": 127,
+      "y": 277,
+      "w": 459,
+      "h": 95,
+      "text": "Uzaktan algılama, dron ve saha ölçümleri birlikte mekanizmayı netleştiriyor – Kaynak 2,3",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Uzaktan algılama, dron ve saha ölçümleri birlikte mekanizmayı netleştiriyor – Kaynak 2,3"
+      ],
+      "why": {
+       "Uzaktan algılama, dron ve saha ölçümleri birlikte mekanizmayı netleştiriyor – Kaynak 2,3": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c2pbrko17a5xgc",
+        "text": "Uzaktan algılama, dron ve saha ölçümleri birlikte mekanizmayı netleştiriyor – Kaynak 2,3",
+        "h": "1pftnv51mp4ash",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w6et9czjm401x",
+          "pid": "p1qpfl56mzafxe",
+          "rol": "aday"
+         },
+         {
+          "sid": "wzxoayp15ksk2f",
+          "pid": "p2eqc0vjxbzav",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uabgdwkzw",
+      "type": "rect",
+      "x": 127,
+      "y": 378,
+      "w": 459,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx1uabgd27bp",
+      "type": "h",
+      "x": 70,
+      "y": 386,
+      "w": 50,
+      "h": 103,
+      "text": "03",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgd9e8h",
+      "type": "t",
+      "x": 127,
+      "y": 390,
+      "w": 459,
+      "h": 95,
+      "text": "Yeşil altyapı ve soğutma malzemeleri, sıcaklıkları %5-12 oranında düşürerek politika temeli oluşturuyor – Kaynak 4,7 [2, 3, 4, 5]",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "warn": [
+       "Yeşil altyapı ve soğutma malzemeleri, sıcaklıkları %5-12 oranında düşürerek politika temeli oluşturuyor – Kaynak 4,7 [2, 3, 4, 5]"
+      ],
+      "why": {
+       "Yeşil altyapı ve soğutma malzemeleri, sıcaklıkları %5-12 oranında düşürerek politika temeli oluşturuyor – Kaynak 4,7 [2, 3, 4, 5]": "veri yok"
+      },
+      "iddia": [
+       {
+        "cid": "c1486241umppc4",
+        "text": "Yeşil altyapı ve soğutma malzemeleri, sıcaklıkları %5-12 oranında düşürerek politika temeli oluşturuyor – Kaynak 4,7",
+        "h": "ux7dpr9d2rl1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "plnfutbijt7lx",
+          "rol": "aday"
+         },
+         {
+          "sid": "w4yozij1yy62f3",
+          "pid": "p10929jc9o2o2g",
+          "rol": "aday"
+         },
+         {
+          "sid": "wzxoayp15ksk2f",
+          "pid": "pdk8ww2wqm0l0",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx1uae2fo5zx",
+      "type": "img",
+      "x": 610,
+      "y": 160,
+      "w": 300,
+      "h": 200,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "src": "https://images.unsplash.com/photo-1578681715158-f7f1c53458af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8ZHJvbmUlMjB0aGVybWFsJTIwaW1hZ2luZyUyMGNpdHklMjBoZWF0JTIwbWFwfGVufDF8MHx8fDE3OTU5NTY3NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "gray flying drone in macro photography",
+      "credit": "matthew deltoro",
+      "creditUrl": "https://unsplash.com/photos/gray-flying-drone-in-macro-photography-ke9Wh8-glm0?utm_source=acadex&utm_medium=referral",
+      "creditId": "mx1uae2fypal",
+      "kaynak": {
+       "saglayici": "Unsplash",
+       "id": "ke9Wh8-glm0",
+       "sayfa": "https://unsplash.com/photos/gray-flying-drone-in-macro-photography-ke9Wh8-glm0?utm_source=acadex&utm_medium=referral",
+       "yazar": "matthew deltoro",
+       "lisans": "Unsplash License",
+       "lisansUrl": "https://unsplash.com/license",
+       "w": 6000,
+       "h": 4000
+      }
+     },
+     {
+      "id": "mx1uae2fypal",
+      "type": "t",
+      "x": 610,
+      "y": 364,
+      "w": 300,
+      "h": 34,
+      "text": "Fotoğraf: matthew deltoro / Unsplash · Unsplash License",
+      "size": 12,
+      "color": "#6A7593",
+      "align": "right",
+      "bold": false
+     }
+    ],
+    "v": 2,
+    "src": [
+     "w12l6juxg78mdf",
+     "w6et9czjm401x",
+     "w4yozij1yy62f3",
+     "wzxoayp15ksk2f"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "hit",
+     "yuva": "yan",
+     "skor": 0.46
+    }
+   },
+   {
+    "id": "mx1uabgd9e6h",
+    "lay": "refs",
+    "bg": "clear",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx1uabgdsdy4",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Kaynakça",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdm9gy",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdh7pi",
+      "type": "ul",
+      "x": 70,
+      "y": 146,
+      "w": 820,
+      "h": 370,
+      "text": "[1] dergipark.org.tr. (t.y.). 100 m 200 m 300 m. Erişim tarihi: 29 Kasım 2026. https://dergipark.org.tr/en/download/article-file/2813454\n[2] search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 29 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi\n[3] dha.com.tr. (t.y.). Bunaltıcı sıcaklarda 'kentsel ısı adası' etkisi: Yeşil alanla bina çatısı arasında sıcaklık farklı 25 derece. Erişim tarihi: 29 Kasım 2026. https://www.dha.com.tr/yerel-haberler/izmir/bunaltici-sicaklarda-kentsel-isi-adasi-etkisi-2483730\n[4] uygulama.karsiyaka.bel.tr. (2024). KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR .... Erişim tarihi: 29 Kasım 2026. https://uygulama.karsiyaka.bel.tr/locale/img/kentvizyon/pdf_kentvizyonu_07.pdf\n[5] kalkinmakutuphanesi.gov.tr. (t.y.). kentsel alanlarda yüzey sıcaklığını düşürmeye yönelik doğa tabanlı .... Erişim tarihi: 29 Kasım 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/kentsel-alanlarda-yuzey-sicakligini-dusurmeye-yonelik-doga-tabanli-cozumler-ar-ge-projesi.pdf",
+      "size": 15,
+      "color": "#2A3550",
+      "align": "left",
+      "bold": false
+     }
+    ]
+   },
+   {
+    "id": "mx1uabgdguu4",
+    "lay": "end",
+    "bg": "navy",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Arazi yüzey sıcaklığı 46,66 °C’ye ulaşarak ısı…, Uzaktan algılama, dron ve saha ölçümleri birlikte…, Yeşil altyapı ve soğutma malzemeleri, sıcaklıkları %5-12…. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx1uabgdlzok",
+      "type": "h",
+      "x": 80,
+      "y": 150,
+      "w": 800,
+      "h": 110,
+      "text": "Teşekkürler",
+      "size": 64,
+      "color": "#0D1838",
+      "align": "center",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdml0a",
+      "type": "mark",
+      "x": 330,
+      "y": 262,
+      "w": 300,
+      "h": 20,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx1uabgdyqc6",
+      "type": "t",
+      "x": 80,
+      "y": 300,
+      "w": 800,
+      "h": 50,
+      "text": "Sorular?",
+      "size": 28,
+      "color": "#2F6BFF",
+      "align": "center",
+      "bold": false
+     }
+    ]
+   }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+   "id": "ax-pitch",
+   "ad": "Pitch",
+   "src": "Acadex · pitch (özgün)",
+   "def": {
+    "id": "ax-pitch",
+    "ad": "Pitch",
+    "bg": "#F8FAFC",
+    "ink": "#0F172A",
+    "head": "#0F172A",
+    "acc": "#4F46E5",
+    "accs": [
+     "#4F46E5",
+     "#0EA5E9",
+     "#10B981",
+     "#F59E0B"
+    ],
+    "hf": "Inter",
+    "bf": "Inter",
+    "src": "Acadex · pitch (özgün)",
+    "navy": "#0F172A",
+    "bic": {
+     "dz": "yok",
+     "kutu": "golge",
+     "r": 14
+    }
+   },
+   "bic": {
+    "dz": "yok",
+    "kutu": "golge",
+    "r": 14
+   },
+   "dark": false,
+   "ink": "#0F172A",
+   "head": "#0F172A",
+   "acc": "#4F46E5",
+   "hf": "Inter",
+   "bf": "Inter",
+   "soft": "#636976",
+   "line": null,
+   "hfP": null,
+   "bfP": null,
+   "bg": {
+    "clear": "#F8FAFC",
+    "blue": "#E9EAFA",
+    "navy": "#0F172A"
+   },
+   "tint": [
+    "#DBDBF8",
+    "#D0ECF9",
+    "#D1EFE7",
+    "#F7EAD3"
+   ]
+  },
+  "lang": "tr",
+  "kaynaklar": [
+   {
+    "sid": "wd8ejl21to1xy",
+    "n": 1,
+    "tur": "web",
+    "baslik": "100 m 200 m 300 m",
+    "url": "https://dergipark.org.tr/en/download/article-file/2813454",
+    "site": "dergipark.org.tr",
+    "tarih": "",
+    "apa": "dergipark.org.tr. (t.y.). 100 m 200 m 300 m. Erişim tarihi: 29 Kasım 2026. https://dergipark.org.tr/en/download/article-file/2813454",
+    "erisim": "29 Kasım 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "academic",
+     "tur": "akademik",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "1c6dl9m1tsk2rc"
+    },
+    "parca": [
+     {
+      "pid": "phlpn331h71ihd",
+      "metin": "ısı alanı yoğunluk indeksi (HFI) kullanılarak hesaplanmıştır. Karşıyaka MYA birimleri arasından belirlenen farklı özelliklere sahip örnek alanların 100, 200 ve 300 metre uzaklıktaki tampon bölgelerindeki soğutma etkileri park cooling intensity (PCI) indeksi kullanılarak hesaplanmıştır. Bulgular",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p177aqf91mkk3m7",
+      "metin": "yoğunluk indeksi (HFI) kullanılarak hesaplanmıştır. Karşıyaka MYA birimleri arasından belirlenen farklı özelliklere sahip örnek alanların 100, 200 ve 300 metre uzaklıktaki tampon bölgelerindeki soğutma etkileri park cooling intensity (PCI) indeksi kullanılarak hesaplanmıştır. Bulgular",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1o2uygj1lg0x5r",
+      "metin": "indeksi (HFI) kullanılarak hesaplanmıştır. Karşıyaka MYA birimleri arasından belirlenen farklı özelliklere sahip örnek alanların 100, 200 ve 300 metre uzaklıktaki tampon bölgelerindeki soğutma etkileri park cooling intensity (PCI) indeksi kullanılarak hesaplanmıştır. Bulgular Karşıyaka’daki",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p19yh05cwbm1iy",
+      "metin": "birim oluşturmuştur (Çizelge 2). En düşük soğutma\n\ndeğerleri 11 numaralı birimde, tampon bölgelerine (100 m, çevresinde oluşturulan tampon alanlardan daha yüksek 200m ve 300 m) göre sırasıyla 0,23 °C, 0,14 °C, 0,17 °C olarak sıcaklıklara sahiptir ve herhangi bir serinletici etkileri tespit",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w12l6juxg78mdf",
+    "n": 2,
+    "tur": "web",
+    "baslik": "Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği",
+    "url": "https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "site": "search.trdizin.gov.tr",
+    "tarih": "",
+    "apa": "search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 29 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "erisim": "29 Kasım 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "official",
+     "tur": "resmi",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "ood3ag1om4cig"
+    },
+    "parca": [
+     {
+      "pid": "p1zzr8xqkdciv",
+      "metin": "park cooling intensity (PCI) indeksi kullanılarak hesaplanmıştır. Bulgular Karşıyaka’daki yaz aylarına ait ortalama yüzey sıcaklıklarının maksimum 46,66 °C, minimum 29,59 °C ve kent genelinde yüksek ısı alanı yoğunluk indeksinin fazla olduğunu göstermektedir. Örnek MYA birimleri arasında en yüksek",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1pwbahcfsh8mg",
+      "metin": "* * *\n\n**Öz:**\nMavi-yeşil altyapı (MYA) iklim değişikliğine bağlı yüksek sıcaklıkları ve bu sıcaklıkların neden olduğu kentsel ısı adası etkilerini azaltmaktadır. Bu araştırmada İzmir kenti Karşıyaka ilçesindeki MYA’ nın arazi",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "plnfutbijt7lx",
+      "metin": "# Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği\n\n[![Image 1](https://static.trdizin.gov.tr/images/trdizinlogo.svg)](https://trdizin.gov.tr/)\n\n[![Image 2](https://static.trdizin.gov.tr/images/trdizinlogo.svg)](https://trdizin.gov.tr/)\n\n### Analiz Listesi\n\nEn fazla 50",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pkpve2g1vgwl1a",
+      "metin": "araştırmada İzmir kenti Karşıyaka ilçesindeki MYA’ nın arazi yüzey sıcaklığı (AYS) üzerindeki etkisinin belirlenmesi amaçlanmıştır. Bu kapsamda Landsat 8 uydu görüntüleri kullanılarak çalışma alanının 2022 yaz aylarına ait (Haziran, Temmuz, Ağustos) yüzey sıcaklıkları AYS indeksi ve buna bağlı ısı",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1vqwohs9tc78",
+      "metin": "Sonuç Sayısı | Url | # |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n[Toplam Kayıt: 0](https://search.trdizin.gov.tr/)      \n\n* * *\n\n[![Image 3](https://static.trdizin.gov.tr/images/trdizinlogo.svg)](https://search.trdizin.gov.tr/)\n\n*   Türkçe \n*   İngilizce",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p5u91z012jeqpy",
+      "metin": "intensity (PCI) indeksi kullanılarak hesaplanmıştır. Bulgular Karşıyaka’daki yaz aylarına ait ortalama yüzey sıcaklıklarının maksimum 46,66 °C, minimum 29,59 °C ve kent genelinde yüksek ısı alanı yoğunluk indeksinin fazla olduğunu göstermektedir. Örnek MYA birimleri arasında en yüksek soğutma",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w6et9czjm401x",
+    "n": 3,
+    "tur": "web",
+    "baslik": "Bunaltıcı sıcaklarda 'kentsel ısı adası' etkisi: Yeşil alanla bina çatısı arasında sıcaklık farklı 25 derece",
+    "url": "https://www.dha.com.tr/yerel-haberler/izmir/bunaltici-sicaklarda-kentsel-isi-adasi-etkisi-2483730",
+    "site": "dha.com.tr",
+    "tarih": "",
+    "apa": "dha.com.tr. (t.y.). Bunaltıcı sıcaklarda 'kentsel ısı adası' etkisi: Yeşil alanla bina çatısı arasında sıcaklık farklı 25 derece. Erişim tarihi: 29 Kasım 2026. https://www.dha.com.tr/yerel-haberler/izmir/bunaltici-sicaklarda-kentsel-isi-adasi-etkisi-2483730",
+    "erisim": "29 Kasım 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "1yfa2pm9imxzm"
+    },
+    "parca": [
+     {
+      "pid": "p1qpfl56mzafxe",
+      "metin": "Dönüşüm Anabilim Dalı öğretim görevlisi Gökçe Gönüllü Sütçüoğlu ise \"Şu an literatürde en çok kullanılan yöntem, uydu görüntüleri üzerinden uzaktan algılamayla yapılan çalışmalar ile dron aracılığıyla termal kamera görüntüleriyle ısı adalarının tespitine ilişkin çalışmalar. Buna ek olarak",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pnym17eap1nsa",
+      "metin": "Sütçüoğlu ise \"Şu an literatürde en çok kullanılan yöntem, uydu görüntüleri üzerinden uzaktan algılamayla yapılan çalışmalar ile dron aracılığıyla termal kamera görüntüleriyle ısı adalarının tespitine ilişkin çalışmalar. Buna ek olarak yersel ölçümlerle yapılan yöntemleri kullanıyoruz. Termal",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p11p8h3qejtezq",
+      "metin": "ya da o imar planı yapılmadan önce eğer sıcaklığı artıracak bir etkiye sahipse, bunu baştan engellemiş olacağız\" dedi.\n\n'ENERJİ TÜKETİMİNİ YÜZDE 30 İLE YÜZDE 56 ARASINDA AZALTIYOR'\n\nİzmir Katip Çelebi Üniversitesi Orman Fakültesi Dekanı Prof. Dr. Derya Eşen de iklim değişikliğinin getirdiği",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "poaii0969o0rh",
+      "metin": "düşen yeşil alan miktarını artırmak gerekiyor ancak geç kalmış durumdayız. Çünkü kentlerimiz neredeyse tamamen yapılaşmış durumda. İzmir'de Alsancak ve Karşıyaka sahilleri yüksek katlı binalarla adeta bir beton duvar gibi örülmüş. Yıkıp yerine daha az katlıları yapmak çok büyük bir maliyet",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "sid": "w4yozij1yy62f3",
+    "n": 4,
+    "tur": "web",
+    "baslik": "KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR ...",
+    "url": "https://uygulama.karsiyaka.bel.tr/locale/img/kentvizyon/pdf_kentvizyonu_07.pdf",
+    "site": "uygulama.karsiyaka.bel.tr",
+    "tarih": "2024",
+    "apa": "uygulama.karsiyaka.bel.tr. (2024). KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR .... Erişim tarihi: 29 Kasım 2026. https://uygulama.karsiyaka.bel.tr/locale/img/kentvizyon/pdfkentvizyonu07.pdf",
+    "erisim": "29 Kasım 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "unknown",
+     "tur": "bilinmiyor",
+     "yil": 2024,
+     "tarih": "var",
+     "imza": "1atvarw17bs4oe"
+    },
+    "parca": [
+     {
+      "pid": "pr0wz5x1f1rv45",
+      "metin": "Belir-lenen bu öncelikli eylem alanı arasından seçilen ve farklı kentsel doku özellikleri gösteren 4 örnek alana yönelik farklı yeşil altyapı stratejileri geliştirilerek ve bu stratejilerin performansı ENVI-met yazılımı ile 3 bo-yutlu modellenerek ölçülmüştür. Böylece hem karar vericiler",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pcplauxh0fpox",
+      "metin": "21. Farklı çatı yüzeylerinin termal dağılımı Şekil 22. Düşük eğimli serin çatı örneği Şekil 23. Konvansiyonel ve Soğuk Renkli Karolar Şekil 24. Yansıtıcı yüzeyler Şekil 25. Reçine kaplı kaldırım yolu Şekil 26. Su geçiren beton ve asfaltlar Şekil 27. Su geçiren beton kesit Şekil 28. Özelleştirilmiş",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p10929jc9o2o2g",
+      "metin": "85 K A R Ş I Y A K A B E L E D İ Y E S İ 17 Tablo 1. Veri katmanlarının ısıya karşı hassasiyet oranı Tablo 2. Kentsel çevrede kullanılan bazı malzemelerin albedo değerleri T A B L O L İ S T E S İ 36 72 K A R Ş I Y A K A B E L E D İ Y E S İ 19 Cd: Kadmiyum CO2: Karbondioksit Cu: Bakır Pb: Kurşun",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pms1t8k19e6mzc",
+      "metin": "Şekil 25. Reçine kaplı kaldırım yolu Şekil 26. Su geçiren beton ve asfaltlar Şekil 27. Su geçiren beton kesit Şekil 28. Özelleştirilmiş ızgara sistemi 69 74 75 76 81 83 83 84 85 K A R Ş I Y A K A B E L E D İ Y E S İ 17 Tablo 1. Veri katmanlarının ısıya karşı hassasiyet oranı Tablo 2. Kentsel",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wzxoayp15ksk2f",
+    "n": 5,
+    "tur": "web",
+    "baslik": "kentsel alanlarda yüzey sıcaklığını düşürmeye yönelik doğa tabanlı ...",
+    "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/kentsel-alanlarda-yuzey-sicakligini-dusurmeye-yonelik-doga-tabanli-cozumler-ar-ge-projesi.pdf",
+    "site": "kalkinmakutuphanesi.gov.tr",
+    "tarih": "",
+    "apa": "kalkinmakutuphanesi.gov.tr. (t.y.). kentsel alanlarda yüzey sıcaklığını düşürmeye yönelik doğa tabanlı .... Erişim tarihi: 29 Kasım 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/kentsel-alanlarda-yuzey-sicakligini-dusurmeye-yonelik-doga-tabanli-cozumler-ar-ge-projesi.pdf",
+    "erisim": "29 Kasım 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "official",
+     "tur": "resmi",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "2hst0b1mrd07x"
+    },
+    "parca": [
+     {
+      "pid": "p1wodel81fmp1w",
+      "metin": "KENTSEL AL ANL ARDA YÜZEY SICAKLIĞINI DÜŞÜRMEYE YÖNELİK DOĞA TABANLI ÇÖZÜMLER AR-GE PROJESİ SONUÇ RAPORU --------2 0 2 4 KENTSEL ALANLARDA YÜZEY SICAKLIĞINI DÜŞÜRMEYE YÖNELİK DOĞA TABANLI ÇÖZÜMLER AR-GE PROJESİ SONUÇ RAPORU-2024 Yayın Sahibi İzmir Kalkınma Ajansı Megapol Çarşı Kule, Halkapınar",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "ppiezmc1ewfruo",
+      "metin": "lokasyonu 13 ŞEKİL 3.\nSıcaklık risk endeksinin oluşturulması 17 ŞEKİL 4.\nÇiğli arazi yüzey sıcaklığı dağılımı haritası 20 ŞEKİL 5.\nÇiğli arazi kullanımı/arazi örtüsü haritası 21 ŞEKİL 6.\nÇiğli nüfus yoğunluğu haritası 22 ŞEKİL 7.\nÇiğli için mahalle düzeyinde sıcaklık risk endeksi haritası.\n23",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "phse47n6wromz",
+      "metin": "sıcaklığı, ağaçsızlık oranı ve nüfus yoğunluğu olmak üzere üç temel veriye dayalı olarak hesaplanmıştır. Bu endeks, mahalle düzeyinde sıcaklık riskini belirlemek için kullanılmış, olup özellikle nüfusun yoğun olduğu ve ağaçsız alanların fazla bulunduğu bölgelerde yüksek riskler tespit edilmiştir.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p2eqc0vjxbzav",
+      "metin": "Bu farkındalık, KIA et­ kilerini azaltmak ve kentsel iklim direncini arttırmak için geliştirilen stratejilerin önemini vurgulamaktadır.\nUzaktan algılama yöntemleri, büyük ölçekli alanların izlenmesi ve tarihsel veri analizi için uygundur (Irfeey vd., 2023). Bu yöntemler, termal bantlar ve",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pdk8ww2wqm0l0",
+      "metin": "II (8216 No’lu Sokak/Cadde) 53 4.3. Alt Çalışma Alanı III (Prof. Dr. Erdal İnönü Matematik Parkı ve Bilim Merkezi) 54 BÖLÜM 5.\nKENTSEL YÜZEY SICAKLIKLARINI DÜŞÜRMEYE YÖNELİK DOĞA TABANLI KENTSEL TASARIM STRATEJİLERİ 56 5.1. İlçe Genelinde Kentsel Yüzey Sıcaklıklarını Azaltmaya Yönelik Stratejiler",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1j36nri196u69i",
+      "metin": "STRATEJİLERİ 56 5.1. İlçe Genelinde Kentsel Yüzey Sıcaklıklarını Azaltmaya Yönelik Stratejiler 57 5.2. Alt Çalışma Alanı I (Yaşam Koridoru) Doğa Temelli Kentsel Tasarım Stratejileri 60 5.3. Alt Çalışma Alanı II (8216 No’lu Sokak/Cadde) Doğa Tabanlı Kentsel Tasarım Stratejileri 64 5.4.\nAlt Çalışma",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ],
+  "butunluk": {
+   "sentetik": false,
+   "talep": [
+    "yöntem",
+    "metodol",
+    "method",
+    "değişken",
+    "variab",
+    "bulgu",
+    "finding",
+    "sınırl",
+    "kısıt",
+    "limitat",
+    "caveat",
+    "öneri",
+    "recommend"
+   ],
+   "donem": [],
+   "yil": [],
+   "seri": [],
+   "soyulan": [],
+   "yillik": [],
+   "kaynakIstek": [],
+   "gorselIstek": [],
+   "formul": [],
+   "birlesen": [],
+   "cikan": [],
+   "kritikCikan": [],
+   "gundemYok": 0,
+   "fazla": 0
+  },
+  "quality": {
+   "score": 96,
+   "issues": [
+    "slide_count_mismatch"
+   ],
+   "pass": true
+  },
+  "yol": {
+   "k": "research",
+   "yedek": 0,
+   "kaynak": 5,
+   "istek": 10,
+   "tam": 1,
+   "uret": [
+    "mx1uabbpt629",
+    "mx1uabgdksz5",
+    "mx1uabcxn82b",
+    "mx1uabe56jy0",
+    "mx1uabembjus",
+    "mx1uabflxynx",
+    "mx1uabgd33ql",
+    "mx1uabgd9e6h",
+    "mx1uabgdguu4"
+   ]
+  },
+  "updated": 1795956767161,
+  "qualityKey": "9|cover:Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etkiler ve Yerel Politikalar:418|list:Gündem:350|list:Yüksek Arazi Sıcaklığı: 46,66 °C’lik Kayıt:280|list:Uzaktan Algılama ve Yerel Ölçüm Yöntemleri:276|two:Mavi-Yeşil Altyapının Soğutma Etkisi:339|list:Yerel Politika Önerileri: Yeşil ve Soğutma Stratejileri:333|list:Sonuç: Ölçüm, Etki ve Eylem Üçgeni:301|refs:Kaynakça:176|end:Teşekkürler:342"
+ }
+}

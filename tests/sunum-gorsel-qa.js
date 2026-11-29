@@ -256,7 +256,7 @@ test('V14 Kaynak kuralları: görsel blok yalnız okur (kayıt, dirty, düzenlem
   assert.ok(/action: 'gorsel_qa', v: 1, dil: gqDil\(\), asetatlar: p\.map\(function \(x\) \{ return \{ i: x\.i, tur: x\.tur, img: x\.img \}; \}\)/.test(gov), 'gövde yalnız i/tür/görüntü taşımalı');
   assert.ok(ink.includes("        if (row.quality_report && row.quality_report !== d.quality) { var gq = gorselOzet(d); if (gq) row.quality_report.gorsel = gq; }\n"), 'kalıcı özet satırı');
   assert.ok(ink.includes("k !== 'icerik' && k !== 'teknik' && k !== 'yol' && k !== 'gorsel') r[k] = q[k];"), 'teknikRapor gorsel\'i içerik saymamalı');
-  assert.ok(ink.includes("qk !== 'icerik' && qk !== 'teknik' && qk !== 'yol' && qk !== 'gorsel') qi[qk] = qq[qk];"), 'fetchDeck gorsel\'i içerik kalitesine katmamalı');
+  assert.ok(/qk !== 'icerik' && qk !== 'teknik' && qk !== 'yol' && qk !== 'gorsel'(?: && qk !== '\w+')*\) qi\[qk\] = qq\[qk\];/.test(ink), 'fetchDeck gorsel\'i içerik kalitesine katmamalı');      /* #72-R1: ardından 'yayin' de dışlanır */
   const et = ink.slice(ink.indexOf('var etkinKalite = function'), ink.indexOf('\n  };', ink.indexOf('var etkinKalite = function')));
   assert.ok(et.length > 50 && !/gorsel/.test(et), 'etkin puan görsel denetime bağlanmamalı');
   const tq = ink.slice(ink.indexOf('var teknikQA = function'), ink.indexOf('var teknikQA = function') + 4000);

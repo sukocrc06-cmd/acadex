@@ -36,7 +36,7 @@ test('A1 P0: araştırma düşünce eski motor kendiliğinden çağrılmaz; yaln
   const m0 = cut('  var makeOutline0 = function (o) {', '  var legacyTopic = function');
   const red = m0.slice(m0.indexOf('return research.then('));
   assert.match(red, /if \(!web\) return legacyTopic\(tp, o, title\);/);
-  assert.match(red, /return \{ hata: hataTuru\(e\) \};/);
+  assert.match(red, /return (?:arHata\(e\)\.then\(function \(g\) \{ return g \|\| )?\{ hata: hataTuru\(e\) \}/);      /* #72: hata gövdesi (code/devam/retry_after) okunur; eski motora düşmez */
   assert.equal((m0.match(/legacyTopic\(/g) || []).length, 2, 'eski motor yalnız iki yerde: açık seçim + web kapalı');
   assert.match(m0, /if \(o\.legacy\) \{ plotMeta\.webFail = true; plotMeta\.secim = 1; return legacyTopic/);
   assert.ok(!/setInterval|setTimeout\([^)]*makeOutline|retry\s*\(/.test(m0), 'otomatik yeniden deneme döngüsü');

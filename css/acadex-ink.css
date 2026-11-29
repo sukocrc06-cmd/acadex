@@ -9321,6 +9321,14 @@ body.axb-deco #feed-view.axb .bp-stk-x,body.axb-deco .bp-stk-x{display:flex}
 .sx-kal.warn{color:#C9483B}
 .sx-kal.warn::before{content:"⚠ ";font-size:.9em}
 .sx-kal[disabled]{opacity:.55;cursor:progress}
+/* #72: yayın durumu rozeti (puandan ayrı) ve denetim penceresindeki satır */
+.sx-yayin{font-weight:600;letter-spacing:.02em}
+.sx-yayin.p0{color:#fff;background:#C9483B;border-radius:6px;padding:1px 7px}
+.sx-yayin.p0::before{content:"⛔ "}
+.sx-yayin:not(.warn){color:#2E8B57}
+.qa-yayin{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:rgba(201,72,59,.08);font-size:.92em}
+.qa-yayin[data-qa-yayin="ready"],.qa-yayin[data-qa-yayin="ready_warn"]{background:rgba(46,139,87,.08)}
+.qa-yayin b{margin-right:6px}
 
 /* Doldurulmamış yer tutucu perdeye ve çıktıya çıkmaz (14.11.2026): soluk italik
    "ana fikri yaz…", "4. adım" gibi yazılar düzenleme ekranında yol gösterir,

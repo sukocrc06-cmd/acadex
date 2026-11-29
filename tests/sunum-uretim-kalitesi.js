@@ -103,7 +103,9 @@ test('A3 istemci kalıpları sunucunun birebir kopyası (QK_DOLGU = UR_DOLGU, QK
 });
 test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) aynı; planlayıcıya USER FOCUS', () => {
   assert.match(srv, /const plan = \(ask \? `\\nAUDIENCE EXPECTS: \$\{ask\}` : ""\) \+ \(aspects\.length \? `\\nASPECTS: \$\{aspects\.join\("; "\)\}` : ""\) \+ \(niyet\.talimat \? `\\nUSER INSTRUCTIONS: \$\{niyet\.talimat\}` : ""\);/);
-  assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 3);
+  /* #72: üç deneme tek `bas` başlığını paylaşır (en çok iki yazım isteği; 413'te küçülür, 429'da durur) */
+  assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 1);
+  assert.equal((srv.match(/sys, bas \+ srcBlock\(/g) || []).length, 3);
   assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), 600\)/);
 });
 test('A5 anlatı: açık seçim önce, sonra yalnız işaretle hipotez/neden, yoksa eski varsayılan; eski dört kurgu yerinde', () => {

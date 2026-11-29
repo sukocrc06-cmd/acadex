@@ -215,7 +215,7 @@ test('F1 10 kod ICERIK/QA_ONERI içinde tr+en; 4 P0 QA_KRITIK içinde; teknik ö
 test('F2 #69 bloğu yerel: ağ/model/yazım yok; qaIcerik kancası typeof korumalı; künye beyaz listesi', () => {
   assert.ok(!/\bfn\(|fetch\(|invoke\(|XMLHttpRequest|localStorage|dirty\(\)|saveNow|\.(?:durum|kontrol|notes|text|els|slides)\s*=(?!=)/.test(KB), 'yalnız okur');
   assert.ok(/p0 \+= typeof kbBulgu === 'function' \? kbBulgu\(d, out\.bulgu\) : 0;/.test(ink));
-  assert.ok(/return typeof kbKur === 'function' \? kbKur\(t, b\) : b;/.test(ink));
+  assert.ok(/(?:return|b =) typeof kbKur === 'function' \? kbKur\(t, b\) : b;/.test(ink));      /* #72: bvKur künyeye kbKur'dan sonra turev/yasak ekler */
   assert.ok(/yillik: arr\(bv0 && bv0\.yillik\), kaynakIstek: arr\(bv0 && bv0\.kaynakIstek\)/.test(ink), 'künye beyaz listesi');
   ['is_teacher', 'teacher_', 'my_classes', 'assignment_id', 'öğretmene ilet'].forEach((w) => assert.ok(!KB.includes(w), w));
 });
