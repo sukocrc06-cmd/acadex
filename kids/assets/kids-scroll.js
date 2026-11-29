@@ -92,7 +92,8 @@
     W.requestAnimationFrame(function () { h.classList.add('kl-geldi'); });
   }
   function girisKur() {
-    if (SAKIN || !('IntersectionObserver' in W)) return;
+    /* 29.11.2026: uzay sayfasında girişleri GSAP verir (kids-yolculuk.js → girisler, harfler); burada ikinci hareket yok */
+    if (SAKIN || UZAY() || !('IntersectionObserver' in W)) return;
     D.documentElement.classList.add('kl-giris-hazir');
     heroBaslik();
     var liste = [].slice.call(ana.querySelectorAll(GIRIS)), baslik = [].slice.call(ana.querySelectorAll(BASLIK));

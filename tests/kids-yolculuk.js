@@ -49,8 +49,8 @@ test('hareketi azalt ve GSAP hatası: sade mod', () => {
   assert.match(js, /prefers-reduced-motion/); assert.match(js, /kyo-statik/);
   assert.match(js, /gsapYukle\(\)\.then\(sahneler, function/);
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/);
-  /* GSAP yoksa giriş kartındaki gezegen köşede durur (CSS son hâl) */
-  assert.match(css, /html:not\(\.kyo-gsap\) \.kyo-mkart-gz\{transform:/);
+  /* giriş kartındaki gezegen köşede durur (CSS son hâl; 29.11'den beri GSAP varken de) */
+  assert.match(css, /html\.kyo \.kyo-mkart-gz\{transform:translate\(115%,-125%\) scale\(\.32\)\}/);
   assert.doesNotMatch(css, /\n\.kyo-mkart-gz\{[^}]*transform:translate/);
 });
 test('sürprizler kenar şeritlerinde ve içeriğin arkasında', () => {
@@ -79,16 +79,19 @@ test('önek kyo-: yazdırma modülünün ky- sınıflarıyla çakışmaz', () =>
   assert.doesNotMatch(css, /(^|[^a-z-])\.ky-/m); assert.doesNotMatch(html, /class="[^"]*\bky-/);
   assert.match(js, /classList\.add\('kyo'\)/); assert.match(scr, /classList\.contains\('kyo'\)/);
 });
-test('27.11.2026 telefon/tablet: oturtma yalnız farede, tablette sahneler kendiliğinden; adres çubuğu zıplatmaz', () => {
-  assert.match(js, /mm\.add\('\(min-width: 761px\) and \(pointer: fine\) and \(prefers-reduced-motion: no-preference\)', function \(\) \{ return sahneKur\(false\); \}\);/, 'pin + snap yalnız fare/izleme dörtgeni');
-  assert.match(js, /\(min-width: 761px\) and \(pointer: coarse\)[^']*', function \(\) \{ return sahneKur\(true\); \}\);/, 'dokunmatik tablet: oto');
-  assert.match(js, /if \(oto\) return \{ trigger: sec, start: 'top 72%', toggleActions: 'play none none none' \};/, 'tablette pin/snap yok');
-  assert.doesNotMatch(js, /mm\.add\('\(min-width: 761px\) and \(prefers-reduced-motion: no-preference\)'/, 'eski: her geniş ekranda pin');
+test('27.11.2026 telefon/tablet akıcılığı; 29.11 (2): uzay sahneleri de tek giriş, oturtma yok; adres çubuğu zıplatmaz', () => {
+  /* 29.11 (2): pin/scrub/snap ve sahne zaman çizelgeleri kalktı; her ekranda tek giriş */
+  assert.doesNotMatch(js, /pin: |scrub: |snap: |sahneKur|KY_OTURTMA/, 'ekrana oturtma ve kaydırmayla oynatma yok');
+  assert.match(js, /var o = sec\.classList\.contains\('kyo-sahne'\) \? sec\.querySelectorAll\('\.kyo-icerik > \*'\)/, 'uzay sahnesi tek giriş');
+  assert.match(js, /gs\.utils\.toArray\('#icerik > section:not\(\.kyo-hero\)'\)/);
+  assert.doesNotMatch(css, /html\.kyo-gsap \.kyo-dalis|html:not\(\.kyo-gsap\)/, 'bitmiş hâl GSAP\'a bağlı değil');
+  assert.match(js, /b\.addEventListener\('click', function \(\) \{ if \(b\.classList\.contains\('kyo-patladi'\)\)/, 'balonlar dokununca patlar');
   assert.match(js, /ST\.config\(\{ ignoreMobileResize: true \}\)/);
   assert.match(js, /if \(Y\.length && W\.innerWidth === ew && Math\.abs\(W\.innerHeight - eh\) < 220\)/, 'yıldızlar adres çubuğunda yeniden dağılmaz');
-  assert.match(js, /if \(oto\) bl\.forEach\(function \(b, i\) \{ tl3\.call\(function \(\) \{ balonPatlat\(b\); \}/, 'tablette balonlar kendiliğinden patlar');
-  /* eski giriş (.kl-gir opacity 0) ile GSAP çakışması: adımlar görünmez kalıyordu */
-  assert.match(js, /el\.classList\.remove\('kl-gir', 'kl-geldi'\);\s*gs\.fromTo\(el, \{ y: 50, scale: 0\.9, opacity: 0 \}, \{ y: 0, scale: 1, opacity: 1,/);
+  /* eski giriş (.kl-gir opacity 0) ile GSAP çakışması: adımlar görünmez kalıyordu.
+     29.11: eski CSS girişi uzay sayfasında hiç kurulmaz; GSAP bitiş değerini açıkça verir */
+  assert.match(scr, /if \(SAKIN \|\| UZAY\(\) \|\| !\('IntersectionObserver' in W\)\) return;/);
+  assert.match(js, /gs\.fromTo\(o, \{ y: 32, autoAlpha: 0 \}, \{ y: 0, autoAlpha: 1, stagger: RITIM\.ara,/);
   assert.doesNotMatch(js, /gs\.from\(el, \{ y: 50, scale: 0\.9, opacity: 0/);
   /* film: ilerleme innerHeight değil sticky çerçeveyle; çerçeveler svh */
   const film = read('kids/assets/kids-film.js'), fcss = read('kids/assets/kids-film.css');
@@ -97,5 +100,36 @@ test('27.11.2026 telefon/tablet: oturtma yalnız farede, tablette sahneler kendi
   assert.doesNotMatch(fcss, /100dvh/, 'sticky çerçeve kaydırırken boy değiştirmez');
   /* eğim: dokunmatikte yalnız film çerçevesine, kaydırma yokken, yuvarlanmış */
   assert.match(scr, /hedef = D\.querySelector\('\[data-kf-yap\]'\)/); assert.match(scr, /Date\.now\(\) - sonKay < 300\) return;/); assert.match(scr, /Math\.round\(x \* 50\) \/ 50/);
+});
+
+/* 29.11.2026: GSAP + Lenis + React Bits uyarlamaları tek ritimde; her bölümde tek hareket */
+test('29.11.2026 tek ritim: GSAP varsayılanı, Lenis, CSS aynı eğri/süre; sahnelerde ayrı ease/süre yok', () => {
+  const css = read('kids/assets/kids-yolculuk.css'), sw = read('kids/sw.js'), len = read('kids/assets/kids-lenis.js');
+  assert.match(js, /var RITIM = \{ ease: 'expo\.out', sure: 0\.9, ara: 0\.06 \};/);
+  assert.match(js, /function ritimEgri\(t\) \{ return t >= 1 \? 1 : 1 - Math\.pow\(2, -10 \* t\); \}/, 'Lenis eğrisi = expo.out');
+  assert.match(js, /gs\.defaults\(\{ ease: RITIM\.ease, duration: RITIM\.sure \}\);/);
+  assert.match(css, /html\.kyo\{--kr-egri:cubic-bezier\(\.16,1,\.3,1\);--kr-sure:\.9s\}/, 'CSS karşılığı');
+  /* hiçbir tween kendi eğrisini/süresini taşımaz: hepsi RITIM'den */
+  assert.equal((js.match(/ease: '/g) || []).length, 1, 'ayrı ease yok (yalnız RITIM tanımı)');
+  assert.doesNotMatch(js, /duration: [0-9.]+/, 'ayrı süre yok');
+  assert.doesNotMatch(css, /kyJole|cubic-bezier\(\.3,1\.6/, 'jöle/esneme kalktı');
+  /* Lenis: yerel, değiştirilmemiş, lisanslı; ScrollTrigger ile tek saat; gizliyken kapalı */
+  assert.match(len, /^\/\* ACADEX KIDS · Lenis 1\.3\.27[\s\S]*Lisans: MIT/);
+  assert.match(len, /globalThis\.Lenis=/);
+  assert.match(js, /duration: RITIM\.sure, easing: ritimEgri, autoRaf: false/);
+  assert.match(js, /lenis\.on\('scroll', ST\.update\);/);
+  assert.match(js, /gs\.ticker\.add\(function \(t\) \{ if \(lenis\) lenis\.raf\(t \* 1000\); \}\);/);
+  assert.match(js, /if \(kok\.hidden\) lenisKapat\(\); else lenisAc\(\);/, 'durmuş Lenis tekerleği yutar: oyunda yok edilir');
+  assert.match(sw, /'\/kids\/assets\/kids-lenis\.js'/);
+  assert.doesNotMatch(js, /cdn|unpkg|jsdelivr/i);
+  /* React Bits uyarlamaları: React yok, aynı ritim */
+  assert.doesNotMatch(js, /ReactDOM|React\.createElement|from ['"]react/);
+  assert.match(js, /h\.setAttribute\('aria-label'/, 'harflere bölünen başlık tek başlık okunur');
+  assert.match(js, /gs\.quickTo\(b, 'x', \{ duration: RITIM\.sure, ease: RITIM\.ease \}\)/, 'mıknatıs');
+  assert.match(js, /gs\.quickTo\(fare, 'x', \{ duration: RITIM\.sure, ease: RITIM\.ease \}\)/, 'zemin fareye uyar');
+  assert.match(js, /x = s\.x - fare\.x \* s\.h \* 60/);
+  /* paket güncel */
+  const html = read('kids/index.html');
+  assert.ok(html.includes('function lenisAc()') && html.includes('.kyo-harf{'), 'node kids/assets/birlestir.js');
 });
 summary();
