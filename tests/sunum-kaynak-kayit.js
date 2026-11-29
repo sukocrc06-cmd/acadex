@@ -41,7 +41,9 @@ const titleOf = new Function(cut(ink, '  var titleOf = function (s) {', '  var f
 const kunyeSahibi = new Function(ink.match(/  var kunyeSahibi = function[^\n]+/)[0] + ';return kunyeSahibi;')();
 const KBLOK = cut(ink, '  /* ---------- #49 (Phase 8.1) KAYNAK KAYDI', '  /* ---------- #49 son ---------- */');
 const K = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', KBLOK + ';return { kyHash: kyHash, kyKanon: kyKanon, kyNorm: kyNorm, kyAnah: kyAnah, kyParca: kyParca, kyKes: kyKes, kaynakKur: kaynakKur, kaynakListe: kaynakListe, kaynakEsle: kaynakEsle, kanitCevir: kanitCevir, kartKaynak: kartKaynak, kyYapi: kyYapi, kyCapa: kyCapa, iddiaKur: iddiaKur, iddiaTazele: iddiaTazele, iddiaYenile: iddiaYenile, kyKayit: kyKayit, kyEksik: kyEksik, kyGoster: kyGoster, kySrc: kySrc, KY_GUVENSIZ: KY_GUVENSIZ };')(arr, txt, titleOf, DECOR, kunyeSahibi);
-const fromResearch = new Function('arr', 'txt', cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt);
+/* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
+const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
+const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
 const cite = new Function('arr', 'curLang', cut(ink, '  var cite = function (st, srcs) {', '\n  };\n') + '\n  };return cite;')(arr, () => 'tr');
 
 let eid = 0;

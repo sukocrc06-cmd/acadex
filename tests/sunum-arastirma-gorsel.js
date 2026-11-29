@@ -30,6 +30,8 @@ const { test, summary } = makeRunner();
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const ink = read('js/acadex-ink.js');
+/* #71: grafik yardımcıları (eksik değer null kalır); VARY/fromResearch dilimleri bunlarla okur */
+const CH = ['chartNum', 'chartVals', 'chartSay', 'chartEl'].map((k) => ink.match(new RegExp('  var ' + k + ' = function[^\\n]+'))[0]).join('\n') + '\nvar txt = typeof txt === \'function\' ? txt : function (x) { return String(x == null ? \'\' : x).trim(); };\n';
 /* #38: düzenler ilk harfi deste dilinde büyütür (ilkBuyuk); dilimli düzeneğe gerçek tanım + Türkçe deste verilir */
 const ILK = "var deck = { lang: 'tr' };" + ink.match(/  var ilkBuyuk = function[^\n]+/)[0] + '\n';
 const sr = read('supabase/functions/sunum-research/index.ts');
@@ -307,7 +309,7 @@ test('DÜZEN ÇEŞİTLERİ: aynı tür art arda farklı görünümle basılır (
   const E = (type, x, y, w, h, o) => Object.assign({ id: ++id, type, x, y, w, h, text: '', size: 24 }, o);
   const head = (t) => [E('h', 70, 46, 820, 74, { text: t, size: 42 }), E('mark', 70, 118, 190, 16, {})];
   const statsOf = (bb) => (bb || []).map((x) => { const m = String(x).split(' — '); return m.length > 1 ? { value: m[0], label: m[1] } : null; }).filter(Boolean);
-  const { VARY, VSIRA, tarihBol, ikonSec, IKON } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'chartVals', ILK + ink.slice(a, b) + ';return { VARY, VSIRA, tarihBol, ikonSec: function (x, i) { ikonKul = {}; return ikonSec(x, i); }, IKON };')(E, head, statsOf, '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], (x) => (Array.isArray(x) ? x : []), (d) => (d && Array.isArray(d.data) ? d.data : []));
+  const { VARY, VSIRA, tarihBol, ikonSec, IKON } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'chartVals', ILK + CH + ink.slice(a, b) + ';return { VARY, VSIRA, tarihBol, ikonSec: function (x, i) { ikonKul = {}; return ikonSec(x, i); }, IKON };')(E, head, statsOf, '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], (x) => (Array.isArray(x) ? x : []), (d) => (d && Array.isArray(d.data) ? d.data : []));
   const B3 = ['Eylül 2021: Enflasyon %19 iken faiz indirimleri başladı', '2022 – Enflasyon %85 seviyesine yükseldi', '2023: Seçim sonrası politika değişti'];
   const B5 = B3.concat(['2024: Sıkılaşma sürdü', '2025: Dezenflasyon']);
   const icinde = (els, ad) => els.forEach((e) => assert.ok(e.x >= 0 && e.y >= 0 && e.x + e.w <= 960 && e.y + e.h <= 540, ad + ': öğe asetatın dışına taşıyor (' + e.type + ' ' + e.x + ',' + e.y + ' ' + e.w + '×' + e.h + ')'));
@@ -612,7 +614,7 @@ test('CANLI DESTE 14.11 (irade): madde içi kaynak girişi, yayın yılı öneki
   assert.ok(sr.includes('never write a domain name') && sr.includes('never the publication year of the source'), 'istemde alan adı / yayın yılı yasağı yok');
   // taraf adı harf/rakam taşımıyorsa ("—", "…") "two" listeye iner — sunucuda da istemcide de
   assert.match(sr, /s\.heads\.slice\(0, 2\)\.filter\(\(h: any\) => \/\[\\p\{L\}\\d\]\/u\.test\(String\(h \|\| ""\)\)\)\.length < 2\)\) k = "list"/);
-  const fr = new Function('arr', 'txt', ink.slice(ink.indexOf('  var fromResearch = '), ink.indexOf('  var smartKind = ')) + '; return fromResearch;')((x) => (Array.isArray(x) ? x : []), (x) => String(x == null ? '' : x).trim());
+  const fr = new Function('arr', 'txt', CH + ink.slice(ink.indexOf('  var fromResearch = '), ink.indexOf('  var smartKind = ')) + '; return fromResearch;')((x) => (Array.isArray(x) ? x : []), (x) => String(x == null ? '' : x).trim());
   const tur = (heads) => fr({ slides: [{ title: 'Karşılaştırma', kind: 'two', bullets: ['a maddesi', 'b maddesi'], heads }] }).items[0].k;
   assert.equal(tur(['Kısa vade', 'Uzun vade']), 'two'); assert.equal(tur([]), 'list'); assert.equal(tur(['—', '']), 'list'); assert.equal(tur(undefined), 'list');
   // kapanış notu asetatta yazan maddeleri sayar
@@ -670,7 +672,7 @@ test('ÇEŞİTLİLİK 14.11: her türün en az 3-4 hâli, aynı aile art arda ge
   const E = (type, x, y, w, h, o) => Object.assign({ id: ++id, type, x, y, w, h, text: '', size: 24 }, o);
   const head = (t) => [E('h', 70, 46, 820, 74, { text: t, size: 42 }), E('mark', 70, 118, 190, 16, {})];
   const statsOf = (bb) => (bb || []).map((x) => { const m = String(x).split(' — '); return m.length > 1 ? { value: m[0], label: m[1] } : null; }).filter(Boolean);
-  const { VARY, VSIRA, LAILE, TINT } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', ILK + ink.slice(a, b) + ';return { VARY, VSIRA, LAILE, TINT };')(E, head, statsOf, '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3]);
+  const { VARY, VSIRA, LAILE, TINT } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', ILK + CH + ink.slice(a, b) + ';return { VARY, VSIRA, LAILE, TINT };')(E, head, statsOf, '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3]);
   // klasik + çeşitler: her türde en az 4 görünüm
   /* grafik veri türüdür: klasik + çıkarımlı iki hâli yeter (25.11.2026) */
   Object.keys(VARY).filter((k) => k !== 'chart').forEach((k) => assert.ok(new Set(VSIRA[k]).size >= 4, k + ': ' + new Set(VSIRA[k]).size + ' görünüm var, en az 4 olmalı'));
@@ -934,7 +936,7 @@ test('CANLI DESTE 25.11 (History of Money 2) — kapanış, yeni düzenler, iki 
   const a = ink.indexOf("var TINT = ['#DCE6FF'"), b = ink.indexOf('/* ---------- özetten taşınan zenginlik');
   let id = 0; const E = (type, x, y, w, h, o) => Object.assign({ id: ++id, type, x, y, w, h, text: '', size: 24 }, o);
   const head = (t) => [E('h', 70, 46, 820, 74, { text: t, size: 42 }), E('mark', 70, 118, 190, 16, {})];
-  const M = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'chartVals', ink.slice(a, b) + ';return { VARY, VSIRA, LAILE, SUREC, ikiBol };')(E, head, () => [], '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], (x) => (Array.isArray(x) ? x : []), (d) => (d && Array.isArray(d.data) ? d.data : []));
+  const M = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'chartVals', CH + ink.slice(a, b) + ';return { VARY, VSIRA, LAILE, SUREC, ikiBol };')(E, head, () => [], '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], (x) => (Array.isArray(x) ? x : []), (d) => (d && Array.isArray(d.data) ? d.data : []));
   const icinde = (els, ad) => els.forEach((e) => assert.ok(e.x >= 0 && e.y >= 0 && e.x + e.w <= 960 && e.y + e.h <= 540, ad + ' taşıyor: ' + e.type));
   const B = ['Barter: goods were swapped directly when both sides wanted what the other had', 'Commodity money: grain and shells carried value because people needed them', 'Coins: standard weights of metal made counting and carrying easier for traders'];
   const bento = M.VARY.list[10]('Forms of money', B); assert.ok(bento, 'bento kurulmadı'); icinde(bento, 'bento');
@@ -1014,7 +1016,7 @@ test('CANLI DESTE 25.11 (EV) — ayraç süzgeci, sayı yazımı, olumsuz fotoğ
   hl.forEach((e) => assert.ok(e.x >= 0 && e.y >= 0 && e.x + e.w <= 960 && e.y + e.h <= 540, 'halka kartı taşıyor'));
   assert.equal(M.VARY.stat[4]('X', ['13.7 million — a', '2.1 billion — b', '18% — c']), null, 'tek yüzde varsa halka düzeni seçilmez');
   assert.equal(M.VSIRA.stat[0], 5);
-  assert.match(ink, /if \(type === 'ring'\) \{ var rv = Math\.max\(0, Math\.min\(100, vals\[0\]\)\)/);
+  assert.match(ink, /if \(type === 'ring'\) \{ var rv = Math\.max\(0, Math\.min\(100, dolu\[0\]\)\)/);      /* #71: halka yalnız dolu değerden */
   assert.match(ink, /if \(ty === 'ring'\) \{ var rv0 = .*pp\.ChartType\.doughnut, \[\{ name: titleOf\(s\) \|\| 'Oran', labels: \['', ''\], values: \[rv0, 100 - rv0\] \}\]/, 'PPTX halka grafiği yok');
   // koyu ritim ve gölgeli kart
   assert.match(ink, /if \(kind === 'quote'\) return 2;/);

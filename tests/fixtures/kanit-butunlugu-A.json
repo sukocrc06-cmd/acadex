@@ -1,0 +1,2245 @@
+{
+ "_": "#69: post-#68 canlı benchmark (29.11.2026) PPTX metninden yeniden kuruldu; sunucu yanıtı elle yazıldı, kaynak pasajlarının bir kısmı vekil (etiketli); deste gerçek boru hattından (KB_YENILE=1). Kişisel veri yok. A kaynak [1] pasajı dergipark 3604666, [5] pasajı scirp 137535 (vekil); [2] ikinci pasaj vekil.",
+ "konu": "Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etki ve Yerel Politika",
+ "not": "Akademik araştırma: hipotez, yöntem, bulgular, tartışma, sonuç. Gerçek akademik kaynak kullan; önemli sayıların kaynağını belirt, kaynaksız sayı üretme. Değişken, sınırlılık, genellenebilirlik açıkla.",
+ "sunucu": {
+  "title": "Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etki ve Yerel Politika",
+  "engine": {
+   "queries": 4,
+   "web": 5,
+   "wiki": 0
+  },
+  "slides": [
+   {
+    "kind": "list",
+    "bullets": [
+     "Ölçüm sonucu: 2022 yaz aylarında Karşıyaka’da yüzey sıcaklığı maksimum 46,66 °C.",
+     "Bu değer, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor.",
+     "Yüzey sıcaklığı, uzaktan algılama (Landsat 8) ile elde edilmiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "title": "Yüzey Sıcaklığı Ölçümü: 46,66 °C Maksimum Değer",
+    "notes": "Landsat 8 uydu görüntüleriyle 2022’nin Haziran‑Ağustos aylarındaki yüzey sıcaklıkları ölçülmüş ve en yüksek değer 46,66 °C bulunmuştur. Bu yüksek sıcaklık, bölgedeki ısı adası probleminin ciddiyetine işaret ediyor. Şimdi ölçüm yöntemlerine ve veri kaynaklarına bakalım.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Ölçüm sonucu: 2022 yaz aylarında Karşıyaka’da yüzey sıcaklığı maksimum 46,66 °C.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Bu değer, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Yüzey sıcaklığı, uzaktan algılama (Landsat 8) ile elde edilmiştir.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 1,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "two",
+    "bullets": [
+     "Uydu görüntüleriyle geniş alanı tek zaman kesitinde ölçer.",
+     "Yüzey malzemesi ve gölgeden doğrudan etkilenir.",
+     "Sabit istasyonlarla sürekli ama sınırlı noktada ölçüm yapar.",
+     "İnsan ısıl konforunu doğrudan yansıtır."
+    ],
+    "stats": [],
+    "heads": [
+     "Yüzey Sıcaklığı (Uzaktan Algılama)",
+     "Hava Sıcaklığı (Yerel Ölçüm)"
+    ],
+    "split": 2,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [],
+    "title": "Yüzey ve Hava Sıcaklığı Ölçüm Yöntemlerinin Karşılaştırması",
+    "notes": "Yüzey sıcaklığı uydu ile geniş alanda ölçülürken hava sıcaklığı istasyonlarla noktasal ölçülür; bu yüzden ikisinin entegrasyonu daha bütüncül bir ısı adası analizi sağlar. Şimdi mekânsal dağılıma geçelim.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Uydu görüntüleriyle geniş alanı tek zaman kesitinde ölçer.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Yüzey malzemesi ve gölgeden doğrudan etkilenir.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Sabit istasyonlarla sürekli ama sınırlı noktada ölçüm yapar.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 3,
+      "text": "İnsan ısıl konforunu doğrudan yansıtır.",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "list",
+    "bullets": [
+     "Landsat verileriyle oluşturulan haritalar, Karşıyaka’nın orta ve kuzey kesiminde sıcak adalar (%70) yoğunlaşmıştır.",
+     "Güney kesimde ise soğuk adalar (%30) belirginleşmiştir.",
+     "Sıcak Ada: %70",
+     "Soğuk Ada: %30"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2
+    ],
+    "warn": [],
+    "title": "Mekânsal Dağılım Haritaları: Soğuk ve Sıcak Adalar",
+    "notes": "Uzaktan algılama analizleri, Karşıyaka’da sıcak adaların %70, soğuk adaların %30 oranında dağıldığını gösteriyor. Bu dağılım, müdahale önceliklerini belirlemede yol gösterici.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Landsat verileriyle oluşturulan haritalar, Karşıyaka’nın orta ve kuzey kesiminde sıcak adalar (%70) yoğunlaşmıştır.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Güney kesimde ise soğuk adalar (%30) belirginleşmiştir.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Sıcak Ada: %70",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 3,
+      "text": "Soğuk Ada: %30",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "list",
+    "bullets": [
+     "Uzaktan algılama: bulut örtüsü ve uydu geçiş saati ölçümü sınırlar.",
+     "Yerel ölçüm: istasyon sayısı az, mekânsal temsil zayıf.",
+     "Genellenebilirlik: bulgular Karşıyaka’ya özgü, başka kentlere doğrudan aktarılamaz."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "title": "Sınırlılıklar ve Genellenebilirlik",
+    "notes": "Her iki yöntemin de sınırları var; bulguları başka kentlere genellerken dikkatli olmalıyız.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Uzaktan algılama: bulut örtüsü ve uydu geçiş saati ölçümü sınırlar.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Yerel ölçüm: istasyon sayısı az, mekânsal temsil zayıf.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Genellenebilirlik: bulgular Karşıyaka’ya özgü, başka kentlere doğrudan aktarılamaz.",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "list",
+    "bullets": [
+     "Altyapı: Mavi-yeşil alanların oranını artırarak soğuk ada yüzdesini %30’dan %50’ye çıkarmak.",
+     "Malzeme: Yansıtıcı yüzeyler ve su havuzlarıyla park cooling intensity (PCI) indeksini yükseltmek.",
+     "Senaryo: ENVI-met modellemeleriyle farklı yeşil alan senaryolarının soğutma etkisini sınamak."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     5
+    ],
+    "warn": [],
+    "title": "Yerel Politika Önerileri: Mavi-Yeşil Altyapı ve Soğutma Stratejileri",
+    "notes": "Mavi-yeşil altyapıyı artırmak soğuk ada oranını yükseltir; malzeme ve modelleme önerileri bunu destekler.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Altyapı: Mavi-yeşil alanların oranını artırarak soğuk ada yüzdesini %30’dan %50’ye çıkarmak.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Malzeme: Yansıtıcı yüzeyler ve su havuzlarıyla park cooling intensity (PCI) indeksini yükseltmek.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Senaryo: ENVI-met modellemeleriyle farklı yeşil alan senaryolarının soğutma etkisini sınamak.",
+      "kanit": []
+     }
+    ]
+   },
+   {
+    "kind": "list",
+    "bullets": [
+     "Yüzey sıcaklığı 46,66 °C’ye ulaşarak bölgesel ısı riski yüksek.",
+     "Uzaktan algılama ve yerel ölçüm entegrasyonu, mekânsal analizde kritik.",
+     "Mavi-yeşil altyapının artırılması, soğuk ada oranını %20 artırabilir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     5
+    ],
+    "warn": [],
+    "title": "Sonuç: Karşıyaka’da Isı Adası Yönetimi İçin Temel Çıkarımlar",
+    "notes": "2022 verilerine dayalı bu çıkarımlar, yerel yönetimin önceliklerini belirlemesine yardımcı olur.",
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Yüzey sıcaklığı 46,66 °C’ye ulaşarak bölgesel ısı riski yüksek.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 1,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Uzaktan algılama ve yerel ölçüm entegrasyonu, mekânsal analizde kritik.",
+      "kanit": []
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Mavi-yeşil altyapının artırılması, soğuk ada oranını %20 artırabilir.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": 1,
+    "title": "Turk",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3843583",
+    "site": "dergipark.org.tr",
+    "date": "2024",
+    "apa": "dergipark.org.tr. (2024). Turk. Erişim tarihi: 29 Kasım 2026. https://dergipark.org.tr/tr/download/article-file/3843583",
+    "parca": [
+     {
+      "metin": "**ISSN** 2687-2358 | DERLEME MAKALE (Review Article) DOI:10.53784/peyzaj.1406139\n\n## 1. Giriş\n\nSanayi alanlarının gelişmesiyle kentlerde yaşam kırsala göre daha avantajlı duruma gelmiştir. Günümüzde insanların yaklaşık %55’i kentsel alanlarda yaşarken 2050 yılına geldiğimizde oranın %70’e",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği",
+    "url": "https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "site": "search.trdizin.gov.tr",
+    "date": "",
+    "apa": "search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 29 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "parca": [
+     {
+      "metin": "Mavi-yeşil altyapı (MYA) iklim değişikliğine bağlı yüksek sıcaklıkları ve bu sıcaklıkların neden olduğu kentsel ısı adası etkilerini azaltmaktadır.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "Karşıyaka’da 2022 yaz aylarında Landsat 8 verisiyle hesaplanan en yüksek yüzey sıcaklığı 46,66 °C olarak bulunmuştur.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Doğa Tabanlı Çözümler",
+    "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/doga-tabanli-cozumler.pdf",
+    "site": "kalkinmakutuphanesi.gov.tr",
+    "date": "",
+    "apa": "kalkinmakutuphanesi.gov.tr. (t.y.). Doğa Tabanlı Çözümler. Erişim tarihi: 29 Kasım 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/doga-tabanli-cozumler.pdf",
+    "parca": []
+   },
+   {
+    "id": 4,
+    "title": "Investigation of Ground Surface Temperature Increases in Urban Areas",
+    "url": "https://www.mdpi.com/2071-1050/17/15/6818",
+    "site": "mdpi.com",
+    "date": "2025",
+    "apa": "mdpi.com. (2025). Investigation of Ground Surface Temperature Increases in Urban Areas. Erişim tarihi: 29 Kasım 2026. https://www.mdpi.com/2071-1050/17/15/6818",
+    "parca": []
+   },
+   {
+    "id": 5,
+    "title": "KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR",
+    "url": "https://uygulama.karsiyaka.bel.tr/uploads/kentsel-isi-adasi.pdf",
+    "site": "uygulama.karsiyaka.bel.tr",
+    "date": "2024",
+    "apa": "uygulama.karsiyaka.bel.tr. (2024). KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR. Erişim tarihi: 29 Kasım 2026. https://uygulama.karsiyaka.bel.tr/uploads/kentsel-isi-adasi.pdf",
+    "parca": [
+     {
+      "metin": "pronounced. Studies have shown that the UHI effect can increase urban cooling energy demand by 15% - 20% and elevate heat-related mortality rates by 30% - 50% during summer heatwaves \\[2].\n\nTo address this challenge, nature-based solutions, particularly green infrastructure, have emerged as crucial",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ]
+ },
+ "deste": {
+  "title": "Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etki ve Yerel Politika",
+  "lang": "tr",
+  "slides": [
+   {
+    "id": "mx171ohk4usj",
+    "lay": "cover",
+    "bg": "navy",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etki ve Yerel Politika”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Yüzey Sıcaklığı Ölçümü: 46,66 °C Maksimum Değer, Yüzey ve Hava Sıcaklığı Ölçüm Yöntemlerinin Karşılaştırması, Mekânsal Dağılım Haritaları: Soğuk ve Sıcak Adalar, Sınırlılıklar ve Genellenebilirlik. Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx171ohkxnxh",
+      "type": "h",
+      "x": 80,
+      "y": 150,
+      "w": 800,
+      "h": 150,
+      "text": "Karşıyaka’da Kentsel Isı Adası: Ölçüm, Mekânsal Etki ve Yerel Politika",
+      "size": 46,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkdojw",
+      "type": "mark",
+      "x": 80,
+      "y": 300,
+      "w": 300,
+      "h": 22,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohki1hm",
+      "type": "t",
+      "x": 80,
+      "y": 340,
+      "w": 800,
+      "h": 40,
+      "text": "Kamu Yönetimi · Deneme Öğrenci",
+      "size": 22,
+      "color": "#6A7593",
+      "align": "left",
+      "bold": false
+     }
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171ohkw4wz",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Akışı tek nefeste anlat: Yüzey Sıcaklığı Ölçümü: 46,66 °C Maksimum Değer, Yüzey ve Hava Sıcaklığı Ölçüm Yöntemlerinin Karşılaştırması, Mekânsal Dağılım Haritaları: Soğuk ve Sıcak Adalar, Sınırlılıklar ve Genellenebilirlik ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+    "els": [
+     {
+      "id": "mx171ohkg3kb",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Gündem",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk4e34",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkd6pe",
+      "type": "h",
+      "x": 70,
+      "y": 160,
+      "w": 64,
+      "h": 99,
+      "text": "01",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkrfu2",
+      "type": "t",
+      "x": 144,
+      "y": 164,
+      "w": 321,
+      "h": 95,
+      "text": "Yüzey Sıcaklığı Ölçümü: 46,66 °C Maksimum Değer",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkus6a",
+      "type": "rect",
+      "x": 70,
+      "y": 264,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkyh6h",
+      "type": "h",
+      "x": 70,
+      "y": 273,
+      "w": 64,
+      "h": 99,
+      "text": "02",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkaxgc",
+      "type": "t",
+      "x": 144,
+      "y": 277,
+      "w": 321,
+      "h": 95,
+      "text": "Yüzey ve Hava Sıcaklığı Ölçüm Yöntemlerinin Karşılaştırması",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkc07a",
+      "type": "rect",
+      "x": 70,
+      "y": 377,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohk5jug",
+      "type": "h",
+      "x": 70,
+      "y": 386,
+      "w": 64,
+      "h": 99,
+      "text": "03",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkauon",
+      "type": "t",
+      "x": 144,
+      "y": 390,
+      "w": 321,
+      "h": 95,
+      "text": "Mekânsal Dağılım Haritaları: Soğuk ve Sıcak Adalar",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk2m8m",
+      "type": "h",
+      "x": 495,
+      "y": 160,
+      "w": 64,
+      "h": 99,
+      "text": "04",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohksvr0",
+      "type": "t",
+      "x": 569,
+      "y": 164,
+      "w": 321,
+      "h": 95,
+      "text": "Sınırlılıklar ve Genellenebilirlik",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkyqfk",
+      "type": "rect",
+      "x": 495,
+      "y": 264,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohk8bqt",
+      "type": "h",
+      "x": 495,
+      "y": 273,
+      "w": 64,
+      "h": 99,
+      "text": "05",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkl3ze",
+      "type": "t",
+      "x": 569,
+      "y": 277,
+      "w": 321,
+      "h": 95,
+      "text": "Yerel Politika Önerileri: Mavi-Yeşil Altyapı ve Soğutma…",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk6xs3",
+      "type": "rect",
+      "x": 495,
+      "y": 377,
+      "w": 395,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohk9ell",
+      "type": "h",
+      "x": 495,
+      "y": 386,
+      "w": 64,
+      "h": 99,
+      "text": "06",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkp92m",
+      "type": "t",
+      "x": 569,
+      "y": 390,
+      "w": 321,
+      "h": 95,
+      "text": "Sonuç: Karşıyaka’da Isı Adası Yönetimi İçin Temel Çıkarımlar",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     }
+    ],
+    "v": 10
+   },
+   {
+    "id": "mx171ohkq3cv",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Landsat 8 uydu görüntüleriyle 2022’nin Haziran‑Ağustos aylarındaki yüzey sıcaklıkları ölçülmüş ve en yüksek değer 46,66 °C bulunmuştur. Bu yüksek sıcaklık, bölgedeki ısı adası probleminin ciddiyetine işaret ediyor. Şimdi ölçüm yöntemlerine ve veri kaynaklarına bakalım.",
+    "els": [
+     {
+      "id": "mx171ohkhtn8",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Yüzey Sıcaklığı Ölçümü: 46,66 °C Maksimum Değer",
+      "size": 34,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkk0dc",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk146w",
+      "type": "rect",
+      "x": 70,
+      "y": 170,
+      "w": 260,
+      "h": 280,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkwnpu",
+      "type": "h",
+      "x": 88,
+      "y": 184,
+      "w": 80,
+      "h": 50,
+      "text": "01",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkjlyi",
+      "type": "t",
+      "x": 88,
+      "y": 244,
+      "w": 224,
+      "h": 192,
+      "text": "Ölçüm sonucu: 2022 yaz aylarında Karşıyaka’da yüzey sıcaklığı maksimum 46,66 °C.",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cwcwftbwhddb",
+        "text": "Ölçüm sonucu: 2022 yaz aylarında Karşıyaka’da yüzey sıcaklığı maksimum 46,66 °C.",
+        "h": "1u0eezfl4aip7",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p13bm7jm77djoi",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkp9yl",
+      "type": "rect",
+      "x": 350,
+      "y": 170,
+      "w": 260,
+      "h": 280,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#D9EFE3"
+     },
+     {
+      "id": "mx171ohktt3u",
+      "type": "h",
+      "x": 368,
+      "y": 184,
+      "w": 80,
+      "h": 50,
+      "text": "02",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk6f0j",
+      "type": "t",
+      "x": 368,
+      "y": 244,
+      "w": 224,
+      "h": 192,
+      "text": "Bu değer, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor.",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "chokohzfxxix5",
+        "text": "Bu değer, kentsel ısı adası etkisinin şiddetli olduğunu gösteriyor.",
+        "h": "15tmnjt5l9vj",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p136j7o71p3ir4p",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohk9nyo",
+      "type": "rect",
+      "x": 630,
+      "y": 170,
+      "w": 260,
+      "h": 280,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F6E7C4"
+     },
+     {
+      "id": "mx171ohkysp7",
+      "type": "h",
+      "x": 648,
+      "y": 184,
+      "w": 80,
+      "h": 50,
+      "text": "03",
+      "size": 34,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkxqel",
+      "type": "t",
+      "x": 648,
+      "y": 244,
+      "w": 224,
+      "h": 192,
+      "text": "Yüzey sıcaklığı, uzaktan algılama (Landsat 8) ile elde edilmiştir. [2]",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cewk3dtzsmgyl",
+        "text": "Yüzey sıcaklığı, uzaktan algılama (Landsat 8) ile elde edilmiştir.",
+        "h": "hlfb3gzhko4w",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p13bm7jm77djoi",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "v": 1,
+    "src": [
+     "w12l6juxg78mdf"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171ohkulcs",
+    "lay": "two",
+    "bg": "clear",
+    "notes": "Yüzey sıcaklığı uydu ile geniş alanda ölçülürken hava sıcaklığı istasyonlarla noktasal ölçülür; bu yüzden ikisinin entegrasyonu daha bütüncül bir ısı adası analizi sağlar. Şimdi mekânsal dağılıma geçelim.",
+    "els": [
+     {
+      "id": "mx171ohksdvc",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Yüzey ve Hava Sıcaklığı Ölçüm Yöntemlerinin Karşılaştırması",
+      "size": 34,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkafav",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkieqv",
+      "type": "rect",
+      "x": 479,
+      "y": 164,
+      "w": 2,
+      "h": 320,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkoith",
+      "type": "t",
+      "x": 70,
+      "y": 160,
+      "w": 380,
+      "h": 40,
+      "text": "Yüzey Sıcaklığı (Uzaktan Algılama)",
+      "size": 23,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171ohk3kju",
+      "type": "rect",
+      "x": 70,
+      "y": 204,
+      "w": 56,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171ohkx0yn",
+      "type": "ul",
+      "x": 60,
+      "y": 222,
+      "w": 390,
+      "h": 260,
+      "text": "Uydu görüntüleriyle geniş alanı tek zaman kesitinde ölçer.\nYüzey malzemesi ve gölgeden doğrudan etkilenir.",
+      "size": 21,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c12x36kce87o5u",
+        "text": "Uydu görüntüleriyle geniş alanı tek zaman kesitinde ölçer.",
+        "h": "ggikgz4wqu9v",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1ff63fmnf9fd8",
+        "text": "Yüzey malzemesi ve gölgeden doğrudan etkilenir.",
+        "h": "1j1aks5ukozc1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkotk1",
+      "type": "t",
+      "x": 510,
+      "y": 160,
+      "w": 380,
+      "h": 40,
+      "text": "Hava Sıcaklığı (Yerel Ölçüm)",
+      "size": 25,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171ohk0hb2",
+      "type": "rect",
+      "x": 510,
+      "y": 204,
+      "w": 56,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171ohk7n4o",
+      "type": "ul",
+      "x": 500,
+      "y": 222,
+      "w": 390,
+      "h": 260,
+      "text": "Sabit istasyonlarla sürekli ama sınırlı noktada ölçüm yapar.\nİnsan ısıl konforunu doğrudan yansıtır. [3, 4]",
+      "size": 21,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cckmcsd180kagp",
+        "text": "Sabit istasyonlarla sürekli ama sınırlı noktada ölçüm yapar.",
+        "h": "tgze76iplp2c",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "cjll9933awuw7",
+        "text": "İnsan ısıl konforunu doğrudan yansıtır.",
+        "h": "37c3vj1pxxkqr",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "v": 2,
+    "src": [
+     "wmztc2k2vxi2u",
+     "w15kryeswgib88"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:sigmaz"
+    }
+   },
+   {
+    "id": "mx171ohksm1j",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Uzaktan algılama analizleri, Karşıyaka’da sıcak adaların %70, soğuk adaların %30 oranında dağıldığını gösteriyor. Bu dağılım, müdahale önceliklerini belirlemede yol gösterici.",
+    "els": [
+     {
+      "id": "mx171ohkg2lb",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Mekânsal Dağılım Haritaları: Soğuk ve Sıcak Adalar",
+      "size": 34,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkpbpj",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkekji",
+      "type": "rect",
+      "x": 70,
+      "y": 158,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohk8c6k",
+      "type": "icon",
+      "x": 88,
+      "y": 176,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "chart"
+     },
+     {
+      "id": "mx171ohk7jvr",
+      "type": "t",
+      "x": 140,
+      "y": 176,
+      "w": 314,
+      "h": 126,
+      "text": "Landsat verileriyle oluşturulan haritalar, Karşıyaka’nın orta ve kuzey kesiminde sıcak adalar (%70) yoğunlaşmıştır.",
+      "size": 21,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1i4zmaleqq3cd",
+        "text": "Landsat verileriyle oluşturulan haritalar, Karşıyaka’nın orta ve kuzey kesiminde sıcak adalar (%70) yoğunlaşmıştır.",
+        "h": "1ajjb2n1whbo5b",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1onell8x4kusw",
+          "pid": "pgwllbr19z3i13",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkxccf",
+      "type": "rect",
+      "x": 490,
+      "y": 158,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#D9EFE3"
+     },
+     {
+      "id": "mx171ohkwycu",
+      "type": "icon",
+      "x": 508,
+      "y": 176,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "check"
+     },
+     {
+      "id": "mx171ohkdkjq",
+      "type": "t",
+      "x": 560,
+      "y": 176,
+      "w": 314,
+      "h": 126,
+      "text": "Güney kesimde ise soğuk adalar (%30) belirginleşmiştir.",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1jewnvw1w6j8g6",
+        "text": "Güney kesimde ise soğuk adalar (%30) belirginleşmiştir.",
+        "h": "1jt9d381ee02qs",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1onell8x4kusw",
+          "pid": "pgwllbr19z3i13",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkk7uf",
+      "type": "rect",
+      "x": 70,
+      "y": 330,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F6E7C4"
+     },
+     {
+      "id": "mx171ohkstu3",
+      "type": "icon",
+      "x": 88,
+      "y": 348,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "spark"
+     },
+     {
+      "id": "mx171ohkypgv",
+      "type": "t",
+      "x": 140,
+      "y": 348,
+      "w": 314,
+      "h": 126,
+      "text": "Sıcak Ada: %70",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cb5z6plp8lnwd",
+        "text": "Sıcak Ada: %70",
+        "h": "1tsb5j0ugz4p0",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1onell8x4kusw",
+          "pid": "pgwllbr19z3i13",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkjv2n",
+      "type": "rect",
+      "x": 490,
+      "y": 330,
+      "w": 400,
+      "h": 160,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F4DDDA"
+     },
+     {
+      "id": "mx171ohk8ila",
+      "type": "icon",
+      "x": 508,
+      "y": 348,
+      "w": 36,
+      "h": 36,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "arrow"
+     },
+     {
+      "id": "mx171ohkfe4k",
+      "type": "t",
+      "x": 560,
+      "y": 348,
+      "w": 314,
+      "h": 126,
+      "text": "Soğuk Ada: %30 [1, 2]",
+      "size": 23,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1nkg6vol59db0",
+        "text": "Soğuk Ada: %30",
+        "h": "1tj6t1219zs2ha",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p136j7o71p3ir4p",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "v": 4,
+    "src": [
+     "w1onell8x4kusw",
+     "w12l6juxg78mdf"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:sigmaz"
+    }
+   },
+   {
+    "id": "mx171ohk4rgb",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Her iki yöntemin de sınırları var; bulguları başka kentlere genellerken dikkatli olmalıyız.",
+    "els": [
+     {
+      "id": "mx171ohkznfa",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Sınırlılıklar ve Genellenebilirlik",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkhmeo",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohktpzr",
+      "type": "rect",
+      "x": 70,
+      "y": 164,
+      "w": 253,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171ohkhni4",
+      "type": "t",
+      "x": 70,
+      "y": 184,
+      "w": 253,
+      "h": 66,
+      "text": "Uzaktan algılama",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "iddia": [
+       {
+        "cid": "c3b1qxz1yao6g3",
+        "text": "Uzaktan algılama: bulut örtüsü ve uydu geçiş saati ölçümü sınırlar.",
+        "h": "iwaaaf1ju9uwz",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171ohk7wc8",
+      "type": "rect",
+      "x": 70,
+      "y": 258,
+      "w": 44,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkq50h",
+      "type": "t",
+      "x": 70,
+      "y": 274,
+      "w": 253,
+      "h": 214,
+      "text": "Bulut örtüsü ve uydu geçiş saati ölçümü sınırlar.",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkbbzr",
+      "type": "rect",
+      "x": 353,
+      "y": 164,
+      "w": 253,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171ohkj0op",
+      "type": "t",
+      "x": 353,
+      "y": 184,
+      "w": 253,
+      "h": 66,
+      "text": "Yerel ölçüm",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true
+     },
+     {
+      "id": "mx171ohkum2e",
+      "type": "rect",
+      "x": 353,
+      "y": 258,
+      "w": 44,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkyzx9",
+      "type": "t",
+      "x": 353,
+      "y": 274,
+      "w": 253,
+      "h": 214,
+      "text": "İstasyon sayısı az, mekânsal temsil zayıf.",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cg884ff1hdril9",
+        "text": "Yerel ölçüm: istasyon sayısı az, mekânsal temsil zayıf.",
+        "h": "13yh6du1ufzf6k",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171ohktyjk",
+      "type": "rect",
+      "x": 636,
+      "y": 164,
+      "w": 253,
+      "h": 5,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#2F6BFF"
+     },
+     {
+      "id": "mx171ohka3cs",
+      "type": "t",
+      "x": 636,
+      "y": 184,
+      "w": 253,
+      "h": 66,
+      "text": "Genellenebilirlik",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "iddia": [
+       {
+        "cid": "c1vpo2s81vgqobi",
+        "text": "Genellenebilirlik: bulgular Karşıyaka’ya özgü, başka kentlere doğrudan aktarılamaz.",
+        "h": "1wfx1qqpzxxi",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171ohk16pk",
+      "type": "rect",
+      "x": 636,
+      "y": 258,
+      "w": 44,
+      "h": 3,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohk9tva",
+      "type": "t",
+      "x": 636,
+      "y": 274,
+      "w": 253,
+      "h": 214,
+      "text": "Bulgular Karşıyaka’ya özgü, başka kentlere doğrudan aktarılamaz. [3]",
+      "size": 20,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     }
+    ],
+    "v": 7,
+    "src": [
+     "wmztc2k2vxi2u"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171ohkgdid",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "Mavi-yeşil altyapıyı artırmak soğuk ada oranını yükseltir; malzeme ve modelleme önerileri bunu destekler.",
+    "els": [
+     {
+      "id": "mx171ohk3fyl",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Yerel Politika Önerileri: Mavi-Yeşil Altyapı ve Soğutma Stratejileri",
+      "size": 34,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkdfqv",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkzv8s",
+      "type": "rect",
+      "x": 70,
+      "y": 156,
+      "w": 420,
+      "h": 340,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkbui4",
+      "type": "icon",
+      "x": 96,
+      "y": 182,
+      "w": 48,
+      "h": 48,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "leaf"
+     },
+     {
+      "id": "mx171ohkhudi",
+      "type": "t",
+      "x": 96,
+      "y": 246,
+      "w": 368,
+      "h": 230,
+      "text": "Altyapı: Mavi-yeşil alanların oranını artırarak soğuk ada yüzdesini %30’dan %50’ye çıkarmak. [1, 2, 5]",
+      "size": 25,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": true,
+      "iddia": [
+       {
+        "cid": "c1bhnswdsx97nl",
+        "text": "Altyapı: Mavi-yeşil alanların oranını artırarak soğuk ada yüzdesini %30’dan %50’ye çıkarmak.",
+        "h": "vo93wognwn0u",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1s8p73x1e7qjgt",
+          "pid": "p1hu2ffb1lukn9j",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohk29jr",
+      "type": "rect",
+      "x": 510,
+      "y": 156,
+      "w": 380,
+      "h": 163,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#D9EFE3"
+     },
+     {
+      "id": "mx171ohkypz8",
+      "type": "icon",
+      "x": 528,
+      "y": 172,
+      "w": 28,
+      "h": 28,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "droplet"
+     },
+     {
+      "id": "mx171ohkweyj",
+      "type": "t",
+      "x": 570,
+      "y": 168,
+      "w": 304,
+      "h": 139,
+      "text": "Malzeme: Yansıtıcı yüzeyler ve su havuzlarıyla park cooling intensity (PCI) indeksini yükseltmek.",
+      "size": 19,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1jf73mg6sjfqq",
+        "text": "Malzeme: Yansıtıcı yüzeyler ve su havuzlarıyla park cooling intensity (PCI) indeksini yükseltmek.",
+        "h": "1w77hgigl29ss",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p136j7o71p3ir4p",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkfouh",
+      "type": "rect",
+      "x": 510,
+      "y": 333,
+      "w": 380,
+      "h": 163,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#F6E7C4"
+     },
+     {
+      "id": "mx171ohk6cjo",
+      "type": "icon",
+      "x": 528,
+      "y": 349,
+      "w": 28,
+      "h": 28,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false,
+      "icon": "check"
+     },
+     {
+      "id": "mx171ohkvymi",
+      "type": "t",
+      "x": 570,
+      "y": 345,
+      "w": 304,
+      "h": 139,
+      "text": "Senaryo: ENVI-met modellemeleriyle farklı yeşil alan senaryolarının soğutma etkisini sınamak.",
+      "size": 19,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c1plklpn1fn3fet",
+        "text": "Senaryo: ENVI-met modellemeleriyle farklı yeşil alan senaryolarının soğutma etkisini sınamak.",
+        "h": "16row5k1ia4o9i",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ],
+    "v": 11,
+    "src": [
+     "w1onell8x4kusw",
+     "w12l6juxg78mdf",
+     "w1s8p73x1e7qjgt"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:sigmaz"
+    }
+   },
+   {
+    "id": "mx171ohkloja",
+    "lay": "list",
+    "bg": "clear",
+    "notes": "2022 verilerine dayalı bu çıkarımlar, yerel yönetimin önceliklerini belirlemesine yardımcı olur.",
+    "els": [
+     {
+      "id": "mx171ohk02hy",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Sonuç: Karşıyaka’da Isı Adası Yönetimi İçin Temel Çıkarımlar",
+      "size": 34,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk91qc",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk5fk2",
+      "type": "h",
+      "x": 70,
+      "y": 160,
+      "w": 80,
+      "h": 103,
+      "text": "01",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk24er",
+      "type": "t",
+      "x": 160,
+      "y": 164,
+      "w": 730,
+      "h": 95,
+      "text": "Yüzey sıcaklığı 46,66 °C’ye ulaşarak bölgesel ısı riski yüksek.",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c24xrb2b5a9vu",
+        "text": "Yüzey sıcaklığı 46,66 °C’ye ulaşarak bölgesel ısı riski yüksek.",
+        "h": "jyul1m30b0u2",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w12l6juxg78mdf",
+          "pid": "p13bm7jm77djoi",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx171ohko7x1",
+      "type": "rect",
+      "x": 160,
+      "y": 265,
+      "w": 730,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohk0vs2",
+      "type": "h",
+      "x": 70,
+      "y": 273,
+      "w": 80,
+      "h": 103,
+      "text": "02",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkt58q",
+      "type": "t",
+      "x": 160,
+      "y": 277,
+      "w": 730,
+      "h": 95,
+      "text": "Uzaktan algılama ve yerel ölçüm entegrasyonu, mekânsal analizde kritik.",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "cjaovwn1mvzbi3",
+        "text": "Uzaktan algılama ve yerel ölçüm entegrasyonu, mekânsal analizde kritik.",
+        "h": "4qbucy1mlpzma",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx171ohkpsqe",
+      "type": "rect",
+      "x": 160,
+      "y": 378,
+      "w": 730,
+      "h": 2,
+      "text": "",
+      "size": 24,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "fill": "#DCE6FF"
+     },
+     {
+      "id": "mx171ohkqyyo",
+      "type": "h",
+      "x": 70,
+      "y": 386,
+      "w": 80,
+      "h": 103,
+      "text": "03",
+      "size": 38,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk9hsl",
+      "type": "t",
+      "x": 160,
+      "y": 390,
+      "w": 730,
+      "h": 95,
+      "text": "Mavi-yeşil altyapının artırılması, soğuk ada oranını %20 artırabilir. [1, 2, 5]",
+      "size": 22,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false,
+      "iddia": [
+       {
+        "cid": "c17ii6rw13fzvb4",
+        "text": "Mavi-yeşil altyapının artırılması, soğuk ada oranını %20 artırabilir.",
+        "h": "17ar4ak1sspffc",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1s8p73x1e7qjgt",
+          "pid": "p1hu2ffb1lukn9j",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "v": 2,
+    "src": [
+     "w1onell8x4kusw",
+     "w12l6juxg78mdf",
+     "w1s8p73x1e7qjgt"
+    ],
+    "gorsel": {
+     "q": "",
+     "entity": "",
+     "durum": "miss:aday-yok"
+    }
+   },
+   {
+    "id": "mx171ohkj31g",
+    "lay": "refs",
+    "bg": "clear",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx171ohkxre3",
+      "type": "h",
+      "x": 70,
+      "y": 46,
+      "w": 820,
+      "h": 74,
+      "text": "Kaynakça",
+      "size": 42,
+      "color": "#0D1838",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkyy5z",
+      "type": "mark",
+      "x": 70,
+      "y": 118,
+      "w": 190,
+      "h": 16,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohk2pu6",
+      "type": "ul",
+      "x": 70,
+      "y": 146,
+      "w": 820,
+      "h": 370,
+      "text": "[1] dergipark.org.tr. (2024). Turk. Erişim tarihi: 29 Kasım 2026. https://dergipark.org.tr/tr/download/article-file/3843583\n[2] search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 29 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi\n[3] kalkinmakutuphanesi.gov.tr. (t.y.). Doğa Tabanlı Çözümler. Erişim tarihi: 29 Kasım 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/doga-tabanli-cozumler.pdf\n[4] mdpi.com. (2025). Investigation of Ground Surface Temperature Increases in Urban Areas. Erişim tarihi: 29 Kasım 2026. https://www.mdpi.com/2071-1050/17/15/6818\n[5] uygulama.karsiyaka.bel.tr. (2024). KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR. Erişim tarihi: 29 Kasım 2026. https://uygulama.karsiyaka.bel.tr/uploads/kentsel-isi-adasi.pdf",
+      "size": 15,
+      "color": "#2A3550",
+      "align": "left",
+      "bold": false
+     }
+    ]
+   },
+   {
+    "id": "mx171ohkjuog",
+    "lay": "end",
+    "bg": "navy",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Yüzey sıcaklığı 46,66 °C’ye ulaşarak bölgesel ısı…, Uzaktan algılama ve yerel ölçüm entegrasyonu, mekânsal…, Mavi-yeşil altyapının artırılması, soğuk ada oranını %20…. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx171ohkrx5z",
+      "type": "h",
+      "x": 80,
+      "y": 150,
+      "w": 800,
+      "h": 110,
+      "text": "Teşekkürler",
+      "size": 64,
+      "color": "#0D1838",
+      "align": "center",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkeq7r",
+      "type": "mark",
+      "x": 330,
+      "y": 262,
+      "w": 300,
+      "h": 20,
+      "text": "",
+      "size": 24,
+      "color": "#2F6BFF",
+      "align": "left",
+      "bold": false
+     },
+     {
+      "id": "mx171ohkc1fo",
+      "type": "t",
+      "x": 80,
+      "y": 300,
+      "w": 800,
+      "h": 50,
+      "text": "Sorular?",
+      "size": 28,
+      "color": "#2F6BFF",
+      "align": "center",
+      "bold": false
+     }
+    ]
+   }
+  ],
+  "kaynaklar": [
+   {
+    "sid": "w1onell8x4kusw",
+    "n": 1,
+    "tur": "web",
+    "baslik": "Turk",
+    "url": "https://dergipark.org.tr/tr/download/article-file/3843583",
+    "site": "dergipark.org.tr",
+    "tarih": "2024",
+    "apa": "dergipark.org.tr. (2024). Turk. Erişim tarihi: 29 Kasım 2026. https://dergipark.org.tr/tr/download/article-file/3843583",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "academic",
+     "tur": "akademik",
+     "yil": 2024,
+     "tarih": "var",
+     "imza": "r2u8f8138jfmi"
+    },
+    "parca": [
+     {
+      "pid": "pgwllbr19z3i13",
+      "metin": "**ISSN** 2687-2358 | DERLEME MAKALE (Review Article) DOI:10.53784/peyzaj.1406139\n\n## 1. Giriş\n\nSanayi alanlarının gelişmesiyle kentlerde yaşam kırsala göre daha avantajlı duruma gelmiştir. Günümüzde insanların yaklaşık %55’i kentsel alanlarda yaşarken 2050 yılına geldiğimizde oranın %70’e",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w12l6juxg78mdf",
+    "n": 2,
+    "tur": "web",
+    "baslik": "Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği",
+    "url": "https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "site": "search.trdizin.gov.tr",
+    "tarih": "",
+    "apa": "search.trdizin.gov.tr. (t.y.). Kentsel Yüzey Sıcaklığı ve Mavi-Yeşil Altyapı İlişkisi: Karşıyaka Örneği. Erişim tarihi: 29 Kasım 2026. https://search.trdizin.gov.tr/tr/yayin/detay/1222057/kentsel-yuzey-sicakligi-ve-mavi-yesil-altyapi-iliskisi-karsiyaka-ornegi",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "official",
+     "tur": "resmi",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "ood3ag1om4cig"
+    },
+    "parca": [
+     {
+      "pid": "p136j7o71p3ir4p",
+      "metin": "Mavi-yeşil altyapı (MYA) iklim değişikliğine bağlı yüksek sıcaklıkları ve bu sıcaklıkların neden olduğu kentsel ısı adası etkilerini azaltmaktadır.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p13bm7jm77djoi",
+      "metin": "Karşıyaka’da 2022 yaz aylarında Landsat 8 verisiyle hesaplanan en yüksek yüzey sıcaklığı 46,66 °C olarak bulunmuştur.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wmztc2k2vxi2u",
+    "n": 3,
+    "tur": "web",
+    "baslik": "Doğa Tabanlı Çözümler",
+    "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/doga-tabanli-cozumler.pdf",
+    "site": "kalkinmakutuphanesi.gov.tr",
+    "tarih": "",
+    "apa": "kalkinmakutuphanesi.gov.tr. (t.y.). Doğa Tabanlı Çözümler. Erişim tarihi: 29 Kasım 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/doga-tabanli-cozumler.pdf",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": true,
+     "sendika": null,
+     "surum": 1,
+     "durum": "official",
+     "tur": "resmi",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "wz8vp67vwbv0"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w15kryeswgib88",
+    "n": 4,
+    "tur": "web",
+    "baslik": "Investigation of Ground Surface Temperature Increases in Urban Areas",
+    "url": "https://www.mdpi.com/2071-1050/17/15/6818",
+    "site": "mdpi.com",
+    "tarih": "2025",
+    "apa": "mdpi.com. (2025). Investigation of Ground Surface Temperature Increases in Urban Areas. Erişim tarihi: 29 Kasım 2026. https://www.mdpi.com/2071-1050/17/15/6818",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "unknown",
+     "tur": "bilinmiyor",
+     "yil": 2025,
+     "tarih": "var",
+     "imza": "lyum9tk5elzr"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w1s8p73x1e7qjgt",
+    "n": 5,
+    "tur": "web",
+    "baslik": "KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR",
+    "url": "https://uygulama.karsiyaka.bel.tr/uploads/kentsel-isi-adasi.pdf",
+    "site": "uygulama.karsiyaka.bel.tr",
+    "tarih": "2024",
+    "apa": "uygulama.karsiyaka.bel.tr. (2024). KENTSEL ISI ADASI VE SOSYAL KIRILGANLIKLAR. Erişim tarihi: 29 Kasım 2026. https://uygulama.karsiyaka.bel.tr/uploads/kentsel-isi-adasi.pdf",
+    "erisim": "",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "unknown",
+     "tur": "bilinmiyor",
+     "yil": 2024,
+     "tarih": "var",
+     "imza": "1j6a8nw7bcf6k"
+    },
+    "parca": [
+     {
+      "pid": "p1hu2ffb1lukn9j",
+      "metin": "pronounced. Studies have shown that the UHI effect can increase urban cooling energy demand by 15% - 20% and elevate heat-related mortality rates by 30% - 50% during summer heatwaves \\[2].\n\nTo address this challenge, nature-based solutions, particularly green infrastructure, have emerged as crucial",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   }
+  ]
+ },
+ "_qa69once": {
+  "durum": "error",
+  "bulgu": [
+   "SOURCE_UNDATED@3",
+   "SOURCE_UNDATED@3",
+   "SOURCE_UNDATED@5",
+   "SOURCE_UNDATED@8",
+   "CONCLUSION_NEW_CLAIM@8",
+   "SECTION_DROPPED@null"
+  ]
+ }
+}

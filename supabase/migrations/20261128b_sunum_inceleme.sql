@@ -19,12 +19,20 @@
 --   (ayrı tablo). Çözme yalnız comment_resolve ile, sahip ve düzenleyici.
 -- * İnceleyici tabloya erişmez: sürüm görüntüsünü review_open döndürür,
 --   konuşmacı notları ve hedef kitle profili ÇIKARILMIŞ olarak (bağlantıda
---   açıkça "notlar dahil" seçilmediyse). share_snapshot / get_shared_presentation
---   değişmez.
+--   açıkça "notlar dahil" seçilmediyse). share_snapshot değişmez;
+--   get_shared_presentation yalnız belirteci #59 tablosundan okur (çıktı aynı).
 -- * Sahip dışındaki biri presentations satırında user_id, share_token,
 --   share_snapshot, shared_at alanlarını değiştiremez (tetikleyici eski değeri
 --   korur); düzenleyici sunumu silemez, paylaşamaz.
 -- * Misafir (anonim JWT) hiçbirini yapamaz: 20261111c deseni + RPC içi denetim.
+-- * #59 (28.11.2026) son sağlamlaştırma (dosyanın sonundaki bölüm):
+--   - Paylaşım belirteci presentations.share_token'dan presentation_share_secrets'a
+--     taşınır (politikasız RLS + bütün rollerden REVOKE: doğrudan REST okuması yok).
+--     Belirteç yalnız sahip RPC'leriyle (presentation_share_get/_set/_revoke)
+--     görülür/değişir; eski bağlantılar aynı belirteçle açılmaya devam eder.
+--   - Kayıt tek RPC: presentation_save_atomic (FOR UPDATE + sürüm denetimi +
+--     asetat değişimi tek işlemde; sürümü sunucu üretir; çakışmada hiçbir şey
+--     değişmez). Düzenleyicinin doğrudan yazma politikaları kaldırıldı.
 --
 -- Elle çalıştırılır (Supabase SQL Editor), 20261128_sunum_marka_kiti.sql'den
 -- sonra. pgcrypto Supabase'de "extensions" şemasındadır.
@@ -101,13 +109,12 @@ grant execute on function public.sunum_rol(uuid) to authenticated;
 -- ---------- düzenleyici: sunum + asetat + sürüm ----------
 drop policy if exists presentations_select_editor on public.presentations;
 create policy presentations_select_editor on public.presentations for select to authenticated using (public.sunum_rol(id) = 'editor');
+-- #59 (28.11.2026): düzenleyici sunuma ve asetatlara DOĞRUDAN yazamaz; yalnız okur. Yazım tek yoldan:
+-- presentation_save_atomic (sürüm denetimi + asetat değişimi aynı işlemde, aşağıda).
 drop policy if exists presentations_update_editor on public.presentations;
-create policy presentations_update_editor on public.presentations for update to authenticated
-  using (public.sunum_rol(id) = 'editor') with check (public.sunum_rol(id) = 'editor');
-
 drop policy if exists presentation_slides_editor on public.presentation_slides;
-create policy presentation_slides_editor on public.presentation_slides for all to authenticated
-  using (public.sunum_rol(presentation_id) = 'editor') with check (public.sunum_rol(presentation_id) = 'editor');
+drop policy if exists presentation_slides_editor_select on public.presentation_slides;
+create policy presentation_slides_editor_select on public.presentation_slides for select to authenticated using (public.sunum_rol(presentation_id) = 'editor');
 
 drop policy if exists presentation_versions_editor_select on public.presentation_versions;
 create policy presentation_versions_editor_select on public.presentation_versions for select to authenticated using (public.sunum_rol(presentation_id) = 'editor');
@@ -269,3 +276,215 @@ grant execute on function public.review_link_create(uuid, text, uuid, integer, b
 grant execute on function public.review_link_revoke(uuid) to authenticated;
 grant execute on function public.review_open(text) to authenticated;
 grant execute on function public.comment_resolve(uuid, boolean) to authenticated;
+
+-- ==========================================================================
+-- #59 (28.11.2026) — PAYLAŞIM BELİRTECİ YALITIMI + ATOMİK, SÜRÜM DENETİMLİ KAYIT
+--
+-- 1) Belirteç presentations satırında kalırsa sunumu okuyabilen herkes (düzenleyici
+--    dahil) onu da okur. Bu yüzden korumalı tabloya taşınır: RLS açık, HİÇ politika
+--    yok, anon/authenticated/public'ten bütün yetkiler geri alınır. Belirteç yalnız
+--    sahip RPC'leriyle görülür ve değişir. Ham (özetlenmemiş) saklanır: sahip
+--    bağlantıyı yeniden kopyalayabilmeli ve eski bağlantılar aynı kalmalı; erişim
+--    sınırı tablonun kendisidir.
+-- 2) Kayıt tek RPC'dir (presentation_save_atomic): satır kilidi (FOR UPDATE),
+--    sürüm karşılaştırması (IS DISTINCT FROM) ve asetatların değişimi AYNI işlemde.
+--    Sürümü sunucu üretir; çakışmada hiçbir şey yazılmaz; hata olursa hepsi geri.
+-- ==========================================================================
+
+-- ---------- paylaşım belirteci: korumalı tablo ----------
+create table if not exists public.presentation_share_secrets (
+  presentation_id uuid primary key references public.presentations(id) on delete cascade,
+  share_token text not null unique check (share_token ~ '^[A-Za-z0-9_-]{24,64}$'),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.presentation_share_secrets enable row level security;
+-- politika yok: tabloyu yalnız aşağıdaki security definer işlevler okur/yazar
+revoke all on public.presentation_share_secrets from public, anon, authenticated;
+
+-- var olan belirteçler birebir taşınır (eski bağlantılar açılmaya devam eder), sonra eski sütun boşaltılır.
+-- Biçime uymayan belirteç zaten açılmıyordu (get_shared_presentation aynı biçimi sınıyordu); taşınmaz.
+-- Not: boşaltma presentations_set_updated_at ile paylaşılmış satırların updated_at'ini bir kez ileri alır.
+-- Sütun SİLİNMEZ: eski istemci select('share_token') yaparken hata almasın; bağımlılıklar sonra yeniden bakılıp ayrı göçte silinir.
+insert into public.presentation_share_secrets (presentation_id, share_token)
+  select id, share_token from public.presentations where share_token ~ '^[A-Za-z0-9_-]{24,64}$'
+  on conflict (presentation_id) do nothing;
+update public.presentations set share_token = null where share_token is not null;
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'presentations_share_token_bos' and conrelid = 'public.presentations'::regclass) then
+    alter table public.presentations add constraint presentations_share_token_bos check (share_token is null);
+  end if;
+end $$;
+
+-- eski (önbellekteki) istemci share_token yazarsa: sahipse belirteç korumalı tabloya gider, sütun hep boş kalır;
+-- paylaşımı kapatan eski istek (token + görüntü boş) belirteci de siler. Sahip değilse yalnız boşaltılır.
+create or replace function public.presentations_paylasim()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'UPDATE' and auth.uid() is not null and old.user_id = auth.uid() and not public.misafir_mi() then
+    if new.share_token is not null then
+      insert into public.presentation_share_secrets (presentation_id, share_token) values (old.id, new.share_token)
+        on conflict (presentation_id) do update set share_token = excluded.share_token, updated_at = now();
+    elsif new.share_snapshot is null and old.share_snapshot is not null then
+      delete from public.presentation_share_secrets where presentation_id = old.id;
+    end if;
+  end if;
+  new.share_token := null;
+  return new;
+end $$;
+drop trigger if exists presentations_paylasim on public.presentations;
+create trigger presentations_paylasim before insert or update of share_token on public.presentations
+  for each row execute function public.presentations_paylasim();
+
+-- ---------- izleyici: aynı imza, aynı çıktı; belirteç korumalı tablodan ----------
+create or replace function public.get_shared_presentation(p_token text)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('title', p.title, 'language', p.language, 'shared_at', p.shared_at, 'slides', coalesce(p.share_snapshot -> 'slides', '[]'::jsonb))
+  from public.presentation_share_secrets s join public.presentations p on p.id = s.presentation_id
+  where p_token ~ '^[A-Za-z0-9_-]{24,64}$' and s.share_token = p_token and p.share_snapshot is not null
+  limit 1;
+$$;
+revoke all on function public.get_shared_presentation(text) from public;
+grant execute on function public.get_shared_presentation(text) to anon, authenticated;
+
+-- ---------- sahip RPC'leri: belirteci gör / paylaş-yenile / kapat ----------
+-- Hepsi: oturum zorunlu, misafir değil, rol sunucuda (sunum_rol) ve yalnız 'owner'. Hata iletisinde belirteç yok.
+create or replace function public.presentation_share_get(p_presentation uuid)
+returns text language plpgsql stable security definer set search_path = public as $$
+begin
+  if auth.uid() is null or public.misafir_mi() or public.sunum_rol(p_presentation) is distinct from 'owner' then raise exception 'yetki' using errcode = '42501'; end if;
+  return (select s.share_token from public.presentation_share_secrets s join public.presentations p on p.id = s.presentation_id
+           where s.presentation_id = p_presentation and p.share_snapshot is not null);
+end $$;
+
+-- belirteci SUNUCU üretir (24 bayt, base64url, 32 harf); p_yenile = true eskisini geçersiz kılar
+create or replace function public.presentation_share_set(p_presentation uuid, p_snapshot jsonb, p_yenile boolean default false)
+returns text language plpgsql security definer set search_path = public as $$
+declare v_tok text; v_surum text;
+begin
+  if auth.uid() is null or public.misafir_mi() or public.sunum_rol(p_presentation) is distinct from 'owner' then raise exception 'yetki' using errcode = '42501'; end if;
+  if jsonb_typeof(p_snapshot) is distinct from 'object' then raise exception 'gecersiz' using errcode = '22023'; end if;
+  if jsonb_typeof(p_snapshot->'slides') is distinct from 'array' then raise exception 'gecersiz' using errcode = '22023'; end if;
+  perform 1 from public.presentations where id = p_presentation for update;
+  select content->>'surum' into v_surum from public.presentation_slides where presentation_id = p_presentation order by order_index limit 1;
+  select share_token into v_tok from public.presentation_share_secrets where presentation_id = p_presentation for update;
+  if v_tok is null or coalesce(p_yenile, false) then
+    v_tok := translate(encode(extensions.gen_random_bytes(24), 'base64'), '+/=', '-_');
+    insert into public.presentation_share_secrets (presentation_id, share_token) values (p_presentation, v_tok)
+      on conflict (presentation_id) do update set share_token = excluded.share_token, updated_at = now();
+  end if;
+  update public.presentations set share_snapshot = jsonb_set(p_snapshot, '{surum}', coalesce(to_jsonb(v_surum), 'null'::jsonb)), shared_at = now() where id = p_presentation;
+  return v_tok;
+end $$;
+
+create or replace function public.presentation_share_revoke(p_presentation uuid)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or public.misafir_mi() or public.sunum_rol(p_presentation) is distinct from 'owner' then raise exception 'yetki' using errcode = '42501'; end if;
+  delete from public.presentation_share_secrets where presentation_id = p_presentation;
+  update public.presentations set share_snapshot = null, shared_at = null where id = p_presentation;
+  return true;
+end $$;
+
+-- ---------- atomik kayıt: kilit + sürüm denetimi + asetat değişimi tek işlemde ----------
+-- p_presentation null → yeni deste (sahibi çağıran). Var olan destede p_bilinen true değilse (istemci sürümü
+-- bilmiyor) ya da hesaptaki sürüm p_expected'dan farklıysa {durum:'cakisma'} döner ve HİÇBİR ŞEY yazılmaz.
+-- Asetatlar content.id ile var olan satıra eşlenir ve yerinde güncellenir (satır kimliği, dolayısıyla
+-- presentation_slide_citations korunur); eşleşmeyen eklenir, yüklemede olmayan silinir (kaynak atfı onunla gider).
+-- Üst bilgi beyaz listededir: user_id, share_*, shared_at, created_at, üyelik ve sürüm istemciden alınmaz.
+create or replace function public.presentation_save_atomic(p_presentation uuid, p_bilinen boolean, p_expected text, p_meta jsonb, p_slides jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid := auth.uid(); v_p public.presentations%rowtype; v_rol text; v_cur text;
+  v_surum text := gen_random_uuid()::text; v_meta jsonb := coalesce(p_meta, '{}'::jsonb);
+  v_n integer; v_i integer; v_s jsonb; v_c jsonb; v_row uuid; v_kul uuid[] := '{}'; v_pay boolean;
+  v_uu constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+begin
+  if v_uid is null or public.misafir_mi() then raise exception 'yetki' using errcode = '42501'; end if;
+  -- yük denetimi: hiçbir yazımdan önce
+  if jsonb_typeof(v_meta) is distinct from 'object' or jsonb_typeof(p_slides) is distinct from 'array' then raise exception 'gecersiz' using errcode = '22023'; end if;
+  v_n := jsonb_array_length(p_slides);
+  if v_n > 500 then raise exception 'gecersiz' using errcode = '22023'; end if;
+  for v_i in 0 .. v_n - 1 loop
+    v_s := p_slides -> v_i;
+    if jsonb_typeof(v_s) is distinct from 'object' then raise exception 'gecersiz' using errcode = '22023'; end if;
+    if exists (select 1 from jsonb_object_keys(v_s) k where k not in ('id', 'presentation_id', 'title', 'speaker_notes', 'layout_type', 'content')) then raise exception 'gecersiz' using errcode = '22023'; end if;
+    if jsonb_typeof(v_s->'content') is distinct from 'object' then raise exception 'gecersiz' using errcode = '22023'; end if;
+    if jsonb_typeof(v_s->'content'->'id') is distinct from 'string' or char_length(v_s->'content'->>'id') not between 1 and 100 then raise exception 'gecersiz' using errcode = '22023'; end if;
+    if coalesce(jsonb_typeof(v_s->'title'), 'null') not in ('string', 'null') or coalesce(jsonb_typeof(v_s->'speaker_notes'), 'null') not in ('string', 'null')
+       or coalesce(jsonb_typeof(v_s->'layout_type'), 'null') not in ('string', 'null') then raise exception 'gecersiz' using errcode = '22023'; end if;
+    if v_s ? 'presentation_id' and (p_presentation is null or v_s->>'presentation_id' is distinct from p_presentation::text) then raise exception 'gecersiz' using errcode = '22023'; end if;
+    if v_s ? 'id' and coalesce(v_s->>'id', '') !~ v_uu then raise exception 'gecersiz' using errcode = '22023'; end if;
+  end loop;
+  if (select count(distinct e->'content'->>'id') from jsonb_array_elements(p_slides) e) <> v_n then raise exception 'gecersiz' using errcode = '22023'; end if;
+  if (select count(e->>'id') - count(distinct e->>'id') from jsonb_array_elements(p_slides) e) > 0 then raise exception 'gecersiz' using errcode = '22023'; end if;
+
+  if p_presentation is null then
+    insert into public.presentations (user_id, title, theme, language, source_type, slide_count)
+      values (v_uid, 'Adsız sunum', 'ink', 'tr', 'blank', 0) returning * into v_p;
+    v_rol := 'owner';
+  else
+    -- rol önce (yabancı satır kilitleyemez), kilitten sonra yeniden: kilit beklerken erişim kesildiyse yazılmaz
+    if coalesce(public.sunum_rol(p_presentation), '') not in ('owner', 'editor') then raise exception 'yetki' using errcode = '42501'; end if;
+    select * into v_p from public.presentations where id = p_presentation for update;
+    if not found then raise exception 'yetki' using errcode = '42501'; end if;
+    v_rol := public.sunum_rol(p_presentation);
+    if coalesce(v_rol, '') not in ('owner', 'editor') then raise exception 'yetki' using errcode = '42501'; end if;
+    select content->>'surum' into v_cur from public.presentation_slides where presentation_id = v_p.id order by order_index limit 1;
+    -- bilinmeyen sürüm hiçbir zaman kendiliğinden kabul edilmez
+    if p_bilinen is not true then return jsonb_build_object('durum', 'cakisma', 'neden', 'surum_bilinmiyor', 'id', v_p.id); end if;
+    if v_cur is distinct from p_expected then return jsonb_build_object('durum', 'cakisma', 'neden', 'surum_farkli', 'id', v_p.id); end if;
+  end if;
+  if v_n = 0 then v_surum := null; end if;
+
+  for v_i in 0 .. v_n - 1 loop
+    v_s := p_slides -> v_i; v_c := (v_s->'content') - 'surum';
+    if v_i = 0 then
+      v_c := v_c || jsonb_build_object('surum', v_surum);
+      -- düzenleyici paylaşım görüntüsünü yenileyemez: sahibin cihazı yenilesin diye işaret kalır
+      if v_rol <> 'owner' and v_p.share_snapshot is not null then v_c := v_c || '{"snapBekle":1}'::jsonb; end if;
+    end if;
+    v_row := null;
+    if v_s ? 'id' then
+      select id into v_row from public.presentation_slides where id = (v_s->>'id')::uuid and presentation_id = v_p.id;
+      if v_row is null or v_row = any(v_kul) then raise exception 'gecersiz' using errcode = '22023'; end if;
+    else
+      select id into v_row from public.presentation_slides where presentation_id = v_p.id and content->>'id' = v_c->>'id' and not (id = any(v_kul)) order by order_index limit 1;
+    end if;
+    if v_row is not null then
+      update public.presentation_slides set order_index = v_i, title = left(coalesce(v_s->>'title', ''), 200), speaker_notes = coalesce(v_s->>'speaker_notes', ''),
+        layout_type = coalesce(v_s->>'layout_type', 'title-content'), content = v_c where id = v_row;
+    else
+      insert into public.presentation_slides (presentation_id, order_index, title, speaker_notes, layout_type, content)
+        values (v_p.id, v_i, left(coalesce(v_s->>'title', ''), 200), coalesce(v_s->>'speaker_notes', ''), coalesce(v_s->>'layout_type', 'title-content'), v_c)
+        returning id into v_row;
+    end if;
+    v_kul := v_kul || v_row;
+  end loop;
+  delete from public.presentation_slides where presentation_id = v_p.id and not (id = any(v_kul));
+
+  v_pay := v_rol = 'owner' and exists (select 1 from public.presentation_share_secrets where presentation_id = v_p.id);
+  update public.presentations set
+    title = case when jsonb_typeof(v_meta->'title') = 'string' and btrim(v_meta->>'title') <> '' then left(v_meta->>'title', 140) else title end,
+    language = case when v_meta->>'language' in ('tr', 'en') then v_meta->>'language' else language end,
+    source_type = case when v_meta->>'source_type' in ('blank', 'topic', 'study_card', 'document') then v_meta->>'source_type' else source_type end,
+    source_id = case when v_rol = 'owner' and coalesce(v_meta->>'source_id', '') ~ v_uu then (v_meta->>'source_id')::uuid else source_id end,
+    quality_score = case when jsonb_typeof(v_meta->'quality_score') = 'number' then greatest(0, least(100, (v_meta->>'quality_score')::numeric)) else quality_score end,
+    quality_report = case when jsonb_typeof(v_meta->'quality_report') = 'object' then v_meta->'quality_report' else quality_report end,
+    slide_count = v_n,
+    share_snapshot = case when v_pay and jsonb_typeof(v_meta->'share_snapshot') = 'object' and jsonb_typeof(v_meta->'share_snapshot'->'slides') = 'array'
+      then jsonb_set(v_meta->'share_snapshot', '{surum}', coalesce(to_jsonb(v_surum), 'null'::jsonb)) else share_snapshot end
+  where id = v_p.id;
+  return jsonb_build_object('durum', 'ok', 'id', v_p.id, 'surum', v_surum, 'slide_count', v_n);
+end $$;
+
+revoke all on function public.presentation_share_get(uuid) from public, anon;
+revoke all on function public.presentation_share_set(uuid, jsonb, boolean) from public, anon;
+revoke all on function public.presentation_share_revoke(uuid) from public, anon;
+revoke all on function public.presentation_save_atomic(uuid, boolean, text, jsonb, jsonb) from public, anon;
+revoke all on function public.presentations_paylasim() from public, anon, authenticated;
+grant execute on function public.presentation_share_get(uuid) to authenticated;
+grant execute on function public.presentation_share_set(uuid, jsonb, boolean) to authenticated;
+grant execute on function public.presentation_share_revoke(uuid) to authenticated;
+grant execute on function public.presentation_save_atomic(uuid, boolean, text, jsonb, jsonb) to authenticated;

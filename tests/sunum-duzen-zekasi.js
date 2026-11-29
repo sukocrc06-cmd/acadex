@@ -333,7 +333,9 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   assert.match(cut('  var temaSec = function (T) {', '\n  };\n'), /deck\.temaEl = 1; fitIzKur\(\); deck\.tema = [^\n]+\n[\s\S]*yaziSonra\(function \(\) \{\}, 'uyum'\);/);
   assert.match(ink, /var T = deck\.tema; fitIzKur\(\); temaHazir\(T\);/);
   /* sığdırma ve ölçüm yapan her yol yazı kapısından geçer */
-  ['placePhoto(s0, p, imQ.value.trim()); yaziFit(s0);', 's.v = alt ? v : 0; yaziFit(s);'].forEach((x) => assert.ok(ink.includes(x), 'düzenleyici sığdırması beklemeli: ' + x));
+  ['placePhoto(s0, p, imQ.value.trim()); yaziFit(s0);'].forEach((x) => assert.ok(ink.includes(x), 'düzenleyici sığdırması beklemeli: ' + x));
+  /* #70: düzen değişince önce atıf/sayı karşılaştırması (atifKoru, duzSay), sonra sığdırma */
+  { const a = ink.indexOf('s.lay = k; s.v = alt ? v : 0;'), b = ink.indexOf('yaziFit(s); selId = null;', a); assert.ok(a > 0 && b > a && b - a < 1600, 'düzenleyici sığdırması beklemeli: s.v = alt ? v : 0; … yaziFit(s);'); }
   /* Phase 2: otomatik fotoğraf yerleştirme yuva motorundan geçer; ölçüm yalnız doğrulanmış yazıyla (gorselSec kapısı, yanıtlar yaziSonra içinde) */
   assert.match(ink, /var gorselSec = function \(sl, ps, bic, alt\) \{\n    if \(!yaziHazirMi\(\)\) return null;/);
   assert.match(ink, /var dn = null; if \(hazir\) \{ for \(var k = 0; k < fs\.length && !dn; k\+\+\) dn = yuvaDene\(/);
@@ -345,14 +347,14 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   assert.match(ink, /var apply = function \(\) \{\n        if \(!yaziHazirMi\(\) \|\| yaziKuyruk\.length\) \{ yaziSonra\(apply, 'ai:' \+ sid\); return; \}/);
   assert.match(ink, /return yaziHazirSoz\(\)\.then\(function \(\) \{ addQ\(s, 'Soru: '/);
   assert.match(ink, /setTimeout\(res, calm \? 0 : 250\); \}\)\.then\(yaziHazirSoz\)\.then\(function \(\) \{ return AI\[k\]\(work\); \}\);/);
-  assert.match(ink, /return yaziHazirSoz\(\)\.then\(function \(\) \{ work = clone\(s\); var m = AI\[k\]\(work\);/);
+  assert.match(ink, /return yaziHazirSoz\(\)\.then\(function \(\) \{ work = clone\(s\); var m = AI\[k\]\(work(?:, true)?\);/);      /* #70 (K4): ağ hatası yedeği yerel diye işaretlenir */
   assert.equal((ink.match(/\bsettle\(/g) || []).length, 3, 'settle çağıranları: addQ ×2, Acadia apply (hepsi kapıdan geçer; denetçinin düzelt\'i Phase 6 ile kalktı)');
   assert.equal((ink.match(/\baddQ\(/g) || []).length, 2, 'addQ çağıranları: AI.q ve REMOTE.q (ikisi de kapıdan geçer)');
   /* #18: paylaşım görüntüsü yalnız doğrulanmış şablon yazısıyla sığdırılmış açık desteden; yoksa hesaptaki görüntü kalır */
   assert.match(ink, /var snapHazir = function \(d\) \{ return !!\(d && d === deck && !fontYedek && yaziHazirMi\(\) && fitIz && fitIz\.get\(d\) === yaziIz\(\)\); \};\n  var snapOf = function \(d\) \{ return snapHazir\(d\) \? snapKur\(d\) : null; \};/, 'paylaşım görüntüsü yedek yazıyla kurulmamalı');
   assert.equal((ink.match(/\bsnapOf\(/g) || []).length, 2, 'snapOf çağıranları: bağlantı oluştur ve store.push (ikisi de null görüntüyü ele alır)');
-  assert.match(ink, /await shReady\(\); await yaziHazirSoz\(\); var t = newToken\(\), sn = snapOf\(deck\);\n      if \(!sn\) \{ yaziTipiUyar\(\); throw new Error\(/);
-  assert.match(ink, /var sn = d\.share && d\.dbId \? snapOf\(d\) : null, surum = uid\(\); if \(sn\) \{ sn\.surum = surum; row\.share_snapshot = sn; \} else if \(d\.share && d\.dbId\) d\.snapBekle = 1;/);
+  assert.match(ink, /await shReady\(\); await yaziHazirSoz\(\); var sn = snapOf\(deck\);\n      if \(!sn\) \{ yaziTipiUyar\(\); throw new Error\(/);
+  assert.match(ink, /var sn = d\.share && d\.dbId \? snapOf\(d\) : null; if \(sn\) row\.share_snapshot = sn; else if \(d\.share && d\.dbId\) d\.snapBekle = 1;/);      /* #59: görüntünün sürümünü sunucu yazar */
   /* 18B: açılışta deste KAYDEDİLMEZ; bekleyen görüntü yalnız görüntü olarak, koşullu yazılır */
   assert.match(ink, /if \(fontYedek\) yaziTipiUyar\(\); else if \(deck\.share && deck\.snapBekle\) snapTazele\(deck\);/);
   const yu = cut('  var yaziUyum = function () {', '\n  };\n'); assert.ok(!/dirty\(\)|saveNow\(\)|store\.push/.test(yu), 'yazı uyumu desteyi kaydettirmemeli (18A: eski yerel kopya yeni içeriği ezerdi)');
@@ -361,7 +363,8 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   assert.match(st, /\.update\(\{ share_snapshot: sn \}\)\.eq\('id', d\.dbId\)\.eq\('updated_at', p\.data\.updated_at\)\.select\('id'\)/, 'yalnız share_snapshot, okunan sürüm hâlâ aynıysa');
   assert.match(st, /if \(d !== deck \|\| !snapHazir\(d\) \|\| !ayniIcerik\(d, r\.data\)\) return 'farkli';/);
   const pu = cut('    push: async function (d) {', '\n    },\n');
-  assert.ok(pu.indexOf("presentation_slides').insert(rows)") < pu.indexOf("if (!yeniSatir) { var r2 = await c.from('presentations').update(row)"), 'var olan destede satır asetatlardan sonra yazılmalı');
+  /* #59 (28.11.2026): satır + asetatlar tek RPC'de, tek işlemde (presentation_save_atomic); istemcide ayrı yazım sırası yok */
+  assert.ok(pu.includes("await c.rpc('presentation_save_atomic', {") && !/from\('presentation(s|_slides)'\)\.(insert|update|delete|upsert)/.test(pu), 'deste kaydı tek RPC olmalı');
   /* #18: yazarın boyutu açıkça işaretlenir; yalnız kalem kutusu (büyüt/küçült), sığdırma değil */
   assert.match(ink, /var boyYazar = function \(e, v\) \{ e\.size = v; if \(fitTaban\) fitTaban\.set\(e, \{ taban: v, son: v \}\); \};/);
   assert.equal((ink.match(/\bboyYazar\(/g) || []).length, 2, 'boyYazar çağıranları: büyüt ve küçült');
@@ -604,10 +607,15 @@ ${ink.slice(ma, mb).replace('FONT_SURE = 8000', 'FONT_SURE = 700') + '  if (me()
   var an = function (id) { var e = bul(id); return e ? [e.size, S.kaliciBoy(e)] : null; };
   var iz = /"(taban|son|fit|iz)"\\s*:/;
   var bosZaman = function () { clearTimeout(S.store.timer); S.store.timer = 0; };
-  var sahte = function () { var kayit = []; var c = { functions: { invoke: function () { return Promise.reject(new Error('test: model yok')); } }, rpc: function () { return Promise.reject(new Error('test')); },
+  var DBT = '00000000-0000-4000-8000-0000000000db';      /* #59: kayıt yanıtı uuid ister */
+  var sahte = function () { var kayit = []; var c = { functions: { invoke: function () { return Promise.reject(new Error('test: model yok')); } }, rpc: function (n, a) {      /* #59: kayıt ve bağlantı RPC'leri eski kayıt biçimiyle tutulur (belirteci sunucu üretir) */
+      if (n === 'presentation_save_atomic') { kayit.push({ t: 'presentation_slides', op: 'ekle', x: JSON.parse(JSON.stringify(a.p_slides)) }); kayit.push({ t: 'presentations', op: a.p_presentation ? 'guncelle' : 'ekle', x: JSON.parse(JSON.stringify(a.p_meta)) }); return Promise.resolve({ data: { durum: 'ok', id: a.p_presentation || DBT, surum: 's' + kayit.length, slide_count: a.p_slides.length }, error: null }); }
+      if (n === 'presentation_share_set') { kayit.push({ t: 'presentations', op: 'guncelle', x: { share_token: 'dzsunucubelirteci0123456', share_snapshot: JSON.parse(JSON.stringify(a.p_snapshot)) } }); return Promise.resolve({ data: 'dzsunucubelirteci0123456', error: null }); }
+      if (n === 'presentation_share_get') return Promise.resolve({ data: null, error: null });
+      return Promise.reject(new Error('test')); },
     from: function (t) { var op = null, o = { select: function () { return o; }, eq: function () { return o; }, order: function () { return o; }, limit: function () { return o; }, single: function () { return o; }, maybeSingle: function () { return o; }, delete: function () { op = 'sil'; return o; },
       insert: function (x) { op = 'ekle'; kayit.push({ t: t, op: op, x: JSON.parse(JSON.stringify(x)) }); return o; }, update: function (x) { op = 'guncelle'; kayit.push({ t: t, op: op, x: JSON.parse(JSON.stringify(x)) }); return o; },
-      then: function (a, b) { return Promise.resolve({ data: op === 'ekle' && t === 'presentations' ? { id: 'db-test' } : [], error: null }).then(a, b); } }; return o; } };
+      then: function (a, b) { return Promise.resolve({ data: op === 'ekle' && t === 'presentations' ? { id: DBT } : [], error: null }).then(a, b); } }; return o; } };
     return { c: c, kayit: kayit }; };
   var UZ = 'Kentlerde boş çatı alanları artık sebze yetiştirmek için kiralanıyor ve yerel üretim taşıma maliyetini belirgin biçimde azaltıyor';
   var STRIPS = [{ k: 'cover', t: 'Kayıt testi', b: [] }, { k: 'list', t: 'Uzun maddeler', b: [UZ, UZ + ' ikinci', UZ + ' üçüncü', UZ + ' dördüncü', UZ + ' beşinci'] }, { k: 'list', t: 'Kısa liste', b: ['Bir madde', 'İki madde', 'Üç madde'] }, { k: 'end', t: 'Son', b: [] }];
@@ -628,7 +636,7 @@ ${govde}
     R.a.ekranSonra = boylar(A.slides);
     /* veritabanı satırları; deste paylaşımda, yedek yazı etkin → görüntü YAZILMAZ, hesaptaki son görüntü kalır, deste bekletilir */
     var TOK = 'dztokendztokendztokendz01', yerelA = JSON.stringify(kalici(A.slides));
-    A.dbId = 'db-test'; A.share = TOK; bosZaman(); var f = sahte(); window.supabaseClient = f.c; await S.store.push(A);
+    A.dbId = DBT; A.share = TOK; bosZaman(); var f = sahte(); window.supabaseClient = f.c; await S.store.push(A);
     var sat = f.kayit.filter(function (x) { return x.t === 'presentation_slides' && x.op === 'ekle'; })[0], pr = f.kayit.filter(function (x) { return x.t === 'presentations' && x.op === 'guncelle'; })[0];
     R.a.db = sat ? boylar(sat.x.map(function (r) { return { els: r.content.els }; })) : null; R.a.dbTema = sat && sat.x[0].content.tema ? sat.x[0].content.tema.hf : null; R.a.dbSizinti = sat ? /"(taban|son)"\\s*:/.test(JSON.stringify(sat.x)) : null;
     R.a.paylasim = { satir: !!pr, alan: pr ? Object.prototype.hasOwnProperty.call(pr.x, 'share_snapshot') : null, bekle: A.snapBekle, ekranAyni: boylar(A.slides) === R.a.goruntu };
@@ -816,7 +824,7 @@ ${govde}
     const ex = cut('  var exportPptx = async function (btn) {', '  /* ---------- paylaşım bağlantısı');
     assert.match(ex, /await yaziHazirSoz\(\);/); assert.ok(!/kaliciBoy|kaliciJSON/.test(ex), 'PPTX sığdırılmış (ekrandaki) boyutu kullanmalı');
     ["S(store.k('d.' + d.id), d, kaliciJSON)", "S(store.k('d.' + m.id), d, kaliciJSON)", "S(store.k('d.' + m.id), gone, kaliciJSON)", 'els: JSON.parse(JSON.stringify(sl.els, kaliciJSON))'].forEach((x) => assert.ok(ink.includes(x), 'kalıcı yol asıl boyutu yazmalı: ' + x));
-    assert.equal((ink.match(/S\(store\.k\('d\.'/g) || []).length, 7, 'deste kaydı yolları: saveLocal, push sonrası, buluttan önbellek, silmeyi geri al, görüntü yenileme (işaret silinir), gezinme saveCur (#56), çakışma kopyası ibCakisma (#58)');      /* #56: saveCur de kaliciJSON ile yazar */
+    assert.equal((ink.match(/S\(store\.k\('d\.'/g) || []).length, 7, 'deste kaydı yolları: saveLocal, push sonrası, buluttan önbellek, silmeyi geri al, görüntü yenileme (işaret silinir), gezinme saveCur (#56), çakışma kopyası ibCakisma (#58/#59)');      /* #56: saveCur de kaliciJSON ile yazar */
     assert.ok(ink.includes("var yerel = function () { delete d.snapBekle; S(store.k('d.' + d.id), d, kaliciJSON); }"), 'görüntü yenileme de asıl boyutu yazmalı');
   });
   /* ---------------- V sayfaları: GERÇEK izleyici (izle.html) — paylaşım görüntüsünü açar, her asetatta taşmayı ölçer ----------------

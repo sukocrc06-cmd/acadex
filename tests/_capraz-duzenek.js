@@ -17,6 +17,12 @@
    #58 (28.11.2026): Faz 12 tabloları (brand_kits, presentation_user_prefs, presentation_versions, presentation_review_links,
      presentation_members, presentation_comments), upsert, neq/in/is süzgeçleri ve ada göre RPC (AYAR.rpc[ad](a, DB, q)). Burada
      yetki yoktur: RLS/RPC yetkisi gerçek migration'larla PGlite'ta sınanır (tests/sunum-surum-isbirligi.js). window.__S.p12 kancası.
+   #59 (28.11.2026): deste kaydı presentation_save_atomic (20261128b ile aynı kural: p_bilinen true değilse ya da hesaptaki
+     content.surum p_expected'dan farklıysa {durum:'cakisma'} ve hiçbir şey yazılmaz; sürümü sunucu üretir; ya hepsi ya hiçbiri).
+     Belirteç presentation_share_secrets'te (presentation_share_get/set/revoke; get_shared_presentation oradan okur), H.tok().
+     AYAR.pushHata artık bu RPC'yi reddeder; window.__pushOnce bu RPC gönderilmeden hemen önce çalışır.
+     İki sayfa aynı anda: {isaret:{koy,bekle}} isteği (ISARET) bekleme kapısıdır; window.__kim isteğe kim olarak eklenir (AYAR.rpc üçüncü
+     argümanı q.kim); window.__yan sayfanın aldığı bütün yanıtlar. presentation_share_secrets doğrudan sorguda 42501 (migration revoke all).
    ========================================================================== */
 'use strict';
 
@@ -35,7 +41,8 @@ const CHROME = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Content
 /* ---------------- durumlu sahte hesap ---------------- */
 const yeniSunucu = (secenek) => {
   const SEC = secenek || {};
-  const DB = { presentations: [], presentation_slides: [], brand_kits: [], presentation_user_prefs: [], presentation_versions: [], presentation_review_links: [], presentation_members: [], presentation_comments: [] }, LOG = [], YAZIM = [], AYAR = { hata: false, araya: null, pushHata: false, rpc: {} };
+  const ISARET = {};
+  const DB = { presentations: [], presentation_slides: [], presentation_share_secrets: [], brand_kits: [], presentation_user_prefs: [], presentation_versions: [], presentation_review_links: [], presentation_members: [], presentation_comments: [] }, LOG = [], YAZIM = [], AYAR = { hata: false, araya: null, pushHata: false, rpc: {} };
   let saat = Date.now(), gorulen = 0;
   const simdi = () => { saat = Math.max(saat + (SEC.senkron ? 3000 : 1), Date.now(), SEC.senkron ? gorulen + 3000 : 0); return new Date(saat).toISOString().replace('Z', '000+00:00'); };      /* timestamptz metni (mikrosaniye) */
   const sirala = (x) => (Array.isArray(x) ? x.map(sirala) : x && typeof x === 'object' ? Object.keys(x).sort((a, b) => a.length - b.length || (a < b ? -1 : 1)).reduce((o, k) => { o[k] = sirala(x[k]); return o; }, {}) : x);      /* jsonb anahtar sırası */
@@ -43,15 +50,53 @@ const yeniSunucu = (secenek) => {
   const uygun = (r, f) => f.every(([k, v, op]) => (op === 'neq' ? r[k] !== v : op === 'in' ? v.includes(r[k]) : op === 'is' ? (r[k] == null ? null : r[k]) === v : r[k] === v));
   const icerikSurum = (pid) => { const r0 = DB.presentation_slides.filter((r) => r.presentation_id === pid).sort((a, b) => a.order_index - b.order_index)[0]; return r0 && r0.content ? r0.content.surum || null : null; };
   const takma = (sel, r) => { String(sel || '').split(',').forEach((p) => { const m = p.trim().match(/^(\w+):(\w+)->>(\w+)$/); if (m) r[m[1]] = r[m[2]] && r[m[2]][m[3]] != null ? String(r[m[2]][m[3]]) : null; }); return r; };
+  const hataK = (code) => ({ data: null, error: { code, message: code === '42501' ? 'yetki' : 'gecersiz' } });
+  const gizli = (pid) => DB.presentation_share_secrets.find((x) => x.presentation_id === pid);
+  const YERLI = {      /* #59 */
+    presentation_save_atomic: (a) => {
+      if (AYAR.pushHata) return { data: null, error: { message: 'test: kayıt reddedildi', code: 'P0001' } };
+      const M = a.p_meta, SL = a.p_slides; if (!M || typeof M !== 'object' || Array.isArray(M) || !Array.isArray(SL) || SL.some((x) => !x || !x.content || typeof x.content.id !== 'string')) return hataK('22023');
+      if (new Set(SL.map((x) => x.content.id)).size !== SL.length) return hataK('22023');
+      let p = null;
+      if (!a.p_presentation) { p = sirala({ id: crypto.randomUUID(), user_id: 'u-capraz', title: 'Adsız sunum', theme: 'ink', language: 'tr', source_type: 'blank', slide_count: 0, share_snapshot: null, shared_at: null, updated_at: simdi() }); DB.presentations.push(p); }
+      else {
+        p = DB.presentations.find((r) => r.id === a.p_presentation); if (!p) return hataK('42501');
+        if (a.p_bilinen !== true) return { data: { durum: 'cakisma', neden: 'surum_bilinmiyor', id: p.id }, error: null };
+        if (icerikSurum(p.id) !== (a.p_expected == null ? null : a.p_expected)) return { data: { durum: 'cakisma', neden: 'surum_farkli', id: p.id }, error: null };
+      }
+      const K = SL.length ? crypto.randomUUID() : null, eski = DB.presentation_slides.filter((r) => r.presentation_id === p.id), kul = [];
+      const yeni = SL.map((x, i) => { const c = kopya(x.content); delete c.surum; if (i === 0) c.surum = K; const e = eski.find((r) => r.content && r.content.id === c.id && !kul.includes(r)); if (e) kul.push(e);
+        return sirala({ id: e ? e.id : crypto.randomUUID(), presentation_id: p.id, order_index: i, title: String(x.title || '').slice(0, 200), speaker_notes: x.speaker_notes || '', layout_type: x.layout_type || 'title-content', content: c }); });
+      DB.presentation_slides = DB.presentation_slides.filter((r) => r.presentation_id !== p.id).concat(yeni);
+      if (typeof M.title === 'string' && M.title.trim()) p.title = M.title.slice(0, 140);
+      if (M.language === 'tr' || M.language === 'en') p.language = M.language; if (['blank', 'topic', 'study_card', 'document'].includes(M.source_type)) p.source_type = M.source_type;
+      if (M.source_id) p.source_id = M.source_id; if (typeof M.quality_score === 'number') p.quality_score = M.quality_score; if (M.quality_report && typeof M.quality_report === 'object') p.quality_report = sirala(kopya(M.quality_report));
+      p.slide_count = SL.length;
+      if (gizli(p.id) && M.share_snapshot && Array.isArray(M.share_snapshot.slides)) { p.share_snapshot = sirala(Object.assign(kopya(M.share_snapshot), { surum: K })); YAZIM.push({ kaynak: 'push', surum: K, icerik: icerikSurum(p.id), metin: JSON.stringify(p.share_snapshot) }); }
+      p.updated_at = simdi();
+      return { data: { durum: 'ok', id: p.id, surum: K, slide_count: SL.length }, error: null };
+    },
+    presentation_share_get: (a) => { const p = DB.presentations.find((r) => r.id === a.p_presentation); if (!p) return hataK('42501'); const g = gizli(p.id); return { data: g && p.share_snapshot ? g.share_token : null, error: null }; },
+    presentation_share_set: (a) => {
+      const p = DB.presentations.find((r) => r.id === a.p_presentation); if (!p) return hataK('42501'); if (!a.p_snapshot || !Array.isArray(a.p_snapshot.slides)) return hataK('22023');
+      let g = gizli(p.id); if (!g || a.p_yenile) { const t = crypto.randomBytes(24).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); if (g) g.share_token = t; else DB.presentation_share_secrets.push(g = { presentation_id: p.id, share_token: t }); }
+      p.share_snapshot = sirala(Object.assign(kopya(a.p_snapshot), { surum: icerikSurum(p.id) })); p.shared_at = simdi(); p.updated_at = simdi();
+      YAZIM.push({ kaynak: 'baglanti', surum: p.share_snapshot.surum || null, icerik: icerikSurum(p.id), metin: JSON.stringify(p.share_snapshot) });
+      return { data: g.share_token, error: null };
+    },
+    presentation_share_revoke: (a) => { const p = DB.presentations.find((r) => r.id === a.p_presentation); if (!p) return hataK('42501'); DB.presentation_share_secrets = DB.presentation_share_secrets.filter((x) => x.presentation_id !== p.id); p.share_snapshot = null; p.shared_at = null; p.updated_at = simdi(); return { data: true, error: null }; },
+  };
   const isle = (q) => {
     if (q.saat) gorulen = Math.max(gorulen, q.saat);
     if (q.rpc) {
       LOG.push({ rpc: q.rpc, a: q.a });
       if (AYAR.rpc[q.rpc]) { try { return AYAR.rpc[q.rpc](q.a || {}, DB, q); } catch (e) { return { data: null, error: { message: String(e.message || e), code: e.code || 'P0001' } }; } }      /* #58 */
+      if (YERLI[q.rpc]) return YERLI[q.rpc](q.a || {});
       if (q.rpc !== 'get_shared_presentation') return { data: null, error: { message: 'rpc yok ' + q.rpc, code: 'PGRST202' } };
-      const t = q.a && q.a.p_token, p = /^[A-Za-z0-9_-]{24,64}$/.test(t || '') ? DB.presentations.find((r) => r.share_token === t && r.share_snapshot) : null;
+      const t = q.a && q.a.p_token, g = /^[A-Za-z0-9_-]{24,64}$/.test(t || '') ? DB.presentation_share_secrets.find((x) => x.share_token === t) : null, p = g ? DB.presentations.find((r) => r.id === g.presentation_id && r.share_snapshot) : null;      /* #59: korumalı tablodan */
       return { data: p ? { title: p.title, language: p.language, shared_at: p.shared_at, slides: (p.share_snapshot && p.share_snapshot.slides) || [] } : null, error: null };
     }
+    if (q.t === 'presentation_share_secrets') { LOG.push({ t: q.t, op: q.op, keys: null, f: q.f.map((x) => x[0]) }); return { data: null, error: { code: '42501', message: 'permission denied for table presentation_share_secrets' } }; }      /* #59: migration revoke all (public/anon/authenticated) */
     const T = DB[q.t]; if (!T) return { data: null, error: { message: 'tablo yok ' + q.t } };
     const keys = q.x && !Array.isArray(q.x) ? Object.keys(q.x) : null;
     LOG.push({ t: q.t, op: q.op, keys, f: q.f.map((x) => x[0]) });
@@ -89,7 +134,8 @@ const yeniSunucu = (secenek) => {
       res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Headers', '*');
       if (req.method === 'OPTIONS') { res.end(); return; }
       let q0 = null; try { q0 = JSON.parse(b); } catch (e) { /* aşağıda hata */ }
-      if (q0 && q0.bekle) { setTimeout(() => res.end('{}'), Math.min(+q0.bekle || 0, 2000)); return; }      /* #58: bekleyen istek sanal saati durdurur (görsel çözme gerçek saatte sürer) */
+      if (q0 && q0.bekle) { setTimeout(() => res.end('{}'), Math.min(+q0.bekle || 0, 2000)); return; }
+      if (q0 && q0.isaret) { Object.assign(ISARET, q0.isaret.koy || {}); const k = q0.isaret.bekle, t0 = Date.now(), bak = () => (!k || ISARET[k] || Date.now() - t0 > 90000 ? res.end(JSON.stringify(ISARET)) : setTimeout(bak, 20)); bak(); return; }      /* #59: iki sayfa (iki profil) aynı anda; açık istek sanal saati durdurur */      /* #58: bekleyen istek sanal saati durdurur (görsel çözme gerçek saatte sürer) */
       let out; try { out = isle(JSON.parse(b)); } catch (e) { out = { data: null, error: { message: String(e) } }; }
       res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(out));
     });
@@ -104,7 +150,8 @@ const yeniSunucu = (secenek) => {
   const P = () => DB.presentations[0] || {};
   const dokun = () => { P().updated_at = simdi(); };      /* yalnız updated_at ilerler (ör. başka cihazın görüntü yenilemesi) */
   const slayt = () => JSON.stringify(DB.presentation_slides.filter((r) => r.presentation_id === P().id).sort((a, b) => a.order_index - b.order_index).map((r) => r.content));
-  return { DB, LOG, YAZIM, AYAR, srv, cKaydet, P, slayt, dokun };
+  const tok = () => { const g = gizli(P().id); return g ? g.share_token : null; };      /* #59: izleyici bağlantısı için */
+  return { DB, LOG, YAZIM, AYAR, srv, cKaydet, P, slayt, dokun, tok, YERLI, ISARET };
 };
 
 /* ---------------- sayfalar ---------------- */
@@ -133,10 +180,11 @@ const ORTAK = `
 `;
 const istemci = (port, gecik) => `<script>
 (function () { var SRV = window.__SRV = 'http://127.0.0.1:${port}/';
-  var istek = function (body) { body.saat = Date.now(); if (window.__cevrimdisi) return Promise.resolve({ data: null, error: { message: 'TypeError: Failed to fetch' } });
-    return new Promise(function (res) { var x = new XMLHttpRequest(); x.open('POST', SRV); x.setRequestHeader('Content-Type', 'text/plain'); x.onload = function () { res(JSON.parse(x.responseText)); }; x.onerror = function () { res({ data: null, error: { message: 'ag' } }); }; x.send(JSON.stringify(body)); }); };
+  var istek = function (body) { body.saat = Date.now(); if (window.__kim) body.kim = window.__kim; if (window.__cevrimdisi) return Promise.resolve({ data: null, error: { message: 'TypeError: Failed to fetch' } });
+    return new Promise(function (res) { var x = new XMLHttpRequest(); x.open('POST', SRV); x.setRequestHeader('Content-Type', 'text/plain'); x.onload = function () { (window.__yan = window.__yan || []).push(x.responseText); res(JSON.parse(x.responseText)); }; x.onerror = function () { res({ data: null, error: { message: 'ag' } }); }; x.send(JSON.stringify(body)); }); };
   window.supabaseClient = { functions: { invoke: function () { return Promise.reject(new Error('test: model yok')); } },
-    rpc: function (n, a) { return istek({ rpc: n, a: a }); },
+    rpc: function (n, a) { var h = n === 'presentation_save_atomic' && window.__pushOnce; if (h) window.__pushOnce = null;      /* #59: deste kaydı tek RPC; kanca ondan hemen önce */
+      return Promise.resolve(h && h()).then(function () { return istek({ rpc: n, a: a }); }).then(function (x) { if (window.__sonraCevrimdisi) window.__cevrimdisi = true; return x; }); },
     from: function (t) { var q = { t: t, op: 'select', f: [], ord: null, tek: 0, sel: '' }, o = {
       select: function (c) { q.sel = c || ''; return o; }, eq: function (k, v) { q.f.push([k, v]); return o; }, order: function (k, op) { q.ord = [k, !op || op.ascending !== false]; return o; }, limit: function (n) { q.lim = n; return o; },
       neq: function (k, v) { q.f.push([k, v, 'neq']); return o; }, in: function (k, v) { q.f.push([k, v, 'in']); return o; }, is: function (k, v) { q.f.push([k, v, 'is']); return o; }, upsert: function (x, op) { q.op = 'upsert'; q.x = x; q.oc = op && op.onConflict; return o; },      /* #58 */

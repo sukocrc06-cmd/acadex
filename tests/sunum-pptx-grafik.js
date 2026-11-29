@@ -38,7 +38,7 @@ test('A1 exportPptx yerli grafik dalı: bar/line/pie/doughnut addChart, ring →
   assert.ok(/else if \(e\.type === 'chart'\) \{/.test(ex));
   assert.ok(ex.includes("var ct = /doughnut/.test(ty) ? pp.ChartType.doughnut : /pie|pasta/.test(ty) ? pp.ChartType.pie : /line|çizgi/.test(ty) ? pp.ChartType.line : pp.ChartType.bar;"));
   assert.ok(ex.includes("sl.addChart(pp.ChartType.doughnut, [{ name: titleOf(s) || 'Oran', labels: ['', ''], values: [rv0, 100 - rv0] }]"));
-  assert.ok(ex.includes("if (!vals.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; }"));
+  assert.ok(ex.includes("if (!vd.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; }"), '#71: yalnız dolu değer sayılır');
   assert.ok(ex.includes("ond ? { dataLabelFormatCode: '#,##0.' + '0'.repeat(ond) } : {}") && /var ond = ct === pp\.ChartType\.bar \|\| ct === pp\.ChartType\.line \?/.test(ex), '#47 ondalık etiket');
   assert.ok(/LAY\.chart = \{ l: 'grafik', f: function \(t, b, c\) \{ var d = \(c && c\.data\) \|\| \{\}; return head\(t\)\.concat\(\[E\('chart'/.test(ink));
 });

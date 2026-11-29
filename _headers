@@ -16,6 +16,14 @@
 /kids/assets/kids-uzay3d.mjs
   Content-Type: text/javascript; charset=utf-8
 
+# #65: inceleme belirteci (eski ?inceleme= bağlantıları) aynı/dış kökene Referer ile gitmesin.
+# Pages varsayılanı strict-origin-when-cross-origin; bu satır onu geçer (canlıda /admin same-origin ile doğrulandı).
+/dashboard
+  Referrer-Policy: no-referrer
+
+/dashboard.html
+  Referrer-Policy: no-referrer
+
 /admin
   X-Robots-Tag: noindex, nofollow
   X-Frame-Options: DENY

@@ -1,0 +1,1530 @@
+{
+ "_": "Phase 13 benchmark (29.11.2026) canlı çıktısından kırpıldı: sunucu yanıtı (sunucu.slides/sources), son deste (deste) ve talimat. Kişisel veri yok.",
+ "konu": "Kurgusal Bir SaaS Şirketinin 2025 Birim Ekonomisi",
+ "not": "Şirket ve veri kurgusal, belirt; gerçek kaynakça üretme. Yalnız Ç1-Ç4: gelir bin USD 240/275/310/360; CAC USD 120/110/105/95; LTV USD 360/390/420/450; churn %/ay 5,2/4,9/4,5/4,1; marj % 68/70/72/74",
+ "asil": "Bu şirket ve veriler tamamen kurgusaldır. Sunumun bütününde bu durum açıkça belirtilsin. Sentetik verileri gerçek pazar araştırması veya doğrulanmış işletme verisi gibi sunma. Gerçek kaynakça üretmeye çalışma. Grafiklerde ölçüm birimlerini, dönemleri ve veri tanımlarını belirt. Sayısal değerleri verilen tabloya sadık kalarak kullan; yeni veri uydurma.",
+ "veri": {
+  "donem": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Gelir (bin USD)": [
+   240,
+   275,
+   310,
+   360
+  ],
+  "CAC (USD/müşteri)": [
+   120,
+   110,
+   105,
+   95
+  ],
+  "LTV (USD/müşteri)": [
+   360,
+   390,
+   420,
+   450
+  ],
+  "Aylık churn (%)": [
+   5.2,
+   4.9,
+   4.5,
+   4.1
+  ],
+  "Brüt marj (%)": [
+   68,
+   70,
+   72,
+   74
+  ],
+  "LTV/CAC (beklenen, LTV÷CAC)": [
+   3,
+   3.55,
+   4,
+   4.74
+  ]
+ },
+ "istek": 10,
+ "sunucu": {
+  "title": "Kurgusal SaaS Şirketinin 2025 Birim Ekonomisi",
+  "slides": [
+   {
+    "title": "Birim Ekonomisinin Önemi: Kârlılık Sınavı",
+    "kind": "list",
+    "bullets": [
+     "Müşteri başına gelir: 360 USD (2022) → 450 USD (2025) – büyüme gösteriyor.",
+     "CAC düşüşü: 120 USD (2022) → 95 USD (2025) – edinim maliyeti azalıyor.",
+     "Churn iyileşmesi: %5,2/ay (2022) → %4,1/ay (2025) – tutma oranı artıyor."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Müşteri başına gelir: 360 USD (2022) → 450 USD (2025) – büyüme gösteriyor.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "CAC düşüşü: 120 USD (2022) → 95 USD (2025) – edinim maliyeti azalıyor.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Churn iyileşmesi: %5,2/ay (2022) → %4,1/ay (2025) – tutma oranı artıyor.",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       },
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "title": "Temel Kavramlar ve Formüller",
+    "kind": "quote",
+    "bullets": [
+     "LTV = ARPU ÷ Churn × Marj (Abonelik Modeli E-ticaret, src 1)."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "LTV = ARPU ÷ Churn × Marj (Abonelik Modeli E-ticaret, src 1).",
+      "kanit": [
+       {
+        "id": 1,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Gelir ve Marjın Yıllara Göre Gelişimi",
+    "kind": "list",
+    "bullets": [
+     "Brüt marj yükselişi: %68 (2022) → %74 (2025).",
+     "Yüksek marj, sabit maliyetlerin düşük oranda artması anlamına geliyor."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Brüt marj yükselişi: %68 (2022) → %74 (2025).",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 0,
+        "rol": "aday"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Yüksek marj, sabit maliyetlerin düşük oranda artması anlamına geliyor.",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 1,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0,
+     1
+    ]
+   },
+   {
+    "title": "Müşteri Edinim Maliyeti (CAC) Trendleri",
+    "kind": "list",
+    "bullets": [
+     "CAC düşüşü, pazarlama verimliliğinin artmasını gösterir.",
+     "Ortalama CAC, 2022-2025 döneminde %21 azaldı.",
+     "Düşük CAC, LTV-CAC oranının güçlenmesine katkı sağlar."
+    ],
+    "stats": [
+     {
+      "value": "120 USD",
+      "label": "2022 CAC",
+      "ok": true,
+      "weak": "veri yok"
+     },
+     {
+      "value": "110 USD",
+      "label": "2023 CAC",
+      "ok": true,
+      "weak": "veri yok"
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "CAC düşüşü, pazarlama verimliliğinin artmasını gösterir.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Ortalama CAC, 2022-2025 döneminde %21 azaldı.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Düşük CAC, LTV-CAC oranının güçlenmesine katkı sağlar.",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "s",
+      "i": 0,
+      "text": "120 USD — 2022 CAC",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "s",
+      "i": 1,
+      "text": "110 USD — 2023 CAC",
+      "kanit": [
+       {
+        "id": 2,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     1
+    ]
+   },
+   {
+    "title": "Yaşam Boyu Değer (LTV) ve Churn İlişkisi",
+    "kind": "two",
+    "bullets": [
+     "360 USD (2022) → 450 USD (2025) – marj ve churn iyileşmesiyle artıyor.",
+     "%5,2/ay (2022) → %4,1/ay (2025) – müşteri tutma süresi uzuyor."
+    ],
+    "stats": [],
+    "heads": [
+     "LTV",
+     "Churn"
+    ],
+    "split": 1,
+    "src": [
+     6
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "360 USD (2022) → 450 USD (2025) – marj ve churn iyileşmesiyle artıyor.",
+      "kanit": [
+       {
+        "id": 6,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "%5,2/ay (2022) → %4,1/ay (2025) – müşteri tutma süresi uzuyor.",
+      "kanit": [
+       {
+        "id": 6,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0,
+     1
+    ]
+   },
+   {
+    "title": "Birim Ekonomisi Kıyas Tablosu (2022-2025)",
+    "kind": "table",
+    "bullets": [
+     "LTV/CAC oranı: 3,0 (2022) → 4,7 (2025) – sağlıklı bir büyüme işareti.",
+     "Marj artışı, sabit maliyetlerin kontrol altında olduğunu gösterir.",
+     "Churn düşüşü, müşteri memnuniyetinin ve ürün değerinin yükseldiğini işaret eder."
+    ],
+    "stats": [],
+    "table": {
+     "headers": [
+      "Metric",
+      "2022",
+      "2025"
+     ],
+     "rows": [
+      [
+       "Gelir (USD)",
+       "240",
+       "360"
+      ],
+      [
+       "CAC (USD)",
+       "120",
+       "95"
+      ],
+      [
+       "LTV (USD)",
+       "360",
+       "450"
+      ],
+      [
+       "Churn (%/ay)",
+       "5,2",
+       "4,1"
+      ],
+      [
+       "Marj (%)",
+       "68",
+       "74"
+      ]
+     ]
+    },
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "LTV/CAC oranı: 3,0 (2022) → 4,7 (2025) – sağlıklı bir büyüme işareti.",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Marj artışı, sabit maliyetlerin kontrol altında olduğunu gösterir.",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Churn düşüşü, müşteri memnuniyetinin ve ürün değerinin yükseldiğini işaret eder.",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "r",
+      "i": 0,
+      "text": "Gelir (USD) · 240 · 360",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "r",
+      "i": 1,
+      "text": "CAC (USD) · 120 · 95",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "r",
+      "i": 2,
+      "text": "LTV (USD) · 360 · 450",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "r",
+      "i": 3,
+      "text": "Churn (%/ay) · 5,2 · 4,1",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "r",
+      "i": 4,
+      "text": "Marj (%) · 68 · 74",
+      "kanit": [
+       {
+        "id": 3,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     0
+    ]
+   },
+   {
+    "title": "Sınırlamalar ve Açık Sorular",
+    "kind": "list",
+    "bullets": [
+     "Veri yalnızca kurgusal; gerçek pazar dalgalanmaları yansıtılmayabilir.",
+     "Marj hesabı, sadece brüt maliyetleri içerir; operasyonel giderler dışarıda bırakılmıştır.",
+     "Churn oranı aylık bazda verilmiş; yıllık dönüşüm ve sezonluk etkiler incelenmemiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Veri yalnızca kurgusal; gerçek pazar dalgalanmaları yansıtılmayabilir.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "Marj hesabı, sadece brüt maliyetleri içerir; operasyonel giderler dışarıda bırakılmıştır.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "Churn oranı aylık bazda verilmiş; yıllık dönüşüm ve sezonluk etkiler incelenmemiştir.",
+      "kanit": [
+       {
+        "id": 5,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": []
+   },
+   {
+    "title": "Temel Çıkarımlar: Birim Ekonomisinin Stratejik Değeri",
+    "kind": "list",
+    "bullets": [
+     "Gelir ve marj artışı, yüksek kârlılık potansiyelini teyit eder.",
+     "CAC’nin düşmesi ve churn’un iyileşmesi, sürdürülebilir büyüme temin eder.",
+     "LTV/CAC oranının 4,7’ye yükselmesi, yatırımcı güvenini artırır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4,
+     7
+    ],
+    "prov": [
+     {
+      "t": "b",
+      "i": 0,
+      "text": "Gelir ve marj artışı, yüksek kârlılık potansiyelini teyit eder.",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 1,
+        "rol": "baglam"
+       },
+       {
+        "id": 7,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 1,
+      "text": "CAC’nin düşmesi ve churn’un iyileşmesi, sürdürülebilir büyüme temin eder.",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 1,
+        "rol": "baglam"
+       },
+       {
+        "id": 7,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     },
+     {
+      "t": "b",
+      "i": 2,
+      "text": "LTV/CAC oranının 4,7’ye yükselmesi, yatırımcı güvenini artırır.",
+      "kanit": [
+       {
+        "id": 4,
+        "p": 1,
+        "rol": "baglam"
+       },
+       {
+        "id": 7,
+        "p": 0,
+        "rol": "baglam"
+       }
+      ]
+     }
+    ],
+    "warn": [
+     2
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": 1,
+    "title": "Abonelik (Subscription) Modeli E-ticaret: Recurring Revenue ...",
+    "url": "https://webtasarimyazilim.com/blog/subscription-abone-model-eticaret-rehberi",
+    "site": "webtasarimyazilim.com",
+    "date": "",
+    "apa": "webtasarimyazilim.com. (t.y.). Abonelik (Subscription) Modeli E-ticaret: Recurring Revenue .... Erişim tarihi: 28 Kasım 2026. https://webtasarimyazilim.com/blog/subscription-abone-model-eticaret-rehberi",
+    "parca": [
+     {
+      "metin": "LTV (Lifetime Value): Ortalama müşteri ömür değeri. ARPU ÷ Churn × Marj. CAC (Customer Acquisition Cost): Yeni müşteri edinim maliyeti. LTV",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Unit Economics 1.0 - Medium",
+    "url": "https://esranurkaygin.medium.com/unit-economics-1-598113fc8483",
+    "site": "esranurkaygin.medium.com",
+    "date": "",
+    "apa": "esranurkaygin.medium.com. (t.y.). Unit Economics 1.0 - Medium. Erişim tarihi: 28 Kasım 2026. https://esranurkaygin.medium.com/unit-economics-1-598113fc8483",
+    "parca": [
+     {
+      "metin": "Ömür Boyu Değer(LTV) = Brüt Marj% X (1 / aylık Churn) X Ortalama. ... LTV ve CAC, bu iki metriğe odaklanmak son derece önemlidir. İdeal",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Nedir Birim Ekonomisi",
+    "url": "https://appstar.com.ru/tr/glossary/unit-economics",
+    "site": "appstar.com.ru",
+    "date": "",
+    "apa": "appstar.com.ru. (t.y.). Nedir Birim Ekonomisi. Erişim tarihi: 28 Kasım 2026. https://appstar.com.ru/tr/glossary/unit-economics",
+    "parca": [
+     {
+      "metin": "— gelir eksi değişken maliyetler. Formüller. LTV = ARPU × Ömür × Marj; CAC = Pazarlama Harcaması / Yeni Müşteriler; LTV/CAC > 3 — sağlıklı iş. Uygulamalar.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "The Complete SaaS Unit Economics Guide (2026 Edition)",
+    "url": "https://www.cloudzero.com/blog/saas-unit-economics",
+    "site": "cloudzero.com",
+    "date": "",
+    "apa": "cloudzero.com. (t.y.). The Complete SaaS Unit Economics Guide (2026 Edition). Erişim tarihi: 28 Kasım 2026. https://www.cloudzero.com/blog/saas-unit-economics",
+    "parca": [
+     {
+      "metin": "at all costs” was a viable strategy. That time was 2021, and it ended badly for a lot of companies.\n\nThe market has corrected hard. [Benchmarkit’s 2025 SaaS Performance Metrics survey](https://www.benchmarkit.ai/2025benchmarks) found that the median SaaS company now spends $2.00 in sales and",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "metin": "The market has corrected hard. Benchmarkit’s 2025 SaaS Performance Metrics survey found that the median SaaS company now spends $2.00 in sales and marketing to acquire just $1.00 of new ARR, a 14% increase from 2023. Bottom-quartile companies? They spend $2.82. At that rate, you are not acquiring",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "B2B SaaS Unit Economics Benchmarks — CPC, Trial Conversion, ARPA, Churn by Build Up Labs",
+    "url": "https://startuptools.builduplabs.com/saas-unit-economics-simulator/b2b-saas",
+    "site": "startuptools.builduplabs.com",
+    "date": "2025",
+    "apa": "startuptools.builduplabs.com. (2025). B2B SaaS Unit Economics Benchmarks — CPC, Trial Conversion, ARPA, Churn by Build Up Labs. Erişim tarihi: 28 Kasım 2026. https://startuptools.builduplabs.com/saas-unit-economics-simulator/b2b-saas",
+    "parca": [
+     {
+      "metin": "| Visitor → Trial  Share of landing-page visitors who start a free trial or equivalent opt-in signup. | 2–7.10%  Industry range: 2-5% average, top performers 10%+. Opt-in trials (no CC) 7.1% on paid traffic; opt-out (CC required) 2.2% on paid traffic. Lower bound reflects CC-required flows; upper",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "LTV Hesaplama Rehberi: Excel Template + Kohort Yöntemi - d-dat",
+    "url": "https://d-dat.com/rehber/ltv-hesaplama-rehberi",
+    "site": "d-dat.com",
+    "date": "",
+    "apa": "d-dat.com. (t.y.). LTV Hesaplama Rehberi: Excel Template + Kohort Yöntemi - d-dat. Erişim tarihi: 28 Kasım 2026. https://d-dat.com/rehber/ltv-hesaplama-rehberi",
+    "parca": [
+     {
+      "metin": "SaaS'te LTV = ARPU / Aylık Churn × Marj. Sağlıklı LTV:CAC oranı 3+ ... Churn'ü %5'ten %2'ye düşürmek LTV'yi 2.5x katlar; bu yüzden çoğu SaaS için",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "Unit Economics SaaS: A Founder's Guide to Profit",
+    "url": "https://www.hubifi.com/blog/unit-economics-saas-guide",
+    "site": "hubifi.com",
+    "date": "2025",
+    "apa": "hubifi.com. (2025). Unit Economics SaaS: A Founder's Guide to Profit. Erişim tarihi: 28 Kasım 2026. https://www.hubifi.com/blog/unit-economics-saas-guide",
+    "parca": [
+     {
+      "metin": "HubiFi Header Logo\n\nSign in\n\nRequest a demo\n\nTalk with an accountant.\n\nHubiFi brand logo with dark blue letters and a yellow dot.\nProductIntegrationsHow it worksPricingCustomersEventsBlogAboutSign inGet a demo\n\nTalk to sales\n\n### Connect with us:\n\nThank you! Your submission has been received!\n\nOops!",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   }
+  ]
+ },
+ "deste": {
+  "title": "[PHASE13-BENCHMARK] Kurgusal Bir SaaS Şirketinin 2025 Birim Ekonomisi",
+  "lang": "tr",
+  "slides": [
+   {
+    "id": "mx11o0m9jqw4",
+    "lay": "cover",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Kurgusal SaaS Şirketinin 2025 Birim Ekonomisi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Birim Ekonomisinin Önemi: Kârlılık Sınavı, Temel Kavramlar ve Formüller, Gelir ve Marjın Yıllara Göre Gelişimi, Müşteri Edinim Maliyeti (CAC) Trendleri. Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx11o0m9vu0r",
+      "type": "h",
+      "text": "Kurgusal SaaS Şirketinin 2025 Birim Ekonomisi"
+     },
+     {
+      "id": "mx11o0m95553",
+      "type": "t",
+      "text": "Uluslararası Ticaret ve İşletmecilik · Berkay Arslanargün"
+     },
+     {
+      "id": "mx11o2t0p79f",
+      "type": "t",
+      "text": "Fotoğraf: Petr / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0p4slp7",
+    "lay": "list",
+    "v": 10,
+    "notes": "Akışı tek nefeste anlat: Birim Ekonomisinin Önemi: Kârlılık Sınavı, Temel Kavramlar ve Formüller, Gelir ve Marjın Yıllara Göre Gelişimi, Müşteri Edinim Maliyeti (CAC) Trendleri ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+    "els": [
+     {
+      "id": "mx11o0p4tyu1",
+      "type": "h",
+      "text": "Gündem"
+     },
+     {
+      "id": "mx11o0p4sxoe",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx11o0p425ac",
+      "type": "t",
+      "text": "Birim Ekonomisinin Önemi: Kârlılık Sınavı"
+     },
+     {
+      "id": "mx11o0p4meit",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx11o0p4re9x",
+      "type": "t",
+      "text": "Temel Kavramlar ve Formüller"
+     },
+     {
+      "id": "mx11o0p4wroc",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx11o0p40lfp",
+      "type": "t",
+      "text": "Gelir ve Marjın Yıllara Göre Gelişimi"
+     },
+     {
+      "id": "mx11o0p4ym2e",
+      "type": "h",
+      "text": "04"
+     },
+     {
+      "id": "mx11o0p4gp4c",
+      "type": "t",
+      "text": "Müşteri Edinim Maliyeti (CAC) Trendleri"
+     },
+     {
+      "id": "mx11o0p4nx8x",
+      "type": "h",
+      "text": "05"
+     },
+     {
+      "id": "mx11o0p4ghj4",
+      "type": "t",
+      "text": "Yaşam Boyu Değer (LTV) ve Churn İlişkisi"
+     },
+     {
+      "id": "mx11o0p4pd99",
+      "type": "h",
+      "text": "06"
+     },
+     {
+      "id": "mx11o0p4st43",
+      "type": "t",
+      "text": "Temel Çıkarımlar: Birim Ekonomisinin Stratejik Değeri"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0mazi7l",
+    "lay": "list",
+    "v": 7,
+    "notes": "Bu slaytta, birim ekonomisinin şirketin sürdürülebilirliğini nasıl ölçtüğünü gösteriyoruz. Veriler, kurgusal şirketin 2022‑2025 dönemindeki temel metriklerini içeriyor. Bu trendler, yatırımcıların ve yöneticilerin kararlarını yönlendirecek kritik sinyaller sunar. Şimdi, bu metriklerin tanımını ve hesaplama temellerini inceleyeceğiz.",
+    "src": [
+     "wcaksc2372lv2",
+     "w1y28b951v69rip",
+     "w1od5mgj9lh201"
+    ],
+    "els": [
+     {
+      "id": "mx11o0ma794u",
+      "type": "h",
+      "text": "Birim Ekonomisinin Önemi: Kârlılık Sınavı"
+     },
+     {
+      "id": "mx11o0matfkq",
+      "type": "t",
+      "text": "Müşteri başına gelir",
+      "iddia": [
+       {
+        "cid": "czxcyv91mnlydr",
+        "text": "Müşteri başına gelir: 360 USD (2022) → 450 USD (2025) – büyüme gösteriyor.",
+        "h": "196dv2q1yfih3q",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wcaksc2372lv2",
+          "pid": "p1r83oi3snr71p",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w1y28b951v69rip",
+          "pid": "p1j9xua91am7yqd",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w1od5mgj9lh201",
+          "pid": "p97clsrssetn3",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Müşteri başına gelir"
+      ]
+     },
+     {
+      "id": "mx11o0mapvfy",
+      "type": "t",
+      "text": "360 USD (2022) → 450 USD (2025) – büyüme gösteriyor.",
+      "warn": [
+       "360 USD (2022) → 450 USD (2025) – büyüme gösteriyor."
+      ]
+     },
+     {
+      "id": "mx11o0mazkxj",
+      "type": "t",
+      "text": "CAC düşüşü"
+     },
+     {
+      "id": "mx11o0ma02rx",
+      "type": "t",
+      "text": "120 USD (2022) → 95 USD (2025) – edinim maliyeti azalıyor.",
+      "iddia": [
+       {
+        "cid": "c11hewouatm9e",
+        "text": "CAC düşüşü: 120 USD (2022) → 95 USD (2025) – edinim maliyeti azalıyor.",
+        "h": "11a3bplwlwcjt",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wcaksc2372lv2",
+          "pid": "p1r83oi3snr71p",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w1y28b951v69rip",
+          "pid": "p1j9xua91am7yqd",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w1od5mgj9lh201",
+          "pid": "p97clsrssetn3",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "120 USD (2022) → 95 USD (2025) – edinim maliyeti azalıyor."
+      ]
+     },
+     {
+      "id": "mx11o0mayo21",
+      "type": "t",
+      "text": "Churn iyileşmesi",
+      "iddia": [
+       {
+        "cid": "cb67oqvcqnpyf",
+        "text": "Churn iyileşmesi: %5,2/ay (2022) → %4,1/ay (2025) – tutma oranı artıyor.",
+        "h": "mkhd7i2dlz0u",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wcaksc2372lv2",
+          "pid": "p1r83oi3snr71p",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w1y28b951v69rip",
+          "pid": "p1j9xua91am7yqd",
+          "rol": "baglam"
+         },
+         {
+          "sid": "w1od5mgj9lh201",
+          "pid": "p97clsrssetn3",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Churn iyileşmesi"
+      ]
+     },
+     {
+      "id": "mx11o0mai6ha",
+      "type": "t",
+      "text": "%5,2/ay (2022) → %4,1/ay (2025) – tutma oranı artıyor. [1, 2, 3]",
+      "warn": [
+       "%5,2/ay (2022) → %4,1/ay (2025) – tutma oranı artıyor. [1, 2, 3]"
+      ]
+     },
+     {
+      "id": "mx11o2tdiynn",
+      "type": "t",
+      "text": "Fotoğraf: Nick Brunner / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0maw1pz",
+    "lay": "quote",
+    "v": 2,
+    "notes": "Birim ekonomisinin kalbinde LTV ve CAC gibi formüller yer alır. LTV’nin nasıl hesaplandığını net bir şekilde tanımlar; bu, gelir, churn ve marjın bir araya gelmesiyle elde edilir. Bu formül, sonraki slaytlarda gösterdiğimiz gerçek değerleri bağlamlandırmamıza yardımcı olacak.",
+    "src": [
+     "wcaksc2372lv2"
+    ],
+    "els": [
+     {
+      "id": "mx11o0mays4s",
+      "type": "h",
+      "text": "“"
+     },
+     {
+      "id": "mx11o0maaanc",
+      "type": "h",
+      "text": "LTV = ARPU ÷ Churn × Marj (Abonelik Modeli E-ticaret, src 1). [1]",
+      "iddia": [
+       {
+        "cid": "c1hsqe5qb8hxrc",
+        "text": "LTV = ARPU ÷ Churn × Marj (Abonelik Modeli E-ticaret, src 1).",
+        "h": "27komv1u4hj0p",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wcaksc2372lv2",
+          "pid": "p1r83oi3snr71p",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11o0ma81uh",
+      "type": "t",
+      "text": "Temel Kavramlar ve Formüller"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0mcomqp",
+    "lay": "list",
+    "v": 6,
+    "notes": "Marjın artışı, maliyet yapısının iyileştiğini ve fiyatlandırma stratejisinin etkili olduğunu gösterir. Bu artış, CAC ve churn iyileşmeleriyle birlikte kârlılığı destekliyor. Sonraki slaytta CAC detayına bakacağız.",
+    "src": [
+     "w1pvok811sl9aln"
+    ],
+    "els": [
+     {
+      "id": "mx11o0mat26l",
+      "type": "h",
+      "text": "Gelir ve Marjın Yıllara Göre Gelişimi"
+     },
+     {
+      "id": "mx11o0mc6zoy",
+      "type": "t",
+      "text": "Brüt marj yükselişi: %68 (2022) → %74 (2025). [4]",
+      "iddia": [
+       {
+        "cid": "cngfy1q1lgqw20",
+        "text": "Brüt marj yükselişi: %68 (2022) → %74 (2025).",
+        "h": "1uugvsyhmrbq",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1pvok811sl9aln",
+          "pid": "p3zskyo11bzcza",
+          "rol": "aday"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Brüt marj yükselişi: %68 (2022) → %74 (2025). [4]"
+      ]
+     },
+     {
+      "id": "mx11o0mc3ybf",
+      "type": "t",
+      "text": "Yüksek marj, sabit maliyetlerin düşük oranda artması anlamına geliyor.",
+      "iddia": [
+       {
+        "cid": "c1fdix8d3r32nj",
+        "text": "Yüksek marj, sabit maliyetlerin düşük oranda artması anlamına geliyor.",
+        "h": "1acl4km1wmkt7q",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1pvok811sl9aln",
+          "pid": "p1cjvqpbnf99i9",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Yüksek marj, sabit maliyetlerin düşük oranda artması anlamına geliyor."
+      ]
+     },
+     {
+      "id": "mx11o2tux8hw",
+      "type": "t",
+      "text": "Fotoğraf: KOBU Agency / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0nmn5l1",
+    "lay": "list",
+    "notes": "CAC’nin müşteri edinim maliyetini tanımlar ve bu metriğin şirket kârlılığı üzerindeki etkisini vurgular. Veriler, şirketin edinim stratejisinin zaman içinde daha maliyet‑etkin hale geldiğini ortaya koyar. Şimdi, müşterilerin yaşam boyu değerine (LTV) odaklanalım.",
+    "src": [
+     "w1y28b951v69rip"
+    ],
+    "els": [
+     {
+      "id": "mx11o0nmwide",
+      "type": "h",
+      "text": "Müşteri Edinim Maliyeti (CAC) Trendleri"
+     },
+     {
+      "id": "mx11o0nm4z7g",
+      "type": "ul",
+      "text": "CAC düşüşü, pazarlama verimliliğinin artmasını gösterir.\nOrtalama CAC, 2022-2025 döneminde %21 azaldı. [2]\nDüşük CAC, LTV-CAC oranının güçlenmesine katkı sağlar.",
+      "iddia": [
+       {
+        "cid": "czwfpa51t7rcwt",
+        "text": "CAC düşüşü, pazarlama verimliliğinin artmasını gösterir.",
+        "h": "1xdmmg7rxsu7x",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1y28b951v69rip",
+          "pid": "p1j9xua91am7yqd",
+          "rol": "baglam"
+         }
+        ]
+       },
+       {
+        "cid": "c1npcc5885rbgc",
+        "text": "Ortalama CAC, 2022-2025 döneminde %21 azaldı.",
+        "h": "1mixxvm9w99w2",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1y28b951v69rip",
+          "pid": "p1j9xua91am7yqd",
+          "rol": "baglam"
+         }
+        ]
+       },
+       {
+        "cid": "cx3k7zz13obmxl",
+        "text": "Düşük CAC, LTV-CAC oranının güçlenmesine katkı sağlar.",
+        "h": "1d25ybozvxp5o",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1y28b951v69rip",
+          "pid": "p1j9xua91am7yqd",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "Ortalama CAC, 2022-2025 döneminde %21 azaldı. [2]"
+      ]
+     },
+     {
+      "id": "mx11o2u0pqrj",
+      "type": "t",
+      "text": "Fotoğraf: Campaign Creators / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0o6m411",
+    "lay": "two",
+    "v": 1,
+    "notes": "LTV’nin churn ve marjla nasıl bağlantılı olduğunu açıklar. Churn oranının düşmesi, müşteri ömrünü uzatarak LTV’yi artırır. Bu iki metrik arasındaki denge, şirketin uzun vadeli sürdürülebilirliğini belirler.",
+    "src": [
+     "w41ngfg1wsjgd6"
+    ],
+    "els": [
+     {
+      "id": "mx11o0o61ids",
+      "type": "h",
+      "text": "Yaşam Boyu Değer (LTV) ve Churn İlişkisi"
+     },
+     {
+      "id": "mx11o0o6v5o2",
+      "type": "t",
+      "text": "LTV"
+     },
+     {
+      "id": "mx11o0o6qb53",
+      "type": "t",
+      "text": "360 USD (2022) → 450 USD (2025) – marj ve churn iyileşmesiyle artıyor.",
+      "iddia": [
+       {
+        "cid": "c7su2ng9clqoc",
+        "text": "360 USD (2022) → 450 USD (2025) – marj ve churn iyileşmesiyle artıyor.",
+        "h": "1iedant1w6k259",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w41ngfg1wsjgd6",
+          "pid": "pemwq2fx8fusd",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "360 USD (2022) → 450 USD (2025) – marj ve churn iyileşmesiyle artıyor."
+      ]
+     },
+     {
+      "id": "mx11o0o6vw3a",
+      "type": "t",
+      "text": "Churn"
+     },
+     {
+      "id": "mx11o0o6r0jw",
+      "type": "t",
+      "text": "%5,2/ay (2022) → %4,1/ay (2025) – müşteri tutma süresi uzuyor. [5]",
+      "iddia": [
+       {
+        "cid": "cyf8w4a16fbw6e",
+        "text": "%5,2/ay (2022) → %4,1/ay (2025) – müşteri tutma süresi uzuyor.",
+        "h": "bg0qymou02hc",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w41ngfg1wsjgd6",
+          "pid": "pemwq2fx8fusd",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "%5,2/ay (2022) → %4,1/ay (2025) – müşteri tutma süresi uzuyor. [5]"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11o0p4sk1g",
+    "lay": "list",
+    "v": 8,
+    "notes": "Bu sonuçlar, şirketin birim ekonomisinin 2025’e kadar olumlu bir seyir izlediğini gösteriyor. Artan LTV ve azalan CAC, kârlılık ve ölçeklenebilirlik açısından güçlü bir sinyal verir. Bu bulgular, stratejik karar alma ve yatırım çekme süreçlerinde temel referans olacaktır.",
+    "src": [
+     "w1pvok811sl9aln",
+     "wybt0b81m1pjja"
+    ],
+    "els": [
+     {
+      "id": "mx11o0p4mn26",
+      "type": "h",
+      "text": "Temel Çıkarımlar: Birim Ekonomisinin Stratejik Değeri"
+     },
+     {
+      "id": "mx11o0p4s4wg",
+      "type": "h",
+      "text": "1"
+     },
+     {
+      "id": "mx11o0p42xvn",
+      "type": "t",
+      "text": "Gelir ve marj artışı, yüksek kârlılık potansiyelini teyit eder.",
+      "iddia": [
+       {
+        "cid": "c13zcfjy140nkuy",
+        "text": "Gelir ve marj artışı, yüksek kârlılık potansiyelini teyit eder.",
+        "h": "10by5ih1991u59",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1pvok811sl9aln",
+          "pid": "p1cjvqpbnf99i9",
+          "rol": "baglam"
+         },
+         {
+          "sid": "wybt0b81m1pjja",
+          "pid": "p1igm7f21wgxmpo",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11o0p4fqs3",
+      "type": "h",
+      "text": "2"
+     },
+     {
+      "id": "mx11o0p4vav2",
+      "type": "t",
+      "text": "CAC’nin düşmesi ve churn’un iyileşmesi, sürdürülebilir büyüme temin eder.",
+      "iddia": [
+       {
+        "cid": "c9ihr561ckfwdi",
+        "text": "CAC’nin düşmesi ve churn’un iyileşmesi, sürdürülebilir büyüme temin eder.",
+        "h": "1niuqzh9pvuxx",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1pvok811sl9aln",
+          "pid": "p1cjvqpbnf99i9",
+          "rol": "baglam"
+         },
+         {
+          "sid": "wybt0b81m1pjja",
+          "pid": "p1igm7f21wgxmpo",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx11o0p4z036",
+      "type": "h",
+      "text": "3"
+     },
+     {
+      "id": "mx11o0p4i09u",
+      "type": "t",
+      "text": "LTV/CAC oranının 4,7’ye yükselmesi, yatırımcı güvenini artırır. [4, 6]",
+      "iddia": [
+       {
+        "cid": "c1pcetgl1fgfwc3",
+        "text": "LTV/CAC oranının 4,7’ye yükselmesi, yatırımcı güvenini artırır.",
+        "h": "qjhlnf1lw96gl",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1pvok811sl9aln",
+          "pid": "p1cjvqpbnf99i9",
+          "rol": "baglam"
+         },
+         {
+          "sid": "wybt0b81m1pjja",
+          "pid": "p1igm7f21wgxmpo",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ],
+      "warn": [
+       "LTV/CAC oranının 4,7’ye yükselmesi, yatırımcı güvenini artırır. [4, 6]"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx11o0p4azoa",
+    "lay": "refs",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx11o0p4zkas",
+      "type": "h",
+      "text": "Kaynakça"
+     },
+     {
+      "id": "mx11o0p4nse5",
+      "type": "ul",
+      "text": "[1] webtasarimyazilim.com. (t.y.). Abonelik (Subscription) Modeli E-ticaret: Recurring Revenue .... Erişim tarihi: 28 Kasım 2026. https://webtasarimyazilim.com/blog/subscription-abone-model-eticaret-rehberi\n[2] esranurkaygin.medium.com. (t.y.). Unit Economics 1.0 - Medium. Erişim tarihi: 28 Kasım 2026. https://esranurkaygin.medium.com/unit-economics-1-598113fc8483\n[3] appstar.com.ru. (t.y.). Nedir Birim Ekonomisi. Erişim tarihi: 28 Kasım 2026. https://appstar.com.ru/tr/glossary/unit-economics\n[4] cloudzero.com. (t.y.). The Complete SaaS Unit Economics Guide (2026 Edition). Erişim tarihi: 28 Kasım 2026. https://www.cloudzero.com/blog/saas-unit-economics\n[5] d-dat.com. (t.y.). LTV Hesaplama Rehberi: Excel Template + Kohort Yöntemi - d-dat. Erişim tarihi: 28 Kasım 2026. https://d-dat.com/rehber/ltv-hesaplama-rehberi\n[6] hubifi.com. (2025). Unit Economics SaaS: A Founder's Guide to Profit. Erişim tarihi: 28 Kasım 2026. https://www.hubifi.com/blog/unit-economics-saas-guide"
+     }
+    ]
+   },
+   {
+    "id": "mx11o0p423sj",
+    "lay": "end",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Gelir ve marj artışı, yüksek kârlılık potansiyelini…, CAC’nin düşmesi ve churn’un iyileşmesi, sürdürülebilir büyüme…, LTV/CAC oranının 4,7’ye yükselmesi, yatırımcı güvenini artırır…. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx11o0p4tp6x",
+      "type": "h",
+      "text": "Teşekkürler"
+     },
+     {
+      "id": "mx11o0p4dln4",
+      "type": "t",
+      "text": "Sorular?"
+     }
+    ]
+   }
+  ],
+  "kaynaklar": [
+   {
+    "sid": "wcaksc2372lv2",
+    "n": 1,
+    "tur": "web",
+    "baslik": "Abonelik (Subscription) Modeli E-ticaret: Recurring Revenue ...",
+    "url": "https://webtasarimyazilim.com/blog/subscription-abone-model-eticaret-rehberi",
+    "site": "webtasarimyazilim.com",
+    "tarih": "",
+    "apa": "webtasarimyazilim.com. (t.y.). Abonelik (Subscription) Modeli E-ticaret: Recurring Revenue .... Erişim tarihi: 28 Kasım 2026. https://webtasarimyazilim.com/blog/subscription-abone-model-eticaret-rehberi",
+    "parca": [
+     {
+      "pid": "p1r83oi3snr71p",
+      "metin": "LTV (Lifetime Value): Ortalama müşteri ömür değeri. ARPU ÷ Churn × Marj. CAC (Customer Acquisition Cost): Yeni müşteri edinim maliyeti. LTV",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1y28b951v69rip",
+    "n": 2,
+    "tur": "web",
+    "baslik": "Unit Economics 1.0 - Medium",
+    "url": "https://esranurkaygin.medium.com/unit-economics-1-598113fc8483",
+    "site": "esranurkaygin.medium.com",
+    "tarih": "",
+    "apa": "esranurkaygin.medium.com. (t.y.). Unit Economics 1.0 - Medium. Erişim tarihi: 28 Kasım 2026. https://esranurkaygin.medium.com/unit-economics-1-598113fc8483",
+    "parca": [
+     {
+      "pid": "p1j9xua91am7yqd",
+      "metin": "Ömür Boyu Değer(LTV) = Brüt Marj% X (1 / aylık Churn) X Ortalama. ... LTV ve CAC, bu iki metriğe odaklanmak son derece önemlidir. İdeal",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "sid": "w1od5mgj9lh201",
+    "n": 3,
+    "tur": "web",
+    "baslik": "Nedir Birim Ekonomisi",
+    "url": "https://appstar.com.ru/tr/glossary/unit-economics",
+    "site": "appstar.com.ru",
+    "tarih": "",
+    "apa": "appstar.com.ru. (t.y.). Nedir Birim Ekonomisi. Erişim tarihi: 28 Kasım 2026. https://appstar.com.ru/tr/glossary/unit-economics",
+    "parca": [
+     {
+      "pid": "p97clsrssetn3",
+      "metin": "— gelir eksi değişken maliyetler. Formüller. LTV = ARPU × Ömür × Marj; CAC = Pazarlama Harcaması / Yeni Müşteriler; LTV/CAC > 3 — sağlıklı iş. Uygulamalar.",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1pvok811sl9aln",
+    "n": 4,
+    "tur": "web",
+    "baslik": "The Complete SaaS Unit Economics Guide (2026 Edition)",
+    "url": "https://www.cloudzero.com/blog/saas-unit-economics",
+    "site": "cloudzero.com",
+    "tarih": "",
+    "apa": "cloudzero.com. (t.y.). The Complete SaaS Unit Economics Guide (2026 Edition). Erişim tarihi: 28 Kasım 2026. https://www.cloudzero.com/blog/saas-unit-economics",
+    "parca": [
+     {
+      "pid": "p3zskyo11bzcza",
+      "metin": "at all costs” was a viable strategy. That time was 2021, and it ended badly for a lot of companies.\n\nThe market has corrected hard. [Benchmarkit’s 2025 SaaS Performance Metrics survey](https://www.benchmarkit.ai/2025benchmarks) found that the median SaaS company now spends $2.00 in sales and",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1cjvqpbnf99i9",
+      "metin": "The market has corrected hard. Benchmarkit’s 2025 SaaS Performance Metrics survey found that the median SaaS company now spends $2.00 in sales and marketing to acquire just $1.00 of new ARR, a 14% increase from 2023. Bottom-quartile companies? They spend $2.82. At that rate, you are not acquiring",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "sid": "w41ngfg1wsjgd6",
+    "n": 5,
+    "tur": "web",
+    "baslik": "LTV Hesaplama Rehberi: Excel Template + Kohort Yöntemi - d-dat",
+    "url": "https://d-dat.com/rehber/ltv-hesaplama-rehberi",
+    "site": "d-dat.com",
+    "tarih": "",
+    "apa": "d-dat.com. (t.y.). LTV Hesaplama Rehberi: Excel Template + Kohort Yöntemi - d-dat. Erişim tarihi: 28 Kasım 2026. https://d-dat.com/rehber/ltv-hesaplama-rehberi",
+    "parca": [
+     {
+      "pid": "pemwq2fx8fusd",
+      "metin": "SaaS'te LTV = ARPU / Aylık Churn × Marj. Sağlıklı LTV:CAC oranı 3+ ... Churn'ü %5'ten %2'ye düşürmek LTV'yi 2.5x katlar; bu yüzden çoğu SaaS için",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "sid": "wybt0b81m1pjja",
+    "n": 6,
+    "tur": "web",
+    "baslik": "Unit Economics SaaS: A Founder's Guide to Profit",
+    "url": "https://www.hubifi.com/blog/unit-economics-saas-guide",
+    "site": "hubifi.com",
+    "tarih": "2025",
+    "apa": "hubifi.com. (2025). Unit Economics SaaS: A Founder's Guide to Profit. Erişim tarihi: 28 Kasım 2026. https://www.hubifi.com/blog/unit-economics-saas-guide",
+    "parca": [
+     {
+      "pid": "p1igm7f21wgxmpo",
+      "metin": "HubiFi Header Logo\n\nSign in\n\nRequest a demo\n\nTalk with an accountant.\n\nHubiFi brand logo with dark blue letters and a yellow dot.\nProductIntegrationsHow it worksPricingCustomersEventsBlogAboutSign inGet a demo\n\nTalk to sales\n\n### Connect with us:\n\nThank you! Your submission has been received!\n\nOops!",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "sid": "w1v1gassadke66",
+    "tur": "web",
+    "baslik": "B2B SaaS Unit Economics Benchmarks — CPC, Trial Conversion, ARPA, Churn by Build Up Labs",
+    "url": "https://startuptools.builduplabs.com/saas-unit-economics-simulator/b2b-saas",
+    "site": "startuptools.builduplabs.com",
+    "tarih": "2025",
+    "apa": "startuptools.builduplabs.com. (2025). B2B SaaS Unit Economics Benchmarks — CPC, Trial Conversion, ARPA, Churn by Build Up Labs. Erişim tarihi: 28 Kasım 2026. https://startuptools.builduplabs.com/saas-unit-economics-simulator/b2b-saas",
+    "parca": [
+     {
+      "pid": "pfx9sai1ixs8dg",
+      "metin": "| Visitor → Trial  Share of landing-page visitors who start a free trial or equivalent opt-in signup. | 2–7.10%  Industry range: 2-5% average, top performers 10%+. Opt-in trials (no CC) 7.1% on paid traffic; opt-out (CC required) 2.2% on paid traffic. Lower bound reflects CC-required flows; upper",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   }
+  ]
+ }
+}
