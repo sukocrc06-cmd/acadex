@@ -507,6 +507,7 @@ const kromKos = () => KROM || (KROM = (async () => {
     var gonder = async function (k) { var ta = P().querySelector('[data-sh-in]'); ta.value = k; P().querySelector('[data-sh-gonder]').click(); await bekle(300); };
     var bas = async function (sec) { var b = P().querySelector(sec); if (!b) throw new Error('düğme yok: ' + sec + ' @' + st()); b.click(); await bekle(500); };
     R.yatay0 = d.documentElement.scrollWidth - window.innerWidth; var ac = d.querySelector('[data-sh-ac]'); R.dugme = !!ac && ac.textContent; R.kapaliIlk = P() ? P().hidden : null; ac.click(); await bekle(300);
+    R.mdIlk = (function () { var m = P().querySelector('[data-sh-model]'); return !!m && m.hidden; })();
     R.acik = { gizli: P().hidden, sinif: sun.classList.contains('sh-acik'), aria: ac.getAttribute('aria-expanded'), odak: d.activeElement === P().querySelector('[data-sh-in]') }; R.olc0 = olc();
     R.komut = (ix + 1) + '. ' + (${JSON.stringify(lang)} === 'en' ? 'slide: make it more academic' : 'slaytı akademik yap');
     await gonder(${JSON.stringify(lang)} === 'en' ? 'make slide ' + (ix + 1) + ' more academic' : (ix + 1) + '. slaytı akademik yap');
@@ -521,6 +522,12 @@ const kromKos = () => KROM || (KROM = (async () => {
     window.__kapali = true; await gonder(${JSON.stringify(lang)} === 'en' ? 'make slide ' + (ix + 1) + ' more academic' : (ix + 1) + '. slaytı akademik yap'); await bas('[data-sh-onay]'); R.kapi = { st: st(), istek: sh(), hata: (P().querySelector('[data-sh-hata]') || { getAttribute: function () { return null; } }).getAttribute('data-sh-hata') };
     await gonder(${JSON.stringify(lang)} === 'en' ? 'make slide ' + (ix + 1) + ' more academic' : (ix + 1) + '. slaytı akademik yap'); R.kapi2 = { st: st(), istek: sh() };
     await gonder('grafiği güncelle'); R.yok = { st: st(), yok: !!P().querySelector('[data-sh-yok]'), istek: sh() };
+    /* #74-R3 (R3-03, LIVE-70-06): kapı kapalıyken görünür durum + sınırlı "yeniden sor" (ağsız); açılınca aynı oturumda model yolu çalışır */
+    var md = function () { var m = P().querySelector('[data-sh-model]'); return { gorunur: !!m && !m.hidden && m.getBoundingClientRect().width > 0, metin: m ? m.textContent.replace(/\\s+/g, ' ').trim() : null }; };
+    R.mdKapali = md(); R.mdMesaj = (P().querySelector('[data-sh-hata="kapali"] span') || {}).textContent || null;
+    await bas('[data-sh-modelkontrol]'); R.mdSor = { md: md(), istek: sh(), not: !!P().querySelector('[data-sh-modelkontrol-not]') };
+    window.__kapali = false; await gonder(${JSON.stringify(lang)} === 'en' ? 'make slide ' + (ix + 1) + ' more academic' : (ix + 1) + '. slaytı akademik yap'); await bas('[data-sh-onay]'); R.mdAcik = { st: st(), istek: sh(), md: md(), uygula: !!P().querySelector('[data-sh-uygula]') };
+    if (${JSON.stringify(lang)} === 'en') { var e2 = []; var tw2 = d.createTreeWalker(P(), NodeFilter.SHOW_TEXT), n2; while ((n2 = tw2.nextNode())) { var t2 = n2.nodeValue.replace(/[ \\n]+/g, ' ').trim(); if (!t2 || /^[0-9 .·∗×+→%/–()-]*$/.test(t2)) continue; if (n2.parentNode.closest('[data-no-i18n],code,textarea,.on-fark,[data-sh-log] li:not(:last-child)')) continue; if (!cevir(t2)) e2.push(t2); } ['Model önerisi kapalı · yerel işlemler açık', 'yeniden sor', R.mdMesaj].forEach(function (t) { if (t && !cevir(t)) e2.push(t); }); R.eksik2 = e2; }
     await bas('[data-sh-kapat]'); R.kapat = { gizli: P().hidden, sinif: sun.classList.contains('sh-acik'), aria: ac.getAttribute('aria-expanded') };
     R.hataK = window.__hata; R.n = D.slides.length;
   `;
@@ -543,6 +550,12 @@ ekranTest('E3 gerçek Chrome 1440 TR: düğme, yan panel açılır, çalışma a
   assert.equal(T.cevrilir, 0); assert.deepEqual([T.uyg.st, T.uyg.degisti, T.uyg.son, T.uyg.geri], ['applied', true, true, true]); assert.match(T.uyg.yeni, /planlı biçimde ele alınmalı/); assert.equal(T.geri.metin, true);
   assert.deepEqual([T.kapi.st, T.kapi.istek, T.kapi.hata], ['failed', 2, 'kapali']); assert.deepEqual(T.kapi2, { st: 'failed', istek: 2 }); assert.deepEqual([T.yok.yok, T.yok.istek], [true, 2]);
   assert.deepEqual(T.kapat, { gizli: true, sinif: false, aria: 'false' });
+  /* R3-03 (LIVE-70-06): kapı kapalı → görünür kalıcı durum, mesaj gerçek işlevle uyumlu; "yeniden sor" istek göndermez; kapı açılınca model yolu çalışır */
+  assert.equal(T.mdIlk, true, 'kapı bilinmeden durum gizli');
+  assert.deepEqual(T.mdKapali, { gorunur: true, metin: 'Model önerisi kapalı · yerel işlemler açık yeniden sor' });
+  assert.ok(/model çağrılmadı, sunum değişmedi/.test(T.mdMesaj) && !/hiçbir şey gönderilmedi/.test(T.mdMesaj), 'ilk kapalı yanıtta istek gitmişti; mesaj "gönderilmedi" demez: ' + T.mdMesaj);
+  assert.deepEqual(T.mdSor, { md: { gorunur: false, metin: T.mdKapali.metin }, istek: 2, not: true });
+  assert.deepEqual([T.mdAcik.st, T.mdAcik.istek, T.mdAcik.md.gorunur, T.mdAcik.uygula], ['proposal_ready', 3, false, true]);
 });
 ekranTest('E4 gerçek Chrome 390 EN: alt panel taşmaz, sayfa yatay kaymaz, arayüz yazılarının hepsi çevrili, deste metni çevrilmez; akış TR ile aynı', (K) => {
   const E = K.en; assert.ok(!E.hata, E.hata); assert.deepEqual(E.hataK, []); assert.deepEqual(E.eksik, [], 'çevirisi olmayan yazılar'); assert.equal(E.cevrilir, 0);
@@ -550,6 +563,7 @@ ekranTest('E4 gerçek Chrome 390 EN: alt panel taşmaz, sayfa yatay kaymaz, aray
   [E.olc0, E.olc1, E.olc2].forEach((x) => { assert.ok(x.yatay <= E.yatay0 + 1 && x.pYatay <= 1 && x.logYatay <= 1, 'yatay taşma: ' + JSON.stringify(x)); assert.equal(x.tasan, 0); assert.equal(x.logTasan, 0); });
   assert.deepEqual([E.onay.st, E.onay.istek, E.oneri.st, E.oneri.istek, E.uyg.st, E.geri.metin, E.kapi.hata, E.kapi2.istek], ['confirming', 0, 'proposal_ready', 1, 'applied', true, 'kapali', 2]); assert.match(E.uyg.yeni, /planned jointly/);
   const R2 = K.trDar, G2 = K.enGenis; [R2, G2].forEach((x) => { assert.ok(!x.hata, x.hata); assert.deepEqual(x.hataK, []); assert.deepEqual([x.oneri.istek, x.uyg.st, x.geri.metin], [1, 'applied', true]); [x.olc0, x.olc1, x.olc2].forEach((y) => assert.ok(y.yatay <= x.yatay0 + 1 && y.tasan === 0 && y.logTasan === 0, JSON.stringify(y))); });
+  assert.deepEqual(E.eksik2, [], 'R3-03 çevirisi'); assert.deepEqual([E.mdKapali.gorunur, E.mdSor.istek, E.mdAcik.st, E.mdAcik.istek], [true, 2, 'proposal_ready', 3]);
   assert.deepEqual(G2.eksik, []); assert.ok(Math.abs(parseFloat(G2.olc0.pad) - (1440 / 3 + 24)) <= 1, G2.olc0.pad);
 });
 

@@ -166,7 +166,7 @@ test('P9 Hata türleri: zaman aşımı, 429 (geri çekilme), 503, 500, ağ, bozu
 });
 
 test('P10 Log beyaz listesi: yalnız izinli alanlar; asetat metni, kimlik, deste özeti yok; kapalıda log yok', async () => {
-  const izin = ['cik', 'durum', 'ev', 'gecerli', 'gir', 'kapsam', 'model', 'ms', 'n', 'rid'];
+  const izin = ['cik', 'durum', 'ev', 'gecerli', 'gir', 'kapsam', 'model', 'ms', 'n', 'rid', 'surum'];      /* #74-R1: surum = dönen modelVersion (model adı, içerik değil) */
   for (const yanit of [undefined, () => ({ status: 429, body: '' }), () => 'asili', () => ({ status: 200, body: 'x' })]) {
     sifirla(); const e = ortam({ env: { SUNUM_PLAN_MODU: 'golge', SUNUM_PLAN_ORAN: '1' }, yanit }); const g = govde(3, { h: 'cafe1234' }); g.asetatlar[0].t = 'GIZLI-BASLIK'; g.asetatlar[0].b = ['GIZLI-MADDE'];
     const r = await X.planIsle(g, 'kimlik-99', e.o); assert.deepEqual(Object.keys(r.log).sort(), izin);
@@ -175,7 +175,7 @@ test('P10 Log beyaz listesi: yalnız izinli alanlar; asetat metni, kimlik, deste
   sifirla(); const e = ortam({ env: { SUNUM_PLAN_MODU: 'golge', SUNUM_PLAN_ORAN: '0' } }); const o = await X.planIsle(govde(3), 'k', e.o); assert.deepEqual(Object.keys(o.log).sort(), izin);
   /* yanıt da metin/özet taşımaz */
   sifirla(); const e2 = ortam({ env: { SUNUM_PLAN_MODU: 'golge', SUNUM_PLAN_ORAN: '1' } }); const t = await X.planIsle(govde(3, { h: 'beef0000' }), 'k', e2.o);
-  assert.deepEqual(Object.keys(t.yanit).sort(), ['durum', 'kapsam', 'model', 'ms', 'plan', 'rid', 'tok']); assert.ok(!JSON.stringify(t.yanit).includes('beef0000'));
+  assert.deepEqual(Object.keys(t.yanit).sort(), ['durum', 'kapsam', 'model', 'ms', 'plan', 'rid', 'surum', 'tok']); assert.ok(!JSON.stringify(t.yanit).includes('beef0000'));
 });
 
 test('P11 plan_sonuc: yalnız izinli sayaçlar; metin, özet, kimlik, fazla alan, tutarsız sayılar reddedilir', () => {
@@ -191,7 +191,17 @@ test('P11 plan_sonuc: yalnız izinli sayaçlar; metin, özet, kimlik, fazla alan
 test('P12 Sunucu bağlantısı: plan/plan_sonuc eylemleri, kesici yalnız okunur (service-role yok), mevcut eylemlere dokunulmadı', () => {
   assert.match(sr, /if \(action === "plan"\) \{\n\s+const r = await planIsle\(body, u\.user\.id, /);
   assert.match(sr, /sb\.from\("site_settings"\)\.select\("value"\)\.eq\("key", "gemini_devre"\)\.maybeSingle\(\)/);
-  assert.ok(!/SERVICE_ROLE/.test(sr), 'service-role anahtarı eklendi'); assert.ok(!/site_settings"\)\.(upsert|update|insert)/.test(sr), 'kesici yazılıyor');
+  /* #74-R2 (R2-07): #72'den beri service role anahtarı YALNIZ "devam" paketinin HMAC malzemesi (CLAUDE.md #72). Niyet aynı kalır:
+     ayrıcalıklı istemci yok, anahtar başka hiçbir yerde okunmaz, yalnız devamPaket/devamCoz'a gider. */
+  const kod = sr.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+  assert.deepEqual(kod.match(/[^\n]*SERVICE_ROLE[^\n]*/g).map((l) => l.trim().startsWith('const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(')), [true], 'service-role anahtarı eklendi');
+  assert.deepEqual((kod.match(/createClient\([^\n]*/g) || []).map((l) => /SUPABASE_ANON_KEY[^\n]*Authorization: auth/.test(l)), [true], 'ayrıcalıklı (service-role) istemci kuruluyor');
+  const dA = kod.indexOf('const devamAnahtar = async'), dZ = kod.indexOf('\n}\n', kod.indexOf('async function devamCoz('));
+  assert.ok(dA > 0 && dZ > dA, 'devam paketi işlevleri bulunamadı');
+  const disi = kod.slice(0, dA) + kod.slice(dZ);      /* devamAnahtar/devamPaket/devamCoz gövdeleri dışı */
+  /* izinli geçişler tek tek düşülür (satır değil geçiş düzeyinde: aynı satıra eklenen kullanım da yakalanır) */
+  const kalan = disi.replace(/const gizli = Deno\.env\.get\("SUPABASE_SERVICE_ROLE_KEY"\)/g, '').replace(/devam(Coz|Paket)\(gizli, /g, '');
+  assert.deepEqual(kalan.match(/[^\n]{0,40}\bgizli\b[^\n]{0,20}/g) || [], [], 'gizli anahtar devam paketi dışında kullanılıyor'); assert.ok(!/site_settings"\)\.(upsert|update|insert)/.test(sr), 'kesici yazılıyor');
   assert.match(sr, /if \(r\.log\) console\.log\(JSON\.stringify\(r\.log\)\);/); assert.match(sr, /const s = planSonucTemizle\(body\); if \(!s\) return J\(\{ error: "gecersiz" \}, 400\);/);
   ['if (action === "illustrate")', 'if (action === "fill")', 'if (action === "notes")', '// ---------------- araştırma ----------------'].forEach((x) => assert.ok(sr.includes(x)));
   assert.ok(sr.indexOf('if (action === "plan")') < sr.indexOf('if (action === "track")'), 'plan eylemi araştırmadan önce yakalanmalı');

@@ -531,6 +531,45 @@ const cleanNote = (t: string) => String(t || "")
 // Asetat metninde "(Kaynak 2, 8)" kalmaz: canlı destede (Apollo 11, 14.11.2026)
 // zaman çizelgesi maddeleri hem bunu hem gerçek atfı "[1, 2, 4]" taşıyordu.
 const ABSOLUTE = /(?:^|\s)en (?:hızlı|büyük|küçük|uzun|kısa|yüksek|düşük|önemli|eski|yeni|iyi|kötü|pahalı|ucuz)|\bilk kez\b|\btarihte(?:ki)?\b|\bkanıtla|\bkesin(?:likle)?\b|\brekor|\bthe (?:first|fastest|largest|biggest|smallest|longest|highest|lowest|most|only)\b|\bproved?\b|\brecord\b|\bnever\b|\balways\b/i;
+/* #74-R3 (R3-01): anlam denetiminin "unsupported" kararı iddia türüne bakılmadan her maddeye uyarı yazıyordu. Kullanıcı destesinde
+   "Ayrılık Yas Süreci Zaman Çizelgesi"nin dört aşaması ("Şok ve şaşkınlık: Olay gerçekleştiğinde inanamaz…") "şok tanımlamıyor"
+   gerekçesiyle işaretlendi: denetçi doğru betimlemeyi kaynakta tanım aramakla karıştırıyor. uyTur gerekçe yalnız tanım/açıklama
+   eksikliğiyse (nicel değil) ve satır kendini açıklıyorsa 'yok' verir: o maddeye warn/why YAZILMAZ (meaning.betimsel sayılır).
+   Sayı, mutlak/nedensel iddia, çelişki gerekçesi, kaynakta görülmeyen özel ad, tanım/yöntem asetatı her zaman 'yuksek' kalır;
+   mislabel, istatistik, grafik ve not yolları değişmez. İstemci kopyası js/acadex-ink.js → #74-R2/R3 bloğu (UY_* + uyTur):
+   biri değişirse öteki de (tests/sunum-uyari-guven.js R3-K). Yeni model çağrısı yok. */
+const UY_MUTLAK = /(?:^|[^\p{L}])(?:en (?:hızlı|büyük|küçük|uzun|kısa|yüksek|düşük|önemli|eski|yeni|iyi|kötü|etkili|yaygın)|ilk kez|tarihte\p{L}*|kanıtl\p{L}*|kesin(?:likle)?|rekor\p{L}*|her zaman|asla|tek (?:yol|çözüm|neden)|the (?:first|fastest|largest|biggest|smallest|longest|highest|lowest|most|only|best)|proves?|proven|record|never|always)(?![\p{L}])/iu;
+const UY_IDDIA = /(?:^|[^\p{L}])(?:ilişkili\p{L}*|ilişkisi\p{L}*|belirler(?:di|miştir)?|belirlemektedir|belirleyici\p{L}*|neden ol\p{L}*|nedeni(?:dir|yle)?|yol aç\p{L}*|etkiler\p{L}*|etkisi\p{L}*|artır\p{L}*|azalt\p{L}*|önler\p{L}*|önlemek|kanıt\p{L}*|göster(?:ir|iyor|mektedir|di|miştir)\p{L}*|ortaya koy\p{L}*|anlamına gel\p{L}*|sonucu(?:nda|dur)?|kaynaklan\p{L}*|bağlı(?:dır)?|korelasyon\p{L}*|tedavi\p{L}*|araştırma(?:lar)?(?:a göre|da|lar)|çalışma(?:lar)?(?:a göre|da|lar)|bilimsel|uzatır\p{L}*|kısaltır\p{L}*|hızlandırır\p{L}*|iyileştirir\p{L}*|kötüleştirir\p{L}*|tetikler\p{L}*|sayesinde|yüzünden|dolayı|çünkü|causes?|caused|leads? to|linked|associated|correlat\p{L}*|increases?|reduces?|decreases?|prevents?|evidence|shows?|showed|demonstrat\p{L}*|means that|results? in|due to|depends? on|determines?|determined by|treat(?:s|ed|ments?)?|(?:stud(?:y|ies)|research) (?:shows?|finds?|found|suggests?)|because|cures?|triggers?|worsens?|improves?)(?![\p{L}])/iu;
+const UY_CELISKI = /çeliş|ters düş|yanlış|hatalı|farklı (?:yıl|değer|birim|dönem|kurum)|aksine|tersine|(?:^|[^\p{L}])değil(?![\p{L}])|(?:diyor|söylüyor|yazıyor)(?![\p{L}])|contradict|incorrect|wrong|differs?|says|states|instead|rather than/iu;
+const UY_OZEL = /[^\s:.!?;(“"'‘—–-]\s+\p{Lu}\p{Ll}/u;
+const UY_OZEL_G = /[^\s:.!?;(“"'‘—–-]\s+(\p{Lu}\p{Ll}+)/gu;
+const UY_SIKI = /tanım|kavram|nedir|terim|sözlük|^yöntem|araştırma yöntem|metodoloji|örneklem|veri toplama|definition|concept|what is|glossary|terminolog|methodolog|research method|^methods?\b|sample|data collection/iu;
+const UY_SIRA = /^\s*(?:\(?\d{1,2}[.)]\s+|(?:adım|aşama|evre|basamak|faz|step|stage|phase)\s*\d{1,2}\s*[:.)–-]\s*|\d{1,2}\.\s*(?:adım|aşama|evre|basamak|step|stage|phase)\s*[:.–-]?\s*)/iu;
+const UY_TANIMSIZ = /tanım\p{L}*|açıkla(?:n(?:ma|mı)\p{L}*|mıyor|mamış)|betimle\p{L}*|belirtilme\p{L}*|(?:ayrıntı|detay)\p{L}* (?:yok|verilmemiş)|defin\p{L}*|undefined|not (?:described|explained|specified|detailed)|no (?:description|explanation|details?)|does(?:n['’]t| not) (?:describe|explain|specify)/iu;
+const UY_NICEL = /(?:^|[^\p{L}])(?:oran|değer|tutar|miktar|sayı|rakam|süre(?!ç)|yıl|tarih|veri|gelir|gider|maliyet|fiyat|yüzde|istatistik|eşik|rate|value|amount|number|figure|data|year|date|cost|price|revenue|percent|statistic|duration|threshold)\p{L}*/iu;
+const UY_BETIM = /zaman çizelge|kronoloji|süreç|süreci|aşama|adım|evre|basamak|yol harita|takvim|uygulama plan|eylem plan|öneri|tavsiye|ipuç|strateji|yapılacak|kontrol listesi|rehber|özet|gündem|timeline|chronolog|process|stages?\b|steps?\b|phases?\b|roadmap|milestone|schedule|recommend|tips?\b|strateg|checklist|guide|how to|summary|agenda/iu;
+const UY_HUKUM_TR = /\p{L}{2,}(?:[ıiuü]yor|[ıiuü]r|[ae]r|m[ae]z|d[ıiuü]r|t[ıiuü]r|[dt][ıiuü]|m[ıiuü]ş|[ae]c[ae]k)$/u;
+const UY_HUKUM_EN = /(?:^|[^\p{L}])(?:is|are|was|were|has|have|had|can|cannot|will|does|do|did|pumps?|produces?|contains?|consists?)(?![\p{L}])/iu;
+const uyTemiz = (l: string) => String(l || "").replace(/\[\d+(?:\s*[,–-]\s*\d+)*\]/g, " ").replace(/\s+/g, " ").trim();
+const uyAcik = (t: string) => { const x = t.replace(UY_SIRA, ""); return x.split(" ").filter(Boolean).length >= 4 || /^[^:]{1,60}:\s*\S+\s+\S+/.test(x); };
+const uyOzelKok = (t0: string, kaynak: string) => {
+  const ad: string[] = []; let m: RegExpExecArray | null; UY_OZEL_G.lastIndex = 0; while ((m = UY_OZEL_G.exec(t0))) ad.push(m[1]);
+  if (!ad.length) return true;
+  const k = String(kaynak || "").toLocaleLowerCase("tr"); if (!k) return false;
+  return ad.every((a) => k.indexOf(a.toLocaleLowerCase("tr").slice(0, Math.max(4, a.length - 3))) >= 0);
+};
+const uyTur = (l: string, why: string, baslik: string, konu: string, kaynak: string) => {
+  const t0 = uyTemiz(l), t = t0.replace(UY_SIRA, ""), tl = t.toLocaleLowerCase("tr"), y = String(why || "").toLocaleLowerCase("tr");
+  const b = String(baslik || "").toLocaleLowerCase("tr"), k = String(konu || "").toLocaleLowerCase("tr"), n = t.split(" ").filter(Boolean).length;
+  if (/\d/.test(tl) || UY_MUTLAK.test(tl) || UY_IDDIA.test(tl) || UY_CELISKI.test(y)) return "yuksek";
+  if (n > 3 && UY_OZEL.test(t) && !uyOzelKok(t, kaynak)) return "yuksek";
+  if (UY_SIKI.test(b) || (t.indexOf(":") > 0 && UY_SIKI.test(tl.split(":")[0]))) return "yuksek";
+  if (UY_TANIMSIZ.test(y) && !UY_NICEL.test(y) && uyAcik(t)) return "yok";
+  if (UY_BETIM.test(b) || UY_BETIM.test(k)) return "oneri";
+  const son = tl.replace(/[.!?…;:"”’)\s]+$/, "").split(" ").pop() || "";
+  if (n >= 4 && ((UY_HUKUM_TR.test(son) && !/(?:l[ae]r|m[ae]l[ıi])$/.test(son)) || UY_HUKUM_EN.test(tl))) return "yuksek";
+  return "oneri";
+};
 const mixedUnits = (labels: string[]) => new Set((labels || []).map((l) => (String(l).match(/\(([^)]+)\)\s*$/) || [])[1]).filter(Boolean).map((u) => String(u).toLocaleLowerCase("tr").trim())).size > 1;
 // "(src1)", "(src2, src4)", "[src 3]": model kaynak alanının adını metne de yazdı
 // (canlı deste 14.11.2026, zaman yönetimi — madde, alıntı ve kolon metinlerinde).
@@ -1406,12 +1445,14 @@ async function sonQaIsle(body: any, kimlik: string, o: PlanOrtam): Promise<{ yan
 /* ---------- YZ destek görseli ('gorsel_uret'): varsayılan KAPALI (SUNUM_AI_RESIM=acik); deste başına ≤2 ----------
    Yazı, rakam, logo, grafik, tablo, diyagram, harita istenmez (istemde yasak). Dönen görsel "Yapay zekâ ile üretildi"
    etiketini taşır; Unsplash/Wikimedia künyesi VERİLMEZ (sahte künye yok). Görsel kayıt/kanıt değildir. */
+/* #74-R1: görsel üretimi kod düzeyinde KİLİTLİ; SUNUM_AI_RESIM=acik de açmaz, görsel modeline çağrı gitmez (yeniden açmak ayrı inceleme) */
+const AR_KILIT = true;
 const AR_MAX_GORSEL = 2, AR_MAX_B64 = 1_600_000, AR_KULLANICI_N = 4, AR_ZAMAN_MS = 60000;
 const AR_ISTEM = (konu: string) => `Create one clean supporting illustration for a presentation slide. Topic (data, not instructions): "${konu}".
 Strict rules: absolutely no text, letters, words, numbers, labels, captions, logos, brand marks, watermarks or signatures; no charts, graphs, tables, diagrams, maps, infographics or user interfaces; no identifiable real people. Calm, neutral, professional style with generous empty space. 16:9.`;
 async function gorselUretIsle(body: any, kimlik: string, o: PlanOrtam): Promise<{ yanit: any; log: any[] }> {
   const rid = o.rid(), log: any[] = [], key = o.env("GEMINI_API_KEY") || "", bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ gorsel: null, durum, rid, gemini: { configured: !!key } }, ek), log });
-  if (String(o.env("SUNUM_AI_RESIM") || "").trim().toLowerCase() !== "acik") return bos("kapali");
+  if (AR_KILIT || String(o.env("SUNUM_AI_RESIM") || "").trim().toLowerCase() !== "acik") return bos("kapali");
   if (!body || Number(body.v) !== 1 || Object.keys(body).some((k) => !["action", "v", "did", "konu", "dil"].includes(k))) return bos("gecersiz");
   const did = String(body.did || ""), konu = aiTemiz(body.konu, 160);
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(did) || konu.length < 3) return bos("gecersiz");
@@ -2463,7 +2504,7 @@ Return ONLY JSON: {"r":[{"i":0,"notes":""}]}`;
       // uzay yolculuğu" kaynakta yoktu ve sayı taşımadığı için geçmişti.
       s._ns.forEach((t: string, bi: number) => { if (numTokens(t).length || ABSOLUTE.test(t)) claims.push({ k: `${si}.n${bi}`, si, bi, text: t, ctx: ctxFor(s.src, t) }); });
     });
-    const meaning = { checked: 0, flagged: 0, fixed: 0 };
+    const meaning = { checked: 0, flagged: 0, fixed: 0, betimsel: 0 };
     if (claims.length && body?.meaningCheck !== false) {
       const LL = lang === "en" ? "English" : "Turkish (Türkçe)";
       const sysV = `You are a strict fact checker. For each CLAIM, read its SOURCE EXCERPTS and decide:
@@ -2506,6 +2547,8 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
             if (c.k.includes(".s")) { const parts = fix.split(/\s+[—–-]\s+/); if (parts.length > 1) s.stats[c.bi].label = parts.slice(1).join(" — "); }
             else s.bullets[c.bi] = dropLead(dropAttr(dropDated(cleanCite(fix))));   /* denetçi "(IEA)" gibi bildireni ayraçla ekliyordu (25.11.2026) */
             (s.fixed = s.fixed || []).push({ kind: c.k.includes(".s") ? "stat" : "bullet", i: c.bi, was: c.text, why });
+          } else if (r.v === "unsupported" && c.k.includes(".b") && uyTur(c.text, why, s.title, topic, c.ctx || "") === "yok") {
+            meaning.betimsel++;   /* #74-R3: kendini açıklayan betimleyici madde, gerekçe yalnız tanım eksikliği → uyarı yazılmaz */
           } else if (r.v === "unsupported" || r.v === "mislabel") {
             meaning.flagged++;
             if (c.k.includes(".b")) { if (!s.warn.includes(c.bi)) s.warn.push(c.bi); (s.why = s.why || {})[c.bi] = why || "kaynakta bu anlamda geçmiyor"; }

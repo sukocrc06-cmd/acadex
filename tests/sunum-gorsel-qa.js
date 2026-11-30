@@ -159,7 +159,7 @@ test('V6 Kullanıcı başına sınır (işlem örneği içi): 8 istek/10 dk, 9. 
 });
 
 test('V7 Log beyaz listesi ve sızıntı: yalnız sayı/durum alanları; görüntü, açıklama, kimlik, anahtar log ya da yanıtta yok; kapalıda log yok', async () => {
-  const ALAN = ['bayt', 'bulgu', 'cik', 'durum', 'ev', 'gir', 'model', 'ms', 'n', 'red', 'rid'];
+  const ALAN = ['bayt', 'bulgu', 'cik', 'durum', 'ev', 'gir', 'model', 'ms', 'n', 'red', 'rid', 'surum'];      /* #74-R1: surum = dönen modelVersion */
   for (const yanit of [undefined, () => ({ status: 429, body: 'x' }), () => 'asili', () => ({ status: 200, body: 'x' }), () => 'ag']) {
     sifirla(); const e = ortam({ yanit }); const r = await X.gorselIsle(govde(3), 'kullanici-kimligi-123', e.o);
     assert.ok(r.log, 'log yok'); assert.deepEqual(Object.keys(r.log).sort(), ALAN); assert.equal(r.log.ev, 'gorsel_qa');
@@ -254,8 +254,8 @@ test('V14 Kaynak kuralları: görsel blok yalnız okur (kayıt, dirty, düzenlem
   const m = P5B.slice(P5B.indexOf('\n')).match(yasak); assert.ok(!m, 'görsel blokta yasak: ' + (m && m[0]));
   const gov = P5B.slice(P5B.indexOf("fn('sunum-research', {"), P5B.indexOf('}, 60000);'));
   assert.ok(/action: 'gorsel_qa', v: 1, dil: gqDil\(\), asetatlar: p\.map\(function \(x\) \{ return \{ i: x\.i, tur: x\.tur, img: x\.img \}; \}\)/.test(gov), 'gövde yalnız i/tür/görüntü taşımalı');
-  assert.ok(ink.includes("        if (row.quality_report && row.quality_report !== d.quality) { var gq = gorselOzet(d); if (gq) row.quality_report.gorsel = gq; }\n"), 'kalıcı özet satırı');
-  assert.ok(ink.includes("k !== 'icerik' && k !== 'teknik' && k !== 'yol' && k !== 'gorsel') r[k] = q[k];"), 'teknikRapor gorsel\'i içerik saymamalı');
+  assert.ok(ink.includes("        if (row.quality_report && row.quality_report !== d.quality) { var gq = gorselOzet(d); if (gq) row.quality_report.gorsel = gq;\n"), 'kalıcı özet satırı');      /* #74-R1: aynı blokta sonqa da yazılır (sunum-sonqa-kalici) */
+  assert.ok(ink.includes("k !== 'icerik' && k !== 'teknik' && k !== 'yol' && k !== 'gorsel' && k !== 'sonqa') r[k] = q[k];"), 'teknikRapor gorsel\'i içerik saymamalı');
   assert.ok(/qk !== 'icerik' && qk !== 'teknik' && qk !== 'yol' && qk !== 'gorsel'(?: && qk !== '\w+')*\) qi\[qk\] = qq\[qk\];/.test(ink), 'fetchDeck gorsel\'i içerik kalitesine katmamalı');      /* #72-R1: ardından 'yayin' de dışlanır */
   const et = ink.slice(ink.indexOf('var etkinKalite = function'), ink.indexOf('\n  };', ink.indexOf('var etkinKalite = function')));
   assert.ok(et.length > 50 && !/gorsel/.test(et), 'etkin puan görsel denetime bağlanmamalı');

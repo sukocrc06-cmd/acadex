@@ -58,8 +58,10 @@ const kyNorm = new Function(ink.match(/  var kyNorm = function[^\n]+/)[0] + ';re
 const kunyeSahibi = new Function(ink.match(/  var kunyeSahibi = function[^\n]+/)[0] + ';return kunyeSahibi;')();
 const ANL = cut(ink, '  var qaKok = function', '  /* ---------- PHASE 6: BİRLEŞİK DENETİM');
 const QI = cut(ink, '  var qaIcerik = function (d) {', '  var qaTeknik = function');
+/* #74-R2 (R2-03): qaIcerik uyarı satırlarını uySatir/uyGuven ile sınıflar; kesit gerçek yolu taşımalı (yoksa ReferenceError) */
+const UY = cut(ink, '  /* #74-R2 (R2-03)', '  var uyIsaret = function');
 const qaYap = (bvVar) => new Function('arr', 'titleKey', 'titleOf', 'ICERIK', 'DECOR', 'kunyeSahibi', 'deckKey', 'kyNorm', 'idGuncel', 'kyKayit', 'kkGruplar', 'kkBulgu',
-  (bvVar ? cut(ink, '  var SA_KRITIK', '  var sayiAyarla') + BV : '') + ANL + QI + ';return qaIcerik;')(arr, titleKey, titleOf, ICERIK, { mark: 1, arrow: 1, rect: 1, ellipse: 1 }, kunyeSahibi, () => 'k', kyNorm, (r) => !!(r && r.kontrol && r.kontrol.guncel), () => ({}), () => ({}), () => {});      /* #52 nitelik bulguları bu dosyanın konusu değil */
+  (bvVar ? cut(ink, '  var SA_KRITIK', '  var sayiAyarla') + BV : '') + 'var deck = null;' + UY + ANL + QI + ';return qaIcerik;')(arr, titleKey, titleOf, ICERIK, { mark: 1, arrow: 1, rect: 1, ellipse: 1 }, kunyeSahibi, () => 'k', kyNorm, (r) => !!(r && r.kontrol && r.kontrol.guncel), () => ({}), () => ({}), () => {});      /* #52 nitelik bulguları bu dosyanın konusu değil */
 const qaIcerik = qaYap(true), qaIcerik0 = qaYap(false);
 
 /* sunucudan gelen yanıtı makeOutline'ın araştırma kolundaki sırayla işler (ağ yok) */

@@ -48,6 +48,10 @@ const NEEDED = [
   'escapeHtml', 'normalizeWorkedSteps', 'splitStepCalc', 'prettyCalc', 'splitCalcChain',
   'sadeKatexKomutu', 'mathDelimRe', 'renderMathInText', 'renderWorkedStepHtml', 'acikVurgu', 'OZET_KISALTMA_RE', 'summaryParagraphs', 'inlineMath', 'inlineMarkdown',
   'stripInlineMarkdown',
+  // renderMathInText 31.10.2026'dan beri ayiracsiz LaTeX'i once ciplakLatexSar ile sariyor (footnote-rendering.js ayni listeyi tasiyor).
+  'LATEX_KOMUTLARI', 'LATEX_KOMUT_RE', 'latexJetonMu', 'latexJetonlari', 'ciplakLatexSarParca', 'ciplakLatexSar',
+  // para korumasi (31.10.2026): renderMathInText paraGibi'ye soruyor.
+  'MATEMATIK_YAPISI_RE', 'paraGibi',
   'PDF_TYPE', 'drawPdfSectionHeader',
   // mermaidToSteps iki gecise cikti (09.10.2026); desenleri artik modul
   // seviyesinde duruyor ve onlarsiz fonksiyon ReferenceError verir.
@@ -738,15 +742,17 @@ test('Tablolar/Grafikler/Diyagramlar ayni baslik dilini kullanir', () => {
      "dort etiket denetlendi" izlenimi veriyordu, oysa TEK etiket
      denetleniyordu. Yeni bir duz bolum eklenirse de hicbir sey kontrol
      edilmezdi. Dongu kaldirildi, uc etiket tek tek araniyor. */
-  for (const desen of [
-    /drawPlainSectionHeader\('TABLOLAR'/,
-    /drawPlainSectionHeader\('GRAF[İI]KLER'/,
-    /drawPlainSectionHeader\('D[İI]YAGRAMLAR'/
-  ]) {
+  /* #74-R2 (R2-07): R72 Ingilizce etiketlerinden beri basliklar sozlukten (E.tablolar …) gelir; uc bolum yine duz
+     baslikla cizilir, etiket metni sozlukte TR/EN buyuk harfle denetlenir (eski desen sabit dizgi ariyordu → bayat). */
+  for (const k of ['tablolar', 'grafikler', 'diyagramlar']) {
+    const desen = new RegExp('drawPlainSectionHeader\\(E\\.' + k + '\\b');
     assert.ok(desen.test(govde), `duz bolum basligi bulunamadi: ${desen}`);
   }
-  assert.ok(/drawPlainSectionHeader\('TABLOLAR'/.test(govde), 'Tablolar etiketi buyuk harf degil');
-  assert.ok(/drawPlainSectionHeader\('D[İI]YAGRAMLAR'/.test(govde), 'Diyagramlar etiketi buyuk harf degil');
+  for (const [dil, bek] of [['tr', ['TABLOLAR', 'GRAFİKLER', 'DİYAGRAMLAR']], ['en', ['TABLES', 'CHARTS', 'DIAGRAMS']]]) {
+    const blok = SRC.replace(/\r\n/g, '\n').match(new RegExp('\\n  ' + dil + ': \\{[^\\n]*'));
+    assert.ok(blok, dil + ' etiket sozlugu bulunamadi');
+    ['tablolar', 'grafikler', 'diyagramlar'].forEach((k, i) => assert.ok(blok[0].includes(k + ": '" + bek[i] + "'"), dil + '.' + k + ' buyuk harf ' + bek[i] + ' degil'));
+  }
 });
 
 test('tipografik kademeler birbirinden ayri', () => {

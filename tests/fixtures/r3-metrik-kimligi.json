@@ -1,0 +1,18 @@
+{
+  "_aciklama": "#74-R3 (R3-04) davranış fixture'ı. Taban deste: tests/fixtures/benchmark-v1-qa.json → '11' (gerçek V1 benchmark çıktısı, değiştirilmez). Her vaka asetat 5'in 'Satın alma oranı' satırını (taban satır) verilen metinle değiştirir; 'kaynak' alanı varsa kaynak parçaları da değişir. Beklenen yalnız METRIC_SOURCE_MISMATCH'in varlığıdır. Kural genel: kullanıcı hunisinin ara aşama paydalı oranı, kaynağın oturum/ziyaret paydalı genel metrik adıyla ve paydası söylenmeden yazılırsa. Sayı ya da benchmark kimliği koda yazılmaz; vakaların bir kısmı başka oranlarla ve İngilizceyle sınar. Fixture'ın geçmesi gerçek yeni üretimin başarısı DEĞİLDİR.",
+  "taban": { "dosya": "benchmark-v1-qa.json", "anahtar": "11", "asetat": 5, "satir": "Satın alma oranı: %70,6 (3.600/5.100). [6]" },
+  "vakalar": [
+    { "ad": "P1 gerçek benchmark satırı (aşama oranı genel metrik adıyla)", "satir": null, "beklenen": true },
+    { "ad": "P2 aynı oran, atıfsız", "satir": "Satın alma oranı: %70,6 (3.600/5.100).", "beklenen": true },
+    { "ad": "P3 başka ara aşama (sepet → ödeme) genel 'dönüşüm oranı' adıyla", "satir": "Dönüşüm oranı %60 (5.100/8.500).", "beklenen": true },
+    { "ad": "P4 İngilizce etiket", "satir": "Purchase rate: 70.6% (3,600/5,100).", "beklenen": true },
+    { "ad": "N1 payda adlandırılmış (ödeme başlangıcından satın almaya)", "satir": "Ödeme başlangıcından satın almaya dönüşüm: %70,6 (3.600/5.100).", "beklenen": false },
+    { "ad": "N2 toplam oran oturum paydalı (kaynağın metriğiyle aynı kimlik)", "satir": "Satın alma oranı: %3,6 (3.600/100.000).", "beklenen": false },
+    { "ad": "N3 ara aşama oranı ama genel metrik adı yok", "satir": "Ödeme adımını tamamlayanların payı %70,6.", "beklenen": false },
+    { "ad": "N4 adlandırılmış aşama (sepetten ödemeye)", "satir": "Sepetten ödemeye dönüşüm oranı %60 (5.100/8.500).", "beklenen": false },
+    { "ad": "N5 kaynaklarda payda tanımı yok", "satir": null, "kaynak": "yok", "beklenen": false },
+    { "ad": "N6 destede kaynak yok", "satir": null, "kaynak": "bos", "beklenen": false },
+    { "ad": "N7 eski künye: aşama adları yok, satır 'X'ten Y'ye' diyor", "satir": "Ödeme başlangıcından satın almaya dönüşüm oranı %70,6.", "kunye": "adsiz", "beklenen": false },
+    { "ad": "P5 eski künye: aşama adları yok, payda söylenmemiş", "satir": null, "kunye": "adsiz", "beklenen": true }
+  ]
+}

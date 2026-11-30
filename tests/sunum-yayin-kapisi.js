@@ -540,7 +540,7 @@ test('G6 (R1 madde 1, canlı kalıcılık turunda bulundu) başlık değişince 
   assert.equal(y.durum, 'needs_review', 'aynı deste nesnesi, yeni başlık: önbellekten eski karar dönmemeli'); assert.deepEqual(y.kod.p1, ['USER_PROHIBITION_IGNORED']);
   assert.match(ink, /d\.butunluk \|\| null, tb, d\.title \|\| '', d\.lang \|\| ''(?:, typeof fqImza === 'function' \? fqImza\(d\) : '')?\]\)/);      /* #74: son QA imzası da anahtarda */
   /* fetchDeck: quality_report.yayin her açılışta yeniden hesaplanır; d.quality'ye kopyalanırsa kayıt öncesi/sonrası içerik raporu farklı olur */
-  assert.match(ink, /qk !== 'icerik' && qk !== 'teknik' && qk !== 'yol' && qk !== 'gorsel' && qk !== 'yayin'\) qi\[qk\] = qq\[qk\];/);
+  assert.match(ink, /qk !== 'icerik' && qk !== 'teknik' && qk !== 'yol' && qk !== 'gorsel' && qk !== 'yayin' && qk !== 'sonqa'\) qi\[qk\] = qq\[qk\];/);
 });
 
 test('G5 (EN) yayın açıklamasının her parçası İngilizce sözlükte: çevirici (js/acadex-i18n.js look) " · " parçalarını, {#} ve {*} kalıplarını aynı kuralla çözer; pencerede kodlar <code> içinde', () => {

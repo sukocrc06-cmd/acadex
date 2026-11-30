@@ -6469,6 +6469,8 @@ body.axu-on #pomodoro-widget-container,body.axu-on #acadia-widget-container,body
 :is(#acadexsunum-view.axu,#axu-layer) .ly-diagram{background:linear-gradient(#0D1838,#0D1838) 8% 16%/40% 4px,linear-gradient(#DCE6FF,#DCE6FF) 14% 66%/20% 26%,linear-gradient(#2F6BFF,#2F6BFF) 34% 64%/14% 2px,linear-gradient(#DCE6FF,#DCE6FF) 50% 66%/20% 26%,linear-gradient(#2F6BFF,#2F6BFF) 70% 64%/14% 2px,linear-gradient(#DCE6FF,#DCE6FF) 86% 66%/20% 26%,#F4F6FA}
 :is(#acadexsunum-view.axu,#axu-layer) .ly-refs{background:linear-gradient(#0D1838,#0D1838) 8% 16%/36% 4px,repeating-linear-gradient(transparent 0 6px,#AEB7CC 6px 7.5px) 50% 78%/84% 52%,#F4F6FA}
 :is(#acadexsunum-view.axu,#axu-layer) [data-stage] .sx-el li.warn{overflow-wrap:anywhere}
+/* #74-R2: düşük güvenli anlam denetimi işareti; etiket yok, yalnız düzenleyicide silik noktalı çizgi + ipucu (title) */
+:is(#acadexsunum-view.axu,#axu-layer) [data-stage] .sx-el .warn-o{text-decoration:underline dotted rgba(180,120,31,.55);text-decoration-thickness:1px;text-underline-offset:5px;cursor:help;overflow-wrap:anywhere}
 /* aşama 3: prova koçu */
 :is(#acadexsunum-view.axu,#axu-layer) .sx-rh-mic{white-space:nowrap}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-rh-mic[aria-pressed=true]{background:#C9483B;border-color:#C9483B;color:#fff}

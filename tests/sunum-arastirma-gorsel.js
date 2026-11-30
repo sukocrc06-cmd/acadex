@@ -69,7 +69,8 @@ test('ARAŞTIRMA: modele kaynağın başı değil, konuyla örtüşen paragrafla
   assert.match(sr, /pickPassages\(s\.text, keys, per\) \|\| s\.snippet/, 'yazar hâlâ kaynağın ilk karakterlerini okuyor');
   assert.ok(!sr.includes('s.text.slice(0, 900)'), 'eski "ilk 900 karakter" kesimi duruyor');
   // Yedek model yarı bütçeyle denenir: aynı isteği yinelemek token sınırını aşmaz.
-  assert.match(sr, /"openai\/gpt-oss-20b", sys, `TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n` \+ srcBlock\(9000\)/, 'yedek deneme aynı büyük istekle gidiyor');
+  /* #74-R2 (R2-07): #72/#73'ten beri blok sabit 9000 değil, token bütçesiyle (`tokB`) kesilir; yedek yine en çok 9000 harf */
+  assert.match(sr, /"openai\/gpt-oss-20b", sys, bas \+ srcBlock\(Math\.min\(blok, 9000\), tokB\)/, 'yedek deneme aynı büyük istekle gidiyor');
 });
 
 test('YAZAR: dolu not, gerçek giriş ve sonuç, asetat başına görsel ipucu', () => {
@@ -278,9 +279,13 @@ test('TOKEN BÜTÇESİ: anlam denetimi ve büyük model sınıra takılmaz (14.1
      (70 iddia × 1100 karakter) Groq'un dakikada 8000 token sınırını aştı ve o
      destede HİÇBİR iddia denetlenmedi ("%85 enflasyon (2023)" yanlış yılla
      geçti). Aynı logda yazar da 8282 token ile 413 alıp küçük modele düşmüştü. */
-  assert.match(sr, /srcBlock\(13000\);/, 'yazarın kaynak bloğu 8000 token sınırını aşıyor');
+  /* #74-R2 (R2-07): #73'ten beri sabit 13000 harf yerine token bütçesi: hedef GQ_TOK_HEDEF < GQ_TPM (8000), sığmazsa çağrısız too_large */
+  assert.match(sr, /const GQ_TPM = 8000, GQ_TOK_HEDEF = (\d+)/, 'yazarın kaynak bloğu 8000 token sınırını aşıyor');
+  assert.ok(+sr.match(/GQ_TOK_HEDEF = (\d+)/)[1] < 8000, 'yazarın token hedefi 8000 sınırını aşıyor');
+  assert.match(sr, /if \(tokB <= 0 \|\| !srcBlock\(blok, tokB\)\) return devamYanit\("too_large"/, 'bütçeye sığmayan blok yine gönderiliyor');
   assert.ok(!/srcBlock\(18000\)/.test(sr), '18 bin karakterlik blok geri gelmiş');
-  assert.match(sr, /if \(!g\.ok && g\.status === 413\) g = await groq\(gKey, "openai\/gpt-oss-120b"/, '413\'te büyük model küçük blokla yeniden denenmiyor');
+  /* #72/#73: 413'te büyük model gqKucult'un küçülttüğü blokla bir kez yeniden denenir */
+  assert.match(sr, /blok = nb; tokB = yeni\.tok; gqSay\+\+; g = await groq\(gKey, "openai\/gpt-oss-120b", sys, bas \+ srcBlock\(blok, tokB\)/, '413\'te büyük model küçük blokla yeniden denenmiyor');
   assert.match(sr, /let payload = pack\(10000\);/, 'denetim yükü karakter bütçesiyle kesilmiyor');
   assert.match(sr, /payload = pack\(4500\);/, 'yedek model yarım yükle denenmiyor');
   assert.match(sr, /source: c\.ctx\.slice\(0, 420\)/, 'iddia başına kaynak parçası kısaltılmıyor');
@@ -723,7 +728,8 @@ test('ÇEŞİTLİLİK 14.11: her türün en az 3-4 hâli, aynı aile art arda ge
   assert.equal(uyarEs('Store of value: Accepted as a claim on future purchasing power', 'Accepted as a claim on future purchasing power'), true, 'kolondaki açıklama uyarılı maddeyle eşleşmiyor');
   assert.equal(uyarEs('Store of value: Accepted as a claim', 'Store'), false, 'kısa terim uyarılı sayılmamalı');
   assert.match(ink, /else if \(e\.type === 't' && !e\.dz && e\.text\) \{ var w0 = wl\.filter\(function \(w\) \{ return uyarEs\(w, e\.text\); \}\)\[0\];/, 'uyarı kart yazısına taşınmıyor');
-  assert.match(ink, /if \(e\.type === 't' && e\.warn && e\.warn\.indexOf\(e\.text\) >= 0\) \{ var wy0 = /, 'kart yazısında uyarı çizilmiyor');
+  /* #74-R2 (R2-04): uyarı işareti yalnız düzenleyicide çizilir (sunum/PDF/PPTX'e sızmaz) → koşulun başında `edit &&`; işaret uyIsaret ile */
+  assert.match(ink, /if \(edit && e\.type === 't' && e\.warn && e\.warn\.indexOf\(e\.text\) >= 0\) \{ var wy0 = [^\n]*return uyIsaret\('span', e\.text, /, 'kart yazısında uyarı çizilmiyor');
   /* CANLI DESTE 14.11 (kanın fizyolojik özellikleri): 14 listenin 9'u tek cümle
      kutusuyla (v6) basıldı. Sebep zincirdi: akış kontrolü dört maddelik, 420+
      karakterlik listeye "kalabalık" dedi, "ikiye böl" iki maddelik çiftler üretti,
