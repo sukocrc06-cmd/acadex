@@ -12,6 +12,14 @@
      Eşleyici Vercel'in kendisi değildir; .gitignore kök kalıp alt kümesini uygular. Canlı etki yalnız deploy sonrası
      (eski dosya adresleri 404) doğrulanır; bu test deploy etmez.
 
+   #75 (01.12.2026): canlı barındırıcı Vercel DEĞİL, Cloudflare Pages (server: cloudflare, .html → 308, _redirects işliyor);
+     .vercelignore orada etkisiz kaldı ve iç dosyalar 200 dönüyordu. Pages, dosya var olsa da _redirects kuralını önce uygular.
+       R1 git'teki her iç dosya bir _redirects kuralıyla kapanır (yeni DEPLOY-*.md eklenirse kural da eklenmeli)
+       R2 uygulama dosyası, lisans ve yayındaki sayfaların başvurduğu hiçbir dosya yönlendirilmez
+       R3 kural biçimi Pages sınırları içinde (kod, yıldız yalnız sonda "/*", dinamik ≤100, statik ≤2000, /kids kuralı korunur)
+       RM mutasyon: /tests/*, /supabase/* ya da /CLAUDE.md satırı silinirse R1 düşer
+     Eşleyici Pages'in alt kümesidir (tam yol ya da "/x/*" öneki, adres kodlanmış); canlı etki yalnız push sonrası doğrulanır.
+
    Çalıştırma:  node tests/vercel-kapsam.js
    ========================================================================== */
 'use strict';
@@ -79,6 +87,58 @@ test('M mutasyon: /tests/ ya da /supabase/ satırı silinirse iç dosya yayına 
     const K = KURAL.split('\n').filter((s) => s.trim() !== sil).join('\n'); assert.notEqual(K, KURAL, 'mutasyon uygulanmadı: ' + sil);
     const D = eleyici(K); assert.ok(DOSYA.filter((p) => !D(p)).some((p) => IC.some((r) => r.test(p))), 'mutasyon yakalanmadı: ' + sil);
   }
+});
+
+/* ======================= R · Cloudflare Pages _redirects (#75) ======================= */
+const YON = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').replace(/\r\n/g, '\n');
+const yonKural = (k) => satirlar(k).map((s) => s.split(/\s+/)).map(([kay, hedef, kod]) => ({ kay, hedef, kod: kod || '302' }));
+const yonEsle = (k) => { const R = yonKural(k).filter((r) => r.hedef === '/').map((r) => r.kay.endsWith('/*') ? ((u) => u.startsWith(r.kay.slice(0, -1))) : ((u) => u === r.kay));
+  return (p) => { const u = '/' + encodeURI(p); return R.some((f) => f(u)); }; };
+const KAPAT = yonEsle(YON);
+const IC_CF = IC.concat([/^\.vercelignore$/]);
+test('R1 Cloudflare: git\'teki her iç dosya _redirects ile kapanır (tests, fixture, sunucu kaynağı, göç, iç belge, araç, ekran görüntüsü)', () => {
+  const acik = DOSYA.filter((p) => IC_CF.some((r) => r.test(p)) && !KAPAT(p));
+  assert.deepEqual(acik, [], 'Pages\'te açık kalan iç dosya');
+  for (const p of ['CLAUDE.md', 'tests/fixtures/r5-huni.json', 'supabase/functions/sunum-research/index.ts', 'tools/push-anahtar.html', '.github/workflows/deploy-exam-functions.yml', 'Claude outputs/login_shot3.png', 'Yeni Metin Belgesi.txt', 'DEPLOY-SINAV-FAZ0.md'])
+    assert.ok(DOSYA.includes(p) && KAPAT(p), p);
+  assert.ok(DOSYA.some((p) => /^supabase\/migrations\/.+\.sql$/.test(p) && KAPAT(p)), 'göç');
+});
+test('R2 Cloudflare: uygulama dosyaları, lisanslar ve sayfaların başvurduğu dosyalar yönlendirilmez', () => {
+  for (const p of ['index.html', 'dashboard.html', 'acadex-sunum.html', 'js/acadex-ink.js', 'css/acadex-ink.css', 'js/i18n-en.js', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'kids/index.html', 'kids/sw.js', 'THIRD-PARTY-LICENSES.md', 'labs/anatomi/data/LISANS.txt'])
+    assert.ok(DOSYA.includes(p) && !KAPAT(p), 'yönlendirildi: ' + p);
+  for (const kok of ['js/', 'css/', 'kids/', 'labs/', 'assets/', 'formulo/', 'ingilizce/']) assert.deepEqual(DOSYA.filter((p) => p.startsWith(kok) && KAPAT(p)), [], kok);
+  const VAR = new Set(DOSYA), kirik = [];
+  for (const p of DOSYA.filter((x) => !KAPAT(x) && /\.html$|(^|\/)sw\.js$/.test(x))) {
+    const t = fs.readFileSync(path.join(ROOT, p), 'utf8'), dizin = path.posix.dirname(p);
+    for (const m of t.matchAll(/(?:src|href)\s*=\s*["']([^"'#?]+)/g)) { const r = m[1]; if (/^(?:[a-z]+:|\/\/|data:|mailto:|\$|\{)/i.test(r)) continue;
+      const h = path.posix.normalize(r.startsWith('/') ? r.slice(1) : path.posix.join(dizin, r)); if (VAR.has(h) && KAPAT(h)) kirik.push(p + ' → ' + h); }
+  }
+  assert.deepEqual(kirik, [], 'yayındaki sayfa yönlendirilen dosyaya başvuruyor');
+});
+test('R3 _redirects biçimi Pages sınırları içinde; /kids kuralı korunur', () => {
+  const K = yonKural(YON); assert.ok(K.length >= 20);
+  K.forEach((r) => { assert.ok(r.kay.startsWith('/') && r.hedef.startsWith('/'), r.kay); assert.ok(['301', '302', '303', '307', '308', '200'].includes(r.kod), 'kod: ' + r.kod);
+    assert.ok(!/\*/.test(r.kay.replace(/\/\*$/, '')), 'yıldız yalnız sonda: ' + r.kay); assert.ok(!/\s/.test(r.kay), r.kay); });
+  const din = K.filter((r) => /[*:]/.test(r.kay)).length; assert.ok(din <= 100 && K.length - din <= 2000, 'Pages kural sınırı');
+  assert.ok(K.some((r) => r.kay === '/kids' && r.hedef === '/kids/' && r.kod === '301'), '/kids kuralı');
+  assert.equal(new Set(K.map((r) => r.kay)).size, K.length, 'yinelenen kaynak');
+});
+test('RM mutasyon: /tests/*, /supabase/* ya da /CLAUDE.md satırı silinirse iç dosya açıkta kalır (R1 yakalar)', () => {
+  for (const sil of ['/tests/*', '/supabase/*', '/CLAUDE.md']) {
+    const K = YON.split('\n').filter((s) => s.trim().split(/\s+/)[0] !== sil).join('\n'); assert.notEqual(K, YON, 'mutasyon uygulanmadı: ' + sil);
+    const E = yonEsle(K); assert.ok(DOSYA.some((p) => IC_CF.some((r) => r.test(p)) && !E(p)), 'mutasyon yakalanmadı: ' + sil);
+  }
+});
+
+/* P · paketleyici (tools/cloudflare-paketle.js): Pages derleme komutu ayarlanınca dist/ yalnız bunları taşır */
+const PAKET = fs.readFileSync(path.join(ROOT, 'tools/cloudflare-paketle.js'), 'utf8').replace(/\r\n/g, '\n');
+const paketDisari = (src) => new Function(src.match(/const DISARI = [\s\S]*?\n(?=\nfs\.rmSync)/)[0] + '\nreturn disariMi;')();
+test('P paketleyici: iç dosyalar dist\'e girmez, lisans ve uygulama girer; mutasyon (lisans kuralı silinirse düşer)', () => {
+  const D = paketDisari(PAKET), giren = (p) => !D(p.split('/')[0]);
+  assert.deepEqual(DOSYA.filter((p) => IC_CF.some((r) => r.test(p)) && giren(p)), [], 'dist\'e giren iç dosya');
+  for (const p of ['THIRD-PARTY-LICENSES.md', 'index.html', 'js/acadex-ink.js', '_headers', '_redirects', 'kids/index.html']) assert.ok(giren(p), 'girmedi: ' + p);
+  for (const ad of ['.env', '.env.local', '.claude', '.vscode', 'deno.lock', 'CLAUDE.md']) assert.ok(D(ad), 'girdi: ' + ad);
+  const M = paketDisari(PAKET.replace("!KALIR.has(ad) && ", '')); assert.ok(M('THIRD-PARTY-LICENSES.md'), 'mutasyon uygulanmadı');
 });
 
 summary();

@@ -113,7 +113,7 @@ test('C2 fixture konuları tek şablona yığılmaz (Pitch tekrarı onarımı)',
 /* ========================================================================== D–E. sunucu (her test kendi örneği) */
 const SRV_JS = ts.transpileModule(srv, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
 const DILIM = ['PLAN_MODEL', 'PLAN_UC', 'PLAN_GERI_MS', 'planDurum', 'GQ_TUR', 'GQ_MAX_IMG', 'gqJpegBoyut', 'gqDurum', 'ID_MODEL', 'AI_MODEL', 'AI_KILIT', 'aiModel', 'AI_YON', 'aiYonlendir', 'aiDurum',
-  'aiGeride', 'aiTemiz', 'aiLog', 'gmCagir', 'aiGroq', 'FQ_KODLAR', 'FQ_METIN', 'FQ_GORUNTU', 'FQ_PROFIL', 'FQ_ONEM', 'FQ_MAX_ASETAT', 'FQ_MAX_BULGU', 'FQ_AILE', 'FQ_KOKEN', 'FQ_NIYET', 'FQ_GUVEN_ESIK', 'FQ_YONERGE2', 'FQ_SISTEM', 'FQ_YEDEK', 'FQ_ALAN', 'FQ_ALAN2', 'fqSayiDizi', 'fqDizgi', 'fqDizgiDizi', 'fqVeriTemizle', 'fqNiyetTemizle', 'fqIstekTemizle',
+  'aiGeride', 'aiTemiz', 'aiLog', 'gmCagir', 'aiGroq', 'FQ_KODLAR', 'FQ_METIN', 'FQ_GORUNTU', 'FQ_PROFIL', 'FQ_ONEM', 'FQ_MAX_ASETAT', 'FQ_MAX_TOK', 'FQ_MAX_BULGU', 'FQ_AILE', 'FQ_KOKEN', 'FQ_NIYET', 'FQ_GUVEN_ESIK', 'FQ_YONERGE2', 'FQ_SISTEM', 'FQ_YEDEK', 'FQ_ALAN', 'FQ_ALAN2', 'fqSayiDizi', 'fqDizgi', 'fqDizgiDizi', 'fqKokenGecerli', 'fqVeriTemizle', 'fqNiyetTemizle', 'FQ_ETIKET_YOK', 'fqEtiketYok', 'UY_MUTLAK', 'UY_IDDIA', 'UY_CELISKI', 'UY_OZEL', 'UY_OZEL_G', 'UY_SIKI', 'UY_SIRA', 'UY_TANIMSIZ', 'UY_NICEL', 'UY_BETIM', 'UY_HUKUM_TR', 'UY_HUKUM_EN', 'uyTemiz', 'uyAcik', 'uyOzelKok', 'uyTur', 'fqIstekTemizle',
   'fqManifest', 'fqDogrula', 'fqGozlem', 'sonQaIsle', 'AR_MAX_GORSEL', 'AR_KILIT', 'AR_ISTEM', 'gorselUretIsle'];
 const DONUS = DILIM.concat(['ID_UC', 'ID_ZAMAN_MS', 'FQ_MAX_TOPLAM', 'FQ_DESTE_N', 'FQ_KULLANICI_N', 'FQ_GROQ_BAYT', 'AR_MAX_B64']);
 const sunucu = (kilitAcik) => new Function(DILIM.map((n) => sliceDeclaration(SRV_JS, n)).join('\n\n').replace(/const AR_KILIT = true;/, kilitAcik ? 'const AR_KILIT = false;' : 'const AR_KILIT = true;') +'\nreturn { ' + DONUS.join(', ') + ' };')();
@@ -148,12 +148,12 @@ test('D1 yönlendirici: yazım Groq\'ta, son QA Gemini\'de, hesap/atıf/sayım J
 });
 test('D2 model yapılandırması tek yerde; ortam değişkeniyle yalnız gemini-* adı geçer; düşünme düzeyi göreve göre', () => {
   const S = sunucu();
-  assert.equal(S.aiModel('son_qa', () => undefined).model, S.AI_MODEL.son_qa.model); assert.equal(S.aiModel('son_qa', () => undefined).dusun, 'low');
+  assert.equal(S.aiModel('son_qa', () => undefined).model, S.AI_MODEL.son_qa.model); assert.equal(S.aiModel('son_qa', () => undefined).dusun, 'medium', '#75: low canlıda hiç düşünmedi (thoughtsTokenCount yok), #11 0/4');
   assert.equal(S.AI_MODEL.son_qa.model, S.PLAN_MODEL, 'son QA bu yüzeyde ölçülmüş modelde (Phase 5, RPD 500); tam Flash RPD 20 özetle ortak');
   /* #74-R1: son_qa/plan/gorsel_qa tek modele kilitli; çelişen ortam değişkeni kullanılmaz, uyuşmazlık bildirilir */
   for (const rol of ['son_qa', 'plan', 'gorsel_qa']) {
     const m = S.aiModel(rol, (k) => (k === 'SUNUM_AI_' + rol.toUpperCase() + '_MODEL' ? 'gemini-9-pro' : undefined));
-    assert.equal(m.model, 'gemini-3.5-flash-lite', rol); assert.equal(m.dusun, 'low', rol); assert.equal(m.uyusmaz, true, rol);
+    assert.equal(m.model, 'gemini-3.5-flash-lite', rol); assert.equal(m.dusun, rol === 'son_qa' ? 'medium' : 'low', rol); assert.equal(m.uyusmaz, true, rol);
     assert.equal(S.aiModel(rol, () => 'gemini-3.5-flash-lite').uyusmaz, false, rol); assert.equal(S.aiModel(rol, () => undefined).uyusmaz, false, rol);
   }
   assert.equal(S.PLAN_MODEL, 'gemini-3.5-flash-lite'); assert.deepEqual(S.AI_KILIT.slice().sort(), ['gorsel_qa', 'plan', 'son_qa']);
@@ -169,7 +169,8 @@ test('E1 Gemini tamam: tek çağrı, x-goog-api-key başlığında; yanıtta yal
   assert.equal(r.yanit.model, 'gemini-3.5-flash-lite', 'seçilen model'); assert.equal(r.yanit.surum, SURUM, 'dönen modelVersion ayrı'); assert.deepEqual(r.yanit.secim, { model: 'gemini-3.5-flash-lite', uyusmaz: false });
   assert.match(f.govde[0].url, /\/models\/gemini-3\.5-flash-lite:generateContent/, 'istek adresindeki model');
   assert.equal(r.yanit.son_qa.bulgular.length, 1); assert.equal(r.yanit.son_qa.profil, 'veri'); assert.equal(r.yanit.son_qa.kapsam[0].durum, 'missing');
-  assert.equal(f.govde[0].g.generationConfig.thinkingConfig.thinkingLevel, 'low'); assert.equal(f.govde[0].g.contents[0].parts.filter((p) => p.inlineData).length, 2, 'yalnız görüntülü asetatlar');
+  assert.equal(f.govde[0].g.generationConfig.thinkingConfig.thinkingLevel, 'medium');
+  assert.equal(f.govde[0].g.generationConfig.maxOutputTokens, 6000, '#75: çıkış sınırı düşünme tokenlarını da kapsar; 3000 medium için dar'); assert.equal(f.govde[0].g.contents[0].parts.filter((p) => p.inlineData).length, 2, 'yalnız görüntülü asetatlar');
   assert.equal(r.log.length, 2, 'sağlayıcı satırı + #74-R5 gözlem satırı'); const l = r.log[0];
   { const g = r.log[1]; assert.equal(g.ev, 'son_qa'); assert.match(g.ham_h, /^[0-9a-f]{16}$/); assert.equal(g.yeniden_deneme, 0); assert.equal(g.yedek, 0); assert.equal(g.bulgu, 1);
     assert.ok(Array.isArray(g.ham_kod) && g.ham_kod.every((k) => /^[A-Z_]{1,40}@\d+$/.test(k)), 'ham kod yalnız KOD@asetat'); assert.ok(!/Satış|Gelir|sınırlılık|data:image|base64/.test(JSON.stringify(g)), 'gözlemde içerik/görüntü yok'); }
@@ -395,7 +396,7 @@ test('R1 tamam koşu temiz özeti d.sonqa\'ya yazar: durum, seçilen model, mode
   await C.sonQa(false); const y = d.sonqa; assert.ok(y, 'özet yazılmadı');
   assert.deepEqual(Object.keys(y).sort(), ['bulgu', 'durum', 'gk', 'h', 'kapsam', 'kip', 'metinYalniz', 'model', 'profil', 'saglayici', 'soz', 'surum', 't', 'tok', 'v']);
   assert.deepEqual(y.gk, { alindi: 3 }, '#74-R5 (R5-04): görsel kapsam yalnız durum → sayı');
-  assert.equal(y.v, 1); assert.equal(y.soz, 3, '#74-R5 sözleşme'); assert.equal(y.kip, 'butunlesik'); assert.equal(y.durum, 'tamam'); assert.equal(y.model, 'gemini-3.5-flash-lite'); assert.equal(y.surum, SURUM); assert.equal(y.saglayici, 'gemini');
+  assert.equal(y.v, 1); assert.equal(y.soz, 4, '#75 sözleşme (öğe kökeni, etiket sütunu, kırpma, known)'); assert.equal(y.kip, 'butunlesik'); assert.equal(y.durum, 'tamam'); assert.equal(y.model, 'gemini-3.5-flash-lite'); assert.equal(y.surum, SURUM); assert.equal(y.saglayici, 'gemini');
   assert.ok(!Number.isNaN(Date.parse(y.t))); assert.equal(y.h, C.fqAnahtar(d)); assert.match(y.h, /^[0-9a-f]{1,8}:\d{1,8}$/, 'sunucu h biçimi');
   assert.deepEqual(y.bulgu, [['2', 'AI_TITLE_MISMATCH', 'warning', null].map((v, i) => (i === 0 ? 2 : v)), [2, 'AI_CLAIM_UNSUPPORTED', 'info', 'w1'], [null, 'AI_SECTION_UNCOVERED', 'warning', null]]);
   assert.deepEqual(y.kapsam, [[0, 'missing', null], [1, 'covered', 3]], 'bölüm adı değil sıra'); assert.deepEqual(y.tok, { gir: 1500, cik: 300, dusun: 120, top: 1920 });
@@ -416,7 +417,7 @@ test('R2 yeniden yükleme (JSON gidiş-dönüşü, yeni bellek): aynı bulgu kü
 });
 test('R3 yüklenen özet yeniden süzülür: bozuk sürüm/durum/h, bilinmeyen kod, error/critical, asetat dışı, >30 atılır; model bulgusu P0 olamaz', () => {
   const d = ornekDeste(), C = kurIstemci({ deck: d, fn: async () => null, anahtar: anahtarGercek }), h = C.fqAnahtar(d);
-  const oz = (ek) => Object.assign({ v: 1, soz: 3, durum: 'tamam', h, model: 'gemini-3.5-flash-lite', bulgu: [[2, 'AI_TITLE_MISMATCH', 'warning', null]] }, ek);
+  const oz = (ek) => Object.assign({ v: 1, soz: 4, durum: 'tamam', h, model: 'gemini-3.5-flash-lite', bulgu: [[2, 'AI_TITLE_MISMATCH', 'warning', null]] }, ek);
   d.sonqa = oz(); assert.equal(C.sonQaBulgu(d).length, 1);
   for (const [ad, ek] of [['v', { v: 2 }], ['soz (eski sözleşme, R5 öncesi)', { soz: 2 }], ['soz yok (R1–R4 özeti)', { soz: undefined }], ['durum', { durum: 'kota' }], ['h', { h: 'ffff:1' }], ['bulgu', { bulgu: 'x' }], ['dizi', null]]) { d.sonqa = ek === null ? [] : oz(ek); assert.deepEqual(C.sonQaBulgu(d), [], ad); assert.equal(C.fqImza(d), '', ad); }
   d.sonqa = oz({ bulgu: [[2, 'AI_TITLE_MISMATCH', 'error', null], [2, 'AI_FOO', 'warning', null], [9, 'AI_OVERLAP', 'warning', null], [0, 'AI_OVERLAP', 'info', null], ['2', 'AI_OVERLAP', 'info', null], [2, 'SECTION_DROPPED', 'warning', null], [3, 'AI_OVERLAP', 'critical', null], 'x', [1, 'AI_OVERLAP', 'info', null]] });
@@ -605,8 +606,8 @@ test('R2-05b modele gitmeyen değişiklikte otomatik koşu çağrı yapmaz; mode
 });
 test('R2-05c sözleşme ve model sürümü: FQ_SOZ artınca eski özet kullanılmaz; kilitli modelden başka Gemini modelinin özeti kullanılmaz; FQ_MODEL = sunucu PLAN_MODEL', async () => {
   const S = sunucu(), d = desteK(), C1 = kurIstemci({ deck: d, fn: kopru(S, sahte(() => R_BULGU)), h2c: true, anahtar: gaGercek }); await C1.sonQa(false); assert.ok(C1.fqKayitli(d));
-  assert.match(IST, /var FQ_SOZ = 3, FQ_MODEL = 'gemini-3\.5-flash-lite';/);
-  const C3 = kurIstemci({ deck: d, fn: async () => null, anahtar: gaGercek, ist: IST.replace('var FQ_SOZ = 3,', 'var FQ_SOZ = 4,') }); assert.notEqual(C3.fqAnahtar(d), C1.fqAnahtar(d)); assert.equal(C3.fqKayitli(d), null, 'sözleşme sürümü');
+  assert.match(IST, /var FQ_SOZ = 4, FQ_MODEL = 'gemini-3\.5-flash-lite';/);
+  const C3 = kurIstemci({ deck: d, fn: async () => null, anahtar: gaGercek, ist: IST.replace('var FQ_SOZ = 4,', 'var FQ_SOZ = 5,') }); assert.notEqual(C3.fqAnahtar(d), C1.fqAnahtar(d)); assert.equal(C3.fqKayitli(d), null, 'sözleşme sürümü');
   assert.equal(new RegExp('const PLAN_MODEL = "' + 'gemini-3.5-flash-lite'.replace(/\./g, '\\.') + '";').test(srv), true, 'FQ_MODEL sunucu kilidiyle aynı');
   const y = JSON.parse(JSON.stringify(d.sonqa)), C = kurIstemci({ deck: d, fn: async () => { throw new Error('çağrı yok'); }, anahtar: gaGercek });      /* yeni bellek: yalnız kayıtlı özet */
   for (const [m, sag, gecerli] of [['gemini-3.5-flash', 'gemini', false], ['gemini-2.5-pro', 'gemini', false], [null, 'gemini', false], ['gemini-3.5-flash-lite', 'gemini', true], ['llama-3.3-70b-versatile', 'groq', true]]) {
@@ -877,8 +878,8 @@ test('S1 yeni konular: orijinal #25/#11/#03 konularından farklı; her vakanın 
     assert.ok(F.vakalar.some((v) => !v.beklenen.length), ad + ' en az bir karşı örnek');
     F.vakalar.forEach((v) => {
       assert.deepEqual(kodlar(r5Denetle(r5Deste(F, v))).sort(), v.beklenen.slice().sort(), v.ad);
-      /* NOTES_UNSUPPORTED_CLAIM ailesiz (bilinen sınır): bütünleşik kipte bilinen bulgu olarak gitmez, not kapsamı deterministik kalır; not metni x.not ile gider (S4) */
-      v.beklenen.forEach((k) => assert.equal(Object.prototype.hasOwnProperty.call(C.FQ_AILE, k.split('@')[0]), k.split('@')[0] !== 'NOTES_UNSUPPORTED_CLAIM', k + ' FQ_AILE eşlemesi'));
+      /* #75 (§11.5): NOTES_UNSUPPORTED_CLAIM de aileli (bütünleşik kipte bilinen bulgu olarak gider); bütün beklenen kodların ailesi var */
+      v.beklenen.forEach((k) => assert.ok(Object.prototype.hasOwnProperty.call(C.FQ_AILE, k.split('@')[0]), k + ' FQ_AILE eşlemesi'));
     });
   }
   assert.deepEqual([...new Set(R5F.huni.vakalar.flatMap((v) => v.beklenen))].sort(), ['METRIC_MISLABELED@3', 'METRIC_SOURCE_MISMATCH@2', 'REQUIRED_DATA_MISSING@2', 'SYNTHETIC_CITED@3'], '#11: eksik aşama, gelir adı, dış atıf, payda');
@@ -942,6 +943,123 @@ test('S5 mutasyonlar: taslak koruması, boş hücre → null eşlemesi, matris n
   assert.equal(as[0].sid, null, 'sid eşlemesi yoksa dış atıf kaynağa bağlanamaz');
   /* mutasyonsuz kaynak aynı sonuçları verir (mutasyon gerçekten etkili) */
   assert.deepEqual(kodlar(r5Denetle(r5Deste(F, M2))), []); assert.ok(tb().satirlar.flat().includes(null));
+});
+
+/* ========================================================================== M75. #75 (§11) yapılandırılmış girdi riskleri
+   (1) ilk sütun: başlıksız tabloda da etiket sütunu ayrılır, boş etiket ayrı sayılır (bosEtiket → empty_labels);
+   (2) kırpma: başlık/hücre/parça/istenen kırpması ve 24'ü aşan liste söylenir (fazla:N); (3) öğe kökeni: aynı asetatta gerçek ve sentetik öğe ayrı;
+   (4) aile + ayrıntı: aynı asetatta aynı aileden AYRI sorun yalnız "known":"new" + kanıtla kalır, bilinen bulguya başvuru tekrar sayılır;
+   (5) NOTES_UNSUPPORTED_CLAIM / NOTES_FACT_CONFLICT aileli. Ağ yok, taklit model. */
+const m75Govde = (g, ek) => Object.assign({ action: 'final_qa', v: 2, did: 'd75', h: 'abc75:1', dil: 'tr', asetatlar: JSON.parse(JSON.stringify(g.A)), kaynaklar: g.K, istenen: g.I, niyet: g.N, kip: 'butunlesik', bilinen: [], kesik: g.kesik }, ek || {});
+const m75Deste = () => ({ id: 'd75', slides: [{ lay: 'cover', els: [{ text: 'Kapak' }] },
+  { lay: 'content', els: [{ id: 'b1', type: 't', text: 'Karşılaştırma' }, { id: 'c1', type: 'chart', chart: { type: 'bar', labels: ['2023', '2024'], data: [12, 15], unit: '%', kaynak: 'kullanici' } },
+    { id: 't1', type: 'table', table: { headers: [], rows: [['', 'yüksek', 'orta'], ['Maliyet', '–', 'düşük'], ['Risk', 'orta', 'yüksek']] } }] }],
+  kaynaklar: [{ sid: 'w1', n: 1, parca: [{ pid: 'p1', metin: 'bir' }] }], butunluk: { sentetik: true } });
+const KB75 = 'var kbKimlik = function () { return [{ slide: 2, el: "c1", provenance: "synthetic" }, { slide: 2, el: "t1", provenance: "external" }, { slide: 2, el: "b1", provenance: "" }]; };';
+
+test('M75-1 ilk sütun: başlıksız tabloda etiket sütunu veri sayılmaz, boş etiket ayrı (bosEtiket); sunucu kabul eder, manifestte empty_labels; mutasyon yakalanır', () => {
+  const d = m75Deste(), C = kurIstemci({ deck: d }), tb = C.fqGirdi(d).A[1].veri.find((x) => x.t === 'tablo');
+  assert.equal(tb.bosEtiket, 1, 'ilk satırın etiketi boş'); assert.equal(tb.hucre, 6, 'veri hücresi = 3 satır × 2'); assert.equal(tb.bos, 1, 'yalnız "–" boş veri hücresi');
+  const S = sunucu(), tm = S.fqIstekTemizle(m75Govde(C.fqGirdi(d))); assert.ok(!tm.hata, 'sunucu kabul: ' + tm.hata);
+  const man = JSON.parse(S.fqManifest(tm.istek)); assert.equal(man.slides[1].data.find((x) => x.table).table.empty_labels, 1);
+  const bozuk = m75Govde(C.fqGirdi(d)); bozuk.asetatlar[1].veri.find((x) => x.t === 'tablo').bosEtiket = -1; assert.equal(S.fqIstekTemizle(bozuk).hata, 'veri');
+  const eski = m75Govde(C.fqGirdi(d)); delete eski.asetatlar[1].veri.find((x) => x.t === 'tablo').bosEtiket; assert.ok(!S.fqIstekTemizle(eski).hata, 'alanı göndermeyen istemci geçer');
+  const MUT = IST.replace('ilk = gen >= 2 ? 1 : 0', 'ilk = Hd.length >= 2 ? 1 : 0'); assert.notEqual(MUT, IST);
+  const tm2 = kurIstemci({ deck: d, ist: MUT }).fqGirdi(d).A[1].veri.find((x) => x.t === 'tablo'); assert.equal(tm2.bosEtiket, 0); assert.equal(tm2.hucre, 9, 'mutasyon: etiket sütunu veri sayılır');
+});
+test('M75-2 kırpma sessiz değil: uzun başlık/hücre (hucre:n), fazla parça (parca), 24 üstü liste fazla:N ile; sunucu kabul eder; mutasyon yakalanır', () => {
+  const d = m75Deste(); d.slides[1].els[2].table.headers = ['Ölçüt', 'Ç'.repeat(55), 'B']; d.kaynaklar[0].parca = [1, 2, 3, 4].map((i) => ({ pid: 'p' + i, metin: 'parça ' + i }));
+  const C = kurIstemci({ deck: d }), g = C.fqGirdi(d); assert.ok(g.kesik.includes('hucre:2'), 'başlık kırpması'); assert.ok(g.kesik.includes('parca'), 'parça kırpması'); assert.ok(!g.kesik.includes('hucre:1'));
+  const uzun = { id: 'd75b', slides: Array.from({ length: 14 }, (_, i) => ({ lay: 'content', els: [{ text: 'Uzun metin ' + i + ' ' + 'x'.repeat(720) }], notes: 'n'.repeat(260) })) };
+  const g2 = kurIstemci({ deck: uzun }).fqGirdi(uzun); assert.equal(g2.kesik.length, 24); assert.equal(g2.kesik[23], 'fazla:2', '1 asetat + 12 metin + 12 not = 25 → 23 + fazla:2');
+  assert.ok(!sunucu().fqIstekTemizle(m75Govde(g2, { kip: 'kor' })).hata, 'sunucu fazla:N biçimini kabul eder');
+  const MUT = IST.replace("if (kesik.length > 24) kesik = kesik.slice(0, 23).concat(['fazla:' + (kesik.length - 23)]);", 'kesik = kesik.slice(0, 24);'); assert.notEqual(MUT, IST);
+  assert.ok(!kurIstemci({ deck: uzun, ist: MUT }).fqGirdi(uzun).kesik.some((k) => /^fazla:/.test(k)), 'mutasyon: kayıp sessiz');
+});
+test('M75-3 öğe kökeni: aynı asetatta sentetik grafik ve dış kaynaklı tablo ayrı; asetat kökeni ikisini de taşır; sunucu öğe kökenini manifestte verir; geçersiz köken reddedilir', () => {
+  const d = m75Deste(), C = kurIstemci({ deck: d, ist: KB75 + IST }), x = C.fqGirdi(d).A[1];
+  assert.deepEqual(x.koken, ['sentetik', 'dis']); assert.deepEqual(x.veri.find((v) => v.t === 'grafik').koken, ['sentetik']); assert.deepEqual(x.veri.find((v) => v.t === 'tablo').koken, ['dis']);
+  const S = sunucu(), tm = S.fqIstekTemizle(m75Govde(C.fqGirdi(d))); assert.ok(!tm.hata, tm.hata);
+  const man = JSON.parse(S.fqManifest(tm.istek)).slides[1]; assert.deepEqual(man.data.map((v) => v.provenance), [['sentetik'], ['dis']]);
+  assert.match(S.FQ_SISTEM('tr', false, 2, 'butunlesik'), /applies to that element only/);
+  const b = m75Govde(C.fqGirdi(d)); b.asetatlar[1].veri[0].koken = ['gercek']; assert.equal(S.fqIstekTemizle(b).hata, 'veri');
+  const MUT = (KB75 + IST).replace('ekle(z.slide, FQ_KOKEN[z.provenance], z.el);', 'ekle(z.slide, FQ_KOKEN[z.provenance]);'); assert.notEqual(MUT, KB75 + IST);
+  assert.equal(kurIstemci({ deck: d, ist: MUT }).fqGirdi(d).A[1].veri.find((v) => v.t === 'tablo').koken, undefined, 'mutasyon: tablo kökeni kaybolur');
+});
+test('M75-4 aile + ayrıntı: başvurusuz aynı aile tekrar; "known":"new" + kanıt ayrı sorun olarak kalır; bilinen kimliğe başvuru (başka aile de) tekrar; bozuk/kör kipte known reddedilir; mutasyonlar', () => {
+  const S = sunucu(), d = m75Deste(), g = kurIstemci({ deck: d }).fqGirdi(d), ist = S.fqIstekTemizle(m75Govde(g, { bilinen: ['MATRIX_CELLS_EMPTY@2'] })).istek;
+  const f = (code, ek) => Object.assign({ code, severity: 'warning', slide: 2, sid: null, evidence: 'Ödeme sayfası aşaması hiçbir asetatta yok', confidence: 0.8, explanation: 'Gerekli veri eksik.', action: 'Ekle.' }, ek || {});
+  const ham = { v: 1, bulgular: [f('AI_DATA_MISSING'), f('AI_DATA_MISSING', { known: 'new' }), f('AI_METRIC_MISLABEL', { known: 'MATRIX_CELLS_EMPTY@2' }), f('AI_PROVENANCE_CONFLICT', { known: 'new', evidence: 'kısa' }),
+    f('AI_TITLE_MISMATCH', { known: 'bozuk kimlik' })], kapsam: [] };
+  const v = S.fqDogrula(ist, ham, true);
+  assert.deepEqual(v.bulgu.map((b) => b.code + '@' + b.slide), ['AI_DATA_MISSING@2', 'AI_PROVENANCE_CONFLICT@2'], 'ayrı sorun kalır; kısa kanıtlı "new" başka aile olduğu için kendi kuralıyla geçer');
+  assert.equal(v.tekrar, 2); assert.equal(v.ayri, 1); assert.equal(v.redNeden.known, 1);
+  assert.equal(S.fqDogrula(ist, { v: 1, bulgular: [f('AI_DATA_MISSING', { known: 'new', evidence: 'yok' })], kapsam: [] }, true).tekrar, 1, 'kanıtsız "new" aynı ailede tekrar');
+  const kor = S.fqIstekTemizle(m75Govde(g, { kip: 'kor' })).istek; assert.equal(S.fqDogrula(kor, { v: 1, bulgular: [f('AI_DATA_MISSING', { known: 'new' })], kapsam: [] }, true).redNeden.known, 1, 'kör kipte başvuru yok');
+  assert.match(S.FQ_SISTEM('tr', false, 2, 'butunlesik'), /"known": "new"/); assert.ok(!/"known"/.test(S.FQ_SISTEM('tr', false, 2, 'kor')), 'kör kip yönergesi known anmaz');
+  const yap = (a, b) => { const SRV2 = SRV_JS.replace(a, b); assert.notEqual(SRV2, SRV_JS, 'mutasyon noktası: ' + a.slice(0, 40)); return new Function(DILIM.map((n) => sliceDeclaration(SRV2, n)).join('\n\n') + '\nreturn { fqDogrula };')(); };
+  const M1 = yap('aile.has(code + "@" + sl) && !ayri)', 'aile.has(code + "@" + sl))');
+  assert.equal(M1.fqDogrula(ist, ham, true).bulgu.length, 1, 'mutasyon: ayrı sorun da tekrar sayılır (aynı aile ayrıntısı kaybolur)');
+  const M2 = yap('if (bilinenRef || (', 'if (false || (');
+  assert.ok(M2.fqDogrula(ist, ham, true).bulgu.some((b) => b.code === 'AI_METRIC_MISLABEL'), 'mutasyon: bilinen bulguya başvuru tekrar sayılmaz');
+});
+test('M75-5 not bulguları aileli: istemci ve sunucu FQ_AILE birebir; NOTES_UNSUPPORTED_CLAIM bütünleşik kipte bilinen bulgu olarak gider ve aynı ailedeki yineleme sayılmaz', () => {
+  const S = sunucu(), C = kurIstemci({ deck: ornekDeste() });
+  assert.deepEqual(Object.assign({}, C.FQ_AILE), Object.assign({}, S.FQ_AILE), 'istemci = sunucu');
+  assert.equal(C.FQ_AILE.NOTES_UNSUPPORTED_CLAIM, 'AI_PROVENANCE_CONFLICT'); assert.equal(C.FQ_AILE.NOTES_FACT_CONFLICT, 'AI_METRIC_MISLABEL');
+  const F = R5F.turev, dd = r5Deste(F, r5Vaka(F, 'T2'));
+  const bil = kurIstemci({ deck: dd, ist: 'var qaIcerik = function () { return { bulgu: [{ code: "NOTES_UNSUPPORTED_CLAIM", slide: 4 }, { code: "TEXT_OVERFLOW", slide: 4 }] }; };' + IST }).fqBilinen(dd);
+  assert.deepEqual(bil, ['NOTES_UNSUPPORTED_CLAIM@4'], 'aileli not bulgusu gider; ailesiz kod gitmez');
+  const g = kurIstemci({ deck: dd }).fqGirdi(dd), ist = S.fqIstekTemizle(m75Govde(g, { bilinen: bil, did: 'd75t' })).istek;
+  const v = S.fqDogrula(ist, { v: 1, bulgular: [{ code: 'AI_PROVENANCE_CONFLICT', severity: 'warning', slide: 4, sid: null, evidence: 'telefonla ulaşabileceğiniz', confidence: 0.8, explanation: 'Satıcı ağzı not.', action: 'Notu sınırla.' }], kapsam: [] }, true);
+  assert.equal(v.bulgu.length, 0); assert.equal(v.tekrar, 1);
+});
+
+/* §10 sentetik etiket yanlış pozitifi (canlı R5 #25/#11: kapakta yazılı etiket için model "etiket yok" dedi). Etiket varlığı deterministik (BV_SENT, görünür yazı);
+   etiketli asetatta "etiket yok/eksik" diyen model bulgusu düşer (etiket_var); etiketsiz asetatta ve başka köken sorunlarında kalır. */
+const BVS = ink.match(/  var BV_SENT = [^\n]*/)[0];
+const m75Sent = () => ({ id: 'd75s', butunluk: { sentetik: true }, slides: [{ lay: 'cover', els: [{ text: 'Kurgusal SaaS · Sentetik veri' }] },
+  { lay: 'content', els: [{ text: 'Gelir' }, { id: 'c1', type: 'chart', chart: { type: 'bar', labels: ['Q1', 'Q2'], data: [10, 12], kaynak: 'kullanici' } }] },
+  { lay: 'content', els: [{ text: 'Maliyet (kurgusal veri)' }] }], kaynaklar: [] });
+test('M75-6 sentetik etiket: etiketli asetatlar niyet.etiket ile gider; etiketli asetatta "etiket yok" düşer (TR/EN), etiketsizde ve başka köken sorununda kalır; gerçek veri destesinde liste yok; mutasyonlar', () => {
+  const d = m75Sent(), C = kurIstemci({ deck: d, ist: BVS + IST }), g = C.fqGirdi(d);
+  assert.deepEqual(g.N.etiket, [1, 3], 'kapak ve etiketli içerik asetatı; not sayılmaz');
+  const S = sunucu(), tm = S.fqIstekTemizle(m75Govde(g)); assert.ok(!tm.hata, tm.hata);
+  assert.deepEqual(JSON.parse(S.fqManifest(tm.istek)).intent.synthetic_label_visible_on, [1, 3]);
+  assert.match(S.FQ_SISTEM('tr', false, 2, 'butunlesik'), /synthetic_label_visible_on/);
+  const f = (slide, evidence, explanation) => ({ code: 'AI_PROVENANCE_CONFLICT', severity: 'warning', slide, sid: null, evidence, confidence: 0.8, explanation, action: 'Gözden geçir.' });
+  const ham = { v: 1, kapsam: [], bulgular: [
+    f(1, 'Kurgusal SaaS', 'The cover does not indicate that the figures are synthetic.'),
+    f(3, 'Maliyet', 'Sentetik veri etiketi yok.'),
+    f(2, 'Gelir Q1 10', 'Synthetic data label is missing on this data slide.'),
+    Object.assign(f(3, 'Maliyet [2]', 'Synthetic values are cited to an external source.'), { code: 'AI_METRIC_MISLABEL' })] };
+  const v = S.fqDogrula(tm.istek, ham, true);
+  assert.deepEqual(v.bulgu.map((b) => b.code + '@' + b.slide), ['AI_PROVENANCE_CONFLICT@2', 'AI_METRIC_MISLABEL@3']); assert.equal(v.redNeden.etiket_var, 2);
+  const gercek = m75Sent(); gercek.butunluk.sentetik = false; const gg = kurIstemci({ deck: gercek, ist: BVS + IST }).fqGirdi(gercek); assert.equal(gg.N.etiket, undefined);
+  const zorla = m75Govde(gg); zorla.niyet = Object.assign({}, zorla.niyet, { etiket: [1] }); const tz = S.fqIstekTemizle(zorla); assert.ok(!tz.hata); assert.deepEqual(tz.istek.niyet.etiket, [], 'sentetik olmayan destede liste yok sayılır');
+  for (const bad of [[0], [1, 1], ['1'], Array.from({ length: 25 }, (_, i) => i + 1)]) { const b = m75Govde(g); b.niyet = Object.assign({}, b.niyet, { etiket: bad }); assert.equal(S.fqIstekTemizle(b).hata, 'niyet', JSON.stringify(bad).slice(0, 20)); }
+  const MS = SRV_JS.replace('(istek.niyet.etiket || []).includes(sl)', 'false'); assert.notEqual(MS, SRV_JS);
+  const M1 = new Function(DILIM.map((n) => sliceDeclaration(MS, n)).join('\n\n') + '\nreturn { fqDogrula };')();
+  assert.equal(M1.fqDogrula(tm.istek, ham, true).bulgu.length, 4, 'mutasyon: etiketli asetattaki yanlış pozitif geri gelir');
+  const MI = IST.replace('E.length < 24 && BV_SENT.test(gvYazi(s))', 'false'); assert.notEqual(MI, IST);
+  assert.equal(kurIstemci({ deck: d, ist: BVS + MI }).fqGirdi(d).N.etiket, undefined, 'mutasyon: etiket listesi gitmez');
+});
+
+test('M75-7 §10 yas zaman çizelgesi: son QA\'da "şok/öfke tanımlamıyor" (TR/EN) yanlış pozitifi düşer (tanim); sayılı satır, tanım asetatı ve tanım dışı gerekçe kalır; mutasyon', () => {
+  const S = sunucu(), g = { A: [{ i: 1, tur: 'cover', baslik: 'Yas', metin: 'Yas' }, { i: 2, tur: 'content', baslik: 'Yas süreci: zaman çizelgesi', metin: 'Şok ve şaşkınlık: Olay gerçekleştiğinde inanamaz ve kafası karışır.' },
+    { i: 3, tur: 'content', baslik: 'Temel tanımlar', metin: 'Likidite: varlığın nakde çevrilme kolaylığı' }, { i: 4, tur: 'content', baslik: 'Churn', metin: 'Churn 2024 yılında %12 oldu' }],
+    K: [{ sid: 'w1', parca: ['Kübler-Ross beş evre tanımlar'] }], I: [], N: null, kesik: [] };
+  const ist = S.fqIstekTemizle(m75Govde(g)).istek;
+  const f = (slide, evidence, explanation) => ({ code: 'AI_CLAIM_UNSUPPORTED', severity: 'warning', slide, sid: null, evidence, confidence: 0.8, explanation, action: 'Tanım ekle.' });
+  const ham = { v: 1, kapsam: [], bulgular: [f(2, 'Şok ve şaşkınlık: Olay gerçekleştiğinde inanamaz ve kafası karışır.', 'şok tanımlamıyor'),
+    Object.assign(f(2, 'Shock and disbelief: the event feels unreal and confusing.', 'does not define shock'), { code: 'AI_FLOW_BREAK' }),
+    f(3, 'Likidite: varlığın nakde çevrilme kolaylığı', 'likiditeyi tanımlamıyor'), f(4, 'Churn 2024 yılında %12 oldu', 'churn tanımlanmamış'),
+    Object.assign(f(2, 'Şok ve şaşkınlık: Olay gerçekleştiğinde inanamaz ve kafası karışır.', 'Kaynakta bu evre için süre verilmiyor, satır kaynakla desteklenmiyor.'), { code: 'AI_MISLEADING_CONCLUSION' })] };
+  const v = S.fqDogrula(ist, ham, true);
+  assert.deepEqual(v.bulgu.map((b) => b.code + '@' + b.slide), ['AI_CLAIM_UNSUPPORTED@3', 'AI_CLAIM_UNSUPPORTED@4', 'AI_MISLEADING_CONCLUSION@2']); assert.equal(v.redNeden.tanim, 2);
+  const MS = SRV_JS.replace('uyTur(String(f.evidence || ""), String(f.explanation || ""), baslikOf(sl), "", kaynakMetin) === "yok"', 'false'); assert.notEqual(MS, SRV_JS);
+  const M1 = new Function(DILIM.map((n) => sliceDeclaration(MS, n)).join('\n\n') + '\nreturn { fqDogrula };')();
+  assert.equal(M1.fqDogrula(ist, ham, true).bulgu.length, 5, 'mutasyon: yas yanlış pozitifi geri gelir');
 });
 
 (async () => { await summary(); assert.equal(AG, 0, 'gerçek ağ çağrısı yapılmadı'); })();

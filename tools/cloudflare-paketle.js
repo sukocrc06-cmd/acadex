@@ -13,8 +13,10 @@ const KOK = path.join(__dirname, '..');
 const HEDEF = path.join(KOK, 'dist');
 /* yayına girmeyenler (kök düzeyinde ad) */
 const DISARI = new Set(['dist', 'node_modules', 'tests', 'supabase', 'tools', '.git', '.github', 'Claude outputs',
-  'package.json', 'package-lock.json', 'vercel.json', '.gitignore', '.gitattributes', '.vercelignore']);
-const disariMi = (ad) => DISARI.has(ad) || /\.(md|ps1)$/i.test(ad) || /^Yeni Metin Belgesi/i.test(ad);
+  'package.json', 'package-lock.json', 'vercel.json', '.gitignore', '.gitattributes', '.vercelignore', 'deno.lock', '.claude', '.vscode', '.DS_Store']);
+/* #75: üçüncü taraf lisansı yayında kalır (CLAUDE.md: silinmez); .env* hiç kopyalanmaz */
+const KALIR = new Set(['THIRD-PARTY-LICENSES.md']);
+const disariMi = (ad) => !KALIR.has(ad) && (DISARI.has(ad) || /\.(md|ps1)$/i.test(ad) || /^Yeni Metin Belgesi/i.test(ad) || /^\.env(\.|$)/i.test(ad));
 
 fs.rmSync(HEDEF, { recursive: true, force: true });
 fs.mkdirSync(HEDEF);

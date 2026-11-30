@@ -219,6 +219,16 @@ test('A2 desteklenmeyen kodlar: hedef yok, "uygun değil" açıklaması, oluştu
     F.qaSec = x.id; F.onBasla(x); assert.equal(F.onS, null, 'uygun olmayan bulgu durum açmaz'); });
   assert.equal(F.fn.n, 0);
 });
+test('A2b #75 (§9) güvenli onarım: #11/#25/#03 aile kodları ve son QA (AI_*) bulguları otomatik onarılmaz; hedef yok, "uygun değil", düğme yok, ağ yok', () => {
+  const F = kur({ deck: D.cesit() });
+  ['METRIC_MISLABELED', 'REQUIRED_DATA_MISSING', 'SYNTHETIC_CITED', 'USER_DATA_CITED', 'METRIC_SOURCE_MISMATCH', 'MATRIX_CELLS_EMPTY', 'INPUT_VALUE_MISSING',
+    'NOTES_UNSUPPORTED_CLAIM', 'NOTES_FACT_CONFLICT', 'CALCULATION_MISMATCH', 'USER_PROHIBITION_IGNORED', 'AI_METRIC_MISLABEL', 'AI_PROVENANCE_CONFLICT', 'AI_DATA_MISSING'].forEach((code) => {
+    const x = { id: code + '@2', code, sources: ['content'], slideIndex: 1, why: [], els: ['u1'], cids: [] };
+    assert.equal(F.onHedef(x, F.deck).yok, 'kod', code); const h = F.onBolum(x); assert.match(h, /data-on-durum="not_available"/, code); assert.doesNotMatch(h, /data-on-(olustur|uygula|onay)/, code);
+    F.qaSec = x.id; F.onBasla(x); assert.equal(F.onS, null, code);
+  });
+  assert.equal(F.fn.n, 0);
+});
 test('A3 yanlış asetat/öğe bağlanmaz: başka öğeye ya da başka asetata hedefli öneri reddedilir', () => {
   const F = kur({ deck: D.catisma() }), d = F.deck, x = bul(F, 'CLAIM_SOURCE_CONFLICT'), T = F.onHedef(x, d);
   assert.equal(T.as, 1); assert.equal(T.elId, 'u1'); assert.equal(T.slId, 's1');

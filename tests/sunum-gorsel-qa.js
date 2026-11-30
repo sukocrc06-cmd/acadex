@@ -31,7 +31,7 @@ const ink = read('js/acadex-ink.js');
 const sr = read('supabase/functions/sunum-research/index.ts');
 const { test, summary } = makeRunner();
 const X = loadFromSource('supabase/functions/sunum-research/index.ts', ['PLAN_MODEL', 'PLAN_UC', 'PLAN_GERI_MS', 'planDurum',
-  'GQ_KODLAR', 'GQ_ONEM', 'GQ_TUR', 'GQ_MAX_ASETAT', 'GQ_MAX_IMG', 'GQ_MAX_TOPLAM', 'GQ_MAX_GOVDE', 'GQ_MAX_BULGU', 'GQ_ZAMAN_MS', 'GQ_KULLANICI_N', 'GQ_SISTEM',
+  'GQ_KODLAR', 'GQ_ONEM', 'GQ_KIRIK', 'GQ_KIRIK_KOD', 'gqKirik', 'GQ_TUR', 'GQ_MAX_ASETAT', 'GQ_MAX_IMG', 'GQ_MAX_TOPLAM', 'GQ_MAX_GOVDE', 'GQ_MAX_BULGU', 'GQ_ZAMAN_MS', 'GQ_KULLANICI_N', 'GQ_SISTEM',
   'gqJpegBoyut', 'gqIstekTemizle', 'gqDogrula', 'gqDurum', 'gorselIsle']);
 
 /* yalnız başlığı geçerli sahte JPEG (SOI + APP0 + SOF0 + SOS + dolgu); sunucu görüntüyü çözmez, başlığı okur */
@@ -238,6 +238,22 @@ test('V13 Sınırlar sunucuyla uyumlu: parti ≤ 8, görüntü ≤ 300k, toplam 
   assert.ok(Math.ceil(s.GQ_TAVAN / s.GQ_PARTI) <= X.GQ_KULLANICI_N, 'bir koşu kullanıcı sınırını aşar');
 });
 
+test('V23 #75 (§13) önem eşlemesi: yazı taşması / yazı çakışması gerekçeli VQ_ALIGNMENT/COMPOSITION/BALANCE → VQ_BROKEN (error) sunucuda ve istemcide aynı; olumsuz cümle, süs çakışması, aralık kalır; model bulgusu yine P0 değil; mutasyon', () => {
+  const ist = { asetatlar: [{ i: 1 }, { i: 2 }, { i: 3 }, { i: 4 }, { i: 5 }, { i: 6 }, { i: 7 }] };
+  const yan = { v: 1, s: [{ i: 1, f: [{ c: 'VQ_ALIGNMENT', why: 'sağ kenara taşmış' }] }, { i: 2, f: [{ c: 'VQ_ALIGNMENT', why: 'metinler üst üste biniyor' }] },
+    { i: 3, f: [{ c: 'VQ_COMPOSITION', why: 'Title text is cut off at the bottom' }] }, { i: 4, f: [{ c: 'VQ_ALIGNMENT', why: 'boxes nearly touching, uneven spacing' }] },
+    { i: 5, f: [{ c: 'VQ_BALANCE', why: 'decorative shapes overlap the photo' }] }, { i: 6, f: [{ c: 'VQ_ALIGNMENT', why: 'no overlap, but margins are uneven' }] },
+    { i: 7, f: [{ c: 'VQ_BROKEN', why: 'yazı taşmış' }, { c: 'VQ_ALIGNMENT', why: 'label text overflows the box' }] }] };
+  const k = X.gqDogrula(ist, yan), kod = (i) => (k.asetat[i] || []).map((x) => x.c + ':' + x.sev);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map(kod), [['VQ_BROKEN:error'], ['VQ_BROKEN:error'], ['VQ_BROKEN:error'], ['VQ_ALIGNMENT:warning'], ['VQ_BALANCE:warning'], ['VQ_ALIGNMENT:warning'], ['VQ_BROKEN:error']]);
+  const parti = [1, 2, 3, 4, 5, 6, 7].map((i) => ({ i, id: 's' + i, tur: 'content' })), r = C.gorselDogrula(parti, { gorsel: yan });
+  assert.deepEqual(r.bulgu.map((b) => b.slide + ':' + b.code), ['1:VQ_BROKEN', '2:VQ_BROKEN', '3:VQ_BROKEN', '4:VQ_ALIGNMENT', '5:VQ_BALANCE', '6:VQ_ALIGNMENT', '7:VQ_BROKEN'], 'istemci aynası (eski sunucu yanıtı)');
+  const kirS = require("fs").readFileSync("supabase/functions/sunum-research/index.ts", "utf8").replace(/\r\n/g, "\n").match(/const GQ_KIRIK = (\{[\s\S]*?\});\n/)[1], kirI = ink.match(/  var GQ_KIRIK = (\{[\s\S]*?\});\n/)[1]; assert.equal(kirS, kirI, 'GQ_KIRIK sunucu = istemci');
+  assert.match(ink, /if \(onem === 'error'\) return src === 'visual' \? 1 : 0;/, 'görsel model bulgusu error olsa da P1 (P0 değil)');
+  const M = new Function('var arr = function (x) { return Array.isArray(x) ? x : []; }, fontYedek = 0, W = 960, H = 540, window = {}, document = {};\n' +
+    P5.slice(P5.indexOf('  var GORSEL = {'), P5.indexOf('  /* Çalıştırma:')).replace("if (c && gqKirik(c, String(f.why == null ? '' : f.why))) c = 'VQ_BROKEN';", '') + '\nreturn { gorselDogrula: gorselDogrula };')();
+  assert.equal(M.gorselDogrula(parti, { gorsel: yan }).bulgu[0].code, 'VQ_ALIGNMENT', 'mutasyon: eşleme kaldırılınca R5 kusuru geri gelir');
+});
 test('V22 Yakalama klonu: html2canvas@1.4.1 inset gölgeyi tüm kutuyu boyar → bulanıksız inset şerit arka plan şeridine çevrilir, dış gölge kalır; bulanık inset atılır (benchmark #33: temiz iki sütun/zaman çizelgesi kartları VQ_BROKEN alıyordu)', () => {
   const r = C.gqInset('rgba(15, 23, 42, 0.06) 0px 4px 20px 0px, rgb(79, 70, 229) 0px 4px 0px 0px inset');
   assert.equal(r.golge, 'rgba(15, 23, 42, 0.06) 0px 4px 20px 0px');

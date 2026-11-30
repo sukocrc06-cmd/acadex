@@ -243,6 +243,12 @@ test('profesyonel görünüm: iki özgün şablon, alt bilgi ve varsayılan şab
   assert.ok(!d.some((e) => e.text === 'İRADEYİ GÜÇLENDİRME'), 'alt satıra inen öğenin üstüne deste adı basılıyor');
   assert.equal(d[d.length - 1].text, '3', 'sayfa numarası düştü');
   assert.ok(d.some((e) => e.type === 'rect' && e.dz && e.x <= 850 && e.x + e.w >= 890), 'numaranın altında zemin plakası yok');
+  /* #75: plaka asetatın şablon zeminiyle aynı renk (R5 g1-6: açık gri zeminde sabit beyaz kutu görünüyordu) */
+  const GR = M.TEMALAR.find((t) => !t.dark && String(t.bg.clear).toUpperCase() !== '#FFFFFF'); assert.ok(GR, 'beyaz olmayan açık zeminli şablon yok');
+  M.set(GR); assert.equal(M.temaAlt(dolu).find((e) => e.type === 'rect').fill, GR.bg.clear, 'plaka zeminden farklı renk: beyaz kutu görünür');
+  const lac = { lay: 'refs', bg: 'navy', els: dolu.els }; M.deste({ title: 'İradeyi güçlendirme', lang: 'tr', slides: [kapak, ic, lac, son] });
+  assert.equal(M.temaAlt(lac).find((e) => e.type === 'rect').fill, GR.bg.navy, 'lacivert asetatta plaka lacivert zeminle aynı olmalı');
+  M.deste({ title: 'İradeyi güçlendirme', lang: 'tr', slides: [kapak, ic, dolu, son] }); M.set(F);
   const yan = { lay: 'list', els: [{ x: 70, w: 400, y: 300, h: 230 }] }; M.deste({ title: 'İradeyi güçlendirme', lang: 'tr', slides: [kapak, ic, yan, son] });
   const y2 = M.temaAlt(yan); assert.deepEqual(y2.map((e) => e.type + ':' + (e.text || '')), ['t:3'], 'sol yarıya inen öğe: deste adı düşer, numara plakasız kalır');
   M.deste({ title: 'İradeyi güçlendirme', lang: 'tr', slides: [kapak, ic, dolu, son] });

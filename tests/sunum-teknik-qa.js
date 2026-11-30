@@ -49,7 +49,7 @@ test('T1 teknikQA yalnız okur: kaydettirmez, çizmez, sığdırmaz, bildirim g�
 
 test('T2 kodlar tek tabloda: kullanılan her kod TEKNIK\'te, TEKNIK\'teki her kod bir yerde üretiliyor; sayısal teknik puan yok', () => {
   const tablo = Object.keys(Function('return ' + BLOK.slice(BLOK.indexOf('{'), BLOK.indexOf('\n  };\n') + 4))());
-  assert.equal(tablo.length, 36);      /* #38: +8 deterministik kural (sayı ×2, meta, yerel ayar, kaynaksız, atıf ×3); #45: +1 EXPORT_ELEMENT_SKIPPED (tanınmayan öğe PPTX'te sessizce düşmez) */
+  assert.equal(tablo.length, 37);      /* #75: +1 FONT_TOO_SMALL (role göre en küçük punto, modelden bağımsız); #38: +8 deterministik kural (sayı ×2, meta, yerel ayar, kaynaksız, atıf ×3); #45: +1 EXPORT_ELEMENT_SKIPPED (tanınmayan öğe PPTX'te sessizce düşmez) */
   const govde = ink.replace(BLOK.slice(0, BLOK.indexOf('\n  };\n')), '');
   const kullanilan = new Set((govde.match(/'([A-Z][A-Z_]{4,})'/g) || []).map((x) => x.slice(1, -1)).filter((x) => /_/.test(x) && tablo.includes(x) || /^(DECK|SLIDE|PLACEHOLDER|EL|LAYOUT|CHART|TABLE|IMG|CREDIT|TEXT|FONT|REFS|FALLBACK|SNAPSHOT|EXPORT|PDF)_/.test(x)));
   kullanilan.forEach((k) => assert.ok(tablo.includes(k), 'tabloda olmayan kod: ' + k));
@@ -59,6 +59,19 @@ test('T2 kodlar tek tabloda: kullanılan her kod TEKNIK\'te, TEKNIK\'teki her ko
   assert.ok(!/score/.test(QA_FN), 'teknik sonuçta sayısal puan');
 });
 
+test('T2b #75 (§13) FONT_TOO_SMALL: role göre en küçük punto (h 18, ul 12, t 10) modelden bağımsız; alt bilgi 10 ve künye 10–11 geçer; soluk/süs/boyutsuz atlanır; sığdırılmış öğe FONT_AT_MIN alır, ikisi birden değil; mutasyon', () => {
+  const geo = cut('  var teknikGeo = function (s, n, els, add) {', '\n  };\n') + '\n  };';
+  const kur = (src, fit) => new Function('W', 'H', 'FMIN', 'FONT_ROL', 'DECOR', 'fitTaban', 'overflows', 'teknikSay', 'hit', src + '\nreturn teknikGeo;')(960, 540, { h: 22, t: 12, ul: 13 }, { h: 18, ul: 12, t: 10 }, { shape: 1 }, fit || null, () => false, (n) => typeof n === 'number' && isFinite(n), () => false);
+  const kos = (G, els) => { const o = []; G({}, 2, els, (k, _s, n, id) => o.push(k + '@' + id)); return o; };
+  const E = (id, type, size, ek) => Object.assign({ id, type, x: 40 + 300 * (Number(id.slice(1)) % 3), y: 40 + 120 * Math.floor(Number(id.slice(1)) / 3), w: 280, h: 40, text: 'x', size }, ek || {});
+  const els = [E('e1', 't', 9), E('e2', 'ul', 11), E('e3', 'h', 16), E('e4', 't', 10), E('e5', 'h', 18), E('e6', 'ul', 12), E('e7', 't', 8, { muted: true }), E('e8', 'shape', 4), E('e9', 't')];
+  const G = kur(geo); assert.deepEqual(kos(G, els), ['FONT_TOO_SMALL@e1', 'FONT_TOO_SMALL@e2', 'FONT_TOO_SMALL@e3']);
+  const fit = new Map(); const sig = E('e1', 'ul', 11); fit.set(sig, { son: 11, taban: 20 });
+  assert.deepEqual(kos(kur(geo, fit), [sig]), ['FONT_AT_MIN@e1'], 'sığdırmanın küçülttüğü öğe ayrıca FONT_TOO_SMALL almaz');
+  assert.match(ink, /var fitBox = null, FMIN = \{ h: 22, t: 12, ul: 13 \}, FONT_ROL = \{ h: 18, ul: 12, t: 10 \};/);
+  assert.match(ink, /id: 'ab' \+ x, type: 't', x: x, y: 506, w: w, h: 14, text: t, size: 10,/, 'alt bilgi 10 px: eşik değişirse her destede uyarı çıkar');
+  const M = kur(geo.replace('e.size < FONT_ROL[e.type]', 'false')); assert.deepEqual(kos(M, els), [], 'mutasyon: kural kaldırılınca 9 px yazı kaçar (R5 FN)');
+});
 test('T3 çalışma noktaları: basım (A), açılış (C), PPTX başarı+hata ve PDF (D) — her kayıt öncekinin yerine; her kayıtta yeniden denetim yok (E)', () => {
   assert.ok(ink.includes("if (mode !== 'append' && !deck.quality && deck.slides.length) kaliteOlc(deck);\n    teknikQA(deck, 'deste');"), 'basımda denetim yok');
   assert.equal(ink.split("teknikDisaKaydet(d0, 'pptx', qaK);").length - 1, 1);

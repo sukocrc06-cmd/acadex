@@ -1,3 +1,44 @@
 # Cloudflare Pages yönlendirmeleri (vercel.json'daki "redirects" karşılığı), 19.11.2026
 # /admin ve /panel için ayrı kural gerekmez: Pages, admin.html'i /admin adresinde kendiliğinden sunar.
 /kids  /kids/  301
+
+# #75 (01.12.2026): yayına girmemesi gereken iç dosyalar. Barındırıcı Cloudflare Pages; .vercelignore burada etkisiz.
+# Pages, dosya var olsa da _redirects kuralını önce uygular. Asıl çözüm derleme komutu (node tools/cloudflare-paketle.js → dist);
+# bu kurallar derleme ayarı unutulsa da iç dosyayı kapatır. Liste tests/vercel-kapsam.js ile git dosyalarına karşı denetlenir.
+/tests/*  /  302
+/supabase/*  /  302
+/tools/*  /  302
+/.github/*  /  302
+/Claude%20outputs/*  /  302
+/node_modules/*  /  302
+/dist/*  /  302
+/.gitattributes  /  302
+/.gitignore  /  302
+/.vercelignore  /  302
+/CLAUDE.md  /  302
+/DEPLOY-CHECKLIST.md  /  302
+/DEPLOY-SINAV-ACIK-ISLER.md  /  302
+/DEPLOY-SINAV-FAZ0.md  /  302
+/DEPLOY-SINAV-FAZ1.md  /  302
+/DEPLOY-SINAV-FAZ1B.md  /  302
+/DEPLOY-SINAV-FAZ2A.md  /  302
+/DEPLOY-SINAV-FAZ2B.md  /  302
+/DEPLOY-SINAV-FAZ2C.md  /  302
+/DEPLOY-SINAV-FAZ3A.md  /  302
+/DEPLOY-SINAV-FAZ3B.md  /  302
+/DEPLOY-SINAV-FAZ3C.md  /  302
+/DEPLOY-SINAV-FAZ4A.md  /  302
+/DEPLOY-SINAV-FAZ4B.md  /  302
+/DEPLOY-SINAV-FAZ4B2.md  /  302
+/DEPLOY-SINAV-FAZ4C.md  /  302
+/DEPLOY-SINAV-FAZ5.md  /  302
+/DEPLOY-SINAV-FAZ7.md  /  302
+/DEPLOY-SINAV-FAZ8.md  /  302
+/DEPLOY-SINAV-FAZ9.md  /  302
+/README.md  /  302
+/Yeni%20Metin%20Belgesi.txt  /  302
+/crop_logo_precise_v2.ps1  /  302
+/deno.lock  /  302
+/package-lock.json  /  302
+/package.json  /  302
+/vercel.json  /  302

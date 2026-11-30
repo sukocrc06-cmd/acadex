@@ -77,15 +77,16 @@ test('P1 uretim: tek Gemini çağrısı; plan satırı Groq YAZIM girdisinde, US
   assert.equal(p.surum, 'gemini-3.5-flash-lite'); assert.deepEqual(p.tok, { gir: 410, cik: 220, dusun: 30, top: 660 }); assert.equal(p.satir, undefined, 'plan metni yanıtta yok');
   assert.equal(kapali.j.engine.plan, undefined, 'kapalıyken engine.plan yok');
 });
-test('P2 Gemini girdisi: rakam maskeli, kaynak metni/adres/kimlik yok; model kilitli, x-goog-api-key başlığı, düşünme düzeyi low', async () => {
+test('P2 Gemini girdisi: kullanıcının sayıları korunur (#75), kaynak metni/adres/kimlik yok; model kilitli, x-goog-api-key başlığı, düşünme düzeyi low', async () => {
   const r = await kos(() => gmYanit(planJson(NC)), { SUNUM_PLAN_MODU: 'uretim', SUNUM_AI_PLAN_MODEL: 'gemini-9-pro' });
   const g = r.gem[0], girdi = JSON.parse(g.govde.contents[0].parts[0].text);
   assert.ok(/\/v1\/models\/gemini-3\.5-flash-lite:generateContent$/.test(g.url), g.url); assert.equal(g.baslik['x-goog-api-key'], 'test-gemini'); assert.ok(!/key=/.test(g.url), 'anahtar adreste değil');
   assert.equal(g.govde.generationConfig.thinkingConfig.thinkingLevel, 'low');
   assert.equal(girdi.n, NC); assert.equal(girdi.amac, 'ikna'); assert.equal(girdi.kitle, 'yonetici'); assert.equal(girdi.dil, 'tr');
   const duz = JSON.stringify(girdi).replace(/"n":\d+/, '');
-  assert.ok(!/\d/.test(duz), 'rakam maskelenmedi: ' + duz.match(/.{0,20}\d.{0,20}/));
-  assert.ok(girdi.not.includes('# yıllık') && girdi.not.includes('####'), girdi.not);
+  /* #75: R5'te rakam maskesi "3 yıllık" ve "2025"i planda kaybettiriyordu; kullanıcının kendi metni birebir gider */
+  assert.ok(girdi.not.includes('3 yıllık') && girdi.not.includes('2025 yağış') && !girdi.not.includes('#'), girdi.not);
+  assert.ok(girdi.konu.includes('Ölçekli') && girdi.not.includes('Tedavi önerisi'), 'Türkçe harf girdide korunur');
   RP.srcs.forEach((s) => { assert.ok(!duz.includes(s.text.slice(0, 40)) && !duz.includes(s.url), 'kaynak gitti: ' + s.id); });
   assert.ok(!/u-ok|test-anahtar|test-gizli|Bearer/.test(JSON.stringify(g.govde)), 'kimlik/anahtar istemde');
   assert.equal(r.j.engine.plan.durum, 'tamam'); assert.equal(r.planLog[0].uyusmaz, true, 'çelişen model adı reddedildi ve bildirildi');
@@ -128,7 +129,7 @@ test('P4 kapalı/anahtarsız/gölge: Gemini çağrısı yok (gölge planı yazı
 test('P5 günlük satırı içeriksiz: konu, not, bölüm adı, kaynak, anahtar yok; yalnız sayı/kod', async () => {
   const r = await kos(() => gmYanit(planJson(NC)), { SUNUM_PLAN_MODU: 'uretim' });
   assert.equal(r.planLog.length, 1); const L = r.planLog[0], s = JSON.stringify(L);
-  assert.deepEqual(Object.keys(L).sort(), ['cik', 'durum', 'dusun', 'enjekte', 'ev', 'gir', 'mod', 'model', 'ms', 'n', 'neden', 'sira', 'surum', 'uyusmaz', 'yeniden_deneme'].sort());
+  assert.deepEqual(Object.keys(L).sort(), ['cik', 'durum', 'dusun', 'enjekte', 'ev', 'gir', 'mod', 'model', 'ms', 'n', 'neden', 'sira', 'surum', 'uyusmaz', 'yeniden_deneme', 'kacin_atilan'].sort());
   for (const yasak of ['Yağmur', 'yağmur', 'meclis', 'Neden şimdi', 'Maliyet', 'test-gemini', 'ornek-su', 'Tedavi']) assert.ok(!s.includes(yasak), 'günlükte: ' + yasak);
   assert.equal(L.gir, 410); assert.equal(L.cik, 220); assert.equal(L.enjekte, true);
 });
@@ -139,7 +140,7 @@ test('P6 kesici açık: çağrı yok, yazım sürer', async () => {
   assert.equal(r.status, 200); assert.equal(r.say.gemini, 0); assert.equal(r.j.engine.plan.durum, 'devre');
 });
 test('P7 mutasyon: sayı reddi kaldırılırsa sayılı plan enjekte olur (test yakalar); sayım reddi kaldırılırsa eksik plan girer', async () => {
-  const M1 = SRV_KAYNAK.replace('if (/\\d/.test([plan.kitle, ...sira.map((x) => x.bolum), ...kacin].join(" "))) return { plan: null, neden: "sayi" };', '');
+  const M1 = SRV_KAYNAK.replace('if (sira.some((x) => /\\d/.test(x.bolum.replace(/\\d+(?:[.,]\\d+)*/g, (n) => izin.has(n) ? "" : n)))) return { plan: null, neden: "sayi" };', '');
   assert.notEqual(M1, SRV_KAYNAK, 'mutasyon uygulanmadı');
   const r1 = await kos(() => gmYanit(planJson(NC).replace('Maliyet ve risk', 'Maliyet %40 düşer')), { SUNUM_PLAN_MODU: 'uretim' }, derle(M1));
   assert.ok(r1.yaz[0].us.includes('%40'), 'mutasyon sayılı planı içeri aldı (koruma testinin anlamlı olduğunun kanıtı)');
@@ -154,6 +155,46 @@ test('P8 kaynak sözleşmesi: üretim planı aramayı, kaynakları ve Groq çağ
   assert.deepEqual(r.j.sources.map((s) => s.id), kapali.j.sources.map((s) => s.id));
   assert.ok(/const up = dv \? \{ satir: "", ozet: null, log: null \} : await uretimPlan\(/.test(SRV_KAYNAK), 'devam paketinde plan çağrısı atlanmalı');
   assert.equal((SRV_KAYNAK.match(/await uretimPlan\(/g) || []).length, 1, 'tek çağrı yeri');
+});
+
+/* =============================== P9–P12 · #75 PLAN SADAKATİ (R5 canlı plan: 2025/3 yıl kayboldu, uydurma "avoid", ASCII) =============================== */
+const planOz = (ek, sira) => JSON.stringify(Object.assign({ v: 1, tur: 'kurumsal', amac: 'ikna', kitle: 'belediye meclisi üyeleri', sira: sira || [
+  { bolum: 'Kuraklık riski ve 2025 yağış verisi', tur: 'chart', arastir: true }, { bolum: 'Toplama ve depolama düzeni', tur: 'list', arastir: true },
+  { bolum: 'Maliyet ve risk', tur: 'table', arastir: true }, { bolum: '3 yıllık uygulama takvimi', tur: 'time', arastir: false }, { bolum: 'Meclis kararı için öneri', tur: 'list', arastir: false }],
+  kacin: ['ikinci genel bakış', 'tedavi önerisi', 'geçmiş yıllar', 'harici finansman'] }, ek || {}));
+test('P9 kullanıcının yılı ve süresi planda kalır; girdide olmayan / hesaplanmış sayı planı düşürür', async () => {
+  const r = await kos(() => gmYanit(planOz()), { SUNUM_PLAN_MODU: 'uretim' });
+  const us = r.yaz[0].us, iP = us.indexOf('PLAN ADVICE'), satir = us.slice(iP, us.indexOf('\n', iP + 1) < 0 ? undefined : us.indexOf('\n', iP + 1));
+  assert.equal(r.j.engine.plan.durum, 'tamam', JSON.stringify(r.j.engine.plan)); assert.ok(satir.includes('2025 yağış verisi') && satir.includes('3 yıllık uygulama takvimi'), satir);
+  assert.ok(satir.includes("copied from the user's own topic or note"), 'üstünlük cümlesi sayıların kaynağını söyler');
+  for (const [ad, b] of [['uydurma yıl', 'Kuraklık riski ve 2026 yağış verisi'], ['uydurma yüzde', 'Maliyet %40 düşer'], ['hesaplanmış', '2028 bitiş hedefi'], ['ondalık', '3,5 yıllık takvim']]) {
+    const sira = JSON.parse(planOz()).sira; sira[0].bolum = b;
+    const x = await kos(() => gmYanit(planOz({}, sira)), { SUNUM_PLAN_MODU: 'uretim' });
+    assert.equal(x.j.engine.plan.neden, 'sayi', ad); assert.equal(x.yaz[0].us.includes('PLAN ADVICE'), false, ad);
+  }
+});
+test('P10 kaçın: yalnız tekrar uyarısı ve kullanıcının kendi yasağı kalır; uydurma kısıt atılır, plan düşmez; sayı sayılır', async () => {
+  const r = await kos(() => gmYanit(planOz()), { SUNUM_PLAN_MODU: 'uretim' });
+  const us = r.yaz[0].us, av = us.slice(us.indexOf('; avoid: '), us.indexOf('\n', us.indexOf('; avoid: ')) >>> 0);
+  assert.ok(av.includes('ikinci genel bakış') && av.includes('tedavi önerisi'), av);
+  assert.ok(!av.includes('geçmiş yıllar') && !av.includes('harici finansman'), 'uydurma yasak yazıma gitti: ' + av);
+  assert.equal(r.j.engine.plan.kacinAtilan, 2); assert.equal(r.planLog[0].kacin_atilan, 2);
+  /* kullanıcı "2025 verisini kullan" dedi: planın "geçmiş yıllar"ı bununla çelişiyordu (R5 canlı); EN yasak cümlesi de tanınır */
+  const en = await kos(() => gmYanit(planOz({ kacin: ['medical advice', 'jargon heavy slides'] })), { SUNUM_PLAN_MODU: 'uretim' }, null);
+  assert.equal(en.j.engine.plan.kacinAtilan, 2, 'not TR iken EN uydurma kısıt da atılır');
+});
+test('P11 Türkçe harf: ASCII\'ye katlanmış TR plan reddedilir (harf); doğru harfli plan ve EN deste etkilenmez', async () => {
+  const katla = (t) => t.replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'C', Ğ: 'G', İ: 'I', Ö: 'O', Ş: 'S', Ü: 'U' })[c]);
+  const r = await kos(() => gmYanit(katla(planOz())), { SUNUM_PLAN_MODU: 'uretim' });
+  assert.equal(r.j.engine.plan.neden, 'harf'); assert.equal(r.yaz[0].us.includes('PLAN ADVICE'), false);
+  const iyi = await kos(() => gmYanit(planOz()), { SUNUM_PLAN_MODU: 'uretim' }); assert.equal(iyi.j.engine.plan.durum, 'tamam');
+});
+test('P12 mutasyon: kaçın süzgeci ya da harf denetimi kaldırılırsa P10/P11 düşer', async () => {
+  const M1 = SRV_KAYNAK.replace('plan.kacin = kacinHam.filter((x: string) => upKacinUygun(x, yasak));', 'plan.kacin = kacinHam;'); assert.notEqual(M1, SRV_KAYNAK);
+  const r1 = await kos(() => gmYanit(planOz()), { SUNUM_PLAN_MODU: 'uretim' }, derle(M1)); assert.ok(r1.yaz[0].us.includes('geçmiş yıllar'), 'mutasyon yakalanmalı');
+  const M2 = SRV_KAYNAK.replace('&& !UP_TR_HARF.test(metin)) return { plan: null, neden: "harf" };', '&& false) return { plan: null, neden: "harf" };'); assert.notEqual(M2, SRV_KAYNAK);
+  const r2 = await kos(() => gmYanit(planOz().replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/ğ/g, 'g')), { SUNUM_PLAN_MODU: 'uretim' }, derle(M2));
+  assert.equal(r2.j.engine.plan.durum, 'tamam', 'mutasyonda katlanmış plan girer');
 });
 
 /* =============================== K · KAPALI SİSTEMLER (R5-06; gerçek Deno.serve, site_settings TAKLİT) =============================== */
