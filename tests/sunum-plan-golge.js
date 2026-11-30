@@ -159,7 +159,7 @@ test('P9 Hata türleri: zaman aşımı, 429 (geri çekilme), 503, 500, ağ, bozu
   assert.equal(d.yanit.plan.a.length, 5);
   sifirla(); const e3 = ortam({ env: { SUNUM_PLAN_MODU: 'golge', SUNUM_PLAN_ORAN: '1', GEMINI_API_KEY: '' } }); assert.equal((await X.planIsle(govde(3), 'u', e3.o)).yanit.durum, 'hata'); assert.equal(e3.L.fetch.length, 0);
   /* kaynakta: plan bloğunda tek model adı, yeniden deneme döngüsü yok */
-  const blk = sr.slice(sr.indexOf('/* ===================== PHASE 3'), sr.indexOf('\nDeno.serve('));
+  const blk = sr.slice(sr.indexOf('/* ===================== PHASE 3'), sr.indexOf('/* ===================== #74'));      /* #74 bloğunun model adları tek yerde AI_MODEL'de (tests/sunum-gemini-zeka.js D2) */
   assert.deepEqual([...new Set(blk.match(/gemini-[\w.-]+/g))], ['gemini-3.5-flash-lite'], 'planlayıcıda başka model');
   assert.ok(!/for \(let deneme|while \(|retry|tekrar dene/i.test(blk.slice(blk.indexOf('async function planIsle'))), 'planIsle içinde yeniden deneme');
   sifirla();

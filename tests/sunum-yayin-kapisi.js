@@ -509,7 +509,7 @@ test('G2 (madde 10) istemci 413 ≠ 429 iletisi; devam paketi yalnız son hatada
   assert.match(ink, /boyut: 'kaynaklar modelin tek seferde okuyabileceği sınırdan büyük çıktı \(413\)/);
   assert.match(ink, /if \(plotSon\) plotSon\.devam = o\.devam \|\| null;/);
   assert.match(cut(ink, '  var urIstek = function (b, o) {', '  var makeOutline0'), /b\.devam = \{ p: o\.devam\.p, sig: o\.devam\.sig \}/);
-  assert.equal((ink.match(/fn\('sunum-research'/g) || []).length, 15, 'yeni istek noktası yok');
+  assert.equal((ink.match(/fn\('sunum-research'/g) || []).length, 16, 'yeni istek noktası yok');      /* #74: +1 son QA (final_qa) */ assert.equal((ink.match(/fn\('sunum-research', \{ action: 'final_qa'/g) || []).length, 1, '#74: yeni nokta yalnız son QA');
 });
 test('G3 (madde 14, kod incelemesi) kayıt: butunluk künyesi yasak/belirsiz/turev taşır; quality_report yayin özeti teknikRapor\'dan', () => {
   const kay = ink.slice(ink.indexOf('yasak: arr(bv0 && bv0.yasak)') - 600, ink.indexOf('yasak: arr(bv0 && bv0.yasak)') + 50);
@@ -538,7 +538,7 @@ test('G6 (R1 madde 1, canlı kalıcılık turunda bulundu) başlık değişince 
   assert.equal(k.yayinKarar(d, TK_TEMIZ).durum, 'ready');
   d.title = 'yeni ad'; const y = k.yayinKarar(d, TK_TEMIZ);
   assert.equal(y.durum, 'needs_review', 'aynı deste nesnesi, yeni başlık: önbellekten eski karar dönmemeli'); assert.deepEqual(y.kod.p1, ['USER_PROHIBITION_IGNORED']);
-  assert.match(ink, /d\.butunluk \|\| null, tb, d\.title \|\| '', d\.lang \|\| ''\]\)/);
+  assert.match(ink, /d\.butunluk \|\| null, tb, d\.title \|\| '', d\.lang \|\| ''(?:, typeof fqImza === 'function' \? fqImza\(d\) : '')?\]\)/);      /* #74: son QA imzası da anahtarda */
   /* fetchDeck: quality_report.yayin her açılışta yeniden hesaplanır; d.quality'ye kopyalanırsa kayıt öncesi/sonrası içerik raporu farklı olur */
   assert.match(ink, /qk !== 'icerik' && qk !== 'teknik' && qk !== 'yol' && qk !== 'gorsel' && qk !== 'yayin'\) qi\[qk\] = qq\[qk\];/);
 });

@@ -694,7 +694,8 @@ const krom = () => KROM || (KROM = (async () => {
   } finally { H.srv.close(); temizle(); }
 })());
 const yok = (ad) => console.log('  ATLANDI  ' + ad + ': Chrome bulunamadı. Bu test GEÇTİ sayılmadı.');
-const temiz = (R, ad) => { assert.equal(R.hata, undefined, ad + ' sayfa hatası: ' + R.hata); assert.deepEqual(R.inv, [], ad + ' model çağrısı'); if (R.inv.length) GUVENLIK.modelCagrisi++; assert.deepEqual(R.ag, [], ad + ' dış ağ'); if (R.ag.length) GUVENLIK.disAg++; assert.deepEqual(R.hataK, [], ad + ' konsol ' + JSON.stringify(R.hataK)); };
+const temiz = (R, ad) => { assert.equal(R.hata, undefined, ad + ' sayfa hatası: ' + R.hata); const fq = R.inv.filter((x) => x === 'sunum-research:final_qa').length; assert.ok(fq <= 1, ad + ' #74 son QA en çok bir kez'); R.inv = R.inv.filter((x) => x !== 'sunum-research:final_qa');      /* #74: yeni basımın kendi son QA'sı sürüm/inceleme çağrısı değil */
+  assert.deepEqual(R.inv, [], ad + ' model çağrısı'); if (R.inv.length) GUVENLIK.modelCagrisi++; assert.deepEqual(R.ag, [], ad + ' dış ağ'); if (R.ag.length) GUVENLIK.disAg++; assert.deepEqual(R.hataK, [], ad + ' konsol ' + JSON.stringify(R.hataK)); };
 
 test('C1 sürüm elle: her tuşta/kayıtta sürüm yok; ad 80 karakter, boş ad "Adsız sürüm"; hesapta artan numara, manual_snapshot; görüntüye konuşmacı notu girer (yalnız sahip görür)', async () => {
   const K = await krom(); if (!K) return yok('C1'); const B = K.B; temiz(B, 'birim'); assert.equal(B.dbId, true);

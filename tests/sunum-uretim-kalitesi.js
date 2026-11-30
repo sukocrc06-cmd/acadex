@@ -569,7 +569,8 @@ test('K9 #67 kaynak: sunucu sonuç maddesini silmez; istemci idGuncel ile okur, 
 
 /* ================================ H · MALİYET ================================ */
 test('H1 yeni model/ağ çağrısı yok: sunucuda groq( 14, fetch( 17, Gemini ve Tavily adresi birer (#66 öncesiyle aynı)', () => {
-  assert.equal((srv.match(/groq\(/g) || []).length, 14); assert.equal((srv.match(/fetch\(/g) || []).length, 17);
+  assert.equal((srv.match(/groq\(/g) || []).length, 14); assert.equal((srv.match(/fetch\(/g) || []).length, 19);      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
+  { const b74 = cut(srv, '/* ===================== #74', '/* #74 son */'); assert.equal((b74.match(/fetch\(/g) || []).length, 2); assert.ok(/o\.fetch\(`\$\{PLAN_UC\}/.test(b74) && /o\.fetch\(ID_UC,/.test(b74)); }
   assert.equal((srv.match(/generativelanguage/g) || []).length, 1); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
   const blok = cut(srv, '/* ---------- #66 (Phase 13', 'async function groq');
   assert.ok(!/groq\(|fetch\(|await |Deno\.env|supabase/.test(blok), '#66 bloğu saf');
@@ -577,7 +578,7 @@ test('H1 yeni model/ağ çağrısı yok: sunucuda groq( 14, fetch( 17, Gemini ve
 test('H2 istemci: urIstek ve qaKalite ağ, depolama ya da zamanlayıcı kullanmaz; sunum-research isteği sayısı aynı (15)', () => {
   const src = cut(ink, '  var urIstek = function (b, o) {', '  var makeOutline0') + cut(ink, '  var QK_DOLGU = ', '  /* ---------- PHASE 6: BİRLEŞİK DENETİM');
   assert.ok(!/\bfn\(|fetch|XMLHttpRequest|invoke|\.rpc\(|\.from\(|localStorage|sessionStorage|setTimeout|setInterval/.test(src));
-  assert.equal((ink.match(/fn\('sunum-research'/g) || []).length, 15);
+  assert.equal((ink.match(/fn\('sunum-research'/g) || []).length, 16);      /* #74: +1 son QA (final_qa) */ assert.equal((ink.match(/fn\('sunum-research', \{ action: 'final_qa'/g) || []).length, 1, '#74: yeni nokta yalnız son QA');
 });
 
 summary();

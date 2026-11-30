@@ -141,7 +141,7 @@ test('V5 Hata türleri: kapalı, geçersiz istek, zaman aşımı, 429 (+ geri ç
   sifirla(); await kos({}, () => ({ status: 200, body: JSON.stringify({ candidates: [] }) }), ['yanit', 1]);
   sifirla(); await kos({ GEMINI_API_KEY: '' }, undefined, ['hata', 0]);
   sifirla(); await kos({}, undefined, ['devre', 0], 3, { devre: true });
-  const blk = sr.slice(sr.indexOf('/* ===================== PHASE 5'), sr.indexOf('\nDeno.serve('));
+  const blk = sr.slice(sr.indexOf('/* ===================== PHASE 5'), sr.indexOf('/* ===================== #74'));      /* #74 bloğunun model adları tek yerde AI_MODEL'de (tests/sunum-gemini-zeka.js D2) */
   assert.deepEqual([...new Set(blk.match(/gemini-[\w.-]+/g) || [])], [], 'görsel blokta sabit model adı (PLAN_MODEL dışında)');
   assert.ok(blk.includes('${PLAN_UC}/${PLAN_MODEL}:generateContent'));
   assert.ok(!/for \(let deneme|while \(|retry|tekrar dene/i.test(blk.slice(blk.indexOf('async function gorselIsle'))), 'gorselIsle içinde yeniden deneme');
@@ -364,7 +364,7 @@ if (!CHROME) {
     R.sonra = durumGQ(); R.sonuc = GQ.taze(D); R.gq = window.__gq; R.govde = window.__gqGovde;
     R.saltOkur = { deste: once === JSON.stringify(D), kucuk: thv === Array.prototype.map.call(d.querySelectorAll('.sx-thv'), function (x) { return x.innerHTML; }).join('|'), yerel: yr0 === yerelK(), say: say0 === JSON.stringify(window.__say),
       teknik: t0 === JSON.stringify(temiz(GQ.teknik(D))), teknikYeniden: tq0 === JSON.stringify(temiz(GQ.teknikQA(D, 'deste'))), offKaldi: !!d.querySelector('[data-gq-off]'), ag: (window.__ag || []).slice(),
-      inv: window.__inv.slice(inv0).filter(function (x) { return !/gorsel_qa$/.test(x); }) };
+      inv: window.__inv.slice(inv0).filter(function (x) { return !/gorsel_qa$/.test(x) && x !== 'sunum-research:final_qa'; }), fq: window.__inv.slice(inv0).filter(function (x) { return x === 'sunum-research:final_qa'; }).length };      /* #74: yeni basımın kendi son QA'sı Phase 5'in çağrısı değil */
     /* tekrar: aynı deste ikinci kez → aynı bulgular, çift yok */
     var n1 = window.__gq.length; await GQ.qa(); await bitir(); R.tekrar = { sonuc: GQ.taze(D), istek: window.__gq.length - n1 };
     R.en = window.AX_EN ? { baslik: window.AX_EN.t['Görsel denetim (Gemini)'], kod: window.AX_EN.t['asetatta çok fazla yazı var'], sayi: window.AX_EN.t['{#} asetat görsel olarak denetlendi'], bilgi: window.AX_EN.t['Denetim için asetat görüntüleri Google’ın Gemini hizmetine gönderilir; yalnız rapor edilir, deste değişmez.'] } : null;
@@ -442,7 +442,7 @@ if (!CHROME) {
     for (const ad of Object.keys(K).filter((x) => x !== 'tavan')) {
       const s = K[ad].saltOkur; assert.ok(s, ad + ': sonuç yok ' + JSON.stringify(K[ad].hata));
       ['deste', 'kucuk', 'yerel', 'say', 'teknik', 'teknikYeniden'].forEach((k) => assert.equal(s[k], true, ad + ': ' + k));
-      assert.equal(s.offKaldi, false, ad + ': geçici kap'); assert.deepEqual(s.inv, [], ad + ': öteki çağrılar ' + JSON.stringify(s.inv));
+      assert.equal(s.offKaldi, false, ad + ': geçici kap'); assert.deepEqual(s.inv, [], ad + ': öteki çağrılar ' + JSON.stringify(s.inv)); assert.ok(s.fq <= 1, ad + ': #74 son QA en çok bir kez');
       assert.ok(!K[ad].hata || !K[ad].hata.length, ad + ' konsol: ' + JSON.stringify(K[ad].hata));
       assert.deepEqual(K[ad].toast, [], ad + ': bildirim');
     }

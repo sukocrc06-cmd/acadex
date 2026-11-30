@@ -92,7 +92,7 @@ const BIRIM = TOHUM(false) + `
   /* PPTX notları: koç notu + eski not birlikte */
   P.kcNotUygula(1, R.not); R.pptx = null;
   if (window.PptxGenJS) { window.__pptx = []; window.PptxGenJS.prototype.writeFile = function (o) { return this.write({ outputType: 'base64' }).then(function (b) { window.__pptx.push(b); return o && o.fileName; }); }; await P.exportPptx(null); R.pptx = window.__pptx[window.__pptx.length - 1] || ''; }
-  R.inv = window.__inv.slice(inv0); R.mik = window.__mik; R.hataK = window.__hata;
+  R.inv = window.__inv.slice(inv0).filter(function (x) { return x !== 'sunum-research:final_qa'; }); R.fq = window.__inv.slice(inv0).length - R.inv.length;      /* #74: yeni basımın kendi son QA'sı koçun çağrısı değil */ R.mik = window.__mik; R.hataK = window.__hata;
 `;
 
 const pqOlc = `var olc = function () { var D0 = d.querySelector('dialog.pq-dlg'), r = D0.getBoundingClientRect();
@@ -120,7 +120,7 @@ const E2E = (en) => TOHUM(en) + pqOlc + `
   await tik('[data-kc-prova-ac]'); var rh = d.querySelector('[data-rh]'), pv = function () { var b = rh.querySelector('[data-kc-prova]'); return b ? { oneri: +b.querySelector('[data-kc-oneri]').getAttribute('data-kc-oneri'), tamam: b.querySelector('[data-kc-tamam]').getAttribute('data-kc-tamam'), metin: b.textContent } : null; };
   R.prova = { acik: !rh.hidden, dlg: d.querySelector('dialog.pq-dlg').open, hedef: rh.querySelector('[data-rh-goal]').value, p0: pv(), bek0: bek[0], bek1: bek[1], mic: rh.querySelector('[data-rh-mic]').getAttribute('aria-pressed') };
   rh.querySelector('[data-rh-nxt]').click(); await bekle(300); R.prova.p1 = pv(); var pr = rh.querySelector('[data-kc-prova]').getBoundingClientRect(); R.prova.kutu = { sol: Math.round(pr.left), sag: Math.round(pr.right), en: innerWidth, gen: Math.round(pr.width) };
-  R.inv = window.__inv.slice(inv0); R.mik = window.__mik; R.hataK = window.__hata;
+  R.inv = window.__inv.slice(inv0).filter(function (x) { return x !== 'sunum-research:final_qa'; }); R.fq = window.__inv.slice(inv0).length - R.inv.length;      /* #74: yeni basımın kendi son QA'sı koçun çağrısı değil */ R.mik = window.__mik; R.hataK = window.__hata;
 `;
 
 const VT = '--virtual-time-budget=600000';
@@ -190,7 +190,7 @@ test('C5 kcOzelSure: 1–180 tam dakika; 0, 181, harf, eksi reddedilir; kabul ed
 
 test('C6 gerçek PPTX: 2. asetatın konuşmacı notunda eski not + koç notu; koç hiçbir ağ/model çağrısı yapmadı, mikrofon açılmadı', async () => {
   const K = await krom(); if (!K) return yok('C6'); const B = K.B;
-  assert.deepEqual(B.inv, [], 'koç ağ çağrısı: ' + B.inv.join(',')); if (B.inv.length) GUVENLIK.modelCagrisi++; assert.equal(B.mik, 0); if (B.mik) GUVENLIK.mikrofon++;
+  assert.deepEqual(B.inv, [], 'koç ağ çağrısı: ' + B.inv.join(',')); assert.ok(B.fq <= 1, '#74 son QA en çok bir kez'); if (B.inv.length) GUVENLIK.modelCagrisi++; assert.equal(B.mik, 0); if (B.mik) GUVENLIK.mikrofon++;
   assert.deepEqual(B.hataK, [], JSON.stringify(B.hataK)); assert.deepEqual(B.ag, []); if (B.ag.length) GUVENLIK.disAg++;
   if (!B.pptx) return console.log('  ATLANDI  C6 PPTX bölümü: PPTXGEN_BUNDLE yok. Koç notunun s.notes alanına yazıldığı sınandı, PPTX GEÇTİ sayılmadı.');
   const Z = unzip(Buffer.from(B.pptx, 'base64')), N = Object.keys(Z).filter((k) => /notesSlide\d+\.xml$/.test(k)).map((k) => Z[k].toString('utf8')).join('\n');
@@ -218,7 +218,7 @@ test('E1 uçtan uca 1440/1024/390 + EN: koç sekmesi, süre tablosu birebir topl
     assert.equal(p.p0.oneri, p.bek0, t('önerilen süre 1')); assert.equal(p.p0.tamam, '1/' + (en ? 4 : 6)); assert.equal(p.p1.oneri, p.bek1, t('önerilen süre 2')); assert.equal(p.p1.tamam, '2/' + (en ? 4 : 6));
     assert.ok(en ? /suggested \(estimate\)/.test(p.p0.metin) : /önerilen \(tahmini\)/.test(p.p0.metin), t('prova etiketi')); assert.notEqual(p.mic, 'true', t('mikrofon')); assert.ok(p.kutu.sol >= -1 && p.kutu.sag <= p.kutu.en + 1 && p.kutu.gen > 40, t('prova kutusu ' + JSON.stringify(p.kutu)));
     for (const o of [E.olc0, E.olc1]) { assert.ok(o.dYatay <= 1, t('yatay kaydırma')); assert.ok(o.sol >= -1 && o.sag <= o.en + 1, t('pencere taşıyor ' + JSON.stringify(o))); assert.deepEqual(o.tasan, [], t('taşan öğe')); }
-    assert.deepEqual(E.inv, [], t('ağ çağrısı ' + E.inv.join(','))); if (E.inv.length) GUVENLIK.modelCagrisi++; assert.equal(E.mik, 0, t('mikrofon')); if (E.mik) GUVENLIK.mikrofon++;
+    assert.deepEqual(E.inv, [], t('ağ çağrısı ' + E.inv.join(','))); assert.ok(E.fq <= 1, t('#74 son QA en çok bir kez')); if (E.inv.length) GUVENLIK.modelCagrisi++; assert.equal(E.mik, 0, t('mikrofon')); if (E.mik) GUVENLIK.mikrofon++;
     assert.deepEqual(E.hataK, [], t('konsol ' + JSON.stringify(E.hataK))); assert.deepEqual(E.ag, [], t('dış ağ')); if (E.ag.length) GUVENLIK.disAg++;
   }
 });
