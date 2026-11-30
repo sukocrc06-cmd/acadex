@@ -1,0 +1,245 @@
+{
+  "_aciklama": "#74-R5 (R5-09) #11 karşılığı, YENİ KONU. Kurgusal online dil kursu kayıt hunisi (50.000 → 1.400). Taban deste doğru (karşı örnek). Vakalar tek satırı değiştirir: son aşama (ücretli kayıt) eksik, dönüşüm gelir diye adlandırılmış, kullanıcı verisine dış atıf, ara aşama oranı paydası söylenmeden genel metrik adıyla. Kaynak parçası sentetik (example.org). Orijinal #11 fixture'ları değiştirilmedi.",
+  "konu": "Online Dil Kursu Platformunda Kayıt Hunisi",
+  "notlar": {
+    "taban": "Bir online dil kursu platformunun kayıt hunisini yönetim kuruluna anlat. Aşağıdaki kurgusal verileri kullan: 50.000 ziyaret, 21.000 kurs sayfası görüntüleme, 6.300 deneme dersi kaydı, 2.100 ödeme sayfası ve 1.400 ücretli kayıt. Aşamalar arası dönüşümleri hesapla. Ziyaretten ücretli kayda toplam dönüşümü göster. Verilerin gerçek bir şirketi temsil etmediğini belirt."
+  },
+  "deste": {
+    "id": "r5-huni",
+    "title": "Online Dil Kursu Platformunda Kayıt Hunisi",
+    "lang": "tr",
+    "kaynaklar": [
+      {
+        "sid": "wr5huni01",
+        "n": 1,
+        "title": "Dönüşüm oranı nasıl ölçülür",
+        "url": "https://ornek-egitim.example.org/donusum",
+        "parca": [
+          {
+            "pid": "p1",
+            "metin": "Dönüşüm oranı, kayıt ya da sipariş sayısının ziyaret sayısına bölünmesiyle bulunur. Kapalı hunide tek oturum içinde tamamlanmayan adımlar sayılmaz."
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "k",
+        "lay": "cover",
+        "notes": "Kendini tanıt ve konuyu tek cümleyle söyle.",
+        "els": [
+          {
+            "id": "k1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Online Dil Kursu Platformunda Kayıt Hunisi",
+            "size": 34
+          },
+          {
+            "id": "k2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Sentetik veri senaryosu · gerçek kurum veya kişi verisi değildir",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "h2",
+        "lay": "list",
+        "notes": "Her aşamada ne kadar kişinin sonraki adıma geçtiğini oku; en büyük kaybın kurs sayfasından deneme dersine olduğunu vurgula.",
+        "els": [
+          {
+            "id": "h2h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Aşamalar Arası Dönüşüm",
+            "size": 34
+          },
+          {
+            "id": "h2t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Ziyaretten kurs sayfasına: %42 (21.000/50.000)\nKurs sayfasından deneme dersine: %30 (6.300/21.000)\nDeneme dersinden ödeme sayfasına: %33,3 (2.100/6.300)\nÖdeme sayfasından ücretli kayda: %66,7 (1.400/2.100)",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "h3",
+        "lay": "list",
+        "notes": "Toplam dönüşümü ziyaret paydasıyla söyle; verilerin kurgusal olduğunu hatırlat.",
+        "els": [
+          {
+            "id": "h3h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Ziyaretten Ücretli Kayda Toplam Dönüşüm",
+            "size": 34
+          },
+          {
+            "id": "h3t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Ziyaretten ücretli kayda toplam dönüşüm: %2,8 (1.400/50.000)",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "h4",
+        "lay": "list",
+        "notes": "Kapalı hunide tek oturumda tamamlanmayan adımların sayılmadığını açıkla.",
+        "els": [
+          {
+            "id": "h4h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Ölçümün Sınırları",
+            "size": 34
+          },
+          {
+            "id": "h4t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Kapalı hunide tek oturum içinde tamamlanmayan adımlar sayılmaz. [1]",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "lay": "refs",
+        "notes": "Listeyi sesli okuma. Bu destedeki sayısal veriler kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler.",
+        "els": [
+          {
+            "id": "r1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Kaynakça",
+            "size": 34
+          },
+          {
+            "id": "r2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "[1] ornek-egitim.example.org. (t.y.). Dönüşüm oranı nasıl ölçülür. https://ornek-egitim.example.org/donusum",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "z",
+        "lay": "end",
+        "notes": "Teşekkür et ve soruları davet et.",
+        "els": [
+          {
+            "id": "z1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Teşekkürler",
+            "size": 34
+          },
+          {
+            "id": "z2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Sorular?",
+            "size": 20
+          }
+        ]
+      }
+    ]
+  },
+  "vakalar": [
+    {
+      "ad": "H0 karşı örnek: doğru deste (bütün aşamalar, toplam oran ziyaret paydalı, kavram atfı)",
+      "yama": [],
+      "beklenen": []
+    },
+    {
+      "ad": "H1 son aşama (ücretli kayıt) aşama listesinden düşmüş",
+      "yama": [
+        {
+          "el": "h2t",
+          "text": "Ziyaretten kurs sayfasına: %42 (21.000/50.000)\nKurs sayfasından deneme dersine: %30 (6.300/21.000)\nDeneme dersinden ödeme sayfasına: %33,3 (2.100/6.300)"
+        }
+      ],
+      "beklenen": [
+        "REQUIRED_DATA_MISSING@2"
+      ]
+    },
+    {
+      "ad": "H2 dönüşüm oranı gelir diye adlandırılmış",
+      "yama": [
+        {
+          "el": "h3h",
+          "text": "Kayıt Hunisi Satış Gelirini %2,8 Artırıyor"
+        }
+      ],
+      "beklenen": [
+        "METRIC_MISLABELED@3"
+      ]
+    },
+    {
+      "ad": "H3 kullanıcının kurgusal değerine dış kaynak atfı",
+      "yama": [
+        {
+          "el": "h3t",
+          "text": "Ziyaretten ücretli kayda toplam dönüşüm: %2,8 (1.400/50.000). [1]"
+        }
+      ],
+      "beklenen": [
+        "SYNTHETIC_CITED@3"
+      ]
+    },
+    {
+      "ad": "H4 ara aşama oranı paydası söylenmeden genel metrik adıyla (kaynak ziyaret paydalı)",
+      "yama": [
+        {
+          "el": "h2t",
+          "text": "Ziyaretten kurs sayfasına: %42 (21.000/50.000)\nKurs sayfasından deneme dersine: %30 (6.300/21.000)\nDeneme dersinden ödeme sayfasına: %33,3 (2.100/6.300)\nDönüşüm oranı: %66,7 (1.400/2.100)"
+        }
+      ],
+      "beklenen": [
+        "METRIC_SOURCE_MISMATCH@2"
+      ]
+    }
+  ]
+}

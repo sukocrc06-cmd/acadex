@@ -71,9 +71,9 @@ const {
   appendStudyCardToDoc, latexToUnicode, mermaidPrettyLabels,
   normalizeWorkedSteps, splitStepCalc, prettyCalc, splitCalcChain, renderMathInText,
   renderWorkedStepHtml, summaryParagraphs, inlineMarkdown, stripInlineMarkdown,
-  PDF_TYPE, mermaidToSteps
+  PDF_TYPE, mermaidToSteps, pdfEtiket
 } = new Function(
-  `${body}\nreturn { appendStudyCardToDoc, latexToUnicode, mermaidPrettyLabels, normalizeWorkedSteps, splitStepCalc, prettyCalc, splitCalcChain, renderMathInText, renderWorkedStepHtml, summaryParagraphs, inlineMarkdown, stripInlineMarkdown, PDF_TYPE, mermaidToSteps };`
+  `${body}\nreturn { appendStudyCardToDoc, latexToUnicode, mermaidPrettyLabels, normalizeWorkedSteps, splitStepCalc, prettyCalc, splitCalcChain, renderMathInText, renderWorkedStepHtml, summaryParagraphs, inlineMarkdown, stripInlineMarkdown, PDF_TYPE, mermaidToSteps, pdfEtiket };`
 )();
 
 /** Uretilen PDF'i pdftotext ile metne cevirip doner. */

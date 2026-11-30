@@ -124,7 +124,9 @@ if (!CHROME) {
     const a = T.A; assert.ok(!a.hata || !a.hata.length, JSON.stringify(a.hata));
     assert.equal(a.fqCagri, 1, 'elle koşu tek çağrı'); assert.ok(a.oto <= 1, 'yeni basımın otomatik koşusu en çok bir');
     assert.equal(a.govde.h, a.h, 'gönderilen h = istemci girdi özeti'); assert.deepEqual(a.govde.kaynak, [{ sid: 's-ab12', parca: ['Şehir merkezi kırsala göre 3–5 °C daha sıcak'] }]);
-    assert.deepEqual(Object.keys(a.sonqa).sort(), ['bulgu', 'durum', 'h', 'kapsam', 'metinYalniz', 'model', 'profil', 'saglayici', 'surum', 't', 'tok', 'v']);
+    assert.deepEqual(Object.keys(a.sonqa).sort(), ['bulgu', 'durum', 'gk', 'h', 'kapsam', 'kip', 'metinYalniz', 'model', 'profil', 'saglayici', 'soz', 'surum', 't', 'tok', 'v']);      /* #74-R5 (R5-05): sözleşme sürümü, kip, görsel kapsam sayıları */
+    assert.ok(Number.isInteger(a.sonqa.soz) && a.sonqa.soz >= 3, 'soz: ' + a.sonqa.soz); assert.ok(['kor', 'butunlesik'].includes(a.sonqa.kip), 'kip: ' + a.sonqa.kip);
+    assert.ok(a.sonqa.gk === null || (typeof a.sonqa.gk === 'object' && Object.values(a.sonqa.gk).every((x) => typeof x === 'number')), 'gk yalnız sayı: ' + JSON.stringify(a.sonqa.gk));
     assert.equal(a.sonqa.model, 'gemini-3.5-flash-lite'); assert.equal(a.sonqa.surum, SURUM); assert.equal(a.sonqa.h, a.h);
     assert.deepEqual(a.sonqa.bulgu, [[3, 'AI_TITLE_MISMATCH', 'warning', null], [3, 'AI_CLAIM_UNSUPPORTED', 'info', 's-ab12']]);
     assert.deepEqual(a.bulgu, ['AI_CLAIM_UNSUPPORTED@3@info', 'AI_TITLE_MISMATCH@3@warning']);

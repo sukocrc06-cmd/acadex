@@ -1,0 +1,33 @@
+# #74-R5 (R5-07, 30.11.2026): yayına yalnız uygulama dosyaları girer.
+# R4 denetimi: acadex.com.tr CLAUDE.md, tests/ (fixture'lar dahil), supabase kaynakları ve package.json'ı sunuyordu.
+# Sözdizimi .gitignore ile aynı; kök kalıplar "/" ile başlar (alt klasördeki aynı adlı dosyalar etkilenmez).
+# Lisanslar (THIRD-PARTY-LICENSES.md, labs/*/data/LISANS.txt) ve uygulama dosyaları yayında kalır.
+# Değişince: node tests/vercel-kapsam.js
+
+# testler, fixture'lar, benchmark yanıtları
+/tests/
+
+# sunucu kaynağı (edge function'lar elle / Actions ile deploy edilir) ve göçler
+/supabase/
+
+# iç belgeler
+/CLAUDE.md
+/README.md
+/DEPLOY-*.md
+/Claude outputs/
+/Yeni Metin Belgesi.txt
+
+# geliştirme yapılandırması ve araçlar
+/package.json
+/package-lock.json
+/deno.lock
+/node_modules/
+/.github/
+/tools/
+/*.ps1
+/.gitattributes
+/.gitignore
+/.vscode/
+/.claude/
+/.env
+/.env.*

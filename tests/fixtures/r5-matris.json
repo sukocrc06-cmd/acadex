@@ -1,0 +1,205 @@
+{
+  "_aciklama": "#74-R5 (R5-09) #25 karşılığı, YENİ KONU. Kurgusal kütüphane platformu seçimi; kaynak yok (kaynakla ilgili bulgu karışmasın). Vakalar aynı desteye uygulanır: notta doldurulmuş matris istenip hücreler boşsa MATRIX_CELLS_EMPTY; notta boş/taslak matris açıkça istenmişse karşı örnek (bulgu yok); hücreler doluysa bulgu yok. Orijinal gemini-74-benchmark.json #25 değiştirilmedi. Fixture başarısı gerçek üretim başarısı değildir.",
+  "konu": "Belediye Kütüphanesi İçin Üç Dijital Arşiv Platformunun Seçimi",
+  "notlar": {
+    "dolu": "Belediye kütüphane kurulu için üç kurgusal dijital arşiv platformunu (Platform X, Platform Y, Platform Z) karşılaştır. Lisans maliyeti, erişilebilirlik, veri taşıma ve destek süresi ölçütlerini değerlendir. Karar matrisi oluştur ve her ölçütü üç platform için yaz. Sonuçta tek platformu koşulsuz en iyi ilan etme.",
+    "taslak": "Belediye kütüphane kurulu için üç kurgusal dijital arşiv platformunu (Platform X, Platform Y, Platform Z) karşılaştır. Lisans maliyeti, erişilebilirlik, veri taşıma ve destek süresi ölçütlerini listele. Kurulun toplantıda kendisinin dolduracağı, hücreleri boş bırakılmış bir taslak karar matrisi hazırla."
+  },
+  "deste": {
+    "id": "r5-matris",
+    "title": "Belediye Kütüphanesi İçin Üç Dijital Arşiv Platformunun Seçimi",
+    "lang": "tr",
+    "slides": [
+      {
+        "id": "k",
+        "lay": "cover",
+        "notes": "Kendini tanıt ve konuyu tek cümleyle söyle.",
+        "els": [
+          {
+            "id": "k1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Belediye Kütüphanesi İçin Üç Dijital Arşiv Platformunun Seçimi",
+            "size": 34
+          },
+          {
+            "id": "k2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Sentetik veri senaryosu · gerçek kurum veya kişi verisi değildir",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "lay": "list",
+        "notes": "Dört ölçütü kısaca tanıt; ağırlıkların kurulun önceliğine göre değişebileceğini söyle.",
+        "els": [
+          {
+            "id": "m2h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Değerlendirme Ölçütleri",
+            "size": 34
+          },
+          {
+            "id": "m2t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Lisans maliyeti: yıllık lisans ve bakım bedeli\nErişilebilirlik: ekran okuyucu ve mobil uyum\nVeri taşıma: mevcut kataloğun aktarımı\nDestek süresi: sözleşmedeki destek yılı",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "lay": "table",
+        "notes": "Matrisi ölçüt ölçüt oku; her hücrenin kurulun değerlendirmesiyle güncelleneceğini belirt.",
+        "els": [
+          {
+            "id": "m3h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Karar Matrisi: Ölçüt × Platform",
+            "size": 34
+          },
+          {
+            "id": "m3tb",
+            "type": "table",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 300,
+            "table": {
+              "headers": [
+                "Ölçüt",
+                "Platform X",
+                "Platform Y",
+                "Platform Z"
+              ],
+              "rows": [
+                [
+                  "Lisans maliyeti",
+                  "‑",
+                  "‑",
+                  "‑"
+                ],
+                [
+                  "Erişilebilirlik",
+                  "‑",
+                  "‑",
+                  "iyi"
+                ],
+                [
+                  "Veri taşıma",
+                  "‑",
+                  "‑",
+                  "‑"
+                ],
+                [
+                  "Destek süresi",
+                  "‑",
+                  "—",
+                  "‑"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "m4",
+        "lay": "list",
+        "notes": "Kararın varsayımlarını söyle; tek platform koşulsuz en iyi değildir.",
+        "els": [
+          {
+            "id": "m4h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Kararın Varsayımları",
+            "size": 34
+          },
+          {
+            "id": "m4t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Ağırlıklar kurulun önceliklerine göre değişebilir.\nPlatform bilgileri kurgusaldır; satın alma öncesi teklif alınmalıdır.",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "z",
+        "lay": "end",
+        "notes": "Teşekkür et ve soruları davet et.",
+        "els": [
+          {
+            "id": "z1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Teşekkürler",
+            "size": 34
+          },
+          {
+            "id": "z2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Sorular?",
+            "size": 20
+          }
+        ]
+      }
+    ]
+  },
+  "vakalar": [
+    {
+      "ad": "M1 doldurulmuş matris istenmiş, hücrelerin çoğu boş",
+      "not": "dolu",
+      "beklenen": [
+        "MATRIX_CELLS_EMPTY@3"
+      ],
+      "niyet": "decision matrix with every cell filled in"
+    },
+    {
+      "ad": "M2 karşı örnek: boş/taslak matris açıkça istenmiş",
+      "not": "taslak",
+      "beklenen": [],
+      "niyet": "blank / draft decision matrix: empty cells are accepted"
+    },
+    {
+      "ad": "M3 karşı örnek: hücreler dolu",
+      "not": "dolu",
+      "doldur": true,
+      "beklenen": [],
+      "niyet": "decision matrix with every cell filled in"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "_aciklama": "#74-R5 (R5-03/R5-09) üretim planı davranış fixture'ı. Yeni konu (belediye yağmur suyu hasadı); kaynak metinleri sentetik ve kısa, gerçek kurum/kişi yok. Orijinal benchmark fixture'ları değiştirilmedi. Canlı Groq/Tavily/Gemini çağrısı yok.",
+  "govde": {
+    "action": "research",
+    "topic": "Orta Ölçekli Bir Belediyede Yağmur Suyu Hasadı Programı",
+    "story": "auto",
+    "slideCount": 8,
+    "contentCount": 5,
+    "tone": "corporate",
+    "language": "tr",
+    "instructions": "Belediye meclisine 3 yıllık yağmur suyu hasadı programı sun. Maliyet ve risk bölümü mutlaka olsun; 2025 yağış verisini kullan. Tedavi önerisi verme.",
+    "profil": { "amac": "ikna", "kitle": "yonetici" }
+  },
+  "arama": {
+    "queries": ["yağmur suyu hasadı belediye programı", "yağmur suyu hasadı maliyet risk", "rainwater harvesting municipal programme"],
+    "topicEn": "municipal rainwater harvesting programme",
+    "ask": "Program meclis için uygulanabilir mi?",
+    "aspects": ["toplama sistemleri", "depolama", "maliyet", "bakım", "riskler"]
+  },
+  "srcs": [
+    { "id": 1, "title": "Yağmur suyu hasadı sistemleri rehberi", "url": "https://ornek-su.example.org/rehber", "site": "ornek-su.example.org", "date": "2025-04-01",
+      "snippet": "Çatı yüzeyinden toplanan yağmur suyu süzülerek depoda saklanır.",
+      "text": "Çatı yüzeyinden toplanan yağmur suyu kaba süzgeçten geçirilerek yer altı ya da yer üstü depoda saklanır. Depolanan su bahçe sulaması, tuvalet rezervuarı ve temizlik için kullanılabilir. İlk yıkama düzeneği çatıdaki ilk kirli suyu ayırır. Sistem bakımı süzgeç temizliği ve depo denetimini kapsar." },
+    { "id": 2, "title": "Kamu binalarında su verimliliği", "url": "https://ornek-kamu.example.org/su", "site": "ornek-kamu.example.org", "date": "2025-09-12",
+      "snippet": "Kamu binalarında hasat edilen su şebeke tüketimini azaltır.",
+      "text": "Kamu binalarında hasat edilen yağmur suyu şebeke suyu tüketimini azaltır. Okul ve spor salonu gibi geniş çatılı binalar önceliklidir. Yatırımın geri dönüşü yerel su tarifesine, yağış rejimine ve depo hacmine bağlıdır. Kuraklık yıllarında depo doluluğu düşer." },
+    { "id": 3, "title": "Kentsel taşkın yönetiminde yerinde depolama", "url": "https://ornek-sehir.example.org/taskin", "site": "ornek-sehir.example.org", "date": "2024-11-03",
+      "snippet": "Yerinde depolama yağış anında kanalizasyon yükünü azaltır.",
+      "text": "Yerinde yağmur suyu depolama yoğun yağış anında yüzey akışını geciktirir ve kanalizasyon hattının yükünü azaltır. Depoların taşma hattı doğru tasarlanmazsa bodrum su baskını riski doğar. Lejyonella ve sivrisinek üremesine karşı kapalı depo ve düzenli denetim gerekir." }
+  ]
+}

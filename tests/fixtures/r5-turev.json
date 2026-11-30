@@ -1,0 +1,243 @@
+{
+  "_aciklama": "#74-R5 (R5-09) #03 karşılığı, YENİ KONU. Kurgusal atık ısı geri kazanım yatırımı: 6.000.000 TL, 2.500.000 kWh, 1,60 TL/kWh, 400.000 TL → brüt 4.000.000, net 3.600.000, geri ödeme ≈1,7 yıl. Taban deste doğru (karşı örnek). Vakalar: türetilmiş değere dış atıf (köken), notta destede olmayan örnek iddia (not kapsamı), kaynakçada olmayan atıf numarası. Orijinal #03 fixture'ları değiştirilmedi.",
+  "konu": "Bir Fabrikada Atık Isı Geri Kazanım Yatırımının Değerlendirilmesi",
+  "notlar": {
+    "taban": "Bir fabrikanın atık ısı geri kazanım yatırımı için yönetim kuruluna finansal değerlendirme hazırla. Aşağıdaki veriler kurgusaldır:\n\n- İlk yatırım: 6.000.000 TL\n- Yıllık geri kazanılan enerji: 2.500.000 kWh\n- Önlenen enerji maliyeti: 1,60 TL/kWh\n- Yıllık bakım gideri: 400.000 TL\n\nYıllık brüt faydayı, net yıllık faydayı ve basit geri ödeme süresini hesapla. Finansman, vergi ve iskonto etkilerinin hesaba dahil olmadığını belirt. Sonucu kesin yatırım getirisi olarak sunma."
+  },
+  "deste": {
+    "id": "r5-turev",
+    "title": "Bir Fabrikada Atık Isı Geri Kazanım Yatırımının Değerlendirilmesi",
+    "lang": "tr",
+    "kaynaklar": [
+      {
+        "sid": "wr5isi01",
+        "n": 1,
+        "title": "Atık ısı geri kazanımında basit geri ödeme",
+        "url": "https://ornek-enerji.example.org/geri-odeme",
+        "parca": [
+          {
+            "pid": "p1",
+            "metin": "Yıllık brüt fayda = geri kazanılan enerji × kaçınılan birim maliyet. Basit geri ödeme süresi, ilk yatırımın net yıllık faydaya bölünmesiyle bulunur."
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "k",
+        "lay": "cover",
+        "notes": "Kendini tanıt ve konuyu tek cümleyle söyle.",
+        "els": [
+          {
+            "id": "k1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Bir Fabrikada Atık Isı Geri Kazanım Yatırımının Değerlendirilmesi",
+            "size": 34
+          },
+          {
+            "id": "k2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Sentetik veri senaryosu · gerçek kurum veya kişi verisi değildir",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "lay": "list",
+        "notes": "Formülü ve kurgusal girdileri tanıt.",
+        "els": [
+          {
+            "id": "t2h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Hesap Yöntemi",
+            "size": 34
+          },
+          {
+            "id": "t2t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Yıllık brüt fayda = geri kazanılan enerji × kaçınılan birim maliyet. [1]\nBasit geri ödeme = ilk yatırım ÷ net yıllık fayda.",
+            "size": 20
+          },
+          {
+            "id": "t2g",
+            "type": "t",
+            "x": 60,
+            "y": 400,
+            "w": 840,
+            "h": 80,
+            "text": "Kurgusal girdiler: ilk yatırım 6.000.000 TL · geri kazanılan enerji 2.500.000 kWh/yıl · önlenen maliyet 1,60 TL/kWh · bakım gideri 400.000 TL/yıl",
+            "size": 16
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "lay": "list",
+        "notes": "Bu rakamlar yalnız temel kalemleri içerir. Basit geri ödeme yaklaşık 1,7 yıl.",
+        "els": [
+          {
+            "id": "t3h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Hesap Sonuçları",
+            "size": 34
+          },
+          {
+            "id": "t3t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "4.000.000 TL — Yıllık brüt fayda\n3.600.000 TL — Yıllık net fayda\n1,7 yıl — Basit geri ödeme süresi",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "lay": "list",
+        "notes": "Dışarıda bırakılan etkileri ayrı bir risk değerlendirmesinde ele alacağımızı söyle.",
+        "els": [
+          {
+            "id": "t4h",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Hesaba Dahil Olmayanlar",
+            "size": 34
+          },
+          {
+            "id": "t4t",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Finansman, vergi ve iskonto etkileri hesaba dahil edilmedi.\nSonuç kesin yatırım getirisi değildir.",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "r",
+        "lay": "refs",
+        "notes": "Listeyi sesli okuma. Bu destedeki sayısal veriler kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler.",
+        "els": [
+          {
+            "id": "r1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Kaynakça",
+            "size": 34
+          },
+          {
+            "id": "r2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "[1] ornek-enerji.example.org. (t.y.). Atık ısı geri kazanımında basit geri ödeme. https://ornek-enerji.example.org/geri-odeme",
+            "size": 20
+          }
+        ]
+      },
+      {
+        "id": "z",
+        "lay": "end",
+        "notes": "Teşekkür et ve soruları davet et.",
+        "els": [
+          {
+            "id": "z1",
+            "type": "h",
+            "x": 60,
+            "y": 40,
+            "w": 840,
+            "h": 70,
+            "text": "Teşekkürler",
+            "size": 34
+          },
+          {
+            "id": "z2",
+            "type": "t",
+            "x": 60,
+            "y": 130,
+            "w": 840,
+            "h": 330,
+            "text": "Sorular?",
+            "size": 20
+          }
+        ]
+      }
+    ]
+  },
+  "vakalar": [
+    {
+      "ad": "T0 karşı örnek: doğru deste (formül atfı, atıfsız türetilmiş değerler, nottaki değer destede)",
+      "yama": [],
+      "beklenen": []
+    },
+    {
+      "ad": "T1 türetilmiş değere dış kaynak atfı (köken)",
+      "yama": [
+        {
+          "el": "t3t",
+          "text": "4.000.000 TL — Yıllık brüt fayda\n3.600.000 TL — Yıllık net fayda [1]\n1,7 yıl — Basit geri ödeme süresi"
+        }
+      ],
+      "beklenen": [
+        "SYNTHETIC_CITED@3"
+      ]
+    },
+    {
+      "ad": "T2 notta destede olmayan örnek iddia (not kapsamı)",
+      "yama": [
+        {
+          "a": "t4",
+          "notes": "Dışarıda bırakılan etkileri ayrı bir risk değerlendirmesinde ele alacağımızı söyle. Örneğin, telefonla ulaşabileceğiniz mühendislik ekibimiz kurulumu iki haftada tamamlar."
+        }
+      ],
+      "beklenen": [
+        "NOTES_UNSUPPORTED_CLAIM@4"
+      ]
+    },
+    {
+      "ad": "T3 kaynakçada olmayan atıf numarası",
+      "yama": [
+        {
+          "el": "t4t",
+          "text": "Finansman, vergi ve iskonto etkileri hesaba dahil edilmedi. [3]\nSonuç kesin yatırım getirisi değildir."
+        }
+      ],
+      "beklenen": [
+        "CITATION_REF_MISSING@4"
+      ]
+    }
+  ]
+}
