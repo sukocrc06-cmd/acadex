@@ -15,14 +15,14 @@ const read = (p) => fs.readFileSync(path.join(kok, p), 'utf8');
 let gec = 0, kal = 0;
 const t = (ad, fn) => { try { fn(); gec++; console.log('  ok    ' + ad); } catch (e) { kal++; console.log('  FAIL  ' + ad + '\n        ' + String(e.message).split('\n').join('\n        ')); } };
 
-const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'isaretCoz', 'GORSEL_MAX', 'gorselCoz', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
+const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'isaretCoz', 'GORSEL_MAX', 'gorselCoz', 'DUZ_TUR', 'duzeltmeCoz', 'KOSUL_TUR', 'rehberCoz', 'JURI_EKSEN', 'juriSoruCoz', 'juriPuanCoz', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
 const istemci = read('cad/acadia-ajan.js');
 
 /* --- A --- */
 t('A1 kapı: yalnız {acik:true} açık; günlük sınır 1–1000, varsayılan 80; gemini yalnız false ile kapanır', () => {
   assert.equal(S.kapiCoz(null), null); assert.equal(S.kapiCoz({}), null); assert.equal(S.kapiCoz({ acik: 'true' }), null); assert.equal(S.kapiCoz({ acik: false }), null);
-  assert.deepEqual(S.kapiCoz({ acik: true }), { gunluk: 80, gemini: true, gorsel: true });
-  assert.deepEqual(S.kapiCoz({ acik: true, gunluk: 5000, gemini: false, gorsel: false }), { gunluk: 1000, gemini: false, gorsel: false });
+  assert.deepEqual(S.kapiCoz({ acik: true }), { gunluk: 80, gemini: true, gorsel: true, juri: 8 });
+  assert.deepEqual(S.kapiCoz({ acik: true, gunluk: 5000, gemini: false, gorsel: false, juri: 500 }), { gunluk: 1000, gemini: false, gorsel: false, juri: 100 });
   assert.equal(S.kapiCoz({ acik: true, gunluk: 0 }).gunluk, 1);
 });
 t('A2 yönlendirme: eleştiri/yönetmelik/proje sorusu 120b önce; kısa basit soru 20b önce; her zaman iki model', () => {
@@ -171,6 +171,107 @@ t('E7 hafıza tablosu: yalnız sahibi, misafir yazamaz, boy sınırları; istemc
   assert.match(sql2, /jsonb_array_length\(mesajlar\) <= 40/);
   assert.match(istemci, /if \(!izinVar\(\) \|\| !s \|\| !pid/);
   assert.match(istemci, /if \(h\) hafizaEkle\(soru, j\.cevap\)/);
+});
+
+/* --- F: 3. aşama --- */
+t('F1 tuval işaretleri: yalnız bilinen kimlik, numara 1–9 tekil (çakışan yeniden numaralanır), tür üç değerden biri, en çok 6, sıralı', () => {
+  const n = new Set(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
+  const r = S.isaretCoz([{ no: 2, id: 'A', tur: 'sorun', not: 'x' }, { no: 2, id: 'B', tur: 'kötü' }, { no: 1, id: 'UYDURMA' }, { no: 99, id: 'C' }, { id: 'D' }, { id: 'E' }, { id: 'F' }, { id: 'G' }], n);
+  assert.equal(r.length, 6); assert.ok(!r.some((x) => x.id === 'UYDURMA'));
+  assert.equal(new Set(r.map((x) => x.no)).size, r.length);
+  assert.deepEqual(r.map((x) => x.no), [...r.map((x) => x.no)].sort((a, b) => a - b));
+  assert.equal(r.find((x) => x.id === 'B').tur, 'not');
+  const c = S.cevapCoz('{"cevap":"x","olculer":[{"id":"A","id2":"B"},{"id":"A","id2":"A"},{"id":"A","id2":"YOK"}]}', new Set(), n);
+  assert.deepEqual(c.olculer, [{ id: 'A', id2: 'B' }]);
+});
+t('F2 görsel girdi: yalnız PNG/JPEG base64 data URL, boy sınırlı; kapı gorsel:false ile kapanır', () => {
+  assert.deepEqual(S.gorselCoz('data:image/png;base64,QUJD'), { mime: 'image/png', veri: 'QUJD' });
+  assert.equal(S.gorselCoz('data:image/svg+xml;base64,QUJD'), null);
+  assert.equal(S.gorselCoz('data:image/png;base64,<script>'), null);
+  assert.equal(S.gorselCoz('https://x/y.png'), null);
+  assert.equal(S.gorselCoz('data:image/png;base64,' + 'A'.repeat(S.GORSEL_MAX)), null);
+  assert.equal(S.kapiCoz({ acik: true, gorsel: false }).gorsel, false);
+});
+t('F3 sunucu: gözlem yalnız ilk turda ve proje modeliyle hesaplanır, araç yanıtında geri döner, doğrulama havuzuna girmez', () => {
+  const f = read('supabase/functions/acadia-mimar/index.ts');
+  assert.match(f, /if \(!gozlem && !ak\.tur && projeMetin && kapi\.gorsel\)/);
+  assert.match(f, /return json\(\{ tur: 'arac', cagrilar, adim: ak\.tur, gozlem \}\)/);
+  const destek = f.match(/const destek = \[([^\]]+)\]/)[1];
+  assert.ok(!/gozlem/.test(destek), 'gözlem kanıt değildir');
+  assert.match(f, /const nesneIds = kimlikler\(projeMetin \+ odakMetin/);
+});
+t('F4 istemci: görüntü yalnız izinliyken ve ilk turda gider; gözlem geri yollanır; @ad ve seçim odağa girer; ölçü değeri çizimden', () => {
+  assert.match(istemci, /if \(izinli && \(gorselIstek \|\| gorselSorusu\(soru\)\)\) \{ try \{ gorsel = goruntuAl\(\);/);
+  assert.match(istemci, /gorsel: akis\.length \|\| gozlem \? null : gorsel, gozlem: gozlem/);
+  assert.match(istemci, /if \(j\.gozlem\) gozlem = String\(j\.gozlem\)/);
+  assert.match(istemci, /var odak = izinli \? odakAl\(soru\) : \[\]/);
+  assert.match(istemci, /return e \? \{ id: o\.id, id2: o\.id2, p: e\.p, q: e\.q, d: e\.d \}/);
+  assert.match(istemci, /var e = enYakin\(a, b\)/);
+  assert.match(istemci, /s\.length > 1500000/);
+});
+
+/* --- G: 4. aşama --- */
+t('G1 düzeltme önerileri: yalnız beyaz liste türleri, bilinen kimlik, değer sınırları; en çok 3; ham işlem kabul edilmez', () => {
+  const n = new Set(['KAPI-3', 'MAHAL-7', 'DUVAR-1', 'LINE-9']);
+  const r = S.duzeltmeCoz([
+    { tur: 'kapi_genislik', id: 'KAPI-3', cm: 90, baslik: 'Kapıyı 90 cm yap' },
+    { tur: 'kapi_genislik', id: 'KAPI-3', cm: 5 },                    /* sınır dışı */
+    { tur: 'sil', id: 'LINE-9' },                                       /* ham işlem: reddedilir */
+    { tur: 'mahal_ad', id: 'UYDURMA', ad: 'Mutfak' },                  /* bilinmeyen kimlik */
+    { tur: 'katman_tasi', ids: ['LINE-9', 'YOK'], katman: 'DUVAR' },
+    { tur: 'duvar_kalinlik', id: 'DUVAR-1', cm: 25 },
+  ], n);
+  assert.deepEqual(r.map((x) => x.tur), ['kapi_genislik', 'katman_tasi', 'duvar_kalinlik']);
+  assert.deepEqual(r[1].ids, ['LINE-9']);
+  assert.ok(!S.DUZ_TUR.includes('sil') && !S.DUZ_TUR.includes('ekle'));
+  assert.deepEqual(S.cevapCoz('{"cevap":"x","duzeltmeler":[{"tur":"mahal_ad","id":"MAHAL-7","ad":"Salon"}]}', new Set(), n).duzeltmeler[0].ad, 'Salon');
+});
+t('G2 rehber: en çok 8 adım; bilinmeyen koşul manuel olur; komut büyük harf; sayılar sınırlı', () => {
+  const r = S.rehberCoz({ baslik: 'Kesit', adimlar: [
+    { metin: 'Kesit çizgisini koy', komut: 'KESITIS', kosul: { tur: 'nesne_var', tip: 'kesitis', en_az: 1 } },
+    { metin: 'Ölçüle', komut: 'rm -rf', kosul: { tur: 'olcu_var', en_az: 9999 } },
+    { metin: 'Kontrol', kosul: { tur: 'kod_calistir', js: 'alert(1)' } },
+    { metin: '', kosul: { tur: 'manuel' } },
+  ] });
+  assert.equal(r.adimlar.length, 3);
+  assert.equal(r.adimlar[0].komut, 'KESITIS'); assert.equal(r.adimlar[1].komut, null);
+  assert.equal(r.adimlar[1].kosul.en_az, 200);
+  assert.deepEqual(r.adimlar[2].kosul, { tur: 'manuel' });
+  assert.equal(S.rehberCoz({ adimlar: Array.from({ length: 12 }, (_, i) => ({ metin: 'a' + i })) }).adimlar.length, 8);
+});
+t('G3 jüri: 5 eksen, en çok 5 soru, eksen yoksa sırayla; puan 0–100 dışı reddedilir', () => {
+  const s = S.juriSoruCoz({ sorular: [{ eksen: 'kavram', soru: 'Avlu kavramın plana nasıl yansıyor?' }, { eksen: 'uydurma', soru: 'Salonun kuzeye bakması bilinçli mi?' }, { soru: 'kısa' }] });
+  assert.deepEqual(s.map((x) => x.eksen), ['kavram', 'fonksiyon']);
+  assert.equal(S.juriPuanCoz({ puan: 140 }), null);
+  assert.deepEqual(S.juriPuanCoz({ puan: 72.4, guclu: 'g', gelistir: 'x', ornek: 'o' }), { puan: 72, guclu: 'g', gelistir: 'x', ornek: 'o' });
+});
+t('G4 sunucu: jüri ayrı kota, değerlendirme kota harcamaz, rehber soru hakkından düşer', () => {
+  const f = read('supabase/functions/acadia-mimar/index.ts');
+  assert.match(f, /await kota\('acadia_juri', kapi\.juri\)/);
+  assert.match(f, /if \(b\.action === 'rehber'\) \{[\s\S]*?await kota\('acadia_mimar', kapi\.gunluk\)/);
+  const deg = f.slice(f.indexOf('/* juri_degerlendir'), f.indexOf("return json({ tur: 'juri_puan'"));
+  assert.ok(!/kota\(/.test(deg), 'değerlendirme kota almaz');
+});
+
+const cozum = read('cad/acadia-cozum.js');
+t('G5 istemci düzeltme: yalnız C.dene ile önizlenir, uygulamadan önce yeniden denetlenir, C.islem ile tek adım; yeni kritik bulgu engeller', () => {
+  assert.match(cozum, /var r = C\.dene\(U\.d, ops\);/);
+  assert.match(cozum, /var h = C\.denetle\(U\.d, b\.ops\); if \(h\.length\)/);
+  assert.match(cozum, /C\.islem\(U\.d, 'Acadia düzeltmesi: ' \+ b\.z\.baslik, function \(dd\) \{ C\.uygula\(dd, b\.ops\); \}\)/);
+  assert.match(cozum, /kritik \? ' disabled/);
+  for (const tur of S.DUZ_TUR) assert.ok(cozum.includes("case '" + tur + "'"), 'istemci opsKur: ' + tur);
+});
+t('G6 rehber koşulları: sunucu beyaz listesi = istemci sınayıcısı; jüri cevabı yalnız prova açıkken yakalanır', () => {
+  for (const k of S.KOSUL_TUR.filter((x) => x !== 'manuel')) assert.ok(cozum.includes("case '" + k + "'"), 'kosulSina: ' + k);
+  assert.match(cozum, /if \(juri && juri\.aktif && !Y\.bekleyen\) \{ juriCevap\(s\); return; \}/);
+  assert.match(cozum, /I\.izinSor\(function \(ok\) \{ if \(ok\) basla\(\);/);
+});
+t('G7 sağlık taraması yereldir (ağ yok): Inspector + yönetmelik + anlatım; çekirdek ajandan sonra yüklenir', () => {
+  const tara = cozum.slice(cozum.indexOf('var saglikTara'), cozum.indexOf('var saglikKart'));
+  assert.ok(/C\.dogrula\(d\)/.test(tara) && /C\.yonetmelikDenetle/.test(tara));
+  assert.ok(!/istek\(|fetch\(/.test(tara), 'tarama buluta gitmez');
+  const html = read('cad/index.html');
+  assert.ok(html.indexOf('<script src="acadia-ajan.js') < html.indexOf('<script src="acadia-cozum.js'));
 });
 
 console.log('\n' + gec + ' test gecti' + (kal ? ' (' + kal + ' BASARISIZ)' : ''));

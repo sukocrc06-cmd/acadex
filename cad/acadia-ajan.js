@@ -102,6 +102,8 @@ var noktalar = function (v) {
   if (v.p) v.p.forEach(function (p) { P.push([p[0], p[1]]); });
   if (v.tip === 'circle') [0, 90, 180, 270].forEach(function (a) { P.push([v.cx + v.r * Math.cos(a * Math.PI / 180), v.cy + v.r * Math.sin(a * Math.PI / 180)]); });
   if (v.x != null && v.y != null) P.push([v.x, v.y]);
+  if ((v.tip === 'kapi' || v.tip === 'pencere') && v.duvar) { var ac = acikNokta(v); if (ac) P.push([ac[0], ac[1]]); }   /* açıklık: duvar üzerindeki konumu */
+  if (v.tip === 'mahal' && v.sinir) v.sinir.forEach(function (p) { P.push([p[0], p[1]]); });
   /* kenar boyunca örnek */
   var seg = v.tip === 'line' ? [[v.x1, v.y1, v.x2, v.y2]] : (v.p || []).map(function (p, i, a) { var q = a[(i + 1) % a.length]; return i < a.length - 1 || v.kapali ? [p[0], p[1], q[0], q[1]] : null; }).filter(Boolean);
   seg.forEach(function (s) { for (var t = 1; t < 10; t++) P.push([s[0] + (s[2] - s[0]) * t / 10, s[1] + (s[3] - s[1]) * t / 10]); });
@@ -109,6 +111,9 @@ var noktalar = function (v) {
 };
 var mesafe = function (a, b) {
   var d = U.d;
+  /* nokta gibi davranan nesneler (kapı/pencere konumu): örnek noktalar arası en kısa uzaklık */
+  var nokta = function (v) { return v.tip === 'kapi' || v.tip === 'pencere'; };
+  if (nokta(a) || nokta(b)) { var en0 = Infinity, A2 = noktalar(a), B2 = noktalar(b); A2.forEach(function (p) { if (!nokta(b)) { try { var x0 = G.noktaVarlik(p[0], p[1], b, d); if (x0 < en0) en0 = x0; } catch (e) { } } B2.forEach(function (q) { var x1 = Math.hypot(p[0] - q[0], p[1] - q[1]); if (x1 < en0) en0 = x1; }); }); return en0; }
   try { if (G.kesVarlik(a, b).length) return 0; } catch (e) { }
   var en = Infinity;
   noktalar(a).forEach(function (p) { try { var x = G.noktaVarlik(p[0], p[1], b, d); if (x < en) en = x; } catch (e) { } });
@@ -285,7 +290,7 @@ var hafizaKart = function () {
 var izinSor = function (cb) {
   var l = D.getElementById('cd-sohbet'); if (!l) { cb(false); return; }
   var p = D.createElement('div'); p.className = 'cd-m a cd-ac-izin';
-  p.innerHTML = '<b>Çizimine bakmam için izin verir misin?</b><p>Bu soruyu doğru cevaplamak için çiziminin <b>özeti</b> Acadex sunucusuna gider: oda adları ve alanları, duvar/kapı/pencere ölçüleri, katmanlar, kontrol bulguları. Dosyanın kendisi gitmez, saklanmaz; model gerektiğinde ölçümü senin tarayıcında yaptırır.</p><div class="cd-ac-tak"><button type="button" data-iz="1">İzin ver</button><button type="button" data-iz="0">Şimdilik hayır</button></div><p class="cd-not">İzni istediğin zaman komut satırına BULUTIZIN yazarak geri alabilirsin.</p>';
+  p.innerHTML = '<b>Çizimine bakmam için izin verir misin?</b><p>Bu soruyu doğru cevaplamak için çiziminin <b>özeti</b> Acadex sunucusuna gider: oda adları ve alanları, duvar/kapı/pencere ölçüleri, katmanlar, kontrol bulguları. Yerleşim ya da anlatım sorularında çiziminin bir <b>görüntüsü</b> de gider. Dosyanın kendisi gitmez, saklanmaz; model gerektiğinde ölçümü senin tarayıcında yaptırır.</p><div class="cd-ac-tak"><button type="button" data-iz="1">İzin ver</button><button type="button" data-iz="0">Şimdilik hayır</button></div><p class="cd-not">İzni istediğin zaman komut satırına BULUTIZIN yazarak geri alabilirsin.</p>';
   l.appendChild(p); l.scrollTop = l.scrollHeight;
   p.addEventListener('click', function (e) { var b = e.target.closest('[data-iz]'); if (!b) return; var ok = b.getAttribute('data-iz') === '1'; if (ok) izinYaz(true); p.querySelector('.cd-ac-tak').remove(); p.insertAdjacentHTML('beforeend', '<p class="cd-not">' + (ok ? 'Teşekkürler; çizim özetini kullanacağım.' : 'Tamam; çizimine bakmadan genel bilgiyle cevaplayacağım.') + '</p>'); cb(ok); });
 };
@@ -307,15 +312,20 @@ var sor = function (soru, konular, gecmis, cb) {
   var devam = function (izinli, h) {
     var proje = null; if (izinli) { try { proje = projeModeli(); } catch (e) { proje = null; } }
     var gecmis2 = h && h.mesajlar.length ? h.mesajlar.slice(-8) : (gecmis || []).slice(-8), haf = h ? { kunye: h.kunye, ozet: h.ozet } : null;
+    /* 3. aşama: odak nesneler (seçim + @ad) ve gerekiyorsa çizim görüntüsü (yalnız izinliyken) */
+    var odak = izinli ? odakAl(soru) : [], gorsel = null, gozlem = '';
+    if (izinli && (gorselIstek || gorselSorusu(soru))) { try { gorsel = goruntuAl(); } catch (e) { gorsel = null; } }
+    gorselIstek = false; odakCiz();
     var konu = (konular || []).map(function (x) { var k = x.t.k; return { id: x.t.id, ders: x.t.ders, ad: k.ad, metin: String(k.a || '').slice(0, 700), kavram: (k.kv || []).slice(0, 4).map(function (v) { return v[0] + ': ' + v[1]; }), kural: (k.m || []).slice(0, 4).map(function (v) { return v[0] + ': ' + v[1]; }) }; });
     var akis = [], kullanilan = [];
     var tur = function () {
-      istek({ soru: soru, gecmis: gecmis2, proje: proje, hafiza: haf, konular: konu, akis: akis }, function (x) {
+      istek({ soru: soru, gecmis: gecmis2, proje: proje, hafiza: haf, konular: konu, akis: akis, odak: odak, gorsel: akis.length || gozlem ? null : gorsel, gozlem: gozlem }, function (x) {
         if (x.ag) { cb({ hata: 'Bulut şu an ulaşılamıyor.' }); return; }
         if (!x.ok) { cb({ hata: (x.j && x.j.error) || 'Bulut cevap vermedi.', kapali: x.j && x.j.kapali }); return; }
         var j = x.j || {};
         if (j.tur === 'arac' && Array.isArray(j.cagrilar) && j.cagrilar.length && (j.adim || 0) < ARAC_TUR) {
           var adim = (j.adim || 0);
+          if (j.gozlem) gozlem = String(j.gozlem).slice(0, 1200);   /* görsel gözlem ilk turda bir kez hesaplanır */
           durumYaz('🔧 ' + j.cagrilar.map(function (c) { return ARAC_AD[c.ad] || c.ad; }).join(', ') + '…');
           j.cagrilar.forEach(function (c) { kullanilan.push(c.ad); akis.push({ adim: adim, id: c.id, ad: c.ad, girdi: c.girdi, sonuc: aracCalistir(c) }); });
           tur(); return;
@@ -355,6 +365,17 @@ var sonra = function (el, r) {
     ky.innerHTML = 'Kaynaklar: ' + r.kaynaklar.map(function (k) { return '<a href="atolye/index.html#konu/' + encodeURIComponent(k.konu_id) + '" target="_blank" rel="noopener" title="' + X(k.ders_ad + ' · ' + k.konu_ad + (k.baslik ? ' · ' + k.baslik : '')) + '">[' + X(k.no) + '] ' + X(k.konu_ad) + ' ↗</a>'; }).join(' · ');
     el.appendChild(ky);
   }
+  /* 3. aşama: tuval işaretleri + görsel okuma notu */
+  if ((r.isaretler && r.isaretler.length) || (r.olculer && r.olculer.length)) {
+    isaretKur(r);
+    var il = D.createElement('div'); il.className = 'cd-ac-isaret';
+    il.innerHTML = (r.isaretler || []).map(function (s) { return '<button type="button" data-is-id="' + X(s.id) + '" class="' + X(s.tur) + '"><b>' + s.no + '</b>' + X(s.not || s.id) + '</button>'; }).join('') +
+      isaret.O.map(function (o) { return '<span class="olc">↔ ' + String(m(o.d)).replace('.', ',') + ' m</span>'; }).join('');
+    il.addEventListener('click', function (e) { var b = e.target.closest('[data-is-id]'); if (!b) return; isaretKur(r); goster([b.getAttribute('data-is-id')]); });
+    el.appendChild(il);
+  }
+  if (W.ACADIA_COZUM && W.ACADIA_COZUM.sonra) W.ACADIA_COZUM.sonra(el, r);   /* 4. aşama: önizlemeli düzeltmeler */
+  if (r.gorsel) { var gv = D.createElement('p'); gv.className = 'cd-not'; gv.textContent = '👁 Çiziminin görüntüsüne de baktım.'; el.appendChild(gv); }
   var dg = r.dogrulama;
   if (dg && dg.durum === 'uyari' && dg.desteksiz && dg.desteksiz.length) {
     var u = D.createElement('p'); u.className = 'cd-ac-dg uyari'; u.textContent = '⚠ Kaynakla doğrulanamayan değer: ' + dg.desteksiz.join(', ') + ' — güncel yönetmelik ve proje ölçüleriyle kontrol et.'; el.appendChild(u);
@@ -369,11 +390,102 @@ var sonra = function (el, r) {
   }
 };
 
+/* ================= 3. aşama: görsel okuma, işaretleyerek sorma, tuvalde görsel cevap ================= */
+var gorselIstek = false;
+/* çizimin temiz görüntüsü: ekran dışı tuval, açık zemin, bütün görünür nesneler (≤1280 px, JPEG ≤1,5 MB) */
+var goruntuAl = function () {
+  var d = U.d, V = gorunur(d); if (!V.length) return null;
+  var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  V.forEach(function (v) { var b = kutu(v, d); if (!b) return; if (b[0] < x0) x0 = b[0]; if (b[1] < y0) y0 = b[1]; if (b[2] > x1) x1 = b[2]; if (b[3] > y1) y1 = b[3]; });
+  if (!isFinite(x0)) return null;
+  var gw = Math.max(x1 - x0, 1e-6), gh = Math.max(y1 - y0, 1e-6), W2 = 1280, H2 = Math.round(Math.max(480, Math.min(1000, W2 * gh / gw)));
+  var z = Math.min(W2 / (gw * 1.08), H2 / (gh * 1.08)), cv = D.createElement('canvas'); cv.width = W2; cv.height = H2;
+  var x = cv.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W2, H2);
+  var g0 = U.gor, w0 = U.w, h0 = U.h, t0 = U.tema;
+  try { U.gor = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: z }; U.w = W2; U.h = H2; U.tema = 'acik'; U.cizVarlik(x, V, {}); }
+  finally { U.gor = g0; U.w = w0; U.h = h0; U.tema = t0; }
+  var q = .85, s = cv.toDataURL('image/jpeg', q);
+  while (s.length > 1500000 && q > .4) { q -= .15; s = cv.toDataURL('image/jpeg', q); }
+  return s.length <= 1500000 ? s : null;
+};
+var gorselSorusu = function (t) { return /bak(ar mısın|abilir|\b)|görün(üyor|üm)|nasıl duruyor|kompozisyon|sirkülasyon|yerleşim|düzen(i|im)?\b|estetik|anlatım|çizim(im)? (nasıl|iyi|doğru|okunaklı)|pafta|eleştir|değerlendir|jüri|yorumla|genel olarak/.test(tr(t)); };
+/* odak: seçim + "@ad" (mahal adı/no ya da nesne kimliği) */
+var odakAl = function (soru) {
+  var d = U.d, ids = (U.sec || []).slice(0, 8), re = /@([^\s,.;:!?@]+)/g, m;
+  while ((m = re.exec(String(soru || ''))) && ids.length < 8) {
+    var a = m[1].toLocaleLowerCase('tr'), v = C.bul(d, m[1]) || d.v.filter(function (x) { return x.tip === 'mahal' && (String(x.ad || '').toLocaleLowerCase('tr').indexOf(a) === 0 || String(x.no || '').toLocaleLowerCase('tr') === a); })[0];
+    if (v && ids.indexOf(v.id) < 0) ids.push(v.id);
+  }
+  return ids.map(function (id) { var v = C.bul(d, id); return v ? nesneOzet(v, d) : null; }).filter(Boolean);
+};
+/* odak çipi: Acadia formunun üstünde seçili nesneler, 🎯 seç-sor ve 📷 çizimi göster */
+var odakBar = null, secBekle = false;
+var odakCiz = function () {
+  if (!odakBar) { var f = D.querySelector('#cd-p-acadia .cd-sor'); if (!f) return; odakBar = D.createElement('div'); odakBar.className = 'cd-ac-odak'; f.parentNode.insertBefore(odakBar, f); odakBar.addEventListener('click', odakTik); }
+  var d = U.d, L = (U.sec || []).map(function (id) { return C.bul(d, id); }).filter(Boolean), ad = function (v) { return v.tip === 'mahal' ? (v.ad || v.no || 'mahal') : ({ duvar: 'duvar', kapi: 'kapı', pencere: 'pencere', kolon: 'kolon', line: 'çizgi', pline: 'polyline', circle: 'daire', text: 'yazı' }[v.tip] || v.tip); };
+  odakBar.innerHTML = (L.length ? '<span class="od" title="Sorun bu nesneler hakkında sayılır">🎯 ' + X(L.slice(0, 3).map(ad).join(', ') + (L.length > 3 ? ' +' + (L.length - 3) : '')) + ' <button type="button" data-od="temizle" aria-label="Odağı temizle">×</button></span>' : '<button type="button" data-od="sec">🎯 Nesne seç ve sor</button>') +
+    '<button type="button" data-od="gorsel" aria-pressed="' + gorselIstek + '" title="Bir sonraki soruda çiziminin görüntüsünü de gönder">📷 Çizimi göster</button>' +
+    (isaret.L.length || isaret.O.length ? '<button type="button" data-od="isaret">' + (isaret.gorunur ? 'İşaretleri gizle' : 'İşaretleri göster') + '</button>' : '') +
+    (W.ACADIA_COZUM && W.ACADIA_COZUM.odakDugme ? W.ACADIA_COZUM.odakDugme() : '');   /* 4. aşama: tara, jüri */
+};
+var odakTik = function (e) {
+  var b = e.target.closest('[data-od]'); if (!b) return; var t = b.getAttribute('data-od');
+  if (t === 'temizle') { U.sec = []; if (A.secimDegisti) A.secimDegisti(); U.ciz(); }
+  else if (t === 'sec') { secBekle = true; K.logCb('Tuvalde soru sormak istediğin nesneye tıkla (oda için oda etiketine). Shift ile birden çok seçebilirsin.', 'bilgi'); }
+  else if (t === 'gorsel') { if (!izinVar()) { izinSor(function (ok) { if (ok) { gorselIstek = true; odakCiz(); } }); return; } gorselIstek = !gorselIstek; }
+  else if (t === 'isaret') { isaret.gorunur = !isaret.gorunur; U.ciz(); }
+  else if (W.ACADIA_COZUM && W.ACADIA_COZUM.odakTik) W.ACADIA_COZUM.odakTik(t);
+  odakCiz();
+};
+var sd0 = A.secimDegisti;
+A.secimDegisti = function () { var r = sd0 ? sd0.apply(this, arguments) : undefined; odakCiz(); if (secBekle && (U.sec || []).length) { secBekle = false; var i = D.getElementById('cd-sor'); if (i) { if (W.CACW && CACW.ac) CACW.ac(false); setTimeout(function () { i.focus(); }, 30); } } return r; };
+
+/* tuval işaretleri: numaralı işaretler (sorun kırmızı, iyi yeşil, not mavi) ve iki nesne arası ölçü (değer çizimden) */
+var isaret = { L: [], O: [], gorunur: true };
+var IS_RENK = { sorun: '#E5484D', iyi: '#2E9E62', not: '#3B82F6' };
+var merkez = function (v, d) {
+  if (v.tip === 'mahal' && v.sinir && v.sinir.length > 2) { var sx = 0, sy = 0; v.sinir.forEach(function (p) { sx += p[0]; sy += p[1]; }); return [sx / v.sinir.length, sy / v.sinir.length]; }
+  var b = kutu(v, d); return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null;
+};
+/* iki nesnenin en yakın nokta çifti (çizgi yeri için örnekleme; değer `mesafe` ile kesin) */
+var enYakin = function (a, b) {
+  var d = U.d, en = null;
+  noktalar(a).forEach(function (p) { noktalar(b).forEach(function (q) { var m2_ = (p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1]); if (!en || m2_ < en.m) en = { p: p, q: q, m: m2_ }; }); });
+  return en ? { p: en.p, q: en.q, d: mesafe(a, b) } : null;
+};
+var isaretKur = function (r) {
+  var d = U.d;
+  isaret.L = (r.isaretler || []).filter(function (x) { return C.bul(d, x.id); });
+  isaret.O = (r.olculer || []).map(function (o) { var a = C.bul(d, o.id), b = C.bul(d, o.id2); if (!a || !b) return null; var e = enYakin(a, b); return e ? { id: o.id, id2: o.id2, p: e.p, q: e.q, d: e.d } : null; }).filter(Boolean);
+  isaret.gorunur = true; odakCiz(); U.ciz();
+};
+U.ekUst.push(function (x) {
+  if (!isaret.gorunur || (!isaret.L.length && !isaret.O.length)) return;
+  var d = U.d;
+  isaret.L.forEach(function (s) {
+    var v = C.bul(d, s.id); if (!v) return; var c = IS_RENK[s.tur] || IS_RENK.not;
+    x.save(); x.globalAlpha = .9; try { U.cizVarlik(x, [v.tip === 'mahal' && v.sinir ? { tip: 'pline', p: v.sinir, kapali: true, k: v.k } : v], { renk: c, sw: 3.2, da: '' }, c); } catch (e) { } x.restore();
+    var m = merkez(v, d); if (!m) return; var px = U.sx(m[0]), py = U.sy(m[1]);
+    x.save(); x.beginPath(); x.arc(px, py, 12, 0, Math.PI * 2); x.fillStyle = c; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 6; x.fill(); x.shadowBlur = 0;
+    x.lineWidth = 2; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#fff'; x.font = '700 13px "Instrument Sans", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(s.no), px, py + .5);
+    if (s.not) { x.font = '600 12px "Instrument Sans", sans-serif'; var tw = x.measureText(s.not).width + 16; x.fillStyle = 'rgba(17,21,29,.88)'; U.yuvarlak(x, px + 16, py - 11, tw, 22, 7); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(s.not, px + 24, py + .5); }
+    x.restore();
+  });
+  isaret.O.forEach(function (o) {
+    var ax = U.sx(o.p[0]), ay = U.sy(o.p[1]), bx = U.sx(o.q[0]), by = U.sy(o.q[1]);
+    x.save(); x.strokeStyle = '#F5A524'; x.lineWidth = 2; x.setLineDash([6, 4]); x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke(); x.setLineDash([]);
+    [[ax, ay], [bx, by]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 3.5, 0, Math.PI * 2); x.fillStyle = '#F5A524'; x.fill(); });
+    var t = String(m(o.d, d)).replace('.', ',') + ' m'; x.font = '700 12px "JetBrains Mono", monospace'; var tw = x.measureText(t).width + 14, mx = (ax + bx) / 2, my = (ay + by) / 2;
+    x.fillStyle = '#F5A524'; U.yuvarlak(x, mx - tw / 2, my - 11, tw, 22, 6); x.fill(); x.fillStyle = '#1B1405'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, mx, my + .5); x.restore();
+  });
+});
+D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !K.aktif && isaret.gorunur && (isaret.L.length || isaret.O.length)) { isaret.gorunur = false; odakCiz(); U.ciz(); } });
+
 /* ---------------- yönlendirme: proje soruları doğrudan ajana ---------------- */
 var tr = function (s) { return String(s || '').toLocaleLowerCase('tr'); };
 var projeSorusu = function (t) {
   var s = tr(t);
-  return /projem|projede|çizimim|çizimde|çizimimde|planım|planımda|planda|benim (oda|plan|proje)|odam|odalar|mahal|salon|mutfak|banyo|yatak odası|wc|koridor|hol|kapı(lar|m|nın|ları)?|pencere(ler|m)?|duvar(lar|ım)?|kolon(lar)?|merdivenim|kaç m2|kaç m²|kaç metrekare|alanı kaç|genişliği|uygun mu|yeterli mi|yönetmeliğe|hata(m|larım|lar)?|sorun(um|lar)?|eksik|neden kırmızı|bulgu|kontrol sonucu|seçtiğim|seçili|şu (oda|duvar|kapı|nesne)|bu (oda|duvar|kapı|nesne)/.test(s);
+  return /projem|projede|çizimim|çizimde|çizimimde|planım|planımda|planda|benim (oda|plan|proje)|odam|odalar|mahal|salon|mutfak|banyo|yatak odası|wc|koridor|hol|kapı(lar|m|nın|ları)?|pencere(ler|m)?|duvar(lar|ım)?|kolon(lar)?|merdivenim|kaç m2|kaç m²|kaç metrekare|alanı kaç|genişliği|uygun mu|yeterli mi|yönetmeliğe|hata(m|larım|lar)?|sorun(um|lar)?|eksik|neden kırmızı|bulgu|kontrol sonucu|seçtiğim|seçili|şu (oda|duvar|kapı|nesne)|bu (oda|duvar|kapı|nesne)|@[^\s]|\bplan(ın|ı|ımı|daki)\b/.test(s) || (gorselSorusu(t) && (U.d.v || []).length > 0) || ((U.sec || []).length > 0 && /\b(bu|şu|burası|bunu|bunun|bunlar)\b/.test(s)) || (gorselIstek && gorselSorusu(t));
 };
 var cizimKomutu = function (t) { return /^(çiz|oluştur|ekle|sil|taşı|kopyala|döndür|ölçekle|aynala)\b|\b(çiz|oluştur)\s*$/.test(tr(t).trim()); };
 var g0 = Y.gonder;
@@ -399,7 +511,12 @@ css.textContent = '.cd-ac-arac{display:block;margin-top:6px;opacity:.75;font-siz
   '.cd-ac-kaynak{margin:8px 0 0;font-size:12.5px}.cd-ac-kaynak a{text-decoration:none;font-weight:600}' +
   '.cd-ac-dg{margin:8px 0 0;padding:6px 9px;border-radius:8px;font-size:12.5px}.cd-ac-dg.tamam{background:rgba(31,157,99,.12);color:#1F9D63}.cd-ac-dg.uyari{background:rgba(201,133,18,.14);color:#B26F00}' +
   '.cd-ac-hafiza label{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}.cd-ac-hafiza input{min-width:0;padding:5px 7px;border-radius:6px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit}.cd-ac-hafiza details{margin:6px 0;font-size:12.5px}' +
-  '[data-acw="hafiza"] svg{width:18px;height:18px}';
+  '[data-acw="hafiza"] svg{width:18px;height:18px}' +
+  '.cd-ac-odak{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px 0}.cd-ac-odak button,.cd-ac-odak .od{border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;border-radius:999px;padding:3px 10px;font:600 12px "Instrument Sans",sans-serif;cursor:pointer}' +
+  '.cd-ac-odak .od{background:rgba(59,130,246,.14);border-color:#3B82F6;cursor:default}.cd-ac-odak .od button{border:0;padding:0 0 0 4px;font-weight:700}.cd-ac-odak [aria-pressed="true"]{background:#3B82F6;border-color:#3B82F6;color:#fff}' +
+  '.cd-ac-isaret{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cd-ac-isaret button{display:flex;gap:6px;align-items:center;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;border-radius:8px;padding:3px 8px;font:500 12px "Instrument Sans",sans-serif;cursor:pointer;text-align:left}' +
+  '.cd-ac-isaret button b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;background:#3B82F6}.cd-ac-isaret .sorun b{background:#E5484D}.cd-ac-isaret .iyi b{background:#2E9E62}.cd-ac-isaret .olc{font:700 12px "JetBrains Mono",monospace;color:#B26F00;padding:3px 6px}';
+setTimeout(odakCiz, 0);
 D.head.appendChild(css);
 /* Acadia penceresi başlığına "Proje hafızası" düğmesi */
 (function () {
@@ -409,5 +526,7 @@ D.head.appendChild(css);
   b.onclick = hafizaKart; bas.insertBefore(b, ref);
 })();
 
-W.ACADIA_AJAN = { sor: sor, sonra: sonra, projeModeli: projeModeli, ARAC: ARAC, aracCalistir: aracCalistir, projeSorusu: projeSorusu, izin: function (v) { if (v != null) izinYaz(!!v); return izinVar(); }, hafiza: function () { return hafiza; }, hafizaKart: hafizaKart };
+W.ACADIA_AJAN = { sor: sor, sonra: sonra, projeModeli: projeModeli, ARAC: ARAC, aracCalistir: aracCalistir, projeSorusu: projeSorusu, izin: function (v) { if (v != null) izinYaz(!!v); return izinVar(); }, hafiza: function () { return hafiza; }, hafizaKart: hafizaKart,
+  /* 4. aşama (cad/acadia-cozum.js) için iç yardımcılar */
+  ic: { oturum: oturum, istek: istek, izinVar: izinVar, izinSor: izinSor, hafizaYukle: hafizaYukle, hafizaEkle: hafizaEkle, goruntuAl: goruntuAl, goster: goster, nesneOzet: nesneOzet, odakCiz: odakCiz, gorunur: gorunur, kutu: kutu } };
 })();
