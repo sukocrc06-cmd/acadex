@@ -117,5 +117,18 @@ t('C4 yan menüde CAD · Atölye ve bölüm eşlemesi (Mimarlık → cad)', () =
   assert.match(read('js/acadex-bolumler.js'), /var LABS = \['medlab', 'finans', 'cad'\]/);
 });
 
+/* --- D: Cloudflare Pages --- */
+t('D1 Cloudflare paketi cad/ klasörünü yayına alır; bulut ve eklenti dosyaları dışlanmaz', () => {
+  const { neden, KOK_KLASOR } = require(path.join(kok, 'tools', 'cloudflare-paketle.js'));
+  assert.ok(KOK_KLASOR.has('cad'));
+  for (const f of ['cad/index.html', 'cad/cad-ek.js', 'cad/cad-ek2.js', 'cad/cad-bulut.js', 'cad/atolye/index.html', 'cad/atolye/atolye-ek.js', 'cad/atolye/atolye-bulut.js', 'cad/atolye/dersler/yapi.js'])
+    assert.equal(neden(f, () => read(f)), null, f + ' yayına girmeli');
+});
+t('D2 giriş dönüşü izin listesinde (?sonra=cad); CAD önbelleği yeniden doğrulanır', () => {
+  assert.match(read('js/auth.js'), /cad: 'cad\/', atolye: 'cad\/atolye\/'/);
+  assert.match(read('cad/cad-bulut.js'), /login\.html\?sonra=cad/);
+  assert.match(read('_headers'), /\/cad\/\*\n\s+Cache-Control: no-cache, must-revalidate/);
+});
+
 console.log('\n' + gec + ' test gecti' + (kal ? ' (' + kal + ' BASARISIZ)' : ''));
 if (kal) process.exit(1);

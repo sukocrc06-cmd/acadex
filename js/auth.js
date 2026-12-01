@@ -27,7 +27,7 @@ function getMsg(key, defaultVal) {
 // Yalnız listedeki hedefler kabul edilir (açık yönlendirme yok).
 // #62 (B1): ?sonra=inceleme: dashboard.html (axGirisAdresi) inceleme belirtecini bu sekmenin
 // sessionStorage'ına koyar; girişten sonra bir kez okunup silinir ve panelin inceleme adresine dönülür.
-const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/' };
+const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/', cad: 'cad/', atolye: 'cad/atolye/' }; /* cad, atolye: 02.12.2026 */
 (function () {
   try { const s = new URLSearchParams(window.location.search).get('sonra'); if (s && (SONRA_HEDEF[s] || s === 'inceleme')) sessionStorage.setItem('acadex.sonra', s); } catch (e) { /* gizli pencere */ }
 })();

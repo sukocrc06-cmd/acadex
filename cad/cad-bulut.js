@@ -38,7 +38,7 @@ var rozetYaz = function () {
   rozet.innerHTML = BULUT_IK + '<span>' + X(t) + '</span>'; rozet.title = uzun; rozet.setAttribute('aria-label', t + '. ' + uzun);
 };
 rozet.onclick = function () {
-  if (durum === 'yerel') { location.href = '../login.html?next=' + encodeURIComponent('/cad/'); return; }
+  if (durum === 'yerel') { location.href = '../login.html?sonra=cad'; return; } /* js/auth.js SONRA_HEDEF izin listesi */
   if (durum === 'hata' || durum === 'cevrimdisi') { esitle(); return; }
   K.logCb('Bulut: ' + rozet.title, 'bilgi');
 };

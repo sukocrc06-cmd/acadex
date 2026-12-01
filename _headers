@@ -13,6 +13,10 @@
 /css/*
   Cache-Control: no-cache, must-revalidate
 
+# Acadex CAD + Atölye (02.12.2026): betikler ?v= ile çağrılıyor ama her güncellemede artırılmıyor; eski kopya kalmasın
+/cad/*
+  Cache-Control: no-cache, must-revalidate
+
 /kids/assets/kids-uzay3d.mjs
   Content-Type: text/javascript; charset=utf-8
 
