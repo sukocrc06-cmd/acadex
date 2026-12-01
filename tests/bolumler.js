@@ -29,6 +29,13 @@ const { test, summary } = makeRunner();
 
 const modSrc = read('js/acadex-bolumler.js');
 const sql = read('supabase/migrations/20261031_bolumler.sql');
+/* liste: acadex_departments()'ı tanımlayan EN SON migration (02.12.2026: 20261202_cad_bulut.sql Mimarlık'ı ekledi) */
+const sqlListe = (() => {
+  const dir = path.join(__dirname, '..', 'supabase', 'migrations');
+  const son = fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()
+    .filter((f) => /function public\.acadex_departments\(\)/.test(fs.readFileSync(path.join(dir, f), 'utf8'))).pop();
+  return fs.readFileSync(path.join(dir, son), 'utf8');
+})();
 
 function load() {
   const win = {
@@ -44,7 +51,7 @@ function load() {
 const B = load();
 
 test('JS listesi ile SQL acadex_departments() aynı', () => {
-  const body = sql.match(/acadex_departments\(\)[\s\S]*?select array\[([\s\S]*?)\]::text\[\]/);
+  const body = sqlListe.match(/acadex_departments\(\)[\s\S]*?select array\[([\s\S]*?)\]::text\[\]/);
   assert.ok(body, 'SQL listesi bulunamadı');
   const inSql = [...body[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).sort();
   assert.deepEqual(Array.from(B.all()).sort(), inSql);
@@ -74,7 +81,7 @@ test('lab eşlemesi: tıp → MedLab, İİBF → Finans, Other/boş → hepsi', 
 test('her bölümün Türkçe adı ve fakültesi var; <select> fakülte gruplu', () => {
   for (const d of B.all()) { assert.ok(B.tr(d) && B.tr(d) !== d || d === 'Other', d); assert.ok(B.faculty(d), d); }
   const html = B.options('Medicine', 'bölümünü seç');
-  assert.equal((html.match(/<optgroup/g) || []).length, 4);
+  assert.equal((html.match(/<optgroup/g) || []).length, 5); /* 02.12.2026: Mimarlık ve Tasarım eklendi */
   assert.match(html, /<option value="Medicine" selected>Tıp<\/option>/);
   assert.match(html, /^<option value="">bölümünü seç<\/option>/);
 });

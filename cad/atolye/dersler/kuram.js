@@ -1,0 +1,98 @@
+/* Biçim ve Tasarım Kuramı · 1. sınıf (01.12.2026) */
+window.ATL_PAKET = window.ATL_PAKET || {};
+window.ATL_PAKET.kuram = {
+  ad: "Biçim ve Tasarım Kuramı", yil: 1, renk: "#7A4A7A",
+  hoca: { ad: "Dr. Öğr. Üyesi Ilgın Sarper", cins: "K", ten: "#E7BD98", sac: "#2A1E18", sacTip: "kivircik", gozluk: true, kiyafet: "#7A4A7A" },
+  ozet: "Biçimin nasıl dönüştüğü, mekânların nasıl ilişkilendiği ve bir fikrin diyagramdan yapıya nasıl taşındığı. Stüdyodaki her kararın arkasındaki düşünme araçları.",
+  kitap: [
+  { b: "Biçim ve mekân", k: [
+    { ad: "Biçim dönüşümleri: toplama ve çıkarma",
+      a: "Mimari biçim çoğu zaman basit bir geometriden (küp, prizma, silindir) türetilir. Boyutsal dönüşümde oranlar değişir ama kimlik korunur: küp uzayarak prizmaya döner. Çıkarma dönüşümünde ana kütleden parçalar oyulur; kütle hâlâ okunur ama giriş, avlu ya da teras gibi boşluklar kazanır. Toplama dönüşümünde ana kütleye yeni parçalar eklenir; eklenen parçalar ana kütleye bağlı mı yoksa bağımsız mı okunacak, tasarımcının kararıdır. İyi bir dönüşüm, ilk geometrinin izini kaybettirmez.",
+      alt: [["Boyutsal dönüşüm", "Kütlenin bir ya da birkaç boyutu değiştirilir: kare plan dikdörtgene uzar, kule alçalır ve yayılır. Oran değiştikçe kütlenin karakteri de değişir: alçak ve uzun kütle yatay, ince ve yüksek kütle düşey bir anlatım kazanır."], ["Çıkarma", "Ana kütleden alınan hacimler giriş eşiği, gölgeli teras ya da ışık avlusu olur. Çıkarılan parça büyüdükçe ana kütlenin okunması zorlaşır; yaklaşık yarısından fazlası çıkarılırsa kütle parçalanmış görünür."], ["Toplama", "Eklenen kütleler ana kütleye yaslanabilir, onu kesebilir ya da bir bağlantıyla ayrık durabilir. Ekler bir hiyerarşi içinde düzenlenmezse yapı dağınık okunur."]],
+      cz: [
+        { t: "Başlangıç: 8 × 6 birimlik dikdörtgen prizma. Bu, bütün dönüşümlerin referansıdır.", s: [["P", "80,190 240,190 240,90 80,90", "k", 1], ["P", "240,190 310,150 310,50 240,90", "k", 1], ["P", "80,90 150,50 310,50 240,90", "i", 1], ["T", 160, 220, "ana kütle", 12]] },
+        { t: "Çıkarma: köşeden bir hacim oyulur. Kütle hâlâ okunur, ama artık bir giriş eşiği vardır.", s: [["P", "180,190 240,190 240,140 180,140", "v", 1], ["L", 180, 140, 215, 120, "v"], ["L", 240, 140, 275, 120, "v"], ["T", 210, 210, "oyulmuş eşik", 11]] },
+        { t: "Toplama: yanına daha alçak bir kütle eklenir. Hiyerarşi açık: ana kütle baskın, ek kütle ikincil.", s: [["P", "20,190 80,190 80,140 20,140", "i", 1], ["L", 20, 140, 60, 118, "i"], ["L", 60, 118, 110, 118, "i"], ["T", 50, 210, "ek kütle", 11]] },
+        { t: "Kontrol: çıkarılan ve eklenen parçalar ana kütleyi bastırmıyor. İlk geometri hâlâ okunuyor.", s: [["T", 300, 230, "ana kütle okunuyor ✓", 12]] }
+      ],
+      m: [["Okunurluk", "Çıkarılan hacim ana kütlenin yaklaşık yarısını geçmemeli; geçerse kütle parçalanmış okunur."], ["Hiyerarşi", "Eklenen kütleler boyut, yükseklik ya da malzemeyle ana kütleden ayrışmalı."], ["İz", "Dönüşümden sonra ilk geometrinin kenarları ya da ekseni bir yerde hâlâ görünmeli."]],
+      kv: [["Boyutsal dönüşüm", "Kütlenin kimliği korunarak bir ya da birkaç boyutunun değiştirilmesi."], ["Çıkarma (eksiltme)", "Ana kütleden hacim oyularak boşluk kazanılması."], ["Toplama (ekleme)", "Ana kütleye yeni hacimler eklenmesi."], ["Ana kütle", "Dönüşümlerin referans aldığı baskın geometri."]],
+      o: ["Kütlen bir küp; jüri “çok kapalı ve girişi belirsiz” diyor. Ne yaparsın?", "Girişin olacağı köşeden bir hacim çıkar: gölgeli bir eşik oluşur ve giriş kendiliğinden okunur. Küp hâlâ küp olarak kalır; çıkarılan hacim kütlenin dörtte birini geçmesin."],
+      t: [
+        ["Çıkarma dönüşümünde hangisi doğrudur?", ["Ana kütleden hacim oyularak boşluk kazanılır", "Kütleye yeni hacim eklenir", "Kütlenin malzemesi değiştirilir", "Kütle döndürülür", "Kütle ikiye bölünüp ayrılır"], 0, "Çıkarma, ana kütleden hacim oyar; avlu, eşik, teras böyle doğar."],
+        ["Çıkarılan hacim çok büyürse ne olur?", ["Ana kütle okunmaz, parçalanmış görünür", "Kütle daha ağır görünür", "Hiçbir şey değişmez", "Kütle simetrik olur", "Toplama dönüşümüne döner"], 0, "Yaklaşık yarısından fazlası çıkarılırsa ilk geometrinin izi kaybolur."],
+        ["Toplamada hiyerarşi neden önemlidir?", ["Hangi kütlenin baskın olduğunu okutmak için", "Maliyeti düşürmek için", "Yönetmelik istediği için", "Simetri sağlamak için", "Çatıyı kolaylaştırmak için"], 0, "Hiyerarşi yoksa ekler eşit ağırlıkta okunur ve yapı dağılır."],
+        ["Kare planın dikdörtgene uzatılması hangi dönüşümdür?", ["Boyutsal dönüşüm", "Çıkarma", "Toplama", "Kesişim", "Ayna"], 0, "Kimlik korunur, oran değişir: boyutsal dönüşüm."]
+      ] },
+    { ad: "Mekânsal ilişkiler ve organizasyon",
+      a: "İki mekân dört temel biçimde ilişkilenir: biri diğerinin içindedir (mekân içinde mekân), ikisi bir hacmi paylaşır (kesişen mekânlar), ortak bir sınırla yan yana durur (bitişik mekânlar) ya da üçüncü bir mekânla birbirine bağlanır (ortak mekânla bağlı). Bir yapıdaki bütün mekânlar ise bir organizasyon şemasıyla düzenlenir: merkezî, doğrusal, ışınsal, kümelenmiş ya da ızgara. Bu şemalar programa, arsaya ve hareket biçimine göre seçilir. Örneğin bir müze doğrusal bir gezi kurgusu isterken bir okul kümelenmiş sınıf gruplarıyla daha iyi çalışabilir.",
+      alt: [["Merkezî organizasyon", "Baskın bir merkez mekânın çevresinde ikincil mekânlar toplanır. Kubbeli yapılar, avlulu evler ve atriumlu kütüphaneler merkezî şemalardır."], ["Doğrusal organizasyon", "Mekânlar bir hat boyunca dizilir. Hareket ve sıra önemlidir: galeri, okul koridoru, ray boyunca uzanan yapılar."], ["Kümelenmiş ve ızgara", "Kümelenme benzer birimleri yakınlıkla gruplar (köy dokusu). Izgara, düzenli bir aks ağıyla esnek ve büyüyebilir bir düzen kurar."]],
+      cz: [
+        { t: "Merkezî: büyük bir merkez ve çevresinde dört küçük mekân.", s: [["C", 90, 130, 34, "k"], ["R", 75, 60, 30, 22, "i"], ["R", 75, 178, 30, 22, "i"], ["R", 20, 119, 22, 22, "i"], ["R", 138, 119, 22, 22, "i"], ["T", 90, 230, "merkezî", 11]] },
+        { t: "Doğrusal: mekânlar bir hat boyunca sıralanır; hareket yönü belirgindir.", s: [["L", 190, 130, 390, 130, "e"], ["R", 200, 110, 34, 40, "i"], ["R", 244, 110, 34, 40, "i"], ["R", 288, 110, 34, 40, "i"], ["R", 332, 110, 34, 40, "i"], ["T", 290, 180, "doğrusal", 11]] },
+        { t: "Kümelenmiş: benzer birimler yakınlıkla gruplanır; ortak bir boşluk etrafında toplanabilir.", s: [["R", 210, 200, 26, 22, "i"], ["R", 242, 196, 22, 26, "i"], ["R", 228, 228, 28, 20, "i"], ["R", 268, 214, 24, 24, "i"], ["T", 250, 258, "kümelenmiş", 11]] },
+        { t: "İlişki türleri: mekân içinde mekân, kesişen, bitişik ve ortak mekânla bağlı. Her şema bu ilişkilerin bir kombinasyonudur.", s: [["R", 300, 20, 80, 56, "i"], ["R", 320, 34, 36, 26, "v"], ["T", 340, 92, "mekân içinde mekân", 9]] }
+      ],
+      m: [["Uygunluk", "Organizasyon programın hareket biçimine uymalı: sıralı gezi → doğrusal, toplanma → merkezî."], ["Okunurluk", "Kullanıcı yapıda kendini konumlayabilmeli: merkez, aks ya da işaret noktaları yön verir."], ["Büyüme", "Genişleyebilecek yapılarda (hastane, okul) ızgara ve doğrusal şemalar esneklik sağlar."]],
+      kv: [["Mekân içinde mekân", "Küçük bir mekânın büyük bir mekânın içinde yer alması."], ["Kesişen mekânlar", "İki mekânın ortak bir hacmi paylaşması."], ["Organizasyon şeması", "Yapıdaki mekânların bütün içinde düzenlenme biçimi."], ["Izgara", "Düzenli aks ağıyla kurulan esnek düzen."]],
+      o: ["Küçük bir müze tasarlıyorsun; ziyaretçiler sergiyi belirli bir sırayla görmeli. Hangi organizasyon?", "Doğrusal organizasyon: sergi salonları bir gezi hattı boyunca sıralanır, giriş ve çıkış ayrılır. Uzun hattı bir avlu çevresinde katlayarak (doğrusal + merkezî) dinlenme noktaları da kazanabilirsin."],
+      t: [
+        ["Avlulu bir ev hangi organizasyona örnektir?", ["Merkezî", "Doğrusal", "Izgara", "Işınsal", "Rastgele"], 0, "Mekânlar avlu çevresinde toplanır: merkezî."],
+        ["Sıralı bir gezi kurgusu için en uygun şema?", ["Doğrusal", "Kümelenmiş", "Merkezî", "Rastgele", "Kapalı"], 0, "Doğrusal şema hareketi ve sırayı belirler."],
+        ["Büyümesi beklenen bir hastane için hangi şema esneklik sağlar?", ["Izgara", "Tek merkezli kubbe", "Kapalı küp", "Simetrik merkezî", "Işınsal yıldız"], 0, "Izgara düzeni yeni birimlerin eklenmesine izin verir."],
+        ["“Kesişen mekânlar” ne demektir?", ["İki mekânın ortak bir hacmi paylaşması", "Bir mekânın diğerinin içinde olması", "Mekânların koridorla bağlanması", "Mekânların ayrı binalarda olması", "Mekânların farklı katlarda olması"], 0, "Kesişimde ortak hacim iki mekâna da aittir."]
+      ] }
+  ] },
+  { b: "Tasarım düşüncesi", k: [
+    { ad: "Kavram, diyagram ve tasarım süreci",
+      a: "Tasarım doğrusal değil döngüsel bir süreçtir: sorun tanımlanır, fikir üretilir, sınanır, eleştirilir ve yeniden düşünülür. Kavram, bu süreç boyunca kararları birbirine bağlayan ana fikirdir; yalnız bir slogan değil, mekâna, biçime ve kullanıcıya dair bir öneridir. Parti diyagramı kavramı birkaç çizgiyle anlatır: giriş, ana hareket, ana mekân ve arsayla ilişki. İyi bir diyagram, projenin bütün aşamalarında hâlâ doğru olandır.",
+      alt: [["Kavram nasıl bulunur?", "Arsa (yön, manzara, eğim), program (kullanıcı, etkinlik) ve bağlam (doku, tarih) okunur. Kavram bunların kesiştiği yerde ortaya çıkar: “yamaçla birlikte basamaklanan okul” gibi."], ["Diyagram türleri", "Parti diyagramı (ana fikir), ilişki/balon diyagramı (program), dolaşım diyagramı (hareket), çevresel diyagram (güneş, rüzgâr, gürültü)."], ["Yineleme", "Her eleştiriden sonra kavram yeniden sınanır. Kavram değişebilir; önemli olan değişikliğin bilinçli olmasıdır."]],
+      cz: [
+        { t: "Arsa: eğimli bir yamaç, güneyde manzara, kuzeyde yol.", s: [["P", "30,60 370,60 370,220 30,220", "i", 1], ["L", 30, 80, 370, 80, "y"], ["L", 30, 130, 370, 130, "y"], ["L", 30, 180, 370, 180, "y"], ["T", 200, 50, "yol (kuzey)", 11], ["T", 200, 240, "manzara (güney) ↓", 11]] },
+        { t: "Kavram: yamaçla birlikte basamaklanan üç kütle.", s: [["R", 70, 90, 260, 30, "k"], ["R", 90, 140, 220, 30, "k"], ["R", 110, 190, 180, 24, "k"]] },
+        { t: "Hareket: yoldan girilir, basamaklar boyunca aşağı inilir, sonunda manzaraya açılır.", s: [["L", 200, 60, 200, 215, "v"], ["L", 200, 215, 192, 203, "v"], ["L", 200, 215, 208, 203, "v"], ["T", 230, 110, "giriş", 10]] },
+        { t: "Parti diyagramı tamam: üç çizgi ve bir ok, projenin ana fikrini anlatıyor.", s: [["T", 330, 30, "parti diyagramı", 12]] }
+      ],
+      m: [["Süreklilik", "Kavram vaziyet planından detaya kadar izlenebilmeli."], ["Sadelik", "Parti diyagramı birkaç çizgiyle çizilebilmeli; çizilemiyorsa fikir henüz net değil."], ["Sınama", "Her önemli karar kavrama göre sorgulanmalı: bu karar fikri güçlendiriyor mu?"]],
+      kv: [["Kavram", "Tasarım kararlarını birbirine bağlayan ana fikir."], ["Parti diyagramı", "Projenin ana fikrini anlatan en yalın çizim."], ["Yineleme", "Tasarımın eleştiri ve sınamayla tekrar tekrar geliştirilmesi."], ["Eskiz", "Fikri hızla görünür kılan serbest el çizim."]],
+      o: ["Jüride kavramın “şeffaflık” ama planında bütün mekânlar kapalı odalar. Jüri çelişkiyi soruyor. Ne yaparsın?", "Ya kavramı plana taşı (iç cam bölücüler, galeri boşlukları, içeriden dışarıya görsel süreklilik) ya da kavramı projenin gerçekte yaptığı şeye göre yeniden adlandır. Kavram ile proje birbirini doğrulamalı."],
+      t: [
+        ["Parti diyagramı neyi anlatır?", ["Projenin ana fikrini en yalın biçimde", "Bütün ölçüleri", "Malzeme listesini", "Statik hesabı", "Maliyeti"], 0, "Parti diyagramı fikri birkaç çizgiyle anlatır."],
+        ["Tasarım süreci için en doğru tanım?", ["Döngüsel ve yinelemeli", "Tek seferlik ve doğrusal", "Rastgele", "Yalnız eskizden oluşan", "Yalnız CAD’de yapılan"], 0, "Fikir üretilir, sınanır, eleştirilir, yeniden düşünülür."],
+        ["İyi bir kavram nereden doğar?", ["Arsa, program ve bağlamın kesiştiği yerden", "Yalnız referans görsellerden", "Yalnız malzemeden", "Yalnız yönetmelikten", "Yalnız bütçeden"], 0, "Kavram, yere ve programa verilen özgün bir cevaptır."],
+        ["Kavram ile plan çelişiyorsa ne yapılmalı?", ["Planı kavrama göre geliştir ya da kavramı bilinçli olarak değiştir", "Jüriye söyleme", "Kavramı paftadan sil", "Planı olduğu gibi bırak", "Yeni bir slogan bul"], 0, "Kavram ile proje birbirini doğrulamalı."]
+      ] },
+    { ad: "Tip, bağlam ve yer",
+      a: "Tip, bir yapı türünün tekrar eden temel düzenidir: avlulu ev, bazilika, sofalı konut. Tipi bilmek, sıfırdan icat etmek yerine yüzyılların deneyimini kullanmak ve dönüştürmek demektir. Bağlam ise yapının içinde durduğu fiziksel, kültürel ve tarihsel çevredir: sokak dokusu, malzeme, iklim, komşu yapıların yükseklik ve ritmi. “Yer ruhu” (genius loci) bir yerin kendine özgü karakteridir. Bağlama duyarlı bir proje çevresini taklit etmek zorunda değildir; onunla bilinçli bir ilişki kurar: uyum, karşıtlık ya da yorum.",
+      alt: [["Sofalı ev tipi", "Geleneksel Türk evinde odalar bir sofa (ortak mekân) etrafında düzenlenir: dış sofa, iç sofa, orta sofa. Her oda kendi başına yaşama birimidir; sofa ortak alandır."], ["Bağlam okuma", "Saçak hattı, pencere oranları, malzeme, parsel dokusu ve sokak kesiti incelenir. Yeni yapı bu hatlardan birkaçını sürdürüp diğerlerinde çağdaş bir dil kullanabilir."], ["Uyum ve karşıtlık", "Tarihi dokuda yeni yapı ölçek ve hatları koruyarak uyum kurabilir ya da bilinçli bir karşıtlıkla eskiyi görünür kılabilir. İkisi de bağlam bilgisi gerektirir."]],
+      cz: [
+        { t: "Sofalı plan tipi: ortada sofa, dört köşede odalar.", s: [["R", 120, 50, 160, 160, "k"], ["R", 170, 50, 60, 160, "s"], ["R", 120, 50, 50, 70, "i"], ["R", 230, 50, 50, 70, "i"], ["R", 120, 140, 50, 70, "i"], ["R", 230, 140, 50, 70, "i"], ["T", 200, 135, "sofa", 12]] },
+        { t: "Bağlam: komşu yapıların saçak hattı ve pencere ritmi.", s: [["L", 20, 40, 115, 40, "e"], ["L", 285, 40, 390, 40, "e"], ["T", 60, 32, "saçak hattı", 10]] },
+        { t: "Yorum: yeni yapı saçak hattını sürdürüyor, cephesinde ise çağdaş geniş açıklıklar kullanıyor.", s: [["R", 140, 60, 120, 40, "v"], ["T", 200, 240, "tip + bağlam = yorum", 12]] }
+      ],
+      m: [["Hatları oku", "Saçak, kat ve parsel hatları yeni yapının ilk ölçüleridir."], ["Bilinçli ilişki", "Uyum ya da karşıtlık seçilir; ikisi de gerekçelendirilir."], ["Koruma mevzuatı", "Sit alanlarında koruma kurulu kararları ve koruma amaçlı imar planı bağlayıcıdır."]],
+      kv: [["Tip", "Bir yapı türünün tekrar eden temel düzeni."], ["Bağlam", "Yapının içinde durduğu fiziksel, kültürel ve tarihsel çevre."], ["Genius loci", "Bir yerin kendine özgü karakteri, “yer ruhu”."], ["Sofa", "Geleneksel Türk evinde odaları bağlayan ortak mekân."]],
+      o: ["Tarihi bir sokakta boş parsele konut tasarlıyorsun. Komşuların hepsi iki katlı, cumbalı ve ahşap. Ne yaparsın?", "Saçak yüksekliğini ve parsel genişliğindeki cephe ritmini koru; cumbayı taklit etmek yerine çağdaş bir çıkma ya da derin pencere nişiyle yorumla. Malzemede ahşapla uyum kur; koruma kurulunun ölçütlerini kontrol et."],
+      t: [
+        ["Sofalı evde sofanın görevi nedir?", ["Odaları bağlayan ortak mekân olmak", "Yalnız depo", "Yalnız ıslak hacim", "Yalnız giriş", "Yalnız merdiven"], 0, "Sofa odalar arası ortak yaşam ve dolaşım alanıdır."],
+        ["Bağlama duyarlılık ne demektir?", ["Çevreyle bilinçli bir ilişki kurmak (uyum ya da karşıtlık)", "Komşuyu birebir kopyalamak", "Çevreyi yok saymak", "Yalnız aynı rengi kullanmak", "Yalnız aynı yüksekliği kullanmak"], 0, "Bağlam taklit değil, bilinçli ilişkidir."],
+        ["“Genius loci” neyi anlatır?", ["Bir yerin kendine özgü karakterini", "Bir malzemeyi", "Bir yönetmeliği", "Bir statik sistemi", "Bir çizim tekniğini"], 0, "Yer ruhu: yerin kimliği ve atmosferi."],
+        ["Tarihi dokuda ilk okunması gereken hatlardan biri?", ["Saçak hattı", "Asansör kapasitesi", "Otopark sayısı", "Tesisat çapı", "Kapı kolu tipi"], 0, "Saçak ve kat hatları sokak siluetini belirler."]
+      ] }
+  ] }
+  ],
+  pratik: [
+    { ad: "Kavramdan diyagrama", konu: "Kavram, diyagram ve tasarım süreci",
+      olay: "Bir göl kıyısındaki eğimli arsada küçük bir okuma evi tasarlayacaksın. Program: okuma salonu (60 m²), çay ocağı (12 m²), WC (6 m²), teras.\nArsa kuzeyden yolla, güneyden gölle sınırlı; doğudan hâkim rüzgâr esiyor.",
+      soru: ["Arsayı üç kelimeyle tarif et ve bir kavram öner.", "Kavramını anlatan bir parti diyagramı tarif et (giriş, hareket, ana mekân).", "Kavramının plan, kesit ve malzemeye nasıl yansıyacağını yaz."],
+      cozum: [["Arsayı oku", "Örnek: eğim, göl, rüzgâr. Kavram: “göle doğru alçalan eşik”."], ["Diyagram", "Yoldan yüksek kottan girilir, salon kademeli olarak göle iner, teras suya en yakın noktada biter. Doğu yüzü rüzgâra kapalı."], ["Yansıma", "Kesitte basamaklı döşeme; planda kuzey kapalı, güney açık; malzemede yerel taş ve ahşap."]],
+      kontrol: ["Arsanın en az iki özelliğini kullandım", "Diyagram birkaç çizgiyle çizilebiliyor", "Kavram plan ve kesitte izlenebiliyor", "İklim (rüzgâr, güneş) kararlara yansıdı"] }
+  ]
+};
+/* derinleş katmanı */
+(function (D) {
+  D['Biçim dönüşümleri: toplama ve çıkarma'] = { sv: 'temel', il: [['Kesişen kütleler', 'İki kütle birbirini kestiğinde ortak hacim ikisine de ait olur; hangi kütlenin “önde” olduğu malzeme ve yükseklik farkıyla belirtilir.'], ['Dönüşüm dizisi', 'Stüdyoda bir kütleye üç-dört dönüşümü sırayla uygulayıp her adımın maketini yapmak, biçim kararlarını görünür kılar.']], coz: { s: '12 × 12 × 6 m kütleden 6 × 6 × 6 m köşe hacmi çıkarılıyor. Kalan hacim ve çıkarma oranı?', a: ['Ana hacim = 864 m³.', 'Çıkarılan = 216 m³.', 'Oran = 216/864 = %25.'], c: '%25 çıkarma: kütle hâlâ güçlü okunur.' }, ha: [['Rastgele oymak', 'Her çıkarmanın bir işlevi (giriş, ışık, teras) olsun.']] };
+  D['Mekânsal ilişkiler ve organizasyon'] = { sv: 'temel', il: [['Karma şemalar', 'Gerçek yapılar çoğu zaman şemaları birleştirir: doğrusal bir koridorun ucunda merkezî bir salon gibi.']], coz: { s: 'Bir anaokulunda 6 sınıf, bir oyun salonu ve idare var. Hangi şema?', a: ['Sınıflar ikişer ikişer kümelenebilir.', 'Kümeler ortak oyun salonu çevresinde toplanır (merkezî).', 'İdare girişte, salona bakar.'], c: 'Kümelenmiş + merkezî karma şema.' }, ha: [['Şemayı programdan bağımsız seçmek', 'Şema, hareket ve ilişki ihtiyacından çıkar.']] };
+  D['Kavram, diyagram ve tasarım süreci'] = { sv: 'orta', il: [['Diyagram hiyerarşisi', 'Önce çevresel diyagram (güneş, rüzgâr, gürültü), sonra ilişki diyagramı, en son parti diyagramı: fikir veriye dayanır.']], coz: { s: 'Kavramın “avlu”; ama program tek katlı ve arsa dar. Ne yaparsın?', a: ['Avluyu ince uzun bir ışık bahçesine dönüştür.', 'Mekânları bahçenin iki yanına diz.', 'Kavram korunur, ölçek arsaya uyar.'], c: 'Kavram biçim değiştirerek yaşar.' }, ha: [['Kavramı sona bırakmak', 'Kavram süreç boyunca rehberdir; sonradan yazılan kavram jüride çöker.']] };
+  D['Tip, bağlam ve yer'] = { sv: 'orta', il: [['Tipolojik dönüşüm', 'Bir tipin ana kuralı korunup ölçeği ya da işlevi değiştirilebilir: avlulu ev tipi avlulu okul ya da avlulu kütüphaneye dönüşebilir.']], coz: { s: 'Sofalı ev tipini bugünün 3+1 dairesine nasıl yorumlarsın?', a: ['Sofa → geniş, ışıklı ortak yaşam holü.', 'Odalar bu holün köşelerinde.', 'Islak hacimler odalar arasına sıkıştırılır.'], c: 'Ortak merkezli, köşe odalı bir daire planı.' }, ha: [['Tipi süs olarak kopyalamak', 'Tip, plan düzeni ve yaşam biçimidir; cephe motifi değil.']], va: { ad: 'Sedad Hakkı Eldem · Taşlık Kahvesi', yer: 'İstanbul, 1947–1948', m: 'Geleneksel sofalı ev düzeni ve geniş saçak, betonarme ve büyük açıklıklarla yeniden yorumlandı.', d: 'Tip, çağdaş malzemeyle yeniden yazılabilir.' } };
+})(window.ATL_DERIN = window.ATL_DERIN || {});

@@ -49,7 +49,13 @@
       ['Industrial Engineering', 'Endüstri Mühendisliği', ['finans']],
       ['Electrical and Electronics Engineering', 'Elektrik-Elektronik Mühendisliği'],
       ['Mechanical Engineering', 'Makine Mühendisliği'],
-      ['Civil Engineering', 'İnşaat Mühendisliği']
+      ['Civil Engineering', 'İnşaat Mühendisliği', ['cad']]
+    ] },
+    { k: 'mimarlik', tr: 'Mimarlık ve Tasarım', en: 'Architecture and Design', labs: ['cad'], d: [
+      ['Architecture', 'Mimarlık'],
+      ['Interior Architecture', 'İç Mimarlık'],
+      ['Urban and Regional Planning', 'Şehir ve Bölge Planlama'],
+      ['Landscape Architecture', 'Peyzaj Mimarlığı']
     ] },
     { k: 'diger', tr: 'Diğer', en: 'Other', labs: null, d: [
       ['Other', 'Diğer / listede yok']
@@ -61,9 +67,10 @@
     'Medicine': 'MED', 'Dentistry': 'DENT', 'Pharmacy': 'PHAR', 'Nursing': 'NURS', 'Midwifery': 'MIDW', 'Nutrition and Dietetics': 'N&D',
     'Physiotherapy and Rehabilitation': 'PTR', 'Audiology': 'AUD', 'Speech and Language Therapy': 'SLT',
     'Computer Engineering': 'CENG', 'Software Engineering': 'SENG', 'Industrial Engineering': 'IE', 'Electrical and Electronics Engineering': 'EEE',
-    'Mechanical Engineering': 'ME', 'Civil Engineering': 'CE', 'Other': '' };
+    'Mechanical Engineering': 'ME', 'Civil Engineering': 'CE',
+    'Architecture': 'ARCH', 'Interior Architecture': 'IA', 'Urban and Regional Planning': 'URP', 'Landscape Architecture': 'LA', 'Other': '' };
   /* bölüme bağlı olabilen lab'lar (Study Lab herkese açık, burada yok) */
-  var LABS = ['medlab', 'finans'];
+  var LABS = ['medlab', 'finans', 'cad'];
 
   var BY = {};
   FAK.forEach(function (f) { f.d.forEach(function (x) { BY[x[0]] = { v: x[0], tr: x[1], fak: f, labs: x[2] || f.labs }; }); });
