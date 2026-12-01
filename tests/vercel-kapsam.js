@@ -130,15 +130,47 @@ test('RM mutasyon: /tests/*, /supabase/* ya da /CLAUDE.md satırı silinirse iç
   }
 });
 
-/* P · paketleyici (tools/cloudflare-paketle.js): Pages derleme komutu ayarlanınca dist/ yalnız bunları taşır */
-const PAKET = fs.readFileSync(path.join(ROOT, 'tools/cloudflare-paketle.js'), 'utf8').replace(/\r\n/g, '\n');
-const paketDisari = (src) => new Function(src.match(/const DISARI = [\s\S]*?\n(?=\nfs\.rmSync)/)[0] + '\nreturn disariMi;')();
-test('P paketleyici: iç dosyalar dist\'e girmez, lisans ve uygulama girer; mutasyon (lisans kuralı silinirse düşer)', () => {
-  const D = paketDisari(PAKET), giren = (p) => !D(p.split('/')[0]);
-  assert.deepEqual(DOSYA.filter((p) => IC_CF.some((r) => r.test(p)) && giren(p)), [], 'dist\'e giren iç dosya');
-  for (const p of ['THIRD-PARTY-LICENSES.md', 'index.html', 'js/acadex-ink.js', '_headers', '_redirects', 'kids/index.html']) assert.ok(giren(p), 'girmedi: ' + p);
-  for (const ad of ['.env', '.env.local', '.claude', '.vscode', 'deno.lock', 'CLAUDE.md']) assert.ok(D(ad), 'girdi: ' + ad);
-  const M = paketDisari(PAKET.replace("!KALIR.has(ad) && ", '')); assert.ok(M('THIRD-PARTY-LICENSES.md'), 'mutasyon uygulanmadı');
+/* P · paketleyici (tools/cloudflare-paketle.js): Pages derleme komutu ayarlanınca dist/ yalnız bunları taşır.
+   #75 (SEC-01 devam): izin listesi. Adı bilinmeyen yeni bir geliştirme dosyası da girmez (P3); Node betikleri ve *.src.js içerikten tanınır. */
+const PK = require('../tools/cloudflare-paketle.js');
+const paketNeden = (N, p, icerik) => N(p, () => (icerik != null ? icerik : fs.readFileSync(path.join(ROOT, p), 'utf8')));
+const PAKET_IN = DOSYA.filter((p) => paketNeden(PK.neden, p) === null);
+test('P1 paketleyici: git\'teki iç dosyaların hiçbiri dist\'e girmez; uygulama sayfaları, klasörler, lisanslar, _headers/_redirects, service worker girer', () => {
+  assert.deepEqual(PAKET_IN.filter((p) => IC_CF.some((r) => r.test(p))), [], 'dist\'e giren iç dosya');
+  assert.ok(!PAKET_IN.some((p) => /\.(sql|ts|zip|ps1|lock)$|(^|\/)\.env|(^|\/)fixtures\//.test(p)), 'dist\'e giren sql/ts/zip/env/fixture');
+  for (const p of ['THIRD-PARTY-LICENSES.md', 'index.html', 'acadex-sunum.html', 'dashboard.html', 'js/acadex-ink.js', 'js/i18n-en.js', 'css/acadex-ink.css', '_headers', '_redirects', 'sw.js', 'kids/sw.js', 'kids/index.html', 'kids/assets/kids-uzay3d.mjs', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'favicon.ico'])
+    assert.ok(DOSYA.includes(p) && PAKET_IN.includes(p), 'girmedi: ' + p);
+  const lis = DOSYA.filter((p) => /(^|\/)(LISANS|LICEN[CS]E)[^/]*$|THIRD-PARTY/i.test(p) && !/^(node_modules|tests|supabase|tools)\//.test(p));
+  assert.ok(lis.length >= 3); lis.forEach((p) => assert.ok(PAKET_IN.includes(p), 'lisans girmedi: ' + p));
+  assert.ok(DOSYA.filter((p) => /^[\w-]+\.html$/.test(p)).every((p) => PAKET_IN.includes(p)), 'kök sayfa girmedi');
+  assert.ok(DOSYA.some((p) => /^(js|css|labs|assets)\/.+\.(woff2?|ttf|otf)$/.test(p) && PAKET_IN.includes(p)), 'yazı tipi');
+});
+test('P2 paketleyici: yalnız Node/kaynak/geliştirme dosyaları uygulama klasörlerinden çıkar; dist\'teki sayfa ve service worker başvuruları kırılmaz', () => {
+  const cik = DOSYA.filter((p) => /^(js|css|kids|labs|assets|formulo|ingilizce)\//.test(p) && !PAKET_IN.includes(p));
+  assert.deepEqual(cik.sort(), ['kids/assets/birlestir.js', 'kids/assets/kids-uzay3d.src.js', 'kids/ses/katalog.js', 'kids/ses/kayit-metni.csv', 'kids/ses/uret.js'], 'beklenmeyen dışlama');
+  assert.equal(paketNeden(PK.neden, 'kids/ses/uret.js'), 'node-betigi'); assert.equal(paketNeden(PK.neden, 'kids/assets/kids-uzay3d.src.js'), 'kaynak');
+  const VAR = new Set(PAKET_IN), HEP = new Set(DOSYA), kirik = []; let bak = 0;
+  for (const p of PAKET_IN.filter((x) => /\.html$|(^|\/)sw\.js$/.test(x))) {
+    const t = fs.readFileSync(path.join(ROOT, p), 'utf8'), dizin = path.posix.dirname(p);
+    const refs = [...t.matchAll(/(?:src|href)\s*=\s*["']([^"'#?]+)/g)].map((m) => m[1]).concat(/sw\.js$/.test(p) ? [...t.matchAll(/["'](\/?[\w./-]+\.(?:js|css|html|json|png|svg|webp|mjs|woff2?|mp3))["']/g)].map((m) => m[1]) : []);
+    for (const r of refs) { if (/^(?:[a-z]+:|\/\/|data:|mailto:|\$|\{)/i.test(r)) continue;
+      const h = path.posix.normalize(r.startsWith('/') ? r.slice(1) : path.posix.join(dizin, r)); if (!HEP.has(h)) continue; bak++; if (!VAR.has(h)) kirik.push(p + ' → ' + h); }
+  }
+  assert.ok(bak > 50, 'başvuru taraması boş: ' + bak); assert.deepEqual(kirik, [], 'dist\'teki sayfa dışarıda kalan dosyaya başvuruyor');
+});
+test('P3 izin listesi: adı bilinmeyen yeni iç dosyalar (rapor, denetim zip\'i, fixture, env, Node betiği, sql, ts, kökte yeni klasör) girmez; mutasyon yakalanır', () => {
+  const yeni = [['ACADEX_PRESENTATION_V1_MASTER_READINESS_RAPOR.md'], ['audit-benchmark.zip'], ['js/denetim-paketi.zip'], ['benchmark/deste-1.json'], ['js/fixtures/r6.json'], ['kids/tests/x.js'],
+    ['.env.production'], ['js/.env'], ['labs/notlar.md'], ['js/derle.js', "const fs = require('fs');"], ['js/anahtar.js', 'const k = process.env.GEMINI_API_KEY;'], ['js/x.src.js'],
+    ['assets/gizli.sql'], ['js/sunucu.ts'], ['js/rapor.txt'], ['kids/ses/yeni.csv'], ['canli-m75/gonder.js'], ['scratch.html.bak']];
+  for (const [p, ic] of yeni) assert.notEqual(paketNeden(PK.neden, p, ic || 'x'), null, 'girdi: ' + p);
+  for (const [p, ic] of [['js/yeni-modul.js', 'window.X = 1;'], ['yeni-sayfa.html'], ['labs/yeni/veri.json'], ['css/yeni.css'], ['labs/x/LISANS.txt'], ['assets/datasets/yeni.csv']])
+    assert.equal(paketNeden(PK.neden, p, ic || 'x'), null, 'girmedi: ' + p);
+  const KAY = fs.readFileSync(path.join(ROOT, 'tools/cloudflare-paketle.js'), 'utf8').replace(/\r\n/g, '\n');
+  const yap = (a, b) => { const M = KAY.replace(a, b); assert.notEqual(M, KAY, 'mutasyon uygulanmadı: ' + a); const m = { exports: {} }; new Function('module', 'require', '__dirname', M)(m, require, path.join(ROOT, 'tools')); return m.exports.neden; };
+  const M1 = yap("return KOK_DOSYA.has(ad) || /^[\\w-]+\\.html$/.test(ad) ? null : 'kok';", 'return null;');
+  assert.equal(paketNeden(M1, 'ACADEX_PRESENTATION_V1_MASTER_READINESS_RAPOR.md', 'x'), null, 'mutasyon: kök izin listesi kalkınca rapor girer (P3 bunu yakalar)');
+  const M2 = yap("if (/\\.m?js$/i.test(ad) && NODE.test(oku())) return 'node-betigi';", '');
+  assert.equal(paketNeden(M2, 'js/anahtar.js', 'process.env.X'), null, 'mutasyon: Node betiği girer');
 });
 
 summary();

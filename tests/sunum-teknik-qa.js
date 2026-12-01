@@ -72,6 +72,29 @@ test('T2b #75 (§13) FONT_TOO_SMALL: role göre en küçük punto (h 18, ul 12, 
   assert.match(ink, /id: 'ab' \+ x, type: 't', x: x, y: 506, w: w, h: 14, text: t, size: 10,/, 'alt bilgi 10 px: eşik değişirse her destede uyarı çıkar');
   const M = kur(geo.replace('e.size < FONT_ROL[e.type]', 'false')); assert.deepEqual(kos(M, els), [], 'mutasyon: kural kaldırılınca 9 px yazı kaçar (R5 FN)');
 });
+test('T2c #75 devam (§4) çakışma geometrisi modelden bağımsız: ana içerik çakışması uyarı; süs (DECOR/soluk) ve tam sayfa fotoğraf sayılmaz; fotoğrafın kendi künyesi geçer, künye başka ana öğeye binerse uyarı; küçük temas (≤%15) sayılmaz; taşma ayrı kod; mutasyonlar', () => {
+  const geo = cut('  var teknikGeo = function (s, n, els, add) {', '\n  };\n') + '\n  };';
+  const HIT = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  assert.match(ink, /  var hit = function \(a, b\) \{ return a\.x < b\.x \+ b\.w && b\.x < a\.x \+ a\.w && a\.y < b\.y \+ b\.h && b\.y < a\.y \+ a\.h; \};/, 'hit testteki kopyayla aynı');
+  const kur = (src, tas) => new Function('W', 'H', 'FMIN', 'FONT_ROL', 'DECOR', 'fitTaban', 'overflows', 'teknikSay', 'hit', src + '\nreturn teknikGeo;')(960, 540, { h: 22, t: 12, ul: 13 }, { h: 18, ul: 12, t: 10 }, { shape: 1 }, null, tas || (() => false), (n) => typeof n === 'number' && isFinite(n), HIT);
+  const kos = (G, els) => { const o = []; G({}, 2, els, (k, _s, n, id) => o.push(k + '@' + id)); return o; };
+  const K = (id, type, x, y, w, h, ek) => Object.assign({ id, type, x, y, w, h, text: 'x', size: 20 }, ek || {});
+  const G = kur(geo);
+  assert.deepEqual(kos(G, [K('a', 'h', 40, 40, 400, 60), K('b', 'ul', 60, 60, 400, 200)]), ['EL_OVERLAP@b'], 'başlık ile madde listesi üst üste: uyarı');
+  assert.deepEqual(kos(G, [K('a', 'ul', 40, 100, 400, 200), K('b', 'shape', 0, 0, 960, 540)]), [], 'süs şekli (DECOR) ana içerik sayılmaz');
+  assert.deepEqual(kos(G, [K('a', 'ul', 40, 100, 400, 200), K('b', 't', 60, 120, 400, 100, { muted: true })]), [], 'soluk (muted) süs yazısı sayılmaz');
+  assert.deepEqual(kos(G, [K('bg', 'img', 0, 0, 960, 540), K('a', 'h', 40, 40, 600, 60)]), [], 'tam sayfa arka plan fotoğrafı sayılmaz');
+  const foto = K('p', 'img', 500, 100, 400, 300, { creditId: 'kr' }), kunye = K('kr', 't', 500, 380, 400, 20, { size: 10 });
+  assert.deepEqual(kos(G, [foto, kunye]), [], 'fotoğrafın kendi künyesi (dipnot) fotoğrafa binebilir; 10 px künye FONT_TOO_SMALL değil');
+  assert.deepEqual(kos(G, [K('m', 'ul', 500, 360, 400, 60), Object.assign({}, kunye)]), ['EL_OVERLAP@kr'], 'künye ana içeriğe binerse uyarı');
+  assert.deepEqual(kos(G, [K('p', 'img', 500, 100, 400, 300, { creditId: 'baska' }), Object.assign({}, kunye)]), ['EL_OVERLAP@kr'], 'başka fotoğrafın künyesi muaf değil');
+  assert.deepEqual(kos(G, [K('a', 'ul', 40, 100, 400, 200), K('b', 'ul', 430, 280, 300, 200)]), [], 'kenar teması (%15 altı) sayılmaz');
+  assert.deepEqual(kos(kur(geo, (e) => e.id === 'a'), [K('a', 'ul', 40, 100, 400, 200)]), ['TEXT_OVERFLOW@a'], 'taşma ayrı kod (çakışma değil)');
+  assert.deepEqual(kos(G, [K('a', 'ul', 940, 100, 100, 50)]), ['EL_OUT_OF_BOUNDS@a']);
+  const M1 = kur(geo.replace('(A.type === \'img\' && A.creditId != null && A.creditId === B.id) || ', '')); assert.deepEqual(kos(M1, [foto, kunye]), ['EL_OVERLAP@kr'], 'mutasyon: künye istisnası kalkınca dipnot çakışma sayılır');
+  const M2 = kur(geo.replace('return e && !DECOR[e.type] &&', 'return e &&')); assert.deepEqual(kos(M2, [K('a', 'ul', 40, 100, 400, 200), K('b', 'shape', 0, 0, 960, 540)]), ['EL_OVERLAP@b'], 'mutasyon: süs filtresi kalkınca süs çakışma sayılır');
+  assert.notEqual(geo.replace('(A.type === \'img\' && A.creditId != null && A.creditId === B.id) || ', ''), geo); assert.notEqual(geo.replace('return e && !DECOR[e.type] &&', 'return e &&'), geo);
+});
 test('T3 çalışma noktaları: basım (A), açılış (C), PPTX başarı+hata ve PDF (D) — her kayıt öncekinin yerine; her kayıtta yeniden denetim yok (E)', () => {
   assert.ok(ink.includes("if (mode !== 'append' && !deck.quality && deck.slides.length) kaliteOlc(deck);\n    teknikQA(deck, 'deste');"), 'basımda denetim yok');
   assert.equal(ink.split("teknikDisaKaydet(d0, 'pptx', qaK);").length - 1, 1);

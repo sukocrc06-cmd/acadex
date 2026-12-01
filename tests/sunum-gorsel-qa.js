@@ -107,7 +107,7 @@ test('V4 Başarılı akış: tek istek, Flash-Lite v1, anahtar yalnız başlıkt
   sifirla(); const e = ortam({}); const r = await X.gorselIsle(govde(3), 'u1', e.o);
   assert.equal(r.yanit.durum, 'tamam'); assert.equal(e.L.fetch.length, 1);
   assert.deepEqual(r.yanit.gorsel, { v: 1, s: [{ i: 1, f: [] }, { i: 2, f: [{ c: 'VQ_TEXT_DENSE', sev: 'warning', why: 'yoğun' }] }, { i: 3, f: [] }] });
-  assert.deepEqual(r.yanit.tok, { gir: 900, cik: 60 }); assert.equal(r.yanit.model, 'gemini-3.5-flash-lite'); assert.equal(typeof r.yanit.ms, 'number');
+  assert.deepEqual(r.yanit.tok, { gir: 900, cik: 60, dusun: null, top: 0 }); assert.equal(r.yanit.model, 'gemini-3.5-flash-lite'); assert.equal(typeof r.yanit.ms, 'number');
   const f = e.L.fetch[0]; assert.equal(f.url, 'https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent');
   assert.equal(f.init.headers['x-goog-api-key'], 'TEST-ANAHTAR-0000'); assert.ok(!f.url.includes('key=') && !f.init.body.includes('TEST-ANAHTAR'), 'anahtar adreste/gövdede');
   const b = JSON.parse(f.init.body), parts = b.contents[0].parts;
@@ -159,7 +159,7 @@ test('V6 Kullanıcı başına sınır (işlem örneği içi): 8 istek/10 dk, 9. 
 });
 
 test('V7 Log beyaz listesi ve sızıntı: yalnız sayı/durum alanları; görüntü, açıklama, kimlik, anahtar log ya da yanıtta yok; kapalıda log yok', async () => {
-  const ALAN = ['bayt', 'bulgu', 'cik', 'durum', 'ev', 'gir', 'model', 'ms', 'n', 'red', 'rid', 'surum'];      /* #74-R1: surum = dönen modelVersion */
+  const ALAN = ['bayt', 'bulgu', 'cik', 'durum', 'dusun', 'ev', 'gir', 'model', 'ms', 'n', 'red', 'rid', 'surum', 'top'];      /* #74-R1: surum = dönen modelVersion; #75 devam (§2G): dusun/top */
   for (const yanit of [undefined, () => ({ status: 429, body: 'x' }), () => 'asili', () => ({ status: 200, body: 'x' }), () => 'ag']) {
     sifirla(); const e = ortam({ yanit }); const r = await X.gorselIsle(govde(3), 'kullanici-kimligi-123', e.o);
     assert.ok(r.log, 'log yok'); assert.deepEqual(Object.keys(r.log).sort(), ALAN); assert.equal(r.log.ev, 'gorsel_qa');
@@ -168,6 +168,16 @@ test('V7 Log beyaz listesi ve sızıntı: yalnız sayı/durum alanları; görün
     assert.ok(!JSON.stringify(r.log).includes('yoğun'), 'açıklama loga girdi');
   }
   sifirla(); assert.equal((await X.gorselIsle(govde(3), 'u', ortam({ env: { SUNUM_GORSEL_QA: 'kapali' } }).o)).log, null);
+  sifirla();
+});
+test('V7b #75 devam (§2G) düşünme/toplam token görünür: alan yoksa dusun null ("alan yok" ≠ 0), varsa sayı; toplam usageMetadata.totalTokenCount', async () => {
+  const yan = (u) => () => ({ status: 200, body: JSON.stringify({ candidates: [{ content: { parts: [{ text: model({ v: 1, s: [{ i: 1, f: [] }, { i: 2, f: [] }, { i: 3, f: [] }] }) }] } }], usageMetadata: u }) });
+  sifirla(); let r = await X.gorselIsle(govde(3), 'u', ortam({ yanit: yan({ promptTokenCount: 9398, candidatesTokenCount: 347, totalTokenCount: 9745 }) }).o);
+  assert.equal(r.yanit.durum, 'tamam'); assert.equal(r.log.dusun, null, 'low: alan yok → null'); assert.equal(r.log.top, 9745); assert.equal(r.yanit.tok.dusun, null);
+  sifirla(); r = await X.gorselIsle(govde(3), 'u', ortam({ yanit: yan({ promptTokenCount: 9398, candidatesTokenCount: 347, thoughtsTokenCount: 512, totalTokenCount: 10257 }) }).o);
+  assert.equal(r.log.dusun, 512); assert.equal(r.log.top, 10257); assert.equal(r.log.gir + r.log.cik + r.log.dusun, r.log.top);
+  sifirla(); r = await X.gorselIsle(govde(3), 'u', ortam({ yanit: yan({ promptTokenCount: 1, candidatesTokenCount: 1, thoughtsTokenCount: 0, totalTokenCount: 2 }) }).o); assert.equal(r.log.dusun, 0, 'açık 0 korunur');
+  sifirla(); r = await X.gorselIsle(govde(3), 'u', ortam({ yanit: () => ({ status: 429, body: 'x' }) }).o); assert.equal(r.log.dusun, null); assert.equal(r.log.top, null);
   sifirla();
 });
 

@@ -11968,7 +11968,7 @@ var SBX = (function () {
   };
   var FQ_DURUM_TR = { kapali: 'Son denetim kapalı.', yapilandirilmadi: 'Son denetim yapılandırılmadı (Gemini anahtarı yok).', kota: 'Kota doldu; son denetim bir süre sonra yeniden denenebilir.',
     sinir: 'Son denetim sınırına ulaşıldı.', yapildi: 'Bu görünüm için son denetim zaten yapıldı; yeniden çalıştırabilirsin.', devre: 'Gemini geçici olarak kapalı; son denetim yapılamadı.',
-    yetki: 'Gemini erişimi reddedildi; son denetim yapılamadı.' };
+    yetki: 'Gemini erişimi reddedildi; son denetim yapılamadı.', gecersiz: 'Son denetim isteği sunucuda reddedildi (istemci ve sunucu sürümü uyuşmuyor olabilir); hiçbir şey denetlenmedi, öteki denetimler etkilenmez.' };      /* #75 (§6): yeni istemci × eski sunucu sessiz başarı gibi görünmez */
   var FQ_BILGI = 'Son denetimde asetat görüntüleri, görünen yazı, grafik/tablo verisi, atıflar, kısa konuşmacı notu, istek özeti (notun kendisi değil) ve kaynak parçaları Google’ın Gemini hizmetine gönderilir; yalnız rapor edilir, deste değişmez. Sunumla birlikte yalnız kısa özet (kod, asetat, önem) kaydedilir.';
   var sonQaSozluk = function () {
     var A = window.AX_EN && window.AX_EN.t; if (!A || A['Son kalite denetimi (yapay zekâ)']) return;
@@ -11984,7 +11984,7 @@ var SBX = (function () {
     ek['{#} asetat görüntüsüz denetlendi (görüntü kodları o asetatlarda yok)'] = '{#} slides checked without images (no image codes on those slides)'; ek['kayıtlı özet'] = 'saved summary'; ek['kaydedildi'] = 'saved'; ek['kaydedilmedi (yalnız bu oturum)'] = 'not saved (this session only)'; ek['Kayıtlı son denetim özeti'] = 'Saved final check summary';
     Object.keys(FQ_DURUM_TR).forEach(function (k) { ek[FQ_DURUM_TR[k]] = { kapali: 'The final check is off.', yapilandirilmadi: 'The final check is not configured (no Gemini key).', kota: 'Quota reached; the final check can be retried later.',
       sinir: 'Final check limit reached.', yapildi: 'The final check already ran for this view; you can run it again.', devre: 'Gemini is temporarily off; the final check could not run.',
-      yetki: 'Gemini access was denied; the final check could not run.' }[k]; });
+      yetki: 'Gemini access was denied; the final check could not run.', gecersiz: 'The server rejected the final check request (client and server versions may differ); nothing was checked, other checks are unaffected.' }[k]; });
     Object.keys(SON_QA).forEach(function (c) { ek[SON_QA[c][1]] = SON_QA[c][2]; });
     Object.keys(ek).forEach(function (k) { if (A[k] == null) A[k] = ek[k]; });
   };
@@ -14646,7 +14646,7 @@ var SBX = (function () {
     if (oneriBoya) oneriBoya();
   };
   var openPlot = function (from) {
-    plotFrom = from; if (oneriSifirla) oneriSifirla(); fillDocs();
+    plotFrom = from; if (oneriSifirla) oneriSifirla(); fillDocs(); plotBirak();      /* #75 devam (FLAKY-D2D4): yeni açılış önceki yarım çalıştırmayı bırakır (kapanışı close olayına bırakan yollar için) */
     step(1); paintSrc(); if (typeof urSay === 'function') urSay(); if (typeof urKonuSay === 'function') urKonuSay(); if (plot.showModal) plot.showModal(); else plot.setAttribute('open', '');
     loadSrc().then(function () { fillDocs(); paintSrc(); });
     plot.querySelector('input[name=pl-src]:checked').focus();
@@ -15284,7 +15284,7 @@ var SBX = (function () {
   Q('[data-pl-go]', plot).addEventListener('click', function () { var o = buildOutline(); if (o) showStrips(o); });
   /* #38: vazgeç/kapat anında geçersizleştir — close olayı sonraki görevde gelir; bekleyen sonuç o arada yazılmasın */
   var plotBirak = function () { plotRun++; outlineNo++; plotHazir = false; akisTemizle(); };
-  plot.addEventListener('cancel', plotBirak); plot.addEventListener('close', plotBirak);
+  plot.addEventListener('cancel', plotBirak); plot.addEventListener('close', function () { if (!plot.open) plotBirak(); });      /* #75 devam (FLAKY-D2D4): close olayı sonraki görevde gelir; o arada diyalog yeniden açılıp yeni çalıştırma başladıysa geç olay onu sessizce öldürüyordu (boş sonuç, 1. adım). Vazgeç/× zaten plotBirak'ı eşzamanlı çağırır */
   /* #38: hata satırındaki düğmeler — aynı girdiyle tekrar, ya da açık seçimle kaynaksız eski motor; tek tık tek çalıştırma
      (satır yeni çalıştırmada silinir, ikinci tık kalmaz) */
   Q('[data-plhelp]', plot).addEventListener('click', function (e) {

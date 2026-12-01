@@ -555,7 +555,45 @@ test('G4 dar ekran: onarım bölümü kaydırmasız kırılır (CSS), uzun metin
   assert.match(css, /\.ax-sxd \.on dd,\.ax-sxd \.on \.on-yeni,\.ax-sxd \.on q\{overflow-wrap:anywhere;word-break:break-word\}/);
   assert.match(css, /\.ax-sxd \.on textarea\{width:100%;box-sizing:border-box/); assert.match(css, /\.ax-sxd \.on \.on-sec,\.ax-sxd \.on \.sxd-acts\{flex-wrap:wrap\}/);
   assert.doesNotMatch(css, /width:\s*\d{3,}px|min-width:\s*\d{3,}px|white-space:\s*nowrap/);
-  console.log('    · başsız Chrome 390 px görsel denetimi ATLANDI (bu dosyada tarayıcı düzeneği yok); bu madde GEÇTİ sayılmadı, yalnız CSS kuralı denetlendi.');
+});
+/* #75 devam (§4): gerçek başsız Chrome 390 px. Pencere 500 px'in altına inmediği için genişlik DevTools protokolüyle (Emulation.setDeviceMetricsOverride) verilir;
+   gerçek onBolum çıktısı + gerçek pencere CSS'i (ax-sx2-css) çizilir; kaynak alıntısına kırılmasız uzun bağlantı eklenir (kaynak parçası adres taşıyabilir) */
+test('G4b dar ekran gerçek Chrome 390 px: onarım bölümü yatay kaydırma üretmez, hiçbir öğe sağdan taşmaz; overflow-wrap kuralı kalkınca ölçüm taşmayı yakalar (mutasyon)', async () => {
+  const { CHROME } = require('./_capraz-duzenek.js'); const os = require('node:os'); const { spawn } = require('node:child_process');
+  /* global fetch öteki testlerde "gerçek ağ yok" diye sayılıyor: CDP adresi node:http ile okunur */
+  const jsonAl = (u) => new Promise((ok, red) => require('node:http').get(u, (r) => { let s = ''; r.on('data', (c) => { s += c; }); r.on('end', () => { try { ok(JSON.parse(s)); } catch (e) { red(e); } }); }).on('error', red));
+  if (!CHROME) { console.log('    · ATLANDI: Chrome bulunamadı (CHROME_BIN); bu madde GEÇTİ sayılmadı.'); return; }
+  const ilk = ink.indexOf("st.id = 'ax-sx2-css';"), bas = ink.indexOf('st.textContent = ', ilk), son = ink.indexOf('\n    document.head.appendChild(st);', bas);
+  assert.ok(ilk > 0 && bas > ilk && son > bas, 'pencere CSS bloğu');
+  const css = new Function('return ' + ink.slice(bas + 'st.textContent = '.length, son).trim().replace(/;\s*(\/\*[^]*?\*\/\s*)*$/, ''))();
+  assert.match(css, /\.ax-sxd \.on dd,\.ax-sxd \.on \.on-yeni,\.ax-sxd \.on q\{overflow-wrap:anywhere/);
+  const F = kur({ deck: D.kontrol('contradicted') }), x = kontrolBulgu(F); F.qaSec = x.id; F.onBasla(x); assert.equal(F.onS.durum, 'proposal_ready');
+  const UZUN = 'https://www.ornekistatistikkurumu.gov.tr/veri/nufus_ve_demografi/2023/il_bazinda_yillik_nufus_tahminleri_tablosu_son_surum.xlsx';      /* tiresiz: Chrome tireden kendiliğinden kırar, sınama kör kalırdı */
+  const h = F.onBolum(x), YER = 'data-on-yeni data-no-i18n>'; assert.equal(h.split(YER).length, 2, 'öneri metni (dd.on-yeni) yok');
+  const h2 = h.replace(YER, YER + UZUN + ' ');
+  const sayfa = (c) => '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}' + c + '</style><div class="ax-sxd"><div class="sxd-in">' + h2 + '</div></div>';
+  const W = fs.mkdtempSync(path.join(os.tmpdir(), 'on390-')), bekle = (ms) => new Promise((r) => setTimeout(r, ms)), prd = path.join(W, 'prof'), dp = path.join(prd, 'DevToolsActivePort');
+  fs.writeFileSync(path.join(W, 'a.html'), sayfa(css)); fs.writeFileSync(path.join(W, 'm.html'), sayfa(css.split('overflow-wrap:anywhere').join('overflow-wrap:normal').split('word-break:break-word').join('word-break:normal')));
+  const ch = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + prd, '--allow-file-access-from-files', '--remote-debugging-port=0', 'about:blank'], { stdio: 'ignore' }); let ws = null;
+  try {
+    let tgt = null, port = 0;
+    for (let k = 0; k < 150 && !tgt; k++) { await bekle(100); try { port = port || +fs.readFileSync(dp, 'utf8').split('\n')[0]; if (port) tgt = (await jsonAl('http://127.0.0.1:' + port + '/json/list')).find((y) => y.type === 'page'); } catch (e) { /* henüz yok */ } }
+    if (!tgt) throw new Error('CDP hedefi yok');
+    ws = new WebSocket(tgt.webSocketDebuggerUrl); let id = 0; const bek = {};
+    const gon = (method, params) => new Promise((r) => { const i = ++id; bek[i] = r; ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && bek[m.id]) { bek[m.id](m.result || m); delete bek[m.id]; } };
+    await new Promise((r) => { ws.onopen = r; });
+    await gon('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    const olc = async (dosya) => { await gon('Page.navigate', { url: 'file://' + path.join(W, dosya) }); await bekle(700);
+      const r = await gon('Runtime.evaluate', { returnByValue: true, expression: '(function(){var iw=innerWidth,t=[];document.querySelectorAll(".on *").forEach(function(e){var b=e.getBoundingClientRect();if(b.width&&b.right>iw+0.5)t.push(e.tagName.toLowerCase()+(e.className?"."+e.className:""))});return {iw:iw,sw:document.documentElement.scrollWidth,tasan:t}})()' });
+      return r.result.value; };
+    const A = await olc('a.html'), M = await olc('m.html');
+    assert.equal(A.iw, 390, 'genişlik 390 değil: ' + A.iw);
+    assert.ok(A.sw <= A.iw, 'yatay kaydırma: ' + JSON.stringify(A)); assert.deepEqual(A.tasan, [], 'taşan öğe: ' + JSON.stringify(A.tasan));
+    assert.ok(M.iw > 390 || M.sw > M.iw || M.tasan.length, 'mutasyon: overflow-wrap kalkınca taşma ölçülmedi (ölçüm kör) ' + JSON.stringify(M));
+    /* mobil öykünmede taşan içerik yerleşim görünümünü genişletir (innerWidth 390'ı aşar): bu da taşmadır */
+    console.log('    · 390 px: innerWidth ' + A.iw + ', scrollWidth ' + A.sw + ', taşan 0; mutasyonda innerWidth ' + M.iw + ', taşan ' + M.tasan.length);
+  } finally { try { ws && ws.close(); } catch (e) { /* kapalı */ } ch.kill('SIGKILL'); await bekle(200); fs.rmSync(W, { recursive: true, force: true }); }
 });
 
 /* ========================================================================== H. gizlilik */

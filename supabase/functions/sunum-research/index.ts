@@ -1178,7 +1178,7 @@ const gqDogrula = (istek: any, ham: unknown) => {
 const gqDurum = { geriCekilme: 0, kullanici: new Map<string, number[]>() };      /* yalnız bu işlem örneği */
 async function gorselIsle(body: any, kimlik: string, o: PlanOrtam): Promise<{ yanit: any; log: any }> {
   const rid = o.rid(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ gorsel: null, durum, rid }, ek), log: null as any });
-  const kayit = (r: { yanit: any; log: any }, n: number, bayt: number, bulgu: number) => { r.log = { ev: "gorsel_qa", rid, durum: r.yanit.durum, model: r.yanit.model || null, surum: r.yanit.surum || null, ms: r.yanit.ms ?? null, gir: r.yanit.tok ? r.yanit.tok.gir : null, cik: r.yanit.tok ? r.yanit.tok.cik : null, n, bayt, bulgu, red: r.yanit.red ?? null }; return r; };
+  const kayit = (r: { yanit: any; log: any }, n: number, bayt: number, bulgu: number) => { r.log = { ev: "gorsel_qa", rid, durum: r.yanit.durum, model: r.yanit.model || null, surum: r.yanit.surum || null, ms: r.yanit.ms ?? null, gir: r.yanit.tok ? r.yanit.tok.gir : null, cik: r.yanit.tok ? r.yanit.tok.cik : null, dusun: r.yanit.tok ? r.yanit.tok.dusun ?? null : null, top: r.yanit.tok ? r.yanit.tok.top ?? null : null, n, bayt, bulgu, red: r.yanit.red ?? null }; return r; };
   if (String(o.env("SUNUM_GORSEL_QA") || "").trim().toLowerCase() === "kapali") return bos("kapali");
   const tm = gqIstekTemizle(body); if ("hata" in tm) return kayit(bos("gecersiz", { neden: tm.hata }), 0, 0, 0);
   const n = tm.istek.asetatlar.length, simdi = o.simdi();
@@ -1200,7 +1200,8 @@ async function gorselIsle(body: any, kimlik: string, o: PlanOrtam): Promise<{ ya
     if (!res.ok) { if (res.status === 429) gqDurum.geriCekilme = o.simdi() + PLAN_GERI_MS; return kayit(bos(res.status === 429 ? "kota" : "hata", { model: PLAN_MODEL, ms, kod: res.status }), n, tm.bayt, 0); }
     let data: any = null; try { data = JSON.parse(govde); } catch { return kayit(bos("yanit", { model: PLAN_MODEL, ms }), n, tm.bayt, 0); }
     const metin = (data?.candidates?.[0]?.content?.parts || []).filter((p: any) => typeof p?.text === "string" && !p.thought).map((p: any) => p.text).join("");
-    const u = data?.usageMetadata || {}, tok = { gir: Number(u.promptTokenCount) || 0, cik: Number(u.candidatesTokenCount) || 0 };
+    /* #75 devam (§2G): düşünme ve toplam da görünür; alan yoksa null (low’da model hiç düşünmez: "alan yok" ≠ 0) */
+    const u = data?.usageMetadata || {}, tok = { gir: Number(u.promptTokenCount) || 0, cik: Number(u.candidatesTokenCount) || 0, dusun: u.thoughtsTokenCount == null ? null : Number(u.thoughtsTokenCount) || 0, top: Number(u.totalTokenCount) || 0 };
     const v = gqDogrula(tm.istek, metin), model = PLAN_MODEL, surum = String(data?.modelVersion || "").slice(0, 60) || null;      /* #74-R1 */
     if (!v.gecerli) return kayit(bos("yanit", { model, surum, ms, tok, red: v.red }), n, tm.bayt, 0);
     const s = Object.keys(v.asetat).map(Number).sort((a, b) => a - b).map((i) => ({ i, f: v.asetat[i] })), bulgu = s.reduce((t, x) => t + x.f.length, 0);
@@ -1404,7 +1405,9 @@ const fqNiyetTemizle = (N: any): any | null => {
    (canlı #25 ve #11, R5). Gerçek eksiklik deterministik SYNTHETIC_LABEL_MISSING ile zaten bulunur; burada yalnız etiketli asetattaki iddia düşer. */
 const FQ_ETIKET_YOK = { sent: /synthetic|fictional|hypothetical|made[- ]up|simulated|sentetik|kurgusal|varsay[ıi]msal|hayali/i, ad: /label|etiket|disclos|disclaimer|indicat|belirt|işaret|isaret|flag|\bmark/i,
   yok: /missing|absent|\black|not (?:clearly |explicitly |visibly )?(?:labell?ed|marked|identified|disclosed|indicated|stated|flagged)|\bno (?:visible |clear |explicit )?(?:label|labell?ing|indication|disclosure|disclaimer|marking)|unlabell?ed|without (?:a |any )?(?:label|disclaimer|indication)|(?:does not|doesn't|do not|fails to|never) (?:clearly )?(?:indicate|state|mention|disclose|label|mark|flag)|\byok\b|eksik|belirtilme|belirtmi|etiketsiz|işaretlenme|isaretlenme|gösterilme|gosterilme/i };
-const fqEtiketYok = (f: any) => { const t = String(f.evidence || "") + " " + String(f.explanation || ""); return FQ_ETIKET_YOK.sent.test(t) && FQ_ETIKET_YOK.ad.test(t) && FQ_ETIKET_YOK.yok.test(t); };
+/* #75 devam (§2H): açıklama başka bir köken sorunu söylüyorsa (gerçekmiş gibi sunma, dış kaynağa atıf, ölçülmüş/telemetri) etiket süzgeci düşürmez; yalnız açıklamaya bakılır (kanıt etiketin kendisi olabilir) */
+const FQ_ETIKET_BASKA = /\b(?:real|actual|genuine|telemetry|measured|cited|citation|source[sd]?|attributed)\b|gerçek|ger[cç]ekmi[sş]|ölçülm|telemetri|kaynak|atıf|atf|atif/i;
+const fqEtiketYok = (f: any) => { if (FQ_ETIKET_BASKA.test(String(f.explanation || ""))) return false; const t = String(f.evidence || "") + " " + String(f.explanation || ""); return FQ_ETIKET_YOK.sent.test(t) && FQ_ETIKET_YOK.ad.test(t) && FQ_ETIKET_YOK.yok.test(t); };
 const fqIstekTemizle = (body: any): { istek: any; bayt: number; metin: number } | { hata: string } => {
   const soz = body && typeof body === "object" ? Number(body.v) : 0;
   if (soz !== 1 && soz !== 2) return { hata: "v" };

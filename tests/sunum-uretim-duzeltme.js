@@ -52,7 +52,8 @@ test('A2 P1: çalıştırma numarası ve künye — geç gelen eski sonuç atıl
   assert.ok(ss.indexOf('plotHazir = true; paintStrips(true)') > ss.indexOf("help.textContent = bas0"), 'öneriler liste ve yardım yazısından sonra');
   assert.match(cut('  var paintFlow = function () {', '\n  };\n'), /if \(!plotHazir\) \{ flowList = \[\]; flowEl\.hidden = true; flowEl\.innerHTML = ''; return; \}/);
   assert.match(ink, /var plotBirak = function \(\) \{ plotRun\+\+; outlineNo\+\+; plotHazir = false; akisTemizle\(\); \};/);
-  assert.match(ink, /plot\.addEventListener\('cancel', plotBirak\); plot\.addEventListener\('close', plotBirak\);/);
+  assert.match(ink, /plot\.addEventListener\('cancel', plotBirak\); plot\.addEventListener\('close', function \(\) \{ if \(!plot\.open\) plotBirak\(\); \}\);/);
+  assert.match(ink, /plotFrom = from; if \(oneriSifirla\) oneriSifirla\(\); fillDocs\(\); plotBirak\(\);/);      /* #75 devam (FLAKY-D2D4): yeni açılış yarım çalıştırmayı bırakır */
   assert.equal((ink.match(/function \(\) \{ plotBirak\(\); plot\.close\(\); \}/g) || []).length, 2, 'vazgeç ve kapat eşzamanlı geçersizleştirir (close olayı sonraki görevde)');
   const ff = cut('  var flowFix = function (it) {', '  var paintFlow = function');
   assert.match(ff, /var r0 = plotRun/); assert.match(ff, /if \(r0 !== plotRun\) return;/);
@@ -217,6 +218,12 @@ if (!CHROME) {
     var pptxAl = async function () { d.querySelector('[data-pptx]').click(); await bekle(2500); var uyari = 0; if (!PPTX.some(function (x) { return x[0] === 'writeFile'; })) { uyari = 1; d.querySelector('[data-pptx]').click(); await bekle(2500); }
       return { asetat: ADD, yazildi: PPTX.some(function (x) { return x[0] === 'writeFile'; }), uyari: uyari, metin: JSON.stringify(PPTX) }; };
     var desteMetin = function () { return S.deck().slides.map(function (s) { return s.els.filter(function (e) { return e.text; }).map(function (e) { return e.text; }).join(' / '); }); };
+    /* #75 devam (FLAKY-D2D4): sabit bekle(1500) yük altında yarışıyordu (36 koşuda 2: yardım metni henüz boş). Sanal saat yalnız ağ isteği beklerken durur; aradaki öteki eşzamansız işler
+       gerçek saatte yürür, sanal 1500 ms onlardan önce bitebilir. Koşul yoklanır (100 ms adım, en çok 10 sn); beklenen yazı hiç gelmezse test yine düşer */
+    var OLAY = window.__olay = []; var t00 = Date.now(); ['close', 'cancel'].forEach(function (ev) { d.querySelector('[data-plotdlg]').addEventListener(ev, function () { OLAY.push(ev + '@' + (Date.now() - t00)); }); });
+    /* kök neden: [data-pl-no] diyaloğu kapatır, close olayı sonraki görevde gelir; yük altında diyalog o arada yeniden açılıp yeni çalıştırma başlamış oluyordu ve geç olay
+       plotBirak ile onu öldürüyordu (yardım boş, 1. adım). Ürün düzeltmesi: close yalnız diyalog kapalıysa bırakır; openPlot önceki yarım çalıştırmayı bırakır */
+    var kadar = async function (f, ms) { for (var t = 0; t <= (ms || 10000); t += 100) { try { if (f()) return t; } catch (e) { /* henüz yok */ } await bekle(100); } return -1; };
     var ac = async function (konu, n, dil) { await window.axSunumPlot({ topic: konu, n: n }); var wb = Qp('[data-pl-web]'); if (wb) wb.checked = true;
       if (dil) { var r = Qp('input[name=pl-lang][value=' + dil + ']'); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } } await bekle(200); };
     await sakin(); S.temaSec(TEMA); await sakin();      /* yerel yazılı şablon: yazı doğrulanır, geometri ölçülür */
@@ -242,11 +249,12 @@ if (!CHROME) {
     R.iptal = { strips: window.__U.strips().length, pmTitle: window.__U.pm().title, flowGizli: Qp('[data-flow]').hidden, flowHTML: Qp('[data-flow]').innerHTML, inv: LOG.slice(), desteN: S.deck().slides.length };
     /* kaynaksız araştırma: onay istenir */
     await ac('Mavi altyapı', 10, 'tr'); LOG.length = 0; CEVAP['sunum-research'] = function (b) { return gec(100, arastirma(b.topic, 10, 0, trMadde)); };
-    Qp('[data-pl-go]').click(); await bekle(1500); R.kaynaksiz = panel(); var ack = Qp('[data-pl-ack]'); if (ack) ack.click(); await bekle(100); R.onay = panel();
+    Qp('[data-pl-go]').click(); d.querySelector('[data-plotdlg]').dispatchEvent(new Event('close'));      /* önceki kapanışın geç gelen close olayı: açık diyalogdaki çalıştırmayı öldürmemeli (FLAKY-D2D4 kök nedeni) */
+    await bekle(1500); R.kaynaksizBek = await kadar(function () { return /kullanılabilir kaynak bulamadı/.test(panel().help); }); R.kaynaksiz = panel(); R.kaynaksizIz = { olay: OLAY.slice(), t: Date.now() - t00, log: LOG.slice(), pm: window.__U.pm().title, src: (window.__U.pm().sources || []).length, strips: window.__U.strips().length }; var ack = Qp('[data-pl-ack]'); if (ack) ack.click(); await bekle(100); R.onay = panel();
     /* zaman aşımı + açık seçimle eski motor */
     await ac('Kent ormanları', 10, 'tr'); LOG.length = 0; CEVAP['sunum-research'] = httpHata(504);
     CEVAP['generate-presentation'] = function (b) { return gec(100, { slides: Array.from({ length: 10 }, function (_, i) { return { title: 'Kent ormanları ' + (i + 1), bullets: trMadde(i) }; }) }); };
-    Qp('[data-pl-go]').click(); await bekle(1500); R.k504 = panel(); Qp('[data-pl-legacy]').click(); await bekle(1500); R.eski = panel(); R.eskiSayi = window.__U.pm().sayi; R.eskiGundem = window.__U.pm().gundem;
+    Qp('[data-pl-go]').click(); await bekle(1500); R.k504 = panel(); Qp('[data-pl-legacy]').click(); await bekle(1500); R.eskiBek = await kadar(function () { return /eski motor\\)/.test(panel().help) && window.__U.pm().sayi; }); R.eski = panel(); R.eskiIz = { olay: OLAY.slice(), t: Date.now() - t00, log: LOG.slice(), k504: R.k504, strips: window.__U.strips().length, pm: window.__U.pm().title }; R.eskiSayi = window.__U.pm().sayi; R.eskiGundem = window.__U.pm().gundem;
     R.hatalar = HATALAR;
   `;
   const EN = ONCU({ department: 'Kamu Yönetimi (elle yazılmış)', full_name: 'Deneme Öğrenci' }) + `
@@ -294,9 +302,9 @@ if (!CHROME) {
   test('D2 P0 tekrar dene tek çalıştırma; açık seçimle eski motor "kaynaksız" etiketli; kaynaksız araştırma onaysız basılamaz; tekrarlar ikinci sunum yaratmaz', () => {
     assert.ok(!A.hata, A.hata);
     assert.equal(A.basari.inv.filter((x) => /^sunum-research/.test(x)).length, 1); assert.ok(A.basari.seritler > 0); assert.equal(A.basari.ok, false);
-    const e = A.eski; assert.match(e.help, /Kaynaksız yazıldı \(senin seçiminle, eski motor\)/); assert.equal(e.inv.filter((x) => /^generate-presentation/.test(x)).length, 1);
+    const e = A.eski; assert.match(e.help, /Kaynaksız yazıldı \(senin seçiminle, eski motor\)/, JSON.stringify({ bek: A.eskiBek, p: e, iz: A.eskiIz })); assert.equal(e.inv.filter((x) => /^generate-presentation/.test(x)).length, 1);
     assert.equal(e.ok, false); assert.ok(e.basliklar.length > 0); assert.ok(!e.basliklar.some((t) => /Kaynakça|References/.test(t)), 'kaynaksız destede kaynakça');
-    assert.match(A.kaynaksiz.help, /kullanılabilir kaynak bulamadı/); assert.equal(A.kaynaksiz.ok, true, 'onaysız basılabiliyor'); assert.ok(A.kaynaksiz.ack);
+    assert.match(A.kaynaksiz.help, /kullanılabilir kaynak bulamadı/, JSON.stringify({ bek: A.kaynaksizBek, p: A.kaynaksiz, iz: A.kaynaksizIz })); assert.equal(A.kaynaksiz.ok, true, 'onaysız basılabiliyor'); assert.ok(A.kaynaksiz.ack);
     assert.equal(A.onay.ok, false, 'onay sonrası basılamıyor'); assert.equal(A.onay.ack, false);
     assert.equal(A.sunum, 1, 'iki hata + tekrar + iptal + eski motor: hesapta tek sunum (yalnız basılan)');
     assert.deepEqual(A.hatalar, []);
