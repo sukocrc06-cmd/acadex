@@ -317,9 +317,11 @@ var sor = function (soru, konular, gecmis, cb) {
     if (izinli && (gorselIstek || gorselSorusu(soru))) { try { gorsel = goruntuAl(); } catch (e) { gorsel = null; } }
     gorselIstek = false; odakCiz();
     var konu = (konular || []).map(function (x) { var k = x.t.k; return { id: x.t.id, ders: x.t.ders, ad: k.ad, metin: String(k.a || '').slice(0, 700), kavram: (k.kv || []).slice(0, 4).map(function (v) { return v[0] + ': ' + v[1]; }), kural: (k.m || []).slice(0, 4).map(function (v) { return v[0] + ': ' + v[1]; }) }; });
-    var akis = [], kullanilan = [];
+    var akis = [], kullanilan = [], atlaBu = false;
     var tur = function () {
-      istek({ soru: soru, gecmis: gecmis2, proje: proje, hafiza: haf, konular: konu, akis: akis, odak: odak, gorsel: akis.length || gozlem ? null : gorsel, gozlem: gozlem }, function (x) {
+      var profil = izinli && W.ACADIA_COZUM && W.ACADIA_COZUM.profilOzet ? W.ACADIA_COZUM.profilOzet() : null;   /* 5. aşama */
+      if (!akis.length && W.ACADIA_COZUM && W.ACADIA_COZUM.atlaAl && W.ACADIA_COZUM.atlaAl()) atlaBu = true;
+      istek({ soru: soru, gecmis: gecmis2, proje: proje, hafiza: haf, profil: profil, onbellek_atla: atlaBu, konular: konu, akis: akis, odak: odak, gorsel: akis.length || gozlem ? null : gorsel, gozlem: gozlem }, function (x) {
         if (x.ag) { cb({ hata: 'Bulut şu an ulaşılamıyor.' }); return; }
         if (!x.ok) { cb({ hata: (x.j && x.j.error) || 'Bulut cevap vermedi.', kapali: x.j && x.j.kapali }); return; }
         var j = x.j || {};
@@ -330,7 +332,7 @@ var sor = function (soru, konular, gecmis, cb) {
           j.cagrilar.forEach(function (c) { kullanilan.push(c.ad); akis.push({ adim: adim, id: c.id, ad: c.ad, girdi: c.girdi, sonuc: aracCalistir(c) }); });
           tur(); return;
         }
-        if (j.cevap) { j.yerelAraclar = kullanilan; if (h) hafizaEkle(soru, j.cevap); cb(j); return; }
+        if (j.cevap) { j.yerelAraclar = kullanilan; j.soru = soru; if (h) hafizaEkle(soru, j.cevap); cb(j); return; }
         cb({ hata: 'Bulut cevap vermedi.' });
       });
     };

@@ -15,7 +15,7 @@ const read = (p) => fs.readFileSync(path.join(kok, p), 'utf8');
 let gec = 0, kal = 0;
 const t = (ad, fn) => { try { fn(); gec++; console.log('  ok    ' + ad); } catch (e) { kal++; console.log('  FAIL  ' + ad + '\n        ' + String(e.message).split('\n').join('\n        ')); } };
 
-const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'isaretCoz', 'GORSEL_MAX', 'gorselCoz', 'DUZ_TUR', 'duzeltmeCoz', 'KOSUL_TUR', 'rehberCoz', 'JURI_EKSEN', 'juriSoruCoz', 'juriPuanCoz', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
+const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'isaretCoz', 'GORSEL_MAX', 'gorselCoz', 'DUZ_TUR', 'duzeltmeCoz', 'KOSUL_TUR', 'rehberCoz', 'JURI_EKSEN', 'juriSoruCoz', 'juriPuanCoz', 'NIYET_DUR', 'niyetAnahtar', 'onbellekUygun', 'ONBELLEK_ESIK', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
 const istemci = read('cad/acadia-ajan.js');
 
 /* --- A --- */
@@ -272,6 +272,69 @@ t('G7 sağlık taraması yereldir (ağ yok): Inspector + yönetmelik + anlatım;
   assert.ok(!/istek\(|fetch\(/.test(tara), 'tarama buluta gitmez');
   const html = read('cad/index.html');
   assert.ok(html.indexOf('<script src="acadia-ajan.js') < html.indexOf('<script src="acadia-cozum.js'));
+});
+
+/* --- H: 5. aşama --- */
+t('H1 niyet anahtarı: soru metni değil, kök sözcükler (ilk 5 harf), tekil, sıralı, ≤3; aynı niyet aynı anahtar', () => {
+  assert.equal(S.niyetAnahtar('Yumuşak kat nedir?'), S.niyetAnahtar('yumuşak kat ne demek nedir'));
+  assert.equal(S.niyetAnahtar('Yumuşak kat nedir?').split(' ').length <= 3, true);
+  assert.ok(!/nedir/.test(S.niyetAnahtar('Yumuşak kat nedir?')));
+  assert.equal(S.niyetAnahtar('Bu nedir?'), '');
+});
+t('H2 önbellek uygunluğu: projeli/hafızalı/odaklı/görselli, sayılı, kişisel, bağlama bağlı ve "projem" soruları girmez', () => {
+  const g = (soru, o = {}) => S.onbellekUygun({ soru, proje: false, hafiza: false, odak: false, gorsel: false, ...o });
+  assert.equal(g('Yumuşak kat düzensizliği nedir?'), true);
+  assert.equal(g('Yumuşak kat düzensizliği nedir?', { proje: true }), false);
+  assert.equal(g('Yumuşak kat düzensizliği nedir?', { gorsel: true }), false);
+  assert.equal(g('306 cm kat yüksekliğinde merdiven kaç rıht?'), false, 'sayılı soru');
+  assert.equal(g('E-posta adresim ali@x.com, emsal nedir?'), false, 'kişisel veri izi');
+  assert.equal(g('Peki bunu nasıl çizerim acaba?'), false, 'bağlama bağlı');
+  assert.equal(g('Projemdeki salon neden karanlık?'), false);
+  assert.equal(g('Aks?'), false, 'çok kısa');
+  assert.ok(S.ONBELLEK_ESIK >= 0.9);
+});
+t('H3 öğrenen yönlendirici: hızlı model ≥4 oyda ≥%80 beğenide önce, %50 altında güçlü model önce; az veride kural tabanlı', () => {
+  const H = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'], G2 = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
+  assert.deepEqual(S.yonlendir('Projemi jüri gibi eleştirir misin?', true, { 'openai/gpt-oss-20b': { arti: 9, eksi: 1 } }), H);
+  assert.deepEqual(S.yonlendir('Aks nedir?', false, { 'openai/gpt-oss-20b': { arti: 1, eksi: 4 } }), G2);
+  assert.deepEqual(S.yonlendir('Aks nedir?', false, { 'openai/gpt-oss-20b': { arti: 1, eksi: 1 } }), H, 'az veri');
+  assert.deepEqual(S.yonlendir('Aks nedir?', false, null), H);
+});
+const sql5 = read('supabase/migrations/20261207_acadia_ogrenme.sql');
+t('H4 öğrenme tabloları: önbellek/niyet/oy istemciye kapalı; arama yalnız servis rolü; iz yalnız sahibine okunur; soru metni izde yok', () => {
+  for (const tb of ['acadia_onbellek', 'acadia_onbellek_oy', 'acadia_niyet']) { assert.match(sql5, new RegExp('alter table public\\.' + tb + ' enable row level security')); assert.ok(!new RegExp('create policy \\w+ on public\\.' + tb + '\\b').test(sql5), tb + ' istemci politikası olmamalı'); }
+  assert.match(sql5, /grant execute on function public\.acadia_onbellek_ara\(extensions\.vector, double precision\) to service_role/);
+  assert.match(sql5, /revoke all on function public\.acadia_onbellek_ara\(extensions\.vector, double precision\) from public, anon, authenticated/);
+  assert.match(sql5, /create policy acadia_iz_oku on public\.acadia_iz for select to authenticated using \(user_id = auth\.uid\(\)\)/);
+  const iz = sql5.slice(sql5.indexOf('create table if not exists public.acadia_iz'), sql5.indexOf('create index if not exists acadia_iz_zaman_idx'));
+  assert.ok(!/\bsoru\b/.test(iz), 'izde soru metni yok');
+});
+t('H5 oy: yalnız kendi izine, kullanıcı başına tek önbellek oyu; ≥3 artı & 0 eksi → onaylı + bilgi tabanı; ≥2 eksi → red + bilgiden silinir', () => {
+  assert.match(sql5, /from public\.acadia_iz where id = p_iz and user_id = u for update/);
+  assert.match(sql5, /primary key \(user_id, onbellek_id\)/);
+  assert.match(sql5, /elsif ob\.durum = 'aday' and ob\.oy_arti >= 3 and ob\.oy_eksi = 0 then/);
+  assert.match(sql5, /insert into public\.acadia_bilgi \(id, kaynak,[\s\S]*?'acadia:' \|\| ob\.id::text, 'acadia'/);
+  assert.match(sql5, /if ob\.durum <> 'red' and ob\.oy_eksi >= 2 then[\s\S]*?delete from public\.acadia_bilgi where id = 'acadia:' \|\| ob\.id::text/);
+  assert.match(sql5, /where o\.durum <> 'red' and o\.oy_eksi <= o\.oy_arti/);
+});
+t('H6 istatistik: kişi düzeyinde veri yok; hata istatistiği ≥20 paylaşan öğrenciyle; profil yalnız sahibine', () => {
+  assert.match(sql5, /if n >= 20 then/); assert.match(sql5, /'paylasan', case when n >= 20 then n else null end/);
+  assert.match(sql5, /create policy acadia_profil_sahip on public\.acadia_profil for all to authenticated using \(user_id = auth\.uid\(\)\)/);
+  assert.match(sql5, /zz_misafir_ekleyemez on public\.acadia_profil as restrictive/);
+});
+t('H7 sunucu: önbellek kotadan önce ve yalnız ilk istekte; atlanabilir; yazma yalnız doğrulanmış + araçsız; iz_id döner', () => {
+  const f = read('supabase/functions/acadia-mimar/index.ts');
+  assert.ok(f.indexOf("rpc('acadia_onbellek_ara'") < f.indexOf("rpc('acadia_kota_al', { p_ozellik: 'acadia_mimar', p_sinir: kapi.gunluk })"), 'önbellek kotadan önce');
+  assert.match(f, /const uygun = !ak\.tur && !!sc && !b\.onbellek_atla && onbellekUygun\(/);
+  assert.match(f, /if \(uygun && qvSoru && dogrulama\.durum === 'tamam' && !ak\.adlar\.length\)/);
+  assert.match(f, /return json\(\{ tur: 'cevap', \.\.\.yanit, iz_id: izId/);
+});
+t('H8 istemci: 👍/👎 acadia_oy_ver ile; profil yalnız izinliyken gider; beğenilmeyen önbellek cevabı yeniden düşünülebilir', () => {
+  assert.match(cozum, /sbc\(\)\.rpc\('acadia_oy_ver', \{ p_iz: r\.iz_id, p_deger: dg \}\)/);
+  assert.match(istemci, /var profil = izinli && W\.ACADIA_COZUM/);
+  assert.match(cozum, /if \(!s \|\| !o \|\| o\.misafir \|\| !I\.izinVar\(\)\) return;/);
+  assert.match(cozum, /atla = true; hb\.mesaj\('o', X\(r\.soru\)[^;]*; hb\.bulutCevap\(r\.soru, \[\], true\);/, 'yeniden düşün doğrudan buluta gider (yerel katman atlanır)');
+  assert.match(istemci, /onbellek_atla: atlaBu/);
 });
 
 console.log('\n' + gec + ' test gecti' + (kal ? ' (' + kal + ' BASARISIZ)' : ''));

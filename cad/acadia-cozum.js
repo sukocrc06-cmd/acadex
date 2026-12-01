@@ -110,7 +110,9 @@ var uygula = function () {
 var vazgec = function () { if (bekleyen) { U.hayalet = null; var k = bekleyen.kart.querySelector('.dz-s'); if (k && /data-dz="uygula"/.test(k.innerHTML)) k.innerHTML = ''; bekleyen = null; U.ciz(); } };
 var DZ_AD = { kapi_genislik: 'Kapı genişliği', pencere_genislik: 'Pencere genişliği', duvar_kalinlik: 'Duvar kalınlığı', mahal_ad: 'Mahal adı', katman_tasi: 'Katman', bulgu: 'Inspector düzeltmesi' };
 var sonra = function (el, r) {
-  if (!el || !r || !Array.isArray(r.duzeltmeler) || !r.duzeltmeler.length) return;
+  if (!el || !r) return;
+  ogrenmeSonra(el, r);   /* 5. aşama: önbellek etiketi + 👍/👎 */
+  if (!Array.isArray(r.duzeltmeler) || !r.duzeltmeler.length) return;
   var w = D.createElement('div'); w.className = 'cd-ac-duz';
   w.innerHTML = '<b>Önerilen düzeltmeler</b>' + r.duzeltmeler.map(function (z, i) { return '<div class="dz" data-dzi="' + i + '"><div class="dz-u"><span>' + X(DZ_AD[z.tur] || z.tur) + '</span><b>' + X(z.baslik) + '</b>' + (z.cm ? '<em>' + X(String(z.cm).replace('.', ',')) + ' cm</em>' : '') + '<button type="button" data-dz="onizle">Önizle</button></div><div class="dz-s"></div></div>'; }).join('') + '<p class="cd-not">Hiçbir şey sen onaylamadan değişmez; her düzeltme tek adımda geri alınır.</p>';
   w.addEventListener('click', function (e) {
@@ -189,6 +191,8 @@ var juriBitir = function (erken) {
   if (!j.puanlar.length) { balon('a', 'Jüri provası bitti. İstediğin zaman “Jüri provası” ile yeniden başlayabilirsin.'); return; }
   var ort = Math.round(j.puanlar.reduce(function (s, p) { return s + p.puan; }, 0) / j.puanlar.length), zayif = j.puanlar.slice().sort(function (a, b) { return a.puan - b.puan; })[0];
   balon('a cd-ac-juri son', '<span class="jr-e">🎓 Jüri provası özeti' + (erken ? ' (erken bitti)' : '') + '</span><div class="jr-ort"><b>' + ort + '</b><small>/ 100 ortalama</small></div><ul class="jr-l">' + j.puanlar.map(function (p) { return '<li><span>' + X(EKSEN_AD[p.eksen] || p.eksen) + '</span><i style="--p:' + p.puan + '%"></i><b>' + p.puan + '</b></li>'; }).join('') + '</ul><p><b>En çok çalışman gereken eksen: ' + X(EKSEN_AD[zayif.eksen] || zayif.eksen) + '.</b> ' + X(zayif.gelistir) + '</p><p class="cd-not">Bu bir çalışma provasıdır, not değildir.</p><div class="cd-ac-tak"><button type="button" data-jr="tekrar">Yeni prova</button></div>');
+  try { var em = {}; j.puanlar.forEach(function (p) { em[p.eksen] = p.puan; }); localStorage.setItem(JURI_A, JSON.stringify({ t: Date.now(), ort: ort, zayif: EKSEN_AD[zayif.eksen] || zayif.eksen, eksen: em })); } catch (e) { }
+  profilSenkron();
   I.hafizaEkle('Jüri provası yaptım.', 'Jüri provası: ortalama ' + ort + '/100; en zayıf eksen ' + (EKSEN_AD[zayif.eksen] || zayif.eksen) + ' — ' + zayif.gelistir);
 };
 var juriCevap = function (t) {
@@ -224,6 +228,77 @@ var juriBaslat = function () {
 };
 D.addEventListener('click', function (e) { var b = e.target.closest('#cd-sohbet [data-jr]'); if (!b) return; var t = b.getAttribute('data-jr'); if (t === 'bitir') juriBitir(true); else if (t === 'tekrar') juriBaslat(); });
 
+/* ================= 5) ÖĞRENME: geri bildirim, kişisel profil, anonim istatistik ================= */
+var sbc = function () { return typeof supabaseClient !== 'undefined' ? supabaseClient : null; };
+var JURI_A = 'acadex.cad.acadia.juri', PAYLAS_A = 'acadex.cad.acadia.paylas';
+var atla = false;   /* bir sonraki soruda önbelleği atla (beğenilmeyen önbellek cevabından sonra) */
+var ogrenmeSonra = function (el, r) {
+  if (r.onbellek && r.onbellek.benzerlik) {
+    var kay = el.querySelector('.cd-ac-kay.bulut'); if (kay) { kay.textContent = 'Acadia · hafızadan'; kay.title = 'Daha önce doğrulanmış benzer bir sorunun cevabı (%' + r.onbellek.benzerlik + ' benzer). Model çağrılmadı, hakkından düşmedi.'; }
+    var n = D.createElement('p'); n.className = 'cd-not'; n.textContent = '♻ Benzer bir soruya verilmiş, doğrulanmış cevap (%' + r.onbellek.benzerlik + ' benzer). İşine yaramadıysa 👎 de; yeniden düşünürüm.'; el.appendChild(n);
+  }
+  if (!r.iz_id || !sbc()) return;
+  var w = D.createElement('div'); w.className = 'cd-ac-oy';
+  w.innerHTML = '<span>Bu cevap işine yaradı mı?</span><button type="button" data-oy="1" aria-label="Evet, işime yaradı">👍</button><button type="button" data-oy="-1" aria-label="Hayır, yaramadı">👎</button>';
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-oy]'); if (!b) return; var dg = +b.getAttribute('data-oy');
+    [].forEach.call(w.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+    sbc().rpc('acadia_oy_ver', { p_iz: r.iz_id, p_deger: dg }).then(function (x) {
+      var s = w.querySelector('span'); if (x.error || !(x.data && x.data.ok)) { s.textContent = 'Geri bildirim kaydedilemedi.'; return; }
+      s.textContent = dg > 0 ? 'Teşekkürler; benzer sorularda bunu hatırlayacağım.' : 'Teşekkürler; bu cevabı bir daha benzer sorularda önermeyeceğim.';
+      /* önbellek cevabı beğenilmediyse: aynı soruyu önbelleği atlayarak modele sor */
+      if (dg < 0 && r.onbellek && r.soru && !w.querySelector('[data-yeniden]')) {
+        var y = D.createElement('button'); y.type = 'button'; y.setAttribute('data-yeniden', '1'); y.textContent = 'Yeniden düşün'; y.style.marginLeft = '6px';
+        /* doğrudan bulut yolu: Y.gonder yerel bilgiyle yeniden cevaplayıp modele hiç gitmeyebilirdi */
+        y.onclick = function () { y.remove(); var hb = Y.hibrit; if (!hb || !hb.bulutCevap) return; atla = true; hb.mesaj('o', X(r.soru) + ' <small>(yeniden düşün)</small>'); hb.bulutCevap(r.soru, [], true); }; w.appendChild(y);
+      }
+    });
+  });
+  el.appendChild(w);
+};
+/* kişisel hata profili: Inspector kural sayıları (C.depo.ogrenme.hata, kontrol başına artar) + son jüri provası */
+var profilOzet = function () {
+  var h = (C.depo && C.depo.ogrenme && C.depo.ogrenme.hata) || {}, k = Object.keys(h).filter(function (x) { return h[x] > 0; }).sort(function (a, b) { return h[b] - h[a]; }).slice(0, 5);
+  var j = null; try { j = JSON.parse(localStorage.getItem(JURI_A) || 'null'); } catch (e) { j = null; }
+  if (!k.length && !j) return null;
+  return { sik_hatalar: k.map(function (x) { return { kural: x, ad: (C.KURAL && C.KURAL[x] && C.KURAL[x].ad) || x, sayi: h[x] }; }), juri: j ? { ortalama: j.ort, zayif: j.zayif, eksenler: j.eksen } : null };
+};
+var profilZ = 0;
+var profilSenkron = function () {
+  clearTimeout(profilZ); profilZ = setTimeout(function () {
+    var s = sbc(), o = I.oturum(); if (!s || !o || o.misafir || !I.izinVar()) return;
+    var h = (C.depo && C.depo.ogrenme && C.depo.ogrenme.hata) || {}, j = null; try { j = JSON.parse(localStorage.getItem(JURI_A) || 'null'); } catch (e) { j = null; }
+    var temiz = {}; Object.keys(h).slice(0, 60).forEach(function (k) { if (/^[a-zA-Z0-9_]{2,40}$/.test(k) && typeof h[k] === 'number') temiz[k] = Math.min(100000, h[k]); });
+    s.from('acadia_profil').upsert({ hata: temiz, juri: j ? { ort: j.ort, zayif: j.zayif, eksen: j.eksen, t: j.t } : {}, paylas: paylasVar() }, { onConflict: 'user_id' }).then(function (x) { if (x.error && W.console) console.warn('[acadia profil]', x.error.message); });
+  }, 1500);
+};
+var paylasVar = function () { try { return localStorage.getItem(PAYLAS_A) === '1'; } catch (e) { return false; } };
+var istatistik = null;
+var istatistikAl = function (cb) {
+  if (istatistik) { cb(istatistik); return; }
+  try { var c = JSON.parse(sessionStorage.getItem('acadex.cad.acadia.ist') || 'null'); if (c && Date.now() - c.t < 36e5) { istatistik = c.v; cb(istatistik); return; } } catch (e) { }
+  var s = sbc(); if (!s || !I.oturum()) { cb(null); return; }
+  s.rpc('acadia_istatistik').then(function (x) { istatistik = x.error ? null : x.data; try { sessionStorage.setItem('acadex.cad.acadia.ist', JSON.stringify({ t: Date.now(), v: istatistik })); } catch (e) { } cb(istatistik); }, function () { cb(null); });
+};
+var profilKart = function () {
+  pencereAc();
+  var p = profilOzet(), acik = Y.acikla || function () { return null; };
+  var kart = balon('a cd-ac-profil', '<b>👤 Kişisel hata profilin</b><p class="cd-not">Çizim kontrollerinde en sık karşılaşılan hatalar ve son jüri provan. Acadia ipuçlarını buna göre kişiselleştirir (yalnız çizim izni verdiysen).</p>' +
+    (p && p.sik_hatalar.length ? '<ol>' + p.sik_hatalar.map(function (x) { var a = acik({ kural: x.kural }); return '<li><b>' + X(x.ad) + '</b> <small>' + x.sayi + ' kez</small><span class="pf-g" data-kural="' + X(x.kural) + '"></span>' + (a ? '<p>' + X(a.onle) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '<p>Henüz kayıtlı tekrar eden hata yok. “Çizimimi kontrol et” ya da “projemi tara” kullandıkça profil oluşur.</p>') +
+    (p && p.juri ? '<p><b>Son jüri provası:</b> ortalama ' + p.juri.ortalama + '/100, en zayıf eksen <b>' + X(p.juri.zayif) + '</b>.</p>' : '') +
+    '<label class="pf-p"><input type="checkbox" data-pf="paylas"' + (paylasVar() ? ' checked' : '') + '> Anonim istatistiğe katıl <small>(yalnız hata kuralı sayıları; adın, çizimin ve sohbetin gitmez; en az 20 kişilik toplamlar gösterilir)</small></label><p class="pf-s cd-not"></p>');
+  if (!kart) return;
+  kart.querySelector('[data-pf="paylas"]').addEventListener('change', function () { try { localStorage.setItem(PAYLAS_A, this.checked ? '1' : '0'); } catch (e) { } profilSenkron(); K.logCb('Anonim istatistik katılımı ' + (this.checked ? 'açıldı.' : 'kapatıldı.'), 'bilgi'); });
+  istatistikAl(function (s) {
+    if (!s || !kart.isConnected) return; var m = {}; (s.hata || []).forEach(function (x) { m[x.kural] = x.oran; });
+    [].forEach.call(kart.querySelectorAll('.pf-g'), function (g) { var o = m[g.getAttribute('data-kural')]; if (o != null) g.textContent = ' · öğrencilerin %' + o + '\'inde de görülüyor'; });
+    var y = s.son30 || {}, top = (y.bulut || 0) + (y.onbellek || 0);
+    if (top) kart.querySelector('.pf-s').textContent = 'Son 30 günde Acadia sorularının %' + Math.round(100 * (y.onbellek || 0) / top) + '\'i doğrulanmış önbellekten, modelsiz cevaplandı.';
+  });
+};
+/* kontrol sonrası profil senkronu; jüri özeti kaydı */
+var kontrol0 = A.kontrol; if (kontrol0) A.kontrol = function () { var r = kontrol0.apply(this, arguments); profilSenkron(); return r; };
+
 /* ================= yönlendirme: jüri cevabı, rehber, tara ================= */
 var g0 = Y.gonder;
 Y.gonder = function (t) {
@@ -241,6 +316,7 @@ K.ozel = function (t) {
   var u = tr(t).replace(/[^a-zçğıöşü]/g, '');
   if (u === 'saglik' || u === 'sağlık' || u === 'tara') { saglikKart(); return true; }
   if (u === 'juri' || u === 'jüri') { juriBaslat(); return true; }
+  if (u === 'profil' || u === 'hataprofili') { profilKart(); return true; }
   if (u === 'rehber') { try { var o = JSON.parse(localStorage.getItem(RH_A) || 'null'); if (o && o.pid === (C.depo && C.depo.aktif)) rehberGoster(o); else K.logCb('Bu proje için kayıtlı rehber yok. Acadia\'ya “… nasıl çizilir?” diye sor.', 'bilgi'); } catch (e) { } return true; }
   return oz0 ? oz0.apply(this, arguments) : false;
 };
@@ -265,13 +341,16 @@ css.textContent = [
   '.cd-ac-juri .jr-bitir{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}.cd-ac-juri .jr-p{float:right;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;font:800 14px "JetBrains Mono",monospace;margin-left:8px}',
   '.cd-ac-juri .jr-ort{display:flex;align-items:baseline;gap:6px;margin:6px 0}.cd-ac-juri .jr-ort b{font:800 30px "JetBrains Mono",monospace}.cd-ac-juri .jr-l{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}',
   '.cd-ac-juri .jr-l li{display:grid;grid-template-columns:90px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}.cd-ac-juri .jr-l i{display:block;height:7px;border-radius:7px;background:rgba(127,127,127,.2);position:relative;overflow:hidden}',
-  '.cd-ac-juri .jr-l i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#3B82F6}'
+  '.cd-ac-juri .jr-l i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#3B82F6}',
+  '.cd-ac-oy{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;opacity:.9}.cd-ac-oy button{border:1px solid rgba(127,127,127,.35);background:transparent;border-radius:999px;padding:1px 8px;cursor:pointer;font-size:13px}.cd-ac-oy button[aria-pressed="true"]{background:rgba(59,130,246,.18);border-color:#3B82F6}',
+  '.cd-ac-profil ol{margin:6px 0;padding-left:18px;display:grid;gap:6px;font-size:12.5px}.cd-ac-profil li p{margin:2px 0 0;opacity:.85}.cd-ac-profil .pf-g{opacity:.75;font-size:11.5px}.cd-ac-profil .pf-p{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;margin-top:8px}.cd-ac-profil .pf-p small{display:block;opacity:.7}'
 ].join('');
 D.head.appendChild(css);
 
 W.ACADIA_COZUM = {
   saglikTara: saglikTara, saglikKart: saglikKart, sonra: sonra, opsKur: opsKur, onizle: onizle, uygula: uygula, vazgec: vazgec,
   rehberGoster: rehberGoster, kosulSina: kosulSina, rehber: function () { return rehber; }, juriBaslat: juriBaslat, juri: function () { return juri; },
+  profilOzet: profilOzet, profilKart: profilKart, profilSenkron: profilSenkron, atlaAl: function () { var a = atla; atla = false; return a; },
   odakDugme: function () { return '<button type="button" data-od="tara" title="Projeyi yerel olarak tara (model kullanmaz)">🩺 Projemi tara</button><button type="button" data-od="juri" title="Acadia jüri gibi projeni sorgular">🎓 Jüri provası</button>'; },
   odakTik: function (t) { if (t === 'tara') saglikKart(); else if (t === 'juri') juriBaslat(); }
 };
