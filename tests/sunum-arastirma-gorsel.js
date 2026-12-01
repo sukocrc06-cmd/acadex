@@ -1027,8 +1027,9 @@ test('CANLI DESTE 25.11 (EV) — ayraç süzgeci, sayı yazımı, olumsuz fotoğ
   // koyu ritim ve gölgeli kart
   assert.match(ink, /if \(kind === 'quote'\) return 2;/);
   assert.match(ink, /if \(\/\^\(cover\|end\)\$\/\.test\(kind\) \|\| \(kind === 'quote' && sl\.v === 2\)\) sl\.bg = 'navy';/, 'kapak/ara vurgu/kapanış koyu değil');
-  const renkKod = ink.match(/var renkSec = function \(e\) \{[\s\S]*?return r; \};/)[0];
-  const RS = new Function('temaRenk', 'NAVY', 'SOFT', 'BLUE', 'mix', 'deck', 'koyu', 'var zeminKoyu = koyu;' + renkKod + 'return renkSec;');
+  const renkKod = ink.match(/var renkSec = function \(e\) \{[^\n]*\n[^\n]*: r; \};/)[0];      /* #77 Q-17: gövde artık koyuAc ile biter (iki satır); eski "return r; };" kalıbı 1 MB öteye kayıyordu */
+  const kontrastKod = ['rgb3', 'lum', 'kontrast', 'koyuAc'].map((n) => ink.match(new RegExp('var ' + n + ' = function [^\\n]*'))[0]).join('\n');      /* gerçek kontrast: koyu zeminde yeten renk aynen kalır */
+  const RS = new Function('temaRenk', 'NAVY', 'SOFT', 'BLUE', 'mix', 'deck', 'koyu', kontrastKod + '\nvar zeminKoyu = koyu;' + renkKod + 'return renkSec;');
   const dk = { tema: { ink: '#0F172A', head: '#0F172A', acc: '#4F46E5', dark: false } }, tr = (c) => (c === '#0D1838' ? '#0F172A' : c);
   assert.equal(RS(tr, '#0D1838', '#6A7593', '#2F6BFF', (x) => x, dk, 1)({ type: 't', color: '#0D1838' }), '#FFFFFF', 'koyu zeminde koyu yazı kalıyor');
   assert.equal(RS(tr, '#0D1838', '#6A7593', '#2F6BFF', (x) => x, dk, 1)({ type: 't', color: '#6A7593' }), '#B9C3DA');

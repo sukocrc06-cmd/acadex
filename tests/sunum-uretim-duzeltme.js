@@ -60,7 +60,9 @@ test('A2 P1: çalıştırma numarası ve künye — geç gelen eski sonuç atıl
 });
 
 test('A3 P0: İngilizce kapak Türkçe bölüm adı taşımaz; ilk harf deste dilinde büyür; dil kayıtta ve açılışta korunur', () => {
-  assert.match(ink, /if \(lang === 'en'\) return window\.AX_BOLUM && window\.AX_BOLUM\.valid\(p\.department\) \? String\(p\.department\) : '';/);
+  /* #77 I-14/Q-22: kapak alt satırına hesap bölümü/adı hiç girmez (#38'in İngilizce bölüm kuralı bununla kalktı); yalnız deste dilinde ay/yıl */
+  const ka = ink.match(/  var kapakAlt = [^\n]+/); assert.ok(ka, 'kapakAlt yok');
+  assert.match(ka[0], /lang === 'en' \? 'en-US' : 'tr-TR'/); assert.ok(!/department|full_name|AX_BOLUM|profile/.test(ka[0]), 'kapak alt satırı hesap bilgisi okuyor');
   assert.ok(!/toLocaleUpperCase\('tr'\) \+ [a-z]+\.slice\(1\)/.test(cut('  var VARY = ', '\n  };\n')), "VARY'de sabit tr büyütme kaldı");
   assert.match(ink, /if \(d\.lang\) m\.lang = d\.lang;/);
   assert.match(ink, /'quality_report,source_type,source_id,language'/);
@@ -332,7 +334,7 @@ if (!CHROME) {
     assert.equal(A.deste.yol.tam, 1);
   });
 
-  test('D5 P0 İngilizce: canlı deste ve PPTX\'te Türkçe büyük harf yok, kapakta Türkçe bölüm yok; Türkçe özel adlar ve kaynak başlıkları korunur; Türkçe destede bölüm kalır', () => {
+  test('D5 P0 İngilizce: canlı deste ve PPTX\'te Türkçe büyük harf yok, kapakta Türkçe bölüm yok; Türkçe özel adlar ve kaynak başlıkları korunur; kapakta hesap adı/bölüm yok (#77 I-14)', () => {
     assert.ok(!B.hata, B.hata); assert.equal(B.deste.lang, 'en');
     const canli = B.deste.metin.join(' | '), pp = B.pptx.metin;
     for (const [ad, t] of [['canlı', canli], ['pptx', pp]]) {
@@ -340,8 +342,8 @@ if (!CHROME) {
       assert.ok(!/Kamu Yönetimi/.test(t), ad + ': İngilizce kapakta Türkçe bölüm');
       assert.ok(/Yılmaz/.test(t) && /Öztürk, Ş\., & Çelik, Ğ\./.test(t) && /İnönü, E\./.test(t) && /İstanbul Üniversitesi/.test(t), ad + ': Türkçe adlar/kaynak başlıkları bozuldu');
     }
-    assert.ok(/Deneme Öğrenci/.test(B.deste.metin[0]), 'kapakta ad kalmalı'); assert.ok(/It supports|it supports/.test(canli));
-    assert.ok(/Kamu Yönetimi/.test(A.deste.metin[0]), 'Türkçe kapakta bölüm kalmalı');
+    assert.ok(!/Deneme Öğrenci/.test(B.deste.metin[0]), 'kapakta hesap adı olmamalı (#77 I-14)'); assert.ok(/It supports|it supports/.test(canli));
+    assert.ok(!/Kamu Yönetimi|Deneme Öğrenci/.test(A.deste.metin[0]), 'Türkçe kapakta da bölüm/ad olmamalı (#77 I-14; eski #38 "bölüm kalır" kuralı Q-22 ile kalktı)');
     assert.ok(B.istek.length === 1 && /integrating AI into teaching/.test(B.istek[0]), JSON.stringify(B.istek));
     assert.match(B.deste.metin[0], /^Integrating AI into teaching/, 'kapak başlığı: ' + B.deste.metin[0]);
     assert.ok(/It speeds up|Immune-style|Integrating AI requires/.test(canli), 'kolon düzeni deste dilinde büyütmeli: ' + canli.slice(0, 300));

@@ -1,0 +1,485 @@
+{
+ "aciklama": "#76 B03 canlı destesinin metin kesiti (görsel/konum yok). Paket dosyası değiştirilmedi; yalnız okunarak çıkarıldı. beklenen: kod@asetat.",
+ "not": "Audience: CFO, investors and growth managers. Purpose: performance review and decisions. Use exactly this synthetic dataset, values unchanged: Q1 revenue 240,000 USD, CAC 300 USD, LTV 900 USD; Q2 275,000 / 276 / 980; Q3 310,000 / 270 / 1,080; Q4 360,000 / 250 / 1,185. Funnel: Sessions 100,000; Product views 62,000; Add to cart 8,500; Checkout 5,100; Purchases 3,600. Sections: executive summary, revenue/CAC/LTV trends, LTV/CAC ratio, funnel analysis, quarter-over-quarter change, risks, recommendations, conclusion. Show a native chart and a table. Compute ratios correctly. Label the data as synthetic; do not cite external sources for these numbers.",
+ "lang": "en",
+ "title": "Quarterly SaaS Growth Performance Review",
+ "ham_madde": [
+  "Revenue growth: Q1 $240k → Q2 $275k → Q3 $310k → Q4 $360k.",
+  "CAC decline: $300 → $276 → $270 → $250, indicating improving acquisition efficiency.",
+  "LTV rise: $900 → $980 → $1,080 → $1,185, showing higher customer value over time."
+ ],
+ "deste": {
+  "title": "Quarterly SaaS Growth Performance Review",
+  "lang": "en",
+  "kaynaklar": [
+   {
+    "sid": "w1pra4jjdkk2xf",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS Marketing Analytics: Connect Spend to Revenue",
+    "url": "https://www.definite.app/blog/startup-marketing-analytics",
+    "site": "definite.app",
+    "tarih": "",
+    "apa": "definite.app. (n.d.). SaaS Marketing Analytics: Connect Spend to Revenue. Retrieved December 1, 2026, from https://www.definite.app/blog/startup-marketing-analytics",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "rmg9yjqmab9l"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w1u174n6svtv4o",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS Marketing Metrics: The 5 That Drive Growth (2026)",
+    "url": "https://ivristech.com/saas-marketing-metrics",
+    "site": "ivristech.com",
+    "tarih": "",
+    "apa": "ivristech.com. (n.d.). SaaS Marketing Metrics: The 5 That Drive Growth (2026). Retrieved December 1, 2026, from https://ivristech.com/saas-marketing-metrics",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "1tktdyf1mzbvcl"
+    },
+    "parca": []
+   },
+   {
+    "sid": "wtszb0y15g52bw",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS Unit Economics: The CFO's Definitive Framework",
+    "url": "https://www.dualentry.com/blog/saas-unit-economics",
+    "site": "dualentry.com",
+    "tarih": "",
+    "apa": "dualentry.com. (n.d.). SaaS Unit Economics: The CFO's Definitive Framework. Retrieved December 1, 2026, from https://www.dualentry.com/blog/saas-unit-economics",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "1fp0lny1ned8uo"
+    },
+    "parca": []
+   },
+   {
+    "sid": "wydxviscmp734",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS Metrics & Unit Economics: The 5 Numbers That Matter (2026)",
+    "url": "https://resources.rework.com/libraries/saas-growth/saas-economics-unit-metrics",
+    "site": "resources.rework.com",
+    "tarih": "",
+    "apa": "resources.rework.com. (n.d.). SaaS Metrics & Unit Economics: The 5 Numbers That Matter (2026). Retrieved December 1, 2026, from https://resources.rework.com/libraries/saas-growth/saas-economics-unit-metrics",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "1n04x1dqjyv4f"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w1dgmadlq9i1fx",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS Marketing ROI: How to Measure Full-Funnel Revenue Impact",
+    "url": "https://rightleftagency.com/blog/saas-marketing-roi",
+    "site": "rightleftagency.com",
+    "tarih": "",
+    "apa": "rightleftagency.com. (n.d.). SaaS Marketing ROI: How to Measure Full-Funnel Revenue Impact. Retrieved December 1, 2026, from https://rightleftagency.com/blog/saas-marketing-roi",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "y888xb1cxqnyx"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w8lg0s3183urm5",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS CAC & LTV:CAC Ratio: Benchmarks By Pricing Model",
+    "url": "https://www.chargebee.com/blog/understanding-cac-relevance-saas-company",
+    "site": "chargebee.com",
+    "tarih": "",
+    "apa": "chargebee.com. (n.d.). SaaS CAC & LTV:CAC Ratio: Benchmarks By Pricing Model. Retrieved December 1, 2026, from https://www.chargebee.com/blog/understanding-cac-relevance-saas-company",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "5kt15liz9kz3"
+    },
+    "parca": []
+   },
+   {
+    "sid": "w8t5hhn19rht67",
+    "n": null,
+    "tur": "web",
+    "baslik": "SaaS Marketing Strategy: GTM Playbook",
+    "url": "https://www.marketingmary.ai/blog/saas-marketing-strategy",
+    "site": "marketingmary.ai",
+    "tarih": "",
+    "apa": "marketingmary.ai. (n.d.). SaaS Marketing Strategy: GTM Playbook . Retrieved December 1, 2026, from https://www.marketingmary.ai/blog/saas-marketing-strategy",
+    "erisim": "December 1, 2026",
+    "ref": null,
+    "kalite": {
+     "guvenilir": null,
+     "sendika": null,
+     "surum": 1,
+     "durum": "undated",
+     "tur": "bilinmiyor",
+     "yil": null,
+     "tarih": "yok",
+     "imza": "170p3f3yms7nl"
+    },
+    "parca": []
+   }
+  ],
+  "slides": [
+   {
+    "id": "mx40annut436",
+    "lay": "cover",
+    "notes": "Introduce yourself and state the topic in one sentence: “Quarterly SaaS Growth Performance Review”. Tell the audience what they will know by the end. The flow is: Why Quarterly KPIs drive investment decisions, Revenue, CAC and LTV trends across the year, LTV / CAC ratio improves each quarter, Full-funnel conversion rates. Mention that you have left time for questions at the end.",
+    "els": [
+     {
+      "id": "mx40annuq4oj",
+      "type": "h",
+      "text": "Quarterly SaaS Growth Performance Review"
+     },
+     {
+      "id": "mx40annupahr",
+      "type": "t",
+      "text": "International Trade and Business · Berkay Arslanargün"
+     },
+     {
+      "id": "mx40anqte72s",
+      "type": "t",
+      "text": "Synthetic data scenario · not real company or customer data"
+     },
+     {
+      "id": "mx40ar6ky4go",
+      "type": "t",
+      "text": "Photo: Vitaly Gariev / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx40anqttp2o",
+    "lay": "list",
+    "notes": "Walk through the flow in one breath: Why Quarterly KPIs drive investment decisions, Revenue, CAC and LTV trends across the year, LTV / CAC ratio improves each quarter, Full-funnel conversion rates and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+    "els": [
+     {
+      "id": "mx40anqtx9jt",
+      "type": "h",
+      "text": "Agenda"
+     },
+     {
+      "id": "mx40anqt76o6",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx40anqtdm6x",
+      "type": "t",
+      "text": "Why Quarterly KPIs drive investment decisions"
+     },
+     {
+      "id": "mx40anqtk6xb",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx40anqtpl16",
+      "type": "t",
+      "text": "Revenue, CAC and LTV trends across the year"
+     },
+     {
+      "id": "mx40anqtosta",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx40anqt0bnm",
+      "type": "t",
+      "text": "LTV / CAC ratio improves each quarter"
+     },
+     {
+      "id": "mx40anqtnjuq",
+      "type": "h",
+      "text": "04"
+     },
+     {
+      "id": "mx40anqtmnwy",
+      "type": "t",
+      "text": "Full-funnel conversion rates"
+     },
+     {
+      "id": "mx40anqtwejw",
+      "type": "h",
+      "text": "05"
+     },
+     {
+      "id": "mx40anqt3ai2",
+      "type": "t",
+      "text": "Quarter-over-quarter performance snapshot"
+     },
+     {
+      "id": "mx40anqtln4j",
+      "type": "h",
+      "text": "06"
+     },
+     {
+      "id": "mx40anqtud9a",
+      "type": "t",
+      "text": "Key takeaways and next actions"
+     }
+    ]
+   },
+   {
+    "id": "mx40anpsu9ih",
+    "lay": "list",
+    "notes": "This opening sets the stage by explaining that the numbers you see are synthetic but built to mirror real SaaS unit‑economics. It shows why quarterly tracking matters for capital allocation and risk assessment. Next we look at how the core financial metrics evolve over the year.",
+    "els": [
+     {
+      "id": "mx40anpscvdr",
+      "type": "h",
+      "text": "Why Quarterly KPIs drive investment decisions"
+     },
+     {
+      "id": "mx40anpsi6yx",
+      "type": "t",
+      "text": "Synthetic dataset: quarterly revenue, CAC and LTV illustrate unit-economics trends."
+     },
+     {
+      "id": "mx40anps50p2",
+      "type": "t",
+      "text": "Investors need clear signals on growth velocity, cost efficiency and customer value."
+     },
+     {
+      "id": "mx40anpsp3ck",
+      "type": "t",
+      "text": "CFOs use these metrics to allocate budget and forecast cash flow."
+     }
+    ]
+   },
+   {
+    "id": "mx40anqr2wqv",
+    "lay": "list",
+    "notes": "These three bullets summarize the raw quarterly figures, highlighting a healthy upward revenue trajectory, a steady drop in acquisition cost and a rising lifetime value. The pattern suggests the business is scaling while becoming more cost‑effective. We'll now translate these into a profitability ratio.",
+    "els": [
+     {
+      "id": "mx40anqrrsay",
+      "type": "h",
+      "text": "Revenue, CAC and LTV trends across the year"
+     },
+     {
+      "id": "mx40anqrwpwo",
+      "type": "ul",
+      "text": "Revenue growth: Q1 275k → Q3 360k.\nCAC decline: 276 → 250, indicating improving acquisition efficiency.\nLTV rise: 980 → 1,185, showing higher customer value over time."
+     },
+     {
+      "id": "mx40ar6zrg1b",
+      "type": "t",
+      "text": "Photo: Markus Winkler / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx40anqsvkqk",
+    "lay": "list",
+    "notes": "By Q4 the ratio is well above the 3:1 rule of thumb, indicating strong scalability. This sets the context for evaluating funnel efficiency next.",
+    "els": [
+     {
+      "id": "mx40anqsb03b",
+      "type": "h",
+      "text": "LTV / CAC ratio improves each quarter"
+     },
+     {
+      "id": "mx40anqs8k53",
+      "type": "t",
+      "text": "Line shows ratio moving from 3.0 to 4.74, surpassing the 3:1 benchmark."
+     },
+     {
+      "id": "mx40anqsanum",
+      "type": "t",
+      "text": "Higher ratio signals each dollar spent on acquisition returns more than four dollars in customer value."
+     }
+    ]
+   },
+   {
+    "id": "mx40anqsxa4n",
+    "lay": "table",
+    "notes": "The table breaks down the synthetic funnel, converting raw counts into percentages that reveal where friction is highest. The steep decline after product view points to a key optimization opportunity. Next we quantify quarter‑over‑quarter changes.",
+    "els": [
+     {
+      "id": "mx40anqskxdb",
+      "type": "h",
+      "text": "Full-funnel conversion rates"
+     },
+     {
+      "id": "mx40anqs0j9j",
+      "type": "table",
+      "text": "",
+      "table": {
+       "headers": [
+        "Stage",
+        "Count",
+        "Conversion %"
+       ],
+       "rows": [
+        [
+         "Sessions",
+         "100,000",
+         "100%"
+        ],
+        [
+         "Product views",
+         "62,000",
+         "62%"
+        ],
+        [
+         "Add to cart",
+         "8,500",
+         "13.7%"
+        ],
+        [
+         "Checkout",
+         "5,100",
+         "60.0%"
+        ],
+        [
+         "Purchases",
+         "3,600",
+         "70.6%"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "mx40anqsucfd",
+      "type": "t",
+      "text": "Overall funnel conversion from session to purchase is 3.6%."
+     }
+    ]
+   },
+   {
+    "id": "mx40anqsdim0",
+    "lay": "list",
+    "notes": "Over the six months, revenue grew by 50% while acquisition cost fell by one‑sixth, and customer value rose by nearly a third. These shifts have pushed the LTV/CAC ratio higher, confirming that the company is scaling revenue faster than it spends on acquisition. The next slide will outline remaining risks and actionable steps.",
+    "els": [
+     {
+      "id": "mx40anqs4yl4",
+      "type": "h",
+      "text": "Quarter-over-quarter performance snapshot"
+     },
+     {
+      "id": "mx40anqszgho",
+      "type": "ul",
+      "text": "Revenue rose half a year while acquisition cost fell by one-sixth.\nCustomer value grew by nearly a third, boosting the LTV / CAC ratio."
+     }
+    ]
+   },
+   {
+    "id": "mx40anqsjp1n",
+    "lay": "list",
+    "notes": "The data shows strong unit economics with an LTV/CAC above 4 by Q4, supporting accelerated spend. However, the funnel bottleneck—low conversion from product view to add‑to‑cart—could limit future scaling. By improving that step and keeping churn low, the company can protect its impressive LTV/CAC gains and inform board budgeting decisions.",
+    "els": [
+     {
+      "id": "mx40anqsiv9z",
+      "type": "h",
+      "text": "Key takeaways and next actions"
+     },
+     {
+      "id": "mx40anqsfcl4",
+      "type": "t",
+      "text": "Strong unit economics"
+     },
+     {
+      "id": "mx40anqselep",
+      "type": "t",
+      "text": "LTV / CAC above 4 by Q4 supports accelerated spend."
+     },
+     {
+      "id": "mx40anqsrezv",
+      "type": "t",
+      "text": "Funnel bottleneck"
+     },
+     {
+      "id": "mx40anqs4m18",
+      "type": "t",
+      "text": "Improve conversion from product view to add-to-cart to lift overall efficiency."
+     },
+     {
+      "id": "mx40anqs6zpu",
+      "type": "t",
+      "text": "Monitor risk"
+     },
+     {
+      "id": "mx40anqssk0s",
+      "type": "t",
+      "text": "Declining CAC must be paired with churn control to sustain LTV growth."
+     }
+    ]
+   },
+   {
+    "id": "mx40anqspfjc",
+    "lay": "end",
+    "notes": "Repeat the key messages once more in short sentences: Strong unit economics, Funnel bottleneck, Monitor risk. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+    "els": [
+     {
+      "id": "mx40anqsyfqk",
+      "type": "h",
+      "text": "Teşekkürler"
+     },
+     {
+      "id": "mx40anqsdzrp",
+      "type": "t",
+      "text": "Questions?"
+     }
+    ]
+   }
+  ]
+ },
+ "butunluk_eski": {
+  "elenen": []
+ }
+}

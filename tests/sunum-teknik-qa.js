@@ -392,7 +392,7 @@ if (!CHROME) {
     assert.deepEqual(Object.keys(q.yol).sort(), ['istek', 'k', 'kaynak', 'tam', 'uret', 'yedek']); assert.equal(q.yol.k, 'legacy'); assert.equal(q.yol.istek, 7); assert.equal(q.yol.uret.length, A.acik.yol.uret.length);
     assert.ok(!/https?:|Şehir|şehir/.test(JSON.stringify(q.teknik) + JSON.stringify(q.yol)), 'teknik özette kullanıcı metni/URL');
     const k = A.kapali.satir.quality_report; assert.deepEqual(k.teknik, { v: 1, status: 'pass', errors: 0, warnings: 0, codes: [] }); assert.equal(A.kapali.satir.quality_score, 84);
-    assert.equal(A.acik.rozet.kalite, 'kalite 84/100');
+    assert.equal(A.acik.rozet.kalite, 'puan 84/100');      /* #78 E: destede kaynaklı iddia var, kontrol edilmedi → sayı Acadia'nın puanıdır, "kalite" değil */
   });
 
   test('T10 Çapraz cihaz ve yerel kopya: içerik puanı (etkin değil) ve üretim yolu geri gelir; yeniden ölçüm yok; yapı kodları kaynak cihazla aynı; açılış hesaba yazmaz', () => {

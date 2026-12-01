@@ -37,6 +37,8 @@ const ortak = (F) => `
   var yuk = async function () { U.yukle(J(F.deste), F.not); await sakin(); S.temaSec(TEMA); await sakin(); for (var w = 0; w < 600 && (!S.hazirMi() || S.kuyruk()); w++) await bekle(100); };
   var rcx = function (el) { return rc(el); };
   var rc = function (el) { if (!el) return null; var r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right), b: Math.round(r.bottom) }; };
+  /* cam "flip" canlandırması (flipGlass, 1,7 sn) çerçeveyi geçici küçültür; ölçüm onun ortasına düşerse F1 rastgele düşüyordu (#78) */
+  var durgun = async function () { for (var w = 0; w < 30 && d.querySelector('.sx-glass.flip'); w++) await bekle(100); };
   var olc = function () { var P = d.querySelector('[data-sh]'), fit = d.querySelector('[data-fit]'), st = d.querySelector('[data-stage]'), box = d.querySelector('.sx-box'), fr = d.querySelector('[data-frame]');
     var p = P && !P.hidden ? rc(P) : null, f = rc(fit), sr = rc(st), b = rc(box);
     return { vw: innerWidth, vh: innerHeight, panel: p, fit: f, stage: sr, box: b, olcek: st ? st.style.transform : '', ust: p && sr ? Math.max(0, Math.min(p.r, sr.r) - Math.max(p.x, sr.x)) : 0, ustKutu: p && b ? Math.max(0, Math.min(p.r, b.r) - Math.max(p.x, b.x)) : 0, yatay: d.documentElement.scrollWidth > innerWidth + 1, sw: d.documentElement.scrollWidth,
@@ -44,9 +46,9 @@ const ortak = (F) => `
 `;
 const yerlesim = (F) => ortak(F) + `
   await sakin(); await yuk(); U.go(2); await sakin();
-  var sv = d.getElementById('acadexsunum-view'); R.tf = getComputedStyle(sv).transform; R.secH = Math.round(sv.getBoundingClientRect().height); R.kapali = olc(); var ac = d.querySelector('[data-sh-ac]'); R.dugme = !!ac; if (ac) ac.click(); await bekle(300); R.acik = olc(); scrollTo(0, 900); await bekle(100); R.kaydir = olc(); var Pq = d.querySelector('[data-sh]'); R.form = rcx(Pq && Pq.querySelector('[data-sh-form]')); R.logR = rcx(Pq && Pq.querySelector('[data-sh-log]')); scrollTo(0, 0); await bekle(100);
-  var dz = Pq && Pq.querySelector('[data-sh-daralt]'); if (dz) { var ok = function () { return getComputedStyle(dz, '::before').content; }; R.dz0 = { ok: ok(), yazi: dz.textContent, ex: dz.getAttribute('aria-expanded') }; dz.click(); await bekle(300); R.dar = olc(); R.dz1 = { ok: ok(), ex: dz.getAttribute('aria-expanded'), log: !!(Pq.querySelector('[data-sh-log]') || {}).offsetHeight, sinif: Pq.className }; dz.click(); await bekle(300); R.dz2 = { ok: ok(), ex: dz.getAttribute('aria-expanded') }; R.genis = olc(); }
-  if (ac) ac.click(); await bekle(300); R.kapali2 = olc(); R.hatalar = HATALAR;
+  var sv = d.getElementById('acadexsunum-view'); R.tf = getComputedStyle(sv).transform; R.secH = Math.round(sv.getBoundingClientRect().height); await durgun(); R.kapali = olc(); var ac = d.querySelector('[data-sh-ac]'); R.dugme = !!ac; if (ac) ac.click(); await bekle(300); await durgun(); R.acik = olc(); scrollTo(0, 900); await bekle(100); await durgun(); R.kaydir = olc(); var Pq = d.querySelector('[data-sh]'); R.form = rcx(Pq && Pq.querySelector('[data-sh-form]')); R.logR = rcx(Pq && Pq.querySelector('[data-sh-log]')); scrollTo(0, 0); await bekle(100);
+  var dz = Pq && Pq.querySelector('[data-sh-daralt]'); if (dz) { var ok = function () { return getComputedStyle(dz, '::before').content; }; R.dz0 = { ok: ok(), yazi: dz.textContent, ex: dz.getAttribute('aria-expanded') }; dz.click(); await bekle(300); await durgun(); R.dar = olc(); R.dz1 = { ok: ok(), ex: dz.getAttribute('aria-expanded'), log: !!(Pq.querySelector('[data-sh-log]') || {}).offsetHeight, sinif: Pq.className }; dz.click(); await bekle(300); R.dz2 = { ok: ok(), ex: dz.getAttribute('aria-expanded') }; await durgun(); R.genis = olc(); }
+  if (ac) ac.click(); await bekle(300); await durgun(); R.kapali2 = olc(); R.hatalar = HATALAR;
 `;
 const mesaj = (F, mod) => ortak(F) + `
   window.__MOD = ${JSON.stringify(mod)};
@@ -259,6 +261,8 @@ const ED_DURUM = [
  ['C not: LTV eksi', '', 'Oran = LTV - CAC şeklinde bulunur.', { mod: 'note', ref: 'LTV/CAC oranı = Müşteri Yaşam Boyu Değeri ÷ Müşteri Edinme Maliyeti.' }],
  ['C zengin: ROI', 'LTV/CAC oranı 3:1 [1]', 'LTV/CAC oranı 3:1 [1]\nBu yatırım getirisi pozitif olduğunu kanıtlıyor', { mod: 'rich' }],
  ['C zengin: ROI olumsuz', 'LTV/CAC oranı 3:1 [1]', 'LTV/CAC oranı 3:1 [1]\nBu oran tek başına yatırım getirisi kanıtı değildir', { mod: 'rich' }],
+ ['D zengin: kaynaksız sayı', 'Kütüphanelerde dijital ödünç alma artıyor [1]', 'Kütüphanelerde dijital ödünç alma artıyor [1]\nGeçen yıl 4.200 e-kitap ödünç verildi', { mod: 'rich' }],
+ ['D zengin: küçük bağlam sayısı', 'Kütüphanelerde dijital ödünç alma artıyor [1]', 'Kütüphanelerde dijital ödünç alma artıyor [1]\nÜye olmak için 3 adım yeterli', { mod: 'rich' }],
  ['q: genel sorular', '', 'Soru: Sizce bu dönüşüm neden önemli?', { mod: 'q', ref: 'Yenilenebilir enerji dönüşümü\nkapasite artışı' }],
  ['q: yanlış öncül', '', 'Soru: 2024’te 600 TWh üretim neden yetmedi?', { mod: 'q', ref: '2015-2025 döneminde toplam 442,2 TWh üretim' }],
  ['not sadık', '', 'Bu asetatta 2015-2025 döneminde toplam 442,2 TWh üretimi anlatıyorum; 354 Mt emisyon önlendi.', { mod: 'note', ref: '2015-2025 döneminde toplam 442,2 TWh üretim, 354 Mt emisyon önlendi' }],

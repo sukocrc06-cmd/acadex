@@ -78,6 +78,8 @@ const ED_BEK = {
   'C not: LTV formül ters': ['!FORMUL_TERS'],
   'C zengin: ROI': ['!GETIRI_YENI'],
   'C zengin: ROI olumsuz': [],
+  'D zengin: kaynaksız sayı': ['!SAYI_YENI'],      /* #77 I-11/Q-14: zenginleştirme kaynaksız sayı ekleyemez (P0, açık onay) */
+  'D zengin: küçük bağlam sayısı': [],
   'q: genel sorular': [],
   'q: yanlış öncül': ['!SAYI_YENI'],
   'not sadık': [],

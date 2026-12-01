@@ -204,6 +204,10 @@ test('A3 öğe seçimi: başlık işi h, sıra işi ul, seçili öğe daraltır,
   d.cur = 2; F.selId = 't2'; assert.deepEqual(O('bu slaytı kısalt').H.map((x) => x.e.id), ['t2'], 'seçili öğe'); F.selId = null;
   assert.deepEqual(O('4. slaytı kısalt').H.map((x) => x.e.id), ['u3'], 'grafik hedef değil');
   const c = desteCok(); const s = O('3. slaytı kısalt', c); assert.ok(s.soru, '4 öğe → soru'); assert.equal(s.soru.E.length, 4);
+  /* #77 I-19: kart düzeni (ul yok, maddeler t): "maddeleri kısalt" t öğelerini hedefler; sıralama yine yalnız ul */
+  const k = deste(); k.slides[2].els = [k.slides[2].els[0], tx('k1', 'Birinci kart metni.'), tx('k2', 'İkinci kart metni.')];
+  assert.deepEqual(O('3. slayttaki maddeleri kısalt', k).H.map((x) => x.e.id), ['k1', 'k2'], 'kart maddeleri t');
+  assert.equal(O('3. slaytın maddelerini ters sırala', k).hata, 'oge', 'kartlar sıralanmaz');
   F.ayarla(d); F.sdGonder('1. slaytı kısalt'); assert.equal(etiket(F), 'hedef-hata:yapi'); F.sdGonder('6. slaytı akademik yap'); assert.equal(etiket(F), 'hedef-hata:yapi');
 });
 test('A4 açıklama sorusu bağlamla birleşir; soru sıfır değişiklik; son talimat kazanır', () => {
@@ -378,6 +382,7 @@ const ONAY2 = 'Belge veya kart kaynaklarından seçilen pasajlar özel içerik b
 test('F1 onaydan önce, kapı kapalıyken ve vazgeçte sıfır istek; kapalı yanıttan sonra yeni istek yok; yerel işler ağsız', async () => {
   const d = deste(), F = hazir(d, { groq: (g) => plan(g, akademik), ortam: { acik: async () => false } });
   F.sdGonder('5. slaytı akademik yap'); assert.equal(F.SH.durum, 'confirming'); assert.equal(F.fn.n, 0); assert.ok(F.sdKart(son(F), true).indexOf(ONAY1) >= 0, 'birebir onay metni');
+  d.cur = 0; F.sdBoya(); assert.match(F.P.hedef.innerHTML, /<span>5\. asetat<\/span>/, '#77 I-28: başlık süren komutun hedefini gösterir, seçili 1. asetatı değil');
   tik(F, { 'data-sh-vazgec': '' }); assert.equal(F.fn.n, 0, 'vazgeç sıfır istek');
   F.sdGonder('5. slaytı akademik yap'); tik(F, { 'data-sh-onay': '' }); await bekle(); assert.equal(F.fn.n, 1); assert.equal(F.groq.n, 0, 'kapı kapalı: Groq yok'); assert.equal(etiket(F), 'failed:kapali'); assert.equal(F.sdKapali, true);
   F.sdGonder('4. slaytı akademik yap'); assert.equal(etiket(F), 'failed:kapali'); assert.equal(F.fn.n, 1, 'kapalı yanıttan sonra istek yok');

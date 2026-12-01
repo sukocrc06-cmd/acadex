@@ -197,6 +197,31 @@ test('B6 (2) istek yoksa grafik zorunlu değil: REQUESTED_VISUAL_MISSING yalnız
   assert.equal(bul(K.vgBulgu, mini([baslik('Gelir'), graf({ type: 'line', labels: ['Q1', 'Q2'], data: [1, 2], unit: 'bin USD' })], 'Gelir grafiği ekle.')).kod('REQUESTED_VISUAL_MISSING').length, 0);
 });
 
+test('B6b #78 Q-19: karar matrisi ve adım adım süreç istenen görseldir; konu adı ("yetki matrisi") istek değil; dolu tablo / numaralı adımlar karşılar', () => {
+  assert.deepEqual(K.vgIstek('Include risks, a decision matrix and next steps.'), ['matris']);
+  assert.deepEqual(K.vgIstek('Karar matrisi oluştur; her ölçütü üç platform için yaz.'), ['matris']);
+  assert.deepEqual(K.vgIstek('Adım adım süreç ve öz değerlendirme listesi olsun.'), ['surec']);
+  assert.deepEqual(K.vgIstek('Show a step-by-step process and a comparison table'), ['tablo', 'surec']);
+  assert.deepEqual(K.vgIstek('Yetki matrisinin güncel tutulması önemlidir. Süreç yönetimi anlat.'), [], 'konu adı ve "süreç" tek başına istek değil');
+  assert.deepEqual(K.vgIstek('Karar matrisi kullanma.'), [], 'olumsuz cümle');
+  const dk = (sl, not) => ({ title: 't', lang: 'tr', updated: GUN, kaynaklar: [], butunluk: K.bvKur(not), slides: [{ id: 's0', lay: 'cover', els: [{ id: 'h0', type: 'h', text: 'Kapak' }] }].concat(sl) });
+  const ul = (t, o) => Object.assign({ id: 's' + t.length, lay: 'list', els: [baslik('Süreç'), { id: 'u', type: 'ul', text: t }] }, o || {});
+  const tb = (h, r) => ({ id: 'st', lay: 'table', els: [baslik('Matris'), { id: 'tb', type: 'table', table: { headers: h, rows: r } }] });
+  const N = 'Karar matrisi ve adım adım süreç olsun.', eks = (d) => (bul(K.vgBulgu, d).kod('REQUESTED_VISUAL_MISSING')[0] || {}).why || '';
+  assert.match(eks(dk([ul('Hazırlık\nUygulama\nDeğerlendirme')], N)), /karar matrisi ve adım adım süreç/, 'ikisi de yok');
+  assert.equal(eks(dk([ul('Adım 1: Gözlük tak\nAdım 2: Etiketi oku\nAdım 3: Atığı ayır'), tb(['Ölçüt', 'A', 'B'], [['Maliyet', 'Düşük', 'Yüksek'], ['Risk', 'Orta', 'Düşük']])], N)), '', 'numaralı adımlar + 3 sütunlu dolu tablo karşılar');
+  assert.equal(eks(dk([ul('1. Gözlük tak\n2. Etiketi oku\n3) Atığı ayır'), tb(['Ölçüt', 'A', 'B'], [['Maliyet', 'Düşük', 'Yüksek'], ['Risk', 'Orta', 'Düşük']])], N)), '', '"1." / "3)" numaralandırma');
+  assert.equal(eks(dk([ul('Hazırlık', { v: 8 }), tb(['Ölçüt', 'A', 'B'], [['Maliyet', 'Düşük', 'Yüksek'], ['Risk', 'Orta', 'Düşük']])], N)), '', 'sıralı düzen (list:8) süreçtir');
+  assert.match(eks(dk([ul('Adım 1: a\nAdım 2: b\nAdım 3: c'), tb(['Ölçüt', 'A'], [['Maliyet', 'Düşük'], ['Risk', 'Orta']])], N)), /^talimatta karar matrisi istendi/, 'tek seçenekli tablo matris değil');
+  assert.match(eks(dk([ul('Adım 1: a\n2023 verisi\nAdım 3: c'), tb(['Ölçüt', 'A', 'B'], [['Maliyet', 'Düşük', 'Yüksek'], ['Risk', 'Orta', 'Düşük']])], N)), /adım adım süreç/, 'adımlardan biri numarasız');
+  assert.ok(bul(K.vgBulgu, dk([ul('a\nb\nc')], N)).b.every((z) => z.severity === 'warning'), 'yalnız uyarı');
+  /* mutantlar: matris/süreç denetimi kaldırılırsa eksik görsel söylenmez */
+  const VGm = VG.replace("(g === 'matris' && !matrisVar) || (g === 'surec' && !surecVar)", 'false'), Km = new Function('arr', 'ICERIK', 'titleOf', 'chartVals', SA + BV + VGm + ';return { bvKur, vgBulgu };')(arr, ICERIK, titleOf, G.chartVals);
+  assert.notEqual(VGm, VG); assert.equal(bul(Km.vgBulgu, dk([ul('a\nb\nc')], N)).kod('REQUESTED_VISUAL_MISSING').length, 0, 'mutant öldü');
+  const VGn = VG.replace('return L.length >= 3 && L.every', 'return L.length >= 3 || L.every'), Kn = new Function('arr', 'ICERIK', 'titleOf', 'chartVals', SA + BV + VGn + ';return { bvKur, vgBulgu };')(arr, ICERIK, titleOf, G.chartVals);
+  assert.notEqual(VGn, VG); assert.doesNotMatch((bul(Kn.vgBulgu, dk([ul('Hazırlık\nUygulama\nDeğerlendirme')], 'Adım adım süreç olsun.')).kod('REQUESTED_VISUAL_MISSING')[0] || {}).why || '', /süreç/, 'mutant: numarasız liste süreç sayılır');
+});
+
 test('B7 (3·8·17) vgBulgu: "veri yok" denen dönem 0 çizilirse ZERO_FOR_MISSING; etiketlerde iki birim MIXED_UNIT_AXIS (hata); birimsiz grafik AXIS_UNIT_MISSING (uyarı)', () => {
   const z = bul(K.vgBulgu, mini([baslik('Güneş kurulu gücü (GW)'), graf({ type: 'bar', labels: ['2022', '2023', '2024'], data: [10.9, 0, 19.8], unit: 'GW' }), { id: 'u', type: 'ul', text: '2023 için veri yok' }]));
   assert.equal(z.kod('ZERO_FOR_MISSING').length, 1, z.at.join(' ')); assert.equal(z.kod('ZERO_FOR_MISSING')[0].severity, 'warning');
@@ -473,6 +498,10 @@ test('C2 (13·14·15·9) gerçek PPTX: yerli grafik (lineChart), düzenlenebilir
   const ET = edT(C).find((x) => x.t.headers.length === 5), PT = pTablo(z, A[ET.asetat]);
   assert.equal(PT.length, 1, 'yerli tablo (a:tbl)'); assert.deepEqual(PT[0][0], ET.t.headers); assert.deepEqual(PT[0].slice(1), ET.t.rows, 'PPTX tablo = editör');
   assert.deepEqual(C.pdf[ET.asetat].tablo[0], [ET.t.headers].concat(ET.t.rows), 'PDF tablo = editör');
+  /* #77 I-27: sütunlar içerikle orantılı (eşit değil), punto editörle aynı ya da en çok 2 pt küçük (≥9) */
+  const tx = xs(z, A[ET.asetat]).split('<a:tbl>')[1].split('</a:tbl>')[0], gw = (tx.match(/<a:gridCol w="(\d+)"/g) || []).map((g) => +g.match(/\d+/)[0]), sz = (tx.match(/ sz="(\d+)"/g) || []).map((g) => +g.match(/\d+/)[0] / 100);
+  assert.equal(gw.length, 5); assert.ok(new Set(gw).size > 1, 'eşit sütun değil: ' + gw);
+  assert.ok(sz.length && sz.every((v) => v >= 9), 'punto ≥ 9: ' + sz);
 });
 
 test('C3 (3·17·9) B: eksik 2023 PPTX\'te boş hücre (0 değil) + "gap", PDF\'te "— veri yok"; belgeden gelen grafik atfı (src) korunur; toplam dönemiyle kalır', async () => {

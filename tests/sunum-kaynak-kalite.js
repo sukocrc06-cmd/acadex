@@ -60,7 +60,7 @@ const kodlar = (x) => x.c.bulgu.map((f) => f.code);
 /* ============================== A: nitelik ============================== */
 test('A1 durum ve tür: resmî, akademik, bilinen liste, Vikipedi, engellenen, tarihsiz, bilinmiyor; guvenilir asla false', () => {
   const q = (u, t) => C.kaliteKur(kay(u, [], { tarih: t == null ? '2024' : t }));
-  const D = [['https://www.tuik.gov.tr/x', 'official', 'resmi'], ['https://cs.stanford.edu/p', 'academic', 'akademik'], ['https://www.bbc.com/news/1', 'trusted_known', 'haber'], ['https://tr.wikipedia.org/wiki/T', 'wiki', 'ansiklopedi'],
+  const D = [['https://www.tuik.gov.tr/x', 'official', 'resmi'], ['https://cs.stanford.edu/p', 'academic_site', 'akademik_kurum'], ['https://www.bbc.com/news/1', 'trusted_known', 'haber'], ['https://tr.wikipedia.org/wiki/T', 'wiki', 'ansiklopedi'],
     ['https://www.youtube.com/watch?v=1', 'blocked', 'bilinmiyor'], ['https://m.facebook.com/p', 'blocked', 'bilinmiyor'], ['https://kisisel.blogspot.com/a', 'unknown', 'blog'], ['https://www.ornek-site.com/a', 'unknown', 'bilinmiyor']];
   D.forEach(([u, d, t]) => { const k = q(u); assert.equal(k.durum, d, u); assert.equal(k.tur, t, u); assert.notEqual(k.guvenilir, false, u); });
   assert.equal(q('https://www.ornek-site.com/a', '').durum, 'undated'); assert.equal(q('https://www.ornek-site.com/a', '').tarih, 'yok');
@@ -79,11 +79,42 @@ test('A2 sunucu listeleriyle birebir: KK_GUVEN = TRUSTED, KK_ENGEL = BLOCK (sunu
 
 test('A3 sürüm/imza: kayıtlı kalite tazeyse aynen okunur; adres/tarih/tür değişince yeniden hesaplanır; kaynakKur kalitesi #49 biçiminde kalır', () => {
   const k = kay('https://www.tuik.gov.tr/x', ['a b c']); C.kkKaydet([k]);
-  assert.deepEqual(Object.keys(k.kalite).sort(), ['durum', 'guvenilir', 'imza', 'sendika', 'surum', 'tarih', 'tur', 'yil']);
-  assert.equal(k.kalite.surum, 1); assert.equal(C.kkKalite(k), k.kalite, 'taze: aynı nesne');
+  assert.deepEqual(Object.keys(k.kalite).sort(), ['doi', 'durum', 'guvenilir', 'imza', 'kunye', 'sendika', 'surum', 'tarih', 'tur', 'yil', 'yontem']);
+  assert.equal(k.kalite.surum, 2); assert.equal(C.kkKalite(k), k.kalite, 'taze: aynı nesne');
   const k2 = Object.assign({}, k, { url: 'https://www.ornek-site.com/a' }); assert.equal(C.kkKalite(k2).durum, 'unknown', 'adres değişti: bayat → yeniden');
   const k3 = Object.assign({}, k, { kalite: Object.assign({}, k.kalite, { surum: 0, durum: 'blocked' }) }); assert.equal(C.kkKalite(k3).durum, 'official', 'eski sürüm yeniden hesaplanır');
   assert.match(KB, /kalite: \{ guvenilir: null, sendika: null \}/, '#49 kaynakKur değişmedi');
+});
+
+/* #78 Q-10: akademik alan adı tek başına akademik yayın değildir; DOI/yöntem yalnız açık imden; künye eksikliği ayrı (biçim) */
+const mutC = (a, b) => { assert.equal(K52.split(a).length, 2, 'mutant yeri: ' + a.slice(0, 50)); return new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', 'ICERIK', KS + KB + IB + K52.replace(a, b) + UI + ';return {' + ADLAR.map((x) => x + ':' + x).join(',') + '};')(arr, txt, () => '', {}, () => null, { slides: [] }, () => Promise.reject(new Error('ağ yok')), () => {}, () => 'tr', X, {}, ICERIK); };
+const A5 = (Cx) => { const q = (u, ps, o) => Cx.kaliteKur(kay(u, ps || [], o));
+  const D = [['https://cs.stanford.edu/p', 'academic_site', 'akademik_kurum'], ['https://www.nature.com/', 'academic_site', 'akademik_kurum'], ['https://dergipark.org.tr/tr/pub/abc', 'academic_site', 'akademik_kurum'],
+    ['https://www.nature.com/articles/s41586-024-07000-1', 'academic', 'akademik'], ['https://www.sciencedirect.com/science/article/pii/S0048969724000011', 'academic', 'akademik'], ['https://arxiv.org/abs/2401.00001', 'academic', 'akademik'],
+    ['https://doi.org/10.1016/j.scitotenv.2024.170001', 'academic', 'akademik'], ['https://dergipark.org.tr/tr/pub/abc/issue/123/456', 'academic', 'akademik']];
+  D.forEach(([u, d, t]) => { const k = q(u); assert.equal(k.durum, d, u); assert.equal(k.tur, t, u); assert.equal(k.guvenilir, true, u + ': alan adı listesi güveni değişmedi'); });
+  const dp = q('https://www.ornek-yayinevi.com/x', ['Atıf: Yılmaz, A. (2023). Dergi 4(2). https://doi.org/10.5555/abc.2023.12.']);
+  assert.equal(dp.doi, '10.5555/abc.2023.12', 'DOI parçadan birebir'); assert.equal(dp.durum, 'academic'); assert.equal(dp.guvenilir, null, 'DOI güven listesi değildir');
+  assert.equal(q('https://www.ornek-site.com/a', ['Bu sayfa 10 yıl önce açıldı; 10.000 ziyaret.']).doi, null, 'DOI uydurulmaz');
+  assert.equal(q('https://cs.stanford.edu/p').doi, null);
+  assert.equal(q('https://www.nature.com/articles/x', ['## Methods\nÖrneklem 120 kişi.']).yontem, true); assert.equal(q('https://www.nature.com/articles/x', ['Yöntem: anket.']).yontem, true);
+  assert.equal(q('https://www.nature.com/articles/x', ['Yeni yöntemler sanayide yayılıyor.']).yontem, null, 'sözcük geçmesi yöntem bölümü değil');
+  assert.equal(q('https://www.tuik.gov.tr/x', ['Göstergeler yöntemsiz yayımlandı.']).yontem, null);
+  assert.deepEqual(q('https://www.tuik.gov.tr/x').kunye, [], 'tam künye'); assert.deepEqual(q('https://www.tuik.gov.tr/x', [], { tarih: '' }).kunye, ['tarih']);
+  const ek = q('https://www.ornek-site.com/a', [], { ek: { baslik: '', site: '', erisim: '' }, tarih: '' }); assert.deepEqual(ek.kunye, ['baslik', 'tarih', 'site', 'erisim']);
+  assert.equal(ek.durum, 'undated', 'künye eksikliği nitelik durumunu değiştirmez (tarihsizlik #52 kuralıyla)');
+  assert.deepEqual(Cx.kaliteKur({ sid: 'b1', tur: 'belge', ref: 'x', url: '' }).kunye, [], 'belge/kart: web künyesi aranmaz');
+  const reg = kayit([kay('https://cs.stanford.edu/p', [], { tarih: '' })]), h = Cx.kqSatir(Object.values(reg)[0], reg, Cx.kkGruplar(reg));
+  assert.match(h, /data-kq-durum="academic_site"/); assert.match(h, /data-kq-kunye/); assert.match(h, /iddianın doğruluğu değil/); assert.ok(!/data-kq-doi/.test(h));
+  return true; };
+test('A5 #78 Q-10 akademik tür yayın imiyle; DOI/yöntem yalnız açık imden; künye eksikliği ayrı satır, durumu değiştirmez; mutantlar', () => {
+  A5(C); assert.equal(C.KQ_DURUM.academic_site[0], 'Akademik kurum sitesi');
+  const olmeli = (ad, a, b) => { let dus = false; try { A5(mutC(a, b)); } catch (e) { dus = true; } assert.ok(dus, 'mutant hayatta kaldı: ' + ad); };
+  olmeli('M1 alan adı tek başına akademik', "akad = alan && makale ||", "akad = alan ||");
+  olmeli('M2 parçadan DOI okunmaz', "arr(k && k.parca).map(function (p) { return String(p && p.metin || '').match(KK_DOI); }).filter(Boolean)[0]", "null");
+  olmeli('M3 yöntem sözcüğü yeter', "(materyal ve yontem|yontem|metodoloji|methods|methodology|materials and methods)\\s*(:|\\n|#)", "(materyal ve yontem|yontem|metodoloji|methods|methodology|materials and methods)");
+  olmeli('M4 künye eksikliği yazılmaz', "return { guvenilir: resmi || alan || guv ? true : null, sendika: sendika || null, surum: KK_SURUM, durum: durum, tur: tur, yil: yil, tarih: tarih, doi: doi, yontem: yon, kunye: eks,", "return { guvenilir: resmi || alan || guv ? true : null, sendika: sendika || null, surum: KK_SURUM, durum: durum, tur: tur, yil: yil, tarih: tarih, doi: doi, yontem: yon, kunye: [],");
+  olmeli('M5 DOI güven verir', "guvenilir: resmi || alan || guv ? true : null", "guvenilir: resmi || alan || guv || doi ? true : null");
 });
 
 test('A4 kkKaydet sid/pid/n/parca/metin değiştirmez; kalite tam metin taşımaz', () => {

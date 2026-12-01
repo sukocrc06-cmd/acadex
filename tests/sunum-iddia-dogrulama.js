@@ -560,6 +560,28 @@ test('I10 bekçi sahte "desteklenmiyor"u reddeder: eksik kapsam, karşılaştır
   assert.equal(F.idBekci('Şirkette 500 çalışan var.', s, { karar: 'unsupported', kanit: [] }).durum, 'unverified', '3 sınırıyla kesilmiş seçim');
 });
 
+/* #78 Q-10: genel fayda / üst sınır / olasılık cümlesi ("%30'a kadar artırabilir", "can increase … up to 30%") kesin, şirkete özgü değeri doğrulamaz → kısmi */
+const I11 = (Cx) => { const k = (m, ps) => Cx.idKarar(m, sec(ps)).durum || 'unverified';
+  assert.equal(k("Acme'nin dönüşüm oranı kişiselleştirmeyle %30 arttı.", ['Kişiselleştirme dönüşüm oranını %30\'a kadar artırabilir.']), 'partially_supported');
+  assert.equal(Cx.idKarar("Acme'nin dönüşüm oranı kişiselleştirmeyle %30 arttı.", sec(['Kişiselleştirme dönüşüm oranını %30\'a kadar artırabilir.'])).kod, 'genel');
+  assert.equal(k('Personalised emails lifted conversion rates by 30%.', ['Personalised emails lift conversion rates by as much as 30%.']), 'partially_supported');
+  assert.notEqual(k('Personalised emails lifted conversion rates by 30%.', ['Personalised emails can lift conversion rates by up to 30%.']), 'supported');
+  assert.equal(k('Personalised emails lifted conversion rates by 30%.', ['Personalised emails lifted conversion rates by 30%.']), 'supported');
+  assert.equal(k("Acme'nin dönüşüm oranı kişiselleştirmeyle %30 arttı.", ["Acme'nin dönüşüm oranı kişiselleştirmeyle %30 arttı."]), 'supported', 'kesin parça kesin iddiayı doğrular');
+  assert.equal(k('Kişiselleştirme dönüşüm oranını %30\'a kadar artırabilir.', ['Kişiselleştirme dönüşüm oranını %30\'a kadar artırabilir.']), 'supported', 'iddia da genel: eşit');
+  return true; };
+test('I11 #78 Q-10 genel fayda cümlesi kesin değeri doğrulamaz (kismi "genel"); "…e kadar" süre bildirimi genel sayılmaz; mutant', () => {
+  I11(C);
+  const G = new RegExp(IB.match(/var ID_GENEL = \/(.+)\/;/)[1]);
+  ["2024'e kadar satış 500 adet oldu", 'mobil cihazlar', 'Can kaybı 50 kişi', 'kabiliyet arttı'].forEach((t) => assert.ok(!G.test(C.idKat ? C.idKat(t) : t.toLowerCase()), t));
+  ['en fazla %30', "%30'a kadar", 'artabilir', 'up to 30%', 'can help reduce'].forEach((t) => assert.ok(G.test(t.toLowerCase().replace('ı', 'i')), t));
+  const m = IB.replace("} else if (ID_GENEL.test(ki) && !ID_GENEL.test(kc)) { kismi = kismi || 'genel'; ekle(p, 'qualifies'); }", '}');
+  assert.notEqual(m, IB, 'mutant yeri');
+  const Fm = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', KB + m + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') + '};');
+  let dus = false; try { I11(Fm(arr, txt, titleOf, DECOR, kunyeSahibi, { slides: [] }, () => Promise.reject(new Error('ağ yok')), () => {}, () => 'tr', X, {})); } catch (e) { dus = true; }
+  assert.ok(dus, 'mutant hayatta kaldı: genel fayda kuralı yok');
+});
+
 /* ------------------------------ G: 44 maddelik küme ------------------------------ */
 const R44 = [
   [1, "Üretim 2024'te 25 milyon tona ulaştı.", ['2024 üretimi 2,5 milyon ton.'], 'contradicted'],

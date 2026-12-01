@@ -310,6 +310,14 @@ test('E1 THIN_SLIDE yalnız sıradan listede: alıntı, sayı, grafik, tablo, ka
     asetat('chart', 'Grafik', [el('t', { text: 'ton' })]), asetat('refs', 'Kaynakça', [ul('a\nb')]), asetat('end', 'Teşekkürler', [])];
   assert.deepEqual(kodlar(d), ['THIN_SLIDE@3']);
 });
+test('E1b #78 Q-19: iki taraflı karşılaştırma da ince olabilir; zaman çizelgesi bilinçli sade, yeterli iki taraf ince değil', () => {
+  const ul = (t) => el('ul', { text: t });
+  assert.deepEqual(kodlar([asetat('two', 'Karşılaştırma', [el('t', { text: 'A' }), el('t', { text: 'B' }), ul('Hızlı\nUcuz'), ul('Yavaş\nPahalı')])]), ['THIN_SLIDE@1']);
+  assert.deepEqual(kodlar([asetat('time', 'Tarihçe', [ul('2020 Kuruluş\n2021 Yatırım\n2023 Halka arz')])]), [], 'tarihli adımlar sade kalabilir');
+  assert.deepEqual(kodlar([asetat('two', 'Karşılaştırma', [el('t', { text: 'Uzaktan' }), el('t', { text: 'Ofiste' }), ul('Yol süresi ortadan kalkar ve odak artar\nEkip iletişimi yazılı kanala kayar'), ul('Yüz yüze geri bildirim hızlıdır\nKira ve ulaşım maliyeti sürer')])]), []);
+  /* mutant: 'two' koşulu kaldırılırsa ince karşılaştırma söylenmez */
+  assert.ok(ink.includes("(lay === 'list' || lay === 'two') && kel && kel < 10"), 'kural yerinde');
+});
 test('E2 künye, soluk ve küçük yazı gövde sayılmaz; yeterli gövde ince değildir', () => {
   const img = el('img', { creditId: null }), kun = el('t', { text: 'Fotoğraf: Ad Soyad / Wikimedia · CC BY-SA 4.0 lisansı ile kullanılmıştır', size: 12 }); img.creditId = kun.id;
   const s = asetat('list', 'Bahçe', [el('ul', { text: 'Çatılar kiralanıyor\nYerel üretim' }), img, kun, el('t', { text: 'çok uzun bir soluk yer tutucu metin burada duruyor gerçekten', muted: true })]);

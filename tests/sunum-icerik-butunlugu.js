@@ -155,6 +155,26 @@ test('A8 kullanıcının adıyla istediği bölüm hiç çıkmaz; sığmazsa faz
   assert.equal(pm.sayi.cikan.length, pm.sayi.kesilen);
 });
 
+/* #78 (B): model istenenden az içerik asetatı yazınca tek güvenli tamamlama uzun listeyi bölmek; uydurma yok, aday yoksa eksik dürüst */
+test('A9 #78 eksik üretim: ≥6 maddeli liste iki yarıya bölünür (köken/uyarı birlikte), yeni madde yok; aday yoksa eksik söylenir; mutasyon', () => {
+  const kur = () => [{ t: 'K', k: 'cover', b: [] }, { t: 'Bulgular', k: 'list', b: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7'], pv: [['s1:p1'], [], [], [], ['s2:p1'], [], []], src: [1, 2], warnI: [1, 5], why: { 1: 'w1', 5: 'w5' }, fixed: [{ i: 4, was: 'x' }], notes: 'not' },
+    { t: 'Yöntem', k: 'list', b: ['m1', 'm2'] }, { t: 'Veri', k: 'chart', b: ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'], data: { chart: {} } }, { t: 'Son', k: 'end', b: [] }];
+  const st = kur(), pm = { lang: 'tr' }; K.sayiAyarla(st, 7, pm, 1, '');
+  const g = st.filter((x) => !/^(cover|end)$/.test(x.k)), b1 = st.find((x) => x.t === 'Bulgular'), b2 = st.find((x) => x.t === 'Bulgular (devam)');
+  assert.equal(g.length, 4, '7 − kapak − kapanış − kaynakça = 4 içerik; model 3 yazdı, bölme 4 yapar');
+  assert.deepEqual(b1.b.concat(b2.b), ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7'], 'madde sırası ve sayısı aynı, yeni madde yok');
+  assert.deepEqual([b1.b.length, b2.b.length], [4, 3]);
+  assert.deepEqual(b2.pv, [['s2:p1'], [], []]); assert.deepEqual(b1.warnI, [1]); assert.deepEqual(b2.warnI, [1]); assert.equal(b2.why[1], 'w5'); assert.equal(b2.fixed[0].i, 0);
+  assert.equal(b2.notes, '', 'not çoğaltılmaz'); assert.deepEqual(b2.src, [1, 2]); assert.equal(st.indexOf(b2), st.indexOf(b1) + 1);
+  assert.equal(st.find((x) => x.t === 'Veri').b.length, 6, 'veri asetatı bölünmez');
+  assert.deepEqual(pm.sayi.bolunen, ['Bulgular']); assert.equal(pm.sayi.eksik, 0);
+  const en = kur(), pe = { lang: 'en' }; K.sayiAyarla(en, 7, pe, 1, ''); assert.ok(en.some((x) => x.t === 'Bulgular (continued)'));
+  const az = kur(); az[1].b = az[1].b.slice(0, 5); const pa = {}; K.sayiAyarla(az, 8, pa, 1, '');
+  assert.equal(pa.sayi.bolunen.length, 0, '5 madde bölünmez (yarısı 2 maddelik zayıf asetat olurdu)'); assert.ok(pa.sayi.eksik > 0, 'eksik dürüstçe söylenir');
+  const MUT = new Function('arr', 'ICERIK', SA.replace('while (g.length < hedef) {', 'while (false) {') + BV + ';return { sayiAyarla };')(arr, ICERIK);
+  const m = kur(), pmm = { lang: 'tr' }; MUT.sayiAyarla(m, 7, pmm, 1, ''); assert.ok(pmm.sayi.eksik > 0, 'mutasyon: bölme kalkınca eksik kalır');
+});
+
 /* ========== B. veri bütünlüğü ========== */
 test('B1 (5) Ç1–Ç4 yıla dönerse PERIOD_CHANGED (önce), çeyrek kalırsa bulgu yok (sonra)', () => {
   const o = bulgu(FX.C.deste, FX.C.not);
@@ -225,7 +245,7 @@ test('C2 (12) kaynak ve iddia kimlikleri (sid/pid/cid) korunur; durum unverified
 test('C3 kurgusal kaynakça notu ve gerçek kaynakça sözleşmesi', () => {
   assert.ok(/kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler/.test(ink));
   assert.ok(/fictional data you were given; these sources only support the concepts/.test(ink));
-  assert.ok(/if \(bv\.sentetik\) bv\.soyulan = bvSoy\(out, bv\);[^\n]*\n\s*if \(o\.n > 0\) sayiAyarla\(out, \+o\.n, plotMeta/.test(ink), 'soyma birleştirmeden önce');
+  assert.ok(/if \(bv\.sentetik\) bv\.soyulan = bvSoy\(out, bv\);[^\n]*\n(?:\s*var kg = kgKur\(out, bv\);[^\n]*\n)?\s*if \(o\.n > 0\) sayiAyarla\(out, \+o\.n, plotMeta/.test(ink), 'soyma birleştirmeden önce');
   assert.ok(/USER DATA/.test(srv), 'sunucu istem kuralı');
 });
 
