@@ -76,7 +76,7 @@ test('landing: #formulo sahnesi #akis ile MedLab arasında; üst menülerde yok 
   assert.doesNotMatch(h, /<a href="#formulo"/);
   assert.match(h, /<a href="#yontemler" data-sec="yontemler">Yöntemler<\/a>\n<a href="#medlab" data-sec="medlab">MedLab<\/a>/);
   assert.match(h, /<a href="formulo\/" style="color: #B4C0DA; text-decoration: none">Formulo<\/a>/);
-  const sec = h.slice(f, m);
+  const sec = h.slice(f, h.indexOf('<section', f + 1));   /* 02.12.2026: arada #atolye bölümü var (tests/atolye-tanitim.js) */
   assert.equal((sec.match(/<li style="--c:#[0-9A-F]{6}"><button type="button">/g) || []).length, 5, 'beş adım');
   assert.match(sec, /<a class="fmu-btn" href="formulo\/">Formulo'yu aç/);
   assert.match(h, /<link rel="stylesheet" href="css\/acadex-formulo\.css">/);
