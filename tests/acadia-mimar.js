@@ -15,14 +15,14 @@ const read = (p) => fs.readFileSync(path.join(kok, p), 'utf8');
 let gec = 0, kal = 0;
 const t = (ad, fn) => { try { fn(); gec++; console.log('  ok    ' + ad); } catch (e) { kal++; console.log('  FAIL  ' + ad + '\n        ' + String(e.message).split('\n').join('\n        ')); } };
 
-const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
+const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'isaretCoz', 'GORSEL_MAX', 'gorselCoz', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
 const istemci = read('cad/acadia-ajan.js');
 
 /* --- A --- */
 t('A1 kapı: yalnız {acik:true} açık; günlük sınır 1–1000, varsayılan 80; gemini yalnız false ile kapanır', () => {
   assert.equal(S.kapiCoz(null), null); assert.equal(S.kapiCoz({}), null); assert.equal(S.kapiCoz({ acik: 'true' }), null); assert.equal(S.kapiCoz({ acik: false }), null);
-  assert.deepEqual(S.kapiCoz({ acik: true }), { gunluk: 80, gemini: true });
-  assert.deepEqual(S.kapiCoz({ acik: true, gunluk: 5000, gemini: false }), { gunluk: 1000, gemini: false });
+  assert.deepEqual(S.kapiCoz({ acik: true }), { gunluk: 80, gemini: true, gorsel: true });
+  assert.deepEqual(S.kapiCoz({ acik: true, gunluk: 5000, gemini: false, gorsel: false }), { gunluk: 1000, gemini: false, gorsel: false });
   assert.equal(S.kapiCoz({ acik: true, gunluk: 0 }).gunluk, 1);
 });
 t('A2 yönlendirme: eleştiri/yönetmelik/proje sorusu 120b önce; kısa basit soru 20b önce; her zaman iki model', () => {
