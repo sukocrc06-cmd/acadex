@@ -208,11 +208,77 @@ var ARAC = {
   olcek: function (g) {
     var p = +g.payda, v = +g.deger; if (!(p > 0 && v >= 0)) return { hata: 'payda ve değer gerekli' };
     return g.yon === 'paftadan_gercege' ? { pafta_cm: v, gercek_m: r2(v * p / 100, 3) } : { gercek_m: v, pafta_cm: r2(v * 100 / p, 2) };
+  },
+  kunye_guncelle: function (g) {
+    if (!hafiza.pid) return { hata: 'proje hafızası kapalı' };
+    var degisti = [];
+    KUNYE_ALAN.forEach(function (a) { var v = g[a[0]]; if (typeof v === 'string' && v.trim()) { hafiza.kunye[a[0]] = kes(v, 300); degisti.push(a[0]); } });
+    if (degisti.length) hafizaKaydet();
+    return { guncellenen: degisti, kunye: hafiza.kunye };
   }
 };
 var aracCalistir = function (c) {
   var f = ARAC[c.ad]; if (!f) return { hata: 'bilinmeyen araç' };
   try { var r = f(c.girdi || {}); var s = JSON.stringify(r); return s.length > SONUC_MAX ? JSON.parse(JSON.stringify(r, function (k, v) { return Array.isArray(v) && v.length > 15 ? v.slice(0, 15) : v; })) : r; } catch (e) { return { hata: 'araç çalışmadı: ' + (e && e.message || e) }; }
+};
+
+/* ---------------- proje hafızası (2. aşama; public.acadia_hafiza, yalnız izinliyken) ---------------- */
+var sb = function () { return typeof supabaseClient !== 'undefined' ? supabaseClient : null; };
+var KUNYE_ALAN = [['konsept', 'Konsept'], ['program', 'Program'], ['arsa', 'Arsa / yer'], ['olcek', 'Ölçek'], ['ders', 'Ders / stüdyo'], ['hedef', 'Hedef / teslim'], ['not', 'Not']];
+var MESAJ_SINIR = 20, OZET_DILIM = 12;
+var hafiza = { pid: null, kunye: {}, ozet: '', mesajlar: [], yuklendi: false, tablo: true };
+var hafizaYukle = function (cb) {
+  var pid = C.depo && C.depo.aktif, s = sb();
+  if (!izinVar() || !s || !pid || !hafiza.tablo || !/^[A-Za-z0-9_-]{3,40}$/.test(pid)) { hafiza.pid = null; cb(null); return; }
+  if (hafiza.pid === pid && hafiza.yuklendi) { cb(hafiza); return; }
+  hafiza = { pid: pid, kunye: {}, ozet: '', mesajlar: [], yuklendi: false, tablo: true };
+  s.from('acadia_hafiza').select('kunye, ozet, mesajlar').eq('proje_id', pid).maybeSingle().then(function (r) {
+    if (r.error) { if (/acadia_hafiza|does not exist|schema cache/i.test(r.error.message || '')) hafiza.tablo = false; hafiza.pid = null; cb(null); return; }
+    if (r.data) { hafiza.kunye = r.data.kunye || {}; hafiza.ozet = r.data.ozet || ''; hafiza.mesajlar = Array.isArray(r.data.mesajlar) ? r.data.mesajlar : []; }
+    hafiza.yuklendi = true; cb(hafiza);
+  }, function () { hafiza.pid = null; cb(null); });
+};
+var hafizaKaydet = function () {
+  var s = sb(); if (!s || !hafiza.pid) return;
+  s.from('acadia_hafiza').upsert({ proje_id: hafiza.pid, kunye: hafiza.kunye, ozet: hafiza.ozet, mesajlar: hafiza.mesajlar.slice(-40) }, { onConflict: 'user_id,proje_id' })
+    .then(function (r) { if (r.error && W.console) console.warn('[acadia hafıza]', r.error.message); });
+};
+var hafizaEkle = function (soru, cevap) {
+  if (!hafiza.pid) return;
+  hafiza.mesajlar.push({ rol: 'ogrenci', metin: kes(soru, 500) }, { rol: 'acadia', metin: kes(cevap, 600) });
+  if (hafiza.mesajlar.length <= MESAJ_SINIR) { hafizaKaydet(); return; }
+  var eski = hafiza.mesajlar.slice(0, OZET_DILIM), pid = hafiza.pid;
+  istek({ action: 'ozetle', ozet: hafiza.ozet, mesajlar: eski }, function (x) {
+    if (hafiza.pid !== pid) return;
+    if (x.ok && x.j && typeof x.j.ozet === 'string') { hafiza.ozet = x.j.ozet.slice(0, 2900); hafiza.mesajlar = hafiza.mesajlar.slice(OZET_DILIM); }
+    else hafiza.mesajlar = hafiza.mesajlar.slice(-MESAJ_SINIR);
+    hafizaKaydet();
+  });
+};
+var hafizaKart = function () {
+  var l = D.getElementById('cd-sohbet'); if (!l) return;
+  if (!oturum()) { K.logCb('Proje hafızası için Acadex hesabınla giriş yapmalısın.', 'uyari'); return; }
+  if (!izinVar()) { K.logCb('Proje hafızası, çizim özetine izin verdiğinde açılır (komut satırı: BULUTIZIN).', 'uyari'); return; }
+  hafizaYukle(function (h) {
+    if (!h) { K.logCb(hafiza.tablo ? 'Proje hafızası şu an okunamadı.' : 'Proje hafızası tablosu henüz kurulmamış (20261204_acadia_bilgi_hafiza.sql).', 'uyari'); return; }
+    var p = D.createElement('div'); p.className = 'cd-m a cd-ac-hafiza';
+    p.innerHTML = '<b>🧠 Bu projenin hafızası</b><p class="cd-not">Acadia bu proje için hatırladıklarını her cevapta kullanır. Düzeltebilir ya da silebilirsin.</p>' +
+      KUNYE_ALAN.map(function (a) { return '<label><span>' + a[1] + '</span><input data-ky="' + a[0] + '" maxlength="300" value="' + X(h.kunye[a[0]] || '') + '"></label>'; }).join('') +
+      (h.ozet ? '<details><summary>Eski konuşmaların özeti</summary><p>' + X(h.ozet) + '</p></details>' : '') +
+      '<p class="cd-not">' + h.mesajlar.length / 2 + ' soru-cevap hatırlanıyor.</p><div class="cd-ac-tak"><button type="button" data-hf="kaydet">Kaydet</button><button type="button" data-hf="sil">Hafızayı temizle</button></div>';
+    l.appendChild(p); l.scrollTop = l.scrollHeight;
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hf]'); if (!b) return;
+      if (b.getAttribute('data-hf') === 'kaydet') {
+        [].forEach.call(p.querySelectorAll('[data-ky]'), function (i) { var v = i.value.trim(); if (v) hafiza.kunye[i.getAttribute('data-ky')] = v.slice(0, 300); else delete hafiza.kunye[i.getAttribute('data-ky')]; });
+        hafizaKaydet(); b.textContent = 'Kaydedildi ✓';
+      } else {
+        var s = sb(); if (s && hafiza.pid) s.from('acadia_hafiza').delete().eq('proje_id', hafiza.pid).then(function () { });
+        hafiza.kunye = {}; hafiza.ozet = ''; hafiza.mesajlar = [];
+        p.querySelector('.cd-ac-tak').innerHTML = '<span class="cd-not">Hafıza temizlendi.</span>';
+      }
+    });
+  });
 };
 
 /* ---------------- izin kartı ---------------- */
@@ -237,12 +303,14 @@ var istek = function (govde, cb) {
 var sor = function (soru, konular, gecmis, cb) {
   var o = oturum(); if (!o) { cb({ yok: true }); return; }
   if (o.misafir) { cb({ hata: 'Misafir girişinde bulut Acadia kapalı; tam hesapla giriş yaparsan projene bakabilirim.' }); return; }
-  var basla = function (izinli) {
+  var basla = function (izinli) { if (izinli) hafizaYukle(function (h) { devam(izinli, h); }); else devam(false, null); };
+  var devam = function (izinli, h) {
     var proje = null; if (izinli) { try { proje = projeModeli(); } catch (e) { proje = null; } }
+    var gecmis2 = h && h.mesajlar.length ? h.mesajlar.slice(-8) : (gecmis || []).slice(-8), haf = h ? { kunye: h.kunye, ozet: h.ozet } : null;
     var konu = (konular || []).map(function (x) { var k = x.t.k; return { id: x.t.id, ders: x.t.ders, ad: k.ad, metin: String(k.a || '').slice(0, 700), kavram: (k.kv || []).slice(0, 4).map(function (v) { return v[0] + ': ' + v[1]; }), kural: (k.m || []).slice(0, 4).map(function (v) { return v[0] + ': ' + v[1]; }) }; });
     var akis = [], kullanilan = [];
     var tur = function () {
-      istek({ soru: soru, gecmis: (gecmis || []).slice(-8), proje: proje, konular: konu, akis: akis }, function (x) {
+      istek({ soru: soru, gecmis: gecmis2, proje: proje, hafiza: haf, konular: konu, akis: akis }, function (x) {
         if (x.ag) { cb({ hata: 'Bulut şu an ulaşılamıyor.' }); return; }
         if (!x.ok) { cb({ hata: (x.j && x.j.error) || 'Bulut cevap vermedi.', kapali: x.j && x.j.kapali }); return; }
         var j = x.j || {};
@@ -252,7 +320,7 @@ var sor = function (soru, konular, gecmis, cb) {
           j.cagrilar.forEach(function (c) { kullanilan.push(c.ad); akis.push({ adim: adim, id: c.id, ad: c.ad, girdi: c.girdi, sonuc: aracCalistir(c) }); });
           tur(); return;
         }
-        if (j.cevap) { j.yerelAraclar = kullanilan; cb(j); return; }
+        if (j.cevap) { j.yerelAraclar = kullanilan; if (h) hafizaEkle(soru, j.cevap); cb(j); return; }
         cb({ hata: 'Bulut cevap vermedi.' });
       });
     };
@@ -281,6 +349,18 @@ var sonra = function (el, r) {
   var ar = (r.yerelAraclar || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
   var kay = el.querySelector('.cd-ac-kay.bulut'); if (kay && (ar.length || (r.kaynak && r.kaynak.model))) kay.title = 'model: ' + ((r.kaynak && r.kaynak.model) || '?') + (ar.length ? ' · araçlar: ' + ar.join(', ') : '');
   if (ar.length) { var s = D.createElement('p'); s.className = 'cd-not cd-ac-araclar'; s.textContent = 'Kullandığım ölçümler: ' + ar.map(function (a) { return ARAC_AD[a] || a; }).join(', ') + ' (çiziminden, kesin).'; el.appendChild(s); }
+  /* 2. aşama: kaynaklar (Atölye konusuna bağlantı) ve doğrulama etiketi */
+  if (Array.isArray(r.kaynaklar) && r.kaynaklar.length) {
+    var ky = D.createElement('p'); ky.className = 'cd-ac-kaynak';
+    ky.innerHTML = 'Kaynaklar: ' + r.kaynaklar.map(function (k) { return '<a href="atolye/index.html#konu/' + encodeURIComponent(k.konu_id) + '" target="_blank" rel="noopener" title="' + X(k.ders_ad + ' · ' + k.konu_ad + (k.baslik ? ' · ' + k.baslik : '')) + '">[' + X(k.no) + '] ' + X(k.konu_ad) + ' ↗</a>'; }).join(' · ');
+    el.appendChild(ky);
+  }
+  var dg = r.dogrulama;
+  if (dg && dg.durum === 'uyari' && dg.desteksiz && dg.desteksiz.length) {
+    var u = D.createElement('p'); u.className = 'cd-ac-dg uyari'; u.textContent = '⚠ Kaynakla doğrulanamayan değer: ' + dg.desteksiz.join(', ') + ' — güncel yönetmelik ve proje ölçüleriyle kontrol et.'; el.appendChild(u);
+  } else if (dg && dg.durum === 'tamam' && /\d/.test(r.cevap || '')) {
+    var t2 = D.createElement('p'); t2.className = 'cd-ac-dg tamam'; t2.textContent = '✓ Sayılar çiziminden, ölçümlerden ve kaynaklardan doğrulandı' + (dg.onarildi ? ' (bir değer düzeltildi)' : '') + '.'; el.appendChild(t2);
+  }
   var ids = (r.nesneler || []).filter(function (id) { return C.bul(U.d, id); });
   if (ids.length) {
     var w = D.createElement('div'); w.className = 'cd-ac-tak';
@@ -308,14 +388,26 @@ Y.gonder = function (t) {
 var oz0 = K.ozel;
 K.ozel = function (t) {
   var u = tr(t).replace(/[^a-zçğıöşü]/g, '');
+  if (u === 'hafiza' || u === 'projehafizasi') { hafizaKart(); if (A.sekmeAc) A.sekmeAc('acadia'); return true; }
   if (u === 'bulutizin') { var v = izinVar(); izinYaz(!v); K.logCb('Acadia bulut izni ' + (v ? 'geri alındı: çizim özeti artık gönderilmeyecek.' : 'verildi: proje sorularında çizim özeti kullanılacak.'), 'bilgi'); return true; }
   return oz0 ? oz0.apply(this, arguments) : false;
 };
 
 /* stil */
 var css = D.createElement('style');
-css.textContent = '.cd-ac-arac{display:block;margin-top:6px;opacity:.75;font-size:12px}.cd-ac-izin p{margin:6px 0}.cd-ac-araclar{margin-top:8px}';
+css.textContent = '.cd-ac-arac{display:block;margin-top:6px;opacity:.75;font-size:12px}.cd-ac-izin p{margin:6px 0}.cd-ac-araclar{margin-top:8px}' +
+  '.cd-ac-kaynak{margin:8px 0 0;font-size:12.5px}.cd-ac-kaynak a{text-decoration:none;font-weight:600}' +
+  '.cd-ac-dg{margin:8px 0 0;padding:6px 9px;border-radius:8px;font-size:12.5px}.cd-ac-dg.tamam{background:rgba(31,157,99,.12);color:#1F9D63}.cd-ac-dg.uyari{background:rgba(201,133,18,.14);color:#B26F00}' +
+  '.cd-ac-hafiza label{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}.cd-ac-hafiza input{min-width:0;padding:5px 7px;border-radius:6px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit}.cd-ac-hafiza details{margin:6px 0;font-size:12.5px}' +
+  '[data-acw="hafiza"] svg{width:18px;height:18px}';
 D.head.appendChild(css);
+/* Acadia penceresi başlığına "Proje hafızası" düğmesi */
+(function () {
+  var bas = D.querySelector('#cd-acw .cd-acw-u'), ref = bas && bas.querySelector('[data-acw="buyut"]'); if (!bas || !ref) return;
+  var b = D.createElement('button'); b.type = 'button'; b.setAttribute('data-acw', 'hafiza'); b.setAttribute('aria-label', 'Proje hafızası'); b.title = 'Proje hafızası (HAFIZA)';
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg>';
+  b.onclick = hafizaKart; bas.insertBefore(b, ref);
+})();
 
-W.ACADIA_AJAN = { sor: sor, sonra: sonra, projeModeli: projeModeli, ARAC: ARAC, aracCalistir: aracCalistir, projeSorusu: projeSorusu, izin: function (v) { if (v != null) izinYaz(!!v); return izinVar(); } };
+W.ACADIA_AJAN = { sor: sor, sonra: sonra, projeModeli: projeModeli, ARAC: ARAC, aracCalistir: aracCalistir, projeSorusu: projeSorusu, izin: function (v) { if (v != null) izinYaz(!!v); return izinVar(); }, hafiza: function () { return hafiza; }, hafizaKart: hafizaKart };
 })();

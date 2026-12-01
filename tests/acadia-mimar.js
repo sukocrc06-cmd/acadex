@@ -15,7 +15,7 @@ const read = (p) => fs.readFileSync(path.join(kok, p), 'utf8');
 let gec = 0, kal = 0;
 const t = (ad, fn) => { try { fn(); gec++; console.log('  ok    ' + ad); } catch (e) { kal++; console.log('  FAIL  ' + ad + '\n        ' + String(e.message).split('\n').join('\n        ')); } };
 
-const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'kimlikler']);
+const S = loadFromSource('supabase/functions/acadia-mimar/index.ts', ['kes', 'ARAC_TUR', 'SONUC_MAX', 'ARACLAR', 'araclarFor', 'yonlendir', 'kapiCoz', 'akisMesaj', 'cevapCoz', 'kimlikler', 'SAYI_RE', 'sayiDeger', 'sayilar', 'havuzSayilari', 'destekli', 'dogrula']);
 const istemci = read('cad/acadia-ajan.js');
 
 /* --- A --- */
@@ -117,6 +117,60 @@ t('D3 bilgi tabanı 16 dersin tamamı; baglam() nesne türünü `tip`ten okur', 
 t('D4 mahal alanı m² olarak bir kez çevrilir (C.mahalAlan zaten m² döner)', () => {
   assert.match(istemci, /var mahalM2 = function \(d, v\) \{ try \{ var a = C\.mahalAlan\(d, v\); if \(typeof a === 'number' && isFinite\(a\)\) return Math\.round\(a \* 100\) \/ 100;/);
   assert.ok(!/m2\(mahal/.test(istemci));
+});
+
+/* --- E: 2. aşama --- */
+t('E1 doğrulama: destekli sayı geçer (biçim, yuvarlama, birim dönüşümü); uydurma sayı ve madde yakalanır; birimsiz tam sayı ve yıl sınanmaz', () => {
+  const destek = '{"mahaller":[{"id":"MAHAL-7","alan_m2":12.04}],"en_dar_kenar_m":2.8} kapı 90 cm, U 0,335';
+  assert.deepEqual(S.dogrula('Salon 12,04 m², en dar kenar 280 cm, kapı 0,9 m genişlikte. U ≈ 0,34 W/m²K.', destek), { desteksiz: [], madde: [] });
+  assert.deepEqual(S.dogrula('Salon yaklaşık 12 m².', destek).desteksiz, []);
+  const r = S.dogrula('Salon 18,5 m² olmalı; Madde 25 gereği kapı 110 cm.', destek);
+  assert.deepEqual(r.desteksiz, ['18,5 m²', '110 cm']); assert.deepEqual(r.madde, ['Madde 25']);
+  assert.deepEqual(S.dogrula('2 sorun var, 3 adımda çöz. 1958 tarihli yapı.', destek), { desteksiz: [], madde: [] });
+  assert.deepEqual(S.dogrula('Kaynaktaki Madde 25 burada.', 'Planlı Alanlar madde 25 ...').madde, []);
+});
+t('E2 sayı ayrıştırma: TR/EN ondalık ve binlik iki anlamlı olarak denenir', () => {
+  assert.deepEqual(S.sayilar('12,04 m²')[0].degerler, [12.04]);
+  assert.deepEqual(S.sayilar('2.8 m')[0].degerler, [2.8]);
+  assert.deepEqual(S.sayilar('1.200 m²')[0].degerler.sort((a, b) => a - b), [1.2, 1200]);
+  assert.equal(S.sayilar('12 mahal').length, 0, '"m" birimi sözcüğün başı değil');
+});
+t('E3 cevap kaynakları: yalnız verilen [B..] numaraları kalır, tekrar atılır', () => {
+  const r = S.cevapCoz('{"cevap":"x","kaynaklar":["B1","[B2]","b1","B9"]}', new Set(), new Set(), new Set(['B1', 'B2']));
+  assert.deepEqual(r.kaynaklar, ['B1', 'B2']);
+});
+t('E4 kunye_guncelle yalnız proje hafızası varken verilir; istemcide de var', () => {
+  assert.ok(!S.araclarFor(true, false).some((f) => f.function.name === 'kunye_guncelle'));
+  assert.ok(S.araclarFor(true, true).some((f) => f.function.name === 'kunye_guncelle'));
+  assert.ok(!S.araclarFor(false, true).some((f) => f.function.name === 'kunye_guncelle'));
+  assert.match(istemci, /kunye_guncelle: function \(g\)/);
+});
+t('E5 bilgi üretici: 16 ders, kimlikler tekil ve kararlı, parçalar sınırda; SQL dosyası güncel (yeniden üretilince aynı)', () => {
+  const B = require(path.join(kok, 'tools', 'acadia-bilgi.js'));
+  const L = B.parcala(), L2 = B.parcala();
+  assert.equal(B.PAKETLER.length, 16);
+  assert.equal(new Set(L.map((x) => x.ders)).size, 16);
+  assert.ok(L.length > 1000, 'parça sayısı: ' + L.length);
+  assert.equal(new Set(L.map((x) => x.id)).size, L.length);
+  assert.deepEqual(L.map((x) => x.id + x.ozet_hash), L2.map((x) => x.id + x.ozet_hash));
+  assert.ok(L.every((x) => x.metin.length <= 2400 && x.metin.length >= 12));
+  for (const tur of ['anlatim', 'kavram', 'kural', 'soru', 'ornek', 'hata']) assert.ok(L.some((x) => x.tur === tur), tur);
+  assert.equal(read('supabase/migrations/20261204b_acadia_bilgi_veri.sql'), B.sqlYaz(L), 'node tools/acadia-bilgi.js ile yeniden üret');
+});
+const sql2 = read('supabase/migrations/20261204_acadia_bilgi_hafiza.sql');
+t('E6 bilgi tablosu: herkes (oturumlu) okur, kimse yazamaz; arama VEYA ile, gömme yoksa tam metin', () => {
+  assert.match(sql2, /create policy acadia_bilgi_oku on public\.acadia_bilgi for select to authenticated using \(true\)/);
+  assert.ok(!/on public\.acadia_bilgi for (insert|update|delete|all)/.test(sql2));
+  assert.match(sql2, /replace\(plainto_tsquery\('turkish', coalesce\(p_sorgu, ''\)\)::text, '&', '\|'\)::tsquery/);
+  assert.match(sql2, /where p_gomme is not null and b\.gomme is not null/);
+  assert.match(sql2, /grant execute on function public\.acadia_bilgi_ara\(text, extensions\.vector, integer\) to authenticated, service_role/);
+});
+t('E7 hafıza tablosu: yalnız sahibi, misafir yazamaz, boy sınırları; istemci yalnız izinliyken okur/yazar', () => {
+  assert.match(sql2, /create policy acadia_hafiza_sahip on public\.acadia_hafiza for all to authenticated\s+using \(user_id = auth\.uid\(\)\) with check \(user_id = auth\.uid\(\)\)/);
+  for (const p of ['ekleyemez', 'degistiremez', 'silemez']) assert.match(sql2, new RegExp('zz_misafir_' + p + ' on public\\.acadia_hafiza as restrictive'));
+  assert.match(sql2, /jsonb_array_length\(mesajlar\) <= 40/);
+  assert.match(istemci, /if \(!izinVar\(\) \|\| !s \|\| !pid/);
+  assert.match(istemci, /if \(h\) hafizaEkle\(soru, j\.cevap\)/);
 });
 
 console.log('\n' + gec + ' test gecti' + (kal ? ' (' + kal + ' BASARISIZ)' : ''));
