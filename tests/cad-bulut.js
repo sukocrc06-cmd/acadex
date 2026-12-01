@@ -127,7 +127,7 @@ t('D1 Cloudflare paketi cad/ klasörünü yayına alır; bulut ve eklenti dosyal
 t('D2 giriş dönüşü izin listesinde (?sonra=cad); CAD önbelleği yeniden doğrulanır', () => {
   assert.match(read('js/auth.js'), /cad: 'cad\/', atolye: 'cad\/atolye\/'/);
   assert.match(read('cad/cad-bulut.js'), /login\.html\?sonra=cad/);
-  assert.match(read('_headers'), /\/cad\/\*\n\s+Cache-Control: no-cache, must-revalidate/);
+  assert.match(read('_headers'), /\/cad\/\*\r?\n\s+Cache-Control: no-cache, must-revalidate/);
 });
 
 console.log('\n' + gec + ' test gecti' + (kal ? ' (' + kal + ' BASARISIZ)' : ''));
