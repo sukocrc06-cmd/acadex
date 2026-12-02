@@ -12,6 +12,11 @@
    kartı) giren test ekibi için gizli giriş: adres /kids/#test ya da sol üst köşeye 3 sn içinde 7 dokunuş.
    Giriş penceresi Supabase'e e-posta + şifre ya da e-posta bağlantısıyla girer; hesap tp_members'ta yoksa
    oturum hemen kapatılır. Çocuk cihazında tetiklenmedikçe kütüphane yine yüklenmez.
+   02.12.2026 (test ekibi: "düğme bazen kayboluyor", "telefonda/tablette çıkmıyor"):
+   - Düğmenin Kids'e özel z-index:70'i kaldırıldı: Tahta (.kh 80), ders penceresi (.ky-ort 90), kreş katmanı (80),
+     uçuş (.ku 300) düğmenin üstüne çıkıp onu örtüyordu. Katman artık js/acadex-test.js'in BUTON_Z'si.
+   - Supabase kütüphanesi ya da /js/acadex-test.js yavaş ağda yüklenemezse bir daha denenmiyordu (düğme o açılışta hiç
+     çıkmıyordu). Artık artan aralıklarla yeniden denenir; bağlantı gelince ve sekmeye dönünce de (yukleDene).
    ========================================================================== */
 (function (W) {
   'use strict';
@@ -129,16 +134,26 @@
 
   /* düğme Kids'te sol altta, alt çubuğun ve mikrofonun üstünde kalmasın */
   var st = D.createElement('style');
-  st.textContent = '#axt .fab{left:max(12px,env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;z-index:70!important}';
+  st.textContent = '#axt .fab{left:max(12px,env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}';
   D.head.appendChild(st);
 
-  setTimeout(function () {
+  /* kütüphane + düğme dosyası: yavaş/kopuk ağda yeniden denenir (önce 1,5 sn, sonra 5, 15, 30, 60 sn; bağlantı gelince hemen) */
+  var yuklendi = false, yukleniyor = false, denemeK = 0, ARALIK = [5000, 15000, 30000, 60000];
+  function yukleDene() {
+    if (yuklendi || yukleniyor) return; yukleniyor = true;
     istemci()
       .then(function () {
         var e = oturumEposta();
-        if (e) W.supabaseClient.from('tp_members').select('email').eq('email', e).maybeSingle().then(function (r) { ekipYaz(r && r.data ? e : ''); }, function () { });
-        return yukle('/js/acadex-test.js');
+        if (e) W.supabaseClient.from('tp_members').select('email').eq('email', e).maybeSingle().then(function (r) { if (r && !r.error) ekipYaz(r.data ? e : ''); }, function () { });
+        return W.acadexTest ? null : yukle('/js/acadex-test.js');
       })
-      .catch(function () { /* çevrimdışı ya da engelli: sessiz */ });
-  }, 1500);
+      .then(function () { yuklendi = true; yukleniyor = false; }, function () {
+        yukleniyor = false;
+        if (W.acadexTest) { yuklendi = true; return; }
+        if (denemeK < ARALIK.length) setTimeout(yukleDene, ARALIK[denemeK++]);
+      });
+  }
+  W.addEventListener('online', function () { denemeK = 0; yukleDene(); });
+  D.addEventListener('visibilitychange', function () { if (!D.hidden) yukleDene(); });
+  setTimeout(yukleDene, 1500);
 })(window);
