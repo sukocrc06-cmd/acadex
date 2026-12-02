@@ -5545,7 +5545,7 @@ D.addEventListener('click', function (e) { var b = e.target.closest('[data-komut
 var C = window.CAD, U = window.CUI, A = window.CAPP, Y = window.CACADIA, D = document;
 var $ = A.$, $$ = A.$$, X = U.esc;
 var BULUT = { url: 'https://yrcdvcsowblzmkpbmkut.supabase.co/functions/v1/acadia-mimar', anahtar: 'sb_publishable_W_DZnHPY-I51nioiWOTJmw_FCnyFjxm', oturum: 'sb-yrcdvcsowblzmkpbmkut-auth-token' };
-var PAKET = ['cizim', 'temel', 'yapi', 'tarih', 'fizik', 'tasiyici', 'mevzuat'], ATL = 'atolye/';
+var PAKET = ['cizim', 'temel', 'yapi', 'tarih', 'fizik', 'tasiyici', 'mevzuat', 'kuram', 'malzeme', 'kent', 'bina', 'restorasyon', 'metraj', 'meslek', 'enerji', 'bim'], ATL = 'atolye/'; /* 03.12.2026: 16 dersin tamamı */
 var gecmis = [];
 
 /* ---------------- yardımcılar ---------------- */
@@ -5645,13 +5645,15 @@ var hesapla = function (t) { var s = tr(t); for (var i = 0; i < HESAP.length; i+
 /* ---------------- çizim bağlamı (buluta giden kısa özet) ---------------- */
 var baglam = function () {
   var d = U.d || {}, v = d.v || [], sec = (U.sec || []).slice(0, 12);
-  var ozet = sec.map(function (id) { var e = C.bul ? C.bul(d, id) : null; if (!e) return null; var o = { tur: e.t || e.tur || '?' }; ['r', 'w', 'h', 'uz', 'katman'].forEach(function (k) { if (e[k] != null && typeof e[k] !== 'object') o[k] = e[k]; }); return o; }).filter(Boolean);
-  return { birim: C.B ? C.B.birim : (d.birim || ''), profil: C.B && C.PROFIL && C.PROFIL[C.B.profil] ? C.PROFIL[C.B.profil].ad : '', nesne: v.length, secili: ozet, bulgular: (A.bulgular || []).slice(0, 8).map(function (b) { return String(b.baslik || b.kural || '').slice(0, 100); }) };
+  /* 03.12.2026: nesne türü `tip`, katman `k` alanında (eski sürüm e.t / C.B okuyordu ve hep '?' gidiyordu) */
+  var ozet = sec.map(function (id) { var e = C.bul ? C.bul(d, id) : null; if (!e) return null; var o = { tur: e.tip || '?', katman: e.k }; ['r', 'h', 't', 'gen', 'b', 'ad', 'm'].forEach(function (k) { if (e[k] != null && typeof e[k] !== 'object') o[k] = String(e[k]).slice(0, 40); }); return o; }).filter(Boolean);
+  return { birim: d.birim || '', profil: C.PROFIL && C.PROFIL[d.profil] ? C.PROFIL[d.profil].ad : (d.profil || ''), nesne: v.length, secili: ozet, bulgular: (A.bulgular || []).slice(0, 8).map(function (b) { return String(b.baslik || b.kural || '').slice(0, 100); }) };
 };
 
 /* ---------------- bulut ---------------- */
 var token = function () { try { var r = localStorage.getItem(BULUT.oturum); if (!r) return null; var o = JSON.parse(r); return o && (o.access_token || (o.currentSession && o.currentSession.access_token)) || null; } catch (e) { return null; } };
 var bulutSor = function (soru, konular, cb) {
+  if (window.ACADIA_AJAN) { window.ACADIA_AJAN.sor(soru, konular, gecmis, cb); return; } /* 03.12.2026: araç kullanan ajan (cad/acadia-ajan.js) */
   var tk = token(); if (!tk) { cb({ yok: true }); return; }
   var ctl = window.AbortController ? new AbortController() : null, zam = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
   fetch(BULUT.url, { method: 'POST', signal: ctl ? ctl.signal : undefined, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk, apikey: BULUT.anahtar },
@@ -5671,6 +5673,7 @@ var bulutCevap = function (soru, konular, yerelVar) {
     if (r.hata) { if (!yerelVar) mesaj('a', X(r.hata) + ' Yerel bilgiyle devam edebilirim: sorunu bir anahtar kelimeyle (ör. “yumuşak kat”, “ölçülendirme”) yeniden sorar mısın?'); return; }
     var el = mesaj('a', '<span class="cd-ac-kay bulut">Acadia · bulut</span>' + md(r.cevap) + (r.konu_id ? '<p class="cd-ac-git"><a href="' + ATL + 'index.html#konu/' + X(r.konu_id) + '" target="_blank" rel="noopener">İlgili ders ↗</a></p>' : ''));
     gecmis.push({ rol: 'acadia', metin: r.cevap.slice(0, 500) }); oneriler(el, r.oneriler);
+    if (window.ACADIA_AJAN && window.ACADIA_AJAN.sonra) window.ACADIA_AJAN.sonra(el, r);
   });
 };
 /* açık uçlu (yorum, tavsiye, tasarım) soru mu? */
@@ -5696,7 +5699,7 @@ Y.gonder = function (t) {
     bulutCevap(t, L, false);
   });
 };
-Y.hibrit = { hesapla: hesapla, ara: function (t, cb) { bilgiYukle(function () { cb(ara(t)); }); }, bulut: BULUT };
+Y.hibrit = { hesapla: hesapla, ara: function (t, cb) { bilgiYukle(function () { cb(ara(t)); }); }, bulut: BULUT, bulutCevap: bulutCevap, gecmis: gecmis, mesaj: mesaj, baglam: baglam };
 /* başlık etiketi ve öneri düğmeleri */
 (A.kurSonra = A.kurSonra || []).push(function () {
   setTimeout(function () { var m = $('#cd-acw-mod'); if (m) m.textContent = token() ? 'çizim · mimarlık · yerel + bulut' : 'çizim · mimarlık · yerel mod'; }, 0);
@@ -5800,5 +5803,7 @@ window.CKOM.logCb('Acadex CAD hazır. Komut yaz (ör. L) ya da soldan bir araç 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../js/supabase-config.js"></script>
 <script src="cad-bulut.js?v=1"></script>
+<script src="acadia-ajan.js?v=1"></script>
+<script src="acadia-cozum.js?v=1"></script>
 </body>
 </html>

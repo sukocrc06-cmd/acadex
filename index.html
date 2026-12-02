@@ -1353,6 +1353,7 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <link rel="stylesheet" href="css/acadex-kampus-tur-maskot.css">
 <link rel="stylesheet" href="css/acadingo-tanitim.css">
 <link rel="stylesheet" href="css/acadex-formulo.css">
+<link rel="stylesheet" href="css/acadex-atolye-tanitim.css">
 <link rel="stylesheet" href="css/acadex-dert.css">
 <link rel="stylesheet" href="css/acadex-sahne-canli.css">
 <!-- tek ritim (29.11.2026): GSAP + Lenis + React Bits uyarlamaları; erken yüklenir ki başlık ve .rise kapısı ilk boyamadan önce kurulsun -->
@@ -1812,6 +1813,41 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <h3>Sekiz ders, binlerce soru, tek tahta.</h3>
 <a class="fmu-btn" href="formulo/">Formulo'yu aç <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <small>Acadex hesabınla açılır · kurulum yok</small>
+</div>
+</section>
+
+<!-- ===== ATÖLYE: mimarlık stüdyosu tanıtımı, "temelden çatıya" (css/acadex-atolye-tanitim.css, js/acadex-atolye-tanitim.js) ===== -->
+<section id="atolye" class="atn" data-atn data-a="0" aria-labelledby="atn-t">
+<div class="atn-intro">
+<span class="atn-eyb"><b aria-hidden="true">⌂</b>Acadex Atölye · mimarlık stüdyosu</span>
+<h2 class="atn-h" id="atn-t">Eskizden yapıya, <u>kat kat.</u></h2>
+<p class="atn-lead">Mimarlık öğrencileri için bir stüdyo binası: 1. sınıftan 4. sınıfa 16 ders, 15 çizim alıştırması, jüri provası ve CAD. Her katta başka bir oda açılır.</p>
+<span class="atn-not" aria-hidden="true">kaydır, bina yükselsin ↓</span>
+</div>
+<div class="atn-track">
+<div class="atn-stage">
+<ol class="atn-plan" aria-label="Atölye binasının katları">
+<li style="--c:#C8573A"><button type="button"><b>Z</b><span>Zemin kat</span></button><p><strong>Maket atölyesi · Kütüphane</strong>Her açılışta yeni sorular üreten çizim alıştırmaları; insan ölçüleri, plan sembolleri ve malzeme taramaları tek rafta.</p></li>
+<li style="--c:#2E5E78"><button type="button"><b>1</b><span>1. kat</span></button><p><strong>Çizim salonu · Hesap ofisi</strong>Hoca paftaya adım adım çizer, kavram kartları çevrilir. Yanında imar, merdiven, otopark ve U değeri hesapları.</p></li>
+<li style="--c:#7A4A7A"><button type="button"><b>2</b><span>2. kat</span></button><p><strong>Jüri odası · İklim laboratuvarı</strong>Üç jüri üyesi beş soru sorar: kavram, fonksiyon, strüktür, bağlam, yönetmelik. Güneşi, gölgeyi ve yönlenmeyi dene.</p></li>
+<li style="--c:#4E7A4A"><button type="button"><b>3</b><span>3. kat</span></button><p><strong>Program masası · CAD stüdyosu</strong>Alan programı, balon diyagram ve pafta düzeni. CAD Akademi'de bir projeyi baştan sona çizersin, Acadia yanında.</p></li>
+<li style="--c:#D9A23A"><button type="button"><b>Ç</b><span>Çatı</span></button><p><strong>Eskizden yapıya</strong>Yedi duraklı proje stüdyon: her durağı bitirdikçe yapın bir inşaat evresi kazanır, temelden ruhsata.</p></li>
+</ol>
+<p class="atn-mob" data-atn-mob aria-hidden="true"></p>
+<div class="atn-pafta" aria-hidden="true">
+<svg class="atn-svg" data-atn-svg viewBox="0 0 640 540" focusable="false"></svg>
+<p class="atn-yazi" data-atn-not></p>
+</div>
+<div class="atn-cubuk" aria-hidden="true"><i></i></div>
+</div>
+</div>
+<div class="atn-son">
+<ul class="atn-dersler" aria-label="Atölye dersleri">
+<li style="--c:#C8573A">Temel Tasarım</li><li style="--c:#16325C">Anlatım Teknikleri</li><li style="--c:#7A4A7A">Biçim ve Tasarım Kuramı</li><li style="--c:#8A6A3E">Yapı Bilgisi</li><li style="--c:#8A6A3E">Yapı Malzemeleri</li><li style="--c:#7A4A7A">Mimarlık Tarihi</li><li style="--c:#6E9BFF">BIM ve Dijital Tasarım</li><li style="--c:#4E7A4A">Taşıyıcı Sistemler</li><li style="--c:#2E5E78">Bina Bilgisi</li><li style="--c:#2E5E78">Yapı Fiziği</li><li style="--c:#2E8A5A">Sürdürülebilirlik ve Enerji</li><li style="--c:#D9A23A">Metraj ve Maliyet</li><li style="--c:#2E8A5A">Kentsel Tasarım</li><li style="--c:#9A3A2E">İmar Mevzuatı</li><li style="--c:#8A6A3E">Restorasyon</li><li style="--c:#16325C">Meslek Pratiği</li>
+</ul>
+<h3>16 ders, dört sınıf, tek bina.</h3>
+<a class="atn-btn" href="cad/atolye/">Atölye'ye gir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<small>Hesapsız da açılır · giriş yaparsan ilerlemen hesabına yazılır</small>
 </div>
 </section>
 
@@ -2420,6 +2456,7 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <a href="legal.html#terms" style="color: #B4C0DA; text-decoration: none">Koşullar</a>
 <a href="ingilizce/" style="color: #B4C0DA; text-decoration: none">Acadingo</a>
 <a href="formulo/" style="color: #B4C0DA; text-decoration: none">Formulo</a>
+<a href="cad/atolye/" style="color: #B4C0DA; text-decoration: none">Atölye</a>
 <a href="changelog.html" style="color: #B4C0DA; text-decoration: none">Yenilikler</a>
 <a href="login.html?portal=admin" style="color: #B4C0DA; text-decoration: none">Yönetim girişi</a>
 <a href="#soru" style="color: #B4C0DA; text-decoration: none">Bize soru sor</a>
@@ -4103,6 +4140,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <script src="js/acadex-kampus-tur.js"></script>
 <script src="js/acadingo-tanitim.js"></script>
 <script src="js/acadex-formulo.js"></script>
+<script src="js/acadex-atolye-tanitim.js"></script>
 <script src="js/acadex-dert.js"></script>
 <script src="js/acadex-sahne-canli.js"></script>
 <script src="js/acadex-push.js"></script>
