@@ -174,7 +174,7 @@
     m.innerHTML = '<div class="card"><div class="skel" style="width:40%"></div><div class="skel" style="margin-top:12px"></div><div class="skel" style="margin-top:12px;width:70%"></div></div>';
     VIEWS[k](m).catch(function (e) { m.innerHTML = '<div class="card"><h2>Yüklenemedi</h2><p class="err">' + X(errMsg(e)) + '</p><button type="button" class="btn sm" data-go="' + k + '">tekrar dene</button></div>'; });
   };
-  var refreshCounts = async function () { try { var o = await rpc('admin_overview'); try { TEST = await rpc('admin_test_overview'); o.test_open_hata = TEST.open_hata; } catch (te) { TEST = null; } 
+  var refreshCounts = async function () { try { var o = await rpc('admin_overview'); try { TEST = await rpc('admin_test_overview'); o.test_open_hata = TEST.open_hata; if (TEST.open_soru) o.open_reports = (+o.open_reports || 0) + TEST.open_soru; /* sınavda "bu soru hatalı" */ } catch (te) { TEST = null; } 
     /* 15.11.2026: Kids › İstekler'de bekleyen "teklif al" istekleri (migration yoksa sessizce atlanır) */
     try { var ki = await rpc('kids_basvuru_liste'); o.kids_istek = (ki || []).filter(function (x) { return x.durum === 'bekliyor'; }).length; } catch (ke) { }
     /* 21.11.2026: Acadex Görev'de teslimi geçmiş, bitmemiş görevler (tablo yoksa sessiz) */
@@ -255,7 +255,7 @@
 
   /* ---------- test paneli (tp_* tabloları; bkz. test-paneli.sql, test-paneli-2.sql) ---------- */
   var TK = { hata: ['Hata', 'tk-hata'], tasarim: ['Tasarım', 'tk-tasarim'], oneri: ['Öneri', 'tk-oneri'] };
-  var TS = { yeni: 'Yeni', inceleniyor: 'İnceleniyor', duzeltildi: 'Düzeltildi', dogrulandi: 'Doğrulandı' };
+  var TS = { yeni: 'Yeni', inceleniyor: 'İnceleniyor', duzeltildi: 'Düzeltildi', dogrulandi: 'Doğrulandı', tekrar: 'Tekrar', yapilmayacak: 'Yapılmayacak' };
   var tKind = function (k) { var x = TK[k] || [k, '']; return '<span class="pill ' + x[1] + '"><i></i>' + x[0] + '</span>'; };
   var tStat = function (s) { return '<span class="pill ts-' + X(s) + '">' + X(TS[s] || s) + '</span>'; };
   var tLink = function (no) { return 'panel.html#k-' + encodeURIComponent(no); };
@@ -263,7 +263,7 @@
     if (!TEST) return '';
     return '<a class="card tst-strip" href="panel.html" target="_blank" rel="noopener"><span class="mono">TEST PANELİ</span>' +
       '<span><b class="tk-t hata">' + NF(TEST.open_hata) + '</b> açık hata</span><span><b class="tk-t tasarim">' + NF(TEST.open_tasarim) + '</b> tasarım</span><span><b class="tk-t oneri">' + NF(TEST.open_oneri) + '</b> öneri</span>' +
-      '<span class="muted">bu hafta ' + NF(TEST.week_new) + ' yeni · ' + NF(TEST.week_done) + ' doğrulandı</span><span class="go-t" data-go="test">ayrıntı →</span></a>';
+      '<span class="muted">bu hafta ' + NF(TEST.week_new) + ' yeni · ' + NF(TEST.week_done) + ' kapandı</span><span class="go-t" data-go="test">ayrıntı →</span></a>';
   };
   VIEWS.test = async function (m) {
     var t;
@@ -278,22 +278,22 @@
     var tot = Math.max(1, t.total), bs = t.by_status || {}, pmax = Math.max(1, Math.max.apply(null, (t.by_page || []).map(function (p) { return p.n; }).concat([1])));
     var kpi = function (cls, label, val, sub, alert) { return '<div class="kpi tst-kpi ' + cls + (alert ? ' alert' : '') + '"><div class="k">' + label + '</div><div class="v">' + NF(val) + '</div><div class="s">' + sub + '</div></div>'; };
     var row = function (x, withVotes) {
-      return '<a class="item tst-item" href="' + tLink(x.no) + '" target="_blank" rel="noopener"><div class="item-h">' + tKind(x.kind) + '<b>#' + X(x.no) + ' ' + X(x.title) + '</b>' + tStat(x.status) + '<span class="t">' + AGO(x.created_at) + '</span></div>' +
+      return '<a class="item tst-item" href="' + tLink(x.no) + '" target="_blank" rel="noopener"><div class="item-h">' + tKind(x.kind) + '<b>#' + X(x.no) + ' ' + X(x.title) + '</b>' + (x.priority === 'acil' || x.priority === 'yuksek' ? '<span class="pill ' + (x.priority === 'acil' ? 'bad' : 'warn') + '">' + (x.priority === 'acil' ? 'acil' : 'yüksek') + '</span>' : '') + tStat(x.status) + '<span class="t">' + AGO(x.created_at) + '</span></div>' +
         '<span class="muted" style="font-size:12.5px">' + X(x.author) + (x.page ? ' · ' + X(x.page) : '') + (x.source === 'uygulama' ? ' · uygulama içinden' : '') +
         (withVotes && (x.votes || x.comments) ? ' · ' + (x.votes ? '+' + x.votes + ' bende de' : '') + (x.votes && x.comments ? ', ' : '') + (x.comments ? x.comments + ' yorum' : '') : '') + '</span></a>';
     };
     m.innerHTML =
       '<div class="tst-head"><p class="muted" style="margin:0">Şevval, Asude ve Cemre\'nin hata, tasarım ve öneri kayıtları. Kayıtları düzenlemek ve durumunu değiştirmek Test Paneli\'nde.</p><a class="btn blue sm" href="panel.html" target="_blank" rel="noopener">Test panelini aç ↗</a></div>' +
       '<div class="kpis">' +
-        kpi('hata', 'Açık hata', t.open_hata, 'doğrulanmamış', t.open_hata > 0) +
-        kpi('tasarim', 'Açık tasarım eksiği', t.open_tasarim, 'doğrulanmamış') +
-        kpi('oneri', 'Açık öneri', t.open_oneri, 'doğrulanmamış') +
-        kpi('', 'Bu hafta', t.week_new, NF(t.week_done) + ' doğrulandı · ' + NF(t.total) + ' toplam') +
+        kpi('hata', 'Açık hata', t.open_hata, t.open_acil ? NF(t.open_acil) + ' acil kayıt var' : 'kapanmamış', t.open_hata > 0) +
+        kpi('tasarim', 'Açık tasarım eksiği', t.open_tasarim, 'kapanmamış') +
+        kpi('oneri', 'Açık öneri', t.open_oneri, 'kapanmamış') +
+        kpi('', 'Bu hafta', t.week_new, NF(t.week_done) + ' kapandı · ' + NF(t.total) + ' toplam') +
       '</div>' +
       '<div class="grid g-wide"><div class="card"><h2>Son kayıtlar</h2><p class="sub">' + NF(t.from_app) + ' kayıt uygulama içindeki "Bildir" düğmesinden geldi</p><div class="list">' +
         ((t.recent || []).length ? t.recent.map(function (x) { return row(x, true); }).join('') : '<p class="muted">Henüz kayıt yok.</p>') + '</div></div>' +
       '<div class="grid" style="align-content:start"><div class="card"><h2>Durumlar</h2><p class="sub">' + NF(t.total) + ' kayıt</p><div class="bars">' +
-        ['yeni', 'inceleniyor', 'duzeltildi', 'dogrulandi'].map(function (s) { var n = bs[s] || 0; return '<div class="bar"><span>' + TS[s] + '</span><span class="t"><i class="ts-bar ' + s + '" style="width:' + Math.round(n / tot * 100) + '%"></i></span><b>' + n + '</b></div>'; }).join('') + '</div></div>' +
+        ['yeni', 'inceleniyor', 'duzeltildi', 'dogrulandi', 'tekrar', 'yapilmayacak'].filter(function (s, i) { return i < 4 || bs[s]; }).map(function (s) { var n = bs[s] || 0; return '<div class="bar"><span>' + TS[s] + '</span><span class="t"><i class="ts-bar ' + s + '" style="width:' + Math.round(n / tot * 100) + '%"></i></span><b>' + n + '</b></div>'; }).join('') + '</div></div>' +
         '<div class="card"><h2>Sayfalara göre açık kayıt</h2><p class="sub">en çok sorun çıkan yerler</p><div class="bars">' +
         ((t.by_page || []).length ? t.by_page.slice(0, 10).map(function (p) { return '<div class="bar"><span title="' + X(p.page) + '">' + X(p.page) + '</span><span class="t"><i style="width:' + Math.round(p.n / pmax * 100) + '%"></i></span><b>' + p.n + '</b></div>'; }).join('') : '<p class="muted">Açık kayıt yok.</p>') + '</div></div></div></div>' +
       '<div class="grid g-wide" style="margin-top:16px"><div class="card"><h2>Ekip</h2><p class="sub">kim ne kadar kayıt açtı</p><div class="tbl-w"><table class="tst-team"><thead><tr><th>Kişi</th><th>Açtı</th><th>Açık</th><th>Yorum</th><th>Son</th></tr></thead><tbody>' +
@@ -770,10 +770,34 @@
   };
 
   /* ---------- şikâyetler ---------- */
+  /* 08.12.2026: sınavdaki "bu soru hatalı" bildirimleri (admin_exam_reports, 20261208_test_paneli_3.sql). exam-appeal
+     kaydediyordu ama hiçbir ekran okumuyordu. */
+  var RK = 'icerik', SNED = { wrong_key: 'cevap anahtarı yanlış', ambiguous: 'soru belirsiz', off_source: 'kaynakta yok', typo: 'yazım hatası', other: 'diğer' };
+  var rkSekme = function () { return '<div class="tabs" role="group" aria-label="Şikâyet türü">' + [['icerik', 'içerik'], ['soru', 'sınav soruları']].map(function (t) { return '<button type="button" data-rk="' + t[0] + '" aria-pressed="' + (RK === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>'; };
+  var rkBagla = function (m) { $$('[data-rk]', m).forEach(function (b) { b.addEventListener('click', function () { RK = b.getAttribute('data-rk'); VIEWS.reports(m); }); }); };
+  var sinavSorulari = async function (m) {
+    m.innerHTML = '<div class="tools">' + rkSekme() + '<div class="tabs" role="group" aria-label="Durum">' + [['open', 'açık'], ['resolved', 'kapatılan'], ['', 'hepsi']].map(function (t) { return '<button type="button" data-rs="' + t[0] + '" aria-pressed="' + (RS === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div><div id="r-list"></div>';
+    rkBagla(m); $$('[data-rs]', m).forEach(function (b) { b.addEventListener('click', function () { RS = b.getAttribute('data-rs'); VIEWS.reports(m); }); });
+    var box = $('#r-list'), rows;
+    try { rows = await rpc('admin_exam_reports', { p_status: RS }); }
+    catch (e) { if (/admin_exam_reports|PGRST202|does not exist/i.test(String((e && (e.message || e.code)) || ''))) { box.innerHTML = '<div class="card"><h2>Henüz kurulmadı</h2><p class="sub">Supabase → SQL Editor\'de <b>20261208_test_paneli_3.sql</b> dosyasını çalıştır; öğrencilerin "bu soru hatalı" bildirimleri burada görünür.</p></div>'; return; } throw e; }
+    if (!rows.length) { box.innerHTML = '<div class="card empty"><span class="hand">' + (RS === 'open' ? 'kuyruk temiz' : 'kayıt yok') + '</span>' + (RS === 'open' ? 'Öğrenci sınav sonucunda "bu soru hatalı" dediğinde burada görünür.' : '') + '</div>'; return; }
+    box.innerHTML = '<div class="list">' + rows.map(function (r) {
+      var q = r.soru || {}, op = Array.isArray(q.options) ? q.options : q.options && typeof q.options === 'object' ? Object.keys(q.options).map(function (k) { return k + ') ' + q.options[k]; }) : [];
+      return '<div class="item"><div class="item-h"><span class="pill ' + (r.status === 'open' ? 'warn' : 'ok') + '">' + (r.status === 'open' ? 'açık' : 'kapatıldı') + '</span><span class="pill">' + X(SNED[r.category] || r.category || 'neden yok') + '</span><span class="t">' + AGO(r.created_at) + '</span></div>' +
+        '<b>' + X(q.question || '(soru bulunamadı, sınav silinmiş olabilir)') + '</b>' + (op.length ? '<p class="muted" style="font-size:13.5px">' + op.map(function (o) { return X(typeof o === 'string' ? o : (o && (o.text || o.label)) || JSON.stringify(o)); }).join('<br>') + '</p>' : '') +
+        (r.reason ? '<p>“' + X(r.reason) + '”</p>' : '') + '<p class="muted" style="font-size:12.5px">' + X(r.exam_title || 'Sınav') + ' · soru ' + X(r.question_id) + ' · ' + X(r.reporter_name || '?') + '</p>' +
+        '<div class="acts"><button type="button" class="btn ' + (r.status === 'open' ? '' : 'ghost ') + 'sm" data-sns="' + X(r.id) + '" data-sn="' + (r.status === 'open' ? 'resolved' : 'open') + '">' + (r.status === 'open' ? 'Bakıldı, kapat' : 'Yeniden aç') + '</button>' + (r.user_id ? '<button type="button" class="btn ghost sm" data-user="' + X(r.user_id) + '">öğrenciyi aç</button>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    $$('[data-sns]', box).forEach(function (b) { b.addEventListener('click', async function () { b.disabled = true; try { await rpc('admin_exam_report_set', { p_id: +b.getAttribute('data-sns'), p_status: b.getAttribute('data-sn') }); toast('Kaydedildi.'); VIEWS.reports(m); } catch (e) { b.disabled = false; toast(errMsg(e), true); } }); });
+    $$('[data-user]', box).forEach(function (b) { b.addEventListener('click', function () { userDetail(b.getAttribute('data-user')); }); });
+  };
   var RS = 'open';
   VIEWS.reports = async function (m) {
-    m.innerHTML = '<div class="tools"><div class="tabs" role="group" aria-label="Şikâyet durumu">' + [['open', 'açık'], ['resolved', 'kapatılan'], ['', 'hepsi']].map(function (t) { return '<button type="button" data-rs="' + t[0] + '" aria-pressed="' + (RS === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div><div id="r-list"></div>';
+    if (RK === 'soru') return sinavSorulari(m);
+    m.innerHTML = '<div class="tools">' + rkSekme() + '<div class="tabs" role="group" aria-label="Şikâyet durumu">' + [['open', 'açık'], ['resolved', 'kapatılan'], ['', 'hepsi']].map(function (t) { return '<button type="button" data-rs="' + t[0] + '" aria-pressed="' + (RS === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div><div id="r-list"></div>';
     $$('[data-rs]', m).forEach(function (b) { b.addEventListener('click', function () { RS = b.getAttribute('data-rs'); VIEWS.reports(m); }); });
+    rkBagla(m);
     var rows = await rpc('admin_reports', { p_status: RS });
     var box = $('#r-list');
     if (!rows.length) { box.innerHTML = '<div class="card empty"><span class="hand">' + (RS === 'open' ? 'kuyruk temiz' : 'kayıt yok') + '</span>' + (RS === 'open' ? 'Açık şikâyet yok. Öğrenciler Sandbox projelerini ve paylaşılan özet kartlarını şikâyet ettiğinde burada görünür.' : '') + '</div>'; return; }

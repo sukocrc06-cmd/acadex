@@ -23,8 +23,9 @@ const js = read('kids/assets/kids-test.js'), ax = read('js/acadex-test.js');
 
 function calistir(depo) {
   const eklenen = [], zaman = [];
-  const D = { createElement: () => ({ set src(v) { eklenen.push(v); } }), head: { appendChild() { } }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
-  const W = { document: D, localStorage: { getItem: (k) => depo[k] || null }, location: { hash: '' } };
+  /* addEventListener, removeItem, dispatchEvent: 29.11.2026 gizli giriş (kids-test.js) bunları da kullanıyor */
+  const D = { createElement: () => ({ set src(v) { eklenen.push(v); } }), head: { appendChild() { } }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() { }, dispatchEvent() { } };
+  const W = { document: D, localStorage: { getItem: (k) => depo[k] || null, setItem() { }, removeItem() { } }, location: { hash: '' }, addEventListener() { } };
   W.window = W; vm.createContext(Object.assign(W, { setTimeout: (f) => zaman.push(f) }));
   vm.runInContext(js, W);
   zaman.forEach((f) => f());
