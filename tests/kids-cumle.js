@@ -204,7 +204,8 @@ test('gramer yoğunluğu: yalnız ekipte, her gezegende 2 ders ve 7 yeni sağlam
 });
 test('test ekibi: yalnız tp_members üyesinde bayrak; oturum yoksa bayrak silinir', () => {
   const kt = read('kids/assets/kids-test.js');
-  assert.match(kt, /from\('tp_members'\)\.select\('email'\)\.eq\('email', e\)\.maybeSingle\(\)\.then\(function \(r\) \{ ekipYaz\(r && r\.data \? e : ''\); \}/);
+  /* 02.12.2026: ağ hatası (r.error) bayrağı silmez; yalnız sunucunun kesin cevabı (tests/test-paneli-gorunurluk.js D3) */
+  assert.match(kt, /from\('tp_members'\)\.select\('email'\)\.eq\('email', e\)\.maybeSingle\(\)\.then\(function \(r\) \{ if \(r && !r\.error\) ekipYaz\(r\.data \? e : ''\); \}/);
   assert.match(kt, /if \(!oturumVar\(\)\) \{ try \{ W\.localStorage\.removeItem\(EKIP_LS\); \} catch \(e\) \{ \} W\.KIDS_EKIP = null; return; \}/);
   assert.match(kt, /if \(e && k === e\) W\.KIDS_EKIP = \{ email: e \}/, 'önbellek yalnız aynı e-postaya');
 });

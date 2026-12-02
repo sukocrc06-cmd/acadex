@@ -33,9 +33,9 @@ test('kayıt kaybolmaz: görüntüsüz gider ya da cihazda bekler, sonra kendili
   assert.match(js, /' görüntü yüklenemedi; kayıt görüntüsüz gönderildi/);
   const sv = js.slice(js.indexOf('async function save()'));
   assert.ok(sv.indexOf('yer = await kuyrugaKoy(x)') > 0 && sv.indexOf('yer = await kuyrugaKoy(x)') < sv.indexOf('await gonder(sb(), x)'), 'önce cihaza yazılır, sonra gönderilir');
-  assert.match(js, /window\.addEventListener\('online', function \(\) \{ bosalt\(\); \}\);/);
+  assert.match(js, /window\.addEventListener\('online', function \(\) \{ deneme = 0; if \(ME\) bosalt\(\); else init\(\); \}\);/);
   assert.match(js, /LS_KUYRUK = 'axt-kuyruk'/);
-  assert.match(js, /async function eskiyiTasi\(\)/, '27.11 sürümünün cihazda bıraktığı kayıtlar taşınır');
+  assert.match(js, /async function eskiyiTasi\(\)/, '27.11 ve 02.12 sürümlerinin cihazda bıraktığı kayıtlar taşınır (tests/test-paneli-saglam.js C5)');
   assert.match(js, /yer === 'gorselsiz'/, 'yer yoksa görüntüsüz saklanır ve söylenir');
 });
 

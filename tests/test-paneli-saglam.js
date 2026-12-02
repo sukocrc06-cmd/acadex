@@ -116,7 +116,8 @@ else {
   test('B1 aynı client_id ikinci kez eklenemez; kimliksiz eski istemci çalışır; varsayılanlar', async () => {
     const { kim, kok } = await pg(); const Q = "insert into tp_items(kind,title,client_id,reporter_email,priority,source) values ('hata','tek kayıt',$1,'asude@t.dev','acil','uygulama') returning no,reporter_email,author_email,priority,status";
     const a = await kim('sev', Q, [CID]); assert.deepEqual([a.rows[0].reporter_email, a.rows[0].author_email, a.rows[0].priority, a.rows[0].status], ['asude@t.dev', 'sevval@t.dev', 'acil', 'yeni']);
-    const b = await kim('sev', Q, [CID]); assert.equal(b.hata, '23505'); assert.match(b.m, /tp_items_client_idx/, 'istemci bu adı arıyor');
+    const b = await kim('sev', Q, [CID]); assert.equal(b.hata, '23505');
+    const C = "insert into tp_items(id,kind,title) values ($1,'hata','kimlikli') returning id"; assert.equal((await kim('sev', C, [CID])).rows[0].id, CID, 'kimliği istemci verir'); assert.equal((await kim('asu', C, [CID])).hata, '23505');
     for (let i = 0; i < 2; i++) assert.ok((await kim('sev', "insert into tp_items(kind,title) values ('hata','eski istemci') returning no")).rows);
     assert.equal((await kok("select priority from tp_items where title='eski kayıt'"))[0].priority, 'normal');
     assert.equal((await kim('yab', "insert into tp_items(kind,title) values ('hata','dışarıdan')")).hata, '42501', 'ekip dışı ekleyemez'); assert.equal((await kim('yab', 'select * from tp_items')).rows.length, 0);
@@ -165,20 +166,21 @@ else {
 
 /* ---------- C: gerçek Chrome, taklit istemci ---------- */
 const CHROME = [process.env.CHROME_PATH, '/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].filter(Boolean).find((p) => fs.existsSync(p));
-const SAYFA = (govde) => `<!doctype html><html lang="tr"><head><meta charset="utf-8"></head><body><p>sayfa</p><script>
+const SAYFA = (govde, once) => `<!doctype html><html lang="tr"><head><meta charset="utf-8"></head><body><p>sayfa</p><script>
 window.ACADEX_TEST_SAYFA = { liste: ['Deneme'], bul: function () { return 'Deneme'; }, adres: function () { return 'deneme'; } };
 var D = { items: [], mod: 'ok', gec: 0, yuk: [] }, U = { id: 'u1', email: 'a@t.dev' }, M = [{ email: 'a@t.dev', name: 'Ayşe', color: '#1A2A5C' }, { email: 'b@t.dev', name: 'Bora', color: '#E06AA0' }];
 var bekle = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 function sorgu(t) { var f = {}, ekle = null, tek = false, q = { select: function () { return q; }, order: function () { return q; }, limit: function () { return q; }, in: function () { return q; }, eq: function (k, v) { f[k] = v; return q; }, insert: function (r) { ekle = JSON.parse(JSON.stringify(r)); return q; }, single: function () { tek = true; return q; }, maybeSingle: function () { tek = true; return q; },
   then: function (ok, no) { return (async function () {
     if (t === 'tp_members') { var L = M.filter(function (m) { return !f.email || m.email === f.email; }); return { data: tek ? L[0] || null : L, error: null }; }
-    if (!ekle) { var S = D.items.filter(function (x) { return !f.client_id || x.client_id === f.client_id; }); return { data: tek ? S[0] || null : S, error: null }; }
+    if (!ekle) { var S = D.items.filter(function (x) { return !f.id || x.id === f.id; }); return { data: tek ? S[0] || null : S, error: null }; }
     var mod = D.mod; await bekle(D.gec); if (mod === 'ag') return { data: null, error: { message: 'TypeError: Failed to fetch' } };
     if (ekle.title === 'bozuk') return { data: null, error: { code: '23514', message: 'violates check constraint' } };
-    if (D.items.some(function (x) { return x.client_id === ekle.client_id; })) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "tp_items_client_idx"' } };
+    if (D.items.some(function (x) { return x.id === ekle.id; })) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "tp_items_pkey"' } };
     ekle.no = D.items.length + 1; D.items.push(ekle); return mod === 'yanitkayip' ? { data: null, error: { message: 'TypeError: Failed to fetch' } } : { data: ekle, error: null };
   })().then(ok, no); } }; return q; }
 window.supabaseClient = { auth: { getSession: async function () { return { data: { session: { user: U, expires_at: 4102444800 } } }; } }, from: sorgu, storage: { from: function () { return { upload: async function (p) { if (D.mod === 'ag') return { error: { message: 'Failed to fetch' } }; D.yuk.push(p); return { error: null }; }, remove: async function () { return {}; } }; } } };
+${once || ''}
 </script><script src="/js/acadex-test.js"></script><script>
 var $ = function (s) { return document.querySelector('#axt ' + s); }, R = {}, HATA = [];
 addEventListener('error', function (e) { HATA.push(e.message); }); addEventListener('unhandledrejection', function (e) { HATA.push(String(e.reason)); });
@@ -192,12 +194,12 @@ var cevrim = function () { dispatchEvent(new Event('online')); }, ad = function 
 (async function () { try { if (!await olana(function () { return $('.fab'); })) throw new Error('düğme yok'); ${govde} } catch (e) { R.hata = String(e && e.stack || e); } R.js = HATA; fetch('/sonuc', { method: 'POST', body: JSON.stringify(R) }); })();
 </script></body></html>`;
 /* gerçek saat: sayfa yerel sunucudan açılır, sonucu POST eder (sanal saat IndexedDB ile çalışmıyor) */
-const kos = (ad, govde) => new Promise((res, rej) => {
+const kos = (ad, govde, once) => new Promise((res, rej) => {
   const W = fs.mkdtempSync(path.join(os.tmpdir(), 'axt-')); let c = null, t = 0;
   const bit = (f, v) => { clearTimeout(t); srv.close(); srv.closeAllConnections && srv.closeAllConnections(); if (c) { c.once('exit', () => { try { fs.rmSync(W, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (x) {} f(v); }); c.kill(); } else f(v); };
   const srv = http.createServer((q, y) => {
     if (q.url === '/sonuc') { let b = ''; q.on('data', (x) => { b += x; }); q.on('end', () => { y.end(); const r = JSON.parse(b); if (r.hata || r.js.length) bit(rej, new Error(r.hata || r.js.join(' | '))); else bit(res, r); }); return; }
-    if (q.url === '/') { y.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return y.end(SAYFA(govde)); }
+    if (q.url === '/') { y.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return y.end(SAYFA(govde, once)); }
     if (q.url === '/js/acadex-test.js') { y.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' }); return y.end(js); }
     y.writeHead(404); y.end();
   });
@@ -225,6 +227,14 @@ else {
   test('C4 sunucu susarsa zaman aşımı (K7); Esc taslağı korur (K8)', async () => {
     const r = await kos('c4', `ac('taslak'); await gorsel(1); dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true })); R.kapandi = !$('.box'); ac(); R.geri = [$('[data-k=title]').value, document.querySelectorAll('#axt .shot').length]; D.gec = 200000; gonder(); R.susta = await olana(function () { return $('.ok'); }, 40000); R.kuyruk = await kuyruk();`);
     assert.deepEqual([r.kapandi, r.geri, r.susta, r.kuyruk], [true, ['taslak', 1], true, ['taslak:1']]);
+  });
+  test('C5 canlıdaki #100 sürümünün cihazda bıraktıkları: kayıt, görüntü, kimlik ve düğmenin yeri korunur; gitmiş kayıt çoğalmaz', async () => {
+    const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    const once = `var E = function (id, t, g) { var k = { kind: 'hata', title: t, page: 'Genel', device: 'telefon', detail: {}, source: 'uygulama', reporter_email: 'b@t.dev' }; if (id) k.id = id; return { kayit: k, gorsel: g ? [{ url: '${PNG}', type: 'image/png', ext: 'png' }] : [], t: 1 }; };
+      localStorage.setItem('axt-kuyruk', JSON.stringify([E('30000000-0000-4000-8000-000000000001', 'gitmisti'), E('30000000-0000-4000-8000-000000000002', 'bekliyordu', 1), E('', 'kimliksiz 27.11')]));
+      localStorage.setItem('axt-yer', JSON.stringify({ x: .5, y: .25 })); D.items.push({ id: '30000000-0000-4000-8000-000000000001', no: 1, title: 'gitmisti' });`;
+    const r = await kos('c5', `await olana(function () { return D.items.length === 3; }); await bekle(400); R.ad = ad(); R.k = await kuyruk(); R.ls = localStorage.getItem('axt-kuyruk'); var b = D.items.filter(function (x) { return x.title === 'bekliyordu'; })[0]; R.b = [b.id, b.shots.length, b.reporter_email]; var q = $('.fab').getBoundingClientRect(); R.yer = [Math.round((q.left + q.width / 2) / innerWidth * 100), Math.round((q.top + q.height / 2) / innerHeight * 100)]; R.ekip = Object.keys(JSON.parse(localStorage.getItem('axt-ekip'))).sort().join();`, once);
+    assert.deepEqual([r.ad, r.k, r.ls], [['bekliyordu', 'gitmisti', 'kimliksiz 27.11'], [], null]); assert.deepEqual(r.b, ['30000000-0000-4000-8000-000000000002', 1, 'b@t.dev']); assert.deepEqual(r.yer, [50, 25]); assert.equal(r.ekip, 'ekip,email,me,t', 'axt-ekip biçimi #100 ile aynı');
   });
 }
 
