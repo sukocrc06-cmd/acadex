@@ -301,7 +301,8 @@ test('7.5 §7 kapı: P0 → not_ready (puan 100 olsa da), P1 → needs_review, y
     return k2.yayinKarar({ slides: [{ lay: 'list', els: [] }], quality: { score: 100, pass: true } }, { issues: [] }).durum; };
   assert.equal(ic([{ code: 'PERIOD_CHANGED', severity: 'error', slide: 3 }]), 'not_ready'); assert.equal(ic([{ code: 'METRIC_SOURCE_MISMATCH', severity: 'warning', slide: 4 }]), 'needs_review');
   assert.equal(ic([{ code: 'SOURCE_BUDGET_DROPPED', severity: 'info', slide: null }]), 'ready_warn'); assert.equal(ic([]), 'ready');
-  assert.match(ink, /metin: p0 \? 'yayına hazır değil · ' \+ yk\.p0 \+ ' kritik bulgu' : 'kalite '/);      /* #77 Q-16: P0'da puan başlıkta yok (davranış testi sunum-veri-sozlesme S1–S3) */
+  assert.match(ink, /metin: p0 \? 'yayına hazır değil · ' \+ yk\.p0 \+ ' kritik bulgu' : ad \+ Math\.round\(et\.score\) \+ '\/100'/);      /* #77 Q-16: P0'da puan başlıkta yok (davranış testi sunum-veri-sozlesme S1–S3); #78 E: ad = 'kalite ' | 'puan ' (kanıt tam değilse) */
+  assert.match(ink, /var ad = kn && kn\.toplam && kn\.durum !== 'tamam' \? 'puan ' : 'kalite ';/);
   ['CALCULATION_MISMATCH', 'METRIC_SOURCE_MISMATCH', 'USER_DATA_CITED'].forEach((c) => assert.equal(ICERIK[c][0], 'warning', c));
   ['SYNTHETIC_CITED', 'PERIOD_CHANGED', 'SECTION_DROPPED'].forEach((c) => assert.equal(ICERIK[c][0], 'error', c));
 });

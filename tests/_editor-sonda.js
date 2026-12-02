@@ -103,7 +103,8 @@ const selProbe = (F) => ortak(F) + `
   R.seln = (d.querySelector('[data-seln]') || {}).textContent;
   R.hatalar = HATALAR;
 `;
-const BOZ = { A: { notes: 'Hava sıcaklığı 2024 yılında İzmir genelinde 46,66 °C ölçüldü.', question: 'Hava sıcaklığının 2019’da 52 °C olması neyi gösterir?' },
+/* #79 L-38: taklit nottaki sayı asetatta olmalı; asetatta olmayan sayılı cümle (eski '2024') önizlemeden önce atılır ve K4 ölçü denetimine hiç ulaşmaz (o yol sunum-79-kalite L38) */
+const BOZ = { A: { notes: 'Hava sıcaklığı 2022 yazında İzmir genelinde 46,66 °C ölçüldü.', question: 'Hava sıcaklığının 2019’da 52 °C olması neyi gösterir?' },
   B: { notes: '2024 yılında güneş ve rüzgârdan 442,2 TWh üretildi.', question: '2024’te 900 TWh üretim neden düştü?' },
   C: { notes: 'Q4 döneminde şirket zarar etti; LTV/CAC = LTV − CAC olarak hesaplanır.', question: 'Q4’teki 500 bin USD zarar nasıl kapatılır?' } };
 const aiProbe = (F, fk, ix, isler) => ortak(F) + `

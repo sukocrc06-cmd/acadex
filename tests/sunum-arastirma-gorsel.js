@@ -105,7 +105,7 @@ test('İSTEMCİ: her aday asetat kendi ipucuyla görsel alır', () => {
     'ipucu asetata taşınmıyor');
   assert.match(ink, /var cap = Math\.min\(8, Math\.max\(3, Math\.ceil\(made\.length \* 0\.4\)\)\);/, 'görsel sayısı destenin boyuna göre değil');
   // Sunucuya ulaşılamazsa ya da hiç görsel dönmezse eski yol yedek kalır.
-  assert.match(ink, /if \(!n\) \{ autoPhotos\(made, topic\); return; \}/, 'yedek yol yok');
+  assert.match(ink, /if \(!n\) \{ isBitti\(\); autoPhotos\(made, topic\); return; \}/, 'yedek yol yok');      /* #79 L-01: yedek yola geçmeden iş işareti kapanır */
   assert.match(ink, /console\.warn\('acadex-sunum: görsel yerleştirme', e\); autoPhotos\(made, topic\);/, 'hata hâlinde yedek yol yok');
   assert.match(ink, /\(sl\.lay === 'quote' && e\.type === 'h' && e\.text\.length > 1\)/, 'alıntı asetatında büyük yazı fotoğrafın altında kalır');
   assert.match(ink, /\(p\.photographer \? p\.photographer \+ ' \/ ' : ''\) \+ src/, 'fotoğrafçısız kaynak "Wikimedia Commons / Wikimedia Commons" diye yazılıyor');
@@ -245,8 +245,8 @@ test('KALAN KUSURLAR: kısa not, mutlak iddia, zayıf kaynak, kaynakça notu (14
   assert.ok(abs.test('Örnekler yaşamın yokluğunu kanıtladı.'), '"kanıtladı" yakalanmıyor');
   assert.ok(!abs.test('Collins yörüngede kalıp ekibi bekledi.'), 'sıradan cümle denetime giriyor');
   assert.match(sr, /if \(numTokens\(t\)\.length \|\| ABSOLUTE\.test\(t\)\) claims\.push/, 'mutlak iddialı not cümlesi denetlenmiyor');
-  assert.match(sr, /filter\(\(x: any\) => wc\(x\.s\.notes\) < 45\)/, 'kısa notlar uzatılmıyor');
-  assert.match(sr, /if \(wc\(nt\) > wc\(s\.notes\) && wc\(nt\) <= 110 && \(verified\(nt, allIdx\) \|\| !numTokens\(nt\)\.length\)\) s\.notes = nt;/,
+  assert.match(sr, /filter\(\(x: any\) => wc\(x\.s\.notes\) < 45 \|\| kayik\.has\(x\.i\)\)/, 'kısa notlar uzatılmıyor');      /* #79 L-11: komşuyu anlatan not da yeniden yazılır */
+  assert.match(sr, /if \(\(wc\(nt\) > wc\(s\.notes\) \|\| \(kayik\.has\(ri\) && wc\(nt\) >= 20\)\) && wc\(nt\) <= 110 && \(verified\(nt, allIdx\) \|\| !numTokens\(nt\)\.length\)\) s\.notes = nt;/,
     'uzatılmış not sayı denetiminden geçmeden yazılıyor');
   const refs = ink.match(/'(Listeyi sesli okuma\. Sunumdaki her bilgi[^']+)'/);
   assert.ok(refs && refs[1].split(/\s+/).length >= 22, 'kaynakça notu puanlayıcı eşiğinin (22 kelime) altında');
@@ -540,7 +540,11 @@ test('ATIF: madde sonundaki kaynak adı atılır, asetatta tek "[n]" kalır', ()
   const flat = (t) => t.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const srcs = [{ site: 'sbb.gov.tr', title: 'Enflasyon' }, { site: 'npr.org', title: 'Turks often keep gold' }, { site: 'worldbank.org', title: 'Report' }];
   const body = sr.match(/const srcWords = [^\n]+\n[\s\S]*?const dropAttr = [\s\S]*?\? "" : m; \}\);/)[0].replace(/: string/g, '');
-  const dropAttr = new Function('flat', 'srcs', body + '; return dropAttr;')(flat, srcs);
+  /* #79 L-14: süzgeç uydurma köken etiketini de (urKoken) atar; konu/talimat boş */
+  const kok = sr.match(/const UR_KOKEN = [^\n]+\nconst urKoken = [\s\S]*?\n\};/)[0].replace(/: (string|boolean)/g, '').replace(/const urKoken = \(a, topic, talimat\)/, 'const urKoken = (a, topic, talimat)');
+  const urKoken = new Function(kok + '; return urKoken;')();
+  const dropAttr = new Function('flat', 'srcs', 'urKoken', 'topic', 'niyet', body + '; return dropAttr;')(flat, srcs, urKoken, '', { talimat: '' });
+  assert.equal(dropAttr('Ekip 400 kişiye ulaştı (company data).'), 'Ekip 400 kişiye ulaştı.', 'uydurma köken etiketi atılır, sayı kalır');
   assert.equal(dropAttr('TÜFE %29,77 oldu (SBB).'), 'TÜFE %29,77 oldu.');
   assert.equal(dropAttr('Zam uygulandı (World Bank)'), 'Zam uygulandı');
   assert.equal(dropAttr('Program yayımlandı (Devlet).'), 'Program yayımlandı.');

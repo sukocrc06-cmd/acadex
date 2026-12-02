@@ -116,6 +116,7 @@ test('P3 başarısızlık yazımı DURDURMAZ: 429/5xx/401/zaman/ağ/bozuk/sayım
     assert.equal(r.yaz[0].us, kapali.yaz[0].us, ad + ': yazım girdisi deterministik yolla birebir');
     assert.equal(icerikAsetat(r.j), icerikAsetat(kapali.j), ad + ': asetat sayısı');
     assert.equal(r.j.engine.plan.durum, durum, ad); assert.equal(r.j.engine.plan.enjekte, false, ad); assert.equal(r.j.engine.plan.neden, neden, ad);
+    assert.equal(r.j.engine.plan.sayiTur, { 'bölümde sayı': 'yuzde', 'kaçınmada yıl': 'kacin', 'kitlede sayı': 'kitle' }[ad] || null, ad + ': #79 L-31 sayı türü kodu');
     assert.equal(r.planLog.length, 1, ad + ': tek günlük satırı'); assert.equal(r.planLog[0].yeniden_deneme, 0);
   }
 });
@@ -129,7 +130,8 @@ test('P4 kapalı/anahtarsız/gölge: Gemini çağrısı yok (gölge planı yazı
 test('P5 günlük satırı içeriksiz: konu, not, bölüm adı, kaynak, anahtar yok; yalnız sayı/kod', async () => {
   const r = await kos(() => gmYanit(planJson(NC)), { SUNUM_PLAN_MODU: 'uretim' });
   assert.equal(r.planLog.length, 1); const L = r.planLog[0], s = JSON.stringify(L);
-  assert.deepEqual(Object.keys(L).sort(), ['cik', 'durum', 'dusun', 'enjekte', 'ev', 'gir', 'mod', 'model', 'ms', 'n', 'neden', 'sira', 'surum', 'uyusmaz', 'yeniden_deneme', 'kacin_atilan'].sort());
+  assert.deepEqual(Object.keys(L).sort(), ['cik', 'durum', 'dusun', 'enjekte', 'ev', 'gir', 'mod', 'model', 'ms', 'n', 'neden', 'sayi_tur', 'sira', 'surum', 'uyusmaz', 'yeniden_deneme', 'kacin_atilan'].sort());
+  assert.equal(L.sayi_tur, null, '#79 L-31: başarılı planda tür kodu yok');
   for (const yasak of ['Yağmur', 'yağmur', 'meclis', 'Neden şimdi', 'Maliyet', 'test-gemini', 'ornek-su', 'Tedavi']) assert.ok(!s.includes(yasak), 'günlükte: ' + yasak);
   assert.equal(L.gir, 410); assert.equal(L.cik, 220); assert.equal(L.enjekte, true);
 });
@@ -140,7 +142,7 @@ test('P6 kesici açık: çağrı yok, yazım sürer', async () => {
   assert.equal(r.status, 200); assert.equal(r.say.gemini, 0); assert.equal(r.j.engine.plan.durum, 'devre');
 });
 test('P7 mutasyon: sayı reddi kaldırılırsa sayılı plan enjekte olur (test yakalar); sayım reddi kaldırılırsa eksik plan girer', async () => {
-  const M1 = SRV_KAYNAK.replace('if (sira.some((x) => /\\d/.test(x.bolum.replace(/\\d+(?:[.,]\\d+)*/g, (n) => izin.has(n) ? "" : n)))) return { plan: null, neden: "sayi" };', '');
+  const M1 = SRV_KAYNAK.replace(/  if \(sira\.some\(\(x\) => \/\\d\/\.test\(x\.bolum\.replace[^\n]+neden: "sayi", sayiTur: [^\n]+\n/, '');
   assert.notEqual(M1, SRV_KAYNAK, 'mutasyon uygulanmadı');
   const r1 = await kos(() => gmYanit(planJson(NC).replace('Maliyet ve risk', 'Maliyet %40 düşer')), { SUNUM_PLAN_MODU: 'uretim' }, derle(M1));
   assert.ok(r1.yaz[0].us.includes('%40'), 'mutasyon sayılı planı içeri aldı (koruma testinin anlamlı olduğunun kanıtı)');

@@ -1,0 +1,1718 @@
+{
+ "kaynak": "B78 S10 (canlı v78, 01.12): görseller çıkarıldı; metin, tablo, grafik, iddia kanıtı, kaynak parçaları ve künye birebir",
+ "deste": {
+  "title": "Electric Bus Fleet Transition – Costs, Emissions & Timeline",
+  "lang": "en",
+  "slides": [
+   {
+    "id": "mx578otwlvos",
+    "lay": "cover",
+    "notes": "Introduce yourself and state the topic in one sentence: “Electric Bus Fleet Transition – Costs, Emissions & Timeline”. Tell the audience what they will know by the end. The flow is: Rising Emissions Threaten Mid-Size Cities, Electric vs. Diesel Buses – Core Trade-offs, Planned Procurement Timeline, Projected CO₂ Reductions by Year (t). Mention that you have left time for questions at the end.",
+    "els": [
+     {
+      "id": "mx578sn5vtq6",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578sn5ovrw",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578otw26if",
+      "type": "h",
+      "text": "Electric Bus Fleet Transition – Costs, Emissions & Timeline"
+     },
+     {
+      "id": "mx578otwxjdz",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578otwd9dg",
+      "type": "t",
+      "text": "December 2026"
+     },
+     {
+      "id": "mx578sn5vmkz",
+      "type": "t",
+      "text": "Photo: BYD Colombia / Wikimedia Commons · CC BY-SA 2.5"
+     }
+    ]
+   },
+   {
+    "id": "mx578p0zfsnq",
+    "lay": "list",
+    "notes": "Walk through the flow in one breath: Rising Emissions Threaten Mid-Size Cities, Electric vs. Diesel Buses – Core Trade-offs, Planned Procurement Timeline, Projected CO₂ Reductions by Year (t) and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+    "els": [
+     {
+      "id": "mx578p0zecsb",
+      "type": "h",
+      "text": "Agenda"
+     },
+     {
+      "id": "mx578p0z3da9",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578p0zlxam",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx578p0zyyfo",
+      "type": "t",
+      "text": "Rising Emissions Threaten Mid-Size Cities"
+     },
+     {
+      "id": "mx578p0zxthr",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0zlkqt",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx578p0zggcf",
+      "type": "t",
+      "text": "Electric vs. Diesel Buses – Core Trade-offs"
+     },
+     {
+      "id": "mx578p0zq7a7",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0z4yku",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx578p0zpelc",
+      "type": "t",
+      "text": "Planned Procurement Timeline"
+     },
+     {
+      "id": "mx578p0zaih3",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0z1b7h",
+      "type": "h",
+      "text": "04"
+     },
+     {
+      "id": "mx578p0zgkaw",
+      "type": "t",
+      "text": "Projected CO₂ Reductions by Year (t)"
+     },
+     {
+      "id": "mx578p0zl7xk",
+      "type": "h",
+      "text": "05"
+     },
+     {
+      "id": "mx578p0zv6op",
+      "type": "t",
+      "text": "Projected CO₂ Reductions by Year (t) (continued)"
+     },
+     {
+      "id": "mx578p0zatdr",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0z01bc",
+      "type": "h",
+      "text": "06"
+     },
+     {
+      "id": "mx578p0zi2vx",
+      "type": "t",
+      "text": "Capital Expenditure Required (€ million)"
+     },
+     {
+      "id": "mx578p0zeeew",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0zwaws",
+      "type": "h",
+      "text": "07"
+     },
+     {
+      "id": "mx578p0zotjj",
+      "type": "t",
+      "text": "Combined Projection Table (Year Buses CO₂ t Capex € m)"
+     },
+     {
+      "id": "mx578p0zhl61",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0zjqnw",
+      "type": "h",
+      "text": "08"
+     },
+     {
+      "id": "mx578p0zbrt4",
+      "type": "t",
+      "text": "Sensitivity of Costs & Emissions to Fuel Price"
+     }
+    ]
+   },
+   {
+    "id": "mx578ova12kf",
+    "lay": "list",
+    "notes": "The opening highlights why emissions matter for a city of this size. Shows the transport sector’s share of greenhouse gases and the health burden of pollutants. This sets the urgency for the electric‑bus plan we will evaluate. Next, we compare the two technology options.",
+    "src": [
+     "w64azay155bnt8"
+    ],
+    "els": [
+     {
+      "id": "mx578ovaaeyi",
+      "type": "h",
+      "text": "Rising Emissions Threaten Mid-Size Cities"
+     },
+     {
+      "id": "mx578ovaq5ja",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578ova3h2r",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx578ovaro35",
+      "type": "t",
+      "text": "Urban transport: largest local GHG source, driving health costs.",
+      "iddia": [
+       {
+        "cid": "c1aqhx4i2lt24",
+        "text": "Urban transport: largest local GHG source, driving health costs.",
+        "h": "10woj8tzh9w7r",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w64azay155bnt8",
+          "pid": "p33wqht17sng6z",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578ovamzfv",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ovam34y",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx578ova6en4",
+      "type": "t",
+      "text": "Mid-size city bus fleet typically 100-150 vehicles, representing 15-20 % of local emissions.",
+      "iddia": [
+       {
+        "cid": "cfnc0rd13duy0d",
+        "text": "Mid-size city bus fleet typically 100-150 vehicles, representing 15-20 % of local emissions.",
+        "h": "2glor61a5wcio",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w64azay155bnt8",
+          "pid": "p4zrdajdhy5o7",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578ovacmaj",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ovark62",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx578ovazzny",
+      "type": "t",
+      "text": "Transition to electric buses can cut fleet-wide CO₂ by up to 80 % over a decade. [1]",
+      "iddia": [
+       {
+        "cid": "c1pwpma0r31vui",
+        "text": "Transition to electric buses can cut fleet-wide CO₂ by up to 80 % over a decade.",
+        "h": "12l6ksr5qw1l5",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w64azay155bnt8",
+          "pid": "p1s61t511e9abqj",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578snffkfy",
+      "type": "t",
+      "text": "Photo: Ankit Shetty / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx578ow1zjjw",
+    "lay": "two",
+    "notes": "This slide contrasts the two fleet options, drawing on emissions data and cost observations from the World Bank benchmark and CTA planning. Understanding these trade‑offs informs the financial and environmental calculations that follow. We now look at the planned rollout schedule.",
+    "src": [
+     "w64azay155bnt8",
+     "wigeoarq8nw9p",
+     "wd33gdo1i1rn88"
+    ],
+    "els": [
+     {
+      "id": "mx578ow1g8t4",
+      "type": "h",
+      "text": "Electric vs. Diesel Buses – Core Trade-offs"
+     },
+     {
+      "id": "mx578ow100dw",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578ow1pr1w",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ow13b0h",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ow14eio",
+      "type": "t",
+      "text": "Electric Buses"
+     },
+     {
+      "id": "mx578ow14fmw",
+      "type": "ul",
+      "text": "Lower operating cost: electricity cheaper than diesel fuel, maintenance reduced.\nZero tailpipe CO₂: eliminates direct emissions per kilometre.\nHigher upfront purchase price: capital cost per vehicle roughly double diesel.",
+      "iddia": [
+       {
+        "cid": "crse6k01k77nlq",
+        "text": "Lower operating cost: electricity cheaper than diesel fuel, maintenance reduced.",
+        "h": "5oo79nxq3hex",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w64azay155bnt8",
+          "pid": "pr10m9m1pefzog",
+          "rol": "aday"
+         },
+         {
+          "sid": "wigeoarq8nw9p",
+          "pid": "powh3hvr76pej",
+          "rol": "aday"
+         },
+         {
+          "sid": "wd33gdo1i1rn88",
+          "pid": "p1b20c3w1hhpy4i",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c1d3mnz5o3d7jl",
+        "text": "Zero tailpipe CO₂: eliminates direct emissions per kilometre.",
+        "h": "10j9nawbfs970",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w64azay155bnt8",
+          "pid": "poxaqmw1tudzky",
+          "rol": "aday"
+         },
+         {
+          "sid": "wigeoarq8nw9p",
+          "pid": "p14h4bby1msv698",
+          "rol": "aday"
+         },
+         {
+          "sid": "wd33gdo1i1rn88",
+          "pid": "p11wkao31tksb6b",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c1e0z2z11rsrfdr",
+        "text": "Higher upfront purchase price: capital cost per vehicle roughly double diesel.",
+        "h": "1n5zoj711cfkop",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w64azay155bnt8",
+          "pid": "p1ojfh2wjqw3ia",
+          "rol": "aday"
+         },
+         {
+          "sid": "wd33gdo1i1rn88",
+          "pid": "p134bmxj2fp3cn",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578ow1jg6v",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ow1xydd",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ow1m1bg",
+      "type": "t",
+      "text": "Diesel Buses"
+     },
+     {
+      "id": "mx578ow1wm0t",
+      "type": "ul",
+      "text": "Lower initial outlay but emits about 1.2 t CO₂ per bus per year. [1, 4, 5]\nHigher fuel and maintenance expenses over vehicle life.\nHigher weight and range limits: may require additional charging infrastructure.",
+      "iddia": [
+       {
+        "cid": "c1obiudn1fw0ypp",
+        "text": "Lower initial outlay but emits about 1.2 t CO₂ per bus per year.",
+        "h": "sypg1agtg74e",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wigeoarq8nw9p",
+          "pid": "p1tjdzwm1yzmwe",
+          "rol": "baglam"
+         },
+         {
+          "sid": "wd33gdo1i1rn88",
+          "pid": "p7nni7e1qebe7o",
+          "rol": "baglam"
+         }
+        ]
+       },
+       {
+        "cid": "cxuik7918ejbn3",
+        "text": "Higher fuel and maintenance expenses over vehicle life.",
+        "h": "fzuh9tpjjxar",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wd33gdo1i1rn88",
+          "pid": "p1b20c3w1hhpy4i",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "c1f59hkdeikclr",
+        "text": "Higher weight and range limits: may require additional charging infrastructure.",
+        "h": "210m195xpg9r",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "wigeoarq8nw9p",
+          "pid": "p137iv4y1f23y9q",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578ox4qkiy",
+    "lay": "time",
+    "notes": "The procurement schedule is staged: 20 electric buses in 2025, expanding to 55 in 2027, and reaching 120 by 2030. Each step aligns with funding availability and aims to increase fleet size and emissions reductions. The slide sets the context for the following quantitative analyses of CO₂ savings and capital outlays. It also signals that the timeline will be revisited as deployment realities emerge.",
+    "els": [
+     {
+      "id": "mx578ox49ncu",
+      "type": "h",
+      "text": "Planned Procurement Timeline"
+     },
+     {
+      "id": "mx578ox4pin7",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4fuy4",
+      "type": "arrow",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4wgd1",
+      "type": "ellipse",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4o8m8",
+      "type": "t",
+      "text": "2025 – Initial batch of 20 electric buses purchased.",
+      "iddia": [
+       {
+        "cid": "c1kv581r14m9ncv",
+        "text": "2025 – Initial batch of 20 electric buses purchased.",
+        "h": "z6dlr0d1ru06",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578ox442tp",
+      "type": "ellipse",
+      "text": ""
+     },
+     {
+      "id": "mx578ox49093",
+      "type": "t",
+      "text": "2027 – Expansion to 55 electric buses as funding permits.",
+      "iddia": [
+       {
+        "cid": "c8cc635awzs6d",
+        "text": "2027 – Expansion to 55 electric buses as funding permits.",
+        "h": "1plff7vg3q24j",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578ox4wp39",
+      "type": "ellipse",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4yvmp",
+      "type": "t",
+      "text": "2030 – Full target of 120 electric buses reached.",
+      "iddia": [
+       {
+        "cid": "c1vrm20r1yssbrf",
+        "text": "2030 – Full target of 120 electric buses reached.",
+        "h": "ts1woy1wl5gpy",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578ox4g2up",
+    "lay": "list",
+    "notes": "The chart isolates CO₂ so the audience can see the environmental impact without mixing financial data. Next, we examine the capital costs.",
+    "els": [
+     {
+      "id": "mx578ox4wrah",
+      "type": "h",
+      "text": "Projected CO₂ Reductions by Year (t)"
+     },
+     {
+      "id": "mx578ox4wp80",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4wtx7",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ox41v0i",
+      "type": "t",
+      "text": "2025"
+     },
+     {
+      "id": "mx578ox4esv8",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ox429pn",
+      "type": "t",
+      "text": "1,850 t CO₂ avoided with 20 electric buses.",
+      "iddia": [
+       {
+        "cid": "c1qw5lw81x3576o",
+        "text": "2025: 1,850 t CO₂ avoided with 20 electric buses.",
+        "h": "lesroybj1pvg",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578ox4gjc3",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4n5cy",
+      "type": "t",
+      "text": "2027"
+     },
+     {
+      "id": "mx578ox4d3ys",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ox4u9oa",
+      "type": "t",
+      "text": "4,920 t CO₂ avoided as fleet grows to 55 buses.",
+      "iddia": [
+       {
+        "cid": "cqp5fdk1p16vd8",
+        "text": "2027: 4,920 t CO₂ avoided as fleet grows to 55 buses.",
+        "h": "jd2m5ttd1853",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578ox49y8z",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ox44h4v",
+      "type": "t",
+      "text": "2030"
+     },
+     {
+      "id": "mx578ox4od85",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578ox456u9",
+      "type": "t",
+      "text": "10,600 t CO₂ avoided at full 120-bus deployment.",
+      "iddia": [
+       {
+        "cid": "cyp3z821xay6g",
+        "text": "2030: 10,600 t CO₂ avoided at full 120-bus deployment.",
+        "h": "g1qbw51l0hiz1",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578oy7k3o7",
+    "lay": "list",
+    "notes": "The numbers on this slide show the cumulative CO₂ savings we expect as we add more electric buses over the next decade. By 2025, the fleet will have cut emissions by 1,850 tonnes. The jump to 4,920 tonnes in 2027 reflects the addition of several more vehicles, and by 2030 the total reduction reaches 10,600 tonnes, illustrating a clear, accelerating trend in environmental benefit.",
+    "els": [
+     {
+      "id": "mx578oy74pbh",
+      "type": "h",
+      "text": "Projected CO₂ Reductions by Year (t) (continued)"
+     },
+     {
+      "id": "mx578oy7jnk3",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578oy7d7h5",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx578oy7a7jb",
+      "type": "t",
+      "text": "2025: 1850 t",
+      "iddia": [
+       {
+        "cid": "c5ph07vxo2wht",
+        "text": "2025: 1850 t",
+        "h": "hkuepgui8h1m",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578oy7v1jc",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578oy7u69z",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx578oy7usib",
+      "type": "t",
+      "text": "2027: 4920 t",
+      "iddia": [
+       {
+        "cid": "c1bxo1fqnc0iky",
+        "text": "2027: 4920 t",
+        "h": "ok010nq2rcel",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578oy7inp2",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578oy77dgb",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx578oy7vgmh",
+      "type": "t",
+      "text": "2030: 10600 t",
+      "iddia": [
+       {
+        "cid": "c1ja9lur1p6zs3r",
+        "text": "2030: 10600 t",
+        "h": "1kdbvl312is9cf",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578oyefxvm",
+    "lay": "chart",
+    "notes": "Here we see the capital costs that accompany each phase of the transition. In 2025, the investment of 14.2 million euros covers the purchase of 20 buses and the necessary charging infrastructure. The figure rises to 36.9 million euros in 2027 and further to 78.5 million euros by 2030, matching the larger fleet size and expanded infrastructure required for the projected emissions reductions.",
+    "els": [
+     {
+      "id": "mx578oye2az4",
+      "type": "h",
+      "text": "Capital Expenditure Required (€ million)"
+     },
+     {
+      "id": "mx578oyeeqzp",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578oyeuzea",
+      "type": "chart",
+      "text": "",
+      "chart": {
+       "type": "bar",
+       "labels": [
+        "2025",
+        "2027",
+        "2030"
+       ],
+       "data": [
+        14.2,
+        36.9,
+        78.5
+       ],
+       "unit": "€ million",
+       "kaynak": "kullanici"
+      },
+      "iddia": [
+       {
+        "cid": "c1ecceq81j9qlyw",
+        "text": "2025: 14.2",
+        "h": "mtnzz9wkpzyl",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1x0n7541f9itic",
+        "text": "2027: 36.9",
+        "h": "4prgo649gt96",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "cpoho7xlr1u6l",
+        "text": "2030: 78.5",
+        "h": "3ulzbc1qdc7na",
+        "tur": "grafik",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     },
+     {
+      "id": "mx578oyeajwk",
+      "type": "t",
+      "text": "2025: € 14.2 m for 20 buses and charging infrastructure.",
+      "iddia": [
+       {
+        "cid": "cuayaxgwf45j",
+        "text": "2025: € 14.2 m for 20 buses and charging infrastructure.",
+        "h": "1x9idzi17bj5py",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578oye5yk5",
+    "lay": "table",
+    "notes": "The table consolidates the key quantitative targets for the transition, matching the user’s exact format and units. It serves as a reference for decision‑makers when comparing budget cycles and emission outcomes. The following slide explores how sensitive these outcomes are to key assumptions.",
+    "els": [
+     {
+      "id": "mx578oyejqbh",
+      "type": "h",
+      "text": "Combined Projection Table (Year Buses CO₂ t Capex € m)"
+     },
+     {
+      "id": "mx578oyex2ie",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578oyesy0c",
+      "type": "table",
+      "text": "",
+      "table": {
+       "headers": [
+        "Year",
+        "Buses",
+        "Annual CO₂ (t)",
+        "Capex (€ m)"
+       ],
+       "rows": [
+        [
+         "2025",
+         "20",
+         "1,850",
+         "14.2"
+        ],
+        [
+         "2027",
+         "55",
+         "4,920",
+         "36.9"
+        ],
+        [
+         "2030",
+         "120",
+         "10,600",
+         "78.5"
+        ]
+       ]
+      },
+      "iddia": [
+       {
+        "cid": "c1dels6dgdroct",
+        "text": "2025 · 20 · 1,850 · 14.2",
+        "h": "hdiptm1g3gthw",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c1lk3r7z1uh7d5j",
+        "text": "2027 · 55 · 4,920 · 36.9",
+        "h": "1sqlhtc133bebu",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       },
+       {
+        "cid": "c13yahs3nhvazv",
+        "text": "2030 · 120 · 10,600 · 78.5",
+        "h": "1mutj75won1qv",
+        "tur": "tablo",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578oz938wz",
+    "lay": "list",
+    "notes": "Using the modelling approach described in we test three primary variables that affect both cost and emissions outcomes. The sensitivity ranges illustrate the financial risk envelope for the city’s planners. Next, we address practical implementation risks identified in real‑world pilots.",
+    "src": [
+     "w1r3i2oj1qz8njj"
+    ],
+    "els": [
+     {
+      "id": "mx578oz9rsnp",
+      "type": "h",
+      "text": "Sensitivity of Costs & Emissions to Fuel Price"
+     },
+     {
+      "id": "mx578oz9plpq",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578oz9qtc5",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578oz93ji9",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx578oz9t766",
+      "type": "t",
+      "text": "Fuel-price swing ±20 % changes diesel-bus operating cost by € 0.8 m annually, altering the break-even horizon.",
+      "iddia": [
+       {
+        "cid": "c10twyxiyrjp7m",
+        "text": "Fuel-price swing ±20 % changes diesel-bus operating cost by € 0.8 m annually, altering the break-even horizon.",
+        "h": "162ik6pao99cx",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1r3i2oj1qz8njj",
+          "pid": "p1g56u031qdpxdp",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578oz9zbnq",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578oz9lgk2",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx578oz9d4ou",
+      "type": "t",
+      "text": "Electricity price volatility ±15 % shifts total CO₂-avoidance cost per tonne by up to € 12.",
+      "iddia": [
+       {
+        "cid": "cfdps44p0jukm",
+        "text": "Electricity price volatility ±15 % shifts total CO₂-avoidance cost per tonne by up to € 12.",
+        "h": "dhmznasgtqei",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1r3i2oj1qz8njj",
+          "pid": "pp99jlzvwa07d",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578oz9f0pr",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578oz9fbvs",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx578oz9ao24",
+      "type": "t",
+      "text": "Charging-infrastructure utilisation (70-90 %) impacts capex amortisation, varying per-bus cost by € 0.5 m. [3]",
+      "iddia": [
+       {
+        "cid": "cuwfo0p5xkp5l",
+        "text": "Charging-infrastructure utilisation (70-90 %) impacts capex amortisation, varying per-bus cost by € 0.5 m.",
+        "h": "v5r65u15j679u",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1r3i2oj1qz8njj",
+          "pid": "p2u467b7y2ka7",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578p0g18a3",
+    "lay": "list",
+    "notes": "Pilot programs reveal that only 60 % of deployed buses met expected service availability, raising reliability concerns. The need for additional buses to sustain service levels could push capex higher. Procurement delays, partly due to equipment shortages, also threaten the schedule. These risks suggest the city must budget for contingency buses and flexible timelines.",
+    "src": [
+     "w1310suxph8jwn"
+    ],
+    "els": [
+     {
+      "id": "mx578p0ftqvq",
+      "type": "h",
+      "text": "Implementation Risks Highlighted by Existing Pilots"
+     },
+     {
+      "id": "mx578p0fu1cc",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578p0fltae",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx578p0gutha",
+      "type": "t",
+      "text": "Reliability: Only 60 % of deployed buses met expected service availability. [2]",
+      "iddia": [
+       {
+        "cid": "cfrpdp91lpwl05",
+        "text": "Reliability: Only 60 % of deployed buses met expected service availability.",
+        "h": "hdoa2zzo2zk5",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1310suxph8jwn",
+          "pid": "p1a8mcxfprmoi3",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578p0ghhgv",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0gqkft",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx578p0gumnw",
+      "type": "t",
+      "text": "Fleet size pressure: Additional buses may be needed to maintain service levels, raising capex.",
+      "iddia": [
+       {
+        "cid": "c52o96715ucevt",
+        "text": "Fleet size pressure: Additional buses may be needed to maintain service levels, raising capex.",
+        "h": "1aoeaab5b2dmh",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1310suxph8jwn",
+          "pid": "p178gigc16bdu9q",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578p0gknmq",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0gn64d",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx578p0ghud4",
+      "type": "t",
+      "text": "Procurement delays: Re-evaluation of timelines required due to equipment shortages.",
+      "iddia": [
+       {
+        "cid": "c1cakxbaqug0xy",
+        "text": "Procurement delays: Re-evaluation of timelines required due to equipment shortages.",
+        "h": "tsxbk6s8av8o",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mx578p0yhaut",
+    "lay": "two",
+    "notes": "The city’s plan calls for 20 buses in 2025, 35 more by 2027, and 65 by 2030, but real‑world data suggest a 1–2‑year lag per phase to maintain reliability. The MTA audit found that less than 60 % of deployed buses met expected service time, indicating slower rollout. This comparison underscores the need for realistic scheduling and contingency planning. The slide informs the final strategic recommendations.",
+    "src": [
+     "w1310suxph8jwn"
+    ],
+    "els": [
+     {
+      "id": "mx578p0y0l9i",
+      "type": "h",
+      "text": "Projected vs. Realistic Deployment Rates"
+     },
+     {
+      "id": "mx578p0ygpvr",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578p0y8v8p",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0ys9jz",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0yc1a0",
+      "type": "t",
+      "text": "Planned Rate"
+     },
+     {
+      "id": "mx578p0yf96u",
+      "type": "ul",
+      "text": "20 buses in 2025, 35 additional by 2027, 65 by 2030 (user data).\nImplication: Adjusted schedule may add 1–2 years to each phase to ensure fleet reliability.",
+      "iddia": [
+       {
+        "cid": "ckbgtfn1n66vg1",
+        "text": "20 buses in 2025, 35 additional by 2027, 65 by 2030 (user data).",
+        "h": "181xd0tcojtpn",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1310suxph8jwn",
+          "pid": "p2l4gi129agqm",
+          "rol": "aday"
+         }
+        ]
+       },
+       {
+        "cid": "cvquyj153jg8z",
+        "text": "Implication: Adjusted schedule may add 1–2 years to each phase to ensure fleet reliability.",
+        "h": "dsjvlraul5fh",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1310suxph8jwn",
+          "pid": "pk9w6o21g3kog0",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578p0yxs8s",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0ymtdx",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0ygeys",
+      "type": "t",
+      "text": "Observed Rate"
+     },
+     {
+      "id": "mx578p0yo8ec",
+      "type": "t",
+      "text": "MTA achieved <60 % of expected service time, suggesting slower effective rollout. [2]",
+      "iddia": [
+       {
+        "cid": "cj1jlawcihxfi",
+        "text": "MTA achieved <60 % of expected service time, suggesting slower effective rollout.",
+        "h": "1vxasdo1fun9fq",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1310suxph8jwn",
+          "pid": "p4czjliufesiu",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578snvhmlm",
+      "type": "t",
+      "text": "Photo: KOBU Agency / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx578p0y9ktl",
+    "lay": "list",
+    "notes": "These three points synthesize the evidence presented: the emissions advantage, the capital commitment with its sensitivities, and the operational risks drawn from real‑world pilots. They directly answer the executives’ need to decide on the transition strategy.",
+    "src": [
+     "w64azay155bnt8",
+     "w1310suxph8jwn",
+     "w1r3i2oj1qz8njj"
+    ],
+    "els": [
+     {
+      "id": "mx578p0yfz5b",
+      "type": "h",
+      "text": "Key Takeaways for Decision-Makers"
+     },
+     {
+      "id": "mx578p0y6684",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578p0yrv7w",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0y38gj",
+      "type": "t",
+      "text": "Environmental impact",
+      "iddia": [
+       {
+        "cid": "cj591e0u8vxku",
+        "text": "Environmental impact: Full 120-bus fleet cuts annual CO₂ by about 10,600 t, a clear climate benefit.",
+        "h": "1odyrqf10dgx7p",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1310suxph8jwn",
+          "pid": "p1ok4fse17c7uc6",
+          "rol": "aday"
+         },
+         {
+          "sid": "w1r3i2oj1qz8njj",
+          "pid": "p1dkrlwji0muf",
+          "rol": "aday"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578p0y8qv8",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0y9oyp",
+      "type": "t",
+      "text": "Full 120-bus fleet cuts annual CO₂ by about 10,600 t, a clear climate benefit."
+     },
+     {
+      "id": "mx578p0yo66e",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0yu9gn",
+      "type": "t",
+      "text": "Financial outlook",
+      "iddia": [
+       {
+        "cid": "c1d5ct1cl73wuy",
+        "text": "Financial outlook: € 78.5 m capex required; sensitivity analysis shows modest cost swings with fuel-price changes.",
+        "h": "1yccybfocdiv",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1r3i2oj1qz8njj",
+          "pid": "p1kx7oa8oj78ia",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578p0y7v6e",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0yhmuf",
+      "type": "t",
+      "text": "€ 78.5 m capex required; sensitivity analysis shows modest cost swings with fuel-price changes. [1, 2, 3]"
+     },
+     {
+      "id": "mx578p0yuca1",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0ybjc4",
+      "type": "t",
+      "text": "Risk management",
+      "iddia": [
+       {
+        "cid": "caignnbzmjnqz",
+        "text": "Risk management: Incorporate reliability buffers and flexible timelines to avoid service gaps.",
+        "h": "zd6ez91sab8fv",
+        "tur": "madde",
+        "durum": "unverified",
+        "kanit": [
+         {
+          "sid": "w1r3i2oj1qz8njj",
+          "pid": "p1xzlmxb1wrb121",
+          "rol": "baglam"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mx578p0yz1b0",
+      "type": "rect",
+      "text": ""
+     },
+     {
+      "id": "mx578p0y8x2x",
+      "type": "t",
+      "text": "Incorporate reliability buffers and flexible timelines to avoid service gaps."
+     }
+    ]
+   },
+   {
+    "id": "mx578p0yqsm0",
+    "lay": "refs",
+    "notes": "Do not read the list aloud. Say that every fact and number in the deck comes from these sources and that you can share the links afterwards, then move on to the closing slide.",
+    "els": [
+     {
+      "id": "mx578p0zeyzo",
+      "type": "h",
+      "text": "References"
+     },
+     {
+      "id": "mx578p0zclat",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578p0zgdz6",
+      "type": "ul",
+      "text": "[1] pmc.ncbi.nlm.nih.gov. (2024). Electrification\nof Transit Buses in the United States\nReduces Greenhouse Gas Emissions. Retrieved December 1, 2026, from https://pmc.ncbi.nlm.nih.gov/articles/PMC10919085\n[2] osc.ny.gov. (2026). Zero-Emission Bus Transition. Retrieved December 1, 2026, from https://www.osc.ny.gov/state-agencies/audits/2026/08/19/zero-emission-bus-transition\n[3] link.springer.com. (n.d.). Electric bus fleet transition: assessment approach considering economic and environmental impacts, and its application | Smart Construction and Sustainable Cities. Retrieved December 1, 2026, from https://link.springer.com/article/10.1007/s44268-024-00040-8\n[4] transitchicago.com. (n.d.). Charging Forward - Chicago. Retrieved December 1, 2026, from https://www.transitchicago.com/assets/1/6/Charging_Forward_Report_2-10-22_(FINAL).pdf\n[5] documents1.worldbank.org. (n.d.). BENCHMARKING E-BUS TRANSITION COSTSIN LAC. Retrieved December 1, 2026, from https://documents1.worldbank.org/curated/en/099031126173526022/pdf/P506268-5b3260b9-423f-476b-b02b-22d278ee4918.pdf"
+     }
+    ]
+   },
+   {
+    "id": "mx578p0zbxh3",
+    "lay": "end",
+    "notes": "Repeat the key messages once more in short sentences: Environmental impact, Financial outlook, Risk management. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+    "els": [
+     {
+      "id": "mx578p0z2196",
+      "type": "h",
+      "text": "Thank you"
+     },
+     {
+      "id": "mx578p0zk85u",
+      "type": "mark",
+      "text": ""
+     },
+     {
+      "id": "mx578p0zavvx",
+      "type": "t",
+      "text": "Questions?"
+     }
+    ]
+   }
+  ],
+  "kaynaklar": [
+   {
+    "sid": "w64azay155bnt8",
+    "n": 1,
+    "baslik": "Electrification of Transit Buses in the United States Reduces Greenhouse Gas Emissions",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919085",
+    "parca": [
+     {
+      "pid": "p33wqht17sng6z",
+      "metin": "effect on the health of those facing this transportation barrier, especially in marginalized and vulnerable communities.6,7 The California Air Resources Board lists diesel particulate matter as a toxic air contaminant due to the relationship between diesel emissions and adverse health effects,",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p4zrdajdhy5o7",
+      "metin": "is about 15 miles, and the 75th percentile is about 56 miles. Comparatively, more than 55% of the fossil fuel fleet has a daily range smaller than 100 miles, and almost 99% of the fleet has a daily mile range under 200 miles. After informal discussions with several transit agencies, it was revealed",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1s61t511e9abqj",
+      "metin": "commitments. For example, New York City and Los Angeles have both committed to making their bus fleet fully electric within the coming decades, and the state of California has also committed to transition by 2040.12 In 2021, the U.S. passed the Infrastructure Investment and Jobs Act,",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pr10m9m1pefzog",
+      "metin": "vulnerable communities with high health impacts and associated social costs. We analyze the life cycle emissions of transit buses powered by electricity, diesel, gasoline, and compressed natural gas and model GHGs and air pollutants mitigated for a transition to a fully electric U.S. public",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "poxaqmw1tudzky",
+      "metin": "Data derived from (FTA, 2021).\n\n### 2.3 GHG Emissions and Air Pollutants\n\nWe considered four sources of GHGs and air pollutants. The first is the direct tailpipe emissions from buses of differing fossil fuel types along with the particulate matter from tire and brake wear of all bus types",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1ojfh2wjqw3ia",
+      "metin": "to BEBs, many agencies face barriers that prevent them from electrifying their transit bus fleet. Some barriers to electrification include high upfront capital costs for BEBs, costs of infrastructure upgrades and installations, local electrical grid issues, and other challenges.14 Even BEBs with",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1310suxph8jwn",
+    "n": 2,
+    "baslik": "Zero-Emission Bus Transition",
+    "url": "https://www.osc.ny.gov/state-agencies/audits/2026/08/19/zero-emission-bus-transition",
+    "parca": [
+     {
+      "pid": "p1a8mcxfprmoi3",
+      "metin": "The MTA is at risk of not meeting its goals for transitioning to a zero-emission fleet by 2040 due to issues related to bus availability and reliability, slow updates to infrastructure, and environmental justice and safety priorities. Specifically:\n\n*   MTA has only one BEB manufacturer, which",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p178gigc16bdu9q",
+      "metin": "to generally familiarize them with the new buses and charging infrastructure. Additionally, all bus operators assigned to depots with BEBs and maintainers whose roles involve operating BEBs are to receive bus operation training and the latter will also receive specialized training on BEB",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p2l4gi129agqm",
+      "metin": "*   [Explore Career Opportunities](https://www.osc.ny.gov/employment)\n        *   [Read “2025 Year in Review” Report](https://www.osc.ny.gov/reports/2025-year-in-review)\n        *",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "pk9w6o21g3kog0",
+      "metin": "# Zero-Emission Bus Transition\n\n[Skip to main content](https://www.osc.ny.gov/state-agencies/audits/2026/08/19/zero-emission-bus-transition#main-content)\n\n[![Image 2: Official seal of the Office of the New York State Comptroller. Thomas P.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p4czjliufesiu",
+      "metin": "to have all new bus deliveries be zero emission by 2029. Through the four stages, MTA planned to increase its zero-emission bus (ZEB) purchases by 560, 1,000, 1,970, and 3,300, respectively. Most of the ZEBs purchased in the first two stages are expected to be battery-electric buses (BEBs). The MTA",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1ok4fse17c7uc6",
+      "metin": "Push\n\nThe strategy aligns with MTA’s 5-year capital planning process, with a focus on five goals: prioritizing environmental justice, having no impact on customer experience, limiting constraints on operations, reducing implementation costs and complexity, and empowering its workforce.\n\nRegarding",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "w1r3i2oj1qz8njj",
+    "n": 3,
+    "baslik": "Electric bus fleet transition: assessment approach considering economic and environmental impacts, and its application Smart Construction and Sustainable Cities",
+    "url": "https://link.springer.com/article/10.1007/s44268-024-00040-8",
+    "parca": [
+     {
+      "pid": "pp99jlzvwa07d",
+      "metin": "for the society first having a mixture of diesel and electric truck fleet to calculate the profit then moving into a heterozygous E-buses society \\[[15](https://link.springer.com/article/10.1007/s44268-024-00040-8#ref-CR15)].\n\nIn this paper, the effect of changing diesel and hybrid buses to electric",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p2u467b7y2ka7",
+      "metin": "carbon emission over the buses’ entire lifecycle. However, it is justified given that fuel consumption and greenhouse gas emissions account for over 70% of the total lifecycle impact of vehicles. Thus, this approach provides meaningful insights while simplifying the complexity for research.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1dkrlwji0muf",
+      "metin": "is investigated. First, the impact on carbon emissions, air condition and water pollution of changing electric buses is calculated. Then, the environmental quality in the city after completely changing into electric buses is predicted by using the Multiple Linear Regression and ARIMA models.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1g56u031qdpxdp",
+      "metin": "ways to address the problem, thus implement more government spending on explore it. Global expenditure on electric vehicles increased by 50% from 2021 to 2022, reaching over 425 billion dollars \\[[8](https://link.springer.com/article/10.1007/s44268-024-00040-8#ref-CR8),",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1kx7oa8oj78ia",
+      "metin": "Multiple Linear Regression (MLR), Autoregressive Integrated Moving Average Model (ARIMA), Ecological Assessment Model, Bus Fleet Replacement Financial Model, and Integer Programming Model to determine the number of carbon emissions, the least money that government need to spend on transitions,",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1xzlmxb1wrb121",
+      "metin": "3\\. Finally, the Integer Programming Model is used to construct a ten-year blueprint forecast of bus fleet replacement of the three cities. The data calculated in the previous two models about air and water pollutants and life-cycle cost are used here, in order to find a solution which minimizes the",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   },
+   {
+    "sid": "wigeoarq8nw9p",
+    "n": 4,
+    "baslik": "Charging Forward - Chicago",
+    "url": "https://www.transitchicago.com/assets/1/6/Charging_Forward_Report_2-10-22_(FINAL).pdf",
+    "parca": [
+     {
+      "pid": "powh3hvr76pej",
+      "metin": "(left) and average results for diesel scenarios (right) 50 Figure 14 – 2022-2040 Capital costs compared between scenarios 51 Figure 15 – 2040 Operating costs compared between scenarios 52 Figure 16 – 2041-2048 Average annual capital costs comparison 53 Figure 17 – Projected emissions of three",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p14h4bby1msv698",
+      "metin": "public transit has gotten ever more environmentally friendly with the emergence of electric buses—which will further reduce health-impacting tailpipe emissions and climate-changing greenhouse gas emissions.\nCHARGING FORWARD | CTA BUS ELECTRIFICATION PLANNING REPORT 5 • Electric buses are",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p137iv4y1f23y9q",
+      "metin": "to be substantially upgraded and retrofitted with charging infrastructure to make electrification a reality. This is no small undertaking and requires the careful coordination of many interrelated investments. This report summarizes the findings of key analyses that will inform our strategic",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p1tjdzwm1yzmwe",
+      "metin": "in electric vehicle technology, especially for heavy-duty vehicles.\nEquity considerations have been critical priorities as CTA has identified the initial routes and garages for electric buses, leading to early deployments on the South and West Sides of Chicago. The electric buses CTA operates",
+      "yer": null,
+      "tur": "pasaj"
+     }
+    ]
+   },
+   {
+    "sid": "wd33gdo1i1rn88",
+    "n": 5,
+    "baslik": "BENCHMARKING E-BUS TRANSITION COSTSIN LAC",
+    "url": "https://documents1.worldbank.org/curated/en/099031126173526022/pdf/P506268-5b3260b9-423f-476b-b02b-22d278ee4918.pdf",
+    "parca": [
+     {
+      "pid": "p1b20c3w1hhpy4i",
+      "metin": "Without integrated system planning, charging infrastructure costs can escalate rapidly and undermine financial viability.\nOperating and maintenance costs typically amount to 10 percent of vehicle purchase price, with labor accounting for up to half of total OPEX. While e-buses offer energy",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p11wkao31tksb6b",
+      "metin": "As a result, public transport modernization efforts increasingly prioritize clean bus technologies. Battery electric buses (e-buses), with zero tailpipe emissions and lower lifecycle emissions, are emerging as a key option for sustainable urban mobility.\nMany cities in Latin America and the",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p134bmxj2fp3cn",
+      "metin": "e-buses economically viable in an increasing number of public transport systems. The financial case for electrification depends on whether higher upfront investment costs for vehicles and charging infrastructure can be offset by lower operating and maintenance (O&M) costs over the asset lifecycle.",
+      "yer": null,
+      "tur": "pasaj"
+     },
+     {
+      "pid": "p7nni7e1qebe7o",
+      "metin": "E-bus fleet costs increase systematically with vehicle size and show much greater price dispersion than diesel buses. This dispersion is driven by differences in vehicle specifications and quality, which directly affect performance, durability, service life, and lifecycle costs. As a result, e-bus",
+      "yer": null,
+      "tur": "snippet"
+     }
+    ]
+   }
+  ],
+  "butunluk": {
+   "sentetik": false,
+   "talep": [
+    "tablo",
+    "table"
+   ],
+   "donem": [],
+   "yil": [
+    2025,
+    2027,
+    2030
+   ],
+   "seri": [
+    {
+     "id": "s1",
+     "ad": "buses",
+     "tam": "Buses",
+     "birim": "",
+     "metrik": "Buses",
+     "d": [
+      20,
+      55,
+      120
+     ],
+     "donem": [
+      "2025",
+      "2027",
+      "2030"
+     ],
+     "koken": "kullanici",
+     "durum": "kullanici_girdisi",
+     "kaynak": null,
+     "bicim": "markdown"
+    },
+    {
+     "id": "s2",
+     "ad": "co2",
+     "tam": "Annual CO2",
+     "birim": "t",
+     "metrik": "Annual CO2",
+     "d": [
+      1850,
+      4920,
+      10600
+     ],
+     "donem": [
+      "2025",
+      "2027",
+      "2030"
+     ],
+     "koken": "kullanici",
+     "durum": "kullanici_girdisi",
+     "kaynak": null,
+     "bicim": "markdown"
+    },
+    {
+     "id": "s3",
+     "ad": "capex",
+     "tam": "Capex",
+     "birim": "€ m",
+     "metrik": "Capex",
+     "d": [
+      14.2,
+      36.9,
+      78.5
+     ],
+     "donem": [
+      "2025",
+      "2027",
+      "2030"
+     ],
+     "koken": "kullanici",
+     "durum": "kullanici_girdisi",
+     "kaynak": null,
+     "bicim": "markdown"
+    }
+   ],
+   "soyulan": [],
+   "yillik": [
+    2025,
+    2030
+   ],
+   "kaynakIstek": [],
+   "gorselIstek": [
+    "tablo"
+   ],
+   "formul": [],
+   "belirsiz": [],
+   "turev": [],
+   "yasak": [],
+   "yasakSoz": [],
+   "notIz": [],
+   "notSayi": [],
+   "elenen": [
+    {
+     "title": "MTA Zero-Emission Bus Fleet Transition",
+     "site": "mta.info",
+     "neden": "butce",
+     "oncelik": "normal"
+    }
+   ],
+   "deger": [
+    20,
+    1850,
+    14.2,
+    55,
+    4920,
+    36.9,
+    120,
+    10600,
+    78.5
+   ],
+   "tablo": null,
+   "birlesen": [],
+   "cikan": [],
+   "kritikCikan": [],
+   "gundemYok": 0,
+   "fazla": 0
+  }
+ }
+}

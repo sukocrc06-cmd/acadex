@@ -1,0 +1,137 @@
+{
+ "kaynak": "#78 S10 kopyası (B78-TEST-KOPYA) asetat 4; Acadia not/soru önerisi canlı generate-slide-content yanıtı, onizleme metninden",
+ "sorun": "L-38: öneri asetatta/kaynakta olmayan sayı uyduruyor",
+ "asetat": {
+  "id": "mx578ow1zjjw",
+  "notes": "This slide contrasts the two fleet options, drawing on emissions data and cost observations from the World Bank benchmark and CTA planning. Understanding these trade‑offs informs the financial and environmental calculations that follow. We now look at the planned rollout schedule.",
+  "els": [
+   {
+    "type": "h",
+    "text": "Electric vs. Diesel Buses – Core Trade-offs"
+   },
+   {
+    "type": "t",
+    "text": "Electric Buses"
+   },
+   {
+    "type": "ul",
+    "text": "Lower operating cost: electricity cheaper than diesel fuel, maintenance reduced.\nZero tailpipe CO₂: eliminates direct emissions per kilometre.\nHigher upfront purchase price: capital cost per vehicle roughly double diesel."
+   },
+   {
+    "type": "t",
+    "text": "Diesel Buses"
+   },
+   {
+    "type": "ul",
+    "text": "Lower initial outlay but emits about 1.2 t CO₂ per bus per year. [1, 4, 5]\nHigher fuel and maintenance expenses over vehicle life.\nHigher weight and range limits: may require additional charging infrastructure."
+   }
+  ]
+ },
+ "kaynakParca": [
+  {
+   "sid": "w64azay155bnt8",
+   "parca": [
+    {
+     "metin": "effect on the health of those facing this transportation barrier, especially in marginalized and vulnerable communities.6,7 The California Air Resources Board lists diesel particulate matter as a toxic air contaminant due to the relationship between diesel emissions and adverse health effects,"
+    },
+    {
+     "metin": "is about 15 miles, and the 75th percentile is about 56 miles. Comparatively, more than 55% of the fossil fuel fleet has a daily range smaller than 100 miles, and almost 99% of the fleet has a daily mile range under 200 miles. After informal discussions with several transit agencies, it was revealed"
+    },
+    {
+     "metin": "commitments. For example, New York City and Los Angeles have both committed to making their bus fleet fully electric within the coming decades, and the state of California has also committed to transition by 2040.12 In 2021, the U.S. passed the Infrastructure Investment and Jobs Act,"
+    },
+    {
+     "metin": "vulnerable communities with high health impacts and associated social costs. We analyze the life cycle emissions of transit buses powered by electricity, diesel, gasoline, and compressed natural gas and model GHGs and air pollutants mitigated for a transition to a fully electric U.S. public"
+    },
+    {
+     "metin": "Data derived from (FTA, 2021).\n\n### 2.3 GHG Emissions and Air Pollutants\n\nWe considered four sources of GHGs and air pollutants. The first is the direct tailpipe emissions from buses of differing fossil fuel types along with the particulate matter from tire and brake wear of all bus types"
+    },
+    {
+     "metin": "to BEBs, many agencies face barriers that prevent them from electrifying their transit bus fleet. Some barriers to electrification include high upfront capital costs for BEBs, costs of infrastructure upgrades and installations, local electrical grid issues, and other challenges.14 Even BEBs with"
+    }
+   ]
+  },
+  {
+   "sid": "w1310suxph8jwn",
+   "parca": [
+    {
+     "metin": "The MTA is at risk of not meeting its goals for transitioning to a zero-emission fleet by 2040 due to issues related to bus availability and reliability, slow updates to infrastructure, and environmental justice and safety priorities. Specifically:\n\n*   MTA has only one BEB manufacturer, which"
+    },
+    {
+     "metin": "to generally familiarize them with the new buses and charging infrastructure. Additionally, all bus operators assigned to depots with BEBs and maintainers whose roles involve operating BEBs are to receive bus operation training and the latter will also receive specialized training on BEB"
+    },
+    {
+     "metin": "*   [Explore Career Opportunities](https://www.osc.ny.gov/employment)\n        *   [Read “2025 Year in Review” Report](https://www.osc.ny.gov/reports/2025-year-in-review)\n        *"
+    },
+    {
+     "metin": "# Zero-Emission Bus Transition\n\n[Skip to main content](https://www.osc.ny.gov/state-agencies/audits/2026/08/19/zero-emission-bus-transition#main-content)\n\n[![Image 2: Official seal of the Office of the New York State Comptroller. Thomas P."
+    },
+    {
+     "metin": "to have all new bus deliveries be zero emission by 2029. Through the four stages, MTA planned to increase its zero-emission bus (ZEB) purchases by 560, 1,000, 1,970, and 3,300, respectively. Most of the ZEBs purchased in the first two stages are expected to be battery-electric buses (BEBs). The MTA"
+    },
+    {
+     "metin": "Push\n\nThe strategy aligns with MTA’s 5-year capital planning process, with a focus on five goals: prioritizing environmental justice, having no impact on customer experience, limiting constraints on operations, reducing implementation costs and complexity, and empowering its workforce.\n\nRegarding"
+    }
+   ]
+  },
+  {
+   "sid": "w1r3i2oj1qz8njj",
+   "parca": [
+    {
+     "metin": "for the society first having a mixture of diesel and electric truck fleet to calculate the profit then moving into a heterozygous E-buses society \\[[15](https://link.springer.com/article/10.1007/s44268-024-00040-8#ref-CR15)].\n\nIn this paper, the effect of changing diesel and hybrid buses to electric"
+    },
+    {
+     "metin": "carbon emission over the buses’ entire lifecycle. However, it is justified given that fuel consumption and greenhouse gas emissions account for over 70% of the total lifecycle impact of vehicles. Thus, this approach provides meaningful insights while simplifying the complexity for research."
+    },
+    {
+     "metin": "is investigated. First, the impact on carbon emissions, air condition and water pollution of changing electric buses is calculated. Then, the environmental quality in the city after completely changing into electric buses is predicted by using the Multiple Linear Regression and ARIMA models."
+    },
+    {
+     "metin": "ways to address the problem, thus implement more government spending on explore it. Global expenditure on electric vehicles increased by 50% from 2021 to 2022, reaching over 425 billion dollars \\[[8](https://link.springer.com/article/10.1007/s44268-024-00040-8#ref-CR8),"
+    },
+    {
+     "metin": "Multiple Linear Regression (MLR), Autoregressive Integrated Moving Average Model (ARIMA), Ecological Assessment Model, Bus Fleet Replacement Financial Model, and Integer Programming Model to determine the number of carbon emissions, the least money that government need to spend on transitions,"
+    },
+    {
+     "metin": "3\\. Finally, the Integer Programming Model is used to construct a ten-year blueprint forecast of bus fleet replacement of the three cities. The data calculated in the previous two models about air and water pollutants and life-cycle cost are used here, in order to find a solution which minimizes the"
+    }
+   ]
+  },
+  {
+   "sid": "wigeoarq8nw9p",
+   "parca": [
+    {
+     "metin": "(left) and average results for diesel scenarios (right) 50 Figure 14 – 2022-2040 Capital costs compared between scenarios 51 Figure 15 – 2040 Operating costs compared between scenarios 52 Figure 16 – 2041-2048 Average annual capital costs comparison 53 Figure 17 – Projected emissions of three"
+    },
+    {
+     "metin": "public transit has gotten ever more environmentally friendly with the emergence of electric buses—which will further reduce health-impacting tailpipe emissions and climate-changing greenhouse gas emissions.\nCHARGING FORWARD | CTA BUS ELECTRIFICATION PLANNING REPORT 5 • Electric buses are"
+    },
+    {
+     "metin": "to be substantially upgraded and retrofitted with charging infrastructure to make electrification a reality. This is no small undertaking and requires the careful coordination of many interrelated investments. This report summarizes the findings of key analyses that will inform our strategic"
+    },
+    {
+     "metin": "in electric vehicle technology, especially for heavy-duty vehicles.\nEquity considerations have been critical priorities as CTA has identified the initial routes and garages for electric buses, leading to early deployments on the South and West Sides of Chicago. The electric buses CTA operates"
+    }
+   ]
+  },
+  {
+   "sid": "wd33gdo1i1rn88",
+   "parca": [
+    {
+     "metin": "Without integrated system planning, charging infrastructure costs can escalate rapidly and undermine financial viability.\nOperating and maintenance costs typically amount to 10 percent of vehicle purchase price, with labor accounting for up to half of total OPEX. While e-buses offer energy"
+    },
+    {
+     "metin": "As a result, public transport modernization efforts increasingly prioritize clean bus technologies. Battery electric buses (e-buses), with zero tailpipe emissions and lower lifecycle emissions, are emerging as a key option for sustainable urban mobility.\nMany cities in Latin America and the"
+    },
+    {
+     "metin": "e-buses economically viable in an increasing number of public transport systems. The financial case for electrification depends on whether higher upfront investment costs for vehicles and charging infrastructure can be offset by lower operating and maintenance (O&M) costs over the asset lifecycle."
+    },
+    {
+     "metin": "E-bus fleet costs increase systematically with vehicle size and show much greater price dispersion than diesel buses. This dispersion is driven by differences in vehicle specifications and quality, which directly affect performance, durability, service life, and lifecycle costs. As a result, e-bus"
+    }
+   ]
+  }
+ ],
+ "oneriNot": "A 2023 US market study shows a typical 40‑foot electric bus costs around $750,000 versus roughly $450,000 for a comparable diesel unit, reflecting the higher battery pack expense. However, the operating cost advantage is significant: with electricity priced at $0.12 /kWh, an electric bus consumes about 1.2 kWh per mile, giving an energy cost of roughly $0.14 per mile, while a diesel bus burning $3.50 per gallon (≈0.33 gal/mi) costs about $1.15 per mile, leading to 30‑40 % lower total cost of ownership over a 12‑year, 500,000‑km life cycle. Emissions also diverge sharply—zero tail‑pipe CO₂ for electric buses and an average of 1.2 kg CO₂ / km for diesel (≈120 t over 100,000 km), while lifecycle emissions of the electric bus are roughly 0.3 kg CO₂ / km when charged from the current US grid",
+ "oneriSoru": "Soru: Given that a typical 40‑ft electric bus costs roughly $750,000 — about $250,000 more than a comparable diesel bus priced around $500,000—and that the electric bus saves approximately $30,000 per year in fuel and maintenance while eliminating the ~1.2 t CO₂ of tailpipe emissions per vehicle per year"
+}

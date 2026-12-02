@@ -38,7 +38,7 @@ test('A1 kunyeBoy: yazı hazır değilse ölçmez; yalnız taşarsa uzar (ceil +
 });
 
 test('A2 TEXT_OVERFLOW zayıflamadı: overflows aynı, künyeler denetimden muaf değil', () => {
-  assert.match(ink, /var overflows = function \(e, sl\) \{ var h = measureH\(e, sl\); return h > 0 && h > e\.h \+ 3; \};/);
+  assert.match(ink, /var overflows = function \(e, sl\) \{ var h = measureH\(e, sl\); return \(h > 0 && h > e\.h \+ 3\) \|\| kiriliyor\(e, sl\); \};/);      /* #79 L-30: yalnız genişler (kırılan tek parça etiket) */
   assert.match(ink, /if \(\(e\.type === 'ul' \|\| e\.type === 't' \|\| e\.type === 'h'\) && e\.text && overflows\(e, s\)\) add\('TEXT_OVERFLOW', null, n, e\.id\);/);
   const tt = cut('  var teknikGeo = function', '  var teknikQA = function'), sat = tt.split('\n').filter((l) => /TEXT_OVERFLOW/.test(l));
   assert.equal(sat.length, 1); assert.ok(!/creditId|kunye|kun\[/.test(sat[0]), 'teknik denetim künyeyi ayırmamalı');

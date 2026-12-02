@@ -418,7 +418,8 @@ test('R2 yeniden yükleme (JSON gidiş-dönüşü, yeni bellek): aynı bulgu kü
   await C.sonQa(false); const once = imzaB(C, d), imza = C.fqImza(d); assert.equal(once.length, 3);
   const d2 = JSON.parse(JSON.stringify(d)), C2 = kurIstemci({ deck: d2, fn: async () => { throw new Error('yüklemede çağrı yok'); }, anahtar: anahtarGercek });
   assert.equal(C2.fqTaze(d2), null, 'yeni oturumda tam sonuç yok'); assert.deepEqual(imzaB(C2, d2), once, 'kayıtlı özet aynı bulguları verir'); assert.equal(C2.fqImza(d2), imza, 'kapı önbellek imzası aynı');
-  assert.ok(C2.sonQaBulgu(d2).every((z) => z.why === ''), 'açıklama kaydedilmedi, yüklemede de yok'); assert.match(C2.sonQaBolum(), /data-fq-durum="kayitli"/);
+  /* #79 L-32: modelin açıklaması/kanıtı yine kaydedilmez ve yüklemede gelmez; boş gerekçe yerine "kayıtta tutulmaz" + nasıl alınacağı yazılır */
+  assert.ok(C2.sonQaBulgu(d2).every((z) => z.kayitli === true && /^gerekçe kayıtta tutulmaz/.test(z.why) && !/ACIKLAMA|KANIT-METNI|EYLEM-METNI/.test(z.why)), 'açıklama kaydedilmedi, yüklemede de yok; gerekçenin neden olmadığı söylenir'); assert.match(C2.sonQaBolum(), /data-fq-durum="kayitli"/);
   d2.slides[1].els[0].text = 'Satış 2025'; assert.deepEqual(C2.sonQaBulgu(d2), [], 'görünüm değişti'); assert.equal(C2.fqImza(d2), ''); assert.doesNotMatch(C2.sonQaBolum(), /data-fq-durum="kayitli"/);
   d2.slides[1].els[0].text = 'Satış 2024'; assert.deepEqual(imzaB(C2, d2), once, 'geri alınınca geçerli');
   d2.butunluk.talep.push('hipotez'); assert.deepEqual(C2.sonQaBulgu(d2), [], 'istenen bölüm değişti'); d2.butunluk.talep.pop();

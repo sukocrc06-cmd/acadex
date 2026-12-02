@@ -1,0 +1,278 @@
+{
+ "_aciklama": "#79 L-03/L-21/L-25/L-26: #78 benchmark S10 (EN) ve S03 (TR) gerçek notu + ilgili asetatların metni/notu (kimlikler yeniden adlandırıldı). Kaynak: ACADEX_78_LIVE_10_PRESENTATION_BENCHMARK.zip",
+ "S10": {
+  "not": "Table (mixed units):\n| Year | Buses | Annual CO2 (t) | Capex (€ m) |\n|---|---|---|---|\n| 2025 | 20 | 1,850 | 14.2 |\n| 2027 | 55 | 4,920 | 36.9 |\n| 2030 | 120 | 10,600 | 78.5 |\nDo not chart CO2 and capex on the same axis. Include a sensitivity slide.",
+  "deste": {
+   "lang": "en",
+   "slides": [
+    {
+     "id": "s6",
+     "no": 6,
+     "lay": "list",
+     "notes": "The chart isolates CO₂ so the audience can see the environmental impact without mixing financial data. Next, we examine the capital costs.",
+     "els": [
+      {
+       "id": "s6e0",
+       "type": "h",
+       "text": "Projected CO₂ Reductions by Year (t)"
+      },
+      {
+       "id": "s6e1",
+       "type": "t",
+       "text": "2025"
+      },
+      {
+       "id": "s6e2",
+       "type": "t",
+       "text": "1,850 t CO₂ avoided with 20 electric buses."
+      },
+      {
+       "id": "s6e3",
+       "type": "t",
+       "text": "2027"
+      },
+      {
+       "id": "s6e4",
+       "type": "t",
+       "text": "4,920 t CO₂ avoided as fleet grows to 55 buses."
+      },
+      {
+       "id": "s6e5",
+       "type": "t",
+       "text": "2030"
+      },
+      {
+       "id": "s6e6",
+       "type": "t",
+       "text": "10,600 t CO₂ avoided at full 120-bus deployment."
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "no": 7,
+     "lay": "list",
+     "notes": "The numbers on this slide show the cumulative CO₂ savings we expect as we add more electric buses over the next decade. By 2025, the fleet will have cut emissions by 1,850 tonnes. The jump to 4,920 tonnes in 2027 reflects the addition of several more vehicles, and by 2030 the total reduction reaches 10,600 tonnes, illustrating a clear, accelerating trend in environmental benefit.",
+     "els": [
+      {
+       "id": "s7e0",
+       "type": "h",
+       "text": "Projected CO₂ Reductions by Year (t) (continued)"
+      },
+      {
+       "id": "s7e1",
+       "type": "h",
+       "text": "01"
+      },
+      {
+       "id": "s7e2",
+       "type": "t",
+       "text": "2025: 1850 t"
+      },
+      {
+       "id": "s7e3",
+       "type": "h",
+       "text": "02"
+      },
+      {
+       "id": "s7e4",
+       "type": "t",
+       "text": "2027: 4920 t"
+      },
+      {
+       "id": "s7e5",
+       "type": "h",
+       "text": "03"
+      },
+      {
+       "id": "s7e6",
+       "type": "t",
+       "text": "2030: 10600 t"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "no": 8,
+     "lay": "chart",
+     "notes": "Here we see the capital costs that accompany each phase of the transition. In 2025, the investment of 14.2 million euros covers the purchase of 20 buses and the necessary charging infrastructure. The figure rises to 36.9 million euros in 2027 and further to 78.5 million euros by 2030, matching the larger fleet size and expanded infrastructure required for the projected emissions reductions.",
+     "els": [
+      {
+       "id": "s8e0",
+       "type": "h",
+       "text": "Capital Expenditure Required (€ million)"
+      },
+      {
+       "id": "s8e1",
+       "type": "chart",
+       "chart": {
+        "type": "bar",
+        "labels": [
+         "2025",
+         "2027",
+         "2030"
+        ],
+        "data": [
+         14.2,
+         36.9,
+         78.5
+        ],
+        "unit": "€ million",
+        "kaynak": "kullanici"
+       }
+      },
+      {
+       "id": "s8e2",
+       "type": "t",
+       "text": "2025: € 14.2 m for 20 buses and charging infrastructure."
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "no": 9,
+     "lay": "table",
+     "notes": "The table consolidates the key quantitative targets for the transition, matching the user’s exact format and units. It serves as a reference for decision‑makers when comparing budget cycles and emission outcomes. The following slide explores how sensitive these outcomes are to key assumptions.",
+     "els": [
+      {
+       "id": "s9e0",
+       "type": "h",
+       "text": "Combined Projection Table (Year Buses CO₂ t Capex € m)"
+      },
+      {
+       "id": "s9e1",
+       "type": "table",
+       "table": {
+        "headers": [
+         "Year",
+         "Buses",
+         "Annual CO₂ (t)",
+         "Capex (€ m)"
+        ],
+        "rows": [
+         [
+          "2025",
+          "20",
+          "1,850",
+          "14.2"
+         ],
+         [
+          "2027",
+          "55",
+          "4,920",
+          "36.9"
+         ],
+         [
+          "2030",
+          "120",
+          "10,600",
+          "78.5"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "no": 13,
+     "lay": "list",
+     "notes": "These three points synthesize the evidence presented: the emissions advantage, the capital commitment with its sensitivities, and the operational risks drawn from real‑world pilots. They directly answer the executives’ need to decide on the transition strategy.",
+     "els": [
+      {
+       "id": "s13e0",
+       "type": "h",
+       "text": "Key Takeaways for Decision-Makers"
+      },
+      {
+       "id": "s13e1",
+       "type": "t",
+       "text": "Environmental impact"
+      },
+      {
+       "id": "s13e2",
+       "type": "t",
+       "text": "Full 120-bus fleet cuts annual CO₂ by about 10,600 t, a clear climate benefit."
+      },
+      {
+       "id": "s13e3",
+       "type": "t",
+       "text": "Financial outlook"
+      },
+      {
+       "id": "s13e4",
+       "type": "t",
+       "text": "€ 78.5 m capex required; sensitivity analysis shows modest cost swings with fuel-price changes. [1, 2, 3]"
+      },
+      {
+       "id": "s13e5",
+       "type": "t",
+       "text": "Risk management"
+      },
+      {
+       "id": "s13e6",
+       "type": "t",
+       "text": "Incorporate reliability buffers and flexible timelines to avoid service gaps."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "S03": {
+  "not": "2024 gerçekleşen 18,4 milyon TL, 2025 hedef 21 milyon TL, 2026 hedef 24,5 milyon TL. 2024'ü hedef diye yazma.",
+  "deste": {
+   "lang": "tr",
+   "slides": [
+    {
+     "id": "s3",
+     "no": 3,
+     "lay": "list",
+     "notes": "Bu artış, otomasyonun ölçeklenebilirliği ve beklenen ROI'yi desteklemek için planlanan teknoloji ve süreç genişletmelerine dayanıyor. Bir sonraki slaytta hangi teknolojilerin seçileceği incelenecek.",
+     "els": [
+      {
+       "id": "s3e0",
+       "type": "h",
+       "text": "Yatırım Planlaması: 2024-2026 Maliyet ve Hedefler"
+      },
+      {
+       "id": "s3e1",
+       "type": "h",
+       "text": "01"
+      },
+      {
+       "id": "s3e2",
+       "type": "t",
+       "text": "18,4 milyon TL — 2024 gerçekleşen yatırım"
+      },
+      {
+       "id": "s3e3",
+       "type": "h",
+       "text": "02"
+      },
+      {
+       "id": "s3e4",
+       "type": "t",
+       "text": "21 milyon TL — 2025 hedef"
+      },
+      {
+       "id": "s3e5",
+       "type": "h",
+       "text": "03"
+      },
+      {
+       "id": "s3e6",
+       "type": "t",
+       "text": "24,5 milyon TL — 2026 hedef"
+      },
+      {
+       "id": "s3e7",
+       "type": "t",
+       "text": "Fotoğraf: Maxim Hopman / Unsplash · Unsplash License"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

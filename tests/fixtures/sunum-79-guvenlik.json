@@ -1,0 +1,164 @@
+{
+ "kaynak": "#78 benchmark S07-EGITIM-TR (canlı v78, 01.12.2026): asetat 4 + not + destedeki bütün kaynak parçaları; değişiklik yok",
+ "not": "Adım adım süreç, haftalık 3 günlük uygulama planı (Pazartesi/Çarşamba/Cuma) ve bir öz değerlendirme listesi olsun.",
+ "konu": "Lise kimya laboratuvarında güvenli çalışma süreci (9. sınıf)",
+ "deste": {
+  "lang": "tr",
+  "title": "Lise kimya laboratuvarında güvenli çalışma süreci (9. sınıf)",
+  "kaynaklar": [
+   {
+    "sid": "w1ry09ruu1yckq",
+    "n": 1,
+    "tur": "web",
+    "parca": [
+     {
+      "pid": "p103zoyjda5599",
+      "metin": "Bölümü · Laboratuvar Güvenliği El Kitabı 2 01 Genel İlkeler ve Organizasyon Temel ilkeler, kazaların nedenleri, sorumlular, formlar 02 Kişisel Koruyucu Donanım Kontrol hiyerarşisi, göz, solunum, eldiven seçimi 03 Temel Laboratuvar Kuralları Davranış, çalışma ve kimyasal kullanım kuralları 04"
+     },
+     {
+      "pid": "pfz85vuzzbvv8",
+      "metin": "güvenlik kurallarını \"acemiler için\" sanmak.\nOlumsuz fiziksel koşullar Yetersiz alet ve donanım; havalandırma, aydınlatma, ısıtma, temizlik ve düzenin yetersiz olması.\nO RG A N İZ AS Y O N Laboratuvar güvenliği ve atık yönetimi organizasyonu BUÜ Ziraat Fakültesi · Gıda Mühendisliği Bölümü ·"
+     },
+     {
+      "pid": "p1vrzlke1uequnk",
+      "metin": "BURSA ULUDAĞ ÜNİVERSİTESİ ZİRAAT FAKÜLTESİ GIDA MÜHENDİSLİĞİ BÖLÜMÜ Laboratuvar Güvenliği El Kitabı Kimyasal, mikrobiyolojik ve fiziksel tehlikelere karşı temel kurallar, depolama ve atık yönetimi, acil durum ve ilk yardım rehberi B U E L K İT A B I H A K K I N D A İçindekiler BUÜ Ziraat Fakültesi ·"
+     },
+     {
+      "pid": "pne7emk1xbdyc0",
+      "metin": "Laboratuvar Laboratuvar sorumlusu Görevli araştırma görevlileri Telefon Genel Sorumlu Prof. Dr. Bige KARAMAN Doç. Dr. Gülşah ÖZCAN SİNİR — 0224 294 15 04 0224 294 14 94 Mikrobiyoloji Laboratuvarı Prof. Dr. Ayşegül KUMRAL Arş. Gör. Mehmet DİLMENLER · Yağmur Eda ÖZBEK 0224 294 15 03 Hazırlık"
+     },
+     {
+      "pid": "p1ypbujfosrabf",
+      "metin": "Çeker ocak, biyogüvenlik kabini, havalandırma kullanmak İdari kontroller Talimatlar, eğitim, formlar, çalışma izni Kişisel koruyucu donanım Gözlük, önlük, eldiven, maske kullanmak En etkili ▲ ▼En az etkili K İŞ İS E L K O R U Y U C U D O N AN I M Göz ve yüz koruması BUÜ Ziraat Fakültesi ·"
+     },
+     {
+      "pid": "paeyzzv1cd5e89",
+      "metin": "eldiven seçimi 03 Temel Laboratuvar Kuralları Davranış, çalışma ve kimyasal kullanım kuralları 04 Kimyasal Güvenliği GHS, NFPA, GBF, özel kimyasallar, uyumsuzluk, depolama 05 Mikrobiyolojik Güvenlik Biyogüvenlik seviyeleri, kabinler, otoklav, mikotoksinler 06 Cam Malzeme ve Cihazlar Cam, çeker"
+     }
+    ]
+   },
+   {
+    "sid": "w4ndb4gf80xve",
+    "n": 2,
+    "tur": "web",
+    "parca": [
+     {
+      "pid": "p8trna63hkfcs",
+      "metin": "risk yönetimi ile insan ve çevre güvenliğinin sağlanması için kontrol önlemleri alınmalıdır. Kontrol önlemleri içerisinde mühendislik, kişisel koruyucu donanım ve yönetsel kontroller bulunmalıdır.\nBu kitap, laboratuvarlarda yürütülen kimyasal ve mikrobiyolojik analiz hizmetleri sırasında"
+     },
+     {
+      "pid": "p1hbodo3gvsugf",
+      "metin": "ve Besiyeri Kullanımı: 1. Tüm kimyasal maddelerin/besiyerlerin (atıklar dahil) üzerinde etiket bulunmalı ve bu kimyasal maddeler kullanılırken etiketlerin deforme olmamasına dikkat edilmelidir.\n2. Laboratuvarlar kendi kullandıkları kimyasal maddelerine/besiyerlerine ait SDS’leri laboratuvarlarında"
+     },
+     {
+      "pid": "p1pi8ut31g2bxcn",
+      "metin": "çalışmada emeği geçen herkese teşekkür eder, kitabın okuyanlara yararlı olmasını dilerim.\nProf. Dr. Emine ALP MEŞE Bakan Yardımcısı ii ACİL DURUM TELEFONLARI 110 İTFAİYE 112 ACİL YARDIM (AMBULANS) 114 ULUSAL ZEHİR DANIŞMA (UZEM) 155 POLİS İMDAT 172 TÜRKİYE ATOM ENERJİSİ KURUMU 184 SAĞLIK DANIŞMA 187"
+     }
+    ]
+   },
+   {
+    "sid": "w1lwlnj98gh63p",
+    "n": 3,
+    "tur": "web",
+    "parca": [
+     {
+      "pid": "p1hq1h5sc50nyc",
+      "metin": "saptanması açısından da önemlidir. Kimyasal maddeler kullanılmadan önce güvenlik bilgi formları Material Safety Data Sheet, MSDS) dikkatle incelenerek zararları hakkında bilgi edinilmeli ve bu uyarılara uygun koşullarda deneysel çalışmalar yürütülmelidir. Güvenlik Bilgi Formları her kimyasal"
+     },
+     {
+      "pid": "plf5dkm15bu76c",
+      "metin": "kimyasallarla çeker ocakta çalışırken tüm cihazların elektrik bağlantısı\n\nönceden yapılmalıdır.\n\n17. Elektrikli aletlerin elektrik bağlantısı yapılırken ellerin tamamen kuru olmasına dikkat edilmelidir.\n18. Kullanımı tam olarak bilinmeyen cihazlar kesinlikle kullanılmamalıdır.\n### BİYOLOJİK"
+     }
+    ]
+   },
+   {
+    "sid": "wvnlz3f1nygft5",
+    "n": 4,
+    "tur": "web",
+    "parca": [
+     {
+      "pid": "pc5jn611t2ixrp",
+      "metin": "# KİMYA LABORATUVARI GÜVENLİK KURALLARI\n\n## İTÜ KİMYA BÖLÜMÜ-2013\n\nVersiyon: 12.05.2018\n\n### Önemli telefon numaraları\n\n|Dekanlık|: 285 3340|\n|---|---|\n|Fakülte Sekreteri|: 285 3431|\n|Bina İdare amiri|: 285 3321|\n|Bina Güvenlik|: 285 3975|\n|Kimya Bölüm sekreteri|: 285 3233|\n|İTÜ Ambulans|: 285 3904|"
+     },
+     {
+      "pid": "p1ifb2u8gc61ec",
+      "metin": "dikkatsizliğinden doğacak kazayı önlemeye yetmeyeceği asla unutulmamalıdır. Temel laboratuvar güvenlik kurallarını öğrenilmesinin yanısıra kimyasallar ile güvenli şekilde nasıl çalışılacağı konusunda bilgi gerekir. Birçok kimyasalın yanıcı, zehirli, tahriş edici veya patlayıcı olduğu,"
+     },
+     {
+      "pid": "p1kms4iq1a01zfq",
+      "metin": "güvenlik planı, acil durum planı hakkında yetkililer tarafından bilgilendirileceksiniz. Sizlere yangın tüplerinin, yangın battaniyesinin, göz yıkama şişeleri ve istasyonlarının, güvenlik duşunun, kimyasal güvenlik bilgi formlarının yeri ve nasıl kullanılacağı gösterilecektir.\n\nElinizde bulunan"
+     },
+     {
+      "pid": "p1qbmzep87cmil",
+      "metin": "### Laboratuvarlarda öncelikli ve kesinlikle uyulması gerekli kurallar\n\n1. Kimya Laboratuvarlarına, özel koruma gözlüğü ve laboratuvar önlüğü olmadan girilmemeli ve sürekli olarak kullanılmalıdır. Tehlikeli deneyler için de ayrıca maske kullanılmalıdır.\n2. Laboratuvara giren öğrenciler"
+     },
+     {
+      "pid": "p1bmcxqgqjd3ym",
+      "metin": "kolay parlayıcıdır.\n\n|Sağlığa Zararlılık|Yanıcılık|Reaktivite|\n|---|---|---|\n|4. Çok sınırlı temasta bile ölüme neden olabilir veya acil tıbbi müdahaleye rağmen artan düzeyde zarar meydana getirir. Bu maddelere özel koruyucu ekipman İle yaklaşılmalıdır. Materyal sıradan kauçuk koruyucu giysilerin"
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "id": "k",
+    "lay": "cover",
+    "notes": "",
+    "els": []
+   },
+   {
+    "id": "b",
+    "lay": "list",
+    "notes": "",
+    "els": []
+   },
+   {
+    "id": "c",
+    "lay": "time",
+    "notes": "",
+    "els": []
+   },
+   {
+    "id": "mx536q71tnb9",
+    "lay": "table",
+    "notes": "Kimyasal güvenlik, MSDS’nin incelenmesiyle risklerin anlaşılmasıyla başlar. Etiketleme, GHS ve NFPA sınıflandırmasıyla kimyasalın tehlike seviyesini gösterir. Depolamada, uyumlu kimyasallar aynı dolapta, uyumsuz olanlar ayrı dolapta tutulmalıdır. Bu düzen, yanlış karışım riskini azaltır ve laboratuvar güvenliğini artırır.",
+    "els": [
+     {
+      "id": "e0",
+      "type": "h",
+      "text": "Güvenlik Ekipmanları ve Laboratuvar Düzeni"
+     },
+     {
+      "id": "e1",
+      "type": "table",
+      "table": {
+       "headers": [
+        "Ekipman",
+        "Kullanım Şekli"
+       ],
+       "rows": [
+        [
+         "Göz yıkama istasyonu",
+         "Kimyasal temasında 15 saniye akıtma"
+        ],
+        [
+         "Koruyucu gözlük",
+         "Tüm deneylerde takma"
+        ],
+        [
+         "Laboratuvar önlüğü",
+         "Kimyasal sıçramalarına karşı koruma"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "type": "t",
+      "text": "Kaynak: [1, 4]"
+     }
+    ]
+   }
+  ]
+ }
+}

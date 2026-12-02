@@ -474,7 +474,8 @@ const yazim = (t: string, lang: string): string => {
   const x = String(t || "").replace(/[\u2010\u2011]/g, "-").replace(/\b((?:19|20)\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/g, (_m, y, m, d) => `${+d} ${ay[+m - 1]} ${y}`);
   /* "~2x 2025 level" → "about 2 times the 2025 level" (25.11.2026, EV destesi) */
   const y = x.replace(/~\s*(?=\d)/g, lang === "en" ? "about " : "yaklaşık ").replace(/(\d+(?:[.,]\d+)?)\s*[x×]\s*((?:19|20)\d{2})\b/g, (_m, n, yil) => lang === "en" ? `${n} times the ${yil}` : `${yil} düzeyinin ${n} katı`);
-  return lang === "en" ? y : trDec(y).replace(/(?<![\d%.,-])(\d+(?:,\d+)?(?:\s?[-–]\s?\d+(?:,\d+)?)?)\s?%(?!\s?\d)/g, "%$1");
+  /* #79 L-35: İngilizcede yüzde bitişik ("60 %" → "60%", "± 20 %" → "±20%"); Türkçe kuralı aşağıda, değişmedi */
+  return lang === "en" ? y.replace(/±\s+(?=\d)/g, "±").replace(/(\d)[ \u00a0\u202f]+%/g, "$1%") : trDec(y).replace(/(?<![\d%.,-])(\d+(?:,\d+)?(?:\s?[-–]\s?\d+(?:,\d+)?)?)\s?%(?!\s?\d)/g, "%$1");
 };
 const trDec = (t: string) => String(t || "").replace(/(?<![\d.,])(\d+)\.(\d{1,2})(?!\d|\.\d)/g, "$1,$2");
 
@@ -512,12 +513,13 @@ const yearOf = (d: string) => { const m = String(d || "").match(/(19|20)\d{2}/);
    (%20 ve ayraçlar kalır, adres tek parça kalır); çözülen parça boşluk/denetim/yön değiştirici içerirse kodlu kalır.
    İstemcideki adresOku bunun birebir kopyasıdır (PPTX bağlantısı hedefi yine kayıttaki ham adres): biri değişirse öteki de. */
 const adresOku = (u: string) => String(u || "").replace(/(?:%[C-F][0-9A-F](?:%[89AB][0-9A-F]){1,3})+/gi, (m) => { try { const d = decodeURIComponent(m); return [].some.call(d, (h: string) => { const c = h.charCodeAt(0); return c <= 32 || (c >= 127 && c <= 159) || (c >= 8203 && c <= 8207) || (c >= 8234 && c <= 8238) || (c >= 8294 && c <= 8297); }) ? m : d; } catch { return m; } });
+/* #79 L-34: PDF başlığı satır sonlu gelir ("Electrification\nof Transit Buses…"); kaynakça bir madde = bir satır */
 const apa = (s: Src, lang: string, accessed: string) => {
-  const site = s.site || hostOf(s.url);
+  const site = s.site || hostOf(s.url), baslik = String(s.title || "").replace(/\s+/g, " ").trim();
   const y = yearOf(s.date) || (lang === "en" ? "n.d." : "t.y.");
   return lang === "en"
-    ? `${site}. (${y}). ${s.title}. Retrieved ${accessed}, from ${adresOku(s.url)}`
-    : `${site}. (${y}). ${s.title}. Erişim tarihi: ${accessed}. ${adresOku(s.url)}`;
+    ? `${site}. (${y}). ${baslik}. Retrieved ${accessed}, from ${adresOku(s.url)}`
+    : `${site}. (${y}). ${baslik}. Erişim tarihi: ${accessed}. ${adresOku(s.url)}`;
 };
 
 /* Canlı deste (14.11.2026): notlar "Kaynak1 ve 3'e göre", "(Kaynak1,5)"
@@ -527,6 +529,9 @@ const cleanNote = (t: string) => String(t || "")
   .replace(/according to\s+sources?\s*\d+(?:\s*(?:,|and|&)\s*\d+)*\s*,?\s*/gi, "")
   .replace(/\(\s*(?:Kaynak(?:lar)?|Sources?)\s*\d+(?:\s*(?:,|ve|and|&)\s*\d+)*\s*\)/gi, "")
   .replace(/(?:Kaynak(?:lar)?|Sources?)\s*\d+(?:\s*(?:,|ve|and|&)\s*\d+)*\s*['’]?\s*(?:[a-zçğıöşü]{1,4}\s+göre|according to)?\s*,?/gi, "")
+  /* #79 L-34: atıf cümlenin öğesiyse ("described in [3], we test", "[2]'de açıklanan") silinince yüklem askıda kalıyordu (S10 not 10: "described in we test"): yerine "the source" / "kaynakta" yazılır; yeni olgu yok */
+  .replace(/\b(in|by|from|see|of|per)\s+\[\s*\d+(?:\s*,\s*\d+)*\s*\]/gi, (m, p) => `${p} the source`)
+  .replace(/\[\s*\d+(?:\s*,\s*\d+)*\s*\]['’]?(?:[td][ae]n|[ye]?[ae]\s+göre|[td][ae])(?![a-zçğıöşü])/gi, (m) => /göre$/i.test(m) ? "kaynağa göre" : /n$/i.test(m) ? "kaynaktan" : "kaynakta")
   .replace(/\[\s*\d+(?:\s*,\s*\d+)*\s*\]/g, "")
   // "Bu söz, bilimup.com'da tam olarak bu ifadeyle yer alıyor": site adı anan cümle söylenmez.
   .split(/(?<=[.!?])\s+/).filter((c) => !/\b[a-z0-9-]+\.(?:com|org|net|edu|gov|info|co)(?:\.[a-z]{2})?\b/i.test(c)).join(" ")
@@ -600,6 +605,26 @@ const noteFit = (s: any, lang: string): string => {
   let t = (k.length ? k : c).join(" ");
   if (lang !== "en") t = t.replace(/\bslide(?:['’](\p{L}+))?(?!\p{L})/giu, (m: string, e?: string) => (/^S/.test(m) ? "Slayt" : "slayt") + String(e || "").toLocaleLowerCase("tr").replace(/^y/, "").replace(/^d/, "t").replace(/e/g, "a").replace(/i/g, "ı"));
   return t;
+};
+/* #79 L-11: not komşu asetatı anlatıyor mu (istemci `nsBulgu` ile aynı ölçüt: NS_DUR/NS_KOPRU/kök 5/
+   seyrek sözcük ağırlığı; yalnız bitişik içerik asetatı, ≥3 kat ve ≥5 puan). #78 S07'de 4. asetatın notu
+   5.yi, 5.ninki 6.yı anlatıyordu; not uzatma da modelin döndürdüğü `i`ye sınamadan yazıyordu.
+   Biri değişirse öteki de (test L11-K). */
+const NS_DUR = /^(?:için|olarak|ancak|daha|kadar|gibi|veya|olan|bunu|şunu|bütün|this|that|with|from|which|their|there|these|those|about|into|have|been|also|will|more|most|such|than|then|when|where|what|while|after|before|slide|slayt|asetat)$/;
+const NS_KOPRU = /(?:sıradaki|sonraki\s+(?:asetat|slayt|bölüm)|şimdi\s+\p{L}+\s+(?:bakalım|geçelim)|geçelim|bakalım|geçiyoruz|bakıyoruz|next\s+slide|the\s+next|\bnext[,:]|we\s+(?:now\s+)?(?:look|turn|move)|we\s+now|now\s+(?:we|let)|let['’]s\s+(?:look|turn|move)|turn\s+to|move\s+(?:on|to))/iu;
+const nsKok = (t: string): string[] => (String(t || "").toLocaleLowerCase("tr").match(/[\p{L}]{4,}/gu) || []).filter((w) => !NS_DUR.test(w)).map((w) => w.slice(0, 5));
+const nsYazi = (s: any): string => [s.title, ...(s.bullets || []), ...(s.heads || []), ...(s.stats || []).map((x: any) => `${x.value} ${x.label}`),
+  ...(s.table ? [...(s.table.headers || []), ...(s.table.rows || []).flat()] : []), ...(s.chart ? [s.chart.title || "", s.chart.unit || "", ...(s.chart.labels || [])] : [])].map(String).join(" ");
+/* i. asetatın notu (ya da verilen not) bitişik bir asetata kendisinden açıkça daha çok uyuyorsa true */
+const notKomsu = (slides: any[], i: number, not?: string): boolean => {
+  if (slides.length < 2) return false;
+  const S = slides.map((s: any) => new Set(nsKok(nsYazi(s)))), df: Record<string, number> = {};
+  S.forEach((o) => o.forEach((w) => { df[w] = (df[w] || 0) + 1; }));
+  const nt = String(not ?? slides[i]?.notes ?? "").split(/(?<=[.!?])\s+/).filter((c) => c.trim() && !NS_KOPRU.test(c)).join(" ");
+  const T = [...new Set(nsKok(nt))]; if (!T.length) return false;
+  const sk = (o: Set<string>) => T.reduce((v, w) => v + (o.has(w) ? 1 / df[w] : 0), 0);
+  const oz = sk(S[i]), b = Math.max(i > 0 ? sk(S[i - 1]) : 0, i + 1 < S.length ? sk(S[i + 1]) : 0);
+  return b >= oz * 3 && b - oz >= 5;
 };
 /* Aynı cümle her notun sonuna eklenmez: "Etkili ders çalışma" destesinde
    (14.11.2026) üç not "…zaman yönetimi ve aktif öğrenme teknikleriyle
@@ -738,6 +763,41 @@ const urProfil = (p: any): Record<string, string> | null => {
   if (!p || typeof p !== "object" || Array.isArray(p)) return null; const o: Record<string, string> = {};
   for (const k of Object.keys(SD_PROFIL)) if (SD_PROFIL[k].includes(String(p[k]))) o[k] = String(p[k]);
   return Object.keys(o).length ? o : null;
+};
+/* #79 (L-06/09): istemci notun hesabını kendisi yapar (hzKur: açık ifade, NRR/GRR, dönem büyümesi) ve yalnız sonucu yollar.
+   Model hesaplamaz, kopyalar: "%? (hesaplama gerektirir)" ve tahmini "%2-3 büyüme" (#78 S05/S06) bu yüzden çıkıyordu.
+   Yalnız talimat varken; ≤4 kalem, ≤12 dönem, sayı ya da null; ad/formül/dönem temizlenir. Sayılar kullanıcı verisi
+   sayılır (userIdx), kaynak iddiası değil. */
+type UrHesap = { ad: string; f: string; birim: string; istek: number; donem: string[]; d: (number | null)[] };
+const urHesap = (x: any, talimat: string): UrHesap[] => !talimat || !Array.isArray(x) ? [] : x.slice(0, 4).map((h: any) => {
+  const t = (v: any, n: number) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f<>`]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "";
+  const donem = Array.isArray(h?.donem) ? h.donem.slice(0, 12).map((v: any) => t(v, 16)) : [];
+  const d = Array.isArray(h?.d) ? h.d.slice(0, donem.length).map((v: any) => typeof v === "number" && isFinite(v) ? Math.round(v * 100) / 100 : null) : [];
+  return { ad: t(h?.ad, 40), f: t(h?.f, 160), birim: h?.birim === "%" ? "%" : "", istek: h?.istek ? 1 : 0, donem, d };
+}).filter((h: UrHesap) => (h.ad || h.f) && h.d.some((v) => v !== null));
+const urHesapSatir = (H: UrHesap[], lang: string): string => !H.length ? "" : "\nUSER CALCULATIONS (computed by the app from USER DATA; copy these exact values and labels wherever the slide states them, never write '?', 'requires calculation' or an estimated range, and never cite a source for them; \"show\" means the value or formula must appear on a slide):" +
+  H.map((h) => `\n- ${h.f || h.ad}${h.istek ? " [show]" : ""}: ` + h.donem.map((p, j) => h.d[j] === null ? "" : `${p} ${lang === "tr" ? (h.birim ? "%" : "") + String(h.d[j]).replace(".", ",") : String(h.d[j]) + h.birim}`).filter(Boolean).join("; ")).join("");
+/* #79 L-12/L-15: istenen süreç, zaman aralığı ve senaryo eşlemesi genel kurallarda vardı, model yine atladı (S07 süreç yok;
+   S09 çizelge 2000–2023 yerine 2008'de bitti, A/B/C neye karşılık geldiği yazılmadan "B" önerildi). Yalnız talimat/konu
+   bunları istiyorsa yazım istemine tek "REQUIRED" satırı girer; yeni çağrı yok, olgu/sayı eklemez (aralık yılları kullanıcının).
+   İstemci UR_SUREC/UR_ZAMAN'ı VG_SUREC/VG_ZAMAN olarak denetler (REQUESTED_VISUAL_MISSING, TIMELINE_PERIOD_SHORT, SCENARIO_UNMAPPED). */
+const UR_SUREC = /adım adım|step[- ]by[- ]step|(?:süreç|akış)\s+(?:diyagram|şema)|flow\s?chart|process\s+(?:diagram|flow|map)/iu;
+const UR_ZAMAN = /zaman\s+çizelge|kronoloji|timeline|chronolog/iu;
+const urZorunlu = (topic: string, talimat: string, lang: string): string => {
+  const t = `${topic}\n${talimat}`, o: string[] = [];
+  if (UR_SUREC.test(t)) o.push(`the step-by-step process the user asked for is its own "list" slide: the title names the process, bullets start "${lang === "tr" ? "Adım" : "Step"} 1:", "${lang === "tr" ? "Adım" : "Step"} 2:"… in order`);
+  const z = /(?:^|[^\d])(1[5-9]\d\d|20\d\d)\s*[–—-]\s*(1[5-9]\d\d|20\d\d)(?!\d)/.exec(t);
+  if (UR_ZAMAN.test(t) && z && +z[1] < +z[2]) o.push(`the "time" slide spans ${z[1]}–${z[2]}: its first entry is at or near ${z[1]} and its last at or near ${z[2]}; where the sources give nothing for part of the period, one entry says so instead of stopping early`);
+  const sl = [...new Set([...String(talimat || "").matchAll(/(?:^|[^\p{L}])([A-E])\s*[:=]?\s*\d/gu)].map((m) => m[1]))];
+  if (/senaryo|scenario/i.test(talimat) && sl.length >= 2) o.push(`each user scenario (${sl.join(", ")}) is named on a slide with what it stands for — a policy option from the sources, or "varsayım"/"assumption" if none fits; a recommended scenario states its reason`);
+  return o.length ? `\nREQUIRED (from USER INSTRUCTIONS; each before any optional slide, never at the cost of the slide count): ${o.join("; ")}.` : "";
+};
+/* #79 L-14: madde sonu ayraçtaki "(company data)" / "(şirket verisi)" köken etiketidir; kullanıcı konu ya da talimatta aynı
+   ifadeyle böyle bir veri vermediyse uydurmadır (S04 yalnız "400-person" demişti) ve shape → dropAttr onu atar. Sayı kalır. */
+const UR_KOKEN = /^(?:(?:company|internal|in house|our|user|client|customer|organi[sz]ational|corporate|firm)\s+(?:data|records|figures|numbers|statistics|stats)|(?:şirket|kurum|firma|kullanıcı|müşteri|iç)(?:\s+içi)?\s+(?:verisi|verileri|kayıtları|rakamları))$/;
+const urKoken = (a: string, topic: string, talimat: string): boolean => {
+  const fl = (t: string) => String(t || "").toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(), f = fl(a);
+  return UR_KOKEN.test(f) && !(" " + fl(`${topic} ${talimat}`) + " ").includes(` ${f} `);
 };
 const urNiyet = (body: any): { talimat: string; profil: Record<string, string> | null; kitle: string; yogunluk: string } => {
   const profil = urProfil(body?.profil), talimat = urTalimat(body?.instructions), P = (k: string) => profil && profil[k] ? UR_PROFIL_EN[profil[k]] : "";
@@ -1667,7 +1727,11 @@ const UP_TR_HARF = /[çğıöşüÇĞİÖŞÜ]/;
 const upGirdi = (g: { topic: string; lang: string; nc: number; story: string; profil: Record<string, string> | null; ask: string; aspects: string[]; talimat: string }) => ({
   n: g.nc, dil: g.lang === "en" ? "en" : "tr", konu: upMaske(g.topic, 250), kurgu: upMaske(g.story, 200), amac: g.profil && UP_AMAC.includes(String(g.profil.amac)) ? g.profil.amac : null,
   kitle: g.profil && g.profil.kitle ? upMaske(g.profil.kitle, 30) : null, soru: upMaske(g.ask, 160), eksen: (g.aspects || []).slice(0, 6).map((x) => upMaske(x, 80)), not: upMaske(g.talimat, 300) });
-const upDogrula = (ham: unknown, nc: number, g?: { girdi: string; not: string; dil: string }): { plan: any; neden: string | null } => {
+/* #79 L-31: S03/S10 planı "sayi" ile düştü ama günlük hangi sayının düşürdüğünü söylemiyordu (içerik yazılmaz). Yalnız tür kodu:
+   yil (19xx/20xx), yuzde (%), sira (Phase/Step/Aşama/Bölüm n ya da "1."), diger. Kural değişmedi: plan yine bütünüyle düşer. */
+const upSayiTur = (b: string, izin: Set<string>): string => { const m = [...String(b).matchAll(/(%\s*)?(\d+(?:[.,]\d+)*)(\s*%)?/g)].find((x) => !izin.has(x[2])); if (!m) return "diger"; const n = m[2], once = String(b).slice(0, m.index);
+  return m[1] || m[3] ? "yuzde" : /^(?:19|20)\d{2}$/.test(n) ? "yil" : /(?:phase|step|stage|part|wave|aşama|adım|bölüm|evre|faz)\s*$/i.test(once) || /^\s*$/.test(once) && /^\d+\.(?!\d)/.test(String(b).slice(m.index)) ? "sira" : "diger"; };
+const upDogrula = (ham: unknown, nc: number, g?: { girdi: string; not: string; dil: string }): { plan: any; neden: string | null; sayiTur?: string } => {
   let j: any = ham; if (typeof ham === "string") { try { j = JSON.parse(ham); } catch { return { plan: null, neden: "json" }; } }
   if (!j || typeof j !== "object" || Array.isArray(j) || Number(j.v) !== 1 || !Array.isArray(j.sira)) return { plan: null, neden: "sema" };
   if (j.sira.length !== nc) return { plan: null, neden: "sayim" };      /* asetat sayısı plana göre değişmez */
@@ -1679,9 +1743,9 @@ const upDogrula = (ham: unknown, nc: number, g?: { girdi: string; not: string; d
   }
   const kacinHam = (Array.isArray(j.kacin) ? j.kacin : []).filter((x: unknown) => typeof x === "string").slice(0, 4).map((x: string) => aiTemiz(x, 80).replace(/[`"]/g, "'")).filter(Boolean);
   const plan = { tur: UP_TUR.includes(j.tur) ? j.tur : null, amac: UP_AMAC.includes(j.amac) ? j.amac : null, kitle: typeof j.kitle === "string" ? aiTemiz(j.kitle, 60).replace(/[`"]/g, "'") : "", sira, kacin: kacinHam, kacinAtilan: 0 };
-  if (/\d/.test([plan.kitle, ...kacinHam].join(" "))) return { plan: null, neden: "sayi" };      /* kitle/kaçında rakam: plan bütünüyle düşer */
+  if (/\d/.test([plan.kitle, ...kacinHam].join(" "))) return { plan: null, neden: "sayi", sayiTur: /\d/.test(plan.kitle) ? "kitle" : "kacin" };      /* kitle/kaçında rakam: plan bütünüyle düşer */
   const izin = new Set(upSayilar(g ? g.girdi : ""));      /* #75: bölümde yalnız girdide birebir geçen sayı; uydurma/hesaplanmış sayı → plan düşer */
-  if (sira.some((x) => /\d/.test(x.bolum.replace(/\d+(?:[.,]\d+)*/g, (n) => izin.has(n) ? "" : n)))) return { plan: null, neden: "sayi" };
+  if (sira.some((x) => /\d/.test(x.bolum.replace(/\d+(?:[.,]\d+)*/g, (n) => izin.has(n) ? "" : n)))) return { plan: null, neden: "sayi", sayiTur: upSayiTur(sira.find((x) => /\d/.test(x.bolum.replace(/\d+(?:[.,]\d+)*/g, (n) => izin.has(n) ? "" : n)))!.bolum, izin) };
   const yasak = upYasakKok(g ? g.not : "");
   plan.kacin = kacinHam.filter((x: string) => upKacinUygun(x, yasak)); plan.kacinAtilan = kacinHam.length - plan.kacin.length;
   const metin = [plan.kitle, ...sira.map((x) => x.bolum), ...plan.kacin].join(" ");
@@ -1695,8 +1759,8 @@ const upSatir = (p: any): string => "\nPLAN ADVICE (advisory only; USER INSTRUCT
 async function uretimPlan(g: { topic: string; lang: string; nc: number; story: string; profil: Record<string, string> | null; ask: string; aspects: string[]; talimat: string }, o: PlanOrtam): Promise<{ satir: string; ozet: any; log: any }> {
   if (String(o.env("SUNUM_PLAN_MODU") || "").trim().toLowerCase() !== "uretim") return { satir: "", ozet: null, log: null };      /* kapalı: iz yok */
   const m = aiModel("plan", o.env), fin = (durum: string, ek: any = {}) => {
-    const ozet = Object.assign({ mod: "uretim", durum, neden: null, enjekte: false, model: m.model, surum: null, ms: 0, tok: null, n: g.nc, sira: 0, kacinAtilan: 0 }, ek);
-    return { satir: ek.satir || "", ozet: Object.assign({}, ozet, { satir: undefined }), log: { ev: "plan", mod: "uretim", durum, neden: ozet.neden, enjekte: ozet.enjekte, model: m.model, surum: ozet.surum, ms: ozet.ms,
+    const ozet = Object.assign({ mod: "uretim", durum, neden: null, sayiTur: null, enjekte: false, model: m.model, surum: null, ms: 0, tok: null, n: g.nc, sira: 0, kacinAtilan: 0 }, ek);
+    return { satir: ek.satir || "", ozet: Object.assign({}, ozet, { satir: undefined }), log: { ev: "plan", mod: "uretim", durum, neden: ozet.neden, sayi_tur: ozet.sayiTur, enjekte: ozet.enjekte, model: m.model, surum: ozet.surum, ms: ozet.ms,
       gir: ozet.tok ? ozet.tok.gir : null, cik: ozet.tok ? ozet.tok.cik : null, dusun: ozet.tok ? ozet.tok.dusun : null, n: g.nc, sira: ozet.sira, kacin_atilan: ozet.kacinAtilan || 0, uyusmaz: m.uyusmaz, yeniden_deneme: 0 } };
   };
   const key = String(o.env("GEMINI_API_KEY") || "").trim();
@@ -1708,7 +1772,7 @@ async function uretimPlan(g: { topic: string; lang: string; nc: number; story: s
   const ek = { ms: s.ms, tok: s.tok, surum: s.surum };
   if (s.durum !== "tamam") return fin(s.durum, ek);
   const gi = upGirdi(g), v = upDogrula(s.metin, g.nc, { girdi: [gi.konu, gi.not, gi.soru, gi.kurgu, ...gi.eksen].join(" "), not: gi.not, dil: gi.dil });
-  if (!v.plan) return fin("gecersiz", Object.assign({ neden: v.neden }, ek));
+  if (!v.plan) return fin("gecersiz", Object.assign({ neden: v.neden, sayiTur: v.sayiTur || null }, ek));
   return fin("tamam", Object.assign({ enjekte: true, sira: v.plan.sira.length, kacinAtilan: v.plan.kacinAtilan, satir: upSatir(v.plan) }, ek));
 }
 /* #74 son */
@@ -2116,7 +2180,7 @@ const sdDogrula = (tm: any, ham: unknown): { plan: any } | { hata: string } => {
 const sdDurum = { geriCekilme: 0, kullanici: new Map<string, number[]>() };      /* yalnız bu işlem örneği; icerik_onar ve iddia_dogrula sayaçlarından ayrı */
 async function sohbetDuzenle(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit: any; log: any }> {
   const rid = o.rid(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ v: 1, durum, rid, plan: null }, ek), log: null as any });
-  const kayit = (r: { yanit: any; log: any }, n: number, p: number) => { r.log = { ev: "sohbet_duzenle", rid, durum: r.yanit.durum, hedef: n, parca: p, istek: r.yanit.istek || 0, ms: r.yanit.ms ?? null }; return r; };
+  const kayit = (r: { yanit: any; log: any }, n: number, p: number) => { r.log = { ev: "sohbet_duzenle", rid, durum: r.yanit.durum, neden: r.yanit.neden || null, hedef: n, parca: p, istek: r.yanit.istek || 0, ms: r.yanit.ms ?? null }; return r; };      /* #79 L-37: ret nedeni yalnız kod ("sayi", "json"…); metin yok */
   if (!(await o.acik())) return bos("kapali");
   const tm = sdIstekTemizle(body); if ("hata" in tm) return kayit(bos("gecersiz", { neden: tm.hata }), 0, 0);
   const n = tm.hedefler.length, np = tm.parcalar.length, simdi = o.simdi(), govde = sdGovde(tm), bayt = idBayt(govde);
@@ -2323,6 +2387,8 @@ Return ONLY JSON: {"r":[{"i":0,"n":""}]}`;
         const notes = cleanNote(String(r?.n || "")).split(/(?<=[.!?])\s+/).filter((t) => !numTokens(t).length || verified(t, idxN)).join(" ");
         return { i: x.i, notes: noteFit({ notes, chart: x.kind === "chart", table: x.kind === "table" }, lang) };
       });
+      const nsS = ns.map((x: any) => ({ title: x.title, bullets: [x.text] }));      /* #79 L-11: komşu asetatı anlatan not dönmez (istemci şablonu korur) */
+      outN.forEach((x: any, k: number) => { if (notKomsu(nsS, k, x.notes)) x.notes = ""; });
       noteEchoes(outN);
       return J({ notes: outN.filter((x: any) => x.notes.split(/(?<=[.!?])\s+/).length >= 2 && x.notes.split(/\s+/).length >= 20) });
     }
@@ -2371,7 +2437,7 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
       neden: "Story arc CAUSE → EFFECT: the phenomenon → its causes, each with evidence → the mechanism that links them → the effects or consequences → what follows from them.",
     };
     /* #66: niyet (talimat + kitle profili). Kurgu seçilmemişse (auto) yalnız açık işaretle araştırma ya da neden→sonuç; yoksa eski varsayılan */
-    const niyet = urNiyet(body);
+    const niyet = urNiyet(body), hesapK = urHesap(body?.hesap, niyet.talimat);      /* #79 */
     const story = STORY[String(body?.story || "")] || STORY[urStoryAuto(topic, niyet.talimat)] || "Story arc: introduction (why it matters) → body → conclusion with key takeaways.";
 
     let srcs: Src[] = [];
@@ -2512,7 +2578,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     const up = dv ? { satir: "", ozet: null, log: null } : await uretimPlan({ topic, lang, nc, story, profil: niyet.profil, ask, aspects, talimat: niyet.talimat }, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => "",
       devreAcik: async () => { try { const { data } = await sb.from("site_settings").select("value").eq("key", "gemini_devre").maybeSingle(); return (Date.parse(String((data as any)?.value?.until || "")) || 0) > Date.now(); } catch { return false; } } }).catch(() => ({ satir: "", ozet: { mod: "uretim", durum: "hata", enjekte: false }, log: { ev: "plan", mod: "uretim", durum: "hata", enjekte: false } }));
     if (up.log) console.log(JSON.stringify(up.log)); if (up.ozet) engine.plan = up.ozet;
-    const plan = (ask ? `\nAUDIENCE EXPECTS: ${ask}` : "") + (aspects.length ? `\nASPECTS: ${aspects.join("; ")}` : "") + (niyet.talimat ? `\nUSER INSTRUCTIONS: ${niyet.talimat}` : "") + up.satir;      /* #66: üç deneme de aynı satırı taşır; #74-R5: plan önerisi notun ARDINDAN */
+    const plan = (ask ? `\nAUDIENCE EXPECTS: ${ask}` : "") + (aspects.length ? `\nASPECTS: ${aspects.join("; ")}` : "") + (niyet.talimat ? `\nUSER INSTRUCTIONS: ${niyet.talimat}` : "") + urHesapSatir(hesapK, lang) + urZorunlu(topic, niyet.talimat, lang) + up.satir;      /* #66: üç deneme de aynı satırı taşır; #74-R5: plan önerisi notun ARDINDAN */
     /* #73: blok kaynakSec ile token bütçesine göre kurulur; aynı (harf, token) bütçesi bir kez hesaplanır, son seçim `sec`te */
     let sec: KbSecim = { blok: "", tok: 0, tutulan: [], elenen: [] }; const sbOn = new Map<string, KbSecim>();
     const srcBlock = (total: number, tokB: number) => {
@@ -2569,7 +2635,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        kullanıcının Q1–Q4 gelir/LTV/CAC değerleri kaynakta geçmediği için grafik listeye iniyor, maddeler "doğrulanmadı" uyarısı
        alıyordu. Bilinen sayı dizinine eklenir (atıf kazanmaz, src değişmez); yalnız kullanıcıdan gelen grafik "kullanici" işaretlenir
        ve anlam denetimine kaynakla sınanacak iddia olarak gitmez. Yeni çağrı yok. */
-    const userIdx = buildNumIndex(niyet.talimat || ""), knownIdx = userIdx.size ? new Set([...allIdx, ...userIdx]) : allIdx;
+    const userIdx = buildNumIndex((niyet.talimat || "") + hesapK.map((h) => " " + h.d.filter((v) => v !== null).join(" ")).join("")), knownIdx = userIdx.size ? new Set([...allIdx, ...userIdx]) : allIdx;
     const userOnly = (v: any) => userIdx.size > 0 && v !== null && verified(String(v), userIdx) && !verified(String(v), allIdx);
     let checked = 0, unverified = 0;
     /* Aynı destede bir özet cümlesi tırnak içinde Margaret Hamilton'a
@@ -2593,7 +2659,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        "study" gibi genel sözcükler sayılmaz. "(e.g., …)" ve küçük harfli açıklama kalır. */
     const GENEL = /^(?:report|reports|study|survey|data|analysis|blog|article|website|site|research|raporu|verisi|araştırması|et al)$/;
     const srcAd = (p: string) => { const w = flat(p).split(" ").filter((x) => x && !GENEL.test(x)); return !w.length || w.some((x) => x.length >= 3 && (srcWords.includes(` ${x} `) || srcGlue.includes(x))); };
-    const dropAttr = (b: string) => b.replace(/\s*\(([^()\d]{2,80})\)(?=[.!?]?\s*$)/, (m, a) => { const f = flat(a); if (/^(wikipedia|vikipedi|scientific|devlet|kaynak|source|web)$/.test(f) || (f.length >= 3 && (srcWords.includes(` ${f} `) || srcGlue.includes(f.replace(/ /g, ""))))) return "";
+    const dropAttr = (b: string) => b.replace(/\s*\(([^()\d]{2,80})\)(?=[.!?]?\s*$)/, (m, a) => { const f = flat(a); if (/^(wikipedia|vikipedi|scientific|devlet|kaynak|source|web)$/.test(f) || urKoken(a, topic, niyet.talimat || "") || (f.length >= 3 && (srcWords.includes(` ${f} `) || srcGlue.includes(f.replace(/ /g, ""))))) return "";
       const ps = a.split(/\s*(?:,|;|&|\/|\band\b|\bve\b)\s*/).map((x: string) => x.trim()).filter(Boolean);
       return !/^(?:e\.g|i\.e|ör|örn|such as|like|bkz)\b/i.test(a.trim()) && ps.length && ps.length <= 5 && ps.every((x: string) => /^[A-ZÇĞİÖŞÜ0-9]/.test(x) && srcAd(x)) ? "" : m; });
     /* Madde İÇİNDEKİ kaynak girişi de atılır: canlı destede (14.11.2026) maddeler
@@ -2639,7 +2705,8 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
         if (flatChart(vals)) { chart = null; chartOk = false; }
       }
       /* #71: 4 sütun / 5 satır sınırı Q1–Q4 + ölçüt tablosunda Q4'ü kesiyordu (canlı C: "Ölçüt, Q1, Q2, Q3"). Dönem ve ölçütler tam kalır. */
-      let table = s.table && Array.isArray(s.table.rows) ? { headers: (s.table.headers || []).map(String).slice(0, TB_SUTUN), rows: s.table.rows.slice(0, TB_SATIR).map((r: any) => (Array.isArray(r) ? r : []).map((c: any) => (c === null || c === undefined ? "" : String(c))).slice(0, TB_SUTUN)) } : null;
+      /* #79 L-04: hücreler de maddeler gibi cleanCite'tan geçer ("Yüksek rapor (source7)", "… holds (source 1)" tabloda yayına çıkıyordu); atıf "src" alanında */
+      let table = s.table && Array.isArray(s.table.rows) ? { headers: (s.table.headers || []).map((h: any) => cleanCite(String(h))).slice(0, TB_SUTUN), rows: s.table.rows.slice(0, TB_SATIR).map((r: any) => (Array.isArray(r) ? r : []).map((c: any) => (c === null || c === undefined ? "" : cleanCite(String(c)))).slice(0, TB_SUTUN)) } : null;
       let k = kind;
       /* Tek eksende üç ayrı birim grafik değildir: canlı destede (14.11.2026)
          "10 mil · 7 km · 20 saniye" aynı çubuk grafikte yan yana çizildi. */
@@ -2720,7 +2787,8 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        metin kaynakta geçmeyen bir sayı taşıyorsa ya da kısalıyorsa eski not kalır.
        Aşağıdaki anlam denetimi uzatılmış notu da görür. */
     const wc = (t: string) => (String(t || "").trim().match(/\S+/g) || []).length;
-    const short = slides.map((s: any, i: number) => ({ s, i })).filter((x: any) => wc(x.s.notes) < 45);
+    const kayik = new Set(slides.map((s: any, i: number) => (notKomsu(slides, i) ? i : -1)).filter((i: number) => i >= 0));      /* #79 L-11: komşuyu anlatan not uzunsa da yeniden yazılır */
+    const short = slides.map((s: any, i: number) => ({ s, i })).filter((x: any) => wc(x.s.notes) < 45 || kayik.has(x.i));
     if (short.length && body?.expandNotes !== false) {
       const LN = lang === "en" ? "English" : "Turkish (Türkçe)";
       const sysN = `You improve presenter notes in ${LN}. For each item you get the slide title, what is on the slide, the current note and SOURCE EXCERPTS.
@@ -2729,13 +2797,14 @@ Use ONLY facts from the excerpts or the slide. No new numbers unless they are in
 Return ONLY JSON: {"r":[{"i":0,"notes":""}]}`;
       // En kısa 6 not, 450 karakterlik kaynakla: bu çağrı anlam denetimiyle aynı
       // modelin dakikalık bütçesini paylaşır, o denetim daha önemlidir.
-      const payN = short.sort((a: any, b: any) => wc(a.s.notes) - wc(b.s.notes)).slice(0, 6).map((x: any) => ({ i: x.i, title: x.s.title, slide: [...x.s.bullets, ...x.s.stats.map((y: any) => `${y.value} ${y.label}`)].join(" | ").slice(0, 300), note: x.s.notes, source: ctxFor(x.s.src, x.s.title + " " + x.s.bullets.join(" "), 450) }));
+      const payN = short.sort((a: any, b: any) => (kayik.has(b.i) ? 1 : 0) - (kayik.has(a.i) ? 1 : 0) || wc(a.s.notes) - wc(b.s.notes)).slice(0, 6).map((x: any) => ({ i: x.i, title: x.s.title, slide: [...x.s.bullets, ...x.s.stats.map((y: any) => `${y.value} ${y.label}`)].join(" | ").slice(0, 300), note: x.s.notes, source: ctxFor(x.s.src, x.s.title + " " + x.s.bullets.join(" "), 450) }));
       const gn = await groq(gKey, "openai/gpt-oss-20b", sysN, JSON.stringify(payN), 2000);
       let rn: any = null; try { rn = JSON.parse(gn.data?.choices?.[0]?.message?.content || ""); } catch { rn = null; }
       if (gn.ok && rn && Array.isArray(rn.r)) for (const r of rn.r) {
-        const s: any = slides[Number(r?.i)]; if (!s) continue;
+        const ri = Number(r?.i), s: any = payN.some((p: any) => p.i === ri) ? slides[ri] : null; if (!s) continue;      /* #79 L-11: yalnız gönderilen sıra; modelin uydurduğu i yazılmaz */
         const nt = cleanNote(r?.notes);
-        if (wc(nt) > wc(s.notes) && wc(nt) <= 110 && (verified(nt, allIdx) || !numTokens(nt).length)) s.notes = nt;
+        if (notKomsu(slides, ri, nt)) continue;      /* yeni not da komşuyu anlatıyorsa yazılmaz */
+        if ((wc(nt) > wc(s.notes) || (kayik.has(ri) && wc(nt) >= 20)) && wc(nt) <= 110 && (verified(nt, allIdx) || !numTokens(nt).length)) s.notes = nt;
       } else console.warn("note expand", gn.status);
     }
     /* Grafik değerleri ve notlardaki sayılı cümleler de denetlenir (14.11.2026):
@@ -2806,7 +2875,10 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
     slides.forEach((s: any) => {
       if (s._ns) { const nt = s._ns.filter(Boolean).join(" "); if (nt) s.notes = nt; delete s._ns; }
       // Etiketi kaynakla örtüşmeyen grafik çizilmez: değerler uyarılı maddeye iner.
-      if (s._cw && s.chart) { s.chart.values.forEach((v: number, i: number) => { if (v === null) return; const bi = s.bullets.length; s.bullets.push(yazim(`${s.chart.labels[i] || ""}: ${v}${s.chart.unit === "%" ? "%" : " " + (s.chart.unit || "")}`.trim(), lang)); if (s._cw[i]) { s.warn.push(bi); (s.why = s.why || {})[bi] = s._cw[i]; } }); s.chart = null; s.kind = "list"; }
+      /* #79 L-24: aynı etiket + aynı değer zaten bir maddedeyse ("2025 … 1,850 t CO₂ avoided") yinelenmez; uyarı o maddeye geçer.
+         S10'da 3 madde + 3 yineleme = 6 madde oldu, istemci de onu "(continued)" asetatına böldü (A6 değerleri binliksiz yinelendi). */
+      const cwVar = (bl: string[], l: string, v: number) => { const n = (t: string) => String(t).replace(/(\d)[,.\u00a0\u202f ](?=\d{3}(?!\d))/g, "$1"); const sv = n(String(v)).replace(/[.]/g, "[.,]"); const r = new RegExp(`(?<![\\d.,])${sv}(?![\\d]|[.,]\\d)`); return bl.findIndex((x) => r.test(n(x)) && (!l.trim() || n(x).includes(n(l).replace(/\s*\([^)]*\)\s*$/, "").trim()))); };
+      if (s._cw && s.chart) { s.chart.values.forEach((v: number, i: number) => { if (v === null) return; const ln = String(s.chart.labels[i] || ""), j = cwVar(s.bullets, ln, v); if (j >= 0) { if (s._cw[i] && !s.warn.includes(j)) { s.warn.push(j); (s.why = s.why || {})[j] = s._cw[i]; } return; } const bi = s.bullets.length; s.bullets.push(yazim(`${s.chart.labels[i] || ""}: ${v}${s.chart.unit === "%" ? "%" : " " + (s.chart.unit || "")}`.trim(), lang)); if (s._cw[i]) { s.warn.push(bi); (s.why = s.why || {})[bi] = s._cw[i]; } }); s.chart = null; s.kind = "list"; }
       delete s._cw;
     });
     /* #49 (8.1): kaynak parçaları ve iddia bağları SON içerikten (anlam denetimi değişmedi, ek çağrı yok); log yok */

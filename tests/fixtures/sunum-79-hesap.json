@@ -1,0 +1,2045 @@
+{
+ "_aciklama": "#78 canlı benchmark S05/S06 (deste3) içerik kesiti: yalnız metin/tablo/grafik/not; görsel ve kimlikler çıkarıldı. #79 L-06/07/09 hesap sözleşmesi testi için. Fixture başarısı üretim başarısı değildir.",
+ "S05": {
+  "konu": "Bir belediyenin 2021–2024 su kaybı oranı analizi",
+  "not": "Tablo (TR biçim):\n| Yıl | Verilen (m³) | Faturalanan (m³) |\n|---|---|---|\n| 2021 | 12.450.000 | 9.210.000 |\n| 2022 | 12.980.000 | 9.870.500 |\n| 2023 | 13.105.000 | 10.240.000 |\n| 2024 | 13.400.000 | 10.885.250 |\nKayıp oranı = (Verilen − Faturalanan) ÷ Verilen formülünü göster; grafik iste.",
+  "dil": "tr",
+  "deste": {
+   "lang": "tr",
+   "title": "Belediyenin 2021‑2024 Su Kayıp Oranı Analizi",
+   "slides": [
+    {
+     "id": "s1",
+     "lay": "cover",
+     "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Belediyenin 2021‑2024 Su Kayıp Oranı Analizi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Su Kayıpları Bütçeyi %30’a Yakın Etkiliyor, Belediyenin 2021-2024 Verilen ve Faturalanan Su Miktarı (m³), Kayıp Oranı Hesaplama Formülü, Verilen ve Faturalanan Su Miktarları Trend Grafiği (m³). Sorular için sona zaman ayırdığını belirt.",
+     "els": [
+      {
+       "type": "rect",
+       "text": "",
+       "x": 56,
+       "y": 128,
+       "w": 700,
+       "h": 286,
+       "size": 24,
+       "id": "e1_1"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 596,
+       "y": 508,
+       "w": 348,
+       "h": 26,
+       "size": 24,
+       "id": "e1_2"
+      },
+      {
+       "type": "h",
+       "text": "Belediyenin 2021‑2024 Su Kayıp Oranı Analizi",
+       "x": 84,
+       "y": 156,
+       "w": 640,
+       "h": 150,
+       "size": 50,
+       "id": "e1_3"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 84,
+       "y": 316,
+       "w": 160,
+       "h": 14,
+       "size": 24,
+       "id": "e1_4"
+      },
+      {
+       "type": "t",
+       "text": "Aralık 2026",
+       "x": 84,
+       "y": 346,
+       "w": 640,
+       "h": 40,
+       "size": 20,
+       "id": "e1_5"
+      },
+      {
+       "type": "t",
+       "text": "Fotoğraf: Quinten de Graaf / Unsplash · Unsplash License",
+       "x": 600,
+       "y": 512,
+       "w": 340,
+       "h": 18,
+       "size": 11,
+       "id": "e1_6"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "lay": "list",
+     "notes": "Akışı tek nefeste anlat: Su Kayıpları Bütçeyi %30’a Yakın Etkiliyor, Belediyenin 2021-2024 Verilen ve Faturalanan Su Miktarı (m³), Kayıp Oranı Hesaplama Formülü, Verilen ve Faturalanan Su Miktarları Trend Grafiği (m³) ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Gündem",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e2_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e2_2"
+      },
+      {
+       "type": "h",
+       "text": "01",
+       "x": 70,
+       "y": 160,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_3"
+      },
+      {
+       "type": "t",
+       "text": "Su Kayıpları Bütçeyi %30’a Yakın Etkiliyor",
+       "x": 144,
+       "y": 164,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_4"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 236,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_5"
+      },
+      {
+       "type": "h",
+       "text": "02",
+       "x": 70,
+       "y": 245,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_6"
+      },
+      {
+       "type": "t",
+       "text": "Belediyenin 2021-2024 Verilen ve Faturalanan Su Miktarı (m³)",
+       "x": 144,
+       "y": 249,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_7"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 321,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_8"
+      },
+      {
+       "type": "h",
+       "text": "03",
+       "x": 70,
+       "y": 330,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_9"
+      },
+      {
+       "type": "t",
+       "text": "Kayıp Oranı Hesaplama Formülü",
+       "x": 144,
+       "y": 334,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_10"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 406,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_11"
+      },
+      {
+       "type": "h",
+       "text": "04",
+       "x": 70,
+       "y": 415,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_12"
+      },
+      {
+       "type": "t",
+       "text": "Verilen ve Faturalanan Su Miktarları Trend Grafiği (m³)",
+       "x": 144,
+       "y": 419,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_13"
+      },
+      {
+       "type": "h",
+       "text": "05",
+       "x": 495,
+       "y": 160,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_14"
+      },
+      {
+       "type": "t",
+       "text": "Ulusal Ortalama Kayıp Oranları ile Karşılaştırma",
+       "x": 569,
+       "y": 164,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_15"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 495,
+       "y": 236,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_16"
+      },
+      {
+       "type": "h",
+       "text": "06",
+       "x": 495,
+       "y": 245,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_17"
+      },
+      {
+       "type": "t",
+       "text": "Kayıp Oranı Üstündeki Ulusal Trendler",
+       "x": 569,
+       "y": 249,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_18"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 495,
+       "y": 321,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_19"
+      },
+      {
+       "type": "h",
+       "text": "07",
+       "x": 495,
+       "y": 330,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_20"
+      },
+      {
+       "type": "t",
+       "text": "Analizin Sınırlamaları ve Veri Açıkları",
+       "x": 569,
+       "y": 334,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_21"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 495,
+       "y": 406,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_22"
+      },
+      {
+       "type": "h",
+       "text": "08",
+       "x": 495,
+       "y": 415,
+       "w": 64,
+       "h": 71,
+       "size": 28,
+       "id": "e2_23"
+      },
+      {
+       "type": "t",
+       "text": "Kayıp Oranı Analizinden Çıkarımlar",
+       "x": 569,
+       "y": 419,
+       "w": 321,
+       "h": 67,
+       "size": 21,
+       "id": "e2_24"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "lay": "list",
+     "notes": "Bu slayt, su kayıplarının belediye bütçesine olan etkisini vurguluyor. Kaynak, 2024 ortalama %31,6 kayıp oranını belirtiyor ve bu, belediyenin maliyet baskısını artırıyor. Şimdi belediyenin kendi verilerine bakalım.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Su Kayıpları Bütçeyi %30’a Yakın Etkiliyor",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e3_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e3_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 156,
+       "w": 820,
+       "h": 100,
+       "size": 24,
+       "id": "e3_3"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 156,
+       "w": 8,
+       "h": 100,
+       "size": 24,
+       "id": "e3_4"
+      },
+      {
+       "type": "icon",
+       "text": "",
+       "x": 98,
+       "y": 189,
+       "w": 34,
+       "h": 34,
+       "size": 24,
+       "id": "e3_5"
+      },
+      {
+       "type": "t",
+       "text": "Kayıp etkisi: Şebeke kayıpları, 2024 Türkiye ortalama %31,6 su kaybı oranı ile kaynak verimliliğini azaltıyor.",
+       "x": 150,
+       "y": 170,
+       "w": 724,
+       "h": 74,
+       "size": 25,
+       "id": "e3_6"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 268,
+       "w": 820,
+       "h": 100,
+       "size": 24,
+       "id": "e3_7"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 268,
+       "w": 8,
+       "h": 100,
+       "size": 24,
+       "id": "e3_8"
+      },
+      {
+       "type": "icon",
+       "text": "",
+       "x": 98,
+       "y": 301,
+       "w": 34,
+       "h": 34,
+       "size": 24,
+       "id": "e3_9"
+      },
+      {
+       "type": "t",
+       "text": "Belediyeler için risk: Kayıp, su temini maliyetini artırarak yıllık bütçenin önemli bir kısmını tüketir.",
+       "x": 150,
+       "y": 282,
+       "w": 724,
+       "h": 74,
+       "size": 25,
+       "id": "e3_10"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 380,
+       "w": 820,
+       "h": 100,
+       "size": 24,
+       "id": "e3_11"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 380,
+       "w": 8,
+       "h": 100,
+       "size": 24,
+       "id": "e3_12"
+      },
+      {
+       "type": "icon",
+       "text": "",
+       "x": 98,
+       "y": 413,
+       "w": 34,
+       "h": 34,
+       "size": 24,
+       "id": "e3_13"
+      },
+      {
+       "type": "t",
+       "text": "Bu sunum, 2021-2024 yılları arasındaki verilen ve faturalanan su miktarlarını ve kayıp oranı hesabını gösterir. [1]",
+       "x": 150,
+       "y": 394,
+       "w": 724,
+       "h": 74,
+       "size": 25,
+       "id": "e3_14"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "lay": "table",
+     "notes": "Tablo, belediyenin 2021‑2024 yılları arasında şebekeye koyduğu su miktarı ile faturalandırılan miktarı gösteriyor. Veriler, kullanıcı talebine göre ölçülen ve faturalandırılan su arasındaki farkı ortaya koyacak. Sonraki slaytta bu farkın nasıl oranlandığını inceleyeceğiz.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Belediyenin 2021-2024 Verilen ve Faturalanan Su Miktarı (m³)",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e4_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e4_2"
+      },
+      {
+       "type": "table",
+       "text": "",
+       "table": {
+        "headers": [
+         "Yıl",
+         "Verilen (m³)",
+         "Faturalanan (m³)"
+        ],
+        "rows": [
+         [
+          "2021",
+          "12.450.000",
+          "9.210.000"
+         ],
+         [
+          "2022",
+          "12.980.000",
+          "9.870.500"
+         ],
+         [
+          "2023",
+          "13.105.000",
+          "10.240.000"
+         ],
+         [
+          "2024",
+          "13.400.000",
+          "10.885.250"
+         ]
+        ]
+       },
+       "x": 70,
+       "y": 150,
+       "w": 820,
+       "h": 340,
+       "size": 19,
+       "id": "e4_3"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "lay": "list",
+     "notes": "Bu slayt, kayıp oranının nasıl hesaplandığını adım adım gösterir. Formül, toplam şebeke suyu ile faturalandırılan su arasındaki farkı yüzde olarak ifade eder. Örneğin, dünya genelinde her gün 346 milyar litre su kaybı yaşanıyor. Bu kayıpların en az %30 oranında azaltılması, 800 milyon kişiye arıtılmış su sağlamaya yeterli tasarruf getirir. Böylece su verimliliği hem maliyet hem de sürdürülebilirlik açısından kritik bir rol oynar.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Kayıp Oranı Hesaplama Formülü",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e5_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e5_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 164,
+       "w": 159,
+       "h": 5,
+       "size": 24,
+       "id": "e5_3"
+      },
+      {
+       "type": "t",
+       "text": "Adım 1",
+       "x": 70,
+       "y": 184,
+       "w": 159,
+       "h": 66,
+       "size": 24,
+       "id": "e5_4"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 258,
+       "w": 27,
+       "h": 3,
+       "size": 24,
+       "id": "e5_5"
+      },
+      {
+       "type": "t",
+       "text": "Verilen su miktarını alın.",
+       "x": 70,
+       "y": 274,
+       "w": 159,
+       "h": 214,
+       "size": 20,
+       "id": "e5_6"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 248,
+       "y": 164,
+       "w": 159,
+       "h": 5,
+       "size": 24,
+       "id": "e5_7"
+      },
+      {
+       "type": "t",
+       "text": "Adım 2",
+       "x": 248,
+       "y": 184,
+       "w": 159,
+       "h": 66,
+       "size": 24,
+       "id": "e5_8"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 248,
+       "y": 258,
+       "w": 27,
+       "h": 3,
+       "size": 24,
+       "id": "e5_9"
+      },
+      {
+       "type": "t",
+       "text": "Faturalanan su miktarını çıkarın.",
+       "x": 248,
+       "y": 274,
+       "w": 159,
+       "h": 214,
+       "size": 20,
+       "id": "e5_10"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 427,
+       "y": 164,
+       "w": 159,
+       "h": 5,
+       "size": 24,
+       "id": "e5_11"
+      },
+      {
+       "type": "t",
+       "text": "Adım 3",
+       "x": 427,
+       "y": 184,
+       "w": 159,
+       "h": 66,
+       "size": 24,
+       "id": "e5_12"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 427,
+       "y": 258,
+       "w": 27,
+       "h": 3,
+       "size": 24,
+       "id": "e5_13"
+      },
+      {
+       "type": "t",
+       "text": "Sonucu Verilen miktarına bölerek yüzde değeri elde edin. [2]",
+       "x": 427,
+       "y": 274,
+       "w": 159,
+       "h": 214,
+       "size": 20,
+       "id": "e5_14"
+      },
+      {
+       "type": "t",
+       "text": "Fotoğraf: Hansong Huang / Unsplash · Unsplash License",
+       "x": 610,
+       "y": 389,
+       "w": 300,
+       "h": 22,
+       "size": 12,
+       "id": "e5_15"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "lay": "chart",
+     "notes": "Grafik, verilen ve faturalanan su miktarlarının yıllara göre değişimini yan yana gösteriyor. Verilen su miktarı daha yavaş artarken, faturalanan su daha hızlı yükseliyor, bu da kayıp oranının yıllık olarak artabileceğine işaret ediyor. Şimdi bu oranı ulusal ortalamalarla karşılaştıralım.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Verilen ve Faturalanan Su Miktarları Trend Grafiği (m³)",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e6_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e6_2"
+      },
+      {
+       "type": "chart",
+       "text": "",
+       "chart": {
+        "type": "bar",
+        "labels": [
+         "2021",
+         "2022",
+         "2023",
+         "2024"
+        ],
+        "data": [
+         12450000,
+         12980000,
+         13105000,
+         13400000
+        ],
+        "unit": "m³",
+        "kaynak": "kullanici"
+       },
+       "x": 90,
+       "y": 146,
+       "w": 780,
+       "h": 316,
+       "size": 24,
+       "id": "e6_3"
+      },
+      {
+       "type": "t",
+       "text": "Verilen su miktarı 2021-2024 arasında %7,6 artış gösterdi.",
+       "x": 90,
+       "y": 470,
+       "w": 780,
+       "h": 40,
+       "size": 18,
+       "id": "e6_4"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "lay": "two",
+     "notes": "Bu slayt, belediyenin 2024 kayıp oranını ulusal ortalama %31,6 ile yan yana koyar. Belediyenin oranı formül üzerinden hesaplanmalı; kaynak, ulusal seviyedeki kayıp oranını verir. Karşılaştırma, belediyenin performansını değerlendirmemize yardımcı olacak.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Ulusal Ortalama Kayıp Oranları ile Karşılaştırma",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e7_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e7_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 160,
+       "w": 245,
+       "h": 330,
+       "size": 24,
+       "id": "e7_3"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 160,
+       "w": 245,
+       "h": 54,
+       "size": 24,
+       "id": "e7_4"
+      },
+      {
+       "type": "t",
+       "text": "Belediye (2024)",
+       "x": 81,
+       "y": 172,
+       "w": 222,
+       "h": 32,
+       "size": 21,
+       "id": "e7_5"
+      },
+      {
+       "type": "t",
+       "text": "(Verilen-Faturalanan)÷Verilen = %? (hesaplama gerektirir).",
+       "x": 83,
+       "y": 236,
+       "w": 220,
+       "h": 236,
+       "size": 24,
+       "id": "e7_6"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 341,
+       "y": 160,
+       "w": 245,
+       "h": 330,
+       "size": 24,
+       "id": "e7_7"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 341,
+       "y": 160,
+       "w": 245,
+       "h": 54,
+       "size": 24,
+       "id": "e7_8"
+      },
+      {
+       "type": "t",
+       "text": "Ulusal Ortalama (2024)",
+       "x": 352,
+       "y": 172,
+       "w": 222,
+       "h": 32,
+       "size": 21,
+       "id": "e7_9"
+      },
+      {
+       "type": "t",
+       "text": "%31,6. [1]",
+       "x": 353,
+       "y": 236,
+       "w": 220,
+       "h": 236,
+       "size": 24,
+       "id": "e7_10"
+      },
+      {
+       "type": "t",
+       "text": "Fotoğraf: Nick Brunner / Unsplash · Unsplash License",
+       "x": 610,
+       "y": 333,
+       "w": 300,
+       "h": 22,
+       "size": 12,
+       "id": "e7_11"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "lay": "list",
+     "notes": "Ulusal veriler, 2021’de %35 kayıp oranıyla başlamış ve sonraki yıllarda farklı şehirlerde değişiklik göstermiştir. 2024 ortalama %31,6, iyileşme trendini yansıtsa da belediyenin kendi oranı bu ortalamadan farklı olabilir. Şimdi sınırlamaları ele alalım.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Kayıp Oranı Üstündeki Ulusal Trendler",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e8_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e8_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 166,
+       "w": 516,
+       "h": 200,
+       "size": 24,
+       "id": "e8_3"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 166,
+       "w": 6,
+       "h": 200,
+       "size": 24,
+       "id": "e8_4"
+      },
+      {
+       "type": "icon",
+       "text": "",
+       "x": 81,
+       "y": 190,
+       "w": 44,
+       "h": 44,
+       "size": 24,
+       "id": "e8_5"
+      },
+      {
+       "type": "t",
+       "text": "2021 ulusal kayıp oranı %35 olarak raporlanmıştır.",
+       "x": 128,
+       "y": 186,
+       "w": 444,
+       "h": 160,
+       "size": 30,
+       "id": "e8_6"
+      },
+      {
+       "type": "t",
+       "text": "2022-2024 yıllarında bazı büyükşehirlerde %49-57 arası dalgalanmalar görülmüştür. [2, 3]",
+       "x": 70,
+       "y": 386,
+       "w": 516,
+       "h": 110,
+       "size": 23,
+       "id": "e8_7"
+      },
+      {
+       "type": "t",
+       "text": "Fotoğraf: KOBU Agency / Unsplash · Unsplash License",
+       "x": 610,
+       "y": 364,
+       "w": 300,
+       "h": 22,
+       "size": 12,
+       "id": "e8_8"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "lay": "list",
+     "notes": "Bu slayt, analizimizin temel kısıtlamalarını ortaya koyar. Kayıp oranı sadece iki veri noktasına dayanıyor ve kaçak gibi faktörler ayrı ayrı ele alınmamış. Ayrıca, ulusal ortalamalar farklı raporlama standartlarıyla hazırlanmış, bu da doğrudan karşılaştırmayı zorlaştırıyor. Sonuçlara geçelim.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Analizin Sınırlamaları ve Veri Açıkları",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e9_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e9_2"
+      },
+      {
+       "type": "ul",
+       "text": "Belediye verileri, sadece toplam hacimleri içerir; bölgesel dağılım ve mevsimsel dalgalanmalar eksiktir.\nUlusal ortalama değerler farklı metodolojilerle (ör. su idareleri raporları) elde edildiği için doğrudan kıyaslama sınırlıdır. [1, 2, 3]",
+       "x": 90,
+       "y": 160,
+       "w": 780,
+       "h": 340,
+       "size": 26,
+       "id": "e9_3"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "lay": "list",
+     "notes": "Son slaytta, belediyenin su kaybı analizinden üç temel çıkarım sunuluyor. Bu noktalar, yöneticilerin karar süreçlerine yön verebilir.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Kayıp Oranı Analizinden Çıkarımlar",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e10_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e10_2"
+      },
+      {
+       "type": "h",
+       "text": "01",
+       "x": 70,
+       "y": 160,
+       "w": 80,
+       "h": 103,
+       "size": 38,
+       "id": "e10_3"
+      },
+      {
+       "type": "t",
+       "text": "Belediyenin su kaybı, ulusal ortalamanın üzerinde veya altında olup, kesin oranı formülle hesaplanmalı.",
+       "x": 160,
+       "y": 164,
+       "w": 730,
+       "h": 95,
+       "size": 22,
+       "id": "e10_4"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 160,
+       "y": 265,
+       "w": 730,
+       "h": 2,
+       "size": 24,
+       "id": "e10_5"
+      },
+      {
+       "type": "h",
+       "text": "02",
+       "x": 70,
+       "y": 273,
+       "w": 80,
+       "h": 103,
+       "size": 38,
+       "id": "e10_6"
+      },
+      {
+       "type": "t",
+       "text": "Verilen su miktarı artarken faturalanan suyun daha hızlı yükselmesi, kayıp yönetiminde iyileştirme fırsatı sunar.",
+       "x": 160,
+       "y": 277,
+       "w": 730,
+       "h": 95,
+       "size": 22,
+       "id": "e10_7"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 160,
+       "y": 378,
+       "w": 730,
+       "h": 2,
+       "size": 24,
+       "id": "e10_8"
+      },
+      {
+       "type": "h",
+       "text": "03",
+       "x": 70,
+       "y": 386,
+       "w": 80,
+       "h": 103,
+       "size": 38,
+       "id": "e10_9"
+      },
+      {
+       "type": "t",
+       "text": "Ulusal trendler, %31,6 ortalama kayıp seviyesine gerileme gösteriyor; belediyenin bu trendi yakalaması sürdürülebilirlik açısından kritiktir. [1, 2, 3]",
+       "x": 160,
+       "y": 390,
+       "w": 730,
+       "h": 95,
+       "size": 22,
+       "id": "e10_10"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "lay": "refs",
+     "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Kaynakça",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e11_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e11_2"
+      },
+      {
+       "type": "ul",
+       "text": "[1] kuytu.tr. (2026). Şehirlerde Su Nereye Kayboluyor? Şebeke Kayıpları ve Kentsel Su Güvenliği | Kuytu. Erişim tarihi: 1 Aralık 2026. https://kuytu.tr/yazi/sehirlerde-su-nereye-kayboluyor-sebeke-kayiplari-ve-kentsel-su-guvenligi\n[2] indyturk.com. (t.y.). İçme suyu şebekesinde su kaybı nasıl ölçülür, izlenir ve önlenir?. Erişim tarihi: 1 Aralık 2026. https://www.indyturk.com/node/728681\n[3] balioglu.net. (2024). İçme Suyu Temin ve Dağıtım Sistemlerindeki Su Kayıp-Kaçak .... Erişim tarihi: 1 Aralık 2026. https://www.balioglu.net/rapor/icme-suyu-temin-ve-dagitim-sistemlerindeki-su-kayip-kacak-oraninin-yuksek-olmasi-2024-a0t9i9",
+       "x": 70,
+       "y": 146,
+       "w": 820,
+       "h": 370,
+       "size": 17,
+       "id": "e11_3"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "lay": "end",
+     "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Belediyenin su kaybı, ulusal ortalamanın üzerinde veya…, Verilen su miktarı artarken faturalanan suyun daha…, Ulusal trendler, %31,6 ortalama kayıp seviyesine gerileme…. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Teşekkürler",
+       "x": 80,
+       "y": 150,
+       "w": 800,
+       "h": 110,
+       "size": 64,
+       "id": "e12_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 330,
+       "y": 262,
+       "w": 300,
+       "h": 20,
+       "size": 24,
+       "id": "e12_2"
+      },
+      {
+       "type": "t",
+       "text": "Sorular?",
+       "x": 80,
+       "y": 300,
+       "w": 800,
+       "h": 50,
+       "size": 28,
+       "id": "e12_3"
+      }
+     ]
+    }
+   ],
+   "butunluk": {
+    "sentetik": false
+   }
+  }
+ },
+ "S06": {
+  "konu": "Quarterly churn and net revenue retention for a B2B analytics startup",
+  "not": "Table (EN format):\n| Quarter | MRR ($) | Churned MRR ($) | Expansion ($) |\n|---|---|---|---|\n| Q1 2024 | 1,240,000 | 37,200 | 61,500 |\n| Q2 2024 | 1,318,500 | 41,000 | 70,250 |\n| Q3 2024 | 1,402,750 | 39,800 | 88,100 |\n| Q4 2024 | 1,511,300 | 45,300 | 96,400 |\nData is illustrative. Show NRR formula and a chart.",
+  "dil": "en",
+  "deste": {
+   "lang": "en",
+   "title": "Quarterly Churn and Net Revenue Retention Report",
+   "slides": [
+    {
+     "id": "s1",
+     "lay": "cover",
+     "notes": "Introduce yourself and state the topic in one sentence: “Quarterly Churn and Net Revenue Retention Report”. Tell the audience what they will know by the end. The flow is: Why Quarterly Churn and NRR Matter for Investors, Churn and Expansion Metrics by Quarter ($), Contraction and MRR Performance Overview, Quarterly Financial Metrics Table. Mention that you have left time for questions at the end.",
+     "els": [
+      {
+       "type": "rect",
+       "text": "",
+       "x": 56,
+       "y": 128,
+       "w": 700,
+       "h": 286,
+       "size": 24,
+       "id": "e1_1"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 596,
+       "y": 508,
+       "w": 348,
+       "h": 26,
+       "size": 24,
+       "id": "e1_2"
+      },
+      {
+       "type": "h",
+       "text": "Quarterly Churn and Net Revenue Retention Report",
+       "x": 84,
+       "y": 156,
+       "w": 640,
+       "h": 150,
+       "size": 50,
+       "id": "e1_3"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 84,
+       "y": 316,
+       "w": 160,
+       "h": 14,
+       "size": 24,
+       "id": "e1_4"
+      },
+      {
+       "type": "t",
+       "text": "December 2026",
+       "x": 84,
+       "y": 346,
+       "w": 640,
+       "h": 40,
+       "size": 20,
+       "id": "e1_5"
+      },
+      {
+       "type": "t",
+       "text": "Photo: Mario Gogh / Unsplash · Unsplash License",
+       "x": 600,
+       "y": 512,
+       "w": 340,
+       "h": 18,
+       "size": 11,
+       "id": "e1_6"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "lay": "list",
+     "notes": "Walk through the flow in one breath: Why Quarterly Churn and NRR Matter for Investors, Churn and Expansion Metrics by Quarter ($), Contraction and MRR Performance Overview, Quarterly Financial Metrics Table and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Agenda",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e2_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e2_2"
+      },
+      {
+       "type": "h",
+       "text": "01",
+       "x": 70,
+       "y": 160,
+       "w": 64,
+       "h": 99,
+       "size": 34,
+       "id": "e2_3"
+      },
+      {
+       "type": "t",
+       "text": "Why Quarterly Churn and NRR Matter for Investors",
+       "x": 144,
+       "y": 164,
+       "w": 321,
+       "h": 95,
+       "size": 24,
+       "id": "e2_4"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 264,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_5"
+      },
+      {
+       "type": "h",
+       "text": "02",
+       "x": 70,
+       "y": 273,
+       "w": 64,
+       "h": 99,
+       "size": 34,
+       "id": "e2_6"
+      },
+      {
+       "type": "t",
+       "text": "Churn and Expansion Metrics by Quarter ($)",
+       "x": 144,
+       "y": 277,
+       "w": 321,
+       "h": 95,
+       "size": 24,
+       "id": "e2_7"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 377,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_8"
+      },
+      {
+       "type": "h",
+       "text": "03",
+       "x": 70,
+       "y": 386,
+       "w": 64,
+       "h": 99,
+       "size": 34,
+       "id": "e2_9"
+      },
+      {
+       "type": "t",
+       "text": "Contraction and MRR Performance Overview",
+       "x": 144,
+       "y": 390,
+       "w": 321,
+       "h": 95,
+       "size": 24,
+       "id": "e2_10"
+      },
+      {
+       "type": "h",
+       "text": "04",
+       "x": 495,
+       "y": 160,
+       "w": 64,
+       "h": 99,
+       "size": 34,
+       "id": "e2_11"
+      },
+      {
+       "type": "t",
+       "text": "Quarterly Financial Metrics Table",
+       "x": 569,
+       "y": 164,
+       "w": 321,
+       "h": 95,
+       "size": 24,
+       "id": "e2_12"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 495,
+       "y": 264,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_13"
+      },
+      {
+       "type": "h",
+       "text": "05",
+       "x": 495,
+       "y": 273,
+       "w": 64,
+       "h": 99,
+       "size": 34,
+       "id": "e2_14"
+      },
+      {
+       "type": "t",
+       "text": "Net Revenue Retention Percentages by Quarter",
+       "x": 569,
+       "y": 277,
+       "w": 321,
+       "h": 95,
+       "size": 24,
+       "id": "e2_15"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 495,
+       "y": 377,
+       "w": 395,
+       "h": 2,
+       "size": 24,
+       "id": "e2_16"
+      },
+      {
+       "type": "h",
+       "text": "06",
+       "x": 495,
+       "y": 386,
+       "w": 64,
+       "h": 99,
+       "size": 34,
+       "id": "e2_17"
+      },
+      {
+       "type": "t",
+       "text": "Key Takeaways for Investors",
+       "x": 569,
+       "y": 390,
+       "w": 321,
+       "h": 95,
+       "size": 24,
+       "id": "e2_18"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "lay": "list",
+     "notes": "Investors look first at how well a startup keeps and grows existing revenue. Churn alone can be misleading, while expansion can offset losses. NRR therefore becomes the single metric that signals product‑market fit and revenue durability. Next we break down the raw churn and expansion numbers.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Why Quarterly Churn and NRR Matter for Investors",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e3_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e3_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 166,
+       "w": 340,
+       "h": 270,
+       "size": 24,
+       "id": "e3_3"
+      },
+      {
+       "type": "t",
+       "text": "Investor focus: Retention drives sustainable growth in SaaS.",
+       "x": 94,
+       "y": 192,
+       "w": 292,
+       "h": 220,
+       "size": 26,
+       "id": "e3_4"
+      },
+      {
+       "type": "ul",
+       "text": "Churn shows revenue loss; expansion shows upside potential.\nNet Revenue Retention (NRR) combines both to reveal true base health. [1, 2]",
+       "x": 440,
+       "y": 176,
+       "w": 450,
+       "h": 300,
+       "size": 22,
+       "id": "e3_5"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "lay": "chart",
+     "notes": "The startup’s churned MRR grew modestly over the year, but expansion accelerated faster, a pattern that investors view positively. These figures set the stage for calculating net retention. We now look at overall MRR performance and contraction effects.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Churn and Expansion Metrics by Quarter ($)",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e4_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e4_2"
+      },
+      {
+       "type": "chart",
+       "text": "",
+       "chart": {
+        "type": "line",
+        "labels": [
+         "Q1 2024",
+         "Q2 2024",
+         "Q3 2024",
+         "Q4 2024"
+        ],
+        "data": [
+         61500,
+         70250,
+         88100,
+         96400
+        ],
+        "unit": "$",
+        "name": "Expansion",
+        "kaynak": "kullanici",
+        "series": [
+         {
+          "ad": "Expansion",
+          "birim": "$",
+          "data": [
+           61500,
+           70250,
+           88100,
+           96400
+          ]
+         },
+         {
+          "ad": "Churned MRR",
+          "birim": "$",
+          "data": [
+           37200,
+           41000,
+           39800,
+           45300
+          ]
+         }
+        ]
+       },
+       "x": 90,
+       "y": 146,
+       "w": 780,
+       "h": 316,
+       "size": 24,
+       "id": "e4_3"
+      },
+      {
+       "type": "t",
+       "text": "Churned MRR: $37,200 in Q1 2024, rising to $45,300 in Q4 2024.",
+       "x": 90,
+       "y": 470,
+       "w": 780,
+       "h": 40,
+       "size": 18,
+       "id": "e4_4"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "lay": "list",
+     "notes": "The month‑to‑month increase in total MRR shows that expansion more than compensates for both churn and any downgrades. This upward trend is a key indicator of a healthy SaaS business. The next slide translates these numbers into the NRR formula.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Contraction and MRR Performance Overview",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e5_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e5_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 166,
+       "w": 213,
+       "h": 270,
+       "size": 24,
+       "id": "e5_3"
+      },
+      {
+       "type": "t",
+       "text": "MRR grew from $1.24 M in Q1 2024 to $1.51 M in Q4 2024.",
+       "x": 85,
+       "y": 192,
+       "w": 183,
+       "h": 220,
+       "size": 26,
+       "id": "e5_4"
+      },
+      {
+       "type": "ul",
+       "text": "Contraction (downgrades) is embedded in the churned MRR figures.\nSteady MRR growth despite churn indicates effective upsell strategy.",
+       "x": 303,
+       "y": 176,
+       "w": 283,
+       "h": 300,
+       "size": 22,
+       "id": "e5_5"
+      },
+      {
+       "type": "t",
+       "text": "Photo: Morgan Housel / Unsplash · Unsplash License",
+       "x": 610,
+       "y": 355,
+       "w": 300,
+       "h": 22,
+       "size": 12,
+       "id": "e5_6"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "lay": "table",
+     "notes": "This table summarizes the core revenue inputs for each quarter, providing the raw data needed for NRR calculation. Investors can see the trajectory of both churn and expansion side by side. For example, a 104 % NRR was derived from $1,000,000 base, $50,000 churn, $30,000 contraction, and $120,000 expansion, illustrating the 12‑point gap expansion closes.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Quarterly Financial Metrics Table",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e6_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e6_2"
+      },
+      {
+       "type": "table",
+       "text": "",
+       "table": {
+        "headers": [
+         "Quarter",
+         "MRR ($)",
+         "Churned MRR ($)",
+         "Expansion ($)"
+        ],
+        "rows": [
+         [
+          "Q1 2024",
+          "1,240,000",
+          "37,200",
+          "61,500"
+         ],
+         [
+          "Q2 2024",
+          "1,318,500",
+          "41,000",
+          "70,250"
+         ],
+         [
+          "Q3 2024",
+          "1,402,750",
+          "39,800",
+          "88,100"
+         ],
+         [
+          "Q4 2024",
+          "1,511,300",
+          "45,300",
+          "96,400"
+         ]
+        ]
+       },
+       "x": 70,
+       "y": 150,
+       "w": 820,
+       "h": 340,
+       "size": 19,
+       "id": "e6_3"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "lay": "list",
+     "notes": "Using the formula NRR = (Starting MRR + Expansion − Churn) / Starting MRR × 100 (source ), the startup achieved NRR above 100 % from Q2 onward, indicating net expansion despite churn. These percentages demonstrate that existing customers are generating more revenue each quarter. The final slide distills the strategic implications.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Net Revenue Retention Percentages by Quarter",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e7_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e7_2"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 70,
+       "y": 170,
+       "w": 163,
+       "h": 280,
+       "size": 24,
+       "id": "e7_3"
+      },
+      {
+       "type": "h",
+       "text": "01",
+       "x": 81,
+       "y": 184,
+       "w": 50,
+       "h": 50,
+       "size": 34,
+       "id": "e7_4"
+      },
+      {
+       "type": "t",
+       "text": "102.4 % — NRR Q2 2024",
+       "x": 81,
+       "y": 244,
+       "w": 140,
+       "h": 192,
+       "size": 23,
+       "id": "e7_5"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 246,
+       "y": 170,
+       "w": 163,
+       "h": 280,
+       "size": 24,
+       "id": "e7_6"
+      },
+      {
+       "type": "h",
+       "text": "02",
+       "x": 258,
+       "y": 184,
+       "w": 50,
+       "h": 50,
+       "size": 34,
+       "id": "e7_7"
+      },
+      {
+       "type": "t",
+       "text": "103.6 % — NRR Q3 2024",
+       "x": 258,
+       "y": 244,
+       "w": 140,
+       "h": 192,
+       "size": 23,
+       "id": "e7_8"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 422,
+       "y": 170,
+       "w": 163,
+       "h": 280,
+       "size": 24,
+       "id": "e7_9"
+      },
+      {
+       "type": "h",
+       "text": "03",
+       "x": 434,
+       "y": 184,
+       "w": 50,
+       "h": 50,
+       "size": 34,
+       "id": "e7_10"
+      },
+      {
+       "type": "t",
+       "text": "103.6 % — NRR Q4 2024 [3]",
+       "x": 434,
+       "y": 244,
+       "w": 140,
+       "h": 192,
+       "size": 23,
+       "id": "e7_11"
+      },
+      {
+       "type": "t",
+       "text": "Photo: KOBU Agency / Unsplash · Unsplash License",
+       "x": 610,
+       "y": 364,
+       "w": 300,
+       "h": 22,
+       "size": 12,
+       "id": "e7_12"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "lay": "list",
+     "notes": "The data confirms that the startup’s revenue base is expanding organically, a critical signal for investors seeking sustainable growth. With churn under control and expansion accelerating, the business model appears resilient. The 115 % NRR figure, while impressive, depends on the underlying churn trend, which is rising but still offset by strong upsell activity. This concludes the quarterly retention analysis.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Key Takeaways for Investors",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e8_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e8_2"
+      },
+      {
+       "type": "h",
+       "text": "01",
+       "x": 70,
+       "y": 160,
+       "w": 80,
+       "h": 103,
+       "size": 38,
+       "id": "e8_3"
+      },
+      {
+       "type": "t",
+       "text": "NRR consistently above 100 % shows the startup can grow its existing base.",
+       "x": 160,
+       "y": 164,
+       "w": 730,
+       "h": 95,
+       "size": 22,
+       "id": "e8_4"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 160,
+       "y": 265,
+       "w": 730,
+       "h": 2,
+       "size": 24,
+       "id": "e8_5"
+      },
+      {
+       "type": "h",
+       "text": "02",
+       "x": 70,
+       "y": 273,
+       "w": 80,
+       "h": 103,
+       "size": 38,
+       "id": "e8_6"
+      },
+      {
+       "type": "t",
+       "text": "Expansion outpaces churn, driving quarterly MRR growth of about 2 %-3 %. [1, 2, 3]",
+       "x": 160,
+       "y": 277,
+       "w": 730,
+       "h": 95,
+       "size": 22,
+       "id": "e8_7"
+      },
+      {
+       "type": "rect",
+       "text": "",
+       "x": 160,
+       "y": 378,
+       "w": 730,
+       "h": 2,
+       "size": 24,
+       "id": "e8_8"
+      },
+      {
+       "type": "h",
+       "text": "03",
+       "x": 70,
+       "y": 386,
+       "w": 80,
+       "h": 103,
+       "size": 38,
+       "id": "e8_9"
+      },
+      {
+       "type": "t",
+       "text": "Strong retention metrics suggest durable revenue and lower reliance on new sales.",
+       "x": 160,
+       "y": 390,
+       "w": 730,
+       "h": 95,
+       "size": 22,
+       "id": "e8_10"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "lay": "refs",
+     "notes": "Do not read the list aloud. Say that every fact and number in the deck comes from these sources and that you can share the links afterwards, then move on to the closing slide.",
+     "els": [
+      {
+       "type": "h",
+       "text": "References",
+       "x": 70,
+       "y": 46,
+       "w": 820,
+       "h": 74,
+       "size": 42,
+       "id": "e9_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 70,
+       "y": 118,
+       "w": 190,
+       "h": 16,
+       "size": 24,
+       "id": "e9_2"
+      },
+      {
+       "type": "ul",
+       "text": "[1] gainsight.com. (2026). GRR vs. NRR: Formulas, Benchmarks, and Key Differences. Retrieved December 1, 2026, from https://www.gainsight.com/blog/the-right-financial-metric-for-customer-success-gross-retention-or-net-retention\n[2] uservoice.com. (n.d.). Net Revenue Retention: Formula & Benchmarks. Retrieved December 1, 2026, from https://uservoice.com/blog/net-revenue-retention\n[3] gigradar.io. (n.d.). Net Revenue Retention: Free NRR Calculator + 2026 Benchmarks. Retrieved December 1, 2026, from https://gigradar.io/blog/net-revenue-retention",
+       "x": 70,
+       "y": 146,
+       "w": 820,
+       "h": 370,
+       "size": 17,
+       "id": "e9_3"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "lay": "end",
+     "notes": "Repeat the key messages once more in short sentences: NRR consistently above 100 % shows the…, Expansion outpaces churn, driving quarterly MRR growth…, Strong retention metrics suggest durable revenue and…. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+     "els": [
+      {
+       "type": "h",
+       "text": "Thank you",
+       "x": 80,
+       "y": 150,
+       "w": 800,
+       "h": 110,
+       "size": 64,
+       "id": "e10_1"
+      },
+      {
+       "type": "mark",
+       "text": "",
+       "x": 330,
+       "y": 262,
+       "w": 300,
+       "h": 20,
+       "size": 24,
+       "id": "e10_2"
+      },
+      {
+       "type": "t",
+       "text": "Questions?",
+       "x": 80,
+       "y": 300,
+       "w": 800,
+       "h": 50,
+       "size": 28,
+       "id": "e10_3"
+      }
+     ]
+    }
+   ],
+   "butunluk": {
+    "sentetik": false
+   }
+  }
+ }
+}

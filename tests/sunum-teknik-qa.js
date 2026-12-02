@@ -49,7 +49,7 @@ test('T1 teknikQA yalnız okur: kaydettirmez, çizmez, sığdırmaz, bildirim g�
 
 test('T2 kodlar tek tabloda: kullanılan her kod TEKNIK\'te, TEKNIK\'teki her kod bir yerde üretiliyor; sayısal teknik puan yok', () => {
   const tablo = Object.keys(Function('return ' + BLOK.slice(BLOK.indexOf('{'), BLOK.indexOf('\n  };\n') + 4))());
-  assert.equal(tablo.length, 37);      /* #75: +1 FONT_TOO_SMALL (role göre en küçük punto, modelden bağımsız); #38: +8 deterministik kural (sayı ×2, meta, yerel ayar, kaynaksız, atıf ×3); #45: +1 EXPORT_ELEMENT_SKIPPED (tanınmayan öğe PPTX'te sessizce düşmez) */
+  assert.equal(tablo.length, 38);      /* #79: +1 LOCALE_NUMBER (deste dilinde yanlış okunacak binlik/ondalık ayırıcı: metin, tablo, not); #75: +1 FONT_TOO_SMALL (role göre en küçük punto, modelden bağımsız); #38: +8 deterministik kural (sayı ×2, meta, yerel ayar, kaynaksız, atıf ×3); #45: +1 EXPORT_ELEMENT_SKIPPED (tanınmayan öğe PPTX'te sessizce düşmez) */
   const govde = ink.replace(BLOK.slice(0, BLOK.indexOf('\n  };\n')), '');
   const kullanilan = new Set((govde.match(/'([A-Z][A-Z_]{4,})'/g) || []).map((x) => x.slice(1, -1)).filter((x) => /_/.test(x) && tablo.includes(x) || /^(DECK|SLIDE|PLACEHOLDER|EL|LAYOUT|CHART|TABLE|IMG|CREDIT|TEXT|FONT|REFS|FALLBACK|SNAPSHOT|EXPORT|PDF)_/.test(x)));
   kullanilan.forEach((k) => assert.ok(tablo.includes(k), 'tabloda olmayan kod: ' + k));

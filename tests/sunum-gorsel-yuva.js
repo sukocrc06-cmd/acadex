@@ -197,7 +197,7 @@ test('G8 Yuva sığma denetimi: taşma, yazı-fotoğraf çakışması, 18 px ve 
   assert.match(y, /var d = \{ id: sl\.id, lay: sl\.lay, v: sl\.v, bg: sl\.bg, els: clone\(sl\.els\) \}/, 'deneme asetatın kendisinde');
   assert.match(y, /fitAktar\(sl\.els, d\.els\)/, 'deneme asıl boyut kaydını taşımıyor (Phase 1 sığdırma)');
   assert.match(y, /Object\.assign\(\{\}, p, \{ track: null \}\)/, 'deneme Unsplash indirme sayacını tetikliyor');
-  assert.match(y, /if \(hd > e\.h \+ 3 \|\| e\.y \+ hd > H - 2 \|\| e\.x < 0 \|\| e\.x \+ e\.w > W \+ 1\) return null;/);
+  assert.match(y, /if \(hd > e\.h \+ 3 \|\| e\.y \+ hd > H - 2 \|\| e\.x < 0 \|\| e\.x \+ e\.w > W \+ 1 \|\| kiriliyor\(e, d\)\) return null;/);      /* #79 L-30: kırılan tek parça etiket de yuvayı kapatır */
   assert.match(y, /e\.y < g\.y \+ g\.h - 1 && e\.y \+ hd > g\.y \+ 1\) return null;/);
   assert.match(y, /if \(\(e\.size < GOVDE_MIN && e\.size < o\) \|\| o - e\.size > DUSUS_MAX\) return null;/);
   assert.match(ink, /var gorselSec = function \(sl, ps, bic, alt\) \{\n    if \(!yaziHazirMi\(\)\) return null;/, 'doğrulanmamış yazıyla ölçülüyor');

@@ -1,0 +1,251 @@
+{
+ "kaynak": "#78 canlı benchmark S08 (bütün deste) ve S10 asetat 6; kimlik içermez",
+ "sorun": "L-13 test asetatında doğru seçenek yok; L-20 test asetatına CONCEPT_INCOMPLETE; L-19 \"The chart isolates\" görselsiz asetatta",
+ "S08": {
+  "lang": "en",
+  "title": "Teaching the PDCA Cycle to First‑Year Engineers",
+  "butunluk": {},
+  "slides": [
+   {
+    "id": "mx570r44gqex",
+    "lay": "cover",
+    "notes": "Introduce yourself and state the topic in one sentence: “Teaching the PDCA Cycle to First‑Year Engineers”. Tell the audience what they will know by the end. The flow is: Why PDCA matters for new engineers, Concrete examples for each PDCA stage, Quick quiz: Identify the PDCA step. Mention that you have left time for questions at the end.",
+    "els": [
+     {
+      "id": "mx570r445ip6",
+      "type": "h",
+      "text": "Teaching the PDCA Cycle to First‑Year Engineers"
+     },
+     {
+      "id": "mx570r44an9w",
+      "type": "t",
+      "text": "December 2026"
+     },
+     {
+      "id": "mx570tkv0d68",
+      "type": "t",
+      "text": "Photo: Jeswin Thomas / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx570r44jjnj",
+    "lay": "list",
+    "notes": "I start by showing that PDCA is essentially the scientific method, which every engineering student already knows. This connection makes the cycle feel familiar and useful for lab work and design projects. Next, we’ll see concrete examples for each stage.",
+    "els": [
+     {
+      "id": "mx570r444z16",
+      "type": "h",
+      "text": "Why PDCA matters for new engineers"
+     },
+     {
+      "id": "mx570r44eioe",
+      "type": "t",
+      "text": "Scientific method link"
+     },
+     {
+      "id": "mx570r448gsm",
+      "type": "t",
+      "text": "PDCA uses planning, experiment, analysis and iteration."
+     },
+     {
+      "id": "mx570r44dff2",
+      "type": "t",
+      "text": "Continuous improvement"
+     },
+     {
+      "id": "mx570r440kco",
+      "type": "t",
+      "text": "The cycle never stops, helping students refine designs."
+     },
+     {
+      "id": "mx570r44c34s",
+      "type": "t",
+      "text": "Easy framework"
+     },
+     {
+      "id": "mx570r44bh9r",
+      "type": "t",
+      "text": "Four clear steps that match typical project workflows. [1]"
+     },
+     {
+      "id": "mx570tleidob",
+      "type": "t",
+      "text": "Photo: ThisisEngineering / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx570r457w4c",
+    "lay": "table",
+    "notes": "Here the table pairs each PDCA step with a simple engineering lab example taken directly from the sources. Planning means writing a test plan, doing is running the test, checking is reviewing results, and acting is revising the plan for the next run. This concrete mapping helps students see how the abstract cycle fits their coursework. Now we’ll test their understanding with a quick quiz.",
+    "els": [
+     {
+      "id": "mx570r45co22",
+      "type": "h",
+      "text": "Concrete examples for each PDCA stage"
+     },
+     {
+      "id": "mx570r450f7i",
+      "type": "table",
+      "text": "",
+      "table": {
+       "headers": [
+        "Stage",
+        "Example"
+       ],
+       "rows": [
+        [
+         "Plan",
+         "Define hypothesis and experimental variables (source 1)"
+        ],
+        [
+         "Do",
+         "Carry out the experiment according to the plan (source 1)"
+        ],
+        [
+         "Check",
+         "Analyze collected data to see if the hypothesis holds (source 1)"
+        ],
+        [
+         "Act",
+         "Adjust the hypothesis and plan for the next iteration (source 2)"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "mx570r45ay4l",
+      "type": "t",
+      "text": "Source: [1, 2]"
+     }
+    ]
+   },
+   {
+    "id": "mx570r5onw8l",
+    "lay": "list",
+    "notes": "I ask a short question to check whether students can place the ‘Check’ stage in context. The correct answer is Option B, because after checking the data you act to improve the next cycle. This reinforces the loop and prepares them to apply PDCA in future projects.",
+    "els": [
+     {
+      "id": "mx570r5o4jvt",
+      "type": "h",
+      "text": "Quick quiz: Identify the PDCA step"
+     },
+     {
+      "id": "mx570r5ohkqr",
+      "type": "h",
+      "text": "1"
+     },
+     {
+      "id": "mx570r5o1hg0",
+      "type": "t",
+      "text": "Question: After collecting measurement data, which PDCA stage comes next?"
+     },
+     {
+      "id": "mx570r5o4se3",
+      "type": "h",
+      "text": "2"
+     },
+     {
+      "id": "mx570r5oa0kc",
+      "type": "t",
+      "text": "Option A: Do – continue running the same experiment."
+     },
+     {
+      "id": "mx570r5od4wh",
+      "type": "h",
+      "text": "3"
+     },
+     {
+      "id": "mx570r5o1t4o",
+      "type": "t",
+      "text": "Option B: Act – modify the plan based on the analysis. [1, 3]"
+     }
+    ]
+   },
+   {
+    "id": "mx570r5otqbl",
+    "lay": "refs",
+    "notes": "Do not read the list aloud. Say that every fact and number in the deck comes from these sources and that you can share the links afterwards, then move on to the closing slide.",
+    "els": [
+     {
+      "id": "mx570r5ocm6q",
+      "type": "h",
+      "text": "References"
+     },
+     {
+      "id": "mx570r5oyyzz",
+      "type": "ul",
+      "text": "[1] xmind.com. (n.d.). Plan-Do-Check-Act explained with PDCA examples. Retrieved December 1, 2026, from https://xmind.com/blog/plan-do-check-act-pdca\n[2] strategypunk.com. (n.d.). Plan Do Act Check (PDCA) Cycle: Free Template. Retrieved December 1, 2026, from https://www.strategypunk.com/plan-do-act-check-pdca-cycle\n[3] blog.ticktick.com. (2021). PDCA Cycle Explained: 4 Steps for Continuous Learning and Improvement. Retrieved December 1, 2026, from https://blog.ticktick.com/2021/01/28/pdca-cycle-explained"
+     }
+    ]
+   },
+   {
+    "id": "mx570r5ofvmb",
+    "lay": "end",
+    "notes": "Repeat the key messages once more in short sentences: Question, Option A, Option B. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+    "els": [
+     {
+      "id": "mx570r5ooacv",
+      "type": "h",
+      "text": "Thank you"
+     },
+     {
+      "id": "mx570r5oegfm",
+      "type": "t",
+      "text": "Questions?"
+     }
+    ]
+   }
+  ]
+ },
+ "S10_6": {
+  "lang": "en",
+  "title": "Electric Bus Fleet Transition – Costs, Emissions & Timeline",
+  "butunluk": {},
+  "slides": [
+   {
+    "id": "mx578ox4g2up",
+    "lay": "list",
+    "notes": "The chart isolates CO₂ so the audience can see the environmental impact without mixing financial data. Next, we examine the capital costs.",
+    "els": [
+     {
+      "id": "mx578ox4wrah",
+      "type": "h",
+      "text": "Projected CO₂ Reductions by Year (t)"
+     },
+     {
+      "id": "mx578ox41v0i",
+      "type": "t",
+      "text": "2025"
+     },
+     {
+      "id": "mx578ox429pn",
+      "type": "t",
+      "text": "1,850 t CO₂ avoided with 20 electric buses."
+     },
+     {
+      "id": "mx578ox4n5cy",
+      "type": "t",
+      "text": "2027"
+     },
+     {
+      "id": "mx578ox4u9oa",
+      "type": "t",
+      "text": "4,920 t CO₂ avoided as fleet grows to 55 buses."
+     },
+     {
+      "id": "mx578ox44h4v",
+      "type": "t",
+      "text": "2030"
+     },
+     {
+      "id": "mx578ox456u9",
+      "type": "t",
+      "text": "10,600 t CO₂ avoided at full 120-bus deployment."
+     }
+    ]
+   }
+  ]
+ }
+}

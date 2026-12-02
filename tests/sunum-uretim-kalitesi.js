@@ -102,7 +102,7 @@ test('A3 istemci kalıpları sunucunun birebir kopyası (QK_DOLGU = UR_DOLGU, QK
   assert.equal(istemci.QK_GENEL.source, F.UR_GENEL.source); assert.equal(istemci.QK_GENEL.flags, F.UR_GENEL.flags);
 });
 test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) aynı; planlayıcıya USER FOCUS', () => {
-  assert.match(srv, /const plan = \(ask \? `\\nAUDIENCE EXPECTS: \$\{ask\}` : ""\) \+ \(aspects\.length \? `\\nASPECTS: \$\{aspects\.join\("; "\)\}` : ""\) \+ \(niyet\.talimat \? `\\nUSER INSTRUCTIONS: \$\{niyet\.talimat\}` : ""\) \+ up\.satir;/);      /* #74-R5 (R5-03): üretim planı satırı notun ARDINDAN; plan yoksa up.satir "" (sunum-r5-fonksiyonel P1) */
+  assert.match(srv, /const plan = \(ask \? `\\nAUDIENCE EXPECTS: \$\{ask\}` : ""\) \+ \(aspects\.length \? `\\nASPECTS: \$\{aspects\.join\("; "\)\}` : ""\) \+ \(niyet\.talimat \? `\\nUSER INSTRUCTIONS: \$\{niyet\.talimat\}` : ""\) \+ urHesapSatir\(hesapK, lang\) \+ urZorunlu\(topic, niyet\.talimat, lang\) \+ up\.satir;/);      /* #79: uygulamanın hesabı (sunum-79-kalite L06-S); urZorunlu L12/L15 */      /* #74-R5 (R5-03): üretim planı satırı notun ARDINDAN; plan yoksa up.satir "" (sunum-r5-fonksiyonel P1) */
   /* #72: üç deneme tek `bas` başlığını paylaşır (en çok iki yazım isteği; 413'te küçülür, 429'da durur) */
   assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 1);
   assert.equal((srv.match(/sys, bas \+ srcBlock\(/g) || []).length, 3);

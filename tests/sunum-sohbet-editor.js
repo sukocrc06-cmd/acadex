@@ -254,7 +254,7 @@ test('B2 katı şema: bozuk JSON, bilinmeyen işlem, uydurma öğe/asetat, fazla
     ['niyet', (g) => JSON.stringify(Object.assign(JSON.parse(plan(g, akademik)), { intent: 'answer' }))], ['niyet', () => niyet('edit_proposal', 'Yaptım.')], ['alan', () => niyet('apply_now', 'Uyguladım.')],
     ['metin', (g) => plan(g, (t) => t + ' <b>x</b>')], ['bos', () => '']];
   for (const [kod, f] of BOZ) { const d = deste(), F = hazir(d, { groq: f }), once = JSON.stringify(d); F.sdGonder('5. slaytı akademik yap'); tik(F, { 'data-sh-onay': '' }); await bekle();
-    assert.equal(etiket(F), 'failed:yanit', kod); assert.equal(F.fn.log[0].durum, 'yanit'); assert.equal(F.fn.log ? JSON.stringify(F.fn.log).indexOf('planlanmalı') : -1, -1, 'günlükte metin yok'); assert.equal(JSON.stringify(d), once, kod); }
+    assert.equal(etiket(F), 'failed:yanit', kod); assert.equal(F.fn.log[0].durum, 'yanit'); assert.equal(F.fn.log[0].neden, kod, 'günlükte ret nedeni (#79 L-37)'); assert.match(son(F).h, new RegExp('data-sh-neden="' + kod + '"'), 'panelde ret nedeni (#79 L-37)'); assert.equal(F.fn.log ? JSON.stringify(F.fn.log).indexOf('planlanmalı') : -1, -1, 'günlükte metin yok'); assert.equal(JSON.stringify(d), once, kod); }
   /* sunucu düşürmese bile istemci şeması aynı kuralları uygular (sunucuyu atlayan sahte yanıt) */
   const d = deste(), F = kur({ deck: d }), A = F.sdAnla('5. slaytı akademik yap', d, null, null); A.H = F.sdOgeler(A, d).H; const I = F.sdIstek(A, d, false, null), G = I.govde;
   const p0 = { intent: 'edit_proposal', assistant_message: 'x', clarification: null, proposal: { scope: 'element', targets: [{ slide_id: 's4', element_id: 'u4', expected_text_hash: G.hedefler[0].hash, operation: 'replace_text', replacement_text: 'Gölge alanları tasarlanmalı.\nAğaç dikimi artırılmalı.', reason: 'r' }], evidence: [], limitations: [] } };
@@ -262,7 +262,7 @@ test('B2 katı şema: bozuk JSON, bilinmeyen işlem, uydurma öğe/asetat, fazla
   assert.equal(v((p) => { p.proposal.targets[0].operation = 'delete'; }), null); assert.equal(v((p) => { p.proposal.targets[0].element_id = 'c3'; }), null); assert.equal(v((p) => { p.x = 1; }), null);
   assert.equal(v((p) => { p.proposal.targets[0].x = 1; }), null); assert.equal(v((p) => { p.proposal.evidence = [{ sid: 'wuydurma1', pid: 'puydurma1' }]; }), null); assert.equal(v((p) => { p.proposal = null; }), null);
   const r = await F.sdModel(A, I, d, () => Promise.resolve({ v: 1, durum: 'tamam', plan: v((p) => p) && kopya(p0) })); assert.equal(r.durum, 'tamam'); assert.ok(r.K);
-  const r2 = await F.sdModel(A, I, d, () => Promise.resolve({ v: 1, durum: 'tamam', plan: Object.assign(kopya(p0), { extra: 1 }) })); assert.equal(r2.durum, 'yanit');
+  const r2 = await F.sdModel(A, I, d, () => Promise.resolve({ v: 1, durum: 'tamam', plan: Object.assign(kopya(p0), { extra: 1 }) })); assert.equal(r2.durum, 'yanit'); assert.equal(r2.neden, 'istemci', 'istemci şeması ayrı neden (#79 L-37)');
 });
 test('B3 Öneriyi düzenle: kullanıcı metni yeniden denetlenir; sayı/olumsuzluk reddi, temiz düzenleme kabul ve kullanıcı önerisi olur', async () => {
   const d = deste(), F = hazir(d, { groq: (g) => plan(g, akademik) }), once = JSON.stringify(d); F.sdGonder('5. slaytı akademik yap'); tik(F, { 'data-sh-onay': '' }); await bekle();
@@ -412,7 +412,7 @@ test('F3 mesaj başına en çok bir çağrı, yeniden deneme yok; 12 KB sınır�
 });
 test('F4 günlükte yalnız sayılar ve kısa kodlar: komut, metin, parça, başlık yok', async () => {
   const d = deste(), F = await modelKos(d, '4. slaytı kaynaklarla netleştir', (g) => plan(g, (t) => t.replace('farklılaşıyor', 'farklılık gösteriyor')));
-  const L = F.fn.log[0]; assert.deepEqual(Object.keys(L).sort(), ['durum', 'ev', 'hedef', 'istek', 'ms', 'parca', 'rid'].sort());
+  const L = F.fn.log[0]; assert.deepEqual(Object.keys(L).sort(), ['durum', 'ev', 'hedef', 'istek', 'ms', 'neden', 'parca', 'rid'].sort()); assert.equal(L.neden, null, 'başarılı yanıtta ret nedeni yok');      /* #79 L-37: neden yalnız kod */
   Object.entries(L).forEach(([k, v]) => assert.ok(typeof v === 'number' || v === null || (typeof v === 'string' && /^[a-z0-9_]{1,24}$/.test(v)), k + '=' + v));
   const y = kopya(F.fn.g[0]); assert.ok(JSON.stringify(L).indexOf('Türkiye') < 0 && JSON.stringify(L).indexOf(y.komut) < 0);
   assert.ok(/console\.log\(JSON\.stringify\(r\.log\)\)|console\.log\(JSON\.stringify\(sr\.log\)\)|r\.log/.test(cut(srv, 'if (action === "sohbet_duzenle")', '\n    }\n')), 'rota günlüğe yalnız log nesnesini yazar');

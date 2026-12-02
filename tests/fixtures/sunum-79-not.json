@@ -1,0 +1,256 @@
+{
+ "kaynak": "#78 canlı S07-EGITIM-TR (ham/S07.json deste, 01.12.2026); yalnız görünür öğeler + notlar, görsel/künye/iddia çıkarıldı",
+ "sorun": "4. asetatın notu 5.yi, 5.nin notu 6.yı anlatıyor (L-11); PPTX notesSlide aynı",
+ "deste": {
+  "lang": "tr",
+  "title": "Lise Kimya Laboratuvarında Güvenli Çalışma Süreci",
+  "slides": [
+   {
+    "id": "mx536q5hhym4",
+    "lay": "cover",
+    "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Lise Kimya Laboratuvarında Güvenli Çalışma Süreci”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Riskler ve Güvenlik: Laboratuvar Kazalarının Önemi, Haftalık Uygulama Planı: Pazartesi-Çarşamba-Cuma, Güvenlik Ekipmanları ve Laboratuvar Düzeni, Kimyasal Güvenlik: Doğru Kullanım ve Depolama. Sorular için sona zaman ayırdığını belirt.",
+    "els": [
+     {
+      "id": "mx536q5h0z4l",
+      "type": "h",
+      "text": "Lise Kimya Laboratuvarında Güvenli Çalışma Süreci"
+     },
+     {
+      "id": "mx536q5hda92",
+      "type": "t",
+      "text": "Aralık 2026"
+     },
+     {
+      "id": "mx536u2a9ane",
+      "type": "t",
+      "text": "Fotoğraf: Giovanna Canu, Sofia Gambaro, Francesca Cirisano, CNR-ICMATE / Wikimedia Commons · CC BY 4.0"
+     }
+    ]
+   },
+   {
+    "id": "mx536q6au94m",
+    "lay": "two",
+    "notes": "Bu slaytta, kişisel koruyucu donanım (Gözlük, eldiven, önlük) ve temel kuralların uygulanmasının kazaları önemli ölçüde azalttığı vurgulanıyor. Örneğin, göz yıkama istasyonu ve solunum koruması zorunlu tutulduğunda, kimyasal sıçramalara karşı etkili bir bariyer sağlanır. Böylece güvenli bir çalışma ortamı oluşturulur.",
+    "els": [
+     {
+      "id": "mx536q6alwfv",
+      "type": "h",
+      "text": "Riskler ve Güvenlik: Laboratuvar Kazalarının Önemi"
+     },
+     {
+      "id": "mx536q6ayrvc",
+      "type": "t",
+      "text": "Riskler"
+     },
+     {
+      "id": "mx536q6aiie4",
+      "type": "t",
+      "text": "Kaza olasılığı: Kimyasal temas ve yanma riskleri yüksek"
+     },
+     {
+      "id": "mx536q6aljbx",
+      "type": "t",
+      "text": "Güvenlik"
+     },
+     {
+      "id": "mx536q6akt7b",
+      "type": "t",
+      "text": "Koruyucu önlem: Kişisel koruyucu donanım ve kurallar kazaları azaltır [1]"
+     },
+     {
+      "id": "mx536u2iaymq",
+      "type": "t",
+      "text": "Fotoğraf: Adam Bezer / Unsplash · Unsplash License"
+     }
+    ]
+   },
+   {
+    "id": "mx536q70jyup",
+    "lay": "time",
+    "notes": "Haftanın üç gününe bölünmüş uygulama planı, laboratuvar güvenliğinin sistematik bir şekilde pekiştirilmesini amaçlıyor. Pazartesi’de ekipman kontrolü ve düzen, Çarşamba’da kimyasal güvenliği ve MSDS incelemesi, Cuma’da ise acil durum prosedürleri ve ilk müdahale uygulaması ele alınıyor. Bu yapı, öğrencilerin her gün farklı bir güvenlik alanında pratik yapmalarını sağlar.",
+    "els": [
+     {
+      "id": "mx536q70ozjk",
+      "type": "h",
+      "text": "Haftalık Uygulama Planı: Pazartesi-Çarşamba-Cuma"
+     },
+     {
+      "id": "mx536q70oziu",
+      "type": "t",
+      "text": "Pazartesi: Güvenlik ekipmanları kontrolü ve laboratuvar düzeni"
+     },
+     {
+      "id": "mx536q700bpn",
+      "type": "t",
+      "text": "Çarşamba: Kimyasal maddelerin güvenli kullanımı ve MSDS incelemesi"
+     },
+     {
+      "id": "mx536q70ysuh",
+      "type": "t",
+      "text": "Cuma: Acil durum prosedürleri ve ilk müdahale uygulaması [1, 4]"
+     }
+    ]
+   },
+   {
+    "id": "mx536q71tnb9",
+    "lay": "table",
+    "notes": "Kimyasal güvenlik, MSDS’nin incelenmesiyle risklerin anlaşılmasıyla başlar. Etiketleme, GHS ve NFPA sınıflandırmasıyla kimyasalın tehlike seviyesini gösterir. Depolamada, uyumlu kimyasallar aynı dolapta, uyumsuz olanlar ayrı dolapta tutulmalıdır. Bu düzen, yanlış karışım riskini azaltır ve laboratuvar güvenliğini artırır.",
+    "els": [
+     {
+      "id": "mx536q71sr4r",
+      "type": "h",
+      "text": "Güvenlik Ekipmanları ve Laboratuvar Düzeni"
+     },
+     {
+      "id": "mx536q71ij0o",
+      "type": "table",
+      "text": "",
+      "table": {
+       "headers": [
+        "Ekipman",
+        "Kullanım Şekli"
+       ],
+       "rows": [
+        [
+         "Göz yıkama istasyonu",
+         "Kimyasal temasında 15 saniye akıtma"
+        ],
+        [
+         "Koruyucu gözlük",
+         "Tüm deneylerde takma"
+        ],
+        [
+         "Laboratuvar önlüğü",
+         "Kimyasal sıçramalarına karşı koruma"
+        ]
+       ]
+      }
+     },
+     {
+      "id": "mx536q71razm",
+      "type": "t",
+      "text": "Kaynak: [1, 4]"
+     }
+    ]
+   },
+   {
+    "id": "mx536q71p47h",
+    "lay": "list",
+    "notes": "Kişisel koruyucu donanım her deney öncesinde kontrol edilmelidir. Kimyasal bilgi için MSDS ve etiketler mutlaka okunmalıdır. Acil durum hazırlığında telefon numaraları ve ilk yardım ekipmanları bilinmelidir. Bu üç kriter, güvenli bir laboratuvar kültürünün temel taşlarıdır.",
+    "els": [
+     {
+      "id": "mx536q711806",
+      "type": "h",
+      "text": "Kimyasal Güvenlik: Doğru Kullanım ve Depolama"
+     },
+     {
+      "id": "mx536q71vtk6",
+      "type": "t",
+      "text": "Kimyasal bilgi formu"
+     },
+     {
+      "id": "mx536q7121sj",
+      "type": "t",
+      "text": "MSDS incelenerek riskler anlaşılır"
+     },
+     {
+      "id": "mx536q71lm6e",
+      "type": "t",
+      "text": "Etiketleme"
+     },
+     {
+      "id": "mx536q71u47s",
+      "type": "t",
+      "text": "GHS ve NFPA sınıflandırmasıyla tanımlama yapılır"
+     },
+     {
+      "id": "mx536q71g2zw",
+      "type": "t",
+      "text": "Depolama"
+     },
+     {
+      "id": "mx536q71az0f",
+      "type": "t",
+      "text": "Uyumlu kimyasallar aynı dolapta, ayrı dolapta tutma [1, 3]"
+     }
+    ]
+   },
+   {
+    "id": "mx536q80uqec",
+    "lay": "list",
+    "notes": "Haftalık planı tamamladıktan sonra öğrenciler kendilerini üç temel kriter üzerinden değerlendirebilir: ekipman kontrolü, kimyasal bilgi ve acil durum hazırlığı. Kaynaklar, bu alanların eksiksiz olmasının güvenli laboratuvar ortamı için vazgeçilmez olduğunu belirtiyor. Böylece öğrenciler, güvenlik bilincini pekiştirir ve sürdürülebilir bir çalışma kültürü oluşturur.",
+    "els": [
+     {
+      "id": "mx536q802tua",
+      "type": "h",
+      "text": "Öz Değerlendirme ve Ana Çıkarımlar"
+     },
+     {
+      "id": "mx536q802r91",
+      "type": "h",
+      "text": "01"
+     },
+     {
+      "id": "mx536q80dleo",
+      "type": "t",
+      "text": "Kişisel koruyucu donanım: Her deney öncesi kontrol edilmelidir"
+     },
+     {
+      "id": "mx536q80mu8t",
+      "type": "h",
+      "text": "02"
+     },
+     {
+      "id": "mx536q80j7z3",
+      "type": "t",
+      "text": "Kimyasal bilgi: MSDS ve etiketler mutlaka okunmalıdır"
+     },
+     {
+      "id": "mx536q80m2d3",
+      "type": "h",
+      "text": "03"
+     },
+     {
+      "id": "mx536q800jby",
+      "type": "t",
+      "text": "Acil durum: Telefon numaraları ve ilk yardım ekipmanları bilinmelidir [1, 2]"
+     }
+    ]
+   },
+   {
+    "id": "mx536q803y12",
+    "lay": "refs",
+    "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+    "els": [
+     {
+      "id": "mx536q80i7ru",
+      "type": "h",
+      "text": "Kaynakça"
+     },
+     {
+      "id": "mx536q80sfle",
+      "type": "ul",
+      "text": "[1] uludag.edu.tr. (2026). Laboratuvar Güvenliği El Kitabı. Erişim tarihi: 1 Aralık 2026. https://uludag.edu.tr/dosyalar/gida/Konu/2026/Gida-Muhendisligi-Laboratuvar-Guvenligi-El-Kitabi.pdf\n[2] static.adiyaman.edu.tr. (2019). LABORATUVAR GÜVENLİĞİ EL KİTABI. Erişim tarihi: 1 Aralık 2026. https://static.adiyaman.edu.tr/files/3/labaratuvar_guvenigi_el_kitabi.pdf\n[3] cevre.deu.edu.tr. (2017). Laboratuvar Çalışma Kuralları & Güvenliği Klavuzu. Erişim tarihi: 1 Aralık 2026. https://cevre.deu.edu.tr/wp-content/uploads/2017/08/lab-calisma-guvenlik.pdf\n[4] kimya.itu.edu.tr. (2018). KİMYA LABORATUVARI GÜVENLİK KURALLARI. Erişim tarihi: 1 Aralık 2026. https://kimya.itu.edu.tr/docs/librariesprovider22/default-document-library/laboratuvar-guvenlik-kitapcigi8a9b15c6de6646238338c9daa1387179.pdf?sfvrsn=59988040_0"
+     }
+    ]
+   },
+   {
+    "id": "mx536q80mhni",
+    "lay": "end",
+    "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Kişisel koruyucu donanım, Kimyasal bilgi, Acil durum. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+    "els": [
+     {
+      "id": "mx536q80rjx6",
+      "type": "h",
+      "text": "Teşekkürler"
+     },
+     {
+      "id": "mx536q80dnsq",
+      "type": "t",
+      "text": "Sorular?"
+     }
+    ]
+   }
+  ]
+ }
+}
