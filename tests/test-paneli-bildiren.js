@@ -30,8 +30,9 @@ test('görüntü o anki oturumun klasörüne gider (sayfa açılışındaki kull
 test('kayıt kaybolmaz: görüntüsüz gider ya da cihazda bekler, sonra kendiliğinden gönderilir', () => {
   assert.match(js, /catch \(e\) \{ eksik\+\+;/, 'yüklenemeyen görüntü kaydı düşürmez');
   assert.match(js, /' görüntü yüklenemedi; kayıt görüntüsüz gönderildi/);
-  assert.match(js, /var neden = turkce\(e\), ok = await beklet\(kayit, st\.shots\);/);
-  assert.match(js, /window\.addEventListener\('online', bosalt\);/);
+  /* 02.12.2026: önce cihaza yazılır, sonra gönderilir (tests/test-paneli-gorunurluk.js B) */
+  assert.match(js, /var sakli = await beklet\(kayit, st\.shots\);/);
+  assert.match(js, /window\.addEventListener\('online', function \(\) \{ deneme = 0; if \(ME\) bosalt\(\); else init\(\); \}\);/);
   assert.match(js, /LS_KUYRUK = 'axt-kuyruk'/);
   assert.match(js, /if \(!lsKoy\(LS_KUYRUK, k\)\) \{ k\[k\.length - 1\]\.gorsel = \[\];/, 'yer yoksa görüntüsüz saklanır');
 });

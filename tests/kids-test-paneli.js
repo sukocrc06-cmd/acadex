@@ -24,7 +24,8 @@ const js = read('kids/assets/kids-test.js'), ax = read('js/acadex-test.js');
 function calistir(depo) {
   const eklenen = [], zaman = [];
   const D = { createElement: () => ({ set src(v) { eklenen.push(v); } }), head: { appendChild() { } }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
-  const W = { document: D, localStorage: { getItem: (k) => depo[k] || null }, location: { hash: '' } };
+  D.addEventListener = () => { };   /* 29.11 gizli giriş + 02.12 yeniden deneme olayları */
+  const W = { document: D, localStorage: { getItem: (k) => depo[k] || null, removeItem() { } }, location: { hash: '' }, addEventListener() { } };
   W.window = W; vm.createContext(Object.assign(W, { setTimeout: (f) => zaman.push(f) }));
   vm.runInContext(js, W);
   zaman.forEach((f) => f());
@@ -45,13 +46,14 @@ test('Acadex oturumu varsa test düğmesi yüklenir, Kids sayfaları verilir', (
   const S = r.W.ACADEX_TEST_SAYFA;
   assert.ok(S.liste.length >= 12 && S.liste.every((x) => x.startsWith('Kids · ')));
   for (const p of ['Kids · Harita', 'Kids · Masal', 'Kids · Söyle', 'Kids · Sesli cevap / komut', 'Kids · Veli köşesi']) assert.ok(S.liste.includes(p), p);
-  assert.match(js, /return yukle\('\/js\/acadex-test\.js'\)/);
+  assert.match(js, /return W\.acadexTest \? null : yukle\('\/js\/acadex-test\.js'\);/);   /* 02.12: yüklüyse yeniden yüklenmez */
 });
 
 test('acadex-test.js: Kids listesi kullanılır, Acadex davranışı aynı kalır', () => {
   assert.match(ax, /var DIS = window\.ACADEX_TEST_SAYFA \|\| null;/);
   assert.match(ax, /if \(DIS && DIS\.liste && DIS\.liste\.length\) PAGES = DIS\.liste\.slice\(\);/);
-  assert.match(ax, /if \(r\.error \|\| !r\.data\) return;   \/\/ tablo yok ya da ekipte değil: sessiz/, 'ekipte olmayan yine görmez');
+  /* 02.12.2026: ağ hatası yeniden dener; yalnız kesin "ekipte değil" düğmeyi kaldırır (tests/test-paneli-gorunurluk.js) */
+  assert.match(ax, /if \(!r\.data\) \{ lsKoy\(LS_EKIP, null\); kaldir\(\); return; \}   \/\* ekipte değil: sessiz \*\//, 'ekipte olmayan yine görmez');
   const b = read('kids/assets/birlestir.js'), html = read('kids/index.html');
   assert.ok(b.includes("'kids-test.js'")); assert.ok(html.includes(js.trim().slice(0, 1200)), 'eski index: node kids/assets/birlestir.js');
 });

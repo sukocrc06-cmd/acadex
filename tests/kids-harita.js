@@ -89,7 +89,8 @@ test('karşılama: "Bugünün konusu… Hadi oynayalım!" yalnız girişte, hari
 test('paket: index.html yeniden üretildi, önbellek sürümü yeni', () => {
   const html = read('kids/index.html');
   assert.ok(html.includes('function dockHtml(il)') && html.includes('.ka-dock-bosluk{'), 'node kids/assets/birlestir.js');
-  assert.match(read('kids/sw.js'), /acadex-kids-2026-11-29a/);
+  const surum = /const SURUM = 'acadex-kids-([0-9a-z-]+)'/.exec(read('kids/sw.js'))[1];
+  assert.ok(surum >= '2026-11-29a', 'önbellek sürümü 29.11 paketinden eski olamaz: ' + surum);
 });
 
 summary();
