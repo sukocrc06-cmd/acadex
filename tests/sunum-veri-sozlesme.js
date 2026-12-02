@@ -940,7 +940,7 @@ test('AD1 kaynakça adresi: ASCII dışı yüzde kodları çözülür (%20/ayra�
   assert.ok(sv && cl && sv[1] === cl[1] && sv[2] === cl[2], 'sunucu/istemci deseni ve gizli karakter sınırı birebir');
   assert.equal(K.adresOku('https://ex.org/%E2%80%8Bx'), 'https://ex.org/%E2%80%8Bx', 'sıfır genişlikli boşluk kodlu kalır');
   assert.equal(K.adresOku('https://ex.org/%E2%81%A6x'), 'https://ex.org/%E2%81%A6x', 'LRI kodlu kalır');
-  assert.ok(/Erişim tarihi: \$\{accessed\}\. \$\{adresOku\(s\.url\)\}`/.test(SRV) && /from \$\{adresOku\(s\.url\)\}`/.test(SRV), 'apa çözülmüş adresi yazar');
+  assert.ok(/Erişim tarihi: \$\{accessed\}\. \$\{adresOku\(s\.url\)\}(?:\$\{dx\})?`/.test(SRV) && /from \$\{adresOku\(s\.url\)\}(?:\$\{dx\})?`/.test(SRV), 'apa çözülmüş adresi yazar');      /* #80 L-27: ardından yalnız adresten çıkan DOI (dx) gelebilir */
   const reg = { k1: { url: ham } }, r = K.kkRunlar(['[1] ornek-bakanlik.gov.tr. (2026). Kuraklık Eylem Planı. ' + goz, '[2] başka'], reg, '222222');
   assert.equal(r[0].options.hyperlink && r[0].options.hyperlink.url, ham, 'bağlantı hedefi ham kayıt adresi');
   assert.ok(!r[1].options.hyperlink);

@@ -188,7 +188,7 @@ test('G7 İstemci kuralları: düzen ayrılmaz, uçuş denetimi, künye bağı, 
   assert.match(ink, /if \(sl\.imgq\) gorselDurum\(sl, 'ipucu'\);/);
   // sınırlar
   assert.match(ink, /var cap = Math\.min\(8, Math\.max\(3, Math\.ceil\(made\.length \* 0\.4\)\)\);/);
-  assert.match(ink, /GOVDE_MIN = 18, DUSUS_MAX = 4, ALAKA_MIN = 0\.35, BUTCE_ORAN = 0\.4;/);
+  assert.match(ink, /GOVDE_MIN = 18, DUSUS_MAX = 4, ALAKA_MIN = 0\.35, BUTCE_ORAN = 0\.4, SATIR_EM = 9;/);
   assert.ok(!/api\.anthropic|generativelanguage|api\.openai|groq\.com/i.test(blok('  /* ---------- FOTOĞRAF YUVASI MOTORU', '  imGrid.addEventListener')), 'motor model çağırıyor');
 });
 
@@ -200,6 +200,7 @@ test('G8 Yuva sığma denetimi: taşma, yazı-fotoğraf çakışması, 18 px ve 
   assert.match(y, /if \(hd > e\.h \+ 3 \|\| e\.y \+ hd > H - 2 \|\| e\.x < 0 \|\| e\.x \+ e\.w > W \+ 1 \|\| kiriliyor\(e, d\)\) return null;/);      /* #79 L-30: kırılan tek parça etiket de yuvayı kapatır */
   assert.match(y, /e\.y < g\.y \+ g\.h - 1 && e\.y \+ hd > g\.y \+ 1\) return null;/);
   assert.match(y, /if \(\(e\.size < GOVDE_MIN && e\.size < o\) \|\| o - e\.size > DUSUS_MAX\) return null;/);
+  assert.match(y, /if \(e\.w < \(onceW\[e\.id\] \|\| e\.w\) && e\.w < SATIR_EM \* e\.size && hd > 3 \* 1\.25 \* e\.size\) return null;/, '#80 L-33: daralan çok satırlı gövde okunur genişlik altına iniyor');
   assert.match(ink, /var gorselSec = function \(sl, ps, bic, alt\) \{\n    if \(!yaziHazirMi\(\)\) return null;/, 'doğrulanmamış yazıyla ölçülüyor');
 });
 
@@ -219,9 +220,10 @@ if (!CHROME) {
   test('G9 Kabul (A2-A7): pay %30-40, sıfır fotoğraflı deste yalnız uygun yuvası yoksa, veri asetatına fotoğraf yok, taşma/çakışma yok, 18 px, ort. küçülme ≤ 1 px', () => {
     assert.deepEqual(sonuc.hata, []);
     /* Pay hedefi %30-40 kotadır değil (A2): bu sentetik destelerin maddeleri uzun, birçok yuva sığmaz. 54 destelik kabul
-       koşusunda (ACADEX-QA-TRANSFER) pay %34,6; burada alt sınır bu fixture'ın ölçülen değeri. Asıl değişmez: deste
+       koşusunda (ACADEX-QA-TRANSFER) pay %34,6; burada alt sınır bu fixture'ın ölçülen değeri (#80 L-33: çok sütunlu v7/v8
+       gövdesi ≥4 satırda 9 puntodan dara inince yuva kapanır; 19 → 18 asetat, %29,2 → %27,7). Asıl değişmez: deste
        bütçesinin altında kaldıysa bütçe yüzünden dışarıda kalan uygun asetat yoktur. */
-    assert.ok(M.fotoPay >= 0.28 && M.fotoPay <= 0.40, 'fotoğraf payı ' + (100 * M.fotoPay).toFixed(1) + '%');
+    assert.ok(M.fotoPay >= 0.27 && M.fotoPay <= 0.40, 'fotoğraf payı ' + (100 * M.fotoPay).toFixed(1) + '%');
     S.ana.forEach((D) => { const ic = D.slaytlar.filter((s) => !/^(cover|end|refs)$/.test(s.lay || '')), butce = ic.length ? Math.max(1, Math.round(ic.length * 0.4)) : 0, f = ic.filter((s) => s.foto).length;
       assert.ok(f <= butce, 'deste ' + D.deste + ' bütçeyi aştı'); if (f < butce) assert.ok(!ic.some((s) => s.gorsel && /^miss:(butce|atanmadi)$/.test(s.gorsel.durum)), 'deste ' + D.deste + ' bütçenin altında ama uygun asetat dışarıda kaldı'); });
     assert.equal(M.kapakFoto, M.kapak, 'kapak fotoğrafsız kaldı');

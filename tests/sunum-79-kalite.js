@@ -538,7 +538,8 @@ const guYap = (gu) => new Function('arr', 'ICERIK', 'titleOf', 'chartVals', 'E',
 const GU = guYap();
 const GX = JSON.parse(read('tests/fixtures/sunum-79-guvenlik.json'));
 const guK = (d, K = GU) => { const b = []; const p = K.guBulgu(d, b); return { p, b, k: b.map((z) => z.code + '@' + z.slide) }; };
-const guDeste = (lang, rows, parca, not, tablo) => ({ lang, title: '', butunluk: GU.bvKur(not || ''), kaynaklar: [{ sid: 's1', n: 1, tur: 'web', parca: (parca || []).map((m, i) => ({ pid: 'p' + i, metin: m })) }],
+/* #80 L-10: değer yalnız yetkili güvenlik kaynağında doğrulanır; bu kümenin kaynağı yetkili (osha.gov). Yetkisiz kaynak ve eylem kuralları tests/sunum-80-guvenlik.js */
+const guDeste = (lang, rows, parca, not, tablo) => ({ lang, title: '', butunluk: GU.bvKur(not || ''), kaynaklar: [{ sid: 's1', n: 1, tur: 'web', url: 'https://www.osha.gov/eyewash', parca: (parca || []).map((m, i) => ({ pid: 'p' + i, metin: m })) }],
   slides: [{ id: 'k', lay: 'cover', notes: '', els: [] }, { id: 'a', lay: tablo ? 'table' : 'list', notes: '', els: [{ id: 'h', type: 'h', text: 'Başlık' }, tablo ? { id: 'u', type: 'table', table: tablo } : { id: 'u', type: 'ul', text: rows.join('\n') }] }] });
 
 test('L10a S07 (gerçek): tabloda "Göz yıkama istasyonu · Kimyasal temasında 15 saniye akıtma" → SAFETY_VALUE_CONFLICT (error, P0) + kaynakta yok uyarısı; öbür satırlar sessiz', () => {
@@ -564,7 +565,8 @@ test('L10c karşı örnek (TR): olumsuz cümle taban sayılmaz; not cümlesi de 
   const d = guDeste('tr', ['Laboratuvar kuralları'], P); d.slides[1].notes = 'Kimyasal temasta gözü 2 dakika yıkayın.';
   const r = guK(d); assert.ok(r.k.includes('SAFETY_VALUE_CONFLICT@2'), r.k.join(' ')); assert.ok(/^not: /.test(r.b[0].why));
   assert.deepEqual(guK(guDeste('tr', ['Göz duşu: kimyasal temasta 15–20 dakika yıkama'], ['Gözü 15-20 dakika bol suyla yıkayın.'])).k, [], 'aralık kaynakta, üst uç tabanın üstünde');
-  assert.deepEqual(guK(guDeste('tr', ['İlk yardım çantası her 45 dakikada kontrol edilir'], [], 'İlk yardım çantası her 45 dakikada bir kontrol edilecek.')).k, [], 'kullanıcı değeri');
+  const ku = guK(guDeste('tr', ['İlk yardım çantası her 45 dakikada kontrol edilir'], [], 'İlk yardım çantası her 45 dakikada bir kontrol edilecek.'));
+  assert.deepEqual(ku.k, ['SAFETY_VALUE_UNVERIFIED@2'], '#80 §3: kullanıcının verdiği sayı güvenlik kanıtı değil (önce sessizdi)'); assert.match(ku.b[0].why, /kullanıcı değeri/);
   assert.deepEqual(guK(guDeste('tr', ['İlk yardım çantası her 45 dakikada kontrol edilir'], [])).k, ['SAFETY_VALUE_UNVERIFIED@2']);
 });
 test('L10d tablo başlığı bağlamı: bağlam yalnız başlıkta olsa da satır denetlenir', () => {
@@ -575,12 +577,12 @@ test('L10-M mutasyonlar: erişim/olumsuz istisnası ya da kaynak eşlemesi geri 
   const P = ['Flush the eyes with water for at least 15 minutes.', 'Eyewash units must be reachable within 10 seconds.'];
   const m1 = guYap(degis(GUB, [['!T.re.test(r.t) || GU_ERISIM.test(r.g) || ', '!T.re.test(r.t) || ']]));
   assert.ok(guK(guDeste('en', ['Eyewash stations must be reachable within 10 seconds'], P), m1).k.includes('SAFETY_VALUE_CONFLICT@2'));
-  const m2 = guYap(degis(GUB, [[' || GU_OLUMSUZ.test(r.g)) return;', ') return;']]));
+  const m2 = guYap(degis(GUB, [['GU_ERISIM.test(r.g) || GU_OLUMSUZ.test(r.g)) return;', 'GU_ERISIM.test(r.g)) return;']]));
   assert.ok(guK(guDeste('tr', ['Göz yıkama: 15 saniye yetmez'], P), m2).k.includes('SAFETY_VALUE_CONFLICT@2'));
   const m3 = guYap(degis(GUB, [['return !KO.some(', 'return !KO.every(']]));
   assert.ok(guK(guDeste('en', ['Eyewash: flush eyes for at least 15 minutes'], P), m3).k.includes('SAFETY_VALUE_UNVERIFIED@2'));
   const m4 = guYap(degis(GUB, [["bvM(r.e && r.e.type === 'table' ? r.c : r.t)", 'bvM(r.t)']]));
-  assert.ok(!guK(guDeste('tr', [], [], '', { headers: ['Göz duşu adımı', 'Süre'], rows: [['Gözü açık tut ve yıka', '3 dakika']] }), m4).k.length);
+  assert.ok(!guK(guDeste('tr', [], [], '', { headers: ['Göz duşu adımı', 'Süre'], rows: [['Gözü açık tut ve yıka', '3 dakika']] }), m4).k.includes('SAFETY_VALUE_CONFLICT@2'), '#80: satırın kendisi güvenlik talimatı (SAFETY_INSTRUCTION_UNVERIFIED kalabilir); başlık bağlamı olmadan P0 yok');
 });
 
 /* ---------- L-11 not–asetat uyumu ---------- */
@@ -1054,7 +1056,7 @@ test('L24b yeni konu (TR göl fosforu) + karşı örnekler: başka yıl, başka 
   assert.equal(cw(['Q1: 40% churn'], 'Q1 (%)', 40), 0, 'etiketin birim parantezi düşer'); assert.equal(cw([], '2025', 1850), -1);
 });
 test('L34a kaynakça satırı: sunucu apa başlığı tek satır, istemci şerit + "üretilen satır" karşılaştırması aynı düzleştirmeyle', () => {
-  const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['hostOf', 'yearOf', 'adresOku', 'apa']);
+  const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['hostOf', 'yearOf', 'adresOku', 'doiOf', 'apa']);
   const x = A.apa({ title: 'Electrification\nof Transit Buses in the United States\nReduces Greenhouse Gas Emissions', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10919085', site: 'pmc.ncbi.nlm.nih.gov', date: '2024' }, 'en', 'December 1, 2026');
   assert.equal(x, 'pmc.ncbi.nlm.nih.gov. (2024). Electrification of Transit Buses in the United States Reduces Greenhouse Gas Emissions. Retrieved December 1, 2026, from https://pmc.ncbi.nlm.nih.gov/articles/PMC10919085');
   assert.ok(!/\n/.test(A.apa({ title: 'Göl\n\tfosforu', url: 'https://ornek.gov.tr/a', site: '', date: '' }, 'tr', '2 Aralık 2026')));
@@ -1074,7 +1076,7 @@ test('L24/34-M mutasyon: yineleme denetimi ya da başlık düzleştirmesi kaldı
   const M2 = degis(srv, [['baslik = String(s.title || "").replace(/\\s+/g, " ").trim();', 'baslik = String(s.title || "");']]);
   const fs2 = require('fs'), os = require('os'), p = require('path'), tmp = fs2.mkdtempSync(p.join(os.tmpdir(), 'l34-')); fs2.mkdirSync(p.join(tmp, 'x'));
   fs2.writeFileSync(p.join(tmp, 'x', 'i.ts'), M2);
-  const A = require('./_ts-extract.js').loadFromSource(p.relative(ROOT, p.join(tmp, 'x', 'i.ts')), ['hostOf', 'yearOf', 'adresOku', 'apa']);
+  const A = require('./_ts-extract.js').loadFromSource(p.relative(ROOT, p.join(tmp, 'x', 'i.ts')), ['hostOf', 'yearOf', 'adresOku', 'doiOf', 'apa']);
   fs2.rmSync(tmp, { recursive: true, force: true });
   assert.match(A.apa({ title: 'A\nB', url: 'https://a.org', site: 'a.org', date: '' }, 'en', 'x'), /A\nB/);
 });

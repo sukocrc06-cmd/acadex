@@ -313,9 +313,10 @@ test('M1 bütçe kaldırılırsa (GQ_TOK_HEDEF sınırsız) 05 ilk yazımı 8000
   const r = await kos('05', 8000, null, m); kayit('05 @8000 bütçesiz (mutasyon)', r); assert.ok(r.yaz[0].tok > 8000 && r.yaz.length === 2, r.yaz.map((y) => y.tok).join('→'));
 });
 test('M2 elenen süzgeci kaldırılırsa bütçe dışı [6] asetatta ve kaynakçada kalır; asıl kod düşürür', async () => {
-  const m = derle(SRV_KAYNAK.replace('if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));', '')); const r = await kos('21', 7000, null, m);
+  /* #80 L-18: 21'de [6] sciencedirect (konuya değen akademik kaynak) artık korunur; taklit yazıcı hep [6]'ya bağlar → 6'nın elendiği 05 (kobitek) */
+  const m = derle(SRV_KAYNAK.replace('if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));', '')); const r = await kos('05', 7000, null, m);
   assert.ok(r.j.engine.butce.elenen.some((x) => x.id === 6) && r.j.slides.some((s) => s.src.includes(6)), 'mutasyon yakalanmalı');
-  const a = await kos('21', 7000); assert.ok(!a.j.slides.some((s) => s.src.includes(6)));
+  const a = await kos('05', 7000); assert.ok(a.j.engine.butce.elenen.some((x) => x.id === 6) && !a.j.slides.some((s) => s.src.includes(6)));
 });
 test('M3 köken kaybı (hsKur bvKur\'a bağlanmaz) → 11 SYNTHETIC_CITED@5 ve 16 CALCULATION_MISMATCH@5 kaybolur', () => {
   const m = kur([['if (typeof hsKur === \'function\') b = hsKur(t, b);', '']]);

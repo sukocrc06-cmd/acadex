@@ -517,9 +517,10 @@ const adresOku = (u: string) => String(u || "").replace(/(?:%[C-F][0-9A-F](?:%[8
 const apa = (s: Src, lang: string, accessed: string) => {
   const site = s.site || hostOf(s.url), baslik = String(s.title || "").replace(/\s+/g, " ").trim();
   const y = yearOf(s.date) || (lang === "en" ? "n.d." : "t.y.");
+  const doi = doiOf(s.url), dx = doi && !/(^|\.)doi\.org$/i.test(hostOf(s.url)) ? ` https://doi.org/${doi}` : "";      /* #80 L-27: yalnız adresteki DOI */
   return lang === "en"
-    ? `${site}. (${y}). ${baslik}. Retrieved ${accessed}, from ${adresOku(s.url)}`
-    : `${site}. (${y}). ${baslik}. Erişim tarihi: ${accessed}. ${adresOku(s.url)}`;
+    ? `${site}. (${y}). ${baslik}. Retrieved ${accessed}, from ${adresOku(s.url)}${dx}`
+    : `${site}. (${y}). ${baslik}. Erişim tarihi: ${accessed}. ${adresOku(s.url)}${dx}`;
 };
 
 /* Canlı deste (14.11.2026): notlar "Kaynak1 ve 3'e göre", "(Kaynak1,5)"
@@ -539,6 +540,10 @@ const cleanNote = (t: string) => String(t || "")
   .replace(/(^|[.!?]\s+)([a-zçğıöşü])/g, (_m, a, b) => a + b.toLocaleUpperCase("tr"));
 // Asetat metninde "(Kaynak 2, 8)" kalmaz: canlı destede (Apollo 11, 14.11.2026)
 // zaman çizelgesi maddeleri hem bunu hem gerçek atfı "[1, 2, 4]" taşıyordu.
+/* #80 L-10: güvenlik bağlamı (istemci GU_BAGLAM + deprem/yangın/yanık/zehirlenme/elektrik; js/acadex-ink.js #80 GÜVENLİK EYLEMİ). Bu bağlamdaki
+   tablo satırı ve not cümlesi sayısız da olsa anlam denetimine iddia olarak girer; denetçinin "unsupported" kararı yalnız s.guv'a yazılır
+   (istemcide SAFETY_INSTRUCTION_UNVERIFIED, warning). Model hiçbir zaman P0 üretmez, metni silmez. */
+const GUV_BAGLAM = /(?:göz\s*(?:yıkama|duşu?)|eye\s*-?\s*wash|emergency shower|safety shower|acil duş|güvenlik duşu|[iİ]lk\s*yardım|first[\s-]aid|kimyasal\s+(?:temas|sıçra|maruz|yanı)|chemical\s+(?:contact|splash|exposure|burn)|zehirlen|poison|tahliye|evacuat|yangın|\bfires?\b|fire extinguisher|kalp masajı|göğüs bas|\bCPR\b|resuscitat|\bdoz\b|dozu|dosage|deprem|earthquake|seismic|yanık|yanığ|\b(?:a|the|minor|severe|thermal)\s+burns?\b(?!\s*(?:rate|multiple|down))|\bscalds?\b|elektrik çarp|electric\w*\s+shock|electrocut)/iu;
 const ABSOLUTE = /(?:^|\s)en (?:hızlı|büyük|küçük|uzun|kısa|yüksek|düşük|önemli|eski|yeni|iyi|kötü|pahalı|ucuz)|\bilk kez\b|\btarihte(?:ki)?\b|\bkanıtla|\bkesin(?:likle)?\b|\brekor|\bthe (?:first|fastest|largest|biggest|smallest|longest|highest|lowest|most|only)\b|\bproved?\b|\brecord\b|\bnever\b|\balways\b/i;
 /* #74-R3 (R3-01): anlam denetiminin "unsupported" kararı iddia türüne bakılmadan her maddeye uyarı yazıyordu. Kullanıcı destesinde
    "Ayrılık Yas Süreci Zaman Çizelgesi"nin dört aşaması ("Şok ve şaşkınlık: Olay gerçekleştiğinde inanamaz…") "şok tanımlamıyor"
@@ -913,18 +918,29 @@ const kaynakTemiz = (t: string): string => String(t || "")
   .replace(/\*{2,}|_{2,}/g, "").replace(/^#{1,6}[ \t]*/gm, "")
   .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
 type KbSecim = { blok: string; tok: number; tutulan: number[]; elenen: { id: number; title: string; site: string; neden: string; oncelik: string }[] };
+/* #80 L-18: #78'de bütçe yalnız puana göre eliyordu; konu örtüşmesi düşük OECD ya da hakemli makale, örtüşmesi yüksek bir blogdan önce gitti.
+   Önemli = kurumsal (TRUSTED) ya da akademik yayın yeri VE konu sözcüğünden en az biri geçiyor (konu dışı kurumsal sayfa korunmaz).
+   Önemli kaynak, önemsiz kaynakların hepsi elenmeden elenmez; kendi aralarında sıra yine puan. */
+const AKADEMIK_YER = /(\.edu(\.[a-z]{2})?|\.ac\.[a-z]{2})$|(^|\.)(doi\.org|ncbi\.nlm\.nih\.gov|nih\.gov|wiley\.com|springer\.com|tandfonline\.com|sagepub\.com|frontiersin\.org|mdpi\.com|plos\.org|bmj\.com|thelancet\.com|jamanetwork\.com|arxiv\.org|nature\.com|sciencedirect\.com|jstor\.org|academic\.oup\.com|cambridge\.org|dergipark\.org\.tr)$/i;
+/* #80 L-27: DOI yalnız adresten (doi.org/…, /doi/…, yolda 10.xxxx/…). Sayfa metnindeki DOI kaynakçadaki başka bir esere ait olabilir: alınmaz.
+   Yazar ve yayın adı arama sonucunda yok: uydurulmaz. */
+const doiOf = (url: string) => {
+  let p = ""; try { const u = new URL(String(url || "")); p = decodeURIComponent(u.pathname); } catch { return ""; }
+  const m = p.match(/(?:^|\/)(10\.\d{4,9}\/[^\s"'<>?#]+)/); return m ? m[1].replace(/[.,;:)\]]+$/, "").replace(/\/(?:full|abstract|pdf|epdf)$/i, "").slice(0, 120) : "";
+};
 const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number, tokB: number): KbSecim => {
   const kd = srcs.map((s, i) => {
     const t = kaynakTemiz(s.text), low = t.slice(0, 12000).toLocaleLowerCase("tr"), h = String(s.site || hostOf(s.url));
     const birincil = TRUSTED.test(h) ? 1 : 0, ilgi = keys.length ? keys.filter((k) => low.includes(k)).length / keys.length : 0;
-    return { s: { ...s, text: t }, i, h, birincil, puan: 2 * birincil + 3 * ilgi + 0.5 * aspHit(aspects, s.title + " " + t.slice(0, 12000)) };
+    const onem = (birincil || AKADEMIK_YER.test(h) || !!doiOf(s.url)) && ilgi > 0 ? 1 : 0;
+    return { s: { ...s, text: t }, i, h, birincil, onem, puan: 2 * birincil + 3 * ilgi + 0.5 * aspHit(aspects, s.title + " " + t.slice(0, 12000)) };
   }).sort((a, b) => b.puan - a.puan || a.i - b.i);
-  const ele = (x: typeof kd[number], neden: string) => ({ id: x.s.id, title: x.s.title, site: x.s.site, neden, oncelik: x.birincil ? "yuksek" : "normal" });
+  const ele = (x: typeof kd[number], neden: string) => ({ id: x.s.id, title: x.s.title, site: x.s.site, neden, oncelik: x.birincil || x.onem ? "yuksek" : "normal" });
   const aday: typeof kd = [], elenen: KbSecim["elenen"] = [];
   for (const x of kd) { if (aday.some((y) => sameStory(y.s.text, x.s.text))) elenen.push(ele(x, "kopya")); else aday.push(x); }
   const host: Record<string, number> = {};      /* bağımsızlık: aynı alan adının ikinci kaynağı geriye */
   aday.forEach((x) => { if (host[x.h]) x.puan -= 1; host[x.h] = 1; });
-  aday.sort((a, b) => b.puan - a.puan || a.i - b.i);
+  aday.sort((a, b) => b.onem - a.onem || b.puan - a.puan || a.i - b.i);      /* #80 L-18: slice(0, k) önce önemsizleri bırakır */
   const yap = (k: number, per: number) => aday.slice(0, k).map((x) => x.s).sort((a, b) => a.id - b.id)
     .map((s) => `[${s.id}] ${s.title} (${s.site}${s.date ? ", " + s.date.slice(0, 10) : ""})\n${pickPassages(s.text, keys, per) || s.snippet.slice(0, per)}`).join("\n\n");
   for (let k = aday.length; k >= 1; k--) {
@@ -2776,7 +2792,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       }
       return (parts.length ? parts : pool.slice(0, 2).map((x) => `[${x.id}] ${x.snippet.slice(0, 500)}`)).join("\n").slice(0, max);
     };
-    const claims: { k: string; si: number; bi: number; text: string; ctx: string }[] = [];
+    const claims: { k: string; si: number; bi: number; text: string; ctx: string; g?: boolean }[] = [];
     slides.forEach((s: any, si: number) => {
       s.bullets.forEach((b: string, bi: number) => { if (b.length > 12) claims.push({ k: `${si}.b${bi}`, si, bi, text: b, ctx: ctxFor(s.src, b) }); });
       s.stats.forEach((x: any, bi: number) => claims.push({ k: `${si}.s${bi}`, si, bi, text: `${x.value} — ${x.label}`, ctx: ctxFor(s.src, x.value + " " + x.label) }));
@@ -2816,7 +2832,9 @@ Return ONLY JSON: {"r":[{"i":0,"notes":""}]}`;
       s._ns = sentences(s.notes);
       // Sayısız ama mutlak iddia da denetlenir: "insanlık tarihindeki en hızlı
       // uzay yolculuğu" kaynakta yoktu ve sayı taşımadığı için geçmişti.
-      s._ns.forEach((t: string, bi: number) => { if (numTokens(t).length || ABSOLUTE.test(t)) claims.push({ k: `${si}.n${bi}`, si, bi, text: t, ctx: ctxFor(s.src, t) }); });
+      s._ns.forEach((t: string, bi: number) => { const g = GUV_BAGLAM.test(t + " " + s.title); if (numTokens(t).length || ABSOLUTE.test(t) || (g && t.length > 12)) claims.push({ k: `${si}.n${bi}`, si, bi, text: t, ctx: ctxFor(s.src, t), g }); });
+      /* #80 L-10: güvenlik bağlamındaki tablo satırı (başlıklarıyla) da denetlenir; önce tablo hücreleri hiç denetime girmiyordu */
+      if (s.table && Array.isArray(s.table.rows)) s.table.rows.forEach((r: any, ri: number) => { const hd = (s.table.headers || []).map(String), cs = (Array.isArray(r) ? r : []).map(String); const t = cs.map((c: string, j: number) => (hd[j] ? hd[j] + ": " : "") + c).join(" · "); if (t.length > 12 && GUV_BAGLAM.test(t + " " + s.title)) claims.push({ k: `${si}.r${ri}`, si, bi: ri, text: t, ctx: ctxFor(s.src, t), g: true }); });
     });
     const meaning = { checked: 0, flagged: 0, fixed: 0, betimsel: 0 };
     if (claims.length && body?.meaningCheck !== false) {
@@ -2831,7 +2849,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
          HİÇBİR iddia denetlenmedi. İddialar önem sırasına dizilir (sayı kutusu,
          grafik, sayılı madde, sayılı/mutlak not cümlesi, öteki maddeler),
          kaynak parçası 420 karaktere iner ve yük ~10 bin karakterde kesilir. */
-      const rank = (c: any) => { const t = c.k.split(".")[1][0]; return t === "s" ? 0 : t === "c" ? 1 : t === "b" && numTokens(c.text).length ? 2 : t === "n" ? 3 : 4; };
+      const rank = (c: any) => { const t = c.k.split(".")[1][0]; return t === "s" ? 0 : t === "c" || c.g ? 1 : t === "b" && numTokens(c.text).length ? 2 : t === "n" ? 3 : 4; };
       const pack = (limit: number) => { const out: any[] = []; let used = 0; for (const c of [...claims].sort((a, b) => rank(a) - rank(b))) { const it = { k: c.k, claim: c.text, source: c.ctx.slice(0, 420) }; const len = JSON.stringify(it).length; if (used + len > limit) break; used += len; out.push(it); } return out; };
       let payload = pack(10000);
       // ayrı model: aynı dakikada ana yazımla aynı token sınırına takılmasın
@@ -2845,6 +2863,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
           const c = claims.find((x) => x.k === r?.k); if (!c) continue;
           const s: any = slides[c.si]; const why = String(r?.why || "").slice(0, 90); const fix = String(r?.fix || "").trim();
           const tur = c.k.split(".")[1][0];
+          if (tur === "r") { if (r.v === "unsupported" || r.v === "mislabel") { (s.guv = s.guv || []).push({ yer: "tablo", metin: (Array.isArray(s.table?.rows?.[c.bi]) ? s.table.rows[c.bi] : []).map(String).join(" · ").slice(0, 300), why: why || "kaynakta bu anlamda geçmiyor" }); meaning.flagged++; } continue; }      /* #80 L-10: yalnız uyarı */
           if (tur === "n") {   // not cümlesi: düzeltilebiliyorsa düzelt, yoksa söyletme
             if (r.v === "mislabel" && fix && numTokens(fix).every((t) => numTokens(c.text).includes(t))) { s._ns[c.bi] = fix; meaning.fixed++; }
             /* Canlı deste (14.11.2026): 420 karakterlik kaynak parçasıyla denetçi
@@ -2853,6 +2872,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
                desteklemiyor VE (sayısı kaynak metninde hiç geçmiyor YA DA
                mutlak bir iddia taşıyor). */
             else if ((r.v === "unsupported" || r.v === "mislabel") && (ABSOLUTE.test(c.text) || (numTokens(c.text).length > 0 && !verified(c.text, allIdx)))) { s._ns[c.bi] = ""; meaning.flagged++; }
+            else if ((r.v === "unsupported" || r.v === "mislabel") && c.g) { (s.guv = s.guv || []).push({ yer: "not", metin: c.text.slice(0, 300), why: why || "kaynakta bu anlamda geçmiyor" }); meaning.flagged++; }      /* #80 L-10: sayısız güvenlik notu silinmez, uyarı */
             continue;
           }
           if (tur === "c") { if (r.v === "unsupported" || r.v === "mislabel") { (s._cw = s._cw || {})[c.bi] = why || "kaynakla tam örtüşmüyor"; meaning.flagged++; } continue; }
@@ -2887,7 +2907,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
 
     const accessed = new Date().toLocaleDateString(lang === "en" ? "en-US" : "tr-TR", { day: "numeric", month: "long", year: "numeric" });
     const used = new Set<number>(); slides.forEach((s: any) => s.src.forEach((x: number) => used.add(x)));
-    const sources = srcs.filter((s) => used.has(s.id) || !used.size).map((s) => ({ id: s.id, title: s.title, url: s.url, site: s.site, date: s.date, apa: apa(s, lang, accessed), ctx: s.snippet.slice(0, 1200), erisim: accessed, parca: kp.parca.get(s.id) || [] }));
+    const sources = srcs.filter((s) => used.has(s.id) || !used.size).map((s) => ({ id: s.id, title: s.title, url: s.url, site: s.site, date: s.date, ...(doiOf(s.url) ? { doi: doiOf(s.url) } : {}), apa: apa(s, lang, accessed), ctx: s.snippet.slice(0, 1200), erisim: accessed, parca: kp.parca.get(s.id) || [] }));
     // Deste konuyu yanıtladı mı: alt başlıkların kaçı asetatlara girdi. Log teşhis içindir; #56 (28.11.2026): yalnız sayılar (konu/sorgu/alt başlık metni ve kaynak adı yazılmaz).
     const body2 = slides.map((x: any) => [x.title, ...(x.bullets || []), ...(x.stats || []).map((y: any) => y.label), ...((x.table?.rows || []).flat())].join(" ")).join(" ");
     const focus = { aspects: aspects.length, sources: aspects.filter((a) => aspHit([a], srcs.map((x) => x.text).join(" ").slice(0, 200000))).length, covered: aspects.filter((a) => aspHit([a], body2)).length };

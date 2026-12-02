@@ -244,7 +244,7 @@ test('KALAN KUSURLAR: kısa not, mutlak iddia, zayıf kaynak, kaynakça notu (14
   assert.ok(abs.test('Bu, insanlık tarihindeki en hızlı uzay yolculuğu olarak kayda geçti.'), 'mutlak iddia yakalanmıyor');
   assert.ok(abs.test('Örnekler yaşamın yokluğunu kanıtladı.'), '"kanıtladı" yakalanmıyor');
   assert.ok(!abs.test('Collins yörüngede kalıp ekibi bekledi.'), 'sıradan cümle denetime giriyor');
-  assert.match(sr, /if \(numTokens\(t\)\.length \|\| ABSOLUTE\.test\(t\)\) claims\.push/, 'mutlak iddialı not cümlesi denetlenmiyor');
+  assert.match(sr, /if \(numTokens\(t\)\.length \|\| ABSOLUTE\.test\(t\)(?: \|\| \(g && t\.length > 12\))?\) claims\.push/, 'mutlak iddialı not cümlesi denetlenmiyor');
   assert.match(sr, /filter\(\(x: any\) => wc\(x\.s\.notes\) < 45 \|\| kayik\.has\(x\.i\)\)/, 'kısa notlar uzatılmıyor');      /* #79 L-11: komşuyu anlatan not da yeniden yazılır */
   assert.match(sr, /if \(\(wc\(nt\) > wc\(s\.notes\) \|\| \(kayik\.has\(ri\) && wc\(nt\) >= 20\)\) && wc\(nt\) <= 110 && \(verified\(nt, allIdx\) \|\| !numTokens\(nt\)\.length\)\) s\.notes = nt;/,
     'uzatılmış not sayı denetiminden geçmeden yazılıyor');
