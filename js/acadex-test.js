@@ -34,6 +34,7 @@
    - Düğme küçük ve sürüklenir (yeri hatırlanır); özet kartı açıkken ve sınav salonunda da var.
    - Teknik kayıt: son JS hataları, başarısız istekler, açık kart/sınav/lab (yalnız ekipte toplanır; e-posta, anahtar, sorgu ayıklanır).
    - Önem, benzer açık kayıt + "bende de oluyor", görüntü üstüne çizme/karartma (js/acadex-test-ciz.js).
+   - Benzer kayıt: pencere açılınca o sayfanın açık kayıtları; yazdıkça başlık + açıklamaya göre (benzerler).
    Öteki sayfalar (CAD, Atölye, Formulo, Acadingo, tanıtım, yeni sekmede lab): js/acadex-test-yukle.js.
    ========================================================================== */
 (function () {
@@ -380,7 +381,7 @@
     '#axt .in{display:block;width:100%;min-height:44px;margin:0;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--navy);box-sizing:border-box}' +
     '#axt textarea.in{min-height:70px;resize:vertical}#axt .in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(47,107,255,.15)}' +
     '#axt .row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}' +
-    '#axt .benz{margin:-4px 0 12px;padding:8px 8px 4px 12px;border:1px solid #BFD0F7;border-radius:12px;background:#F2F6FF;font-size:13.5px}#axt .benz b{display:block;margin-bottom:2px}#axt .benz p{display:flex;align-items:center;gap:6px;margin:0}#axt .benz a{flex:1;min-width:0;padding:8px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--navy)}' +
+    '#axt .benz{margin:0 0 12px;padding:2px 8px 2px 12px;border:1px solid #BFD0F7;border-radius:12px;background:#F2F6FF;font-size:13.5px}#axt .benz b{display:block;margin-bottom:2px}#axt .benz p{display:flex;align-items:center;gap:6px;margin:0}#axt .benz a{flex:1;min-width:0;margin:6px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.35;color:var(--navy)}#axt .benz .bb{display:flex;align-items:center;min-height:40px}#axt .benz .bb b{flex:1;margin:0}#axt .benz .kp{width:40px;padding:0;font-size:19px;text-decoration:none;color:var(--soft)}#axt .benz small{display:block;padding:2px 0 8px;color:var(--soft)}#axt .benz small.t{color:var(--one-d);font-weight:700}' +
     '#axt details.ctx{margin:0 0 12px;border:1px dashed var(--line);border-radius:10px;font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--soft);overflow-wrap:anywhere}#axt .ctx summary{padding:10px 12px;cursor:pointer}#axt .ctx ul{margin:0;padding:0 12px 10px 26px}#axt .ctx label{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px}' +
     '#axt .shots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}' +
     '#axt .shot{position:relative;width:116px;height:88px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#EEE}' +
@@ -428,13 +429,13 @@
     root.addEventListener('change', function (e) {
       if (e.target.matches('[data-axt-file]')) { addFiles(e.target.files); e.target.value = ''; return; }
       if (!st) return;
-      if (e.target.matches('[data-axt-page]')) st.page = e.target.value;
+      if (e.target.matches('[data-axt-page]')) { st.page = e.target.value; st.sayKapat = false; benzerAra(true); }
       else if (e.target.matches('[data-axt-dev]')) st.device = e.target.value;
       else if (e.target.matches('[data-axt-onem]')) st.onem = e.target.value;
       else if (e.target.matches('[data-axt-tek]')) st.tekYok = !e.target.checked;
       taslakYaz();
     });
-    root.addEventListener('input', function (e) { if (!st || !e.target.matches('[data-k]')) return; var k = e.target.getAttribute('data-k'); st.v[k] = e.target.value; taslakYaz(); if (k === 'title') benzerAra(); });
+    root.addEventListener('input', function (e) { if (!st || !e.target.matches('[data-k]')) return; var k = e.target.getAttribute('data-k'); st.v[k] = e.target.value; taslakYaz(); benzerAra(); });
     /* sayfanın kısayolları (sınavda 1-5, sunumda Delete…) pencerede yazarken çalışmasın */
     ['keydown', 'keyup', 'keypress'].forEach(function (t) { root.addEventListener(t, function (e) { if (st) e.stopPropagation(); }); });
     if (dinlendi) { Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), icDugme); return; } dinlendi = true;   /* aşağıdakiler belgeye bağlı: bir kez */
@@ -501,7 +502,7 @@
     if (t) { st = t; st.geri = 1; st.err = ''; }
     else if (l && l.v && l.yer === YER && Date.now() - l.t < 7 * 864e5) { st = Object.assign(bosForm(), { kind: l.kind, page: l.page, device: l.device, onem: l.onem || 'normal', v: l.v, env: l.env, geri: 1, gKayip: l.g || 0 }); }
     else st = bosForm();
-    TASLAK = null; OPENER = document.activeElement; paint(); benzerAra();
+    TASLAK = null; OPENER = document.activeElement; paint(); benzerAra(true);
     setTimeout(function () { var k = st && root.querySelector(st.kind ? '[data-k="title"]' : '.k'); if (k && (!st.kind || matchMedia('(pointer:fine)').matches)) k.focus(); }, 30);
   }
   var OPENER = null;
@@ -554,7 +555,7 @@
         '<label class="f"><span>Önem</span><select class="in" data-axt-onem' + kil + '>' + ONEM.map(function (d) { return '<option value="' + d[0] + '"' + (d[0] === st.onem ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + '</select></label></div>' +
         '<details class="ctx"><summary title="Kayda kendiliğinden eklenir">' + esc([st.env.ortam, 'ekran ' + st.env.ekran, st.env.adres].filter(Boolean).join(' · ')) + (hn ? ' · ' + hn + ' teknik olay' : '') + '</summary>' +
           (hn ? '<ul>' + tk.hatalar.map(function (x) { return '<li>' + esc(x.m) + '</li>'; }).join('') + '</ul>' : '') + '<label><input type="checkbox" data-axt-tek' + (st.tekYok ? '' : ' checked') + kil + '>Teknik bilgiyi kayda ekle</label></details>';
-    } else if (st.shots.length) h += gorsel;
+    } else h += '<div class="benz" data-axt-benz hidden></div>' + (st.shots.length ? gorsel : '');
     b.innerHTML = bas('Test Paneline bildir', esc((bk || ME).name) + ' adına' + (bk && ME && bk.email !== ME.email ? ' · ' + esc(ME.name) + ' hesabından' : '')) +
       '<div class="bd">' + h + '</div>' +
       '<div class="ft"><span class="m">' + (st.saving ? 'Kapatabilirsin; gönderim arkada sürer' : canCapture() ? 'Ctrl+V ile görüntü yapıştırabilirsin' : '') + '</span><button type="button" class="btn gh" data-axt-close>Kapat</button>' +
@@ -571,26 +572,69 @@
   }
 
   /* ---------- benzer açık kayıt: aynı hatayı ikinci kez açma, "bende de oluyor" de ---------- */
-  var ACIK = null, benT = 0, OYUM = {};
-  var DUR = { bir: 1, bu: 1, ve: 1, ile: 1, icin: 1, da: 1, de: 1, gibi: 1, var: 1, yok: 1, cok: 1, the: 1, olmuyor: 1, calismiyor: 1, acilmiyor: 1, hata: 1, basinca: 1 };
-  function kokler(s) { var o = {}; String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşü]/g, function (c) { return { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' }[c]; }).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 2 && !DUR[w]) o[w.slice(0, 5)] = 1; }); return Object.keys(o); }
-  function benzerler(baslik, sayfa, L) {
-    var a = kokler(baslik); if (!a.length) return [];
-    return L.map(function (x) { var b = kokler(x.title), n = a.filter(function (w) { return b.indexOf(w) >= 0; }).length, p = n / Math.max(1, Math.min(a.length, b.length)); return { x: x, n: n, p: p + (x.page === sayfa ? .15 : 0) }; })
-      .filter(function (y) { return y.n >= 2 && y.p >= .5; }).sort(function (y, z) { return z.p - y.p; }).slice(0, 3).map(function (y) { return y.x; });
+  var ACIK = null, acikYol = null, benT = 0, OYUM = {};
+  /* BENZER başı: js/acadex-test.js ve panel.html'de birebir aynı (tests/test-paneli-saglam.js A9 denetler)
+     Sözcüğün ilk 5 harfi karşılaştırılır. Açık kayıtlarda az geçen sözcük çok, sık geçen az puan verir; başlık ↔ başlık tam,
+     başlık ↔ açıklama 0,6, açıklama ↔ açıklama 0,35 (toplamı sınırlı: uzun açıklamalar tek başına öneri çıkarmaz).
+     BNZ_GENEL sözcükler (ekran, düğme, açılmıyor…) yalnız başlık ↔ başlıkta, az sayılır; tek başına yetmez. */
+  var BNZ_BOS = ' bir bu ve ile icin da de gibi var yok cok daha hem ama veya ya ki mi sonra once zaman bazen hala bende the hata sorun problem '.split(' ');
+  var BNZ_GENEL = ' ekran sayfa buton dugme tusla basli yazi yazil metin resim gorun gozuk pence bolum kisim alan liste menu uygul site acade telef table bilgi cihaz kart kartl acili acilm aciyo acinc calis kaliy geliy gidiy oluyo olmuy olmad cikiy cikmi yapiy yapin yapmi basin basti tikla tikli degis kapan kapat ekled eklen gonde yukle donuy ustun altin altta ustte sagda solda kucuk buyuk yanli dogru eksik bozuk kotu iyi yeni eski biraz tamam '.split(' ');
+  function bnzKok(s) {
+    var o = {}; String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, function (c) { return { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' }[c]; })
+      .split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 2 && BNZ_BOS.indexOf(w) < 0) o[w.slice(0, 5)] = 1; }); return o;
   }
-  function benzerAra() {
-    clearTimeout(benT); if (!st || st.done) return; if (String(st.v.title || '').trim().length < 5) { st.benzer = []; benzerCiz(); return; }
-    var f = st; benT = setTimeout(async function () {
+  /* kaydın açıklaması: yalnız kullanıcının yazdığı alanlar (teknik kayıt, adres, ekran sayılmaz) */
+  function bnzAcik(d) { d = d || {}; return [d.olan, d.beklenen, d.aciklama, d.olmali, d.neden, Array.isArray(d.adimlar) ? d.adimlar.join(' ') : ''].filter(Boolean).join(' '); }
+  /* L: açık kayıtlar [{ title, page, detail }] → en benzer 3'ü */
+  function benzerler(baslik, acik, sayfa, L) {
+    var qb = bnzKok(baslik), qa = bnzKok(acik), W = Object.keys(Object.assign({}, qa, qb)); if (!W.length || !L.length) return [];
+    var R = L.map(function (x) { return { x: x, b: bnzKok(x.title), a: bnzKok(bnzAcik(x.detail)) }; }), df = {}, N = L.length + 20;
+    W.forEach(function (w) { df[w] = R.filter(function (r) { return r.b[w] || r.a[w]; }).length; });
+    return R.map(function (r) {
+      var p = 0, ac = 0;
+      W.forEach(function (w) {
+        var g = BNZ_GENEL.indexOf(w) >= 0, v = Math.log(N / (df[w] + 1)) / Math.log(N);
+        if (qb[w] && r.b[w]) p += g ? v * .4 : v;
+        else if (g) return;
+        else if ((qb[w] && r.a[w]) || (qa[w] && r.b[w])) p += v * .6;
+        else if (qa[w] && r.a[w]) ac += v * .35;
+      });
+      p += Math.min(ac, .6); return { x: r.x, p: p ? p + (r.x.page === sayfa ? .15 : 0) : 0 };
+    }).filter(function (y) { return y.p >= .62; }).sort(function (y, z) { return z.p - y.p; }).slice(0, 3).map(function (y) { return y.x; });
+  }
+  /* BENZER sonu */
+  /* açık kayıtlar ve bu hesabın oyları: 2 dk bellekte. Ayrıntıdan yalnız yazılan metin istenir (teknik kayıt inmez). */
+  function acikAl() {
+    if (ACIK && Date.now() - ACIK.t < 120000) return Promise.resolve(ACIK.l);
+    if (acikYol) return acikYol;
+    var al = async function () {
+      var c = sb(), r = await sure(c.from('tp_items').select('id,no,title,page,kind,status,olan:detail->>olan,beklenen:detail->>beklenen,aciklama:detail->>aciklama,olmali:detail->>olmali,neden:detail->>neden,adimlar:detail->adimlar').in('status', ['yeni', 'inceleniyor', 'duzeltildi']).order('created_at', { ascending: false }).limit(400), 20000);
+      if (r.error) throw r.error;
+      var o = await sure(c.from('tp_votes').select('item_id').eq('email', ME.email), 20000).catch(function () { return {}; }); (o.data || []).forEach(function (v) { OYUM[v.item_id] = 1; });
+      ACIK = { t: Date.now(), l: (r.data || []).map(function (x) { return { id: x.id, no: x.no, title: x.title, page: x.page, kind: x.kind, detail: { olan: x.olan, beklenen: x.beklenen, aciklama: x.aciklama, olmali: x.olmali, neden: x.neden, adimlar: x.adimlar } }; }) }; return ACIK.l;
+    };
+    acikYol = al().then(function (l) { acikYol = null; return l; }, function (e) { acikYol = null; throw e; }); return acikYol;
+  }
+  function benzerAra(hemen) {
+    clearTimeout(benT); if (!st || st.done) return;
+    var f = st, is = async function () {
       try {
-        if (!ACIK || Date.now() - ACIK.t > 120000) { var r = await sb().from('tp_items').select('id,no,title,page,status').in('status', ['yeni', 'inceleniyor', 'duzeltildi']).order('created_at', { ascending: false }).limit(400); if (r.error) return; ACIK = { t: Date.now(), l: r.data || [] }; }
-        if (st !== f) return; f.benzer = benzerler(f.v.title, f.page, ACIK.l); benzerCiz();
-      } catch (e) {}
-    }, 450);
+        var L = await acikAl(); if (st !== f || f.done) return;
+        var ac = f.kind ? KIND[f.kind].f.map(function (a) { return f.v[a[0]] || ''; }).join(' ') : '';
+        f.benzer = f.kind && String(f.v.title || '').trim().length + ac.trim().length >= 4 ? benzerler(f.v.title, ac, f.page, L) : [];
+        /* "Genel" her şeyin düştüğü sayfa: oradaki kayıtların bu ekranla ilgisi yok */
+        f.sayfada = /Genel$/.test(f.page || '') ? [] : L.filter(function (x) { return x.page === f.page; });
+        benzerCiz();
+      } catch (e) { /* bağlantı yok: öneri çıkmaz, form çalışır */ }
+    };
+    if (hemen === true) is(); else benT = setTimeout(is, 300);
   }
   function benzerCiz() {
-    var k = root && root.querySelector('[data-axt-benz]'); if (!k || !st) return; var L = st.benzer || []; k.hidden = !L.length; if (!L.length) { k.innerHTML = ''; return; }
-    k.innerHTML = '<b>Bunlardan biri mi?</b>' + L.map(function (x) { return '<p><a href="' + esc(PANEL_URL) + '#k-' + x.no + '" target="_blank" rel="noopener" title="' + esc(x.title) + '">#' + x.no + ' ' + esc(x.title) + '</a><button type="button" class="lk" data-axt-oy="' + esc(x.id) + '"' + (OYUM[x.id] ? ' disabled' : '') + '>' + (OYUM[x.id] ? '✓ eklendi' : 'Bende de oluyor') + '</button></p>'; }).join('');
+    var k = root && root.querySelector('[data-axt-benz]'); if (!k || !st) return;
+    var f = st, B = f.benzer || [], S = f.sayKapat ? [] : f.sayfada || [], L = B.length ? B : S.slice(0, 3), ac = B.length || !f.kind || f.sayAc; k.hidden = !L.length; if (!L.length) { k.innerHTML = ''; return; }
+    k.innerHTML = '<div class="bb"><b>' + (B.length ? 'Bunlardan biri mi?' : 'Bu sayfada ' + S.length + ' açık kayıt var') + '</b>' + (B.length ? '' : (f.kind ? '<button type="button" class="lk" data-axt-sayac aria-expanded="' + !!f.sayAc + '">' + (f.sayAc ? 'Gizle' : 'Göster') + '</button>' : '') + '<button type="button" class="lk kp" data-axt-saykapat aria-label="Bu listeyi kapat">×</button>') + '</div>' +
+      (ac ? L.map(function (x) { return '<p><a href="' + esc(PANEL_URL) + '#k-' + esc(x.no) + '" target="_blank" rel="noopener" title="' + esc(x.title) + '">#' + esc(x.no) + ' ' + esc(x.title) + '</a><button type="button" class="lk" data-axt-oy="' + esc(x.id) + '"' + (OYUM[x.id] ? ' disabled' : '') + '>' + (OYUM[x.id] ? '✓ eklendi' : 'Bende de oluyor') + '</button></p>'; }).join('') + (!B.length && S.length > 3 ? '<small>ve ' + (S.length - 3) + ' kayıt daha; yazdıkça en benzeri çıkar</small>' : '') : '') +
+      (f.oyVerdi ? '<small class="t" role="status">Oyun eklendi. Aynı hataysa ayrıca göndermene gerek yok.</small>' : '');
   }
 
   async function addFiles(list) {
@@ -639,8 +683,10 @@
     if (t.closest('[data-axt-open]')) { if (t.closest('.fab') && Date.now() - surukleBitti < 400) return; open(); return; }
     if (!f) return;
     if (t.closest('[data-axt-close]')) { close(); return; }
-    if (t.closest('[data-axt-again]')) { st = bosForm(); paint(); return; }
-    if (t.closest('[data-axt-temiz]')) { f.shots.forEach(function (s) { URL.revokeObjectURL(s.url); }); taslakSil(); st = bosForm(); paint(); return; }
+    if (t.closest('[data-axt-again]')) { st = bosForm(); paint(); benzerAra(true); return; }
+    if (t.closest('[data-axt-temiz]')) { f.shots.forEach(function (s) { URL.revokeObjectURL(s.url); }); taslakSil(); st = bosForm(); paint(); benzerAra(true); return; }
+    if (t.closest('[data-axt-sayac]')) { f.sayAc = !f.sayAc; benzerCiz(); var sa = root.querySelector('[data-axt-sayac]'); if (sa) sa.focus(); return; }
+    if (t.closest('[data-axt-saykapat]')) { f.sayKapat = true; benzerCiz(); return; }
     if (t.closest('[data-axt-bekl]')) { if (f.done) st = f = bosForm(); f.gorunum = 'bekleyen'; paint(); return; }
     if (t.closest('[data-axt-geri]')) { f.gorunum = ''; f.silOnay = ''; paint(); return; }
     if (t.closest('[data-axt-dene]')) { f.deniyor = true; paint(); await bosalt(true); f.deniyor = false; if (st === f) paint(); return; }
@@ -653,11 +699,11 @@
     if ((x = t.closest('[data-axt-oy]'))) {
       var oid = x.getAttribute('data-axt-oy'); x.disabled = true;
       var r = await sb().from('tp_votes').insert({ item_id: oid }); if (r.error && r.error.code !== '23505') { x.disabled = false; f.err = 'Eklenemedi: ' + mesaj(r.error); if (st === f) paint(); return; }
-      OYUM[oid] = 1; if (st === f) benzerCiz(); return;
+      OYUM[oid] = 1; f.oyVerdi = true; if (st === f) benzerCiz(); return;
     }
     if (f.saving) return;
     if ((x = t.closest('[data-axt-kim]'))) { f.bildiren = x.getAttribute('data-axt-kim'); lsKoy(LS_BILDIREN, f.bildiren); paint(); var kb = root.querySelector('.kisi[aria-checked="true"]'); if (kb) kb.focus({ preventScroll: true }); return; }
-    if ((x = t.closest('[data-axt-kind]'))) { turDegis(f, x.getAttribute('data-axt-kind')); f.err = ''; taslakYaz(); paint(); var ti = root.querySelector('[data-k="title"]'); if (ti && !ti.value) ti.focus(); return; }
+    if ((x = t.closest('[data-axt-kind]'))) { turDegis(f, x.getAttribute('data-axt-kind')); f.err = ''; taslakYaz(); paint(); benzerAra(true); var ti = root.querySelector('[data-k="title"]'); if (ti && !ti.value) ti.focus(); return; }
     if ((x = t.closest('[data-axt-rm]'))) { var rm = f.shots.splice(+x.getAttribute('data-axt-rm'), 1)[0]; if (rm) URL.revokeObjectURL(rm.url); taslakYaz(); paint(); return; }
     if ((x = t.closest('[data-axt-ciz]'))) {
       var sh = f.shots[+x.getAttribute('data-axt-ciz')]; if (!sh) return;

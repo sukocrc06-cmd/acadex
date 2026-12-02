@@ -47,11 +47,20 @@ test('A2 teknik kayıttan e-posta, anahtar ve adres belirteci ayıklanır', () =
   const S = saf(), t = S.ayikla('x a.b@c.com eyJhbGci.eyJzdWIi.abc ?access_token=123&y=1 ?inceleme=' + 'a1'.repeat(24));
   assert.doesNotMatch(t, /a\.b@c|eyJ|123|a1a1/); assert.match(t, /y=1/);
 });
-test('A3 benzer kayıt: ortak sözcük ister, ilgisizi önermez', () => {
-  const S = saf(), L = [{ no: 1, title: 'Çevir düğmesine basınca kart dönmüyor', page: 'Bugün' }, { no: 2, title: 'PDF ikinci sayfa boş', page: 'Bugün' }];
-  assert.deepEqual([...S.benzerler('kart çevir düğmesi dönmüyor', 'Bugün', L)].map((x) => x.no), [1]);
-  assert.equal(S.benzerler('hata var olmuyor', 'Bugün', L).length, 0, 'yalnız dolgu sözcük');
-  assert.equal(S.benzerler('kart rengi soluk', 'Bugün', L).length, 0, 'tek ortak sözcük yetmez');
+test('A3 benzer kayıt: nadir sözcük tek başına yeter, yaygın yetmez; açıklama da sayılır ama tek başına şişirmez', () => {
+  const S = saf(), B = (b, a, s) => [...S.benzerler(b, a || '', s || 'Bugün', L)].map((x) => x.no);
+  const L = [
+    { no: 1, title: 'Çevir düğmesine basınca kart dönmüyor', page: 'Bilgi kartları', detail: { olan: 'Flashcard takılıyor, arka yüz gelmiyor.', teknik: { hatalar: [{ m: 'zamanlayıcı mikrofon' }] }, adres: 'formulo' } },
+    { no: 2, title: 'PDF ikinci sayfa boş', page: 'Belgelerim', detail: { olan: 'İndirince ekran görüntüsü gibi boş sayfa geliyor.' } },
+    { no: 3, title: 'Ekran açılmıyor', page: 'MedLab', detail: { olan: 'Siyah ekran kalıyor, sayfa yenilenmiyor.' } },
+    { no: 4, title: 'Başlık telefonda kayıyor', page: 'Ayarlar', detail: { aciklama: 'Yazı düğmenin altında kalıyor.' } }
+  ].concat(Array.from({ length: 20 }, (_, i) => ({ no: 100 + i, title: 'Kart rengi ' + ['soluk', 'koyu', 'mor', 'gri', 'sarı'][i % 5], page: 'Study Lab', detail: {} })));
+  assert.deepEqual(B('kart çevir düğmesi dönmüyor'), [1]); assert.deepEqual(B('kart dönmüyor'), [1]);
+  assert.deepEqual(B('pdf bozuk'), [2], 'tek nadir sözcük'); assert.deepEqual(B('flashcard takılıyor'), [1], 'sözcük kaydın açıklamasında');
+  assert.deepEqual(B('tuhaf bir şey', 'kart dönmüyor, flashcard takılıyor', 'Bilgi kartları')[0], 1, 'yazılan açıklama');
+  for (const b of ['hata var olmuyor', 'ekran', 'düğme açılmıyor', 'kart', 'telefonda sayfa', 'zamanlayıcı', 'formulo', '']) assert.equal(B(b, '', 'Study Lab').filter((n) => n < 100 && !(b === 'düğme açılmıyor' && n === 3)).length, 0, 'alakasız öneri: ' + b);
+  assert.deepEqual(B('yeni tema', 'Ekran açılınca sayfa kalıyor, düğme yazısı altında kalıyor, başlık görünmüyor'), [], 'yaygın sözcüklü uzun açıklama');
+  assert.equal(B('kart rengi soluk').length, 3, 'en çok 3');
 });
 test('A4 göçsüz veritabanı: eksik sütun tanınır, başka hata sayılmaz', () => {
   const S = saf();
@@ -73,6 +82,10 @@ test('A7 yükleyici: iframe\'de ve oturumsuz çalışmaz; sayfalar bağlı', () 
     assert.ok(panel.includes("'" + ad + "'"), 'panel sayfa listesinde yok: ' + ad);
   }
   for (const l of Object.values(vm.runInNewContext('(' + /var LAB = (\{[^}]+\});/.exec(js)[1] + ')'))) assert.ok(panel.includes("'" + l + "'"), 'panelde yok: ' + l);
+});
+test('A9 eşleştirme kuralı pencerede ve panelde birebir aynı', () => {
+  const al = (s) => s.slice(s.indexOf('/* BENZER başı'), s.indexOf('/* BENZER sonu */')); assert.ok(al(js).length > 1500); assert.equal(al(panel), al(js), 'biri değişirse öteki de');
+  assert.match(js, /olan:detail->>olan/, 'liste ayrıntının tamamını indirmez');
 });
 test('A8 panel: ayrıntının tamamı korunur, ekran/adres/teknik görünür, liste 1000 satırda kesilmez', () => {
   assert.match(panel, /Object\.keys\(fs\.detail\)\.forEach\(function \(k\)/); assert.doesNotMatch(panel, /keep = FIELDS\[fs\.kind\]/);

@@ -191,7 +191,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
 .yor{margin:0;padding:0;list-style:none;display:grid;gap:8px}.yor li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}.yor .b{padding:8px 12px;border:1px solid var(--line2);border-radius:4px 12px 12px 12px;background:var(--card)}.yor p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.yor small{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:12px}.yor small b{color:var(--navy);font-size:13px}.yor .lnk{min-height:28px;padding:2px;margin-left:auto;font-size:12px;color:var(--hata-dk)}
 .yorf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}.yorf textarea.inp{min-height:46px}
 .oyb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:13.5px;color:var(--muted)}.oyb .btn[aria-pressed="true"]{background:var(--navy);color:#fff}
-.benz{margin:-6px 0 14px;padding:8px 12px;border:1px solid #BFD0F7;border-radius:12px;background:#F2F6FF;font-size:13.5px}.benz button{display:block;width:100%;padding:8px 0;border:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.benz{margin:-6px 0 14px;padding:8px 12px;border:1px solid #BFD0F7;border-radius:12px;background:#F2F6FF;font-size:13.5px}.benz b{display:block;padding:4px 0}.benz small{display:block;padding-bottom:4px;color:var(--soft)}.benz button{display:block;min-height:40px;width:100%;padding:8px 0;border:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;line-height:1.35}
 .shot .ciz{right:auto!important;left:5px}.shot .ciz svg{width:15px;height:15px;vertical-align:-2px}
 .suz{display:none}
 
@@ -956,12 +956,42 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   var ESLE = { hata: ['olan', 'beklenen'], tasarim: ['aciklama', 'olmali'], oneri: ['aciklama', 'neden'] };
   function turDegis(fs, y) { var e = fs.kind; if (e && e !== y) ESLE[e].forEach(function (a, i) { var b = ESLE[y][i]; if (a !== b && fs.detail[a] && !fs.detail[b]) { fs.detail[b] = fs.detail[a]; delete fs.detail[a]; } }); fs.kind = y; }
   function cizici() { return window.AXT_CIZ ? Promise.resolve(window.AXT_CIZ) : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/acadex-test-ciz.js'; s.onload = function () { ok(window.AXT_CIZ); }; s.onerror = function () { no(new Error('Çizim aracı yüklenemedi.')); }; document.head.appendChild(s); }); }
-  /* aynı sayfada benzer açık kayıt */
-  function kokler(x) { return trLower(x).replace(/[çğıöşü]/g, function (c) { return { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' }[c]; }).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !/^(bir|ile|icin|gibi|var|yok|cok|hata|olmuyor|calismiyor|acilmiyor|basinca)$/.test(w); }).map(function (w) { return w.slice(0, 5); }).filter(function (w, i, a) { return a.indexOf(w) === i; }); }
+  /* benzer açık kayıt: sayfa seçilince o sayfadakiler, yazdıkça başlık + açıklamaya göre */
+  /* BENZER başı: js/acadex-test.js ve panel.html'de birebir aynı (tests/test-paneli-saglam.js A9 denetler)
+     Sözcüğün ilk 5 harfi karşılaştırılır. Açık kayıtlarda az geçen sözcük çok, sık geçen az puan verir; başlık ↔ başlık tam,
+     başlık ↔ açıklama 0,6, açıklama ↔ açıklama 0,35 (toplamı sınırlı: uzun açıklamalar tek başına öneri çıkarmaz).
+     BNZ_GENEL sözcükler (ekran, düğme, açılmıyor…) yalnız başlık ↔ başlıkta, az sayılır; tek başına yetmez. */
+  var BNZ_BOS = ' bir bu ve ile icin da de gibi var yok cok daha hem ama veya ya ki mi sonra once zaman bazen hala bende the hata sorun problem '.split(' ');
+  var BNZ_GENEL = ' ekran sayfa buton dugme tusla basli yazi yazil metin resim gorun gozuk pence bolum kisim alan liste menu uygul site acade telef table bilgi cihaz kart kartl acili acilm aciyo acinc calis kaliy geliy gidiy oluyo olmuy olmad cikiy cikmi yapiy yapin yapmi basin basti tikla tikli degis kapan kapat ekled eklen gonde yukle donuy ustun altin altta ustte sagda solda kucuk buyuk yanli dogru eksik bozuk kotu iyi yeni eski biraz tamam '.split(' ');
+  function bnzKok(s) {
+    var o = {}; String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, function (c) { return { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' }[c]; })
+      .split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 2 && BNZ_BOS.indexOf(w) < 0) o[w.slice(0, 5)] = 1; }); return o;
+  }
+  /* kaydın açıklaması: yalnız kullanıcının yazdığı alanlar (teknik kayıt, adres, ekran sayılmaz) */
+  function bnzAcik(d) { d = d || {}; return [d.olan, d.beklenen, d.aciklama, d.olmali, d.neden, Array.isArray(d.adimlar) ? d.adimlar.join(' ') : ''].filter(Boolean).join(' '); }
+  /* L: açık kayıtlar [{ title, page, detail }] → en benzer 3'ü */
+  function benzerler(baslik, acik, sayfa, L) {
+    var qb = bnzKok(baslik), qa = bnzKok(acik), W = Object.keys(Object.assign({}, qa, qb)); if (!W.length || !L.length) return [];
+    var R = L.map(function (x) { return { x: x, b: bnzKok(x.title), a: bnzKok(bnzAcik(x.detail)) }; }), df = {}, N = L.length + 20;
+    W.forEach(function (w) { df[w] = R.filter(function (r) { return r.b[w] || r.a[w]; }).length; });
+    return R.map(function (r) {
+      var p = 0, ac = 0;
+      W.forEach(function (w) {
+        var g = BNZ_GENEL.indexOf(w) >= 0, v = Math.log(N / (df[w] + 1)) / Math.log(N);
+        if (qb[w] && r.b[w]) p += g ? v * .4 : v;
+        else if (g) return;
+        else if ((qb[w] && r.a[w]) || (qa[w] && r.b[w])) p += v * .6;
+        else if (qa[w] && r.a[w]) ac += v * .35;
+      });
+      p += Math.min(ac, .6); return { x: r.x, p: p ? p + (r.x.page === sayfa ? .15 : 0) : 0 };
+    }).filter(function (y) { return y.p >= .62; }).sort(function (y, z) { return z.p - y.p; }).slice(0, 3).map(function (y) { return y.x; });
+  }
+  /* BENZER sonu */
   function paintBenzer() {
-    var k = $('#fbenz'), fs = formState; if (!k || !fs) return; var a = kokler(fs.title);
-    var L = fs.id || a.length < 2 ? [] : S.items.filter(function (x) { return !kapali(x); }).map(function (x) { var b = kokler(x.title), n = a.filter(function (w) { return b.indexOf(w) >= 0; }).length; return { x: x, n: n, p: n / Math.max(1, Math.min(a.length, b.length)) + (x.page === fs.page ? .15 : 0) }; }).filter(function (y) { return y.n >= 2 && y.p >= .5; }).sort(function (y, z) { return z.p - y.p; }).slice(0, 3);
-    k.hidden = !L.length; k.innerHTML = L.length ? '<b>Bunlardan biri mi?</b>' + L.map(function (y) { return '<button type="button" data-benz="' + esc(y.x.id) + '">#' + y.x.no + ' ' + esc(y.x.title) + '</button>'; }).join('') : '';
+    var k = $('#fbenz'), fs = formState; if (!k || !fs) return;
+    var A = fs.id ? [] : S.items.filter(function (x) { return !kapali(x); }), ac = FIELDS[fs.kind] ? FIELDS[fs.kind].map(function (f) { var v = fs.detail[f.k]; return Array.isArray(v) ? v.join(' ') : v || ''; }).join(' ') : '';
+    var B = fs.title.trim().length + ac.trim().length >= 4 ? benzerler(fs.title, ac, fs.page, A) : [], P = !fs.page || /Genel$/.test(fs.page) ? [] : A.filter(function (x) { return x.page === fs.page; }), L = B.length ? B : P.slice(0, 3);
+    k.hidden = !L.length; k.innerHTML = L.length ? '<b>' + (B.length ? 'Bunlardan biri mi?' : 'Bu sayfada ' + P.length + ' açık kayıt var') + '</b>' + L.map(function (x) { return '<button type="button" data-benz="' + esc(x.id) + '">#' + x.no + ' ' + esc(x.title) + '</button>'; }).join('') + (!B.length && P.length > 3 ? '<small>ve ' + (P.length - 3) + ' kayıt daha</small>' : '') : '';
   }
   function openForm(kind, it) {
     var dv = guessDevice(), draft = !it && ls.get('draft', null);
@@ -1181,14 +1211,14 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   var qT = 0;
   document.addEventListener('input', function (e) {
     if (e.target.id === 'q') { clearTimeout(qT); var v = e.target.value; qT = setTimeout(function () { S.f.q = v; saveF(); renderBody(); var hadClear = !!$('#fclear'); if (hadClear !== !!v) { renderTools(); var q = $('#q'); q.focus(); q.setSelectionRange(v.length, v.length); } }, 160); return; }
-    if (formState && e.target.closest('#fb')) { clearTimeout(qT); var bs = e.target.id === 'ftitle'; qT = setTimeout(function () { syncForm(); if (bs) paintBenzer(); }, 300); }
+    if (formState && e.target.closest('#fb')) { clearTimeout(qT); qT = setTimeout(function () { syncForm(); paintBenzer(); }, 300); }
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'fpage') { S.f.page = e.target.value; saveF(); renderTools(); renderBody(); }
     else if (e.target.id === 'fdev') { S.f.device = e.target.value; saveF(); renderTools(); renderBody(); }
     else if (e.target.id === 'fonem') { S.f.onem = e.target.value; saveF(); renderTools(); renderBody(); }
     else if (e.target.id === 'dust' || e.target.id === 'donem') { var ci = S.open && byId(S.open); if (ci) alanDegis(ci, e.target.id === 'dust' ? { assignee_email: e.target.value || null } : { priority: e.target.value }); }
-    else if (formState && e.target.hasAttribute('data-fsel')) { syncForm(); formState[e.target.getAttribute('data-fsel')] = e.target.value; syncForm(); }
+    else if (formState && e.target.hasAttribute('data-fsel')) { syncForm(); formState[e.target.getAttribute('data-fsel')] = e.target.value; syncForm(); paintBenzer(); }
     else if (e.target.id === 'fpick' || e.target.id === 'fcam') { addFiles(e.target.files); e.target.value = ''; }
   });
   document.addEventListener('paste', function (e) {
