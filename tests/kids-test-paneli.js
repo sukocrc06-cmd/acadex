@@ -23,9 +23,9 @@ const js = read('kids/assets/kids-test.js'), ax = read('js/acadex-test.js');
 
 function calistir(depo) {
   const eklenen = [], zaman = [];
-  const D = { createElement: () => ({ set src(v) { eklenen.push(v); } }), head: { appendChild() { } }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
-  D.addEventListener = () => { };   /* 29.11 gizli giriş + 02.12 yeniden deneme olayları */
-  const W = { document: D, localStorage: { getItem: (k) => depo[k] || null, removeItem() { } }, location: { hash: '' }, addEventListener() { } };
+  /* addEventListener, removeItem, dispatchEvent: 29.11.2026 gizli giriş (kids-test.js) bunları da kullanıyor */
+  const D = { createElement: () => ({ set src(v) { eklenen.push(v); } }), head: { appendChild() { } }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() { }, dispatchEvent() { } };
+  const W = { document: D, localStorage: { getItem: (k) => depo[k] || null, setItem() { }, removeItem() { } }, location: { hash: '' }, addEventListener() { } };
   W.window = W; vm.createContext(Object.assign(W, { setTimeout: (f) => zaman.push(f) }));
   vm.runInContext(js, W);
   zaman.forEach((f) => f());
@@ -53,7 +53,7 @@ test('acadex-test.js: Kids listesi kullanılır, Acadex davranışı aynı kalı
   assert.match(ax, /var DIS = window\.ACADEX_TEST_SAYFA \|\| null;/);
   assert.match(ax, /if \(DIS && DIS\.liste && DIS\.liste\.length\) PAGES = DIS\.liste\.slice\(\);/);
   /* 02.12.2026: ağ hatası yeniden dener; yalnız kesin "ekipte değil" düğmeyi kaldırır (tests/test-paneli-gorunurluk.js) */
-  assert.match(ax, /if \(!r\.data\) \{ lsKoy\(LS_EKIP, null\); kaldir\(\); return; \}   \/\* ekipte değil: sessiz \*\//, 'ekipte olmayan yine görmez');
+  assert.match(ax, /if \(!r\.data\) \{ yok = email; lsKoy\(LS_EKIP, null\); kaldir\(\); return; \}   \/\* ekipte değil: sessiz \*\//, 'ekipte olmayan yine görmez');
   const b = read('kids/assets/birlestir.js'), html = read('kids/index.html');
   assert.ok(b.includes("'kids-test.js'")); assert.ok(html.includes(js.trim().slice(0, 1200)), 'eski index: node kids/assets/birlestir.js');
 });

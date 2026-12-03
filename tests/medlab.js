@@ -78,7 +78,8 @@ for (const [k, src] of Object.entries(LABS)) {
 
   test(`${k} lab: goreli yol disinda yerel varlik istemiyor (kopya kendi basina calisir)`, () => {
     const srcs = [...src.matchAll(/\b(?:src|href)=["']([^"'#]+)["']/g)].map(x => x[1]);
-    const local = srcs.filter(u => !/^(https?:|data:|mailto:|javascript:|\$\{)/.test(u)); // ${...}: JS sablonunda dis baglanti
+    const local = srcs.filter(u => !/^(https?:|data:|mailto:|javascript:|\$\{)/.test(u)) // ${...}: JS sablonunda dis baglanti
+      .filter(u => u !== '../../js/acadex-test-yukle.js'); // 08.12.2026: test ekibinin Bildir dugmesi; istege bagli, bulunamazsa lab aynen calisir
     assert.deepEqual(local, [], 'yerel varlik referansi: ' + local.join(', '));
   });
 

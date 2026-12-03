@@ -36,7 +36,7 @@
       sonucAcd: [[90, 'Kusursuza yakın! Bu konu sende.'], [70, 'Çok iyi. Kalan birkaç soruya çözümden bak.'], [50, 'Yarı yoldasın. Yanlışlar hata defterinde.'], [0, 'Olsun, çözümleri adım adım incele, sonra yeniden dene.']],
       turet: 'Nereden geliyor?', turetB: 'Formülün türetilişi', adimSon: 'Sonraki adım', hepsiniGoster: 'Hepsini göster', bitti: 'İşte formül! Artık nereden geldiğini biliyorsun.', adimN: function (i, n) { return 'Adım ' + i + ' / ' + n; },
       raf: 'Rozetler', seri: 'gün seri', seriYok: 'Bugün bir soru çöz, seri başlasın.', enUzun: 'en uzun', kazandin: 'Yeni rozet', calisilan: 'çalışıldı',
-      bildir: 'Hata bildir', bildirB: 'Bu kartta hata mı var?', bildirP: 'Bildirimin Acadex ekibine ulaşır; düzeltince kart güncellenir.', tipler: ['Formül yanlış', 'Hesap ya da sonuç yanlış', 'Yazım ya da çeviri', 'Diğer'], not: 'Kısa not (isteğe bağlı)', notPh: 'Ne gördün? Hangi değerlerde?', gonder: 'Gönder', gonderiliyor: 'Gönderiliyor…', tesekkur: 'Teşekkürler! Bildirimin ekibe ulaştı.', hataG: 'Şu an gönderilemedi. Biraz sonra yeniden dene.', sinirG: 'Kısa sürede çok bildirim gönderildi. Biraz sonra yeniden dene.', tipSec: 'Bir hata türü seç.'
+      bildir: 'Hata bildir', bildirB: 'Bu kartta hata mı var?', bildirP: 'Bildirimin Acadex ekibine ulaşır; düzeltince kart güncellenir.', tipler: ['Formül yanlış', 'Hesap ya da sonuç yanlış', 'Yazım ya da çeviri', 'Diğer'], not: 'Kısa not (isteğe bağlı)', notPh: 'Ne gördün? Hangi değerlerde?', gonder: 'Gönder', gonderiliyor: 'Gönderiliyor…', tesekkur: 'Teşekkürler! Bildirimin ekibe ulaştı. Cevap yazılırsa burada görürsün.', cevapVar: 'Ekip, hata bildirimine cevap yazdı', cevapB: 'Ekibin cevabı', ekip: 'Acadex ekibi', sen: 'Sen', hataG: 'Şu an gönderilemedi. Biraz sonra yeniden dene.', sinirG: 'Kısa sürede çok bildirim gönderildi. Biraz sonra yeniden dene.', tipSec: 'Bir hata türü seç.'
     },
     en: {
       sinav: 'Exam mode', sinavP: 'Timed practice: mixed-level questions, score and solutions at the end.', basla: 'Start exam', konu: 'Topic', hepsi: 'All', soruSay: 'Questions', sure: 'Time', suresiz: 'Untimed', dk: 'min',
@@ -46,7 +46,7 @@
       sonucAcd: [[90, 'Nearly perfect! You own this topic.'], [70, 'Very good. Check the solutions for the rest.'], [50, 'Halfway there. Misses are in your mistake log.'], [0, 'It happens. Go through the solutions, then try again.']],
       turet: 'Where does it come from?', turetB: 'Deriving the formula', adimSon: 'Next step', hepsiniGoster: 'Show all', bitti: 'There it is! Now you know where it comes from.', adimN: function (i, n) { return 'Step ' + i + ' / ' + n; },
       raf: 'Badges', seri: 'day streak', seriYok: 'Solve one question today to start a streak.', enUzun: 'best', kazandin: 'New badge', calisilan: 'practised',
-      bildir: 'Report a mistake', bildirB: 'Something wrong on this card?', bildirP: 'Your report goes to the Acadex team; the card is updated once fixed.', tipler: ['Formula is wrong', 'Calculation or result is wrong', 'Typo or translation', 'Other'], not: 'Short note (optional)', notPh: 'What did you see? With which values?', gonder: 'Send', gonderiliyor: 'Sending…', tesekkur: 'Thanks! Your report reached the team.', hataG: 'Could not send right now. Try again shortly.', sinirG: 'Too many reports in a short time. Try again shortly.', tipSec: 'Pick a mistake type.'
+      bildir: 'Report a mistake', bildirB: 'Something wrong on this card?', bildirP: 'Your report goes to the Acadex team; the card is updated once fixed.', tipler: ['Formula is wrong', 'Calculation or result is wrong', 'Typo or translation', 'Other'], not: 'Short note (optional)', notPh: 'What did you see? With which values?', gonder: 'Send', gonderiliyor: 'Sending…', tesekkur: 'Thanks! Your report reached the team. If they reply, you will see it here.', cevapVar: 'The team replied to your report', cevapB: 'Reply from the team', ekip: 'Acadex team', sen: 'You', hataG: 'Could not send right now. Try again shortly.', sinirG: 'Too many reports in a short time. Try again shortly.', tipSec: 'Pick a mistake type.'
     }
   };
   function T(k) { return Y[dil()][k]; }
@@ -192,14 +192,33 @@
   /* ======================= hata bildir ======================= */
   function istemci() { try { return supabaseClient; } catch (e) { return null; } }   /* supabase-config.js */
   function jeton() { var a = new Uint8Array(24); (W.crypto || W.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  /* 08.12.2026: görüşme anahtarı cihazda saklanır (hesap başına bir görüşme). Eskiden her bildirim yeni, anahtarı atılan bir
+     görüşme açıyordu: ekibin cevabını okuyacak kimse yoktu ve saatlik görüşme sınırı (IP başına) bütün sınıfı kapatıyordu. */
+  var LSD = 'formulo.destek';
+  function gorusme(eposta) { var x = null; try { x = JSON.parse(localStorage.getItem(LSD)); } catch (e) { } return x && x.tok && x.e === (eposta || '') ? x.tok : ''; }
+  function gorusmeYaz(eposta, tok) { try { localStorage.setItem(LSD, JSON.stringify({ e: eposta || '', tok: tok })); } catch (e) { } }
+  async function kimim(sb) { try { var r = await sb.auth.getSession(); return r && r.data && r.data.session && r.data.session.user; } catch (e) { return null; } }
+  async function cevapBak() {
+    var sb = istemci(); if (!sb) return; var u = await kimim(sb), tok = gorusme(u && u.email); if (!tok) return;
+    var r = await sb.rpc('support_peek', { p_token: tok }); if (!r || r.error || !r.data || !r.data.unread || D.querySelector('.fp-cevap')) return;
+    var b = D.createElement('button'); b.type = 'button'; b.className = 'fp-cevap'; b.textContent = T('cevapVar'); b.addEventListener('click', function () { b.remove(); cevapAc(tok); }); D.body.appendChild(b);
+  }
+  async function cevapAc(tok) {
+    var o = katman('fp-bildir', T('cevapB'), '<div class="fp-kutu"><header class="fp-bas"><span class="fp-eyb">⚑ ' + esc(T('bildir')) + '</span><h2>' + esc(T('cevapB')) + '</h2><button type="button" class="fp-x" data-fp-x autofocus aria-label="' + esc(T('kapat')) + '">×</button></header><ul class="fp-yaz" data-fp-yaz><li>…</li></ul></div>');
+    o.querySelector('[data-fp-x]').addEventListener('click', kapat);
+    var ul = o.querySelector('[data-fp-yaz]'), r = null; try { r = await istemci().rpc('support_fetch', { p_token: tok, p_after: 0 }); } catch (e) { }
+    if (!r || r.error) { ul.innerHTML = '<li>' + esc(T('hataG')) + '</li>'; return; }
+    var L = ((r.data && r.data.messages) || []).filter(function (m) { return m.s === 'admin' || m.s === 'visitor'; }).slice(-12);
+    ul.innerHTML = L.map(function (m) { return '<li class="' + (m.s === 'admin' ? 'fp-ekip' : '') + '"><b>' + esc(m.s === 'admin' ? T('ekip') : T('sen')) + '</b><p>' + esc(String(m.b).replace(/^\[Formulo hata bildirimi\]\n/, '')) + '</p></li>'; }).join('');
+  }
   async function bildirGonder(f, tip, not) {
     var sb = istemci(); if (!sb) throw new Error('istemci');
-    var u = null; try { var r = await sb.auth.getSession(); u = r && r.data && r.data.session && r.data.session.user; } catch (e) { }
-    var md = (u && u.user_metadata) || {}, d = dersBul(f.d), tok = jeton();
+    var u = await kimim(sb), md = (u && u.user_metadata) || {}, d = dersBul(f.d), tok = gorusme(u && u.email) || jeton();
     var sayfa = (location.pathname + '#/' + f.d + '?f=' + f.id).slice(0, 300);
     var govde = ('[Formulo hata bildirimi]\nTür: ' + tip + '\nFormül: ' + f.id + ' · ' + f.tr + ' (' + (d ? d.kod : f.d) + ')\nDil: ' + dil() + (not ? '\nNot: ' + not : '')).slice(0, 2000);
     var a = await sb.rpc('support_open', { p_token: tok, p_name: (md.full_name || md.name || '').slice(0, 80) || null, p_email: (u && u.email) || null, p_topic: 'Formulo hata', p_page: sayfa });
     if (a && a.error) throw a.error;
+    gorusmeYaz(u && u.email, tok);
     var b = await sb.rpc('support_send', { p_token: tok, p_body: govde });
     if (b && b.error) throw b.error;
     return true;
@@ -380,8 +399,10 @@
     else bildirAc(f);
   });
 
+  if (D.body && W.setTimeout) W.setTimeout(function () { cevapBak().catch(function () { }); }, 4000);
+
   W.FOPLUS = {
-    T: T, turetVar: turetVar, turetAc: turetAc, bildirAc: bildirAc, bildirGonder: bildirGonder, sinavAc: sinavAc, sinavBarHTML: sinavBarHTML, sorular: sorular, sevSira: sevSira,
+    T: T, turetVar: turetVar, turetAc: turetAc, bildirAc: bildirAc, bildirGonder: bildirGonder, cevapBak: cevapBak, sinavAc: sinavAc, sinavBarHTML: sinavBarHTML, sorular: sorular, sevSira: sevSira,
     rafHTML: rafHTML, paftaHTML: paftaHTML, ROZET: ROZET, rozetDurum: rozetDurum, rozetBak: rozetBak, istat: istat, dogruKaydet: dogruKaydet,
     seriSonraki: seriSonraki, seriGor: seriGor, bugunDun: bugunDun, kapat: kapat
   };

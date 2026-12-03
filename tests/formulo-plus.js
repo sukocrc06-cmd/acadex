@@ -130,6 +130,10 @@ test('hata bildir: canlı destek RPC’leri, oturum bilgisi ve gövde', async ()
   assert.match(s.p_body, /Tür: Formül yanlış/); assert.match(s.p_body, /Formül: menzil · Eğik atış menzili/); assert.match(s.p_body, /Not: kısa not/);
   assert.ok(s.p_body.length <= 2000);
   assert.equal(s.p_bot, undefined, 'öğrenci mesajı olarak gider');
+  /* 08.12.2026: görüşme anahtarı saklanır; ikinci bildirim aynı görüşmeye gider ki ekibin cevabı okunabilsin ve saatlik sınır dolmasın */
+  await P.bildirGonder(f, 'Diğer', '');
+  assert.equal(cagri[2][1].p_token, o.p_token, 'aynı görüşme');
+  assert.equal(cagri.filter((c) => c[0] === 'support_open').length, 2, 'kapanmış görüşme yeniden açılır');
   const hatali = yukle({ supabaseClient: { auth: sb.auth, rpc: async () => ({ data: null, error: { message: 'DESTEK_SINIR' } }) } });
   await assert.rejects(hatali.P.bildirGonder(f, 'Diğer', ''), (e) => /DESTEK_SINIR/.test(e.message), 'sınır hatası yukarı iletilir (ekranda "biraz sonra dene")');
 });

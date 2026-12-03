@@ -15,6 +15,9 @@
         ekrana sığdırma, önce-kuyruk gönderim, kayıp yanıtta tek kopya, tıkanmayan kuyruk, ekipte olmayan hesap
      C. gerçek Chrome: bu cihazda doğrulanmış üyeye ağ yokken de düğme çıkar
      D. Kids: kütüphane / düğme dosyası yüklenemezse yeniden denenir; ağ hatası test ekibi bayrağını silmez
+   08.12.2026: Bildir penceresi yenilendi (bekleyenler IndexedDB'de, pencere <dialog>). Senaryolar aynı; sayfa gerçek saatle yerel
+   sunucudan açılır (sanal saat IndexedDB ile çalışmıyor) ve kuyruk() IndexedDB'nin yansısını verir. 23. saniyede bekleyenler bilerek
+   ESKİ localStorage biçimiyle yazılır: 02.12 sürümünün cihazda bıraktığı kayıtlar da gitmeli.
    Supabase TAKLİT (gerçek sunucu yok); Chrome yoksa B/C ATLANDI.
    Çalıştırma:  node tests/test-paneli-gorunurluk.js
    ========================================================================== */
@@ -24,8 +27,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
-const { execFileSync } = require('node:child_process');
-const { pathToFileURL } = require('node:url');
+const http = require('node:http');
+const { spawn } = require('node:child_process');
 const { makeRunner } = require('./_ts-extract.js');
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
@@ -38,8 +41,8 @@ test('A1 düğme katmanı sayfadaki her katmanın üstünde; pencere düğmenin 
   const z = +/var BUTON_Z = (\d+);/.exec(ax)[1];
   assert.ok(z >= 2147482000 && z < 2147483000, 'Kids test girişi (2147483000) yine üstte kalmalı');
   assert.match(ax, /'#axt \.fab\{position:fixed;[^']*z-index:' \+ BUTON_Z \+ ';/);
-  assert.match(ax, /'#axt \.veil\{position:fixed;inset:0;z-index:' \+ \(BUTON_Z \+ 10\)/);
-  assert.match(ax, /'#axt \.box\{position:fixed;left:50%;top:50%;z-index:' \+ \(BUTON_Z \+ 11\)/);
+  assert.match(ax, /'#axt \.box\{position:fixed;[^']*z-index:' \+ \(BUTON_Z \+ 11\)/);
+  assert.match(ax, /if \(b\.showModal\) b\.showModal\(\);/, 'pencere üst katmanda (açık başka <dialog> varsa onun da üstünde)');
   /* Acadex ve Kids'teki bütün sabit katmanlar düğmenin altında */
   const css = ['css/style.css', 'css/acadex-ink.css'].concat(fs.readdirSync(path.join(ROOT, 'kids/assets')).filter((f) => /\.(css|js)$/.test(f) && f !== 'kids-test.js').map((f) => 'kids/assets/' + f));
   for (const f of css) for (const m of read(f).matchAll(/z-index:\s*(\d+)/g)) assert.ok(+m[1] < z, f + ' z-index ' + m[1]);
@@ -59,14 +62,14 @@ test('A2 Kids düğmeyi kendi katmanıyla ezmiyor (eski z-index:70 Tahta/ders pe
 
 test('A3 özet kartı / sınav salonunda gizlenmez, küçülür', () => {
   assert.doesNotMatch(ax, /body\.axr-open #axt \.fab,body\.axs-hall-on #axt \.fab\{display:none\}/);
-  assert.match(ax, /'body\.axr-open #axt \.fab,body\.axs-hall-on #axt \.fab\{gap:0;width:44px;padding:0;justify-content:center;font-size:0;/);
+  assert.match(ax, /'body\.axr-open #axt \.fab,body\.axs-hall-on #axt \.fab\{right:4px;bottom:46vh\}'/, 'alt çubuğun üstünde değil, kenar ortasında; düğme her yerde küçük');
 });
 
 test('A4 açılış tek deneme değil: kütüphane/oturum/ağ yoksa yeniden; yalnız kesin "ekipte değil" durdurur', () => {
   assert.match(ax, /var c = sb\(\); if \(!c\) return yeniden\(\);/);
   assert.match(ax, /var s1 = await oturum\(c\), u = s1 && s1\.user; if \(!u\) return yeniden\(\);/);
   assert.match(ax, /if \(r\.error\) return yeniden\(\);/);
-  assert.match(ax, /if \(!r\.data\) \{ lsKoy\(LS_EKIP, null\); kaldir\(\); return; \}/);
+  assert.match(ax, /if \(!r\.data\) \{ yok = email; lsKoy\(LS_EKIP, null\); kaldir\(\); return; \}/);
   assert.match(ax, /c\.auth\.onAuthStateChange\(/);
 });
 
@@ -114,23 +117,33 @@ window.TAKLIT_ISTEMCI = {
   from: sorgu,
   storage: { from: function () { return { upload: function () { return Promise.resolve({ error: null }); }, remove: function () { return Promise.resolve({}); } }; } }
 };
-function kuyruk() { try { return JSON.parse(localStorage.getItem('axt-kuyruk')) || []; } catch (e) { return []; } }
+/* IndexedDB'deki bekleyenlerin yansısı, eski biçimde: { kayit: { id, … }, gorsel, t, deneme } */
+var KQ = [], VTB = null;
+function vtAc() { return new Promise(function (ok) { if (VTB) return ok(VTB); var r = indexedDB.open('axt', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kuyruk', { keyPath: 'id' }); }; r.onsuccess = function () { VTB = r.result; ok(VTB); }; }); }
+setInterval(function () { vtAc().then(function (db) { var g = db.transaction('kuyruk').objectStore('kuyruk').getAll(); g.onsuccess = function () { KQ = g.result.sort(function (a, b) { return a.t - b.t; }).map(function (x) { return { kayit: Object.assign({ id: x.id }, x.kayit), gorsel: x.gorsel, t: x.t, deneme: x.deneme }; }); }; }); }, 60);
+function kuyruk() { return KQ.slice(); }
+function kuyrukTemizle() { localStorage.removeItem('axt-kuyruk'); KQ = []; return vtAc().then(function (db) { db.transaction('kuyruk', 'readwrite').objectStore('kuyruk').clear(); }); }
 function fab() { return document.querySelector('#axt .fab'); }
 function orta(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r }; }
-function bitir() { var p = document.createElement('pre'); p.id = 'sonuc'; p.textContent = JSON.stringify(window.SONUC); document.body.appendChild(p); }
+function bitir() { fetch('/sonuc', { method: 'POST', body: JSON.stringify(window.SONUC) }); }
 function adim(ms, f) { setTimeout(function () { try { f(); } catch (e) { window.SONUC.hata = (window.SONUC.hata || '') + ' | ' + ms + ': ' + e.message; } }, ms); }
 `;
-function sayfa(ad, onceki, senaryo, gen, yuk) {
-  const W = fs.mkdtempSync(path.join(os.tmpdir(), 'tp-gor-'));
+const sayfa = (ad, onceki, senaryo, gen, yuk) => new Promise((res, rej) => {
+  const W = fs.mkdtempSync(path.join(os.tmpdir(), 'tp-gor-')); let c = null, t = 0;
   const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;height:100vh">' +
-    '<script>' + TAKLIT + onceki + '</script><script>' + ax + '</script><script>' + senaryo + '</script></body></html>';
-  fs.writeFileSync(path.join(W, ad + '.html'), html);
-  const out = execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--hide-scrollbars', '--window-size=' + gen + ',' + yuk, '--user-data-dir=' + path.join(W, 'prof'), '--virtual-time-budget=60000', '--dump-dom', pathToFileURL(path.join(W, ad + '.html')).href], { maxBuffer: 32 << 20, timeout: 120000, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
-  fs.rmSync(W, { recursive: true, force: true });
-  const m = /<pre id="sonuc">([\s\S]*?)<\/pre>/.exec(out);
-  assert.ok(m, ad + ': sonuç yazılmadı');
-  return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
-}
+    '<script>' + TAKLIT + onceki + '</script><script src="/js/acadex-test.js"></script><script>' + senaryo + '</script></body></html>';
+  const bit = (f, v) => { clearTimeout(t); srv.close(); if (srv.closeAllConnections) srv.closeAllConnections(); if (!c) return f(v); c.once('exit', () => { try { fs.rmSync(W, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) { } f(v); }); c.kill(); };
+  const srv = http.createServer((q, y) => {
+    if (q.url === '/sonuc') { let b = ''; q.on('data', (x) => { b += x; }); q.on('end', () => { y.end(); bit(res, JSON.parse(b)); }); return; }
+    if (q.url === '/') { y.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return y.end(html); }
+    if (q.url === '/js/acadex-test.js') { y.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' }); return y.end(ax); }
+    y.writeHead(404); y.end();
+  });
+  srv.listen(0, '127.0.0.1', () => {
+    c = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--hide-scrollbars', '--remote-debugging-port=0', '--window-size=' + gen + ',' + yuk, '--user-data-dir=' + path.join(W, 'prof'), 'http://127.0.0.1:' + srv.address().port + '/'], { stdio: 'ignore' });
+    t = setTimeout(() => bit(rej, new Error(ad + ': sonuç yazılmadı')), 90000);
+  });
+});
 
 const ANA = `
 adim(4000, function () { SONUC.erkenDugme = !!fab(); window.supabaseClient = TAKLIT_ISTEMCI; });   /* kütüphane geç yüklendi */
@@ -173,7 +186,7 @@ adim(23000, function () {
 });
 adim(25000, function () {
   var k = kuyruk(); SONUC.tikanmaz = { kalan: k.map(function (x) { return x.kayit.id; }), deneme: k[0] && k[0].deneme, iyiGitti: FAKE.satirlar.some(function (x) { return x.id === 'iyi-1'; }) };
-  localStorage.setItem('axt-kuyruk', '[]');
+  kuyrukTemizle();
   document.querySelector('[data-axt-close]').click(); fab().click(); document.querySelector('[data-axt-kind="oneri"]').click();
   var t = document.querySelector('[data-k="title"]'); t.value = 'Sekme kapanırsa'; t.dispatchEvent(new Event('input', { bubbles: true }));
   FAKE.insertKip = 'asili'; document.querySelector('[data-axt-save]').click();   /* gönderim bitmeden */
@@ -188,8 +201,8 @@ adim(30000, function () { SONUC.ekipDisi = { dugme: !!document.getElementById('a
 if (!CHROME) {
   test('B/C gerçek Chrome — ATLANDI (Chrome yok)', () => {});
 } else {
-  test('B gerçek Chrome 390×844: geç kütüphane, katman, silinme, sürükleme, önce-kuyruk, tek kopya, tıkanmayan kuyruk', () => {
-    const S = sayfa('ana', '', ANA, 390, 844);
+  test('B gerçek Chrome 390×844: geç kütüphane, katman, silinme, sürükleme, önce-kuyruk, tek kopya, tıkanmayan kuyruk', async () => {
+    const S = await sayfa('ana', '', ANA, 390, 844);
     assert.equal(S.hata, undefined, S.hata);
     assert.equal(S.erkenDugme, false); assert.equal(S.gecYukleme, true, 'Supabase geç yüklenince düğme yine çıkmalı');
     assert.equal(S.katmanUstu, true, 'tam ekran katman düğmeyi örtmemeli'); assert.equal(S.ekranda, true);
@@ -204,9 +217,9 @@ if (!CHROME) {
     assert.deepEqual(S.ekipDisi, { dugme: false, onbellek: 'null' }, 'ekipte olmayan hesapta düğme kalkar');
   });
 
-  test('C bu cihazda doğrulanmış üye: ağ yokken de düğme çıkar', () => {
+  test('C bu cihazda doğrulanmış üye: ağ yokken de düğme çıkar', async () => {
     const once = `localStorage.setItem('axt-ekip', JSON.stringify({ email: 't@x.com', me: { email: 't@x.com', name: 'Test', color: '#E06AA0' }, ekip: [], t: 1 })); window.FAKE.uyeHata = true; window.supabaseClient = window.TAKLIT_ISTEMCI;`;
-    const S = sayfa('onbellek', once, `adim(5000, function () { SONUC.dugme = !!fab(); bitir(); });`, 1280, 800);
+    const S = await sayfa('onbellek', once, `adim(5000, function () { SONUC.dugme = !!fab(); bitir(); });`, 1280, 800);
     assert.equal(S.hata, undefined, S.hata);
     assert.equal(S.dugme, true);
   });

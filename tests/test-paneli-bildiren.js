@@ -5,6 +5,7 @@
    yüklenemeyince bütün kayıt kayboluyordu. Kayıt da o tarayıcıdaki hesabın adına düşüyordu.
      - gönderirken o anki oturum okunur/tazelenir; görüntü klasörü O oturumun kullanıcısı
      - görüntü yüklenemezse kayıt görüntüsüz gider; satır gidemezse kayıt cihazda bekler
+       (08.12.2026: bekleyenler IndexedDB'de, gerçek tarayıcı senaryoları tests/test-paneli-saglam.js)
      - "Kim bildiriyor?" → reporter_email; sunucu yalnız ekip üyesini kabul eder
      - panel kaydı bildirenin adıyla gösterir, gönderen hesap ayrıca not edilir
    Çalıştırma:  node tests/test-paneli-bildiren.js
@@ -21,32 +22,34 @@ const js = read('js/acadex-test.js'), panel = read('panel.html'), sql = read('su
 
 test('görüntü o anki oturumun klasörüne gider (sayfa açılışındaki kullanıcıya değil)', () => {
   assert.match(js, /async function oturum\(c\)/);
-  assert.match(js, /var s1 = await oturum\(c\); if \(!s1\) throw new Error\('JWT oturum yok'\);/);
-  assert.match(js, /path = s1\.user\.id \+ '\/'/);
+  assert.match(js, /var s1 = await sure\(oturum\(c\), 25000\); if \(!s1\) throw new Error\('JWT oturum yok'\);/);
+  assert.match(js, /path = s1\.user\.id \+ '\/' \+ x\.id/);
   assert.doesNotMatch(js, /path = USER\.id/, 'eski: önbellekteki kullanıcı');
   assert.match(js, /c\.auth\.refreshSession\(\)/, 'süresi dolmak üzereyse tazelenir');
 });
 
 test('kayıt kaybolmaz: görüntüsüz gider ya da cihazda bekler, sonra kendiliğinden gönderilir', () => {
-  assert.match(js, /catch \(e\) \{ eksik\+\+;/, 'yüklenemeyen görüntü kaydı düşürmez');
+  assert.match(js, /else if \(hataTuru\(r\.error\) === 'ag'\) throw r\.error;\n\s+else eksik\+\+;/, 'yüklenemeyen görüntü kaydı düşürmez');
   assert.match(js, /' görüntü yüklenemedi; kayıt görüntüsüz gönderildi/);
-  /* 02.12.2026: önce cihaza yazılır, sonra gönderilir (tests/test-paneli-gorunurluk.js B) */
-  assert.match(js, /var sakli = await beklet\(kayit, st\.shots\);/);
+  const sv = js.slice(js.indexOf('async function save()'));
+  assert.ok(sv.indexOf('yer = await kuyrugaKoy(x)') > 0 && sv.indexOf('yer = await kuyrugaKoy(x)') < sv.indexOf('await gonder(sb(), x)'), 'önce cihaza yazılır, sonra gönderilir');
   assert.match(js, /window\.addEventListener\('online', function \(\) \{ deneme = 0; if \(ME\) bosalt\(\); else init\(\); \}\);/);
   assert.match(js, /LS_KUYRUK = 'axt-kuyruk'/);
-  assert.match(js, /if \(!lsKoy\(LS_KUYRUK, k\)\) \{ k\[k\.length - 1\]\.gorsel = \[\];/, 'yer yoksa görüntüsüz saklanır');
+  assert.match(js, /async function eskiyiTasi\(\)/, '27.11 ve 02.12 sürümlerinin cihazda bıraktığı kayıtlar taşınır (tests/test-paneli-saglam.js C5)');
+  assert.match(js, /yer === 'gorselsiz'/, 'yer yoksa görüntüsüz saklanır ve söylenir');
 });
 
 test('Türkçe hatalar: RLS ve bağlantı hataları ne yapılacağını söyler', () => {
-  assert.match(js, /row-level security\|violates row/);
+  assert.match(js, /row-level security\|permission denied/);
   assert.match(js, /acadex\.com\.tr\\'de yeniden giriş yapınca kendiliğinden gönderilecek/);
   assert.match(js, /İnternet bağlantısı yok gibi görünüyor/);
+  assert.match(js, /yeniden deneyebilir ya da silebilirsin/, 'sunucu reddi');
 });
 
 test('Kim bildiriyor: ekip listesi, cihaz hatırlar; eski şemada detaya yazılır', () => {
-  assert.match(js, /data-axt-kim="/); assert.match(js, /lsKoy\(LS_BILDIREN, st\.bildiren\)/);
+  assert.match(js, /data-axt-kim="/); assert.match(js, /lsKoy\(LS_BILDIREN, f\.bildiren\)/);
   assert.match(js, /reporter_email: bk \? bk\.email : null/);
-  assert.match(js, /if \(res\.error && \/reporter_email\/\.test\(res\.error\.message \|\| ''\)\) \{ delete row\.reporter_email; row\.detail = Object\.assign\(\{\}, row\.detail, \{ bildiren: kayit\.reporter_email \}\);/);
+  assert.match(js, /if \(k === 'reporter_email'\) row\.detail = Object\.assign\(\{\}, row\.detail, \{ bildiren: x\.kayit\.reporter_email \}\);/);
   assert.match(js, /' adına' \+ \(bk && ME && bk\.email !== ME\.email \? ' · ' \+ esc\(ME\.name\) \+ ' hesabından'/);
 });
 
@@ -62,7 +65,7 @@ test('sunucu: bildiren yalnız ekipten; yazar hesabı değişmez; bildiren kendi
 test('panel: kayıt bildirenin adıyla; gönderen hesap ayrı not', () => {
   assert.match(panel, /var kimin = function \(it\) \{ return String\(it\.reporter_email \|\| \(it\.detail && it\.detail\.bildiren\) \|\| it\.author_email \|\| ''\)\.toLowerCase\(\); \};/);
   assert.doesNotMatch(panel, /memberOf\(it\.author_email\)\.name, d\.olan/);
-  assert.match(panel, /if \(f\.mine && kimin\(it\) !== S\.me\.email\) return false;/);
+  assert.match(panel, /if \(f\.mine && kimin\(it\) !== S\.me\.email && it\.assignee_email !== S\.me\.email\) return false;/, 'benimkiler: bildirdiğim ya da üstlendiğim');
   assert.match(panel, /' hesabından\)<\/small>'/);
 });
 
