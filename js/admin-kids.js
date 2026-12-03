@@ -221,7 +221,8 @@
     F.addEventListener('submit', async function (e) {
       e.preventDefault(); var h = $('#kd-of-h'), v = function (n) { return F.elements[n].value.trim(); };
       if (v('ad').length < 2) { h.textContent = 'Okulun adını yazın.'; F.elements.ad.focus(); return; }
-      if (!/^[A-Z0-9]{2,8}-[0-9]{4}$/.test(v('kod'))) { h.textContent = 'Okul kodu AY-2026 biçiminde olmalı (2-8 harf ya da rakam, tire, 4 rakam).'; F.elements.kod.focus(); return; }
+      /* 03.12.2026 TEST-26: var olan okulun DEĞİŞMEYEN kodu yeniden sınanmaz (sunucu kuralı yine geçerli); yeni ya da değişen kod aynı kuralla */
+      if ((yeni || v('kod') !== o.kod) && !/^[A-Z0-9]{2,8}-[0-9]{4}$/.test(v('kod'))) { h.textContent = 'Okul kodu AY-2026 biçiminde olmalı (2-8 harf ya da rakam, tire, 4 rakam).'; F.elements.kod.focus(); return; }
       if (!v('lisans_bas') || !v('lisans_bit') || v('lisans_bit') < v('lisans_bas')) { h.textContent = 'Lisans bitişi başlangıçtan önce olamaz.'; return; }
       var b = F.querySelector('[type=submit]'); b.disabled = true; h.textContent = '';
       var p = { kod: v('kod'), ad: v('ad'), tur: (F.querySelector('[name=tur]:checked') || {}).value || 'anaokulu', ilce: v('ilce'), il: o.il || 'Ankara', yetkili_ad: v('yetkili_ad'), yetkili_tel: v('yetkili_tel'), lisans_bas: v('lisans_bas'), lisans_bit: v('lisans_bit'),
@@ -334,11 +335,13 @@
   };
 
   var sinifForm = function (o, s, m) {
+    /* 03.12.2026 TEST-26: türe uymayan var olan sınıfın (yalnız karma test kurumunda olur) yaş dünyası seçenekte kalır ve seçili gelir; sessizce değişmez */
+    var ekBant = s && BANT[s.bant] && TUR_BANT[turu(o)].indexOf(s.bant) < 0 ? s.bant : '';
     A.openDrawer(s ? s.ad + ' sınıfı' : 'Yeni sınıf',
       '<form id="kd-sf" class="kd-form" novalidate><label class="fld">Sınıfın adı<input class="in" name="ad" maxlength="60" required value="' + X(s ? s.ad : '') + '" placeholder="' + (turu(o) === 'ilkokul' ? '2-A, 3-B…' : 'Papatyalar, Uğur Böcekleri…') + '"></label>' +
       '<fieldset class="kd-bant"><legend>Yaş dünyası <small>' + TUR[turu(o)] + ' · zorluk ve yazı miktarı buna göre değişir</small></legend>' + TUR_BANT[turu(o)].map(function (k, i, L) {
-        return '<label><input type="radio" name="bant" value="' + k + '"' + ((s && L.indexOf(s.bant) >= 0 ? s.bant === k : i === L.length - 1) ? ' checked' : '') + '><span><b>' + BANT[k].split(' · ')[0] + '</b>' + BANT[k].split(' · ')[1] + '</span></label>';
-      }).join('') + '</fieldset><p class="err" id="kd-sf-h" role="alert"></p><div class="acts"><button type="submit" class="btn">' + (s ? 'kaydet' : 'sınıfı ekle') + '</button></div></form>');
+        return '<label><input type="radio" name="bant" value="' + k + '"' + ((s && L.indexOf(s.bant) >= 0 ? s.bant === k : !ekBant && i === L.length - 1) ? ' checked' : '') + '><span><b>' + BANT[k].split(' · ')[0] + '</b>' + BANT[k].split(' · ')[1] + '</span></label>';
+      }).join('') + (ekBant ? '<label><input type="radio" name="bant" value="' + ekBant + '" checked><span><b>' + BANT[ekBant].split(' · ')[0] + '</b>' + BANT[ekBant].split(' · ')[1] + '</span></label>' : '') + '</fieldset><p class="err" id="kd-sf-h" role="alert"></p><div class="acts"><button type="submit" class="btn">' + (s ? 'kaydet' : 'sınıfı ekle') + '</button></div></form>');
     var F = $('#kd-sf');
     F.addEventListener('submit', async function (e) {
       e.preventDefault(); var ad = F.elements.ad.value.trim(), b = F.querySelector('[type=submit]');

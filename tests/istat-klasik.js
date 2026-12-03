@@ -78,17 +78,37 @@ test('tablo adımları tablodaki değerle aynı (z, t, χ²)', () => {
   }
 });
 test('cevap karşılaştırma: Türkçe harf ve büyük harf fark etmez; kabul listesi', () => {
-  assert.deepEqual(Array.from(IST.sayiAday('0.105')).includes(0.105), true, 'noktalı ondalık da okunur'); assert.ok(Array.from(IST.sayiAday('0,105')).includes(0.105)); assert.ok(Array.from(IST.sayiAday('1.234,5')).includes(1234.5));
+  assert.deepEqual(Array.from(IST.sayiAday('0,105')), [0.105]); assert.deepEqual(Array.from(IST.sayiAday('1.234,5')), [1234.5]);
   assert.ok(IST.metinDogru('  Örnek Uzay ', ['örnek uzay'])); assert.ok(IST.metinDogru('ORNEK UZAY', ['örnek uzay']));
   assert.ok(IST.metinDogru('İstatistik', ['istatistik'])); assert.ok(IST.metinDogru('Mann Whitney U', ['mann–whitney u', 'mann whitney u']));
   assert.ok(IST.metinDogru('n-1', ['n − 1'])); assert.ok(IST.metinDogru('1,96', ['1,96', '1.96'])); assert.ok(!IST.metinDogru('', ['x'])); assert.ok(!IST.metinDogru('medyan', ['mod']));
   assert.equal(T.enTemiz('binomial distribution X ~ B(n, p)'), 'binomial distribution'); assert.equal(T.enTemiz('sample space S'), 'sample space'); assert.equal(T.enTemiz('Student’s t distribution'), 'Student’s t distribution'); assert.equal(T.enTemiz('regression line ŷ = a + bx'), 'regression line'); assert.deepEqual(Array.from(T.enKabul('test statistic z')), ['test statistic z', 'test statistic']);
   assert.deepEqual(Array.from(T.trSecenek('başarı / başarısızlık')).slice(0, 2), ['başarı', 'başarısızlık']);
 });
+test('klasik sınav: tek yerel sayı yorumu ile doğru ve yanlış karar', () => {
+  win.StatLanguage = { language: 'tr' };
+  assert.deepEqual(Array.from(IST.sayiAday('1,250')), [1.25]);
+  assert.deepEqual(Array.from(IST.sayiAday('1.234')), [1234]);
+  assert.ok(T.sayiYakin('1,250', 1.25, 0.001));
+  assert.ok(!T.sayiYakin('1,250', 1250, 0.001));
+  assert.ok(T.sayiYakin('−1.234,5', -1234.5, 0.001));
+  assert.ok(T.sayiYakin('1,25e−9', 1.25e-9, 1e-12));
+  win.StatLanguage.language = 'en';
+  assert.deepEqual(Array.from(IST.sayiAday('1,250')), [1250]);
+  assert.deepEqual(Array.from(IST.sayiAday('1.234')), [1.234]);
+  assert.ok(T.sayiYakin('1,250', 1250, 0.001));
+  assert.ok(!T.sayiYakin('1,250', 1.25, 0.001));
+  assert.ok(T.sayiYakin('−1,234.5', -1234.5, 0.001));
+  assert.ok(T.sayiYakin('1.25e−9', 1.25e-9, 1e-12));
+  assert.ok(T.sayiYakin('3/8', 0.375, 1e-12));
+  assert.deepEqual(Array.from(IST.sayiAday('1,25')), []);
+  win.StatLanguage.language = 'tr';
+});
 test('ağaç puanı: doğru ağaç 12, eksik dal ve yanlış yaprak kısmi puan', () => {
+  const trNumber = (x) => String(x).replace('.', ',');
   for (let seed = 1; seed <= 100; seed++) {
     const Q = T.agacSoru(IST.rng(seed)), k = Q.sc.ad.length;
-    const tam = { dal: Q.sc.ad.map((a, i) => ({ ad: a, p: String(Q.pay[i]).replace('.', ','), k: String(Q.oran[i]), kd: String(1 - Q.oran[i]), y: String(Q.pay[i] * Q.oran[i]) })), pk: String(Q.pk), post: String(Q.post) };
+    const tam = { dal: Q.sc.ad.map((a, i) => ({ ad: a, p: trNumber(Q.pay[i]), k: trNumber(Q.oran[i]), kd: trNumber(1 - Q.oran[i]), y: trNumber(Q.pay[i] * Q.oran[i]) })), pk: trNumber(Q.pk), post: trNumber(Q.post) };
     assert.equal(IST.agacPuan(Q, tam).puan, 12, 'tam ağaç ' + seed);
     const eksik = { dal: tam.dal.slice(0, k - 1), pk: tam.pk, post: '0' }, pe = IST.agacPuan(Q, eksik);
     assert.ok(pe.puan > 0 && pe.puan < 12 && !pe.yapi, 'eksik dal kısmi: ' + pe.puan);

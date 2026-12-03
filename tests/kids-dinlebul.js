@@ -66,7 +66,7 @@ test('yıldız ve balon sırası; ekipte hepsi açık', () => {
 });
 
 test('kapı yalnız test ekibinde, pakette; önek kdb, hareketi azalt', () => {
-  assert.match(app, /\(W\.KIDS_DINLEBUL && W\.KIDS_EKIP \? '<button type="button" class="ka-portal kdb-portal" data-dinlebul/);
+  assert.match(app, /\(W\.KIDS_DINLEBUL && \(W\.KIDS_EKIP \|\| W\.KIDS_T26\) \? '<button type="button" class="ka-portal kdb-portal" data-dinlebul/);
   assert.match(app, /W\.KIDS_DINLEBUL\.ac\(\{ kok: app, il: ilerleme/);
   assert.ok(bir.indexOf("'kids-dinlebul.js'") > 0 && bir.indexOf("'kids-dinlebul.js'") < bir.indexOf("'kids-app.js'"));
   assert.match(bir, /'kids-dinlebul\.css'/);

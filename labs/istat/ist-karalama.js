@@ -75,7 +75,7 @@
       else if (b.hasAttribute('data-kal')) { S.kal = +b.getAttribute('data-kal'); kutu.querySelectorAll('[data-kal]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }
       else if (b.hasAttribute('data-sil')) { S.sil = !S.sil; b.setAttribute('aria-pressed', String(S.sil)); }
       else if (b.hasAttribute('data-geri')) { S.cizgi.pop(); ciz(); }
-      else if (b.hasAttribute('data-temiz')) { if (S.cizgi.length && !lsafe(function () { return W.confirm('Karalama kağıdı temizlensin mi?'); }, true)) return; S.cizgi = []; ciz(); }
+      else if (b.hasAttribute('data-temiz')) { if (S.cizgi.length && !lsafe(function () { return W.confirm(IST.ui('Karalama kağıdı temizlensin mi?')); }, true)) return; S.cizgi = []; ciz(); }
       else if (b.hasAttribute('data-buyut')) { var on = S.h < 400; S.h = on ? 480 : 240; b.setAttribute('aria-pressed', String(on)); boyut(); }
     });
     if (W.ResizeObserver) new ResizeObserver(function () { if (!k.hidden) boyut(); }).observe(kutu);

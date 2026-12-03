@@ -61,6 +61,6 @@
     '4-okul': { s: 'I/s always/x read/v books/o .', z: 'her' }, '4-sinif': { s: 'It/s is>was/v fun/o .', z: 'dun' }, '4-kisisel': { s: 'I/s play+ed/v games/o yesterday/x .', z: 'dun' }, '4-aile': { s: 'She/s is/v the/x kind+est/x .' },
     '4-deniz': { s: 'It/s will/v be/v sunny/o .', z: 'yarin' }, '4-sehir': { s: 'We/s are/v going_to/v go/v to_Italy/o .', z: 'yarin' }
   };
-  function acikMi() { return ACIK || !!W.KIDS_EKIP; }
+  function acikMi() { return ACIK || !!(W.KIDS_EKIP || W.KIDS_T26); }   /* R1: TEST-26 profili (W.KIDS_T26, kids-app panel) de açar; Test Paneli yetkisi değil */
   W.KIDS_CUMLE4 = { GRAMER: GRAMER, EKC: EKC, KA: KA, acikMi: acikMi };
 })(window);

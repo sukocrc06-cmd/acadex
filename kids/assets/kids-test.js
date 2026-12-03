@@ -61,12 +61,22 @@
     var msg = function (t, c) { var m = ic.querySelector('.m'); m.textContent = t; m.className = 'm ' + (c || ''); };
     var acildi = Date.now(); /* açan dokunuşun ardından gelen click arka plana düşüp pencereyi kapatmasın */
     gp.addEventListener('click', function (e) { if ((e.target === gp && Date.now() - acildi > 700) || e.target.closest('[data-k]')) girisKapat(); });
+    var oturumKapat = function () { msg('Kapatılıyor…'); istemci().then(function (c) { return c.auth.signOut(); }).catch(function () { }).then(function () { try { W.localStorage.removeItem(LS); } catch (e) { } ekipYaz(''); location.reload(); }); };
     var cik = ic.querySelector('[data-cik]');
-    if (cik) cik.onclick = function () { msg('Kapatılıyor…'); istemci().then(function (c) { return c.auth.signOut(); }).catch(function () { }).then(function () { try { W.localStorage.removeItem(LS); } catch (e) { } ekipYaz(''); location.reload(); }); };
+    if (cik) cik.onclick = oturumKapat;
     var dogrula = function (c, e) {
       return c.from('tp_members').select('email').eq('email', e).maybeSingle().then(function (r) {
         if (r && r.data) { ekipYaz(e); msg('Hoş geldin! Test ekibi olarak giriş yapıldı.', 'o'); setTimeout(function () { girisKapat(); location.reload(); }, 700); return; }
-        return c.auth.signOut().catch(function () { }).then(function () { try { W.localStorage.removeItem(LS); } catch (er) { } ekipYaz(''); msg('Bu hesap test ekibinde değil; oturum kapatıldı.', 'h'); });
+        /* 03.12.2026 TEST-26: Test Paneli'nde olmayan ama TEST-26 yetki listesindeki hesap (sunucu kids_test_ben) oturumunu korur;
+           Bildir düğmesi açılmaz (KIDS_EKIP yazılmaz); geliştirmedeki bölümler yalnız TEST-26 profilinde (W.KIDS_T26, kids-app) açılır. */
+        return c.rpc('kids_test_ben').then(function (t) { return !!(t && !t.error && t.data === true); }, function () { return false; }).then(function (t26) {
+          if (t26) {
+            ic.innerHTML = '<h2>TEST-26</h2><p>Bu cihazda <b></b> olarak TEST-26 test kurumuna giriş yapıldı. Okul kodu olarak TEST-26 yaz.</p><p>Bu cihaz bir çocuğa verilecekse test oturumunu kapat.</p><div class="r"><button type="button" class="p" data-k>Tamam</button><button type="button" data-cik>Test oturumunu kapat</button></div>';
+            ic.querySelector('b').textContent = e; ic.querySelector('[data-cik]').onclick = oturumKapat;
+            return;
+          }
+          return c.auth.signOut().catch(function () { }).then(function () { try { W.localStorage.removeItem(LS); } catch (er) { } ekipYaz(''); msg('Bu hesap test ekibinde değil; oturum kapatıldı.', 'h'); });
+        });
       });
     };
     var f = ic.querySelector('form');

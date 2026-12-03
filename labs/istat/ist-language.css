@@ -1,0 +1,6 @@
+select.stat-lang { width: auto; flex: none; min-height: 36px; padding: 4px 7px; border: 1px solid currentColor; border-radius: 7px; color: inherit; background: transparent; font: 700 .85rem/1.2 system-ui, sans-serif; cursor: pointer; }
+.logo .stat-lang { margin-inline-start: auto; }
+.stat-lang:focus-visible { outline: 3px solid #3877db; outline-offset: 2px; }
+@media (max-width: 600px) { .is-top { flex-wrap: wrap; gap: 6px; } .is-top .is-crumb { display: none; } .is-top .stat-lang { margin-inline-start: auto; } }
+@media print { .stat-lang { display: none; } }
+html[lang="tr"] [data-summary-en], html[lang="en"] [data-summary-tr] { display: none; }

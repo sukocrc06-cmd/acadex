@@ -21,10 +21,34 @@
 
   /* hata: {mesaj, tur} — tur: 'yok' (kod/öğrenci yok), 'lisans', 'kilit', 'oturum', 'ag' (bağlantı yok), 'sunucu' */
   function Hata(mesaj, tur) { this.message = mesaj; this.tur = tur; }
+  /* 03.12.2026 TEST-26 (test ekibi kurumu): sunucu test kurumunda her girişte ve korumalı işlemde Acadex oturumunu
+     (Supabase JWT + açık oturum + TEST-26 yetki listesi + profil sahipliği) denetler. Bu yüzden yalnız aşağıdaki dört
+     çağrıya, bu tarayıcıda acadex.com.tr / Kids test girişiyle açılmış Supabase oturumunun erişim anahtarı eklenir.
+     Gerçek okullarda sunucu bu başlığı yok sayar. Anahtar yalnız istek başlığına girer: adrese, günlüğe ya da yeni bir
+     depoya yazılmaz; süresi geçmişse Supabase istemcisi (kids-test.js yükler) kendi deposunda yeniler. */
+  var EKIP_FN = { kids_okul_bul: 1, kids_giris: 1, kids_durum: 1, kids_ilerleme_koy: 1 };
+  var OTURUM_LS = 'sb-yrcdvcsowblzmkpbmkut-auth-token';
+  function lsOturum() { try { var j = JSON.parse(W.localStorage.getItem(OTURUM_LS)), s = j && (j.currentSession || j); return s && s.access_token ? s : null; } catch (e) { return null; } }
+  function taze(s) { return !!(s && s.access_token && Number(s.expires_at) * 1000 > Date.now() + 30000); }
+  var beklendi = false;
+  function bekle(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  async function ekipYetki(fn) {
+    if (!EKIP_FN[fn]) return null;
+    var s = lsOturum(); if (!s) return null;
+    if (taze(s)) return 'Bearer ' + s.access_token;
+    /* süresi geçmiş: yenileme yalnız Supabase istemcisiyle (kendi deposuna yazar); istemci yükleniyorsa en çok 5 sn beklenir */
+    if (!beklendi) { beklendi = true; for (var i = 0; i < 20 && !(W.supabaseClient && W.supabaseClient.auth); i++) await bekle(250); }   /* sayfa başına bir kez */
+    if (!(W.supabaseClient && W.supabaseClient.auth)) return null;
+    try { var r = await W.supabaseClient.auth.getSession(), t = r && r.data && r.data.session; return taze(t) ? 'Bearer ' + t.access_token : null; } catch (e) { return null; }
+  }
+  var t26 = false;   /* kids-app: açık profil TEST-26 mı (yalnız keepalive başlığı için; yetki sunucuda) */
   async function rpc(fn, args) {
-    var r;
+    var r, bas = { 'apikey': ANAHTAR, 'content-type': 'application/json', 'accept': 'application/json' }, y = await ekipYetki(fn);
+    if (y) bas.authorization = y;
     try {
-      r = await W.fetch(URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'apikey': ANAHTAR, 'content-type': 'application/json', 'accept': 'application/json' }, body: JSON.stringify(args || {}) });
+      r = await W.fetch(URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: bas, body: JSON.stringify(args || {}) });
+      /* R1: geçersiz/iptal/saat kaymalı Acadex anahtarı (401) gerçek okulu bozmasın: bir kez başlıksız (eski istekle aynı) */
+      if (y && r.status === 401) { var yalin = { 'apikey': ANAHTAR, 'content-type': 'application/json', 'accept': 'application/json' }; r = await W.fetch(URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: yalin, body: JSON.stringify(args || {}) }); }
     } catch (e) { throw new Hata('İnternet bağlantısı yok gibi. Bağlanınca yeniden dene.', 'ag'); }
     var j = null; try { j = await r.json(); } catch (e) { }
     if (!r.ok) {
@@ -46,18 +70,26 @@
   var bekleyen = null, zaman = null;
   function gonder() {
     if (!bekleyen) return Promise.resolve(); var b = bekleyen; bekleyen = null; clearTimeout(zaman);
-    return rpc('kids_ilerleme_koy', { p_token: b.t, p_veri: b.v }).catch(function () { if (!bekleyen) bekleyen = b; });
+    return rpc('kids_ilerleme_koy', { p_token: b.t, p_veri: b.v }).catch(function (er) {
+      /* R1: sunucu oturumu reddetti → kids-app (yalnız TEST-26 profilinde) açık sekmeyi kapatır; gerçek okulda davranış aynı */
+      if (er && er.tur === 'oturum') { try { W.dispatchEvent(new W.CustomEvent('kids:oturum', { detail: { token: b.t } })); } catch (e) { } }
+      if (!bekleyen) bekleyen = b;
+    });
   }
   function ilerlemeKoy(token, veri) { bekleyen = { t: token, v: veri }; clearTimeout(zaman); zaman = setTimeout(gonder, 1500); }
   /* internet geri gelince bekleyen ilerlemeyi gönder (ana ekrandan çevrimdışı oynandıysa) */
   W.addEventListener('online', function () { gonder(); });
   W.addEventListener('pagehide', function () {
     if (!bekleyen) return;
-    try { W.fetch(URL + '/rest/v1/rpc/kids_ilerleme_koy', { method: 'POST', keepalive: true, headers: { 'apikey': ANAHTAR, 'content-type': 'application/json' }, body: JSON.stringify({ p_token: bekleyen.t, p_veri: bekleyen.v }) }); bekleyen = null; } catch (e) { }
+    try { var s = lsOturum(), bas = { 'apikey': ANAHTAR, 'content-type': 'application/json' }; if (t26 && taze(s)) bas.authorization = 'Bearer ' + s.access_token;   /* TEST-26: sayfa kapanırken bekleme ve yeniden deneme yok; başlık yalnız TEST-26 profilinde (gerçek okulda istek eskisiyle aynı) */
+      W.fetch(URL + '/rest/v1/rpc/kids_ilerleme_koy', { method: 'POST', keepalive: true, headers: bas, body: JSON.stringify({ p_token: bekleyen.t, p_veri: bekleyen.v }) }); bekleyen = null; } catch (e) { }
   });
 
   W.KIDS_BULUT = {
     ORNEK_KOD: ORNEK_KOD, RENK: RENK, Hata: Hata, rpc: rpc, okulBicim: okulBicim,
+    /* TEST-26: bu tarayıcıda Acadex (Supabase) oturumu var mı — yalnız varlığı; çevrimdışı yedekte kullanılır */
+    acadexOturum: function () { return !!lsOturum(); },
+    t26: function (v) { t26 = !!v; },   /* R1: kids-app → panel() */
     /* 20261112c: kod taramasına karşı başarısız arama HATA FIRLATMAZ, {hata,mesaj} döner
        (fırlatsa deneme sayacı işlemle birlikte geri alınırdı) */
     okulBul: function (kod) { return rpc('kids_okul_bul', { p_kod: kod }).then(function (o) { if (o && o.hata) throw new Hata(o.mesaj || 'Bu kodu bulamadım.', o.hata === 'kilit' ? 'kilit' : 'yok'); return okulBicim(o); }); },

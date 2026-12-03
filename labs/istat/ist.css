@@ -514,7 +514,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
 .ks-oz ul{padding-left:20px;line-height:1.6}
 .ks-oz h3 small{display:block;font-weight:500;color:var(--muted)}
 @media (min-width:1100px){body.ks-cek-acik main{margin-right:min(520px,40vw)}}
-@media print{body.ks-yazdir .is-top,body.ks-yazdir .ks-fk-ust,body.ks-yazdir .is-dh .k{display:none!important}body.ks-yazdir .ks-fh{break-inside:avoid}}
+@media print{body.ks-yazdir .is-top,body.ks-yazdir .ks-fk-ust,body.ks-yazdir .is-dh .k{display:none!important}body.ks-yazdir .ks-fh{break-inside:avoid}body.ks-yazdir main{padding-bottom:0}}
 @media (max-width:600px){.ks-fbt{display:none}.ks-at{min-width:0;flex-basis:100%}}
 
 /* ===== ist-karalama: karalama kağıdı, tablo okuma, eğri önizleme, çözüm animasyonu ===== */

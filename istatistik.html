@@ -40,10 +40,13 @@ button:disabled{opacity:.55;cursor:wait}
 .not{margin:14px 0 0;font-family:'Caveat',cursive;font-weight:700;font-size:19px;color:var(--muted);text-align:center}
 @media (prefers-color-scheme: dark){body{background:#0E1424;color:#E6EBF7}.kart{background:#141B2E;border-color:#273253}.sub,.alt,.not{color:#9AA6C4}input,select{background:#0E1424;border-color:#273253;color:#E6EBF7}}
 </style>
+<link rel="stylesheet" href="labs/istat/ist-language.css">
+<script src="labs/istat/ist-en.js"></script>
+<script src="labs/istat/ist-language.js"></script>
 </head>
 <body>
 <main class="kart">
-<div class="logo"><b>Acadex</b><span class="eyb">istatistik dersi</span></div>
+<div class="logo"><b>Acadex</b><span class="eyb">istatistik dersi</span><select class="stat-lang" data-stat-language data-original aria-label="Türkçe / English"><option lang="tr" value="tr">TR</option><option lang="en" value="en">EN</option></select></div>
 <h1>Ders girişi</h1>
 <p class="sub">Hocanın verdiği ders koduyla gir; hesap açmana gerek yok. Haftalık İstatistik ders yolu açılır, kaldığın yer hatırlanır.</p>
 <form id="f">
@@ -86,7 +89,11 @@ button:disabled{opacity:.55;cursor:wait}
       git.textContent = 'giriş açılıyor…';
       return supabaseClient.auth.signInAnonymously().then(function (a) {
         if (a.error) throw a.error;
-        return supabaseClient.rpc('misafir_kaydet', { p_kod: kod, p_rumuz: adEl.value.trim(), p_bolum: bolumEl.value });
+        var guestId = a.data && a.data.user && a.data.user.id;
+        return supabaseClient.rpc('misafir_kaydet', { p_kod: kod, p_rumuz: adEl.value.trim(), p_bolum: bolumEl.value }).then(function (m) {
+          if (!m.error && m.data !== false) window.StatLanguage.bindGuest(guestId);
+          return m;
+        });
       }).then(function (m) {
         if (m && m.error) throw m.error;
         /* Kod, doğrulama ile kayıt arasında kapanmış olabilir: kaydet false
@@ -104,7 +111,7 @@ button:disabled{opacity:.55;cursor:wait}
       var m = String((er && er.message) || er);
       soyle(/anonymous.*disabled/i.test(m)
         ? 'Misafir girişi sunucuda henüz açılmamış; yöneticiye haber ver.'
-        : 'Giriş yapılamadı: ' + m.slice(0, 120));
+        : 'Giriş yapılamadı. Lütfen tekrar dene.');
       git.disabled = false; git.textContent = 'derse gir';
     });
   });
