@@ -43,7 +43,7 @@
   function seviyeAcik(i, sv) { return sv <= sinifOf(i) || liste(sv - 1).every(function (x) { return bittiMi(i, x.id); }); }
   function adimAcik(d, a) { return a === 'izle' || (a === 'dene' && d.izle > 0) || (a === 'oyna' && d.dene > 0); }
   /* 27.11.2026: test ekibinde (W.KIDS_EKIP, kids-test.js) her seviye, bina ve adım açık; ekran bunları kullanır */
-  function ekip() { return !!W.KIDS_EKIP; }
+  function ekip() { return !!(W.KIDS_EKIP || W.KIDS_T26); }   /* R1: TEST-26 profili (W.KIDS_T26, kids-app panel) de açar; Test Paneli yetkisi değil */
   function kAcik(i, L, k) { return ekip() || konuAcik(i, L, k); }
   function sAcik(i, sv) { return ekip() || seviyeAcik(i, sv); }
   function aAcik(d, a) { return ekip() || adimAcik(d, a); }

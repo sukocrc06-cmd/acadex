@@ -50,7 +50,7 @@
           s += '<text class="lbl" x="4" y="14">A (üst) ve B (alt) birleşik sıralama · alttaki sayılar sıra</text>';
           el.querySelector('[data-g]').innerHTML = V.svg(540, 140, s, 'birleşik sıralama');
           el.querySelector('[data-so]').textContent = (sh > 0 ? '+' : '') + sh;
-          el.querySelector('[data-o]').innerHTML = '<div><small>R₁ (A)</small><b>' + nf(R1, 1) + '</b></div><div><small>U₁</small><b>' + nf(U, 1) + '</b></div><div><small>z</small><b>' + nf(z, 2) + '</b></div><div><small>p</small><b>' + nf(p, 4) + '</b></div>';
+          el.querySelector('[data-o]').innerHTML = '<div><small>R₁ (A)</small><b>' + nf(R1, 1) + '</b></div><div><small>U₁</small><b>' + nf(U, 1) + '</b></div><div><small>z</small><b>' + nf(z, 2) + '</b></div><div><small>p</small><b>' + IST.pValue(p) + '</b></div>';
           el.querySelector('[data-n]').innerHTML = 'H₀ doğruysa R₁’in beklenen değeri ' + nf(mu, 1) + '. ' + (p < 0.05 ? 'R₁ bundan çok uzak → <b style="color:#C8553D">H₀ reddedilir</b>: gruplar farklı konumda.' : 'Sıralar karışık → <b style="color:#1F8A7A">H₀ reddedilmez</b>.') + ' Bir değeri çok büyütsen bile yalnızca sırası değişir: test aykırı değerlere dayanıklıdır.';
         };
         el.querySelector('[data-s]').oninput = function () { sh = +this.value; draw(); };

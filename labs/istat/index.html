@@ -12,6 +12,9 @@
 <!-- ACADEX İSTATİSTİK · giriş dersi (labs/istat/), 11.11.2026: Statistics for Business I ders notlarının
      sırasıyla haftalık ders yolu. Çekirdek ist-core.js; haftalar ist-h1.js … ist-h4.js; stiller ist.css. -->
 <link rel="stylesheet" href="ist.css">
+<link rel="stylesheet" href="ist-language.css">
+<script src="ist-en.js"></script>
+<script src="ist-language.js"></script>
 </head>
 <body>
 <header class="is-top">
@@ -19,7 +22,7 @@
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#0D1838"/><rect x="8" y="22" width="5" height="10" rx="1" fill="#E0A526"/><rect x="15.5" y="14" width="5" height="18" rx="1" fill="#C8553D"/><rect x="23" y="18" width="5" height="14" rx="1" fill="#2F6FB0"/><path d="M7 20c6-10 12-12 15-6s8 2 11-6" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round"/></svg>
     <span class="disp">Acadex İstatistik<small>giriş dersi · haftalık yol</small></span>
   </button>
-  <div class="is-crumb" id="crumb"></div>
+  <div class="is-crumb" id="crumb"></div><select class="stat-lang" data-stat-language data-original aria-label="Türkçe / English"><option lang="tr" value="tr">TR</option><option lang="en" value="en">EN</option></select>
   <button type="button" class="btn sm ghost" data-formul aria-label="formül kağıdı">📐<span class="ks-fbt"> formül kağıdı</span></button>
   <button type="button" class="btn sm" data-go="yol">ders yolu</button>
 </header>
@@ -42,5 +45,6 @@
 <script src="ist-klasik.js"></script>
 <script src="ist-karalama.js"></script>
 <script>IST.start();</script>
+<script defer src="../../js/acadex-test-yukle.js" data-sayfa="Acadex İstatistik"></script>
 </body>
 </html>

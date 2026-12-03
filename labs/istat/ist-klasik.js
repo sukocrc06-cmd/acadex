@@ -15,8 +15,8 @@
   var V = IST.V, M = IST.M, nf = IST.nf, X = IST.X, W = window, D = W.document || document;
   var lsafe = function (fn, fb) { try { return fn(); } catch (e) { return fb; } };
   var r4 = function (v) { return nf(v, 4); };
-  /* sayı okuma: Türkçe biçim (IST.parse: 1.234,5) ve noktalı ondalık (0.105) ikisi de denenir */
-  var adaylar = IST.sayiAday = function (v) { var a = IST.parse(v), b = parseFloat(String(v == null ? '' : v).trim().replace(/\s/g, '').replace(/^−/, '-').replace(',', '.')), out = []; if (!isNaN(a)) out.push(a); if (!isNaN(b) && /^[−-]?\d*([.,]\d+)?$/.test(String(v).trim())) out.push(b); return out; };
+  /* Sayısal cevaplar yalnız seçili dilin ondalık ve binlik kuralıyla okunur. */
+  var adaylar = IST.sayiAday = function (v) { var a = IST.readAnswer(v); return Number.isFinite(a) ? [a] : []; };
   var yakin = function (v, d, tol) { return adaylar(v).some(function (x) { return Math.abs(x - d) <= tol; }); };
   var duz = function (h) { return String(h || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'); };
 
@@ -25,7 +25,7 @@
      ===================================================================== */
   var formuller = function () {
     var out = [];
-    IST.H.forEach(function (H) { var O = (IST.OZET || {})[H.id]; if (!O) return; O.f.forEach(function (f, i) { out.push({ id: 'f-' + H.id + '-' + i, H: H, ad: f[0], f: f[1], not: f[2] || '' }); }); });
+    IST.H.forEach(function (H) { var O = (IST.OZET || {})[H.id]; if (!O) return; O.f.forEach(function (f, i) { out.push({ id: 'f-' + H.id + '-' + i, H: H, ad: f[0], enAd: (W.IST_EN || {})['formula.' + H.id + '.' + i + '.label'], f: f[1], not: f[2] || '' }); }); });
     return out;
   };
   IST.formulBul = function (hafta, ad) { var f = formuller().filter(function (x) { return x.H.id === hafta && x.ad === ad; })[0]; return f ? f.id : null; };
@@ -49,9 +49,9 @@
         var q = String(ara.value || '').toLocaleLowerCase('tr').trim(), son = null, h = '';
         L.forEach(function (f) {
           var metin = (f.ad + ' ' + duz(f.f) + ' ' + f.H.tr + ' ' + f.H.en + ' ' + f.H.no).toLocaleLowerCase('tr');
-          if (q && metin.indexOf(q) < 0) return;
+          if (q && metin.indexOf(q) < 0 && !(W.StatLanguage && W.StatLanguage.translate(f.ad).toLowerCase().includes(ara.value.toLowerCase().trim()))) return;
           if (son !== f.H) { h += (son ? '</tbody></table></section>' : '') + '<section class="ks-fh"><h3>' + (f.H.donem === 'bahar' ? 'Bahar' : 'Güz') + ' · ' + f.H.no + '. hafta <small>' + X(f.H.tr) + '</small></h3><table class="tb ks-ft"><tbody>'; son = f.H; }
-          h += '<tr id="' + (o.pre || '') + f.id + '"' + (o.odak === f.id ? ' class="ks-odak"' : '') + '><td>' + X(f.ad) + (f.not ? '<small>' + f.not + '</small>' : '') + '</td><td class="mono">' + f.f + '</td></tr>';
+          h += '<tr id="' + (o.pre || '') + f.id + '"' + (o.odak === f.id ? ' class="ks-odak"' : '') + '><td>' + (f.enAd ? '<span data-summary-tr>' + X(f.ad) + '</span><span data-summary-en>' + X(f.enAd) + '</span>' : X(f.ad)) + (f.not ? '<small>' + f.not + '</small>' : '') + '</td><td class="mono">' + f.f + '</td></tr>';
         });
         b.innerHTML = h ? h + '</tbody></table></section>' : '<p class="ks-tn">Bu aramayla formül yok.</p>';
       }
@@ -305,7 +305,7 @@
     } else if (Q.tip === 'dy') {
       g = '<p class="ks-cum">' + X(Q.metin) + '</p><div class="ks-dy" role="radiogroup" aria-label="Doğru mu yanlış mı"><label><input type="radio" name="ksdy' + i + '" value="1" data-c> Doğru</label><label><input type="radio" name="ksdy' + i + '" value="0" data-c> Yanlış</label></div>';
     } else if (Q.tip === 'terim') {
-      g = '<p class="ks-cum">' + (Q.yon === 'en' ? '“<b>' + X(Q.t.tr) + '</b>” teriminin İngilizcesi nedir?' : '“<b lang="en">' + X(Q.t.en) + '</b>” teriminin Türkçesi nedir?') + '</p><label class="vh" for="ks' + i + '">cevap</label><input id="ks' + i + '" class="ks-bos ks-gen" autocomplete="off" data-c' + (Q.yon === 'en' ? ' lang="en"' : '') + '>';
+      g = '<p class="ks-cum">' + (Q.yon === 'en' ? '“<b data-original>' + X(Q.t.tr) + '</b>” teriminin İngilizcesi nedir?' : '“<b lang="en">' + X(Q.t.en) + '</b>” teriminin Türkçesi nedir?') + '</p><label class="vh" for="ks' + i + '">cevap</label><input id="ks' + i + '" class="ks-bos ks-gen" autocomplete="off" data-c' + (Q.yon === 'en' ? ' lang="en"' : '') + '>';
     } else if (Q.tip === 'tablo') {
       var bosMu = function (ii, k) { return Q.bos.filter(function (b) { return b.i === ii && b.k === k; })[0]; };
       g = Q.soru + '<div class="ks-tw"><table class="tb ks-tt"><thead><tr><th>Süre (dk)</th><th>Frekans f</th><th>Göreli frekans f/n</th><th>Birikimli frekans F</th></tr></thead><tbody>' +
@@ -316,7 +316,7 @@
     } else if (Q.tip === 'sayisal') {
       Q.fsec = formulSecenek(Q, r);
       g = Q.soru + (Q.g ? '<div class="fig ks-fig">' + Q.g + '</div>' : '') + '<ol class="ks-ad">' +
-        '<li><span class="ks-at">Kullanacağınız formül</span><select class="ks-sel" data-fs aria-label="formül seçimi"><option value="">— seçiniz —</option>' + Q.fsec.map(function (x) { return '<option>' + X(x) + '</option>'; }).join('') + '</select></li>' +
+        '<li><span class="ks-at">Kullanacağınız formül</span><select class="ks-sel" data-fs aria-label="formül seçimi"><option value="">— seçiniz —</option>' + Q.fsec.map(function (x) { return '<option value="' + X(x) + '">' + X(x) + '</option>'; }).join('') + '</select></li>' +
         Q.adim.map(function (a, j) { return '<li><span class="ks-at">' + a.t + (a.tablo ? ' <button type="button" class="ks-tl" data-formul="' + a.tablo + '">' + (a.tablo === 'c2' ? 'χ²' : a.tablo) + ' tablosu ↗</button>' : '') + '</span><label class="vh" for="ks' + i + '_' + j + '">' + duz(a.t) + '</label><input id="ks' + i + '_' + j + '" class="ks-sy" inputmode="decimal" autocomplete="off" data-ad="' + j + '"></li>'; }).join('') +
         (Q.karar ? '<li><span class="ks-at">' + Q.karar.t + '</span><select class="ks-sel" data-kr aria-label="karar"><option value="">— seçiniz —</option>' + Q.karar.o.map(function (x, k) { return '<option value="' + k + '">' + X(x) + '</option>'; }).join('') + '</select></li>' : '') + '</ol>' + (Q.egri ? '<div class="ks-egri" data-egri aria-live="polite"></div>' : '');
     } else if (Q.tip === 'agac') {
@@ -366,7 +366,7 @@
       var top = S.dal.reduce(function (a, d) { return a + (adaylar(d.p).pop() || 0); }, 0);
       kok.innerHTML = '<div class="ks-ag-kok"><span class="ks-ag-nokta" aria-hidden="true"></span><b>Kök</b><small data-top>dal toplamı: ' + (S.dal.length ? nf(top, 3) : '–') + '</small></div><ul class="ks-ag-l">' +
         S.dal.map(function (d, j) {
-          var ad = Q.sc.ad.map(function (a) { return '<option' + (d.ad === a ? ' selected' : '') + '>' + X(a) + '</option>'; }).join('');
+          var ad = Q.sc.ad.map(function (a) { return '<option value="' + X(a) + '"' + (d.ad === a ? ' selected' : '') + '>' + X(a) + '</option>'; }).join('');
           var alt = (adaylar(d.k).pop() || 0) + (adaylar(d.kd).pop() || 0);
           return '<li class="ks-ag-d" data-j="' + j + '"><div class="ks-ag-r"><label class="vh" for="ag' + qi + '_' + j + 'a">dal ' + (j + 1) + ' adı</label><select id="ag' + qi + '_' + j + 'a" data-f="ad"><option value="">' + X(Q.sc.kok) + ' seç</option>' + ad + '</select>' +
             '<label class="ks-ag-in">P = <input inputmode="decimal" autocomplete="off" data-f="p" value="' + X(d.p) + '" aria-label="dal ' + (j + 1) + ' olasılığı"></label><button type="button" class="btn sm ghost" data-sil aria-label="dalı sil">✕</button><span class="ks-ag-m" data-m="d' + j + '"></span></div>' +
@@ -418,7 +418,7 @@
   /* teslimde: kartı puanla, kilitle, anahtarı göster */
   var puanla = function (el) {
     var Q = el.Q, kazan = 0, anahtar = '', ok = null, yak = function (v, d, tol) { return yakin(v, d, tol != null ? tol : Math.max(Math.abs(d) * 0.005, 0.0051)); };
-    if (Q.tip === 'bosluk') { var v = el.querySelector('[data-c]').value; ok = metinDogru(v, Q.kabul); kazan = ok ? Q.puan : 0; anahtar = 'Cevap: <b>' + X(Q.kabul[0]) + '</b>' + (Q.kabul.length > 1 ? ' <small>(kabul: ' + X(Q.kabul.slice(1).join(', ')) + ')</small>' : ''); }
+    if (Q.tip === 'bosluk') { var v = el.querySelector('[data-c]').value; ok = metinDogru(v, Q.kabul.concat(Q.kabul.map(function (answer) { return W.StatLanguage ? W.StatLanguage.english(answer) : answer; }))); kazan = ok ? Q.puan : 0; anahtar = 'Cevap: <b>' + X(Q.kabul[0]) + '</b>' + (Q.kabul.length > 1 ? ' <small>(kabul: ' + X(Q.kabul.slice(1).join(', ')) + ')</small>' : ''); }
     else if (Q.tip === 'dy') { var s = el.querySelector('[data-c]:checked'); ok = !!s && (s.value === '1') === Q.dogru; kazan = ok ? Q.puan : 0; anahtar = '<b>' + (Q.dogru ? 'Doğru' : 'Yanlış') + '.</b> ' + X(Q.neden); }
     else if (Q.tip === 'terim') { var kab = Q.yon === 'en' ? enKabul(Q.t.en) : trSecenek(Q.t.tr); ok = metinDogru(el.querySelector('[data-c]').value, kab); kazan = ok ? Q.puan : 0; anahtar = 'Cevap: <b>' + X(Q.yon === 'en' ? Q.t.en : Q.t.tr) + '</b>'; }
     else if (Q.tip === 'tablo') {
@@ -541,14 +541,14 @@
       };
       main.querySelector('[data-teslim]').onclick = function () {
         var bos = kartlar.filter(function (el) { return ![].some.call(el.querySelectorAll('input:not([type=radio]),select'), function (x) { return x.value; }) && !el.querySelector('input[type=radio]:checked') && !(el.Q.tip === 'agac' && el.querySelector('[data-ag]').durum.dal.length); }).length;
-        if (bos && !lsafe(function () { return W.confirm(bos + ' soru boş. Yine de teslim edilsin mi?'); }, true)) return;
+        if (bos && !lsafe(function () { return W.confirm(IST.ui(bos + ' soru boş. Yine de teslim edilsin mi?')); }, true)) return;
         teslim();
       };
       yaz();
       saat = setInterval(function () { if (!main.contains(kalEl)) { clearInterval(saat); return; } kal--; yaz(); if (kal <= 0) { IST.toast('Süre doldu, sınav teslim edildi'); teslim(); } }, 1000);
     };
   };
-  IST.KLASIK_TEST = { enTemiz: enTemiz, enKabul: enKabul, trSecenek: trSecenek, formulSecenek: formulSecenek, agacSoru: agacSoru, tabloSoru: tabloSoru, terimler: terimler };
+  IST.KLASIK_TEST = { enTemiz: enTemiz, enKabul: enKabul, trSecenek: trSecenek, formulSecenek: formulSecenek, agacSoru: agacSoru, tabloSoru: tabloSoru, terimler: terimler, sayiYakin: yakin };
   IST.SAYFA = IST.SAYFA || {};
   KSAV.forEach(function (P) { IST.SAYFA[P.id] = sinavSayfa(P); });
   IST.SAYFA.formul = function (main, crumb) {

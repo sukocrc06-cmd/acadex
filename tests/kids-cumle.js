@@ -197,7 +197,7 @@ test('gramer yoğunluğu: yalnız ekipte, her gezegende 2 ders ve 7 yeni sağlam
     for (const c of L) { const p = KC.parcala(c[0]); assert.ok(p.bloklar.length >= 2 && c[1], x.id + ' ' + c[0]); assert.ok(!eski.has(KC.metin(c[0])), x.id + ' tekrar: ' + c[0]); for (const b of p.bloklar) assert.ok(b.m.trim() && !/[/]/.test(b.m), x.id + ' blok: ' + c[0]); }
     assert.ok(K4.KA[x.id] && K4.KA[x.id].s, x.id + ' canlı kural');
   }
-  assert.match(js, /function tumAcik\(\) \{ return !!W\.KIDS_EKIP; \}/);
+  assert.match(js, /function tumAcik\(\) \{ return !!\(W\.KIDS_EKIP \|\| W\.KIDS_T26\); \}/);   /* 03.12 R1: TEST-26 profili de açar */
   assert.match(js, /var sorular = karistir\(cumleListe\(x\)\)/);
   assert.match(js, /gramerKart\(i, x\)/); assert.match(js, /W\.KIDS_GRAMER\.acDers\(/);
   assert.ok(bir.indexOf("'kids-cumle4.js'") > bir.indexOf("'kids-cumle3.js'") && bir.indexOf("'kids-cumle4.js'") < bir.indexOf("'kids-cumle.js'"));

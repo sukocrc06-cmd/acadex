@@ -60,14 +60,26 @@
     }
     if (labelOrig === null) labelOrig = l.textContent;
     if (btn && pickBtnWas === null) { pickBtnWas = !!btn.disabled; btn.disabled = true; btn.classList.add('axl-ctx'); }
-    var t = NAMES[lab] + ' · ';
-    l.textContent = '🧪 ' + t + (spotOn ? 'spot sınav sürüyor' : ctx && ctx.sel ? ctx.sel.title : 'modelden bir yapı seç');
+    var t = (lab === 'istat' && W.axStatChatLanguage() === 'en' ? 'Acadex Statistics' : NAMES[lab]) + ' · ';
+    var statEn = lab === 'istat' && W.axStatChatLanguage() === 'en';
+    l.textContent = '🧪 ' + t + (spotOn ? (statEn ? 'spot quiz in progress' : 'spot sınav sürüyor') : ctx && ctx.sel ? ctx.sel.title : (statEn ? 'select a structure from the model' : 'modelden bir yapı seç'));
   };
   var renderChips = function () {
     var b = chipsBox(); if (!b) return;
     var list = lab && !spotOn && ctx && ctx.chips ? ctx.chips : [];
-    b.hidden = !list.length;
+    const lang = lab === 'istat' && W.axStatChatLanguage();
+    const last = lang && log.slice().reverse().find(m => m.role === 'assistant' && m.language);
+    const previous = last && last.language !== lang;
+    b.hidden = !list.length && !previous;
     b.innerHTML = list.map(function (c) { return '<button type="button" data-axl-q="' + esc(c[0]) + '"' + (c[0] === 'tour' ? ' class="axl-tour"' : '') + '>' + esc(c[1]) + '</button>'; }).join('');
+    if (previous) {
+      const note = D.createElement('span'), retry = D.createElement('button');
+      note.textContent = lang === 'en' ? 'Previous reply in Turkish. ' : 'Önceki yanıt İngilizce. ';
+      retry.type = 'button';
+      retry.textContent = lang === 'en' ? 'Explain again in English' : 'Türkçe yeniden yorumla';
+      retry.onclick = function () { handle(lang === 'en' ? 'Explain your previous answer again in English using the same results.' : 'Önceki yanıtını aynı sonuçlarla Türkçe yeniden açıkla.'); };
+      b.append(note, retry);
+    }
   };
   var setSpot = function (on) {
     spotOn = !!on;
@@ -91,7 +103,7 @@
   };
   var greet = function () {
     say('assistant', lab === 'medica' ? 'Acadex Medica’dayım. Hangi kattaysan ya da hangi lab’da vakayı tamamlıyorsan onu görüyorum. Hastayla görüşürken ya da vaka formunu doldururken cevabı söylemem; düşünme yolunu birlikte kurarız.'
-      : lab === 'istat' ? 'Acadex İstatistik dersindeyim. Hangi haftadaysan (anlatım, görsel ya da sorular) görüyorum. Yeni nesil sorularda cevabı söylemem; formülün nereden geldiğini adım adım birlikte kurarız.'
+      : lab === 'istat' ? (W.axStatChatLanguage() === 'en' ? 'I am here for Acadex Statistics. I can see your current week and whether you are studying the lesson, visuals, or questions. For new generation questions, I will help you build the formula step by step without giving away the answer.' : 'Acadex İstatistik dersindeyim. Hangi haftadaysan (anlatım, görsel ya da sorular) görüyorum. Yeni nesil sorularda cevabı söylemem; formülün nereden geldiğini adım adım birlikte kurarız.')
       : lab === 'sirket' ? 'Acadex Şirket’teyim. Hangi kattaysan (terazi, tablolar, başabaş, yatırım, strateji, simülasyon…) ekrandaki rakamları görüyorum. Senin yerine karar vermem; tablolardan birlikte okuruz.'
       : lab === 'finans' ? 'Acadex Finans’tayım. Hangi istasyondaysan (faiz, muhasebe, portföy, dış ticaret…) ekrandaki rakamlarını görüyorum; soruları onlara göre cevaplarım. Sınav ya da fiş çözerken cevabı söylemem, düşünme yolunu birlikte kurarız.'
       : lab === 'diyet' ? 'Diyet Lab’deyim. Tabağını, ölçümlerini ya da vakanı görüyorum; sorularımı ona göre hazırlarım. Hazır menü ya da cevap yazmam, düşünme yolunu birlikte kurarız.'
@@ -171,11 +183,19 @@
   var origSend = W.sendAcadiaMessage;
   var viaAI = async function (text) {
     if (typeof origSend !== 'function') return;
-    var n = hist().length;
+    var n = hist().length, sourceLab = lab, language = W.axStatChatLanguage();
     await origSend(text);
     /* dashboard.js geçmişe yazdı; lab kaydına da al (yalnızca bu çağrının ekledikleri) */
     var h = hist();
-    if (lab) { h.slice(n).forEach(function (x) { log.push({ role: x.role, content: x.content }); }); save(); }
+    if (lab && lab === sourceLab) {
+      h.slice(n).forEach(function (x) {
+        var m = { role: x.role, content: x.content };
+        if (language && x.role === 'assistant') m.language = language;
+        log.push(m);
+      });
+      save();
+      if (language) renderChips();
+    }
   };
   var busy = false;
   var handle = async function (q, kind, label) {
@@ -226,5 +246,10 @@
     var sp = e.target.closest && e.target.closest('[data-axl-spot]'); if (sp) post({ type: 'spot', sid: sp.getAttribute('data-axl-spot') });
   });
 
+  // Read the active course preference when a user actually submits a message.
+  W.axStatChatLanguage = function () {
+    if (lab !== 'istat') return null;
+    return lsafe(function () { return frame.contentWindow.StatLanguage.language; }, 'tr');
+  };
   W.axMedLabAcadia = { state: function () { return { lab: lab, ctx: ctx, spot: spotOn, log: log.slice() }; }, prefix: W.axAcadiaPrefix };
 })();

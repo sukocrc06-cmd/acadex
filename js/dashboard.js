@@ -19208,8 +19208,9 @@ function renderAcadiaMessage(role, text) {
 
 async function sendAcadiaMessage(text) {
   if (acadiaRequestInFlight) return;
+  const uiLang = window.axStatChatLanguage?.() || localStorage.getItem('acadexUILang') || 'en';
   if (!currentUser) {
-    showDashboardAlert('error', 'Oturum bulunamadı. Lütfen tekrar giriş yapın.');
+    showDashboardAlert('error', window.axStatChatLanguage?.() === 'en' ? 'Session not found. Please sign in again.' : 'Oturum bulunamadı. Lütfen tekrar giriş yapın.');
     return;
   }
 
@@ -19225,11 +19226,9 @@ async function sendAcadiaMessage(text) {
   try {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) {
-      showDashboardAlert('error', 'Oturum bulunamadı. Lütfen tekrar giriş yapın.');
+      showDashboardAlert('error', window.axStatChatLanguage?.() === 'en' ? 'Session not found. Please sign in again.' : 'Oturum bulunamadı. Lütfen tekrar giriş yapın.');
       return;
     }
-
-    const uiLang = localStorage.getItem('acadexUILang') || 'en';
 
     // Prior turns only — the latest user message is sent separately as
     // `message` (acadia-assistant's expected shape), capped so the request
@@ -19272,7 +19271,7 @@ async function sendAcadiaMessage(text) {
     acadiaChatHistory.push({ role: 'assistant', content: displayText });
   } catch (err) {
     console.error('Exception messaging Acadia:', err);
-    const isTr = (localStorage.getItem('acadexUILang') || 'en') === 'tr';
+    const isTr = uiLang === 'tr';
     const errMsg = isTr
       ? 'Acadia şu anda yanıt vermekte zorlanıyor, lütfen tekrar deneyin.'
       : 'Acadia is having trouble responding right now, please try again.';

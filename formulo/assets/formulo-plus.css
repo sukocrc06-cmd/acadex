@@ -110,6 +110,13 @@ body.fp-kilit{overflow:hidden}
 .fp-tamam>span{display:block;width:72px;height:76px}
 .fp-tamam p{margin:0;font-weight:600}
 
+.fp-cevap{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:94;max-width:calc(100vw - 32px);min-height:46px;padding:8px 20px;border:1px solid var(--murekkep);border-radius:12px;background:var(--murekkep);color:var(--kagit);font:600 15px 'Instrument Sans',sans-serif;cursor:pointer;transform:translateX(-50%);box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+.fp-cevap:hover{text-decoration:underline}.fp-cevap:focus-visible{outline:3px solid var(--tur);outline-offset:3px}.fp-cevap:active{transform:translate(-50%,1px)}
+.fp-yaz{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.fp-yaz li{padding:10px 12px;border:1px solid var(--kenar);border-radius:8px;background:var(--yuzey)}
+.fp-yaz li.fp-ekip{border-color:var(--murekkep);box-shadow:inset 0 0 0 1px var(--murekkep)}
+.fp-yaz p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+
 /* ---------- sınav ---------- */
 .fp-sinav .fp-pen{width:min(860px,100%)}
 .fp-kur{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 20px;align-items:start}

@@ -50,7 +50,7 @@
     return { tur: 'resim', id: k };
   }
   function yildiz(hata) { return hata <= 1 ? 3 : hata <= 3 ? 2 : 1; }
-  function konuAcik(i, k) { return !!W.KIDS_EKIP || k === 0 || ((i.dinleBul || {})[KONU[k - 1].id] || 0) > 0 || ((i.dinleBul || {})[KONU[k].id] || 0) > 0; }
+  function konuAcik(i, k) { return !!(W.KIDS_EKIP || W.KIDS_T26) || k === 0 || ((i.dinleBul || {})[KONU[k - 1].id] || 0) > 0 || ((i.dinleBul || {})[KONU[k].id] || 0) > 0; }
   function karistir(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = b[i]; b[i] = b[j]; b[j] = x; } return b; }
 
   function resim(id) { return R && R.var && R.var(id) && R.ciz ? R.ciz(id) : ''; }

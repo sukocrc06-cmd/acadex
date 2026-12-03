@@ -161,7 +161,7 @@
   function gezegenAcik(i, L, k) { return k === 0 || tamamMi(i, L[k - 1].id) || !!(i.cumle || {})[L[k].id] || Object.keys(durakD(i, L[k].id)).length > 0; }
   function durakAcik(d, j) { return j === 0 || d[DURAK[j - 1][0]] > 0; }
   /* 27.11.2026: test ekibinde (W.KIDS_EKIP, kids-test.js) bütün gezegen ve duraklar açık; yeni gramer içeriği (kids-cumle4.js) şimdilik yalnız ekipte */
-  function tumAcik() { return !!W.KIDS_EKIP; }
+  function tumAcik() { return !!(W.KIDS_EKIP || W.KIDS_T26); }   /* R1: TEST-26 profili (W.KIDS_T26, kids-app panel) de açar; Test Paneli yetkisi değil */
   function K4() { var k = W.KIDS_CUMLE4; return k && k.acikMi() ? k : null; }
   function gAcik(i, L, k) { return tumAcik() || gezegenAcik(i, L, k); }
   function dAcik(d, j) { return tumAcik() || durakAcik(d, j); }

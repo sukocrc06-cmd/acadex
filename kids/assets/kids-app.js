@@ -66,7 +66,7 @@
     ciz('<section class="ka-giris"><div class="ka-kart ka-genis"><div class="ka-ust">' + ustGeri('<span class="ka-okul">' + esc(S.sinif.ad) + '</span>') + '</div>' + balon('Sen hangisisin? Resmine dokun.') +
       '<div class="ka-kimler">' + S.sinif.ogr.map(function (o, i) { return '<button type="button" class="ka-kim" data-ogr="' + i + '"' + (i === 0 ? ' data-odak' : '') + ' aria-label="' + esc(o[0] + ', ' + C.yuzAd(o[1], o[4])) + '">' + C.avatar(o[1], o[4]) + '<b>' + esc(o[0]) + '</b></button>'; }).join('') + '</div></div></section>', 'giris');
     app.querySelector('[data-geri]').addEventListener('click', girisSinif);
-    app.querySelectorAll('[data-ogr]').forEach(function (b) { b.addEventListener('click', function () { var o = S.sinif.ogr[+b.getAttribute('data-ogr')]; SES.fx('dokun'); kimOnay(o[0], o[1], o[4], function () { S.ogr = o; girisSifre(); }, girisKim); }); });
+    app.querySelectorAll('[data-ogr]').forEach(function (b) { b.addEventListener('click', function () { var o = S.sinif.ogr[+b.getAttribute('data-ogr')]; SES.fx('dokun'); if (S.okul.test) { S.ogr = o; return testGir(); } kimOnay(o[0], o[1], o[4], function () { S.ogr = o; girisSifre(); }, girisKim); }); });
     SES.soyle('Sen hangisisin? Resmine dokun.', 'tr');
   }
   /* "Sen Ali misin?": adın ilk sözcüğünün son ünlüsüne göre soru eki (ünlü uyumu) */
@@ -137,6 +137,14 @@
     if (x.token) { koy('oturum', { kod: x.kod, token: x.token }); S.ucus = true; return bulutAc(x.token, x); }
     if (x.id) return evAc({ kod: x.kod, ogr: x.id }, null);
     cihazSil(x); kimOynuyor();
+  }
+  /* TEST-26: kimlik Acadex oturumundan; resim şifresi sorulmaz (sunucu kids_giris yalnız profil sahibine açar) */
+  function testGir() {
+    yukleniyor('Haritanı hazırlıyorum…');
+    B.giris(S.ogr[2], null).then(function (r) {
+      if (!r || !r.tamam) return girisKod('Giriş yapılamadı.');
+      S.token = r.token; koy('oturum', { kod: S.okul.kod, token: r.token }); S.ucus = true; SES.fx('yildiz'); bulutAc(r.token);
+    }, function (er) { SES.fx('yanlis'); girisKod(er && er.message); });
   }
   function girisSifre() {
     var sec = [];
@@ -220,19 +228,56 @@
   /* 22.11.2026 Cümle Galaksisi (kids-cumle.js): ilkokul (Yıldızlar 7-10 yaş) ya da velinin sınıf seçtiği çocukta
      haritanın sağ üstünde dönen bir galaksi kapısı */
   /* 22.11.2026: ilkokulda (kurum türü) açık; tür bilinmiyorsa (eski önbellek) Yıldızlar sınıfında; veli kapatabilir ya da başka çocukta açabilir */
-  function ilkokulMu() { return S.okul && S.okul.tur ? S.okul.tur === 'ilkokul' : !!(S.sinif && S.sinif.bant === 'yildiz'); }
+  /* 03.12.2026 TEST-26: test kurumunda tür yok (sunucu null döner); galaksi her yaş dünyasında açık başlar, veli ayarı yine kapatabilir */
+  function ilkokulMu() { return S.okul && S.okul.tur ? S.okul.tur === 'ilkokul' : !!(S.sinif && (S.sinif.bant === 'yildiz' || (S.okul && S.okul.test))); }
   function portalAcik(il) { return !!W.KIDS_CUMLE && (!!W.KIDS_EKIP || il.ilkSinif > 0 || (il.ilkSinif === undefined && ilkokulMu())); }
   function portalHtml(il) {
     if (!portalAcik(il)) return '';
     return '<button type="button" class="ka-portal" data-cumle aria-label="Cümle Galaksisine uç"><span class="ka-portal-g" aria-hidden="true"><i></i><i></i><i></i></span><span class="ka-portal-y"><small>İlkokul</small><b>Cümle Galaksisi</b></span></button>' +
       /* 27.11.2026 Zaman Makinesi Kasabası (kids-gramer.js): dil bilgisi, kolay/orta/zor */
       /* geliştirmede: yalnız test ekibi (W.KIDS_EKIP, kids-test.js); diğer kullanıcılarda kapı hiç çizilmez */
-      (W.KIDS_GRAMER && W.KIDS_EKIP ? '<button type="button" class="ka-portal kzm-portal" data-gramer aria-label="Zaman Makinesi Kasabasına git"><span class="kzm-portal-g" aria-hidden="true"><i></i><i></i></span><span class="ka-portal-y"><small>Dil bilgisi</small><b>Zaman Kasabası</b></span></button>' : '') +
+      (W.KIDS_GRAMER && (W.KIDS_EKIP || W.KIDS_T26) ? '<button type="button" class="ka-portal kzm-portal" data-gramer aria-label="Zaman Makinesi Kasabasına git"><span class="kzm-portal-g" aria-hidden="true"><i></i><i></i></span><span class="ka-portal-y"><small>Dil bilgisi</small><b>Zaman Kasabası</b></span></button>' : '') +
       /* 27.11.2026 Dinle ve Bul (kids-dinlebul.js): anaokulu, yazısız; dinle, resme dokun. Yalnız test ekibi */
-      (W.KIDS_DINLEBUL && W.KIDS_EKIP ? '<button type="button" class="ka-portal kdb-portal" data-dinlebul aria-label="Dinle ve Bul"><span class="kdb-portal-g" aria-hidden="true"><i></i></span><span class="ka-portal-y"><small>Anaokulu</small><b>Dinle ve Bul</b></span></button>' : '');
+      (W.KIDS_DINLEBUL && (W.KIDS_EKIP || W.KIDS_T26) ? '<button type="button" class="ka-portal kdb-portal" data-dinlebul aria-label="Dinle ve Bul"><span class="kdb-portal-g" aria-hidden="true"><i></i></span><span class="ka-portal-y"><small>Anaokulu</small><b>Dinle ve Bul</b></span></button>' : '');
   }
   var karsilanan = '';   /* son karşılanan çocuk|gün|konu (bellekte: sayfa yenilenince yeni giriş sayılır) */
+  /* R1 (TEST-26) açık sekme bekçisi: Acadex oturumu bu ya da başka sekmede kapanınca, sunucu ilerleme yazımını reddedince,
+     sekme görünür olunca ve 5 dakikada bir sunucuya yeniden sorulur; geçmezse profil kapanır. Yalnız TEST-26 profilinde çalışır. */
+  function t26Mi() { return !!(S.okul && S.okul.test && S.token); }
+  function t26Cik(mesaj) {
+    if (!t26Mi()) return; var t = S.token;
+    try { dur(); } catch (e) { } koy('oturum', null); koy('sonDurum', null); S.token = null; S.okul = null; tokenUnut(t);
+    W.KIDS_T26 = false; if (B.t26) B.t26(false);
+    D.querySelectorAll('.ka-ort').forEach(function (o) { o.remove(); });
+    girisKod(mesaj || 'Test oturumu kapandı. Acadex hesabınla yeniden giriş yap.');
+  }
+  /* R2: ağ kesildi / doğrulama zaman aşımı: erişim hemen durur; Kids anahtarı unutulmaz ama profil yalnız sunucu doğrulamasıyla
+     (bulutAc → kids_durum) yeniden açılır. TEST-26'nın çevrimdışı yedeği yok: bağlantı yoksa "internet yok / yeniden dene" ekranı kalır. */
+  var T26_SURE = 10000;
+  function t26Kes() {
+    if (!t26Mi()) return; var t = S.token;
+    try { dur(); } catch (e) { } S.token = null; S.okul = null; W.KIDS_T26 = false; if (B.t26) B.t26(false);
+    D.querySelectorAll('.ka-ort').forEach(function (o) { o.remove(); });
+    bulutAc(t);
+  }
+  function t26Denetle() {
+    if (!t26Mi()) return; var t = S.token, bitti = false;
+    var zs = setTimeout(function () { if (!bitti && S.token === t) { bitti = true; t26Kes(); } }, T26_SURE);
+    B.durum(t).then(function (d) { if (bitti) return; bitti = true; clearTimeout(zs); if (S.token === t && !(d && d.okul && d.okul.test)) t26Cik(); },
+      function (er) { if (bitti) return; bitti = true; clearTimeout(zs); if (S.token !== t) return; if (er && er.tur === 'ag') t26Kes(); else t26Cik(er && er.message); });
+  }
+  function t26Bekci() {
+    if (W.__kidsT26Bekci) return; W.__kidsT26Bekci = true;
+    try {
+      W.addEventListener('kids:oturum', function () { t26Cik(); });
+      W.addEventListener('offline', function () { t26Kes(); });   /* R2: bağlantı kesilince TEST-26 erişimi durur */
+      W.addEventListener('storage', function (e) { if (e.key !== 'sb-yrcdvcsowblzmkpbmkut-auth-token' || !t26Mi()) return; if (!B.acadexOturum()) t26Cik(); else t26Denetle(); });
+      D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'visible') t26Denetle(); });
+      if (W.setInterval) W.setInterval(function () { if (D.visibilityState !== 'hidden') t26Denetle(); }, 300000);
+    } catch (e) { }
+  }
   function panel() {
+    W.KIDS_T26 = t26Mi(); if (B.t26) B.t26(W.KIDS_T26);   /* R1: TEST-26 kapıları (Zaman Kasabası, Dinle ve Bul, gramer istasyonu); Test Paneli yetkisi değil */
     /* 26.11.2026: konudan dönülüyorsa harita o gezegenden "kalkışla" açılır (kids-uzay3d) */
     var donusK = app.dataset.gorunum === 'konu' && S.konu ? S.konu : null;
     var il = ilerleme(), bk = V.konuBul(bulutMu() ? (S.bugun || '') : yerelKonu()), bugun = bk && bk.acik && !bk.sinifSeti ? bk : null, bid = bugun ? bugun.id : '', yukselen = [];
@@ -968,6 +1013,7 @@
   }
   function kur() {
     app = D.getElementById('kids-app'); if (!app) return;
+    t26Bekci();
     basla = Date.now(); molaVerildi = false; sureSay();
     if (W.KIDS_DINLE) W.KIDS_DINLE.komutDugmesi({ kok: function () { return app; }, konular: function () { return V.KONU.filter(function (x) { return x.acik; }).map(function (x) { return { id: x.id, tr: x.tr, en: x.en }; }); }, yap: sesliKomut, secenekler: oyunSecenekleri });
     var o = al('oturum', null);
@@ -988,15 +1034,16 @@
       var bul = null;
       ok.siniflar.forEach(function (s) { s.ogr.forEach(function (g) { if (g[2] === ev.ogr) bul = [s, g]; }); });
       if (!bul) return girisKod('Bu kart artık geçerli değil. Okulundan yeni kart isteyebilirsin.');
-      S.okul = ok; S.sinif = bul[0]; S.ogr = bul[1]; koy('sonKod', ok.kod); SES.fx('dogru'); girisSifre();
+      S.okul = ok; S.sinif = bul[0]; S.ogr = bul[1]; koy('sonKod', ok.kod); SES.fx('dogru'); if (ok.test) testGir(); else girisSifre();
     }, function (er) { SES.fx('yanlis'); girisKod(er.tur === 'yok' ? 'Bu kart artık geçerli değil. Okulundan yeni kart isteyebilirsin.' : er.message); });
   }
   /* sunucudaki oturumla aç: çocuğun bilgisi, günün konusu, kayıtlı ilerleme */
   function bulutAc(token, x) {
     yukleniyor('Haritanı hazırlıyorum…');
     B.durum(token).then(function (d) {
-      if (d.ilerleme !== undefined) { var kd = JSON.parse(JSON.stringify(d)); delete kd.ilerleme; koy('sonDurum', { token: token, d: kd }); }
-      S.token = token; S.okul = { kod: d.okul.kod, ad: d.okul.ad, tur: d.okul.tur || null, bulut: true };
+      if (d.okul && d.okul.test) koy('sonDurum', null);   /* TEST-26 (R1): çevrimdışı yedeği tutulmaz */
+      else if (d.ilerleme !== undefined) { var kd = JSON.parse(JSON.stringify(d)); delete kd.ilerleme; koy('sonDurum', { token: token, d: kd }); }
+      S.token = token; S.okul = { kod: d.okul.kod, ad: d.okul.ad, tur: d.okul.tur || null, bulut: true, test: !!d.okul.test };
       S.sinif = { id: d.sinif.id, ad: d.sinif.ad, bant: d.sinif.bant }; S.ogr = [d.ogr.ad, d.ogr.hayvan, d.ogr.id, null, d.ogr.renk == null ? null : d.ogr.renk]; S.bugun = d.bugun; S.etkinlik = d.etkinlik || ''; S.set = d.set || null;
       /* bu tarayıcıdaki kayıtla sunucudakini birleştir: hangisi daha yeniyse */
       var yerel = al(ilAnahtar(), null), uzak = d.ilerleme;
@@ -1005,7 +1052,8 @@
       panel();
     }, function (er) {
       var sd = al('sonDurum', null);
-      if (er.tur === 'ag' && sd && sd.token === token) { var d2 = sd.d; S.token = token; S.okul = { kod: d2.okul.kod, ad: d2.okul.ad, bulut: true }; S.sinif = { id: d2.sinif.id, ad: d2.sinif.ad, bant: d2.sinif.bant }; S.ogr = [d2.ogr.ad, d2.ogr.hayvan, d2.ogr.id, null, d2.ogr.renk == null ? null : d2.ogr.renk]; S.bugun = d2.bugun; S.etkinlik = d2.etkinlik || ''; S.set = d2.set || null; return panel(); }   /* internet yok: son bilinen hâlle oyna, ilerleme bağlanınca gider */
+      /* TEST-26 (R1): test kurumunun profili sunucu doğrulaması olmadan (çevrimdışı yedekten) HİÇ açılmaz; gerçek okullar eskisi gibi */
+      if (er.tur === 'ag' && sd && sd.token === token && !(sd.d && sd.d.okul && sd.d.okul.test)) { var d2 = sd.d; S.token = token; S.okul = { kod: d2.okul.kod, ad: d2.okul.ad, bulut: true }; S.sinif = { id: d2.sinif.id, ad: d2.sinif.ad, bant: d2.sinif.bant }; S.ogr = [d2.ogr.ad, d2.ogr.hayvan, d2.ogr.id, null, d2.ogr.renk == null ? null : d2.ogr.renk]; S.bugun = d2.bugun; S.etkinlik = d2.etkinlik || ''; S.set = d2.set || null; return panel(); }   /* internet yok: son bilinen hâlle oyna, ilerleme bağlanınca gider */
       if (er.tur === 'ag') { ciz('<section class="ka-giris"><div class="ka-kart">' + balon(esc(er.message)) + '<button type="button" class="ka-buyuk" data-yine data-odak>Yeniden dene</button></div></section>', 'giris'); app.querySelector('[data-yine]').addEventListener('click', function () { bulutAc(token); }); return; }
       koy('oturum', null); koy('sonDurum', null); S.token = null; tokenUnut(token);
       /* oturum bitmiş: "Kim oynuyor?"dan seçilen çocuk yalnız gizli resimlerini yeniden seçer */

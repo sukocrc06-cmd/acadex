@@ -14,6 +14,7 @@
   'use strict';
   var W = window, D = document;
   var IST = W.IST = { H: [], by: {} };
+  IST.ui = function (text) { return W.StatLanguage ? W.StatLanguage.translate(text) : text; };
   IST.hafta = function (h) { h.donem = h.donem || (h.id.charAt(0) === 'b' ? 'bahar' : 'guz'); IST.H.push(h); IST.by[h.id] = h; };
 
   /* ---------- yardımcılar ---------- */
@@ -26,6 +27,7 @@
     var f = p[1] || ''; if (z !== false) f = f.replace(/0+$/, '');
     return (v < 0 && +s !== 0 ? '−' : '') + i + (f ? ',' + f : '');
   };
+  IST.pValue = function (p) { return p >= 0 && p < 0.0001 ? '< 0,0001' : nf(p, 4); };
   IST.parse = function (s) {
     s = String(s || '').trim().replace(/\s/g, '').replace(/−/g, '-').replace(/%$/, '');
     if (!s) return NaN;
@@ -33,6 +35,23 @@
     if (fr) return parseFloat(fr[1].replace(',', '.')) / parseFloat(fr[2].replace(',', '.'));
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
     return parseFloat(s.replace(',', '.'));
+  };
+  IST.readAnswer = function (s) {
+    var lang = W.StatLanguage && W.StatLanguage.language === 'en' ? 'en' : 'tr';
+    var text = String(s).trim().replace(/\s/g, '').replace(/−/g, '-').replace(/^%|%$/g, '');
+    var pattern = lang === 'en'
+      ? /^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?(?:e[+-]?\d+)?$/i
+      : /^[+-]?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?(?:e[+-]?\d+)?$/i;
+    var number = function (part) {
+      if (!pattern.test(part)) return NaN;
+      return Number(lang === 'en' ? part.replace(/,/g, '') : part.replace(/\./g, '').replace(',', '.'));
+    };
+    var fraction = text.split('/');
+    if (fraction.length === 2) {
+      var numerator = number(fraction[0]), denominator = number(fraction[1]);
+      return denominator ? numerator / denominator : NaN;
+    }
+    return fraction.length === 1 ? number(text) : NaN;
   };
   IST.rng = function (seed) {
     var a = seed >>> 0 || 1;
@@ -325,9 +344,11 @@
       about: 'öğrenci Acadex İstatistik dersinde (Statistics for Business ' + (H.donem === 'bahar' ? 'II' : 'I') + '), ' + H.no + '. hafta "' + H.tr + ' (' + H.en + ')" dersinin ' + adim + ' bölümünde' +
         (cur.step === 'a' && H.sahneler[cur.sahne] ? ', "' + H.sahneler[cur.sahne].b.replace(/<[^>]+>/g, '') + '" sahnesinde' : '') + '. Sorularda cevabı doğrudan verme, adım adım yönlendir.'
     } : { key: 'istat.yol', title: 'Ders yolu', la: 'Acadex İstatistik', rows: [], about: 'öğrenci Acadex İstatistik giriş dersinin haftalık ders yolunda; hangi haftadan başlayacağını seçiyor.' };
+    if (W.StatLanguage) sel.title = H ? IST.ui(H.tr) : IST.ui('Ders yolu');
     return { type: 'ctx', mode: cur.tab, spot: false, sel: sel, chips: [] };
   };
   var ctxSend = function () { if (!EMB) return; clearTimeout(ctxSend.t); ctxSend.t = setTimeout(function () { post(ctx()); }, 60); };
+  if (EMB) W.addEventListener('stat-language', ctxSend);
   if (EMB) W.addEventListener('message', function (e) {
     if (e.origin !== ORG || e.source !== W.parent) return;
     var d = e.data; if (!d || d.src !== 'axhost') return;
@@ -544,8 +565,8 @@
   var ozet = function (H, body) {
     var O = (IST.OZET || {})[H.id] || { m: [], f: [] };
     body.innerHTML = '<div class="is-oz" style="--cc:' + H.renk + '"><div class="is-oz-h"><div><span class="k">' + (H.donem === 'bahar' ? 'Statistics for Business II' : 'Statistics for Business I') + ' · ' + H.no + '. hafta</span><h2 class="disp">' + X(H.tr) + '</h2><small>' + X(H.en) + '</small></div><button type="button" class="btn sm" data-yaz>🖨 yazdır / PDF</button></div>' +
-      '<div class="is-oz-g"><section><h3>Bu haftanın özeti</h3><ul>' + O.m.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul></section>' +
-      '<section><h3>Formül kartı</h3><table class="tb"><tbody>' + O.f.map(function (f) { return '<tr><td>' + f[0] + (f[2] ? '<small style="display:block;color:var(--muted)">' + f[2] + '</small>' : '') + '</td><td class="mono">' + f[1] + '</td></tr>'; }).join('') + '</tbody></table></section></div>' +
+      '<div class="is-oz-g"><section><h3>Bu haftanın özeti</h3><ul>' + O.m.map(function (m, i) { return '<li><span data-summary-tr>' + m + '</span><span data-summary-en>' + X((W.IST_EN || {})['summary.' + H.id + '.' + i] || '') + '</span></li>'; }).join('') + '</ul></section>' +
+      '<section><h3>Formül kartı</h3><table class="tb"><tbody>' + O.f.map(function (f, i) { var enLabel = (W.IST_EN || {})['formula.' + H.id + '.' + i + '.label']; var label = enLabel ? '<span data-summary-tr>' + f[0] + '</span><span data-summary-en>' + X(enLabel) + '</span>' : f[0]; return '<tr><td>' + label + (f[2] ? '<small style="display:block;color:var(--muted)">' + f[2] + '</small>' : '') + '</td><td class="mono">' + f[1] + '</td></tr>'; }).join('') + '</tbody></table></section></div>' +
       '<p class="is-oz-n">Acadex İstatistik · Veri Hoca’nın özet kartı</p></div>';
     body.querySelector('[data-yaz]').onclick = function () { D.body.classList.add('is-yazdir'); var bit = function () { D.body.classList.remove('is-yazdir'); W.removeEventListener('afterprint', bit); }; W.addEventListener('afterprint', bit); lsafe(function () { W.print(); }); setTimeout(bit, 1500); };
     ctxSend();
@@ -580,7 +601,7 @@
       '<div class="q-sv" data-sv></div>' +
       '<div class="q-b' + (Q.g && !Q.wide ? ' g2' : '') + '"><div class="q-q">' + Q.q + '</div>' + (Q.g ? '<div class="q-g fig" data-qg>' + Q.g + '</div>' : '') +
       (ord ? '<div class="q-o">' + ord.map(function (i, j) { return '<button type="button" data-o="' + i + '"><i>' + HARF[j] + '</i><span>' + Q.o[i] + '</span></button>'; }).join('') + '</div>'
-        : '<div class="q-n"><label class="vh" for="qn' + o.pre + qi + '">cevap</label><input id="qn' + o.pre + qi + '" inputmode="decimal" autocomplete="off" placeholder="' + X(Q.ph || 'cevap') + '"><button type="button" class="btn sm pri" data-ck>' + (o.sinav ? 'kaydet' : 'kontrol et') + '</button>' + (Q.birim ? '<small>' + X(Q.birim) + '</small>' : '') + '<small>' + X(Q.not || 'ondalık için virgül ya da nokta; kesir de olur (3/8)') + '</small></div>') +
+        : '<div class="q-n"><label class="vh" for="qn' + o.pre + qi + '">cevap</label><input id="qn' + o.pre + qi + '" inputmode="decimal" autocomplete="off" placeholder="' + X(Q.ph || 'cevap') + '"><button type="button" class="btn sm pri" data-ck>' + (o.sinav ? 'kaydet' : 'kontrol et') + '</button>' + (Q.birim ? '<small>' + X(Q.birim) + '</small>' : '') + '<small>' + X(Q.not || 'ondalık için virgül (1,25), binlik için nokta (1.250); kesir de olur (3/8)') + '</small></div>') +
       '<div class="q-fb" data-fb aria-live="polite"></div><div class="q-f"' + (o.sinav ? ' hidden' : '') + '><button type="button" class="btn sm ghost" data-ip>💡 ipucu</button><button type="button" class="btn sm ghost" data-cz>adım adım çözüm</button></div><div data-ipb></div><div data-czb></div></div>';
     var fb = el.querySelector('[data-fb]'), stEl = el.querySelector('[data-qst]'), sv = el.querySelector('[data-sv]');
     /* senaryo görseli; k = gösterilen çözüm adımı sayısı */
@@ -608,7 +629,7 @@
     else {
       var inp = el.querySelector('input'), ck = el.querySelector('[data-ck]');
       var check = function () {
-        var v = IST.parse(inp.value); if (isNaN(v)) { fb.innerHTML = 'Bir sayı yaz (örnek: ' + X(Q.ornek || '0,25') + ').'; return; }
+        var v = IST.readAnswer(inp.value); if (isNaN(v)) { fb.innerHTML = 'Bir sayı yaz (örnek: ' + X(Q.ornek || '0,25') + ').'; return; }
         if (o.sinav) { cevap = v; stEl.textContent = 'kaydedildi'; fb.textContent = ''; if (o.on) o.on(qi, null); return; }
         var good = dogruMu(v);
         mark(good); inp.classList.toggle('ok', good); inp.classList.toggle('no', !good);

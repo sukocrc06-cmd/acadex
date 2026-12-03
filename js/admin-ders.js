@@ -25,6 +25,11 @@
     });
     return n;
   };
+  var istanbulToday = function () {
+    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    var value = function (type) { return parts.find(function (p) { return p.type === type; }).value; };
+    return value('year') + '-' + value('month') + '-' + value('day');
+  };
 
   /* Giriş bağlantısı + QR (12.11.2026): tahtaya yansıtılır, telefon okutur.
      QR görseli api.qrserver.com'dan gelir (mshots gibi dış görsel servisi
@@ -46,7 +51,7 @@
         var rows = await rpc('admin_ders_kodlari');
         if (!rows.length) { box.innerHTML = '<div class="card empty"><span class="hand">henüz kod yok</span>İlk kodu yukarıdan oluştur; öğrenciler <b>istatistik.html</b> sayfasından o kodla girer.</div>'; return; }
         box.innerHTML = rows.map(function (r) {
-          var dolu = r.son_tarih && r.son_tarih < new Date().toISOString().slice(0, 10);
+          var dolu = r.son_tarih && r.son_tarih < istanbulToday();
           return '<div class="item" data-dkid="' + X(r.id) + '"><div class="item-h">' +
             '<span class="pill ' + (r.aktif && !dolu ? 'ok' : 'warn') + '">' + (dolu ? 'süresi doldu' : r.aktif ? 'açık' : 'kapalı') + '</span>' +
             '<b style="font-family:ui-monospace,monospace;font-size:16px;letter-spacing:.08em">' + X(r.kod) + '</b>' +
@@ -58,7 +63,11 @@
             '<button type="button" class="btn ghost sm" data-dk-tgl="' + X(r.kod) + '" data-aktif="' + r.aktif + '" data-not="' + X(r['not'] || '') + '" data-tarih="' + X(r.son_tarih || '') + '">' + (r.aktif ? 'kapat' : 'aç') + '</button>' +
             '<button type="button" class="btn ghost sm" data-dk-yansit="' + X(r.kod) + '" data-id="' + X(r.id) + '" title="Projektöre: kocaman kod + QR + canlı katılım sayacı">yansıt (QR)</button>' +
             ((r.giris || 0) ? '<button type="button" class="btn ghost sm" data-dk-kim="' + X(r.id) + '">konuklar</button>' : '') +
-            '</div><div class="dk-kim" hidden></div></div>';
+            '<button type="button" class="btn ghost sm" data-dk-extend' + (!r.aktif ? ' disabled title="Manuel kapatılmış kod yeniden açılamaz"' : !r.son_tarih ? ' disabled title="Süresiz kodun bitiş tarihi yok"' : '') + '>süre uzat</button>' +
+            '</div><div class="dk-sure-panel" hidden style="margin-top:10px">' +
+            '<label style="display:flex;gap:8px;align-items:center">yeni son geçerlilik <input type="date" data-dk-expiry required></label>' +
+            '<button type="button" class="btn sm" data-dk-extend-save>kaydet</button></div>' +
+            '<div class="dk-kim" hidden></div></div>';
         }).join('');
       } catch (e) { box.innerHTML = '<div class="card empty"><span class="hand">yüklenemedi</span>' + X(errMsg(e)) + '</div>'; }
     };
@@ -117,6 +126,35 @@
 
     box.addEventListener('click', async function (e) {
       var b;
+      if ((b = e.target.closest('[data-dk-extend]'))) {
+        var item = b.closest('.item'), panel = item.querySelector('.dk-sure-panel'), date = item.querySelector('[data-dk-expiry]');
+        date.min = istanbulToday();
+        if (!date.value || date.value < date.min) date.value = item.querySelector('[data-dk-tgl]').getAttribute('data-tarih') >= date.min ? item.querySelector('[data-dk-tgl]').getAttribute('data-tarih') : '';
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) { date.focus(); if (date.showPicker) { try { date.showPicker(); } catch (_) {} } }
+        return;
+      }
+      if ((b = e.target.closest('[data-dk-extend-save]'))) {
+        var item = b.closest('.item'), date = item.querySelector('[data-dk-expiry]'), newDate = date.value;
+        date.min = istanbulToday();
+        if (!newDate || newDate < date.min) { toast('Bugün veya daha ileri bir son tarih seç.', true); date.focus(); return; }
+        var oldDate = item.querySelector('[data-dk-tgl]').getAttribute('data-tarih') || '';
+        if (oldDate && newDate <= oldDate) { toast('Yeni tarih mevcut son geçerlilik tarihinden ileri olmalı.', true); date.focus(); return; }
+        b.disabled = true;
+        try {
+          await rpc('admin_ders_kodu_sure_uzat', { p_kod_id: item.getAttribute('data-dkid'), p_son_tarih: newDate });
+          toast('Ders kodunun son geçerlilik tarihi uzatıldı.'); yukle();
+        } catch (er) {
+          var msg = errMsg(er);
+          if (/DERS_KODU_MANUEL_KAPALI/i.test(msg)) msg = 'Kod yönetici tarafından kapatılmış; süre uzatma kodu yeniden açmaz.';
+          else if (/DERS_KODU_SURESIZ/i.test(msg)) msg = 'Bu kod süresiz; süre uzatma işlemi uygulanamaz.';
+          else if (/DERS_TARIH_GECMIS/i.test(msg)) msg = 'Geçmiş tarih seçilemez; Türkiye tarihine göre bugün veya ileri bir gün seç.';
+          else if (/DERS_TARIH_UZATMALI/i.test(msg)) msg = 'Yeni tarih mevcut son geçerlilik tarihinden ileri olmalı.';
+          else if (/DERS_KODU_YOK/i.test(msg)) msg = 'Ders kodu bulunamadı; listeyi yenileyip tekrar dene.';
+          toast(msg, true); b.disabled = false;
+        }
+        return;
+      }
       if ((b = e.target.closest('[data-dk-yansit]'))) { yansit(b.getAttribute('data-dk-yansit'), b.getAttribute('data-id')); return; }
       if ((b = e.target.closest('[data-dk-tgl]'))) {
         b.disabled = true;

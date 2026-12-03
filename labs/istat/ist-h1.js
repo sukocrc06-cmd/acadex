@@ -141,7 +141,7 @@
       var rows = adlar.map(function (a) { return [a].concat(kc.map(function (c) { return c[2](); })); });
       var tab = V.tablo(['Şirket'].concat(kc.map(function (c) { return c[0]; })), rows, { st: 0 });
       var nE = adlar.length, nV = kc.length;
-      out.push({ tag: 'tablo okuma', q: '<p>Yandaki veri seti bir yatırım kulübünün izlediği şirketleri gösteriyor. Şirket adı, elemanı tanımlayan etikettir (değişken sayılmaz).</p><p>Bu veri setinde toplam kaç <b>veri değeri</b> (data value) vardır?</p>', g: tab, say: nE * nV, goster: String(nE * nV), tol: 0.01, ornek: '12',
+      out.push({ tag: 'tablo okuma', q: '<p>Yandaki veri seti bir yatırım kulübünün izlediği şirketleri gösteriyor. Şirket adı, elemanı tanımlayan etikettir (değişken sayılmaz).</p><p>Bu veri setinde toplam kaç veri değeri vardır?</p>', g: tab, say: nE * nV, goster: String(nE * nV), tol: 0.01, ornek: '12',
         ip: 'Toplam veri değeri = eleman sayısı × değişken sayısı.', cz: ['Elemanlar satırlardır: <b>' + nE + '</b> şirket.', 'Değişkenler sütunlardır (şirket adı hariç): <b>' + nV + '</b>.', 'Veri değeri = ' + nE + ' × ' + nV + ' = <b>' + nE * nV + '</b>.'] });
       var kk = r.pick(kc);
       out.push({ tag: 'tablo okuma', q: '<p>Aynı tablodaki <b>“' + X(kk[0]) + '”</b> değişkeni hangi ölçme düzeyindedir?</p>', g: tab, o: OLC, a: kk[1], n: OLC_N[kk[1]],
