@@ -9,7 +9,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var D = document, W = window, V = W.AXFKP, M = W.FKMEK, O = W.FKOYUN; if (!V || !M || !O) return;
+  var D = document, W = window, V = W.AXFKP, M = W.FKMEK, O = W.FKOYUN, F = W.FKFILM; if (!V || !M || !O || !F) return;
   var $ = function (s, r) { return (r || D).querySelector(s); };
   var X = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var RM = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -129,13 +129,14 @@
   /* ---------------- sayaç + günün ilacı ---------------- */
   var vadeSay = function () { var n = Date.now(); return Object.keys(kart).filter(function (id) { return kart[id].v <= n; }).length; };
   var sayac = function () {
-    $('#fk-say').innerHTML = '<span>📖 Kitap: <b>' + ogren.length + '/' + V.ILAC.length + '</b> sayfa</span><span>🏅 Rozet: <b>' + Object.keys(rozet).length + '/' + O.ROZET.length + '</b></span><span>🗂 Kart: <b>' + Object.keys(kart).length + '</b></span><span>🩺 Vaka: <b>' + Object.keys(vaka).length + '/' + V.VAKA.length + '</b></span><span>🌿 Kök rekoru: <b>' + (oyun.kok || 0) + '</b></span>';
+    var k = $('#fk-ksay'); if (k) { k.textContent = ogren.length + '/' + V.ILAC.length; $('#fk-kitabim').title = 'Kitap ' + ogren.length + '/' + V.ILAC.length + ' sayfa · rozet ' + Object.keys(rozet).length + '/' + O.ROZET.length + ' · vaka ' + Object.keys(vaka).length + '/' + V.VAKA.length + ' · kök rekoru ' + (oyun.kok || 0); }
     var v = vadeSay(), b = $('#fk-vade'); b.hidden = !v; b.textContent = v;
   };
   var gunCiz = function () {
-    var d = V.gununIlaci(), h = V.ilacHikaye(d.id)[0], s = sinifOf(d);
+    var d = V.gununIlaci();
     $('#fk-gun').setAttribute('data-ilac', d.id);
-    $('#fk-gun').innerHTML = '<span class="k">Günün ilacı · ' + new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + '</span><b>' + X(d.ad) + '</b><span>' + X(s.ad) + '</span>' + (h ? '<span>“' + X(h.baslik) + '” · ' + X(h.yil) + '</span><span style="opacity:.85">' + X(kisa(h.metin, 170)) + '</span>' : '<span style="opacity:.85">' + X(kisa(d.ipucu || d.kul, 170)) + '</span>') + '<em>keşif hikâyesini oku →</em>';
+    $('#fk-gun').setAttribute('aria-label', 'Günün ilacı: ' + d.ad);
+    $('#fk-gun').innerHTML = '<span class="k">Günün ilacı</span><b>' + X(d.ad.replace(/\s*\(.*?\)/g, '')) + '</b><em>→</em>';
   };
 
   /* ---------------- PubChem: kimya ---------------- */
@@ -184,30 +185,49 @@
 
   /* ---------------- ilaç sayfası: açık kitap ---------------- */
   var YOL = { o: 'Ağızdan', iv: 'Damar içi', im: 'Kas içi', sc: 'Deri altı', inh: 'İnhalasyon', sl: 'Dil altı', top: 'Topikal', 'göz': 'Göz', goz: 'Göz', td: 'Transdermal', rek: 'Rektal', in: 'Burun içi', it: 'İntratekal', vajinal: 'Vajinal' };
-  var ilacAc = function (id) {
+  var filmTemiz = null;
+  var ilacAc = function (id, filmSek) {
     var d = V.ilacBul(id); if (!d) return;
     var s = sinifOf(d), sis = sisOf(d), k = V.kokBul(d.ad), hik = V.ilacHikaye(d.id), etk = V.ilacEtk(d.id);
     var L = V.sinifIlac(d.sinif), i = L.indexOf(d), sira = V.ILAC.indexOf(d) + 1;
     if (gun.indexOf(bugun()) < 0 && $('#fk-gun').getAttribute('data-ilac') === d.id) { gun.push(bugun()); ls.set('gun', gun.slice(-60)); }
-    var en = X(d.en.charAt(0).toUpperCase() + d.en.slice(1));
-    var adH = X(d.ad);
-    if (k) { var kk = k[0].replace(/-/g, ''), ad = d.ad, sd = norm(ad), p = sd.lastIndexOf(norm(kk)); if (k[0].charAt(0) !== '-') p = sd.indexOf(norm(kk)); if (p >= 0) adH = X(ad.slice(0, p)) + '<mark>' + X(ad.slice(p, p + kk.length)) + '</mark>' + X(ad.slice(p + kk.length)); }
+    var en = X(d.en.charAt(0).toUpperCase() + d.en.slice(1)), adH = X(d.ad);
+    if (k) { var kk = k[0].replace(/-/g, ''), ad = d.ad, sd = norm(ad), p = k[0].charAt(0) !== '-' ? sd.indexOf(norm(kk)) : sd.lastIndexOf(norm(kk)); if (p >= 0) adH = X(ad.slice(0, p)) + '<mark>' + X(ad.slice(p, p + kk.length)) + '</mark>' + X(ad.slice(p + kk.length)); }
+    var ilkCumle = function (t) { var m = String(t || '').match(/^.*?[.;](\s|$)/); return (m ? m[0] : String(t || '')).replace(/[;.]\s*$/, '.'); };
     var pk = '<div class="fk-pk"><span><small>YOL</small>' + X(d.pk.yol.map(function (y) { return YOL[y] || y; }).join(', ') || '—') + '</span>' + (d.pk.met ? '<span><small>METABOLİZMA</small>' + X(d.pk.met) + '</span>' : '') + (d.pk.ati ? '<span><small>ATILIM</small>' + X(d.pk.ati) + '</span>' : '') + (d.pk.t12 ? '<span><small>t½</small>' + X(d.pk.t12) + '</span>' : '') + '</div>';
-    var g = '<article class="fk-acik" style="--bc:' + sis.renk + '">' +
-      '<div class="fk-sy"><div class="fk-bas">Caput ' + (V.SISTEM.indexOf(sis) + 1) + ' · ' + X(sis.ad) + ' · folio ' + sira + '</div><h3>' + X(d.ad) + '</h3><p class="lat">' + en + (k ? ' · <span title="INN kökü">' + adH + '</span>' : '') + '</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="fk-et">' + X(s.ad) + '</span><span class="fk-et">ATC ' + X(s.atc || '—') + '</span>' + (k ? '<span class="fk-et">kök ' + X(k[0]) + ': ' + X(k[1]) + '</span>' : '') + '</div>' +
-      '<h4>Kimyası</h4><div class="fk-kim" id="fk-kim"></div>' +
-      '<h4>Nasıl etki eder</h4><p>' + X(s.mek) + '</p><div class="fk-aks"><button type="button" class="fk-b pri" data-tiyatro="' + d.id + '">🎭 Mekanizma tiyatrosu</button><button type="button" class="fk-b" data-tiyatro="' + d.id + '" data-sekme="adme">💊 ADME yolculuğu</button></div>' +
-      '<h4>Farmakokinetik</h4>' + pk + '</div>' +
-      '<div class="fk-sy" style="position:relative"><h4 style="margin-top:0">Ne için kullanılır</h4><p>' + X(d.kul) + '</p><h4>Yan etkiler</h4><p>' + X(d.yan) + '</p><h4>Dikkat · kontrendikasyon</h4><p class="dk">' + X(d.dik) + '</p>' +
-      (d.ipucu ? '<h4>Akılda tutma</h4><p class="ip">' + X(d.ipucu) + '</p>' : '') +
-      (hik.length ? '<h4>Keşif hikâyesi</h4>' + hik.map(function (h) { return '<div class="fk-hik"><small>' + X(h.yil) + '</small><b>' + X(h.baslik) + '</b><p>' + X(h.metin) + '</p></div>'; }).join('') : '') +
-      (etk.length ? '<h4>Etkileşimler</h4><ul class="fk-etk">' + etk.map(function (e) { var o = V.ilacBul(e.a === d.id ? e.b : e.a); return '<li class="s' + e.siddet + '"><i title="şiddet ' + e.siddet + '/3"></i><span><button type="button" data-ilac="' + o.id + '">' + X(o.ad) + '</button>: ' + X(e.sonuc) + ' ' + X(e.ne) + '</span></li>'; }).join('') + '</ul>' : '') +
-      '<div class="fk-aks"><button type="button" class="fk-b mum" data-muhurle="' + d.id + '"' + (ogrendi(d.id) ? ' disabled' : '') + '>' + (ogrendi(d.id) ? '✓ Kitabında' : '🔏 Öğrendim, mühürle') + '</button><button type="button" class="fk-b" data-kartekle="' + d.id + '"' + (kart[d.id] ? ' disabled' : '') + '>' + (kart[d.id] ? '✓ Kartlarda' : '🗂 Karta ekle') + '</button></div>' +
-      '<div class="fk-muhur' + (ogrendi(d.id) ? ' dur' : '') + '" id="fk-muhur">' + muhurSvg('#8E2A1E', 'F') + '</div></div></article>' +
+    var PAN = {
+      kul: '<h5>Ne için kullanılır</h5><p>' + X(d.kul) + '</p><h5>Nasıl etki eder</h5><p>' + X(s.mek) + '</p>',
+      yan: '<h5>Yan etkiler</h5><p>' + X(d.yan) + '</p><h5>Dikkat · kontrendikasyon</h5><p class="dk">' + X(d.dik) + '</p>',
+      pk: '<h5>Farmakokinetik</h5>' + pk + '<p style="margin-top:10px;color:var(--sep2)">Yolculuk filmi bu bilgilerden kurulur: yol hangi sahnelerle başlayacağını, metabolizma karaciğer sahnesini, atılım son sahneyi belirler.</p>',
+      kim: '<h5>Kimyası</h5><div class="fk-kim" id="fk-kim"></div>',
+      hik: hik.length ? hik.map(function (h) { return '<div class="fk-hik" style="margin-bottom:10px"><small>' + X(h.yil) + '</small><b>' + X(h.baslik) + '</b><p>' + X(h.metin) + '</p></div>'; }).join('') : '',
+      etk: etk.length ? '<ul class="fk-etk">' + etk.map(function (e) { var o = V.ilacBul(e.a === d.id ? e.b : e.a); return '<li class="s' + e.siddet + '"><i title="şiddet ' + e.siddet + '/3"></i><span><button type="button" data-ilac="' + o.id + '">' + X(o.ad) + '</button>: ' + X(e.mek) + ' ' + X(e.sonuc) + ' <b>' + X(e.ne) + '</b></span></li>'; }).join('') + '</ul>' : ''
+    };
+    var DT = [['kul', 'Kullanım'], ['yan', 'Yan etki ve dikkat'], ['pk', 'Farmakokinetik'], ['kim', 'Kimya'], ['hik', 'Keşif hikâyesi'], ['etk', 'Etkileşimler (' + etk.length + ')']].filter(function (x) { return PAN[x[0]]; });
+    var g = '<article class="fk-sayfa" style="--bc:' + sis.renk + '">' +
+      '<div class="fk-bas">Caput ' + (V.SISTEM.indexOf(sis) + 1) + ' · ' + X(sis.ad) + ' · folio ' + sira + '</div>' +
+      '<div class="fk-bsl"><div><h3>' + X(d.ad) + '</h3><p class="lat">' + en + (k ? ' · <span title="INN kökü">' + adH + '</span>' : '') + '</p></div>' +
+      '<div class="aks"><button type="button" class="fk-b mum" data-muhurle="' + d.id + '"' + (ogrendi(d.id) ? ' disabled' : '') + '>' + (ogrendi(d.id) ? '✓ Kitabında' : '🔏 Öğrendim, mühürle') + '</button><button type="button" class="fk-b" data-kartekle="' + d.id + '"' + (kart[d.id] ? ' disabled' : '') + '>' + (kart[d.id] ? '✓ Kartlarda' : '🗂 Karta ekle') + '</button></div></div>' +
+      '<div class="fk-uc"><div><b>Sınıfı</b>' + X(s.ad) + (k ? ' · kök <i>' + X(k[0]) + '</i>' : '') + '</div><div><b>Hedefi</b>' + X(s.hedef) + '</div><div class="dk"><b>En önemli dikkat</b>' + X(ilkCumle(d.dik)) + '</div></div>' +
+      (d.ipucu ? '<p class="fk-ip">✎ ' + X(d.ipucu) + '</p>' : '') +
+      '<div class="fk-ftab" role="tablist" aria-label="Animasyonlar"><button type="button" role="tab" data-film="yol" aria-selected="true">🎬 Vücuttaki yolculuğu</button><button type="button" role="tab" data-film="mek" aria-selected="false">🔬 Etki mekanizması</button></div><div id="fk-film"></div>' +
+      '<div class="fk-dtab" role="tablist" aria-label="Ayrıntılar">' + DT.map(function (x, j) { return '<button type="button" role="tab" data-dt="' + x[0] + '" aria-selected="' + (j === 0) + '">' + X(x[1]) + '</button>'; }).join('') + '</div><div class="fk-dpan" id="fk-dpan">' + PAN[DT[0][0]] + '</div>' +
+      '<div class="fk-muhur' + (ogrendi(d.id) ? ' dur' : '') + '" id="fk-muhur">' + muhurSvg('#8E2A1E', 'F') + '</div></article>' +
       '<div class="fk-gezi"><button type="button" class="fk-b" data-ilac="' + (L[i - 1] || L[L.length - 1]).id + '">‹ ' + X((L[i - 1] || L[L.length - 1]).ad) + '</button><span class="k" style="align-self:center">' + (i + 1) + '/' + L.length + ' · ' + X(s.ad) + '</span><button type="button" class="fk-b" data-ilac="' + (L[i + 1] || L[0]).id + '">' + X((L[i + 1] || L[0]).ad) + ' ›</button></div>';
     var o = katman(d.ad, s.ad + ' · ' + sis.ad, g);
-    kimya($('#fk-kim', o), d);
+    var film = function (tur, oto) {
+      if (filmTemiz) { filmTemiz(); filmTemiz = null; }
+      [].forEach.call(o.querySelectorAll('[data-film]'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-film') === tur); });
+      var el = $('#fk-film', o); el.innerHTML = '';
+      var f = tur === 'mek' ? F.mekanizma(el, d, s, sis, { otomatik: oto }) : F.yolculuk(el, d, s, sis, { otomatik: oto });
+      filmTemiz = function () { f.yokEt(); };
+    };
+    o.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-film]'); if (b) { film(b.getAttribute('data-film'), true); return; }
+      var t = e.target.closest('[data-dt]'); if (t) { [].forEach.call(o.querySelectorAll('[data-dt]'), function (x) { x.setAttribute('aria-selected', x === t); }); var k2 = t.getAttribute('data-dt'); $('#fk-dpan', o).innerHTML = PAN[k2]; if (k2 === 'kim') kimya($('#fk-kim', o), d); }
+    });
+    kapatF = function () { if (filmTemiz) { filmTemiz(); filmTemiz = null; } };
+    film(filmSek === 'mek' ? 'mek' : 'yol', !RM);
     if (location.hash !== '#ilac/' + d.id) history.replaceState(null, '', '#ilac/' + d.id);
   };
   var muhurle = function (id, btn) {
@@ -218,23 +238,8 @@
     cekmeceler(); icerik(); rozetKontrol();
   };
 
-  /* ---------------- tiyatro ---------------- */
-  var tiyatroAc = function (id, sekme) {
-    var d = V.ilacBul(id); if (!d) return; var s = sinifOf(d), sis = sisOf(d);
-    var o = katman('Mekanizma tiyatrosu', d.ad + ' · ' + s.ad, '<div class="fk-sekme" role="tablist"><button type="button" role="tab" data-sk="tiy" aria-selected="true">🎭 Tiyatro</button><button type="button" role="tab" data-sk="adme" aria-selected="false">💊 ADME yolculuğu</button><button type="button" class="fk-b" data-ilac="' + d.id + '" style="margin-left:auto">📖 Sayfaya dön</button></div><div id="fk-sahne"></div>');
-    var temiz = null;
-    var goster = function (k) {
-      if (temiz) { temiz(); temiz = null; }
-      [].forEach.call(o.querySelectorAll('[data-sk]'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-sk') === k); });
-      var el = $('#fk-sahne', o);
-      if (k === 'adme') { temiz = M.adme(el, d, s, sis); return; }
-      el.innerHTML = '<div class="fk-tiy" id="fk-tiy"><div class="sac"></div><div class="perde l"></div><div class="perde r"></div>' + M.tiyatro(s, d, sis.renk) + '</div><div class="fk-alt"><div><b>Doğal oyuncu</b>' + X(s.dogal) + '</div><div><b>Hedef</b>' + X(s.hedef) + '</div><div><b>Sonuç</b>' + X(s.sonuc) + '</div></div><p style="margin:12px 0 0;font-size:14.5px;line-height:1.55">' + X(s.mek) + '</p><div class="fk-aks"><button type="button" class="fk-b pri" data-tekrar>↻ Perdeyi yeniden aç</button></div>';
-      var t = $('#fk-tiy', o); setTimeout(function () { t.classList.add('acik'); }, RM ? 0 : 150);
-    };
-    o.addEventListener('click', function (e) { var b = e.target.closest('[data-sk]'); if (b) goster(b.getAttribute('data-sk')); if (e.target.closest('[data-tekrar]')) goster('tiy'); });
-    kapatF = function () { if (temiz) temiz(); };
-    goster(sekme === 'adme' ? 'adme' : 'tiy');
-  };
+  /* ---------------- eski tiyatro bağlantısı: ilaç sayfasında mekanizma filmine yönlenir ---------------- */
+  var tiyatroAc = function (id, sekme) { ilacAc(id, sekme === 'adme' ? 'yol' : 'mek'); };
 
   /* ---------------- oyun masası ---------------- */
   var ctx = {
@@ -290,10 +295,10 @@
   D.addEventListener('click', function (e) {
     var t = e.target, b;
     if ((b = t.closest('[data-ilac]'))) { e.preventDefault(); $('#fk-ara-l').innerHTML = ''; ilacAc(b.getAttribute('data-ilac')); return; }
-    if ((b = t.closest('[data-tiyatro]'))) { tiyatroAc(b.getAttribute('data-tiyatro'), b.getAttribute('data-sekme')); return; }
+    
     if ((b = t.closest('[data-muhurle]'))) { muhurle(b.getAttribute('data-muhurle'), b); return; }
     if ((b = t.closest('[data-kartekle]'))) { var id = b.getAttribute('data-kartekle'); kart[id] = { k: 1, v: Date.now() }; ls.set('kart', kart); b.disabled = true; b.textContent = '✓ Kartlarda'; sayac(); havan('mutlu', 'Kart desteye girdi. Oyun masasında tekrar edelim!'); return; }
-    if (t.closest('[data-kimya-yeniden]')) { var dd = V.ilacBul((location.hash.match(/#ilac\/(.+)/) || [])[1]); if (dd) kimya($('#fk-kim'), dd); return; }
+    if (t.closest('[data-kimya-yeniden]')) { var dd = V.ilacBul((location.hash.match(/#ilac\/([\w-]+)/) || [])[1]); if (dd) kimya($('#fk-kim'), dd); return; }
     if ((b = t.closest('.fk-c'))) { var s = b.getAttribute('data-sis'); S.sis = S.sis === s ? null : s; S.sinif = null; cekmeceler(); icerik(); if (S.sis) { var ic = $('#fk-icerik'); setTimeout(function () { ic.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }, 60); havan(null, 'Çekmece açıldı: ' + V.sistemBul(s).ad + '. Bir şişe seç.'); } return; }
     if (t.closest('[data-kapat-cek]')) { S.sis = null; S.sinif = null; cekmeceler(); icerik(); return; }
     if ((b = t.closest('[data-sinif]'))) { S.sinif = b.getAttribute('data-sinif'); icerik(); var si = $('#fk-sinif'); if (si) si.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' }); return; }
