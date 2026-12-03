@@ -7074,9 +7074,15 @@ var SBX = (function () {
   var chartVals = function (c) { var d = arr(c.data).length ? arr(c.data) : (arr(c.datasets)[0] && arr(arr(c.datasets)[0].data)) || arr(c.values); return d.map(chartNum); };
   var chartSay = function (c) { return chartVals(c || {}).filter(function (v) { return v !== null; }).length; };
   /* grafiğin serileri: c.series [{ad, birim, data}] yalnız aynı birimdekiler tek eksende; ötekiler "ayri" (çizilmez, söylenir) */
-  var chartSeri = function (c) { var ss = arr(c.series).filter(function (x) { return x && arr(x.data).length; }), b0 = ss.length ? txt(ss[0].birim || c.unit || '') : txt(c.unit || '');
+  /* #81 T06: birimsiz seri grafiğin birimini devralır (yalnız ilk seri değil). Eskiden ilk seri c.unit'i alıp b0 olurken öbürleri ''
+     kalıyordu: hiçbiri b0'a eşit değildi, ser [] dönüyor, exportPptx addChart([]) TypeError veriyordu. Bütün seriler birimsizken
+     c.unit bir serinin adıysa ("sign-ups" ↔ "Sign-ups") eksen birimi değildir: birim boş kalır, "Paid (sign-ups)" yazılmaz. */
+  var chartBirimAd = function (x) { return String(x || '').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}%$€£₺]/gu, ''); };
+  var chartSeri = function (c) { var ss = arr(c.series).filter(function (x) { return x && arr(x.data).length; }), cu = txt(c.unit || '');
+    if (ss.length > 1 && cu && ss.every(function (x) { return !txt(x.birim || ''); }) && ss.some(function (x) { return chartBirimAd(x.ad) === chartBirimAd(cu); })) cu = '';
+    var eb = function (x) { return txt(x && x.birim || '') || cu; }, b0 = ss.length ? eb(ss[0]) : cu;
     if (ss.length < 2) return { ser: [{ ad: txt((ss[0] && ss[0].ad) || c.name || ''), data: chartVals(c) }], birim: b0, ayri: [] };
-    var ayn = ss.filter(function (x) { return txt(x.birim || '') === b0; });
+    var ayn = ss.filter(function (x) { return eb(x) === b0; });
     return { ser: ayn.map(function (x) { return { ad: txt(x.ad || ''), data: arr(x.data).map(chartNum) }; }), birim: b0, ayri: ss.filter(function (x) { return ayn.indexOf(x) < 0; }).map(function (x) { return txt(x.ad || '') + (x.birim ? ' (' + txt(x.birim) + ')' : ''); }) }; };
   /* veri öğesine taşınan grafik alanları (birim, seri adı, seriler, köken); düzen değişince kaybolmaz */
   var chartEl = function (d) { var o = { type: d.type || 'bar', labels: arr(d.labels), data: chartVals(d) }; if (d.unit) o.unit = txt(d.unit); if (d.name) o.name = txt(d.name); if (d.kaynak) o.kaynak = d.kaynak; if (arr(d.series).length > 1) o.series = arr(d.series).map(function (x) { return { ad: txt(x.ad || ''), birim: txt(x.birim || ''), data: arr(x.data).map(chartNum) }; }); return o; };
@@ -15022,9 +15028,14 @@ var SBX = (function () {
     { k: 'notr', ad: 'göze/cilde nötrleştirici uygulamak', en: 'neutralizing a chemical on eyes or skin', tehlike: /(?:göz|eyes?|cilt|deri|skin)/iu, eylem: /(?:nötrleştir|nötralize|nötralleştir|neutraliz)/iu, std: 'yalnız bol suyla yıka (ANSI Z358.1)', stdEn: 'flush with water only (ANSI Z358.1)' },
     { k: 'kus', ad: 'zehirlenmede kusturmak', en: 'inducing vomiting after poisoning', tehlike: /(?:zehirlen|zehir|poison|yut(?:tu|muş|an)|swallow|ingest)/iu, eylem: /(?:kustur|kusmaya\s+zorla|induc\p{L}*\s+vomit|make\s+\p{L}+(?:\s+\p{L}+)?\s+(?:vomit|throw\s+up)|ipecac)/iu, std: 'kusturma; zehir danışma hattını (114) ara', stdEn: 'do not induce vomiting; call poison control' },
     { k: 'yanik', ad: 'yanığa buz/tereyağı/diş macunu', en: 'ice, butter or toothpaste on a burn', tehlike: /(?:yanık|yanığ|haşlan|\b(?:a|the|minor|severe|thermal|(?:first|second|third)[-\s]degree)\s+burns?\b(?!\s*(?:rate|multiple|down))|\bburn\s+(?:injur|wound|victim|first\s+aid)|\bburned\s+skin|\bscalds?\b)/iu, eylem: /(?:\bbuz(?:la|u|lu)?\b|tereyağ|diş\s+macun|yoğurt|salça|\bice\b|\bbutter\b|toothpaste)/iu, std: '10–20 dakika ılık akan su (Kızılay, NHS)', stdEn: 'cool running water for 20 minutes (NHS, American Red Cross)' },
+    /* #81 T07: yetki gerektiren eylemler. yetki:'egitimli' → yalnız eğitimli kurtarıcı/sağlık görevlisi yapar (öğretmen de değil);
+       yetki:'yetiskin' → kitle çocuk/öğrenci ise ve cümlenin öznesi yetişkin değilse yanlış. esna:'veya' → sarsıntı sırasında herkes için yanlış.
+       tehlike bu kurallarda deste başlığıyla da aranır (talimat asetatı "deprem" demeden yazılabilir); esna yalnız cümle + asetat başlığı. */
+    { k: 'tasima', yetki: 'egitimli', ad: 'yaralıyı yerinden taşımak', en: 'moving an injured person', tehlike: /(?:yaralı|yaralan|injur|wounded|casualt)/iu, eylem: /(?:taşı(?!ma\s+kapasite)|sürükle|yerinden\s+oynat|\b(?:move|carry|drag|lift)\p{L}*\s+(?:the\s+|an?\s+)?(?:injured|wounded|victim|casualty|hurt|person|student|classmate|him|her|them)\b)/iu, haric: /(?:hayati\s+tehlike|yangın|çökme\s+(?:riski|tehlikesi)|tehlike\s+(?:varsa|sürüyorsa|devam)|immediate\s+danger|life[-\s]threatening\s+danger|unless|only\s+if)/iu, std: 'hayati tehlike yoksa yerinden oynatılmaz; 112 aranır, eğitimli kişiye haber verilir (Kızılay, AFAD)', stdEn: 'do not move unless in immediate danger; call emergency services (American Red Cross)' },
+    { k: 'vana', yetki: 'yetiskin', esna: 'veya', ad: 'gaz vanası/elektrik şalterini kapatmak (sarsıntı sırasında ya da öğrenci)', en: 'shutting off gas/electricity (during shaking or by a student)', tehlike: GU_DURUM, eylem: /(?:vana\p{L}*\s+(?:\p{L}+\s+)?kapat|(?:gaz|doğal\s*gaz|elektrik|şalter|sigorta)\p{L}*\s+(?:(?:ve|ile)\s+\p{L}+\s+)?(?:vana\p{L}*\s+|şalter\p{L}*\s+)?(?:\p{L}+\s+)?(?:kapat|kes|indir)|\b(?:shut|turn)\p{L}*\s+off\s+(?:the\s+)?(?:gas|utilities|electricity|power|mains?|valves?)|\b(?:shut|close)\p{L}*\s+(?:the\s+)?(?:gas\s+)?valves?)/iu, std: 'sarsıntı bitince, yalnız gaz kokusu/hasar varsa yetişkin kapatır; öğrenci dokunmaz (AFAD, FEMA/Ready.gov)', stdEn: 'only after shaking, only if gas is smelled or damage seen, by an adult (FEMA/Ready.gov)' },
     { k: 'elektrik', ad: 'akım kesilmeden elektrik çarpan kişiye dokunmak', en: 'touching an electrocuted person before cutting the power', tehlike: /(?:elektrik\s+çarp|akıma\s+kapıl|electric\p{L}*\s+shock|electrocut)/iu, eylem: /(?:dokun|elle\s+çek|\btouch|\bgrab|\bpull\s+(?:the\s+)?(?:person|victim))/iu, haric: /(?:akım\p{L}*\s+kes|sigorta|şalter|elektriği\s+kes|power\s+off|turn\s+off|switch\s+off|unplug|disconnect|cut\s+(?:the\s+)?power)/iu, std: 'önce akımı kes (Kızılay)', stdEn: 'cut the power first (American Red Cross)' }];
   /* olumsuzluk yalnız eylemin geçtiği yan cümlede: "Paniğe kapılmayın, asansörü kullanın" yanlıştır */
-  var GU_DEGIL = /(?:(?<![\p{L}])(?:asla|sakın|yasak\p{L}*|değil\p{L}*|kaçının|kaçın|yerine|efsane\p{L}*|yanlış|önerilmez|tavsiye\s+edilmez|zararlı|tehlikeli)(?![\p{L}])|\p{L}m[ae]y[ıi]n(?:[ıi]z)?(?![\p{L}])|\p{L}m[ae]m[ae]l[ıi]|\p{L}m[ae]d[ae]n(?![\p{L}])|\p{L}m[ae]z(?:l[ae]r)?(?![\p{L}])|\p{L}m[ıiuü]yor|(?:kullan|bin|gir|dokun|koş|kaç|ov|dök|sık|sür|koy)m[ae](?![\p{L}])|\b(?:do\s+not|don'?t|never|avoid\p{L}*|not|no|nor|instead\s+of|rather\s+than|myths?|wrong|incorrect|outdated|discouraged|unsafe|dangerous|harmful)\b)/iu;
+  var GU_DEGIL = /(?:(?<![\p{L}])(?:asla|sakın|yasak\p{L}*|değil\p{L}*|kaçının|kaçın|yerine|efsane\p{L}*|yanlış|önerilmez|tavsiye\s+edilmez|zararlı|tehlikeli)(?![\p{L}])|\p{L}m[ae]y[ıi]n(?:[ıi]z)?(?![\p{L}])|\p{L}m[ae]m[ae]l[ıi]|\p{L}m[ae]m[ae](?:k|y[ae]|s[ıi]|n[ıi]z|d[ıi]k)|\p{L}m[ae]y[ae]r[ae]k|\p{L}m[ae]ks[ıi]z[ıi]n|\p{L}m[ae]d[ae]n(?![\p{L}])|\p{L}m[ae]z(?:l[ae]r)?(?![\p{L}])|\p{L}m[ıiuü]yor|(?:kullan|bin|gir|dokun|koş|kaç|ov|dök|sık|sür|koy)m[ae](?![\p{L}])|\b(?:do\s+not|don'?t|never|avoid\p{L}*|not|no|nor|instead\s+of|rather\s+than|myths?|wrong|incorrect|outdated|discouraged|unsafe|dangerous|harmful)\b)/iu;
   var guYan = function (t) { return String(t || '').split(/[,;:·•]|\s[-–]\s|\s(?:ve|ama|fakat|ancak|sonra|then|but|and)\s/iu).map(function (x) { return x.trim(); }).filter(Boolean); };
   /* GU_ARALIK: aralık dışı değer → SAFETY_VALUE_CONFLICT; kitle dışı (bebek/çocuk) kural uygulanmaz */
   var GU_CPR = /(?:kalp\s+masaj|göğüs\s+bas|kardiyopulmoner|\bCPR\b|chest\s+compression|resuscitat)/iu;
@@ -15043,15 +15054,23 @@ var SBX = (function () {
     return out; };
   var GU_EMIR = /(?:(?<![\p{L}])(?:çök|kapan|tutun|uzaklaş|kullan|yıka|durula|akıt|çık|kaç|koş|bekle|ara|kes|bas|söndür|sığın|kapat|uzan|dokun|uygula|toplan|tut|kontrol\s+ed|tahliye\s+ed)(?:[ıiuü]n|y[ıiuü]n|[ıiuü]n[ıiuü]z|y[ıiuü]n[ıiuü]z|m[ae]l[ıi]\p{L}*)?(?![\p{L}])|(?<![\p{L}])(?:drop|cover|hold|use|stay|move|get|run|leave|call|flush|rinse|apply|keep|go|take|turn|stop|evacuate|shut|press|push|cool|remove|wash|seek|must|should)(?![\p{L}]))/iu;
   var guKok = function (t) { var S = {}; (String(t || '').toLocaleLowerCase('tr').match(/\p{L}{4,}/gu) || []).forEach(function (w) { S[w.slice(0, 4)] = 1; }); return Object.keys(S); };
+  /* #81: eylemi kim yapıyor? cümlede eğitimli/yetişkin özne → o; yoksa deste kitlesi çocuk/öğrenci → kucuk; değilse genel */
+  var GU_EGITIMLI = /(?:eğitimli|eğitim\s+almış|sertifikalı|ilk\s*yardımcı|sağlık\s+(?:görevli|personel|ekib)\p{L}*|paramedik|itfaiye\p{L}*|arama[-\s]+(?:ve\s+)?kurtarma|kurtarma\s+ekib\p{L}*|112\s+ekib\p{L}*|\btrained\b|\bcertified\b|first[-\s]aiders?|paramedics?|\bEMTs?\b|emergency\s+(?:responders?|medical)|rescuers?|firefighters?)/iu;
+  var GU_YETISKIN = /(?:öğretmen|yönetici|müdür|görevli|personel|yetişkin|veli\b|veliler|ebeveyn|hizmetli|\bteachers?\b|\bstaff\b|\badults?\b|\bparents?\b|guardians?|custodians?|caretakers?|janitors?)/iu;
+  var GU_KUCUK = /(?:ortaokul|ilkokul|anaokul|\blise\b|öğrenci|çocuk|middle\s+school|elementary|primary\s+school|high\s+school|\bstudents?\b|\bkids\b|children|pupils|minors?)/iu;
+  var guKitle = function (d) { return bvM(String(d && d.title || '') + ' ' + (d && d.kitle ? JSON.stringify(d.kitle) : '')); };
+  var guAktor = function (t, kitle) { return GU_EGITIMLI.test(t) ? 'egitimli' : GU_YETISKIN.test(t) ? 'yetiskin' : GU_KUCUK.test(kitle) ? 'kucuk' : 'genel'; };
   var guEylemBulgu = function (d, s, n, sat, add, en) {
-    var bas = bvM(typeof titleOf === 'function' ? titleOf(s) : ''), KY = guKaynak(d), GW = arr(s.guvW);
+    var bas = bvM(typeof titleOf === 'function' ? titleOf(s) : ''), KY = guKaynak(d), GW = arr(s.guvW), KIT = guKitle(d);
     sat.forEach(function (r) {
       var cx = r.t + ' ' + bas, pre = r.not ? (en ? 'note: ' : 'not: ') : '';
       GU_EYLEM.forEach(function (R) {
-        if (!R.tehlike.test(cx) || (R.haric && R.haric.test(r.g))) return;
-        if (R.esna && (!GU_ESNA.test(cx) || GU_SONRA.test(r.g))) return;
+        if (!R.tehlike.test(R.yetki ? cx + ' ' + KIT : cx) || (R.haric && R.haric.test(r.g))) return;
+        var esnada = GU_ESNA.test(cx) && !GU_SONRA.test(r.g), ak = '';
+        if (R.yetki) { ak = guAktor(r.g, KIT); var yetkisiz = R.yetki === 'egitimli' ? ak !== 'egitimli' : ak === 'kucuk'; if (!yetkisiz && !(R.esna === 'veya' && esnada)) return; }
+        else if (R.esna && !esnada) return;
         var y = guYan(r.g).filter(function (c) { return R.eylem.test(c) && !GU_DEGIL.test(c); })[0];
-        if (y) add('SAFETY_ACTION_CONFLICT', n, r.el, pre + '“' + y.slice(0, 80) + '” — ' + (en ? R.en + ' is unsafe; ' + R.stdEn : R.ad + ' güvensiz; ' + R.std));
+        if (y) add('SAFETY_ACTION_CONFLICT', n, r.el, pre + '“' + y.slice(0, 80) + '” — ' + (en ? R.en + ' is unsafe' + (ak === 'kucuk' ? ' for students' : '') + '; ' + R.stdEn : R.ad + ' güvensiz' + (ak === 'kucuk' ? ' (öğrenci yapmamalı)' : '') + '; ' + R.std));
       });
       GU_ARALIK.forEach(function (T) {
         if (!T.baglam.test(cx) || (T.ek && !T.ek.test(r.g)) || (T.kitleHaric && T.kitleHaric.test(cx)) || GU_OLUMSUZ.test(r.g)) return;
@@ -17785,7 +17804,8 @@ var SBX = (function () {
             /* #71: yerli grafik düzenlenebilir veriyle: seri adı ölçüt (birim), aynı birimli seriler birlikte, ayrı birim ayrı eksene konmaz
                (editör çizimiyle aynı chartSeri), eksik değer boş hücre + "gap" (0 değil), birim değer ekseni başlığında. */
             var CSp = ct === pp.ChartType.bar || ct === pp.ChartType.line ? chartSeri(ch) : { ser: [{ ad: txt(ch.name || ''), data: vals }], birim: txt(ch.unit || ''), ayri: [] }, nL = vals.length;
-            var serP = CSp.ser.slice(0, 4).map(function (x, xi) { var ad = x.ad || (CSp.ser.length > 1 ? 'Seri ' + (xi + 1) : titleOf(s) || 'Seri'); return { name: ad + (CSp.birim && ad.indexOf(CSp.birim) < 0 ? ' (' + CSp.birim + ')' : ''), labels: chartLabels(ch, nL), values: x.data.slice(0, nL).concat(Array(Math.max(0, nL - x.data.length)).fill(null)) }; });
+            var serP = CSp.ser.filter(function (x) { return arr(x.data).some(function (v) { return v !== null && v !== undefined; }); }).slice(0, 4).map(function (x, xi) { var ad = x.ad || (CSp.ser.length > 1 ? 'Seri ' + (xi + 1) : titleOf(s) || 'Seri'); return { name: ad + (CSp.birim && ad.indexOf(CSp.birim) < 0 ? ' (' + CSp.birim + ')' : ''), labels: chartLabels(ch, nL), values: x.data.slice(0, nL).concat(Array(Math.max(0, nL - x.data.length)).fill(null)) }; });
+            if (!serP.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; }      /* #81: boş seri addChart'a hiç gitmez (kayda geçer) */
             sl.addChart(ct, serP, Object.assign({}, box, { barDir: 'col', chartColors: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut ? PAL.map(function (c) { return c.slice(1); }) : ['2F6BFF', 'E8B53A', '1E8A55', 'C9483B'].slice(0, Math.max(1, serP.length)), showValue: true, dataLabelFontSize: 10, catAxisLabelFontSize: 10, valAxisLabelFontSize: 9, showLegend: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut || serP.length > 1, legendPos: ct === pp.ChartType.pie || ct === pp.ChartType.doughnut ? 'r' : 't', legendFontSize: 10, lineSize: 3, displayBlanksAs: 'gap' }, CSp.birim && ct !== pp.ChartType.pie && ct !== pp.ChartType.doughnut ? { showValAxisTitle: true, valAxisTitle: CSp.birim, valAxisTitleFontSize: 10, valAxisTitleColor: '6A7593' } : {}, ond ? { dataLabelFormatCode: '#,##0.' + '0'.repeat(ond) } : {}));
           }
           else if (e.type === 'table') {

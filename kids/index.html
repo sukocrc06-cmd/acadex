@@ -7991,14 +7991,17 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
      çağrıya, bu tarayıcıda acadex.com.tr / Kids test girişiyle açılmış Supabase oturumunun erişim anahtarı eklenir.
      Gerçek okullarda sunucu bu başlığı yok sayar. Anahtar yalnız istek başlığına girer: adrese, günlüğe ya da yeni bir
      depoya yazılmaz; süresi geçmişse Supabase istemcisi (kids-test.js yükler) kendi deposunda yeniler. */
-  var EKIP_FN = { kids_okul_bul: 1, kids_giris: 1, kids_durum: 1, kids_ilerleme_koy: 1 };
+  var EKIP_FN = { kids_okul_bul: 1, kids_giris: 1, kids_durum: 1, kids_ilerleme_koy: 1,
+    /* TEST-26 05: kurum içi öğretmen ve kurum yöneticisi de bağlı Acadex hesabıyla denetlenir (gerçek okulda sunucu yok sayar) */
+    kids_ogretmen_giris: 1, kids_ogretmen_veri: 1, kids_gun_koy: 1, kids_hafta_koy: 1, kids_plan_koy: 1, kids_set_kaydet: 1, kids_set_sil: 1, kids_sinif_oturum_kapat: 1,
+    kids_yonetici_giris: 1, kids_yonetici_veri: 1 };
   var OTURUM_LS = 'sb-yrcdvcsowblzmkpbmkut-auth-token';
   function lsOturum() { try { var j = JSON.parse(W.localStorage.getItem(OTURUM_LS)), s = j && (j.currentSession || j); return s && s.access_token ? s : null; } catch (e) { return null; } }
   function taze(s) { return !!(s && s.access_token && Number(s.expires_at) * 1000 > Date.now() + 30000); }
   var beklendi = false;
   function bekle(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   async function ekipYetki(fn) {
-    if (!EKIP_FN[fn]) return null;
+    if (!EKIP_FN[fn] && !/^kids_yon_/.test(fn)) return null;
     var s = lsOturum(); if (!s) return null;
     if (taze(s)) return 'Bearer ' + s.access_token;
     /* süresi geçmiş: yenileme yalnız Supabase istemcisiyle (kendi deposuna yazar); istemci yükleniyorsa en çok 5 sn beklenir */
