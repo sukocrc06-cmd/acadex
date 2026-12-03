@@ -8,6 +8,7 @@
      Cihaz Deposu     acadex.depo.gor ×2 · sim ×10
      Diyet Lab        acadex.diyet.gdone / antroDone / epDone ×10
      Odyoloji Lab     acadex.odyo.kabinDone ×10 · vakaDone ×20
+     Farmakope        acadex.farmakope.ogren (mühürlenen ilaç) ×3 · vaka ×10 · rozet ×20
    DKT, Eczacılık ve Hemşirelik vakaları Medica üzerinden açıldığında Medica'ya sayılır.
    Kullanım: AXPROFIL.hesap() → { xp, unvan, sonraki, oran, lab: {anatomi, medica, ...} }
    Dashboard'da #medlab-view içindeki [data-medlab-profil] kartını da çizer (varsa).
@@ -28,7 +29,7 @@
     { id: 'docent', ad: 'Doçent', xp: 5000, renk: '#C9483B' },
     { id: 'profesor', ad: 'Profesör', xp: 9000, renk: '#C99A2E' }
   ];
-  var LAB_AD = { anatomi: 'Anatomi ve Fizyo', medica: 'Medica hastanesi', depo: 'Cihaz Deposu', diyet: 'Diyet Lab', odyo: 'Odyoloji Lab' };
+  var LAB_AD = { anatomi: 'Anatomi ve Fizyo', medica: 'Medica hastanesi', depo: 'Cihaz Deposu', diyet: 'Diyet Lab', odyo: 'Odyoloji Lab', farmakope: 'Farmakope' };
 
   function unvanOf(xp) { var u = UNVAN[0]; for (var i = 0; i < UNVAN.length; i++) if (xp >= UNVAN[i].xp) u = UNVAN[i]; return u; }
   function sira(id) { for (var i = 0; i < UNVAN.length; i++) if (UNVAN[i].id === id) return i; return -1; }
@@ -51,6 +52,7 @@
     x.depo = say(g('acadex.depo.gor', [])) * 2 + say(g('acadex.depo.sim', {})) * 10;
     x.diyet = (say(g('acadex.diyet.gdone', {})) + say(g('acadex.diyet.antroDone', {})) + say(g('acadex.diyet.epDone', {}))) * 10;
     x.odyo = say(g('acadex.odyo.kabinDone', {})) * 10 + say(g('acadex.odyo.vakaDone', {})) * 20;
+    x.farmakope = say(g('acadex.farmakope.ogren', [])) * 3 + say(g('acadex.farmakope.vaka', {})) * 10 + say(g('acadex.farmakope.rozet', {})) * 20;
     return x;
   }
   function hesap(o) {
@@ -86,7 +88,7 @@
   if (D && D.querySelector) {
     var t = null, sonra = function () { clearTimeout(t); t = setTimeout(ciz, 150); };
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', ciz); else ciz();
-    W.addEventListener('storage', function (e) { if (!e.key || /^(axAnat2|acadex\.(medica|depo|diyet|odyo))\./.test(e.key)) sonra(); });
+    W.addEventListener('storage', function (e) { if (!e.key || /^(axAnat2|acadex\.(medica|depo|diyet|odyo|farmakope))\./.test(e.key)) sonra(); });
     W.addEventListener('focus', sonra);
     D.addEventListener('visibilitychange', function () { if (!D.hidden) sonra(); });
     W.addEventListener('acadex:medlab-kapandi', sonra);

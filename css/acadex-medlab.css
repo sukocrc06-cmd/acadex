@@ -425,3 +425,17 @@ body.axl-spot #acadia-panel,body.axl-spot .acadia-fab-wrap{display:none!importan
   #medlab-view.axm .axm-dpo .dpo-ekg{stroke-dasharray:100;animation:ch-ekg 2s linear infinite}
 }
 @keyframes dpo-kutu{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-10px) scaleY(1.02)}55%{transform:translateY(0) scaleY(.97)}}
+/* ---------- Farmakope kapağı (03.12.2026) ---------- */
+#medlab-view.axm .axm-cover-fkp{background:#F4EAD5}
+#medlab-view.axm .axm-fkp{display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#medlab-view.axm button.axm-labb:hover .axm-fkp,#medlab-view.axm button.axm-labb:focus-visible .axm-fkp{transform:scale(1.04)}
+#medlab-view.axm .axm-fkp g{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+  #medlab-view.axm .axm-fkp .fkp-tokmak{transform-origin:0% 100%;animation:fkp-tokmak 2.6s ease-in-out infinite}
+  #medlab-view.axm .axm-fkp .fkp-goz{transform-origin:50% 50%;animation:med-goz 4.2s ease-in-out infinite}
+  #medlab-view.axm .axm-fkp .fkp-cek{animation:fkp-cek 4s ease-in-out infinite}
+  #medlab-view.axm .axm-fkp .fkp-hap{transform-origin:50% 100%;animation:fkp-hap 3s ease-in-out infinite}
+}
+@keyframes fkp-tokmak{0%,55%,100%{transform:rotate(0)}68%{transform:rotate(-12deg) translateY(-6px)}80%{transform:rotate(4deg) translateY(4px)}}
+@keyframes fkp-cek{0%,40%,100%{transform:translateY(0)}55%,85%{transform:translateY(8px) scale(1.04)}}
+@keyframes fkp-hap{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-14px)}90%{transform:translateY(0)}}
