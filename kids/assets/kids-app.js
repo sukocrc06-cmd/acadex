@@ -58,7 +58,7 @@
     ciz('<section class="ka-giris"><div class="ka-kart ka-genis"><div class="ka-ust">' + ustGeri('<span class="ka-okul">' + esc(S.okul.ad) + '</span>') + '</div>' + balon('Hangi sınıftasın?') +
       '<div class="ka-siniflar">' + S.okul.siniflar.map(function (s, i) { var b = V.BANT[s.bant]; return '<button type="button" class="ka-sinif" data-sinif="' + i + '" style="--r:' + s.renk + '"' + (i === 0 ? ' data-odak' : '') + '><b>' + esc(s.ad) + '</b><span>' + esc(b.ad) + ' · ' + esc(b.yas) + '</span></button>'; }).join('') + '</div></div></section>', 'giris');
     app.querySelector('[data-geri]').addEventListener('click', function () { girisKod(); });
-    app.querySelectorAll('[data-sinif]').forEach(function (b) { b.addEventListener('click', function () { S.sinif = S.okul.siniflar[+b.getAttribute('data-sinif')]; SES.fx('dokun'); girisKim(); }); });
+    app.querySelectorAll('[data-sinif]').forEach(function (b) { b.addEventListener('click', function () { S.sinif = S.okul.siniflar[+b.getAttribute('data-sinif')]; SES.fx('dokun'); if (S.okul.test && S.sinif.ogr.length === 1) { S.ogr = S.sinif.ogr[0]; return testGir(); } girisKim(); }); });
     SES.soyle('Hangi sınıftasın?', 'tr');
   }
   function girisKim() {
@@ -66,7 +66,7 @@
     ciz('<section class="ka-giris"><div class="ka-kart ka-genis"><div class="ka-ust">' + ustGeri('<span class="ka-okul">' + esc(S.sinif.ad) + '</span>') + '</div>' + balon('Sen hangisisin? Resmine dokun.') +
       '<div class="ka-kimler">' + S.sinif.ogr.map(function (o, i) { return '<button type="button" class="ka-kim" data-ogr="' + i + '"' + (i === 0 ? ' data-odak' : '') + ' aria-label="' + esc(o[0] + ', ' + C.yuzAd(o[1], o[4])) + '">' + C.avatar(o[1], o[4]) + '<b>' + esc(o[0]) + '</b></button>'; }).join('') + '</div></div></section>', 'giris');
     app.querySelector('[data-geri]').addEventListener('click', girisSinif);
-    app.querySelectorAll('[data-ogr]').forEach(function (b) { b.addEventListener('click', function () { var o = S.sinif.ogr[+b.getAttribute('data-ogr')]; SES.fx('dokun'); kimOnay(o[0], o[1], o[4], function () { S.ogr = o; girisSifre(); }, girisKim); }); });
+    app.querySelectorAll('[data-ogr]').forEach(function (b) { b.addEventListener('click', function () { var o = S.sinif.ogr[+b.getAttribute('data-ogr')]; SES.fx('dokun'); if (S.okul.test) { S.ogr = o; return testGir(); } kimOnay(o[0], o[1], o[4], function () { S.ogr = o; girisSifre(); }, girisKim); }); });
     SES.soyle('Sen hangisisin? Resmine dokun.', 'tr');
   }
   /* "Sen Ali misin?": adın ilk sözcüğünün son ünlüsüne göre soru eki (ünlü uyumu) */
@@ -137,6 +137,14 @@
     if (x.token) { koy('oturum', { kod: x.kod, token: x.token }); S.ucus = true; return bulutAc(x.token, x); }
     if (x.id) return evAc({ kod: x.kod, ogr: x.id }, null);
     cihazSil(x); kimOynuyor();
+  }
+  /* TEST-26: kimlik Acadex oturumundan; resim şifresi sorulmaz (sunucu kids_giris yalnız profil sahibine açar) */
+  function testGir() {
+    yukleniyor('Haritanı hazırlıyorum…');
+    B.giris(S.ogr[2], null).then(function (r) {
+      if (!r || !r.tamam) return girisKod('Giriş yapılamadı.');
+      S.token = r.token; koy('oturum', { kod: S.okul.kod, token: r.token }); S.ucus = true; SES.fx('yildiz'); bulutAc(r.token);
+    }, function (er) { SES.fx('yanlis'); girisKod(er && er.message); });
   }
   function girisSifre() {
     var sec = [];
@@ -1026,7 +1034,7 @@
       var bul = null;
       ok.siniflar.forEach(function (s) { s.ogr.forEach(function (g) { if (g[2] === ev.ogr) bul = [s, g]; }); });
       if (!bul) return girisKod('Bu kart artık geçerli değil. Okulundan yeni kart isteyebilirsin.');
-      S.okul = ok; S.sinif = bul[0]; S.ogr = bul[1]; koy('sonKod', ok.kod); SES.fx('dogru'); girisSifre();
+      S.okul = ok; S.sinif = bul[0]; S.ogr = bul[1]; koy('sonKod', ok.kod); SES.fx('dogru'); if (ok.test) testGir(); else girisSifre();
     }, function (er) { SES.fx('yanlis'); girisKod(er.tur === 'yok' ? 'Bu kart artık geçerli değil. Okulundan yeni kart isteyebilirsin.' : er.message); });
   }
   /* sunucudaki oturumla aç: çocuğun bilgisi, günün konusu, kayıtlı ilerleme */
