@@ -195,7 +195,7 @@ type Hint = { i: number; q: string; entity: string; t?: string };
 const ADAY_K = 5;
 const gorselSkor = (q: string, p: Photo, tur: string): number => {
   if (tur === "wiki") return typeof p.skor === "number" ? p.skor : 0.9;
-  const qk = gorselKok(q); if (!qk.length) return 0.4;
+  const qk = gorselOzne(gorselKok(q)); if (!qk.length) return 0.4;
   const ak = gorselKok(tur === "commons" ? String(p.desc || "") + " " + String(p.title || "") : String(p.alt || ""));
   const hit = qk.filter((k) => ak.some((a) => a.startsWith(k) || k.startsWith(a))).length;
   if (hit < (tur === "commons" ? Math.min(2, qk.length) : 1)) return 0;
@@ -221,8 +221,10 @@ const celiski = (alt: string, ctx: string, konu = ""): boolean => {
   if (a.length && c.length && a.some((x) => !c.includes(x))) return true;
   return ELEKTRIK.test(ctx) && FOSIL.test(alt) && !FOSIL.test(ctx);
 };
-async function resolveImages(hints: Hint[], lang: string, topic = "", haric: string[] = []): Promise<{ photos: (Photo & { i: number })[]; rate: boolean; cands: (Photo & { i: number; skor: number })[] }> {
+async function resolveImages(hints: Hint[], lang: string, topic = "", haric: string[] = []): Promise<{ photos: (Photo & { i: number })[]; rate: boolean; cands: (Photo & { i: number; skor: number })[]; sayim: Record<string, number> }> {
   const used = new Set<string>(haric); let uCalls = 0, rate = false, ctxNow = "", konuNow = "";
+  /* #86: görsel hattı sayımı (aranan sorgu, dönen sonuç, süzgeçte elenen, alakasız, seçilen); yalnız sayı, günlüğe ve yanıta */
+  const sayim: Record<string, number> = { istenen: hints.length, arama: 0, bulunan: 0, elenen: 0, alakasiz: 0, secilen: 0 };
   const memo = new Map<string, Photo[]>();   // aynı sorgunun ikinci fotoğrafı yeni arama harcamaz
   const aday = new Map<number, (Photo & { i: number; skor: number })[]>();
   /* Sorguyla ortak sözcüğü olan fotoğraf öne alınır: "person holding red pen while
@@ -233,9 +235,9 @@ async function resolveImages(hints: Hint[], lang: string, topic = "", haric: str
   const take = (list: Photo[], q = "", uysun = true) => { const qk = uysun ? gorselKok(q) : [];
     const ok = list.filter((x) => x && x.large && !used.has(x.large) && !olumsuzFoto(x.alt, q) && !arsivFoto(x, q + " " + topic) && !celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)); const p = qk.length ? ok.find((x) => gorselUyar(qk, x.alt)) || null : ok[0] || null; if (p) used.add(p.large); return p; };
   /* aday listesi: aynı süzgeçler (olumsuz, arşiv, çelişki, destede zaten olan) + alaka puanı; seçimden bağımsız toplanır */
-  const ekle = (i: number, list: Photo[], tur: string, q: string) => { for (const x of list) {
-    if (!x || !x.large || haric.includes(x.large) || olumsuzFoto(x.alt, q) || arsivFoto(x, q + " " + topic) || celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)) continue;
-    const sk = gorselSkor(q, x, tur); if (sk <= 0) continue;
+  const ekle = (i: number, list: Photo[], tur: string, q: string) => { sayim.arama++; sayim.bulunan += list.length; for (const x of list) {
+    if (!x || !x.large || haric.includes(x.large) || olumsuzFoto(x.alt, q) || arsivFoto(x, q + " " + topic) || celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)) { sayim.elenen++; continue; }
+    const sk = gorselSkor(q, x, tur); if (sk <= 0) { sayim.alakasiz++; continue; }
     const L = aday.get(i) || []; if (!L.some((y) => y.large === x.large)) L.push({ ...x, i, skor: sk }); aday.set(i, L); } };
   // Wikipedia aramaları paralel; stok aramaları sırayla (sınır sayacı ve tekrar denetimi için).
   const wiki = await Promise.all(hints.map((h) => h.entity ? wikiImage(h.entity) : Promise.resolve(null)));
@@ -255,7 +257,8 @@ async function resolveImages(hints: Hint[], lang: string, topic = "", haric: str
   }
   const cands: (Photo & { i: number; skor: number })[] = [];
   aday.forEach((L) => { L.map((x, n) => ({ x, n })).sort((a, b) => (b.x.skor - a.x.skor) || (a.n - b.n)).slice(0, ADAY_K).forEach((o) => cands.push(o.x)); });
-  return { photos, rate, cands };
+  sayim.secilen = photos.length; sayim.aday = cands.length;
+  return { photos, rate, cands, sayim };
 }
 
 // ---------- kaynak metninden konuya en yakın paragraflar ----------
@@ -268,7 +271,7 @@ const GORSEL_BOS = /^(?:with|from|close|photo|image|pictur|view|shot|backgr|deta
    inşaatı fotoğrafı geldi (25.11.2026). Yalnız fotoğraflanabilir özne ve niteleyicisi kalır;
    sözcük kalmazsa sorgu olduğu gibi kullanılır. */
 const SOYUT = /^(?:growth|growing|grow|deployment|deploy(?:ed|ing)?|expansion|expanding|expand|development|developing|increase|increasing|rise|rising|rate|rates|trend|trends|market|markets|cost|costs|price|prices|policy|policies|impact|adoption|revolution|future|strategy|concept|evolution|progress|boom|surge|decline|explosive|rapid|steady|slower|record|global|share|economy|economic|outlook|overview|analysis|statistics|data)$/i;
-const gorselSorgu = (q: string): string => { const w = String(q || "").trim().split(/\s+/).filter(Boolean), k = w.filter((x) => !SOYUT.test(x.replace(/[^\p{L}]/gu, ""))); return (k.length ? k : w).join(" "); };
+const gorselSorgu = (q: string): string => { const w0 = String(q || "").trim().split(/\s+/).filter(Boolean), w1 = w0.filter((x) => !yerMi(x.toLocaleLowerCase("tr").replace(/[^\p{L}]/gu, "").slice(0, 6))), w = w1.length ? w1 : w0, k = w.filter((x) => !SOYUT.test(x.replace(/[^\p{L}]/gu, ""))); return (k.length ? k : w).join(" "); };
 /* Yangın, enkaz, kaza fotoğrafı konu bunu istemedikçe konmaz: "Manufacturing Trends"
    asetatına Commons'tan "Hwaseong battery factory fire" geldi (25.11.2026). */
 /* Deste dilinde olmayan metin (planlayıcı çıktısı için): İngilizce destede aksan, Almanca/İspanyolca
@@ -293,7 +296,13 @@ const arsivFoto = (p: Photo, ctx: string): boolean => {
 };
 const olumsuzFoto = (alt: string, q: string): boolean => (OLUMSUZ.test(String(alt || "")) && !OLUMSUZ.test(String(q || ""))) || (EKRAN.test(String(alt || "")) && !EKRAN.test(String(q || "")));
 const gorselKok = (q: string): string[] => keysOf(q).filter((k) => !GORSEL_BOS.test(k));
-const gorselUyar = (qk: string[], alt: string): boolean => { const ak = gorselKok(alt); return qk.some((k) => ak.some((a) => a.startsWith(k) || k.startsWith(a))); };
+/* #86: yer adı kökü tek başına eşleşme sayılmaz: "Turkey solar" aramasından hindi fotoğrafı ("a turkey in grass") Türkiye güneş
+   destesine kondu (04.12.2026). Yer adları çok anlamlıdır (Turkey, Chile, Jordan, Georgia…); sorguda başka somut kök varsa eşleşme
+   onunla aranır, stok sorgusundan da düşer (stok fotoğrafında ülke zaten tanınmaz). Yalnız yer adı içeren sorgu değişmez. */
+const YER_EK = ["chile", "jordan", "georgia", "guinea", "chad", "niger", "cyprus", "kıbrıs"];
+const yerMi = (k: string): boolean => [...ULKE.flat(), ...YER_EK].some((w) => !w.includes(" ") && w.slice(0, 6).toLocaleLowerCase("tr") === k);
+const gorselOzne = (qk: string[]): string[] => { const o = qk.filter((k) => !yerMi(k)); return o.length ? o : qk; };
+const gorselUyar = (qk0: string[], alt: string): boolean => { const qk = gorselOzne(qk0), ak = gorselKok(alt); return qk.some((k) => ak.some((a) => a.startsWith(k) || k.startsWith(a))); };
 const keysOf = (s: string): string[] => [...new Set((String(s || "").toLocaleLowerCase("tr").match(/[\p{L}\d]{4,}/gu) || []).map((w) => w.slice(0, 6)))];
 // Konunun alt başlıkları ("altın", "mevduat faizi"…) bir metinde geçiyor mu: sözcük başından kök eşleşmesi.
 // Kaynak seçiminde ve destenin konuyu yanıtlayıp yanıtlamadığını ölçmekte kullanılır.
@@ -400,13 +409,28 @@ const baslikSayi = (t: string, lang = "tr"): { n: number; ham: string; ad: boole
   return null;
 };
 const vaatKorunur = (s: any, lang = "tr") => { const b = baslikSayi(s && s.title, lang); return !!b && b.n === (s.bullets || []).length; };
-/* #85-T: devam asetatı. Ana asetatın taşan maddesi/tablo satırı/KPI'sı aynı türde "(devam)" asetatı olur; plan kimliği ana kimlik + "b". */
-const devamAc = (L: any[], lang: string, kayip: any): any[] => { const out: any[] = [], ek = lang === "en" ? " (continued)" : " (devam)";
-  L.forEach((x: any) => { const d = x && x.devam; if (x) delete x.devam; out.push(x); if (!d) return; let no = 0;
+/* #85-T: devam asetatı. Ana asetatın taşan maddesi/tablo satırı/KPI'sı aynı türde "(devam)" asetatı olur; plan kimliği ana kimlik + "b".
+   #86 (canlı stabilizasyon): devam asetatı sayfa bütçesine bağlı. "bos" = istenen içerik sayısı − modelin yazdığı asetat; önce tablo,
+   sonra KPI, en son madde devamı yer alır. Bütçe yoksa taşan içerik silinmez: konuşmacı notuna "Ayrıntı:" / "Tablonun devamı:" /
+   "Ek göstergeler:" diye yazılır ve kayip.devamNota sayılır (istemci sayiAyarla fazlayı kesmek için başka içerik asetatı atmasın). */
+const devamAc = (L: any[], lang: string, kayip: any, bos = Infinity): any[] => { const out: any[] = [], ek = lang === "en" ? " (continued)" : " (devam)", en = lang === "en";
+  const ist: any[] = []; L.forEach((x: any, xi: number) => { const d = x && x.devam; if (!d) return;
+    d.t.forEach((t: any, ti: number) => { if (t.rows.length) ist.push({ xi, tur: "t", ti, p: 0 }); }); if (d.st.length) ist.push({ xi, tur: "st", p: 1 });
+    const m = d.n || 6; for (let a = 0; a < d.b.length; a += m) ist.push({ xi, tur: "b", a, m, p: 2 }); });
+  ist.map((o, k) => ({ o, k })).sort((u, v) => (u.o.p - v.o.p) || (u.k - v.k)).forEach((r, j) => { r.o.ok = j < bos; });
+  L.forEach((x: any, xi: number) => { const d = x && x.devam; if (x) delete x.devam; out.push(x); if (!d) return; let no = 0;
     const yeni = (o: any) => { no++; kayip.devam++; out.push({ title: String(x.title || "") + ek, kind: o.kind, bullets: o.bullets || [], warn: o.warn || [], heads: [], split: 0, stats: o.stats || [], chart: null, table: o.table || null, diagram: null, notes: "", image: null, src: (x.src || []).slice(), tasarim: "", rol: x.rol || "", plan: { ...(x.plan || {}), id: (x.plan && x.plan.id || "p") + "b" + no, tur: o.kind, devam: 1 } }); };
-    const m = d.n || 6; for (let a = 0; a < d.b.length; a += m) yeni({ kind: x.kind === "time" && d.b.length - a >= 2 ? "time" : "list", bullets: d.b.slice(a, a + m), warn: d.w.filter((i: number) => i >= a && i < a + m).map((i: number) => i - a) });
-    d.t.forEach((t: any) => { if (t.rows.length) yeni({ kind: "table", table: t }); });
-    if (d.st.length) yeni({ kind: "stat", stats: d.st }); });
+    const nota = (t: string) => { kayip.devamNota = (kayip.devamNota || 0) + 1; x.notes = `${String(x.notes || "").trim()} ${t}`.trim(); };
+    ist.filter((o) => o.xi === xi).forEach((o) => {
+      if (o.tur === "b") { const b = d.b.slice(o.a, o.a + o.m);
+        if (o.ok) yeni({ kind: x.kind === "time" && b.length >= 2 ? "time" : "list", bullets: b, warn: d.w.filter((i: number) => i >= o.a && i < o.a + o.m).map((i: number) => i - o.a) });
+        else nota(`${en ? "Detail" : "Ayrıntı"}: ${b.map((z: string) => String(z).replace(/[.\s]*$/, "")).join("; ")}.`); }
+      else if (o.tur === "t") { const t = d.t[o.ti];
+        if (o.ok) yeni({ kind: "table", table: t });
+        else { kayip.tablo += t.rows.length; nota(`${en ? "Rest of the table" : "Tablonun devamı"}: ${t.rows.map((r: string[]) => r.map((c: string, j: number) => (t.headers[j] ? `${t.headers[j]}: ` : "") + c).filter((c: string) => String(c).trim()).join(", ")).join("; ")}.`); } }
+      else if (o.ok) yeni({ kind: "stat", stats: d.st });
+      else nota(`${en ? "Further indicators" : "Ek göstergeler"}: ${d.st.map((z: any) => `${z.label} ${z.value}`.trim()).join("; ")}.`); });
+  });
   return out; };
 /* #85-T: kullanıcı notunda istenen sayı ("4 hata", "dört öneri") başlıktan düşürülmez: başlığı küçültmek isteği karşılamaz.
    Notta aynı sayı (rakam ya da sözcük) + en çok üç sözcük içinde başlıktaki bir sözcüğün 4 harflik kökü geçerse istenmiş sayılır. */
@@ -1420,6 +1444,18 @@ const AI_MODEL: Record<string, { model: string; dusun: string | null }> = {
    biriminde (gqTok; Groq'un harf birimi değil) ve proje sınırının çok altında: kaynak bloğu ≤ YZ_GEMINI_HARF harf. */
 /* #84: anlatım stratejisi. Akademik (varsayılan, "bilgilendir") ACADEMIC DEPTH satırını alır; öteki amaçlar aynı iskeletin küçük
    varyasyonu olmasın diye kendi yapısını alır (yalnız SD_PROFIL amaçları). */
+/* #86 (canlı stabilizasyon, genel doğruluk kuralları; konuya özel değil): canlı 6 destede veri yılı yayın/bugünün yılıyla
+   karıştı (Şubat 2025 verisi "2026"), kaynakta geçen büyüme oranı "bulunamadı" yazıldı, 2021–2025 başlığı altında 2020 verisi,
+   olumlu etki "olumsuz" başlığı altında, farklı çalışma örnekleri tek senaryoda, paysız/paydasız formül. Yalnız Gemini yazımına
+   eklenir (geniş bütçe); Groq yedeğinin sabit istemi büyümez (#83 413 sınırı, benchmark-onarim 1.3). */
+const YZ_DOGRULUK = `
+ACCURACY (every slide):
+- A figure's year is the period the source reports (its "as of" date, else the source date shown after its title), never the current year.
+- A title naming a period (e.g. 2021–2025) only holds data from that period; otherwise state the real years.
+- If any source gives a value (growth rate, share, total), use it; never write that it is missing or was not found.
+- Put each point under the heading that matches its direction (benefits under benefits, risks under risks).
+- Comparisons and scenarios keep every other parameter the same and say which; never merge numbers from different studies or examples into one scenario.
+- Formulas: Name = (numerator) ÷ (denominator), with parentheses and units.`;
 const YZ_STIL: Record<string, string> = {
   ogret: "teaching deck — build understanding step by step: definition, then a worked example taken from the sources, then a common mistake, with a short check question in the notes; prefer process and timeline designs over plain lists.",
   ikna: "persuasive story — open with a concrete problem, build tension with evidence from the sources, resolve with the proposal and what it changes; one striking KPI or quote; every slide moves the argument forward.",
@@ -2536,8 +2572,9 @@ The deck topic is given for context. Return ONLY JSON: {"r":[{"i":0,"q":"","enti
       const hints: Hint[] = []; items.forEach((x: any) => { hints.push({ i: x.i, q: x.q, entity: x.entity }); if (cift.has(x.i) && x.q) hints.push({ i: x.i, q: x.q, entity: "" }); });
       hints.forEach((h) => { h.t = (items.find((x: any) => x.i === h.i) || {}).title || ""; });      /* asetat başlığı çelişki denetimine girer (ülke adı) */
       const res = await resolveImages(hints, lang, topicI, haric);
+      console.log(JSON.stringify({ ev: "gorsel", ...res.sayim, ipucsuz: need.length, plan: need.length && gk ? "groq" : "model" }));      /* #86: yalnız sayı */
       /* photos: eski istemci için asetat başına seçim (değişmedi); cands: yeni istemci için alakaya göre sıralı adaylar */
-      return J({ photos: res.photos, rate: res.rate, cands: res.cands });
+      return J({ photos: res.photos, rate: res.rate, cands: res.cands, sayim: res.sayim });
     }
 
     /* ---------------- boş şeridi KAYNAKLA yaz ----------------
@@ -2645,6 +2682,9 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
       const sira = oncelik === "gemini" ? ["gemini", "groq"] : ["groq", "gemini"];
       for (const p of sira) {
         const z = Math.min(ustMs, kalan() - 6000); if (z < 4000) { cagri.atlanan.push(gorev); break; }
+        /* #86: Gemini'nin yedeği Groq, Gemini boyutlu istemi dakikalık sınırı aşınca 413 döndürüp anlam denetimini boşa düşürüyordu
+           (canlı 04.12 19:44: anlam → Gemini 503 → Groq 413). Sığmayan istek gönderilmez, nedeni sayılır. */
+        if (p === "groq" && gKey && gqGroq(sistem + user) + maxTok > GQ_TPM) { cagri.atlanan.push(gorev + ":groq_boyut"); console.warn(JSON.stringify({ ev: "yardim", gorev, saglayici: "groq", atlandi: "boyut" })); continue; }
         if (p === "groq" && gKey) { cagri.groq++; const g = await groq(gKey, gModel, sistem, user, maxTok, z); if (g.ok) return g; console.warn(JSON.stringify({ ev: "yardim", gorev, saglayici: "groq", status: g.status })); }
         if (p === "gemini" && gmKey && !aiGeride(Date.now())) { cagri.gemini++; const r = await gmCagir(ortam, gmKey, gmModel ? { model: gmModel, dusun: null } : aiModel("plan", (k) => Deno.env.get(k)), sistem, [{ text: user }], { maxTok: maxTok + 1200, zamanMs: z });
           console.log(JSON.stringify(aiLog("gemini", gorev, r))); if (r.durum === "tamam") return { ok: true, status: 200, data: { choices: [{ message: { content: r.metin } }] }, retry: null }; }
@@ -2853,7 +2893,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
             const pay = kalan() - YZ_SON_PAY;      /* #85: uçtan uca bütçe; Groq yedeği ve son işlemler için pay ayrılır */
             if (mi > 0 && !["sunucu", "model", "kota"].includes(yzIz.deneme[mi - 1]?.durum)) break;
             if (pay < 20000) { yzIz.neden = yzIz.neden || "sure_yok"; cagri.atlanan.push("yazim_gemini_" + mi); break; }
-            cagri.gemini++; const r = await gmCagir(ortam, gmKey, { model: modeller[mi], dusun: yz.dusun }, sys, [{ text: bas + gs.blok }], { maxTok: YZ_GEMINI_CIKIS, zamanMs: Math.min(yz.zamanMs, pay) });
+            cagri.gemini++; const r = await gmCagir(ortam, gmKey, { model: modeller[mi], dusun: yz.dusun }, sys + YZ_DOGRULUK, [{ text: bas + gs.blok }], { maxTok: YZ_GEMINI_CIKIS, zamanMs: Math.min(yz.zamanMs, pay) });
             console.log(JSON.stringify(aiLog("gemini", "yazim", r)));
             yzIz.deneme.push({ saglayici: "gemini", model: r.model, durum: r.durum, ms: r.ms, top: r.tok.top });
             const o2 = r.durum === "tamam" ? jsonCoz(r.metin) : null;
@@ -2910,7 +2950,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     let checked = 0, unverified = 0;
     /* #85 KAYIPSIZ SÖZLEŞME: modelin geçerli içeriği sessizce düşmez. Düşen/taşınan her şey sayılır (engine.kayip) ve her asetat bir
        plan kaydı taşır (plan.id kalıcı; amaç, istenen tür, son tür, dönüşüm nedeni). İstemci aynı kararı yeniden vermez, plan.tur'u okur. */
-    const kayip = { yerTutucu: 0, madde: 0, tablo: 0, donusum: 0, baslikSayi: 0, tekMadde: 0, devam: 0, vaatEksik: 0 };
+    const kayip = { yerTutucu: 0, madde: 0, tablo: 0, donusum: 0, baslikSayi: 0, tekMadde: 0, devam: 0, devamNota: 0, vaatEksik: 0 };
     const DONUSUM: Record<string, string> = { chart: "grafik_verisi_gecersiz", table: "tablo_bos", stat: "dogrulanmis_sayi_yok", time: "tarih_eksik", two: "taraf_adi_yok", quote: "cumle_degil", diagram: "diyagram_gecersiz" };
     /* Aynı destede bir özet cümlesi tırnak içinde Margaret Hamilton'a
        atfedilmişti. Söz kaynak metninde harfi harfine geçmiyorsa kişiye
@@ -3041,7 +3081,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     /* Düşen asetatın öncesindeki not son cümlesinde ona köprü kurar ("şimdi
        Armstrong'ın ünlü sözüne bakalım" — o asetat destede yoktu, 14.11.2026);
        asetat düşünce o cümle de düşer. */
-    const slides = devamAc(slides0, lang, kayip);
+    const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - slides0.length));      /* #86: devam yalnız sayfa bütçesi içinde */
     dropRepeats(slides, lang);
     dropEchoes(slides, lang);
     slides.forEach((x: any) => { x.notes = noteFit(x, lang); }); noteEchoes(slides);

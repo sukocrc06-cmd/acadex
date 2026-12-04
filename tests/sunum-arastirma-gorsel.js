@@ -748,7 +748,7 @@ test('ÇEŞİTLİLİK 14.11: her türün en az 3-4 hâli, aynı aile art arda ge
   // aynı destede 5. asetat "birinci taraf / ikinci taraf" ile basıldı: taraf adı yoksa liste
   assert.match(ink, /if \(kind === 'two' && arr\(s\.b\)\.length && arr\(s\.heads\)\.filter\(function \(h\) \{ return \/\\S\/\.test\(String\(h \|\| ''\)\); \}\)\.length < 2\) kind = 'list';/);
   // aynı destede "red pen writing on book" aramasından oje süren kadın fotoğrafı geldi: sorguyla ortak sözcüğü olan öne alınır
-  const G = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['keysOf', 'GORSEL_BOS', 'gorselKok', 'gorselUyar']);
+  const G = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['keysOf', 'GORSEL_BOS', 'gorselKok', 'ULKE', 'YER_EK', 'yerMi', 'gorselOzne', 'gorselUyar']);
   const SQ = G.gorselKok('person holding on red pen while writing on book');
   const uyar = (alt) => G.gorselUyar(SQ, alt);
   assert.equal(uyar('woman putting on nail polish on her finger'), false);
@@ -1051,7 +1051,7 @@ test('CANLI DESTE 25.11 (EV) — ayraç süzgeci, sayı yazımı, olumsuz fotoğ
    sütunundaydı; "Solar's Explosive Growth Rate" aramasına inşaat alanı fotoğrafı geldi. */
 test('CANLI DESTE 25.11 (Solar vs Wind) — plan dili, sütun öznesi, ölçü tablosu, görsel sorgusu', () => {
   const ts = read('supabase/functions/sunum-research/index.ts');
-  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['dilDisi', 'SOYUT', 'gorselSorgu', 'sidesOf', 'BIRIM', 'ikiTablo']);
+  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['dilDisi', 'SOYUT', 'ULKE', 'YER_EK', 'yerMi', 'gorselSorgu', 'sidesOf', 'BIRIM', 'ikiTablo']);
   ['Solarenergie', 'Kostenvergleich', 'Wachstumsrate', 'Comparación de costos'].forEach((x) => assert.equal(R.dilDisi(x, 'en'), true, x + ' İngilizce sayıldı'));
   // canlı plan kümesi: tek sözcük kaçsa da küme bütünüyle atılır
   assert.ok(['Solarenergie', 'Windenergie', 'Kostenvergleich', 'Wachstumsrate', 'Globale Trends'].some((a) => R.dilDisi(a, 'en')));
@@ -1075,7 +1075,7 @@ test('CANLI DESTE 25.11 (Solar vs Wind) — plan dili, sütun öznesi, ölçü t
   assert.equal(R.gorselSorgu('solar deployment growth field'), 'solar field');
   assert.equal(R.gorselSorgu('market growth'), 'market growth', 'sözcük kalmazsa sorgu aynen kalmalı');
   assert.match(ts, /const q = gorselSorgu\(\(h\.q \|\| h\.entity \|\| ""\)\.slice\(0, 80\)\);/);
-  const G = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['keysOf', 'GORSEL_BOS', 'gorselKok', 'gorselUyar']);
+  const G = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['keysOf', 'GORSEL_BOS', 'gorselKok', 'ULKE', 'YER_EK', 'yerMi', 'gorselOzne', 'gorselUyar']);
   assert.equal(G.gorselUyar(G.gorselKok('solar panel farm aerial'), 'An aerial view of a construction site in the middle of a field'), false, '"aerial" tek başına eşleşme sayılıyor');
   assert.match(ts, /no abstract or action words \(growth, deployment, expansion, development, market, cost\)/);
 });
