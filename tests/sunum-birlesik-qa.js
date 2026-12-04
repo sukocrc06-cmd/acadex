@@ -52,8 +52,13 @@ test('U2 onarım anlamı değiştirmez: yalnız size/w/h yazılır; metin, not, 
 });
 
 test('U3 onarım yalnız tıklamayla ve tek bulgu için; yalnız teknik TEXT_OVERFLOW, doğrulanmış yazıyla; toplu onarım yok', () => {
-  assert.equal(ink.split('qaPlan(').length - 1, 1, 'qaPlan yalnız önizle düğmesinden çağrılır');
-  assert.equal(ink.split('qaUygula(').length - 1, 1, 'qaUygula yalnız onayla düğmesinden çağrılır');
+  /* #84 (04.12.2026): kullanıcı kararıyla "Acadia ile tümünü iyileştir" ve yeni destede otomatik güvenli onarım eklendi. Bunlar
+     #84 bloğundadır (imPlan/imUygula; önizleme + onay, ya da dokunulmamış yeni deste) ve tests/sunum-84-motor.js'te sınanır.
+     Bloğun DIŞINDA tek bulgu yolu eskisi gibi tek çağrıdır. */
+  const dis = ink.replace(/  \/\* =+ #84 ACADIA İYİLEŞTİRME MERKEZİ[\s\S]*?\/\* #84 son \*\/\n/, '');
+  assert.ok(dis.length < ink.length, '#84 bloğu bulunamadı');
+  assert.equal(dis.split('qaPlan(').length - 1, 1, 'qaPlan yalnız önizle düğmesinden çağrılır');
+  assert.equal(dis.split('qaUygula(').length - 1, 1, 'qaUygula yalnız onayla düğmesinden çağrılır');
   const tk = fn('qaTikla');
   assert.ok(/if \(t\.hasAttribute\('data-qa-pre'\)\) \{[\s\S]*?p = qaPlan\(x\)/.test(tk) && /if \(t\.hasAttribute\('data-qa-ok'\)\) \{[\s\S]*?var r = qaUygula\(pl\)/.test(tk), 'plan önizle, uygulama onayla düğmesinde');
   const hd = fn('qaHedef');

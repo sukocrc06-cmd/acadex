@@ -4498,6 +4498,7 @@ Object.assign(window.IST_EN, {
   'Var(X) = σ² = Σ (x − μ)²·P(x) ve σ = √σ².': 'Var(X) = σ² = Σ (x − μ)²·P(x), and σ = √σ².'
 });
 window.IST_EN_RICH_TEMPLATES.push(
+  ['Bu çalışmada <b>anakütle</b> hangisidir?', 'Which group is the <b>population of interest</b> in this study?'],
   ['Bir hastalığın nüfusta görülme oranı <b>%{n}</b>. Test hastalarda <b>%{n}</b> oranında pozitif, sağlamlarda da <b>%{n}</b> oranında yanlışlıkla pozitif. Pozitif çıkan biri gerçekten hasta mı?', 'A disease affects <b>{0}%</b> of the population. The test is positive for <b>{1}%</b> of people with the disease and gives a false positive for <b>{2}%</b> of healthy people. If someone tests positive, what is the probability that they have the disease?'],
   ['Bir kargo firmasında paket gecikme oranı <b>%{n}</b>. Bugün <b>{n}</b> paket gönderdin. <b>En az birinin</b> gecikme olasılığı nedir?', 'A delivery company has a package delay rate of <b>{0}%</b>. You sent <b>{1}</b> packages today. What is the probability that <b>at least one</b> is delayed?']
 );
@@ -6113,3 +6114,60 @@ for (const [sourceDecision, englishDecision] of [
     'F = {n}, F<sub>0,05; 2; 12</sub> = {n}, p = ' + sourceP + ' → ' + sourceDecision + '. Ortalamaları eşitle: SSB → 0, F → 0. Yayılımı büyüt: aynı ortalama farkları anlamsızlaşır.',
     'F = {0}, F<sub>0.05; 2; 12</sub> = {1}, p ' + (sourceP === '{n}' ? '= ' : '') + englishP + ' → ' + englishDecision + '. Equal group means give SSB → 0 and F → 0. Greater within-group spread makes the same mean differences less statistically significant.'
   ]);
+
+/* STAT-02: targeted corrections from the all-week semantic review. */
+Object.assign(window.IST_EN, {
+  'Bir ANOVA’da F =': 'In an ANOVA, F =',
+  'Bu hangi gösterimdir?': 'Which probability notation represents this event?',
+  'Modu kaçtır?': 'What is the mode?',
+  'Medyan kaçtır?': 'What is the median?',
+  '🔎 Nis': '🔎 April',
+  '— bir olasılık fonksiyonunda olasılıkların toplamı': '— probabilities in a probability mass function must sum to',
+  'P(X) toplamı {n} olmalı; {n} olamaz.': 'The probabilities P(X = x) must sum to {0}; they cannot sum to {1}.'
+});
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Değerler 2/9, 3/9, 4/9 → hepsi 0 ile 1 arasında ✓. Toplam: (2 + 3 + 4) / 9 = 9/9 = <b>1</b> ✓. Demek ki geçerli bir olasılık fonksiyonudur.', 'The probabilities are 2/9, 3/9 and 4/9, each between 0 and 1. Their sum is (2 + 3 + 4)/9 = 9/9 = <b>1</b>. Therefore, this is a valid probability mass function.'],
+  ['Müdür 50 faturayı inceleyip “<b>bu 50 faturanın</b> ortalama parça maliyeti 78,98 $; en çok fatura 70–79 $ aralığında” diye rapor ediyor.', 'The manager reviews 50 invoices and reports: “The mean part cost in <b>these 50 invoices</b> is $78.98; most invoices fall in the $70–$79 range.”'],
+  ['Müdür 50 faturadan yola çıkarak “<b>atölyemizdeki tüm bakımların</b> ortalama parça maliyeti yaklaşık 79 $’dır” diyor.', 'Based on 50 invoices, the manager estimates that the mean part cost for <b>all repairs in our workshop</b> is about $79.'],
+  ['Aynı dağılım için <b>Var(X)</b> kaçtır? (dört ondalık)', 'For the same distribution, what is <b>Var(X)</b>? (four decimal places)'],
+  ['Bir ANOVA’da F = <b>{n}</b>, sd = ({n}, {n}). Tablodan F<sub>0,05; {n}; {n}</sub> = <b>{n}</b>.', 'For an ANOVA, F = <b>{0}</b> with df = ({1}, {2}). The table gives F<sub>0.05; {3}; {4}</sub> = <b>{5}</b>.'],
+  ['Bir kafenin üç ürününün baz ve cari dönem fiyat ve miktarları yanda.', 'The table shows base-period and current-period prices and quantities for three café products.'],
+  ['Aynı tablo için <b>Laspeyres</b> fiyat indeksi kaçtır? (bir ondalık)', 'Using the same table, what is the <b>Laspeyres price index</b>? (one decimal place)'],
+  ['Aynı tablo için <b>Paasche</b> fiyat indeksi kaçtır? (bir ondalık)', 'Using the same table, what is the <b>Paasche price index</b>? (one decimal place)']
+);
+for (const [month, monthEn] of [['Oca','January'],['Şub','February'],['Mar','March'],['Nis','April'],['May','May'],['Haz','June'],['Tem','July'],['Ağu','August'],['Eyl','September'],['Eki','October'],['Kas','November'],['Ara','December']]) {
+  window.IST_EN[month] = monthEn;
+  window.IST_EN_RICH_TEMPLATES.push(['<b>' + month + '</b> ayında iki şube arasındaki fark kaç müşteridir?', 'What is the difference in customer counts between the two branches in <b>' + monthEn + '</b>?']);
+}
+
+/* STAT-02: complete question sentences whose inline fragments were grammatically misleading. */
+Object.assign(window.IST_EN, {
+  'Bu çalışmada anakütle nedir?': 'What is the population of interest in this study?',
+  'Bu çalışmada anakütle kimdir?': 'Who makes up the population of interest in this study?',
+  'Bu çalışmada anakütle hangisidir?': 'Which group is the population of interest in this study?',
+  'Örneklem ortalaması <b>x̄</b> kaç dolardır? (iki ondalık)': 'What is the sample mean, x̄, in dollars? (two decimal places)',
+  'Bağımsız değişkenin değeri kaç olmalıdır? (iki ondalık)': 'What value should the independent variable x take? (two decimal places)',
+  'α = 0,05’te karar ve yorum nedir?': 'At α = 0.05, what is the decision and its interpretation?',
+  'Açıklık kaçtır?': 'What is the range?',
+  'Aynı tablo için <b>Laspeyres</b> fiyat indeksi kaçtır? (bir ondalık)': 'Using the same table, what is the <b>Laspeyres price index</b>? (one decimal place)',
+  'Aynı tablo için <b>Paasche</b> fiyat indeksi kaçtır? (bir ondalık)': 'Using the same table, what is the <b>Paasche price index</b>? (one decimal place)'
+});
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Aşağıdaki tablolardan hangisi x = 0, 1, 2, 3 için <b>geçerli</b> bir olasılık fonksiyonudur?', 'Which table gives a <b>valid probability mass function</b> for x = 0, 1, 2, 3?'],
+  ['Bir kargo şubesinde 5 dakikalık bir aralıkta <b>hiç müşteri gelmeme</b> olasılığı {n} (Poisson).', 'Under a Poisson model, the probability of no customers arriving at a cargo depot during a 5-minute interval is {0}.'],
+  ['5 dakikada gelen müşteri sayısının <b>varyansı</b> kaçtır? (üç ondalık)', 'What is the variance in the number of customers arriving in 5 minutes? (three decimal places)'],
+  ['Bir atölyede günlük arıza süresi X için E(X) = {n}, Var(X) = {n}. Günlük kayıp maliyeti Y = {n} + {n}X TL.', 'For daily equipment downtime X at a workshop, E(X) = {0} and Var(X) = {1}. The daily loss cost is Y = {2} + {3}X TL.'],
+  ['<b>Var(Y)</b> kaçtır?', 'What is <b>Var(Y)</b>?'],
+  ['<b>E(Y)</b> kaçtır?', 'What is <b>E(Y)</b>?'],
+  ['Bir otobüsün durağa varış süresi X sürekli bir rastgele değişken. <b>P(X = {n} dakika)</b> kaçtır?', 'A bus arrival time X is a continuous random variable. What is <b>P(X = {0} minutes)</b>?'],
+  ['Bir fırına saatte ortalama <b>{n}</b> müşteri geliyor (Poisson). Bir müşteri az önce geldi.', 'Customers arrive at a bakery according to a Poisson process at an average rate of <b>{0} per hour</b>. A customer has just arrived.'],
+  ['Sonraki müşterinin <b>{n} dakika içinde</b> gelme olasılığı kaçtır? (dört ondalık)', 'What is the probability that the next customer arrives within <b>{0} minutes</b>? (four decimal places)'],
+  ['Bu {n} örneklem ortalamasının <b>ortalaması</b> kaçtır? (iki ondalık)', 'What is the mean of these {0} sample means? (two decimal places)'],
+  ['Bir otoyol gişesinden saatte ortalama <b>{n}</b> araç geçiyor (Poisson).', 'Vehicles pass through a highway tollbooth according to a Poisson process at an average rate of <b>{0} per hour</b>.'],
+  ['<b>{n} dakikada tam {n}</b> araç geçme olasılığı kaçtır? (dört ondalık)', 'What is the probability that exactly <b>{1} vehicles pass in {0} minutes</b>? (four decimal places)'],
+  ['L = p(n + 1) konum kuralıyla <b>IQR = Q3 − Q1</b> kaçtır?', 'Using the L = p(n + 1) position rule, what is the <b>interquartile range (IQR = Q3 − Q1)</b>?'],
+  ['n = {n}; σ bilinmiyor; anakütle normal. Ortalama için hangi test?', 'For a normally distributed population with n = {0} and unknown σ, which test should be used to test the mean?'],
+  ['n = {n}, σ geçmiş kayıtlardan biliniyor; ortalama test edilecek. Hangi test?', 'Which test should be used to test the mean when σ is known from historical records and n = {0}?'],
+  ['Aynı veri için <b>kesişim a</b> kaçtır? (iki ondalık)', 'For the same data, what is the <b>y-intercept, a</b>? (two decimal places)'],
+  ['Regresyon denklemi ŷ = {n} + {n}x. Bağımlı değişken için yeni bir gözlem {n} ölçülmüş. Bağımsız değişken kaç olmalıdır? (iki ondalık)', 'The regression equation is ŷ = {0} + {1}x. For a new observation with dependent-variable value {2}, what value of the independent variable x is predicted? (two decimal places)']
+);

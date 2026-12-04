@@ -382,8 +382,10 @@ test('C5 toplu onarım yok: tek düğme tek bulgu, ikinci uygulama bayat, kaynak
   const F = kur({ deck: D.catisma() }), x = bul(F, 'CLAIM_SOURCE_CONFLICT'), T = F.onHedef(x, F.deck), P = F.onYerel(T, F.deck)[0];
   assert.ok(F.onUygula(P, T, F.onOrtam()).before); assert.equal(F.onUygula(P, T, F.onOrtam()).hata, 'bayat');
   assert.doesNotMatch(yorumsuz(B53), /hepsini|tumunu|tümünü|data-on-hepsi|toplu/i);
-  assert.equal((ink.match(/\bonModel\(/g) || []).length, 1, 'onModel yalnız onay tıklamasında çağrılır');
-  assert.equal((ink.match(/\bonUygula\(/g) || []).length, 1, 'onUygula yalnız Uygula tıklamasında çağrılır');
+  const dis = ink.replace(/  \/\* =+ #84 ACADIA İYİLEŞTİRME MERKEZİ[\s\S]*?\/\* #84 son \*\/\n/, '');      /* #84 toplu yol kendi testinde: tests/sunum-84-motor.js */
+  assert.ok(dis.length < ink.length, '#84 bloğu bulunamadı');
+  assert.equal((dis.match(/\bonModel\(/g) || []).length, 1, 'onModel yalnız onay tıklamasında çağrılır');
+  assert.equal((dis.match(/\bonUygula\(/g) || []).length, 1, 'onUygula yalnız Uygula tıklamasında çağrılır');
   const oy = cut(B53, "    if (a('data-on-onay')) {", "    if (S.durum !== 'proposal_ready'"); assert.match(oy, /onModel\(S\.T, deck\)/); assert.doesNotMatch(oy, /forEach|for \(/);
 });
 

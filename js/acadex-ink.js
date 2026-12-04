@@ -11617,14 +11617,17 @@ var SBX = (function () {
     if (!yaziHazirMi() || yaziKuyruk.length) { say('Şablon yazı tipi hazırlanıyor; denetim yazı gelince açılacak.'); yaziSonra(openAudit, 'denetim'); return; }      /* ölçüm doğrulanmış yazıyla (P1) */
     commitEdit();
     if (!auDlg) { auDlg = sxDlg(); auDlg.setAttribute('aria-labelledby', 'axau-t'); LY.appendChild(auDlg); }
-    qaOn = null; qaSon = null; kyAs = null; kyVurgu = null; idOnayAcik = false; onS = null;
+    qaOn = null; qaSon = null; kyAs = null; kyVurgu = null; idOnayAcik = false; onS = null; imS = null;
     var paint = function (odak) { qaBoya(auDlg, odak); };
+    imPaint = function () { if (auDlg && auDlg.open) paint('[data-im]'); };      /* #84 */
     auDlg.onclick = function (e) {
+      var sm = e.target.closest('summary[data-im-adv]'); if (sm) { imAdv = !sm.parentNode.open; return; }      /* #84: katlama durumu boyamada korunur */
       var t = e.target.closest('button'); if (!t) return;
       if (t.hasAttribute('data-au-x')) { auDlg.close(); return; }
       if (t.hasAttribute('data-gq-run')) { gorselQA(); return; }
       if (t.hasAttribute('data-fq-run')) { sonQa(true); return; }      /* #74: yeniden çalıştırma maliyeti düğmede yazar */
       if (t.hasAttribute('data-au-go')) { auDlg.close(); go(+t.getAttribute('data-au-go')); return; }
+      if (imTikla2(t, paint)) return;      /* #84 */
       qaTikla(t, paint);
     };
     idPaint = function () { if (auDlg && auDlg.open) paint(); };      /* #50: zaman uyumsuz kontrol bitince */
@@ -12184,7 +12187,7 @@ var SBX = (function () {
       if (sonuc.durum === 'tamam' && anahtar === fqAnahtar(d)) { d.sonqa = fqOzet(sonuc, anahtar, I); sonuc.kalici = fqKaydet(d); }
       else if (sonuc.durum === 'tamam') { sonuc.bayat = fqFark(p0, fqParca(d)); console.warn('acadex-sunum: son denetim sırasında deste değişti', sonuc.bayat.join(',')); }      /* #77 I-02: hangi girdi değişti (yalnız parça adı) */
     } catch (e) { console.warn('acadex-sunum: son denetim', e && e.message); }
-    finally { if (off && off.parentNode) off.parentNode.removeChild(off); fqKos = null; if (fqPaint) fqPaint(); if (fqYenidenKur === d) { fqYenidenKur = null; fqOtomatik(d, fqOtoTur + 1); } }
+    finally { if (off && off.parentNode) off.parentNode.removeChild(off); fqKos = null; if (!yeniden && typeof imSonQa === 'function') { try { if (imSonQa(d, sonuc, fqOtoTur)) fqYenidenKur = null; } catch (e) { console.warn('acadex-sunum: görsel onarım', e && e.message); } } if (fqPaint) fqPaint(); if (fqYenidenKur === d) { fqYenidenKur = null; fqOtomatik(d, fqOtoTur + 1); } }
   };
   /* basımdan sonra bir kez (yeni deste); ekleme basımı yeniden tetiklemez. Fotoğraflar ve notlar basımdan sonra gelir:
      deste 3 sn boyunca değişmeyince (en çok ~60 sn beklenir) çalışır; aynı görünüm (gorselAnahtar) ikinci kez kendiliğinden gitmez */
@@ -16365,13 +16368,15 @@ var SBX = (function () {
     for (var k in ek) if (!A[k]) A[k] = ek[k];
   };
   var qaBoya = function (dlg, odak) {
-    birlesikSozluk(); kaynakSozluk(); kontrolSozluk(); onarSozluk(); sohbetSozluk();
+    birlesikSozluk(); kaynakSozluk(); kontrolSozluk(); onarSozluk(); sohbetSozluk(); imSozluk();
     var L = qaListe(deck), K = L.kontrol, sp = {}, sec = null, ic = dlg.contains(document.activeElement);
     QA_PRI.forEach(function (p) { sp[p] = 0; }); L.bulgu.forEach(function (x) { sp[x.priority]++; if (x.id === qaSec) sec = x; });
     var gor = L.bulgu.filter(function (x) { return (qaF.src === 'all' || x.sources.indexOf(qaF.src) >= 0) && (qaF.pri === 'all' || x.priority === qaF.pri); });
     var tamam = !L.bulgu.length && QA_KAYNAK.every(function (k) { return K[k].durum === 'passed'; });
     var lst = dlg.querySelector('.qa-list'), y0 = dlg.scrollTop, y1 = lst ? lst.scrollTop : 0;
     dlg.innerHTML = '<div class="sxd-in"><button type="button" class="sxd-x" data-au-x aria-label="Kapat">×</button><span class="sxd-eyb">Acadia · denetçi</span><h3 id="axau-t">Asetat denetimi</h3>' +
+      imBolum(deck, L.bulgu) +      /* #84: İyileştirme Merkezi; teknik ayrıntı aşağıda katlanır */
+      '<details class="im-adv"' + (imAdv ? ' open' : '') + '><summary data-im-adv>Gelişmiş ayrıntılar</summary>' +
       '<p class="sxd-sub">İçerik, teknik ve görsel denetimin bulguları tek listede. Hiçbir düzeltme kendiliğinden yapılmaz: önce önizler, sonra onaylarsın.</p>' +
       (function () { var y = yayinKarar(deck, teknikTazeSonuc(deck)); yayinSozluk(); return '<p class="qa-yayin" data-qa-yayin="' + y.durum + '"><b>' + X(yayinEtiket(y)) + '</b>' + yayinParca(y).map(function (p) { return ' · <span>' + X(p.t) + '</span>' + (p.k ? ' <code>' + X(p.k) + '</code>' : ''); }).join('') + '</p>'; })() +      /* #72 */
       '<div class="qa-ov" data-qa-ov><p class="au-sum' + (tamam ? ' ok' : '') + '"><span>' + deck.slides.length + ' asetat · ' + L.bulgu.length + ' bulgu</span>' +
@@ -16384,6 +16389,8 @@ var SBX = (function () {
       gorselBolum(1) +      /* Phase 5 bölümü: açıklama, gizlilik bildirimi, elle başlatma düğmesi */
       (typeof sonQaBolum === 'function' ? sonQaBolum() : '') +      /* #74: son çok kipli QA (yalnız rapor) */
       kaynakBolum() +      /* #49 (8.1) */
+      (function () { var z = imBas && imBas.d === deck ? imBas.yazim : null; return z && z.saglayici ? '<p class="sxd-sub" data-im-yazim><small>Yazım: ' + X(z.saglayici) + ' · ' + X(z.model || '') + (z.yedek ? ' (yedek)' : '') + (z.ms ? ' · ' + Math.round(z.ms / 1000) + ' sn' : '') + '</small></p>' : ''; })() +      /* #84: üretim ölçümü */
+      '</details>' +
       '<div class="sxd-acts"><button type="button" class="sxd-b" data-au-x>kapat</button></div></div>';
     dlg.scrollTop = y0; var l2 = dlg.querySelector('.qa-list'); if (l2) l2.scrollTop = y1;
     Array.prototype.forEach.call(dlg.querySelectorAll('.qa-pv .sx-thv'), fitInto);
@@ -16418,7 +16425,217 @@ var SBX = (function () {
     return false;
   };
 
+
   /* ---------- Acadia: kurgu masası (outline first) ---------- */
+  /* ===================== #84 ACADIA İYİLEŞTİRME MERKEZİ + OTOMATİK ONARIM (04.12.2026) =====================
+     Denetim penceresinin üstü: genel durum, aile aile birleştirilmiş dostça sorunlar, "Acadia ile tümünü iyileştir", tekil
+     iyileştirme, önizle/uygula, tek adım geri al. Teknik liste, süzgeç, kodlar ve son QA ayrıntısı "Gelişmiş ayrıntılar"da.
+     Onarım planı imPlan: (1) deterministik: teknik TEXT_OVERFLOW → qaPlan (sığdırma), son QA AI_IMAGE_IRRELEVANT → asetatta
+     tek künyeli stok fotoğrafsa künyesiyle kaldırılır; (2) anlamsal: ON_MODELE kodları → #53 onIstek gövdeleri TEK 'toplu_onar'
+     isteğinde (≤ IM_MAX_IS; sunucu Gemini, olmazsa Groq bir kez). Her model önerisi onSema + onDenetle'den geçer (yeni sayı/atıf/
+     adres/olumsuzluk → düşer); fact_revision (tek kaynak seçimi) ve insufficient_evidence otomatik uygulanmaz. (3) geri kalan
+     "elle" diye açıkça söylenir; sahte düğme yok. Uygulama imUygula: her madde uygulama anında yeniden hedeflenir (onHedef, bayat
+     → atla), hepsi TEK undo adımı. Ardından yerel QA bir kez yeniden koşar; döngü yok.
+     Yeni deste (imOtoBasla, printDeck sonrası): kullanıcı dokunmadıysa (undo yığını basımdan beri aynı) plan önizlemesiz uygulanır;
+     belge/kart parçası taşıyan iş otomatik gönderilmez. Son QA bitince (imSonQa) yalnız deterministik görsel onarım, değişiklik
+     olduysa son QA bir kez yeniden kurulur (fqOtomatik tur sınırı ≤2). Elle düzenlenmiş destede her şey önizleme + onayla. */
+  var IM_MAX_IS = 8, IM_MS = 60000, imS = null, imAdv = false, imRapor = typeof WeakMap === 'function' ? new WeakMap() : null, imBas = null;
+  var IM_AILE = [
+    ['eksik', /^(SECTION_DROPPED|CONTENT_DROPPED|SECTIONS_MERGED|REQUESTED_VISUAL_MISSING|REQUIRED_DATA_MISSING|INPUT_VALUE_MISSING|PROMISED_VALUE_MISSING|MATRIX_CELLS_EMPTY|REQUESTED_SOURCE_MISSING|DATA_TABLE_INCOMPLETE)$/, 'İstediğin bölüm, grafik ya da tablo sunumda eksik ya da yarım.'],
+    ['sayim', /^SLIDE_COUNT_/, 'Asetat sayısı istediğinden farklı.'],
+    ['tasma', /^(TEXT_OVERFLOW|AI_TEXT_OVERFLOW|FONT_AT_MIN|AI_OVERLAP|SMALL_TEXT|AI_REFS_UNREADABLE)$/, 'Bazı yazılar kutusuna sığmıyor ya da okunamayacak kadar küçük.'],
+    ['gorsel', /^(AI_IMAGE_IRRELEVANT|DUPLICATE_IMAGE)$/, 'Bir fotoğraf konuyla ilgisiz ya da yinelenmiş görünüyor.'],
+    ['gorunum', /^(AI_LOW_CONTRAST|LOW_CONTRAST|AI_WEAK_HIERARCHY|HIERARCHY_INVERTED|TITLE_SIZE_DRIFT|REPEATED_LAYOUT|AI_)/, 'Görünümde iyileştirilebilecek yerler var (kontrast, hiyerarşi, düzen tekrarı).'],
+    ['iddia', /^(CLAIM_|KONTROL_|SOURCE_|SAFETY_)/, 'Bazı iddialar kaynaklarla tam örtüşmüyor ya da doğrulanamadı.'],
+    ['atif', /^(CITATION_|SYNTHETIC_CITED|USER_DATA_CITED)/, 'Atıflar kaynakçayla ya da verinin kökeniyle uyuşmuyor.'],
+    ['sayi', /^(CALCULATION_MISMATCH|VALUE_STATUS_CHANGED|SERIES_|UNIT_CHANGED|PERIOD_CHANGED|METRIC_|CUMULATIVE_AS_ANNUAL|AMBIGUOUS_NUMBER|UNSUPPORTED_NUMERIC_CLAIM|VISUAL_DATA_MISMATCH|AXIS_UNIT_MISSING|MIXED_UNIT_AXIS|ZERO_FOR_MISSING|GEO_MISMATCH|CLAIM_SCOPE_TOO_BROAD)/, 'Bazı sayılar, birimler ya da dönemler tutarsız.'],
+    ['metin', /^(LONG_BULLETS|THIN_SLIDE|DUPLICATE_TITLE|DUPLICATE_SLIDE|GENERIC_TITLE|TITLE_ECHO|FILLER_TEXT|OPENING_OFF_TOPIC|CONCLUSION_)/, 'Bazı asetatların metni zayıf, uzun ya da yinelenmiş.'],
+    ['not', /^NOTES_/, 'Konuşmacı notlarında düzeltilecek yerler var.']
+  ];
+  var IM_DURUM_TR = { ready: 'Sunum hazır görünüyor.', ready_warn: 'Sunum hazır; birkaç küçük iyileştirme yapılabilir.', needs_review: 'Paylaşmadan önce gözden geçirmen gereken noktalar var.',
+    not_ready: 'Sunumda düzeltilmesi gereken önemli sorunlar var.', not_checked: 'Denetim henüz tamamlanmadı.' };
+  var imAile = function (kod) { for (var i = 0; i < IM_AILE.length; i++) if (IM_AILE[i][1].test(kod)) return IM_AILE[i]; return null; };
+  /* bulgular → aile grupları (aynı aile tek satır, asetat numaraları birleşir) */
+  var imGrup = function (L) {
+    var G = {}, sira = [];
+    L.forEach(function (x) { var a = imAile(x.code), k = a ? a[0] : 'diger:' + x.code;
+      if (!G[k]) { G[k] = { k: k, t: a ? a[2] : x.message, x: [], as: [], pri: x.priority }; sira.push(k); }
+      var g = G[k]; g.x.push(x); if (x.slideIndex != null && g.as.indexOf(x.slideIndex + 1) < 0) g.as.push(x.slideIndex + 1);
+      if (QA_PRI.indexOf(x.priority) < QA_PRI.indexOf(g.pri)) g.pri = x.priority; });
+    return sira.map(function (k) { G[k].as.sort(function (a, b) { return a - b; }); return G[k]; }).sort(function (a, b) { return QA_PRI.indexOf(a.pri) - QA_PRI.indexOf(b.pri); });
+  };
+  /* asetatta yalnız bir künyeli stok fotoğraf varsa onu (künyesiyle) kaldırma işi; belirsizse yok */
+  var imFoto = function (d, x) {
+    var s = x.slideIndex != null && d.slides[x.slideIndex]; if (!s || kyYapi(s)) return null;
+    var F = arr(s.els).filter(function (e) { return e && e.type === 'img' && e.creditId; }); if (F.length !== 1) return null;
+    return { tur: 'foto', x: x, sid: s.id, elId: String(F[0].id) };
+  };
+  /* plan: {oto:[iş], model:[iş], elle:[bulgu]}; iş = {tur:'boyut'|'foto'|'model', x, ...} */
+  var imPlan = function (d, L, ozelYok) {
+    var P = { oto: [], model: [], elle: [], ozel: 0 }, el = {};
+    L.forEach(function (x) {
+      var p = null;
+      try {
+        if (x.code === 'TEXT_OVERFLOW' && x.repairable) { var q = qaPlan(x); if (q.ok) p = { tur: 'boyut', x: x, plan: q }; }
+        else if (x.code === 'AI_IMAGE_IRRELEVANT') p = imFoto(d, x);
+        else if (ON_MODELE[x.code] && P.model.length < IM_MAX_IS && !onKapali) {
+          var T = onHedef(x, d);
+          if (!T.yok && !T.not && T.elId && !el[T.as + '|' + T.elId]) { var I = onIstek(T, d);
+            if (I.sigar && !(ozelYok && I.ozel)) { el[T.as + '|' + T.elId] = 1; p = { tur: 'model', x: x, T: T, I: I }; } else if (I.ozel) P.ozel++; }
+        }
+      } catch (e) { console.warn('acadex-sunum: iyileştirme planı', e && e.message); p = null; }
+      if (!p) P.elle.push(x); else (p.tur === 'model' ? P.model : P.oto).push(p);
+    });
+    return P;
+  };
+  /* tek 'toplu_onar' isteği; dönen her öneri istemcide yeniden sınanır. Döner {durum, saglayici?} ve işlere P/red yazar */
+  var imModel = function (P, d, cagir) {
+    if (!P.model.length) return Promise.resolve({ durum: 'bos' });
+    var gv = { action: 'toplu_onar', v: 1, dil: onDil(d) ? 'en' : 'tr', isler: P.model.map(function (m) { var g = Object.assign({}, m.I.govde); delete g.action; delete g.v; delete g.dil; return g; }) };
+    var bitti = typeof fqIsBas === 'function' ? fqIsBas(d) : function () {};      /* otomatik son QA bu iş bitmeden girdi almaz */
+    return Promise.resolve().then(function () { return (cagir || fn)('sunum-research', gv, IM_MS); }).then(function (y) {
+      bitti(); if (!y || y.durum !== 'tamam') { if (y && y.durum === 'kapali') onKapali = true; return { durum: y ? y.durum : 'hata' }; }
+      arr(y.oneriler).forEach(function (o) { var m = P.model[o && o.i]; if (!m) return; if (!o.oneri) { m.red = o.hata || 'yanit'; return; }
+        var Q = onSema(o.oneri, m.T, m.I.govde); if (!Q) { m.red = 'yanit'; return; } Q.motor = y.saglayici || 'model';
+        if (Q.tur === 'insufficient_evidence') { m.red = 'kanit'; return; } if (Q.secimGerek) { m.red = 'secim'; return; }
+        var v = onDenetle(Q, m.T, d); if (v) { m.red = v; return; } m.P = Q; });
+      return { durum: 'tamam', saglayici: y.saglayici || '' };
+    }, function (err) { bitti(); return { durum: /zaman|timeout|abort/i.test(String(err && err.message)) ? 'zaman' : 'hata' }; });
+  };
+  /* uygulama: tek undo adımı; her madde o anki durumda yeniden doğrulanır */
+  var imUygula = function (P, d) {
+    if (deck !== d) return { hata: 'deste' };
+    var before = snap(), n0 = undoS.length, sonuc = { yapilan: [], atlanan: 0 };
+    var O = Object.assign(onOrtam(), { gecmis: function () {} });
+    var tek = function (is) {
+      var L = qaListe(d).bulgu, x = L.filter(function (z) { return z.id === is.x.id; })[0];
+      if (is.tur === 'boyut') { if (!x) return false; var q = qaPlan(x); if (!q.ok) return false; var r = qaUygula(q); if (!r.before) return false; if (undoS[undoS.length - 1] === r.before) undoS.pop(); return 'Asetat ' + (q.i + 1) + ': yazı kutusuna sığdırıldı'; }
+      if (is.tur === 'foto') { var s = d.slides.filter(function (z) { return z.id === is.sid; })[0], o = s && arr(s.els).filter(function (e) { return String(e.id) === is.elId; })[0]; if (!o) return false;
+        var kd = kunyesi(s, o); s.els.splice(s.els.indexOf(o), 1); if (kd) s.els.splice(s.els.indexOf(kd), 1); return 'Asetat ' + (d.slides.indexOf(s) + 1) + ': konuyla ilgisiz fotoğraf kaldırıldı'; }
+      if (!is.P || !x) return false;
+      var T = onHedef(x, d); if (T.yok || T.elId !== is.T.elId || T.metinHash !== is.T.metinHash) return false;
+      var u = onUygula(is.P, T, O); return u.before ? 'Asetat ' + (T.as + 1) + ': ' + (is.x.code.indexOf('KONTROL_') === 0 || is.x.code.indexOf('CLAIM_') === 0 || is.x.code.indexOf('SOURCE_') === 0 ? 'iddia kaynakla uyumlu yazıldı' : 'metin düzeltildi') : false;
+    };
+    P.oto.concat(P.model).forEach(function (is) { var t = false; try { t = tek(is); } catch (e) { console.warn('acadex-sunum: iyileştirme', e && e.message); t = false; } if (t) sonuc.yapilan.push(t); else sonuc.atlanan++; });
+    undoS.length = Math.min(undoS.length, n0);
+    if (!sonuc.yapilan.length) return sonuc;
+    undoS.push(before); if (undoS.length > 60) undoS.shift(); redoS = []; paintHist(); renderAll(); dirty(); paintKalite();
+    sonuc.before = before; sonuc.kalan = qaListe(d).bulgu.length;      /* yerel QA bir kez yeniden; döngü yok */
+    return sonuc;
+  };
+  /* ---- otomatik: yeni deste ---- */
+  var imDokunulmadi = function (d) { return imBas && imBas.d === d && deck === d && undoS[undoS.length - 1] === imBas.top && undoS.length === imBas.n; };
+  var imKaydet = function (d, r, ek) { if (!imRapor || !r || !r.yapilan.length) return; var o = imRapor.get(d) || { yapilan: [], before: null }; o.yapilan = o.yapilan.concat(r.yapilan); o.before = r.before; if (ek) o.not = ek; imRapor.set(d, o); };
+  var imOtoBasla = function (d) {
+    imBas = { d: d, n: undoS.length, top: undoS[undoS.length - 1], yazim: plotMeta && plotMeta.engine && plotMeta.engine.yazim || null };      /* yazım ölçümü yalnız bellekte (kayda girmez) */
+    setTimeout(function () {
+      if (!imDokunulmadi(d)) return;
+      var P = imPlan(d, qaListe(d).bulgu, true);
+      if (!P.oto.length && !P.model.length) return;
+      imModel(P, d).then(function (m) {
+        if (!imDokunulmadi(d)) return;      /* bu sırada kullanıcı düzenlediyse hiçbir şey otomatik uygulanmaz */
+        var r = imUygula(P, d); imKaydet(d, r, m.durum !== 'tamam' && m.durum !== 'bos' ? 'Acadia önerisi alınamadı (' + m.durum + '); yalnız güvenli yerel düzeltmeler yapıldı.' : '');
+        if (r.before) { imBas.n = undoS.length; imBas.top = undoS[undoS.length - 1]; say('Acadia ' + r.yapilan.length + ' iyileştirme yaptı.', undo); }
+        if (imPaint) imPaint();
+      });
+    }, 1200);
+  };
+  /* son QA bittiğinde: yalnız deterministik görsel onarım (yeni model çağrısı yok); değiştiyse son QA bir kez daha */
+  var imSonQa = function (d, sonuc, tur) {
+    if (!sonuc || sonuc.durum !== 'tamam' || !imDokunulmadi(d)) return false;
+    var P = imPlan(d, qaListe(d).bulgu.filter(function (x) { return x.code === 'AI_IMAGE_IRRELEVANT' || (x.code === 'TEXT_OVERFLOW' && x.repairable); }), true); P.model = [];
+    if (!P.oto.length) return false;
+    var r = imUygula(P, d); if (!r.before) return false;
+    imKaydet(d, r); imBas.n = undoS.length; imBas.top = undoS[undoS.length - 1];
+    if (tur < 2) fqOtomatik(d, tur + 1); return true;
+  };
+  /* ---- kaynak/iddia özeti: destekli · doğrulanamadı · çelişki (yalnız güncel #50 kontrolü sayılır) ---- */
+  var imKanit = function (d) {
+    var reg = kyKayit(d), o = { destek: 0, kismen: 0, dogrulanamadi: 0, celiski: 0, bakilmadi: 0 };
+    arr(d.slides).forEach(function (s) { arr(s.els).forEach(function (e) { arr(e && e.iddia).forEach(function (r) { if (r.bayat) return;
+      var k = r.kontrol && idGuncel(r, reg) ? r.kontrol.durum : null;
+      if (k === 'supported') o.destek++; else if (k === 'partially_supported') o.kismen++; else if (k === 'contradicted') o.celiski++; else if (k === 'unsupported' || k === 'unverified') o.dogrulanamadi++; else o.bakilmadi++; }); }); });
+    return o;
+  };
+  var imPaint = null;
+  var imDug = function (a, t, pri, dis) { return '<button type="button" class="sxd-b sm' + (pri ? ' pri' : '') + '" ' + a + (dis ? ' disabled' : '') + '>' + t + '</button>'; };
+  var imBolum = function (d, L) {
+    var y = yayinKarar(d, teknikTazeSonuc(d)), G = imGrup(L), Pt = imPlan(d, L, false), dz = {};
+    Pt.oto.concat(Pt.model).forEach(function (p) { var a = imAile(p.x.code); dz[a ? a[0] : 'diger:' + p.x.code] = 1; });
+    var h = '<section class="im" data-im data-im-durum="' + X(y.durum) + '"><p class="im-st"><b>' + X(IM_DURUM_TR[y.durum] || IM_DURUM_TR.not_checked) + '</b> <small>' + d.slides.length + ' asetat</small></p>';
+    var R = imRapor && imRapor.get(d);
+    if (R && R.yapilan.length) h += '<div class="im-oto" data-im-oto><p><b>Acadia teslimden önce şunları düzeltti:</b></p><ul>' + R.yapilan.slice(0, 8).map(function (t) { return '<li>' + X(t) + '</li>'; }).join('') + '</ul>' +
+      (R.not ? '<p><small>' + X(R.not) + '</small></p>' : '') + (undoS[undoS.length - 1] === R.before ? imDug('data-im-otogeri', 'hepsini geri al') : '') + '</div>';
+    var fq = typeof fqTaze === 'function' ? fqTaze(d) : null;
+    if (fq && fq.durum && fq.durum !== 'tamam') h += '<p class="qa-no" data-im-fq>Görsel denetim bu kez yapılamadı; görünüm yalnız yerel kurallarla denetlendi.</p>';
+    if (!G.length) h += '<p class="im-ok" data-im-yok>Düzeltilecek bir sorun bulunmadı.</p>';
+    else h += '<ul class="im-l">' + G.map(function (g) {
+      var var_ = !!dz[g.k], on = qaOneri(g.x[0].code);
+      return '<li data-im-aile="' + X(g.k) + '" class="p-' + g.pri + '"><b>' + X(g.t) + '</b>' + (g.as.length ? ' <small><span>asetat</span> ' + g.as.slice(0, 8).join(' · ') + '</small>' : '') +
+        (var_ ? ' ' + imDug('data-im-tek="' + X(g.k) + '"', 'Acadia ile düzelt') : '<br><small class="im-elle" data-im-elle><span>Otomatik düzeltme yok:</span> <span>' + X(on) + '</span></small>') + '</li>'; }).join('') + '</ul>';
+    var kz = imKanit(d), top = kz.destek + kz.kismen + kz.dogrulanamadi + kz.celiski;
+    if (top + kz.bakilmadi) h += '<p class="im-kz" data-im-kanit><small>İddialar:</small> <span>' + kz.destek + ' destekli</span> · <span>' + kz.kismen + ' kısmen</span> · <span>' + kz.dogrulanamadi + ' doğrulanamadı</span> · <span>' + kz.celiski + ' çelişkili</span>' +
+      (kz.bakilmadi ? ' · <span>' + kz.bakilmadi + ' bakılmadı</span>' : '') + ' <small>(doğrulanamamak yanlış demek değildir)</small> ' + imDug('data-im-kaynak', 'kaynakları aç') + '</p>';
+    if (Pt.oto.length + Pt.model.length) h += '<div class="sxd-acts">' + imDug('data-im-hepsi', 'Acadia ile tümünü iyileştir', true, imS && imS.durum === 'model') + '</div>';
+    if (imS) h += imOnizle(d);
+    return h + '</section>';
+  };
+  var imOnizle = function (d) {
+    var S = imS, P = S.P;
+    if (S.durum === 'model') return '<p class="im-pv" data-im-bekle>Acadia öneri hazırlıyor…</p>';
+    if (S.durum === 'onay') return '<div class="im-pv" data-im-onay><p>' + P.model.length + ' madde için Acadia önerisi gerekiyor. Bu maddelerin asetat metni, ilgili bulgu ve kaynak parçaları yapay zekâ hizmetine (Gemini, olmazsa Groq) tek istekte gönderilir.</p>' +
+      (P.oto.length ? '<p><small>' + P.oto.length + ' güvenli yerel düzeltme ağ olmadan yapılır.</small></p>' : '') + '<div class="sxd-acts">' + imDug('data-im-gonder', 'onayla ve öneri al', true) + (P.oto.length ? imDug('data-im-yerel', 'yalnız yerel düzeltmeler') : '') + imDug('data-im-vazgec', 'vazgeç') + '</div></div>';
+    if (S.durum === 'sonuc') return '<div class="im-pv" data-im-sonuc>' + (S.r.yapilan.length ? '<p><b>' + S.r.yapilan.length + ' iyileştirme uygulandı.</b></p><ul>' + S.r.yapilan.map(function (t) { return '<li>' + X(t) + '</li>'; }).join('') + '</ul>' : '<p>Hiçbir değişiklik uygulanmadı.</p>') +
+      (S.r.atlanan ? '<p><small>' + S.r.atlanan + ' madde güvenlik denetiminden geçmediği ya da sunum değiştiği için atlandı.</small></p>' : '') + (S.r.before && undoS[undoS.length - 1] === S.r.before ? '<div class="sxd-acts">' + imDug('data-im-geri', 'geri al') + '</div>' : '') + '</div>';
+    var sat = [], reg = kyKayit(d);
+    P.oto.forEach(function (p) { sat.push('<li data-im-is="' + p.tur + '"><b>Asetat ' + (p.tur === 'boyut' ? p.plan.i + 1 : p.x.slideIndex + 1) + '</b> · ' + (p.tur === 'boyut' ? 'yazı boyutu: ' + p.plan.degis.map(function (g) { return g.once.size + ' → ' + g.sonra.size; }).join(', ') : 'konuyla ilgisiz fotoğraf kaldırılır') + '</li>'); });
+    P.model.forEach(function (m) { if (!m.P) { sat.push('<li data-im-is="red"><b>Asetat ' + (m.T.as + 1) + '</b> · <small>' + X(m.red === 'secim' ? 'Kaynaklar farklı değer veriyor; seçimi tek tek düzeltmeden yapmalısın.' : m.red === 'kanit' ? 'Kanıt yetersiz; metin değişmez.' : 'Öneri güvenlik denetiminden geçmedi; değişmez.') + '</small></li>'); return; }
+      var s = d.slides[m.T.as], e = onEl(s, m.T.elId); sat.push('<li data-im-is="model"><b>Asetat ' + (m.T.as + 1) + '</b><div class="on-fark">' + onFark(e ? e.text : '', m.P.hedefler[0].replacement_text) + '</div>' + onParcaHTML(m.P, reg) + '</li>'); });
+    var uyg = P.oto.length + P.model.filter(function (m) { return m.P; }).length;
+    return '<div class="im-pv" data-im-pv><p><b>Önizleme</b> <small>(' + (S.mdurum && S.mdurum !== 'tamam' && S.mdurum !== 'bos' ? 'Acadia önerisi alınamadı: ' + X(S.mdurum) + '; ' : '') + 'sayı, kaynak ya da atıf eklenmez; tek adımda geri alınabilir)</small></p><ul class="im-l">' + sat.join('') + '</ul>' +
+      '<div class="sxd-acts">' + imDug('data-im-uygula', 'uygula', true, !uyg) + imDug('data-im-vazgec', 'vazgeç') + '</div></div>';
+  };
+  var imTikla = function (t, paint) {
+    var a = function (k) { return t.hasAttribute(k); };
+    if (a('data-im-hepsi') || a('data-im-tek')) {
+      var L = qaListe(deck).bulgu, k = t.getAttribute('data-im-tek');
+      if (k) L = L.filter(function (x) { var f = imAile(x.code); return (f ? f[0] : 'diger:' + x.code) === k; });
+      var P = imPlan(deck, L, false); imS = { P: P, durum: P.model.length ? 'onay' : 'pv' }; paint('[data-im] [data-im-gonder], [data-im] [data-im-uygula]'); return true;
+    }
+    if (!imS) return false;
+    if (a('data-im-vazgec')) { imS = null; paint('[data-im]'); return true; }
+    if (a('data-im-yerel')) { imS.P.model = []; imS.durum = 'pv'; paint('[data-im-uygula]'); return true; }
+    if (a('data-im-gonder')) { var S = imS; S.durum = 'model'; paint('[data-im]');
+      imModel(S.P, deck).then(function (m) { if (imS !== S) return; S.mdurum = m.durum; S.durum = 'pv'; if (imPaint) imPaint(); }); return true; }
+    if (a('data-im-uygula')) { var r = imUygula(imS.P, deck); imS = { durum: 'sonuc', r: r }; if (r.before) say('Acadia ' + r.yapilan.length + ' iyileştirme uyguladı.', undo); paint('[data-im]'); return true; }
+    if (a('data-im-geri')) { if (imS.r && imS.r.before && undoS[undoS.length - 1] === imS.r.before) undo(); imS = null; paint('[data-im]'); return true; }
+    return false;
+  };
+  var imTikla2 = function (t, paint) {      /* imS yokken de çalışan düğmeler */
+    if (t.hasAttribute('data-im-otogeri')) { var R = imRapor && imRapor.get(deck); if (R && undoS[undoS.length - 1] === R.before) { undo(); imRapor.delete(deck); } paint('[data-im]'); return true; }
+    if (t.hasAttribute('data-im-kaynak')) { imAdv = true; paint('[data-ky]'); return true; }
+    return imTikla(t, paint);
+  };
+  var imSozluk = function () {
+    var A = window.AX_EN && window.AX_EN.t; if (!A || A['Acadia ile tümünü iyileştir']) return;
+    var ek = { 'Acadia ile tümünü iyileştir': 'Improve everything with Acadia', 'Acadia ile düzelt': 'Fix with Acadia', 'Gelişmiş ayrıntılar': 'Advanced details', 'Acadia · iyileştirme merkezi': 'Acadia · improvement centre', 'Sunumun durumu': 'Presentation status',
+      'Sunum hazır görünüyor.': 'The presentation looks ready.', 'Sunum hazır; birkaç küçük iyileştirme yapılabilir.': 'The presentation is ready; a few small improvements are possible.', 'Paylaşmadan önce gözden geçirmen gereken noktalar var.': 'There are points to review before sharing.',
+      'Sunumda düzeltilmesi gereken önemli sorunlar var.': 'The presentation has important problems to fix.', 'Denetim henüz tamamlanmadı.': 'The check has not finished yet.', 'Düzeltilecek bir sorun bulunmadı.': 'No problems to fix were found.',
+      'Acadia teslimden önce şunları düzeltti:': 'Acadia fixed these before delivery:', 'hepsini geri al': 'undo all', 'kaynakları aç': 'open sources', 'İddialar:': 'Claims:', '(doğrulanamamak yanlış demek değildir)': '(unverifiable does not mean false)',
+      'Görsel denetim bu kez yapılamadı; görünüm yalnız yerel kurallarla denetlendi.': 'The visual check could not run this time; the layout was checked by local rules only.', 'Acadia öneri hazırlıyor…': 'Acadia is preparing proposals…',
+      'onayla ve öneri al': 'approve and get proposals', 'yalnız yerel düzeltmeler': 'local fixes only', 'uygula': 'apply', 'Önizleme': 'Preview', 'Hiçbir değişiklik uygulanmadı.': 'No change was applied.', 'Kanıt yetersiz; metin değişmez.': 'Evidence is insufficient; the text does not change.',
+      'Öneri güvenlik denetiminden geçmedi; değişmez.': 'The proposal failed the safety check; nothing changes.', 'Kaynaklar farklı değer veriyor; seçimi tek tek düzeltmeden yapmalısın.': 'Sources give different values; make that choice in the single fix.',
+      'konuyla ilgisiz fotoğraf kaldırılır': 'the off-topic photo is removed', '{#} asetat': '{#} slides', 'asetat': 'slide', 'Otomatik düzeltme yok:': 'No automatic fix:', '{#} destekli': '{#} supported', '{#} kısmen': '{#} partly',
+      '{#} doğrulanamadı': '{#} unverifiable', '{#} çelişkili': '{#} contradicted', '{#} bakılmadı': '{#} not checked', '{#} iyileştirme uygulandı.': '{#} improvements applied.', 'Asetat {#}': 'Slide {#}', 'yazı boyutu:': 'font size:',
+      '{#} madde için Acadia önerisi gerekiyor. Bu maddelerin asetat metni, ilgili bulgu ve kaynak parçaları yapay zekâ hizmetine (Gemini, olmazsa Groq) tek istekte gönderilir.': '{#} items need an Acadia proposal. Their slide text, the related finding and source passages are sent to the AI service (Gemini, otherwise Groq) in one request.',
+      '{#} güvenli yerel düzeltme ağ olmadan yapılır.': '{#} safe local fixes are made without the network.', '{#} madde güvenlik denetiminden geçmediği ya da sunum değiştiği için atlandı.': '{#} items were skipped because they failed the safety check or the presentation changed.',
+      'sayı, kaynak ya da atıf eklenmez; tek adımda geri alınabilir': 'no number, source or citation is added; undo in one step', 'Yazım:': 'Writing:', 'yedek': 'fallback' };
+    IM_AILE.forEach(function (a, i) { ek[a[2]] = ['A requested section, chart or table is missing or incomplete.', 'The slide count differs from what you asked.', 'Some text does not fit its box or is too small to read.', 'A photo looks off-topic or repeated.',
+      'The look can be improved (contrast, hierarchy, repeated layouts).', 'Some claims do not fully match the sources or could not be verified.', 'Citations do not match the references or the origin of the data.', 'Some numbers, units or periods are inconsistent.',
+      'Some slides have weak, long or repeated text.', 'The speaker notes need fixes.'][i]; });
+    for (var k in ek) if (!A[k]) A[k] = ek[k];
+  };
+  /* #84 son */
   /* ---------- sunum dili: kilit ---------- */
   var plotLang = function () { var r = document.querySelector('[data-plotdlg] input[name=pl-lang]:checked'); return r ? r.value : 'tr'; };
   /* KONU DİLİ (28.10.2026, test raporu R84): İngilizce yazılan konuya Türkçe sunum
@@ -16836,6 +17053,7 @@ var SBX = (function () {
       else if (k === 'two' && b.length >= 2 && arr(x.heads).map(txt).filter(function (h) { return /[A-Za-zÇĞİÖŞÜçğıöşü0-9]/.test(h); }).length >= 2) { s.k = 'two'; s.heads = arr(x.heads).map(txt); s.split = +x.split || 0; }   /* taraf adı yoksa "birinci taraf / ikinci taraf" yer tutucusu basılıyordu (canlı deste 14.11.2026) */
       else if (k === 'time' && b.length >= 3) { s.k = 'time'; s.b = b.slice(0, 4); s.pv = pvB.slice(0, 4); }
       else if (k === 'quote' && b.length) { s.k = 'quote'; s.b = [b[0]]; s.pv = pvB.slice(0, 1); }
+      if (x.tasarim) s.tz = String(x.tasarim).slice(0, 12); if (x.rol) s.rol = String(x.rol).slice(0, 16);      /* #84: modelin tasarım/rol önerisi; DZ doğrular */
       return s;
     });
     return { title: txt(d.title), items: items, sources: arr(d.sources), check: d.check || null, cover: d.cover_image || null, engine: d.engine || null, belge: d.belge && typeof d.belge === 'object' ? d.belge : null };
@@ -17558,6 +17776,7 @@ var SBX = (function () {
         basiliyor = false; bs.forEach(function (b, i) { b.disabled = false; b.textContent = eski[i]; });
         if (no !== basNo || deck !== d0) return;
         printDeck(mode, kalan);
+        if (mode !== 'append' && typeof imOtoBasla === 'function') imOtoBasla(deck);      /* #84: teslimden önce güvenli onarım */
         if (mode !== 'append' && typeof fqOtomatik === 'function') fqOtomatik(deck);      /* #74: bitmiş desteye bir kez son QA */
         if (!r.ok) yaziTipiUyar();
       });
@@ -17844,7 +18063,8 @@ var SBX = (function () {
       };
       var yapisal = function (kind) { return /^(cover|end|refs)$/.test(kind); };
       /* #83: algılanan görsel grup (GORUNUM → kaba aile); bento ve kart çeşitleri aynı gruptur */
-      var GRUP_G = { 'kart-kolon': 'kart', 'kart-satir': 'kart', 'kart-izgara': 'kart', 'kart-bento': 'kart' };      /* bölünmüş (sol başlık kolonu) ayrı görünümdür */
+      var GRUP_G = { 'kart-kolon': 'kart', 'kart-satir': 'kart', 'kart-izgara': 'kart', 'kart-bento': 'kart' };
+      var TZ_GOR = { cards: [1, 5, 4], icons: [4, 5], bento: [11, 3], columns: [7], process: [12, 8], list: [0, 2, 9] }, TZ_DUZ = { 'metin-satir': 1, 'bolunmus': 1 };      /* #84 */      /* bölünmüş (sol başlık kolonu) ayrı görünümdür */
       // son gövde asetatı mı (kapak/kapanış/kaynakça hariç); test düzenekleri s.son verebilir
       var sonGovde = function (s) { if (s && s.son) return true; if (typeof strips === 'undefined' || !arr(strips).length) return false; for (var i = strips.length - 1; i >= 0; i--) { if (!yapisal(strips[i].k)) return strips[i] === s; } return false; };
       var sec = function (s, kind) {
@@ -17873,6 +18093,16 @@ var SBX = (function () {
           var alt = sc.filter(function (x) { return gG(x.g) !== son2[0] && x.U >= 0.75 && x.U >= sc[0].U - 0.25 && x.O === 0 && x.R === 1 && x.P >= sc[0].P; })[0];
           if (alt) { sc.splice(sc.indexOf(alt), 1); sc.unshift(alt); vSay.ucluOnlendi = (vSay.ucluOnlendi || 0) + 1; }
         }
+        /* #84 (B) ETKİN DÜZEN. (1) Modelin tasarım önerisi (s.tz: cards/icons/bento/columns/process/list → çeşit numaraları TZ_GOR) bir ÖNERİDİR: o çeşitteki
+           aday ancak içeriğe uygunsa (U ≥ 0,75), taşmıyorsa (O 0), okunursa (R 1) ve yazısı eşiğin altına düşmüyorsa öne alınır;
+           yoksa yerleşim motorunun kendi kazananı kalır. (2) Görsel ritim: son iki gövde asetatı düz metin (satır/bölünmüş) ve
+           kazanan da düz metinse, aynı ölçütleri geçen düz-olmayan aday (kart, kolon, süreç, bento…) seçilir. Uygunluk bozulmaz,
+           rastgelelik yok; elle seçilen çeşit (vz) buraya hiç gelmez. Neden tanıya yazılır (model-onerisi / ritim). */
+        var etkin = '', kabul = function (x) { return x.U >= 0.75 && x.O === 0 && x.R === 1 && x.P >= Math.min(sc[0].P, ESIK_PX); }, one = function (x, nd) { sc.splice(sc.indexOf(x), 1); sc.unshift(x); etkin = nd; };
+        var tzG = kind === 'list' ? TZ_GOR[s.tz] : null;
+        if (sc.length && tzG && tzG.indexOf(sc[0].v) < 0) { var hz = sc.filter(function (x) { return tzG.indexOf(x.v) >= 0 && kabul(x); })[0]; if (hz) one(hz, 'model-onerisi'); }
+        var sonG = gecmis.slice(-2).map(function (x) { return x.g; });
+        if (sc.length && kind === 'list' && sonG.length === 2 && TZ_DUZ[sonG[0]] && TZ_DUZ[sonG[1]] && TZ_DUZ[sc[0].g]) { var rz = sc.filter(function (x) { return !TZ_DUZ[x.g] && kabul(x); })[0]; if (rz) one(rz, 'ritim'); }
         var w = sc[0], esit = function (x) { return x.U === w.U && x.O === w.O && x.P === w.P && x.R === w.R; };
         var tekrarG = !!w && w.g === D.prevV && !sc.some(function (x) { return esit(x) && x.g !== D.prevV; });
         var tekrarY = !!w && w.y === 'kutulu' && D.prevS === 'kutulu' && !sc.some(function (x) { return esit(x) && x.g !== D.prevV && x.y !== 'kutulu'; });
@@ -17880,6 +18110,7 @@ var SBX = (function () {
         vSay.yedek = sc.length ? { kind: kind, t: String(s.t).trim(), sira: sc.map(function (x) { return x.v; }) } : null;
         vSay.tani = { tur: tur.tur, neden: !sc.length ? 'klasik-yedek' : tekrarG ? 'tekrar-kacinilmaz' : vSay.ucluOnlendi && w === sc[0] && gecmis.length >= 2 && (GRUP_G[w.g] || w.g) !== (GRUP_G[gecmis[gecmis.length - 1].g] || gecmis[gecmis.length - 1].g) && (GRUP_G[gecmis[gecmis.length - 1].g] || gecmis[gecmis.length - 1].g) === (GRUP_G[gecmis[gecmis.length - 2].g] || gecmis[gecmis.length - 2].g) ? 'uclu-onlendi' : 'en-uygun', yuzeyZorunlu: tekrarY,
           kapasiteFont: !!w && w.m.px < ESIK_PX, kapasiteTasma: !!w && w.O < 0, olcum: w ? w.m : null, aday: n, hata: hata, ms: typeof performance !== 'undefined' ? performance.now() - t0 : 0 };
+        if (etkin && sc.length) vSay.tani.neden = etkin;
         if (hata.length) vSay.hatalar = (vSay.hatalar || []).concat(hata.map(function (x) { return Object.assign({ t: String(s.t).trim() }, x); }));
         return w ? w.v : 0;
       };
@@ -17898,14 +18129,42 @@ var SBX = (function () {
         if (a && a.k === kind && a.v !== (v || 0)) { a.v = v || 0; a.g = gorunum(kind, v); a.y = yuzey(kind, v); if (gl) { gl.v = a.v; gl.gorunum = a.g; gl.yuzey = a.y; gl.neden = 'yedek'; } }
       };
       return { sec: sec, kaydet: kaydet, duzelt: duzelt, gorunum: gorunum, yuzey: yuzey, sinifla: sinifla, uyum: uyum, okunur: okunur, siddet: siddet, olc: olc, ESIK_PX: ESIK_PX,
-        tablolar: { AILE: AILE, U: U, CAP: CAP, GORUNUM: GORUNUM, KUTULU: KUTULU, RX: RX, GRUP_G: GRUP_G } };
+        sonG: function () { return gecmis.slice(-2).map(function (x) { return x.g; }); },      /* #84: hazırlık adımı ritmi görür */
+        tablolar: { AILE: AILE, U: U, CAP: CAP, GORUNUM: GORUNUM, KUTULU: KUTULU, RX: RX, GRUP_G: GRUP_G, TZ_GOR: TZ_GOR, TZ_DUZ: TZ_DUZ } };
     })();
+    /* #84 (B) BAŞLIK + KISA AÇIKLAMA. Kartlar 0,8 × kapasiteden (≈ 110–135 harf) uzun maddeyi okunmaz sayar (okunur, R 0); istem ise
+       analitik 150 harflik madde istediği için canlı destelerde kart hiç seçilemiyordu. Model kart/ikon/bento/süreç önerdiyse ya da
+       son iki asetat düz metinse, "Terim: açıklama" biçimli uzun madde ilk yan cümlesine (; — – ya da cümle sonu) kısalır ve
+       kalan kısım konuşmacı notuna "Ayrıntı:" diye eklenir. Güvenlik: kalan kısımda sayı, %, atıf ya da olumsuzluk varsa HİÇBİR
+       madde kısalmaz (sayı/kaynak/anlam asetattan düşmez); madde sayısı ve sırası aynı (uyarı/köken dizinleri kaymaz). Şerit (kullanıcının
+       planı) değişmez: basım kopyası kullanılır. Elle seçilmiş çeşit (vz) ve kayıtlı desteler (yeniden basılmadıkça) etkilenmez. */
+    var TZ_KISA = { cards: 1, icons: 1, bento: 1, process: 1 };      /* kolon (7) "Terim: açıklama"yı zaten alt başlıklı açar */
+    var tzKisa = function (b) {
+      var out = [], ek = [], deg = 0;
+      for (var i = 0; i < b.length; i++) {
+        var x = String(b[i]), m = /^([^:\n]{2,48}):\s+(.+)$/.exec(x); if (!m) return null;
+        if (x.length <= 110) { out.push(x); continue; }
+        var g = m[2], c = g.split(/;\s+|\s+[—–]\s+|(?<=[a-zçğıöşü)\]])\.\s+(?=[A-ZÇĞİÖŞÜ])/)[0].replace(/[\s,;:.]+$/, '');
+        var kuyruk = g.slice(c.length).replace(/^[\s,;:.—–-]+/, '').trim();
+        if (!kuyruk || c.length < 20 || m[1].length + c.length > 112 || /\d|%|\[|\(/.test(kuyruk) || /\b(?:not|no|never|without|değil|yok|hiç|olmadan|olmaz|asla)\b|(?:ma|me)(?:z|dı|di|yan|yen|sı|si)\b/i.test(kuyruk)) return null;
+        out.push(m[1] + ': ' + c); ek.push(m[1] + ': ' + kuyruk.replace(/[.\s]*$/, '.')); deg++;
+      }
+      return deg ? { b: out, ek: ek } : null;
+    };
+    var tzHazirla = function (s, kind) {
+      if (kind !== 'list' || s.vz || !arr(s.b).length || arr(s.b).length > 5) return s;
+      var g2 = DZ.sonG(), ritim = g2.length === 2 && DZ.tablolar.TZ_DUZ[g2[0]] && DZ.tablolar.TZ_DUZ[g2[1]];
+      if (!TZ_KISA[s.tz] && !ritim) return s;
+      var k = tzKisa(s.b); if (!k) return s;
+      return Object.assign({}, s, { b: k.b, notes: (s.notes ? s.notes.replace(/\s*$/, ' ') : '') + (deck.lang === 'en' ? 'Detail: ' : 'Ayrıntı: ') + k.ek.join(' '), tzKisa: k.b.length });
+    };
     push(); var made = strips.map(function (s) { var cx = clone(plotMeta); cx.heads = s.heads; cx.split = s.split; cx.viz = s.viz; cx.data = s.data;
       var kind = s.k; if (!dataKind(s, kind)) { kind = 'list'; bosCerceve++; }      /* boş tablo/diyagram çerçevesi basılmaz */
       /* Taraf adı olmayan "two" listeye iner: tür şeritten elle "iki kolon" yapılınca
          asetat "birinci taraf / ikinci taraf" yer tutucusuyla basıldı (canlı deste 14.11.2026). */
       if (kind === 'two' && arr(s.b).length && arr(s.heads).filter(function (h) { return /\S/.test(String(h || '')); }).length < 2) kind = 'list';
       kind = vTur(kind);
+      s = tzHazirla(s, kind);      /* #84: basım kopyası (şerit değişmez) */
       cx.v = s.vz && kind === 'list' ? s.vz : vSec(s, kind); cx.zorla = !!s.vz; cx.aile = vSay.aile || ''; cx.tek = vSay.tek;      /* menüden seçilen çeşit (vz) sıraya uyulmadan basılır */
       cx.yedek = s.vz && kind === 'list' ? null : vSay.yedek; vSay.yedek = null;      /* sıralı yedek tek kullanımlık: bu asetata taşınır, hemen silinir */
       var sl = newSlide(kind, s.t.trim(), s.b, cx); if (s.notes) sl.notes = s.notes;
