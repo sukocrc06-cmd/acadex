@@ -1,0 +1,186 @@
+/* ==========================================================================
+   ACADEX — #86 CANLI STABİLİZASYON (tests/sunum-86-stabil.js)
+
+   NEDEN VAR (05.12.2026): #85 canlıya alındı, 6 gerçek deste üretildi (istenen 12 sayfa):
+   - sayfa sayısı 13–17'ye çıktı: fazla asetatların hepsi notsuz "(devam)/(cont.)" asetatıydı. Kök: plan penceresinin akış
+     kontrolü 4 uzun maddeyi (560+ harf) "kalabalık" sayıp sayfa bütçesine bakmadan "ikiye böl" önerdi (yol.tam = 0, plan
+     elle değişti); sunucunun devam asetatı da bütçeye bakmıyordu (istemci fazlayı başka içerik asetatı atarak kesiyordu);
+   - "Tümünü iyileştir" 12 bulguda 0 hazır, 0 onay: yoğunluk, not uyumsuzluğu, görsel göndermesi, atıf uyuşmazlığı ve sayfa
+     fazlası hiçbir eyleme bağlı değildi;
+   - Medical Screening: künyede "one slide on common misunderstandings" → ad "one slide", "one visual diagram" başlıkta
+     aranıyordu; gerçek diyagram ve gerçek asetat varken SECTION_CONTENT_MISSING;
+   - Türkiye güneş destesine "Turkey" sorgusundan hindi fotoğrafı geldi; ipucusuz asetat "başlık + konu" ile aranıyordu;
+   - Gemini anlam denetimi 503 → Groq yedeği Gemini boyutlu istemle 413 (anlam denetimi boşa düştü).
+   Taklit model/arama yalnız entegrasyon kanıtıdır; gerçek model kalitesini kanıtlamaz. Fixture metinleri canlı Medical
+   Screening destesinden (04.12.2026) kısaltılarak alındı.
+   A: gerçek Deno.serve + taklit · B: sunucu saf parça · C: gerçek Chrome (yoksa ATLANDI, geçti sayılmaz)
+   Çalıştırma:  node tests/sunum-86-stabil.js
+   ========================================================================== */
+'use strict';
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const { makeRunner, readSource } = require('./_ts-extract.js');
+const { test, summary } = makeRunner();
+const { CHROME, read, duzenek } = require('./_capraz-duzenek.js');
+
+const SRV_K = readSource('supabase/functions/sunum-research/index.ts');
+const derle = (src) => ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText.replace(/^import [^\n]+\n/m, '');
+const SRV = derle(SRV_K);
+const degis = (src, a, b) => { assert.equal(src.split(a).length, 2, 'mutasyon tek yerde: ' + a.slice(0, 70)); return src.split(a).join(b); };
+const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
+
+const BOL = ['Marmara', 'Ege', 'Akdeniz', 'İç Anadolu', 'Karadeniz', 'Doğu Anadolu', 'Güneydoğu', 'Trakya', 'Batı Karadeniz', 'Orta Anadolu', 'Kuzey Ege', 'Güney Marmara'];
+const KAYNAK = [{ url: 'https://www.enerji.gov.tr/gunes', title: 'Güneş enerjisi kurulu gücü', content: 'Kurulu güç.', raw_content: 'Türkiye güneş kurulu gücü 20 398 MW oldu. Kapasite faktörü %18, sistem kaybı %14, panel ömrü 25 yıl, geri ödeme 7 yıl, lisanssız pay %17,5, ithal panel payı %40. Gölgelenme, yanlış eğim, toz, sıcaklık, bakım ve sigorta riskleri sayılır.', score: 0.9, published_date: '2025-02-17' },
+  { url: 'https://www.epdk.gov.tr/rapor', title: 'Lisanssız üretim raporu', content: 'Bölgeler.', raw_content: 'Bölgeler: ' + BOL.join(', ') + '. Göstergeler var ve yok olarak verildi.', score: 0.8, published_date: '2025-01-10' }];
+const YAZAR = { title: 'Güneş enerjisi', cover_image: { q: '', entity: '' }, slides: [
+  { title: 'Bölgeler', kind: 'table', bullets: ['Bölge karşılaştırması'], table: { headers: ['Bölge', 'K1', 'K2'], rows: BOL.map((b) => [b, 'var', 'yok']) }, notes: 'Bölgeler.', src: [2] },
+  { title: 'Göstergeler', kind: 'stat', stats: [['%18', 'kapasite faktörü'], ['%14', 'sistem kaybı'], ['25 yıl', 'panel ömrü'], ['7 yıl', 'geri ödeme'], ['%17,5', 'lisanssız pay'], ['%40', 'ithal panel payı']].map(([value, label]) => ({ value, label })), bullets: [], notes: 'Göstergeler.', src: [1] },
+  { title: 'Riskler', kind: 'list', bullets: ['Gölgelenme üretimi düşürür.', 'Yanlış eğim verimi azaltır.', 'Toz panel yüzeyini kaplar.', 'Sıcaklık panel verimini düşürür.', 'Bakım ihmal edilirse arıza artar.', 'Sigorta eksikliği riski büyütür.', 'Kablo kesiti küçük seçilirse kayıp artar.'], notes: 'Riskler.', src: [1] }] };
+const gm = (metin) => ({ ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: metin }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 900, candidatesTokenCount: 300, totalTokenCount: 1200 }, modelVersion: 'gemini-taklit' }) });
+const gq = (metin) => ({ ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: metin } }] }), json: async () => ({ choices: [{ message: { content: metin } }] }) });
+const hataY = (st) => ({ ok: false, status: st, text: async () => '{}', json: async () => ({}), headers: { get: () => null } });
+const kos = async (govde, o) => {
+  o = o || {}; const say = { gSys: [], groq: [], gemini503: 0 };
+  const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini' };
+  const f = async (url, init) => { url = String(url);
+    if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: KAYNAK }) };
+    if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sy = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
+      if (/SOURCES:/.test(us)) { say.gSys.push(sy); return gm(JSON.stringify(YAZAR)); }
+      if (o.gemini503 && !/web research/i.test(sy)) { say.gemini503++; return hataY(503); }
+      return /web research/i.test(sy) ? gm(JSON.stringify({ queries: ['güneş enerjisi Türkiye'], en: 'solar capacity Turkey' })) : hataY(404); }
+    if (!/api\.groq\.com/.test(url)) return hataY(404);
+    const g = JSON.parse(init.body); say.groq.push(g.messages[0].content.slice(0, 60)); return gq('{}');
+  };
+  let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
+  new Function('createClient', 'Deno', 'fetch', o.kaynak || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok' } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f);
+  const lg = console.log, w = console.warn, e = console.error, gun = []; console.log = console.error = console.warn = (x) => gun.push(String(x));
+  try { const x = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ok' },
+      body: JSON.stringify(Object.assign({ action: 'research', topic: 'Türkiye güneş enerjisi', slideCount: 5, contentCount: 3, tone: 'academic', language: 'tr', meaningCheck: false, expandNotes: false }, govde || {})) }));
+    return { status: x.status, j: await x.json(), say, gun }; } finally { console.log = lg; console.warn = w; console.error = e; }
+};
+const bul = (j, t) => j.slides.find((s) => s.title === t);
+
+/* =============================== A · sunucu =============================== */
+test('A1 sayfa bütçesi yoksa "(devam)" asetatı açılmaz: model 3 asetat yazdı, 3 istendi → 3 asetat; taşan satır/KPI/madde silinmez, nota yazılır ve sayılır', async () => {
+  const r = await kos(); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300)); const S = r.j.slides;
+  assert.equal(S.filter((s) => /\(devam\)$/.test(s.title)).length, 0, 'bütçe yokken devam asetatı: ' + S.map((s) => s.title).join(' | '));
+  assert.equal(S.length, 3, 'sayfa sayısı istenen içerik sayısında');
+  const tb = bul(r.j, 'Bölgeler'); assert.equal(tb.table.rows.length, 8); assert.match(tb.notes, /Tablonun devamı: .*Batı Karadeniz.*Güney Marmara/, 'taşan satırlar notta');
+  assert.match(bul(r.j, 'Göstergeler').notes, /Ek göstergeler: .*lisanssız pay %17,5.*ithal panel payı %40/);
+  const rk = bul(r.j, 'Riskler'); assert.ok(rk.bullets.length <= 6); assert.match(rk.notes, /Ayrıntı: .*kayıp artar/, 'taşan madde notta');
+  const k = r.j.engine.kayip; assert.equal(k.devam, 0); assert.equal(k.devamNota, 3, JSON.stringify(k));
+});
+test('A2 kısmi bütçe önceliği: önce tablo, sonra KPI, en son madde devamı (yer 2 → tablo + KPI devam, madde nota)', async () => {
+  const r = await kos({ contentCount: 5, slideCount: 7 }), S = r.j.slides;
+  assert.ok(bul(r.j, 'Bölgeler (devam)'), 'tablo devamı'); assert.ok(bul(r.j, 'Göstergeler (devam)'), 'KPI devamı'); assert.ok(!bul(r.j, 'Riskler (devam)'), 'madde devamı bütçe dışı');
+  assert.equal(S.length, 5); assert.equal(r.j.engine.kayip.devam, 2); assert.equal(r.j.engine.kayip.devamNota, 1);
+});
+test('A3 genel doğruluk kuralları yalnız Gemini yazımına eklenir (Groq yedeğinin sabit istemi büyümez)', async () => {
+  const r = await kos(); assert.ok(r.say.gSys.length >= 1); const sy = r.say.gSys[0];
+  assert.match(sy, /ACCURACY \(every slide\):/); assert.match(sy, /never the current year/); assert.match(sy, /\(numerator\) ÷ \(denominator\)/);
+  assert.match(SRV_K, /const gs: KbSecim[\s\S]{0,2000}gmCagir\(ortam, gmKey, \{ model: modeller\[mi\], dusun: yz\.dusun \}, sys \+ YZ_DOGRULUK,/);
+  const gi = SRV_K.indexOf('let g = await groq(gKey!, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB)'); assert.ok(gi > 0, 'Groq yazım çağrısı bulunamadı'); assert.ok(!/YZ_DOGRULUK/.test(SRV_K.slice(gi, gi + 200)), 'Groq yazımına eklenmemeli');
+});
+test('A4 yardım işi: Gemini başarısızsa Groq yedeği sığmayacak istemi göndermez (canlı 413), nedeni atlananlara yazılır', () => {
+  assert.match(SRV_K, /if \(p === "groq" && gKey && gqGroq\(sistem \+ user\) \+ maxTok > GQ_TPM\) \{ cagri\.atlanan\.push\(gorev \+ ":groq_boyut"\);/);
+  const i = SRV_K.indexOf('groq_boyut'), j = SRV_K.indexOf('if (p === "groq" && gKey) { cagri.groq++;'); assert.ok(i > 0 && j > i, 'boyut denetimi Groq çağrısından önce');
+});
+
+/* =============================== B · sunucu saf parça (görsel) =============================== */
+const SRVJ = SRV;
+const dilimJ = (a, b) => { const i = SRVJ.indexOf(a), j = SRVJ.indexOf(b, i); assert.ok(i >= 0 && j > i, 'dilim ' + a); return SRVJ.slice(i, j); };
+const gorselModul = (kaynak) => { const K = kaynak || SRVJ, d = (a, b) => { const i = K.indexOf(a), j = K.indexOf(b, i); assert.ok(i >= 0 && j > i, 'dilim ' + a); return K.slice(i, j); };
+  return new Function(d('const ADAY_K = 5;', 'async function resolveImages') + d('const GORSEL_BOS = ', 'const aspHit = ') + '; return { gorselSkor, gorselUyar, gorselSorgu, gorselKok };')(); };
+test('B1 çok anlamlı yer adı: "Turkey" kökü tek başına eşleşme değildir; sorgu somut özneyle aranır; yalnız yer adı içeren sorgu değişmez', () => {
+  const G = gorselModul();
+  assert.equal(G.gorselSorgu('Turkey solar power plant'), 'solar power plant'); assert.equal(G.gorselSorgu('Turkey'), 'Turkey'); assert.equal(G.gorselSorgu('Chile copper mine'), 'copper mine');
+  assert.equal(G.gorselUyar(G.gorselKok('Turkey solar panels'), 'a turkey standing in the grass'), false, 'hindi fotoğrafı kabul edildi');
+  assert.equal(G.gorselUyar(G.gorselKok('Turkey solar panels'), 'solar panels on a field'), true);
+  assert.equal(G.gorselSkor('Turkey solar', { alt: 'brown turkey bird on a farm' }, 'stok'), 0);
+  assert.ok(G.gorselSkor('Istanbul Bosphorus bridge', { alt: 'bridge over the Bosphorus' }, 'stok') > 0, 'yer adı olmayan özel ad etkilenmez');
+  assert.ok(dilimJ('const ekle = (i', 'const wiki = ').includes('sayim.elenen++'), 'görsel sayımı');
+});
+test('B2 mutasyon: yer adı süzgeci kaldırılırsa B1 yakalar', () => {
+  const G = gorselModul(derle(degis(SRV_K, 'const gorselOzne = (qk: string[]): string[] => { const o = qk.filter((k) => !yerMi(k)); return o.length ? o : qk; };', 'const gorselOzne = (qk: string[]): string[] => qk;')));
+  assert.equal(G.gorselUyar(G.gorselKok('Turkey solar panels'), 'a turkey standing in the grass'), true, 'mutasyon etkisiz');
+});
+
+/* =============================== C · gerçek Chrome =============================== */
+const ink = read('js/acadex-ink.js');
+const SON = '  if (me()) boot();\n\n  })();';
+const KANCA = "  window.__Y = { yukle: function (D) { deck = D; renderAll(); }, hz: function () { return yaziHazirSoz(); }, " +
+  "qa: function () { return qaListe(deck).bulgu.map(function (x) { return x.code + '@' + (x.slideIndex == null ? '-' : x.slideIndex + 1) + '|' + x.why.join(' '); }); }, " +
+  "plan: function (L) { var P = imPlan(deck, L || qaListe(deck).bulgu, false); window.__P = P; return { oto: P.oto.map(function (p) { return p.tur + (p.onay ? '*' : ''); }), elle: P.elle.map(function (x) { return x.code; }), top: P.top }; }, " +
+  "uygula: function (sec) { var P = window.__P; P.oto.forEach(function (p) { if (sec && p.onay) p.secildi = true; }); var u = imUygula(P, deck); return { yap: u.yapilan, bek: u.bekleyen, geri: u.geriAlinan, undo: undoS.length }; }, " +
+  "durum: function () { return { n: deck.slides.length, undo: undoS.length, j: JSON.stringify(deck.slides), notes: deck.slides.map(function (s) { return s.notes || ''; }), txt: deck.slides.map(function (s) { return arr(s.els).map(function (e) { return e.text || ''; }).join('\\n'); }) }; }, " +
+  "geri: function () { undo(); return deck.slides.length; }, " +
+  "akis: function (S, ist) { strips = S; plotMeta.istek = ist; plotHazir = true; return flowIssues().map(function (it) { return { fix: it.fix || '', btn: it.btn || '', msg: it.msg }; }); }, " +
+  "akisFix: function (S, ist, fx) { strips = S; plotMeta.istek = ist; plotHazir = true; var L = flowIssues().filter(function (it) { return it.fix === fx; }); try { flowFix(L[0]); } catch (e) {} return strips.map(function (s) { return { t: s.t, b: s.b, notes: s.notes || '' }; }); } };\n";
+const ac = (govde) => { const Z = duzenek({ ink: ink.replace(SON, KANCA + SON) });
+  return Z.kos('c86.html', 'c86' + Math.random().toString(36).slice(2, 7), Z.sayfa('ok', 1, 0, `await sakin(); var Y = window.__Y; ${govde.replace(/return o;\s*$/, 'R.o = o;')}`), ['--virtual-time-budget=60000']).then((r) => { assert.ok(!r.hata, r.hata); return r.o; }).finally(() => Z.temizle()); };
+const H = (id, t) => ({ id: id + 'h', type: 'h', text: t, x: 70, y: 46, w: 820, h: 74, size: 42 });
+const T = (id, t, ek) => Object.assign({ id, type: 't', text: t, x: 70, y: 160, w: 820, h: 300, size: 22 }, ek || {});
+const L = (id, t, b, ek) => Object.assign({ id, lay: 'list', v: 0, notes: 'Not ' + id + ' içeriği anlatır ve dinleyiciye bağlamı verir.', els: [H(id, t), { id: id + 'u', type: 'ul', text: b.join('\n'), x: 70, y: 150, w: 820, h: 340, size: 22 }] }, ek || {});
+/* canlı Medical Screening (04.12.2026) künyesi: ayrıştırıcının kaydettiği biçimiyle */
+const MED_B = { istekBolum: [{ ad: 'one worked example', kok: ['one', 'worke', 'examp'], zor: [], bulgu: 0, nicel: 0 }, { ad: 'one visual diagram', kok: ['one', 'visua', 'diagr'], zor: [], bulgu: 0, nicel: 0 },
+  { ad: 'one slide', kok: ['one', 'slid'], zor: ['common misunderstandings'], bulgu: 0, nicel: 0 }], konuKok: ['inter', 'medic', 'scree', 'resul', 'preva', 'sensi', 'speci', 'fals', 'posit'] };
+const MED = (o) => { o = o || {}; const S = [{ id: 'k', lay: 'cover', notes: '', els: [H('k', 'Interpreting Medical Screening Results')] },
+  L('s1', 'Sensitivity and Specificity Remain Fixed Test Characteristics', ['Sensitivity measures the proportion of people with a disease who test positive on the screening test.', 'Specificity measures the proportion of people without a disease who test negative on the screening test.'])];
+  if (!o.diyagramYok) S.push({ id: 'dg', lay: 'diagram', notes: 'This diagram illustrates how a screening test divides a population into four categories.', els: [H('dg', 'Population Breakdown Splits Into Four Test Outcomes'), { id: 'dgm', type: 'mmd', code: 'flowchart LR\n  n0["Total Population"] --> n1["Disease Positive"]', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>', x: 110, y: 140, w: 740, h: 316, size: 24, text: '' }, T('dgt', 'Population split: Screening a defined population separates individuals into disease and non-disease groups facing binary test results.', { y: 462, h: 50, size: 18 })] });
+  S.push({ id: 'we', lay: 'table', notes: 'Applying the worked example data shows that among twenty-seven positive results only nine are true positives.', els: [H('we', 'Worked Example Calculates Positive Predictive Value Directly'), { id: 'wet', type: 'table', table: { headers: ['Metric Component', 'Count', 'Proportion'], rows: [['True Positives', '9', '33.3 percent'], ['False Positives', '18', '66.7 percent'], ['Total Positive Tests', '27', '100 percent']] }, x: 70, y: 150, w: 820, h: 320, size: 23, text: '' }] });
+  if (!o.yanlisYok) S.push(L('mu', 'Common Misunderstandings Plague Diagnostic Result Interpretation', ['A common error is assuming sensitivity equals the probability that a positive test means disease presence.', 'Clinicians frequently fail to account for disease prevalence when interpreting screening test results in primary care.']));
+  S.push({ id: 'son', lay: 'end', notes: '', els: [H('son', 'Thank you')] });
+  return { id: 'dm', title: 'Interpreting Medical Screening Results', lang: 'en', cur: 0, slides: S, butunluk: Object.assign({}, MED_B) }; };
+
+if (!CHROME) console.log('  ATLANDI  C1–C4 (gerçek Chrome): Chrome yok — CHROME_BIN ile yol verin. Bu testler GEÇTİ sayılmadı.');
+else {
+  test('C1 istenen bölüm gerçek nesne ve konuyla eşleşir (canlı Medical künyesi): diyagram + "common misunderstandings" asetatı varken SECTION_CONTENT_MISSING yok; gerçekten yoksa var', async () => {
+    const r = await ac(`var o = {}; Y.yukle(${JSON.stringify(MED())}); o.tam = Y.qa(); Y.yukle(${JSON.stringify(MED({ diyagramYok: 1 }))}); o.dy = Y.qa(); Y.yukle(${JSON.stringify(MED({ yanlisYok: 1 }))}); o.yy = Y.qa(); return o;`);
+    const scm = (L) => L.filter((x) => /^SECTION_CONTENT_MISSING/.test(x));
+    assert.deepEqual(scm(r.tam), [], 'yanlış pozitif: ' + scm(r.tam).join(' / '));
+    assert.ok(scm(r.dy).some((x) => /one visual diagram.*diyagram yok/.test(x)), 'diyagram yokken: ' + scm(r.dy).join(' / '));
+    assert.ok(scm(r.yy).some((x) => /common misunderstandings/.test(x)), 'asetat yokken: ' + scm(r.yy).join(' / '));
+  });
+  const UZUN = ['Concept definition: Urban heat islands occur when dense urban areas are warmer than surrounding rural regions; built surfaces absorb and re-emit the heat of the day.',
+    'Population scale: Cities hold most of the population of the world; exposure to heat therefore concerns a very large and growing share of residents in every region.',
+    'Surface materials: Asphalt and concrete store heat during the day; they release it slowly after sunset and keep the neighbourhood warm long into the evening hours.',
+    'Vegetation loss: Removing trees reduces shade and evaporative cooling; streets lacking canopy become hotter than the leafy suburbs around them during summer afternoons.'];
+  test('C2 plan penceresi: 4 uzun madde sayfa sayısını artırmaz — "kısalt, ayrıntı nota" önerilir (sayfa aynı, ayrıntı notta); bölme yalnız 7+ madde ve bütçe varsa, aşılacaksa düğme sonucu söyler', async () => {
+    const S = (b) => [{ t: 'Kapak', k: 'cover', b: [] }, { t: 'Urban heat', k: 'list', b, notes: 'n' }, { t: 'B', k: 'list', b: ['a b c', 'd e f'] }, { t: 'Son', k: 'end', b: [] }];
+    const yedi = ['Bir madde burada yazıyor', 'İki madde burada yazıyor', 'Üç madde burada yazıyor', 'Dört madde burada yazıyor', 'Beş madde burada yazıyor', 'Altı madde burada yazıyor', 'Yedi madde burada yazıyor'];
+    const r = await ac(`var o = {}; o.uzun = Y.akis(${JSON.stringify(S(UZUN))}, 4); o.uzunFix = Y.akisFix(${JSON.stringify(S(UZUN))}, 4, 'kisa'); o.yediDolu = Y.akis(${JSON.stringify(S(yedi))}, 4); o.yediYer = Y.akis(${JSON.stringify(S(yedi))}, 6); return o;`);
+    const k = r.uzun.find((x) => /kalabalık/.test(x.msg)); assert.ok(k, JSON.stringify(r.uzun)); assert.equal(k.fix, 'kisa', 'uzun 4 madde bölünmemeli: ' + JSON.stringify(k));
+    const u = r.uzunFix.find((x) => x.t === 'Urban heat'); assert.equal(r.uzunFix.length, 4, 'şerit sayısı aynı'); assert.equal(u.b.length, 4);
+    assert.ok(u.b.every((b) => b.length <= 112), JSON.stringify(u.b)); assert.match(u.notes, /^n (?:Ayrıntı|Detail): Concept definition: built surfaces absorb/, u.notes); assert.match(u.notes, /Vegetation loss: streets lacking canopy/);
+    const d = r.yediDolu.find((x) => /kalabalık/.test(x.msg)); assert.match(d.btn, /^yine de böl \(5 sayfa\)$/); assert.match(d.msg, /istediğin 4 sayfayı 5 yapar/);
+    const y = r.yediYer.find((x) => /kalabalık/.test(x.msg)); assert.equal(y.fix, 'split'); assert.equal(y.btn, 'ikiye böl (5 sayfa)');
+  });
+  test('C3 Acadia gerçek bulgulara bağlanır: yoğun "Terim: açıklama" → kısalt+not, olmayan grafiğe gönderme → yeniden ifade, yanlış atıf → kanıtlı numara (onay), boş not → koç notu; uygula → yeniden denetim, tek geri al', async () => {
+    const D = { id: 'da', title: 'Urban Heat Islands', lang: 'en', cur: 0, kaynaklar: [], slides: [{ id: 'k', lay: 'cover', notes: '', els: [H('k', 'Urban Heat Islands')] },
+      L('a1', 'Causes of urban heat', UZUN.slice(0, 3).map((x, i) => i === 0 ? x + ' [1]' : x)),
+      L('a2', 'Prevalence and predictive value', ['Positive predictive value rises with prevalence.', 'In low-prevalence screening most positives are false.'], { notes: 'This chart demonstrates how predictive value scales with prevalence.' }),
+      L('a3', 'Night-time heat', ['Cities stay about 2 to 5 degrees warmer at night [2].'], { notes: '' }),
+      { id: 'son', lay: 'end', notes: '', els: [H('son', 'Thank you')] }] };
+    const X = (code, i, el, fix) => ({ id: code + '@' + (i + 1), code, severity: 'warning', slideIndex: i, els: el ? [el] : [], why: [], sources: ['content'], fix: fix || null });
+    const Lb = [X('LONG_BULLETS', 1, 'a1u'), X('VISUAL_REFERENCE_MISSING', 2, null), X('CITATION_MISMATCH', 3, 'a3u', { sat: 'Cities stay about 2 to 5 degrees warmer at night [2].', cik: ['2'], ekle: ['1'] })];
+    const r = await ac(`var o = {}; Y.yukle(${JSON.stringify(D)}); await Y.hz(); await bekle(400); var u0 = Y.durum().undo; o.p = Y.plan(${JSON.stringify(Lb)}); o.u1 = Y.uygula(false); o.d1 = Y.durum(); o.p2 = Y.plan(${JSON.stringify(Lb.slice(2))}); o.u2 = Y.uygula(true); o.d2 = Y.durum(); o.u0 = u0; Y.geri(); o.d3 = Y.durum(); return o;`);
+    assert.deepEqual(r.p.elle, [], 'bağlanmayan bulgu: ' + r.p.elle.join(','));
+    ['kisa', 'gorref', 'atifduz*'].forEach((t) => assert.ok(r.p.oto.includes(t), t + ' yok: ' + r.p.oto.join(',')));
+    assert.ok(r.p.oto.some((t) => /^notbos/.test(t)), 'boş not işi yok: ' + r.p.oto.join(','));
+    assert.equal(r.u1.bek, 1, 'onaylı atıf düzeltmesi seçilmeden uygulanmaz'); assert.equal(r.d1.n, 5, 'sayfa sayısı değişmez');
+    assert.match(r.d1.txt[1], /^Causes of urban heat\nConcept definition: Urban heat islands occur when dense urban areas are warmer than surrounding rural regions \[1\]\n/, 'kısa madde atıfını korur: ' + r.d1.txt[1]);
+    assert.match(r.d1.notes[1], /Detail: Concept definition: built surfaces absorb and re-emit the heat of the day\./);
+    assert.match(r.d1.notes[2], /^This slide demonstrates how predictive value scales/); assert.ok(r.d1.notes[3].length > 20, 'boş nota koç notu');
+    assert.ok(r.u1.yap.length >= 3 && r.u1.undo === r.u0 + 1, 'tek geri al adımı: ' + JSON.stringify(r.u1));
+    assert.match(r.d2.txt[3], /night \[1\]\./, 'atıf sayıyı içeren kaynağa'); assert.equal(r.d3.j, r.d1.j, 'geri al yalnız son adımı geri alır');
+  });
+  test('C4 sayfa fazlası: SLIDE_COUNT_OVER (sayı biliniyor) → "(devam)" asetatı ana asetatına geri birleşir (sayılar, atıflar korunur), onaysız', async () => {
+    const D = { id: 'dv', title: 'D', lang: 'en', cur: 0, slides: [{ id: 'k', lay: 'cover', notes: '', els: [H('k', 'D')] }, L('m', 'Measurement Methods', ['Remote sensing maps land surface temperature [3].', 'Weather stations record air temperature.']),
+      L('mc', 'Measurement Methods (cont.)', ['Urban areas are about 1 to 7°F warmer by day [3].'], { notes: '' }), { id: 'son', lay: 'end', notes: '', els: [H('son', 'Thank you')] }],
+      yol: { k: 'research', tam: 1, istek: 3, uret: ['k', 'm', 'mc', 'son'], kaynak: 1 } };
+    const r = await ac(`var o = {}; Y.yukle(${JSON.stringify(D)}); await Y.hz(); await bekle(400); o.qa = Y.qa(); o.p = Y.plan(); o.u = Y.uygula(false); o.d = Y.durum(); return o;`);
+    assert.ok(r.qa.some((x) => /^SLIDE_COUNT_OVER/.test(x)), r.qa.join(' / ')); assert.ok(r.p.oto.includes('devam'), r.p.oto.join(','));
+    assert.equal(r.d.n, 3); assert.match(r.d.txt[1], /Remote sensing[\s\S]*1 to 7°F warmer by day \[3\]/); assert.ok(!r.d.txt.some((t) => /\(cont\.\)/.test(t)));
+  });
+}
+summary();

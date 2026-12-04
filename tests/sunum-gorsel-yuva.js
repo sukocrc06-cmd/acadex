@@ -115,7 +115,7 @@ test('G4 Tekil global atama: aynı fotoğraf iki asetata verilmez; tek seçeneğ
   assert.equal(motorYardim.ihtiyac({ lay: 'cover' }), 4); assert.equal(motorYardim.ihtiyac({ lay: 'list', imgq: { entity: 'ENIAC' } }), 3); assert.equal(motorYardim.ihtiyac({ lay: 'list', imgq: { q: 'x' } }), 2); assert.equal(motorYardim.ihtiyac({ lay: 'list' }), 1);
 });
 
-const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['GORSEL_BOS', 'keysOf', 'gorselKok', 'gorselUyar', 'gorselSkor', 'ULKE', 'ulkeleri', 'ELEKTRIK', 'FOSIL', 'GENEL_EKRAN', 'DIJITAL_KONU', 'konuDisiEkran', 'celiski', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto', 'dosyaAdi']);
+const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['GORSEL_BOS', 'keysOf', 'gorselKok', 'YER_EK', 'yerMi', 'gorselOzne', 'gorselUyar', 'gorselSkor', 'ULKE', 'ulkeleri', 'ELEKTRIK', 'FOSIL', 'GENEL_EKRAN', 'DIJITAL_KONU', 'konuDisiEkran', 'celiski', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto', 'dosyaAdi']);
 const kabul = (x) => { const q = x.kaynak === 'commons' ? (x.entity || x.q) : (x.q || x.entity), ctx = [x.q, x.entity, x.baslik].join(' ');
   const p = { alt: x.alt, desc: x.kaynak === 'commons' ? x.alt : '', title: '', skor: x.kaynak === 'wiki' ? 0.9 : undefined };
   return !A.olumsuzFoto(x.alt, q) && !A.celiski(x.alt, ctx) && A.gorselSkor(q, p, x.kaynak) >= 0.35; };
@@ -138,7 +138,7 @@ test('G5 Alaka (A14): denetimdeki 6 ilgisiz fotoğraf elenir; 14 ilgiliden 13\'�
 test('G6 Sunucu: aday listesi (cands), alaka puanı, destede olanı eleme, eski yanıt korunur, Wikipedia yazar/lisans, Commons ve arama yedeği denetlenir', () => {
   assert.match(sr, /const used = new Set<string>\(haric\);/, 'destede olan fotoğraf yeniden seçilebilir');
   assert.match(sr, /haric\.includes\(x\.large\)/, 'destede olan fotoğraf aday olabilir');
-  assert.match(sr, /return J\(\{ photos: res\.photos, rate: res\.rate, cands: res\.cands \}\);/, 'yanıt aday listesini taşımıyor ya da eski biçim bozuldu');
+  assert.match(sr, /return J\(\{ photos: res\.photos, rate: res\.rate, cands: res\.cands(?:, sayim: res\.sayim)? \}\);/, 'yanıt aday listesini taşımıyor ya da eski biçim bozuldu');
   assert.match(sr, /const ADAY_K = 5;/);
   assert.match(sr, /\.sort\(\(a, b\) => \(b\.x\.skor - a\.x\.skor\) \|\| \(a\.n - b\.n\)\)\.slice\(0, ADAY_K\)/, 'adaylar alakaya göre sıralanmıyor');
   assert.match(sr, /cs = await commonsSearch\(cq, 8\); ekle\(h\.i, cs, "commons", cq\); p = take\(cs\.filter\(\(x\) => gorselSkor\(cq, x, "commons"\) > 0\), q, false\);/, 'Commons yedeği alakaya bakmıyor');

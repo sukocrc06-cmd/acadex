@@ -76,8 +76,9 @@ const bul = (j, t) => j.slides.find((s) => s.title === t);
 
 /* =============================== A · sunucu =============================== */
 let A1 = null;
+/* #86: devam asetatı sayfa bütçesine bağlandı (modelin yazdığı 8 asetat + 5 devam = istenen 13 içerik); bütçesiz durum tests/sunum-86-stabil.js A1 */
 test('A1 kayıpsız devam: 12×9 tablo, 8 olay, 7 madde, 6 KPI ekrandan düşmez, "(devam)" asetatına geçer; nota "Tablonun devamı" yazılmaz', async () => {
-  const r = await kos(); A1 = r.j; assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300)); const S = r.j.slides;
+  const r = await kos({ slideCount: 15, contentCount: 13 }); A1 = r.j; assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300)); const S = r.j.slides;
   const tb = bul(r.j, 'Bölgeler'), td = S.filter((s) => s.title === 'Bölgeler (devam)'); assert.equal(tb.kind, 'table'); assert.equal(tb.table.rows.length, 8);
   const hepSatir = [tb].concat(td).filter((s) => s.table.headers[1] === 'K1').reduce((a, s) => a.concat(s.table.rows.map((x) => x[0])), []); assert.deepEqual(hepSatir, BOL, 'bütün bölgeler görünür tabloda');
   assert.ok(td.some((s) => s.table.headers.join() === 'Bölge,K6,K7,K8' && s.table.rows.length === 8), 'taşan sütunlar ilk sütunla devam tablosunda: ' + JSON.stringify(td.map((s) => s.table.headers)));
@@ -89,7 +90,7 @@ test('A1 kayıpsız devam: 12×9 tablo, 8 olay, 7 madde, 6 KPI ekrandan düşmez
   assert.ok(td.every((s) => /^p\d+b\d$/.test(s.plan.id) && s.plan.devam === 1), 'devam asetatının kalıcı plan kimliği');
 });
 test('A2 eşit değerli grafik büyüklüğe göre atılmaz: %1-%1-%1 grafik kalır; "1 milestone" sayım dökümü veri değildir', async () => {
-  if (!A1) A1 = (await kos()).j;
+  if (!A1) A1 = (await kos({ slideCount: 15, contentCount: 13 })).j;
   const f = bul(A1, 'Faiz düzeyi'); assert.equal(f.kind, 'chart', 'ölçülü eşit değer (%) grafik kalır'); assert.deepEqual(f.chart.values, [1, 1, 1]);
   const k = bul(A1, 'Kilometre taşları'); assert.ok(!k || k.kind !== 'chart', 'sayım dökümü grafik değil');
 });
@@ -111,8 +112,8 @@ test('A5 hedefli araştırma dürüst: denetçi desteklemezse hiçbir şey deği
   const r0 = await kos(); assert.equal(r0.j.engine.hedefli.aday, 0); assert.equal(r0.say.hedefli, 0); assert.ok(!r0.say.sorgu.some((q) => /Panel verimi/.test(q)));
 });
 test('A6 mutasyon: devam asetatı kaldırılırsa (eski nota taşıma) A1 yakalar', async () => {
-  const m = derle(degis(SRV_K, '    const slides = devamAc(slides0, lang, kayip);', '    const slides = slides0.map((x: any) => { delete x.devam; return x; });'));
-  const r = await kos({}, { kaynak: m }); assert.ok(!bul(r.j, 'Bölgeler (devam)') && !bul(r.j, 'Riskler (devam)'), 'mutasyon etkisiz');
+  const m = derle(degis(SRV_K, '    const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - slides0.length));', '    const slides = slides0.map((x: any) => { delete x.devam; return x; });'));
+  const r = await kos({ slideCount: 15, contentCount: 13 }, { kaynak: m }); assert.ok(!bul(r.j, 'Bölgeler (devam)') && !bul(r.j, 'Riskler (devam)'), 'mutasyon etkisiz');
 });
 
 /* =============================== B · istemci saf parça =============================== */

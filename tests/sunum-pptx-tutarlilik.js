@@ -44,7 +44,9 @@ test('A1 gündem kuralı tek yerde: gundemVar öngörü, sayaç ve basımda; ba�
   const kul = ink.split('\n').filter((l) => /gundemVar\(/.test(l) && !/var gundemVar = function/.test(l));
   assert.equal(kul.length, 3, kul.map((l) => l.trim().slice(0, 70)).join(' || '));
   assert.ok(/pm\.gundem = b >= 5 && gundemVar\(/.test(cut('  var sayiAyarla = function', '\n  };\n')), 'sayiAyarla');
-  assert.ok(/gundemVar\(bas0\[0\]\.k, seritGovde\(bas0\), plotMeta\)/.test(cut('  var paintSayi = function', '\n  };\n')), 'paintSayi');
+  /* #86: sayaç (paintSayi) ve akış önerisi (flowIssues) aynı seritSayfa hesabını kullanır */
+  assert.ok(/gundemVar\(bas0\[0\]\.k, seritGovde\(bas0\), plotMeta\)/.test(cut('  var seritSayfa = function', '\n  var flowIssues')), 'seritSayfa');
+  assert.ok(/var ss = seritSayfa\(\)/.test(cut('  var paintSayi = function', '\n  };\n')), 'paintSayi');
   assert.ok(ink.includes("made[0].lay === 'cover' && gundemVar(strips[0].k, seritGovde(strips), plotMeta)"), 'printDeck');
   assert.ok(!/govde\.length >= 5 &&/.test(ink), 'eski çift kural kalmış');
   assert.ok(/paintSayi\(\);\n    if \(!plotHazir\)/.test(ink), 'paintFlow sayacı her boyamada günceller');
