@@ -46,10 +46,12 @@
 
 /* yerlestir: kap */
 .ko-yer-sahne{display:grid;place-items:center}
-.ko-kap{position:relative;width:min(360px,100%);padding-top:56px}
+.ko-kap{position:relative;width:min(360px,100%);padding-top:84px}
 .ko-kap .ko-kap-r{display:block;width:100%;height:auto}
-.ko-icinde{position:absolute;left:12%;right:12%;top:0;height:92px;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-items:flex-end;gap:0 2px}
-.ko-konan{width:clamp(50px,10vw,66px);aspect-ratio:1;margin:0 -6px -18px;animation:koDus .45s cubic-bezier(.3,1.4,.5,1) both}
+/* yerler baştan ayrılır: yeni eşya gelince öncekiler kaymaz */
+.ko-icinde{position:absolute;left:12%;right:12%;top:0;height:100px;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:0 2px}
+.ko-konan{width:clamp(50px,10vw,66px);aspect-ratio:1;margin:0 -6px -18px}
+.ko-konan.ko-dolu{animation:koDus .45s cubic-bezier(.3,1.4,.5,1) both}
 .ko-konan:nth-child(odd){transform:rotate(-8deg)}.ko-konan:nth-child(even){transform:rotate(7deg)}
 @keyframes koDus{from{translate:0 -40px;opacity:0}}
 .ko-kap-canta .ko-icinde{top:6px}
@@ -58,7 +60,7 @@
 .ko-cerceve{position:relative;width:min(440px,100%);aspect-ratio:200/140}
 .ko-cerceve-r{position:absolute;inset:0;width:100%;height:100%}
 .ko-foto{position:absolute;inset:14% 10% 13%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end}
-.ko-foto.ko-f4{grid-template-columns:repeat(4,1fr)}.ko-foto.ko-f5,.ko-foto.ko-f6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.ko-foto.ko-f4{grid-template-columns:repeat(4,1fr)}.ko-foto.ko-f5,.ko-foto.ko-f6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.ko-f5 .ko-yuva,.ko-f6 .ko-yuva{width:88%;justify-self:center}.ko-foto.ko-f7,.ko-foto.ko-f8{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}.ko-foto.ko-f9,.ko-foto.ko-f10{grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:4px}
 .ko-yuva{display:grid;place-items:center;aspect-ratio:1;border:3px dashed #C9BFA3;border-radius:50% 50% 12px 12px;background:#FBF1D6}
 .ko-yuva i{font:800 24px var(--bas);font-style:normal;color:#C9BFA3}
 .ko-yuva.ko-simdi{border-color:var(--m);animation:koNefes 1.2s ease-in-out infinite alternate}
@@ -72,22 +74,24 @@
 .ko-hava.ko-yeni{animation:kaPop .45s}
 .ko-giyfig-k{position:relative;width:clamp(150px,30vw,200px);aspect-ratio:160/240}
 .ko-giyfig{position:absolute;inset:0;width:100%;height:100%}
+/* her yuva bedende sabit bir kutu (figür 160×240); çizim kendi sınırına kırpılır (giydir), böylece giysi bedenin üstüne oturur */
 .ko-g{position:absolute;display:block;transform:translateX(-50%);left:50%}
-.ko-g .kc{width:100%;height:100%}
+.ko-g i{position:absolute;inset:0;display:block}
+.ko-g .kc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ko-g.ko-giydi{animation:kaPop .4s}
-.ko-g-bas{top:-6%;width:62%;aspect-ratio:1}
-.ko-g-govde{top:36%;width:58%;aspect-ratio:1}
-.ko-g-boyun{top:33%;width:46%;aspect-ratio:1}
-.ko-g-bacak{top:62%;width:44%;aspect-ratio:1}
-.ko-g-ayak{top:82%;width:52%;aspect-ratio:1}
-.ko-g-el{top:52%;width:86%;aspect-ratio:2/1}
-.ko-g-el .kc{width:100%;height:100%}
+.ko-g-bas{top:-3%;width:60%;height:19%}
+.ko-g-govde{top:38.5%;width:66%;height:40%;z-index:2}
+.ko-g-boyun{top:37%;width:38%;height:24%;z-index:3}
+.ko-g-bacak{top:67%;width:42%;height:25%;z-index:1}
+.ko-g-ayak{top:79%;width:46%;height:20%;z-index:1}
+.ko-g-el{top:60%;width:76%;height:13%;z-index:3}
+.ko-g-el i{inset:0 auto 0 0;width:21%}.ko-g-el i+i{left:auto;right:0}
 
 /* simon (My Body) */
 .ko-simon-sahne{display:grid;grid-template-columns:auto auto;align-items:end;justify-content:center;gap:8px}
 .ko-simon-acd{width:clamp(70px,14vw,110px);align-self:start}
 .ko-simon-acd .kc{width:100%;height:auto}
-.ko-beden{width:clamp(210px,46vw,300px);height:auto;touch-action:manipulation}
+.ko-beden{width:clamp(220px,min(58vw,44vh),440px);height:auto;touch-action:manipulation}
 .ko-parca{cursor:pointer;transform-box:fill-box;transform-origin:center;outline:0}
 .ko-parca:focus-visible{filter:drop-shadow(0 0 0 var(--m)) drop-shadow(0 0 4px var(--sari))}
 .ko-parca.ko-yandi{animation:koParca .6s ease-out;filter:drop-shadow(0 0 6px var(--sari)) drop-shadow(0 0 2px var(--sari))}
@@ -186,8 +190,8 @@
 .ko-karisik-k .kc{width:100%;height:100%}
 .ko-karisik-k.ko-dogru{background:#E6F8EE;animation:kaPop .4s}
 .ko-karisik-k.ko-salla{animation:koSalla .5s}
-.ko-g-goz{top:16%;width:46%;aspect-ratio:1}
-.ko-g-bel{top:56%;width:40%;aspect-ratio:1}
+.ko-g-goz{top:19%;width:40%;height:10%}
+.ko-g-bel{top:67%;width:38%;height:8%;z-index:3}
 
 /* ---------- hikâye kitaplığı ---------- */
 .kk-bas{display:flex;align-items:center;gap:8px;margin:0;font:800 26px/1 var(--bas)}

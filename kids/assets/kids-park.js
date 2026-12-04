@@ -23,7 +23,7 @@
 
   /* ---------------- Ses avı ---------------- */
   function sesavi(kok, a) {
-    var P = a.paket, l = kar(a.renkler).slice(0, Math.min(a.renkler.length, a.bant.secenek + 3)), tura = a.bant.tur, tur = 0, yanlis = 0, seri = 0, hedef = null, bitti = false, kilit = false, kalan = l.slice();
+    var P = a.paket, l = kar(a.renkler).slice(0, Math.min(a.renkler.length, a.bant.secenek + 3)), tura = l.length, tur = 0, yanlis = 0, seri = 0, hedef = null, bitti = false, kilit = false, kalan = l.slice();
     kok.innerHTML = '<div class="ko ko-park ko-sesavi">' + yonerge('', a.bant.yazi) + '<div class="ko-avalan" data-ko-alan>' +
       (function () { var sut = Math.ceil(Math.sqrt(l.length * 0.8)), sat = Math.ceil(l.length / sut), yer = kar(Array.apply(null, { length: sut * sat }).map(function (x, i) { return i; }));
         return l.map(function (x, i) { var h = yer[i], c = h % sut, r = Math.floor(h / sut), jx = (Math.random() - 0.5) * 30 / sut, jy = (Math.random() - 0.5) * 30 / sat;
@@ -32,7 +32,6 @@
     function sor() { var m = K.komut(P, hedef); soz.textContent = m; return SES.soyle(m, 'en'); }
     function yeni() {
       if (tur >= tura) { bitti = true; return bitir(a, yanlis, 'You found them all!'); }
-      if (!kalan.length) { kalan = l.slice(); alan.querySelectorAll('.ko-bulundu').forEach(function (b) { b.classList.remove('ko-bulundu'); }); }
       kilit = false; turNokta(tn, tur, tura); hedef = rasgele(kalan, hedef); sor();
     }
     alan.addEventListener('click', function (e) {
@@ -93,12 +92,12 @@
 
   /* ---------------- Gölge eşleme ---------------- */
   function golge(kok, a) {
-    var P = a.paket, tura = a.bant.tur, tur = 0, yanlis = 0, bitti = false, kilit = false, hedef = null, sec = [];
+    var P = a.paket, tura = a.bant.tur, siradaki = O.torba(a.renkler), tur = 0, yanlis = 0, bitti = false, kilit = false, hedef = null, sec = [];
     kok.innerHTML = '<div class="ko ko-park ko-golge">' + yonerge('Whose shadow is this?', a.bant.yazi) + '<div class="ko-gl-sahne"><div class="ko-gl-golge" data-golge></div></div><div class="ko-kartlar2" data-ko-alan></div></div>';
     var gl = kok.querySelector('[data-golge]'), alan = kok.querySelector('[data-ko-alan]'), tn = kok.querySelector('[data-ko-tur]');
     function yeni() {
       if (tur >= tura) { bitti = true; return bitir(a, yanlis, 'Great! You matched every shadow!'); }
-      kilit = false; turNokta(tn, tur, tura); hedef = rasgele(a.renkler, hedef);
+      kilit = false; turNokta(tn, tur, tura); hedef = siradaki();
       sec = kar([hedef].concat(kar(a.renkler.filter(function (x) { return x !== hedef; })).slice(0, Math.min(a.bant.secenek, 4) - 1)));
       gl.innerHTML = P.gorsel(hedef); gl.classList.remove('ko-gl-acik'); void gl.offsetWidth; gl.classList.add('ko-gl-gir');
       alan.innerHTML = sec.map(function (x) { return '<button type="button" class="ko-kart2" data-ko-id="' + x.id + '" style="--r:' + (x.hex || '#9AA7BD') + '" aria-label="' + esc(x.en) + '">' + P.gorsel(x) + (a.bant.yazi ? '<b lang="en">' + esc(x.en) + '</b>' : '') + '</button>'; }).join('');
@@ -120,13 +119,13 @@
   function kelimeOf(x) { return x.kelime || x.en; }   /* ABC: harf yerine örnek kelime (A → apple) */
   function harfUygun(x) { return /^[a-z]{3,8}$/i.test(kelimeOf(x)); }
   function harf(kok, a) {
-    var P = a.paket, l = a.renkler.filter(harfUygun), tura = Math.min(a.bant.tur, Math.max(3, l.length)), tur = 0, yanlis = 0, bitti = false, kilit = false, hedef = null, eksik = 0, harfS = '';
+    var P = a.paket, l = a.renkler.filter(harfUygun), tura = Math.min(a.bant.tur, Math.max(3, l.length)), siradaki = O.torba(l), tur = 0, yanlis = 0, bitti = false, kilit = false, hedef = null, eksik = 0, harfS = '';
     if (!l.length) return golge(kok, a);
     kok.innerHTML = '<div class="ko ko-park ko-harf">' + yonerge('What letter is missing?', true) + '<div class="ko-tren-yol"><div class="ko-tren" data-tren></div></div><div class="ko-harfler" data-ko-alan></div></div>';
     var tren = kok.querySelector('[data-tren]'), alan = kok.querySelector('[data-ko-alan]'), tn = kok.querySelector('[data-ko-tur]');
     function yeni() {
       if (tur >= tura) { bitti = true; return bitir(a, yanlis, 'Choo, choo! Well done!'); }
-      kilit = false; turNokta(tn, tur, tura); hedef = rasgele(l, hedef);
+      kilit = false; turNokta(tn, tur, tura); hedef = siradaki();
       var w = kelimeOf(hedef).toLowerCase(); eksik = Math.floor(Math.random() * w.length); harfS = w[eksik];
       tren.className = 'ko-tren ko-tren-gel';
       tren.innerHTML = '<span class="ko-lok" aria-hidden="true"><i class="ko-duman"></i><i class="ko-duman"></i></span><span class="ko-vagon ko-v-resim">' + P.gorsel(hedef) + '</span>' +

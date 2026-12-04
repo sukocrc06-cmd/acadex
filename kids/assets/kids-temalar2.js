@@ -52,7 +52,7 @@
     o('nervous', 'nervous', 'gergin', '#8E7CF0', { durum: 'My first day at school!', resim: 'bag' }), o('sick', 'sick', 'hasta', '#3FB86A', { durum: 'I have a cold. I need soup.', resim: 'soup' }),
     o('thirsty', 'thirsty', 'susamış', '#2E8FE8', { durum: 'It\'s so hot! I need water.', resim: 'sun' }), o('sleepy', 'sleepy', 'uykulu', '#6E7FE0', { durum: 'It\'s very late at night.', resim: 'sleep' })]);
   /* oyunların ikinci kata uyumu */
-  var FIG = ['head', 'eyes', 'ears', 'nose', 'mouth', 'hands', 'hair', 'feet', 'arms', 'legs', 'neck', 'shoulders', 'knees', 'tummy'];
+  var FIG = ['head', 'eyes', 'ears', 'nose', 'mouth', 'hands', 'hair', 'feet', 'arms', 'legs', 'neck', 'shoulders', 'knees', 'tummy', 'elbow', 'cheeks', 'eyebrows'];
   K.al('body').oyun3.hedefler = function (l) { return l.filter(function (x) { return FIG.indexOf(x.id) > -1; }); };
   K.al('weather').oyun3.hedefler = function (l) { return l.filter(function (x) { return !x.isim; }); };
   K.al('school').oyun3.hedefler = function (l) { return l.filter(function (x) { return ['bag', 'desk', 'board', 'computer', 'globe'].indexOf(x.id) < 0; }); };

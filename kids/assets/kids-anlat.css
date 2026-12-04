@@ -58,7 +58,8 @@
 /* Numbers: yıldızlar tek tek */
 .kn-sayilar{position:absolute;left:-30%;right:-30%;top:-22%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .kn-sayilar i{width:13%;aspect-ratio:1;opacity:0}
-.kn-sayilar.kn-no i{width:11%}.kn-sayilar.kn-nc i{width:8%}
+/* 6-10 tek sırada: ikinci sıra rakam kartının arkasında kalıyordu; 11-20 onarlı sıralar */
+.kn-sayilar.kn-no i{width:8.3%}.kn-sayilar.kn-nc i{width:8.3%}
 .kn-sayilar .kc{width:100%;height:100%}
 .kn-gir .kn-sayilar i{animation:knSay .4s calc(.3s + var(--s) * .35s) cubic-bezier(.3,1.6,.5,1) both}
 @keyframes knSay{0%{opacity:0;transform:scale(0) rotate(-90deg)}100%{opacity:1;transform:none}}
@@ -90,9 +91,11 @@
 .kn-balon{position:relative;min-height:1.4em;margin:0;padding:10px 14px;border:3px solid var(--m);border-radius:18px;background:var(--beyaz);font:800 clamp(16px,2.2vw,20px)/1.25 var(--bas);text-align:center;box-shadow:var(--golge-k)}
 .kn-balon:empty{visibility:hidden}
 .kn-balon::before{content:'';position:absolute;left:50%;top:-12px;width:18px;height:18px;margin-left:-9px;background:var(--beyaz);border-left:3px solid var(--m);border-top:3px solid var(--m);transform:rotate(45deg)}
-.kn-sira-sen{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:3px solid var(--m);border-radius:20px;background:var(--sari);font:800 18px/1 var(--bas);animation:knSen .8s ease-in-out infinite alternate}
-.kn-sira-sen .kc{width:24px;height:24px}
-@keyframes knSen{to{transform:scale(1.08);box-shadow:0 0 0 8px rgba(255,210,63,.35)}}
+/* bilgi yazısı, düğme değil: kutu, kenarlık ve gölge yok (çocuk basmaya çalışıyordu) */
+.kn-sira-sen{display:inline-flex;align-items:center;gap:6px;color:var(--m);font:800 20px/1 var(--bas);pointer-events:none}
+.kn-sira-sen[hidden]{display:none}
+.kn-sira-sen .kc{width:26px;height:26px;animation:knSen .8s ease-in-out infinite alternate}
+@keyframes knSen{to{transform:scale(1.18)}}
 .kn-sira{grid-area:sira;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
 .kn-sira button{width:clamp(40px,7vw,54px);aspect-ratio:1;padding:4px;border:3px solid #D8CFB4;border-radius:14px;background:var(--beyaz);opacity:.55;transition:transform .25s,opacity .25s}
 .kn-sira button .kc{width:100%;height:100%}
@@ -112,13 +115,13 @@
 @keyframes koSuzul{0%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(10px,-12px) rotate(4deg)}}
 .ko-av.ko-bulundu{animation:koBul .6s ease-in forwards;pointer-events:none}
 @keyframes koBul{40%{transform:scale(1.35);box-shadow:0 0 0 10px rgba(76,195,138,.5)}100%{transform:scale(0) rotate(180deg);opacity:0}}
-.ko-av.ko-salla{animation:koSalla .5s}
+.ko-av.ko-salla:not(.ko-bulundu){animation:koSalla .5s}
 /* yapboz */
 .ko-yb{display:grid;place-items:center}
 .ko-yb-tahta{position:relative;display:grid;grid-template-columns:repeat(var(--sut),1fr);grid-template-rows:repeat(var(--sat),1fr);width:min(320px,74vw);aspect-ratio:1;border:4px solid var(--m);border-radius:18px;background:#fff;overflow:hidden;box-shadow:var(--golge)}
 .ko-yb-golge{position:absolute;inset:0;opacity:.14;filter:grayscale(1)}.ko-yb-golge .kc{width:100%;height:100%}
-.ko-yb-yuva{position:relative;border:1.5px dashed #C9BFA3}
-.ko-yb-yuva .kc{position:absolute;inset:0;width:100%;height:100%}
+.ko-yb-yuva{position:relative;overflow:hidden;border:1.5px dashed #C9BFA3}
+.ko-yb-yuva .kc{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .ko-yb-simdi{background:rgba(255,210,63,.35);animation:koNefes 1s ease-in-out infinite alternate;box-shadow:inset 0 0 0 3px var(--sari)}
 .ko-yb-dolu{border-color:transparent;animation:kaPop .35s}
 .ko-yb-tamam{animation:kaJole .6s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 6px var(--yesil),var(--golge)}
@@ -229,4 +232,4 @@
 @keyframes kcNefes{to{transform:scale(1.02,1.035)}}
 @keyframes kcAgiz{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.kc-hayvan *{animation:none!important}.kn-oge-konus .kc-konus-agiz,.ka-konusuyor .kc-konus-agiz{opacity:1}}
-@media (prefers-reduced-motion:reduce){.kn *,.ko-av,.ko-tren,.ko-duman{animation:none!important;transition:none!important}.kn-kelime span{opacity:1}}
+@media (prefers-reduced-motion:reduce){.kn *,.ko-av,.ko-tren,.ko-duman{animation:none!important;transition:none!important}.ko-av.ko-bulundu{visibility:hidden}.kn-kelime span{opacity:1}}
