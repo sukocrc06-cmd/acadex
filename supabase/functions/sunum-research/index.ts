@@ -369,7 +369,10 @@ const pctOf = (t: string): Set<string> => new Set((String(t || "").match(/%\s?\d
 const sigNums = (t: string): string[] => { const pc = pctOf(t); return [...new Set(numTokens(t).filter((x) => !/^(1[5-9]|20)\d{2}$/.test(x)).filter((x) => /[.,]/.test(x) || x.length >= 3 || pc.has(x.replace(/[.,]/g, ""))).map((x) => x.replace(/[.,]/g, "")))]; };
 /* #85: eşit değerler (10, 10, 10) geçerli veridir ve korunur. Atılan yalnız sayaç dizisidir: her değer 0 ya da 1 ("2009: 1 milestone",
    History of Money 25.11.2026) — çizilecek bir ölçü yoktur. */
-const flatChart = (vals: number[]): boolean => vals.length >= 2 && new Set(vals).size === 1 && Math.abs(vals[0]) <= 1;
+/* #85-T: eşit değerli grafik sayıların büyüklüğüne göre atılmaz (%1-%1-%1, 10-10-10 geçerli veri olabilir). Yalnız sayım dökümü
+   veri değildir: değerler eşit VE birim yok ya da sayım birimi ("1 milestone", "1 olay": her etikete bir tane), etiketlerde birim yok. */
+const flatChart = (vals: number[], unit = "", labels: string[] = []): boolean => vals.length >= 2 && new Set(vals).size === 1 &&
+  /^(?:|adet|tane|kez|olay|olaylar|adım|aşama|madde|örnek|kilometre taşı|items?|events?|milestones?|steps?|stages?|times?|counts?|occurrences?)$/i.test(String(unit || "").trim()) && !labels.some((l) => /\([^)]{1,20}\)\s*$/.test(String(l)));
 /* #85: üretim yer tutucusu ("%?", "?%", "XX%", "TBD", "[değer]") gerçek değer gibi basılmaz: açıkça "veri yok" yazılır ve sayılır. */
 const YER_TUTUCU = /%\s?\?+|\?+\s?%|\b(?:XX+|xx+)\s?%|%\s?(?:XX+|xx+)\b|\b(?:TBD|TBA|TBC)\b|\[(?:sayı|değer|deger|oran|yıl|value|number|figure|year|x)\]|\?{2,}/g;
 const yerTutucu = (t: string, lang: string): { t: string; n: number } => { let n = 0; const y = String(t || "").replace(YER_TUTUCU, () => { n++; return lang === "en" ? "(no data)" : "(veri yok)"; }); return { t: n ? y.replace(/\s{2,}/g, " ").trim() : String(t || ""), n }; };
@@ -397,6 +400,23 @@ const baslikSayi = (t: string, lang = "tr"): { n: number; ham: string; ad: boole
   return null;
 };
 const vaatKorunur = (s: any, lang = "tr") => { const b = baslikSayi(s && s.title, lang); return !!b && b.n === (s.bullets || []).length; };
+/* #85-T: devam asetatı. Ana asetatın taşan maddesi/tablo satırı/KPI'sı aynı türde "(devam)" asetatı olur; plan kimliği ana kimlik + "b". */
+const devamAc = (L: any[], lang: string, kayip: any): any[] => { const out: any[] = [], ek = lang === "en" ? " (continued)" : " (devam)";
+  L.forEach((x: any) => { const d = x && x.devam; if (x) delete x.devam; out.push(x); if (!d) return; let no = 0;
+    const yeni = (o: any) => { no++; kayip.devam++; out.push({ title: String(x.title || "") + ek, kind: o.kind, bullets: o.bullets || [], warn: o.warn || [], heads: [], split: 0, stats: o.stats || [], chart: null, table: o.table || null, diagram: null, notes: "", image: null, src: (x.src || []).slice(), tasarim: "", rol: x.rol || "", plan: { ...(x.plan || {}), id: (x.plan && x.plan.id || "p") + "b" + no, tur: o.kind, devam: 1 } }); };
+    const m = d.n || 6; for (let a = 0; a < d.b.length; a += m) yeni({ kind: x.kind === "time" && d.b.length - a >= 2 ? "time" : "list", bullets: d.b.slice(a, a + m), warn: d.w.filter((i: number) => i >= a && i < a + m).map((i: number) => i - a) });
+    d.t.forEach((t: any) => { if (t.rows.length) yeni({ kind: "table", table: t }); });
+    if (d.st.length) yeni({ kind: "stat", stats: d.st }); });
+  return out; };
+/* #85-T: kullanıcı notunda istenen sayı ("4 hata", "dört öneri") başlıktan düşürülmez: başlığı küçültmek isteği karşılamaz.
+   Notta aynı sayı (rakam ya da sözcük) + en çok üç sözcük içinde başlıktaki bir sözcüğün 4 harflik kökü geçerse istenmiş sayılır. */
+const vaatIstendi = (s: any, talimat: string, lang: string): boolean => {
+  const b = baslikSayi(s && s.title, lang); if (!b || !talimat) return false;
+  const ad = SAYI_AD[lang === "en" ? "en" : "tr"][b.n], low = String(talimat).toLocaleLowerCase("tr");
+  const kok = String(s.title).toLocaleLowerCase("tr").split(/[^\p{L}]+/u).filter((w) => w.length >= 4 && w !== ad).map((w) => w.slice(0, 4));
+  for (const m of low.matchAll(new RegExp(`(?:^|[^\\p{L}\\d])(?:${b.n}|${ad})\\s+((?:\\p{L}+\\s+){0,2}\\p{L}+)`, "gu"))) if (m[1].split(/\s+/).some((w) => kok.some((k) => w.startsWith(k)))) return true;
+  return false;
+};
 const vaatDuzelt = (s: any, lang: string): boolean => {
   const b = baslikSayi(s.title, lang), m = (s.bullets || []).length; if (!b || s.kind === "stat" || s.kind === "chart" || s.kind === "table" || m < 2 || m >= b.n) return false;
   const yeni = b.ad ? SAYI_AD[lang === "en" ? "en" : "tr"][m] : String(m), t = String(s.title);
@@ -2649,6 +2669,7 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
     const story = STORY[String(body?.story || "")] || STORY[urStoryAuto(topic, niyet.talimat)] || "Story arc: introduction (why it matters) → body → conclusion with key takeaways.";
 
     let srcs: Src[] = [];
+    let tavilyF: ((q: string, deep: boolean, esik?: number) => Promise<any[]>) | null = null;      /* #85-T: hedefli araştırma aynı Tavily işlevini kullanır */
     let queries: string[] = [topic]; let topicEn = "", wikiT = "", wikiE = "", ask = ""; let aspects: string[] = [];
     const engine: { queries: number; web: number; wiki: number; butce?: unknown; sayi?: unknown; plan?: unknown; yazim?: unknown } = { queries: 1, web: 0, wiki: 0 };
     const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(topic, lang, niyet.talimat || "");
@@ -2692,13 +2713,14 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
 
       // 2) Tavily (varsa) ve Wikipedia paralel. İlk sorgu derin, ötekiler hızlı.
       fazBitir("arama_plan");
-      const tavily = async (q: string, deep: boolean): Promise<any[]> => {
-        if (!tKey) return []; if (kalan() < 45000) { if (!cagri.atlanan.includes("arama")) cagri.atlanan.push("arama"); return []; } cagri.tavily++;      /* #85: en düşük bütçede (60 sn) de arama yapılır; yazıma ≥ YZ_SON_PAY + 20 sn kalır */
+      const tavily = async (q: string, deep: boolean, esik = 45000): Promise<any[]> => {      /* esik: #85-T hedefli aramada 28 sn (sığ, tek sorgu) */
+        if (!tKey) return []; if (kalan() < esik) { if (!cagri.atlanan.includes("arama")) cagri.atlanan.push("arama"); return []; } cagri.tavily++;      /* #85: en düşük bütçede (60 sn) de arama yapılır; yazıma ≥ YZ_SON_PAY + 20 sn kalır */
         const r = await tfetch("https://api.tavily.com/search", { method: "POST", headers: { "Authorization": `Bearer ${tKey}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ query: q, search_depth: deep ? "advanced" : "basic", max_results: deep ? 8 : 5, include_raw_content: true, include_answer: false, ...(deep ? { chunks_per_source: 3 } : {}), exclude_domains: BLOCK }) }, Math.max(8000, Math.min(20000, kalan() - 45000)));
+          body: JSON.stringify({ query: q, search_depth: deep ? "advanced" : "basic", max_results: deep ? 8 : 5, include_raw_content: true, include_answer: false, ...(deep ? { chunks_per_source: 3 } : {}), exclude_domains: BLOCK }) }, Math.max(6000, Math.min(20000, kalan() - esik)));
         if (!r || !r.ok) { console.error("tavily", r?.status, q.length); return []; }
         const j: any = await r.json().catch(() => null); return Array.isArray(j?.results) ? j.results : [];
       };
+      tavilyF = tavily;
       const [tv, wTr, wEn] = await Promise.all([
         Promise.all(queries.map((q, i) => tavily(q, i === 0))),
         wikiPages(lang === "en" ? "en" : "tr", wikiT || topic, 1),
@@ -2888,7 +2910,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     let checked = 0, unverified = 0;
     /* #85 KAYIPSIZ SÖZLEŞME: modelin geçerli içeriği sessizce düşmez. Düşen/taşınan her şey sayılır (engine.kayip) ve her asetat bir
        plan kaydı taşır (plan.id kalıcı; amaç, istenen tür, son tür, dönüşüm nedeni). İstemci aynı kararı yeniden vermez, plan.tur'u okur. */
-    const kayip = { yerTutucu: 0, madde: 0, tablo: 0, donusum: 0, baslikSayi: 0, tekMadde: 0 };
+    const kayip = { yerTutucu: 0, madde: 0, tablo: 0, donusum: 0, baslikSayi: 0, tekMadde: 0, devam: 0, vaatEksik: 0 };
     const DONUSUM: Record<string, string> = { chart: "grafik_verisi_gecersiz", table: "tablo_bos", stat: "dogrulanmis_sayi_yok", time: "tarih_eksik", two: "taraf_adi_yok", quote: "cumle_degil", diagram: "diyagram_gecersiz" };
     /* Aynı destede bir özet cümlesi tırnak içinde Margaret Hamilton'a
        atfedilmişti. Söz kaynak metninde harfi harfine geçmiyorsa kişiye
@@ -2927,14 +2949,18 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     /* Bütün maddeler AYNI yılla başlıyorsa o yıl tarih değil, kaynağın yayın
        yılıdır ("2016 – şeker reddi…", "2016 – telefon…"): baştan atılır. */
     const dropYear = (bs: string[]) => { const ys = bs.map((b) => (b.match(/^\s*((?:1[5-9]|20)\d{2})\s*[–—:-]\s+(?=\S)/) || [])[1]); return bs.length >= 2 && ys[0] && ys.every((y) => y === ys[0]) ? bs.map((b) => { const t = b.replace(/^\s*\d{4}\s*[–—:-]\s+/, ""); return t.charAt(0).toLocaleUpperCase(lang === "en" ? "en" : "tr") + t.slice(1); }) : bs; };
-    const slides = out.slides.slice(0, n).map((s: any, pi: number) => {
+    const slides0 = out.slides.slice(0, n).map((s: any, pi: number) => {
       const ids = (Array.isArray(s.src) ? s.src : []).map((x: any) => Number(x)).filter((x: number) => srcs.some((y) => y.id === x));
       const idx = idxOf(ids);
       const kind = KINDS.includes(s.kind) ? s.kind : "list";
       const tz = { tasarim: YZ_TASARIM.includes(String(s.design)) ? String(s.design) : "", rol: YZ_ROL.includes(String(s.role)) ? String(s.role) : "" };      /* #84 */
       const yt = (t: string) => { const r = yerTutucu(t, lang); kayip.yerTutucu += r.n; return r.t; };      /* #85 */
       const bullets = dropYear((Array.isArray(s.bullets) ? s.bullets : []).map((x: any) => yt(dropLead(dropAttr(dropDated(cleanCite(String(x || ""))))))).filter(Boolean));
-      if (bullets.length > 6) { kayip.madde += bullets.length - 6; s.notes = `${String(s.notes || "").trim()} ${bullets.slice(6).join(" ")}`.trim(); bullets.length = 6; }      /* #85: fazla madde silinmez, nota taşınır */
+      /* #85-T: fazla madde (zaman çizelgesinin 7. olayı dahil) görünür kalır: ayrı "(devam)" asetatına geçer (en çok 2 devam); ancak ondan da fazlası nota */
+      /* Parçalar dengeli: 7 madde → 4 + 3 (6 + 1 değil). Bütün maddeler tek sayı serisiyse (≤12 nokta) bölünmez, grafik bütün seriyi çizer. */
+      const bol = bullets.length > 6 && !(kind === "list" && bullets.length <= 12 && seriesOf(bullets)) ? Math.min(6, Math.ceil(bullets.length / Math.min(3, Math.ceil(bullets.length / 6)))) : 0;
+      const fazlaB = bol ? bullets.splice(bol) : [];
+      if (fazlaB.length > bol * 2) { kayip.madde += fazlaB.length - bol * 2; s.notes = `${String(s.notes || "").trim()} ${fazlaB.splice(bol * 2).join(" ")}`.trim(); }
       if (kind === "quote" && !bullets.length) { const qt = String(s.quote || s.text || "").trim(); if (qt) bullets.push(qt); }
       if (kind === "quote" && bullets.length) bullets[0] = safeQuote(bullets[0]);
       const warn: number[] = [];
@@ -2957,15 +2983,21 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
         /* Bütün değerleri aynı olan grafik veri değildir: "History of Money" destesinde
            (25.11.2026) 2009/2015/2026 yıllarına birer "milestone" çizildi, listeye inince
            "2009: 1 milestone" maddeleri basıldı. Grafik atılır, değerler maddeye yazılmaz. */
-        if (flatChart(vals)) { chart = null; chartOk = false; }
+        if (flatChart(vals, chart.unit, chart.labels)) { chart = null; chartOk = false; }
       }
       /* #71: 4 sütun / 5 satır sınırı Q1–Q4 + ölçüt tablosunda Q4'ü kesiyordu (canlı C: "Ölçüt, Q1, Q2, Q3"). Dönem ve ölçütler tam kalır. */
       /* #79 L-04: hücreler de maddeler gibi cleanCite'tan geçer ("Yüksek rapor (source7)", "… holds (source 1)" tabloda yayına çıkıyordu); atıf "src" alanında */
       /* #85: sınırı aşan satır/sütun sessizce kesilmez: nota "Tablonun devamı" diye yazılır ve sayılır (engine.kayip) */
+      const devamT: any[] = [];
       const R0: string[][] = s.table && Array.isArray(s.table.rows) ? s.table.rows.map((r: any) => (Array.isArray(r) ? r : []).map((c: any) => (c === null || c === undefined ? "" : yt(cleanCite(String(c)))))) : [];
       if (s.table && Array.isArray(s.table.rows)) { const hd0 = (s.table.headers || []).map((h: any) => cleanCite(String(h)));
         const fazlaS = R0.slice(TB_SATIR), fazlaK = Math.max(hd0.length, ...R0.map((r: any[]) => r.length)) > TB_SUTUN;
-        if (fazlaS.length || fazlaK) { kayip.tablo += fazlaS.length + (fazlaK ? 1 : 0); const sat = (fazlaK ? R0 : fazlaS).map((r: any[]) => r.map((c: string, j: number) => (hd0[j] ? `${hd0[j]}: ` : "") + c).filter((c: string) => c.trim()).join(", ")).filter(Boolean);
+        /* #85-T: taşan satırlar aynı başlıklı "(devam)" tablosuna (en çok 2 × 8 satır), taşan sütunlar ilk sütunla ayrı devam tablosuna geçer; görünür kalır.
+           Ancak ondan da fazlası nota yazılır ve sayılır. */
+        for (let a = TB_SATIR; a < R0.length && devamT.length < 2; a += TB_SATIR) devamT.push({ headers: hd0.slice(0, TB_SUTUN), rows: R0.slice(a, a + TB_SATIR).map((r: string[]) => r.slice(0, TB_SUTUN)) });
+        if (fazlaK && devamT.length < 2) devamT.push({ headers: [hd0[0] || "", ...hd0.slice(TB_SUTUN, TB_SUTUN * 2 - 1)], rows: R0.slice(0, TB_SATIR).map((r: string[]) => [r[0] || "", ...r.slice(TB_SUTUN, TB_SUTUN * 2 - 1)]) });
+        const kalanS = R0.slice(TB_SATIR * 3);
+        if (kalanS.length) { kayip.tablo += kalanS.length; const sat = kalanS.map((r: any[]) => r.map((c: string, j: number) => (hd0[j] ? `${hd0[j]}: ` : "") + c).filter((c: string) => c.trim()).join(", ")).filter(Boolean);
           s.notes = `${String(s.notes || "").trim()} ${lang === "en" ? "Rest of the table" : "Tablonun devamı"}: ${sat.join("; ")}.`.trim(); } }
       let table = s.table && Array.isArray(s.table.rows) ? { headers: (s.table.headers || []).map((h: any) => cleanCite(String(h))).slice(0, TB_SUTUN), rows: R0.slice(0, TB_SATIR).map((r: string[]) => r.slice(0, TB_SUTUN)) } : null;
       let k = kind;
@@ -2981,7 +3013,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
          sınırlılıklar asetatı "birinci taraf / ikinci taraf" yer tutucusuyla basıldı. */
       if (k === "two" && (!Array.isArray(s.heads) || s.heads.slice(0, 2).filter((h: any) => /[\p{L}\d]/u.test(String(h || ""))).length < 2)) k = "list";
       const ser = k === "list" && !warn.length ? seriesOf(bullets) : null;
-      if (ser && !flatChart(ser.values)) { const { zaman, ...sv } = ser; k = "chart"; chart = { type: zaman ? "line" : "bar", ...sv }; chartOk = true; if (ser.values.every(userOnly)) chart.kaynak = "kullanici"; }      /* #83: zaman → çizgi, kategori → sütun */
+      if (ser && !flatChart(ser.values, ser.unit, ser.labels)) { const { zaman, ...sv } = ser; k = "chart"; chart = { type: zaman ? "line" : "bar", ...sv }; chartOk = true; if (ser.values.every(userOnly)) chart.kaynak = "kullanici"; }      /* #83: zaman → çizgi, kategori → sütun */
       if (chart && chart.type === "pie" && !pastaOk(chart)) chart.type = "bar";      /* #83: bağımsız yüzdeler pasta değildir */
       if (k === "chart" && (!chart || !chartOk)) k = "list";
       // Grafik listeye inince maddesi yoksa asetat boş sayılıp düşüyordu; değerler maddeye yazılır.
@@ -2997,8 +3029,11 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
         const sn = Number(s.n1) || Math.ceil(bullets.length / 2); bullets.forEach((b: string, i: number) => { bullets[i] = onekAt(b, String(s.heads[i < sn ? 0 : 1] || "")); });
         const it = warn.length ? null : ikiTablo(bullets, s.heads.map(String), Number(s.n1) || 0, lang); if (it) { k = "table"; table = it.table; bullets.splice(0, bullets.length, ...it.rest.slice(0, 1)); } }
       const plan = (son: string) => { if (son !== kind) kayip.donusum++; return { id: "p" + (pi + 1), amac: tz.rol, istenen: kind, tur: son, tasarim: son === "chart" && ser ? "chart" : tz.tasarim, ...(son !== kind ? { neden: DONUSUM[kind] || (son === "chart" ? "sayi_serisi" : son === "table" ? "olcut_tablosu" : "duzen") } : {}) }; };
-      if (ser) return { title: String(s.title || "").trim(), kind: k, bullets: [], warn: [], heads: [], stats: [], chart, table: null, notes: cleanNote(s.notes), image: imgOf(null), src: ids, ...tz, tasarim: "chart", plan: plan(k) };
-      return { title: yaz(cleanCite(String(s.title || ""))), kind: k, bullets: bullets.map(yaz), warn, heads: Array.isArray(s.heads) ? s.heads.slice(0, 2).map((h: any) => cleanCite(String(h))) : [], split: k === "two" ? Math.max(0, Math.min(bullets.length - 1, Number(s.n1) || 0)) : 0, stats: stats.filter((x: any) => x.ok).slice(0, 4).map((x: any) => ({ ...x, value: yaz(x.value) })), chart: k === "chart" ? chart : null, table: k === "table" ? table : null, diagram: k === "diagram" ? diagram : null, notes: cleanNote(s.notes), image: imgOf(s.image), src: ids, ...tz, plan: plan(k) };
+      /* #85-T: devam asetatları (madde / tablo / KPI) ana asetatın hemen ardına açılır (devamAc); uyarı indeksleri kendi maddelerine göre */
+      const fazlaSt = stats.filter((x: any) => x.ok).slice(4, 8);
+      const devam = { n: bol, b: fazlaB, w: fazlaB.map((b: string, i: number) => { if (!numTokens(b).length) return -1; checked++; if (verified(b, idx) || verified(b, knownIdx)) return -1; unverified++; return i; }).filter((i: number) => i >= 0), t: devamT, st: fazlaSt };
+      if (ser) return { title: String(s.title || "").trim(), kind: k, bullets: [], warn: [], heads: [], stats: [], chart, table: null, notes: cleanNote(s.notes), image: imgOf(null), src: ids, ...tz, tasarim: "chart", plan: plan(k), devam };
+      return { title: yaz(cleanCite(String(s.title || ""))), kind: k, bullets: bullets.map(yaz), warn, heads: Array.isArray(s.heads) ? s.heads.slice(0, 2).map((h: any) => cleanCite(String(h))) : [], split: k === "two" ? Math.max(0, Math.min(bullets.length - 1, Number(s.n1) || 0)) : 0, stats: stats.filter((x: any) => x.ok).slice(0, 4).map((x: any) => ({ ...x, value: yaz(x.value) })), chart: k === "chart" ? chart : null, table: k === "table" ? table : null, diagram: k === "diagram" ? diagram : null, notes: cleanNote(s.notes), image: imgOf(s.image), src: ids, ...tz, plan: plan(k), devam };
     });
 
     // İçeriği olmayan asetat (madde, sayı, grafik, tablo — hiçbiri yok) kurguya
@@ -3006,6 +3041,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     /* Düşen asetatın öncesindeki not son cümlesinde ona köprü kurar ("şimdi
        Armstrong'ın ünlü sözüne bakalım" — o asetat destede yoktu, 14.11.2026);
        asetat düşünce o cümle de düşer. */
+    const slides = devamAc(slides0, lang, kayip);
     dropRepeats(slides, lang);
     dropEchoes(slides, lang);
     slides.forEach((x: any) => { x.notes = noteFit(x, lang); }); noteEchoes(slides);
@@ -3031,7 +3067,9 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       t.bullets.push(x.bullets[0]); t.src = [...new Set([...t.src, ...x.src])];
       dropAt(i); sayiIz.birlesen++;
     }
-    slides.forEach((x: any) => { if (vaatDuzelt(x, lang)) kayip.baslikSayi++; });      /* #85: "dört hata" + üç madde → başlık üçe iner */
+    slides.forEach((x: any) => { const b = baslikSayi(x.title, lang), m = (x.bullets || []).length;      /* #85: "dört hata" + üç madde → başlık üçe iner */
+      if (b && m >= 1 && m < b.n && x.kind !== "stat" && x.kind !== "chart" && x.kind !== "table" && vaatIstendi(x, niyet.talimat || "", lang)) { x.vaat = { istenen: b.n, var: m }; kayip.vaatEksik++; return; }      /* #85-T: istenen sayı başlıkta kalır, eksik sayılır */
+      if (vaatDuzelt(x, lang)) kayip.baslikSayi++; });
     /* #44: içerik biçimi → uzun madde bölme → not yinelemesi (deterministik; anlam denetimi ve not uzatma bunları görür) */
     const anlati = { ...anlatiBicim(slides, lang), bolunen: 0, notCumle: 0 };
     slides.forEach((x: any, i: number) => { if (i < slides.length - 1) anlati.bolunen += uzunBol(x, lang); anlati.notCumle += notSade(x); });
@@ -3165,6 +3203,35 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
         slides.forEach((s: any) => { const weak = s.stats.filter((x: any) => x.weak); if (s.kind === "stat" && weak.length) { s.kind = "list"; s.stats.forEach((x: any) => { const i = s.bullets.length; s.bullets.push(`${x.value} — ${x.label}`); if (x.weak) { s.warn.push(i); (s.why = s.why || {})[i] = x.weak; } }); s.stats = []; } });
       } else console.warn("meaning check", gv.status);
     }
+    /* #85-T HEDEFLİ ARAŞTIRMA: anlam denetiminin "kaynakta bu anlamda yok" dediği sayılı maddelerden en çok 2'si için, arama anahtarı ve
+       süre (≥ 50 sn) varsa birer sığ Tavily sorgusu (konu + madde) ve TEK denetim çağrısı. Yeni kaynak yalnız denetçi "ok" derse ve maddenin
+       bütün sayıları o kaynağın metninde geçiyorsa eklenir; madde değişmez, yalnız uyarısı kalkar ve kaynağa bağlanır. Belge yolunda yok.
+       Ölçüm engine.hedefli (yalnız sayı). Başarısız arama/denetim sessizce başarı sayılmaz: "atlandi" nedeni yazılır. */
+    const hedefli: any = { aday: 0, arama: 0, yeni: 0, dogrulanan: 0, atlandi: "" };
+    if (!docText && body?.hedefliArama === true) {      /* istemci yalnız web araştırması açıkken gönderir */
+      const hA: any[] = []; slides.forEach((s: any, si: number) => (s.warn || []).forEach((bi: number) => { const t = s.bullets?.[bi]; if (t && numTokens(t).length && hA.length < 2) hA.push({ si, bi, text: t }); }));
+      hedefli.aday = hA.length;
+      if (hA.length && (!tavilyF || !tKey)) hedefli.atlandi = "anahtar";
+      else if (hA.length && kalan() < 50000) { hedefli.atlandi = "sure"; cagri.atlanan.push("hedefli"); }
+      else if (hA.length) {
+        const bul: any[] = [];
+        for (const c of hA) { const q = `${topic.slice(0, 80)} ${c.text.replace(/\[[\d,\s–-]+\]/g, "").slice(0, 140)}`.trim(); hedefli.arama++;
+          const rs = await tavilyF!(q, false, 28000); const ok = rs.filter((x: any) => x && x.url && !srcs.some((y) => y.url === x.url) && !BLOCK.some((b: string) => hostOf(x.url).endsWith(b)) && numTokens(c.text).every((t) => numTokens(String(x.raw_content || x.content || "")).includes(t)))[0];
+          if (ok) bul.push({ c, r: ok }); }
+        if (bul.length && kalan() > 20000) {
+          const sysH = `You are a strict fact checker. For each CLAIM decide from its SOURCE EXCERPT only: "ok" = the excerpt states this fact with this number and meaning; "unsupported" otherwise. Return ONLY JSON: {"r":[{"k":"","v":"ok|unsupported"}]}`;
+          const pl = bul.map((x: any, i: number) => { const tx = String(x.r.raw_content || x.r.content || ""); const nt = numTokens(x.c.text)[0]; const j = Math.max(0, tx.indexOf(nt) - 700); return { k: "h" + i, claim: x.c.text, source: tx.slice(j, j + 1600) }; });
+          const hv = await yardim("hedefli", sysH, JSON.stringify(pl), "openai/gpt-oss-20b", 600, Math.min(20000, kalan() - 8000), genisBaglam ? "gemini" : "groq");
+          let hr: any = null; try { hr = JSON.parse(hv.data?.choices?.[0]?.message?.content || ""); } catch { hr = null; }
+          if (!hv.ok || !hr || !Array.isArray(hr.r)) hedefli.atlandi = "denetim";
+          else for (const o of hr.r) { const i = Number(String(o?.k || "").slice(1)); const x = bul[i]; if (!x || o.v !== "ok") continue;
+            const id = Math.max(0, ...srcs.map((y) => y.id)) + 1, u = String(x.r.url);
+            srcs.push({ id, title: String(x.r.title || hostOf(u)).slice(0, 200), url: u, site: hostOf(u), date: String(x.r.published_date || "") || findYear(String(x.r.raw_content || x.r.content || ""), u), text: String(x.r.raw_content || x.r.content || "").slice(0, 20000), snippet: String(x.r.content || "").slice(0, 1400) });
+            hedefli.yeni++; hedefli.dogrulanan++;
+            const s: any = slides[x.c.si]; s.warn = (s.warn || []).filter((b: number) => b !== x.c.bi); if (s.why) delete s.why[x.c.bi]; if (!s.src.includes(id)) s.src.push(id); (s.hedefli = s.hedefli || []).push(x.c.bi); }
+        } else if (!bul.length) hedefli.atlandi = "bulunamadi";
+      }
+    }
     slides.forEach((s: any) => {
       if (s._ns) { const nt = s._ns.filter(Boolean).join(" "); if (nt) s.notes = nt; delete s._ns; }
       // Etiketi kaynakla örtüşmeyen grafik çizilmez: değerler uyarılı maddeye iner.
@@ -3186,7 +3253,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
     const focus = { aspects: aspects.length, sources: aspects.filter((a) => aspHit([a], srcs.map((x) => x.text).join(" ").slice(0, 200000))).length, covered: aspects.filter((a) => aspHit([a], body2)).length };
     console.log(`sunum arastirma: konu ${topic.length} | sorgular ${queries.length} | alt basliklar ${aspects.length} | kaynak ${srcs.length} | odak ${focus.covered}/${focus.aspects} (kaynakta ${focus.sources}) | anlati ${JSON.stringify(anlati)} | kalite ${JSON.stringify(kalite)} | niyet ${niyet.talimat.length}/${niyet.profil ? Object.keys(niyet.profil).length : 0}`);
     engine.sayi = { istenen: nc, uretilen: slides.length, ...sayiIz }; fazBitir("son");
-    Object.assign(engine as any, { kayip, surum: SUNUM_SURUM, zaman: { ...faz, toplam: Date.now() - istekT0, butce: butceMs }, cagri, anlam: { saglayici: (meaning as any).atlandi ? null : genisBaglam ? "gemini" : gKey ? "groq" : "gemini", ...meaning } });      /* #85: ölçüm (yalnız sayı) */      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
+    Object.assign(engine as any, { kayip, hedefli, surum: SUNUM_SURUM, zaman: { ...faz, toplam: Date.now() - istekT0, butce: butceMs }, cagri, anlam: { saglayici: (meaning as any).atlandi ? null : genisBaglam ? "gemini" : gKey ? "groq" : "gemini", ...meaning } });      /* #85: ölçüm (yalnız sayı) */      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
     return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [] } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });
   } catch (e) {
     console.error("sunum-research", String((e as Error)?.name || "hata").slice(0, 40));      /* #56: istisna metni/yığını (adres, içerik) günlüğe ve yanıta girmez */

@@ -151,7 +151,7 @@ test('UYDURMA ALINTI VE NOTTA KAYNAK ETİKETİ (14.11.2026, dördüncü canlı d
      diye yazılmıştı — yüksek sesle okunan metinde anlamsız; (3) Kaynakça notu
      kaynak listesini baştan okuyordu. Temizleyiciler gerçek kodla koşulur. */
   const ts = require('typescript');
-  const a = sr.indexOf('const cleanNote'), a2 = sr.indexOf('async function groq'), b0 = sr.indexOf('const flat = (t: string)'), b = sr.indexOf('const slides = out.slides');
+  const a = sr.indexOf('const cleanNote'), a2 = sr.indexOf('async function groq'), b0 = sr.indexOf('const flat = (t: string)'), b = sr.indexOf('const slides0 = out.slides');      /* #85-T: eşleme sonucu slides0, devam asetatları ondan sonra (devamAc) */
   assert.ok(a > 0 && a2 > a && b0 > a2 && b > b0, 'cleanNote / safeQuote bulunamadı');
   const js = ts.transpileModule(sr.slice(a, a2) + sr.slice(b0, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const srcs = [{ text: 'Hamilton said: There was no choice but to be pioneers.', snippet: '' }];
@@ -894,8 +894,10 @@ test('CANLI DESTE 25.11 (History of Money) — sorgu dili, sabit grafik, yinelen
   const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'flatChart', 'dropRepeats']);
   assert.equal(R.flatChart([1, 1, 1]), true);
   assert.equal(R.flatChart([2009, 2015]), false);
-  assert.match(ts, /if \(flatChart\(vals\)\) \{ chart = null; chartOk = false; \}/, 'sabit değerli grafik maddeye iniyor');
-  assert.match(ts, /if \(ser && !flatChart\(ser\.values\)\)/);
+  assert.match(ts, /if \(flatChart\(vals, chart\.unit, chart\.labels\)\) \{ chart = null; chartOk = false; \}/, 'sabit değerli grafik maddeye iniyor');
+  assert.match(ts, /if \(ser && !flatChart\(ser\.values, ser\.unit, ser\.labels\)\)/);
+  /* #85-T: eşit değer büyüklüğe göre değil birime göre: sayım dökümü ("1 milestone") veri değil, ölçülü eşit değer (%1-%1-%1) veri */
+  assert.equal(R.flatChart([1, 1, 1], 'milestone'), true); assert.equal(R.flatChart([1, 1, 1], '%'), false); assert.equal(R.flatChart([10, 10, 10], ''), true); assert.equal(R.flatChart([10, 10, 10], 'MW'), false);
   assert.ok(R.sigNums('Over 80% of transactions use cash').includes('80'), '%80 anlamlı sayı değil');
   assert.ok(!R.sigNums('80 kişi katıldı').includes('80'), 'yüzdesiz iki haneli sayı yinelenme sayılmamalı');
   const S = (kind, bullets, stats = []) => ({ kind, bullets, warn: [], stats, table: null });

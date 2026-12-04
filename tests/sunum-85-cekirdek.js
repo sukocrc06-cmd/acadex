@@ -96,8 +96,8 @@ test('A4 süre bütçesi: istemcinin söylediği süre (sure) sınırlanır; yan
   const yavas = () => new Promise((ok) => setTimeout(() => ok(gm(JSON.stringify(YAZAR))), 50));
   r = await kos({ sure: 60000 }, { gemini: yavas }); assert.equal(r.status, 200); assert.ok(r.j.engine.zaman.toplam < 60000);
 });
-test('A5 mutasyon: eski flatChart (eşit değerli her grafik düz) geri gelirse 10-10-10 grafiği düşer — A1 bunu yakalar', async () => {
-  const m = derle(degis(SRV_K, 'new Set(vals).size === 1 && Math.abs(vals[0]) <= 1;', 'new Set(vals).size === 1;'));
+test('A5 mutasyon: eski flatChart (eşit değerli her grafik düz, birime bakmadan) geri gelirse 10-10-10 grafiği düşer — A1 bunu yakalar', async () => {
+  const m = derle(degis(SRV_K, 'new Set(vals).size === 1 &&\n  /^(?:|adet', 'new Set(vals).size === 1 || /^(?:|adet'));
   const r = await kos({}, { kaynak: m }); const ch = bul(r.j, 'Bölgesel'); assert.ok(!ch || ch.kind !== 'chart', 'mutasyon etkisiz');
 });
 
