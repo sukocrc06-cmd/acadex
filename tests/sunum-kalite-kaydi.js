@@ -298,12 +298,12 @@ test('FOTOĞRAF ADAYLIĞI VE SESSİZ VAZGEÇME (14.11.2026)', () => {
 });
 
 test('ZAMAN ÇİZELGESİ: GELEN ADIM KADAR DURAK (14.11.2026)', () => {
-  assert.match(ink, /var n = b && b\.length \? Math\.min\(4, b\.length\) : 4, off = \(4 - n\) \* 100;/,
+  assert.match(ink, /var n = b && b\.length \? Math\.min\(6, b\.length\) : 4, off = \(4 - n\) \* 100,/,      /* #85: 6 olaya kadar (5–6'da eşit aralık) */
     'durak sayısı hâlâ sabit 4 — 3 adımlık çizelgede "4. adım" yer tutucusu perdeye çıkar');
-  assert.match(ink, /for \(var i = 0; i < n; i\+\+\) \{ out\.push\(E\('ellipse', 104 \+ off \+ i \* 200/,
+  assert.match(ink, /for \(var i = 0; i < n; i\+\+\) \{ var cx0 = [^;]+; out\.push\(E\('ellipse', n > 4 \? cx0 - 14 : 104 \+ off \+ i \* 200/,
     'duraklar ortalanmıyor');
   // Hiç adım yokken 4 yer tutucu kalmalı: boş asetata bu düzeni elle seçmenin yolu o.
-  assert.match(ink, /text: \(i \+ 1\) \+ '\. adım', size: 19, align: 'center', muted: true/,
+  assert.match(ink, /text: \(i \+ 1\) \+ '\. adım', size: fs, align: 'center', muted: true/,
     'elle kurulan destede yer tutucu duraklar kalkmış');
 });
 

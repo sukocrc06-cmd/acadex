@@ -295,10 +295,15 @@ test('B3 uydurma kişi, kurum, yer ve kısaltma reddedilir', () => {
 });
 test('B4 olumsuzluk, koşul, neden, karşılaştırma ve kesinlik değişimi reddedilir (ekli biçimler dahil)', () => {
   const F = kur({ deck: D.catisma() }), d = F.deck, T = F.onHedef(bul(F, 'CLAIM_SOURCE_CONFLICT'), d);
-  const P = (y) => ({ tur: 'wording_only', hedefler: [{ element_id: 'u1', expected_text_hash: T.metinHash, replacement_text: y + '\n' + GOC }], kanit: [], korunan: [], eklenen: [], sinir: [] });
+  const P = (y) => ({ tur: 'wording_only', onarim: true, hedefler: [{ element_id: 'u1', expected_text_hash: T.metinHash, replacement_text: y + '\n' + GOC }], kanit: [], korunan: [], eklenen: [], sinir: [] });
   const B = 'Türkiye nüfusu 2023 yılında 85,3 milyon kişi';
-  [[B + ' değildir.', 'olumsuz'], [B + ' değil.', 'olumsuz'], ['Hiçbir kaynakta ' + B.toLowerCase() + ' yazmaz.', 'olumsuz'], [B + ' olmayan bir ülkedir.', 'olumsuz'], ['Eğer doğruysa ' + B.toLowerCase() + 'dir.', 'kosul'],
+  [[B + ' değildir.', 'olumsuz'], [B + ' değil.', 'olumsuz'], ['Hiçbir kaynakta ' + B.toLowerCase() + ' yazmaz.', 'olumsuz'], [B + ' olmayan bir ülkedir.', 'olumsuz'],
     [B + 'dir; göç nedeniyle arttı.', 'neden'], [B + 'dir, daha fazla.', 'karsi'], [B + 'yle en kalabalık ülkedir.', 'mutlak'], [B + 'dir, kesinlikle.', 'mutlak']].forEach(([y, k]) => assert.equal(F.onDenetle(P(y), T, d), k, y));
+  /* #85 asimetri: koşul EKLEMEK iddiayı daraltır (kabul); neden/karşılaştırma/kesinlik eklemek yukarıda red */
+  assert.equal(F.onDenetle(P(B + 'dir, eğer veri doğruysa.'), T, d), null);
+  /* koşulu SİLMEK iddiayı genişletir: red */
+  const K = kur({ deck: deste(['Eğer veri doğruysa Türkiye nüfusu 2023 yılında 85,3 milyon kişidir.', GOC], [kay('https://www.tuik.gov.tr/a', [NUF]), kay('https://www.ornekhaber.com/b', ['Türkiye nüfusu 2023 yılında 79,8 milyon kişi olarak açıklandı.'])]) });
+  const xk = bul(K, 'CLAIM_SOURCE_CONFLICT'); if (xk) { const Tk = K.onHedef(xk, K.deck); assert.equal(K.onDenetle({ tur: 'wording_only', onarim: true, hedefler: [{ element_id: 'u1', expected_text_hash: Tk.metinHash, replacement_text: 'Türkiye nüfusu 2023 yılında 85,3 milyon kişidir.\n' + GOC }], kanit: [], korunan: [], eklenen: [], sinir: [] }, Tk, K.deck), 'kosul'); }
   /* tersine: var olan olumsuzluğu silmek de değişimdir */
   const G = kur({ deck: deste(['Türkiye nüfusu 2023 yılında 85,3 milyon kişi değildir.', GOC], [kay('https://www.tuik.gov.tr/a', [NUF]), kay('https://www.ornekhaber.com/b', ['Türkiye nüfusu 2023 yılında 79,8 milyon kişi olarak açıklandı.'])]) });
   const xg = bul(G, 'CLAIM_SOURCE_CONFLICT'); if (xg) { const Tg = G.onHedef(xg, G.deck); assert.equal(G.onDenetle({ tur: 'wording_only', hedefler: [{ element_id: 'u1', expected_text_hash: Tg.metinHash, replacement_text: IDD + '\n' + GOC }], kanit: [], korunan: [], eklenen: [], sinir: [] }, Tg, G.deck), 'olumsuz'); }
@@ -717,7 +722,12 @@ test('K2 sunucu #53 bloğu: tek istek, yeniden deneme yok, katı şema, iddia_do
   assert.ok(!S.ON_KOD.includes('NOTES_ECHO') && !S.ON_KOD.includes('TEXT_OVERFLOW') && !S.ON_KOD.includes('REPEATED_LAYOUT'));
   const gv = kur({ deck: D.catisma() }), x = bul(gv, 'CLAIM_SOURCE_CONFLICT'), tm = S.onIstekTemizle(kopya(gv.onIstek(gv.onHedef(x, gv.deck), gv.deck).govde));
   const o = (ek) => JSON.stringify(Object.assign({ issue_code: tm.kod, proposal_type: 'wording_only', targets: [{ element_id: 'u1', expected_text_hash: tm.hedefler[0].hash, replacement_text: tm.hedefler[0].metin + ' x' }], evidence: [], preserved_facts: [], added_facts: [], reason: 'r', limitations: [] }, ek));
-  assert.ok(S.onDogrula(tm, o({})).oneri); assert.equal(S.onDogrula(tm, o({ fazla: 1 })).hata, 'alan'); assert.equal(S.onDogrula(tm, 'x').hata, 'json');
+  assert.ok(S.onDogrula(tm, o({})).oneri); assert.equal(S.onDogrula(tm, 'x').hata, 'json');
+  /* #85: fazladan alan okunmaz ama öneriyi düşürmez (canlıda biçim yüzünden ret); çıktı yalnız bilinen alanlar. Eksik alan yine 'alan'. Yankılanan yanlış karma isteğin karmasıyla yazılır. */
+  { const r = S.onDogrula(tm, o({ fazla: 1 })); assert.ok(r.oneri && !('fazla' in r.oneri)); assert.deepEqual(Object.keys(r.oneri).sort(), S.ON_ALAN.slice().sort());
+    const j = JSON.parse(o({})); delete j.reason; assert.equal(S.onDogrula(tm, JSON.stringify(j)).hata, 'alan');
+    const h = S.onDogrula(tm, o({ targets: [{ element_id: 'u1', expected_text_hash: 'yanlis', replacement_text: tm.hedefler[0].metin + ' x' }] })); assert.equal(h.oneri.targets[0].expected_text_hash, tm.hedefler[0].hash);
+    assert.equal(S.onDogrula(tm, o({ targets: [{ element_id: 'u9', expected_text_hash: tm.hedefler[0].hash, replacement_text: 'x' }] })).hata, 'hedef'); }
   assert.equal(S.onDogrula(tm, o({ targets: [{ element_id: 'u1', expected_text_hash: tm.hedefler[0].hash, replacement_text: tm.hedefler[0].metin + ' https://kotu.example' }] })).hata, 'adres');
   assert.equal(S.onDogrula(tm, o({ targets: [{ element_id: 'u1', expected_text_hash: tm.hedefler[0].hash, replacement_text: tm.hedefler[0].metin + ' [3]' }] })).hata, 'atif');
   assert.equal(S.onDogrula(tm, o({ proposal_type: 'insufficient_evidence' })).hata, 'hedef'); assert.equal(S.onDogrula(tm, o({ added_facts: ['x'] })).hata, 'olgu');

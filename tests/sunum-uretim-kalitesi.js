@@ -36,7 +36,7 @@ const { test, summary } = makeRunner();
 const cut = (src, a, b) => { const i = src.indexOf(a); assert.ok(i >= 0, 'bulunamadı: ' + a.slice(0, 60)); const j = src.indexOf(b, i + a.length); assert.ok(j > i, 'son bulunamadı: ' + b.slice(0, 60)); return src.slice(i, j); };
 const kopya = (x) => JSON.parse(JSON.stringify(x));
 
-const F = loadFromSource(SRV_PATH, ['numTokens', 'pctOf', 'sigNums', 'kelimeSay', 'kok5', 'SD_PROFIL', 'UR_TALIMAT_MAX', 'UR_PROFIL_EN', 'UR_YOGUN', 'urTalimat', 'urProfil', 'urNiyet',
+const F = loadFromSource(SRV_PATH, ['SAYI_RE', 'numTokens', 'pctOf', 'sigNums', 'kelimeSay', 'kok5', 'SD_PROFIL', 'UR_TALIMAT_MAX', 'UR_PROFIL_EN', 'UR_YOGUN', 'urTalimat', 'urProfil', 'urNiyet',
   'UR_HIPOTEZ', 'UR_NEDEN', 'urStoryAuto', 'UR_DOLGU', 'UR_BAGLAC', 'UR_GENEL', 'urKalite']);
 
 /* ---------- istemci dilimleri ---------- */
@@ -106,7 +106,7 @@ test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) ayn�
   /* #72: üç deneme tek `bas` başlığını paylaşır (en çok iki yazım isteği; 413'te küçülür, 429'da durur) */
   assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 1);
   assert.equal((srv.match(/sys, bas \+ srcBlock\(/g) || []).length, 3);
-  assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), 600\)/);
+  assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), (?:"openai\/gpt-oss-20b", )?600(?:, \d+)?\)/);      /* #85: yardim() (Groq, yoksa Gemini) */
 });
 test('A5 anlatı: açık seçim önce, sonra yalnız işaretle hipotez/neden, yoksa eski varsayılan; eski dört kurgu yerinde', () => {
   assert.match(srv, /const story = STORY\[String\(body\?\.story \|\| ""\)\] \|\| STORY\[urStoryAuto\(topic, niyet\.talimat\)\] \|\| "Story arc: introduction \(why it matters\) → body → conclusion with key takeaways\.";/);
@@ -569,7 +569,7 @@ test('K9 #67 kaynak: sunucu sonuç maddesini silmez; istemci idGuncel ile okur, 
 
 /* ================================ H · MALİYET ================================ */
 test('H1 yeni model/ağ çağrısı yok: sunucuda groq( 14, fetch( 17, Gemini ve Tavily adresi birer (#66 öncesiyle aynı)', () => {
-  assert.equal((srv.match(/groq\(/g) || []).length, 14); assert.equal((srv.match(/fetch\(/g) || []).length, 19);      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
+  assert.equal((srv.match(/groq\(/g) || []).length, 13); assert.equal((srv.match(/fetch\(/g) || []).length, 19);      /* #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde (14 → 13; çağrı artmadı) */      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
   { const b74 = cut(srv, '/* ===================== #74', '/* #74 son */'); assert.equal((b74.match(/fetch\(/g) || []).length, 2); assert.ok(/o\.fetch\(`\$\{PLAN_UC\}/.test(b74) && /o\.fetch\(ID_UC,/.test(b74)); }
   assert.equal((srv.match(/generativelanguage/g) || []).length, 1); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
   const blok = cut(srv, '/* ---------- #66 (Phase 13', 'async function groq');

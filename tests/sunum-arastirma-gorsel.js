@@ -81,7 +81,7 @@ test('YAZAR: dolu not, gerçek giriş ve sonuç, asetat başına görsel ipucu',
   assert.match(sr, /"cover_image":\{"q":"","entity":""\}/, 'kapak görseli ipucu istenmiyor');
   assert.match(sr, /image: imgOf\(s\.image\)/, 'ipucu istemciye taşınmıyor');
   // İçeriksiz asetat kurguya girmez.
-  assert.match(sr, /if \(!x\.title \|\| \(!x\.bullets\.length && !x\.stats\.length && !x\.chart && !x\.table\)\) \{? ?dropAt\(i\)/,      /* #83 (E): düşen asetat sayılır (sayiIz.bos) */
+  assert.match(sr, /if \(!x\.title \|\| \(!x\.bullets\.length && !x\.stats\.length && !x\.chart && !x\.table(?: && !x\.diagram)?\)\) \{? ?dropAt\(i\)/,      /* #83 (E): düşen asetat sayılır (sayiIz.bos) */
     'içeriği olmayan asetat istemciye gidiyor ve yer tutucuyla basılıyor');
 });
 
@@ -222,7 +222,7 @@ test('ASETATTA "(Kaynak 2, 8)" KALMAZ, UYDURMA GRAFİK, ÇİFT SONUÇ (14.11.202
   const f = new Function(ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return cleanCite;')();
   assert.equal(f('Collins Columbia’da yörüngede kaldı (Kaynak 1, 2, 8)'), 'Collins Columbia’da yörüngede kaldı');
   assert.equal(f('650 milyon izleyici (NASA tahmini)'), '650 milyon izleyici (NASA tahmini)', 'kurum adı silinmemeli');
-  assert.match(sr, /\.map\(\(x: any\) => dropLead\(dropAttr\(dropDated\(cleanCite\(String\(x \|\| ""\)\)\)\)\)\)\.filter\(Boolean\)\.slice\(0, 6\)/, 'maddeler temizlenmiyor');
+  assert.match(sr, /\.map\(\(x: any\) => (?:yt\()?dropLead\(dropAttr\(dropDated\(cleanCite\(String\(x \|\| ""\)\)\)\)\)\)?\)\.filter\(Boolean\)/, 'maddeler temizlenmiyor');
   assert.ok(sr.includes('Never split a total into parts the sources do not give'), 'yazara uydurma dağılım yasağı yok');
   assert.ok(sr.includes('a total divided into parts the source does not state is "unsupported"'), 'denetçi uydurma dağılımı geçiriyor');
   assert.match(ink, /if \(plotMeta\.via !== 'research' && !body\.slice\(-2\)\.some/, 'araştırmalı destede ikinci sonuç öneriliyor');
@@ -285,13 +285,13 @@ test('TOKEN BÜTÇESİ: anlam denetimi ve büyük model sınıra takılmaz (14.1
   assert.match(sr, /if \(tokB <= 0 \|\| !srcBlock\(blok, tokB\)\) return devamYanit\("too_large"/, 'bütçeye sığmayan blok yine gönderiliyor');
   assert.ok(!/srcBlock\(18000\)/.test(sr), '18 bin karakterlik blok geri gelmiş');
   /* #72/#73: 413'te büyük model gqKucult'un küçülttüğü blokla bir kez yeniden denenir */
-  assert.match(sr, /blok = nb; tokB = yeni\.tok; gqSay\+\+; g = await groq\(gKey, "openai\/gpt-oss-120b", sys, bas \+ srcBlock\(blok, tokB\)/, '413\'te büyük model küçük blokla yeniden denenmiyor');
-  assert.match(sr, /let payload = pack\(10000\);/, 'denetim yükü karakter bütçesiyle kesilmiyor');
+  assert.match(sr, /blok = nb; tokB = yeni\.tok; gqSay\+\+; (?:cagri\.groq\+\+; )?g = await groq\(gKey!?, "openai\/gpt-oss-120b", sys, bas \+ srcBlock\(blok, tokB\)/, '413\'te büyük model küçük blokla yeniden denenmiyor');
+  assert.match(sr, /let payload = (?:genisBaglam \? pack\(40000, 1600\) : )?pack\(10000\);/, 'denetim yükü karakter bütçesiyle kesilmiyor');      /* #85: Gemini yolunda geniş bütçe, Groq yolunda 10000 aynı */
   assert.match(sr, /payload = pack\(4500\);/, 'yedek model yarım yükle denenmiyor');
-  assert.match(sr, /source: c\.ctx\.slice\(0, 420\)/, 'iddia başına kaynak parçası kısaltılmıyor');
+  assert.match(sr, /const pack = \(limit: number, kes = 420\) =>[^\n]*source: c\.ctx\.slice\(0, kes\)/, 'iddia başına kaynak parçası kısaltılmıyor (#85: Groq yolunda 420, Gemini yolunda 1600)');
   // Öncelik sırası gerçek kodla: sayı kutusu ve grafik, sayısız maddeden önce gider.
   const ts = require('typescript');
-  const a = sr.indexOf('const rank = '), b = sr.indexOf('let payload = pack');
+  const a = sr.indexOf('const rank = '), b = sr.indexOf('let payload = ', a);      /* #85: payload satırı Gemini/Groq seçimiyle başlar */
   const numTokens = (t) => t.match(/\d+/g) || [];
   const claims = [{ k: '0.b0', text: 'sayısız uzun bir madde', ctx: 'x'.repeat(900) }, { k: '0.n1', text: 'not 5', ctx: 'y' }, { k: '1.s0', text: '%85', ctx: 'z' }, { k: '2.c0', text: 'g: 3', ctx: 'w' }, { k: '0.b1', text: 'madde 7', ctx: 'q' }];
   const pack = new Function('claims', 'numTokens', ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return pack;')(claims, numTokens);
@@ -366,7 +366,7 @@ test('DÜZEN ÇEŞİTLERİ: aynı tür art arda farklı görünümle basılır (
    21,5 milyar $) beş asetatta tekrarladı, kurum adlarının listesini "alıntı"
    diye bastı, kaynakçaya adresteki yıl aralığından "(2015)" yazdı. Kalite
    puanı yine de 92 çıktı — yani bunu ölçen bir şey yoktu. */
-const SR = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['numTokens', 'pctOf', 'sigNums', 'sameStory', 'dropRepeats', 'isSentence', 'seriesOf', 'timeOk', 'trDec', 'AY', 'findYear']);
+const SR = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'sameStory', 'dropRepeats', 'isSentence', 'seriesOf', 'timeOk', 'trDec', 'AY', 'findYear']);
 
 test('KAYNAK: aynı ajans haberinin kopyası ikinci kaynak sayılmaz', () => {
   const aa = 'Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. 21,5 milyar dolar ithalat önlendi, 354 milyon ton emisyon engellendi.';
@@ -385,14 +385,14 @@ test('KURGU: aynı rakam ikinci kez madde olmaz; özet asetatı hariç', () => {
   assert.equal(SR.dropRepeats(d), 1);
   assert.deepEqual(d[1].bullets, ['Maliyetlerde istikrar']); assert.deepEqual(d[1].warn, [0], 'uyarı sırası kalan maddeye kaymalı');
   assert.equal(d[2].bullets.length, 2, 'zaman çizelgesi bozulmaz'); assert.equal(d[3].bullets.length, 1, 'son asetat özet: tekrar serbest');
-  assert.ok(sr.indexOf('dropRepeats(slides);') < sr.indexOf('const dropAt ='), 'tek maddeye inen asetatı komşuya taşıyan adım sonra çalışmalı');
+  assert.ok(sr.indexOf('dropRepeats(slides, lang);') < sr.indexOf('const dropAt ='), 'tek maddeye inen asetatı komşuya taşıyan adım sonra çalışmalı');
 });
 
 test('KURGU: alıntı bir cümledir; ad listesi alıntı diye basılmaz', () => {
   assert.equal(SR.isSentence('SHURA Enerji Dönüşümü Merkezi – Avrupa Climate Foundation, Agora Energiewende, Sabancı Üniversitesi ortaklığı'), false);
   assert.equal(SR.isSentence('“Bu, bir insan için küçük bir adım.”'), true);
   assert.match(sr, /if \(k === "quote" && bullets\.length && !isSentence\(bullets\[0\]\)\) k = "list";/);
-  assert.match(ink, /b\[0\]\.length < 220 && \/\[\.!\?…\]/, 'istemcinin akıllı düzeni de tek maddeyi cümle değilse alıntıya çevirmemeli');
+  assert.match(ink, /b\[0\]\.length < 260 && \(\/\^\\s\*\["“«\]\//, 'istemcinin akıllı düzeni de tek maddeyi cümle değilse alıntıya çevirmemeli (#85: yalnız tırnaklı söz alıntı olur)');
 });
 
 test('KAYNAKÇA: adresteki yıl aralığı yayın yılı değildir', () => {
@@ -479,7 +479,7 @@ test('YAZIM: kesilmez tire, ISO tarih, yüzde işareti; başlıksız "two" liste
   assert.strictEqual(yazim('10% rise', 'en'), '10% rise');
   assert.match(sr, /if \(k === "two" && \(!Array\.isArray\(s\.heads\)[^\n]*k = "list";/, 'taraf adı olmayan "two" yer tutucuyla basılıyor');
   assert.ok(sr.includes('never invent a day or month'), 'çizelgede uydurma gün/ay yasağı yok');
-  assert.match(ink, /\|\| \/\^\\s\*\[-‑–—\]\\s\*\\d\/\.test\(m\[3\]\)\) return null;/, 'aralık sayı ve etiket diye bölünüyor');
+  assert.match(ink, /if \(\/\^\\s\*\[-‑–—\]\\s\*\\d\/\.test\(sonra\) \|\| \/\\d\\s\*\[-‑–—\]\\s\*\$\/\.test\(x\.slice\(0, m\.index\)\)\) return null;/, 'aralık sayı ve etiket diye bölünüyor (#85 syKpi)');
 });
 
 test('KURGU: iki kolonda madde kendi tarafına dizilir; "nasıl/yolları" konusu yanıtlanır', () => {
@@ -640,7 +640,7 @@ test('CANLI DESTE 14.11 (zaman yönetimi) — sunucu: "(src1)", uydurma sayı as
      inmiş asetat için "bu çizgi grafikte" diye anlatıyordu. */
   const pick = (a, b) => { const i = sr.indexOf(a), j = sr.indexOf(b, i); assert.ok(i > 0 && j > i, a + ' bulunamadı'); return sr.slice(i, j); };
   const ts = require('typescript');
-  const js = ts.transpileModule(pick('const keysOf', 'const aspHit') + pick('const dropEchoes', '/* "Alıntı" bir cümledir') + pick('const cleanCite', 'async function groq'), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  const js = ts.transpileModule(pick('const keysOf', 'const aspHit') + pick('const SAYI_AD', '/* #85: yapılandırılmış diyagram') + pick('const dropEchoes', '/* "Alıntı" bir cümledir') + pick('const cleanCite', 'async function groq'), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const f = new Function(js + ';return { cleanCite, statOdd, noteFit, dropEchoes };')();
   assert.equal(f.cleanCite('Pomodoro odaklanmayı artırır (src1). Bitti [src 2, src4]'), 'Pomodoro odaklanmayı artırır. Bitti');
   assert.equal(f.cleanCite('Öncelik matrisi (src2, src4) işleri ayırır (Kaynak 3)'), 'Öncelik matrisi işleri ayırır');
@@ -664,7 +664,7 @@ test('CANLI DESTE 14.11 (zaman yönetimi) — sunucu: "(src1)", uydurma sayı as
   assert.deepEqual(d[2].bullets, ['Uyku düzeni dikkat süresini uzattığı için verimliliği doğrudan belirler']);
   assert.deepEqual(d[2].warn, [0], 'uyarı sırası kayan maddeyle birlikte kaymalı');
   assert.equal(d[3].bullets.length, 1, 'son asetat özettir, yineleyebilir');
-  assert.ok(sr.indexOf('dropEchoes(slides);') > sr.indexOf('dropRepeats(slides);') && sr.indexOf('dropEchoes(slides);') < sr.indexOf('const dropAt ='), 'boşalan asetatı düşüren adım sonra çalışmalı');
+  assert.ok(sr.indexOf('dropEchoes(slides, lang);') > sr.indexOf('dropRepeats(slides, lang);') && sr.indexOf('dropEchoes(slides, lang);') < sr.indexOf('const dropAt ='), 'boşalan asetatı düşüren adım sonra çalışmalı');
   assert.match(sr, /slides\.forEach\(\(x: any\) => \{ x\.notes = noteFit\(x, lang\); \}\);/);
   assert.ok(sr.includes('"(src2)"') && sr.includes('In Turkish say "slayt"') && sr.includes('"Sabah: dakika"'), 'istemde yeni yasaklar yok');
   // üst üste iki fotoğraf: aynı sorgu ikinci kez Unsplash'e gitmez, ikinci fotoğraf aynı "i" ile döner
@@ -848,7 +848,7 @@ test('CANLI DESTE 14.11 (kanın fizyolojik özellikleri) — şablon notu yenide
   assert.match(blok, /filter\(\(t\) => !numTokens\(t\)\.length \|\| verified\(t, idxN\)\)/);
   assert.match(blok, /noteEchoes\(outN\);/);
   assert.match(blok, /length >= 2 && x\.notes\.split\(\/\\s\+\/\)\.length >= 20/);
-  const { numTokens, buildNumIndex, verified } = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['numTokens', 'variants', 'buildNumIndex', 'verified']);
+  const { numTokens, buildNumIndex, verified } = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'numTokens', 'variants', 'buildNumIndex', 'verified']);
   const idx = buildNumIndex('Kanın viskozitesi suyun 4,5 katıdır');
   assert.ok(verified('Kan sudan 4,5 kat daha akışmazdır.', idx));
   assert.ok(numTokens('Viskozite 37 derecede ölçülür.').length && !verified('Viskozite 37 derecede ölçülür.', idx), 'asetatta olmayan sayı notta kalıyor');
@@ -891,7 +891,7 @@ test('CANLI DESTE 25.11 (History of Money) — sorgu dili, sabit grafik, yinelen
   assert.match(ts, /const LQ = lang === "en" \? "English" : "Turkish";/, 'sorgu planı deste dilini bilmiyor');
   assert.match(ts, /The deck is written in \$\{LQ\}: q1, q2, ask, aspects and aq are in \$\{LQ\}/);
   assert.match(ts, /a history topic is not ongoing and gets no year/);
-  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['numTokens', 'pctOf', 'sigNums', 'flatChart', 'dropRepeats']);
+  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'flatChart', 'dropRepeats']);
   assert.equal(R.flatChart([1, 1, 1]), true);
   assert.equal(R.flatChart([2009, 2015]), false);
   assert.match(ts, /if \(flatChart\(vals\)\) \{ chart = null; chartOk = false; \}/, 'sabit değerli grafik maddeye iniyor');
@@ -1118,7 +1118,7 @@ test('DÜZEN MENÜSÜ + CANLI DESTE 25.11 (E-Commerce) — dönüştürücü, ed
   const ot = new Function(ink.match(/var onekTaraf = function \(hd, p\) \{.*\};/)[0] + 'return onekTaraf;')();
   assert.equal(ot('Artificial Intelligence', 'AI'), true); assert.equal(ot('Mobile Commerce', 'Mobile'), true); assert.equal(ot('Artificial Intelligence', 'Error reduction'), false);
   assert.equal((ink.match(/m && onekTaraf\(hd, m\[1\]\)/g) || []).length, 2);
-  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['onekAt', 'numTokens', 'pctOf', 'sigNums', 'dropRepeats', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto']);
+  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'onekAt', 'numTokens', 'pctOf', 'sigNums', 'dropRepeats', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto']);
   assert.equal(R.onekAt('AI: predicts those spikes, aligns inventory ahead of demand.', 'Artificial Intelligence'), 'Predicts those spikes, aligns inventory ahead of demand.');
   assert.equal(R.onekAt('Error reduction: fewer manual errors in picking.', 'Artificial Intelligence'), 'Error reduction: fewer manual errors in picking.');
   // sayı asetatına ayrılan rakam önceki listede yinelenmez; liste boşalmaz

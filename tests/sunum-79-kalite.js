@@ -459,7 +459,7 @@ test('L04c sunucu: cleanCite "(source7)", "(Source 1)", "(Kaynak 2 ve 4)" siler;
   assert.equal(SRV.cleanCite('Kayıp oranı yüksek (Kaynak 2 ve 4)'), 'Kayıp oranı yüksek');
   assert.equal(SRV.cleanCite('ISO 14001 (2015)'), 'ISO 14001 (2015)');
   assert.match(srv, /headers: \(s\.table\.headers \|\| \[\]\)\.map\(\(h: any\) => cleanCite\(String\(h\)\)\)/);
-  assert.match(srv, /\(c === null \|\| c === undefined \? "" : cleanCite\(String\(c\)\)\)/);
+  assert.match(srv, /\(c === null \|\| c === undefined \? "" : (?:yt\()?cleanCite\(String\(c\)\)\)?\)/);      /* #85: hücre ayrıca yer tutucu temizliğinden (yt) geçer */
 });
 
 test('L08a S06 (gerçek not): "Data is illustrative." sentetik; kapak + tablo asetatı SYNTHETIC_LABEL_MISSING, basımda etiketlenir', () => {

@@ -70,10 +70,10 @@ test('S8 (#84-R1) ilk Gemini modeli 503 → aynı kaynak bloğuyla ikinci Gemini
   r = await kos(G({ instructions: NOT }), { gemini: () => gm('{"title":') }); assert.equal(r.say.gYaz, 1, 'okunamayan yanıt yoğunluk değildir'); assert.equal(r.say.qYaz, 1);
   r = await kos(G(), { env: { SUNUM_YAZIM_IKINCI_MODEL: 'yok' }, gemini: () => hataY(503) }); assert.equal(r.say.gYaz, 1);
 });
-test('S9 (#84-R1) cümle olan tek madde birleştirilmez, alıntı olur (sayfa sayısı düşmez); kısa tek madde yine komşuya taşınır', async () => {
+test('S9 (#84-R1 → #85) cümle olan tek madde birleştirilmez ve SAHTE ALINTI olmaz (tek ifade asetatı, sayfa sayısı düşmez); kısa tek madde yine komşuya taşınır', async () => {
   const Y = JSON.parse(JSON.stringify(YAZAR)); Y.slides.push({ title: 'Ana ders', kind: 'list', bullets: ['Teslimat hızı, müşterinin markaya güvenini belirleyen en görünür deneyimdir.'], notes: 'n', src: [1] }, { title: 'Kısa', kind: 'list', bullets: ['Hız önemli'], notes: 'n', src: [1] }, { title: 'Son', kind: 'list', bullets: ['Birinci sonuç maddesi burada.', 'İkinci sonuç maddesi burada.'], notes: 'n', src: [1] });
   const r = await kos(G(), { yazar: Y }); const t = r.j.slides.map((x) => x.title + ':' + x.kind);
-  assert.ok(t.includes('Ana ders:quote'), t.join(' | ')); assert.ok(!t.some((x) => /^Kısa:/.test(x)), t.join(' | ')); assert.equal(r.j.engine.sayi.birlesen, 2, 'Kısa + YAZAR\'ın kısa Backups maddesi');
+  assert.ok(t.includes('Ana ders:list') && !t.some((x) => /:quote$/.test(x)), t.join(' | ')); assert.ok(r.j.engine.kayip.tekMadde >= 1); assert.ok(!t.some((x) => /^Kısa:/.test(x)), t.join(' | ')); assert.equal(r.j.engine.sayi.birlesen, 2, 'Kısa + YAZAR\'ın kısa Backups maddesi');
 });
 test('S2 Gemini 503 / zaman / bozuk JSON / 429 → tam olarak bir Groq yazımı; kaynak blok kimlikleri ve kullanıcı notu korunur', async () => {
   for (const [ad, y] of [['503', () => hataY(503)], ['bozuk', () => gm('{"title":')], ['kesik', () => gm('{"slides":[', 'MAX_TOKENS')], ['429', () => hataY(429)]]) {
@@ -182,12 +182,14 @@ else {
     assert.ok(o.a.im && o.a.adv && !o.a.advAcik && o.a.hepsi, JSON.stringify(o.a)); assert.ok(o.a.aile.includes('tasma'), JSON.stringify(o.a.aile));
     assert.equal(new Set(o.a.aile).size, o.a.aile.length, 'aile yinelenmez');
   });
-  test('C7 (#84-R1) kurgu ritmi: üç ardışık listeden içeriği uyan biri kendiliğinden döner (alıntı); uymayan içerik liste kalır', async () => {
+  test('C7 (#84-R1 → #85) kurgu ritmi: üç ardışık listeden içeriği uyan biri kendiliğinden döner; tırnaksız tek cümle ALINTI OLMAZ (sahte alıntı yok); uymayan içerik liste kalır', async () => {
     const L = (t, b) => ({ t, k: 'list', b });
-    const S1 = [{ t: 'K', k: 'cover', b: [] }, L('a', ['Birinci madde metni', 'İkinci madde metni', 'Üçüncü madde metni']), L('b', ['Teslimat hızı, müşterinin markaya güvenini belirleyen en görünür deneyimdir.']), L('c', ['Bir', 'İki', 'Üç']), L('d', ['Dört', 'Beş', 'Altı']), { t: 'Son', k: 'end', b: [] }];
+    const S1 = [{ t: 'K', k: 'cover', b: [] }, L('a', ['Birinci madde metni', 'İkinci madde metni', 'Üçüncü madde metni']), L('b', ['“Teslimat hızı, müşterinin markaya güvenini belirleyen en görünür deneyimdir.” — Ayşe Kaya']), L('c', ['Bir', 'İki', 'Üç']), L('d', ['Dört', 'Beş', 'Altı']), { t: 'Son', k: 'end', b: [] }];
+    const S3 = [L('a', ['x madde', 'y madde']), L('b', ['Teslimat hızı, müşterinin markaya güvenini belirleyen en görünür deneyimdir.']), L('c', ['q madde', 'r madde'])];
     const S2 = [L('a', ['x madde', 'y madde']), L('b', ['z madde', 'w madde']), L('c', ['q madde', 'r madde'])];
-    const r = await ac(ink, `R.a = X.ritim(${JSON.stringify(S1)}); R.b = X.ritim(${JSON.stringify(S2)});`); const o = r.o || r;
+    const r = await ac(ink, `R.a = X.ritim(${JSON.stringify(S1)}); R.b = X.ritim(${JSON.stringify(S2)}); R.c = X.ritim(${JSON.stringify(S3)});`); const o = r.o || r;
     assert.equal(o.a.n, 1, JSON.stringify(o.a)); assert.equal(o.a.k[2], 'quote'); assert.equal(o.b.n, 0); assert.deepEqual(o.b.k, ['list', 'list', 'list']);
+    assert.ok(o.c.k.indexOf('quote') < 0, 'tırnaksız tek cümle alıntıya çevrilmez: ' + JSON.stringify(o.c));
   });
   test('C6 mutasyon: tek undo adımı kırılırsa (sığdırma kendi adımını bırakır) C1 yakalar', async () => {
     const m = degis(degis(ink, '    undoS.length = Math.min(undoS.length, n0);\n', ''), ' if (undoS[undoS.length - 1] === r.before) undoS.pop();', '');
