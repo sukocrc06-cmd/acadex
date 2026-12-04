@@ -115,7 +115,7 @@ test('G4 Tekil global atama: aynı fotoğraf iki asetata verilmez; tek seçeneğ
   assert.equal(motorYardim.ihtiyac({ lay: 'cover' }), 4); assert.equal(motorYardim.ihtiyac({ lay: 'list', imgq: { entity: 'ENIAC' } }), 3); assert.equal(motorYardim.ihtiyac({ lay: 'list', imgq: { q: 'x' } }), 2); assert.equal(motorYardim.ihtiyac({ lay: 'list' }), 1);
 });
 
-const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['GORSEL_BOS', 'keysOf', 'gorselKok', 'gorselUyar', 'gorselSkor', 'ULKE', 'ulkeleri', 'ELEKTRIK', 'FOSIL', 'celiski', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto', 'dosyaAdi']);
+const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['GORSEL_BOS', 'keysOf', 'gorselKok', 'gorselUyar', 'gorselSkor', 'ULKE', 'ulkeleri', 'ELEKTRIK', 'FOSIL', 'GENEL_EKRAN', 'DIJITAL_KONU', 'konuDisiEkran', 'celiski', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto', 'dosyaAdi']);
 const kabul = (x) => { const q = x.kaynak === 'commons' ? (x.entity || x.q) : (x.q || x.entity), ctx = [x.q, x.entity, x.baslik].join(' ');
   const p = { alt: x.alt, desc: x.kaynak === 'commons' ? x.alt : '', title: '', skor: x.kaynak === 'wiki' ? 0.9 : undefined };
   return !A.olumsuzFoto(x.alt, q) && !A.celiski(x.alt, ctx) && A.gorselSkor(q, p, x.kaynak) >= 0.35; };
@@ -146,7 +146,7 @@ test('G6 Sunucu: aday listesi (cands), alaka puanı, destede olanı eleme, eski 
   assert.match(sr, /const kb = pg\.pageimage \? await dosyaBilgi\(String\(pg\.pageimage\)\)/, 'Wikipedia görselinin yazarı/lisansı okunmuyor');
   assert.match(sr, /photographer: kb\.yazar,/); assert.match(sr, /license: kb\.lisans, license_url: kb\.lisansUrl/);
   assert.match(sr, /license: "Unsplash License", license_url: "https:\/\/unsplash\.com\/license"/);
-  assert.match(sr, /!celiski\(String\(x\.alt \|\| ""\) \+ " " \+ String\(x\.title \|\| ""\), ctxNow\)/, 'çelişki süzgeci seçimde yok');
+  assert.match(sr, /!celiski\(String\(x\.alt \|\| ""\) \+ " " \+ String\(x\.title \|\| ""\), ctxNow, konuNow\)/, 'çelişki süzgeci seçimde yok');
   assert.match(sr, /const UNSPLASH_MAX = 5;/, 'istek sınırı değişti');
   assert.match(sr, /\.slice\(0, 8\)\.map\(\(x: any\) => \(\{/, 'asetat sınırı (8) değişti');
   // yeni model çağrısı yok: illustrate'te yalnız eski Groq ipucu çağrısı var

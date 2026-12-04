@@ -102,6 +102,9 @@
     // The standalone word means "pie chart" only in the chart-type selector.
     if (k.toLocaleLowerCase('tr-TR') === 'pasta' && context?.closest?.('[data-gt]'))
       return value.replace(k, 'Pie chart');
+    // In statistics tables, "sd" abbreviates serbestlik derecesi (degrees of
+    // freedom). Do not change the same letters in user data or other contexts.
+    if (k === 'sd' && context?.closest?.('table.tb')) return value.replace(k, 'df');
     // "oran" names the ratio measurement scale in the scale sorter, but a
     // statistical proportion elsewhere. A global replacement confuses both.
     if (k === 'oran' && context?.closest?.('.srt')) return value.replace(k, 'ratio');
@@ -124,6 +127,9 @@
     if (en == null) {
       if (/[çğıöşüÇĞİÖŞÜ]/.test(k) || turkishWords.test(k)) missing.add(k);
       en = localNumbers(k);
+      // Workshop notes are generated from course calculations. Their formula
+      // text nodes can contain several Turkish decimals, unlike data labels.
+      if (context?.closest?.('.at-not')) en = en.replace(digits, decimal);
     }
     return value.replace(k, () => en);
   }
@@ -148,9 +154,16 @@
     if (source && english && source !== english) rich.set(source, english);
   }
   function updateRich(node) {
-    if (!/^(P|LI)$/.test(node.tagName) || !node.closest('.is-sahne .tx, .q-q, .rh-q, .bf-adim, .q-cz')) return false;
+    const richContainer = node.classList?.contains('is-bal') || node.classList?.contains('at-not');
+    if (!/^(P|LI)$/.test(node.tagName) && !richContainer) return false;
+    if (!richContainer && !node.closest('.is-sahne .tx, .q-q, .rh-q, .bf-adim, .q-cz')) return false;
     const raw = node.innerHTML;
     const saved = richOriginals.get(node);
+    if (language === 'tr' && saved && saved.shown === raw) {
+      node.innerHTML = saved.source;
+      richOriginals.delete(node);
+      return true;
+    }
     const source = saved && saved.shown === raw ? saved.source : raw;
     const secondTest = ' <small>(ikinci test: ön olasılık önceki sonuç oldu)</small>';
     const hasSecondTest = node.classList?.contains('bf-adim') && source.endsWith(secondTest);
@@ -169,11 +182,15 @@
     if (hasSecondTest) english += ' <small>(second test: the previous result becomes the new prior probability)</small>';
     const shown = language === 'en' ? english : source;
     if (raw !== shown) node.innerHTML = shown;
-    if (source !== shown) richOriginals.set(node, {source, shown});
+    if (source !== shown) richOriginals.set(node, {source, shown: node.innerHTML});
     else richOriginals.delete(node);
     return true;
   }
   function walk(node) {
+    // MutationObserver also sees children created by a rich translation.
+    // Their text is already localized as part of the complete sentence.
+    for (let parent = node.parentElement; parent; parent = parent.parentElement)
+      if (richOriginals.has(parent)) return;
     if (node.nodeType === 3) {
       if (node.parentElement && !node.parentElement.closest(skip)) update(node, '');
       return;
@@ -251,7 +268,12 @@
     const observer = new MutationObserver(records => {
       for (const m of records) {
         if (m.type === 'attributes' || m.type === 'characterData') pending.add(m.target);
-        else for (const node of m.addedNodes) pending.add(node);
+        else {
+          // Animations and workshops replace the contents of an existing rich
+          // sentence node. Revisit that parent before its new children.
+          if (richOriginals.has(m.target)) pending.add(m.target);
+          for (const node of m.addedNodes) pending.add(node);
+        }
       }
       if (!scheduled) { scheduled = true; requestAnimationFrame(flush); }
     });

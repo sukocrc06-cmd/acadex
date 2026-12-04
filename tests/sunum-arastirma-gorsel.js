@@ -81,7 +81,7 @@ test('YAZAR: dolu not, gerçek giriş ve sonuç, asetat başına görsel ipucu',
   assert.match(sr, /"cover_image":\{"q":"","entity":""\}/, 'kapak görseli ipucu istenmiyor');
   assert.match(sr, /image: imgOf\(s\.image\)/, 'ipucu istemciye taşınmıyor');
   // İçeriksiz asetat kurguya girmez.
-  assert.match(sr, /if \(!x\.title \|\| \(!x\.bullets\.length && !x\.stats\.length && !x\.chart && !x\.table\)\) dropAt\(i\)/,
+  assert.match(sr, /if \(!x\.title \|\| \(!x\.bullets\.length && !x\.stats\.length && !x\.chart && !x\.table\)\) \{? ?dropAt\(i\)/,      /* #83 (E): düşen asetat sayılır (sayiIz.bos) */
     'içeriği olmayan asetat istemciye gidiyor ve yer tutucuyla basılıyor');
 });
 
@@ -414,7 +414,7 @@ test('KURGU: ondalıklı kısa sayı da tekrar sayılır', () => {
 
 test('KURGU: yıl etiketli çıplak sayılar grafik olur', () => {
   const g = SR.seriesOf(['2000: 27.3 GW', '2023: 110.9 GW', '2024-Kasım: 115 GW']);
-  assert.deepEqual(g, { labels: ['2000', '2023', '2024-Kasım'], values: [27.3, 110.9, 115], unit: 'GW' });
+  assert.deepEqual(g, { labels: ['2000', '2023', '2024-Kasım'], values: [27.3, 110.9, 115], unit: 'GW', zaman: true });      /* #83: zaman bayrağı (çizgi ↔ sütun) */
   assert.deepEqual(SR.seriesOf(['2021: %19', '2022: %85', '2023: %61,5']).values, [19, 85, 61.5]);
   assert.deepEqual(SR.seriesOf(['2021: 1.250 MW', '2022: 1.900 MW', '2023: 2.400 MW']).values, [1250, 1900, 2400], 'binlik nokta ondalık değil');
   assert.equal(SR.seriesOf(['2000: 27 GW', '2023: 110 TWh', '2024: 115 GW']), null, 'birimler karışıksa grafik olmaz');

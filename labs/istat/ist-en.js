@@ -5760,6 +5760,13 @@ Object.assign(window.IST_EN, {
   'bu basamağı yeni sayılarla tekrarla ↻': 'Retry this step with new numbers ↻',
   'anladım, sıradaki →': 'Got it, next →'
 });
+Object.assign(window.IST_EN, {
+  '1000 kişi': '1,000 people', '1000 ürün': '1,000 products', '1000 işlem': '1,000 transactions',
+  'tüm kişiler': 'all people', 'tüm ürünler': 'all products', 'tüm işlemler': 'all transactions',
+  'hasta kişi': 'Person with disease', 'sağlıklı kişi': 'Healthy person',
+  'hatalı ürün': 'Defective product', 'sağlam ürün': 'Nondefective product',
+  'sahte işlem': 'Fraudulent transaction', 'gerçek işlem': 'Legitimate transaction'
+});
 window.IST_EN_RICH_TEMPLATES.push(
   ['Öğrencinin <b>ağırlıklı ortalaması</b> kaçtır? (iki ondalık)', 'What is the student’s <b>weighted mean</b>? (two decimal places)'],
   ['Açıklık kaçtır?', 'What is the range?'],
@@ -5803,3 +5810,228 @@ window.IST_EN_RICH_TEMPLATES.push(
   ['Bir mağazada 1 haftalık alışverişler: A = <b>kart ile ödedi</b>, B = <b>indirimli ürün aldı</b>. İndirimli ürün alan bir müşterinin kartla ödeme olasılığı nedir?', 'For one week of purchases at a store, A means <b>paid by card</b> and B means <b>bought a discounted item</b>. Given that a customer bought a discounted item, what is the probability they paid by card?'],
   ['Basketbolcunun isabet oranı <b>%{n}</b>. <b>{n}</b> atışta <b>tam {n}</b> kaçırma olasılığı nedir?', 'A basketball player scores on <b>{0}%</b> of shots. What is the probability of missing <b>exactly {2}</b> of <b>{1}</b> shots?']
 );
+window.IST_EN_RICH_TEMPLATES.push(
+  ['<b>Yeni nesil sorular.</b> {n} soru; senaryo, tablo ve grafik okuma. Takılırsan önce <b>ipucu</b>, sonra <b>adım adım çözüm</b>. Puan ilk denemene göre.', '<b>Practice questions.</b> Interpret scenarios, tables and charts in {0} questions. If needed, open the <b>hint</b> and then the <b>step-by-step solution</b>. Your first attempt determines your score.'],
+  ['Bir şirketin 1 aylık müşteri verisi yanda (A: kampanya e-postasını açtı, B: satın aldı).', 'The table shows one month of customer data (A: opened the campaign email; B: made a purchase).'],
+  ['Bir şirketin 1 aylık müşteri verisi yanda (A: kredi kartı kullanıyor, B: mobil uygulamayı kullanıyor).', 'The table shows one month of customer data (A: uses a credit card; B: uses the mobile app).'],
+  ['Bir şirketin 1 aylık müşteri verisi yanda (A: sigorta yaptırdı, B: kaza yaptı).', 'The table shows one month of customer data (A: bought insurance; B: had an accident).'],
+  ['Müşteri <b>satın aldı</b> ise, <b>kampanya e-postasını açtı</b> olma olasılığı kaçtır?', 'Given that a customer made a purchase, what is the probability that they opened the campaign email?'],
+  ['Müşteri <b>mobil uygulamayı kullanıyor</b> ise, <b>kredi kartı kullanıyor</b> olma olasılığı kaçtır?', 'Given that a customer uses the mobile app, what is the probability that they use a credit card?'],
+  ['Müşteri <b>kaza yaptı</b> ise, <b>sigorta yaptırdı</b> olma olasılığı kaçtır?', 'Given that a customer had an accident, what is the probability that they bought insurance?']
+);
+Object.assign(window.IST_EN, { 'Ödev': 'Homework' });
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Z standart normal değişken. Yandaki tabloyu kullanarak <b>P(0 &lt; Z &lt; {n})</b> olasılığını bulun. (dört ondalık)', 'Z is a standard normal random variable. Use the table to find <b>P(0 &lt; Z &lt; {0})</b>. (four decimal places)'],
+  ['Z standart normal değişken. Yandaki tabloyu kullanarak <b>P(Z &gt; {n})</b> olasılığını bulun. (dört ondalık)', 'Z is a standard normal random variable. Use the table to find <b>P(Z &gt; {0})</b>. (four decimal places)'],
+  ['Z standart normal değişken. Yandaki tabloyu kullanarak <b>P(Z &lt; {n})</b> olasılığını bulun. (dört ondalık)', 'Z is a standard normal random variable. Use the table to find <b>P(Z &lt; {0})</b>. (four decimal places)']
+);
+Object.assign(window.IST_EN, {
+  'İç Anadolu': 'Central Anatolia',
+  'Ege': 'Aegean',
+  'Karadeniz': 'Black Sea',
+  'doğru': 'correct',
+  'Basketçi': 'Basketball',
+  'Binom B(n, p)': 'Binomial B(n, p)',
+  '50 örneklem çek': 'Draw 50 samples',
+  '{n} örneklem ortalaması (n = {n})': 'Means of {0} samples (n = {1})',
+  'Reklam (bin TL) ve satış (bin adet)': 'Advertising (thousand TL) and sales (thousand units)',
+  'reklam (bin TL)': 'advertising (thousand TL)',
+  'satış (bin adet)': 'sales (thousand units)',
+  'destek {n}': 'fulcrum {0}',
+  'tolerans 490–510': 'tolerance 490–510',
+  'n (deneme)': 'n (trials)',
+  'N (torbadaki top)': 'N (balls in the urn)',
+  'K (kırmızı)': 'K (red balls)',
+  'n (çekilen)': 'n (drawn)',
+  '1 kez çek': 'Draw once',
+  '100 kez çek': 'Draw 100 times',
+  'x̄’lerin ort.': 'Mean of the sample means',
+  'x̄’lerin s': 'SD of the sample means',
+  'σ biliniyor (z)': 'σ known (z)',
+  'z (σ biliniyor)': 'z (σ known)',
+  'kapsayan': 'Intervals covering μ',
+  'ort. genişlik': 'Mean interval width',
+  'toplam kapsama': 'Observed coverage',
+  'α (I. tür)': 'α (Type I error)',
+  'β (II. tür)': 'β (Type II error)',
+  'EKK: ŷ = a + bx': 'OLS: ŷ = a + bx',
+  'B grubunu kaydır': 'Shift group B',
+  'baz: {n} TL × {n}': 'base: {0} TL × {1}'
+});
+Object.assign(window.IST_EN, {
+  'toplam atış': 'Total rolls',
+  'en büyük sapma': 'Largest deviation from 1/6',
+  'büyük sayılar yasası': 'law of large numbers',
+  'duyarlılık P(+|H)': 'Sensitivity P(+|H)',
+  'özgüllük P(−|S)': 'Specificity P(−|S)',
+  '🔁 ikinci test de pozitif çıktı': '🔁 Second test also positive',
+  'test pozitif çıkanlar: {n} kişi': 'People with positive test results: {0}',
+  '{n} gerçek hasta / {n} pozitif = %{n}': '{0} people with disease / {1} positive results = {2}%',
+  'hasta %{n}': 'With disease: {0}%',
+  'sağlam %{n}': 'Healthy: {0}%',
+  'kırmızı alan / (kırmızı + sarı) = %{n}': 'red area / (red + yellow areas) = {0}%',
+  '“En az biri arızalı” = {n} − P(hepsi sağlam).': '“At least one sensor fails” = {0} − P(all sensors work).',
+  'P(hepsi sağlam) = {n}^{n} = {n}.': 'P(all sensors work) = {0}^{1} = {2}.',
+  'Önce: cevap bir etiket mi, sayı mı? Sayıysa: sayılarak mı, ölçülerek mi elde ediliyor?': 'First, is the answer a category label or a number? If it is a number, is it obtained by counting or by measuring?',
+  'Her değerin kaç kez geçtiğini say.': 'Count how often each value occurs.',
+  'Sıra önemsiz, yerine koymadan: C(N, n).': 'Order does not matter, and sampling is without replacement: use C(N, n).',
+  'Her satırın en büyük değerini bul, sonra bunların en büyüğünü seç.': 'Find the maximum payoff in each row, then select the largest of those maxima.'
+});
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Az atışta göreli frekanslar 1/6 ≈ 0,167 çizgisinden çok sapar.', 'With few rolls, the relative frequencies can differ substantially from the theoretical probability 1/6 ≈ 0.167.'],
+  ['Atış sayısı arttıkça deneysel olasılıklar klasik değere (kesikli çizgi) yaklaşır: <b>büyük sayılar yasası</b>.', 'As the number of rolls grows, the empirical relative frequencies approach the theoretical probability (dashed line): the <b>law of large numbers</b>.']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Ortalamalar neredeyse aynı, ama B hattındaki şişelerin <b>%{n}</b>’i toleransın dışında (A’da %{n}). Yönetici yalnızca ortalamaya bakarsa bu sorunu göremez; <b>değişkenliği izlemek</b> gerekir.', 'The means are nearly identical, but <b>{0}%</b> of bottles from line B fall outside the tolerance range, compared with {1}% from line A. Looking only at the means would miss this problem; <b>monitor variability</b> as well.'],
+  ['Ortalamalar farklı, ama B hattındaki şişelerin <b>%{n}</b>’i toleransın dışında (A’da %{n}). Yönetici yalnızca ortalamaya bakarsa bu sorunu göremez; <b>değişkenliği izlemek</b> gerekir.', 'The means differ, and <b>{0}%</b> of bottles from line B fall outside the tolerance range, compared with {1}% from line A. Looking only at the means would miss this problem; <b>monitor variability</b> as well.'],
+  ['{n} çekiliş. Teori: μ = nK/N = <b>{n}</b>, σ² = <b>{n}</b>. n/N = {n} > 0,05 → binom yaklaşımı zayıf.', 'After {0} draws, theory gives μ = nK/N = <b>{1}</b> and σ² = <b>{2}</b>. Since n/N = {3} > 0.05, the binomial approximation is poor.'],
+  ['{n} çekiliş. Teori: μ = nK/N = <b>{n}</b>, σ² = <b>{n}</b>. n/N = {n} ≤ 0,05 → binom iyi bir yaklaşım.', 'After {0} draws, theory gives μ = nK/N = <b>{1}</b> and σ² = <b>{2}</b>. Since n/N = {3} ≤ 0.05, the binomial approximation is good.'],
+  ['{n} çekiliş. Teori: μ = nK/N = <b>{n}</b>, σ² = <b>{n}</b>; deneyin ortalaması {n}. n/N = {n} > 0,05 → binom yaklaşımı zayıf.', 'After {0} draws, theory gives μ = nK/N = <b>{1}</b> and σ² = <b>{2}</b>; the observed mean is {3}. Since n/N = {4} > 0.05, the binomial approximation is poor.'],
+  ['{n} çekiliş. Teori: μ = nK/N = <b>{n}</b>, σ² = <b>{n}</b>; deneyin ortalaması {n}. n/N = {n} ≤ 0,05 → binom iyi bir yaklaşım.', 'After {0} draws, theory gives μ = nK/N = <b>{1}</b> and σ² = <b>{2}</b>; the observed mean is {3}. Since n/N = {4} ≤ 0.05, the binomial approximation is good.']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Altı kriterden Firma 1 {n}, Firma 2 {n}, Firma 3 {n} kez seçildi. EVPI = <b>{n} TL</b>: siparişin süresini kesin bilmek en fazla bu kadar değerli.', 'Across six decision criteria, Firm 1 was selected {0} times, Firm 2 {1} times, and Firm 3 {2} times. EVPI = <b>{3} TL</b>: knowing whether the order will take a long or short time is worth at most this amount.']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['P({n} ≤ X ≤ {n}) = (kesişen genişlik) × 1/(b − a) = {n} × {n} = <b>{n}</b>. σ² = (b − a)²/12 = {n}.', 'P({0} ≤ X ≤ {1}) = (overlap width) × 1/(b − a) = {2} × {3} = <b>{4}</b>. σ² = (b − a)²/12 = {5}.']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['P({n} ≤ X ≤ {n}) = F({n}) − F({n}) = {n} − {n} = <b>{n}</b>. a = b yaparsan alan sıfırlanır: sürekli değişkende <b>P(X = a) = 0</b>.', 'P({0} ≤ X ≤ {1}) = F({2}) − F({3}) = {4} − {5} = <b>{6}</b>. If a = b, the interval has zero width and zero area: for a continuous variable, <b>P(X = a) = 0</b>.']
+);
+for (const [sourceDecision, englishDecision] of [
+  ['<b style="color:#C8553D">H₀ reddedilir</b>: şikâyetler mevsimlere eşit dağılmıyor.', '<b style="color:#C8553D">Reject H₀</b>: complaints are not equally distributed across seasons.'],
+  ['<b style="color:#1F8A7A">H₀ reddedilmez</b>: eşit dağılımdan sapma rastlantısal olabilir.', '<b style="color:#1F8A7A">Fail to reject H₀</b>: the deviation from equal seasonal frequencies may be due to chance.']
+]) for (const [sourceP, englishP] of [['{n}', '{2}'], ['< {n}', '&lt; {2}']]) for (const warning of [false, true]) {
+  const sourceWarning = warning ? ' Uyarı: beklenen frekanslar 5’ten küçük; test güvenilir değil.' : '';
+  const englishWarning = warning ? ' Warning: expected frequencies are below 5, so the chi-square approximation may be unreliable.' : '';
+  window.IST_EN_RICH_TEMPLATES.push([
+    'n = {n}, χ² = {n}, sd = 3, p = ' + sourceP + ' → ' + sourceDecision + sourceWarning,
+    'n = {0}, χ² = {1}, df = 3, p = ' + englishP + ' → ' + englishDecision + englishWarning
+  ]);
+}
+
+/* STAT-02 semantic review: retain each source term's statistical context. */
+Object.assign(window.IST_EN, {
+  'Güz': 'Fall',
+  'Kart': 'Card',
+  'Küme': 'Cluster',
+  'kalıntı': 'residual',
+  'üstel': 'exponential',
+  'İktisat': 'Economics',
+  'aracın': 'of the vehicle',
+  'Tabakalı': 'Stratified',
+  'Tabakalı:': 'Stratified:',
+  'Tablo': 'Table',
+  'Çankaya': 'Çankaya',
+  'İzmir': 'İzmir',
+  'Kolayda (olasılıksız)': 'Convenience (nonprobability)',
+  'Kolayda': 'Convenience',
+  '1. yıl': 'Year 1',
+  '2. yıl': 'Year 2',
+  '3. yıl': 'Year 3',
+  'Örnekleme giren': 'Selected for the sample',
+  'kontrol': 'Check',
+  'Müşterinin ödeme yöntemi (nakit, kart, havale)': 'Customer’s payment method (cash, card, bank transfer)',
+  'Bir ki-kare testinde sd =': 'In a chi-square test, df =',
+  'Gruplanmış veriden ortalamayı hesaplayın (iki ondalık).': 'Calculate the mean from the grouped data (two decimal places).',
+  'Gruplanmış veriden medyanı hesaplayın (iki ondalık).': 'Calculate the median from the grouped data (two decimal places).',
+  'Gruplanmış veriden modu hesaplayın (iki ondalık).': 'Calculate the mode from the grouped data (two decimal places).',
+  'Bir girişimin yıllık ciro büyümeleri:': 'A business had these annual revenue growth rates:',
+  'Bir bankanın mobil uygulamasını “arkadaşına önerir misin?” sorusunun cevapları yandaki çapraz tabloda.':
+    'The contingency table shows responses to a bank’s question: “Would you recommend our mobile app to a friend?”',
+  'Bir mağazada müşteri türü ile ödeme yöntemi çapraz tablosu yanda.':
+    'The table cross-classifies customers by customer type and payment method.',
+  'Bir market terazisi her tartımda 50 g fazla gösteriyor.':
+    'A grocery scale reads 50 g too high on every measurement.',
+  'Aynı paketi 5 kez tartan çalışan 498, 503, 501, 497, 502 g okuyor; fark terazinin titreşiminden.':
+    'A worker weighs the same package five times and reads 498, 503, 501, 497 and 502 g; the variation comes from vibration of the scale.',
+  'Anket sorusu “Bu harika ürünü beğendiniz mi?” şeklinde soruluyor.':
+    'A survey asks the leading question, “Did you like this wonderful product?”',
+  'Bir kronometreyi elle başlatan hakemlerin ölçtüğü süreler bazen biraz uzun bazen biraz kısa çıkıyor.':
+    'Timers started manually by judges sometimes record slightly longer and sometimes slightly shorter times.',
+  'Bir zincirin {n} şubesinden {n} şube basit rastgele örneklemle denetlenecek.':
+    'A chain will audit a simple random sample of {1} of its {0} branches.',
+  'Kaç farklı örneklem oluşturulabilir? Her birinin seçilme olasılığı 1/bu sayıdır.':
+    'How many distinct samples are possible? Each has selection probability equal to the reciprocal of this number.',
+  'Bir spor salonunda {n} üyenin haftalık antrenman süresi (saat · dakika/{n} cinsinden sınıflar) yanda.':
+    'The table groups the weekly training times of {0} gym members; the class values are shown in minutes.',
+  '{n} çalışanın eğitim öncesi ve sonrası verimlilik puanları karşılaştırıldı. {n} çalışanda artış (+), {n} çalışanda düşüş (−), {n} çalışanda değişiklik yok.':
+    'Productivity scores before and after training were compared for {0} employees: {1} improved (+), {2} declined (−), and {3} were unchanged.'
+});
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir kargo firmasında günlük teslimat sayıları en az <b>{n}</b>, en çok <b>{n}</b>. Veri <b>{n} sınıfa</b> gruplanacak.',
+    'Daily delivery counts at a courier company range from <b>{0}</b> to <b>{1}</b>. Group the data into <b>{2} classes</b>.'],
+  ['Bugün İzmir’de sıcaklık <b>{n}°C</b>, Erzurum’da <b>{n}°C</b> ölçüldü. Hangi ifade istatistiksel olarak doğrudur?',
+    'Today, the measured temperature was <b>{0}°C</b> in İzmir and <b>{1}°C</b> in Erzurum. Which statement is statistically valid?'],
+  ['Bir spor salonunda {n} üyenin haftalık antrenman süresi (saat · dakika/{n} cinsinden sınıflar) yanda.',
+    'The table groups the weekly training times of {0} gym members; the class values are shown in minutes.'],
+  ['Bir kafede {n} müşterinin bekleme süreleri (dakika · 10):',
+    'Waiting times for {0} café customers, measured in tens of minutes:'],
+  ['Bir çağrı merkezinde {n} görüşmenin süresi (saniye) gruplanmış.',
+    'The durations of {0} calls at a call center are grouped in seconds.'],
+  ['Sepet tutarı <b>{n} TL’den az</b> olan kaç alışveriş vardır?',
+    'How many purchases had a basket total <b>below {0} TL</b>?'],
+  ['Gruplanmış veriden <b>medyanı</b> hesaplayın (iki ondalık).',
+    'Calculate the <b>median</b> from the grouped data (two decimal places).'],
+  ['Gruplanmış veriden <b>modu</b> hesaplayın (iki ondalık).',
+    'Calculate the <b>mode</b> from the grouped data (two decimal places).'],
+  ['Gruplanmış veriden <b>ortalamayı</b> hesaplayın (iki ondalık).',
+    'Calculate the <b>mean</b> from the grouped data (two decimal places).'],
+  ['Bir e-ticaret sitesinde sepet başına ürün fiyatları (TL · 10) gruplanmış.',
+    'Item prices per online shopping basket are grouped in tens of TL.'],
+  ['Bir kurye 10 teslimatın sürelerini (dakika) kaydetti:',
+    'A courier recorded the durations, in minutes, of 10 deliveries:'],
+  ['<b>%10 kırpılmış ortalama</b> kaçtır? (iki ondalık)',
+    'What is the <b>10% trimmed mean</b>? (two decimal places)'],
+  ['Bir anket şirketi {n} kişiden <b>{n}</b>’inin yeni bir ödeme uygulamasını kullandığını buldu.',
+    'A survey of {0} people found that <b>{1}</b> use a new payment app.'],
+  ['{n} çalışanın eğitim öncesi ve sonrası verimlilik puanları karşılaştırıldı. {n} çalışanda artış (+), {n} çalışanda düşüş (−), {n} çalışanda değişiklik yok.',
+    'Productivity scores before and after training were compared for {0} employees: {1} increased (+), {2} decreased (−), and {3} did not change.'],
+  ['<b>{n}</b> grubunda “evet” diyenlerin yüzdesi kaçtır? (bir ondalık)',
+    'Within the <b>{0}</b> group, what percentage answered “yes”? (one decimal place)'],
+  ['Bir şirkette çalışanların ortalama maaşı <b>{n} TL</b>. Yönetim herkesin maaşını önce <b>%{n}</b> artırıp ardından herkese <b>{n} TL</b> ek ödeme yapacak.',
+    'The mean salary is <b>{0} TL</b>. Management will raise every salary by <b>{1}%</b>, then add <b>{2} TL</b> to each salary.'],
+  ['Örnekleme giren <b>{n}. dosyanın</b> numarası kaçtır?',
+    'Which loan file number is selected at position <b>{0}</b> in the sample?'],
+  ['Örnekleme giren <b>{n}. çalışanın</b> numarası kaçtır?',
+    'Which employee number is selected at position <b>{0}</b> in the sample?'],
+  ['Bir bankanın {n} kredi dosyasından sistematik örneklemle {n} dosya seçilecek. İlk aralıktan rastgele başlangıç numarası <b>{n}</b> çıktı.',
+    'A bank will select {1} of its {0} loan files by systematic sampling. The random starting number in the first interval is <b>{2}</b>.'],
+  ['Bir market zincirinin müşterileri üç şehirde (tabaka). Orantılı tabakalı örneklemle toplam <b>{n}</b> müşteriyle görüşülecek.',
+    'A supermarket chain has customers in three cities, treated as strata. A proportional stratified sample of <b>{0}</b> customers will be interviewed.'],
+  ['Çerçevede 001–{n} numaralı çalışanlar var. Rastgele sayılar tablosundan aşağı doğru şu üç basamaklı sayılar okundu:',
+    'The sampling frame contains employees numbered 001 through {0}. Read these three-digit numbers downward from a random-digit table:']
+);
+for (const [source, english] of [
+  ['Kadın', 'women'], ['Erkek', 'men'], ['Öğrenci', 'students'],
+  ['Çalışan', 'employees'], ['Ankara', 'Ankara'], ['İzmir', 'İzmir']
+]) window.IST_EN_RICH_TEMPLATES.push([
+  '<b>' + source + '</b> grubunda “evet” diyenlerin yüzdesi kaçtır? (bir ondalık)',
+  'Within the <b>' + english + '</b> group, what percentage answered “yes”? (one decimal place)'
+]);
+for (const [customer, customerEn] of [['Bireysel', 'Individual'], ['Kurumsal', 'Corporate']])
+  for (const [payment, paymentEn] of [['Kart', 'Card'], ['Havale', 'Bank transfer']])
+    window.IST_EN_RICH_TEMPLATES.push([
+      'Bağımsızlık testi için <b>' + customer + ' × ' + payment + '</b> hücresinin <b>beklenen frekansı</b> kaçtır? (iki ondalık)',
+      'For the independence test, what is the <b>expected frequency</b> in the <b>' + customerEn + ' × ' + paymentEn + '</b> cell? (two decimal places)'
+    ]);
+for (const city of ['Ankara', 'İzmir', 'Bursa'])
+  window.IST_EN_RICH_TEMPLATES.push([
+    '<b>' + city + '</b> tabakasından kaç müşteri seçilmelidir? (bir ondalık; uygulamada yuvarlanır)',
+    'How many customers should be sampled from the <b>' + city + '</b> stratum? (one decimal place; round for implementation)'
+  ]);
+for (const [source, english] of [
+  ['sınıflama (nominal)', 'nominal'], ['sıralama (ordinal)', 'ordinal'],
+  ['aralık (interval)', 'interval'], ['oran (ratio)', 'ratio']
+]) window.IST_EN_RICH_TEMPLATES.push([
+  'Veri <b>' + source + '</b> ölçeğinde ölçülmüş. Aşağıdakilerden hangisi bu ölçekte anlamlı olan <b>en ileri</b> işlemdir?',
+  'The data are measured on a <b>' + english + '</b> scale. Which is the <b>most advanced</b> meaningful operation for this scale?'
+]);
+for (const [sourceDecision, englishDecision] of [
+  ['<b style="color:#C8553D">H₀ reddedilir</b>', '<b style="color:#C8553D">reject H₀</b>'],
+  ['<b style="color:#1F8A7A">H₀ reddedilmez</b>', '<b style="color:#1F8A7A">fail to reject H₀</b>']
+]) for (const [sourceP, englishP] of [['{n}', '{2}'], ['< 0,0001', '&lt; 0.0001']])
+  window.IST_EN_RICH_TEMPLATES.push([
+    'F = {n}, F<sub>0,05; 2; 12</sub> = {n}, p = ' + sourceP + ' → ' + sourceDecision + '. Ortalamaları eşitle: SSB → 0, F → 0. Yayılımı büyüt: aynı ortalama farkları anlamsızlaşır.',
+    'F = {0}, F<sub>0.05; 2; 12</sub> = {1}, p ' + (sourceP === '{n}' ? '= ' : '') + englishP + ' → ' + englishDecision + '. Equal group means give SSB → 0 and F → 0. Greater within-group spread makes the same mean differences less statistically significant.'
+  ]);

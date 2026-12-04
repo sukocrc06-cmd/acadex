@@ -83,7 +83,9 @@ const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPAB
 const YAZAR = { title: 'x', cover_image: { q: '', entity: '' }, slides: [
   { title: 'Kimlik güvenliği', kind: 'list', bullets: ['Çok faktörlü doğrulama hesap ele geçirmeyi azaltır.'], notes: 'n', src: [1] },
   { title: 'Yedekleme', kind: 'list', bullets: ['Yedekler çevrimdışı tutulur.'], notes: 'n', src: [6] }] };      /* [6] bütçe dışı kalınca kanıt sayılmamalı */
-/* taklit Groq: dakikalık sınır LIMIT, sayaç harf/3,15; yan[i] verilirse i. yazım isteğinin yanıtı odur */
+/* #83: taklit sayaç canlı Groq ölçümüne göre harf/2,85 (14.11: 23,6 bin harf → Requested 8282); önce harf/3,15 idi ve canlıdan düşük sayıyordu */
+const GROQ_HARF = 2.85;
+/* taklit Groq: dakikalık sınır LIMIT, sayaç harf/GROQ_HARF; yan[i] verilirse i. yazım isteğinin yanıtı odur */
 const kos = async (k, LIMIT, yan, kaynak) => {
   const F = B413[k], yaz = [], say = { tavily: 0, plan: 0, diger: 0 };
   const f = async (url, init) => { url = String(url);
@@ -92,7 +94,7 @@ const kos = async (k, LIMIT, yan, kaynak) => {
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
     if (/web research/i.test(sys)) { say.plan++; return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify({ queries: F.arama.queries.slice(1), en: F.arama.topicEn, wiki: '', wiki_en: '', ask: F.arama.ask, aspects: F.arama.aspects }) } }] }) }; }
     if (!/SOURCES:/.test(us)) { say.diger++; return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: '{}' } }] }) }; }
-    const blok = us.slice(us.indexOf('SOURCES:\n') + 9), tok = Math.ceil((sys.length + us.length) / 3.15);
+    const blok = us.slice(us.indexOf('SOURCES:\n') + 9), tok = Math.ceil((sys.length + us.length) / GROQ_HARF);
     yaz.push({ tok, model: g.model, govde: sys + '\u0000' + us, blok, ids: [...blok.matchAll(/^\[(\d+)\] /gm)].map((m) => +m[1]) });
     if (yan && yan[yaz.length - 1]) return yan[yaz.length - 1];
     if (tok > LIMIT) return { ok: false, status: 413, json: async () => ({ error: { message: `Request too large for model \`${g.model}\` on tokens per minute (TPM): Limit ${LIMIT}, Requested ${tok}, please reduce your message size and try again.`, code: 'rate_limit_exceeded' } }), headers: { get: () => null } };
@@ -107,27 +109,32 @@ const kos = async (k, LIMIT, yan, kaynak) => {
 const KAYIT = [];      /* rapor tablosu: senaryo → yazım sayısı, token, tutulan/elenen */
 const kayit = (ad, r) => KAYIT.push(ad + ': HTTP ' + r.status + (r.j.code ? ' ' + r.j.code : '') + ' · yazım ' + r.yaz.length + ' · token ' + r.yaz.map((y) => y.tok).join(' → ') + ' · blok ' + r.yaz.map((y) => y.blok.length).join(' → ') + (r.j.engine && r.j.engine.butce ? ' · tutulan ' + r.j.engine.butce.tutulan.join(',') + ' · elenen ' + r.j.engine.butce.elenen.map((x) => x.id + '/' + x.neden).join(',') : ''));
 
-test('1.1 sınır 8000: 05/21/25 tek yazımda sığar — ilk istek tahmini bütçe altında, 7 kaynağın hepsi tutulur, hiç elenen yok', async () => {
+/* #83: canlı birimle (harf/2,85) 15,9 bin harflik sabit istem 8000'in ~%70'i; 7 kaynağın hepsi artık sığmaz. Doğru davranış: tek yazım, Groq sayısı ≤ hedef,
+   elenen yalnız bütçe gerekçesiyle ve kimlikleriyle, önemli (kurumsal/akademik) kaynak önemsizden önce kalır. */
+test('1.1 sınır 8000: 05/21/25 tek yazımda sığar — ilk istek Groq biriminde hedef altında, elenen yalnız bütçeden, kimlikler korunur', async () => {
   for (const k of ['05', '21', '25']) {
     const r = await kos(k, 8000); kayit(k + ' @8000', r);
     assert.equal(r.status, 200, k + ' ' + JSON.stringify(r.j).slice(0, 160)); assert.equal(r.yaz.length, 1, k + ': tek yazım');
     assert.ok(r.yaz[0].tok <= 8000, k + ' token ' + r.yaz[0].tok);
-    const b = r.j.engine.butce; assert.deepEqual(b.tutulan, [1, 2, 3, 4, 5, 6, 7]); assert.deepEqual(b.elenen, []); assert.equal(b.yazim, 1);
-    assert.ok(b.tok + b.sabit <= b.hedef + b.sabit && b.hedef === 6800 && b.tpm === 8000, JSON.stringify(b));
-    assert.deepEqual(r.yaz[0].ids, [1, 2, 3, 4, 5, 6, 7], 'kimlikler kaynak sırasıyla, yeniden numaralanmaz');
+    const b = r.j.engine.butce; assert.equal(b.yazim, 1); assert.ok(r.yaz[0].tok <= 7400, k + ' Groq birimi ' + r.yaz[0].tok);
+    assert.ok(b.tutulan.length >= 4, k + ' tutulan ' + b.tutulan); assert.ok(b.elenen.every((x) => x.neden === 'butce' || x.neden === 'kopya'), JSON.stringify(b.elenen));
+    assert.deepEqual([...b.tutulan, ...b.elenen.map((x) => x.id)].sort((p, q) => p - q), [1, 2, 3, 4, 5, 6, 7], 'hiçbir kaynak kimliği kaybolmaz');
+    assert.ok(!b.elenen.some((x) => x.oncelik === 'yuksek') || b.elenen.every((x) => x.oncelik === 'yuksek'), 'önemli kaynak, önemsizler dururken elenmez');
+    assert.ok(b.tok <= b.hedef && b.hedef === 7400 && b.tpm === 8000, JSON.stringify(b));
+    assert.deepEqual(r.yaz[0].ids, b.tutulan, 'kimlikler kaynak sırasıyla, yeniden numaralanmaz');
   }
 });
 test('1.2 kaynak metni temizlenir: blokta adres, Markdown görsel/bağlantı ve başlık işareti yok; künye (id, başlık, site) korunur', async () => {
   const r = await kos('21', 8000); const b = r.yaz[0].blok;
   assert.ok(!/https?:\/\//.test(b), 'adres'); assert.ok(!/!\[|\]\((?:https?:|\/)/.test(b), 'Markdown'); assert.ok(!/^#{1,6} /m.test(b), 'başlık');
-  const bas = b.split('\n').filter((l) => /^\[\d+\] /.test(l)); assert.equal(bas.length, 7);
-  B413['21'].srcs.filter((s) => !/wikipedia/.test(s.site)).forEach((s) => assert.ok(bas.some((l) => /^\[\d+\] /.test(l) && l.includes(' ' + s.title.split(' | ')[0]) && l.includes('(' + s.site)), 'künye: ' + s.title));      /* sunucu başlıktaki " | Site adı" ekini atar */
+  const bas = b.split('\n').filter((l) => /^\[\d+\] /.test(l)); const tut = r.j.engine.butce.tutulan; assert.equal(bas.length, tut.length);
+  bas.forEach((l) => assert.ok(B413['21'].srcs.some((s) => !/wikipedia/.test(s.site) && l.includes(' ' + s.title.split(' | ')[0]) && l.includes('(' + s.site)), 'künye: ' + l.slice(0, 80)));      /* #83: tutulan her başlık satırı gerçek kaynağın adı + sitesi */      /* sunucu başlıktaki " | Site adı" ekini atar */
 });
-test('1.3 sınır 7000: 413 → ikinci (küçük, farklı) yazım; elenen kaynak gerekçe + öncelikle döner, kaynakçaya ve asetat src\'sine girmez', async () => {
+test('1.3 sınır 7200 (#83: canlı birimde 7000 sabit istemin kendisine yetmez; hedef 7400 > 7200 → 413): 413 → ikinci (küçük, farklı) yazım; elenen kaynak gerekçe + öncelikle döner, kaynakçaya ve asetat src\'sine girmez', async () => {
   for (const k of ['05', '21', '25']) {
-    const r = await kos(k, 7000); kayit(k + ' @7000', r);
+    const r = await kos(k, 7200); kayit(k + ' @7200', r);
     assert.equal(r.status, 200, k); assert.equal(r.yaz.length, 2, k);
-    assert.notEqual(r.yaz[0].govde, r.yaz[1].govde, 'aynı yük yeniden gönderilmez'); assert.ok(r.yaz[1].blok.length < r.yaz[0].blok.length && r.yaz[1].tok <= 7000, k + ' ' + r.yaz.map((y) => y.tok).join('→'));
+    assert.notEqual(r.yaz[0].govde, r.yaz[1].govde, 'aynı yük yeniden gönderilmez'); assert.ok(r.yaz[1].blok.length < r.yaz[0].blok.length && r.yaz[1].tok <= 7200, k + ' ' + r.yaz.map((y) => y.tok).join('→'));
     assert.ok(r.yaz.every((y) => y.model === 'openai/gpt-oss-120b'), 'model değişmez');
     const b = r.j.engine.butce, el = b.elenen.map((x) => x.id);
     assert.ok(el.length >= 1 && b.elenen.every((x) => x.neden === 'butce' && /^(yuksek|normal)$/.test(x.oncelik) && x.title && x.site), JSON.stringify(b.elenen));
@@ -137,9 +144,9 @@ test('1.3 sınır 7000: 413 → ikinci (küçük, farklı) yazım; elenen kaynak
     const t0 = (await kos(k, 8000)).say.tavily; assert.ok(t0 >= 1); assert.equal(r.say.tavily, t0, 'yeniden araştırma yok'); assert.equal(r.say.plan, 1);
   }
 });
-test('1.4 sığmazsa açık hata: sınır 6700 → 413 too_large + devam paketi, tek yazım (boşa ikinci istek yok); 429 → tek yazım, ek çağrı yok', async () => {
+test('1.4 sığmazsa açık hata (#83: sabit istem ≈5,8 bin Groq birimi): sınır 6300 → 413 too_large + devam paketi, tek yazım (boşa ikinci istek yok); 429 → tek yazım, ek çağrı yok', async () => {
   for (const k of ['05', '21', '25']) {
-    const r = await kos(k, 6700); kayit(k + ' @6700', r);
+    const r = await kos(k, 6300); kayit(k + ' @6300', r);
     assert.equal(r.status, 413); assert.equal(r.j.code, 'too_large'); assert.equal(r.yaz.length, 1, k); assert.ok(r.j.devam && r.j.devam.sig); assert.ok(!r.j.slides);
     assert.ok(/sığmıyor|küçültülemiyor|sınırından büyük/.test(r.j.error || r.j.mesaj || JSON.stringify(r.j)), 'açık ileti');
   }
@@ -147,7 +154,10 @@ test('1.4 sığmazsa açık hata: sınır 6700 → 413 too_large + devam paketi,
   assert.equal(q.status, 429); assert.equal(q.j.code, 'rate_limited'); assert.equal(q.yaz.length, 1); assert.equal(q.say.tavily, (await kos('21', 8000)).say.tavily);
 });
 test('1.5 sayım künyesi: engine.sayi = { istenen: contentCount, uretilen }; istem "tam nc öğe, istenen bölüm önce, dolgu yok" der', async () => {
-  const r = await kos('05', 8000); assert.deepEqual(r.j.engine.sayi, { istenen: B413['05'].govde.contentCount, uretilen: r.j.slides.length });
+  const r = await kos('05', 8000), sy = r.j.engine.sayi;
+  /* #83 (E): künye neden eksik kaldığını da söyler: model kaç yazdı, kaçı doğrulamada boşaldı, kaçı komşuya taşındı */
+  assert.deepEqual(sy, { istenen: B413['05'].govde.contentCount, uretilen: r.j.slides.length, model: sy.model, bos: sy.bos, birlesen: sy.birlesen });
+  assert.equal(sy.model - sy.bos - sy.birlesen, sy.uretilen, 'sayım tutarlı: model − boş − taşınan = üretilen');
   assert.match(srv, /Write \$\{nc\} content slides \(cover and closing are added separately\): exactly \$\{nc\} items in "slides"\. Every section the USER INSTRUCTIONS ask for gets its own slide before any optional one; never a filler slide to reach the count\./);
   assert.equal((srv.match(/groq\(/g) || []).length, 14, 'Groq çağrı yeri sayısı değişmedi'); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
 });
@@ -309,14 +319,14 @@ test('7.5 §7 kapı: P0 → not_ready (puan 100 olsa da), P1 → needs_review, y
 
 /* =============================== M · MUTASYONLAR =============================== */
 test('M1 bütçe kaldırılırsa (GQ_TOK_HEDEF sınırsız) 05 ilk yazımı 8000\'i aşar ve 413 → ikinci yazım; asıl kod tek yazım', async () => {
-  const m = derle(SRV_KAYNAK.replace('GQ_TOK_HEDEF = 6800', 'GQ_TOK_HEDEF = 99999')); assert.notEqual(m, SRV);
+  const m = derle(SRV_KAYNAK.replace('GQ_TOK_HEDEF = 7400', 'GQ_TOK_HEDEF = 99999')); assert.notEqual(m, SRV);
   const r = await kos('05', 8000, null, m); kayit('05 @8000 bütçesiz (mutasyon)', r); assert.ok(r.yaz[0].tok > 8000 && r.yaz.length === 2, r.yaz.map((y) => y.tok).join('→'));
 });
 test('M2 elenen süzgeci kaldırılırsa bütçe dışı [6] asetatta ve kaynakçada kalır; asıl kod düşürür', async () => {
   /* #80 L-18: 21'de [6] sciencedirect (konuya değen akademik kaynak) artık korunur; taklit yazıcı hep [6]'ya bağlar → 6'nın elendiği 05 (kobitek) */
-  const m = derle(SRV_KAYNAK.replace('if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));', '')); const r = await kos('05', 7000, null, m);
+  const m = derle(SRV_KAYNAK.replace('if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));', '')); const r = await kos('05', 7200, null, m);
   assert.ok(r.j.engine.butce.elenen.some((x) => x.id === 6) && r.j.slides.some((s) => s.src.includes(6)), 'mutasyon yakalanmalı');
-  const a = await kos('05', 7000); assert.ok(a.j.engine.butce.elenen.some((x) => x.id === 6) && !a.j.slides.some((s) => s.src.includes(6)));
+  const a = await kos('05', 7200); assert.ok(a.j.engine.butce.elenen.some((x) => x.id === 6) && !a.j.slides.some((s) => s.src.includes(6)));
 });
 test('M3 köken kaybı (hsKur bvKur\'a bağlanmaz) → 11 SYNTHETIC_CITED@5 ve 16 CALCULATION_MISMATCH@5 kaybolur', () => {
   const m = kur([['if (typeof hsKur === \'function\') b = hsKur(t, b);', '']]);

@@ -31,6 +31,9 @@ ui.set('en');
 assert.equal(ui.translate('oran', {closest: selector => selector === '.srt'}), 'ratio');
 assert.equal(ui.translate('oran', {closest: () => null}), 'proportion');
 assert.equal(ui.translate('Bayes filmi'), 'Bayes animation');
+assert.equal(ui.translate('duyarlılık P(+|H)'), 'Sensitivity P(+|H)');
+assert.equal(ui.translate('test pozitif çıkanlar: 117 kişi'), 'People with positive test results: 117');
+assert.equal(ui.translate('19 gerçek hasta / 117 pozitif = %16,2'), '19 people with disease / 117 positive results = 16.2%');
 assert.match(ui.translate('Zarı 600 kez atınca “3”ün oranı nereye yaklaşır?'), /die rolls.*relative frequency/);
 ui.set('tr');
 // Week 7 sentences with inline emphasis must be translated as complete units.
@@ -42,17 +45,40 @@ for (const scene of stats.H.flatMap(week => week.sahneler)) {
   assert.equal(count(scene.en), count(scene.t), 'scene paragraph alignment: ' + scene.b);
 }
 const richTemplates = w.IST_EN_RICH_TEMPLATES;
+for (const [source, english] of richTemplates) {
+  const count = (source.match(/\{n\}/g) || []).length;
+  for (const [, index] of english.matchAll(/\{(\d+)\}/g))
+    assert.ok(Number(index) < count, 'rich template parameter is out of range: ' + source);
+}
 assert.ok(richTemplates.some(([tr,en]) => tr.includes('tedarikçiye sipariş') && en.includes('Each order is independently delayed')));
 assert.ok(richTemplates.some(([tr,en]) => tr.includes('Bir hastalığın nüfusta') && en.includes('healthy people')));
+assert.ok(richTemplates.some(([tr,en]) => tr.includes('Yeni nesil sorular.') && en.includes('open the <b>hint</b> and then')));
 const richPattern = source => new RegExp('^' + source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{n\\\}/g, '([−-]?[\\d.,]+)') + '$');
+for (const [id, match] of [
+  ['g1', /^Veri <b>.*<\/b> ölçeğinde/],
+  ['g3', /^Bir kargo firmasında günlük teslimat sayıları/],
+  ['g6', /^Bir şirkette çalışanların ortalama maaşı/],
+  ['b1', /^Bir bankanın \d+ kredi dosyasından/],
+  ['b11', /^\d+ çalışanın eğitim öncesi ve sonrası verimlilik puanları/]
+]) for (let seed = 1; seed <= 25; seed++) {
+  const paragraphs = stats.by[id].sorular(stats.rng(seed)).flatMap(q => [...String(q.q).matchAll(/<p>(.*?)<\/p>/g)].map(m => m[1]));
+  const found = paragraphs.find(paragraph => match.test(paragraph));
+  assert.ok(found, id + ' source question missing');
+  assert.ok(richTemplates.some(([source]) => richPattern(source).test(found)), id + ' complete English template missing: ' + found);
+}
 for (let seed = 1; seed <= 150; seed++) {
   for (const question of stats.by.g7.sorular(stats.rng(seed))) {
     for (const [, paragraph] of String(question.q).matchAll(/<p>(.*?)<\/p>/g)) {
-      if (/Bir bankada |Bir fabrikada |Bir şirkette |Bir montaj fabrikası |Rastgele seçilen parça |Rastgele seçilen sipariş |<b>Hepsinin<\/b>|<b>En az birinin<\/b>/.test(paragraph)) {
+      if (/Bir bankada |Bir fabrikada |Bir şirkette |Bir şirketin 1 aylık|Müşteri <b>|Bir montaj fabrikası |Rastgele seçilen parça |Rastgele seçilen sipariş |<b>Hepsinin<\/b>|<b>En az birinin<\/b>/.test(paragraph)) {
         assert.ok(richTemplates.some(([source]) => richPattern(source).test(paragraph)), 'untranslated g7 question paragraph: ' + paragraph);
       }
     }
   }
+}
+for (let seed = 1; seed <= 25; seed++) {
+  const question = stats.by.g15.sorular(stats.rng(seed))[0];
+  const paragraph = String(question.q).match(/<p>(.*?)<\/p>/)?.[1];
+  assert.ok(richTemplates.some(([source]) => richPattern(source).test(paragraph)), 'standard-normal table prompt: ' + paragraph);
 }
 for (const id of ['g6','g9','g10','g11','g12','g13','g14','b10','b14']) {
   const targeted = /Öğrencinin <b>ağırlıklı|^Açıklık kaçtır|Bir e-ticaret sitesinde siparişlerin %|<b>En az bir<\/b> siparişin iade|Bir bayide günlük satılan|<b>k<\/b> kaç olmalıdır|Bir kafede günlük reklam harcaması|En küçük kareler doğrusunun <b>eğimi|Bir bankada kredi kartı başvurularının %|Reddedilen başvuru sayısının <b>standart|Bir ürünün montaj süresi|f’nin geçerli bir yoğunluk|Bir asansörün bekleme|Bir metro hattında trenin|Bir paketin depoda hazırlanma|<b>P\(X ≥|Bir girişimci üç mağaza|<b>Maximax<\/b> \(iyimser\)|Bir yönetim kurulu adayları|Bir depodaki laptoplar|Bir fon sepetindeki hisseler|Seçilenlerin <b>tam/;
@@ -73,6 +99,15 @@ const dataValueQuestion = stats.H[0].sorular(stats.rng(1)).find(q => String(q.q 
 assert.ok(dataValueQuestion, 'the table-reading question retains its Turkish source sentence');
 ui.set('en');
 assert.equal(ui.translate('Bu veri setinde toplam kaç veri değeri vardır?'), 'How many data values are there in this dataset?');
+assert.equal(ui.translate('Kart'), 'Card');
+assert.equal(ui.translate('Küme'), 'Cluster');
+assert.equal(ui.translate('Tabakalı'), 'Stratified');
+assert.equal(ui.translate('Müşterinin ödeme yöntemi (nakit, kart, havale)'), 'Customer’s payment method (cash, card, bank transfer)');
+assert.equal(ui.translate('kontrol'), 'Check');
+assert.equal(ui.translate('sd', {closest: selector => selector === 'table.tb'}), 'df');
+assert.equal(ui.translate('sd', {closest: () => null}), 'sd');
+assert.equal(ui.translate('z = 2,53. p = 0,0114 < 0,05', {closest: selector => selector === '.at-not'}),
+  'z = 2.53. p = 0.0114 < 0.05');
 ui.set('tr');
 // Match the production DOMContentLoaded initializer, which imports each lesson's authored bilingual terms.
 for (const week of stats.H) for (const scene of week.sahneler) {

@@ -112,7 +112,7 @@ test('K5 kanıt boyutu: olgu olmayan ve kullanıcı verisi paydaya girmez; deste
 
 /* ------------------------------ L: kaynak bütçesi ve DOI (sunucu) ------------------------------ */
 const SRV_JS = ts.transpileModule(readSource(SRV_PATH), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-const SAD = ['hostOf', 'TRUSTED', 'AKADEMIK_YER', 'doiOf', 'kaynakTemiz', 'aspHit', 'sameStory', 'sigNums', 'pctOf', 'numTokens', 'pickPassages', 'gqTok', 'GQ_TPM', 'kaynakSec', 'yearOf', 'adresOku', 'apa'];
+const SAD = ['hostOf', 'TRUSTED', 'AKADEMIK_YER', 'doiOf', 'kaynakTemiz', 'aspHit', 'sameStory', 'sigNums', 'pctOf', 'numTokens', 'pickPassages', 'gqTok', 'GQ_TPM', 'GQ_HARF_TOK', 'gqGroq', 'kaynakSec', 'yearOf', 'adresOku', 'apa'];
 const sunucu = (js) => new Function(SAD.map((n) => sliceDeclaration(js, n)).join('\n') + '\nreturn {' + SAD.join(',') + '};')();
 const S = sunucu(SRV_JS);
 const kay = (id, site, title, text, yol) => ({ id, title, url: 'https://' + site + (yol || '/a'), site, date: '', text, snippet: text.slice(0, 1400) });

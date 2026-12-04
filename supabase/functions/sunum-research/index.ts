@@ -204,13 +204,21 @@ const ULKE: string[][] = [["india", "indian", "hindistan"], ["taiwan", "taiwanes
 const ulkeleri = (t: string): number[] => { const x = " " + String(t || "").toLocaleLowerCase("tr").replace(/[^\p{L}]+/gu, " ") + " "; return ULKE.map((u, i) => u.some((w) => x.includes(" " + w + " ")) ? i : -1).filter((i) => i >= 0); };
 const ELEKTRIK = /\b(?:electric|electrical|ev|evs|battery|batteries|charging|elektrikli)\b/i;
 const FOSIL = /\b(?:gas station|petrol|gasoline|fuel pump|filling station|diesel)\b/i;
-const celiski = (alt: string, ctx: string): boolean => {
+/* #83 (F): alaka puanı açıklamayı yalnız modelin sorgusuyla karşılaştırıyordu; canlı "Interpreting Medical Screening Results" destesine
+   sorgu "analytics" diye kullanıcı tutma oranı panosu (SaaS ekranı) geldi. Genel ekran/pano/ofis/borsa fotoğrafı yalnız DESTENİN KONUSU
+   (kullanıcının konusu + asetat başlığı; modelin sorgusu değil) dijital/iş/veri alanındaysa kabul edilir; değilse fotoğraf alınmaz,
+   asetat fotoğrafsız profesyonel düzende kalır. Lisans/künye davranışı değişmez. */
+const GENEL_EKRAN = /\b(?:dashboard|analytics|laptop|computer|monitor|screen|spreadsheet|chart|graph|statistics|trading|stock market|business meeting|office desk|coding|code on|website|smartphone app|user interface|ui design|marketing)\b/i;
+const DIJITAL_KONU = /(?:software|saas|digital|data|analytics|computer|business|finance|financial|market|startup|app\b|web\b|online|e-?commerce|marketing|growth|revenue|metric|kpi|technology|yazılım|dijital|veri|bilgisayar|işletme|finans|pazar|girişim|e-?ticaret|pazarlama|büyüme|gelir|metrik|teknoloji|yapay zek|artificial intelligence|\bai\b)/i;
+const konuDisiEkran = (alt: string, konu: string): boolean => GENEL_EKRAN.test(alt) && !!String(konu || "").trim() && !DIJITAL_KONU.test(konu);
+const celiski = (alt: string, ctx: string, konu = ""): boolean => {
+  if (konuDisiEkran(alt, konu)) return true;
   const a = ulkeleri(alt), c = ulkeleri(ctx);
   if (a.length && c.length && a.some((x) => !c.includes(x))) return true;
   return ELEKTRIK.test(ctx) && FOSIL.test(alt) && !FOSIL.test(ctx);
 };
 async function resolveImages(hints: Hint[], lang: string, topic = "", haric: string[] = []): Promise<{ photos: (Photo & { i: number })[]; rate: boolean; cands: (Photo & { i: number; skor: number })[] }> {
-  const used = new Set<string>(haric); let uCalls = 0, rate = false, ctxNow = "";
+  const used = new Set<string>(haric); let uCalls = 0, rate = false, ctxNow = "", konuNow = "";
   const memo = new Map<string, Photo[]>();   // aynı sorgunun ikinci fotoğrafı yeni arama harcamaz
   const aday = new Map<number, (Photo & { i: number; skor: number })[]>();
   /* Sorguyla ortak sözcüğü olan fotoğraf öne alınır: "person holding red pen while
@@ -219,17 +227,17 @@ async function resolveImages(hints: Hint[], lang: string, topic = "", haric: str
      "Coinage Takes Hold in Ancient Greece" asetatına ilk sonuç diye kahve kupası
      geldi (25.11.2026); sıradaki arşive (Pexels, Commons) geçilir. */
   const take = (list: Photo[], q = "", uysun = true) => { const qk = uysun ? gorselKok(q) : [];
-    const ok = list.filter((x) => x && x.large && !used.has(x.large) && !olumsuzFoto(x.alt, q) && !arsivFoto(x, q + " " + topic) && !celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow)); const p = qk.length ? ok.find((x) => gorselUyar(qk, x.alt)) || null : ok[0] || null; if (p) used.add(p.large); return p; };
+    const ok = list.filter((x) => x && x.large && !used.has(x.large) && !olumsuzFoto(x.alt, q) && !arsivFoto(x, q + " " + topic) && !celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)); const p = qk.length ? ok.find((x) => gorselUyar(qk, x.alt)) || null : ok[0] || null; if (p) used.add(p.large); return p; };
   /* aday listesi: aynı süzgeçler (olumsuz, arşiv, çelişki, destede zaten olan) + alaka puanı; seçimden bağımsız toplanır */
   const ekle = (i: number, list: Photo[], tur: string, q: string) => { for (const x of list) {
-    if (!x || !x.large || haric.includes(x.large) || olumsuzFoto(x.alt, q) || arsivFoto(x, q + " " + topic) || celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow)) continue;
+    if (!x || !x.large || haric.includes(x.large) || olumsuzFoto(x.alt, q) || arsivFoto(x, q + " " + topic) || celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)) continue;
     const sk = gorselSkor(q, x, tur); if (sk <= 0) continue;
     const L = aday.get(i) || []; if (!L.some((y) => y.large === x.large)) L.push({ ...x, i, skor: sk }); aday.set(i, L); } };
   // Wikipedia aramaları paralel; stok aramaları sırayla (sınır sayacı ve tekrar denetimi için).
   const wiki = await Promise.all(hints.map((h) => h.entity ? wikiImage(h.entity) : Promise.resolve(null)));
   const photos: (Photo & { i: number })[] = [];
   for (let k = 0; k < hints.length; k++) {
-    const h = hints[k]; ctxNow = [h.q, h.entity, h.t || "", topic].join(" ");
+    const h = hints[k]; ctxNow = [h.q, h.entity, h.t || "", topic].join(" "); konuNow = [topic, h.t || ""].join(" ");
     if (wiki[k]) ekle(h.i, [wiki[k] as Photo], "wiki", h.entity);
     let p: Photo | null = wiki[k] ? take([wiki[k] as Photo], h.q || h.entity || "", false) : null;
     const q = gorselSorgu((h.q || h.entity || "").slice(0, 80));
@@ -352,6 +360,10 @@ const verified = (claim: string, idx: Set<string>): boolean => {
 const pctOf = (t: string): Set<string> => new Set((String(t || "").match(/%\s?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s?%/g) || []).map((m) => m.replace(/[%\s.,]/g, "")));
 const sigNums = (t: string): string[] => { const pc = pctOf(t); return [...new Set(numTokens(t).filter((x) => !/^(1[5-9]|20)\d{2}$/.test(x)).filter((x) => /[.,]/.test(x) || x.length >= 3 || pc.has(x.replace(/[.,]/g, ""))).map((x) => x.replace(/[.,]/g, "")))]; };
 const flatChart = (vals: number[]): boolean => vals.length >= 2 && new Set(vals).size === 1;
+/* #83 (C): pasta yalnız bütünün parçalarında: birim %, en az 2 dilim, eksiksiz, toplam 100 ± 2 (yuvarlama). "%34 memnun değil, %41 dönmez"
+   gibi bağımsız oranların toplamı anlamsızdır → sütun. */
+const pastaOk = (c: any): boolean => { const v = (c && c.values || []).filter((x: any) => x !== null); const u = String(c && c.unit || "").trim();
+  return v.length >= 2 && v.length === (c.values || []).length && /^(?:%|percent|yüzde)$/i.test(u) && Math.abs(v.reduce((a: number, b: number) => a + b, 0) - 100) <= 2; };
 const sameStory = (a: string, b: string): boolean => {
   const x = sigNums(String(a || "").slice(0, 3000)), y = new Set(sigNums(String(b || "").slice(0, 3000)));
   if (x.length < 3 || y.size < 3) return false;
@@ -402,17 +414,23 @@ const isSentence = (t: string) => /[.!?…]["”»']?\s*$/.test(String(t || "").
    (aynı deste). Hepsi "yıl: sayı birim" ise ve birim aynıysa çizgi grafiği olur. */
 /* #71: tablo sınırı (istemci tableHTML/LAY.table TB_SATIR ile aynı) */
 const TB_SUTUN = 6, TB_SATIR = 8;
-const seriesOf = (bullets: string[]): { labels: string[]; values: number[]; unit: string; name?: string } | null => {
+/* #83 (C): canlı 6 destede 0 düzenlenebilir grafik. Seri yalnız yıl/çeyrek etiketinde kuruluyordu; aynı birimli, doğrulanmış (warn yok) ≥3
+   KATEGORİ değeri ("İstanbul: %12 · Ankara: %9 · İzmir: %7") listede kalıyordu. Artık kategori serisi de döner (zaman: false → sütun);
+   zaman serisi çizgi. Sayı üretilmez, yalnız maddedeki değer; birim farklıysa, etiket yinelenirse ya da madde "etiket: sayı birim"den
+   uzunsa (yorum cümlesi) seri yok. */
+const seriesOf = (bullets: string[]): { labels: string[]; values: number[]; unit: string; name?: string; zaman?: boolean } | null => {
   if (!Array.isArray(bullets) || bullets.length < 3 || bullets.length > 8) return null;
   const rows = bullets.map((b) => String(b).trim().match(/^(.{2,24}?)\s*(?::|\s[–—-])\s*(%)?\s*(\d+(?:[.,]\d+)*)\s*(%|[\p{L}$€₺/²³]{1,12}(?:\s[\p{L}]{1,8})?)?\.?$/u));
   /* #71: çeyrek (Q1–Q4 / Ç1–Ç4) de zaman serisidir; ortak önek ("Gelir Q1") serinin adı olur, etiket dönem kalır */
   const CEY = /(?:^|[^\p{L}\d])([QÇ][1-4])(?![\p{L}\d])/u;
-  if (!rows.every((m) => m && (/\b(?:19|20)\d{2}\b/.test(m[1]) || CEY.test(m[1])))) return null;
+  if (!rows.every(Boolean)) return null;
+  const zaman = rows.every((m) => /\b(?:19|20)\d{2}\b/.test(m![1]) || CEY.test(m![1]));
+  if (!zaman && !rows.every((m) => /\p{L}/u.test(m![1]) && !/\d/.test(m![1]))) return null;      /* #83: kategori etiketi sayısız ad */
   const num = (x: string) => Number(/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(x) ? x.replace(/\./g, "").replace(",", ".") : x.replace(",", "."));
   const labels = rows.map((m) => m![1].trim()), values = rows.map((m) => num(m![3])), units = rows.map((m) => String(m![2] || m![4] || "").toLocaleLowerCase("tr"));
   if (values.some((v) => isNaN(v)) || new Set(units).size !== 1 || new Set(labels).size !== labels.length) return null;
   const on = labels.map((l) => l.replace(CEY, "").trim()), ad = on.every((x) => x && x === on[0]) && labels.every((l) => CEY.test(l)) ? on[0] : "";
-  return ad ? { labels: labels.map((l) => (l.match(CEY) as RegExpMatchArray)[1]), values, unit: String(rows[0]![2] || rows[0]![4] || ""), name: ad } : { labels, values, unit: String(rows[0]![2] || rows[0]![4] || "") };
+  return ad ? { labels: labels.map((l) => (l.match(CEY) as RegExpMatchArray)[1]), values, unit: String(rows[0]![2] || rows[0]![4] || ""), name: ad, zaman } : { labels, values, unit: String(rows[0]![2] || rows[0]![4] || ""), zaman };
 };
 /* Zaman çizelgesinde her adımın kendi tarihi olur: "2023 · 2035 · 2035" diye
    aynı tarih iki durakta basıldı (aynı deste). Yinelenen tarih varsa liste. */
@@ -888,9 +906,11 @@ const gqKucult = (blok: number, hata: any, sabit = 0, gonderilen = 0) => {
   const x = m ? Number(m[1]) : 0, y = m ? Number(m[2]) : 0;
   if (!(x > 0 && y > x)) return { harf: Math.floor(blok * 0.6), tok: Math.floor(gonderilen * 0.6) };
   if (!(sabit > 0 && gonderilen > 0)) { const r = Math.min((x / y) * 0.9, 0.9); return { harf: Math.floor(blok * r), tok: Math.floor(gonderilen * r) }; }
-  const k = y / (sabit + gonderilen), tok = Math.floor((x * 0.9) / k - sabit);
+  const k = y / (sabit + gonderilen), tok = Math.floor((x * 0.95) / k - sabit);      /* #83: k Groq'un kendi sayısıyla aynı birime çevirir; pay %5 */
   return tok > 0 ? { harf: Math.floor(blok * Math.min(0.9, tok / gonderilen)), tok } : { harf: 0, tok: 0 };
 };
+/* #83: 413 iletisinden yalnız iki sayı (kurum adı/ileti günlüğe girmez) */
+const gqSayi = (hata: any) => { const m = /Limit\s*(\d+)\D+Requested\s*(\d+)/i.exec(String(hata?.error?.message || "")); return { limit: m ? Number(m[1]) : null, istenen: m ? Number(m[2]) : null }; };
 
 /* ===================== #73 (Phase 17A) — KAYNAK BÜTÇESİ (token tahmini · öncelikli seçim · elenen kaydı) =====================
    V1 benchmark (29.11.2026) 05/21/25: 7–8 kaynak, 72–116 bin harf; karakter bütçesi (GQ_GIRDI_HARF) İngilizce yoğunluğunu
@@ -900,7 +920,16 @@ const gqKucult = (blok: number, hata: any, sabit = 0, gonderilen = 0) => {
    başlık; aynı alan adı ikinci kez geriye düşer, aynı haber (sameStory) kopya diye elenir. Kaynak başına en az KB_MIN harf
    kalmıyorsa en düşük öncelikli kaynak düşer; hiçbiri sığmazsa çağrı yapılmaz. Kimlikler (id) değişmez; elenen kaynak yanıtın
    sources listesine, doğrulama dizinine ve kaynakçaya girmez, engine.butce.elenen'de adıyla durur. Model/çağrı sayısı aynı. */
-const GQ_TPM = 8000, GQ_TOK_HEDEF = 6800, KB_MIN = 700, KB_UST = 3000;
+const GQ_TPM = 8000, GQ_TOK_HEDEF = 7400, KB_MIN = 700, KB_UST = 3000;
+/* #83 (A, 04.12.2026) 413 KÖK NEDENİ: bütçe yanlış birimle ölçülüyordu. Groq'un 413'teki "Requested" sayısı gerçek tokenizer (o200k)
+   sayısı değil, ondan ~%35–40 büyük ve harf sayısıyla orantılı: tek canlı ölçüm (14.11) ≈ 23,6 bin harf → Requested 8282 (harf/2,85);
+   aynı istemin o200k'sı ≈ 6000. gqTok o200k'dan ~%20 yüksek (05/21/25: 0,81–0,84) ama Groq'un saydığından düşük: İngilizce kaynakta
+   (uzun sözcük, sözcük başına az token) gqTok ≤ 6800 iken istek 23–24 bin harfe çıkıp Groq'ta 8000'i aşıyordu. Canlı 04.12: 6 üretimde
+   tek "groq 120b 413" ardından ikinci istek hiç gitmedi (gqKucult, yanlış birimde kalan bütçeyi < GQ_BLOK_ALT buldu) → too_large.
+   Kural: bütçe Groq biriminde (gqGroq = max(gqTok, harf/GQ_HARF_TOK)); hedef 7400 = sınırın %92,5'i (ölçüm belirsizliği payı).
+   413 olursa Groq'un kendi Limit/Requested sayısıyla aynı birimde yeniden ölçeklenir; ikinci istek yine en çok bir tane. */
+const GQ_HARF_TOK = 2.85, GQ_IKINCI_ALT = 2 * KB_MIN;
+const gqGroq = (s: string): number => Math.max(gqTok(s), Math.ceil(String(s || "").length / GQ_HARF_TOK));
 /* tahmini token: Groq'un 413'te saydığına yakın (14.11 canlı: 8282 Requested ≈ ×1,1 bu tahmin); o200k'dan ~%10–25 yüksek */
 const gqTok = (s: string): number => {
   let n = 0;
@@ -948,7 +977,7 @@ const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number
   for (let k = aday.length; k >= 1; k--) {
     let per = Math.min(KB_UST, Math.floor(harfB / k));
     for (let d = 0; d < 8 && per >= KB_MIN; d++) {
-      const b = yap(k, per), t = gqTok(b);
+      const b = yap(k, per), t = gqGroq(b);
       if (t <= tokB && b.length <= harfB + 120 * k) return { blok: b, tok: t, tutulan: aday.slice(0, k).map((x) => x.s.id).sort((p, q) => p - q), elenen: [...elenen, ...aday.slice(k).map((x) => ele(x, "butce"))] };
       per = Math.floor(per * Math.min(0.95, tokB / t, (harfB + 120 * k) / b.length));
     }
@@ -2609,8 +2638,8 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     const srcBlock = (total: number, tokB: number) => {
       const an = total + "|" + tokB; let x = sbOn.get(an);
       if (!x && docText) { let m = Math.min(14000, total), b = "";
-        for (let d = 0; d < 8 && m > 0; d++) { b = `[1] ${srcs[0].title}\n${docText.slice(0, m)}`; const t = gqTok(b); if (t <= tokB) break; b = ""; m = Math.floor(m * Math.min(0.95, tokB / t)); }
-        x = { blok: b, tok: gqTok(b), tutulan: b ? [1] : [], elenen: [] }; }
+        for (let d = 0; d < 8 && m > 0; d++) { b = `[1] ${srcs[0].title}\n${docText.slice(0, m)}`; const t = gqGroq(b); if (t <= tokB) break; b = ""; m = Math.floor(m * Math.min(0.95, tokB / t)); }
+        x = { blok: b, tok: gqGroq(b), tutulan: b ? [1] : [], elenen: [] }; }
       if (!x) x = kaynakSec(srcs, keys, aspects, total, tokB);
       sbOn.set(an, x); sec = x; return x.blok;
     };
@@ -2621,7 +2650,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        inilir. */
     const bas = `TOPIC: ${topic}${plan}\n\nSOURCES:\n`;
     let blok = gqBlok(sys, bas);      /* #72: çağrıdan önce girdi bütçesi; istem uzunsa kaynak bloğu kısalır, model değişmez */
-    const sabit = gqTok(sys) + gqTok(bas); let tokB = GQ_TOK_HEDEF - sabit;      /* #73: harf bütçesine ek token bütçesi; istem + başlık sabit, blok kalanla */
+    const sabit = gqGroq(sys) + gqGroq(bas); let tokB = GQ_TOK_HEDEF - sabit;      /* #73: harf bütçesine ek token bütçesi; istem + başlık sabit, blok kalanla */
     const butce = () => ({ tpm: GQ_TPM, hedef: GQ_TOK_HEDEF, sabit, tok: sabit + sec.tok, blok: sec.blok.length, kaynak: srcs.length, tutulan: sec.tutulan, elenen: sec.elenen.slice(0, 12), yazim: gqSay });
     const devamYanit = async (kod: string, ileti: string, status: number, ek: Record<string, unknown> = {}) => {
       const pk = docText || !srcs.length ? null : await devamPaket(gizli, u.user.id, oz, { srcs, queries, topicEn, ask, aspects, web: engine.web, wiki: engine.wiki }).catch(() => null);
@@ -2633,11 +2662,11 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     gqSay++; let g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
     if (!g.ok && g.status === 413) {
       const ilk = sec, yeni = gqKucult(ilk.blok.length, g.data, sabit, ilk.tok);      /* #73: gerçekten gönderilen blok; sabit istem düşülür */
-      console.warn("groq 120b 413");      /* #56: gövde/limit sayısı günlüğe yazılmaz */
-      const nb = Math.min(blok, yeni.harf), ok2 = yeni.harf >= GQ_BLOK_ALT && yeni.tok > 0 && srcBlock(nb, yeni.tok);
+      console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + ilk.tok, harf: sys.length + bas.length + ilk.blok.length, ikinci: yeni.tok > 0 && yeni.harf >= GQ_IKINCI_ALT }));      /* #56: gövde/ileti yok; #83: yalnız sayılar (kök neden ölçümü) */
+      const nb = Math.min(blok, yeni.harf), ok2 = yeni.harf >= GQ_IKINCI_ALT && yeni.tok > 0 && srcBlock(nb, yeni.tok);
       if (!ok2 || sec.blok.length >= ilk.blok.length) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);      /* #73: boşa ikinci istek yok */
       blok = nb; tokB = yeni.tok; gqSay++; g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
-      if (!g.ok && g.status === 413) return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413);
+      if (!g.ok && g.status === 413) { console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + sec.tok, ikinci: true })); return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413); }
     }
     if (!g.ok && g.status === 429) { console.warn("groq 429"); return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) }); }
     // Yedek: küçük model yalnız sunucu hatasında (5xx); 413/429'da aynı isteği başka modele yinelemek kotayı boşa harcar.
@@ -2742,7 +2771,8 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
          sınırlılıklar asetatı "birinci taraf / ikinci taraf" yer tutucusuyla basıldı. */
       if (k === "two" && (!Array.isArray(s.heads) || s.heads.slice(0, 2).filter((h: any) => /[\p{L}\d]/u.test(String(h || ""))).length < 2)) k = "list";
       const ser = k === "list" && !warn.length ? seriesOf(bullets) : null;
-      if (ser && !flatChart(ser.values)) { k = "chart"; chart = { type: "line", ...ser }; chartOk = true; if (ser.values.every(userOnly)) chart.kaynak = "kullanici"; }
+      if (ser && !flatChart(ser.values)) { const { zaman, ...sv } = ser; k = "chart"; chart = { type: zaman ? "line" : "bar", ...sv }; chartOk = true; if (ser.values.every(userOnly)) chart.kaynak = "kullanici"; }      /* #83: zaman → çizgi, kategori → sütun */
+      if (chart && chart.type === "pie" && !pastaOk(chart)) chart.type = "bar";      /* #83: bağımsız yüzdeler pasta değildir */
       if (k === "chart" && (!chart || !chartOk)) k = "list";
       // Grafik listeye inince maddesi yoksa asetat boş sayılıp düşüyordu; değerler maddeye yazılır.
       if (k === "list" && kind === "chart" && chart && !bullets.length) chart.values.forEach((v: number, i: number) => { if (v === null) return; const l = String(chart.labels[i] || ""); const u = (l.match(/\(([^)]+)\)\s*$/) || [])[1] || chart.unit; bullets.push(`${l.replace(/\s*\([^)]+\)\s*$/, "")}: ${String(v).replace(".", lang === "en" ? "." : ",")} ${u}`.trim()); if (!verified(String(v), idx) && !verified(String(v), knownIdx)) warn.push(bullets.length - 1); });
@@ -2770,7 +2800,9 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     slides.forEach((x: any) => { x.notes = noteFit(x, lang); }); noteEchoes(slides);
     const sentences = (t: string) => String(t || "").split(/(?<=[.!?])\s+/).filter(Boolean);
     const dropAt = (i: number) => { slides.splice(i, 1); const p: any = slides[i - 1]; if (p) { const ns = sentences(p.notes); if (ns.length >= 3) p.notes = ns.slice(0, -1).join(" "); } };
-    for (let i = slides.length - 1; i >= 0; i--) { const x: any = slides[i]; if (!x.title || (!x.bullets.length && !x.stats.length && !x.chart && !x.table)) dropAt(i); }
+    /* #83 (E): sayım künyesi neden eksik kaldığını söyler (model az yazdı / doğrulamada boşaldı / tek madde komşuya taşındı); dolgu yok */
+    const sayiIz = { model: Array.isArray(out.slides) ? out.slides.length : 0, bos: 0, birlesen: 0 };
+    for (let i = slides.length - 1; i >= 0; i--) { const x: any = slides[i]; if (!x.title || (!x.bullets.length && !x.stats.length && !x.chart && !x.table)) { dropAt(i); sayiIz.bos++; } }
     /* Tek maddelik liste asetat değildir (aynı destede "650 milyon — izleyici"
        tek başına bir asetattı: 3 sayısı olmayan "stat" listeye inince böyle
        kalıyor). Madde komşu listeye taşınır, asetat düşer. */
@@ -2782,7 +2814,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       const t: any = slides.map((y: any, j: number) => ({ y, d: Math.abs(j - i) })).filter((o: any) => o.d && plain(o.y) && o.y.bullets.length > 1 && o.y.bullets.length < 4).sort((a: any, b: any) => a.d - b.d).map((o: any) => o.y)[0]; if (!t) continue;
       if (x.warn.length) { t.warn.push(t.bullets.length); }
       t.bullets.push(x.bullets[0]); t.src = [...new Set([...t.src, ...x.src])];
-      dropAt(i);
+      dropAt(i); sayiIz.birlesen++;
     }
     /* #44: içerik biçimi → uzun madde bölme → not yinelemesi (deterministik; anlam denetimi ve not uzatma bunları görür) */
     const anlati = { ...anlatiBicim(slides, lang), bolunen: 0, notCumle: 0 };
@@ -2921,7 +2953,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
     const body2 = slides.map((x: any) => [x.title, ...(x.bullets || []), ...(x.stats || []).map((y: any) => y.label), ...((x.table?.rows || []).flat())].join(" ")).join(" ");
     const focus = { aspects: aspects.length, sources: aspects.filter((a) => aspHit([a], srcs.map((x) => x.text).join(" ").slice(0, 200000))).length, covered: aspects.filter((a) => aspHit([a], body2)).length };
     console.log(`sunum arastirma: konu ${topic.length} | sorgular ${queries.length} | alt basliklar ${aspects.length} | kaynak ${srcs.length} | odak ${focus.covered}/${focus.aspects} (kaynakta ${focus.sources}) | anlati ${JSON.stringify(anlati)} | kalite ${JSON.stringify(kalite)} | niyet ${niyet.talimat.length}/${niyet.profil ? Object.keys(niyet.profil).length : 0}`);
-    engine.sayi = { istenen: nc, uretilen: slides.length };      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
+    engine.sayi = { istenen: nc, uretilen: slides.length, ...sayiIz };      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
     return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [] } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });
   } catch (e) {
     console.error("sunum-research", String((e as Error)?.name || "hata").slice(0, 40));      /* #56: istisna metni/yığını (adres, içerik) günlüğe ve yanıta girmez */
