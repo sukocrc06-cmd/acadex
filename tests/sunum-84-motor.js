@@ -38,13 +38,13 @@ const kos = async (govde, o) => {
   const f = async (url, init) => { url = String(url);
     if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: F21.srcs.map((s) => ({ url: s.url, title: s.title, content: s.snippet, raw_content: s.text, score: 0.8, published_date: s.date })) }) };
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sys = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
-      if (/SOURCES:/.test(us)) { say.gYaz++; gonder.push({ p: 'gemini', us, sys }); return o.gemini ? o.gemini(us, sys) : gm(JSON.stringify(YAZAR)); }
+      if (/SOURCES:/.test(us)) { say.gYaz++; const model = (url.match(/models\/([^:]+):/) || [])[1]; gonder.push({ p: 'gemini', us, sys, model }); return o.gemini ? o.gemini(us, sys, model) : gm(JSON.stringify(o.yazar || YAZAR)); }
       say.gDiger++; return o.geminiDiger ? o.geminiDiger(us, sys) : hataY(404); }
     if (!/api\.groq\.com/.test(url)) return hataY(404);
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
     if (/web research/i.test(sys)) { say.qPlan++; return gq(JSON.stringify(F21.arama)); }
     if (!/SOURCES:/.test(us)) return o.groqDiger ? o.groqDiger(us, sys) : gq('{}');
-    say.qYaz++; gonder.push({ p: 'groq', us, sys }); return o.groq ? o.groq(us, sys) : gq(JSON.stringify(YAZAR));
+    say.qYaz++; gonder.push({ p: 'groq', us, sys }); return o.groq ? o.groq(us, sys) : gq(JSON.stringify(o.yazar || YAZAR));
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
   new Function('createClient', 'Deno', 'fetch', o.kaynak || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok', is_anonymous: !!o.anonim } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f);
@@ -62,10 +62,23 @@ test('S1 Gemini başarılı: tek Gemini yazım çağrısı, Groq yazımı yok; e
   const z = r.j.engine.yazim; assert.equal(z.saglayici, 'gemini'); assert.equal(z.yedek, false); assert.ok(z.model && /^gemini-/.test(z.model)); assert.ok(z.deneme.length >= 1);
   assert.ok(r.log.some((l) => /"ai_cagri"/.test(l) && /"gorev":"yazim"/.test(l)), 'ölçüm satırı (sağlayıcı/model/token/ms)');
 });
+test('S8 (#84-R1) ilk Gemini modeli 503 → aynı kaynak bloğuyla ikinci Gemini modeli bir kez, Groq yok; ikisi de 503 → Groq bir kez; bozuk JSON ikinci modeli denemez', async () => {
+  let r = await kos(G({ instructions: NOT }), { gemini: (us, sys, m) => (/lite/.test(m) ? hataY(503) : gm(JSON.stringify(YAZAR))) });
+  assert.equal(r.say.gYaz, 2); assert.equal(r.say.qYaz, 0); assert.equal(r.j.engine.yazim.saglayici, 'gemini'); assert.ok(!/lite/.test(r.j.engine.yazim.model), r.j.engine.yazim.model);
+  assert.equal(r.gonder[0].us, r.gonder[1].us, 'aynı kaynak bloğu');
+  r = await kos(G({ instructions: NOT }), { gemini: () => hataY(503) }); assert.equal(r.say.gYaz, 2); assert.equal(r.say.qYaz, 1);
+  r = await kos(G({ instructions: NOT }), { gemini: () => gm('{"title":') }); assert.equal(r.say.gYaz, 1, 'okunamayan yanıt yoğunluk değildir'); assert.equal(r.say.qYaz, 1);
+  r = await kos(G(), { env: { SUNUM_YAZIM_IKINCI_MODEL: 'yok' }, gemini: () => hataY(503) }); assert.equal(r.say.gYaz, 1);
+});
+test('S9 (#84-R1) cümle olan tek madde birleştirilmez, alıntı olur (sayfa sayısı düşmez); kısa tek madde yine komşuya taşınır', async () => {
+  const Y = JSON.parse(JSON.stringify(YAZAR)); Y.slides.push({ title: 'Ana ders', kind: 'list', bullets: ['Teslimat hızı, müşterinin markaya güvenini belirleyen en görünür deneyimdir.'], notes: 'n', src: [1] }, { title: 'Kısa', kind: 'list', bullets: ['Hız önemli'], notes: 'n', src: [1] }, { title: 'Son', kind: 'list', bullets: ['Birinci sonuç maddesi burada.', 'İkinci sonuç maddesi burada.'], notes: 'n', src: [1] });
+  const r = await kos(G(), { yazar: Y }); const t = r.j.slides.map((x) => x.title + ':' + x.kind);
+  assert.ok(t.includes('Ana ders:quote'), t.join(' | ')); assert.ok(!t.some((x) => /^Kısa:/.test(x)), t.join(' | ')); assert.equal(r.j.engine.sayi.birlesen, 2, 'Kısa + YAZAR\'ın kısa Backups maddesi');
+});
 test('S2 Gemini 503 / zaman / bozuk JSON / 429 → tam olarak bir Groq yazımı; kaynak blok kimlikleri ve kullanıcı notu korunur', async () => {
   for (const [ad, y] of [['503', () => hataY(503)], ['bozuk', () => gm('{"title":')], ['kesik', () => gm('{"slides":[', 'MAX_TOKENS')], ['429', () => hataY(429)]]) {
     const r = await kos(G({ instructions: NOT }), { gemini: y });
-    assert.equal(r.status, 200, ad + ' ' + JSON.stringify(r.j).slice(0, 160)); assert.equal(r.say.gYaz, 1, ad); assert.equal(r.say.qYaz, 1, ad + ' tek Groq yedeği');
+    assert.equal(r.status, 200, ad + ' ' + JSON.stringify(r.j).slice(0, 160)); assert.equal(r.say.gYaz, /^(503|429)$/.test(ad) ? 2 : 1, ad + ' (yoğunlukta ikinci Gemini modeli, S8)'); assert.equal(r.say.qYaz, 1, ad + ' tek Groq yedeği');
     assert.equal(r.j.engine.yazim.saglayici, 'groq', ad); assert.equal(r.j.engine.yazim.yedek, true, ad); assert.ok(r.j.engine.yazim.neden, ad);
     const gq0 = r.gonder.find((x) => x.p === 'groq'); assert.ok(gq0.sys.includes('maliyet ve risk') || gq0.us.includes('maliyet ve risk'), ad + ' kullanıcı notu yedekte');
     assert.ok(/\[1\] /.test(gq0.us), ad + ' kaynak bloğu yedekte');
@@ -77,7 +90,7 @@ test('S3 SUNUM_YAZIM_SAGLAYICI=groq: Gemini yazımı hiç çağrılmaz (eski yol
 });
 test('S4 SUNUM_YAZIM_YEDEK=kapali + Gemini hatası → 502 write_failed, Groq yazımı yok (denetimsiz yedek yok)', async () => {
   const r = await kos(G(), { env: { SUNUM_YAZIM_YEDEK: 'kapali' }, gemini: () => hataY(500) });
-  assert.equal(r.status, 502); assert.equal(r.j.code, 'write_failed'); assert.equal(r.say.qYaz, 0); assert.equal(r.say.gYaz, 1);
+  assert.equal(r.status, 502); assert.equal(r.j.code, 'write_failed'); assert.equal(r.say.qYaz, 0); assert.equal(r.say.gYaz, 2, 'iki Gemini modeli, sonra dur');
 });
 test('S5 tasarım/rol önerisi yalnız izinli değerlerle geçer; bilinmeyen değer boş kalır', async () => {
   const r = await kos(G()); const sl = r.j.slides.filter((s) => s.title === 'Identity security' || s.title === 'Backups');
@@ -128,7 +141,7 @@ const KANCA = "  window.__X = { yukle: function (D) { deck = D; renderAll(); }, 
   "toplu: function (cev) { var P = imPlan(deck, qaListe(deck).bulgu, false); return imModel(P, deck, function (n, g) { window.__giden = g; return Promise.resolve(cev(g)); }).then(function (m) { var u = imUygula(P, deck); return { m: m.durum, red: P.model.map(function (x) { return x.red || null; }), yap: u.yapilan, atl: u.atlanan, undo: undoS.length, b: !!u.before }; }); }, " +
   "foto: function (i) { var x = { code: 'AI_IMAGE_IRRELEVANT', slideIndex: i, id: 'f' }; var p = imFoto(deck, x); if (!p) return null; var u = imUygula({ oto: [p], model: [] }, deck); return { yap: u.yapilan, els: deck.slides[i].els.map(function (e) { return e.type; }) }; }, " +
   "durum: function () { return { j: JSON.stringify(deck.slides), undo: undoS.length, tasma: qaListe(deck).bulgu.filter(function (x) { return x.code === 'TEXT_OVERFLOW'; }).length }; }, geri: function () { undo(); }, push: function () { push(); }, " +
-  "oto: function () { imOtoBasla(deck); }, rapor: function () { var r = imRapor.get(deck); return r ? r.yapilan : []; }, ac: function () { openAudit(); var g = document.querySelector('[data-im]'); return { im: !!g, adv: !!document.querySelector('details.im-adv'), advAcik: !!document.querySelector('details.im-adv[open]'), hepsi: !!document.querySelector('[data-im-hepsi]'), elle: document.querySelectorAll('[data-im-elle]').length, aile: [].map.call(document.querySelectorAll('[data-im-aile]'), function (x) { return x.getAttribute('data-im-aile'); }) }; } };\n";
+  "ritim: function (S) { var n = ritimKur(S); return { n: n, k: S.map(function (x) { return x.k; }) }; }, oto: function () { imOtoBasla(deck); }, rapor: function () { var r = imRapor.get(deck); return r ? r.yapilan : []; }, ac: function () { openAudit(); var g = document.querySelector('[data-im]'); return { im: !!g, adv: !!document.querySelector('details.im-adv'), advAcik: !!document.querySelector('details.im-adv[open]'), hepsi: !!document.querySelector('[data-im-hepsi]'), elle: document.querySelectorAll('[data-im-elle]').length, aile: [].map.call(document.querySelectorAll('[data-im-aile]'), function (x) { return x.getAttribute('data-im-aile'); }) }; } };\n";
 const UZUN = 'Bu uzun madde aslında ekibin haftalık planlama toplantılarında hangi işlerin öncelikli olduğunu ve hangi işlerin sonraya kaldığını ayrıntılı biçimde anlatan bir açıklama cümlesidir';
 const deste = () => ({ id: 'd84', title: 'Deneme', lang: 'tr', cur: 0, slides: [
   { id: 's0', lay: 'list', notes: '', els: [{ id: 'h0', type: 'h', text: 'Giriş', x: 40, y: 30, w: 880, h: 60, size: 32 }, { id: 'u0', type: 'ul', text: Array.from({ length: 9 }, (_, i) => 'Taşan madde ' + (i + 1) + ' biraz uzun bir satır olarak yazıldı').join('\n'), x: 40, y: 120, w: 420, h: 140, size: 28 }] },
@@ -168,6 +181,13 @@ else {
     const r = await ac(ink, `R.a = X.ac();`); const o = r.o || r;
     assert.ok(o.a.im && o.a.adv && !o.a.advAcik && o.a.hepsi, JSON.stringify(o.a)); assert.ok(o.a.aile.includes('tasma'), JSON.stringify(o.a.aile));
     assert.equal(new Set(o.a.aile).size, o.a.aile.length, 'aile yinelenmez');
+  });
+  test('C7 (#84-R1) kurgu ritmi: üç ardışık listeden içeriği uyan biri kendiliğinden döner (alıntı); uymayan içerik liste kalır', async () => {
+    const L = (t, b) => ({ t, k: 'list', b });
+    const S1 = [{ t: 'K', k: 'cover', b: [] }, L('a', ['Birinci madde metni', 'İkinci madde metni', 'Üçüncü madde metni']), L('b', ['Teslimat hızı, müşterinin markaya güvenini belirleyen en görünür deneyimdir.']), L('c', ['Bir', 'İki', 'Üç']), L('d', ['Dört', 'Beş', 'Altı']), { t: 'Son', k: 'end', b: [] }];
+    const S2 = [L('a', ['x madde', 'y madde']), L('b', ['z madde', 'w madde']), L('c', ['q madde', 'r madde'])];
+    const r = await ac(ink, `R.a = X.ritim(${JSON.stringify(S1)}); R.b = X.ritim(${JSON.stringify(S2)});`); const o = r.o || r;
+    assert.equal(o.a.n, 1, JSON.stringify(o.a)); assert.equal(o.a.k[2], 'quote'); assert.equal(o.b.n, 0); assert.deepEqual(o.b.k, ['list', 'list', 'list']);
   });
   test('C6 mutasyon: tek undo adımı kırılırsa (sığdırma kendi adımını bırakır) C1 yakalar', async () => {
     const m = degis(degis(ink, '    undoS.length = Math.min(undoS.length, n0);\n', ''), ' if (undoS[undoS.length - 1] === r.before) undoS.pop();', '');

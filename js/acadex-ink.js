@@ -17075,6 +17075,20 @@ var SBX = (function () {
       if (st.every(Boolean)) { s.k = 'stat'; s.b = st.map(function (v) { return v.value + ' — ' + v.label; }); s.data = { stats: st }; }
     }
   };
+  /* #84-R1: ardışık üç madde listesi kullanıcıya iş diye bildirilmez; sistem çözer. İçerik uygunsa (smartKind: alıntı, zaman
+     çizelgesi, istatistik) üçlüden bir şerit kendiliğinden dönüşür. Uymayan içerik zorlanmaz (uydurma veri yok): liste kalır ve
+     basımda DZ üçlü bekçisi aynı görsel grubu art arda üç kez seçmez. Yalnız kurgu ilk geldiğinde bir kez çalışır; sonra kullanıcının seçimine dokunmaz. */
+  var ritimKur = function (S) {
+    var n = 0, run = [], olur = function (k) { var c = JSON.parse(JSON.stringify(S[k])); smartKind(c); return c.k !== 'list'; };
+    S.forEach(function (s, i) {
+      if (!s || s.k !== 'list') { run = []; return; }
+      run.push(i); if (run.length < 3) return;
+      var f = [run[1], run[2], run[0]].filter(olur)[0];
+      if (f == null) { run = run.slice(1); return; }
+      smartKind(S[f]); n++; run = run.slice(run.indexOf(f) + 1);
+    });
+    return n;
+  };
   var fromLegacy = function (d) {
     var sl = arr(d && d.slides); if (!sl.length) throw new Error('boş kurgu');
     return { title: '', items: sl.map(function (x) { var b = arr(x.bullets).map(txt).filter(Boolean); if (!b.length) b = sentences2(x.content || x.text || ''); return { t: txt(x.title) || 'Asetat', k: 'list', b: b.slice(0, 6), notes: txt(x.notes || x.speaker_notes) }; }) };
@@ -17390,7 +17404,8 @@ var SBX = (function () {
         }
         ok.disabled = false;
         if (!o) { step(1); return; }
-        strips = o; help.hidden = false; var fx = plotMeta.fixed || {}, extra = [];
+        strips = o; help.hidden = false; var fx = plotMeta.fixed || {}, extra = [], rz = ritimKur(strips);
+        if (rz) extra.push(rz + ' asetat akış için alıntı, zaman çizelgesi ya da istatistik düzenine geçirildi');
         if (fx.lang > 0) extra.push(fx.lang + ' başlık/madde seçtiğin dile çevrildi');
         if (fx.lang < 0) extra.push('bazı yazılar başka dilde kaldı; Acadia çeviriye ulaşamadı');
         if (fx.filled) extra.push(fx.filled + ' boş asetat dolduruldu');
@@ -17461,7 +17476,7 @@ var SBX = (function () {
     }
     var seen = {}; body.forEach(function (i) { var k = normT(strips[i].t).split(' ').slice(0, 3).join(' '); if (k.length > 3 && seen[k] != null) out.push({ i: i, msg: no(seen[k]) + '. ve ' + no(i) + '. asetatın başlığı neredeyse aynı; tekrar ediyor olabilir.', fix: 'del', btn: no(i) + '. asetatı sil' }); else seen[k] = i; });
     body.forEach(function (i) { var s = strips[i], b = s.b || [], len = b.join(' ').length; if (s.k === 'list' && (b.length > 5 || len > 560)) out.push({ i: i, msg: no(i) + '. asetat kalabalık (' + b.length + ' madde); dinleyici okumaya başlar, seni dinlemez.', fix: 'split', btn: 'ikiye böl' }); });
-    var run = 0; body.forEach(function (i, j) { if (strips[i].k === 'list') run = j > 0 && body[j - 1] === i - 1 && strips[i - 1].k === 'list' ? run + 1 : 1; else run = 0; if (run === 3) { var fx = [i - 1, i - 2, i].filter(function (k) { var c = JSON.parse(JSON.stringify(strips[k])); smartKind(c); return c.k !== 'list'; })[0]; out.push(fx != null ? { i: i, j: fx, msg: no(i - 2) + '–' + no(i) + '. asetatların hepsi madde listesi; ' + no(fx) + '. asetat başka bir düzene daha iyi uyuyor.', fix: 'kind', btn: 'düzeni değiştir' } : { i: i, msg: no(i - 2) + '–' + no(i) + '. asetatların hepsi madde listesi; birinin türünü grafik, tablo ya da alıntı yapmak akışı canlandırır.' }); } });
+    var run = 0; body.forEach(function (i, j) { if (strips[i].k === 'list') run = j > 0 && body[j - 1] === i - 1 && strips[i - 1].k === 'list' ? run + 1 : 1; else run = 0; if (run === 3) { var fx = [i - 1, i - 2, i].filter(function (k) { var c = JSON.parse(JSON.stringify(strips[k])); smartKind(c); return c.k !== 'list'; })[0]; out.push(fx != null ? { i: i, j: fx, msg: no(i - 2) + '–' + no(i) + '. asetatların hepsi madde listesi; ' + no(fx) + '. asetat başka bir düzene daha iyi uyuyor.', fix: 'kind', btn: 'düzeni değiştir' } : null); } }); out = out.filter(Boolean);      /* #84-R1: düzeltilemeyen üçlü liste uyarısı yok; basımda DZ farklı liste düzeni seçer */
     return out;
   };
   /* BOŞ ŞERİDİ YAZDIR. Araştırmalı destede şerit AYNI KAYNAKLARDAN yazılır:

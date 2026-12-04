@@ -414,8 +414,9 @@ const tarayici = () => {
         assert.ok(o.dlg.x >= 0 && o.dlg.x + o.dlg.w <= o.vw, at + ' pencere ekrandan taşıyor');
         assert.equal(o.otoNo, 'counter(sp)'); assert.equal(o.vw, g, at + ' görüntü alanı');
         /* akış kontrolü pencerenin gösterdiği numarayı söyler (CSS sayacı = satır sırası; gündem 2. satır): şerit 2–4 → satır 3–5 */
-        const m = /(\d+)–(\d+)\. asetatların hepsi madde listesi/.exec(o.akis); assert.ok(m, at + ' akış ' + o.akis); assert.deepEqual([+m[1], +m[2]], [3, 5], at + ' ' + m[0]);
-        assert.equal(o.satir[1], 'oto'); assert.deepEqual(o.satir.slice(+m[1] - 1, +m[2]).map((t) => t === 'oto'), [false, false, false]); });
+        /* #84-R1: düzeltilemeyen "üçü de madde listesi" iletisi kalktı (DZ basımda çeşitlendirir); numara denetimi "kalabalık" iletisinde: şerit 1 → satır 3 */
+        const m = [...o.akis.matchAll(/(\d+)\. asetat kalabalık/g)].map((x) => +x[1]); assert.ok(m.length, at + ' akış ' + o.akis); assert.equal(m[0], 3, at + ' ' + o.akis);
+        assert.equal(o.satir[1], 'oto'); m.forEach((n) => assert.notEqual(o.satir[n - 1], 'oto', at + ' ' + n)); assert.ok(!/hepsi madde listesi; birinin türünü/.test(o.akis)); });
     });
 
     test('E1 görünüm önerileri: ölçülür, yalnız info, onarımsız, deste ve içerik durumu değişmez; koyu zeminde soluk yazı bulgusu düşer; yalnız ekrandaki deste', () => {

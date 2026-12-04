@@ -1364,7 +1364,10 @@ const YZ_GEMINI_HARF = 42000, YZ_GEMINI_UST = 7000, YZ_GEMINI_TOK = 20000, YZ_GE
 const yazimAyar = (env: (k: string) => string | undefined) => {
   const sg = String(env("SUNUM_YAZIM_SAGLAYICI") || "").trim().toLowerCase(), m = aiModel("yazim", env), z = Number(env("SUNUM_YAZIM_ZAMAN_MS"));
   return { saglayici: sg === "groq" ? "groq" : "gemini", model: m.model, dusun: m.dusun, zamanMs: z >= 20000 && z <= 110000 ? z : YZ_GEMINI_ZAMAN,
-    yedek: String(env("SUNUM_YAZIM_YEDEK") || "").trim().toLowerCase() !== "kapali" };
+    yedek: String(env("SUNUM_YAZIM_YEDEK") || "").trim().toLowerCase() !== "kapali",
+    /* #84-R1: canlıda (04.12 16:36) flash-lite yazımı 11 sn'de 503 verdi, deste Groq'un 8000 TPM bütçesiyle yazıldı (7 kaynaktan 5'i elendi).
+       Yoğunluk modele özgüdür: 503/404/429'da AYNI kaynak bloğuyla bir kez başka Gemini modeli denenir (özet yolunun ilk adayı), sonra Groq. */
+    ikinci: (() => { const x = String(env("SUNUM_YAZIM_IKINCI_MODEL") || "").trim(); return x === "yok" ? "" : /^gemini-[0-9a-z.\-]{1,40}$/.test(x) ? x : "gemini-3.5-flash"; })() };
 };
 /* Gemini JSON yanıtı: JSON kipinde düz nesne; yine de kod çiti/öndeki metin varsa ilk { … son } arası denenir */
 const jsonCoz = (t: string): any => { const x = String(t || "").trim(); try { return JSON.parse(x); } catch { /* */ }
@@ -2333,6 +2336,7 @@ async function sohbetDuzenle(body: any, kimlik: string, o: IdOrtam): Promise<{ y
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  const istekT0 = Date.now();      /* #84-R1: yazımda ikinci Gemini denemesinin süre kapısı */
   try {
     const auth = req.headers.get("Authorization") || "";
     const sb = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_ANON_KEY") ?? "", { global: { headers: { Authorization: auth } } });
@@ -2748,12 +2752,17 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
         const gs: KbSecim = docText ? { blok: `[1] ${srcs[0].title}\n${docText.slice(0, YZ_GEMINI_HARF)}`, tok: 0, tutulan: [1], elenen: [] } : kaynakSec(srcs, keys, aspects, YZ_GEMINI_HARF, YZ_GEMINI_TOK, YZ_GEMINI_UST);
         if (gs.blok) {
           sec = gs;      /* kaynakça/doğrulama yalnız modelin gördüğü kaynaklar (#73 kuralı) */
-          const r = await gmCagir(ortam, gmKey, { model: yz.model, dusun: yz.dusun }, sys, [{ text: bas + gs.blok }], { maxTok: YZ_GEMINI_CIKIS, zamanMs: yz.zamanMs });
-          console.log(JSON.stringify(aiLog("gemini", "yazim", r)));
-          yzIz.deneme.push({ saglayici: "gemini", model: r.model, durum: r.durum, ms: r.ms, top: r.tok.top });
-          const o2 = r.durum === "tamam" ? jsonCoz(r.metin) : null;
-          if (o2 && Array.isArray(o2.slides) && o2.slides.length) { out = o2; Object.assign(yzIz, { saglayici: "gemini", model: r.model, surum: r.surum, ms: r.ms, tok: { gir: r.tok.gir, cik: r.tok.cik, dusun: r.tok.dusun } }); }
-          else yzIz.neden = r.durum === "tamam" ? (r.finish === "MAX_TOKENS" ? "gemini_kesik" : "gemini_okunamadi") : "gemini_" + r.durum;
+          const modeller = [yz.model].concat(yz.ikinci && yz.ikinci !== yz.model ? [yz.ikinci] : []);
+          for (let mi = 0; mi < modeller.length && !out; mi++) {
+            const kalan = 135000 - (Date.now() - istekT0) - 35000;      /* Groq yedeği ve son işlemler için pay (Supabase sınırı ~150 sn) */
+            if (mi > 0 && (!["sunucu", "model", "kota"].includes(yzIz.deneme[mi - 1]?.durum) || kalan < 25000)) break;
+            const r = await gmCagir(ortam, gmKey, { model: modeller[mi], dusun: yz.dusun }, sys, [{ text: bas + gs.blok }], { maxTok: YZ_GEMINI_CIKIS, zamanMs: mi ? Math.min(yz.zamanMs, kalan) : yz.zamanMs });
+            console.log(JSON.stringify(aiLog("gemini", "yazim", r)));
+            yzIz.deneme.push({ saglayici: "gemini", model: r.model, durum: r.durum, ms: r.ms, top: r.tok.top });
+            const o2 = r.durum === "tamam" ? jsonCoz(r.metin) : null;
+            if (o2 && Array.isArray(o2.slides) && o2.slides.length) { out = o2; Object.assign(yzIz, { saglayici: "gemini", model: r.model, surum: r.surum, ms: r.ms, tok: { gir: r.tok.gir, cik: r.tok.cik, dusun: r.tok.dusun } }); }
+            else yzIz.neden = r.durum === "tamam" ? (r.finish === "MAX_TOKENS" ? "gemini_kesik" : "gemini_okunamadi") : "gemini_" + r.durum;
+          }
         } else yzIz.neden = "gemini_kaynak_yok";
       }
       if (!out && !yz.yedek) { console.warn(JSON.stringify({ ev: "yazim", durum: "hata", neden: yzIz.neden, yedek: false })); return J({ error: "Acadia sunumu yazamadı", code: "write_failed", durum: "hata", yazim: 0, saglayici: yzIz }, 502); }
@@ -2916,6 +2925,9 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     const plain = (x: any) => x && x.kind === "list" && !x.chart && !x.table;
     for (let i = slides.length - 2; i >= 0; i--) {
       const x: any = slides[i]; if (!plain(x) || x.bullets.length !== 1) continue;
+      /* #84-R1: cümle olan tek madde birleştirilmez, alıntı asetatı olur: sayfa sayısı düşmez (canlı: 12 istendi, 11 çıktı) ve liste ritmi kırılır. En çok 2 alıntı. */
+      const tek = String(x.bullets[0] || "");
+      if (tek.length >= 40 && tek.length <= 220 && /[.!?…]["”»']?\s*(\[\d+(?:,\s*\d+)*\])?\s*$/.test(tek) && slides.filter((y: any) => y.kind === "quote").length < 2) { x.kind = "quote"; continue; }
       /* Komşu liste değilse en yakın listeye taşınır: canlı destede (14.11.2026)
          tek maddelik asetatın komşuları kapak ve zaman çizelgesiydi, asetat kaldı. */
       const t: any = slides.map((y: any, j: number) => ({ y, d: Math.abs(j - i) })).filter((o: any) => o.d && plain(o.y) && o.y.bullets.length > 1 && o.y.bullets.length < 4).sort((a: any, b: any) => a.d - b.d).map((o: any) => o.y)[0]; if (!t) continue;
