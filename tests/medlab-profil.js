@@ -36,12 +36,13 @@ test('XP formülü ve unvan basamakları', () => {
     'acadex.medica.gorulen': { a: { sahne: 80, lab: 90 }, b: { sahne: 50 }, c: {} },
     'acadex.medica.defter': [{ hastalar: [{ sahne: 80, lab: null }, { sahne: 60, lab: null }], triyaj: { dogru: 3, toplam: 4 }, kod: { puan: 70 } }],
     'acadex.depo.gor': [1, 2, 3], 'acadex.depo.sim': { x: 7 }, 'acadex.diyet.gdone': { a: 1 }, 'acadex.odyo.vakaDone': { v: 1 },
-    'acadex.farmakope.ogren': ['aspirin', 'warfarin'], 'acadex.farmakope.vaka': { 'v-mi': 1 }, 'acadex.farmakope.rozet': { ilk: 1 }
+    'acadex.farmakope.ogren': ['aspirin', 'warfarin'], 'acadex.farmakope.vaka': { 'v-mi': 1 }, 'acadex.farmakope.rozet': { ilk: 1 },
+    'acadex.dentis.ilerleme': { anatomi: { bul: 80 }, vaka: { reversibl: 100, 'p-kanal': 40 } }
   });
   const h = P.hesap();
   assert.equal(h.lab.anatomi, 10 * 2 + 2 * 5 + 25);
   assert.equal(h.lab.medica, (20 + 17) + (20 + 10) + 20 + (40 + 35) + 15 + 30, 'hasta 20+puan/5, nöbet 40+ort/2, triyaj 5×doğru, kod 30');
-  assert.equal(h.lab.depo, 16); assert.equal(h.lab.diyet, 10); assert.equal(h.lab.odyo, 20); assert.equal(h.lab.farmakope, 2 * 3 + 10 + 20);
+  assert.equal(h.lab.depo, 16); assert.equal(h.lab.diyet, 10); assert.equal(h.lab.odyo, 20); assert.equal(h.lab.farmakope, 2 * 3 + 10 + 20); assert.equal(h.lab.dentis, 22, 'Dentis: puan toplamı ÷ 10');
   assert.equal(h.xp, Object.values(h.lab).reduce((a, b) => a + b, 0));
   kur({ 'axAnat2.seen': Array(5000).fill(0) }); assert.equal(P.hesap().xp, 1200, 'yapı inceleme en çok 600 yapı sayılır');
   assert.equal(P.unvanOf(299).id, 'stajyer'); assert.equal(P.unvanOf(300).id, 'intorn'); assert.equal(P.unvanOf(9000).id, 'profesor');
@@ -57,6 +58,7 @@ test('XP anahtarları lab kodunda gerçekten yazılıyor', () => {
     'labs/diyet/diyet-app.js': [/localStorage\.setItem\('acadex\.diyet\.' \+ k/, /ls\.set\('gdone'/],
     'labs/diyet/diyet-klinik.js': [/ls\.set\('antroDone'/, /ls\.set\('epDone'/],
     'labs/odyoloji/odyo-app.js': [/localStorage\.setItem\('acadex\.odyo\.' \+ k/],
+    'labs/dentis/dn-app.js': [/localStorage\.setItem\('acadex\.dentis\.' \+ k/, /ls\.set\('ilerleme', t\)/],
     'labs/farmakope/fk-app.js': [/localStorage\.setItem\('acadex\.farmakope\.' \+ k/, /ls\.set\('ogren', ogren\)/, /ls\.set\('vaka', vaka\)/, /ls\.set\('rozet', rozet\)/]
   };
   for (const [f, L] of Object.entries(lab)) { const s = read(f); for (const r of L) assert.match(s, r, f); }
