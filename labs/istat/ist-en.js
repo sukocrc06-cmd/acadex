@@ -5908,6 +5908,18 @@ for (const [sourceDecision, englishDecision] of [
     'n = {n}, χ² = {n}, sd = 3, p = ' + sourceP + ' → ' + sourceDecision + sourceWarning,
     'n = {0}, χ² = {1}, df = 3, p = ' + englishP + ' → ' + englishDecision + englishWarning
   ]);
+for (const number of [2, 3, 4, 5]) {
+  const suffix = number === 2 ? '’den' : '’ten';
+  for (const [source, english] of [
+    ['en az ' + number, 'at least ' + number],
+    ['en fazla ' + number, 'at most ' + number],
+    [number + suffix + ' fazla', 'more than ' + number],
+    [number + suffix + ' az', 'fewer than ' + number]
+  ]) window.IST_EN_RICH_TEMPLATES.push([
+    'Bir çağrı merkezinde saatte gelen şikâyet sayısı X. Yönetici “şikâyet sayısının <b>' + source + '</b> olma olasılığını” soruyor.',
+    'Let X be the number of complaints received by a call center in one hour. The manager asks for the probability of <b>' + english + '</b> complaints.'
+  ]);
+}
 }
 
 /* STAT-02 semantic review: retain each source term's statistical context. */
@@ -5949,6 +5961,34 @@ Object.assign(window.IST_EN, {
     'A survey asks the leading question, “Did you like this wonderful product?”',
   'Bir kronometreyi elle başlatan hakemlerin ölçtüğü süreler bazen biraz uzun bazen biraz kısa çıkıyor.':
     'Timers started manually by judges sometimes record slightly longer and sometimes slightly shorter times.',
+  'Bir sigorta şirketinde bir poliçe sahibinin bir yılda bildirdiği hasar sayısı X’in dağılımı yanda.':
+    'The table shows the distribution of X, the number of claims a policyholder files in one year.',
+  'Bir kafede bir masadaki müşterinin sipariş ettiği tatlı sayısı X’in dağılımı yanda.':
+    'The table shows the distribution of X, the number of desserts ordered by a customer at a café table.',
+  'Bir kafenin üç ürününün baz ve cari dönem fiyat ve miktarları yanda.':
+    'The table gives base-period and current-period prices and quantities for three café products.',
+  'Gerçekte kusursuz olan bir parti, testte “kusurlu” bulunup iade edildi.':
+    'A lot with no defects is incorrectly classified as defective and returned.',
+  'Bir bankanın kredi başvurularında onay süresinin (saat) kutu grafiği yanda.':
+    'The box plot shows approval times, in hours, for a bank’s loan applications.',
+  'Bir belediye bütçesinin harcama kalemlerine göre bütünün içindeki paylarını göstermek istiyor.':
+    'A municipality wants to show how each spending category contributes to its total budget.',
+  'Hangi ölçüyü kullanmalı?': 'Which measure should be used?',
+  'Hangi ölçü uç değerlerden etkilenmez?': 'Which measure is resistant to outliers?',
+  'İki eğitim yönteminin sınav puanları (varyanslar eşit varsayılıyor):':
+    'Exam scores for two teaching methods (assume equal population variances):',
+  'İki ilde 500’er kişiye “e-devlet kullanıyor musunuz?” soruldu.':
+    'In each of two provinces, 500 people were asked whether they use online government services.',
+  'İki ilde {n}’er kişiye “e-devlet kullanıyor musunuz?” soruldu.':
+    'In each of two provinces, {0} people were asked whether they use online government services.',
+  'Bir verimlilik yazılımının etkisi için {n} çalışanın günlük tamamlanan iş sayısındaki farklar (sonra − önce):':
+    'To assess productivity software, the following are changes in the daily number of tasks completed by {0} employees (after − before):',
+  'Talep olasılıkları: düşük {n}, orta {n}, yüksek {n}.':
+    'Demand probabilities: low {0}, medium {1}, high {2}.',
+  'Tam bilginin beklenen değeri (EVPI)':
+    'Expected value of perfect information (EVPI)',
+  'Bir diyet programında {n} kişinin kilo farkları (sonra − önce, kg):':
+    'For {0} participants in a diet program, these are weight changes (after − before, kg):',
   'Bir zincirin {n} şubesinden {n} şube basit rastgele örneklemle denetlenecek.':
     'A chain will audit a simple random sample of {1} of its {0} branches.',
   'Kaç farklı örneklem oluşturulabilir? Her birinin seçilme olasılığı 1/bu sayıdır.':
@@ -5987,6 +6027,44 @@ window.IST_EN_RICH_TEMPLATES.push(
     'A survey of {0} people found that <b>{1}</b> use a new payment app.'],
   ['{n} çalışanın eğitim öncesi ve sonrası verimlilik puanları karşılaştırıldı. {n} çalışanda artış (+), {n} çalışanda düşüş (−), {n} çalışanda değişiklik yok.',
     'Productivity scores before and after training were compared for {0} employees: {1} increased (+), {2} decreased (−), and {3} did not change.'],
+  ['Bir müşteri temsilcisinin görüşme süresi ortalaması <b>{n} dakika</b> olan üstel dağılıma uyuyor.',
+    'Call duration for a customer-service representative follows an exponential distribution with mean <b>{0} minutes</b>.'],
+  ['Rastgele bir görüşmenin <b>{n} dakikadan uzun</b> sürme olasılığı kaçtır? (dört ondalık)',
+    'What is the probability that a randomly selected call lasts <b>longer than {0} minutes</b>? (four decimal places)'],
+  ['Bir çağrı merkezinde hizmet süresi <b>{n} ile {n} dakika</b> arasında düzgün dağılıyor.',
+    'Service time at a call center is uniformly distributed between <b>{0} and {1} minutes</b>.'],
+  ['{n} parçalık bir partide {n} parça kusurlu. Alıcı yerine koymadan {n} parça seçiyor ve <b>hepsi sağlamsa</b> partiyi kabul ediyor.',
+    'A lot contains {0} parts, {1} of them defective. A buyer draws {2} parts without replacement and accepts the lot <b>only if all selected parts are nondefective</b>.'],
+  ['Partinin <b>reddedilme</b> olasılığı kaçtır? (dört ondalık)',
+    'What is the probability that the lot is <b>rejected</b>? (four decimal places)'],
+  ['Bir şehirde dondurma satışları ile güneş yanığı vakaları arasında r = 0,88 bulundu. Hangisi <b>doğru</b> çıkarımdır?',
+    'Ice-cream sales and sunburn cases in a city have correlation r = 0.88. Which conclusion is <b>valid</b>?'],
+  ['X ~ N({n}, {n}²). Bir şirket <b>en yüksek %{n}</b>’lik dilime ödül verecek.',
+    'X ~ N({0}, {1}²). A company will give an award to observations in the <b>highest {2}%</b> of this distribution.'],
+  ['Bir seçim anketinde {n} kişiden {n}’i A partisini desteklediğini söyledi.',
+    'In an election poll, {1} of {0} respondents said they support Party A.'],
+  ['Wilcoxon işaretli sıra testi için <b>T⁻</b> (negatif farkların sıra toplamı) kaçtır?',
+    'For the Wilcoxon signed-rank test, what is <b>T⁻</b>, the sum of the ranks of negative differences?'],
+  ['Destek oranı için %95 güven aralığının <b>üst sınırı</b> kaçtır? (dört ondalık)',
+    'What is the <b>upper limit</b> of the 95% confidence interval for the support proportion? (four decimal places)'],
+  ['Destek oranı için %95 güven aralığının <b>alt sınırı</b> kaçtır? (dört ondalık)',
+    'What is the <b>lower limit</b> of the 95% confidence interval for the support proportion? (four decimal places)'],
+  ['Aynı tablo için <b>maximin</b> (kötümser, Wald) kritere göre hangi seçenek seçilir?',
+    'For the same payoff table, which alternative does the pessimistic <b>maximin</b> (Wald) criterion select?'],
+  ['Aynı tablo için <b>minimax pişmanlık</b> kriterinde seçilen seçeneğin en büyük pişmanlığı kaç TL’dir?',
+    'Under the <b>minimax regret</b> criterion, what is the maximum regret, in TL, for the selected alternative?'],
+  ['Aynı tablo için iyimserlik katsayısı <b>α = {n}</b>. <b>Mağaza A</b> seçeneğinin Hurwicz değeri kaç TL’dir?',
+    'For the same payoff table, the optimism coefficient is <b>α = {0}</b>. What is the Hurwicz value, in TL, for <b>Store A</b>?'],
+  ['Aynı tablo için iyimserlik katsayısı <b>α = {n}</b>. <b>Mağaza B</b> seçeneğinin Hurwicz değeri kaç TL’dir?',
+    'For the same payoff table, the optimism coefficient is <b>α = {0}</b>. What is the Hurwicz value, in TL, for <b>Store B</b>?'],
+  ['Aynı tablo için iyimserlik katsayısı <b>α = {n}</b>. <b>Mağaza C</b> seçeneğinin Hurwicz değeri kaç TL’dir?',
+    'For the same payoff table, the optimism coefficient is <b>α = {0}</b>. What is the Hurwicz value, in TL, for <b>Store C</b>?'],
+  ['Bir çalışanın aylık maaşı baz yılda {n} TL idi; bugün <b>{n} TL</b>. Aynı dönemde fiyat indeksi 100’den <b>{n}</b>’e çıktı.',
+    'An employee’s monthly salary was {0} TL in the base year and is now <b>{1} TL</b>. Over the same period, the price index rose from 100 to <b>{2}</b>.'],
+  ['<b>Tam bilginin beklenen değeri (EVPI)</b> kaç TL’dir?',
+    'What is the <b>expected value of perfect information (EVPI)</b>, in TL?'],
+  ['En yüksek <b>beklenen parasal değer (EMV)</b> kaç TL’dir?',
+    'What is the highest <b>expected monetary value (EMV)</b>, in TL?'],
   ['<b>{n}</b> grubunda “evet” diyenlerin yüzdesi kaçtır? (bir ondalık)',
     'Within the <b>{0}</b> group, what percentage answered “yes”? (one decimal place)'],
   ['Bir şirkette çalışanların ortalama maaşı <b>{n} TL</b>. Yönetim herkesin maaşını önce <b>%{n}</b> artırıp ardından herkese <b>{n} TL</b> ek ödeme yapacak.',
@@ -6012,8 +6090,8 @@ for (const [source, english] of [
 for (const [customer, customerEn] of [['Bireysel', 'Individual'], ['Kurumsal', 'Corporate']])
   for (const [payment, paymentEn] of [['Kart', 'Card'], ['Havale', 'Bank transfer']])
     window.IST_EN_RICH_TEMPLATES.push([
-      'Bağımsızlık testi için <b>' + customer + ' × ' + payment + '</b> hücresinin <b>beklenen frekansı</b> kaçtır? (iki ondalık)',
-      'For the independence test, what is the <b>expected frequency</b> in the <b>' + customerEn + ' × ' + paymentEn + '</b> cell? (two decimal places)'
+      'Bir mağazada müşteri türü ile ödeme yöntemi çapraz tablosu yanda. Bağımsızlık testi için <b>' + customer + ' × ' + payment + '</b> hücresinin <b>beklenen frekansı</b> kaçtır? (iki ondalık)',
+      'The table cross-classifies customers by customer type and payment method. For the independence test, what is the <b>expected frequency</b> in the <b>' + customerEn + ' × ' + paymentEn + '</b> cell? (two decimal places)'
     ]);
 for (const city of ['Ankara', 'İzmir', 'Bursa'])
   window.IST_EN_RICH_TEMPLATES.push([

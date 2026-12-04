@@ -959,7 +959,7 @@ const doiOf = (url: string) => {
   let p = ""; try { const u = new URL(String(url || "")); p = decodeURIComponent(u.pathname); } catch { return ""; }
   const m = p.match(/(?:^|\/)(10\.\d{4,9}\/[^\s"'<>?#]+)/); return m ? m[1].replace(/[.,;:)\]]+$/, "").replace(/\/(?:full|abstract|pdf|epdf)$/i, "").slice(0, 120) : "";
 };
-const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number, tokB: number): KbSecim => {
+const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number, tokB: number, ust = KB_UST): KbSecim => {      /* #84: ust = kaynak başına harf (Gemini daha geniş bağlam alır) */
   const kd = srcs.map((s, i) => {
     const t = kaynakTemiz(s.text), low = t.slice(0, 12000).toLocaleLowerCase("tr"), h = String(s.site || hostOf(s.url));
     const birincil = TRUSTED.test(h) ? 1 : 0, ilgi = keys.length ? keys.filter((k) => low.includes(k)).length / keys.length : 0;
@@ -975,7 +975,7 @@ const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number
   const yap = (k: number, per: number) => aday.slice(0, k).map((x) => x.s).sort((a, b) => a.id - b.id)
     .map((s) => `[${s.id}] ${s.title} (${s.site}${s.date ? ", " + s.date.slice(0, 10) : ""})\n${pickPassages(s.text, keys, per) || s.snippet.slice(0, per)}`).join("\n\n");
   for (let k = aday.length; k >= 1; k--) {
-    let per = Math.min(KB_UST, Math.floor(harfB / k));
+    let per = Math.min(ust, Math.floor(harfB / k));
     for (let d = 0; d < 8 && per >= KB_MIN; d++) {
       const b = yap(k, per), t = gqGroq(b);
       if (t <= tokB && b.length <= harfB + 120 * k) return { blok: b, tok: t, tutulan: aday.slice(0, k).map((x) => x.s.id).sort((p, q) => p - q), elenen: [...elenen, ...aday.slice(k).map((x) => ele(x, "butce"))] };
@@ -1339,7 +1339,26 @@ const AI_MODEL: Record<string, { model: string; dusun: string | null }> = {
   resim: { model: "gemini-3.1-flash-image", dusun: null },     /* yazısız destek görseli; Google SynthID taşır */
   plan: { model: PLAN_MODEL, dusun: "low" },                   /* Phase 3 gölge planlayıcı (değişmedi) */
   gorsel_qa: { model: PLAN_MODEL, dusun: "low" },              /* Phase 5 elle görsel denetim (PLAN_MODEL'i doğrudan çağırır) */
+  yazim: { model: PLAN_MODEL, dusun: "low" },                  /* #84: ana sunum yazımı (RPD 500; tam Flash RPD 20 ve özetle ortak). SUNUM_AI_YAZIM_MODEL ile */
+  onarim: { model: PLAN_MODEL, dusun: "low" },                 /* #84: toplu Acadia onarımı (tek çağrı). SUNUM_AI_ONARIM_MODEL ile */
 };
+/* ===================== #84 YAZIM SAĞLAYICISI (merkezi) =====================
+   Özet sistemindeki gibi: Gemini ANA yazıcı, Groq gpt-oss-120b YEDEK. Tek ayar: SUNUM_YAZIM_SAGLAYICI=groq eski mimariye döner
+   (Gemini hiç çağrılmaz). Akış: Gemini tek deneme (yeniden deneme yok; 429 → işlem örneği geri çekilir) → başarısız/okunamaz
+   yanıtta Groq yolu BİR KEZ (#83 bütçesi ve 413 kuralları aynen: ≤2 Groq isteği, 429'da ek istek yok). Yedek SUNUM_YAZIM_YEDEK=kapali
+   ile kapanır. İki sağlayıcı aynı sistem istemini, aynı başlık satırını (konu + kullanıcı talimatı + plan) ve aynı kaynak seçimini
+   (kaynakSec: güven + konu ilgisi; yalnız bütçe farklı) alır: talimat kesilmez, kaynak kimliği değişmez. Ölçüm: engine.yazim
+   (sağlayıcı, model, sürüm, süre, token, denemeler, yedek nedeni) + günlükte aiLog satırı (yalnız sayı/kod). Gemini bütçesi kendi
+   biriminde (gqTok; Groq'un harf birimi değil) ve proje sınırının çok altında: kaynak bloğu ≤ YZ_GEMINI_HARF harf. */
+const YZ_GEMINI_HARF = 42000, YZ_GEMINI_UST = 7000, YZ_GEMINI_TOK = 20000, YZ_GEMINI_CIKIS = 16000, YZ_GEMINI_ZAMAN = 70000;
+const yazimAyar = (env: (k: string) => string | undefined) => {
+  const sg = String(env("SUNUM_YAZIM_SAGLAYICI") || "").trim().toLowerCase(), m = aiModel("yazim", env), z = Number(env("SUNUM_YAZIM_ZAMAN_MS"));
+  return { saglayici: sg === "groq" ? "groq" : "gemini", model: m.model, dusun: m.dusun, zamanMs: z >= 20000 && z <= 110000 ? z : YZ_GEMINI_ZAMAN,
+    yedek: String(env("SUNUM_YAZIM_YEDEK") || "").trim().toLowerCase() !== "kapali" };
+};
+/* Gemini JSON yanıtı: JSON kipinde düz nesne; yine de kod çiti/öndeki metin varsa ilk { … son } arası denenir */
+const jsonCoz = (t: string): any => { const x = String(t || "").trim(); try { return JSON.parse(x); } catch { /* */ }
+  const a = x.indexOf("{"), b = x.lastIndexOf("}"); if (a >= 0 && b > a) { try { return JSON.parse(x.slice(a, b + 1)); } catch { /* */ } } return null; };
 /* #74-R1 (30.11.2026): metin/akıl yürütme rolleri TEK modele kilitli (gemini-3.5-flash-lite = PLAN_MODEL; A/B yok, Gemini model
    yedeği yok). Çelişen SUNUM_AI_<ROL>_MODEL REDDEDİLİR (kullanılmaz) ve uyusmaz=true ile yanıtta/günlükte bildirilir; değeri
    yazılmaz. Düşünme düzeyi rol başına AI_MODEL'den (#75: son_qa medium, plan/gorsel_qa low). Yalnız varsayılan kapalı resim rolü ad kabul eder. */
@@ -1351,8 +1370,9 @@ const aiModel = (rol: string, env: (k: string) => string | undefined) => {
 };
 type AiYon = { saglayici: "groq" | "gemini" | "js"; rol: string | null; neden: string };
 const AI_YON: Record<string, AiYon> = {
-  yazim: { saglayici: "groq", rol: null, neden: "mevcut yazım yolu (≤2 istek); Gemini daha iyi diye kanıtlanmadı" },
-  onarim: { saglayici: "groq", rol: null, neden: "#53/#55 öneri yolları değişmedi" },
+  yazim: { saglayici: "gemini", rol: "yazim", neden: "#84: ana yazıcı Gemini (özet sistemiyle aynı yaklaşım); hata/okunamaz yanıtta Groq 120b bir kez; SUNUM_YAZIM_SAGLAYICI=groq eski yol" },
+  onarim: { saglayici: "groq", rol: null, neden: "#53/#55 tekil öneri yolları değişmedi" },
+  toplu_onarim: { saglayici: "gemini", rol: "onarim", neden: "#84: Acadia toplu onarım, deste başına tek sınırlı çağrı; Groq yedeği bir kez" },
   iddia_dogrula: { saglayici: "groq", rol: null, neden: "#50 elle kanıt kontrolü değişmedi; sayı karşılaştırması JS" },
   plan: { saglayici: "gemini", rol: "plan", neden: "Phase 3 gölge planlayıcı (SUNUM_PLAN_MODU=golge) ya da #74-R5 üretim planı (SUNUM_PLAN_MODU=uretim, yazımdan önce, yalnız yapı önerisi)" },
   gorsel_qa: { saglayici: "gemini", rol: "plan", neden: "Phase 5 elle görsel denetim" },
@@ -2496,7 +2516,7 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
 
     let srcs: Src[] = [];
     let queries: string[] = [topic]; let topicEn = "", wikiT = "", wikiE = "", ask = ""; let aspects: string[] = [];
-    const engine: { queries: number; web: number; wiki: number; butce?: unknown; sayi?: unknown; plan?: unknown } = { queries: 1, web: 0, wiki: 0 };
+    const engine: { queries: number; web: number; wiki: number; butce?: unknown; sayi?: unknown; plan?: unknown; yazim?: unknown } = { queries: 1, web: 0, wiki: 0 };
     const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(topic, lang, niyet.talimat || "");
     const dv = !docText && body?.devam ? await devamCoz(gizli, body.devam, u.user.id, oz) : null;
     if (!docText && body?.devam && !dv) return J({ error: "Devam paketi geçersiz ya da süresi doldu; araştırmayı yeniden başlat.", code: "devam_gecersiz" }, 400);
@@ -2629,8 +2649,9 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     // Paragraflar konu + sorgu sözcükleriyle puanlanıp seçilir.
     const keys = keysOf([topic, topicEn, ...queries, ...aspects].join(" "));
     /* #74-R5 (R5-03): üretim planı yalnız SUNUM_PLAN_MODU=uretim'de, devam paketinde değil; başarısızlık yazımı durdurmaz */
-    const up = dv ? { satir: "", ozet: null, log: null } : await uretimPlan({ topic, lang, nc, story, profil: niyet.profil, ask, aspects, talimat: niyet.talimat }, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => "",
-      devreAcik: async () => { try { const { data } = await sb.from("site_settings").select("value").eq("key", "gemini_devre").maybeSingle(); return (Date.parse(String((data as any)?.value?.until || "")) || 0) > Date.now(); } catch { return false; } } }).catch(() => ({ satir: "", ozet: { mod: "uretim", durum: "hata", enjekte: false }, log: { ev: "plan", mod: "uretim", durum: "hata", enjekte: false } }));
+    const ortam: PlanOrtam = { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => "",
+      devreAcik: async () => { try { const { data } = await sb.from("site_settings").select("value").eq("key", "gemini_devre").maybeSingle(); return (Date.parse(String((data as any)?.value?.until || "")) || 0) > Date.now(); } catch { return false; } } };      /* #84: plan ve yazım aynı Gemini ortamı/devresi */
+    const up = dv ? { satir: "", ozet: null, log: null } : await uretimPlan({ topic, lang, nc, story, profil: niyet.profil, ask, aspects, talimat: niyet.talimat }, ortam).catch(() => ({ satir: "", ozet: { mod: "uretim", durum: "hata", enjekte: false }, log: { ev: "plan", mod: "uretim", durum: "hata", enjekte: false } }));
     if (up.log) console.log(JSON.stringify(up.log)); if (up.ozet) engine.plan = up.ozet;
     const plan = (ask ? `\nAUDIENCE EXPECTS: ${ask}` : "") + (aspects.length ? `\nASPECTS: ${aspects.join("; ")}` : "") + (niyet.talimat ? `\nUSER INSTRUCTIONS: ${niyet.talimat}` : "") + urHesapSatir(hesapK, lang) + urZorunlu(topic, niyet.talimat, lang) + up.satir;      /* #66: üç deneme de aynı satırı taşır; #74-R5: plan önerisi notun ARDINDAN */
     /* #73: blok kaynakSec ile token bütçesine göre kurulur; aynı (harf, token) bütçesi bir kez hesaplanır, son seçim `sec`te */
@@ -2656,27 +2677,53 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       const pk = docText || !srcs.length ? null : await devamPaket(gizli, u.user.id, oz, { srcs, queries, topicEn, ask, aspects, web: engine.web, wiki: engine.wiki }).catch(() => null);
       return J({ error: ileti, code: kod, durum: "hata", yazim: gqSay, butce: butce(), ...ek, ...(pk ? { devam: pk } : {}) }, status);
     };
+    /* #84: ANA YAZIM Gemini (merkezi yazimAyar); başarısızsa aşağıdaki Groq yolu bir kez (#83 bütçesiyle). */
     let gqSay = 0;
-    if (blok < GQ_BLOK_ALT) return devamYanit("too_large", "Konu notu ve kaynaklar yazım sınırına sığmıyor; notu kısaltıp yeniden dene.", 413);
-    if (tokB <= 0 || !srcBlock(blok, tokB)) return devamYanit("too_large", "Kaynaklar yazım sınırına sığmıyor: istem ve konu notu modelin dakikalık sınırının çoğunu tutuyor; notu kısaltıp yeniden dene.", 413);      /* #73: çağrı yok */
-    gqSay++; let g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
-    if (!g.ok && g.status === 413) {
-      const ilk = sec, yeni = gqKucult(ilk.blok.length, g.data, sabit, ilk.tok);      /* #73: gerçekten gönderilen blok; sabit istem düşülür */
-      console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + ilk.tok, harf: sys.length + bas.length + ilk.blok.length, ikinci: yeni.tok > 0 && yeni.harf >= GQ_IKINCI_ALT }));      /* #56: gövde/ileti yok; #83: yalnız sayılar (kök neden ölçümü) */
-      const nb = Math.min(blok, yeni.harf), ok2 = yeni.harf >= GQ_IKINCI_ALT && yeni.tok > 0 && srcBlock(nb, yeni.tok);
-      if (!ok2 || sec.blok.length >= ilk.blok.length) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);      /* #73: boşa ikinci istek yok */
-      blok = nb; tokB = yeni.tok; gqSay++; g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
-      if (!g.ok && g.status === 413) { console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + sec.tok, ikinci: true })); return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413); }
-    }
-    if (!g.ok && g.status === 429) { console.warn("groq 429"); return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) }); }
-    // Yedek: küçük model yalnız sunucu hatasında (5xx); 413/429'da aynı isteği başka modele yinelemek kotayı boşa harcar.
-    if (!g.ok && g.status >= 500 && gqSay < 2) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; g = await groq(gKey, "openai/gpt-oss-20b", sys, bas + srcBlock(Math.min(blok, 9000), tokB), 6000); }
-    if (!g.ok && g.status === 429) return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) });
-    if (!g.ok) return devamYanit("write_failed", "Acadia sunumu yazamadı", 502, { status: g.status });
+    const yz = yazimAyar((k) => Deno.env.get(k)), gmKey = String(Deno.env.get("GEMINI_API_KEY") || "").trim();
+    const yazim: any = { ayar: yz.saglayici, saglayici: null, model: null, surum: null, ms: 0, tok: null, deneme: [], yedek: false, neden: null };
     let out: any = null;
-    try { out = JSON.parse(g.data?.choices?.[0]?.message?.content || ""); } catch { out = null; }
+    if (yz.saglayici === "gemini") {
+      const devre = gmKey && !aiGeride(Date.now()) ? await ortam.devreAcik().catch(() => false) : false;
+      if (!gmKey) yazim.neden = "gemini_anahtar_yok"; else if (aiGeride(Date.now()) || devre) yazim.neden = "gemini_geri_cekildi";
+      else {
+        const gs: KbSecim = docText ? { blok: `[1] ${srcs[0].title}\n${docText.slice(0, YZ_GEMINI_HARF)}`, tok: 0, tutulan: [1], elenen: [] } : kaynakSec(srcs, keys, aspects, YZ_GEMINI_HARF, YZ_GEMINI_TOK, YZ_GEMINI_UST);
+        if (gs.blok) {
+          sec = gs;      /* kaynakça/doğrulama yalnız modelin gördüğü kaynaklar (#73 kuralı) */
+          const r = await gmCagir(ortam, gmKey, { model: yz.model, dusun: yz.dusun }, sys, [{ text: bas + gs.blok }], { maxTok: YZ_GEMINI_CIKIS, zamanMs: yz.zamanMs });
+          console.log(JSON.stringify(aiLog("gemini", "yazim", r)));
+          yazim.deneme.push({ saglayici: "gemini", model: r.model, durum: r.durum, ms: r.ms, top: r.tok.top });
+          const o2 = r.durum === "tamam" ? jsonCoz(r.metin) : null;
+          if (o2 && Array.isArray(o2.slides) && o2.slides.length) { out = o2; Object.assign(yazim, { saglayici: "gemini", model: r.model, surum: r.surum, ms: r.ms, tok: { gir: r.tok.gir, cik: r.tok.cik, dusun: r.tok.dusun } }); }
+          else yazim.neden = r.durum === "tamam" ? (r.finish === "MAX_TOKENS" ? "gemini_kesik" : "gemini_okunamadi") : "gemini_" + r.durum;
+        } else yazim.neden = "gemini_kaynak_yok";
+      }
+      if (!out && !yz.yedek) { console.warn(JSON.stringify({ ev: "yazim", durum: "hata", neden: yazim.neden, yedek: false })); return J({ error: "Acadia sunumu yazamadı", code: "write_failed", durum: "hata", yazim: 0, saglayici: yazim }, 502); }
+      if (!out) { yazim.yedek = true; console.warn(JSON.stringify({ ev: "yazim_yedek", neden: yazim.neden })); }
+    }
+    if (!out) {
+      if (blok < GQ_BLOK_ALT) return devamYanit("too_large", "Konu notu ve kaynaklar yazım sınırına sığmıyor; notu kısaltıp yeniden dene.", 413);
+      if (tokB <= 0 || !srcBlock(blok, tokB)) return devamYanit("too_large", "Kaynaklar yazım sınırına sığmıyor: istem ve konu notu modelin dakikalık sınırının çoğunu tutuyor; notu kısaltıp yeniden dene.", 413);      /* #73: çağrı yok */
+      const gt0 = Date.now(); gqSay++; let g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
+      if (!g.ok && g.status === 413) {
+        const ilk = sec, yeni = gqKucult(ilk.blok.length, g.data, sabit, ilk.tok);      /* #73: gerçekten gönderilen blok; sabit istem düşülür */
+        console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + ilk.tok, harf: sys.length + bas.length + ilk.blok.length, ikinci: yeni.tok > 0 && yeni.harf >= GQ_IKINCI_ALT }));      /* #56: gövde/ileti yok; #83: yalnız sayılar (kök neden ölçümü) */
+        const nb = Math.min(blok, yeni.harf), ok2 = yeni.harf >= GQ_IKINCI_ALT && yeni.tok > 0 && srcBlock(nb, yeni.tok);
+        if (!ok2 || sec.blok.length >= ilk.blok.length) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);      /* #73: boşa ikinci istek yok */
+        blok = nb; tokB = yeni.tok; gqSay++; g = await groq(gKey, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000);
+        if (!g.ok && g.status === 413) { console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + sec.tok, ikinci: true })); return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413); }
+      }
+      if (!g.ok && g.status === 429) { console.warn("groq 429"); return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) }); }
+      // Yedek: küçük model yalnız sunucu hatasında (5xx); 413/429'da aynı isteği başka modele yinelemek kotayı boşa harcar.
+      if (!g.ok && g.status >= 500 && gqSay < 2) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; g = await groq(gKey, "openai/gpt-oss-20b", sys, bas + srcBlock(Math.min(blok, 9000), tokB), 6000); }
+      if (!g.ok && g.status === 429) return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) });
+      if (!g.ok) return devamYanit("write_failed", "Acadia sunumu yazamadı", 502, { status: g.status });
+      const gu = g.data?.usage || {}; yazim.deneme.push({ saglayici: "groq", model: String(g.data?.model || "openai/gpt-oss-120b").slice(0, 60), durum: g.ok ? "tamam" : "http_" + g.status, ms: Date.now() - gt0, top: Number(gu.total_tokens) || 0 });
+      out = jsonCoz(g.data?.choices?.[0]?.message?.content || "");
+      yazim.saglayici = "groq"; yazim.model = String(g.data?.model || "openai/gpt-oss-120b").slice(0, 60); yazim.ms = Date.now() - gt0;
+      yazim.tok = { gir: Number(gu.prompt_tokens) || 0, cik: Number(gu.completion_tokens) || 0, dusun: Number(gu.completion_tokens_details?.reasoning_tokens) || 0 };
+    }
     if (!out || !Array.isArray(out.slides) || !out.slides.length) return J({ error: "Acadia yanıtı okunamadı" }, 502);
-    engine.butce = butce(); if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));      /* #73: modelin görmediği kaynak kanıt değildir; kaynakçaya ve doğrulamaya girmez */
+    engine.butce = butce(); engine.yazim = yazim; if (!docText) srcs = srcs.filter((s) => sec.tutulan.includes(s.id));      /* #73: modelin görmediği kaynak kanıt değildir; kaynakçaya ve doğrulamaya girmez */
     const imgOf = (x: any) => ({ q: String(x?.q || "").slice(0, 80).trim(), entity: String(x?.entity || "").slice(0, 80).trim() });
 
     // ---------- doğrulama: sunucuda, kaynak metniyle ----------

@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{spawnSync,exec
 const dir='/tmp/stat02-audit/';fs.mkdirSync(dir,{recursive:true});
 (async()=>{
  const startedAt=new Date().toISOString();
- for(const name of ['rc-missing.json','rc-visible-en.json','rc-scenes-en.json','rc-roundtrip-debug.json','rc-observer.json','rc-dynamic.json','rc-question-corpus.json','rc-confidence-interval-tr.pdf','rc-confidence-interval-en.pdf','rc-formulas-tr.pdf','rc-formulas-en.pdf','rc-pdf-audit.json','rc-browser.json','week7-before-head.png','week7-after-en.png','week7-workshop.json','week7-bayes.json','week7-guided.json','week7-question-sets.json']){
+ for(const name of ['rc-missing.json','rc-visible-en.json','rc-scenes-en.json','rc-roundtrip-debug.json','rc-observer.json','rc-dynamic.json','rc-question-corpus.json','rc-semantic-flags.json','rc-conditional-question.json','rc-confidence-interval-tr.pdf','rc-confidence-interval-en.pdf','rc-formulas-tr.pdf','rc-formulas-en.pdf','rc-pdf-audit.json','rc-browser.json','week7-before-head.png','week7-after-en.png','week7-workshop.json','week7-bayes.json','week7-guided.json','week7-question-sets.json']){
   try{fs.unlinkSync(dir+name)}catch(e){if(e.code!=='ENOENT')throw e}
  }
  const b=await require('./istat-stat02-browser-driver.cjs')();
@@ -60,8 +60,20 @@ const dir='/tmp/stat02-audit/';fs.mkdirSync(dir,{recursive:true});
   const missingDistinct=[...new Set(scans.flatMap(x=>x.missing))];
   fs.writeFileSync(dir+'rc-missing.json',JSON.stringify(scans,null,2));
   assert.deepEqual(roundTrip,[],`TR/EN/TR DOM differences (full details: ${dir}rc-roundtrip-debug.json): ${JSON.stringify(roundTrip.map(({week,step,first,before,after,textEqual})=>({week,step,first,before:before.slice(0,350),after:after.slice(0,350),textEqual})))}`);
-  for(const phrase of ['Credit rating (AAA, AA, A, BBB)','How many data values are there in this dataset?','Pie chart','Midpoint','σ unknown, n = 12: which test?','σ unknown (t)','t (σ unknown)','If needed, open the hint and then','The table shows one month of customer data','Given that a customer','Z is a standard normal random variable','Homework','monitor variability','binomial approximation is poor','Across six decision criteria','df = 3'])
+  for(const phrase of ['Credit rating (AAA, AA, A, BBB)','How many data values are there in this dataset?','Pie chart','Midpoint','σ unknown, n = 12: which test?','σ unknown (t)','t (σ unknown)','If needed, open the hint and then','Z is a standard normal random variable','Homework','monitor variability','binomial approximation is poor','Across six decision criteria','df = 3'])
    assert.ok(visibleCorpus.includes(phrase),'required English phrase missing: '+phrase);
+  // This optional question family is sampled randomly, so render new sets until
+  // the family appears. Keep a browser assertion instead of relying on luck in
+  // the initial 108-view snapshot.
+  await choose('tr');await ev("IST.go('g7','s')");await choose('en');
+  let conditionalQuestion='';
+  for(let attempt=0;attempt<30&&!conditionalQuestion;attempt++){
+    conditionalQuestion=await ev("[...document.querySelectorAll('[data-body] .q-q')].map(n=>n.innerText).find(t=>t.includes('The table shows one month of customer data'))||''");
+    if(!conditionalQuestion){await ev("document.querySelector('[data-yeni]').click()");await settle()}
+  }
+  assert.ok(conditionalQuestion,'conditional-probability question did not render in 30 generated sets');
+  assert.ok(conditionalQuestion.includes('Given that a customer'),'conditional-probability question is not complete English');
+  fs.writeFileSync(dir+'rc-conditional-question.json',JSON.stringify({text:conditionalQuestion},null,2));
   fs.writeFileSync(dir+'rc-visible-en.json',JSON.stringify(visible,null,2));
   fs.writeFileSync(dir+'rc-scenes-en.json',JSON.stringify(sceneVisible,null,2));
   const academicPattern=/\b(?:pinecutle|maincutle|pineapple|masterpiece|Korean|tenacity|onions|fourteens|non-moneymetric|serpation|serpilme|parametrik|nitel|nicel|denir|birim|kriter|firma|cinsiyet|alan|saat|ya da)\b|cake graph|Nitel mi|senin SSE|cari fiyat|getiriler \(TL\)|Rastgele deney|aritmetik x̄|Parametrik olmayan testler ne zaman|Hintand|Client crashed ise|1 months/i;
@@ -104,6 +116,13 @@ const dir='/tmp/stat02-audit/';fs.mkdirSync(dir,{recursive:true});
   }
   assert.equal(questionCorpus.length,81);
   fs.writeFileSync(dir+'rc-question-corpus.json',JSON.stringify(questionCorpus,null,2));
+  const semanticFailures=questionCorpus.flatMap(row=>row.questions.flatMap((question,index)=>{
+    const text=[question.question,...question.options].join(' ');
+    return /Client’s payment method \(order|On a gym|Sampling entering|A sd in a sd|post-education points|before the endra|spending pens|upper hand distribution|e-state|three digits numbers|\bPlate\b|non-condensing|the number of conflicts/i.test(text)
+      ? [{week:row.week,set:row.set,question:index+1,text}]:[];
+  }));
+  fs.writeFileSync(dir+'rc-semantic-flags.json',JSON.stringify(semanticFailures,null,2));
+  assert.deepEqual(semanticFailures,[],'confirmed academic-English regressions in generated questions');
   // STAT-02: exercise the probability lesson's complete sentences, chart labels,
   // workshop redraw, guided practice and several independently generated sets.
   await choose('tr');await ev("IST.go('g7','a')");await choose('en');
@@ -121,6 +140,7 @@ const dir='/tmp/stat02-audit/';fs.mkdirSync(dir,{recursive:true});
   await choose('tr');await ev("IST.go('g7','s')");await choose('en');
   const guided=await ev(`(async()=>{const root=document.querySelector('[data-rehber]');const wait=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));root.querySelector('summary').click();await wait();const worked=root.innerText;root.querySelector('[data-ileri]').click();await wait();const partial=root.innerText;const field=root.querySelector('.rh-g input');field.value='-999999';const check=field.parentElement.querySelector('[data-k]');check.click();await wait();const feedback=field.closest('li').querySelector('.rh-fb').innerText;return{worked,partial,feedback,missing:[...StatLanguage.missing]}})()`);
   assert.ok(guided.worked.includes('Guided practice series'));assert.match(guided.partial,/2nd step|Step 2/);assert.ok(guided.feedback);assert.deepEqual(guided.missing,[]);fs.writeFileSync(dir+'week7-guided.json',JSON.stringify(guided,null,2));
+  assert.match(guided.partial,/Card[\s\S]*Check/);
   const week7Sets=[];for(let i=0;i<4;i++){
    if(i){await ev("document.querySelector('[data-yeni]').click()");await settle()}
    week7Sets.push(await ev("[...document.querySelectorAll('[data-body] .q .q-q')].map(x=>x.innerText)"));
