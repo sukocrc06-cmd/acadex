@@ -25,11 +25,12 @@
 
   /* ======================= 1. HAFTA ======================= */
   IST.hafta({
-    id: 'g1', no: 1, renk: '#2F6FB0', tr: 'İstatistiğe giriş I: veri ve ölçekler', en: 'Basic Outlook to Statistics 1',
+    id: 'g1', no: 1, renk: '#2F6FB0', tr: 'İstatistiğe giriş I: veri ve ölçekler', en: 'Introduction to Statistics I: Data and Measurement Scales',
     sahneler: [
       {
         b: 'Büyük veri her yerde', terim: [['büyük veri', 'big data'], ['istatistik', 'statistics']],
         t: '<p>Sigorta şirketindeki her poliçe ve hasar, havayolundaki her uçuş ve yolcu, dünyadaki on binlerce hava istasyonunun ölçümleri, gen dizilemesinden gelen bilgi… Bugün veri <b>patlıyor</b>.</p><p><b>İstatistik</b>, bu veriyi <b>toplama, düzenleme, özetleme, analiz etme ve yorumlama</b> bilimidir. Amaç: belirsizlik altında daha iyi <b>karar</b> vermek.</p>',
+        en: '<p>Insurance policies and claims, flights and passenger records, weather stations and genome sequencing all generate data. The volume of data is <b>growing rapidly</b>.</p><p><b>Statistics</b> is the science of <b>collecting, organizing, summarizing, analyzing and interpreting</b> data. Its purpose is to support better <b>decisions</b> under uncertainty.</p>',
         v: function () {
           var src = [['🛒', 'e-ticaret'], ['✈️', 'havayolu'], ['🧬', 'genetik'], ['🌦️', 'hava istasyonu'], ['🏦', 'sigorta']], s = '';
           src.forEach(function (e, i) {
@@ -47,6 +48,7 @@
       {
         b: '“Algoritma” sana nasıl ürün önerir?', terim: [['veri tabanı', 'database'], ['demografik profil', 'demographic profile']],
         t: '<p>Hepsiburada gibi büyük bir siteden alışveriş yaptığını düşün. Sisteme girdiğin anda bilgin ve satın alma davranışın karmaşık bir istatistik sistemine (“algoritma”) katılır.</p><p>Aldığın ürünün türü not edilir; sana <b>benzer demografik profildeki</b> ve aynı ürünü alan tüketicilerle eşleştirilirsin. Onların aldığı başka ürünler ekranında belirmeye başlar.</p>',
+        en: '<p>Imagine shopping on a large website such as Hepsiburada. Your account details and purchasing behavior enter a complex recommendation system as soon as you use it.</p><p>The system records what you bought and matches you with customers who bought the same product and have a <b>similar demographic profile</b>. It can then recommend other products those customers purchased.</p>',
         v: function () {
           return V.kart([
             { ic: '📝', b: '1. Kayıt', en: 'registration', p: 'Bilgin ve davranışın sisteme girer.' },
@@ -59,6 +61,7 @@
       {
         b: 'Veri seti: eleman, değişken, gözlem', terim: [['veri seti', 'data set'], ['eleman', 'element'], ['değişken', 'variable'], ['gözlem', 'observation']],
         t: '<p><b>Veri</b> (data): incelenen konu için toplanan, analiz edilen ve özetlenen olgu ve rakamlar. Bir çalışmanın tüm verisi <b>veri setini</b> oluşturur.</p><ul><li><b>Eleman:</b> veri toplanan birim (burada şirketler, satırlar).</li><li><b>Değişken:</b> elemanların ilgilenilen özelliği (sütunlar).</li><li><b>Gözlem:</b> bir eleman için elde edilen ölçümler kümesi (bir satırın değerleri).</li></ul><p>4 eleman × 3 değişken = <b>12 veri değeri</b>.</p>',
+        en: '<p><b>Data</b> are facts and figures collected, analyzed and summarized for a study. All data in a study form its <b>dataset</b>.</p><ul><li><b>Element:</b> a unit on which data are collected (here, each company or row).</li><li><b>Variable:</b> a characteristic of an element (each column).</li><li><b>Observation:</b> the set of measurements for one element (the values in one row).</li></ul><p>4 elements × 3 variables = <b>12 data values</b>.</p>',
         v: function () {
           return V.tablo(['Şirket (eleman)', 'Borsa', 'Yıllık satış ($M)', 'Hisse başı kâr ($)'],
             [['Dataram', 'NQ', '73,1', '0,86'], ['EnergySouth', 'N', '74,0', '1,67'], ['Keystone', 'N', '365,7', '0,86'], ['LandCare', 'NQ', '111,4', '0,33']],
@@ -68,6 +71,7 @@
       {
         b: 'Ölçme düzeyleri I: sınıflama ve sıralama', terim: [['sınıflama ölçeği', 'nominal scale'], ['sıralama ölçeği', 'ordinal scale']],
         t: '<p><b>Sınıflama (nominal):</b> veri, elemanın bir özelliğini tanımlayan etiket ya da addır. Sayısal kod da kullanılabilir (1 = İşletme, 2 = Beşeri Bilimler…), ama sayının büyüklüğü bir şey anlatmaz.</p><p><b>Sıralama (ordinal):</b> nominalin özellikleri + <b>sıra anlamlıdır</b>. Sınıf düzeyi: Freshman < Sophomore < Junior < Senior.</p>',
+        en: '<p><b>Nominal scale:</b> values are labels or names that describe a characteristic. Numeric codes may be used (1 = Business, 2 = Humanities), but their magnitude has no meaning.</p><p><b>Ordinal scale:</b> categories also have a <b>meaningful order</b>. For example: Freshman &lt; Sophomore &lt; Junior &lt; Senior.</p>',
         v: function () {
           var s = '', fak = [['İşletme', 1], ['Beşeri', 2], ['Eğitim', 3]], sin = ['Freshman', 'Sophomore', 'Junior', 'Senior'];
           s += '<text class="lbb" x="20" y="24">Nominal: fakülte</text>';
@@ -82,6 +86,7 @@
       {
         b: 'Ölçme düzeyleri II: aralık ve oran', terim: [['aralık ölçeği', 'interval scale'], ['oran ölçeği', 'ratio scale'], ['gerçek sıfır', 'true zero']],
         t: '<p><b>Aralık (interval):</b> sıra + sabit birimli farklar. New York 30°C, Londra 20°C → New York <b>10°C daha sıcak</b>. Ama 0°C “sıcaklık yok” demek değil; “1,5 kat sıcak” denemez.</p><p><b>Oran (ratio):</b> aralığın tüm özellikleri + <b>gerçek sıfır</b>. Melissa 36, Kevin 72 kredi → Kevin’in kredisi <b>iki katı</b>. Uzaklık, boy, ağırlık, süre, ücret oran ölçeğidir.</p>',
+        en: '<p><b>Interval scale:</b> order and differences in fixed units are meaningful. If New York is 30°C and London is 20°C, New York is <b>10°C warmer</b>. But 0°C does not mean an absence of temperature, so “1.5 times as hot” is not meaningful.</p><p><b>Ratio scale:</b> all interval properties plus a <b>true zero</b>. If Melissa has 36 credits and Kevin has 72, Kevin has <b>twice as many</b>. Distance, height, weight, duration and pay are ratio-scale variables.</p>',
         v: function () {
           var s = '', th = function (x, t, lab, c, dd) {
             var h = t * 4;
@@ -97,6 +102,7 @@
       {
         b: 'Ölçek merdiveni: hangi işlem anlamlı?', terim: [['nitel veri', 'categorical data'], ['nicel veri', 'quantitative data']],
         t: '<p>Her basamak alttakinin tüm özelliklerini taşır ve bir yenisini ekler. Hangi istatistiği hesaplayabileceğini ölçek belirler.</p><ul><li>Nominal: yalnızca <b>= ≠</b> (sayma, mod)</li><li>Ordinal: + <b>&lt; &gt;</b> (medyan, sıralama)</li><li>Aralık: + <b>+ −</b> (fark, aritmetik ortalama)</li><li>Oran: + <b>× ÷</b> (“iki katı”, geometrik ortalama)</li></ul><p>Nominal ve ordinal veri <b>nitel</b> (kategorik), aralık ve oran veri <b>nicel</b> veridir.</p>',
+        en: '<p>Each scale includes the properties of the previous scale and adds another. The scale determines which statistical operations are meaningful.</p><ul><li>Nominal: only <b>= ≠</b> (counts and mode)</li><li>Ordinal: also <b>&lt; &gt;</b> (ranking and median)</li><li>Interval: also <b>+ −</b> (differences and arithmetic mean)</li><li>Ratio: also <b>× ÷</b> (ratios and geometric mean)</li></ul><p>Nominal and ordinal data are <b>qualitative</b> (categorical); interval and ratio data are <b>quantitative</b>.</p>',
         v: function () {
           var st = [['Nominal', '= ≠', PAL[0]], ['Ordinal', '< >', PAL[2]], ['Aralık', '+ −', PAL[3]], ['Oran', '× ÷', PAL[1]]], s = '';
           st.forEach(function (x, i) { var y = 250 - i * 58, w = 200 + i * 80; s += '<g class="dp" ' + d(i * 0.35) + '><rect x="20" y="' + y + '" width="' + w + '" height="48" rx="10" fill="' + x[2] + '" stroke="#0D1838" stroke-width="2"/><text x="36" y="' + (y + 30) + '" fill="#fff" font-weight="800" font-size="16">' + x[0] + '</text><text x="' + (w + 4) + '" y="' + (y + 31) + '" text-anchor="end" fill="#fff" font-family="JetBrains Mono,monospace" font-weight="700" font-size="17">' + x[1] + '</text></g>'; });
@@ -163,11 +169,12 @@
   /* ======================= 2. HAFTA ======================= */
   var HUDSON = [91, 78, 93, 57, 75, 52, 99, 80, 97, 62, 71, 69, 72, 89, 66, 75, 79, 75, 72, 76, 104, 74, 62, 68, 97, 105, 77, 65, 80, 109, 85, 97, 88, 68, 83, 68, 71, 69, 67, 74, 62, 82, 98, 101, 79, 105, 79, 69, 62, 73];
   IST.hafta({
-    id: 'g2', no: 2, renk: '#1F8A7A', tr: 'İstatistiğe giriş II: veri türleri, anakütle ve örneklem', en: 'Basic Outlook to Statistics 2',
+    id: 'g2', no: 2, renk: '#1F8A7A', tr: 'İstatistiğe giriş II: veri türleri, anakütle ve örneklem', en: 'Introduction to Statistics II: Data Types, Populations and Samples',
     sahneler: [
       {
         b: 'Nitel mi, nicel mi?', terim: [['nitel veri', 'qualitative data'], ['nicel veri', 'quantitative data'], ['kesikli', 'discrete'], ['sürekli', 'continuous']],
         t: '<p><b>Nitel (kategorik) veri:</b> etiket ya da adlar; nominal veya ordinal ölçek. Örnek: cinsiyet, kan grubu, memnuniyet düzeyi.</p><p><b>Nicel veri:</b> “ne kadar / kaç tane” sorusunun cevabı; aralık veya oran ölçeği.</p><ul><li><b>Kesikli:</b> sayılarak elde edilir (müşteri sayısı: 0, 1, 2…)</li><li><b>Sürekli:</b> ölçülerek elde edilir (ağırlık, süre: 2,47 kg)</li></ul>',
+        en: '<p><b>Qualitative (categorical) data:</b> labels or names measured on a nominal or ordinal scale. Examples include gender, blood type and satisfaction level.</p><p><b>Quantitative data:</b> values answering “how much?” or “how many?” on an interval or ratio scale.</p><ul><li><b>Discrete:</b> obtained by counting (number of customers: 0, 1, 2, …)</li><li><b>Continuous:</b> obtained by measuring (weight or time: 2.47 kg)</li></ul>',
         v: function () {
           return V.kart([
             { ic: '🏷️', b: 'Nitel', en: 'qualitative / categorical', p: 'Kan grubu, marka, memnuniyet' },
@@ -179,6 +186,7 @@
       {
         b: 'Kesit verisi ve zaman serisi', terim: [['kesit verisi', 'cross-sectional data'], ['zaman serisi', 'time series data']],
         t: '<p><b>Kesit verisi:</b> aynı ya da yaklaşık aynı <b>zaman noktasında</b> farklı elemanlardan toplanır. Örnek: Haziran ayında her ilçede verilen yapı ruhsatı sayısı.</p><p><b>Zaman serisi:</b> aynı eleman için <b>birçok dönem boyunca</b> toplanır. Örnek: tek bir ilçede son 12 ayda verilen ruhsatlar.</p>',
+        en: '<p><b>Cross-sectional data:</b> observations from different units at the same or nearly the same <b>point in time</b>. For example, the number of building permits issued in each district in June.</p><p><b>Time-series data:</b> observations on the same unit <b>over many periods</b>. For example, monthly building permits in one district over the past year.</p>',
         v: function () {
           return V.ust(V.bars({ x: ['Çankaya', 'Keçiören', 'Yenimahalle', 'Etimesgut', 'Mamak'], y: [42, 35, 28, 31, 19], h: 190, fmt: function (v) { return nf(v, 0); }, label: 'kesit verisi: ilçelere göre ruhsat', xlab: 'Haziran · ilçeler (kesit)' }),
             V.xy({ x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], y: [22, 25, 31, 36, 40, 42, 39, 37, 33, 30, 26, 24], line: true, h: 190, d: 1, renk: PAL[2], xt: [[1, 'Oca'], [3, 'Mar'], [5, 'May'], [7, 'Tem'], [9, 'Eyl'], [11, 'Kas']], xlab: 'Çankaya · 12 ay (zaman serisi)' }));
@@ -187,6 +195,7 @@
       {
         b: 'Veri nereden gelir? Deneysel ve gözlemsel çalışma', terim: [['deneysel çalışma', 'experimental study'], ['gözlemsel çalışma', 'observational study']],
         t: '<p>Veri ya <b>mevcut kaynaklardan</b> (şirket kayıtları, TÜİK, ticari veri tabanları) alınır ya da yeni bir <b>istatistiksel çalışma</b> ile toplanır.</p><p><b>Deneysel çalışmada</b> araştırmacı ilgilenilen değişkeni <b>kontrol eder</b> (yeni bir ilacın dozunu belirler). <b>Gözlemsel çalışmada</b> değişkenler kontrol edilmez, yalnızca gözlenir (anket, müşteri gözlemi).</p>',
+        en: '<p>Data can come from <b>existing sources</b> (company records, TurkStat or commercial databases) or be collected through a new <b>statistical study</b>.</p><p>In an <b>experimental study</b>, the researcher <b>controls</b> a variable of interest, such as the dose of a new drug. In an <b>observational study</b>, variables are observed without intervention, as in a survey.</p>',
         v: function () {
           var s = '<text class="lbb" x="20" y="26">Deneysel</text><text class="lbb" x="290" y="26">Gözlemsel</text>';
           s += '<g class="pop" ' + d(0.2) + '><rect x="20" y="40" width="240" height="210" rx="14" fill="#E3F4EA" stroke="#0D1838" stroke-width="2"/></g>';
@@ -201,6 +210,7 @@
       {
         b: 'Betimsel istatistik: Hudson Auto’nun 50 faturası', terim: [['betimsel istatistik', 'descriptive statistics'], ['frekans dağılımı', 'frequency distribution']],
         t: '<p>Hudson Auto’nun müdürü motor bakımında kullanılan parçaların maliyetini anlamak için <b>50 faturayı</b> inceliyor. 50 sayıyı tek tek okumak zor.</p><p><b>Betimsel istatistik</b> veriyi tablo, grafik ve sayısal ölçülerle <b>özetler</b>: maliyetler en çok 70–79 $ aralığında; ortalama ≈ <b>79 $</b>.</p>',
+        en: '<p>A manager at Hudson Auto examines <b>50 invoices</b> to understand the cost of parts used in engine maintenance. Reading all 50 amounts one by one is difficult.</p><p><b>Descriptive statistics</b> <b>summarize</b> the data with tables, charts and numerical measures: the most common cost range is $70–$79, and the mean is about <b>$79</b>.</p>',
         v: function () {
           var e = [50, 60, 70, 80, 90, 100, 110], y = [0, 0, 0, 0, 0, 0];
           HUDSON.forEach(function (v) { y[Math.min(5, Math.floor((v - 50) / 10))]++; });
@@ -211,6 +221,7 @@
       {
         b: 'Anakütle ve örneklem', terim: [['anakütle', 'population'], ['örneklem', 'sample'], ['parametre', 'parameter'], ['istatistik (değer)', 'statistic']],
         t: '<p><b>Anakütle:</b> ilgilenilen tüm elemanların kümesi. <b>Örneklem:</b> anakütlenin bir alt kümesi.</p><ul><li>AYBÜ öğrencilerinin ayakkabı numarası → anakütle tüm öğrenciler; örneklem rastgele 200 öğrenci.</li><li>Edirne’de vergi görüşü → 18 yaş üstü tüm Edirneliler; 500 kişilik rastgele örneklem.</li></ul><p>Anakütleyi betimleyen sayı <b>parametre</b> (μ), örneklemden hesaplanan sayı <b>istatistik</b> (x̄) adını alır.</p>',
+        en: '<p><b>Population:</b> all elements of interest. <b>Sample:</b> a subset of that population.</p><ul><li>For shoe sizes at AYBÜ, the population is all students; a random 200 students form a sample.</li><li>For opinions on taxation in Edirne, the population is all residents aged 18 or older; 500 randomly selected residents form a sample.</li></ul><p>A numerical summary of a population is a <b>parameter</b> (μ); one calculated from a sample is a <b>statistic</b> (x̄).</p>',
         v: function () {
           var r = IST.rng(7), s = '', pick = r.shuf(Array.apply(null, Array(96)).map(function (_, i) { return i; })).slice(0, 14);
           for (var i = 0; i < 96; i++) { var inS = pick.indexOf(i) >= 0; s += '<circle class="pop" ' + d((i % 12) * 0.02 + Math.floor(i / 12) * 0.04) + ' cx="' + (30 + (i % 12) * 26) + '" cy="' + (40 + Math.floor(i / 12) * 28) + '" r="9" fill="' + (inS ? PAL[1] : '#DDEBFA') + '" stroke="#0D1838" stroke-width="' + (inS ? 2 : 1) + '"/>'; }
@@ -222,6 +233,7 @@
       {
         b: 'Çıkarımsal istatistik süreci', terim: [['çıkarımsal istatistik', 'statistical inference'], ['tahmin', 'estimate']],
         t: '<p>Anakütlenin tamamını incelemek çoğu zaman pahalı ya da imkânsızdır. <b>Çıkarımsal istatistik</b>, örneklemden elde edilen veriyle anakütle hakkında <b>tahmin</b> yapar ve hipotezleri sınar.</p><p>Örnek: Ankara’da iki döner zincirinin (A ve B) porsiyon gramajını karşılaştırmak için her birinden rastgele 200 döner alınır; sonuç tüm dönerler için genellenir.</p>',
+        en: '<p>Studying an entire population is often costly or impossible. <b>Statistical inference</b> uses sample data to <b>estimate</b> population quantities and test hypotheses.</p><p>For example, to compare portion weights at two döner chains in Ankara (A and B), 200 portions are randomly sampled from each. The findings are used to draw conclusions about all portions sold by those chains.</p>',
         v: function () {
           return V.kart([
             { ic: '❓', b: '1. Soru', en: 'population of interest', p: 'Tüm Hudson bakımlarının ortalama parça maliyeti nedir?' },
@@ -297,16 +309,18 @@
   var KREM = [['Kesinlikle katılmıyorum', 4], ['Katılmıyorum', 5], ['Kararsızım', 12], ['Katılıyorum', 17], ['Kesinlikle katılıyorum', 14]];
   var MAAS = [['120–172', 2], ['172–224', 21], ['224–276', 8], ['276–328', 26], ['328–380', 11], ['380–432', 16], ['432–484', 4], ['484–536', 1], ['536–589', 1]];
   IST.hafta({
-    id: 'g3', no: 3, renk: '#C8553D', tr: 'Veri: toplama, frekans tabloları', en: 'Data',
+    id: 'g3', no: 3, renk: '#C8553D', tr: 'Veri: toplama, frekans tabloları', en: 'Data Collection and Frequency Tables',
     sahneler: [
       {
         b: 'Veri setinin parçaları', terim: [['birim / vaka', 'case'], ['değişken', 'variable'], ['gözlem', 'observation']],
         t: '<p>Beş çalışanın kaydı. Her satır bir <b>birim</b> (case): Ali, Fatma… Her sütun bir <b>değişken</b>: cinsiyet, yaş, haftalık ücret.</p><p>Bir hücredeki değer bir <b>gözlemdir</b>: Hasan’ın yaşı 56. Cinsiyet <b>nitel</b>, yaş ve ücret <b>nicel</b> değişkendir.</p>',
+        en: '<p>Consider records for five employees. Each row represents a <b>case</b>, such as Ali or Fatma. Each column represents a <b>variable</b>, such as gender, age or weekly pay.</p><p>A cell contains one <b>data value</b>: Hasan is 56 years old. Gender is <b>qualitative</b>; age and pay are <b>quantitative</b> variables.</p>',
         v: function () { return V.tablo(['Birim', 'Ad', 'Cinsiyet', 'Yaş', 'Haftalık ücret ($)'], [['1', 'Ali', 'Erkek', '34', '240'], ['2', 'Fatma', 'Kadın', '28', '225'], ['3', 'Hasan', 'Erkek', '56', '320'], ['4', 'Zeynep', 'Kadın', '22', '210'], ['5', 'Ahmet', 'Erkek', '38', '290']], { n: [0, 3, 4], hi: { '2,3': 'hi', '0,2': 'hc', '1,2': 'hc', '2,2': 'hc', '3,2': 'hc', '4,2': 'hc' }, rowc: {}, cap: 'Mavi sütun: nitel değişken · sarı hücre: Hasan’ın yaşı (bir gözlem)', st: 0.2 }); }
       },
       {
         b: 'Veri nasıl toplanır?', terim: [['birincil veri', 'primary data'], ['ikincil veri', 'secondary data'], ['anket', 'questionnaire'], ['Likert ölçeği', 'Likert scale']],
         t: '<p><b>Birincil veri</b> araştırmacının kendisinin topladığı, <b>ikincil veri</b> başkasının toplayıp yayımladığı veridir (TÜİK, şirket raporları).</p><p>Yöntemler: anket, yüz yüze/telefon görüşmesi, gözlem, deney. Anket soruları <b>açık uçlu</b> (serbest cevap) ya da <b>kapalı uçlu</b> (seçenekli) olur. Tutum ölçmek için 5’li <b>Likert</b> kullanılır.</p>',
+        en: '<p><b>Primary data</b> are collected by the researcher; <b>secondary data</b> were collected and published by someone else, such as TurkStat or a company.</p><p>Collection methods include questionnaires, interviews, observation and experiments. Questions may be <b>open-ended</b> (free response) or <b>closed-ended</b> (selected response). A five-point <b>Likert scale</b> can measure attitudes.</p>',
         v: function () {
           return V.kart([{ ic: '📋', b: 'Anket', en: 'survey' }, { ic: '🗣️', b: 'Görüşme', en: 'interview' }, { ic: '👀', b: 'Gözlem', en: 'observation' }, { ic: '🧪', b: 'Deney', en: 'experiment' }]) +
             '<div class="an" ' + d(0.9) + ' style="margin-top:14px;padding:12px;border:2px solid #0D1838;border-radius:12px;background:#fff"><b>“Bu nemlendirici kremi tavsiye ederim.”</b><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
@@ -316,6 +330,7 @@
       {
         b: 'Ölçme hataları: rastgele ve sistematik', terim: [['rastgele hata', 'random error'], ['sistematik hata', 'systematic error'], ['yanlılık', 'bias']],
         t: '<p><b>Rastgele hata</b>: ölçümler gerçek değerin etrafında öngörülemez biçimde saçılır; çok sayıda ölçümde birbirini götürür.</p><p><b>Sistematik hata</b> (yanlılık): ölçümler hep <b>aynı yöne</b> kayar. Örnek: 0,5 kg fazla gösteren bir terazi; yönlendirici bir anket sorusu. Ölçüm sayısını artırmak bunu düzeltmez.</p>',
+        en: '<p><b>Random error:</b> measurements vary unpredictably around the true value; such errors tend to cancel over many measurements.</p><p><b>Systematic error</b> (bias): measurements consistently shift in <b>one direction</b>. Examples include a scale reading 0.5 kg too high or a leading survey question. More measurements do not remove this bias.</p>',
         v: function () {
           var tg = function (cx, pts, lab, dd) {
             var s = '';[60, 44, 28, 12].forEach(function (rr, i) { s += '<circle cx="' + cx + '" cy="130" r="' + rr + '" fill="' + (i % 2 ? '#fff' : '#FBE6E1') + '" stroke="#0D1838" stroke-width="1.5"/>'; });
@@ -328,6 +343,7 @@
       {
         b: 'Frekans tablosu', terim: [['frekans', 'frequency'], ['göreli frekans', 'relative frequency'], ['yüzde', 'percent']],
         t: '<p>52 kişiye krem önermelerini sorduk. Her kategoride kaç kişi var? Bu sayı <b>frekanstır</b> (f).</p><p><b>Göreli frekans</b> = f / n; yüzde = göreli frekans × 100. “Katılıyorum”: 17 / 52 = 0,327 → <b>%32,7</b>.</p>',
+        en: '<p>We asked 52 people whether they would recommend a cream. The number of responses in each category is its <b>frequency</b> (f).</p><p><b>Relative frequency</b> = f / n; percentage = relative frequency × 100. For “Agree”: 17 / 52 = 0.327 → <b>32.7%</b>.</p>',
         v: function () {
           var n = 52;
           return V.ust(V.tablo(['Kategori', 'x', 'f', 'f / n', '%'], KREM.map(function (k, i) { return [k[0], String(i + 1), String(k[1]), nf(k[1] / n, 3, false), nf(k[1] / n * 100, 1, false)]; }).concat([['<b>Toplam</b>', '', '<b>52</b>', '<b>1,000</b>', '<b>100</b>']]), { n: [1, 2, 3, 4], hi: { '3,2': 'hi', '3,3': 'hi', '3,4': 'hi' }, st: 0.15 }),
@@ -337,6 +353,7 @@
       {
         b: 'Gruplanmış ve birikimli frekans', terim: [['sınıf aralığı', 'class interval'], ['birikimli frekans', 'cumulative frequency'], ['sınıf genişliği', 'class width']],
         t: '<p>Sayısal veri çok değer içeriyorsa <b>sınıflara</b> gruplanır. 90 çalışanın haftalık ücreti 9 sınıfta, genişlik ≈ 52 $.</p><p><b>Birikimli frekans</b> (F): o sınıfa kadarki tüm frekansların toplamı. 4. sınıf: 2 + 21 + 8 + 26 = <b>57</b> → ücretlerin %63,2’si 328 $’ın altında.</p>',
+        en: '<p>When numerical data contain many distinct values, group them into <b>classes</b>. The weekly pay of 90 employees is grouped into 9 classes of width about $52.</p><p><b>Cumulative frequency</b> (F) is the sum of frequencies through a given class. Through class 4: 2 + 21 + 8 + 26 = <b>57</b>, so 63.2% of weekly pay values are below $328.</p>',
         v: function () {
           var F = 0;
           return V.tablo(['Sınıf ($)', 'f', 'F', 'F / n'], MAAS.map(function (m) { F += m[1]; return [m[0], String(m[1]), String(F), nf(F / 90, 3, false)]; }), { n: [1, 2, 3], hi: { '3,2': 'hi', '3,3': 'hi' }, st: 0.12, cap: 'n = 90 · sınıflar [alt sınır, üst sınır)' });
@@ -345,6 +362,7 @@
       {
         b: 'Çapraz tablo', terim: [['çapraz tablo', 'contingency table'], ['satır yüzdesi', 'row percentage']],
         t: '<p>İki nitel değişken birlikte incelenince <b>çapraz tablo</b> kurulur. 400 kişiye bir ürünü önerip önermeyecekleri soruldu.</p><p>Kadınların “evet” oranı: 60 / 175 = <b>%34,3</b>; erkeklerin: 110 / 225 = <b>%48,9</b>. Satır yüzdeleri grupları adil karşılaştırmayı sağlar.</p>',
+        en: '<p>A <b>contingency table</b> summarizes two qualitative variables together. We asked 400 people whether they would recommend a product.</p><p>The “yes” rate is 60 / 175 = <b>34.3%</b> among women and 110 / 225 = <b>48.9%</b> among men. Row percentages enable a fair comparison between groups.</p>',
         v: function () {
           return V.ust(V.tablo(['Cinsiyet', 'Evet', 'Hayır', 'Toplam'], [['Kadın', '60', '115', '175'], ['Erkek', '110', '115', '225'], ['<b>Toplam</b>', '<b>170</b>', '<b>230</b>', '<b>400</b>']], { n: [1, 2, 3], hi: { '0,1': 'hi', '0,3': 'hc', '1,1': 'hi', '1,3': 'hc' }, st: 0.2 }),
             V.bars({ x: ['Kadın · evet %', 'Erkek · evet %'], y: [60 / 175 * 100, 110 / 225 * 100], max: 60, h: 170, fmt: function (v) { return nf(v, 1); }, renk: [PAL[5], PAL[0]], d: 0.8 }));
@@ -402,16 +420,18 @@
   var KITA = [['Avrupa', 5], ['Asya', 4], ['Amerika', 3], ['Afrika', 2], ['Okyanusya', 1]];
   var BALIK = [4, 6, 5, 3, 2, 1, 3, 5, 7, 8, 6, 4, 3, 5, 6, 9, 10, 8, 7, 6, 5, 4, 6];
   IST.hafta({
-    id: 'g4', no: 4, renk: '#E0A526', tr: 'Verinin grafikle gösterimi', en: 'Graphical Representation',
+    id: 'g4', no: 4, renk: '#E0A526', tr: 'Verinin grafikle gösterimi', en: 'Graphical Presentation of Data',
     sahneler: [
       {
         b: 'Neden grafik? Nokta grafiği', terim: [['nokta grafiği', 'dot plot'], ['dağılımın şekli', 'shape of distribution']],
         t: '<p>İyi bir grafik, tabloda kaybolan <b>şekli</b>, <b>merkezi</b> ve <b>uç değerleri</b> bir bakışta gösterir.</p><p><b>Nokta grafiği</b> küçük veri setleri (≈ 50’den az) için idealdir: her gözlem sayı doğrusunda bir nokta; aynı değerler üst üste biner. Böylece veri zaten sıralanmış olur.</p>',
+        en: '<p>A good chart reveals a distribution’s <b>shape</b>, <b>center</b> and <b>extreme values</b> at a glance.</p><p>A <b>dot plot</b> works well for small datasets (roughly fewer than 50 observations). Each observation appears as a dot on a number line; repeated values are stacked.</p>',
         v: function () { return V.dots({ v: [17, 19, 12, 12, 20, 20, 14, 16, 12, 17, 20, 14, 13, 14, 17, 14, 16, 22, 14, 17, 9, 18, 11, 18, 14, 15, 12, 17, 13, 16], min: 8, max: 23, h: 250, r: 8, stag: 0.05, xlab: 'günlük müşteri şikâyeti (30 gün)' }); }
       },
       {
         b: 'Sütun grafikleri: basit, yığılmış, gruplanmış', terim: [['sütun grafiği', 'bar chart'], ['yığılmış', 'stacked'], ['gruplanmış', 'clustered']],
         t: '<p><b>Basit sütun grafiği</b> tek bir nitel değişkenin frekanslarını gösterir; sütunlar arasında boşluk bırakılır.</p><p>İki nitel değişken için: <b>yığılmış</b> sütunlarda alt gruplar üst üste (toplamı görürsün), <b>gruplanmış</b> sütunlarda yan yana (alt grupları karşılaştırırsın). Örnek: cinsiyete göre “öneririm” cevapları.</p>',
+        en: '<p>A <b>simple bar chart</b> shows the frequencies of one qualitative variable, with spaces between bars.</p><p>For two qualitative variables, <b>stacked</b> bars display subgroups within each total, while <b>clustered</b> bars place subgroups side by side for comparison. For example, compare “I would recommend it” responses by gender.</p>',
         v: function () {
           var s = '', ys = V.sc(0, 240, 250, 30);
           s += V.axes({}, 40, 520, 250, 30, 240, function (v) { return nf(v, 0); }, 4);
@@ -433,21 +453,25 @@
       {
         b: 'Histogram ve frekans poligonu', terim: [['histogram', 'histogram'], ['frekans poligonu', 'frequency polygon'], ['sınıf orta noktası', 'class midpoint']],
         t: '<p><b>Histogram</b> sayısal (sürekli) veri içindir: sütunlar <b>bitişiktir</b> çünkü sınıflar kesintisiz bir sayı doğrusunu böler.</p><p><b>Frekans poligonu</b> sütun tepelerinin orta noktalarını birleştirir; iki ucu bir önceki ve sonraki boş sınıfın ortasında eksene iner. İki dağılımı üst üste karşılaştırmak için kullanışlıdır.</p>',
+        en: '<p>A <b>histogram</b> displays quantitative data grouped into intervals. Its bars <b>touch</b> because the classes cover a continuous scale.</p><p>A <b>frequency polygon</b> joins the points at class midpoints and their frequencies. Its ends meet the axis at the midpoints of adjacent empty classes. It is useful for comparing distributions on the same axes.</p>',
         v: function () { return V.hist({ edges: [120, 172, 224, 276, 328, 380, 432, 484, 536, 588], y: MAAS.map(function (m) { return m[1]; }), h: 270, poly: true, xlab: 'haftalık ücret ($) · n = 90', every: 1 }); }
       },
       {
         b: 'Pasta grafiği: dilim açısı', terim: [['pasta grafiği', 'pie chart'], ['merkez açı', 'central angle']],
         t: '<p>15 kişinin en son ziyaret ettiği kıta. Her dilimin açısı: <b>açı = (f / n) × 360°</b>.</p><p>Avrupa: 5 / 15 × 360° = <b>120°</b>. Pasta grafiği bir bütünün parçalarını gösterir; çok kategori varsa okunması zorlaşır, o zaman sütun grafiği tercih edilir.</p>',
+        en: '<p>Consider the most recently visited continent for 15 people. The angle of each pie-chart sector is <b>angle = (f / n) × 360°</b>.</p><p>Europe: 5 / 15 × 360° = <b>120°</b>. A pie chart shows parts of a whole. With many categories, a bar chart is easier to read.</p>',
         v: function () { return V.ust(V.pie({ v: KITA.map(function (k) { return k[1]; }), l: KITA.map(function (k) { return k[0]; }), h: 270 }), V.fx([{ s: 'Avrupa', h: '5 / 15 × 360° = <b>120°</b>' }], 1.4)); }
       },
       {
         b: 'Çizgi grafiği', terim: [['çizgi grafiği', 'line chart'], ['eğilim', 'trend']],
         t: '<p><b>Çizgi grafiği</b> zaman serisi içindir: yatay eksen zaman, dikey eksen değişken. Noktaları birleştiren çizgi <b>eğilimi</b> (trend) ve <b>mevsimselliği</b> gösterir.</p><p>Örnek: bir dondurma üreticisinin aylık satışları yazın zirve yapıyor.</p>',
+        en: '<p>A <b>line chart</b> displays a time series: time is on the horizontal axis and the measured variable on the vertical axis. Connecting the observations reveals <b>trends</b> and <b>seasonality</b>.</p><p>For example, an ice-cream producer’s monthly sales peak in summer.</p>',
         v: function () { return V.xy({ x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], y: [12, 14, 20, 28, 40, 55, 62, 60, 42, 26, 16, 13], line: true, h: 270, xt: [[1, 'Oca'], [3, 'Mar'], [5, 'May'], [7, 'Tem'], [9, 'Eyl'], [11, 'Kas']], ylab: 'satış (bin adet)', renk: PAL[1] }); }
       },
       {
         b: 'Serpilme grafiği: iki sayısal değişken', terim: [['serpilme grafiği', 'scatter plot'], ['ilişki', 'relationship']],
         t: '<p><b>Serpilme grafiği</b> iki nicel değişken arasındaki ilişkiyi gösterir. Balıkesir’de 1–23 Ocak arası günlük sıcaklıklar: x ekseni gün, y ekseni sıcaklık.</p><p>Noktalar sağa doğru yükseliyorsa <b>pozitif</b>, iniyorsa <b>negatif</b> ilişki; belirli bir yön yoksa <b>ilişki yok</b>.</p>',
+        en: '<p>A <b>scatter plot</b> shows the relationship between two quantitative variables. For daily temperatures in Balıkesir from January 1 to 23, day is on the x-axis and temperature on the y-axis.</p><p>Points rising to the right suggest a <b>positive</b> association; falling points suggest a <b>negative</b> association. No clear direction suggests <b>no apparent association</b>.</p>',
         v: function () { return V.xy({ x: BALIK.map(function (_, i) { return i + 1; }), y: BALIK, h: 270, stag: 0.06, xt: [[1, '1'], [5, '5'], [10, '10'], [15, '15'], [20, '20'], [23, '23']], xlab: 'gün (Ocak)', ylab: 'sıcaklık (°C)', ymax: 12, renk: PAL[4] }); }
       }
     ],

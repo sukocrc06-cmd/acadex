@@ -193,7 +193,7 @@ test('E2 istemci aktarımı: araştırma şeridi guv taşır, asetata sl.guvW (�
 test('M mutasyonlar: olumsuzluk, koşul, kitle, yetkili kaynak, eylem çağrısı ya da sınıf eşlemesi geri alınınca test düşer', () => {
   const K1 = guYap(degis(GUB, [['return R.eylem.test(c) && !GU_DEGIL.test(c);', 'return R.eylem.test(c);']]));
   assert.deepEqual(eylem(deste('tr', 'Deprem anında yapılacaklar', ['Asansörü kullanmayın, merdiveni kullanın']), K1), ['SAFETY_ACTION_CONFLICT@2']);
-  const K2 = guYap(degis(GUB, [['if (R.esna && (!GU_ESNA.test(cx) || GU_SONRA.test(r.g))) return;', '']]));
+  const K2 = guYap(degis(GUB, [['        else if (R.esna && !esnada) return;', '']]   /* #81: koşul satırı yetki dalıyla birlikte yeniden yazıldı (anlam aynı) */));
   assert.deepEqual(eylem(deste('en', 'Earthquake safety', ['After the shaking stops, leave the building calmly']), K2), ['SAFETY_ACTION_CONFLICT@2']);
   const K3 = guYap(degis(GUB, [['(T.kitleHaric && T.kitleHaric.test(cx)) || ', '']]));
   assert.deepEqual(kodlar(deste('tr', 'Bebekte kalp masajı', ['Göğsü yaklaşık 4 cm bastırın'], [[YETKILI, []]]), K3).filter((k) => k.startsWith('SAFETY_VALUE_CONFLICT')), ['SAFETY_VALUE_CONFLICT@2']);

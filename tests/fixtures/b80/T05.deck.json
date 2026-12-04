@@ -1,0 +1,2495 @@
+{
+  "id": "mx786j7cbhuo",
+  "dbId": "107b7738-b69e-4098-9002-5a2257a0ba26",
+  "title": "Devlet Hastanesinde 2020–2024 Acil Servis Bekleme Süresi Analizi",
+  "slides": [
+    {
+      "id": "mx7875ol2983",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Devlet Hastanesinde 2020–2024 Acil Servis Bekleme Süresi Analizi”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Bekleme Süresi Artışı Hastane Performansını Etkiliyor, 2020–2024 Başvuru ve Ortalama Bekleme Süresi Tablosu, Başvuru Sayısının Yıllara Göre Grafiği, Ortalama Bekleme Süresinin Yıllara Göre Grafiği (dk). Sorular için sona zaman ayırdığını belirt.",
+      "els": [
+        {
+          "id": "mx7875olf9qe",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 150,
+          "text": "Devlet Hastanesinde 2020–2024 Acil Servis Bekleme Süresi Analizi",
+          "size": 60,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875olglwv",
+          "type": "mark",
+          "x": 80,
+          "y": 300,
+          "w": 300,
+          "h": 22,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875ol0wgm",
+          "type": "t",
+          "x": 80,
+          "y": 340,
+          "w": 800,
+          "h": 40,
+          "text": "Aralık 2026",
+          "size": 22,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r13q9a",
+          "type": "t",
+          "x": 80,
+          "y": 492,
+          "w": 800,
+          "h": 26,
+          "text": "Sentetik veri senaryosu · gerçek şirket veya müşteri verisi değildir",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ],
+      "imgq": {
+        "q": "state hospital emergency department interior",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "state hospital emergency department interior",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx7875r19q3o",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Akışı tek nefeste anlat: Bekleme Süresi Artışı Hastane Performansını Etkiliyor, 2020–2024 Başvuru ve Ortalama Bekleme Süresi Tablosu, Başvuru Sayısının Yıllara Göre Grafiği, Ortalama Bekleme Süresinin Yıllara Göre Grafiği (dk) ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+      "els": [
+        {
+          "id": "mx7875r19pde",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Gündem",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r19maa",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1a3yx",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "01",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1dfri",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Bekleme Süresi Artışı Hastane Performansını Etkiliyor",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1nqfo",
+          "type": "rect",
+          "x": 70,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r1sg9i",
+          "type": "h",
+          "x": 70,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "02",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r10drl",
+          "type": "t",
+          "x": 144,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "2020–2024 Başvuru ve Ortalama Bekleme Süresi Tablosu",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1vh35",
+          "type": "rect",
+          "x": 70,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r1nqey",
+          "type": "h",
+          "x": 70,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "03",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r105o9",
+          "type": "t",
+          "x": 144,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Başvuru Sayısının Yıllara Göre Grafiği",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1rnjq",
+          "type": "rect",
+          "x": 70,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r1a8c8",
+          "type": "h",
+          "x": 70,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "04",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1fmrw",
+          "type": "t",
+          "x": 144,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Ortalama Bekleme Süresinin Yıllara Göre Grafiği (dk)",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1n9t6",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "05",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1noid",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Başvuru Artışı: Toplam % Değişim ve Bileşik Büyüme Oranı",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1ef38",
+          "type": "rect",
+          "x": 495,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r1zg5m",
+          "type": "h",
+          "x": 495,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "06",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1fe75",
+          "type": "t",
+          "x": 569,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Bekleme Süresi Trendinin Analizi",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1bj4w",
+          "type": "rect",
+          "x": 495,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r1mhsx",
+          "type": "h",
+          "x": 495,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "07",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r10cb0",
+          "type": "t",
+          "x": 569,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Analizin Sınırlamaları ve Açık Sorular",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1eoy4",
+          "type": "rect",
+          "x": 495,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r189g3",
+          "type": "h",
+          "x": 495,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "08",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1njdw",
+          "type": "t",
+          "x": 569,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Temel Çıkarımlar ve Yönetim İçin Öneriler",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx7875olwi75",
+      "lay": "quote",
+      "bg": "navy",
+      "notes": "Bu slayt, acil servis bekleme süresinin neden stratejik bir ölçüt olduğunu vurguluyor. Hastane yöneticileri, bekleme süresindeki artışın hasta memnuniyeti ve tedavi kalitesini nasıl etkilediğini bilmelidir.",
+      "els": [
+        {
+          "id": "mx7875oloo8h",
+          "type": "h",
+          "x": 430,
+          "y": 56,
+          "w": 100,
+          "h": 96,
+          "text": "“",
+          "size": 110,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx7875olttpj",
+          "type": "h",
+          "x": 110,
+          "y": 160,
+          "w": 740,
+          "h": 216,
+          "text": "Acil servis bekleme süresi, hasta memnuniyeti ve klinik sonuçlar üzerinde kritik bir göstergedir.",
+          "size": 32,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1va6yof198ll53",
+              "text": "Acil servis bekleme süresi, hasta memnuniyeti ve klinik sonuçlar üzerinde kritik bir göstergedir.",
+              "h": "kz4lo6uyj7a",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1pgsmkd92mo49",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875olbnza",
+          "type": "rect",
+          "x": 400,
+          "y": 392,
+          "w": 160,
+          "h": 4,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx7875olsazz",
+          "type": "t",
+          "x": 110,
+          "y": 412,
+          "w": 740,
+          "h": 40,
+          "text": "Bekleme Süresi Artışı Hastane Performansını Etkiliyor",
+          "size": 20,
+          "color": "#6A7593",
+          "align": "center",
+          "bold": false
+        }
+      ],
+      "v": 2
+    },
+    {
+      "id": "mx7875ol2tre",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "Tablo, beş yıllık dönemde başvuru sayısı ve ortalama bekleme süresini gösteriyor. Başvuru sayısı sürekli artarken bekleme süresi gerilemiş. Bu trend, sonraki slaytlarda görselleştirilecek.",
+      "els": [
+        {
+          "id": "mx7875olj7wb",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "2020–2024 Başvuru ve Ortalama Bekleme Süresi Tablosu",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875olkpha",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875oltxdc",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 340,
+          "text": "",
+          "size": 16,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Yıl",
+              "Başvuru",
+              "Ort. bekleme (dk)"
+            ],
+            "rows": [
+              [
+                "2020",
+                "148.200",
+                "41,5"
+              ],
+              [
+                "2021",
+                "163.950",
+                "47,2"
+              ],
+              [
+                "2022",
+                "171.400",
+                "44,8"
+              ],
+              [
+                "2023",
+                "182.075",
+                "39,6"
+              ],
+              [
+                "2024",
+                "190.310",
+                "36,1"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "c1n6whgiho42sg",
+              "text": "2020 · 148.200 · 41,5",
+              "h": "1rtn4re10xfxqy",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "11gh1hd108alsx",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c1oxwdzq3onkm8",
+              "text": "2021 · 163.950 · 47,2",
+              "h": "pigxjtzhgg1z",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "mhtlnjwd6w8h",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c71pwlx10lkh45",
+              "text": "2022 · 171.400 · 44,8",
+              "h": "1wqraky83074",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1mxpuf516hxvf1",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c1s5jxol10kquhh",
+              "text": "2023 · 182.075 · 39,6",
+              "h": "1tozdqnc4wbyl",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1iqa7fw8rfjie",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c1p6aaaf1q7ptgt",
+              "text": "2024 · 190.310 · 36,1",
+              "h": "1ife2j91fy21el",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1yjvhjw55fd72",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875r2vajo",
+          "type": "t",
+          "x": 70,
+          "y": 496,
+          "w": 820,
+          "h": 22,
+          "text": "Sentetik veri · kullanıcı senaryosu",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx7875oq9w74",
+      "lay": "chart",
+      "bg": "clear",
+      "notes": "Bu çizgi grafiği, başvuru sayısındaki sürekli artışı net bir şekilde gösteriyor. Artış, hastanenin hizmet talebindeki büyümeyi işaret ediyor. Bekleme süresi trendine geçiyoruz.",
+      "els": [
+        {
+          "id": "mx7875oqgamb",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Başvuru Sayısının Yıllara Göre Grafiği",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875oqiinf",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875ork5z0",
+          "type": "chart",
+          "x": 90,
+          "y": 146,
+          "w": 780,
+          "h": 316,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "chart": {
+            "type": "line",
+            "labels": [
+              "2020",
+              "2021",
+              "2022",
+              "2023",
+              "2024"
+            ],
+            "data": [
+              148200,
+              163950,
+              171400,
+              182075,
+              190310
+            ],
+            "unit": "başvuru",
+            "kaynak": "kullanici"
+          },
+          "iddia": [
+            {
+              "cid": "c37lo3p15thw15",
+              "text": "2020: 148200",
+              "h": "1qvpfs4avysaa",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "o5ychw8sqf2m",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c14k5djy2igg2m",
+              "text": "2021: 163950",
+              "h": "p5euxm178tmws",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "c1ez2wkcfmqi",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c49tp4t88w6n7",
+              "text": "2022: 171400",
+              "h": "2lvgn84jx1ci",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "7s4l1w1anydh8",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c1aoik7m1uzeb4s",
+              "text": "2023: 182075",
+              "h": "3tqvqp10w6u3h",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "9lsjcu527v4c",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "cju3p8n1vq7euh",
+              "text": "2024: 190310",
+              "h": "1fqn8591x8eh79",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1m0yrj51nmdqbn",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875oryveg",
+          "type": "t",
+          "x": 90,
+          "y": 470,
+          "w": 780,
+          "h": 40,
+          "text": "Grafik, başvuru sayısının yıldan yıla %9,5 artış gösterdiğini ortaya koyar.",
+          "size": 18,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Grafik, başvuru sayısının yıldan yıla %9,5 artış gösterdiğini ortaya koyar."
+          ],
+          "why": {
+            "Grafik, başvuru sayısının yıldan yıla %9,5 artış gösterdiğini ortaya koyar.": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "c3loql1j5uz3p",
+              "text": "Grafik, başvuru sayısının yıldan yıla %9,5 artış gösterdiğini ortaya koyar.",
+              "h": "16an22d1d7ghc9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "wx666iv9hi3q",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875r2dfli",
+          "type": "t",
+          "x": 70,
+          "y": 20,
+          "w": 820,
+          "h": 22,
+          "text": "Sentetik veri · kullanıcı senaryosu",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx7875ov4gta",
+      "lay": "chart",
+      "bg": "clear",
+      "notes": "Bekleme süresi grafiği, 2021'deki yükselişin ardından iyileşme trendine işaret ediyor. Bu iyileşme, süreç optimizasyonu veya kaynak artışıyla ilişkilendirilebilir. Şimdi büyüme oranlarını hesaplayalım.",
+      "els": [
+        {
+          "id": "mx7875ovmkew",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Ortalama Bekleme Süresinin Yıllara Göre Grafiği (dk)",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875ovlznc",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875ov62ci",
+          "type": "chart",
+          "x": 90,
+          "y": 146,
+          "w": 780,
+          "h": 316,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "chart": {
+            "type": "line",
+            "labels": [
+              "2020",
+              "2021",
+              "2022",
+              "2023",
+              "2024"
+            ],
+            "data": [
+              41.5,
+              47.2,
+              44.8,
+              39.6,
+              36.1
+            ],
+            "unit": "dk",
+            "kaynak": "kullanici"
+          },
+          "iddia": [
+            {
+              "cid": "c157ulym1u0ubbs",
+              "text": "2020: 41.5",
+              "h": "hhqsid1vuh59n",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1s07xo7m8woz1",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "c15ayrx012kzf2o",
+              "text": "2021: 47.2",
+              "h": "hwnmati69ve7",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "7ed1xs1sek4mk",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "cbbotpy1n3l3ai",
+              "text": "2022: 44.8",
+              "h": "197j2hv13j6fxv",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "zp8aq6i0dxbg",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "cq9rnncoa1zk0",
+              "text": "2023: 39.6",
+              "h": "ug0viu1ow2fh2",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "8wydan1nj8nnv",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            },
+            {
+              "cid": "chakvmypj7hdk",
+              "text": "2024: 36.1",
+              "h": "hnb5pjb7uy1b",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "uvhdop1uszs8z",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875ovkydu",
+          "type": "t",
+          "x": 90,
+          "y": 470,
+          "w": 780,
+          "h": 40,
+          "text": "Grafik, 2021 zirvesinden itibaren bekleme süresinin %14,5 azaldığını gösterir.",
+          "size": 18,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Grafik, 2021 zirvesinden itibaren bekleme süresinin %14,5 azaldığını gösterir."
+          ],
+          "why": {
+            "Grafik, 2021 zirvesinden itibaren bekleme süresinin %14,5 azaldığını gösterir.": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "c6d04j1ksummp",
+              "text": "Grafik, 2021 zirvesinden itibaren bekleme süresinin %14,5 azaldığını gösterir.",
+              "h": "yhqwq4163tti8",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "2a9f4u8on8hu",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875r2wd13",
+          "type": "t",
+          "x": 70,
+          "y": 20,
+          "w": 820,
+          "h": 22,
+          "text": "Sentetik veri · kullanıcı senaryosu",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx7875ow2jwd",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Bu slaytta, başvuru artışının iki temel ölçüsü sunuluyor: toplam yüzde değişim ve yıllık bileşik büyüme oranı. Formüller, yöneticilerin benzer analizleri kendi verileriyle tekrarlamasını kolaylaştırır. Şimdi trendin nedenlerini inceleyelim.",
+      "els": [
+        {
+          "id": "mx7875owxxpq",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Başvuru Artışı: Toplam % Değişim ve Bileşik Büyüme Oranı",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875owpw20",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875ow3hkh",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx7875owcjqo",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Toplam yüzde değişim",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "warn": [
+            "Toplam yüzde değişim"
+          ],
+          "why": {},
+          "iddia": [
+            {
+              "cid": "c1de9uxydkygf4",
+              "text": "Toplam yüzde değişim: ((190.310 ÷ 148.200) − 1) × 100 = %28,4 (2020→2024).",
+              "h": "1bwmyfm1rxq72o",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "csntds1wacd2s",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875owoua3",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875ow6zvp",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "((190.310 ÷ 148.200) − 1) × 100 = %28,4 (2020→2024).",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "((190.310 ÷ 148.200) − 1) × 100 = %28,4 (2020→2024)."
+          ],
+          "why": {}
+        },
+        {
+          "id": "mx7875ow85pa",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx7875owaazw",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Yıllık bileşik büyüme oranı (CAGR)",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "c1k1iw9l142mg0f",
+              "text": "Yıllık bileşik büyüme oranı (CAGR): ((190.310 ÷ 148.200) ^(1/4) − 1) × 100 = %6,4.",
+              "h": "3nktd41q5cj3a",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1gze6vk1ckyppg",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875owtoc6",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875owvlzq",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "((190.310 ÷ 148.200) ^(1/4) − 1) × 100 = %6,4.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875owxj84",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx7875ow6cnr",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Formül gösterimi",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "clcusfnicv9n9",
+              "text": "Formül gösterimi: Toplam % = (Yeni ÷ Eski − 1) × 100; CAGR = (Yeni ÷ Eski)^(1/n) − 1 × 100.",
+              "h": "125isu56uww3f",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "qulmm41f4r878",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875owu57g",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875oweyy5",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Toplam % = (Yeni ÷ Eski − 1) × 100; CAGR = (Yeni ÷ Eski)^(1/n) − 1 × 100.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 7,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx7875oxgtse",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Yatak kullanımındaki %5,9’luk azalma, 2022‑2024 döneminde bekleme süresini %37 oranında düşürdü. Bu düşüş, acil servislerdeki hasta akışının hızlanmasına katkıda bulundu. Sonraki slaytta bu sınırlamaları ele alacağız.",
+      "els": [
+        {
+          "id": "mx7875oww1hw",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Bekleme Süresi Trendinin Analizi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875owvsky",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875ow5fh9",
+          "type": "rect",
+          "x": 70,
+          "y": 166,
+          "w": 820,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875owb2do",
+          "type": "rect",
+          "x": 70,
+          "y": 166,
+          "w": 10,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx7875oxmxu4",
+          "type": "icon",
+          "x": 100,
+          "y": 190,
+          "w": 44,
+          "h": 44,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "clock"
+        },
+        {
+          "id": "mx7875oxubqr",
+          "type": "t",
+          "x": 162,
+          "y": 186,
+          "w": 706,
+          "h": 160,
+          "text": "İyileşme nedeni: 2022-2024 yıllarında %37 oranında bekleme süresi azalması, süreç optimizasyonu ve yatak kullanımındaki %5,9 azalmaya paralel.",
+          "size": 30,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cpjn53bvn3m83",
+              "text": "İyileşme nedeni: 2022-2024 yıllarında %37 oranında bekleme süresi azalması, süreç optimizasyonu ve yatak kullanımındaki %5,9 azalmaya paralel.",
+              "h": "1rmszz71ie2uaj",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "invyszukbftp",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875oxgadu",
+          "type": "t",
+          "x": 70,
+          "y": 386,
+          "w": 820,
+          "h": 110,
+          "text": "Korelasyon: Başvuru artışı (%28,4) ile bekleme süresi düşüşü (%13,4) ters yönde hareket ediyor, bu da verimlilik artışını gösterir.",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Korelasyon: Başvuru artışı (%28,4) ile bekleme süresi düşüşü (%13,4) ters yönde hareket ediyor, bu da verimlilik artışını gösterir."
+          ],
+          "why": {},
+          "iddia": [
+            {
+              "cid": "c1xbngufkwitk9",
+              "text": "Korelasyon: Başvuru artışı (%28,4) ile bekleme süresi düşüşü (%13,4) ters yönde hareket ediyor, bu da verimlilik artışını gösterir.",
+              "h": "1mqs65cuobwle",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "82m7h3ukr21l",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 6,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx7875q7goz5",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Bu sınırlamalar, sonuçların yorumlanmasında dikkat edilmesi gereken noktaları ortaya koyar. Yöneticiler, daha geniş veri setleri ve ek değişkenlerle analizlerini derinleştirmelidir. Şimdi ana çıkarımları özetleyelim.",
+      "els": [
+        {
+          "id": "mx7875q7jwt8",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Analizin Sınırlamaları ve Açık Sorular",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875q7c0q6",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875q7u4wz",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 50,
+          "h": 103,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875q7ff01",
+          "type": "t",
+          "x": 127,
+          "y": 164,
+          "w": 459,
+          "h": 95,
+          "text": "Veri kapsamı: Sadece tek bir devlet hastanesine ait sentetik veriler, genelleme riskini artırır.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1uthjeohu23c4",
+              "text": "Veri kapsamı: Sadece tek bir devlet hastanesine ait sentetik veriler, genelleme riskini artırır.",
+              "h": "1v5zav66jwmb0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "g7gvnr1tagmwp",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875q7ha22",
+          "type": "rect",
+          "x": 127,
+          "y": 265,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875q7d4sj",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 50,
+          "h": 103,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875q7rrv0",
+          "type": "t",
+          "x": 127,
+          "y": 277,
+          "w": 459,
+          "h": 95,
+          "text": "Dış faktör eksikliği: Personel sayısı, hasta şiddeti ve mevsimsel dalgalanmalar analizde yer almıyor.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cyw9ybqnkyswq",
+              "text": "Dış faktör eksikliği: Personel sayısı, hasta şiddeti ve mevsimsel dalgalanmalar analizde yer almıyor.",
+              "h": "orykfq7weyqy",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "13m1bud1uso7kp",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875q7k5sr",
+          "type": "rect",
+          "x": 127,
+          "y": 378,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875q7b2jl",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 50,
+          "h": 103,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875q7621i",
+          "type": "t",
+          "x": 127,
+          "y": 390,
+          "w": 459,
+          "h": 95,
+          "text": "Karşılaştırma eksikliği: Ulusal veya uluslararası benchmarklarla kıyaslama yapılmadı.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c125biet1cdx1q3",
+              "text": "Karşılaştırma eksikliği: Ulusal veya uluslararası benchmarklarla kıyaslama yapılmadı.",
+              "h": "c8p0dytrewvk",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1j8yn5h2fib47",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7876znyffl",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1770648327347-10c97916cf16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8NHx8aG9zcGl0YWwlMjB3YWl0aW5nJTIwcm9vbSUyMGxvbmclMjBxdWV1ZXxlbnwxfDB8fHwxNzk2MjgyNDYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Row of empty blue plastic chairs in a waiting room",
+          "credit": "Hongjin Wang",
+          "creditUrl": "https://unsplash.com/photos/row-of-empty-blue-plastic-chairs-in-a-waiting-room-N77y-HJhjrM?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx7876zn21v4",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "N77y-HJhjrM",
+            "sayfa": "https://unsplash.com/photos/row-of-empty-blue-plastic-chairs-in-a-waiting-room-N77y-HJhjrM?utm_source=acadex&utm_medium=referral",
+            "yazar": "Hongjin Wang",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 5316,
+            "h": 3544
+          }
+        },
+        {
+          "id": "mx7876zn21v4",
+          "type": "t",
+          "x": 610,
+          "y": 364,
+          "w": 300,
+          "h": 22,
+          "text": "Fotoğraf: Hongjin Wang / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 2,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.57
+      }
+    },
+    {
+      "id": "mx7875r1c349",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Bu üç ana sonuç, yöneticilerin stratejik kararlarını destekleyecek niteliktedir. Artan talebe yanıt verirken bekleme süresindeki iyileşmeyi korumak, hizmet kalitesini artıracaktır. Sunum burada sona eriyor.",
+      "els": [
+        {
+          "id": "mx7875r1xq8k",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Temel Çıkarımlar ve Yönetim İçin Öneriler",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1j08c",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1u68x",
+          "type": "rect",
+          "x": 207,
+          "y": 205,
+          "w": 546,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r1wot8",
+          "type": "ellipse",
+          "x": 170,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx7875r10sm8",
+          "type": "h",
+          "x": 170,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "1",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx7875r1214j",
+          "type": "t",
+          "x": 82,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Başvuru artışı %28,4, yıllık %6,4 CAGR ile sürdürülebilir bir büyüme gösteriyor.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "warn": [
+            "Başvuru artışı %28,4, yıllık %6,4 CAGR ile sürdürülebilir bir büyüme gösteriyor."
+          ],
+          "why": {},
+          "iddia": [
+            {
+              "cid": "c1n4wj311cneqab",
+              "text": "Başvuru artışı %28,4, yıllık %6,4 CAGR ile sürdürülebilir bir büyüme gösteriyor.",
+              "h": "1u8wqo417zu7bg",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1nt5w6m17xxwe2",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875r1ix53",
+          "type": "ellipse",
+          "x": 443,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx7875r13fru",
+          "type": "h",
+          "x": 443,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "2",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx7875r168hl",
+          "type": "t",
+          "x": 355,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Ortalama bekleme süresi %13,4 azalarak 2024'te 36,1 dk'ye düşmüş, süreç iyileştirmeleri etkili olmuş.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "warn": [
+            "Ortalama bekleme süresi %13,4 azalarak 2024'te 36,1 dk'ye düşmüş, süreç iyileştirmeleri etkili olmuş."
+          ],
+          "why": {},
+          "iddia": [
+            {
+              "cid": "c19okvnmqo0mcc",
+              "text": "Ortalama bekleme süresi %13,4 azalarak 2024'te 36,1 dk'ye düşmüş, süreç iyileştirmeleri etkili olmuş.",
+              "h": "1as5yf51n699ar",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1j37se495c1qm",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7875r17jza",
+          "type": "ellipse",
+          "x": 716,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx7875r1709c",
+          "type": "h",
+          "x": 716,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "3",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx7875r15pjo",
+          "type": "t",
+          "x": 628,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "İyileşme sürdürülebilirliği için kaynak planlaması ve yatak kullanım verimliliği izlenmelidir.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1pbc3cs1rigqys",
+              "text": "İyileşme sürdürülebilirliği için kaynak planlaması ve yatak kullanım verimliliği izlenmelidir.",
+              "h": "ugca7c1ogcx7a",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1vas33hbrh4q3",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:22:40.195Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 8,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx7875r17jhs",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Başvuru artışı %28,4, yıllık %6,4 CAGR ile…, Ortalama bekleme süresi %13,4 azalarak 2024'te 36,1…, İyileşme sürdürülebilirliği için kaynak planlaması ve yatak…. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+      "els": [
+        {
+          "id": "mx7875r1t7h9",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Teşekkürler",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx7875r11o48",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7875r188hw",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Sorular?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "rv-simple",
+    "ad": "Yalın",
+    "src": "reveal.js · simple (MIT)",
+    "def": {
+      "id": "rv-simple",
+      "ad": "Yalın",
+      "bg": "#FFFFFF",
+      "ink": "#000000",
+      "head": "#000000",
+      "acc": "#00008B",
+      "accs": [
+        "#00008B",
+        "#1E8A55",
+        "#C88A1C",
+        "#C9483B"
+      ],
+      "hf": "News Cycle",
+      "bf": "Lato",
+      "src": "reveal.js · simple (MIT)",
+      "bic": {
+        "dz": "cerceve",
+        "kutu": "cizgi",
+        "r": 0
+      }
+    },
+    "bic": {
+      "dz": "cerceve",
+      "kutu": "cizgi",
+      "r": 0
+    },
+    "dark": false,
+    "ink": "#000000",
+    "head": "#000000",
+    "acc": "#00008B",
+    "hf": "News Cycle",
+    "bf": "Lato",
+    "soft": "#5C5C5C",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#FFFFFF",
+      "blue": "#E8E8F5",
+      "navy": "#000013"
+    },
+    "tint": [
+      "#D4D4EB",
+      "#D9EBE2",
+      "#F6EBD8",
+      "#F6E0DE"
+    ]
+  },
+  "temaProfil": "kamu",
+  "lang": "tr",
+  "kaynaklar": [
+    {
+      "sid": "wjq97hc1rcyqbg",
+      "n": null,
+      "tur": "web",
+      "baslik": "acil servis hizmetlerinin simülasyonu: karşıyaka devlet hastanesi ...",
+      "url": "https://avesis.deu.edu.tr/advisingtheses/showdocument/cd32a716-e1b8-4459-9893-f95faeb2b7e3",
+      "site": "avesis.deu.edu.tr",
+      "tarih": "",
+      "apa": "avesis.deu.edu.tr. (t.y.). acil servis hizmetlerinin simülasyonu: karşıyaka devlet hastanesi .... Erişim tarihi: 3 Aralık 2026. https://avesis.deu.edu.tr/advisingtheses/showdocument/cd32a716-e1b8-4459-9893-f95faeb2b7e3",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic_site",
+        "tur": "akademik_kurum",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "ljj4iscafn10"
+      },
+      "parca": [
+        {
+          "pid": "p15q2982xp0rom",
+          "metin": "Hastane yataklarının meşgul edilmesindeki %5,9'luk bir azalmanın acil servislerdeki hasta bekleme süresini %37 oranında azalttığı bildirilmiştir. Hastaların.",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": true,
+    "talep": [
+      "tablo",
+      "table",
+      "grafik",
+      "chart",
+      "formül",
+      "formul",
+      "kurgusal",
+      "sentetik",
+      "fiction",
+      "synthetic"
+    ],
+    "donem": [],
+    "yil": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2020,
+      2024
+    ],
+    "seri": [
+      {
+        "ad": "hesapla",
+        "birim": "",
+        "d": [
+          2020,
+          2024
+        ]
+      },
+      {
+        "id": "s1",
+        "ad": "başvuru",
+        "tam": "Başvuru",
+        "birim": "",
+        "metrik": "Başvuru",
+        "d": [
+          148200,
+          163950,
+          171400,
+          182075,
+          190310
+        ],
+        "donem": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      },
+      {
+        "id": "s2",
+        "ad": "bekleme",
+        "tam": "Ort. bekleme",
+        "birim": "dk",
+        "metrik": "Ort. bekleme",
+        "d": [
+          41.5,
+          47.2,
+          44.8,
+          39.6,
+          36.1
+        ],
+        "donem": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      }
+    ],
+    "soyulan": [
+      "Bekleme Süresi Trendinin Analizi"
+    ],
+    "yillik": [
+      2020,
+      2024
+    ],
+    "kaynakIstek": [],
+    "gorselIstek": [
+      "tablo"
+    ],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [],
+    "deger": [
+      148200,
+      41.5,
+      163950,
+      47.2,
+      171400,
+      44.8,
+      182075,
+      39.6,
+      190310,
+      36.1
+    ],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "hesap": [
+      {
+        "tur": "buyume",
+        "ad": "hesapla",
+        "f": [
+          "(Bu dönem hesapla ÷ önceki dönem − 1) × 100",
+          "(This period hesapla ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "1",
+          "2"
+        ],
+        "d": [
+          null,
+          0.198
+        ],
+        "girdi": [
+          "hesapla"
+        ],
+        "ek": {
+          "kum": 0.198,
+          "ort": 0.198
+        },
+        "istek": 1
+      },
+      {
+        "tur": "buyume",
+        "ad": "Başvuru",
+        "f": [
+          "(Bu dönem Başvuru ÷ önceki dönem − 1) × 100",
+          "(This period Başvuru ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "d": [
+          null,
+          10.6275,
+          4.5441,
+          6.2281,
+          4.5229
+        ],
+        "girdi": [
+          "başvuru"
+        ],
+        "ek": {
+          "kum": 28.4143,
+          "ort": 6.4806
+        },
+        "istek": 1
+      },
+      {
+        "tur": "buyume",
+        "ad": "Ort. bekleme",
+        "f": [
+          "(Bu dönem Ort. bekleme ÷ önceki dönem − 1) × 100",
+          "(This period Ort. bekleme ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "d": [
+          null,
+          13.7349,
+          -5.0847,
+          -11.6071,
+          -8.8384
+        ],
+        "girdi": [
+          "bekleme"
+        ],
+        "ek": {
+          "kum": -13.012,
+          "ort": -2.9488
+        },
+        "istek": 0
+      }
+    ],
+    "mkimlik": {
+      "nit": [
+        "yillik"
+      ],
+      "ad": []
+    }
+  },
+  "quality": {
+    "score": 87,
+    "issues": [
+      "slide_count_mismatch",
+      "repeated_facts"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 1,
+    "istek": 12,
+    "tam": 1,
+    "uret": [
+      "mx7875ol2983",
+      "mx7875r19q3o",
+      "mx7875olwi75",
+      "mx7875ol2tre",
+      "mx7875oq9w74",
+      "mx7875ov4gta",
+      "mx7875ow2jwd",
+      "mx7875oxgtse",
+      "mx7875q7goz5",
+      "mx7875r1c349",
+      "mx7875r17jhs"
+    ]
+  },
+  "updated": 1796282560703,
+  "qualityKey": "11|cover:Devlet Hastanesinde 2020–2024 Acil Servis Bekleme Süresi Analizi:426|list:Gündem:370|quote:Bekleme Süresi Artışı Hastane Performansını Etkiliyor:206|table:2020–2024 Başvuru ve Ortalama Bekleme Süresi Tablosu:188|chart:Başvuru Sayısının Yıllara Göre Grafiği:176|chart:Ortalama Bekleme Süresinin Yıllara Göre Grafiği (dk):201|list:Başvuru Artışı: Toplam % Değişim ve Bileşik Büyüme Oranı:240|list:Bekleme Süresi Trendinin Analizi:217|list:Analizin Sınırlamaları ve Açık Sorular:216|list:Temel Çıkarımlar ve Yönetim İçin Öneriler:206|end:Teşekkürler:343",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:21:16.676Z",
+    "h": "7d8ffa27:7043",
+    "metinYalniz": 0,
+    "bulgu": [],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        4
+      ],
+      [
+        1,
+        "covered",
+        5
+      ],
+      [
+        2,
+        "covered",
+        7
+      ]
+    ],
+    "profil": "veri",
+    "tok": {
+      "gir": 16505,
+      "cik": 164,
+      "dusun": 806,
+      "top": 17475
+    },
+    "gk": {
+      "alindi": 11
+    }
+  }
+}

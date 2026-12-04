@@ -28,7 +28,7 @@
     var s = h - tp, sg = N - h, tn = sg - fp, on = function (n) { return k >= n ? 1 : 0.25; };
     var kutu = function (x, y, w, t, alt, renk, op) { return '<g opacity="' + op + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="44" rx="9" fill="' + renk + '" stroke="#0D1838" stroke-width="1.5"/><text x="' + (x + w / 2) + '" y="' + (y + 19) + '" text-anchor="middle" font-weight="800" font-size="15">' + t + '</text><text x="' + (x + w / 2) + '" y="' + (y + 35) + '" text-anchor="middle" class="lbm">' + alt + '</text></g>'; };
     var ok = function (x1, y1, x2, y2, op) { return '<path d="M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + (y1 + 24) + ' ' + x2 + ' ' + (y2 - 24) + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="#0D1838" stroke-width="1.6" opacity="' + op + '"/>'; };
-    var g = kutu(220, 6, 120, N + ' kişi', o.kim || 'herkes', '#fff', 1);
+    var g = kutu(220, 6, 120, N + ' ' + (o.birim || 'kişi'), o.kim || 'herkes', '#fff', 1);
     g += ok(280, 50, 140, 84, on(1)) + ok(280, 50, 420, 84, on(1));
     g += kutu(80, 84, 120, String(h), o.a || 'hasta', '#F6D4CB', on(1)) + kutu(360, 84, 120, String(sg), o.b || 'sağlam', '#DCE4F0', on(1));
     g += ok(140, 128, 70, 164, on(2)) + ok(140, 128, 210, 164, on(2)) + ok(420, 128, 350, 164, on(2)) + ok(420, 128, 490, 164, on(2));
@@ -87,10 +87,12 @@
     g7.sahneler.push({
       b: 'Bayes’i 1000 kişiyle düşün', terim: [['doğal frekans', 'natural frequency'], ['taban oranı', 'base rate'], ['yanlış pozitif', 'false positive']],
       t: '<p>Yüzdelerle Bayes zor gelir; aynı soruyu <b>kişi sayısıyla</b> düşünmek kolaylaştırır. Bir hastalık 1000 kişiden <b>10</b>’unda var. Test hastaların %90’ını yakalıyor (9 kişi), ama 990 sağlamın %9’una da yanlışlıkla “pozitif” diyor (89 kişi).</p><p>Testi pozitif çıkan <b>98</b> kişiden yalnızca <b>9</b>’u gerçekten hasta: <b>9 / 98 ≈ %9</b>. Pozitif sonuç “kesin hastasın” demek değildir; hastalık nadirse yanlış alarmlar çoğunluktadır.</p>',
+      en: '<p>Bayes’ theorem can be easier to understand with <b>counts of people</b> than with percentages. Suppose <b>10</b> of 1,000 people have a disease. The test detects 90% of them (9 people), but also returns a false positive for 9% of the 990 healthy people (89 people).</p><p>Of the <b>98</b> people who test positive, only <b>9</b> have the disease: <b>9 / 98 ≈ 9%</b>. A positive result does not mean certain illness. When the disease is rare, most positives can be false alarms.</p>',
       v: function () { return dogalAgac(1000, 10, 9, 89, 4, { son: 'P(hasta | +) = 9 / 98 ≈ 0,0918' }); }
     }, {
       b: 'Aynı bilgi üç biçimde: tablo, Venn, ağaç', terim: [['çapraz tablo', 'contingency table'], ['birleşik olasılık', 'joint probability'], ['marjinal olasılık', 'marginal probability']],
       t: '<p>Bir kargo şubesinde 300 gönderi: <b>60</b>’ı şehir dışı, şehir dışındakilerin <b>36</b>’sı gecikti. Aynı sayılar tabloda hücre, Venn’de bölge, ağaçta yapraktır.</p><p>“Şehir dışıysa gecikme olasılığı” sorusunda payda yalnız <b>şehir dışı</b> gönderilerdir: <b>36 / 60 = 0,60</b>. Genel toplama bölersen (36 / 300) birleşik olasılığı bulursun; o başka bir sorudur.</p>',
+      en: '<p>Of 300 shipments at a delivery branch, <b>60</b> are out of town; <b>36</b> of those out-of-town shipments are delayed. The same counts appear as cells in a table, regions in a Venn diagram, and leaves in a probability tree.</p><p>For the probability of delay <b>given an out-of-town shipment</b>, the denominator is the <b>60 out-of-town shipments</b>: <b>36 / 60 = 0.60</b>. Dividing by all 300 shipments gives the joint probability of being both out of town and delayed, which answers a different question.</p>',
       v: function () {
         var n = { ab: 36, aB: 54, Ab: 24, AB: 186 };
         return V.yy(V.tablo(['', 'Şehir dışı', 'Şehir içi', 'Toplam'], [['Gecikti', '36', '54', '90'], ['Zamanında', '24', '186', '210'], ['<b>Toplam</b>', '60', '240', '300']], { n: [1, 2, 3], hi: { '0,1': 'cz-on', '2,1': 'cz-on' } }),
@@ -99,6 +101,7 @@
     }, {
       b: 'Bağımsız mı, ayrık mı?', terim: [['ayrık olaylar', 'mutually exclusive events'], ['bağımsız olaylar', 'independent events']],
       t: '<p><b>Ayrık</b>: iki olay birlikte olamaz, P(A∩B) = 0. Bir zar atışında “1 gelmesi” ile “6 gelmesi”.</p><p><b>Bağımsız</b>: birinin olması ötekinin olasılığını değiştirmez, P(A∩B) = P(A)·P(B). İki ayrı zarda “ilki 1” ile “ikincisi 6”.</p><p>Sık yapılan hata: ayrık olayları bağımsız sanmak. Biri olunca öteki <b>kesin olmaz</b>; bu, en güçlü bağımlılıktır.</p>',
+      en: '<p><b>Mutually exclusive</b> events cannot occur together: P(A∩B) = 0. On a single die roll, “rolling a 1” and “rolling a 6” are mutually exclusive.</p><p><b>Independent</b> events do not change each other’s probabilities: P(A∩B) = P(A)·P(B). On two separate dice, “the first shows 1” and “the second shows 6” are independent.</p><p>A common error is to confuse mutual exclusivity with independence. If one mutually exclusive event occurs, the other <b>cannot occur</b>; the events are dependent when each has positive probability.</p>',
       v: function () {
         var a = '<circle cx="90" cy="90" r="60" fill="#F6D4CB" stroke="#0D1838" stroke-width="2"/><circle cx="230" cy="90" r="60" fill="#DCE4F0" stroke="#0D1838" stroke-width="2"/><text class="lbb" x="160" y="176" text-anchor="middle">ayrık: kesişim yok</text>';
         var b = '<circle cx="120" cy="90" r="64" fill="#F6D4CB" fill-opacity=".85" stroke="#0D1838" stroke-width="2"/><circle cx="200" cy="90" r="64" fill="#DCE4F0" fill-opacity=".85" stroke="#0D1838" stroke-width="2"/><text class="lbb" x="160" y="176" text-anchor="middle">bağımsız: kesişim = çarpım</text>';
@@ -121,6 +124,7 @@
     g11.sahneler.push({
       b: '5 atıştan 3’ünü kaçırmak: 10 farklı yol', terim: [['kombinasyon', 'combination C(n, k)'], ['dizilim', 'sequence / arrangement']],
       t: '<p>Basketbolcu serbest atışların %60’ını sokuyor (p = 0,6), %40’ını kaçırıyor (q = 0,4). 5 atışta <b>tam 3 kaçırma</b> olasılığı nedir?</p><p>Tek bir dizilim, örneğin ✗✗✗✓✓: 0,4³·0,6² = 0,02304. Ama kaçırılan 3 atış 5 atıştan herhangi üçü olabilir: <b>C(5, 3) = 10</b> farklı dizilim. Hepsinin olasılığı aynı, o yüzden çarparız: <b>10 · 0,02304 = 0,2304</b>.</p>',
+      en: '<p>A basketball player makes 60% of free throws (p = 0.6) and misses 40% (q = 0.4). What is the probability of <b>exactly 3 misses</b> in 5 attempts?</p><p>One sequence, such as ✗✗✗✓✓, has probability 0.4³·0.6² = 0.02304. The 3 misses can occupy any three of the 5 attempts, giving <b>C(5, 3) = 10</b> sequences. Each has the same probability, so the total is <b>10 · 0.02304 = 0.2304</b>.</p>',
       v: function () {
         var L = yollar(5, 3), s = '';
         L.forEach(function (y, i) {
@@ -135,6 +139,7 @@
     }, {
       b: 'Tam, en az, en fazla: hangisi?', terim: [['en az', 'at least P(X ≥ k)'], ['en fazla', 'at most P(X ≤ k)'], ['tümleyen', 'complement']],
       t: '<p>X = kaçırılan atış sayısı, X ~ B(5; 0,4).</p><p><b>Tam 2</b>: yalnız P(X = 2). <b>En az 2</b>: 2, 3, 4 ya da 5 → P(X ≥ 2) = 1 − P(X = 0) − P(X = 1). <b>En fazla 2</b>: 0, 1 ya da 2 → P(X ≤ 2).</p><p>“En az bir” sorularında kısa yol hep tümleyendir: <b>1 − P(X = 0)</b>.</p>',
+      en: '<p>Let X count missed shots, with X ~ B(5; 0.4).</p><p><b>Exactly 2</b> means P(X = 2). <b>At least 2</b> includes 2, 3, 4 or 5: P(X ≥ 2) = 1 − P(X = 0) − P(X = 1). <b>At most 2</b> includes 0, 1 or 2: P(X ≤ 2).</p><p>For “at least one” questions, use the complement: <b>1 − P(X = 0)</b>.</p>',
       v: function () {
         var xs = [0, 1, 2, 3, 4, 5], ps = xs.map(function (x) { return M.binom(x, 5, 0.4); });
         return V.ust(IST.S.sutun(xs, ps, [2, 3, 4, 5], { xlab: 'kaçırılan atış (en az 2 boyalı)', h: 190 }),
@@ -415,9 +420,9 @@
     /* 1) tanı testi: doğal frekansla Bayes */
     var prev = r.pick([1, 2, 3, 4, 5]), se = r.pick([80, 85, 90, 95]), sp = r.pick([85, 88, 90, 92, 95]), N = 1000;
     var h = N * prev / 100, tp = Math.round(h * se / 100), fp = Math.round((N - h) * (100 - sp) / 100), post = tp / (tp + fp);
-    var urun = r.pick([['bir kalp hastalığı taraması', 'hasta'], ['bir fabrikadaki hatalı ürün sensörü', 'hatalı'], ['bir bankanın sahte işlem alarmı', 'sahte']]);
-    out.push({ viz: function (k) { return dogalAgac(N, h, tp, fp, k, { a: urun[1], b: 'değil', kim: 'vaka' }); }, vizOnly: true, tag: 'senaryo · Bayes',
-      q: '<p>' + X(urun[0].charAt(0).toLocaleUpperCase('tr') + urun[0].slice(1)) + ': ' + urun[1] + ' vaka oranı <b>%' + prev + '</b>. Sistem ' + urun[1] + ' vakaları <b>%' + se + '</b> oranında yakalıyor; ' + urun[1] + ' olmayan vakalarda da <b>%' + (100 - sp) + '</b> oranında yanlışlıkla alarm veriyor.</p><p>Alarm veren bir vakanın gerçekten ' + urun[1] + ' olma olasılığı kaçtır? (dört ondalık)</p>',
+    var urun = r.pick([['bir kalp hastalığı taraması', 'hasta', 'sağlam', 'kişi'], ['bir fabrikadaki hatalı ürün sensörü', 'hatalı', 'hatasız', 'ürün'], ['bir bankanın sahte işlem alarmı', 'sahte', 'gerçek', 'işlem']]);
+    out.push({ viz: function (k) { return dogalAgac(N, h, tp, fp, k, { a: urun[1], b: urun[2], kim: urun[3], birim: urun[3], son: 'P(' + urun[1] + ' | +) = ' + tp + ' / ' + (tp + fp) + ' = ' + r4(post) }); }, vizOnly: true, tag: 'senaryo · Bayes',
+      q: '<p>' + urun[0].charAt(0).toLocaleUpperCase('tr') + urun[0].slice(1) + ': ' + urun[1] + ' vaka oranı <b>%' + prev + '</b>. Sistem ' + urun[1] + ' vakaları <b>%' + se + '</b> oranında yakalıyor; ' + urun[1] + ' olmayan vakalarda da <b>%' + (100 - sp) + '</b> oranında yanlışlıkla alarm veriyor.</p><p>Alarm veren bir vakanın gerçekten ' + urun[1] + ' olma olasılığı kaçtır? (dört ondalık)</p>',
       say: post, goster: r4(post), tol: 0.0006, ornek: '0,1610',
       yanlis: function (v) { return Math.abs(v - se / 100) < 0.006 ? 'Bu P(alarm | ' + urun[1] + '), yani duyarlılık. Sorulan ters yön: P(' + urun[1] + ' | alarm). Yanlış alarmları da paydaya katmalısın.' : Math.abs(v - prev / 100) < 0.006 ? 'Bu yalnız taban oranı; alarm bilgisini hesaba katmadın.' : '1000 vaka üzerinden say: önce ' + urun[1] + ' olanlar, sonra alarm verenler.'; },
       ip: '1000 vaka düşün: kaçı ' + urun[1] + ', bunların kaçına alarm verilir, ' + urun[1] + ' olmayanların kaçına yanlış alarm verilir?',

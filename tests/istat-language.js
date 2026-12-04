@@ -27,6 +27,48 @@ function course(account) {
   return window;
 }
 const w = course('student-a'), ui = w.StatLanguage, stats = w.IST;
+ui.set('en');
+assert.equal(ui.translate('oran', {closest: selector => selector === '.srt'}), 'ratio');
+assert.equal(ui.translate('oran', {closest: () => null}), 'proportion');
+assert.equal(ui.translate('Bayes filmi'), 'Bayes animation');
+assert.match(ui.translate('Zarı 600 kez atınca “3”ün oranı nereye yaklaşır?'), /die rolls.*relative frequency/);
+ui.set('tr');
+// Week 7 sentences with inline emphasis must be translated as complete units.
+const probabilityScenes = stats.by.g7.sahneler;
+assert.equal(probabilityScenes.length, 9);
+for (const scene of stats.H.flatMap(week => week.sahneler)) {
+  assert.ok(scene.en, 'missing authored English scene: ' + scene.b);
+  const count = html => [...html.matchAll(/<(?:p|li)(?:\s[^>]*)?>/g)].length;
+  assert.equal(count(scene.en), count(scene.t), 'scene paragraph alignment: ' + scene.b);
+}
+const richTemplates = w.IST_EN_RICH_TEMPLATES;
+assert.ok(richTemplates.some(([tr,en]) => tr.includes('tedarikçiye sipariş') && en.includes('Each order is independently delayed')));
+assert.ok(richTemplates.some(([tr,en]) => tr.includes('Bir hastalığın nüfusta') && en.includes('healthy people')));
+const richPattern = source => new RegExp('^' + source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{n\\\}/g, '([−-]?[\\d.,]+)') + '$');
+for (let seed = 1; seed <= 150; seed++) {
+  for (const question of stats.by.g7.sorular(stats.rng(seed))) {
+    for (const [, paragraph] of String(question.q).matchAll(/<p>(.*?)<\/p>/g)) {
+      if (/Bir bankada |Bir fabrikada |Bir şirkette |Bir montaj fabrikası |Rastgele seçilen parça |Rastgele seçilen sipariş |<b>Hepsinin<\/b>|<b>En az birinin<\/b>/.test(paragraph)) {
+        assert.ok(richTemplates.some(([source]) => richPattern(source).test(paragraph)), 'untranslated g7 question paragraph: ' + paragraph);
+      }
+    }
+  }
+}
+for (const id of ['g6','g9','g10','g11','g12','g13','g14','b10','b14']) {
+  const targeted = /Öğrencinin <b>ağırlıklı|^Açıklık kaçtır|Bir e-ticaret sitesinde siparişlerin %|<b>En az bir<\/b> siparişin iade|Bir bayide günlük satılan|<b>k<\/b> kaç olmalıdır|Bir kafede günlük reklam harcaması|En küçük kareler doğrusunun <b>eğimi|Bir bankada kredi kartı başvurularının %|Reddedilen başvuru sayısının <b>standart|Bir ürünün montaj süresi|f’nin geçerli bir yoğunluk|Bir asansörün bekleme|Bir metro hattında trenin|Bir paketin depoda hazırlanma|<b>P\(X ≥|Bir girişimci üç mağaza|<b>Maximax<\/b> \(iyimser\)|Bir yönetim kurulu adayları|Bir depodaki laptoplar|Bir fon sepetindeki hisseler|Seçilenlerin <b>tam/;
+  for (let seed = 1; seed <= 150; seed++) for (const question of stats.by[id].sorular(stats.rng(seed))) {
+    for (const [,paragraph] of String(question.q).matchAll(/<p>(.*?)<\/p>/g)) {
+      if (targeted.test(paragraph)) assert.ok(richTemplates.some(([source]) => richPattern(source).test(paragraph)), 'untranslated '+id+' paragraph: '+paragraph);
+    }
+  }
+}
+for (const generator of [...stats.EK_OLASILIK.R7, ...stats.EK_OLASILIK.R11]) {
+  for (let seed = 1; seed <= 150; seed++) {
+    const question = generator(stats.rng(seed));
+    for (const [,paragraph] of question.q.matchAll(/<p>(.*?)<\/p>/g))
+      assert.ok(richTemplates.some(([source]) => richPattern(source).test(paragraph)), 'untranslated guided question: '+paragraph);
+  }
+}
 const dataValueQuestion = stats.H[0].sorular(stats.rng(1)).find(q => String(q.q || '').includes('Bu veri setinde toplam kaç veri değeri vardır?'));
 assert.ok(dataValueQuestion, 'the table-reading question retains its Turkish source sentence');
 ui.set('en');

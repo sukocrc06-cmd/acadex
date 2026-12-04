@@ -6,6 +6,9 @@
   const attrNames = ['aria-label', 'title', 'placeholder', 'alt'];
   const skip = 'script,style,textarea,code,[contenteditable="true"],[data-original],[data-summary-tr],[data-summary-en]';
   const originals = new WeakMap();
+  const richOriginals = new WeakMap();
+  const rich = new Map();
+  const richTemplates = [];
   const missing = new Set();
   const base = 'acadex.istat.language.';
   function account() {
@@ -99,6 +102,9 @@
     // The standalone word means "pie chart" only in the chart-type selector.
     if (k.toLocaleLowerCase('tr-TR') === 'pasta' && context?.closest?.('[data-gt]'))
       return value.replace(k, 'Pie chart');
+    // "oran" names the ratio measurement scale in the scale sorter, but a
+    // statistical proportion elsewhere. A global replacement confuses both.
+    if (k === 'oran' && context?.closest?.('.srt')) return value.replace(k, 'ratio');
     if (k.startsWith('💡 ')) {
       const body = k.slice('💡 '.length), translated = translate(body);
       if (translated !== body) return value.replace(k, () => '💡 ' + translated);
@@ -138,12 +144,44 @@
       originals.set(node, slots);
     } else if (saved) delete saved[slot];
   }
+  function addRich(source, english) {
+    if (source && english && source !== english) rich.set(source, english);
+  }
+  function updateRich(node) {
+    if (!/^(P|LI)$/.test(node.tagName) || !node.closest('.is-sahne .tx, .q-q, .rh-q, .bf-adim, .q-cz')) return false;
+    const raw = node.innerHTML;
+    const saved = richOriginals.get(node);
+    const source = saved && saved.shown === raw ? saved.source : raw;
+    const secondTest = ' <small>(ikinci test: ön olasılık önceki sonuç oldu)</small>';
+    const hasSecondTest = node.classList?.contains('bf-adim') && source.endsWith(secondTest);
+    const core = hasSecondTest ? source.slice(0, -secondTest.length) : source;
+    let english = rich.get(core);
+    if (english == null) {
+      for (const item of richTemplates) {
+        const match = item.pattern.exec(core);
+        if (match) {
+          english = item.english.replace(/\{(\d+)\}/g, (_, i) => decimal(match[+i + 1]));
+          break;
+        }
+      }
+    }
+    if (english == null) return false;
+    if (hasSecondTest) english += ' <small>(second test: the previous result becomes the new prior probability)</small>';
+    const shown = language === 'en' ? english : source;
+    if (raw !== shown) node.innerHTML = shown;
+    if (source !== shown) richOriginals.set(node, {source, shown});
+    else richOriginals.delete(node);
+    return true;
+  }
   function walk(node) {
     if (node.nodeType === 3) {
       if (node.parentElement && !node.parentElement.closest(skip)) update(node, '');
       return;
     }
     if (node.nodeType !== 1 || node.closest(skip)) return;
+    // Translate a complete educational sentence before its inline <b>/<span>
+    // fragments are visited. Keep the original markup for exact TR round trips.
+    if (updateRich(node)) return;
     for (const attr of attrNames) if (node.hasAttribute(attr)) update(node, attr);
     for (const child of node.childNodes) walk(child);
   }
@@ -178,6 +216,23 @@
     }
   };
   function start() {
+    const template = document.createElement('template');
+    for (const week of window.IST?.H || []) for (const scene of week.sahneler) {
+      if (!scene.en) continue;
+      template.innerHTML = scene.t;
+      const source = Array.from(template.content.querySelectorAll('p,li')).map(el => el.innerHTML);
+      template.innerHTML = scene.en;
+      const english = Array.from(template.content.querySelectorAll('p,li')).map(el => el.innerHTML);
+      if (source.length !== english.length) throw new Error('Scene translation paragraph count: ' + week.id);
+      source.forEach((html, i) => addRich(html, english[i]));
+    }
+    for (const [source, english] of window.IST_EN_RICH_TEMPLATES || []) {
+      // Normalize authored markup the same way the browser serializes live DOM.
+      template.innerHTML = source;
+      const escaped = template.innerHTML.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/\\\{n\\\}/g, '([−-]?[\\d.,]+)');
+      richTemplates.push({pattern: new RegExp('^' + escaped + '$'), english});
+    }
     // Reuse the bilingual course terminology authored with each lesson.
     for (const week of window.IST?.H || []) {
       for (const scene of week.sahneler) for (const [tr, en] of scene.terim || []) {

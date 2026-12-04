@@ -504,7 +504,8 @@ const findYear = (text: string, url: string): string => {
   for (const re of pats) { const m = head.match(re); if (m && ok(+m[1])) return m[1]; }
   /* Adresteki yıl aralığı yayın yılı değildir: ".../turkiye-2015-2025-te-..."
      kaynakçaya "(2015)" diye geçti (canlı deste, 14.11.2026). */
-  const u = String(url || "").match(/(?<!(?:19|20)\d{2})[/_-]((?:19|20)\d{2})[/_-](?!(?:19|20)\d{2})/); if (u && ok(+u[1])) return u[1];
+  /* #81: ISSN (NNNN-NNN[NX], ör. MDPI ".../1996-1073/19/3/604") yıl değildir; #80 T10 kaynakçasına "(1996)" diye geçti */
+  const u = String(url || "").match(/(?<!(?:19|20)\d{2})[/_-]((?:19|20)\d{2})[/_-](?!(?:19|20)\d{2})(?!\d{3}[\dX](?![\dX]))/i); if (u && ok(+u[1])) return u[1];
   return "";
 };
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -591,7 +592,8 @@ const mixedUnits = (labels: string[]) => new Set((labels || []).map((l) => (Stri
    25 November 2026)" — istem yasaklıyor ama "History of Money" destesinde (25.11.2026)
    dört maddede kaldı; "[n]" atfıyla birlikte iki ayrı atıf biçimi basılıyordu. */
 const dropDated = (b: string): string => String(b || "").replace(/\s*\((?:[^()]{2,80}),\s*(?:\d{1,2}\s+\p{L}+\s+)?(?:1[5-9]|20)\d{2}[a-z]?\)(?=[.!?;]?\s*$|[.!?;]\s)/gu, "").trim();
-const cleanCite = (t: string) => String(t || "").replace(/\s*\(\s*(?:Kaynak(?:lar)?|Sources?)\s*\d+(?:\s*(?:,|ve|and|&)\s*\d+)*\s*\)/gi, "").replace(/\s*[(\[]\s*src\s*\d+(?:\s*(?:,|;|ve|and|&)\s*(?:src\s*)?\d+)*\s*[)\]]/gi, "").trim();
+const cleanCite = (t: string) => String(t || "").replace(/\s*\(\s*(?:Kaynak(?:lar)?|Sources?)\s*\d+(?:\s*(?:,|ve|and|&)\s*\d+)*\s*\)/gi, "").replace(/\s*[(\[]\s*src\s*\d+(?:\s*(?:,|;|ve|and|&)\s*(?:src\s*)?\d+)*\s*[)\]]/gi, "")
+  .replace(/\s*[(\[][^()\[\]\n]{0,80}?\s[–—-]\s*src\s*\d+(?:\s*(?:,|;|ve|and|&)\s*(?:src\s*)?\d+)*\s*[)\]]/gi, "").replace(/\s*[–—-]\s*src\s*\d+(?:\s*(?:,|;)\s*(?:src\s*)?\d+)*(?=\s*(?:[.,;:!?]|\[|$))/gim, "").trim();      /* #81 T07: "(Etiket – src 1)" ve ayraçsız "– src 2" de modelin iç kimliğidir; atıf s.src'den [n] olur */
 /* Üç "sayı" aynı ölçünün üç değeri değilse sayı asetatı olmaz. Aynı destede
    Pomodoro'nun 25 ve 5 dakikası "Sabah: dakika · Öğle: dakika · Akşam: dakika"
    etiketleriyle günlük rutin diye basıldı: etiket "ad: birim" biçimindeyse
@@ -1740,6 +1742,13 @@ const UP_TEKRAR = /tekrar|yinele|ikinci|ayn[ıi]|örtüş|repeat|duplicat|second
 /* kaçın maddesi yalnız tekrar uyarısıysa ya da kullanıcının kendi yasağını taşıyorsa kalır; uydurma kısıt atılır (plan düşmez) */
 const upKacinUygun = (x: string, yasak: Set<string>): boolean => { if (UP_TEKRAR.test(x)) return true; const k = upKok(x); return k.length > 0 && k.filter((w) => yasak.has(w)).length * 2 >= k.length; };
 const UP_TR_HARF = /[çğıöşüÇĞİÖŞÜ]/;
+/* #81 L-31: #80 T03/T05 planı "harf" ile düştü ama günlükte metin olmadığından (içerik yazılmaz) ASCII'ye katlanmış Türkçe mi İngilizce mi
+   bilinemedi. Yalnız tür kodu: en (≥2 İngilizce işlev/başlık sözcüğü), ascii_tr. Kural değişmedi: plan yine bütünüyle düşer. */
+const UP_EN_SOZ = /(?:^|[^\p{L}])(?:the|and|of|to|for|with|from|how|why|what|overview|introduction|conclusion|summary|key|analysis|impact|benefits|challenges|next|steps|case|study)(?![\p{L}])/giu;
+/* #81-R1 L-31: ASCII Türkçe başlıkta "case study", "pilot", "key" gibi alıntı sözcükler olabilir; Türkçe işaretleri (bağlaç + ASCII'ye katlanmış ek)
+   İngilizce işlev sözcüklerinden çoksa ya da eşitse "ascii_tr". Yalnız tanı: iki türde de plan düşer (ASCII başlık yazım istemine sızmasın). */
+const UP_TR_ASCII = /(?:^|[^\p{L}])(?:ve|ile|icin|bir|bu|olarak|nasil|neden|gecis|oneri\p{L}*|sonuc\p{L}*|asama\p{L}*|calisma\p{L}*|degerlendirme|\p{L}{3,}(?:lari|leri|larin|lerin|inin|unun|nin|nun|sinin|sunun|ları|leri|dan|den|tan|ten|daki|deki)|\p{L}{3,}(?:lik|luk|sel|sal))(?![\p{L}])/giu;
+const upHarfTur = (metin: string): string => { const en = (String(metin).match(UP_EN_SOZ) || []).length, tr = (String(metin).match(UP_TR_ASCII) || []).length; return en >= 2 && en > tr ? "en" : "ascii_tr"; };
 const upGirdi = (g: { topic: string; lang: string; nc: number; story: string; profil: Record<string, string> | null; ask: string; aspects: string[]; talimat: string }) => ({
   n: g.nc, dil: g.lang === "en" ? "en" : "tr", konu: upMaske(g.topic, 250), kurgu: upMaske(g.story, 200), amac: g.profil && UP_AMAC.includes(String(g.profil.amac)) ? g.profil.amac : null,
   kitle: g.profil && g.profil.kitle ? upMaske(g.profil.kitle, 30) : null, soru: upMaske(g.ask, 160), eksen: (g.aspects || []).slice(0, 6).map((x) => upMaske(x, 80)), not: upMaske(g.talimat, 300) });
@@ -1747,7 +1756,7 @@ const upGirdi = (g: { topic: string; lang: string; nc: number; story: string; pr
    yil (19xx/20xx), yuzde (%), sira (Phase/Step/Aşama/Bölüm n ya da "1."), diger. Kural değişmedi: plan yine bütünüyle düşer. */
 const upSayiTur = (b: string, izin: Set<string>): string => { const m = [...String(b).matchAll(/(%\s*)?(\d+(?:[.,]\d+)*)(\s*%)?/g)].find((x) => !izin.has(x[2])); if (!m) return "diger"; const n = m[2], once = String(b).slice(0, m.index);
   return m[1] || m[3] ? "yuzde" : /^(?:19|20)\d{2}$/.test(n) ? "yil" : /(?:phase|step|stage|part|wave|aşama|adım|bölüm|evre|faz)\s*$/i.test(once) || /^\s*$/.test(once) && /^\d+\.(?!\d)/.test(String(b).slice(m.index)) ? "sira" : "diger"; };
-const upDogrula = (ham: unknown, nc: number, g?: { girdi: string; not: string; dil: string }): { plan: any; neden: string | null; sayiTur?: string } => {
+const upDogrula = (ham: unknown, nc: number, g?: { girdi: string; not: string; dil: string }): { plan: any; neden: string | null; sayiTur?: string; harfTur?: string } => {
   let j: any = ham; if (typeof ham === "string") { try { j = JSON.parse(ham); } catch { return { plan: null, neden: "json" }; } }
   if (!j || typeof j !== "object" || Array.isArray(j) || Number(j.v) !== 1 || !Array.isArray(j.sira)) return { plan: null, neden: "sema" };
   if (j.sira.length !== nc) return { plan: null, neden: "sayim" };      /* asetat sayısı plana göre değişmez */
@@ -1765,7 +1774,7 @@ const upDogrula = (ham: unknown, nc: number, g?: { girdi: string; not: string; d
   const yasak = upYasakKok(g ? g.not : "");
   plan.kacin = kacinHam.filter((x: string) => upKacinUygun(x, yasak)); plan.kacinAtilan = kacinHam.length - plan.kacin.length;
   const metin = [plan.kitle, ...sira.map((x) => x.bolum), ...plan.kacin].join(" ");
-  if (g && g.dil === "tr" && UP_TR_HARF.test(g.girdi) && (metin.match(/\p{L}/gu) || []).length >= 40 && !UP_TR_HARF.test(metin)) return { plan: null, neden: "harf" };      /* ASCII'ye katlanmış Türkçe */
+  if (g && g.dil === "tr" && UP_TR_HARF.test(g.girdi) && (metin.match(/\p{L}/gu) || []).length >= 40 && !UP_TR_HARF.test(metin)) return { plan: null, neden: "harf", harfTur: upHarfTur(metin) };      /* ASCII'ye katlanmış Türkçe */
   return { plan, neden: null };
 };
 /* yazım istemine eklenen tek satır (USER INSTRUCTIONS'tan sonra); sayı/olgu yok, sıra numarası yalnız konum */
@@ -1775,8 +1784,8 @@ const upSatir = (p: any): string => "\nPLAN ADVICE (advisory only; USER INSTRUCT
 async function uretimPlan(g: { topic: string; lang: string; nc: number; story: string; profil: Record<string, string> | null; ask: string; aspects: string[]; talimat: string }, o: PlanOrtam): Promise<{ satir: string; ozet: any; log: any }> {
   if (String(o.env("SUNUM_PLAN_MODU") || "").trim().toLowerCase() !== "uretim") return { satir: "", ozet: null, log: null };      /* kapalı: iz yok */
   const m = aiModel("plan", o.env), fin = (durum: string, ek: any = {}) => {
-    const ozet = Object.assign({ mod: "uretim", durum, neden: null, sayiTur: null, enjekte: false, model: m.model, surum: null, ms: 0, tok: null, n: g.nc, sira: 0, kacinAtilan: 0 }, ek);
-    return { satir: ek.satir || "", ozet: Object.assign({}, ozet, { satir: undefined }), log: { ev: "plan", mod: "uretim", durum, neden: ozet.neden, sayi_tur: ozet.sayiTur, enjekte: ozet.enjekte, model: m.model, surum: ozet.surum, ms: ozet.ms,
+    const ozet = Object.assign({ mod: "uretim", durum, neden: null, sayiTur: null, harfTur: null, enjekte: false, model: m.model, surum: null, ms: 0, tok: null, n: g.nc, sira: 0, kacinAtilan: 0 }, ek);
+    return { satir: ek.satir || "", ozet: Object.assign({}, ozet, { satir: undefined }), log: { ev: "plan", mod: "uretim", durum, neden: ozet.neden, sayi_tur: ozet.sayiTur, harf_tur: ozet.harfTur, enjekte: ozet.enjekte, model: m.model, surum: ozet.surum, ms: ozet.ms,
       gir: ozet.tok ? ozet.tok.gir : null, cik: ozet.tok ? ozet.tok.cik : null, dusun: ozet.tok ? ozet.tok.dusun : null, n: g.nc, sira: ozet.sira, kacin_atilan: ozet.kacinAtilan || 0, uyusmaz: m.uyusmaz, yeniden_deneme: 0 } };
   };
   const key = String(o.env("GEMINI_API_KEY") || "").trim();
@@ -1788,7 +1797,7 @@ async function uretimPlan(g: { topic: string; lang: string; nc: number; story: s
   const ek = { ms: s.ms, tok: s.tok, surum: s.surum };
   if (s.durum !== "tamam") return fin(s.durum, ek);
   const gi = upGirdi(g), v = upDogrula(s.metin, g.nc, { girdi: [gi.konu, gi.not, gi.soru, gi.kurgu, ...gi.eksen].join(" "), not: gi.not, dil: gi.dil });
-  if (!v.plan) return fin("gecersiz", Object.assign({ neden: v.neden, sayiTur: v.sayiTur || null }, ek));
+  if (!v.plan) return fin("gecersiz", Object.assign({ neden: v.neden, sayiTur: v.sayiTur || null, harfTur: v.harfTur || null }, ek));
   return fin("tamam", Object.assign({ enjekte: true, sira: v.plan.sira.length, kacinAtilan: v.plan.kacinAtilan, satir: upSatir(v.plan) }, ek));
 }
 /* #74 son */
@@ -2545,12 +2554,13 @@ Rules:
 - Label every number exactly as the source does: a measured/realised value is not a forecast, a target is not a result, an estimate is not an official figure. Name who reported it (e.g. "TÜİK ölçümü", "ENAG hesaplaması", "TCMB tahmini").
 - Sources may be in another language; translate faithfully into ${L}, keep proper names and numbers unchanged.
 - Write ${nc} content slides (cover and closing are added separately): exactly ${nc} items in "slides". Every section the USER INSTRUCTIONS ask for gets its own slide before any optional one; never a filler slide to reach the count. Tone: ${tone}.
+- INTEGRITY: a requested section shows its content, not only a title. Plans and assumed costs stay planned, never done. A cited number matches the source's metric, population, unit, period and place. Rates with different denominators are not compared.
 ${niyet.kitle ? `- AUDIENCE: ${niyet.kitle}. Fit vocabulary, depth, examples and tone to this audience (it overrides "Tone" and the ACADEMIC DEPTH defaults where they differ); it never changes facts or numbers.\n` : ""}${UR_YOGUN[niyet.yogunluk] ? `- DENSITY (overrides the bullet counts and lengths below): ${UR_YOGUN[niyet.yogunluk]}.\n` : ""}- ${story} Follow the arc only as far as the sources support it: merge or skip a stage rather than invent content for it. Slide titles should make this arc visible. Every title is a specific claim or topic (never generic like "Giriş", "Introduction", "Genel Bakış"), unique, max 9 words.
 - COVERAGE: before writing, plan the deck so that it tells the whole story, as far as the sources allow: (1) what it is and the context/background, (2) the key people, organisations or actors by name, (3) how it happened or how it works — the chronology or mechanism, (4) the key numbers, (5) the results, impact or legacy. A deck that is only a list of numbers is a failure: at most 2 slides may be "stat" or "chart". Draw on at least 3 different sources when that many are given.
 - ANSWER THE TOPIC AS PHRASED: if the topic asks how, or for ways, methods, strategies or solutions, most body slides present those ways one by one (what it is, evidence from the sources, limits) — background data about the problem takes at most two slides. If the sources do not cover such ways, say so on the critical slide instead of filling the deck with background.
 - Never start a bullet with "Kaynak", "Kaynaklar", "Source(s)" or a website name, and never write a domain name (example.com) inside a bullet: state the fact itself; the numbered "src" field already carries the attribution. A year in front of a bullet is only for an event that happened in that year, never the publication year of the source.
 - The user message may give AUDIENCE EXPECTS and ASPECTS. They are the plan of the talk: the body is organised around the aspects, and each aspect the sources cover gets its own slide (or at least its own bullet) saying what it is, the evidence the sources give for it, and its limit or risk. They are NOT facts: say nothing about an aspect that the sources do not say, and leave out an aspect the sources do not cover (name the uncovered ones on the critical slide). Slides about background that the audience did not ask for (general data on the problem, what the government or central bank does when the topic asks what a person can do) take at most two slides.
-- Never put a source name in parentheses inside a bullet ("(NPR)", "(TCMB)") — sources are cited through "src" only. Never compute a number yourself (difference, ratio, total, average): every figure appears in a source exactly as written.
+- Never put a source name in parentheses inside a bullet ("(NPR)", "(TCMB)", "(Yılmaz et al., 2023)"; naming the reporting institution is fine) — sources are cited through "src" only. Never compute a number yourself (difference, ratio, total, average): every figure appears in a source exactly as written.
 - ACADEMIC DEPTH: this is a university seminar, not a fact sheet. As far as the sources allow, the deck contains (a) one slide that defines the key concepts and the scope, (b) at least one analysis slide that explains WHY — causes, mechanisms, drivers, (c) one comparison (kind "two" or "table") of periods, countries, methods or viewpoints, and (d) one critical slide: limitations, risks, open debates, or points where the sources disagree. That slide is about the subject itself (its costs, risks, disputed interpretations, unresolved questions); it never lists what the sources fail to provide ("data not provided in the sources"). The conclusion states implications ("what follows from this"), not a recap of numbers.
 - A bullet is an analytical statement, not a label: 12-22 words (max 150 characters) that give a claim together with its cause, mechanism, comparison or consequence, written as a full sentence. Never write a bare number with a two-word label as a bullet ("%5,7 güneş" is a failure). On analysis, concept and critical slides start each bullet with a 2-4 word key term and a colon ("Şebeke esnekliği: ...").
 - Every "list" slide has 3-4 bullets; never write a slide with a single bullet. Use "stat" only when you have exactly 3 numbers; a lone number belongs inside a bullet of another slide. Density follows the role: explanation and analysis slides carry 3-4 full bullets, while "quote", "stat" and "chart" slides stay short on purpose. One bullet is one idea: a point that needs two sentences becomes two bullets.
@@ -2567,7 +2577,6 @@ ${niyet.kitle ? `- AUDIENCE: ${niyet.kitle}. Fit vocabulary, depth, examples and
   Use at least 4 different layouts across the deck when the sources allow (a "two" or "table" comparison, a "time" chronology, a "stat" or "chart" with real numbers); never two "list" slides in a row unless the content is truly a list; at most half of the slides may be "list". Never invent a number, date or rating to fill a layout.
 - When sources disagree on a number, date or time, follow the institutional source (space agency, statistics office, museum, university, encyclopedia) over news or opinion sites, and give a clock time only together with the time zone the source itself states — never invent or translate a time-zone abbreviation; if the source gives none, give the date without the clock time.
 - Today is ${new Date().toISOString().slice(0, 10)}. Say which period every number refers to; if the newest data in the sources is more than a year old, the conclusion slide says up to which date the deck is current. Never present old data as the present situation.
-- Do not write academic citations such as "(Yılmaz et al., 2023)" inside bullets or labels; attribution is carried by "src". Naming the reporting institution ("TCMB raporu") is fine.
 - Titles and headings are fully in ${L}; translate foreign terms (e.g. "unorthodox policy" = "alışılmadık politika").
 - Do not repeat the same fact, advice or definition on two slides: each slide adds something new, and a method explained once (e.g. the Eisenhower matrix) is not explained again. The closing summary slide states conclusions in new words; it does not quote again a figure already shown on an earlier slide (\"18-20 °C\"). Notes never end with the same linking sentence on several slides. "stat" needs three values of comparable quantities with meaningful labels — never reuse one number under different labels, never use a label that is just a category and a unit ("Sabah: dakika"). "stat" values are quantities (amounts, percentages, durations), never calendar dates — dates belong on a "time" slide.
 - A "quote" slide's title says who said it and when; the title is never the quotation itself.

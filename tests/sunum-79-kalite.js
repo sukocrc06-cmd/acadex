@@ -1090,7 +1090,7 @@ test('L31a sayı türü kodu: yıl / yüzde / sıra / diğer; girdide birebir ge
   assert.equal(P('Fleet of 120 buses', I()), 'diger'); assert.equal(P('1.5 m depth limit', I()), 'diger', 'ondalık sıra sayılmaz');
   assert.equal(P('2024 göl verisi ve 3 senaryo', I('2024')), 'diger', 'girdideki yıl atlanır, sıradaki sayı sınıflanır');
   assert.match(srv, /return \{ plan: null, neden: "sayi", sayiTur: upSayiTur\(/, 'red dalı aynı: plan null');
-  assert.match(srv, /sayi_tur: ozet\.sayiTur, enjekte:/);
+  assert.match(srv, /sayi_tur: ozet\.sayiTur, (?:harf_tur: ozet\.harfTur, )?enjekte:/);      /* #81: harf_tur eki (sunum-81-plan A3 ayrıca sınar) */
 });
 test('L31-M mutasyon: yıl dalı kaldırılınca "2025–2030" diger olur', () => {
   const p = require('path'), os = require('os'), tmp = fs.mkdtempSync(p.join(os.tmpdir(), 'l31-')); fs.mkdirSync(p.join(tmp, 'x'));

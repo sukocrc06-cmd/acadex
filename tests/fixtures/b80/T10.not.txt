@@ -1,0 +1,9 @@
+District heating retrofit for a university campus: costs, emissions and phasing
+---
+Table (hypothetical planning data, not real campus figures; mixed units):
+| Year | Buildings | Heat demand (GWh) | Capex (€ m) |
+|---|---|---|---|
+| 2026 | 6 | 18.4 | 9.7 |
+| 2028 | 14 | 41.0 | 23.5 |
+| 2031 | 25 | 72.6 | 44.2 |
+Show the table and chart the three phases; do not chart heat demand and capex on the same axis. State emissions only from a cited source or as an explicitly labelled assumption; do not invent emission figures. Include a risk slide.

@@ -1,0 +1,7 @@
+Funnel table (synthetic example data, not real company figures):
+| Month | Visitors | Sign-ups | Paid |
+|---|---|---|---|
+| Jan 2025 | 1,204,500 | 96,360 | 7,230 |
+| Feb 2025 | 1,187,900 | 99,780 | 7,985 |
+| Mar 2025 | 1,262,300 | 108,560 | 8,940 |
+Show the table. Show visitor-to-paid conversion for all three months in a chart, with the formula visible: conversion = Paid ÷ Visitors × 100 (numerator Paid, denominator Visitors, not Sign-ups).

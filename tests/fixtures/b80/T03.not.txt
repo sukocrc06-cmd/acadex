@@ -1,0 +1,3 @@
+200 kişilik bir yazılım firmasında dört günlük çalışma haftası pilotu
+---
+Aşama 1, Aşama 2 ve Aşama 3 olarak üç fazlı yol haritası olsun. Tahmini maliyetler varsayımdır, kaynağı yoktur: pilot 3,2 milyon TL, yaygınlaştırma 4,1 milyon TL; bunları kaynağa atıflama. Rakip firma adı kullanma.

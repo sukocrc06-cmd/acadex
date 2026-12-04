@@ -1,0 +1,3825 @@
+{
+  "id": "mx78lpu9jknt",
+  "dbId": "1aff676f-2304-490a-a1d3-4c392f1e5717",
+  "title": "Karadeniz Kıyı Erozyonu (2010‑2024) ve Koruma Politikaları",
+  "slides": [
+    {
+      "id": "mx78mcsstnvq",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Karadeniz Kıyı Erozyonu (2010‑2024) ve Koruma Politikaları”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: 2010-2024 Erozyon Ölçümleri Zaman Çizelgesi, Kıyı Erozyonunu Önlemek İçin Politika Zaman Çizelgesi, Mevcut Koruma Politikası Uygulamaları, Alternatif Politika Seçenekleri ve Detayları. Sorular için sona zaman ayırdığını belirt.",
+      "els": [
+        {
+          "id": "mx78mcss4773",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 150,
+          "text": "Karadeniz Kıyı Erozyonu (2010‑2024) ve Koruma Politikaları",
+          "size": 60,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcssjxag",
+          "type": "mark",
+          "x": 80,
+          "y": 300,
+          "w": 300,
+          "h": 22,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcssg57k",
+          "type": "t",
+          "x": 80,
+          "y": 340,
+          "w": 800,
+          "h": 40,
+          "text": "Aralık 2026",
+          "size": 22,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczlcenu",
+          "type": "t",
+          "x": 80,
+          "y": 492,
+          "w": 800,
+          "h": 26,
+          "text": "Sentetik veri senaryosu · gerçek şirket veya müşteri verisi değildir",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ],
+      "imgq": {
+        "q": "Karadeniz kıyısında dalga kıran duvarı",
+        "entity": "Black Sea coast"
+      },
+      "gorsel": {
+        "q": "Karadeniz kıyısında dalga kıran duvarı",
+        "entity": "Black Sea coast",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78mczk7hhv",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Akışı tek nefeste anlat: 2010-2024 Erozyon Ölçümleri Zaman Çizelgesi, Kıyı Erozyonunu Önlemek İçin Politika Zaman Çizelgesi, Mevcut Koruma Politikası Uygulamaları, Alternatif Politika Seçenekleri ve Detayları ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+      "els": [
+        {
+          "id": "mx78mczkndyx",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Gündem",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkmhrq",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkjqj9",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "01",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkm6b5",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "2010-2024 Erozyon Ölçümleri Zaman Çizelgesi",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk6jx0",
+          "type": "rect",
+          "x": 70,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczk1qf3",
+          "type": "h",
+          "x": 70,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "02",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkn1g1",
+          "type": "t",
+          "x": 144,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Kıyı Erozyonunu Önlemek İçin Politika Zaman Çizelgesi",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkj7j7",
+          "type": "rect",
+          "x": 70,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczksd3t",
+          "type": "h",
+          "x": 70,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "03",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkmesy",
+          "type": "t",
+          "x": 144,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Mevcut Koruma Politikası Uygulamaları",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczko22c",
+          "type": "rect",
+          "x": 70,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczkhiuk",
+          "type": "h",
+          "x": 70,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "04",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk46jt",
+          "type": "t",
+          "x": 144,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Alternatif Politika Seçenekleri ve Detayları",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkkyc8",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "05",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkibjf",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Politika Maliyet Karşılaştırması",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk2jlh",
+          "type": "rect",
+          "x": 495,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczkvzcf",
+          "type": "h",
+          "x": 495,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "06",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkucdm",
+          "type": "t",
+          "x": 569,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Koru Duvarı ve Bariyer Maliyet Analizi",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk08wj",
+          "type": "rect",
+          "x": 495,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczk0vrr",
+          "type": "h",
+          "x": 495,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "07",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkqk2k",
+          "type": "t",
+          "x": 569,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Bütünleşik Kıyı Yönetim Planı Önerisi",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk88l2",
+          "type": "rect",
+          "x": 495,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczkl3no",
+          "type": "h",
+          "x": 495,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "08",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkrokt",
+          "type": "t",
+          "x": 569,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Gelecek Döneme Yönelik Politika Önerileri",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx78mcu6jyd5",
+      "lay": "time",
+      "bg": "clear",
+      "notes": "2010’te kıyı erozyonu verileri sınırlıydı, ancak 2014’te Karadeniz’in yaklaşık %19’u, yani 800 km’lik bir bölge, ciddi erozyon riski taşıyor olarak belirlendi. 2020’de AVESİS Üniversitesi’nin çalışması, erozyonun zamansal artışını gösterdi. 2024’te ise güncel ölçüm verisi eksik, literatürde bu boşluk devam ediyor. Bu veriler, kıyı koruma planlarının aciliyeti konusunda uyarıcı bir mesaj veriyor.",
+      "els": [
+        {
+          "id": "mx78mcu6blje",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "2010-2024 Erozyon Ölçümleri Zaman Çizelgesi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcu69oij",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcu6ai2u",
+          "type": "rect",
+          "x": 104,
+          "y": 166,
+          "w": 4,
+          "h": 275,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcu6g3oj",
+          "type": "ellipse",
+          "x": 94,
+          "y": 166,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcu6m06f",
+          "type": "t",
+          "x": 140,
+          "y": 162,
+          "w": 190,
+          "h": 73,
+          "text": "2010",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcu6e4i6",
+          "type": "t",
+          "x": 340,
+          "y": 162,
+          "w": 550,
+          "h": 73,
+          "text": "Kıyı erozyonu verileri sınırlı, bölgesel bazda eksik kayıt.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1lluq7912qzhml",
+              "text": "2010: Kıyı erozyonu verileri sınırlı, bölgesel bazda eksik kayıt.",
+              "h": "1rl9ntj5dw257",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wymxq2fvmx6lb",
+                  "pid": "pmt3rja1thhwku",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  },
+                  {
+                    "sid": "wymxq2fvmx6lb",
+                    "pid": "pmt3rja1thhwku"
+                  }
+                ],
+                "metinHash": "u7a4j1872hur",
+                "kaynakImza": "acsjbs3g308w",
+                "tarih": "2026-12-03T07:34:29.461Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcu60wca",
+          "type": "ellipse",
+          "x": 94,
+          "y": 251,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcu6j4vm",
+          "type": "t",
+          "x": 140,
+          "y": 247,
+          "w": 190,
+          "h": 73,
+          "text": "2014",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcu6iail",
+          "type": "t",
+          "x": 340,
+          "y": 247,
+          "w": 550,
+          "h": 73,
+          "text": "Karadeniz kıyılarının yaklaşık %19’u (800 km) ciddi erozyon riski taşıyor.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cbsol8v1biu2tp",
+              "text": "2014: Karadeniz kıyılarının yaklaşık %19’u (800 km) ciddi erozyon riski taşıyor.",
+              "h": "cg07b07dus32",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "deterministik",
+                "kod": "donem_yok",
+                "aciklama": "",
+                "kullanilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab",
+                    "iliski": "qualifies"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  }
+                ],
+                "metinHash": "1b63bqw1pflf3u",
+                "kaynakImza": "cgovf216ux8dg",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcu6kfa4",
+          "type": "ellipse",
+          "x": 94,
+          "y": 336,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcu6z6i0",
+          "type": "t",
+          "x": 140,
+          "y": 332,
+          "w": 190,
+          "h": 73,
+          "text": "2020",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcu6sbap",
+          "type": "t",
+          "x": 340,
+          "y": 332,
+          "w": 550,
+          "h": 73,
+          "text": "AVESİS Üniversitesi araştırması erozyonun zamansal artışını belgeledi.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1geukla1tl4792",
+              "text": "2020: AVESİS Üniversitesi araştırması erozyonun zamansal artışını belgeledi.",
+              "h": "1fqlg0dhf64f",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wymxq2fvmx6lb",
+                  "pid": "pmt3rja1thhwku",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wymxq2fvmx6lb",
+                    "pid": "pmt3rja1thhwku"
+                  }
+                ],
+                "metinHash": "w4ckmdmiony5",
+                "kaynakImza": "1h9kc1sf7dcv8",
+                "tarih": "2026-12-03T07:34:29.461Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcu66lko",
+          "type": "ellipse",
+          "x": 94,
+          "y": 421,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcu6qoac",
+          "type": "t",
+          "x": 140,
+          "y": 417,
+          "w": 190,
+          "h": 73,
+          "text": "2024",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcu6xmwo",
+          "type": "t",
+          "x": 340,
+          "y": 417,
+          "w": 550,
+          "h": 73,
+          "text": "Güncel ölçüm verisi bulunmamakta; literatürde boşluk devam ediyor. [4, 6]",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c9xq4t4gdfxj",
+              "text": "2024: Güncel ölçüm verisi bulunmamakta; literatürde boşluk devam ediyor.",
+              "h": "yowu9a1373922",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wymxq2fvmx6lb",
+                  "pid": "pmt3rja1thhwku",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  },
+                  {
+                    "sid": "wymxq2fvmx6lb",
+                    "pid": "pmt3rja1thhwku"
+                  }
+                ],
+                "metinHash": "9jpdqhj00wrl",
+                "kaynakImza": "acsjbs3g308w",
+                "tarih": "2026-12-03T07:34:29.461Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 1,
+      "src": [
+        "w43sn0srm6f1e",
+        "wymxq2fvmx6lb"
+      ]
+    },
+    {
+      "id": "mx78mcvdsl57",
+      "lay": "time",
+      "bg": "clear",
+      "notes": "",
+      "els": [
+        {
+          "id": "mx78mcvdqxp9",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Kıyı Erozyonunu Önlemek İçin Politika Zaman Çizelgesi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcvd6jf6",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcvdq8n2",
+          "type": "rect",
+          "x": 70,
+          "y": 322,
+          "w": 820,
+          "h": 4,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvd13sq",
+          "type": "rect",
+          "x": 170.5,
+          "y": 306,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvds944",
+          "type": "ellipse",
+          "x": 163.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcvdkqdg",
+          "type": "rect",
+          "x": 70,
+          "y": 152,
+          "w": 308,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvd0ffo",
+          "type": "t",
+          "x": 84,
+          "y": 164,
+          "w": 280,
+          "h": 30,
+          "text": "2010",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcvdeisw",
+          "type": "t",
+          "x": 84,
+          "y": 198,
+          "w": 280,
+          "h": 100,
+          "text": "İlk koruma önerileri Sinop’taki çalıştayda tartışıldı.",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c16z5t9a1o95gsy",
+              "text": "2010: İlk koruma önerileri Sinop’taki çalıştayda tartışıldı.",
+              "h": "19cpfdhb2tm6p",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w93sb8f1hvtdrh",
+                  "pid": "p112w2ehx25u81",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w93sb8f1hvtdrh",
+                    "pid": "p112w2ehx25u81"
+                  }
+                ],
+                "metinHash": "1r0i91rgygym7",
+                "kaynakImza": "1ujsyy21s3zu8w",
+                "tarih": "2026-12-03T07:34:29.462Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvdbsst",
+          "type": "rect",
+          "x": 375.5,
+          "y": 326,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvdroi5",
+          "type": "ellipse",
+          "x": 368.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcvdt1kz",
+          "type": "rect",
+          "x": 223.5,
+          "y": 342,
+          "w": 308,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78mcvdir3e",
+          "type": "t",
+          "x": 237.5,
+          "y": 354,
+          "w": 280,
+          "h": 30,
+          "text": "2018",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcvdx5m0",
+          "type": "t",
+          "x": 237.5,
+          "y": 388,
+          "w": 280,
+          "h": 100,
+          "text": "Entegre kıyı koruma çözümleri tanıtıldı.",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c13n2dsj1ki7avp",
+              "text": "2018: Entegre kıyı koruma çözümleri tanıtıldı.",
+              "h": "1pnhuum1x77f88",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "pmdeczomrs3mu",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "pmdeczomrs3mu"
+                  }
+                ],
+                "metinHash": "36xd5v1n3l8jf",
+                "kaynakImza": "11rjv7116f6r5z",
+                "tarih": "2026-12-03T07:34:29.462Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvd7a9d",
+          "type": "rect",
+          "x": 580.5,
+          "y": 306,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvdcqcm",
+          "type": "ellipse",
+          "x": 573.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcvdus85",
+          "type": "rect",
+          "x": 428.5,
+          "y": 152,
+          "w": 308,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78mcvdo7q0",
+          "type": "t",
+          "x": 442.5,
+          "y": 164,
+          "w": 280,
+          "h": 30,
+          "text": "2022",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcvd7s58",
+          "type": "t",
+          "x": 442.5,
+          "y": 198,
+          "w": 280,
+          "h": 100,
+          "text": "Maden Deresi’nde sahil koruma duvarı inşaatı fiilen başladı.",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Maden Deresi’nde sahil koruma duvarı inşaatı fiilen başladı."
+          ],
+          "why": {},
+          "iddia": [
+            {
+              "cid": "cdpchpwyv2wm4",
+              "text": "2022: Maden Deresi’nde sahil koruma duvarı inşaatı fiilen başladı.",
+              "h": "1founwp1ptlgwf",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14rxjg11heib9n",
+                  "pid": "p1ojzd5z1eoq7f",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Duvar inşaatının başladığı söyleniyor, yıl belirtilmemiş",
+                "kullanilan": [
+                  {
+                    "sid": "w14rxjg11heib9n",
+                    "pid": "p1ojzd5z1eoq7f",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w14rxjg11heib9n",
+                    "pid": "p1ojzd5z1eoq7f"
+                  }
+                ],
+                "metinHash": "4z3gz8109kuhq",
+                "kaynakImza": "1q52xx9107elrh",
+                "tarih": "2026-12-03T07:34:29.462Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvdx3ab",
+          "type": "rect",
+          "x": 785.5,
+          "y": 326,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvd2id8",
+          "type": "ellipse",
+          "x": 778.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78mcvdh64i",
+          "type": "rect",
+          "x": 582,
+          "y": 342,
+          "w": 308,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F4DDDA"
+        },
+        {
+          "id": "mx78mcvdwc8l",
+          "type": "t",
+          "x": 596,
+          "y": 354,
+          "w": 280,
+          "h": 30,
+          "text": "2024",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcvdirab",
+          "type": "t",
+          "x": 596,
+          "y": 388,
+          "w": 280,
+          "h": 100,
+          "text": "Kıyı yönetim planı taslağı hazırlanıyor; henüz uygulamaya konulmadı. [1, 2, 3]",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1q8viff7n4k9b",
+              "text": "2024: Kıyı yönetim planı taslağı hazırlanıyor; henüz uygulamaya konulmadı.",
+              "h": "mepwkr1w4xjux",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w93sb8f1hvtdrh",
+                  "pid": "p943nkd401xqt",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "p8ezvm715vlhbv",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w14rxjg11heib9n",
+                  "pid": "p1pngcpz1rb4swd",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w93sb8f1hvtdrh",
+                    "pid": "p943nkd401xqt"
+                  },
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p8ezvm715vlhbv"
+                  },
+                  {
+                    "sid": "w14rxjg11heib9n",
+                    "pid": "p1pngcpz1rb4swd"
+                  }
+                ],
+                "metinHash": "1qfegyhsjsrqj",
+                "kaynakImza": "13c5tqrdkp23t",
+                "tarih": "2026-12-03T07:34:29.462Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 4,
+      "src": [
+        "w93sb8f1hvtdrh",
+        "w14vfg3rr5s7p",
+        "w14rxjg11heib9n"
+      ]
+    },
+    {
+      "id": "mx78mcvd5zuy",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "",
+      "els": [
+        {
+          "id": "mx78mcvdkq2n",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Mevcut Koruma Politikası Uygulamaları",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcvd4o5j",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcvdpx0n",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78mcvd6lko",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Koru duvarı",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78mcvdhwqt",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvdr2ko",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Dalga enerjisini azaltarak kıyıyı stabilize eder.",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1cj0m1wdl4gp2",
+              "text": "Koru duvarı: Dalga enerjisini azaltarak kıyıyı stabilize eder.",
+              "h": "1gsq040300wge",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14rxjg11heib9n",
+                  "pid": "p1dm71anv02vnh",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "p15nnyp11mic4d5",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "p1kg8n0m159k9po",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w14rxjg11heib9n",
+                    "pid": "p1dm71anv02vnh"
+                  },
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p15nnyp11mic4d5"
+                  },
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "p1kg8n0m159k9po"
+                  }
+                ],
+                "metinHash": "spagfpe2pw6l",
+                "kaynakImza": "1dtdlu41ku4t90",
+                "tarih": "2026-12-03T07:34:29.462Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvdfdik",
+          "type": "rect",
+          "x": 282,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78mcvdpt9s",
+          "type": "t",
+          "x": 282,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Su geçirmez bariyer",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "c1fsal7oyoezle",
+              "text": "Su geçirmez bariyer: Hidrolik kuvvetlere dayanıklı yapısal çözüm.",
+              "h": "1sa7yp51is2779",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "p12tfgu912eonqn",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Bariyerin hidrolik kuvvetlere dayanıklı olduğu belirtiliyor",
+                "kullanilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p12tfgu912eonqn",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p12tfgu912eonqn"
+                  }
+                ],
+                "metinHash": "w0pwivyyqygh",
+                "kaynakImza": "eqzehto52w1p",
+                "tarih": "2026-12-03T07:34:29.463Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvdmpds",
+          "type": "rect",
+          "x": 282,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvd9yvl",
+          "type": "t",
+          "x": 282,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Hidrolik kuvvetlere dayanıklı yapısal çözüm.",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcvdjkuo",
+          "type": "rect",
+          "x": 494,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78mcvdqhu7",
+          "type": "t",
+          "x": 494,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Doğal bitki örtüsü",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cl87c2kmtuu",
+              "text": "Doğal bitki örtüsü: Toprak tutma ve erozyon önleme işlevi.",
+              "h": "9fld0mjdez5q",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "p10u77jtnl2gmn",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "p1hts3fa1qdhaaw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Bitki örtüsünün erozyonu önlediği ifade edilmiş",
+                "kullanilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p10u77jtnl2gmn",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p10u77jtnl2gmn"
+                  },
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "p1hts3fa1qdhaaw"
+                  }
+                ],
+                "metinHash": "jzkwme1puidzm",
+                "kaynakImza": "h8m74z5jllzl",
+                "tarih": "2026-12-03T07:34:29.463Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvdwggt",
+          "type": "rect",
+          "x": 494,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvdql7p",
+          "type": "t",
+          "x": 494,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Toprak tutma ve erozyon önleme işlevi.",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcvd3ayu",
+          "type": "rect",
+          "x": 706,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78mcvdqn9q",
+          "type": "t",
+          "x": 706,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Set ve gabion",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cw449wk1vhdjpu",
+              "text": "Set ve gabion: Dalga kırıcı ve akıntı direnci sağlayan yapılar.",
+              "h": "1151v8s1m9avek",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "pexiltbf227x9",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj gabionların dalga ve akıntıya karşı bariyer oluşturduğunu belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "pexiltbf227x9",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "pexiltbf227x9"
+                  }
+                ],
+                "metinHash": "16qlgwjbp2heh",
+                "kaynakImza": "1vzecm1afmc33",
+                "tarih": "2026-12-03T07:34:29.463Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcvd74uv",
+          "type": "rect",
+          "x": 706,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcvd2k1g",
+          "type": "t",
+          "x": 706,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Dalga kırıcı ve akıntı direnci sağlayan yapılar. [1, 3, 7]",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 7,
+      "src": [
+        "w14rxjg11heib9n",
+        "w14vfg3rr5s7p",
+        "wlllu61lk2pox"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78mcwreov4",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Entegre kıyı koruma, hidrolik ve ekolojik unsurları birleştirerek deniz ve kıyı altyapısını korur. Kumullar ve setler dalga enerjisini emerken, bitki örtüsü genişletme yerel türlerle erozyon kontrolü sağlar. Dalgalıklar ise yüzen veya sabit yapılarla dalga etkisini azaltır. Bu seçenekler, sürdürülebilir kıyı yönetimi için çeşitli stratejiler sunar.",
+      "els": [
+        {
+          "id": "mx78mcwrvql9",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Alternatif Politika Seçenekleri ve Detayları",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcwrty1y",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcwrdcu6",
+          "type": "rect",
+          "x": 70,
+          "y": 158,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcwryx3d",
+          "type": "icon",
+          "x": 88,
+          "y": 176,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "leaf"
+        },
+        {
+          "id": "mx78mcwrr129",
+          "type": "t",
+          "x": 140,
+          "y": 176,
+          "w": 314,
+          "h": 126,
+          "text": "Entegre kıyı koruma: Hidrolik ve ekolojik unsurları birleştiren sistem.",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1uyrj0dfmrxfl",
+              "text": "Entegre kıyı koruma: Hidrolik ve ekolojik unsurları birleştiren sistem.",
+              "h": "18lv4f8mkmb5y",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "pmdeczomrs3mu",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj entegre kıyı korumanın hidrolik ve çevresel unsurları birleştirdiğini söylüyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "pmdeczomrs3mu",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "pmdeczomrs3mu"
+                  }
+                ],
+                "metinHash": "1r2lser1fb7x2p",
+                "kaynakImza": "11rjv7116f6r5z",
+                "tarih": "2026-12-03T07:34:29.463Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcwrbpvw",
+          "type": "rect",
+          "x": 490,
+          "y": 158,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78mcwrdn3l",
+          "type": "icon",
+          "x": 508,
+          "y": 176,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "zap"
+        },
+        {
+          "id": "mx78mcwri19t",
+          "type": "t",
+          "x": 560,
+          "y": 176,
+          "w": 314,
+          "h": 126,
+          "text": "Kumullar ve setler: Dalga enerjisini emen doğal ve yapay unsurlar.",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "clnyzsef3y750",
+              "text": "Kumullar ve setler: Dalga enerjisini emen doğal ve yapay unsurlar.",
+              "h": "1n6n3eq18sal70",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "pp61k589bz8c2",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj kumulların dalga enerjisini emdiğini ve setlerin koruma sağladığını ifade ediyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "pp61k589bz8c2",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "pp61k589bz8c2"
+                  }
+                ],
+                "metinHash": "bcos0gw286l2",
+                "kaynakImza": "1mzxl8z1mf7o2j",
+                "tarih": "2026-12-03T07:34:29.464Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcwrzdro",
+          "type": "rect",
+          "x": 70,
+          "y": 330,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78mcwrij5j",
+          "type": "icon",
+          "x": 88,
+          "y": 348,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "check"
+        },
+        {
+          "id": "mx78mcwr951x",
+          "type": "t",
+          "x": 140,
+          "y": 348,
+          "w": 314,
+          "h": 126,
+          "text": "Bitki örtüsü genişletme: Yerel türlerle erozyon kontrolü.",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cfcdv2r1oyucp",
+              "text": "Bitki örtüsü genişletme: Yerel türlerle erozyon kontrolü.",
+              "h": "kcgnw41nptkpe",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "p10u77jtnl2gmn",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "p1hts3fa1qdhaaw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj bitki örtüsüyle erozyon kontrolünün desteklendiğini belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p10u77jtnl2gmn",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "p10u77jtnl2gmn"
+                  },
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "p1hts3fa1qdhaaw"
+                  }
+                ],
+                "metinHash": "oir83q1lnc2g6",
+                "kaynakImza": "h8m74z5jllzl",
+                "tarih": "2026-12-03T07:34:29.464Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcwrvmoi",
+          "type": "rect",
+          "x": 490,
+          "y": 330,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F4DDDA"
+        },
+        {
+          "id": "mx78mcwr7563",
+          "type": "icon",
+          "x": 508,
+          "y": 348,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "spark"
+        },
+        {
+          "id": "mx78mcwrtrir",
+          "type": "t",
+          "x": 560,
+          "y": 348,
+          "w": 314,
+          "h": 126,
+          "text": "Dalgalıklar: Yüzen veya sabit yapılarla dalga etkisini azaltma. [3, 7]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cvdf4xo1wsr1vm",
+              "text": "Dalgalıklar: Yüzen veya sabit yapılarla dalga etkisini azaltma.",
+              "h": "90ne3d13at6e9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w14vfg3rr5s7p",
+                  "pid": "pwzhiw1gbzek",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "pip517t1x7d1v9",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj dalgalıkların yüzen veya sabit yapılar olduğunu ve dalga etkisini azalttığını söylüyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "pip517t1x7d1v9",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w14vfg3rr5s7p",
+                    "pid": "pwzhiw1gbzek"
+                  },
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "pip517t1x7d1v9"
+                  }
+                ],
+                "metinHash": "efac7smcxins",
+                "kaynakImza": "yws88pswrb9h",
+                "tarih": "2026-12-03T07:34:29.464Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 4,
+      "src": [
+        "w14vfg3rr5s7p",
+        "wlllu61lk2pox"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78mcwsy7xc",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "Tablodaki üç politika arasındaki maliyet farkı, koru duvarının en düşük bütçeyi gerektirdiğini, su geçirmez bariyerin orta seviyede, doğal bitki örtüsünün ise en yüksek maliyeti temsil ettiğini gösteriyor. Bu dağılım, karar vericilerin bütçe kısıtlamalarıyla hangi yöntemi tercih edeceklerini değerlendirmesine yardımcı olur.",
+      "els": [
+        {
+          "id": "mx78mcwsrblf",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Politika Maliyet Karşılaştırması",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcwszl65",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcwsw8ew",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 340,
+          "text": "",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Politika",
+              "Maliyet (Milyon TL)"
+            ],
+            "rows": [
+              [
+                "Koru duvarı",
+                "45"
+              ],
+              [
+                "Su geçirmez bariyer",
+                "62"
+              ],
+              [
+                "Doğal bitki örtüsü",
+                "80"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "cn7ezq2ptrkdu",
+              "text": "Koru duvarı · 45",
+              "h": "15ruiff19lgoah",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "ra4j268bn3nw",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            },
+            {
+              "cid": "c1b4h6jkyqwu5a",
+              "text": "Su geçirmez bariyer · 62",
+              "h": "d386ys196ak7o",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1tffm7m2i0hbs",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            },
+            {
+              "cid": "c15j4mv71xiiait",
+              "text": "Doğal bitki örtüsü · 80",
+              "h": "1ekl0z112u00u5",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1uiqk371o77xvd",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mczlajks",
+          "type": "t",
+          "x": 70,
+          "y": 496,
+          "w": 820,
+          "h": 22,
+          "text": "Sentetik veri · kullanıcı senaryosu",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx78mcxi6b7q",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Listede yer alan rakamlar, koru duvarının 45 milyon TL, su geçirmez bariyerin 62 milyon TL ve doğal bitki örtüsünün 80 milyon TL maliyetle gerçekleştiğini özetliyor. Bu sayılar, her bir çözümün finansal yükünü net bir şekilde ortaya koyarak, maliyet etkinliği açısından karşılaştırma yapmamıza olanak tanıyor.",
+      "els": [
+        {
+          "id": "mx78mcxia2ab",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Koru Duvarı ve Bariyer Maliyet Analizi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcxi2s8c",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcximdow",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 264,
+          "h": 340,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcxit1pb",
+          "type": "icon",
+          "x": 77,
+          "y": 182,
+          "w": 48,
+          "h": 48,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "money"
+        },
+        {
+          "id": "mx78mcxi9lqs",
+          "type": "t",
+          "x": 86,
+          "y": 246,
+          "w": 231,
+          "h": 230,
+          "text": "45 Milyon TL — Koru duvarı maliyeti",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "warn": [
+            "45 Milyon TL — Koru duvarı maliyeti"
+          ],
+          "why": {
+            "45 Milyon TL — Koru duvarı maliyeti": "Kaynakta maliyet bilgisi yok"
+          },
+          "iddia": [
+            {
+              "cid": "clwg8ep1l5dgl9",
+              "text": "45 Milyon TL — Koru duvarı maliyeti",
+              "h": "1tyt3agt5yd7w",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "jlcb7bkdewwx",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcximjmd",
+          "type": "rect",
+          "x": 347,
+          "y": 156,
+          "w": 239,
+          "h": 163,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78mcxi770v",
+          "type": "icon",
+          "x": 353,
+          "y": 172,
+          "w": 28,
+          "h": 28,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "droplet"
+        },
+        {
+          "id": "mx78mcxikbpc",
+          "type": "t",
+          "x": 385,
+          "y": 168,
+          "w": 191,
+          "h": 139,
+          "text": "62 Milyon TL — Su geçirmez bariyer maliyeti",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "62 Milyon TL — Su geçirmez bariyer maliyeti"
+          ],
+          "why": {
+            "62 Milyon TL — Su geçirmez bariyer maliyeti": "Kaynakta maliyet verisi yok"
+          },
+          "iddia": [
+            {
+              "cid": "cipwb8w11jkipk",
+              "text": "62 Milyon TL — Su geçirmez bariyer maliyeti",
+              "h": "1ix7wetbk2vqf",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "2iltgf17ublwj",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcxint8d",
+          "type": "rect",
+          "x": 347,
+          "y": 333,
+          "w": 239,
+          "h": 163,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78mcxic6ay",
+          "type": "icon",
+          "x": 353,
+          "y": 349,
+          "w": 28,
+          "h": 28,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "leaf"
+        },
+        {
+          "id": "mx78mcxi3aw7",
+          "type": "t",
+          "x": 385,
+          "y": 345,
+          "w": 191,
+          "h": 139,
+          "text": "80 Milyon TL — Doğal bitki örtüsü maliyeti",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "80 Milyon TL — Doğal bitki örtüsü maliyeti"
+          ],
+          "why": {
+            "80 Milyon TL — Doğal bitki örtüsü maliyeti": "Kaynakta maliyet bilgisi yok"
+          },
+          "iddia": [
+            {
+              "cid": "c16rnatn1356fjv",
+              "text": "80 Milyon TL — Doğal bitki örtüsü maliyeti",
+              "h": "1crkg9c1o1seq8",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1cq43uy10j7bdc",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mf6gp6qe",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1768058238252-c6d77cea4ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8Y29hc3RhbCUyMGRlZmVuc2UlMjB3YWxsJTIwY29uc3RydWN0aW9ufGVufDF8MHx8fDE3OTYyODMxNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Construction of a breakwater with concrete blocks and crane",
+          "credit": "Gabriele Romano",
+          "creditUrl": "https://unsplash.com/photos/construction-of-a-breakwater-with-concrete-blocks-and-crane-YYCR7xXqxZU?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78mf6ga09q",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "YYCR7xXqxZU",
+            "sayfa": "https://unsplash.com/photos/construction-of-a-breakwater-with-concrete-blocks-and-crane-YYCR7xXqxZU?utm_source=acadex&utm_medium=referral",
+            "yazar": "Gabriele Romano",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 6000,
+            "h": 4000
+          }
+        },
+        {
+          "id": "mx78mf6ga09q",
+          "type": "t",
+          "x": 610,
+          "y": 364,
+          "w": 300,
+          "h": 22,
+          "text": "Fotoğraf: Gabriele Romano / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 11,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.49
+      }
+    },
+    {
+      "id": "mx78mcykt9v3",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "",
+      "els": [
+        {
+          "id": "mx78mcyk9cop",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Bütünleşik Kıyı Yönetim Planı Önerisi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcykshn3",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcykexr8",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 80,
+          "h": 75,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcyk23md",
+          "type": "t",
+          "x": 160,
+          "y": 164,
+          "w": 730,
+          "h": 67,
+          "text": "Çoklu yapı kombinasyonu: Duvar, set ve bitki örtüsü entegrasyonu.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1lliijombz8e0",
+              "text": "Çoklu yapı kombinasyonu: Duvar, set ve bitki örtüsü entegrasyonu.",
+              "h": "vdzbjqpoviyk",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w93sb8f1hvtdrh",
+                  "pid": "p4la02v9w5xx",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wymxq2fvmx6lb",
+                  "pid": "pmt3rja1thhwku",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wjuvvl0sdefp4",
+                  "pid": "prayhfu1f4z2bq",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w93sb8f1hvtdrh",
+                    "pid": "p4la02v9w5xx"
+                  },
+                  {
+                    "sid": "wymxq2fvmx6lb",
+                    "pid": "pmt3rja1thhwku"
+                  },
+                  {
+                    "sid": "wjuvvl0sdefp4",
+                    "pid": "prayhfu1f4z2bq"
+                  }
+                ],
+                "metinHash": "15kz1ui19bhok4",
+                "kaynakImza": "na4x5b13m3fzb",
+                "tarih": "2026-12-03T07:34:29.465Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcykiqq9",
+          "type": "rect",
+          "x": 160,
+          "y": 237,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcyk2pyn",
+          "type": "h",
+          "x": 70,
+          "y": 245,
+          "w": 80,
+          "h": 75,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcyk9flt",
+          "type": "t",
+          "x": 160,
+          "y": 249,
+          "w": 730,
+          "h": 67,
+          "text": "Yerel yönetim ve merkezi kurum iş birliği: Sinop örneği gibi platformlar.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cj7vppa1fd6lk0",
+              "text": "Yerel yönetim ve merkezi kurum iş birliği: Sinop örneği gibi platformlar.",
+              "h": "e5a437jovhzh",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w93sb8f1hvtdrh",
+                  "pid": "p943nkd401xqt",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj Sinop'ta merkezi‑yerel iş birliği platformlarından bahsediyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w93sb8f1hvtdrh",
+                    "pid": "p943nkd401xqt",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w93sb8f1hvtdrh",
+                    "pid": "p943nkd401xqt"
+                  }
+                ],
+                "metinHash": "kqu2cmpgkpii",
+                "kaynakImza": "zotzwm18hgj4s",
+                "tarih": "2026-12-03T07:34:29.465Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcykpnlo",
+          "type": "rect",
+          "x": 160,
+          "y": 322,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcyk9pu5",
+          "type": "h",
+          "x": 70,
+          "y": 330,
+          "w": 80,
+          "h": 75,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcykjpp6",
+          "type": "t",
+          "x": 160,
+          "y": 334,
+          "w": 730,
+          "h": 67,
+          "text": "Uzun vadeli izleme ve veri toplama: AVESİS gibi akademik iş birliği.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cfu42jwb497ba",
+              "text": "Uzun vadeli izleme ve veri toplama: AVESİS gibi akademik iş birliği.",
+              "h": "160jzu4m39514",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wymxq2fvmx6lb",
+                  "pid": "pmt3rja1thhwku",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj AVESİS'in kıyı erozyonu izleme çalışması olduğunu belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wymxq2fvmx6lb",
+                    "pid": "pmt3rja1thhwku",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wymxq2fvmx6lb",
+                    "pid": "pmt3rja1thhwku"
+                  }
+                ],
+                "metinHash": "1sdadgavncs3g",
+                "kaynakImza": "1h9kc1sf7dcv8",
+                "tarih": "2026-12-03T07:34:29.465Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mcykhpa1",
+          "type": "rect",
+          "x": 160,
+          "y": 407,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mcykquvz",
+          "type": "h",
+          "x": 70,
+          "y": 415,
+          "w": 80,
+          "h": 75,
+          "text": "04",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mcykfid0",
+          "type": "t",
+          "x": 160,
+          "y": 419,
+          "w": 730,
+          "h": 67,
+          "text": "Finansman modeli: Kamu-özel ortaklıkları ve turizm gelirleri entegrasyonu. [2, 5, 6]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1w73fthe80qpx",
+              "text": "Finansman modeli: Kamu-özel ortaklıkları ve turizm gelirleri entegrasyonu.",
+              "h": "1xfugdw5mkkjk",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wjuvvl0sdefp4",
+                  "pid": "p1fwisqs19rmws2",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wjuvvl0sdefp4",
+                    "pid": "p1fwisqs19rmws2"
+                  }
+                ],
+                "metinHash": "7roenc53ua3s",
+                "kaynakImza": "16yj6xbo71pa5",
+                "tarih": "2026-12-03T07:34:29.465Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 2,
+      "src": [
+        "w93sb8f1hvtdrh",
+        "wymxq2fvmx6lb",
+        "wjuvvl0sdefp4"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:aday-yok"
+      }
+    },
+    {
+      "id": "mx78mczkqels",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "",
+      "els": [
+        {
+          "id": "mx78mczkeo3s",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Gelecek Döneme Yönelik Politika Önerileri",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkm9qf",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkqzq1",
+          "type": "rect",
+          "x": 70,
+          "y": 170,
+          "w": 190,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78mczkew0m",
+          "type": "h",
+          "x": 88,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk53lr",
+          "type": "t",
+          "x": 88,
+          "y": 244,
+          "w": 154,
+          "h": 192,
+          "text": "İklim değişikliği senaryolarına göre esnek yapı tasarımları geliştirme.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1qajyfdnk54qh",
+              "text": "İklim değişikliği senaryolarına göre esnek yapı tasarımları geliştirme.",
+              "h": "ug81jt3atll",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "p1jytjgn1qvess7",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  },
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "p1jytjgn1qvess7"
+                  }
+                ],
+                "metinHash": "13cqi0l1rsj8uh",
+                "kaynakImza": "heu3ei1ahr2i4",
+                "tarih": "2026-12-03T07:34:29.466Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mczkxtt2",
+          "type": "rect",
+          "x": 280,
+          "y": 170,
+          "w": 190,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78mczk0mri",
+          "type": "h",
+          "x": 298,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk05u1",
+          "type": "t",
+          "x": 298,
+          "y": 244,
+          "w": 154,
+          "h": 192,
+          "text": "Doğal bitki örtüsü restorasyonu için yerel topluluk katılımı artırma.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1b9xay81ghuc26",
+              "text": "Doğal bitki örtüsü restorasyonu için yerel topluluk katılımı artırma.",
+              "h": "bcygsy16ogwie",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wlllu61lk2pox",
+                  "pid": "p1hts3fa1qdhaaw",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  },
+                  {
+                    "sid": "wlllu61lk2pox",
+                    "pid": "p1hts3fa1qdhaaw"
+                  }
+                ],
+                "metinHash": "1dwe1nq15g2n0a",
+                "kaynakImza": "57lh7lyrdx9",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mczka590",
+          "type": "rect",
+          "x": 490,
+          "y": 170,
+          "w": 190,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78mczkjkbj",
+          "type": "h",
+          "x": 508,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkfrvj",
+          "type": "t",
+          "x": 508,
+          "y": 244,
+          "w": 154,
+          "h": 192,
+          "text": "Maliyet-etkin su geçirmez bariyer teknolojilerinin pilot uygulamaları.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cz32am1w8xuhz",
+              "text": "Maliyet-etkin su geçirmez bariyer teknolojilerinin pilot uygulamaları.",
+              "h": "c4mg1xfzm28t",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  }
+                ],
+                "metinHash": "wss7431ckue0j",
+                "kaynakImza": "cgovf216ux8dg",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78mczk7m3z",
+          "type": "rect",
+          "x": 700,
+          "y": 170,
+          "w": 190,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F4DDDA"
+        },
+        {
+          "id": "mx78mczket8s",
+          "type": "h",
+          "x": 718,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "04",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk9aml",
+          "type": "t",
+          "x": 718,
+          "y": 244,
+          "w": 154,
+          "h": 192,
+          "text": "Kıyı erozyonu izleme sistemleriyle erken uyarı mekanizması kurma. [4, 7]",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cbqpf5211qwfzg",
+              "text": "Kıyı erozyonu izleme sistemleriyle erken uyarı mekanizması kurma.",
+              "h": "16udikf6qj3gd",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w43sn0srm6f1e",
+                  "pid": "prbbzjl12z4nab",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w43sn0srm6f1e",
+                    "pid": "prbbzjl12z4nab"
+                  }
+                ],
+                "metinHash": "bqzdrc1mq2ypu",
+                "kaynakImza": "cgovf216ux8dg",
+                "tarih": "2026-12-03T07:34:23.290Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 1,
+      "src": [
+        "w43sn0srm6f1e",
+        "wlllu61lk2pox"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78mczkazt5",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Listeyi sesli okuma. Bu destedeki sayısal veriler kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler. İsteyenle bağlantıları paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+      "els": [
+        {
+          "id": "mx78mczkgns1",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Kaynakça",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkcb0e",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkcs4n",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] trthaber.com. (t.y.). Sakarya'da kıyı erozyonu. Erişim tarihi: 3 Aralık 2026. https://www.trthaber.com/foto-galeri/sakaryada-kiyi-erozyonu/76454.html\n[2] tbb.gov.tr. (t.y.). KIYI KENTLERİNİN ORTAK SORUNLARI SİNOP’TA ELE ALINDI. Erişim tarihi: 3 Aralık 2026. https://www.tbb.gov.tr/tr/haberler/kiyi-kentlerinin-ortak-sorunlari-sinopta-ele-alindi\n[3] maccaferri.com.tr. (t.y.). HomePage. Erişim tarihi: 3 Aralık 2026. https://maccaferri.com.tr/kiyi-koruma-deniz-yapilarinin-boru-hatlarinin-korunmasi\n[4] search.trdizin.gov.tr. (t.y.). Karadeniz kıyıları boyunca fırtına karakteristiklerinde ve k. Erişim tarihi: 3 Aralık 2026. https://search.trdizin.gov.tr/en/yayin/detay/619422/karadeniz-kiyilari-boyunca-firtina-karakteristiklerinde-ve-kiyi-erozyonunda-iklim-degisikligi-kaynakli-etkiler-yonetim-ve-uyum\n[5] kalkinmakutuphanesi.gov.tr. (2025). TR82 BÖLGESİ TURİZM MASTER PLANI. Erişim tarihi: 3 Aralık 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/20250701_tr82_bolgesi_turizm_master_plani_dijital_yayin-1.pdf\n[6] avesis.istanbul.edu.tr. (t.y.). Batı Karadeniz Bölgesi Karasu Sahil Kesiminde Kıyı Erozyonu'nun .... Erişim tarihi: 3 Aralık 2026. https://avesis.istanbul.edu.tr/yayin/55819e88-8505-4c8d-bcc4-1588e9f49a28/bati-karadeniz-bolgesi-karasu-sahil-kesiminde-kiyi-erozyonunun-zamansal-analizi\n[7] gulerpalplans.com. (t.y.). Kıyı ve Nehir Koruma Sistemleri. Erişim tarihi: 3 Aralık 2026. https://gulerpalplans.com/kiyi-ve-nehir-koruma-sistemleri",
+          "size": 13,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx78mczk1vct",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: İklim değişikliği senaryolarına göre esnek yapı tasarımları…, Doğal bitki örtüsü restorasyonu için yerel topluluk…, Maliyet-etkin su geçirmez bariyer teknolojilerinin pilot uygulamaları. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+      "els": [
+        {
+          "id": "mx78mczkhzm1",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Teşekkürler",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78mczkgst5",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78mczk0a1f",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Sorular?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "rv-simple",
+    "ad": "Yalın",
+    "src": "reveal.js · simple (MIT)",
+    "def": {
+      "id": "rv-simple",
+      "ad": "Yalın",
+      "bg": "#FFFFFF",
+      "ink": "#000000",
+      "head": "#000000",
+      "acc": "#00008B",
+      "accs": [
+        "#00008B",
+        "#1E8A55",
+        "#C88A1C",
+        "#C9483B"
+      ],
+      "hf": "News Cycle",
+      "bf": "Lato",
+      "src": "reveal.js · simple (MIT)",
+      "bic": {
+        "dz": "cerceve",
+        "kutu": "cizgi",
+        "r": 0
+      }
+    },
+    "bic": {
+      "dz": "cerceve",
+      "kutu": "cizgi",
+      "r": 0
+    },
+    "dark": false,
+    "ink": "#000000",
+    "head": "#000000",
+    "acc": "#00008B",
+    "hf": "News Cycle",
+    "bf": "Lato",
+    "soft": "#5C5C5C",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#FFFFFF",
+      "blue": "#E8E8F5",
+      "navy": "#000013"
+    },
+    "tint": [
+      "#D4D4EB",
+      "#D9EBE2",
+      "#F6EBD8",
+      "#F6E0DE"
+    ]
+  },
+  "temaProfil": "kamu",
+  "lang": "tr",
+  "kaynaklar": [
+    {
+      "sid": "w14rxjg11heib9n",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Sakarya'da kıyı erozyonu",
+      "url": "https://www.trthaber.com/foto-galeri/sakaryada-kiyi-erozyonu/76454.html",
+      "site": "trthaber.com",
+      "tarih": "",
+      "apa": "trthaber.com. (t.y.). Sakarya'da kıyı erozyonu. Erişim tarihi: 3 Aralık 2026. https://www.trthaber.com/foto-galeri/sakaryada-kiyi-erozyonu/76454.html",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "trusted_known",
+        "tur": "haber",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "wfmu8b1v96b8d"
+      },
+      "parca": [
+        {
+          "pid": "p1ojzd5z1eoq7f",
+          "metin": "konuştu. Kır, çalışmalara değinerek, \"Yaklaşık 13-14 yıllık bir proje olan sahil koruma duvarı çalışmasının 2 yıldır takipçisi olduk. Şu an Maden Deresi`nin Karadeniz`le birleştiği yerde mendirek çalışması ve sahil koruma duvarı inşaatına fiilen başlandı.\" ifadesini kullandı. Antalya’da 30 dakikada",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1pngcpz1rb4swd",
+          "metin": "Title: Sakarya'da kıyı erozyonu | TRT Haber Foto Galeri\nÇok Bulutlu   16.1ºC    Ankara. + *-*  Gizlilik Politikası ve Aydınlatma Metni. Next Sosyal   Facebook   Twitter   LinkedIn   Telegram   WhatsApp   E-Posta. # Sakarya'da kıyı erozyonu. Sakarya'nın Karasu ilçesinde kıyı erozyonunun etkili olduğu",
+          "yer": null,
+          "tur": "snippet"
+        },
+        {
+          "pid": "p1dm71anv02vnh",
+          "metin": "geldi. Buraya bir tedbir alınması da gerekiyordu.\" diye konuştu. Kır, çalışmalara değinerek, \"Yaklaşık 13-14 yıllık bir proje olan sahil koruma duvarı çalışmasının 2 yıldır takipçisi olduk. Şu an Maden Deresi`nin Karadeniz`le birleştiği yerde mendirek çalışması ve sahil koruma duvarı inşaatına",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w93sb8f1hvtdrh",
+      "n": 2,
+      "tur": "web",
+      "baslik": "KIYI KENTLERİNİN ORTAK SORUNLARI SİNOP’TA ELE ALINDI",
+      "url": "https://www.tbb.gov.tr/tr/haberler/kiyi-kentlerinin-ortak-sorunlari-sinopta-ele-alindi",
+      "site": "tbb.gov.tr",
+      "tarih": "",
+      "apa": "tbb.gov.tr. (t.y.). KIYI KENTLERİNİN ORTAK SORUNLARI SİNOP’TA ELE ALINDI. Erişim tarihi: 3 Aralık 2026. https://www.tbb.gov.tr/tr/haberler/kiyi-kentlerinin-ortak-sorunlari-sinopta-ele-alindi",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1mx0w2v8aytq7"
+      },
+      "parca": [
+        {
+          "pid": "p112w2ehx25u81",
+          "metin": "Belediye Başkanı Metin Gürbüz ile TBB Genel Sekreter Yardımcısı Dr. Şengül Altan Arslan’ın açılışını yaptığı çalıştayda kıyıya erişim, çevresel koruma, iklim değişikliği ve afet riskleri, kıyı planlaması, merkezi-yerel yönetim ilişkileri, balıkçılık, turizm ve kıyı ekonomisine ilişkin görüş",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p943nkd401xqt",
+          "metin": "Altan Arslan’ın açılışını yaptığı çalıştayda kıyıya erişim, çevresel koruma, iklim değişikliği ve afet riskleri, kıyı planlaması, merkezi-yerel yönetim ilişkileri, balıkçılık, turizm ve kıyı ekonomisine ilişkin görüş önerilerinde bulunuldu. **Gürbüz: “Doğal kaynaklarımızı ve kültürel mirasımızı",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p4la02v9w5xx",
+          "metin": "Title: KIYI KENTLERİNİN ORTAK SORUNLARI SİNOP’TA ELE ALINDI | Türkiye Belediyeler Birliği\n**Türkiye Belediyeler Birliği (TBB) Kıyı Kentleri Komisyonu tarafından yürütülen bölgesel toplantılar kapsamında Batı Karadeniz Bölgesi kıyı belediyeleri Sinop’ta bir araya geldi. Sinop Belediyesinin ev",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "w14vfg3rr5s7p",
+      "n": 3,
+      "tur": "web",
+      "baslik": "HomePage",
+      "url": "https://maccaferri.com.tr/kiyi-koruma-deniz-yapilarinin-boru-hatlarinin-korunmasi",
+      "site": "maccaferri.com.tr",
+      "tarih": "",
+      "apa": "maccaferri.com.tr. (t.y.). HomePage. Erişim tarihi: 3 Aralık 2026. https://maccaferri.com.tr/kiyi-koruma-deniz-yapilarinin-boru-hatlarinin-korunmasi",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1vqwdnahack18"
+      },
+      "parca": [
+        {
+          "pid": "pmdeczomrs3mu",
+          "metin": "![Kazıklı Dolgular](https://ik.imagekit.io/te2aq7vqx/website/solutions/basal-reinforcement/tr:w-720/piled-embankments.jpg)\n\nEntegre kıyı koruma çözümleri, deniz ve kıyı altyapısını hidrolik kuvvetlerden ve erozyondan korur; dayanıklılık, çevresel uyum ve uzun vadeli performans",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p12tfgu912eonqn",
+          "metin": "Entegre kıyı koruma çözümleri, deniz ve kıyı altyapısını hidrolik kuvvetlerden ve erozyondan korur; dayanıklılık, çevresel uyum ve uzun vadeli performans sağlar.\n\n[daha fazla gör](#)\n\n![Dalgakıranlar ve",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p10u77jtnl2gmn",
+          "metin": "Erozyon kontrol çözümleri, hassas toprakları stabilize eder, yüzey bozulmasını önler ve bitki örtüsü gelişimini destekler, böylece altyapıyı korur ve uzun vadeli çevresel istikrarı sağlar.\n\n[daha fazla gör](#)\n\n![Şev",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p8ezvm715vlhbv",
+          "metin": "ve düzenli depolama sahalarının performansını optimize ederek, çevresel ve yasal gereklilikleri karşılarken atık ve kontamine alanların güvenli yönetimini destekler.\n\n[daha fazla gör](#)",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p15nnyp11mic4d5",
+          "metin": "Gelişmiş akuakültür ağ sistemleri, yapısal stabiliteyi artırarak, bakımı azaltarak ve maruz kalan ortamlarda stoğu koruyarak balık yetiştiriciliğinin verimliliğini ve dayanıklılığını artırır ve gıda üretimini destekler.\n\n[daha",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pwzhiw1gbzek",
+          "metin": "Erozyon Kontrolü\n\nErozyon kontrol çözümleri, hassas toprakları stabilize eder, yüzey bozulmasını önler ve bitki örtüsü gelişimini destekler, böylece altyapıyı korur ve uzun vadeli çevresel istikrarı sağlar.\n\nŞev Koruma\n\nŞev Koruma\n\nToprak Kaplama Uygulamaları\n\nToprak Kaplama Uygulamaları\n\nÇit ve Tel",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "w43sn0srm6f1e",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Karadeniz kıyıları boyunca fırtına karakteristiklerinde ve k",
+      "url": "https://search.trdizin.gov.tr/en/yayin/detay/619422/karadeniz-kiyilari-boyunca-firtina-karakteristiklerinde-ve-kiyi-erozyonunda-iklim-degisikligi-kaynakli-etkiler-yonetim-ve-uyum",
+      "site": "search.trdizin.gov.tr",
+      "tarih": "",
+      "apa": "search.trdizin.gov.tr. (t.y.). Karadeniz kıyıları boyunca fırtına karakteristiklerinde ve k. Erişim tarihi: 3 Aralık 2026. https://search.trdizin.gov.tr/en/yayin/detay/619422/karadeniz-kiyilari-boyunca-firtina-karakteristiklerinde-ve-kiyi-erozyonunda-iklim-degisikligi-kaynakli-etkiler-yonetim-ve-uyum",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "4vh4dh1w2h7yt"
+      },
+      "parca": [
+        {
+          "pid": "prbbzjl12z4nab",
+          "metin": "Karadeniz kıyılarının yaklaşık %19'una tekabül eden 800 km'lik kısmında ciddi bir erozyon sorunu yaşandığını göstermiştir. Erozyon ve taşkın risklerine karşı",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wjuvvl0sdefp4",
+      "n": 5,
+      "tur": "web",
+      "baslik": "TR82 BÖLGESİ TURİZM MASTER PLANI",
+      "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/20250701_tr82_bolgesi_turizm_master_plani_dijital_yayin-1.pdf",
+      "site": "kalkinmakutuphanesi.gov.tr",
+      "tarih": "2025",
+      "apa": "kalkinmakutuphanesi.gov.tr. (2025). TR82 BÖLGESİ TURİZM MASTER PLANI. Erişim tarihi: 3 Aralık 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/20250701tr82bolgesiturizmmasterplanidijitalyayin-1.pdf",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": 2025,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "1h647kq171x75o"
+      },
+      "parca": [
+        {
+          "pid": "p1fwisqs19rmws2",
+          "metin": "61 McKinsey 7S ve Porter Değer Zinciri Modelleri Entegrasyonu ............................................... 62 6.2.1. McKinsey 7S Modeli’nin TR82 Bölgesi Turizm Değer Zinciri ile Entegrasyonu ............... 62 6.2.2. Porter Değer Zinciri Modeli’nin TR82 Bölgesi’nde Uygulanması",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "prayhfu1f4z2bq",
+          "metin": "61 McKinsey 7S ve Porter Değer Zinciri Modelleri Entegrasyonu ............................................... 62 6.2.1. McKinsey 7S Modeli’nin TR82 Bölgesi Turizm Değer Zinciri ile Entegrasyonu",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wymxq2fvmx6lb",
+      "n": 6,
+      "tur": "web",
+      "baslik": "Batı Karadeniz Bölgesi Karasu Sahil Kesiminde Kıyı Erozyonu'nun ...",
+      "url": "https://avesis.istanbul.edu.tr/yayin/55819e88-8505-4c8d-bcc4-1588e9f49a28/bati-karadeniz-bolgesi-karasu-sahil-kesiminde-kiyi-erozyonunun-zamansal-analizi",
+      "site": "avesis.istanbul.edu.tr",
+      "tarih": "",
+      "apa": "avesis.istanbul.edu.tr. (t.y.). Batı Karadeniz Bölgesi Karasu Sahil Kesiminde Kıyı Erozyonu'nun .... Erişim tarihi: 3 Aralık 2026. https://avesis.istanbul.edu.tr/yayin/55819e88-8505-4c8d-bcc4-1588e9f49a28/bati-karadeniz-bolgesi-karasu-sahil-kesiminde-kiyi-erozyonunun-zamansal-analizi",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic_site",
+        "tur": "akademik_kurum",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "bfegkpjx4pxl"
+      },
+      "parca": [
+        {
+          "pid": "pmt3rja1thhwku",
+          "metin": "Karadeniz Bölgesi Karasu Sahil Kesiminde Kıyı Erozyonu'nun Zamansal Analizi | AVESİS İstanbul Üniversitesi Akademik Veri Yönetim Sistemi Araştırmacı … 10",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wlllu61lk2pox",
+      "n": 7,
+      "tur": "web",
+      "baslik": "Kıyı ve Nehir Koruma Sistemleri",
+      "url": "https://gulerpalplans.com/kiyi-ve-nehir-koruma-sistemleri",
+      "site": "gulerpalplans.com",
+      "tarih": "",
+      "apa": "gulerpalplans.com. (t.y.). Kıyı ve Nehir Koruma Sistemleri. Erişim tarihi: 3 Aralık 2026. https://gulerpalplans.com/kiyi-ve-nehir-koruma-sistemleri",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "uzqars23xk9u"
+      },
+      "parca": [
+        {
+          "pid": "p1hts3fa1qdhaaw",
+          "metin": "önlemek ve kıyı ve nehir kenarlarındaki yaşam alanlarını korumak için kullanılır. **Kıyı ve nehir koruma sistemlerinin türleri:**. + **Bitki örtüsü:** Kıyı şeridinde yetişen bitkiler, toprağı erozyondan korumaya yardımcı olur. + **Kumullar:** Kumullar, dalgaların enerjisini emerek kıyı",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pexiltbf227x9",
+          "metin": "edilen duvarlardır. + **Dalgalıklar:** Dalgalıklar, dalgaların enerjisini emerek kıyı şeridini korumaya yardımcı olan yüzen veya sabit yapılardır. Gabionlar, dalgalara ve akıntılara karşı dirençli bir bariyer oluşturmak için kullanılır. Sıvı dolgulu torbalar, geçici veya kalıcı bir koruma sağlamak",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pp61k589bz8c2",
+          "metin": "ve nehir koruma sistemlerinin türleri:**. + **Bitki örtüsü:** Kıyı şeridinde yetişen bitkiler, toprağı erozyondan korumaya yardımcı olur. + **Kumullar:** Kumullar, dalgaların enerjisini emerek kıyı şeridini korumaya yardımcı olur. + \\*\\* mercan kayalıkları:\\*\\* Mercan kayalıkları, kıyı şeridini",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1kg8n0m159k9po",
+          "metin": "türleri:**. + **Bitki örtüsü:** Kıyı şeridinde yetişen bitkiler, toprağı erozyondan korumaya yardımcı olur. + **Kumullar:** Kumullar, dalgaların enerjisini emerek kıyı şeridini korumaya yardımcı olur. + \\*\\* mercan kayalıkları:\\*\\* Mercan kayalıkları, kıyı şeridini dalgaların ve akıntıların",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pip517t1x7d1v9",
+          "metin": "etkisinden korumaya yardımcı olur. + **Setler:** Setler, kıyı şeridini dalgalardan ve taşkınlardan korumak için inşa edilen duvarlardır. + **Dalgalıklar:** Dalgalıklar, dalgaların enerjisini emerek kıyı şeridini korumaya yardımcı olan yüzen veya sabit yapılardır. Gabionlar, dalgalara ve",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1jytjgn1qvess7",
+          "metin": "Title: Kıyı ve Nehir Koruma Sistemleri - Güler Palplanş\n“Güler Palplanş: Zeminde Güç, Yapıda Güven”. #### Güler Palplanş. Güler Palplanş, inşaat sektöründe kaliteli ve güvenilir çözümler sunmak amacıyla kurulmuş bir firmadır. Yılların verdiği tecrübe ve birikimle, altyapı projelerinizde en sağlam",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": true,
+    "talep": [
+      "karşılaştır",
+      "kıyas",
+      "compar",
+      "kurgusal",
+      "sentetik",
+      "fiction",
+      "synthetic"
+    ],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [
+      "zaman"
+    ],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [],
+    "deger": [
+      45,
+      62,
+      80
+    ],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": [
+        "butce",
+        "maliyet"
+      ]
+    },
+    "zamanAralik": [
+      2010,
+      2024
+    ]
+  },
+  "quality": {
+    "score": 85,
+    "issues": [
+      "weak_speaker_notes",
+      "dense_slides"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 7,
+    "istek": 12,
+    "tam": 1,
+    "uret": [
+      "mx78mcsstnvq",
+      "mx78mczk7hhv",
+      "mx78mcu6jyd5",
+      "mx78mcvdsl57",
+      "mx78mcvd5zuy",
+      "mx78mcwreov4",
+      "mx78mcwsy7xc",
+      "mx78mcxi6b7q",
+      "mx78mcykt9v3",
+      "mx78mczkqels",
+      "mx78mczkazt5",
+      "mx78mczk1vct"
+    ]
+  },
+  "updated": 1796283269969,
+  "qualityKey": "12|cover:Karadeniz Kıyı Erozyonu (2010‑2024) ve Koruma Politikaları:402|list:Gündem:352|time:2010-2024 Erozyon Ölçümleri Zaman Çizelgesi:398|time:Kıyı Erozyonunu Önlemek İçin Politika Zaman Çizelgesi:0|list:Mevcut Koruma Politikası Uygulamaları:0|list:Alternatif Politika Seçenekleri ve Detayları:350|table:Politika Maliyet Karşılaştırması:238|list:Koru Duvarı ve Bariyer Maliyet Analizi:255|list:Bütünleşik Kıyı Yönetim Planı Önerisi:0|list:Gelecek Döneme Yönelik Politika Önerileri:0|refs:Kaynakça:216|end:Teşekkürler:369",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:33:12.359Z",
+    "h": "4e7e5c3c:12316",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        3,
+        "AI_CITATION_MISMATCH",
+        "warning",
+        "w43sn0srm6f1e"
+      ]
+    ],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        7
+      ]
+    ],
+    "profil": "akademik",
+    "tok": {
+      "gir": 19095,
+      "cik": 220,
+      "dusun": 1448,
+      "top": 20763
+    },
+    "gk": {
+      "alindi": 12
+    }
+  }
+}

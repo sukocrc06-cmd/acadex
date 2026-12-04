@@ -6414,6 +6414,8 @@ body.axu-on #pomodoro-widget-container,body.axu-on #acadia-widget-container,body
 @media (max-width:760px){:is(#acadexsunum-view.axu,#axu-layer) .sx-decks{gap:4px 8px}:is(#acadexsunum-view.axu,#axu-layer) .sx-dsel{flex:1 1 100%;max-width:none}:is(#acadexsunum-view.axu,#axu-layer) .sx-sp{display:none}}
 
 @media print{
+ body.axu-print{margin:0!important;padding:0!important}
+ body.axu-print #axu-layer,body.axu-print #axu-layer .axu-l{margin:0!important;padding:0!important}
  body.axu-print > *:not(#axu-layer){display:none!important}
  body.axu-print #axu-layer .axu-l > *:not(.sx-print){display:none!important}
  body.axu-print #axu-layer .sx-print{display:block!important;position:static!important}

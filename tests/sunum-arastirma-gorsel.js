@@ -353,7 +353,8 @@ test('DÜZEN ÇEŞİTLERİ: aynı tür art arda farklı görünümle basılır (
   // 25.11.2026: uyarı hiçbir türü klasiğe kilitlemez (işaret her yazı öğesine çizilir)
   assert.doesNotMatch(ink, /arr\(s\.warnI\)\.length\) \{ vSay\.tek = 1;/, 'uyarı listeyi yine klasiğe kilitliyor');
   assert.match(ink, /if \(kind === 'list' && arr\(s\.b\)\.length && arr\(s\.b\)\.length <= 2 && !s\.img\) return vSay\.aile === LAILE\[6\] \? 0 : 6;/, 'ince asetat boş listeyle basılıyor');
-  assert.match(ink, /arr\(d\.rows\)\.length <= 2 \? 27/, 'iki satırlık tablo küçük yazıyla basılıyor');
+  assert.match(ink, /var bas = nr > 6 \|\| hd\.length > 5 \? 14 : nr > 4 \|\| hd\.length > 4 \? 16 : nr <= 2 \? 27 :/, 'iki satırlık tablo küçük yazıyla basılıyor');      /* #81: basamak tbYazi'de (sunum-81-tablo A2 davranışı ayrıca sınar) */
+  assert.match(ink, /size: tbYazi\(d, 820, /, 'LAY.table yazı boyu tbYazi\'den');
   /* Phase 2 (26.11.2026): kartlı düzene fotoğraf yalnız ölçülen 'yan' yuvasıyla konur; sığmazsa yuva kapanır (yuvaDene). */
   assert.match(ink, /if \(sl\.lay === 'list'\) return sl\.v === 10 \? \[\] : sl\.v \? \['yan'\]/, 'kartlı düzene fotoğraf sığma denetimsiz konuyor');
   assert.match(ink, /if \(!sl \|\| yerTutucu\(sl\)\) return \[\];/, 'yer tutuculu asetata fotoğraf konuyor');

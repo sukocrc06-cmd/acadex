@@ -130,7 +130,7 @@ test('P4 kapalı/anahtarsız/gölge: Gemini çağrısı yok (gölge planı yazı
 test('P5 günlük satırı içeriksiz: konu, not, bölüm adı, kaynak, anahtar yok; yalnız sayı/kod', async () => {
   const r = await kos(() => gmYanit(planJson(NC)), { SUNUM_PLAN_MODU: 'uretim' });
   assert.equal(r.planLog.length, 1); const L = r.planLog[0], s = JSON.stringify(L);
-  assert.deepEqual(Object.keys(L).sort(), ['cik', 'durum', 'dusun', 'enjekte', 'ev', 'gir', 'mod', 'model', 'ms', 'n', 'neden', 'sayi_tur', 'sira', 'surum', 'uyusmaz', 'yeniden_deneme', 'kacin_atilan'].sort());
+  assert.deepEqual(Object.keys(L).sort(), ['cik', 'durum', 'dusun', 'enjekte', 'ev', 'gir', 'mod', 'model', 'ms', 'n', 'neden', 'sayi_tur', 'harf_tur', 'sira', 'surum', 'uyusmaz', 'yeniden_deneme', 'kacin_atilan'].sort());
   assert.equal(L.sayi_tur, null, '#79 L-31: başarılı planda tür kodu yok');
   for (const yasak of ['Yağmur', 'yağmur', 'meclis', 'Neden şimdi', 'Maliyet', 'test-gemini', 'ornek-su', 'Tedavi']) assert.ok(!s.includes(yasak), 'günlükte: ' + yasak);
   assert.equal(L.gir, 410); assert.equal(L.cik, 220); assert.equal(L.enjekte, true);
@@ -189,12 +189,13 @@ test('P11 Türkçe harf: ASCII\'ye katlanmış TR plan reddedilir (harf); doğru
   const katla = (t) => t.replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'C', Ğ: 'G', İ: 'I', Ö: 'O', Ş: 'S', Ü: 'U' })[c]);
   const r = await kos(() => gmYanit(katla(planOz())), { SUNUM_PLAN_MODU: 'uretim' });
   assert.equal(r.j.engine.plan.neden, 'harf'); assert.equal(r.yaz[0].us.includes('PLAN ADVICE'), false);
+  assert.equal(r.j.engine.plan.harfTur, 'ascii_tr', '#81 L-31: red türü günlükte (metin yok)');
   const iyi = await kos(() => gmYanit(planOz()), { SUNUM_PLAN_MODU: 'uretim' }); assert.equal(iyi.j.engine.plan.durum, 'tamam');
 });
 test('P12 mutasyon: kaçın süzgeci ya da harf denetimi kaldırılırsa P10/P11 düşer', async () => {
   const M1 = SRV_KAYNAK.replace('plan.kacin = kacinHam.filter((x: string) => upKacinUygun(x, yasak));', 'plan.kacin = kacinHam;'); assert.notEqual(M1, SRV_KAYNAK);
   const r1 = await kos(() => gmYanit(planOz()), { SUNUM_PLAN_MODU: 'uretim' }, derle(M1)); assert.ok(r1.yaz[0].us.includes('geçmiş yıllar'), 'mutasyon yakalanmalı');
-  const M2 = SRV_KAYNAK.replace('&& !UP_TR_HARF.test(metin)) return { plan: null, neden: "harf" };', '&& false) return { plan: null, neden: "harf" };'); assert.notEqual(M2, SRV_KAYNAK);
+  const M2 = SRV_KAYNAK.replace('&& !UP_TR_HARF.test(metin)) return { plan: null, neden: "harf", harfTur:', '&& false) return { plan: null, neden: "harf", harfTur:'); assert.notEqual(M2, SRV_KAYNAK);
   const r2 = await kos(() => gmYanit(planOz().replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/ğ/g, 'g')), { SUNUM_PLAN_MODU: 'uretim' }, derle(M2));
   assert.equal(r2.j.engine.plan.durum, 'tamam', 'mutasyonda katlanmış plan girer');
 });

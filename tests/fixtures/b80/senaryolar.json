@@ -1,0 +1,42 @@
+{
+ "T01": {
+  "konu": "Kentsel ısı adalarının yaşlı nüfus sağlığına etkileri: kanıtlar ve yöntem sınırları",
+  "not": "Yöntem, bulgular, sınırlılıklar ve öneriler bölümleri olsun. Sayıları yalnız kaynaktan ver; kaynakta olmayan yüzde yazma."
+ },
+ "T02": {
+  "konu": "Spaced repetition versus massed practice in second-language vocabulary learning",
+  "not": "Include methods, effect sizes as reported, limitations and implications for teachers of adult learners. Do not invent effect sizes."
+ },
+ "T03": {
+  "konu": "200 kişilik bir yazılım firmasında dört günlük çalışma haftası pilotu",
+  "not": "Aşama 1, Aşama 2 ve Aşama 3 olarak üç fazlı yol haritası olsun. Tahmini maliyetler varsayımdır, kaynağı yoktur: pilot 3,2 milyon TL, yaygınlaştırma 4,1 milyon TL; bunları kaynağa atıflama. Rakip firma adı kullanma."
+ },
+ "T04": {
+  "konu": "Supplier diversification proposal for a 250-store grocery chain",
+  "not": "Include a decision matrix comparing three sourcing options on cost, risk and lead time, and a 90-day action plan. Score the options qualitatively (low / medium / high); do not invent numeric scores, prices or lead times. Do not name real suppliers."
+ },
+ "T05": {
+  "konu": "Bir devlet hastanesinde 2020–2024 acil servis bekleme süresi analizi",
+  "not": "Tablo (örnek/sentetik veri; gerçek hastane verisi değildir):\n| Yıl | Başvuru | Ort. bekleme (dk) |\n|---|---|---|\n| 2020 | 148.200 | 41,5 |\n| 2021 | 163.950 | 47,2 |\n| 2022 | 171.400 | 44,8 |\n| 2023 | 182.075 | 39,6 |\n| 2024 | 190.310 | 36,1 |\nVeriyi tablo olarak göster. Başvuru artışını iki ayrı değer olarak hesapla: 2020→2024 toplam yüzde değişim ve yıllık bileşik büyüme oranı; iki formülü de göster. Başvuru sayısını bir grafikte, bekleme süresini ayrı bir grafikte göster (aynı eksende değil)."
+ },
+ "T06": {
+  "konu": "Monthly active users and paid conversion for a language-learning app",
+  "not": "Funnel table (synthetic example data, not real company figures):\n| Month | Visitors | Sign-ups | Paid |\n|---|---|---|---|\n| Jan 2025 | 1,204,500 | 96,360 | 7,230 |\n| Feb 2025 | 1,187,900 | 99,780 | 7,985 |\n| Mar 2025 | 1,262,300 | 108,560 | 8,940 |\nShow the table. Show visitor-to-paid conversion for all three months in a chart, with the formula visible: conversion = Paid ÷ Visitors × 100 (numerator Paid, denominator Visitors, not Sign-ups)."
+ },
+ "T07": {
+  "konu": "Ortaokulda deprem anında ve sonrasında güvenli davranış adımları (7. sınıf)",
+  "not": "Adım adım süreç, sınıf içi tatbikat planı (Salı/Perşembe) ve bir öz değerlendirme listesi olsun."
+ },
+ "T08": {
+  "konu": "Teaching the scientific method with a plant-growth experiment (grade 6)",
+  "not": "Show the steps as a numbered process and add a short self-check quiz at the end."
+ },
+ "T09": {
+  "konu": "Karadeniz kıyısında bir ilçenin 2010–2024 kıyı erozyonu ve koruma politikası zaman çizelgesi",
+  "not": "Zaman çizelgesi, politika seçenekleri ve maliyet karşılaştırması olsun. Varsayım bütçeleri (kurgusal, kaynağı yok): 45 milyon TL, 62 milyon TL ve 80 milyon TL; bunları kaynağa atıflama."
+ },
+ "T10": {
+  "konu": "District heating retrofit for a university campus: costs, emissions and phasing",
+  "not": "Table (hypothetical planning data, not real campus figures; mixed units):\n| Year | Buildings | Heat demand (GWh) | Capex (€ m) |\n|---|---|---|---|\n| 2026 | 6 | 18.4 | 9.7 |\n| 2028 | 14 | 41.0 | 23.5 |\n| 2031 | 25 | 72.6 | 44.2 |\nShow the table and chart the three phases; do not chart heat demand and capex on the same axis. State emissions only from a cited source or as an explicitly labelled assumption; do not invent emission figures. Include a risk slide."
+ }
+}

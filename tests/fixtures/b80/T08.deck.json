@@ -1,0 +1,1863 @@
+{
+  "id": "mx78if6cepht",
+  "dbId": "bf591e0c-df90-44b2-b074-fd68be8cf840",
+  "title": "Teaching the Scientific Method with a Plant‑Growth Experiment",
+  "slides": [
+    {
+      "id": "mx78iwoy5z5k",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Introduce yourself and state the topic in one sentence: “Teaching the Scientific Method with a Plant‑Growth Experiment”. Tell the audience what they will know by the end. The flow is: Why a Plant Experiment Teaches the Scientific Method, Step-by-Step Plant Experiment for Grade 6, Self-Check Quiz and Key Takeaways. Mention that you have left time for questions at the end.",
+      "els": [
+        {
+          "id": "mx78ixxvnkyf",
+          "type": "img",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1519406596751-0a3ccc4937fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8c2l4dGglMjBncmFkZSUyMGNsYXNzcm9vbSUyMHdpdGglMjBwb3R0ZWQlMjBzZWVkbGluZ3N8ZW58MXwwfHx8MTc5NjI4MzAxMHww&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "vacant white painted classroom with chairs, tables , and map on the wall",
+          "credit": "Jeffrey Hamilton",
+          "creditUrl": "https://unsplash.com/photos/vacant-white-painted-classroom-with-chairs-tables-and-map-on-the-wall-jrRe6er0pY0?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78ixxvqccm",
+          "kap": 1,
+          "oran": 1.5,
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "jrRe6er0pY0",
+            "sayfa": "https://unsplash.com/photos/vacant-white-painted-classroom-with-chairs-tables-and-map-on-the-wall-jrRe6er0pY0?utm_source=acadex&utm_medium=referral",
+            "yazar": "Jeffrey Hamilton",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 5184,
+            "h": 3456
+          }
+        },
+        {
+          "id": "mx78ixxvc40i",
+          "type": "rect",
+          "x": 56,
+          "y": 128,
+          "w": 700,
+          "h": 286,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B1220D9",
+          "dz": 1
+        },
+        {
+          "id": "mx78ixxva2ul",
+          "type": "rect",
+          "x": 596,
+          "y": 508,
+          "w": 348,
+          "h": 26,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B122099",
+          "dz": 1
+        },
+        {
+          "id": "mx78iwoy8a70",
+          "type": "h",
+          "x": 84,
+          "y": 156,
+          "w": 640,
+          "h": 150,
+          "text": "Teaching the Scientific Method with a Plant‑Growth Experiment",
+          "size": 40,
+          "color": "#FFFFFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwoychod",
+          "type": "mark",
+          "x": 84,
+          "y": 316,
+          "w": 160,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwoyzq8c",
+          "type": "t",
+          "x": 84,
+          "y": 346,
+          "w": 640,
+          "h": 40,
+          "text": "December 2026",
+          "size": 20,
+          "color": "#D6DCEA",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ixxvqccm",
+          "type": "t",
+          "x": 600,
+          "y": 512,
+          "w": 340,
+          "h": 18,
+          "text": "Photo: Jeffrey Hamilton / Unsplash · Unsplash License",
+          "size": 11,
+          "color": "#FFFFFF",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "imgq": {
+        "q": "sixth grade classroom with potted seedlings",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "sixth grade classroom with potted seedlings",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "tam",
+        "skor": 0.46
+      }
+    },
+    {
+      "id": "mx78iwoyrnss",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Start by pointing out how everyday observations—like a sunny garden versus a shady spot—lead to questions. Explain that the hypothesis is an educated guess that we can test with a simple experiment. This sets the stage for the step‑by‑step process we’ll follow. Next, we’ll see how to design the experiment and track variables.",
+      "els": [
+        {
+          "id": "mx78iwoyf003",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Why a Plant Experiment Teaches the Scientific Method",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwoy4hrl",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwoy2fz4",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78iwoyb9ka",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Observation",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78iwoy0u7z",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwoyfqws",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Students notice that light, water and temperature affect plant health.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1s4fqj511cde9r",
+              "text": "Observation: Students notice that light, water and temperature affect plant health.",
+              "h": "13frsrg49sxfq",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "p19gl7pk9ml1ba",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin ışık, su ve sıcaklığın bitki sağlığını etkilediğini belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "p19gl7pk9ml1ba",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "p19gl7pk9ml1ba"
+                  }
+                ],
+                "metinHash": "1pqnd0jzh04px",
+                "kaynakImza": "1x87kgx1au0ucz",
+                "tarih": "2026-12-03T07:31:41.306Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78iwoylu7k",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78iwoysenr",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Question",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78iwoyhqe3",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwoy2dai",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Does more sunlight make seedlings grow taller?",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cg8g1k03zwi5k",
+              "text": "Question: Does more sunlight make seedlings grow taller?",
+              "h": "81v22zfd3nf3",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "p1esusqvrj0s5t",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "p1esusqvrj0s5t"
+                  }
+                ],
+                "metinHash": "vj31yu16bews",
+                "kaynakImza": "1tfbj8t74vv49",
+                "tarih": "2026-12-03T07:31:36.134Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78iwoyzmm4",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78iwoy8wik",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Hypothesis",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78iwoyw66g",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwoyd158",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Plants receiving full sunlight will grow faster than those kept in darkness. [1]",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cebnrev1b0tlqn",
+              "text": "Hypothesis: Plants receiving full sunlight will grow faster than those kept in darkness.",
+              "h": "n15ae1mxeoaa",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "p1vick725qy99k",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin tam güneş ışığı alan bitkilerin karanlıkta kalanlardan daha iyi büyüdüğünü söylüyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "p1vick725qy99k",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "p1vick725qy99k"
+                  }
+                ],
+                "metinHash": "mjid19x2y5k1",
+                "kaynakImza": "166dcqhg55ddv",
+                "tarih": "2026-12-03T07:31:41.306Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 7,
+      "src": [
+        "wprs77i110wapq"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78iwpl2myc",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Walk the class through each numbered step, stressing that the hypothesis guides what we change and measure. After two weeks of measurements, students calculate average growth and decide if the hypothesis holds. This reinforces the full cycle of the scientific method.",
+      "els": [
+        {
+          "id": "mx78iwpl7g0m",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Step-by-Step Plant Experiment for Grade 6",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpl7e63",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwplhtyz",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 80,
+          "h": 58,
+          "text": "01",
+          "size": 30,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwplzbqa",
+          "type": "t",
+          "x": 160,
+          "y": 164,
+          "w": 730,
+          "h": 50,
+          "text": "1️⃣ Define hypothesis: more light → faster growth (as above).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "ck3d27ox6ikdg",
+              "text": "1️⃣ Define hypothesis: more light → faster growth (as above).",
+              "h": "1148e0e1csl0be",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "pvvobia1arcpds",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "pvvobia1arcpds"
+                  }
+                ],
+                "metinHash": "1jfrj5mytvdim",
+                "kaynakImza": "f1904t12dxt7x",
+                "tarih": "2026-12-03T07:31:41.307Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78iwpl7hbl",
+          "type": "rect",
+          "x": 160,
+          "y": 220,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwplgdc0",
+          "type": "h",
+          "x": 70,
+          "y": 228,
+          "w": 80,
+          "h": 58,
+          "text": "02",
+          "size": 30,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpl4pet",
+          "type": "t",
+          "x": 160,
+          "y": 232,
+          "w": 730,
+          "h": 50,
+          "text": "2️⃣ Identify variables: independent = light exposure; dependent = stem length; control = same water, soil, temperature.",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1d7kwnr1j6xsg3",
+              "text": "2️⃣ Identify variables: independent = light exposure; dependent = stem length; control = same water, soil, temperature.",
+              "h": "fzbw8119chufp",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "p14oo4qpf6g069",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "p14oo4qpf6g069"
+                  }
+                ],
+                "metinHash": "9tzmr2kfpy26",
+                "kaynakImza": "h847al9wwqk3",
+                "tarih": "2026-12-03T07:31:41.307Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78iwpllksq",
+          "type": "rect",
+          "x": 160,
+          "y": 288,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwpl4tes",
+          "type": "h",
+          "x": 70,
+          "y": 296,
+          "w": 80,
+          "h": 58,
+          "text": "03",
+          "size": 30,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpl0fkf",
+          "type": "t",
+          "x": 160,
+          "y": 300,
+          "w": 730,
+          "h": 50,
+          "text": "3️⃣ Collect data: measure seedling height daily for two weeks.",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1r6d4eq8auaik",
+              "text": "3️⃣ Collect data: measure seedling height daily for two weeks.",
+              "h": "ccsm5l69pcu3",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "p1temseym7siec",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin 2 hafta boyunca ölçüm yapılacağını belirtiyor, günlük ölçüm belirtilmemiş.",
+                "kullanilan": [
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "p1temseym7siec",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "p1temseym7siec"
+                  }
+                ],
+                "metinHash": "1lce5j7feo5ox",
+                "kaynakImza": "8mzc2amm3ybw",
+                "tarih": "2026-12-03T07:31:41.307Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78iwpl3364",
+          "type": "rect",
+          "x": 160,
+          "y": 356,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwplt5m2",
+          "type": "h",
+          "x": 70,
+          "y": 364,
+          "w": 80,
+          "h": 58,
+          "text": "04",
+          "size": 30,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpl6ii1",
+          "type": "t",
+          "x": 160,
+          "y": 368,
+          "w": 730,
+          "h": 50,
+          "text": "4️⃣ Analyze: compare average growth of light vs. dark groups, look for patterns.",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cw4j0n15ij4qr",
+              "text": "4️⃣ Analyze: compare average growth of light vs. dark groups, look for patterns.",
+              "h": "1dtnja5ud34mb",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "pypd3d73vxk7b",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "pypd3d73vxk7b"
+                  }
+                ],
+                "metinHash": "gdzev177apvr",
+                "kaynakImza": "1hn42kvp6ucjj",
+                "tarih": "2026-12-03T07:31:41.308Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78iwpl22yn",
+          "type": "rect",
+          "x": 160,
+          "y": 424,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78iwplcx69",
+          "type": "h",
+          "x": 70,
+          "y": 432,
+          "w": 80,
+          "h": 58,
+          "text": "05",
+          "size": 30,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwplqoof",
+          "type": "t",
+          "x": 160,
+          "y": 436,
+          "w": 730,
+          "h": 50,
+          "text": "5️⃣ Conclude: state whether results support the hypothesis and suggest next steps. [2, 3]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cbft241cvd2rx",
+              "text": "5️⃣ Conclude: state whether results support the hypothesis and suggest next steps.",
+              "h": "1kncdy131r3ek",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "pbyu2dqa9t3jw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "pbyu2dqa9t3jw"
+                  }
+                ],
+                "metinHash": "1uxfcq9psqms7",
+                "kaynakImza": "ncytn3u2nbbh",
+                "tarih": "2026-12-03T07:31:41.308Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 2,
+      "src": [
+        "w1yvkuy2vdqjfa",
+        "wumco9vnacer"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78iwpqmrve",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Use the three quick questions to gauge understanding of hypothesis, variables and conclusions. Review the three takeaways that summarize why each step matters. This reinforces learning and prepares students to design their own experiments. End the lesson by encouraging them to pick another factor—like water—to investigate next.",
+      "els": [
+        {
+          "id": "mx78iwpq5aad",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Self-Check Quiz and Key Takeaways",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpqpfde",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpqflbx",
+          "type": "ul",
+          "x": 90,
+          "y": 160,
+          "w": 495,
+          "h": 340,
+          "text": "Quiz 1: Which variable did we change on purpose? (Answer: Light exposure).\nQuiz 2: What do we call the measurement of plant height? (Answer: Dependent variable).\nQuiz 3: If the dark plants grew less, what conclusion do we draw? (Answer: Supports hypothesis).\nTakeaway 1: A clear hypothesis focuses the experiment.\nTakeaway 2: Controlling other factors isolates the effect of the independent variable.\nTakeaway 3: Analyzing data lets us decide if the hypothesis is true. [1, 2, 3, 4, 5, 6]",
+          "size": 26,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1hx26i51g947hx",
+              "text": "Quiz 1: Which variable did we change on purpose? (Answer: Light exposure).",
+              "h": "1th6xrl1xhuia3",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "pzgf9ynf3t1wl",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "p9c621iouia1q",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1dhrzfgc5fidg",
+                  "pid": "psicf968uoy64",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w9l3o1a1y9iiwm",
+                  "pid": "pixn6hsruj4ei",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1nypya018g1tya",
+                  "pid": "p129b5c5omx9vl",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "pzgf9ynf3t1wl"
+                  },
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "p9c621iouia1q"
+                  },
+                  {
+                    "sid": "w1dhrzfgc5fidg",
+                    "pid": "psicf968uoy64"
+                  }
+                ],
+                "metinHash": "1o6ehg7mozoyd",
+                "kaynakImza": "1syqeg219azhky",
+                "tarih": "2026-12-03T07:31:41.309Z"
+              }
+            },
+            {
+              "cid": "c1390y7o71r5ma",
+              "text": "Quiz 2: What do we call the measurement of plant height? (Answer: Dependent variable).",
+              "h": "9vwiha1rq1fua",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "p1f6863q10honi4",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1dhrzfgc5fidg",
+                  "pid": "p1ikbf8s1hinmgg",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "p1f6863q10honi4"
+                  },
+                  {
+                    "sid": "w1dhrzfgc5fidg",
+                    "pid": "p1ikbf8s1hinmgg"
+                  }
+                ],
+                "metinHash": "cowhwz1exfn2n",
+                "kaynakImza": "j3n15k1wv0cje",
+                "tarih": "2026-12-03T07:31:41.310Z"
+              }
+            },
+            {
+              "cid": "cztnynzgiudrr",
+              "text": "Quiz 3: If the dark plants grew less, what conclusion do we draw? (Answer: Supports hypothesis).",
+              "h": "9ldj4homj9xx",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "pgpfq1y1gr37ye",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wumco9vnacer",
+                  "pid": "p6lfcmkigu8py",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1dhrzfgc5fidg",
+                  "pid": "p15w71fnkgovuz",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w9l3o1a1y9iiwm",
+                  "pid": "p97owxy2kw7wq",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1nypya018g1tya",
+                  "pid": "p1okehvv5izcyr",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "pgpfq1y1gr37ye"
+                  },
+                  {
+                    "sid": "wumco9vnacer",
+                    "pid": "p6lfcmkigu8py"
+                  },
+                  {
+                    "sid": "w1dhrzfgc5fidg",
+                    "pid": "p15w71fnkgovuz"
+                  }
+                ],
+                "metinHash": "12e2vm6mlo9u8",
+                "kaynakImza": "1bcaj0zy3e10j",
+                "tarih": "2026-12-03T07:31:41.311Z"
+              }
+            },
+            {
+              "cid": "cdr0hmj1tkcait",
+              "text": "Takeaway 1: A clear hypothesis focuses the experiment.",
+              "h": "1ucg3jpz91b7r",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wprs77i110wapq",
+                  "pid": "pzgf9ynf3t1wl",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1yvkuy2vdqjfa",
+                  "pid": "pvvobia1arcpds",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wumco9vnacer",
+                  "pid": "p1gbh26by8onsd",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1dhrzfgc5fidg",
+                  "pid": "pclt1xp1vkgfmv",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w9l3o1a1y9iiwm",
+                  "pid": "p1en906py6owgv",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1nypya018g1tya",
+                  "pid": "p129b5c5omx9vl",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wprs77i110wapq",
+                    "pid": "pzgf9ynf3t1wl"
+                  },
+                  {
+                    "sid": "w1yvkuy2vdqjfa",
+                    "pid": "pvvobia1arcpds"
+                  },
+                  {
+                    "sid": "wumco9vnacer",
+                    "pid": "p1gbh26by8onsd"
+                  }
+                ],
+                "metinHash": "1gcqnq61monz50",
+                "kaynakImza": "1ook0fatvm3oa",
+                "tarih": "2026-12-03T07:31:41.311Z"
+              }
+            },
+            {
+              "cid": "cvl91f9r9ziub",
+              "text": "Takeaway 2: Controlling other factors isolates the effect of the independent variable.",
+              "h": "hjk9ll6zr7n5",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wumco9vnacer",
+                  "pid": "pjylowr14uiw7p",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1dhrzfgc5fidg",
+                  "pid": "pvmv5n8kwfar4",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w9l3o1a1y9iiwm",
+                  "pid": "p1axu9ekd70er4",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1nypya018g1tya",
+                  "pid": "pxagm0bnw0p9t",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wumco9vnacer",
+                    "pid": "pjylowr14uiw7p"
+                  },
+                  {
+                    "sid": "w1dhrzfgc5fidg",
+                    "pid": "pvmv5n8kwfar4"
+                  },
+                  {
+                    "sid": "w9l3o1a1y9iiwm",
+                    "pid": "p1axu9ekd70er4"
+                  }
+                ],
+                "metinHash": "zep3t822mvza",
+                "kaynakImza": "13wlqvuwcplko",
+                "tarih": "2026-12-03T07:31:41.312Z"
+              }
+            },
+            {
+              "cid": "c1dxkcxchva5ss",
+              "text": "Takeaway 3: Analyzing data lets us decide if the hypothesis is true.",
+              "h": "psv7z81r3o4t4",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1dhrzfgc5fidg",
+                  "pid": "p15w71fnkgovuz",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w9l3o1a1y9iiwm",
+                  "pid": "p1axu9ekd70er4",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1nypya018g1tya",
+                  "pid": "po35lpp14pmmkt",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1dhrzfgc5fidg",
+                    "pid": "p15w71fnkgovuz"
+                  },
+                  {
+                    "sid": "w9l3o1a1y9iiwm",
+                    "pid": "p1axu9ekd70er4"
+                  },
+                  {
+                    "sid": "w1nypya018g1tya",
+                    "pid": "po35lpp14pmmkt"
+                  }
+                ],
+                "metinHash": "1o9qrr4td07mu",
+                "kaynakImza": "1x2xc4a1wbg9f4",
+                "tarih": "2026-12-03T07:31:41.312Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ixyn2bzj",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1776604965126-86eed56418b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8cGxhbnQlMjBzZWVkbGluZ3MlMjBpbiUyMHBvdHMlMjB1bmRlciUyMGRpZmZlcmVudCUyMGxpZ2h0JTIwY29uZGl0aW9uc3xlbnwxfDB8fHwxNzk2MjgzMDEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Young tomato plants growing in pots on a windowsill",
+          "credit": "maks_d",
+          "creditUrl": "https://unsplash.com/photos/young-tomato-plants-growing-in-pots-on-a-windowsill-vnGU1D8s-mQ?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78ixync9q0",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "vnGU1D8s-mQ",
+            "sayfa": "https://unsplash.com/photos/young-tomato-plants-growing-in-pots-on-a-windowsill-vnGU1D8s-mQ?utm_source=acadex&utm_medium=referral",
+            "yazar": "maks_d",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 6000,
+            "h": 4000
+          }
+        },
+        {
+          "id": "mx78ixync9q0",
+          "type": "t",
+          "x": 610,
+          "y": 364,
+          "w": 300,
+          "h": 22,
+          "text": "Photo: maks_d / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "src": [
+        "wprs77i110wapq",
+        "w1yvkuy2vdqjfa",
+        "wumco9vnacer",
+        "w1dhrzfgc5fidg",
+        "w9l3o1a1y9iiwm",
+        "w1nypya018g1tya"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.51
+      }
+    },
+    {
+      "id": "mx78iwpqefet",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Do not read the list aloud. Say that every fact and number in the deck comes from these sources and that you can share the links afterwards, then move on to the closing slide.",
+      "els": [
+        {
+          "id": "mx78iwpqh3d3",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "References",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpq92fs",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpq7eak",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] littlebinsforlittlehands.com. (n.d.). Plant Growth Experiment for Kids. Retrieved December 3, 2026, from https://littlebinsforlittlehands.com/plant-growth-experiment\n[2] biologycorner.com. (n.d.). Scientific Method. Retrieved December 3, 2026, from https://biologycorner.com/worksheets/scientific_method_plant_exp.html\n[3] plt.org. (n.d.). Easy Plant Science Experiments for the Classroom. Retrieved December 3, 2026, from https://www.plt.org/educator-tips/easy-plant-science-experiments-for-the-classroom\n[4] littlebinsforlittlehands.com. (n.d.). Steps of the Scientific Method for Kids + Simple Experiments. Retrieved December 3, 2026, from https://littlebinsforlittlehands.com/using-scientific-method-experiments-kids\n[5] adventuresinistem.com. (n.d.). 8 Cool Scientific Method Experiments for Middle Schoolers to Try. Retrieved December 3, 2026, from https://adventuresinistem.com/scientific-method-experiments\n[6] sites.isdschools.org. (2020). 6th Grade Science: Scientific Method. Retrieved December 3, 2026, from http://sites.isdschools.org/grade6_remote_learning_resources/useruploads/05_04/Science6_SchimmelSmartWynn_May4.pdf",
+          "size": 13,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx78iwpqrd85",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Repeat the key messages once more in short sentences: Quiz 1, Quiz 2, Quiz 3. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+      "els": [
+        {
+          "id": "mx78iwpqddj7",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Thank you",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpqc66u",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78iwpqvbv9",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Questions?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "ax-pitch",
+    "ad": "Pitch",
+    "src": "Acadex · pitch (özgün)",
+    "def": {
+      "id": "ax-pitch",
+      "ad": "Pitch",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "head": "#0F172A",
+      "acc": "#4F46E5",
+      "accs": [
+        "#4F46E5",
+        "#0EA5E9",
+        "#10B981",
+        "#F59E0B"
+      ],
+      "hf": "Inter",
+      "bf": "Inter",
+      "src": "Acadex · pitch (özgün)",
+      "navy": "#0F172A",
+      "bic": {
+        "dz": "yok",
+        "kutu": "golge",
+        "r": 14
+      }
+    },
+    "bic": {
+      "dz": "yok",
+      "kutu": "golge",
+      "r": 14
+    },
+    "dark": false,
+    "ink": "#0F172A",
+    "head": "#0F172A",
+    "acc": "#4F46E5",
+    "hf": "Inter",
+    "bf": "Inter",
+    "soft": "#636976",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#F8FAFC",
+      "blue": "#E9EAFA",
+      "navy": "#0F172A"
+    },
+    "tint": [
+      "#DBDBF8",
+      "#D0ECF9",
+      "#D1EFE7",
+      "#F7EAD3"
+    ]
+  },
+  "temaProfil": "kurumsal",
+  "lang": "en",
+  "kaynaklar": [
+    {
+      "sid": "wprs77i110wapq",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Plant Growth Experiment for Kids",
+      "url": "https://littlebinsforlittlehands.com/plant-growth-experiment",
+      "site": "littlebinsforlittlehands.com",
+      "tarih": "",
+      "apa": "littlebinsforlittlehands.com. (n.d.). Plant Growth Experiment for Kids. Retrieved December 3, 2026, from https://littlebinsforlittlehands.com/plant-growth-experiment",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1gtdmhl15nearj"
+      },
+      "parca": [
+        {
+          "pid": "p19gl7pk9ml1ba",
+          "metin": "affect plant growth. Follow along to see which conditions will help your plants thrive the most!\n\n## Fun and Easy Plant Experiment for Students\n\nPlants need certain things to survive and grow: light, water, and the right temperature. Explore how light, water, and temperature changes",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1esusqvrj0s5t",
+          "metin": "plant needs, like photosynthesis and proper hydration.\n3. **Hypothesis**: Make a prediction. Example: “If a plant gets more sunlight, it will grow taller.”\n4. **Experiment**: Follow the steps, changing only **one variable** (light, water, or temperature) while keeping the rest constant.\n5. **Record",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1vick725qy99k",
+          "metin": "the process by which plants make food. In this experiment, you’ll see that plants in full sunlight grow better than those kept in darkness. This is because, without light, the plant can’t perform photosynthesis, leading to slower growth and poor health.\n\n### Water:\n\nWater is",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pzgf9ynf3t1wl",
+          "metin": "Printable observation journal (included below)\n- Camera (optional for photo observations)\n\n### How to Set Up: Hands-on Plant Growth Activity\n\n**Step 1: Set Up Your Experiment**  \nDivide your six plants into three groups of two and label each plant with a number. Each group will test different",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1f6863q10honi4",
+          "metin": "Make a prediction. Example: “If a plant gets more sunlight, it will grow taller.”\n4. **Experiment**: Follow the steps, changing only **one variable** (light, water, or temperature) while keeping the rest constant.\n5. **Record Data**: Track plant height and health in the **journal** every few",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pgpfq1y1gr37ye",
+          "metin": "every few days.\n6. **Analyze**: Look at the results. Did the plants with more sunlight grow more? Did temperature affect growth?\n7. **Conclusion**: Was the hypothesis correct? What did you learn?\n\n💡 Learn more about the **scientific method \\[here]**.\n\n## Free Printable Plant Growth",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1yvkuy2vdqjfa",
+      "n": 2,
+      "tur": "web",
+      "baslik": "Scientific Method",
+      "url": "https://biologycorner.com/worksheets/scientific_method_plant_exp.html",
+      "site": "biologycorner.com",
+      "tarih": "",
+      "apa": "biologycorner.com. (n.d.). Scientific Method. Retrieved December 3, 2026, from https://biologycorner.com/worksheets/scientificmethodplantexp.html",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": true,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "9upebttawkx9"
+      },
+      "parca": [
+        {
+          "pid": "pvvobia1arcpds",
+          "metin": "question. The lab report should include each of the following\n\n1\\) Introduction\n\n> - Write the experimental question\n> \n> - State your hypothesis\n> \n> - Identify the independent and dependent variables\n\n2\\) Material and Methods\n\n> - Describe your experimental set-up\n> \n> - Optional",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p14oo4qpf6g069",
+          "metin": "The lab report should include each of the following\n\n1\\) Introduction\n\n> - Write the experimental question\n> \n> - State your hypothesis\n> \n> - Identify the independent and dependent variables\n\n2\\) Material and Methods\n\n> - Describe your experimental set-up\n> \n> - Optional (include sketches or",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1temseym7siec",
+          "metin": "- keep track of your seeds\n\n2\\) Place cups under a light source.\n\n3\\) Water daily with each type of water (provided by your teacher)\n\n4\\) Measure plant growth over 2 weeks and record any other observations\n\n5\\) Construct a data table\n\n## Lab Report\n\nAt the end of the 2 weeks, compile your",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pypd3d73vxk7b",
+          "metin": "or microwaved - keep track of your seeds\n\n2\\) Place cups under a light source.\n\n3\\) Water daily with each type of water (provided by your teacher)\n\n4\\) Measure plant growth over 2 weeks and record any other observations\n\n5\\) Construct a data table\n\n## Lab Report\n\nAt the end of the 2 weeks, compile",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pbyu2dqa9t3jw",
+          "metin": "the 2 week period\n> \n> - Create a graph from your data on Google Sheets\n\n4\\) Conclusion\n\n> - Answer the experimenta questions\n> \n> - Indicate whether your reject or support the hypothesis\n> \n> - Summarize the data to support your claim\n> \n> - Provide REASONING for the results you obtained\n\n##",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p9c621iouia1q",
+          "metin": "the following\n\n1\\) Introduction\n\n> - Write the experimental question\n> \n> - State your hypothesis\n> \n> - Identify the independent and dependent variables\n\n2\\) Material and Methods\n\n> - Describe your experimental set-up\n> \n> - Optional (include sketches or photos)\n\n3\\) Results\n\n> - Display a table",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wumco9vnacer",
+      "n": 3,
+      "tur": "web",
+      "baslik": "Easy Plant Science Experiments for the Classroom",
+      "url": "https://www.plt.org/educator-tips/easy-plant-science-experiments-for-the-classroom",
+      "site": "plt.org",
+      "tarih": "",
+      "apa": "plt.org. (n.d.). Easy Plant Science Experiments for the Classroom. Retrieved December 3, 2026, from https://www.plt.org/educator-tips/easy-plant-science-experiments-for-the-classroom",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "hsgc8o1ex35kq"
+      },
+      "parca": [
+        {
+          "pid": "p6lfcmkigu8py",
+          "metin": "![Easy plant science experiments for the classroom](https://www.plt.org/wp-content/uploads/2017/08/easy-plant-science-experiments-classroom-333x500.png)Looking for inexpensive and interactive STEM activities for your classroom? Conducting science experiments with plants is an easy way to",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1gbh26by8onsd",
+          "metin": "and Communications Consultant and Principal of Spring Media Strategies, LLC. She has worked with nonprofits for the past 10 years and currently focuses on working with environmental organizations. She is based in Minneapolis, MN.\n\n## One comment on “Easy Plant Science Experiments for the",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pjylowr14uiw7p",
+          "metin": "* [Account Home](https://www.plt.org/account/login/?target_page=account_home)\n\n[![Icon: Facebook](/wp-content/uploads/2021/02/plt-fb-icon.png)](https://facebook.com/projectlearningtree) [![Icon:",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1dhrzfgc5fidg",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Steps of the Scientific Method for Kids + Simple Experiments",
+      "url": "https://littlebinsforlittlehands.com/using-scientific-method-experiments-kids",
+      "site": "littlebinsforlittlehands.com",
+      "tarih": "",
+      "apa": "littlebinsforlittlehands.com. (n.d.). Steps of the Scientific Method for Kids + Simple Experiments. Retrieved December 3, 2026, from https://littlebinsforlittlehands.com/using-scientific-method-experiments-kids",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "18nap858ig9yx"
+      },
+      "parca": [
+        {
+          "pid": "psicf968uoy64",
+          "metin": "### Step 4: Test With an Experiment\n\nStudents run a test where they change **one thing** (a variable) and measure what happens.\n\n**Example experiment:** Put equal-size ice cubes on different surfaces and time how long each takes to melt.\n\n**Key",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1ikbf8s1hinmgg",
+          "metin": "experiment:** Put equal-size ice cubes on different surfaces and time how long each takes to melt.\n\n**Key vocabulary (simple):**\n\n* **Independent variable:** the one thing you change\n* **Dependent variable:** what you measure\n* **Controlled variables:** what you keep the same\n\n**Teaching",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p15w71fnkgovuz",
+          "metin": "specific with prompts like:\n\n* “What would happen if…?”\n* “Which one works best…?”\n* “Does changing \\_\\_\\_ change \\_\\_\\_?”\n\n### Step 3: Form a Hypothesis\n\nA hypothesis is a **testable prediction** based on what students already know or notice.\n\n**Example hypothesis:** “I think ice will melt",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pclt1xp1vkgfmv",
+          "metin": "hands white logo](https://littlebinsforlittlehands.com/wp-content/uploads/2022/07/rsz_white-logo.png)](https://littlebinsforlittlehands.com/)\n\n\n\n[1st Grade Science](https://littlebinsforlittlehands.com/category/first-grade-science/) | [2nd Grade",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pvmv5n8kwfar4",
+          "metin": "→\n\n[![Little bins for little hands logo](https://littlebinsforlittlehands.com/wp-content/uploads/2022/07/rsz_logo-web.jpg)![Little Bins for little hands white",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w9l3o1a1y9iiwm",
+      "n": 5,
+      "tur": "web",
+      "baslik": "8 Cool Scientific Method Experiments for Middle Schoolers to Try",
+      "url": "https://adventuresinistem.com/scientific-method-experiments",
+      "site": "adventuresinistem.com",
+      "tarih": "",
+      "apa": "adventuresinistem.com. (n.d.). 8 Cool Scientific Method Experiments for Middle Schoolers to Try. Retrieved December 3, 2026, from https://adventuresinistem.com/scientific-method-experiments",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "n87o8ct54r9m"
+      },
+      "parca": [
+        {
+          "pid": "pixn6hsruj4ei",
+          "metin": "controlled experiment to test their hypothesis where they gather data and more observations.  Next, they analyze the data to look for patterns and answers. Finally, they draw their conclusions and share their findings.\n\n## **Scientific Method Experiment 1: Paper Towel Test Strength**\n\nGrowing up,",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p97owxy2kw7wq",
+          "metin": "hypothesis where they gather data and more observations.  Next, they analyze the data to look for patterns and answers. Finally, they draw their conclusions and share their findings.\n\n## **Scientific Method Experiment 1: Paper Towel Test Strength**\n\nGrowing up, for us, it was commercials that were",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1en906py6owgv",
+          "metin": "they make an educated guess as to why the observing the phenomenon and what is causing it.  They create a controlled experiment to test their hypothesis where they gather data and more observations.  Next, they analyze the data to look for patterns and answers. Finally, they draw their",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1axu9ekd70er4",
+          "metin": "[Skip to content](#content)\n\n\n[![adventures-in-istem-alt-logo3-2024](https://adventuresinistem.com/wp-content/uploads/2024/09/adventures-in-istem-alt-logo3-2024.png)](https://adventuresinistem.com/)",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1nypya018g1tya",
+      "n": 6,
+      "tur": "web",
+      "baslik": "6th Grade Science: Scientific Method",
+      "url": "http://sites.isdschools.org/grade6_remote_learning_resources/useruploads/05_04/Science6_SchimmelSmartWynn_May4.pdf",
+      "site": "sites.isdschools.org",
+      "tarih": "2020",
+      "apa": "sites.isdschools.org. (2020). 6th Grade Science: Scientific Method. Retrieved December 3, 2026, from http://sites.isdschools.org/grade6remotelearningresources/useruploads/0504/Science6SchimmelSmartWynnMay4.pdf",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "unknown",
+        "tur": "bilinmiyor",
+        "yil": 2020,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "1f8q9ksmj4z34"
+      },
+      "parca": [
+        {
+          "pid": "p129b5c5omx9vl",
+          "metin": "describes a step of the Scientific Method. Match each sentence to the correct step of the Scientific Method. Check your answers on the next slide.\n1.\nSusan said, “If I fertilize my plants, they will blossom”. 2.\nAngela’s experiment proved that earthworms move away from light.\n3.\nBob read about",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1okehvv5izcyr",
+          "metin": "Method. Match each sentence to the correct step of the Scientific Method. Check your answers on the next slide.\n1.\nSusan said, “If I fertilize my plants, they will blossom”. 2.\nAngela’s experiment proved that earthworms move away from light.\n3.\nBob read about growing plants in water. He wanted to",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "po35lpp14pmmkt",
+          "metin": "on the next slide.\n1.\nSusan said, “If I fertilize my plants, they will blossom”. 2.\nAngela’s experiment proved that earthworms move away from light.\n3.\nBob read about growing plants in water. He wanted to know how plants could grow without soil.\n4.\nRene grew bacteria from the mouth on plates. She",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pxagm0bnw0p9t",
+          "metin": "Science Virtual Learning 6th Grade Science: Scientiﬁc Method May 4, 2020 6th Grade Science Lesson: May 4, 2020 Objectives/Learning Targets: Students will be able to name and describe the steps of the Scientific Method.\nWarm Up Think about the following questions: What steps do you take to solve a",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": false,
+    "talep": [],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [],
+    "deger": [],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": []
+    }
+  },
+  "quality": {
+    "score": 100,
+    "issues": [],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 6,
+    "istek": 6,
+    "tam": 1,
+    "uret": [
+      "mx78iwoy5z5k",
+      "mx78iwoyrnss",
+      "mx78iwpl2myc",
+      "mx78iwpqmrve",
+      "mx78iwpqefet",
+      "mx78iwpqrd85"
+    ]
+  },
+  "updated": 1796283101814,
+  "qualityKey": "6|cover:Teaching the Scientific Method with a Plant‑Growth Experiment:373|list:Why a Plant Experiment Teaches the Scientific Method:327|list:Step-by-Step Plant Experiment for Grade 6:267|list:Self-Check Quiz and Key Takeaways:329|refs:References:175|end:Thank you:191",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:30:23.661Z",
+    "h": "30d71df9:10011",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        4,
+        "AI_CITATION_MISMATCH",
+        "warning",
+        "w1nypya018g1tya"
+      ]
+    ],
+    "kapsam": [],
+    "profil": "egitim",
+    "tok": {
+      "gir": 10785,
+      "cik": 211,
+      "dusun": 1137,
+      "top": 12133
+    },
+    "gk": {
+      "alindi": 6
+    }
+  }
+}

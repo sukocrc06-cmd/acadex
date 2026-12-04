@@ -250,7 +250,9 @@ test('B13 (§8.17) #68–#71 korunur: R2 öncesi kodla (aynı kaynak, R2 satırl
     assert.ok(ICERIK[c] && ICERIK[c][1] && ICERIK[c][2], c + ' TR/EN'); assert.ok(QA_ONERI[c] && QA_ONERI[c][0] && QA_ONERI[c][1], c + ' öneri TR/EN'); assert.ok(!/^(CHART|SLIDE|TABLE|PPTX|EXPORT)_/.test(c), 'T2 teknik önek yok'); });
   assert.deepEqual([ICERIK.FORMULA_NOT_VISIBLE[0], ICERIK.SYNTHETIC_LABEL_MISSING[0], ICERIK.NOTES_UNSUPPORTED_CLAIM[0], ICERIK.NOTES_REPEATED_BLOCK[0]], ['error', 'warning', 'warning', 'info']);
   assert.ok(/typeof gvBulgu === 'function' \? gvBulgu\(d, out\.bulgu\)/.test(ink), 'qaIcerik typeof korumalı'); assert.ok(/formul: arr\(bv0 && bv0\.formul\)/.test(ink), 'künyede formul');
-  assert.ok(/mode !== 'append' && plotMeta\.butunluk && typeof gvYerlestir === 'function'\) gvYerlestir\(made, plotMeta\.butunluk, ENn\);\n {4}var fitted = 0;/.test(ink), 'yerleştirme fitSlide\'dan önce, yalnız yeni basım');
+  { const m = ink.match(/mode !== 'append' && plotMeta\.butunluk && typeof gvYerlestir === 'function'\) gvYerlestir\(made, plotMeta\.butunluk, ENn\);\n([\s\S]*?)\n {4}var fitted = 0;/);
+    assert.ok(m, 'yerleştirme fitSlide\'dan önce, yalnız yeni basım');      /* #81-R1: arada yalnız yeni basımla sınırlı onarım (hzOnar/ykUydurOnar/ndOnar) olabilir */
+    assert.ok(m[1].split('\n').every((l) => /^\s*\/\*.*\*\/\s*$/.test(l) || /^ {4}if \(mode !== 'append' && plotMeta\.butunluk && typeof hzOnar === 'function'\)/.test(l) || /^ {6}var oh = 0/.test(l)), 'arada yalnız yeni basım onarımı: ' + m[1]); }
 });
 
 test('B14 (§8.18 · yerleşim) QA desteyi değiştirmez (bütün B vakaları); yerleştirilen öğeler asetata sığar, başka içerik öğesiyle çakışmaz; yer yoksa eklenmez (QA söyler)', () => {

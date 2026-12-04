@@ -4451,6 +4451,80 @@ Object.assign(window.IST_EN, {
   "→ Mağaza B.": "→ Store B.",
   "→ Mağaza C.": "→ Store C."
 });
+// Complete sentence templates preserve grammar across inline emphasis and numbers.
+window.IST_EN_RICH_TEMPLATES = [
+  ['Bir girişimci {n} iş başvurusu yaptı; her başvurunun olumlu dönme olasılığı birbirinden bağımsız olarak <b>{n}</b>.', 'An entrepreneur submitted {0} job applications. Each application independently has a <b>{1}</b> probability of receiving a positive response.'],
+  ['Bir girişimci {n} tedarikçiye sipariş verdi; her siparişin gecikme olasılığı birbirinden bağımsız olarak <b>{n}</b>.', 'An entrepreneur placed orders with {0} suppliers. Each order is independently delayed with probability <b>{1}</b>.'],
+  ['Bir girişimci {n} müşteriyi aradı; her aramanın satışla sonuçlanma olasılığı birbirinden bağımsız olarak <b>{n}</b>.', 'An entrepreneur called {0} customers. Each call independently results in a sale with probability <b>{1}</b>.'],
+  ['<b>En az birinden olumlu dönüş</b> olasılığı kaçtır? (dört ondalık)', 'What is the probability of <b>at least one positive response</b>? (four decimal places)'],
+  ['<b>En az bir siparişin gecikmesi</b> olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>at least one order is delayed</b>? (four decimal places)'],
+  ['<b>En az bir satış</b> olasılığı kaçtır? (dört ondalık)', 'What is the probability of <b>at least one sale</b>? (four decimal places)']
+];
+Object.assign(window.IST_EN, {
+  'Rehberli seri': 'Guided practice series',
+  'Klasik:': 'Classical:',
+  'Deneysel:': 'Empirical:',
+  'Gecikti': 'Delayed',
+  'herkes': 'everyone',
+  'hasta': 'ill',
+  'B’den': 'from company B',
+  'pozitifler:': 'positive tests:',
+  'klasik: 1/6 ≈ 0,167': 'classical: 1/6 ≈ 0.167',
+  'atış sayısı': 'number of rolls',
+  '“3” gelme oranı': 'relative frequency of rolling a 3',
+  'birleşik olasılık': 'joint probability',
+  'taban oranı': 'base rate',
+  'senaryo · tümleyen': 'scenario · complement rule',
+  'Zarı {n} kez atınca “{n}”ün oranı nereye yaklaşır?': 'After {0} die rolls, what value does the relative frequency of rolling a {1} approach?',
+  '1 at': 'Roll once', '10 at': 'Roll 10 times', '100 at': 'Roll 100 times', '1000 at': 'Roll 1,000 times',
+  'Büyük': 'Greater', 'Küçük': 'Lower', 'Aynı': 'Equal',
+  'Hastalık nadir olduğundan pozitiflerin çoğu yanlış alarm (taban oranı yanılgısı).': 'Because the disease is rare, most positive results are false alarms (the base-rate effect).'
+});
+Object.assign(window.IST_EN, {
+  'Bir dükkânın günlük müşteri sayısı': 'Daily customer count at a shop',
+  'Bir e-ticaret sitesinde siparişlerin %{n}’si iade ediliyor (bağımsız). Rastgele {n} sipariş seçiliyor.': 'On an e-commerce site, {0}% of orders are returned independently. A random sample of {1} orders is selected.',
+  'Bir girişim iki yatırım arasında karar verecek. Pazar': 'A business must choose between two investments. If market conditions are',
+  'Havuzlama yapılmaz.': 'Do not pool the variances.',
+  'Karıştırıcı değişken.': 'Confounding variable.',
+  'Karıştırıcı değişken: güneşli hava.': 'Confounding variable: sunny weather.',
+  'dır (karıştırıcı değişken). Ayrıca r yalnızca': ' (a confounding variable). Moreover, r measures only',
+  'Örneklemden hesaplanan sayısal özete istatistik, anakütleninkine parametre denir.': 'A numerical summary calculated from a sample is a statistic; one calculated from the population is a parameter.',
+  'Örneklemden tüm bakımlara (anakütleye) genelleme yapılıyor.': 'The sample results are generalized to all maintenance services (the population).',
+  '“Pazar”': '“Market conditions”'
+});
+Object.assign(window.IST_EN, {
+  'Poisson’da': 'For a Poisson distribution,',
+  '1. H₀ ve H₁’i yaz.': '1. State H₀ and H₁.',
+  'Var(X) = σ² = Σ (x − μ)²·P(x) ve σ = √σ².': 'Var(X) = σ² = Σ (x − μ)²·P(x), and σ = √σ².'
+});
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir hastalığın nüfusta görülme oranı <b>%{n}</b>. Test hastalarda <b>%{n}</b> oranında pozitif, sağlamlarda da <b>%{n}</b> oranında yanlışlıkla pozitif. Pozitif çıkan biri gerçekten hasta mı?', 'A disease affects <b>{0}%</b> of the population. The test is positive for <b>{1}%</b> of people with the disease and gives a false positive for <b>{2}%</b> of healthy people. If someone tests positive, what is the probability that they have the disease?'],
+  ['Bir kargo firmasında paket gecikme oranı <b>%{n}</b>. Bugün <b>{n}</b> paket gönderdin. <b>En az birinin</b> gecikme olasılığı nedir?', 'A delivery company has a package delay rate of <b>{0}%</b>. You sent <b>{1}</b> packages today. What is the probability that <b>at least one</b> is delayed?']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir kalp hastalığı taraması: hasta vaka oranı <b>%{n}</b>. Sistem hasta vakaları <b>%{n}</b> oranında yakalıyor; hasta olmayan vakalarda da <b>%{n}</b> oranında yanlışlıkla alarm veriyor.', 'In a heart disease screening, <b>{0}%</b> of people have the disease. The test detects <b>{1}%</b> of affected people and falsely flags <b>{2}%</b> of healthy people.'],
+  ['Bir fabrikadaki hatalı ürün sensörü: hatalı vaka oranı <b>%{n}</b>. Sistem hatalı vakaları <b>%{n}</b> oranında yakalıyor; hatalı olmayan vakalarda da <b>%{n}</b> oranında yanlışlıkla alarm veriyor.', 'In a factory, <b>{0}%</b> of products are defective. The sensor detects <b>{1}%</b> of defective products and falsely flags <b>{2}%</b> of nondefective products.'],
+  ['Bir bankanın sahte işlem alarmı: sahte vaka oranı <b>%{n}</b>. Sistem sahte vakaları <b>%{n}</b> oranında yakalıyor; sahte olmayan vakalarda da <b>%{n}</b> oranında yanlışlıkla alarm veriyor.', 'At a bank, <b>{0}%</b> of transactions are fraudulent. The alert system detects <b>{1}%</b> of fraudulent transactions and falsely flags <b>{2}%</b> of legitimate transactions.'],
+  ['Alarm veren bir vakanın gerçekten hasta olma olasılığı kaçtır? (dört ondalık)', 'What is the probability that a person flagged by the test actually has the disease? (four decimal places)'],
+  ['Alarm veren bir vakanın gerçekten hatalı olma olasılığı kaçtır? (dört ondalık)', 'What is the probability that a flagged product is defective? (four decimal places)'],
+  ['Alarm veren bir vakanın gerçekten sahte olma olasılığı kaçtır? (dört ondalık)', 'What is the probability that a flagged transaction is fraudulent? (four decimal places)']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir bankada bir müşterinin kredi kartı olasılığı <b>{n}</b>, aynı müşterinin bireysel emeklilik olasılığı <b>{n}</b>, ikisinin birlikte olma olasılığı <b>{n}</b>.', 'For a bank customer, the probability of having a credit card is <b>{0}</b>, the probability of having a personal pension plan is <b>{1}</b>, and the probability of having both is <b>{2}</b>.'],
+  ['Bir bankada bir ziyaretçinin bülten aboneliği olasılığı <b>{n}</b>, aynı ziyaretçinin uygulamayı indirmesi olasılığı <b>{n}</b>, ikisinin birlikte olma olasılığı <b>{n}</b>.', 'For a visitor, the probability of subscribing to the newsletter is <b>{0}</b>, of downloading the app is <b>{1}</b>, and of doing both is <b>{2}</b>.'],
+  ['Bir bankada bir çalışanın İngilizce olasılığı <b>{n}</b>, aynı çalışanın Almanca sertifikası olasılığı <b>{n}</b>, ikisinin birlikte olma olasılığı <b>{n}</b>.', 'For an employee, the probability of holding an English-language certificate is <b>{0}</b>, of holding a German-language certificate is <b>{1}</b>, and of holding both is <b>{2}</b>.'],
+  ['<b>En az birinin</b> olma olasılığı kaçtır?', 'What is the probability of <b>at least one</b> of these events?'],
+  ['Bir fabrikada {n} bağımsız sensörün her biri bir vardiya boyunca <b>{n}</b> olasılıkla hatasız çalışıyor.', 'In a factory, each of {0} independent sensors operates without failure during a shift with probability <b>{1}</b>.'],
+  ['<b>Hepsinin</b> hatasız çalışma olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>all of them</b> operate without failure? (four decimal places)'],
+  ['<b>En az birinin</b> arıza verme olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>at least one</b> fails? (four decimal places)'],
+  ['Rastgele seçilen sipariş <b>mobilden</b> verilmişse, <b>yeni müşteriden</b> gelme olasılığı kaçtır? (dört ondalık)', 'Given that a randomly selected order was placed <b>on mobile</b>, what is the probability it came from a <b>new customer</b>? (four decimal places)'],
+  ['Rastgele seçilen sipariş <b>eski müşteriden</b> ise, <b>mobilden</b> gelme olasılığı kaçtır? (dört ondalık)', 'Given that a randomly selected order came from a <b>returning customer</b>, what is the probability it was placed <b>on mobile</b>? (four decimal places)'],
+  ['Bir şirkette {n} çalışan arasından {n} kişilik bir <b>proje komitesi</b> seçilecek (görev ayrımı yok).', 'A <b>project committee</b> of {1} will be selected from {0} employees; committee roles are not distinguished.'],
+  ['Bir montaj fabrikası parçaları üç tedarikçiden alıyor: payları ve kusur oranları ağaçta.', 'An assembly plant buys parts from three suppliers. The tree shows each supplier’s share and defect rate.'],
+  ['Rastgele seçilen parça <b>kusurlu</b> çıktı. Bu parçanın <b>A</b> tedarikçisinden gelme olasılığı kaçtır? (dört ondalık)', 'A randomly selected part is <b>defective</b>. What is the probability that it came from supplier <b>A</b>? (four decimal places)'],
+  ['Rastgele seçilen parça <b>kusurlu</b> çıktı. Bu parçanın <b>B</b> tedarikçisinden gelme olasılığı kaçtır? (dört ondalık)', 'A randomly selected part is <b>defective</b>. What is the probability that it came from supplier <b>B</b>? (four decimal places)'],
+  ['Rastgele seçilen parça <b>kusurlu</b> çıktı. Bu parçanın <b>C</b> tedarikçisinden gelme olasılığı kaçtır? (dört ondalık)', 'A randomly selected part is <b>defective</b>. What is the probability that it came from supplier <b>C</b>? (four decimal places)']
+);
 /* STAT-01-R2 additional source templates from independent seeds. */
 Object.assign(window.IST_EN, {
   "(Mağaza B).": "(Store B).",
@@ -5596,3 +5670,136 @@ Object.assign(window.IST_EN, {
   'Jüri 2': 'Judge 2',
   'Maaş 3.000 → 6.000, fiyatlar 2,22 katı. Alım gücü?': 'Salary: 3,000 → 6,000; prices multiplied by 2.22. What happened to purchasing power?'
 });
+Object.assign(window.IST_EN, {
+  'Rehberli seri': 'Guided practice series',
+  'Klasik:': 'Classical:', 'Deneysel:': 'Empirical:',
+  'Gecikti': 'Delayed', 'herkes': 'everyone', 'hasta': 'ill',
+  'B’den': 'from company B', 'pozitifler:': 'positive tests:',
+  'klasik: 1/6 ≈ 0,167': 'classical: 1/6 ≈ 0.167',
+  'atış sayısı': 'number of rolls',
+  '“3” gelme oranı': 'relative frequency of rolling a 3',
+  'birleşik olasılık': 'joint probability', 'taban oranı': 'base rate',
+  'senaryo · tümleyen': 'scenario · complement rule',
+  'Zarı {n} kez atınca “{n}”ün oranı nereye yaklaşır?': 'After {0} die rolls, what value does the relative frequency of rolling a {1} approach?',
+  '1 at': 'Roll once', '10 at': 'Roll 10 times', '100 at': 'Roll 100 times', '1000 at': 'Roll 1,000 times',
+  'Hastalık nadir olduğundan pozitiflerin çoğu yanlış alarm (taban oranı yanılgısı).': 'Because the disease is rare, most positive results are false alarms (the base-rate effect).',
+  '“Pazar”': '“Market conditions”'
+});
+Object.assign(window.IST_EN, {
+  'oran': 'proportion', 'Oran': 'Proportion',
+  'Bayes filmi': 'Bayes animation', 'Zar deneyi': 'Die-roll experiment',
+  'Düzgün U(a, b)': 'Uniform U(a, b)', 'Üstel (ortalama 1/λ)': 'Exponential (mean 1/λ)',
+  'U biçimli': 'U-shaped', 'rastgele bulut': 'random scatter',
+  'Yaz': 'Summer', 'Sonbahar': 'Autumn', 'Kış': 'Winter', 'İlkbahar': 'Spring',
+  'grup 1 ortalaması': 'Group 1 mean', 'grup 2 ortalaması': 'Group 2 mean',
+  'grup 3 ortalaması': 'Group 3 mean', 'grup içi yayılım ×': 'Within-group spread ×',
+  'Maximax (iyimser)': 'Maximax (optimistic)', 'oran z testi': 'one-proportion z-test'
+});
+Object.assign(window.IST_EN, {
+  'Bakım gereken aracın B’den olma olasılığı 0,30’dan…': 'Compared with its prior probability of 0.30, the probability that a vehicle requiring maintenance came from company B is…',
+  'B’nin bakım oranı yüksek; olasılık 0,43’e çıkar.': 'Company B has a higher maintenance rate, so its posterior probability rises to 0.43.'
+});
+Object.assign(window.IST_EN, {
+  'Zarda “çift sayı” olayının olasılığı?': 'What is the probability of rolling an even number on a die?',
+  'Zarı 600 kez atınca “3”ün oranı nereye yaklaşır?': 'After 600 die rolls, what value should the relative frequency of rolling a 3 approach?',
+  'Büyük sayılar yasası: deneysel oran klasik değere yaklaşır.': 'By the law of large numbers, the empirical proportion approaches the theoretical probability.',
+  '5 kişiden 2 kişilik kaç komite kurulur?': 'How many two-person committees can be formed from five people?',
+  '0,07 + 0,05 − 0,03 = ? (en az biri geç kalır)': 'If the two delay events have probabilities 0.07 and 0.05 and their intersection is 0.03, what is the probability of at least one delay?',
+  'Kesişim iki kez sayılmasın diye çıkarılır.': 'Subtract the intersection to avoid counting it twice.',
+  'Dört telefonun hepsinin sorunsuz çalışma olasılığı 0,95’ten…': 'Compared with 0.95, the probability that all four phones work without problems is…',
+  '0,95⁴ = 0,8145.': '0.95⁴ = 0.8145.',
+  'Büyük': 'Greater', 'Küçük': 'Lower', 'Aynı': 'Equal'
+});
+Object.assign(window.IST_EN, {
+  'Görev': 'Assessment', 'Puan': 'Score', 'Vize': 'Midterm',
+  'Su': 'Water', 'Çay': 'Tea',
+  'arası': 'between groups', 'içi': 'within groups', 'toplam': 'Total',
+  'senin kesişimin a': 'Your intercept a',
+  'senin eğimin b': 'Your slope b',
+  'U biçimli anakütle': 'U-shaped population'
+});
+Object.assign(window.IST_EN, {
+  'Poisson → üstel': 'Poisson arrivals → exponential waiting times',
+  'koşul B: yeni evren B’nin içi': 'Given B: restrict the sample space to B',
+  'kırpılmış ({n}’er uç)': 'trimmed ({0} from each tail)',
+  'Üstel (ortalama {n}/λ)': 'Exponential (mean {0}/λ)',
+  'Üstel dağılım': 'Exponential distribution'
+});
+Object.assign(window.IST_EN, {
+  'Açıklık kaçtır?': 'What is the range?',
+  'Grup içi serbestlik derecesi ({n} gözlem, {n} grup)?': 'What are the within-group degrees of freedom for {0} observations in {1} groups?',
+  'Gruplar arası sd = c − {n} = {n}; grup içi sd = n − c = {n} − {n} = {n}.': 'Between-group df = c − {0} = {1}; within-group df = n − c = {2} − {3} = {4}.',
+  'P(aralık)': 'P(interval)', 'aralık başı': 'interval start', 'aralık sonu': 'interval end',
+  'binom çizgisi': 'binomial curve', 'p (çift yönlü)': 'p (two-sided)',
+  'örneklem çek (n = {n})': 'draw a sample (n = {0})',
+  'Çift yönlü bir z testinde test istatistiği': 'In a two-sided z-test, the test statistic',
+  '. Çift yönlü testte p = {n} × (tek kuyruk alanı).': '. For a two-sided test, p = {0} × (one-tail area).'
+});
+Object.assign(window.IST_EN, {
+  '1000 kişide kaç hasta var?': 'How many of the 1,000 people have the disease?',
+  'Hastaların kaçı test pozitif? (gerçek pozitif)': 'How many people with the disease test positive (true positives)?',
+  'Sağlamların kaçı yanlışlıkla pozitif?': 'How many healthy people receive a false-positive result?',
+  'P(hasta | pozitif) = ? (dört ondalık)': 'P(disease | positive) = ? (four decimal places)',
+  'Koşul “indirimli”: yeni evrende kaç müşteri var?': 'Given a discounted purchase, how many customers are in the relevant group?',
+  'Bunların kaçı kartla ödedi?': 'How many of these customers paid by card?',
+  'P(kart | indirimli) = ? (dört ondalık)': 'P(card | discount) = ? (four decimal places)',
+  'Kaçırma olasılığı q = ?': 'What is the probability q of missing a shot?',
+  'Bu isabet olasılığı; kaçırma 1 − p.': 'That is the probability of scoring; the probability of missing is 1 − p.',
+  'Dizilim sayısıyla çarpmayı unuttun.': 'Multiply by the number of arrangements.',
+  'Olasılıkları topladın; tümleyeni kullan.': 'Use the complement instead of adding these probabilities.',
+  'Bir mağazada 1 haftalık alışverişler: A = <b>kart ile ödedi</b>, B = <b>indirimli ürün aldı</b>. İndirimli ürün alan bir müşterinin kartla ödeme olasılığı nedir?': 'For one week of purchases at a store, A means <b>paid by card</b> and B means <b>bought a discounted item</b>. Given that a customer bought a discounted item, what is the probability they paid by card?'
+});
+Object.assign(window.IST_EN, {
+  '1. basamak · çözülmüş örnek': 'Step 1 · worked example',
+  '2. basamak · son adım sende': 'Step 2 · complete the final step',
+  '3. basamak · son iki adım sende': 'Step 3 · complete the final two steps',
+  '4. basamak · hepsi sende': 'Step 4 · solve it independently',
+  'sıradaki basamak →': 'Next step →',
+  'seriyi bitir ✓': 'Finish the series ✓',
+  'seriyi baştan al': 'Restart the series',
+  'bu basamağı yeni sayılarla tekrarla ↻': 'Retry this step with new numbers ↻',
+  'anladım, sıradaki →': 'Got it, next →'
+});
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Öğrencinin <b>ağırlıklı ortalaması</b> kaçtır? (iki ondalık)', 'What is the student’s <b>weighted mean</b>? (two decimal places)'],
+  ['Açıklık kaçtır?', 'What is the range?'],
+  ['Bir e-ticaret sitesinde siparişlerin %{n}’si iade ediliyor (bağımsız). Rastgele {n} sipariş seçiliyor.', 'On an e-commerce site, {0}% of orders are returned independently. A random sample of {1} orders is selected.'],
+  ['<b>En az bir</b> siparişin iade edilme olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>at least one</b> order is returned? (four decimal places)'],
+  ['Bir ürünün montaj süresi X (dakika) için yoğunluk fonksiyonu <b>f(x) = kx, 0 ≤ x ≤ {n}</b> (diğer yerlerde 0).', 'The assembly time X, in minutes, has density <b>f(x) = kx, 0 ≤ x ≤ {0}</b> and density zero elsewhere.'],
+  ['f’nin geçerli bir yoğunluk fonksiyonu olması için <b>k</b> kaç olmalıdır? (dört ondalık ya da kesir)', 'What value of <b>k</b> makes f a valid probability density? (four decimal places or a fraction)'],
+  ['Bir asansörün bekleme süresi (saniye) X, <b>{n} ile {n}</b> arasında düzgün dağılıyor.', 'The waiting time X for an elevator, in seconds, is uniformly distributed between <b>{0} and {1}</b>.'],
+  ['Bir metro hattında trenin gelmesine kalan süre (dakika × 0,5) X, <b>{n} ile {n}</b> arasında düzgün dağılıyor.', 'The time X until the next metro train, in half-minute units, is uniformly distributed between <b>{0} and {1}</b>.'],
+  ['Bir paketin depoda hazırlanma süresi (dakika) X, <b>{n} ile {n}</b> arasında düzgün dağılıyor.', 'The preparation time X for a package in a warehouse, in minutes, is uniformly distributed between <b>{0} and {1}</b>.'],
+  ['<b>P(X ≥ {n})</b> kaçtır? (dört ondalık)', 'What is <b>P(X ≥ {0})</b>? (four decimal places)'],
+  ['<b>P(X ≥ {n})</b> kaçtır?', 'What is <b>P(X ≥ {0})</b>?'],
+  ['Bir girişimci üç mağaza yerinden birini seçecek; yıllık kâr (TL) talebe bağlı.', 'An entrepreneur must choose one of three store locations. Annual profit, in TL, depends on demand.'],
+  ['<b>Maximax</b> (iyimser) kritere göre hangi seçenek seçilir?', 'Which alternative does the optimistic <b>maximax</b> criterion select?'],
+  ['Seçilenlerin <b>tam {n}</b> tanesinin kadın olma olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>exactly {0}</b> of those selected are women? (four decimal places)']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir yönetim kurulu adayları: toplam <b>{n}</b>, bunların <b>{n}</b> tanesi kadın. Yerine koymadan rastgele <b>{n}</b> tanesi seçiliyor.', 'There are <b>{0}</b> candidates for a board, <b>{1}</b> of whom are women. A sample of <b>{2}</b> candidates is selected without replacement.'],
+  ['Bir depodaki laptoplar: toplam <b>{n}</b>, bunların <b>{n}</b> tanesi kusurlu. Yerine koymadan rastgele <b>{n}</b> tanesi seçiliyor.', 'A warehouse has <b>{0}</b> laptops, <b>{1}</b> of which are defective. A sample of <b>{2}</b> laptops is selected without replacement.'],
+  ['Bir fon sepetindeki hisseler: toplam <b>{n}</b>, bunların <b>{n}</b> tanesi teknoloji. Yerine koymadan rastgele <b>{n}</b> tanesi seçiliyor.', 'An investment portfolio contains <b>{0}</b> stocks, <b>{1}</b> of which are technology stocks. A sample of <b>{2}</b> stocks is selected without replacement.'],
+  ['Seçilenlerin <b>tam {n}</b> tanesinin kusurlu olma olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>exactly {0}</b> selected laptops are defective? (four decimal places)'],
+  ['Seçilenlerin <b>tam {n}</b> tanesinin teknoloji olma olasılığı kaçtır? (dört ondalık)', 'What is the probability that <b>exactly {0}</b> selected stocks are technology stocks? (four decimal places)']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['1000 kişilik bir kasaba. Henüz kimseyi test etmedik.', 'A town has 1,000 people. Nobody has been tested yet.'],
+  ['<b>1. Taban oranı.</b> Yaygınlık %{n}: 1000 kişiden <b>{n}</b> kişi hasta. P(H) = {n} / 1000.', '<b>1. Base rate.</b> Disease prevalence is {0}%. Of 1,000 people, <b>{1}</b> have the disease. P(H) = {2} / 1,000.'],
+  ['<b>2. Test.</b> Hastalarda %{n} oranında pozitif: <b style="color:#C8553D">{n}</b> kişi. Sağlamlarda da %{n} oranında yanlışlıkla pozitif: <b style="color:#B9821F">{n}</b> kişi.', '<b>2. Test.</b> Among people with the disease, {0}% test positive: <b style="color:#C8553D">{1}</b> people. Among healthy people, {2}% receive a false positive: <b style="color:#B9821F">{3}</b> people.'],
+  ['<b>3. Yalnız pozitiflere bak.</b> Sonucun pozitifse artık evren şu {n} kişi: {n} gerçek + {n} yanlış alarm.', '<b>3. Focus on positive results.</b> Given a positive result, the relevant group is these {0} people: {1} true positives and {2} false positives.'],
+  ['<b>4. Cevap.</b> Pozitiflerden {n} kişi hasta: P(H | +) = {n} / {n} = <b>%{n}</b>. Hastalık nadir olduğundan pozitiflerin çoğu yanlış alarm (taban oranı yanılgısı).', '<b>4. Result.</b> Of the positive results, {0} are from people with the disease: P(H | +) = {1} / {2} = <b>{3}%</b>. Because the disease is rare, most positives are false alarms: the base-rate effect.'],
+  ['<b>4. Cevap.</b> Pozitiflerden {n} kişi hasta: P(H | +) = {n} / {n} = <b>%{n}</b>. Hastalık yaygın ya da test çok özgül; pozitif sonuç güçlü bir kanıt.', '<b>4. Result.</b> Of the positive results, {0} are from people with the disease: P(H | +) = {1} / {2} = <b>{3}%</b>. With higher prevalence or a more specific test, a positive result provides stronger evidence.']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir bayide günlük satılan elektrikli bisiklet sayısı X’in dağılımı yanda. Bir değer silinmiş.', 'The table shows the distribution of daily electric-bike sales X at a dealership. One probability is missing.'],
+  ['<b>k</b> kaç olmalıdır?', 'What must <b>k</b> be?'],
+  ['Bir kafede günlük reklam harcaması (x, yüz TL) ve kahve satışı (y, düzine):', 'At a café, daily advertising spending x is measured in hundreds of TL and coffee sales y in dozens:'],
+  ['En küçük kareler doğrusunun <b>eğimi b</b> kaçtır? (üç ondalık)', 'What is the <b>slope b</b> of the least-squares regression line? (three decimal places)'],
+  ['Bir bankada kredi kartı başvurularının %{n}’i reddediliyor. Bugün {n} başvuru var.', 'A bank rejects {0}% of credit-card applications. Today it has {1} applications.'],
+  ['Reddedilen başvuru sayısının <b>standart sapması</b> kaçtır? (iki ondalık)', 'What is the <b>standard deviation</b> of the number of rejected applications? (two decimal places)']
+);
+window.IST_EN_RICH_TEMPLATES.push(
+  ['Bir mağazada 1 haftalık alışverişler: A = <b>kart ile ödedi</b>, B = <b>indirimli ürün aldı</b>. İndirimli ürün alan bir müşterinin kartla ödeme olasılığı nedir?', 'For one week of purchases at a store, A means <b>paid by card</b> and B means <b>bought a discounted item</b>. Given that a customer bought a discounted item, what is the probability they paid by card?'],
+  ['Basketbolcunun isabet oranı <b>%{n}</b>. <b>{n}</b> atışta <b>tam {n}</b> kaçırma olasılığı nedir?', 'A basketball player scores on <b>{0}%</b> of shots. What is the probability of missing <b>exactly {2}</b> of <b>{1}</b> shots?']
+);

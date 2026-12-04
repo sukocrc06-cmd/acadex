@@ -16,16 +16,19 @@
       {
         b: 'Verinin “ortası” nerede?', terim: [['merkezî eğilim ölçüsü', 'measure of central tendency'], ['tipik değer', 'typical value']],
         t: '<p>Bir veri setini tek bir sayıyla özetlemek istediğimizde “tipik” değeri ararız. Bunu yapan ölçülere <b>merkezî eğilim ölçüleri</b> denir.</p><p>Bu hafta ikisini öğreniyoruz: <b>mod</b> (en sık görülen değer) ve <b>medyan</b> (sıralı verinin tam ortası). Gelecek hafta: ortalamalar.</p>',
+        en: '<p>When summarizing a dataset with one number, we look for a “typical” value. Such summaries are called <b>measures of central tendency</b>.</p><p>This week covers the <b>mode</b> (the most frequent value) and the <b>median</b> (the middle of ordered data). Means follow next week.</p>',
         v: function () { return V.dots({ v: YAS, min: 10, max: 30, h: 260, step: 2, mark: [[16, 'mod 16', PAL[1]], [17.5, 'medyan 17,5', PAL[2]]], xlab: 'yetenek yarışmasındaki 24 yarışmacının yaşı' }); }
       },
       {
         b: 'Mod: en sık görülen değer', terim: [['mod', 'mode'], ['tek modlu', 'unimodal'], ['iki modlu', 'bimodal']],
         t: '<p>(3, 1, 3, 2, 10, 9, 3, 10, 3, 4) verisinde <b>3</b> dört kez geçiyor → <b>mod = 3</b>.</p><p>Bir veride hiç mod olmayabilir (her değer bir kez), bir mod (<b>tek modlu</b>) ya da iki mod (<b>iki modlu</b>) olabilir. Mod, <b>nominal veride</b> de kullanılabilen tek merkezî eğilim ölçüsüdür.</p>',
+        en: '<p>In the dataset (3, 1, 3, 2, 10, 9, 3, 10, 3, 4), <b>3</b> occurs four times, so the <b>mode is 3</b>.</p><p>A dataset may have no mode (if every value appears once), one mode (<b>unimodal</b>) or two modes (<b>bimodal</b>). The mode is the only measure of central tendency that can be used with <b>nominal data</b>.</p>',
         v: function () { return V.dots({ v: [3, 1, 3, 2, 10, 9, 3, 10, 3, 4], min: 0, max: 11, h: 240, r: 10, hi: function (v) { return v === 3; }, mark: [[3, 'mod = 3', PAL[1]]] }); }
       },
       {
         b: 'Frekans tablosundan mod', terim: [['frekans dağılımı', 'frequency distribution']],
         t: '<p>24 yarışmacının yaşları sıralanıp her yaşın kaç kez geçtiği sayılır. Sütun grafiğinde en uzun sütun <b>16 yaş</b> (4 kez).</p><p>Başka hiçbir yaş 4 kez geçmediği için dağılım <b>tek modlu</b>: modal yaş <b>16</b>.</p>',
+        en: '<p>Order the ages of 24 contestants and count how often each age occurs. The tallest bar represents <b>age 16</b>, which occurs four times.</p><p>No other age occurs four times, so the distribution is <b>unimodal</b>, with a modal age of <b>16</b>.</p>',
         v: function () {
           var u = M.sort(YAS).filter(function (v, i, a) { return a.indexOf(v) === i; });
           return V.bars({ x: u.map(String), y: u.map(function (v) { return YAS.filter(function (w) { return w === v; }).length; }), h: 270, max: 5, ticks: 5, fmt: function (v) { return nf(v, 0); }, hi: [u.indexOf(16)], xlab: 'yaş', ylab: 'frekans' });
@@ -34,6 +37,7 @@
       {
         b: 'Gruplanmış veride mod', terim: [['modal sınıf', 'modal class'], ['interpolasyon', 'interpolation']],
         t: '<p>Veri yalnızca sınıflar hâlinde verilmişse: 1) en yüksek frekanslı <b>modal sınıfı</b> bul (15–20, f = 10); 2) formülü uygula:</p><p class="mono" style="font-size:15px">Mo = L + d₁ / (d₁ + d₂) × h</p><p>L: modal sınıfın alt sınırı, d₁: önceki sınıfla fark, d₂: sonraki sınıfla fark, h: genişlik. Sonuç 18; gerçek mod 16’ya yakın bir <b>tahmin</b>.</p>',
+        en: '<p>When only grouped data are available: 1) identify the <b>modal class</b> with the highest frequency (15–20, f = 10); 2) apply the formula:</p><p class="mono" style="font-size:15px">Mo = L + d₁ / (d₁ + d₂) × h</p><p>L is the lower limit of the modal class, d₁ and d₂ are its frequency differences from the adjacent classes, and h is class width. The result, 18, is an <b>estimate</b> near the ungrouped mode of 16.</p>',
         v: function () {
           return V.ust(V.hist({ edges: [10, 15, 20, 25, 30], y: [4, 10, 6, 4], h: 200, hi: [1], xlab: 'yaş sınıfı' }),
             V.fx([{ s: 'd₁ = 10 − 4, d₂ = 10 − 6', h: 'd₁ = <b>6</b>, d₂ = <b>4</b>, h = <b>5</b>, L = <b>15</b>' }, { s: 'gruplanmış mod', h: 'Mo = 15 + 6 / (6 + 4) × 5 = <b>18</b>', son: true }], 0.8));
@@ -42,6 +46,7 @@
       {
         b: 'Medyan: sıralı verinin ortası', terim: [['medyan', 'median'], ['konum', 'position']],
         t: '<p>1) Veriyi küçükten büyüğe sırala. 2) Konumu bul: <b>(n + 1) / 2</b>.</p><ul><li>n tek: tam ortadaki gözlem. 9 günlük mesaj sayısında konum (9 + 1)/2 = 5 → medyan 5. değer.</li><li>n çift: iki ortadakinin ortalaması. 24 yaşta konum 12,5 → 12. ve 13. değerlerin ortalaması: (17 + 18) / 2 = <b>17,5</b>.</li></ul>',
+        en: '<p>1) Sort the data from smallest to largest. 2) Find the middle position: <b>(n + 1) / 2</b>.</p><ul><li>If n is odd, take the middle observation. For 9 daily message counts, (9 + 1)/2 = 5, so the median is the 5th value.</li><li>If n is even, average the two middle values. For 24 ages, position 12.5 lies between the 12th and 13th values: (17 + 18) / 2 = <b>17.5</b>.</li></ul>',
         v: function () {
           var a = [3, 4, 5, 6, 7, 8, 9, 10, 12], s = '';
           a.forEach(function (v, i) { var mid = i === 4; s += '<g class="dp" ' + d(i * 0.12) + '><rect x="' + (14 + i * 58) + '" y="' + (mid ? 50 : 70) + '" width="50" height="50" rx="10" fill="' + (mid ? PAL[2] : '#fff') + '" stroke="#0D1838" stroke-width="2"/><text x="' + (39 + i * 58) + '" y="' + (mid ? 82 : 102) + '" text-anchor="middle" font-weight="800" font-size="18" fill="' + (mid ? '#fff' : '#0D1838') + '">' + v + '</text></g><text class="lbm" x="' + (39 + i * 58) + '" y="140" text-anchor="middle">' + (i + 1) + '.</text>'; });
@@ -53,6 +58,7 @@
       {
         b: 'Gruplanmış medyan ve dirençli ölçüler', terim: [['medyan sınıfı', 'median class'], ['dirençli ölçü', 'resistant measure'], ['aykırı değer', 'outlier']],
         t: '<p>Gruplanmış veride: n/2 = 12. gözlemi içeren sınıf medyan sınıfıdır (birikimli frekans 4 → 14: <b>15–20</b>).</p><p class="mono" style="font-size:15px">Me = L + (n/2 − F) / f × h</p><p>Medyan ve mod <b>dirençli</b> ölçülerdir: en büyük değeri 29’dan 290’a çıkarsak medyan değişmez, ortalama ise fırlar.</p>',
+        en: '<p>For grouped data, the class containing observation n/2 = 12 is the median class (cumulative frequency moves from 4 to 14 in class <b>15–20</b>).</p><p class="mono" style="font-size:15px">Me = L + (n/2 − F) / f × h</p><p>The median and mode are <b>resistant</b> measures: changing the largest value from 29 to 290 leaves the median unchanged but raises the mean sharply.</p>',
         v: function () {
           return V.fx([{ s: 'F: medyan sınıfından önceki birikimli frekans', h: 'L = <b>15</b>, n/2 = <b>12</b>, F = <b>4</b>, f = <b>10</b>, h = <b>5</b>' }, { s: 'gruplanmış medyan', h: 'Me = 15 + (12 − 4) / 10 × 5 = <b>19</b>', son: true },
             { s: 'aykırı değer testi: 29 → 290', h: 'ortalama: 19,1 → <b>30,0</b> · medyan: 17,5 → <b>17,5</b>' }], 0.2, 0.7);
@@ -129,6 +135,7 @@
       {
         b: 'Aritmetik ortalama: denge noktası', terim: [['aritmetik ortalama', 'arithmetic mean'], ['örneklem ortalaması', 'sample mean x̄'], ['anakütle ortalaması', 'population mean μ']],
         t: '<p>Tüm değerleri topla, sayıya böl: <b>x̄ = Σx / n</b> (örneklem), <b>μ = Σx / N</b> (anakütle).</p><p>Ortalama bir tahterevallinin <b>denge noktasıdır</b>: değerler bir tahta üzerinde ağırlık olsaydı, tahta tam ortalamanın üstünde dengede kalırdı.</p>',
+        en: '<p>Add the values and divide by their count: <b>x̄ = Σx / n</b> for a sample, or <b>μ = Σx / N</b> for a population.</p><p>The mean is a <b>balance point</b>. If the values were weights on a board, it would balance at the mean.</p>',
         v: function () {
           var a = [2, 4, 4, 7, 13], m = M.mean(a), xs = V.sc(0, 15, 40, 500), s = '', c = {};
           s += '<rect class="fd" x="30" y="150" width="480" height="10" rx="5" fill="#8A6D3B" stroke="#0D1838" stroke-width="1.5"/>';
@@ -141,6 +148,7 @@
       {
         b: 'Frekans tablosundan ve gruplanmış veriden ortalama', terim: [['sınıf orta noktası', 'class midpoint'], ['gruplanmış ortalama', 'grouped mean']],
         t: '<p>Frekans tablosunda her değer frekansı kadar sayılır: <b>x̄ = Σf·x / Σf</b>.</p><p>Gruplanmış veride gerçek değerleri bilmeyiz; her sınıfı <b>orta noktasıyla</b> (m) temsil ederiz: <b>x̄ ≈ Σf·m / n</b>. Yarışmacı yaşlarında: 470 / 24 ≈ <b>19,58</b> (gerçek ortalama 19,13).</p>',
+        en: '<p>In a frequency table, count each value as many times as its frequency: <b>x̄ = Σf·x / Σf</b>.</p><p>With grouped data, individual values are unknown, so represent each class by its <b>midpoint</b> (m): <b>x̄ ≈ Σf·m / n</b>. For the contestants’ ages, 470 / 24 ≈ <b>19.58</b>, compared with the actual mean of 19.13.</p>',
         v: function () {
           return V.ust(V.tablo(['Sınıf', 'm', 'f', 'f·m'], YASG.map(function (g) { var m = g[1] + 2.5; return [g[0], nf(m, 1), String(g[2]), nf(m * g[2], 1)]; }).concat([['<b>Toplam</b>', '', '<b>24</b>', '<b>470</b>']]), { n: [1, 2, 3], st: 0.2 }),
             V.fx([{ s: 'gruplanmış ortalama', h: 'x̄ ≈ 470 / 24 = <b>19,58</b>', son: true }], 1.2));
@@ -149,6 +157,7 @@
       {
         b: 'Ağırlıklı ortalama', terim: [['ağırlıklı ortalama', 'weighted mean'], ['ağırlık', 'weight']],
         t: '<p>Değerlerin önemi eşit değilse her değer bir <b>ağırlıkla</b> (w) çarpılır: <b>x̄w = Σw·x / Σw</b>.</p><p>Ders notu: vize %30, ödev %20, final %50. Puanlar 70, 90, 60 → 0,3·70 + 0,2·90 + 0,5·60 = <b>69</b>. Basit ortalama (73,3) finalin ağırlığını yok sayar.</p><p>Kumaş alımında da metre başı ortalama maliyet, <b>alınan miktarla</b> ağırlıklandırılır.</p>',
+        en: '<p>When values carry different importance, multiply each by a <b>weight</b> (w): <b>x̄w = Σw·x / Σw</b>.</p><p>For a course grade, the midterm counts 30%, homework 20%, and the final 50%. Scores of 70, 90 and 60 give 0.3·70 + 0.2·90 + 0.5·60 = <b>69</b>. The unweighted mean (73.3) ignores the final’s greater weight.</p><p>Likewise, average cost per meter of fabric should be weighted by the <b>quantity purchased</b>.</p>',
         v: function () {
           var it = [['Vize', 30, 70, PAL[0]], ['Ödev', 20, 90, PAL[2]], ['Final', 50, 60, PAL[1]]], s = '', x = 30;
           it.forEach(function (t, i) { var w = t[1] * 4.6; s += '<rect class="gx" ' + d(i * 0.3) + ' x="' + x + '" y="40" width="' + w + '" height="56" fill="' + t[3] + '" stroke="#0D1838" stroke-width="2"/><text class="lbb fd" ' + d(0.3 + i * 0.3) + ' x="' + (x + w / 2) + '" y="66" text-anchor="middle" style="fill:#fff">' + t[0] + ' %' + t[1] + '</text><text class="fd" ' + d(0.3 + i * 0.3) + ' x="' + (x + w / 2) + '" y="86" text-anchor="middle" fill="#fff" font-size="12">puan ' + t[2] + '</text>'; x += w; });
@@ -159,6 +168,7 @@
       {
         b: 'Ortalamanın özellikleri', terim: [['sapma', 'deviation'], ['doğrusal dönüşüm', 'linear transformation']],
         t: '<ul><li>Sapmaların toplamı sıfırdır: <b>Σ(x − x̄) = 0</b>.</li><li>Her değere a eklenirse ortalama da a artar; her değer b ile çarpılırsa ortalama da b ile çarpılır: <b>ort(bx + a) = b·x̄ + a</b>.</li><li>Tüm değerleri kullanır, bu yüzden <b>aykırı değerlere duyarlıdır</b> (dirençli değildir).</li></ul>',
+        en: '<ul><li>The deviations from the mean sum to zero: <b>Σ(x − x̄) = 0</b>.</li><li>Adding a to every value adds a to the mean; multiplying every value by b multiplies the mean by b: <b>mean(bx + a) = b·x̄ + a</b>.</li><li>The mean uses every value, so it is <b>sensitive to outliers</b> (not resistant).</li></ul>',
         v: function () {
           var a = [3, 5, 6, 8, 13], m = 7, s = '', ys = V.sc(-7, 7, 230, 30);
           s += '<line x1="40" x2="520" y1="' + ys(0) + '" y2="' + ys(0) + '" stroke="#0D1838" stroke-width="2"/><text class="lbb" x="524" y="' + (ys(0) + 4) + '">x̄=7</text>';
@@ -170,6 +180,7 @@
       {
         b: 'Geometrik ortalama: büyüme oranları', terim: [['geometrik ortalama', 'geometric mean'], ['büyüme oranı', 'growth rate']],
         t: '<p>Oranlar <b>çarpılarak</b> birikir. Bir yatırım üç yılda %10, %50 ve −%20 getirdiyse ortalama yıllık getiri aritmetik ortalama (%13,3) <b>değildir</b>.</p><p class="mono">G = (1,10 × 1,50 × 0,80)^(1/3) − 1 ≈ <b>%9,7</b></p><p>Sağlama: 100 TL → 110 → 165 → 132. 100 × 1,097³ ≈ 132 ✓. Geometrik ortalama yalnızca pozitif değerlerle ve oran ölçeğinde kullanılır.</p>',
+        en: '<p>Growth factors <b>multiply</b> over time. If an investment returns 10%, 50% and −20% over three years, the average annual return is <b>not</b> the arithmetic mean of 13.3%.</p><p class="mono">G = (1.10 × 1.50 × 0.80)^(1/3) − 1 ≈ <b>9.7%</b></p><p>Check: 100 TL → 110 → 165 → 132. Also, 100 × 1.097³ ≈ 132 ✓. A geometric mean is used for positive values on a ratio scale.</p>',
         v: function () {
           return V.ust(V.bars({ x: ['başlangıç', '1. yıl +%10', '2. yıl +%50', '3. yıl −%20'], y: [100, 110, 165, 132], h: 200, max: 180, fmt: function (v) { return nf(v, 0); }, renk: [PAL[7], PAL[2], PAL[2], PAL[1]] }),
             V.fx([{ s: 'aritmetik (yanlış)', h: '(10 + 50 − 20) / 3 = %13,3 → 100 × 1,133³ = 145 ✗' }, { s: 'geometrik (doğru)', h: '(1,1 · 1,5 · 0,8)^(1/3) − 1 = <b>%9,7</b> → 132 ✓', son: true }], 1));
@@ -178,6 +189,7 @@
       {
         b: 'Kırpılmış ortalama, orta değer ve doğru ölçüyü seçmek', terim: [['kırpılmış ortalama', 'trimmed mean'], ['orta değer', 'midrange']],
         t: '<p><b>Kırpılmış ortalama:</b> sıralı verinin iki ucundan aynı oranda (ör. %10) değer atılır, kalanların ortalaması alınır; aykırı değerin etkisini azaltır.</p><p><b>Orta değer:</b> (en küçük + en büyük) / 2; hızlıdır ama aykırı değere çok duyarlıdır.</p>',
+        en: '<p><b>Trimmed mean:</b> remove the same proportion of values (for example, 10%) from each end of the ordered data, then average the remainder. This reduces the effect of outliers.</p><p><b>Midrange:</b> (minimum + maximum) / 2. It is easy to calculate but highly sensitive to outliers.</p>',
         v: function () {
           return V.tablo(['Ölçek', 'Mod', 'Medyan', 'Ortalama', 'Geometrik'], [['Nominal', '✓', '–', '–', '–'], ['Ordinal', '✓', '✓', '–', '–'], ['Aralık', '✓', '✓', '✓', '–'], ['Oran', '✓', '✓', '✓', '✓']], { st: 0.25, hi: { '0,1': 'ht', '1,2': 'ht', '2,3': 'ht', '3,4': 'ht' }, cap: 'Yeşil: o ölçekte eklenen yeni ölçü' });
         }
@@ -258,6 +270,7 @@
       {
         b: 'Rastgele deney, örnek uzay, olay', terim: [['rastgele deney', 'random experiment'], ['örnek uzay', 'sample space S'], ['olay', 'event'], ['sonuç', 'outcome']],
         t: '<p><b>Rastgele deney:</b> sonucu önceden kesin bilinmeyen süreç (zar atmak). <b>Örnek uzay</b> S tüm olası sonuçların kümesidir: S = {1, 2, 3, 4, 5, 6}.</p><p><b>Olay</b>, örnek uzayın bir alt kümesidir. “Çift sayı gelmesi” olayı: A = {2, 4, 6}.</p>',
+        en: '<p><b>Random experiment:</b> a process whose outcome cannot be known in advance, such as rolling a die. The <b>sample space</b> S contains all possible outcomes: S = {1, 2, 3, 4, 5, 6}.</p><p>An <b>event</b> is a subset of the sample space. The event “rolling an even number” is A = {2, 4, 6}.</p>',
         v: function () {
           var pips = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }, s = '';
           for (var k = 1; k <= 6; k++) {
@@ -274,6 +287,7 @@
       {
         b: 'Olasılığa üç yaklaşım', terim: [['klasik', 'classical'], ['deneysel (göreli frekans)', 'empirical / relative frequency'], ['öznel', 'subjective']],
         t: '<ul><li><b>Klasik:</b> sonuçlar eşit olasılıklıysa P(A) = (A’daki sonuç sayısı) / (toplam sonuç sayısı). Hilesiz zarda P(3) = 1/6.</li><li><b>Deneysel:</b> deneyi çok kez tekrarla, göreli frekansı al. Deneme sayısı arttıkça 1/6’ya yaklaşır.</li><li><b>Öznel:</b> veri yoksa uzman görüşüne dayanan inanç derecesi (“yeni ürünün tutma olasılığı %70”).</li></ul>',
+        en: '<ul><li><b>Classical:</b> when outcomes are equally likely, P(A) = (number of outcomes in A) / (total number of outcomes). For a fair die, P(3) = 1/6.</li><li><b>Empirical:</b> repeat the experiment and calculate relative frequency. As the number of rolls increases, the frequency of a 3 tends toward 1/6.</li><li><b>Subjective:</b> when data are unavailable, assign a probability based on expert judgment (for example, a 70% chance that a new product succeeds).</li></ul>',
         v: function () {
           var r = IST.rng(17), xs = [], ys = [], c = 0;
           for (var i = 1; i <= 600; i++) { if (r.int(1, 6) === 3) c++; if (i % 15 === 0) { xs.push(i); ys.push(c / i); } }
@@ -283,6 +297,7 @@
       {
         b: 'Sayma kuralları', terim: [['çarpma kuralı', 'multiplication rule'], ['permütasyon', 'permutation'], ['kombinasyon', 'combination']],
         t: '<p><b>Çarpma kuralı:</b> k adımda n₁, n₂… seçenek varsa toplam n₁·n₂·… sonuç.</p><p><b>Permütasyon</b> (sıra önemli): P(n, k) = n! / (n − k)!. 5 adaydan başkan ve yardımcı: 5·4 = 20.</p><p><b>Kombinasyon</b> (sıra önemsiz): C(n, k) = n! / (k!(n − k)!). 5 adaydan 2 kişilik komite: <b>10</b>.</p>',
+        en: '<p><b>Multiplication rule:</b> if successive steps offer n₁, n₂, … choices, there are n₁·n₂·… possible outcomes.</p><p><b>Permutation</b> (order matters): P(n, k) = n! / (n − k)!. Choosing a chair and deputy from 5 candidates gives 5·4 = 20 outcomes.</p><p><b>Combination</b> (order does not matter): C(n, k) = n! / (k!(n − k)!). Choosing a 2-person committee from 5 candidates gives <b>10</b> outcomes.</p>',
         v: function () {
           var s = '', P = [], ad = ['A', 'B', 'C', 'D', 'E'];
           for (var i = 0; i < 5; i++) for (var j = i + 1; j < 5; j++) P.push([i, j]);
@@ -294,11 +309,13 @@
       {
         b: 'Aksiyomlar ve toplama kuralı', terim: [['Kolmogorov aksiyomları', 'axioms of probability'], ['birleşim', 'union A∪B'], ['kesişim', 'intersection A∩B']],
         t: '<p>1) 0 ≤ P(A) ≤ 1 · 2) P(S) = 1 · 3) Ayrık olaylar için P(A∪B) = P(A) + P(B).</p><p>Genel <b>toplama kuralı</b>: P(A∪B) = P(A) + P(B) − P(A∩B).</p><p>Müdür yardımcılarından kıdemlinin geç kalma olasılığı 0,07, gencin 0,05, ikisinin birden 0,03. En az birinin geç kalma olasılığı: 0,07 + 0,05 − 0,03 = <b>0,09</b>.</p>',
+        en: '<p>1) 0 ≤ P(A) ≤ 1 · 2) P(S) = 1 · 3) For mutually exclusive events, P(A∪B) = P(A) + P(B).</p><p>The general <b>addition rule</b> is P(A∪B) = P(A) + P(B) − P(A∩B).</p><p>The senior deputy manager has a 0.07 probability of being late, the junior deputy a 0.05 probability, and both a 0.03 probability. The probability that at least one is late is 0.07 + 0.05 − 0.03 = <b>0.09</b>.</p>',
         v: function () { return V.ust(venn(0.28, 0.2, 0.12, { la: 'Kıdemli', lb: 'Genç', t: ['0,04', '0,03', '0,02'] }), V.fx([{ s: 'toplama kuralı', h: 'P(K∪G) = 0,07 + 0,05 − 0,03 = <b>0,09</b>', son: true }], 1)); }
       },
       {
         b: 'Bağımsız olaylar: çarpma kuralı', terim: [['bağımsız olaylar', 'independent events'], ['çarpma kuralı', 'multiplication rule']],
         t: '<p>A’nın gerçekleşmesi B’nin olasılığını değiştirmiyorsa A ve B <b>bağımsızdır</b>: <b>P(A∩B) = P(A)·P(B)</b>.</p><p>Bir mağaza aynı modelden 4 telefon alıyor; her birinin 2 yıl sorunsuz çalışma olasılığı 0,95 ve arızalar bağımsız. Dördünün de sorunsuz çalışma olasılığı: 0,95⁴ = <b>0,8145</b>.</p>',
+        en: '<p>If the occurrence of A does not change the probability of B, the events are <b>independent</b>: <b>P(A∩B) = P(A)·P(B)</b>.</p><p>A store buys 4 phones of the same model. Each has a 0.95 probability of operating without failure for two years, independently of the others. The probability that all four operate without failure is 0.95⁴ = <b>0.8145</b>.</p>',
         v: function () {
           var s = '', p = 1;
           for (var i = 0; i < 4; i++) { p *= 0.95; s += '<g class="pop" ' + d(i * 0.3) + '><rect x="' + (30 + i * 125) + '" y="40" width="58" height="96" rx="10" fill="#0D1838"/><rect x="' + (36 + i * 125) + '" y="50" width="46" height="70" rx="4" fill="#DDEBFA"/><text x="' + (59 + i * 125) + '" y="92" text-anchor="middle" font-size="22">✓</text></g><text class="lbm fd" ' + d(0.15 + i * 0.3) + ' x="' + (59 + i * 125) + '" y="160" text-anchor="middle">0,95</text>'; if (i < 3) s += '<text class="lbb fd" ' + d(0.2 + i * 0.3) + ' x="' + (121 + i * 125) + '" y="92" text-anchor="middle">×</text>'; s += '<text class="lbm fd" ' + d(0.3 + i * 0.3) + ' x="' + (59 + i * 125) + '" y="182" text-anchor="middle" style="fill:#C8553D">= ' + nf(p, 4) + '</text>'; }
@@ -309,6 +326,7 @@
       {
         b: 'Koşullu olasılık ve Bayes teoremi', terim: [['koşullu olasılık', 'conditional probability P(A|B)'], ['Bayes teoremi', 'Bayes’ theorem'], ['ön / son olasılık', 'prior / posterior']],
         t: '<p><b>P(A|B) = P(A∩B) / P(B)</b>: B olduğu bilindiğinde A’nın olasılığı.</p><p>Havalimanındaki araçların %50’si A, %30’u B, %20’si C firmasından. Bakım gerektirme oranları sırasıyla %10, %15, %5. Bakım gereken bir aracın <b>B’den</b> olma olasılığı:</p><p class="mono">0,30·0,15 / (0,05 + 0,045 + 0,01) = <b>0,4286</b></p><p>Ön olasılık 0,30 idi; bakım bilgisi onu 0,43’e çıkardı.</p>',
+        en: '<p><b>P(A|B) = P(A∩B) / P(B)</b>: the probability of A given that B occurred.</p><p>At an airport, 50% of vehicles are from company A, 30% from B, and 20% from C. Their respective maintenance rates are 10%, 15%, and 5%. What is the probability that a vehicle requiring maintenance is <b>from company B</b>?</p><p class="mono">0.30·0.15 / (0.05 + 0.045 + 0.01) = <b>0.4286</b></p><p>The prior probability was 0.30; knowing that the vehicle needs maintenance raises it to about 0.43.</p>',
         v: function () {
           var br = [['A', 0.5, 0.10], ['B', 0.3, 0.15], ['C', 0.2, 0.05]], s = '<circle cx="40" cy="140" r="8" fill="#0D1838"/>';
           br.forEach(function (b, i) {

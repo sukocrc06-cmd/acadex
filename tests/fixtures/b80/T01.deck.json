@@ -1,0 +1,2702 @@
+{
+  "id": "mx77rvaa7qpo",
+  "dbId": "1ef82720-445f-4a13-af17-0f0fd4b6d19a",
+  "title": "Kentsel Isı Adalarının Yaşlı Nüfus Sağlığına Etkileri",
+  "slides": [
+    {
+      "id": "mx77sjw00fw9",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Kentsel Isı Adalarının Yaşlı Nüfus Sağlığına Etkileri”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Araştırma Sorusu: KIA’nın Yaşlı Sağlığına Etkisi, Hipotez: KIA, Isı Stresi ve Kardiyovasküler Morbidite Arasındaki Bağlantı, Veri Toplama Yöntemleri: Uzaktan Algılama vs. Yerel Ölçüm, Yaşlı Sağlık Göstergeleri: Kritik Sayısal Bulgular. Sorular için sona zaman ayırdığını belirt.",
+      "els": [
+        {
+          "id": "mx77sldnop2b",
+          "type": "img",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1462331321792-cc44368b8894?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8dXJiYW4lMjBoZWF0JTIwaXNsYW5kJTIwc2F0ZWxsaXRlJTIwdmlld3xlbnwxfDB8fHwxNzk2MjgxNzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "aerial photograph of islands",
+          "credit": "NASA",
+          "creditUrl": "https://unsplash.com/photos/aerial-photograph-of-islands-WKT3TE5AQu0?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx77sldn0jpl",
+          "kap": 1,
+          "oran": 1.64,
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "WKT3TE5AQu0",
+            "sayfa": "https://unsplash.com/photos/aerial-photograph-of-islands-WKT3TE5AQu0?utm_source=acadex&utm_medium=referral",
+            "yazar": "NASA",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 9200,
+            "h": 5600
+          }
+        },
+        {
+          "id": "mx77sldne7aa",
+          "type": "rect",
+          "x": 56,
+          "y": 128,
+          "w": 700,
+          "h": 286,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B1220D9",
+          "dz": 1
+        },
+        {
+          "id": "mx77sldnehqp",
+          "type": "rect",
+          "x": 596,
+          "y": 508,
+          "w": 348,
+          "h": 26,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B122099",
+          "dz": 1
+        },
+        {
+          "id": "mx77sjw0cv33",
+          "type": "h",
+          "x": 84,
+          "y": 156,
+          "w": 640,
+          "h": 150,
+          "text": "Kentsel Isı Adalarının Yaşlı Nüfus Sağlığına Etkileri",
+          "size": 50,
+          "color": "#FFFFFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjw0m8nx",
+          "type": "mark",
+          "x": 84,
+          "y": 316,
+          "w": 160,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjw0dfa2",
+          "type": "t",
+          "x": 84,
+          "y": 346,
+          "w": 640,
+          "h": 40,
+          "text": "Aralık 2026",
+          "size": 20,
+          "color": "#D6DCEA",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sldn0jpl",
+          "type": "t",
+          "x": 600,
+          "y": 512,
+          "w": 340,
+          "h": 18,
+          "text": "Fotoğraf: NASA / Unsplash · Unsplash License",
+          "size": 11,
+          "color": "#FFFFFF",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "imgq": {
+        "q": "urban heat island satellite view",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "urban heat island satellite view",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "tam",
+        "skor": 0.49
+      }
+    },
+    {
+      "id": "mx77sk03fk9w",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Akışı tek nefeste anlat: Araştırma Sorusu: KIA’nın Yaşlı Sağlığına Etkisi, Hipotez: KIA, Isı Stresi ve Kardiyovasküler Morbidite…, Veri Toplama Yöntemleri: Uzaktan Algılama vs. Yerel Ölçüm, Yaşlı Sağlık Göstergeleri: Kritik Sayısal Bulgular ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+      "els": [
+        {
+          "id": "mx77sk031azk",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Gündem",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03kgri",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03xy8f",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 99,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk039fq9",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 95,
+          "text": "Araştırma Sorusu: KIA’nın Yaşlı Sağlığına Etkisi",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03z93m",
+          "type": "rect",
+          "x": 70,
+          "y": 264,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sk03uvij",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 64,
+          "h": 99,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03lfmy",
+          "type": "t",
+          "x": 144,
+          "y": 277,
+          "w": 321,
+          "h": 95,
+          "text": "Hipotez: KIA, Isı Stresi ve Kardiyovasküler Morbidite…",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk038rhn",
+          "type": "rect",
+          "x": 70,
+          "y": 377,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sk03ms3c",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 64,
+          "h": 99,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03jytl",
+          "type": "t",
+          "x": 144,
+          "y": 390,
+          "w": 321,
+          "h": 95,
+          "text": "Veri Toplama Yöntemleri: Uzaktan Algılama vs. Yerel Ölçüm",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03bvvc",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 99,
+          "text": "04",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03aqe3",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 95,
+          "text": "Yaşlı Sağlık Göstergeleri: Kritik Sayısal Bulgular",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03382u",
+          "type": "rect",
+          "x": 495,
+          "y": 264,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sk03cina",
+          "type": "h",
+          "x": 495,
+          "y": 273,
+          "w": 64,
+          "h": 99,
+          "text": "05",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03cooo",
+          "type": "t",
+          "x": 569,
+          "y": 277,
+          "w": 321,
+          "h": 95,
+          "text": "Bulguların Tartışılması ve Yöntem Sınırlılıkları",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03wr8t",
+          "type": "rect",
+          "x": 495,
+          "y": 377,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sk03gzcp",
+          "type": "h",
+          "x": 495,
+          "y": 386,
+          "w": 64,
+          "h": 99,
+          "text": "06",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03o1tl",
+          "type": "t",
+          "x": 569,
+          "y": 390,
+          "w": 321,
+          "h": 95,
+          "text": "İyileştirme Stratejileri ve Politika Önerileri",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx77sjw1uqc8",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Araştırmanın temel sorusu, kentsel ısı adalarının yaşlı yetişkinlerde kardiyovasküler morbiditeyi artırıp artırmadığını ortaya koymak. ABD metropol bölgelerinde 75 yaş üstü kadınlar ve kronik hastalıkları olanlar en yüksek risk grubunu oluşturuyor. Bu grup, sıcaklık artışına karşı en hassas olduğu için KIA etkileri burada daha belirgin oluyor. Sonraki slaytta hipotez ve beklenen mekanizmalara geçiyoruz.",
+      "els": [
+        {
+          "id": "mx77sjw1kn4p",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Araştırma Sorusu: KIA’nın Yaşlı Sağlığına Etkisi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjw13mvf",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjw168bv",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77sjw1pndb",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Soru",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77sjw1tv20",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sjw11oq5",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Kentsel ısı adaları (KIA) yaşlı yetişkinlerde kardiyovasküler morbiditeyi artırıyor mu?",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1cncbj01cchf58",
+              "text": "Soru: Kentsel ısı adaları (KIA) yaşlı yetişkinlerde kardiyovasküler morbiditeyi artırıyor mu?",
+              "h": "6h3ie41h8das0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "pnahp0geg1c70",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "pnahp0geg1c70"
+                  },
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  }
+                ],
+                "metinHash": "18igrr51acnmn9",
+                "kaynakImza": "n8lako17h1dv2",
+                "tarih": "2026-12-03T07:11:18.891Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjw18vsk",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77sjw1h805",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Bağlam",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77sjw1m3v0",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sjw1tz9b",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "ABD metropol bölgelerinde 75 yaş üstü kadınlar ve kronik hastalıkları olanlar en yüksek risk grubunu oluşturuyor. [1, 2]",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c18hlaog1vgg0k8",
+              "text": "Bağlam: ABD metropol bölgelerinde 75 yaş üstü kadınlar ve kronik hastalıkları olanlar en yüksek risk grubunu oluşturuyor.",
+              "h": "9jcch0144o7ng",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "p13w960k1gqd00g",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "p13w960k1gqd00g"
+                  }
+                ],
+                "metinHash": "1akea081ksel32",
+                "kaynakImza": "1euodot1rg3n1d",
+                "tarih": "2026-12-03T07:11:25.397Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjw11s1m",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77sjw1m748",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Önem",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77sjw1wmzj",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sjw1s665",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Yaşlanan nüfus ve artan şehirleşme, KIA’nın sağlık üzerindeki potansiyel yükünü anlamayı zorunlu kılıyor.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1oxy7vj1oawu7j",
+              "text": "Önem: Yaşlanan nüfus ve artan şehirleşme, KIA’nın sağlık üzerindeki potansiyel yükünü anlamayı zorunlu kılıyor.",
+              "h": "1hd8kd91nzkxvr",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "pnahp0geg1c70",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "pnahp0geg1c70"
+                  },
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  }
+                ],
+                "metinHash": "18d4rl11ny6sm9",
+                "kaynakImza": "n8lako17h1dv2",
+                "tarih": "2026-12-03T07:11:25.397Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 7,
+      "src": [
+        "wvnyrhl1778ku7",
+        "wnk1a858q67mb"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77sjxol8xv",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Hipotezimiz, KIA’nın sıcaklık artışı yoluyla doğrudan kardiyovasküler riskleri yükselttiğini öne sürüyor. Ayrıca, sosyal eşitsizliklerin bu etkiyi şiddetlendirdiği belirtiliyor. Örneğin, yüksek KIA yoğunluğuna sahip bölgelerde, 75 yaş üstü kadınların kalp yetmezliği vakalarında artış gözleniyor. Sonraki slaytta veri toplama yöntemlerine odaklanacağız.",
+      "els": [
+        {
+          "id": "mx77sjxnag5a",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Hipotez: KIA, Isı Stresi ve Kardiyovasküler Morbidite Arasındaki Bağlantı",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjxnf114",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjxncf2j",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 420,
+          "h": 340,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sjxnp685",
+          "type": "icon",
+          "x": 96,
+          "y": 182,
+          "w": 48,
+          "h": 48,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "thermometer"
+        },
+        {
+          "id": "mx77sjxnuxmt",
+          "type": "t",
+          "x": 96,
+          "y": 246,
+          "w": 368,
+          "h": 230,
+          "text": "Mekanizma: Yüksek KIA yoğunluğu (UHII) sıcaklık maruziyetini artırarak ısı stresine yol açar.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cezr00meeukck",
+              "text": "Mekanizma: Yüksek KIA yoğunluğu (UHII) sıcaklık maruziyetini artırarak ısı stresine yol açar.",
+              "h": "1617cpwsv9zi0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "pnahp0geg1c70",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w14w10qo1v5gmtk",
+                  "pid": "pz1gc623163fc",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "pnahp0geg1c70"
+                  },
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  },
+                  {
+                    "sid": "w14w10qo1v5gmtk",
+                    "pid": "pz1gc623163fc"
+                  }
+                ],
+                "metinHash": "1xewprp1rnhoe7",
+                "kaynakImza": "5dc5dsr1d3t6",
+                "tarih": "2026-12-03T07:11:25.397Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjxnhwz8",
+          "type": "rect",
+          "x": 510,
+          "y": 156,
+          "w": 380,
+          "h": 163,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx77sjxn034h",
+          "type": "icon",
+          "x": 528,
+          "y": 172,
+          "w": 28,
+          "h": 28,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "heart-pulse"
+        },
+        {
+          "id": "mx77sjxnu2zt",
+          "type": "t",
+          "x": 570,
+          "y": 168,
+          "w": 304,
+          "h": 139,
+          "text": "Beklenen Etki: Isı stresinin artışı, hipertansiyon, iskemik kalp hastalığı ve kalp yetmezliği gibi morbiditeleri tetikler.",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cofncboku29si",
+              "text": "Beklenen Etki: Isı stresinin artışı, hipertansiyon, iskemik kalp hastalığı ve kalp yetmezliği gibi morbiditeleri tetikler.",
+              "h": "1732t1k1h8oije",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "pnahp0geg1c70",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w14w10qo1v5gmtk",
+                  "pid": "pz1gc623163fc",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Isı stresinin kardiyovasküler morbiditeyi artırdığı belirtilmiş, ancak spesifik hastalıklar eksik.",
+                "kullanilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "pnahp0geg1c70",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "pnahp0geg1c70"
+                  },
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  },
+                  {
+                    "sid": "w14w10qo1v5gmtk",
+                    "pid": "pz1gc623163fc"
+                  }
+                ],
+                "metinHash": "1gv4r2qkvhl0g",
+                "kaynakImza": "5dc5dsr1d3t6",
+                "tarih": "2026-12-03T07:11:25.398Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjxno18m",
+          "type": "rect",
+          "x": 510,
+          "y": 333,
+          "w": 380,
+          "h": 163,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx77sjxoc3fa",
+          "type": "icon",
+          "x": 528,
+          "y": 349,
+          "w": 28,
+          "h": 28,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "alert"
+        },
+        {
+          "id": "mx77sjxohsns",
+          "type": "t",
+          "x": 570,
+          "y": 345,
+          "w": 304,
+          "h": 139,
+          "text": "Moderatör: Sosyoekonomik faktörler ve yeşil alan eksikliği, riskin eşitsiz dağılımına katkı sağlar. [1, 2, 3]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1abwcc22s9ldu",
+              "text": "Moderatör: Sosyoekonomik faktörler ve yeşil alan eksikliği, riskin eşitsiz dağılımına katkı sağlar.",
+              "h": "6pprdz72hkkp",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "pnahp0geg1c70",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w14w10qo1v5gmtk",
+                  "pid": "pz1gc623163fc",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "pnahp0geg1c70"
+                  },
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  },
+                  {
+                    "sid": "w14w10qo1v5gmtk",
+                    "pid": "pz1gc623163fc"
+                  }
+                ],
+                "metinHash": "lw6eot1wqvc1z",
+                "kaynakImza": "5dc5dsr1d3t6",
+                "tarih": "2026-12-03T07:11:25.398Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 11,
+      "src": [
+        "wvnyrhl1778ku7",
+        "wnk1a858q67mb",
+        "w14w10qo1v5gmtk"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77sjybl4iy",
+      "lay": "two",
+      "bg": "clear",
+      "notes": "Veri toplama yöntemleri arasında uzaktan algılama ve yerel ölçüm yer alıyor. Uydu görüntüleriyle geniş ölçekli yüzey sıcaklığı izlenirken, yerel ölçüm belirli malzemelerin mikroklimatik etkilerini doğrudan test ediyor. Bu iki yöntemin kombinasyonu, KIA etkilerini daha güvenilir ölçmek için öneriliyor. Şimdi yaşlı sağlık göstergelerine dair sayısal bulgulara geçiyoruz.",
+      "els": [
+        {
+          "id": "mx77sjyb6c3a",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Veri Toplama Yöntemleri: Uzaktan Algılama vs. Yerel Ölçüm",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjybbuxi",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjyboyz4",
+          "type": "t",
+          "x": 70,
+          "y": 160,
+          "w": 245,
+          "h": 40,
+          "text": "Uzaktan Algılama",
+          "size": 22,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77sjyb0z6b",
+          "type": "ul",
+          "x": 70,
+          "y": 206,
+          "w": 245,
+          "h": 290,
+          "text": "Geniş ölçekli yüzey sıcaklığı izleme, termal bantlar ve uydu görüntüleriyle sağlanır.\nYerel ölçüm, spesifik malzemelerin ve mikroklimanların doğrudan test edilmesini mümkün kılar.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1n7zdiyz5erlq",
+              "text": "Geniş ölçekli yüzey sıcaklığı izleme, termal bantlar ve uydu görüntüleriyle sağlanır.",
+              "h": "1cf0fsby9enx9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wzxoayp15ksk2f",
+                  "pid": "p16jy01d1206hz5",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Uzaktan algılama yöntemlerinin termal bant ve uydu ile yüzey sıcaklığı ölçtüğü belirtilmiş.",
+                "kullanilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p16jy01d1206hz5",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p16jy01d1206hz5"
+                  }
+                ],
+                "metinHash": "1g2p004z52zxo",
+                "kaynakImza": "96p2su1n533hk",
+                "tarih": "2026-12-03T07:11:25.398Z"
+              }
+            },
+            {
+              "cid": "c1jyzcew5g0v2e",
+              "text": "Yerel ölçüm, spesifik malzemelerin ve mikroklimanların doğrudan test edilmesini mümkün kılar.",
+              "h": "r3fo871c69r41",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wzxoayp15ksk2f",
+                  "pid": "p1b5qv8p1kijhzb",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Yerel ölçümün malzeme ve mikroklima testine olanak sağladığı pasajda yer alıyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p1b5qv8p1kijhzb",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p1b5qv8p1kijhzb"
+                  }
+                ],
+                "metinHash": "zyn3851ewgdad",
+                "kaynakImza": "1kq719fgf36a1",
+                "tarih": "2026-12-03T07:11:25.399Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjyb7o7c",
+          "type": "t",
+          "x": 341,
+          "y": 160,
+          "w": 245,
+          "h": 40,
+          "text": "Yerel Ölçüm",
+          "size": 22,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77sjybsdpg",
+          "type": "ul",
+          "x": 341,
+          "y": 206,
+          "w": 245,
+          "h": 290,
+          "text": "Uzaktan algılama geniş coğrafi kapsama, yerel ölçüm ise yüksek doğruluk ve mekanizma analizi sunar. [7]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c2xoo6zg62zub",
+              "text": "Uzaktan algılama geniş coğrafi kapsama, yerel ölçüm ise yüksek doğruluk ve mekanizma analizi sunar.",
+              "h": "uxqfd71jgi451",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wzxoayp15ksk2f",
+                  "pid": "p2eqc0vjxbzav",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Uzaktan algılama büyük ölçekli izleme için uygun olduğu söyleniyor, yerel ölçümün üstünlüğü belirtilmemiş.",
+                "kullanilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p2eqc0vjxbzav",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p2eqc0vjxbzav"
+                  }
+                ],
+                "metinHash": "14ml5m6196qzn0",
+                "kaynakImza": "tqcyi11tf3sxh",
+                "tarih": "2026-12-03T07:11:25.399Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sle0cv3j",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 188,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1611692817972-ac3edf83a36d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8c2F0ZWxsaXRlJTIwdGhlcm1hbCUyMGltYWdlcnklMjBjaXR5fGVufDF8MHx8fDE3OTYyODE3ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "grayscale photo of city lights",
+          "credit": "Marek Piwnicki",
+          "creditUrl": "https://unsplash.com/photos/grayscale-photo-of-city-lights-iONMQj8QPrw?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx77sle0zem7",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "iONMQj8QPrw",
+            "sayfa": "https://unsplash.com/photos/grayscale-photo-of-city-lights-iONMQj8QPrw?utm_source=acadex&utm_medium=referral",
+            "yazar": "Marek Piwnicki",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 5251,
+            "h": 3282
+          }
+        },
+        {
+          "id": "mx77sle0zem7",
+          "type": "t",
+          "x": 610,
+          "y": 352,
+          "w": 300,
+          "h": 22,
+          "text": "Fotoğraf: Marek Piwnicki / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "src": [
+        "wzxoayp15ksk2f"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.49
+      }
+    },
+    {
+      "id": "mx77sjz4nwr6",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Bu istatistikler, yüksek riskli yaş grubunu ve gelecekteki şehirleşme ölçeğini gösteriyor. 75 yaş üzeri kadınların hassasiyeti, artan şehir nüfusu ve KIA etkileriyle birleştiğinde sağlık üzerindeki potansiyel yük artar. Sonraki slaytta bu bulguların sınırlılıkları tartışılacak.",
+      "els": [
+        {
+          "id": "mx77sjz4z9ui",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Yaşlı Sağlık Göstergeleri: Kritik Sayısal Bulgular",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz4gryv",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz49lv1",
+          "type": "rect",
+          "x": 70,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77sjz44kqy",
+          "type": "h",
+          "x": 88,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz4xlv2",
+          "type": "t",
+          "x": 88,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "75 — En riskli yaş grubu (kadın)",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "75 — En riskli yaş grubu (kadın)"
+          ],
+          "why": {
+            "75 — En riskli yaş grubu (kadın)": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "c9wsq5mql7ll6",
+              "text": "75 — En riskli yaş grubu (kadın)",
+              "h": "1tw58js1d3f0x0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wvnyrhl1778ku7",
+                  "pid": "p13w960k1gqd00g",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wvnyrhl1778ku7",
+                    "pid": "p13w960k1gqd00g"
+                  }
+                ],
+                "metinHash": "1xrcm2tc6papv",
+                "kaynakImza": "1euodot1rg3n1d",
+                "tarih": "2026-12-03T07:11:25.399Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjz4hvmt",
+          "type": "rect",
+          "x": 350,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx77sjz4qdnk",
+          "type": "h",
+          "x": 368,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz4kodu",
+          "type": "t",
+          "x": 368,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "%68 — 2050 yılına kadar şehir nüfusunun tahmini oranı",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cgh9n1610hcc8g",
+              "text": "%68 — 2050 yılına kadar şehir nüfusunun tahmini oranı",
+              "h": "iczd0oh5dksc",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wft4lr61y9f9g0",
+                  "pid": "p1kl9ozn17ioclp",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wft4lr61y9f9g0",
+                    "pid": "p1kl9ozn17ioclp"
+                  }
+                ],
+                "metinHash": "16h07dp10pcpgt",
+                "kaynakImza": "1erl2b81uuimsc",
+                "tarih": "2026-12-03T07:11:25.400Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjz4ic18",
+          "type": "rect",
+          "x": 630,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx77sjz4dq7o",
+          "type": "h",
+          "x": 648,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz4syfw",
+          "type": "t",
+          "x": 648,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "6.252 milyar — 2050'de şehirde yaşayan toplam kişi sayısı [1, 5]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1gmh5z7kdkeln",
+              "text": "6.252 milyar — 2050'de şehirde yaşayan toplam kişi sayısı",
+              "h": "xj7t9y872deg",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wft4lr61y9f9g0",
+                  "pid": "p13y741heqp2xl",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wft4lr61y9f9g0",
+                    "pid": "p13y741heqp2xl"
+                  }
+                ],
+                "metinHash": "qabzyp1wrvjwv",
+                "kaynakImza": "1z0c3j8qivzzi",
+                "tarih": "2026-12-03T07:11:25.400Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 1,
+      "src": [
+        "wvnyrhl1778ku7",
+        "wft4lr61y9f9g0"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77sjz4ih85",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "Tablo, iki veri toplama yönteminin metodolojik sınırlılıklarını özetliyor. Uzaktan algılama geniş alanları kapsasa da doğruluk ve işleme maliyeti sorun yaratıyor; yerel ölçüm ise maliyet ve ölçek açısından sınırlı. Bu sınırlamalar, sonuçların genellenebilirliğini etkileyebilir. Şimdi iyileştirme stratejileri ve politika önerilerine bakacağız.",
+      "els": [
+        {
+          "id": "mx77sjz4z9vr",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Bulguların Tartışılması ve Yöntem Sınırlılıkları",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz4kc3w",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sjz4kn3t",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 320,
+          "text": "",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Kriter",
+              "Uzaktan Algılama",
+              "Yerel Ölçüm"
+            ],
+            "rows": [
+              [
+                "Coğrafi Kapsam",
+                "Geniş",
+                "Sınırlı"
+              ],
+              [
+                "Doğruluk",
+                "Orta",
+                "Yüksek"
+              ],
+              [
+                "Veri İşleme Gereksinimi",
+                "Yüksek",
+                "Düşük"
+              ],
+              [
+                "Maliyet",
+                "Orta",
+                "Yüksek"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "ckp1t9dekbnoj",
+              "text": "Coğrafi Kapsam · Geniş · Sınırlı",
+              "h": "1fgzbkncqjwfr",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wzxoayp15ksk2f",
+                  "pid": "p11pso4fu4bi1z",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p11pso4fu4bi1z"
+                  }
+                ],
+                "metinHash": "4ihtsgcpm8ko",
+                "kaynakImza": "jb7s2q1c2u4oc",
+                "tarih": "2026-12-03T07:11:25.400Z"
+              }
+            },
+            {
+              "cid": "cnxnacs1rs3f3e",
+              "text": "Doğruluk · Orta · Yüksek",
+              "h": "19cl0v1m3rka9",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wzxoayp15ksk2f",
+                  "pid": "p188ueph1fd8r57",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "p188ueph1fd8r57"
+                  }
+                ],
+                "metinHash": "1wpv90r7v8edh",
+                "kaynakImza": "l5itz5gqmzwn",
+                "tarih": "2026-12-03T07:11:25.400Z"
+              }
+            },
+            {
+              "cid": "c1tr8mf31dj8hqt",
+              "text": "Veri İşleme Gereksinimi · Yüksek · Düşük",
+              "h": "fk8qvw1ij8fzo",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wzxoayp15ksk2f",
+                  "pid": "pyxeajt1t5swvx",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wzxoayp15ksk2f",
+                    "pid": "pyxeajt1t5swvx"
+                  }
+                ],
+                "metinHash": "qo56at1h21hep",
+                "kaynakImza": "qnu1aw16dlm9o",
+                "tarih": "2026-12-03T07:11:25.401Z"
+              }
+            },
+            {
+              "cid": "c1unjetk1lb3ega",
+              "text": "Maliyet · Orta · Yüksek",
+              "h": "vejqt1vh1foh",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "g6jmu6rg6mzo",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:11:18.891Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sjz4ztk4",
+          "type": "t",
+          "x": 70,
+          "y": 478,
+          "w": 820,
+          "h": 34,
+          "text": "Kaynak: [7]",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1hp6eae1z0hom",
+              "text": "Kaynak:",
+              "h": "1mpopl07lpobi",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "j0jof8oy8j20",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:11:18.891Z"
+              }
+            }
+          ]
+        }
+      ],
+      "src": [
+        "wzxoayp15ksk2f"
+      ]
+    },
+    {
+      "id": "mx77sk0316un",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Bulguların tartışılması ve yöntem sınırlılıkları, uzaktan algılamanın geniş kapsama sahip olmasına rağmen doğruluk ve işleme maliyeti sorunları olduğunu gösteriyor. Yerel ölçüm ise maliyet ve ölçek açısından sınırlı. Bu sınırlamalar, sonuçların genellenebilirliğini etkileyebilir. Şimdi iyileştirme stratejileri ve politika önerilerine bakacağız.",
+      "els": [
+        {
+          "id": "mx77sk03wuku",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "İyileştirme Stratejileri ve Politika Önerileri",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk031vot",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03fn02",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77sk03e8b7",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77sk03vpkk",
+          "type": "icon",
+          "x": 98,
+          "y": 189,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "network"
+        },
+        {
+          "id": "mx77sk03i30w",
+          "type": "t",
+          "x": 150,
+          "y": 170,
+          "w": 724,
+          "h": 74,
+          "text": "Strateji: Şehir içi ağaç örtüsü artırımı, soğuk çatı ve yansıtıcı yol kaplamalarıyla KIA yoğunluğunu azaltma.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c176jl58wv1l1w",
+              "text": "Strateji: Şehir içi ağaç örtüsü artırımı, soğuk çatı ve yansıtıcı yol kaplamalarıyla KIA yoğunluğunu azaltma.",
+              "h": "1hxgw3j12080an",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1f53oba1oky9dw",
+                  "pid": "p16ypt6ukbhjwo",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w35841gmkiibu",
+                  "pid": "p48wbvw1auru4q",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unsupported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj stratejiyi içermiyor.",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  },
+                  {
+                    "sid": "w1f53oba1oky9dw",
+                    "pid": "p16ypt6ukbhjwo"
+                  },
+                  {
+                    "sid": "w35841gmkiibu",
+                    "pid": "p48wbvw1auru4q"
+                  }
+                ],
+                "metinHash": "165mcmg1qtjhi2",
+                "kaynakImza": "13hqmqgsf5dgq",
+                "tarih": "2026-12-03T07:11:25.401Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sk032dog",
+          "type": "rect",
+          "x": 70,
+          "y": 268,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77sk037exb",
+          "type": "rect",
+          "x": 70,
+          "y": 268,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77sk03rbap",
+          "type": "icon",
+          "x": 98,
+          "y": 301,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "heart-pulse"
+        },
+        {
+          "id": "mx77sk03ld7c",
+          "type": "t",
+          "x": 150,
+          "y": 282,
+          "w": 724,
+          "h": 74,
+          "text": "Politika: KIA, yaşlı nüfus ve kronik hastalık verilerine dayalı merkez seçimi ve kaynak tahsisi.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c165t9ha1cy155g",
+              "text": "Politika: KIA, yaşlı nüfus ve kronik hastalık verilerine dayalı merkez seçimi ve kaynak tahsisi.",
+              "h": "1oj9o1b1uh9y4v",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w35841gmkiibu",
+                  "pid": "p48wbvw1auru4q",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj, KIA ve yaşlı nüfus verilerine dayalı merkez seçimini öneriyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w35841gmkiibu",
+                    "pid": "p48wbvw1auru4q",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w35841gmkiibu",
+                    "pid": "p48wbvw1auru4q"
+                  }
+                ],
+                "metinHash": "w8ux5g17654sy",
+                "kaynakImza": "75fktslgtnrc",
+                "tarih": "2026-12-03T07:11:25.401Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77sk034lt6",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77sk037w1c",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77sk03gkoc",
+          "type": "icon",
+          "x": 98,
+          "y": 413,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "alert"
+        },
+        {
+          "id": "mx77sk03ljog",
+          "type": "t",
+          "x": 150,
+          "y": 394,
+          "w": 724,
+          "h": 74,
+          "text": "Uygulama: Toplum temelli soğutma merkezleri ve erken uyarı sistemleriyle yüksek riskli yaşlı gruplarına hedefli müdahale. [2, 4, 6]",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cx0c67yy8mqjs",
+              "text": "Uygulama: Toplum temelli soğutma merkezleri ve erken uyarı sistemleriyle yüksek riskli yaşlı gruplarına hedefli müdahale.",
+              "h": "wdujwt1olheyj",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wnk1a858q67mb",
+                  "pid": "p19sor1d11vxmsd",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1f53oba1oky9dw",
+                  "pid": "p16ypt6ukbhjwo",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w35841gmkiibu",
+                  "pid": "p48wbvw1auru4q",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unsupported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj uygulama önerisini desteklemiyor.",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wnk1a858q67mb",
+                    "pid": "p19sor1d11vxmsd"
+                  },
+                  {
+                    "sid": "w1f53oba1oky9dw",
+                    "pid": "p16ypt6ukbhjwo"
+                  },
+                  {
+                    "sid": "w35841gmkiibu",
+                    "pid": "p48wbvw1auru4q"
+                  }
+                ],
+                "metinHash": "rneygc1v5x6fo",
+                "kaynakImza": "13hqmqgsf5dgq",
+                "tarih": "2026-12-03T07:11:25.402Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 5,
+      "src": [
+        "wnk1a858q67mb",
+        "w1f53oba1oky9dw",
+        "w35841gmkiibu"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77sk03izvx",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+      "els": [
+        {
+          "id": "mx77sk03rk7b",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Kaynakça",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk032exg",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03j2u2",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] sciencedirect.com. (t.y.). Urban heat island impacts on heat-related cardiovascular morbidity: A time series analysis of older adults in US metropolitan areas. Erişim tarihi: 3 Aralık 2026. https://www.sciencedirect.com/science/article/pii/S0160412023002787\n[2] public-health.tamu.edu. (2026). Urban Heat Island Effect: How Cities Impact Community Health. Erişim tarihi: 3 Aralık 2026. https://public-health.tamu.edu/degrees/mph/blog/environmental/how-the-urban-heat-island-effect-affects-our-communities.html\n[3] link.springer.com. (t.y.). Heat vulnerability: health impacts of heat on older people in urban and rural areas in Europe | Wiener klinische Wochenschrift. Erişim tarihi: 3 Aralık 2026. https://link.springer.com/article/10.1007/s00508-024-02419-0 https://doi.org/10.1007/s00508-024-02419-0\n[4] pubmed.ncbi.nlm.nih.gov. (2025). Urban heat island impacts on mental health in middle-aged and older adults.. Erişim tarihi: 3 Aralık 2026. https://pubmed.ncbi.nlm.nih.gov/40286554\n[5] frontiersin.org. (t.y.). Frontiers | Spatiotemporal mechanism of urban heat island effects on human health—Evidence from Tianjin city of China. Erişim tarihi: 3 Aralık 2026. https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.1010400/full https://doi.org/10.3389/fevo.2022.1010400\n[6] files.tuseb.gov.tr. (2026). İKLİM DEĞİŞİKLİĞİNİN SAĞLIK ÜZERİNE ETKİLERİ. Erişim tarihi: 3 Aralık 2026. https://files.tuseb.gov.tr/tuhke/files/yayinlar/2026-11-09-12-20-39.pdf\n[7] kalkinmakutuphanesi.gov.tr. (t.y.). kentsel alanlarda yüzey sıcaklığını düşürmeye yönelik doğa tabanlı .... Erişim tarihi: 3 Aralık 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/kentsel-alanlarda-yuzey-sicakligini-dusurmeye-yonelik-doga-tabanli-cozumler-ar-ge-projesi.pdf",
+          "size": 13,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx77sk03l8mt",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Strateji, Politika, Uygulama. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+      "els": [
+        {
+          "id": "mx77sk03ifxa",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Teşekkürler",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03s5c3",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77sk03m49e",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Sorular?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "rv-simple",
+    "ad": "Yalın",
+    "src": "reveal.js · simple (MIT)",
+    "def": {
+      "id": "rv-simple",
+      "ad": "Yalın",
+      "bg": "#FFFFFF",
+      "ink": "#000000",
+      "head": "#000000",
+      "acc": "#00008B",
+      "accs": [
+        "#00008B",
+        "#1E8A55",
+        "#C88A1C",
+        "#C9483B"
+      ],
+      "hf": "News Cycle",
+      "bf": "Lato",
+      "src": "reveal.js · simple (MIT)",
+      "bic": {
+        "dz": "cerceve",
+        "kutu": "cizgi",
+        "r": 0
+      }
+    },
+    "bic": {
+      "dz": "cerceve",
+      "kutu": "cizgi",
+      "r": 0
+    },
+    "dark": false,
+    "ink": "#000000",
+    "head": "#000000",
+    "acc": "#00008B",
+    "hf": "News Cycle",
+    "bf": "Lato",
+    "soft": "#5C5C5C",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#FFFFFF",
+      "blue": "#E8E8F5",
+      "navy": "#000013"
+    },
+    "tint": [
+      "#D4D4EB",
+      "#D9EBE2",
+      "#F6EBD8",
+      "#F6E0DE"
+    ]
+  },
+  "temaProfil": "kamu",
+  "lang": "tr",
+  "kaynaklar": [
+    {
+      "sid": "wvnyrhl1778ku7",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Urban heat island impacts on heat-related cardiovascular morbidity: A time series analysis of older adults in US metropolitan areas",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0160412023002787",
+      "site": "sciencedirect.com",
+      "tarih": "",
+      "apa": "sciencedirect.com. (t.y.). Urban heat island impacts on heat-related cardiovascular morbidity: A time series analysis of older adults in US metropolitan areas. Erişim tarihi: 3 Aralık 2026. https://www.sciencedirect.com/science/article/pii/S0160412023002787",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic",
+        "tur": "akademik",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "199ymq11fe7qer"
+      },
+      "parca": [
+        {
+          "pid": "p13w960k1gqd00g",
+          "metin": "Volume 202, August 2025, Pages 109613  [View PDF](https://www.sciencedirect.com/science/article/pii/S0160412025003642/pdfft?md5=48ab9478fdf75d7317746eb5a2f0af06&pid=1-s2.0-S0160412025003642-main.pdf) \n\n## Highlights\n\n*   •Extreme heat increased cardiovascular morbidity risk and burden in",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pnahp0geg1c70",
+          "metin": "## Highlights\n\n   •Extreme heat increased cardiovascular morbidity risk and burden in older adults. \n   •Female, 75 and older, and chronic condition populations were most heat vulnerable. \n   •Areas with high urban heat island intensity (UHII) had elevated heat-related impacts. \n   •High UHII",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "wnk1a858q67mb",
+      "n": 2,
+      "tur": "web",
+      "baslik": "Urban Heat Island Effect: How Cities Impact Community Health",
+      "url": "https://public-health.tamu.edu/degrees/mph/blog/environmental/how-the-urban-heat-island-effect-affects-our-communities.html",
+      "site": "public-health.tamu.edu",
+      "tarih": "2026",
+      "apa": "public-health.tamu.edu. (2026). Urban Heat Island Effect: How Cities Impact Community Health. Erişim tarihi: 3 Aralık 2026. https://public-health.tamu.edu/degrees/mph/blog/environmental/how-the-urban-heat-island-effect-affects-our-communities.html",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic_site",
+        "tur": "akademik_kurum",
+        "yil": 2026,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "dlflgq8506k2"
+      },
+      "parca": [
+        {
+          "pid": "p19sor1d11vxmsd",
+          "metin": "Elevated temperatures increase the likelihood of heat exhaustion, heat stroke and heat-related cardiovascular complications. Older adults, children, outdoor workers and people with chronic illnesses face a greater risk, especially during prolonged heat events. Limited access to cooling, healthcare",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "w14w10qo1v5gmtk",
+      "n": 3,
+      "tur": "web",
+      "baslik": "Heat vulnerability: health impacts of heat on older people in urban and rural areas in Europe Wiener klinische Wochenschrift",
+      "url": "https://link.springer.com/article/10.1007/s00508-024-02419-0",
+      "site": "link.springer.com",
+      "tarih": "",
+      "apa": "link.springer.com. (t.y.). Heat vulnerability: health impacts of heat on older people in urban and rural areas in Europe Wiener klinische Wochenschrift. Erişim tarihi: 3 Aralık 2026. https://link.springer.com/article/10.1007/s00508-024-02419-0 https://doi.org/10.1007/s00508-024-02419-0",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic",
+        "tur": "akademik",
+        "yil": null,
+        "tarih": "yok",
+        "doi": "10.1007/s00508-024-02419-0",
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "ssrkzj14wd1d7"
+      },
+      "parca": [
+        {
+          "pid": "pz1gc623163fc",
+          "metin": "There are spatial differences in health threats for older people due to health, especially between urban and rural regions. The “urban heat island” (UHI) effect leads to more pronounced manifestations of heat periods and tropical nights in urban areas than in the surrounding rural regions. This",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ],
+      "doi": "10.1007/s00508-024-02419-0"
+    },
+    {
+      "sid": "w1f53oba1oky9dw",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Urban heat island impacts on mental health in middle-aged and older adults.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40286554",
+      "site": "pubmed.ncbi.nlm.nih.gov",
+      "tarih": "2025",
+      "apa": "pubmed.ncbi.nlm.nih.gov. (2025). Urban heat island impacts on mental health in middle-aged and older adults.. Erişim tarihi: 3 Aralık 2026. https://pubmed.ncbi.nlm.nih.gov/40286554",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": 2025,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "1xmrn6yhn81c"
+      },
+      "parca": [
+        {
+          "pid": "p16ypt6ukbhjwo",
+          "metin": "In this study, summer UHI was significantly associated with the elevated risks of psychiatric disorders. The hazard ratio with a 95% confidence interval (CI) from the time-dependent Cox model was 1.04 (95% CI, 1.03-1.05) for mental disorders, 1.12 (1.11-1.14) for substance use disorder, 1.08",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "wft4lr61y9f9g0",
+      "n": 5,
+      "tur": "web",
+      "baslik": "Frontiers Spatiotemporal mechanism of urban heat island effects on human health—Evidence from Tianjin city of China",
+      "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.1010400/full",
+      "site": "frontiersin.org",
+      "tarih": "",
+      "apa": "frontiersin.org. (t.y.). Frontiers Spatiotemporal mechanism of urban heat island effects on human health—Evidence from Tianjin city of China. Erişim tarihi: 3 Aralık 2026. https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.1010400/full https://doi.org/10.3389/fevo.2022.1010400",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic",
+        "tur": "akademik",
+        "yil": null,
+        "tarih": "yok",
+        "doi": "10.3389/fevo.2022.1010400",
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1rwnp8i10p6x8c"
+      },
+      "parca": [
+        {
+          "pid": "p1kl9ozn17ioclp",
+          "metin": "and seriously damaging the physical and mental health of residents (). By 2050, 6.252 billion people will live in cities, accounting for 68% of the world population (). Against the backdrop of global climate change, the high summer temperatures in China and the health risks they pose",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p13y741heqp2xl",
+          "metin": "of urban heat islands (UHIs), causing higher summer temperatures and seriously damaging the physical and mental health of residents (). By 2050, 6.252 billion people will live in cities, accounting for 68% of the world population (). Against the backdrop of global climate change, the high summer",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ],
+      "doi": "10.3389/fevo.2022.1010400"
+    },
+    {
+      "sid": "w35841gmkiibu",
+      "n": 6,
+      "tur": "web",
+      "baslik": "İKLİM DEĞİŞİKLİĞİNİN SAĞLIK ÜZERİNE ETKİLERİ",
+      "url": "https://files.tuseb.gov.tr/tuhke/files/yayinlar/2026-11-09-12-20-39.pdf",
+      "site": "files.tuseb.gov.tr",
+      "tarih": "2026",
+      "apa": "files.tuseb.gov.tr. (2026). İKLİM DEĞİŞİKLİĞİNİN SAĞLIK ÜZERİNE ETKİLERİ. Erişim tarihi: 3 Aralık 2026. https://files.tuseb.gov.tr/tuhke/files/yayinlar/2026-11-09-12-20-39.pdf",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": 2026,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "j5ui619e1447"
+      },
+      "parca": [
+        {
+          "pid": "p48wbvw1auru4q",
+          "metin": "Merkezlerin yer seçimi kentsel ısı adası, yaşlı nüfus, gelir, yalnız yaşama ve kronik hastalık verilerine dayandırılmalı;",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wzxoayp15ksk2f",
+      "n": 7,
+      "tur": "web",
+      "baslik": "kentsel alanlarda yüzey sıcaklığını düşürmeye yönelik doğa tabanlı ...",
+      "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/kentsel-alanlarda-yuzey-sicakligini-dusurmeye-yonelik-doga-tabanli-cozumler-ar-ge-projesi.pdf",
+      "site": "kalkinmakutuphanesi.gov.tr",
+      "tarih": "",
+      "apa": "kalkinmakutuphanesi.gov.tr. (t.y.). kentsel alanlarda yüzey sıcaklığını düşürmeye yönelik doğa tabanlı .... Erişim tarihi: 3 Aralık 2026. https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/kentsel-alanlarda-yuzey-sicakligini-dusurmeye-yonelik-doga-tabanli-cozumler-ar-ge-projesi.pdf",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "10j1igm5cydj6"
+      },
+      "parca": [
+        {
+          "pid": "p16jy01d1206hz5",
+          "metin": "Uzaktan algılama yöntemleri, büyük ölçekli alanların izlenmesi ve tarihsel veri analizi için uygundur (Irfeey vd., 2023). Bu yöntemler, termal bantlar ve uydu gö­ rüntüleri kullanarak doğrudan yüzey sıcaklıklarını ölçer ve analiz eder. Ancak, küçük ölçekli çalışma alanlarında yersel ölçüm",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1b5qv8p1kijhzb",
+          "metin": "gö­ rüntüleri kullanarak doğrudan yüzey sıcaklıklarını ölçer ve analiz eder. Ancak, küçük ölçekli çalışma alanlarında yersel ölçüm yöntemleri, spesifik mal­ zemelerin ve yöntemlerin etkinliğini doğrudan test etme avantajı sağlar (Cai vd., 2023). Deneysel değer­ lendirmeler ve coğrafi ağırlıklı",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p2eqc0vjxbzav",
+          "metin": "Bu farkındalık, KIA et­ kilerini azaltmak ve kentsel iklim direncini arttırmak için geliştirilen stratejilerin önemini vurgulamaktadır.\nUzaktan algılama yöntemleri, büyük ölçekli alanların izlenmesi ve tarihsel veri analizi için uygundur (Irfeey vd., 2023). Bu yöntemler, termal bantlar ve",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p11pso4fu4bi1z",
+          "metin": "alınan nüfus verileridir. Arazi yüzey sıcaklıkları ve ağaçsızlık oranları detaylı analiz edilerek sıcak noktalar belirlenmiş, bu analizler Coğrafi Bilgi Sistemleri (CBS) yazılımı ArcGIS Pro 2.5 ile gerçekleştirilmiştir. Raporda elde edilen bulgular, Çiğli’deki yüzey sıcaklıklarının kentleşme,",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p188ueph1fd8r57",
+          "metin": "düzeyinde sıcaklık riskini belirlemek için kullanılmış, olup özellikle nüfusun yoğun olduğu ve ağaçsız alanların fazla bulunduğu bölgelerde yüksek riskler tespit edilmiştir. Araştırmada kullanılan veriler, multispektral Landsat görüntüleri, ESA Sentinel-2 ve­ rileri, Çiğli Belediyesi",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pyxeajt1t5swvx",
+          "metin": "ve yüzey özelliklerindeki değişikliklerin KIA'ların oluşumunda ve yoğunlaşma­ sında önemli bir rol oynadığını göstermektedir. Yapılı çevrelerin genişlemesi, yüzey albedo ve termal özel­ likleri değiştirerek KIA'ların ortaya çıkmasına ve kalıcı olmasına neden olmaktadır (Cai vd., 2023; Calhoun vd.,",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": false,
+    "talep": [
+      "yöntem",
+      "metodol",
+      "method",
+      "bulgu",
+      "finding",
+      "sınırl",
+      "kısıt",
+      "limitat",
+      "caveat",
+      "öneri",
+      "recommend"
+    ],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [
+      {
+        "title": "Urban heat island",
+        "site": "en.wikipedia.org",
+        "neden": "butce",
+        "oncelik": "normal"
+      }
+    ],
+    "deger": [],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": []
+    }
+  },
+  "quality": {
+    "score": 97,
+    "issues": [
+      "dense_slides"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 7,
+    "istek": 10,
+    "tam": 1,
+    "uret": [
+      "mx77sjw00fw9",
+      "mx77sk03fk9w",
+      "mx77sjw1uqc8",
+      "mx77sjxol8xv",
+      "mx77sjybl4iy",
+      "mx77sjz4nwr6",
+      "mx77sjz4ih85",
+      "mx77sk0316un",
+      "mx77sk03izvx",
+      "mx77sk03l8mt"
+    ]
+  },
+  "updated": 1796281885902,
+  "qualityKey": "10|cover:Kentsel Isı Adalarının Yaşlı Nüfus Sağlığına Etkileri:448|list:Gündem:384|list:Araştırma Sorusu: KIA’nın Yaşlı Sağlığına Etkisi:406|list:Hipotez: KIA, Isı Stresi ve Kardiyovasküler Morbidite Arasındaki Bağlantı:353|two:Veri Toplama Yöntemleri: Uzaktan Algılama vs. Yerel Ölçüm:370|list:Yaşlı Sağlık Göstergeleri: Kritik Sayısal Bulgular:278|table:Bulguların Tartışılması ve Yöntem Sınırlılıkları:344|list:İyileştirme Stratejileri ve Politika Önerileri:346|refs:Kaynakça:176|end:Teşekkürler:212",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:09:57.660Z",
+    "h": "43764d56:11353",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        6,
+        "AI_CITATION_MISMATCH",
+        "warning",
+        "wvnyrhl1778ku7"
+      ]
+    ],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        5
+      ],
+      [
+        1,
+        "covered",
+        6
+      ],
+      [
+        2,
+        "covered",
+        7
+      ],
+      [
+        3,
+        "covered",
+        8
+      ]
+    ],
+    "profil": "akademik",
+    "tok": {
+      "gir": 16326,
+      "cik": 379,
+      "dusun": 693,
+      "top": 17398
+    },
+    "gk": {
+      "alindi": 10
+    }
+  }
+}
