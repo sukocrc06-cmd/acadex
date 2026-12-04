@@ -108,6 +108,7 @@
       parcalar.forEach(function (pc) { var es = Math.max(0.85 / h, pc.mxd - 0.5 / h); if (pc.mxd * h < 1.1) return; pc.uye.forEach(function (jj) { if (d[jj] >= es) mat[jj] = PULPA; }); });
     }
     var D = { nx: G.nx, ny: G.ny, nz: G.nz, h: h, o: G.o, mn: G.mn, mx: G.mx, mat: mat, dens: dens, orij: orij, uz: d, cej: cej, top: top, s: s, olay: {} };
+    D.pd = pulpaUzak(D); D.kap = new Uint8Array(N);
     if (s.curuk && s.curuk !== 'yok') curukEkle(D, s);
     D.ilk = sayim(D);
     D.kanallar = kanalBul(D);
@@ -116,26 +117,34 @@
   var idx = function (D, x, y, z) { return x + D.nx * (y + D.ny * z); };
   var merkez = function (D, i) { var x = i % D.nx, y = Math.floor(i / D.nx) % D.ny, z = Math.floor(i / (D.nx * D.ny)); return [D.o[0] + (x + 0.5) * D.h, D.o[1] + (y + 0.5) * D.h, D.o[2] + (z + 0.5) * D.h]; };
 
-  /* çürük: oklüzal fissürden başlayıp mine-dentin sınırında yayılan, dentine inen elipsoit kümesi */
+  /* pulpaya uzaklık (mm cinsinden adım, 6-komşu BFS): çürük güvenlik payı ve frezde "pulpaya yaklaşıyorsun" uyarısı */
+  var pulpaUzak = function (D) {
+    var N = D.mat.length, d = new Float32Array(N).fill(1e9), q = new Int32Array(N), bas = 0, son = 0, kom = [1, -1, D.nx, -D.nx, D.nx * D.ny, -D.nx * D.ny];
+    for (var i = 0; i < N; i++) if (D.mat[i] === PULPA) { d[i] = 0; q[son++] = i; }
+    while (bas < son) { var c = q[bas++]; for (var k = 0; k < 6; k++) { var j = c + kom[k]; if (j < 0 || j >= N || !D.orij[j]) continue; if (d[j] > d[c] + 1) { d[j] = d[c] + 1; q[son++] = j; } } }
+    return d;
+  };
+  /* çürük türleri (mezial +z, distal -z: Z-Anatomy'de dişler ark boyunca z ekseninde dizili; bukkal: 36'da +x, aynalı 46'da -x)
+     okluzal · okluzal-distal · okluzal-mezial · bukkal. Biçim: dar giriş, mine-dentin sınırında yayılan "gizli" çürük. */
   var curukEkle = function (D, s) {
-    var cx = (D.mn[0] + D.mx[0]) / 2, cz = (D.mn[2] + D.mx[2]) / 2, derin = s.derin == null ? 0.55 : s.derin;
-    var distal = s.curuk === 'okluzal-distal', ox = distal ? (D.mx[0] - D.mn[0]) * 0.18 : 0;
-    var hedefY = D.top - 1.5 - derin * 4.2;
-    var N = D.mat.length;
-    /* en yakın pulpa üstü: pulpaya ulaşmayacaksa güvenlik payı */
-    var minPulpa = 1e9; for (var i = 0; i < N; i++) if (D.mat[i] === PULPA) { var p = merkez(D, i); if (Math.abs(p[0] - cx - ox) < 2.5 && Math.abs(p[2] - cz) < 2.5) minPulpa = Math.min(minPulpa, D.top - p[1]); }
-    var maxDerin = s.pulpaya ? 99 : (isFinite(minPulpa) ? minPulpa - 0.9 : 6);
-    for (i = 0; i < N; i++) {
-      if (!D.orij[i] || D.mat[i] === PULPA) continue;
-      var q = merkez(D, i), dx = q[0] - cx - ox, dz = q[2] - cz, dy = D.top - q[1];
-      if (dy > maxDerin && !(s.pulpaya && D.mat[i] !== PULPA && dy < maxDerin + 99)) { if (!s.pulpaya) continue; }
-      var yayilim = D.mat[i] === MINE ? 1.6 : 2.6 + Math.min(1.2, dy * 0.2);
-      var r = Math.sqrt((dx * dx) / (yayilim * yayilim) + (dz * dz) / (2.2 * 2.2)), sinir = D.top - q[1] <= D.top - hedefY ? 1 : 0;
-      var dalga = 0.12 * Math.sin(q[0] * 3.1) * Math.cos(q[2] * 2.7);
-      if (r + dalga < 1 && sinir && (s.pulpaya || dy <= maxDerin)) D.mat[i] = CURUK;
+    var cx = (D.mn[0] + D.mx[0]) / 2, cz = (D.mn[2] + D.mx[2]) / 2, derin = s.derin == null ? 0.55 : s.derin, top = D.top, tur = s.curuk || 'okluzal';
+    var E = [], bx = s.ayna ? D.mn[0] : D.mx[0], bsg = s.ayna ? 1 : -1;
+    if (tur !== 'bukkal') {
+      E.push([cx, top - 0.2, cz, 1.3 + derin * 0.8, 1.0 + derin * 3.4, 1.8]);              /* fissürden inen koni */
+      E.push([cx, top - 1.9, cz, 2.0 + derin * 1.4, 0.9 + derin * 0.8, 2.2 + derin * 1.0]);  /* mine-dentin sınırında yayılım */
     }
-    if (distal) { /* ara yüze açılan kutu: distal yüzeyin mine kenarı */
-      for (i = 0; i < N; i++) { if (!D.orij[i] || D.mat[i] === PULPA) continue; var w = merkez(D, i); if (w[0] > D.mx[0] - 2.4 && D.top - w[1] < 4.5 && Math.abs(w[2] - cz) < 2.2) D.mat[i] = CURUK; }
+    if (tur === 'okluzal-distal' || tur === 'okluzal-mezial') {
+      var zk = tur === 'okluzal-distal' ? D.mn[2] + 0.9 : D.mx[2] - 0.9;
+      E.push([cx, top - 2.4, zk, 2.3, 2.0 + derin * 1.6, 1.7]);
+      E.push([cx, top - 1.6, (zk + cz) / 2, 1.6, 1.2, 2.6]);
+    }
+    if (tur === 'bukkal') { E.push([bx + bsg * 0.6, D.cej + 2.1, cz, 1.1 + derin * 1.3, 1.5, 2.1]); }
+    if (s.pulpaya) { var py = 1e9; for (var i = 0; i < D.mat.length; i++) if (D.mat[i] === PULPA) { var p = merkez(D, i); if (Math.abs(p[0] - cx) < 2 && Math.abs(p[2] - cz) < 2 && p[1] > D.cej) py = Math.min(py, top - p[1]); } if (isFinite(py)) E.push([cx, top - py * 0.6, cz, 1.6, py * 0.62, 1.6]); }
+    for (i = 0; i < D.mat.length; i++) {
+      if (!D.orij[i] || D.mat[i] === PULPA) continue;
+      if (!s.pulpaya && D.pd[i] * D.h < 0.9) continue;
+      var q = merkez(D, i), dalga = 0.1 * Math.sin(q[0] * 3.1 + q[2]) * Math.cos(q[2] * 2.7);
+      for (var e = 0; e < E.length; e++) { var a = E[e], u = Math.pow((q[0] - a[0]) / a[3], 2) + Math.pow((q[1] - a[1]) / a[4], 2) + Math.pow((q[2] - a[2]) / a[5], 2); if (u + dalga < 1) { D.mat[i] = CURUK; break; } }
     }
   };
 
@@ -164,7 +173,7 @@
   /* frez: p (mm) merkezli r yarıçaplı küre; tur: 'aerator' | 'mikromotor' | 'ekskavator'; dt saniye. Dönüş: kaldırılan malzemeler */
   var kes = function (D, p, r, tur, dt) {
     var h = D.h, rr = Math.ceil(r / h) + 1, cx = Math.round((p[0] - D.o[0]) / h - 0.5), cy = Math.round((p[1] - D.o[1]) / h - 0.5), cz = Math.round((p[2] - D.o[2]) / h - 0.5);
-    var hiz = tur === 'aerator' ? 9 : tur === 'mikromotor' ? 4.5 : 3, cikan = {}, degisti = false;
+    var hiz = tur === 'aerator' ? 6.5 : tur === 'mikromotor' ? 3.4 : 2.6, cikan = {}, degisti = false;
     for (var z = cz - rr; z <= cz + rr; z++) for (var y = cy - rr; y <= cy + rr; y++) for (var x = cx - rr; x <= cx + rr; x++) {
       if (x < 1 || y < 1 || z < 1 || x >= D.nx - 1 || y >= D.ny - 1 || z >= D.nz - 1) continue;
       var i = idx(D, x, y, z), m = D.mat[i]; if (!m || D.dens[i] <= 0) continue;
@@ -277,9 +286,13 @@
       var gz = val(x, y, z) + val(x + 1, y, z) + val(x, y + 1, z) + val(x + 1, y + 1, z) - val(x, y, z + 1) - val(x + 1, y, z + 1) - val(x, y + 1, z + 1) - val(x + 1, y + 1, z + 1);
       var gl = Math.hypot(gx, gy, gz) || 1; Nn.push(gx / gl, gy / gl, gz / gl);
       /* renk: en yoğun köşenin malzemesi */
-      var best = -1, bm = 2;
-      for (k = 0; k < 8; k++) { var xx = x + (k & 1), yy2 = y + ((k >> 1) & 1), zz = z + ((k >> 2) & 1), j = xx + nx * (yy2 + ny * zz); if (mat[j] && dens[j] > best) { best = dens[j]; bm = mat[j]; } }
-      var rc = boya[bm] || renk[bm] || renk[2]; C.push(rc[0], rc[1], rc[2]);
+      var best = -1, bm = 2, bj = -1;
+      for (k = 0; k < 8; k++) { var xx = x + (k & 1), yy2 = y + ((k >> 1) & 1), zz = z + ((k >> 2) & 1), j = xx + nx * (yy2 + ny * zz); if (mat[j] && dens[j] > best) { best = dens[j]; bm = mat[j]; bj = j; } }
+      var rc = boya[bm] || renk[bm] || renk[2], kp = D.kap && bj >= 0 ? D.kap[bj] : 0;
+      if (kp === 1) rc = [rc[0] * 0.35 + 0.08, rc[1] * 0.35 + 0.32, rc[2] * 0.35 + 0.62];          /* asit jeli: mavi */
+      else if (kp === 2) rc = [Math.min(1, rc[0] * 0.92 + 0.12), Math.min(1, rc[1] * 0.92 + 0.12), Math.min(1, rc[2] * 0.85 + 0.14)];   /* pürüzlendirilmiş mine: tebeşirimsi */
+      else if (kp === 3) rc = [rc[0] * 0.9 + 0.08, rc[1] * 0.88 + 0.06, rc[2] * 0.7];                 /* bond: kehribar parlak */
+      C.push(rc[0], rc[1], rc[2]);
     }
     /* yüzler: işaret değiştiren her ızgara kenarı için dört hücreden dörtgen */
     var quad = function (a, b, c, d, ters) { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (ters) idxs.push(a, c, b, a, d, c); else idxs.push(a, b, c, a, c, d); };
@@ -307,6 +320,25 @@
   };
   var EDGE = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
 
-  var api = { BOS: BOS, MINE: MINE, DENTIN: DENTIN, PULPA: PULPA, CURUK: CURUK, KOMP: KOMP, KOMP_S: KOMP_S, GUTA: GUTA, RENK: RENK, SERT: SERT, parcaAc: parcaAc, vokselle: vokselle, disKur: disKur, kes: kes, ekle: ekle, isikla: isikla, cilala: cilala, ege: ege, gutaperka: gutaperka, olc: olc, tavanAcik: tavanAcik, yuzey: yuzey, sayim: sayim, merkez: merkez };
+  /* kaplama: p çevresindeki açıkta yüzey vokselleri (boşluğa komşu) işaretlenir; 1 asit, 2 pürüzlü (yıkanmış), 3 bond. Dönüş: yeni işaret sayısı */
+  var kapla = function (D, p, r, deger, yalnizKavite) {
+    var h = D.h, rr = Math.ceil(r / h) + 1, cx = Math.round((p[0] - D.o[0]) / h - 0.5), cy = Math.round((p[1] - D.o[1]) / h - 0.5), cz = Math.round((p[2] - D.o[2]) / h - 0.5), n = 0, kom = [1, -1, D.nx, -D.nx, D.nx * D.ny, -D.nx * D.ny];
+    for (var z = cz - rr; z <= cz + rr; z++) for (var y = cy - rr; y <= cy + rr; y++) for (var x = cx - rr; x <= cx + rr; x++) {
+      if (x < 1 || y < 1 || z < 1 || x >= D.nx - 1 || y >= D.ny - 1 || z >= D.nz - 1) continue;
+      var i = idx(D, x, y, z); if (!D.mat[i] || D.dens[i] <= 0.5 || D.kap[i] === deger) continue;
+      var q = [D.o[0] + (x + 0.5) * h, D.o[1] + (y + 0.5) * h, D.o[2] + (z + 0.5) * h]; if (Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) > r) continue;
+      var acik = false; for (var k = 0; k < 6; k++) { var j = i + kom[k]; if (D.orij[j] && (!D.mat[j] || D.dens[j] <= 0.5)) { acik = true; break; } }
+      if (!acik && yalnizKavite) continue;
+      D.kap[i] = deger; n++;
+    }
+    return n;
+  };
+  var kaplaSay = function (D, deger) { var n = 0; for (var i = 0; i < D.kap.length; i++) if (D.kap[i] === deger) n++; return n; };
+  var kaplaDegis = function (D, eski, yeni) { for (var i = 0; i < D.kap.length; i++) if (D.kap[i] === eski) D.kap[i] = yeni; };
+  /* kavite duvarı: kesilmiş orijinal diş zarfına komşu dolu voksel sayısı (asit/bond kapsaması paydası) */
+  var kaviteDuvar = function (D) { var n = 0, kom = [1, -1, D.nx, -D.nx, D.nx * D.ny, -D.nx * D.ny]; for (var i = 0; i < D.mat.length; i++) { if (!D.mat[i] || D.dens[i] <= 0.5) continue; for (var k = 0; k < 6; k++) { var j = i + kom[k]; if (D.orij[j] && (!D.mat[j] || D.dens[j] <= 0.5)) { n++; break; } } } return n; };
+  var pulpaYakin = function (D, p) { var x = Math.round((p[0] - D.o[0]) / D.h - 0.5), y = Math.round((p[1] - D.o[1]) / D.h - 0.5), z = Math.round((p[2] - D.o[2]) / D.h - 0.5); if (x < 0 || y < 0 || z < 0 || x >= D.nx || y >= D.ny || z >= D.nz) return 99; var v = D.pd[idx(D, x, y, z)]; return v > 1e8 ? 99 : v * D.h; };
+
+  var api = { BOS: BOS, MINE: MINE, DENTIN: DENTIN, PULPA: PULPA, CURUK: CURUK, KOMP: KOMP, KOMP_S: KOMP_S, GUTA: GUTA, RENK: RENK, SERT: SERT, parcaAc: parcaAc, vokselle: vokselle, disKur: disKur, kes: kes, ekle: ekle, isikla: isikla, cilala: cilala, ege: ege, gutaperka: gutaperka, olc: olc, tavanAcik: tavanAcik, yuzey: yuzey, sayim: sayim, merkez: merkez, kapla: kapla, kaplaSay: kaplaSay, kaplaDegis: kaplaDegis, kaviteDuvar: kaviteDuvar, pulpaYakin: pulpaYakin };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else kok.DNVOX = api;
 })(typeof window !== 'undefined' ? window : this);

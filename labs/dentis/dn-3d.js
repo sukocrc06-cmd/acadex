@@ -12,6 +12,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { alet, yerlestir } from './dn-alet3d.js';
 
 const konum = (m, x, y, z) => { m.position.set(x, y, z); return m; };
 const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -41,14 +46,31 @@ function sahneKur(el, o = {}) {
   lamba.shadow.camera.near = 100; lamba.shadow.camera.far = 900;
   scene.add(lamba, lamba.target);
   const kenar = new THREE.DirectionalLight(0xcfe6ff, 0.55); kenar.position.set(-220, 80, -200); scene.add(kenar);
+  /* derinlik gölgesi (GTAO): masaüstünde açık, dokunmatik/dar ekranda kapalı */
+  const aoAcik = o.ao !== false && window.innerWidth >= 760 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  let composer = null, gtao = null;
+  if (aoAcik) {
+    try {
+      composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+      gtao = new GTAOPass(scene, camera, 512, 512);
+      gtao.updateGtaoMaterial({ radius: o.aoR || 4, distanceExponent: 1.5, thickness: 1.4, scale: 1.15, samples: 12 });
+      gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+      gtao.blendIntensity = o.aoG || 0.85;
+      /* parçacık, ışın ve saydam yüzeyler AO'ya girmez */
+      const ac = gtao._visibilityCache || new Map(); gtao._visibilityCache = ac;
+      gtao.overrideVisibility = function () { scene.traverse((x) => { ac.set(x, x.visible); if (x.isPoints || x.isLine || x.isSprite || (x.material && (x.material.transparent || x.material.isMeshBasicMaterial || x.material.isShadowMaterial))) x.visible = false; }); };
+      gtao.restoreVisibility = function () { scene.traverse((x) => { if (ac.has(x)) x.visible = ac.get(x); }); ac.clear(); };
+      composer.addPass(gtao); composer.addPass(new OutputPass());
+    } catch (e) { composer = null; }
+  }
   let w = 0, h = 0, oldu = false, raf = 0, sonKare = performance.now();
   const kareler = [];
-  const boyut = () => { const r = el.getBoundingClientRect(); const nw = Math.max(1, r.width | 0), nh = Math.max(1, r.height | 0); if (nw === w && nh === h) return; w = nw; h = nh; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const boyut = () => { const r = el.getBoundingClientRect(); const nw = Math.max(1, r.width | 0), nh = Math.max(1, r.height | 0); if (nw === w && nh === h) return; w = nw; h = nh; renderer.setSize(w, h, false); if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); } camera.aspect = w / h; camera.updateProjectionMatrix(); };
   const ro = new ResizeObserver(boyut); ro.observe(el); boyut();
-  const dongu = (t) => { if (oldu) return; raf = requestAnimationFrame(dongu); const dt = Math.min(0.05, (t - sonKare) / 1000); sonKare = t; controls.update(); kareler.forEach((f) => f(dt, t)); renderer.render(scene, camera); };
+  const dongu = (t) => { if (oldu) return; raf = requestAnimationFrame(dongu); const dt = Math.min(0.05, (t - sonKare) / 1000); sonKare = t; controls.update(); kareler.forEach((f) => f(dt, t)); if (composer) composer.render(dt); else renderer.render(scene, camera); };
   raf = requestAnimationFrame(dongu);
-  const yok = () => { oldu = true; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); pm.dispose(); renderer.domElement.remove(); };
-  return { renderer, scene, camera, controls, lamba, kareler, yok, el, boyut };
+  const yok = () => { oldu = true; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); if (composer) composer.dispose(); renderer.dispose(); pm.dispose(); renderer.domElement.remove(); };
+  return { renderer, scene, camera, controls, lamba, kareler, yok, el, boyut, composer, gtao };
 }
 
 /* ---------------- geometri yardımcıları ---------------- */
@@ -66,14 +88,36 @@ function incelt(P, I, tur = 4) {
 }
 function geo(P, I) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
 
+/* ---------------- doku gölgelendirici: 3B gürültüyle renk dalgası + ekran türevli kabartma (UV gerekmez; Anatomi Lab ile aynı yaklaşım)
+   o.bump (kabartma), o.freq (1/mm), o.vary (renk dalgası), o.kenar (mine: kenarda yarı saydam sıcak ışıma), o.islak (ıslak parlama) ---------------- */
+const GURULTU = `
+float dnh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float dnn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(dnh(i),dnh(i+vec3(1,0,0)),f.x),mix(dnh(i+vec3(0,1,0)),dnh(i+vec3(1,1,0)),f.x),f.y),mix(mix(dnh(i+vec3(0,0,1)),dnh(i+vec3(1,0,1)),f.x),mix(dnh(i+vec3(0,1,1)),dnh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float dnf(vec3 p){return .55*dnn(p)+.28*dnn(p*2.07)+.17*dnn(p*4.13);}`;
+function doku(mat, o) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uBump = { value: o.bump || 0 }; sh.uniforms.uFreq = { value: o.freq || 1 }; sh.uniforms.uVar = { value: o.vary || 0 }; sh.uniforms.uKenar = { value: o.kenar || 0 };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vDP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDP = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vDP;uniform float uBump,uFreq,uVar,uKenar;float dnH;' + GURULTU)
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndnH=dnf(vDP*uFreq);diffuseColor.rgb*=mix(1.-uVar,1.+uVar*.35,dnH);')
+      .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+{vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition);float hx=dFdx(dnH),hy=dFdy(dnH);vec3 r1=cross(dpy,normal),r2=cross(normal,dpx);float det=dot(dpx,r1);vec3 g=sign(det)*(hx*r1+hy*r2);normal=normalize(abs(det)*normal-uBump*g);}`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+{float fr=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.2);totalEmissiveRadiance+=vec3(1.,.93,.82)*fr*uKenar*.35;}`);
+  };
+  mat.customProgramCacheKey = () => 'dn' + (o.bump || 0) + '_' + (o.freq || 0) + '_' + (o.vary || 0) + '_' + (o.kenar || 0);
+  return mat;
+}
+
 /* ---------------- malzemeler ---------------- */
 const MAL = {
-  dis: () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.24, metalness: 0, clearcoat: 0.75, clearcoatRoughness: 0.18, sheen: 0.25, sheenColor: new THREE.Color(0xffffff), ior: 1.62, specularIntensity: 0.9 }),
-  diseti: () => new THREE.MeshPhysicalMaterial({ color: 0xe8898e, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.35, sheen: 0.6, sheenColor: new THREE.Color(0xffc2c6), sheenRoughness: 0.5 }),
-  kemik: () => new THREE.MeshPhysicalMaterial({ color: 0xd98288, roughness: 0.55, clearcoat: 0.25, sheen: 0.4, sheenColor: new THREE.Color(0xf6b4b8) }),
-  dil: () => new THREE.MeshPhysicalMaterial({ color: 0xd56b74, roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.4, sheen: 0.7, sheenColor: new THREE.Color(0xffb0b6) }),
+  dis: () => doku(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.09, sheen: 0.35, sheenColor: new THREE.Color(0xfff6e8), sheenRoughness: 0.4, ior: 1.62, specularIntensity: 0.9 }), { bump: 0.012, freq: 3.2, vary: 0.035, kenar: 1 }),
+  diseti: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xe8898e, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.22, sheen: 0.6, sheenColor: new THREE.Color(0xffc2c6), sheenRoughness: 0.5 }), { bump: 0.05, freq: 2.2, vary: 0.09 }),
+  kemik: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xd98288, roughness: 0.5, clearcoat: 0.45, sheen: 0.4, sheenColor: new THREE.Color(0xf6b4b8) }), { bump: 0.03, freq: 1.4, vary: 0.08 }),
+  dil: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xd56b74, roughness: 0.46, clearcoat: 0.6, clearcoatRoughness: 0.3, sheen: 0.7, sheenColor: new THREE.Color(0xffb0b6) }), { bump: 0.16, freq: 1.25, vary: 0.14 }),
   krom: () => new THREE.MeshPhysicalMaterial({ color: 0xd9dee5, metalness: 1, roughness: 0.22 }),
-  ten: () => new THREE.MeshPhysicalMaterial({ color: 0xe9c9ad, roughness: 0.62, sheen: 0.5, sheenColor: new THREE.Color(0xffe4d0), sheenRoughness: 0.6 })
+  ten: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xe9c9ad, roughness: 0.62, sheen: 0.5, sheenColor: new THREE.Color(0xffe4d0), sheenRoughness: 0.6 }), { bump: 0.01, freq: 0.6, vary: 0.04 })
 };
 
 /* ---------------- gerçek ağız ---------------- */
@@ -96,7 +140,7 @@ function agizHazirla() {
     /* aynalanmış (.l) ağlarda üçgen sırası ters: işaretli hacim negatifse çevir */
     let vol = 0; for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3; vol += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
     if (vol < 0) { I = I.slice(); for (let i = 0; i < I.length; i += 3) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; } }
-    if (x.p.fdi) { const r = incelt(P, I, 4); P = r.P; I = r.I; }
+    if (x.p.fdi) { let r = incelt(P, I, 3); r = incelt(r.P, r.I, 3); P = r.P; I = r.I; }
     else if (x.p.t === 'dil') { let r = incelt(P, I, 6); r = incelt(r.P, r.I, 6); P = r.P; I = r.I; }
     else if (x.p.t === 'diseti') { const r = incelt(P, I, 2); P = r.P; I = r.I; }
     return { n: x.p.n, t: x.p.t, fdi: x.p.fdi, P, I };
@@ -104,13 +148,15 @@ function agizHazirla() {
   AGIZ_ON = { parca, okl, lisans: A.lisans, merkez: c };
   return AGIZ_ON;
 }
-function disRenk(g, ust) {
+function disRenk(g, ust, on) {
   /* kron fildişi beyazı, boyun ve kök dentin sarısı: kron ucundan uzaklığa göre */
   const P = g.attributes.position.array, n = P.length / 3, b = g.boundingBox, H = b.max.y - b.min.y, C = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     const y = P[i * 3 + 1], t = ust ? (y - b.min.y) / H : (b.max.y - y) / H;   /* 0 = kesici kenar / tüberkül, 1 = apeks */
     const k = THREE.MathUtils.smoothstep(t, 0.36, 0.5), u = 1 - THREE.MathUtils.smoothstep(t, 0.0, 0.08) * 0.03;
-    C[i * 3] = (0.97 * (1 - k) + 0.90 * k) * u; C[i * 3 + 1] = (0.95 * (1 - k) + 0.80 * k) * u; C[i * 3 + 2] = (0.90 * (1 - k) + 0.60 * k) * u;
+    let r = (0.97 * (1 - k) + 0.90 * k) * u, gg = (0.95 * (1 - k) + 0.80 * k) * u, bl = (0.90 * (1 - k) + 0.60 * k) * u;
+    if (on) { const ins = 1 - THREE.MathUtils.smoothstep(t, 0.0, 0.13); r -= ins * 0.13; gg -= ins * 0.08; bl += ins * 0.02; }   /* kesici kenarda mavi-gri yarı saydamlık */
+    C[i * 3] = r; C[i * 3 + 1] = gg; C[i * 3 + 2] = bl;
   }
   g.setAttribute('color', new THREE.BufferAttribute(C, 3));
 }
@@ -128,7 +174,7 @@ function agiz() {
     }
     const g = geo(p.P, p.I);
     let m;
-    if (p.fdi) { disRenk(g, p.fdi < 30); m = new THREE.Mesh(g, MAL.dis()); m.userData = { tur: 'dis', fdi: p.fdi }; disler[p.fdi] = m; }
+    if (p.fdi) { disRenk(g, p.fdi < 30, p.fdi % 10 <= 3); m = new THREE.Mesh(g, MAL.dis()); m.userData = { tur: 'dis', fdi: p.fdi }; disler[p.fdi] = m; }
     else if (p.t === 'dil') { m = new THREE.Mesh(g, MAL.dil()); m.userData.tur = 'dil'; dil = m; }
     else { m = new THREE.Mesh(g, MAL.kemik()); m.userData.tur = 'kemik'; kemik.push(m); if (/Mandible/.test(p.n)) mand = m; }
     m.castShadow = m.receiveShadow = true;
@@ -147,7 +193,7 @@ function fantom(okl) {
   const g = new THREE.Group();
   const C = new THREE.Vector3(0, 40, -56), S = new THREE.Vector3(76, 112, 94);
   const u = { aY: { value: 0.1 }, mY: { value: (okl - C.y) / S.y }, aX: { value: 0.39 } };
-  const mat = MAL.ten(); mat.side = THREE.DoubleSide;
+  const mat = MAL.ten(); mat.side = THREE.DoubleSide; mat.customProgramCacheKey = () => 'fantom-delik';
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
@@ -287,22 +333,11 @@ function cekim(el, o = {}) {
   soket.position.set(mrk.x, ust ? bb.min.y + (bb.max.y - bb.min.y) * 0.42 : bb.max.y - (bb.max.y - bb.min.y) * 0.42, mrk.z); soket.rotation.x = ust ? Math.PI / 2 : -Math.PI / 2; soket.visible = false;
   yer.add(soket);
   const krom = MAL.krom();
-  /* aletler */
-  const enjektor = new THREE.Group();
-  enjektor.add(konum(new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 60, 24), krom), 0, 40, 0));
-  const cam = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 34, 24), new THREE.MeshPhysicalMaterial({ color: 0xcfe3f7, transmission: 0.7, roughness: 0.05, thickness: 2 })); cam.position.y = 34; enjektor.add(cam);
-  enjektor.add(konum(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 26, 8), krom), 0, -3, 0));
-  const elev = new THREE.Group();
-  elev.add(konum(new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 46, 24), krom), 0, 48, 0));
-  elev.add(konum(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.2, 30, 16), krom), 0, 12, 0));
-  const ucu = new THREE.Mesh(new THREE.SphereGeometry(2.4, 20, 12), krom); ucu.scale.set(1, 0.35, 1.4); elev.add(ucu);
-  const davye = new THREE.Group();
-  [-1, 1].forEach((s) => {
-    const egri = new THREE.CatmullRomCurve3([new THREE.Vector3(s * 3, 0, 0), new THREE.Vector3(s * 7, 10, 0), new THREE.Vector3(s * 6, 40, 4), new THREE.Vector3(s * 10, 110, 10)]);
-    davye.add(new THREE.Mesh(new THREE.TubeGeometry(egri, 60, 2.6, 12, false), krom));
-  });
-  [enjektor, elev, davye].forEach((m) => { m.visible = false; m.traverse((c) => { c.castShadow = true; }); S.scene.add(m); });
-  const gazli = new THREE.Mesh(new THREE.BoxGeometry(14, 8, 12, 4, 2, 4), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.95, sheen: 1, sheenColor: new THREE.Color(0xffffff) })); gazli.visible = false; yer.add(gazli);
+  /* aletler: gerçek modeller (dn-alet3d.js) */
+  const enjektor = alet('enjektor'), elev = alet('elevator'), davye = alet('davye');
+  [enjektor, elev, davye].forEach((m) => { m.visible = false; });
+  S.scene.add(enjektor); yer.add(elev); dis.add(davye);
+  const gazli = new THREE.Mesh(new THREE.BoxGeometry(14, 8, 12, 6, 3, 6), doku(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.95, sheen: 1, sheenColor: new THREE.Color(0xffffff) }), { bump: 0.35, freq: 1.6, vary: 0.05 })); gazli.visible = false; yer.add(gazli);
   /* anestezi hedefleri: nabız atan küreler */
   const hedefler = [];
   const hedefKur = (L) => { hedefler.forEach((h) => S.scene.remove(h)); hedefler.length = 0; L.forEach((h) => { const m = new THREE.Mesh(new THREE.SphereGeometry(2.3, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf7c948, transparent: true, opacity: 0.9, depthTest: false })); m.renderOrder = 9; m.position.copy(h.p); m.userData = h; S.scene.add(m); hedefler.push(m); }); };
@@ -324,21 +359,38 @@ function cekim(el, o = {}) {
     if (hedefCb && hedefler.length) { const h = isin(S, e, hedefler); if (h) hedefCb(h.object.userData); }
     else if (soketCb) { const h = isin(S, e, [soket, dis]); if (h) soketCb(); }
   });
-  const aletGoster = (m, nerede, yon) => { [enjektor, elev, davye].forEach((x) => { x.visible = x === m; }); if (!m) return; m.position.copy(nerede); m.lookAt(nerede.clone().add(yon)); m.rotateX(Math.PI / 2); };
+  /* aletin sapı kameraya değil, görüşün yanına ve ağız dışına uzanır (yerel çerçevede yön) */
+  const yanYon = (o3, p) => {
+    const pw = o3.localToWorld(p.clone()), kam = S.camera.position.clone().sub(pw).normalize(), yan = new THREE.Vector3().crossVectors(kam, new THREE.Vector3(0, 1, 0)).normalize();
+    if (yan.dot(new THREE.Vector3(mrk.x > 0 ? 1 : -1, 0, 0)) < 0) yan.negate();
+    const dw = kam.multiplyScalar(0.35).add(yan).add(new THREE.Vector3(0, 0.2, 0)).normalize(), q = new THREE.Quaternion(); o3.getWorldQuaternion(q);
+    return dw.applyQuaternion(q.invert());
+  };
+  const aletGoster = (m) => { [enjektor, elev, davye].forEach((x) => { x.visible = x === m; }); };
+  const yukari = ust ? -1 : 1;
   return {
     S, A, dis,
     anesteziHedef: (cb) => { hedefKur(noktalar); hedefCb = cb; },
+    hedefTemizle: () => { hedefKur([]); hedefCb = null; },
     anesteziYap: (k) => {
       const h = noktalar.find((x) => x.k === k) || noktalar[0]; hedefKur([]); hedefCb = null;
-      const yon = S.camera.position.clone().sub(h.p).normalize(); aletGoster(enjektor, h.p.clone().add(yon.clone().multiplyScalar(60)), yon.clone().negate());
-      tween(S, 1200, (e) => { enjektor.position.copy(h.p.clone().add(yon.clone().multiplyScalar(60 - 46 * e))); }, () => setTimeout(() => aletGoster(null), 600));
+      const yon = S.camera.position.clone().sub(h.p).normalize().add(new THREE.Vector3(0, 0.25, 0)).normalize();
+      aletGoster(enjektor); yerlestir(enjektor, h.p.clone().addScaledVector(yon, 50), yon, new THREE.Vector3(1, 0, 0));
+      tween(S, 1300, (e) => { enjektor.position.copy(h.p.clone().addScaledVector(yon, 50 * (1 - e) - 4 * e)); }, () => setTimeout(() => aletGoster(null), 900));
     },
-    elevator: () => { const p = dunya(new THREE.Vector3(mrk.x, ust ? bb.min.y + 9 : bb.max.y - 9, bb.max.z + 1.5)); aletGoster(elev, p, new THREE.Vector3(0, ust ? 1 : -1, -0.6).normalize()); },
-    davye: () => { const p = kron.clone(); aletGoster(davye, p, new THREE.Vector3(0, ust ? 1 : -1, 0)); davye.position.y += ust ? -6 : 6; davye.rotation.set(ust ? 0 : Math.PI, 0, 0); davye.position.copy(p).add(new THREE.Vector3(0, ust ? -2 : 2, 0)); },
+    elevator: () => {
+      const p = new THREE.Vector3(mrk.x, ust ? bb.min.y + 8 : bb.max.y - 8, bb.max.z + 1.2);
+      aletGoster(elev); yerlestir(elev, p, new THREE.Vector3(0, yukari, 0.5).normalize(), yanYon(yer, p));
+    },
+    davye: () => {
+      const p = new THREE.Vector3(mrk.x, ust ? bb.min.y + (bb.max.y - bb.min.y) * 0.36 : bb.max.y - (bb.max.y - bb.min.y) * 0.36, mrk.z);
+      aletGoster(davye); yerlestir(davye, p, new THREE.Vector3(0, yukari, 0), yanYon(dis, p));
+      davye.scale.set(0.01, 0.01, 0.01); tween(S, 450, (e) => davye.scale.setScalar(0.3 + 0.7 * e));
+    },
     /* sallantı: -1..1 bukkolingual eğim; gevşeme 0..1 */
     salla: (a, gevseme) => { dis.rotation.z = ilk.r.z + a * THREE.MathUtils.degToRad(4 + 6 * gevseme) * (ust ? -1 : 1); },
     /* çıkarma: 0..1 (diş soketten uzaklaşır; davye de birlikte) */
-    cikar: (u) => { const d = u * 22 * (ust ? -1 : 1); dis.position.y = ilk.p.y + d; dis.rotation.z = ilk.r.z * (1 - u); soket.visible = u > 0.25; if (davye.visible) davye.position.y = kron.y + d + (ust ? -2 : 2); },
+    cikar: (u) => { const d = u * 22 * (ust ? -1 : 1); dis.position.y = ilk.p.y + d; dis.rotation.z = ilk.r.z * (1 - u); soket.visible = u > 0.25; },
     kir: () => { dis.material.color = new THREE.Color(0x9e8e7a); },
     soketTik: (cb) => { soketCb = cb; },
     tampon: () => { aletGoster(null); dis.visible = false; gazli.visible = true; gazli.position.copy(soket.position).add(new THREE.Vector3(0, ust ? -3 : 3, 0)); gazli.scale.set(0.01, 0.01, 0.01); tween(S, 500, (e) => gazli.scale.setScalar(0.2 + 0.8 * e)); },
@@ -349,11 +401,11 @@ function cekim(el, o = {}) {
 
 /* ---------------- voksel tedavi sahnesi ---------------- */
 function tedavi(el, o = {}) {
-  const S = sahneKur(el, { env: 0.7, fov: 30, ...o });
-  const D = o.dis;   /* VX.disKur sonucu */
+  const S = sahneKur(el, { env: 0.7, fov: 30, aoR: 1.4, aoG: 0.9, ...o });
+  const D = o.dis;   /* VX.disKur sonucu (ham mm koordinatı) */
   const grup = new THREE.Group(); S.scene.add(grup);
-  const disMal = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.3, clearcoat: 0.55, clearcoatRoughness: 0.25, sheen: 0.2, transparent: false });
-  const ic = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.3 });
+  const disMal = doku(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.26, clearcoat: 0.9, clearcoatRoughness: 0.12, sheen: 0.3, sheenColor: new THREE.Color(0xfff6e8) }), { bump: 0.02, freq: 4, vary: 0.04, kenar: 0.8 });
+  const ic = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.45, clearcoat: 0.5 });
   let mesh = null, icMesh = null, xray = false, boya = {}, kirli = true, sonMesh = 0;
   const kur = () => {
     const Y = VX.yuzey(D, { boya });
@@ -368,106 +420,155 @@ function tedavi(el, o = {}) {
     kirli = false; sonMesh = performance.now();
   };
   kur();
-  /* yerinde: voksel diş Z-Anatomy'nin ham mm koordinatında; ağız modeli merkezlenmiş, grup -merkez kadar kaydırılır.
-     Alt çene (komşu dişler, diş eti, kemik) görünür, tedavi edilen dişin özgün ağı gizlenir. */
-  let agizA = null;
+  const cx = (D.mn[0] + D.mx[0]) / 2, cz = (D.mn[2] + D.mx[2]) / 2, gx = (D.mx[0] - D.mn[0]), gz = (D.mx[2] - D.mn[2]);
+  const bukkal = o.ayna ? -1 : 1;   /* 36: bukkal +x; aynalı 46: -x */
+  /* yerinde: alt çene (komşu dişler, diş eti, kemik), tedavi edilen dişin özgün ağı gizli */
+  let agizA = null; const engel = [];
   if (o.fdi && window.AXDENTIS_AGIZ) {
     agizA = agiz(); const c = AGIZ_ON.merkez;
-    agizA.grup.position.set(c[0], c[1], c[2]); agizA.ust.visible = false; if (agizA.dil) agizA.dil.visible = false;
+    agizA.grup.position.set(c[0], c[1], c[2]); agizA.ust.visible = false;
     if (agizA.disler[o.fdi]) agizA.disler[o.fdi].visible = false;
-    S.scene.add(agizA.grup);
+    if (agizA.dil) agizA.dil.visible = false;   /* dil aynayla uzaklaştırılmış kabul edilir */
+    S.scene.add(agizA.grup); agizA.grup.updateMatrixWorld(true);
+    agizA.alt.traverse((m) => { if (m.isMesh && m.visible && m.userData.tur !== 'dil') engel.push(m); });
+  } else {
+    const halka = new THREE.Mesh(new THREE.TorusGeometry(1, 0.22, 24, 72), MAL.diseti()); halka.rotation.x = Math.PI / 2; halka.scale.set(gx * 0.56, gz * 0.56, 7); halka.position.set(cx, D.cej - 0.4, cz); grup.add(halka);
   }
-  /* diş eti halkası (yalnız ağız modeli yoksa) ve lastik örtü (izolasyon) */
-  const cx = (D.mn[0] + D.mx[0]) / 2, cz = (D.mn[2] + D.mx[2]) / 2, gx = (D.mx[0] - D.mn[0]), gz = (D.mx[2] - D.mn[2]);
-  const halka = new THREE.Mesh(new THREE.TorusGeometry(1, 0.22, 24, 72), MAL.diseti()); halka.rotation.x = Math.PI / 2; halka.scale.set(gx * 0.56, gz * 0.56, 7); halka.position.set(cx, D.cej - 0.4, cz); halka.receiveShadow = true; if (!agizA) grup.add(halka);
-  const sekil = new THREE.Shape(); sekil.moveTo(-28, -28); sekil.lineTo(28, -28); sekil.lineTo(28, 28); sekil.lineTo(-28, 28); sekil.lineTo(-28, -28);
-  const delik = new THREE.Path(); delik.absellipse(0, 0, gx * 0.52, gz * 0.52, 0, Math.PI * 2, true); sekil.holes.push(delik);
-  const lastik = new THREE.Mesh(new THREE.ShapeGeometry(sekil, 48), new THREE.MeshPhysicalMaterial({ color: 0x5fbf86, roughness: 0.6, sheen: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.94 }));
-  lastik.rotation.x = -Math.PI / 2; lastik.position.set(cx, D.cej + 0.6, cz); lastik.visible = false; lastik.receiveShadow = true; grup.add(lastik);
-  const zemin = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.ShadowMaterial({ opacity: 0.18 })); zemin.rotation.x = -Math.PI / 2; zemin.position.y = D.mn[1] - 0.5; zemin.receiveShadow = true; if (!agizA) grup.add(zemin);
-  /* kamera: oklüzal yüze eğik */
+  /* lastik örtü: komşu dişlerin üstüne serilen yeşil kauçuk (aşağı ışınla yüzey + 0,5 mm), diş boynunda delik; metal kroşe */
+  let lastik = null, kroset = null, altta = [], lastikAcik = false;
+  const lastikKur = () => {
+    if (lastik) return;
+    const N = 72, L = 46, P = [], I = [], hol = (x, z) => Math.pow((x - cx) / (gx * 0.5), 2) + Math.pow((z - cz) / (gz * 0.5), 2), rc = new THREE.Raycaster();
+    const H = new Float32Array((N + 1) * (N + 1));
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) {
+      const x = cx - L / 2 + i / N * L, z = cz - L / 2 + j / N * L, k = j * (N + 1) + i, ho = hol(x, z);
+      let y = D.cej + 0.5;
+      if (ho > 1.15 && engel.length) { rc.set(new THREE.Vector3(x, D.top + 30, z), new THREE.Vector3(0, -1, 0)); const hh = rc.intersectObjects(engel, false)[0]; if (hh) y = Math.max(D.cej - 4, hh.point.y + 1.0); else y = D.cej - 3; }
+      if (ho > 1.15 && ho < 2.2) y = Math.min(y, D.cej + 1.4 + (ho - 1.15) * 3.2);   /* delik çevresinde örtü boyuna doğru iner */
+      H[k] = y;
+    }
+    for (let t = 0; t < 10; t++) { const Q = H.slice(); for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) { const k = j * (N + 1) + i; Q[k] = Math.max(H[k], (H[k - 1] + H[k + 1] + H[k - N - 1] + H[k + N + 1]) / 4); } H.set(Q); }
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const x = cx - L / 2 + i / N * L, z = cz - L / 2 + j / N * L; P.push(x, hol(x, z) <= 1.15 ? D.cej + 0.5 : H[j * (N + 1) + i], z); }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const a = j * (N + 1) + i, b = a + 1, c2 = a + N + 1, d = c2 + 1;
+      const mx = cx - L / 2 + (i + 0.5) / N * L, mz = cz - L / 2 + (j + 0.5) / N * L; if (hol(mx, mz) < 1) continue;
+      I.push(a, c2, b, b, c2, d);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+    lastik = new THREE.Mesh(g, doku(new THREE.MeshPhysicalMaterial({ color: 0x4fae78, roughness: 0.55, sheen: 0.7, sheenColor: new THREE.Color(0xbff3d4), side: THREE.DoubleSide, clearcoat: 0.2 }), { bump: 0.03, freq: 0.9, vary: 0.05 }));
+    lastik.castShadow = lastik.receiveShadow = true; S.scene.add(lastik);
+    /* örtünün altında kalan komşu dişler gizlenir (örtü onların üstünden kabarık geçer); diş eti ve kemik kalır */
+    { const dd = agizA ? Object.values(agizA.disler) : []; altta = engel.filter((m) => dd.indexOf(m) >= 0 && m.position.distanceTo(new THREE.Vector3()) >= 0); }
+    /* kroşe: boyunda yay + iki çene + kanat */
+    const kr = MAL.krom(); kroset = new THREE.Group();
+    const halka = new THREE.Mesh(new THREE.TorusGeometry(1, 0.12, 10, 48, Math.PI * 1.25), kr); halka.rotation.x = Math.PI / 2; halka.rotation.z = Math.PI * 0.62; halka.scale.set(gx * 0.55, gz * 0.55, 6); halka.position.set(cx, D.cej + 1.0, cz); kroset.add(halka);
+    [-1, 1].forEach((sx) => { const c3 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 3.2), kr); c3.position.set(cx + sx * gx * 0.53, D.cej + 0.9, cz); kroset.add(c3); const k2 = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.4, 2.6), kr); k2.position.set(cx + sx * (gx * 0.53 + 2.4), D.cej + 1.4, cz); kroset.add(k2); });
+    const yay = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(cx - gx * 0.53, D.cej + 1.2, cz - 0.6), new THREE.Vector3(cx - gx * 0.3, D.cej + 4.5, D.mn[2] - 2.2), new THREE.Vector3(cx + gx * 0.3, D.cej + 4.5, D.mn[2] - 2.2), new THREE.Vector3(cx + gx * 0.53, D.cej + 1.2, cz - 0.6)]), 32, 0.38, 8, false), kr); kroset.add(yay);
+    kroset.traverse((m) => { m.castShadow = true; }); S.scene.add(kroset);
+  };
+  /* kamera: oklüzal yüze eğik, bukkal taraftan */
   const hedef = new THREE.Vector3(cx, D.top - 2.5, cz);
-  S.controls.target.copy(hedef); S.camera.position.set(cx + (o.ayna ? -20 : 20), D.top + 32, cz + 42); S.controls.minDistance = 14; S.controls.maxDistance = 120;
+  S.controls.target.copy(hedef); S.camera.position.set(cx + bukkal * 22, D.top + 34, cz + 44); S.controls.minDistance = 14; S.controls.maxDistance = 140;
   S.lamba.position.set(cx + 60, D.top + 220, cz + 160); S.lamba.target.position.copy(hedef); S.lamba.angle = 0.3;
-  /* alet ucu: frez (dönen), kompozit spatülü, ışık */
-  const krom = MAL.krom();
-  const frez = new THREE.Group();
-  const govde = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, 26, 24), krom); govde.position.y = 18; frez.add(govde);
-  const sap = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 6, 12), krom); sap.position.y = 3.5; frez.add(sap);
-  const bas = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 14), new THREE.MeshPhysicalMaterial({ color: 0xf2c94c, metalness: 0.9, roughness: 0.3 })); frez.add(bas);
-  const isikUc = new THREE.Group();
-  isikUc.add(konum(new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 30, 24), new THREE.MeshPhysicalMaterial({ color: 0xeef2f5, roughness: 0.4 })), 0, 20, 0));
-  const konik = new THREE.Mesh(new THREE.ConeGeometry(5.5, 12, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x7aa7f0, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })); konik.position.y = 1; konik.rotation.x = Math.PI; isikUc.add(konik);
-  const mavi = new THREE.PointLight(0x6f9cff, 0, 30); isikUc.add(mavi);
-  const spatul = new THREE.Group();
-  spatul.add(konum(new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 24, 12), krom), 0, 13, 0));
-  spatul.add(new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 10), krom));
-  const egeUc = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.06, 1, 8), new THREE.MeshPhysicalMaterial({ color: 0xc9d3dc, metalness: 1, roughness: 0.25 })); egeUc.visible = false; grup.add(egeUc);
-  const egeSap = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 6, 16), new THREE.MeshPhysicalMaterial({ color: 0xf7c948, roughness: 0.4 })); egeSap.visible = false; grup.add(egeSap);
-  [frez, isikUc, spatul].forEach((m) => { m.visible = false; m.traverse((c) => { c.castShadow = true; }); S.scene.add(m); });
-  /* su spreyi parçacıkları */
-  const N = 60, sp = new Float32Array(N * 3), spv = [];
-  for (let i = 0; i < N; i++) spv.push({ p: new THREE.Vector3(), v: new THREE.Vector3(), t: 0 });
-  const spGeo = new THREE.BufferGeometry(); spGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const sprey = new THREE.Points(spGeo, new THREE.PointsMaterial({ color: 0xbfe6ff, size: 0.35, transparent: true, opacity: 0.8, depthWrite: false })); S.scene.add(sprey);
+  /* aletler: tembel kurulur */
+  const ALET = {};
+  const aletAl = (k) => { if (!ALET[k]) { const g = alet(k === 'bond' ? 'firca' : k); g.visible = false; S.scene.add(g); ALET[k] = g; } return ALET[k]; };
+  /* parçacıklar: su spreyi ve kesim talaşı (renkli) */
+  const PN = 160, pp = new Float32Array(PN * 3), pc = new Float32Array(PN * 3), pv = [];
+  for (let i = 0; i < PN; i++) pv.push({ p: new THREE.Vector3(), v: new THREE.Vector3(), t: 0 });
+  const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pc, 3));
+  const parc = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.6, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false })); S.scene.add(parc);
+  let pi = 0;
+  const yay = (p, v, renk, omur) => { const q = pv[pi]; pi = (pi + 1) % PN; q.p.copy(p); q.v.copy(v); q.t = omur; pc[(pi + PN - 1) % PN * 3] = renk[0]; pc[(pi + PN - 1) % PN * 3 + 1] = renk[1]; pc[(pi + PN - 1) % PN * 3 + 2] = renk[2]; };
   /* ses: frez vınlaması (isteğe bağlı) */
   let ses = null, sesAcik = false;
-  const sesKur = () => { if (ses) return; try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const os = ac.createOscillator(), os2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); os.type = 'sawtooth'; os.frequency.value = 2400; os2.type = 'triangle'; os2.frequency.value = 3610; f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 3; g.gain.value = 0; os.connect(f); os2.connect(f); f.connect(g); g.connect(ac.destination); os.start(); os2.start(); ses = { ac, g, os }; } catch (e) { ses = null; } };
-  const sesSeviye = (v) => { if (!ses || !sesAcik) return; ses.g.gain.setTargetAtTime(v * 0.05, ses.ac.currentTime, 0.04); };
+  const sesKur = () => { if (ses) return; try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const os = ac.createOscillator(), os2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); os.type = 'sawtooth'; os.frequency.value = 2400; os2.type = 'triangle'; os2.frequency.value = 3610; f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 3; g.gain.value = 0; os.connect(f); os2.connect(f); f.connect(g); g.connect(ac.destination); os.start(); os2.start(); ses = { ac, g, os, os2 }; } catch (e) { ses = null; } };
+  const sesSeviye = (v, frek) => { if (!ses || !sesAcik) return; ses.g.gain.setTargetAtTime(v * 0.05, ses.ac.currentTime, 0.04); if (frek) { ses.os.frequency.setTargetAtTime(frek, ses.ac.currentTime, 0.05); ses.os2.frequency.setTargetAtTime(frek * 1.5, ses.ac.currentTime, 0.05); } };
 
-  let arac = null, basili = false, son = null, yuzeyNokta = null;
-  const aracGoster = () => { frez.visible = arac === 'aerator' || arac === 'mikromotor' || arac === 'ekskavator'; spatul.visible = arac === 'kompozit' || arac === 'adeziv'; isikUc.visible = arac === 'isik'; bas.material.color.set(arac === 'mikromotor' ? 0x8796a6 : arac === 'ekskavator' ? 0xc9d3dc : 0xf2c94c); bas.scale.setScalar(arac === 'ekskavator' ? 0.8 : 1); };
-  const yerlestir = (m, p, n) => { const yon = n.clone().normalize(); m.position.copy(p); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), yon); };
+  let arac = null, basili = false, yuzeyNokta = null, sonGorunen = null;
+  const AKT = { aerator: 1, mikromotor: 1, ekskavator: 1, asit: 1, bond: 1, kompozit: 1, isik: 1 };
+  const aracGoster = () => { Object.keys(ALET).forEach((k) => { ALET[k].visible = false; }); if (arac && AKT[arac]) aletAl(arac).visible = !!sonGorunen; };
   const ekran = S.renderer.domElement;
   const hit = (e) => isin(S, e, [mesh]);
+  /* gövde yönü: bukkal tarafa ve kameraya doğru (görüşü kapatmasın) */
+  /* gövde ekranın yanına (bukkal tarafa ve ağız dışına) uzanır; alet ekseni kameradan uzağa eğilir: uç ve kesim alanı görünür kalır */
+  const govdeYonu = (p) => { const kam = S.camera.position.clone().sub(p).normalize(), sag = new THREE.Vector3().crossVectors(kam, new THREE.Vector3(0, 1, 0)).normalize(); if (sag.x * bukkal < 0) sag.negate(); return sag.add(new THREE.Vector3(0, 0.25, 0.35)); };
+  const aletEksen = (p, n) => { const kam = S.camera.position.clone().sub(p); kam.y = 0; kam.normalize(); return n.clone().multiplyScalar(0.5).add(new THREE.Vector3(0, 0.65, 0)).addScaledVector(kam, -0.42).normalize(); };
   ekran.addEventListener('pointermove', (e) => {
-    if (!arac) return; const h = hit(e); if (!h) { yuzeyNokta = null; return; }
+    if (!arac || !AKT[arac]) return; const h = hit(e); if (!h) { yuzeyNokta = null; return; }
     const n = h.face ? h.face.normal.clone() : new THREE.Vector3(0, 1, 0); yuzeyNokta = { p: h.point.clone(), n };
-    const kam = S.camera.position.clone().sub(h.point).normalize(); const eks = kam.lerp(n, 0.35).normalize();
-    [frez, spatul, isikUc].forEach((m) => yerlestir(m, h.point.clone().add(eks.clone().multiplyScalar(arac === 'isik' ? 6 : 0.4)), eks));
+    sonGorunen = yuzeyNokta; const g = aletAl(arac); g.visible = true;
+    const eks = aletEksen(h.point, n);
+    yerlestir(g, h.point.clone().addScaledVector(eks, arac === 'isik' ? 2.2 : basili ? 0.05 : 0.6), eks, govdeYonu(h.point));
   });
-  ekran.addEventListener('pointerdown', (e) => { if (!arac || e.button > 0) return; const h = hit(e); if (!h) return; basili = true; S.controls.enabled = false; ekran.setPointerCapture(e.pointerId); if (sesAcik) { sesKur(); if (ses && ses.ac.state === 'suspended') ses.ac.resume(); } });
-  const birak = () => { basili = false; S.controls.enabled = true; sesSeviye(0); mavi.intensity = 0; };
+  ekran.addEventListener('pointerdown', (e) => { if (!arac || !AKT[arac] || e.button > 0) return; const h = hit(e); if (!h) return; basili = true; S.controls.enabled = false; ekran.setPointerCapture(e.pointerId); if (sesAcik) { sesKur(); if (ses && ses.ac.state === 'suspended') ses.ac.resume(); } });
+  const birak = () => { basili = false; S.controls.enabled = true; sesSeviye(0); if (ALET.isik) { ALET.isik.userData.lamba.intensity = 0; ALET.isik.userData.isin.material.opacity = 0; } };
   ekran.addEventListener('pointerup', birak); ekran.addEventListener('pointercancel', birak);
-  const r = o.r || 0.9;
+  const RENKP = { 1: [0.96, 0.95, 0.9], 2: [0.9, 0.78, 0.55], 3: [0.8, 0.2, 0.25], 4: [0.42, 0.28, 0.16], 5: [0.95, 0.93, 0.8], 6: [0.95, 0.93, 0.85], 7: [0.9, 0.5, 0.3] };
+  let su = 0;
   S.kareler.push((dt, t) => {
-    bas.rotation.y += dt * 80;
     const aktif = basili && yuzeyNokta && arac;
+    const g = arac && ALET[arac];
+    if (g && g.userData.don) g.userData.don.rotation.y += dt * (aktif ? g.userData.hiz : 2);
     if (aktif) {
-      const p = yuzeyNokta.p.clone().add(yuzeyNokta.n.clone().multiplyScalar(-0.35));
+      const p = yuzeyNokta.p.clone().addScaledVector(yuzeyNokta.n, -0.35);
       if (arac === 'aerator' || arac === 'mikromotor' || arac === 'ekskavator') {
-        const c = VX.kes(D, [p.x, p.y, p.z], arac === 'ekskavator' ? 0.75 : r, arac, dt);
-        if (c) { kirli = true; if (o.onKes) o.onKes(c, arac, dt); }
-        sesSeviye(arac === 'aerator' ? 1 : arac === 'mikromotor' ? 0.55 : 0);
-        frez.position.add(new THREE.Vector3((Math.random() - 0.5) * 0.08, (Math.random() - 0.5) * 0.08, 0));
-      } else if (arac === 'kompozit') { const n = VX.ekle(D, [p.x, p.y + 0.4, p.z], 1.0, VX.KOMP, dt); if (n) kirli = true; if (o.onEkle) o.onEkle(n, dt); }
-      else if (arac === 'isik') { mavi.intensity = 30; if (o.onIsik) o.onIsik(dt, p); }
-      else if (arac === 'adeziv') { if (o.onAdeziv) o.onAdeziv(dt, p); }
+        const r = arac === 'ekskavator' ? 0.75 : arac === 'aerator' ? 0.75 : 1.0;
+        const c = VX.kes(D, [p.x, p.y, p.z], r, arac, dt);
+        if (c) { kirli = true; Object.keys(c).forEach((m) => { for (let k = 0; k < Math.min(4, c[m]); k++) yay(yuzeyNokta.p, new THREE.Vector3((Math.random() - 0.5) * 30, 10 + Math.random() * 20, (Math.random() - 0.5) * 30), RENKP[m] || RENKP[2], 0.5); }); if (o.onKes) o.onKes(c, arac, dt, p); }
+        sesSeviye(arac === 'aerator' ? 1 : arac === 'mikromotor' ? 0.6 : 0, arac === 'aerator' ? 2600 : 900);
+        if (g) g.position.add(new THREE.Vector3((Math.random() - 0.5) * 0.06, (Math.random() - 0.5) * 0.06, 0));
+        /* su: aeratörde bol, mikromotorda az */
+        if (g && g.userData.su && arac !== 'ekskavator') { const kaynak = g.localToWorld(g.userData.su.clone()); for (let k = 0; k < (arac === 'aerator' ? 4 : 1); k++) yay(kaynak, new THREE.Vector3((Math.random() - 0.5) * 18, -24 - Math.random() * 10, (Math.random() - 0.5) * 18).applyQuaternion(g.quaternion), [0.78, 0.9, 1], 0.4); }
+      } else if (arac === 'kompozit') {
+        const b = g.userData.boncuk; b.position.set(0, -0.6, 0); b.scale.setScalar(Math.min(1.3, b.scale.x + dt * 3));
+        const n = VX.ekle(D, [p.x, p.y + 0.4, p.z], 1.0, VX.KOMP, dt); if (n) kirli = true; if (o.onEkle) o.onEkle(n, dt);
+      } else if (arac === 'isik') {
+        g.userData.lamba.intensity = 40; g.userData.isin.material.opacity = 0.28 + 0.06 * Math.sin(t / 60); if (o.onIsik) o.onIsik(dt, p);
+      } else if (arac === 'asit') {
+        const b = g.userData.boncuk; b.position.set(0, -0.4, 0); b.scale.setScalar(0.8 + 0.2 * Math.sin(t / 90));
+        if (VX.kapla(D, [p.x, p.y, p.z], 1.5, 1, true)) kirli = true; if (o.onAdeziv) o.onAdeziv(dt, p, 'asit');
+      } else if (arac === 'bond') {
+        g.userData.top.material.color.setHex(0xf0c46a);
+        if (VX.kapla(D, [p.x, p.y, p.z], 1.4, 3, true)) kirli = true; if (o.onAdeziv) o.onAdeziv(dt, p, 'bond');
+        g.rotation.y += Math.sin(t / 50) * 0.02;
+      }
+    } else if (g && g.userData.boncuk) g.userData.boncuk.scale.setScalar(Math.max(0.01, g.userData.boncuk.scale.x - dt * 2));
+    /* yıkama: hava-su şırıngası bulutu */
+    if (su > 0) { su -= dt; for (let k = 0; k < 6; k++) yay(new THREE.Vector3(cx + bukkal * 6, D.top + 7, cz + 4), new THREE.Vector3(-bukkal * 22 + (Math.random() - 0.5) * 10, -26, -6 + (Math.random() - 0.5) * 10), [0.8, 0.92, 1], 0.45); }
+    for (let i = 0; i < PN; i++) {
+      const q = pv[i];
+      if (q.t > 0) { q.t -= dt; q.p.addScaledVector(q.v, dt); q.v.y -= 80 * dt; pp[i * 3] = q.p.x; pp[i * 3 + 1] = q.p.y; pp[i * 3 + 2] = q.p.z; } else pp[i * 3 + 1] = -9999;
     }
-    /* sprey: yalnız freze dönerken */
-    for (let i = 0; i < N; i++) {
-      const q = spv[i];
-      if (q.t <= 0 && aktif && (arac === 'aerator' || arac === 'mikromotor') && Math.random() < 0.5) { q.p.copy(frez.position).add(new THREE.Vector3(0, 6, 0).applyQuaternion(frez.quaternion)); q.v.set((Math.random() - 0.5) * 30, -20 - Math.random() * 20, (Math.random() - 0.5) * 30).applyQuaternion(frez.quaternion); q.t = 0.35 + Math.random() * 0.3; }
-      if (q.t > 0) { q.t -= dt; q.p.addScaledVector(q.v, dt); q.v.y -= 60 * dt; sp[i * 3] = q.p.x; sp[i * 3 + 1] = q.p.y; sp[i * 3 + 2] = q.p.z; } else { sp[i * 3 + 1] = -9999; }
-    }
-    spGeo.attributes.position.needsUpdate = true;
-    if (kirli && performance.now() - sonMesh > (basili ? 70 : 0)) kur();
+    pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
+    if (kirli && performance.now() - sonMesh > (basili ? 80 : 0)) kur();
   });
+  /* eğe ve kanal aletleri: kanal ağzına yerleşir */
+  let egeG = null, egeNo = 15;
   return {
     S, D,
-    arac: (a) => { arac = a; aracGoster(); S.controls.enabled = true; ekran.style.cursor = a ? 'crosshair' : ''; },
+    arac: (a) => { arac = a; sonGorunen = null; aracGoster(); S.controls.enabled = true; ekran.style.cursor = a ? 'crosshair' : ''; },
     yenile: () => { kirli = true; },
-    xray: (on) => { xray = on; disMal.transparent = on; disMal.opacity = on ? 0.28 : 1; disMal.depthWrite = !on; disMal.needsUpdate = true; kirli = true; },
+    xray: (on) => { xray = on; disMal.transparent = on; disMal.opacity = on ? 0.28 : 1; disMal.depthWrite = !on; disMal.needsUpdate = true; if (lastik) { lastik.visible = lastikAcik && !on; kroset.visible = lastikAcik && !on; } kirli = true; },   /* röntgende örtü ve kroşe çekilir: kökler görünsün */
     boya: (b) => { boya = b || {}; kirli = true; },
-    lastik: (on) => { lastik.visible = on; if (agizA) agizA.grup.visible = !on; },
+    lastik: (on) => { lastikAcik = on; if (on) lastikKur(); if (lastik) lastik.visible = on && !xray; if (kroset) kroset.visible = on && !xray; altta.forEach((m) => { m.visible = !on; }); },
+    su: (sn) => { su = sn || 1.4; if (sesAcik) { sesKur(); sesSeviye(0.3, 600); setTimeout(() => sesSeviye(0), (sn || 1.4) * 1000); } },
     ses: (on) => { sesAcik = on; if (on) { sesKur(); if (ses && ses.ac.state === 'suspended') ses.ac.resume(); } else sesSeviye(0); },
-    /* eğe görseli: k kanalında L mm derinlik */
-    ege: (k, L) => {
-      const K = D.kanallar[k]; if (!K || L == null) { egeUc.visible = egeSap.visible = false; return; }
-      const s = Math.min(K.yol.length - 1, Math.max(0, Math.round(L / D.h))), a = new THREE.Vector3(...K.agiz).add(new THREE.Vector3(0, D.top - K.agiz[1] + 1, 0)), b = new THREE.Vector3(...K.yol[s]);
-      const len = a.distanceTo(b); egeUc.visible = egeSap.visible = true; egeUc.scale.set(1, len, 1); egeUc.position.copy(a).lerp(b, 0.5); egeUc.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), a.clone().sub(b).normalize());
-      egeSap.position.copy(a).add(new THREE.Vector3(0, 3, 0));
+    /* eğe görseli: k kanalında L mm derinlik, no = ISO boyu */
+    ege: (k, L, no) => {
+      const K = D.kanallar[k]; if (!K || L == null) { if (egeG) egeG.visible = false; return; }
+      if (!egeG || (no && no !== egeNo)) { if (egeG) S.scene.remove(egeG); egeNo = no || egeNo; egeG = alet('ege', { no: egeNo }); S.scene.add(egeG); }
+      const s2 = Math.min(K.yol.length - 1, Math.max(0, Math.round(L / D.h))), uc = new THREE.Vector3(...K.yol[s2]), agz = new THREE.Vector3(...K.agiz);
+      const eks = agz.clone().sub(uc); if (eks.lengthSq() < 0.01) eks.set(0, 1, 0);
+      egeG.visible = true; yerlestir(egeG, uc, eks.normalize(), new THREE.Vector3(bukkal, 0, 0.3));
     },
+    /* kanal yıkama: irrigasyon şırıngası kanal ağzına girer, NaOCl damlaları taşar */
+    yika: (k) => {
+      const K = D.kanallar[k]; if (!K) return; const g = alet('sirinte'), ag = new THREE.Vector3(...K.agiz), s2 = Math.min(K.yol.length - 1, Math.round(K.yol.length * 0.35)), uc = new THREE.Vector3(...K.yol[s2]);
+      yerlestir(g, uc, ag.clone().sub(uc).normalize(), new THREE.Vector3(bukkal, 0.3, 0.4)); S.scene.add(g);
+      let n = 0; const tt = setInterval(() => { n++; for (let q = 0; q < 3; q++) yay(ag.clone().add(new THREE.Vector3(0, 0.5, 0)), new THREE.Vector3((Math.random() - 0.5) * 8, 4 + Math.random() * 6, (Math.random() - 0.5) * 8), [0.86, 0.95, 0.75], 0.5); if (n > 24) { clearInterval(tt); S.scene.remove(g); } }, 50);
+    },
+    kon: (k, tur) => { const K = D.kanallar[k]; if (!K) return; const g = alet(tur === 'kagit' ? 'kagit' : 'guta'); const uc = new THREE.Vector3(...K.apeks), ag = new THREE.Vector3(...K.agiz); yerlestir(g, uc.clone().addScaledVector(ag.clone().sub(uc).normalize(), 0.6), ag.clone().sub(uc).normalize(), new THREE.Vector3(1, 0, 0)); S.scene.add(g); setTimeout(() => S.scene.remove(g), 1600); },
     kamera: (k) => { if (k === 'ust') odak(S, hedef, 30); else odak(S, new THREE.Vector3(cx, (D.top + D.mn[1]) / 2, cz), 46); },
     yok: () => { if (ses) try { ses.ac.close(); } catch (e) { } S.yok(); }
   };
