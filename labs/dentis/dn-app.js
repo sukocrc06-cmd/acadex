@@ -68,8 +68,8 @@
   DN.core = { V: V, $: $, $$: $$, X: X, ls: ls, toast: toast, live: live, RM: RM, karne: karne, mine: mine, mineDer: mineDer, shuffle: shuffle, harf: harf, kaydet: kaydet, ilerleme: ilerleme, modulYuzde: modulYuzde, seviye: function () { return seviye; } };
 
   /* ---------------- sekmeler ---------------- */
-  var TABS = ['klinik', 'anatomi', 'asistan', 'vaka', 'radyo', 'dus', 'kutuphane'];
-  var NAMES = { klinik: 'Klinik odası', anatomi: 'Diş anatomisi ve odontogram', asistan: 'Asistan istasyonu', vaka: 'Vaka ve prosedür', radyo: 'Radyoloji', dus: 'DUS ve sınav', kutuphane: 'Kütüphane' };
+  var TABS = ['klinik', 'anatomi', 'asistan', 'vaka', 'tedavi', 'radyo', 'dus', 'kutuphane'];
+  var NAMES = { klinik: 'Klinik odası', anatomi: 'Diş anatomisi ve odontogram', asistan: 'Asistan istasyonu', vaka: 'Vaka ve prosedür', tedavi: '3B tedavi ve Klinik günü', radyo: 'Radyoloji', dus: 'DUS ve sınav', kutuphane: 'Kütüphane' };
   var tab = null, inited = {};
   /* alt: modül içi bölüm (ör. 'asistan:steril'); hash ile derin bağlantı (#asistan/steril) */
   var setTab = function (k, alt) {
@@ -135,6 +135,18 @@
       if (d.type === 'ask') post({ type: 'reply', id: d.id, miss: true });
     });
   }
+
+  /* ---------------- 3B yükleyici: ağız verisi (415 KB) ve three.js yalnız gerektiğinde ---------------- */
+  var ucSoz = null;
+  DN.uc = function () {
+    if (ucSoz) return ucSoz;
+    ucSoz = new Promise(function (ok, red) {
+      var veri = function () { return W.AXDENTIS_AGIZ ? Promise.resolve() : new Promise(function (o2, r2) { var s = D.createElement('script'); s.src = 'data/dn-agiz.js'; s.onload = o2; s.onerror = function () { r2(new Error('ağız verisi yüklenemedi')); }; D.head.appendChild(s); }); };
+      veri().then(function () { return W.DN3D ? W.DN3D : import('./dn-3d.js').then(function () { return W.DN3D; }); }).then(function (d) { if (!d) throw new Error('3B modülü yok'); ok(d); }).catch(function (e) { ucSoz = null; red(e); });
+    });
+    return ucSoz;
+  };
+  DN.webgl = function () { try { var c = D.createElement('canvas'); return !!(W.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } };
 
   /* ---------------- başlat (index.html sonunda) ---------------- */
   DN.core.start = function () {
