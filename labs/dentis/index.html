@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dentis Lab · Acadex MedLab</title>
+<meta name="theme-color" content="#DDF1EE">
+<script>/* MedLab köprüsü: iframe içinde (?medlab=1) labın kendi uyarı balonları sade kalır */if(window.parent!==window&&/[?&]medlab=1(&|$)/.test(location.search))document.documentElement.classList.add('axm-embed')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DENTİS LAB · görsel sistem "klinik" (04.12.2026)
+   Duvar: aqua-nane fayans · Tezgâh: beyaz laminat, paslanmaz çelik kenar
+   Renk: klinik turkuaz, diş eti mercanı, mine fildişi, dentin bal rengi,
+   pulpa kırmızısı; Acadex lacivert mürekkep. Maskot: azı dişi "Mine".
+   Modüller kendi DOM'larını JS ile kurar (dn-*.js); bu dosya kabuk + ortak stil.
+   ===================================================================== */
+:root{
+  --wall:#E9F6F4;--wall-2:#DDF1EE;--tile:rgba(31,158,146,.10);
+  --teal:#1F9E92;--teal-s:#DDF3F0;--teal-d:#0F6E66;
+  --gum:#F28B8B;--gum-s:#FDE7E6;--gum-d:#B4474A;
+  --enamel:#FFF8EC;--dentin:#F3D9A6;--pulp:#E4676B;--bone:#E9DFCB;
+  --sky:#CFE3F7;--sky-d:#2E64B8;--sun:#F7C948;--sun-s:#FFF5D6;--sun-d:#8A6200;
+  --lilac:#E3D8F4;--lilac-d:#5B3FA0;
+  --steel:#C9D3DC;--steel-d:#8796A6;
+  --ink:#0D1838;--ink2:#3D4866;--muted:#66728F;--paper:#FFFFFF;--line:#D8E7E4;--line-2:#BFD6D2;
+  --ok:#23895A;--ok-s:#E2F4EA;--bad:#C9483B;--bad-s:#FBE9E6;--warn:#B9821F;--warn-s:#FFF4DC;
+  --r:18px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);background-color:var(--wall);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--tile) 1px,transparent 1px),linear-gradient(90deg,var(--tile) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky-d);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:'JetBrains Mono',monospace}.hand{font-family:'Caveat',cursive}.disp{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.015em}
+
+/* ---------- üst şerit ---------- */
+.dn-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--line);box-shadow:0 10px 26px -20px rgba(13,24,56,.45)}
+.dn-brand{display:flex;align-items:center;gap:10px;flex:none;background:none;border:0;padding:0;text-align:left}
+.dn-brand svg{width:44px;height:48px;flex:none}
+.dn-brand b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:800;line-height:1.05}
+.dn-brand small{display:block;font-family:'Caveat',cursive;font-size:17px;color:var(--teal-d);line-height:1}
+.dn-tabs{display:flex;gap:6px;margin-left:6px;padding:4px 2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.dn-tabs::-webkit-scrollbar{display:none}
+.dn-tabs button{position:relative;flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--paper);color:var(--ink2);font-weight:700;font-size:13.5px;transition:transform .2s var(--spring),box-shadow .2s,border-color .2s}
+.dn-tabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:-1.5px;height:3px;border-radius:3px 3px 0 0;background:var(--tc,var(--teal));opacity:.75}
+.dn-tabs button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dn-tabs button:hover{transform:translateY(-2px)}
+.dn-tabs button[aria-selected="true"]{border-color:var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transform:translateY(-2px)}
+.dn-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+/* seviye anahtarı */
+.dn-lvl{display:flex;padding:3px;border-radius:999px;background:var(--teal-s);border:1.5px solid var(--line-2)}
+.dn-lvl button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--teal-d);white-space:nowrap}
+.dn-lvl button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 10px -4px rgba(13,24,56,.6)}
+
+.dn-view{display:none;padding:22px 18px 18px;max-width:1440px;margin:0 auto}
+.dn-view.on{display:block;animation:vin .38s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.dn-note{max-width:1440px;margin:6px auto 0;padding:0 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+
+/* ---------- ortak ---------- */
+.card{position:relative;background:var(--paper);border-radius:var(--r);border:1.5px solid var(--line);padding:18px;box-shadow:0 1px 0 #fff inset,0 20px 40px -30px rgba(13,40,60,.55)}
+.card h2{margin:0 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;letter-spacing:-.01em}
+.card h3{margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+.k{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);margin-bottom:6px}
+.sub{color:var(--ink2);margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:14px;transition:transform .15s var(--spring),box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgba(13,24,56,.8)}
+.btn.g{background:var(--paper);color:var(--ink)}
+.btn.t{background:var(--teal);border-color:var(--teal-d)}
+.btn.s{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);font-size:13px;font-weight:600;color:var(--ink2)}
+.chip[aria-pressed="true"],.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.grid2,.grid3{grid-template-columns:1fr}}
+.alt{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--sun-s);border:1px dashed #E2C163;font-size:13px;color:#5E4600}
+.kirmizi{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bad-s);border:1.5px solid #EBB3AB;font-size:13.5px;color:#7E2A20}
+.kirmizi b{color:var(--bad)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:60;padding:11px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;box-shadow:0 14px 30px -14px rgba(13,24,56,.8);transition:all .3s var(--spring);pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* karne */
+.karne{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff,var(--teal-s));border:1.5px solid var(--line-2);animation:vin .4s var(--ease) both}
+.karne .stamp{grid-row:span 3;width:92px;height:92px;border-radius:50%;border:4px double currentColor;display:grid;place-content:center;text-align:center;transform:rotate(-8deg);animation:stamp .5s var(--spring) both}
+.karne .stamp b{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;line-height:1}
+.karne .stamp small{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em}
+.karne h3{margin:2px 0 4px}
+.karne ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px}
+.karne li::before{content:"✓";display:inline-block;width:18px;font-weight:800;color:var(--ok)}
+.karne li.no::before{content:"✕";color:var(--bad)}
+.karne .not{margin:6px 0 0;font-size:13px;color:var(--ink2)}
+@keyframes stamp{from{transform:rotate(-30deg) scale(1.8);opacity:0}}
+/* seçenek düğmeleri (soru, tanı) */
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--paper);font-size:14.5px;line-height:1.4;transition:transform .15s var(--spring),border-color .15s,background .15s}
+.opt:hover:not(:disabled){transform:translateX(3px);border-color:var(--ink)}
+.opt b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--teal-s);color:var(--teal-d);font-family:'JetBrains Mono',monospace;font-size:13px}
+.opt.dogru{border-color:var(--ok);background:var(--ok-s)}.opt.dogru b{background:var(--ok);color:#fff}
+.opt.yanlis{border-color:var(--bad);background:var(--bad-s)}.opt.sec{border-color:var(--ink);background:var(--sky);box-shadow:3px 3px 0 var(--ink)}.opt.yanlis b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),#53C2B5);transition:width .6s var(--ease)}
+/* Mine maskotu */
+.mine .goz{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .mine .goz{animation:kirp 4.6s ease-in-out infinite}
+  .mine.salla .el{transform-box:fill-box;transform-origin:10% 90%;animation:el 1.6s ease-in-out infinite}
+}
+@keyframes kirp{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes el{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.mine-baloncuk{display:flex;gap:12px;align-items:flex-end}
+.mine-baloncuk .ball{position:relative;padding:11px 14px;border-radius:16px 16px 16px 4px;background:var(--paper);border:1.5px solid var(--ink);font-size:14px;line-height:1.45;box-shadow:3px 3px 0 var(--ink);max-width:560px}
+
+/* ---------- klinik odası (dn-klinik.js) ---------- */
+.kl-sahne{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid var(--line-2);background:#DDF1EE;box-shadow:0 30px 60px -40px rgba(13,40,60,.7)}
+.kl-sahne svg{display:block;width:100%;height:auto}
+.kl-hs{cursor:pointer;outline:none}
+.kl-hs .kl-glow{opacity:0;transition:opacity .25s}
+.kl-hs:hover .kl-glow,.kl-hs:focus-visible .kl-glow{opacity:1}
+.kl-hs .kl-etk{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .25s var(--spring);transform-box:fill-box}
+.kl-hs:hover .kl-etk,.kl-hs:focus-visible .kl-etk{opacity:1;transform:none}
+.kl-hs:focus-visible .kl-glow{stroke:var(--sky-d)}
+@media (prefers-reduced-motion:no-preference){
+  .kl-bulut{animation:bulut 38s linear infinite}
+  .kl-bulut.b2{animation-duration:54s;animation-delay:-20s}
+  .kl-isin{animation:isin 4s ease-in-out infinite}
+  .kl-led{animation:led 1.4s steps(2) infinite}
+  .kl-halka{transform-box:fill-box;transform-origin:50% 50%;animation:don 3s linear infinite}
+  .kl-buhar path{animation:buhar 3.4s ease-in infinite}
+  .kl-buhar path:nth-child(2){animation-delay:-1.2s}.kl-buhar path:nth-child(3){animation-delay:-2.3s}
+  .kl-tara{animation:tara 3.6s ease-in-out infinite}
+  .kl-bitki{transform-box:fill-box;transform-origin:50% 100%;animation:salin 6s ease-in-out infinite}
+  .kl-tepsi-alet{transform-box:fill-box;transform-origin:50% 100%}
+  .kl-hs:hover .kl-tepsi-alet{animation:zipla .6s var(--spring)}
+  .kl-koltuk-sirt{transform-box:fill-box;transform-origin:90% 95%;transition:transform .8s var(--ease)}
+  .kl-hs:hover .kl-koltuk-sirt{transform:rotate(-8deg)}
+  .kl-lamba-kol{transform-box:fill-box;transform-origin:0% 0%;transition:transform .8s var(--ease)}
+  .kl-hs:hover .kl-lamba-kol{transform:rotate(-4deg)}
+  .kl-kitap{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s var(--spring)}
+  .kl-hs:hover .kl-kitap:nth-child(3n+1){transform:translateY(-6px) rotate(-3deg)}
+  .kl-tebesir{animation:yaz 5s ease-in-out infinite}
+}
+@keyframes bulut{from{transform:translateX(-160px)}to{transform:translateX(260px)}}
+@keyframes isin{0%,100%{opacity:.55}50%{opacity:.9}}
+@keyframes led{50%{opacity:.2}}
+@keyframes don{to{transform:rotate(360deg)}}
+@keyframes buhar{0%{opacity:0;transform:translateY(8px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes tara{0%,100%{transform:translateX(0)}50%{transform:translateX(210px)}}
+@keyframes salin{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes zipla{30%{transform:translateY(-8px)}}
+@keyframes yaz{0%,100%{stroke-dashoffset:120}40%,80%{stroke-dashoffset:0}}
+.kl-alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.kl-kart{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);transition:transform .2s var(--spring),box-shadow .2s,border-color .2s}
+.kl-kart:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.kl-kart svg{flex:none;width:44px;height:44px}
+.kl-kart b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+.kl-kart span{display:block;font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.kl-kart .bar{margin-top:8px}
+.kl-ust{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kl-ust h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}
+.kl-ust p{margin:2px 0 0;color:var(--ink2)}
+html.axm-embed .kl-ust h1{font-size:26px}
+@media (max-width:720px){.dn-top{flex-wrap:wrap}.dn-right{margin-left:0}.dn-tabs{order:3;width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<header class="dn-top">
+  <button type="button" class="dn-brand" data-tab-git="klinik" aria-label="Dentis Lab ana ekran: klinik odası">
+    <span data-mine-kucuk></span>
+    <span><b>Dentis Lab</b><small>diş hekimliği kliniği</small></span>
+  </button>
+  <nav class="dn-tabs" role="tablist" aria-label="Dentis Lab bölümleri">
+    <button type="button" role="tab" id="t-klinik" aria-controls="klinik" aria-selected="true" data-tab="klinik" style="--tc:var(--teal)"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Klinik</button>
+    <button type="button" role="tab" id="t-anatomi" aria-controls="anatomi" aria-selected="false" data-tab="anatomi" style="--tc:var(--sun)"><svg viewBox="0 0 24 24"><path d="M6 4c2-1 4 0 6 1 2-1 4-2 6-1 2 2 1 6 0 9-1 3-1 7-3 7-1.5 0-1.5-5-3-5s-1.5 5-3 5c-2 0-2-4-3-7-1-3-2-7 0-9z"/></svg>Anatomi</button>
+    <button type="button" role="tab" id="t-asistan" aria-controls="asistan" aria-selected="false" data-tab="asistan" style="--tc:var(--gum)"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="5" rx="1.5"/><path d="M6 14l1-8M10 14V5M14 14l-1-9M18 14l-2-7"/></svg>Asistan</button>
+    <button type="button" role="tab" id="t-vaka" aria-controls="vaka" aria-selected="false" data-tab="vaka" style="--tc:var(--lilac-d)"><svg viewBox="0 0 24 24"><path d="M4 18c2-6 4-9 8-9s6 3 8 9"/><circle cx="12" cy="6" r="3"/><path d="M8 21h8"/></svg>Vaka</button>
+    <button type="button" role="tab" id="t-radyo" aria-controls="radyo" aria-selected="false" data-tab="radyo" style="--tc:var(--sky-d)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M7 14c1-3 2-5 3-5s1 3 2 3 1-3 2-3 2 2 3 5"/></svg>Radyoloji</button>
+    <button type="button" role="tab" id="t-dus" aria-controls="dus" aria-selected="false" data-tab="dus" style="--tc:var(--gum-d)"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>DUS</button>
+    <button type="button" role="tab" id="t-kutuphane" aria-controls="kutuphane" aria-selected="false" data-tab="kutuphane" style="--tc:var(--teal-d)"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.5-1 2 15.5-3.5 1z"/></svg>Kütüphane</button>
+  </nav>
+  <div class="dn-right">
+    <div class="dn-lvl" role="group" aria-label="Seviye">
+      <button type="button" data-lvl="dt" aria-pressed="true" title="Diş hekimliği öğrencisi: DUÇEP ve DUS derinliği">Diş hekimliği</button>
+      <button type="button" data-lvl="as" aria-pressed="false" title="Diş hekimi asistanı / Ağız ve Diş Sağlığı önlisans">Asistan</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="dn-view on" id="klinik" role="tabpanel" aria-labelledby="t-klinik"></section>
+  <section class="dn-view" id="anatomi" role="tabpanel" aria-labelledby="t-anatomi"></section>
+  <section class="dn-view" id="asistan" role="tabpanel" aria-labelledby="t-asistan"></section>
+  <section class="dn-view" id="vaka" role="tabpanel" aria-labelledby="t-vaka"></section>
+  <section class="dn-view" id="radyo" role="tabpanel" aria-labelledby="t-radyo"></section>
+  <section class="dn-view" id="dus" role="tabpanel" aria-labelledby="t-dus"></section>
+  <section class="dn-view" id="kutuphane" role="tabpanel" aria-labelledby="t-kutuphane"></section>
+</main>
+<p class="dn-note">Dentis Lab eğitim amaçlıdır; tanı koymaz, tedavi önerisi değildir. Vakalar kurgusaldır. Süreler ve değerler örnektir: üreticinin kullanım talimatı, kurum protokolü ve hekimin kararı esastır. Müfredat iskeleti: DUÇEP-2024 ve DUS konu dağılımı.</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<script src="dn-veri.js"></script>
+<script src="dn-soru2.js"></script>
+<script src="dn-app.js"></script>
+<script src="dn-klinik.js"></script>
+<script src="dn-anatomi.js"></script>
+<script src="dn-asistan.js"></script>
+<script src="dn-vaka.js"></script>
+<script src="dn-radyo.js"></script>
+<script src="dn-dus.js"></script>
+<script src="dn-kutuphane.js"></script>
+<script>DN.core.start();</script>
+</body>
+</html>

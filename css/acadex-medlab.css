@@ -439,3 +439,21 @@ body.axl-spot #acadia-panel,body.axl-spot .acadia-fab-wrap{display:none!importan
 @keyframes fkp-tokmak{0%,55%,100%{transform:rotate(0)}68%{transform:rotate(-12deg) translateY(-6px)}80%{transform:rotate(4deg) translateY(4px)}}
 @keyframes fkp-cek{0%,40%,100%{transform:translateY(0)}55%,85%{transform:translateY(8px) scale(1.04)}}
 @keyframes fkp-hap{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-14px)}90%{transform:translateY(0)}}
+/* ---------- Dentis Lab kapağı (04.12.2026) ---------- */
+#medlab-view.axm .axm-cover-dns{background:#E7F4F2}
+#medlab-view.axm .axm-dns{display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#medlab-view.axm button.axm-labb:hover .axm-dns,#medlab-view.axm button.axm-labb:focus-visible .axm-dns{transform:scale(1.04)}
+#medlab-view.axm .axm-dns g,#medlab-view.axm .axm-dns path,#medlab-view.axm .axm-dns rect{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+  #medlab-view.axm .axm-dns .dns-mine{transform-origin:50% 100%;animation:dns-zipla 3.2s ease-in-out infinite}
+  #medlab-view.axm .axm-dns .dns-el{transform-origin:0% 100%;animation:dns-salla 1.6s ease-in-out infinite}
+  #medlab-view.axm .axm-dns .dns-goz{transform-origin:50% 50%;animation:med-goz 4.4s ease-in-out infinite}
+  #medlab-view.axm .axm-dns .dns-pirilti{transform-origin:50% 50%;animation:dns-pir 2.4s ease-in-out infinite}
+  #medlab-view.axm .axm-dns .dns-isik{animation:dns-isik 3s ease-in-out infinite}
+  #medlab-view.axm .axm-dns .dns-tara{animation:dns-tara 2.8s ease-in-out infinite}
+}
+@keyframes dns-zipla{0%,60%,100%{transform:translateY(0)}72%{transform:translateY(-12px) scaleY(1.02)}84%{transform:translateY(0) scaleY(.97)}}
+@keyframes dns-salla{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes dns-pir{0%,100%{transform:scale(.6) rotate(0);opacity:.4}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+@keyframes dns-isik{0%,100%{opacity:.45}50%{opacity:.2}}
+@keyframes dns-tara{0%{transform:translateY(0)}50%{transform:translateY(98px)}100%{transform:translateY(0)}}

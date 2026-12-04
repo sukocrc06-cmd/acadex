@@ -16,7 +16,8 @@
     eczacilik: { t: 'Eczacılık Lab', src: 'labs/eczacilik/index.html' }, /* mahalle eczanesi: tezgâh, doz, etkileşim, majistral, vaka */
     hemsirelik: { t: 'Hemşirelik Lab', src: 'labs/hemsirelik/index.html' }, /* servis: vital/NEWS2, beceri, ilaç uygulama, vardiya, vaka */
     depo: { t: 'Cihaz Deposu', src: 'labs/depo/index.html' }, /* bütün bölümlerin alet ve cihazları, kullanım simülasyonları (labs/depo/) */
-    farmakope: { t: 'Farmakope', src: 'labs/farmakope/index.html' } /* ilaç bilimi: 365 çekirdek ilaç, ecza dolabı, mekanizma tiyatrosu, oyun masası (labs/farmakope/) */
+    farmakope: { t: 'Farmakope', src: 'labs/farmakope/index.html' }, /* ilaç bilimi: 365 çekirdek ilaç, ecza dolabı, mekanizma tiyatrosu, oyun masası (labs/farmakope/) */
+    dentis: { t: 'Dentis Lab', src: 'labs/dentis/index.html' } /* diş hekimliği: klinik odası, odontogram, asistan istasyonu, vaka/prosedür, radyoloji, DUS, kütüphane (labs/dentis/) */
   };
   window.AX_MEDLABS = LABS;
 
