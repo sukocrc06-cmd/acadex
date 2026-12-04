@@ -141,11 +141,67 @@ test('MedLab: lab kaydı, kapak kartı, Acadia adı ve test paneli sayfası', ()
   assert.match(h, /axm-embed/);
 });
 
+test('3B ağız verisi: 28 diş tekil FDI, dört çeyrek, çene/diş eti/dil; Z-Anatomy künyesi', () => {
+  const w = {}; vm.runInNewContext(read(D('data/dn-agiz.js')), { window: w });
+  const A = w.AXDENTIS_AGIZ; assert.match(A.lisans, /Z-Anatomy.*CC BY-SA 4\.0/);
+  const fdi = A.parca.filter((p) => p.fdi).map((p) => p.fdi);
+  assert.equal(fdi.length, 28); assert.equal(new Set(fdi).size, 28);
+  for (const q of [1, 2, 3, 4]) for (let d = 1; d <= 7; d++) assert.ok(fdi.includes(q * 10 + d), 'eksik diş ' + q + d);
+  for (const t of ['kemik', 'diseti', 'dil']) assert.ok(A.parca.some((p) => p.t === t), t);
+  assert.match(read('tools/dentis-agiz.js'), /labs\/dentis\/data\/dn-agiz\.js/);
+});
+
+test('voksel motoru: katmanlar, kanallar, ekskavatör yalnız çürük, kompozit zarfta, ışık 2 mm, eğe taşması, yüzey', () => {
+  const w = {}; vm.runInNewContext(read(D('data/dn-agiz.js')), { window: w });
+  const VX = require(path.join(ROOT, D('dn-voksel.js')));
+  const p36 = w.AXDENTIS_AGIZ.parca.find((p) => p.fdi === 36);
+  const T = VX.disKur(p36, { curuk: 'okluzal', derin: 0.6 });
+  const c = T.ilk; assert.ok(c[1] > 3000 && c[2] > 10000 && c[3] > 1000 && c[4] > 300, 'katman sayıları ' + JSON.stringify(c));
+  assert.ok(c[2] > c[3], 'dentin pulpadan çok'); assert.ok(T.kanallar.length >= 2, 'en az iki kök kanalı');
+  for (const k of T.kanallar) assert.ok(k.boy > 3 && k.apeks[1] < T.cej - 4, 'kanal kökte ve uzun');
+  /* çürük pulpaya ulaşmıyorsa arada dentin kalır (pulpaya:false) */
+  const kom = [1, -1, T.nx, -T.nx, T.nx * T.ny, -T.nx * T.ny];
+  for (let i = 0; i < T.mat.length; i++) if (T.mat[i] === 4) for (const k of kom) assert.notEqual(T.mat[i + k], 3, 'çürük pulpaya değiyor');
+  /* ekskavatör sağlam dokuya dokunmaz */
+  const once = VX.sayim(T); const m = [(T.mn[0] + T.mx[0]) / 2, T.top - 1, (T.mn[2] + T.mx[2]) / 2];
+  for (let i = 0; i < 30; i++) VX.kes(T, m, 2.5, 'ekskavator', 0.5);
+  const sonra = VX.sayim(T); assert.equal(sonra[1], once[1], 'mine değişmedi'); assert.equal(sonra[2], once[2], 'dentin değişmedi'); assert.ok(sonra[4] < once[4], 'çürük azaldı');
+  /* aeratör mineyi keser, olay kaydı */
+  let mi = -1; for (let i = 0; i < T.mat.length; i++) if (T.mat[i] === 1 && T.dens[i] === 1) { mi = i; break; } VX.kes(T, VX.merkez(T, mi), 1.2, 'aerator', 3); assert.ok(VX.sayim(T)[1] < once[1], 'aeratör mineyi keser');
+  /* kompozit yalnız orijinal diş zarfının içine */
+  const disari = [m[0], T.top + 3, m[2]]; assert.equal(VX.ekle(T, disari, 1, VX.KOMP, 5), 0, 'zarf dışına kompozit yok');
+  for (let i = 0; i < 40; i++) VX.ekle(T, [m[0], T.top - 1.5, m[2]], 1.6, VX.KOMP, 0.5);
+  const r = VX.isikla(T, m, 20); assert.ok(r.sertlesen > 0);
+  /* kalın tabaka: 2 mm'den derin kısım sertleşmez */
+  const K = VX.disKur(p36, { curuk: 'okluzal', derin: 0.8 }); const m2 = [(K.mn[0] + K.mx[0]) / 2, K.top - 1, (K.mn[2] + K.mx[2]) / 2];
+  for (let i = 0; i < K.mat.length; i++) { const q = VX.merkez(K, i); if (K.orij[i] && K.mat[i] !== 3 && q[1] > K.top - 4.5 && Math.hypot(q[0] - m2[0], q[2] - m2[2]) < 2) { K.mat[i] = VX.KOMP; K.dens[i] = 1; } }
+  const r2 = VX.isikla(K, m2, 20); assert.ok(r2.kalin > 0, 'kalın tabaka algılandı'); assert.ok(VX.olc(K).kalinTabaka > 0);
+  /* eğe: kanal boyunu aşınca taşma */
+  const k0 = T.kanallar[0]; assert.ok(VX.ege(T, 0, k0.boy - 0.3, 0.3) > 0); VX.ege(T, 0, k0.boy + 1, 0.3); assert.ok(VX.olc(T).tasma >= 0.8);
+  assert.ok(VX.gutaperka(T, 0) > 0);
+  const Y = VX.yuzey(T); assert.ok(Y.I.length > 30000 && Y.P.length === Y.C.length);
+  for (let i = 0; i < Y.I.length; i++) assert.ok(Y.I[i] < Y.P.length / 3);
+});
+
+test('3B entegrasyon: importmap yalnız güvenli yerel yol, tembel yükleyici, sekme, vaka düğmesi, kart', () => {
+  const h = read(D('index.html'));
+  assert.match(h, /type='importmap'/); assert.match(h, /three@0\.160\.0/);
+  assert.match(h, /indexOf\('\.\.'\)<0/, 't3 parametresi .. içeremez');
+  assert.ok(h.indexOf('dn-voksel.js') > 0 && h.indexOf('dn-tedavi.js') > h.indexOf('dn-vaka.js'));
+  assert.match(h, /data-tab="tedavi"/); assert.match(h, /id="tedavi"/);
+  assert.match(read(D('dn-app.js')), /DN\.uc = function/); assert.match(read(D('dn-app.js')), /import\('\.\/dn-3d\.js'\)/);
+  assert.match(read(D('dn-vaka.js')), /data-uc3/); assert.match(read(D('dn-klinik.js')), /git: 'tedavi'/);
+  const a = read(D('dn-anatomi.js')); assert.match(a, /alt = '3b'/); assert.match(a, /'2B şema'/);
+  assert.match(read(D('dn-3d.js')), /Z-Anatomy/);
+  /* importmap regex: dış adres ve .. reddedilir */
+  const re = new RegExp(h.match(/b=y&&(\/.*?\/)\.test\(y\)/)[1].slice(1, -1)); assert.ok(re.test('/_t3/')); assert.ok(!re.test('//kotu.example/')); assert.ok(!re.test('https://kotu.example/'));
+});
+
 /* ---------- gerçek Chrome: her sekme ve alt bölüm ---------- */
 const CHROME = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find((p) => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } });
 const ADIMLAR = `(async () => {
   const bekle = (ms) => new Promise((r) => setTimeout(r, ms)), q = (s) => document.querySelector(s), out = {};
-  const gez = { klinik: [''], anatomi: ['odontogram', 'kesit', 'surme', 'bul'], asistan: ['tepsi', 'dortel', 'steril', 'materyal', 'kabul'], vaka: ['vakalar', 'prosedur', 'p-kanal', 'p-cekim', 'p-implant', 'apse'], radyo: ['film', 'opak', 'teknik'], dus: ['dersler', 'deneme', 'defter', 'endo'], kutuphane: ['', 'ducep'] };
+  const gez = { klinik: [''], anatomi: ['odontogram', 'kesit', 'surme', 'bul'], asistan: ['tepsi', 'dortel', 'steril', 'materyal', 'kabul'], vaka: ['vakalar', 'prosedur', 'p-kanal', 'p-cekim', 'p-implant', 'apse'], tedavi: [''], radyo: ['film', 'opak', 'teknik'], dus: ['dersler', 'deneme', 'defter', 'endo'], kutuphane: ['', 'ducep'] };
   for (const t in gez) for (const a of gez[t]) { DN.core.setTab(t + (a ? ':' + a : '')); await bekle(60); out[t + ':' + a] = (document.getElementById(t).textContent || '').length; }
   ['dt', 'as'].forEach((s) => { const b = q('[data-lvl="' + s + '"]'); if (b) b.click(); });
   /* tepsi: kompozit temel set */
@@ -193,6 +249,64 @@ test('Chrome: her sekme ve alt bölüm hatasız açılır; tepsi ve vaka puan ya
     assert.ok(o.ilerleme.vaka.reversibl >= 90, 'vaka puanı ' + o.ilerleme.vaka.reversibl);
     assert.match(o.hash, /^#!radyo\/film$/);
   } finally { try { ch.kill(); } catch (e) {} setTimeout(() => { try { fs.rmSync(W, { recursive: true, force: true }); } catch (e) {} }, 500); }
+});
+
+/* ---------- gerçek Chrome + WebGL: üç 3B tedavinin uçtan uca akışı (yerel three.js gerekir) ---------- */
+const T3 = [process.env.DENTIS_T3, path.join(ROOT, 'node_modules/three'), '/home/claude/vendor/t3'].filter(Boolean).find((d) => { try { return fs.statSync(path.join(d, 'build/three.module.js')).isFile(); } catch (e) { return false; } });
+const AKIS = `(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),T=DN.st.tedavi,log={};
+const bekle=async f=>{for(let i=0;i<80;i++){if(f())return true;await w(250)}return false};
+DN.core.setTab('anatomi'); log.anatomi3b=await bekle(()=>document.querySelector('[data-an3] canvas')); DN.core.setTab('tedavi'); await w(200);
+q('[data-tv-serbest^="dolgu|36"]').click(); log.dolguSahne=await bekle(()=>T.sahne());
+q('[data-tv-anestezi="1"]').click(); q('[data-tv-lastik]').click();
+let P=T.durum(),D=P.D; for(let i=0;i<D.mat.length;i++) if(D.mat[i]===4){DNVOX.kes(D,DNVOX.merkez(D,i),0.5,'ekskavator',1);} T.sahne().yenile(); await w(1300);
+q('[data-tv-ileri]').click(); P.adezivSure=3;P.adezivOk=true; await w(1200); q('[data-tv-ileri]').click();
+for(let i=0;i<D.mat.length;i++) if(D.orij[i]&&!D.mat[i]){const p=DNVOX.merkez(D,i); if(p[1]>D.cej-1){D.mat[i]=6;D.dens[i]=1;}} T.sahne().yenile(); await w(1300);
+q('[data-tv-ileri]').click(); await w(200); q('[data-tv-cila]').click(); await w(300); log.dolgu=T.durum().puan;
+q('[data-tv-menu]').click(); await w(200); q('[data-tv-serbest^="kanal|46"]').click(); await bekle(()=>T.sahne());
+q('[data-tv-anestezi="1"]').click(); q('[data-tv-lastik]').click(); P=T.durum(); D=P.D; const cx=(D.mn[0]+D.mx[0])/2,cz=(D.mn[2]+D.mx[2])/2;
+for(let i=0;i<D.mat.length;i++){const p=DNVOX.merkez(D,i); if(D.orij[i]&&D.mat[i]!==3&&p[1]>D.cej-1.5&&Math.hypot(p[0]-cx,p[2]-cz)<3.2){D.mat[i]=0;D.dens[i]=0;}}
+T.sahne().yenile(); await w(1300); q('[data-tv-ileri]').click(); await w(200);
+for(let k=0;k<D.kanallar.length;k++){q('[data-tv-kanal="'+k+'"]').click(); const r=q('[data-tv-ege]'); r.value=Math.round(D.kanallar[k].boy*10-3); r.dispatchEvent(new Event('input',{bubbles:true})); for(let n=0;n<2;n++){q('[data-tv-yika]').click(); q('[data-tv-egebuyut]').click();}}
+await w(200); q('[data-tv-ileri]').click(); q('[data-tv-kurut]').click(); q('[data-tv-guta]').click(); await w(200);
+for(let i=0;i<D.mat.length;i++) if(D.orij[i]&&!D.mat[i]){const p=DNVOX.merkez(D,i); if(p[1]>D.cej-1.5){D.mat[i]=6;D.dens[i]=1;}} T.sahne().yenile(); await w(1300); q('[data-tv-ileri]').click(); await w(200); log.kanal=T.durum().puan; log.dol=T.durum().doluluk;
+q('[data-tv-menu]').click(); await w(200); q('[data-tv-serbest^="cekim|46"]').click(); await bekle(()=>T.sahne());
+P=T.durum(); P.anestezi=true;P.uyusuk=true; await w(1200); q('[data-tv-ileri]').click(); P.ayir=100;P.adim=2; T.sahne().elevator(); P.gev=55;P.gevOk=true; await w(1200);
+q('[data-tv-ileri]').click(); await w(200); q('[data-tv-davye="ustmolar"]').click(); log.yanlisDavye=!!P.yanlisDavye; q('[data-tv-davye="altmolar"]').click(); P.gev=100;P.gevOk=true; await w(1200); q('[data-tv-ileri]').click(); await w(200);
+q('[data-tv-cikar]').click(); await w(2000); log.cikti=!!P.cikti;
+return JSON.stringify(log);})()`;
+test('Chrome + WebGL: 3B ağız açılır; dolgu, kanal ve çekim uçtan uca puan üretir', async () => {
+  if (!CHROME || !T3) { console.log('  ATLANDI  ' + (!CHROME ? 'Chrome yok' : 'yerel three.js yok (DENTIS_T3=…/three)')); return; }
+  const http = require('node:http');
+  const tip = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+  const srv = http.createServer((rq, rs) => {
+    let u = decodeURIComponent(rq.url.split('?')[0]), f = u.startsWith('/_t3/') ? path.join(T3, u.slice(5)) : path.join(ROOT, u);
+    if (!f.startsWith(ROOT) && !f.startsWith(T3)) { rs.writeHead(403); return rs.end(); }
+    fs.readFile(f, (e, b) => { if (e) { rs.writeHead(404); return rs.end(); } rs.writeHead(200, { 'Content-Type': tip[path.extname(f)] || 'application/octet-stream' }); rs.end(b); });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const W = fs.mkdtempSync(path.join(os.tmpdir(), 'acx-dentis3-')), port = 9450 + Math.floor(Math.random() * 200);
+  const ch = cp.spawn(CHROME, ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-first-run', '--user-data-dir=' + path.join(W, 'p'), '--remote-debugging-port=' + port, 'about:blank'], { stdio: 'ignore' });
+  const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+  try {
+    let tgt = null;
+    for (let k = 0; k < 60 && !tgt; k++) { await bekle(200); try { tgt = (await (await fetch('http://127.0.0.1:' + port + '/json/list')).json()).find((x) => x.type === 'page'); } catch (e) {} }
+    assert.ok(tgt, 'CDP hedefi yok');
+    const ws = new WebSocket(tgt.webSocketDebuggerUrl); let id = 0; const pend = {}, hatalar = [];
+    ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m.result || m); delete pend[m.id]; } if (m.method === 'Runtime.exceptionThrown') hatalar.push(m.params.exceptionDetails.exception ? m.params.exceptionDetails.exception.description : m.params.exceptionDetails.text); };
+    const send = (method, params) => new Promise((r) => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    await new Promise((r) => { ws.onopen = r; });
+    await send('Runtime.enable');
+    await send('Page.navigate', { url: 'http://127.0.0.1:' + srv.address().port + '/labs/dentis/index.html?t3=/_t3/#!tedavi' });
+    await bekle(2000);
+    const r = await send('Runtime.evaluate', { expression: AKIS, awaitPromise: true, returnByValue: true });
+    ws.close();
+    assert.ok(!r.exceptionDetails, 'akış: ' + JSON.stringify(r.exceptionDetails && (r.exceptionDetails.exception || r.exceptionDetails).description));
+    assert.deepEqual(hatalar, [], 'sayfa hataları');
+    const o = JSON.parse(r.result.value);
+    assert.ok(o.anatomi3b, '3B ağız tuvali'); assert.ok(o.dolguSahne);
+    assert.ok(o.dolgu >= 80, 'dolgu puanı ' + o.dolgu); assert.ok(o.kanal >= 70 && o.dol > 0.8, 'kanal ' + o.kanal + ' / ' + o.dol);
+    assert.ok(o.yanlisDavye, 'yanlış davye kaydedildi'); assert.ok(o.cikti, 'diş çıktı');
+  } finally { try { ch.kill(); } catch (e) {} srv.close(); setTimeout(() => { try { fs.rmSync(W, { recursive: true, force: true }); } catch (e) {} }, 500); }
 });
 
 summary();

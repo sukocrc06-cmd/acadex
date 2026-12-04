@@ -11,10 +11,13 @@
 (function () {
   'use strict';
   var DN = window.DN, C = DN.core, V = C.V, X = C.X;
-  var el = null, alt = 'odontogram', secili = 36, kip = 'daimi', yas = 8, gorulenDoku = {}, gorulenYas = {}, curuk = 0, oyun = null;
+  var el = null, alt = '3b', v3 = null, k3 = { maske: true, diseti: true, kemik: true, dil: true }, acik3 = 22, secili = 36, kip = 'daimi', yas = 8, gorulenDoku = {}, gorulenYas = {}, curuk = 0, oyun = null;
 
   var CSS = '' +
     '.an-alt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}' +
+    '.an-3b{position:relative;height:min(64vh,600px);min-height:380px;border-radius:22px;overflow:hidden;border:1.5px solid #F1CBC6;background:radial-gradient(ellipse at 50% 35%,#FDFBF8,#EAF4F2 60%,#D2E6E2)}.an-3b-yuk{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:600;color:var(--ink2)}' +
+    '.an-3b-cubuk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.an-3b-ac{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;font-weight:600}.an-3b-ac input{accent-color:var(--teal)}' +
+    '.dn3-etiket{position:absolute;pointer-events:none;padding:4px 9px;border-radius:9px;background:var(--ink);color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(13,24,56,.6)}' +
     '.an-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:18px;align-items:start}@media(max-width:980px){.an-g{grid-template-columns:1fr}}' +
     '.an-ark{position:relative;border-radius:22px;background:radial-gradient(ellipse at 50% 50%,#FFF6F4 0,#FDEBE8 55%,#F7DAD6 100%);border:1.5px solid #F1CBC6;overflow:hidden}' +
     '.an-ark svg{display:block;width:100%;height:auto}' +
@@ -198,8 +201,14 @@
 
   /* ---------- görünümler ---------- */
   var boyaAlt = function () {
-    var sv = C.seviye(), h = '<div class="an-alt seg" role="tablist">' + [['odontogram', 'Odontogram'], ['kesit', 'Kesit ve çürük'], ['surme', 'Sürme takvimi'], ['bul', 'Dişi bul']].map(function (a) { return '<button type="button" class="chip" data-alt="' + a[0] + '" aria-pressed="' + (alt === a[0]) + '">' + a[1] + '</button>'; }).join('') + '</div>';
-    if (alt === 'odontogram') {
+    var sv = C.seviye(), h = '<div class="an-alt seg" role="tablist">' + [['3b', '3B ağız'], ['odontogram', '2B şema'], ['kesit', 'Kesit ve çürük'], ['surme', 'Sürme takvimi'], ['bul', 'Dişi bul']].map(function (a) { return '<button type="button" class="chip" data-alt="' + a[0] + '" aria-pressed="' + (alt === a[0]) + '">' + a[1] + '</button>'; }).join('') + '</div>';
+    if (v3) { try { v3.yok(); } catch (e2) { } v3 = null; }
+    if (alt === '3b') {
+      h += '<div class="an-g"><div><div class="an-3b" data-an3><div class="an-3b-yuk">' + C.mine(60, { salla: true }) + '<br>Fantom kafa hazırlanıyor…</div></div>' +
+        '<div class="an-3b-cubuk">' + [['maske', 'Fantom yüz'], ['diseti', 'Diş eti'], ['kemik', 'Çene kemiği'], ['dil', 'Dil']].map(function (k) { return '<button type="button" class="chip" data-k3="' + k[0] + '" aria-pressed="' + k3[k[0]] + '">' + k[1] + '</button>'; }).join('') + '<label class="an-3b-ac">Ağız açıklığı <input type="range" min="0" max="30" value="' + acik3 + '" data-ac3></label></div>' +
+        '<p class="sub" style="margin-top:8px;font-size:13px">Sürükle: döndür · tekerlek ya da iki parmak: yakınlaştır · dişe dokun: seç. Diş eti ve kemiği kapatınca kökleri görürsün. Süt dişleri için 2B şemayı kullan.</p></div>' +
+        '<div data-kart>' + kart() + '</div></div>';
+    } else if (alt === 'odontogram') {
       h += '<div class="an-g"><div><div class="seg" style="margin-bottom:10px">' + [['daimi', 'Daimi (32)'], ['sut', 'Süt (20)']].map(function (k) { return '<button type="button" class="chip" data-kip="' + k[0] + '" aria-pressed="' + (kip === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div>' +
         '<div class="an-ark" data-ark>' + ark('') + '</div><p class="sub" style="margin-top:8px;font-size:13px">Dişe dokun ya da sekme tuşuyla gez, Enter ile seç. Görünüm dişhekiminin karşıdan bakışıdır: hastanın sağı solda.</p></div>' +
         '<div data-kart>' + kart() + '</div></div>';
@@ -217,7 +226,21 @@
         '<div class="card"><h3>Dişi bul</h3><p class="sub">10 tur: istenen dişe dokun. ' + (sv === 'dt' ? 'Numara ya da ad sorulur.' : 'FDI numarası sorulur: kayıtta ve hekimin söylediği dişi bulmakta hız kazan.') + '</p><div data-oyun-durum class="an-olay">Puanın burada görünecek.</div></div></div>';
     }
     el.querySelector('[data-an]').innerHTML = h;
+    if (alt === '3b') an3Kur();
   };
+  var an3Kur = function () {
+    var kap = el.querySelector('[data-an3]'); if (!kap) return;
+    var yazi = function (m) { var y = kap.querySelector('.an-3b-yuk'); if (y) y.innerHTML = m; };
+    if (!DN.webgl || !DN.webgl()) { yazi('Bu cihazda 3B açılamadı. <button type="button" class="btn s" data-alt="odontogram">2B şemayı aç</button>'); return; }
+    DN.uc().then(function (D3) {
+      if (alt !== '3b' || !el.contains(kap)) return;
+      var y = kap.querySelector('.an-3b-yuk'); if (y) y.remove();
+      if (kip === 'sut' || secili > 50) { kip = 'daimi'; secili = 36; }
+      v3 = D3.anatomi(kap, { acik: acik3, ad: function (f) { return V.disAd(f); }, onSec: function (f) { secili = f; var k = el.querySelector('[data-kart]'); if (k) k.innerHTML = kart(); C.live(f + ': ' + V.disAd(f)); C.kaydet('anatomi', '3b', Math.min(100, (an3Gor[f] = 1, Object.keys(an3Gor).length) / 10 * 100)); DN.bridgeSend(); } });
+      Object.keys(k3).forEach(function (k) { if (!k3[k]) v3.katman(k, false); });
+    }).catch(function (e) { yazi('3B yüklenemedi (' + X(e.message) + '). <button type="button" class="btn s" data-alt="odontogram">2B şemayı aç</button>'); });
+  };
+  var an3Gor = {};
   var evreMetin = function () { var e = EVRE[curuk]; return '<b>' + curuk + ' · ' + X(e.ad) + '</b><br>' + X(e.d) + (e.vaka ? '<div style="margin-top:8px"><button type="button" class="btn s" data-vaka-ac="' + e.vaka + '">Bu tabloyla gelen hastayı muayene et →</button></div>' : ''); };
   var yasYazi = function (y) { return y < 1 ? Math.round(y * 12) + ' ay' : (Math.round(y * 4) / 4).toString().replace('.', ',') + ' yaş'; };
   var yasOlay = function () {
@@ -255,6 +278,7 @@
   var tikla = function (e) {
     var t = e.target;
     var a = t.closest('[data-alt]'); if (a) { alt = a.getAttribute('data-alt'); boyaAlt(); DN.bridgeSend(); return; }
+    var k3b = t.closest('[data-k3]'); if (k3b) { var kk3 = k3b.getAttribute('data-k3'); k3[kk3] = !k3[kk3]; k3b.setAttribute('aria-pressed', String(k3[kk3])); if (v3) v3.katman(kk3, k3[kk3]); return; }
     var k = t.closest('[data-kip]'); if (k) { kip = k.getAttribute('data-kip'); secili = kip === 'sut' ? 85 : 36; boyaAlt(); return; }
     var gz = t.closest('[data-gizle]'); if (gz) { e.stopPropagation(); var kk = gz.getAttribute('data-gizle'), g = el.querySelector('.an-katman[data-doku="' + kk + '"]'); if (g) { g.classList.toggle('kapali'); gz.textContent = g.classList.contains('kapali') ? '○' : '◉'; } return; }
     var ds = t.closest('[data-doku-sec]') || t.closest('.an-katman'); if (ds && alt === 'kesit') { dokuSec(ds.getAttribute('data-doku-sec') || ds.getAttribute('data-doku')); return; }
@@ -288,6 +312,7 @@
       el.addEventListener('click', tikla);
       el.addEventListener('keydown', function (ev) { var d = ev.target.closest && ev.target.closest('.an-dis'); if (d && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); disSec(+d.getAttribute('data-fdi')); } });
       el.addEventListener('input', function (ev) {
+        if (ev.target.matches('[data-ac3]')) { acik3 = +ev.target.value; if (v3) v3.acik(acik3); return; }
         if (!ev.target.matches('[data-yas]')) return;
         yas = +ev.target.value; gorulenYas[Math.floor(yas)] = 1;
         el.querySelector('[data-yas-o]').textContent = yasYazi(yas);
@@ -296,7 +321,8 @@
       });
       boyaAlt();
     },
-    show: function (a) { if (a && /^(odontogram|kesit|surme|bul)$/.test(a)) { alt = a; boyaAlt(); } },
+    show: function (a) { if (a && /^(3b|odontogram|kesit|surme|bul)$/.test(a)) { alt = a; boyaAlt(); } else if (alt === '3b' && !v3) boyaAlt(); },
+    hide: function () { if (v3) { try { v3.yok(); } catch (e) { } v3 = null; } },
     seviye: function () { boyaAlt(); },
     ctx: function () {
       var t = V.disAd(secili);

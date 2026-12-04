@@ -209,11 +209,13 @@
     } else {
       sol = '<div class="card">' + A.karne + '</div>';
       sag = '<div class="card"><h3>Neden?</h3><p>' + X(v.neden) + '</p>' + (v.kirmizi ? '<div class="alt kirmizi">' + X(v.kirmizi) + '</div>' : '') +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' + (v.asistan ? '<button type="button" class="btn g s" data-tepsi-git="' + v.asistan + '">Bu işlemin tepsisini hazırla</button>' : '') + (PRK[v.k] ? '<button type="button" class="btn g s" data-prosedur-git="' + PRK[v.k] + '">İşlemi canlandırmada izle</button>' : '') +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' + (UC3[v.k] ? '<button type="button" class="btn t s" data-uc3="' + v.k + '">🦷 Tedaviyi 3B\'de uygula' + (UC3[v.k].fdi !== v.dis ? ' (alt azıda)' : '') + '</button>' : '') + (v.asistan ? '<button type="button" class="btn g s" data-tepsi-git="' + v.asistan + '">Bu işlemin tepsisini hazırla</button>' : '') + (PRK[v.k] ? '<button type="button" class="btn g s" data-prosedur-git="' + PRK[v.k] + '">İşlemi canlandırmada izle</button>' : '') +
         '<button type="button" class="btn t s" data-vk-geri>Başka vaka</button></div></div>';
     }
     return h + '<div class="vk-g"><div>' + sol + '</div><div>' + sag + '</div></div>';
   };
+  /* vaka → 3B tedavi (dn-tedavi.js): yalnız modelde olan alt birinci molarlar */
+  var UC3 = { reversibl: { p: 'dolgu', fdi: 46, curuk: 'okluzal-distal', derin: 0.75 }, irreversibl: { p: 'kanal', fdi: 46, curuk: 'okluzal-distal', derin: 1, pulpaya: true }, apse: { p: 'kanal', fdi: 36, curuk: 'okluzal', derin: 1, pulpaya: true }, fissur: { p: 'dolgu', fdi: 36, curuk: 'okluzal', derin: 0.25 } };
   var PRK = { reversibl: 'kompozit', irreversibl: 'kanal', apse: 'kanal', travma: 'kompozit', perikoronit: 'cekim' };
   var bitir = function () {
     var A = aktif, v = A.v, as = C.seviye() === 'as', soru = Object.keys(A.sor).length, items, pct;
@@ -359,6 +361,7 @@
       A.a++; if (A.a === 6) bitir();
       boya(); if (!C.RM) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); DN.bridgeSend(); return;
     }
+    if ((a = t.closest('[data-uc3]'))) { var cfg = Object.assign({ sikayet: aktif ? aktif.v.sikayet : '', ad: aktif ? aktif.v.hasta.split(',')[0] : '' }, UC3[a.getAttribute('data-uc3')]); C.setTab('tedavi'); if (DN.st.tedavi && DN.st.tedavi.baslat) DN.st.tedavi.baslat(cfg); return; }
     if ((a = t.closest('[data-tepsi-git]'))) { var k = a.getAttribute('data-tepsi-git'); C.setTab('asistan:tepsi'); if (DN.st.asistan.tepsiAc) DN.st.asistan.tepsiAc(k); return; }
     if ((a = t.closest('[data-prosedur-git]'))) { alt = 'prosedur'; P.k = a.getAttribute('data-prosedur-git'); prGit(0); return; }
     if ((a = t.closest('[data-pr]'))) { otoDur(); P.k = a.getAttribute('data-pr'); prGit(0); return; }
