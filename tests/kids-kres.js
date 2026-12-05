@@ -164,7 +164,7 @@ test('set adası: geçici paket, bilinmeyen kelime atlanır, kelime kendi konusu
   assert.ok(V.konuBul(kid).sinifSeti); assert.ok(!V.KONU.some((k) => k.id === kid), 'haritada ada olmaz');
   const x = (id) => P.liste.find((o) => o.id === id);
   assert.equal(KS.replik(kid, x('red'), P).ben, 'Hi! I\'m red!');
-  assert.equal(KS.replik(kid, x('dog'), P).ben, 'Hi! I\'m a dog!');
+  assert.equal(KS.replik(kid, x('dog'), P).ben, 'Woof, woof! I\'m a dog!'); /* 05.12.2026 hayvan sesi tanıtımın içinde (kids-konusan.js) */
   assert.match(P.gorsel(x('red')), /<svg/); assert.match(P.balon.soz(x('apple')), /apple/i);
   assert.equal(KR.setKaydet({ id: 'x', ad: 'az', kelimeler: ['red', 'yok'] }), null, '3 kelimeden az');
   const app = read('kids/assets/kids-app.js');

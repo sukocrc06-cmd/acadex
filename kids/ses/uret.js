@@ -116,7 +116,10 @@ async function uret(hepsi, kuru, dil) {
   const L = katalog().filter((x) => !dil || x.dil === dil), eski = listeOku(), ses = { en: process.env.ELEVEN_SES_EN || '', tr: process.env.ELEVEN_SES_TR || '' };
   const yeni = { surum: 1, uretildi: new Date().toISOString(), model: MODEL, ses: { en: ses.en || (eski.ses || {}).en || '', tr: ses.tr || (eski.ses || {}).tr || '' }, sesler: {} };
   /* ses efektleri (fx:<id>) sesli okumadan bağımsızdır; listede kalır */
-  for (const k of Object.keys(eski.sesler || {})) if (k.startsWith('fx:') && fs.existsSync(path.join(KOK, eski.sesler[k]))) yeni.sesler[k] = eski.sesler[k];
+  for (const k of Object.keys(eski.sesler || {})) if ((k.startsWith('fx:') || /^[a-z]+@/.test(k)) && fs.existsSync(path.join(KOK, eski.sesler[k]))) yeni.sesler[k] = eski.sesler[k];
+  /* karakter sesleri (en@<rol>:…, kokoro.js karakter) ElevenLabs'e gitmez; kimlikleri de kalır */
+  if ((eski.ses || {}).kim) yeni.ses.kim = eski.ses.kim;
+  if (eski.roller) yeni.roller = eski.roller;
   const is = [];
   for (const x of L) {
     const ad = dosyaAdi(x.dil, x.metin), tam = path.join(KOK, ad), anahtar = x.dil + ':' + x.metin;

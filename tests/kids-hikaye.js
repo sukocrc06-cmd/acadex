@@ -85,7 +85,8 @@ test('sesler: efektli kelimenin tarifi ve yedeği var; deniz canlıları kendi s
   let n = 0;
   for (const k of KONULAR) for (const x of Object.values(HK.H[k])) if (x.fx) { n++; assert.ok(tarif.has(x.fx), 'efekt tarifi yok: ' + x.fx); assert.ok(yedek.has(x.fx), 'tarayıcı yedeği yok: ' + x.fx); }
   assert.ok(n >= 35, 'taşıt ve müzik oyuncaklarının efekti: ' + n);
-  for (const id of Object.keys(HK.H.sea)) if (id !== 'seal' && id !== 'walrus' && id !== 'whale' && id !== 'dolphin') assert.equal(KS.hayvanSesi({ id }), id, id + ' tanıtımda kendi sesi');
+  /* 05.12.2026 hayvan efektleri kalktı (kids-konusan hayvanSesi → null): deniz canlıları tanıtımdan önce efekt çalmaz */
+  for (const id of Object.keys(HK.H.sea)) assert.equal(KS.hayvanSesi({ id }), null, id + ' tanıtımda efekt yok');
   assert.match(read('kids/assets/kids-anlat.js'), /if \(rp\.fx && SES\.hayvan\) \{ await Promise\.race\(\[SES\.hayvan\(rp\.fx\), bekle\(2500\)\]\);/, 'efekt en çok 2,5 sn bekletir');
   const b = read('kids/assets/birlestir.js'); assert.ok(b.indexOf("'kids-hikaye.js'") > -1 && b.indexOf("'kids-hikaye.js'") < b.indexOf("'kids-konusan.js'")); assert.match(b, /'kids-hikaye\.css'/);
   assert.ok(read('kids/ses/katalog.js').includes("'kids-hikaye.js'"), 'katalog hikâye cümlelerini toplar');

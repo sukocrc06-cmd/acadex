@@ -44,6 +44,12 @@ test('katalog: iki konu, şarkılar, sayma, yanlış cevap cümleleri', () => {
     'tr:Bugünün konusu sayılar. Hadi oynayalım!', 'tr:20 yıldız toplayınca açılacak.', 'en:How many?']) assert.ok(k.has(c), c);
   assert.ok(!k.has('en:one apples!'), 'tekil: one apple');
   assert.ok(katalog().length > 300);
+  /* 05.12.2026 adaya dokununca "Let's go to Animals!": konu adıyla kurulan cümle katalogda yoktu, tarayıcı sesiyle çalıyordu */
+  const app = read('kids/assets/kids-app.js');
+  assert.match(app, /SES\.soyle\(k\.tr \+ ' gezegenine yolculuk başlıyor!', 'tr'\)/);
+  assert.match(app, /SES\.soyle\('Let\\'s go to ' \+ k\.en \+ '!', 'en'\)/);
+  assert.match(app, /SES\.soyle\(k\.tr \+ ' gezegenine hoş geldin!', 'tr'\)/);
+  for (const c of ['en:Let\'s go to Animals!', 'en:Let\'s go to Family!', 'tr:Hayvanlar gezegenine yolculuk başlıyor!', 'tr:Hayvanlar gezegenine hoş geldin!']) assert.ok(k.has(c), c);
 });
 
 test('dosya adları kararlı, ASCII, çakışmasız; stüdyo listesi aynı adlarla', () => {

@@ -68,9 +68,15 @@
 
   /* metni okur; ses kapalıysa hemen biter. Söz bitince çözülen söz verir.
      ek: {sinir(charIndex)} — kelime sınırı (şarkıda karaoke); {hiz} yalnız yedek seste */
+  /* {kim} karakter sesi (05.12.2026): kendini tanıtan satır (KIDS_KONUSAN.rol) önce "en@<rol>:<metin>"
+     kaydıyla, yoksa öğretmen kaydıyla çalar; yedek seste role göre perde */
+  var ROL_PERDE = { bebek: 1.8, kiz: 1.5, oglan: 1.4, esya: 1.4, hayvan: 1.3, hayvankiz: 1.4, kadin: 1.15, nine: 1.0, erkek: 0.8, dede: 0.7, iri: 0.6 };
   function soyle(metin, dil, ek) {
     if (!acik) return Promise.resolve(false);
+    var kim = ek && ek.kim;
+    if (kim && ROL_PERDE[kim] && !ek.perde) { var e2 = {}; for (var a in ek) e2[a] = ek[a]; e2.perde = ROL_PERDE[kim]; ek = e2; }
     var k = anahtar(metin, dil), tts = function () { return tarayici(metin, dil, ek); };
+    if (kim && LISTE) { var kk = (dil || 'en') + '@' + kim + k.slice(k.indexOf(':')); if (LISTE[kk]) return dosyaCal(LISTE[kk], metin, ek, tts); }
     if (LISTE && LISTE[k]) return dosyaCal(LISTE[k], metin, ek, tts);
     if (LISTE) eksik[k] = 1;
     return tts();

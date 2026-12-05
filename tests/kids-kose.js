@@ -43,7 +43,8 @@ test('çizgi film efektleri: tarif listesi, üretim komutu, dosya yoksa sentez',
   const ef = require(path.join(ROOT, 'kids/ses/efektler.js')), uret = read('kids/ses/uret.js'), ses = read('kids/assets/kids-ses.js');
   assert.ok(ef.length >= 26); assert.equal(new Set(ef.map((x) => x.id)).size, ef.length, 'efekt kimlikleri tekil');
   for (const x of ef) { assert.match(x.id, /^[a-z]+$/); assert.ok(x.metin.length > 20 && x.sure >= 0.5 && x.sure <= 5, x.id); }
-  for (const id of ['cat', 'dog', 'cow', 'munch', 'splash', 'snore', 'purr']) assert.ok(ef.some((x) => x.id === id), id);
+  /* 05.12.2026 hayvan tanıtım efektleri kalktı (cow…); evcil hayvan paneli efektleri kalır */
+  for (const id of ['cat', 'dog', 'rabbit', 'munch', 'splash', 'snore', 'purr']) assert.ok(ef.some((x) => x.id === id), id);
   assert.match(uret, /\/v1\/sound-generation/); assert.match(uret, /fx:/);
   assert.doesNotMatch(uret, /sk_[A-Za-z0-9]{20,}/, 'anahtar dosyaya yazılmaz');
   assert.match(ses, /if \(HAYVAN\[id\]\) \{ HAYVAN\[id\]\(\);/, 'dosya yoksa sentez');

@@ -44,11 +44,11 @@
     /* Acadia konuşurken ağzı oynar */
     function soyle(metin, ek) { acdK.classList.add('kn-konus'); if (yazi) balon.textContent = metin; return SES.soyle(metin, 'en', ek).then(function (x) { acdK.classList.remove('kn-konus'); return x; }); }
     /* kelimenin kendi sesi: biraz daha ince ses (yedek seste), konuşurken zıplar, kendi balonunda yazar */
-    function ogeSoyle(metin) {
+    function ogeSoyle(metin, kim) {
       balon.textContent = ''; obalon.hidden = false; obalon.classList.toggle('kn-noktalar', !yazi);
       obalon.innerHTML = yazi ? esc(metin) : '<i></i><i></i><i></i>';
       sk.classList.add('kn-oge-konus');
-      return SES.soyle(metin, 'en', { perde: 1.5 }).then(function (x) { sk.classList.remove('kn-oge-konus'); return x; });
+      return SES.soyle(metin, 'en', kim ? { kim: kim } : { perde: 1.5 }).then(function (x) { sk.classList.remove('kn-oge-konus'); return x; });
     }
     /* karaoke: kelime söylenirken harfleri sırayla yanar; söz bitince hepsi yanık kalır, sonra söner.
        Kaydın süresi önceden bilinmediği için harf başına ~95 ms tahmin; söz erken biterse hepsi birden yanar. */
@@ -105,7 +105,7 @@
         await soyle(rp.soru); if (dur()) return false;
         var hs = KS.hayvanSesi(r);
         if (hs) { sk.classList.add('kn-oge-konus'); await (SES.hayvan ? SES.hayvan(hs) : bekle(900)); sk.classList.remove('kn-oge-konus'); if (dur()) return false; await bekle(150); }
-        yaz(); await ogeSoyle(rp.ben); if (dur()) return false; await bekle(200);
+        yaz(); await ogeSoyle(rp.ben, KS.rol && KS.rol(o.konu, r, P)); if (dur()) return false; await bekle(200);
         if (rp.selam) { acdK.innerHTML = o.acd('mutlu', 'el'); await soyle(rp.selam); if (dur()) return false; }
         obalon.hidden = true;
         /* mini hikâye: eşya sahneye gelir, kelime onunla oynar */
@@ -142,7 +142,7 @@
     }
     /* sıradaki küçük resimlere dokunarak o kelimeye atla */
     sira.addEventListener('click', function (e) { var b = e.target.closest('[data-git]'); if (!b) return; SES.sus(); SES.fx('dokun'); oyna(+b.getAttribute('data-git')); });
-    oge.addEventListener('click', function () { var i = [].indexOf.call(sira.children, sira.querySelector('.kn-bu')); if (i < 0) return; SES.fx('dokun'); sk.classList.remove('kn-zipla'); void sk.offsetWidth; sk.classList.add('kn-zipla'); var h = KS && KS.hayvanSesi(rs[i]), b = KS && KS.ben(o.konu, rs[i], P); (h && SES.hayvan ? SES.hayvan(h) : Promise.resolve()).then(function () { if (b) return ogeSoyle(b).then(function () { obalon.hidden = true; }); return karaoke(SES.soyle(rs[i].en, 'en')); }); });
+    oge.addEventListener('click', function () { var i = [].indexOf.call(sira.children, sira.querySelector('.kn-bu')); if (i < 0) return; SES.fx('dokun'); sk.classList.remove('kn-zipla'); void sk.offsetWidth; sk.classList.add('kn-zipla'); var h = KS && KS.hayvanSesi(rs[i]), b = KS && KS.ben(o.konu, rs[i], P); (h && SES.hayvan ? SES.hayvan(h) : Promise.resolve()).then(function () { if (b) return ogeSoyle(b, KS.rol && KS.rol(o.konu, rs[i], P)).then(function () { obalon.hidden = true; }); return karaoke(SES.soyle(rs[i].en, 'en')); }); });
     sahne.querySelector('[data-yeniden]').addEventListener('click', function () { SES.fx('dokun'); kok.classList.remove('kn-bitti'); oyna(0); });
     sahne.querySelector('[data-ileri]').addEventListener('click', function () { SES.fx('dokun'); o.ileri(); });
     oyna(0);
