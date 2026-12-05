@@ -123,9 +123,18 @@
     return svg('0 0 100 100', '<path d="M50 8 c14 -4 22 8 32 12 c12 6 14 20 8 30 c-4 8 4 16 -2 26 c-8 12 -22 8 -32 14 c-12 6 -26 2 -32 -10 c-4 -10 -16 -12 -14 -26 c2 -12 10 -14 12 -24 c4 -14 14 -18 28 -22 z" fill="' + renk + '" stroke="' + M + '" stroke-width="3" stroke-linejoin="round"/>' +
       '<path d="M30 32 q8 -12 20 -12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>', 'kc-leke');
   }
-  /* boyama resmi: güneş, ağaç, elma, top. data-parca ile boyanır */
-  function boyamaResmi() {
+  /* boyama resmi: 0 güneş, ağaç, elma, top · 1 bulut, ev, şapka (kardan adamda), çiçek. data-parca ile boyanır */
+  function boyamaResmi(n) {
     var B = 'fill="#fff" stroke="' + M + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    var par = function (id, ic) { return '<g data-parca="' + id + '" tabindex="0" role="button" aria-label="' + id + '">' + ic + '</g>'; }, ks = ' stroke="' + M + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    if (n === 1) return '<svg class="kc kc-boyama" viewBox="0 0 400 300" role="img" aria-label="Boyama resmi">' +
+      '<path d="M0 240 q100 -22 200 -6 q100 18 200 -6 v74 h-400 z" fill="#EAF7E3"' + ks + '/>' +
+      par('cloud', '<path d="M56 92 c-30 0 -34 -38 -6 -42 c4 -30 48 -34 58 -8 c22 -12 48 4 42 26 c16 8 8 24 -8 24 z" ' + B + '/>') +
+      par('house', '<path d="M40 250 V172 L96 126 L152 172 V250 Z" ' + B + '/><path d="M82 250 V208 q14 -14 28 0 V250 Z" fill="#FFD23F"' + ks + '/><path d="M60 180 h20 v18 h-20 z M112 180 h20 v18 h-20 z" fill="#BDE8FF"' + ks + '/>') +
+      '<circle cx="244" cy="214" r="46" fill="#fff"' + ks + '/><circle cx="244" cy="138" r="34" fill="#fff"' + ks + '/><circle cx="232" cy="134" r="4" fill="' + M + '"/><circle cx="256" cy="134" r="4" fill="' + M + '"/><path d="M244 142 l18 6 l-18 4 z" fill="#FF8A3D"' + ks + '/><path d="M232 158 q12 8 24 0" fill="none"' + ks + '/><circle cx="244" cy="200" r="4" fill="' + M + '"/><circle cx="244" cy="222" r="4" fill="' + M + '"/>' +
+      par('hat', '<path d="M200 112 q-2 -12 10 -12 h6 V52 q0 -8 8 -8 h40 q8 0 8 8 V100 h6 q12 0 10 12 z" ' + B + '/><path d="M216 88 h56" fill="none" stroke="#FF6F7D" stroke-width="7"/>') +
+      '<path d="M344 262 V206 M344 240 q-18 -2 -22 -18 q18 0 22 18 M344 246 q18 -2 22 -18 q-18 0 -22 18" fill="#7ED39C"' + ks + '/>' +
+      par('flower', [0, 1, 2, 3, 4].map(function (i) { var t = (i * 72 - 90) * Math.PI / 180; return '<circle cx="' + (344 + 24 * Math.cos(t)).toFixed(1) + '" cy="' + (182 + 24 * Math.sin(t)).toFixed(1) + '" r="17" ' + B + '/>'; }).join('') + '<circle cx="344" cy="182" r="13" fill="#FFD23F"' + ks + '/>') + '</svg>';
     return '<svg class="kc kc-boyama" viewBox="0 0 400 300" role="img" aria-label="Boyama resmi">' +
       '<path d="M0 232 q100 -30 200 -6 q100 24 200 -8 v82 h-400 z" fill="#EAF7E3" stroke="' + M + '" stroke-width="3"/>' +
       '<g data-parca="sun" tabindex="0" role="button" aria-label="sun"><g stroke="' + M + '" stroke-width="3" stroke-linecap="round"><path d="M70 14 v14 M70 112 v14 M14 70 h14 M112 70 h14 M30 30 l10 10 M100 100 l10 10 M110 30 l-10 10 M40 100 l-10 10"/></g><circle cx="70" cy="70" r="32" ' + B + '/></g>' +
@@ -144,10 +153,17 @@
   var NOKTA = { 1: [[50, 50]], 2: [[32, 50], [68, 50]], 3: [[26, 70], [50, 30], [74, 70]], 4: [[32, 32], [68, 32], [32, 68], [68, 68]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
     6: [[28, 30], [50, 30], [72, 30], [28, 70], [50, 70], [72, 70]], 7: [[28, 26], [50, 26], [72, 26], [39, 50], [61, 50], [39, 74], [61, 74]], 8: [[22, 34], [41, 34], [59, 34], [78, 34], [22, 66], [41, 66], [59, 66], [78, 66]],
     9: [[28, 26], [50, 26], [72, 26], [28, 50], [50, 50], [72, 50], [28, 74], [50, 74], [72, 74]], 10: [[16, 36], [33, 36], [50, 36], [67, 36], [84, 36], [16, 64], [33, 64], [50, 64], [67, 64], [84, 64]] };
+  /* 11-20: beşerli sıralar (12 = 5 + 5 + 2), çocuk beşer beşer sayar */
+  function noktaYer(n) {
+    if (NOKTA[n]) return NOKTA[n];
+    var sat = Math.ceil(n / 5), ara = sat > 3 ? 18 : 20, l = [];
+    for (var i = 0; i < n; i++) l.push([18 + (i % 5) * 16, 50 + (Math.floor(i / 5) - (sat - 1) / 2) * ara]);
+    return l;
+  }
   function noktalar(n, renk) {
-    var r = n >= 8 ? 7.5 : n >= 5 ? 9 : 11;
+    var r = n > 10 ? 6.4 : n >= 8 ? 7.5 : n >= 5 ? 9 : 11;
     return svg('0 0 100 100', '<rect x="6" y="6" width="88" height="88" rx="24" fill="#fff" stroke="' + M + '" stroke-width="3"/>' +
-      (NOKTA[n] || []).map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + renk + '" stroke="' + M + '" stroke-width="2.6"/>'; }).join(''), 'kc-nokta');
+      noktaYer(n).map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + renk + '" stroke="' + M + '" stroke-width="2.6"/>'; }).join(''), 'kc-nokta');
   }
   /* sayılı balon: balonun üstüne rakam */
   function sayiBalon(n, renk) {

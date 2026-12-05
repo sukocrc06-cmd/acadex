@@ -68,7 +68,7 @@ test('oyun kelimeleri seçili paketten gelir; hedefsiz pakette konunun tamamına
   assert.deepEqual([...p2], [...K.hepsi('animals').slice(8, 16).map((x) => x.id)]);
   assert.deepEqual([...K.al('colours').ogeler({ ...V.BANT.minik, paket: 1 }).map((x) => x.id)], [...K.hepsi('colours').slice(6).map((x) => x.id)]);
   const o2 = read('kids/assets/kids-oyun2.js');
-  assert.match(o2, /function hedefGuvenli\(T, a, P\) \{ var l = hedefler\(T, a\.renkler\); return l\.length \? l : hedefler\(T, K\.hepsi/);
+  assert.match(o2, /function hedefGuvenli\(T, a, P\) \{ return tamamla\(hedefler\(T, a\.renkler\), hedefler\(T, K\.hepsi/);
   assert.ok((o2.match(/hedefGuvenli\(T, a, P\)/g) || []).length >= 3, 'sec, yerlestir, simon');
   /* mevsimler: 2. pakette mevsim yok ama oyun yine de 4 mevsimle oynar */
   const s = K.al('seasons'), T = s.oyun3;

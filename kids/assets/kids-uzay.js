@@ -107,7 +107,7 @@
   }
   function modulAl() {
     /* eski tarayıcıda sözdizimi hatası olmasın diye import() bir fonksiyonun içinde */
-    if (!MOD) { try { MOD = new Function('u', 'return import(u)')('/kids/assets/kids-uzay3d.mjs?v=20261126'); } catch (e) { MOD = Promise.reject(e); } }
+    if (!MOD) { try { MOD = new Function('u', 'return import(u)')('/kids/assets/kids-uzay3d.mjs?v=20261205'); } catch (e) { MOD = Promise.reject(e); } }
     return MOD;
   }
   function uc3Kur(kok, harita, o, yedek) {

@@ -38,6 +38,7 @@ module.exports = function katalog() {
   EN.forEach((m) => ekle('en', m, 'övgü / oyun'));
   V.GIYSI.forEach((g) => ekle('tr', g.tema ? V.konuBul(g.tema).tr + ' adasını bitirince açılacak.' : g.yildiz + ' yıldız toplayınca açılacak.', 'dolap'));
   V.KONU.filter((k) => k.acik).forEach((k) => ekle('tr', 'Bugünün konusu ' + k.tr.toLocaleLowerCase('tr') + '. Hadi oynayalım!', 'harita'));
+  V.KONU.filter((k) => k.acik).forEach((k) => ekle('tr', 'Son gittiğin gezegen ' + k.tr.toLocaleLowerCase('tr') + '. Hadi devam edelim!', 'harita'));
   for (const id of K.PAKET) {
     const P = K.al(id), hepsi = K.hepsi(id);
     ekle('en', P.izleGiris, id + ' · izle'); ekle('tr', P.dokunYon, id + ' · dokun'); ekle('en', P.hafiza.soz, id + ' · hafıza'); ekle('en', P.bitis, id + ' · bitiş');
