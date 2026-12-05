@@ -23,11 +23,12 @@
   /* ======================= 13. HAFTA ======================= */
   var TRI = function (x) { return x >= 0 && x <= 2 ? x / 2 : 0; };
   IST.hafta({
-    id: 'g13', no: 13, renk: '#6B4FB3', tr: 'Sürekli rastgele değişken', en: 'Continuous PD 1',
+    id: 'g13', no: 13, renk: '#6B4FB3', tr: 'Sürekli rastgele değişken', en: 'Continuous Random Variables',
     sahneler: [
       {
         b: 'Sürekli değişkende olasılık = alan', terim: [['sürekli rastgele değişken', 'continuous random variable'], ['alan', 'area under the curve']],
         t: '<p>Sürekli X bir aralıktaki <b>sayılamayacak kadar çok</b> değeri alabilir (bekleme süresi, ağırlık). Bu yüzden tek bir noktanın olasılığı sıfırdır: <b>P(X = a) = 0</b>.</p><p>Olasılık, eğrinin altındaki <b>alandır</b>: P(a ≤ X ≤ b) = a ile b arasındaki alan. Bu yüzden ≤ ile &lt; arasında fark yoktur.</p>',
+        en: '<p>A continuous X can take <b>uncountably many</b> values in an interval, such as waiting times or weights. The probability of any single value is therefore zero: <b>P(X = a) = 0</b>.</p><p>Probability is <b>area under the density curve</b>: P(a ≤ X ≤ b) is the area from a to b. Including or excluding an endpoint does not change that area.</p>',
         v: function () {
           var r = IST.rng(9), e = [], f = []; for (var a = 0; a <= 10; a += 0.5) e.push(a);
           var v = []; for (var i = 0; i < 400; i++) v.push(Math.min(9.99, Math.max(0, 5 + (r() + r() + r() - 1.5) * 4)));
@@ -38,26 +39,31 @@
       {
         b: 'Olasılık yoğunluk fonksiyonu', terim: [['olasılık yoğunluk fonksiyonu', 'probability density function f(x)']],
         t: '<p>Sürekli X’in dağılımını <b>f(x)</b> belirler. İki koşul:</p><ul><li><b>f(x) ≥ 0</b> her x için</li><li>eğrinin altındaki <b>toplam alan = 1</b>: ∫ f(x) dx = 1</li></ul><p>Örnek: f(x) = kx, 0 ≤ x ≤ 2. Alan bir üçgen: ½ · 2 · 2k = 2k = 1 → <b>k = ½</b>, yani f(x) = x/2.</p>',
+        en: '<p>The density <b>f(x)</b> specifies the distribution of a continuous X. It must satisfy two conditions:</p><ul><li><b>f(x) ≥ 0</b> for every x</li><li><b>Total area under the curve = 1</b>: ∫ f(x) dx = 1</li></ul><p>For example, if f(x) = kx on 0 ≤ x ≤ 2, the area is a triangle: ½ · 2 · 2k = 2k = 1, so <b>k = ½</b> and f(x) = x/2.</p>',
         v: function () { return V.curve({ f: TRI, a: -0.3, b: 2.4, ymax: 1.15, sh: [0, 2], xt: [0, 0.5, 1, 1.5, 2], h: 250, renk: PAL[4], extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.5) + ' x="' + xs(1.35) + '" y="' + ys(0.3) + '" text-anchor="middle">alan = ½·2·1 = 1</text><text class="lbm" x="' + xs(2) + '" y="' + (ys(1) - 8) + '" text-anchor="middle">f(2) = 1</text>'; } }); }
       },
       {
         b: 'Aralık olasılığı', terim: [['integral', 'integral ∫']],
         t: '<p class="mono">P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</p><p>f(x) = x/2 için ∫ x/2 dx = x²/4. Böylece:</p><p>P(0,5 ≤ X ≤ 1,5) = (1,5² − 0,5²) / 4 = (2,25 − 0,25)/4 = <b>0,5</b>.</p><p>Aynı genişlikteki [0; 1] aralığının olasılığı ise yalnızca 0,25: eğri yükseldikçe alan büyür.</p>',
+        en: '<p class="mono">P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</p><p>For f(x) = x/2, an antiderivative is x²/4. Thus:</p><p>P(0.5 ≤ X ≤ 1.5) = (1.5² − 0.5²) / 4 = (2.25 − 0.25)/4 = <b>0.5</b>.</p><p>By contrast, the equally wide interval [0, 1] has probability only 0.25: the area grows as the density rises.</p>',
         v: function () { return V.curve({ f: TRI, a: -0.3, b: 2.4, ymax: 1.15, sh: [0.5, 1.5], xt: [0, 0.5, 1, 1.5, 2], h: 250, renk: PAL[4], extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.4) + ' x="' + xs(1.05) + '" y="' + ys(0.18) + '" text-anchor="middle">0,5</text>'; } }) + V.fx([{ s: 'F(b) − F(a)', h: '1,5²/4 − 0,5²/4 = 0,5625 − 0,0625 = <b>0,5</b>', son: true }], 1.6); }
       },
       {
         b: 'Birikimli dağılım fonksiyonu', terim: [['birikimli dağılım fonksiyonu', 'cumulative distribution function F(x)']],
         t: '<p><b>F(x) = P(X ≤ x)</b>: x’e kadar biriken alan. f(x) = x/2 için:</p><p class="mono">F(x) = 0 (x &lt; 0) · x²/4 (0 ≤ x ≤ 2) · 1 (x &gt; 2)</p><p>F hep artar, 0’dan başlayıp 1’de biter. Aralık olasılığı: <b>P(a ≤ X ≤ b) = F(b) − F(a)</b>.</p>',
+        en: '<p><b>F(x) = P(X ≤ x)</b> is the area accumulated up to x. For f(x) = x/2:</p><p class="mono">F(x) = 0 (x &lt; 0) · x²/4 (0 ≤ x ≤ 2) · 1 (x &gt; 2)</p><p>F is nondecreasing, starts at 0 and approaches 1. An interval probability is <b>P(a ≤ X ≤ b) = F(b) − F(a)</b>.</p>',
         v: function () { return V.curve({ f: function (x) { return x < 0 ? 0 : x > 2 ? 1 : x * x / 4; }, a: -0.5, b: 2.6, ymax: 1.12, xt: [0, 0.5, 1, 1.5, 2], h: 250, renk: PAL[1], extra: function (xs, ys) { return '<g class="an" ' + d(1.3) + '><line x1="' + xs(1) + '" x2="' + xs(1) + '" y1="' + ys(0) + '" y2="' + ys(0.25) + '" stroke="#0D1838" stroke-dasharray="4 4"/><line x1="' + xs(-0.5) + '" x2="' + xs(1) + '" y1="' + ys(0.25) + '" y2="' + ys(0.25) + '" stroke="#0D1838" stroke-dasharray="4 4"/><circle cx="' + xs(1) + '" cy="' + ys(0.25) + '" r="5" fill="#E0A526" stroke="#0D1838"/><text class="lbb" x="' + (xs(1) + 8) + '" y="' + (ys(0.25) - 8) + '">F(1) = 0,25</text><text class="lbm" x="' + xs(2.3) + '" y="' + (ys(1) - 8) + '" text-anchor="middle">F = 1</text></g>'; } }); }
       },
       {
         b: 'Ortalama ve varyans', terim: [['beklenen değer', 'E(X) = ∫ x f(x) dx'], ['varyans', 'Var(X) = E(X²) − μ²']],
         t: '<p>Kesiklideki toplamların yerini integral alır:</p><p class="mono">μ = ∫ x·f(x) dx &nbsp; σ² = ∫ x²·f(x) dx − μ²</p><p>f(x) = x/2: μ = ∫₀² x²/2 dx = 8/6 = <b>4/3 ≈ 1,333</b>; E(X²) = ∫₀² x³/2 dx = 2 → σ² = 2 − 16/9 = <b>2/9 ≈ 0,222</b>.</p>',
+        en: '<p>For continuous variables, integrals replace the sums used for discrete variables:</p><p class="mono">μ = ∫ x·f(x) dx &nbsp; σ² = ∫ x²·f(x) dx − μ²</p><p>For f(x) = x/2: μ = ∫₀² x²/2 dx = 8/6 = <b>4/3 ≈ 1.333</b>; E(X²) = ∫₀² x³/2 dx = 2, so σ² = 2 − 16/9 = <b>2/9 ≈ 0.222</b>.</p>',
         v: function () { return V.curve({ f: TRI, a: -0.3, b: 2.4, ymax: 1.15, xt: [0, 0.5, 1, 1.5, 2], h: 210, renk: PAL[4], extra: function (xs, ys) { return '<g class="an" ' + d(1.2) + '><line x1="' + xs(4 / 3) + '" x2="' + xs(4 / 3) + '" y1="' + ys(0) + '" y2="' + ys(1.05) + '" stroke="#E0A526" stroke-width="3"/><path d="M' + xs(4 / 3) + ' ' + (ys(0) + 2) + 'l-12 18h24z" fill="#E0A526" stroke="#0D1838"/><text class="lbb" x="' + (xs(4 / 3) + 8) + '" y="' + ys(1.0) + '">μ = 4/3 (denge noktası)</text></g>'; } }) + V.fx([{ s: 'ortalama', h: 'μ = [x³/6]₀² = <b>1,333</b>' }, { s: 'varyans', h: 'σ² = [x⁴/8]₀² − (4/3)² = 2 − 1,778 = <b>0,222</b>', son: true }], 1.5); }
       },
       {
         b: 'Beklenen değer kuralları', terim: [['beklenen değerin doğrusallığı', 'laws of expectation']],
         t: '<p>Kesikli ve sürekli tüm rastgele değişkenler için:</p><ul><li><b>E(aX + b) = a·E(X) + b</b></li><li><b>Var(aX + b) = a²·Var(X)</b> (sabit eklemek yayılımı değiştirmez)</li><li>E(X + Y) = E(X) + E(Y)</li></ul><p>Bir hayır derneği atık kâğıt topluyor; konteynerdeki yabancı madde X (ton) için E(X) = 0,4, Var(X) = 0,02. Ayıklama maliyeti Y = 50 + 200X TL ise E(Y) = 50 + 200·0,4 = <b>130 TL</b>, Var(Y) = 200²·0,02 = <b>800</b>.</p>',
+        en: '<p>For both discrete and continuous random variables:</p><ul><li><b>E(aX + b) = a·E(X) + b</b></li><li><b>Var(aX + b) = a²·Var(X)</b> (adding a constant does not change spread)</li><li>E(X + Y) = E(X) + E(Y)</li></ul><p>A charity collects waste paper. For the foreign material X (tonnes) in a container, E(X) = 0.4 and Var(X) = 0.02. If sorting cost is Y = 50 + 200X TL, then E(Y) = 50 + 200·0.4 = <b>130 TL</b> and Var(Y) = 200²·0.02 = <b>800</b>.</p>',
         v: function () { return V.fx([{ s: 'dönüşüm', h: 'Y = 50 + 200X' }, { s: 'ortalama', h: 'E(Y) = 50 + 200 × 0,4 = <b>130</b>' }, { s: 'varyans (sabit 50 düşer, 200 karesiyle girer)', h: 'Var(Y) = 200² × 0,02 = <b>800</b> · σᵧ = 28,28', son: true }], 0.2, 0.6); }
       }
     ],
@@ -114,31 +120,36 @@
 
   /* ======================= 14. HAFTA ======================= */
   IST.hafta({
-    id: 'g14', no: 14, renk: '#E0A526', tr: 'Düzgün ve üstel dağılım', en: 'Continuous PD 2: Uniform and Exponential',
+    id: 'g14', no: 14, renk: '#E0A526', tr: 'Düzgün ve üstel dağılım', en: 'Uniform and Exponential Distributions',
     sahneler: [
       {
         b: 'Sürekli düzgün dağılım', terim: [['düzgün dağılım', 'uniform distribution X ~ U(a, b)']],
         t: '<p>X, a ile b arasında her yerde <b>eşit yoğunlukta</b>: f(x) = 1 / (b − a), a ≤ x ≤ b; dışında 0. Grafik bir dikdörtgendir.</p><p>X ~ U(5, 10): f(x) = 1/5 = <b>0,2</b>. Alan = 5 × 0,2 = 1 ✓.</p>',
+        en: '<p>For a uniform X, the density is <b>constant</b> between a and b: f(x) = 1 / (b − a) for a ≤ x ≤ b, and 0 elsewhere. Its graph is a rectangle.</p><p>For X ~ U(5, 10), f(x) = 1/5 = <b>0.2</b>. The area is 5 × 0.2 = 1 ✓.</p>',
         v: function () { return V.curve({ f: function (x) { return x >= 5 && x <= 10 ? 0.2 : 0; }, a: 3, b: 12, ymax: 0.28, sh: [5, 10], xt: [3, 5, 7, 8, 10, 12], h: 240, renk: PAL[3], shc: '#FFE08A', extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.3) + ' x="' + xs(7.5) + '" y="' + ys(0.1) + '" text-anchor="middle">alan = 5 × 0,2 = 1</text><text class="lbm" x="' + xs(5) + '" y="' + (ys(0.2) - 8) + '">f = 0,2</text>'; } }); }
       },
       {
         b: 'Düzgün dağılımda olasılık', terim: [['dikdörtgen alanı', 'width × height']],
         t: '<p>Alan = genişlik × yükseklik.</p><ul><li>P(X ≥ 7) = (10 − 7) × 0,2 = <b>0,6</b></li><li>P(6 ≤ X ≤ 8) = (8 − 6) × 0,2 = <b>0,4</b></li></ul><p>Aynı genişlikteki her aralık aynı olasılığa sahiptir.</p>',
+        en: '<p>For the uniform density, area = width × height.</p><ul><li>P(X ≥ 7) = (10 − 7) × 0.2 = <b>0.6</b></li><li>P(6 ≤ X ≤ 8) = (8 − 6) × 0.2 = <b>0.4</b></li></ul><p>Intervals of equal width within the support have equal probability.</p>',
         v: function () { var f = function (x) { return x >= 5 && x <= 10 ? 0.2 : 0; }; return V.curve({ f: f, a: 3, b: 12, ymax: 0.28, sh: [7, 10], xt: [5, 7, 10], h: 150, renk: PAL[3], extra: function (xs, ys) { return '<text class="lbb" x="' + xs(8.5) + '" y="' + ys(0.1) + '" text-anchor="middle">P(X ≥ 7) = 0,6</text>'; } }) + V.curve({ f: f, a: 3, b: 12, ymax: 0.28, sh: [6, 8], xt: [5, 6, 8, 10], h: 150, renk: PAL[3], shc: PAL[2], d: 0.8, extra: function (xs, ys) { return '<text class="lbb" x="' + xs(7) + '" y="' + ys(0.1) + '" text-anchor="middle">P(6 ≤ X ≤ 8) = 0,4</text>'; } }); }
       },
       {
         b: 'Ortalama, varyans ve birikimli fonksiyon', terim: [['ortalama', 'μ = (a + b)/2'], ['varyans', 'σ² = (b − a)²/12']],
         t: '<p class="mono">μ = (a + b)/2 &nbsp; σ² = (b − a)²/12 &nbsp; F(x) = (x − a)/(b − a)</p><p>Bir bankanın çağrı merkezinde hizmet süresi 3 ile 5,5 dakika arasında düzgün: μ = 8,5/2 = <b>4,25 dk</b>; σ² = 2,5²/12 = <b>0,5208</b>; σ = 0,7217 dk.</p><p>F(x) üç parçalı: x &lt; 3 için 0; 3 ≤ x ≤ 5,5 için (x − 3)/2,5; x &gt; 5,5 için 1.</p>',
+        en: '<p class="mono">μ = (a + b)/2 &nbsp; σ² = (b − a)²/12 &nbsp; F(x) = (x − a)/(b − a)</p><p>Service time at a bank call center is uniform between 3 and 5.5 minutes: μ = 8.5/2 = <b>4.25 min</b>; σ² = 2.5²/12 = <b>0.5208</b>; σ = 0.7217 min.</p><p>The CDF has three parts: 0 for x &lt; 3; (x − 3)/2.5 for 3 ≤ x ≤ 5.5; and 1 for x &gt; 5.5.</p>',
         v: function () { return V.curve({ f: function (x) { return x < 3 ? 0 : x > 5.5 ? 1 : (x - 3) / 2.5; }, a: 2, b: 6.5, ymax: 1.12, xt: [2, 3, 4, 4.25, 5, 5.5, 6.5], h: 230, renk: PAL[1], extra: function (xs, ys) { return '<g class="an" ' + d(1.2) + '><line x1="' + xs(4.25) + '" x2="' + xs(4.25) + '" y1="' + ys(0) + '" y2="' + ys(0.5) + '" stroke="#E0A526" stroke-width="3"/><circle cx="' + xs(4.25) + '" cy="' + ys(0.5) + '" r="5" fill="#E0A526" stroke="#0D1838"/><text class="lbb" x="' + (xs(4.25) + 8) + '" y="' + (ys(0.5) + 4) + '">μ = 4,25 → F = 0,5</text></g>'; } }); }
       },
       {
         b: 'Üstel dağılım', terim: [['üstel dağılım', 'exponential distribution'], ['oran', 'rate λ'], ['ortalama', 'μ = 1/λ']],
         t: '<p>İki olay <b>arasındaki süreyi</b> modeller (iki müşteri arası, bir görüşmenin süresi).</p><p class="mono">f(x) = λe^(−λx), x ≥ 0 &nbsp; μ = σ = 1/λ</p><p class="mono">P(X ≤ x) = 1 − e^(−λx) &nbsp; P(X &gt; x) = e^(−λx)</p><p>Temsilcinin görüşme süresi ortalaması 5 dk → λ = 0,2. P(X &gt; 7) = e^(−1,4) = <b>0,2466</b>.</p>',
+        en: '<p>An exponential distribution models <b>time between events</b>, such as customer arrivals; it can also model service duration.</p><p class="mono">f(x) = λe^(−λx), x ≥ 0 &nbsp; μ = σ = 1/λ</p><p class="mono">P(X ≤ x) = 1 − e^(−λx) &nbsp; P(X &gt; x) = e^(−λx)</p><p>If an agent’s mean call duration is 5 minutes, λ = 0.2. Then P(X &gt; 7) = e^(−1.4) = <b>0.2466</b>.</p>',
         v: function () { return V.curve({ f: function (x) { return x < 0 ? 0 : 0.2 * Math.exp(-0.2 * x); }, a: -1, b: 22, ymax: 0.23, sh: [7, 22], xt: [0, 5, 7, 10, 15, 20], h: 250, renk: PAL[0], extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.4) + ' x="' + xs(11) + '" y="' + ys(0.06) + '">P(X > 7) = 0,2466</text><line x1="' + xs(5) + '" x2="' + xs(5) + '" y1="' + ys(0) + '" y2="' + ys(0.2) + '" stroke="#E0A526" stroke-width="2.5" stroke-dasharray="5 4"/><text class="lbm" x="' + (xs(5) + 4) + '" y="' + ys(0.19) + '">μ = 5</text>'; } }); }
       },
       {
         b: 'Hafızasızlık ve Poisson bağlantısı', terim: [['hafızasızlık', 'memoryless property']],
         t: '<p>Olaylar Poisson’a göre (oran λ) geliyorsa, iki olay arasındaki süre <b>üstel</b> dağılır (ortalama 1/λ).</p><p><b>Hafızasızlık:</b> P(X &gt; s + t | X &gt; s) = P(X &gt; t). 10 dakikadır müşteri gelmemiş olması, sonraki 5 dakikada gelme olasılığını değiştirmez. Üstel dağılım bu özelliğe sahip tek sürekli dağılımdır.</p>',
+        en: '<p>If events arrive according to a Poisson process with rate λ, the time between arrivals is <b>exponentially</b> distributed with mean 1/λ.</p><p><b>Memorylessness:</b> P(X &gt; s + t | X &gt; s) = P(X &gt; t). Having waited 10 minutes without a customer does not change the probability of an arrival in the next 5 minutes. The exponential distribution is the only continuous distribution with this property.</p>',
         v: function () {
           var s = '', r = IST.rng(12), t = 0, xs = V.sc(0, 60, 20, 520);
           s += '<line x1="20" x2="520" y1="90" y2="90" stroke="#0D1838" stroke-width="2"/>';
@@ -218,6 +229,7 @@
       {
         b: 'Çan eğrisi: μ ve σ', terim: [['normal dağılım', 'normal distribution N(μ, σ²)'], ['konum parametresi', 'location μ'], ['ölçek parametresi', 'scale σ']],
         t: '<p>Normal dağılım μ etrafında <b>simetrik</b>, çan biçimli bir dağılımdır. İki parametre şekli belirler:</p><ul><li><b>μ</b> (konum): eğriyi sağa-sola kaydırır.</li><li><b>σ</b> (ölçek): σ büyüdükçe eğri yayılır ve basıklaşır, küçüldükçe daralır ve sivrileşir.</li></ul>',
+        en: '<p>A normal distribution is bell-shaped and <b>symmetric</b> around μ. Two parameters determine its shape:</p><ul><li><b>μ</b> (location) shifts the curve left or right.</li><li><b>σ</b> (scale) controls spread: a larger σ makes the curve wider and flatter; a smaller σ makes it narrower and taller.</li></ul>',
         v: function () {
           var cs = [[50, 5, PAL[0]], [50, 10, PAL[1]], [70, 5, PAL[2]]], xs = V.sc(20, 100, 30, 520), ys = V.sc(0, 0.085, 230, 20), s = '<line x1="30" x2="520" y1="230" y2="230" stroke="#0D1838" stroke-width="2"/>';
           cs.forEach(function (c, i) { var p = []; for (var x = 20; x <= 100; x += 0.5) p.push(xs(x).toFixed(1) + ' ' + ys(M.npdf(x, c[0], c[1])).toFixed(1)); s += '<path class="dr" style="--len:1500;--d:' + (i * 0.6) + 's" d="M' + p.join('L') + '" fill="none" stroke="' + c[2] + '" stroke-width="3"/><text class="lbb fd" ' + d(0.6 + i * 0.6) + ' x="' + xs(c[0] + (i === 1 ? 14 : 0)) + '" y="' + (ys(M.npdf(c[0], c[0], c[1])) - 8 + (i === 1 ? 40 : 0)) + '" text-anchor="middle" style="fill:' + c[2] + '">μ=' + c[0] + ', σ=' + c[1] + '</text>'; });
@@ -228,16 +240,19 @@
       {
         b: 'Normal eğrinin özellikleri', terim: [['simetri', 'symmetry'], ['asimptot', 'asymptotic tails']],
         t: '<ul><li>f(x) ≥ 0; x, μ’den uzaklaştıkça f(x) azalır.</li><li>Eğrinin altındaki toplam alan <b>1</b>.</li><li>μ’ye göre simetrik: <b>P(X &lt; μ) = P(X &gt; μ) = 0,5</b>. Ortalama = medyan = mod.</li><li>Kuyruklar sonsuza uzanır, x eksenine hiç değmez.</li></ul>',
+        en: '<ul><li>f(x) ≥ 0, and the density decreases as x moves away from μ.</li><li>Total area under the curve is <b>1</b>.</li><li>The curve is symmetric: <b>P(X &lt; μ) = P(X &gt; μ) = 0.5</b>. Mean = median = mode.</li><li>The tails extend indefinitely and never touch the x-axis.</li></ul>',
         v: function () { return normC({ m: 0, s: 1, sh: [-4, 0], xt: [[-3, 'μ−3σ'], [-2, 'μ−2σ'], [-1, 'μ−σ'], [0, 'μ'], [1, 'μ+σ'], [2, 'μ+2σ'], [3, 'μ+3σ']], h: 250, extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.3) + ' x="' + xs(-0.9) + '" y="' + ys(0.12) + '" text-anchor="middle">0,5</text><text class="lbb fd" ' + d(1.3) + ' x="' + xs(0.9) + '" y="' + ys(0.12) + '" text-anchor="middle">0,5</text><text class="lbl fd" ' + d(1.5) + ' x="' + xs(0) + '" y="' + (ys(0.4) - 6) + '" text-anchor="middle">ortalama = medyan = mod</text>'; } }); }
       },
       {
         b: 'Ampirik kural: 68 – 95 – 99,7', terim: [['ampirik kural', 'empirical rule']],
         t: '<p>Her normal dağılımda:</p><ul><li>μ ± 1σ aralığı alanın <b>%68,3</b>’ünü,</li><li>μ ± 2σ aralığı <b>%95,4</b>’ünü,</li><li>μ ± 3σ aralığı <b>%99,7</b>’sini kapsar.</li></ul><p>Ortalaması 500 g, σ’sı 10 g olan paketlerin yaklaşık %95’i 480–520 g arasındadır.</p>',
+        en: '<p>For every normal distribution:</p><ul><li>The interval μ ± 1σ contains about <b>68.3%</b> of the area.</li><li>The interval μ ± 2σ contains about <b>95.4%</b>.</li><li>The interval μ ± 3σ contains about <b>99.7%</b>.</li></ul><p>If package weights have mean 500 g and σ = 10 g, about 95% lie between 480 and 520 g.</p>',
         v: function () { return normC({ m: 0, s: 1, sh: [[-3, 3], [-2, 2], [-1, 1]], shc: PAL[0], xt: [[-3, '−3σ'], [-2, '−2σ'], [-1, '−σ'], [0, 'μ'], [1, '+σ'], [2, '+2σ'], [3, '+3σ']], h: 260, extra: function (xs, ys) { return [[1, '%68,3', 0.2], [2, '%95,4', 0.08], [3, '%99,7', 0.02]].map(function (b, i) { return '<g class="an" ' + d(1.4 + i * 0.4) + '><line x1="' + xs(-b[0]) + '" x2="' + xs(b[0]) + '" y1="' + ys(b[2]) + '" y2="' + ys(b[2]) + '" stroke="#0D1838" stroke-width="1.5"/><text class="lbb" x="' + xs(0) + '" y="' + (ys(b[2]) - 4) + '" text-anchor="middle" style="fill:' + (i ? '#0D1838' : '#fff') + '">' + b[1] + '</text></g>'; }).join(''); } }); }
       },
       {
         b: 'Standartlaştırma: z puanı', terim: [['standart normal', 'standard normal Z ~ N(0, 1)'], ['z puanı', 'z-score']],
         t: '<p>Her normal X için integral almak zor. Çözüm: X’i <b>standart normale</b> dönüştürmek (μ = 0, σ = 1):</p><p class="mono" style="font-size:16px">z = (x − μ) / σ</p><p>z, x’in ortalamadan <b>kaç standart sapma</b> uzakta olduğunu söyler. μ = 500, σ = 10 için x = 515 → z = <b>1,5</b>.</p>',
+        en: '<p>Direct integration for every normal X is inconvenient. Instead, transform X to the <b>standard normal distribution</b> (mean 0, standard deviation 1):</p><p class="mono" style="font-size:16px">z = (x − μ) / σ</p><p>The z-score tells us <b>how many standard deviations</b> x lies from the mean. For μ = 500 and σ = 10, x = 515 gives z = <b>1.5</b>.</p>',
         v: function () {
           var top = normC({ m: 500, s: 10, sh: [470, 515], xt: [[470, '470'], [480, '480'], [490, '490'], [500, '500'], [510, '510'], [515, '515'], [520, '520'], [530, '530']], h: 160 });
           var bot = normC({ m: 0, s: 1, sh: [-3, 1.5], xt: [[-3, '−3'], [-2, '−2'], [-1, '−1'], [0, '0'], [1, '1'], [1.5, '1,5'], [2, '2'], [3, '3']], h: 160, renk: PAL[1], shc: PAL[1], d: 1 });
@@ -247,11 +262,13 @@
       {
         b: 'z tablosunu okumak', terim: [['z tablosu', 'standard normal table']],
         t: '<p>Tablo P(0 &lt; Z &lt; z) alanını verir. Satır z’nin ilk ondalığı, sütun ikinci ondalığı.</p><p>P(0 &lt; Z &lt; 1,25): satır 1,2 · sütun ,05 → <b>0,3944</b>.</p><p>Simetriyi kullan: P(Z &gt; 1,25) = 0,5 − 0,3944 = 0,1056; P(−1,25 &lt; Z &lt; 0) = 0,3944.</p>',
+        en: '<p>This table gives the area P(0 &lt; Z &lt; z). The row gives z to one decimal place and the column its second decimal place.</p><p>For P(0 &lt; Z &lt; 1.25), use row 1.2 and column .05 → <b>0.3944</b>.</p><p>By symmetry, P(Z &gt; 1.25) = 0.5 − 0.3944 = 0.1056, and P(−1.25 &lt; Z &lt; 0) = 0.3944.</p>',
         v: function () { return normC({ m: 0, s: 1, sh: [0, 1.25], xt: [[-2, '−2'], [-1, '−1'], [0, '0'], [1.25, '1,25'], [2, '2']], h: 170, extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.2) + ' x="' + xs(0.6) + '" y="' + ys(0.12) + '" text-anchor="middle">0,3944</text>'; } }) + '<div class="an" ' + d(1) + '>' + ztab([1.25]) + '</div>'; }
       },
       {
         b: 'Uygulama: paket ağırlıkları', terim: [['ters problem', 'inverse problem (finding x)']],
         t: '<p>Paket ağırlığı X ~ N(500, 10²).</p><ul><li>P(X &lt; 485): z = −1,5 → 0,5 − 0,4332 = <b>0,0668</b></li><li>P(490 &lt; X &lt; 515): z = −1 ve 1,5 → 0,3413 + 0,4332 = <b>0,7745</b></li><li>En ağır %5’in sınırı: tabloda 0,45’e en yakın z ≈ 1,645 → x = 500 + 1,645·10 = <b>516,45 g</b></li></ul>',
+        en: '<p>Package weight follows X ~ N(500, 10²).</p><ul><li>P(X &lt; 485): z = −1.5 → 0.5 − 0.4332 = <b>0.0668</b></li><li>P(490 &lt; X &lt; 515): z = −1 and 1.5 → 0.3413 + 0.4332 = <b>0.7745</b></li><li>Cutoff for the heaviest 5%: the closest table area to 0.45 gives z ≈ 1.645, so x = 500 + 1.645·10 = <b>516.45 g</b></li></ul>',
         v: function () { return normC({ m: 500, s: 10, sh: [490, 515], xt: [[470, '470'], [485, '485'], [490, '490'], [500, '500'], [515, '515'], [530, '530']], h: 220, extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.2) + ' x="' + xs(502) + '" y="' + ys(0.012) + '" text-anchor="middle">0,7745</text>'; } }) + V.fx([{ s: 'iki tarafa ayır', h: 'P(−1 < Z < 0) + P(0 < Z < 1,5) = 0,3413 + 0,4332' }, { s: 'sonuç', h: 'P(490 < X < 515) = <b>0,7745</b>', son: true }], 1.4); }
       }
     ],

@@ -159,7 +159,7 @@ function gezegenKur(k, i, simgeSvg) {
   const atm = new Sprite(new SpriteMaterial({ map: parilti(new Color(renk).getStyle().replace('rgb', 'rgba').replace(')', ',.55)')), transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: kilit ? 0.35 : 0.9 }));
   atm.scale.set(PR * 4.2, PR * 4.2, 1); g.add(atm);
   if (i % 3 === 1) {
-    const h = new Mesh(new RingGeometry(PR * 1.35, PR * 1.95, 72), new MeshBasicMaterial({ color: kilit ? '#8A94B8' : '#FFE7A3', side: DoubleSide, transparent: true, opacity: 0.8 }));
+    const h = new Mesh(new RingGeometry(PR * 1.35, PR * 1.7, 72), new MeshBasicMaterial({ color: kilit ? '#8A94B8' : '#FFE7A3', side: DoubleSide, transparent: true, opacity: 0.8 }));
     h.rotation.x = -Math.PI / 2 + 0.42; h.rotation.y = 0.25; g.add(h);
   }
   const ek = { ay: null, altin: null };
@@ -285,12 +285,15 @@ export function kur(o) {
   kap.insertBefore(cv, kap.firstChild);
   const sahne = new Scene(), kam = new PerspectiveCamera(40, 1, 0.1, 400);
 
-  /* yerleşim: Arşimet sarmalı, yol boyunca EŞİT aralık (ADIM). Kollar arası 2π·B ≈ 9.4 birim,
+  /* yerleşim: Arşimet sarmalı, yol boyunca EŞİT aralık (ADIM). Kollar arası 2π·B ≈ 11.3 birim,
      ardışık gezegenler arası ADIM: hiçbir gezegen (halkası ve adı dahil) ötekinin üstüne binmez. */
-  const N = o.konular.length, R0 = 9.5, B = 1.55, ADIM = 8;
+  const N = o.konular.length, R0 = 9.5, B = 1.8, ADIM = 9.6;
+  /* kamera ~48° eğik baktığı için derinlik ekranda 0,74'e sıkışır: sarmal derinlikte uzatılır, yoksa üstteki
+     gezegenin adı alttakinin halkasına biner (tests/kids-uzay.js ekrandaki çakışmayı sayar) */
+  const DERIN = 1.35;
   let th = 0;
   const yerler = o.konular.map((k, i) => {
-    const r = R0 + B * th, a = th - 0.5, v = new Vector3(Math.cos(a) * r, Math.sin(i * 1.7) * 0.3, Math.sin(a) * r);
+    const r = R0 + B * th, a = th - 0.5, v = new Vector3(Math.cos(a) * r, Math.sin(i * 1.7) * 0.3, Math.sin(a) * r * DERIN);
     th += ADIM / Math.hypot(r, B);
     return v;
   });
@@ -364,7 +367,7 @@ export function kur(o) {
   /* harita açılınca kamera bugünün gezegenine bakar (astronot son gittiği yerde bekler) */
   const bugunI = o.konular.findIndex((k) => k.bugun);
   const hedef = yerler[donusI >= 0 ? donusI : bugunI >= 0 ? bugunI : suan].clone().setY(0), hedefSon = hedef.clone();
-  let uzak = 46, uzakSon = 46;
+  let uzak = 44, uzakSon = 44, uzakMax = 58;
   /* ~38° eğik bakış: disk elips görünür, kampüsteki gibi derinlik */
   /* ~48° eğik bakış: derinlik kalır, yakın kollar ekranda birbirine girmez */
   const ofs = new Vector3(0, 0.74, 0.67).normalize();
@@ -379,10 +382,11 @@ export function kur(o) {
   function boyut() {
     gw = Math.max(1, kap.clientWidth); gh = Math.max(1, kap.clientHeight);
     renderer.setSize(gw, gh, false); kam.aspect = gw / gh;
-    uzakSon = MathUtils.clamp(uzakSon, 12, 80); kam.updateProjectionMatrix();
+    /* alçak ekranda (yatay tablet) daha yakından bakılır ve daha az uzaklaşılır: adlar okunur, gezegenler birbirine girmez */
+    uzakMax = MathUtils.clamp(gh / 13, 40, 58); uzakSon = MathUtils.clamp(uzakSon, 12, uzakMax); kam.updateProjectionMatrix();
   }
   boyut();
-  if (gw < 600) { uzak = uzakSon = 34; }
+  uzak = uzakSon = gw < 600 ? 32 : MathUtils.clamp(gh / 20, 30, 44);
   /* kalkış başlangıcı: kamera gezegenin içinde (dalışın bittiği yer) */
   let cikis = null;
   if (donusI >= 0 && !sakin) { cikis = { i: donusI, t0: performance.now() + 60, sure: 1700, u1: uzakSon }; uzak = PR * 1.25; A.a.visible = false; if (kap.parentNode) kap.parentNode.classList.add('kz3-dal'); }
@@ -399,13 +403,13 @@ export function kur(o) {
       const l = Math.hypot(hedefSon.x, hedefSon.z); if (l > sinir) hedefSon.multiplyScalar(sinir / l);
     } else if (isaret.size === 2) {
       p.x = e.clientX; p.y = e.clientY; const [a, b] = [...isaret.values()], m = Math.hypot(a.x - b.x, a.y - b.y);
-      if (ilkMesafe > 0) uzakSon = MathUtils.clamp(ilkUzak * ilkMesafe / m, 12, 80); return;
+      if (ilkMesafe > 0) uzakSon = MathUtils.clamp(ilkUzak * ilkMesafe / m, 12, uzakMax); return;
     }
     p.x = e.clientX; p.y = e.clientY;
   });
   const birak = (e) => { isaret.delete(e.pointerId); ilkMesafe = 0; };
   cv.addEventListener('pointerup', birak); cv.addEventListener('pointercancel', birak);
-  cv.addEventListener('wheel', (e) => { e.preventDefault(); uzakSon = MathUtils.clamp(uzakSon * (e.deltaY > 0 ? 1.1 : 0.9), 12, 80); }, { passive: false });
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); uzakSon = MathUtils.clamp(uzakSon * (e.deltaY > 0 ? 1.1 : 0.9), 12, uzakMax); }, { passive: false });
 
   /* etiket katmanı: kids-app'in düğmeleri gezegenlerin üstünde */
   const v = new Vector3();

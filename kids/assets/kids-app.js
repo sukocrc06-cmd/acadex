@@ -91,7 +91,9 @@
   var CIHAZ_MAX = 12;
   function cihaz() { var l = al('cihaz', []); return Array.isArray(l) ? l.filter(function (x) { return x && x.kod && x.ad; }) : []; }
   function cihazAnahtar(x) { return x.kod + '|' + (x.id || (x.sinif + ':' + x.ad)); }
+  var acilis = 0;   /* sunucudan geç gelen açılış, o arada açılan ekranın üstüne yazmasın */
   function cihazEkle() {
+    if (S.ogr && S.ogr[0] === 'Test' && S.okul && S.okul.ornek) return;   /* Test Paneli bağlantısı (testGit): "Kim oynuyor?" listesine girmez */
     if (!S.okul || !S.sinif || !S.ogr) return;
     var x = { kod: S.okul.kod, okul: S.okul.ad, sinif: S.sinif.id, sinifAd: S.sinif.ad, id: S.ogr[2] || null, ad: S.ogr[0], hayvan: S.ogr[1], renk: S.ogr[4] == null ? null : S.ogr[4], token: S.token || null, son: Date.now() };
     var l = cihaz().filter(function (y) { return cihazAnahtar(y) !== cihazAnahtar(x); }); l.unshift(x); koy('cihaz', l.slice(0, CIHAZ_MAX));
@@ -329,9 +331,11 @@
     cubukKur(panel);
     /* 26.11.2026: karşılama yalnız girişte. panel() her geri dönüşte (gezegen, kitaplık, galaksi…) yeniden
        çizilir; "Bugünün konusu… Hadi oynayalım!" bu oturumda bu çocuğa bugün bir kez söylenir. */
+    /* astronot en son gidilen gezegende bekler: ses de onu söyler; günün konusu şeritte yazılı. İlk girişte ya da ikisi aynıysa günün konusu */
+    var sonK = il.sonKonu && V.konuBul(il.sonKonu), devam = sonK && sonK.acik && (!bugun || bugun.id !== sonK.id);
     var kAnahtar = S.okul.kod + '|' + (S.ogr[2] || S.sinif.id + ':' + S.ogr[0]) + '|' + new Date().toDateString() + '|' + bid;
     var ilkKarsilama = karsilanan !== kAnahtar; karsilanan = kAnahtar;
-    var karsila = function () { if (ilkKarsilama && !uykuAcik && app.dataset.gorunum === 'harita') SES.soyle(bugun ? 'Bugünün konusu ' + bugun.tr.toLocaleLowerCase('tr') + '. Hadi oynayalım!' : 'Bugün serbest gün. İstediğin adaya dokun.', 'tr'); };
+    var karsila = function () { if (ilkKarsilama && !uykuAcik && app.dataset.gorunum === 'harita') SES.soyle(devam ? 'Son gittiğin gezegen ' + sonK.tr.toLocaleLowerCase('tr') + '. Hadi devam edelim!' : bugun ? 'Bugünün konusu ' + bugun.tr.toLocaleLowerCase('tr') + '. Hadi oynayalım!' : 'Bugün serbest gün. İstediğin adaya dokun.', 'tr'); };
     if (sureDoldu()) uyku();   /* günlük ekran süresi dolduysa harita gecenin altında kalır */
     if (ucus) W.KIDS_UCUS.oynat({ ad: S.ogr[0], hayvan: S.ogr[1], renk: S.ogr[4], anahtar: S.okul.kod + '|' + (S.ogr[2] || S.sinif.id + ':' + S.ogr[0]) }).then(karsila); else karsila();
   }
@@ -613,10 +617,12 @@
           if (iptal || benim !== tur) return;
           mik.classList.remove('ka-kayit'); mik.disabled = false; DN.gosterge(sahne.querySelector('.ka-soyle-dugme'), 'gizli');
           if (x === 'tamam') { durum.textContent = '✓ ' + r.en; ustaArtir(r.id); setTimeout(function () { if (!iptal && benim === tur) { i++; goster(); } }, 1300); }
-          else durum.textContent = 'İstersen mikrofona dokunup yeniden söyle.';
+          else { durum.textContent = 'İstersen mikrofona dokunup yeniden söyle.'; gec.hidden = false; }
         });
       }
-      sahne.querySelector('[data-dinle]').addEventListener('click', function () { SES.fx('dokun'); SES.soyle(r.en, 'en'); });
+      /* mikrofon açıkken söylediği duyulmadan geçilmez: "Söyledim!" ancak dinleme bitince (iki deneme ya da mikrofon sorunu) çıkar */
+      var gec = sahne.querySelector('[data-soyledim]'); gec.hidden = !!(DN && DN.hazir());
+      sahne.querySelector('[data-dinle]').addEventListener('click', function () { if (mik.disabled) return; SES.fx('dokun'); SES.soyle(r.en, 'en'); });
       sahne.querySelector('[data-soyledim]').addEventListener('click', function () { if (DN) DN.durdur(); SES.fx('dogru'); i++; goster(); });
       if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder)) mik.hidden = true;
       mik.addEventListener('click', async function () {
@@ -912,7 +918,6 @@
         '<label class="ka-veli-ayar">Mola hatırlatması<select data-mola>' + [10, 15, 20, 30].map(function (m) { return '<option value="' + m + '"' + (m === mola ? ' selected' : '') + '>' + m + ' dakikada bir</option>'; }).join('') + '</select></label>' +
         '<label class="ka-veli-ayar">Günlük ekran süresi<select data-sure>' + [0, 15, 20, 30, 45, 60].map(function (m) { return '<option value="' + m + '"' + (m === sureLimit() ? ' selected' : '') + '>' + (m ? m + ' dakika' : 'Sınırsız') + '</option>'; }).join('') + '</select></label>' +
         '<p class="ka-pen-alt">Bugün ' + Math.round(bugunSn() / 60) + ' dakika oynadı. Süre dolunca Acadia uyur ve oyun kapanır; 2 dakika önce haber verir. Devam etmek için büyüklerin işlemi çözmesi gerekir. Bu cihazdaki tüm çocuklar için geçerlidir; her çocuğun süresi ayrı sayılır.</p>' +
-        (SES.kayitli() ? '<p class="ka-veli-ses">Seslendirme: kayıtlı öğretmen sesi · ' + SES.kayitli() + ' cümle · <span lang="en">tr ' + esc(String(SES.surumler().tr || '-').slice(0, 6)) + '</span></p>' : '<p class="ka-veli-ses">Seslendirme: cihazın kendi sesi</p>') +
         '<label class="ka-veli-ayar">Ses<button type="button" class="ka-orta" data-vses aria-pressed="' + SES.acikMi() + '">' + (SES.acikMi() ? 'Açık' : 'Kapalı') + '</button></label>' +
         (W.KIDS_DINLE && (W.KIDS_DINLE.destek().cihaz || W.KIDS_DINLE.destek().kayit) ? '<label class="ka-veli-ayar">Sesli cevap (mikrofon)<button type="button" class="ka-orta" data-vmik aria-pressed="' + (W.KIDS_DINLE.izin() === 'acik') + '">' + (W.KIDS_DINLE.izin() === 'acik' ? 'Açık' : 'Kapalı') + '</button></label>' +
           '<p class="ka-pen-alt">Açıkken Acadia, çocuğunuzun söylediği İngilizce kelimeyi anlar ve "Aferin!" der; çocuk sesle de gezinebilir ("hayvanlara git"). Ses kaydedilmez: cihazın ses tanıması ya da Acadex sunucusu üzerinden yalnız yazıya çevrilir.</p>' : '') +
@@ -972,9 +977,14 @@
       '<p class="ka-bitis-y">' + C.simge('yildiz') + ' <b>' + n + '</b> / ' + ym + ' yıldız</p>' +
       (ilk ? '<div class="ka-yeni-rozet"><span class="ka-yeni-rozet-r">' + RS.rozet(k.renk, simgeIc(k.simge), false) + '</span><p><small>Yeni rozet!</small><b>' + esc(k.rozet || k.tr) + '</b>' + (tg ? '<em>Dolabına da yeni bir şey geldi: ' + esc(tg.ad) + '</em>' : '') + '</p></div>' : '') +
       (odul.length ? '<p>Yeni çıkartmaların:</p><div class="ka-oduller">' + odul.map(function (c, i) { return '<span style="--i:' + i + '">' + C.simge(c) + '</span>'; }).join('') + '</div>' : '<p>Bütün çıkartmaları topladın. Daha çok yıldız için yeniden oynayabilirsin.</p>') +
-      '<div class="ka-izle-alt"><button type="button" class="ka-orta" data-yine>Yeniden oyna</button><button type="button" class="ka-buyuk" data-harita data-odak>Haritaya dön ' + C.simge('ev') + '</button></div></main>', 'konu');
+      '<div class="ka-izle-alt"><button type="button" class="ka-orta" data-yine>Yeniden oyna</button><button type="button" class="ka-buyuk" data-harita data-odak>Gezegene dön ' + C.simge('ev') + '</button></div></main>', 'konu');
     SES.fx('yildiz'); SES.soyle(paket().bitis, 'en').then(function () { if (yeniSv && L > 1) return SES.soyle(md.ad + ' madalya kazandın!', 'tr'); }).then(function () { if (ilk) return SES.soyle('Yeni bir rozet kazandın!', 'tr'); }).then(function () { if (yeniPk) return SES.soyle('Yeni bir kelime paketi açıldı!', 'tr'); }).then(function () { if (tg) SES.soyle('Dolabına yeni bir şey geldi!', 'tr'); });
-    app.querySelector('[data-harita]').addEventListener('click', function () { SES.fx('dokun'); panel(); donus(kid); });
+    /* madalyadan sonra çocuk oynadığı gezegenin penceresine döner (sıradaki madalya ve paket orada); haritada başka yere dokunursa açılmaz */
+    app.querySelector('[data-harita]').addEventListener('click', function () {
+      SES.fx('dokun'); panel(); donus(kid);
+      var vaz = function () { clearTimeout(t); app.removeEventListener('pointerdown', vaz, true); }, t = setTimeout(function () { vaz(); if (app.dataset.gorunum === 'harita' && !uykuAcik) adaSec(kid); }, SAKIN ? 0 : 1900);
+      app.addEventListener('pointerdown', vaz, true);
+    });
     app.querySelector('[data-yine]').addEventListener('click', function () { SES.fx('dokun'); konuAc(kid, 0); });
     if (yeniSv) setTimeout(function () { SES.fx('yildiz'); }, 500);
   }
@@ -1039,8 +1049,9 @@
   }
   /* sunucudaki oturumla aç: çocuğun bilgisi, günün konusu, kayıtlı ilerleme */
   function bulutAc(token, x) {
-    yukleniyor('Haritanı hazırlıyorum…');
+    var no = ++acilis; yukleniyor('Haritanı hazırlıyorum…');
     B.durum(token).then(function (d) {
+      if (no !== acilis) return;
       if (d.okul && d.okul.test) koy('sonDurum', null);   /* TEST-26 (R1): çevrimdışı yedeği tutulmaz */
       else if (d.ilerleme !== undefined) { var kd = JSON.parse(JSON.stringify(d)); delete kd.ilerleme; koy('sonDurum', { token: token, d: kd }); }
       S.token = token; S.okul = { kod: d.okul.kod, ad: d.okul.ad, tur: d.okul.tur || null, bulut: true, test: !!d.okul.test };
@@ -1051,6 +1062,7 @@
       else if (yerel && (!uzak || (yerel.guncel || 0) > (uzak.guncel || 0))) B.ilerlemeKoy(token, yerel);
       panel();
     }, function (er) {
+      if (no !== acilis) return;
       var sd = al('sonDurum', null);
       /* TEST-26 (R1): test kurumunun profili sunucu doğrulaması olmadan (çevrimdışı yedekten) HİÇ açılmaz; gerçek okullar eskisi gibi */
       if (er.tur === 'ag' && sd && sd.token === token && !(sd.d && sd.d.okul && sd.d.okul.test)) { var d2 = sd.d; S.token = token; S.okul = { kod: d2.okul.kod, ad: d2.okul.ad, bulut: true }; S.sinif = { id: d2.sinif.id, ad: d2.sinif.ad, bant: d2.sinif.bant }; S.ogr = [d2.ogr.ad, d2.ogr.hayvan, d2.ogr.id, null, d2.ogr.renk == null ? null : d2.ogr.renk]; S.bugun = d2.bugun; S.etkinlik = d2.etkinlik || ''; S.set = d2.set || null; return panel(); }   /* internet yok: son bilinen hâlle oyna, ilerleme bağlanınca gider */
@@ -1061,7 +1073,32 @@
       girisKod(er.tur === 'lisans' ? er.message : '');
     });
   }
+  /* 05.12.2026 Test Paneli'nden "sayfayı aç" (panel.html → sayfaYol): /kids/?git=1&ekran=konu&konu=toys&durak=karisik&yas=minik#oyna
+     Yalnız test ekibi (kids-test.js çağırır). Giriş sorulmaz: örnek okulda "Test" adlı çocukla açılır, gerçek çocukların ilerlemesine
+     dokunulmaz. "Başla" dokunuşu gerekli: tarayıcı dokunmadan ses ve mikrofon açmaz. */
+  var GIT_EKRAN = { kitap: '[data-kitap]', sahnekur: '[data-sahnekur]', sozluk: '[data-sozluk]', dolap: '[data-dolap]', album: '[data-album]', daha: '[data-daha]', uyku: '[data-daha]', cumle: '[data-cumle]', gramer: '[data-gramer]', dinlebul: '[data-dinlebul]' };
+  var GIT_AD = { kitap: 'Kitaplık', sahnekur: 'Resim yap', sozluk: 'Kelimelerim', dolap: 'Dolabım', album: 'Albüm', daha: 'Daha fazlası', uyku: 'Uyku', veli: 'Veli köşesi', cumle: 'Cümle Galaksisi', gramer: 'Zaman Kasabası', dinlebul: 'Dinle ve Bul' };
+  function testGit(g) {
+    if (!W.KIDS_EKIP || !g || !app || app.hidden) return false;
+    var bt = V.BANT.hasOwnProperty(g.yas) ? g.yas : 'minik', ok = V.ORNEKLER.filter(function (o) { return o.siniflar.some(function (s) { return s.bant === bt; }); })[0] || V.OKUL, k = V.konuBul(g.konu), kid = k && k.id === g.konu && K.al(k.id) ? k.id : '', n = 0;
+    acilis++; D.querySelectorAll('.ka-ort').forEach(function (o) { o.remove(); });
+    S.token = null; S.bugun = undefined; S.etkinlik = ''; S.set = null; S.ucus = false; S.okul = ok; S.sinif = ok.siniflar.filter(function (s) { return s.bant === bt; })[0] || ok.siniflar[0]; S.ogr = ['Test', 'ayi'];
+    S.seviye = Math.min(3, Math.max(1, +g.madalya || 1)); S.konu = kid || 'colours'; S.paket = Math.min(paketSay(S.konu), Math.max(1, +g.paket || 1)) - 1;
+    S.parkSecim = OYUN.PARK && OYUN.PARK[g.oyun] ? g.oyun : OYUN.parkOyun ? OYUN.parkOyun(bant(), S.konu) : null;
+    var konuda = g.ekran === 'konu' && kid, L = duraklar(S.konu); if (konuda) n = Math.max(0, L.findIndex(function (d) { return d.id === g.durak; }));
+    var ad = konuda ? k.en + ' · ' + L[n].ad + ' · paket ' + (S.paket + 1) + ' · ' + OD.MADALYA[S.seviye - 1].ad : (kid && g.pencere ? k.en + ' penceresi' : GIT_AD.hasOwnProperty(g.ekran) ? GIT_AD[g.ekran] : 'Harita');
+    ciz('<section class="ka-giris"><div class="ka-kart">' + balon('Test: ' + esc(ad)) + '<button type="button" class="ka-buyuk" data-basla data-odak>Başla ' + C.simge('oynat') + '</button></div></section>', 'giris');
+    app.querySelector('[data-basla]').addEventListener('click', function () {
+      if (konuda) return konuAc(kid, n);
+      panel();
+      if (kid && g.pencere) return adaSec(kid);
+      if (g.ekran === 'veli') return veliKapisi(veliKosesi);
+      var b = GIT_EKRAN.hasOwnProperty(g.ekran) && app.querySelector(GIT_EKRAN[g.ekran]); if (b) b.click();
+      if (g.ekran === 'uyku') { var u = D.querySelector('.ka-dahak [data-kose="uyku"]'); if (u) u.click(); }
+    });
+    return true;
+  }
   /* tek sayfa: kids-yon.js #oyna'da ac(), başka görünüme geçerken kapat() çağırır */
   function kapatApp() { dur(); D.querySelectorAll('.ka-ort').forEach(function (o) { o.remove(); }); if (app) app.innerHTML = ''; }
-  W.KIDS_APP = { ac: kur, kapat: kapatApp, panel: panel, konuAc: konuAc, durum: function () { return S; }, DURAK: DURAK, sorEki: sorEki, kimOynuyor: function () { kimOynuyor(); } };
+  W.KIDS_APP = { ac: kur, kapat: kapatApp, panel: panel, konuAc: konuAc, git: testGit, durum: function () { return S; }, DURAK: DURAK, sorEki: sorEki, kimOynuyor: function () { kimOynuyor(); } };
 })(window);

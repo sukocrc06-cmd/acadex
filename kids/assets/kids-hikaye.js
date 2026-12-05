@@ -379,7 +379,7 @@
     ['blue', 'dalga', 'sallan', 'Blue like the big sea!'],
     ['green', 'ot', 'cik', 'Green like the grass in the garden!'],
     ['orange', 'r:carrot', 'gel', 'Orange like a crunchy carrot!'],
-    ['purple', 'pirilti', 'don', 'Purple like sweet grapes!'],
+    ['purple', 'r:grapes', 'gel', 'Purple like sweet grapes!'],
     ['pink', 'cicek', 'gel', 'Pink like a pretty flower!'],
     ['brown', 'findik', 'gel', 'Brown like a little nut!'],
     ['black', 'yildizlar', 'parla', 'Black like the night sky!'],

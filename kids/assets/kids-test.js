@@ -117,15 +117,17 @@
   var GOR = { giris: 'Kids · Giriş', harita: 'Kids · Harita', sahnekur: 'Kids · Resim yap', sozluk: 'Kids · Kelimelerim', dolap: 'Kids · Dolabım', album: 'Kids · Albüm', daha: 'Kids · Daha fazlası' };
   var LISTE = ['Kids · Giriş', 'Kids · Harita', 'Kids · Konu penceresi', 'Kids · İzle', 'Kids · Şarkı', 'Kids · Oyunlar', 'Kids · Söyle', 'Kids · Kitaplık', 'Kids · Masal', 'Kids · Resim yap', 'Kids · Kelimelerim',
     'Kids · Dolabım', 'Kids · Albüm', 'Kids · Daha fazlası', 'Kids · Veli köşesi', 'Kids · Sesli cevap / komut', 'Kids · Genel'];
+  /* haritanın üstünde açılan pencereler: hepsi "Konu penceresi" diye düşüyordu, panelden o sayfaya gidilemiyordu */
+  var PEN = { 'ka-dolapk': 'dolap', 'ka-albumk': 'album', 'kp-sozlukk': 'sozluk', 'ka-dahak': 'daha' };
   function durum() { try { return W.KIDS_APP && W.KIDS_APP.durum ? W.KIDS_APP.durum() : null; } catch (e) { return null; } }
   /* o anki durak: konu başlığındaki ".ka-simdi" sırası */
   function durak(S) { var L = [].slice.call(D.querySelectorAll('.ka-duraklar > li')), i = L.findIndex(function (x) { return x.classList.contains('ka-simdi'); }); return S && S.duraklar && i >= 0 ? S.duraklar[i] : null; }
   function bul() {
     var app = D.getElementById('kids-app'), g = app ? app.dataset.gorunum || '' : '';
     var pen = D.querySelector('.ka-ort .ka-pen h2');
-    if (pen && /Veli/.test(pen.textContent)) return 'Kids · Veli köşesi';
+    if (pen && /Veli|Büyükler için/.test(pen.textContent)) return 'Kids · Veli köşesi';
     if (D.querySelector('.kd-izin')) return 'Kids · Sesli cevap / komut';
-    if (g === 'harita') return D.querySelector('.ka-ort') ? 'Kids · Konu penceresi' : 'Kids · Harita';
+    if (g === 'harita') { var pk = Object.keys(PEN).filter(function (c) { return D.querySelector('.' + c); })[0]; return pk ? GOR[PEN[pk]] : D.querySelector('.ka-ort') ? 'Kids · Konu penceresi' : 'Kids · Harita'; }
     if (g === 'kitap') return D.querySelector('.km-sayfa, [data-kmo]') ? 'Kids · Masal' : 'Kids · Kitaplık';
     if (g === 'konu') { var d = durak(durum()); return (d && DURAK[d.id]) || 'Kids · Oyunlar'; }
     return GOR[g] || 'Kids · Genel';
@@ -137,10 +139,18 @@
       if (S.konu) p.push('konu=' + S.konu);
       var d = durak(S); if (d && d.id) p.push('durak=' + d.id);
       if (S.sinif && S.sinif.bant) p.push('yaş=' + S.sinif.bant);
+      /* panelden aynı oyuna dönülebilsin: paket, madalya ve park durağındaki oyun */
+      if (d && d.id) { p.push('paket=' + ((S.paket || 0) + 1), 'madalya=' + (S.seviye || 1)); if (d.id === 'park' && S.parkSecim) p.push('oyun=' + S.parkSecim); }
     }
     return p.filter(Boolean).join(' · ');
   }
   W.ACADEX_TEST_SAYFA = { liste: LISTE, bul: bul, adres: adres };
+
+  /* 05.12.2026 Test Paneli'nden gelen bağlantı (?git=1&ekran=…): ekip doğrulanınca doğrudan o ekran açılır (kids-app.js → testGit) */
+  var GIT = null;
+  try { if (/[?&]git=1(&|$)/.test(location.search || '')) { GIT = {}; new URLSearchParams(location.search).forEach(function (v, k) { GIT[k] = v; }); } } catch (e) { GIT = null; }
+  function gitDene() { if (GIT && W.KIDS_EKIP && W.KIDS_APP && W.KIDS_APP.git && W.KIDS_APP.git(GIT)) GIT = null; }
+  if (GIT) { D.addEventListener('kids:ekip', gitDene); D.addEventListener('kids:gorunum', gitDene); setTimeout(gitDene, 0); }
 
   /* düğme Kids'te sol altta, alt çubuğun ve mikrofonun üstünde kalmasın */
   var st = D.createElement('style');
@@ -165,5 +175,5 @@
   }
   W.addEventListener('online', function () { denemeK = 0; yukleDene(); });
   D.addEventListener('visibilitychange', function () { if (!D.hidden) yukleDene(); });
-  setTimeout(yukleDene, 1500);
+  setTimeout(yukleDene, GIT ? 0 : 1500);
 })(window);

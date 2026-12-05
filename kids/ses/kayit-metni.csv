@@ -153,6 +153,28 @@ tr/yerler-gezegenine-hos-geldin-b11d28.mp3;tr;"Yerler gezegenine hoş geldin!";h
 tr/alfabe-gezegenine-yolculuk-basliyor-0eed14.mp3;tr;"Alfabe gezegenine yolculuk başlıyor!";harita · kalkış
 en/let-s-go-to-abc-52bed8.mp3;en;"Let's go to ABC!";harita · kalkış
 tr/alfabe-gezegenine-hos-geldin-2d2060.mp3;tr;"Alfabe gezegenine hoş geldin!";harita · iniş
+tr/son-gittigin-gezegen-renkler-hadi-devam--ae46f1.mp3;tr;"Son gittiğin gezegen renkler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-sayilar-hadi-devam--59a838.mp3;tr;"Son gittiğin gezegen sayılar. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-hayvanlar-hadi-deva-71843b.mp3;tr;"Son gittiğin gezegen hayvanlar. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-ailem-hadi-devam-ed-7d0ece.mp3;tr;"Son gittiğin gezegen ailem. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-vucudum-hadi-devam--b008e3.mp3;tr;"Son gittiğin gezegen vücudum. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-yiyecekler-hadi-dev-f6c47d.mp3;tr;"Son gittiğin gezegen yiyecekler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-oyuncaklar-hadi-dev-5cc659.mp3;tr;"Son gittiğin gezegen oyuncaklar. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-kiyafetler-hadi-dev-c98ea2.mp3;tr;"Son gittiğin gezegen kıyafetler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-evim-hadi-devam-ede-f74773.mp3;tr;"Son gittiğin gezegen evim. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-okulum-hadi-devam-e-6daa3c.mp3;tr;"Son gittiğin gezegen okulum. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-hava-durumu-hadi-de-d8ac4b.mp3;tr;"Son gittiğin gezegen hava durumu. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-duygular-hadi-devam-83391f.mp3;tr;"Son gittiğin gezegen duygular. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-meyveler-hadi-devam-846fc2.mp3;tr;"Son gittiğin gezegen meyveler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-tasitlar-hadi-devam-5a2604.mp3;tr;"Son gittiğin gezegen taşıtlar. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-sekiller-hadi-devam-313f02.mp3;tr;"Son gittiğin gezegen şekiller. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-deniz-hadi-devam-ed-c4a93c.mp3;tr;"Son gittiğin gezegen deniz. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-meslekler-hadi-deva-9728a4.mp3;tr;"Son gittiğin gezegen meslekler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-hareketler-hadi-dev-15c64e.mp3;tr;"Son gittiğin gezegen hareketler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-mevsimler-hadi-deva-96db3e.mp3;tr;"Son gittiğin gezegen mevsimler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-gunler-hadi-devam-e-62e162.mp3;tr;"Son gittiğin gezegen günler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-yerler-hadi-devam-e-fbfba2.mp3;tr;"Son gittiğin gezegen yerler. Hadi devam edelim!";harita
+tr/son-gittigin-gezegen-alfabe-hadi-devam-e-0b2eca.mp3;tr;"Son gittiğin gezegen alfabe. Hadi devam edelim!";harita
 en/let-s-learn-colours-3c8317.mp3;en;"Let's learn colours!";colours · izle
 tr/renklere-dokun-ve-dinle-840dc3.mp3;tr;"Renklere dokun ve dinle.";colours · dokun
 en/find-the-same-colours-06ed8d.mp3;en;"Find the same colours!";colours · hafıza
@@ -2631,8 +2653,8 @@ en/dresses-1e3a06.mp3;en;"dresses!";clothes · karışık
 en/dresses-682970.mp3;en;"dresses.";clothes · karışık
 en/coats-df93fc.mp3;en;"coats!";clothes · karışık
 en/coats-f0a72c.mp3;en;"coats.";clothes · karışık
-en/scarfs-806da7.mp3;en;"scarfs!";clothes · karışık
-en/scarfs-2d22f3.mp3;en;"scarfs.";clothes · karışık
+en/scarves-f8ba98.mp3;en;"scarves!";clothes · karışık
+en/scarves-aaf71a.mp3;en;"scarves.";clothes · karışık
 en/skirts-f11ade.mp3;en;"skirts!";clothes · karışık
 en/skirts-2d0b95.mp3;en;"skirts.";clothes · karışık
 en/jackets-fcbd16.mp3;en;"jackets!";clothes · karışık
@@ -5621,6 +5643,14 @@ en/colour-the-apple-red-c5aeb0.mp3;en;"Colour the apple red.";colours · boyama
 en/red-apple-965abc.mp3;en;"red apple!";colours · boyama doğru
 en/colour-the-ball-blue-74261f.mp3;en;"Colour the ball blue.";colours · boyama
 en/blue-ball-0fc755.mp3;en;"blue ball!";colours · boyama doğru
+en/colour-the-cloud-grey-8c6fd9.mp3;en;"Colour the cloud grey.";colours · boyama
+en/grey-cloud-d5d219.mp3;en;"grey cloud!";colours · boyama doğru
+en/colour-the-house-brown-081c08.mp3;en;"Colour the house brown.";colours · boyama
+en/brown-house-06d1aa.mp3;en;"brown house!";colours · boyama doğru
+en/colour-the-hat-black-3f930a.mp3;en;"Colour the hat black.";colours · boyama
+en/black-hat-5dcdd8.mp3;en;"black hat!";colours · boyama doğru
+en/colour-the-flower-pink-d64419.mp3;en;"Colour the flower pink.";colours · boyama
+en/pink-flower-b755ca.mp3;en;"pink flower!";colours · boyama doğru
 en/how-many-apples-267a94.mp3;en;"How many apples?";numbers · say
 en/how-many-stars-c9ac53.mp3;en;"How many stars?";numbers · say
 en/how-many-balls-6816c7.mp3;en;"How many balls?";numbers · say

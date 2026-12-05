@@ -329,7 +329,7 @@ const sunucu = async () => {
     const gem = srv.split('\n').filter((l) => /generativelanguage\.googleapis\.com/.test(l)).length; assert.ok(gem <= 2, 'Gemini uç noktası ' + gem);
     const c = read('js/acadex-ink.js');
     assert.match(c, /if \(t\.hasAttribute\('data-gq-run'\)\) \{ gorselQA\(\); return; \}/); assert.match(cut(c, '  var gorselQA = async function', '\n'), /function \(\) \{/); assert.match(c, /var d = deck; if \(gorselKos \|\| !d \|\| !d\.slides\.length\) return;/);
-    assert.match(c, /if \(t\.hasAttribute\('data-kk-run'\)\) \{ if \(idKos\) return true;/); assert.match(c, /if \(idKos\) return idKos\.p;/);
+    assert.match(c, /if \(t\.hasAttribute\('data-kk-run'\)\) \{ if \(idKos\) return true;/); assert.match(c, /if \(idKos && !deps\.deck\) return idKos\.p;/); assert.match(c, /idOtoKos \|\| idKos\) return Promise\.resolve\(null\)/, '#86: otomatik kanıt koşusu ikinci kez başlamaz, elle koşuyla çakışmaz');
     assert.match(c, /if \(S\.durum !== 'confirming'\) return true;/); assert.match(c, /sdDeste\(\); if \(sdIsMesgul\(\)\) return false;/); assert.match(c, /if \(SH\.durum !== 'confirming' \|\| !SH\.I \|\| !SH\.A\) return null;/);
     assert.match(c, /if \(basiliyor\) return; basiliyor = true;/); assert.match(c, /var run = \+\+imRun; imLast = q;/); assert.match(c, /btn\.disabled = true; btn\.textContent = 'Acadia dinlediklerini okuyor…';/);
     assert.match(c, /planGorulen\[h\]\) return;/, 'plan aynı imzayla bir kez');

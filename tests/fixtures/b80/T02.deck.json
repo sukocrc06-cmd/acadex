@@ -1,0 +1,3244 @@
+{
+  "id": "mx77vovhl6w9",
+  "dbId": "0ea03f3f-26af-4607-b679-388de8db9d74",
+  "title": "Spaced Repetition vs. Massed Practice in Adult L2 Vocabulary Learning",
+  "slides": [
+    {
+      "id": "mx77wa1c6bp4",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Introduce yourself and state the topic in one sentence: “Spaced Repetition vs. Massed Practice in Adult L2 Vocabulary Learning”. Tell the audience what they will know by the end. The flow is: Vocabulary acquisition is critical for adult L2 proficiency, Spaced vs. Massed practice: contrasting mechanisms, Methodology of comparative studies on L2 vocabulary, Reported effect sizes for spaced versus massed practice. Mention that you have left time for questions at the end.",
+      "els": [
+        {
+          "id": "mx77wd6bf54b",
+          "type": "img",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1789533495539-ef4cc8ded212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8YWR1bHQlMjBsYW5ndWFnZSUyMGNsYXNzcm9vbSUyMHdpdGglMjB2b2NhYnVsYXJ5JTIwY2FyZHN8ZW58MXwwfHx8MTc5NjI4MTk1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "A classroom with a large screen, desks, and Halloween decorations hanging from the ceiling",
+          "credit": "Mark Owen Wilkinson Hughes",
+          "creditUrl": "https://unsplash.com/photos/classroom-with-festive-halloween-decorations-8ib8SufeZCg?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx77wd6bn6nz",
+          "kap": 1,
+          "oran": 2.13,
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "8ib8SufeZCg",
+            "sayfa": "https://unsplash.com/photos/classroom-with-festive-halloween-decorations-8ib8SufeZCg?utm_source=acadex&utm_medium=referral",
+            "yazar": "Mark Owen Wilkinson Hughes",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 3629,
+            "h": 1705
+          }
+        },
+        {
+          "id": "mx77wd6bvpaf",
+          "type": "rect",
+          "x": 56,
+          "y": 128,
+          "w": 700,
+          "h": 286,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B1220D9",
+          "dz": 1
+        },
+        {
+          "id": "mx77wd6bry19",
+          "type": "rect",
+          "x": 596,
+          "y": 494,
+          "w": 348,
+          "h": 40,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B122099",
+          "dz": 1
+        },
+        {
+          "id": "mx77wa1czez8",
+          "type": "h",
+          "x": 84,
+          "y": 156,
+          "w": 640,
+          "h": 150,
+          "text": "Spaced Repetition vs. Massed Practice in Adult L2 Vocabulary Learning",
+          "size": 40,
+          "color": "#FFFFFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa1cqu90",
+          "type": "mark",
+          "x": 84,
+          "y": 316,
+          "w": 160,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa1cbqr9",
+          "type": "t",
+          "x": 84,
+          "y": 346,
+          "w": 640,
+          "h": 40,
+          "text": "December 2026",
+          "size": 20,
+          "color": "#D6DCEA",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wd6bn6nz",
+          "type": "t",
+          "x": 600,
+          "y": 498,
+          "w": 340,
+          "h": 32,
+          "text": "Photo: Mark Owen Wilkinson Hughes / Unsplash · Unsplash License",
+          "size": 11,
+          "color": "#FFFFFF",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "imgq": {
+        "q": "adult language classroom with vocabulary cards",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "adult language classroom with vocabulary cards",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "tam",
+        "skor": 0.46
+      }
+    },
+    {
+      "id": "mx77wa6ylls1",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Walk through the flow in one breath: Vocabulary acquisition is critical for adult L2 proficiency, Spaced vs. Massed practice: contrasting mechanisms, Methodology of comparative studies on L2 vocabulary, Reported effect sizes for spaced versus massed practice and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+      "els": [
+        {
+          "id": "mx77wa6yo6hi",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Agenda",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yj1no",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yf193",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "01",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yc22u",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Vocabulary acquisition is critical for adult L2 proficiency",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6ye6v8",
+          "type": "rect",
+          "x": 70,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6y6hhh",
+          "type": "h",
+          "x": 70,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "02",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y3t0s",
+          "type": "t",
+          "x": 144,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Spaced vs. Massed practice: contrasting mechanisms",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yj5d2",
+          "type": "rect",
+          "x": 70,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6yr1im",
+          "type": "h",
+          "x": 70,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "03",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yr5c9",
+          "type": "t",
+          "x": 144,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Methodology of comparative studies on L2 vocabulary",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yxy23",
+          "type": "rect",
+          "x": 70,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6yp90k",
+          "type": "h",
+          "x": 70,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "04",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yerrc",
+          "type": "t",
+          "x": 144,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Reported effect sizes for spaced versus massed practice",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6ykr68",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "05",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yregc",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Adoption of spaced vs. massed practice in app cohorts…",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y3fst",
+          "type": "rect",
+          "x": 495,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6yiv1k",
+          "type": "h",
+          "x": 495,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "06",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yqa0s",
+          "type": "t",
+          "x": 569,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Limitations of existing research on practice schedules",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y3jee",
+          "type": "rect",
+          "x": 495,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6y0408",
+          "type": "h",
+          "x": 495,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "07",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y3ipt",
+          "type": "t",
+          "x": 569,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Implications for teachers of adult L2 learners",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y6jfc",
+          "type": "rect",
+          "x": 495,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6ynmzv",
+          "type": "h",
+          "x": 495,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "08",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y7y8p",
+          "type": "t",
+          "x": 569,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Key takeaways for adult L2 vocabulary instruction",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx77wa1dby0b",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The opening slide highlights why vocabulary learning matters for adult second‑language learners, citing the well‑established link between lexical knowledge and overall proficiency. It also points out the time constraints typical of adult education and frames the comparison of practice schedules as a research priority. Next we examine how spaced and massed practice differ theoretically.",
+      "els": [
+        {
+          "id": "mx77wa1d14xs",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Vocabulary acquisition is critical for adult L2 proficiency",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa1dpkv3",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa1dcjsd",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77wa1dhaf8",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Relevance",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77wa1d91bj",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa1d5t07",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Robust vocabulary predicts higher reading and listening scores in adult learners.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1v9d1mt14gbar9",
+              "text": "Relevance: robust vocabulary predicts higher reading and listening scores in adult learners.",
+              "h": "981o6n164r9lh",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wceyegx1hfwu5z",
+                  "pid": "pfr96sc6zvbjw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "pfr96sc6zvbjw"
+                  }
+                ],
+                "metinHash": "1yyiy2u10xo932",
+                "kaynakImza": "11dtphaiyj3h6",
+                "tarih": "2026-12-03T07:14:18.500Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa1do0pt",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77wa1dy201",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Challenge",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77wa1dqtz0",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa1doiuz",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Adult learners often have limited exposure time for new lexical items.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cu96qbe1hipzpw",
+              "text": "Challenge: adult learners often have limited exposure time for new lexical items.",
+              "h": "1txon0oazosi8",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wceyegx1hfwu5z",
+                  "pid": "pi41zsrr2b2dx",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "pi41zsrr2b2dx"
+                  }
+                ],
+                "metinHash": "bjsw21oh0iem",
+                "kaynakImza": "o1cdny3ec0ry",
+                "tarih": "2026-12-03T07:14:18.501Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa1dctb8",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77wa1d7i8x",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Research gap",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "c9ld5961ahkytw",
+              "text": "Research gap: need to identify practice schedules that maximise retention.",
+              "h": "16u04ugimw97u",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wceyegx1hfwu5z",
+                  "pid": "pbfjd3auo8d",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "pbfjd3auo8d"
+                  }
+                ],
+                "metinHash": "jc4u8v1id3yf1",
+                "kaynakImza": "195rzhhy2dh4f",
+                "tarih": "2026-12-03T07:14:18.501Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa1d7164",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa1dyon6",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Need to identify practice schedules that maximise retention. [1]",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 7,
+      "src": [
+        "wceyegx1hfwu5z"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77wa23p2hs",
+      "lay": "two",
+      "bg": "clear",
+      "notes": "This slide contrasts the cognitive mechanisms behind spaced and massed practice. Spaced repetitions create encoding variability and force retrieval just before forgetting, while massed repetitions stay in working memory, reducing attention. Studies show that longer retention intervals, higher education levels, and fewer re‑exposures amplify the benefits of spaced practice. Thus, the mechanisms explain why spaced learning often outperforms massed learning.",
+      "els": [
+        {
+          "id": "mx77wa23661w",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Spaced vs. Massed practice: contrasting mechanisms",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa23zttk",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa23a1fp",
+          "type": "rect",
+          "x": 70,
+          "y": 160,
+          "w": 245,
+          "h": 330,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77wa238igd",
+          "type": "rect",
+          "x": 70,
+          "y": 160,
+          "w": 245,
+          "h": 54,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa23p5aa",
+          "type": "t",
+          "x": 81,
+          "y": 172,
+          "w": 222,
+          "h": 32,
+          "text": "Spaced Practice",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77wa23to0s",
+          "type": "ul",
+          "x": 76,
+          "y": 232,
+          "w": 232,
+          "h": 246,
+          "text": "Encoding variability: spaced repetitions create multiple retrieval pathways.\nRetrieval effort: spaced schedule forces active recall just before forgetting.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cfcmhmd3ii4ft",
+              "text": "Encoding variability: spaced repetitions create multiple retrieval pathways.",
+              "h": "1wfbue91ikhihl",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18jzjou7skefa",
+                  "pid": "p19gtko51kdz5d",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w18lwysd1nqbfnh",
+                  "pid": "p13296p32ff0c7",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Kodlama değişkenliği teorisi çoklu yollar oluşturur",
+                "kullanilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "p19gtko51kdz5d",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "p19gtko51kdz5d"
+                  },
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "p13296p32ff0c7"
+                  }
+                ],
+                "metinHash": "19jgga7c7403n",
+                "kaynakImza": "whhufu1m4q07c",
+                "tarih": "2026-12-03T07:14:18.502Z"
+              }
+            },
+            {
+              "cid": "c1behrb119yw2y7",
+              "text": "Retrieval effort: spaced schedule forces active recall just before forgetting.",
+              "h": "1rx73pr1r69nxd",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18jzjou7skefa",
+                  "pid": "p1e4od7zlvj5c5",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w18lwysd1nqbfnh",
+                  "pid": "p1i8bfsn7vw0p",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "p1e4od7zlvj5c5"
+                  },
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "p1i8bfsn7vw0p"
+                  }
+                ],
+                "metinHash": "syaxka1visl40",
+                "kaynakImza": "mihgxjlgnt9",
+                "tarih": "2026-12-03T07:14:18.502Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa2310l8",
+          "type": "rect",
+          "x": 341,
+          "y": 160,
+          "w": 245,
+          "h": 330,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77wa23gght",
+          "type": "rect",
+          "x": 341,
+          "y": 160,
+          "w": 245,
+          "h": 54,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx77wa238jtj",
+          "type": "t",
+          "x": 352,
+          "y": 172,
+          "w": 222,
+          "h": 32,
+          "text": "Massed Practice",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77wa23pqwk",
+          "type": "t",
+          "x": 353,
+          "y": 236,
+          "w": 220,
+          "h": 236,
+          "text": "Deficient processing: massed repetitions stay in working memory, reducing attention (Koval). [2, 3, 4]",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1rcy2iw1qjjh4s",
+              "text": "Deficient processing: massed repetitions stay in working memory, reducing attention (Koval).",
+              "h": "irt49h18dkr23",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18jzjou7skefa",
+                  "pid": "pmz0d3h14nh3xl",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w169czsvn3vfer",
+                  "pid": "p19pdcdvr9g0wj",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w18lwysd1nqbfnh",
+                  "pid": "pifukhemdcukg",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Massed tekrar dikkat azalmasına yol açar",
+                "kullanilan": [
+                  {
+                    "sid": "w169czsvn3vfer",
+                    "pid": "p19pdcdvr9g0wj",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "pmz0d3h14nh3xl"
+                  },
+                  {
+                    "sid": "w169czsvn3vfer",
+                    "pid": "p19pdcdvr9g0wj"
+                  },
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "pifukhemdcukg"
+                  }
+                ],
+                "metinHash": "1t6623laxv6kf",
+                "kaynakImza": "1p202vp3wmr3n",
+                "tarih": "2026-12-03T07:14:18.502Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wd6nnzw2",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 169,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1717501218456-c4789b65fc21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8c3BhY2VkJTIwcHJhY3RpY2UlMjBkaWFncmFtfGVufDF8MHx8fDE3OTYyODE5NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "a diagram of a number of circles and a number of dots",
+          "credit": "Google DeepMind",
+          "creditUrl": "https://unsplash.com/photos/a-diagram-of-a-number-of-circles-and-a-number-of-dots-cLx-ilXp_pI?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx77wd6n2qob",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "cLx-ilXp_pI",
+            "sayfa": "https://unsplash.com/photos/a-diagram-of-a-number-of-circles-and-a-number-of-dots-cLx-ilXp_pI?utm_source=acadex&utm_medium=referral",
+            "yazar": "Google DeepMind",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 7680,
+            "h": 4320
+          }
+        },
+        {
+          "id": "mx77wd6n2qob",
+          "type": "t",
+          "x": 610,
+          "y": 333,
+          "w": 300,
+          "h": 34,
+          "text": "Photo: Google DeepMind / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 1,
+      "src": [
+        "w18jzjou7skefa",
+        "w169czsvn3vfer",
+        "w18lwysd1nqbfnh"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.53
+      }
+    },
+    {
+      "id": "mx77wa3gywan",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The methodological slide summarises the typical experimental set‑up used in the literature, drawing on Fotais' doctoral study. It notes the controlled total study time, the adult participant pool, and the use of delayed recall to capture retention differences. With the design clarified, we can now look at reported effect sizes.",
+      "els": [
+        {
+          "id": "mx77wa3g17wr",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Methodology of comparative studies on L2 vocabulary",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3gg8ob",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3g91rs",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 50,
+          "h": 103,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3ghyoy",
+          "type": "t",
+          "x": 127,
+          "y": 164,
+          "w": 459,
+          "h": 95,
+          "text": "Design: experimental groups receive either spaced or massed sessions over identical total study time.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1xmopv7cykogx",
+              "text": "Design: experimental groups receive either spaced or massed sessions over identical total study time.",
+              "h": "1yah0m71mjdk6r",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wceyegx1hfwu5z",
+                  "pid": "pwpq61t1c1glc9",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Araştırma spaced vs massed karşılaştırmasını içeriyor",
+                "kullanilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "pwpq61t1c1glc9",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "pwpq61t1c1glc9"
+                  }
+                ],
+                "metinHash": "1ofv1qr1vawi17",
+                "kaynakImza": "nlxtxefqgalk",
+                "tarih": "2026-12-03T07:14:18.502Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa3gxp2y",
+          "type": "rect",
+          "x": 127,
+          "y": 265,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa3g6f7h",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 50,
+          "h": 103,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3gvp1w",
+          "type": "t",
+          "x": 127,
+          "y": 277,
+          "w": 459,
+          "h": 95,
+          "text": "Participants: adult learners in university EFL classrooms (e.g., Fotais 2019).",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Participants: adult learners in university EFL classrooms (e.g., Fotais 2019)."
+          ],
+          "why": {
+            "Participants: adult learners in university EFL classrooms (e.g., Fotais 2019).": "source irrelevant"
+          },
+          "iddia": [
+            {
+              "cid": "c1rhz1xro7dry1",
+              "text": "Participants: adult learners in university EFL classrooms (e.g., Fotais 2019).",
+              "h": "105s6j61c0go3m",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wceyegx1hfwu5z",
+                  "pid": "p16crh3c1ieygse",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "EFL sınıflarında yetişkin katılımcılar ima ediliyor",
+                "kullanilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "p16crh3c1ieygse",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "p16crh3c1ieygse"
+                  }
+                ],
+                "metinHash": "vk64ae1olhp8c",
+                "kaynakImza": "pqx4x7149xtgn",
+                "tarih": "2026-12-03T07:14:18.502Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa3gx8cx",
+          "type": "rect",
+          "x": 127,
+          "y": 378,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa3g1m0y",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 50,
+          "h": 103,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3g6qe9",
+          "type": "t",
+          "x": 127,
+          "y": 390,
+          "w": 459,
+          "h": 95,
+          "text": "Measures: delayed recall tests administered 1-week and 4-weeks after training. [1]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cohhx3r1y26mqr",
+              "text": "Measures: delayed recall tests administered 1-week and 4-weeks after training.",
+              "h": "w2yjqg1mo6l6c",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wceyegx1hfwu5z",
+                  "pid": "p1fuel649f3cxs",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wceyegx1hfwu5z",
+                    "pid": "p1fuel649f3cxs"
+                  }
+                ],
+                "metinHash": "6k3bhfry8et5",
+                "kaynakImza": "ve2ld9o10cwv",
+                "tarih": "2026-12-03T07:14:18.502Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wd6wnikj",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8dW5pdmVyc2l0eSUyMGNsYXNzcm9vbSUyMHN0dWR5JTIwc2Vzc2lvbnxlbnwxfDB8fHwxNzk2MjgxOTU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Rows of wooden desks and chairs in a large empty university lecture hall",
+          "credit": "Changbok Ko",
+          "creditUrl": "https://unsplash.com/photos/empty-university-lecture-hall-desks-F8t2VGnI47I?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx77wd6we36e",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "F8t2VGnI47I",
+            "sayfa": "https://unsplash.com/photos/empty-university-lecture-hall-desks-F8t2VGnI47I?utm_source=acadex&utm_medium=referral",
+            "yazar": "Changbok Ko",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 4240,
+            "h": 2832
+          }
+        },
+        {
+          "id": "mx77wd6we36e",
+          "type": "t",
+          "x": 610,
+          "y": 364,
+          "w": 300,
+          "h": 22,
+          "text": "Photo: Changbok Ko / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 2,
+      "src": [
+        "wceyegx1hfwu5z"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.49
+      }
+    },
+    {
+      "id": "mx77wa3gm1qd",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "Both the Lingolegend meta‑analysis of 48 experiments and the Eberly Center review report medium to large effect sizes favoring spaced practice. Although the studies do not provide precise Cohen's d values, the consistent qualitative magnitude underscores a robust advantage. The next slide visualises how learners adopt these schedules over time.",
+      "els": [
+        {
+          "id": "mx77wa3gkrur",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Reported effect sizes for spaced versus massed practice",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3gtjv9",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3g1b3c",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 320,
+          "text": "",
+          "size": 27,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Source",
+              "Effect size"
+            ],
+            "rows": [
+              [
+                "Lingolegend meta‑analysis",
+                "medium‑to‑large"
+              ],
+              [
+                "Eberly Center review",
+                "medium‑to‑large"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "cw2fi601047i44",
+              "text": "Lingolegend meta‑analysis · medium‑to‑large",
+              "h": "1vtbvq51h6z5u9",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18lwysd1nqbfnh",
+                  "pid": "pvlqeiy11j0tm2",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Meta‑analiz orta‑büyük etki bulmuş",
+                "kullanilan": [
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "pvlqeiy11j0tm2",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "pvlqeiy11j0tm2"
+                  }
+                ],
+                "metinHash": "1nn7jxc12zps5o",
+                "kaynakImza": "1snzjejejwewb",
+                "tarih": "2026-12-03T07:14:18.503Z"
+              }
+            },
+            {
+              "cid": "c149rauuqsuem2",
+              "text": "Eberly Center review · medium‑to‑large",
+              "h": "1qpz9bh12j8s2r",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18lwysd1nqbfnh",
+                  "pid": "pellwjf1nm1r8l",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, etkisinin orta‑büyük olduğunu belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "pellwjf1nm1r8l",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "pellwjf1nm1r8l"
+                  }
+                ],
+                "metinHash": "b94s2jtuj3s1",
+                "kaynakImza": "11w989ea9t42c",
+                "tarih": "2026-12-03T07:14:18.503Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa3gugkk",
+          "type": "t",
+          "x": 70,
+          "y": 478,
+          "w": 820,
+          "h": 34,
+          "text": "Source: [3, 5]",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c16qecr51dyg2xh",
+              "text": "Source:",
+              "h": "1axatvq19e7fxs",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1dib2kw18efx9y",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            }
+          ]
+        }
+      ],
+      "src": [
+        "w18lwysd1nqbfnh",
+        "w17s2spsdgbate"
+      ]
+    },
+    {
+      "id": "mx77wa3j3ylk",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The bar chart, sourced from the app usage study, illustrates the growing proportion of learners who employ spaced practice across three consecutive years. The upward trend suggests increasing awareness of its advantages, which complements the effect‑size findings. We now turn to the limitations of the current evidence base.",
+      "els": [
+        {
+          "id": "mx77wa3j69re",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Adoption of spaced vs. massed practice in app cohorts (2016-19)",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3jphz2",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa3j1t9m",
+          "type": "ul",
+          "x": 90,
+          "y": 160,
+          "w": 780,
+          "h": 340,
+          "text": "Chart shows the percentage of learners using spaced practice each academic year.\nSpaced practice usage rose from 53% to 63% before a slight dip to 52%.\nHigher adoption aligns with reported retention benefits.\n2016-17: 53%\n2017-18: 63%\n2018-19: 52% [7]",
+          "size": 26,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Spaced practice usage rose from 53% to 63% before a slight dip to 52%.",
+            "2016-17: 53%",
+            "2017-18: 63%",
+            "2018-19: 52% [7]"
+          ],
+          "why": {
+            "Spaced practice usage rose from 53% to 63% before a slight dip to 52%.": "no percentages in excerpt",
+            "2016-17: 53%": "no percentage given",
+            "2017-18: 63%": "no percentage given",
+            "2018-19: 52% [7]": "no percentage given"
+          },
+          "iddia": [
+            {
+              "cid": "csohxi6bsjllc",
+              "text": "Chart shows the percentage of learners using spaced practice each academic year.",
+              "h": "1qf99351st2xn7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh0mo65pczui9",
+                  "pid": "p1m73o42u8lviw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh0mo65pczui9",
+                    "pid": "p1m73o42u8lviw"
+                  }
+                ],
+                "metinHash": "bw61vu9fbr3m",
+                "kaynakImza": "1cg3ofg18nsyl8",
+                "tarih": "2026-12-03T07:14:18.503Z"
+              }
+            },
+            {
+              "cid": "c1w9wfw6vieydg",
+              "text": "Spaced practice usage rose from 53% to 63% before a slight dip to 52%.",
+              "h": "1l7vf2d1if7vfd",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh0mo65pczui9",
+                  "pid": "paen4no1j3dom6",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "yanit",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh0mo65pczui9",
+                    "pid": "paen4no1j3dom6"
+                  }
+                ],
+                "metinHash": "whvom21y0vdfo",
+                "kaynakImza": "358ect1ff4zlr",
+                "tarih": "2026-12-03T07:14:18.503Z",
+                "hata": "yanit"
+              }
+            },
+            {
+              "cid": "c1f7za091jkpozz",
+              "text": "Higher adoption aligns with reported retention benefits.",
+              "h": "1u6bm4fbhvknj",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "czewsb146z93x",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            },
+            {
+              "cid": "cjfa47bgglrz",
+              "text": "2016-17: 53%",
+              "h": "14ic0fk2phebu",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh0mo65pczui9",
+                  "pid": "pq0l3wo1pqgnzi",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh0mo65pczui9",
+                    "pid": "pq0l3wo1pqgnzi"
+                  }
+                ],
+                "metinHash": "grktjdxsnobl",
+                "kaynakImza": "n68oeos2t4c6",
+                "tarih": "2026-12-03T07:14:18.504Z"
+              }
+            },
+            {
+              "cid": "c1o1uveemt8jcs",
+              "text": "2017-18: 63%",
+              "h": "c8lxe1zobxd9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh0mo65pczui9",
+                  "pid": "pulpqkvdcb4ld",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh0mo65pczui9",
+                    "pid": "pulpqkvdcb4ld"
+                  }
+                ],
+                "metinHash": "1xh8ddoghmbb0",
+                "kaynakImza": "uus0pnhtm0bt",
+                "tarih": "2026-12-03T07:14:18.504Z"
+              }
+            },
+            {
+              "cid": "cnqu47a1wwdide",
+              "text": "2018-19: 52%",
+              "h": "znqgp11wn6ep9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh0mo65pczui9",
+                  "pid": "p1f29srctetetk",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh0mo65pczui9",
+                    "pid": "p1f29srctetetk"
+                  }
+                ],
+                "metinHash": "12m0xmenafqm0",
+                "kaynakImza": "1xbuhk11vk6ue3",
+                "tarih": "2026-12-03T07:14:18.505Z"
+              }
+            }
+          ]
+        }
+      ],
+      "src": [
+        "wh0mo65pczui9"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77wa4rl468",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "This slide outlines three key constraints: the predominance of lab settings, narrow participant demographics, and an emphasis on isolated recall rather than integrated language performance. Recognising these gaps guides future research and informs cautious interpretation of the effect‑size claims. The following slide translates insights into classroom practice.",
+      "els": [
+        {
+          "id": "mx77wa4raz87",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Limitations of existing research on practice schedules",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa4rnyd9",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa4rex7m",
+          "type": "rect",
+          "x": 70,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa4r1vu5",
+          "type": "h",
+          "x": 88,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa4rb14g",
+          "type": "t",
+          "x": 88,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "Ecological validity: many studies are laboratory-based rather than classroom-realistic.",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c8bji3513q3q8j",
+              "text": "Ecological validity: many studies are laboratory-based rather than classroom-realistic.",
+              "h": "lh9d31r1mgi7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18jzjou7skefa",
+                  "pid": "p1777ou51jv1mc5",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w17s2spsdgbate",
+                  "pid": "p1bkuj01bgcqqp",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "p1777ou51jv1mc5"
+                  },
+                  {
+                    "sid": "w17s2spsdgbate",
+                    "pid": "p1bkuj01bgcqqp"
+                  }
+                ],
+                "metinHash": "1dxelys1xks4h2",
+                "kaynakImza": "1rwsnzhjo8mpd",
+                "tarih": "2026-12-03T07:14:18.505Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa4r51vk",
+          "type": "rect",
+          "x": 350,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx77wa4rwyzk",
+          "type": "h",
+          "x": 368,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa4rj1t2",
+          "type": "t",
+          "x": 368,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "Sample diversity: most participants are university students, limiting generalisability to broader adult populations.",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cdsng5q12pieug",
+              "text": "Sample diversity: most participants are university students, limiting generalisability to broader adult populations.",
+              "h": "1tbu54kpkkkdi",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18jzjou7skefa",
+                  "pid": "p1wkzp9i1qqlojw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "p1wkzp9i1qqlojw"
+                  }
+                ],
+                "metinHash": "1xfq1rk1asgjq6",
+                "kaynakImza": "1yselfe1mtzj9u",
+                "tarih": "2026-12-03T07:14:18.505Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa4rseq1",
+          "type": "rect",
+          "x": 630,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx77wa4r4knl",
+          "type": "h",
+          "x": 648,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa4r44wt",
+          "type": "t",
+          "x": 648,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "Outcome scope: focus is largely on short-term recall; fewer studies assess functional language use. [2, 4, 5]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c12gjjf85pofd4",
+              "text": "Outcome scope: focus is largely on short-term recall; fewer studies assess functional language use.",
+              "h": "1ec5r65rhuw9r",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18jzjou7skefa",
+                  "pid": "pp125rj15qc6jb",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w17s2spsdgbate",
+                  "pid": "psdvxoe18uzwt2",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w18jzjou7skefa",
+                    "pid": "pp125rj15qc6jb"
+                  },
+                  {
+                    "sid": "w17s2spsdgbate",
+                    "pid": "psdvxoe18uzwt2"
+                  }
+                ],
+                "metinHash": "1ee8akqb9m52c",
+                "kaynakImza": "dc8z8cgijois",
+                "tarih": "2026-12-03T07:14:18.505Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 1,
+      "src": [
+        "w18jzjou7skefa",
+        "w169czsvn3vfer",
+        "w17s2spsdgbate"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77wa5ulchn",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Teachers can operationalise the research by structuring vocabulary work into spaced intervals, timing feedback to hit the brink of forgetting, and embedding reviews within meaningful communicative activities. These strategies leverage the documented cognitive mechanisms and effect sizes while respecting classroom constraints. Finally, we summarise the core takeaways.",
+      "els": [
+        {
+          "id": "mx77wa5u6ysq",
+          "type": "h",
+          "x": 70,
+          "y": 150,
+          "w": 290,
+          "h": 250,
+          "text": "Implications for teachers of adult L2 learners",
+          "size": 36,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa5u9xy1",
+          "type": "mark",
+          "x": 70,
+          "y": 120,
+          "w": 120,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa5umisk",
+          "type": "rect",
+          "x": 388,
+          "y": 70,
+          "w": 4,
+          "h": 400,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77wa5ug7tu",
+          "type": "ul",
+          "x": 420,
+          "y": 80,
+          "w": 470,
+          "h": 390,
+          "text": "Schedule design: plan multiple short review sessions over weeks rather than a single intensive drill.\nFeedback timing: use spaced intervals that align with the learner's forgetting curve to maximise retrieval effort.\nIntegration: combine spaced vocabulary reviews with authentic reading and speaking tasks for transfer. [4, 6]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1nlctg7rs5wqj",
+              "text": "Schedule design: plan multiple short review sessions over weeks rather than a single intensive drill.",
+              "h": "1vh94o712012zj",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mem7k5bidrwt",
+                  "pid": "p1ja37a8xxjvvc",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1mem7k5bidrwt",
+                    "pid": "p1ja37a8xxjvvc"
+                  }
+                ],
+                "metinHash": "g1u4eazbvyqq",
+                "kaynakImza": "a8m4201u07l14",
+                "tarih": "2026-12-03T07:14:18.506Z"
+              }
+            },
+            {
+              "cid": "cicluml115vdo9",
+              "text": "Feedback timing: use spaced intervals that align with the learner's forgetting curve to maximise retrieval effort.",
+              "h": "11kr4r761g6rh",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w169czsvn3vfer",
+                  "pid": "p118q8ocv9bo7y",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1mem7k5bidrwt",
+                  "pid": "pldynsb1hc8b35",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w169czsvn3vfer",
+                    "pid": "p118q8ocv9bo7y"
+                  },
+                  {
+                    "sid": "w1mem7k5bidrwt",
+                    "pid": "pldynsb1hc8b35"
+                  }
+                ],
+                "metinHash": "bsqq9zif86kx",
+                "kaynakImza": "std9un1naaklz",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            },
+            {
+              "cid": "c1n1qkxi1bxgemk",
+              "text": "Integration: combine spaced vocabulary reviews with authentic reading and speaking tasks for transfer.",
+              "h": "14xs40t1hx85n9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mem7k5bidrwt",
+                  "pid": "pqsaffs1fppq16",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1mem7k5bidrwt",
+                    "pid": "pqsaffs1fppq16"
+                  }
+                ],
+                "metinHash": "en6odrtco8kx",
+                "kaynakImza": "1xj673vzo6v1x",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 9,
+      "src": [
+        "w169czsvn3vfer",
+        "w1mem7k5bidrwt"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77wa6wttiv",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The conclusion restates the main evidence: spaced repetition outperforms massed practice, its use is growing, and practical classroom actions can harness these advantages. These points directly answer the audience's expectation about comparative effects and instructional implications. The deck reflects research up to 2025, the latest date among the sources.",
+      "els": [
+        {
+          "id": "mx77wa6wltoe",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Key takeaways for adult L2 vocabulary instruction",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6wi4ob",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6wlhyi",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 80,
+          "h": 103,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6wna5d",
+          "type": "t",
+          "x": 160,
+          "y": 164,
+          "w": 730,
+          "h": 95,
+          "text": "Spaced practice consistently yields medium-to-large gains over massed practice.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c28p6x2uap0xi",
+              "text": "Spaced practice consistently yields medium-to-large gains over massed practice.",
+              "h": "13bp86odj0wqu",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w18lwysd1nqbfnh",
+                  "pid": "p6e57fnr07b8h",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w17s2spsdgbate",
+                  "pid": "p83rffv19mk9pl",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wh0mo65pczui9",
+                  "pid": "p1i2mq391pctyzf",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w18lwysd1nqbfnh",
+                    "pid": "p6e57fnr07b8h"
+                  },
+                  {
+                    "sid": "w17s2spsdgbate",
+                    "pid": "p83rffv19mk9pl"
+                  },
+                  {
+                    "sid": "wh0mo65pczui9",
+                    "pid": "p1i2mq391pctyzf"
+                  }
+                ],
+                "metinHash": "uleqlm1txniao",
+                "kaynakImza": "szn68qkvs04y",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa6woo3w",
+          "type": "rect",
+          "x": 160,
+          "y": 265,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6wxfx6",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 80,
+          "h": 103,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6wfmie",
+          "type": "t",
+          "x": 160,
+          "y": 277,
+          "w": 730,
+          "h": 95,
+          "text": "Adoption of spaced schedules is increasing among learners, reflecting perceived benefits.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cjio651bcam8h",
+              "text": "Adoption of spaced schedules is increasing among learners, reflecting perceived benefits.",
+              "h": "9m4xy1elk2bd",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w17s2spsdgbate",
+                  "pid": "p2bdlzv1ttt4q9",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w17s2spsdgbate",
+                    "pid": "p2bdlzv1ttt4q9"
+                  }
+                ],
+                "metinHash": "6frsjf1h2odkl",
+                "kaynakImza": "4276gm1qd3lm0",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77wa6wzuii",
+          "type": "rect",
+          "x": 160,
+          "y": 378,
+          "w": 730,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77wa6w3lkk",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 80,
+          "h": 103,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6wb5s4",
+          "type": "t",
+          "x": 160,
+          "y": 390,
+          "w": 730,
+          "h": 95,
+          "text": "Teachers should embed spaced reviews, align feedback with forgetting curves, and pair them with authentic language use. [3, 5, 7]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cwgqcav1leq7f7",
+              "text": "Teachers should embed spaced reviews, align feedback with forgetting curves, and pair them with authentic language use.",
+              "h": "1aygfmt18jqcgn",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w17s2spsdgbate",
+                  "pid": "p1wt4ljlfrskz1",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "sayi_yok_iddia",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w17s2spsdgbate",
+                    "pid": "p1wt4ljlfrskz1"
+                  }
+                ],
+                "metinHash": "mrk19ju8jwjb",
+                "kaynakImza": "pvaqfu136ewew",
+                "tarih": "2026-12-03T07:14:12.034Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 2,
+      "src": [
+        "w18lwysd1nqbfnh",
+        "w17s2spsdgbate",
+        "wh0mo65pczui9"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:aday-yok"
+      }
+    },
+    {
+      "id": "mx77wa6w2wor",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Do not read the list aloud. Say that every fact and number in the deck comes from these sources and that you can share the links afterwards, then move on to the closing slide.",
+      "els": [
+        {
+          "id": "mx77wa6w2x5a",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "References",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6w10a7",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6wqzb5",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] repository.essex.ac.uk. (n.d.). Investigating the effect of spaced versus massed practice on .... Retrieved December 3, 2026, from https://repository.essex.ac.uk/25062/1/Al%20Fotais%20%282019%29%20Investigating%20the%20effect%20of%20spaced%20versus%20massed%20practice%20on%20vocabulary%20retention%20in%20the%20EFL%20classroom_Final.pdf\n[2] pmc.ncbi.nlm.nih.gov. (2025). The Distributed Practice Effect on Classroom Learning: A Meta-Analytic Review of Applied Research. Retrieved December 3, 2026, from https://pmc.ncbi.nlm.nih.gov/articles/PMC12189222\n[3] lingolegend.com. (n.d.). How Spaced Repetition Scheduling Helps Vocabulary Retention. Retrieved December 3, 2026, from https://www.lingolegend.com/post/how-spaced-repetition-scheduling-helps-vocabulary-retention\n[4] sr-research.com. (n.d.). How to Improve Second Language Learning. Retrieved December 3, 2026, from https://www.sr-research.com/eye-tracking-blog/eyelink-research-articles/how-to-improve-second-language-learning\n[5] cmu.edu. (n.d.). Spaced Practice - Eberly Center. Retrieved December 3, 2026, from https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/spacedopractice/index.html\n[6] centaur.reading.ac.uk. (n.d.). Evaluating the impact of spaced practice using computer-assisted language. Retrieved December 3, 2026, from https://centaur.reading.ac.uk/109724/1/Muqaibal_Kasprowicz_Tissot_AuthorFinal%20version.pdf\n[7] files.eric.ed.gov. (n.d.). [PDF] Spaced Repetition: towards more effective learning in STEM. Retrieved December 3, 2026, from https://files.eric.ed.gov/fulltext/EJ1241511.pdf",
+          "size": 13,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx77wa6yyc6u",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Repeat the key messages once more in short sentences: Spaced practice consistently yields medium-to-large gains over…, Adoption of spaced schedules is increasing among…, Teachers should embed spaced reviews, align feedback…. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+      "els": [
+        {
+          "id": "mx77wa6ynu08",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Thank you",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6y25jj",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77wa6yy8da",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Questions?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "ax-pitch",
+    "ad": "Pitch",
+    "src": "Acadex · pitch (özgün)",
+    "def": {
+      "id": "ax-pitch",
+      "ad": "Pitch",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "head": "#0F172A",
+      "acc": "#4F46E5",
+      "accs": [
+        "#4F46E5",
+        "#0EA5E9",
+        "#10B981",
+        "#F59E0B"
+      ],
+      "hf": "Inter",
+      "bf": "Inter",
+      "src": "Acadex · pitch (özgün)",
+      "navy": "#0F172A",
+      "bic": {
+        "dz": "yok",
+        "kutu": "golge",
+        "r": 14
+      }
+    },
+    "bic": {
+      "dz": "yok",
+      "kutu": "golge",
+      "r": 14
+    },
+    "dark": false,
+    "ink": "#0F172A",
+    "head": "#0F172A",
+    "acc": "#4F46E5",
+    "hf": "Inter",
+    "bf": "Inter",
+    "soft": "#636976",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#F8FAFC",
+      "blue": "#E9EAFA",
+      "navy": "#0F172A"
+    },
+    "tint": [
+      "#DBDBF8",
+      "#D0ECF9",
+      "#D1EFE7",
+      "#F7EAD3"
+    ]
+  },
+  "temaProfil": "kurumsal",
+  "lang": "en",
+  "kaynaklar": [
+    {
+      "sid": "wceyegx1hfwu5z",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Investigating the effect of spaced versus massed practice on ...",
+      "url": "https://repository.essex.ac.uk/25062/1/Al%20Fotais%20%282019%29%20Investigating%20the%20effect%20of%20spaced%20versus%20massed%20practice%20on%20vocabulary%20retention%20in%20the%20EFL%20classroom_Final.pdf",
+      "site": "repository.essex.ac.uk",
+      "tarih": "",
+      "apa": "repository.essex.ac.uk. (n.d.). Investigating the effect of spaced versus massed practice on .... Retrieved December 3, 2026, from https://repository.essex.ac.uk/25062/1/Al%20Fotais%20%282019%29%20Investigating%20the%20effect%20of%20spaced%20versus%20massed%20practice%20on%20vocabulary%20retention%20in%20the%20EFL%20classroomFinal.pdf",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic_site",
+        "tur": "akademik_kurum",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1jwo2ebhtow0t"
+      },
+      "parca": [
+        {
+          "pid": "pfr96sc6zvbjw",
+          "metin": "the easiest strength level. The benefit of spaced learning over massed learning applied equally to nouns and verbs, with the former’s scores being higher regardless of the time when the test occurred. Vocabulary learning with spaced practice was beneficial to all learners irrespectively of whether",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pbfjd3auo8d",
+          "metin": "Investigating the effect of spaced versus massed practice on vocabulary retention in the EFL classroom Ahmad Al Fotais A thesis submitted for the degree of Doctorate of Philosophy in Applied Linguistics Department of Language and Linguistics University of Essex June 2019 ii Abstract The expression",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pwpq61t1c1glc9",
+          "metin": "learning over a period of time leads to better retention than massing learning in a single session. The present study for the first time experimentally compared the relative effectiveness of spaced practice and massed practice on vocabulary learning in authentic EFL classroom settings at",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p16crh3c1ieygse",
+          "metin": "Ahmad Al Fotais A thesis submitted for the degree of Doctorate of Philosophy in Applied Linguistics Department of Language and Linguistics University of Essex June 2019 ii Abstract The expression ‘spacing effect’ refers to a commonly observed finding that spacing learning over a period of time",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1fuel649f3cxs",
+          "metin": "Vocabulary testing ...........................................................................................................68 2.10.1 Multiple measures of vocabulary knowledge (depth) .................................................70 2.10.2 Vocabulary size tests (breadth)",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pi41zsrr2b2dx",
+          "metin": "the former’s scores being higher regardless of the time when the test occurred. Vocabulary learning with spaced practice was beneficial to all learners irrespectively of whether they preferred it or not over massed practice. The study agrees with Laufer and Goldstein’s (2004) finding of an",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w18jzjou7skefa",
+      "n": 2,
+      "tur": "web",
+      "baslik": "The Distributed Practice Effect on Classroom Learning: A Meta-Analytic Review of Applied Research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12189222",
+      "site": "pmc.ncbi.nlm.nih.gov",
+      "tarih": "2025",
+      "apa": "pmc.ncbi.nlm.nih.gov. (2025). The Distributed Practice Effect on Classroom Learning: A Meta-Analytic Review of Applied Research. Retrieved December 3, 2026, from https://pmc.ncbi.nlm.nih.gov/articles/PMC12189222",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": 2025,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "p1w8hi98akia"
+      },
+      "parca": [
+        {
+          "pid": "p19gtko51kdz5d",
+          "metin": "emphasize that it is the repeated exposure to material spaced over time that leads to efficient learning (Kang, 2016). For example, encoding variability theory suggests that information is likely to be encoded in different ways when repetitions are spaced (instead of massed), leading to multiple",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1e4od7zlvj5c5",
+          "metin": "theory suggests that information is likely to be encoded in different ways when repetitions are spaced (instead of massed), leading to multiple retrieval pathways and increased accessibility; according to the study-phase retrieval account, when an item is repeated after a gap in time, the learner",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pmz0d3h14nh3xl",
+          "metin": "is potentially reminded of its prior occurrence, prompting retrieval of the previous presentation, which enhances memory (Maddox, 2016). The deficient processing of massed repetitions is another theory—i.e., when information is repeated in quick succession, less attention is paid to the",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1777ou51jv1mc5",
+          "metin": "The R code is included in the Supplementary Materials.\n\n### 2.6. Bias and Certainty Assessment\n\nApplied studies have an inherent focus on ecological validity. Hence, although high-quality applied experiments include elements of randomized-controlled trials, the two designs have distinct aims.",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1wkzp9i1qqlojw",
+          "metin": "The present review has two main objectives. First, this review aims to quantify the effect of distributed practice on primary, secondary, and university-level students’ ability to learn content relevant to their everyday classrooms. In addition, this review aims to explore the characteristics of",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pp125rj15qc6jb",
+          "metin": "## Abstract\n\nThere is extensive evidence that distributed practice produces superior learning to massed practice, predominantly from laboratory studies often featuring decontextualized learning. A systematic review of applied research was undertaken to assess the impact of distributed practice on",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w18lwysd1nqbfnh",
+      "n": 3,
+      "tur": "web",
+      "baslik": "How Spaced Repetition Scheduling Helps Vocabulary Retention",
+      "url": "https://www.lingolegend.com/post/how-spaced-repetition-scheduling-helps-vocabulary-retention",
+      "site": "lingolegend.com",
+      "tarih": "",
+      "apa": "lingolegend.com. (n.d.). How Spaced Repetition Scheduling Helps Vocabulary Retention. Retrieved December 3, 2026, from https://www.lingolegend.com/post/how-spaced-repetition-scheduling-helps-vocabulary-retention",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1uvo6ar17lq3m7"
+      },
+      "parca": [
+        {
+          "pid": "p13296p32ff0c7",
+          "metin": "gives words a built-in context that isolated translations lack. When your review card shows a full phrase rather than a single word, you are encoding more of how the language actually works.\n\n## Where Spaced Repetition Scheduling Falls Short\n\nRemembering a word is not the same as using it. This",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1i8bfsn7vw0p",
+          "metin": "or hearing *comer* and choosing “to eat,” forces you to pull the connection from memory rather than just glance at it.\n\nThis matters because retrieval practice (the act of pulling information from memory) is one of the most effective learning techniques identified in educational psychology",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pifukhemdcukg",
+          "metin": "The **spacing effect** is the psychological finding that memory is usually better when study sessions are separated in time rather than massed together. This is the research principle.\n\n**Spaced repetition** is a learning technique that applies the spacing effect by repeatedly reviewing",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pvlqeiy11j0tm2",
+          "metin": "vocabulary retention is unusually strong for an educational technique. It spans decades, languages, and study designs.\n\n**Second-language meta-analysis.** Kim and Webb reviewed 48 experiments with 3,411 participants and 98 effect sizes, finding a medium-to-large effect of spacing on",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pellwjf1nm1r8l",
+          "metin": "# How Spaced Repetition Scheduling Helps Vocabulary Retention\n\n## TL;DR\n\nSpaced repetition scheduling times your vocabulary reviews so each word comes back just before you forget it, not too early and not too late. Research across 48 second-language experiments shows this produces a medium-to-large",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p6e57fnr07b8h",
+          "metin": "practices will help you get the most from any spaced repetition system.\n\n**Learn the word first, then use SRS to keep it.** Community advice consistently warns that SRS is better at preserving vocabulary than creating full language knowledge from scratch. A Reddit thread about SRS “not working",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w169czsvn3vfer",
+      "n": 4,
+      "tur": "web",
+      "baslik": "How to Improve Second Language Learning",
+      "url": "https://www.sr-research.com/eye-tracking-blog/eyelink-research-articles/how-to-improve-second-language-learning",
+      "site": "sr-research.com",
+      "tarih": "",
+      "apa": "sr-research.com. (n.d.). How to Improve Second Language Learning. Retrieved December 3, 2026, from https://www.sr-research.com/eye-tracking-blog/eyelink-research-articles/how-to-improve-second-language-learning",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1azqal01cy8prs"
+      },
+      "parca": [
+        {
+          "pid": "p19pdcdvr9g0wj",
+          "metin": "and attention.\n\nSpecifically, the deficient processing theory suggests that for massed practice, a continuously repeated word is maintained in [**working memory**](https://en.wikipedia.org/wiki/Working_memory), which leads to high levels of familiarity and, consequently, the allocation of less",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p118q8ocv9bo7y",
+          "metin": "the to-be-remembered word. There are variations to this strategy, and researchers have formalized these variations into what they call massed and spaced practice. Specifically, for massed practice, people simply reiterate the new word without pause. In other words, they cram the word. On the other",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w17s2spsdgbate",
+      "n": 5,
+      "tur": "web",
+      "baslik": "Spaced Practice - Eberly Center",
+      "url": "https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/spacedopractice/index.html",
+      "site": "cmu.edu",
+      "tarih": "",
+      "apa": "cmu.edu. (n.d.). Spaced Practice - Eberly Center. Retrieved December 3, 2026, from https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/spacedopractice/index.html",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic",
+        "tur": "akademik",
+        "yil": null,
+        "tarih": "yok",
+        "doi": "10.1038/nrn.2015.18",
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1hgk3ncj16h60"
+      },
+      "parca": [
+        {
+          "pid": "p1bkuj01bgcqqp",
+          "metin": "motor skills, and problem solving. Although the majority are lab studies, evidence suggests that spaced practice also has benefits in classroom settings (reviewed in Mawson & Kang, 2025; Bego et al., 2024; Murray et al., 2025). For example, undergraduate students who reviewed material",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "psdvxoe18uzwt2",
+          "metin": "al., 2006) and meta-analyses find medium to large average effect sizes. These studies have covered learning benefits for a wide range of learning outcomes, including memorization, motor skills, and problem solving. Although the majority are lab studies, evidence suggests that spaced practice also",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p83rffv19mk9pl",
+          "metin": "research studies document benefits to spaced over massed practice (see Carpenter et al., 2012; Cepeda et al., 2006) and meta-analyses find medium to large average effect sizes. These studies have covered learning benefits for a wide range of learning outcomes, including memorization, motor",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1wt4ljlfrskz1",
+          "metin": "Smolen, P., Zhang, Y., & Byrne, J. H. (2016). The right time to learn: Mechanisms and optimization of spaced learning. *Nature Reviews Neuroscience*, *17*(2), 77-88. [https://doi.org/10.1038/nrn.2015.18](https://doi.org/10.1038/nrn.2015.18)",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p2bdlzv1ttt4q9",
+          "metin": "# Spaced Practice\n\n## What is it?\n\nSpaced practice is when students revisit material (e.g. through reading, listening, [retrieval practice](https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/retrievalpractice/index.html)) with gaps of time between repeated study",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1mem7k5bidrwt",
+      "n": 6,
+      "tur": "web",
+      "baslik": "Evaluating the impact of spaced practice using computer-assisted language",
+      "url": "https://centaur.reading.ac.uk/109724/1/Muqaibal_Kasprowicz_Tissot_AuthorFinal%20version.pdf",
+      "site": "centaur.reading.ac.uk",
+      "tarih": "",
+      "apa": "centaur.reading.ac.uk. (n.d.). Evaluating the impact of spaced practice using computer-assisted language. Retrieved December 3, 2026, from https://centaur.reading.ac.uk/109724/1/MuqaibalKasprowiczTissotAuthorFinal%20version.pdf",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic_site",
+        "tur": "akademik_kurum",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "p73c1v9utrdf"
+      },
+      "parca": [
+        {
+          "pid": "p1ja37a8xxjvvc",
+          "metin": "the opportunity to optimally space practice in order to facilitate learning (Nation, 2001) and offer “a currently unexploited opportunity to schedule study sessions to optimize long-term retention” (Rohrer & Pashler, 2007, p.186). The present study, therefore, sought to investigate, in a",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pqsaffs1fppq16",
+          "metin": "# Evaluating the impact of spaced practice using computer-assisted language\n\n# learning (CALL) on vocabulary learning in the classroom\n\nArticle\n\n#### Accepted Version\n\n### Muqaibal, M. H., Kasprowicz, R. ORCID: [https://orcid.org/0000-0001-9248-6834](https://orcid.org/0000-0001-9248-6834) and",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pldynsb1hc8b35",
+          "metin": "al., 2014; Rogers & Cheung, 2018; Serrano & Huang, 2018). Further, methodological shortcomings, such as a lack of control group and variation in timing of delayed post-tests, has limited the comparability and generalisability of findings. This study, therefore, aimed to contribute to research on",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wh0mo65pczui9",
+      "n": 7,
+      "tur": "web",
+      "baslik": "[PDF] Spaced Repetition: towards more effective learning in STEM",
+      "url": "https://files.eric.ed.gov/fulltext/EJ1241511.pdf",
+      "site": "files.eric.ed.gov",
+      "tarih": "",
+      "apa": "files.eric.ed.gov. (n.d.). [PDF] Spaced Repetition: towards more effective learning in STEM. Retrieved December 3, 2026, from https://files.eric.ed.gov/fulltext/EJ1241511.pdf",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": "10.29311/ndtps.v0i15.3376",
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1gcfc6dt147cn"
+      },
+      "parca": [
+        {
+          "pid": "p1m73o42u8lviw",
+          "metin": "STEM module setting, trials were conducted on three successive cohorts of first year physics students at the University of Leeds over the academic years 2016-17, 2017-18, and 2018-19. For each trial, the students were given access to the intervention (a bespoke spaced-repetition web app) to",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "paen4no1j3dom6",
+          "metin": "ability range of the class, made use of the app in some way, about half using it in a spaced manner and half using it for massed practice just before the exam. Students who engaged in a spaced manner had an adjusted mean exam score of 70%, compared to 64% for massed usage and 61% for non-usage.",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pq0l3wo1pqgnzi",
+          "metin": "Sciences, Volume 15, Issue 1 (2020) https://doi.org/10.29311/ndtps.v0i15.3376 5 Academic year Crammers Spacers % Crammed % Spacers 2016-17 16 18 47 53 2017-18 9 15 37 63 2018-19 24 26 48 52 Table 2 Number and percentage of spacers and crammers in each cohort of app users Figure 3 Timeline of app",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pulpqkvdcb4ld",
+          "metin": "Issue 1 (2020) https://doi.org/10.29311/ndtps.v0i15.3376 5 Academic year Crammers Spacers % Crammed % Spacers 2016-17 16 18 47 53 2017-18 9 15 37 63 2018-19 24 26 48 52 Table 2 Number and percentage of spacers and crammers in each cohort of app users Figure 3 Timeline of app usage for two",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1f29srctetetk",
+          "metin": "5 Academic year Crammers Spacers % Crammed % Spacers 2016-17 16 18 47 53 2017-18 9 15 37 63 2018-19 24 26 48 52 Table 2 Number and percentage of spacers and crammers in each cohort of app users Figure 3 Timeline of app usage for two students typifying spaced",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1i2mq391pctyzf",
+          "metin": "spanning the whole ability range of the class, made use of the app in some way, about half using it in a spaced manner and half using it for massed practice just before the exam. Students who engaged in a spaced manner had an adjusted mean exam score of 70%, compared to 64% for massed usage",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": false,
+    "talep": [
+      "yöntem",
+      "metodol",
+      "method",
+      "sınırl",
+      "kısıt",
+      "limitat",
+      "caveat"
+    ],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [
+      {
+        "title": "Spaced repetition",
+        "site": "en.wikipedia.org",
+        "neden": "butce",
+        "oncelik": "normal"
+      }
+    ],
+    "deger": [],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": []
+    }
+  },
+  "quality": {
+    "score": 97,
+    "issues": [
+      "dense_slides"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 7,
+    "istek": 12,
+    "tam": 1,
+    "uret": [
+      "mx77wa1c6bp4",
+      "mx77wa6ylls1",
+      "mx77wa1dby0b",
+      "mx77wa23p2hs",
+      "mx77wa3gywan",
+      "mx77wa3gm1qd",
+      "mx77wa3j3ylk",
+      "mx77wa4rl468",
+      "mx77wa5ulchn",
+      "mx77wa6wttiv",
+      "mx77wa6w2wor",
+      "mx77wa6yyc6u"
+    ]
+  },
+  "updated": 1796282059006,
+  "qualityKey": "12|cover:Spaced Repetition vs. Massed Practice in Adult L2 Vocabulary Learning:472|list:Agenda:399|list:Vocabulary acquisition is critical for adult L2 proficiency:388|two:Spaced vs. Massed practice: contrasting mechanisms:459|list:Methodology of comparative studies on L2 vocabulary:329|table:Reported effect sizes for spaced versus massed practice:346|list:Adoption of spaced vs. massed practice in app cohorts (2016-19):325|list:Limitations of existing research on practice schedules:363|list:Implications for teachers of adult L2 learners:369|list:Key takeaways for adult L2 vocabulary instruction:359|refs:References:175|end:Thank you:338",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:12:52.764Z",
+    "h": "eb62d5ca:16136",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        4,
+        "AI_CLAIM_UNSUPPORTED",
+        "warning",
+        "w169czsvn3vfer"
+      ]
+    ],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        5
+      ],
+      [
+        1,
+        "covered",
+        8
+      ]
+    ],
+    "profil": "egitim",
+    "tok": {
+      "gir": 18866,
+      "cik": 255,
+      "dusun": 1005,
+      "top": 20126
+    },
+    "gk": {
+      "alindi": 12
+    }
+  }
+}

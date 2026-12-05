@@ -31,11 +31,13 @@
       {
         b: 'Neden sayım değil de örneklem?', terim: [['sayım', 'census'], ['örneklem', 'sample'], ['hedef anakütle', 'target population']],
         t: '<p>İyi bir örneklem, anakütleyi <b>temsil eder</b>. Sayım (census) anakütlenin tamamını inceler; ama çoğu zaman örneklem daha akıllıcadır:</p><ul><li><b>Maliyet:</b> ülkedeki tüm üniversite öğrencilerine ulaşmak çok pahalıdır.</li><li><b>Zaman:</b> 20 milyon aileye ulaşmak yerine rastgele aileler hızlı bilgi verir.</li><li><b>Doğruluk:</b> küçük veri setinde kayıt ve kopyalama hataları daha kolay kontrol edilir.</li><li><b>Sonsuz ya da yıkıcı anakütle:</b> bir gölün pH’ını ölçmek için gölün tamamını alamayız.</li></ul>',
+        en: '<p>A good sample <b>represents</b> its population. A census examines every member, but sampling is often preferable:</p><ul><li><b>Cost:</b> reaching every university student in a country would be expensive.</li><li><b>Time:</b> randomly selected households provide information faster than surveying 20 million households.</li><li><b>Accuracy:</b> recording and transcription errors can be easier to detect in a smaller dataset.</li><li><b>Infinite or destructive population:</b> measuring a lake’s pH does not require collecting the entire lake.</li></ul>',
         v: function () { return V.kart([{ ic: '💰', b: 'Maliyet', en: 'cost' }, { ic: '⏱️', b: 'Zaman', en: 'timeliness' }, { ic: '🎯', b: 'Doğruluk', en: 'accuracy' }, { ic: '🌊', b: 'Sonsuz anakütle', en: 'infinite population' }]); }
       },
       {
         b: 'Temsili örneklem', terim: [['temsili örneklem', 'representative sample']],
         t: '<p>Bir fabrikada 10.000 işçi var: %70’i erkek, %15’i 56 yaşın üstünde. 200 kişilik bir örneklem anakütlenin bu dengesini yansıtmalı.</p><p>Yaklaşık <b>140 erkek</b> (200 × 0,70) ve <b>30 kişi 56 yaş üstü</b> (200 × 0,15) beklenir. Örneklemin değeri, sonuçların genelleneceği hedef anakütleyi ne kadar iyi temsil ettiğine bağlıdır.</p>',
+        en: '<p>A factory has 10,000 workers: 70% are men and 15% are over age 56. A sample of 200 should reflect these population proportions.</p><p>We would expect about <b>140 men</b> (200 × 0.70) and <b>30 people over 56</b> (200 × 0.15). A sample’s usefulness depends on how well it represents the target population to which conclusions will be generalized.</p>',
         v: function () {
           var s = '', xs = V.sc(0, 100, 150, 520);
           [['Anakütle (10.000)', 70, 15], ['Örneklem (200)', 70, 15]].forEach(function (r, i) {
@@ -50,6 +52,7 @@
       {
         b: 'Basit rastgele örnekleme', terim: [['basit rastgele örnekleme', 'simple random sampling']],
         t: '<p>Belirli büyüklükteki <b>her olası örneklemin seçilme olasılığı eşittir</b>.</p><p>Beş şehirden (A, B, C, D, E) iki şehir seçilecekse C(5, 2) = <b>10</b> farklı örneklem vardır; her birinin seçilme olasılığı <b>0,10</b> olmalıdır. Pratikte elemanlar tek tek, yerine koymadan seçilir.</p>',
+        en: '<p>In simple random sampling, <b>every possible sample of a given size has the same selection probability</b>.</p><p>Choosing two of five cities (A, B, C, D, E) gives C(5, 2) = <b>10</b> possible samples, each with probability <b>0.10</b>. In practice, units are drawn one at a time without replacement.</p>',
         v: function () {
           var s = '', ad = 'ABCDE', k = 0;
           for (var i = 0; i < 5; i++) for (var j = i + 1; j < 5; j++) { var x = 20 + (k % 5) * 104, y = 30 + Math.floor(k / 5) * 86; s += '<g class="pop" ' + d(k * 0.1) + '><rect x="' + x + '" y="' + y + '" width="94" height="64" rx="12" fill="#fff" stroke="#0D1838" stroke-width="2"/><text x="' + (x + 47) + '" y="' + (y + 30) + '" text-anchor="middle" font-weight="800" font-size="18">' + ad[i] + ' · ' + ad[j] + '</text><text class="lbm" x="' + (x + 47) + '" y="' + (y + 50) + '" text-anchor="middle">P = 0,10</text></g>'; k++; }
@@ -59,6 +62,7 @@
       {
         b: 'Rastgele sayı tablosuyla seçim', terim: [['rastgele sayılar tablosu', 'table of random digits'], ['çerçeve', 'sampling frame']],
         t: '<p>Fabrikada 750 işçiye 001–750 arası numara verildi; 10 işçi seçilecek. Çerçevede en büyük numara 750 olduğundan <b>üç basamaklı</b> sayılar okunur.</p><p>Tablonun bir sütunundan aşağı doğru okunur: <b>919</b> → 750’den büyük, atla. <b>364</b> → seç. <b>115</b> → seç… Tekrar eden numara ve 000 da atlanır.</p>',
+        en: '<p>Number 750 factory workers from 001 to 750 and select 10. Because the highest frame number is 750, read <b>three-digit</b> groups from a random-digit table.</p><p>Read down a column: <b>919</b> exceeds 750, so skip it; <b>364</b> and <b>115</b> are selected. Skip repeated numbers and 000 as well.</p>',
         v: function () {
           var L = [919, 364, 115, 781, 642, 364, 87, 990, 503], s = '', sec = 0;
           L.forEach(function (n, i) {
@@ -72,6 +76,7 @@
       {
         b: 'Sistematik, tabakalı ve küme örnekleme', terim: [['sistematik', 'systematic'], ['tabakalı', 'stratified'], ['küme', 'cluster']],
         t: '<ul><li><b>Sistematik:</b> k = N / n; ilk k eleman içinden rastgele bir başlangıç seçilir, sonra her k’ıncı eleman alınır.</li><li><b>Tabakalı:</b> anakütle iç yapısı benzer tabakalara (bölge, yaş grubu) ayrılır; her tabakadan (genellikle büyüklüğüyle orantılı) rastgele örneklem çekilir: n<sub>h</sub> = n · N<sub>h</sub> / N.</li><li><b>Küme:</b> anakütle kümelere (mahalle, okul) ayrılır; rastgele kümeler seçilir ve seçilen kümelerin tamamı incelenir. Yoksulluk araştırmasında kümeler coğrafi bölgelerdi.</li></ul>',
+        en: '<ul><li><b>Systematic sampling:</b> set k = N / n, choose a random start among the first k units, then take every kth unit.</li><li><b>Stratified sampling:</b> divide the population into internally similar strata (such as regions or age groups), then sample randomly within each, often in proportion to stratum size: n<sub>h</sub> = n · N<sub>h</sub> / N.</li><li><b>Cluster sampling:</b> divide the population into clusters (such as neighborhoods or schools), randomly choose clusters and examine all units in the chosen clusters. Geographic regions served as clusters in the poverty study.</li></ul>',
         v: function () {
           var g = function (x0, f, lab, dd) { var s = '<text class="lbb" x="' + (x0 + 70) + '" y="16" text-anchor="middle">' + lab + '</text>'; for (var i = 0; i < 48; i++) { var c = i % 6, rr = Math.floor(i / 6), on = f(i, c, rr); s += '<rect class="' + (on ? 'pop' : '') + '" ' + d(dd + i * 0.015) + ' x="' + (x0 + c * 24) + '" y="' + (26 + rr * 24) + '" width="20" height="20" rx="4" fill="' + (on ? PAL[1] : rr < 4 ? '#DDEBFA' : rr < 6 ? '#E3F4EA' : '#FFF1C2') + '" stroke="#0D1838" stroke-width=".8"/>'; } return s; };
           return V.svg(540, 230, g(10, function (i) { return (i - 2) % 6 === 0; }, 'sistematik (k = 6)', 0) + g(195, function (i, c, r) { return [1, 9, 20, 27, 37, 44].indexOf(i) >= 0; }, 'tabakalı (3 tabaka)', 0.6) + g(380, function (i, c) { return c === 1 || c === 4; }, 'küme (2 sütun)', 1.2), 'üç örnekleme yöntemi');
@@ -80,6 +85,7 @@
       {
         b: 'Olasılıksız yöntemler ve hatalar', terim: [['kolayda örnekleme', 'convenience sampling'], ['kota', 'quota'], ['kartopu', 'snowball'], ['yargısal', 'judgment'], ['örnekleme hatası', 'sampling error']],
         t: '<p>Olasılıksız yöntemlerde seçilme olasılıkları bilinmez: <b>kolayda</b> (ulaşması kolay olanlar), <b>kota</b> (gruplardan belirli sayıda), <b>kartopu</b> (katılımcılar yenilerini önerir), <b>yargısal</b> (uzman seçer). Hızlı ve ucuzdurlar, ama genelleme risklidir.</p><p><b>Örnekleme hatası</b> örneklem ile anakütle arasındaki rastlantısal farktır; n büyüdükçe küçülür. <b>Örnekleme dışı hatalar</b> (yanlış çerçeve, cevapsızlık, ölçme hatası) n büyüse de kaybolmaz.</p>',
+        en: '<p>With nonprobability sampling, selection probabilities are unknown: <b>convenience</b> (accessible people), <b>quota</b> (fixed numbers from groups), <b>snowball</b> (participants recruit others) and <b>judgment</b> (expert selection). These methods are quick and inexpensive, but generalization is risky.</p><p><b>Sampling error</b> is chance variation between a sample and its population; it tends to decrease as n grows. <b>Nonsampling errors</b> (an inaccurate frame, nonresponse or measurement error) do not disappear just because n increases.</p>',
         v: function () { return V.kart([{ ic: '🚶', b: 'Kolayda', en: 'convenience', p: 'AVM girişindeki ilk 50 kişi' }, { ic: '📊', b: 'Kota', en: 'quota', p: '30 kadın, 30 erkek' }, { ic: '❄️', b: 'Kartopu', en: 'snowball', p: 'Her katılımcı 2 kişi önerir' }, { ic: '🧑‍🏫', b: 'Yargısal', en: 'judgment', p: 'Uzman tipik mağazaları seçer' }]); }
       }
     ],
@@ -144,16 +150,18 @@
   var BOY = [150, 155, 160, 165, 170, 175, 180];
   var cift = function (a) { var o = []; for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) o.push([a[i], a[j]]); return o; };
   IST.hafta({
-    id: 'b2', no: 2, renk: '#6B4FB3', tr: 'Nokta tahmini ve örnekleme dağılımı', en: 'Point Estimation',
+    id: 'b2', no: 2, renk: '#6B4FB3', tr: 'Nokta tahmini ve örnekleme dağılımı', en: 'Point Estimation and Sampling Distributions',
     sahneler: [
       {
         b: 'Nokta tahmini', terim: [['nokta tahmini', 'point estimate'], ['tahmin edici', 'estimator'], ['örneklem oranı', 'sample proportion p̂']],
         t: '<p>Anakütle parametresini <b>tek bir sayıyla</b> tahmin etmeye nokta tahmini denir: x̄ → μ, s → σ, p̂ → p.</p><p>10.000 kişilik anakütleden 100 kişinin ortalama boyu 175 cm ise μ ≈ <b>175 cm</b>. Yoksulluk araştırmasında 2000 kişiden 750’si yoksulluk sınırının altında: p̂ = 750 / 2000 = <b>0,375</b>.</p><p>Sorun: başka bir örneklem başka bir tahmin verir. Tahmin ile gerçek değer arasında hep bir fark olabilir.</p>',
+        en: '<p>A <b>point estimate</b> uses one number to estimate a population parameter: x̄ for μ, s for σ, or p̂ for p.</p><p>If 100 people sampled from a population of 10,000 have mean height 175 cm, estimate μ as <b>175 cm</b>. In a poverty survey, 750 of 2,000 people live below the poverty line: p̂ = 750 / 2000 = <b>0.375</b>.</p><p>A different sample may yield a different estimate. The estimate need not equal the true parameter.</p>',
         v: function () { return V.fx([{ s: 'ortalama', h: 'x̄ = 175 cm → μ ≈ 175 cm' }, { s: 'oran', h: 'p̂ = f / n = 750 / 2000 = <b>0,375</b>' }, { s: 'standart sapma', h: 's → σ', son: true }], 0.2); }
       },
       {
         b: 'Örnekleme dağılımı: 7 öğrenci, 21 örneklem', terim: [['örnekleme dağılımı', 'sampling distribution of x̄']],
         t: '<p>7 öğrencilik küçük bir anakütle (boylar: 150, 155, …, 180 cm). 2 kişilik C(7, 2) = <b>21</b> farklı örneklem var; her birinin ortalaması farklı olabilir.</p><p>Bu 21 ortalamanın dağılımı <b>x̄’in örnekleme dağılımıdır</b>. Dikkat: ortalamaların ortalaması tam olarak μ = <b>165</b>, ama yayılımı anakütleninkinden küçük.</p>',
+        en: '<p>Consider a population of 7 students with heights 150, 155, …, 180 cm. There are C(7, 2) = <b>21</b> possible samples of size 2, each potentially with a different mean.</p><p>The distribution of those 21 means is the <b>sampling distribution of x̄</b>. Their mean equals the population mean μ = <b>165</b>, while their spread is smaller than that of individual heights.</p>',
         v: function () {
           var m = cift(BOY).map(function (p) { return (p[0] + p[1]) / 2; }), u = M.sort(m).filter(function (v, i, a) { return a.indexOf(v) === i; });
           return V.bars({ x: u.map(function (v) { return nf(v, 1); }), y: u.map(function (v) { return m.filter(function (w) { return w === v; }).length; }), h: 250, max: 4, fmt: function (v) { return nf(v, 0); }, renk: PAL[4], xlab: '21 örneklem ortalaması (cm)', ylab: 'frekans', hi: [u.indexOf(165)], dim: false });
@@ -162,11 +170,13 @@
       {
         b: 'Ortalaması μ, standart hatası σ/√n', terim: [['standart hata', 'standard error σ_x̄'], ['sonlu anakütle düzeltmesi', 'finite population correction']],
         t: '<p class="mono">μ<sub>x̄</sub> = μ &nbsp; σ<sub>x̄</sub> = σ / √n</p><p>Küçük ve sonlu anakütlede yerine koymadan seçimde düzeltme çarpanı eklenir: σ<sub>x̄</sub> = (σ/√n)·√((N − n)/(N − 1)).</p><p>Örnekte σ = 10: σ<sub>x̄</sub> = (10/√2)·√(5/6) = <b>6,455</b>. n büyüdükçe standart hata küçülür: tahmin <b>daha isabetli</b> olur.</p>',
+        en: '<p class="mono">μ<sub>x̄</sub> = μ &nbsp; σ<sub>x̄</sub> = σ / √n</p><p>For sampling without replacement from a small finite population, apply the finite population correction: σ<sub>x̄</sub> = (σ/√n)·√((N − n)/(N − 1)).</p><p>Here σ = 10, so σ<sub>x̄</sub> = (10/√2)·√(5/6) = <b>6.455</b>. As n increases, the standard error decreases, making the estimate <b>more precise</b>.</p>',
         v: function () { var m = cift(BOY).map(function (p) { return (p[0] + p[1]) / 2; }); return V.fx([{ s: 'anakütle', h: 'μ = 165 · σ = 10' }, { s: '21 ortalamanın ortalaması', h: 'μ<sub>x̄</sub> = ' + nf(M.mean(m), 1) + ' = μ ✓' }, { s: '21 ortalamanın standart sapması', h: 'σ<sub>x̄</sub> = ' + nf(Math.sqrt(M.mean(m.map(function (v) { return (v - 165) * (v - 165); }))), 3) + ' = (10/√2)·√(5/6) ✓', son: true }], 0.2); }
       },
       {
         b: 'İyi tahmin edicinin özellikleri', terim: [['yansız', 'unbiased'], ['etkin', 'efficient'], ['tutarlı', 'consistent']],
         t: '<ul><li><b>Yansız:</b> örnekleme dağılımının ortalaması parametreye eşit; ortalamada isabetli (E(x̄) = μ).</li><li><b>Etkin:</b> yansızlar arasında varyansı en küçük olan; atışlar sıkı.</li><li><b>Tutarlı:</b> n büyüdükçe tahmin parametreye yaklaşır.</li></ul><p>s²’de n − 1’e bölmemizin nedeni de budur: böylece s², σ²’nin <b>yansız</b> tahmin edicisi olur.</p>',
+        en: '<ul><li><b>Unbiased:</b> the estimator’s sampling distribution has mean equal to the parameter; for x̄, E(x̄) = μ.</li><li><b>Efficient:</b> among unbiased estimators, one with lower variance has a tighter sampling distribution.</li><li><b>Consistent:</b> the estimate approaches the parameter as n grows.</li></ul><p>Dividing by n − 1 when calculating s² makes it an <b>unbiased</b> estimator of σ².</p>',
         v: function () {
           var hd = function (cx, pts, lab, dd) { var s = ''; [60, 42, 24, 8].forEach(function (rr, i) { s += '<circle cx="' + cx + '" cy="110" r="' + rr + '" fill="' + (i % 2 ? '#fff' : '#FBE6E1') + '" stroke="#0D1838" stroke-width="1.4"/>'; }); pts.forEach(function (p, i) { s += '<circle class="dp" ' + d(dd + i * 0.08) + ' cx="' + (cx + p[0]) + '" cy="' + (110 + p[1]) + '" r="4.5" fill="#0D1838"/>'; }); return s + '<text class="lbb" x="' + cx + '" y="196" text-anchor="middle">' + lab + '</text>'; };
           var r = IST.rng(3), a = [], b = [], c = []; for (var i = 0; i < 9; i++) { a.push([(r() - 0.5) * 16, (r() - 0.5) * 16]); b.push([(r() - 0.5) * 70, (r() - 0.5) * 70]); c.push([28 + (r() - 0.5) * 14, -24 + (r() - 0.5) * 14]); }
@@ -176,6 +186,7 @@
       {
         b: 'Merkezî limit teoremi', terim: [['merkezî limit teoremi', 'central limit theorem']],
         t: '<p>Anakütle hangi biçimde olursa olsun (U şeklinde, çarpık…), n yeterince büyükse x̄’in örnekleme dağılımı <b>yaklaşık normaldir</b>: x̄ ~ N(μ, σ²/n).</p><p>Ders notundaki simülasyonda U biçimli bir anakütleden bir milyon örneklem çekildi: n = 3’te dağılım hâlâ tuhaf, n = 30 ve 100’de çan eğrisi. Pratikte <b>n ≥ 30</b> genellikle yeterli sayılır.</p>',
+        en: '<p>Regardless of the population’s shape (U-shaped, skewed, and so on), with a sufficiently large n the sampling distribution of x̄ is <b>approximately normal</b>: x̄ ~ N(μ, σ²/n).</p><p>In the course simulation, one million samples were drawn from a U-shaped population. The distribution of means remains unusual at n = 3 but becomes bell-shaped at n = 30 and 100. The rule of thumb <b>n ≥ 30</b> is often used, though the needed size depends on the population.</p>',
         v: function () {
           var r = IST.rng(21), u = function () { var x = r(); return x < 0.5 ? Math.pow(x * 2, 3) / 2 : 1 - Math.pow((1 - x) * 2, 3) / 2; };
           return [1, 3, 30].map(function (n, j) {
@@ -189,6 +200,7 @@
       {
         b: 'Oranın örnekleme dağılımı', terim: [['oranın standart hatası', 'standard error of p̂']],
         t: '<p>p̂ = f / n de bir rastgele değişkendir: <b>E(p̂) = p</b>, <b>σ<sub>p̂</sub> = √(p(1 − p)/n)</b>.</p><p>np ≥ 5 ve n(1 − p) ≥ 5 ise p̂ yaklaşık normaldir. Notlardaki simülasyonda p = 0,10’da küçük n için dağılım sağa çarpık; n = 100’de çan eğrisi.</p><p>Yoksulluk örneği: σ<sub>p̂</sub> ≈ √(0,375 · 0,625 / 2000) = <b>0,0108</b>.</p>',
+        en: '<p>The sample proportion p̂ = f / n is also random: <b>E(p̂) = p</b> and <b>σ<sub>p̂</sub> = √(p(1 − p)/n)</b>.</p><p>If np ≥ 5 and n(1 − p) ≥ 5, p̂ is approximately normal. In the course simulation with p = 0.10, its distribution is right-skewed for small n but bell-shaped at n = 100.</p><p>For the poverty example, σ<sub>p̂</sub> ≈ √(0.375 · 0.625 / 2000) = <b>0.0108</b>.</p>',
         v: function () { var ps = []; for (var x = 0; x <= 20; x++) ps.push(M.binom(x, 20, 0.1)); return V.bars({ x: ps.map(function (_, i) { return nf(i / 20, 2); }), y: ps, h: 160, val: false, max: 0.3, fmt: function (v) { return nf(v, 2); }, renk: PAL[1], xlab: 'p̂ dağılımı: p = 0,10, n = 20 (sağa çarpık)', gap: 0.1 }) + V.norm({ m: 0.375, s: 0.0108, h: 140, xt: [[0.35, '0,35'], [0.375, '0,375'], [0.4, '0,40']], d: 0.8, renk: PAL[2] }); }
       }
     ],
@@ -247,16 +259,19 @@
       {
         b: 'Noktadan aralığa', terim: [['güven aralığı', 'confidence interval'], ['güven düzeyi', 'confidence level 1 − α'], ['hata payı', 'margin of error']],
         t: '<p>Nokta tahmini neredeyse hiç tam isabet etmez. Bunun yerine parametreyi belli bir güvenle içine alan bir <b>aralık</b> veririz:</p><p class="mono">nokta tahmini ± hata payı</p><p>Güven düzeyi (1 − α): %90, %95, %99. Karşılık gelen z değerleri <b>1,645</b>, <b>1,96</b>, <b>2,576</b>.</p>',
+        en: '<p>A point estimate rarely equals the parameter exactly. Instead, construct an <b>interval</b> with a specified confidence level:</p><p class="mono">point estimate ± margin of error</p><p>Confidence levels of 90%, 95% and 99% correspond to critical z values <b>1.645</b>, <b>1.96</b> and <b>2.576</b>, respectively.</p>',
         v: function () { return V.norm({ m: 0, s: 1, sh: [-1.96, 1.96], h: 230, xt: [[-1.96, '−1,96'], [0, 'μ'], [1.96, '1,96']], extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.3) + ' x="' + xs(0) + '" y="' + ys(0.15) + '" text-anchor="middle">%95</text><text class="lbm" x="' + xs(-2.7) + '" y="' + ys(0.04) + '" text-anchor="middle">%2,5</text><text class="lbm" x="' + xs(2.7) + '" y="' + ys(0.04) + '" text-anchor="middle">%2,5</text>'; } }); }
       },
       {
         b: 'σ biliniyorsa: z aralığı', terim: [['z aralığı', 'z interval']],
         t: '<p class="mono">x̄ ± z<sub>α/2</sub> · σ / √n</p><p>Bir üretim hattından rastgele 100 ürün; ortalama ağırlık 50,23 g. Hattın σ’sı geçmiş kayıtlardan <b>0,6 g</b> biliniyor (uyarlanmış örnek). %95 güven:</p><p>50,23 ± 1,96 · 0,6/√100 = 50,23 ± 0,1176 → <b>[50,112; 50,348] g</b>.</p>',
+        en: '<p class="mono">x̄ ± z<sub>α/2</sub> · σ / √n</p><p>A random sample of 100 products from a production line has mean weight 50.23 g. Historical records give the line’s known σ as <b>0.6 g</b> (adapted example). For 95% confidence:</p><p>50.23 ± 1.96 · 0.6/√100 = 50.23 ± 0.1176 → <b>[50.112, 50.348] g</b>.</p>',
         v: function () { return V.fx([{ s: 'standart hata', h: '0,6 / √100 = 0,06' }, { s: 'hata payı', h: '1,96 × 0,06 = 0,1176' }, { s: '%95 güven aralığı', h: '[50,112 ; 50,348] g', son: true }], 0.2); }
       },
       {
         b: 'σ bilinmiyorsa: t dağılımı', terim: [['t dağılımı', 'Student’s t distribution'], ['serbestlik derecesi', 'degrees of freedom (n − 1)']],
         t: '<p>σ yerine s kullanınca belirsizlik artar; z yerine <b>t dağılımı</b> kullanılır. t, normalden daha <b>kalın kuyrukludur</b>; serbestlik derecesi (sd = n − 1) arttıkça normale yaklaşır.</p><p class="mono">x̄ ± t<sub>α/2, n−1</sub> · s / √n</p>',
+        en: '<p>Replacing σ with s adds uncertainty, so use the <b>t distribution</b> instead of z. Its <b>heavier tails</b> approach the normal distribution as the degrees of freedom (df = n − 1) increase.</p><p class="mono">x̄ ± t<sub>α/2, n−1</sub> · s / √n</p>',
         v: function () {
           var xs = V.sc(-4.5, 4.5, 30, 520), ys = V.sc(0, 0.45, 220, 14), s = '<line x1="30" x2="520" y1="220" y2="220" stroke="#0D1838" stroke-width="2"/>';
           [[function (x) { return M.npdf(x, 0, 1); }, '#0D1838', 'normal'], [function (x) { return M.tpdf(x, 2); }, PAL[1], 't (sd = 2)'], [function (x) { return M.tpdf(x, 8); }, PAL[4], 't (sd = 8)']].forEach(function (c, i) { var p = []; for (var x = -4.5; x <= 4.5; x += 0.05) p.push(xs(x).toFixed(1) + ' ' + ys(c[0](x)).toFixed(1)); s += '<path class="dr" style="--len:1300;--d:' + (i * 0.6) + 's" d="M' + p.join('L') + '" fill="none" stroke="' + c[1] + '" stroke-width="2.8"/><g class="fd" ' + d(0.6 + i * 0.6) + '><rect x="380" y="' + (20 + i * 20) + '" width="14" height="4" fill="' + c[1] + '"/><text class="lbl" x="400" y="' + (26 + i * 20) + '">' + c[2] + '</text></g>'; });
@@ -266,16 +281,19 @@
       {
         b: 'Bal kavanozları: %99 t aralığı', terim: [['t tablosu', 't table']],
         t: '<p>Üretim hattından rastgele 9 bal kavanozu tartıldı (g): 482, 488, 495, 490, 486, 492, 484, 491, 487. σ bilinmiyor.</p><p>x̄ = <b>488,33</b>, s = <b>4,03</b>, sd = 8, t<sub>0,005; 8</sub> = <b>3,355</b>.</p><p>488,33 ± 3,355 · 4,03/3 = 488,33 ± 4,51 → <b>[483,82; 492,84] g</b>.</p>',
+        en: '<p>Nine honey jars are randomly sampled from a production line and weighed (g): 482, 488, 495, 490, 486, 492, 484, 491, 487. σ is unknown.</p><p>x̄ = <b>488.33</b>, s = <b>4.03</b>, df = 8, and t<sub>0.005; 8</sub> = <b>3.355</b>.</p><p>488.33 ± 3.355 · 4.03/3 = 488.33 ± 4.51 → <b>[483.82, 492.84] g</b>.</p>',
         v: function () { var m = M.mean(BAL), s = M.sdS(BAL), e = M.tkr(0.005, 8) * s / 3; return V.ust(IST.ttab([7, 8, 9], { '1,5': 'hi' }), V.fx([{ s: 'örneklem', h: 'x̄ = ' + nf(m, 2) + ' · s = ' + nf(s, 2) + ' · n = 9' }, { s: 'hata payı', h: '3,355 × ' + nf(s, 2) + ' / √9 = ' + nf(e, 2) }, { s: '%99 güven aralığı', h: '[' + nf(m - e, 2) + ' ; ' + nf(m + e, 2) + '] g', son: true }], 0.6)); }
       },
       {
         b: 'Oran için güven aralığı', terim: [['oran aralığı', 'interval for a proportion']],
         t: '<p class="mono">p̂ ± z<sub>α/2</sub> · √(p̂(1 − p̂)/n)</p><p>Yoksulluk araştırması: 2000 kişiden 750’si (p̂ = 0,375). %95 güven:</p><p>0,375 ± 1,96 · √(0,375·0,625/2000) = 0,375 ± 0,0212 → <b>[0,354; 0,396]</b>. Nüfusun yaklaşık %35,4–%39,6’sı yoksulluk sınırının altında.</p>',
+        en: '<p class="mono">p̂ ± z<sub>α/2</sub> · √(p̂(1 − p̂)/n)</p><p>In a poverty survey, 750 of 2,000 people are below the poverty line (p̂ = 0.375). For 95% confidence:</p><p>0.375 ± 1.96 · √(0.375·0.625/2000) = 0.375 ± 0.0212 → <b>[0.354, 0.396]</b>. An estimated 35.4%–39.6% of the population is below the poverty line.</p>',
         v: function () { return V.norm({ m: 0.375, s: 0.01083, sh: [0.3538, 0.3962], h: 220, xt: [[0.3538, '0,354'], [0.375, '0,375'], [0.3962, '0,396']] }); }
       },
       {
         b: '“%95 güven” ne demek?', terim: [['kapsama', 'coverage'], ['örneklem büyüklüğü', 'sample size n = (zσ/E)²']],
         t: '<p>%95 güven, <b>μ’nin %95 olasılıkla bu aralıkta olduğu</b> anlamına gelmez; μ sabittir. Anlamı: aynı yöntemle 100 örneklem çekip 100 aralık kurarsak yaklaşık <b>95’i μ’yü kapsar</b>.</p><p>Aralık daralır: n büyüyünce, güven düzeyi düşünce, σ küçükken. Hedef hata payı E için gereken n: <b>n = (z·σ / E)²</b> (yukarı yuvarla).</p>',
+        en: '<p>A 95% confidence level does not mean that <b>μ has a 95% probability of lying in this particular interval</b>; μ is fixed. If we repeated the sampling procedure 100 times, approximately <b>95 of the resulting intervals would contain μ</b>.</p><p>The interval narrows with larger n, a lower confidence level or smaller σ. For a target margin of error E, use <b>n = (z·σ / E)²</b> and round up.</p>',
         v: function () {
           var r = IST.rng(8), s = '', xs = V.sc(-4, 4, 30, 520);
           s += '<line x1="' + xs(0) + '" x2="' + xs(0) + '" y1="6" y2="236" stroke="#C8553D" stroke-width="2.5" stroke-dasharray="6 4"/><text class="lbb" x="' + (xs(0) + 6) + '" y="16" style="fill:#C8553D">μ</text>';
@@ -336,36 +354,42 @@
 
   /* ======================= BAHAR 4 ======================= */
   IST.hafta({
-    id: 'b4', no: 4, renk: '#2F6FB0', tr: 'Tek örneklem hipotez testi I: kavramlar', en: 'One Sample Hypothesis Testing',
+    id: 'b4', no: 4, renk: '#2F6FB0', tr: 'Tek örneklem hipotez testi I: kavramlar', en: 'One-Sample Hypothesis Testing I: Concepts',
     sahneler: [
       {
         b: 'Fark gerçek mi, şans mı?', terim: [['hipotez', 'hypothesis'], ['sıfır hipotezi', 'null hypothesis H₀'], ['alternatif hipotez', 'alternative hypothesis H₁']],
         t: '<p>Eski tedarikçinin makine parçalarında ortalama arızalanma süresi <b>120 saat</b>. Mühendis yeni tedarikçiden 100 parça test ediyor: ortalama <b>118 saat</b>.</p><p>Yeni parçalar gerçekten daha mı kötü, yoksa 2 saatlik fark rastgele örneklemin sonucu mu? Başka bir 100’lük örneklem 124 saat verebilirdi. Hipotez testi bu soruya sistemli bir cevap verir.</p><p><b>H₀: μ = 120</b> (değişiklik yok) &nbsp; <b>H₁: μ ≠ 120</b>.</p>',
+        en: '<p>Machine parts from an old supplier have a mean time to failure of <b>120 hours</b>. An engineer tests 100 parts from a new supplier and finds a mean of <b>118 hours</b>.</p><p>Are the new parts truly worse, or could the two-hour difference be sampling variation? Another sample of 100 might have a mean of 124 hours. A hypothesis test addresses this systematically.</p><p><b>H₀: μ = 120</b> (no change) &nbsp; <b>H₁: μ ≠ 120</b>.</p>',
         v: function () { return V.norm({ m: 120, s: 1.5, sh: [117.06, 122.94], shc: '#E3F4EA', h: 230, xt: [[115, '115'], [118, '118'], [120, '120'], [124, '124'], [125, '125']], extra: function (xs, ys) { return '<g class="pop" ' + d(1.3) + '><circle cx="' + xs(118) + '" cy="' + ys(0.02) + '" r="7" fill="#C8553D"/></g><g class="pop" ' + d(1.6) + '><circle cx="' + xs(124) + '" cy="' + ys(0.02) + '" r="7" fill="#E0A526"/></g><text class="lbl fd" ' + d(1.8) + ' x="' + xs(120) + '" y="' + ys(0.12) + '" text-anchor="middle">H₀ doğruysa x̄’ler burada toplanır</text>'; } }); }
       },
       {
         b: 'Çift yönlü ve tek yönlü testler', terim: [['çift yönlü', 'two-tailed'], ['tek yönlü', 'one-tailed']],
         t: '<p>Kalite kontrol mühendisi silindirik parçanın çapının <b>25 mm</b> olup olmadığını merak ediyor:</p><ul><li>Fark her iki yönde de önemliyse: H₀: μ = 25, H₁: μ ≠ 25 (<b>çift yönlü</b>).</li><li>Yalnızca büyük olması sorunsa: H₁: μ &gt; 25 (<b>sağ kuyruk</b>).</li><li>Yalnızca küçük olması sorunsa: H₁: μ &lt; 25 (<b>sol kuyruk</b>).</li></ul><p>Eşitlik her zaman H₀’dadır; araştırmacının kanıtlamak istediği iddia H₁’dedir.</p>',
+        en: '<p>A quality engineer asks whether the mean diameter of a cylindrical part is <b>25 mm</b>:</p><ul><li>If deviations in either direction matter: H₀: μ = 25, H₁: μ ≠ 25 (<b>two-sided</b>).</li><li>If only an increase matters: H₁: μ &gt; 25 (<b>right-tailed</b>).</li><li>If only a decrease matters: H₁: μ &lt; 25 (<b>left-tailed</b>).</li></ul><p>Equality belongs in H₀; H₁ states the claim for which the researcher seeks evidence.</p>',
         v: function () { return ['iki', 'sag', 'sol'].map(function (t, i) { return V.norm({ m: 0, s: 1, sh: IST.redBolge(0.05, t), shc: PAL[1], h: 100, xt: [], d: i * 0.5 }).replace('</svg>', '<text class="lbb" x="30" y="14">' + ['H₁: μ ≠ 25', 'H₁: μ > 25', 'H₁: μ < 25'][i] + '</text></svg>'); }).join(''); }
       },
       {
         b: 'İki tür hata', terim: [['I. tür hata', 'Type I error (α)'], ['II. tür hata', 'Type II error (β)'], ['testin gücü', 'power 1 − β']],
         t: '<p>Mahkemeye benzer: H₀ “sanık masum”. Karar verirken iki hata yapılabilir:</p><ul><li><b>I. tür hata (α):</b> H₀ doğruyken reddetmek (masumu mahkûm etmek).</li><li><b>II. tür hata (β):</b> H₀ yanlışken reddetmemek (suçluyu serbest bırakmak).</li></ul><p>α’yı biz seçeriz (genellikle 0,05). n sabitken α küçülünce β büyür. <b>Güç = 1 − β</b>: yanlış H₀’ı yakalama olasılığı.</p>',
+        en: '<p>Think of a trial where H₀ says “the defendant is innocent.” Two decision errors are possible:</p><ul><li><b>Type I error (α):</b> reject a true H₀ (convict an innocent person).</li><li><b>Type II error (β):</b> fail to reject a false H₀ (release a guilty person).</li></ul><p>We choose α, commonly 0.05. With fixed n, reducing α increases β. <b>Power = 1 − β</b> is the probability of detecting a false H₀.</p>',
         v: function () { return V.tablo(['', 'H₀ doğru', 'H₀ yanlış'], [['<b>H₀ reddedilmez</b>', '✅ doğru karar (1 − α)', '❌ II. tür hata (β)'], ['<b>H₀ reddedilir</b>', '❌ I. tür hata (α)', '✅ doğru karar (güç, 1 − β)']], { st: 0.4, hi: { '0,2': 'hi', '1,1': 'hi', '0,1': 'ht', '1,2': 'ht' } }); }
       },
       {
         b: 'Anlamlılık düzeyi ve kritik değerler', terim: [['anlamlılık düzeyi', 'significance level α'], ['kritik değer', 'critical value'], ['red bölgesi', 'rejection region']],
         t: '<p>α, red bölgesinin toplam alanıdır. Standart normal tablodan kritik değerler:</p><p>Bu sınırların dışına düşen test istatistiği H₀ doğruysa “çok olağandışıdır”; H₀ reddedilir.</p>',
+        en: '<p>The significance level α is the total probability in the rejection region. Critical values are read from the standard normal table:</p><p>A test statistic beyond these limits would be very unusual if H₀ were true, so we reject H₀.</p>',
         v: function () { return V.tablo(['α', 'çift yönlü', 'sağ kuyruk', 'sol kuyruk'], [['0,10', '±1,645', '1,282', '−1,282'], ['0,05', '±1,96', '1,645', '−1,645'], ['0,01', '±2,576', '2,326', '−2,326']], { st: 0.25, hi: { '1,1': 'hi' }, n: [1, 2, 3] }) + '<div style="margin-top:12px">' + V.norm({ m: 0, s: 1, sh: [[-4, -1.96], [1.96, 4]], shc: PAL[1], h: 170, xt: [[-1.96, '−1,96'], [0, '0'], [1.96, '1,96']], d: 0.8, extra: function (xs, ys) { return '<text class="lbb" x="' + xs(0) + '" y="' + ys(0.18) + '" text-anchor="middle">kabul bölgesi</text><text class="lbm" x="' + xs(-3) + '" y="' + ys(0.06) + '" text-anchor="middle" style="fill:#C8553D">red</text><text class="lbm" x="' + xs(3) + '" y="' + ys(0.06) + '" text-anchor="middle" style="fill:#C8553D">red</text>'; } }) + '</div>'; }
       },
       {
         b: 'Hipotez testinin beş adımı', terim: [['test istatistiği', 'test statistic']],
         t: '<p>Her testte aynı yol izlenir:</p><ul><li>1. H₀ ve H₁’i yaz.</li><li>2. α’yı seç.</li><li>3. Test istatistiğini belirle ve hesapla (z, t…).</li><li>4. Karar kuralı: kritik değerle karşılaştır (ya da p-değeri &lt; α mı?).</li><li>5. Kararı <b>bağlam içinde</b> yorumla: “%5 düzeyinde ortalamanın 120 saatten farklı olduğuna dair yeterli kanıt yok.”</li></ul>',
+        en: '<p>Follow the same sequence for each test:</p><ul><li>1. State H₀ and H₁.</li><li>2. Choose α.</li><li>3. Select and calculate the test statistic (z, t, and so on).</li><li>4. Apply the decision rule: compare with the critical value or check whether the p-value &lt; α.</li><li>5. Interpret the result <b>in context</b>: “At the 5% level, there is insufficient evidence that the mean differs from 120 hours.”</li></ul>',
         v: function () { return V.kart([{ ic: '①', b: 'Hipotezler', en: 'H₀, H₁' }, { ic: '②', b: 'α', en: 'significance level' }, { ic: '③', b: 'İstatistik', en: 'z = (x̄ − μ₀)/(σ/√n)' }, { ic: '④', b: 'Karar', en: 'critical value / p-value' }, { ic: '⑤', b: 'Yorum', en: 'conclusion in context' }]); }
       },
       {
         b: 'p-değeri', terim: [['p-değeri', 'p-value']],
         t: '<p><b>p-değeri:</b> H₀ doğruyken en az gözlenen kadar uç bir sonuç elde etme olasılığı. Ne kadar küçükse H₀ aleyhine kanıt o kadar güçlüdür.</p><p>Karar kuralı: <b>p &lt; α ise H₀ reddedilir</b>. Çift yönlü testte p = 2 × (tek kuyruk alanı).</p><p>Tedarikçi örneğinde σ = 15 saat varsayalım: z = (118 − 120)/(15/10) = −1,33; p = 2 × 0,0918 = <b>0,1836</b> &gt; 0,05 → H₀ reddedilmez.</p>',
+        en: '<p><b>p-value:</b> assuming H₀ is true, the probability of a result at least as extreme as the one observed. Smaller p-values provide stronger evidence against H₀.</p><p>Decision rule: <b>reject H₀ when p &lt; α</b>. For a two-sided test, p = 2 × (one-tail area).</p><p>In the supplier example, assume σ = 15 hours: z = (118 − 120)/(15/10) = −1.33; p = 2 × 0.0918 = <b>0.1836</b> &gt; 0.05, so do not reject H₀.</p>',
         v: function () { return V.norm({ m: 0, s: 1, sh: [[-4, -1.33], [1.33, 4]], shc: PAL[3], h: 230, xt: [[-1.33, '−1,33'], [0, '0'], [1.33, '1,33']], extra: function (xs, ys) { return '<text class="lbb fd" ' + d(1.3) + ' x="' + xs(-2.4) + '" y="' + ys(0.12) + '" text-anchor="middle">0,0918</text><text class="lbb fd" ' + d(1.3) + ' x="' + xs(2.4) + '" y="' + ys(0.12) + '" text-anchor="middle">0,0918</text><text class="lbb fd" ' + d(1.6) + ' x="' + xs(0) + '" y="' + ys(0.43) + '" text-anchor="middle">p = 0,1836 > 0,05</text>'; } }); }
       }
     ],

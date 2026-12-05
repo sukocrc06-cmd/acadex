@@ -96,12 +96,15 @@ test('T2c #75 devam (§4) çakışma geometrisi modelden bağımsız: ana içeri
   assert.notEqual(geo.replace('(A.type === \'img\' && A.creditId != null && A.creditId === B.id) || ', ''), geo); assert.notEqual(geo.replace('return e && !DECOR[e.type] &&', 'return e &&'), geo);
 });
 test('T3 çalışma noktaları: basım (A), açılış (C), PPTX başarı+hata ve PDF (D) — her kayıt öncekinin yerine; her kayıtta yeniden denetim yok (E)', () => {
-  assert.ok(ink.includes("if (mode !== 'append' && !deck.quality && deck.slides.length) kaliteOlc(deck);\n    teknikQA(deck, 'deste');"), 'basımda denetim yok');
+  assert.ok(ink.includes("if (mode !== 'append' && !deck.quality && deck.slides.length) kaliteSonra(deck);      /* #81 T09: notlar/fotoğraf bitince */\n    teknikQA(deck, 'deste');"), 'basımda denetim yok');      /* #81 T09: basım ölçümü kaliteSonra */
   assert.equal(ink.split("teknikDisaKaydet(d0, 'pptx', qaK);").length - 1, 1);
   assert.equal(ink.split("teknikDisaKaydet(d0, 'pptx', [['EXPORT_FAILED', null, null]]);").length - 1, 1);
   assert.ok(ink.includes("teknikDisaKaydet(deck, 'pdf', printBox.children.length !== deck.slides.length ? [['PDF_PAGE_MISMATCH', null, null]] : []);"));
   assert.ok(ink.includes('renderAll(); paintHist(); paintDecks(); teknikPlanla();'), 'açılışta denetim yok');
-  ['EXPORT_IMG_DROPPED', 'EXPORT_CHART_SKIPPED', 'EXPORT_TABLE_SKIPPED', 'EXPORT_DRAWING_DROPPED'].forEach((k) => assert.equal(ink.split("qaK.push(['" + k + "', si, e.id])").length - 1, 1, k));
+  /* #81: EXPORT_CHART_SKIPPED'in ikinci kayıt yeri boş seri koruması (değer var ama hiçbir seri addChart'a gidemiyor) */
+  const YER = { EXPORT_CHART_SKIPPED: 2 };
+  ['EXPORT_IMG_DROPPED', 'EXPORT_CHART_SKIPPED', 'EXPORT_TABLE_SKIPPED', 'EXPORT_DRAWING_DROPPED'].forEach((k) => assert.equal(ink.split("qaK.push(['" + k + "', si, e.id])").length - 1, YER[k] || 1, k));
+  assert.ok(ink.includes("if (!serP.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; }"), '#81 boş seri koruması yok');
   assert.match(QA_FN, /x\.tur\[ek\.tur\] = arr\(ek\.kayit\)\.map/, 'aktarım kaydı eklemeli (append) olmamalı');
   const sv = cut('    saveLocal: function (d) {', '\n    },\n'); assert.ok(!/teknik/.test(sv), 'her yerel kayıtta denetim (E)');
   const yu = cut('  var yaziUyum = function () {', '\n  };\n'); assert.ok(!/teknik/.test(yu), 'kesilen dilimde (yaziUyum) teknik çağrı: düzenekler kırılır');

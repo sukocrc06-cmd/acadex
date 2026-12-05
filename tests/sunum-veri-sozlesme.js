@@ -537,7 +537,7 @@ test('S3 kablo: paintKalite başlığı kaliteEtiket\'ten alır, title bileşenl
 });
 
 test('S4 #78 E: dört ayrı boyut (teknik · kanıt · istek kapsamı · yayın); doğrulanmamış kanıt tam sayılmaz, rozet "kalite" değil "puan" der (rozet genişlemez); birleşik puan yok', () => {
-  const BY = (ink, stub) => new Function('arr', 'idGuncel', 'kyKayit', 'kyYapi', cut(ink, '  /* #78 E: kalite dört', '  /* açıklama " · "') + ';return { boyutlar, boyutParca, boyutOzet };')(arr, stub || ((r) => !!(r.kontrol && r.kontrol.ok)), () => ({}), (sl) => /^(cover|end|refs)$/.test(sl.lay));
+  const BY = (ink, stub) => new Function('arr', 'idGuncel', 'kyKayit', 'kyYapi', 'idK', cut(ink, '  /* #78 E: kalite dört', '  /* açıklama " · "') + ';return { boyutlar, boyutParca, boyutOzet };')(arr, stub || ((r) => !!(r.kontrol && r.kontrol.ok)), () => ({}), (sl) => /^(cover|end|refs)$/.test(sl.lay), (r) => (r && r.kontrol) || null);      /* #86: idK = kayıtlı ya da otomatik (bellek) kontrol; burada kayıtlı */
   const B = BY(INK), KE = new Function('yayinEtiket', 'boyutParca', cut(INK, '  var kaliteEtiket = function', '  var paintKalite') + ';return kaliteEtiket;')(K.yayinEtiket, B.boyutParca);
   const id = (cid, kontrol, o) => Object.assign({ cid, text: 'x', kontrol }, o || {});
   const dk = (iddia, but) => ({ butunluk: but || {}, slides: [{ lay: 'cover', els: [{ id: 'c', iddia: [id('k0', { ok: 1, durum: 'supported' })] }] }, { lay: 'list', els: [{ id: 'u', type: 'ul', iddia }] }] });
@@ -573,10 +573,10 @@ test('S4 #78 E: dört ayrı boyut (teknik · kanıt · istek kapsamı · yayın)
   /* kaydedilen özet: yalnız durum ve sayı */
   const oz = B.boyutOzet(B.boyutlar(dk([id('a')]), tk, nr)); assert.deepEqual(Object.keys(oz).sort(), ['kanit', 'kapsam', 'teknik', 'v', 'yayin']); assert.ok(!/"text"|"x"/.test(JSON.stringify(oz)));
   /* kablo: gerçek idGuncel kullanılır; rozet ve kayıt boyutları alır; birleşik puan alanı yok */
-  assert.ok(INK.includes("var g = !r.bayat && typeof idGuncel === 'function' && idGuncel(r, reg)"));
+  assert.ok(INK.includes("var g = !r.bayat && typeof idGuncel === 'function' && idGuncel(r, reg, d)"));      /* #86: d = destenin otomatik sonucu da güncellik denetiminden geçer */
   assert.ok(INK.includes('kaliteEtiket(q, et, tk, yk, yk ? boyutlar(deck, tk, yk) : null)') && INK.includes('r.boyut = boyutOzet(boyutlar(d, tq, yk))'));
   /* mutantlar */
-  const M1 = BY(INK.replace("if (!g || du === 'unverified' || r.kontrol.hata) k.bakilmadi++; else", 'if (false) k.bakilmadi++; else'));
+  const M1 = BY(INK.replace("if (!g || du === 'unverified' || rk.hata) k.bakilmadi++; else", 'if (false) k.bakilmadi++; else'));
   assert.notEqual(M1.boyutlar(dk([id('a')]), tk, ready).kanit.durum, 'olculmedi', 'M1 (bakılmamış iddia ölçülmüş sayılırsa) yakalanır');
   const M2 = BY(INK.replace("BY_KAPSAM[c] && a.indexOf(c) === i", 'a.indexOf(c) === i'));
   assert.notDeepEqual(M2.boyutlar(dk([]), tk, nr).kapsam.eksik, ['SLIDE_COUNT_UNDER', 'REQUESTED_VISUAL_MISSING'], 'M2 (istek dışı kod kapsamı düşürür) yakalanır');

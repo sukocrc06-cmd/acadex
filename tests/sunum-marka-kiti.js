@@ -64,7 +64,9 @@ test('A5 var olan prova koçu ve mikrofon düğmesi satırları dokunulmadan dur
   const head = execFileSync('git', ['show', 'HEAD:js/acadex-ink.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }).replace(/\r\n/g, '\n').split('\n');
   const simdi = new Set(ink.split('\n')), satir = head.filter((l) => /data-rh-mic|\bcoach\b/.test(l));
   assert.ok(satir.length > 0, 'HEAD satırı bulunamadı');
-  for (const l of satir) assert.ok(simdi.has(l), 'değişmiş: ' + l.trim().slice(0, 100));
+  /* #86 (Codex bulgusu 2): koç isteği destenin kitle profilini taşır; o satır bilerek değişti, yerinde profil eklenmiş hâli aranır */
+  const KITLE = (l) => /fn\('sunum-research', \{ action: 'coach', language: curLang\(\), slides: payload \}, 60000\)/.test(l);
+  for (const l of satir) assert.ok(simdi.has(l) || (KITLE(l) && ink.includes("var kc = { action: 'coach', language: curLang(), slides: payload }") && ink.includes("fn('sunum-research', kc, 60000).then(function (d) {")), 'değişmiş: ' + l.trim().slice(0, 100));
 });
 
 test('A6 migration: RLS açık, sahip politikası, kısıtlayıcı misafir politikaları, anon erişimi geri alındı, ≤10 tetikleyicisi', () => {

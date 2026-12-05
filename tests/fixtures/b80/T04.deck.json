@@ -1,0 +1,2630 @@
+{
+  "id": "mx7830a8wrci",
+  "dbId": "5db93ef7-0c40-47a1-83a1-a08fa5e81269",
+  "title": "Supplier Diversification for a 250‑Store Grocery Chain",
+  "slides": [
+    {
+      "id": "mx783ku1w077",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Introduce yourself and state the topic in one sentence: “Supplier Diversification for a 250‑Store Grocery Chain”. Tell the audience what they will know by the end. The flow is: Single-source dependency threatens resilience, Supply chain vulnerabilities expose single sourcing, Key question: How to diversify suppliers for resilience, Decision matrix of three sourcing options. Mention that you have left time for questions at the end.",
+      "els": [
+        {
+          "id": "mx783mxv2s1d",
+          "type": "img",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8Z3JvY2VyeSUyMHN0b3JlJTIwc2hlbHZlc3xlbnwxfDB8fHwxNzk2MjgyMjk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Shelves of fresh oranges, apples, lemons, and limes in a grocery store",
+          "credit": "Gemma C",
+          "creditUrl": "https://unsplash.com/photos/fresh-fruit-on-grocery-store-shelves-stpjHJGqZyw?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx783mxvenjr",
+          "kap": 1,
+          "oran": 1.33,
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "stpjHJGqZyw",
+            "sayfa": "https://unsplash.com/photos/fresh-fruit-on-grocery-store-shelves-stpjHJGqZyw?utm_source=acadex&utm_medium=referral",
+            "yazar": "Gemma C",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 4032,
+            "h": 3024
+          }
+        },
+        {
+          "id": "mx783mxv2uj8",
+          "type": "rect",
+          "x": 56,
+          "y": 128,
+          "w": 700,
+          "h": 286,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B1220D9",
+          "dz": 1
+        },
+        {
+          "id": "mx783mxv9w5m",
+          "type": "rect",
+          "x": 596,
+          "y": 508,
+          "w": 348,
+          "h": 26,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B122099",
+          "dz": 1
+        },
+        {
+          "id": "mx783ku1lk3q",
+          "type": "h",
+          "x": 84,
+          "y": 156,
+          "w": 640,
+          "h": 150,
+          "text": "Supplier Diversification for a 250‑Store Grocery Chain",
+          "size": 50,
+          "color": "#FFFFFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ku1mfaz",
+          "type": "mark",
+          "x": 84,
+          "y": 316,
+          "w": 160,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ku154g2",
+          "type": "t",
+          "x": 84,
+          "y": 346,
+          "w": 640,
+          "h": 40,
+          "text": "December 2026",
+          "size": 20,
+          "color": "#D6DCEA",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783mxvenjr",
+          "type": "t",
+          "x": 600,
+          "y": 512,
+          "w": 340,
+          "h": 18,
+          "text": "Photo: Gemma C / Unsplash · Unsplash License",
+          "size": 11,
+          "color": "#FFFFFF",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "tam",
+        "skor": 0.9
+      }
+    },
+    {
+      "id": "mx783kzyacya",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Walk through the flow in one breath: Single-source dependency threatens resilience, Supply chain vulnerabilities expose single sourcing, Key question: How to diversify suppliers for resilience, Decision matrix of three sourcing options and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+      "els": [
+        {
+          "id": "mx783kzy6lzu",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Agenda",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzytbyy",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyr35h",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 99,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyjh0v",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 95,
+          "text": "Single-source dependency threatens resilience",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyfmqo",
+          "type": "rect",
+          "x": 70,
+          "y": 264,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kzyiqdr",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 64,
+          "h": 99,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzywnn4",
+          "type": "t",
+          "x": 144,
+          "y": 277,
+          "w": 321,
+          "h": 95,
+          "text": "Supply chain vulnerabilities expose single sourcing",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyi54z",
+          "type": "rect",
+          "x": 70,
+          "y": 377,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kzyg01u",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 64,
+          "h": 99,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzysu6l",
+          "type": "t",
+          "x": 144,
+          "y": 390,
+          "w": 321,
+          "h": 95,
+          "text": "Key question: How to diversify suppliers for resilience",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyipbs",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 99,
+          "text": "04",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyg4j0",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 95,
+          "text": "Decision matrix of three sourcing options",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyshjm",
+          "type": "rect",
+          "x": 495,
+          "y": 264,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kzyyspv",
+          "type": "h",
+          "x": 495,
+          "y": 273,
+          "w": 64,
+          "h": 99,
+          "text": "05",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzymp6m",
+          "type": "t",
+          "x": 569,
+          "y": 277,
+          "w": 321,
+          "h": 95,
+          "text": "Cost comparison vs. Risk assessment",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzy9iu1",
+          "type": "rect",
+          "x": 495,
+          "y": 377,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kzyluzr",
+          "type": "h",
+          "x": 495,
+          "y": 386,
+          "w": 64,
+          "h": 99,
+          "text": "06",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzycjah",
+          "type": "t",
+          "x": 569,
+          "y": 390,
+          "w": 321,
+          "h": 95,
+          "text": "90-day action plan to launch diversification",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx783kvs6gzl",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The opening highlights that the chain’s reliance on a single supplier mirrors the casual attitudes described in the make‑vs‑buy framework. That mindset can mask true costs and flexibility gaps, which is why a structured analysis is essential. Next we look at the vulnerabilities this creates.",
+      "els": [
+        {
+          "id": "mx783kvsk58k",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Single-source dependency threatens resilience",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kvslo1j",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kvstzkh",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 420,
+          "h": 340,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kvs3yei",
+          "type": "icon",
+          "x": 96,
+          "y": 182,
+          "w": 48,
+          "h": 48,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "alert"
+        },
+        {
+          "id": "mx783kvsgo8m",
+          "type": "t",
+          "x": 96,
+          "y": 246,
+          "w": 368,
+          "h": 230,
+          "text": "Current practice: many stores rely on one supplier for key categories, echoing casual make-vs-buy assumptions.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cxcgzhv1r57r7r",
+              "text": "Current practice: many stores rely on one supplier for key categories, echoing casual make-vs-buy assumptions.",
+              "h": "1ik0bde1b1ouum",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mmesmx1nfy1vx",
+                  "pid": "pmeubouwkumao",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "pmeubouwkumao"
+                  }
+                ],
+                "metinHash": "1txexdvqpv3ef",
+                "kaynakImza": "wlnpj5jmg5ix",
+                "tarih": "2026-12-03T07:19:51.889Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783kvs6ulx",
+          "type": "rect",
+          "x": 510,
+          "y": 156,
+          "w": 380,
+          "h": 163,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx783kvsnjvu",
+          "type": "icon",
+          "x": 528,
+          "y": 172,
+          "w": 28,
+          "h": 28,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "activity"
+        },
+        {
+          "id": "mx783kvsimle",
+          "type": "t",
+          "x": 570,
+          "y": 168,
+          "w": 304,
+          "h": 139,
+          "text": "Assumption risk: \"we've always used this supplier\" often hides hidden cost and flexibility issues.",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cu4xhslwqm5un",
+              "text": "Assumption risk: \"we've always used this supplier\" often hides hidden cost and flexibility issues.",
+              "h": "8g19gn168axzf",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mmesmx1nfy1vx",
+                  "pid": "pjm4oqc4ymhaa",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, varsayımların yanlış olabileceğini belirtiyor ancak gizli maliyet ve esneklik detayını vermiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "pjm4oqc4ymhaa",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "pjm4oqc4ymhaa"
+                  }
+                ],
+                "metinHash": "xu6aofrgdbwx",
+                "kaynakImza": "187ab2g1mdgoy4",
+                "tarih": "2026-12-03T07:19:51.890Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783kvs5nj9",
+          "type": "rect",
+          "x": 510,
+          "y": 333,
+          "w": 380,
+          "h": 163,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx783kvsqy9b",
+          "type": "icon",
+          "x": 528,
+          "y": 349,
+          "w": 28,
+          "h": 28,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "trending-down"
+        },
+        {
+          "id": "mx783kvsoa1j",
+          "type": "t",
+          "x": 570,
+          "y": 345,
+          "w": 304,
+          "h": 139,
+          "text": "Evidence shows systematic evaluation of cost, capability and risk is required to avoid hidden exposure. [1]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cdbfcpq5ld5ie",
+              "text": "Evidence shows systematic evaluation of cost, capability and risk is required to avoid hidden exposure.",
+              "h": "1tei7k8nrf8ei",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mmesmx1nfy1vx",
+                  "pid": "p1peh93213rn0cy",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, maliyet, yetenek ve risklerin sistematik değerlendirilmesi gerektiğini söylüyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "p1peh93213rn0cy",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "p1peh93213rn0cy"
+                  }
+                ],
+                "metinHash": "d6pvvghregm",
+                "kaynakImza": "1jmxuwgdjub3a",
+                "tarih": "2026-12-03T07:19:51.890Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 11,
+      "src": [
+        "w1mmesmx1nfy1vx"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx783kww27du",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Research shows that limited visibility and lack of segmentation heighten disruption risk. When a single supplier fails, the chain can’t shift quickly, especially for fast‑moving goods. For example, a study found that high‑velocity items suffer most when lead‑time flexibility is low. This underscores why diversification is now seen as a core responsibility for resilience.",
+      "els": [
+        {
+          "id": "mx783kww2m5k",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Supply chain vulnerabilities expose single sourcing",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kwwgmkk",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kwwbcz1",
+          "type": "ul",
+          "x": 90,
+          "y": 160,
+          "w": 436,
+          "h": 340,
+          "text": "Real-time visibility gaps: without multiple sources, delays are detected later, reducing response options.\nProduct segmentation matters: high-velocity items suffer most when lead-time flexibility is low.\nRisk categories such as financial, environmental and labour disruptions amplify when alternatives are absent. [2, 5]",
+          "size": 26,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1s7ps5oirh4du",
+              "text": "Real-time visibility gaps: without multiple sources, delays are detected later, reducing response options.",
+              "h": "1rreujuxh3p24",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh292m0eynk46",
+                  "pid": "p18v7cmp1v8j38x",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "p1901g231w34095",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh292m0eynk46",
+                    "pid": "p18v7cmp1v8j38x"
+                  },
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "p1901g231w34095"
+                  }
+                ],
+                "metinHash": "1ojaom65sd7k",
+                "kaynakImza": "fqgyzj1vr5r61",
+                "tarih": "2026-12-03T07:19:51.890Z"
+              }
+            },
+            {
+              "cid": "c4djj5h1s1pqrp",
+              "text": "Product segmentation matters: high-velocity items suffer most when lead-time flexibility is low.",
+              "h": "3n0kc3ki8mqn",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh292m0eynk46",
+                  "pid": "p981loa1bkjll4",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh292m0eynk46",
+                    "pid": "p981loa1bkjll4"
+                  }
+                ],
+                "metinHash": "1q0jr9z14o5ilh",
+                "kaynakImza": "1as8amu1x3tygi",
+                "tarih": "2026-12-03T07:19:51.891Z"
+              }
+            },
+            {
+              "cid": "c3ko8f91iakigv",
+              "text": "Risk categories such as financial, environmental and labour disruptions amplify when alternatives are absent.",
+              "h": "1opiptl1rlq5pv",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh292m0eynk46",
+                  "pid": "p1ricgnjkz4rgl",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "plav61o1cvtt04",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, finansal, çevresel ve işgücü risklerinin tek kaynakta yoğunlaştığında artacağını belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "plav61o1cvtt04",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wh292m0eynk46",
+                    "pid": "p1ricgnjkz4rgl"
+                  },
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "plav61o1cvtt04"
+                  }
+                ],
+                "metinHash": "6bw7rqp13k3m",
+                "kaynakImza": "p3a26zs6wz31",
+                "tarih": "2026-12-03T07:19:51.891Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783myg4otu",
+          "type": "img",
+          "x": 550,
+          "y": 160,
+          "w": 360,
+          "h": 219,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1666148670142-2f01b117e6e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8M3x8YnJva2VuJTIwc3VwcGx5JTIwY2hhaW4lMjBkaWFncmFtfGVufDF8MHx8fDE3OTYyODIyOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "diagram",
+          "credit": "kenny cheng",
+          "creditUrl": "https://unsplash.com/photos/diagram-qmd2JlxWZNk?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx783mygkd2a",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "qmd2JlxWZNk",
+            "sayfa": "https://unsplash.com/photos/diagram-qmd2JlxWZNk?utm_source=acadex&utm_medium=referral",
+            "yazar": "kenny cheng",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 3460,
+            "h": 2108
+          }
+        },
+        {
+          "id": "mx783mygkd2a",
+          "type": "t",
+          "x": 550,
+          "y": 383,
+          "w": 360,
+          "h": 22,
+          "text": "Photo: kenny cheng / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "src": [
+        "wh292m0eynk46",
+        "w1rl9bqy1brqut4"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "sag",
+        "skor": 0.49
+      }
+    },
+    {
+      "id": "mx783ky5n9lf",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Leaders now treat diversification as a core responsibility, linking it directly to resilience. The key question is how to balance total cost of ownership with risk exposure and lead time while enabling continuous evaluation. A data‑driven process selects suppliers based on cost, risk, and long‑term goals, rather than a single purchase price.",
+      "els": [
+        {
+          "id": "mx783ky5ij0w",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Key question: How to diversify suppliers for resilience",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5sxkh",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5t1bo",
+          "type": "rect",
+          "x": 70,
+          "y": 196,
+          "w": 250,
+          "h": 290,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx783ky5e543",
+          "type": "rect",
+          "x": 70,
+          "y": 196,
+          "w": 250,
+          "h": 6,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx783ky5pyva",
+          "type": "ellipse",
+          "x": 169,
+          "y": 168,
+          "w": 52,
+          "h": 52,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx783ky5cspi",
+          "type": "h",
+          "x": 169,
+          "y": 176,
+          "w": 52,
+          "h": 36,
+          "text": "1",
+          "size": 24,
+          "color": "#FFFFFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx783ky522vm",
+          "type": "t",
+          "x": 84,
+          "y": 236,
+          "w": 222,
+          "h": 236,
+          "text": "What sourcing model balances total cost of ownership with risk exposure?",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "warn": [
+            "What sourcing model balances total cost of ownership with risk exposure?"
+          ],
+          "why": {
+            "What sourcing model balances total cost of ownership with risk exposure?": "no TCO claim"
+          },
+          "iddia": [
+            {
+              "cid": "c19ymg1l13ebf3n",
+              "text": "What sourcing model balances total cost of ownership with risk exposure?",
+              "h": "e2oqrn6tz0kt",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wm8nh6h1r7cwt3",
+                  "pid": "pd39o9r409bxl",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wm8nh6h1r7cwt3",
+                    "pid": "pd39o9r409bxl"
+                  }
+                ],
+                "metinHash": "17j92ceqaforc",
+                "kaynakImza": "rvjf9a1kxc1wu",
+                "tarih": "2026-12-03T07:19:47.100Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783ky5qe5z",
+          "type": "arrow",
+          "x": 324,
+          "y": 330,
+          "w": 26,
+          "h": 22,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5nc6d",
+          "type": "rect",
+          "x": 354,
+          "y": 196,
+          "w": 250,
+          "h": 290,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx783ky5sysu",
+          "type": "rect",
+          "x": 354,
+          "y": 196,
+          "w": 250,
+          "h": 6,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx783ky5eljp",
+          "type": "ellipse",
+          "x": 453,
+          "y": 168,
+          "w": 52,
+          "h": 52,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx783ky52xun",
+          "type": "h",
+          "x": 453,
+          "y": 176,
+          "w": 52,
+          "h": 36,
+          "text": "2",
+          "size": 24,
+          "color": "#FFFFFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5yq00",
+          "type": "t",
+          "x": 368,
+          "y": 236,
+          "w": 222,
+          "h": 236,
+          "text": "Which supplier mix delivers shorter lead times without inflating unit cost?",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "warn": [
+            "Which supplier mix delivers shorter lead times without inflating unit cost?"
+          ],
+          "why": {
+            "Which supplier mix delivers shorter lead times without inflating unit cost?": "no lead‑time claim"
+          },
+          "iddia": [
+            {
+              "cid": "c1p1jfre1qmx6py",
+              "text": "Which supplier mix delivers shorter lead times without inflating unit cost?",
+              "h": "1nj11mfxi6bun",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wm8nh6h1r7cwt3",
+                  "pid": "p11y7tw1esji65",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wm8nh6h1r7cwt3",
+                    "pid": "p11y7tw1esji65"
+                  }
+                ],
+                "metinHash": "1uqzvar1ivhyqb",
+                "kaynakImza": "gdbd73tahu3d",
+                "tarih": "2026-12-03T07:19:47.100Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783ky5o3av",
+          "type": "arrow",
+          "x": 608,
+          "y": 330,
+          "w": 26,
+          "h": 22,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5m4g4",
+          "type": "rect",
+          "x": 638,
+          "y": 196,
+          "w": 250,
+          "h": 290,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx783ky546o1",
+          "type": "rect",
+          "x": 638,
+          "y": 196,
+          "w": 250,
+          "h": 6,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx783ky5dhjc",
+          "type": "ellipse",
+          "x": 737,
+          "y": 168,
+          "w": 52,
+          "h": 52,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx783ky5gin0",
+          "type": "h",
+          "x": 737,
+          "y": 176,
+          "w": 52,
+          "h": 36,
+          "text": "3",
+          "size": 24,
+          "color": "#FFFFFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5l3c4",
+          "type": "t",
+          "x": 652,
+          "y": 236,
+          "w": 222,
+          "h": 236,
+          "text": "How can the chain embed continuous evaluation to keep the portfolio agile? [3]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "warn": [
+            "How can the chain embed continuous evaluation to keep the portfolio agile? [3]"
+          ],
+          "why": {
+            "How can the chain embed continuous evaluation to keep the portfolio agile? [3]": "no continuous eval claim"
+          },
+          "iddia": [
+            {
+              "cid": "c1htk8um93e6gg",
+              "text": "How can the chain embed continuous evaluation to keep the portfolio agile?",
+              "h": "1fnsmn71df5b8d",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wm8nh6h1r7cwt3",
+                  "pid": "pow9up0cagxms",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wm8nh6h1r7cwt3",
+                    "pid": "pow9up0cagxms"
+                  }
+                ],
+                "metinHash": "185s5wl18yhh13",
+                "kaynakImza": "bpgk3h1kjacur",
+                "tarih": "2026-12-03T07:19:47.100Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 12,
+      "src": [
+        "wm8nh6h1r7cwt3"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx783ky532hb",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "The decision matrix uses a make‑vs‑buy framework with qualitative labels. Option A is a domestic single‑source model, Option B a regional mix, and Option C a diversified global network. Executives can compare trade‑offs quickly before deeper analysis, helping them choose the mix that best aligns with cost, risk, and lead‑time objectives.",
+      "els": [
+        {
+          "id": "mx783ky5bi9w",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Decision matrix of three sourcing options",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ky56s7v",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783ky5k2bp",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 320,
+          "text": "",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Option",
+              "Cost",
+              "Risk",
+              "Lead Time"
+            ],
+            "rows": [
+              [
+                "Option A",
+                "Medium",
+                "High",
+                "Long"
+              ],
+              [
+                "Option B",
+                "Low",
+                "Medium",
+                "Medium"
+              ],
+              [
+                "Option C",
+                "High",
+                "Low",
+                "Short"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "c1920ir6mf33gs",
+              "text": "Option A · Medium · High · Long",
+              "h": "1pj4g0hoq9u1h",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mmesmx1nfy1vx",
+                  "pid": "pf3tb9j1aglg9p",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1sg881ttx5lql",
+                  "pid": "p1hcq4clu61rmh",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "pf3tb9j1aglg9p"
+                  },
+                  {
+                    "sid": "w1sg881ttx5lql",
+                    "pid": "p1hcq4clu61rmh"
+                  }
+                ],
+                "metinHash": "kooszz1ofhydh",
+                "kaynakImza": "1ai40tj1lsdpo9",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            },
+            {
+              "cid": "cvfd5kotvubmy",
+              "text": "Option B · Low · Medium · Medium",
+              "h": "t8p7mx1qoi0l5",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mmesmx1nfy1vx",
+                  "pid": "pf3tb9j1aglg9p",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1sg881ttx5lql",
+                  "pid": "p1hcq4clu61rmh",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "pf3tb9j1aglg9p"
+                  },
+                  {
+                    "sid": "w1sg881ttx5lql",
+                    "pid": "p1hcq4clu61rmh"
+                  }
+                ],
+                "metinHash": "wzpm8n1rven8t",
+                "kaynakImza": "1ai40tj1lsdpo9",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            },
+            {
+              "cid": "cqk77uq4gg22y",
+              "text": "Option C · High · Low · Short",
+              "h": "pabj4l21omg",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1mmesmx1nfy1vx",
+                  "pid": "pf3tb9j1aglg9p",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1sg881ttx5lql",
+                  "pid": "p1hcq4clu61rmh",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1mmesmx1nfy1vx",
+                    "pid": "pf3tb9j1aglg9p"
+                  },
+                  {
+                    "sid": "w1sg881ttx5lql",
+                    "pid": "p1hcq4clu61rmh"
+                  }
+                ],
+                "metinHash": "13g5m9bgywf5h",
+                "kaynakImza": "1ai40tj1lsdpo9",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783ky5ipvo",
+          "type": "t",
+          "x": 70,
+          "y": 478,
+          "w": 820,
+          "h": 34,
+          "text": "Source: [1, 4]",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1s19g8n17z5i0j",
+              "text": "Source:",
+              "h": "1axatvq19e7fxs",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "not_applicable",
+                "motor": "deterministik",
+                "kod": "olgu_degil",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "wn168n1y4i9z1",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:19:47.100Z"
+              }
+            }
+          ]
+        }
+      ],
+      "src": [
+        "w1mmesmx1nfy1vx",
+        "w1sg881ttx5lql"
+      ]
+    },
+    {
+      "id": "mx783kyu0tu8",
+      "lay": "two",
+      "bg": "clear",
+      "notes": "The two‑column view separates financial impact from risk exposure, reflecting guidance on segmented supply flexibility. Local sources are cheapest yet risky; regional blends balance cost and risk; global diversification cuts disruption risk at the expense of higher compliance effort. This contrast informs the action plan.",
+      "els": [
+        {
+          "id": "mx783kyuerzd",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Cost comparison vs. Risk assessment",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kyunvzr",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kyuls5v",
+          "type": "rect",
+          "x": 70,
+          "y": 158,
+          "w": 820,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx783kyuq5aj",
+          "type": "rect",
+          "x": 70,
+          "y": 158,
+          "w": 230,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kyu10vh",
+          "type": "t",
+          "x": 86,
+          "y": 178,
+          "w": 198,
+          "h": 120,
+          "text": "Cost comparison",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx783kyu8f5p",
+          "type": "ul",
+          "x": 312,
+          "y": 170,
+          "w": 566,
+          "h": 136,
+          "text": "Local sourcing keeps unit price low but adds inventory holding risk.\nRegional mix raises price modestly while improving buffer capacity.",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c11qeokk1w3unty",
+              "text": "Local sourcing keeps unit price low but adds inventory holding risk.",
+              "h": "1mhk95i1tczwag",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh292m0eynk46",
+                  "pid": "p17xxgvzy5h069",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "p35q8pc1upmn0u",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh292m0eynk46",
+                    "pid": "p17xxgvzy5h069"
+                  },
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "p35q8pc1upmn0u"
+                  }
+                ],
+                "metinHash": "gp4giy1eqcj50",
+                "kaynakImza": "broehi1a4t12u",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            },
+            {
+              "cid": "c1d8ycea9s56wc",
+              "text": "Regional mix raises price modestly while improving buffer capacity.",
+              "h": "1nkqrx5kdfna1",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh292m0eynk46",
+                  "pid": "p1ue6h4h6h2s1b",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh292m0eynk46",
+                    "pid": "p1ue6h4h6h2s1b"
+                  }
+                ],
+                "metinHash": "1wyt0edzb40sj",
+                "kaynakImza": "15s1tce1md01xe",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783kyu1rek",
+          "type": "rect",
+          "x": 70,
+          "y": 332,
+          "w": 820,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx783kyuevlp",
+          "type": "rect",
+          "x": 70,
+          "y": 332,
+          "w": 230,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx783kyu5yhb",
+          "type": "t",
+          "x": 86,
+          "y": 352,
+          "w": 198,
+          "h": 120,
+          "text": "Risk assessment",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx783kyudooa",
+          "type": "ul",
+          "x": 312,
+          "y": 344,
+          "w": 566,
+          "h": 136,
+          "text": "Global diversification lowers disruption risk but introduces compliance complexity.\nSupplier segmentation aligns high-margin items with flexible sources. [2, 5]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1gjjiui1ide562",
+              "text": "Global diversification lowers disruption risk but introduces compliance complexity.",
+              "h": "1mqs0q11uohqv5",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "83lgrw8kjva4",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:19:47.100Z"
+              }
+            },
+            {
+              "cid": "c1lvlna514oa6jz",
+              "text": "Supplier segmentation aligns high-margin items with flexible sources.",
+              "h": "1sahzjxfu2l6z",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wh292m0eynk46",
+                  "pid": "p17501zs1mhcch8",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "p11y251t11dflyv",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wh292m0eynk46",
+                    "pid": "p17501zs1mhcch8"
+                  },
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "p11y251t11dflyv"
+                  }
+                ],
+                "metinHash": "aek3j2fpqtqi",
+                "kaynakImza": "slrrdvbtlksx",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 3,
+      "src": [
+        "wh292m0eynk46",
+        "w1rl9bqy1brqut4"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx783kzyhmbr",
+      "lay": "time",
+      "bg": "clear",
+      "notes": "The timeline translates strategic decisions into concrete steps, beginning with data gathering, moving to supplier qualification using the matrix, and ending with a controlled pilot. Monitoring during the pilot ensures the model’s assumptions hold before full rollout. This completes the proposal and prepares executives for implementation.",
+      "els": [
+        {
+          "id": "mx783kzyfqa5",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "90-day action plan to launch diversification",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzy01u6",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzynnhw",
+          "type": "rect",
+          "x": 104,
+          "y": 166,
+          "w": 4,
+          "h": 246,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx783kzy5e5l",
+          "type": "ellipse",
+          "x": 94,
+          "y": 166,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx783kzylhap",
+          "type": "t",
+          "x": 140,
+          "y": 162,
+          "w": 190,
+          "h": 101,
+          "text": "Day 1-30",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx783kzyqrx7",
+          "type": "t",
+          "x": 340,
+          "y": 162,
+          "w": 550,
+          "h": 101,
+          "text": "Conduct internal spend analysis and segment products by velocity and margin.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Conduct internal spend analysis and segment products by velocity and margin."
+          ],
+          "why": {
+            "Conduct internal spend analysis and segment products by velocity and margin.": "no evidence of 1‑30 day plan"
+          },
+          "iddia": [
+            {
+              "cid": "c1mnt7th1izxd6l",
+              "text": "Day 1-30: Conduct internal spend analysis and segment products by velocity and margin.",
+              "h": "2rz10zpc4bv7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wm8nh6h1r7cwt3",
+                  "pid": "p1s4adcyt7qoa",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "p1901g231w34095",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wm8nh6h1r7cwt3",
+                    "pid": "p1s4adcyt7qoa"
+                  },
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "p1901g231w34095"
+                  }
+                ],
+                "metinHash": "6a7zo547in17",
+                "kaynakImza": "15ri5xv1g6ytad",
+                "tarih": "2026-12-03T07:19:51.892Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783kzyko0j",
+          "type": "ellipse",
+          "x": 94,
+          "y": 279,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx783kzy078g",
+          "type": "t",
+          "x": 140,
+          "y": 275,
+          "w": 190,
+          "h": 101,
+          "text": "Day 31-60",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx783kzykriz",
+          "type": "t",
+          "x": 340,
+          "y": 275,
+          "w": 550,
+          "h": 101,
+          "text": "Identify and qualify three alternative supplier groups per segment, applying the qualitative matrix.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Identify and qualify three alternative supplier groups per segment, applying the qualitative matrix."
+          ],
+          "why": {
+            "Identify and qualify three alternative supplier groups per segment, applying the qualitative matrix.": "no mention of 3 groups"
+          },
+          "iddia": [
+            {
+              "cid": "c1fgi5b61unpaec",
+              "text": "Day 31-60: Identify and qualify three alternative supplier groups per segment, applying the qualitative matrix.",
+              "h": "1rvofw314tseop",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "p1qtpvv61d675ps",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "p1qtpvv61d675ps"
+                  }
+                ],
+                "metinHash": "1ssv0mmhxh3b8",
+                "kaynakImza": "t139hulp1tmy",
+                "tarih": "2026-12-03T07:19:51.893Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx783kzy3z4u",
+          "type": "ellipse",
+          "x": 94,
+          "y": 392,
+          "w": 24,
+          "h": 24,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx783kzyy8an",
+          "type": "t",
+          "x": 140,
+          "y": 388,
+          "w": 190,
+          "h": 101,
+          "text": "Day 61-90",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx783kzydik2",
+          "type": "t",
+          "x": 340,
+          "y": 388,
+          "w": 550,
+          "h": 101,
+          "text": "Pilot the selected mix in 10 stores, monitor lead-time and cost metrics, and adjust contracts. [3, 5]",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Pilot the selected mix in 10 stores, monitor lead-time and cost metrics, and adjust contracts. [3, 5]"
+          ],
+          "why": {
+            "Pilot the selected mix in 10 stores, monitor lead-time and cost metrics, and adjust contracts. [3, 5]": "no 10‑store pilot"
+          },
+          "iddia": [
+            {
+              "cid": "cfqa8wl1vxu9dj",
+              "text": "Day 61-90: Pilot the selected mix in 10 stores, monitor lead-time and cost metrics, and adjust contracts.",
+              "h": "wh6v8bh8mrwv",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wm8nh6h1r7cwt3",
+                  "pid": "p1nc1lgp1bf9z6j",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1rl9bqy1brqut4",
+                  "pid": "p3akj631x715yl",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wm8nh6h1r7cwt3",
+                    "pid": "p1nc1lgp1bf9z6j"
+                  },
+                  {
+                    "sid": "w1rl9bqy1brqut4",
+                    "pid": "p3akj631x715yl"
+                  }
+                ],
+                "metinHash": "1qdi1021eqwzi",
+                "kaynakImza": "1idna5opuusvk",
+                "tarih": "2026-12-03T07:19:51.893Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 1,
+      "src": [
+        "wm8nh6h1r7cwt3",
+        "w1rl9bqy1brqut4"
+      ]
+    },
+    {
+      "id": "mx783kzyn2ib",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Do not read the list aloud. Say that every fact and number in the deck comes from these sources and that you can share the links afterwards, then move on to the closing slide.",
+      "els": [
+        {
+          "id": "mx783kzytm2z",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "References",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyrzqh",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyvrk8",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] resources.rework.com. (n.d.). Make vs Buy Decision Framework: Strategic Sourcing for Manufacturers. Retrieved December 3, 2026, from https://resources.rework.com/libraries/manufacturing-growth/make-vs-buy-decision-framework\n[2] supplychaindesk.com. (n.d.). Supply Chain Risk Management: A Practical Guide for 2026 — Supply Chain Desk. Retrieved December 3, 2026, from https://www.supplychaindesk.com/blog/supply-chain-risk-management\n[3] jaggaer.com. (n.d.). How Strategic Sourcing Builds Supply Chain Resilience. Retrieved December 3, 2026, from https://www.jaggaer.com/blog/how-strategic-sourcing-strengthens-supply-chain-resilience\n[4] diva-portal.org. (n.d.). Risk and cost assessment in supply chain decision making. Retrieved December 3, 2026, from https://www.diva-portal.org/smash/get/diva2:1324545/FULLTEXT01.pdf\n[5] magellanlogistics.com.au. (2020). Supply Chain Risk Management: Proven Methods That Work. Retrieved December 3, 2026, from https://www.magellanlogistics.com.au/supply-chain-risk-management-proven-methods-that-work",
+          "size": 15,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx783kzyzoii",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Repeat the key messages once more in short sentences: Day 1-30, Day 31-60, Day 61-90. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+      "els": [
+        {
+          "id": "mx783kzywnfe",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Thank you",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx783kzy1nfp",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx783kzyf0uf",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Questions?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "ax-pitch",
+    "ad": "Pitch",
+    "src": "Acadex · pitch (özgün)",
+    "def": {
+      "id": "ax-pitch",
+      "ad": "Pitch",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "head": "#0F172A",
+      "acc": "#4F46E5",
+      "accs": [
+        "#4F46E5",
+        "#0EA5E9",
+        "#10B981",
+        "#F59E0B"
+      ],
+      "hf": "Inter",
+      "bf": "Inter",
+      "src": "Acadex · pitch (özgün)",
+      "navy": "#0F172A",
+      "bic": {
+        "dz": "yok",
+        "kutu": "golge",
+        "r": 14
+      }
+    },
+    "bic": {
+      "dz": "yok",
+      "kutu": "golge",
+      "r": 14
+    },
+    "dark": false,
+    "ink": "#0F172A",
+    "head": "#0F172A",
+    "acc": "#4F46E5",
+    "hf": "Inter",
+    "bf": "Inter",
+    "soft": "#636976",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#F8FAFC",
+      "blue": "#E9EAFA",
+      "navy": "#0F172A"
+    },
+    "tint": [
+      "#DBDBF8",
+      "#D0ECF9",
+      "#D1EFE7",
+      "#F7EAD3"
+    ]
+  },
+  "temaProfil": "kurumsal",
+  "lang": "en",
+  "kaynaklar": [
+    {
+      "sid": "w1mmesmx1nfy1vx",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Make vs Buy Decision Framework: Strategic Sourcing for Manufacturers",
+      "url": "https://resources.rework.com/libraries/manufacturing-growth/make-vs-buy-decision-framework",
+      "site": "resources.rework.com",
+      "tarih": "",
+      "apa": "resources.rework.com. (n.d.). Make vs Buy Decision Framework: Strategic Sourcing for Manufacturers. Retrieved December 3, 2026, from https://resources.rework.com/libraries/manufacturing-growth/make-vs-buy-decision-framework",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "18q4wd5q2uqmh"
+      },
+      "parca": [
+        {
+          "pid": "pjm4oqc4ymhaa",
+          "metin": "Yet many manufacturers make these decisions casually: \"we've always made that,\" \"suppliers can't do it as well,\" \"buying is cheaper.\" These assumptions often prove wrong under rigorous analysis. Strategic make-vs-buy requires systematic evaluation of costs, capabilities, risks, and strategic",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1peh93213rn0cy",
+          "metin": "can't do it as well,\" \"buying is cheaper.\" These assumptions often prove wrong under rigorous analysis. Strategic make-vs-buy requires systematic evaluation of costs, capabilities, risks, and strategic fit.\n\n## Understanding the Make-vs-Buy Decision\n\nMake-vs-buy decisions determine which",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pmeubouwkumao",
+          "metin": "Capital limitations prevent adding capacity. Should you invest in capability or outsource and preserve capital?\n\nStrategic shifts question current configurations. As markets or strategies change, yesterday's make decisions might need reconsideration.\n\nNew product development presents",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pf3tb9j1aglg9p",
+          "metin": "development timeline affects decisions. If capability development takes 18 months but you need products in 6 months, buying is the only viable option in the short term. Long-term strategy might still favor developing capability and transitioning to make.\n\n**Risk Evaluation**\n\nMultiple risk types",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wh292m0eynk46",
+      "n": 2,
+      "tur": "web",
+      "baslik": "Supply Chain Risk Management: A Practical Guide for 2026 — Supply Chain Desk",
+      "url": "https://www.supplychaindesk.com/blog/supply-chain-risk-management",
+      "site": "supplychaindesk.com",
+      "tarih": "",
+      "apa": "supplychaindesk.com. (n.d.). Supply Chain Risk Management: A Practical Guide for 2026 — Supply Chain Desk. Retrieved December 3, 2026, from https://www.supplychaindesk.com/blog/supply-chain-risk-management",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1dl6demc8w82"
+      },
+      "parca": [
+        {
+          "pid": "p981loa1bkjll4",
+          "metin": "forecasting error, but it shrinks the response window.\n\n**Segmented supply flexibility**: Not all products need the same supply agility. High-velocity, low-margin products benefit from lean supply chains. High-margin, hard-to-forecast products benefit from supply flexibility (shorter lead times,",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1ricgnjkz4rgl",
+          "metin": "Before building a risk management program, it helps to be clear about what you are actually trying to prevent. Supply chain risks fall into five categories:\n\n**Supply-side risks**: supplier financial instability, capacity constraints, quality failures, single-source concentration, geographic",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1ue6h4h6h2s1b",
+          "metin": "risk that is straightforward to address. Qualifying 2-3 carriers per lane increases your options when one faces capacity problems.\n\n**Buffer stock for long-lead-time items**: Items with 8-12 week ocean transit times have inherent vulnerability to transportation disruption. The",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p17501zs1mhcch8",
+          "metin": "focus, and for good reason: a critical supplier failure is both highly impactful and something you can actually influence.\n\n### Supplier Segmentation\n\nNot all suppliers deserve the same risk management investment. The starting point is segmenting your supply base by two dimensions: **spend**",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p18v7cmp1v8j38x",
+          "metin": "The companies that managed those events best were not the ones with the most sophisticated risk models. They were the ones with better visibility into their supply networks, real alternatives already in place, and decision-making processes fast enough to actually use the information they",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p17xxgvzy5h069",
+          "metin": "and ERP or WMS failures that leave you operating blind.\n\n**Financial risks**: currency volatility that changes the economics of offshore sourcing, commodity price spikes, supplier payment terms pressure during their financial stress, and forex exposure on international contracts.\n\nMost risk",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wm8nh6h1r7cwt3",
+      "n": 3,
+      "tur": "web",
+      "baslik": "How Strategic Sourcing Builds Supply Chain Resilience",
+      "url": "https://www.jaggaer.com/blog/how-strategic-sourcing-strengthens-supply-chain-resilience",
+      "site": "jaggaer.com",
+      "tarih": "",
+      "apa": "jaggaer.com. (n.d.). How Strategic Sourcing Builds Supply Chain Resilience. Retrieved December 3, 2026, from https://www.jaggaer.com/blog/how-strategic-sourcing-strengthens-supply-chain-resilience",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "bb9djw1t0162a"
+      },
+      "parca": [
+        {
+          "pid": "pd39o9r409bxl",
+          "metin": "purchasing\n\nStrategic sourcing in supply chain management is an ongoing, data-driven process for selecting suppliers based on total cost of ownership, risk exposure, and long-term goals, not the price of a single transaction. Transactional purchasing is the opposite: a one-off event ending in a",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p11y7tw1esji65",
+          "metin": "JAGGAER Sourcing\n\n**Score suppliers on risk, not just price**\n\nBuild continuity, financial stability, and geographic exposure into every RFP, without slowing the cycle.\n\n## Sourcing Decisions That Hold Up Under Disruption\n\nEffective supply chain disruption management starts before the",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1s4adcyt7qoa",
+          "metin": "base\n\nSingle-source dependencies are invisible until they fail. McKinsey’s ongoing risk survey found **95%** of companies have visibility into Tier 1 supplier risk, but only **42%** report meaningful visibility beyond it. Of the **58%** who’ve mapped Tier 2 suppliers at all, fewer than half",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1nc1lgp1bf9z6j",
+          "metin": "chain management now operate as one function, not two.\n\nMulti-sourcing isn’t free. A second supplier at lower committed volume typically carries a 10–20% premium over a primary source — it can’t match the unit cost of a supplier receiving the bulk of demand.\n\nJAGGAER Sourcing\n\n**Score suppliers on",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pow9up0cagxms",
+          "metin": "# How Strategic Sourcing Strengthens Supply Chain Resilience\n\nDiversify the supplier base. Score risk into every RFP. Monitor continuously, not once at signing. That’s how strategic sourcing builds resilience — skip it, and tariff shocks, single-supplier failures, and geopolitical flashpoints find",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1sg881ttx5lql",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Risk and cost assessment in supply chain decision making",
+      "url": "https://www.diva-portal.org/smash/get/diva2:1324545/FULLTEXT01.pdf",
+      "site": "diva-portal.org",
+      "tarih": "",
+      "apa": "diva-portal.org. (n.d.). Risk and cost assessment in supply chain decision making. Retrieved December 3, 2026, from https://www.diva-portal.org/smash/get/diva2:1324545/FULLTEXT01.pdf",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "n9k6ne2t0hs2"
+      },
+      "parca": [
+        {
+          "pid": "p1hcq4clu61rmh",
+          "metin": "Slawomir Bieszk, I would very much like if the model shows me what is the overall cost of having this part implemented when it comes to MOQ vs. Lead time vs. Price. Because we might have suppliers who have shorter lead time that will aﬀect safety stock and on the other side we might have suppliers",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "w1rl9bqy1brqut4",
+      "n": 5,
+      "tur": "web",
+      "baslik": "Supply Chain Risk Management: Proven Methods That Work",
+      "url": "https://www.magellanlogistics.com.au/supply-chain-risk-management-proven-methods-that-work",
+      "site": "magellanlogistics.com.au",
+      "tarih": "2020",
+      "apa": "magellanlogistics.com.au. (2020). Supply Chain Risk Management: Proven Methods That Work. Retrieved December 3, 2026, from https://www.magellanlogistics.com.au/supply-chain-risk-management-proven-methods-that-work",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "unknown",
+        "tur": "bilinmiyor",
+        "yil": 2020,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "5okuzn1g8ezkb"
+      },
+      "parca": [
+        {
+          "pid": "plav61o1cvtt04",
+          "metin": "dependencies to assess exposure. From there, resilience comes through:*\n\n- ***Structured risk management:* identify, prioritise, and mitigate financial, legal, environmental, and labour risks using risk matrices and supplier prequalification.**\n- ***Supplier diversification:* avoid single points",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p11y251t11dflyv",
+          "metin": "risk matrix helps quantify which threats require immediate attention and which can be monitored. This objective evaluation ensures you allocate resources efficiently toward addressing risks with the greatest potential impact on operations.\n\n### 3. Prequalify and Evaluate Suppliers\n\nEffective",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1901g231w34095",
+          "metin": "*TL;DR: Effective supply chain risk management means moving beyond Tier 1 visibility and addressing hidden vulnerabilities in deeper supplier networks. **Tier 2 suppliers face a 21% higher disruption risk, and Tier 3 suppliers up to 38%, yet few organisations conduct** full due diligence before",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1qtpvv61d675ps",
+          "metin": "![](https://www.magellanlogistics.com.au/wp-content/uploads/2025/11/Supplier-Tiers_Supply-Chain-Risk-Management-300x97.png)\n\n## Understand and Identify Supply Chain Risks\n\nEffective supply chain risk management starts with recognising what can go wrong. Supply chain risk refers to anything that",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p3akj631x715yl",
+          "metin": "underprepared—[only one in six conducts due diligence on all key suppliers during procurement,](https://www.thebci.org/static/e02a3e5f-82e5-4ff1-b8bc61de9657e9c8/BCI-0007h-Supply-Chain-Resilience-ReportLow-Singles.pdf) while a quarter delays these crucial checks until after signing contracts.\n\nMany",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p35q8pc1upmn0u",
+          "metin": "and labour risks using risk matrices and supplier prequalification.**\n- ***Supplier diversification:* avoid single points of failure by sourcing across geographies and maintaining dual suppliers for critical inputs.**\n- ***Collaborative planning:* share forecasts and data transparently",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": false,
+    "talep": [
+      "karşılaştır",
+      "kıyas",
+      "compar"
+    ],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [
+      "matris"
+    ],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [],
+    "deger": [
+      90
+    ],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": [
+        "maliyet"
+      ]
+    }
+  },
+  "quality": {
+    "score": 100,
+    "issues": [],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 5,
+    "istek": 10,
+    "tam": 1,
+    "uret": [
+      "mx783ku1w077",
+      "mx783kzyacya",
+      "mx783kvs6gzl",
+      "mx783kww27du",
+      "mx783ky5n9lf",
+      "mx783ky532hb",
+      "mx783kyu0tu8",
+      "mx783kzyhmbr",
+      "mx783kzyn2ib",
+      "mx783kzyzoii"
+    ]
+  },
+  "updated": 1796282392400,
+  "qualityKey": "10|cover:Supplier Diversification for a 250‑Store Grocery Chain:434|list:Agenda:376|list:Single-source dependency threatens resilience:292|list:Supply chain vulnerabilities expose single sourcing:373|list:Key question: How to diversify suppliers for resilience:343|table:Decision matrix of three sourcing options:339|two:Cost comparison vs. Risk assessment:323|time:90-day action plan to launch diversification:340|refs:References:175|end:Thank you:199",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:18:31.506Z",
+    "h": "6a4e803d:11527",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        4,
+        "AI_IMAGE_IRRELEVANT",
+        "info",
+        null
+      ]
+    ],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        7
+      ]
+    ],
+    "profil": "kurumsal",
+    "tok": {
+      "gir": 15367,
+      "cik": 219,
+      "dusun": 399,
+      "top": 15985
+    },
+    "gk": {
+      "alindi": 10
+    }
+  }
+}

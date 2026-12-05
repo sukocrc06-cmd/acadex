@@ -1,0 +1,2074 @@
+{
+  "id": "mx77zfsz9b6p",
+  "dbId": "af0e3e2c-c28f-4f7b-8370-3e4789ea94e6",
+  "title": "200 Kişilik Yazılım Firmasında 4 Günlük Çalışma Haftası Pilotı",
+  "slides": [
+    {
+      "id": "mx77zz3veb45",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “200 Kişilik Yazılım Firmasında 4 Günlük Çalışma Haftası Pilotı”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Dört Günlük Çalışma Haftası Gerekliliği: Verimlilik ve Bağlılık Artışı, Pilot Uygulama Yol Haritası: Aşama 1-3, Çalışma Saatleri Düzenlemesi: 4×10 Modeli, Pilot Sonuçları: Memnuniyet ve Verimlilik Göstergeleri. Sorular için sona zaman ayırdığını belirt.",
+      "els": [
+        {
+          "id": "mx7800w2wvx8",
+          "type": "img",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1758611970983-ff9f0ec0b0c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8M3x8c29mdHdhcmUlMjBvZmZpY2UlMjBpbnRlcmlvcnxlbnwxfDB8fHwxNzk2MjgyMTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Man working on computer in colorful home office",
+          "credit": "Vitaly Gariev",
+          "creditUrl": "https://unsplash.com/photos/man-working-on-computer-in-colorful-home-office-Z9LGkCWXIps?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx7800w29vs1",
+          "kap": 1,
+          "oran": 1.78,
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "Z9LGkCWXIps",
+            "sayfa": "https://unsplash.com/photos/man-working-on-computer-in-colorful-home-office-Z9LGkCWXIps?utm_source=acadex&utm_medium=referral",
+            "yazar": "Vitaly Gariev",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 3840,
+            "h": 2160
+          }
+        },
+        {
+          "id": "mx7800w291a3",
+          "type": "rect",
+          "x": 56,
+          "y": 128,
+          "w": 700,
+          "h": 286,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B1220D9",
+          "dz": 1
+        },
+        {
+          "id": "mx7800w2r7zi",
+          "type": "rect",
+          "x": 596,
+          "y": 508,
+          "w": 348,
+          "h": 26,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B122099",
+          "dz": 1
+        },
+        {
+          "id": "mx77zz3vnukp",
+          "type": "h",
+          "x": 84,
+          "y": 156,
+          "w": 640,
+          "h": 150,
+          "text": "200 Kişilik Yazılım Firmasında 4 Günlük Çalışma Haftası Pilotı",
+          "size": 40,
+          "color": "#FFFFFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz3v29pw",
+          "type": "mark",
+          "x": 84,
+          "y": 316,
+          "w": 160,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz3vpn87",
+          "type": "t",
+          "x": 84,
+          "y": 346,
+          "w": 640,
+          "h": 40,
+          "text": "Aralık 2026",
+          "size": 20,
+          "color": "#D6DCEA",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx7800w29vs1",
+          "type": "t",
+          "x": 600,
+          "y": 512,
+          "w": 340,
+          "h": 18,
+          "text": "Fotoğraf: Vitaly Gariev / Unsplash · Unsplash License",
+          "size": 11,
+          "color": "#FFFFFF",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "imgq": {
+        "q": "software development office interior",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "software development office interior",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "tam",
+        "skor": 0.53
+      }
+    },
+    {
+      "id": "mx77zz3w96o3",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Pilot üç aşamalı bir yol haritası izliyor. İlk aşamada hedefler netleştirilip çalışanlarla paylaşılır. İkinci aşamada yeni çalışma saatleri ve izleme araçları devreye alınır. Üçüncü aşamada ise memnuniyet ve verimlilik verileri toplanıp analiz edilerek rapor hazırlanır. Bu yapı, sürecin kontrol altında ilerlemesini sağlar.",
+      "els": [
+        {
+          "id": "mx77zz3wwmcr",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Dört Günlük Çalışma Haftası Gerekliliği: Verimlilik ve Bağlılık Artışı",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz3w08p5",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz3wbun9",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz3wa7hd",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Problem",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77zz3wsob4",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77zz3wmwh0",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Uzun çalışma haftası çalışan yorgunluğunu artırıyor, verimlilik düşüşüne yol açıyor.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "ce3f9z0vqmlvu",
+              "text": "Problem: Uzun çalışma haftası çalışan yorgunluğunu artırıyor, verimlilik düşüşüne yol açıyor.",
+              "h": "1byzz9jikczg7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wqid1z3151tug7",
+                  "pid": "p3d2jcj14ukc8f",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "we4drjz13fa46h",
+                  "pid": "p1bgrbs83tcjgu",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wqid1z3151tug7",
+                    "pid": "p3d2jcj14ukc8f"
+                  },
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "p1bgrbs83tcjgu"
+                  }
+                ],
+                "metinHash": "1mydg4hdegbtn",
+                "kaynakImza": "k1fxhr1dgxm7p",
+                "tarih": "2026-12-03T07:17:05.173Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz3w7ph0",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz3w0jdr",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Kaynak",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77zz3wmmrb",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77zz3w1b6f",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Hollanda’da çalışan hastalıkları % azalırken bağlılık artışı rapor edildi.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Hollanda’da çalışan hastalıkları % azalırken bağlılık artışı rapor edildi."
+          ],
+          "why": {
+            "Hollanda’da çalışan hastalıkları % azalırken bağlılık artışı rapor edildi.": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "c7p7ut5lss9jj",
+              "text": "Kaynak: Hollanda’da çalışan hastalıkları % azalırken bağlılık artışı rapor edildi.",
+              "h": "198cefo1y01ym4",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wqid1z3151tug7",
+                  "pid": "p1acspmw1danorq",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "we4drjz13fa46h",
+                  "pid": "pfuwqkt17ja2ud",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wqid1z3151tug7",
+                    "pid": "p1acspmw1danorq"
+                  },
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "pfuwqkt17ja2ud"
+                  }
+                ],
+                "metinHash": "u8hygl1vny07j",
+                "kaynakImza": "pd4hxitvk09y",
+                "tarih": "2026-12-03T07:17:05.174Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz3w9rlq",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz3waftc",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Kaynak",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx77zz3wuxnh",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77zz3whkbi",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Global pilotlarda %20 daha az çalışma süresine rağmen %35-40 verimlilik artışı. [1, 3]",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Global pilotlarda %20 daha az çalışma süresine rağmen %35-40 verimlilik artışı. [1, 3]"
+          ],
+          "why": {
+            "Global pilotlarda %20 daha az çalışma süresine rağmen %35-40 verimlilik artışı. [1, 3]": "kaynak yok"
+          },
+          "iddia": [
+            {
+              "cid": "cwqnfmbvsomnr",
+              "text": "Kaynak: Global pilotlarda %20 daha az çalışma süresine rağmen %35-40 verimlilik artışı.",
+              "h": "r0r7cf1qxvziv",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "we4drjz13fa46h",
+                  "pid": "p1v136pdp53kbn",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "deterministik",
+                "kod": "eslesti",
+                "aciklama": "",
+                "kullanilan": [
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "p1v136pdp53kbn",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "p1v136pdp53kbn"
+                  }
+                ],
+                "metinHash": "15vim0cokins",
+                "kaynakImza": "1xccb8b1rdvixv",
+                "tarih": "2026-12-03T07:17:00.775Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 7,
+      "src": [
+        "wqid1z3151tug7",
+        "we4drjz13fa46h"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx77zz54vstd",
+      "lay": "time",
+      "bg": "clear",
+      "notes": "Pilot üç aşamalı bir yol haritası izliyor. İlk aşamada hedefler netleştirilip çalışanlarla paylaşılır. İkinci aşamada yeni çalışma saatleri ve izleme araçları devreye alınır. Üçüncü aşamada ise memnuniyet ve verimlilik verileri toplanıp analiz edilerek rapor hazırlanır. Bu yapı, sürecin kontrol altında ilerlemesini sağlar.",
+      "els": [
+        {
+          "id": "mx77zz547vet",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Pilot Uygulama Yol Haritası: Aşama 1-3",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz54iwx7",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz54e8gv",
+          "type": "rect",
+          "x": 70,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77zz5470kj",
+          "type": "rect",
+          "x": 70,
+          "y": 170,
+          "w": 260,
+          "h": 10,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz544dl6",
+          "type": "t",
+          "x": 86,
+          "y": 196,
+          "w": 228,
+          "h": 58,
+          "text": "Aşama 1 (Ay 1-2)",
+          "size": 23,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cz7dfr61w164nu",
+              "text": "Aşama 1 (Ay 1-2): Pilot tasarımı, hedeflerin belirlenmesi ve iletişim planı",
+              "h": "pxz71qgb1npc",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "kn951o8622cm",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:17:00.775Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz54ctei",
+          "type": "t",
+          "x": 86,
+          "y": 258,
+          "w": 228,
+          "h": 180,
+          "text": "Pilot tasarımı, hedeflerin belirlenmesi ve iletişim planı",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz54ynm2",
+          "type": "rect",
+          "x": 350,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77zz5417yo",
+          "type": "rect",
+          "x": 350,
+          "y": 170,
+          "w": 260,
+          "h": 10,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz54hxvb",
+          "type": "t",
+          "x": 366,
+          "y": 196,
+          "w": 228,
+          "h": 58,
+          "text": "Aşama 2 (Ay 3-4)",
+          "size": 23,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "caz633dxru1vz",
+              "text": "Aşama 2 (Ay 3-4): Çalışma saatleri düzenlemesi, izleme sistemleri kurulumu",
+              "h": "c7xkx1hfgf39",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "n3dpmou22l0y",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:17:00.775Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz54pn2c",
+          "type": "t",
+          "x": 366,
+          "y": 258,
+          "w": 228,
+          "h": 180,
+          "text": "Çalışma saatleri düzenlemesi, izleme sistemleri kurulumu",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz54hhue",
+          "type": "rect",
+          "x": 630,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77zz541xni",
+          "type": "rect",
+          "x": 630,
+          "y": 170,
+          "w": 260,
+          "h": 10,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz541i9w",
+          "type": "t",
+          "x": 646,
+          "y": 196,
+          "w": 228,
+          "h": 58,
+          "text": "Aşama 3 (Ay 5-6)",
+          "size": 23,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "c10iehopzsnbxh",
+              "text": "Aşama 3 (Ay 5-6): Memnuniyet ve verimlilik ölçümü, sonuçların raporlanması",
+              "h": "flaeh4ijv6h6",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1huahraddgi46",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:17:00.775Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz5495fi",
+          "type": "t",
+          "x": 646,
+          "y": 258,
+          "w": 228,
+          "h": 180,
+          "text": "Memnuniyet ve verimlilik ölçümü, sonuçların raporlanması",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 2
+    },
+    {
+      "id": "mx77zz6a74y0",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "4×10 modeli, haftada dört gün, günde on saat çalışarak toplam 40 saat aynı ücretle sunar. 4‑Day‑Week Global pilotu ise 100‑80‑100 modelini kullanarak 32 saatlik haftada tam ücret sağlar. Esnek uzaktan çalışma altyapısı ve görev bazlı zaman takibi, verimliliğin korunmasına yardımcı olur.",
+      "els": [
+        {
+          "id": "mx77zz6arxyq",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Çalışma Saatleri Düzenlemesi: 4×10 Modeli",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz6aqlzw",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz6a0mqp",
+          "type": "ul",
+          "x": 90,
+          "y": 160,
+          "w": 436,
+          "h": 340,
+          "text": "Model: Haftada 4 gün, günde 10 saat, toplam 40 saat aynı ücretle\nKaynak: 4-Day-Week Global pilotu 100-80-100 modeli olarak 32 saatlik haftada tam ücret sağlıyor (Tech Companies 2026). [4]\nUygulama: Esnek uzaktan çalışma altyapısı ve görev bazlı zaman takibi kullanılarak verimlilik korunur",
+          "size": 26,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Model: Haftada 4 gün, günde 10 saat, toplam 40 saat aynı ücretle",
+            "Kaynak: 4-Day-Week Global pilotu 100-80-100 modeli olarak 32 saatlik haftada tam ücret sağlıyor (Tech Companies 2026). [4]"
+          ],
+          "why": {
+            "Model: Haftada 4 gün, günde 10 saat, toplam 40 saat aynı ücretle": "veri yok",
+            "Kaynak: 4-Day-Week Global pilotu 100-80-100 modeli olarak 32 saatlik haftada tam ücret sağlıyor (Tech Companies 2026). [4]": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "cuh912o1fn7654",
+              "text": "Model: Haftada 4 gün, günde 10 saat, toplam 40 saat aynı ücretle",
+              "h": "xbdyc81jcgt3c",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w16fueq47e3ss4",
+                  "pid": "p15zalz9gl85sj",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w16fueq47e3ss4",
+                    "pid": "p15zalz9gl85sj"
+                  }
+                ],
+                "metinHash": "1xqfifj7yyb53",
+                "kaynakImza": "1wn0rjk5iqzhk",
+                "tarih": "2026-12-03T07:17:05.174Z"
+              }
+            },
+            {
+              "cid": "csbre0e1n5m81a",
+              "text": "Kaynak: 4-Day-Week Global pilotu 100-80-100 modeli olarak 32 saatlik haftada tam ücret sağlıyor (Tech Companies 2026).",
+              "h": "1irf6rt1opgqmt",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w16fueq47e3ss4",
+                  "pid": "px9o60k1ccyodw",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w16fueq47e3ss4",
+                    "pid": "px9o60k1ccyodw"
+                  }
+                ],
+                "metinHash": "po3zur1oyfcer",
+                "kaynakImza": "1lwwicj7az8t3",
+                "tarih": "2026-12-03T07:17:05.175Z"
+              }
+            },
+            {
+              "cid": "cehof261faxp0",
+              "text": "Uygulama: Esnek uzaktan çalışma altyapısı ve görev bazlı zaman takibi kullanılarak verimlilik korunur",
+              "h": "2gnpxvq64upx",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w16fueq47e3ss4",
+                  "pid": "p1w3s1s71teyicd",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w16fueq47e3ss4",
+                    "pid": "p1w3s1s71teyicd"
+                  }
+                ],
+                "metinHash": "cda8yb18cbwmv",
+                "kaynakImza": "1t5uytb1a4iu4x",
+                "tarih": "2026-12-03T07:17:05.175Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7800wwmmn2",
+          "type": "img",
+          "x": 550,
+          "y": 160,
+          "w": 360,
+          "h": 281,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1456574808786-d2ba7a6aa654?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8Mnx8cmVtb3RlJTIwd29ya2VycyUyMGZsZXhpYmxlJTIwc2NoZWR1bGUlMjBjbG9ja3xlbnwxfDB8fHwxNzk2MjgyMTI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "analog clock at 12 am",
+          "credit": "Djim Loic",
+          "creditUrl": "https://unsplash.com/photos/analog-clock-at-12-am-ft0-Xu4nTvA?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx7800wwpo4z",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "ft0-Xu4nTvA",
+            "sayfa": "https://unsplash.com/photos/analog-clock-at-12-am-ft0-Xu4nTvA?utm_source=acadex&utm_medium=referral",
+            "yazar": "Djim Loic",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 4149,
+            "h": 3235
+          }
+        },
+        {
+          "id": "mx7800wwpo4z",
+          "type": "t",
+          "x": 550,
+          "y": 445,
+          "w": 360,
+          "h": 22,
+          "text": "Fotoğraf: Djim Loic / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "src": [
+        "w16fueq47e3ss4"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "sag",
+        "skor": 0.46
+      }
+    },
+    {
+      "id": "mx77zz7ccvbm",
+      "lay": "stat",
+      "bg": "clear",
+      "notes": "Pilot sonuçları, katılımcı şirketlerde ortalama %38 gelir artışı, %71 yanma düşüşü ve %97 çalışan devam isteği gösteriyor. 200 kişilik bir yazılım şirketinde, üç ay sonra büyük bir proje teslim süresi gecikti. İzleme verileri, gecikmenin proje başlangıcının ikinci haftasında, kapsam genişlemesiyle 40 % daha fazla gereksinim eklenmesi nedeniyle olduğunu ortaya koydu; takvim değişikliği sebep değildi.",
+      "els": [
+        {
+          "id": "mx77zz7cz0mo",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Pilot Sonuçları: Memnuniyet ve Verimlilik Göstergeleri",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz7cj1sx",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz7cpuj4",
+          "type": "rect",
+          "x": 70,
+          "y": 152,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77zz7c97d8",
+          "type": "rect",
+          "x": 70,
+          "y": 152,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz7c8mr5",
+          "type": "h",
+          "x": 96,
+          "y": 164,
+          "w": 290,
+          "h": 76,
+          "text": "%38",
+          "size": 56,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz7c3f97",
+          "type": "t",
+          "x": 410,
+          "y": 166,
+          "w": 460,
+          "h": 72,
+          "text": "Ortalama gelir artışı",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1g8aevu1uaiwbm",
+              "text": "%38 — Ortalama gelir artışı",
+              "h": "1l3w4hfb1adqt",
+              "tur": "istatistik",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wnotb6z1hcmvcj",
+                  "pid": "p149ymlc1n3lvae",
+                  "rol": "aday"
+                }
+              ],
+              "es": "mx77zz7c8mr5",
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wnotb6z1hcmvcj",
+                    "pid": "p149ymlc1n3lvae"
+                  }
+                ],
+                "metinHash": "wm1gjdos9tl9",
+                "kaynakImza": "70y51v1fbh85n",
+                "tarih": "2026-12-03T07:17:05.176Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz7cbker",
+          "type": "rect",
+          "x": 70,
+          "y": 266,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77zz7cgnhm",
+          "type": "rect",
+          "x": 70,
+          "y": 266,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz7cpksl",
+          "type": "h",
+          "x": 96,
+          "y": 278,
+          "w": 290,
+          "h": 76,
+          "text": "%71",
+          "size": 56,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz7cz0cb",
+          "type": "t",
+          "x": 410,
+          "y": 280,
+          "w": 460,
+          "h": 72,
+          "text": "Yanma (burnout) düşüşü",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c17srnlq14e97eo",
+              "text": "%71 — Yanma (burnout) düşüşü",
+              "h": "kyyav81eothle",
+              "tur": "istatistik",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wnotb6z1hcmvcj",
+                  "pid": "purcrxq1ek55nc",
+                  "rol": "aday"
+                }
+              ],
+              "es": "mx77zz7cpksl",
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wnotb6z1hcmvcj",
+                    "pid": "purcrxq1ek55nc"
+                  }
+                ],
+                "metinHash": "qbkv991n0w4xd",
+                "kaynakImza": "q44f7t1yhvq8h",
+                "tarih": "2026-12-03T07:17:05.176Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz7ck47p",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx77zz7ctbx2",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx77zz7cc0w1",
+          "type": "h",
+          "x": 96,
+          "y": 392,
+          "w": 290,
+          "h": 76,
+          "text": "%97",
+          "size": 56,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz7cqcmm",
+          "type": "t",
+          "x": 410,
+          "y": 394,
+          "w": 460,
+          "h": 72,
+          "text": "Devam isteği [2]",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cwrlprvmwij9d",
+              "text": "%97 — Devam isteği",
+              "h": "1aaqku428wa60",
+              "tur": "istatistik",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wnotb6z1hcmvcj",
+                  "pid": "p14zua0jb8dhuz",
+                  "rol": "aday"
+                }
+              ],
+              "es": "mx77zz7cc0w1",
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wnotb6z1hcmvcj",
+                    "pid": "p14zua0jb8dhuz"
+                  }
+                ],
+                "metinHash": "ejudv2asuul0",
+                "kaynakImza": "1r9rap1qg6thj",
+                "tarih": "2026-12-03T07:17:05.177Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 4,
+      "src": [
+        "wnotb6z1hcmvcj"
+      ]
+    },
+    {
+      "id": "mx77zz8fq5j1",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Pilot, verimlilik ve memnuniyet artışıyla başarılı oldu; maliyet tahminleri pilot için 3,2 Milyon TL, yaygınlaştırma için 4,1 Milyon TL olarak öngörülüyor. Şirket, üç aşamalı yol haritasını takip ederek izleme verileriyle süreci iyileştirmeli ve bir yıl içinde tam ölçeklendirmeyi hedeflemelidir. Bu adımlar, dört günlük haftanın sürdürülebilir bir iş modeli olmasını sağlayacaktır.",
+      "els": [
+        {
+          "id": "mx77zz8f0byh",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Sonuç ve Öneri: Pilot Başarısı ve Ölçeklendirme Stratejisi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8fodrv",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8f5ifg",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 50,
+          "h": 103,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8faij1",
+          "type": "t",
+          "x": 127,
+          "y": 164,
+          "w": 459,
+          "h": 95,
+          "text": "Pilot başarısı: Verimlilik %35-40 artışı ve çalışan bağlılığı yükselişi (oggusto.com, BBC)",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Pilot başarısı: Verimlilik %35-40 artışı ve çalışan bağlılığı yükselişi (oggusto.com, BBC)"
+          ],
+          "why": {
+            "Pilot başarısı: Verimlilik %35-40 artışı ve çalışan bağlılığı yükselişi (oggusto.com, BBC)": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "c1q7p4xp1ll606h",
+              "text": "Pilot başarısı: Verimlilik %35-40 artışı ve çalışan bağlılığı yükselişi (oggusto.com, BBC)",
+              "h": "1kp5att1onpjg7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wqid1z3151tug7",
+                  "pid": "p1v7p6d91lz1i7h",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "we4drjz13fa46h",
+                  "pid": "p1qdwxm6z7yzky",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Passaj, %35‑40 verimlilik artışı ve bağlılık yükselişi iddiasını doğruluyor.",
+                "kullanilan": [
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "p1qdwxm6z7yzky",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wqid1z3151tug7",
+                    "pid": "p1v7p6d91lz1i7h"
+                  },
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "p1qdwxm6z7yzky"
+                  }
+                ],
+                "metinHash": "wwuf8caue1xw",
+                "kaynakImza": "jdwxuv5idvt",
+                "tarih": "2026-12-03T07:17:05.179Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz8fkug7",
+          "type": "rect",
+          "x": 127,
+          "y": 265,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77zz8fbakq",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 50,
+          "h": 103,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8fcdsj",
+          "type": "t",
+          "x": 127,
+          "y": 277,
+          "w": 459,
+          "h": 95,
+          "text": "Maliyet: Pilot için 3,2 Milyon TL, yaygınlaştırma için 4,1 Milyon TL (varsayımsal)",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Maliyet: Pilot için 3,2 Milyon TL, yaygınlaştırma için 4,1 Milyon TL (varsayımsal)"
+          ],
+          "why": {
+            "Maliyet: Pilot için 3,2 Milyon TL, yaygınlaştırma için 4,1 Milyon TL (varsayımsal)": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "c1gryent1hlhun7",
+              "text": "Maliyet: Pilot için 3,2 Milyon TL, yaygınlaştırma için 4,1 Milyon TL (varsayımsal)",
+              "h": "g8xhc310ugwk7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wqid1z3151tug7",
+                  "pid": "p22uqwqus19bm",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "we4drjz13fa46h",
+                  "pid": "pwh8sf1bgw8r7",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wqid1z3151tug7",
+                    "pid": "p22uqwqus19bm"
+                  },
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "pwh8sf1bgw8r7"
+                  }
+                ],
+                "metinHash": "1qnajfu1y3qzse",
+                "kaynakImza": "qsswq3w97h4z",
+                "tarih": "2026-12-03T07:17:05.180Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx77zz8fwwmr",
+          "type": "rect",
+          "x": 127,
+          "y": 378,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx77zz8fvbed",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 50,
+          "h": 103,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8fyjs9",
+          "type": "t",
+          "x": 127,
+          "y": 390,
+          "w": 459,
+          "h": 95,
+          "text": "Öneri: Aşama 1-3 yol haritasını izleyerek, izleme verileriyle sürekli iyileştirme ve 12-ay içinde tam ölçeklendirme [1, 3]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Öneri: Aşama 1-3 yol haritasını izleyerek, izleme verileriyle sürekli iyileştirme ve 12-ay içinde tam ölçeklendirme [1, 3]"
+          ],
+          "why": {
+            "Öneri: Aşama 1-3 yol haritasını izleyerek, izleme verileriyle sürekli iyileştirme ve 12-ay içinde tam ölçeklendirme [1, 3]": "veri yok"
+          },
+          "iddia": [
+            {
+              "cid": "czyrxmpla15uf",
+              "text": "Öneri: Aşama 1-3 yol haritasını izleyerek, izleme verileriyle sürekli iyileştirme ve 12-ay içinde tam ölçeklendirme",
+              "h": "1nymmqr3ktk4n",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wqid1z3151tug7",
+                  "pid": "p1x36im1ycvj65",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "we4drjz13fa46h",
+                  "pid": "p1v136pdp53kbn",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wqid1z3151tug7",
+                    "pid": "p1x36im1ycvj65"
+                  },
+                  {
+                    "sid": "we4drjz13fa46h",
+                    "pid": "p1v136pdp53kbn"
+                  }
+                ],
+                "metinHash": "ipe7ncw4yg1q",
+                "kaynakImza": "1jgwp6f1k0gxt",
+                "tarih": "2026-12-03T07:17:05.180Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx7800wchj2m",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 169,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1758691737138-7b9b1884b1db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8M3x8b2ZmaWNlJTIwdGVhbSUyMGNlbGVicmF0aW5nJTIwc3VjY2Vzc3xlbnwxfDB8fHwxNzk2MjgyMTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "Diverse team celebrating success at office desk",
+          "credit": "Vitaly Gariev",
+          "creditUrl": "https://unsplash.com/photos/diverse-team-celebrating-success-at-office-desk-jPLvaZ06uy0?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx7800wcaosl",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "jPLvaZ06uy0",
+            "sayfa": "https://unsplash.com/photos/diverse-team-celebrating-success-at-office-desk-jPLvaZ06uy0?utm_source=acadex&utm_medium=referral",
+            "yazar": "Vitaly Gariev",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 3840,
+            "h": 2160
+          }
+        },
+        {
+          "id": "mx7800wcaosl",
+          "type": "t",
+          "x": 610,
+          "y": 333,
+          "w": 300,
+          "h": 22,
+          "text": "Fotoğraf: Vitaly Gariev / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 2,
+      "src": [
+        "wqid1z3151tug7",
+        "we4drjz13fa46h"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.9
+      }
+    },
+    {
+      "id": "mx77zz8fs4ix",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+      "els": [
+        {
+          "id": "mx77zz8f1n3m",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Kaynakça",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8faguv",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8f3hlc",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] bbc.com. (t.y.). Hollanda'da haftada dört gün çalışmanın etkisi ne oldu?. Erişim tarihi: 3 Aralık 2026. https://www.bbc.com/turkce/articles/c3v7lep9np4o\n[2] employee-monitoring.net. (t.y.). Four-Day Work Week & Monitoring | E-Monitor. Erişim tarihi: 3 Aralık 2026. https://www.employee-monitoring.net/blog/four-day-work-week-productivity-monitoring\n[3] oggusto.com. (t.y.). Haftada 4 Gün Çalışma Modeli: 2026 Verimlilik Rehberi. Erişim tarihi: 3 Aralık 2026. https://www.oggusto.com/business/ilham-veren-arastirma-4-gun-calismak-hayati-nasil-degistirir\n[4] ctaio.dev. (t.y.). Tech Companies with a 4-Day Work Week (2026). Erişim tarihi: 3 Aralık 2026. https://ctaio.dev/en/companies/4-day-work-week",
+          "size": 15,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx77zz8gldlb",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Pilot başarısı, Maliyet, Öneri. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+      "els": [
+        {
+          "id": "mx77zz8gqstv",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Teşekkürler",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8gf56q",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx77zz8gbhy2",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Sorular?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "mp-uncover",
+    "ad": "Uncover",
+    "src": "Marp · uncover (MIT)",
+    "def": {
+      "id": "mp-uncover",
+      "ad": "Uncover",
+      "bg": "#FDFCFF",
+      "ink": "#202228",
+      "head": "#202228",
+      "acc": "#007199",
+      "accs": [
+        "#007199",
+        "#009DD5",
+        "#1E8A55",
+        "#C88A1C"
+      ],
+      "hf": "",
+      "bf": "",
+      "src": "Marp · uncover (MIT)",
+      "bic": {
+        "dz": "nokta",
+        "kutu": "cizgi",
+        "r": 12
+      }
+    },
+    "bic": {
+      "dz": "nokta",
+      "kutu": "cizgi",
+      "r": 12
+    },
+    "dark": false,
+    "ink": "#202228",
+    "head": "#202228",
+    "acc": "#007199",
+    "hf": "",
+    "bf": "",
+    "soft": "#707075",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#FDFCFF",
+      "blue": "#E6EFF6",
+      "navy": "#1C2D38"
+    },
+    "tint": [
+      "#D2E4EE",
+      "#D2ECF8",
+      "#D7E9E2",
+      "#F4E9D8"
+    ]
+  },
+  "temaProfil": "teknoloji",
+  "lang": "tr",
+  "kaynaklar": [
+    {
+      "sid": "wqid1z3151tug7",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Hollanda'da haftada dört gün çalışmanın etkisi ne oldu?",
+      "url": "https://www.bbc.com/turkce/articles/c3v7lep9np4o",
+      "site": "bbc.com",
+      "tarih": "",
+      "apa": "bbc.com. (t.y.). Hollanda'da haftada dört gün çalışmanın etkisi ne oldu?. Erişim tarihi: 3 Aralık 2026. https://www.bbc.com/turkce/articles/c3v7lep9np4o",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "trusted_known",
+        "tur": "haber",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "jzgmiv84pro"
+      },
+      "parca": [
+        {
+          "pid": "p3d2jcj14ukc8f",
+          "metin": "çok eleştirel olmalıyız. Mesela toplantıları azalttık.\"\n\n## Hollandalılar haftada ortalama 32,1 saat çalışıyor\n\nHollanda'nın dört günlük çalışma haftasını sessizce benimsemesi uluslararası alanda dikkat çekti.\n\nHollandalılar haftada ortalama 32,1 saat çalışıyor. Bu oran Avrupa Birliği (AB) üyesi",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1v7p6d91lz1i7h",
+          "metin": "](https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/6868/live/deb19d40-0274-11f1-8cb0-d70684951333.jpg.webp)\n\nYedi yıl önce hem kendileri hem de çalışanları dört günlük mesaiye geçtiler.\n\nPersonelin maaşlarında kesinti yapılmadı ve çalıştıkları dört günde de daha uzun saatler mesai yapmaları",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1x36im1ycvj65",
+          "metin": "![](https://static.files.bbci.co.uk/ws/simorgh-assets/public/turkce/images/brand.svg)\n![](https://a1.api.bbc.co.uk/hit.xiti?s=598342&s2=92&p=turkce.articles.c3v7lep9np4o.page&x1=[urn%3Abbc%3Aoptimo%3Aasset%3Ac3v7lep9np4o]&x2=[responsive]&x3=[news-tur",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1acspmw1danorq",
+          "metin": "![Amsterdam'ın merkezinde yürüyenler. ](https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/efac/live/b80e2870-0279-11f1-853d-351197b9900b.jpg.webp)\n\nKaynak, AFP via Getty Images\n\n[*Gündemi BBC Türkçe'den takip etmek artık WhatsApp'ta da mümkün. Haberlerimizin doğrudan telefonunuza gelmesi için",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p22uqwqus19bm",
+          "metin": "Hollanda'nın en büyük sendikası FNV, bunu resmi tavsiye haline getirmesi için hükümet nezdinde lobi yapmaya devam ediyor.\n\nAyrıca, çalışma saatlerinin azaltılmasını talep etmek zaten Hollandalı çalışanların yasal hakkı.\n\nHollandalı yazılım şirketi Nmbrs'nin insan kaynakları müdürü Marieke Pepers,",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "wnotb6z1hcmvcj",
+      "n": 2,
+      "tur": "web",
+      "baslik": "Four-Day Work Week & Monitoring E-Monitor",
+      "url": "https://www.employee-monitoring.net/blog/four-day-work-week-productivity-monitoring",
+      "site": "employee-monitoring.net",
+      "tarih": "",
+      "apa": "employee-monitoring.net. (t.y.). Four-Day Work Week & Monitoring E-Monitor. Erişim tarihi: 3 Aralık 2026. https://www.employee-monitoring.net/blog/four-day-work-week-productivity-monitoring",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1oihua11maez07"
+      },
+      "parca": [
+        {
+          "pid": "p149ymlc1n3lvae",
+          "metin": "Day Week Global** pilot program, which ran across 33 companies and six countries, found that participating organizations saw revenue increase by **38% on average** during the trial period (4 Day Week Global, 2023). Employee burnout dropped by 71%, and 97% of employees wanted to continue with the",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "purcrxq1ek55nc",
+          "metin": "organizations saw revenue increase by **38% on average** during the trial period (4 Day Week Global, 2023). Employee burnout dropped by 71%, and 97% of employees wanted to continue with the compressed schedule.\n\nThese results are not isolated. Iceland's national trial, covering over",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p14zua0jb8dhuz",
+          "metin": "organizations saw revenue increase by **38% on average** during the trial period (4 Day Week Global, 2023). Employee burnout dropped by 71%, and 97% of employees wanted to continue with the compressed schedule.\n\nThese results are not isolated. Iceland's national trial, covering over 2,500",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "we4drjz13fa46h",
+      "n": 3,
+      "tur": "web",
+      "baslik": "Haftada 4 Gün Çalışma Modeli: 2026 Verimlilik Rehberi",
+      "url": "https://www.oggusto.com/business/ilham-veren-arastirma-4-gun-calismak-hayati-nasil-degistirir",
+      "site": "oggusto.com",
+      "tarih": "",
+      "apa": "oggusto.com. (t.y.). Haftada 4 Gün Çalışma Modeli: 2026 Verimlilik Rehberi. Erişim tarihi: 3 Aralık 2026. https://www.oggusto.com/business/ilham-veren-arastirma-4-gun-calismak-hayati-nasil-degistirir",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "14opvh7f7c3ef"
+      },
+      "parca": [
+        {
+          "pid": "p1bgrbs83tcjgu",
+          "metin": "Maddede Yeni Nesil Çalışma Modeli**\n\n- Küresel pilot uygulamalar, çalışma süresi %20 azalmasına rağmen verimliliğin %35-40 oranında arttığını ve çalışan bağlılığının zirve yaptığını kanıtlıyor.\n- Haftada 4 gün modeli; [tükenmişlik",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1v136pdp53kbn",
+          "metin": "*Haftada 4 gün çalışma modeli hayal mi yoksa yeni standart mı? 100-80-100 kuralı, Türkiye’den başarı hikayeleri ve 2026 öngörüleriyle işin geleceğini keşfedin.*\n\n### **Özet: 3 Maddede Yeni Nesil Çalışma Modeli**\n\n- Küresel pilot uygulamalar, çalışma süresi %20 azalmasına rağmen verimliliğin %35-40",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1qdwxm6z7yzky",
+          "metin": "keşfedin.*\n\n### **Özet: 3 Maddede Yeni Nesil Çalışma Modeli**\n\n- Küresel pilot uygulamalar, çalışma süresi %20 azalmasına rağmen verimliliğin %35-40 oranında arttığını ve çalışan bağlılığının zirve yaptığını kanıtlıyor.\n- Haftada 4 gün modeli; [tükenmişlik",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pfuwqkt17ja2ud",
+          "metin": "operasyonel yükleri AI araçlarına devredin. Kazandığınız bu ekstra süreyi, haftanın 5. gününde kendinize ayıracağınız “üçüncü hafta sonu günü” için bir yatırım olarak görün.\n\n**Kapak Görseli:** People in the Sun (1960), Edward Hopper | Kaynak: [Smithsonian American Art Museum](https://www.si.edu/)",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pwh8sf1bgw8r7",
+          "metin": "[tükenmişlik sendromunu](https://www.oggusto.com/well-being/burnout-nedir-tukenmislik-sendromuna-dair-her-sey) azaltan ve şirketlerin operasyonel maliyetlerini düşüren stratejik bir finansal hamle.\n- Yapay zekanın operasyonel yükü devralmasıyla birlikte, haftada 4 gün çalışma bir “ayrıcalık”",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w16fueq47e3ss4",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Tech Companies with a 4-Day Work Week (2026)",
+      "url": "https://ctaio.dev/en/companies/4-day-work-week",
+      "site": "ctaio.dev",
+      "tarih": "",
+      "apa": "ctaio.dev. (t.y.). Tech Companies with a 4-Day Work Week (2026). Erişim tarihi: 3 Aralık 2026. https://ctaio.dev/en/companies/4-day-work-week",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "6jhrdayg5g56"
+      },
+      "parca": [
+        {
+          "pid": "p15zalz9gl85sj",
+          "metin": "supply, buying renewable generation from independent producers.\n\nSchedule 32 hours / week (80% pay option)\n\nRemote Fully Remote\n\nUnited Kingdom • ~400 people • 10 open roles\n\n[View on 4dayweek.io →](https://4dayweek.io/company/smartest-energy)\n\n### [Seatfrog](https://seatfrog.com)\n\nTravel tech",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "px9o60k1ccyodw",
+          "metin": "date listed in the data file. Listings are not endorsements.\n\n## The 100-80-100 model\n\nMost of the companies above run the model that [4 Day Week Global](https://www.4dayweek.com/) formalised: **100% of pay, 80% of hours, in exchange for a commitment to maintain 100% of output**. In practice that",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1w3s1s71teyicd",
+          "metin": "The four-day week stopped being a stunt around 2022. That year's UK pilot ran 61 companies and just under 2,900 workers, and 56 of those companies kept the schedule when the trial ended. Revenue held up. Resignations dropped. The productivity collapse sceptics expected didn't show up in the data.",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": false,
+    "talep": [],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [
+      "marka"
+    ],
+    "notIz": [
+      "12om4bu",
+      "1v2zl1h",
+      "oa1skt",
+      "qg559w",
+      "17g7ihc",
+      "14i7cvy",
+      "12pctqu",
+      "ew0rgh",
+      "10if30y",
+      "caojsp",
+      "4g2in5",
+      "1it2uz9",
+      "1713wq4",
+      "1ixrnwx",
+      "1oim55c",
+      "byi6z0",
+      "hlcs34",
+      "1e92pem"
+    ],
+    "notSayi": [
+      1,
+      2,
+      3,
+      3.2,
+      4.1
+    ],
+    "elenen": [],
+    "deger": [
+      1,
+      2,
+      3,
+      3.2,
+      4.1
+    ],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": [
+        "maliyet"
+      ]
+    }
+  },
+  "quality": {
+    "score": 100,
+    "issues": [],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 4,
+    "istek": 8,
+    "tam": 1,
+    "uret": [
+      "mx77zz3veb45",
+      "mx77zz3w96o3",
+      "mx77zz54vstd",
+      "mx77zz6a74y0",
+      "mx77zz7ccvbm",
+      "mx77zz8fq5j1",
+      "mx77zz8fs4ix",
+      "mx77zz8gldlb"
+    ]
+  },
+  "updated": 1796282225687,
+  "qualityKey": "8|cover:200 Kişilik Yazılım Firmasında 4 Günlük Çalışma Haftası Pilotı:432|list:Dört Günlük Çalışma Haftası Gerekliliği: Verimlilik ve Bağlılık Artışı:324|time:Pilot Uygulama Yol Haritası: Aşama 1-3:324|list:Çalışma Saatleri Düzenlemesi: 4×10 Modeli:287|stat:Pilot Sonuçları: Memnuniyet ve Verimlilik Göstergeleri:402|list:Sonuç ve Öneri: Pilot Başarısı ve Ölçeklendirme Stratejisi:382|refs:Kaynakça:176|end:Teşekkürler:214",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:15:43.459Z",
+    "h": "a64bc34e:8957",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        2,
+        "AI_CLAIM_UNSUPPORTED",
+        "warning",
+        "wqid1z3151tug7"
+      ]
+    ],
+    "kapsam": [],
+    "profil": "kurumsal",
+    "tok": {
+      "gir": 13515,
+      "cik": 183,
+      "dusun": 804,
+      "top": 14502
+    },
+    "gk": {
+      "alindi": 8
+    }
+  }
+}

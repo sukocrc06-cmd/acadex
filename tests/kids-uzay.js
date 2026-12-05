@@ -112,6 +112,27 @@ test('yerleşim: gezegenler eşit aralıklı sarmalda, hiçbiri ötekine binmez 
   assert.ok(2 * Math.PI * B >= PR * 5, 'sarmal kolları arası yeterli');
   assert.ok(R0 > 1.7 + PR * 2.5, 'ilk gezegen güneşe değmez');
 });
+/* Test Paneli 98, 113: dünyada ayrık duran gezegenler eğik kamerada birbirinin adını kapatıyordu. Kamera bütün haritada gezdirilir,
+   ekrandaki ad kutusu ile öteki gezegenlerin diski karşılaştırılır. Kare başına ortalama örtüşme (önceki değerlerle 823 px genişlikte 0,65) */
+test('yerleşim: uzaklaşınca ve kaydırınca gezegen adları kapanmaz (ekranda)', () => {
+  const src = read('kids/assets/kids-uzay3d.src.js'), V = {}; vm.runInContext(read('kids/assets/kids-veri.js'), vm.createContext({ window: V, document: {} }));
+  const ad = V.KIDS_VERI.KONU.map((k) => k.en), m = /R0 = ([\d.]+), B = ([\d.]+), ADIM = ([\d.]+);/.exec(src), PR = +/const PR = ([\d.]+);/.exec(src)[1], DERIN = +/const DERIN = ([\d.]+);/.exec(src)[1];
+  const nrm = Math.hypot(0.74, 0.67), oy = 0.74 / nrm, oz = 0.67 / nrm, T = Math.tan(20 * Math.PI / 180);
+  const olc = (B, ADIM, ZK, uz, gw, gh) => {
+    let th = 0, top = 0, kare = 0; const R0 = +m[1];
+    const Y = ad.map((k, i) => { const r = R0 + B * th, a = th - 0.5; th += ADIM / Math.hypot(r, B); return [Math.cos(a) * r, Math.sin(i * 1.7) * 0.3, Math.sin(a) * r * ZK]; });
+    const R = Math.max(...Y.map((v) => Math.hypot(v[0], v[2]))) + 4;
+    for (let hx = -R; hx <= R; hx += 4) for (let hz = -R; hz <= R; hz += 4) {
+      if (Math.hypot(hx, hz) > R) continue; kare++;
+      const G = Y.map((p, i) => { const X = p[0] - hx, Z = p[2] - hz, d = uz - (p[1] * oy + Z * oz), s = gh / 2 / (d * T), x = gw / 2 + X * s, y = gh / 2 - (p[1] * oz - Z * oy) * s, cap = Math.max(44, Math.min(190, PR * 2.5 * s)), f = Math.max(11, Math.min(19, cap * 0.15)), w = ad[i].length * f * 0.56 + 27, h = f * 1.05 + Math.max(8, cap * 0.075) + 7; return { x, y, r: PR * s, lx: x - w / 2, rx: x + w / 2, ly: y + cap / 2 + 4, ry: y + cap / 2 + 4 + h }; });
+      G.forEach((a, i) => { if (a.x < 0 || a.x > gw || a.y < 0 || a.y > gh) return; G.forEach((b, j) => { if (i === j) return; const cx = Math.max(a.lx, Math.min(b.x, a.rx)), cy = Math.max(a.ly, Math.min(b.y, a.ry)); if (Math.hypot(cx - b.x, cy - b.y) < b.r - 3) top++; }); });
+    }
+    return top / kare;
+  };
+  for (const [w, h] of [[823, 900], [1180, 570], [390, 650]]) for (const uz of [30, 40, Math.min(58, Math.max(40, h / 13))]) {
+    const o = olc(+m[2], +m[3], DERIN, uz, w, h); assert.ok(o <= 0.35, w + '×' + h + ' uzaklık ' + uz.toFixed(0) + ': kare başına ' + o.toFixed(2));
+  }
+});
 
 test('dalış: kamera gezegene iner, konu açılır, sonra harita eski haline döner', () => {
   const src = read('kids/assets/kids-uzay3d.src.js');

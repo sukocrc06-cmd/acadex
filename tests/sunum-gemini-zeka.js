@@ -137,9 +137,9 @@ const istekGovde = (ek) => Object.assign({ action: 'final_qa', v: 1, did: 'deste
 const iyi = (ek) => Object.assign({ v: 1, bulgular: [{ code: 'AI_TITLE_MISMATCH', severity: 'warning', slide: 2, evidence: 'Başlık 2024', confidence: 0.8, explanation: 'Başlık dönemi metinle uyuşmuyor.', action: 'Başlığı gözden geçir.' }],
   kapsam: [{ bolum: 'sınırlılıklar', durum: 'missing', slide: null, confidence: 0.7 }], profil: 'veri' }, ek || {});
 
-test('D1 yönlendirici: yazım Groq\'ta, son QA Gemini\'de, hesap/atıf/sayım JS\'te; bilinmeyen görev null', () => {
+test('D1 yönlendirici: yazım Gemini\'de (#84, Groq yedek), tek onarım Groq\'ta, toplu onarım ve son QA Gemini\'de, hesap/atıf/sayım JS\'te; bilinmeyen görev null', () => {
   const S = sunucu();
-  assert.equal(S.aiYonlendir('yazim').saglayici, 'groq'); assert.equal(S.aiYonlendir('onarim').saglayici, 'groq'); assert.equal(S.aiYonlendir('iddia_dogrula').saglayici, 'groq');
+  assert.equal(S.aiYonlendir('yazim').saglayici, 'gemini'); assert.equal(S.aiYonlendir('toplu_onarim').saglayici, 'gemini');      /* #84 kullanıcı kararı: yazım Gemini birincil */ assert.equal(S.aiYonlendir('onarim').saglayici, 'gemini');      /* #86: Gemini ana motor, Groq yedek (motorFetch) */ assert.equal(S.aiYonlendir('iddia_dogrula').saglayici, 'gemini');
   ['son_qa', 'bolum_kapsam', 'resim', 'plan', 'gorsel_qa'].forEach((g) => assert.equal(S.aiYonlendir(g).saglayici, 'gemini', g));
   assert.equal(S.aiYonlendir('iddia_kaynak'), null, 'R5-08: uygulanmamış iddia_kaynak rotası yönlendiricide kalmamalı (iddia yolu #50 iddia_dogrula)');
   ['karar_matrisi', 'hesap', 'ayristirma', 'atif', 'sayim', 'donem_birim', 'sayfa'].forEach((g) => assert.equal(S.aiYonlendir(g).saglayici, 'js', g));
@@ -289,7 +289,7 @@ test('E8 deste başına bir otomatik koşu (yapildi); yeniden en çok 3; kullan�
 });
 test('E9 günlük ve sistem istemi: istem görevi raporla sınırlar; kaynak kodu console.log ile içerik/anahtar basmaz', () => {
   const blok = cut(srv, 'const AI_MODEL:', '/* #74 son */');
-  assert.ok(!/console\.(log|warn|error)/.test(blok), 'blok kendi başına günlük basmaz; işleyici yalnız aiLog satırını basar');
+  assert.ok(!/console\.(log|warn|error)/.test(blok.replace(/console\.log\(JSON\.stringify\(aiLog\("gemini", gorev, r\)\)\);/g, '')), 'blok kendi başına günlük basmaz; yalnız aiLog satırı (#86 motorFetch/yzMetin: sayı/kod, içerik yok)');
   assert.match(srv, /r\.log\.forEach\(\(l\) => console\.log\(JSON\.stringify\(Object\.assign\(\{ rid: r\.yanit\.rid \}, l\)\)\)\)/);
   const S = sunucu(), si = S.FQ_SISTEM('tr', false);
   assert.match(si, /error/i); assert.ok(S.FQ_KODLAR.every((k) => /^AI_/.test(k)), 'teknik önekli kod yok (T2)');
@@ -512,9 +512,9 @@ test('H1 Deno.serve: oturumsuz 401, misafir 403 (çağrı yok); tam hesapta tek 
   assert.equal(j.model, 'gemini-3.5-flash-lite'); assert.equal(j.surum, SURUM); assert.equal(j.top, 1920);
   r = await istek(h, 'ok', istekGovde()); assert.equal(r.j.durum, 'yapildi'); assert.equal(f.n.gemini, 1);
 });
-test('H2 yazım yolu değişmedi: Groq yazım sınırı 2, Tavily son QA\'da çağrılmaz', () => {
-  assert.ok(!/tavily/i.test(cut(srv, 'const AI_MODEL:', '/* #74 son */')), 'son QA/görsel Tavily çağırmaz');
-  assert.match(srv, /AI_YON[\s\S]{0,200}yazim: \{ saglayici: "groq"/);
+test('H2 yazım yolu: Gemini birincil, Groq yedeği yine en çok 2 istek; Tavily son QA\'da çağrılmaz', () => {
+  assert.ok(!/tavily/i.test(cut(srv, 'const AI_MODEL:', '/* #74 son */').replace(/\/\* ---------- #84 TOPLU[\s\S]*$/, '')), 'son QA/görsel Tavily çağırmaz');
+  assert.match(srv, /AI_YON[\s\S]{0,200}yazim: \{ saglayici: "gemini"/); assert.ok(/gqSay < 2/.test(srv), 'Groq yedek sınırı');
 });
 
 /* ========================================================================== R2-01 (#74-R2): istenen bölüm girdisi

@@ -63,6 +63,8 @@
      ÖĞRETMENİN tarayıcısında çalıştırılabilirdi (12.11 taraması). Sunucudan
      gelen her alan burada biçimine zorlanır: sayılar sayı, anahtarlar düz kimlik. */
   function sayi(v) { v = Number(v); return isFinite(v) && v > 0 ? Math.min(v, 1e6) : 0; }
+  /* son giriş zaman damgasıdır (ms): sayi() tavanı onu 1970'e indirip "20790 gündür girmedi" yazdırıyordu */
+  function zaman(v) { v = Number(v); return isFinite(v) && v > 0 && v < Date.now() + 864e5 ? v : 0; }
   function kimlik(k) { return /^[a-z0-9@_-]{1,40}$/i.test(k); }
   function sayiHarita(m) { var r = {}; if (m && typeof m === 'object') Object.keys(m).forEach(function (k) { if (kimlik(k)) r[k] = sayi(m[k]); }); return r; }
   function temizKayit(u) {
@@ -72,7 +74,7 @@
     if (u.bitti && typeof u.bitti === 'object') Object.keys(u.bitti).forEach(function (k) { if (kimlik(k) && u.bitti[k]) bitti[k] = 1; });
     return { yildiz: yildiz, bitti: bitti, zor: sayiHarita(u.zor), usta: sayiHarita(u.usta),
       seviye: sayiHarita(u.seviye), kitap: sayiHarita(u.kitap), gunler: sayiHarita(u.gunler), sure: sayiHarita(u.sure),
-      cikartma: Array.isArray(u.cikartma) ? u.cikartma.filter(function (c) { return typeof c === 'string' && kimlik(c); }) : [], son: sayi(u.son) };
+      cikartma: Array.isArray(u.cikartma) ? u.cikartma.filter(function (c) { return typeof c === 'string' && kimlik(c); }) : [], son: zaman(u.son) };
   }
   function kayit(sinif, og) {
     var ad = og[0];

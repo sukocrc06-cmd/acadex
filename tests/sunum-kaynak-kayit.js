@@ -287,7 +287,11 @@ if (!CHROME) {
   console.log('  ATLANDI  E1–E3, G1–G3 (başsız Chrome): Chrome bulunamadı — CHROME_BIN ile yol verin. Bu testler GEÇTİ sayılmadı.');
   summary();
 } else (async () => {
-  const { sayfa, kos, temizle } = duzenek();
+  /* #86: bu senaryo #49 kaynak penceresini ölçer; otomatik kanıt tetikleyicileri bu kopyada kapalı (otomatik akış ve ağ sözleşmesi
+     sunum-iddia-dogrulama H4: tek çağrı, yalnız web parçası, kayıt yok, aynı sürümde açılış ağsız) */
+  const inkElle = ink.replace("    if (typeof iddiaOtomatik === 'function') iddiaOtomatik(deck);", '').replace("        if (mode !== 'append' && typeof idOtoBekle === 'function') idOtoBekle(deck);", '');
+  assert.ok(inkElle.length < ink.length - 100, 'otomatik tetikleyiciler bulunamadı');
+  const { sayfa, kos, temizle } = duzenek({ ink: inkElle });
   const H = yeniSunucu(); await new Promise((r) => H.srv.listen(0, '127.0.0.1', r)); const port = H.srv.address().port;
   const XSS = '<img src=x onerror="window.__xss=1">Kentlerin sıcaklığı 3 °C yükseliyor';
   const PASAJ = 'Dünya nüfusunun yüzde 56 kadarı bugün kentlerde yaşıyor ve oran artıyor.';

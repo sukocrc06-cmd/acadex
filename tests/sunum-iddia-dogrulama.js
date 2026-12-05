@@ -66,7 +66,7 @@ const IB = cut(ink, '  /* ---------- #50 (Phase 8.2)', '  /* ---------- #50 son 
 const X = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ADLAR = ['sayiCoz', 'idDeger', 'olcuKarsi', 'tarihKarsi', 'idKokler', 'idKimlik', 'idKapsam', 'idCumle', 'idDonem', 'idOlguDegil', 'idKarar', 'idParcaSec', 'idHashR', 'idImza', 'idGuncel', 'idMutlak', 'idBekci',
   'idKayit', 'idYaz', 'idPlan', 'iddiaKontrol', 'idSatirDurum', 'idGonderilecek', 'idOzelVar', 'kontrolBolum', 'kontrolSatir', 'kontrolParca', 'kontrolSozluk', 'ID_KOD', 'ID_ETIKET', 'ID_MAX', 'ID_PARCA', 'ID_METIN',
-  'kyHash', 'kyCapa', 'kyNorm', 'iddiaTazele', 'iddiaYenile', 'kyKayit', 'KY_BOY'];
+  'kyHash', 'kyCapa', 'kyNorm', 'iddiaTazele', 'iddiaYenile', 'kyKayit', 'KY_BOY', 'iddiaOtomatik', 'idK', 'idOtoAnahtar'];
 const FAB = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', KB + IB + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') +
   ', ayarla: function (d) { deck = d; }, onay: function (v) { idOnayAcik = v; }, hal: function () { return { kos: !!idKos, kapali: idKapali, onay: idOnayAcik }; } };');
 const kur = (o) => { o = o || {}; return FAB(arr, txt, titleOf, DECOR, kunyeSahibi, o.deck || { slides: [] }, o.fn || (() => Promise.reject(new Error('ağ yok'))), o.dirty || (() => {}), () => o.dil || 'tr', X, o.window || {}); };
@@ -221,8 +221,9 @@ test('C3 statik: #50 kodu ctxFor, meaningCheck, warn/why/fixed okumaz; e.iddia[]
   assert.ok(!/ctxFor|meaningCheck|\.warn\b|\.why\b|\.fixed\b|warnI/.test(k), 'eski kalite alanı kanıt sayılmamalı');
   assert.ok(!/\b(r|x\.r|z)\.durum\s*=[^=]/.test(k), 'model/kontrol sonucu durum alanına yazılmamalı');
   assert.ok(!/(kaynaklar|sources|cited|parca|kanit)\)?\.slice\(0,\s*2\)|sources\[0\]|cited\[0\]/.test(k), 'ilk kaynaklara yedek yok');
-  const cagri = ink.split('\n').filter((l) => /iddiaKontrol\(/.test(l) && !/var iddiaKontrol = /.test(l)); assert.equal(cagri.length, 3);
-  assert.ok(cagri.every((l) => /data-kk-(run|onay|yerel)/.test(l)), 'yalnız kontrol düğmeleri: ' + cagri.join(' | '));
+  const cagri = ink.split('\n').filter((l) => /iddiaKontrol\(/.test(l) && !/var iddiaKontrol = /.test(l)); assert.equal(cagri.length, 4, cagri.map((l) => l.trim().slice(0, 80)).join(' || '));
+  assert.equal(cagri.filter((l) => /iddiaKontrol\(true, \{ deck: C, fn: deps\.fn \|\| fn, yalnizWeb: true \}\)/.test(l)).length, 1, '#86: dördüncü çağrı yalnız otomatik koşunun KOPYA üzerindeki çağrısı');
+  assert.ok(cagri.every((l) => /data-kk-(run|onay|yerel)/.test(l) || /deck: C, fn: deps\.fn/.test(l)), 'yalnız kontrol düğmeleri ve otomatik kopya koşusu: ' + cagri.join(' | '));
   const kim = /function \(gonder, deps\)/.test(IB); assert.ok(kim);
   ['printDeck', 'saveDeck', 'exportPptx', 'snapKur'].forEach((ad) => { const m = ink.match(new RegExp('  var ' + ad + ' = (async )?function[\\s\\S]*?\\n  };\\n')); if (m) assert.ok(!/iddiaKontrol|iddia_dogrula/.test(m[0]), ad); });
 });
@@ -297,6 +298,30 @@ test('D4 istem enjeksiyonu: talimat taşıyan parça kanıt sayılmaz (yerel ve 
   assert.ok(/different year, unit, denominator or definition[^.]*is NOT a contradiction/.test(ist)); assert.ok(/Turkish/.test(ist) && /English/.test(S0.ID_SISTEM('en')));
   const g = JSON.parse(S0.idGovde('tr', [sIddia(1, 'Göl 12 km.', [ENJ])])); assert.equal(g.messages[0].role, 'system'); assert.ok(!g.messages[0].content.includes(ENJ), 'parça sistem istemine girmez'); assert.ok(JSON.parse(g.messages[1].content).claims[0].passages[0].text === ENJ, 'parça kullanıcı mesajında JSON verisi');
   assert.deepEqual([g.model, g.temperature, g.response_format.type], [S0.ID_MODEL, 0, 'json_object']);
+});
+
+/* #86 (05.12.2026): kanıt kontrolü her destede düğme beklemeden kendiliğinden koşar. #50 sözleşmesinin amacı korunur: deste, kayıt
+   (dirty), iddia durumu değişmez; belge/kart (özel) parçası onaysız gitmez; aynı sürüm ikinci kez gönderilmez. */
+test('E1 #86 otomatik kanıt kontrolü: kopyada koşar, sonuç bellekte (deste/kayıt değişmez), okuyucular görür; aynı sürüm tekrar gitmez, metin değişince bayat', async () => {
+  let kirli = 0; const F = kur({ dirty: () => kirli++ }), d = desteKur(F, [{ metin: 'Isı adası etkisi kentte görülüyor.', parcalar: ['Isı adası etkisi kentlerde görülüyor.'] }]); F.ayarla(d);
+  const j0 = JSON.stringify(d), fn = sahteFn((g) => ({ v: 1, durum: 'tamam', sonuc: g.iddialar.map((x) => ({ cid: x.cid, karar: 'supported', neden: 'tutuyor', kanit: [{ sid: x.parcalar[0].sid, pid: x.parcalar[0].pid, iliski: 'supports' }] })), sigmadi: [], atlanan: [] }));
+  const rec = await F.iddiaOtomatik(d, { fn }); assert.equal(fn.n, 1); assert.equal(fn.g[0].action, 'iddia_dogrula');
+  assert.equal(JSON.stringify(d), j0, 'deste değişmedi'); assert.equal(kirli, 0, 'kayıt tetiklenmedi'); assert.ok(rec && rec.h === F.idOtoAnahtar(d));
+  const r = iddiaOf(d)[0], reg = F.kyKayit(d); assert.equal(r.kontrol, undefined); assert.equal(F.idK(r, reg).durum, 'supported'); assert.equal(F.idK(r, reg).oto, 1);
+  assert.equal(F.idSatirDurum(r, reg).c, 'supported'); assert.match(F.kontrolSatir(r, reg), /data-kk-oto/); assert.match(F.kontrolBolum(), /data-kk-oto="tamam"/);
+  await F.iddiaOtomatik(d, { fn }); assert.equal(fn.n, 1, 'aynı sürüm ikinci kez gönderilmez');
+  r.text = 'Isı adası etkisi her kentte görülüyor.'; assert.equal(F.idSatirDurum(r, reg).c, 'stale', 'metin değişince otomatik sonuç bayat'); r.text = 'Isı adası etkisi kentte görülüyor.';
+  const F2 = kur(), e = desteKur(F2, [{ metin: 'Isı adası etkisi kentte görülüyor.', parcalar: [{ metin: 'Isı adası etkisi kentlerde görülüyor.', tur: 'belge' }] }]); F2.ayarla(e);
+  const fn2 = sahteFn(() => ({ v: 1, durum: 'tamam', sonuc: [], sigmadi: [], atlanan: [] })); await F2.iddiaOtomatik(e, { fn: fn2 }); assert.equal(fn2.n, 0, 'belge parçası onaysız gönderilmez');
+  assert.ok(!F.hal().kos, 'elle kontrol kilidi otomatik koşudan etkilenmez');
+});
+test('E2 mutasyon: otomatik koşu gerçek desteye yazarsa (kopya yerine) E1 yakalar', async () => {
+  const m = IB.replace("idOtoKos = iddiaKontrol(true, { deck: C, fn: deps.fn || fn, yalnizWeb: true })", "idOtoKos = iddiaKontrol(true, { deck: D, fn: deps.fn || fn, yalnizWeb: true })");
+  assert.notEqual(m, IB, 'mutasyon yeri bulunamadı');
+  const G = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', KB + m + ';return { iddiaOtomatik: iddiaOtomatik, kyHash: kyHash, kyCapa: kyCapa, ayarla: function (d) { deck = d; } };')(arr, txt, titleOf, DECOR, kunyeSahibi, { slides: [] }, () => Promise.reject(new Error('ağ yok')), () => {}, () => 'tr', X, {});
+  const d = desteKur(G, [{ metin: 'Isı adası etkisi kentte görülüyor.', parcalar: ['Isı adası etkisi kentlerde görülüyor.'] }]); G.ayarla(d); const j0 = JSON.stringify(d);
+  await G.iddiaOtomatik(d, { fn: sahteFn((g) => ({ v: 1, durum: 'tamam', sonuc: g.iddialar.map((x) => ({ cid: x.cid, karar: 'supported', kanit: [{ sid: x.parcalar[0].sid, pid: x.parcalar[0].pid, iliski: 'supports' }] })), sigmadi: [], atlanan: [] })) });
+  assert.notEqual(JSON.stringify(d), j0, 'mutasyon etkisiz');
 });
 
 test('D5 iddiaKontrol: modelin sonucu e.iddia[].durum\'a yazılmaz; gönderilmeyen cid sonucu atılır; zaman aşımı/hata kontrol.hata; tekrar cid ilk sonuç', async () => {
@@ -408,7 +433,7 @@ test('F2 bayatlık: metin değişince bayat, geri gelince güncel; parça metni 
 });
 
 test('F3 arayüz durumları: boş, onay (birebir metin; belge/kart özel içerik uyarısı yalnız gerekince), yükleniyor, yerel, kapalı, kota, kısmi; içerik otomatik değişmez', async () => {
-  const ONAY = 'Bu kontrol sırasında iddia metinleri ve seçilmiş kaynak parçaları Groq hizmetine gönderilir. Tam belge veya tam kaynak metni gönderilmez. Kontrol sonucu yalnızca raporlanır; sunum içeriği otomatik değiştirilmez.';
+  const ONAY = 'Bu kontrol sırasında iddia metinleri ve seçilmiş kaynak parçaları yapay zekâ hizmetine (Gemini, olmazsa Groq) gönderilir. Tam belge veya tam kaynak metni gönderilmez. Kontrol sonucu yalnızca raporlanır; sunum içeriği otomatik değiştirilmez.';
   const OZEL = 'Belge veya kart kaynaklarından seçilen parçalar özel içerik barındırabilir. Yalnızca göndermeyi onayladığınız parçalar dış hizmete iletilir.';
   const sat = (tur) => [{ metin: 'Gölge ve su birlikte planlanmalı.', parcalar: [{ metin: 'Gölge ve su birlikte planlanmalı.', tur }] }, { metin: 'Isı adası kentte görülüyor.', parcalar: ['Isı adası kentte görülüyor.'] }];
   let d = desteKur(kur(), sat('web')), F = kur({ deck: d });
@@ -431,7 +456,7 @@ test('F4 satır: durum etiketi, motor, gerekçe, gerçek parça alıntısı pid 
   const F = kur(), d = desteKur(F, [{ metin: 'Gölge ve su birlikte planlanmalı.', parcalar: ['Gölge <b>ve</b> su birlikte planlanmalı.'] }]), r = iddiaOf(d)[0];
   await F.iddiaKontrol(true, { deck: d, fn: sahteFn((g) => ({ v: 1, durum: 'tamam', sonuc: [{ cid: r.cid, karar: 'partially_supported', neden: '<i>model</i> gerekçesi', kanit: [{ sid: g.iddialar[0].parcalar[0].sid, pid: g.iddialar[0].parcalar[0].pid, iliski: 'qualifies' }] }], sigmadi: [], atlanan: [] })) });
   const reg = F.kyKayit(d), s = F.kontrolSatir(r, reg), q = F.kontrolParca(r, reg);
-  assert.ok(/data-kk-st="partially_supported">Kısmen destekleniyor</.test(s) && /data-kk-motor="groq">Groq</.test(s)); assert.ok(s.includes('<span data-no-i18n>&lt;i&gt;model&lt;/i&gt; gerekçesi</span>'));
+  assert.ok(/data-kk-st="partially_supported">Kısmen destekleniyor</.test(s) && /data-kk-motor="groq">model</.test(s)); assert.ok(s.includes('<span data-no-i18n>&lt;i&gt;model&lt;/i&gt; gerekçesi</span>'));
   assert.ok(q.includes('<q data-no-i18n>Gölge &lt;b&gt;ve&lt;/b&gt; su birlikte planlanmalı.</q>'), 'alıntı kayıttaki parça'); assert.ok(/data-kk-il="qualifies"><b>sınırlıyor<\/b>/.test(q)); assert.ok(q.includes('Kaynak 0 · ornek.org'));
   assert.ok(!/<i>model|<b>ve/.test(s + q), 'kaçmamış içerik yok: ' + s + ' || ' + q);
 });
@@ -688,6 +713,9 @@ if (!CHROME) {
   summary();
 } else (async () => {
   const { sayfa, kos, temizle } = duzenek();
+  /* #86: A senaryosu elle onay sözleşmesini ölçer; otomatik tetikleyiciler bu kopyada kapalı (otomatik akış A2/H4'te, gerçek kodla) */
+  const inkElle = ink.replace("    if (typeof iddiaOtomatik === 'function') iddiaOtomatik(deck);", '').replace("        if (mode !== 'append' && typeof idOtoBekle === 'function') idOtoBekle(deck);", '');
+  assert.equal(inkElle.length < ink.length - 100, true, 'otomatik tetikleyiciler bulunamadı'); const ZE = duzenek({ ink: inkElle });
   const H = yeniSunucu(); await new Promise((r) => H.srv.listen(0, '127.0.0.1', r)); const port = H.srv.address().port;
   const P0 = 'Dünya nüfusunun yüzde 56 kadarı bugün kentlerde yaşıyor ve oran artıyor.', P1 = 'Rapor kentlerin iklim planlamasında öncü olduğunu söylüyor.';
   const CITED = [{ id: 1, title: 'Dünya Kentleşme Raporu', url: 'https://ornek.org/rapor', site: 'ornek.org', apa: 'Örnek (2024).', erisim: '2026-11-27', ctx: 'GIZLI-CTX-METNI', parca: [{ metin: P0, yer: null, tur: 'pasaj' }, { metin: P1, yer: null, tur: 'pasaj' }] }];
@@ -710,7 +738,7 @@ if (!CHROME) {
     var ac = async function () { d.querySelector('[data-audit]').click(); await bekle(600); for (var k = 0; k < 8 && window.__KY.tikla('[data-ky-yon="-1"]:not([disabled])'); k++) await bekle(100); window.__KY.tikla('[data-ky-yon="1"]'); await bekle(200); };
     var kapat = function () { var k = d.querySelector('[data-ky]'); var g = k && k.closest('dialog'); if (g) g.close(); };
   `;
-  const KANCALI = (g) => { const h = sayfa('ok', port, 0, ORTAK + g); assert.equal(h.split('  window.__S = { set:').length, 2); return h.replace('  window.__S = { set:', () => KANCA + '  window.__S = { set:'); };
+  const KANCALI = (g, sy) => { const h = (sy || sayfa)('ok', port, 0, ORTAK + g); assert.equal(h.split('  window.__S = { set:').length, 2); return h.replace('  window.__S = { set:', () => KANCA + '  window.__S = { set:'); };
   const A = `
     await sakin(); d.querySelector('[data-newdeck]').click(); S.temaSec(TEMA); S.set(${JSON.stringify(STRIPS)}, ${JSON.stringify(PM)}); S.bas('new'); await sakin(); await bekle(3000); await dur(2500);
     var a0 = ag(); await ac(); R.ilk = kk(); var a1 = ag();
@@ -730,16 +758,24 @@ if (!CHROME) {
     var tw = d.createTreeWalker(g, NodeFilter.SHOW_TEXT), n; while ((n = tw.nextNode())) { var t = n.nodeValue.replace(/\\s+/g, ' ').trim(); if (!t || /^[0-9 .·/\\[\\]—]*$/.test(t) || n.parentNode.closest('[data-no-i18n]')) continue; if (!cevir(t)) eksik.push(t); }
     R.eksik = eksik; window.__KY.tikla('[data-kk-vazgec]'); kapat(); R.hata = window.__hata;
   `;
-  let RA, RB, snap, SATIR;
+  const A2 = `
+    await sakin(); d.querySelector('[data-newdeck]').click(); S.temaSec(TEMA); S.set(${JSON.stringify(STRIPS)}, ${JSON.stringify(PM)}); S.bas('new'); await sakin();
+    for (var k = 0; k < 80 && !window.__inv.some(function (x) { return /iddia_dogrula/.test(x); }); k++) await bekle(250);
+    await bekle(1200); var D = S.deck(); R.id = D.id; R.inv = window.__inv.slice(); R.govde = window.__govde; R.deste = JSON.stringify(D).indexOf('"kontrol"') < 0;
+    var a0 = ag(); await ac(); R.panel = kk(); R.html = (d.querySelector('[data-kk]') || {}).outerHTML || ''; var a1 = ag(); R.agSay = [a0, a1]; kapat();
+    await bekle(4500); R.yerelKayit = localStorage.getItem(S.store.k('d.' + D.id)) || ''; R.hata = window.__hata;
+  `;
+  let RA, RB, RA2, snap, SATIR, SATIR2;
   const satir = () => H.DB.presentation_slides.filter((r) => r.presentation_id === H.P().id).sort((a, b) => a.order_index - b.order_index);
   try {
-    RA = await kos('ia.html', 'A', KANCALI(A)); snap = JSON.stringify(H.P().share_snapshot || null); SATIR = kopya(satir());
+    RA = await ZE.kos('ia.html', 'A', KANCALI(A, ZE.sayfa)); snap = JSON.stringify(H.P().share_snapshot || null); SATIR = kopya(satir());
     RB = await kos('ib.html', 'B', KANCALI(B));
+    RA2 = await kos('ia2.html', 'A2', KANCALI(A2)); SATIR2 = kopya(H.DB.presentation_slides.filter((r) => r.presentation_id === RA2.id));
   } catch (e) { test('H0 tarayıcı koşusu', () => { throw e; }); H.srv.close(); temizle(); summary(); return; }
 
   test('H1 onay: düğme onay kutusunu açar (birebir metin); vazgeç ve "yalnız yerel" SIFIR istek; onay tek iddia_dogrula çağrısı; yükleniyor durumu; gövdede yalnız seçilmiş parça', () => {
     assert.ok(!RA.hata.length, RA.hata.join(' | ')); assert.equal(RA.agSay && RA.agSay.length, 5, JSON.stringify(RA.agSay));
-    assert.ok(RA.ilk && /data-kk-run/.test(RA.ilk.html) && !RA.ilk.onay); assert.ok(RA.onay1.onay, 'onay kutusu'); assert.ok(RA.onay1.metin.includes('Bu kontrol sırasında iddia metinleri ve seçilmiş kaynak parçaları Groq hizmetine gönderilir. Tam belge veya tam kaynak metni gönderilmez.'));
+    assert.ok(RA.ilk && /data-kk-run/.test(RA.ilk.html) && !RA.ilk.onay); assert.ok(RA.onay1.onay, 'onay kutusu'); assert.ok(RA.onay1.metin.includes('Bu kontrol sırasında iddia metinleri ve seçilmiş kaynak parçaları yapay zekâ hizmetine (Gemini, olmazsa Groq) gönderilir. Tam belge veya tam kaynak metni gönderilmez.'));
     assert.equal(RA.onay1.ozel, false, 'web kaynağında özel içerik uyarısı yok'); assert.ok(!RA.vazgec.onay);
     const [a0, a1, a2, a3, a4] = RA.agSay; assert.deepEqual(a1, a0, 'pencereyi açmak ağsız'); assert.deepEqual(a2, a0, 'onay kutusu ve vazgeç ağsız'); assert.deepEqual(a3, a0, 'yalnız yerel ağsız'); assert.equal(RA.yerel.son, 'yerel');
     assert.equal(a4.inv - a3.inv, 1); assert.deepEqual([a4.xhr, a4.fetch], [a3.xhr, a3.fetch]); assert.deepEqual(RA.ag, [], 'düzenek: dış fetch yok'); assert.deepEqual(RA.inv.filter((x) => /iddia_dogrula/.test(x)), ['sunum-research:iddia_dogrula']);
@@ -762,5 +798,13 @@ if (!CHROME) {
     assert.deepEqual(RB.eksik, [], 'çevirisi olmayan: ' + RB.eksik.join(' | '));
   });
 
-  H.srv.close(); temizle(); summary();
+  test('H4 #86 otomatik kanıt kontrolü (gerçek akış): basımdan sonra düğmesiz TEK çağrı, yalnız seçilmiş web parçası; deste/yerel kayıt/hesap satırı kontrol taşımaz; pencere sonucu gösterir, açılış ağsız', () => {
+    assert.ok(!RA2.hata.length, RA2.hata.join(' | ')); assert.deepEqual(RA2.inv.filter((x) => /iddia_dogrula/.test(x)), ['sunum-research:iddia_dogrula'], 'basımdan sonra tek otomatik çağrı');
+    const g = RA2.govde[0]; assert.equal(g.iddialar.length, 1); assert.deepEqual(g.iddialar[0].parcalar.map((p) => p.metin), [P1]); assert.ok(!JSON.stringify(g).includes('GIZLI-CTX') && !JSON.stringify(g).includes('https://'));
+    assert.ok(RA2.deste, 'deste kontrol taşımıyor'); assert.ok(!/"kontrol"/.test(RA2.yerelKayit), 'yerel kayıtta kontrol yok'); assert.ok(!/"kontrol"/.test(JSON.stringify(SATIR2)), 'hesap satırında kontrol yok');
+    assert.deepEqual(RA2.agSay[1], RA2.agSay[0], 'pencere açılışı ağsız (bu sürüm zaten denetlendi)');
+    assert.deepEqual(RA2.panel.st, ['supported', 'partially_supported']); assert.match(RA2.html, /data-kk-oto="tamam"/);
+  });
+
+  H.srv.close(); temizle(); ZE.temizle(); summary();
 })();

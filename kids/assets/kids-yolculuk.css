@@ -39,7 +39,8 @@ html.kyo .kyo-hero{position:relative;display:grid;grid-template-columns:minmax(0
 .kyo-dev{margin:12px 0 8px;font:800 clamp(64px,10.5vw,148px)/.88 var(--bas);letter-spacing:-.02em}
 .kyo-dev-a{display:block;color:#fff;text-shadow:0 6px 0 #0B1033,0 0 40px rgba(142,124,240,.6)}
 .kyo-dev-k{display:inline-block;margin-top:6px;padding:0 .18em;border-radius:.2em;background:var(--sari);color:var(--m);transform:rotate(-3deg);box-shadow:0 8px 0 #0B1033}
-.kyo-slogan{margin:18px 0 6px;font:800 clamp(22px,2.6vw,32px)/1.2 var(--bas)}
+/* .kl p{margin:0} ezmesin diye .kl ile: yoksa başlık rozeti alt satırın üstüne biner, açıklama sola kayar ve kartlara yapışır */
+.kl .kyo-slogan{margin:24px 0 6px;font:800 clamp(22px,2.6vw,32px)/1.2 var(--bas)}
 .kyo-slogan em{font-style:normal;color:var(--sari)}
 .kyo-hero .kl-giris-p{color:#DCE2FF;max-width:560px}
 .kyo-hero .kl-rozet li{color:#DCE2FF}
@@ -63,7 +64,7 @@ html.kyo .kyo-hero{position:relative;display:grid;grid-template-columns:minmax(0
 .kyo-pin{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:90px clamp(16px,4vw,48px) 70px;overflow:hidden}
 .kyo-icerik{position:relative;z-index:2;width:min(1080px,100%);text-align:center}
 .kyo-icerik h2{margin:0 0 10px;font:800 clamp(32px,4.4vw,56px)/1.05 var(--bas);color:#fff;text-shadow:0 4px 0 rgba(11,16,51,.55)}
-.kyo-alt{max-width:640px;margin:0 auto 26px;color:#DCE2FF;font-size:clamp(16px,1.6vw,19px)}
+.kl .kyo-alt{max-width:640px;margin:0 auto 26px;color:#DCE2FF;font-size:clamp(16px,1.6vw,19px)}
 .kyo-kart{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(300px,80vw);padding:20px 26px;border:3px solid var(--m);border-radius:28px;background:#fff;color:var(--m);box-shadow:0 8px 0 #0B1033,inset 0 -8px 0 rgba(35,48,77,.06),inset 0 6px 0 rgba(255,255,255,.9);font:800 20px/1.2 var(--bas)}
 .kyo-kart>*{flex:none}.kyo-saat{font:800 13px var(--govde);letter-spacing:.06em;text-transform:uppercase;color:#8E7CF0}
 .kyo-kart-r{width:72px;height:72px}.kyo-kart-r .kc{width:100%;height:100%}
@@ -85,7 +86,7 @@ html.kyo .kyo-hero{position:relative;display:grid;grid-template-columns:minmax(0
 
 /* 2 · gezegen → kart */
 .kyo-yan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;text-align:left}
-.kyo-yan .kyo-alt{margin-left:0}
+.kl .kyo-yan .kyo-alt{margin-left:0}
 .kyo-adim{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
 .kyo-adim li{display:flex;align-items:center;gap:10px;padding:12px 14px;border:3px solid var(--m);border-radius:22px;background:#fff;color:var(--m);font:800 16px/1.2 var(--bas);box-shadow:0 5px 0 #0B1033}
 .kyo-adim b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--sari);border:2.5px solid var(--m)}
@@ -100,7 +101,7 @@ html.kyo .kyo-mkart-gz{transform:translate(115%,-125%) scale(.32)}
 .kyo-mkart-yuz .kc{width:100%;height:100%}
 .kyo-mkart-ad{font:800 24px var(--bas)}
 .kyo-mkart-res{display:flex;gap:10px}
-.kyo-mkart-res span{width:64px;height:64px;padding:6px;border:3px solid var(--m);border-radius:18px;background:#F4F7FF}
+.kyo-mkart-res>span{width:64px;height:64px;padding:6px;border:3px solid var(--m);border-radius:18px;background:#F4F7FF}
 .kyo-mkart-res .kc,.kyo-mkart-res .kn-resim{width:100%;height:100%}
 .kyo-mkart-qr{width:96px;height:96px;padding:4px;border:2.5px dashed #8E7CF0;border-radius:12px}
 .kyo-mkart-qr svg{width:100%;height:100%;display:block}
@@ -179,7 +180,7 @@ html.kyo .kyo-a-bus{transform:translateX(-230px)}html.kyo .kyo-a-train{transform
 @media (max-width:760px){
   html.kyo .kyo-hero{grid-template-columns:1fr;min-height:auto;padding-bottom:110px}
   .kyo-hero-sahne{max-width:340px}
-  .kyo-yan{grid-template-columns:1fr;text-align:center}.kyo-yan .kyo-alt{margin-left:auto}
+  .kyo-yan{grid-template-columns:1fr;text-align:center}.kl .kyo-yan .kyo-alt{margin-left:auto}
   .kyo-adim{grid-template-columns:1fr}
   .kyo-pin{min-height:auto;padding:70px 16px 60px}
   .kyo-dalis{display:none}

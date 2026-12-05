@@ -34,7 +34,7 @@ const kel = (t) => (String(t || '').trim().match(/\S+/g) || []).length;
 const sayilar = (t) => (String(t || '').match(/\d+(?:[.,]\d+)*/g) || []);
 const kopya = (x) => JSON.parse(JSON.stringify(x));
 
-const F = loadFromSource(SRV_PATH, ['numTokens', 'timeOk', 'sidesOf', 'onekAt', 'kelimeSay', 'BAGLI', 'KISALTMA', 'SIRA', 'FIILSAYI', 'bolNokta', 'uzunBol', 'TARIHBAS', 'tarihliMi', 'KARSI', 'ikiTaraf', 'anlatiBicim', 'META_NOT', 'kok5', 'notSade']);
+const F = loadFromSource(SRV_PATH, ['SAYI_RE', 'numTokens', 'timeOk', 'sidesOf', 'onekAt', 'kelimeSay', 'BAGLI', 'KISALTMA', 'SIRA', 'FIILSAYI', 'bolNokta', 'uzunBol', 'TARIHBAS', 'tarihliMi', 'KARSI', 'ikiTaraf', 'anlatiBicim', 'META_NOT', 'kok5', 'notSade']);
 /* üretimdeki bağlama sırasının aynısı (A3 kaynakta doğrular) */
 const gecis = (slides, lang) => {
   const anlati = Object.assign({}, F.anlatiBicim(slides, lang), { bolunen: 0, notCumle: 0 });

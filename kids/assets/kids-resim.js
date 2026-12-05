@@ -232,15 +232,18 @@
       b('legs', kalin('M102 236 V292', '#2E7DD8', 22) + kalin('M138 236 V292', '#2E7DD8', 22), r(84, 230, 72, 66, 0)) +
       b('feet', e(96, 304, 20, 11, '#E5484D') + e(144, 304, 20, 11, '#E5484D'), r(70, 290, 100, 30, 0)) +
       b('arms', kalin('M86 178 Q60 194 48 218', TEN, 18) + kalin('M154 178 Q180 194 192 218', TEN, 18), '') +
-      b('neck', r(108, 140, 24, 28, 4, TEN), r(98, 148, 44, 18, 0)) +
+      b('elbow', e(64, 196, 8, 7, '#F2BC9A') + e(176, 196, 8, 7, '#F2BC9A'), c(62, 196, 14) + c(178, 196, 14)) +
       b('tummy', r(78, 160, 84, 86, 26, '#4CC38A') + yildizYol(120, 200, 16, 8, 5) + ' fill="#FFD23F" ' + S + '/>', r(86, 186, 68, 52, 0)) +
       b('shoulders', '<circle cx="90" cy="170" r="7" fill="#7FD9A8"/><circle cx="150" cy="170" r="7" fill="#7FD9A8"/>', c(90, 170, 16) + c(150, 170, 16)) +
+      b('neck', r(107, 140, 26, 30, 6, TEN), r(100, 148, 40, 24, 0)) +
       b('knees', e(102, 266, 9, 6, '#7FB7F2') + e(138, 266, 9, 6, '#7FB7F2'), r(86, 256, 68, 20, 0)) +
       b('hands', c(44, 226, 15, TEN) + c(196, 226, 15, TEN), '') +
-      b('head', c(120, 92, 62, TEN) + '<circle cx="86" cy="118" r="8" fill="#FF9EB5" opacity=".7"/><circle cx="154" cy="118" r="8" fill="#FF9EB5" opacity=".7"/>', '') +
+      b('head', c(120, 92, 62, TEN), '') +
+      b('cheeks', '<circle cx="86" cy="118" r="8" fill="#FF9EB5" opacity=".7"/><circle cx="154" cy="118" r="8" fill="#FF9EB5" opacity=".7"/>', c(82, 120, 15) + c(158, 120, 15)) +
       b('ears', c(56, 98, 14, TEN) + iz('M52 92 q8 0 8 8', M, 3) + c(184, 98, 14, TEN) + iz('M188 92 q-8 0 -8 8', M, 3), c(56, 98, 20) + c(184, 98, 20)) +
       b('hair', p('M58 86 q-2 -62 62 -62 q64 0 62 62 q-14 -34 -42 -32 q-14 10 -40 6 q-28 -4 -42 26 z', '#8F5A3A'), '') +
-      b('eyes', e(98, 92, 10, 12, '#fff') + e(142, 92, 10, 12, '#fff') + n(99, 94, 5.4) + n(143, 94, 5.4) + n(101, 91, 2, '#fff') + n(145, 91, 2, '#fff'), r(80, 74, 80, 36, 0)) +
+      b('eyes', e(98, 92, 10, 12, '#fff') + e(142, 92, 10, 12, '#fff') + n(99, 94, 5.4) + n(143, 94, 5.4) + n(101, 91, 2, '#fff') + n(145, 91, 2, '#fff'), r(80, 79, 80, 30, 0)) +
+      b('eyebrows', iz('M86 74 q12 -8 24 -1 M130 73 q12 -7 24 1', '#8F5A3A', 5), r(80, 62, 80, 16, 0)) +
       b('nose', e(120, 112, 8, 6, '#FFB49A'), c(120, 112, 14)) +
       b('mouth', p('M98 128 q22 22 44 0 z', '#FF6F7D'), r(92, 122, 56, 22, 0)) + '</svg>';
   }
@@ -255,11 +258,44 @@
   function kutu() { return '<svg class="kc ko-kap-r" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 30 L4 10 L60 10 L70 30 Z" fill="#6FB8FF" ' + S + '/><path d="M180 30 L196 10 L140 10 L130 30 Z" fill="#6FB8FF" ' + S + '/><rect x="20" y="30" width="160" height="84" rx="6" fill="#4AA8FF" ' + S + '/>' + yildiz(100, 72, 18, '#FFD23F') + yazi(52, 92, 'TOYS', 16) + '</svg>'; }
   function canta() { return '<svg class="kc ko-kap-r" viewBox="0 0 200 130" aria-hidden="true"><path d="M80 24 q0 -20 20 -20 q20 0 20 20" fill="none" ' + S + ' stroke-width="5"/><rect x="30" y="20" width="140" height="106" rx="24" fill="#E5484D" ' + S + '/><path d="M30 52 q70 26 140 0" fill="#FF7A80" ' + S + '/><rect x="90" y="56" width="20" height="16" rx="3" fill="#FFD23F" ' + S + '/></svg>'; }
 
-  /* boyama: çizimin ana rengini (en sık dolgu) verilen renkle değiştir — "three red cars" */
+  /* boyama: "three red cars". Ana renk EN ÇOK ALAN kaplayan dolgudur (en sık geçen değil: davulun çubukları, trenin tekerleri
+     boyanıp gövde eski renginde kalıyordu). Öteki canlı renkler de istenen rengin koyusu / açığı olur: soruda tek renk sorulur */
   var DOKUNMA = /^#(23304D|FFF|FFFFFF|FFD9C2|F3D9B5|FFF3DD|FFE2BF)$/i;
-  function anaRenk(m) { var say = {}, en = null; (m.match(/fill="#[0-9A-Fa-f]{6}"/g) || []).forEach(function (x) { var h = x.slice(6, 13).toUpperCase(); if (DOKUNMA.test(h)) return; say[h] = (say[h] || 0) + 1; if (!en || say[h] > say[en]) en = h; }); return en; }
+  function sayAl(t, ad) { var m = new RegExp('[\\s]' + ad + '="(-?[\\d.]+)"').exec(t); return m ? +m[1] : 0; }
+  /* yolun kapladığı alan: komutların uç ve denetim noktalarının çevrelediği çokgen (yaklaşık, boyama için yeter) */
+  function yolAlan(d) {
+    var t = d.match(/[a-zA-Z]|-?\d*\.?\d+/g) || [], i = 0, k = '', x = 0, y = 0, sx = 0, sy = 0, P = [], top = 0, N = { m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, t: 2, a: 7 };
+    function kapat() { var s = 0; for (var j = 0; j < P.length; j++) { var b = P[(j + 1) % P.length]; s += P[j][0] * b[1] - b[0] * P[j][1]; } top += Math.abs(s) / 2; P = []; }
+    while (i < t.length) {
+      if (/[a-zA-Z]/.test(t[i])) k = t[i++];
+      var r = k === k.toLowerCase(), c = k.toLowerCase(), n = N[c]; if (c === 'z') { x = sx; y = sy; continue; } if (!n) break;
+      var a = t.slice(i, i + n).map(Number); i += n; if (a.length < n) break;
+      if (c === 'm') { kapat(); x = a[0] + (r ? x : 0); y = a[1] + (r ? y : 0); sx = x; sy = y; P.push([x, y]); k = r ? 'l' : 'L'; continue; }
+      if (c === 'h') x = a[0] + (r ? x : 0); else if (c === 'v') y = a[0] + (r ? y : 0);
+      else { var bx = x, by = y; for (var j = c === 'a' ? 5 : 0; j < n; j += 2) { x = a[j] + (r ? bx : 0); y = a[j + 1] + (r ? by : 0); P.push([x, y]); } continue; }
+      P.push([x, y]);
+    }
+    kapat(); return top;
+  }
+  function anaRenk(m) {
+    var say = {}, en = null;
+    (m.match(/<(?:rect|circle|ellipse|path)\b[^>]*>/g) || []).forEach(function (t) {
+      var f = /\sfill="(#[0-9A-Fa-f]{6})"/.exec(t), h = f && f[1].toUpperCase(); if (!h || DOKUNMA.test(h)) return;
+      var d = /\sd="([^"]+)"/.exec(t), A = t.slice(0, 5) === '<rect' ? sayAl(t, 'width') * sayAl(t, 'height') : t.slice(0, 7) === '<circle' ? 3.14 * Math.pow(sayAl(t, 'r'), 2) : t.slice(0, 8) === '<ellipse' ? 3.14 * sayAl(t, 'rx') * sayAl(t, 'ry') : yolAlan(d ? d[1] : '');
+      say[h] = (say[h] || 0) + A; if (!en || say[h] > say[en]) en = h;
+    });
+    return en;
+  }
+  function kanal(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function parlak(h) { var k = kanal(h); return (k[0] * 0.3 + k[1] * 0.59 + k[2] * 0.11) / 255; }
+  function kar_(h, ya, o) { var a = kanal(h), b = kanal(ya); return '#' + a.map(function (v, i) { return ('0' + Math.round(v + (b[i] - v) * o).toString(16)).slice(-2); }).join(''); }
   var boyaB = {};
-  function boya(ad, hex) { var k = ad + hex; if (boyaB[k]) return boyaB[k]; var m = ic(ad), a = anaRenk(m); return (boyaB[k] = a ? m.replace(new RegExp(a, 'gi'), hex) : m); }
+  function boya(ad, hex) { var k = ad + hex; if (boyaB[k]) return boyaB[k]; var m = ic(ad), a = anaRenk(m); if (!a) return (boyaB[k] = m);
+    return (boyaB[k] = m.replace(/#[0-9A-Fa-f]{6}\b/g, function (h) {
+      h = h.toUpperCase(); if (h === a) return hex; if (DOKUNMA.test(h)) return h;
+      var c = kanal(h), canli = Math.max.apply(null, c) - Math.min.apply(null, c) > 40, p = parlak(h); if (!canli || p > 0.86) return h;   /* gri, siyah, beyaz ve cam gibi çok açık yerler kalır */
+      return p > parlak(a) ? kar_(hex, '#FFFFFF', 0.45) : kar_(hex, '#23304D', 0.35);
+    })); }
   function boyanir(ad) { return !!anaRenk(ic(ad)); }
   /* çizgi resim (yazdırılabilir boyama sayfası): bütün dolgular beyaz, kontur kalır */
   function cizgi(ad) { return ic(ad).replace(/fill="#(?!23304D)[0-9A-Fa-f]{3,6}"/gi, 'fill="#fff"').replace(/stroke="#(?!23304D)[0-9A-Fa-f]{3,6}"/gi, 'stroke="#23304D"').replace(/ opacity="[^"]*"/g, ''); }

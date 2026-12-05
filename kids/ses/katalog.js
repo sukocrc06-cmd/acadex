@@ -44,6 +44,7 @@ module.exports = function katalog() {
     ekle('tr', k.tr + ' gezegenine yolculuk başlıyor!', 'harita · kalkış'); ekle('en', 'Let\'s go to ' + k.en + '!', 'harita · kalkış');
     ekle('tr', k.tr + ' gezegenine hoş geldin!', 'harita · iniş');
   });
+  V.KONU.filter((k) => k.acik).forEach((k) => ekle('tr', 'Son gittiğin gezegen ' + k.tr.toLocaleLowerCase('tr') + '. Hadi devam edelim!', 'harita'));
   for (const id of K.PAKET) {
     const P = K.al(id), hepsi = K.hepsi(id);
     ekle('en', P.izleGiris, id + ' · izle'); ekle('tr', P.dokunYon, id + ' · dokun'); ekle('en', P.hafiza.soz, id + ' · hafıza'); ekle('en', P.bitis, id + ' · bitiş');

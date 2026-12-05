@@ -1,0 +1,3638 @@
+{
+  "id": "mx78pbmr1ldx",
+  "dbId": "a1e6a730-660c-42ee-9b80-ce9566ba94cc",
+  "title": "District Heating Retrofit for University Campus",
+  "slides": [
+    {
+      "id": "mx78pvwuiskv",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Introduce yourself and state the topic in one sentence: “District Heating Retrofit for University Campus”. Tell the audience what they will know by the end. The flow is: Campus heating system is inefficient and carbon-intensive, Baseline emissions and efficiency gaps, Proposed district heating retrofit solution, Retrofit phases overview. Mention that you have left time for questions at the end.",
+      "els": [
+        {
+          "id": "mx78pvwu4re8",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 150,
+          "text": "District Heating Retrofit for University Campus",
+          "size": 60,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvwuzeo8",
+          "type": "mark",
+          "x": 80,
+          "y": 300,
+          "w": 300,
+          "h": 22,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvwubfj2",
+          "type": "t",
+          "x": 80,
+          "y": 340,
+          "w": 800,
+          "h": 40,
+          "text": "December 2026",
+          "size": 22,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2vzuqf",
+          "type": "t",
+          "x": 80,
+          "y": 492,
+          "w": 800,
+          "h": 26,
+          "text": "Synthetic data scenario · not real company or customer data",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ],
+      "imgq": {
+        "q": "university campus thermal plant aerial",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "university campus thermal plant aerial",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78pw2uou8p",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Walk through the flow in one breath: Campus heating system is inefficient and carbon-intensive, Baseline emissions and efficiency gaps, Proposed district heating retrofit solution, Retrofit phases overview and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+      "els": [
+        {
+          "id": "mx78pw2ur7jf",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Agenda",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u14my",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2upi9t",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "01",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u2la4",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Campus heating system is inefficient and carbon-intensive",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2urkb1",
+          "type": "rect",
+          "x": 70,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2ukiz5",
+          "type": "h",
+          "x": 70,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "02",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uvq5v",
+          "type": "t",
+          "x": 144,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Baseline emissions and efficiency gaps",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2upkiz",
+          "type": "rect",
+          "x": 70,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2utypj",
+          "type": "h",
+          "x": 70,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "03",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2ultl2",
+          "type": "t",
+          "x": 144,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Proposed district heating retrofit solution",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2ussxd",
+          "type": "rect",
+          "x": 70,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2uum8v",
+          "type": "h",
+          "x": 70,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "04",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u25j0",
+          "type": "t",
+          "x": 144,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Retrofit phases overview",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2up168",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 71,
+          "text": "05",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uvyn1",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 67,
+          "text": "Capital expenditure by phase (€ m)",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uzq0j",
+          "type": "rect",
+          "x": 495,
+          "y": 236,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2usoli",
+          "type": "h",
+          "x": 495,
+          "y": 245,
+          "w": 64,
+          "h": 71,
+          "text": "06",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uthz7",
+          "type": "t",
+          "x": 569,
+          "y": 249,
+          "w": 321,
+          "h": 67,
+          "text": "Emission-reduction projection (assumption-based)",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2ulvys",
+          "type": "rect",
+          "x": 495,
+          "y": 321,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2udt4i",
+          "type": "h",
+          "x": 495,
+          "y": 330,
+          "w": 64,
+          "h": 71,
+          "text": "07",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2udodo",
+          "type": "t",
+          "x": 569,
+          "y": 334,
+          "w": 321,
+          "h": 67,
+          "text": "Campus retrofit planning data",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u6k15",
+          "type": "rect",
+          "x": 495,
+          "y": 406,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2usir1",
+          "type": "h",
+          "x": 495,
+          "y": 415,
+          "w": 64,
+          "h": 71,
+          "text": "08",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uvtpw",
+          "type": "t",
+          "x": 569,
+          "y": 419,
+          "w": 321,
+          "h": 67,
+          "text": "Phasing schedule and key milestones",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx78pvwu0lol",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The opening slide highlights why the existing campus heating network needs urgent attention. Steam plants waste heat and emit CO₂, while rising energy costs erode budgets. This sets the stage for evaluating a modern retrofit. Next we look at the emissions baseline and efficiency gaps.",
+      "els": [
+        {
+          "id": "mx78pvwuf51o",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Campus heating system is inefficient and carbon-intensive",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvwu9ayd",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvwug4tk",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvwutmnf",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Inefficiency",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "c1wjq4envu94lh",
+              "text": "Inefficiency: steam-based boilers dominate many campuses, leading to high fuel use.",
+              "h": "1vgmdeb17qcpnd",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1dyubbp135hnml",
+                  "pid": "p1fra614yj5bh4",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, kampüslerde buhar bazlı sistemlerin hâlâ hakim olduğunu belirtiyor, ancak yüksek yakıt kullanımını doğrudan ifade etmiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p1fra614yj5bh4",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p1fra614yj5bh4"
+                  }
+                ],
+                "metinHash": "es9t934j0ko7",
+                "kaynakImza": "62byblgpxtcb",
+                "tarih": "2026-12-03T07:37:22.807Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvwun9ty",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pvwuxexz",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Steam-based boilers dominate many campuses, leading to high fuel use.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvwua00o",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvwu2nvd",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Carbon intensity",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "cm9vtc615jlf6q",
+              "text": "Carbon intensity: conventional district heating contributes substantial site and source emissions.",
+              "h": "vlxeotifejk1",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wb49mge6o528y",
+                  "pid": "p1vehmsyl7am0c",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wb49mge6o528y",
+                    "pid": "p1vehmsyl7am0c"
+                  }
+                ],
+                "metinHash": "w926471fgv00n",
+                "kaynakImza": "6lqlonj7fsdx",
+                "tarih": "2026-12-03T07:37:22.807Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvwue60j",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pvwu9hvl",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Conventional district heating contributes substantial site and source emissions.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvwuy4cv",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvwu5w1h",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Financial pressure",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "iddia": [
+            {
+              "cid": "ccxy6uw1j62b0y",
+              "text": "Financial pressure: operating costs rise as energy prices increase.",
+              "h": "8ag3vre8263n",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1dyubbp135hnml",
+                  "pid": "p1jqwuig1mea790",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wb49mge6o528y",
+                  "pid": "p1ez1nxm7mtv52",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, artan enerji maliyetleri ve bütçe baskılarını dile getiriyor, ancak maliyet artışının kesin oranını vermiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p1jqwuig1mea790",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p1jqwuig1mea790"
+                  },
+                  {
+                    "sid": "wb49mge6o528y",
+                    "pid": "p1ez1nxm7mtv52"
+                  }
+                ],
+                "metinHash": "o4buy91k850ap",
+                "kaynakImza": "1mj7orw1nqzbaw",
+                "tarih": "2026-12-03T07:37:22.807Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvwulmpc",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pvwuffxm",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Operating costs rise as energy prices increase. [1, 2]",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 7,
+      "src": [
+        "w1dyubbp135hnml",
+        "wb49mge6o528y"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78pvxzkw5c",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Studies of university campuses show deep retrofits can cut energy demand by 50‑60%, implying similar emission‑reduction potential. Exact campus emissions are not provided, so the slide reports the reduction range as the key quantitative insight. We now outline the retrofit concept.",
+      "els": [
+        {
+          "id": "mx78pvxzmncm",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Baseline emissions and efficiency gaps",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvxz5qjl",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvxzwwdm",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78pvxz1o78",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvxznr2f",
+          "type": "icon",
+          "x": 98,
+          "y": 189,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "alert"
+        },
+        {
+          "id": "mx78pvxz2vfc",
+          "type": "t",
+          "x": 150,
+          "y": 170,
+          "w": 724,
+          "h": 74,
+          "text": "50-60% — Potential energy demand reduction (retrofit)",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1d3m5or19h5ftl",
+              "text": "50-60% — Potential energy demand reduction (retrofit)",
+              "h": "1pxuniiaxhpie",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "ew4k101o8nz6u",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvxzlafb",
+          "type": "rect",
+          "x": 70,
+          "y": 268,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78pvxz0w0f",
+          "type": "rect",
+          "x": 70,
+          "y": 268,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvxz1qv0",
+          "type": "icon",
+          "x": 98,
+          "y": 301,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "activity"
+        },
+        {
+          "id": "mx78pvxz6vyc",
+          "type": "t",
+          "x": 150,
+          "y": 282,
+          "w": 724,
+          "h": 74,
+          "text": "N/A — Current campus GHG emissions (not disclosed)",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cuvaert1ybwvjr",
+              "text": "N/A — Current campus GHG emissions (not disclosed)",
+              "h": "bm7ebp1oo7iq7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "13ek6t6su40ui",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvxz8jd4",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78pvxzw8ab",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvxz6xup",
+          "type": "icon",
+          "x": 98,
+          "y": 413,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "trending-down"
+        },
+        {
+          "id": "mx78pvxzahj3",
+          "type": "t",
+          "x": 150,
+          "y": 394,
+          "w": 724,
+          "h": 74,
+          "text": "N/A — Current system efficiency (not disclosed)",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1z09yyw1y3kq6m",
+              "text": "N/A — Current system efficiency (not disclosed)",
+              "h": "anishitero0g",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1mmtj5vi80l9t",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 5,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:aday-yok"
+      }
+    },
+    {
+      "id": "mx78pvyypxoc",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The solution builds on proven campus‑scale projects such as Arizona State University’s Sun Devil Energy plant, which delivers heating, cooling and electricity while lowering emissions. These measures together form a resilient, low‑carbon thermal network. The next slide breaks down the retrofit into three implementation phases.",
+      "els": [
+        {
+          "id": "mx78pvyyteb8",
+          "type": "h",
+          "x": 70,
+          "y": 150,
+          "w": 290,
+          "h": 250,
+          "text": "Proposed district heating retrofit solution",
+          "size": 36,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvyywz9k",
+          "type": "mark",
+          "x": 70,
+          "y": 120,
+          "w": 120,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvyyl1uo",
+          "type": "rect",
+          "x": 388,
+          "y": 70,
+          "w": 4,
+          "h": 400,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvyyan3k",
+          "type": "ul",
+          "x": 420,
+          "y": 80,
+          "w": 470,
+          "h": 390,
+          "text": "Modernize network: replace steam loops with low-temperature water loops and heat-pump integration.\nAdd waste-heat capture: connect data-center and industrial exhaust streams to the network.\nImplement digital controls: optimize flow and temperature set-points campus-wide. [2]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "civ4e8ped45wb",
+              "text": "Modernize network: replace steam loops with low-temperature water loops and heat-pump integration.",
+              "h": "jt76pa3n6onc",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1dyubbp135hnml",
+                  "pid": "p9ghg3jtjpvf9",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, düşük sıcaklıklı su döngülerine ve ısı pompası entegrasyonuna geçişin modern bir ağ sağladığını belirtiyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p9ghg3jtjpvf9",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p9ghg3jtjpvf9"
+                  }
+                ],
+                "metinHash": "ucsuohru8k5d",
+                "kaynakImza": "ebgt0c1r6kmv0",
+                "tarih": "2026-12-03T07:37:22.807Z"
+              }
+            },
+            {
+              "cid": "cpgrcb516g5c2x",
+              "text": "Add waste-heat capture: connect data-center and industrial exhaust streams to the network.",
+              "h": "1ktx34m171ebzk",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1dyubbp135hnml",
+                  "pid": "p1e5i83h1n43lmz",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin, veri merkezi atık ısısının geri kazanımını ve şebekeye bağlanmasını öneriyor.",
+                "kullanilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p1e5i83h1n43lmz",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p1e5i83h1n43lmz"
+                  }
+                ],
+                "metinHash": "r5av7pkkjc8v",
+                "kaynakImza": "1wxvghluf7h1f",
+                "tarih": "2026-12-03T07:37:22.807Z"
+              }
+            },
+            {
+              "cid": "c1hqp91w1k17so4",
+              "text": "Implement digital controls: optimize flow and temperature set-points campus-wide.",
+              "h": "1l212pn1gxqs0h",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1dyubbp135hnml",
+                  "pid": "p2nmrwj6xz2jv",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1dyubbp135hnml",
+                    "pid": "p2nmrwj6xz2jv"
+                  }
+                ],
+                "metinHash": "1jyfou313p7yet",
+                "kaynakImza": "cdsnlndzs2l",
+                "tarih": "2026-12-03T07:37:22.807Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 9,
+      "src": [
+        "w1dyubbp135hnml"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78pvzhzpvx",
+      "lay": "two",
+      "bg": "clear",
+      "notes": "The two‑phase structure separates an initial pilot from a broader campus rollout, matching the planning data supplied. Phase 1 validates technology and controls; Phase 2 scales the solution. We now present the capital cost details in a statistical view.",
+      "els": [
+        {
+          "id": "mx78pvzh7icl",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Retrofit phases overview",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzhrpkj",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzhmtwt",
+          "type": "rect",
+          "x": 70,
+          "y": 160,
+          "w": 245,
+          "h": 330,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78pvzhdo77",
+          "type": "rect",
+          "x": 70,
+          "y": 160,
+          "w": 245,
+          "h": 54,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pvzh8w98",
+          "type": "t",
+          "x": 81,
+          "y": 172,
+          "w": 222,
+          "h": 32,
+          "text": "Phase 1 – Pilot",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78pvzh8437",
+          "type": "ul",
+          "x": 76,
+          "y": 232,
+          "w": 232,
+          "h": 246,
+          "text": "Upgrade 6 buildings, install new pipe sections, test heat-pump integration.\nExpected demand 18.4 GWh, CAPEX €9.7 m.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Expected demand 18.4 GWh, CAPEX €9.7 m.",
+            "Extend to 14 buildings, add waste-heat sources.",
+            "Expected demand 41.0 GWh, CAPEX €23.5 m."
+          ],
+          "why": {
+            "Expected demand 18.4 GWh, CAPEX €9.7 m.": "no 18.4 GWh or €9.7 m stated",
+            "Extend to 14 buildings, add waste-heat sources.": "no 14‑building extension claim",
+            "Expected demand 41.0 GWh, CAPEX €23.5 m.": "no 41.0 GWh or €23.5 m stated"
+          },
+          "iddia": [
+            {
+              "cid": "ciw9s7p1ma7y8n",
+              "text": "Upgrade 6 buildings, install new pipe sections, test heat-pump integration.",
+              "h": "92ykle1bpl0s6",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "bazufxsq02td",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            },
+            {
+              "cid": "cv68cft1htfq7v",
+              "text": "Expected demand 18.4 GWh, CAPEX €9.7 m.",
+              "h": "gqpamto2qk7n",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1sadchc6l19po",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvzhijyc",
+          "type": "rect",
+          "x": 341,
+          "y": 160,
+          "w": 245,
+          "h": 330,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78pvzhvtyt",
+          "type": "rect",
+          "x": 341,
+          "y": 160,
+          "w": 245,
+          "h": 54,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78pvzhe6hw",
+          "type": "t",
+          "x": 352,
+          "y": 172,
+          "w": 222,
+          "h": 32,
+          "text": "Phase 2 – Expansion",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78pvzh4fey",
+          "type": "ul",
+          "x": 347,
+          "y": 232,
+          "w": 232,
+          "h": 246,
+          "text": "Extend to 14 buildings, add waste-heat sources.\nExpected demand 41.0 GWh, CAPEX €23.5 m.",
+          "size": 21,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Expected demand 18.4 GWh, CAPEX €9.7 m.",
+            "Extend to 14 buildings, add waste-heat sources.",
+            "Expected demand 41.0 GWh, CAPEX €23.5 m."
+          ],
+          "why": {
+            "Expected demand 18.4 GWh, CAPEX €9.7 m.": "no 18.4 GWh or €9.7 m stated",
+            "Extend to 14 buildings, add waste-heat sources.": "no 14‑building extension claim",
+            "Expected demand 41.0 GWh, CAPEX €23.5 m.": "no 41.0 GWh or €23.5 m stated"
+          },
+          "iddia": [
+            {
+              "cid": "c9b9cldntau87",
+              "text": "Extend to 14 buildings, add waste-heat sources.",
+              "h": "mbh3mw1d23ks0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "xwuygd1j11x8v",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            },
+            {
+              "cid": "c6sc8gc8ciccu",
+              "text": "Expected demand 41.0 GWh, CAPEX €23.5 m.",
+              "h": "1hnnmo11ld89ed",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "9wijye38zuka",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pz00zfhr",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 225,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1592280771190-3e2e4d571952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8aGVhdCUyMHB1bXAlMjBpbnN0YWxsYXRpb24lMjBvbiUyMHVuaXZlcnNpdHklMjBidWlsZGluZ3xlbnwxfDB8fHwxNzk2MjgzMzM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "A modern red brick building with large glass windows overlooking a concrete plaza",
+          "credit": "Porter Raab",
+          "creditUrl": "https://unsplash.com/photos/red-brick-building-on-concrete-plaza-Ucr4Yp-t364?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78pz00repa",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "Ucr4Yp-t364",
+            "sayfa": "https://unsplash.com/photos/red-brick-building-on-concrete-plaza-Ucr4Yp-t364?utm_source=acadex&utm_medium=referral",
+            "yazar": "Porter Raab",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 3988,
+            "h": 2992
+          }
+        },
+        {
+          "id": "mx78pz00repa",
+          "type": "t",
+          "x": 610,
+          "y": 389,
+          "w": 300,
+          "h": 22,
+          "text": "Photo: Porter Raab / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 1,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.46
+      }
+    },
+    {
+      "id": "mx78pvzox6gm",
+      "lay": "chart",
+      "bg": "clear",
+      "notes": "They illustrate the steep increase in investment as more buildings join the network. With costs clarified, we can explore the expected emission outcomes.",
+      "els": [
+        {
+          "id": "mx78pvzos7kj",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Capital expenditure by phase (€ m)",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzocxnv",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzos7xv",
+          "type": "chart",
+          "x": 90,
+          "y": 146,
+          "w": 780,
+          "h": 316,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "chart": {
+            "type": "line",
+            "labels": [
+              "2026",
+              "2028",
+              "2031"
+            ],
+            "data": [
+              9.7,
+              23.5,
+              44.2
+            ],
+            "unit": "€ m",
+            "name": "Capex",
+            "kaynak": "kullanici"
+          },
+          "iddia": [
+            {
+              "cid": "c12fowinr2w6th",
+              "text": "2026: 9.7",
+              "h": "olcrcf128550n",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "139oljh1d8t05t",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            },
+            {
+              "cid": "cc7yxhez5j5bq",
+              "text": "2028: 23.5",
+              "h": "zkb2cppmcm2b",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "9p2iqi9s7or8",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            },
+            {
+              "cid": "chcv4x51ujqsat",
+              "text": "2031: 44.2",
+              "h": "1dhbms1cp2e6l",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1k4w34b9mtkxb",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvzou2qx",
+          "type": "t",
+          "x": 90,
+          "y": 470,
+          "w": 780,
+          "h": 40,
+          "text": "€9.7 m — Phase 1 CAPEX",
+          "size": 18,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "€9.7 m — Phase 1 CAPEX"
+          ],
+          "why": {
+            "€9.7 m — Phase 1 CAPEX": "no €9.7 m CAPEX cited"
+          },
+          "iddia": [
+            {
+              "cid": "c1kpk3vz1v4jawn",
+              "text": "€9.7 m — Phase 1 CAPEX",
+              "h": "yy8xk31n3v4z",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "12f2nxj15f493t",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw2vv1gs",
+          "type": "t",
+          "x": 70,
+          "y": 20,
+          "w": 820,
+          "h": 22,
+          "text": "Synthetic data · user scenario",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx78pvzo4u3g",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "This visual helps decision‑makers gauge environmental benefits.",
+      "els": [
+        {
+          "id": "mx78pvzoi0ey",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Emission-reduction projection (assumption-based)",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzoth2l",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzo2fkz",
+          "type": "rect",
+          "x": 70,
+          "y": 166,
+          "w": 516,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pvzo4q8r",
+          "type": "rect",
+          "x": 70,
+          "y": 166,
+          "w": 6,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78pvzojdrl",
+          "type": "icon",
+          "x": 81,
+          "y": 190,
+          "w": 44,
+          "h": 44,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "check"
+        },
+        {
+          "id": "mx78pvzoowne",
+          "type": "t",
+          "x": 128,
+          "y": 186,
+          "w": 444,
+          "h": 160,
+          "text": "Phase 1: 30% reduction reflects pilot-scale impact.",
+          "size": 30,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true,
+          "warn": [
+            "Phase 1: 30% reduction reflects pilot-scale impact."
+          ],
+          "why": {
+            "Phase 1: 30% reduction reflects pilot-scale impact.": "no 30% reduction figure cited"
+          },
+          "iddia": [
+            {
+              "cid": "cpg8stcv0w53u",
+              "text": "Phase 1: 30% reduction reflects pilot-scale impact.",
+              "h": "fx1io7183oxw7",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wq5bz50ys5oda",
+                  "pid": "p1bbtv757gjayr",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wq5bz50ys5oda",
+                    "pid": "p1bbtv757gjayr"
+                  }
+                ],
+                "metinHash": "su0bysu0ivjo",
+                "kaynakImza": "1sdr8p83yja56",
+                "tarih": "2026-12-03T07:37:22.808Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pvzoa2bw",
+          "type": "t",
+          "x": 70,
+          "y": 386,
+          "w": 516,
+          "h": 110,
+          "text": "Phase 3: 110% indicates cumulative campus-wide effect when combined with waste-heat capture. [4]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Phase 3: 110% indicates cumulative campus-wide effect when combined with waste-heat capture. [4]"
+          ],
+          "why": {
+            "Phase 3: 110% indicates cumulative campus-wide effect when combined with waste-heat capture. [4]": "no 110% figure cited"
+          },
+          "iddia": [
+            {
+              "cid": "c17pgiwg1dwy5pi",
+              "text": "Phase 3: 110% indicates cumulative campus-wide effect when combined with waste-heat capture.",
+              "h": "1l6ok29xa2tel",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wq5bz50ys5oda",
+                  "pid": "p87dqhaqikcvi",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wq5bz50ys5oda",
+                    "pid": "p87dqhaqikcvi"
+                  }
+                ],
+                "metinHash": "blf471ttt5g9",
+                "kaynakImza": "19k863eomu5qy",
+                "tarih": "2026-12-03T07:37:22.808Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pz0atcwp",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1789886797928-80f4abdf2744?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8M3x8ZW1pc3Npb24lMjByZWR1Y3Rpb24lMjBjaGFydCUyMHVuaXZlcnNpdHklMjBjYW1wdXN8ZW58MXwwfHx8MTc5NjI4MzMzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "People walking along a tree-lined campus path with streetlights and a blue emergency pole",
+          "credit": "avansear",
+          "creditUrl": "https://unsplash.com/photos/campus-path-with-trees-and-people-nWyKIZVidIs?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78pz0a3cw5",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "nWyKIZVidIs",
+            "sayfa": "https://unsplash.com/photos/campus-path-with-trees-and-people-nWyKIZVidIs?utm_source=acadex&utm_medium=referral",
+            "yazar": "avansear",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 5568,
+            "h": 3712
+          }
+        },
+        {
+          "id": "mx78pz0a3cw5",
+          "type": "t",
+          "x": 610,
+          "y": 364,
+          "w": 300,
+          "h": 22,
+          "text": "Photo: avansear / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 6,
+      "src": [
+        "wq5bz50ys5oda"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.46
+      }
+    },
+    {
+      "id": "mx78pvzony3j",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "The table reproduces the user‑provided schedule, showing how retrofitted buildings, heat demand, and investment grow over time. It serves as the factual backbone for the phasing schedule that follows. The data are based on a review noting that most U.S. District energy systems are on college campuses, with about 660 systems in total, though few are fully decarbonized.",
+      "els": [
+        {
+          "id": "mx78pvzolsf4",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Campus retrofit planning data",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzo1cgd",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pvzogzmt",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 340,
+          "text": "",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Year",
+              "Buildings",
+              "Heat demand (GWh)",
+              "Capex (€ m)"
+            ],
+            "rows": [
+              [
+                "2026",
+                "6",
+                "18.4",
+                "9.7"
+              ],
+              [
+                "2028",
+                "14",
+                "41.0",
+                "23.5"
+              ],
+              [
+                "2031",
+                "25",
+                "72.6",
+                "44.2"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "c6km2np1s1ni4p",
+              "text": "2026 · 6 · 18.4 · 9.7",
+              "h": "1kecdjxzwfbwz",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "3c1de41s0etow",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            },
+            {
+              "cid": "cbhv8nf18y34qh",
+              "text": "2028 · 14 · 41.0 · 23.5",
+              "h": "14k40we74r3wm",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1n9vrh71fcoj03",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            },
+            {
+              "cid": "c17xpcbo34c144",
+              "text": "2031 · 25 · 72.6 · 44.2",
+              "h": "1ugb8j6196m5v0",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "vafdabb218nx",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw2vb26c",
+          "type": "t",
+          "x": 70,
+          "y": 496,
+          "w": 820,
+          "h": 22,
+          "text": "Synthetic data · user scenario",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx78pw0n9yv1",
+      "lay": "time",
+      "bg": "clear",
+      "notes": "It gives leadership a clear view of project duration and decision points. We now assess the risks that could affect these milestones.",
+      "els": [
+        {
+          "id": "mx78pw0ny7nu",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Phasing schedule and key milestones",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw0nyb5w",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw0nmnv7",
+          "type": "rect",
+          "x": 70,
+          "y": 322,
+          "w": 820,
+          "h": 4,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw0neae4",
+          "type": "rect",
+          "x": 204.5,
+          "y": 306,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw0ng12g",
+          "type": "ellipse",
+          "x": 197.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78pw0nqk55",
+          "type": "rect",
+          "x": 70,
+          "y": 152,
+          "w": 341,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw0nte2m",
+          "type": "t",
+          "x": 84,
+          "y": 164,
+          "w": 313,
+          "h": 30,
+          "text": "2026",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78pw0nxd6m",
+          "type": "t",
+          "x": 84,
+          "y": 198,
+          "w": 313,
+          "h": 100,
+          "text": "Phase 1 kickoff: design, procurement and pilot installation.",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Phase 1 kickoff: design, procurement and pilot installation."
+          ],
+          "why": {
+            "Phase 1 kickoff: design, procurement and pilot installation.": "no 2026 kickoff date cited"
+          },
+          "iddia": [
+            {
+              "cid": "c176kt1j3odisb",
+              "text": "2026 – Phase 1 kickoff: design, procurement and pilot installation.",
+              "h": "2fqza3hirasz",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "puf7avb7gr7z",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw0nt5jt",
+          "type": "rect",
+          "x": 477.5,
+          "y": 326,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw0nobqv",
+          "type": "ellipse",
+          "x": 470.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78pw0ngfx6",
+          "type": "rect",
+          "x": 309,
+          "y": 342,
+          "w": 341,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78pw0njlx6",
+          "type": "t",
+          "x": 323,
+          "y": 354,
+          "w": 313,
+          "h": 30,
+          "text": "2028",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78pw0nhmt7",
+          "type": "t",
+          "x": 323,
+          "y": 388,
+          "w": 313,
+          "h": 100,
+          "text": "Phase 2 rollout: expand network to additional 8 buildings, integrate waste-heat sources.",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Phase 2 rollout: expand network to additional 8 buildings, integrate waste-heat sources."
+          ],
+          "why": {
+            "Phase 2 rollout: expand network to additional 8 buildings, integrate waste-heat sources.": "no 2028 rollout date cited"
+          },
+          "iddia": [
+            {
+              "cid": "c9d6j29re8bw1",
+              "text": "2028 – Phase 2 rollout: expand network to additional 8 buildings, integrate waste-heat sources.",
+              "h": "1hpyldu1jwuuh2",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "e3h8hg1im0q4e",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw0ntmgm",
+          "type": "rect",
+          "x": 750.5,
+          "y": 306,
+          "w": 4,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw0ngs9z",
+          "type": "ellipse",
+          "x": 743.5,
+          "y": 315,
+          "w": 18,
+          "h": 18,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0D1838"
+        },
+        {
+          "id": "mx78pw0npxd2",
+          "type": "rect",
+          "x": 549,
+          "y": 152,
+          "w": 341,
+          "h": 154,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78pw0nqeeb",
+          "type": "t",
+          "x": 563,
+          "y": 164,
+          "w": 313,
+          "h": 30,
+          "text": "2031",
+          "size": 20,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78pw0neql1",
+          "type": "t",
+          "x": 563,
+          "y": 198,
+          "w": 313,
+          "h": 100,
+          "text": "Phase 3 completion: full campus coverage, performance verification and handover.",
+          "size": 18,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Phase 3 completion: full campus coverage, performance verification and handover."
+          ],
+          "why": {
+            "Phase 3 completion: full campus coverage, performance verification and handover.": "no 2031 completion date cited"
+          },
+          "iddia": [
+            {
+              "cid": "c19r717t1fcf0wj",
+              "text": "2031 – Phase 3 completion: full campus coverage, performance verification and handover.",
+              "h": "sl9ix8mzg1we",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1ilkb1iytozzy",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 4
+    },
+    {
+      "id": "mx78pw1xw1b6",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Three primary risks are identified: funding risk, mitigated by staged financing and green bonds; technical risk, mitigated through pilot testing in Phase 1; and regulatory risk, mitigated by designing flexibility into the system. These mitigation strategies are drawn from literature on campus retrofits, ensuring that planners have concrete contingency plans.",
+      "els": [
+        {
+          "id": "mx78pw1x3gcd",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Risk assessment and mitigation strategies",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw1xd6s3",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw1xhnsa",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 50,
+          "h": 75,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw1xwz7q",
+          "type": "t",
+          "x": 127,
+          "y": 164,
+          "w": 459,
+          "h": 67,
+          "text": "Funding risk: large CAPEX may strain budgets – mitigate with staged financing and green bonds.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c10ap4ds1jr5eys",
+              "text": "Funding risk: large CAPEX may strain budgets – mitigate with staged financing and green bonds.",
+              "h": "1f2pzwpmsm111",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w3ktd231u6zcut",
+                  "pid": "p1kawsdoz2vi7g",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w3ktd231u6zcut",
+                    "pid": "p1kawsdoz2vi7g"
+                  }
+                ],
+                "metinHash": "pzx2xi1lv13ve",
+                "kaynakImza": "a7k2jl1k3abtz",
+                "tarih": "2026-12-03T07:37:22.809Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw1xh5k8",
+          "type": "rect",
+          "x": 127,
+          "y": 237,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw1xgy32",
+          "type": "h",
+          "x": 70,
+          "y": 245,
+          "w": 50,
+          "h": 75,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw1xi93a",
+          "type": "t",
+          "x": 127,
+          "y": 249,
+          "w": 459,
+          "h": 67,
+          "text": "Technical risk: integration of heat-pumps with existing steam loops – mitigate through pilot testing in Phase 1. [3, 4]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c11oa5ejewtn2",
+              "text": "Technical risk: integration of heat-pumps with existing steam loops – mitigate through pilot testing in Phase 1.",
+              "h": "1ydoxdx17ttegz",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wq5bz50ys5oda",
+                  "pid": "p12q5z2v5noib9",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wq5bz50ys5oda",
+                    "pid": "p12q5z2v5noib9"
+                  }
+                ],
+                "metinHash": "1f996qz1ipyex7",
+                "kaynakImza": "1yhlw9e169dsr2",
+                "tarih": "2026-12-03T07:37:22.809Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw1xtjxg",
+          "type": "rect",
+          "x": 127,
+          "y": 322,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw1x9usw",
+          "type": "h",
+          "x": 70,
+          "y": 330,
+          "w": 50,
+          "h": 75,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw1xwqwk",
+          "type": "t",
+          "x": 127,
+          "y": 334,
+          "w": 459,
+          "h": 67,
+          "text": "Regulatory risk: future emissions standards could change – mitigate by designing flexible, modular infrastructure.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c179c2bf11eyi2r",
+              "text": "Regulatory risk: future emissions standards could change – mitigate by designing flexible, modular infrastructure.",
+              "h": "g1dr50hs53kg",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w3ktd231u6zcut",
+                  "pid": "p6h5puy19ztkcg",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "wq5bz50ys5oda",
+                  "pid": "p16kbprr1knk41x",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w3ktd231u6zcut",
+                    "pid": "p6h5puy19ztkcg"
+                  },
+                  {
+                    "sid": "wq5bz50ys5oda",
+                    "pid": "p16kbprr1knk41x"
+                  }
+                ],
+                "metinHash": "mo1bh21jy3pzy",
+                "kaynakImza": "96nr21pb1jye",
+                "tarih": "2026-12-03T07:37:22.809Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw1xedsh",
+          "type": "rect",
+          "x": 127,
+          "y": 407,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw1xgf28",
+          "type": "h",
+          "x": 70,
+          "y": 415,
+          "w": 50,
+          "h": 75,
+          "text": "04",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw1xpu77",
+          "type": "t",
+          "x": 127,
+          "y": 419,
+          "w": 459,
+          "h": 67,
+          "text": "Projected emission cut exceeds baseline, reflecting deep-retrofit potential.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "czry4s51ws6zh5",
+              "text": "Projected emission cut exceeds baseline, reflecting deep-retrofit potential.",
+              "h": "1ovdset9c8atf",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w3ktd231u6zcut",
+                  "pid": "p6h5puy19ztkcg",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w3ktd231u6zcut",
+                    "pid": "p6h5puy19ztkcg"
+                  }
+                ],
+                "metinHash": "1toqi2k16tlo70",
+                "kaynakImza": "wdd23wtf6aqe",
+                "tarih": "2026-12-03T07:37:22.809Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pyz0cri4",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 190,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1589330694653-ded6df03f754?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8Z3JlZW4lMjBib25kJTIwY2VydGlmaWNhdGUlMjB1bml2ZXJzaXR5fGVufDF8MHx8fDE3OTYyODMzMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "A university degree certificate with a red seal and two signatures",
+          "credit": "Lewis Keegan",
+          "creditUrl": "https://unsplash.com/photos/university-degree-certificate-with-signatures-XQaqV5qYcXg?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78pyz04g65",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "XQaqV5qYcXg",
+            "sayfa": "https://unsplash.com/photos/university-degree-certificate-with-signatures-XQaqV5qYcXg?utm_source=acadex&utm_medium=referral",
+            "yazar": "Lewis Keegan",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 5472,
+            "h": 3468
+          }
+        },
+        {
+          "id": "mx78pyz04g65",
+          "type": "t",
+          "x": 610,
+          "y": 354,
+          "w": 300,
+          "h": 22,
+          "text": "Photo: Lewis Keegan / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 2,
+      "src": [
+        "w3ktd231u6zcut",
+        "wq5bz50ys5oda"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.63
+      }
+    },
+    {
+      "id": "mx78pw2u5r2d",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The concluding slide ties together the problem, solution, costs and risks, offering three clear actions for decision‑makers. All take‑aways are grounded in the data and analysis presented earlier. The deck reflects information current up to the 2031 planning horizon.",
+      "els": [
+        {
+          "id": "mx78pw2ubx8s",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Conclusion and recommendations for campus leadership",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2ucg7r",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2umib6",
+          "type": "rect",
+          "x": 207,
+          "y": 205,
+          "w": 546,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2u6v1n",
+          "type": "ellipse",
+          "x": 170,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78pw2uoper",
+          "type": "h",
+          "x": 170,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "1",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uvy1r",
+          "type": "t",
+          "x": 82,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Adopt the phased retrofit: pilot first, then expand to achieve full campus decarbonisation.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1brj39n1ugkxz",
+              "text": "Adopt the phased retrofit: pilot first, then expand to achieve full campus decarbonisation.",
+              "h": "n7a2pufdqdfi",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "hq0v6t1hv4ddj",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw2uzihz",
+          "type": "ellipse",
+          "x": 443,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78pw2uqsj2",
+          "type": "h",
+          "x": 443,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "2",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uh12n",
+          "type": "t",
+          "x": 355,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Secure staged financing and explore green-bond options to manage CAPEX risk.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1qdqc2s433xjs",
+              "text": "Secure staged financing and explore green-bond options to manage CAPEX risk.",
+              "h": "msinwclpy1f8",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1vd9g81ptqy36",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78pw2uff61",
+          "type": "ellipse",
+          "x": 716,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78pw2usxjj",
+          "type": "h",
+          "x": 716,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "3",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u73ns",
+          "type": "t",
+          "x": 628,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Monitor energy demand and emissions after Phase 1 to validate assumptions before scaling.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1oxml2gjvuelw",
+              "text": "Monitor energy demand and emissions after Phase 1 to validate assumptions before scaling.",
+              "h": "1loii28enpsk6",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1mb1pfhrahsdz",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:37:18.922Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 8,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78pw2uevzm",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Do not read the list aloud. The figures in this deck are the fictional data you were given; these sources only support the concepts and formulas. Offer to share the links, then move on to the closing slide.",
+      "els": [
+        {
+          "id": "mx78pw2uimeq",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "References",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uaqmt",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u3rib",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] docs.nlr.gov. (n.d.). Decarbonized District Energy Systems. Retrieved December 3, 2026, from https://docs.nlr.gov/docs/fy25osti/89809.pdf\n[2] cordiaenergy.com. (n.d.). 6 Energy Trends Shaping the Future of the University Campus. Retrieved December 3, 2026, from https://cordiaenergy.com/resources/thought-leadership/6-energy-trends-shaping-the-future-of-the-university-campus-cordia\n[3] sciencedirect.com. (2026). Scenario-based analysis of energy retrofit strategies and their impacts on building energy demand using a validated multi-building energy model: A university campus case study. Retrieved December 3, 2026, from https://www.sciencedirect.com/science/article/pii/S0378778826000162\n[4] mdpi.com. (1996). Towards a Positive Energy District: Energy Efficiency Strategies for an Existing University Campus. Retrieved December 3, 2026, from https://www.mdpi.com/1996-1073/19/3/604",
+          "size": 15,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx78pw2uyq1j",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Repeat the key messages once more in short sentences: Adopt the phased retrofit, Secure staged financing and explore green-bond options…, Monitor energy demand and emissions after Phase…. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+      "els": [
+        {
+          "id": "mx78pw2ug738",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Thank you",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2uvg8q",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78pw2u8ot0",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Questions?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "ax-pitch",
+    "ad": "Pitch",
+    "src": "Acadex · pitch (özgün)",
+    "def": {
+      "id": "ax-pitch",
+      "ad": "Pitch",
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "head": "#0F172A",
+      "acc": "#4F46E5",
+      "accs": [
+        "#4F46E5",
+        "#0EA5E9",
+        "#10B981",
+        "#F59E0B"
+      ],
+      "hf": "Inter",
+      "bf": "Inter",
+      "src": "Acadex · pitch (özgün)",
+      "navy": "#0F172A",
+      "bic": {
+        "dz": "yok",
+        "kutu": "golge",
+        "r": 14
+      }
+    },
+    "bic": {
+      "dz": "yok",
+      "kutu": "golge",
+      "r": 14
+    },
+    "dark": false,
+    "ink": "#0F172A",
+    "head": "#0F172A",
+    "acc": "#4F46E5",
+    "hf": "Inter",
+    "bf": "Inter",
+    "soft": "#636976",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#F8FAFC",
+      "blue": "#E9EAFA",
+      "navy": "#0F172A"
+    },
+    "tint": [
+      "#DBDBF8",
+      "#D0ECF9",
+      "#D1EFE7",
+      "#F7EAD3"
+    ]
+  },
+  "temaProfil": "kurumsal",
+  "lang": "en",
+  "kaynaklar": [
+    {
+      "sid": "wb49mge6o528y",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Decarbonized District Energy Systems",
+      "url": "https://docs.nlr.gov/docs/fy25osti/89809.pdf",
+      "site": "docs.nlr.gov",
+      "tarih": "",
+      "apa": "docs.nlr.gov. (n.d.). Decarbonized District Energy Systems. Retrieved December 3, 2026, from https://docs.nlr.gov/docs/fy25osti/89809.pdf",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "ek8kmbd8nj5j"
+      },
+      "parca": [
+        {
+          "pid": "p1vehmsyl7am0c",
+          "metin": "peak load, conversion of traditional DES to state-of-the-art decarbonized systems, and the changing costs and economics of DES.\nIntroduction Conventional district heating and cooling systems, characterized by centralized boilers for hot water or steam and electric-based chillers for chilled",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1ez1nxm7mtv52",
+          "metin": "in a furnace, or thermal sources which may be used directly or coupled with a heat pump to increase/decrease the temperature to the desired operating temperature. Uniquely, state-of-the-art DES now include storage for thermal energy dispatch, while individual systems or traditional districts",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1dyubbp135hnml",
+      "n": 2,
+      "tur": "web",
+      "baslik": "6 Energy Trends Shaping the Future of the University Campus",
+      "url": "https://cordiaenergy.com/resources/thought-leadership/6-energy-trends-shaping-the-future-of-the-university-campus-cordia",
+      "site": "cordiaenergy.com",
+      "tarih": "",
+      "apa": "cordiaenergy.com. (n.d.). 6 Energy Trends Shaping the Future of the University Campus. Retrieved December 3, 2026, from https://cordiaenergy.com/resources/thought-leadership/6-energy-trends-shaping-the-future-of-the-university-campus-cordia",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1ckvocc1cgi0xy"
+      },
+      "parca": [
+        {
+          "pid": "p1fra614yj5bh4",
+          "metin": "individual building boilers and chillers. Most large universities already operate some form of district energy, but the steam-based systems that dominate most campuses are overdue for fundamental modernization.\n\nThe shift from high-temperature steam to low-temperature hot water distribution is the",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1jqwuig1mea790",
+          "metin": "they are becoming proving grounds for another critical challenge: the energy transformation.\n\nHigher education institutions face a convergence of pressures: accelerating sustainability commitments, rising utility costs, increasingly frequent grid disruptions, and aging campus infrastructure that was",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p9ghg3jtjpvf9",
+          "metin": "compatible with heat pumps, heat recovery chillers, and GeoExchange systems that cannot operate efficiently at steam temperatures.\n\n### **What a Modernized Thermal Network Enables**\n\nA modernized low-temperature district energy network is not simply a more efficient version of the existing system.",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1e5i83h1n43lmz",
+          "metin": "cannot support:\n\n- Industrial-scale heat pump systems that generate heating from electricity rather than combustion\n- Heat recovery chillers that capture waste heat from data centers and laboratories and redirect it to campus heating loops\n- GeoExchange borehole fields that use stable ground",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p2nmrwj6xz2jv",
+          "metin": "renewable generation and battery storage\n\nGrid flexibilityAllows the campus to participate in demand response and grid services programs\n\n### **Implementation Priorities**\n\nUniversities evaluating microgrid investment should start by identifying which campus facilities have non-negotiable uptime",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w3ktd231u6zcut",
+      "n": 3,
+      "tur": "web",
+      "baslik": "Scenario-based analysis of energy retrofit strategies and their impacts on building energy demand using a validated multi-building energy model: A university campus case study",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378778826000162",
+      "site": "sciencedirect.com",
+      "tarih": "2026",
+      "apa": "sciencedirect.com. (2026). Scenario-based analysis of energy retrofit strategies and their impacts on building energy demand using a validated multi-building energy model: A university campus case study. Retrieved December 3, 2026, from https://www.sciencedirect.com/science/article/pii/S0378778826000162",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic",
+        "tur": "akademik",
+        "yil": 2026,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "8xiexh1n3eg1v"
+      },
+      "parca": [
+        {
+          "pid": "p6h5puy19ztkcg",
+          "metin": "## Abstract\n\nThe building sector accounts for approximately 40% of global energy use and greenhouse gas (GHG) emissions, making it a critical focus for achieving climate and energy goals. With many existing buildings constructed before modern energy standards,",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1kawsdoz2vi7g",
+          "metin": "buildings, achieving savings of up to 500 kWh per NOK of investment. This combined technical and economic assessment supported the prioritization of retrofit measures to maximize both energy savings and cost-effectiveness at the district scale. [...] The building sector accounts for approximately",
+          "yer": null,
+          "tur": "snippet"
+        }
+      ]
+    },
+    {
+      "sid": "wq5bz50ys5oda",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Towards a Positive Energy District: Energy Efficiency Strategies for an Existing University Campus",
+      "url": "https://www.mdpi.com/1996-1073/19/3/604",
+      "site": "mdpi.com",
+      "tarih": "1996",
+      "apa": "mdpi.com. (1996). Towards a Positive Energy District: Energy Efficiency Strategies for an Existing University Campus. Retrieved December 3, 2026, from https://www.mdpi.com/1996-1073/19/3/604",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "unknown",
+        "tur": "bilinmiyor",
+        "yil": 1996,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "10fvx621yc0em8"
+      },
+      "parca": [
+        {
+          "pid": "p1f0sc57197zwev",
+          "metin": "\\[23], United States \\[24], Turkey \\[25], and South Korea \\[26] show that comprehensive retrofit packages can reduce total energy demand by 50–60% or more, with ventilation-related measures and system optimization often delivering the highest relative savings. Studies on historic and regulated",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1qcvvk4hrwby0",
+          "metin": "literature gap remains in the detailed application of energy efficiency strategies for optimal outcomes in diverse existing building stock. Current research often relies on simplified renovations, where generic measures are calculated and then scaled up to the entire urban area. This limits",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1bbtv757gjayr",
+          "metin": "reductions in energy use. By the end of the simulation period, the specific energy use of the entire campus decreased from 252.2 kWh/m\n\n2in 2025 to 161.7 kWh/m2under moderate and 85.9 kWh/m2under deep retrofit conditions. These improvements create more favorable conditions for meeting the remaining",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p87dqhaqikcvi",
+          "metin": "conservation measures (ECMs) on different construction periods. In addition, three energy efficiency scenarios were evaluated over the period 2025–2030 to capture the combined effects of new construction and renovation of existing buildings. Results showed that applying envelope improvement ECMs was",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p12q5z2v5noib9",
+          "metin": "such as optimized heating, ventilation, and air conditioning (HVAC) and advanced lighting systems, are implemented, followed by on-site RES integration \\[13].\n\nEfforts aimed at transitioning existing urban settings toward PEDs are documented across Europe, often utilizing advanced modeling tools",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p16kbprr1knk41x",
+          "metin": "a comprehensive data collection phase was conducted to gather detailed information on the buildings within the case study area, along with planned future developments to ensure that both current conditions and expected changes were represented. Second, a model of the district was developed using the",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": true,
+    "talep": [
+      "tablo",
+      "table",
+      "grafik",
+      "chart"
+    ],
+    "donem": [],
+    "yil": [
+      2026,
+      2028,
+      2031
+    ],
+    "seri": [
+      {
+        "id": "s1",
+        "ad": "buildings",
+        "tam": "Buildings",
+        "birim": "",
+        "metrik": "Buildings",
+        "d": [
+          6,
+          14,
+          25
+        ],
+        "donem": [
+          "2026",
+          "2028",
+          "2031"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      },
+      {
+        "id": "s2",
+        "ad": "demand",
+        "tam": "Heat demand",
+        "birim": "GWh",
+        "metrik": "Heat demand",
+        "d": [
+          18.4,
+          41,
+          72.6
+        ],
+        "donem": [
+          "2026",
+          "2028",
+          "2031"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      },
+      {
+        "id": "s3",
+        "ad": "capex",
+        "tam": "Capex",
+        "birim": "€ m",
+        "metrik": "Capex",
+        "d": [
+          9.7,
+          23.5,
+          44.2
+        ],
+        "donem": [
+          "2026",
+          "2028",
+          "2031"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      }
+    ],
+    "soyulan": [
+      "Baseline emissions and efficiency gaps"
+    ],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [
+      "tablo",
+      "grafik"
+    ],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [
+      {
+        "title": "News | PRESS RELEASE: Annual Review 2026 - Built Environment",
+        "site": "climatecouncil.ie",
+        "neden": "butce",
+        "oncelik": "normal"
+      },
+      {
+        "title": "Hot Water District Heating",
+        "site": "secondnature.org",
+        "neden": "butce",
+        "oncelik": "normal"
+      }
+    ],
+    "deger": [
+      6,
+      18.4,
+      9.7,
+      14,
+      41,
+      23.5,
+      25,
+      72.6,
+      44.2
+    ],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "hesap": [
+      {
+        "tur": "buyume",
+        "ad": "Buildings",
+        "f": [
+          "(Bu dönem Buildings ÷ önceki dönem − 1) × 100",
+          "(This period Buildings ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "2026",
+          "2028",
+          "2031"
+        ],
+        "d": [
+          null,
+          133.3333,
+          78.5714
+        ],
+        "girdi": [
+          "buildings"
+        ],
+        "ek": {
+          "kum": 316.6667,
+          "ort": 105.9524
+        },
+        "istek": 0
+      },
+      {
+        "tur": "buyume",
+        "ad": "Heat demand",
+        "f": [
+          "(Bu dönem Heat demand ÷ önceki dönem − 1) × 100",
+          "(This period Heat demand ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "2026",
+          "2028",
+          "2031"
+        ],
+        "d": [
+          null,
+          122.8261,
+          77.0732
+        ],
+        "girdi": [
+          "demand"
+        ],
+        "ek": {
+          "kum": 294.5652,
+          "ort": 99.9496
+        },
+        "istek": 0
+      },
+      {
+        "tur": "buyume",
+        "ad": "Capex",
+        "f": [
+          "(Bu dönem Capex ÷ önceki dönem − 1) × 100",
+          "(This period Capex ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "2026",
+          "2028",
+          "2031"
+        ],
+        "d": [
+          null,
+          142.268,
+          88.0851
+        ],
+        "girdi": [
+          "capex"
+        ],
+        "ek": {
+          "kum": 355.6701,
+          "ort": 115.1766
+        },
+        "istek": 0
+      }
+    ],
+    "mkimlik": {
+      "nit": [
+        "salinan"
+      ],
+      "ad": [
+        "yatirim"
+      ]
+    }
+  },
+  "quality": {
+    "score": 87,
+    "issues": [
+      "slide_count_mismatch",
+      "weak_speaker_notes",
+      "repeated_facts"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 4,
+    "istek": 15,
+    "tam": 1,
+    "uret": [
+      "mx78pvwuiskv",
+      "mx78pw2uou8p",
+      "mx78pvwu0lol",
+      "mx78pvxzkw5c",
+      "mx78pvyypxoc",
+      "mx78pvzhzpvx",
+      "mx78pvzox6gm",
+      "mx78pvzo4u3g",
+      "mx78pvzony3j",
+      "mx78pw0n9yv1",
+      "mx78pw1xw1b6",
+      "mx78pw2u5r2d",
+      "mx78pw2uevzm",
+      "mx78pw2uyq1j"
+    ]
+  },
+  "updated": 1796283443311,
+  "qualityKey": "14|cover:District Heating Retrofit for University Campus:397|list:Agenda:346|list:Campus heating system is inefficient and carbon-intensive:285|list:Baseline emissions and efficiency gaps:282|list:Proposed district heating retrofit solution:328|two:Retrofit phases overview:253|chart:Capital expenditure by phase (€ m):153|list:Emission-reduction projection (assumption-based):63|table:Campus retrofit planning data:370|time:Phasing schedule and key milestones:133|list:Risk assessment and mitigation strategies:360|list:Conclusion and recommendations for campus leadership:267|refs:References:206|end:Thank you:301",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:35:55.567Z",
+    "h": "a38b20a5:12380",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        3,
+        "AI_CITATION_MISMATCH",
+        "warning",
+        "wb49mge6o528y"
+      ]
+    ],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        9
+      ],
+      [
+        1,
+        "covered",
+        7
+      ]
+    ],
+    "profil": "veri",
+    "tok": {
+      "gir": 20241,
+      "cik": 265,
+      "dusun": 1427,
+      "top": 21933
+    },
+    "gk": {
+      "alindi": 14
+    }
+  }
+}

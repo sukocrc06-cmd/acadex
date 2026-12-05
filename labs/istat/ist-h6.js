@@ -14,36 +14,42 @@
 
   /* ======================= BAHAR 5 ======================= */
   IST.hafta({
-    id: 'b5', no: 5, renk: '#1F8A7A', tr: 'Tek örneklem hipotez testi II: z, t, oran ve varyans', en: 'One Sample Hypothesis Testing 2',
+    id: 'b5', no: 5, renk: '#1F8A7A', tr: 'Tek örneklem hipotez testi II: z, t, oran ve varyans', en: 'One-Sample Hypothesis Testing II: Means, Proportions and Variances',
     sahneler: [
       {
         b: 'Hangi test?', terim: [['test seçimi', 'choosing the test']],
         t: '<ul><li>Ortalama, <b>σ biliniyor</b> (ya da n &gt; 30) → <b>z testi</b>: z = (x̄ − μ₀)/(σ/√n)</li><li>Ortalama, <b>σ bilinmiyor</b>, n küçük, anakütle normal → <b>t testi</b>: t = (x̄ − μ₀)/(s/√n), sd = n − 1</li><li>Oran (np ≥ 5, n(1 − p) ≥ 5) → <b>oran z testi</b></li><li>Varyans, anakütle normal → <b>ki-kare testi</b>: χ² = (n − 1)s²/σ₀²</li></ul>',
+        en: '<ul><li>Mean with <b>known σ</b> (or the course’s large-sample approximation n &gt; 30) → <b>z-test</b>: z = (x̄ − μ₀)/(σ/√n)</li><li>Mean with <b>unknown σ</b>, small n and a normal population → <b>t-test</b>: t = (x̄ − μ₀)/(s/√n), df = n − 1</li><li>Proportion with np ≥ 5 and n(1 − p) ≥ 5 → <b>one-proportion z-test</b></li><li>Variance from a normal population → <b>chi-square test</b>: χ² = (n − 1)s²/σ₀²</li></ul>',
         v: function () { return V.kart([{ ic: 'z', b: 'Ortalama · σ biliniyor', en: 'one-sample z test' }, { ic: 't', b: 'Ortalama · σ bilinmiyor', en: 'one-sample t test' }, { ic: 'p̂', b: 'Oran', en: 'one-proportion z test' }, { ic: 'χ²', b: 'Varyans', en: 'chi-square test for variance' }]); }
       },
       {
         b: 'z testi: paketler hâlâ 450 g mı?', terim: [['test istatistiği', 'test statistic z']],
         t: '<p>Etikette 450 g yazıyor; hattın σ’sı uzun süredir 25 g. Sabah rastgele 40 paket: x̄ = <b>460 g</b>. α = 0,05, çift yönlü.</p><p>z = (460 − 450)/(25/√40) = 10 / 3,953 = <b>2,53</b> &gt; 1,96 → H₀ reddedilir. Kalite müdürü haklı olarak endişelenmeli: ortalama 450 g’dan farklı görünüyor (p ≈ 0,0114).</p>',
+        en: '<p>The package label says 450 g, and the line’s long-run σ is 25 g. A random morning sample of 40 packages has x̄ = <b>460 g</b>. Use α = 0.05 and a two-sided test.</p><p>z = (460 − 450)/(25/√40) = 10 / 3.953 = <b>2.53</b> &gt; 1.96, so reject H₀. The quality manager has reason for concern: the mean appears to differ from 450 g (p ≈ 0.0114).</p>',
         v: function () { return testC({ R: IST.redBolge(0.05, 'iki'), obs: 2.53, lab: 'z = 2,53', xt: [[-1.96, '−1,96'], [0, '0'], [1.96, '1,96']] }) + V.fx([{ s: 'standart hata', h: '25 / √40 = 3,953' }, { s: 'test istatistiği', h: 'z = 10 / 3,953 = <b>2,53</b> → H₀ red', son: true }], 1.4); }
       },
       {
         b: 'Sol kuyruk: öğleden sonra 448 g', terim: [['tek yönlü test', 'one-tailed test']],
         t: '<p>Öğleden sonra 32 paket: x̄ = <b>448 g</b>. Mühendis ortalamanın 450’den <b>az</b> olduğunu söyleyebilir mi? H₁: μ &lt; 450, α = 0,05.</p><p>z = (448 − 450)/(25/√32) = −2 / 4,419 = <b>−0,45</b>. Kritik değer −1,645. −0,45 &gt; −1,645 → <b>H₀ reddedilmez</b>. 2 g’lık fark rastgele dalgalanmayla açıklanabilir.</p>',
+        en: '<p>For 32 afternoon packages, x̄ = <b>448 g</b>. Is there evidence that the mean is <b>below</b> 450 g? H₁: μ &lt; 450, α = 0.05.</p><p>z = (448 − 450)/(25/√32) = −2 / 4.419 = <b>−0.45</b>. The critical value is −1.645. Since −0.45 &gt; −1.645, <b>do not reject H₀</b>. Sampling variation could explain the 2 g difference.</p>',
         v: function () { return testC({ R: IST.redBolge(0.05, 'sol'), obs: -0.45, lab: 'z = −0,45', xt: [[-1.645, '−1,645'], [0, '0']] }); }
       },
       {
         b: 't testi: kafede bekleme süresi', terim: [['t testi', 't test'], ['serbestlik derecesi', 'df = n − 1']],
         t: '<p>Bir kafe ortalama bekleme süresinin 5 dakika olduğunu söylüyor. Müşteriler daha uzun olduğunu düşünüyor. 12 sipariş: x̄ = 5,6 dk, s = 0,9 dk. σ bilinmiyor → t testi. H₁: μ &gt; 5, α = 0,05.</p><p>t = (5,6 − 5)/(0,9/√12) = 0,6 / 0,260 = <b>2,31</b>; t<sub>0,05; 11</sub> = <b>1,796</b>. 2,31 &gt; 1,796 → <b>H₀ reddedilir</b>.</p>',
+        en: '<p>A café claims a mean waiting time of 5 minutes, but customers suspect it is longer. For 12 orders, x̄ = 5.6 min and s = 0.9 min. With unknown σ, use a t-test: H₁: μ &gt; 5 and α = 0.05.</p><p>t = (5.6 − 5)/(0.9/√12) = 0.6 / 0.260 = <b>2.31</b>; t<sub>0.05; 11</sub> = <b>1.796</b>. Since 2.31 &gt; 1.796, <b>reject H₀</b>.</p>',
         v: function () { return testC({ f: function (x) { return M.tpdf(x, 11); }, R: [[1.796, 9]], obs: 2.31, lab: 't = 2,31', xt: [[0, '0'], [1.796, '1,796']], renk: PAL[4] }) + IST.ttab([10, 11, 12], { '1,2': 'hi' }); }
       },
       {
         b: 'Oran için z testi', terim: [['oran testi', 'test for a proportion']],
         t: '<p class="mono">z = (p̂ − p₀) / √(p₀(1 − p₀)/n)</p><p>Bir uygulamanın kullanıcılarının %30’unun premium üye olduğu biliniyor. Kampanyadan sonra 200 kullanıcıdan 72’si premium (p̂ = 0,36). Oran arttı mı? H₁: p &gt; 0,30.</p><p>z = 0,06 / √(0,3·0,7/200) = 0,06 / 0,0324 = <b>1,85</b> &gt; 1,645 → <b>H₀ reddedilir</b>.</p>',
+        en: '<p class="mono">z = (p̂ − p₀) / √(p₀(1 − p₀)/n)</p><p>Before a campaign, 30% of an app’s users were premium members. Afterward, 72 of 200 sampled users are premium (p̂ = 0.36). Has the proportion risen? H₁: p &gt; 0.30.</p><p>z = 0.06 / √(0.3·0.7/200) = 0.06 / 0.0324 = <b>1.85</b> &gt; 1.645, so <b>reject H₀</b>.</p>',
         v: function () { return testC({ R: IST.redBolge(0.05, 'sag'), obs: 1.85, lab: 'z = 1,85', xt: [[0, '0'], [1.645, '1,645']] }); }
       },
       {
         b: 'Varyans için ki-kare testi', terim: [['ki-kare dağılımı', 'chi-square distribution'], ['varyans testi', 'test for a variance']],
         t: '<p class="mono">χ² = (n − 1)s² / σ₀², sd = n − 1</p><p>Bir makinenin dolum varyansı en çok 4 olmalı. 15 ölçümde s² = 6,5. Varyans arttı mı? H₁: σ² &gt; 4.</p><p>χ² = 14 · 6,5 / 4 = <b>22,75</b>; χ²<sub>0,05; 14</sub> = <b>23,685</b>. 22,75 &lt; 23,685 → <b>H₀ reddedilmez</b> (sınıra yakın; izlemeye devam).</p>',
+        en: '<p class="mono">χ² = (n − 1)s² / σ₀², df = n − 1</p><p>A machine’s filling variance should be at most 4. In 15 measurements, s² = 6.5. Has variance increased? H₁: σ² &gt; 4.</p><p>χ² = 14 · 6.5 / 4 = <b>22.75</b>; χ²<sub>0.05; 14</sub> = <b>23.685</b>. Since 22.75 &lt; 23.685, <b>do not reject H₀</b> (the result is close to the threshold, so continue monitoring).</p>',
         v: function () { return testC({ f: function (x) { return M.c2pdf(x, 14); }, a: 0, b: 40, ymax: 0.09, R: [[23.685, 99]], obs: 22.75, lab: 'χ² = 22,75', xt: [[0, '0'], [14, '14'], [23.685, '23,685'], [40, '40']], renk: PAL[2] }); }
       }
     ],
@@ -111,31 +117,37 @@
       {
         b: 'İki bağımsız örneklem: z testi', terim: [['bağımsız örneklemler', 'independent samples'], ['ortalamalar farkı', 'difference of means']],
         t: '<p>İstatistik dersini BUS ve ITB öğrencileri alıyor. Geçmiş yıllarda final notlarının varyansları 12 ve 14. Bu dönem 140 BUS ve 120 ITB öğrencisinin ortalamaları <b>62 ve 65</b>.</p><p class="mono">z = (x̄₁ − x̄₂) / √(σ₁²/n₁ + σ₂²/n₂)</p><p>z = (62 − 65) / √(12/140 + 14/120) = −3 / 0,450 = <b>−6,67</b> → |z| &gt; 1,96, <b>H₀ reddedilir</b>: iki bölümün ortalamaları farklı.</p>',
+        en: '<p>Students from the BUS and ITB departments take the statistics course. Their final-grade variances in previous years were 12 and 14. This year, the means for 140 BUS and 120 ITB students are <b>62 and 65</b>.</p><p class="mono">z = (x̄₁ − x̄₂) / √(σ₁²/n₁ + σ₂²/n₂)</p><p>z = (62 − 65) / √(12/140 + 14/120) = −3 / 0.450 = <b>−6.67</b> → |z| &gt; 1.96, so <b>reject H₀</b>: the departmental means differ.</p>',
         v: function () { return V.curve({ f: function (x) { return M.npdf(x, 62, 0.293) * 0.5 + 0; }, a: 60.5, b: 66.5, ymax: 0.75, h: 200, xt: [[61, '61'], [62, 'BUS 62'], [65, 'ITB 65'], [66, '66']], extra: function (xs, ys) { var p = []; for (var x = 60.5; x <= 66.5; x += 0.02) p.push(xs(x).toFixed(1) + ' ' + ys(M.npdf(x, 65, 0.342) * 0.5).toFixed(1)); return '<path class="dr" style="--len:900;--d:.8s" d="M' + p.join('L') + '" fill="none" stroke="' + PAL[1] + '" stroke-width="3"/><text class="lbl" x="' + xs(63.5) + '" y="' + ys(0.65) + '" text-anchor="middle">x̄’lerin örnekleme dağılımları ayrışmış</text>'; } }) + V.fx([{ s: 'standart hata', h: '√(12/140 + 14/120) = 0,450' }, { s: 'test istatistiği', h: 'z = −3 / 0,450 = <b>−6,67</b>', son: true }], 1.5); }
       },
       {
         b: 'Küçük örneklemler: havuzlanmış t testi', terim: [['havuzlanmış varyans', 'pooled variance s_p²'], ['eşit varyans varsayımı', 'equal variances']],
         t: '<p>n &lt; 30 ve varyanslar eşit varsayılıyorsa:</p><p class="mono">s<sub>p</sub>² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁ + n₂ − 2)<br>t = (x̄₁ − x̄₂) / √(s<sub>p</sub>²(1/n₁ + 1/n₂))</p><p>İki sınıfın puanları: Sınıf 1 (x̄ = 86, s² = 23), Sınıf 2 (x̄ = 81,86, s² = 20,81). s<sub>p</sub>² = 21,90 → t = <b>1,66</b>; t<sub>0,025; 12</sub> = 2,179 → <b>H₀ reddedilmez</b>.</p>',
+        en: '<p>For small samples (n &lt; 30) when equal variances can be assumed:</p><p class="mono">s<sub>p</sub>² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁ + n₂ − 2)<br>t = (x̄₁ − x̄₂) / √(s<sub>p</sub>²(1/n₁ + 1/n₂))</p><p>Scores in two classes: Class 1 (x̄ = 86, s² = 23), Class 2 (x̄ = 81.86, s² = 20.81). s<sub>p</sub>² = 21.90 → t = <b>1.66</b>; t<sub>0.025; 12</sub> = 2.179 → <b>do not reject H₀</b>.</p>',
         v: function () { return V.dots({ v: S1, min: 70, max: 95, h: 110, step: 5, renk: PAL[0] }).replace('</svg>', '<text class="lbb" x="24" y="14">Sınıf 1 · x̄ = 86</text></svg>') + V.dots({ v: S2, min: 70, max: 95, h: 110, step: 5, renk: PAL[1], d: 0.5 }).replace('</svg>', '<text class="lbb" x="24" y="14">Sınıf 2 · x̄ = 81,86</text></svg>') + V.fx([{ s: 'havuzlanmış varyans', h: '(6·23 + 6·20,81) / 12 = 21,90' }, { s: 'test istatistiği', h: 't = 4,14 / √(21,90·2/7) = <b>1,66</b> < 2,179', son: true }], 1.2); }
       },
       {
         b: 'Varyanslar eşit değilse: Welch t testi', terim: [['Welch t testi', 'Welch’s t test']],
         t: '<p>İki otomobil modelinin yakıt tüketimi karşılaştırılıyor; varyansların eşit olduğu varsayılamıyor. Bu durumda havuzlama yapılmaz:</p><p class="mono">t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)</p><p>Serbestlik derecesi Welch–Satterthwaite formülüyle (genellikle tam sayı olmayan) hesaplanır; yazılımlar bunu otomatik yapar. Varyanslar belirgin farklıysa bu test daha güvenlidir.</p>',
+        en: '<p>Suppose we compare the fuel consumption of two car models but cannot assume equal variances. We do not pool the variances:</p><p class="mono">t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)</p><p>The Welch–Satterthwaite formula gives the degrees of freedom, usually a noninteger value; software calculates it automatically. Welch’s test is more appropriate when the variances differ substantially.</p>',
         v: function () { return V.curve({ f: function (x) { return M.npdf(x, 6.2, 0.4); }, a: 4, b: 9, ymax: 1.05, h: 220, xt: [[5, '5'], [6.2, 'A: 6,2'], [7.1, 'B: 7,1'], [9, '9']], renk: PAL[0], extra: function (xs, ys) { var p = []; for (var x = 4; x <= 9; x += 0.02) p.push(xs(x).toFixed(1) + ' ' + ys(M.npdf(x, 7.1, 0.9)).toFixed(1)); return '<path class="dr" style="--len:900;--d:.8s" d="M' + p.join('L') + '" fill="none" stroke="' + PAL[1] + '" stroke-width="3"/><text class="lbl" x="' + xs(8.3) + '" y="' + ys(0.4) + '">B: daha geniş yayılım</text>'; } }); }
       },
       {
         b: 'Eşleştirilmiş örneklemler', terim: [['eşleştirilmiş t testi', 'paired t test'], ['farklar', 'differences d']],
         t: '<p>Aynı kişiler <b>önce ve sonra</b> ölçülüyorsa örneklemler bağımlıdır. Her kişinin farkı d alınır, farklar tek örneklem gibi test edilir:</p><p class="mono">t = d̄ / (s<sub>d</sub>/√n), sd = n − 1</p><p>Bir satış eğitiminden önce ve sonra 6 temsilcinin haftalık satışları: farklar 3, 5, −1, 4, 6, 2 → d̄ = 3,17, s<sub>d</sub> = 2,48 → t = <b>3,13</b> &gt; t<sub>0,05; 5</sub> = 2,015 → eğitim satışları artırmış.</p>',
+        en: '<p>When the <b>same people are measured before and after</b>, the observations are paired. Compute each person’s difference d and test the differences as one sample:</p><p class="mono">t = d̄ / (s<sub>d</sub>/√n), df = n − 1</p><p>Weekly sales before and after training for six representatives give differences of 3, 5, −1, 4, 6, 2 → d̄ = 3.17, s<sub>d</sub> = 2.48 → t = <b>3.13</b> &gt; t<sub>0.05; 5</sub> = 2.015. The results support an increase in sales after training.</p>',
         v: function () { var b = [20, 18, 25, 22, 19, 24], a = [23, 23, 24, 26, 25, 26], s = '', ys = V.sc(10, 30, 200, 20); a.forEach(function (v, i) { var x = 60 + i * 80; s += '<line class="dr" style="--len:200;--d:' + (0.3 + i * 0.15) + 's" x1="' + x + '" x2="' + x + '" y1="' + ys(b[i]) + '" y2="' + ys(v) + '" stroke="' + (v > b[i] ? PAL[2] : PAL[1]) + '" stroke-width="4"/><circle cx="' + x + '" cy="' + ys(b[i]) + '" r="7" fill="#fff" stroke="#0D1838" stroke-width="2"/><circle class="pop" ' + d(0.5 + i * 0.15) + ' cx="' + x + '" cy="' + ys(v) + '" r="7" fill="' + PAL[2] + '" stroke="#0D1838"/><text class="lbm" x="' + x + '" y="222" text-anchor="middle">' + (v - b[i] > 0 ? '+' : '') + (v - b[i]) + '</text>'; }); s += '<text class="lbl" x="20" y="14">boş: önce · dolu: sonra · alttaki sayılar: farklar d</text>'; return V.svg(540, 232, s, 'önce ve sonra'); }
       },
       {
         b: 'İki oranın karşılaştırılması', terim: [['iki oran testi', 'two-proportion z test'], ['havuzlanmış oran', 'pooled proportion p̄']],
         t: '<p>Kış lastiği kullanımı: 1. şehirde 100 araçtan 60’ı (0,60), 2. şehirde 120 araçtan 78’i (0,65). α = 0,05.</p><p class="mono">p̄ = (60 + 78)/(100 + 120) = 0,6273<br>z = (0,60 − 0,65) / √(p̄(1 − p̄)(1/100 + 1/120)) = <b>−0,77</b></p><p>|z| &lt; 1,96 → <b>H₀ reddedilmez</b>: iki şehrin kullanım oranları arasında anlamlı fark yok.</p>',
+        en: '<p>Winter-tire use: 60 of 100 vehicles in City 1 (0.60) and 78 of 120 in City 2 (0.65). Let α = 0.05.</p><p class="mono">p̄ = (60 + 78)/(100 + 120) = 0.6273<br>z = (0.60 − 0.65) / √(p̄(1 − p̄)(1/100 + 1/120)) = <b>−0.77</b></p><p>|z| &lt; 1.96 → <b>do not reject H₀</b>: there is insufficient evidence of a difference in the two cities’ proportions.</p>',
         v: function () { return V.bars({ x: ['1. şehir', '2. şehir'], y: [0.6, 0.65], max: 1, h: 180, fmt: function (v) { return nf(v, 2); }, renk: [PAL[0], PAL[1]] }) + V.norm({ m: 0, s: 1, sh: [[-4, -1.96], [1.96, 4]], shc: PAL[1], h: 130, xt: [[-1.96, '−1,96'], [-0.77, '−0,77'], [1.96, '1,96']], d: 0.8 }); }
       },
       {
         b: 'İki varyansın karşılaştırılması: F testi', terim: [['F dağılımı', 'F distribution'], ['varyans oranı', 'variance ratio']],
         t: '<p class="mono">F = s₁² / s₂², sd = (n₁ − 1, n₂ − 1)</p><p>Büyük varyans paya yazılır; F kritik değeri aşarsa varyanslar farklıdır. Bu test, havuzlanmış t mi Welch t mi kullanacağımıza karar vermede yardımcı olur. Gelecek hafta F dağılımını ANOVA’da kullanacağız.</p>',
+        en: '<p class="mono">F = s₁² / s₂², df = (n₁ − 1, n₂ − 1)</p><p>Place the larger sample variance in the numerator; if F exceeds its critical value, the variances differ. This test can inform the choice between pooled and Welch t procedures. Next week, we will use the F distribution in ANOVA.</p>',
         v: function () { return V.curve({ f: function (x) { return M.fpdf(x, 6, 6); }, a: 0, b: 6, ymax: 0.8, sh: [M.fkr(0.05, 6, 6), 9], shc: PAL[1], h: 220, xt: [[0, '0'], [1, '1'], [M.fkr(0.05, 6, 6), nf(M.fkr(0.05, 6, 6), 2)], [6, '6']], renk: PAL[4] }); }
       }
     ],
@@ -190,31 +202,37 @@
       {
         b: 'Neden çok sayıda t testi yapmıyoruz?', terim: [['varyans analizi', 'analysis of variance (ANOVA)'], ['aile hata oranı', 'familywise error rate']],
         t: '<p>Üç anakütle ortalamasını ikişer ikişer karşılaştırmak için 3 t testi, beşini karşılaştırmak için <b>10</b> t testi gerekir. Her test %5 I. tür hata riski taşıdığından toplam risk hızla büyür: 10 testte 1 − 0,95¹⁰ ≈ <b>%40</b>!</p><p><b>ANOVA</b>, tüm ortalamaları <b>tek bir testle</b> karşılaştırır: H₀: μ₁ = μ₂ = … = μ<sub>k</sub>; H₁: en az biri farklı.</p>',
+        en: '<p>Pairwise comparisons of three population means require three t-tests; five means require <b>10</b> t-tests. With a 5% Type I error risk per test, the overall risk can rise quickly: for 10 independent tests, 1 − 0.95¹⁰ ≈ <b>40%</b>!</p><p><b>ANOVA</b> compares all the means in <b>one test</b>: H₀: μ₁ = μ₂ = … = μ<sub>k</sub>; H₁: at least one mean differs.</p>',
         v: function () { return V.bars({ x: ['2 grup', '3 grup', '4 grup', '5 grup', '6 grup'], y: [1, 3, 6, 10, 15].map(function (m) { return (1 - Math.pow(0.95, m)) * 100; }), h: 230, max: 60, fmt: function (v) { return '%' + nf(v, 0); }, renk: PAL[1], xlab: 'tüm ikili t testleri yapılırsa en az bir I. tür hata olasılığı', yfmt: function (v) { return '%' + nf(v, 0); } }); }
       },
       {
         b: 'Golf sopaları deneyi', terim: [['grup', 'group / treatment'], ['genel ortalama', 'grand mean']],
         t: '<p>Üç golf sopası otomatik bir vuruş makinesiyle test ediliyor; her sopayla 5 atış mesafesi (metre) ölçülüyor. α = 0,05.</p><p>Ortalamalar: Sopa 1 <b>249,2</b>, Sopa 2 <b>226,0</b>, Sopa 3 <b>205,8</b>; genel ortalama <b>227,0</b>. Farklar gerçek mi, yoksa atıştan atışa değişkenlik mi?</p>',
+        en: '<p>Three golf clubs are tested using a mechanical swing device. Five shot distances, in meters, are recorded for each club. Let α = 0.05.</p><p>The means are <b>249.2</b> for Club 1, <b>226.0</b> for Club 2, and <b>205.8</b> for Club 3; the grand mean is <b>227.0</b>. Do the differences reflect the clubs or ordinary variation between shots?</p>',
         v: function () { return GOLF.map(function (g, i) { return V.dots({ v: g, min: 190, max: 270, h: 84, step: 10, r: 7, renk: PAL[i], d: i * 0.4, mark: [[M.mean(g), 'x̄ ' + nf(M.mean(g), 1), PAL[i]]] }).replace('</svg>', '<text class="lbb" x="24" y="40">Sopa ' + (i + 1) + '</text></svg>'); }).join(''); }
       },
       {
         b: 'Değişkenliği ikiye ayırmak', terim: [['gruplar arası kareler toplamı', 'SSB (between)'], ['grup içi kareler toplamı', 'SSW (within)'], ['toplam', 'SST']],
         t: '<p class="mono">SST = SSB + SSW</p><ul><li><b>SSB</b> (gruplar arası): grup ortalamalarının genel ortalamadan sapması. SSB = 5(249,2 − 227)² + 5(226 − 227)² + 5(205,8 − 227)² = <b>4716,4</b></li><li><b>SSW</b> (grup içi): her gözlemin kendi grup ortalamasından sapması = <b>1119,6</b></li><li>SST = 4716,4 + 1119,6 = <b>5836,0</b></li></ul>',
+        en: '<p class="mono">SST = SSB + SSW</p><ul><li><b>SSB</b> (between groups) measures how group means differ from the grand mean. SSB = 5(249.2 − 227)² + 5(226 − 227)² + 5(205.8 − 227)² = <b>4716.4</b>.</li><li><b>SSW</b> (within groups) measures each observation’s deviation from its group mean: <b>1119.6</b>.</li><li>SST = 4716.4 + 1119.6 = <b>5836.0</b>.</li></ul>',
         v: function () { var A = anova(GOLF), w = 480; return V.svg(540, 120, '<rect class="gx" x="30" y="30" width="' + (w * A.ssb / A.sst).toFixed(1) + '" height="46" fill="' + PAL[3] + '" stroke="#0D1838" stroke-width="2"/><rect class="gx" ' + d(0.4) + ' x="' + (30 + w * A.ssb / A.sst).toFixed(1) + '" y="30" width="' + (w * A.ssw / A.sst).toFixed(1) + '" height="46" fill="' + PAL[0] + '" stroke="#0D1838" stroke-width="2"/><text class="lbb" x="40" y="58">SSB 4716,4 (%80,8)</text><text class="lbb fd" ' + d(0.6) + ' x="' + (40 + w * A.ssb / A.sst).toFixed(1) + '" y="58" style="fill:#fff">SSW 1119,6</text><text class="lbl" x="30" y="100">SST = 5836,0: değişkenliğin çoğu sopalar arasındaki farktan geliyor</text>', 'kareler toplamının ayrışması'); }
       },
       {
         b: 'ANOVA tablosu', terim: [['kareler ortalaması', 'mean square MS'], ['F oranı', 'F ratio']],
         t: '<p>Kareler toplamları serbestlik derecelerine bölünerek <b>kareler ortalaması</b> bulunur; F oranı ikisinin oranıdır:</p><p class="mono">F = MSB / MSW = 2358,2 / 93,3 = <b>25,28</b></p><p>Gruplar arası sd = c − 1 = 2; grup içi sd = n − c = 15 − 3 = 12.</p>',
+        en: '<p>Divide each sum of squares by its degrees of freedom to obtain a <b>mean square</b>; the ratio of mean squares is the F statistic:</p><p class="mono">F = MSB / MSW = 2358.2 / 93.3 = <b>25.28</b></p><p>Between-group df = c − 1 = 2; within-group df = n − c = 15 − 3 = 12.</p>',
         v: function () { var A = anova(GOLF); return V.tablo(['Kaynak', 'SS', 'sd', 'MS', 'F'], [['Gruplar arası', nf(A.ssb, 1), '2', nf(A.msb, 1), '<b>' + nf(A.F, 2) + '</b>'], ['Grup içi', nf(A.ssw, 1), '12', nf(A.msw, 1), ''], ['Toplam', nf(A.sst, 1), '14', '', '']], { n: [1, 2, 3, 4], st: 0.3, hi: { '0,4': 'hi' } }); }
       },
       {
         b: 'F dağılımı ve karar', terim: [['F kritik değeri', 'F critical value']],
         t: '<p>H₀ doğruysa F değeri 1 civarında olur. F<sub>0,05; 2; 12</sub> = <b>3,89</b>. Hesaplanan F = 25,28 bu değeri çok aşıyor → <b>H₀ reddedilir</b>.</p><p>Yorum: en az bir sopanın ortalama vuruş mesafesi diğerlerinden farklı. Hangisi(leri) olduğunu bulmak için çoklu karşılaştırma testleri (ör. Tukey) kullanılır.</p>',
+        en: '<p>Under H₀, F tends to be near 1. The critical value F<sub>0.05; 2; 12</sub> is <b>3.89</b>. The observed F = 25.28 is far larger → <b>reject H₀</b>.</p><p>Interpretation: at least one club’s mean shot distance differs. Use a multiple-comparison procedure, such as Tukey’s, to identify which means differ.</p>',
         v: function () { return V.curve({ f: function (x) { return M.fpdf(x, 2, 12); }, a: 0, b: 28, ymax: 1.05, sh: [3.89, 99], shc: PAL[1], h: 230, xt: [[0, '0'], [3.89, '3,89'], [10, '10'], [20, '20'], [25.28, '25,28']], renk: PAL[4], extra: function (xs, ys, y0) { return '<g class="pop" ' + d(1.3) + '><line x1="' + xs(25.28) + '" x2="' + xs(25.28) + '" y1="' + y0 + '" y2="30" stroke="#0D1838" stroke-width="2.5"/><path d="M' + xs(25.28) + ' 28l-6-10h12z" fill="#E0A526" stroke="#0D1838"/><text class="lbb" x="' + (xs(25.28) - 6) + '" y="22" text-anchor="end">F = 25,28 → red</text></g>'; } }); }
       },
       {
         b: 'ANOVA’nın varsayımları', terim: [['bağımsızlık', 'independence'], ['normallik', 'normality'], ['varyans homojenliği', 'equal variances']],
         t: '<ul><li>Gözlemler <b>bağımsızdır</b> (rastgele örneklem / rastgele atama).</li><li>Her grubun anakütlesi <b>normal</b> dağılır.</li><li>Grupların varyansları <b>eşittir</b> (golfte 108,2; 77,5; 94,2 — benzer).</li></ul><p>Varsayımlar ciddi biçimde bozuluyorsa parametrik olmayan Kruskal–Wallis testi kullanılır (12. hafta).</p>',
+        en: '<ul><li>Observations are <b>independent</b>, through random sampling or assignment.</li><li>The population distribution in each group is <b>normal</b>.</li><li>The groups have <b>equal variances</b> (in the golf example: 108.2, 77.5, and 94.2, which are similar).</li></ul><p>If the assumptions fail substantially, a nonparametric Kruskal–Wallis test may be appropriate (Week 12).</p>',
         v: function () { return V.tablo(['Sopa', 'Ortalama', 'Varyans'], GOLF.map(function (g, i) { return [String(i + 1), nf(M.mean(g), 1), nf(M.varS(g), 1)]; }), { n: [1, 2], st: 0.3 }); }
       }
     ],

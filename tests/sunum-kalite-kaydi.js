@@ -85,8 +85,10 @@ test('HER ÜRETİM YOLU PUANLANIR (13.11.2026, canlı ölçüm)', () => {
   assert.match(ink, /var kaliteOlc = function/, 'hazır desteyi puanlayan yol yok');
   assert.match(ink, /action: 'critique', presentation: \{ title: d\.title \|\| '', slides: sl \}/,
     'critique eylemi çağrılmıyor');
-  assert.match(ink, /if \(mode !== 'append' && !deck\.quality && deck\.slides\.length\) kaliteOlc\(deck\);/,
+  /* #81 T09: basım ölçümü not/fotoğraf işleri bitince (kaliteSonra → kaliteOlc) */
+  assert.match(ink, /if \(mode !== 'append' && !deck\.quality && deck\.slides\.length\) kaliteSonra\(deck\);/,
     'deste basılınca puanlama tetiklenmiyor');
+  assert.match(ink, /var kaliteSonra = function \(d\) \{[\s\S]*?fqIsVar\(d\)[\s\S]*?kaliteOlc\(d\);[\s\S]*?setTimeout\(dene, 0\);/, 'basım ölçümü ağ işlerini beklemiyor ya da hiç ölçmüyor');
   assert.match(ink, /if \(!q \|\| typeof q\.score !== 'number' \|\| d !== deck\) \{ paintKalite\(\); return; \}/,
     'yanıt geldiğinde deste değişmiş olabilir — eski puan yeni desteye yazılmamalı');
   // critique üretim yapmaz: yönetmende kaynak yüklemeden önce döner.
@@ -103,7 +105,7 @@ test('HER ÜRETİM YOLU PUANLANIR (13.11.2026, canlı ölçüm)', () => {
   assert.match(dir, /if \(rawSlides\.length < Math\.max\(4, Math\.ceil\(slideCount \* 0\.75\)\)\) throw new Error\('INCOMPLETE_PRESENTATION'\)/,
     'yönetmen eşiği değişti — istemcinin 4/3 sınırı yeniden hesaplanmalı');
   /* Puanlama ve teknik denetim aynı basımda: önce içerik (critique), sonra teknik (D1 tavanı) */
-  assert.ok(ink.includes("if (mode !== 'append' && !deck.quality && deck.slides.length) kaliteOlc(deck);\n    teknikQA(deck, 'deste');"), 'basılan deste teknik denetlenmiyor');
+  assert.ok(ink.includes("if (mode !== 'append' && !deck.quality && deck.slides.length) kaliteSonra(deck);      /* #81 T09: notlar/fotoğraf bitince */\n    teknikQA(deck, 'deste');"), 'basılan deste teknik denetlenmiyor');
 });
 
 /* --------------------------------------------------------------------------
@@ -252,7 +254,9 @@ test('BAYAT PUAN BAYAT DİYE GÖRÜNÜR (14.11.2026)', () => {
   assert.match(ink, /var deckKey = function \(d\)/, 'ölçüm anının parmak izi yok');
   assert.match(ink, /\(sl\.lay \|\| ''\) \+ ':' \+ titleOf\(sl\) \+ ':' \+ String\(sl\.notes \|\| ''\)\.length/,
     'parmak izi puanı belirleyen şeyleri (düzen, başlık, not uzunluğu) kapsamıyor');
-  assert.match(ink, /d\.quality = q; d\.qualityKey = deckKey\(d\);/, 'ölçümde parmak izi saklanmıyor');
+  /* #81 T09: parmak izi gönderilen desteden (istekten önce) alınır, yanıt anındakinden değil */
+  assert.match(ink, /var key0 = deckKey\(d\);[^\n]*\n\s*fn\('acadia-presentation-director'/, 'parmak izi istekten önce alınmıyor');
+  assert.match(ink, /d\.quality = q; d\.qualityKey = key0;/, 'ölçümde parmak izi saklanmıyor');
   assert.match(ink, /var bayat = has && deck\.qualityKey && deck\.qualityKey !== deckKey\(deck\);/,
     'bayatlık hesaplanmıyor');
   assert.match(ink, /\(bayat \? ' · bayat' : ''\)/, 'rozet bayatlığı göstermiyor');
@@ -294,12 +298,12 @@ test('FOTOĞRAF ADAYLIĞI VE SESSİZ VAZGEÇME (14.11.2026)', () => {
 });
 
 test('ZAMAN ÇİZELGESİ: GELEN ADIM KADAR DURAK (14.11.2026)', () => {
-  assert.match(ink, /var n = b && b\.length \? Math\.min\(4, b\.length\) : 4, off = \(4 - n\) \* 100;/,
+  assert.match(ink, /var n = b && b\.length \? Math\.min\(6, b\.length\) : 4, off = \(4 - n\) \* 100,/,      /* #85: 6 olaya kadar (5–6'da eşit aralık) */
     'durak sayısı hâlâ sabit 4 — 3 adımlık çizelgede "4. adım" yer tutucusu perdeye çıkar');
-  assert.match(ink, /for \(var i = 0; i < n; i\+\+\) \{ out\.push\(E\('ellipse', 104 \+ off \+ i \* 200/,
+  assert.match(ink, /for \(var i = 0; i < n; i\+\+\) \{ var cx0 = [^;]+; out\.push\(E\('ellipse', n > 4 \? cx0 - 14 : 104 \+ off \+ i \* 200/,
     'duraklar ortalanmıyor');
   // Hiç adım yokken 4 yer tutucu kalmalı: boş asetata bu düzeni elle seçmenin yolu o.
-  assert.match(ink, /text: \(i \+ 1\) \+ '\. adım', size: 19, align: 'center', muted: true/,
+  assert.match(ink, /text: \(i \+ 1\) \+ '\. adım', size: fs, align: 'center', muted: true/,
     'elle kurulan destede yer tutucu duraklar kalkmış');
 });
 

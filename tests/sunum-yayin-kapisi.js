@@ -351,10 +351,10 @@ test('F7 (madde 13) konu: 250 harf kabul, 251 → 400 topic_too_long (sessiz kes
   const g = sahte([]); const s = await istek(isleyici(g), GOVDE({ topic: k + 'x' })); assert.equal(s.status, 400); assert.equal(s.j.code, 'topic_too_long'); assert.equal(s.j.max, 250); assert.equal(g.url.length, 0);
 });
 test('F8 (madde 11) maliyet: yazım zinciri en çok 2 Groq isteği; sunucuda groq( sayısı ve Tavily/Gemini adresleri aynı; günlükte Groq gövdesi yok', () => {
-  const yaz = cut(srv, '    const bas = `TOPIC: ${topic}${plan}', '    let out: any = null;');
+  const yaz = cut(srv, '    const bas = `TOPIC: ${topic}${plan}', '    engine.butce = butce();');      /* #84: Gemini birincil yazımdan sonra Groq yedek zinciri aynı blokta; sınır değişmedi (tests/sunum-84-motor.js S2) */
   assert.equal((yaz.match(/await groq\(/g) || []).length, 3); assert.ok(/gqSay < 2/.test(yaz));
   assert.ok(!/console\.\w+\([^)]*g\.data\?\.error\?\.message/.test(yaz), 'hata iletisi günlüğe yazılmaz');
-  assert.equal((srv.match(/groq\(/g) || []).length, 14, 'sunum-uretim-kalitesi H1 ile aynı');
+  assert.equal((srv.match(/groq\(/g) || []).length, 10, 'sunum-uretim-kalitesi H1 ile aynı (#85: 14 → 13, yardim(); #86: 13 → 10, yzMetin())');
   assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
 });
 

@@ -193,7 +193,7 @@
     liste: [o('hat', 'hat', 'şapka', '#E8B820', { yer: 'bas', hava: 'sunny', durum: 'It\'s sunny!' }), o('tshirt', 'T-shirt', 'tişört', '#3FB86A', { yer: 'govde', hava: 'hot', durum: 'It\'s hot!' }),
       o('dress', 'dress', 'elbise', '#FF6FA5', { yer: 'govde', hava: 'balloon', durum: 'It\'s a party!' }), o('shoes', 'shoes', 'ayakkabı', '#2E8FE8', { cok: 1, yer: 'ayak', hava: 'kite', durum: 'Let\'s go out!' }),
       o('socks', 'socks', 'çorap', '#E5484D', { cok: 1, yer: 'ayak', hava: 'cold', durum: 'Your feet are cold!' }), o('coat', 'coat', 'mont', '#B07A40', { yer: 'govde', hava: 'cold', durum: 'It\'s cold!' }),
-      o('scarf', 'scarf', 'atkı', '#F0405A', { yer: 'boyun', hava: 'windy', durum: 'It\'s windy!' }), o('gloves', 'gloves', 'eldiven', '#8E7CF0', { cok: 1, yer: 'el', hava: 'snowy', durum: 'It\'s snowy!' }),
+      o('scarf', 'scarf', 'atkı', '#F0405A', { cogul: 'scarves', yer: 'boyun', hava: 'windy', durum: 'It\'s windy!' }), o('gloves', 'gloves', 'eldiven', '#8E7CF0', { cok: 1, yer: 'el', hava: 'snowy', durum: 'It\'s snowy!' }),
       o('trousers', 'trousers', 'pantolon', '#2E7DD8', { cok: 1, yer: 'bacak', hava: 'bag', durum: 'Let\'s go to school!' }), o('boots', 'boots', 'çizme', '#E8A400', { cok: 1, yer: 'ayak', hava: 'rainy', durum: 'It\'s rainy!' })],
     oyun3: {
       id: 'giydir', ad: 'Giydir', simge: 'tshirt', motor: 'yerlestir', kap: 'giy',

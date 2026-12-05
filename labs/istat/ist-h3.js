@@ -19,6 +19,7 @@
       {
         b: 'Ortalama yetmez: süt şişeleri', terim: [['değişkenlik', 'variability'], ['yayılım', 'spread / dispersion']],
         t: '<p>500 ml’lik süt dolumunda 200 şişenin ortalaması 500 ml çıktı. Hepsi doğru dolmuş mu?</p><p>100 şişe 470 ml, 100 şişe 530 ml olsa da ortalama 500’dür, ama <b>hiçbir şişe</b> 500 ml değildir! Kimi müşteri fazlasını, kimi eksiğini alır. Bu yüzden değerlerin merkezden ne kadar <b>yayıldığını</b> da ölçmeliyiz.</p>',
+        en: '<p>A filling line targets 500 ml per milk bottle. The mean of 200 bottles is 500 ml. Does that mean every bottle is filled correctly?</p><p>If 100 bottles contain 470 ml and 100 contain 530 ml, the mean is still 500 ml, yet <b>none of the bottles</b> contains 500 ml. Some customers get more and others less. We must also measure how far values <b>spread</b> from the center.</p>',
         v: function () {
           var r = IST.rng(5), a = [], b = []; for (var i = 0; i < 40; i++) { a.push(Math.round(500 + gauss(r) * 4)); b.push(i < 20 ? 470 : 530); }
           var e = []; for (var t = 460; t <= 540; t += 5) e.push(t);
@@ -29,6 +30,7 @@
       {
         b: 'Açıklık ve aykırı değer', terim: [['açıklık', 'range'], ['aykırı değer', 'outlier']],
         t: '<p><b>Açıklık = en büyük − en küçük</b>. En kolay ölçüdür ama yalnızca iki uç değere bakar.</p><p>Üç veri setinin açıklığı da 23 − 3 = 20; ama yayılımları çok farklı. 1. sette tek bir <b>aykırı değer</b> (3) var; onu çıkarınca açıklık 4’e düşer. Gruplanmış veride açıklık: son sınıfın üst sınırı − ilk sınıfın alt sınırı (yaklaşık).</p>',
+        en: '<p><b>Range = maximum − minimum</b>. It is simple to calculate but uses only the two extreme values.</p><p>Three datasets each have a range of 23 − 3 = 20, yet their spreads differ. In the first dataset, one <b>outlier</b> (3) drives the range; removing it reduces the range to 4. For grouped data, approximate the range as the last class’s upper limit minus the first class’s lower limit.</p>',
         v: function () {
           return SET3.map(function (s, i) { return V.dots({ v: s, min: 0, max: 25, h: 92, r: 8, step: 5, d: i * 0.5, renk: PAL[i], hi: i === 0 ? function (v) { return v === 3; } : null }).replace('</svg>', '<text class="lbb" x="24" y="14">' + (i + 1) + '. set · açıklık 20</text></svg>'); }).join('');
         }
@@ -36,6 +38,7 @@
       {
         b: 'Varyans ve standart sapma', terim: [['varyans', 'variance s²'], ['standart sapma', 'standard deviation s'], ['kareler toplamı', 'sum of squares']],
         t: '<p>Sapmaların toplamı hep 0’dır, işe yaramaz. İşaretten kurtulmak için sapmaların <b>karesini</b> alırız.</p><p class="mono">s² = Σ(x − x̄)² / (n − 1) &nbsp; s = √s²</p><p>Örneklemde n − 1’e böleriz (anakütle varyansını yansız tahmin etmek için). 2, 4, 4, 7, 13 için: x̄ = 6, Σ(x − x̄)² = 74 → s² = 74 / 4 = <b>18,5</b>, s = <b>4,30</b>. Standart sapma verinin <b>kendi biriminde</b>dir.</p>',
+        en: '<p>Deviations from the mean sum to zero, so their sum does not measure spread. <b>Squaring</b> removes their signs.</p><p class="mono">s² = Σ(x − x̄)² / (n − 1) &nbsp; s = √s²</p><p>For a sample, divide by n − 1 to estimate population variance without bias. For 2, 4, 4, 7, 13: x̄ = 6 and Σ(x − x̄)² = 74, so s² = 74 / 4 = <b>18.5</b> and s = <b>4.30</b>. Standard deviation uses the <b>same units</b> as the data.</p>',
         v: function () {
           var a = [2, 4, 4, 7, 13], m = 6, xs = V.sc(0, 15, 30, 520), s = '';
           s += '<line x1="30" x2="520" y1="230" y2="230" stroke="#0D1838" stroke-width="2"/>';
@@ -53,6 +56,7 @@
       {
         b: 'Standart sapmayı yorumlamak', terim: [['x̄ ± s bandı', 'mean ± one standard deviation']],
         t: '<p>İki şehirde günlük yeni kayıt sayısı. Ortalamalar yakın, ama B’nin standart sapması A’nınkinin iki katından fazla.</p><p>Dikkat: B’deki yüksek s’nin asıl nedeni iki <b>aykırı değer</b> (18 ve 19). Böyle durumda verinin kaynağına dönüp bu değerlerin neden bu kadar uzak olduğunu araştırmak gerekir.</p>',
+        en: '<p>Consider daily new registrations in two cities. Their means are similar, but the standard deviation in City B is more than twice that in City A.</p><p>Two <b>outliers</b> (18 and 19) largely explain B’s high standard deviation. Investigate the data source to understand why those observations differ so much.</p>',
         v: function () {
           var A = [6, 7, 7, 8, 8, 8, 9, 9, 10, 8], B = [3, 4, 5, 6, 6, 7, 7, 5, 18, 19];
           var band = function (v, c) { var m = M.mean(v), s = M.sdS(v), xs = V.sc(0, 20, 24, 516); return '<rect class="gx" ' + d(0.8) + ' x="' + xs(m - s) + '" y="8" width="' + (xs(m + s) - xs(m - s)) + '" height="92" fill="' + c + '" fill-opacity=".14" stroke="' + c + '" stroke-dasharray="4 4"/><text class="lbb" x="' + (xs(m + s) + 6) + '" y="22" style="fill:' + c + '">x̄ = ' + nf(m, 1) + ', s = ' + nf(s, 2) + '</text>'; };
@@ -63,6 +67,7 @@
       {
         b: 'Yüzdelikler ve çeyrekler arası açıklık', terim: [['yüzdelik', 'percentile'], ['çeyrek', 'quartile Q1, Q3'], ['çeyrekler arası açıklık', 'interquartile range IQR']],
         t: '<p>p. yüzdelik, verinin yaklaşık %p’sinin altında kaldığı değerdir. Sıralı veride konum: <b>L = p(n + 1)</b>.</p><p>n = 11 için Q1 = 25. yüzdelik → konum 0,25·12 = 3 → <b>17</b>; Q3 → konum 9 → <b>26</b>.</p><p><b>IQR = Q3 − Q1 = 9</b>: verinin ortadaki yarısının yayılımı. Aykırı değerden (41) etkilenmez.</p>',
+        en: '<p>The pth percentile is a value below which approximately p% of the data fall. In ordered data, its position is <b>L = p(n + 1)</b>, where p is a proportion.</p><p>For n = 11, Q1 is the 25th percentile: position 0.25·12 = 3, giving <b>17</b>. Q3 is at position 9, giving <b>26</b>.</p><p><b>IQR = Q3 − Q1 = 9</b> measures the spread of the middle half of the data. It is unaffected by the outlier 41.</p>',
         v: function () {
           var s = '';
           IQRD.forEach(function (v, i) { var q = i === 2 || i === 8, me = i === 5; s += '<g class="dp" ' + d(i * 0.08) + '><rect x="' + (10 + i * 48) + '" y="' + (q || me ? 40 : 56) + '" width="42" height="42" rx="8" fill="' + (q ? PAL[3] : me ? PAL[2] : '#fff') + '" stroke="#0D1838" stroke-width="2"/><text x="' + (31 + i * 48) + '" y="' + (q || me ? 67 : 83) + '" text-anchor="middle" font-weight="800" fill="' + (q || me ? '#fff' : '#0D1838') + '">' + v + '</text></g><text class="lbm" x="' + (31 + i * 48) + '" y="118" text-anchor="middle">' + (i + 1) + '</text>'; });
@@ -73,6 +78,7 @@
       {
         b: 'Kutu grafiği ve çarpıklık', terim: [['kutu grafiği', 'box plot'], ['sağa çarpık', 'right / positively skewed'], ['sola çarpık', 'left / negatively skewed'], ['simetrik', 'symmetric']],
         t: '<p>Kutu Q1’den Q3’e uzanır; içindeki çizgi medyandır; bıyıklar uç değerlere gider.</p><ul><li>Medyan kutunun ortasında, bıyıklar eşit → <b>simetrik</b>.</li><li>Medyan Q1’e yakın, sağ bıyık uzun → <b>sağa çarpık</b> (pozitif).</li><li>Medyan Q3’e yakın, sol bıyık uzun → <b>sola çarpık</b> (negatif).</li></ul>',
+        en: '<p>The box spans Q1 to Q3, its internal line marks the median, and the whiskers extend to the extreme values.</p><ul><li>Median near the center of the box with equal whiskers → approximately <b>symmetric</b>.</li><li>Median near Q1 with a long right whisker → <b>right-skewed</b> (positive skew).</li><li>Median near Q3 with a long left whisker → <b>left-skewed</b> (negative skew).</li></ul>',
         v: function () {
           return [['simetrik', [10, 30, 40, 50, 70], PAL[2]], ['sağa çarpık', [12, 22, 27, 40, 88], PAL[1]], ['sola çarpık', [12, 60, 73, 78, 88], PAL[0]]].map(function (b, i) {
             return V.box({ q: b[1], min: 0, max: 100, h: i === 2 ? 110 : 82, y: 40, d: i * 0.5, noaxis: i < 2, lab: false, renk: b[2] + '44', step: 20 }).replace('</svg>', '<text class="lbb" x="24" y="14">' + b[0] + '</text></svg>');
@@ -134,11 +140,12 @@
 
   /* ======================= 10. HAFTA ======================= */
   IST.hafta({
-    id: 'g10', no: 10, renk: '#8A6D3B', tr: 'Rastgele değişken ve kesikli olasılık dağılımı', en: 'Probability Distributions and Discrete PD',
+    id: 'g10', no: 10, renk: '#8A6D3B', tr: 'Rastgele değişken ve kesikli olasılık dağılımı', en: 'Random Variables and Discrete Probability Distributions',
     sahneler: [
       {
         b: 'Rastgele değişken nedir?', terim: [['rastgele değişken', 'random variable X'], ['değer', 'value x']],
         t: '<p><b>Rastgele değişken</b>, rastgele bir deneyin her sonucuna bir <b>sayı</b> atayan kuraldır. Büyük harfle (X) gösterilir; aldığı değerler küçük harfle (x).</p><p>Üç para atalım; X = “yazı (T) sayısı”. TTH sonucu X = 2’ye, HHH sonucu X = 0’a gider.</p>',
+        en: '<p>A <b>random variable</b> assigns a <b>number</b> to each outcome of a random experiment. We write the variable as X and its possible values as x.</p><p>Toss three coins and let X count the tails (T). The outcome TTH gives X = 2; HHH gives X = 0.</p>',
         v: function () {
           var S = ['TTT', 'TTH', 'THT', 'HTT', 'THH', 'HTH', 'HHT', 'HHH'], s = '';
           S.forEach(function (o, i) { var x = (o.match(/T/g) || []).length, y = 20 + i * 30; s += '<g class="an" ' + d(i * 0.1) + '><rect x="20" y="' + y + '" width="86" height="24" rx="6" fill="#fff" stroke="#0D1838" stroke-width="1.5"/><text class="lbm" x="63" y="' + (y + 17) + '" text-anchor="middle" font-weight="600">' + o + '</text></g><path class="dr" style="--len:300;--d:' + (0.9 + i * 0.1) + 's" d="M106 ' + (y + 12) + 'C 240 ' + (y + 12) + ', 260 ' + (52 + (3 - x) * 56) + ', 380 ' + (52 + (3 - x) * 56) + '" fill="none" stroke="' + PAL[x] + '" stroke-width="2"/>'; });
@@ -150,26 +157,31 @@
       {
         b: 'Kesikli ve sürekli rastgele değişken', terim: [['kesikli', 'discrete'], ['sürekli', 'continuous']],
         t: '<p><b>Kesikli</b> rastgele değişken sayılabilir değerler alır: bir saatte gelen müşteri sayısı, 4 atıştaki isabet, kusurlu ürün sayısı.</p><p><b>Sürekli</b> rastgele değişken bir aralıktaki tüm değerleri alabilir: bekleme süresi, ağırlık, sıcaklık. Bu hafta kesiklileri, 13. haftada sürekli olanları işliyoruz.</p>',
+        en: '<p>A <b>discrete</b> random variable takes countable values, such as customers arriving in an hour, successful shots in four attempts, or defective products.</p><p>A <b>continuous</b> random variable can take any value in an interval, such as waiting time, weight or temperature. This week covers discrete variables; Week 13 covers continuous ones.</p>',
         v: function () { return V.kart([{ ic: '🧾', b: 'Kesikli', en: 'discrete', p: 'Günlük iade sayısı: 0, 1, 2, …' }, { ic: '📞', b: 'Kesikli', en: 'discrete', p: 'Bir saatteki çağrı sayısı' }, { ic: '⏱️', b: 'Sürekli', en: 'continuous', p: 'Bir çağrının süresi: 3,72 dk' }, { ic: '⚖️', b: 'Sürekli', en: 'continuous', p: 'Paketin ağırlığı: 1,248 kg' }]); }
       },
       {
         b: 'Olasılık fonksiyonunun iki koşulu', terim: [['olasılık fonksiyonu', 'probability mass function'], ['olasılık dağılımı', 'probability distribution']],
         t: '<p>Kesikli X’in olasılık dağılımı her x değerine P(X = x) atar. İki koşul sağlanmalı:</p><ul><li><b>0 ≤ P(X = x) ≤ 1</b> her x için</li><li><b>Σ P(X = x) = 1</b></li></ul><p>Hilesiz zar: her yüz 1/6; 6 × 1/6 = 1 ✓.</p>',
+        en: '<p>The probability distribution of a discrete X assigns P(X = x) to each possible x. Two conditions must hold:</p><ul><li><b>0 ≤ P(X = x) ≤ 1</b> for every x</li><li><b>Σ P(X = x) = 1</b></li></ul><p>For a fair die, each face has probability 1/6, and 6 × 1/6 = 1 ✓.</p>',
         v: function () { return pmfBars([1, 2, 3, 4, 5, 6], [1, 1, 1, 1, 1, 1].map(function () { return 1 / 6; }), { max: 0.25, label: 'zarın olasılık dağılımı', xlab: 'x = zarın üst yüzü' }) + V.fx([{ s: 'toplam', h: '6 × 1/6 = <b>1</b> ✓', son: true }], 1); }
       },
       {
         b: 'Bu bir olasılık fonksiyonu mu? P(X = x) = x / 9', terim: [['geçerlilik', 'validity']],
         t: '<p>x = 2, 3, 4 için P(X = x) = x/9 veriliyor.</p><p>Değerler 2/9, 3/9, 4/9 → hepsi 0 ile 1 arasında ✓. Toplam: (2 + 3 + 4) / 9 = 9/9 = <b>1</b> ✓. Demek ki geçerli bir olasılık fonksiyonudur.</p>',
+        en: '<p>Suppose P(X = x) = x/9 for x = 2, 3, 4.</p><p>The probabilities 2/9, 3/9 and 4/9 all lie between 0 and 1 ✓. Their sum is (2 + 3 + 4) / 9 = 9/9 = <b>1</b> ✓. This is a valid probability mass function.</p>',
         v: function () { return pmfBars([2, 3, 4], [2 / 9, 3 / 9, 4 / 9], { max: 0.5, label: 'P(X=x)=x/9' }) + V.fx([{ s: 'koşul 1', h: '0 ≤ 2/9, 3/9, 4/9 ≤ 1 ✓' }, { s: 'koşul 2', h: '2/9 + 3/9 + 4/9 = <b>1</b> ✓', son: true }], 0.9); }
       },
       {
         b: 'Üç paranın dağılımı', terim: [['olasılık tablosu', 'probability table']],
         t: '<p>8 eşit olasılıklı sonuçtan: X = 0 yalnızca HHH (1/8), X = 1 üç sonuç (3/8), X = 2 üç sonuç (3/8), X = 3 yalnızca TTT (1/8).</p><p>Dağılım simetriktir; toplam 8/8 = 1.</p>',
+        en: '<p>Among eight equally likely outcomes, X = 0 occurs only for HHH (1/8); X = 1 has three outcomes (3/8); X = 2 has three (3/8); and X = 3 occurs only for TTT (1/8).</p><p>The distribution is symmetric, and the probabilities sum to 8/8 = 1.</p>',
         v: function () { return V.ust(V.tablo(['x', '0', '1', '2', '3'], [['P(X = x)', '1/8', '3/8', '3/8', '1/8']], { st: 0 }), pmfBars([0, 1, 2, 3], [1 / 8, 3 / 8, 3 / 8, 1 / 8], { max: 0.5, d: 0.4, xlab: 'x = yazı sayısı' })); }
       },
       {
         b: 'Beklenen değer ve varyans', terim: [['beklenen değer', 'expected value E(X) = μ'], ['varyans', 'variance Var(X) = σ²']],
         t: '<p><b>E(X) = μ = Σ x·P(x)</b>: deney çok kez tekrarlansaydı X’in ortalaması.</p><p><b>Var(X) = σ² = Σ (x − μ)²·P(x)</b> ve σ = √σ².</p><p>Üç para: μ = 0·⅛ + 1·⅜ + 2·⅜ + 3·⅛ = <b>1,5</b>; σ² = 2,25·⅛ + 0,25·⅜ + 0,25·⅜ + 2,25·⅛ = <b>0,75</b>, σ ≈ 0,866.</p>',
+        en: '<p><b>E(X) = μ = Σ x·P(x)</b> is the long-run mean of X over repeated experiments.</p><p><b>Var(X) = σ² = Σ (x − μ)²·P(x)</b>, and σ = √σ².</p><p>For three coin tosses: μ = 0·⅛ + 1·⅜ + 2·⅜ + 3·⅛ = <b>1.5</b>; σ² = 2.25·⅛ + 0.25·⅜ + 0.25·⅜ + 2.25·⅛ = <b>0.75</b>, so σ ≈ 0.866.</p>',
         v: function () {
           return V.tablo(['x', 'P(x)', 'x·P(x)', '(x − μ)²·P(x)'], [['0', '0,125', '0', '0,28125'], ['1', '0,375', '0,375', '0,09375'], ['2', '0,375', '0,75', '0,09375'], ['3', '0,125', '0,375', '0,28125'], ['<b>Σ</b>', '<b>1</b>', '<b>1,5</b>', '<b>0,75</b>']], { n: [0, 1, 2, 3], st: 0.18, rowc: { 4: 'ht' } }) +
             V.fx([{ s: 'beklenen değer', h: 'μ = <b>1,5</b> yazı' }, { s: 'varyans ve standart sapma', h: 'σ² = <b>0,75</b> · σ = √0,75 = <b>0,866</b>', son: true }], 1.1);
@@ -223,31 +235,36 @@
 
   /* ======================= 11. HAFTA ======================= */
   IST.hafta({
-    id: 'g11', no: 11, renk: '#C8553D', tr: 'Binom ve Poisson dağılımları', en: 'Discrete PD 1: Binomial and Poisson',
+    id: 'g11', no: 11, renk: '#C8553D', tr: 'Binom ve Poisson dağılımları', en: 'Binomial and Poisson Distributions',
     sahneler: [
       {
         b: 'Bernoulli denemesi', terim: [['Bernoulli denemesi', 'Bernoulli trial'], ['başarı / başarısızlık', 'success / failure'], ['binom deneyi', 'binomial experiment']],
         t: '<p>Bir <b>Bernoulli denemesinin</b> özellikleri:</p><ul><li>Yalnızca iki sonuç: başarı / başarısızlık (yazı-tura, 0-1).</li><li>Denemeler <b>bağımsız</b>.</li><li>Başarı olasılığı p, başarısızlık q = 1 − p her denemede <b>sabit</b>.</li></ul><p>n denemedeki başarı sayısı X’in dağılımı <b>binom dağılımıdır</b>.</p>',
+        en: '<p>A <b>Bernoulli trial</b> has these properties:</p><ul><li>Only two outcomes: success and failure (heads or tails, 0 or 1).</li><li>The trials are <b>independent</b>.</li><li>The success probability p and failure probability q = 1 − p are <b>constant</b> across trials.</li></ul><p>The number of successes X in n trials follows a <b>binomial distribution</b>.</p>',
         v: function () { var s = ''; for (var i = 0; i < 8; i++) { var ok = [1, 0, 1, 1, 0, 1, 0, 1][i]; s += '<g class="pop" ' + d(i * 0.15) + '><circle cx="' + (40 + i * 64) + '" cy="80" r="26" fill="' + (ok ? PAL[2] : '#fff') + '" stroke="#0D1838" stroke-width="2"/><text x="' + (40 + i * 64) + '" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="' + (ok ? '#fff' : '#C8553D') + '">' + (ok ? '✓' : '✗') + '</text></g>'; } s += '<text class="lbb fd" ' + d(1.4) + ' x="270" y="150" text-anchor="middle">n = 8 bağımsız deneme, her birinde p sabit → X = 5 başarı</text>'; return V.svg(540, 170, s, 'Bernoulli denemeleri'); }
       },
       {
         b: 'Binom formülü', terim: [['binom dağılımı', 'binomial distribution X ~ B(n, p)']],
         t: '<p class="mono" style="font-size:15px">P(X = x) = C(n, x) · pˣ · qⁿ⁻ˣ</p><p>C(n, x): x başarının n denemeye kaç farklı şekilde dağılabileceği. Üç parada iki yazı: C(3, 2)·(½)²·(½)¹ = 3/8.</p><p>En az bir yazı: 1 − P(X = 0) = 1 − 1/8 = <b>7/8</b>. En az iki yazı: 3/8 + 1/8 = <b>1/2</b>.</p>',
+        en: '<p class="mono" style="font-size:15px">P(X = x) = C(n, x) · pˣ · qⁿ⁻ˣ</p><p>C(n, x) counts the ways to place x successes among n trials. For two tails in three coin tosses: C(3, 2)·(½)²·(½)¹ = 3/8.</p><p>At least one tail: 1 − P(X = 0) = 1 − 1/8 = <b>7/8</b>. At least two tails: 3/8 + 1/8 = <b>1/2</b>.</p>',
         v: function () { return pmfBars([0, 1, 2, 3], [1, 3, 3, 1].map(function (v) { return v / 8; }), { max: 0.5, hi: [2, 3], xlab: 'yazı sayısı (n = 3, p = 0,5)' }) + V.fx([{ s: 'P(X = 2)', h: 'C(3,2)·0,5²·0,5 = 3 × 0,125 = <b>0,375</b>' }, { s: 'P(X ≥ 2)', h: '0,375 + 0,125 = <b>0,5</b>', son: true }], 1); }
       },
       {
         b: 'Basketbolcunun serbest atışları', terim: [['ortalama', 'μ = np'], ['standart sapma', 'σ = √(npq)']],
         t: '<p>Oyuncu serbest atışların %90’ını sokuyor. X = sonraki 4 atışta <b>kaçan</b> sayısı → p = 0,1, n = 4.</p><ul><li>P(X = 2) = C(4,2)·0,1²·0,9² = 6·0,01·0,81 = <b>0,0486</b></li><li>P(X ≥ 1) = 1 − 0,9⁴ = <b>0,3439</b></li><li>μ = np = <b>0,4</b>, σ = √(4·0,1·0,9) = <b>0,6</b></li></ul>',
+        en: '<p>A player makes 90% of free throws. Let X count <b>misses</b> in the next 4 attempts, so p = 0.1 and n = 4.</p><ul><li>P(X = 2) = C(4,2)·0.1²·0.9² = 6·0.01·0.81 = <b>0.0486</b></li><li>P(X ≥ 1) = 1 − 0.9⁴ = <b>0.3439</b></li><li>μ = np = <b>0.4</b>, σ = √(4·0.1·0.9) = <b>0.6</b></li></ul>',
         v: function () { var ps = [0, 1, 2, 3, 4].map(function (x) { return M.binom(x, 4, 0.1); }); return pmfBars([0, 1, 2, 3, 4], ps, { max: 0.8, dg: 4, hi: [2], xlab: 'kaçan atış sayısı (n = 4, p = 0,1)' }); }
       },
       {
         b: 'Poisson dağılımı', terim: [['Poisson dağılımı', 'Poisson distribution'], ['oran parametresi', 'rate λ (lambda)']],
         t: '<p>Belirli bir <b>aralıkta</b> (zaman, alan, uzunluk) olayların sayısı: bir saatte gelen çağrı, bir sayfadaki yazım hatası. Olaylar bağımsız, ortalama oran λ sabit.</p><p class="mono" style="font-size:15px">P(X = x) = e^(−λ) · λˣ / x!</p><p>Bankanın çağrı merkezine saatte ortalama 6 çağrı: P(X = 5) = e⁻⁶·6⁵/5! = <b>0,1606</b>. Poisson’da <b>μ = σ² = λ</b>.</p>',
+        en: '<p>A Poisson variable counts events in a fixed <b>interval</b> of time, area or distance, such as calls in an hour or typos on a page. Events occur independently at a constant average rate λ.</p><p class="mono" style="font-size:15px">P(X = x) = e^(−λ) · λˣ / x!</p><p>A bank call center receives an average of 6 calls per hour: P(X = 5) = e⁻⁶·6⁵/5! = <b>0.1606</b>. For a Poisson distribution, <b>μ = σ² = λ</b>.</p>',
         v: function () { var ps = []; for (var x = 0; x <= 14; x++) ps.push(M.pois(x, 6)); return pmfBars(ps.map(function (_, i) { return i; }), ps, { max: 0.2, dg: 3, hi: [5], val: false, xlab: 'bir saatteki çağrı sayısı (λ = 6)', gap: 0.15 }); }
       },
       {
         b: 'En çok, en az ve aralığı değiştirmek', terim: [['tümleyen', 'complement'], ['aralık ölçekleme', 'rescaling λ']],
         t: '<ul><li>En çok 3 çağrı: P(0) + P(1) + P(2) + P(3) = <b>0,1512</b></li><li>En az 4 çağrı: 1 − 0,1512 = <b>0,8488</b> (tümleyen daha kısa yol)</li><li>10 dakikada tam 2 çağrı: önce λ’yı aralığa uyarla: 6 × 10/60 = <b>1</b>; P(X = 2) = e⁻¹·1²/2! = <b>0,1839</b></li></ul>',
+        en: '<ul><li>At most 3 calls: P(0) + P(1) + P(2) + P(3) = <b>0.1512</b></li><li>At least 4 calls: 1 − 0.1512 = <b>0.8488</b> (using the complement is quicker)</li><li>Exactly 2 calls in 10 minutes: first rescale λ to the interval, 6 × 10/60 = <b>1</b>; then P(X = 2) = e⁻¹·1²/2! = <b>0.1839</b></li></ul>',
         v: function () {
           var ps = []; for (var x = 0; x <= 12; x++) ps.push(M.pois(x, 6));
           return pmfBars(ps.map(function (_, i) { return i; }), ps, { max: 0.2, hi: [0, 1, 2, 3], val: false, h: 190, xlab: 'λ = 6 · turuncu: X ≤ 3', gap: 0.15 }) + V.fx([{ s: 'tümleyen', h: 'P(X ≥ 4) = 1 − 0,1512 = <b>0,8488</b>' }, { s: '10 dakika: λ = 6 × 1/6 = 1', h: 'P(X = 2) = e⁻¹ / 2 = <b>0,1839</b>', son: true }], 1);
@@ -310,16 +327,18 @@
 
   /* ======================= 12. HAFTA ======================= */
   IST.hafta({
-    id: 'g12', no: 12, renk: '#1F8A7A', tr: 'Hipergeometrik dağılım ve Poisson uygulamaları', en: 'Discrete PD 2: Hypergeometric',
+    id: 'g12', no: 12, renk: '#1F8A7A', tr: 'Hipergeometrik dağılım ve Poisson uygulamaları', en: 'Hypergeometric Distribution and Poisson Applications',
     sahneler: [
       {
         b: 'Poisson’a dönüş: acil servis ve ATM', terim: [['μ = σ² = λ', 'mean equals variance']],
         t: '<p>Acil servise saatte ortalama 2,5 hasta geliyor. Hiç hasta gelmeme olasılığı: P(0) = e^(−2,5) = <b>0,0821</b>.</p><p>Tersinden: bir ATM’de bir saatte hiç müşteri olmama olasılığı 0,02 ise e^(−λ) = 0,02 → λ = −ln 0,02 = <b>3,912</b>. Poisson’da ortalama ve varyans ikisi de 3,912’dir.</p>',
+        en: '<p>An emergency department receives an average of 2.5 patients per hour. The probability of no arrivals is P(0) = e^(−2.5) = <b>0.0821</b>.</p><p>Conversely, if the probability of no customers at an ATM in one hour is 0.02, then e^(−λ) = 0.02 and λ = −ln 0.02 = <b>3.912</b>. For a Poisson distribution, both mean and variance equal 3.912.</p>',
         v: function () { var ps = []; for (var x = 0; x <= 9; x++) ps.push(M.pois(x, 2.5)); return pmfBars(ps.map(function (_, i) { return i; }), ps, { max: 0.3, hi: [0], h: 210, xlab: 'saatteki hasta sayısı (λ = 2,5)' }) + V.fx([{ s: 'ATM', h: 'e^(−λ) = 0,02 → λ = −ln(0,02) = <b>3,912</b>', son: true }], 1); }
       },
       {
         b: 'Yerine koymadan seçim', terim: [['hipergeometrik dağılım', 'hypergeometric distribution'], ['yerine koymadan', 'without replacement']],
         t: '<p>Binomda p sabitti. Ama sonlu bir kümeden <b>yerine koymadan</b> seçince her çekilişte olasılık değişir; denemeler bağımsız değildir.</p><p class="mono" style="font-size:14.5px">P(X = x) = C(K, x)·C(N − K, n − x) / C(N, n)</p><p>N: kümedeki toplam eleman, K: “başarı” sayısı, n: seçilen sayı, x: seçilenlerdeki başarı sayısı.</p>',
+        en: '<p>In a binomial model, p is constant. When drawing <b>without replacement</b> from a finite population, the probability changes after each draw, so the draws are dependent.</p><p class="mono" style="font-size:14.5px">P(X = x) = C(K, x)·C(N − K, n − x) / C(N, n)</p><p>N is population size, K the number of “successes” in the population, n the number drawn, and x the successes in the sample.</p>',
         v: function () {
           var s = '', r = IST.rng(4);
           for (var i = 0; i < 20; i++) { var red = i < 8; s += '<circle class="pop" ' + d(i * 0.04) + ' cx="' + (60 + (i % 5) * 34) + '" cy="' + (60 + Math.floor(i / 5) * 34) + '" r="14" fill="' + (red ? PAL[1] : PAL[0]) + '" stroke="#0D1838"/>'; }
@@ -332,16 +351,19 @@
       {
         b: 'İstatistik sınıfı örneği', terim: [['tümleyen', 'complement']],
         t: '<p>Sınıfta 60 iktisat, 40 işletme öğrencisi (N = 100, K = 60). Rastgele 4 öğrenci seçiliyor.</p><ul><li>Dördü de iktisattan: C(60,4)·C(40,0) / C(100,4) = <b>0,1244</b></li><li>İki ya da daha fazla iktisatçı: 1 − P(0) − P(1) = <b>0,8255</b></li></ul>',
+        en: '<p>A class has 60 economics and 40 business students (N = 100, K = 60). Four students are selected at random.</p><ul><li>All four study economics: C(60,4)·C(40,0) / C(100,4) = <b>0.1244</b></li><li>At least two study economics: 1 − P(0) − P(1) = <b>0.8255</b></li></ul>',
         v: function () { var ps = [0, 1, 2, 3, 4].map(function (x) { return M.hyper(x, 100, 60, 4); }); return pmfBars([0, 1, 2, 3, 4], ps, { max: 0.4, dg: 4, hi: [2, 3, 4], xlab: 'örneklemdeki iktisatçı sayısı (N = 100, K = 60, n = 4)' }); }
       },
       {
         b: 'Ortalama ve varyans', terim: [['sonlu anakütle düzeltmesi', 'finite population correction (N − n)/(N − 1)']],
         t: '<p class="mono" style="font-size:14px">μ = n·K/N &nbsp;&nbsp; σ² = n·(K/N)·(1 − K/N)·(N − n)/(N − 1)</p><p>Sınıf örneği: μ = 4·60/100 = <b>2,4</b>; σ² = 4·0,6·0,4·96/99 = <b>0,9309</b>; σ = <b>0,9648</b>.</p><p>(N − n)/(N − 1) çarpanı binom varyansını küçültür: yerine koymadan seçim belirsizliği azaltır.</p>',
+        en: '<p class="mono" style="font-size:14px">μ = n·K/N &nbsp;&nbsp; σ² = n·(K/N)·(1 − K/N)·(N − n)/(N − 1)</p><p>For the class: μ = 4·60/100 = <b>2.4</b>; σ² = 4·0.6·0.4·96/99 = <b>0.9309</b>; σ = <b>0.9648</b>.</p><p>The finite population correction (N − n)/(N − 1) reduces the binomial variance because sampling without replacement reduces uncertainty.</p>',
         v: function () { return V.fx([{ s: 'ortalama', h: 'μ = 4 × 60/100 = <b>2,4</b>' }, { s: 'binom olsaydı', h: 'npq = 4 × 0,6 × 0,4 = 0,96' }, { s: 'düzeltme çarpanı', h: '(100 − 4)/(100 − 1) = 96/99 = 0,9697' }, { s: 'hipergeometrik varyans', h: 'σ² = 0,96 × 0,9697 = <b>0,9309</b> · σ = <b>0,9648</b>', son: true }], 0.2, 0.55); }
       },
       {
         b: 'Kalite kontrol: toptancının kararı', terim: [['kabul örneklemesi', 'acceptance sampling']],
         t: '<p>400 parçalık bir kolide 20 parça standart dışı. Toptancı rastgele 5 parça seçiyor ve <b>beşi de</b> standarda uygunsa koliyi alıyor.</p><p>P(kabul) = C(380,5)·C(20,0) / C(400,5) = 0,7728 → P(<b>red</b>) = 1 − 0,7728 = <b>0,2272</b>.</p>',
+        en: '<p>A box contains 400 parts, of which 20 are defective. A wholesaler randomly selects 5 parts and accepts the box only if <b>all five</b> meet the standard.</p><p>P(accept) = C(380,5)·C(20,0) / C(400,5) = 0.7728 → P(<b>reject</b>) = 1 − 0.7728 = <b>0.2272</b>.</p>',
         v: function () {
           var s = '';
           for (var i = 0; i < 80; i++) { var bad = [3, 17, 29, 44].indexOf(i) >= 0; s += '<rect class="pop" ' + d(i * 0.012) + ' x="' + (20 + (i % 16) * 22) + '" y="' + (30 + Math.floor(i / 16) * 22) + '" width="18" height="18" rx="3" fill="' + (bad ? PAL[1] : '#DDEBFA') + '" stroke="#0D1838" stroke-width=".8"/>'; }
@@ -353,6 +375,7 @@
       {
         b: 'Ne zaman binom yaklaşımı?', terim: [['binom yaklaşımı', 'binomial approximation']],
         t: '<p>Seçilen sayı kümenin küçük bir kesriyse (genellikle <b>n/N ≤ 0,05</b>) yerine koyup koymamak sonucu pek değiştirmez; hipergeometrik yerine binom kullanılabilir.</p><p>Koli örneğinde n/N = 5/400 = 0,0125: binomla P(kabul) = 0,95⁵ = 0,7738; hipergeometrikle 0,7728. Fark yalnızca 0,001!</p>',
+        en: '<p>If the sample is a small fraction of the population (often <b>n/N ≤ 0.05</b>), replacement has little effect and a binomial approximation may be used.</p><p>For the box, n/N = 5/400 = 0.0125. The binomial approximation gives P(accept) = 0.95⁵ = 0.7738, versus 0.7728 under the hypergeometric model: a difference of about 0.001.</p>',
         v: function () {
           var h = [0, 1, 2, 3].map(function (x) { return M.hyper(x, 400, 20, 5); }), b = [0, 1, 2, 3].map(function (x) { return M.binom(x, 5, 0.05); }), s = '', ys = V.sc(0, 0.8, 220, 20);
           s += V.axes({}, 46, 520, 220, 20, 0.8, function (v) { return nf(v, 1); }, 4);

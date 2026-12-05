@@ -245,7 +245,7 @@ test('C2 (12) kaynak ve iddia kimlikleri (sid/pid/cid) korunur; durum unverified
 test('C3 kurgusal kaynakça notu ve gerçek kaynakça sözleşmesi', () => {
   assert.ok(/kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler/.test(ink));
   assert.ok(/fictional data you were given; these sources only support the concepts/.test(ink));
-  assert.ok(/if \(bv\.sentetik\) bv\.soyulan = bvSoy\(out, bv\);[^\n]*\n(?:\s*var kg = kgKur\(out, bv\);[^\n]*\n)?\s*if \(o\.n > 0\) sayiAyarla\(out, \+o\.n, plotMeta/.test(ink), 'soyma birleştirmeden önce');
+  assert.ok(/if \(bv\.sentetik\) bv\.soyulan = bvSoy\(out, bv\);[^\n]*\n(?:\s*var kg = kgKur\(out, bv\);[^\n]*\n)?(?:\s*if \(typeof tmTamamla === 'function'\) tmTamamla\(out, bv, plotMeta[^\n]*\n)?(?:\s*if \(typeof gpSeritProfil === 'function'\)[^\n]*\n[^\n]*\n)?\s*if \(o\.n > 0\) sayiAyarla\(out, \+o\.n, plotMeta/.test(ink), 'soyma birleştirmeden önce');
   assert.ok(/USER DATA/.test(srv), 'sunucu istem kuralı');
 });
 
@@ -266,7 +266,7 @@ test('D1 (10) 200–1000 harflik talimat kesilmez; sayaç ve sınır iki yanda 1
 test('D2 sunucu contentCount sınırlı ve yeni model çağrısı yok', () => {
   assert.ok(/const nc = Number\.isInteger\(Number\(body\?\.contentCount\)\)[^\n]+<= n - 2 \? Number\(body\.contentCount\) : n - 2;/.test(srv));
   assert.ok(/Write \$\{nc\} content slides/.test(srv));
-  assert.equal((ink.match(/contentCount: icerikKapasite\(o\.n, [01]\)/g) || []).length >= 2, true);
+  assert.equal((ink.match(/contentCount: icerikKapasite\(o\.n, (?:[01]|kaynakcaYeri\(o\.not\))\)/g) || []).length >= 2, true);      /* #81: web yolunda kaynakça yeri sentetik notta 0 (tests/sunum-81-sayim.js) */
   const blok = BV; assert.ok(!/\bfn\(|fetch|XMLHttpRequest|invoke|\.rpc\(|\.from\(|localStorage|setTimeout/.test(blok + SA.slice(SA.indexOf('  var icerikKapasite'))));
 });
 

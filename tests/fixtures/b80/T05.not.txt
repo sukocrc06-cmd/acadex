@@ -1,0 +1,11 @@
+Bir devlet hastanesinde 2020–2024 acil servis bekleme süresi analizi
+---
+Tablo (örnek/sentetik veri; gerçek hastane verisi değildir):
+| Yıl | Başvuru | Ort. bekleme (dk) |
+|---|---|---|
+| 2020 | 148.200 | 41,5 |
+| 2021 | 163.950 | 47,2 |
+| 2022 | 171.400 | 44,8 |
+| 2023 | 182.075 | 39,6 |
+| 2024 | 190.310 | 36,1 |
+Veriyi tablo olarak göster. Başvuru artışını iki ayrı değer olarak hesapla: 2020→2024 toplam yüzde değişim ve yıllık bileşik büyüme oranı; iki formülü de göster. Başvuru sayısını bir grafikte, bekleme süresini ayrı bir grafikte göster (aynı eksende değil).

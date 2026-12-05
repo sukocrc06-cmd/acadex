@@ -1,0 +1,2286 @@
+{
+  "id": "mx78ad7fe4xl",
+  "dbId": "72b0b509-ee1d-4f7d-a0fa-5c90cf5848ed",
+  "title": "Language‑Learning App Funnel Performance",
+  "slides": [
+    {
+      "id": "mx78awxmf6g3",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Introduce yourself and state the topic in one sentence: “Language‑Learning App Funnel Performance”. Tell the audience what they will know by the end. The flow is: Introduction: Monthly Active Users and Paid Conversion, Why Conversion Metrics Matter for Language-Learning Apps, Funnel Table: Synthetic Example Data (Jan-Mar 2025), Visitor-to-Paid Conversion Analysis. Mention that you have left time for questions at the end.",
+      "els": [
+        {
+          "id": "mx78awxmwqzc",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 150,
+          "text": "Language‑Learning App Funnel Performance",
+          "size": 60,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awxmwsec",
+          "type": "mark",
+          "x": 80,
+          "y": 300,
+          "w": 300,
+          "h": 22,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awxm5owu",
+          "type": "t",
+          "x": 80,
+          "y": 340,
+          "w": 800,
+          "h": 40,
+          "text": "December 2026",
+          "size": 22,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax19negh",
+          "type": "t",
+          "x": 80,
+          "y": 492,
+          "w": 800,
+          "h": 26,
+          "text": "Synthetic data scenario · not real company or customer data",
+          "size": 15,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ],
+      "imgq": {
+        "q": "mobile phone displaying language‑learning app dashboard",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "mobile phone displaying language‑learning app dashboard",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78ax17zqc8",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Walk through the flow in one breath: Introduction: Monthly Active Users and Paid Conversion, Why Conversion Metrics Matter for Language-Learning Apps, Funnel Table: Synthetic Example Data (Jan-Mar 2025), Visitor-to-Paid Conversion Analysis and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+      "els": [
+        {
+          "id": "mx78ax17zp12",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Agenda",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax170d5s",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17e3kd",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 64,
+          "h": 99,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax172ujt",
+          "type": "t",
+          "x": 144,
+          "y": 164,
+          "w": 321,
+          "h": 95,
+          "text": "Introduction: Monthly Active Users and Paid Conversion",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17f0f5",
+          "type": "rect",
+          "x": 70,
+          "y": 264,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax17ve3t",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 64,
+          "h": 99,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax170lke",
+          "type": "t",
+          "x": 144,
+          "y": 277,
+          "w": 321,
+          "h": 95,
+          "text": "Why Conversion Metrics Matter for Language-Learning Apps",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17cpxq",
+          "type": "rect",
+          "x": 70,
+          "y": 377,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax171quw",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 64,
+          "h": 99,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17oi8c",
+          "type": "t",
+          "x": 144,
+          "y": 390,
+          "w": 321,
+          "h": 95,
+          "text": "Funnel Table: Synthetic Example Data (Jan-Mar 2025)",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17ya3a",
+          "type": "h",
+          "x": 495,
+          "y": 160,
+          "w": 64,
+          "h": 99,
+          "text": "04",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17g4up",
+          "type": "t",
+          "x": 569,
+          "y": 164,
+          "w": 321,
+          "h": 95,
+          "text": "Visitor-to-Paid Conversion Analysis",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17gnqd",
+          "type": "rect",
+          "x": 495,
+          "y": 264,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax1778l8",
+          "type": "h",
+          "x": 495,
+          "y": 273,
+          "w": 64,
+          "h": 99,
+          "text": "05",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17d6wr",
+          "type": "t",
+          "x": 569,
+          "y": 277,
+          "w": 321,
+          "h": 95,
+          "text": "Key Trends in Sign-ups and Paid Subscriptions (sign‑ups)",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17htqj",
+          "type": "rect",
+          "x": 495,
+          "y": 377,
+          "w": 395,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax172gr9",
+          "type": "h",
+          "x": 495,
+          "y": 386,
+          "w": 64,
+          "h": 99,
+          "text": "06",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax179946",
+          "type": "t",
+          "x": 569,
+          "y": 390,
+          "w": 321,
+          "h": 95,
+          "text": "Conclusion: Investor Takeaways",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        }
+      ],
+      "v": 10
+    },
+    {
+      "id": "mx78awxna5jf",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "We start by framing the funnel as a classic SaaS metric set that investors use to assess scalability. The synthetic data mimics a real‑world app, letting us calculate conversion rates without exposing any proprietary numbers. Next, we explain why these metrics matter for a language‑learning platform.",
+      "els": [
+        {
+          "id": "mx78awxnh7ct",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Introduction: Monthly Active Users and Paid Conversion",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awxn08f7",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awxn1d7y",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78awxnzdlw",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Context",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78awxn2fea",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78awxnkz5g",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Investors track how many visitors become paying subscribers to gauge growth potential.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1r2rmjvcdjq8l",
+              "text": "Context: Investors track how many visitors become paying subscribers to gauge growth potential.",
+              "h": "lhlgzadf7590",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "ntjmabdk1wbl",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78awxnz8g6",
+          "type": "rect",
+          "x": 353,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78awxna5xs",
+          "type": "t",
+          "x": 353,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Scope",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78awxnxdlh",
+          "type": "rect",
+          "x": 353,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78awxnmjtg",
+          "type": "t",
+          "x": 353,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "The synthetic funnel covers three months of 2025, showing visitors, sign-ups and paid users.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "The synthetic funnel covers three months of 2025, showing visitors, sign-ups and paid users."
+          ],
+          "why": {
+            "The synthetic funnel covers three months of 2025, showing visitors, sign-ups and paid users.": "source lacks 3‑month scope"
+          },
+          "iddia": [
+            {
+              "cid": "cim0v7crfkhlq",
+              "text": "Scope: The synthetic funnel covers three months of 2025, showing visitors, sign-ups and paid users.",
+              "h": "1hbeja71s08rgr",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "9t9gndpakw9d",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78awxnlhxk",
+          "type": "rect",
+          "x": 636,
+          "y": 164,
+          "w": 253,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78awxn6pgw",
+          "type": "t",
+          "x": 636,
+          "y": 184,
+          "w": 253,
+          "h": 66,
+          "text": "Purpose",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78awxnnvfw",
+          "type": "rect",
+          "x": 636,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78awxnnopv",
+          "type": "t",
+          "x": 636,
+          "y": 274,
+          "w": 253,
+          "h": 214,
+          "text": "Demonstrate conversion efficiency and identify where optimisation can add value.",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c4lj6du14hidg",
+              "text": "Purpose: Demonstrate conversion efficiency and identify where optimisation can add value.",
+              "h": "1pc14fe1bilhee",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "ryrqnjzd0hoh",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 7,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78awzb2qb4",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Investors care about the link between traffic and revenue. Sources show that a modest 12% paid conversion from active users is typical, so our funnel’s performance can be judged against that benchmark. The next slide presents the raw synthetic data.",
+      "els": [
+        {
+          "id": "mx78awzbt07c",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Why Conversion Metrics Matter for Language-Learning Apps",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awzbsr7b",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awzb4c2t",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78awzbz0tj",
+          "type": "rect",
+          "x": 70,
+          "y": 156,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78awzb9e83",
+          "type": "icon",
+          "x": 98,
+          "y": 189,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "money"
+        },
+        {
+          "id": "mx78awzb34mt",
+          "type": "t",
+          "x": 150,
+          "y": 170,
+          "w": 724,
+          "h": 74,
+          "text": "Revenue relevance: Paid subscribers drive recurring revenue, the core of subscription-based models.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cmeml1i1hemp5e",
+              "text": "Revenue relevance: Paid subscribers drive recurring revenue, the core of subscription-based models.",
+              "h": "147fq6unmyk6e",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "maxq491iqai6r",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78awzbv1m4",
+          "type": "rect",
+          "x": 70,
+          "y": 268,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78awzbua7y",
+          "type": "rect",
+          "x": 70,
+          "y": 268,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78awzbw3uu",
+          "type": "icon",
+          "x": 98,
+          "y": 301,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "factory"
+        },
+        {
+          "id": "mx78awzbenra",
+          "type": "t",
+          "x": 150,
+          "y": 282,
+          "w": 724,
+          "h": 74,
+          "text": "Benchmark comparison: Industry sources cite 5–20% paid conversion from active users (median 12%) for SaaS products.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1xvm4c8314ym4",
+              "text": "Benchmark comparison: Industry sources cite 5–20% paid conversion from active users (median 12%) for SaaS products.",
+              "h": "57sda943a9vp",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1d154mj75rgw9",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78awzb2pcw",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 820,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#EEF3FF"
+        },
+        {
+          "id": "mx78awzbilua",
+          "type": "rect",
+          "x": 70,
+          "y": 380,
+          "w": 8,
+          "h": 100,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78awzbgk1s",
+          "type": "icon",
+          "x": 98,
+          "y": 413,
+          "w": 34,
+          "h": 34,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "trend"
+        },
+        {
+          "id": "mx78awzbkjr2",
+          "type": "t",
+          "x": 150,
+          "y": 394,
+          "w": 724,
+          "h": 74,
+          "text": "Growth leverage: Small lifts in each funnel stage compound into large overall gains, as highlighted by conversion-rate studies.",
+          "size": 25,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c158fy9v14c784t",
+              "text": "Growth leverage: Small lifts in each funnel stage compound into large overall gains, as highlighted by conversion-rate studies.",
+              "h": "113rwlx1fc602n",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1j2f7q91dl5znr",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ax19da2r",
+          "type": "t",
+          "x": 70,
+          "y": 480,
+          "w": 820,
+          "h": 38,
+          "text": "conversion = Paid ÷ Visitors × 100 · Jan 2025: 0.60% · Feb 2025: 0.67% · Mar 2025: 0.71% (computed from your data)",
+          "size": 13,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "gv": "formul"
+        }
+      ],
+      "v": 5,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78awzcfi8p",
+      "lay": "table",
+      "bg": "clear",
+      "notes": "The table shows the three‑month snapshot we will analyse. Visitors represent unique monthly users, sign‑ups are new registrations, and paid are subscribers at month‑end. With this baseline we can compute conversion rates and spot trends. We now turn to the visitor‑to‑paid conversion percentages.",
+      "els": [
+        {
+          "id": "mx78awzcnqic",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Funnel Table: Synthetic Example Data (Jan-Mar 2025)",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awzcu47i",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78awzcvgmt",
+          "type": "table",
+          "x": 70,
+          "y": 150,
+          "w": 820,
+          "h": 340,
+          "text": "",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "table": {
+            "headers": [
+              "Month",
+              "Visitors",
+              "Sign‑ups",
+              "Paid"
+            ],
+            "rows": [
+              [
+                "Jan 2025",
+                "1,204,500",
+                "96,360",
+                "7,230"
+              ],
+              [
+                "Feb 2025",
+                "1,187,900",
+                "99,780",
+                "7,985"
+              ],
+              [
+                "Mar 2025",
+                "1,262,300",
+                "108,560",
+                "8,940"
+              ]
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "ck2jzqyl2c9kc",
+              "text": "Jan 2025 · 1,204,500 · 96,360 · 7,230",
+              "h": "pdnr081hnwevg",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1j1ml4c4u9jqu",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            },
+            {
+              "cid": "c1d31srq55cwqk",
+              "text": "Feb 2025 · 1,187,900 · 99,780 · 7,985",
+              "h": "1sdnpimeo7894",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1i3yqe21ioyrr2",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            },
+            {
+              "cid": "cj0tvjc1ty48ds",
+              "text": "Mar 2025 · 1,262,300 · 108,560 · 8,940",
+              "h": "r3kg92a49q6i",
+              "tur": "tablo",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "vt8cfx5efs53",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mx78ax02ohjr",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "The upward trend indicates improving monetisation of traffic, though the rates remain well below the 5–20 % industry range for active‑user‑to‑paid conversion. Next we visualise sign‑up and paid trends together.",
+      "els": [
+        {
+          "id": "mx78ax028ij1",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Visitor-to-Paid Conversion Analysis",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax02iqf9",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax025u0o",
+          "type": "rect",
+          "x": 70,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax02si3y",
+          "type": "h",
+          "x": 88,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "01",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax020km6",
+          "type": "t",
+          "x": 88,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "0.60% — Jan 2025 conversion",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "0.60% — Jan 2025 conversion"
+          ],
+          "why": {
+            "0.60% — Jan 2025 conversion": "source gives 0.2–0.8% range, not 0.60%"
+          },
+          "iddia": [
+            {
+              "cid": "cut0un914vf905",
+              "text": "0.60% — Jan 2025 conversion",
+              "h": "kjv3vc1e3f3ca",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "d4gkysn1b6uu",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ax027owo",
+          "type": "rect",
+          "x": 350,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78ax026cp2",
+          "type": "h",
+          "x": 368,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "02",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax02k2hw",
+          "type": "t",
+          "x": 368,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "0.67% — Feb 2025 conversion",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "0.67% — Feb 2025 conversion"
+          ],
+          "why": {
+            "0.67% — Feb 2025 conversion": "source gives 0.2–0.8% range, not 0.67%"
+          },
+          "iddia": [
+            {
+              "cid": "cerspt1zqt5q5",
+              "text": "0.67% — Feb 2025 conversion",
+              "h": "1nvftabuz8gn9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1xxnb506drlsw",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ax025vk1",
+          "type": "rect",
+          "x": 630,
+          "y": 170,
+          "w": 260,
+          "h": 280,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78ax0200bx",
+          "type": "h",
+          "x": 648,
+          "y": 184,
+          "w": 80,
+          "h": 50,
+          "text": "03",
+          "size": 34,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax02k530",
+          "type": "t",
+          "x": 648,
+          "y": 244,
+          "w": 224,
+          "h": 192,
+          "text": "0.71% — Mar 2025 conversion",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "0.71% — Mar 2025 conversion"
+          ],
+          "why": {
+            "0.71% — Mar 2025 conversion": "source gives 0.2–0.8% range, not 0.71%"
+          },
+          "iddia": [
+            {
+              "cid": "ctsidkg138bnfg",
+              "text": "0.71% — Mar 2025 conversion",
+              "h": "1pev6d7139kf2r",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1epptzc1f7h5zg",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 1,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78ax0aul89",
+      "lay": "chart",
+      "bg": "clear",
+      "notes": "The bar chart visualises the rise in sign‑ups, while the bullets highlight that paid subscriptions grew faster, reinforcing the conversion improvement seen earlier. Finally, we summarise the strategic implications for investors.",
+      "els": [
+        {
+          "id": "mx78ax0avn3h",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Key Trends in Sign-ups and Paid Subscriptions (sign‑ups)",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax0a9b4t",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax0aelja",
+          "type": "chart",
+          "x": 90,
+          "y": 146,
+          "w": 780,
+          "h": 316,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "chart": {
+            "type": "bar",
+            "labels": [
+              "Jan 2025",
+              "Feb 2025",
+              "Mar 2025"
+            ],
+            "data": [
+              96360,
+              99780,
+              108560
+            ],
+            "unit": "sign‑ups",
+            "kaynak": "kullanici",
+            "series": [
+              {
+                "ad": "Sign-ups",
+                "birim": "",
+                "data": [
+                  96360,
+                  99780,
+                  108560
+                ]
+              },
+              {
+                "ad": "Paid",
+                "birim": "",
+                "data": [
+                  7230,
+                  7985,
+                  8940
+                ]
+              }
+            ]
+          },
+          "iddia": [
+            {
+              "cid": "c1rv6t3dbdg8rf",
+              "text": "Jan 2025: 96360",
+              "h": "113fgi76vybop",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "df7cwpc1orn",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            },
+            {
+              "cid": "c7kz0v9182d6zr",
+              "text": "Feb 2025: 99780",
+              "h": "1q03bma1hcgh3a",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1mlm1e9119ix9t",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            },
+            {
+              "cid": "c1v2g7051rxaz8h",
+              "text": "Mar 2025: 108560",
+              "h": "l0c5o4dsnqm4",
+              "tur": "grafik",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kullanici_verisi",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "1szc021xwxgk7",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ],
+          "hz": "seri"
+        },
+        {
+          "id": "mx78ax0abrd5",
+          "type": "t",
+          "x": 90,
+          "y": 470,
+          "w": 780,
+          "h": 40,
+          "text": "Sign-ups grew from 96 k to 109 k, a 13% increase over the period.",
+          "size": 18,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Sign-ups grew from 96 k to 109 k, a 13% increase over the period."
+          ],
+          "why": {
+            "Sign-ups grew from 96 k to 109 k, a 13% increase over the period.": "source does not give numbers"
+          },
+          "iddia": [
+            {
+              "cid": "czbck421455q40",
+              "text": "Sign-ups grew from 96 k to 109 k, a 13% increase over the period.",
+              "h": "fmx9t6h7220k",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "wn0bhl13ieca7",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ax1ak0yf",
+          "type": "t",
+          "x": 70,
+          "y": 20,
+          "w": 820,
+          "h": 22,
+          "text": "Synthetic data · user scenario",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "left",
+          "bold": false,
+          "gv": "sentetik"
+        }
+      ]
+    },
+    {
+      "id": "mx78ax177h3e",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "In summary, the synthetic funnel demonstrates steady improvement but also highlights a sizable gap to industry norms, suggesting upside for investors who can enhance conversion tactics. This sets the stage for deeper strategic discussions.",
+      "els": [
+        {
+          "id": "mx78ax171hzx",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Conclusion: Investor Takeaways",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax1704od",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17e5a3",
+          "type": "h",
+          "x": 70,
+          "y": 160,
+          "w": 50,
+          "h": 103,
+          "text": "01",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17m7sd",
+          "type": "t",
+          "x": 127,
+          "y": 164,
+          "w": 459,
+          "h": 95,
+          "text": "Conversion efficiency: Visitor-to-paid rate climbed to 0.71% by March 2025, showing positive monetisation momentum.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Conversion efficiency: Visitor-to-paid rate climbed to 0.71% by March 2025, showing positive monetisation momentum."
+          ],
+          "why": {
+            "Conversion efficiency: Visitor-to-paid rate climbed to 0.71% by March 2025, showing positive monetisation momentum.": "source gives 0.2–0.8% range, not 0.71%"
+          },
+          "iddia": [
+            {
+              "cid": "cd3a95m1sbe1i6",
+              "text": "Conversion efficiency: Visitor-to-paid rate climbed to 0.71% by March 2025, showing positive monetisation momentum.",
+              "h": "1u4grb014lipee",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "x7r2za1pfq0e0",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ax17zmo6",
+          "type": "rect",
+          "x": 127,
+          "y": 265,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax17ftni",
+          "type": "h",
+          "x": 70,
+          "y": 273,
+          "w": 50,
+          "h": 103,
+          "text": "02",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax1738nx",
+          "type": "t",
+          "x": 127,
+          "y": 277,
+          "w": 459,
+          "h": 95,
+          "text": "Growth potential: Paid subscriber count increased 24% while sign-ups grew 13%, indicating a strengthening funnel.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Growth potential: Paid subscriber count increased 24% while sign-ups grew 13%, indicating a strengthening funnel."
+          ],
+          "why": {
+            "Growth potential: Paid subscriber count increased 24% while sign-ups grew 13%, indicating a strengthening funnel.": "source does not give numbers"
+          },
+          "iddia": [
+            {
+              "cid": "c199c61cyw4gc0",
+              "text": "Growth potential: Paid subscriber count increased 24% while sign-ups grew 13%, indicating a strengthening funnel.",
+              "h": "8bwtrezplkaw",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "gop70u18opt5y",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ax17sgyd",
+          "type": "rect",
+          "x": 127,
+          "y": 378,
+          "w": 459,
+          "h": 2,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78ax17i3ac",
+          "type": "h",
+          "x": 70,
+          "y": 386,
+          "w": 50,
+          "h": 103,
+          "text": "03",
+          "size": 38,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17cfdf",
+          "type": "t",
+          "x": 127,
+          "y": 390,
+          "w": 459,
+          "h": 95,
+          "text": "Benchmark gap: Current paid conversion remains below typical SaaS benchmarks (5–20%), leaving room for optimisation.",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c154bxfw13lxltm",
+              "text": "Benchmark gap: Current paid conversion remains below typical SaaS benchmarks (5–20%), leaving room for optimisation.",
+              "h": "168vmrzppal2p",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "deterministik",
+                "kod": "kanit_yok",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [],
+                "metinHash": "edofxr10fz4z3",
+                "kaynakImza": "7168up3hoq9",
+                "tarih": "2026-12-03T07:26:01.074Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78ay4cjfgj",
+          "type": "img",
+          "x": 610,
+          "y": 160,
+          "w": 300,
+          "h": 200,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8bGluZSUyMGNoYXJ0JTIwY29udmVyc2lvbnxlbnwxfDB8fHwxNzk2MjgyNjM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "stock market candlestick chart on dark screen",
+          "credit": "Maxim Hopman",
+          "creditUrl": "https://unsplash.com/photos/stock-market-candlestick-chart-on-dark-screen-fiXLQXAhCfk?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78ay4ch5va",
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "fiXLQXAhCfk",
+            "sayfa": "https://unsplash.com/photos/stock-market-candlestick-chart-on-dark-screen-fiXLQXAhCfk?utm_source=acadex&utm_medium=referral",
+            "yazar": "Maxim Hopman",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 6240,
+            "h": 4160
+          }
+        },
+        {
+          "id": "mx78ay4ch5va",
+          "type": "t",
+          "x": 610,
+          "y": 364,
+          "w": 300,
+          "h": 22,
+          "text": "Photo: Maxim Hopman / Unsplash · Unsplash License",
+          "size": 12,
+          "color": "#6A7593",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "v": 2,
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "yan",
+        "skor": 0.53
+      }
+    },
+    {
+      "id": "mx78ax17m2dv",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Repeat the key messages once more in short sentences: Conversion efficiency, Growth potential, Benchmark gap. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+      "els": [
+        {
+          "id": "mx78ax17r7mg",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Thank you",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78ax17pfg5",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78ax174ktr",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Questions?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "rv-white",
+    "ad": "Beyaz",
+    "src": "reveal.js · white (MIT)",
+    "def": {
+      "id": "rv-white",
+      "ad": "Beyaz",
+      "bg": "#FFFFFF",
+      "ink": "#222222",
+      "head": "#222222",
+      "acc": "#2A76DD",
+      "accs": [
+        "#2A76DD",
+        "#1E8A55",
+        "#C88A1C",
+        "#98BDEF"
+      ],
+      "hf": "Source Sans 3",
+      "bf": "Source Sans 3",
+      "src": "reveal.js · white (MIT)",
+      "bic": {
+        "dz": "ust",
+        "kutu": "dolu",
+        "r": 4
+      }
+    },
+    "bic": {
+      "dz": "ust",
+      "kutu": "dolu",
+      "r": 4
+    },
+    "dark": false,
+    "ink": "#222222",
+    "head": "#222222",
+    "acc": "#2A76DD",
+    "hf": "Source Sans 3",
+    "bf": "Source Sans 3",
+    "soft": "#727272",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#FFFFFF",
+      "blue": "#ECF3FC",
+      "navy": "#232E3C"
+    },
+    "tint": [
+      "#DBE8F9",
+      "#D9EBE2",
+      "#F6EBD8",
+      "#EDF4FC"
+    ]
+  },
+  "temaProfil": "veri",
+  "lang": "en",
+  "kaynaklar": [
+    {
+      "sid": "wupfe6116vc02p",
+      "n": null,
+      "tur": "web",
+      "baslik": "What is a good website conversion rate for B2B SaaS?",
+      "url": "https://meetcatcher.com/knowledge-base/what-is-a-good-website-conversion-rate-for-b2b-saas",
+      "site": "meetcatcher.com",
+      "tarih": "",
+      "apa": "meetcatcher.com. (n.d.). What is a good website conversion rate for B2B SaaS?. Retrieved December 3, 2026, from https://meetcatcher.com/knowledge-base/what-is-a-good-website-conversion-rate-for-b2b-saas",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "undated",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1v0osdbm08t19"
+      },
+      "parca": [
+        {
+          "pid": "p19vrjlv9ypzy1",
+          "metin": "0.2–0.8% of all visitors end up as paying customers.\n\nConversion rate means different things at each step, so compare step by step. Typical benchmarks are 2–8% from visitor to registration (median 4.5%), 25–45% from registration to active user (median 33%) and 5–20% from active user to paid",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pyhnai21lthla4",
+          "metin": "month that gives about 450 sign-ups, 150 active users and 18 paying customers, a 0.18% overall rate, as shown in [how many registered users a SaaS funnel brings](https://meetcatcher.com/blog/how-many-registered-users-can-you-expect-in-a-saas-funnel).\n\nFocused landing pages do better than a homepage:",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1tukazp1b2oqk7",
+          "metin": "# What is a good website conversion rate for B2B SaaS?\n\n![](https://meetcatcher.com/_next/image?url=%2Ficons%2Ficon-192.png&w=64&q=75)\n\nA B2B SaaS website typically turns 2–8% of visitors into sign-ups, with a median around 4.5%. Only about 0.2–0.8% of all visitors end up as paying customers.",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "whrmgwifw26vq",
+      "n": null,
+      "tur": "web",
+      "baslik": "How Many People Use Duolingo? 58.7M Daily Users (2026)",
+      "url": "https://okara.ai/blog/how-duolingo-grew",
+      "site": "okara.ai",
+      "tarih": "2012",
+      "apa": "okara.ai. (2012). How Many People Use Duolingo? 58.7M Daily Users (2026). Retrieved December 3, 2026, from https://okara.ai/blog/how-duolingo-grew",
+      "erisim": "December 3, 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "unknown",
+        "tur": "bilinmiyor",
+        "yil": 2012,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "12b3kwg19hulr2"
+      },
+      "parca": [
+        {
+          "pid": "p1p45xc11j7brwb",
+          "metin": "in. Retention kept more of them active. Active users generated word of mouth and gave Duolingo more chances to convert subscribers. Subscription revenue paid for more product development.\n\n## 1. Duolingo made language learning free\n\nLuis von Ahn grew up in Guatemala, where access to education",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1qj0bfdzrx65",
+          "metin": "Duolingo had 58.7 million daily active users, 140.6 million monthly active users, and 12.7 million paid subscribers by Q2 2026.\n\nWhen its first iPhone app launched in 2012, it had about 300,000 active users.\n\nIts growth came from several systems built over more than a decade: free language learning,",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1eg109o1d6z85w",
+          "metin": "and goals | Learners had more reasons to return |\n| Retention | Made Current User Retention Rate a core growth metric | Small retention gains compounded across a large user base |\n| Freemium | Sold convenience and premium features while keeping lessons free | A small paid share could support a",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1dluu7gbbfrok",
+          "metin": "**$36 million in annual revenue**.\n\nBy the end of 2025, approximately **9% of monthly active users were paid subscribers**.\n\nA single-digit conversion rate can support a large subscription business when the free product reaches more than 100 million people.\n\n## 7. Organic channels supplied most",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pqktnwqqy13eo",
+          "metin": "active users, and 12.7 million paid subscribers by Q2 2026.\n\nWhen its first iPhone app launched in 2012, it had about 300,000 active users.\n\nIts growth came from several systems built over more than a decade: free language learning, mobile distribution, short lessons, streaks and leaderboards, a",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": true,
+    "talep": [
+      "tablo",
+      "table",
+      "grafik",
+      "chart",
+      "formül",
+      "formul",
+      "kurgusal",
+      "sentetik",
+      "fiction",
+      "synthetic"
+    ],
+    "donem": [],
+    "yil": [
+      2025,
+      2025,
+      2025
+    ],
+    "seri": [
+      {
+        "id": "s1",
+        "ad": "visitors",
+        "tam": "Visitors",
+        "birim": "",
+        "metrik": "Visitors",
+        "d": [
+          1204500,
+          1187900,
+          1262300
+        ],
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      },
+      {
+        "id": "s2",
+        "ad": "ups",
+        "tam": "Sign-ups",
+        "birim": "",
+        "metrik": "Sign-ups",
+        "d": [
+          96360,
+          99780,
+          108560
+        ],
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      },
+      {
+        "id": "s3",
+        "ad": "paid",
+        "tam": "Paid",
+        "birim": "",
+        "metrik": "Paid",
+        "d": [
+          7230,
+          7985,
+          8940
+        ],
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "koken": "sentetik",
+        "durum": "kullanici_girdisi",
+        "kaynak": null,
+        "bicim": "markdown"
+      }
+    ],
+    "soyulan": [
+      "Why Conversion Metrics Matter for Language-Learning Apps",
+      "Conclusion: Investor Takeaways"
+    ],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [
+      "tablo",
+      "grafik"
+    ],
+    "formul": [
+      "paid",
+      "visitors"
+    ],
+    "belirsiz": [],
+    "turev": [
+      {
+        "id": "t1",
+        "ad": "paid/visitors",
+        "tam": "Paid ÷ Visitors",
+        "birim": "",
+        "metrik": "paid/visitors",
+        "d": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "koken": "turetim",
+        "durum": "turetilmis",
+        "kaynak": null,
+        "formul": [
+          "paid",
+          "visitors"
+        ]
+      }
+    ],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [
+      {
+        "title": "SaaS sign-up rate benchmarks: track them in Klips",
+        "site": "klipfolio.com",
+        "neden": "kopya",
+        "oncelik": "normal"
+      }
+    ],
+    "deger": [
+      1204500,
+      96360,
+      7230,
+      1187900,
+      99780,
+      7985,
+      1262300,
+      108560,
+      8940,
+      100
+    ],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "hesap": [
+      {
+        "tur": "ifade",
+        "ad": "conversion",
+        "f": [
+          "conversion = Paid ÷ Visitors × 100",
+          "conversion = Paid ÷ Visitors × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "d": [
+          0.6002,
+          0.6722,
+          0.7082
+        ],
+        "girdi": [
+          "paid",
+          "visitors"
+        ],
+        "istek": 1,
+        "formulIstek": 1
+      },
+      {
+        "tur": "buyume",
+        "ad": "Visitors",
+        "f": [
+          "(Bu dönem Visitors ÷ önceki dönem − 1) × 100",
+          "(This period Visitors ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "d": [
+          null,
+          -1.3782,
+          6.2632
+        ],
+        "girdi": [
+          "visitors"
+        ],
+        "ek": {
+          "kum": 4.7987,
+          "ort": 2.4425
+        },
+        "istek": 0
+      },
+      {
+        "tur": "buyume",
+        "ad": "Sign-ups",
+        "f": [
+          "(Bu dönem Sign-ups ÷ önceki dönem − 1) × 100",
+          "(This period Sign-ups ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "d": [
+          null,
+          3.5492,
+          8.7994
+        ],
+        "girdi": [
+          "ups"
+        ],
+        "ek": {
+          "kum": 12.6609,
+          "ort": 6.1743
+        },
+        "istek": 0
+      },
+      {
+        "tur": "buyume",
+        "ad": "Paid",
+        "f": [
+          "(Bu dönem Paid ÷ önceki dönem − 1) × 100",
+          "(This period Paid ÷ previous period − 1) × 100"
+        ],
+        "birim": "%",
+        "donem": [
+          "Jan 2025",
+          "Feb 2025",
+          "Mar 2025"
+        ],
+        "d": [
+          null,
+          10.4426,
+          11.9599
+        ],
+        "girdi": [
+          "paid"
+        ],
+        "ek": {
+          "kum": 23.6515,
+          "ort": 11.2013
+        },
+        "istek": 0
+      }
+    ],
+    "mkimlik": {
+      "nit": [],
+      "ad": []
+    }
+  },
+  "quality": {
+    "score": 87,
+    "issues": [
+      "slide_count_mismatch",
+      "repeated_facts"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 2,
+    "istek": 10,
+    "tam": 1,
+    "uret": [
+      "mx78awxmf6g3",
+      "mx78ax17zqc8",
+      "mx78awxna5jf",
+      "mx78awzb2qb4",
+      "mx78awzcfi8p",
+      "mx78ax02ohjr",
+      "mx78ax0aul89",
+      "mx78ax177h3e",
+      "mx78ax17m2dv"
+    ]
+  },
+  "updated": 1796282761582,
+  "qualityKey": "9|cover:Language‑Learning App Funnel Performance:424|list:Agenda:380|list:Introduction: Monthly Active Users and Paid Conversion:301|list:Why Conversion Metrics Matter for Language-Learning Apps:249|table:Funnel Table: Synthetic Example Data (Jan-Mar 2025):296|list:Visitor-to-Paid Conversion Analysis:210|chart:Key Trends in Sign-ups and Paid Subscriptions (sign‑ups):228|list:Conclusion: Investor Takeaways:239|end:Thank you:223",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:24:11.236Z",
+    "h": "c7f9c3df:7708",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        8,
+        "AI_IMAGE_IRRELEVANT",
+        "warning",
+        null
+      ]
+    ],
+    "kapsam": [
+      [
+        0,
+        "covered",
+        5
+      ],
+      [
+        1,
+        "covered",
+        7
+      ],
+      [
+        2,
+        "covered",
+        4
+      ]
+    ],
+    "profil": "veri",
+    "tok": {
+      "gir": 13921,
+      "cik": 298,
+      "dusun": 1005,
+      "top": 15224
+    },
+    "gk": {
+      "alindi": 9
+    }
+  }
+}

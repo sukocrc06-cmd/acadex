@@ -257,27 +257,31 @@
     var diger = H.filter(function (x) { return x !== hedef; }).sort(function () { return Math.random() - 0.5; }).slice(0, 2), secenek = [hedef].concat(diger).sort(function () { return Math.random() - 0.5; });
     o.kok.innerHTML = ust + '<main class="ka-sahne kk-soru"><p class="kk-soru-no">Soru ' + (i + 1) + ' / 3</p><h2 class="kk-soru-s"><button type="button" class="ko-dinle" data-ksor aria-label="Soruyu dinle">' + C.simge('ses') + '</button>Hangisi <span lang="en">' + esc(en(hedef)) + '</span>?</h2>' +
       '<div class="ko-kartlar2">' + secenek.map(function (x) { return '<button type="button" class="ko-kart2" data-kcev="' + x + '" aria-label="' + esc(trAd(x)) + '">' + gorsel(x) + '</button>'; }).join('') + '</div><div class="km-sira" data-kmsira></div></main>';
-    var bitti = false, ilk = true, sira = o.kok.querySelector('[data-kmsira]');
-    var sor = function () { return SES.soyle('Hangisi', 'tr').then(function () { return SES.soyle(en(hedef) + '?', 'en'); }); };
+    var bitti = false, ilk = true, sira = o.kok.querySelector('[data-kmsira]'), sorNo = 0, deneme = 0, DN = W.KIDS_DINLE;
+    /* soru okunurken mikrofon kapalıdır (Acadia'nın kendi sesini cevap sanmasın); okuma bitince dinlemeye geçilir */
+    var sor = function () { var no = ++sorNo; deneme = 0; if (DN) { DN.durdur(); DN.gosterge(sira, 'gizli'); } return SES.soyle('Hangisi', 'tr').then(function () { if (no === sorNo) return SES.soyle(en(hedef) + '?', 'en'); }).then(function () { if (no === sorNo) sesle(); }); };
     function cevap(x, bt) {
       if (bitti) return;
-      if (x === hedef) { bitti = true; if (W.KIDS_DINLE) W.KIDS_DINLE.durdur(); SES.fx('dogru'); bt.classList.add('ko-dogru'); var y = ilk ? 1 : 0; SES.soyle(OVGU[i % OVGU.length], 'tr').then(function () { sorular(b, i + 1, dogruSay + y, ust); }); }
+      if (x === hedef) { bitti = true; if (DN) { DN.durdur(); DN.gosterge(sira, 'gizli'); } SES.fx('dogru'); bt.classList.add('ko-dogru'); var y = ilk ? 1 : 0; SES.soyle(OVGU[i % OVGU.length], 'tr').then(function () { sorular(b, i + 1, dogruSay + y, ust); }); }
       else { ilk = false; SES.fx('yanlis'); bt.classList.remove('ko-salla'); void bt.offsetWidth; bt.classList.add('ko-salla'); sor(); }
     }
     o.kok.querySelectorAll('[data-kcev]').forEach(function (bt) { bt.addEventListener('click', function () { cevap(bt.getAttribute('data-kcev'), bt); }); });
     o.kok.querySelector('[data-ksor]').addEventListener('click', function () { SES.fx('dokun'); sor(); });
     o.kok.querySelector('[data-kraf]').addEventListener('click', function () { bitti = true; if (W.KIDS_DINLE) W.KIDS_DINLE.durdur(); SES.sus(); o.raf(); });
     o.kok.querySelector('[data-koku]').addEventListener('click', function () { sor(); });
-    /* söyleyerek cevap: seçeneklerin İngilizcesi beklenir */
+    /* söyleyerek cevap: seçeneklerin İngilizcesi beklenir. Duyulmazsa ya da anlaşılmazsa 4 kez yeniden dinlenir; sonra soru
+       hoparlörden yeniden dinlenince mikrofon da yeniden açılır. Mikrofon çalışmıyorsa yazı kalkar, dokunarak devam edilir */
     function sesle() {
-      var DN = W.KIDS_DINLE; if (!DN || !DN.hazir() || bitti) return;
-      DN.gosterge(sira, 'dinliyor', 'Söyleyebilirsin de…');
-      DN.dinle({ kelimeler: secenek.map(en), dil: 'en', sure: 6000 }).then(function (r) {
-        if (bitti) return; DN.gosterge(sira, 'gizli');
-        if (r.durum === 'tamam') { var x = secenek.filter(function (s) { return en(s) === r.kelime; })[0]; if (x) cevap(x, o.kok.querySelector('[data-kcev="' + x + '"]')); }
+      if (!DN || !DN.hazir() || bitti || !sira.isConnected) return;
+      if (!deneme) DN.gosterge(sira, 'dinliyor', 'Söyleyebilirsin de…');
+      DN.dinle({ kelimeler: secenek.map(en), dil: 'en', sure: 6000, seviye: function (v) { var g = sira.querySelector('.kd-gos'); if (g) g.style.setProperty('--sv', v.toFixed(2)); } }).then(function (r) {
+        if (bitti || r.durum === 'iptal') return;
+        if (r.durum === 'tamam') { var x = secenek.filter(function (s) { return en(s) === r.kelime; })[0]; DN.gosterge(sira, 'gizli'); if (x) cevap(x, o.kok.querySelector('[data-kcev="' + x + '"]')); return; }
+        if ((r.durum !== 'sessiz' && r.durum !== 'yanlis') || ++deneme >= 4) return DN.gosterge(sira, 'gizli');
+        DN.gosterge(sira, 'dinliyor', r.durum === 'sessiz' ? 'Duyamadım, bir daha söyle…' : (r.metin ? '“' + r.metin + '”? ' : '') + 'Bir daha söyle…'); sesle();
       });
     }
-    sor().then(sesle);
+    sor();
   }
   function bitir(b, dogru, ust) {
     var o = S, il = o.il(); il.kitap = il.kitap || {}; il.kitap[b.id] = Date.now(); o.kaydet(il);

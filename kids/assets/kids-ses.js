@@ -81,6 +81,7 @@
     if (LISTE) eksik[k] = 1;
     return tts();
   }
+  var konusmaNo = 0;
   function tarayici(metin, dil, ek) {
     return new Promise(function (bitti) {
       if (!acik || !W.speechSynthesis || !W.SpeechSynthesisUtterance) return bitti(false);
@@ -91,8 +92,11 @@
         var u = new W.SpeechSynthesisUtterance(metin); if (v) u.voice = v; u.lang = v ? v.lang : (dil === 'tr' ? 'tr-TR' : 'en-GB');
         u.rate = ek && ek.hiz ? ek.hiz : dil === 'tr' ? 0.95 : 0.85; u.pitch = ek && ek.perde ? ek.perde : 1.1;
         if (ek && ek.sinir) u.onboundary = function (e) { if (e.name === 'word' || e.name === undefined) try { ek.sinir(e.charIndex); } catch (x) { } };
-        var son = false, kapat = function () { if (!son) { son = true; bitti(true); } };
-        u.onend = kapat; u.onerror = kapat; setTimeout(kapat, 900 + metin.length * 110);
+        /* süre yalnız onend hiç gelmezse takılmamak için. Cihaz sesi geç başlayabilir: söz sürerken "bitti" denirse mikrofon açılır ve
+           kelime yarıda kesilirdi (Söyle durağı). Bu yüzden ses sürdükçe beklenir, tavana kadar */
+        var son = false, no = ++konusmaNo, tavan = Date.now() + 5000 + metin.length * 260, kapat = function () { if (!son) { son = true; bitti(true); } };
+        var bak = function () { if (son) return; var S = W.speechSynthesis; if (no === konusmaNo && (S.speaking || S.pending) && Date.now() < tavan) return setTimeout(bak, 150); kapat(); };
+        u.onend = kapat; u.onerror = kapat; setTimeout(bak, 900 + metin.length * 110);
         W.speechSynthesis.speak(u);
       } catch (e) { bitti(false); }
     });

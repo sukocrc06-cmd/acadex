@@ -1,0 +1,2515 @@
+{
+  "id": "mx78em809ea3",
+  "dbId": "59aea4d2-4495-4190-9870-bbd910287a5b",
+  "title": "Ortaokulda Deprem Anında ve Sonrasında Güvenli Davranış Adımları",
+  "slides": [
+    {
+      "id": "mx78f8vjmywa",
+      "lay": "cover",
+      "bg": "navy",
+      "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Ortaokulda Deprem Anında ve Sonrasında Güvenli Davranış Adımları”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Deprem Anında Adım Adım Süreç, Sınıf İçinde Tatbikat Planı, Öz Değerlendirme Listesi, İlk Yardım Önlemleri. Sorular için sona zaman ayırdığını belirt.",
+      "els": [
+        {
+          "id": "mx78f9q17gj2",
+          "type": "img",
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 540,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "src": "https://images.unsplash.com/photo-1573894997713-de07a124df43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTA3NDcyfDB8MXxzZWFyY2h8MXx8bWlkZGxlJTIwc2Nob29sJTIwY2xhc3Nyb29tJTIwZWFydGhxdWFrZSUyMGRyaWxsJTIwc3R1ZGVudHN8ZW58MXwwfHx8MTc5NjI4MjgzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+          "alt": "girls sitting in a classroom with eyes closed",
+          "credit": "Yogendra Singh",
+          "creditUrl": "https://unsplash.com/photos/girls-sitting-in-a-classroom-with-eyes-closed-YC-QW8xmHKI?utm_source=acadex&utm_medium=referral",
+          "creditId": "mx78f9q1ig4i",
+          "kap": 1,
+          "oran": 1.5,
+          "kaynak": {
+            "saglayici": "Unsplash",
+            "id": "YC-QW8xmHKI",
+            "sayfa": "https://unsplash.com/photos/girls-sitting-in-a-classroom-with-eyes-closed-YC-QW8xmHKI?utm_source=acadex&utm_medium=referral",
+            "yazar": "Yogendra Singh",
+            "lisans": "Unsplash License",
+            "lisansUrl": "https://unsplash.com/license",
+            "w": 6000,
+            "h": 4000
+          }
+        },
+        {
+          "id": "mx78f9q19uz9",
+          "type": "rect",
+          "x": 56,
+          "y": 128,
+          "w": 700,
+          "h": 286,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B1220D9",
+          "dz": 1
+        },
+        {
+          "id": "mx78f9q1hjmy",
+          "type": "rect",
+          "x": 596,
+          "y": 508,
+          "w": 348,
+          "h": 26,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#0B122099",
+          "dz": 1
+        },
+        {
+          "id": "mx78f8vj2s8t",
+          "type": "h",
+          "x": 84,
+          "y": 156,
+          "w": 640,
+          "h": 150,
+          "text": "Ortaokulda Deprem Anında ve Sonrasında Güvenli Davranış Adımları",
+          "size": 40,
+          "color": "#FFFFFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8vjbhp4",
+          "type": "mark",
+          "x": 84,
+          "y": 316,
+          "w": 160,
+          "h": 14,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8vjw1z6",
+          "type": "t",
+          "x": 84,
+          "y": 346,
+          "w": 640,
+          "h": 40,
+          "text": "Aralık 2026",
+          "size": 20,
+          "color": "#D6DCEA",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f9q1ig4i",
+          "type": "t",
+          "x": 600,
+          "y": 512,
+          "w": 340,
+          "h": 18,
+          "text": "Fotoğraf: Yogendra Singh / Unsplash · Unsplash License",
+          "size": 11,
+          "color": "#FFFFFF",
+          "align": "right",
+          "bold": false
+        }
+      ],
+      "imgq": {
+        "q": "middle school classroom earthquake drill students",
+        "entity": ""
+      },
+      "gorsel": {
+        "q": "middle school classroom earthquake drill students",
+        "entity": "",
+        "durum": "hit",
+        "yuva": "tam",
+        "skor": 0.46
+      }
+    },
+    {
+      "id": "mx78f8vkiyqw",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Öğretmen \"Deprem!\" diye bağırır ve öğrenciler Çök‑Kapan‑Tutun hareketini uygular. Bu hareket, başı koruyarak düşen eşyaların etkisini azaltır. Öğrenciler güvenli bir nesnenin yanına geçerek tutunur. Sarsıntı sırasında dışarı koşmamak, CDC’nin önerdiği güvenli davranıştır. Şimdi sınıf içinde nasıl tatbikat yapılacağını görelim.",
+      "els": [
+        {
+          "id": "mx78f8vj4pn9",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Deprem Anında Adım Adım Süreç",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8vj922l",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8vjc5ci",
+          "type": "rect",
+          "x": 70,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78f8vjjzds",
+          "type": "t",
+          "x": 70,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Adım 1",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78f8vjshrt",
+          "type": "rect",
+          "x": 70,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8vk2wt5",
+          "type": "t",
+          "x": 70,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Öğretmen \"Deprem!\" diye bağırır veya anons yapar (Okulda Deprem Anı Uygulaması – src 1).",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c130lhjs1r98ic6",
+              "text": "Adım 1: Öğretmen \"Deprem!\" diye bağırır veya anons yapar (Okulda Deprem Anı Uygulaması – src 1).",
+              "h": "zir3i215lvjcs",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wxrv6dn1rqnjmn",
+                  "pid": "ps86w1f15c7ka9",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wxrv6dn1rqnjmn",
+                    "pid": "ps86w1f15c7ka9"
+                  }
+                ],
+                "metinHash": "1ia8xn1yr6mob",
+                "kaynakImza": "idslhv1ebu59",
+                "tarih": "2026-12-03T07:29:03.212Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8vkgxp9",
+          "type": "rect",
+          "x": 282,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78f8vklmcv",
+          "type": "t",
+          "x": 282,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Adım 2",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78f8vkebg2",
+          "type": "rect",
+          "x": 282,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8vkqtah",
+          "type": "t",
+          "x": 282,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Öğrenciler Çök-Kapan-Tutun hareketiyle yere çöker, başlarını korur (Okulda Deprem Anı Uygulaması – src 1).",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cgqxof81ky8pb2",
+              "text": "Adım 2: Öğrenciler Çök-Kapan-Tutun hareketiyle yere çöker, başlarını korur (Okulda Deprem Anı Uygulaması – src 1).",
+              "h": "nuc6996x6a13",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wxrv6dn1rqnjmn",
+                  "pid": "ppn48z3tbiafx",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wxrv6dn1rqnjmn",
+                    "pid": "ppn48z3tbiafx"
+                  }
+                ],
+                "metinHash": "146exhw1pbra3a",
+                "kaynakImza": "p6ftdo6bewi2",
+                "tarih": "2026-12-03T07:29:03.212Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8vkw7yk",
+          "type": "rect",
+          "x": 494,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78f8vkgp3n",
+          "type": "t",
+          "x": 494,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Adım 3",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78f8vkvjl6",
+          "type": "rect",
+          "x": 494,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8vk4lfe",
+          "type": "t",
+          "x": 494,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Güvenli bir nesnenin yanına (ör. sıranın kenarı) geçerek tutunur (Okulda Deprem Anı Uygulaması – src 1).",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1xjzbilnarcyf",
+              "text": "Adım 3: Güvenli bir nesnenin yanına (ör. sıranın kenarı) geçerek tutunur (Okulda Deprem Anı Uygulaması – src 1).",
+              "h": "qx3nfi15u8m7c",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wxrv6dn1rqnjmn",
+                  "pid": "prvmk6c1jksw68",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1pzno2aapkvw8",
+                  "pid": "p1mzop161rtvzoy",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wxrv6dn1rqnjmn",
+                    "pid": "prvmk6c1jksw68"
+                  },
+                  {
+                    "sid": "w1pzno2aapkvw8",
+                    "pid": "p1mzop161rtvzoy"
+                  }
+                ],
+                "metinHash": "1mceibv1g2vz2l",
+                "kaynakImza": "4nev517oksxr",
+                "tarih": "2026-12-03T07:29:03.213Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8vkld69",
+          "type": "rect",
+          "x": 706,
+          "y": 164,
+          "w": 182,
+          "h": 5,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#2F6BFF"
+        },
+        {
+          "id": "mx78f8vkoi07",
+          "type": "t",
+          "x": 706,
+          "y": 184,
+          "w": 182,
+          "h": 66,
+          "text": "Adım 4",
+          "size": 20,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": true
+        },
+        {
+          "id": "mx78f8vkt46t",
+          "type": "rect",
+          "x": 706,
+          "y": 258,
+          "w": 44,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8vkmk7v",
+          "type": "t",
+          "x": 706,
+          "y": 274,
+          "w": 182,
+          "h": 214,
+          "text": "Sarsıntı durduğunda öğretmenin talimatını bekler, panik yapmaz (CDC – src 4). [1, 4]",
+          "size": 17,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "warn": [
+            "Sarsıntı durduğunda öğretmenin talimatını bekler, panik yapmaz (CDC – src 4). [1, 4]"
+          ],
+          "why": {
+            "Sarsıntı durduğunda öğretmenin talimatını bekler, panik yapmaz (CDC – src 4). [1, 4]": "Bekleme belirtilmedi"
+          },
+          "iddia": [
+            {
+              "cid": "c1kzjvw1msz0q",
+              "text": "Adım 4: Sarsıntı durduğunda öğretmenin talimatını bekler, panik yapmaz (CDC – src 4).",
+              "h": "l1j1zy1o1acwu",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wxrv6dn1rqnjmn",
+                  "pid": "ps86w1f15c7ka9",
+                  "rol": "baglam"
+                },
+                {
+                  "sid": "w1pzno2aapkvw8",
+                  "pid": "p9pyw5n14kj213",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wxrv6dn1rqnjmn",
+                    "pid": "ps86w1f15c7ka9"
+                  },
+                  {
+                    "sid": "w1pzno2aapkvw8",
+                    "pid": "p9pyw5n14kj213"
+                  }
+                ],
+                "metinHash": "1tv4hst1sv569b",
+                "kaynakImza": "1laxmwh1dzqow1",
+                "tarih": "2026-12-03T07:29:03.214Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 7,
+      "guvW": [
+        {
+          "yer": "not",
+          "metin": "Bu hareket, başı koruyarak düşen eşyaların etkisini azaltır.",
+          "why": "Kaynakta baş koruma yok"
+        },
+        {
+          "yer": "not",
+          "metin": "Öğrenciler güvenli bir nesnenin yanına geçerek tutunur.",
+          "why": "Kaynakta nesneye geçme yok"
+        },
+        {
+          "yer": "not",
+          "metin": "Sarsıntı sırasında dışarı koşmamak, CDC’nin önerdiği güvenli davranıştır.",
+          "why": "CDC önerisi yok"
+        },
+        {
+          "yer": "not",
+          "metin": "Şimdi sınıf içinde nasıl tatbikat yapılacağını görelim.",
+          "why": "Kaynakta cümle yok"
+        }
+      ],
+      "src": [
+        "wxrv6dn1rqnjmn",
+        "w1pzno2aapkvw8"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78f8x3vivs",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Tatbikat planı, risk değerlendirmesiyle bütünleşir ve her altı ayda bir gözden geçirilir. Öğrencilerin gözlemleri, bir sonraki tatbikatın daha etkili olmasını sağlar. Laboratuvar deneylerinde kimyasallar kilitli dolapta tutulur ve koruyucu gözlük-önlük kullanılır. Bu önlem, kimyasal tahriş riskini azaltır. Şimdi kendi davranışlarımızı nasıl değerlendirebileceğimize bakalım.",
+      "els": [
+        {
+          "id": "mx78f8x3l4sm",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Sınıf İçinde Tatbikat Planı",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8x3im0n",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8x3rupq",
+          "type": "rect",
+          "x": 70,
+          "y": 158,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8x3api7",
+          "type": "icon",
+          "x": 88,
+          "y": 176,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "alert"
+        },
+        {
+          "id": "mx78f8x362l8",
+          "type": "t",
+          "x": 140,
+          "y": 176,
+          "w": 314,
+          "h": 126,
+          "text": "Adım 1: Tatbikat öncesi öğretmen, sınıfa uygulama sürecini kısa bir açıklama ile tanıtır (Okul Risk Değerlendirmesi – src 5).",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1m735zh1tgux7z",
+              "text": "Adım 1: Tatbikat öncesi öğretmen, sınıfa uygulama sürecini kısa bir açıklama ile tanıtır (Okul Risk Değerlendirmesi – src 5).",
+              "h": "rwmdhmsxil0y",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "pf8plp21at9ep0",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "pf8plp21at9ep0"
+                  }
+                ],
+                "metinHash": "9pydl4178qhe6",
+                "kaynakImza": "mf7ylmdyixi4",
+                "tarih": "2026-12-03T07:29:03.215Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8x376sk",
+          "type": "rect",
+          "x": 490,
+          "y": 158,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78f8x37gjy",
+          "type": "icon",
+          "x": 508,
+          "y": 176,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "activity"
+        },
+        {
+          "id": "mx78f8x3d0k0",
+          "type": "t",
+          "x": 560,
+          "y": 176,
+          "w": 314,
+          "h": 126,
+          "text": "Adım 2: Çök-Kapan-Tutun uygulaması sınıfta gerçek zamanlı olarak yapılır, ardından öğretmen gözlem yapar (Okul Risk Değerlendirmesi – src 5).",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c183qb8drmk6d3",
+              "text": "Adım 2: Çök-Kapan-Tutun uygulaması sınıfta gerçek zamanlı olarak yapılır, ardından öğretmen gözlem yapar (Okul Risk Değerlendirmesi – src 5).",
+              "h": "1oad9nqc0y30q",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "p4cjhqi2dyivo",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "p4cjhqi2dyivo"
+                  }
+                ],
+                "metinHash": "h4crmqyjmwx0",
+                "kaynakImza": "w601sg147vy18",
+                "tarih": "2026-12-03T07:29:03.215Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8x3vk22",
+          "type": "rect",
+          "x": 70,
+          "y": 330,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78f8x3ws40",
+          "type": "icon",
+          "x": 88,
+          "y": 348,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "trending-down"
+        },
+        {
+          "id": "mx78f8x3o9fl",
+          "type": "t",
+          "x": 140,
+          "y": 348,
+          "w": 314,
+          "h": 126,
+          "text": "Adım 3: Tatbikat sonrası toplanma alanına yönlendirilir ve tahliye yolu kontrol edilir (Okul Risk Değerlendirmesi – src 5).",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "csq1sq114d5h4d",
+              "text": "Adım 3: Tatbikat sonrası toplanma alanına yönlendirilir ve tahliye yolu kontrol edilir (Okul Risk Değerlendirmesi – src 5).",
+              "h": "1yed8tp1mjed2v",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "p1b4sv081avpura",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "partially_supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Metin toplanma alanı ve tahliye planının entegrasyonundan bahsediyor.",
+                "kullanilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "p1b4sv081avpura",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "p1b4sv081avpura"
+                  }
+                ],
+                "metinHash": "1ter1qa4bp97m",
+                "kaynakImza": "1ovdx5irn1uqu",
+                "tarih": "2026-12-03T07:29:03.215Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8x3zbrh",
+          "type": "rect",
+          "x": 490,
+          "y": 330,
+          "w": 400,
+          "h": 160,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F4DDDA"
+        },
+        {
+          "id": "mx78f8x3ubqn",
+          "type": "icon",
+          "x": 508,
+          "y": 348,
+          "w": 36,
+          "h": 36,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false,
+          "icon": "shield"
+        },
+        {
+          "id": "mx78f8x3mhgp",
+          "type": "t",
+          "x": 560,
+          "y": 348,
+          "w": 314,
+          "h": 126,
+          "text": "Adım 4: Öğrenciler, tatbikat raporu ve iyileştirme önerileriyle sınıf içinde paylaşım yapar (Okul Risk Değerlendirmesi – src 5). [5]",
+          "size": 23,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "caglaj666x9pk",
+              "text": "Adım 4: Öğrenciler, tatbikat raporu ve iyileştirme önerileriyle sınıf içinde paylaşım yapar (Okul Risk Değerlendirmesi – src 5).",
+              "h": "5b4pa31s8y2f5",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "plv6jzn1lgznp1",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "plv6jzn1lgznp1"
+                  }
+                ],
+                "metinHash": "2cce42e6f0l6",
+                "kaynakImza": "r8ch42o1304k",
+                "tarih": "2026-12-03T07:29:03.216Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 4,
+      "src": [
+        "wc8yf5z1fecz31"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78f8y6flhm",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "Öz değerlendirme, öğrencilerin kendi davranışlarını fark etmelerini ve geliştirmelerini sağlar. Bu süreç, AFAD’ın her altı ayda bir plan gözden geçirme önerisiyle uyumludur. Tatbikat sırasında doğru pozisyonu uygulayıp uygulamadığımı kontrol ederim. Öğretmenin talimatlarını zamanında ve sakin bir şekilde takip edip etmediğimi değerlendiririm. Şimdi acil durumlarda ilk yardım adımlarına geçelim.",
+      "els": [
+        {
+          "id": "mx78f8y63u3s",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Öz Değerlendirme Listesi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8y6okwt",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8y6zpzp",
+          "type": "rect",
+          "x": 207,
+          "y": 205,
+          "w": 546,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8y6ffk9",
+          "type": "ellipse",
+          "x": 170,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8y62wcs",
+          "type": "h",
+          "x": 170,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "1",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8y6v3jm",
+          "type": "t",
+          "x": 82,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Adım 1: Tatbikat sırasında doğru pozisyonu (Çök-Kapan-Tutun) uygulayıp uygulamadığımı kontrol ederim (Okul Risk Değerlendirmesi – src 5).",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "capcpqi1jhr4jw",
+              "text": "Adım 1: Tatbikat sırasında doğru pozisyonu (Çök-Kapan-Tutun) uygulayıp uygulamadığımı kontrol ederim (Okul Risk Değerlendirmesi – src 5).",
+              "h": "1wabumq1mg4l6a",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "p11z7urrx3ouef",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "p11z7urrx3ouef"
+                  }
+                ],
+                "metinHash": "oayaa95zpozz",
+                "kaynakImza": "1957zndqcbnlx",
+                "tarih": "2026-12-03T07:29:03.216Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8y6mzwi",
+          "type": "ellipse",
+          "x": 443,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78f8y65ktc",
+          "type": "h",
+          "x": 443,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "2",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8y6twy0",
+          "type": "t",
+          "x": 355,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Adım 2: Öğretmenin talimatlarını zamanında ve sakin bir şekilde takip edip etmediğimi değerlendiririm (Okul Risk Değerlendirmesi – src 5).",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cy6bze51uq97z3",
+              "text": "Adım 2: Öğretmenin talimatlarını zamanında ve sakin bir şekilde takip edip etmediğimi değerlendiririm (Okul Risk Değerlendirmesi – src 5).",
+              "h": "vssekx6aeyg9",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "pfqmm8p1q2vvpl",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "pfqmm8p1q2vvpl"
+                  }
+                ],
+                "metinHash": "h8g4lq110l51y",
+                "kaynakImza": "1vmbrd21wktora",
+                "tarih": "2026-12-03T07:29:03.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8y6s668",
+          "type": "ellipse",
+          "x": 716,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78f8y6cl53",
+          "type": "h",
+          "x": 716,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "3",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8y6qgg7",
+          "type": "t",
+          "x": 628,
+          "y": 268,
+          "w": 249,
+          "h": 220,
+          "text": "Adım 4: Gözlemlediğim eksik veya geliştirilmesi gereken noktaları öğretmenle paylaşırım (Okul Risk Değerlendirmesi – src 5). [5]",
+          "size": 22,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1n3cknov8x0nk",
+              "text": "Adım 4: Gözlemlediğim eksik veya geliştirilmesi gereken noktaları öğretmenle paylaşırım (Okul Risk Değerlendirmesi – src 5).",
+              "h": "v48tte13yrsg0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "wc8yf5z1fecz31",
+                  "pid": "plv6jzn1lgznp1",
+                  "rol": "baglam"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "wc8yf5z1fecz31",
+                    "pid": "plv6jzn1lgznp1"
+                  }
+                ],
+                "metinHash": "k21799xulerz",
+                "kaynakImza": "r8ch42o1304k",
+                "tarih": "2026-12-03T07:29:03.217Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 8,
+      "guvW": [
+        {
+          "yer": "not",
+          "metin": "Şimdi acil durumlarda ilk yardım adımlarına geçelim.",
+          "why": "Kaynakta ilk yardım yok"
+        }
+      ],
+      "src": [
+        "wc8yf5z1fecz31"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78f8zuxerq",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "İlk yardım, deprem sonrası en kritik adımlardan biridir. Çantanın içinde temel malzemelerin bulunması, MTU’nun önerdiği bir hazırlıktır. Yaralı bir öğrenci varsa, güvenli bir alana taşıyarak kanama kontrolü yaparım. Bilinç kaybı şüphesi varsa başını yana çevirir ve nefes alıp vermesini izlerim. Sağlık görevlisine zamanında bilgi vermek, müdahalenin etkinliğini artırır.",
+      "els": [
+        {
+          "id": "mx78f8zu0orj",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "İlk Yardım Önlemleri",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8zu51lv",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f8zuhoh3",
+          "type": "rect",
+          "x": 173,
+          "y": 205,
+          "w": 615,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8zufbm1",
+          "type": "ellipse",
+          "x": 136,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f8zufsp7",
+          "type": "h",
+          "x": 136,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "1",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8zut6xk",
+          "type": "t",
+          "x": 82,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 1: Yaralı bir öğrenci varsa, güvenli bir alana taşıyarak kanama kontrolü yaparım (CDC – src 4).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c2dg63yeyfpe2",
+              "text": "Adım 1: Yaralı bir öğrenci varsa, güvenli bir alana taşıyarak kanama kontrolü yaparım (CDC – src 4).",
+              "h": "64962yindaaq",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "p1h5hjp3t3ss0b",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "p1h5hjp3t3ss0b"
+                  }
+                ],
+                "metinHash": "1nj7g13cd9oc9",
+                "kaynakImza": "15ra5ov14877d1",
+                "tarih": "2026-12-03T07:29:03.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8zucmwh",
+          "type": "ellipse",
+          "x": 341,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78f8zuupik",
+          "type": "h",
+          "x": 341,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "2",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8zuw7x3",
+          "type": "t",
+          "x": 287,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 2: İlk yardım çantası, bandaj ve dezenfektan gibi malzemeleri hazır bulundururum (MTU – src 3).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "cy0f57d1c5lhwb",
+              "text": "Adım 2: İlk yardım çantası, bandaj ve dezenfektan gibi malzemeleri hazır bulundururum (MTU – src 3).",
+              "h": "13a0srm4cven0",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "pqo1kbxzyb0r",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "pqo1kbxzyb0r"
+                  }
+                ],
+                "metinHash": "lhxjxufjj2ay",
+                "kaynakImza": "ll42761c4a3ow",
+                "tarih": "2026-12-03T07:29:03.218Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8zuv4vh",
+          "type": "ellipse",
+          "x": 546,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78f8zuyi1q",
+          "type": "h",
+          "x": 546,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "3",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8zu3zep",
+          "type": "t",
+          "x": 492,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 3: Bilinç kaybı şüphesi varsa, başını yana çevirir ve nefes alıp vermesini izlerim (CDC – src 4).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1isdvrrolzbp1",
+              "text": "Adım 3: Bilinç kaybı şüphesi varsa, başını yana çevirir ve nefes alıp vermesini izlerim (CDC – src 4).",
+              "h": "r04vlw1mreq2a",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "w1pzno2aapkvw8",
+                  "pid": "p1mzop161rtvzoy",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "p1bgifmw1syecvq",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "w1pzno2aapkvw8",
+                    "pid": "p1mzop161rtvzoy"
+                  },
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "p1bgifmw1syecvq"
+                  }
+                ],
+                "metinHash": "e51f90kji2fs",
+                "kaynakImza": "sx0dpbzhj1uf",
+                "tarih": "2026-12-03T07:29:03.218Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f8zuaa94",
+          "type": "ellipse",
+          "x": 751,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F4DDDA"
+        },
+        {
+          "id": "mx78f8zudave",
+          "type": "h",
+          "x": 751,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "4",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f8zuzw68",
+          "type": "t",
+          "x": 697,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 4: Gerektiğinde okul sağlık görevlisine haber verir ve durumu raporlarım (AFAD – src 2). [2, 3, 4]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1qzdb5n0b6xt",
+              "text": "Adım 4: Gerektiğinde okul sağlık görevlisine haber verir ve durumu raporlarım (AFAD – src 2).",
+              "h": "z7c0f41faqqhw",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "p13x5aqrakqddr",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "p13x5aqrakqddr"
+                  }
+                ],
+                "metinHash": "d7tjyp1g5hyy7",
+                "kaynakImza": "c07s4vpggg0z",
+                "tarih": "2026-12-03T07:29:03.218Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 8,
+      "guvW": [
+        {
+          "yer": "not",
+          "metin": "İlk yardım, deprem sonrası en kritik adımlardan biridir.",
+          "why": "Kaynak çerezler hakkında"
+        },
+        {
+          "yer": "not",
+          "metin": "Çantanın içinde temel malzemelerin bulunması, MTU’nun önerdiği bir hazırlıktır.",
+          "why": "Kaynak çerezler hakkında"
+        },
+        {
+          "yer": "not",
+          "metin": "Yaralı bir öğrenci varsa, güvenli bir alana taşıyarak kanama kontrolü yaparım.",
+          "why": "Kaynak çerezler hakkında"
+        },
+        {
+          "yer": "not",
+          "metin": "Bilinç kaybı şüphesi varsa başını yana çevirir ve nefes alıp vermesini izlerim.",
+          "why": "Kaynak çerezler hakkında"
+        },
+        {
+          "yer": "not",
+          "metin": "Sağlık görevlisine zamanında bilgi vermek, müdahalenin etkinliğini artırır.",
+          "why": "Kaynak çerezler hakkında"
+        }
+      ],
+      "src": [
+        "w1pzno2aapkvw8",
+        "w1bskikjewwthx",
+        "week8nzkpk7of"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78f91b673w",
+      "lay": "list",
+      "bg": "clear",
+      "notes": "İletişim, kurtarma sürecinin temelini oluşturur. AFAD’ın önerdiği gibi, sesli uyarı ve altyapı kapatmaları acil durum risklerini azaltır. Deprem anında yüksek sesle \"Dikkat! Deprem oldu!\" diyerek çevreyi uyarırım. Elektrik ve gaz vanalarını kapatarak olası yangın riskini azaltırım. Güvenli bir alanda toplanma noktasını belirleyip, sınıf arkadaşlarıyla buluşma yerini teyit ederim.",
+      "els": [
+        {
+          "id": "mx78f91bexln",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Kurtarma İletişimi",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f91b7xng",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f91bb6n9",
+          "type": "rect",
+          "x": 173,
+          "y": 205,
+          "w": 615,
+          "h": 3,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f91bz40w",
+          "type": "ellipse",
+          "x": 136,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#DCE6FF"
+        },
+        {
+          "id": "mx78f91bsgkj",
+          "type": "h",
+          "x": 136,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "1",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f91b2sjz",
+          "type": "t",
+          "x": 82,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 1: Deprem anında yüksek sesle \"Dikkat! Deprem oldu!\" diyerek çevreyi uyarırım (AFAD – src 2).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c2iyuy0q5jds",
+              "text": "Adım 1: Deprem anında yüksek sesle \"Dikkat! Deprem oldu!\" diyerek çevreyi uyarırım (AFAD – src 2).",
+              "h": "brw7h919ca88j",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "pyr91lb1yc247l",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1e7rv4nxs7ckb",
+                  "pid": "p15d4d5x1hbyw75",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "supported",
+                "motor": "groq",
+                "kod": "model",
+                "aciklama": "Pasajda deprem anında sesli uyarı yapılması gerektiği belirtiliyor",
+                "kullanilan": [
+                  {
+                    "sid": "w1e7rv4nxs7ckb",
+                    "pid": "p15d4d5x1hbyw75",
+                    "iliski": "supports"
+                  }
+                ],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "pyr91lb1yc247l"
+                  },
+                  {
+                    "sid": "w1e7rv4nxs7ckb",
+                    "pid": "p15d4d5x1hbyw75"
+                  }
+                ],
+                "metinHash": "cbd06axot8gi",
+                "kaynakImza": "24h56kuzflga",
+                "tarih": "2026-12-03T07:29:03.219Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f91bxxg0",
+          "type": "ellipse",
+          "x": 341,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#D9EFE3"
+        },
+        {
+          "id": "mx78f91blty3",
+          "type": "h",
+          "x": 341,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "2",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f91bebk9",
+          "type": "t",
+          "x": 287,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 2: Elektrik ve gaz vanalarını kapatarak olası yangın riskini azaltırım (AFAD – src 2).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c3qmmja1vcqf42",
+              "text": "Adım 2: Elektrik ve gaz vanalarını kapatarak olası yangın riskini azaltırım (AFAD – src 2).",
+              "h": "1fdz0tb1wia3wt",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "p1063x7f1c8dmh1",
+                  "rol": "aday"
+                },
+                {
+                  "sid": "w1e7rv4nxs7ckb",
+                  "pid": "p15d4d5x1hbyw75",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "bekci",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "p1063x7f1c8dmh1"
+                  },
+                  {
+                    "sid": "w1e7rv4nxs7ckb",
+                    "pid": "p15d4d5x1hbyw75"
+                  }
+                ],
+                "metinHash": "r166dh1q4ikw3",
+                "kaynakImza": "1dslnce1w6c8qy",
+                "tarih": "2026-12-03T07:29:03.220Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f91b02fo",
+          "type": "ellipse",
+          "x": 546,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F6E7C4"
+        },
+        {
+          "id": "mx78f91bokth",
+          "type": "h",
+          "x": 546,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "3",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f91b9xc3",
+          "type": "t",
+          "x": 492,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 3: Güvenli bir alanda toplanma noktasını belirleyip, sınıf arkadaşlarıyla buluşma yerini teyit ederim (AFAD – src 2).",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "c1v9icuf1lckgrl",
+              "text": "Adım 3: Güvenli bir alanda toplanma noktasını belirleyip, sınıf arkadaşlarıyla buluşma yerini teyit ederim (AFAD – src 2).",
+              "h": "nzjdv1ek571d",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "p1bgifmw1syecvq",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "p1bgifmw1syecvq"
+                  }
+                ],
+                "metinHash": "77gipj17yvd41",
+                "kaynakImza": "s9tn9z1ktcqnb",
+                "tarih": "2026-12-03T07:29:03.220Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mx78f91b3v4c",
+          "type": "ellipse",
+          "x": 751,
+          "y": 170,
+          "w": 74,
+          "h": 74,
+          "text": "",
+          "size": 24,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false,
+          "fill": "#F4DDDA"
+        },
+        {
+          "id": "mx78f91bynk2",
+          "type": "h",
+          "x": 751,
+          "y": 184,
+          "w": 74,
+          "h": 46,
+          "text": "4",
+          "size": 32,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f91bxudm",
+          "type": "t",
+          "x": 697,
+          "y": 268,
+          "w": 181,
+          "h": 220,
+          "text": "Adım 4: Okulun acil durum iletişim zincirine (öğretmen-yönetim-AFAD) bilgi aktarırım (Acil Durum – src 7). [2, 6]",
+          "size": 19,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false,
+          "iddia": [
+            {
+              "cid": "crl9q9rfia89x",
+              "text": "Adım 4: Okulun acil durum iletişim zincirine (öğretmen-yönetim-AFAD) bilgi aktarırım (Acil Durum – src 7).",
+              "h": "b0vg74li27ba",
+              "tur": "madde",
+              "durum": "unverified",
+              "kanit": [
+                {
+                  "sid": "week8nzkpk7of",
+                  "pid": "p13x5aqrakqddr",
+                  "rol": "aday"
+                }
+              ],
+              "kontrol": {
+                "surum": 1,
+                "durum": "unverified",
+                "motor": "groq",
+                "kod": "model_belirsiz",
+                "aciklama": "",
+                "kullanilan": [],
+                "bakilan": [
+                  {
+                    "sid": "week8nzkpk7of",
+                    "pid": "p13x5aqrakqddr"
+                  }
+                ],
+                "metinHash": "182phig7vx560",
+                "kaynakImza": "c07s4vpggg0z",
+                "tarih": "2026-12-03T07:29:03.220Z"
+              }
+            }
+          ]
+        }
+      ],
+      "v": 8,
+      "guvW": [
+        {
+          "yer": "not",
+          "metin": "Deprem anında yüksek sesle \"Dikkat!",
+          "why": "Kaynak çerezler hakkında"
+        },
+        {
+          "yer": "not",
+          "metin": "Deprem oldu!\" diyerek çevreyi uyarırım.",
+          "why": "Kaynak çerezler hakkında"
+        },
+        {
+          "yer": "not",
+          "metin": "Elektrik ve gaz vanalarını kapatarak olası yangın riskini azaltırım.",
+          "why": "Kaynak çerezler hakkında"
+        }
+      ],
+      "src": [
+        "week8nzkpk7of",
+        "w1e7rv4nxs7ckb"
+      ],
+      "gorsel": {
+        "q": "",
+        "entity": "",
+        "durum": "miss:sigmaz"
+      }
+    },
+    {
+      "id": "mx78f91cd1rz",
+      "lay": "refs",
+      "bg": "clear",
+      "notes": "Listeyi sesli okuma. Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini, bağlantıların slaytta durduğunu ve isteyenle paylaşabileceğini söyle; sonra kapanış slaytına geç.",
+      "els": [
+        {
+          "id": "mx78f91cc0n7",
+          "type": "h",
+          "x": 70,
+          "y": 46,
+          "w": 820,
+          "h": 74,
+          "text": "Kaynakça",
+          "size": 42,
+          "color": "#0D1838",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f91ctnmy",
+          "type": "mark",
+          "x": 70,
+          "y": 118,
+          "w": 190,
+          "h": 16,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f91c1jpf",
+          "type": "ul",
+          "x": 70,
+          "y": 146,
+          "w": 820,
+          "h": 370,
+          "text": "[1] usakaol.meb.k12.tr. (2022). Okullarda deprem anı ve tahliye tatbikatı aşamaları aşağıdaki gibidir. Erişim tarihi: 3 Aralık 2026. https://usakaol.meb.k12.tr/meb_iys_dosyalar/64/01/240828/dosyalar/2022_03/03112826_Okulda-Deprem-Ani-ve-Tahliye-Tatbikati-Asamalari.pdf\n[2] afad.gov.tr. (t.y.). T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - Deprem Öncesi, Anı ve Sonrası Alabileceğiniz Önlemleri Biliyor Musunuz?. Erişim tarihi: 3 Aralık 2026. https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz\n[3] mtu.edu. (t.y.). What Should I Do Before, During, and After an Earthquake?. Erişim tarihi: 3 Aralık 2026. https://www.mtu.edu/geo/community/seismology/learn/earthquake-take-action\n[4] cdc.gov. (t.y.). Safety Guidelines: During an Earthquake | Earthquakes. Erişim tarihi: 3 Aralık 2026. https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html\n[5] firstisg.com. (2024). Okul Risk Değerlendirmesi Örneği + Excel Şablonu (2026). Erişim tarihi: 3 Aralık 2026. https://firstisg.com/kilavuzlar/okul-risk-degerlendirmesi-ornegi\n[6] acibadem.k12.tr. (t.y.). ACIL DURUM. Erişim tarihi: 3 Aralık 2026. https://www.acibadem.k12.tr/uploads/import/files/camlica-acil-durum-el-kitabi-758662.pdf",
+          "size": 13,
+          "color": "#2A3550",
+          "align": "left",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "id": "mx78f91cd0ta",
+      "lay": "end",
+      "bg": "navy",
+      "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Adım 1, Adım 2, Adım 3. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+      "els": [
+        {
+          "id": "mx78f91ca1l6",
+          "type": "h",
+          "x": 80,
+          "y": 150,
+          "w": 800,
+          "h": 110,
+          "text": "Teşekkürler",
+          "size": 64,
+          "color": "#0D1838",
+          "align": "center",
+          "bold": false
+        },
+        {
+          "id": "mx78f91ce1qs",
+          "type": "mark",
+          "x": 330,
+          "y": 262,
+          "w": 300,
+          "h": 20,
+          "text": "",
+          "size": 24,
+          "color": "#2F6BFF",
+          "align": "left",
+          "bold": false
+        },
+        {
+          "id": "mx78f91c49xw",
+          "type": "t",
+          "x": 80,
+          "y": 300,
+          "w": 800,
+          "h": 50,
+          "text": "Sorular?",
+          "size": 28,
+          "color": "#2F6BFF",
+          "align": "center",
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "cur": 0,
+  "source": "topic",
+  "sourceId": null,
+  "tema": {
+    "id": "rv-simple",
+    "ad": "Yalın",
+    "src": "reveal.js · simple (MIT)",
+    "def": {
+      "id": "rv-simple",
+      "ad": "Yalın",
+      "bg": "#FFFFFF",
+      "ink": "#000000",
+      "head": "#000000",
+      "acc": "#00008B",
+      "accs": [
+        "#00008B",
+        "#1E8A55",
+        "#C88A1C",
+        "#C9483B"
+      ],
+      "hf": "News Cycle",
+      "bf": "Lato",
+      "src": "reveal.js · simple (MIT)",
+      "bic": {
+        "dz": "cerceve",
+        "kutu": "cizgi",
+        "r": 0
+      }
+    },
+    "bic": {
+      "dz": "cerceve",
+      "kutu": "cizgi",
+      "r": 0
+    },
+    "dark": false,
+    "ink": "#000000",
+    "head": "#000000",
+    "acc": "#00008B",
+    "hf": "News Cycle",
+    "bf": "Lato",
+    "soft": "#5C5C5C",
+    "line": null,
+    "hfP": null,
+    "bfP": null,
+    "bg": {
+      "clear": "#FFFFFF",
+      "blue": "#E8E8F5",
+      "navy": "#000013"
+    },
+    "tint": [
+      "#D4D4EB",
+      "#D9EBE2",
+      "#F6EBD8",
+      "#F6E0DE"
+    ]
+  },
+  "temaProfil": "kamu",
+  "lang": "tr",
+  "kaynaklar": [
+    {
+      "sid": "wxrv6dn1rqnjmn",
+      "n": 1,
+      "tur": "web",
+      "baslik": "Okullarda deprem anı ve tahliye tatbikatı aşamaları aşağıdaki gibidir",
+      "url": "https://usakaol.meb.k12.tr/meb_iys_dosyalar/64/01/240828/dosyalar/2022_03/03112826_Okulda-Deprem-Ani-ve-Tahliye-Tatbikati-Asamalari.pdf",
+      "site": "usakaol.meb.k12.tr",
+      "tarih": "2022",
+      "apa": "usakaol.meb.k12.tr. (2022). Okullarda deprem anı ve tahliye tatbikatı aşamaları aşağıdaki gibidir. Erişim tarihi: 3 Aralık 2026. https://usakaol.meb.k12.tr/mebiysdosyalar/64/01/240828/dosyalar/202203/03112826Okulda-Deprem-Ani-ve-Tahliye-Tatbikati-Asamalari.pdf",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "trusted_known",
+        "tur": "bilinmiyor",
+        "yil": 2022,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "dp8re81816bxy"
+      },
+      "parca": [
+        {
+          "pid": "ps86w1f15c7ka9",
+          "metin": "(Çök-Kapan-Tutun Hareketi): • Okulda deprem anı uygulaması, ders saatinde ve kapalı alanda (sınıf, laboratuvar, kütüphane vb.) yapılıyor ise öğretmenin “Deprem!” diye bağırması veya bir anons ile başlar. • Öğrenciler ve öğretmen sakin kalarak bulunulan yerde Çök-Kapan-Tutun hareketini yaparlar:",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "ppn48z3tbiafx",
+          "metin": "Binalardan düşebilecek cam kırıkları, sıva gibi nesnelere karşı bulunulan yerde yine Çök-Kapan-Tutun hareketi yapılır. • İkinci uyarı veya anons ( 2 dk sonra) ile depremin bittiği bilgisi verilir ve tahliye aşamasına geçilir. II. AŞAMA Tahliye Tatbikatı: • İkinci anons ile öğrenciler ve",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "prvmk6c1jksw68",
+          "metin": "kalarak bulunulan yerde Çök-Kapan-Tutun hareketini yaparlar: o Pencerelerden, raf, dolap veya benzeri ağır ve sabitlenmemiş eşyalardan uzak, güvenli bir alanda veya sağlam bir nesnenin yanında (örn. sıranın yanında) “Çök”. o Özellikle sırt pencerelere dönük bir şekilde “Kapan”arak bir elle baş",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "week8nzkpk7of",
+      "n": 2,
+      "tur": "web",
+      "baslik": "T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - Deprem Öncesi, Anı ve Sonrası Alabileceğiniz Önlemleri Biliyor Musunuz?",
+      "url": "https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz",
+      "site": "afad.gov.tr",
+      "tarih": "",
+      "apa": "afad.gov.tr. (t.y.). T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı - Deprem Öncesi, Anı ve Sonrası Alabileceğiniz Önlemleri Biliyor Musunuz?. Erişim tarihi: 3 Aralık 2026. https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "b0k0zu24lzks"
+      },
+      "parca": [
+        {
+          "pid": "p1h5hjp3t3ss0b",
+          "metin": "olumsuz etkileyebilir. Ziyaretçi tarayıcıdan çerez ayarlarını değiştirmediği sürece bu sitede çerez kullanımını kabul ettiği varsayılır.\n\n**1.Kişisel Verilerin İşlenme Amacı**\n\nWeb sitemizi ziyaret etmeniz dolayısıyla elde edilen kişisel verileriniz aşağıda sıralanan amaçlarla T.C. İçişleri",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pqo1kbxzyb0r",
+          "metin": "ve hizmetlerin ilgili kişilerin beğeni, kullanım alışkanlıkları ve ihtiyaçlarına göre özelleştirilerek ilgili kişilere önerilmesi ve tanıtılması.\n\n**2.Kişisel Verilerin Aktarıldığı Taraflar ve Aktarım Amacı**\n\nWeb sitemizi ziyaret etmeniz dolayısıyla elde edilen kişisel verileriniz, kişisel",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1bgifmw1syecvq",
+          "metin": "kurumlarına ve özel kişilere Kanun’un 8. ve 9. maddelerinde belirtilen kişisel veri işleme şartları ve amaçları kapsamında aktarılabilmektedir.\n\n**3.Kişisel Verilerin Toplanma Yöntemi**\n\nÇerezler, ziyaret edilen internet siteleri tarafından tarayıcılar aracılığıyla cihaza veya ağ sunucusuna",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p13x5aqrakqddr",
+          "metin": "depolanan küçük metin dosyalarıdır. Web sitemiz ziyaret edildiğinde, kişisel verilerin saklanması için herhangi bir çerez kullanılmamaktadır.\n\n**4.Çerezleri Kullanım Amacı**\n\nWeb sitemiz birinci ve üçüncü taraf çerezleri kullanır. Birinci taraf çerezleri çoğunlukla web sitesinin doğru şekilde",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pyr91lb1yc247l",
+          "metin": "baca, cam kırıkları ve sıvalara karşı tedbirli olunmalıdır.\n* Toprak altındaki kanalizasyon, elektrik ve gaz hatlarından gelecek tehlikelere karşı dikkatli olunmalıdır.\n* Deniz kıyısından uzaklaşılmalıdır.\n\n###### **DEPREM ANINDA ARAÇ KULLANIYORSANIZ;**\n\n* Sarsıntı sırasında karayolunda seyir",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1063x7f1c8dmh1",
+          "metin": "ve şişeler, birbirlerine çarpmayacak ve devrilmeyecek şekilde, kutuların içine yerleştirilmelidir.\n* Gaz kaçağı ve yangına karşı, gaz vanası ve elektrik sigortaları otomatik hale getirilmelidir.\n* Binadan acilen çıkmak için kullanılacak yollardaki tehlikeler ortadan kaldırılmalı, bu yollar",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1bskikjewwthx",
+      "n": 3,
+      "tur": "web",
+      "baslik": "What Should I Do Before, During, and After an Earthquake?",
+      "url": "https://www.mtu.edu/geo/community/seismology/learn/earthquake-take-action",
+      "site": "mtu.edu",
+      "tarih": "",
+      "apa": "mtu.edu. (t.y.). What Should I Do Before, During, and After an Earthquake?. Erişim tarihi: 3 Aralık 2026. https://www.mtu.edu/geo/community/seismology/learn/earthquake-take-action",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "academic_site",
+        "tur": "akademik_kurum",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "1coiufh15xda11"
+      },
+      "parca": []
+    },
+    {
+      "sid": "w1pzno2aapkvw8",
+      "n": 4,
+      "tur": "web",
+      "baslik": "Safety Guidelines: During an Earthquake Earthquakes",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "site": "cdc.gov",
+      "tarih": "",
+      "apa": "cdc.gov. (t.y.). Safety Guidelines: During an Earthquake Earthquakes. Erişim tarihi: 3 Aralık 2026. https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "official",
+        "tur": "resmi",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "tfqp2nedhnbf"
+      },
+      "parca": [
+        {
+          "pid": "p1mzop161rtvzoy",
+          "metin": "to high ground as a [tsunami](https://www.cdc.gov/tsunamis/about/index.html) might have been generated by the earthquake.\n- Move inland 2 miles (3 kilometers) or to land that is at least 100 feet (30 meters) above sea level immediately. Don't wait for officials to issue a warning.\n- Walk",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p9pyw5n14kj213",
+          "metin": "![Inside and outside of house showing what to do to prepare for and stay safe during an earthquake.](https://www.cdc.gov/earthquakes/media/images/2024/04/beready_earthquakes-tn.jpg)\n\n### If you are inside, stay inside.\n\nDO NOT run outside or to other rooms during an earthquake. You are less likely",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "wc8yf5z1fecz31",
+      "n": 5,
+      "tur": "web",
+      "baslik": "Okul Risk Değerlendirmesi Örneği + Excel Şablonu (2026)",
+      "url": "https://firstisg.com/kilavuzlar/okul-risk-degerlendirmesi-ornegi",
+      "site": "firstisg.com",
+      "tarih": "2024",
+      "apa": "firstisg.com. (2024). Okul Risk Değerlendirmesi Örneği + Excel Şablonu (2026). Erişim tarihi: 3 Aralık 2026. https://firstisg.com/kilavuzlar/okul-risk-degerlendirmesi-ornegi",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": null,
+        "sendika": null,
+        "surum": 2,
+        "durum": "unknown",
+        "tur": "bilinmiyor",
+        "yil": 2024,
+        "tarih": "var",
+        "doi": null,
+        "yontem": null,
+        "kunye": [],
+        "imza": "2tuuc21warco"
+      },
+      "parca": [
+        {
+          "pid": "pf8plp21at9ep0",
+          "metin": "somut önlem bağlanmasıdır: deney öncesi malzemelerin öğretmen tarafından ölçülüp hazırlanması, öğrencinin yalnızca talimatta belirtilen adımı uygulaması ve grup başına gözetim oranının artırılması gibi. Göz duşu ve yıkama noktasının erişilebilirliği de bu vesileyle yeniden kontrol edilir. Son",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p4cjhqi2dyivo",
+          "metin": "31 Aralık 2024'te sona erdiğinden bu yükümlülük artık devlet okullarında da tam olarak yürürlüktedir. Eğitim faaliyetleri **az tehlikeli** sınıftadır; değerlendirme en geç **6 yılda bir** yenilenir.\n\nOkulu diğer işyerlerinden ayıran nokta: etkilenenlerin çoğunun çalışan değil **öğrenci**",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p1b4sv081avpura",
+          "metin": "köşe koruma ve kaçış yolu gibi düşük maliyetli-yüksek etkili önlemleri öne alın.\n5. **Acil durum planıyla bütünleştirin:** deprem-yangın tatbikatları, toplanma alanı ve tahliye krokileri risk değerlendirmesinin çıktısıyla beslenir; ayrıntı için [acil durum planı",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "p11z7urrx3ouef",
+          "metin": "sarsıntı anında ise doğrudan yaralanma nedenine dönüşür ve genellikle en çok can kaybına yol açan kalemler arasında sayılır.\n\nDeğerlendirme sırasında tespit edilen sabitleme eksiklikleri her zaman deprem tatbikatı öncesinde giderilmelidir; aksi hlde tatbikat yalnızca tahliye süresini ölçer,",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "plv6jzn1lgznp1",
+          "metin": "kurumları 6331 sayılı İSG Kanunu m.10 gereği risk değerlendirmesi yapmak zorundadır. Kamu kurumlarına tanınan uzun geçiş süreleri 31 Aralık 2024'te sona erdiğinden bu yükümlülük artık devlet okullarında da tam olarak yürürlüktedir. Eğitim faaliyetleri **az tehlikeli** sınıftadır; değerlendirme",
+          "yer": null,
+          "tur": "pasaj"
+        },
+        {
+          "pid": "pfqmm8p1q2vvpl",
+          "metin": "Son güncelleme:  · Hazırlayan: [FirstİSG Editör Ekibi](/editoryal-politika)\n\n# Okul Risk Değerlendirmesi Örneği (2026)\n\nSınıflar, laboratuvar, kantin, bahçe ve spor salonu: eğitim kurumları için bölüm bölüm tehlikeler, örnek 5x5 tablosu ve Excel şablonu\n\n## Okullarda Risk Değerlendirmesi Zorunlu mu?",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    },
+    {
+      "sid": "w1e7rv4nxs7ckb",
+      "n": 6,
+      "tur": "web",
+      "baslik": "ACIL DURUM",
+      "url": "https://www.acibadem.k12.tr/uploads/import/files/camlica-acil-durum-el-kitabi-758662.pdf",
+      "site": "acibadem.k12.tr",
+      "tarih": "",
+      "apa": "acibadem.k12.tr. (t.y.). ACIL DURUM. Erişim tarihi: 3 Aralık 2026. https://www.acibadem.k12.tr/uploads/import/files/camlica-acil-durum-el-kitabi-758662.pdf",
+      "erisim": "3 Aralık 2026",
+      "ref": null,
+      "kalite": {
+        "guvenilir": true,
+        "sendika": null,
+        "surum": 2,
+        "durum": "trusted_known",
+        "tur": "bilinmiyor",
+        "yil": null,
+        "tarih": "yok",
+        "doi": null,
+        "yontem": null,
+        "kunye": [
+          "tarih"
+        ],
+        "imza": "ughod1hx17yt"
+      },
+      "parca": [
+        {
+          "pid": "p15d4d5x1hbyw75",
+          "metin": "Deprem Eylem Planı. Deprem Anı ve Sonrası Uygulama Adımları. 1. Deprem Anında: Etrafındakileri sesli olarak uyar,. Elektrik ve Gazı Kes. 2. Konum",
+          "yer": null,
+          "tur": "pasaj"
+        }
+      ]
+    }
+  ],
+  "butunluk": {
+    "sentetik": false,
+    "talep": [],
+    "donem": [],
+    "yil": [],
+    "seri": [],
+    "soyulan": [],
+    "yillik": [],
+    "kaynakIstek": [],
+    "gorselIstek": [
+      "surec"
+    ],
+    "formul": [],
+    "belirsiz": [],
+    "turev": [],
+    "yasak": [],
+    "yasakSoz": [],
+    "notIz": [],
+    "notSayi": [],
+    "elenen": [],
+    "deger": [],
+    "tablo": null,
+    "birlesen": [],
+    "cikan": [],
+    "kritikCikan": [],
+    "gundemYok": 0,
+    "fazla": 0,
+    "mkimlik": {
+      "nit": [],
+      "ad": []
+    }
+  },
+  "quality": {
+    "score": 89,
+    "issues": [
+      "dense_slides",
+      "visual_repetition"
+    ],
+    "pass": true
+  },
+  "yol": {
+    "k": "research",
+    "yedek": 0,
+    "kaynak": 6,
+    "istek": 8,
+    "tam": 1,
+    "uret": [
+      "mx78f8vjmywa",
+      "mx78f8vkiyqw",
+      "mx78f8x3vivs",
+      "mx78f8y6flhm",
+      "mx78f8zuxerq",
+      "mx78f91b673w",
+      "mx78f91cd1rz",
+      "mx78f91cd0ta"
+    ]
+  },
+  "updated": 1796282943728,
+  "qualityKey": "8|cover:Ortaokulda Deprem Anında ve Sonrasında Güvenli Davranış Adımları:331|list:Deprem Anında Adım Adım Süreç:328|list:Sınıf İçinde Tatbikat Planı:376|list:Öz Değerlendirme Listesi:397|list:İlk Yardım Önlemleri:371|list:Kurtarma İletişimi:382|refs:Kaynakça:176|end:Teşekkürler:206",
+  "sonqa": {
+    "v": 1,
+    "soz": 4,
+    "kip": "butunlesik",
+    "durum": "tamam",
+    "saglayici": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "surum": "gemini-3.5-flash-lite",
+    "t": "2026-12-03T07:27:36.191Z",
+    "h": "5b16b4b0:10096",
+    "metinYalniz": 0,
+    "bulgu": [
+      [
+        4,
+        "AI_DATA_MISSING",
+        "warning",
+        null
+      ],
+      [
+        5,
+        "AI_CITATION_MISMATCH",
+        "warning",
+        "week8nzkpk7of"
+      ],
+      [
+        2,
+        "AI_CITATION_MISMATCH",
+        "warning",
+        "w1pzno2aapkvw8"
+      ]
+    ],
+    "kapsam": [],
+    "profil": "egitim",
+    "tok": {
+      "gir": 13820,
+      "cik": 478,
+      "dusun": 1844,
+      "top": 16142
+    },
+    "gk": {
+      "alindi": 8
+    }
+  }
+}

@@ -6414,6 +6414,8 @@ body.axu-on #pomodoro-widget-container,body.axu-on #acadia-widget-container,body
 @media (max-width:760px){:is(#acadexsunum-view.axu,#axu-layer) .sx-decks{gap:4px 8px}:is(#acadexsunum-view.axu,#axu-layer) .sx-dsel{flex:1 1 100%;max-width:none}:is(#acadexsunum-view.axu,#axu-layer) .sx-sp{display:none}}
 
 @media print{
+ body.axu-print{margin:0!important;padding:0!important}
+ body.axu-print #axu-layer,body.axu-print #axu-layer .axu-l{margin:0!important;padding:0!important}
  body.axu-print > *:not(#axu-layer){display:none!important}
  body.axu-print #axu-layer .axu-l > *:not(.sx-print){display:none!important}
  body.axu-print #axu-layer .sx-print{display:block!important;position:static!important}
@@ -9331,6 +9333,20 @@ body.axb-deco #feed-view.axb .bp-stk-x,body.axb-deco .bp-stk-x{display:flex}
 .qa-yayin{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:rgba(201,72,59,.08);font-size:.92em}
 .qa-yayin[data-qa-yayin="ready"],.qa-yayin[data-qa-yayin="ready_warn"]{background:rgba(46,139,87,.08)}
 .qa-yayin b{margin-right:6px}
+/* #84: Acadia İyileştirme Merkezi (denetim penceresinin üstü); teknik liste .im-adv içinde katlanır */
+.im{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(47,107,255,.18);border-radius:12px;background:linear-gradient(180deg,rgba(47,107,255,.05),rgba(47,107,255,.01))}
+.im-st{margin:0 0 8px;font-size:1.02em}.im-st small{color:var(--soft,#6A7593);margin-left:6px}
+.im[data-im-durum="not_ready"] .im-st b{color:#C9483B}.im[data-im-durum="ready"] .im-st b,.im[data-im-durum="ready_warn"] .im-st b{color:#1E8A55}
+.im-l{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.im-l>li{padding:8px 10px;border-radius:9px;background:#fff;border-left:3px solid #9DB8FF;line-height:1.4}
+.im-l>li.p-kritik{border-left-color:#C9483B}.im-l>li.p-yuksek{border-left-color:#B4511F}
+.im-l>li small{color:var(--soft,#6A7593)}.im-l>li .sxd-b{margin-left:6px;vertical-align:middle}
+.im-elle{display:inline-block;margin-top:2px}
+.im-oto{margin:0 0 8px;padding:8px 10px;border-radius:9px;background:rgba(30,138,85,.08)}.im-oto ul,.im-pv ul{margin:4px 0;padding-left:18px}
+.im-ok{color:#1E8A55;margin:0 0 8px}.im-kz{margin:0 0 8px;font-size:.92em}
+.im-pv{margin-top:8px;padding:10px;border-radius:9px;background:#fff;border:1px dashed rgba(47,107,255,.35)}
+.im-pv .on-fark{margin:4px 0;font-size:.92em}
+.im-adv{margin:6px 0 10px}.im-adv>summary{cursor:pointer;font-weight:600;color:var(--muted,#4B5675);padding:4px 0}
 
 /* Doldurulmamış yer tutucu perdeye ve çıktıya çıkmaz (14.11.2026): soluk italik
    "ana fikri yaz…", "4. adım" gibi yazılar düzenleme ekranında yol gösterir,
