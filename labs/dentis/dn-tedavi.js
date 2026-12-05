@@ -95,6 +95,7 @@
     '@media(max-width:640px){.tv-olcu{min-width:0;font-size:11px;padding:6px 8px}.tv-sag button{padding:5px 7px;font-size:11px}.tv-konfor{width:96px;font-size:10.5px;top:48px;padding:6px}.tv-konfor .yuz{font-size:22px}.tv-cubuk{flex-wrap:nowrap}.tv-cubuk button{min-width:56px;font-size:10.5px;padding:6px}.tv-sahne{height:62vh;min-height:360px}}' +
     '.tv-adim button{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;background:#fff;text-align:left;width:100%;color:inherit;cursor:pointer}.tv-adim button:hover{border-color:var(--ink)}' +
     '.tv-adim button b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font-family:"JetBrains Mono",monospace;font-size:11.5px}.tv-adim button.on{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.tv-adim button.on b{background:var(--teal);color:#fff}.tv-adim button.ok b{background:var(--ok);color:#fff}.tv-adim button.ok{color:var(--muted)}.tv-adim button.eks b{background:#E8B04A;color:#0D1838}' +
+    '.tv-oto{width:100%;margin-top:10px;justify-content:center}.tv-oto small{font-weight:600;opacity:.8}.tv-adim button.oto b{background:#2E64B8;color:#fff}' +
     '.tv-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tv-nav .btn{flex:1;min-width:0}.tv-sor{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF4DF;border:1.5px solid #E8B04A;font-size:13.5px}' +
     '.tv-isik{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(13,24,56,.9);color:#BFD8FF;font:700 13px "JetBrains Mono",monospace;display:none;align-items:center;gap:8px;pointer-events:none}.tv-isik.on{display:flex}.tv-isik i{display:block;width:90px;height:6px;border-radius:9px;background:#2B3B66;overflow:hidden}.tv-isik i b{display:block;height:100%;background:#6FA8FF}' +
     '.tv-gunler{display:flex;gap:4px;margin:8px 0 2px;flex-wrap:wrap}.tv-gunler span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 11.5px "JetBrains Mono",monospace;background:#EEF3F2;color:var(--muted)}.tv-gunler span.ok{background:var(--ok);color:#fff}.tv-gunler span.on{background:var(--ink);color:#fff}' +
@@ -218,7 +219,7 @@
   var eksikler = function () { return ADIM[P.p].map(function (x, i) { return i; }).filter(function (i) { return !tamam(i); }); };
   /* serbest gezinme: her adıma git; tamamlanmamış adımdan ileri atlarken uyar */
   var git = function (i) {
-    if (!P || P.bitti) return;
+    if (!P || P.bitti || P.otoCal) return;
     i = Math.max(0, i);
     if (i > P.adim && !tamam(P.adim)) { P.atlandi = P.atlandi || {}; P.atlandi[P.adim] = true; C.toast('“' + ADIM[P.p][P.adim][1] + '” tamamlanmadı: geri dönmezsen puandan düşer.'); }
     if (adimAd() === 'kavite' && P.boya && viewer) { P.boya = false; viewer.boya({}); }
@@ -275,22 +276,98 @@
     var kp = el.querySelector('[data-tv-panel]'); if (!kp || !P) return;
     kp.innerHTML = '<div class="card"><span class="k">' + X(ISLEM[P.p].ad) + ' · diş ' + P.fdi + '</span><h3 style="margin:2px 0 4px">' + X(P.ad) + '</h3><p class="sub" style="margin:0">“' + X(P.sikayet) + '”</p>' +
       (P.hnot ? '<p class="sub" style="margin:4px 0 0;font-size:12.5px">' + (P.yas ? P.yas + ' yaş · ' : '') + X(P.hnot) + (P.kaygi > 1 ? ' 😟' : '') + '</p>' : '') +
-      '<div class="tv-adim" role="list">' + ADIM[P.p].map(function (s, i) { var ok = tamam(i), eks = !ok && ((P.atlandi && P.atlandi[i]) || i < P.adim); return '<button type="button" role="listitem" data-tv-git="' + i + '" class="' + (i === P.adim ? 'on' : ok ? 'ok' : eks ? 'eks' : '') + '" aria-current="' + (i === P.adim ? 'step' : 'false') + '" title="' + (ok ? 'Tamam' : eks ? 'Eksik kaldı' : 'Bu adıma git') + '"><b>' + (ok ? '✓' : eks ? '!' : i + 1) + '</b>' + X(s[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="tv-adim" role="list">' + ADIM[P.p].map(function (s, i) { var ok = tamam(i), eks = !ok && ((P.atlandi && P.atlandi[i]) || i < P.adim), ot = ok && P.oto && P.oto[s[0]]; return '<button type="button" role="listitem" data-tv-git="' + i + '"' + (P.otoCal ? ' disabled' : '') + ' class="' + (i === P.adim ? 'on' : ot ? 'ok oto' : ok ? 'ok' : eks ? 'eks' : '') + '" aria-current="' + (i === P.adim ? 'step' : 'false') + '" title="' + (ok ? 'Tamam' : eks ? 'Eksik kaldı' : 'Bu adıma git') + '"><b>' + (ot ? '⚙' : ok ? '✓' : eks ? '!' : i + 1) + '</b>' + X(s[1]) + (ot ? ' <small style="color:#2E64B8">otomatik</small>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="tv-is">' + isMetni() + '</div>' +
       (P.sorBitir ? '<div class="tv-sor"><b>' + eksikler().length + ' adım eksik:</b> ' + eksikler().map(function (i) { return X(ADIM[P.p][i][1]); }).join(', ') + '. Eksik her adım puandan düşer.<div class="tv-nav"><button type="button" class="btn g s" data-tv-git="' + eksikler()[0] + '">Eksiğe dön</button><button type="button" class="btn t s" data-tv-bitiron>Yine de bitir</button></div></div>' : '') +
-      '<div class="tv-nav"><button type="button" class="btn g s" data-tv-git="' + (P.adim - 1) + '"' + (P.adim ? '' : ' disabled') + '>← Önceki</button><button type="button" class="btn g s" data-tv-git="' + (P.adim + 1) + '">' + (P.adim === ADIM[P.p].length - 1 ? 'Bitir' : 'Sonraki →') + '</button><button type="button" class="btn g s" data-tv-bitirsor>Tedaviyi bitir</button></div></div>';
-    var cb = el.querySelector('[data-tv-cubuk]'); if (cb) { var h = araclar(); cb.innerHTML = h; cb.hidden = !h; }
+      (P.otoCal ? '<div class="tv-sor" style="background:#E8F1FF;border-color:#6FA8FF">⚙ Otomatik yapılıyor: aleti izle…</div>' : (tamam(P.adim) ? '' : '<button type="button" class="btn t s tv-oto" data-tv-oto>⚙ Adımı otomatik tamamla <small>(yarım puan)</small></button>')) +
+      '<div class="tv-nav"' + (P.otoCal ? ' inert style="opacity:.45"' : '') + '><button type="button" class="btn g s" data-tv-git="' + (P.adim - 1) + '"' + (P.adim ? '' : ' disabled') + '>← Önceki</button><button type="button" class="btn g s" data-tv-git="' + (P.adim + 1) + '">' + (P.adim === ADIM[P.p].length - 1 ? 'Bitir' : 'Sonraki →') + '</button><button type="button" class="btn g s" data-tv-bitirsor>Tedaviyi bitir</button></div></div>';
+    var cb = el.querySelector('[data-tv-cubuk]'); if (cb) { var h = P.otoCal ? '' : araclar(); cb.innerHTML = h; cb.hidden = !h; }
     if (P.p === 'cekim') cekimJest();
+  };
+
+  /* ---------- adımı otomatik tamamla: alet işi kendisi yapar (animasyon), adım tamam sayılır, puanın yarısı düşer ---------- */
+  var VX = function () { return window.DNVOX; };
+  var noktalar = function (D, f, sirala) { var L = []; for (var i = 0; i < D.mat.length; i++) if (f(i)) L.push(DNVOX.merkez(D, i)); if (sirala) L.sort(sirala); return L; };
+  var seyrek = function (L, n) { if (L.length <= n) return L; var o = [], adim = L.length / n; for (var k = 0; k < n; k++) o.push(L[Math.floor(k * adim)]); return o; };
+  var kom6 = function (D) { return [1, -1, D.nx, -D.nx, D.nx * D.ny, -D.nx * D.ny]; };
+  var duvarMi = function (D, i, K) { if (!D.mat[i] || D.dens[i] <= 0.5) return false; for (var k = 0; k < 6; k++) { var j = i + K[k]; if (D.orij[j] && (!D.mat[j] || D.dens[j] <= 0.5)) return true; } return false; };
+  var bekle = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var otoAlet = function (a, L, ms) { return new Promise(function (r) { if (!viewer || !viewer.oto || !L.length) return r(); viewer.oto(a, L, ms, r); }); };
+  /* kavite açılışı: çürüğün üstündeki (bukkal çürükte dışındaki) mine/dentin kaldırılır, sonra kalan çürük ekskavatörle */
+  var otoKaviteBitir = function (D) {
+    var bukkal = P.curuk === 'bukkal', yon = bukkal ? (P.fdi === 46 ? -1 : 1) : 0, K = [];
+    for (var i = 0; i < D.mat.length; i++) if (D.mat[i] === 4) K.push(i);
+    var x, y, z, j;
+    K.forEach(function (i) {
+      x = i % D.nx; y = Math.floor(i / D.nx) % D.ny; z = Math.floor(i / (D.nx * D.ny));
+      if (!bukkal) { for (var yy = y + 1; yy < D.ny; yy++) { j = x + D.nx * (yy + D.ny * z); if (D.mat[j] === 1 || D.mat[j] === 2) { D.mat[j] = 0; D.dens[j] = 0; } } }
+      else { for (var xx = x + yon; xx >= 0 && xx < D.nx; xx += yon) { j = xx + D.nx * (y + D.ny * z); if (D.mat[j] === 1 || D.mat[j] === 2) { D.mat[j] = 0; D.dens[j] = 0; } } }
+    });
+    K.forEach(function (i) { DNVOX.kes(D, DNVOX.merkez(D, i), 0.5, 'ekskavator', 1); });
+    for (var q = 0; q < D.mat.length; q++) if (D.mat[q] === 4) { D.mat[q] = 0; D.dens[q] = 0; }
+  };
+  var otoDoldur = function (D, ust) { for (var i = 0; i < D.mat.length; i++) if (D.orij[i] && (!D.mat[i] || D.dens[i] <= 0.5) && DNVOX.merkez(D, i)[1] >= ust) { D.mat[i] = 6; D.dens[i] = 1; } };
+  var otoTamamla = function () {
+    if (!P || P.bitti || P.otoCal || !viewer) return;
+    var a = adimAd(), D = P.D, i0 = P.adim; P.otoCal = true; aracSec(null); boyaPanel();
+    var akis;
+    if (P.p === 'cekim') {
+      var salla = function (ms, hedef) { return new Promise(function (r) { var t0 = performance.now(), g0 = P.gev || 0; var k = function () { if (!viewer || !P) return; var u = Math.min(1, (performance.now() - t0) / ms); viewer.salla(Math.sin(u * Math.PI * 6) * 0.8, P.gev / 100); P.gev = g0 + (hedef - g0) * u; hudSoon(); if (u < 1) requestAnimationFrame(k); else { viewer.salla(0, P.gev / 100); r(); } }; requestAnimationFrame(k); }); };
+      if (a === 'anestezi') akis = Promise.resolve().then(function () { if (viewer.hedefTemizle) viewer.hedefTemizle(); viewer.anesteziYap(P.fdi > 30 ? 'ian' : 'bukkal'); P.anestezi = true; return bekle(1700); }).then(function () { P.uyusuk = true; });
+      else if (a === 'ayir') akis = new Promise(function (r) { var t = setInterval(function () { P.ayir = Math.min(100, (P.ayir || 0) + 5); if (P.ayir >= 100) { clearInterval(t); r(); } }, 50); }).then(function () { viewer.elevator(); return bekle(500); });
+      else if (a === 'elevator') { viewer.elevator(); akis = salla(1800, Math.max(55, P.gev || 0)); }
+      else if (a === 'davye') { P.davyeOk = true; viewer.davye(); akis = bekle(500).then(function () { return salla(1800, 100); }); }
+      else if (a === 'cikar') { P.gev = 100; akis = new Promise(function (r) { var u0 = performance.now(); var k3 = function () { if (!viewer || !P) return; var u = Math.min(1, (performance.now() - u0) / 1400); viewer.cikar(u); if (u < 1) requestAnimationFrame(k3); else { P.cikti = true; r(); } }; requestAnimationFrame(k3); }); }
+      else if (a === 'tampon') { viewer.tampon(); P.tampon = true; P.oneri = 'b'; akis = bekle(700); }
+    } else if (a === 'anestezi') { P.anestezi = true; P.anestKarar = true; akis = bekle(300); }
+    else if (a === 'izolasyon') { viewer.lastik(true); P.lastik = true; akis = bekle(500); }
+    else if (a === 'kavite') {
+      var Lc = noktalar(D, function (i) { return D.mat[i] === 4; }, function (p, q) { return q[1] - p[1]; });
+      akis = otoAlet('aerator', seyrek(Lc.slice(0, Math.ceil(Lc.length * 0.3)), 90), 1500).then(function () { return otoAlet('mikromotor', seyrek(Lc.slice(Math.ceil(Lc.length * 0.3)), 120), 1800); }).then(function () { otoKaviteBitir(D); viewer.yenile(); });
+    } else if (a === 'adeziv') {
+      var K6 = kom6(D), W = noktalar(D, function (i) { return duvarMi(D, i, K6); }), kaplaHepsi = function (v) { W.forEach(function (p) { DNVOX.kapla(D, p, 0.2, v, true); }); viewer.yenile(); };
+      akis = otoAlet('asit', seyrek(W, 70), 1500).then(function () { kaplaHepsi(1); P.asitOk = true; P.asitOran = 1; boyaPanel(); viewer.su(1.6); return bekle(1700); })
+        .then(function () { DNVOX.kaplaDegis(D, 1, 2); P.yikaOk = true; viewer.yenile(); boyaPanel(); return otoAlet('bond', seyrek(W, 70), 1300); })
+        .then(function () { kaplaHepsi(3); P.bondOk = true; P.bondOran = 1; boyaPanel(); var c = W.reduce(function (s2, p) { return [s2[0] + p[0] / W.length, s2[1] + p[1] / W.length, s2[2] + p[2] / W.length]; }, [0, 0, 0]); return otoAlet('isik', [c], 1500); })
+        .then(function () { P.bondIsik = true; });
+    } else if (a === 'kompozit' || a === 'kapat') {
+      var taban = a === 'kapat' ? D.cej - 1.5 : -1e9, Lb = noktalar(D, function (i) { return D.orij[i] && (!D.mat[i] || D.dens[i] <= 0.5) && DNVOX.merkez(D, i)[1] >= taban; }, function (p, q) { return p[1] - q[1]; });
+      akis = otoAlet('kompozit', seyrek(Lb, 120), 2000).then(function () { otoDoldur(D, taban); viewer.yenile(); var c = Lb.length ? Lb[Lb.length - 1] : [D.mn[0] / 2 + D.mx[0] / 2, D.top, D.mn[2] / 2 + D.mx[2] / 2]; return otoAlet('isik', [c], 1300); }).then(function () { for (var i = 0; i < D.mat.length; i++) if (D.mat[i] === 5) D.mat[i] = 6; viewer.yenile(); });
+    } else if (a === 'cila') { DNVOX.cilala(D); P.cila = true; viewer.yenile(); akis = bekle(400); }
+    else if (a === 'giris') {
+      var cx = (D.mn[0] + D.mx[0]) / 2, cz = (D.mn[2] + D.mx[2]) / 2, sec = function (i) { if (!D.orij[i] || !D.mat[i] || D.mat[i] === 3) return false; var p = DNVOX.merkez(D, i); return p[1] > D.cej - 1.5 && Math.hypot(p[0] - cx, p[2] - cz) < 3.2; };
+      var Lg = noktalar(D, sec, function (p, q) { return q[1] - p[1]; });
+      akis = otoAlet('aerator', seyrek(Lg.slice(0, Math.ceil(Lg.length * 0.35)), 80), 1300).then(function () { return otoAlet('mikromotor', seyrek(Lg.slice(Math.ceil(Lg.length * 0.35)), 100), 1700); }).then(function () { for (var i = 0; i < D.mat.length; i++) if (sec(i)) { D.mat[i] = 0; D.dens[i] = 0; } viewer.yenile(); });
+    } else if (a === 'ege') {
+      akis = D.kanallar.reduce(function (pr, Kk, k) {
+        return pr.then(function () {
+          P.kanal = k; var hedefL = Math.max(0.5, Kk.boy - 0.3);
+          return [0, 1, 2].reduce(function (p2, no) { return p2.then(function () { return new Promise(function (r) { var t0 = performance.now(); var f = function () { if (!viewer || !P) return; var u = Math.min(1, (performance.now() - t0) / 700); viewer.ege(k, hedefL * u, [15, 20, 25, 30][no]); if (u < 1) requestAnimationFrame(f); else { DNVOX.ege(D, k, hedefL, 0.3 + no * 0.12); viewer.yenile(); if (viewer.yika) viewer.yika(k); setTimeout(r, 450); } }; requestAnimationFrame(f); }); }); }, Promise.resolve())
+            .then(function () { P.egeL[k] = hedefL; P.egeNo[k] = 2; P.yikandi[k] = true; P.egeOk[k] = true; });
+        });
+      }, Promise.resolve()).then(function () { viewer.ege(null); });
+    } else if (a === 'dolum') {
+      P.kuru = true; D.kanallar.forEach(function (q, i) { viewer.kon(i, 'kagit'); });
+      akis = bekle(1500).then(function () { var top = 0; D.kanallar.forEach(function (q, i) { top += DNVOX.gutaperka(D, i); viewer.kon(i, 'guta'); }); P.doluluk = top / Math.max(1, D.kanallar.length); viewer.yenile(); return bekle(1200); });
+    }
+    if (!akis) { P.otoCal = false; boyaPanel(); return; }
+    akis.then(function () {
+      if (!P || P.adim !== i0) return;
+      P.otoCal = false; P.oto = P.oto || {}; P.oto[a] = true; P.okA = P.okA || {}; P.okA[i0] = true; if (P.atlandi) delete P.atlandi[i0];
+      C.toast('“' + ADIM[P.p][i0][1] + '” otomatik tamamlandı (bu adımın puanının yarısı düşer).'); hud();
+      git(i0 + 1);
+    }).catch(function (e) { if (P) { P.otoCal = false; boyaPanel(); } C.toast('Otomatik tamamlama yapılamadı: ' + X(String(e && e.message || e))); });
   };
 
   /* ---------- bitir: puan ---------- */
   var bitir = function () {
     P.bitti = true; if (saat) { clearInterval(saat); saat = null; }
-    var puan = 100, mad = [], m = P.D ? DNVOX.olc(P.D) : null;
+    var puan = 100, mad = [], m = P.D ? DNVOX.olc(P.D) : null, OT = P.oto || {};
     if (P.p === 'dolgu') {
       var ck = Math.round(m.curukKalan * 100), sg = m.saglamOran;
       puan -= ck * 3; mad.push([ck <= 5, 'Kalan çürük %' + ck]);
-      var sk = sg > 3 ? 25 : sg > 1.8 ? 12 : 0; puan -= sk; mad.push([sk === 0, 'Sağlam doku koruma ' + (sk ? '(fazla kesim)' : '(iyi)')]);
+      /* otomatik kavitede açılış kesimi ölçülmez: o adım zaten yarım puan */
+      var sk = OT.kavite ? 0 : sg > 3 ? 25 : sg > 1.8 ? 12 : 0; puan -= sk; if (!OT.kavite) mad.push([sk === 0, 'Sağlam doku koruma ' + (sk ? '(fazla kesim)' : '(iyi)')]);
       if (m.pulpa) { puan -= 30; mad.push([false, 'Pulpa açıldı']); }
       if (m.kalinTabaka) { puan -= 10; mad.push([false, '2 mm\'den kalın tabaka']); } else mad.push([true, 'Katmanlar ince ve sertleşti']);
       if (P.derin > 0.5 && !P.anestezi) { puan -= 10; mad.push([false, 'Derin çürükte anestezi yapılmadı']); }
@@ -298,7 +375,7 @@
       var tas = m.tasma; if (tas > 0.2) { puan -= 25; mad.push([false, 'Apeks taşması ' + tas.toFixed(1) + ' mm']); } else mad.push([true, 'Çalışma boyu doğru']);
       var dol = P.doluluk || 0; puan -= Math.round((1 - dol) * 40); mad.push([dol > 0.85, 'Kanal doluluğu %' + Math.round(dol * 100)]);
       if (P.yikamaEksik) { puan -= P.yikamaEksik * 5; mad.push([false, P.yikamaEksik + ' kez yıkamadan eğe değiştirildi']); } else mad.push([true, 'Her eğe sonrası yıkama']);
-      var sg2 = m.saglamOran; if (sg2 > 4) { puan -= 10; mad.push([false, 'Giriş kavitesi fazla geniş']); }
+      var sg2 = m.saglamOran; if (sg2 > 4 && !OT.giris) { puan -= 10; mad.push([false, 'Giriş kavitesi fazla geniş']); }
     } else {
       if (P.yanlisAnestezi) { puan -= 15 * P.yanlisAnestezi; mad.push([false, 'Yanlış anestezi noktası (' + P.yanlisAnestezi + ')']); } else mad.push([true, 'Doğru anestezi']);
       if (P.yanlisDavye) { puan -= 10; mad.push([false, 'Yanlış davye seçimi']); } else mad.push([true, 'Doğru davye']);
@@ -306,7 +383,10 @@
       if (P.oneri !== 'b') { puan -= 10; mad.push([false, 'Çekim sonrası öneri']); } else mad.push([true, 'Doğru çekim sonrası öneri']);
     }
     /* serbest gezinme: tamamlanmamış adımlar */
-    var ek = eksikler(); ek.forEach(function (i) { puan -= 8; mad.push([false, 'Eksik adım: ' + ADIM[P.p][i][1]]); });
+    /* adım değeri = 100 / adım sayısı: eksik adım tamamını, otomatik adım yarısını götürür */
+    var deger = 100 / ADIM[P.p].length, ek = eksikler();
+    ek.forEach(function (i) { puan -= deger; mad.push([false, 'Eksik adım: ' + ADIM[P.p][i][1]]); });
+    Object.keys(P.oto || {}).forEach(function (k) { var s2 = ADIM[P.p].filter(function (x) { return x[0] === k; })[0]; if (!s2) return; puan -= deger / 2; mad.push([false, 'Otomatik yapıldı (yarım puan): ' + s2[1]]); });
     if (P.p === 'dolgu') {
       if (m.kompozit && !P.bondOk) { puan -= 15; mad.push([false, 'Bond sürülmeden dolgu: kenar sızıntısı ve kopma riski']); }
       else if (m.kompozit && !P.asitOk) { puan -= 6; mad.push([false, 'Asitlenmeden bond: bağlanma zayıf']); }
@@ -382,6 +462,7 @@
     if ((a = t.closest('[data-tv-tsec]'))) { var k = a.getAttribute('data-tv-tsec'); P.tepsiSec[k] = !P.tepsiSec[k]; a.setAttribute('aria-pressed', String(!!P.tepsiSec[k])); return; }
     if (t.closest('[data-tv-tok]')) { var dg = P.tepsiGer.filter(function (k2) { return P.tepsiSec[k2]; }).length, fz = Object.keys(P.tepsiSec).filter(function (k2) { return P.tepsiSec[k2] && P.tepsiGer.indexOf(k2) < 0; }).length; C.kaydet('asistan', 'tepsi', Math.max(0, (dg - fz) / P.tepsiGer.length * 100)); C.toast(dg + '/' + P.tepsiGer.length + ' doğru alet' + (fz ? ', ' + fz + ' gereksiz' : '') + '. Hekim tedaviye başlıyor.'); P.tepsi = false; boya(); return; }
     if ((a = t.closest('[data-tv-git]'))) { if (!a.disabled) git(+a.getAttribute('data-tv-git')); return; }
+    if (t.closest('[data-tv-oto]')) { otoTamamla(); return; }
     if (t.closest('[data-tv-bitirsor]')) { if (eksikler().length) { P.sorBitir = true; boyaPanel(); } else bitir(); return; }
     if (t.closest('[data-tv-bitiron]')) { bitir(); return; }
     if (t.closest('[data-tv-yikakuru]')) { if (!P.asitOk) { C.toast('Önce asit jel sür.'); return; } DNVOX.kaplaDegis(P.D, 1, 2); P.yikaOk = true; if (viewer) { viewer.su(1.6); viewer.yenile(); } C.toast('Asit yıkandı, kurulandı: mine tebeşir beyazı.'); boyaPanel(); return; }
@@ -401,7 +482,7 @@
     if (t.closest('[data-tv-guta]')) { var top = 0; P.D.kanallar.forEach(function (q, i) { top += DNVOX.gutaperka(P.D, i); }); P.doluluk = top / Math.max(1, P.D.kanallar.length); if (viewer) { viewer.ege(null); P.D.kanallar.forEach(function (q, i) { viewer.kon(i, 'guta'); }); viewer.yenile(); } C.toast('Kanallar gütaperkayla dolduruldu (%' + Math.round(P.doluluk * 100) + ').'); ilerle(); return; }
     /* çekim */
     if ((a = t.closest('[data-tv-davye]'))) { var dv = a.getAttribute('data-tv-davye'), dogru = P.fdi > 30 ? 'altmolar' : 'ustmolar'; if (dv !== dogru) { P.yanlisDavye = true; C.toast('Bu davye bu dişe uymaz: uç biçimi kök yapısına göre seçilir.'); return; } P.davyeOk = true; P.gevOk = false; if (viewer) viewer.davye(); boyaPanel(); return; }
-    if (t.closest('[data-tv-cikar]')) { if ((P.gev || 0) < 100) { C.toast('Diş henüz yeterince gevşemedi.'); return; } var u0 = performance.now(); var k3 = function () { var u = Math.min(1, (performance.now() - u0) / 1400); viewer.cikar(u); if (u < 1) requestAnimationFrame(k3); else { P.cikti = true; viewer.soketTik(function () { if (P.adim === 4) { C.toast(P.kirik ? 'Soketde kırık kök ucu kaldı: radyografi ve cerrahi gerekir.' : 'Kökler tam, soket temiz.'); ilerle(); } }); boyaPanel(); } }; requestAnimationFrame(k3); return; }
+    if (t.closest('[data-tv-cikar]')) { if ((P.gev || 0) < 100) { C.toast('Diş henüz yeterince gevşemedi.'); return; } var u0 = performance.now(); var k3 = function () { if (!viewer || !P) return; var u = Math.min(1, (performance.now() - u0) / 1400); viewer.cikar(u); if (u < 1) requestAnimationFrame(k3); else { P.cikti = true; viewer.soketTik(function () { if (P.adim === 4) { C.toast(P.kirik ? 'Soketde kırık kök ucu kaldı: radyografi ve cerrahi gerekir.' : 'Kökler tam, soket temiz.'); ilerle(); } }); boyaPanel(); } }; requestAnimationFrame(k3); return; }
     if (t.closest('[data-tv-tampon]')) { if (viewer) viewer.tampon(); P.tampon = true; boyaPanel(); return; }
     if ((a = t.closest('[data-tv-oneri]'))) { P.oneri = a.getAttribute('data-tv-oneri'); ilerle(); }
   };

@@ -218,6 +218,24 @@ test('çürük türleri ve kaplama: dört tür doğru yüzde, pulpaya değmez; a
   assert.equal(VX.pulpaYakin(T, [999, 999, 999]), 99);
 });
 
+test('anatomi 3B: diş çıkar + kesit + sinematik tur; üst diş ters kurulur; otomatik tamamla yarım puan', () => {
+  const d = read(D('dn-3d.js')), a = read(D('dn-anatomi.js')), t = read(D('dn-tedavi.js'));
+  ['incele', 'kesit', 'yerine', 'tur: turBaslat', 'turBitir', 'durum:'].forEach((k) => assert.ok(d.indexOf(k) > 0, 'anatomi API ' + k));
+  const tur = d.match(/const TUR = \[([\s\S]*?)\n  \];/)[1]; assert.ok((tur.match(/\{ y: '/g) || []).length >= 6, 'turda en az 6 durak'); assert.match(tur, /incele: 36/); assert.match(tur, /kesit: true/);
+  ["'Mine'", "'Dentin'", "'Pulpa odası'", "'Kök kanalı'"].forEach((k) => assert.ok(d.indexOf(k) > 0, 'kesit etiketi ' + k));
+  assert.match(d, /localClippingEnabled = true/); assert.match(d, /S\.controls\.addEventListener\('start'/, 'sürükleyince tur duraklar');
+  ['tur', 'cikar', 'kesit', 'yerine', 'turbitir'].forEach((k) => assert.ok(a.indexOf("'" + k + "'") > 0 || a.indexOf('"' + k + '"') > 0, 'düğme ' + k));
+  /* görünüm: tepe renkleri doğrusal uzayda, diş eti bölgeleri, ünit ışığı */
+  assert.match(d, /const lin = /); assert.match(d, /x\.renk = C; x\.bolge = B;/); assert.match(d, /SpotLight\(0xfff2df/); assert.match(d, /PointLight\(0xff9c8e/);
+  /* üst diş: y çevrilerek kurulur, kron yukarıda; üç kanal */
+  const w = {}; vm.runInNewContext(read(D('data/dn-agiz.js')), { window: w });
+  const VX = require(path.join(ROOT, D('dn-voksel.js'))), U = VX.disKur(w.AXDENTIS_AGIZ.parca.find((p) => p.fdi === 26), { curuk: 'yok', ters: true });
+  assert.ok(U.top > U.cej && U.ilk[1] > 3000 && U.ilk[3] > 500, 'üst molar katmanları'); assert.ok(U.kanallar.length >= 2, 'üst molar kanalları ' + U.kanallar.length);
+  /* otomatik tamamla: düğme, tamamlanmamış adımda görünür; adım değeri 100/n, otomatik yarısı */
+  assert.match(t, /data-tv-oto/); assert.match(t, /tamam\(P\.adim\) \? '' :/); assert.match(t, /var deger = 100 \/ ADIM\[P\.p\]\.length/); assert.match(t, /puan -= deger \/ 2/);
+  assert.match(t, /Otomatik yapıldı \(yarım puan\)/); assert.match(d, /oto: \(a, L, ms, bitti\)/);
+});
+
 test('klinik günleri: 10 gün × 3 = 30 kurgusal hasta, tekil ad, geçerli tedavi; serbest gezinme ve eksik adım cezası', () => {
   const t = read(D('dn-tedavi.js'));
   const H = vm.runInNewContext('(' + t.match(/var HASTA = (\[[\s\S]*?\n  \]);/)[1] + ')');
@@ -342,6 +360,8 @@ P=T.durum(); P.anestezi=true;P.uyusuk=true; await w(1200); q('[data-tv-ileri]').
 q('[data-tv-ileri]').click(); await w(200); q('[data-tv-davye="ustmolar"]').click(); log.yanlisDavye=!!P.yanlisDavye; q('[data-tv-davye="altmolar"]').click(); P.gev=100;P.gevOk=true; await w(1200); q('[data-tv-ileri]').click(); await w(200);
 q('[data-tv-cikar]').click(); await w(2000); log.cikti=!!P.cikti;
 q('[data-tv-menu]').click(); await w(200); q('[data-tv-serbest^="dolgu|46|okluzal-mezial"]').click(); await bekle(()=>T.sahne()); q('[data-tv-git="4"]').click(); log.atla=T.durum().adim; log.atlandi=Object.keys(T.durum().atlandi||{}).length; q('[data-tv-bitirsor]').click(); log.sor=!!q('[data-tv-bitiron]'); q('[data-tv-bitiron]').click(); log.atlaPuan=T.durum().puan; log.eksikMetin=/Eksik adım/.test(document.getElementById('tedavi').textContent);
+q('[data-tv-menu]').click(); await w(200); q('[data-tv-serbest^="dolgu|36|bukkal"]').click(); await bekle(()=>T.sahne()); for(let k=0;k<6&&!T.durum().bitti;k++){const b=q('[data-tv-oto]'); if(!b)break; b.click(); await bekle(()=>!T.durum().otoCal);} log.otoBitti=!!T.durum().bitti; log.otoPuan=T.durum().puan; log.otoKalan=DNVOX.olc(T.durum().D).curukKalan;
+DN.core.setTab('anatomi:3b'); await bekle(()=>DN.st.anatomi.sahne()); const A3=DN.st.anatomi.sahne(); q('button[data-an3-is="cikar"]').click(); await bekle(()=>A3.durum()&&!q('button[data-an3-is="kesit"]').disabled); A3.kesit(true); await bekle(()=>A3.durum().kesik); log.kesit=A3.durum(); log.lbl=document.querySelectorAll('.dn3-lbl').length; A3.tur(); await w(600); log.tur=A3.turDurum(); A3.turBitir(); await w(300); log.turSon=A3.turDurum();
 return JSON.stringify(log);})()`;
 test('Chrome + WebGL: 3B ağız açılır; dolgu, kanal ve çekim uçtan uca puan üretir', async () => {
   if (!CHROME || !T3) { console.log('  ATLANDI  ' + (!CHROME ? 'Chrome yok' : 'yerel three.js yok (DENTIS_T3=…/three)')); return; }
@@ -377,6 +397,9 @@ test('Chrome + WebGL: 3B ağız açılır; dolgu, kanal ve çekim uçtan uca pua
     assert.ok(o.yanlisDavye, 'yanlış davye kaydedildi'); assert.ok(o.cikti, 'diş çıktı');
     assert.equal(o.atlamaUyari, false, 'tamam adımdan geçiş uyarı yazmaz'); assert.equal(o.atla, 4, 'serbest gezinme adıma gider'); assert.equal(o.atlandi, 1);
     assert.ok(o.sor, 'eksik adımda onay'); assert.ok(o.atlaPuan < 40, 'atlanan adımlar puan düşürür: ' + o.atlaPuan); assert.ok(o.eksikMetin);
+    assert.ok(o.otoBitti, 'bütün adımlar otomatik tamamlanır'); assert.ok(o.otoPuan >= 40 && o.otoPuan <= 52, 'hepsi otomatik ≈ yarım puan: ' + o.otoPuan); assert.ok(o.otoKalan < 0.02, 'otomatik kavite çürüğü temizler');
+    assert.ok(o.kesit && o.kesit.kesik, 'diş kesiti açıldı'); assert.ok(o.kesit.et.indexOf('Mine') >= 0 && o.kesit.et.indexOf('Pulpa odası') >= 0, 'etiketler ' + JSON.stringify(o.kesit.et)); assert.equal(o.lbl, o.kesit.et.length);
+    assert.ok(o.tur && o.tur.i === 0 && o.tur.n >= 6, 'tur başladı'); assert.equal(o.turSon, null, 'tur kapandı');
   } finally { try { ch.kill(); } catch (e) {} srv.close(); setTimeout(() => { try { fs.rmSync(W, { recursive: true, force: true }); } catch (e) {} }, 500); }
 });
 
