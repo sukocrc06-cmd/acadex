@@ -17,6 +17,13 @@
     '.an-alt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}' +
     '.an-3b{position:relative;height:min(64vh,600px);min-height:380px;border-radius:22px;overflow:hidden;border:1.5px solid #F1CBC6;background:radial-gradient(ellipse at 50% 35%,#FDFBF8,#EAF4F2 60%,#D2E6E2)}.an-3b-yuk{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:600;color:var(--ink2)}' +
     '.an-3b-cubuk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.an-3b-ac{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;font-weight:600}.an-3b-ac input{accent-color:var(--teal)}' +
+    '.dn3-etk{position:absolute;inset:0;pointer-events:none;overflow:hidden}.dn3-lbl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;font:700 12.5px "Instrument Sans",sans-serif;color:#0D1838;white-space:nowrap;transition:opacity .2s;animation:dn3-in .5s var(--spring) both}.dn3-lbl i{width:9px;height:9px;border-radius:50%;background:#fff;border:2.5px solid #0D1838;margin-left:-6px;box-shadow:0 0 0 3px rgba(255,255,255,.6)}.dn3-lbl{margin-top:-9px;text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 12px #fff}' +
+    '@keyframes dn3-in{from{opacity:0;filter:blur(4px)}}.dn3-num{position:absolute;left:0;top:0;margin:-9px 0 0 -11px;min-width:22px;padding:2px 4px;border-radius:7px;background:rgba(13,24,56,.86);color:#fff;font:700 10.5px "JetBrains Mono",monospace;text-align:center;animation:dn3-in .4s both}' +
+    '.dn3-tur{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 14px 10px;border-radius:16px;background:rgba(13,24,56,.88);backdrop-filter:blur(8px);color:#F2F6FB;box-shadow:0 18px 30px -18px rgba(0,0,0,.6);animation:dn3-in .4s both}.dn3-tur p{margin:0 0 8px;font-size:14.5px;line-height:1.45;font-weight:500}' +
+    '.dn3-tur-alt{display:flex;align-items:center;gap:6px}.dn3-tur-n{display:flex;gap:5px;margin-right:auto}.dn3-tur-n i{width:8px;height:8px;border-radius:50%;background:#3A4A72}.dn3-tur-n i.ok{background:#7FF0C8}.dn3-tur-n i.on{background:#fff;transform:scale(1.25)}' +
+    '.dn3-tur button{width:34px;height:30px;border-radius:9px;border:1.5px solid #3A4A72;background:transparent;color:#fff;font-size:13px}.dn3-tur button:hover{background:#24345C}.dn3-tur-bar{height:3px;border-radius:9px;background:#24345C;margin-top:8px;overflow:hidden}.dn3-tur-bar b{display:block;height:100%;background:#7FF0C8;animation:dn3-bar linear both}@keyframes dn3-bar{from{width:0}to{width:100%}}' +
+    '.an-3b-is{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.an-3b-is .btn[disabled]{opacity:.45}' +
+    '@media(max-width:640px){.dn3-tur{left:8px;right:8px;bottom:8px;padding:9px 11px 8px}.dn3-tur p{font-size:12.5px;margin-bottom:6px}.dn3-lbl{font-size:11px}.dn3-num{font-size:9px;min-width:18px}}' +
     '.dn3-etiket{position:absolute;pointer-events:none;padding:4px 9px;border-radius:9px;background:var(--ink);color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(13,24,56,.6)}' +
     '.an-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:18px;align-items:start}@media(max-width:980px){.an-g{grid-template-columns:1fr}}' +
     '.an-ark{position:relative;border-radius:22px;background:radial-gradient(ellipse at 50% 50%,#FFF6F4 0,#FDEBE8 55%,#F7DAD6 100%);border:1.5px solid #F1CBC6;overflow:hidden}' +
@@ -206,7 +213,8 @@
     if (alt === '3b') {
       h += '<div class="an-g"><div><div class="an-3b" data-an3><div class="an-3b-yuk">' + C.mine(60, { salla: true }) + '<br>Fantom kafa hazırlanıyor…</div></div>' +
         '<div class="an-3b-cubuk">' + [['maske', 'Fantom yüz'], ['diseti', 'Diş eti'], ['kemik', 'Çene kemiği'], ['dil', 'Dil']].map(function (k) { return '<button type="button" class="chip" data-k3="' + k[0] + '" aria-pressed="' + k3[k[0]] + '">' + k[1] + '</button>'; }).join('') + '<label class="an-3b-ac">Ağız açıklığı <input type="range" min="0" max="30" value="' + acik3 + '" data-ac3></label></div>' +
-        '<p class="sub" style="margin-top:8px;font-size:13px">Sürükle: döndür · tekerlek ya da iki parmak: yakınlaştır · dişe dokun: seç. Diş eti ve kemiği kapatınca kökleri görürsün. Süt dişleri için 2B şemayı kullan.</p></div>' +
+        '<div class="an-3b-is" data-an3-is>' + isDug() + '</div>' +
+        '<p class="sub" style="margin-top:8px;font-size:13px">Sürükle: döndür · tekerlek ya da iki parmak: yakınlaştır · dişe dokun: seç, sonra “Dişi çıkar” ile yuvasından al ve kesitine bak. Diş eti ve kemiği kapatınca kökleri görürsün. Süt dişleri için 2B şemayı kullan.</p></div>' +
         '<div data-kart>' + kart() + '</div></div>';
     } else if (alt === 'odontogram') {
       h += '<div class="an-g"><div><div class="seg" style="margin-bottom:10px">' + [['daimi', 'Daimi (32)'], ['sut', 'Süt (20)']].map(function (k) { return '<button type="button" class="chip" data-kip="' + k[0] + '" aria-pressed="' + (kip === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div>' +
@@ -236,11 +244,20 @@
       if (alt !== '3b' || !el.contains(kap)) return;
       var y = kap.querySelector('.an-3b-yuk'); if (y) y.remove();
       if (kip === 'sut' || secili > 50) { kip = 'daimi'; secili = 36; }
-      v3 = D3.anatomi(kap, { acik: acik3, ad: function (f) { return V.disAd(f); }, onSec: function (f) { secili = f; var k = el.querySelector('[data-kart]'); if (k) k.innerHTML = kart(); C.live(f + ': ' + V.disAd(f)); C.kaydet('anatomi', '3b', Math.min(100, (an3Gor[f] = 1, Object.keys(an3Gor).length) / 10 * 100)); DN.bridgeSend(); } });
+      an3Is = 'yerinde'; an3Tur = false; isBoya();
+      v3 = D3.anatomi(kap, { acik: acik3, ad: function (f) { return V.disAd(f); }, onIncele: function (d, f, kn) { an3Is = d; if (d === 'kesit') { C.live(f + ' kesiti: mine, dentin, pulpa' + (kn ? ', ' + kn + ' kanal' : '')); C.kaydet('anatomi', 'kesit3b', 100); DN.bridgeSend(); } isBoya(); }, onTur: function (i, n) { an3Tur = i >= 0; if (!an3Tur) an3Is = 'yerinde'; if (i === n - 1) C.kaydet('anatomi', 'tur', 100); isBoya(); }, onSec: function (f) { secili = f; isBoya(); var k = el.querySelector('[data-kart]'); if (k) k.innerHTML = kart(); C.live(f + ': ' + V.disAd(f)); C.kaydet('anatomi', '3b', Math.min(100, (an3Gor[f] = 1, Object.keys(an3Gor).length) / 10 * 100)); DN.bridgeSend(); } });
       Object.keys(k3).forEach(function (k) { if (!k3[k]) v3.katman(k, false); });
     }).catch(function (e) { yazi('3B yüklenemedi (' + X(e.message) + '). <button type="button" class="btn s" data-alt="odontogram">2B şemayı aç</button>'); });
   };
   var an3Gor = {};
+  /* diş inceleme ve tur düğmeleri: durum 3B'den gelir (yerinde | kalkiyor | vitrin | kesit | tur) */
+  var an3Is = 'yerinde', an3Tur = false;
+  var isDug = function () {
+    var mesgul = an3Is === 'kalkiyor', d = function (k, m, on) { return '<button type="button" class="btn s ' + (k === 'tur' ? 't' : 'g') + '" data-an3-is="' + k + '"' + (on ? '' : ' disabled') + '>' + m + '</button>'; };
+    if (an3Tur) return d('turbitir', '✕ Turu bitir', true);
+    return d('tur', '▶ Sinematik tur', true) + d('cikar', '🦷 Dişi çıkar · ' + secili, an3Is === 'yerinde') + d('kesit', an3Is === 'kesit' ? 'Kesiti kapat' : '✂ Kesit', an3Is === 'vitrin' || an3Is === 'kesit') + d('yerine', '↩ Yerine koy', an3Is === 'vitrin' || an3Is === 'kesit') + (mesgul ? '<span class="sub" style="align-self:center;font-size:12.5px">diş yuvasından çıkıyor…</span>' : '');
+  };
+  var isBoya = function () { var k = el && el.querySelector('[data-an3-is]'); if (k && k.tagName !== 'BUTTON') k.innerHTML = isDug(); };
   var evreMetin = function () { var e = EVRE[curuk]; return '<b>' + curuk + ' · ' + X(e.ad) + '</b><br>' + X(e.d) + (e.vaka ? '<div style="margin-top:8px"><button type="button" class="btn s" data-vaka-ac="' + e.vaka + '">Bu tabloyla gelen hastayı muayene et →</button></div>' : ''); };
   var yasYazi = function (y) { return y < 1 ? Math.round(y * 12) + ' ay' : (Math.round(y * 4) / 4).toString().replace('.', ',') + ' yaş'; };
   var yasOlay = function () {
@@ -278,6 +295,13 @@
   var tikla = function (e) {
     var t = e.target;
     var a = t.closest('[data-alt]'); if (a) { alt = a.getAttribute('data-alt'); boyaAlt(); DN.bridgeSend(); return; }
+    var isb = t.closest('button[data-an3-is]'); if (isb && v3) { var ik = isb.getAttribute('data-an3-is');
+      if (ik === 'tur') { an3Tur = true; isBoya(); v3.tur(); }
+      else if (ik === 'turbitir') v3.turBitir();
+      else if (ik === 'cikar') { an3Is = 'kalkiyor'; isBoya(); v3.incele(secili); }
+      else if (ik === 'kesit') v3.kesit(an3Is !== 'kesit');
+      else if (ik === 'yerine') { an3Is = 'kalkiyor'; isBoya(); v3.yerine(); }
+      return; }
     var k3b = t.closest('[data-k3]'); if (k3b) { var kk3 = k3b.getAttribute('data-k3'); k3[kk3] = !k3[kk3]; k3b.setAttribute('aria-pressed', String(k3[kk3])); if (v3) v3.katman(kk3, k3[kk3]); return; }
     var k = t.closest('[data-kip]'); if (k) { kip = k.getAttribute('data-kip'); secili = kip === 'sut' ? 85 : 36; boyaAlt(); return; }
     var gz = t.closest('[data-gizle]'); if (gz) { e.stopPropagation(); var kk = gz.getAttribute('data-gizle'), g = el.querySelector('.an-katman[data-doku="' + kk + '"]'); if (g) { g.classList.toggle('kapali'); gz.textContent = g.classList.contains('kapali') ? '○' : '◉'; } return; }
@@ -321,6 +345,7 @@
       });
       boyaAlt();
     },
+    sahne: function () { return v3; },
     show: function (a) { if (a && /^(3b|odontogram|kesit|surme|bul)$/.test(a)) { alt = a; boyaAlt(); } else if (alt === '3b' && !v3) boyaAlt(); },
     hide: function () { if (v3) { try { v3.yok(); } catch (e) { } v3 = null; } },
     seviye: function () { boyaAlt(); },

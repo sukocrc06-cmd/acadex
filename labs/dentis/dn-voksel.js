@@ -9,7 +9,7 @@
 (function (kok) {
   'use strict';
   var BOS = 0, MINE = 1, DENTIN = 2, PULPA = 3, CURUK = 4, KOMP = 5, KOMP_S = 6, GUTA = 7;
-  var RENK = { 1: [0.93, 0.91, 0.84], 2: [0.91, 0.80, 0.58], 3: [0.82, 0.25, 0.32], 4: [0.40, 0.27, 0.16], 5: [0.98, 0.95, 0.80], 6: [0.95, 0.91, 0.82], 7: [0.93, 0.50, 0.30] };
+  var RENK = { 1: [0.93, 0.91, 0.84], 2: [0.95, 0.88, 0.70],   /* sRGB tonu: kesilmiş dentin açık sarı (çürükle karışmasın) */ 3: [0.82, 0.25, 0.32], 4: [0.40, 0.27, 0.16], 5: [0.98, 0.95, 0.80], 6: [0.95, 0.91, 0.82], 7: [0.93, 0.50, 0.30] };
   /* freze direnci: büyük = zor kesilir (aeratör / mikromotor için çarpan) */
   var SERT = { 1: 3.2, 2: 1.4, 3: 0.6, 4: 0.45, 5: 0.5, 6: 1.6, 7: 0.8 };
 
@@ -78,9 +78,11 @@
     return d;
   };
 
-  /* ---------- diş kur: s = { curuk: 'okluzal'|'okluzal-distal'|'yok', derin: 0..1, pulpaya: bool, h } ---------- */
+  /* ---------- diş kur: s = { curuk: 'okluzal'|'okluzal-distal'|'okluzal-mezial'|'bukkal'|'yok', derin: 0..1, pulpaya: bool, h, kron (mm), ters (üst diş) } ---------- */
   var disKur = function (parca, s) {
-    s = s || {}; var h = s.h || 0.3, A = parcaAc(parca), G = vokselle(A.P, A.I, h, !!s.ayna);
+    s = s || {}; var h = s.h || 0.3, A = parcaAc(parca);
+    if (s.ters) { var Pt = Float32Array.from(A.P); for (var ti = 1; ti < Pt.length; ti += 3) Pt[ti] = -Pt[ti]; A = { P: Pt, I: A.I }; }   /* üst diş: y çevrilir, kron yukarıda kurulur (çağıran geri çevirir) */
+    var G = vokselle(A.P, A.I, h, !!s.ayna);
     var N = G.nx * G.ny * G.nz, d = uzaklik(G, G.ic), mat = new Uint8Array(N), dens = new Float32Array(N), orij = new Uint8Array(N);
     var top = G.mx[1], cej = top - (s.kron || 7.2), i, x, y, z;
     var yy = function (j) { return G.o[1] + (Math.floor(j / G.nx) % G.ny + 0.5) * h; };
