@@ -238,7 +238,7 @@ const akademik = (t) => t.split('\n').map((l) => l.replace(/farklılaşıyor/, '
 test('B1 önizleme: asetat başına önce/sonra/fark/gerekçe, kaynak ya da "yeni bilgi yok", sınırlar ve dört düğme', async () => {
   const d = deste(), F = hazir(d, { groq: (g) => plan(g, akademik, { sinir: ['Terimler korunarak ton değişti.'] }) });
   F.sdGonder('4-5. slaytları akademik yap'); assert.equal(etiket(F), 'onay'); assert.equal(F.fn.n, 0, 'onaydan önce istek yok');
-  const onay = F.sdKart(son(F), true); assert.match(onay, /Bu düzenleme önerisi için yazdığınız komut ve seçilen slaytların gerekli metinleri Groq hizmetine gönderilir\./); assert.match(onay, /data-sh-onay>/);
+  const onay = F.sdKart(son(F), true); assert.match(onay, /Bu düzenleme önerisi için yazdığınız komut ve seçilen slaytların gerekli metinleri yapay zekâ hizmetine \(Gemini, olmazsa Groq\) gönderilir\./); assert.match(onay, /data-sh-onay>/);
   tik(F, { 'data-sh-onay': '' }); assert.equal(F.SH.durum, 'thinking'); await bekle(); assert.equal(F.fn.n, 1); assert.equal(etiket(F), 'oneri:groq');
   const h = F.sdKart(son(F), true);
   assert.equal((h.match(/data-sh-as="/g) || []).length, 2, 'iki asetat ayrı'); assert.equal((h.match(/data-sh-oge="/g) || []).length, 2);
@@ -377,7 +377,7 @@ test('D6 toplu sınır: >5 asetat, asetat başına >3 öğe, toplam >10 öğe ve
 });
 
 /* ========================================================================== F. ağ ve gizlilik */
-const ONAY1 = 'Bu düzenleme önerisi için yazdığınız komut ve seçilen slaytların gerekli metinleri Groq hizmetine gönderilir. Yalnızca ilgili bağlam ve seçilmiş kaynak parçaları paylaşılır; tam sunum ve tam belgeler gönderilmez. Herhangi bir değişiklik uygulanmadan önce önizleme ve onay sunulur.';
+const ONAY1 = 'Bu düzenleme önerisi için yazdığınız komut ve seçilen slaytların gerekli metinleri yapay zekâ hizmetine (Gemini, olmazsa Groq) gönderilir. Yalnızca ilgili bağlam ve seçilmiş kaynak parçaları paylaşılır; tam sunum ve tam belgeler gönderilmez. Herhangi bir değişiklik uygulanmadan önce önizleme ve onay sunulur.';
 const ONAY2 = 'Belge veya kart kaynaklarından seçilen pasajlar özel içerik barındırabilir. Yalnızca gönderilmesini onayladığınız pasajlar dış hizmete iletilir.';
 test('F1 onaydan önce, kapı kapalıyken ve vazgeçte sıfır istek; kapalı yanıttan sonra yeni istek yok; yerel işler ağsız', async () => {
   const d = deste(), F = hazir(d, { groq: (g) => plan(g, akademik), ortam: { acik: async () => false } });
@@ -516,7 +516,7 @@ const kromKos = () => KROM || (KROM = (async () => {
     R.acik = { gizli: P().hidden, sinif: sun.classList.contains('sh-acik'), aria: ac.getAttribute('aria-expanded'), odak: d.activeElement === P().querySelector('[data-sh-in]') }; R.olc0 = olc();
     R.komut = (ix + 1) + '. ' + (${JSON.stringify(lang)} === 'en' ? 'slide: make it more academic' : 'slaytı akademik yap');
     await gonder(${JSON.stringify(lang)} === 'en' ? 'make slide ' + (ix + 1) + ' more academic' : (ix + 1) + '. slaytı akademik yap');
-    R.onay = { st: st(), istek: sh(), metin: P().textContent.indexOf(${JSON.stringify('Bu düzenleme önerisi için yazdığınız komut ve seçilen slaytların gerekli metinleri Groq hizmetine gönderilir.')}) >= 0, dugme: !!P().querySelector('[data-sh-onay]') };
+    R.onay = { st: st(), istek: sh(), metin: P().textContent.indexOf(${JSON.stringify('Bu düzenleme önerisi için yazdığınız komut ve seçilen slaytların gerekli metinleri yapay zekâ hizmetine (Gemini, olmazsa Groq) gönderilir.')}) >= 0, dugme: !!P().querySelector('[data-sh-onay]') };
     await bas('[data-sh-onay]'); R.oneri = { st: st(), istek: sh(), as: P().querySelectorAll('[data-sh-as]').length, uygula: !!P().querySelector('[data-sh-uygula]'), duzen: !!P().querySelector('[data-sh-duzen]'), yeniden: !!P().querySelector('[data-sh-yeniden]'), vazgec: !!P().querySelector('[data-sh-vazgec]'), deste: hd.text === t0, govdeTam: JSON.stringify(window.__govde || {}).indexOf('Asfalt ve beton') < 0 && JSON.stringify(window.__govde || {}).indexOf('Asphalt stores') < 0 && JSON.stringify(window.__govde || {}).indexOf('Sorular?') < 0 };      /* başlıklar bağlam olarak gider; hedef dışı asetat gövdesi gitmez */
     R.olc1 = olc();
     var A = window.AX_EN && window.AX_EN.t, eksik = [], cevir = function (t) { if (A[t] != null) return true; var r = t.replace(/[0-9]+/g, '{#}'); if (A[r] != null) return true; var k = t.replace(/[:…!?.]+$/, ''); return k !== t && !!k && cevir(k); };

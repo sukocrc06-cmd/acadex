@@ -38,7 +38,7 @@ const sayfaKur = (o) => {
     block('  var titleOf = function (s) {', '  var fitThumbs'),
     line('  var GORSEL_EL = '), line('  var gorselVar = '), line('  var yerTutucu = '), line('  var bodyOf = '),
     block('  var credText = function', '  imGrid.addEventListener'),
-    block('  var illustrate = function (made, topic) {', '  /* BOŞ ŞERİT').replace(/\bfn\('sunum-research'/g, "__fn('sunum-research'"),
+    block('  var GP_ORAN = ', '  /* BOŞ ŞERİT')      /* #86: görsel politikası (gorselPolitika) illustrate'in hemen önünde */.replace(/\bfn\('sunum-research'/g, "__fn('sunum-research'"),
   ].join('\n');
   const desteler = o.desteler;
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>gorsel</title><link rel="stylesheet" href="${pathToFileURL(path.join(o.repo || ROOT, 'css/acadex-ink.css')).href}">
@@ -121,7 +121,7 @@ ${VS}
         rq.forEach(function (x, k) { var sl = made[x.i]; if (!sl || sl.lay === 'cover' || k % 2) return; var ch = newSlide('chart', 'Chart', ['A 10', 'B 20'], { data: { type: 'bar', labels: ['A', 'B'], data: [10, 20] } }); sl.els = ch.els; sl.lay = 'chart'; sl.v = 0; degisen.push(x.i); });
         SUNUCU.coz(); await bekle(); await bekle();
       }
-      var r = { deste: d, slaytlar: rapor(made, once, onceImza, deste), istek: ISTEK.slice(n0), degisen: degisen };
+      var r = { deste: d, slaytlar: rapor(made, once, onceImza, deste), istek: ISTEK.slice(n0), degisen: degisen, pol: typeof gpSon !== 'undefined' && gpSon ? { profil: gpSon.profil, butce: gpSon.butce } : null };
       if (ayar.ekleme) {
         /* ikinci basım: aynı şeritler destenin sonuna eklenir; sunucu destede zaten olan fotoğrafları da aday gösterir */
         var var0 = []; made.forEach(function (sl) { sl.els.forEach(function (e) { if (e.type === 'img' && e.src) var0.push({ id: e.kaynak && e.kaynak.id, alt: 'subject photo', w: 1200, h: 800, large: e.src, thumb: e.src, photographer: e.credit, page: e.creditUrl, source: e.kaynak && e.kaynak.saglayici }); }); });

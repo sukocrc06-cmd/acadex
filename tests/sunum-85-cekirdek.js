@@ -82,7 +82,7 @@ test('A1 kayıpsız dönüşüm: tek KPI, 6 olay, 10-10-10 grafiği, 8×6 tablo,
   const dg = bul(r.j, 'Akış'); assert.equal(dg.kind, 'diagram'); assert.deepEqual(dg.diagram.nodes, ['Güneş ışığı', 'Panel', 'İnvertör', 'Şebeke']);
   const hata = r.j.slides.find((s) => /yaygın hata/.test(s.title)); assert.ok(/^Kurulumda 3 yaygın hata/.test(hata.title), hata.title); assert.ok(r.j.engine.kayip.baslikSayi >= 1);
   assert.ok(r.j.slides.every((s) => s.plan && /^p\d+$/.test(s.plan.id) && s.plan.tur === s.kind), 'her asetatın plan kaydı: kalıcı id + son tür');
-  assert.equal(r.j.engine.surum, 85); assert.ok(r.j.engine.zaman.toplam >= 0 && r.j.engine.zaman.butce >= 60000); assert.equal(r.j.engine.cagri.gemini, 1); assert.equal(r.say.qYaz, 0, 'Gemini yazdıysa Groq yazımı yok');
+  assert.equal(r.j.engine.surum, +(SRV_K.match(/const SUNUM_SURUM = (\d+);/) || [])[1]);      /* #86: sürüm tek yerden (B3 el sıkışması) */ assert.ok(r.j.engine.zaman.toplam >= 0 && r.j.engine.zaman.butce >= 60000); assert.equal(r.j.engine.cagri.gemini, r.j.engine.motor === 'gemini' ? 2 : 1, '#86: Gemini motorunda arama planı + yazım'); assert.equal(r.say.qYaz, 0, 'Gemini yazdıysa Groq yazımı yok');
 });
 test('A2 Groq anahtarı yokken Gemini yolu çalışır (yazım + arama planı Gemini, hiç Groq çağrısı yok)', async () => {
   const r = await kos({}, { env: { GROQ_API_KEY: '' } }); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200));
@@ -120,6 +120,9 @@ test('B2 diyagram kodu yapılandırılmış düğümlerden kurulur: model kodu �
 test('B3 sürüm el sıkışması: istemci ISTEMCI_SURUM = sunucu SUNUM_SURUM; dashboard betik adresi sürümlü', () => {
   const a = +(ink.match(/var ISTEMCI_SURUM = (\d+);/) || [])[1], b = +(SRV_K.match(/const SUNUM_SURUM = (\d+);/) || [])[1];
   assert.ok(a && a === b, a + ' ≠ ' + b); assert.match(read('dashboard.html'), /js\/acadex-ink\.js\?v=\d{10,}"/);
+  /* #86: önbellek etiketi sürümle biter (sürüm artıp etiket unutulursa düşer); JS ve CSS aynı etiketi taşır */
+  const h = read('dashboard.html'), vj = (h.match(/js\/acadex-ink\.js\?v=(\d+)"/) || [])[1], vc = (h.match(/css\/acadex-ink\.css\?v=(\d+)"/) || [])[1];
+  assert.ok(vj && vj.endsWith(String(a)), 'betik etiketi ' + vj + ' sürüm ' + a + ' ile bitmiyor'); assert.equal(vc, vj, 'CSS etiketi JS ile aynı değil');
 });
 
 /* =============================== C · gerçek Chrome =============================== */

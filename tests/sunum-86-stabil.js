@@ -41,15 +41,20 @@ const gq = (metin) => ({ ok: true, status: 200, text: async () => JSON.stringify
 const hataY = (st) => ({ ok: false, status: st, text: async () => '{}', json: async () => ({}), headers: { get: () => null } });
 const kos = async (govde, o) => {
   o = o || {}; const say = { gSys: [], groq: [], gemini503: 0 };
-  const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini' };
+  const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini' }, o.env || {});
   const f = async (url, init) => { url = String(url);
     if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: KAYNAK }) };
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sy = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
       if (/SOURCES:/.test(us)) { say.gSys.push(sy); return gm(JSON.stringify(YAZAR)); }
-      if (o.gemini503 && !/web research/i.test(sy)) { say.gemini503++; return hataY(503); }
+      say.gDiger = (say.gDiger || []).concat([/web research/i.test(sy) ? 'arama' : /For each presentation slide, choose the image/.test(sy) ? 'ipucu' : 'diger']);
+      if (o.gemini503 && (o.gemini503 === 'hepsi' || !/web research/i.test(sy))) { say.gemini503++; return hataY(503); }
+      if (/For each presentation slide, choose the image/.test(sy)) return gm(JSON.stringify({ r: [{ i: 0, q: 'solar panel field', entity: '' }] }));
       return /web research/i.test(sy) ? gm(JSON.stringify({ queries: ['güneş enerjisi Türkiye'], en: 'solar capacity Turkey' })) : hataY(404); }
     if (!/api\.groq\.com/.test(url)) return hataY(404);
-    const g = JSON.parse(init.body); say.groq.push(g.messages[0].content.slice(0, 60)); return gq('{}');
+    const g = JSON.parse(init.body); say.groq.push(g.messages[0].content.slice(0, 60));
+    if (/web research/i.test(g.messages[0].content)) return gq(JSON.stringify({ queries: ['güneş enerjisi Türkiye'], en: 'solar capacity Turkey' }));
+    if (/For each presentation slide, choose the image/.test(g.messages[0].content)) return gq(JSON.stringify({ r: [{ i: 0, q: 'solar panel field', entity: '' }] }));
+    return gq('{}');
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
   new Function('createClient', 'Deno', 'fetch', o.kaynak || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok' } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f);
@@ -86,6 +91,28 @@ test('A4 yardım işi: Gemini başarısızsa Groq yedeği sığmayacak istemi g�
   const i = SRV_K.indexOf('groq_boyut'), j = SRV_K.indexOf('if (p === "groq" && gKey) { cagri.groq++;'); assert.ok(i > 0 && j > i, 'boyut denetimi Groq çağrısından önce');
 });
 
+test('A5 üretim motoru: varsayılan gemini → arama planı ve görsel ipucu önce Gemini, Groq çağrılmaz; SUNUM_MOTOR=hibrit → #85 yolu (Groq önce)', async () => {
+  const g = await kos(); assert.equal(g.j.engine.motor, 'gemini'); assert.ok(g.say.gDiger.includes('arama'), 'arama planı Gemini'); assert.ok(!g.say.groq.some((x) => /web research/i.test(x)), 'Groq arama planı çağrılmadı: ' + g.say.groq.join(' | '));
+  const h = await kos({}, { env: { SUNUM_MOTOR: 'hibrit' } }); assert.equal(h.j.engine.motor, 'hibrit'); assert.ok(h.say.groq.some((x) => /web research/i.test(x)), 'hibrit: arama planı Groq');
+  const ill = { action: 'illustrate', topic: 'Güneş', language: 'tr', slides: [{ i: 0, title: 'Panel', text: 'Panel alanı', q: '', entity: '' }] };
+  const gi = await kos(ill); assert.ok(gi.say.gDiger.includes('ipucu') && !gi.say.groq.some((x) => /choose the image/.test(x)), 'görsel ipucu Gemini');
+  const hi = await kos(ill, { env: { SUNUM_MOTOR: 'hibrit' } }); assert.ok(!(hi.say.gDiger || []).includes('ipucu') && hi.say.groq.some((x) => /choose the image/.test(x)), 'hibrit: görsel ipucu Groq');
+  const gy = await kos(ill, { gemini503: 'hepsi' }); assert.ok(gy.say.gDiger.includes('ipucu') && gy.say.groq.some((x) => /choose the image/.test(x)), 'Gemini 503 → Groq yedeği bir kez');
+});
+test('A6 kanıt/onarım/sohbet Groq gövdesi Gemini motorunda önce Gemini (motorFetch); koşuda iki Gemini 5xx sonrası küçük işler Groq; Gemini çağrı tavanı', () => {
+  ['icerikOnar', 'sohbetDuzenle', 'iddiaIsle'].forEach((f) => assert.match(SRV_K, new RegExp('await ' + f + '\\(body, u\\.user\\.id, \\{ env: \\(k\\) => Deno\\.env\\.get\\(k\\), fetch: motorFetch\\(fetch, "'), f));
+  assert.match(SRV_K, /cagri\.gemini < GM_KOSU_MAX && gmHata < 2\)/); assert.match(SRV_K, /if \(r\.durum === "sunucu" \|\| r\.durum === "zaman"\) gmHata\+\+;/);
+  assert.match(SRV_K, /const motorModu = [^\n]*=== "hibrit" \? "hibrit" : "gemini"/);
+  assert.match(SRV_K, /if \(r\.durum === "sunucu" \|\| r\.durum === "zaman" \|\| r\.durum === "kota"\) dus = 1;/, 'motorFetch: işlem içinde bir Gemini düşüşünden sonra Gemini yeniden beklenmez');
+  assert.ok(['gf', 'gn'].every((v) => SRV_K.includes('if (!' + v + '.ok && gk && motorModu((k) => Deno.env.get(k)) === "hibrit") ' + v + ' = await groq(gk, "openai/gpt-oss-20b"')), 'Gemini motorunda Groq 20b ikinci yedeği yok');
+});
+test('A7 istem: kaynak eksikliği yalnız kritik asetatın notunda (madde değil); başlık/açılış/rol kuralları tek yerde; koç sabit fakülte varsaymaz', () => {
+  const i = SRV_K.indexOf('const sys = `You build a factual presentation'), sys = SRV_K.slice(i, SRV_K.indexOf('Return ONLY JSON: {"title"', i));
+  assert.ok(!/say so on the critical slide|name the uncovered ones on the critical slide\)/.test(sys), 'eski çelişki: eksikliği kritik asetatta söyle'); assert.match(sys, /in the notes of the critical slide/);
+  ['max 9 words', 'exactly 3 takeaway bullets', 'ROLE (field "role")', 'Never put a source name in parentheses', 'Never compute a number yourself', 'Never invent numbers', 'Fewer than 45 words'].forEach((t) => assert.equal(sys.split(t).length, 2, 'tek geçmeli: ' + t));
+  assert.ok(!/const sysC = `[^`]*Business Faculty/.test(SRV_K)); assert.match(SRV_K, /presentation coach for \$\{kimC\}/);
+});
+
 /* =============================== B · sunucu saf parça (görsel) =============================== */
 const SRVJ = SRV;
 const dilimJ = (a, b) => { const i = SRVJ.indexOf(a), j = SRVJ.indexOf(b, i); assert.ok(i >= 0 && j > i, 'dilim ' + a); return SRVJ.slice(i, j); };
@@ -113,7 +140,7 @@ const KANCA = "  window.__Y = { yukle: function (D) { deck = D; renderAll(); }, 
   "plan: function (L) { var P = imPlan(deck, L || qaListe(deck).bulgu, false); window.__P = P; return { oto: P.oto.map(function (p) { return p.tur + (p.onay ? '*' : ''); }), elle: P.elle.map(function (x) { return x.code; }), top: P.top }; }, " +
   "uygula: function (sec) { var P = window.__P; P.oto.forEach(function (p) { if (sec && p.onay) p.secildi = true; }); var u = imUygula(P, deck); return { yap: u.yapilan, bek: u.bekleyen, geri: u.geriAlinan, undo: undoS.length }; }, " +
   "durum: function () { return { n: deck.slides.length, undo: undoS.length, j: JSON.stringify(deck.slides), notes: deck.slides.map(function (s) { return s.notes || ''; }), txt: deck.slides.map(function (s) { return arr(s.els).map(function (e) { return e.text || ''; }).join('\\n'); }) }; }, " +
-  "geri: function () { undo(); return deck.slides.length; }, " +
+  "geri: function () { undo(); return deck.slides.length; }, gp: function (S) { return gorselPolitika(S); }, sk: function (S) { S.forEach(function (x) { smartKind(x); }); return S.map(function (x) { return x.k; }); }, gps: function (S) { return gpSeritProfil(S); }, " +
   "akis: function (S, ist) { strips = S; plotMeta.istek = ist; plotHazir = true; return flowIssues().map(function (it) { return { fix: it.fix || '', btn: it.btn || '', msg: it.msg }; }); }, " +
   "akisFix: function (S, ist, fx) { strips = S; plotMeta.istek = ist; plotHazir = true; var L = flowIssues().filter(function (it) { return it.fix === fx; }); try { flowFix(L[0]); } catch (e) {} return strips.map(function (s) { return { t: s.t, b: s.b, notes: s.notes || '' }; }); } };\n";
 const ac = (govde) => { const Z = duzenek({ ink: ink.replace(SON, KANCA + SON) });
@@ -173,6 +200,22 @@ else {
     assert.match(r.d1.notes[2], /^This slide demonstrates how predictive value scales/); assert.ok(r.d1.notes[3].length > 20, 'boş nota koç notu');
     assert.ok(r.u1.yap.length >= 3 && r.u1.undo === r.u0 + 1, 'tek geri al adımı: ' + JSON.stringify(r.u1));
     assert.match(r.d2.txt[3], /night \[1\]\./, 'atıf sayıyı içeren kaynağa'); assert.equal(r.d3.j, r.d1.j, 'geri al yalnız son adımı geri alır');
+  });
+  test('C5 dinamik görsel politikası: veri ağırlıklı deste az fotoğraf (yalnız varlık), görsel ağırlıklı deste daha çok; sayısal asetat fotoğraf adayı değil; şerit ölçüsü aynı', async () => {
+    const im = (q, e) => ({ q: q || '', entity: e || '' });
+    const veri = [{ lay: 'cover', els: [H('k', 'K')] }].concat([0, 1, 2, 3, 4].map((i) => i < 3 ? { lay: 'list', imgq: im('chart'), els: [H('v' + i, 'V'), { id: 'c' + i, type: 'chart', chart: { labels: ['a'], values: [1] } }] } : L('v' + i, 'Metin', ['Gelir 2023 yılında 12, 2024 yılında 15 ve 2025 yılında 18 oldu.'], { imgq: im('money') })));
+    const gorsel = [{ lay: 'cover', els: [H('k', 'K')] }].concat([0, 1, 2, 3, 4].map((i) => L('g' + i, 'Antik kent', ['Tapınak sütunları mermerden yapıldı.', 'Agora kentin merkeziydi.'], { imgq: im('ancient temple columns') })));
+    const dengeli = [{ lay: 'cover', els: [H('k', 'K')] }].concat([0, 1, 2, 3, 4].map((i) => L('d' + i, 'Konu', ['Kısa bir açıklama.'], i < 2 ? { imgq: im('office desk') } : {})));
+    const serit = [{ k: 'cover', t: 'K', b: [] }, { k: 'list', t: 'A', b: ['Gelir 12, 15, 18 milyon'] }, { k: 'stat', t: 'B', b: ['%12 pay'] }, { k: 'list', t: 'C', b: ['Açıklama'] }, { k: 'end', t: 'Son', b: [] }];
+    const r = await ac(`var o = {}; o.v = Y.gp(${JSON.stringify(veri)}); o.g = Y.gp(${JSON.stringify(gorsel)}); o.d = Y.gp(${JSON.stringify(dengeli)}); o.s = Y.gps(${JSON.stringify(serit)}); return o;`);
+    assert.equal(r.v.profil, 'veri'); assert.equal(r.v.butce, 1); assert.equal(r.g.profil, 'gorsel'); assert.equal(r.g.butce, 3); assert.equal(r.g.ust, 12); assert.equal(r.d.profil, 'dengeli'); assert.equal(r.d.butce, 2);
+    assert.ok(r.g.butce > r.d.butce && r.d.butce > r.v.butce, 'profil sırası'); assert.equal(r.s.profil, 'veri');
+    assert.match(ink, /x\.ihtiyac < 2 \|\| gpSayisal\(x\.sl\) \|\| \(pol\.profil === 'veri' && x\.ihtiyac < 3\)/, 'sayısal asetat ve veri profilinde varlıksız asetat aday değil');
+  });
+  test('C6 tek karar: sunucu türü gerekçeyle değiştirdiyse (plan.neden) istemci smartKind yeniden KPI/zaman yapmaz; gerekçesiz liste yine dönüşür', async () => {
+    const b = ['%12 pay — Ana pazar', '%30 artış — Yeni ürün', '%8 düşüş — Eski ürün'];
+    const r = await ac(`var o = Y.sk(${JSON.stringify([{ t: 'A', k: 'list', b: b, plan: { id: 'p1', tur: 'list', neden: 'aralik' } }, { t: 'B', k: 'list', b: b, plan: { id: 'p2', tur: 'list' } }])}); return o;`);
+    assert.deepEqual(r, ['list', 'stat']);
   });
   test('C4 sayfa fazlası: SLIDE_COUNT_OVER (sayı biliniyor) → "(devam)" asetatı ana asetatına geri birleşir (sayılar, atıflar korunur), onaysız', async () => {
     const D = { id: 'dv', title: 'D', lang: 'en', cur: 0, slides: [{ id: 'k', lay: 'cover', notes: '', els: [H('k', 'D')] }, L('m', 'Measurement Methods', ['Remote sensing maps land surface temperature [3].', 'Weather stations record air temperature.']),

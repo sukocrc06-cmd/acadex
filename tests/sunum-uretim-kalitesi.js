@@ -84,8 +84,9 @@ const deste = (title, slides) => ({ title, slides });
 test('A1 istem: dinleyici sabit değil; kitle/yoğunluk/talimat satırları koşullu, varsayılan "university students"', () => {
   assert.ok(srv.includes('You build a factual presentation in ${L} for ${niyet.kitle ? "the AUDIENCE described below" : "university students"}, using ONLY the numbered SOURCES given.'));
   const bf = srv.split('\n').filter((l) => /Business Faculty/.test(l));
-  assert.equal(bf.length, 2, 'Business Faculty yalnız koç istemi (sysC, backlog) ve #66 açıklamasında');
-  assert.ok(bf.some((l) => /const sysC = /.test(l)) && bf.some((l) => /NİYET: istem dinleyiciyi/.test(l)));
+  assert.equal(bf.length, 2, 'Business Faculty yalnız #66 açıklamasında ve #86 koç notunda (istem metninde değil)');
+  assert.ok(!/const sysC = `[^`]*Business Faculty/.test(srv), '#86: koç istemi sabit fakülte varsaymaz'); assert.match(srv, /const nC = urNiyet\(\{ profil: body\?\.profil \}\)/);
+  assert.ok(bf.some((l) => /#86: koç dinleyiciyi/.test(l)) && bf.some((l) => /NİYET: istem dinleyiciyi/.test(l)));
   assert.match(srv, /\$\{niyet\.kitle \? `- AUDIENCE: \$\{niyet\.kitle\}\. Fit vocabulary, depth, examples and tone to this audience/);
   assert.match(srv, /UR_YOGUN\[niyet\.yogunluk\] \? `- DENSITY \(overrides the bullet counts and lengths below\): \$\{UR_YOGUN\[niyet\.yogunluk\]\}/);
   assert.match(srv, /\$\{niyet\.talimat \? `\n- The user message may give USER INSTRUCTIONS written by the user/);
@@ -559,7 +560,7 @@ test('K9 #67 kaynak: sunucu sonuç maddesini silmez; istemci idGuncel ile okur, 
   const blok = cut(srv, 'const urKalite = (slides: any[], lang: string) => {', '\n};\n'), sonuc = blok.slice(blok.indexOf('const si = slides.length - 1'), blok.indexOf('const gor = new Set'));
   assert.ok(!/at\(son|splice|\.bullets\s*=/.test(sonuc), 'sonuç bölümünde silme/atama yok'); assert.match(sonuc, /r\.sonucYeni\+\+/);
   assert.match(srv, /YALNIZ SAYILIR, silinmez \(#67\)/);
-  const qd = cut(ink, '  var qkDestek = function', '  var qaKalite = function'); assert.match(qd, /idGuncel\(r, kyKayit\(d\)\)/); assert.match(qd, /\^\(supported\|contradicted\|unsupported\)\$/);
+  const qd = cut(ink, '  var qkDestek = function', '  var qaKalite = function'); assert.match(qd, /idGuncel\(r, kyKayit\(d\)(?:, d)?\)/); assert.match(qd, /\^\(supported\|contradicted\|unsupported\)\$/);
   assert.ok(!/\.(durum|kontrol|text|warn|why|iddia|src)\s*=[^=]/.test(qd), 'qkDestek yazmaz');
   assert.match(ink, /Object\.keys\(QK_DESTEK\)\.forEach\(function \(c\) \{ ek\[QK_DESTEK\[c\]\[0\]\] = QK_DESTEK\[c\]\[1\]; \}\);/);
   assert.match(QA_ONERI.CONCLUSION_NEW_CLAIM[0], /otomatik değiştirilmedi/); assert.match(QA_ONERI.CONCLUSION_NEW_CLAIM[1], /Nothing was changed automatically/); assert.equal(ICERIK.CONCLUSION_NEW_CLAIM[0], 'info');
@@ -569,8 +570,8 @@ test('K9 #67 kaynak: sunucu sonuç maddesini silmez; istemci idGuncel ile okur, 
 
 /* ================================ H · MALİYET ================================ */
 test('H1 yeni model/ağ çağrısı yok: sunucuda groq( 14, fetch( 17, Gemini ve Tavily adresi birer (#66 öncesiyle aynı)', () => {
-  assert.equal((srv.match(/groq\(/g) || []).length, 13); assert.equal((srv.match(/fetch\(/g) || []).length, 19);      /* #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde (14 → 13; çağrı artmadı) */      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
-  { const b74 = cut(srv, '/* ===================== #74', '/* #74 son */'); assert.equal((b74.match(/fetch\(/g) || []).length, 2); assert.ok(/o\.fetch\(`\$\{PLAN_UC\}/.test(b74) && /o\.fetch\(ID_UC,/.test(b74)); }
+  assert.equal((srv.match(/groq\(/g) || []).length, 10); assert.equal((srv.match(/fetch\(/g) || []).length, 20);      /* #86: görsel ipucu, boş asetat, not ve koç tek yzMetin() çağrı yerinde (Gemini önce, Groq tek yedek; 13 → 10); +1 fetch yzMetin'in gmCagir'a verdiği aynı PLAN_UC */      /* #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde (14 → 13; çağrı artmadı) */      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
+  { const b74 = cut(srv, '/* ===================== #74', '/* #74 son */'); assert.equal((b74.match(/fetch\(/g) || []).length, 3);      /* #86: yzMetin'in gmCagir'a verdiği fetch (aynı PLAN_UC) */ assert.ok(/o\.fetch\(`\$\{PLAN_UC\}/.test(b74) && /o\.fetch\(ID_UC,/.test(b74)); }
   assert.equal((srv.match(/generativelanguage/g) || []).length, 1); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
   const blok = cut(srv, '/* ---------- #66 (Phase 13', 'async function groq');
   assert.ok(!/groq\(|fetch\(|await |Deno\.env|supabase/.test(blok), '#66 bloğu saf');

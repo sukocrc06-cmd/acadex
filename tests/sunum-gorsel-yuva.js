@@ -148,11 +148,11 @@ test('G6 Sunucu: aday listesi (cands), alaka puanı, destede olanı eleme, eski 
   assert.match(sr, /license: "Unsplash License", license_url: "https:\/\/unsplash\.com\/license"/);
   assert.match(sr, /!celiski\(String\(x\.alt \|\| ""\) \+ " " \+ String\(x\.title \|\| ""\), ctxNow, konuNow\)/, 'çelişki süzgeci seçimde yok');
   assert.match(sr, /const UNSPLASH_MAX = 5;/, 'istek sınırı değişti');
-  assert.match(sr, /\.slice\(0, 8\)\.map\(\(x: any\) => \(\{/, 'asetat sınırı (8) değişti');
+  assert.match(sr, /\.slice\(0, 12\)\.map\(\(x: any\) => \(\{/, 'asetat sınırı (12 = istemci görsel profil üst sınırı pol.ust) değişti');
   // yeni model çağrısı yok: illustrate'te yalnız eski Groq ipucu çağrısı var
   const il = sr.slice(sr.indexOf('if (action === "illustrate")'), sr.indexOf('/* ---------------- boş şeridi KAYNAKLA yaz'));
-  assert.equal((il.match(/await groq\(/g) || []).length, 1, 'illustrate yeni model çağrısı yapıyor');
-  assert.ok(!/gemini|generativelanguage/i.test(il));
+  assert.equal((il.match(/await groq\(|await yzMetin\(/g) || []).length, 1, 'illustrate yeni model çağrısı yapıyor');      /* #86: tek çağrı yzMetin (Gemini önce, Groq tek yedek) */
+  assert.ok(!/gmCagir|generativelanguage/i.test(il))      /* #86: Gemini yalnız yzMetin üzerinden (motor seçimi tek yerde); doğrudan sağlayıcı çağrısı yok */;
 });
 
 test('G7 İstemci kuralları: düzen ayrılmaz, uçuş denetimi, künye bağı, PPTX ön indirme, kaçış, boş kutu, kayıt', () => {
@@ -187,7 +187,8 @@ test('G7 İstemci kuralları: düzen ayrılmaz, uçuş denetimi, künye bağı, 
   assert.match(ink, /if \(ct\.gorsel && typeof ct\.gorsel === 'object'\) \{ rs\.gorsel = ct\.gorsel;/, 'görsel ipucu hesaptan geri okunmuyor');
   assert.match(ink, /if \(sl\.imgq\) gorselDurum\(sl, 'ipucu'\);/);
   // sınırlar
-  assert.match(ink, /var cap = Math\.min\(8, Math\.max\(3, Math\.ceil\(made\.length \* 0\.4\)\)\);/);
+  assert.match(ink, /var pol = gpSon = gorselPolitika\(made\), cap = Math\.min\(pol\.ust, 1 \+ pol\.butce \+ 2\);/);      /* #86: sabit %40 yerine profil (veri/dengeli/görsel) bütçesi; dengeli = BUTCE_ORAN */
+  assert.match(ink, /var GP_ORAN = \{ gorsel: 0\.6, dengeli: BUTCE_ORAN, veri: 0\.15 \};/);
   assert.match(ink, /GOVDE_MIN = 18, DUSUS_MAX = 4, ALAKA_MIN = 0\.35, BUTCE_ORAN = 0\.4, SATIR_EM = 9;/);
   assert.ok(!/api\.anthropic|generativelanguage|api\.openai|groq\.com/i.test(blok('  /* ---------- FOTOĞRAF YUVASI MOTORU', '  imGrid.addEventListener')), 'motor model çağırıyor');
 });
@@ -224,7 +225,8 @@ if (!CHROME) {
        gövdesi ≥4 satırda 9 puntodan dara inince yuva kapanır; 19 → 18 asetat, %29,2 → %27,7). Asıl değişmez: deste
        bütçesinin altında kaldıysa bütçe yüzünden dışarıda kalan uygun asetat yoktur. */
     assert.ok(M.fotoPay >= 0.27 && M.fotoPay <= 0.40, 'fotoğraf payı ' + (100 * M.fotoPay).toFixed(1) + '%');
-    S.ana.forEach((D) => { const ic = D.slaytlar.filter((s) => !/^(cover|end|refs)$/.test(s.lay || '')), butce = ic.length ? Math.max(1, Math.round(ic.length * 0.4)) : 0, f = ic.filter((s) => s.foto).length;
+    S.ana.forEach((D) => { const ic = D.slaytlar.filter((s) => !/^(cover|end|refs)$/.test(s.lay || '')), butce = D.pol ? D.pol.butce : ic.length ? Math.max(1, Math.round(ic.length * 0.4)) : 0, f = ic.filter((s) => s.foto).length;      /* #86: bütçe destenin görsel profilinden (veri/dengeli/görsel); dengeli = eski %40 */
+      if (D.pol && D.pol.profil === 'dengeli') assert.equal(D.pol.butce, ic.length ? Math.max(1, Math.round(ic.length * 0.4)) : 0, 'dengeli profil eski %40 bütçesi');
       assert.ok(f <= butce, 'deste ' + D.deste + ' bütçeyi aştı'); if (f < butce) assert.ok(!ic.some((s) => s.gorsel && /^miss:(butce|atanmadi)$/.test(s.gorsel.durum)), 'deste ' + D.deste + ' bütçenin altında ama uygun asetat dışarıda kaldı'); });
     assert.equal(M.kapakFoto, M.kapak, 'kapak fotoğrafsız kaldı');
     assert.equal(M.sifirUygunDeste, 0, 'uygun yuvası olduğu hâlde fotoğrafsız deste');

@@ -103,7 +103,7 @@ test('İSTEMCİ: her aday asetat kendi ipucuyla görsel alır', () => {
   assert.match(ink, /img: x\.image && \(x\.image\.q \|\| x\.image\.entity\)/, 'yazarın görsel ipucu şeride taşınmıyor');
   assert.match(ink, /if \(s\.k === 'cover' && plotMeta\.cover && \(plotMeta\.cover\.q \|\| plotMeta\.cover\.entity\)\) sl\.imgq = plotMeta\.cover; else if \(s\.img\) sl\.imgq = s\.img;/,
     'ipucu asetata taşınmıyor');
-  assert.match(ink, /var cap = Math\.min\(8, Math\.max\(3, Math\.ceil\(made\.length \* 0\.4\)\)\);/, 'görsel sayısı destenin boyuna göre değil');
+  assert.match(ink, /cap = Math\.min\(pol\.ust, 1 \+ pol\.butce \+ 2\)/, 'görsel sayısı destenin boyuna göre değil'); assert.match(ink, /butce: n \? Math\.max\(profil === 'veri' \? 0 : 1, Math\.round\(n \* or\)\)/, '#86: bütçe asetat sayısı × profil oranı');
   // Sunucuya ulaşılamazsa ya da hiç görsel dönmezse eski yol yedek kalır.
   assert.match(ink, /if \(!n\) \{ isBitti\(\); autoPhotos\(made, topic\); return; \}/, 'yedek yol yok');      /* #79 L-01: yedek yola geçmeden iş işareti kapanır */
   assert.match(ink, /console\.warn\('acadex-sunum: görsel yerleştirme', e\); autoPhotos\(made, topic\);/, 'hata hâlinde yedek yol yok');

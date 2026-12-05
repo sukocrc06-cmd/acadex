@@ -139,7 +139,7 @@ const iyi = (ek) => Object.assign({ v: 1, bulgular: [{ code: 'AI_TITLE_MISMATCH'
 
 test('D1 yönlendirici: yazım Gemini\'de (#84, Groq yedek), tek onarım Groq\'ta, toplu onarım ve son QA Gemini\'de, hesap/atıf/sayım JS\'te; bilinmeyen görev null', () => {
   const S = sunucu();
-  assert.equal(S.aiYonlendir('yazim').saglayici, 'gemini'); assert.equal(S.aiYonlendir('toplu_onarim').saglayici, 'gemini');      /* #84 kullanıcı kararı: yazım Gemini birincil */ assert.equal(S.aiYonlendir('onarim').saglayici, 'groq'); assert.equal(S.aiYonlendir('iddia_dogrula').saglayici, 'groq');
+  assert.equal(S.aiYonlendir('yazim').saglayici, 'gemini'); assert.equal(S.aiYonlendir('toplu_onarim').saglayici, 'gemini');      /* #84 kullanıcı kararı: yazım Gemini birincil */ assert.equal(S.aiYonlendir('onarim').saglayici, 'gemini');      /* #86: Gemini ana motor, Groq yedek (motorFetch) */ assert.equal(S.aiYonlendir('iddia_dogrula').saglayici, 'gemini');
   ['son_qa', 'bolum_kapsam', 'resim', 'plan', 'gorsel_qa'].forEach((g) => assert.equal(S.aiYonlendir(g).saglayici, 'gemini', g));
   assert.equal(S.aiYonlendir('iddia_kaynak'), null, 'R5-08: uygulanmamış iddia_kaynak rotası yönlendiricide kalmamalı (iddia yolu #50 iddia_dogrula)');
   ['karar_matrisi', 'hesap', 'ayristirma', 'atif', 'sayim', 'donem_birim', 'sayfa'].forEach((g) => assert.equal(S.aiYonlendir(g).saglayici, 'js', g));
@@ -289,7 +289,7 @@ test('E8 deste başına bir otomatik koşu (yapildi); yeniden en çok 3; kullan�
 });
 test('E9 günlük ve sistem istemi: istem görevi raporla sınırlar; kaynak kodu console.log ile içerik/anahtar basmaz', () => {
   const blok = cut(srv, 'const AI_MODEL:', '/* #74 son */');
-  assert.ok(!/console\.(log|warn|error)/.test(blok), 'blok kendi başına günlük basmaz; işleyici yalnız aiLog satırını basar');
+  assert.ok(!/console\.(log|warn|error)/.test(blok.replace(/console\.log\(JSON\.stringify\(aiLog\("gemini", gorev, r\)\)\);/g, '')), 'blok kendi başına günlük basmaz; yalnız aiLog satırı (#86 motorFetch/yzMetin: sayı/kod, içerik yok)');
   assert.match(srv, /r\.log\.forEach\(\(l\) => console\.log\(JSON\.stringify\(Object\.assign\(\{ rid: r\.yanit\.rid \}, l\)\)\)\)/);
   const S = sunucu(), si = S.FQ_SISTEM('tr', false);
   assert.match(si, /error/i); assert.ok(S.FQ_KODLAR.every((k) => /^AI_/.test(k)), 'teknik önekli kod yok (T2)');

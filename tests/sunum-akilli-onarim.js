@@ -708,7 +708,7 @@ test('I1 ≥30 sentetik senaryo: beklenen sonuç ve bütün sıfır ölçütleri
 test('K1 #53 bloğu: fn yalnız onModel içinde, fetch yok, lookbehind ve \\u kaçışı yok, onay metinleri birebir', () => {
   const om = cut(B53, '  var onModel = function', '  /* tazelik'); assert.doesNotMatch(B53.replace(om, ''), /\bfn\b/); assert.doesNotMatch(B53, /\bfetch\(/);
   assert.doesNotMatch(B53, /\(\?<[=!]/); assert.doesNotMatch(B53, /\\u[0-9a-fA-F]{4}/);
-  assert.ok(B53.indexOf('Bu öneriyi oluşturmak için seçilen slaytın metni, ilgili denetim bulgusu ve seçilen kaynak parçaları Groq hizmetine gönderilir. Tam belge, tam kaynak metni veya bütün sunum gönderilmez. Oluşturulan öneri uygulanmadan önce size gösterilir.') >= 0);
+  assert.ok(B53.indexOf('Bu öneriyi oluşturmak için seçilen slaytın metni, ilgili denetim bulgusu ve seçilen kaynak parçaları yapay zekâ hizmetine (Gemini, olmazsa Groq) gönderilir. Tam belge, tam kaynak metni veya bütün sunum gönderilmez. Oluşturulan öneri uygulanmadan önce size gösterilir.') >= 0);
   assert.ok(B53.indexOf('Belge veya kart kaynaklarından seçilen parçalar özel içerik barındırabilir. Yalnızca gönderilmesini onayladığınız parçalar dış hizmete iletilir.') >= 0);
   const dz = cut(B53, "    if (a('data-on-duzenok')) {", "    if (a('data-on-uygula')) {"); assert.match(dz, /onDenetle\(P2, S\.T, deck\)/);
   const uy = cut(B53, '  var onUygula = function', '  /* basit sözcük'); assert.match(uy, /onBayat\(T, d, L0\)/); assert.match(uy, /onDenetle\(P, T, d\)/);

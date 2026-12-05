@@ -159,7 +159,7 @@ test('1.5 sayım künyesi: engine.sayi = { istenen: contentCount, uretilen }; is
   assert.deepEqual(sy, { istenen: B413['05'].govde.contentCount, uretilen: r.j.slides.length, model: sy.model, bos: sy.bos, birlesen: sy.birlesen });
   assert.equal(sy.model - sy.bos - sy.birlesen, sy.uretilen, 'sayım tutarlı: model − boş − taşınan = üretilen');
   assert.match(srv, /Write \$\{nc\} content slides \(cover and closing are added separately\): exactly \$\{nc\} items in "slides"\. Every section the USER INSTRUCTIONS ask for gets its own slide before any optional one; never a filler slide to reach the count\./);
-  assert.equal((srv.match(/groq\(/g) || []).length, 13, 'Groq çağrı yeri sayısı değişmedi (#85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde; çağrı sayısı artmadı, azaldı)'); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
+  assert.equal((srv.match(/groq\(/g) || []).length, 10, 'Groq çağrı yeri sayısı artmadı (#86: dört küçük iş tek yzMetin() yerinde; #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde; çağrı sayısı artmadı, azaldı)'); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
 });
 test('1.6 istemci: elenen kaynak deck.butunluk.elenen (yalnız ad/site/neden/öncelik) → SOURCE_BUDGET_DROPPED bilgi; öncelikli önce; kapıyı düşürmez', () => {
   assert.match(ink, /var elenen0 = arr\(bt0 && bt0\.elenen\)\.slice\(0, 12\)\.map\(function \(x\) \{ return \{ title: String\(x && x\.title \|\| ''\)\.slice\(0, 160\), site: String\(x && x\.site \|\| ''\)\.slice\(0, 80\), neden:/);
