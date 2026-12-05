@@ -438,6 +438,8 @@
     root.addEventListener('input', function (e) { if (!st || !e.target.matches('[data-k]')) return; var k = e.target.getAttribute('data-k'); st.v[k] = e.target.value; taslakYaz(); benzerAra(); });
     /* sayfanın kısayolları (sınavda 1-5, sunumda Delete…) pencerede yazarken çalışmasın */
     ['keydown', 'keyup', 'keypress'].forEach(function (t) { root.addEventListener(t, function (e) { if (st) e.stopPropagation(); }); });
+    /* klavye kapanma canlandırmasından sonra görünen alanı yeniden oku (resize olayına güvenme) */
+    root.addEventListener('focusout', function () { setTimeout(gorunen, 350); setTimeout(gorunen, 900); });
     if (dinlendi) { Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), icDugme); return; } dinlendi = true;   /* aşağıdakiler belgeye bağlı: bir kez */
     document.addEventListener('paste', function (e) {
       if (!st || st.done || st.saving || st.gorunum) return;
@@ -445,7 +447,7 @@
       if (fl.length) { e.preventDefault(); e.stopImmediatePropagation(); addFiles(fl); }
     }, true);
     window.addEventListener('keydown', function (e) { if (st && e.key === 'Escape' && !document.querySelector('.axt-ciz[open]')) { e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true);
-    window.addEventListener('resize', yerUygula);
+    window.addEventListener('resize', function () { yerUygula(); gorunen(); });
     if (window.visualViewport) ['resize', 'scroll'].forEach(function (t) { visualViewport.addEventListener(t, gorunen); });
     /* açılan modal <dialog> sayfanın geri kalanını kapatır: düğmeyi onun içine de koy */
     new MutationObserver(function (L) { L.forEach(function (m) { if (m.target.tagName === 'DIALOG') icDugme(m.target); }); }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
@@ -488,7 +490,9 @@
     };
     f.addEventListener('pointerup', birak); f.addEventListener('pointercancel', birak);
   }
-  function gorunen() { var b = root && root.querySelector('.box'), v = window.visualViewport; if (!b || !v || v.scale > 1.05) return; b.style.setProperty('--vh', v.height + 'px'); b.style.setProperty('--vb', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px'); }
+  /* klavye kapalıyken (ya da yakınlaştırılmışken) değer tutulmaz: iPad'de klavye kapanınca son resize olayı gelmeyebilir,
+     kalan küçük --vh pencereyi başlık + düğmelere ezer (Kids tabletinde görüldü, 05.12) */
+  function gorunen() { var b = root && root.querySelector('.box'), v = window.visualViewport; if (!b || !v) return; if (v.scale > 1.05 || innerHeight - v.height < 120) { b.style.removeProperty('--vh'); b.style.removeProperty('--vb'); return; } b.style.setProperty('--vh', v.height + 'px'); b.style.setProperty('--vb', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px'); }
 
   /* ---------- taslak: kapatınca yazılan kaybolmaz ---------- */
   var dolu = function (f) { return !!f && (f.shots.length > 0 || Object.keys(f.v).some(function (k) { return k !== 'ortam' && String(f.v[k] || '').trim(); })); };
