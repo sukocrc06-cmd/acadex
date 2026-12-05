@@ -27,7 +27,7 @@ function sahneKur(el, o = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!o.yakala });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.98;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   el.appendChild(renderer.domElement);
   renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none';
@@ -35,13 +35,14 @@ function sahneKur(el, o = {}) {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-  scene.environmentIntensity = o.env == null ? 0.55 : o.env;
+  scene.environmentIntensity = o.env == null ? 0.45 : o.env;
   const camera = new THREE.PerspectiveCamera(o.fov || 34, 1, 1, 4000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
   /* ışık: ünit lambası (gölgeli spot) + gökyüzü/zemin + arka kenar */
-  scene.add(new THREE.HemisphereLight(0xfdf6ee, 0x6d5560, 0.55));
-  const lamba = new THREE.SpotLight(0xfff6e8, 2.2, 0, 0.42, 0.65, 0);
+  scene.add(new THREE.HemisphereLight(0xfdf6ee, 0x7a5058, 0.38));
+  /* ünit lambası: sıcak beyaz, yumuşak kenarlı spot (gölgeli) */
+  const lamba = new THREE.SpotLight(0xfff2df, 2.3, 0, 0.38, 0.9, 0);
   lamba.position.set(40, 260, 360); lamba.castShadow = true; lamba.shadow.mapSize.set(2048, 2048); lamba.shadow.bias = -0.0004; lamba.shadow.normalBias = 0.6;
   lamba.shadow.camera.near = 100; lamba.shadow.camera.far = 900;
   scene.add(lamba, lamba.target);
@@ -51,10 +52,10 @@ function sahneKur(el, o = {}) {
   let composer = null, gtao = null;
   if (aoAcik) {
     try {
-      composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+      composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { samples: 4, type: THREE.HalfFloatType })); composer.addPass(new RenderPass(scene, camera));   /* çoklu örnek: kenarlarda tırtık ve koyu saçak olmasın */
       gtao = new GTAOPass(scene, camera, 512, 512);
-      gtao.updateGtaoMaterial({ radius: o.aoR || 4, distanceExponent: 1.5, thickness: 1.4, scale: 1.15, samples: 12 });
-      gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+      gtao.updateGtaoMaterial({ radius: o.aoR || 3, distanceExponent: 1.5, thickness: 0.9, scale: 1.0, samples: 16, distanceFallOff: 1 });
+      gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 1.2, normalPhi: 3, radius: 8, rings: 3, samples: 16 });   /* silüette noktalı iz kalmasın: ince kalınlık, geniş süzgeç */
       gtao.blendIntensity = o.aoG || 0.85;
       /* parçacık, ışın ve saydam yüzeyler AO'ya girmez */
       const ac = gtao._visibilityCache || new Map(); gtao._visibilityCache = ac;
@@ -86,6 +87,13 @@ function incelt(P, I, tur = 4) {
   for (let t = 0; t < tur; t++) { adim(0.5); adim(-0.53); }
   return { P: X, I: Uint32Array.from(In) };
 }
+/* aynı konumdaki tepe noktalarını birleştir: dikiş yerlerinde normal kırılmasın (yüzeyde köşeli yama görünmesin) */
+function kaynak(P, I) {
+  const m = new Map(), Pn = [], es = new Uint32Array(P.length / 3);
+  for (let v = 0; v < P.length / 3; v++) { const k = Math.round(P[v * 3] * 200) + ',' + Math.round(P[v * 3 + 1] * 200) + ',' + Math.round(P[v * 3 + 2] * 200); let j = m.get(k); if (j == null) { j = Pn.length / 3; Pn.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); m.set(k, j); } es[v] = j; }
+  const In = []; for (let i = 0; i < I.length; i += 3) { const a = es[I[i]], b = es[I[i + 1]], c = es[I[i + 2]]; if (a !== b && b !== c && a !== c) In.push(a, b, c); }
+  return { P: Float32Array.from(Pn), I: Uint32Array.from(In) };
+}
 function geo(P, I) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }
 
 /* ---------------- doku gölgelendirici: 3B gürültüyle renk dalgası + ekran türevli kabartma (UV gerekmez; Anatomi Lab ile aynı yaklaşım)
@@ -97,23 +105,26 @@ return mix(mix(mix(dnh(i),dnh(i+vec3(1,0,0)),f.x),mix(dnh(i+vec3(0,1,0)),dnh(i+v
 float dnf(vec3 p){return .55*dnn(p)+.28*dnn(p*2.07)+.17*dnn(p*4.13);}`;
 function doku(mat, o) {
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uBump = { value: o.bump || 0 }; sh.uniforms.uFreq = { value: o.freq || 1 }; sh.uniforms.uVar = { value: o.vary || 0 }; sh.uniforms.uKenar = { value: o.kenar || 0 };
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vDP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvDP = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vDP;uniform float uBump,uFreq,uVar,uKenar;float dnH;' + GURULTU)
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndnH=dnf(vDP*uFreq);diffuseColor.rgb*=mix(1.-uVar,1.+uVar*.35,dnH);')
+    sh.uniforms.uBump = { value: o.bump || 0 }; sh.uniforms.uFreq = { value: o.freq || 1 }; sh.uniforms.uVar = { value: o.vary || 0 }; sh.uniforms.uKenar = { value: o.kenar || 0 }; sh.uniforms.uCiz = { value: o.cizgi || 0 };
+    const B = !!o.bolge;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vDP;' + (B ? 'attribute vec2 aB;varying vec2 vB;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvDP = position;' + (B ? 'vB = aB;' : ''));
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vDP;uniform float uBump,uFreq,uVar,uKenar,uCiz;float dnH,dnB;' + (B ? 'varying vec2 vB;' : '') + GURULTU)
+      /* uCiz: minede yatay büyüme çizgileri (perikimata); bolge: diş eti noktalanması (x) ve mukoza damarları (y) */
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndnH=dnf(vDP*uFreq)+uCiz*sin(vDP.y*7.5+dnn(vDP*.8)*2.5);dnB=uBump;diffuseColor.rgb*=mix(1.-uVar,1.+uVar*.35,dnf(vDP*uFreq));' + (B ? 'dnB*=mix(.35,1.7,vB.x);{float vn=abs(dnn(vDP*vec3(.32,.5,.32))-.5);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.08,.16),(1.-smoothstep(0.,.028,vn))*vB.y*.55);}' : ''))
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
-{vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition);float hx=dFdx(dnH),hy=dFdy(dnH);vec3 r1=cross(dpy,normal),r2=cross(normal,dpx);float det=dot(dpx,r1);vec3 g=sign(det)*(hx*r1+hy*r2);normal=normalize(abs(det)*normal-uBump*g);}`)
+{vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition);float hx=dFdx(dnH),hy=dFdy(dnH);vec3 r1=cross(dpy,normal),r2=cross(normal,dpx);float det=dot(dpx,r1);vec3 g=sign(det)*(hx*r1+hy*r2);float sil=smoothstep(.08,.35,abs(dot(normal,normalize(vViewPosition))));vec3 nb=abs(det)*normal-dnB*sil*g;normal=dot(nb,nb)>1e-12?normalize(nb):normal;}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 {float fr=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.2);totalEmissiveRadiance+=vec3(1.,.93,.82)*fr*uKenar*.35;}`);
   };
-  mat.customProgramCacheKey = () => 'dn' + (o.bump || 0) + '_' + (o.freq || 0) + '_' + (o.vary || 0) + '_' + (o.kenar || 0);
+  mat.customProgramCacheKey = () => 'dn' + (o.bump || 0) + '_' + (o.freq || 0) + '_' + (o.vary || 0) + '_' + (o.kenar || 0) + '_' + (o.cizgi || 0) + (o.bolge ? 'b' : '');
   return mat;
 }
 
 /* ---------------- malzemeler ---------------- */
 const MAL = {
-  dis: () => doku(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.09, sheen: 0.35, sheenColor: new THREE.Color(0xfff6e8), sheenRoughness: 0.4, ior: 1.62, specularIntensity: 0.9 }), { bump: 0.012, freq: 3.2, vary: 0.035, kenar: 1 }),
-  diseti: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xe8898e, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.22, sheen: 0.6, sheenColor: new THREE.Color(0xffc2c6), sheenRoughness: 0.5 }), { bump: 0.05, freq: 2.2, vary: 0.09 }),
+  dis: () => doku(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.4, sheenColor: new THREE.Color(0xfff2e0), sheenRoughness: 0.4, ior: 1.62, specularIntensity: 0.9 }), { bump: 0.014, freq: 3.2, vary: 0.035, kenar: 1.25, cizgi: 0.08 }),
+  /* diş eti: renk tepe noktalarından (boyunda açık mercan, yapışık diş eti, kırmızı mukoza), noktalanma ve damar aB'den */
+  diseti: () => doku(new THREE.MeshPhysicalMaterial({ vertexColors: true, color: 0xffffff, roughness: 0.36, clearcoat: 0.75, clearcoatRoughness: 0.2, sheen: 0.6, sheenColor: new THREE.Color(0xffc8c8), sheenRoughness: 0.5 }), { bump: 0.06, freq: 2.4, vary: 0.07, bolge: true }),
   kemik: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xd98288, roughness: 0.5, clearcoat: 0.45, sheen: 0.4, sheenColor: new THREE.Color(0xf6b4b8) }), { bump: 0.03, freq: 1.4, vary: 0.08 }),
   dil: () => doku(new THREE.MeshPhysicalMaterial({ color: 0xd56b74, roughness: 0.46, clearcoat: 0.6, clearcoatRoughness: 0.3, sheen: 0.7, sheenColor: new THREE.Color(0xffb0b6) }), { bump: 0.16, freq: 1.25, vary: 0.14 }),
   krom: () => new THREE.MeshPhysicalMaterial({ color: 0xd9dee5, metalness: 1, roughness: 0.22 }),
@@ -140,15 +151,33 @@ function agizHazirla() {
     /* aynalanmış (.l) ağlarda üçgen sırası ters: işaretli hacim negatifse çevir */
     let vol = 0; for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3; vol += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
     if (vol < 0) { I = I.slice(); for (let i = 0; i < I.length; i += 3) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; } }
-    if (x.p.fdi) { let r = incelt(P, I, 3); r = incelt(r.P, r.I, 3); P = r.P; I = r.I; }
+    if (x.p.fdi || x.p.t === 'diseti' || x.p.t === 'dil') { const w = kaynak(P, I); P = w.P; I = w.I; }
+    if (x.p.fdi) { let r = incelt(P, I, 6); r = incelt(r.P, r.I, 4); P = r.P; I = r.I; }
     else if (x.p.t === 'dil') { let r = incelt(P, I, 6); r = incelt(r.P, r.I, 6); P = r.P; I = r.I; }
     else if (x.p.t === 'diseti') { const r = incelt(P, I, 2); P = r.P; I = r.I; }
     return { n: x.p.n, t: x.p.t, fdi: x.p.fdi, P, I };
   });
+  /* diş eti bölgeleri: her tepe noktasının en yakın dişe uzaklığı (2 mm ızgara) → renk + noktalanma + mukoza */
+  const ız = new Map(), anah = (x, y, z) => ((x + 512) * 1024 + (y + 512)) * 1024 + (z + 512);
+  parca.filter((x) => x.fdi).forEach((x) => { for (let i = 0; i < x.P.length; i += 9) { const k = anah(Math.floor(x.P[i] / 2), Math.floor(x.P[i + 1] / 2), Math.floor(x.P[i + 2] / 2)); let L = ız.get(k); if (!L) ız.set(k, L = []); L.push(x.P[i], x.P[i + 1], x.P[i + 2]); } });
+  parca.filter((x) => x.t === 'diseti').forEach((x) => {
+    const n = x.P.length / 3, C = new Float32Array(n * 3), B = new Float32Array(n * 2);
+    for (let v = 0; v < n; v++) {
+      const px = x.P[v * 3], py = x.P[v * 3 + 1], pz = x.P[v * 3 + 2], cx = Math.floor(px / 2), cy = Math.floor(py / 2), cz = Math.floor(pz / 2); let d2 = 1e9;
+      for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) for (let e = -4; e <= 4; e++) { const L = ız.get(anah(cx + a, cy + b, cz + e)); if (!L) continue; for (let i = 0; i < L.length; i += 3) { const dd = (L[i] - px) ** 2 + (L[i + 1] - py) ** 2 + (L[i + 2] - pz) ** 2; if (dd < d2) d2 = dd; } }
+      const d = Math.sqrt(d2), muk = THREE.MathUtils.smoothstep(d, 4.5, 8.5), kenar = 1 - THREE.MathUtils.smoothstep(d, 0.6, 1.8);
+      /* boyun (marjinal/papil): açık mercan · yapışık: mercan pembe, noktalı · alveoler mukoza: koyu kırmızı, damarlı */
+      C[v * 3] = lin(0.9 + 0.04 * kenar - 0.17 * muk); C[v * 3 + 1] = lin(0.55 + 0.08 * kenar - 0.27 * muk); C[v * 3 + 2] = lin(0.57 + 0.06 * kenar - 0.22 * muk);
+      B[v * 2] = (1 - muk) * (1 - kenar * 0.75); B[v * 2 + 1] = muk;
+    }
+    x.renk = C; x.bolge = B;
+  });
   AGIZ_ON = { parca, okl, lisans: A.lisans, merkez: c };
   return AGIZ_ON;
 }
-function disRenk(g, ust, on) {
+const lin = (x) => Math.pow(Math.max(0, x), 2.2);
+function disRenk(g, ust, on, fdi) {
+  const sd = fdi ? (Math.sin(fdi * 12.9898) * 43758.5453) % 1 : 0, ton = Math.abs(sd);   /* dişler arası hafif ton farkı (A1–A3 arası) */
   /* kron fildişi beyazı, boyun ve kök dentin sarısı: kron ucundan uzaklığa göre */
   const P = g.attributes.position.array, n = P.length / 3, b = g.boundingBox, H = b.max.y - b.min.y, C = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
@@ -156,7 +185,8 @@ function disRenk(g, ust, on) {
     const k = THREE.MathUtils.smoothstep(t, 0.36, 0.5), u = 1 - THREE.MathUtils.smoothstep(t, 0.0, 0.08) * 0.03;
     let r = (0.97 * (1 - k) + 0.90 * k) * u, gg = (0.95 * (1 - k) + 0.80 * k) * u, bl = (0.90 * (1 - k) + 0.60 * k) * u;
     if (on) { const ins = 1 - THREE.MathUtils.smoothstep(t, 0.0, 0.13); r -= ins * 0.13; gg -= ins * 0.08; bl += ins * 0.02; }   /* kesici kenarda mavi-gri yarı saydamlık */
-    C[i * 3] = r; C[i * 3 + 1] = gg; C[i * 3 + 2] = bl;
+    const sv = 1 - k * 0.5; r *= 1 - 0.015 * ton * sv; gg *= 1 - 0.03 * ton * sv; bl *= 1 - 0.07 * ton * sv;
+    C[i * 3] = lin(r * 0.985); C[i * 3 + 1] = lin(gg * 0.97); C[i * 3 + 2] = lin(bl * 0.94);   /* tepe rengi doğrusal uzayda: sRGB tonları çevrilir (yoksa diş bembeyaz görünür) */
   }
   g.setAttribute('color', new THREE.BufferAttribute(C, 3));
 }
@@ -169,12 +199,12 @@ function agiz() {
       /* tek ağ: üçgenler oklüzal düzleme göre üst / alt diş etine ayrılır (alt çeneyle birlikte açılsın) */
       const Iu = [], Ia = [];
       for (let i = 0; i < p.I.length; i += 3) { const y = (p.P[p.I[i] * 3 + 1] + p.P[p.I[i + 1] * 3 + 1] + p.P[p.I[i + 2] * 3 + 1]) / 3; (y > H.okl ? Iu : Ia).push(p.I[i], p.I[i + 1], p.I[i + 2]); }
-      [[Iu, ust], [Ia, alt]].forEach(([I, g]) => { const m = new THREE.Mesh(geo(p.P, Uint32Array.from(I)), MAL.diseti()); m.castShadow = m.receiveShadow = true; m.userData.tur = 'diseti'; g.add(m); diseti.push(m); });
+      [[Iu, ust], [Ia, alt]].forEach(([I, g]) => { const gg = geo(p.P, Uint32Array.from(I)); if (p.renk) { gg.setAttribute('color', new THREE.BufferAttribute(p.renk, 3)); gg.setAttribute('aB', new THREE.BufferAttribute(p.bolge, 2)); } const m = new THREE.Mesh(gg, MAL.diseti()); m.castShadow = m.receiveShadow = true; m.userData.tur = 'diseti'; g.add(m); diseti.push(m); });
       return;
     }
     const g = geo(p.P, p.I);
     let m;
-    if (p.fdi) { disRenk(g, p.fdi < 30, p.fdi % 10 <= 3); m = new THREE.Mesh(g, MAL.dis()); m.userData = { tur: 'dis', fdi: p.fdi }; disler[p.fdi] = m; }
+    if (p.fdi) { disRenk(g, p.fdi < 30, p.fdi % 10 <= 3, p.fdi); m = new THREE.Mesh(g, MAL.dis()); m.userData = { tur: 'dis', fdi: p.fdi }; disler[p.fdi] = m; }
     else if (p.t === 'dil') { m = new THREE.Mesh(g, MAL.dil()); m.userData.tur = 'dil'; dil = m; }
     else { m = new THREE.Mesh(g, MAL.kemik()); m.userData.tur = 'kemik'; kemik.push(m); if (/Mandible/.test(p.n)) mand = m; }
     m.castShadow = m.receiveShadow = true;
@@ -183,6 +213,8 @@ function agiz() {
   /* TME ekseni: mandibulanın en üst-arka bölgesi (kondil) */
   const mb = mand.geometry.boundingBox, piv = new THREE.Vector3(0, mb.max.y - 6, mb.min.z + 9);
   alt.position.copy(piv); alt.children.forEach((ch) => ch.position.sub(piv));
+  /* ağız içi sıcak yansıma: yanak ve dilden dönen ışık (gölgesiz, kısa menzil) */
+  const ici = new THREE.PointLight(0xff9c8e, 0.55, 95, 0); ici.position.set(0, H.okl - 2, 6); grup.add(ici);
   let aci = 0;
   const acik = (a) => { aci = a; alt.rotation.x = THREE.MathUtils.degToRad(a); };
   return { grup, ust, alt, disler, kemik, diseti, dil, acik, aci: () => aci, okl: H.okl, lisans: H.lisans };
@@ -308,7 +340,222 @@ function anatomi(el, o = {}) {
     if (k === 'kemik') A.kemik.forEach((m) => { m.visible = on; });
     if (k === 'dil') A.dil.visible = on;
   };
-  return { sec, katman, acik: (d) => ac(d, true), yok: S.yok, S, A, F };
+  /* ================= diş çıkar + katman kesiti =================
+     Seçilen diş yuvasından kalkar, ağzın önüne süzülür ve döner; "kesit" ile bukkal yarısı kesilir, kesit yüzü voksel
+     katmanlarından (mine/dentin/pulpa) çizilir, etiketler ekrana yansıtılır. Özgün diş gizlenir, yuva görünür kalır. */
+  S.renderer.localClippingEnabled = true;
+  const KRON = (f) => { const t = f % 10; return t <= 2 ? 10 : t === 3 ? 10.5 : t <= 5 ? 8 : 7.2; };
+  const etKat = document.createElement('div'); etKat.className = 'dn3-etk'; el.appendChild(etKat);
+  const VITRIN = new THREE.Vector3(0, A.okl + 2, 92);
+  let inc = null;
+  const disOrta = (m) => { const c = new THREE.Vector3(); m.geometry.boundingBox.getCenter(c); return c; };
+  const bukkalYon = (c) => new THREE.Vector3(c.x, 0, (c.z + 18) * 0.6).normalize();   /* yerel: çene kavsinin merkezinden dışa */
+  /* kesit dokusu: kesit düzleminde voksel örnekleme (0,3 mm), yumuşatılarak büyütülür */
+  const disVoksel = (fdi) => VX.disKur(window.AXDENTIS_AGIZ.parca.find((x) => x.fdi === fdi), { curuk: 'yok', kron: KRON(fdi), ters: fdi < 30 });
+  /* voksel noktası (ham, üst dişte y çevrik) → diş geometrisi yerel koordinatı */
+  const vYerel = (D, q, ust) => new THREE.Vector3(q[0] - AGIZ_ON.merkez[0], (ust ? -q[1] : q[1]) - AGIZ_ON.merkez[1], q[2] - AGIZ_ON.merkez[2]);
+  /* kesit düzlemi: çok köklü dişte iki en uzak kanal ucunu içeren dikey düzlem (iki kök birden görünsün), tek kökte bukkal yön */
+  const kesitDuzlem = (I, D) => {
+    const up = new THREE.Vector3(0, 1, 0), K = D.kanallar.map((k) => ({ a: vYerel(D, k.apeks, I.ust), g: vYerel(D, k.agiz, I.ust) }));
+    let n = I.bk.clone(), o0 = I.c.clone();
+    if (K.length >= 2) {
+      let best = null, bd = 0; for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const d = Math.hypot(K[i].a.x - K[j].a.x, K[i].a.z - K[j].a.z); if (d > bd) { bd = d; best = [K[i], K[j]]; } }
+      const t0 = new THREE.Vector3(best[0].a.x - best[1].a.x, 0, best[0].a.z - best[1].a.z).normalize(); n = new THREE.Vector3().crossVectors(t0, up).normalize(); if (n.dot(I.bk) < 0) n.negate();
+      o0 = best[0].a.clone().add(best[1].a).add(best[0].g).add(best[1].g).multiplyScalar(0.25); o0.y = I.c.y;
+    }
+    return { n, t: new THREE.Vector3().crossVectors(up, n).normalize(), up, o0 };
+  };
+  const kesitDoku = (fdi, D, c, n, t, up, R) => {
+    const ust = fdi < 30, M = AGIZ_ON.merkez;
+    const st = 0.25, N = Math.ceil(2 * R / st), mat = new Uint8Array(N * N), pd = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = -R + (i + 0.5) * st, v = R - (j + 0.5) * st, X = c.x + t.x * u + up.x * v + M[0], Y = c.y + t.y * u + up.y * v + M[1], Z = c.z + t.z * u + up.z * v + M[2];
+      const gx = Math.floor((X - D.o[0]) / D.h), gy = Math.floor(((ust ? -Y : Y) - D.o[1]) / D.h), gz = Math.floor((Z - D.o[2]) / D.h);
+      if (gx < 0 || gy < 0 || gz < 0 || gx >= D.nx || gy >= D.ny || gz >= D.nz) continue;
+      const k = gx + D.nx * (gy + D.ny * gz); if (!D.orij[k]) continue; mat[j * N + i] = D.mat[k]; pd[j * N + i] = Math.min(12, D.pd[k] * D.h);
+    }
+    const kc = document.createElement('canvas'); kc.width = kc.height = N; const kx = kc.getContext('2d'), im = kx.createImageData(N, N);
+    const at = (i, j) => (i < 0 || j < 0 || i >= N || j >= N) ? 0 : mat[j * N + i];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const m = mat[j * N + i], o = (j * N + i) * 4; if (!m) continue;
+      let r, g, b;
+      if (m === 1) { r = 246; g = 242; b = 232; }
+      else if (m === 2) { const d = Math.min(1, pd[j * N + i] / 3.5); r = 226 + 16 * d; g = 196 + 22 * d; b = 132 + 30 * d; }   /* pulpaya yakın dentin daha sarı */
+      else { r = 206; g = 66; b = 82; }
+      if (m === 1 && (at(i + 1, j) === 2 || at(i - 1, j) === 2 || at(i, j + 1) === 2 || at(i, j - 1) === 2)) { r = 214; g = 190; b = 140; }   /* mine-dentin sınırı */
+      if (m === 2 && (at(i + 1, j) === 3 || at(i - 1, j) === 3 || at(i, j + 1) === 3 || at(i, j - 1) === 3)) { r = 236; g = 206; b = 170; }   /* predentin */
+      im.data[o] = r; im.data[o + 1] = g; im.data[o + 2] = b; im.data[o + 3] = 255;
+    }
+    kx.putImageData(im, 0, 0);
+    const B = 768, bc = document.createElement('canvas'); bc.width = bc.height = B; const bx = bc.getContext('2d'); bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high'; bx.filter = 'blur(' + (B / N * 0.75).toFixed(1) + 'px)'; bx.drawImage(kc, 0, 0, B, B); bx.filter = 'none';   /* bulanıklaştır + alphaTest: basamaksız kontur, katmanlar arası yumuşak geçiş */
+    const tex = new THREE.CanvasTexture(bc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    /* etiket noktaları: malzemenin 2 piksel içindeki, ağırlık merkezine en yakın piksel */
+    const nokta = (secici, rr = 2) => { let sx = 0, sy = 0, k = 0; const L = []; for (let j = 2; j < N - 2; j++) for (let i = 2; i < N - 2; i++) if (secici(i, j)) { let ok = true; for (let a = -rr; a <= rr && ok; a++) for (let b2 = -rr; b2 <= rr; b2++) if (mat[(j + b2) * N + i + a] !== mat[j * N + i]) { ok = false; break; } if (ok) { L.push([i, j]); sx += i; sy += j; k++; } } if (!k) return null; sx /= k; sy /= k; let best = L[0], bd = 1e9; L.forEach((q) => { const d = (q[0] - sx) ** 2 + (q[1] - sy) ** 2; if (d < bd) { bd = d; best = q; } }); return { u: -R + (best[0] + 0.5) * st, v: R - (best[1] + 0.5) * st }; };
+    /* CEJ'in kesitteki v'si; kron tarafı alt dişte yukarı, üst dişte aşağı */
+    const vCej = (ust ? -D.cej : D.cej) - c.y - M[1], vJ = (j) => R - (j + 0.5) * st, kron = (j, d) => (ust ? vJ(j) < vCej - d : vJ(j) > vCej + d);
+    const etiket = [
+      ['Mine', nokta((i, j) => mat[j * N + i] === 1 && kron(j, 2))],
+      ['Dentin', nokta((i, j) => mat[j * N + i] === 2)],
+      ['Pulpa odası', nokta((i, j) => mat[j * N + i] === 3 && kron(j, -2.5))],
+      ['Kök kanalı', nokta((i, j) => mat[j * N + i] === 3 && !kron(j, -5), 1) || nokta((i, j) => mat[j * N + i] === 3 && !kron(j, -4), 0)]
+    ].filter((x) => x[1]);
+    return { tex, etiket, kanal: D.kanallar.length };
+  };
+  const incTemizle = () => { if (!inc) return; S.scene.remove(inc.piv); inc.m.visible = true; inc.kopya.material.dispose(); if (inc.cap) { inc.cap.material.map.dispose(); inc.cap.material.dispose(); inc.cap.geometry.dispose(); } etKat.innerHTML = ''; inc = null; };
+  const incele = (fdi, bitti) => {
+    if (inc && inc.fdi === fdi) { if (bitti) bitti(); return; }
+    incTemizle(); const m = A.disler[fdi]; if (!m) return;
+    m.updateMatrixWorld(true);
+    const c = disOrta(m), cw = m.localToWorld(c.clone()), q0 = new THREE.Quaternion(); m.getWorldQuaternion(q0);
+    const piv = new THREE.Group(); piv.position.copy(cw); piv.quaternion.copy(q0); S.scene.add(piv);
+    const mat = m.material.clone(); mat.clippingPlanes = []; mat.clipShadows = true; mat.side = THREE.DoubleSide; mat.emissive = new THREE.Color(0); mat.emissiveIntensity = 0;
+    mat.onBeforeCompile = (() => { const ob = m.material.onBeforeCompile; return (sh, r) => { ob(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (!gl_FrontFacing) gl_FragColor.rgb = vec3(0.86, 0.72, 0.5);'); }; })();
+    mat.customProgramCacheKey = () => 'dn-incele';
+    const kopya = new THREE.Mesh(m.geometry, mat); kopya.position.copy(c).negate(); kopya.castShadow = true; piv.add(kopya);
+    m.visible = false;
+    const ust = fdi < 30, bk = bukkalYon(c), yaw = Math.atan2(bk.x, bk.z), qF = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -yaw);
+    const yuk = new THREE.Vector3(0, ust ? -1 : 1, 0).applyQuaternion(q0), boy = m.geometry.boundingBox.max.y - m.geometry.boundingBox.min.y;
+    inc = { fdi, m, piv, kopya, c, bk, qF, don: false, kesik: false, cap: null, plane: null, ust, boy };
+    if (o.onIncele) o.onIncele('kalkiyor', fdi);
+    const p1 = cw.clone().addScaledVector(yuk, boy * 0.9);
+    /* 1) yuvadan kalk (hafif sallanarak) 2) vitrine süzül, büyü, bukkal yüzü kameraya dön */
+    tween(S, 900, (e) => { piv.position.lerpVectors(cw, p1, e); piv.rotation.z += Math.sin(e * 18) * 0.004; }, () => {
+      if (!inc || inc.piv !== piv) return;
+      const p2 = VITRIN.clone(), qa = piv.quaternion.clone();
+      odak(S, VITRIN, 150);
+      tween(S, 1300, (e) => { piv.position.lerpVectors(p1, p2, e); piv.quaternion.slerpQuaternions(qa, qF, e); piv.scale.setScalar(1 + 1.1 * e); }, () => {
+        if (!inc || inc.piv !== piv) return; inc.don = true; if (o.onIncele) o.onIncele('vitrin', fdi); if (bitti) bitti();
+      });
+    });
+  };
+  const kesit = (on, bitti) => {
+    if (!inc) { if (bitti) bitti(); return; }
+    const I = inc;
+    if (!on) { I.kesik = false; I.kopya.material.clippingPlanes = []; I.kopya.material.needsUpdate = true; if (I.cap) I.cap.visible = false; etKat.innerHTML = ''; I.don = true; if (o.onIncele) o.onIncele('vitrin', I.fdi); if (bitti) bitti(); return; }
+    I.don = false;
+    if (!I.D) { I.D = disVoksel(I.fdi); I.duz = kesitDuzlem(I, I.D); const Kn = I.D.kanallar; let egik = new THREE.Quaternion();
+      if (Kn.length) { const ag = new THREE.Vector3(), ap = new THREE.Vector3(); Kn.forEach((k) => { ag.add(vYerel(I.D, k.agiz, I.ust)); ap.add(vYerel(I.D, k.apeks, I.ust)); }); const eks = ag.sub(ap).normalize(); egik.setFromUnitVectors(eks, new THREE.Vector3(0, I.ust ? -1 : 1, 0)); }   /* uzun ekseni dikleştir */
+      const n2 = I.duz.n.clone().applyQuaternion(egik); I.qK = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.atan2(n2.x, n2.z)).multiply(egik); }
+    const qa = I.piv.quaternion.clone(), { n, t, up, o0 } = I.duz;
+    tween(S, 600, (e) => I.piv.quaternion.slerpQuaternions(qa, I.qK, e), () => {
+      const bb = I.m.geometry.boundingBox, R = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) * 0.62 + o0.distanceTo(I.c);
+      if (!I.cap) {
+        const K = kesitDoku(I.fdi, I.D, o0, n, t, up, R);
+        const cap = new THREE.Mesh(new THREE.PlaneGeometry(2 * R, 2 * R), new THREE.MeshPhysicalMaterial({ map: K.tex, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.3 }));
+        cap.matrixAutoUpdate = false; cap.matrix.makeBasis(t, up, n).setPosition(o0.clone().addScaledVector(n, 0.02)); cap.visible = false;
+        I.kopya.add(cap); I.cap = cap; I.et = K.etiket; I.kanal = K.kanal;
+        /* kopya, geometriyi -c kaydırıyor: kapak geometri koordinatında */
+      }
+      const plane = new THREE.Plane(); I.kopya.material.clippingPlanes = [plane]; I.kopya.material.needsUpdate = true; I.plane = plane;
+      const bas = R, kes = (s) => { I.s = s; };
+      I.kesik = true; I.cap.visible = false;
+      tween(S, 900, (e) => kes(bas * (1 - e)), () => { kes(0); I.cap.visible = true; etiketKur(); if (o.onIncele) o.onIncele('kesit', I.fdi, I.kanal); if (bitti) bitti(); });
+      kes(bas);
+    });
+  };
+  const etiketKur = () => { if (!inc) return; etKat.innerHTML = inc.et.map((x) => '<span class="dn3-lbl"><i></i>' + x[0] + '</span>').join(''); };
+  const yerine = (bitti) => {
+    if (!inc) { if (bitti) bitti(); return; }
+    const I = inc; I.don = false; if (I.cap) I.cap.visible = false; I.kopya.material.clippingPlanes = []; I.kopya.material.needsUpdate = true; etKat.innerHTML = '';
+    I.m.updateMatrixWorld(true);
+    const cw = I.m.localToWorld(I.c.clone()), q0 = new THREE.Quaternion(); I.m.getWorldQuaternion(q0);
+    const yuk = new THREE.Vector3(0, I.ust ? -1 : 1, 0).applyQuaternion(q0), p1 = cw.clone().addScaledVector(yuk, I.boy * 0.9), pa = I.piv.position.clone(), qa = I.piv.quaternion.clone(), sa = I.piv.scale.x;
+    odak(S, cw, 120);
+    tween(S, 1100, (e) => { I.piv.position.lerpVectors(pa, p1, e); I.piv.quaternion.slerpQuaternions(qa, q0, e); I.piv.scale.setScalar(sa + (1 - sa) * e); }, () => {
+      tween(S, 600, (e) => I.piv.position.lerpVectors(p1, cw, e), () => { incTemizle(); if (o.onIncele) o.onIncele('yerinde', I.fdi); if (bitti) bitti(); });
+    });
+  };
+  /* kare: dönüş, kesim düzlemi ve etiketlerin ekran konumu */
+  const v3 = new THREE.Vector3();
+  S.kareler.push((dt) => {
+    if (!inc) return;
+    if (inc.don && !RM) inc.piv.rotateY(dt * 0.45);
+    if (inc.kesik && inc.plane) {
+      inc.kopya.updateMatrixWorld(true);
+      const dz = inc.duz, nW = dz.n.clone().negate().transformDirection(inc.kopya.matrixWorld), pW = inc.kopya.localToWorld(dz.o0.clone().addScaledVector(dz.n, inc.s || 0));
+      inc.plane.setFromNormalAndCoplanarPoint(nW, pW);
+      if (inc.cap && inc.cap.visible && inc.et) {
+        const dz = inc.duz, r = el.getBoundingClientRect(), sp = etKat.children;
+        inc.et.forEach((x, i) => {
+          const L = dz.o0.clone().addScaledVector(dz.t, x[1].u).addScaledVector(dz.up, x[1].v).addScaledVector(dz.n, 0.05);
+          v3.copy(inc.kopya.localToWorld(L)).project(S.camera); const s = sp[i]; if (!s) return;
+          s.style.transform = 'translate(' + ((v3.x + 1) / 2 * r.width) + 'px,' + ((1 - v3.y) / 2 * r.height) + 'px)'; s.style.opacity = v3.z < 1 ? 1 : 0;
+        });
+      }
+    }
+  });
+
+  /* ================= FDI numaraları ve grup vurgusu (tur için) ================= */
+  const numKat = document.createElement('div'); numKat.className = 'dn3-etk'; el.appendChild(numKat);
+  let numAcik = false;
+  const numaralar = (on) => { numAcik = on; numKat.innerHTML = on ? disList.filter((m) => m.visible).map((m) => '<span class="dn3-num" data-f="' + m.userData.fdi + '">' + m.userData.fdi + '</span>').join('') : ''; };
+  S.kareler.push(() => {
+    if (!numAcik) return; const r = el.getBoundingClientRect();
+    Array.from(numKat.children).forEach((s) => { const m = A.disler[s.getAttribute('data-f')]; const c = disOrta(m); c.y = m.userData.fdi < 30 ? m.geometry.boundingBox.min.y : m.geometry.boundingBox.max.y; v3.copy(m.localToWorld(c)).project(S.camera); s.style.transform = 'translate(' + ((v3.x + 1) / 2 * r.width) + 'px,' + ((1 - v3.y) / 2 * r.height) + 'px)'; s.style.opacity = m.visible && m.parent.visible && v3.z < 1 ? 1 : 0; });
+  });
+  const RENK_C = { 1: 0x1f9e92, 2: 0xe8a33a, 3: 0x7a5cd6, 4: 0xd9536a }, RENK_G = (f) => { const t = f % 10; return t <= 2 ? 0x1f9e92 : t === 3 ? 0xe8a33a : t <= 5 ? 0x7a5cd6 : 0xd9536a; };
+  const beyaz = new THREE.Color(1, 1, 1);
+  const boyaGrup = (tur) => disList.forEach((m) => { const f = m.userData.fdi; if (!tur) { vurgula(m, 0x000000, 0); m.material.color.copy(beyaz); return; } const r = new THREE.Color(tur === 'ceyrek' ? RENK_C[Math.floor(f / 10)] : RENK_G(f)); m.material.color.copy(beyaz).lerp(r, 0.62); vurgula(m, r.getHex(), 0.18); });
+
+  /* ================= sinematik tur ================= */
+  const turKat = document.createElement('div'); turKat.className = 'dn3-tur'; turKat.hidden = true; el.appendChild(turKat);
+  const ok = A.okl;
+  const TUR = [
+    { y: 'Ağız boşluğu: dudaklar ve yanaklarla çevrili; üst ve alt çenede 28 daimi diş var (yirmilikler bu modelde yok).', kam: [0, 18, 175], hed: [0, ok - 6, 10], maske: true, sure: 5600 },
+    { y: 'FDI numaralama: ağız dört çeyreğe ayrılır. İlk rakam çeyrek (1 sağ üst, 2 sol üst, 3 sol alt, 4 sağ alt; hastanın sağı), ikinci rakam orta hattan sayılır.', kam: [0, ok - 2, 150], hed: [0, ok - 14, 0], maske: false, boya: 'ceyrek', num: true, sure: 8200 },
+    { y: 'Üst çene, alttan: önde kesiciler (yeşil) ve kaninler (turuncu), arkada premolarlar (mor) ve molarlar (pembe). Üst molarların genellikle üç kökü vardır.', kam: [0, ok - 112, 34], hed: [0, ok + 4, -2], gizle: 'alt', boya: 'grup', sure: 8000 },
+    { y: 'Alt çene, üstten: alt molarların iki kökü vardır (mezial ve distal). Kaninlerin kökü ağızdaki en uzun köktür.', kam: [0, ok + 124, 46], hed: [0, ok - 6, -2], gizle: 'ust', boya: 'grup', sure: 7600 },
+    { y: 'Diş eti ve çene kemiği kaldırılınca kökler görünür: her kök kemikteki yuvasına (alveol) periodontal ligamanla bağlanır.', kam: [-128, ok - 4, 74], hed: [0, ok - 8, -6], katman: { diseti: false, kemik: false }, sure: 7600 },
+    { y: 'Alt birinci molar (36) yuvasından çıkıyor…', incele: 36, sure: 4600 },
+    { y: 'Kesit: dışta mine (vücudun en sert dokusu), altında dentin, ortada pulpa odası ve köklere inen kanallar. Pulpada damar ve sinir bulunur.', kesit: true, sure: 9000 },
+    { y: 'Tur bitti. Bir dişe dokunup "Dişi çıkar" ile kendin incele.', son: true, sure: 3800 }
+  ];
+  let tur = null;
+  const ilk = () => ({ maske: F.grup.visible, diseti: A.diseti[0].visible, kemik: A.kemik[0].visible, dil: A.dil.visible, acik: acikDer, kam: S.camera.position.clone(), hed: S.controls.target.clone() });
+  const kamGit = (k, h, ms) => { const p0 = S.camera.position.clone(), t0 = S.controls.target.clone(), p1 = new THREE.Vector3(...k), t1 = new THREE.Vector3(...h); tween(S, ms, (e) => { S.camera.position.lerpVectors(p0, p1, e); S.controls.target.lerpVectors(t0, t1, e); }); };
+  const turBoya = () => {
+    if (!tur) { turKat.hidden = true; return; }
+    const a = TUR[tur.i];
+    turKat.hidden = false;
+    turKat.innerHTML = '<p aria-live="polite">' + a.y + '</p><div class="dn3-tur-alt"><span class="dn3-tur-n">' + TUR.map((x, i) => '<i class="' + (i < tur.i ? 'ok' : i === tur.i ? 'on' : '') + '"></i>').join('') + '</span>' +
+      '<button type="button" data-tur="dur" aria-label="' + (tur.dur ? 'Devam et' : 'Duraklat') + '">' + (tur.dur ? '▶' : '⏸') + '</button><button type="button" data-tur="ileri" aria-label="Sonraki">⏭</button><button type="button" data-tur="kapat" aria-label="Turu kapat">✕</button></div>' +
+      '<div class="dn3-tur-bar"><b style="animation-duration:' + a.sure + 'ms;animation-play-state:' + (tur.dur ? 'paused' : 'running') + '"></b></div>';
+  };
+  const adim = (i) => {
+    if (!tur) return; clearTimeout(tur.t); tur.i = i;
+    if (i >= TUR.length) { turBitir(); return; }
+    const a = TUR[i];
+    boyaGrup(a.boya || null); numaralar(!!a.num);
+    A.ust.visible = a.gizle !== 'ust'; A.alt.visible = a.gizle !== 'alt';
+    if (a.maske != null) { F.grup.visible = a.maske; }
+    const kt = a.katman || {}; A.diseti.forEach((m) => { m.visible = kt.diseti !== false; }); A.kemik.forEach((m) => { m.visible = kt.kemik !== false; });
+    if (a.gizle) ac(30, true); else if (i <= 1) ac(22, true);
+    if (a.kam) kamGit(a.kam, a.hed, 1500);
+    if (a.incele) { F.grup.visible = false; incele(a.incele); }
+    if (a.kesit) kesit(true);
+    if (a.son) { yerine(); }
+    tur.kalan = a.sure; tur.bas = performance.now();
+    if (!tur.dur) tur.t = setTimeout(() => adim(i + 1), a.sure);
+    turBoya(); if (o.onTur) o.onTur(i, TUR.length);
+  };
+  const turBitir = () => {
+    if (!tur) return; const b = tur.ilk; clearTimeout(tur.t); tur = null;
+    boyaGrup(null); numaralar(false); A.ust.visible = A.alt.visible = true;
+    F.grup.visible = b.maske; sinir(b.maske); A.diseti.forEach((m) => { m.visible = b.diseti; }); A.kemik.forEach((m) => { m.visible = b.kemik; }); A.dil.visible = b.dil;
+    if (inc) yerine(); ac(b.acik, true); kamGit([b.kam.x, b.kam.y, b.kam.z], [b.hed.x, b.hed.y, b.hed.z], 1200);
+    turBoya(); if (o.onTur) o.onTur(-1, TUR.length);
+  };
+  const turBaslat = () => { if (tur) return; giris = false; if (secili) { vurgula(secili, 0x000000, 0); secili = null; } tur = { i: 0, dur: false, ilk: ilk() }; sinir(false); adim(0); };
+  const turDur = (d) => { if (!tur) return; tur.dur = d; if (d) { clearTimeout(tur.t); tur.kalan -= performance.now() - tur.bas; } else { tur.bas = performance.now(); const i = tur.i; tur.t = setTimeout(() => adim(i + 1), Math.max(400, tur.kalan)); } turBoya(); };
+  turKat.addEventListener('click', (e) => { const b = e.target.closest('[data-tur]'); if (!b || !tur) return; const k = b.getAttribute('data-tur'); if (k === 'dur') turDur(!tur.dur); else if (k === 'ileri') adim(tur.i + 1); else turBitir(); });
+  /* kullanıcı görünümü sürüklerse tur duraklar */
+  S.controls.addEventListener('start', () => { if (tur && !tur.dur) turDur(true); });
+
+  return {
+    sec, katman, acik: (d) => ac(d, true), yok: () => { if (tur) clearTimeout(tur.t); S.yok(); }, S, A, F,
+    incele: (f, cb) => incele(f || (secili && secili.userData.fdi) || 36, cb), kesit, yerine, durum: () => (inc ? { fdi: inc.fdi, kesik: inc.kesik && !!(inc.cap && inc.cap.visible), et: inc.et ? inc.et.map((x) => x[0]) : [] } : null),
+    tur: turBaslat, turDur, turBitir, turDurum: () => (tur ? { i: tur.i, n: TUR.length, dur: tur.dur } : null)
+  };
 }
 
 /* ---------------- çekim sahnesi ---------------- */
@@ -408,7 +655,7 @@ function tedavi(el, o = {}) {
   const ic = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.45, clearcoat: 0.5 });
   let mesh = null, icMesh = null, xray = false, boya = {}, kirli = true, sonMesh = 0;
   const kur = () => {
-    const Y = VX.yuzey(D, { boya });
+    const Y = VX.yuzey(D, { boya }); for (let i = 0; i < Y.C.length; i++) Y.C[i] = lin(Y.C[i]);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(Y.P, 3)); g.setAttribute('color', new THREE.BufferAttribute(Y.C, 3)); g.setIndex(new THREE.BufferAttribute(Y.I, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
     if (mesh) { mesh.geometry.dispose(); mesh.geometry = g; } else { mesh = new THREE.Mesh(g, disMal); mesh.castShadow = mesh.receiveShadow = true; grup.add(mesh); }
     if (xray) {
@@ -494,15 +741,16 @@ function tedavi(el, o = {}) {
   /* gövde ekranın yanına (bukkal tarafa ve ağız dışına) uzanır; alet ekseni kameradan uzağa eğilir: uç ve kesim alanı görünür kalır */
   const govdeYonu = (p) => { const kam = S.camera.position.clone().sub(p).normalize(), sag = new THREE.Vector3().crossVectors(kam, new THREE.Vector3(0, 1, 0)).normalize(); if (sag.x * bukkal < 0) sag.negate(); return sag.add(new THREE.Vector3(0, 0.25, 0.35)); };
   const aletEksen = (p, n) => { const kam = S.camera.position.clone().sub(p); kam.y = 0; kam.normalize(); return n.clone().multiplyScalar(0.5).add(new THREE.Vector3(0, 0.65, 0)).addScaledVector(kam, -0.42).normalize(); };
+  let otoT = null;
   ekran.addEventListener('pointermove', (e) => {
-    if (!arac || !AKT[arac]) return; const h = hit(e); if (!h) { yuzeyNokta = null; return; }
+    if (otoT || !arac || !AKT[arac]) return; const h = hit(e); if (!h) { yuzeyNokta = null; return; }
     const n = h.face ? h.face.normal.clone() : new THREE.Vector3(0, 1, 0); yuzeyNokta = { p: h.point.clone(), n };
     sonGorunen = yuzeyNokta; const g = aletAl(arac); g.visible = true;
     const eks = aletEksen(h.point, n);
     yerlestir(g, h.point.clone().addScaledVector(eks, arac === 'isik' ? 2.2 : basili ? 0.05 : 0.6), eks, govdeYonu(h.point));
   });
-  ekran.addEventListener('pointerdown', (e) => { if (!arac || !AKT[arac] || e.button > 0) return; const h = hit(e); if (!h) return; basili = true; S.controls.enabled = false; ekran.setPointerCapture(e.pointerId); if (sesAcik) { sesKur(); if (ses && ses.ac.state === 'suspended') ses.ac.resume(); } });
-  const birak = () => { basili = false; S.controls.enabled = true; sesSeviye(0); if (ALET.isik) { ALET.isik.userData.lamba.intensity = 0; ALET.isik.userData.isin.material.opacity = 0; } };
+  ekran.addEventListener('pointerdown', (e) => { if (otoT || !arac || !AKT[arac] || e.button > 0) return; const h = hit(e); if (!h) return; basili = true; S.controls.enabled = false; ekran.setPointerCapture(e.pointerId); if (sesAcik) { sesKur(); if (ses && ses.ac.state === 'suspended') ses.ac.resume(); } });
+  const birak = () => { if (otoT) return; basili = false; S.controls.enabled = true; sesSeviye(0); if (ALET.isik) { ALET.isik.userData.lamba.intensity = 0; ALET.isik.userData.isin.material.opacity = 0; } };
   ekran.addEventListener('pointerup', birak); ekran.addEventListener('pointercancel', birak);
   const RENKP = { 1: [0.96, 0.95, 0.9], 2: [0.9, 0.78, 0.55], 3: [0.8, 0.2, 0.25], 4: [0.42, 0.28, 0.16], 5: [0.95, 0.93, 0.8], 6: [0.95, 0.93, 0.85], 7: [0.9, 0.5, 0.3] };
   let su = 0;
@@ -569,6 +817,21 @@ function tedavi(el, o = {}) {
       let n = 0; const tt = setInterval(() => { n++; for (let q = 0; q < 3; q++) yay(ag.clone().add(new THREE.Vector3(0, 0.5, 0)), new THREE.Vector3((Math.random() - 0.5) * 8, 4 + Math.random() * 6, (Math.random() - 0.5) * 8), [0.86, 0.95, 0.75], 0.5); if (n > 24) { clearInterval(tt); S.scene.remove(g); } }, 50);
     },
     kon: (k, tur) => { const K = D.kanallar[k]; if (!K) return; const g = alet(tur === 'kagit' ? 'kagit' : 'guta'); const uc = new THREE.Vector3(...K.apeks), ag = new THREE.Vector3(...K.agiz); yerlestir(g, uc.clone().addScaledVector(ag.clone().sub(uc).normalize(), 0.6), ag.clone().sub(uc).normalize(), new THREE.Vector3(1, 0, 0)); S.scene.add(g); setTimeout(() => S.scene.remove(g), 1600); },
+    /* otomatik tamamla: alet L noktaları boyunca ms içinde gezer; kesim/kaplama/ışık normal döngüden geçer (aynı kurallar) */
+    oto: (a, L, ms, bitti) => {
+      if (otoT) otoT.iptal = true; const tok = { iptal: false }; otoT = tok; arac = a; aracGoster(); S.controls.enabled = true;
+      if (S.camera.position.distanceTo(S.controls.target) < 78) odak(S, S.controls.target.clone(), 82);   /* başlık görüşü kapatmasın: biraz geri çekil */
+      const t0 = performance.now(), n = new THREE.Vector3(0, 1, 0);
+      const k = () => {
+        if (tok.iptal) return;
+        const u = Math.min(1, (performance.now() - t0) / (RM ? 1 : ms)), q = L[Math.min(L.length - 1, Math.floor(u * L.length))];
+        if (q) { yuzeyNokta = { p: new THREE.Vector3(q[0], q[1], q[2]).addScaledVector(n, 0.35), n }; sonGorunen = yuzeyNokta; basili = true; const g = aletAl(a); g.visible = true; yerlestir(g, yuzeyNokta.p.clone().addScaledVector(n, a === 'isik' ? 2.2 : 0.05), aletEksen(yuzeyNokta.p, n), govdeYonu(yuzeyNokta.p)); }
+        if (u < 1) requestAnimationFrame(k);
+        else { basili = false; yuzeyNokta = null; sesSeviye(0); if (ALET.isik) { ALET.isik.userData.lamba.intensity = 0; ALET.isik.userData.isin.material.opacity = 0; } otoT = null; arac = null; aracGoster(); kirli = true; if (bitti) bitti(); }
+      };
+      requestAnimationFrame(k);
+    },
+    otoDur: () => { if (otoT) otoT.iptal = true; otoT = null; basili = false; arac = null; aracGoster(); },
     kamera: (k) => { if (k === 'ust') odak(S, hedef, 30); else odak(S, new THREE.Vector3(cx, (D.top + D.mn[1]) / 2, cz), 46); },
     yok: () => { if (ses) try { ses.ac.close(); } catch (e) { } S.yok(); }
   };

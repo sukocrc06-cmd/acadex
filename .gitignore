@@ -20,4 +20,6 @@ Thumbs.db
 
 # Acadex Kids: ElevenLabs ses denemeleri (yayına gitmez)
 kids/ses/_deneme/
+# Acadex Kids: Kokoro Python ortamı (kids/ses/kokoro.js; ~3 GB, yayına gitmez)
+kids/ses/.kokoro/
 dist/

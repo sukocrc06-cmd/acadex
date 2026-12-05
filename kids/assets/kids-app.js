@@ -552,7 +552,7 @@
         /* konuşan kelime: hayvan önce sesini çıkarır, sonra kendini tanıtır ("Woof, woof! I'm a dog!") */
         var KS = W.KIDS_KONUSAN, hs = KS && KS.hayvanSesi(r), ben = KS && KS.ben(S.konu, r, P);
         b.classList.add('ka-konusuyor');
-        (hs && SES.hayvan ? SES.hayvan(hs) : Promise.resolve()).then(function () { return SES.soyle(ben || r.en, 'en', { perde: 1.5 }); }).then(function () { b.classList.remove('ka-konusuyor'); });
+        (hs && SES.hayvan ? SES.hayvan(hs) : Promise.resolve()).then(function () { var kim = ben && KS.rol && KS.rol(S.konu, r, P); return SES.soyle(ben || r.en, 'en', kim ? { kim: kim } : { perde: 1.5 }); }).then(function () { b.classList.remove('ka-konusuyor'); });
         if (Object.keys(gor).length === rs.length) { sahne.querySelector('[data-alt]').hidden = false; }
       });
     });

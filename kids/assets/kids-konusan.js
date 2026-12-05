@@ -88,8 +88,9 @@
     var a0 = asil(kid, r, P); kid = a0[0]; P = a0[1];
     var c = P && P.izleCumle ? P.izleCumle(r) : '';
     switch (kid) {
-      /* hayvanlar: "Meow" artık öğretmen sesiyle söylenmez; önce çizgi film efekti çalar (kids-ses hayvan), sonra tanıtım */
-      case 'animals': case 'sea': return 'Hi! ' + benim(r);
+      /* hayvanlar (05.12.2026): efekt yok; bilinen sesi olan (r.ses: Meow, Woof…) onu kendi karakter
+         sesiyle söyleyip tanıtır ("Meow, meow! I'm a cat!"), olmayan (dolphin) yalnız "Hi! I'm a dolphin!" */
+      case 'animals': case 'sea': return r.ses ? sesTekrar(r.ses) + '! I\'m ' + adli(r) + '!' : 'Hi! ' + benim(r);
       case 'transport': return r.ses ? sesTekrar(r.ses) + '! I\'m ' + adli(r) + '!' : 'Hi! ' + benim(r);
       case 'colours': return 'Hi! I\'m ' + r.en + '!';
       case 'numbers': return 'Hi! I\'m number ' + r.en + '!';
@@ -120,6 +121,33 @@
     if (!hk && eski && eski !== b) hk = eski;
     var sh = H && hk && hk !== eski ? (typeof H.sahne === 'function' ? H.sahne(r) : H.sahne) : (hk ? 'pirilti' : null);
     return { soru: soru, ben: b, selam: selam, hikaye: hk, sahne: sh, grup: sh ? grup(sh) : '', fx: null };
+  }
+  /* 05.12.2026 karakter sesi: kendini tanıtan ("ben") satırı kimin ağzından? Rol, kids/ses/kokoro.js
+     ROLLER'deki sese karşılık gelir; kayıt "en@<rol>:<metin>" (kids-ses.js soyle ek.kim). Kayıt yoksa
+     öğretmen sesi + role göre perde. null = öğretmen sesi (topluluklar: "We are a family!").
+     Acadia'nın sorusu, selamı ve hikâye anlatımı hep öğretmen sesidir. */
+  var ROL_INSAN = { mum: 'kadin', aunt: 'kadin', woman: 'kadin', parents: 'kadin', neighbour: 'kadin', dad: 'erkek', uncle: 'erkek', man: 'erkek',
+    grandma: 'nine', grandparents: 'nine', grandpa: 'dede', baby: 'bebek', sister: 'kiz', girl: 'kiz', daughter: 'kiz', brother: 'oglan', boy: 'oglan', son: 'oglan',
+    cousin: 'kiz', friend: 'oglan', twins: 'kiz', children: 'oglan', pet: 'hayvan', family: null, people: null };
+  /* 05.12.2026 ayrı çocuk ve minik hayvan sesi denendi, hiçbir aday beğenilmedi: çocuk kız/oğlan sesine
+     (kimliğe göre sabit, dengeli), minik hayvanlar hayvan sesine geçti */
+  function cocukSes(id) { for (var h = 0, i = 0; i < id.length; i++) h += id.charCodeAt(i); return h % 2 ? 'kiz' : 'oglan'; }
+  /* 05.12.2026 hayvanlarda iki ses: kız sesi (hayvankiz) yakışana, öteki erkek sesi (hayvan); iri ayrı */
+  var HAYVAN_KIZ = ' cat bird rabbit chick sheep duck mouse bee butterfly hen squirrel owl dolphin turtle starfish jellyfish seahorse shell clownfish stingray ';
+  var IRI = ' lion tiger bear elephant hippo cow horse giraffe zebra panda gorilla rhino camel whale walrus shark crocodile ';
+  var DENIZ_ESYA = ' coral seaweed anchor ';
+  function rol(kid, r, P) {
+    var a0 = asil(kid, r, P); kid = a0[0];
+    var id = String(r && r.id || '').toLowerCase(), b = ' ' + id + ' ';
+    switch (kid) {
+      case 'family': return ROL_INSAN.hasOwnProperty(id) ? ROL_INSAN[id] : cocukSes(id);
+      case 'animals': case 'sea': return DENIZ_ESYA.indexOf(b) >= 0 ? 'esya' : IRI.indexOf(b) >= 0 ? 'iri' : HAYVAN_KIZ.indexOf(b) >= 0 ? 'hayvankiz' : 'hayvan';
+      /* meslek cinsiyetsiz: kadın/erkek sesi kimliğe göre sabit ama dengeli dağılır */
+      case 'jobs': for (var h = 0, i = 0; i < id.length; i++) h += id.charCodeAt(i); return h % 2 ? 'kadin' : 'erkek';
+      case 'feelings': case 'actions': return cocukSes(id);
+      case 'places': return null;
+      default: return 'esya';
+    }
   }
 
   /* hikâye eşyaları (küçük satır içi çizimler) */
@@ -173,7 +201,10 @@
   var HAYVAN = { cat: 1, dog: 1, bird: 1, frog: 1, cow: 1, chick: 1, lion: 1, horse: 1, pig: 1, sheep: 1, duck: 1, monkey: 1, elephant: 1, mouse: 1, snake: 1, owl: 1, bee: 1, goat: 1, hen: 1, crocodile: 1, whale: 1, dolphin: 1, seal: 1, walrus: 1, tiger: 1, bear: 1, rabbit: 1,
     /* 26.11.2026 deniz: her canlının kendi sesi (kids/ses/efektler.js, yedeği kids-ses.js) */
     octopus: 1, crab: 1, turtle: 1, starfish: 1, shark: 1, jellyfish: 1, seahorse: 1, shell: 1, squid: 1, lobster: 1, coral: 1, seaweed: 1, stingray: 1, swordfish: 1, clownfish: 1, pufferfish: 1, eel: 1, anchor: 1 };
-  function hayvanSesi(r) { return r && HAYVAN[r.id] ? r.id : null; }
+  /* 05.12.2026 hayvan efektleri kaldırıldı (çizgi film efekti ve sentez beğenilmedi): tanıtımdan önce hiçbir
+     yerde (İzle, Dokun, kitap, masal) efekt çalmaz; ses tanıtım cümlesinin içinde (ben → r.ses). HAYVAN
+     tablosu ve efekt dosyaları yerinde: evcil hayvan paneli (kids-panel3.js) SES.hayvan'ı doğrudan çağırır. */
+  function hayvanSesi(r) { return null; }
 
-  W.KIDS_KONUSAN = { replik: replik, ben: ben, esya: esya, grup: grup, ucar: ucar, hayvanSesi: hayvanSesi, ESYA: ESYA, HAYVAN_IS: HAYVAN_IS, adli: adli };
+  W.KIDS_KONUSAN = { replik: replik, ben: ben, rol: rol, esya: esya, grup: grup, ucar: ucar, hayvanSesi: hayvanSesi, ESYA: ESYA, HAYVAN_IS: HAYVAN_IS, adli: adli };
 })(window);

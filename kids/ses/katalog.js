@@ -38,6 +38,12 @@ module.exports = function katalog() {
   EN.forEach((m) => ekle('en', m, 'övgü / oyun'));
   V.GIYSI.forEach((g) => ekle('tr', g.tema ? V.konuBul(g.tema).tr + ' adasını bitirince açılacak.' : g.yildiz + ' yıldız toplayınca açılacak.', 'dolap'));
   V.KONU.filter((k) => k.acik).forEach((k) => ekle('tr', 'Bugünün konusu ' + k.tr.toLocaleLowerCase('tr') + '. Hadi oynayalım!', 'harita'));
+  /* 05.12.2026 adaya dokununca sesli rehber (kids-app.js → yolculukSesi, inişte hoş geldin): cümle konu
+     adıyla kurulduğu için kaynak taramasına girmiyordu, kaydı yoktu, tarayıcı sesiyle okunuyordu */
+  V.KONU.filter((k) => k.acik).forEach((k) => {
+    ekle('tr', k.tr + ' gezegenine yolculuk başlıyor!', 'harita · kalkış'); ekle('en', 'Let\'s go to ' + k.en + '!', 'harita · kalkış');
+    ekle('tr', k.tr + ' gezegenine hoş geldin!', 'harita · iniş');
+  });
   V.KONU.filter((k) => k.acik).forEach((k) => ekle('tr', 'Son gittiğin gezegen ' + k.tr.toLocaleLowerCase('tr') + '. Hadi devam edelim!', 'harita'));
   for (const id of K.PAKET) {
     const P = K.al(id), hepsi = K.hepsi(id);
@@ -101,6 +107,20 @@ module.exports = function katalog() {
   const KD = W.KIDS_DINLEBUL.cumleler();
   KD.tr.forEach((m) => ekle('tr', m, 'dinle ve bul'));
   KD.en.forEach((m) => ekle('en', m, 'dinle ve bul'));
+  return [...liste.values()];
+};
+
+/* 05.12.2026 karakter sesleri: kendini tanıtan satırlar, konuşanın rolüyle (KIDS_KONUSAN.rol).
+   Ana katalogdan ayrı: aynı metin öğretmen sesiyle de kayıtlı kalır (kayıt yoksa ona düşülür).
+   → [{kim, metin, not}]; anahtar "en@<kim>:<metin>", üretim kids/ses/kokoro.js karakter */
+module.exports.karakterler = function karakterler() {
+  const W = modulleriYukle(), K = W.KIDS_KONU, KS = W.KIDS_KONUSAN, liste = new Map();
+  for (const id of K.PAKET) for (const x of K.hepsi(id)) {
+    const P = K.al(id), metin = KS.ben(id, x, P), kim = metin && KS.rol(id, x, P);
+    if (!kim) continue;
+    const m = String(metin).trim().replace(/\s+/g, ' '), k = kim + ':' + m;
+    if (!liste.has(k)) liste.set(k, { kim, metin: m, not: id + ' · ' + x.id });
+  }
   return [...liste.values()];
 };
 
