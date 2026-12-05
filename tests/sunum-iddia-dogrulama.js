@@ -42,7 +42,7 @@ const SRV_JS = ts.transpileModule(readSource(SRV_PATH), { compilerOptions: { tar
 const SRV_BAS = SRV_AD.filter((n) => new RegExp('(const\\s+' + n + '\\s*=|function\\s+' + n + '\\s*\\()').test(SRV_JS));
 const sunucu = () => new Function(SRV_BAS.map((n) => sliceDeclaration(SRV_JS, n)).join('\n\n') + '\nreturn { ' + SRV_AD.join(', ') + ' };')();
 const S0 = sunucu();
-const SRVBLOK = cut(srv, '/* ---------- #50 (Phase 8.2) İDDİA DOĞRULAMA', srv.indexOf('/* ---------- #53 (Phase 9)') > 0 ? '/* ---------- #53 (Phase 9)' : '\nDeno.serve(');      /* #53 bloğu araya girdi; #50'nin tek çağrı yeri ayrı sayılır (28.11.2026) */
+const SRVBLOK = cut(srv, '/* ---------- #50 (Phase 8.2) İDDİA DOĞRULAMA', srv.indexOf('/* ---------- #88-T KANIT ARA') > 0 ? '/* ---------- #88-T KANIT ARA' : srv.indexOf('/* ---------- #53 (Phase 9)') > 0 ? '/* ---------- #53 (Phase 9)' : '\nDeno.serve(');      /* #88-T: kanıt arama bloğu #50 ile #53 arasında, kendi Tavily çağrısıyla ayrı (akilli-onarim N2) */      /* #53 bloğu araya girdi; #50'nin tek çağrı yeri ayrı sayılır (28.11.2026) */
 const sParca = (sid, m) => ({ sid, pid: 'p' + S0.idHash(sid + '|' + m), metin: m });
 const sIddia = (i, metin, ps) => ({ cid: 'c' + S0.idHash('iddia' + i), metin, parcalar: ps.map((m, j) => sParca('w' + S0.idHash('k' + i + '.' + j), m)) });
 const govde = (iddialar, ek) => Object.assign({ action: 'iddia_dogrula', v: 1, dil: 'tr', iddialar }, ek || {});
@@ -67,7 +67,10 @@ const X = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&
 const ADLAR = ['sayiCoz', 'idDeger', 'olcuKarsi', 'tarihKarsi', 'idKokler', 'idKimlik', 'idKapsam', 'idCumle', 'idDonem', 'idOlguDegil', 'idKarar', 'idParcaSec', 'idHashR', 'idImza', 'idGuncel', 'idMutlak', 'idBekci',
   'idKayit', 'idYaz', 'idPlan', 'iddiaKontrol', 'idSatirDurum', 'idGonderilecek', 'idOzelVar', 'kontrolBolum', 'kontrolSatir', 'kontrolParca', 'kontrolSozluk', 'ID_KOD', 'ID_ETIKET', 'ID_MAX', 'ID_PARCA', 'ID_METIN',
   'kyHash', 'kyCapa', 'kyNorm', 'iddiaTazele', 'iddiaYenile', 'kyKayit', 'KY_BOY', 'iddiaOtomatik', 'idK', 'idOtoAnahtar'];
-const FAB = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', KB + IB + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') +
+/* #88-T: idKarar yer bağlamı #68 BV yer sözlüğünü (aynı kapsam) kullanır; dilim yalnız yer satırları */
+const YER = ['  var BV_YER_GENEL = ', '  var BV_YER_DIS = '].map((a) => ink.match(new RegExp(a.replace(/[$]/g, '') + '[^\\n]+'))[0]).join('\n') + '\n' + cut(ink, '  var BV_YER_ES = ', '  var bvK = function') +
+  ink.match(/  var bvK = function[^\n]+/)[0] + '\n' + ink.match(/  var bvM = function[^\n]+/)[0] + '\n' + cut(ink, '  var bvYerler = function (t) {', '  /* #72 (Phase 16): ortak kullanıcı verisi');
+const FAB = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', YER + KB + IB + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') +
   ', ayarla: function (d) { deck = d; }, onay: function (v) { idOnayAcik = v; }, hal: function () { return { kos: !!idKos, kapali: idKapali, onay: idOnayAcik }; } };');
 const kur = (o) => { o = o || {}; return FAB(arr, txt, titleOf, DECOR, kunyeSahibi, o.deck || { slides: [] }, o.fn || (() => Promise.reject(new Error('ağ yok'))), o.dirty || (() => {}), () => o.dil || 'tr', X, o.window || {}); };
 const C = kur();
@@ -398,14 +401,43 @@ test('E3 kullanıcı sınırı: 10 dakikada 6 koşu, 7. "sinir" ve çağrı yok;
   assert.ok(!/gemini|tavily|GEMINI|TAVILY/.test(yorumsuz(SRVBLOK)), 'Gemini/Tavily yok'); assert.equal((yorumsuz(SRVBLOK).match(/o\.fetch\(/g) || []).length, 1, 'tek çağrı yeri');
 });
 
-test('E4 istemci sınırı: 25 aday → 20 gönderilir, 5 "fazla"; gonder=false ağ yok; gövde yalnız iddia + seçilmiş parça (tam belge/kart metni yok); 400+ karakter iddia gönderilmez', async () => {
+test('E5 (#88-T) aynı değer başka bağlamda kanıt değil: yer / konu / gerçekleşen ↔ hedef → kısmi; eşdeğer yazım (TR/EN yer adı, 20 398 = 20.398) tam destek', async () => {
+  const C = [['Türkiye’de panel verimi %18,6 oldu.', 'Almanya’da panel verimi %18,6 oldu.', 'partially_supported', 'yer'],
+    ['Türkiye’de panel verimi %18,6 oldu.', 'In Turkey panel verimi %18,6 oldu.', 'supported', 'eslesti'],
+    ['Kentte 40 park yağmur bahçesine dönüştü.', 'Kentte 40 okul yağmur bahçesi kurdu.', 'partially_supported', 'konu'],
+    ['Kentte 40 park yağmur bahçesine dönüştü.', 'Kentte 40 park alanı yağmur bahçesine dönüştürüldü.', 'supported', 'eslesti'],
+    ['Hedef verim %25 olarak gerçekleşti.', '2030 hedefi %25 verimdir.', 'partially_supported', 'nitelik'],
+    ['Kurulu güç 20 398 MW oldu.', 'Kurulu güç 20.398 MW oldu.', 'supported', 'eslesti'],
+    ['Panel verimi 2024’te %18,6 oldu.', 'Panel verimi 2018’de %18,6 idi.', 'partially_supported', 'donem']];
+  for (const [m, p, du, ko] of C) { const F = kur(), d = desteKur(F, [{ metin: m, parcalar: [p] }]); await F.iddiaKontrol(false, { deck: d, fn: sahteFn(() => ({})) }); const r = iddiaOf(d)[0];
+    assert.equal(r.kontrol && r.kontrol.durum, du, m + ' | ' + p); assert.equal(r.kontrol.kod, ko, m + ' | ' + p); }
+  const S = kur().sayiCoz('Kurulu güç 20 398 MW, 1 500 000 hane'); assert.deepEqual(S.map((o) => o.deger), [20398, 1500000], 'boşluklu binlik tek sayı');
+  assert.equal(kur().sayiCoz('2023 ve 2024 yılları').length, 2, 'yan yana yıllar birleşmez');
+});
+test('E4 istemci sınırı (#88/#88-T): 25 aday → 20 + 5; 45 aday → 20+20+5; 90 aday → 80 gider, 10 "bekliyor" (kod butce, hata; desteklenmiyor değil); gonder=false ağ yok; gövde yalnız iddia + seçilmiş parça; 400+ karakter iddia gönderilmez', async () => {
   const GIZLI = 'TAM-BELGE-METNI-' + 'q'.repeat(50), F = kur();
   const ad = (i) => 'Kent ' + String.fromCharCode(65 + i) + String.fromCharCode(97 + i), sat = Array.from({ length: 25 }, (_, i) => ({ metin: ad(i) + ' gölge planı uyguluyor.', parcalar: [ad(i) + ' gölge planı uyguluyor ve ağaç dikiyor.'] }));      /* rakamsız: yerelde karar verilemez, Groq adayıdır */
   sat.push({ metin: 'Uzun ' + 'u'.repeat(400), parcalar: ['Uzun bir parça.'] }); const d = desteKur(F, sat); d.kaynaklar[0].text = GIZLI; d.kaynaklar[0].ctx = GIZLI;
   let fn = sahteFn(() => ({ v: 1, durum: 'tamam', sonuc: [], sigmadi: [], atlanan: [] }));
   const o0 = await F.iddiaKontrol(false, { deck: d, fn }); assert.equal(fn.n, 0, 'yerel kontrol ağsız'); assert.equal(o0.durum, 'yerel'); assert.equal(o0.kalan, 26);
   const G = kur(); fn = sahteFn(() => ({ v: 1, durum: 'tamam', sonuc: [], sigmadi: [], atlanan: [] }));
-  const o = await G.iddiaKontrol(true, { deck: d, fn }); assert.equal(fn.n, 1); assert.equal(o.gonderilen, 20); assert.equal(o.fazla, 5);
+  const o = await G.iddiaKontrol(true, { deck: d, fn }); assert.equal(fn.n, 2); assert.equal(o.gonderilen, 25); assert.equal(o.fazla, 0);
+  assert.deepEqual(fn.g.map((x) => x.iddialar.length), [20, 5], 'ikinci parti kalanları taşır');
+  const ad2 = (i) => 'Kent ' + String.fromCharCode(65 + (i % 26)) + String.fromCharCode(97 + Math.floor(i / 26)) + 'x', sat2 = Array.from({ length: 45 }, (_, i) => ({ metin: ad2(i) + ' gölge planı uyguluyor.', parcalar: [ad2(i) + ' gölge planı uyguluyor ve ağaç dikiyor.'] }));
+  const H = kur(), d2 = desteKur(H, sat2), fn2 = sahteFn(() => ({ v: 1, durum: 'tamam', sonuc: [], sigmadi: [], atlanan: [] }));
+  /* #88-T: parti sayısı sabit 2 değil, iddia sayısı + süre bütçesi (üst ID_PARTI = 4 → 80): 45 iddia üç istekte, hiçbiri beklemede kalmaz */
+  const o2 = await H.iddiaKontrol(true, { deck: d2, fn: fn2 }); assert.equal(fn2.n, 3); assert.deepEqual(fn2.g.map((x) => x.iddialar.length), [20, 20, 5]); assert.equal(o2.gonderilen, 45); assert.equal(o2.fazla, 0); assert.equal(o2.durum, 'tamam');
+  const ad3 = (i) => 'Kent ' + String.fromCharCode(65 + (i % 26)) + String.fromCharCode(97 + (Math.floor(i / 26) % 26)) + String.fromCharCode(97 + Math.floor(i / 676)) + 'y', sat3 = Array.from({ length: 90 }, (_, i) => ({ metin: ad3(i) + ' gölge planı uyguluyor.', parcalar: [ad3(i) + ' gölge planı uyguluyor ve ağaç dikiyor.'] }));
+  const H3 = kur(), d4 = desteKur(H3, sat3), fn4 = sahteFn(() => ({ v: 1, durum: 'tamam', sonuc: [], sigmadi: [], atlanan: [] }));
+  const o4 = await H3.iddiaKontrol(true, { deck: d4, fn: fn4 }); assert.equal(fn4.n, 4); assert.equal(o4.gonderilen, 80); assert.equal(o4.fazla, 10); assert.equal(o4.durum, 'kismi', 'bekleyen varken "tamam" denmez');
+  const bek = iddiaOf(d4).filter((r) => r.kontrol && r.kontrol.kod === 'butce'); assert.equal(bek.length, 10); assert.ok(bek.every((r) => r.kontrol.hata === 'butce' && r.kontrol.durum === 'unverified'));
+  /* 503 yalnız başarısız partiyi yeniden gönderdirir: ilk koşuda 1. parti sonuçlandı, 2. parti 503 (atıldı) → ikinci koşu yalnız kalan 25'i gönderir */
+  const H5 = kur(), d5 = desteKur(H5, sat2); let say5 = 0; const fn5 = sahteFn((g5) => { say5++; if (say5 === 2) throw new Error('http 503'); return { v: 1, durum: 'tamam', sonuc: g5.iddialar.map((c) => ({ cid: c.cid, durum: 'unverified', neden: 'kaynak yetersiz' })), sigmadi: [], atlanan: [] }; });
+  const o5 = await H5.iddiaKontrol(true, { deck: d5, fn: fn5 }); assert.equal(o5.durum, 'kismi'); assert.equal(iddiaOf(d5).filter((r) => r.kontrol && r.kontrol.hata === 'hata').length, 25, '503 partisi + sonrası "kontrol yapılamadı"');
+  const fn6 = sahteFn((g6) => ({ v: 1, durum: 'tamam', sonuc: [], sigmadi: [], atlanan: [] })), o6 = await H5.iddiaKontrol(true, { deck: d5, fn: fn6 });
+  assert.equal(fn6.g.reduce((a, x) => a + x.iddialar.length, 0), 25, 'önceki sonuçlar korunur, yalnız denetlenemeyenler yeniden gider'); void o6;
+  const fn3 = sahteFn(() => { throw new Error('http 503'); }), d3 = desteKur(kur(), sat2.slice(0, 22)), I = kur();
+  const o3 = await I.iddiaKontrol(true, { deck: desteKur(I, sat2.slice(0, 22)), fn: fn3 }); assert.equal(o3.durum, 'hata', '503: denetlenemedi'); void d3;
   const g = fn.g[0]; assert.deepEqual(Object.keys(g).sort(), ['action', 'dil', 'iddialar', 'v']); assert.equal(g.iddialar.length, 20); assert.ok(g.iddialar.every((c) => Object.keys(c).join() === 'cid,metin,parcalar' && c.parcalar.every((p) => Object.keys(p).join() === 'sid,pid,metin' && p.metin.length <= 300)));
   const j = JSON.stringify(g); assert.ok(!j.includes(GIZLI) && !j.includes('https://') && !j.includes('baslik'), 'tam metin, adres, başlık gönderilmez'); assert.ok(!j.includes('u'.repeat(400)));
   assert.equal(fn.ms[0], 70000); assert.ok(Buffer.byteLength(j) < 64 * 1024);

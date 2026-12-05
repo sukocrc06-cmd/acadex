@@ -839,6 +839,9 @@ const olcYap = (ov, src) => new Function('arr', 'qaOwn', 'overflows', 'snapHazir
 const S02_7 = { lay: 'table', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, size: 42, text: 'Methods comparison table' }, { type: 'mark', x: 70, y: 118, w: 190, h: 16, size: 24 },
   { type: 'table', x: 70, y: 150, w: 820, h: 320, size: 27, table: { headers: ['Design', 'Sample size', 'Sleep manipulation', 'Working‑memory measure'], rows: [['Longitudinal survey', '83 students', 'Natural variation (term vs. summer)', 'CANTAB'], ['Within‑subject deprivation', 'Case‑study (small group)', '2‑night restriction', '2‑back spatial task']] } },
   { type: 't', x: 70, y: 478, w: 820, h: 34, size: 15, text: 'Source: [1, 6]' }] };
+const SIGMAZ_TB = { lay: 'table', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, size: 42, text: 'Overflowing table' }, { type: 'table', x: 70, y: 150, w: 820, h: 200, size: 22,
+  table: { headers: ['Step', 'Detail'], rows: Array.from({ length: 8 }, (_, i) => ['Step ' + (i + 1), 'A long explanatory cell that keeps going with several clauses, conditions and qualifiers so that it wraps over many lines even at small sizes']) } },
+  { type: 't', x: 70, y: 360, w: 820, h: 34, size: 15, text: 'Source: [1]' }] };
 /* yeni konu: göl suyu kalitesi, kısa tablo (taşmaz) ve grafik asetatı (ölçülemez) */
 const GOL_TB = { lay: 'table', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, size: 42, text: 'Göl suyu ölçümleri' }, { type: 'table', x: 70, y: 150, w: 820, h: 320, size: 22, table: { headers: ['Nokta', 'pH'], rows: [['Kuzey', '7,4'], ['Güney', '7,9']] } }] };
 const GOL_GR = { lay: 'chart', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, size: 42, text: 'Çözünmüş oksijen' }, { type: 'chart', x: 70, y: 150, w: 820, h: 320, chart: { type: 'bar', labels: ['K', 'G'], values: [8, 6] } }, { type: 't', x: 70, y: 478, w: 820, h: 34, size: 15, text: 'mg/L' }] };
@@ -868,14 +871,16 @@ test('L05b gerçek Chrome: üretim measureH ile S02/7 tablosu taşar, kısa tabl
   const { W, sayfa } = CH.duzenek(), H = CH.yeniSunucu({ senkron: true });
   const KANCA = "  window.__U = { fq: fqOlcuTasma, yukle: function (D) { var d = svYeniDeste({ snapshot: { deste: D }, ad: 'p79' }); d.title = D.title; d.butunluk = bvKur(''); renderAll(); return d; } };\n";
   const govde = `var U = window.__U; window.supabaseClient.functions.invoke = function () { return Promise.resolve({ data: {} }); };
-  U.yukle(${JSON.stringify(Object.assign({ lang: 'en', title: 'L05' }, olcDeste()))}); await sakin(); S.temaSec(TEMA); await sakin(); for (var w = 0; w < 600 && (!S.hazirMi() || S.kuyruk()); w++) await bekle(100);
-  R.fq = [1, 2, 3, 4].map(function (i) { return U.fq(S.deck(), i); });`;
+  U.yukle(${JSON.stringify(Object.assign({ lang: 'en', title: 'L05' }, { slides: olcDeste().slides.concat([SIGMAZ_TB]) }))}); await sakin(); S.temaSec(TEMA); await sakin(); for (var w = 0; w < 600 && (!S.hazirMi() || S.kuyruk()); w++) await bekle(100);
+  R.fq = [1, 2, 3, 4, 5].map(function (i) { return U.fq(S.deck(), i); }); R.tb = S.deck().slides[1].els.filter(function (e) { return e.type === 'table'; }).map(function (e) { return [e.size, e.h]; })[0];`;
   await new Promise((r) => H.srv.listen(0, '127.0.0.1', r));
   const f = path.join(W, 'p79-l05.html'); fs.writeFileSync(f, sayfa('ok', H.srv.address().port, 0, govde).replace('  window.__S = { set:', () => KANCA + '  window.__S = { set:'));
   const R = await new Promise((res, rej) => execFile(CH.CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--window-size=1440,900', '--user-data-dir=' + path.join(W, 'prof-l05'), '--allow-file-access-from-files', '--virtual-time-budget=300000', '--dump-dom', pathToFileURL(f).href], { maxBuffer: 64 << 20, timeout: 300000 }, (e, out) => {
     H.srv.close(); if (e) return rej(e); const m = String(out).match(/<pre id="diag">([\s\S]*?)<\/pre>/); if (!m) return rej(new Error('diag yok'));
     res(JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&'))); }));
-  assert.ok(!R.hata, R.hata); assert.deepEqual(R.fq, [false, true, false, null], 'kapak yazı / S02/7 taşar / kısa tablo / grafik');
+  /* #88-T §6: S02/7 artık sığdırılır (kutu alt boşluğa uzar, punto ≥ TB_PUNTO_MIN); okunur alt puntoda bile sığmayan tablo yine taşma ölçülür */
+  assert.ok(!R.hata, R.hata); assert.deepEqual(R.fq, [false, false, false, null, true], 'kapak yazı / S02/7 sığdırıldı / kısa tablo / grafik / sığmayan tablo');
+  assert.ok(R.tb[0] >= 12 && R.tb[0] < 27, 'punto indi ama okunur: ' + R.tb);
 });
 
 /* ---------- L-30: tek parça etiket ("02") dar kutuda kırılıyordu ---------- */
@@ -909,10 +914,10 @@ const l30Kos = (ink, ad) => new Promise((res, rej) => {
 test('L30a kaynak: kısa boşluksuz etiket kırılmadan ölçülür; kırılma yükseklikten okunur (genişlik payı yok); sığdırma, taşma ve yuva denetimi aynı ölçümü kullanır', () => {
   assert.match(ink, /var tekParca = function \(e\) \{ return !!e && \(e\.type === 'h' \|\| e\.type === 't'\) && typeof e\.text === 'string' && e\.text\.length > 0 && e\.text\.length <= 4 && !\/\\s\/\.test\(e\.text\); \};/);
   assert.match(ink, /var kiriliyorN = function \(n\) \{ var hk = n\.scrollHeight; kirilmaz\(n\); return hk > n\.scrollHeight \+ 2; \};/);
-  assert.match(ink, /var kir = tekParca\(e\) && kiriliyorN\(n\);\n      var tooTall = n\.scrollHeight > e\.h \+ 3, tooWide = kir \|\| n\.scrollWidth > e\.w \+ 3;/);
+  assert.match(ink, /var kir = tekParca\(e\) \? kiriliyorN\(n\) : e\.type === 'h' && sozBolunuyorN\(n, e\.w\);\n      var tooTall = n\.scrollHeight > e\.h \+ 3, tooWide = kir \|\| n\.scrollWidth > e\.w \+ 3;/);      /* #88-T: başlıkta sözcük ortası kırılma da */
   assert.match(ink, /var overflows = function \(e, sl\) \{ var h = measureH\(e, sl\); return \(h > 0 && h > e\.h \+ 3\) \|\| kiriliyor\(e, sl\); \};/);
   assert.match(ink, /e\.x \+ e\.w > W \+ 1 \|\| kiriliyor\(e, d\)\) return null;/);
-  assert.match(ink, /fitSlide = function \(sl\) \{ var n = 0; if \(sl && sl\.els\) \{ fitKutu\(sl\); sl\.els\.forEach\(function \(e\) \{ if \(fitEl\(e\)\) n\+\+; \}\); n \+= kardesPunto\(sl\); \} return n; \};/);
+  assert.match(ink, /fitSlide = function \(sl\) \{ var n = 0; if \(sl && sl\.els\) \{ fitKutu\(sl\); sl\.els\.forEach\(function \(e\) \{ if \(fitEl\(e\)\) n\+\+; if \(e && e\.type === 'table' && fitTablo\(e, sl\)\) n\+\+; \}\); n \+= kardesPunto\(sl\); \} return n; \};/);
 });
 test('L30b gerçek Chrome: S01/5 (gerçek) sığarken dokunulmaz; dar kutuda kırılma bulunur ve sığdırma tek satıra indirir, kardeşler aynı puntoda; yeni konu (uzun sözcük, geniş kutu) etkilenmez', async () => {
   if (!require('./_capraz-duzenek.js').CHROME) { console.log('    ATLANDI: Chrome yok'); return; }
@@ -930,7 +935,7 @@ test('L30b gerçek Chrome: S01/5 (gerçek) sığarken dokunulmaz; dar kutuda kı
 test('L30-M mutasyonlar (Chrome): sığdırmada kırılma ölçümü, taşmada kırılma denetimi ya da kardeş eşitlemesi kaldırılınca testler düşer', async () => {
   if (!require('./_capraz-duzenek.js').CHROME) { console.log('    ATLANDI: Chrome yok'); return; }
   const m = (a, b) => { assert.equal(ink.split(a).length, 2, a); return ink.split(a).join(b); };
-  const M1 = await l30Kos(m('var kir = tekParca(e) && kiriliyorN(n);', 'var kir = false;'), 'l30m1');
+  const M1 = await l30Kos(m("var kir = tekParca(e) ? kiriliyorN(n) : e.type === 'h' && sozBolunuyorN(n, e.w);", 'var kir = false;'), 'l30m1');
   assert.ok(M1.bFit.some((x) => x[0] === 38 && x[1]), 'M1: sığdırma kırılmayı görmeyince etiket kırık kalır');
   const M2 = await l30Kos(m('return (h > 0 && h > e.h + 3) || kiriliyor(e, sl); };', 'return (h > 0 && h > e.h + 3); };'), 'l30m2');
   assert.ok(M2.b.some((x) => x[0] && !x[1]), 'M2: kırılma TEXT_OVERFLOW\'a ulaşmaz');

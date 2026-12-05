@@ -266,7 +266,7 @@ const tarayici = async () => {
 /* ========================================================================== D/E: sunucu */
 const ts = require('typescript');
 const SRV_JS = ts.transpileModule(readSource(SRV_PATH), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText.replace(/^import [^\n]+\n/m, '');
-const isleyici = (o) => { let h = null; const Deno = { serve: (f) => { h = f; }, env: { get: (k) => ({ GROQ_API_KEY: 'test-groq-anahtar', TAVILY_API_KEY: o.tavily ? 'test-tavily' : '', GEMINI_API_KEY: '' })[k] || '' } };
+const isleyici = (o) => { let h = null; const Deno = { serve: (f) => { h = f; }, env: { get: (k) => ({ GROQ_API_KEY: 'test-groq-anahtar', TAVILY_API_KEY: o.tavily ? 'test-tavily' : '', GEMINI_API_KEY: '', SUNUM_GROQ_TPM: '30000' })[k] || '' } };      /* #88: Groq bütçesi çıktıyı da sayar (yayin-kapisi F0) */
   const kul = { ok: { id: 'u-ok' }, anon: { id: 'u-anon', is_anonymous: true } };
   const cc = (u, k, op) => { const tok = String(op.global.headers.Authorization || '').replace('Bearer ', ''); return { auth: { getUser: async () => ({ data: { user: kul[tok] || null }, error: null }) },
     from: (t) => { const q = { select: () => q, eq: (a, v) => { q.v = v; return q; }, maybeSingle: async () => ({ data: (o.kapi || []).includes(q.v) ? { value: { acik: true } } : null, error: null }), then: (a) => a({ data: [], error: null }) }; return q; } }; };

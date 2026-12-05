@@ -79,7 +79,8 @@ const derle = (src) => ts.transpileModule(src, { compilerOptions: { target: ts.S
 const SRV_KAYNAK = readSource('supabase/functions/sunum-research/index.ts');
 const SRV = derle(SRV_KAYNAK);
 const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
-const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli' };
+/* #88: Groq TPM max_completion_tokens'ı da sayar; taklit 413'ü girdi sınırına (LIMIT) göre verir, iletide çıktı payını ekler (83-uretim ile aynı) */
+const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', SUNUM_GROQ_TPM: '15000' };
 const YAZAR = { title: 'x', cover_image: { q: '', entity: '' }, slides: [
   { title: 'Kimlik güvenliği', kind: 'list', bullets: ['Çok faktörlü doğrulama hesap ele geçirmeyi azaltır.'], notes: 'n', src: [1] },
   { title: 'Yedekleme', kind: 'list', bullets: ['Yedekler çevrimdışı tutulur.'], notes: 'n', src: [6] }] };      /* [6] bütçe dışı kalınca kanıt sayılmamalı */
@@ -97,7 +98,7 @@ const kos = async (k, LIMIT, yan, kaynak) => {
     const blok = us.slice(us.indexOf('SOURCES:\n') + 9), tok = Math.ceil((sys.length + us.length) / GROQ_HARF);
     yaz.push({ tok, model: g.model, govde: sys + '\u0000' + us, blok, ids: [...blok.matchAll(/^\[(\d+)\] /gm)].map((m) => +m[1]) });
     if (yan && yan[yaz.length - 1]) return yan[yaz.length - 1];
-    if (tok > LIMIT) return { ok: false, status: 413, json: async () => ({ error: { message: `Request too large for model \`${g.model}\` on tokens per minute (TPM): Limit ${LIMIT}, Requested ${tok}, please reduce your message size and try again.`, code: 'rate_limit_exceeded' } }), headers: { get: () => null } };
+    if (tok > LIMIT) return { ok: false, status: 413, json: async () => ({ error: { message: `Request too large for model \`${g.model}\` on tokens per minute (TPM): Limit ${LIMIT + (g.max_completion_tokens || 0)}, Requested ${tok + (g.max_completion_tokens || 0)}, please reduce your message size and try again.`, code: 'rate_limit_exceeded' } }), headers: { get: () => null } };
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify(YAZAR) } }] }) };
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };

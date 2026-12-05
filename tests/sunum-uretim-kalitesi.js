@@ -106,7 +106,7 @@ test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) ayn�
   assert.match(srv, /const plan = \(ask \? `\\nAUDIENCE EXPECTS: \$\{ask\}` : ""\) \+ \(aspects\.length \? `\\nASPECTS: \$\{aspects\.join\("; "\)\}` : ""\) \+ \(niyet\.talimat \? `\\nUSER INSTRUCTIONS: \$\{niyet\.talimat\}` : ""\) \+ urHesapSatir\(hesapK, lang\) \+ urZorunlu\(topic, niyet\.talimat, lang\) \+ up\.satir;/);      /* #79: uygulamanın hesabı (sunum-79-kalite L06-S); urZorunlu L12/L15 */      /* #74-R5 (R5-03): üretim planı satırı notun ARDINDAN; plan yoksa up.satir "" (sunum-r5-fonksiyonel P1) */
   /* #72: üç deneme tek `bas` başlığını paylaşır (en çok iki yazım isteği; 413'te küçülür, 429'da durur) */
   assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 1);
-  assert.equal((srv.match(/sys, bas \+ srcBlock\(/g) || []).length, 3);
+  assert.equal((srv.match(/sysG, bas \+ srcBlock\(/g) || []).length, 3);      /* #88-T: Groq çağrıları sysG (kısa kipte süzülmüş sys, değilse sys'in kendisi) */
   assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), (?:"openai\/gpt-oss-20b", )?(?:600|1200)(?:, \d+)?\)/);      /* #85: yardim() (Groq, yoksa Gemini); #87: 1200 (akıl yürütme JSON’u kesiyordu) */
 });
 test('A5 anlatı: açık seçim önce, sonra yalnız işaretle hipotez/neden, yoksa eski varsayılan; eski dört kurgu yerinde', () => {
@@ -570,7 +570,7 @@ test('K9 #67 kaynak: sunucu sonuç maddesini silmez; istemci idGuncel ile okur, 
 
 /* ================================ H · MALİYET ================================ */
 test('H1 yeni model/ağ çağrısı yok: sunucuda groq( 14, fetch( 17, Gemini ve Tavily adresi birer (#66 öncesiyle aynı)', () => {
-  assert.equal((srv.match(/groq\(/g) || []).length, 10); assert.equal((srv.match(/fetch\(/g) || []).length, 20);      /* #86: görsel ipucu, boş asetat, not ve koç tek yzMetin() çağrı yerinde (Gemini önce, Groq tek yedek; 13 → 10); +1 fetch yzMetin'in gmCagir'a verdiği aynı PLAN_UC */      /* #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde (14 → 13; çağrı artmadı) */      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
+  assert.equal((srv.match(/groq\(/g) || []).length, 10); assert.equal((srv.match(/fetch\(/g) || []).length, 21);      /* #88-T: Acadia kanıt arama (kanitAraIsle) tek Tavily fetch'i; adres yine tek (TAVILY_UC) */      /* #86: görsel ipucu, boş asetat, not ve koç tek yzMetin() çağrı yerinde (Gemini önce, Groq tek yedek; 13 → 10); +1 fetch yzMetin'in gmCagir'a verdiği aynı PLAN_UC */      /* #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde (14 → 13; çağrı artmadı) */      /* #74: +2, ikisi de #74 bloğunda ve mevcut adreslere (Gemini PLAN_UC, Groq ID_UC) */
   { const b74 = cut(srv, '/* ===================== #74', '/* #74 son */'); assert.equal((b74.match(/fetch\(/g) || []).length, 3);      /* #86: yzMetin'in gmCagir'a verdiği fetch (aynı PLAN_UC) */ assert.ok(/o\.fetch\(`\$\{PLAN_UC\}/.test(b74) && /o\.fetch\(ID_UC,/.test(b74)); }
   assert.equal((srv.match(/generativelanguage/g) || []).length, 1); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);
   const blok = cut(srv, '/* ---------- #66 (Phase 13', 'async function groq');

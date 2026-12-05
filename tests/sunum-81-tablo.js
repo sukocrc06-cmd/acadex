@@ -48,6 +48,25 @@ test('M2 büyütme kaldırılınca T05 yine 16 (A1 düşer)', () => {
   const K2 = kur(degis(TB0, [['if (bas >= 19 || !nc) return bas;', 'return bas;']]));
   assert.equal(K2.tbYazi(T05, 820, 340), 16);
 });
+test('D1 (#88-T §6) canlı Medical: 4 satır × 4 sütun uzun hücreli tablo PPTX tahmininde kutuya sığar (son satır kırpılmaz); punto okunur alt sınırın (9 pt = editör 12 px) altına inmez', () => {
+  const hd = ['Screening Modality', 'Target Condition', 'Recommended Frequency / Age', 'Efficacy / Benefit Evidence'];
+  const rows = [['Mammography', 'Breast Cancer', 'Every 2 years (Ages 50-74)', 'Reduces mortality by about 20%'], ['Low-Dose CT', 'Lung Cancer', 'Ages 50-80 (High risk)', 'Effective tool to detect lung cancer early'],
+    ['PSA Testing', 'Prostate Cancer', 'Ages 55-69 (Shared decision)', 'High overdiagnosis; USPSTF recommends against routine screening [7, 8]'], ['Urine/Blood Screening', 'Metabolic / Infectious', 'Periodic / Arrival guidelines', 'Identifies silent markers and baseline health [3, 5]']];
+  const w = 820 / 96, h = 300 / 96, r = K.tbPptx(hd, rows, 4, w, h, 22);
+  const boy = (pt) => [hd].concat(rows).reduce((t, x) => { let sat = 1; for (let k = 0; k < 4; k++) sat = Math.max(sat, Math.ceil(String(x[k]).length * pt * 0.55 / 72 / Math.max(0.2, r.colW[k] - 0.2))); return t + sat * pt * 1.2 / 72 + 0.1; }, 0);
+  assert.ok(boy(r.fontSize) <= h, 'tahmini yükseklik ' + boy(r.fontSize).toFixed(2) + ' > ' + h.toFixed(2) + ' (' + r.fontSize + ' pt)'); assert.ok(r.fontSize >= 9);
+  const eski = new Function('arr', 'var TB_SATIR = 8;' + TB0 + PP.replace('    if (boy(alt) > h) alt = 9;', '') + ';return {tbPptx};')(arr).tbPptx(hd, rows, 4, w, h, 22);
+  assert.ok(boy(eski.fontSize) > h, 'mutasyon: eski 2 pt sınırı kutuyu aşar (D1 yakalar)');
+});
+test('D2 (#88-T §6) kaynakça: uzun listede (canlı Medical 8 künye) yalnız erişim tarihi öbeği düşer; künye/adres/numara kalır; kısa liste aynen', () => {
+  const R = new Function(cut('  var refsSatir = function', '  var cite = function') + ';return refsSatir;')();
+  const en = (i) => ({ apa: 'site' + i + '.org. (n.d.). A fairly long article title number ' + i + ' about screening and overdiagnosis. Retrieved December 5, 2026, from https://www.site' + i + '.org/health/a-very-long-path/article-' + i + '.aspx' });
+  const L = R(Array.from({ length: 8 }, (_, i) => en(i + 1)));
+  assert.equal(L.length, 8); assert.ok(L.every((l, i) => l.startsWith('[' + (i + 1) + '] site' + (i + 1) + '.org.') && /https:\/\/www\.site\d\.org\/health/.test(l) && !/Retrieved/.test(l)), L[0]);
+  const tr = R(Array.from({ length: 8 }, (_, i) => ({ apa: 'kurum' + i + '.gov.tr. (2024). Uzun bir rapor başlığı ' + i + ' tarama programları, aşırı tanı ve toplum sağlığı hizmetlerinin değerlendirilmesi üzerine. Erişim tarihi: 5 Aralık 2026. https://kurum' + i + '.gov.tr/rapor/' + i })));
+  assert.ok(tr.every((l) => !/Erişim tarihi/.test(l) && /https:\/\/kurum\d\.gov\.tr\/rapor/.test(l)));
+  const k = R([en(1), en(2)]); assert.ok(k.every((l) => /Retrieved December 5, 2026/.test(l)), 'kısa liste değişmez');
+});
 test('C1 bağlantı: LAY.table yazı boyunu tbYazi\'den alır (kutu 820 × 320/340)', () => {
   assert.match(ink, /size: tbYazi\(d, 820, b && b\[0\] \? 320 : 340\) \}\)\]\);/);
 });

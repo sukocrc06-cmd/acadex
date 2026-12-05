@@ -34,7 +34,7 @@ const hataY = (st) => ({ ok: false, status: st, text: async () => '{}', json: as
 /* sunucu: Tavily + Groq + Gemini taklidi. o.gemini(us, sys) → yanıt; yoksa yazım için YAZAR */
 const kos = async (govde, o) => {
   o = o || {}; const say = { gYaz: 0, gDiger: 0, qYaz: 0, qPlan: 0 }, gonder = [], uyari = [];
-  const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini' }, o.env || {});
+  const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini', SUNUM_GROQ_TPM: '30000' }, o.env || {});      /* #88: Groq bütçesi çıktıyı da sayar; ücretsiz 8000 TPM'de yazım isteği gitmez (yayin-kapisi F0) */
   const f = async (url, init) => { url = String(url);
     if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: F21.srcs.map((s) => ({ url: s.url, title: s.title, content: s.snippet, raw_content: s.text, score: 0.8, published_date: s.date })) }) };
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sys = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
@@ -44,7 +44,7 @@ const kos = async (govde, o) => {
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
     if (/web research/i.test(sys)) { say.qPlan++; return gq(JSON.stringify(F21.arama)); }
     if (!/SOURCES:/.test(us)) return o.groqDiger ? o.groqDiger(us, sys) : gq('{}');
-    say.qYaz++; gonder.push({ p: 'groq', us, sys }); return o.groq ? o.groq(us, sys) : gq(JSON.stringify(o.yazar || YAZAR));
+    say.qYaz++; gonder.push({ p: 'groq', us, sys, cikis: g.max_completion_tokens || 0 }); return o.groq ? o.groq(us, sys) : gq(JSON.stringify(o.yazar || YAZAR));
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
   new Function('createClient', 'Deno', 'fetch', o.kaynak || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok', is_anonymous: !!o.anonim } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f);
@@ -62,12 +62,16 @@ test('S1 Gemini başarılı: tek Gemini yazım çağrısı, Groq yazımı yok; e
   const z = r.j.engine.yazim; assert.equal(z.saglayici, 'gemini'); assert.equal(z.yedek, false); assert.ok(z.model && /^gemini-/.test(z.model)); assert.ok(z.deneme.length >= 1);
   assert.ok(r.log.some((l) => /"ai_cagri"/.test(l) && /"gorev":"yazim"/.test(l)), 'ölçüm satırı (sağlayıcı/model/token/ms)');
 });
-test('S8 (#84-R1) ilk Gemini modeli 503 → aynı kaynak bloğuyla ikinci Gemini modeli bir kez, Groq yok; ikisi de 503 → Groq bir kez; bozuk JSON ikinci modeli denemez', async () => {
+test('S8 (#84-R1) ilk Gemini modeli 503 → aynı kaynak bloğuyla ikinci Gemini modeli bir kez, Groq yok; ikisi de 503 → Groq bir kez; bozuk JSON (#88) ikinci modeli bir kez dener', async () => {
   let r = await kos(G({ instructions: NOT }), { gemini: (us, sys, m) => (/lite/.test(m) ? hataY(503) : gm(JSON.stringify(YAZAR))) });
   assert.equal(r.say.gYaz, 2); assert.equal(r.say.qYaz, 0); assert.equal(r.j.engine.yazim.saglayici, 'gemini'); assert.ok(!/lite/.test(r.j.engine.yazim.model), r.j.engine.yazim.model);
   assert.equal(r.gonder[0].us, r.gonder[1].us, 'aynı kaynak bloğu');
   r = await kos(G({ instructions: NOT }), { gemini: () => hataY(503) }); assert.equal(r.say.gYaz, 2); assert.equal(r.say.qYaz, 1);
-  r = await kos(G({ instructions: NOT }), { gemini: () => gm('{"title":') }); assert.equal(r.say.gYaz, 1, 'okunamayan yanıt yoğunluk değildir'); assert.equal(r.say.qYaz, 1);
+  /* #88: okunamayan JSON (canlı: finish STOP, json 0) artık ikinci Gemini modelini BİR KEZ dener; Groq yedeği ücretsiz 8000 TPM'e sığmadığından
+     tek çalışan kurtarma budur. İkisi de bozuksa Groq bir kez; aynı başarısız istek yinelenmez. */
+  r = await kos(G({ instructions: NOT }), { gemini: () => gm('{"title":') }); assert.equal(r.say.gYaz, 2, 'okunamayan yanıt ikinci modeli bir kez dener'); assert.equal(r.say.qYaz, 1);
+  r = await kos(G({ instructions: NOT }), { gemini: (us, sys, m) => (/lite/.test(m) ? gm('{"title":') : gm(JSON.stringify(YAZAR))) }); assert.equal(r.say.gYaz, 2); assert.equal(r.say.qYaz, 0, 'ikinci model okunur yazdıysa Groq yok'); assert.equal(r.j.engine.yazim.saglayici, 'gemini');
+  r = await kos(G({ instructions: NOT }), { gemini: () => gm('```json\n{"title":"x","slides":[{"title":"A","kind":"list","bullets":["satır\nkırık"],"notes":"n",},{"title":"B","kind":"list","bullets":["b"],"notes":"n"}]}\n```') }); assert.equal(r.say.gYaz, 1, 'onarılabilir JSON (çit, ham satır sonu, sondaki virgül) ilk yanıtta okunur'); assert.equal(r.say.qYaz, 0);
   r = await kos(G(), { env: { SUNUM_YAZIM_IKINCI_MODEL: 'yok' }, gemini: () => hataY(503) }); assert.equal(r.say.gYaz, 1);
 });
 test('S9 (#84-R1 → #85) cümle olan tek madde birleştirilmez ve SAHTE ALINTI olmaz (tek ifade asetatı, sayfa sayısı düşmez); kısa tek madde yine komşuya taşınır', async () => {
@@ -78,11 +82,19 @@ test('S9 (#84-R1 → #85) cümle olan tek madde birleştirilmez ve SAHTE ALINTI 
 test('S2 Gemini 503 / zaman / bozuk JSON / 429 → tam olarak bir Groq yazımı; kaynak blok kimlikleri ve kullanıcı notu korunur', async () => {
   for (const [ad, y] of [['503', () => hataY(503)], ['bozuk', () => gm('{"title":')], ['kesik', () => gm('{"slides":[', 'MAX_TOKENS')], ['429', () => hataY(429)]]) {
     const r = await kos(G({ instructions: NOT }), { gemini: y });
-    assert.equal(r.status, 200, ad + ' ' + JSON.stringify(r.j).slice(0, 160)); assert.equal(r.say.gYaz, /^(503|429)$/.test(ad) ? 2 : 1, ad + ' (yoğunlukta ikinci Gemini modeli, S8)'); assert.equal(r.say.qYaz, 1, ad + ' tek Groq yedeği');
+    assert.equal(r.status, 200, ad + ' ' + JSON.stringify(r.j).slice(0, 160)); assert.equal(r.say.gYaz, /^(503|429|bozuk|kesik)$/.test(ad) ? 2 : 1, ad + ' (yoğunlukta ve #88 okunamayan JSON\'da ikinci Gemini modeli, S8)'); assert.equal(r.say.qYaz, 1, ad + ' tek Groq yedeği');
     assert.equal(r.j.engine.yazim.saglayici, 'groq', ad); assert.equal(r.j.engine.yazim.yedek, true, ad); assert.ok(r.j.engine.yazim.neden, ad);
     const gq0 = r.gonder.find((x) => x.p === 'groq'); assert.ok(gq0.sys.includes('maliyet ve risk') || gq0.us.includes('maliyet ve risk'), ad + ' kullanıcı notu yedekte');
     assert.ok(/\[1\] /.test(gq0.us), ad + ' kaynak bloğu yedekte');
   }
+});
+test('S2b (#88-T §1) iki Gemini modeli de 503 + ücretsiz Groq 8000 TPM: yedek İŞLEVSEL — kısa istemle tek Groq yazımı, girdi + çıktı ≤ %95 × 8000; kullanıcı notu, kaynak kimlikleri ve doğruluk kuralları korunur', async () => {
+  const r = await kos(G({ instructions: NOT }), { gemini: () => hataY(503), env: { SUNUM_GROQ_TPM: '' } });
+  assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200)); assert.equal(r.say.gYaz, 2, 'iki Gemini modeli'); assert.equal(r.say.qYaz, 1, 'tek Groq yazımı (sonsuz deneme yok)');
+  const q = r.gonder.find((x) => x.p === 'groq'), tah = Math.ceil((q.sys.length + q.us.length) / 2.85) + q.cikis;
+  assert.ok(tah <= 7600, 'tahmini istek ' + tah); assert.match(q.sys, /COMPACT MODE/); assert.match(q.sys, /Every fact, number, date and name must come from the sources/);
+  assert.ok(q.sys.includes('maliyet ve risk') || q.us.includes('maliyet ve risk'), 'kullanıcı notu'); assert.ok(/\[1\] /.test(q.us), 'kaynak kimlikleri');
+  assert.equal(r.j.engine.yazim.saglayici, 'groq'); assert.equal(r.j.engine.yazim.kisa, true); assert.ok(r.j.slides.length >= 2);
 });
 test('S3 SUNUM_YAZIM_SAGLAYICI=groq: Gemini yazımı hiç çağrılmaz (eski yol); anahtar yoksa da Groq', async () => {
   let r = await kos(G(), { env: { SUNUM_YAZIM_SAGLAYICI: 'groq' } }); assert.equal(r.say.gYaz, 0); assert.equal(r.say.qYaz, 1); assert.equal(r.j.engine.yazim.ayar, 'groq');

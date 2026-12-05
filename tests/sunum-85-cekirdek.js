@@ -110,6 +110,12 @@ test('B1 KPI ayrıştırıcı: boşluk/nokta/virgül binlik, yüzde, kat, oran, 
     ['LTV/CAC oranı 7.2x', '7.2x'], ['12.000 TL maaş', '12.000 TL'], ['20.398 MW kurulu güç', '20.398 MW'], ['20,398 MW installed', '20,398 MW']];
   T.forEach(([x, v]) => { const k = syKpi(x); assert.ok(k, x); assert.equal(k.value, v, x); assert.ok(k.label.length > 0, x); });
   assert.equal(syKpi('%1-2 enflasyon'), null); assert.equal(syKpi('3 adımda 40% ve 50%'), null);
+  /* #88 canlı güneş 6. asetatı: "%15 – %17 — İnce Film" maddesi "%15" KPI + "%17 — İnce Film Verimliliği" etiketi basılıyordu (aralığın ikinci ucu etikete kaydı).
+     statsOf aralığı tek değer olarak taşır; tek değerli madde değişmez. */
+  const statsOf = new Function('arr', dilim('  var statsOf = function', '  var LAY = {') + '; return statsOf;')((x) => (Array.isArray(x) ? x : []));
+  assert.deepEqual(statsOf(['%15 – %17 — İnce Film Verimliliği', '%18 - %18,6 — Poly Kristal', '%20,4 — PERC Mono', '39 - 42 USD cent/Wp — Türkiye panel fiyatı']).map((z) => z.value + '|' + z.label),
+    ['%15–%17|İnce Film Verimliliği', '%18–%18,6|Poly Kristal', '%20,4|PERC Mono', '39–42|USD cent/Wp — Türkiye panel fiyatı']);
+  assert.ok(!statsOf(['%15 — %17 İnce Film', '%18 — %18,6 Poly']).some((z) => /^%1[78]/.test(z.label)), 'aralığın ucu etikete kaymaz');
 });
 test('B2 diyagram kodu yapılandırılmış düğümlerden kurulur: model kodu çalıştırılmaz, etiketteki özel karakterler atılır, kenarsız zincir sıralı bağlanır', () => {
   const f = new Function('arr', dilim('  var plTemiz = function', '  /* diyagram şeritlerinin SVG') + '; return dgKod;')((x) => (Array.isArray(x) ? x : []));

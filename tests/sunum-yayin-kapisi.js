@@ -274,7 +274,9 @@ test('E2 (§11) sonuçta doğru %50 (240 → 360) yeni iddia değil; uydurma %65
 /* ================================ F · SUNUCU: 413 / 429 / DEVAM / KONU ================================ */
 const SRV_TAM = ts.transpileModule(readSource('supabase/functions/sunum-research/index.ts'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText.replace(/^import [^\n]+\n/m, '');
 const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
-const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli' };
+/* #88: Groq "Requested" = girdi + max_completion_tokens (canlı 05.12). Ücretsiz 8000 TPM'de yazım isteği sığmaz ve gönderilmez (F0);
+   413/429/5xx/devam sözleşmeleri (F1–F9) yazımın sığdığı bir hesapta (SUNUM_GROQ_TPM) sınanır. */
+const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', SUNUM_GROQ_TPM: '30000' };
 const isleyici = (f, uid) => { let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (k) => ENV[k] || '' } };
   new Function('createClient', 'Deno', 'fetch', SRV_TAM)(() => ({ auth: { getUser: async () => ({ data: { user: { id: uid || 'u-ok' } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f); return h; };
 const YAZAR = { title: 'Kentsel ısı adası', cover_image: { q: '', entity: '' }, slides: [
@@ -286,7 +288,7 @@ const sahte = (yazim) => { const f = async (url, init) => { url = String(url); f
   if (/api\.tavily\.com/.test(url)) { f.tavily++; return { ok: true, status: 200, json: async () => ({ results: [1, 2, 3].map((i) => ({ url: 'https://ornek' + i + '.edu.tr/makale', title: 'Makale ' + i, content: 'Özet ' + i + ' ' + UZUN.slice(0, 600), raw_content: 'Kaynak ' + i + ' ' + UZUN, score: 0.9 })) }) }; }
   if (!/api\.groq\.com/.test(url)) { f.dis++; return { ok: false, status: 404, json: async () => null, headers: { get: () => null } }; }
   const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
-  if (/SOURCES:/.test(us)) { const y = yazim[f.yazim.length] || { status: 200 }; f.yazim.push({ model: g.model, boy: us.length, sys: sys.length, blok: us.length - us.indexOf('SOURCES:\n') - 9 });
+  if (/SOURCES:/.test(us)) { const y = yazim[f.yazim.length] || { status: 200 }; f.yazim.push({ model: g.model, boy: us.length, sys: sys.length, cikis: g.max_completion_tokens || 0, sysMetin: sys, blok: us.length - us.indexOf('SOURCES:\n') - 9 });
     if (y.status !== 200) return { ok: false, status: y.status, json: async () => ({ error: { message: y.msg || 'x', code: y.status === 413 ? 'rate_limit_exceeded' : 'x' } }), headers: { get: (h) => (/retry-after/i.test(h) ? y.retry || null : null) } };
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify(YAZAR) } }] }) }; }
   if (/web research/i.test(sys)) { f.plan++; return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify({ queries: ['kentsel ısı adası', 'Karşıyaka yüzey sıcaklığı verisi'], en: 'urban heat island', wiki: '', wiki_en: '', ask: '', aspects: [] }) } }] }) }; }
@@ -296,14 +298,46 @@ const istek = async (h, govde) => { const lg = console.log, w = console.warn, e 
   try { const r = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ok' }, body: JSON.stringify(govde) })); return { status: r.status, j: await r.json() }; } finally { console.log = lg; console.warn = w; console.error = e; } };
 const GOVDE = (ek) => Object.assign({ action: 'research', topic: 'Karşıyaka kentsel ısı adası', slideCount: 6, language: 'tr', meaningCheck: false, expandNotes: false }, ek || {});
 
+test('F0 (#88-T) ücretsiz 8000 TPM: iki Gemini başarısız / Groq yolu → tam istem sığmaz, KISA istemle TEK yazım; girdi + çıktı ≤ %95 × 8000; kurallar aynı satırlar', async () => {
+  /* #88'de bu durumda istek hiç gitmiyordu (too_large): işlevsel yedek değildi. Kısa istem tam istemin satırlarından süzülür; çıktı payı
+     GQ_KISA_CIKIS. Taklit sayacı harf/2,85 (Groq birimi, canlı 14.11 ölçümü; gerçek tokenizer'dan yüksek → muhafazakâr). */
+  ENV.SUNUM_GROQ_TPM = ''; try {
+    const f = sahte([{ status: 200 }]); const r = await istek(isleyici(f), GOVDE());
+    assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200)); assert.equal(f.yazim.length, 1, 'tek yazım isteği');
+    const y = f.yazim[0], tahmin = Math.ceil((y.sys + y.boy) / 2.85) + y.cikis;
+    assert.ok(tahmin <= 7600, 'girdi + çıktı ' + tahmin + ' > 7600'); assert.ok(y.cikis >= 2400, 'çıktı payı ' + y.cikis);
+    assert.ok(y.blok >= 1400, 'kaynak bloğu boş kalmamalı: ' + y.blok);
+    assert.match(y.sysMetin, /Every fact, number, date and name must come from the sources/); assert.match(y.sysMetin, /Label every number exactly as the source does/);
+    assert.match(y.sysMetin, /"src" = the source ids/); assert.match(y.sysMetin, /COMPACT MODE/); assert.match(y.sysMetin, /Return ONLY JSON/);
+    assert.ok(!/ACADEMIC DEPTH|DESIGN \(field/.test(y.sysMetin), 'uzun üslup/tasarım satırları kısa istemde yok');
+    assert.equal(r.j.engine.yazim.kisa, true);
+  } finally { ENV.SUNUM_GROQ_TPM = '30000'; }
+  const f2 = sahte([{ status: 200 }]); await istek(isleyici(f2), GOVDE()); assert.equal(f2.yazim.length, 1, 'sığan hesapta tam istem');
+  assert.match(f2.yazim[0].sysMetin, /ACADEMIC DEPTH|STYLE:/); assert.ok(!/COMPACT MODE/.test(f2.yazim[0].sysMetin));
+});
+test('F0b (#88-T) kanit_ara gerçek yol: tek Tavily, model yok; yalnız iddianın sayısını taşıyan birebir parça (≤300); bilinen adres atlanır; kullanıcı başına 4/10 dk; sayısız iddia geçersiz', async () => {
+  const PAR = 'Giriş cümlesi burada. Park tampon bölgesinde soğutma etkisi 1,16 °C olarak ölçüldü. ' + UZUN.slice(0, 900);
+  const f = async (url, init) => { f.url.push(String(url)); if (/api\.tavily\.com/.test(url)) { f.tavily++; f.g = JSON.parse(init.body); return { ok: true, status: 200, json: async () => ({ results: [
+    { url: 'https://bilinen.edu.tr/a', title: 'Bilinen', content: PAR, raw_content: PAR }, { url: 'https://youtube.com/x', title: 'Video', content: PAR, raw_content: PAR },
+    { url: 'https://yeni.edu.tr/b', title: 'Yeni', content: PAR, raw_content: PAR }, { url: 'https://sayisiz.org/c', title: 'Sayısız', content: UZUN, raw_content: UZUN }] }) }; }
+    return { ok: false, status: 404, json: async () => null, text: async () => '', headers: { get: () => null } }; }; f.url = []; f.tavily = 0;
+  const h = isleyici(f, 'u-ka');
+  const r = await istek(h, { action: 'kanit_ara', v: 1, iddia: 'Parkın soğutma etkisi 1,16 °C [2]', konu: 'Kentsel ısı adası', haric: ['https://bilinen.edu.tr/a'], dil: 'tr' });
+  assert.equal(r.status, 200); assert.equal(r.j.durum, 'tamam', JSON.stringify(r.j)); assert.equal(f.tavily, 1); assert.ok(!f.url.some((u) => /groq|generativelanguage/.test(u)), 'model çağrısı yok');
+  assert.ok(!/\[2\]/.test(f.g.query), 'atıf sorguya girmez'); assert.equal(f.g.search_depth, 'basic');
+  assert.deepEqual(r.j.adaylar.map((a) => a.url), ['https://yeni.edu.tr/b'], 'bilinen adres, engelli alan ve sayıyı taşımayan sonuç atlanır');
+  assert.equal(r.j.adaylar[0].parca, 'Park tampon bölgesinde soğutma etkisi 1,16 °C olarak ölçüldü.', 'cümle sınırında birebir parça');
+  assert.equal((await istek(h, { action: 'kanit_ara', iddia: 'Sayısız bir cümle.' })).j.durum, 'gecersiz');
+  for (let k = 0; k < 3; k++) await istek(h, { action: 'kanit_ara', iddia: 'Etki 1,16 °C' }); assert.equal((await istek(h, { action: 'kanit_ara', iddia: 'Etki 1,16 °C' })).j.durum, 'sinir'); assert.equal(f.tavily, 4);
+});
 test('F1 (madde 10, 11) 413: aynı boy yeniden gönderilmez — "Limit/Requested" oranıyla bir kez küçülür; küçük model çağrılmaz', async () => {
   /* #73: senaryo 12000 → 8400. Sabit istem artık düşüldüğü için "Requested 12000" bu istemle sığmaz (aşağıda: ikinci istek hiç
      yok); sığan bir 413'te sınır aynı formülle ve daha sıkı (8000/8400 oranı) sınanır. */
-  const f = sahte([{ status: 413, msg: 'Request too large for model openai/gpt-oss-120b on tokens per minute (TPM): Limit 8000, Requested 8400, please reduce your message size' }, { status: 200 }]);
+  const f = sahte([{ status: 413, msg: 'Request too large for model openai/gpt-oss-120b on tokens per minute (TPM): Limit 14000, Requested 14300, please reduce your message size' }, { status: 200 }]);      /* #88: Requested = girdi + 7000 çıktı payı */
   const r = await istek(isleyici(f), GOVDE()); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200));
   assert.equal(f.yazim.length, 2, JSON.stringify(f.yazim)); assert.ok(f.yazim.every((y) => y.model === 'openai/gpt-oss-120b'));
-  assert.ok(f.yazim[1].blok <= f.yazim[0].blok * (8000 / 8400) * 0.9 + 400, f.yazim.map((y) => y.blok).join(' → '));
-  const z = sahte([{ status: 413, msg: 'Limit 8000, Requested 12000' }, { status: 200 }]); const zr = await istek(isleyici(z), GOVDE());
+  assert.ok(f.yazim[1].blok <= f.yazim[0].blok * (7000 / 7300) * 0.9 + 400, f.yazim.map((y) => y.blok).join(' → '));
+  const z = sahte([{ status: 413, msg: 'Limit 14000, Requested 18000' }, { status: 200 }]); const zr = await istek(isleyici(z), GOVDE());
   assert.equal(zr.status, 413); assert.equal(zr.j.code, 'too_large'); assert.equal(z.yazim.length, 1, 'sığmayacak ikinci istek gönderilmez'); assert.ok(zr.j.devam && zr.j.devam.sig);
   const f0 = sahte([]); await istek(isleyici(f0), GOVDE()); assert.equal(f.tavily, f0.tavily, 'arama sayısı 413 yüzünden artmaz'); assert.equal(f.plan, f0.plan);
 });
@@ -359,7 +393,7 @@ test('F8 (madde 11) maliyet: yazım zinciri en çok 2 Groq isteği; sunucuda gro
 });
 
 test('F9 (R1 madde 2) toplam Groq sınırı: yedi senaryonun yazım ve toplam Groq istek sayısı tabloda; 413 → 5xx üçüncü isteği başlatmaz', async () => {
-  const T = '120b', K = '20b', B413 = { status: 413, msg: 'Limit 8000, Requested 8400' }, B413Z = { status: 413, msg: 'Limit 8000, Requested 12000' };      /* #73 */
+  const T = '120b', K = '20b', B413 = { status: 413, msg: 'Limit 14000, Requested 14300' }, B413Z = { status: 413, msg: 'Limit 14000, Requested 18000' };      /* #73; #88: Requested çıktı payını (7000) içerir */
   const S = [
     ['120B başarılı', [{ status: 200 }], 1, 200, [T]],
     ['120B → 413 → küçük 120B başarılı', [B413, { status: 200 }], 2, 200, [T, T]],

@@ -128,6 +128,7 @@ test('B1 istenen görsel algısı: KPI isteği tanınır; olumsuz cümle istek d
 /* =============================== C · gerçek Chrome =============================== */
 const SON = '  if (me()) boot();\n\n  })();';
 const KANCA = "  window.__X = { yukle: function (D) { deck = D; renderAll(); }, hz: function () { return yaziHazirSoz(); }, bv: function (t) { return bvKur(t); }, " +
+  "ritim: function (S, en) { var n = ritimKur(S, en); return { n: n, k: S.map(function (x) { return x.k; }), S: S }; }, " +
   "tm: function (out, B, n) { var pm = { lang: 'tr' }; var y = tmTamamla(out, B, pm, false); if (n) sayiAyarla(out, n, pm, 0, ''); return { y: y, out: out.map(function (s) { return { t: s.t, k: s.k, n: arr(s.b).length, vz: s.vz || 0, d: s.data ? Object.keys(s.data).sort().join(',') : '', b0: s.data && s.data.b0 ? s.data.b0.length : 0, nd: s.data && s.data.dg ? s.data.dg.nodes.join('|') : '', notes: s.notes || '' }; }), sayi: pm.sayi || null }; }, " +
   "plan: function () { var P = imPlan(deck, qaListe(deck).bulgu, false); window.__P = P; return { oto: P.oto.map(function (p) { return p.tur + (p.onay ? '*' : ''); }), elle: P.elle.map(function (x) { return x.code; }) }; }, " +
   "uygula: function (sec) { var P = window.__P; P.oto.forEach(function (p) { if (sec && p.onay) p.secildi = true; }); var u = imUygula(P, deck); return { yap: u.yapilan, bek: u.bekleyen, geri: u.geriAlinan, undo: undoS.length }; }, " +
@@ -171,6 +172,24 @@ else {
   const C2 = `var B = X.bv('Adım adım süreç ve tablo istiyorum. Sınırlılıkları da ekle.'); X.yukle(Object.assign(${JSON.stringify(deste(null))}, { butunluk: B })); await X.hz(); await bekle(400);
     R.B = B; R.d0 = X.durum(); R.p = X.plan(); R.dk = X.durum(); R.u = X.uygula(false); R.d1 = X.durum(); R.p1 = X.plan(); R.u1 = X.uygula(true); R.d2 = X.durum(); X.geri(); R.d3 = X.durum(); X.geri(); R.d4 = X.durum();`;
   let C2o = null;
+  test('C4 (#88-T) kurgu ritmi içerikten (canlı Medical 7/8 liste): sunucu planı olan (gerekçesiz) üçlü listede bir şerit içeriğine uyan düzene geçer; sunucunun bilinçli kararı (plan.neden) korunur — karşılaştırılabilir sayılı "Ad: açıklama" → tablo, adım → süreç diyagramı; sayı/terim kaybolmaz; uyarılı ve sayısız tanım listesi zorlanmaz; TR = EN', async () => {
+    const P = { id: 'p3', amac: 'x', tur: 'list' }, M = (t, b, ek) => Object.assign({ t, k: 'list', b, notes: '', src: [1], pv: [], warnI: [], plan: Object.assign({}, P) }, ek || {});
+    const MED = [M('Introduction to Medical Screening', ['Core definition: a screening test is undertaken by someone feeling well', 'Primary goal: identifying conditions before symptoms appear', 'Case finding: testing smaller groups based on risk factors']),
+      M('Cancer Screening Guidelines', ['Mammography: every two years for women ages 50 to 74', 'Cervical screening: begin at age 21 and end at age 65', 'Lung cancer CT: adults ages 50 to 80 at high risk', 'Colorectal: adults ages 45 to 75']),
+      M('Cardiovascular Screening', ['Heart disease risk: assessments manage blood pressure and cholesterol', 'Calcium scoring: recommended with major risk factors', 'Silent killers: hypertension rarely shows symptoms']),
+      M('Metabolic Panels', ['Biometric assessment: BMI, waist circumference and blood pressure', 'Organ function tests: liver and kidney baseline', 'Annual wellness: detects diabetes and cholesterol'])];
+    const TR = [M('Tarama nedir', ['Tanım: belirtisiz kişide erken saptama', 'Amaç: belirti çıkmadan tanı', 'Vaka bulma: risk grubunda test']), M('Tarama süreci', ['Adım 1: risk değerlendirmesi', 'Adım 2: test seçimi', 'Adım 3: sonuç bildirimi', 'Adım 4: izlem']), M('Riskler', ['Aşırı tanı: zararsız bulgu', 'Aşırı tedavi: gereksiz işlem', 'Kaygı: yanlış pozitif sonucu'])];
+    const UY = [M('a', ['Ad: 12 yaş', 'Be: 30 yaş', 'Ce: 45 yaş'], { warnI: [0] }), M('b', ['Tanım: x', 'Amaç: y', 'Vaka: z']), M('c', ['Ka: 15 yaş', 'Lo: 20 yaş', 'Me: 25 yaş'], { plan: { id: 'p9', tur: 'list', neden: 'aralik' } })];
+    /* kanit-butunlugu G1 karşı örneği: aynı yüzdeyi hem cümlede hem "Ad: değer" etiketinde taşıyan liste grafiğe/KPI'ya çevrilmez (yinelenen veri, cümle bağlamı kaybı) */
+    const ADA = [M('Yöntem', ['Uydu: geniş alan', 'İstasyon: sürekli ölçüm', 'Model: senaryo']), M('Mekânsal dağılım', ['Landsat verileriyle oluşturulan haritalar, orta ve kuzey kesimde sıcak adalar (%70) yoğunlaşmıştır.', 'Güney kesimde ise soğuk adalar (%30) belirginleşmiştir.', 'Sıcak Ada: %70', 'Soğuk Ada: %30']), M('Sınırlılık', ['Bulut: ölçümü sınırlar', 'İstasyon: az sayıda', 'Genelleme: kente özgü'])];
+    const r = await ac(`R.a = X.ritim(${JSON.stringify(MED)}, true); R.b = X.ritim(${JSON.stringify(TR)}, false); R.c = X.ritim(${JSON.stringify(UY)}, false); R.d = X.ritim(${JSON.stringify(ADA)}, false);`); const o = r.o || r; assert.ok(o.a, JSON.stringify(r).slice(0, 300));
+    assert.equal(o.a.n, 1, JSON.stringify(o.a.k)); assert.equal(o.a.k[1], 'table', 'sayılı karşılaştırma tabloya: ' + JSON.stringify(o.a.k));
+    const tb = o.a.S[1]; assert.deepEqual(tb.data.headers, ['Item', 'Detail']); assert.equal(tb.data.rows.length, 4); assert.ok(tb.data.rows.some((x) => x[0] === 'Mammography' && /50 to 74/.test(x[1])), 'terim ve sayı korunur');
+    assert.equal(tb.plan.neden, 'ritim'); assert.equal(tb.plan.tur, 'table');
+    assert.equal(o.b.n, 1); assert.equal(o.b.k[1], 'diagram', 'adımlar süreç diyagramına: ' + JSON.stringify(o.b.k));
+    assert.equal(o.c.n, 0, 'uyarılı, sayısız ve sunucunun bilinçli liste kararı zorlanmaz: ' + JSON.stringify(o.c.k));
+    assert.ok(o.d.k[1] !== 'chart' && o.d.k[1] !== 'stat', 'yinelenen yüzdeli cümle listesi grafiğe/KPI\'ya çevrilmez: ' + JSON.stringify(o.d.k));
+  });
   test('C2 Acadia eylem aileleri: istenen tablo + süreç asetattaki içerikten, yoğun asetat bölünür (eksik sayım), kontrast düzelir; koç notu ve eksik bölüm (kaynak parçasından) yalnız onayla; her adım tek geri al', async () => {
     const r = await ac(C2); const o = C2o = r.o || r; assert.ok(o.p, JSON.stringify(r).slice(0, 400));
     assert.ok(o.B.gorselIstek.includes('tablo') && o.B.gorselIstek.includes('surec'), JSON.stringify(o.B));

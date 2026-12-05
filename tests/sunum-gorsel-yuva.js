@@ -224,7 +224,11 @@ if (!CHROME) {
        koşusunda (ACADEX-QA-TRANSFER) pay %34,6; burada alt sınır bu fixture'ın ölçülen değeri (#80 L-33: çok sütunlu v7/v8
        gövdesi ≥4 satırda 9 puntodan dara inince yuva kapanır; 19 → 18 asetat, %29,2 → %27,7). Asıl değişmez: deste
        bütçesinin altında kaldıysa bütçe yüzünden dışarıda kalan uygun asetat yoktur. */
-    assert.ok(M.fotoPay >= 0.27 && M.fotoPay <= 0.40, 'fotoğraf payı ' + (100 * M.fotoPay).toFixed(1) + '%');
+    /* #88: üst sınır sabit %40 değil, destelerin görsel profili bütçelerinin toplamı (#86 gorselPolitika: her asetatı ipuçlu deste 'gorsel', ~%60).
+       Önceki %27,7 ölçümü yuva sığmazlığıyla bastırılmıştı (ipuçlu kart/çeşit listeleri miss:sigmaz); klasik listeye düzen dönüşümünden sonra
+       bu fixture'da pay ~%52 ve her deste kendi bütçesinin içinde. */
+    const butceTop = S.ana.reduce((a, D) => a + (D.pol ? D.pol.butce : 0), 0);
+    assert.ok(M.fotoPay >= 0.27 && M.fotoAsetat <= butceTop, 'fotoğraf payı ' + (100 * M.fotoPay).toFixed(1) + '%, bütçe toplamı ' + butceTop);
     S.ana.forEach((D) => { const ic = D.slaytlar.filter((s) => !/^(cover|end|refs)$/.test(s.lay || '')), butce = D.pol ? D.pol.butce : ic.length ? Math.max(1, Math.round(ic.length * 0.4)) : 0, f = ic.filter((s) => s.foto).length;      /* #86: bütçe destenin görsel profilinden (veri/dengeli/görsel); dengeli = eski %40 */
       if (D.pol && D.pol.profil === 'dengeli') assert.equal(D.pol.butce, ic.length ? Math.max(1, Math.round(ic.length * 0.4)) : 0, 'dengeli profil eski %40 bütçesi');
       assert.ok(f <= butce, 'deste ' + D.deste + ' bütçeyi aştı'); if (f < butce) assert.ok(!ic.some((s) => s.gorsel && /^miss:(butce|atanmadi)$/.test(s.gorsel.durum)), 'deste ' + D.deste + ' bütçenin altında ama uygun asetat dışarıda kaldı'); });

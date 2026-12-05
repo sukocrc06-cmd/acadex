@@ -38,7 +38,7 @@ const J = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status
 type Src = { id: number; title: string; url: string; site: string; date: string; text: string; snippet: string };
 
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
-const SUNUM_SURUM = 87;
+const SUNUM_SURUM = 89;
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 const YZ_TASARIM = ["cards", "icons", "bento", "columns", "process", "timeline", "kpi", "comparison", "chart", "table", "quote", "list"];      /* #84: model önerisi; istemcide DZ doğrular */
 const YZ_ROL = ["hook", "context", "definition", "mechanism", "evidence", "comparison", "chronology", "critique", "recommendation", "takeaway"];
@@ -586,6 +586,7 @@ const yazim = (t: string, lang: string): string => {
 const trDec = (t: string) => String(t || "").replace(/(?<![\d.,])(\d+)\.(\d{1,2})(?!\d|\.\d)/g, "$1,$2");
 
 // akademik sunuma uymayan kaynaklar (video, sosyal medya, forum)
+const TAVILY_UC = "https://api.tavily.com/search";      /* #88-T: üretim araması ve Acadia kanit_ara tek uç (yeni sağlayıcı yok) */
 const BLOCK = ["youtube.com", "youtu.be", "facebook.com", "instagram.com", "tiktok.com", "x.com", "twitter.com", "reddit.com", "quora.com", "pinterest.com", "linkedin.com", "eksisozluk.com", "uludagsozluk.com", "incisozluk.com.tr", "dailymotion.com", "vimeo.com", "scribd.com", "slideshare.net"];
 // Kurumsal kaynak öne alınır: canlı destede (Apollo 11, 14.11.2026) dört
 // kaynaktan biri siyasi bir haber sitesiydi ve ilk adımın saatini yanlış
@@ -993,9 +994,9 @@ const gqBlok = (sys: string, bas: string) => Math.max(0, Math.min(GQ_BLOK_UST, G
    istem (≈4,6 bin tahmini token) hiç küçülmediği için ikinci deneme de 413 alıyordu (V1 benchmark 05/21/25, iki yazım da 413).
    Şimdi Groq'un saydığı (Requested) ile bizim tahminimizin oranı k bulunur; sabit kısım düşülür, kalan bloğa verilir. Kalan alt
    sınırdan küçükse ikinci istek hiç gönderilmez (harf 0). İleti okunamazsa eskisi gibi ×0,6. */
-const gqKucult = (blok: number, hata: any, sabit = 0, gonderilen = 0) => {
+const gqKucult = (blok: number, hata: any, sabit = 0, gonderilen = 0, cikis = 0) => {
   const m = /Limit\s*(\d+)\D+Requested\s*(\d+)/i.exec(String(hata?.error?.message || ""));
-  const x = m ? Number(m[1]) : 0, y = m ? Number(m[2]) : 0;
+  const x0 = m ? Number(m[1]) : 0, y0 = m ? Number(m[2]) : 0, x = cikis > 0 && y0 > cikis ? x0 - cikis : x0, y = cikis > 0 && y0 > cikis ? y0 - cikis : y0;      /* #88: çıktı payı (max_completion_tokens) iki yandan düşülür; oran yalnız girdinin */
   if (!(x > 0 && y > x)) return { harf: Math.floor(blok * 0.6), tok: Math.floor(gonderilen * 0.6) };
   if (!(sabit > 0 && gonderilen > 0)) { const r = Math.min((x / y) * 0.9, 0.9); return { harf: Math.floor(blok * r), tok: Math.floor(gonderilen * r) }; }
   const k = y / (sabit + gonderilen), tok = Math.floor((x * 0.95) / k - sabit);      /* #83: k Groq'un kendi sayısıyla aynı birime çevirir; pay %5 */
@@ -1013,6 +1014,17 @@ const gqSayi = (hata: any) => { const m = /Limit\s*(\d+)\D+Requested\s*(\d+)/i.e
    kalmıyorsa en düşük öncelikli kaynak düşer; hiçbiri sığmazsa çağrı yapılmaz. Kimlikler (id) değişmez; elenen kaynak yanıtın
    sources listesine, doğrulama dizinine ve kaynakçaya girmez, engine.butce.elenen'de adıyla durur. Model/çağrı sayısı aynı. */
 const GQ_TPM = 8000, GQ_TOK_HEDEF = 7400, KB_MIN = 700, KB_UST = 3000;
+/* #88: yazım çıktısı Groq dakikalık sınırına girdiyle birlikte sayılır (%5 pay); GQ_CIKIS_ALT bir 12 asetatlık JSON için en az çıktı.
+   Ücretsiz 8000 TPM'de ~15 bin harflik sabit istem (≈5400) + 4500 çıktı sığmaz: yazım isteği GÖNDERİLMEZ (too_large, çağrı yok); yazımın
+   yedeği ikinci Gemini modelidir. SUNUM_GROQ_TPM hesabın gerçek sınırını verir (ücretli katman). */
+const GQ_YAZIM_CIKIS = 7000, GQ_CIKIS_ALT = 4500;
+/* #88-T: Groq kısa yazım istemi. Yeni kural YAZILMAZ: tam istemin satırlarından olgu, sayı etiketi, dil, asetat sayısı, bütünlük, kitle,
+   kullanıcı talimatı/verisi, tarih rolü, atıf ve JSON şekli satırları aynen alınır; uzun üslup/tasarım/görsel açıklamaları yerine tek kısa kip satırı. */
+const GQ_KISA_CIKIS = 3000;
+const GQ_KISA_TUT = /^(You build|Rules:|- Every fact|- Label every number|- Sources may|- Write \d|- INTEGRITY|- AUDIENCE|- The user message may give|- USER DATA|- DATES HAVE ROLES|- For "quote"|- For each slide|  "stat"|  "list"|  "time"|- Today is|- Titles and headings|- No superlatives|- "src"|Return ONLY JSON)/;
+const gqKisaIstem = (sys: string): string => sys.split("\n").filter((l) => GQ_KISA_TUT.test(l)).join("\n").replace(/\nReturn ONLY JSON/, `
+- COMPACT MODE: bullets at most 16 words; "notes" = 2 short spoken sentences (at most 35 words) resting only on the slide and its sources; "design" and "role" may be empty; "image" = {"q":"","entity":""} unless the slide discusses a named artwork, building, object, person or place (then "entity" = that name); dated steps → "time", comparisons → "table", 3+ comparable source values in one unit → "chart"; never invent numbers, steps or dates to fill a layout.
+Return ONLY JSON`);
 /* #83 (A, 04.12.2026) 413 KÖK NEDENİ: bütçe yanlış birimle ölçülüyordu. Groq'un 413'teki "Requested" sayısı gerçek tokenizer (o200k)
    sayısı değil, ondan ~%35–40 büyük ve harf sayısıyla orantılı: tek canlı ölçüm (14.11) ≈ 23,6 bin harf → Requested 8282 (harf/2,85);
    aynı istemin o200k'sı ≈ 6000. gqTok o200k'dan ~%20 yüksek (05/21/25: 0,81–0,84) ama Groq'un saydığından düşük: İngilizce kaynakta
@@ -1458,6 +1470,12 @@ ACCURACY (every slide):
 - Keep the status of every value: realised/measured, potential, forecast and target are labelled as such and never shown as one series of achievements.
 - Dates of events show when something happened, not how much or how intense it was: never use a list of dates as evidence of volume, growth or intensity; years and event counts are not KPIs.
 - Formulas: Name = (numerator) ÷ (denominator), with parentheses and units.
+- A range in the source stays a range ("%15–17", "15–17%"): never split it into one headline value and a different value in the label; a KPI shows one value with the label it belongs to.
+- Keep a figure's own year: a 2018 price is shown as 2018, never as today's price. A source's publication date, its data year and an event's date are different things.
+LAYOUT CAPACITY (visible text fits the chosen design; the rest goes into the notes, never dropped):
+- A slide with an "image" shows at most 3 bullets of at most 12 words each (the photo takes a third of the slide).
+- cards/icons/bento/process: each explanation after "Key term:" at most 70 characters; list: at most 4 bullets of at most 18 words.
+- Pick the design from the content: comparison → table or two; ordered steps → process or diagram; dated developments → timeline; 3+ comparable numbers → chart; one key measurement → kpi; an artwork, building or device → image with short bullets; cause and effect → diagram. Never invent numbers, steps or dates to fill a design.
 NOTES: every note 55-75 words (never under 45), with one source detail not on the slide; a separate notes pass is skipped when notes are complete.`;
 const YZ_STIL: Record<string, string> = {
   ogret: "teaching deck — build understanding step by step: definition, then a worked example taken from the sources, then a common mistake, with a short check question in the notes; prefer process and timeline designs over plain lists.",
@@ -1479,8 +1497,23 @@ const yazimAyar = (env: (k: string) => string | undefined) => {
     ikinci: (() => { const x = String(env("SUNUM_YAZIM_IKINCI_MODEL") || "").trim(); return x === "yok" ? "" : /^gemini-[0-9a-z.\-]{1,40}$/.test(x) ? x : "gemini-3.5-flash"; })() };
 };
 /* Gemini JSON yanıtı: JSON kipinde düz nesne; yine de kod çiti/öndeki metin varsa ilk { … son } arası denenir */
-const jsonCoz = (t: string): any => { const x = String(t || "").trim(); try { return JSON.parse(x); } catch { /* */ }
-  const a = x.indexOf("{"), b = x.lastIndexOf("}"); if (a >= 0 && b > a) { try { return JSON.parse(x.slice(a, b + 1)); } catch { /* */ } } return null; };
+/* #88: Gemini JSON kipinde de STOP + geçersiz JSON gelebiliyor (canlı 05.12: yazım json:0 → Groq 413). Sınırlı onarım yalnız biçim
+   hatasını düzeltir (kod çiti, dize içindeki çıplak satır sonu/sekme, geçersiz kaçış, sondaki virgül); kesik yanıtı TAMAMLAMAZ. */
+const jsonOnar = (x: string): string => {
+  let o = "", ic = false;
+  for (let i = 0; i < x.length; i++) {
+    const c = x[i];
+    if (ic && c === "\\") { const n = x[i + 1] || ""; o += /["\\/bfnrtu]/.test(n) ? c + n : n; i++; continue; }
+    if (c === '"') { ic = !ic; o += c; continue; }
+    if (ic && (c === "\n" || c === "\r" || c === "\t")) { o += c === "\t" ? "\\t" : "\\n"; continue; }
+    o += c;
+  }
+  return o.replace(/,\s*([}\]])/g, "$1");
+};
+const jsonCoz = (t: string): any => { const x = String(t || "").trim().replace(/^```(?:json)?\s*|\s*```$/g, ""); try { return JSON.parse(x); } catch { /* */ }
+  const a = x.indexOf("{"), b = x.lastIndexOf("}"); if (a >= 0 && b > a) { const g = x.slice(a, b + 1); try { return JSON.parse(g); } catch { /* */ } try { return JSON.parse(jsonOnar(g)); } catch { /* */ } } return null; };
+/* #88: yazım yanıtı anlamca tamam mı: istenen içerik asetatlarının çoğu başlıklı (eksik/kesik JSON sunum sayılmaz) */
+const yazimTamam = (o: any, nc: number): boolean => !!o && Array.isArray(o.slides) && o.slides.filter((s: any) => s && typeof s.title === "string" && s.title.trim()).length >= Math.min(2, Math.max(1, nc));      /* eksik sayı sonra sayiAyarla/SLIDE_COUNT_UNDER ile; burada yalnız "okunabilir yazım" */
 /* #74-R1 (30.11.2026): metin/akıl yürütme rolleri TEK modele kilitli (gemini-3.5-flash-lite = PLAN_MODEL; A/B yok, Gemini model
    yedeği yok). Çelişen SUNUM_AI_<ROL>_MODEL REDDEDİLİR (kullanılmaz) ve uyusmaz=true ile yanıtta/günlükte bildirilir; değeri
    yazılmaz. Düşünme düzeyi rol başına AI_MODEL'den (#75: son_qa medium, plan/gorsel_qa low). Yalnız varsayılan kapalı resim rolü ad kabul eder. */
@@ -2205,6 +2238,44 @@ async function iddiaIsle(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   return kayit({ yanit: { v: 1, durum, rid, model: ID_MODEL, ms, istek, bayt, red, sonuc, sigmadi: pk.sigmadi, atlanan }, log: null }, n);
 }
 
+/* ---------- #88-T KANIT ARA: Acadia sayı/kapsam/coğrafya ailesinin hedefli araştırması (#85-T aramasının yeniden kullanılabilir hâli) ----------
+   Yalnız kullanıcının Acadia önizlemesinde "kaynak ara" seçmesiyle (istemci web izni olmadan göndermez). Tek sığ Tavily sorgusu (#85-T ile aynı
+   uç, yeni sağlayıcı/secret yok), model çağrısı YOK: sunucu yalnız iddianın bütün sayılarını içeren sonuçlardan birebir parça (≤300) döndürür;
+   destek kararını istemci #50 idKarar ile verir (yeni kaynak doğrulama değildir). Kullanıcı başına KA_KULLANICI_N / 10 dk; günlükte yalnız sayı. */
+const KA_KULLANICI_N = 4, KA_PARCA = 300, KA_ZAMAN_MS = 20000;
+const kaDurum = { kullanici: new Map<string, number[]>() };
+const kaParca = (tx: string, nt: string[]): string => {
+  const i = nt.length ? tx.indexOf(nt[0]) : -1; if (i < 0) return "";
+  let a = Math.max(0, i - 140), b = Math.min(tx.length, i + 160);
+  const sa = tx.slice(a, i).search(/[.!?]\s+[^.!?]*$/); if (sa >= 0) a += sa + 1;
+  const sb = tx.slice(i, b).search(/[.!?](\s|$)/); if (sb >= 0) b = i + sb + 1;
+  const p = tx.slice(a, b).replace(/\s+/g, " ").trim().slice(0, KA_PARCA);
+  return nt.every((t) => p.includes(t)) ? p : "";
+};
+async function kanitAraIsle(body: any, kimlik: string, o: { env: (k: string) => string | undefined; fetch: typeof fetch; simdi: () => number }): Promise<{ yanit: any; log: any }> {
+  const iddia = String(body?.iddia || "").replace(/\[[\d,\s–-]+\]/g, " ").replace(/\s+/g, " ").trim(), konu = String(body?.konu || "").replace(/\s+/g, " ").trim().slice(0, 120);
+  const haric = new Set((Array.isArray(body?.haric) ? body.haric : []).slice(0, 40).map((u: any) => String(u)));
+  const sonuc = (durum: string, adaylar: any[] = []) => ({ yanit: { v: 1, durum, adaylar }, log: { ev: "kanit_ara", durum, aday: adaylar.length } });
+  if (!iddia || iddia.length > 300) return sonuc("gecersiz");
+  const nt = numTokens(iddia).filter((t) => !/^(1\d|20)\d{2}$/.test(t)); if (!nt.length) return sonuc("gecersiz");
+  const simdi = o.simdi(), iz = (kaDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
+  if (iz.length >= KA_KULLANICI_N) { kaDurum.kullanici.set(kimlik, iz); return sonuc("sinir"); }
+  const key = o.env("TAVILY_API_KEY"); if (!key) return sonuc("anahtar");
+  iz.push(simdi); kaDurum.kullanici.set(kimlik, iz);
+  const ctrl = new AbortController(), z = setTimeout(() => ctrl.abort(), KA_ZAMAN_MS); let rs: any[] = [];
+  try {
+    const r = await o.fetch(TAVILY_UC, { method: "POST", signal: ctrl.signal, headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ query: `${konu} ${iddia}`.trim().slice(0, 220), search_depth: "basic", max_results: 5, include_raw_content: true, include_answer: false, exclude_domains: BLOCK }) });
+    if (!r.ok) return sonuc(r.status === 429 ? "kota" : "hata");
+    const j: any = await r.json().catch(() => null); rs = Array.isArray(j?.results) ? j.results : [];
+  } catch (e) { return sonuc((e as any)?.name === "AbortError" ? "zaman" : "hata"); } finally { clearTimeout(z); }
+  const ad: any[] = [];
+  for (const x of rs) { const u = String(x?.url || ""); if (!/^https?:\/\//.test(u) || haric.has(u) || BLOCK.some((b) => hostOf(u).endsWith(b))) continue;
+    const tx = String(x.raw_content || x.content || ""), p = kaParca(tx, nt); if (!p) continue;
+    ad.push({ url: u, baslik: String(x.title || hostOf(u)).slice(0, 200), site: hostOf(u), tarih: String(x.published_date || "") || findYear(tx, u), parca: p }); if (ad.length >= 2) break; }
+  return sonuc(ad.length ? "tamam" : "bulunamadi", ad);
+}
+
 /* ---------- #53 (Phase 9) İÇERİK ONARIMI: elle tetiklenen 'icerik_onar' eylemi (27.11.2026) ----------
    Yalnız denetim penceresinde kullanıcının "Düzeltme önerisi oluştur" düğmesi ve her istekte yeniden verdiği onayla. Anahtar
    site_settings.icerik_onarim = {acik:true[, until]}: satır yoksa, okunamazsa ya da acik true değilse KAPALI (iddia_dogrulama
@@ -2216,7 +2287,8 @@ async function iddiaIsle(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
    kontrol sonucuna ve kayda yazılmaz. Günlükte yalnız sayılar. */
 const ON_MAX_HEDEF = 3, ON_MAX_PARCA = 6, ON_PARCA_BOY = 300, ON_HEDEF_BOY = 1200, ON_BAGLAM_N = 3, ON_BAGLAM_BOY = 300, ON_MAX_BAYT = 12 * 1024, ON_YENI_BOY = 1500, ON_MAX_YANIT = 16000;
 const ON_KOD = ["CLAIM_SOURCE_CONFLICT", "CLAIM_PERIOD_DIFFERENCE", "CLAIM_DEFINITION_DIFFERENCE", "CLAIM_PRELIMINARY_FINAL", "SOURCE_STALE", "SOURCE_UNDATED", "SOURCE_LOW_INDEPENDENCE",
-  "KONTROL_PARTIAL", "KONTROL_UNSUPPORTED", "KONTROL_UNVERIFIED", "KONTROL_CONTRADICTED", "THIN_SLIDE", "LONG_BULLETS", "DUPLICATE_TITLE", "GENERIC_TITLE", "FILLER_TEXT"];      /* #87: zayıf metin */
+  "KONTROL_PARTIAL", "KONTROL_UNSUPPORTED", "KONTROL_UNVERIFIED", "KONTROL_CONTRADICTED", "THIN_SLIDE", "LONG_BULLETS", "DUPLICATE_TITLE", "GENERIC_TITLE", "FILLER_TEXT",
+  "UNVERIFIED_NUMBERS", "UNSUPPORTED_NUMERIC_CLAIM", "GEO_MISMATCH"];      /* #87: zayıf metin; #88: sayı/kaynak kapsamı/coğrafya ailesi (istemci ON_SAYI) */
 const ON_TUR = ["wording_only", "source_qualified", "fact_revision", "insufficient_evidence"];
 const ON_ALAN = ["issue_code", "proposal_type", "targets", "evidence", "preserved_facts", "added_facts", "reason", "limitations"];
 const ON_ATIF = /\[\d+(?:,\s*\d+)*\]/g;      /* [n] atfı sayı değildir; model yeni atıf ekleyemez */
@@ -2570,6 +2642,12 @@ Deno.serve(async (req) => {
       if (r.log) console.log(JSON.stringify(r.log));
       return J(r.yanit);
     }
+    if (action === "kanit_ara") {      /* #88-T: Acadia hedefli araştırma; yalnız arama + birebir parça, karar istemcide */
+      if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi kaynak aramasını kullanamaz; tam hesapla giriş yap." }, 403);
+      const r = await kanitAraIsle(body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now });
+      console.log(JSON.stringify(r.log));
+      return J(r.yanit);
+    }
     // ---------------- #50 (Phase 8.2): iddia doğrulama (yalnız rapor, elle tetiklenir, anahtar sunucuda) ----------------
     if (action === "iddia_dogrula") {
       if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi kanıt kontrolünü kullanamaz; tam hesapla giriş yap." }, 403);      /* #74-R5 (R5-06): icerik_onar/sohbet_duzenle ile aynı; kapı açılırsa misafir Groq harcamaz */
@@ -2821,7 +2899,7 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
       fazBitir("arama_plan");
       const tavily = async (q: string, deep: boolean, esik = 45000): Promise<any[]> => {      /* esik: #85-T hedefli aramada 28 sn (sığ, tek sorgu) */
         if (!tKey) return []; if (kalan() < esik) { if (!cagri.atlanan.includes("arama")) cagri.atlanan.push("arama"); return []; } cagri.tavily++;      /* #85: en düşük bütçede (60 sn) de arama yapılır; yazıma ≥ YZ_SON_PAY + 20 sn kalır */
-        const r = await tfetch("https://api.tavily.com/search", { method: "POST", headers: { "Authorization": `Bearer ${tKey}`, "Content-Type": "application/json" },
+        const r = await tfetch(TAVILY_UC, { method: "POST", headers: { "Authorization": `Bearer ${tKey}`, "Content-Type": "application/json" },
           body: JSON.stringify({ query: q, search_depth: deep ? "advanced" : "basic", max_results: deep ? 8 : 5, include_raw_content: true, include_answer: false, ...(deep ? { chunks_per_source: 3 } : {}), exclude_domains: BLOCK }) }, Math.max(6000, Math.min(20000, kalan() - esik)));
         if (!r || !r.ok) { console.error("tavily", r?.status, q.length); return []; }
         const j: any = await r.json().catch(() => null); return Array.isArray(j?.results) ? j.results : [];
@@ -2933,7 +3011,9 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        inilir. */
     const bas = `TOPIC: ${topic}${plan}\n\nSOURCES:\n`;
     let blok = gqBlok(sys, bas);      /* #72: çağrıdan önce girdi bütçesi; istem uzunsa kaynak bloğu kısalır, model değişmez */
-    const sabit = gqGroq(sys) + gqGroq(bas); let tokB = GQ_TOK_HEDEF - sabit;      /* #73: harf bütçesine ek token bütçesi; istem + başlık sabit, blok kalanla */
+    const yTpm = Math.floor(Math.max(GQ_TPM, Number(Deno.env.get("SUNUM_GROQ_TPM")) || GQ_TPM) * 0.95);      /* #88: hesabın gerçek dakikalık sınırı (ücretli katmanda env ile); varsayılan ücretsiz 8000 */
+    let sabit = gqGroq(sys) + gqGroq(bas), sysG = sys, cikisUst = GQ_YAZIM_CIKIS; let tokB = Math.min(GQ_TOK_HEDEF, yTpm - GQ_CIKIS_ALT) - sabit;      /* #73: harf bütçesine ek token bütçesi; istem + başlık sabit, blok kalanla. #88: Groq "Requested" = girdi + max_completion_tokens (canlı 05.12: 21 bin harf, tahmin 7371, istenen 12295 = ~5300 girdi + 7000 çıktı) → çıktı payı bütçede */
+    const gqCikis = () => Math.max(0, Math.min(cikisUst, yTpm - sabit - sec.tok));
     const butce = () => ({ tpm: GQ_TPM, hedef: GQ_TOK_HEDEF, sabit, tok: sabit + sec.tok, blok: sec.blok.length, kaynak: srcs.length, tutulan: sec.tutulan, elenen: sec.elenen.slice(0, 12), yazim: gqSay });
     const devamYanit = async (kod: string, ileti: string, status: number, ek: Record<string, unknown> = {}) => {
       const pk = docText || !srcs.length ? null : await devamPaket(gizli, u.user.id, oz, { srcs, queries, topicEn, ask, aspects, web: engine.web, wiki: engine.wiki }).catch(() => null);
@@ -2955,15 +3035,15 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
           if (modeller.length > 1 && String(Deno.env.get("SUNUM_YAZIM_SIRA") || "").trim().toLowerCase() !== "sabit" && ymKotu(modeller[0], Date.now())) { modeller = [modeller[1], modeller[0]]; yzIz.sira = "saglik"; }      /* #87 */
           for (let mi = 0; mi < modeller.length && !out; mi++) {
             const pay = kalan() - YZ_SON_PAY;      /* #85: uçtan uca bütçe; Groq yedeği ve son işlemler için pay ayrılır */
-            if (mi > 0 && !["sunucu", "model", "kota", "zaman"].includes(yzIz.deneme[mi - 1]?.durum)) break;
+            if (mi > 0 && !["sunucu", "model", "kota", "zaman"].includes(yzIz.deneme[mi - 1]?.durum) && !/^gemini_(okunamadi|kesik|eksik)$/.test(yzIz.neden || "")) break;      /* #88: geçersiz/eksik JSON da ikinci modeli dener */
             if (pay < 20000) { yzIz.neden = yzIz.neden || "sure_yok"; cagri.atlanan.push("yazim_gemini_" + mi); break; }
             cagri.gemini++; const r = await gmCagir(ortam, gmKey, { model: modeller[mi], dusun: yz.dusun }, sys + YZ_DOGRULUK, [{ text: bas + gs.blok }], { maxTok: YZ_GEMINI_CIKIS, zamanMs: Math.min(yz.zamanMs, pay) });
             console.log(JSON.stringify(aiLog("gemini", "yazim", r)));
             if (r.durum === "tamam" || r.durum === "sunucu" || r.durum === "zaman") ymKaydet(modeller[mi], r.durum === "tamam", Date.now());
             yzIz.deneme.push({ saglayici: "gemini", model: r.model, durum: r.durum, ms: r.ms, top: r.tok.top });
             const o2 = r.durum === "tamam" ? jsonCoz(r.metin) : null;
-            if (o2 && Array.isArray(o2.slides) && o2.slides.length) { out = o2; Object.assign(yzIz, { saglayici: "gemini", model: r.model, surum: r.surum, ms: r.ms, tok: { gir: r.tok.gir, cik: r.tok.cik, dusun: r.tok.dusun } }); }
-            else yzIz.neden = r.durum === "tamam" ? (r.finish === "MAX_TOKENS" ? "gemini_kesik" : "gemini_okunamadi") : "gemini_" + r.durum;
+            if (yazimTamam(o2, nc)) { out = o2; Object.assign(yzIz, { saglayici: "gemini", model: r.model, surum: r.surum, ms: r.ms, tok: { gir: r.tok.gir, cik: r.tok.cik, dusun: r.tok.dusun } }); }
+            else yzIz.neden = r.durum === "tamam" ? (r.finish === "MAX_TOKENS" ? "gemini_kesik" : o2 ? "gemini_eksik" : "gemini_okunamadi") : "gemini_" + r.durum;
           }
         } else yzIz.neden = "gemini_kaynak_yok";
       }
@@ -2974,19 +3054,26 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     if (!out && kalan() < 12000) return devamYanit("timeout", "Süre doldu: Gemini yanıt vermedi ve yedek yazım için zaman kalmadı; yeniden dene (kaynaklar korunur).", 504, { saglayici: yzIz });      /* #85: yeni çağrı başlatılmaz */
     if (!out) {
       if (blok < GQ_BLOK_ALT) return devamYanit("too_large", "Konu notu ve kaynaklar yazım sınırına sığmıyor; notu kısaltıp yeniden dene.", 413);
+      /* #88-T KISA KİP: tam istem (~5,4 bin Groq birimi) + çıktı ücretsiz 8000 TPM'e sığmaz. Aynı istemin satırlarından süzülen kısa istem
+         (olgu/sayı/kullanıcı verisi/atıf/JSON kuralları birebir aynı satırlar) + GQ_KISA_CIKIS çıktı; kaynaklar yine kaynakSec önceliğiyle.
+         Parçalı üretim yok: TPM penceresi 60 sn, ikinci parça uçtan uca 150 sn sınırına sığmaz. Tek istek, yeniden deneme yok. */
+      if (tokB <= 0 || !srcBlock(blok, tokB) || yTpm - sabit - sec.tok < GQ_CIKIS_ALT) {
+        sysG = gqKisaIstem(sys); sabit = gqGroq(sysG) + gqGroq(bas); cikisUst = GQ_KISA_CIKIS; yzIz.kisa = true;
+        blok = gqBlok(sysG, bas); tokB = Math.min(GQ_TOK_HEDEF, yTpm - GQ_KISA_CIKIS) - sabit;
+      }
       if (tokB <= 0 || !srcBlock(blok, tokB)) return devamYanit("too_large", "Kaynaklar yazım sınırına sığmıyor: istem ve konu notu modelin dakikalık sınırının çoğunu tutuyor; notu kısaltıp yeniden dene.", 413);      /* #73: çağrı yok */
-      const gt0 = Date.now(); gqSay++; cagri.groq++; let g = await groq(gKey!, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000, kalan() - 6000);
+      const gt0 = Date.now(); gqSay++; cagri.groq++; let c1 = 0; let g = await groq(gKey!, "openai/gpt-oss-120b", sysG, bas + srcBlock(blok, tokB), (c1 = gqCikis()), kalan() - 6000);      /* srcBlock önce değerlenir; c1 = gerçekte istenen çıktı payı (gqKucult) */
       if (!g.ok && g.status === 413) {
-        const ilk = sec, yeni = gqKucult(ilk.blok.length, g.data, sabit, ilk.tok);      /* #73: gerçekten gönderilen blok; sabit istem düşülür */
-        console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + ilk.tok, harf: sys.length + bas.length + ilk.blok.length, ikinci: yeni.tok > 0 && yeni.harf >= GQ_IKINCI_ALT }));      /* #56: gövde/ileti yok; #83: yalnız sayılar (kök neden ölçümü) */
+        const ilk = sec, yeni = gqKucult(ilk.blok.length, g.data, sabit, ilk.tok, c1);      /* #73: gerçekten gönderilen blok; sabit istem düşülür */
+        console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + ilk.tok, harf: sysG.length + bas.length + ilk.blok.length, ikinci: yeni.tok > 0 && yeni.harf >= GQ_IKINCI_ALT }));      /* #56: gövde/ileti yok; #83: yalnız sayılar (kök neden ölçümü) */
         const nb = Math.min(blok, yeni.harf), ok2 = yeni.harf >= GQ_IKINCI_ALT && yeni.tok > 0 && srcBlock(nb, yeni.tok);
         if (!ok2 || sec.blok.length >= ilk.blok.length) return devamYanit("too_large", "İstek modelin dakikalık sınırından büyük; kaynak bloğu daha fazla küçültülemiyor.", 413);      /* #73: boşa ikinci istek yok */
-        blok = nb; tokB = yeni.tok; gqSay++; cagri.groq++; g = await groq(gKey!, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB), 7000, kalan() - 6000);
+        blok = nb; tokB = yeni.tok; gqSay++; cagri.groq++; g = await groq(gKey!, "openai/gpt-oss-120b", sysG, bas + srcBlock(blok, tokB), gqCikis(), kalan() - 6000);      /* srcBlock önce değerlenir; gqCikis yeni bloğun boyuyla */
         if (!g.ok && g.status === 413) { console.warn(JSON.stringify({ ev: "gq413", ...gqSayi(g.data), tahmin: sabit + sec.tok, ikinci: true })); return devamYanit("too_large", "İstek küçültüldükten sonra da modelin dakikalık sınırından büyük.", 413); }
       }
       if (!g.ok && g.status === 429) { console.warn("groq 429"); return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) }); }
       // Yedek: küçük model yalnız sunucu hatasında (5xx); 413/429'da aynı isteği başka modele yinelemek kotayı boşa harcar.
-      if (!g.ok && g.status >= 500 && gqSay < 2 && kalan() > 12000) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; cagri.groq++; g = await groq(gKey!, "openai/gpt-oss-20b", sys, bas + srcBlock(Math.min(blok, 9000), tokB), 6000, kalan() - 6000); }
+      if (!g.ok && g.status >= 500 && gqSay < 2 && kalan() > 12000) { console.warn("groq 120b", g.status, String(g.data?.error?.code || g.data?.error?.type || "").slice(0, 40));      /* #56: yanıt gövdesi değil hata kodu */ gqSay++; cagri.groq++; g = await groq(gKey!, "openai/gpt-oss-20b", sysG, bas + srcBlock(Math.min(blok, 9000), tokB), gqCikis(), kalan() - 6000); }      /* #88-T: 20b de aynı girdi + çıktı bütçesiyle */
       if (!g.ok && g.status === 408) return devamYanit("timeout", "Süre doldu: yedek yazım zaman sınırında bitmedi; yeniden dene (kaynaklar korunur).", 504, { saglayici: yzIz });      /* #85 */
       if (!g.ok && g.status === 429) return devamYanit("rate_limited", "Acadia'nın yazım kotası şu an dolu; ek istek gönderilmedi.", 429, { retry_after: gqBekle(g.retry) });
       if (!g.ok) return devamYanit("write_failed", "Acadia sunumu yazamadı", 502, { status: g.status });
@@ -3251,6 +3338,7 @@ Return ONLY JSON: {"r":[{"i":0,"notes":""}]}`;
       const sysV = `You are a strict fact checker. For each CLAIM, read its SOURCE EXCERPTS and decide:
 "ok" = the excerpts support the claim as worded; "mislabel" = the number/fact is in the source but the claim labels it wrongly (e.g. a measured value called a forecast, wrong year, wrong institution, wrong unit); "unsupported" = the excerpts do not support it or contradict it.
 For "mislabel" give "fix": the corrected claim in ${LL}, same length and style, keeping the number. For others "fix" is "". "why" = max 10 words in ${LL}.
+CONTEXT (#88-T): a number found in the excerpts supports the claim only for the same subject, unit, period, place, scope (part vs whole, numerator/denominator) and status (realised vs target/forecast/potential); the same value for another context is "mislabel" when the excerpts give the right context, otherwise "unsupported". A range supports only the same range, never one end as a single value. PLACE: a claim that puts a work, building, event, value or institution in another country, city or region than the excerpts — numbers or not — is "mislabel" if the excerpts name the right place, else "unsupported"; a translated name is the same place (Italy = İtalya, Florence = Floransa, Vatican = Vatikan).
 Superlatives and absolute claims ("the fastest", "the first", "proved", "en hızlı", "kanıtladı") are "unsupported" unless the excerpts state exactly that.
 A claim of the form "title — label: value unit" is a chart data point: it is "ok" only if the excerpts explicitly give that value for that label; a total divided into parts the source does not state is "unsupported".
 Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {"r":[{"k":"","v":"ok|mislabel|unsupported","fix":"","why":""}]}`;

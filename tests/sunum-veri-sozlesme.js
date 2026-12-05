@@ -486,7 +486,7 @@ test('P4b QA karşı örnek: tablo hücresi gerçekten değişince ("1,090" ≠ 
   assert.equal(kod.length, 1, JSON.stringify(kod)); assert.match(kod[0], /1,090/);
 });
 test('P5 kablo: kaynakçadan sonra, sayım uyarlamasından önce; yalnız eksik varken çağrılır', () => {
-  const r = INK.indexOf("k: 'refs', b: srcs.map("), t = INK.indexOf('if (plotMeta.sayi && out.length + (plotMeta.gundem || 0) < plotMeta.sayi.istek) { var kt = kgTablo(out, bv, o.lang);'), u = INK.indexOf('var sy3 = plotMeta.sayi;');
+  const r = INK.indexOf("k: 'refs', b: refsSatir(srcs),"),      /* #88-T: künye satırları refsSatir'da */ t = INK.indexOf('if (plotMeta.sayi && out.length + (plotMeta.gundem || 0) < plotMeta.sayi.istek) { var kt = kgTablo(out, bv, o.lang);'), u = INK.indexOf('var sy3 = plotMeta.sayi;');
   assert.ok(r > 0 && t > r && u > t);
 });
 
@@ -528,7 +528,7 @@ test('S2 karşı örnek: P0 yokken başlık etkin puanı söyler; teknik hata s�
   const ready = { durum: 'ready', p0: 0, p1: 0 }, nr = { durum: 'needs_review', p0: 0, p1: 3 };
   assert.equal(K.kaliteEtiket({ score: 88 }, { score: 88, pass: true }, null, ready).metin, 'kalite 88/100');
   const ke = K.kaliteEtiket({ score: 88 }, { score: 59, pass: false }, { summary: { errors: 1, warnings: 0 } }, nr);
-  assert.equal(ke.metin, 'kalite 59/100'); assert.deepEqual(ke.bilesen, ['içerik puanı 88/100', 'teknik hata nedeniyle gösterilen puan 59/100', 'teknik: 1 hata, 0 uyarı', 'yayın kapısı: inceleme gerekli (0 kritik, 3 inceleme)']);
+  assert.equal(ke.metin, 'puan 59/100');      /* #88: açık inceleme bulgusu (needs_review) varken rozet "kalite" demez; sayı aynı */ assert.deepEqual(ke.bilesen, ['içerik puanı 88/100', 'teknik hata nedeniyle gösterilen puan 59/100', 'teknik: 1 hata, 0 uyarı', 'yayın kapısı: inceleme gerekli (0 kritik, 3 inceleme)']);
   assert.equal(K.kaliteEtiket({ score: 70 }, { score: 70 }, null, null).bilesen[1], 'teknik: ölçülmedi'); assert.equal(K.kaliteEtiket(null, null, null, null), null);
 });
 test('S3 kablo: paintKalite başlığı kaliteEtiket\'ten alır, title bileşenleri ekler; eski "kalite X/100 · yayına hazır değil" birleşimi yok', () => {
@@ -811,6 +811,19 @@ test('Z1 genel coğrafya adı ("Bölgesi’nde", "Ovası’nda", "Havzası’nda
   for (const m of ['Marmara Bölgesi’nde kentler yağmur bahçesi uygulamaktadır.', 'Konya Ovası’nda yeraltı suyu azalıyor; yağmur bahçesi önerilir.', 'Ege Havzası’nda yüzey akışı artıyor.']) assert.deepEqual(geo(m), [], m);
   const g = geo("Ankara'da 40 park alanı yağmur bahçesine dönüştürüldü."); assert.equal(g.length, 1, 'karşı örnek: başka şehir'); assert.equal(g[0].severity, 'error');
 });
+/* #88 canlı Rönesans: 10. asetat "İtalya'da …" satırı İngilizce "Italy" kaynağına, 8. asetat Vatikan satırı İtalya kaynağına bağlıyken GEO_MISMATCH (P0).
+   Kök: iki ayrı `var BV_ES` aynı kapsamdaydı, bölüm eş ad dizisi yer eşdeğerliği sözlüğünü çalışma anında eziyordu (Türkiye↔Turkey bile eşleşmiyordu);
+   ayrıca "Italy" toLocaleLowerCase('tr') ile "ıtaly" oluyordu. Gerçek uyuşmazlık (kaynakta sayı başka şehir için) yine yakalanır. */
+const geoR = (sat, parca, lang) => { const d = geoD(parca); d.lang = lang || 'tr'; d.slides[1].els[1].text = sat; d.slides[1].els[1].iddia[0].text = sat; const b = []; K.bvBulgu(d, b); return b.filter((z) => z.code === 'GEO_MISMATCH'); };
+test('Z3b (#88) TR/EN yer eşdeğerliği: İtalya↔Italy, Türkiye↔Turkey, Floransa↔Florence yanlış P0 vermez; kaynakta sayı başka yer için geçiyorsa yine P0', () => {
+  assert.deepEqual(geoR("İtalya'da 1500'lerde 40 büyük atölye vardı [1]", 'In Italy, around 40 major workshops were active in the 1500s.'), [], 'İtalya/Italy');
+  assert.deepEqual(geoR("Türkiye'de kurulu güneş gücü 20 398 MW'a ulaştı [1]", "Turkey's installed solar capacity reached 20,398 MW."), [], 'Türkiye/Turkey');
+  assert.deepEqual(geoR("Floransa'da 1401'de 7 sanatçı yarışmaya katıldı [1]", 'In Florence, 7 artists entered the 1401 competition.'), [], 'Floransa/Florence');
+  assert.deepEqual(geoR('In Italy around 40 major workshops were active [1]', "İtalya'da 40 büyük atölye faaliyet gösteriyordu.", 'en'), [], 'EN satır, TR kaynak');
+  const g = geoR("İtalya'da 40 büyük atölye vardı [1]", 'In Flanders, around 40 major workshops were active.');
+  assert.equal(g.length, 1, 'kaynakta 40 Flanders için'); assert.equal(g[0].severity, 'error');
+  assert.deepEqual(geoR("İtalya'da sanatçılar perspektifi geliştirdi [1]", 'In Flanders painters refined oil technique.'), [], 'sayısız satır: kelime uyuşmazlığı tek başına bulgu değil');
+});
 const atD = (p1, p2, sat) => ({ lang: 'tr', title: 'Bisiklet', slides: [{ lay: 'cover', els: [{ id: 'k', type: 'h', text: 'Bisiklet' }] },
   { lay: 'content', els: [{ id: 'h1', type: 'h', text: 'Altyapı' }, { id: 'b1', type: 'ul', text: sat || 'Kentte 1.250 bisiklet istasyonu kuruldu [1, 2]\nHer istasyonda ortalama 12,5 bisiklet bulunur [1]' }] }],
   kaynaklar: [{ sid: 's1', n: 1, parca: [{ pid: 'a', metin: p1 }] }, { sid: 's2', n: 2, parca: [{ pid: 'b', metin: p2 }] }] });
@@ -876,7 +889,8 @@ test('AA1 PPTX tablo: geniş kutuda editörle aynı punto (16 px → 12 pt), sü
   assert.ok(Math.abs(r.colW.reduce((a, b) => a + b, 0) - 820 / 96) < 0.01, 'sütunlar kutuyu doldurur');
   assert.ok(r.colW[2] > r.colW[0] && r.colW[0] > r.colW[1], 'uzun içerikli sütun geniş ("İade oranı" > "Pazartesi" > "1.240"): ' + r.colW);
   const uzun = Array.from({ length: 6 }, (_, i) => ['K' + i, 'Okuma salonunun hafta sonu açık kalma süresi uzatıldığında ödünç sayısı artar']);
-  r = f(['Kod', 'Gözlem'], uzun, 2, 4, 1.4, 18); assert.equal(r.fontSize, 11.5, 'sığmıyor: PT−2 tabanı'); assert.ok(r.colW[1] > 3 * r.colW[0]);
+  r = f(['Kod', 'Gözlem'], uzun, 2, 4, 1.4, 18); assert.ok(r.fontSize >= 9 && r.fontSize < 11.5, 'sığmıyor: #88-T PT−2 yetmezse okunur 9 pt tabanına kadar iner (PowerPoint taşanı asetat dışında kırpıyordu): ' + r.fontSize);
+  { const r2 = f(['Kod', 'Gözlem'], uzun.slice(0, 2), 2, 4, 1.7, 18); assert.ok(r2.fontSize >= 11.5 && r2.fontSize < 13.5, 'PT−2 aralığı yetince taban açılmaz (davranış korunur): ' + r2.fontSize); } assert.ok(r.colW[1] > 3 * r.colW[0]);
   r = f(['A', 'B'], [['x', 'y']], 2, 3, 0.2, 10); assert.equal(r.fontSize, 9, '9 pt tabanı');
   r = f([], [['a', 'b', 'c', 'd']], 4, 4, 2, 18); assert.deepEqual(r.colW, [1, 1, 1, 1], 'eşit içerik → eşit sütun');
   assert.ok(/var tbB = tbPptx\(hd, rows, nc, box\.w, box\.h, e\.size \|\| 18\);[^\n]*\n\s*sl\.addTable\(data, \{ x: box\.x, y: box\.y, w: box\.w, colW: tbB\.colW, fontFace: ff, fontSize: tbB\.fontSize,/.test(INK), 'exportPptx bağlı');
@@ -884,7 +898,7 @@ test('AA1 PPTX tablo: geniş kutuda editörle aynı punto (16 px → 12 pt), sü
   for (const [ad, ara, yeni, yakalar] of [
     ['eşit sütun', 'return Math.max(0.5 / nc, u / top);', 'return 1 / nc;', (g) => { const q = g(KUT[0], KUT[1], 3, 820 / 96, 320 / 96, 16); return q.colW[0] === q.colW[1]; }],
     ['sabit PT−2', 'alt = Math.max(9, pt0 - 2), pt = pt0;', 'alt = Math.max(9, pt0 - 2), pt = alt;', (g) => g(KUT[0], KUT[1], 3, 820 / 96, 320 / 96, 16).fontSize === 10],
-    ['taban yok', 'alt = Math.max(9, pt0 - 2), pt = pt0;', 'alt = pt0 - 2, pt = pt0;', (g) => g(['A', 'B'], [['x', 'y']], 2, 3, 0.2, 10).fontSize < 9],
+    ['taban yok', 'alt = Math.max(9, pt0 - 2), pt = pt0;\n    if (boy(alt) > h) alt = 9;', 'alt = pt0 - 2, pt = pt0;\n    if (boy(alt) > h) alt = 0;', (g) => g(['A', 'B'], [['x', 'y']], 2, 3, 0.2, 10).fontSize < 9],
   ]) { assert.equal(INK.split(ara).length, 2, ad + ' arama tek'); const g = tbKur(INK.replace(ara, yeni)); assert.ok(yakalar(g), 'mutant (' + ad + ') yakalanır'); }
 });
 
@@ -896,11 +910,15 @@ test('AB1 gündem: uzun "Baş: ayrıntı" / "Baş – ayrıntı" başlığında 
   assert.equal(f('Belediyeye Önerilen Yol Haritası: Mahalle Kompost Noktaları, Toplama Takvimi ve Eğitim'), 'Belediyeye Önerilen Yol Haritası');
   assert.equal(f('Laboratuvar güvenliğinde ilk adım – kişisel koruyucu donanımın doğru seçimi ve bakımı'), 'Laboratuvar güvenliğinde ilk adım');
   assert.equal(f('Kompost: Neden Şimdi?'), 'Kompost: Neden Şimdi?', 'kısa başlık aynen');
-  const r = f('Mahalle ölçeğinde kompost toplama noktalarının yerleşimi ve haftalık toplama düzeninin planlanması');
-  assert.ok(r.endsWith('…') && r.length <= 61 && !/\s…$/.test(r), 'başsız: sözcük sınırı + …: ' + r);
+  /* #88-T: başsız uzun başlıkta doğal öbek (" ve "/" and ", sayım ortası değil) kesiksiz; öbek yoksa sözcük sınırı + … */
+  assert.equal(f('Mahalle ölçeğinde kompost toplama noktalarının yerleşimi ve haftalık toplama düzeninin planlanması'), 'Mahalle ölçeğinde kompost toplama noktalarının yerleşimi');
+  assert.equal(f('Introduction to Medical Screening and Asymptomatic Health Assessment'), 'Introduction to Medical Screening', 'canlı Medical');
+  assert.equal(f('Comparative Analysis of Screening Efficacy and Mortality Benefits'), 'Comparative Analysis of Screening Efficacy');
+  const r = f('Mahallelerdeki kompost toplama noktalarının haftalık planlanmasındaki yerleşim düzenlemeleri');
+  assert.ok(r.endsWith('…') && r.length <= 61 && !/\s…$/.test(r), 'öbeksiz: sözcük sınırı + …: ' + r);
   assert.equal(f('Q3 2025: Kompost miktarı, katılım ve maliyet üç mahallede karşılaştırmalı olarak'), 'Q3 2025: Kompost miktarı, katılım ve maliyet üç mahallede…', 'baş <8 harf (yalnız dönem): baş sayılmaz');
   assert.ok(/\.slice\(0, 8\)\.map\(gundemMadde\);/.test(INK), 'gündem üretimi yardımcıyı kullanır');
-  const m = gmKur(INK.replace("return m ? m[1].trim() : x.slice(0, 60)", "return x.slice(0, 60)"));
+  const m = gmKur(INK.replace("if (m) return m[1].trim();", ""));
   assert.notEqual(m('Belediyeye Önerilen Yol Haritası: Mahalle Kompost Noktaları, Toplama Takvimi ve Eğitim'), 'Belediyeye Önerilen Yol Haritası', 'mutant (baş ayıklanmaz) yakalanır');
 });
 
@@ -1042,7 +1060,7 @@ const MUT = [
   ['M61 notun bölüm listesi son QA\'ya gitmez', "    if (typeof bvKat !== 'function' || !B || !arr(B.bolum).length) return o;", "    return o;", (Km) => Km.fqIstenen(kiyDeste()).includes('kıyı profili')],
   ['M62 SA grubuna düşen ad iki kez gider', "!b.kok.some(function (k) { return saG.some(function (w) { return w.indexOf(k) === 0 || k.indexOf(w) === 0; }); })) o.push(", "true) o.push(", (Km) => Km.fqIstenen(kiyDeste()).filter((x) => /bulgu/.test(x)).length === 1],
   ['M63 SECTION_DROPPED eksik listesini taşımaz', "if (bulgu[bulgu.length - 1].code === 'SECTION_DROPPED') bulgu[bulgu.length - 1].eksik = eks.slice();", "", (Km) => Km.fqDetEksik(kiyDeste()).includes('kiyi profili')],
-  ['M64 genel coğrafya adı yer sayılır', "if (BV_YER_DIS.test(w) || BV_YER_GENEL.test(w)) continue;", "if (BV_YER_DIS.test(w)) continue;", (Km) => { const b = []; Km.bvBulgu(geoD('Marmara Bölgesi’nde kentler yağmur bahçesi uygulamaktadır.'), b); return !b.some((z) => z.code === 'GEO_MISMATCH'); }],
+  ['M64 genel coğrafya adı yer sayılır', "if (BV_YER_DIS.test(w) || BV_YER_GENEL.test(w)) continue;", "if (BV_YER_DIS.test(w)) continue;", (Km) => { const b = []; Km.bvBulgu(geoD('Marmara Bölgesi’nde 40 park alanı yağmur bahçesine dönüştürüldü.'), b); return !b.some((z) => z.code === 'GEO_MISMATCH'); }],      /* #88: GEO_MISMATCH sayının pasajına bakar */
   ['M65 hiçbir kaynakta olmayan sayı da fazla atıf sayılır', "if (!fz.length || !sx.every(function (x) { return dis.some(function (sid) { return varmi(sid, x); }); })) return;", "if (!fz.length) return;", (Km) => { const b = []; Km.ykAtifFazla(atD('Bisiklet yolu uzuyor.', 'Bisiklet kullanımı artmaktadır.'), b); return b.length === 0; }],
   ['M66 sayı yalnız bir kaynakta olsa da sessiz', "          gor = 1;\n          var kod = yanlis.length", "          return;\n          var kod = yanlis.length", (Km) => { const b = []; Km.ykAtifFazla(atD('The city installed 1,250 bike-share stations in 2024.', 'Bisiklet kullanımı artmaktadır.'), b); return b.length === 1; }],
   ['M67 ilgisiz atıf P1 olmaz (#78 Q-10)', "var yanlis = fz.filter(function (sid) { return ilgi(sid) < 0.5; });", "var yanlis = [];", (Km) => atq(Km, KUT_EN, KUT_ILGISIZ, KUT_SAT + ' [1, 2]').some((z) => z.code === 'CITATION_MISMATCH')],

@@ -41,7 +41,7 @@ const gq = (metin) => ({ ok: true, status: 200, text: async () => JSON.stringify
 const hataY = (st) => ({ ok: false, status: st, text: async () => '{}', json: async () => ({}), headers: { get: () => null } });
 const kos = async (govde, o) => {
   o = o || {}; const say = { gSys: [], groq: [], gemini503: 0 };
-  const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini' }, o.env || {});
+  const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini', SUNUM_GROQ_TPM: '30000' }, o.env || {});      /* #88: Groq bütçesi çıktıyı da sayar (yayin-kapisi F0) */
   const f = async (url, init) => { url = String(url);
     if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: KAYNAK }) };
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sy = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
@@ -84,7 +84,7 @@ test('A3 genel doğruluk kuralları yalnız Gemini yazımına eklenir (Groq yede
   const r = await kos(); assert.ok(r.say.gSys.length >= 1); const sy = r.say.gSys[0];
   assert.match(sy, /ACCURACY \(every slide\):/); assert.match(sy, /never the current year/); assert.match(sy, /\(numerator\) ÷ \(denominator\)/);
   assert.match(SRV_K, /const gs: KbSecim[\s\S]{0,2000}gmCagir\(ortam, gmKey, \{ model: modeller\[mi\], dusun: yz\.dusun \}, sys \+ YZ_DOGRULUK,/);
-  const gi = SRV_K.indexOf('let g = await groq(gKey!, "openai/gpt-oss-120b", sys, bas + srcBlock(blok, tokB)'); assert.ok(gi > 0, 'Groq yazım çağrısı bulunamadı'); assert.ok(!/YZ_DOGRULUK/.test(SRV_K.slice(gi, gi + 200)), 'Groq yazımına eklenmemeli');
+  const gi = SRV_K.indexOf('let g = await groq(gKey!, "openai/gpt-oss-120b", sysG, bas + srcBlock(blok, tokB)'); assert.ok(gi > 0, 'Groq yazım çağrısı bulunamadı'); assert.ok(!/YZ_DOGRULUK/.test(SRV_K.slice(gi, gi + 200)), 'Groq yazımına eklenmemeli');
 });
 test('A4 yardım işi: Gemini başarısızsa Groq yedeği sığmayacak istemi göndermez (canlı 413), nedeni atlananlara yazılır', () => {
   assert.match(SRV_K, /if \(p === "groq" && gKey && gqGroq\(sistem \+ user\) \+ maxTok > GQ_TPM\) \{ cagri\.atlanan\.push\(gorev \+ ":groq_boyut"\);/);
@@ -149,6 +149,23 @@ test('B2 mutasyon: yer adı süzgeci kaldırılırsa B1 yakalar', () => {
 
 /* =============================== C · gerçek Chrome =============================== */
 const ink = read('js/acadex-ink.js');
+test('A9 (#88-T §5) görselli asetat metni: uzun TEK CÜMLELİ madde güvenli yan cümle sınırından kısalır (TR = EN), kuyruk nota; sayı/olumsuzluk/koşul/kapsam daraltan kuyruk kesilmez; kısaltma klasik liste dönüşümünden ÖNCE denenir', () => {
+  const i = ink.indexOf('  /* #88-T §5: "Terim'), j = ink.indexOf('  /* #86: plan penceresinin', i); assert.ok(i > 0 && j > i);
+  const tzKisa = new Function(ink.slice(i, j) + ';return tzKisa;')();
+  const EN = 'Universal population-based screening involves testing all individuals in a specified category, such as children entering school or newly arriving refugees.';
+  const k1 = tzKisa(['Short line.', EN]); assert.ok(k1, 'EN tek cümle kısalır');
+  assert.equal(k1.b[1], 'Universal population-based screening involves testing all individuals in a specified category.'); assert.equal(k1.ek[0], 'such as children entering school or newly arriving refugees.');
+  const TRc = 'Rönesans döneminde Floransa sanatın ve bilimin merkezi oldu; Medici ailesinin himayesi altında ressamlar, heykeltıraşlar ve mimarlar kenti dönüştürdü.';
+  const k2 = tzKisa([TRc]); assert.equal(k2.b[0], 'Rönesans döneminde Floransa sanatın ve bilimin merkezi oldu.'); assert.match(k2.ek[0], /^Medici ailesinin himayesi/);
+  const DAR = 'Low-dose CT screening is recommended for adults with a heavy smoking history, but only if they currently smoke or have quit within the past years.';
+  assert.equal(tzKisa([DAR]), null, 'kapsam daraltan kuyruk (but only if) kesilmez');
+  assert.equal(tzKisa(['Overdiagnosis is the detection of a condition that would not cause symptoms; it does not mean the test was wrong or useless in practice.']), null, 'olumsuz kuyruk kesilmez');
+  assert.equal(tzKisa(['Autopsy studies of elderly men who died of other causes found asymptomatic prostate cancer, in between 14 and 77 percent of cases across studies.']), null, 'sayılı kuyruk kesilmez');
+  assert.equal(tzKisa(['Kavram: kısa açıklama.']), null, 'kısa liste değişmez');
+  const ill = ink.slice(ink.indexOf('    made.forEach(function (sl, i) {\n      var fs = yuvaFormlari'), ink.indexOf('    var sonIc = -1;'));
+  assert.ok(ill.indexOf('imKisaDene(deck, sl, true)') > 0 && ill.indexOf('imKisaDene(deck, sl, true)') < ill.indexOf("imTurDene(sl, { k: 'list' })"), 'önce metin kısalır, düzen korunur');
+  assert.doesNotMatch(ill, /ihtiyac\(sl\) >= 3 && typeof imKisaDene/, 'kısaltma yalnız ad ipuçlu asetatla sınırlı değil');
+});
 const SON = '  if (me()) boot();\n\n  })();';
 const KANCA = "  window.__Y = { yukle: function (D) { deck = D; renderAll(); }, hz: function () { return yaziHazirSoz(); }, " +
   "qa: function () { return qaListe(deck).bulgu.map(function (x) { return x.code + '@' + (x.slideIndex == null ? '-' : x.slideIndex + 1) + '|' + x.why.join(' '); }); }, " +

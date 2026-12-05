@@ -23,7 +23,10 @@ const derle = (src) => ts.transpileModule(src, { compilerOptions: { target: ts.S
 const SRV = derle(SRV_KAYNAK);
 const degis = (src, a, b) => { assert.equal(src.split(a).length, 2, 'mutasyon tek yerde: ' + a.slice(0, 70)); return src.split(a).join(b); };
 const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
-const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli' };
+/* #88: Groq TPM denetimi max_completion_tokens'ı da sayar (canlı 05.12: 21001 harf → Requested 12295 ≈ 5300 girdi + 7000 çıktı). Taklit 413'ü yine
+   GİRDİ sınırına göre verir (LIMIT), iletideki Limit/Requested'a çıktı payını ekler; sunucu gqKucult payı iki yandan düşer. Sunucu 15000 TPM bilir
+   (ücretsiz 8000'de çıktıyla yazım sığmaz → hiç gönderilmez, yayin-kapisi F0). */
+const ENV = { GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', SUNUM_GROQ_TPM: '15000' };
 const GROQ_HARF = 2.85;
 const YAZAR = { title: 'x', cover_image: { q: '', entity: '' }, slides: [
   { title: 'Identity security', kind: 'list', bullets: ['Multi-factor authentication reduces account takeover.'], notes: 'n', src: [1] },
@@ -44,7 +47,7 @@ const kos = async ({ govde, srcs, arama }, LIMIT, kaynak, yan) => {
     const blok = us.slice(us.indexOf('SOURCES:\n') + 9), tok = Math.ceil((sys.length + us.length) / GROQ_HARF);
     yaz.push({ tok, us, blok, ids: [...blok.matchAll(/^\[(\d+)\] /gm)].map((m) => +m[1]) });
     if (yan && yan[yaz.length - 1]) return yan[yaz.length - 1];
-    if (tok > LIMIT) return { ok: false, status: 413, json: async () => ({ error: { message: `Request too large for model \`${g.model}\` in organization \`org_gizli\` service tier \`on_demand\` on tokens per minute (TPM): Limit ${LIMIT}, Requested ${tok}, please reduce your message size and try again.`, code: 'rate_limit_exceeded' } }), headers: { get: () => null } };
+    if (tok > LIMIT) return { ok: false, status: 413, json: async () => ({ error: { message: `Request too large for model \`${g.model}\` in organization \`org_gizli\` service tier \`on_demand\` on tokens per minute (TPM): Limit ${LIMIT + (g.max_completion_tokens || 0)}, Requested ${tok + (g.max_completion_tokens || 0)}, please reduce your message size and try again.`, code: 'rate_limit_exceeded' } }), headers: { get: () => null } };
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify(YAZAR) } }] }) };
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
@@ -97,7 +100,7 @@ test('A4 sınır: 413 olursa Groq\'un Limit/Requested sayısıyla aynı birimde 
 });
 test('A5 413 günlüğü yalnız sayı: limit, istenen, tahmin, harf — kurum adı / ileti / gövde yok', async () => {
   const L = (await kos(EN(600), 8000)).yaz[0].tok - 100, r = await kos(EN(600), L); const l = r.uyari.find((x) => /gq413/.test(x)); assert.ok(l, r.uyari.join('|'));
-  const o = JSON.parse(l); assert.equal(o.limit, L); assert.ok(o.istenen > L && o.tahmin > 0 && o.harf > 0); assert.ok(!/org_|organization|Request too large/.test(l));
+  const o = JSON.parse(l); assert.ok(o.limit > L && o.limit - L <= 7000, 'Groq iletisindeki Limit (girdi + çıktı payı, #88): ' + o.limit); assert.ok(o.istenen > L && o.tahmin > 0 && o.harf > 0); assert.ok(!/org_|organization|Request too large/.test(l));
 });
 test('A6 devam (tekrar dene): imzalı paketle yalnız yazım; Tavily ve planlayıcı çağrılmaz, kaynaklar aynı', async () => {
   const ilk = await kos(EN(600), 6300); assert.ok(ilk.j.devam);

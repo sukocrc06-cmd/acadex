@@ -93,10 +93,10 @@ const STUB = `
   var qaMetin = function (s, k) { return k; }, qaOneri = function () { return ''; }, qaOncelik = function (k, o) { return o === 'error' ? 'yuksek' : o === 'info' ? 'dusuk' : 'orta'; };
   var QA_KAYNAK = ['technical', 'content', 'visual'], QA_ONEM = { error: 3, warning: 2, info: 1 }, QA_PRI = ['kritik', 'yuksek', 'orta', 'dusuk'];
   var snapHazir = function () { return true; }, FMIN = { t: 1, h: 1, ul: 1 };
-`;
+` + ink.match(/  var numKey = function[^\n]+/)[0] + '\n' + cut(ink, '  var edUyariTasi = function', '  /* yeni kesin/getiri');      /* #88-T: onUygula yeniden denetimde uyarı taşıma */
 const ADLAR = ['kyHash', 'kyNorm', 'kyCapa', 'kyKayit', 'iddiaKur', 'iddiaTazele', 'idKayit', 'idParcaSec', 'idGuncel', 'kkImza', 'kkKullan', 'kontrolSatir',
   'qaListe', 'qaHedef', 'onHedef', 'onSahte', 'onYerel', 'onDenetle', 'onSema', 'onIstek', 'onModel', 'onBayat', 'onUygula', 'onFark', 'onBolum', 'onBasla', 'onTikla', 'onarSozluk', 'onOrtam', 'onSayilar', 'onBul', 'onKutup',
-  'ON_IDDIA', 'ON_ASETAT', 'ON_MODELE', 'ON_RED_TR', 'ON_HATA_TR', 'ON_BAYAT_TR', 'ON_YOK_TR'];
+  'ON_IDDIA', 'ON_ASETAT', 'ON_MODELE', 'ON_SAYI', 'onSayiYeni', 'onKanitAra', 'onMevcutKanit', 'onAraUygun', 'ON_RED_TR', 'ON_HATA_TR', 'ON_BAYAT_TR', 'ON_YOK_TR'];
 const FAB = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'gqDil', 'X', 'window', 'ICERIK', 'TEK', KS + KB + IB + K52 + B53 + QA + STUB + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') +
   ', ayarla: function (d) { deck = d; }, get deck() { return deck; }, get onS() { return onS; }, set onS(v) { onS = v; }, get qaSec() { return qaSec; }, set qaSec(v) { qaSec = v; }, get onKapali() { return onKapali; }, set onKapali(v) { onKapali = v; },' +
   ' get undoS() { return undoS; }, get redoS() { return redoS; }, SAY: SAY, undo: undo, snap: snap };');
@@ -706,7 +706,8 @@ test('I1 ≥30 sentetik senaryo: beklenen sonuç ve bütün sıfır ölçütleri
 
 /* ========================================================================== K. kaynak kuralları */
 test('K1 #53 bloğu: fn yalnız onModel içinde, fetch yok, lookbehind ve \\u kaçışı yok, onay metinleri birebir', () => {
-  const om = cut(B53, '  var onModel = function', '  /* tazelik'); assert.doesNotMatch(B53.replace(om, ''), /\bfn\b/); assert.doesNotMatch(B53, /\bfetch\(/);
+  const om = cut(B53, '  var onModel = function', '  /* tazelik'), ara = cut(B53, "    if (a('data-on-ara')) {", "    if (a('data-on-sec')) {");      /* #88-T: ikinci ağ yolu yalnız açık "Web’de kaynak ara" tıklaması */
+  assert.doesNotMatch(B53.replace(om, '').replace(ara, ''), /\bfn\b/); assert.match(ara, /onKanitAra\(S\.T, deck, fn\)/); assert.doesNotMatch(B53, /\bfetch\(/);
   assert.doesNotMatch(B53, /\(\?<[=!]/); assert.doesNotMatch(B53, /\\u[0-9a-fA-F]{4}/);
   assert.ok(B53.indexOf('Bu öneriyi oluşturmak için seçilen slaytın metni, ilgili denetim bulgusu ve seçilen kaynak parçaları yapay zekâ hizmetine (Gemini, olmazsa Groq) gönderilir. Tam belge, tam kaynak metni veya bütün sunum gönderilmez. Oluşturulan öneri uygulanmadan önce size gösterilir.') >= 0);
   assert.ok(B53.indexOf('Belge veya kart kaynaklarından seçilen parçalar özel içerik barındırabilir. Yalnızca gönderilmesini onayladığınız parçalar dış hizmete iletilir.') >= 0);
@@ -738,6 +739,71 @@ test('K2 sunucu #53 bloğu: tek istek, yeniden deneme yok, katı şema, iddia_do
 /* ---------- L: #54 Türkçe fiil olumsuzluğu (istemci onKutup = sunucu onKutup) ve sunucu bekçisi ---------- */
 const RED54 = [['artmadı', 'arttı'], ['gelmedi', 'geldi'], ['azalmadı', 'azaldı'], ['değişmedi', 'değişti'], ['önlenmedi', 'önlendi'], ['yapılmadı', 'yapıldı'], ['artmıyor', 'artıyor'], ['azalmayacak', 'azalacak'], ['gerçekleşmedi', 'gerçekleşti'], ['desteklenmedi', 'desteklendi']];
 const KABUL54 = [['artmadı', 'yükselmedi'], ['gelmedi', 'ulaşmadı'], ['değişmedi', 'aynı kaldı']];
+/* #88 canlı: Rönesans/güneş destelerinde UNVERIFIED_NUMBERS · UNSUPPORTED_NUMERIC_CLAIM · GEO_MISMATCH 17 sorunun çoğuydu, hiçbiri onarıma bağlı değildi
+   (yalnız "elle"). Aynı #53 sözleşmesi: hedef satır, temkinli ifade / maddeyi kaldır / kaynak ekle; yeni sayı yok. Sayı korunması değerle sınanır. */
+test('N1 (#88) sayı/kapsam/coğrafya ailesi Acadia onarımına bağlı; öneri kendi denetiminden geçer; sayı korunması değerle (20 398 = 20.398, atıf sayı değil)', () => {
+  const bulgu = (kod) => ({ id: kod + '@2', code: kod, source: 'content', sources: ['content'], severity: kod === 'GEO_MISMATCH' ? 'error' : 'warning', slideIndex: 1, els: ['u1'], why: ['test'], cids: [] });
+  ['UNVERIFIED_NUMBERS', 'UNSUPPORTED_NUMERIC_CLAIM', 'GEO_MISMATCH'].forEach((kod) => {
+    const F = kur({ deck: deste(['Gölge alanları planlanmalı.', 'Türkiye’de kurulu güneş gücü 20 398 MW’a ulaştı [1]'], []) });
+    assert.ok(F.ON_SAYI[kod] && F.ON_MODELE[kod] && F.ON_ASETAT[kod], kod);
+    const T = F.onHedef(bulgu(kod), F.deck); assert.ok(!T.yok, kod + ' hedef: ' + T.yok); assert.equal(T.satir, 1, 'yıl dışı sayılı satır');
+    const P = F.onYerel(T, F.deck); assert.ok(Array.isArray(P) && P.length >= 2, kod);
+    const tm = P.filter((p) => p.secenek === 'temkinli')[0]; assert.ok(tm, kod + ' temkinli öneri');
+    assert.equal(F.onDenetle(tm, T, F.deck), null, kod + ' öneri kendi denetiminden geçmeli');
+    assert.match(tm.hedefler[0].replacement_text, /20 398 MW’a ulaştı (\(kaynaktaki değer başka bir yer için\)|\(kaynaklarla doğrulanmadı\)) \[1\]/, 'sayı ve atıf korunur');
+    assert.ok(P.some((p) => p.tur === 'insufficient_evidence'), 'kaynak ekle seçeneği'); });
+  const SRV = fs.readFileSync(path.join(__dirname, '..', 'supabase/functions/sunum-research/index.ts'), 'utf8');
+  ['UNVERIFIED_NUMBERS', 'UNSUPPORTED_NUMERIC_CLAIM', 'GEO_MISMATCH'].forEach((k) => assert.ok(new RegExp('const ON_KOD = \\[[^\\]]*"' + k + '"').test(SRV), 'sunucu ON_KOD ' + k));
+  /* değerle karşılaştırma: aynı değerin başka yazımı yeni sayı değildir; gerçekten yeni değer yine 'sayi' */
+  const sl = (a, b) => { const i = ink.indexOf(a); return ink.slice(i, ink.indexOf(b, i)); };
+  const Y = new Function('ON_ATIF', 'onSayilar', 'arr', ink.match(/  var bvM = [^\n]+/)[0] + '\n' + sl('  var bvSayilar = function', '  var bvBirim = ') + sl('  var onDegerler = function', '  var onTip = function') + ';return onSayiYeni;')(
+    /\s*\[\d+(?:,\s*\d+)*\]/g, (t) => (String(t || '').match(/\d+(?:[.,]\d+)*/g) || []), arr);
+  assert.equal(Y('Kurulu güç 20.398 MW [2]', 'Kurulu güç 20 398 MW [1]', []), false, 'TR binlik boşluk = nokta; atıf numarası sayı değil');
+  assert.equal(Y('Verim %17,5 civarında', 'Verim 17.5% olarak ölçüldü', []), false, '%17,5 = 17.5%');
+  assert.equal(Y('Verim %18,6 civarında', 'Verim %17,5 olarak ölçüldü', []), true, 'gerçekten yeni değer');
+  /* önizleme: silinen ve eklenen sözcükler bitişik okunmaz ("yüksekkaynaklarda"); öbek bütün olarak eski · yeni */
+  const F = kur({ deck: deste(['x'], []) });
+  assert.equal(F.onFark('Verim yüksek olur.', 'Verim kaynaklarda %18 civarında olur.'), '<span data-no-i18n>Verim <del>yüksek</del> <ins>kaynaklarda %18 civarında</ins> olur.</span>');
+});
+test('N2 (#88-T) Acadia kanıt zinciri: mevcut kaynak → atıf eklenir (yeni sayı yok); hedefli arama → yerel idKarar desteği → kaynakça + asetat bağı + iddia + atıf birlikte; desteklemeyen parça öneri vermez; uyarı yalnız yeniden denetimde kalkar', async () => {
+  const bulgu = { id: 'UNVERIFIED_NUMBERS@2', code: 'UNVERIFIED_NUMBERS', source: 'content', sources: ['content'], severity: 'warning', slideIndex: 1, els: ['u1'], why: ['test'], cids: [] };
+  const SAT = 'Türkiye nüfusu 2023 yılında 85,3 milyon kişidir [2]';
+  /* 1) mevcut kanıt: [1] aynı bağlamda destekliyor, satır yalnız [2]'ye atıflı */
+  const d1 = deste([GOC, SAT], [kay('https://www.tuik.gov.tr/a', [NUF]), kay('https://www.haber.com/b', ['Göç hareketleri bölgeler arasında farklılaşıyor.'])]);
+  const F1 = kur({ deck: d1 }); const T1 = F1.onHedef(bulgu, F1.deck); assert.ok(!T1.yok, JSON.stringify(T1));
+  const P1 = F1.onYerel(T1, F1.deck), a1 = P1.filter((p) => p.secenek === 'atifdz')[0]; assert.ok(a1, 'mevcut kanıt önerisi');
+  assert.equal(a1.hedefler[0].replacement_text.split('\n')[1], 'Türkiye nüfusu 2023 yılında 85,3 milyon kişidir [2] [1]', 'atıf eklenir, eski atıf silinmez'); assert.equal(F1.onDenetle(a1, T1, F1.deck), null);
+  /* karşı örnek: [1] başka ülke için aynı değeri veriyor → öneri yok */
+  const d1b = deste([GOC, SAT], [kay('https://www.destatis.de/a', ['Almanya nüfusu 2023 yılında 85,3 milyon kişi oldu.']), kay('https://www.haber.com/b', [GOC])]);
+  const F1b = kur({ deck: d1b }); const P1b = F1b.onYerel(F1b.onHedef(bulgu, F1b.deck), F1b.deck); assert.ok(!P1b.some((p) => p.secenek === 'atifdz'), 'başka bağlamdaki aynı değer kanıt değil');
+  /* 2) hedefli arama: ağ yalnız açık çağrıyla, gövde yalnız iddia + konu + bilinen adresler */
+  const mk = (parca) => { const d = deste([GOC, SAT], [kay('https://www.haber.com/b', [GOC]), kay('https://www.ornek.org/c', ['Nüfus verileri yıllık açıklanır.'])]);
+    d.slides.push({ id: 's9', lay: 'refs', els: [{ id: 'h9', type: 'h', text: 'Kaynakça' }, { id: 'r9', type: 'ul', text: '[1] APA 1\n[2] APA 2' }] });
+    d.slides[1].els[1].warn = [SAT]; d.slides[1].els[1].why = { [SAT]: 'kaynakta yok' };
+    const fn = sahteFn(() => ({ v: 1, durum: 'tamam', adaylar: [{ url: 'https://data.tuik.gov.tr/yeni', baslik: 'Nüfus İstatistikleri', site: 'data.tuik.gov.tr', tarih: '2024', parca }] })); return { d, fn, F: kur({ deck: d, fn }) }; };
+  const A = mk(NUF), TA = A.F.onHedef(bulgu, A.F.deck); assert.ok(A.F.onAraUygun(TA, A.F.deck)); assert.equal(A.fn.n, 0, 'öneri kurulurken ağ yok');
+  const rA = await A.F.onKanitAra(TA, A.F.deck, A.fn); assert.equal(A.fn.n, 1); assert.equal(rA.durum, 'tamam', JSON.stringify(rA));
+  const g = A.fn.g[0]; assert.deepEqual(Object.keys(g).sort(), ['action', 'dil', 'haric', 'iddia', 'konu', 'v']); assert.equal(g.action, 'kanit_ara'); assert.ok(!/\[2\]/.test(g.iddia), 'atıf aranmaz');
+  assert.equal(A.d.kaynaklar.length, 2, 'onaydan önce deste değişmez'); assert.equal(rA.P.onay, 1); assert.equal(A.F.onDenetle(rA.P, TA, A.F.deck), null);
+  const u = A.F.onUygula(rA.P, TA, Object.assign(A.F.onOrtam(), { liste: () => [bulgu] })); assert.ok(u.before, JSON.stringify(u));      /* QA listesi bu düzenekte uyarı dilimini taşımaz; yeniden denetim onUygula içindeki idKarar */
+  const d = A.F.deck, yeni = d.kaynaklar[2]; assert.equal(d.kaynaklar.length, 3); assert.equal(yeni.n, 3); assert.equal(yeni.url, 'https://data.tuik.gov.tr/yeni');
+  assert.equal(d.slides[1].els[1].text.split('\n')[1], SAT + ' [3]'); assert.ok(d.slides[1].src.includes(yeni.sid), 'asetat bağı');
+  assert.match(d.slides[3].els[1].text, /\n\[3\] Nüfus İstatistikleri \(2024\)\. data\.tuik\.gov\.tr\. https:\/\/data\.tuik\.gov\.tr\/yeni$/, 'kaynakça satırı');
+  assert.ok(!(d.slides[1].els[1].warn || []).some((l) => /85,3/.test(l)), 'yeniden denetim destekledi → uyarı kalktı');
+  assert.ok(d.slides[1].els[1].iddia.some((r) => /85,3/.test(r.text) && (r.kanit || []).some((k) => k.sid === yeni.sid)), 'iddia yeni kanıta bağlı');
+  /* yeniden denetim gerçek: uygulama anında kanıt desteklemiyorsa (metin elle değişmiş öneri) uyarı taşınır, "çözüldü" denmez */
+  const C2 = mk(NUF), TC = C2.F.onHedef(bulgu, C2.F.deck), k1 = C2.d.kaynaklar[0], u0 = C2.d.slides[1].els[1];
+  const PC = { tur: 'source_qualified', motor: 'yerel', secenek: 'atifdz', dogrula: 1, hedefler: [{ element_id: TC.elId, expected_text_hash: TC.metinHash, replacement_text: u0.text.split('\n').map((l, i) => (i === 1 ? l + ' [1]' : l)).join('\n') }],
+    kanit: [{ sid: k1.sid, pid: k1.parca[0].pid }], korunan: [], eklenen: ['[1]'], neden: 'x', sinir: [] };      /* [1] yalnız göç cümlesi: sayıyı desteklemez */
+  assert.equal(C2.F.onDenetle(PC, TC, C2.F.deck), null);
+  const uC = C2.F.onUygula(PC, TC, Object.assign(C2.F.onOrtam(), { liste: () => [bulgu] })); assert.ok(uC.before, JSON.stringify(uC)); assert.ok((C2.F.deck.slides[1].els[1].warn || []).some((l) => /85,3/.test(l) && /\[1\]$/.test(l)), 'desteklenmeyen satırda uyarı yeni metne taşınır');
+  /* 3) parça değeri başka yer için veriyor → öneri yok, deste aynı */
+  const B = mk('Almanya nüfusu 2023 yılında 85,3 milyon kişi oldu.'), TB = B.F.onHedef(bulgu, B.F.deck), once = JSON.stringify(B.d);
+  const rB = await B.F.onKanitAra(TB, B.F.deck, B.fn); assert.equal(rB.durum, 'desteklenmedi'); assert.equal(JSON.stringify(B.d), once);
+  /* 4) sunucu kapısı: misafir 403 ve eylem kaydı kaynakta; kanitAraIsle yalnız Tavily, model yok */
+  const SRV = fs.readFileSync(path.join(__dirname, '..', 'supabase/functions/sunum-research/index.ts'), 'utf8');
+  assert.match(SRV, /if \(action === "kanit_ara"\) \{[^]{0,200}is_anonymous\) return J\([^)]*\)?[^]*?403\)/); assert.ok(!/api\.groq\.com|gemini/i.test(SRV.slice(SRV.indexOf('async function kanitAraIsle'), SRV.indexOf('/* ---------- #53 (Phase 9) İÇERİK ONARIMI'))), 'kanıt aramada model yok');
+});
 test('L1 fiil olumsuzluğu: 10 çift reddedilir, eş anlamlı olumsuz kabul, ad biçimi artma sayılmaz; istemci = sunucu', () => {
   const S = sunucu(), c = F0.onKutup, cum = (v) => 'Bölgede göç bu yıl ' + v + '.';
   RED54.forEach(([a, b]) => { assert.equal(c(cum(a), cum(b)), true, a + '→' + b); assert.equal(S.onKutup(cum(a), cum(b)), true, 'sunucu ' + a); assert.equal(c(cum(b), cum(a)), true, b + '→' + a); });

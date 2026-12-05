@@ -41,7 +41,7 @@ let AG = 0; global.fetch = () => { AG++; return Promise.reject(new Error('ağ yo
 const SRV_JS = ts.transpileModule(readSource('supabase/functions/sunum-research/index.ts'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
 const SRV_TAM = SRV_JS.replace(/^import [^\n]+\n/m, '');
 const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
-const isleyici = (f) => { let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (k) => (k === 'GROQ_API_KEY' ? 'test-anahtar' : '') } };
+const isleyici = (f) => { let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (k) => (k === 'GROQ_API_KEY' ? 'test-anahtar' : k === 'SUNUM_GROQ_TPM' ? '30000' : '') } };      /* #88: Groq bütçesi çıktıyı da sayar (yayin-kapisi F0) */
   new Function('createClient', 'Deno', 'fetch', SRV_TAM)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok' } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f); return h; };
 /* taklit Groq: yazar (SOURCES: taşıyan istek) verilen desteyi döner; not genişletme ve anlam denetimi boş; Groq dışı adres sayılır */
 const sahte = (yazar) => { const f = async (url, init) => { f.url.push(String(url)); if (!/^https:\/\/api\.groq\.com\//.test(String(url))) { f.dis++; return { ok: false, status: 404, json: async () => null }; }

@@ -38,6 +38,7 @@ const sayfaKur = (o) => {
     block('  var titleOf = function (s) {', '  var fitThumbs'),
     line('  var GORSEL_EL = '), line('  var gorselVar = '), line('  var yerTutucu = '), line('  var bodyOf = '),
     block('  var credText = function', '  imGrid.addEventListener'),
+    line('  var bvM = '), block('  var bvSayilar = function', '  var bvBirim = '), block('  var slaytMaddeleri = function', '  var laysEl = '), line('  var overflows = '), block('  var imTasar = function', '  var IM_GOR = '),      /* #88: illustrate düzeni fotoğrafla birlikte planlar (imTurDene) */
     block('  var GP_ORAN = ', '  /* BOŞ ŞERİT')      /* #86: görsel politikası (gorselPolitika) illustrate'in hemen önünde */.replace(/\bfn\('sunum-research'/g, "__fn('sunum-research'"),
   ].join('\n');
   const desteler = o.desteler;

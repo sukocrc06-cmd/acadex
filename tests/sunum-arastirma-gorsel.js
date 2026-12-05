@@ -70,7 +70,7 @@ test('ARAŞTIRMA: modele kaynağın başı değil, konuyla örtüşen paragrafla
   assert.ok(!sr.includes('s.text.slice(0, 900)'), 'eski "ilk 900 karakter" kesimi duruyor');
   // Yedek model yarı bütçeyle denenir: aynı isteği yinelemek token sınırını aşmaz.
   /* #74-R2 (R2-07): #72/#73'ten beri blok sabit 9000 değil, token bütçesiyle (`tokB`) kesilir; yedek yine en çok 9000 harf */
-  assert.match(sr, /"openai\/gpt-oss-20b", sys, bas \+ srcBlock\(Math\.min\(blok, 9000\), tokB\)/, 'yedek deneme aynı büyük istekle gidiyor');
+  assert.match(sr, /"openai\/gpt-oss-20b", sysG?, bas \+ srcBlock\(Math\.min\(blok, 9000\), tokB\)/      /* #88-T: Groq istemi sysG (sığmazsa kısa istem) */, 'yedek deneme aynı büyük istekle gidiyor');
 });
 
 test('YAZAR: dolu not, gerçek giriş ve sonuç, asetat başına görsel ipucu', () => {
@@ -285,7 +285,7 @@ test('TOKEN BÜTÇESİ: anlam denetimi ve büyük model sınıra takılmaz (14.1
   assert.match(sr, /if \(tokB <= 0 \|\| !srcBlock\(blok, tokB\)\) return devamYanit\("too_large"/, 'bütçeye sığmayan blok yine gönderiliyor');
   assert.ok(!/srcBlock\(18000\)/.test(sr), '18 bin karakterlik blok geri gelmiş');
   /* #72/#73: 413'te büyük model gqKucult'un küçülttüğü blokla bir kez yeniden denenir */
-  assert.match(sr, /blok = nb; tokB = yeni\.tok; gqSay\+\+; (?:cagri\.groq\+\+; )?g = await groq\(gKey!?, "openai\/gpt-oss-120b", sys, bas \+ srcBlock\(blok, tokB\)/, '413\'te büyük model küçük blokla yeniden denenmiyor');
+  assert.match(sr, /blok = nb; tokB = yeni\.tok; gqSay\+\+; (?:cagri\.groq\+\+; )?g = await groq\(gKey!?, "openai\/gpt-oss-120b", sysG?, bas \+ srcBlock\(blok, tokB\)/, '413\'te büyük model küçük blokla yeniden denenmiyor');
   assert.match(sr, /let payload = (?:genisBaglam \? pack\(40000, 1600\) : )?pack\(10000\);/, 'denetim yükü karakter bütçesiyle kesilmiyor');      /* #85: Gemini yolunda geniş bütçe, Groq yolunda 10000 aynı */
   assert.match(sr, /payload = pack\(4500\);/, 'yedek model yarım yükle denenmiyor');
   assert.match(sr, /const pack = \(limit: number, kes = 420\) =>[^\n]*source: c\.ctx\.slice\(0, kes\)/, 'iddia başına kaynak parçası kısaltılmıyor (#85: Groq yolunda 420, Gemini yolunda 1600)');
@@ -789,7 +789,8 @@ test('ÇEŞİTLİLİK 14.11: her türün en az 3-4 hâli, aynı aile art arda ge
   const pano = tam.els[1]; tam.els.filter((e) => e.type === 'h' || e.type === 't').forEach((e) => assert.ok(e.x >= pano.x && e.y >= pano.y - 10 && e.x + e.w <= pano.x + pano.w && e.y + e.h <= pano.y + pano.h, 'yazı panonun dışında, fotoğrafın üstünde kalıyor'));
   const dik = alinti(); F.placePhoto(dik, Object.assign(P(6), { w: 1000, h: 1600 }), 'x', 'tam'); assert.ok(dik.els[0].type !== 'img', 'dikey fotoğraf tam sayfa yapılmamalı');
   assert.equal(izler.length, 6, 'her fotoğrafın izleme çağrısı yapılmalı (Unsplash koşulu)');
-  assert.match(ink, /\['', 'iki', 'sol'\]\[li\+\+ % 3\]/, 'liste fotoğrafları biçim değiştirmiyor');
+  /* #88: otomatik dönüşte 'iki' yok (canlı güneş: sonuç asetatına iki fotoğraf düştü, kavram asetatları boş kaldı); biçim yine değişir (yan/sol) */
+  assert.match(ink, /\['', 'sol'\]\[li\+\+ % 2\]/, 'liste fotoğrafları biçim değiştirmiyor');
   assert.match(ink, /iki: bic\[i\] === 'iki' \? 1 : 0/);
   /* #45 (7.4): editör her fotoğrafı object-fit:cover ile çizer (.sx-el[data-type=img] img); kapsız fotoğraf 'contain' ile kutu oranında
      basılınca PowerPoint'te boşluklu/farklı görünüyordu. Artık hep 'cover', w/h fotoğrafın kendi oranı (gerilme yok). Amaç aynı: kırpılan fotoğraf sıkıştırılmaz. */

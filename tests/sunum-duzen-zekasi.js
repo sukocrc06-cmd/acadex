@@ -338,7 +338,9 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   { const a = ink.indexOf('s.lay = k; s.v = alt ? v : 0;'), b = ink.indexOf('yaziFit(s); selId = null;', a); assert.ok(a > 0 && b > a && b - a < 1600, 'düzenleyici sığdırması beklemeli: s.v = alt ? v : 0; … yaziFit(s);'); }
   /* Phase 2: otomatik fotoğraf yerleştirme yuva motorundan geçer; ölçüm yalnız doğrulanmış yazıyla (gorselSec kapısı, yanıtlar yaziSonra içinde) */
   assert.match(ink, /var gorselSec = function \(sl, ps, bic, alt\) \{\n    if \(!yaziHazirMi\(\)\) return null;/);
-  assert.match(ink, /var dn = null; if \(hazir\) \{ for \(var k = 0; k < fs\.length && !dn; k\+\+\) dn = yuvaDene\(/);
+  /* #88: illustrate denemesi tek yerel işlevde (dene); düzen dönüşümünden sonra aynı işlev yeniden çağrılır, yeni yuvaDene çağrı yeri yok */
+  assert.match(ink, /var dene = function \(\) \{ var F = yuvaFormlari\(sl, ''\), r = null; for \(var k = 0; k < F\.length && !r; k\+\+\) r = yuvaDene\(/);
+  assert.match(ink, /var dn = null; if \(hazir\) \{ dn = dene\(\);/);
   assert.ok((ink.match(/yuvaDene\(/g) || []).length === 2, 'yuvaDene yalnız gorselSec ve illustrate denemesinden çağrılır');
   assert.ok(!/fitHazir/.test(ink), '"şimdi sığdır, sonra bir daha" yolu kalmamalı');
   assert.equal(ink.split('fitSlide(').length - 1, 5, 'fitSlide çağrıları: yaziUyum, yaziFit, DZ ölçümü, printDeck, yuvaDene (Phase 2, kapıdan geçer) — yenisi eklendiyse yazı kapısından geçmeli');
