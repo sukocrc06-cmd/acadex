@@ -48,7 +48,7 @@ const arr = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => String(x == null ? '' : x).trim();
 /* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
 const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
-const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
+const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var CH_ILERI = ', '  var chartSVG = ') + cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
 const ICERIK = Function('return ' + cut(ink, '  var ICERIK = {', '\n  };\n').replace('  var ICERIK = ', '') + '\n}')();
 const titleOf = new Function(cut(ink, '  var titleOf = function (s) {', '  var fitThumbs') + ';return titleOf;')();
 const titleKey = new Function(ink.match(/  var titleKey = function[^\n]+/)[0] + ';return titleKey;')();

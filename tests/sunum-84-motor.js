@@ -138,7 +138,7 @@ const ink = read('js/acadex-ink.js');
 const SON = '  if (me()) boot();\n\n  })();';
 const KANCA = "  window.__X = { yukle: function (D) { deck = D; renderAll(); }, hz: function () { return yaziHazirSoz(); }, " +
   "plan: function () { var P = imPlan(deck, qaListe(deck).bulgu, false); return { oto: P.oto.map(function (p) { return p.tur + ':' + p.x.code; }), model: P.model.map(function (p) { return p.x.code; }), elle: P.elle.length }; }, " +
-  "toplu: function (cev) { var P = imPlan(deck, qaListe(deck).bulgu, false); return imModel(P, deck, function (n, g) { window.__giden = g; return Promise.resolve(cev(g)); }).then(function (m) { var u = imUygula(P, deck); return { m: m.durum, red: P.model.map(function (x) { return x.red || null; }), yap: u.yapilan, atl: u.atlanan, undo: undoS.length, b: !!u.before }; }); }, " +
+  "toplu: function (cev) { var P = imPlan(deck, qaListe(deck).bulgu, false); return imModel(P, deck, function (n, g) { window.__giden = g; return Promise.resolve(cev(g)); }).then(function (m) { var u = imUygula(P, deck); return { m: m.durum, red: P.model.map(function (x) { return x.red || null; }), yap: u.yapilan, atl: u.atlanan, undo: undoS.length, b: !!u.before, coz: u.cozulmedi }; }); }, " +
   "foto: function (i) { var x = { code: 'AI_IMAGE_IRRELEVANT', slideIndex: i, id: 'f' }; var p = imFoto(deck, x); if (!p) return null; var u = imUygula({ oto: [p], model: [] }, deck); return { yap: u.yapilan, els: deck.slides[i].els.map(function (e) { return e.type; }) }; }, " +
   "durum: function () { return { j: JSON.stringify(deck.slides), undo: undoS.length, tasma: qaListe(deck).bulgu.filter(function (x) { return x.code === 'TEXT_OVERFLOW'; }).length }; }, geri: function () { undo(); }, push: function () { push(); }, " +
   "ritim: function (S) { var n = ritimKur(S); return { n: n, k: S.map(function (x) { return x.k; }) }; }, oto: function () { imOtoBasla(deck); }, rapor: function () { var r = imRapor.get(deck); return r ? r.yapilan : []; }, ac: function () { openAudit(); var g = document.querySelector('[data-im]'); return { im: !!g, adv: !!document.querySelector('details.im-adv'), advAcik: !!document.querySelector('details.im-adv[open]'), hepsi: !!document.querySelector('[data-im-hepsi]'), elle: document.querySelectorAll('[data-im-elle]').length, aile: [].map.call(document.querySelectorAll('[data-im-aile]'), function (x) { return x.getAttribute('data-im-aile'); }) }; } };\n";
@@ -150,7 +150,7 @@ const deste = () => ({ id: 'd84', title: 'Deneme', lang: 'tr', cur: 0, slides: [
     { id: 'i2', type: 'img', src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', x: 500, y: 120, w: 400, h: 300, creditId: 'c2' }, { id: 'c2', type: 't', text: 'Foto: X', x: 500, y: 430, w: 400, h: 20, size: 10 }] }] });
 const ac = (src, govde) => { const Z = duzenek({ ink: src.replace(SON, KANCA + SON) });
   return Z.kos('im84.html', 'im84' + Math.random().toString(36).slice(2, 7), Z.sayfa('ok', 1, 0, `await sakin(); var X = window.__X; X.yukle(${JSON.stringify(deste())}); await X.hz(); await bekle(500); ${govde}`), ['--virtual-time-budget=60000']).finally(() => Z.temizle()); };
-const CEV_IYI = `function (g) { return { durum: 'tamam', saglayici: 'gemini', oneriler: g.isler.map(function (j, i) { var t = j.hedefler[0]; return { i: i, oneri: { issue_code: j.kod, proposal_type: 'wording_only', targets: [{ element_id: t.element_id, expected_text_hash: t.hash, replacement_text: t.metin.replace(' aslında', '').replace(' ayrıntılı biçimde', '') }], evidence: [], preserved_facts: [], added_facts: [], reason: 'kısa', limitations: [] } }; }) }; }`;
+const CEV_IYI = `function (g) { return { durum: 'tamam', saglayici: 'gemini', oneriler: g.isler.map(function (j, i) { var t = j.hedefler[0]; return { i: i, oneri: { issue_code: j.kod, proposal_type: 'wording_only', targets: [{ element_id: t.element_id, expected_text_hash: t.hash, replacement_text: t.metin.replace(' aslında', '').replace(' ayrıntılı biçimde', '').replace(' ve hangi işlerin sonraya kaldığını', '') }], evidence: [], preserved_facts: [], added_facts: [], reason: 'kısa', limitations: [] } }; }) }; }`;
 const CEV_SAYI = CEV_IYI.replace(".replace(' ayrıntılı biçimde', '')", ".replace(' ayrıntılı biçimde', ' 3 kez')");
 
 if (!CHROME) console.log('  ATLANDI  C1–C6 (gerçek Chrome): Chrome yok — CHROME_BIN ile yol verin. Bu testler GEÇTİ sayılmadı.');
@@ -162,6 +162,11 @@ else {
     assert.equal(o.t.m, 'tamam'); assert.ok(o.t.yap.length >= 2, JSON.stringify(o.t)); assert.equal(o.t.undo, o.d0.undo + 1, 'tek undo adımı');
     assert.equal(o.d1.tasma, 0); assert.ok(!o.d1.j.includes(' aslında '), 'model önerisi uygulandı');
     assert.equal(o.d2.j, o.d0.j, 'geri al birebir'); assert.equal(o.giden.action, 'toplu_onar'); assert.ok(o.giden.isler.length <= 8);
+  });
+  test('C1b #87 hedefi çözmeyen öneri geri alınır: madde hâlâ 18 sözcükten uzunsa LONG_BULLETS aynı asetatta kalır → iş geri, "çözüldü" sayılmaz', async () => {
+    const CEV_YARIM = CEV_IYI.replace(".replace(' ve hangi işlerin sonraya kaldığını', '')", '');
+    const r = await ac(ink, `R.t = await X.toplu(${CEV_YARIM}); R.d = X.durum();`); const o = r.o || r;
+    assert.ok(o.t.coz >= 1, JSON.stringify(o.t)); assert.ok(o.d.j.includes(' aslında '), 'çözmeyen öneri geri alındı');
   });
   test('C2 model önerisi yeni sayı eklerse istemci denetimi düşürür (sunucu kaçırsa bile); deterministik onarım yine yapılır', async () => {
     const r = await ac(ink, `R.t = await X.toplu(${CEV_SAYI}); R.d = X.durum();`); const o = r.o || r;

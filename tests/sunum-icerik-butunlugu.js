@@ -42,7 +42,7 @@ const arr = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => String(x == null ? '' : x).trim();
 /* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
 const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
-const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
+const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var CH_ILERI = ', '  var chartSVG = ') + cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
 const shape = new Function(cut(ink, '  var shape = function (out, o, title) {', '  /* opts:') + ';return shape;')();
 const ICERIK = Function('return ' + cut(ink, '  var ICERIK = {', '\n  };\n').replace('  var ICERIK = ', '') + '\n}')();
 const QA_ONERI = Function('return ' + cut(ink, '  var QA_ONERI = {', '\n  };\n').replace(/^ {2}var QA_ONERI = /, '') + '\n}')();
@@ -245,7 +245,7 @@ test('C2 (12) kaynak ve iddia kimlikleri (sid/pid/cid) korunur; durum unverified
 test('C3 kurgusal kaynakça notu ve gerçek kaynakça sözleşmesi', () => {
   assert.ok(/kullanıcının verdiği kurgusal verilerdir; kaynaklar yalnız kavram ve formülleri destekler/.test(ink));
   assert.ok(/fictional data you were given; these sources only support the concepts/.test(ink));
-  assert.ok(/if \(bv\.sentetik\) bv\.soyulan = bvSoy\(out, bv\);[^\n]*\n(?:\s*var kg = kgKur\(out, bv\);[^\n]*\n)?(?:\s*if \(typeof tmTamamla === 'function'\) tmTamamla\(out, bv, plotMeta[^\n]*\n)?(?:\s*if \(typeof gpSeritProfil === 'function'\)[^\n]*\n[^\n]*\n)?\s*if \(o\.n > 0\) sayiAyarla\(out, \+o\.n, plotMeta/.test(ink), 'soyma birleştirmeden önce');
+  assert.ok(/if \(bv\.sentetik\) bv\.soyulan = bvSoy\(out, bv\);[^\n]*\n(?:\s*var kg = kgKur\(out, bv\);[^\n]*\n)?(?:\s*if \(typeof tmTamamla === 'function'\) tmTamamla\(out, bv, plotMeta[^\n]*\n)?(?:\s*if \(typeof gpSeritProfil === 'function'\)[^\n]*\n(?:[^\n]*tmTamamla[^\n]*\n)?)?\s*if \(o\.n > 0\) sayiAyarla\(out, \+o\.n, plotMeta/.test(ink), 'soyma birleştirmeden önce');
   assert.ok(/USER DATA/.test(srv), 'sunucu istem kuralı');
 });
 

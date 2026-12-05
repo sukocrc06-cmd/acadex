@@ -175,17 +175,16 @@ else {
     const r = await ac(C2); const o = C2o = r.o || r; assert.ok(o.p, JSON.stringify(r).slice(0, 400));
     assert.ok(o.B.gorselIstek.includes('tablo') && o.B.gorselIstek.includes('surec'), JSON.stringify(o.B));
     assert.ok(o.d0.kod.some((k) => /^REQUESTED_VISUAL_MISSING/.test(k)), o.d0.kod.join(',')); assert.equal(o.dk.j, o.d0.j, 'plan kuru: deste değişmez');
-    assert.ok(o.p.oto.includes('gorsel') && o.p.oto.includes('bol') && o.p.oto.includes('notkoc*') && o.p.oto.includes('bolum*'), JSON.stringify(o.p));
-    assert.equal(o.u.bek, 2, 'eksik bölüm ve koç notu onaysız uygulanmaz'); assert.equal(o.u.geri, 0); assert.equal(o.u.undo, o.d0.undo + 1, 'tek geri al adımı');
+    assert.ok(o.p.oto.includes('gorsel') && o.p.oto.includes('bol') && o.p.oto.includes('notkoc*') && !o.p.oto.some((x) => /^bolum/.test(x)) && o.p.elle.includes('SECTION_DROPPED'), JSON.stringify(o.p));      /* #87: eksik bölüm kaynak pasajı kopyalanarak doldurulmaz, elle kalır */
+    assert.equal(o.u.bek, 1, 'koç notu onaysız uygulanmaz'); assert.equal(o.u.geri, 0); assert.equal(o.u.undo, o.d0.undo + 1, 'tek geri al adımı');
     assert.ok(!o.d1.kod.some((k) => /^REQUESTED_VISUAL_MISSING/.test(k)), 'istenen görsel artık destede: ' + o.d1.kod.join(','));
     const s1 = JSON.parse(o.d1.j); assert.ok(s1[1].els.some((e) => e.type === 'table'), 'Kavramlar tabloya döndü'); assert.equal(s1[2].v, 12, 'süreç numaralı akış');
     assert.ok(s1.some((s) => /Riskler \(devam\)/.test(JSON.stringify(s.els))), 'yoğun asetat bölündü'); assert.ok(!o.d1.kod.includes('SLIDE_COUNT_UNDER@-'), o.d1.kod.join(','));
     assert.ok(!/Koç notu/.test(s1[3].notes) && o.d1.kod.includes('NOTES_ECHO@4'), 'koç notu seçilmeden yazılmaz');
     assert.ok(o.d0.kod.includes('LOW_CONTRAST@8') && o.p.oto.includes('gorunum'), 'düşük kontrast bulundu ve eylemi var'); assert.ok(!o.d1.kod.some((k) => /^LOW_CONTRAST/.test(k)), 'kontrast düzeldi: ' + o.d1.kod.join(',') + ' yap: ' + JSON.stringify(o.u));
     const s2 = JSON.parse(o.d2.j); assert.ok(/Koç notu/.test(s2[3].notes), 'seçilince yineleyen not koç notu oldu'); assert.ok(o.d0.kod.includes('NOTES_ECHO@4') && !o.d2.kod.includes('NOTES_ECHO@4'));
-    const yb = s2.find((s) => /Sınırlılıklar/.test(JSON.stringify(s.els))); assert.ok(yb, 'seçilen bölüm eklendi'); assert.ok(/örneklemin yalnız üç ili kapsaması vardır\. \[1\]/.test(JSON.stringify(yb.els)), 'birebir kaynak cümlesi + atıf');
-    assert.equal(s2[s2.length - 1].lay, 'refs', 'kaynakçadan önce'); assert.ok(!o.d2.kod.some((k) => /^SECTION_DROPPED/.test(k)), JSON.stringify(o.d2.sd) + ' önce: ' + JSON.stringify(o.d0.sd));
-    assert.equal(o.d3.j, o.d1.j, 'ikinci geri al yalnız bölümü'); assert.equal(o.d4.j, o.d0.j, 'ilk geri al hepsini döndürür');
+    assert.ok(!s2.some((s) => /örneklemin yalnız üç ili kapsaması vardır/.test(JSON.stringify(s.els))), '#87: kaynak pasajı asetat metnine kopyalanmaz'); assert.ok(o.d2.kod.some((k) => /^SECTION_DROPPED/.test(k)), 'eksik bölüm elle kalır');
+    assert.equal(o.d3.j, o.d1.j, 'ikinci geri al yalnız koç notunu'); assert.equal(o.d4.j, o.d0.j, 'ilk geri al hepsini döndürür');
   });
   test('C3 mutasyon: görsel eylemi kaldırılırsa REQUESTED_VISUAL_MISSING elle kalır (C2 yakalar)', async () => {
     const m = degis(ink, "        else if (x.code === 'REQUESTED_VISUAL_MISSING') p = imGorsel(d, x);      /* #85-T */\n", '');

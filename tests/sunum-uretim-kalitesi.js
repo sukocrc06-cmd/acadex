@@ -42,7 +42,7 @@ const F = loadFromSource(SRV_PATH, ['SAYI_RE', 'numTokens', 'pctOf', 'sigNums', 
 /* ---------- istemci dilimleri ---------- */
 const arr = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => String(x == null ? '' : x).trim();
-const FR = cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:');
+const FR = cut(ink, '  var CH_ILERI = ', '  var chartSVG = ') + cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:');
 /* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
 const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
 const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', FR + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
@@ -107,7 +107,7 @@ test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) ayn�
   /* #72: üç deneme tek `bas` başlığını paylaşır (en çok iki yazım isteği; 413'te küçülür, 429'da durur) */
   assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 1);
   assert.equal((srv.match(/sys, bas \+ srcBlock\(/g) || []).length, 3);
-  assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), (?:"openai\/gpt-oss-20b", )?600(?:, \d+)?\)/);      /* #85: yardim() (Groq, yoksa Gemini) */
+  assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), (?:"openai\/gpt-oss-20b", )?(?:600|1200)(?:, \d+)?\)/);      /* #85: yardim() (Groq, yoksa Gemini); #87: 1200 (akıl yürütme JSON’u kesiyordu) */
 });
 test('A5 anlatı: açık seçim önce, sonra yalnız işaretle hipotez/neden, yoksa eski varsayılan; eski dört kurgu yerinde', () => {
   assert.match(srv, /const story = STORY\[String\(body\?\.story \|\| ""\)\] \|\| STORY\[urStoryAuto\(topic, niyet\.talimat\)\] \|\| "Story arc: introduction \(why it matters\) → body → conclusion with key takeaways\.";/);
@@ -290,7 +290,7 @@ test('E7 yalnız info: durum/puan değişmez, deste değişmez; kodlar ICERIK ve
   assert.ok(r.bulgu.some((z) => z.code === 'GENERIC_TITLE') && r.bulgu.some((z) => z.code === 'FILLER_TEXT'));
   assert.equal(r.durum, 'passed'); assert.deepEqual(d, once, 'qaKalite metne dokunmaz');
   KOD.forEach((k) => { assert.equal(ICERIK[k][0], 'info', k); assert.ok(ICERIK[k][1] && ICERIK[k][2], k); assert.ok(QA_ONERI[k] && QA_ONERI[k][0] && QA_ONERI[k][1], 'öneri yok: ' + k); });
-  ['ON_ASETAT', 'ON_IDDIA', 'ON_MODELE'].forEach((n) => { const s = ink.match(new RegExp('  var ' + n + ' = \\{[^\\n]+'))[0]; KOD.forEach((k) => assert.ok(!s.includes(k + ':'), n + ' içinde ' + k)); });
+  ['ON_ASETAT', 'ON_IDDIA', 'ON_MODELE'].forEach((n) => { const s = ink.match(new RegExp('  var ' + n + ' = \\{[^\\n]+'))[0]; KOD.forEach((k) => assert.ok(!s.includes(k + ':') || (n !== 'ON_IDDIA' && /^(GENERIC_TITLE|FILLER_TEXT)$/.test(k)), n + ' içinde ' + k)); });      /* #87: zayıf başlık/dolgu metin model onarım ailesinde (önizleme + onay); bulgu yine yalnız info */
   assert.match(QI, /\n {4}qaKalite\(d, out\.bulgu\);/);
 });
 
