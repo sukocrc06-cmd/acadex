@@ -2645,7 +2645,7 @@ html.kz-uzay .ku-bulutlar::after{background:radial-gradient(circle at 50% 50%,#2
 @media print{.kz-tuval,.kz-ast-yer{display:none!important}html.kz-uzay body{background:#fff!important}}
 
 /* ---------- 3B galaksi (kids-uzay3d.mjs): tuval haritanın yerinde, düğmeler gezegenlerin üstünde ---------- */
-.ka-harita.kz3-bekle,.ka-harita.kz3-acik{isolation:isolate;z-index:0;width:100%;max-width:none;height:clamp(440px,calc(100vh - 150px),900px);height:clamp(440px,calc(100svh - 150px),900px);margin:10px 0 0;padding:0;overflow:hidden}
+.ka-harita.kz3-bekle,.ka-harita.kz3-acik{isolation:isolate;z-index:0;width:100%;max-width:none;height:clamp(440px,calc(100vh - 150px),900px);height:clamp(440px,calc(100svh - 150px),900px);height:clamp(440px,calc(100dvh - 150px),900px);margin:10px 0 0;padding:0;overflow:hidden}
 .ka-harita.kz3-bekle .ka-adalar,.ka-harita.kz3-bekle .ka-takimada{visibility:hidden}
 .kz3{position:absolute;inset:0}
 .kz3-tuval{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -2687,8 +2687,9 @@ html.kz-uzay .ka-dock-bosluk{height:calc(76px + env(safe-area-inset-bottom,0px))
   html.kz-uzay .ka-dock-b b{font-size:11px}
   html.kz-uzay .ka-dock-bosluk{height:calc(70px + env(safe-area-inset-bottom,0px))}
 }
-/* 3B harita: ince çubuk sayesinde ekranın altına kadar uzanır */
-html.kz-uzay .ka-harita.kz3-bekle,html.kz-uzay .ka-harita.kz3-acik{height:clamp(440px,calc(100vh - 120px),960px);height:clamp(440px,calc(100svh - 120px),960px)}
+/* 3B harita: ince çubuk sayesinde ekranın altına kadar uzanır. dvh: svh iPad Safari'de sekme çubuğu gizliyken de
+   onu açık sayar, harita ~130 px kısa kalıp altında boş şerit bırakıyordu (06.12) */
+html.kz-uzay .ka-harita.kz3-bekle,html.kz-uzay .ka-harita.kz3-acik{height:clamp(440px,calc(100vh - 120px),960px);height:clamp(440px,calc(100svh - 120px),960px);height:clamp(440px,calc(100dvh - 120px),960px)}
 
 /* ---------- astronot arkadaşlar: haritada süzülür; dokununca el sallar, takla atar, zıplar ---------- */
 .kz-dostlar{position:absolute;inset:0;overflow:hidden;pointer-events:none}
