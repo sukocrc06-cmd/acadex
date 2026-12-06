@@ -115,17 +115,18 @@ test('cevap ayrıştırma ve Türkçe sayı biçimi', () => {
   assert.equal(IST.nf(1234.5, 1), '1.234,5'); assert.equal(IST.nf(0.3944, 4), '0,3944'); assert.equal(IST.nf(0.25, 3, false), '0,250'); assert.equal(IST.nf(-0.5, 1), '−0,5');
 });
 
-test('hub: panel düğmeleri, açılış anahtarı, liman, Acadia; ağ isteği yok', () => {
+test('hub: kenar çubuğu açar, açılış anahtarı, Acadia; ağ isteği yok', () => {
   const html = read('dashboard.html'), fin = read('js/acadex-finans.js'), aca = read('js/acadex-medlab-acadia.js'), idx = read('labs/istat/index.html');
-  const keys = [...html.matchAll(/<button[^>]*data-finans-open="(istat-[a-z0-9]+)"[^>]*>/g)];
-  assert.deepEqual(keys.map((m) => m[1]).sort(), ['istat-yol'].concat(IST.H.map((h) => 'istat-' + h.id)).sort(), 'panelde 27 hafta + ders yolu');
-  assert.ok(keys.every((m) => /data-lm-skip/.test(m[0])));
-  assert.match(fin, /labOf\(k\) === 'istat'\) \{ var u = k\.slice\(6\); return IST\[u\] \? \{ lab: 'istat', tab: u, src: 'labs\/istat\/index\.html'/);
+  /* 06.12.2026: Finans paneli kaldırıldı; ders yolu kenar çubuğundaki İstatistik düğmesinden açılır */
+  assert.match(html, /id="side-istatistik"><a href="#istatistik" onclick="if\(window\.axIstatAc\)\{window\.axIstatAc\(\);return false;\}"/);
+  assert.match(fin, /window\.axIstatAc = function \(\) \{ open\('istat-yol'\); \};/);
+  assert.match(fin, /return IST\[u\] \? \{ lab: 'istat', tab: u, src: 'labs\/istat\/index\.html'/);
   const IKEYS = Object.keys(new Function(fin.slice(fin.indexOf('var IST = '), fin.indexOf(';', fin.indexOf('var IST = '))) + '; return IST;')());
   assert.deepEqual(IKEYS.sort(), ['yol'].concat(IST.H.map((h) => h.id)).sort());
   assert.match(aca, /istat: 'Acadex İstatistik'/); assert.match(aca, /lab === 'istat' \?/);
   assert.match(idx, /axf-embed/); FILES.forEach((f) => assert.match(idx, new RegExp('<script src="' + f.replace('.', '\\.') + '"></script>')));
-  assert.match(html, /<section class="axf-ist land" aria-labelledby="axf-ist-t">[\s\S]*<p class="axf-cite mono">/);
+  assert.match(html, /<div class="axm-run axf-run" data-finans-run=""[\s\S]*?data-finans-title="">Acadex İstatistik<\/h2>/);
+  assert.doesNotMatch(html, /data-finans-open="(?!istat-)/, 'Finans / şirket / kule düğmesi kalmadı');
   assert.doesNotMatch(html + fin, /labs\/istatistik\//, 'eski gözlemevine bağlantı kalmadı');
   FILES.forEach((f) => assert.doesNotMatch(read('labs/istat/' + f), /fetch\(|XMLHttpRequest|supabase|localStorage\.clear/, f));
   assert.match(read('labs/istat/ist-core.js'), /m\.src = 'axlab'; m\.lab = 'istat'/);

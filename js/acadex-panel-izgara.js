@@ -91,7 +91,6 @@
     { id: 'acadia', g: 'calis', d: 'yapay zekâ çalışma asistanın' },
     { id: 'studylab', g: 'lab', d: 'etkileşimli laboratuvarlar' },
     { id: 'medlab', g: 'lab', d: 'eğitim hastanesi ve vakalar' },
-    { id: 'finans', g: 'lab', d: 'şirket ve finans laboratuvarı' },
     { id: 'docs', g: 'belge', d: 'yükle, özetle, kartlaştır' },
     { id: 'feed', g: 'belge', d: 'bölümünün paylaştıkları' },
     { id: 'acadexsunum', g: 'belge', d: 'belgeden sunum hazırla' },

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acadex Finans 2.0 · finansal kariyer simülasyonu</title>
+<meta name="description" content="Bankacılık, şirket ve holding süreçlerini sentetik verilerle uygulamalı deneyimle.">
+<meta name="theme-color" content="#0D1838">
+<script>/* hub köprüsü: Acadex paneli içinde (?hub=1) */if(window.parent!==window&&/[?&]hub=1(&|$)/.test(location.search))document.documentElement.classList.add('f2-embed')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="finans.css">
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+<div class="uyg">
+<aside class="ray" aria-label="Acadex Finans gezinme">
+<a class="logo" href="#ev" aria-label="Acadex Finans ana sayfa"><span class="logo-m" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="10" fill="#0D1838"/><path d="M10 28 L20 10 L30 28" fill="none" stroke="#F2C230" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 22 H26" stroke="#7FB4E8" stroke-width="3"/></svg></span><span><b>Acadex Finans</b><small>finansal kariyer simülasyonu</small></span></a>
+<nav class="nav">
+<a href="#ev" data-nav="ev"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Ana sayfa</span></a>
+<a href="#dunyalar" data-nav="dunyalar"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg><span>İş dünyaları</span></a>
+<a href="#uzman" data-nav="uzman"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>Uzmanlık lab'ları</span></a>
+<a href="#kariyer" data-nav="kariyer"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span>Kariyer merkezi</span></a>
+<a href="#portfoy" data-nav="portfoy"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5h6v2M3.5 12.5h17"/></svg><span>Portföyüm</span></a>
+<a href="#akademik" data-nav="akademik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2 2 0 0 1 6 4h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 20V5.5M8 8h7"/></svg><span>Akademik finans</span></a>
+</nav>
+<button type="button" class="ray-acadia" data-acadia><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.4 9l5.6.6-4.2 3.8 1.2 5.6L12 16.2 7 19l1.2-5.6L4 9.6 9.6 9z"/></svg><span><b>Acadia Finance</b><small>bağlama göre mentor</small></span></button>
+<p class="ray-not">Sentetik veriyle eğitim simülasyonu. Gerçek işlem yapılmaz.</p>
+</aside>
+<main id="ana" tabindex="-1"></main>
+</div>
+<aside id="acadia" class="acadia" hidden role="dialog" aria-modal="true" aria-label="Acadia Finance">
+<div class="ac-kut"><div class="ac-bas"><b class="disp">Acadia Finance</b><button type="button" class="ikon-btn" data-acadia-kapa aria-label="Kapat"><svg class="ik" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="acadia-ic"></div></div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="motor/para.js"></script>
+<script src="motor/hesap.js"></script>
+<script src="motor/muhasebe.js"></script>
+<script src="motor/oturum.js"></script>
+<script src="veri/katalog.js"></script>
+<script src="senaryo/kredi.js"></script>
+<script src="senaryo/nakit.js"></script>
+<script src="senaryo/ithalat.js"></script>
+<script src="ui/kit.js"></script>
+<script src="ui/kabuk.js"></script>
+<script src="ui/oyna.js"></script>
+<script src="ui/ekran-kredi.js"></script>
+<script src="ui/ekran-nakit.js"></script>
+<script src="ui/ekran-ithalat.js"></script>
+<script>AXF.kabuk.baslat();</script>
+</body>
+</html>
