@@ -68,8 +68,8 @@
   DN.core = { V: V, $: $, $$: $$, X: X, ls: ls, toast: toast, live: live, RM: RM, karne: karne, mine: mine, mineDer: mineDer, shuffle: shuffle, harf: harf, kaydet: kaydet, ilerleme: ilerleme, modulYuzde: modulYuzde, seviye: function () { return seviye; } };
 
   /* ---------------- sekmeler ---------------- */
-  var TABS = ['klinik', 'anatomi', 'asistan', 'vaka', 'tedavi', 'radyo', 'dus', 'kutuphane'];
-  var NAMES = { klinik: 'Klinik odası', anatomi: 'Diş anatomisi ve odontogram', asistan: 'Asistan istasyonu', vaka: 'Vaka ve prosedür', tedavi: '3B tedavi ve Klinik günü', radyo: 'Radyoloji', dus: 'DUS ve sınav', kutuphane: 'Kütüphane' };
+  var TABS = ['klinik', 'anatomi', 'asistan', 'vaka', 'tedavi', 'beceri', 'radyo', 'dus', 'kutuphane'];
+  var NAMES = { klinik: 'Klinik odası', anatomi: 'Diş anatomisi ve odontogram', asistan: 'Asistan istasyonu', vaka: 'Vaka ve prosedür', tedavi: '3B tedavi ve Klinik günü', beceri: 'Beceri istasyonu (oklüzyon, çürük filmi, anestezi, detartraj, ortodonti)', radyo: 'Radyoloji', dus: 'DUS ve sınav', kutuphane: 'Kütüphane' };
   var tab = null, inited = {};
   /* alt: modül içi bölüm (ör. 'asistan:steril'); hash ile derin bağlantı (#asistan/steril) */
   var setTab = function (k, alt) {
