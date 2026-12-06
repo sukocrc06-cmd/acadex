@@ -1100,7 +1100,12 @@ test('DÜZEN MENÜSÜ + CANLI DESTE 25.11 (E-Commerce) — dönüştürücü, ed
   assert.deepEqual(M.donustur('chart', ['Solar: 2,778 TWh', 'Wind: 2,304 TWh']), { type: 'bar', labels: ['Solar (TWh)', 'Wind (TWh)'], data: [2778, 2304] });
   assert.equal(M.donustur('chart', ['Only words here', 'And here']), null);
   assert.deepEqual(M.donustur('table', ['Return simplicity: portals raise trust', 'Price clarity: hidden costs deter checkout', 'Speed matters']), { headers: ['Item', 'Detail'], rows: [['Return simplicity', 'portals raise trust'], ['Price clarity', 'hidden costs deter checkout'], ['', 'Speed matters']] });
-  assert.deepEqual(M.donustur('table', ['First point', 'Second point']).headers, ['#', 'Detail']);
+  /* #91 §4 (davranış değişikliği, gerekçeli): önceki doğrulama `['#', 'Detail']` başlıklı tabloyu bekliyordu. Bu, canlı v90 Güneş 7. asetatındaki kusurun
+     kendisidir ("# | Ayrıntı": sıra numarası + cümle, karşılaştırılabilir sütun yok). Yapısı olmayan maddelerden tablo kurulmaz (null → menü nedenini söyler);
+     karşı örnek: "değer — etiket" maddeleri gerçek iki sütundur ve tablo olur, "Ad: açıklama" yolu değişmedi (üstteki satır). */
+  assert.equal(M.donustur('table', ['First point', 'Second point']), null);
+  assert.deepEqual(M.donustur('table', ['%15–22 — Panel efficiency', '5–10 years — Payback period']), { headers: ['Indicator', 'Value'], rows: [['Panel efficiency', '%15–22'], ['Payback period', '5–10 years']] });
+  assert.equal(M.duzenOlur({ k: 'list', b: ['First point', 'Second point'] }, M.duzenOf('table')).ok, false, 'menü sahte tabloyu kurmaz, nedenini söyler');
   // menüde neden yazılır, kilit yalnız dönüştürülemezse
   assert.equal(M.duzenOlur({ k: 'list', b: ['a 12%', 'b 30%'] }, M.duzenOf('chart')).ok, true);
   assert.deepEqual(M.duzenOlur({ k: 'list', b: ['no numbers', 'still none'] }, M.duzenOf('chart')), { ok: false, neden: 'maddelerde aynı birimden en az iki sayı yok' });
@@ -1111,7 +1116,7 @@ test('DÜZEN MENÜSÜ + CANLI DESTE 25.11 (E-Commerce) — dönüştürücü, ed
   // editör ve şerit aynı listeyi kullanır; diyagram verisi yoksa süreç akışı; zorunlu çeşit basımda korunur
   assert.match(ink, /laysEl\.innerHTML = DUZENLER\.map\(/);
   assert.match(ink, /if \(!c\.data && k === 'diagram'\) \{ k = 'list'; v = 12;/);
-  assert.match(ink, /cx\.v = s\.vz && kind === 'list' \? s\.vz : vSec\(s, kind\); cx\.zorla = !!s\.vz;/);
+  assert.match(ink, /cx\.v = s\.vz && kind === 'list' \? s\.vz : vSec\(s, kind, kind === 'list' && !tmSirali\(arr\(s\.b\)\)\); cx\.zorla = !!s\.vz;/);
   assert.match(ink, /var zr = c && c\.zorla; if \(!kisa\(b, zr \? 2 : 3, zr \? 5 : 4, 140\) \|\| \(!zr && !SUREC\.test/);
   assert.doesNotMatch(ink, /data-st-k=""/, 'şeritte eski <select> kaldı');
   assert.match(ink, /aria-haspopup="listbox" aria-expanded="false"/);

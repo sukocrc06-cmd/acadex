@@ -1,0 +1,390 @@
+{
+ "_not": "#91 fixture: asetat metinleri canlı v90 Medical Screening destesinin (06.12.2026, EN) PPTX çıktısından birebir; 6. asetat canlıda numaralı \"değer — etiket\" listesi olarak basıldı (KPI listeye inmişti), burada sunucunun o hâliyle. Tür/tasarım ve kaynak parçaları çıktıdan geri kuruldu; taklittir.",
+ "konu": "Interpreting medical screening results",
+ "dil": "en",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Interpreting Medical Screening Results",
+  "cover_image": {
+   "q": "doctor reviewing test results",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 4,
+   "web": 6,
+   "wiki": 0,
+   "surum": 91
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Sensitivity, Specificity, and Predictive Values of Diagnostic and Screening Tests",
+    "url": "https://www.medschool.lsuhsc.edu/medical_education/graduate/screening",
+    "site": "medschool.lsuhsc.edu",
+    "date": "n.d.",
+    "apa": "medschool.lsuhsc.edu. (n.d.). Sensitivity, Specificity, and Predictive Values of Diagnostic and Screening Tests. https://www.medschool.lsuhsc.edu/medical_education/graduate/screening",
+    "parca": [
+     {
+      "metin": "Primary prevention reduces risk through behavioral change, prophylaxis, or alteration of environmental risk factors. Secondary prevention is early detection of disease in subclinical stages. Sensitivity is the probability that a test will be positive in a patient with disease. Specificity is the probability that a test will be negative in a patient without disease.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8156826",
+    "site": "pmc.ncbi.nlm.nih.gov",
+    "date": "2021",
+    "apa": "pmc.ncbi.nlm.nih.gov. (2021). Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value. https://pmc.ncbi.nlm.nih.gov/articles/PMC8156826",
+    "parca": [
+     {
+      "metin": "For a PSA density cutoff the negative predictive value was 96% and the sensitivity in prostate biopsy evaluation was 98%, while the positive predictive value was 26%. Sensitivity and specificity are inversely related.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Statistical aspects of screening tests, including knowledge of and ability to calculate sensitivity, specificity, positive and negative predictive values",
+    "url": "https://www.healthknowledge.org.uk/public-health-textbook/disease-causation-diagnostic/2c-diagnosis-screening/statistical-aspects-screening",
+    "site": "healthknowledge.org.uk",
+    "date": "n.d.",
+    "apa": "healthknowledge.org.uk. (n.d.). Statistical aspects of screening tests, including knowledge of and ability to calculate sensitivity, specificity, positive and negative predictive values. https://www.healthknowledge.org.uk/public-health-textbook/disease-causation-diagnostic/2c-diagnosis-screening/statistical-aspects-screening",
+    "parca": [
+     {
+      "metin": "In a blood donor pool with low prevalence the positive predictive value is 50% and the negative predictive value 99.999%. Among intravenous drug users with high prevalence the positive predictive value is 99%. At a prevalence of 15% the positive predictive value is 77%.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Factsheet: Understanding the Accuracy of Diagnostic and Serology Tests: Sensitivity and Specificity",
+    "url": "https://centerforhealthsecurity.org/sites/default/files/2022-11/factsheet-sensitivity-specificity.pdf",
+    "site": "centerforhealthsecurity.org",
+    "date": "2022",
+    "apa": "centerforhealthsecurity.org. (2022). Factsheet: Understanding the Accuracy of Diagnostic and Serology Tests: Sensitivity and Specificity. https://centerforhealthsecurity.org/sites/default/files/2022-11/factsheet-sensitivity-specificity.pdf",
+    "parca": [
+     {
+      "metin": "False negatives misclassify diseased subjects as healthy. False positives cause distress and unnecessary workups.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "Understanding Medical Tests and Test Results",
+    "url": "https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making/understanding-medical-tests-and-test-results",
+    "site": "merckmanuals.com",
+    "date": "n.d.",
+    "apa": "merckmanuals.com. (n.d.). Understanding Medical Tests and Test Results. https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making/understanding-medical-tests-and-test-results",
+    "parca": [
+     {
+      "metin": "In HIV screening at 1% prevalence a test with sensitivity of 99.9% still yields false positives.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "Screening tests: a review with examples",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4389712",
+    "site": "pmc.ncbi.nlm.nih.gov",
+    "date": "2014",
+    "apa": "pmc.ncbi.nlm.nih.gov. (2014). Screening tests: a review with examples. https://pmc.ncbi.nlm.nih.gov/articles/PMC4389712",
+    "parca": [
+     {
+      "metin": "Inter-observer variation; gold standard; ROC curve; cutoff selection.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Foundations and Context of Medical Screening Tests",
+    "kind": "list",
+    "bullets": [
+     "Primary prevention: Reduction of risk achieved through behavioral change, prophylaxis, or alteration of environmental risk factors.",
+     "Secondary prevention: Early detection of disease in subclinical stages utilizing screening tests and periodic health examinations.",
+     "Screening objectives: Use of laboratory testing on asymptomatic persons to detect diseases with reducible morbidity.",
+     "Test characteristics: Suitable screening tests require low cost, low risk, high patient acceptability, and high sensitivity."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "context",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Sensitivity and Specificity as Intrinsic Measures",
+    "kind": "list",
+    "bullets": [
+     "Sensitivity definition: The probability that a test will be positive in a patient with disease, representing the true positive rate.",
+     "Specificity definition: The probability that a test will be negative in a patient without disease, representing the true negative rate.",
+     "Intrinsic stability: Sensitivity and specificity are intrinsic characteristics of a test and do not change regardless of the tested population.",
+     "Inverse relationship: Sensitivity and specificity are inversely related, wherein increasing one threshold generally decreases the other."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "icons",
+    "rol": "definition",
+    "plan": {
+     "id": "p2",
+     "amac": "definition",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "icons"
+    }
+   },
+   {
+    "title": "Consequences of False Positives and Negatives",
+    "kind": "list",
+    "bullets": [
+     "False negative impact: Misclassifies diseased subjects as healthy, delaying diagnosis and increasing morbidity and mortality risks.",
+     "False positive impact: Misclassifies healthy individuals, causing psychological distress and unnecessary invasive diagnostic workups.",
+     "Testing errors: Imperfect screening tests produce both false results, demonstrating that sensitivity and specificity alone are insufficient.",
+     "Error trade-offs: Adjusting test thresholds directly alters the balance between false positive and false negative error rates."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4,
+     6
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p3",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Positive Predictive Value in Screening Populations",
+    "kind": "list",
+    "bullets": [
+     "77% — Positive Predictive Value at 15% Prevalence",
+     "26% — PPV in Prostate Biopsy Evaluation",
+     "50% — PPV in Low-Prevalence Blood Donor Pool",
+     "99% — PPV in High-Prevalence Intravenous Drug Users"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [
+     1
+    ],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence",
+    "why": {
+     "1": "The cited passage gives this value for another source."
+    },
+    "plan": {
+     "id": "p4",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "list",
+     "tasarim": "kpi",
+     "neden": "dogrulanmis_sayi_yok"
+    }
+   },
+   {
+    "title": "Negative Predictive Value and Disease Prevalence",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "96%",
+      "label": "Negative Predictive Value for PSA Density Cutoff",
+      "ok": true
+     },
+     {
+      "value": "99.9%",
+      "label": "Sensitivity in HIV Screening at 1% Prevalence",
+      "ok": true
+     },
+     {
+      "value": "99.999%",
+      "label": "NPV in Blood Donor Pool Evaluation",
+      "ok": true
+     },
+     {
+      "value": "98%",
+      "label": "Sensitivity in Prostate Biopsy Evaluation",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     5
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence",
+    "plan": {
+     "id": "p5",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "kpi"
+    }
+   },
+   {
+    "title": "Risk Communication Strategies in Clinical Practice",
+    "kind": "list",
+    "bullets": [
+     "Informed consent: Information regarding the possibility of false positive results and subsequent actions should be provided prior to screening.",
+     "Pre-test probability: Clinicians must integrate prior probability and Bayes theorem when discussing individual patient risks.",
+     "Result framing: Clear communication of predictive values helps patients understand the real implications of positive and negative tests.",
+     "Mitigating harms: Knowledge of expected disease prevalence assists in mitigating potential psychological and economic screening harms."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "icons",
+    "rol": "recommendation",
+    "plan": {
+     "id": "p6",
+     "amac": "recommendation",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "icons"
+    }
+   },
+   {
+    "title": "Methodological Limitations and Cutoff Optimization",
+    "kind": "two",
+    "bullets": [
+     "Cutoff selection: Establishing test thresholds balances sensitivity and specificity trade-offs across continuous diagnostic variables.",
+     "ROC curve analysis: Graphical displays evaluate test accuracy by plotting true positive rates against false positive rates.",
+     "Inter-observer variation: Reader interpretation differences can cause reported sensitivity and specificity metrics to vary.",
+     "Gold standard dependence: Assessing test performance accurately requires reliable reference standards to verify true disease status."
+    ],
+    "stats": [],
+    "heads": [
+     "Analytical Methods",
+     "Methodological Limits"
+    ],
+    "split": 2,
+    "src": [
+     2,
+     3,
+     6
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "critique",
+    "plan": {
+     "id": "p7",
+     "amac": "critique",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Key Takeaways on Interpreting Medical Screening",
+    "kind": "list",
+    "bullets": [
+     "Sensitivity and specificity remain stable intrinsic test characteristics, whereas predictive values depend directly on disease prevalence.",
+     "Positive and negative predictive values provide accurate individual probabilities by combining test accuracy with pre-test prevalence.",
+     "Clear risk communication and informed consent mitigate psychological and clinical harms stemming from false positive test results."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "This slide explains the point with one detail from the sources and leads to the next topic of the talk in a natural way for the audience.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "takeaway",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ }
+}

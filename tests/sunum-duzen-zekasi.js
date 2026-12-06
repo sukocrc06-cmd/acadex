@@ -307,7 +307,7 @@ test('C6 kural 1–6, vTur, VSIRA/VARY/LAILE ve newSlide girişi kaynakta korunu
 
 test('C7 basım döngüsü: yedek devri, bellek düzeltmesi ve sığdırma printDeck\'te; vSay her basımda yeni', () => {
   const pd = cut('  var printDeck = function (mode, kalanBos) {', '\n  };\n');
-  assert.match(pd, /var vSay = \{\}, vSec = function \(s, kind\) \{ vSay\.yedek = null; vSay\.tani = null;/);
+  assert.match(pd, /var vSay = \{\}, vSec = function \(s, kind, surecYok\) \{ vSay\.yedek = null; vSay\.tani = null;/);
   assert.match(pd, /cx\.yedek = s\.vz && kind === 'list' \? null : vSay\.yedek; vSay\.yedek = null;/);
   assert.match(pd, /var sl = newSlide\(kind, s\.t\.trim\(\), s\.b, cx\); if \(s\.notes\) sl\.notes = s\.notes;\n      DZ\.duzelt\(kind, sl\.v \|\| 0, !!\(s\.vz && kind === 'list'\)\);/);
   assert.match(pd, /var fitted = 0; made\.forEach\(function \(sl\) \{ fitted \+= fitSlide\(sl\); \}\);/);

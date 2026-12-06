@@ -274,7 +274,7 @@ test('B1b gerçek sıralamada (kırıcılarla) 6 canlı-benzeri süreç/risk des
   const ADIM = [['Veri toplama adımları', ['Adım 1: Kaynakları belirle', 'Adım 2: Örneklemi seç', 'Adım 3: Anketi uygula']], ['Analysis steps', ['Step 1: Clean the data', 'Step 2: Fit the model', 'Step 3: Test the result']], ['Raporlama adımları', ['Adım 1: Taslağı yaz', 'Adım 2: Geri bildirim al', 'Adım 3: Yayımla']], ['Follow-up steps', ['Step 1: Measure impact', 'Step 2: Record lessons', 'Step 3: Update the plan']]];
   [RISK, ADIM].forEach((B) => { const a = dzSeri(ink, B), m = dzSeri(BEKCISIZ(ink), B), b = dzSeri(ink, B);
     assert.deepEqual(a.map((x) => x.v), m.map((x) => x.v)); assert.deepEqual(a, b, 'aynı girdi aynı sonuç'); assert.ok(!ucluVar(a), a.map((x) => x.g).join(' ')); });
-  assert.ok(ink.includes("cx.v = s.vz && kind === 'list' ? s.vz : vSec(s, kind);"), 'elle seçim seçiciye gitmez');
+  assert.ok(ink.includes("cx.v = s.vz && kind === 'list' ? s.vz : vSec(s, kind, kind === 'list' && !tmSirali(arr(s.b)));"), 'elle seçim seçiciye gitmez');
 });
 const { CHROME, duzenek } = require('./_capraz-duzenek.js');
 if (!CHROME) console.log('  ATLANDI  B2–B3 (gerçek Chrome): Chrome yok. Bu testler GEÇTİ sayılmadı.');

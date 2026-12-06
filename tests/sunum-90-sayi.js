@@ -240,7 +240,7 @@ test('B6 denetim (06.12): dönem önekindeki yıl sayıdır (Post-2008, Pre-2020
   assert.deepEqual(P.sayiDiz('covid-19 sonrası 12').map((x) => x.ham || x), P.sayiDiz('COVID-19 sonrası 12').map((x) => x.ham || x));
   assert.deepEqual(C.sayiCoz('il-6 düzeyi'), []); assert.deepEqual(C.sayiCoz('sars-cov-2 varyantı'), []);
   ['top-10 firmalar', 'under-18 users', 'yaş-65 üstü'].forEach((t) => assert.ok(C.sayiCoz(t).length === 1, 'sayı kalır: ' + t));
-  assert.equal(karar(C, '10 firma 2023 yılında %40 pay aldı.', ['2023 yılında top-10 firma %40 pay aldı.']), 'supported eslesti');
+  assert.notEqual(karar(C, '10 firma 2023 yılında %40 pay aldı.', ['2023 yılında top-10 firma %40 pay aldı.']).split(' ')[0], 'supported', 'ilk 10 ile belirsiz 10 firma aynı kapsam değildir');
 });
 test('B7 denetim (06.12): kimlik rakamı kimliğe girer: GPT-4 ↔ GPT-3.5, Web 3.0 ↔ Web 2.0, Industry 4.0 ↔ 5.0, IL-6 ↔ IL-8, SARS-CoV-2 ↔ SARS-CoV-1 desteklenmez; birebir aynısı desteklenir (TR/EN); mutasyon', () => {
   const ayni = [['In 2023, GPT-4 scored 86% on MMLU.', 'In 2023, GPT-4 scored 86% on MMLU.'], ['GPT-3.5 modeli 2023 yılında %70 doğruluk elde etti.', '2023 yılında GPT-3.5 modeli %70 doğruluk elde etti.'],
