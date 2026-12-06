@@ -49,6 +49,8 @@
 
   var open = function (k) {
     var L = LABS[k]; if (!L) return false;
+    /* paket sistemi (js/acadex-paketler.js): lab sahip olunmayan bir pakette ise vitrin açılır, lab açılmaz */
+    if (window.acadexPaket && !window.acadexPaket.labAcik(k)) return false;
     cur = k; titleEl.textContent = L.t; frame.title = L.t; newTab.href = L.src;
     /* ?medlab=1: lab kendi Acadia'sını gizler, sitenin Acadia'sıyla köprü kurar (js/acadex-medlab-acadia.js); yeni sekme köprüsüz açılır */
     var fsrc = L.src + '?medlab=1';

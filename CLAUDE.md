@@ -24,6 +24,7 @@
 
 | Ne | Nerede |
 |---|---|
+| **Paket sistemi** (06.12.2026; çekirdek herkese, alan paketleri: Mimarlık/Hukuk/Mühendislik/Sağlık/Tıp/Medica eklentisi/Full Sağlık/Finans; menüde `.pk-kilit`, vitrin `.pk-vitrin`, Paketlerim `#side-paketlerim`, Acadia şeridi `#acadia-paket`, landing `#alan-paketleri`) | tek kaynak `js/acadex-paketler.js` → `KATALOG` (landing da bu dosyayı yükler); SQL `supabase/migrations/20261206_paketler.sql` (`package_catalog`/`package_prices`/`user_packages`, RPC `acadex_paketlerim`, yönetici `acadex_paket_ver`/`acadex_paket_al`, ayar `site_settings.paket_sistemi` {enabled, kesim, deneme_gun}). Kilit yalnız `enabled=true` iken; kesimden önceki hesaplar ve yönetici her şey, yeni hesap 7 gün deneme. MedLab kapısı `js/acadex-medlab.js` → `open()` başında `acadexPaket.labAcik(k)`. Acadia bağlamı `window.axAcadiaPrefix` zinciri (sunucu değişmedi). Ücretsiz/Lite/Premium (`user_plans`) yalnız çekirdek kotası, dokunulmadı. Ödeme entegrasyonu yok (vitrinde "çok yakında"). Test `tests/paketler.js` |
 | **Özet kartı ekran görünümü** (formül/tablo/örnek kartları, `axr-*` sınıfları) | `js/acadex-ink.js` → `formulaCard`, `exampleCard`, `tableCard` |
 | **Eski kart tasarımı** (`.formula-card`, `.formula-vars-list`) | `js/dashboard.js` ~3040 — **ekranda görünmüyor**, dokunmadan önce iki kez düşün |
 | **PDF indir** (tek kart) | `js/dashboard.js` → `appendStudyCardToDoc`; tipografi `PDF_TYPE` sabitinden |

@@ -1379,6 +1379,7 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <a href="#yontemler" data-sec="yontemler">Yöntemler</a>
 <a href="#medlab" data-sec="medlab">MedLab</a>
 <a href="#acadingo" data-sec="acadingo">Acadingo</a>
+<a href="#alan-paketleri" data-sec="alan-paketleri">Alan paketleri</a>
 <a href="#gizlilik" data-sec="gizlilik">Gizlilik</a>
 <a href="#soru" data-sec="soru">Soru sor</a>
 <a href="#paketler">Paketler</a>
@@ -1403,6 +1404,7 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <a href="#yontemler" style="color: #C5CFE6; text-decoration: none">Yöntemler</a>
 <a href="#medlab" style="color: #C5CFE6; text-decoration: none">MedLab</a>
 <a href="#acadingo" style="color: #C5CFE6; text-decoration: none">Acadingo</a>
+<a href="#alan-paketleri" style="color: #C5CFE6; text-decoration: none">Alan paketleri</a>
 <a href="#gizlilik" style="color: #C5CFE6; text-decoration: none">Gizlilik</a>
 <a href="#soru" style="color: #C5CFE6; text-decoration: none">Soru sor</a>
 <a href="#paketler" style="color: #C5CFE6; text-decoration: none">Paketler</a>
@@ -2202,6 +2204,148 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <small>Acadex hesabınla açılır · kurulum yok</small>
 </div>
 </section>
+
+<!-- ===== ALAN PAKETLERİ (06.12.2026): çekirdek herkese, bölümüne özel paket. Katalog ve illüstrasyonlar js/acadex-paketler.js (panelle aynı kaynak) ===== -->
+<style>
+.apk{--apk-navy:#0D1838;--apk-ink:#1F2533;--apk-soft:#5B6787;background:#F7F4EC;color:var(--apk-ink);padding:96px 0 80px;position:relative}
+.apk-ic{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.apk-ey{font:600 26px 'Caveat',cursive;color:#B9821F;margin:0}
+.apk h2{margin:4px 0 10px;font:800 clamp(34px,5vw,60px)/1.02 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;color:var(--apk-navy);max-width:16ch}
+.apk h2 u{text-decoration:none;background:linear-gradient(transparent 62%,#FFD86B 62%)}
+.apk-lead{max-width:62ch;font-size:18px;line-height:1.6;color:var(--apk-soft);margin:0 0 22px}
+.apk-cek{display:flex;gap:8px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);margin:0 0 36px}
+.apk-cek-ic{display:flex;gap:8px;flex:none;animation:apkKay 32s linear infinite}
+.apk-cek span{flex:none;padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--apk-navy);font-weight:600;font-size:14.5px;white-space:nowrap}
+.apk-cek span:first-child{background:var(--apk-navy);color:#fff}
+@keyframes apkKay{to{transform:translateX(calc(-100% - 8px))}}
+.apk-iz{position:relative}
+.apk-sahne{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:center}
+.apk-sec{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.apk-sec button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:1.5px solid transparent;border-radius:14px;background:none;font:600 16px 'Instrument Sans',system-ui,sans-serif;color:var(--apk-soft);cursor:pointer;text-align:left;transition:all .25s}
+.apk-sec button i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1.5px solid #D3C7B1;font-size:17px;transition:all .25s}
+.apk-sec button[aria-selected=true]{background:#fff;border-color:var(--apk-navy);color:var(--apk-navy);box-shadow:4px 4px 0 var(--apk-navy)}
+.apk-sec button[aria-selected=true] i{background:var(--pr);border-color:var(--pr);transform:rotate(-6deg) scale(1.08)}
+.apk-sec small{margin-left:auto;font:500 11px 'JetBrains Mono',monospace;color:#9AA3B8}
+.apk-kartlar{position:relative;display:grid}
+.apk-k{grid-area:1/1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:2px solid var(--apk-navy);border-radius:26px;background:#fff;box-shadow:10px 10px 0 var(--apk-navy);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(26px) rotate(.6deg);transition:opacity .45s,transform .55s cubic-bezier(.3,1.3,.5,1),visibility 0s .45s}
+.apk-k.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .55s cubic-bezier(.3,1.3,.5,1)}
+.apk-k-sol{position:relative;background:var(--pa);display:grid;place-items:center;padding:30px;border-right:2px solid var(--apk-navy)}
+.apk-k-sol::before{content:"";position:absolute;inset:18px;border-radius:18px;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(13,24,56,.035) 14px 15px)}
+.apk-k-sol .pk-illu{position:relative;max-width:380px}
+.apk-k-et{position:absolute;top:18px;left:18px;padding:5px 12px;border-radius:999px;background:var(--apk-navy);color:#fff;font:700 12px 'Instrument Sans',sans-serif;letter-spacing:.02em}
+.apk-k-et.soon{background:#E8B53A;color:var(--apk-navy)}
+.apk-k-sag{padding:30px 30px 26px;display:flex;flex-direction:column}
+.apk-k h3{margin:0 0 6px;font:800 clamp(28px,3vw,40px) 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;color:var(--apk-navy)}
+.apk-k .oz{margin:0 0 14px;font-size:16.5px;color:var(--apk-soft)}
+.apk-k ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.apk-k li{display:flex;gap:9px;font-size:15px;opacity:0;transform:translateX(-10px)}
+.apk-k.on li{animation:apkLi .45s forwards;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes apkLi{to{opacity:1;transform:none}}
+.apk-k li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--pr);color:#fff;font-size:12px;display:grid;place-items:center}
+.apk-aca{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:0 0 14px;border-radius:16px;background:#F3F6FB;border:1.5px dashed #9FB0CC;font-size:14px;color:#3C4766}
+.apk-aca i{flex:none;font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--apk-navy);color:#E8B53A;display:grid;place-items:center;font-size:18px;animation:apkNab 2.4s ease-in-out infinite}
+@keyframes apkNab{50%{box-shadow:0 0 0 7px rgba(232,181,58,.22)}}
+.apk-aca b{display:block;color:var(--apk-navy)}
+.apk-ek{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:7px 12px;border-radius:12px;background:#EEE8F8;border:1.5px solid #6B4FB3;color:#3E2A75;font-size:13.5px;font-weight:600;cursor:pointer;width:max-content}
+.apk-alt{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.apk-fiy b{display:block;font:800 34px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--apk-navy);line-height:1}
+.apk-fiy span{font-size:13px;color:var(--apk-soft)}
+.apk-b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--apk-navy);color:#fff;font:700 16px 'Instrument Sans',sans-serif;text-decoration:none;border:2px solid var(--apk-navy)}
+.apk-b:hover{background:#fff;color:var(--apk-navy)}
+.apk-ilerle{display:flex;gap:6px;margin:16px 0 0 302px}
+.apk-ilerle i{width:26px;height:5px;border-radius:3px;background:#D3C7B1;transition:all .3s}.apk-ilerle i.on{background:var(--apk-navy);width:44px}
+.apk-tab{margin-top:56px;overflow-x:auto;border:2px solid var(--apk-navy);border-radius:20px;background:#fff}
+.apk-tab table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
+.apk-tab th,.apk-tab td{padding:12px 10px;text-align:center;border-bottom:1px solid #EAE3D3}
+.apk-tab th{font:700 13px 'Instrument Sans',sans-serif;color:var(--apk-navy);background:#FBF7EE;position:sticky;top:0}
+.apk-tab th span{display:block;font-size:20px}
+.apk-tab td:first-child,.apk-tab th:first-child{text-align:left;padding-left:16px;font-weight:600}
+.apk-tab td.v{color:#1E8A55;font-weight:800}.apk-tab td.x{color:#C9C1AE}
+.apk-tab tr.cek td{background:#F3F6FB}
+.apk-not{margin:14px 0 0;font-size:13.5px;color:var(--apk-soft)}
+.apk-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px;padding:20px 22px;border-radius:20px;background:var(--apk-navy);color:#F1F4FA}
+.apk-cta b{font:800 22px 'Bricolage Grotesque',sans-serif}.apk-cta span{color:#C5CFE6}
+.apk-cta .apk-b{margin-left:auto;background:#FFD86B;color:var(--apk-navy);border-color:#FFD86B}
+@media(min-width:861px){.apk-iz{height:calc(var(--n) * 62vh + 560px)}.apk-yap{position:sticky;top:max(70px,calc(50vh - 290px))}}
+@media(max-width:860px){
+  .apk{padding:72px 0 60px}
+  .apk-sahne{grid-template-columns:1fr}
+  .apk-sec{display:flex;overflow-x:auto;gap:6px;padding:4px 2px 10px;scrollbar-width:none}
+  .apk-sec button{white-space:nowrap;padding:8px 12px}.apk-sec small{display:none}
+  .apk-kartlar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px}
+  .apk-k{grid-area:auto;position:relative;flex:0 0 88%;scroll-snap-align:center;grid-template-columns:1fr;opacity:1;visibility:visible;transform:none;box-shadow:6px 6px 0 var(--apk-navy)}
+  .apk-k li{opacity:1;transform:none}
+  .apk-k-sol{border-right:0;border-bottom:2px solid var(--apk-navy);padding:20px}.apk-k-sol .pk-illu{max-width:240px}
+  .apk-k-sag{padding:20px}
+  .apk-ilerle{margin:6px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.apk-cek-ic,.apk-aca i{animation:none}.apk-k,.apk-k li{transition:none;animation:none;opacity:1;transform:none}}
+</style>
+<section id="alan-paketleri" class="apk" aria-labelledby="apk-t">
+<div class="apk-ic">
+<p class="apk-ey">paketler</p>
+<h2 id="apk-t">Herkese aynı çekirdek. <u>Bölümüne özel</u> paket.</h2>
+<p class="apk-lead">Belgeler, Kaynakla Çalış, Sunum, Planlayıcı, Study Lab, Bilgi Kartları ve sınav salonu her öğrencide. Üstüne yalnız işine yarayanı ekle: tıp öğrencisi Anatomi Lab ile Medica'yı, mimar CAD'i alır. Acadia her pakette o alanın mentoru olur.</p>
+<div class="apk-cek" data-apk-cek aria-label="Çekirdek araçlar"></div>
+<div class="apk-iz" data-apk-iz>
+<div class="apk-yap">
+<div class="apk-sahne">
+<ul class="apk-sec" role="tablist" aria-label="Paketler" data-apk-sec></ul>
+<div class="apk-kartlar" data-apk-kartlar></div>
+</div>
+<div class="apk-ilerle" data-apk-ilerle aria-hidden="true"></div>
+</div>
+</div>
+<div class="apk-tab" data-apk-tab></div>
+<p class="apk-not">Fiyatlar aylık başlangıç fiyatıdır; dönemlik ve yıllık seçenek daha ucuzdur. Ücretsiz, Lite ve Premium planlar çekirdeğin kotasını belirler; alan paketleri bunların üstüne eklenir.</p>
+<div class="apk-cta"><div><b>İlk hafta bütün paketler açık.</b><br><span>Kaydol, bölümüne uyanı bir hafta boyunca ücretsiz dene.</span></div><a class="apk-b" href="register.html">Ücretsiz başla →</a></div>
+</div>
+</section>
+<script src="js/acadex-paketler.js"></script>
+<script>
+(function () {
+  var P = window.acadexPaket, kok = document.querySelector('[data-apk-iz]'); if (!P || !kok) return;
+  P.stil();
+  var X = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var K = P.KATALOG, n = K.length, cek = document.querySelector('[data-apk-cek]'), sec = document.querySelector('[data-apk-sec]'), kart = document.querySelector('[data-apk-kartlar]'), il = document.querySelector('[data-apk-ilerle]');
+  var c1 = '<span>✦ Çekirdek · herkese</span>' + P.CEKIRDEK.map(function (c) { return '<span>' + c[0] + ' ' + X(c[1]) + '</span>'; }).join('');
+  cek.innerHTML = '<div class="apk-cek-ic">' + c1 + '</div><div class="apk-cek-ic" aria-hidden="true">' + c1 + '</div>';
+  kok.style.setProperty('--n', n);
+  sec.innerHTML = K.map(function (p, i) { return '<li><button type="button" role="tab" id="apk-s-' + p.code + '" aria-controls="apk-k-' + p.code + '" aria-selected="' + (i === 0) + '" data-apk-i="' + i + '" style="--pr:' + p.renk + '"><i>' + p.ikon + '</i>' + X(p.ad) + '<small>' + (p.soon ? 'yakında' : p.kind === 'eklenti' ? 'eklenti' : p.kind === 'set' ? 'set' : '') + '</small></button></li>'; }).join('');
+  kart.innerHTML = K.map(function (p, i) {
+    var ek = (p.code === 'tip' || p.code === 'saglik') ? '<button type="button" class="apk-ek" data-apk-git="medica">🏥 + Medica Hastanesi eklentisi</button>' : p.kind === 'set' ? '<span class="apk-ek" style="cursor:default">Ayrı ayrı ' + P.fiyat(p.includes.reduce(function (a, c) { return a + K.filter(function (x) { return x.code === c; })[0].ay; }, 0)) + ' yerine</span>' : p.kind === 'eklenti' ? '<span class="apk-ek" style="cursor:default">Tıp ya da Sağlık Bilimleri paketine eklenir</span>' : '';
+    return '<article class="apk-k' + (i === 0 ? ' on' : '') + '" id="apk-k-' + p.code + '" role="tabpanel" aria-labelledby="apk-s-' + p.code + '" style="--pa:' + p.acik + ';--pr:' + p.renk + '"><div class="apk-k-sol"><span class="apk-k-et' + (p.soon ? ' soon' : '') + '">' + p.ikon + ' ' + (p.soon ? 'yakında' : p.kind === 'set' ? 'set paket' : p.kind === 'eklenti' ? 'eklenti' : 'alan paketi') + '</span>' + P.illu(p.code) + '</div>' +
+      '<div class="apk-k-sag"><h3>' + X(p.ad) + '</h3><p class="oz">' + X(p.oz) + '</p><ul>' + p.icerik.map(function (x, j) { return '<li style="--i:' + j + '">' + X(x) + '</li>'; }).join('') + '</ul>' + ek +
+      '<div class="apk-aca"><i>✦</i><span><b>' + X(p.acadia.ad) + '</b>' + X(p.acadia.rol.charAt(0).toUpperCase() + p.acadia.rol.slice(1)) + '.</span></div>' +
+      '<div class="apk-alt"><div class="apk-fiy"><b>' + P.fiyat(p.ay) + '</b><span>/ ay\'dan başlayan</span></div><a class="apk-b" href="register.html">' + (p.soon ? 'Haber ver' : 'Bir hafta dene') + ' →</a></div></div></article>';
+  }).join('');
+  il.innerHTML = K.map(function (p, i) { return '<i class="' + (i === 0 ? 'on' : '') + '"></i>'; }).join('');
+  var simdi = 0, goster = function (i, kaydir) {
+    i = Math.max(0, Math.min(n - 1, i)); if (i === simdi && !kaydir) return; simdi = i;
+    [].forEach.call(kart.children, function (k, j) { k.classList.toggle('on', j === i); });
+    [].forEach.call(sec.querySelectorAll('button'), function (b, j) { b.setAttribute('aria-selected', String(j === i)); });
+    [].forEach.call(il.children, function (x, j) { x.classList.toggle('on', j === i); });
+    if (kaydir && matchMedia('(max-width:860px)').matches) { var k = kart.children[i]; kart.scrollTo({ left: k.offsetLeft - 20, behavior: 'smooth' }); var b = sec.querySelectorAll('button')[i]; sec.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' }); }
+  };
+  var masa = function () { return matchMedia('(min-width:861px)').matches; };
+  /* masaüstü: kaydırma ilerlemesi kartı seçer; sekmeye tıklamak o noktaya kaydırır */
+  var kaydirma = function () {
+    if (!masa()) return; var r = kok.getBoundingClientRect(), boy = kok.offsetHeight - innerHeight * 0.75, ilerleme = Math.min(0.9999, Math.max(0, -r.top / Math.max(1, boy)));
+    goster(Math.floor(ilerleme * n));
+  };
+  addEventListener('scroll', kaydirma, { passive: true }); kaydirma();
+  sec.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-apk-i]'); if (!b) return; var i = +b.getAttribute('data-apk-i');
+    if (masa()) { var y = kok.getBoundingClientRect().top + scrollY + (i + 0.5) / n * (kok.offsetHeight - innerHeight * 0.75); scrollTo({ top: y, behavior: 'smooth' }); goster(i); } else goster(i, true);
+  });
+  kart.addEventListener('click', function (e) { var g = e.target.closest('[data-apk-git]'); if (!g) return; var i = K.map(function (p) { return p.code; }).indexOf(g.getAttribute('data-apk-git')); if (masa()) sec.querySelectorAll('button')[i].click(); else goster(i, true); });
+  /* mobil: kaydırılan kart sekmeyi günceller */
+  kart.addEventListener('scroll', function () { if (masa()) return; var m = kart.scrollLeft + kart.clientWidth / 2, en = 0, d = 1e9; [].forEach.call(kart.children, function (k, j) { var x = Math.abs(k.offsetLeft + k.offsetWidth / 2 - m); if (x < d) { d = x; en = j; } }); if (en !== simdi) { simdi = en; [].forEach.call(sec.querySelectorAll('button'), function (b, j) { b.setAttribute('aria-selected', String(j === en)); }); [].forEach.call(il.children, function (x, j) { x.classList.toggle('on', j === en); }); } }, { passive: true });
+  /* karşılaştırma tablosu */
+  var satir = [['Belgeler · Kaynakla Çalış · Sunum', '*'], ['Planlayıcı · Study Lab · Bilgi Kartları · Ölç', '*'], ['Acadia çalışma koçu', '*'], ['Acadex CAD · Atölye · jüri', ['mimarlik']], ['Vaka masası · dilekçe · duruşma', ['hukuk']], ['Sandbox · proje akışı · Formulo ileri', ['muhendislik']], ['Hemşirelik, Fizyo, Diyet, Odyoloji, DKT, Eczacılık, Dentis', ['saglik', 'fullsaglik']], ['Anatomi Lab · 3B atlas', ['tip', 'fullsaglik']], ['Farmakope · Cihaz Deposu', ['saglik', 'tip', 'fullsaglik']], ['Medica eğitim hastanesi', ['medica', 'fullsaglik']], ['Borsa Akademisi · finans şehri', ['finans']], ['Acadia alan mentoru', 'hepsi']];
+  document.querySelector('[data-apk-tab]').innerHTML = '<table><thead><tr><th>Ne var?</th>' + K.map(function (p) { return '<th><span>' + p.ikon + '</span>' + X(p.ad) + '</th>'; }).join('') + '</tr></thead><tbody>' + satir.map(function (s) { return '<tr' + (s[1] === '*' ? ' class="cek"' : '') + '><td>' + X(s[0]) + '</td>' + K.map(function (p) { var v = s[1] === '*' || s[1] === 'hepsi' || s[1].indexOf(p.code) >= 0; return '<td class="' + (v ? 'v' : 'x') + '">' + (v ? '✓' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') + '<tr><td>Aylık, başlayan</td>' + K.map(function (p) { return '<td><b>' + P.fiyat(p.ay) + '</b></td>'; }).join('') + '</tr></tbody></table>';
+})();
+</script>
 
 <section id="gizlilik" style="background: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 130px 28px">
