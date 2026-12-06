@@ -120,8 +120,8 @@ const uclu = (orta, P) => [P[0], orta, P[1]].map((x) => JSON.parse(JSON.stringif
 test('B5 ritimKur üçlü liste: KPI ve süreç dönüşümü TR ve EN destede aynı şeridi aynı türe çevirir', () => {
   const kpiTR = L('Temel göstergeler', ['Tiroid insidansı: 15 kat artış', 'Panel verimi: yüzde 22', 'Küresel pazar: 2 trilyon dolar']);
   const kpiEN = L('Key indicators', ['Thyroid incidence: 15-fold increase', 'Panel efficiency: 22 percent', 'Global market: 2 trillion dollars']);
-  const surTR = L('Güneş Panelleri Nasıl Elektrik Üretir', ['Işık hücreye ulaşır', 'Elektronlar harekete geçer', 'Evirici akımı çevirir']);
-  const surEN = L('How Solar Panels Generate Electricity', ['Light reaches the cell', 'Electrons start to move', 'The inverter converts current']);
+  const surTR = L('Güneş Panelleri Nasıl Elektrik Üretir', ['Adım 1: Işık hücreye ulaşır', 'Adım 2: Elektronlar harekete geçer', 'Adım 3: Evirici akımı çevirir']);
+  const surEN = L('How Solar Panels Generate Electricity', ['Step 1: Light reaches the cell', 'Step 2: Electrons start to move', 'Step 3: The inverter converts current']);
   [[kpiTR, kpiEN, 'stat'], [surTR, surEN, 'diagram']].forEach(([tr, en, tur]) => {
     const A = uclu(tr, PLAIN_TR), B = uclu(en, PLAIN_EN), na = R.ritimKur(A, false), nb = R.ritimKur(B, true);
     assert.equal(na, 1, 'TR ' + tur); assert.equal(nb, 1, 'EN ' + tur); assert.equal(A[1].k, tur); assert.equal(B[1].k, tur, JSON.stringify(B[1]).slice(0, 200)); });

@@ -1,0 +1,390 @@
+{
+ "_not": "#91 fixture: asetat metinleri canlı v90 Rönesans destesinin (06.12.2026) PPTX çıktısından birebir; tür/tasarım/görsel ipuçları ve kaynak parçaları canlı yanıtta saklanmadığı için çıktıdan geri kuruldu. Sunucu yanıtı taklittir; canlı başarı kanıtı değildir.",
+ "konu": "Rönesans sanatının gelişimi",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Rönesans Sanatının Gelişimi",
+  "cover_image": {
+   "q": "",
+   "entity": "Florence Cathedral"
+  },
+  "engine": {
+   "queries": 4,
+   "web": 5,
+   "wiki": 1,
+   "surum": 91
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Rönesans Sanatının Özeti",
+    "url": "https://escuelapce.com/tr/ronesans-sanatinin-ozeti",
+    "site": "escuelapce.com",
+    "date": "n.d.",
+    "apa": "escuelapce.com. (n.d.). Rönesans Sanatının Özeti. https://escuelapce.com/tr/ronesans-sanatinin-ozeti",
+    "parca": [
+     {
+      "metin": "Rönesans, 14. yüzyılın sonlarından 17. yüzyıla kadar süren bir dönemdir. Klasik antik çağın ideallerinin yeniden doğuşudur. Brunelleschi perspektifin matematiksel temelini kurdu. Maniyerizm Yüksek Rönesans dengesine tepkidir.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Rönesans ve Barok Dönemi Sanatçılarına Ait Eskizler",
+    "url": "https://atauni.edu.tr/yuklemeler/43a6e497b76",
+    "site": "atauni.edu.tr",
+    "date": "n.d.",
+    "apa": "atauni.edu.tr. (n.d.). Rönesans ve Barok Dönemi Sanatçılarına Ait Eskizler. https://atauni.edu.tr/yuklemeler/43a6e497b76",
+    "parca": [
+     {
+      "metin": "Proto-Rönesans, Erken Rönesans, Yüksek Rönesans ve Maniyerizm dönemleri eskiz anlayışıyla ayrılır.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "10 Ünlü Rönesans Sanatçısı ve Eserleri",
+    "url": "https://www.kitaptansanattan.com/10-unlu-ronesans-sanatcisi",
+    "site": "kitaptansanattan.com",
+    "date": "n.d.",
+    "apa": "kitaptansanattan.com. (n.d.). 10 Ünlü Rönesans Sanatçısı ve Eserleri. https://www.kitaptansanattan.com/10-unlu-ronesans-sanatcisi",
+    "parca": [
+     {
+      "metin": "Giotto doğaya sadık kalarak insan jestlerini resmetti. Leonardo da Vinci, Michelangelo ve Raphael Yüksek Rönesans ustalarıdır. Jan van Eyck yağlıboyayı geliştirdi.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Rönesans resminde perspektif",
+    "url": "https://dergipark.org.tr/tr/download/article-file/511817",
+    "site": "dergipark.org.tr",
+    "date": "2018",
+    "apa": "dergipark.org.tr. (2018). Rönesans resminde perspektif. https://dergipark.org.tr/tr/download/article-file/511817",
+    "parca": [
+     {
+      "metin": "Bizans sanatının sembolik dili Giotto ile aşılmıştır; perspektifte iki boyutluluk tam kırılamamıştır.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "Renaissance art",
+    "url": "https://www.britannica.com/art/Renaissance-art",
+    "site": "britannica.com",
+    "date": "n.d.",
+    "apa": "britannica.com. (n.d.). Renaissance art. https://www.britannica.com/art/Renaissance-art",
+    "parca": [
+     {
+      "metin": "Masaccio, Donatello and Uccello developed volume, anatomy and linear perspective. Mannerism turned to elongated proportions and dramatic compositions.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "Renaissance art",
+    "url": "https://en.wikipedia.org/wiki/Renaissance_art",
+    "site": "en.wikipedia.org",
+    "date": "",
+    "apa": "en.wikipedia.org. (). Renaissance art. https://en.wikipedia.org/wiki/Renaissance_art",
+    "parca": [
+     {
+      "metin": "Sfumato and chiaroscuro. Hieronymus Bosch. Pontormo, Tintoretto. Oil painting in the Northern Renaissance.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Rönesans Sanatının Kapsamı ve Antik Çağ Etkisi",
+    "kind": "list",
+    "bullets": [
+     "Tarihsel Dönem: 14. yüzyılın sonlarından 17. yüzyıla kadar süren ve Avrupa'da derin değişimler yaratan bir süreçtir.",
+     "Kavramsal Temel: Klasik antik çağın ideal ve değerlerinin yeniden doğuşuna işaret eden sanatsal bir uyanıştır.",
+     "Temel Özellikler: İnsanlığa, orantıya, doğrusal perspektife ve insan figürünün gerçekçi tasvirine büyük vurgu yapılmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "definition",
+    "plan": {
+     "id": "p1",
+     "amac": "definition",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Proto-Rönesans Dönemi ve Doğal Gerçekçiliğe Geçiş",
+    "kind": "list",
+    "bullets": [
+     "Öncü Figür: Giotto, doğaya sadık kalarak insan jestlerini ve duygularını tasvir eden dönemin en önemli ressamıdır.",
+     "Sanatsal Kırılma: Bizans sanatının sembolik dili aşılmış ve içinden geçerek bakış yeniden açılmıştır.",
+     "Dönemin Sınırları: Perspektif uygulamalarında yaşanan zorluklar ve iki boyutluluk hissi tamamen kırılamamıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4,
+     5
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": "Scrovegni Chapel"
+    },
+    "tasarim": "cards",
+    "rol": "context",
+    "plan": {
+     "id": "p2",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Erken Rönesans ve Doğrusal Perspektif Devrimi",
+    "kind": "list",
+    "bullets": [
+     "Perspektif Keşfi: Brunelleschi'nin mimari ve perspektif çalışmaları ressamlar için sağlam bir matematiksel temel oluşturmuştur.",
+     "Bilimsel Doğalcılık: Masaccio, Donatello ve Uccello gibi isimler hacim, anatomi ve doğrusal perspektifi geliştirmiştir.",
+     "Mekan Algısı: Üç boyutlu alanı iki boyutlu düzlemde temsil eden yeni teknikler sanatın merkezine yerleşmiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     5,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": "Florence Cathedral"
+    },
+    "tasarim": "cards",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p3",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Yüksek Rönesans ve Klasik Zirve",
+    "kind": "list",
+    "bullets": [
+     "Üç Büyük Usta: Leonardo da Vinci, Michelangelo ve Raphael dönemin sanatsal zirvesini şekillendirmiştir.",
+     "Teknik Ustalık: Sfumato ve chiaroscuro gibi tekniklerle ışık, gölge ve insan anatomisi mükemmelleştirilmiştir.",
+     "Entelektüel Sanat: Eserlerde formun netliği, kompozisyon kolaylığı ve derin bir insan karakteri ön plana çıkmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": "Mona Lisa"
+    },
+    "tasarim": "bento",
+    "rol": "evidence",
+    "plan": {
+     "id": "p4",
+     "amac": "evidence",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "bento"
+    }
+   },
+   {
+    "title": "Mannerizm Akımı ve Değişen Estetik Anlayış",
+    "kind": "list",
+    "bullets": [
+     "Tepki ve Dönüşüm: Yüksek Rönesans'ın ideal oranlarına ve dengesine karşı bir tepki olarak ortaya çıkmıştır.",
+     "Karmaşık Formlar: Sanatçılar daha yapay stillere, uzatılmış oranlara ve dramatik kompozisyonlara yönelmiştir.",
+     "Duygu Yoğunluğu: Gerçekçi tasvirlerin ötesinde huzursuzluk, teatrallik ve biçimsel karmaşıklık ön plana çıkmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     5,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": "Giorgio Vasari"
+    },
+    "tasarim": "cards",
+    "rol": "critique",
+    "plan": {
+     "id": "p5",
+     "amac": "critique",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Kuzey Rönesansı ve Yağlıboya Geleneği",
+    "kind": "list",
+    "bullets": [
+     "Teknolojik Yenilik: Jan van Eyck ve diğer Flaman sanatçılar yağlıboya tekniğini geliştirerek resme saydamlık kazandırmıştır.",
+     "Detay ve Natüralizm: İtalya'daki klasik antik çağ etkisinden bağımsız olarak doğanın ve günlük yaşamın ince detayları işlenmiştir.",
+     "Fantezi ve Gerçeklik: Hieronymus Bosch gibi isimler simgesel, sürreal ve yenilikçi imgelerle Kuzey sanatına yön vermiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "icons",
+    "rol": "comparison",
+    "plan": {
+     "id": "p6",
+     "amac": "comparison",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "icons"
+    }
+   },
+   {
+    "title": "Rönesans Döneminde Sanatsal Gelişim Çizgisi",
+    "kind": "table",
+    "bullets": [
+     "Dönemler ve Karakteristik Özellikler tablosu"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "chronology",
+    "table": {
+     "headers": [
+      "Dönem",
+      "Ana Odak",
+      "Öncü İsimler"
+     ],
+     "rows": [
+      [
+       "Proto-Rönesans",
+       "Duygu ve mekan denemeleri",
+       "Giotto"
+      ],
+      [
+       "Erken Rönesans",
+       "Perspektif ve anatomi",
+       "Masaccio, Donatello"
+      ],
+      [
+       "Yüksek Rönesans",
+       "İdeal oran ve kompozisyon",
+       "Leonardo, Michelangelo"
+      ],
+      [
+       "Mannerizm",
+       "Dramatik ve karmaşık biçim",
+       "Pontormo, Tintoretto"
+      ]
+     ]
+    },
+    "plan": {
+     "id": "p7",
+     "amac": "chronology",
+     "istenen": "table",
+     "tur": "table",
+     "tasarim": "table"
+    }
+   },
+   {
+    "title": "Rönesans Sanatının Evrimi ve Kalıcı Mirası",
+    "kind": "list",
+    "bullets": [
+     "Hümanist Temel: İnsanın bireysel değerinin ve doğanın bilimsel incelenmesinin sanata kazandırılması sağlanmıştır.",
+     "Teknik Miras: Doğrusal perspektif, sfumato ve yağlıboya kullanımı Batı sanatının standartlarını belirlemiştir.",
+     "Kalıcı Etki: Anonim zanaatkarlıktan entelektüel sanatçılığa geçiş, modern sanat anlayışının yolunu açmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3,
+     5
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": "The School of Athens"
+    },
+    "tasarim": "list",
+    "rol": "takeaway",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ }
+}

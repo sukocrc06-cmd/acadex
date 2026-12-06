@@ -856,7 +856,7 @@ test('L5 kullanıcı düzenlemesi olumsuzluğu çevirirse yeniden denetim redded
   u({ 'data-on-duzenok': '' }, metinKutu(IDD + '\n' + GOC.replace('farklılaşıyor', 'ayrışıyor'))); assert.equal(G.onS.red, null);
 });
 
-test('N3 (#90 onarım) birleşik UNVERIFIED_NUMBERS: temkin ekli satır hedef değil; öneri bulguyu taşıyan satıra gider (ek ikinci kez yazılmaz, bulgusuz satır silinmez)', () => {
+test('N3 (#90 onarım) birleşik UNVERIFIED_NUMBERS: önce henüz bağlam eklenmemiş satıra öneri verilir (ek ikinci kez yazılmaz, bulgusuz satır silinmez)', () => {
   const A = 'Floransa nüfusu 1427 yılında 37.000 kişiydi (kaynaklarla doğrulanmadı) [1]', B = 'Medici bankası 1450 yılında 16 şubeye ulaştı [1]';
   const d = deste([A, B], []), u = d.slides[1].els[1]; u.warn = [A, B]; u.why = { [A]: 'sayı kaynakta bulunamadı', [B]: 'sayı kaynakta bulunamadı' };
   const F = kur({ deck: d }), x = F.qaListe(d).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS')[0]; assert.ok(x, 'B satırı bulgu üretir');
@@ -864,9 +864,12 @@ test('N3 (#90 onarım) birleşik UNVERIFIED_NUMBERS: temkin ekli satır hedef de
   const P = F.onYerel(T, d), m = (k) => (P.filter((p) => p.secenek === k)[0] || { hedefler: [] }).hedefler[0];
   const tk = m('temkinli'); assert.ok(tk, 'temkinli seçenek'); const L = tk.replacement_text.split('\n'); assert.equal(L[0], A, 'A değişmez (ek iki kez yazılmaz)'); assert.match(L[1], /^Medici bankası 1450 yılında 16 şubeye ulaştı \(kaynaklarla doğrulanmadı\) \[1\]$/);
   const kd = m('kaldir'); assert.ok(kd, 'kaldir seçenek'); assert.equal(kd.replacement_text, A, 'bulgu taşıyan B silinir, A kalır');
-  /* tek satır temkinliyse bulgu yok (qaListe ile aynı kural) */
-  const d2 = deste([A, 'Gölge'], []), u2 = d2.slides[1].els[1]; u2.warn = [A]; u2.why = { [A]: 'sayı kaynakta bulunamadı' };
-  assert.equal(kur({ deck: d2 }).qaListe(d2).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS').length, 0);
+  /* Temkin eki tek bulguyu gizlemez ve başka bir sayı hedef seçilmez. */
+  const d2 = deste(['Sunum süresi 20 dakika', A], []), u2 = d2.slides[1].els[1]; u2.warn = [A]; u2.why = { [A]: 'sayı kaynakta bulunamadı' };
+  const H = kur({ deck: d2 }), h = H.qaListe(d2).bulgu.find((z) => z.code === 'UNVERIFIED_NUMBERS');
+  const target = H.onHedef(h, d2);
+  assert.equal(h.severity, 'warning'); assert.equal(target.satir, 1);
+  assert.ok(H.onYerel(target, d2).every((p) => p.secenek !== 'temkinli'), 'var olan temkin eki tekrar önerilmez');
 });
 test('L5 (#90 denetim) -madan kutbu kök tabanlı, istemci = sunucu: zarf-fiil olumluya dönerse ret (TR = EN "without → after/by"); ad biçimi ("uygulamadan memnun → uygulamayı beğeniyor") ret değil', () => {
   const S = sunucu(), ikisi = (a, b) => { const c = F0.onKutup(a, b), s = S.onKutup(a, b); assert.equal(c, s, 'istemci = sunucu: ' + a + ' → ' + b); return c; };
@@ -876,19 +879,17 @@ test('L5 (#90 denetim) -madan kutbu kök tabanlı, istemci = sunucu: zarf-fiil o
   [['Kullanıcıların %80\'i yeni uygulamadan memnun.', 'Kullanıcıların %80\'i yeni uygulamayı beğeniyor.'], ['Veriler mobil uygulamadan toplandı.', 'Veriler mobil uygulama üzerinden toplandı.'],
     ['Gelirin yarısı pazarlamadan geliyor.', 'Gelirin yarısı pazarlama gelirinden oluşuyor.'], ['Müşteri ödeme yapmadan çıktı.', 'Müşteri ödeme yapmadan ayrıldı.']].forEach(([a, b]) => assert.equal(ikisi(a, b), false, a + ' → ' + b));
 });
-test('N3b (#90 denetim) temkin eki elle silinince satır yine uyarı; ek kalıp sözcük düzelince temkinli kalır (TR/EN, yeni konu); mutasyon', () => {
-  const D = [['Kahve ihracatı 2019 yılında 120 bin tona ulaştı (kaynaklarla doğrulanmadı)', 'Kahve ihracatı 2019 yılında 120 bin tona ulaştı', 'Kahve ihracatı 2019 yılında 120 bin tona çıktı (kaynaklarla doğrulanmadı)'],
-    ['Coffee exports reached 120 thousand tonnes in 2019 (unverified against sources)', 'Coffee exports reached 120 thousand tonnes in 2019', 'Coffee exports rose to 120 thousand tonnes in 2019 (unverified against sources)']];
-  const say = (fab, W, metin) => { const d = deste([metin, 'Gölge'], []), u = d.slides[1].els[1]; u.warn = [W]; u.why = { [W]: 'sayı kaynakta bulunamadı' };
-    return kur({ deck: d, fab }).qaListe(d).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS').length; };
-  D.forEach(([W, sil, duz]) => { assert.equal(say(null, W, W), 0, 'ek duruyor: ' + W); assert.equal(say(null, W, sil), 1, 'ek silindi: ' + sil); assert.equal(say(null, W, duz), 0, 'ek kaldı, sözcük düzeldi: ' + duz); });
-  const a = '    if (has(l) && simdi(e, l)) return true;'; assert.equal(FAB_GOVDE.split(a).length, 2, 'mutasyon tek yerde');
-  const M = fabKur(FAB_GOVDE.replace(a, '    if (has(l)) return true;'));
-  /* aynı yılı taşıyan ikinci temkinli satır silineni örtmez */
-  const A2 = 'Kahve ihracatı 2019 yılında 120 bin tona ulaştı (kaynaklarla doğrulanmadı)', B2 = 'Çay ihracatı 2019 yılında 80 bin tona ulaştı (kaynaklarla doğrulanmadı)';
-  const d3 = deste(['Kahve ihracatı 2019 yılında 120 bin tona ulaştı\n' + B2, 'Gölge'], []), u3 = d3.slides[1].els[1]; u3.warn = [A2, B2]; u3.why = { [A2]: 'sayı kaynakta bulunamadı', [B2]: 'sayı kaynakta bulunamadı' };
-  assert.equal(kur({ deck: d3 }).qaListe(d3).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS').length, 1, 'eki silinen satır uyarı');
-  assert.equal(say(M, D[0][0], D[0][1]), 0, 'mutasyon: eski kayıttan okununca silinen ek uyarıyı gizler');
+test('R1 kanıt uyarısı: temkin eki eklemek, silmek veya iddiayı aynı değerle düzenlemek uyarıyı düşürmez', () => {
+  const D = [['Kahve ihracatı 2019 yılında 120 bin tona ulaştı', 'Kahve ihracatı 2019 yılında 120 bin tona çıktı', '(kaynaklarla doğrulanmadı)'],
+    ['Coffee exports reached 120 thousand tonnes in 2019', 'Coffee exports rose to 120 thousand tonnes in 2019', '(unverified against sources)']];
+  for (const [claim, edit, label] of D) {
+    const w = claim + ' ' + label;
+    for (const line of [w, claim, edit + ' ' + label]) {
+      const d = deste([line, 'Gölge'], []), u = d.slides[1].els[1];
+      u.warn = [w]; u.why = { [w]: 'sayı kaynakta bulunamadı' };
+      assert.ok(kur({ deck: d }).qaListe(d).bulgu.some((z) => z.code === 'UNVERIFIED_NUMBERS' && z.severity === 'warning'), line);
+    }
+  }
 });
 
 summary();

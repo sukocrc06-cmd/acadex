@@ -45,7 +45,7 @@ test('A1 12.3a koç bölümü: ağ/model/kamera/mikrofon yok; coach ve [data-rh-
 
 test('A2 prova kancaları yalnız iki satır (#58 işaretli); var olan prova akışı yeniden yazılmadı; PPTX notları s.notes alanından', () => {
   assert.equal((ink.match(/kcProvaBoya\(\);      \/\* #58 \*\//g) || []).length, 1); assert.equal((ink.match(/kcProvaSaat\(tot, goal, now\);      \/\* #58 \*\//g) || []).length, 1);
-  assert.ok(/if \(s\.notes\) sl\.addNotes\(s\.notes\);/.test(ink), 'PPTX notları');
+  assert.ok(/if \(s\.notes\) sl\.addNotes\(denetimSil\(s\.notes\)\);/.test(ink), 'PPTX notları');
   assert.ok(/coach\.wanted\) \{ coachStart\(\);/.test(ink), 'mikrofon yalnız var olan coach.wanted ile (kullanıcı açarsa)');
 });
 
@@ -91,6 +91,11 @@ const BIRIM = TOHUM(false) + `
   P.KC.dk = 10; P.KC.ozel = 0; d.querySelector('[data-rh-goal]').value = '10';
   /* PPTX notları: koç notu + eski not birlikte */
   P.kcNotUygula(1, R.not); R.pptx = null;
+  D().slides[1].notes += ' Verim %22 (kaynaklarla doğrulanmadı) [1].';
+  var heading = D().slides[1].els.find(function (e) { return e.type === 'h'; });
+  heading.text += ' (kaynak tarihsiz)';
+  var body = D().slides[1].els.find(function (e) { return e.type === 'ul' || e.type === 't'; });
+  body.text += '\\nVerim %22 (kaynaklarla doğrulanmadı) [1].';
   if (window.PptxGenJS) { window.__pptx = []; window.PptxGenJS.prototype.writeFile = function (o) { return this.write({ outputType: 'base64' }).then(function (b) { window.__pptx.push(b); return o && o.fileName; }); }; await P.exportPptx(null); R.pptx = window.__pptx[window.__pptx.length - 1] || ''; }
   R.inv = window.__inv.slice(inv0).filter(function (x) { return x !== 'sunum-research:final_qa'; }); R.fq = window.__inv.slice(inv0).length - R.inv.length;      /* #74: yeni basımın kendi son QA'sı koçun çağrısı değil */ R.mik = window.__mik; R.hataK = window.__hata;
 `;
@@ -195,6 +200,11 @@ test('C6 gerçek PPTX: 2. asetatın konuşmacı notunda eski not + koç notu; ko
   if (!B.pptx) return console.log('  ATLANDI  C6 PPTX bölümü: PPTXGEN_BUNDLE yok. Koç notunun s.notes alanına yazıldığı sınandı, PPTX GEÇTİ sayılmadı.');
   const Z = unzip(Buffer.from(B.pptx, 'base64')), N = Object.keys(Z).filter((k) => /notesSlide\d+\.xml$/.test(k)).map((k) => Z[k].toString('utf8')).join('\n');
   assert.ok(/Eski not: önce soruyu sor\./.test(N), 'eski not PPTX\'te yok'); assert.ok(/— Koç notu —/.test(N), 'koç notu PPTX\'te yok'); assert.ok(/Süre \(tahmini\)/.test(N));
+  const slide = Z['ppt/slides/slide2.xml'].toString('utf8');
+  for (const xml of [N, slide]) {
+    assert.match(xml, /Verim %22 \(mevcut kanıt bu iddiayı doğrulamaya yetmiyor\) \[1\]/);
+    assert.doesNotMatch(xml, /kaynaklarla doğrulanmadı|kaynak tarihsiz/);
+  }
 });
 
 /* ---------- E: uçtan uca ---------- */

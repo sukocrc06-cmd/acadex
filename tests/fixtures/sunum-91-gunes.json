@@ -1,0 +1,413 @@
+{
+ "_not": "#91 fixture: asetat metinleri canlı v90 Güneş enerjisi destesinin (06.12.2026) PPTX çıktısından birebir; 7. asetat canlıda elle tabloya çevrilmişti (# | Ayrıntı), burada yazıcının KPI hâliyle. Tür/tasarım/ipucu ve kaynak parçaları çıktıdan geri kuruldu; taklittir.",
+ "konu": "Güneş enerjisi sistemleri ve gelecekteki rolü",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Güneş Enerjisi Sistemleri ve Gelecekteki Rolü",
+  "cover_image": {
+   "q": "solar panel farm aerial",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 4,
+   "web": 7,
+   "wiki": 1,
+   "surum": 91
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Yenilenebilir Enerji Kaynakları: Güneş Enerjisi Nedir?",
+    "url": "https://bilimgenc.tubitak.gov.tr/makale/yenilenebilir-enerji",
+    "site": "bilimgenc.tubitak.gov.tr",
+    "date": "n.d.",
+    "apa": "bilimgenc.tubitak.gov.tr. (n.d.). Yenilenebilir Enerji Kaynakları: Güneş Enerjisi Nedir?. https://bilimgenc.tubitak.gov.tr/makale/yenilenebilir-enerji",
+    "parca": [
+     {
+      "metin": "Güneş enerjisi çevre dostudur ve zararlı atık üretmez. Güneş'in merkezinde hidrojen helyuma dönüşür.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Güneş Enerjisi Nedir? Kullanım Alanları Nelerdir?",
+    "url": "https://fonssolar.com/gunes-enerjisi-nedir",
+    "site": "fonssolar.com",
+    "date": "n.d.",
+    "apa": "fonssolar.com. (n.d.). Güneş Enerjisi Nedir? Kullanım Alanları Nelerdir?. https://fonssolar.com/gunes-enerjisi-nedir",
+    "parca": [
+     {
+      "metin": "Yatırımın geri dönüş süresi 5–10 yıl arasındadır. Türkiye toplam elektrik kapasitesinin %19,5 kadarı güneştir.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Güneş Enerjisi İle Elektrik Üretimi",
+    "url": "https://www.gamak.com/gunes-enerjisi-ile-elektrik-uretimi",
+    "site": "gamak.com",
+    "date": "n.d.",
+    "apa": "gamak.com. (n.d.). Güneş Enerjisi İle Elektrik Üretimi. https://www.gamak.com/gunes-enerjisi-ile-elektrik-uretimi",
+    "parca": [
+     {
+      "metin": "Ticari PV panellerin dönüşüm verimliliği %15–22 aralığındadır. Güneş modüllerinin yüzey alanı 2,1 m² ve gücü 675 Wp değerine ulaşmıştır. Fotovoltaik olay 1839'da Edmond Becquerel tarafından keşfedildi. PN eklemi doğru akım üretir; inverter alternatif akıma çevirir.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Güneş",
+    "url": "https://enerji.gov.tr/bilgi-merkezi-enerji-gunes",
+    "site": "enerji.gov.tr",
+    "date": "n.d.",
+    "apa": "enerji.gov.tr. (n.d.). Güneş. https://enerji.gov.tr/bilgi-merkezi-enerji-gunes",
+    "parca": [
+     {
+      "metin": "Güneş modülleri 2,1 m² yüzey alanına ve 675 Wp güce ulaşmıştır. Çatı ve cephe GES uygulamaları tüketim noktasında üretim sağlar.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "Güneş Enerjisi Nedir? Güneş Enerjisi ile Elektrik Üretimi",
+    "url": "https://www.entes.com.tr/gunes-enerjisi-nedir",
+    "site": "entes.com.tr",
+    "date": "n.d.",
+    "apa": "entes.com.tr. (n.d.). Güneş Enerjisi Nedir? Güneş Enerjisi ile Elektrik Üretimi. https://www.entes.com.tr/gunes-enerjisi-nedir",
+    "parca": [
+     {
+      "metin": "Son on yılda maliyetler %70'ten fazla düştü. Lityum iyon piller gündüz üretilen fazlayı depolar. Erimiş tuz termal depolama. Gümüş, lityum ve kobalt talebi.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "Güneş Enerjisi Nedir? Kullanım Alanları ve Avantajları",
+    "url": "https://www.turkcell.com.tr/blog/gunes-enerjisi-nedir",
+    "site": "turkcell.com.tr",
+    "date": "n.d.",
+    "apa": "turkcell.com.tr. (n.d.). Güneş Enerjisi Nedir? Kullanım Alanları ve Avantajları. https://www.turkcell.com.tr/blog/gunes-enerjisi-nedir",
+    "parca": [
+     {
+      "metin": "Tandem hücrelerde Perovskit katman verimliliği yüzde 30'un üzerine taşır. P2X ile yeşil hidrojen. BIPV şeffaf camlar.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "Solar energy",
+    "url": "https://en.wikipedia.org/wiki/Solar_energy",
+    "site": "en.wikipedia.org",
+    "date": "",
+    "apa": "en.wikipedia.org. (). Solar energy. https://en.wikipedia.org/wiki/Solar_energy",
+    "parca": [
+     {
+      "metin": "Hybrid systems combine solar with wind turbines or generators. Grid integration and storage.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "title": "Kaliforniya'da Yeni Perovskit Güneş Paneli Üretimi Başladı",
+    "url": "https://solarbaba.com/kaliforniyada-yeni-perovskit",
+    "site": "solarbaba.com",
+    "date": "2026",
+    "apa": "solarbaba.com. (2026). Kaliforniya'da Yeni Perovskit Güneş Paneli Üretimi Başladı. https://solarbaba.com/kaliforniyada-yeni-perovskit",
+    "parca": [
+     {
+      "metin": "Perovskit tandem panel üretimi başladı.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Güneş Enerjisinin Önemi ve Temel Kapsamı",
+    "kind": "list",
+    "bullets": [
+     "Temiz kaynak: Güneş enerjisi, çevre dostu olması ve zararlı atık üretmemesiyle öne çıkan en eski yenilenebilir kaynaktır.",
+     "Füzyon süreci: Güneş'in merkezinde hidrojen atomlarının helyuma dönüşmesiyle açığa çıkan ışıma enerjisi temel kaynaktır.",
+     "Geniş potansiyel: Dünyaya gelen güneş enerjisi, insanlığın mevcut enerji tüketiminden kat kat fazlasını sağlamaktadır.",
+     "Artan ilgi: Fosil yakıtların çevreye verdiği zararlardan kaçınmak için yenilenebilir enerjiye geçiş hızlanmaktadır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     4
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "sun rays over solar panels field",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "context",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Fotovoltaik Pillerin Çalışma Prensibi",
+    "kind": "list",
+    "bullets": [
+     "Fotovoltaik olay: 1839'da Edmond Becquerel tarafından keşfedilmiştir.",
+     "Yarı iletken yapı: Silisyum bazlı hücreler fotonları soğurarak elektrik akımı oluşturur.",
+     "Yük ayrışımı: PN eklemi doğru akım üretir.",
+     "Inverter dönüşümü: Doğru akım alternatif akıma dönüştürülür."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "process",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p2",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "process"
+    }
+   },
+   {
+    "title": "Solar Panellerin Yapısı ve Entegrasyonu",
+    "kind": "list",
+    "bullets": [
+     "Modül kapasitesi: Günümüzde kullanılan güneş modüllerinin yüzey alanları 2,1 m² ve güçleri 675 Wp değerlerine ulaşmıştır.",
+     "Sistem bileşenleri: Güneş panelleri; invertör, şarj regülatörü, batarya ve bağlantı kutusu ile entegre çalışır.",
+     "Çatı uygulamaları: Binaların çatı ve cephelerine kurulan GES'ler ile elektrik tüketim noktalarında doğrudan üretim yapılır.",
+     "Tarım entegrasyonu: Agrivoltaik sistemler sayesinde aynı arazide hem tarımsal üretim hem de elektrik üretimi gerçekleştirilir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4,
+     5
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "rooftop solar panel installation",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "definition",
+    "plan": {
+     "id": "p3",
+     "amac": "definition",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Enerji Depolama Sistemleri ve Çözümleri",
+    "kind": "list",
+    "bullets": [
+     "Batarya bankaları: Lityum iyon piller, gündüz üretilen fazla güneş enerjisini depolayarak gece kullanımına olanak sağlar.",
+     "Termal depolama: Erimiş tuzlar, yoğunlaştırılmış güneş santrallerinde ısı enerjisini tutarak kötü havada elektrik üretir.",
+     "Hibrit sistemler: Güneş enerjisi, rüzgar türbinleri veya jeneratörlerle birlikte çalışarak kesintisiz enerji arzı sağlar.",
+     "Şebeke entegrasyonu: Enerji fazlasının şebekeye aktarılması veya depolanması sistem kararlılığını artırmaktadır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     5,
+     7
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "icons",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p4",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "icons"
+    }
+   },
+   {
+    "title": "Maliyet Analizleri ve Verimlilik Oranları",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "%15–22",
+      "label": "PV Panelleri Dönüşüm Verimliliği",
+      "ok": true
+     },
+     {
+      "value": "5–10 Yıl",
+      "label": "Yatırımın Geri Dönüş Süresi",
+      "ok": true
+     },
+     {
+      "value": "%70'ten Fazla",
+      "label": "Son On Yılda Maliyet Düşüşü",
+      "ok": true
+     },
+     {
+      "value": "%19,5",
+      "label": "Türkiye Toplam Elektrik Kapasitesi Payı",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     5
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence",
+    "plan": {
+     "id": "p5",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "kpi"
+    }
+   },
+   {
+    "title": "Geleceğin Güneş Enerjisi Teknoloji Trendleri",
+    "kind": "list",
+    "bullets": [
+     "Tandem hücreler: Silikon taban üzerine Perovskit katman eklenerek panel verimliliği yüzde 30'un üzerine taşınmaktadır.",
+     "Yeşil hidrojen: P2X teknolojisiyle ucuz güneş elektriği suyu ayrıştırarak aylarca depolanabilen yakıta dönüştürülmektedir.",
+     "Şeffaf camlar: BIPV teknolojisi sayesinde gökdelenlerin dış cepheleri devasa birer enerji santraline evrilmektedir.",
+     "Optimizasyon: Sektör, donanım maliyetlerinin düşmesi sonrasında yazılım tabanlı verimlilik çağına girmektedir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     6,
+     8
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "perovskite solar cell laboratory",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "evidence",
+    "plan": {
+     "id": "p6",
+     "amac": "evidence",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Sektörün Geleceğindeki Stratejik Rolü",
+    "kind": "two",
+    "bullets": [
+     "Temiz dönüşüm: Karbon salınımını azaltarak iklim krizine karşı en etkili sürdürülebilir çözümlerden birini sunar.",
+     "Enerji bağımsızlığı: Yerli ve yenilenebilir kaynaklarla dışa bağımlılığı ve doğalgaz ithalatını düşürür.",
+     "Düşük kapasite faktörü: Konvansiyonel santrallerin aksine üretim oranının iklim kuşağına bağlı kalması.",
+     "Hammadde tedariği: Gümüş, lityum ve kobalt gibi kritik elementlere olan devasa talebin darboğaz yaratması."
+    ],
+    "stats": [],
+    "heads": [
+     "Avantajlar ve Fırsatlar",
+     "Teknik ve Ekonomik Engeller"
+    ],
+    "split": 2,
+    "src": [
+     5,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "critique",
+    "plan": {
+     "id": "p7",
+     "amac": "critique",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Sonuç ve Temel Çıkarımlar",
+    "kind": "list",
+    "bullets": [
+     "Sürdürülebilir omurga: Güneş enerjisi, çevre dostu yapısıyla geleceğin enerji mimarisinin temel taşı konumundadır.",
+     "Maliyet avantajı: Düşen kurulum maliyetleri ve artan verimlilik oranları yatırımları cazip kılmaktadır.",
+     "Teknolojik gelişim: Depolama çözümleri ve tandem hücreler gibi yenilikler kesintisiz arz sorununu çözmektedir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu asetatta konuyu kaynaklardaki bir ayrıntıyla açıklıyor, dinleyiciyi bir sonraki başlığa doğal bir geçişle hazırlıyorum ve ana fikri yineliyorum.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "takeaway",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ }
+}
