@@ -274,12 +274,14 @@ test('D4 özet: "N önemli sorun" bilgi notunu saymaz; çözüldü / onay bekliy
 });
 
 /* ---------- E: sunucu sözleşmesi ---------- */
-test('E1 semantik düzen sözleşmesi yalnız Gemini bloğunda (Groq istemi token-nötr); sürüm 91 = 91; görsel jeton dökümü yalnız varsa günlüğe', () => {
+test('E1 semantik düzen sözleşmesi yalnız Gemini bloğunda (Groq istemi token-nötr); sürüm istemci = sunucu = önbellek; görsel jeton dökümü yalnız varsa günlüğe', () => {
   const a = SRV.indexOf('const YZ_DOGRULUK = `'), b = SRV.indexOf('`;', a + 25), i = SRV.indexOf('SEMANTIC LAYOUT CONTRACT');
   assert.ok(a > 0 && i > a && i < b, 'sözleşme YZ_DOGRULUK içinde'); assert.equal(SRV.split('SEMANTIC LAYOUT CONTRACT').length, 2);
   const blok = SRV.slice(a, b); ['"process"', 'kind "time"', 'kind "two"', 'kind "table"', 'kind "chart"', 'kind "stat"', 'is not a table', 'Never invent steps, dates, rows or numbers'].forEach((k) => assert.ok(blok.includes(k), k));
-  assert.equal(+(ink.match(/var ISTEMCI_SURUM = (\d+);/) || [])[1], 91); assert.equal(+(SRV.match(/const SUNUM_SURUM = (\d+);/) || [])[1], 91);
-  assert.match(read('dashboard.html'), /acadex-ink\.js\?v=2026120691/);
+  /* #92: sürüm her turda artar; sözleşme "istemci = sunucu = önbellek sürümü, ≥ 91" (sabit 91 #92'de kırılırdı; eşitlik sunum-92 E bölümünde 92 olarak sınanır) */
+  const vi = +(ink.match(/var ISTEMCI_SURUM = (\d+);/) || [])[1], vs = +(SRV.match(/const SUNUM_SURUM = (\d+);/) || [])[1];
+  assert.ok(vi >= 91); assert.equal(vi, vs);
+  assert.match(read('dashboard.html'), new RegExp('acadex-ink\\.js\\?v=20261206' + vi));
   assert.match(SRV, /\.\.\.\(s\.tok\.gorsel != null \? \{ girGorsel: s\.tok\.gorsel \} : \{\}\)/);
 });
 

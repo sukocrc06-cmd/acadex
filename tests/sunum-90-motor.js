@@ -98,7 +98,7 @@ test('B2 kaynak niteliği genel sınıflarla (konu listesi değil): satış/ür�
   assert.equal(ic(/KK_SATIS_YOL = (\/[^\n]+?\/), KK_VIDEO_YOL/), m(/const KN_SATIS_YOL = (\/[^\n]+?\/), KN_VIDEO_YOL/));
   assert.equal(ic(/KK_VIDEO_YOL = (\/[^\n]+\/);\n/), m(/KN_VIDEO_YOL = (\/[^\n]+\/);\n/));
   const kb = [...ic(/var KK_BASLIK = (\[[^\n]+\]);/).matchAll(/\['(\w+)', (\/.+?\/i)\]/g)].map((x) => [x[1], x[2]]), sb = [...m(/const KN_BASLIK: \[string, RegExp\]\[\] = (\[[^\n]+\]);/).matchAll(/\["(\w+)", (\/.+?\/i)\]/g)].map((x) => [x[1], x[2]]);
-  assert.deepEqual(kb, sb); assert.equal(kb.length, 3);
+  assert.deepEqual(kb, sb); assert.equal(kb.length, 5);      /* #92: + arac, sinav (istemci = sunucu; sunum-92 E bölümü karşı örnekleriyle) */
   assert.ok(/"slideshare\.net", "prezi\.com"\]/.test(SRV) && /"slideshare\.net", "prezi\.com"\]/.test(ink), 'prezi kullanıcı sunumu: iki engel listesinde birlikte');
   assert.match(SRV, /- KN_CEZA \* \(\(b\._kn \? 1 : 0\) - \(a\._kn \? 1 : 0\)\)\)/, 'yalnız sıralama cezası (silme yok)');
   const kod = cut(TSJ, 'const KN_KULLANICI', 'const knSinif') + cut(TSJ, 'const knSinif', '\n};\n') + '\n};\n; return knSinif;';
@@ -124,7 +124,7 @@ test('B2 kaynak niteliği genel sınıflarla (konu listesi değil): satış/ür�
   assert.equal(knSinif('https://www.example.org/a', 'SATIN AL – Konteyner'), 'ticari'); assert.equal(knSinif('https://www.example.org/a', 'BUY NOW – Container'), 'ticari');
 });
 test('B3 istemci kalite: zayıf tür yalnız bilgi (SOURCE_WEAK_TYPE info), "güvenilmez" yazılmaz (guvenilir true|null); kalite sürümü 4; kaynakça notu "her bilgi bu kaynaklardan" diye yanlış güvence vermez', () => {
-  assert.match(ink, /var KK_SURUM = 4;/);
+  assert.match(ink, /var KK_SURUM = 5;/);      /* #92: tür kümesi genişledi (arac, sinav), eski kayıt yeniden hesaplanır */
   assert.match(ink, /SOURCE_WEAK_TYPE: \['info',/);
   assert.match(ink, /guv = !!h && KK_GUVEN\.test\(h\) && !nit/);
   assert.doesNotMatch(ink, /every fact and number in the deck comes from these sources|Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini|bütün verilerin bu kaynaklardan geldiğini|every figure in the deck comes from these sources/);

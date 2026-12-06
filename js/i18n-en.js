@@ -3599,6 +3599,7 @@ window.AX_EN = {
 "· düzenlendi": "· edited",
 "· gerçek süre": "· real time",
 "· giriş, gelişme ve sonuç yerinde; tekrar ya da kalabalık asetat yok.": "· intro, body and conclusion are in place; no repeated or crowded slides.",
+"· giriş, gelişme ve sonuç yerinde; kurguda tekrar ya da kalabalık asetat görünmüyor (düzen ve yoğunluk basımdan sonra yeniden ölçülür).": "· intro, body and conclusion are in place; the outline shows no repeated or crowded slides (layout and density are measured again after printing).",
 "· hocanın tarzı": "· instructor's style",
 "· sandbox önizlemesi": "· sandbox preview",
 "· senin kartın": "· your card",

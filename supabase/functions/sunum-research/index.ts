@@ -38,7 +38,7 @@ const J = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status
 type Src = { id: number; title: string; url: string; site: string; date: string; text: string; snippet: string };
 
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
-const SUNUM_SURUM = 91;
+const SUNUM_SURUM = 92;
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 /* #91 §4: sahte tablo = iki sütun, ilk sütun 1..n sıra numarası, başlığı "#"/"No"/"Sıra"/boş */
 const SAHTE_BAS = /^(#|no\.?|nr\.?|sıra|sira|sıra no|order)$/i;
@@ -236,12 +236,19 @@ async function resolveImages(hints: Hint[], lang: string, topic = "", haric: str
      çalışma destesine kondu (canlı deste 14.11.2026). Uyan yoksa fotoğraf ALINMAZ:
      "Coinage Takes Hold in Ancient Greece" asetatına ilk sonuç diye kahve kupası
      geldi (25.11.2026); sıradaki arşive (Pexels, Commons) geçilir. */
+  /* #92 §5 (canlı v91-R1 Rönesans 3: dönemin kavramsal anlamı anlatılırken "Renaissance" sözcüğü geçen kaşık koleksiyonu): destenin ORTAK konu kökü
+     (ipuçlarının çoğunda geçen sözcük + konu) tek başına alaka değildir. Sorguda hem ortak hem ayırt edici kök varsa stok fotoğrafı en az bir AYIRT EDİCİ
+     kökle eşleşmelidir (asetatın anlattığı nesne); yalnız dönem/konu adı uyan fotoğraf alınmaz, asetat fotoğrafsız basılır. Ad ipucu (Wikipedia/Commons) ayrı kural. */
+  const ortak = (() => { const say = new Map<string, number>(), qs = hints.map((h) => h.q).filter(Boolean);
+    qs.forEach((q) => new Set(gorselOzne(gorselKok(q))).forEach((k) => say.set(k, (say.get(k) || 0) + 1)));
+    const esik = Math.max(3, Math.ceil(qs.length / 2)), o = new Set<string>([...say].filter(([, n]) => n >= esik).map(([k]) => k)); gorselKok(topic).forEach((k) => o.add(k)); return o; })();
+  const ayirtOk = (q: string, alt: string): boolean => gorselAyirt(q, alt, ortak);
   const take = (list: Photo[], q = "", uysun = true) => { const qk = uysun ? gorselKok(q) : [];
-    const ok = list.filter((x) => x && x.large && !used.has(x.large) && !olumsuzFoto(x.alt, q) && !arsivFoto(x, q + " " + topic) && !celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)); const p = qk.length ? ok.find((x) => gorselUyar(qk, x.alt)) || null : ok[0] || null; if (p) used.add(p.large); return p; };
+    const ok = list.filter((x) => x && x.large && !used.has(x.large) && !olumsuzFoto(x.alt, q) && !arsivFoto(x, q + " " + topic) && !celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow) && (!qk.length || ayirtOk(q, String(x.alt || "")))); const p = qk.length ? ok.find((x) => gorselUyar(qk, x.alt)) || null : ok[0] || null; if (p) used.add(p.large); return p; };
   /* aday listesi: aynı süzgeçler (olumsuz, arşiv, çelişki, destede zaten olan) + alaka puanı; seçimden bağımsız toplanır */
   const ekle = (i: number, list: Photo[], tur: string, q: string) => { sayim.arama++; sayim.bulunan += list.length; for (const x of list) {
     if (!x || !x.large || haric.includes(x.large) || olumsuzFoto(x.alt, q) || arsivFoto(x, q + " " + topic) || celiski(String(x.alt || "") + " " + String(x.title || ""), ctxNow, konuNow)) { sayim.elenen++; continue; }
-    const sk = gorselSkor(q, x, tur); if (sk <= 0) { sayim.alakasiz++; continue; }
+    const sk = gorselSkor(q, x, tur); if (sk <= 0 || (tur === "stok" && !ayirtOk(q, String(x.alt || "")))) { sayim.alakasiz++; if (sk > 0) sayim.konuYalniz = (sayim.konuYalniz || 0) + 1; continue; }
     const L = aday.get(i) || []; if (!L.some((y) => y.large === x.large)) L.push({ ...x, i, skor: sk }); aday.set(i, L); } };
   // Wikipedia aramaları paralel; stok aramaları sırayla (sınır sayacı ve tekrar denetimi için).
   const wiki = await Promise.all(hints.map((h) => h.entity ? wikiImage(h.entity) : Promise.resolve(null)));
@@ -314,6 +321,8 @@ const gorselKok = (q: string): string[] => keysOf(q).filter((k) => !GORSEL_BOS.t
 const YER_EK = ["chile", "jordan", "georgia", "guinea", "chad", "niger", "cyprus", "kıbrıs"];
 const yerMi = (k: string): boolean => [...ULKE.flat(), ...YER_EK].some((w) => !w.includes(" ") && w.slice(0, 6).toLocaleLowerCase("tr") === k);
 const gorselOzne = (qk: string[]): string[] => { const o = qk.filter((k) => !yerMi(k)); return o.length ? o : qk; };
+const gorselAyirt = (q: string, alt: string, ortak: Set<string>): boolean => { const qk = gorselOzne(gorselKok(q)), d = qk.filter((k) => !ortak.has(k)); if (!d.length || d.length === qk.length) return true;      /* #92: ortak kök yoksa ya da sorgu yalnız konudan ibaretse eski kural */
+  const ak = gorselKok(alt); return d.some((k) => ak.some((a) => a.startsWith(k) || k.startsWith(a))); };
 const gorselUyar = (qk0: string[], alt: string): boolean => { const qk = gorselOzne(qk0), ak = gorselKok(alt); return qk.some((k) => ak.some((a) => a.startsWith(k) || k.startsWith(a))); };
 const keysOf = (s: string): string[] => [...new Set((String(s || "").toLocaleLowerCase("tr").match(/[\p{L}\d]{4,}/gu) || []).map((w) => w.slice(0, 6)))];
 // Konunun alt başlıkları ("altın", "mevduat faizi"…) bir metinde geçiyor mu: sözcük başından kök eşleşmesi.
@@ -614,7 +623,10 @@ const blocked = (h: string) => BLOCK.some((b) => h === b || h.endsWith("." + b))
    sayfa içeriğindeki satış imi (KN_SATIS) yalnız burada: istemci kaydında tam metin yok. */
 const KN_KULLANICI = /(^|\.)(medium\.com|blogspot\.com|wordpress\.com|substack\.com|tumblr\.com|wixsite\.com|weebly\.com|issuu\.com|slideserve\.com|slides\.com|studocu\.com|coursehero\.com|brainly\.com|academia\.edu)$/i;
 const KN_SATIS_YOL = /(^|\/)(shop|store|product|products|urun|urunler|magaza|cart|sepet|satin-al)(\/|$)/, KN_VIDEO_YOL = /(^|\/)([\w-]*-)?(videos?|webinars?)(\/|$)/;
-const KN_BASLIK: [string, RegExp][] = [["police", /\b(clinical|medical|coverage|reimbursement|payment)\s+polic(y|ies)\b|\bpolicy\s+bulletin\b|(^|[^a-zçğıöşü])(klinik|tıbbi|teminat|geri ödeme|ödeme)\s+poliçe|poliçe\s+bülten/i], ["video", /\b(educational|training|instructional|patient education)\s+videos?\b|\bvideo\s+(library|gallery|series|center|centre)\b|\bwebinars?\b/i], ["ticari", /(^|[^a-zçğıöşü])(fiyat listesi|fiyatlar[ıi]?\s+(?:20\d\d|güncel)|güncel fiyat|satın al(?:ın|abilirsiniz)?(?![a-zçğıöşü])|hemen satın al|şimdi satın al)|\b(price list|buy now|canvas prints?|art reproductions?|oil painting reproductions?)\b/i]];
+const KN_BASLIK: [string, RegExp][] = [["police", /\b(clinical|medical|coverage|reimbursement|payment)\s+polic(y|ies)\b|\bpolicy\s+bulletin\b|(^|[^a-zçğıöşü])(klinik|tıbbi|teminat|geri ödeme|ödeme)\s+poliçe|poliçe\s+bülten/i], ["video", /\b(educational|training|instructional|patient education)\s+videos?\b|\bvideo\s+(library|gallery|series|center|centre)\b|\bwebinars?\b/i], ["ticari", /(^|[^a-zçğıöşü])(fiyat listesi|fiyatlar[ıi]?\s+(?:20\d\d|güncel)|güncel fiyat|satın al(?:ın|abilirsiniz)?(?![a-zçğıöşü])|hemen satın al|şimdi satın al)|\b(price list|buy now|canvas prints?|art reproductions?|oil painting reproductions?)\b/i], ["arac", /\bcalculators?\b|(^|[^a-zçğıöşü])(hesaplayıcı|hesap makinesi|hesaplama aracı)/i], ["sinav", /\b(test|exam)\s+prep\b|\b(mcat|usmle|nclex)\b|\bflashcards?\b|\bstudy\s+guide\b|(^|[^a-zçğıöşü])(sınav[a-zçğıöşü]* hazırlık|soru bankası)/i]];
+/* #92 §11 (canlı v91-R1 Medical kaynakçası: hesap makinesi ve sınav hazırlık siteleri): araç ve sınav-hazırlık sayfası birincil kaynak değildir. Engel değil:
+   KN_CEZA kadar geri düşer, akademik/resmî kaynak varken geride kalır; tek kaynaksa yine kullanılır. İstemci kopyası KK_ARAC/KK_SINAV (birebir). */
+const KN_ARAC = /(^|[\/.-])(calculators?|calc|hesaplama|hesaplayici|hesap-makinesi)([\/.-]|$)/, KN_SINAV = /(^|[\/.-])(test-?prep|exam-?prep|mcat|usmle|nclex|flashcards?|study-?guides?|quizlet|sinav-?hazirlik|soru-?bankasi|ders-?notlari)([\/.-]|$)/;
 const KN_SATIS = /(?<![a-zçğıöşü])(?:sepete ekle|add to (?:cart|bag|basket)|satın al(?:ın|abilirsiniz)?|buy now|shop now|ücretsiz kargo|free shipping|stokta(?:dır)?|kdv dahil|teklif al(?:ın)?|get a (?:free )?quote|request a quote)(?![a-zçğıöşü])/gi, KN_CEZA = 0.3;
 const knSinif = (url: string, title = "", text = ""): string => {
   const h = hostOf(url); if (!h) return ""; let p = ""; try { p = decodeURIComponent(new URL(url).pathname).toLowerCase(); } catch { p = ""; }
@@ -623,9 +635,13 @@ const knSinif = (url: string, title = "", text = ""): string => {
   if (TRUSTED.test(h)) return "";
   if (KN_SATIS_YOL.test(p)) return "ticari";
   if (KN_VIDEO_YOL.test(p)) return "video";
+  if (KN_ARAC.test(h + p)) return "arac";
+  if (KN_SINAV.test(h + p)) return "sinav";
   for (const [k, re] of KN_BASLIK) if (re.test(String(title || "").toLocaleLowerCase("tr"))) return k;
   return new Set((String(text || "").slice(0, 20000).toLocaleLowerCase("tr").match(KN_SATIS) || []).map((x) => x.toLowerCase())).size >= 2 ? "ticari" : "";      /* #90 denetim: en az iki FARKLI satış imi; "satın alma davranışı", tek "checkout"/"in stock" geçen araştırma metni ticari değil */
 };
+/* #92: sıralamadaki ceza için tür. DOI'li makale başlığında "calculator" geçti diye araç sayılmaz ("A risk calculator for…": istemcide de DOI türü akademik yapar). */
+const knSirala = (url: string, title = "", text = ""): string => { const k = knSinif(url, title, text); return (k === "arac" || k === "sinav") && doiOf(url) ? "" : k; };
 // yayın yılı: Tavily tarih vermezse sayfanın başındaki tarihten ya da adresten bul
 const AY = "ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec";
 const findYear = (text: string, url: string): string => {
@@ -1520,6 +1536,18 @@ SEMANTIC LAYOUT CONTRACT (#91: decide each slide's form from what its content IS
 - Three or more values of one measure in one unit → kind "chart" with its unit, period and scope stated ("pie" only for parts of one whole). One to four separate headline measurements → kind "stat"; every value keeps its own label, unit and condition (a conditional measure names its condition, e.g. "PPV at 15% prevalence").
 - Independent concepts → "cards", "icons" or "bento". A concrete artwork, place, device or person → an "image" hint with at most 3 short bullets. "list" only for connected analytical sentences.
 - An icon or numbered variant of a list is not variety. Use the forms the content really has and keep plain "list" to under half of the content slides when the sources allow it. Never invent steps, dates, rows or numbers to fill a form; when a form's data is missing, use the simpler form.
+TEACHING FORMS (#92: build the object the idea needs; do not write bullets first and decorate them later). Start the JSON with "forms": one short string per content slide, "N: relation -> kind/design", then write every slide in exactly that form. Relations and their data:
+- contrast of two concepts (A vs B) -> kind "two", "heads" = the two names; each side says what it measures or means, what question it answers and when it matters.
+- two measures defined side by side -> kind "two", "heads" = the two names; each side: its definition, then its formula "Name = (numerator) ÷ (denominator)".
+- four outcomes of two yes/no dimensions (a result against the true state, a decision against a condition) -> kind "table": headers ["", first column case, second column case], two rows, every cell names its outcome in at most 6 words.
+- a threshold, cut-off or reference range -> kind "diagram", "dir":"LR": the zones in order (below, within, above) and what each leads to, with qualitative labels.
+- a path that depends on an earlier result (a second step only after a first one) -> kind "diagram" whose edges carry the condition ("positive", "negative").
+- an ordered mechanism or procedure -> design "process"; developments over time -> kind "time"; one measure across categories or years -> kind "chart"; separate headline measurements -> kind "stat"; independent concepts -> "cards", "icons" or "bento"; a physical artwork, place, device or person -> "image" with at most 3 short bullets; a connected argument -> "list".
+- Conceptual forms carry no invented measurement: without a figure in the sources the diagram or matrix stays qualitative and is never drawn as measured data. An illustrative case is labelled as hypothetical ("Hypothetical example:", Turkish "Varsayımsal örnek:").
+- An abstract idea (a definition, ratio, probability, rule or criterion) gets NO "image": a photo of people or equipment explains nothing there; use the form above. A slide about a technique shows a work that demonstrates the technique, never a portrait of its author, and an image must show the thing the slide explains, not merely the same period, person or general topic.
+- A title delivers what it names: every concept in a title ("A and B", "A vs B") is defined or shown on that slide; otherwise name only what the slide covers.
+ACADEMIC VOICE: state the finding itself; a website, calculator, blog or "the source" is never the subject of a sentence ("X.com defines...", "According to the Y calculator..."). Name an institution only when it produced the measurement. Prefer peer-reviewed studies, official bodies and professional societies over calculators, exam-preparation pages and blogs when both are given.
+LANGUAGE: proofread every word of the output language; no invented or misspelled words (Turkish "gigavatlarca", never "gigafatlarca"), correct suffixes and standard terminology.
 NOTES: every note 55-75 words (never under 45), with one source detail not on the slide; a separate notes pass is skipped when notes are complete.`;
 const YZ_STIL: Record<string, string> = {
   ogret: "teaching deck — build understanding step by step: definition, then a worked example taken from the sources, then a common mistake, with a short check question in the notes; prefer process and timeline designs over plain lists.",
@@ -2978,7 +3006,7 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
       // 3) Birleştir: aynı adres bir kez, alan adı başına en çok 2, puana göre sırala.
       const seen = new Set<string>(); const perHost: Record<string, number> = {}; let untrusted = 0;
       const web = tv.flat().filter((r: any) => r?.url && (r.content || r.raw_content) && !blocked(hostOf(r.url)))
-        .map((r: any) => ({ ...r, _asp: aspHit(aspects, String(r.title || "") + " " + String(r.raw_content || r.content || "").slice(0, 12000)), _kn: knSinif(String(r.url), String(r.title || ""), String(r.raw_content || r.content || "")) }))
+        .map((r: any) => ({ ...r, _asp: aspHit(aspects, String(r.title || "") + " " + String(r.raw_content || r.content || "").slice(0, 12000)), _kn: knSirala(String(r.url), String(r.title || ""), String(r.raw_content || r.content || "")) }))
         // alt başlıkları taşıyan kaynak öne geçer: kurumsal ama konuyu yanıtlamayan sayfa (yalnız veri) tek başına deste kurmasın
         .sort((a: any, b: any) => (Number(b.score) || 0) + trust(hostOf(b.url)) + 0.12 * b._asp - (Number(a.score) || 0) - trust(hostOf(a.url)) - 0.12 * a._asp - KN_CEZA * ((b._kn ? 1 : 0) - (a._kn ? 1 : 0)))
         .filter((r: any) => { const u0 = String(r.url).split("#")[0]; const h = hostOf(u0); if (seen.has(u0) || (perHost[h] || 0) >= 2 || /wikipedia\.org$/.test(h)) return false; seen.add(u0); perHost[h] = (perHost[h] || 0) + 1; return true; })
@@ -3297,7 +3325,11 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     /* Düşen asetatın öncesindeki not son cümlesinde ona köprü kurar ("şimdi
        Armstrong'ın ünlü sözüne bakalım" — o asetat destede yoktu, 14.11.2026);
        asetat düşünce o cümle de düşer. */
-    const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - slides0.length));      /* #86: devam yalnız sayfa bütçesi içinde */
+    /* #92 §6 (canlı v91-R1 Medical: 12 istendi, 11 üretildi): doğrulamada BOŞALAN asetat aşağıda atılır ama bütçe hesabında yer tutuyordu; devam içeriği
+       (taşan madde/tablo satırı/KPI) "yer yok" diye nota gidiyor, sonra boş asetat düşünce sayı eksik kalıyordu. Bütçe artık dolu asetatlarla hesaplanır:
+       boşalan asetatın yeri, aynı destenin DOĞRULANMIŞ ve ekrana sığmamış içeriğine açılır. Yeni içerik üretilmez; devam içeriği yoksa eksik dürüstçe kalır. */
+    const dolu0 = slides0.filter((x: any) => x && x.title && ((x.bullets || []).length || (x.stats || []).length || x.chart || x.table || x.diagram)).length;
+    const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - dolu0));      /* #86: devam yalnız sayfa bütçesi içinde */
     dropRepeats(slides, lang);
     dropEchoes(slides, lang);
     slides.forEach((x: any) => { x.notes = noteFit(x, lang); }); noteEchoes(slides);

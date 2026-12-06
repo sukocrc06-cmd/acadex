@@ -163,7 +163,7 @@ else {
       assert.ok(R.qa0 && uyari(R.qa0).length >= 3, 'fixture uyarı üretmeli: ' + JSON.stringify(R.qa0));
       assert.equal(R.oto.length, 1, 'otomatik geçiş bir kez koşar: ' + R.oto.length);
       assert.ok(R.oto[0].r.yap.length + R.oto[0].r.cozulmedi >= 3, JSON.stringify(R.oto[0].r));
-      assert.ok(R.sv.is >= 4 && R.sv.kabul === R.sv.is, 'sunucu önerileri: ' + JSON.stringify(R.sv));
+      assert.ok(R.sv.is >= 3 && R.sv.kabul === R.sv.is, 'sunucu önerileri: ' + JSON.stringify(R.sv));      /* #92 §8: Rönesans düzeneğinde 4 işten biri rahat sığan (yazısı küçülmemiş, ≤28 sözcük) uzun maddeydi; artık bulgu değil, modele gitmez (ölçüldü: kural kapalıyken 4, açıkken 3) */
       const k0 = new Set(uyari(R.qa0).map(anah)), k1 = uyari(R.qa1).map(anah);
       assert.ok(k1.length <= k0.size, 'uyarılar artmamalı');
       assert.deepEqual(k1.filter((k) => k.startsWith('UNVERIFIED_NUMBERS@')).sort(),

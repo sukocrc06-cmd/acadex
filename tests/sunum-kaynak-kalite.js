@@ -80,7 +80,7 @@ test('A2 sunucu listeleriyle birebir: KK_GUVEN = TRUSTED, KK_ENGEL = BLOCK (sunu
 test('A3 sürüm/imza: kayıtlı kalite tazeyse aynen okunur; adres/tarih/tür değişince yeniden hesaplanır; kaynakKur kalitesi #49 biçiminde kalır', () => {
   const k = kay('https://www.tuik.gov.tr/x', ['a b c']); C.kkKaydet([k]);
   assert.deepEqual(Object.keys(k.kalite).sort(), ['doi', 'durum', 'guvenilir', 'imza', 'kunye', 'sendika', 'surum', 'tarih', 'tur', 'yil', 'yontem']);
-  assert.equal(k.kalite.surum, 4);      /* #81: ISSN yıl kuralı sürümü 3 yaptı; #90: kaynak niteliği türü (kkNitelik) ve .edu blogu 4 yaptı */
+  assert.equal(k.kalite.surum, 5);      /* #81: ISSN yıl kuralı sürümü 3 yaptı; #90: kaynak niteliği türü (kkNitelik) ve .edu blogu 4 yaptı; #92: hesaplama aracı / sınav hazırlık türü 5 yaptı */
   assert.equal(C.kkKalite(k), k.kalite, 'taze: aynı nesne');
   const k2 = Object.assign({}, k, { url: 'https://www.ornek-site.com/a' }); assert.equal(C.kkKalite(k2).durum, 'unknown', 'adres değişti: bayat → yeniden');
   const k3 = Object.assign({}, k, { kalite: Object.assign({}, k.kalite, { surum: 0, durum: 'blocked' }) }); assert.equal(C.kkKalite(k3).durum, 'official', 'eski sürüm yeniden hesaplanır');

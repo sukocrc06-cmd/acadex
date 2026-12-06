@@ -379,6 +379,7 @@ if (!CHROME) {
     var D0 = S.deck(), son = D0.slides.pop();
     D0.slides.push({ id: 'gq-im1', lay: 'list', bg: 'clear', els: [{ id: 'gq-h1', type: 'h', x: 70, y: 46, w: 820, h: 74, text: 'Görselli asetat', size: 40 }, { id: 'gq-u1', type: 'ul', x: 70, y: 150, w: 420, h: 300, text: 'Bir madde\\nİkinci madde', size: 22 }, { id: 'gq-i1', type: 'img', x: 520, y: 150, w: 380, h: 260, src: cv.toDataURL('image/png') }] },
       { id: 'gq-im2', lay: 'list', bg: 'clear', els: [{ id: 'gq-h2', type: 'h', x: 70, y: 46, w: 820, h: 74, text: 'Uzak görsel', size: 40 }, { id: 'gq-i2', type: 'img', x: 520, y: 150, w: 380, h: 260, src: 'https://unreachable.invalid/gq.jpg' }] }, son);
+    S.dirty(); await bekle(800); S.saveNow(); await bekle(3500); await dur(1500);      /* #92: asetat ekleyen gerçek yol dirty() çağırır; kendiliğinden gündem o anda eşitlenir (denetimden ÖNCE). Arka kapıdan eklenip dirty çağrılmazsa gündem ilk kayıtta eşitlenir ve özet haklı olarak bayatlar */
   `;
   const ANA = (sen, strips, lang, gorselli) => ONCU(sen) + bas(strips, PM(lang)) + (gorselli ? GORSELLI : '') + `
     ${lang === 'en' ? "localStorage.setItem('acadexUILang', 'en'); window.AX_EN = { t: {} };" : ''}

@@ -112,7 +112,8 @@ test('A5 hedefli araştırma dürüst: denetçi desteklemezse hiçbir şey deği
   const r0 = await kos(); assert.equal(r0.j.engine.hedefli.aday, 0); assert.equal(r0.say.hedefli, 0); assert.ok(!r0.say.sorgu.some((q) => /Panel verimi/.test(q)));
 });
 test('A6 mutasyon: devam asetatı kaldırılırsa (eski nota taşıma) A1 yakalar', async () => {
-  const m = derle(degis(SRV_K, '    const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - slides0.length));', '    const slides = slides0.map((x: any) => { delete x.devam; return x; });'));
+  const m = derle(degis(SRV_K, '    const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - dolu0));'      /* #92: bütçe boşalan asetatı saymaz (dolu0); mutasyonun hedef satırı aynı çağrı */
+   , '    const slides = slides0.map((x: any) => { delete x.devam; return x; });'));
   const r = await kos({ slideCount: 15, contentCount: 13 }, { kaynak: m }); assert.ok(!bul(r.j, 'Bölgeler (devam)') && !bul(r.j, 'Riskler (devam)'), 'mutasyon etkisiz');
 });
 
