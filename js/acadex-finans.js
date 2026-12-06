@@ -18,8 +18,12 @@
   /* istatistik giriş dersi (11.11.2026): haftalık ders yolu ayrı lab'da (labs/istat/), aynı katmanda açılır; anahtar 'istat-<yol|gN>' */
   var IST = { yol: 'Ders yolu', g1: '1. hafta · Veri ve ölçekler', g2: '2. hafta · Anakütle ve örneklem', g3: '3. hafta · Veri ve frekans tabloları', g4: '4. hafta · Grafikler', g5: '5. hafta · Mod ve medyan', g6: '6. hafta · Ortalamalar', g7: '7. hafta · Olasılık', g9: '9. hafta · Değişkenlik', g10: '10. hafta · Kesikli dağılımlar', g11: '11. hafta · Binom ve Poisson', g12: '12. hafta · Hipergeometrik', g13: '13. hafta · Sürekli değişken', g14: '14. hafta · Düzgün ve üstel', g15: '15. hafta · Normal dağılım', b1: 'Bahar 1 · Örnekleme yöntemleri', b2: 'Bahar 2 · Nokta tahmini', b3: 'Bahar 3 · Güven aralıkları', b4: 'Bahar 4 · Hipotez testi', b5: 'Bahar 5 · z, t, oran ve varyans testleri', b6: 'Bahar 6 · İki örneklem testleri', b7: 'Bahar 7 · ANOVA', b9: 'Bahar 9 · Korelasyon', b10: 'Bahar 10 · Regresyon', b11: 'Bahar 11 · Binom, işaret, ki-kare', b12: 'Bahar 12 · Sıra testleri', b13: 'Bahar 13 · İndeks sayıları', b14: 'Bahar 14 · Karar teorisi' };
   window.AX_ISTAT = IST;
-  var labOf = function (k) { return /^sirket-/.test(k) ? 'sirket' : /^istat-/.test(k) ? 'istat' : 'finans'; };
+  /* kariyer kulesi (06.12.2026): banka → KOBİ → holding mesaileri ayrı lab'da (labs/kule/); anahtar 'kule' ya da 'kule-<kat>[.<mesai>]' */
+  var KULE = { kule: 'Kariyer kulesi', banka: 'Banka şubesi', kobi: 'KOBİ ve mali müşavirlik', holding: 'Holding finans koordinatörlüğü' };
+  window.AX_KULE = KULE;
+  var labOf = function (k) { return /^kule(-|$)/.test(k) ? 'kule' : /^sirket-/.test(k) ? 'sirket' : /^istat-/.test(k) ? 'istat' : 'finans'; };
   var info = function (k) {
+    if (labOf(k) === 'kule') { var h = k === 'kule' ? 'kule' : k.slice(5), kat = h.split('.')[0]; return KULE[kat] && /^[a-z]+(\.[a-z]+)?$/.test(h) ? { lab: 'kule', tab: h, src: 'labs/kule/index.html', name: 'Acadex Finans · ' + KULE[kat] } : null; }
     if (labOf(k) === 'sirket') { var t = k.slice(7); return SK[t] ? { lab: 'sirket', tab: t, src: 'labs/sirket/index.html', name: 'Acadex Şirket · ' + SK[t] } : null; }
     if (labOf(k) === 'istat') { var u = k.slice(6); return IST[u] ? { lab: 'istat', tab: u, src: 'labs/istat/index.html', name: 'Acadex İstatistik · ' + IST[u] } : null; }
     return ST[k] ? { lab: 'finans', tab: k, src: SRC, name: 'Acadex Finans · ' + ST[k] } : null;

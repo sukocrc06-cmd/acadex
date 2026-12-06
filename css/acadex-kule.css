@@ -1,0 +1,45 @@
+/* ==========================================================================
+   ACADEX FİNANS · KARİYER KULESİ PANOSU (css/acadex-kule.css + js/acadex-kule.js), 06.12.2026
+   Finans panelinin başı: izometrik kule + unvan + sıradaki mesai + üç kat. Altında "ders atölyesi" başlığı.
+   ========================================================================== */
+#finans-view .axk-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.92fr);gap:22px 34px;align-items:center;margin:0 0 34px;padding:26px 28px;border-radius:26px;
+  background:radial-gradient(120% 90% at 100% 0,#DCEBF8 0,rgba(220,235,248,0) 60%),linear-gradient(180deg,#FFFDF8,#F6F2EA);border:2px solid #0D1838;box-shadow:0 30px 60px -40px rgba(13,24,56,.65)}
+@media (max-width:960px){#finans-view .axk-hero{grid-template-columns:1fr;padding:20px}}
+#finans-view .axk-hero .eyb{font-size:24px;color:#2F6FB0}
+#finans-view .axk-hero h1{margin:0;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.03em;font-weight:800;color:#0D1838}
+#finans-view .axk-sub{margin:10px 0 18px;max-width:58ch;font-size:16.5px;line-height:1.55;color:#46506A}
+#finans-view .axk-unvan{display:flex;gap:14px;align-items:center;max-width:520px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1.5px #E1E5EE,0 12px 24px -20px rgba(13,24,56,.5)}
+#finans-view .axk-rozet{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:conic-gradient(from 200deg,#F2C230,#E0A526,#F2C230);border:2px solid #0D1838;font:800 21px "Bricolage Grotesque",system-ui,sans-serif;color:#0D1838;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+#finans-view .axk-ub{flex:1;min-width:0}#finans-view .axk-ub small{display:block;font-size:12px;color:#6A7593}#finans-view .axk-ub b{display:block;font-size:20px;color:#0D1838;margin:1px 0 6px}
+#finans-view .axk-bar{display:block;height:9px;border-radius:9px;background:#E8EEF5;overflow:hidden;margin-bottom:5px}#finans-view .axk-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2F6FB0,#6B4FB3);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#finans-view .axk-mesai{position:relative;display:block;width:100%;max-width:520px;margin:14px 0 0;padding:15px 56px 15px 18px;text-align:left;border:2px solid #0D1838;border-radius:18px;background:linear-gradient(120deg,#0D1838,#24345C);color:#fff;box-shadow:0 12px 0 -7px #F2C230;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+#finans-view .axk-mesai:hover{transform:translateY(-3px)}
+#finans-view .axk-mu{display:block;font-size:19px;color:#F2C230}#finans-view .axk-mesai b{display:block;font-size:22px;margin:1px 0}#finans-view .axk-mesai small{color:#C9D7EA;font-size:13px}
+#finans-view .axk-ok{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px}
+#finans-view .axk-katlar{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:520px}
+#finans-view .axk-kb{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;text-align:left;border:1.5px solid #E1E5EE;border-left:7px solid var(--kc);border-radius:13px;background:#fff;color:#0D1838;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s}
+#finans-view .axk-kb:hover{transform:translateX(4px);box-shadow:0 10px 20px -16px rgba(13,24,56,.6)}
+#finans-view .axk-kb > .mono{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--kc) 14%,#fff);color:var(--kc);font-weight:600}
+#finans-view .axk-kb > span:nth-child(2){flex:1;min-width:0}#finans-view .axk-kb b{display:block;font-size:15px}#finans-view .axk-kb small{display:block;font-size:12px;color:#6A7593;margin-top:1px}
+#finans-view .axk-kb em{flex:none;font-style:normal;font-size:12.5px;padding:3px 8px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--kc) 22%,#fff) calc(var(--p,0) * 1%),#F1F4F9 0);color:#0D1838}
+#finans-view .axk-for{margin:14px 0 0;font-size:11.5px;color:#6A7593}
+#finans-view .axk-r{border-radius:22px;overflow:hidden;border:2px solid #0D1838;background:#EAF3FB;min-height:200px}
+#finans-view .axk-r svg{display:block;width:100%;height:auto}
+#finans-view .axk-kat{cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1),filter .2s}
+#finans-view .axk-kat:hover,#finans-view .axk-kat:focus-visible{transform:translateY(-5px);filter:drop-shadow(0 8px 8px rgba(13,24,56,.25));outline:none}
+#finans-view .axk-tab{font:800 11px "Bricolage Grotesque",system-ui,sans-serif}
+@media (prefers-reduced-motion:no-preference){
+  #finans-view .axk-pn{animation:axk-yan .6s both;animation-delay:calc(var(--i) * 40ms)}
+  #finans-view .axk-bulut{animation:axk-bulut 40s linear infinite}#finans-view .axk-bulut.b2{animation-duration:55s;animation-direction:reverse}
+  #finans-view .axk-anten{animation:axk-blink 1.4s steps(2) infinite}
+  #finans-view .axk-kabin{animation:axk-kabin 1.6s cubic-bezier(.2,.8,.2,1) both}
+  #finans-view .axk-ok{animation:axk-it 1.4s ease-in-out infinite}
+}
+@keyframes axk-yan{from{opacity:0}}
+@keyframes axk-bulut{0%,100%{transform:translateX(-30px)}50%{transform:translateX(50px)}}
+@keyframes axk-blink{50%{opacity:.2}}
+@keyframes axk-kabin{from{transform:translateY(var(--y0))}}
+@keyframes axk-it{50%{transform:translate(5px,-50%)}}
+#finans-view .axk-atolye{margin:8px 0 18px;padding-top:22px;border-top:2px dashed #CBD5E1}
+#finans-view .axk-atolye .eyb{font-size:22px;color:#1E5B8C}
+#finans-view .axk-atolye h2{margin:2px 0 0;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em;color:#0D1838}

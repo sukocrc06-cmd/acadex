@@ -90,6 +90,7 @@
 <link rel="stylesheet" href="css/acadex-medlab.css">
 <link rel="stylesheet" href="css/acadex-medlab-profil.css">
 <link rel="stylesheet" href="css/acadex-finans.css">
+<link rel="stylesheet" href="css/acadex-kule.css">
 <link rel="stylesheet" href="css/acadex-sinav.css">
 <link rel="stylesheet" href="css/acadex-masa-renk.css">
 
@@ -2416,26 +2417,31 @@
 </div>
       </section>
 
-      <!-- Acadex Finans: finans, muhasebe ve uluslararası ticaret istasyonları (js/acadex-finans.js, labs/finans/) -->
+      <!-- Acadex Finans: kariyer kulesi (js/acadex-kule.js, labs/kule/) + ders atölyesi istasyonları (js/acadex-finans.js, labs/finans/) -->
       <section id="finans-view" class="dashboard-view-section axd axf">
 <div class="axf-main">
-<header class="axf-head land">
-<div>
-<span class="eyb hand">liman ofisi</span>
-<h1 class="disp">Acadex Finans</h1>
-<p class="axf-sub hand">finans, muhasebe ve uluslararası ticaret için kurulmuş istasyonlar.</p>
+<section class="axk-hero land" data-kule-hero aria-labelledby="axk-t">
+<div class="axk-l">
+<span class="eyb hand">kariyer kulesi</span>
+<h1 class="disp" id="axk-t">Acadex Finans</h1>
+<p class="axk-sub">Stajyer olarak gir, CFO olarak çık. Bankanın, bir KOBİ'nin ve bir holdingin gerçek günlük işleri: müşteri gelir, fatura düşer, kur oynar; kararını verirsin, sonucu anında görürsün.</p>
+<div class="axk-unvan" data-axk-unvan><span class="axk-rozet" aria-hidden="true">1</span><span class="axk-ub"><small>unvanın</small><b class="disp">Stajyer</b></span></div>
+<button type="button" class="axk-mesai" data-axk-mesai data-finans-open="kule-banka.gise" data-lm-skip><span class="axk-mu hand">sıradaki mesai</span><b class="disp" data-axk-ma>Gişe ve kasa</b><small data-axk-mk>Banka şubesi</small><span class="axk-ok" aria-hidden="true">→</span></button>
+<ol class="axk-katlar">
+<li><button type="button" class="axk-kb" data-finans-open="kule-holding" data-axk-kat="holding" data-lm-skip style="--kc:#6B4FB3"><span class="mono">K3</span><span><b>Holding finans koordinatörlüğü</b><small>grup şeması · konsolidasyon · sermaye · kur riski · yönetim kurulu</small></span><em class="mono" data-axk-y>%0</em></button></li>
+<li><button type="button" class="axk-kb" data-finans-open="kule-kobi" data-axk-kat="kobi" data-lm-skip style="--kc:#D9932B"><span class="mono">K2</span><span><b>KOBİ ve mali müşavirlik</b><small>belgeden yevmiyeye · KDV · bordro · nakit krizi · maliyet</small></span><em class="mono" data-axk-y>%0</em></button></li>
+<li><button type="button" class="axk-kb" data-finans-open="kule-banka" data-axk-kat="banka" data-lm-skip style="--kc:#2F6FB0"><span class="mono">K1</span><span><b>Banka şubesi</b><small>gişe · bireysel kredi · KOBİ kredisi · hazine · teftiş</small></span><em class="mono" data-axk-y>%0</em></button></li>
+</ol>
+<p class="axk-for mono">Bankacılık sınavları (MT, uzman ve müfettiş yardımcılığı) · SMMM staja giriş · SPK lisans · KPSS A</p>
 </div>
-<div class="axf-port" aria-hidden="true"><svg viewBox="0 0 440 130">
-<rect width="440" height="130" rx="12" fill="#DCEBF6"/>
-<rect x="0" y="92" width="440" height="38" fill="#2C77B0"/><g class="axf-wv" fill="#fff" opacity=".28"><rect x="10" y="104" width="26" height="3" rx="1.5"/><rect x="90" y="116" width="30" height="3" rx="1.5"/><rect x="170" y="106" width="22" height="3" rx="1.5"/><rect x="250" y="118" width="30" height="3" rx="1.5"/><rect x="330" y="108" width="26" height="3" rx="1.5"/><rect x="410" y="116" width="26" height="3" rx="1.5"/><rect x="490" y="106" width="26" height="3" rx="1.5"/></g>
-<rect x="320" y="86" width="120" height="44" fill="#D9DED6"/><path d="M320 86H440" stroke="#9AA6B8" stroke-width="2"/>
-<g stroke="#0D1838" stroke-width="3" fill="none"><path d="M380 86V14M300 18H420M380 36L412 18"/></g>
-<g class="axf-trolley"><path d="M336 18v24" stroke="#0D1838" stroke-width="1.5"/><rect x="324" y="42" width="24" height="13" fill="#C8553D" stroke="#0D1838" stroke-width="1.5"/></g>
-<g class="axf-ship"><path d="M40 92h220l-14 18H54z" fill="#1E5B8C"/><rect x="62" y="74" width="26" height="18" fill="#C8553D" stroke="#0D1838" stroke-width="1.5"/><rect x="90" y="74" width="26" height="18" fill="#E0A526" stroke="#0D1838" stroke-width="1.5"/><rect x="118" y="74" width="26" height="18" fill="#1F8A7A" stroke="#0D1838" stroke-width="1.5"/><rect x="76" y="56" width="26" height="18" fill="#2F6FB0" stroke="#0D1838" stroke-width="1.5"/><rect x="104" y="56" width="26" height="18" fill="#6B4FB3" stroke="#0D1838" stroke-width="1.5"/><rect x="206" y="58" width="22" height="34" fill="#F4F1EA" stroke="#0D1838" stroke-width="1.5"/><rect x="206" y="58" width="22" height="7" fill="#0D1838"/><path d="M217 58V44" stroke="#0D1838" stroke-width="2"/></g>
-<g class="axf-hesi" transform="translate(268 30)"><rect x="0" y="0" width="34" height="48" rx="7" fill="#B5D4F4" stroke="#0D1838" stroke-width="2.4"/><rect x="5" y="5" width="24" height="11" rx="2" fill="#0D2440"/><text x="26" y="13.5" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#7FE0C2" text-anchor="end" class="axf-scr">+%8</text><circle cx="11" cy="23" r="2.4" fill="#0D1838"/><circle cx="23" cy="23" r="2.4" fill="#0D1838"/><path d="M12 29q5 4 10 0" stroke="#0D1838" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#2F6FB0"><rect x="5" y="35" width="6" height="4" rx="1"/><rect x="14" y="35" width="6" height="4" rx="1"/><rect x="23" y="35" width="6" height="4" rx="1" fill="#C8553D"/><rect x="5" y="41" width="6" height="4" rx="1"/><rect x="14" y="41" width="6" height="4" rx="1"/><rect x="23" y="41" width="6" height="4" rx="1" fill="#E0A526"/></g></g>
-</svg></div>
-</header>
+<div class="axk-r" data-axk-kule aria-hidden="false"></div>
+</section>
 
+<div class="axk-atolye land">
+<span class="eyb hand">ders atölyesi</span>
+<h2 class="disp">Konuyu ders gibi çalış</h2>
+<p class="axf-sub hand">kulede takıldığın konunun animasyonlu anlatımı ve alıştırmaları: faiz, muhasebe, portföy, dış ticaret, analiz, kur, türev, kişisel finans.</p>
+</div>
 <section class="axf-yard land" aria-labelledby="axf-yt">
 <h2 class="vh" id="axf-yt">İstasyonlar</h2>
 <p class="axf-note hand">bugün hangi konteyneri açıyoruz?</p>
@@ -2562,7 +2568,7 @@
 </div>
 <div class="axm-run axf-run" data-finans-run="" hidden role="dialog" aria-modal="true" aria-labelledby="axf-run-t">
 <div class="axm-run-top">
-<button type="button" class="axm-back" data-finans-close=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12 H5 M11 5.5 L4.5 12 L11 18.5"/></svg>Limana dön</button>
+<button type="button" class="axm-back" data-finans-close=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12 H5 M11 5.5 L4.5 12 L11 18.5"/></svg>Finans paneline dön</button>
 <h2 class="disp" id="axf-run-t" data-finans-title="">Acadex Finans</h2>
 <a class="axm-newtab" data-finans-newtab="" href="labs/finans/index.html" target="_blank" rel="noopener">yeni sekmede aç</a>
 </div>
@@ -3306,6 +3312,7 @@
 <script src="js/acadex-medlab.js"></script>
 <script src="js/acadex-finans.js"></script>
 <script src="js/acadex-liman.js"></script>
+<script src="js/acadex-kule.js"></script>
 <script src="js/acadex-medlab-acadia.js"></script>
 <script src="js/acadia-yerinde.js"></script>
   <script src="js/avatar-studio.js"></script>
