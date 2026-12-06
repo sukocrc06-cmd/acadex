@@ -44,7 +44,7 @@ function sahteDom() {
   const li = (id, active) => { const l = new El('li', ['sidebar-item'], 'side-' + id); if (active) l.classList.add('active'); const a = l.add(new El('a')); const s = a.add(new El('span', ['lbl'])); s.textContent = id; return l; };
   const grp = (g, ids) => { const d = nv.add(new El('div', ['ax-grp'])); d.attrs['data-grp'] = g; d.dataset = { grp: g }; const b = d.add(new El('button', ['ax-grp-b'])); b.add(new El('span', ['ax-grp-n'])); const u = d.add(new El('ul', ['ax-grp-ul'])); ids.forEach((i) => u.add(li(i))); return d; };
   nv.add(li('home', true));
-  const G = { calis: grp('calis', ['planner', 'notebook', 'cards', 'sourcehub', 'acadia']), lab: grp('lab', ['studylab', 'medlab', 'finans']), belge: grp('belge', ['docs', 'feed', 'acadexsunum']), olc: grp('olc', ['exams']) };
+  const G = { calis: grp('calis', ['planner', 'notebook', 'cards', 'sourcehub', 'acadia']), lab: grp('lab', ['studylab', 'medlab']), belge: grp('belge', ['docs', 'feed', 'acadexsunum']), olc: grp('olc', ['exams']) };
   const document = { documentElement: root, body, readyState: 'complete', querySelector: (s) => root.querySelector(s), querySelectorAll: (s) => root.querySelectorAll(s), getElementById: (id) => root.all().find((e) => e.id === id) || null, addEventListener() {}, contains: () => true, createElement: (t) => new El(t) };
   return { document, G, root, byId: document.getElementById };
 }
@@ -56,7 +56,7 @@ function yukle() {
 }
 
 test('her panel menüde bir grupta, hiçbiri kaybolmadı', () => {
-  const beklenen = { planner: 'calis', notebook: 'calis', cards: 'calis', sourcehub: 'calis', acadia: 'calis', studylab: 'lab', medlab: 'lab', finans: 'lab', docs: 'belge', feed: 'belge', acadexsunum: 'belge', exams: 'olc', sandbox: 'proje', 'sandbox-interaction': 'proje' };
+  const beklenen = { planner: 'calis', notebook: 'calis', cards: 'calis', sourcehub: 'calis', acadia: 'calis', studylab: 'lab', medlab: 'lab', docs: 'belge', feed: 'belge', acadexsunum: 'belge', exams: 'olc', sandbox: 'proje', 'sandbox-interaction': 'proje' };
   for (const [id, g] of Object.entries(beklenen)) assert.equal(grupOf(id), g, id);
   assert.equal(grupOf('home'), 'yok', 'Bugün grupsuz, en üstte'); assert.equal(grupOf('settings'), 'yok', 'Ayarlar grupsuz');
   const gs = [...nav.matchAll(/<div class="ax-grp" data-grp="([a-z]+)">/g)].map((m) => m[1]);
@@ -65,10 +65,11 @@ test('her panel menüde bir grupta, hiçbiri kaybolmadı', () => {
   assert.equal((nav.match(/<h4>/g) || []).length, 5, 'dar menü ve tur için grup başlıkları korunur');
 });
 
-test('ızgara: 12 panelin her biri menüdeki elemana bağlı ve kendi ikonuna sahip', () => {
+test('ızgara: 11 panelin her biri menüdeki elemana bağlı ve kendi ikonuna sahip', () => {
   const { api } = yukle();
   const ids = Array.from(api.PANEL, (p) => p.id);
-  assert.equal(ids.length, 12); assert.equal(new Set(ids).size, 12);
+  assert.equal(ids.length, 11); assert.equal(new Set(ids).size, 11);  /* 06.12.2026: Acadex Finans kaldırıldı */
+  assert.ok(!ids.includes('finans'), 'Finans paneli kaldırıldı');
   for (const p of api.PANEL) {
     assert.ok(HTML.includes('id="side-' + p.id + '"'), p.id + ' menüde yok');
     assert.match(api.IKON[p.id] || '', /^<svg class="ic-[a-z]+" viewBox="0 0 48 48" aria-hidden="true"/, p.id + ' ikonu');
@@ -93,7 +94,7 @@ test('grup davranışı: açık görünümün grubu açılır, tek grup açık, 
   G.lab.querySelector('.ax-grp-b').click(); assert.ok(!G.lab.classList.contains('acik'), 'ikinci tık kapatır');
   const ex = t.byId('side-exams').querySelector('a'); G.olc.querySelector('.ax-grp-b').click(); assert.equal(ex.tik, 1, 'Ölç tek panel: doğrudan Sınav platformu');
   t.aktifYap('medlab'); assert.ok(G.lab.classList.contains('acik') && !G.calis.classList.contains('acik'));
-  t.byId('side-finans').style.display = 'none'; t.byId('side-medlab').hidden = true; t.byId('side-studylab').hidden = true; t.api.sayac();
+  t.byId('side-medlab').hidden = true; t.byId('side-studylab').hidden = true; t.api.sayac();
   assert.ok(G.lab.hidden, 'bütün elemanları gizli grup görünmez');
 });
 
