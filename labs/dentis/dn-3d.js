@@ -837,5 +837,6 @@ function tedavi(el, o = {}) {
   };
 }
 
-window.DN3D = { anatomi, cekim, tedavi, agizHazirla, THREE };
+/* ek sahneler (dn-sinema.js: oklüzyon, çürük filmi, anestezi, detartraj) aynı yapı taşlarını kullanır */
+window.DN3D = { anatomi, cekim, tedavi, agizHazirla, THREE, ortak: { sahneKur, agiz, fantom, tween, odak, isin, doku, MAL, alet, yerlestir, lin, AGIZ: () => AGIZ_ON } };
 window.dispatchEvent(new Event('dn3d:hazir'));

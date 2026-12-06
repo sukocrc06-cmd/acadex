@@ -199,7 +199,38 @@ function davye(alt = true) {
   return g;
 }
 
-const YAP = { aerator: () => baslik('aerator'), mikromotor: () => baslik('mikromotor'), ekskavator, asit: () => sirinte('asit'), kompozit: () => sirinte('kompozit'), sirinte: () => sirinte('sirinte'), firca, isik, ege: () => ege(15), guta: () => kon(0xf28b70), kagit: () => kon(0xf6f2ea), ayna, enjektor, elevator, davye: () => davye(true) };
+/* ---------- periodontal aletler (dn-sinema.js · detartraj): Gracey küreti, ultrasonik uç, periodontal sond ---------- */
+function kurete() {
+  const g = new THREE.Group(), s = sap(84, 3.1); s.position.set(0, 24, 9); s.rotation.x = 1.2; g.add(s);
+  const govde = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.2, 0), new THREE.Vector3(0.4, 5, -0.6), new THREE.Vector3(0, 11, 0.8), new THREE.Vector3(0, 18, 4.4), new THREE.Vector3(0, 24, 9)]);
+  g.add(mesh(new THREE.TubeGeometry(govde, 40, 0.55, 10, false), M.krom()));
+  /* bıçak: yarım ay kesitli, ucu yuvarlak, tek kesici kenar (Gracey 1/2 ön dişler için) */
+  const bic = mesh(new THREE.CylinderGeometry(0.62, 0.3, 3.4, 14, 1, false, 0, Math.PI), M.krom(), [0.1, 0.5, 0], [0.25, 0, Math.PI / 2]);
+  g.add(bic); g.add(mesh(new THREE.SphereGeometry(0.34, 12, 8), M.krom(), [0, -1.1, -0.1]));
+  g.userData = { tur: 'kurete' };
+  return g;
+}
+function ultrasonik() {
+  const g = new THREE.Group();
+  const uc = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.3, 3, -0.5), new THREE.Vector3(0, 8, 0.6), new THREE.Vector3(0, 13, 3.4)]);
+  g.add(mesh(new THREE.TubeGeometry(uc, 30, 0.42, 10, false), M.altin()));
+  g.add(mesh(new THREE.CylinderGeometry(1.6, 1.2, 4, 20), M.krom(), [0, 15, 4.6], [0.55, 0, 0]));
+  const gov = mesh(torna([[5.6, 0], [6.2, 12], [6.6, 40], [6.0, 72], [4.8, 82]], 36), M.plastik(0xeaf2f6, { clearcoat: 0.9 })); hizala(gov, new THREE.Vector3(0, 16.5, 5.6), new THREE.Vector3(0, 16.5 + 82 * 0.84, 5.6 + 82 * 0.55)); g.add(gov);
+  const halka = mesh(new THREE.TorusGeometry(6.4, 0.7, 10, 32), M.plastik(0x1f9e92), [0, 28, 13.2], [Math.PI / 2 - 0.58, 0, 0]); g.add(halka);
+  g.userData = { tur: 'ultrasonik' };
+  return g;
+}
+function sond() {
+  const g = new THREE.Group(), s = sap(80, 3); s.position.set(0, 22, 8); s.rotation.x = 1.2; g.add(s);
+  const govde = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 11, 0), new THREE.Vector3(0, 16, 3), new THREE.Vector3(0, 22, 8)]);
+  g.add(mesh(new THREE.TubeGeometry(govde, 30, 0.38, 10, false), M.krom()));
+  /* WHO/Williams işaretleri: 3-6-9-12 mm siyah bantlar */
+  [[3, 6], [9, 11]].forEach((b) => g.add(mesh(new THREE.CylinderGeometry(0.42, 0.42, b[1] - b[0], 10), M.koyu(), [0, (b[0] + b[1]) / 2, 0])));
+  g.add(mesh(new THREE.SphereGeometry(0.4, 12, 8), M.krom(), [0, 0, 0]));
+  g.userData = { tur: 'sond' };
+  return g;
+}
+const YAP = { aerator: () => baslik('aerator'), mikromotor: () => baslik('mikromotor'), ekskavator, asit: () => sirinte('asit'), kompozit: () => sirinte('kompozit'), sirinte: () => sirinte('sirinte'), firca, isik, ege: () => ege(15), guta: () => kon(0xf28b70), kagit: () => kon(0xf6f2ea), ayna, enjektor, elevator, davye: () => davye(true), kurete, ultrasonik, sond };
 export function alet(tur, o) { if (tur === 'ege' && o && o.no) return ege(o.no); const f = YAP[tur]; if (!f) throw new Error('alet yok: ' + tur); const g = f(); g.userData.tur = g.userData.tur || tur; g.traverse((c) => { if (c.isMesh) c.castShadow = true; }); return g; }
 export const ALETLER = Object.keys(YAP);
 export { ISO };

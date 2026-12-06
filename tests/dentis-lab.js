@@ -283,11 +283,32 @@ test('3B entegrasyon: importmap yalnız güvenli yerel yol, tembel yükleyici, s
   const re = new RegExp(h.match(/b=y&&(\/.*?\/)\.test\(y\)/)[1].slice(1, -1)); assert.ok(re.test('/_t3/')); assert.ok(!re.test('//kotu.example/')); assert.ok(!re.test('https://kotu.example/'));
 });
 
+test('beceri istasyonu: sekme, 3B sahneler, yeni aletler, sefalometri ve Angle hesapları', () => {
+  const h = read(D('index.html')), app = read(D('dn-app.js')), b = read(D('dn-beceri.js')), s = read(D('dn-sinema.js')), a = read(D('dn-alet3d.js')), d = read(D('dn-3d.js'));
+  assert.match(h, /data-tab="beceri"/); assert.match(h, /id="beceri"/); assert.ok(h.indexOf('dn-beceri.js') > h.indexOf('dn-app.js') && h.indexOf('dn-beceri.js') < h.indexOf('DN.core.start()'));
+  assert.match(app, /'tedavi', 'beceri', 'radyo'/); assert.match(app, /beceri: 'Beceri/);
+  assert.match(d, /ortak: \{ sahneKur, agiz, fantom, tween, odak, isin, doku, MAL, alet, yerlestir, lin/);
+  assert.match(s, /window\.DNSIN = \{ okluzyon, curukFilm, anestezi, detartraj, EVRE, TEKNIK, GOREV \}/);
+  assert.match(b, /import\('\.\/dn-sinema\.js'\)/); assert.match(b, /DN\.st\.beceri = /);
+  ['okluzyon', 'curuk', 'anestezi', 'detartraj', 'orto'].forEach((k) => assert.match(b, new RegExp("\\['" + k + "', ")));
+  const yap = a.match(/const YAP = \{([^\n]*)\};/)[1];
+  ['kurete', 'ultrasonik', 'sond'].forEach((k) => assert.match(yap, new RegExp('\\b' + k + '\\b'), 'alet: ' + k));
+  (s.match(/alet\('([a-z]+)'\)/g) || []).forEach((m) => assert.match(yap, new RegExp('\\b' + m.slice(6, -2) + '\\b'), 'sahnede çağrılan alet tanımlı: ' + m));
+  /* anestezi görevleri yalnız tanımlı tekniklere gider; 10 çürük evresi */
+  const tek = [...s.matchAll(/\{ k: '([a-z]+)', ad:/g)].map((m) => m[1]);
+  assert.ok(tek.length >= 18, 'teknik + evre sayısı');
+  [...s.matchAll(/dogru: \[([^\]]+)\]/g)].forEach((m) => m[1].match(/'([a-z]+)'/g).forEach((q) => assert.ok(tek.includes(q.slice(1, -1)), 'görev tekniği: ' + q)));
+  assert.equal((s.match(/\{ k: '(saglam|plak|asit|beyaz|kavite|dentin|rev|irr|nekroz|tedavi)', ad:/g) || []).length, 10);
+  /* sefalometri: şemadaki doğru noktalar Sınıf I verir; Angle eşikleri */
+  const sb = new Function(b.match(/var SEFALO = [\s\S]*?var angleSinif = [^\n]*\n/)[0] + 'var t = {}; SEFALO.forEach(function (p) { t[p.id] = p; }); return { o: sefaloOlc(t), a: [angleSinif(-1), angleSinif(0), angleSinif(1)] };')();
+  assert.equal(sb.o.iskelet, 'I'); assert.ok(sb.o.SNA > 76 && sb.o.SNA < 90, 'SNA ' + sb.o.SNA); assert.deepEqual(sb.a, ['II', 'I', 'III']);
+});
+
 /* ---------- gerçek Chrome: her sekme ve alt bölüm ---------- */
 const CHROME = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find((p) => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } });
 const ADIMLAR = `(async () => {
   const bekle = (ms) => new Promise((r) => setTimeout(r, ms)), q = (s) => document.querySelector(s), out = {};
-  const gez = { klinik: [''], anatomi: ['odontogram', 'kesit', 'surme', 'bul'], asistan: ['tepsi', 'dortel', 'steril', 'materyal', 'kabul'], vaka: ['vakalar', 'prosedur', 'p-kanal', 'p-cekim', 'p-implant', 'apse'], tedavi: [''], radyo: ['film', 'opak', 'teknik'], dus: ['dersler', 'deneme', 'defter', 'endo'], kutuphane: ['', 'ducep'] };
+  const gez = { klinik: [''], anatomi: ['odontogram', 'kesit', 'surme', 'bul'], asistan: ['tepsi', 'dortel', 'steril', 'materyal', 'kabul'], vaka: ['vakalar', 'prosedur', 'p-kanal', 'p-cekim', 'p-implant', 'apse'], tedavi: [''], beceri: ['orto'], radyo: ['film', 'opak', 'teknik'], dus: ['dersler', 'deneme', 'defter', 'endo'], kutuphane: ['', 'ducep'] };
   for (const t in gez) for (const a of gez[t]) { DN.core.setTab(t + (a ? ':' + a : '')); await bekle(60); out[t + ':' + a] = (document.getElementById(t).textContent || '').length; }
   ['dt', 'as'].forEach((s) => { const b = q('[data-lvl="' + s + '"]'); if (b) b.click(); });
   /* tepsi: kompozit temel set */
