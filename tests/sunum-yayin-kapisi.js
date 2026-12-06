@@ -104,6 +104,22 @@ test('A3 tek merkez: teknikRapor pass\'i yayinIzin ile yazar, puan aynı kalır;
   const ek = cut(ink, '  var etkinKalite = function (q, t) {', '\n  };\n'); assert.ok(!/gorsel|yayin/.test(ek));
 });
 
+test('A4 #90 çelişkili iddia kapıya girer: güncel #50 kontrolü "contradicted" ise İNCELEME GEREKİR (önce canlı Medical\'de "hazır" denebiliyordu); bayat/hatalı kontrol ve destekli iddia durumu değiştirmez; değer değişmez', () => {
+  const yapK = (idK) => new Function('arr', 'ICERIK', 'titleOf', 'chartVals', 'E', 'W', 'H', 'TEKNIK', 'qaIcerik', 'qaGorsel', 'teknikAnahtar', 'window', 'kyKayit', 'idGuncel', 'idK', 'kyYapi',
+    'var qaOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};' + ATIF + '\n' + QK + SA + BV + VG + GV + YK + ';return { yayinKarar };')(
+    arr, ICERIK, titleOf, G.chartVals, () => ({}), 960, 540, TEKNIK, () => ({ durum: 'passed', bulgu: [] }), () => null, () => 'k', {}, () => ({}), (r) => !r.eski, idK, () => false);
+  const d = (iddia) => ({ slides: [{ lay: 'list', els: [{ id: 'u', type: 'ul', text: 'Thyroid cancer incidence tripled', iddia }] }] });
+  const R = (k) => ({ cid: 'c1', text: 'x', kontrol: k });
+  const D = (iddia, f) => yapK(f || ((r) => r.kontrol)).yayinKarar(d(iddia), TK_TEMIZ);
+  const y = D([R({ durum: 'contradicted' })]);
+  assert.equal(y.durum, 'needs_review'); assert.deepEqual(y.kod.p1, ['KONTROL_CONTRADICTED']);
+  assert.equal(D([R({ durum: 'supported' })]).durum, 'ready');
+  assert.equal(D([R({ durum: 'contradicted', hata: 'kota' })]).durum, 'ready', 'sağlayıcı hatası çelişki sayılmaz');
+  assert.equal(D([Object.assign(R({ durum: 'contradicted' }), { eski: 1 })]).durum, 'ready', 'bayat kontrol kapıya girmez');
+  assert.equal(D([Object.assign(R({ durum: 'contradicted' }), { bayat: 1 })]).durum, 'ready');
+  const i0 = [R({ durum: 'contradicted' })], j0 = JSON.stringify(i0); D(i0); assert.equal(JSON.stringify(i0), j0, 'kapı iddiaya dokunmaz');
+});
+
 /* ================================ B · ATIF VE ÖLÇÜM KİMLİĞİ ================================ */
 const F_A = FX('phase16-A');
 test('B1 (madde 3) "Kaynak 7" ve "[7]" kaynakçada yoksa CITATION_REF_MISSING (asetat ve not); kaynakçadaki numara bulgu vermez', () => {

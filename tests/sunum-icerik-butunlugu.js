@@ -202,6 +202,15 @@ test('B3 (7) 2015–2025 toplamı 2025 değeri gibi yazılırsa CUMULATIVE_AS_AN
   assert.equal(bulgu(deste(['2025 güneş ve rüzgâr kurulu gücü 442,2 GW'], ky, kn), FX.B.not).kod('UNIT_CHANGED').length, 1, 'TWh → GW');
 });
 
+test('B3b #90 §8 karışık MW/MWh tablosu: "500 kWh – 1 MWh" satırı kaynağın "1 MW + 2 MWh" cümlesindeki 1 MW ile birim değişimi sayılmaz; gerçek değişim (yalnız "2 MWh" → "2 MW") yine kritik', () => {
+  const ky = [{ sid: 'sbess', n: 1, tur: 'web', baslik: 'BESS maliyet', url: 'https://example.com/bess', site: 'example.com', parca: [{ pid: 'pb1', metin: 'Fayda ölçeğinde konteyner sistemleri 1 MW + 2 MWh yapılandırmasında sunulur.' }, { pid: 'pb2', metin: 'Saha depolaması tek konteynerde 2 MWh kapasite sağlar.' }] }];
+  const kn = (pid) => [{ sid: 'sbess', pid: pid, rol: 'aday' }];
+  assert.equal(bulgu(deste(['Orta Ölçekli C&I: 500 kWh - 1 MWh kapasite'], ky, kn('pb1')), '').kod('UNIT_CHANGED').length, 0, 'aralık ucu + kaynak iki birimi ayrı veriyor: yanlış kritik');
+  assert.equal(bulgu(deste(['Fayda ölçeğinde sistem 1 MWh'], ky, kn('pb1')), '').kod('UNIT_CHANGED').length, 0, 'kaynak cümlesi MWh de kullanıyor: eşleşen 1 başka büyüklüğün değeri');
+  assert.equal(bulgu(deste(['Saha depolaması tek konteynerde 2 MW kapasite sağlar'], ky, kn('pb2')), '').kod('UNIT_CHANGED').length, 1, 'gerçek birim değişimi (MWh → MW) bulunmalı');
+  assert.equal(bulgu(deste(['Konteyner 1 MW güç sunar'], [{ ...ky[0], parca: [{ pid: 'pb3', metin: 'Konteyner 1 MWh enerji depolar.' }] }], kn('pb3')), '').kod('UNIT_CHANGED').length, 1, 'MWh → MW (tek birimli kaynak) bulunmalı');
+});
+
 test('B4 (8) Karşıyaka satırı Harare kaynağına bağlıysa GEO_MISMATCH; yüzey → hava METRIC_SCOPE_CHANGED', () => {
   const o = bulgu(FX.A.deste, FX.A.not);
   assert.equal(o.kod('GEO_MISMATCH', 7).length, 1);

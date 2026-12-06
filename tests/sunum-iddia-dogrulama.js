@@ -36,7 +36,7 @@ const yorumsuz = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/
 
 /* ---------- sunucu: her durumlu test kendi örneğini alır (idDurum modül durumu) ---------- */
 const SRV_AD = ['GUVENSIZ', 'ID_MAX_IDDIA', 'ID_MAX_ISTEK', 'ID_ISTEK_IDDIA', 'ID_MAX_PARCA', 'ID_PARCA_BOY', 'ID_MAX_BAYT', 'ID_METIN_BOY', 'ID_MODEL', 'ID_UC', 'ID_ZAMAN_MS', 'ID_MAX_YANIT', 'ID_NEDEN',
-  'ID_KULLANICI_N', 'ID_KULLANICI_MS', 'ID_GERI_MS', 'ID_KARAR', 'ID_ILISKI', 'ID_KONTROL', 'idHash', 'idAcik', 'ID_SISTEM', 'idIstekTemizle', 'idGovde', 'idBayt', 'idPaketle', 'idDogrula', 'idDurum', 'iddiaIsle'];
+  'ID_KULLANICI_N', 'ID_KULLANICI_MS', 'ID_GERI_MS', 'ID_KARAR', 'ID_ILISKI', 'ID_KONTROL', 'idHash', 'idAcik', 'ID_SISTEM', 'idIstekTemizle', 'idGovde', 'idBayt', 'idPaketle', 'idDogrula', 'idDurum', 'GROQ_GERIDE', 'iddiaIsle'];
 /* tek satırda birden çok sabit (const A = 1, B = 2) bildirildiği için yalnız satır başındaki adlar dilimlenir, hepsi döndürülür */
 const SRV_JS = ts.transpileModule(readSource(SRV_PATH), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
 const SRV_BAS = SRV_AD.filter((n) => new RegExp('(const\\s+' + n + '\\s*=|function\\s+' + n + '\\s*\\()').test(SRV_JS));

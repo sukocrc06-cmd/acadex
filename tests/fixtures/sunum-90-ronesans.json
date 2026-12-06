@@ -1,0 +1,235 @@
+{
+ "_not": "#90 fixture: asetat metinleri canlı #89 Rönesans destesi (05.12.2026) PPTX çıktısından birebir; yazıcı görsel ipuçları (image.q/entity) canlı yanıtta saklanmadığı için konuya uygun elle verildi. Sunucu yanıtı taklittir; canlı başarı kanıtı değildir.",
+ "konu": "Rönesans sanatı: yenilikler ve önde gelen sanatçılar",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Rönesans Sanatı: Yenilikler ve Önde Gelen Sanatçılar",
+  "cover_image": {
+   "q": "",
+   "entity": "Mona Lisa"
+  },
+  "engine": {
+   "queries": 4,
+   "web": 8,
+   "wiki": 2
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Renaissance art",
+    "url": "https://www.britannica.com/art/Renaissance-art",
+    "site": "britannica.com",
+    "date": "n.d.",
+    "apa": "britannica.com. (n.d.). Renaissance art. https://www.britannica.com/art/Renaissance-art",
+    "parca": [
+     {
+      "metin": "Renaissance art, painting, sculpture, architecture produced in Europe 1400-1600. Leonardo da Vinci painted the Mona Lisa between 1503 and 1506. Michelangelo carved David 1501-1504, a marble statue about 5.17 m. The ceiling of the Sistine Chapel was painted 1508-1512. Raphael painted The School of Athens 1509-1511.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Rönesans Sanatı",
+    "url": "https://www.worldhistory.org/trans/tr/1-19090/ronesans-sanati",
+    "site": "worldhistory.org",
+    "date": "n.d.",
+    "apa": "worldhistory.org. (n.d.). Rönesans Sanatı. https://www.worldhistory.org/trans/tr/1-19090/ronesans-sanati",
+    "parca": [
+     {
+      "metin": "Rönesans 1400 ile 1600 yılları arasında antik Yunan ve Roma fikirlerini canlandırdı. Doğrusal perspektif ufuk noktasıyla derinlik yarattı. Sfumato Leonardo tarafından popülerleştirildi.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Rönesans Dönemine Giriş ve Sanatsal Kapsam",
+    "kind": "list",
+    "bullets": [
+     "Antik çağ kökeni: Rönesans, 1400 ile 1600 yılları arasında antik Yunanistan ve Roma fikirlerinin çağdaş Avrupa kültürüyle bütünleştiği dönemi ifade eder.",
+     "Kültürel dönüşüm: Orta Çağ'ın dogmatik düşüncelerinden sıyrılarak insanı merkeze alan ve bilim, felsefe ile edebiyatta derin izler bırakan bir hareketliliktir.",
+     "Sanatçı statüsü: Sanatçılar zanaatkâr konumundan çıkarak entelektüel bir uğraş icra eden ve geniş çapta üne kavuşan bireylere dönüşmüştür."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "Florence cathedral dome",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "context"
+   },
+   {
+    "title": "Hümanizm Akımı ve İnsan Anatomisinin Keşfi",
+    "kind": "list",
+    "bullets": [
+     "Hümanist felsefe: İnsanın doğasını, potansiyelini ve değerini ön plana çıkaran hümanizm, sanatçıların insan figürünü idealize etmesini sağlamıştır.",
+     "Anatomi çalışmaları: Canlı modeller ve kadavra diseksiyonları kullanan sanatçılar, iskelet ve kas yapısını derinlemesine incelemiştir.",
+     "Evrensel yaklaşım: Michelangelo ve Leonardo da Vinci gibi ustalar, anatomi oranları konusunda uzmanlaşarak insan formunun kusursuzluğunu yansıtmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "Vitruvian Man"
+    },
+    "tasarim": "icons",
+    "rol": "mechanism"
+   },
+   {
+    "title": "Perspektif ve Kompozisyon Yenilikleri",
+    "kind": "list",
+    "bullets": [
+     "Doğrusal perspektif: İki boyutlu yüzeyde üç boyutlu derinlik yaratmak amacıyla kısaltma, dik çizgiler ve ufuk noktaları geometrik olarak uygulanmıştır.",
+     "Atmosferik perspektif: Uzaktaki nesneler daha açık ve daha az yoğun renklerle resmedilerek derinlik hissi artırılmıştır.",
+     "Sfumato tekniği: Leonardo da Vinci tarafından popülerleştirilen bu yöntem, kenarları bulanıklaştırarak doğal bir göz bulanıklığını taklit etmiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "The Last Supper (Leonardo)"
+    },
+    "tasarim": "columns",
+    "rol": "mechanism"
+   },
+   {
+    "title": "Leonardo da Vinci ve Evrensel Dehası",
+    "kind": "list",
+    "bullets": [
+     "Mona Lisa eseri: 1503–1506 yılları arasında yapılan tablo, sfumato tekniği ve kadının gizemli gülüşüyle insan ruhunu yansıtır.",
+     "Son Akşam Yemeği: 1495–1498 yılları arasında tamamlanan eser, perspektif kullanımı ve ifade gücüyle dinî resimde standart belirlemiştir.",
+     "Bilimsel gözlem: Anatomi, mühendislik ve doğa gözlemlerini sanatla harmanlayan sanatçı, Rönesans adamı kavramının simgesidir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "Mona Lisa"
+    },
+    "tasarim": "bento",
+    "rol": "evidence"
+   },
+   {
+    "title": "Michelangelo ve Heykel ile Resim Sanatı",
+    "kind": "list",
+    "bullets": [
+     "Davut heykeli: 1501–1504 yılları arasında yapılan yaklaşık 5,20 metre boyundaki mermer eser, insan anatomisinin kusursuz bir tasviridir.",
+     "Sistine Şapeli: 1508–1512 yılları arasında boyanan tavan freskleri, İncil'den sahneleri figüratif kompozisyonun zirvesiyle aktarır.",
+     "Anatomik ifade: İnsan vücudunun oranlarını ve kas yapısını zorlayıcı pozlarla işleyen sanatçı, contrapposto tekniğini ustalıkla kullanmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "David (Michelangelo)"
+    },
+    "tasarim": "cards",
+    "rol": "evidence"
+   },
+   {
+    "title": "Raffaello ve Dönemin Estetik Anlayışı",
+    "kind": "list",
+    "bullets": [
+     "Atina Okulu freski: 1508–1511 yılları arasında yapılan eser, antik Yunan düşünürlerini derin bir perspektif salonunda buluşturur.",
+     "Huzurlu kompozisyonlar: Zarif figürleri ve dengeli renk paletiyle Yüksek Rönesans'ın uyumlu birleşimini sembolize eder.",
+     "Felsefi sentez: Plato ve Aristoteles'in merkezde yer aldığı kompozisyon, dönemin bilgiye ve felsefeye duyduğu hayranlığı gösterir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "The School of Athens"
+    },
+    "tasarim": "columns",
+    "rol": "evidence"
+   },
+   {
+    "title": "Sanatta Dönüşümün Toplumsal ve Kültürel Etkileri",
+    "kind": "list",
+    "bullets": [
+     "Mesenlik sistemi: Floransa'daki Medici ailesi gibi zengin tüccarlar, sanatçıları destekleyerek özgün eserler üretilmesine olanak tanımıştır.",
+     "Bireyselleşme: Bireylerin kendilerini ifade etme biçimlerini değiştirerek toplumsal normları ve skolastik düşünceyi sorgulamalarını tetiklemiştir.",
+     "Modern sanat temelleri: Bilimsel keşiflerin sanata entegre edilmesi, deneysel çalışmaların ve yeni akımların önünü açmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "Lorenzo de' Medici"
+    },
+    "tasarim": "cards",
+    "rol": "critique"
+   },
+   {
+    "title": "Sonuç ve Temel Çıkarımlar",
+    "kind": "list",
+    "bullets": [
+     "İnsan odaklı felsefe: Rönesans, hümanizm anlayışıyla insan figürünü ve potansiyelini sanatın merkezine yerleştirmiştir.",
+     "Teknolojik ve bilimsel ilerleme: Perspektif, anatomi ve sfumato gibi yenilikler sanatta gerçekçilik standardını kökten değiştirmiştir.",
+     "Kalıcı kültürel miras: Leonardo, Michelangelo ve Raphael gibi dâhiler, dönemin estetik sınırlarını genişleterek modern sanatın temellerini atmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "takeaway"
+   }
+  ]
+ }
+}

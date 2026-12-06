@@ -38,7 +38,7 @@ const J = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status
 type Src = { id: number; title: string; url: string; site: string; date: string; text: string; snippet: string };
 
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
-const SUNUM_SURUM = 89;
+const SUNUM_SURUM = 90;
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 const YZ_TASARIM = ["cards", "icons", "bento", "columns", "process", "timeline", "kpi", "comparison", "chart", "table", "quote", "list"];      /* #84: model önerisi; istemcide DZ doğrular */
 const YZ_ROL = ["hook", "context", "definition", "mechanism", "evidence", "comparison", "chronology", "critique", "recommendation", "takeaway"];
@@ -81,7 +81,7 @@ async function wikiPages(lang: string, q: string, n: number): Promise<Wiki[]> {
     const pg: any = Object.values(j?.query?.pages || {})[0];
     const text = String(pg?.extract || "").trim();
     if (text.length < 400) return null;                      // taslak/anlam ayrımı sayfası kaynak olmaz
-    return { title: String(pg.title || t), url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(String(pg.title || t).replace(/ /g, "_"))}`, text: text.slice(0, 20000), date: String(pg?.touched || "").slice(0, 10), lang } as Wiki;
+    return { title: String(pg.title || t), url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(String(pg.title || t).replace(/ /g, "_"))}`, text: text.slice(0, 20000), date: "", lang } as Wiki;      /* #90: pg.touched sayfa önbelleğinin dokunma zamanıdır, yayın ya da düzenleme tarihi değil (canlı #89 kaynakçası "tr.wikipedia.org. (2026)"). Vikipedi sürekli düzenlenir: APA t.y./n.d. + erişim tarihi */
   }));
   return out.filter(Boolean) as Wiki[];
 }
@@ -241,16 +241,24 @@ async function resolveImages(hints: Hint[], lang: string, topic = "", haric: str
     const L = aday.get(i) || []; if (!L.some((y) => y.large === x.large)) L.push({ ...x, i, skor: sk }); aday.set(i, L); } };
   // Wikipedia aramaları paralel; stok aramaları sırayla (sınır sayacı ve tekrar denetimi için).
   const wiki = await Promise.all(hints.map((h) => h.entity ? wikiImage(h.entity) : Promise.resolve(null)));
+  /* #90: ad ipucu (eser, kişi, bina, olay) stokla ikame edilmez. Canlı Rönesans: "The Last Supper (Leonardo)" Wikipedia görseli
+     gelmeyince aynı ad Unsplash/Pexels'te arandı (bulunan 14, alakasız 11: yemek masası, restoran). Artık ad ipucunun yalnız arşivi
+     (Wikipedia + Commons) aranır; Commons adayları koşut toplanır, atamada seçenek olur (aynı eserin başka kaydı, yakın çekim). Somut
+     sorgu (q) da verilmişse stok yine sorguyla aranır; adın kendisi stok sorgusu olmaz. Anahtarsız, kota harcamaz. */
+  const arsiv = await Promise.all(hints.map((h) => h.entity ? commonsSearch(h.entity, 6) : Promise.resolve(null)));
+  sayim.arsiv = 0; sayim.stokAtlandi = 0;
   const photos: (Photo & { i: number })[] = [];
   for (let k = 0; k < hints.length; k++) {
     const h = hints[k]; ctxNow = [h.q, h.entity, h.t || "", topic].join(" "); konuNow = [topic, h.t || ""].join(" ");
     if (wiki[k]) ekle(h.i, [wiki[k] as Photo], "wiki", h.entity);
     let p: Photo | null = wiki[k] ? take([wiki[k] as Photo], h.q || h.entity || "", false) : null;
+    const ar = arsiv[k]; if (ar) { sayim.arsiv++; ekle(h.i, ar, "commons", h.entity); if (!p) p = take(ar.filter((x) => gorselSkor(h.entity, x, "commons") > 0), h.entity, false); }
+    if (h.entity && !h.q) { sayim.stokAtlandi++; if (p) photos.push({ ...p, i: h.i }); continue; }
     const q = gorselSorgu((h.q || h.entity || "").slice(0, 80));
     if (q && memo.has(q)) ekle(h.i, memo.get(q) || [], "stok", q);
     if (!p && q && memo.has(q)) p = take(memo.get(q) || [], q);
     if (!p && q && !memo.has(q) && !rate && uCalls < UNSPLASH_MAX) { uCalls++; const u = await unsplashSearch(q, 6); if (u.rate) rate = true; memo.set(q, u.photos); ekle(h.i, u.photos, "stok", q); p = take(u.photos, q); }
-    if (!p && q) { const px = await pexelsSearch(q, 6, lang); ekle(h.i, px, "stok", q); p = take(px, q); }
+    if (!p && q) { const px = await pexelsSearch(q, 6, /[çğıöşü]/i.test(q) ? lang : "en"); ekle(h.i, px, "stok", q); p = take(px, q); }      /* #90: ipucu sorgusu istem gereği İngilizce; Türkçe destede tr-TR yerel ayarı İngilizce sorguyu Türkçe dizinde arıyordu (TR/EN eşitliği). Türkçe harfli yedek sorgu (başlık + konu) yine deste dilinde */
     /* Commons yedeği de alakaya bakar (Phase 2): eskiden ilk sonuç alınıyordu (T1 panel fotoğrafı, T6 seçim fotoğrafı). */
     if (!p && q) { const cq = h.entity || q, cs = await commonsSearch(cq, 8); ekle(h.i, cs, "commons", cq); p = take(cs.filter((x) => gorselSkor(cq, x, "commons") > 0), q, false); }
     if (p) photos.push({ ...p, i: h.i });
@@ -280,7 +288,7 @@ const dilDisi = (t: string, lang: string): boolean => { const x = String(t || ""
   const ek = /[a-zäöü]{3,}(?:ung|keit|heit)\b|(?:energie|ción|ciones|idad|ización)\b|vergleich|wachstum|kosten/i;
   return lang === "en" ? /[äöüßñáéíóúàèìòùçãõâêîôûğışİ]/i.test(x) || /\b(?:und|der|das|für|mit|von|del|los|las|des|pour|une)\b/i.test(x) || ek.test(x)
     : /[äßñáéíóúàèìòùãõêô]/i.test(x) || /\b(?:und|das|für|mit|von|los|las|des|pour|une)\b/i.test(x) || ek.test(x); };
-const OLUMSUZ = /\b(?:fire|blaze|burn(?:ing|ed|t)?|explo(?:sion|ded|des)|disaster|wreck(?:age)?|crash(?:ed)?|destroy(?:ed)?|destruction|damaged?|ruins?|ruined|accident|collapse[ds]?|flood(?:ed|ing)?|bomb(?:ing|ed)?|corpse|dead|death|injur(?:y|ed)|riot|debris|smoke|yangın|enkaz|kaza|patlama|yıkık|yıkıntı)\b/i;
+const OLUMSUZ = /\b(?:fire|blaze|burn(?:ing|ed|t)?|explo(?:sion|ded|des)|disaster|wreck(?:age)?|crash(?:ed)?|destroy(?:ed)?|destruction|damaged?|ruins?|ruined|accident|collapse[ds]?|flood(?:ed|ing)?|bomb(?:ing|ed)?|corpse|dead|death|injur(?:y|ed)|riot|debris|smoke|yangın|enkaz|kaza|patlama|yıkık|yıkıntı)(?![\wçğıöşüÇĞİÖŞÜ])/i;      /* #90 §6: "\b" ASCII sınırı "yangın", "yıkıntı"yı kaçırıyordu */
 /* Ekran görüntüsü fotoğraf değildir: AI asetatına "Employer dashboard showing application trends"
    geldi (25.11.2026). Konu bir arayüzü anlatmıyorsa elenir. */
 const EKRAN = /\b(?:screenshots?|screen ?shots?|dashboards?|ui|ux|interface|website|web ?design|mock-?ups?|app screens?|admin panel|templates?|landing page|wireframes?)\b/i;
@@ -288,7 +296,7 @@ const EKRAN = /\b(?:screenshots?|screen ?shots?|dashboards?|ui|ux|interface|webs
    Images'in 19. yüzyıl Paris haritası geldi (25.11.2026). Konu ya da sorgu tarih/harita/arşiv
    bildirmiyorsa elenir. Sözcük süzgeci yalnız Commons'a uygulanır ("reading a book" stok
    fotoğrafı ders destesinde kalmalı). */
-const TARIHI = /\b(?:history|historical|ancient|medieval|war|wars|century|centuries|map|maps|archive|engraving|vintage|antique|tarih\w*|antik|savaş\w*|yüzyıl\w*|harita\w*|arşiv\w*|osmanlı)\b|\b1[5-9]\d{2}\b/i;
+const TARIHI = /(?<![\p{L}\p{N}])(?:history|historical|ancient|medieval|war|wars|century|centuries|map|maps|archive|engraving|vintage|antique|tarih\p{L}*|antik\p{L}*|savaş\p{L}*|yüzyıl\p{L}*|harita\p{L}*|arşiv\p{L}*|osmanlı\p{L}*)(?![\p{L}\p{N}])|\b1[5-9]\d{2}\b/iu;      /* #90 §6: "\w"/"\b" ASCII; "savaşı", "yüzyılda", "osmanlı" kaçıyordu (EN "history/war" tamdı) */
 const arsivFoto = (p: Photo, ctx: string): boolean => {
   if (TARIHI.test(String(ctx || ""))) return false;
   if (/internet archive book images/i.test(String(p.photographer || ""))) return true;
@@ -587,7 +595,7 @@ const trDec = (t: string) => String(t || "").replace(/(?<![\d.,])(\d+)\.(\d{1,2}
 
 // akademik sunuma uymayan kaynaklar (video, sosyal medya, forum)
 const TAVILY_UC = "https://api.tavily.com/search";      /* #88-T: üretim araması ve Acadia kanit_ara tek uç (yeni sağlayıcı yok) */
-const BLOCK = ["youtube.com", "youtu.be", "facebook.com", "instagram.com", "tiktok.com", "x.com", "twitter.com", "reddit.com", "quora.com", "pinterest.com", "linkedin.com", "eksisozluk.com", "uludagsozluk.com", "incisozluk.com.tr", "dailymotion.com", "vimeo.com", "scribd.com", "slideshare.net"];
+const BLOCK = ["youtube.com", "youtu.be", "facebook.com", "instagram.com", "tiktok.com", "x.com", "twitter.com", "reddit.com", "quora.com", "pinterest.com", "linkedin.com", "eksisozluk.com", "uludagsozluk.com", "incisozluk.com.tr", "dailymotion.com", "vimeo.com", "scribd.com", "slideshare.net", "prezi.com"];
 // Kurumsal kaynak öne alınır: canlı destede (Apollo 11, 14.11.2026) dört
 // kaynaktan biri siyasi bir haber sitesiydi ve ilk adımın saatini yanlış
 // veriyordu (01:56; doğrusu 02:56 UTC). Engellemek yerine sıralamada geri
@@ -595,14 +603,39 @@ const BLOCK = ["youtube.com", "youtu.be", "facebook.com", "instagram.com", "tikt
 const TRUSTED = /(\.edu(\.[a-z]{2})?|\.gov(\.[a-z]{2})?|\.ac\.[a-z]{2}|\.int|\.k12\.tr)$|(^|\.)(nasa\.gov|esa\.int|si\.edu|britannica\.com|tuik\.gov\.tr|tcmb\.gov\.tr|oecd\.org|worldbank\.org|imf\.org|un\.org|who\.int|europa\.eu|nature\.com|sciencedirect\.com|springer\.com|jstor\.org|dergipark\.org\.tr|tubitak\.gov\.tr|history\.com|nationalgeographic\.com|bbc\.com|bbc\.co\.uk|reuters\.com|aa\.com\.tr|trthaber\.com)$/i;
 const trust = (h: string) => (TRUSTED.test(h) ? 0.25 : 0);
 const blocked = (h: string) => BLOCK.some((b) => h === b || h.endsWith("." + b));
+/* #90 KAYNAK NİTELİĞİ (genel sınıf; konuya özel alan adı listesi değil). Canlı #90 kaynakçalarında eser/hediye satış sayfası, kullanıcı
+   sunumu, sigorta poliçesi, eğitim videosu sayfası, üretici/satıcı blogu vardı: sıra yalnız Tavily skoru + TRUSTED olduğu için öne
+   geçebiliyordu. ENGEL DEĞİL (BLOCK/KK_ENGEL sözleşmesi ayrı): sıralamada KN_CEZA kadar geri düşer; aday çoksa slice(0, 7) dışında kalır,
+   azsa yine kullanılır (#73 elenen/kimlik sözleşmesi değişmez). Kurumsal (TRUSTED) adreste yalnız blog sınıfı geçerli. Adres/başlık kuralları istemci kkNitelik ile birebir (sunum-kaynak-kalite A2b);
+   sayfa içeriğindeki satış imi (KN_SATIS) yalnız burada: istemci kaydında tam metin yok. */
+const KN_KULLANICI = /(^|\.)(medium\.com|blogspot\.com|wordpress\.com|substack\.com|tumblr\.com|wixsite\.com|weebly\.com|issuu\.com|slideserve\.com|slides\.com|studocu\.com|coursehero\.com|brainly\.com|academia\.edu)$/i;
+const KN_SATIS_YOL = /(^|\/)(shop|store|product|products|urun|urunler|magaza|cart|sepet|satin-al)(\/|$)/, KN_VIDEO_YOL = /(^|\/)([\w-]*-)?(videos?|webinars?)(\/|$)/;
+const KN_BASLIK: [string, RegExp][] = [["police", /\b(clinical|medical|coverage|reimbursement|payment)\s+polic(y|ies)\b|\bpolicy\s+bulletin\b|(^|[^a-zçğıöşü])(klinik|tıbbi|teminat|geri ödeme|ödeme)\s+poliçe|poliçe\s+bülten/i], ["video", /\b(educational|training|instructional|patient education)\s+videos?\b|\bvideo\s+(library|gallery|series|center|centre)\b|\bwebinars?\b/i], ["ticari", /(^|[^a-zçğıöşü])(fiyat listesi|fiyatlar[ıi]?\s+(?:20\d\d|güncel)|güncel fiyat|satın al(?:ın|abilirsiniz)?(?![a-zçğıöşü])|hemen satın al|şimdi satın al)|\b(price list|buy now|canvas prints?|art reproductions?|oil painting reproductions?)\b/i]];
+const KN_SATIS = /(?<![a-zçğıöşü])(?:sepete ekle|add to (?:cart|bag|basket)|satın al(?:ın|abilirsiniz)?|buy now|shop now|ücretsiz kargo|free shipping|stokta(?:dır)?|kdv dahil|teklif al(?:ın)?|get a (?:free )?quote|request a quote)(?![a-zçğıöşü])/gi, KN_CEZA = 0.3;
+const knSinif = (url: string, title = "", text = ""): string => {
+  const h = hostOf(url); if (!h) return ""; let p = ""; try { p = decodeURIComponent(new URL(url).pathname).toLowerCase(); } catch { p = ""; }
+  if (KN_KULLANICI.test(h)) return "kullanici";
+  if (/^blogs?\./.test(h) || /(^|\/)blogs?(\/|$)/.test(p)) return "blog";
+  if (TRUSTED.test(h)) return "";
+  if (KN_SATIS_YOL.test(p)) return "ticari";
+  if (KN_VIDEO_YOL.test(p)) return "video";
+  for (const [k, re] of KN_BASLIK) if (re.test(String(title || "").toLocaleLowerCase("tr"))) return k;
+  return new Set((String(text || "").slice(0, 20000).toLocaleLowerCase("tr").match(KN_SATIS) || []).map((x) => x.toLowerCase())).size >= 2 ? "ticari" : "";      /* #90 denetim: en az iki FARKLI satış imi; "satın alma davranışı", tek "checkout"/"in stock" geçen araştırma metni ticari değil */
+};
 // yayın yılı: Tavily tarih vermezse sayfanın başındaki tarihten ya da adresten bul
 const AY = "ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec";
 const findYear = (text: string, url: string): string => {
   const now = new Date().getFullYear();
   const ok = (y: number) => y >= 1990 && y <= now;
-  const head = String(text || "").slice(0, 4000);
+  /* #90-P: erişim tarihi ("Erişim tarihi: 05.12.2026", "Accessed/Retrieved …") yayın tarihi değildir: sayfa başındaki erişim öbeği aramadan çıkar.
+     Öbek yalnız etiketin hemen ardındaki TARİH BİÇİMİDİR (gün/ay/gün, yıl); araya serbest metin girmez: "Açık Erişim · Yayın tarihi: 14 Mart 2021",
+     "Erişim sayısı 1.245 · Published 2022" yayın yılını kaybetmez (doğrulayıcı bulgusu). */
+  const head = String(text || "").slice(0, 4000).replace(new RegExp(`(?:eri[şs]im(?:\\s+tarihi)?|ERİŞİM(?:\\s+TARİHİ)?|accessed(?:\\s+on)?|retrieved(?:\\s+on)?)\\s*[:\\-]?\\s*(?:\\d{1,2}[./\\s-]+)?(?:(?:${AY})\\.?,?\\s+)?(?:\\d{1,2}(?:[./-]|,?\\s+))?(?:19|20)\\d{2}`, "gi"), " ");
+  /* #90: adresteki /YYYY/MM(/DD)/ kalıcı bağlantı yolu yayın tarihidir; sayfa başındaki "updated … 2026", © yılı ya da gezinme tarihi onu
+     ezmez (canlı #89: blogs.bcm.edu/2024/06/18/… kaynakçaya "(2026)" diye geçti). Ay olmadan yıl alınmaz (yıl aralığı/ISSN kuralı aşağıda kalır). */
+  const ud = String(url || "").match(/\/((?:19|20)\d{2})\/(?:0?[1-9]|1[0-2])\/(?:(?:0?[1-9]|[12]\d|3[01])\/)?/); if (ud && ok(+ud[1])) return ud[1];
   const pats = [
-    /\b(?:published|updated|yayın(?:lanma)?(?: tarihi)?|güncelleme(?: tarihi)?|tarih)\s*[:\-]?\s*[^\n]{0,40}?\b((?:19|20)\d{2})\b/i,
+    /\b(?:published|updated|yay(?:ın|ım)(?:lanma|land[ıi])?(?: tarihi)?|güncelleme(?: tarihi)?|tarih(?:i)?(?=\s*[:\-]))\s*[:\-]?\s*[^\n]{0,40}?\b((?:19|20)\d{2})\b/i,
     new RegExp(`\\b\\d{1,2}\\s+(?:${AY})\\.?\\s+((?:19|20)\\d{2})\\b`, "i"),
     new RegExp(`\\b(?:${AY})\\.?\\s+\\d{1,2},?\\s+((?:19|20)\\d{2})\\b`, "i"),
     /\b\d{1,2}[./]\d{1,2}[./]((?:19|20)\d{2})\b/,
@@ -810,7 +843,7 @@ const uzunBol = (s: any, lang: string): number => {
    araştırmalı destede (o.researched) çalışmıyordu — aynı ölçüt burada: 3-4 madde, HER BİRİ kendi tarihiyle başlıyor,
    tarihler ileri gidiyor ve ayrı (timeOk). Uyarılı liste çevrilmez (çizelge uyarı işaretini çizmez), son asetat
    (sonuç) liste kalır. Tarihsiz bir madde varsa liste kalır. */
-const TARIHBAS = /^\s*((?:1[5-9]|20)\d{2})(?:\s*[–—-]\s*(?:1[5-9]|20)?\d{2,4})?(?:'?\p{L}{0,4})?\s*(?::|\s[–—-])\s+\S/u;
+const TARIHBAS = /^\s*(?:(?:[Ii]n|[Bb]y|[Ss]ince|[Ff]rom|[Uu]ntil|[Dd]uring|[Cc]irca|[Cc]\.|[Aa]round|[Aa]s of|[Aa]fter|[Bb]efore)\s+)?((?:1[5-9]|20)\d{2})(?:\s*[–—-]\s*(?:1[5-9]|20)?\d{2,4})?(?:'?\p{L}{0,4})?(?:\s+yıl\p{L}{0,6})?(?:\s+(?:kadar|beri|bu yana|sonra(?:sı)?|önce(?:si)?|itibaren|itibarıyla|boyunca))?\s*(?::|\s[–—-])\s+\S/u;      /* #90 denetim TR = EN: "2010'dan beri:" ↔ "Since 2010:", "2024 itibarıyla:" ↔ "As of 2024:" */
 const tarihliMi = (bs: string[]): boolean => {
   if (!Array.isArray(bs) || bs.length < 3 || bs.length > 4) return false;
   const ys = bs.map((b) => { const m = String(b).match(TARIHBAS); return m ? +m[1] : null; });
@@ -1473,8 +1506,8 @@ ACCURACY (every slide):
 - A range in the source stays a range ("%15–17", "15–17%"): never split it into one headline value and a different value in the label; a KPI shows one value with the label it belongs to.
 - Keep a figure's own year: a 2018 price is shown as 2018, never as today's price. A source's publication date, its data year and an event's date are different things.
 LAYOUT CAPACITY (visible text fits the chosen design; the rest goes into the notes, never dropped):
-- A slide with an "image" shows at most 3 bullets of at most 12 words each (the photo takes a third of the slide).
-- cards/icons/bento/process: each explanation after "Key term:" at most 70 characters; list: at most 4 bullets of at most 18 words.
+- A slide with an "image" shows at most 3 bullets of at most 12 words each (the photo takes a third of the slide); this overrides the 12-22 word bullet rule, and the rest of each point goes into the notes.
+- cards/icons/bento/process: each explanation after "Key term:" at most 70 characters; list: at most 4 bullets of at most 18 words, all bullets of a slide together at most 520 characters (the client marks a list over 560 characters as crowded; choose fewer bullets).
 - Pick the design from the content: comparison → table or two; ordered steps → process or diagram; dated developments → timeline; 3+ comparable numbers → chart; one key measurement → kpi; an artwork, building or device → image with short bullets; cause and effect → diagram. Never invent numbers, steps or dates to fill a design.
 NOTES: every note 55-75 words (never under 45), with one source detail not on the slide; a separate notes pass is skipped when notes are complete.`;
 const YZ_STIL: Record<string, string> = {
@@ -1575,12 +1608,15 @@ type YzSay = { gemini: number; groq: number; atlanan: string[] };
    yanıt vermezse istek değişmeden Groq'a gider (tek yedek). */
 /* Devre: bir işlemde (ör. iddiaIsle'nin iki isteği) Gemini bir kez 5xx/zaman aşımı verirse kalan istekler doğrudan Groq'a gider;
    aynı işlemde Gemini her istekte yeniden beklenmez. */
-const motorFetch = (f: typeof fetch, gorev: string): typeof fetch => { let dus = 0; return (async (u: any, init: any) => {
+/* #90 denetim: sahte geri çekilme yanıtının tek işareti; motorFetch üretir, iddiaIsle tanır (D6) */
+const GROQ_GERIDE = "groq_geride";
+const motorFetch = (f: typeof fetch, gorev: string, groqGeride?: () => boolean): typeof fetch => { let dus = 0; return (async (u: any, init: any) => {
   const env = (k: string) => Deno.env.get(k), gm = String(env("GEMINI_API_KEY") || "").trim();
-  if (String(u) !== ID_UC || motorModu(env) !== "gemini" || !gm || dus || aiGeride(Date.now())) return f(u, init);
-  let b: any = null; try { b = JSON.parse(String(init?.body || "")); } catch { return f(u, init); }
+  const yedekCagir = (): Promise<Response> => String(u) === ID_UC && groqGeride && groqGeride() ? Promise.resolve(new Response(JSON.stringify({ error: GROQ_GERIDE }), { status: 429 })) : f(u, init);      /* #90 §8: Groq 429 geri çekilmesinde yedek çağrılmaz (iddiaIsle birincil yolu açık tutar) */
+  if (String(u) !== ID_UC || motorModu(env) !== "gemini" || !gm || dus || aiGeride(Date.now())) return yedekCagir();
+  let b: any = null; try { b = JSON.parse(String(init?.body || "")); } catch { return yedekCagir(); }
   const M = Array.isArray(b?.messages) ? b.messages : [], sys = String(M.find((m: any) => m?.role === "system")?.content || ""), us = M.filter((m: any) => m?.role === "user").map((m: any) => String(m.content || "")).join("\n");
-  if (!us) return f(u, init);
+  if (!us) return yedekCagir();
   const o: PlanOrtam = { env, fetch: f, devreAcik: async () => false, simdi: () => Date.now(), rid: () => "" };
   /* #87: Groq katı şeması (response_format.json_schema) Gemini'ye metin olarak verilir; canlıda iki başarılı çağrıya karşın 20 iddiadan 6'sı
      reddedildi. Doğrulayıcılar (idDogrula/onDogrula/sdDogrula) aynı katılıkta kalır. */
@@ -1588,7 +1624,7 @@ const motorFetch = (f: typeof fetch, gorev: string): typeof fetch => { let dus =
   const mm = aiModel("plan", env).model;
   const r = await gmCagir(o, gm, { model: mm, dusun: kisaDusun(mm, env) }, (sys + (sema ? `\nReturn JSON that validates against this JSON Schema exactly (no extra keys, every required key present):\n${sema}` : "")) || null, [{ text: us }], { maxTok: (Number(b?.max_completion_tokens) || 2400) + 1200, zamanMs: 15000 });
   console.log(JSON.stringify(aiLog("gemini", gorev, r)));
-  if (!aiTamam(r)) { if (r.durum === "sunucu" || r.durum === "zaman" || r.durum === "kota") dus = 1; return f(u, init); }
+  if (!aiTamam(r)) { if (r.durum === "sunucu" || r.durum === "zaman" || r.durum === "kota") dus = 1; return yedekCagir(); }
   return new Response(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content: r.metin }, finish_reason: "stop" }], usage: { prompt_tokens: r.tok.gir, completion_tokens: r.tok.cik, total_tokens: r.tok.top } }),
     { status: 200, headers: { "Content-Type": "application/json", "x-acadex-saglayici": "gemini" } });
 }) as typeof fetch; };
@@ -2176,16 +2212,19 @@ const idPaketle = (dil: string, iddialar: any[]) => {
 };
 /* Yanıt doğrulayıcı. gecerli=false → isteğin hiçbir iddiası sayılmaz. */
 const idDogrula = (parti: any[], ham: unknown) => {
-  const s: any = { gecerli: false, sonuc: {} as Record<string, any>, red: 0 };
+  const s: any = { gecerli: false, sonuc: {} as Record<string, any>, red: 0, redCid: [] as string[], redNeden: {} as Record<string, number> };      /* #90 §8: ret kategorisi (yalnız sayı) ve reddedilen iddia: istemcide "model sonucu reddedildi", hiç dönmeyenden ayrı */
+  const rd = (neden: string, cid?: string) => { s.red++; s.redNeden[neden] = (s.redNeden[neden] || 0) + 1; if (cid && !s.redCid.includes(cid)) s.redCid.push(cid); };
   if (typeof ham !== "string" || !ham || ham.length > ID_MAX_YANIT) return s;
   let j: any = null; try { j = JSON.parse(ham); } catch { return s; }
   if (!j || typeof j !== "object" || Array.isArray(j) || Object.keys(j).some((k) => k !== "results") || !Array.isArray(j.results) || j.results.length > parti.length * 2) return s;
   const girdi = new Map<string, any>(parti.map((c) => [c.cid, c])), say = new Map<string, number>();
   j.results.forEach((r: any) => { const k = r && typeof r === "object" ? String(r.cid) : ""; say.set(k, (say.get(k) || 0) + 1); });
   for (const r of j.results) {
-    if (!r || typeof r !== "object" || Array.isArray(r) || Object.keys(r).some((k) => !["cid", "decision", "reason", "evidence"].includes(k))) { s.red++; continue; }
+    if (!r || typeof r !== "object" || Array.isArray(r) || Object.keys(r).some((k) => !["cid", "decision", "reason", "evidence"].includes(k))) { rd("alan", r && typeof r === "object" && girdi.has(String(r.cid)) ? String(r.cid) : ""); continue; }
     const c = girdi.get(String(r.cid)), karar = String(r.decision), E = r.evidence == null ? [] : r.evidence;
-    if (!c || say.get(c.cid) !== 1 || !ID_KARAR.includes(karar) || !Array.isArray(E) || E.length > ID_MAX_PARCA || (r.reason != null && typeof r.reason !== "string")) { s.red++; continue; }
+    if (!c) { rd("cid"); continue; }
+    if (say.get(c.cid) !== 1) { rd("tekrar", c.cid); continue; }
+    if (!ID_KARAR.includes(karar) || !Array.isArray(E) || E.length > ID_MAX_PARCA || (r.reason != null && typeof r.reason !== "string")) { rd(!ID_KARAR.includes(karar) ? "karar" : (r.reason != null && typeof r.reason !== "string") ? "gerekce" : "kanit", c.cid); continue; }
     const kanit: any[] = []; let bozuk = false;
     for (const e of E) {
       const p = e && typeof e === "object" && !Array.isArray(e) && !Object.keys(e).some((k) => !["sid", "pid", "relation"].includes(k)) ? c.parcalar.find((x: any) => x.pid === String(e.pid)) : null;
@@ -2193,28 +2232,28 @@ const idDogrula = (parti: any[], ham: unknown) => {
       kanit.push({ sid: p.sid, pid: p.pid, iliski: String(e.relation) });
     }
     if (bozuk || (["supported", "partially_supported", "contradicted"].includes(karar) && !kanit.length) ||
-      (karar === "supported" && !kanit.some((k) => k.iliski === "supports")) || (karar === "contradicted" && !kanit.some((k) => k.iliski === "conflicts"))) { s.red++; continue; }
+      (karar === "supported" && !kanit.some((k) => k.iliski === "supports")) || (karar === "contradicted" && !kanit.some((k) => k.iliski === "conflicts"))) { rd(bozuk ? "kanit" : "iliski", c.cid); continue; }
     s.sonuc[c.cid] = { cid: c.cid, karar, neden: String(r.reason ?? "").replace(ID_KONTROL, " ").replace(/\s+/g, " ").trim().slice(0, ID_NEDEN), kanit };
   }
   s.gecerli = true;
   return s;
 };
 const idDurum = { geriCekilme: 0, kullanici: new Map<string, number[]>() };      /* yalnız bu işlem örneği */
-type IdOrtam = { env: (k: string) => string | undefined; fetch: typeof fetch; acik: () => Promise<boolean>; simdi: () => number; rid: () => string; zamanMs?: number };
+type IdOrtam = { env: (k: string) => string | undefined; fetch: typeof fetch; acik: () => Promise<boolean>; simdi: () => number; rid: () => string; zamanMs?: number; birincil?: () => boolean };      /* #90 §8: birincil = Groq dışı birincil sağlayıcı (Gemini motoru) şu an kullanılabilir */
 async function iddiaIsle(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit: any; log: any }> {
   const rid = o.rid(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ v: 1, durum, rid, sonuc: [], sigmadi: [], atlanan: [] }, ek), log: null as any });
-  const kayit = (r: { yanit: any; log: any }, n: number) => { r.log = { ev: "iddia_dogrula", rid, durum: r.yanit.durum, n, istek: r.yanit.istek || 0, red: r.yanit.red || 0, sonuc: r.yanit.sonuc.length, ms: r.yanit.ms ?? null }; return r; };
+  const kayit = (r: { yanit: any; log: any }, n: number) => { r.log = { ev: "iddia_dogrula", rid, durum: r.yanit.durum, n, istek: r.yanit.istek || 0, red: r.yanit.red || 0, sonuc: r.yanit.sonuc.length, ms: r.yanit.ms ?? null }; if (r.yanit.red) r.log.redNeden = r.yanit.redNeden; if (r.yanit.atlanan && r.yanit.atlanan.length) { const a: Record<string, number> = {}; r.yanit.atlanan.forEach((x: any) => { a[x.neden] = (a[x.neden] || 0) + 1; }); r.log.atlanan = a; } if (r.yanit.sigmadi && r.yanit.sigmadi.length) r.log.sigmadi = r.yanit.sigmadi.length; return r; };      /* #90 §8: ret varsa kategorileri (yalnız sayı: alan/cid/tekrar/karar/gerekce/kanit/iliski); "durum:kismi" için sonuç dönmeyen iddiaların nedeni (kota/zaman/hata/yanit/red/donmedi) ve 12 KB/2 isteğe sığmayan iddia sayısı (canlı "n:20 sonuc:10 durum:kismi" nedeni günlükte yoktu). Yalnız sayı; iddia/parça/kimlik yok */
   if (!(await o.acik())) return bos("kapali");
   const tm = idIstekTemizle(body); if ("hata" in tm) return kayit(bos("gecersiz", { neden: tm.hata }), 0);
   const n = tm.iddialar.length, simdi = o.simdi();
-  if (simdi < idDurum.geriCekilme) return kayit(bos("kota"), n);
+  if (simdi < idDurum.geriCekilme && !(o.birincil && o.birincil())) return kayit(bos("kota"), n);      /* #90 §8: geri çekilme Groq 429'udur; canlı "n:2 istek:0 durum:kota": birincil Gemini çalışırken iki dakika hiç istek gitmiyordu. Gemini yolunda Groq yedeği geri çekilme bitene dek çağrılmaz (motorFetch groqGeride) */
   const iz = (idDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
   if (iz.length >= ID_KULLANICI_N) { idDurum.kullanici.set(kimlik, iz); return kayit(bos("sinir"), n); }
   const key = o.env("GROQ_API_KEY"); if (!key) return kayit(bos("hata"), n);
   iz.push(simdi); idDurum.kullanici.set(kimlik, iz);
   if (idDurum.kullanici.size > 500) for (const [k, v] of idDurum.kullanici) if (!v.some((t) => simdi - t < ID_KULLANICI_MS)) idDurum.kullanici.delete(k);
   const pk = idPaketle(tm.dil, tm.iddialar), sonuc: any[] = [], atlanan: any[] = [], bayt: number[] = [];
-  let istek = 0, red = 0, ms = 0, dur: string | null = null;
+  let istek = 0, red = 0, ms = 0, dur: string | null = null; const redNeden: Record<string, number> = {};
   for (const parti of pk.partiler) {
     if (dur) { parti.forEach((c) => atlanan.push({ cid: c.cid, neden: dur })); continue; }
     const govde = idGovde(tm.dil, parti); bayt.push(idBayt(govde)); istek++;
@@ -2223,19 +2262,19 @@ async function iddiaIsle(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
     try {
       const res = await o.fetch(ID_UC, { method: "POST", signal: ctrl.signal, headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }, body: govde });
       const metin = await res.text();
-      if (!res.ok) { ne = res.status === 429 ? "kota" : "hata"; if (res.status === 429) idDurum.geriCekilme = o.simdi() + ID_GERI_MS; }
+      if (!res.ok) { ne = res.status === 429 ? "kota" : "hata"; if (res.status === 429 && !metin.includes(GROQ_GERIDE)) idDurum.geriCekilme = o.simdi() + ID_GERI_MS; }      /* #90 denetim: motorFetch'in sahte "groq_geride" 429'u Groq çağrılmadan dönüyor; geri çekilmeyi yenilerse pencere hiç bitmez (Gemini düşükken Groq yedeği bir daha denenmezdi) */
       else {
         let d: any = null; try { d = JSON.parse(metin); } catch { d = null; }
-        const v = idDogrula(parti, d?.choices?.[0]?.message?.content); red += v.red;
+        const v = idDogrula(parti, d?.choices?.[0]?.message?.content); red += v.red; Object.keys(v.redNeden).forEach((k) => { redNeden[k] = (redNeden[k] || 0) + v.redNeden[k]; });
         if (!v.gecerli) ne = "yanit";
-        else parti.forEach((c) => { if (v.sonuc[c.cid]) sonuc.push(v.sonuc[c.cid]); else atlanan.push({ cid: c.cid, neden: "yanit" }); });
+        else parti.forEach((c) => { if (v.sonuc[c.cid]) sonuc.push(v.sonuc[c.cid]); else atlanan.push({ cid: c.cid, neden: v.redCid.includes(c.cid) ? "red" : "donmedi" }); });      /* #90 §8: reddedilen ≠ hiç dönmeyen ≠ okunamayan yanıt (yanit) */
       }
     } catch (e) { ne = (e as any)?.name === "AbortError" ? "zaman" : "hata"; }
     finally { clearTimeout(zaman); ms += o.simdi() - t0; }
     if (ne) { parti.forEach((c) => atlanan.push({ cid: c.cid, neden: ne })); if (ne === "kota" || ne === "zaman") dur = ne; }
   }
   const durum = sonuc.length === n ? "tamam" : sonuc.length ? "kismi" : !istek ? "sigmadi" : (atlanan[0] && atlanan[0].neden) || "hata";
-  return kayit({ yanit: { v: 1, durum, rid, model: ID_MODEL, ms, istek, bayt, red, sonuc, sigmadi: pk.sigmadi, atlanan }, log: null }, n);
+  return kayit({ yanit: { v: 1, durum, rid, model: ID_MODEL, ms, istek, bayt, red, redNeden, sonuc, sigmadi: pk.sigmadi, atlanan }, log: null }, n);
 }
 
 /* ---------- #88-T KANIT ARA: Acadia sayı/kapsam/coğrafya ailesinin hedefli araştırması (#85-T aramasının yeniden kullanılabilir hâli) ----------
@@ -2299,7 +2338,7 @@ const onAtiflar = (t: string) => (String(t).match(ON_ATIF) || []).map((x) => x.r
    Emin olunamayan durumda (kısa kök, olumlu biçim, "artış") kutup değişmiş sayılır. İstemci yine son kez sınar. */
 const ON_KAT: Record<string, string> = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" };
 const onKat = (t: string) => String(t ?? "").toLowerCase().split(String.fromCharCode(775)).join("").replace(/[çğıöşüâîû]/g, (c) => ON_KAT[c]);
-const ON_OLUMSUZ = /(^|[^a-z])(degil[a-z]*|yok[a-z]*|hic[a-z]*|asla|not|no|never|none|without|olmad[a-z]*|olmay[a-z]*|olmaz[a-z]*|isn't|aren't|doesn't|didn't|won't|cannot|can't)(?=[^a-z]|$)/g;
+const ON_OLUMSUZ = /(^|[^a-z])(degil[a-z]*|yok[a-z]*|hic[a-z]*|asla|not|no|never|none|without|olmad[a-z]*|olmay[a-z]*|olmaz[a-z]*|[a-z]+n['’]t|cannot|nor|neither|nothing|nobody|nowhere)(?=[^a-z]|$)/g;
 const ON_FIIL = /^([a-z]{2,}?)(m[ae]d[iu]|m[iu]yor|m[ae]y[ae]c[ae][kg]|m[ae]m[iu]s|m[ae]m[ae][a-z]|m[ae]z(l[ae]r)?(d[iu]r|t[iu]r|d[iu]|t[iu]|s[ae])?$)/, ON_FIIL_DEGIL: Record<string, number> = { tamamen: 1, komedi: 1, yilmaz: 1 };
 const ON_FIIL_ES: [string, RegExp][] = [["degis", /(^|[^a-z])(ayni|sabit) (kal|dur)[a-z]*/g]];
 const ON_EK_UYARI = ["(kaynaklar farklı değerler veriyor)", "(sources give different values)", "(kaynaklar farklı tanım ya da kapsam kullanıyor)", "(sources use different definitions or scope)", "(kaynak tarihsiz)", "(source undated)",
@@ -2313,6 +2352,10 @@ const onOlumlu = (F: OnFiil, k: string) => { const v = onKokler(k); return F.soz
 const onKutup = (a0: string, b0: string): boolean => {
   const ekSil = (t: string) => ON_EK_UYARI.reduce((x, q) => x.split(q).join(" "), String(t || ""));
   const a = ekSil(a0), b = ekSil(b0), A = onFiiller(a), B = onFiiller(b); let nA = A.neg.length, nB = B.neg.length, kotu = false;
+  /* #90 denetim: istemci onKutup ile birebir kök tabanlı -madan kutbu (ON_OLUMSUZ -madan'ı saymaz) */
+  const zarf = (x: string, y: string) => { const X = onKat(x), Y = onKat(y); return (X.match(/[a-z]+/g) || []).some((w) => { const m = /^([a-z]{2,}?)m[ae]d[ae]n$/.exec(w); if (!m) return false;
+    return onKokler(m[1]).concat(m[1].length === 2 ? [m[1]] : []).some((k) => { const re = new RegExp("(^|[^a-z])" + k + "[a-z]{0,3}?(?:y?[ae]r[ae]k|y?[iu]p|[dt][iu]kt[ae]n|y?[iu]nc[ae])(?=[^a-z]|$)"); return re.test(Y) && !re.test(X); }); }); };
+  if (zarf(a, b) || zarf(b, a)) return true;
   for (const [kok, re] of ON_FIIL_ES) { const x = onSay(re, a), y = onSay(re, b); nA += x; nB += y; if ((x || y) && A.neg.filter((n) => n.kok === kok).length + x !== B.neg.filter((n) => n.kok === kok).length + y) kotu = true; }
   if (kotu || nA !== nB) return true;
   const say = (L: string[], w: string) => L.filter((z) => z === w).length, kisa = (F: OnFiil, G: OnFiil) => F.neg.some((n) => n.kok.length < 3 && say(G.soz, n.w) < say(F.soz, n.w));
@@ -2651,7 +2694,8 @@ Deno.serve(async (req) => {
     // ---------------- #50 (Phase 8.2): iddia doğrulama (yalnız rapor, elle tetiklenir, anahtar sunucuda) ----------------
     if (action === "iddia_dogrula") {
       if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi kanıt kontrolünü kullanamaz; tam hesapla giriş yap." }, 403);      /* #74-R5 (R5-06): icerik_onar/sohbet_duzenle ile aynı; kapı açılırsa misafir Groq harcamaz */
-      const r = await iddiaIsle(body, u.user.id, { env: (k) => Deno.env.get(k), fetch: motorFetch(fetch, "iddia_dogrula"), simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12),
+      const r = await iddiaIsle(body, u.user.id, { env: (k) => Deno.env.get(k), fetch: motorFetch(fetch, "iddia_dogrula", () => Date.now() < idDurum.geriCekilme), simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12),
+        birincil: () => { const e = (k: string) => Deno.env.get(k); return motorModu(e) === "gemini" && !!String(e("GEMINI_API_KEY") || "").trim() && !aiGeride(Date.now()); },
         acik: async () => { try { const { data, error } = await sb.from("site_settings").select("value").eq("key", "iddia_dogrulama").maybeSingle(); if (error) return false; return idAcik((data as any)?.value, Date.now()); } catch { return false; } } });
       if (r.log) console.log(JSON.stringify(r.log));
       return J(r.yanit);
@@ -2889,7 +2933,7 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
            Alt başlık sorgusu olmadan "…yolları" konusu yalnız sorunun verisini (enflasyon rakamları) buluyordu. */
         /* #38: İngilizce deste + Türkçe konu: derin ilk sorgu Türkçe konunun kendisiydi; kaynakların çoğu Türkçe geliyordu.
            Planlayıcının İngilizce q1'i (yoksa "en") ilk sorgu olur. Ek çağrı yok; planlayıcı düşerse konu aranır. */
-        const trKonu = lang === "en" && (dilDisi(topic, "en") || /\b(?:ve|ile|için|icin|nasıl|nasil|nedir|neden|etkileri?|yolları|üzerine|alanında|önemi)\b/i.test(topic));
+        const trKonu = lang === "en" && (dilDisi(topic, "en") || /(?<![\p{L}\p{N}])(?:ve|ile|için|icin|nasıl|nasil|nedir|neden|etkileri?|yolları|üzerine|alanında|önemi)(?![\p{L}\p{N}])/iu.test(topic));
         const ilk = trKonu ? (qs[0] || String(pq?.en || "").slice(0, 160).trim() || topic) : topic;
         if (trKonu) console.log("sunum arastirma: Turkce konu, ingilizce ilk sorgu: " + (ilk !== topic));
         if (gq.ok && qs.length) queries = [...new Set([ilk, ...(aq.length > 3 ? [aq] : []), ...qs.slice(-2)].map((q) => yilTekil(tarihSorgu(topic, q))))].slice(0, 4); topicEn = String(pq?.en || "").slice(0, 80).trim(); wikiT = String(pq?.wiki || "").slice(0, 80).trim(); wikiE = String(pq?.wiki_en || "").slice(0, 80).trim(); } catch { /* yalnız konu aranır */ }
@@ -2919,9 +2963,9 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
       // 3) Birleştir: aynı adres bir kez, alan adı başına en çok 2, puana göre sırala.
       const seen = new Set<string>(); const perHost: Record<string, number> = {}; let untrusted = 0;
       const web = tv.flat().filter((r: any) => r?.url && (r.content || r.raw_content) && !blocked(hostOf(r.url)))
-        .map((r: any) => ({ ...r, _asp: aspHit(aspects, String(r.title || "") + " " + String(r.raw_content || r.content || "").slice(0, 12000)) }))
+        .map((r: any) => ({ ...r, _asp: aspHit(aspects, String(r.title || "") + " " + String(r.raw_content || r.content || "").slice(0, 12000)), _kn: knSinif(String(r.url), String(r.title || ""), String(r.raw_content || r.content || "")) }))
         // alt başlıkları taşıyan kaynak öne geçer: kurumsal ama konuyu yanıtlamayan sayfa (yalnız veri) tek başına deste kurmasın
-        .sort((a: any, b: any) => (Number(b.score) || 0) + trust(hostOf(b.url)) + 0.12 * b._asp - (Number(a.score) || 0) - trust(hostOf(a.url)) - 0.12 * a._asp)
+        .sort((a: any, b: any) => (Number(b.score) || 0) + trust(hostOf(b.url)) + 0.12 * b._asp - (Number(a.score) || 0) - trust(hostOf(a.url)) - 0.12 * a._asp - KN_CEZA * ((b._kn ? 1 : 0) - (a._kn ? 1 : 0)))
         .filter((r: any) => { const u0 = String(r.url).split("#")[0]; const h = hostOf(u0); if (seen.has(u0) || (perHost[h] || 0) >= 2 || /wikipedia\.org$/.test(h)) return false; seen.add(u0); perHost[h] = (perHost[h] || 0) + 1; return true; })
         // En az 3 kurumsal kaynak varsa ötekilerden en çok 2 alınır.
         .filter((r: any, _i: number, all: any[]) => { if (trust(hostOf(r.url)) || r._asp >= 2 || all.filter((x) => trust(hostOf(x.url))).length < 3) return true; return ++untrusted <= 2; })

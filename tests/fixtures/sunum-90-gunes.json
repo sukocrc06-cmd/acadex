@@ -1,0 +1,284 @@
+{
+ "_not": "#90 fixture: asetat metinleri canlı #89 Güneş enerjisi destesi (05.12.2026) PPTX çıktısından birebir; yazıcı görsel ipuçları (image.q/entity) canlı yanıtta saklanmadığı için konuya uygun elle verildi. Sunucu yanıtı taklittir; canlı başarı kanıtı değildir.",
+ "konu": "Güneş enerjisi teknolojileri ve sürdürülebilir gelecek",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Güneş Enerjisi Teknolojileri ve Sürdürülebilir Gelecek",
+  "cover_image": {
+   "q": "solar panel farm aerial",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 4,
+   "web": 8,
+   "wiki": 1
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Güneş Enerjisi Nedir",
+    "url": "https://bilimgenc.tubitak.gov.tr/makale/yenilenebilir-enerji",
+    "site": "bilimgenc.tubitak.gov.tr",
+    "date": "n.d.",
+    "apa": "bilimgenc.tubitak.gov.tr. (n.d.). Güneş Enerjisi Nedir. https://bilimgenc.tubitak.gov.tr/makale/yenilenebilir-enerji",
+    "parca": [
+     {
+      "metin": "Fotovoltaik olay ilk kez 1839 yılında Edmond Becquerel tarafından keşfedilmiştir. Türkiye kurulu gücü 21,9 GW.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Güneş Enerjisi İle Elektrik Üretimi",
+    "url": "https://www.gamak.com/gunes-enerjisi",
+    "site": "gamak.com",
+    "date": "n.d.",
+    "apa": "gamak.com. (n.d.). Güneş Enerjisi İle Elektrik Üretimi. https://www.gamak.com/gunes-enerjisi",
+    "parca": [
+     {
+      "metin": "Ticari panellerin verimliliği yüzde 15 ila yüzde 22 arasındadır.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Konteyner Tipi Güneş Enerjisi Sistemi Maliyet",
+    "url": "https://www.huijuesolar.com/bess-cost",
+    "site": "huijuesolar.com",
+    "date": "n.d.",
+    "apa": "huijuesolar.com. (n.d.). Konteyner Tipi Güneş Enerjisi Sistemi Maliyet. https://www.huijuesolar.com/bess-cost",
+    "parca": [
+     {
+      "metin": "Küçük ticari 50-215 kWh $8,000 - $45,000. Orta ölçekli 500 kWh - 1 MWh $100,000 - $235,000. Fayda ölçeğinde 1 MW + 2 MWh sistemler.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Güneş enerjisi çekirdekteki nükleer füzyonla üretilen temiz bir kaynaktır.",
+    "kind": "list",
+    "bullets": [
+     "Temel kaynak: Güneş'in merkezindeki füzyon sürecinde hidrojen atomlarının birleşmesiyle büyük miktarda enerji açığa çıkar.",
+     "Sürdürülebilirlik: Çevre dostu olan bu yenilenebilir kaynak, fosil yakıtlara bağımlılığı azaltarak karbon salımını düşürür.",
+     "Tarihsel gelişim: Fotovoltaik olay ilk kez 1839 yılında Fransız bilim insanı Edmond Becquerel tarafından keşfedilmiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": "Sun"
+    },
+    "tasarim": "cards",
+    "rol": "context"
+   },
+   {
+    "title": "Fotovoltaik sistemler ışık enerjisini doğrudan elektrik akımına dönüştürür.",
+    "kind": "list",
+    "bullets": [
+     "Fotovoltaik etki: Güneş ışınlarındaki fotonlar yarı iletken malzemeler tarafından soğurularak serbest elektronlar ve elektrik akımı üretir.",
+     "Inverter dönüşümü: Panellerin ürettiği doğru akım (DC) enerjisi, evlerde kullanılabilmesi için inverterler aracılığıyla alternatif akıma (AC) çevrilir.",
+     "Sistem entegrasyonu: Şebeke bağlantılı veya bağımsız kurulan bu sistemler, tarımsal sulama ve endüstriyel tesislerde yaygın olarak kullanılır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "solar inverter installation rooftop",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "mechanism"
+   },
+   {
+    "title": "Güneş panelleri silikon bazlı yarı iletkenlerle yüksek verim sağlar.",
+    "kind": "list",
+    "bullets": [
+     "Panel verimliliği: Ticari fotovoltaik güneş panellerinin dönüşüm verimliliği genel olarak yüzde 15 ila yüzde 22 arasında değişmektedir.",
+     "Monokristal teknolojisi: Monokristal ve polikristal paneller en yaygın türler olup, monokristal paneller daha yüksek verimliliktir.",
+     "Gelişmiş mimari: Tandem hücre mimarisi ve çift taraflı modüller gibi yenilikçi tasarımlar verimliliği yüzde 30'un üzerine taşımaktadır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "monocrystalline solar panel closeup",
+     "entity": ""
+    },
+    "tasarim": "",
+    "rol": ""
+   },
+   {
+    "title": "Batarya enerji depolama sistemleri gece ve bulutlu günlerde süreklilik sağlar.",
+    "kind": "list",
+    "bullets": [
+     "Doğrudan kullanım: Güneş panelleri tarafından üretilen elektrik anlık olarak tüketilebilir veya şebekeye aktarılabilir.",
+     "Batarya depolama: Fazla enerji, Lityum demir fosfat (LFP) batarya bankalarında depolanarak gece saatlerinde kullanıma hazır hale getirilir.",
+     "Akıllı yönetim: Enerji yönetim sistemleri (EMS) enerjinin ne zaman depolanacağına ve şebekeye aktarılacağına karar verir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "battery energy storage container",
+     "entity": ""
+    },
+    "tasarim": "process",
+    "rol": "mechanism"
+   },
+   {
+    "title": "Türkiye’nin güneş enerjisi kurulu gücü 21,9 GW seviyesine ulaşmıştır.",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "21,9 GW",
+      "label": "2025 yılı itibarıyla Türkiye güneş enerjisi kurulu gücü"
+     },
+     {
+      "value": "%19,5",
+      "label": "Toplam elektrik kapasitesi içindeki güneş enerjisi payı"
+     },
+     {
+      "value": "2.084 MW",
+      "label": "2025 yılının ilk dört ayında devreye alınan yeni kapasite"
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa not.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence"
+   },
+   {
+    "title": "Güneş enerjisi yatırımları ölçeğe göre değişen maliyet avantajları sunar.",
+    "kind": "table",
+    "bullets": [],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "notes": "Kısa not.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "evidence",
+    "table": {
+     "headers": [
+      "Sistem Türü",
+      "Kapasite",
+      "Fabrika Çıkış Maliyeti",
+      "Kurulum Dahil Maliyet"
+     ],
+     "rows": [
+      [
+       "Küçük Ticari / Telekom",
+       "50-215 kWh",
+       "$8,000 - $45,000",
+       "$15,000 - $75,000"
+      ],
+      [
+       "Orta Ölçekli C&I",
+       "500 kWh - 1 MWh",
+       "$100,000 - $235,000",
+       "$140,000 - $320,000"
+      ],
+      [
+       "Fayda Ölçeğinde BESS",
+       "1 MW + 2 MWh",
+       "$250,000 - $600,000",
+       "$350,000 - $800,000"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Düşük kapasite faktörü ve sıcaklık kaynaklı verim kayıpları teknik sınırlamalardır.",
+    "kind": "list",
+    "bullets": [
+     "Kapasite faktörü: Güneş santralleri iklim koşullarına bağlı olarak değişkenlik gösterir.",
+     "Sıcaklık etkisi: Silikon bazlı hücreler yirmi beş derece üzerindeki her sıcaklık artışında verim kaybı yaşayarak performans düşüşü gösterir.",
+     "Hammadde tedariki: Gümüş, lityum ve kobalt gibi kritik hammaddelere olan küresel talep tedarik zincirinde dalgalanmalar yaratmaktadır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "dusty solar panels desert heat",
+     "entity": ""
+    },
+    "tasarim": "",
+    "rol": ""
+   },
+   {
+    "title": "Güneş enerjisi geleceğin bağımsız ve sürdürülebilir altyapısını oluşturur.",
+    "kind": "list",
+    "bullets": [
+     "Temiz dönüşüm: Çevre dostu ve yenilenebilir bir kaynak olan güneş, fosil yakıtlara bağımlılığı azaltarak karbon salımını düşürür.",
+     "Stratejik büyüme: Türkiye ve dünyada hızla artan kurulu güç yatırımları enerji bağımsızlığını güçlendiren ekonomik bir model sunar.",
+     "Teknolojik gelişim: Depolama çözümleri ve artan panel verimliliği ile güneş enerjisi modern enerji mimarisinin omurgası haline gelmektedir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2
+    ],
+    "warn": [],
+    "notes": "Kısa konuşmacı notu.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "conclusion"
+   }
+  ]
+ }
+}
