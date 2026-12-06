@@ -54,7 +54,8 @@
 @keyframes kfDokun{from{opacity:1;scale:.3}to{opacity:0;scale:1.2}}
 /* 0: öğretmen */
 .kf-e0{--hx:17%;--hy:47%;font-size:2.6cqw}
-.kf-e-baslik{margin:0 0 2cqw;font:800 1.15em var(--bas)}
+/* .kl p{margin:0} ezmesin diye .kl ile de (Test Paneli 101: yönerge adımların üstüne biniyordu) */
+.kf-e-baslik,.kl .kf-e-baslik{margin:0 0 2cqw;font:800 1.15em var(--bas)}
 .kf-konular{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
 .kf-konu{display:grid;justify-items:center;gap:.6cqw;padding:2.2cqw 1cqw;border:.5cqw solid var(--m);border-radius:2.4cqw;background:var(--beyaz);transition:background .3s,transform .3s}
 .kf-konu i{width:8cqw}.kf-konu b{font:800 1.1em/1 var(--bas)}.kf-konu small{font-size:.8em;font-weight:800;opacity:.7}
@@ -104,7 +105,7 @@
 .kf-adim i{display:grid;place-items:center;width:8cqw;height:8cqw;border:.5cqw solid var(--m);border-radius:50%;background:#fff;font:800 1em var(--bas);font-style:normal}
 .kf-adim span[data-a="0"],.kf-a1 .kf-adim span[data-a="1"],.kf-a2 .kf-adim span[data-a="2"],.kf-a3 .kf-adim span[data-a="3"]{opacity:1}
 .kf-adim span[data-a="0"] i,.kf-a1 .kf-adim span[data-a="1"] i,.kf-a2 .kf-adim span[data-a="2"] i,.kf-a3 .kf-adim span[data-a="3"] i{background:var(--yesil)}
-.kf-yonerge{margin:6cqw 0 0;text-align:center;font:800 1.2em/1.1 var(--bas)}
+.kf-yonerge,.kl .kf-yonerge{margin:6cqw 0 0;text-align:center;font:800 1.2em/1.1 var(--bas)}
 .kf-yonerge b{padding:0 1.4cqw;border-radius:1.6cqw;background:var(--r);box-shadow:0 0 0 .5cqw var(--m)}
 .kf-balonlar{display:flex;justify-content:center;gap:5cqw;margin-top:10cqw}
 .kf-balonlar span{position:relative;width:22cqw;animation:koSuz 2.6s ease-in-out infinite alternate}

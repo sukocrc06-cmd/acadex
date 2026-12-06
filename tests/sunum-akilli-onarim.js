@@ -81,7 +81,8 @@ const IB = cut(ink, '  /* ---------- #50 (Phase 8.2)', '  /* ---------- #50 son 
 const K52 = cut(ink, '  /* ---------- #52 (Phase 8.3)', '  /* ---------- #52 son ---------- */');
 const B53 = cut(ink, '  /* ---------- #53 (Phase 9)', '  /* ---------- #53 son ---------- */');
 const ICERIK = Function('return ' + cut(ink, '  var ICERIK = {', '\n  };\n').replace('  var ICERIK = ', '') + '\n}')();
-const QA = [ink.match(/  var qaKok = function[^\n]+/)[0], cut(ink, '  var qaAnlati = function', '  /* ---------- PHASE 6'), ink.match(/  var deckKey = function[^\n]+/)[0], ink.match(/  var titleKey = function[^\n]+/)[0],
+const UYB = cut(ink, '  /* #74-R2 (R2-03)', '  var elInner = function');      /* #90 onarım: uyarı bloğu (uySatir/uyTemkinli) gerçek hedefleme için düzeneğe girer */
+const QA = [UYB, ink.match(/  var qaKok = function[^\n]+/)[0], cut(ink, '  var qaAnlati = function', '  /* ---------- PHASE 6'), ink.match(/  var deckKey = function[^\n]+/)[0], ink.match(/  var titleKey = function[^\n]+/)[0],
   cut(ink, '  var qaIcerik = function', '  var qaTeknik'), cut(ink, '  var qaListe = function', '  /* onarılabilir mi'), cut(ink, '  var qaHedef = function', '  var qaGeo')].join('\n');
 /* uygulamanın küresel durumunun karşılıkları: geçmiş yığınları, boyama sayaçları; snap/undo gerçek biçimle (slides + cur + title) */
 const STUB = `
@@ -93,17 +94,19 @@ const STUB = `
   var qaMetin = function (s, k) { return k; }, qaOneri = function () { return ''; }, qaOncelik = function (k, o) { return o === 'error' ? 'yuksek' : o === 'info' ? 'dusuk' : 'orta'; };
   var QA_KAYNAK = ['technical', 'content', 'visual'], QA_ONEM = { error: 3, warning: 2, info: 1 }, QA_PRI = ['kritik', 'yuksek', 'orta', 'dusuk'];
   var snapHazir = function () { return true; }, FMIN = { t: 1, h: 1, ul: 1 };
-` + ink.match(/  var numKey = function[^\n]+/)[0] + '\n' + cut(ink, '  var edUyariTasi = function', '  /* yeni kesin/getiri');      /* #88-T: onUygula yeniden denetimde uyarı taşıma */
+` + ink.match(/  var numKey = function[^\n]+/)[0] + '\n' + ink.match(/  var uyarEs = function[^\n]+/)[0] + '\n' + cut(ink, '  var edUyariTasi = function', '  /* yeni kesin/getiri');      /* #88-T: onUygula yeniden denetimde uyarı taşıma */
 const ADLAR = ['kyHash', 'kyNorm', 'kyCapa', 'kyKayit', 'iddiaKur', 'iddiaTazele', 'idKayit', 'idParcaSec', 'idGuncel', 'kkImza', 'kkKullan', 'kontrolSatir',
   'qaListe', 'qaHedef', 'onHedef', 'onSahte', 'onYerel', 'onDenetle', 'onSema', 'onIstek', 'onModel', 'onBayat', 'onUygula', 'onFark', 'onBolum', 'onBasla', 'onTikla', 'onarSozluk', 'onOrtam', 'onSayilar', 'onBul', 'onKutup',
   'ON_IDDIA', 'ON_ASETAT', 'ON_MODELE', 'ON_SAYI', 'onSayiYeni', 'onKanitAra', 'onMevcutKanit', 'onAraUygun', 'ON_RED_TR', 'ON_HATA_TR', 'ON_BAYAT_TR', 'ON_YOK_TR'];
-const FAB = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'gqDil', 'X', 'window', 'ICERIK', 'TEK', KS + KB + IB + K52 + B53 + QA + STUB + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') +
+const FAB_ARG = ['arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'gqDil', 'X', 'window', 'ICERIK', 'TEK'], FAB_GOVDE = KS + KB + IB + K52 + B53 + QA + STUB;
+const fabKur = (govde) => new Function(...FAB_ARG, govde + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') +
   ', ayarla: function (d) { deck = d; }, get deck() { return deck; }, get onS() { return onS; }, set onS(v) { onS = v; }, get qaSec() { return qaSec; }, set qaSec(v) { qaSec = v; }, get onKapali() { return onKapali; }, set onKapali(v) { onKapali = v; },' +
   ' get undoS() { return undoS; }, get redoS() { return redoS; }, SAY: SAY, undo: undo, snap: snap };');
+const FAB = fabKur(FAB_GOVDE);
 /* istemci fn(ad, gövde, ms): sayar; cevap(gövde) → sunucu yanıtı (Promise olabilir) */
 const sahteFn = (cevap) => { const f = (ad, g, ms) => { f.n++; f.ad.push(ad); f.g.push(kopya(g)); f.ms.push(ms); return Promise.resolve().then(() => (cevap ? cevap(g) : Promise.reject(new Error('ağ yok')))); }; f.n = 0; f.ad = []; f.g = []; f.ms = []; return f; };
 const kur = (o) => { o = o || {}; const fn = o.fn || sahteFn(); const W = o.window || { AX_EN: { t: {} } };
-  const F = FAB(arr, txt, titleOf, DECOR, kunyeSahibi, o.deck || { slides: [] }, fn, () => (o.deck && o.deck.lang) || 'tr', X, W, ICERIK, o.tek || (() => [])); F.fn = fn; F.W = W; return F; };
+  const F = (o.fab || FAB)(arr, txt, titleOf, DECOR, kunyeSahibi, o.deck || { slides: [] }, fn, () => (o.deck && o.deck.lang) || 'tr', X, W, ICERIK, o.tek || (() => [])); F.fn = fn; F.W = W; return F; };
 /* istemci + GERÇEK sunucu kodu; yalnız Groq uç noktası sahte */
 const hazir = (d, o) => { o = o || {}; const S = sunucu(), f = sahteFetch(o.groq || GROQ_YOK);
   const fn = o.fn || sahteFn((g) => S.icerikOnar(kopya(g), 'kullanici-1', ortam(f, o.ortam)).then((r) => { (fn.log = fn.log || []).push(r.log); return r.yanit; }));
@@ -851,6 +854,41 @@ test('L5 kullanıcı düzenlemesi olumsuzluğu çevirirse yeniden denetim redded
   const P0 = G.onS.P[0]; u({ 'data-on-duzen': '' }); u({ 'data-on-duzenok': '' }, metinKutu(IDD + '\n' + GOC.replace('farklılaşıyor', 'farklılaşmıyor')));
   assert.equal(G.onS.red, 'olumsuz'); assert.equal(G.onS.P[0], P0); assert.equal(JSON.stringify(G.deck), once);
   u({ 'data-on-duzenok': '' }, metinKutu(IDD + '\n' + GOC.replace('farklılaşıyor', 'ayrışıyor'))); assert.equal(G.onS.red, null);
+});
+
+test('N3 (#90 onarım) birleşik UNVERIFIED_NUMBERS: temkin ekli satır hedef değil; öneri bulguyu taşıyan satıra gider (ek ikinci kez yazılmaz, bulgusuz satır silinmez)', () => {
+  const A = 'Floransa nüfusu 1427 yılında 37.000 kişiydi (kaynaklarla doğrulanmadı) [1]', B = 'Medici bankası 1450 yılında 16 şubeye ulaştı [1]';
+  const d = deste([A, B], []), u = d.slides[1].els[1]; u.warn = [A, B]; u.why = { [A]: 'sayı kaynakta bulunamadı', [B]: 'sayı kaynakta bulunamadı' };
+  const F = kur({ deck: d }), x = F.qaListe(d).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS')[0]; assert.ok(x, 'B satırı bulgu üretir');
+  const T = F.onHedef(x, d); assert.equal(T.satir, 1, 'hedef bulguyu taşıyan B satırı'); assert.match(T.why, /Medici/); assert.doesNotMatch(T.why, /Floransa/, 'temkinli satır modele uyarılı diye söylenmez');
+  const P = F.onYerel(T, d), m = (k) => (P.filter((p) => p.secenek === k)[0] || { hedefler: [] }).hedefler[0];
+  const tk = m('temkinli'); assert.ok(tk, 'temkinli seçenek'); const L = tk.replacement_text.split('\n'); assert.equal(L[0], A, 'A değişmez (ek iki kez yazılmaz)'); assert.match(L[1], /^Medici bankası 1450 yılında 16 şubeye ulaştı \(kaynaklarla doğrulanmadı\) \[1\]$/);
+  const kd = m('kaldir'); assert.ok(kd, 'kaldir seçenek'); assert.equal(kd.replacement_text, A, 'bulgu taşıyan B silinir, A kalır');
+  /* tek satır temkinliyse bulgu yok (qaListe ile aynı kural) */
+  const d2 = deste([A, 'Gölge'], []), u2 = d2.slides[1].els[1]; u2.warn = [A]; u2.why = { [A]: 'sayı kaynakta bulunamadı' };
+  assert.equal(kur({ deck: d2 }).qaListe(d2).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS').length, 0);
+});
+test('L5 (#90 denetim) -madan kutbu kök tabanlı, istemci = sunucu: zarf-fiil olumluya dönerse ret (TR = EN "without → after/by"); ad biçimi ("uygulamadan memnun → uygulamayı beğeniyor") ret değil', () => {
+  const S = sunucu(), ikisi = (a, b) => { const c = F0.onKutup(a, b), s = S.onKutup(a, b); assert.equal(c, s, 'istemci = sunucu: ' + a + ' → ' + b); return c; };
+  [['Müşteri ödeme yapmadan çıktı.', 'Müşteri ödeme yaparak çıktı.'], ['Fiyat artırmadan daha fazla satış sağlandı.', 'Fiyat artırarak daha fazla satış sağlandı.'],
+    ['Şirket verileri rıza almadan paylaştı.', 'Şirket verileri rıza alarak paylaştı.'], ['Kayıt yapmadan devam edildi.', 'Kayıt yaptıktan sonra devam edildi.'],
+    ['Ekip onay beklemeden başladı.', 'Ekip onay bekleyip başladı.'], ['Ödeme yaparak çıktı.', 'Ödeme yapmadan çıktı.']].forEach(([a, b]) => assert.equal(ikisi(a, b), true, a + ' → ' + b));
+  [['Kullanıcıların %80\'i yeni uygulamadan memnun.', 'Kullanıcıların %80\'i yeni uygulamayı beğeniyor.'], ['Veriler mobil uygulamadan toplandı.', 'Veriler mobil uygulama üzerinden toplandı.'],
+    ['Gelirin yarısı pazarlamadan geliyor.', 'Gelirin yarısı pazarlama gelirinden oluşuyor.'], ['Müşteri ödeme yapmadan çıktı.', 'Müşteri ödeme yapmadan ayrıldı.']].forEach(([a, b]) => assert.equal(ikisi(a, b), false, a + ' → ' + b));
+});
+test('N3b (#90 denetim) temkin eki elle silinince satır yine uyarı; ek kalıp sözcük düzelince temkinli kalır (TR/EN, yeni konu); mutasyon', () => {
+  const D = [['Kahve ihracatı 2019 yılında 120 bin tona ulaştı (kaynaklarla doğrulanmadı)', 'Kahve ihracatı 2019 yılında 120 bin tona ulaştı', 'Kahve ihracatı 2019 yılında 120 bin tona çıktı (kaynaklarla doğrulanmadı)'],
+    ['Coffee exports reached 120 thousand tonnes in 2019 (unverified against sources)', 'Coffee exports reached 120 thousand tonnes in 2019', 'Coffee exports rose to 120 thousand tonnes in 2019 (unverified against sources)']];
+  const say = (fab, W, metin) => { const d = deste([metin, 'Gölge'], []), u = d.slides[1].els[1]; u.warn = [W]; u.why = { [W]: 'sayı kaynakta bulunamadı' };
+    return kur({ deck: d, fab }).qaListe(d).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS').length; };
+  D.forEach(([W, sil, duz]) => { assert.equal(say(null, W, W), 0, 'ek duruyor: ' + W); assert.equal(say(null, W, sil), 1, 'ek silindi: ' + sil); assert.equal(say(null, W, duz), 0, 'ek kaldı, sözcük düzeldi: ' + duz); });
+  const a = '    if (has(l) && simdi(e, l)) return true;'; assert.equal(FAB_GOVDE.split(a).length, 2, 'mutasyon tek yerde');
+  const M = fabKur(FAB_GOVDE.replace(a, '    if (has(l)) return true;'));
+  /* aynı yılı taşıyan ikinci temkinli satır silineni örtmez */
+  const A2 = 'Kahve ihracatı 2019 yılında 120 bin tona ulaştı (kaynaklarla doğrulanmadı)', B2 = 'Çay ihracatı 2019 yılında 80 bin tona ulaştı (kaynaklarla doğrulanmadı)';
+  const d3 = deste(['Kahve ihracatı 2019 yılında 120 bin tona ulaştı\n' + B2, 'Gölge'], []), u3 = d3.slides[1].els[1]; u3.warn = [A2, B2]; u3.why = { [A2]: 'sayı kaynakta bulunamadı', [B2]: 'sayı kaynakta bulunamadı' };
+  assert.equal(kur({ deck: d3 }).qaListe(d3).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS').length, 1, 'eki silinen satır uyarı');
+  assert.equal(say(M, D[0][0], D[0][1]), 0, 'mutasyon: eski kayıttan okununca silinen ek uyarıyı gizler');
 });
 
 summary();

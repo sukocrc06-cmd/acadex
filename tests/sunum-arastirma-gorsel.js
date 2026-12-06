@@ -944,7 +944,7 @@ test('CANLI DESTE 25.11 (History of Guns) — kaynakça ızgarası, Commons yaza
 test('CANLI DESTE 25.11 (History of Money 2) — kapanış, yeni düzenler, iki sütun sınırı, rozet, kapak, yazar-tarih atıfı', () => {
   const ink = read('js/acadex-ink.js'), css = read('css/acadex-ink.css'), ts = read('supabase/functions/sunum-research/index.ts');
   // kapanış: önceki başlıklar basılmaz
-  assert.match(ink, /concat\(\[\{ t: 'Teşekkürler', k: 'end', b: \[\] \}\]\)/, 'kapanış şeridine başlıklar konuyor');
+  assert.match(ink, /concat\(\[\{ t: typeof plotLang === 'function' && plotLang\(\) === 'en' \? 'Thank you' : 'Teşekkürler', k: 'end', b: \[\] \}\]\)/, 'kapanış şeridine başlıklar konuyor (#90: başlık deste diline göre, madde yok)');
   assert.doesNotMatch(ink, /text: b\.join\(' · '\), size: 18, color: SOFT, align: 'center'/, 'kapanış düzeni hâlâ başlık satırı basıyor');
   // yeni çeşitler gerçek kodla kurulur, asetattan taşmaz
   const a = ink.indexOf("var TINT = ['#DCE6FF'"), b = ink.indexOf('/* ---------- özetten taşınan zenginlik');

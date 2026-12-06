@@ -1,0 +1,295 @@
+{
+ "_not": "#90 fixture: asetat metinleri canlı #89 Medical Screening destesi (05.12.2026, EN) PPTX çıktısından birebir; yazıcı görsel ipuçları (image.q/entity) canlı yanıtta saklanmadığı için konuya uygun elle verildi. Sunucu yanıtı taklittir; canlı başarı kanıtı değildir.",
+ "konu": "Principles and applications of medical screening",
+ "dil": "en",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Principles and Applications of Medical Screening",
+  "cover_image": {
+   "q": "doctor blood pressure screening clinic",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 4,
+   "web": 8,
+   "wiki": 1
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Genetic counseling for patients with positive genomic screening results",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000000/",
+    "site": "pmc.ncbi.nlm.nih.gov",
+    "date": "2021",
+    "apa": "pmc.ncbi.nlm.nih.gov. (2021). Genetic counseling for patients with positive genomic screening results. https://pmc.ncbi.nlm.nih.gov/articles/PMC8000000/",
+    "parca": [
+     {
+      "metin": "The American College of Medical Genetics and Genomics recommends carrier screening panels of 15 or more genes.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Genetic Testing - Medical Clinical Policy Bulletins",
+    "url": "https://www.aetna.com/cpb/medical/data/100_199/0140.html",
+    "site": "aetna.com",
+    "date": "n.d.",
+    "apa": "aetna.com. (n.d.). Genetic Testing - Medical Clinical Policy Bulletins. https://www.aetna.com/cpb/medical/data/100_199/0140.html",
+    "parca": [
+     {
+      "metin": "Genetic testing for ARVC considers gene panels including DSC2 and DSG2. A core panel of 25 mutations is used for cystic fibrosis.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "How to think about medical screening tests",
+    "url": "https://blogs.bcm.edu/2024/06/18/how-to-think-about-medical-screening-tests/",
+    "site": "blogs.bcm.edu",
+    "date": "n.d.",
+    "apa": "blogs.bcm.edu. (n.d.). How to think about medical screening tests. https://blogs.bcm.edu/2024/06/18/how-to-think-about-medical-screening-tests/",
+    "parca": [
+     {
+      "metin": "Thyroid cancer incidence tripled in the United States between 1975 and 2009. Japan stopped neuroblastoma screening in 2003.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Screening (medicine)",
+    "url": "https://en.wikipedia.org/wiki/Screening_(medicine)",
+    "site": "en.wikipedia.org",
+    "date": "n.d.",
+    "apa": "en.wikipedia.org. (n.d.). Screening (medicine). https://en.wikipedia.org/wiki/Screening_(medicine)",
+    "parca": [
+     {
+      "metin": "Wilson and Jungner criteria were published by the World Health Organization in 1968.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Defining Medical Screening in Asymptomatic Populations",
+    "kind": "list",
+    "bullets": [
+     "Core definition: Medical screening tests are undertaken by individuals who feel well and have no specific diagnoses predisposing them to conditions.",
+     "Clinical objective: Screening aims to identify unrecognised conditions or risk markers early, enabling intervention to reduce disease mortality and suffering.",
+     "Risk stratification: Asymptomatic average-risk populations differ from symptomatic patients or those with familial risk factors requiring diagnostic workups.",
+     "Historical criteria: The World Health Organization established foundational screening principles in 1968, known as the Wilson and Jungner criteria."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "context"
+   },
+   {
+    "title": "Cancer Screening Methods and Overdiagnosis Challenges",
+    "kind": "table",
+    "bullets": [],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "evidence",
+    "table": {
+     "headers": [
+      "Item",
+      "Detail"
+     ],
+     "rows": [
+      [
+       "Incidence impact",
+       "Thyroid cancer incidence tripled in the United States between 1975 and 2009 with stable mortality following ultrasonography introduction."
+      ],
+      [
+       "International comparison",
+       "South Korea experienced a 15-fold increase in thyroid cancer incidence from 1993 to 2011 alongside stable mortality rates."
+      ],
+      [
+       "Autopsy findings",
+       "Autopsy studies reveal that between 14% and 77% of elderly men dying of other causes had undetected prostate cancer."
+      ],
+      [
+       "Screening termination",
+       "Japan stopped its mass neuroblastoma screening program in 2003 after a special committee found no evidence of reduced mortality."
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Cardiovascular Screening Approaches and Risk Assessments",
+    "kind": "list",
+    "bullets": [
+     "Guideline recommendations: Blood pressure screening at periodic intervals and elevated cholesterol testing after specific ages are supported by evidence.",
+     "Diagnostic criteria: Comprehensive genetic testing for arrhythmogenic right ventricular cardiomyopathy considers specific gene panels such as DSC2 and DSG2.",
+     "Clinical limitation: Cardiac stress tests cannot alter the significantly elevated lifetime risk of blockages in asymptomatic patients who smoke.",
+     "Familial evaluation: European Atherosclerosis Society guidelines recommend cascade screening using LDL cholesterol measurement for familial hypercholesterolemia relatives."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "blood pressure measurement cuff clinic",
+     "entity": ""
+    },
+    "tasarim": "",
+    "rol": ""
+   },
+   {
+    "title": "Genetic Screening Innovations and Delivery Models",
+    "kind": "list",
+    "bullets": [
+     "Delivery evolution: Consumer-driven testing and population programmes allow individuals to receive genomic screening without traditional medical indications.",
+     "Panel standards: The American College of Medical Genetics and Genomics recommends pan-ethnic carrier screening panels of 15 or more genes.",
+     "Genotype-first care: Patients presenting with positive genomic findings require a post-test focused genetic counseling model combining pre- and post-test elements.",
+     "Detection boundaries: Contemporary genomic screening tests cannot detect all possible genetic variants, requiring careful assessment of analytical and interpretive complexity."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "DNA sequencing laboratory",
+     "entity": ""
+    },
+    "tasarim": "",
+    "rol": ""
+   },
+   {
+    "title": "Prenatal Screening Protocols and Chromosome Assessments",
+    "kind": "list",
+    "bullets": [
+     "Carrier indications: Preconception and prenatal carrier screening are considered medically necessary for recessively inherited conditions meeting frequency criteria.",
+     "Chromosomal evaluation: Screening options for Down syndrome and other chromosome abnormalities are reviewed and compared before testing.",
+     "Cystic fibrosis panel: A core panel of 25 mutations recommended by the American College of Medical Genetics is used for cystic fibrosis carrier testing.",
+     "Microarray testing: Prenatal microarray testing provides detailed genetic information regarding fetal health and potential chromosomal microdeletions."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "prenatal ultrasound scan",
+     "entity": ""
+    },
+    "tasarim": "process",
+    "rol": ""
+   },
+   {
+    "title": "Dental Screening Practices in Public Health",
+    "kind": "list",
+    "bullets": [
+     "Caries detection: Bitewing radiographs are routinely utilised as an established clinical method to screen for interproximal dental caries.",
+     "School programmes: Public school systems in the United States frequently conduct periodic student screenings for dental problems alongside hearing and vision.",
+     "Controversial checks: Scoliosis screening in schools is controversial and has been abandoned in many states due to low general population incidence.",
+     "Preventive integration: Public health policies incorporate dental and oral health assessments into broader preventive community health activities."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "",
+     "entity": "Bitewing radiograph"
+    },
+    "tasarim": "process",
+    "rol": ""
+   },
+   {
+    "title": "Comparative Analysis of Screening Methodologies",
+    "kind": "two",
+    "bullets": [
+     "Evidence basis: Recommended screenings like blood pressure checks and cholesterol testing possess robust clinical evidence and clear population benefits.",
+     "Overuse risks: Unproven screening procedures can cause false-positive results, leading to patient anxiety and unnecessary invasive follow-up diagnostic tests.",
+     "Screening bias: The healthy screenee effect demonstrates that individuals attending screening programmes tend to be more affluent and healthier.",
+     "Mortality metrics: Disease-specific mortality comparisons between screened and unscreened populations provide more meaningful evidence than survival time statistics."
+    ],
+    "stats": [],
+    "heads": [
+     "Recommended Screening Benefits",
+     "Potential Screening Harms"
+    ],
+    "split": 0,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "",
+    "rol": "",
+    "n1": 2
+   },
+   {
+    "title": "Conclusion and Key Takeaways for Clinical Practice",
+    "kind": "list",
+    "bullets": [
+     "Evidence requirement: Medical screening tests must demonstrate that their net benefits clearly outweigh potential harms for asymptomatic average-risk individuals.",
+     "Harm mitigation: Awareness of false positives, overdiagnosis, and selection bias is essential to prevent unnecessary medical interventions and patient anxiety.",
+     "Research validation: Rigorous randomised controlled trials with long-term follow-up are necessary to establish the true impact of screening programmes on mortality."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "Short note.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "conclusion"
+   }
+  ]
+ }
+}

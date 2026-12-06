@@ -2222,7 +2222,8 @@ body.kr-acik{overflow:hidden}
 @keyframes kfDokun{from{opacity:1;scale:.3}to{opacity:0;scale:1.2}}
 /* 0: öğretmen */
 .kf-e0{--hx:17%;--hy:47%;font-size:2.6cqw}
-.kf-e-baslik{margin:0 0 2cqw;font:800 1.15em var(--bas)}
+/* .kl p{margin:0} ezmesin diye .kl ile de (Test Paneli 101: yönerge adımların üstüne biniyordu) */
+.kf-e-baslik,.kl .kf-e-baslik{margin:0 0 2cqw;font:800 1.15em var(--bas)}
 .kf-konular{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
 .kf-konu{display:grid;justify-items:center;gap:.6cqw;padding:2.2cqw 1cqw;border:.5cqw solid var(--m);border-radius:2.4cqw;background:var(--beyaz);transition:background .3s,transform .3s}
 .kf-konu i{width:8cqw}.kf-konu b{font:800 1.1em/1 var(--bas)}.kf-konu small{font-size:.8em;font-weight:800;opacity:.7}
@@ -2272,7 +2273,7 @@ body.kr-acik{overflow:hidden}
 .kf-adim i{display:grid;place-items:center;width:8cqw;height:8cqw;border:.5cqw solid var(--m);border-radius:50%;background:#fff;font:800 1em var(--bas);font-style:normal}
 .kf-adim span[data-a="0"],.kf-a1 .kf-adim span[data-a="1"],.kf-a2 .kf-adim span[data-a="2"],.kf-a3 .kf-adim span[data-a="3"]{opacity:1}
 .kf-adim span[data-a="0"] i,.kf-a1 .kf-adim span[data-a="1"] i,.kf-a2 .kf-adim span[data-a="2"] i,.kf-a3 .kf-adim span[data-a="3"] i{background:var(--yesil)}
-.kf-yonerge{margin:6cqw 0 0;text-align:center;font:800 1.2em/1.1 var(--bas)}
+.kf-yonerge,.kl .kf-yonerge{margin:6cqw 0 0;text-align:center;font:800 1.2em/1.1 var(--bas)}
 .kf-yonerge b{padding:0 1.4cqw;border-radius:1.6cqw;background:var(--r);box-shadow:0 0 0 .5cqw var(--m)}
 .kf-balonlar{display:flex;justify-content:center;gap:5cqw;margin-top:10cqw}
 .kf-balonlar span{position:relative;width:22cqw;animation:koSuz 2.6s ease-in-out infinite alternate}
@@ -2644,7 +2645,7 @@ html.kz-uzay .ku-bulutlar::after{background:radial-gradient(circle at 50% 50%,#2
 @media print{.kz-tuval,.kz-ast-yer{display:none!important}html.kz-uzay body{background:#fff!important}}
 
 /* ---------- 3B galaksi (kids-uzay3d.mjs): tuval haritanın yerinde, düğmeler gezegenlerin üstünde ---------- */
-.ka-harita.kz3-bekle,.ka-harita.kz3-acik{isolation:isolate;z-index:0;width:100%;max-width:none;height:clamp(440px,calc(100vh - 150px),900px);height:clamp(440px,calc(100svh - 150px),900px);margin:10px 0 0;padding:0;overflow:hidden}
+.ka-harita.kz3-bekle,.ka-harita.kz3-acik{isolation:isolate;z-index:0;width:100%;max-width:none;height:clamp(440px,calc(100vh - 150px),900px);height:clamp(440px,calc(100svh - 150px),900px);height:clamp(440px,calc(100dvh - 150px),900px);margin:10px 0 0;padding:0;overflow:hidden}
 .ka-harita.kz3-bekle .ka-adalar,.ka-harita.kz3-bekle .ka-takimada{visibility:hidden}
 .kz3{position:absolute;inset:0}
 .kz3-tuval{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -2686,8 +2687,9 @@ html.kz-uzay .ka-dock-bosluk{height:calc(76px + env(safe-area-inset-bottom,0px))
   html.kz-uzay .ka-dock-b b{font-size:11px}
   html.kz-uzay .ka-dock-bosluk{height:calc(70px + env(safe-area-inset-bottom,0px))}
 }
-/* 3B harita: ince çubuk sayesinde ekranın altına kadar uzanır */
-html.kz-uzay .ka-harita.kz3-bekle,html.kz-uzay .ka-harita.kz3-acik{height:clamp(440px,calc(100vh - 120px),960px);height:clamp(440px,calc(100svh - 120px),960px)}
+/* 3B harita: ince çubuk sayesinde ekranın altına kadar uzanır. dvh: svh iPad Safari'de sekme çubuğu gizliyken de
+   onu açık sayar, harita ~130 px kısa kalıp altında boş şerit bırakıyordu (06.12) */
+html.kz-uzay .ka-harita.kz3-bekle,html.kz-uzay .ka-harita.kz3-acik{height:clamp(440px,calc(100vh - 120px),960px);height:clamp(440px,calc(100svh - 120px),960px);height:clamp(440px,calc(100dvh - 120px),960px)}
 
 /* ---------- astronot arkadaşlar: haritada süzülür; dokununca el sallar, takla atar, zıplar ---------- */
 .kz-dostlar{position:absolute;inset:0;overflow:hidden;pointer-events:none}

@@ -107,4 +107,14 @@ test('15.11.2026 (3): fiyat yazmaz; teklif sahnesi, yığılan yaş kartları, y
   }
 });
 
+test('Test Paneli 101: film <p> boşlukları .kl p{margin:0} ile ezilmez (yönerge adımların üstüne binmez)', () => {
+  /* .kl p (0,1,1) tek sınıflı seçiciyi (0,1,0) yener: margin'li film paragrafları .kl ile de yazılır */
+  const pler = [...new Set([...J.matchAll(/<p class="(kf-[a-z0-9-]+)/g)].map((m) => m[1]))];
+  for (const c of pler) {
+    const kural = CSS.match(new RegExp('(^|\\n|\\})([^{}]*\\.' + c + '(?=[,{])[^{}]*)\\{([^}]*)\\}'));
+    if (!kural || !/margin:(?!0[;}])/.test(kural[3])) continue;
+    assert.ok(kural[2].includes('.kl .' + c), c + ' boşluğu .kl p{margin:0} tarafından eziliyor');
+  }
+});
+
 summary();

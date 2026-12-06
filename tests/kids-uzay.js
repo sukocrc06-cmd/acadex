@@ -236,4 +236,10 @@ test('22.11.2026: sade gezegen etiketleri ve uçuşta sesli rehber', () => {
   assert.match(app, /if \(sv < 1 && np === 1\) \{ hosgeldin = null;/, 'doğrudan konuya girişte konu kendi sesini keser değil');
 });
 
+test('06.12.2026: 3B harita yüksekliği dvh ile (svh iPad Safari\'de sekme çubuğunu açık sayıp altta boş şerit bırakıyordu)', () => {
+  /* svh yedek kalır, dvh ondan SONRA gelir ki destekleyen tarayıcı dvh kullansın */
+  assert.match(css, /calc\(100svh - 150px\),900px\);height:clamp\(440px,calc\(100dvh - 150px\),900px\)/);
+  assert.match(css, /calc\(100svh - 120px\),960px\);height:clamp\(440px,calc\(100dvh - 120px\),960px\)\}/);
+});
+
 summary();

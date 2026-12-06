@@ -518,7 +518,9 @@ test('L27 künye başlığı dosya adı/numara: S01 "projelerimiz_20260427142016
   ['projelerimiz_20260427142016.pdf', '970696.pdf', '3741759', 'report_2024.docx'].forEach((t) => assert.equal(kd(t), true, t));
   ['Microplastics in fishes and their living environments surrounding a ....', 'Panthera Lojistik', 'ISO 14001', 'COVID-19 in Turkey', 'PDCA Cycle Explained: 4 Steps', '', null].forEach((t) => assert.equal(kd(t), false, String(t)));
   assert.equal(ICERIK.SOURCE_TITLE_MISSING[0], 'info');
-  assert.match(cut(ink, '  var kkBulgu = function', '  var kkNumara = '), /if \(kkDosyaAdi\(reg\[x\]\.title\)\) it\('SOURCE_TITLE_MISSING'/);
+  /* #90: kaynak kaydının alanı "baslik"tır ("title" hiç yoktu: kural ölüydü); başlık iki alandan okunur */
+  assert.match(cut(ink, '  var kkBulgu = function', '  var kkNumara = '), /if \(kkDosyaAdi\(reg\[x\]\.baslik \|\| reg\[x\]\.title\)\) it\('SOURCE_TITLE_MISSING'/);
+  assert.match(cut(ink, '  var kaynakKur = function', '  var kyKayit = function'), /k = \{ sid: sid, n: [^\n]*baslik: z\.baslik/, 'kaynakKur başlığı baslik alanına yazar');
 });
 
 test('L04/L08-M mutasyonlar: düz atıf kuralı, "illustrative" kalıbı ya da düz değer eşlemesi geri alınınca test düşer', () => {
