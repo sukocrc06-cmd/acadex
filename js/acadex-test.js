@@ -357,12 +357,12 @@
     /* başka bir <dialog> açıkken onun içindeki küçük düğme */
     '.axt-ic{position:fixed!important;right:4px!important;top:46%!important;left:auto!important;bottom:auto!important;z-index:2147483000;display:grid!important;place-items:center;width:40px!important;height:40px!important;min-width:0!important;margin:0!important;padding:0!important;border:1.5px solid #1A2A5C!important;border-radius:50%!important;background:#FFFDF8!important;box-shadow:2px 2px 0 #1A2A5C!important;cursor:pointer;opacity:.82}.axt-ic:hover,.axt-ic:focus-visible{opacity:1}.axt-ic svg{width:22px;height:8px;display:block}.axt-gizle .axt-ic{visibility:hidden}' +
     'html:has(#axt .box[open]){overflow:hidden}' +
-    '#axt .box{position:fixed;inset:0;margin:auto;padding:0;z-index:' + (BUTON_Z + 11) + ';width:min(560px,calc(100% - 24px));max-width:none;height:fit-content;max-height:calc(var(--vh,100dvh) - 24px);overflow:hidden;background:var(--paper);color:var(--navy);border:1.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}' +
+    '#axt .box{position:fixed;inset:0;margin:auto;padding:0;z-index:' + (BUTON_Z + 11) + ';width:min(560px,calc(100% - 24px));max-width:none;height:-webkit-fit-content;height:fit-content;max-height:calc(var(--vh,100dvh) - 24px);overflow:hidden;background:var(--paper);color:var(--navy);border:1.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}' +
     '#axt .box[open]{display:flex;flex-direction:column}#axt .box::backdrop{background:rgba(13,24,56,.42)}' +
     '#axt .hd{flex:none;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-bottom:1px solid #E4DECF;background:var(--card)}' +
     '#axt .hd h3{margin:0;font:800 18px "Bricolage Grotesque",system-ui,sans-serif;color:var(--navy)}#axt .hd small{color:var(--soft);font-size:12.5px}' +
     '#axt .x{flex:none;display:grid;place-items:center;margin:0 0 0 auto;padding:0;width:44px;height:44px;border:0;border-radius:10px;background:none;box-shadow:none;font-size:24px;line-height:1;color:var(--navy)}#axt .x:hover{background:rgba(26,42,92,.07)}' +
-    '#axt .bd{flex:1;min-height:0;overflow:auto;padding:14px 18px;overscroll-behavior:contain}' +
+    '#axt .bd{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 18px;overscroll-behavior:contain}' +
     '#axt .ft{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #E4DECF;background:var(--card)}' +
     '#axt .ft .m{margin-right:auto;font-size:12.5px;color:var(--soft)}' +
     '#axt .not{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:6px 6px 6px 12px;border:1px dashed #E2C35C;border-radius:10px;background:#FFF6D8;font-size:13.5px}#axt .not span{flex:1}' +
@@ -491,8 +491,12 @@
     f.addEventListener('pointerup', birak); f.addEventListener('pointercancel', birak);
   }
   /* klavye kapalıyken (ya da yakınlaştırılmışken) değer tutulmaz: iPad'de klavye kapanınca son resize olayı gelmeyebilir,
-     kalan küçük --vh pencereyi başlık + düğmelere ezer (Kids tabletinde görüldü, 05.12) */
-  function gorunen() { var b = root && root.querySelector('.box'), v = window.visualViewport; if (!b || !v) return; if (v.scale > 1.05 || innerHeight - v.height < 120) { b.style.removeProperty('--vh'); b.style.removeProperty('--vb'); return; } b.style.setProperty('--vh', v.height + 'px'); b.style.setProperty('--vb', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px'); }
+     kalan küçük --vh pencereyi başlık + düğmelere ezer (Kids tabletinde görüldü, 05.12).
+     06.12: --vh yalnız pencere içindeki bir yazı alanı odaktayken tutulur; odak yoksa (açılışta, kapanışta, klavye
+     inince) her zaman silinir. Asıl ezilme Safari'de .bd'nin flex:1 (esas 0%) olmasındandı: içerik yüksekliğine göre
+     boyutlanan sütun kutusunda WebKit gövdeyi 0 sayıyordu. .bd artık flex:1 1 auto. */
+  function yaziOdakta(b) { var a = document.activeElement; return !!(a && b.contains(a) && (a.isContentEditable || /^(TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|file|range|color|image)$/.test(a.type)))); }
+  function gorunen() { var b = root && root.querySelector('.box'), v = window.visualViewport; if (!b) return; if (!v || !yaziOdakta(b) || v.scale > 1.05 || innerHeight - v.height < 120) { b.style.removeProperty('--vh'); b.style.removeProperty('--vb'); return; } b.style.setProperty('--vh', v.height + 'px'); b.style.setProperty('--vb', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px'); }
 
   /* ---------- taslak: kapatınca yazılan kaybolmaz ---------- */
   var dolu = function (f) { return !!f && (f.shots.length > 0 || Object.keys(f.v).some(function (k) { return k !== 'ortam' && String(f.v[k] || '').trim(); })); };
