@@ -72,8 +72,11 @@ test('erişim: kilit kapalıyken her şey açık; açıkken sahip olunan + set i
   assert.ok(S.acikMi(med, ['medica'])); assert.ok(!S.acikMi(med, S.labPaketleri('anatomi')), 'eklenti yalnız kendini açar');
   assert.ok(S.acikMi(tip, []), 'pakete bağlı olmayan modül hep açık');
 });
-test('SQL geçiş kuralı: yönetici ve kesimden önceki hesap her şey; yeni hesap 7 gün deneme; kilit kapalı başlar', () => {
-  assert.match(SQL, /'paket_sistemi', json_build_object\('enabled', false, 'kesim', now\(\), 'deneme_gun', 7\)/);
+test('SQL geçiş kuralı: yönetici ve kesimden önceki hesap her şey; deneme yok, yeni kayıt donuk; kilit kapalı başlar', () => {
+  assert.match(SQL, /'paket_sistemi', json_build_object\('enabled', false, 'kesim', now\(\), 'deneme_gun', 0\)/);
+  assert.match(SQL, /gun integer := coalesce\(\(ayar->>'deneme_gun'\)::integer, 0\)/);
+  assert.match(SQL, /jsonb_set\(value::jsonb, '\{enabled\}', 'true'\)::json, updated_at = now\(\)\n where key = 'registration_freeze'/);
+  assert.match(SQL, /alter table public\.profiles add column if not exists secili_paketler text\[\]/);
   assert.match(SQL, /if coalesce\(admin, false\) then return json_build_object\('sistem', acik, 'kaynak', 'yonetici'/);
   assert.match(SQL, /if olusma <= kesim then return json_build_object\('sistem', acik, 'kaynak', 'eski'/);
   assert.match(SQL, /if now\(\) < olusma \+ make_interval\(days => gun\) then/);
@@ -88,7 +91,6 @@ test('MedLab kapısı open() başında; kilitliyse lab açılmaz', () => {
 test('panel ve landing modülü yüklüyor; landing bölümü katalogdan çiziyor', () => {
   assert.ok(/<script src="js\/acadex-paket\.js"><\/script>\n  <script src="js\/acadex-paketler\.js"><\/script>/.test(HTML));
   assert.ok(LANDING.includes('<section id="alan-paketleri" class="apk"') && LANDING.includes('<script src="js/acadex-paketler.js"></script>'));
-  assert.ok(LANDING.includes('href="#alan-paketleri"'), 'menü bağlantısı');
   assert.match(LANDING, /prefers-reduced-motion:reduce\)\{\.apk-cek-ic/);
 });
 test('Acadia: her pakette kimlik + 3 başlangıç sorusu; bağlam önü önceki öne (MedLab) zincirlenir', () => {
@@ -103,6 +105,32 @@ test('bölüm önerileri yalnız katalogdaki paketleri ve AX_BOLUM bölümlerini
 });
 test('ürün kuralı: öğretmen/sınıf/ödev özelliği yok', () => {
   [JS, SQL].forEach((t) => assert.doesNotMatch(t, /öğretmen|ödev|sınıf kodu/i));
+});
+
+test('görünürlük: yalnız seçilen paketlerin modülleri; seçim yoksa hepsi; erişim yoksa görünmez', () => {
+  const G = S.gorunurSaf, acik = { sistem: false, paketler: [] };
+  assert.ok(G(acik, null, S.sidePaketleri('side-cad')), 'seçim yok: hepsi');
+  assert.ok(!G(acik, ['tip'], S.sidePaketleri('side-cad')), 'tıp seçen CAD görmez');
+  assert.ok(G(acik, ['tip'], S.labPaketleri('anatomi'))); assert.ok(!G(acik, ['tip'], S.labPaketleri('medica')));
+  assert.ok(G(acik, ['fullsaglik'], S.labPaketleri('medica')), 'set içerdiklerini gösterir');
+  assert.ok(G(acik, ['mimarlik'], []), 'çekirdek hep görünür');
+  assert.ok(!G({ sistem: true, paketler: [{ code: 'saglik' }] }, ['tip'], S.labPaketleri('anatomi')), 'erişim yoksa seçilse de görünmez');
+  assert.match(JS, /var o = p && ONERI\[p\.department\]; return o \? \[o\[0\]\] : null;/, 'varsayılan: bölümün ilk önerisi');
+  assert.match(JS, /gizle\(D\.getElementById\('side-medlab'\), !labVar\)/, 'hiç lab yoksa MedLab menüsü de gizli');
+});
+test('fiyat yok: panelde, landing\'de ve Paketim kitabında "yakında"', () => {
+  const ciz = JS.slice(JS.indexOf('var vitrin = function'), JS.indexOf('/* ---------------- seçim kaydı'));
+  assert.doesNotMatch(ciz, /fiyat\(p\.ay\)/, 'pencerelerde fiyat yazılmaz');
+  assert.match(ciz, /<b>Yakında<\/b>/);
+  assert.doesNotMatch(LANDING, /\b(119|229) TL\b/); assert.match(LANDING, /<p class="pkt-price"><b>Yakında<\/b><\/p>/);
+  const PK = read('js/acadex-paket.js'); assert.doesNotMatch(PK, /\b(119|229) TL\b/); assert.match(PK, /data-pkd-bolum/);
+});
+test('landing: paketler hero\'dan hemen sonra, oklu yatay kaydırıcı; üst menüye yeni bağlantı eklenmedi; pano bölüm paketlerini gösterir', () => {
+  const i = LANDING.indexOf('<section id="alan-paketleri"'), n = LANDING.indexOf('<section id="nasil"'), m = LANDING.indexOf('<section data-mfs=""');
+  assert.ok(m > 0 && m < i && i < n, 'sıra: hero → kâğıt → paketler → nasıl');
+  assert.ok(LANDING.includes('data-apk-geri') && LANDING.includes('data-apk-ileri') && LANDING.includes("e.key === 'ArrowRight'"));
+  assert.doesNotMatch(LANDING, /href="#alan-paketleri"/);
+  assert.ok(LANDING.includes('<div data-pkt-bolum=""></div>') && LANDING.includes('P.bolumKartlari()'));
 });
 
 summary();

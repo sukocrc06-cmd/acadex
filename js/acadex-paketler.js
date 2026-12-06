@@ -11,7 +11,9 @@
 
    Erişim: supabase RPC acadex_paketlerim() (20261206_paketler.sql). RPC yoksa
    ya da site_settings.paket_sistemi.enabled kapalıysa HİÇBİR ŞEY kilitlenmez.
-   Kilitli modül: yan menüde kilit, tıklayınca paketin hareketli vitrini.
+   Görünürlük (07.12.2026): menüde ve MedLab'de yalnız öğrencinin SEÇTİĞİ paketlerin lab'ları
+   görünür (profiles.secili_paketler, yoksa localStorage, yoksa bölüm önerisi; bölüm de yoksa hepsi).
+   Erişimi olmayan paket de görünmez. Fiyatlar şimdilik gösterilmez: her yerde "yakında".
    MedLab lab'ları js/acadex-medlab.js → open() içinde acadexPaket.labAcik(k)
    ile sorulur. Acadia: paket başına mentor kimliği + başlangıç soruları,
    soruya bağlam önü (window.axAcadiaPrefix zinciri; sunucu değişmedi).
@@ -97,6 +99,16 @@
   var labPaketleri = function (k) { return KATALOG.filter(function (p) { return p.moduller.lab.indexOf(k) >= 0; }).map(function (p) { return p.code; }); };
   var sidePaketleri = function (id) { return KATALOG.filter(function (p) { return p.moduller.side.indexOf(id) >= 0; }).map(function (p) { return p.code; }); };
   var acikMi = function (durum, kodlar) { if (!kilitli(durum) || !kodlar.length) return true; var S = sahipKume(durum); return kodlar.some(function (c) { return S[c]; }); };
+  var genislet = function (L) { var S = {}; (L || []).forEach(function (c) { S[c] = 1; var k = BY[c]; if (k && k.includes) k.includes.forEach(function (i) { S[i] = 1; }); }); return S; };
+  /* görünür: pakete bağlı değilse hep; değilse erişim VE seçim (seçim null = henüz seçmedi, hepsi) */
+  var gorunurSaf = function (durum, secim, kodlar) { if (!kodlar.length) return true; if (!acikMi(durum, kodlar)) return false; if (!secim) return true; var S = genislet(secim); return kodlar.some(function (c) { return S[c]; }); };
+  var SK = 'acadexPaketSecim';
+  var secimOku = function () {
+    var p = lsafe(function () { return W.currentUserProfile; }, null);
+    if (p && Array.isArray(p.secili_paketler)) return p.secili_paketler;
+    var l = lsafe(function () { return JSON.parse(localStorage.getItem(SK)); }, null); if (Array.isArray(l)) return l;
+    var o = p && ONERI[p.department]; return o ? [o[0]] : null;
+  };
 
   /* ---------------- durum yükleme ---------------- */
   var durum = { sistem: false, kaynak: 'yukleniyor', paketler: [] }, hazir = false, dinle = [];
@@ -154,7 +166,7 @@
     '[data-medlab-open].pk-kilit{position:relative}',
     '[data-medlab-open].pk-kilit::after{content:"🔒 paket";position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:999px;background:#0D1838;color:#fff;font:600 11px/1.6 system-ui,sans-serif}',
     /* vitrin / paketlerim penceresi */
-    '.pk-perde{position:fixed;inset:0;z-index:2147482000;background:rgba(13,24,56,.55);display:grid;place-items:center;padding:14px;opacity:0;transition:opacity .25s}',
+    '.pk-perde{position:fixed;inset:0;z-index:2147483600;background:rgba(13,24,56,.55);display:grid;place-items:center;padding:14px;opacity:0;transition:opacity .25s}',
     '.pk-perde.on{opacity:1}',
     '.pk-pen{position:relative;width:min(980px,100%);max-height:calc(100dvh - 28px);overflow:auto;border-radius:22px;background:#FFFDF8;border:2px solid #0D1838;box-shadow:8px 8px 0 #0D1838;color:#1F2533;transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}',
     '.pk-perde.on .pk-pen{transform:none}',
@@ -183,7 +195,20 @@
     '.pk-cek{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}',
     '.pk-cek span{padding:6px 10px;border-radius:999px;background:#E9F0FB;font-size:13px;font-weight:600}',
     '.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}',
-    '.pk-k{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;border:2px solid #0D1838;border-radius:16px;background:#fff;text-align:left;cursor:pointer;box-shadow:3px 3px 0 #0D1838;transition:transform .15s;font:inherit;color:inherit}',
+    '.pk-k{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;border:2px solid #0D1838;border-radius:16px;background:#fff;text-align:left;box-shadow:3px 3px 0 #0D1838;transition:transform .15s}',
+    '.pk-k-ac{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}',
+    '.pk-k.sec{background:#F2FAF5;border-color:#1E8A55;box-shadow:3px 3px 0 #1E8A55}',
+    '.pk-yak{font-weight:700;color:#B9821F!important}',
+    '.pk-b.kk{min-height:36px;padding:0 12px;font-size:13px;justify-content:center}',
+    '.pk-mini{margin:16px 0 0;padding:14px;border-radius:16px;background:#fff;border:1.5px solid #DCE2EE}',
+    '.pk-mini-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 10px}.pk-mini-bas b{font:800 20px "Bricolage Grotesque",system-ui,sans-serif;color:#0D1838}.pk-mini-bas span{font-size:13px;color:#6A7593}',
+    '.pk-mini-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}',
+    '.pk-mini-k{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px;border:1.5px solid #0D1838;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:#1F2533;text-align:left;transition:transform .15s}',
+    '.pk-mini-k:hover{transform:translateY(-2px);box-shadow:3px 3px 0 #0D1838}',
+    '.pk-mini-k .pk-illu{background:var(--pa);border-radius:8px}',
+    '.pk-mini-k b{font-size:13.5px}.pk-mini-k small{font-size:11.5px;color:#B9821F;font-weight:700}',
+    '.pk-mini-k i{position:absolute;top:6px;right:6px;padding:1px 6px;border-radius:999px;background:#E8B53A;font:700 10px/1.6 system-ui,sans-serif;font-style:normal}',
+    '.pk-mini-k.oneri{outline:3px solid #E8B53A;outline-offset:2px}',
     '.pk-k:hover{transform:translateY(-3px)}',
     '.pk-k .pk-illu{background:var(--pa);border-radius:10px}',
     '.pk-k b{font-size:16px}.pk-k small{color:#6A7593;font-size:12.5px;line-height:1.35}',
@@ -222,16 +247,22 @@
     if (durum.kaynak === 'deneme') return ['deneme', 'deneme'];
     return sahipKume(durum)[code] ? ['acik', 'sende'] : ['', 'kilitli'];
   };
+  var seciliMi = function (code) { var s = secimOku(); return !!(s && s.indexOf(code) >= 0); };
+  var secDug = function (code, kucuk) {
+    var p = BY[code], s = secimOku(), on = !!(s && s.indexOf(code) >= 0);
+    if (p.soon) return '<button type="button" class="pk-b g' + (kucuk ? ' kk' : '') + '" disabled>Yakında</button>';
+    if (!acikMi(durum, [code])) return '<button type="button" class="pk-b g' + (kucuk ? ' kk' : '') + '" disabled>Satın alma yakında</button>';
+    return '<button type="button" class="pk-b' + (on ? ' g' : '') + (kucuk ? ' kk' : '') + '" data-pk-sec="' + code + '" aria-pressed="' + on + '">' + (on ? 'Panelimde ✓' : 'Panelime ekle') + '</button>';
+  };
   var vitrin = function (code, sebep) {
     var p = BY[code]; if (!p) return;
-    var e = durumEtiket(code), sende = e[0] === 'acik';
-    var ek = p.kind === 'eklenti' ? '<p class="pk-not">Eklenti: ' + p.requires.map(function (r) { return BY[r].ad; }).join(' ya da ') + ' paketine eklenir.</p>' : p.kind === 'set' ? '<p class="pk-not">İçerir: ' + p.includes.map(function (r) { return BY[r].ad; }).join(' + ') + '. Ayrı ayrı ' + fiyat(p.includes.reduce(function (a, r) { return a + BY[r].ay; }, 0)) + '.</p>' : '';
+    var ek = p.kind === 'eklenti' ? '<p class="pk-not">Eklenti: ' + p.requires.map(function (r) { return BY[r].ad; }).join(' ya da ') + ' paketine eklenir.</p>' : p.kind === 'set' ? '<p class="pk-not">İçerir: ' + p.includes.map(function (r) { return BY[r].ad; }).join(' + ') + '. Ayrı ayrı almaktan uygun olacak.</p>' : '';
     pencere('<div class="pk-vit" style="--pa:' + p.acik + ';--pr:' + p.renk + '"><div class="pk-vit-sol">' + illu(code) + '</div><div class="pk-vit-sag">' +
       '<span class="pk-et">' + p.ikon + ' ' + (p.kind === 'set' ? 'set paket' : p.kind === 'eklenti' ? 'eklenti' : 'alan paketi') + (sebep ? ' · bu modül bu pakette' : '') + '</span>' +
       '<h2>' + X(p.ad) + '</h2><p class="oz">' + X(p.oz) + '</p><ul class="pk-ul">' + p.icerik.map(function (x, i) { return '<li style="--i:' + i + '">' + X(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="pk-aca"><i>✦</i><span><b>' + X(p.acadia.ad) + '</b>' + X(p.acadia.rol.charAt(0).toUpperCase() + p.acadia.rol.slice(1)) + '.</span></div>' +
-      '<div class="pk-fiy"><b>' + fiyat(p.ay) + '</b><span>/ ay · dönemlik ve yıllık seçenekler</span></div>' +
-      '<div class="pk-dug">' + (p.soon ? '<button type="button" class="pk-b g" disabled>Yakında</button>' : sende ? '<button type="button" class="pk-b" data-pk-kapat>Paket sende ✓</button>' : '<button type="button" class="pk-b" data-pk-iste="' + code + '">Paketi ekle</button>') + '<button type="button" class="pk-b g" data-pk-hepsi>Bütün paketler</button></div>' + ek +
+      '<div class="pk-fiy"><b>Yakında</b><span>fiyat lansmanda açıklanacak</span></div>' +
+      '<div class="pk-dug">' + secDug(code)  + '<button type="button" class="pk-b g" data-pk-hepsi>Bütün paketler</button></div>' + ek +
       (durum.kaynak === 'deneme' && durum.deneme_bitis ? '<p class="pk-not">Deneme süren: ' + new Date(durum.deneme_bitis).toLocaleDateString('tr-TR') + ' tarihine kadar her paket açık.</p>' : '') + '</div></div>', 'pk-vitrin');
   };
   var paketlerim = function () {
@@ -241,26 +272,43 @@
     pencere('<div class="pk-lis"><span class="pk-et">✦ Acadex</span><h2>Paketlerim</h2><p class="oz" style="margin:0;color:#3C4766">' + X(kay) + '</p>' +
       '<p style="margin:16px 0 0;font-weight:700">Çekirdek · herkese açık</p><div class="pk-cek">' + CEKIRDEK.map(function (c) { return '<span>' + c[0] + ' ' + X(c[1]) + '</span>'; }).join('') + '</div>' +
       (on.length ? '<p class="pk-onerib">🎓 Bölümün için önerimiz: <b>' + on.map(function (c) { return BY[c].ad; }).join(' · ') + '</b></p>' : '') +
-      '<div class="pk-grid">' + KATALOG.map(function (p) { var e = durumEtiket(p.code); return '<button type="button" class="pk-k' + (on.indexOf(p.code) === 0 ? ' oneri' : '') + '" data-pk-vitrin="' + p.code + '" style="--pa:' + p.acik + '"><span class="pk-dr ' + e[0] + '">' + e[1] + '</span>' + illu(p.code) + '<b>' + p.ikon + ' ' + X(p.ad) + '</b><small>' + X(p.oz) + '</small><small><b style="font-size:13px;color:#0D1838">' + fiyat(p.ay) + '</b> / ay</small></button>'; }).join('') + '</div>' +
-      '<p class="pk-not">Ücretsiz, Lite ve Premium planlar çekirdeğin kotasını belirler; alan paketleri bunların üstüne eklenir.</p></div>', 'pk-paketlerim');
+      '<div class="pk-grid">' + KATALOG.map(function (p) { var e = durumEtiket(p.code); return '<div class="pk-k' + (on.indexOf(p.code) === 0 ? ' oneri' : '') + (seciliMi(p.code) ? ' sec' : '') + '" style="--pa:' + p.acik + '"><span class="pk-dr ' + e[0] + '">' + e[1] + '</span><button type="button" class="pk-k-ac" data-pk-vitrin="' + p.code + '" aria-label="' + X(p.ad) + ' paketini incele">' + illu(p.code) + '<b>' + p.ikon + ' ' + X(p.ad) + '</b><small>' + X(p.oz) + '</small></button><small class="pk-yak">fiyat: yakında</small>' + secDug(p.code, true) + '</div>'; }).join('') + '</div>' +
+      '<p class="pk-not">Paneline eklediğin paketlerin lab\'ları menüde ve MedLab\'de görünür; ötekiler gizlenir. Ücretsiz, Lite ve Premium planlar çekirdeğin kotasını belirler; alan paketleri bunların üstüne eklenir. Fiyatlar lansmanda açıklanacak.</p></div>', 'pk-paketlerim');
   };
   D.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-pk-vitrin],[data-pk-hepsi],[data-pk-iste],[data-pk-kapat]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-pk-vitrin],[data-pk-hepsi],[data-pk-iste],[data-pk-kapat],[data-pk-sec]'); if (!b) return;
     var perde = b.closest('.pk-perde');
     if (b.hasAttribute('data-pk-vitrin')) { if (perde) perde.remove(); vitrin(b.getAttribute('data-pk-vitrin')); return; }
     if (b.hasAttribute('data-pk-hepsi')) { if (perde) perde.remove(); paketlerim(); return; }
     if (b.hasAttribute('data-pk-kapat')) { if (perde) perde.click(); return; }
+    if (b.hasAttribute('data-pk-sec')) {
+      var c = b.getAttribute('data-pk-sec'), L = (secimOku() || []).slice(), i = L.indexOf(c);
+      if (i >= 0) L.splice(i, 1); else L.push(c);
+      secimYaz(L); var on = L.indexOf(c) >= 0; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('g', on); b.textContent = on ? 'Panelimde ✓' : 'Panelime ekle';
+      var kk = b.closest('.pk-k'); if (kk) kk.classList.toggle('sec', on); return;
+    }
     if (b.hasAttribute('data-pk-iste')) {
       b.disabled = true; b.textContent = 'Satın alma çok yakında';
       var n = D.createElement('p'); n.className = 'pk-not'; n.textContent = 'Ödeme adımı hazırlanıyor. Şimdilik paketi Acadex ekibine yazarak açtırabilirsin.'; b.parentNode.after(n);
     }
   });
 
-  /* ---------------- panel: kilitler, menü girişi ---------------- */
+  /* ---------------- seçim kaydı: profil (secili_paketler) + yerel yedek ---------------- */
+  var secimYaz = function (L) {
+    lsafe(function () { localStorage.setItem(SK, JSON.stringify(L)); });
+    var p = lsafe(function () { return W.currentUserProfile; }, null); if (p) p.secili_paketler = L;
+    var uid = lsafe(function () { return W.currentUser && W.currentUser.id; }, null);
+    if (uid && W.supabaseClient && W.supabaseClient.from) lsafe(function () { W.supabaseClient.from('profiles').update({ secili_paketler: L }).eq('id', uid).then(function () { }, function () { }); });
+    uygula(); serit();
+  };
+  /* ---------------- panel: görünürlük, menü girişi ---------------- */
   var uygula = function () {
-    var kil = kilitli(durum);
-    D.querySelectorAll('.sidebar-item[id]').forEach(function (li) { var k = sidePaketleri(li.id); li.classList.toggle('pk-kilit', kil && !acikMi(durum, k)); });
-    D.querySelectorAll('[data-medlab-open]').forEach(function (b) { b.classList.toggle('pk-kilit', !acikMi(durum, labPaketleri(b.getAttribute('data-medlab-open')))); });
+    var sec = secimOku(), gor = function (k) { return gorunurSaf(durum, sec, k); };
+    var gizle = function (el, h) { if (!el) return; if (h) { if (!el.hidden) { el.hidden = true; el.setAttribute('data-pk-gizli', '1'); } } else if (el.hasAttribute('data-pk-gizli')) { el.hidden = false; el.removeAttribute('data-pk-gizli'); } };
+    D.querySelectorAll('.sidebar-item[id]').forEach(function (li) { var k = sidePaketleri(li.id); if (k.length) gizle(li, !gor(k)); });
+    var labVar = false;
+    D.querySelectorAll('[data-medlab-open]').forEach(function (b) { var g = gor(labPaketleri(b.getAttribute('data-medlab-open'))); if (g) labVar = true; gizle(b.closest('li') || b, !g); });
+    if (D.querySelector('[data-medlab-open]')) gizle(D.getElementById('side-medlab'), !labVar);
     var yer = D.getElementById('side-settings');
     if (yer && !D.getElementById('side-paketlerim')) {
       var li = D.createElement('li'); li.className = 'sidebar-item'; li.id = 'side-paketlerim';
@@ -285,7 +333,7 @@
     if (lab) { var L = labPaketleri(lab); if (L.length) return L[0]; }
     var tab = lsafe(function () { return typeof currentActiveTab !== 'undefined' ? currentActiveTab : null; }, null); /* eslint-disable-line no-undef */
     if (tab && /^sandbox/.test(tab)) return 'muhendislik';
-    if (tab === 'medlab') { var b = bolumKodu(); return b && (b === 'tip' || b === 'saglik' || b === 'fullsaglik') ? b : 'saglik'; }
+    if (tab === 'medlab') { var sl = (secimOku() || []).filter(function (c) { return c === 'tip' || c === 'saglik' || c === 'fullsaglik' || c === 'medica'; }); var b = sl[0] || bolumKodu(); return b && /^(tip|saglik|fullsaglik|medica)$/.test(b) ? b : 'saglik'; }
     return null;
   };
   var acadia = function () { var c = simdikiPaket(), p = c && BY[c]; return p ? { code: c, ikon: p.ikon, renk: p.acik, ad: p.acadia.ad, rol: p.acadia.rol, sorular: p.acadia.sorular } : { code: null, ikon: '✦', renk: '#E9F0FB', ad: CEKIRDEK_ACADIA.ad, rol: CEKIRDEK_ACADIA.rol, sorular: CEKIRDEK_ACADIA.sorular }; };
@@ -310,15 +358,25 @@
     f.__pk = true; W.axAcadiaPrefix = f;
   };
 
+  /* ---------------- bölüm paketleri mini kartları (Paketim kitabı ve landing panosu) ---------------- */
+  var bolumKartlari = function () {
+    stil();
+    var d = lsafe(function () { return W.currentUserProfile && W.currentUserProfile.department; }, null), on = ONERI[d] || [];
+    return '<div class="pk-mini"><div class="pk-mini-bas"><b>Bölüm paketleri</b><span>çekirdeğin üstüne, yalnız işine yarayan · fiyatlar yakında</span></div><div class="pk-mini-l">' +
+      KATALOG.map(function (p) { return '<button type="button" class="pk-mini-k' + (on.indexOf(p.code) === 0 ? ' oneri' : '') + '" data-pk-vitrin="' + p.code + '" style="--pa:' + p.acik + ';--pr:' + p.renk + '">' + illu(p.code) + '<b>' + p.ikon + ' ' + X(p.ad) + '</b><small>' + (p.soon ? 'yakında' : p.kind === 'eklenti' ? 'eklenti · yakında' : p.kind === 'set' ? 'set · yakında' : 'yakında') + '</small>' + (on.indexOf(p.code) === 0 ? '<i>bölümüne önerilen</i>' : '') + '</button>'; }).join('') + '</div></div>';
+  };
+
   /* ---------------- dışa açılan ---------------- */
   W.acadexPaket = {
     KATALOG: KATALOG, CEKIRDEK: CEKIRDEK, ONERI: ONERI, illu: illu, fiyat: fiyat, stil: stil,
     durum: function () { return durum; }, hazir: function () { return hazir; },
     sahip: function (c) { return acikMi(durum, [c]); },
-    labAcik: function (k) { var L = labPaketleri(k); if (acikMi(durum, L)) return true; vitrin(L[0], true); return false; },
+    labAcik: function (k) { var L = labPaketleri(k); if (gorunurSaf(durum, secimOku(), L)) return true; vitrin(L[0], true); return false; },
     sideAcik: function (id) { return acikMi(durum, sidePaketleri(id)); },
     vitrin: vitrin, paketlerim: paketlerim, acadia: acadia,
-    _saf: { sahipKume: sahipKume, acikMi: acikMi, labPaketleri: labPaketleri, sidePaketleri: sidePaketleri },
+    _saf: { sahipKume: sahipKume, acikMi: acikMi, gorunurSaf: gorunurSaf, genislet: genislet, labPaketleri: labPaketleri, sidePaketleri: sidePaketleri },
+    secim: function () { return secimOku(); }, secimYaz: function (L) { secimYaz(L); },
+    bolumKartlari: function () { return bolumKartlari(); },
     yenile: function () { return yukle().then(function () { uygula(); serit(); }); },
     dinle: function (f) { dinle.push(f); }
   };

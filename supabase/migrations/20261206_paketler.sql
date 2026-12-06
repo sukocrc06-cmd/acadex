@@ -10,7 +10,8 @@
 -- GEÇİŞ (iş kararı, 06.12.2026):
 --   · Bu SQL çalıştırıldığı ana kadar açılmış BÜTÜN hesaplar (test ekibi dahil)
 --     her pakete kalıcı erişir ("eski"). Kesim anı site_settings.paket_sistemi.kesim.
---   · Kesimden sonra açılan hesap ilk 7 gün her paketi dener ("deneme").
+--   · 07.12.2026 kararı: şimdilik YENİ HESAP YOK (kapalı beta kaydı donuk) ve deneme haftası
+--     YOK (deneme_gun 0). İleride deneme açmak için deneme_gun'ü artır.
 --   · Yönetici (profiles.is_admin) her şeye erişir.
 --   · Kilit, site_settings.paket_sistemi.enabled = true olunca devreye girer;
 --     o zamana kadar istemci yalnız etiket gösterir, hiçbir şeyi kilitlemez.
@@ -86,8 +87,19 @@ create policy user_packages_own on public.user_packages for select using (auth.u
 
 -- 4. Ayar: kilit kapalı başlar, kesim anı = bu SQL'in çalıştığı an --------------
 insert into public.site_settings (key, value, updated_at)
-values ('paket_sistemi', json_build_object('enabled', false, 'kesim', now(), 'deneme_gun', 7), now())
+values ('paket_sistemi', json_build_object('enabled', false, 'kesim', now(), 'deneme_gun', 0), now())
 on conflict (key) do nothing;
+-- daha önce 7 ile çalıştırıldıysa: denemeyi kapat (kesim anına dokunma)
+update public.site_settings set value = jsonb_set(value::jsonb, '{deneme_gun}', '0')::json, updated_at = now()
+ where key = 'paket_sistemi' and coalesce((value->>'deneme_gun')::integer, 0) <> 0;
+-- şimdilik kimse yeni hesap açmasın: kapalı beta kayıt kilidi açık kalsın (20261024_kapali_beta_erisim.sql)
+update public.site_settings set value = jsonb_set(value::jsonb, '{enabled}', 'true')::json, updated_at = now()
+ where key = 'registration_freeze';
+
+-- 4b. Panelde görünecek paketler: öğrencinin kendi seçimi (Paketlerim). Görünürlük tercihidir,
+--     erişim DEĞİLDİR (erişim acadex_paketlerim). Kişi yalnız kendi profilini günceller.
+alter table public.profiles add column if not exists secili_paketler text[];
+grant update (secili_paketler) on public.profiles to authenticated;
 
 -- 5. Erişim: istemcinin tek sorusu -----------------------------------------
 -- dönüş: {sistem, kaynak: 'yonetici'|'eski'|'deneme'|'paket', deneme_bitis, paketler:[{code, source, valid_until}]}
@@ -97,7 +109,7 @@ declare
   uid uuid := auth.uid();
   ayar json := (select value from site_settings where key = 'paket_sistemi');
   kesim timestamptz := coalesce((ayar->>'kesim')::timestamptz, now());
-  gun integer := coalesce((ayar->>'deneme_gun')::integer, 7);
+  gun integer := coalesce((ayar->>'deneme_gun')::integer, 0);
   acik boolean := coalesce((ayar->>'enabled')::boolean, false);
   olusma timestamptz; admin boolean; hepsi json; L json;
 begin

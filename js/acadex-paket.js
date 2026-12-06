@@ -78,6 +78,7 @@
     '.pkd-price{display:flex;align-items:baseline;gap:6px;margin:0 0 2px}',
     '.pkd-price b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--pkd-ink)}',
     '.pkd-price span{font-size:14px;color:var(--pkd-soft)}',
+    '.pkd-alt-b{margin:6px 0 10px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:20px;color:var(--pkd-ink)}',
     '.pkd-alt{margin:0 0 12px;min-height:18px;font-size:12.5px;color:var(--pkd-soft)}',
     '.pkd-c ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px dashed var(--pkd-line);display:grid;gap:7px}',
     '.pkd-c li{position:relative;padding-left:22px;font-size:14px;line-height:1.35}',
@@ -133,9 +134,9 @@
   var CARDS = '<div class="pkd-cards">' +
     '<article class="pkd-c"><h3>Ücretsiz</h3><p class="who">denemek ve ara sıra çalışmak için</p><p class="pkd-price"><b>0 TL</b><span>her zaman</span></p><p class="pkd-alt">kredi kartı gerekmez</p><ul>' +
       '<li>Ayda <b>4</b> belge özeti (25 sayfaya kadar)</li><li>Ayda <b>150</b> Acadia mesajı (günde en fazla 10)</li><li>Ayda <b>3</b> sunum, 1’i web araştırmalı</li><li>Ayda <b>4</b> sınav</li><li>Kaynak gösterme ve doğrulama</li><li>Bilgi kartları, planlayıcı, defter: sınırsız</li><li class="no">Prova koçunun Acadia yorumu</li></ul></article>' +
-    '<article class="pkd-c"><h3>Lite</h3><p class="who">düzenli ders çalışanlar için</p><p class="pkd-price"><b>119 TL</b><span>/ ay</span></p><p class="pkd-alt">dönemlik 419 TL · yıllık 1.069 TL</p><ul>' +
+    '<article class="pkd-c"><h3>Lite</h3><p class="who">düzenli ders çalışanlar için</p><p class="pkd-price"><b>Yakında</b></p><p class="pkd-alt">fiyat lansmanda açıklanacak</p><ul>' +
       '<li>Ayda <b>20</b> belge özeti (60 sayfaya kadar)</li><li>Ayda <b>600</b> Acadia mesajı</li><li>Ayda <b>15</b> sunum, 10’u web araştırmalı</li><li>Ayda <b>20</b> sınav</li><li>Prova koçu + ayda 5 Acadia yorumu</li><li>Notsuz PDF ve PowerPoint, sınırsız paylaşım</li><li><b>2 GB</b> dosya alanı</li></ul></article>' +
-    '<article class="pkd-c cur"><span class="rib">ŞU AN SENDE</span><h3>Premium</h3><p class="who">yoğun dönem, proje ve tez için</p><p class="pkd-price"><b>229 TL</b><span>/ ay</span></p><p class="pkd-alt">dönemlik 799 TL · yıllık 2.049 TL</p><ul>' +
+    '<article class="pkd-c cur"><span class="rib">ŞU AN SENDE</span><h3>Premium</h3><p class="who">yoğun dönem, proje ve tez için</p><p class="pkd-price"><b>Yakında</b></p><p class="pkd-alt">fiyat lansmanda açıklanacak</p><ul>' +
       '<li>Ayda <b>50</b> belge özeti (150 sayfaya kadar)</li><li>Ayda <b>900</b> Acadia mesajı</li><li>Ayda <b>40</b> sunum, 25’i web araştırmalı</li><li>Ayda <b>60</b> sınav</li><li>Ayda <b>30</b> prova yorumu</li><li>Sınav haftasında <b>öncelikli sıra</b></li><li><b>10 GB</b> dosya alanı</li></ul></article>' +
     '</div>';
 
@@ -145,13 +146,15 @@
     '<div class="pkd-sheet"><button type="button" class="pkd-x" aria-label="Paketleri kapat">×</button>' +
     '<div class="pkd-head"><h2 id="pkd-t">Acadex paketleri</h2><p>beta boyunca hepsi sende</p></div>' +
     '<p class="pkd-beta"><span class="tag">BETA</span><span>Beta boyunca <b>Premium’u ücretsiz</b> kullanıyorsun. Beta’da olan kurucu üyelere lansmanda <b>%50 indirim</b>.</span></p>' +
-    CARDS +
-    '<div class="pkd-foot"><small>Fiyatlar KDV dahildir ve lansmanda kesinleşir. Sınav haftası için 7 günlük Premium: 59 TL.</small><button type="button" class="pkd-ok">Tamam</button></div></div>';
+    '<h3 class="pkd-alt-b">Acadex planları</h3>' + CARDS + '<div data-pkd-bolum></div>' +
+    '<div class="pkd-foot"><small>Fiyatlar lansmanda açıklanacak. Acadex planları çekirdeğin kotasını, bölüm paketleri hangi lab\'ları göreceğini belirler.</small><button type="button" class="pkd-ok">Tamam</button></div></div>';
 
   var open = false, lastFocus = null;
   var focusables = function (root) { return Array.prototype.slice.call(root.querySelectorAll('a[href],button:not([disabled])')).filter(function (x) { return x.offsetParent !== null; }); };
   var openBook = function () {
     if (open) return; closeQuota(true); open = true; lastFocus = document.activeElement;
+    /* 07.12.2026: bölüm paketleri (js/acadex-paketler.js) kitabın içinde, Acadex planlarının altında */
+    var bk = book.querySelector('[data-pkd-bolum]'); if (bk && window.acadexPaket && window.acadexPaket.bolumKartlari) bk.innerHTML = window.acadexPaket.bolumKartlari() + '<button type="button" class="pkd-go" data-pk-hepsi>Paketlerim: paneline eklediklerini yönet →</button>';
     book.hidden = false; book.classList.remove('off'); void book.offsetWidth; book.classList.add('on'); veil.classList.add('on');
     document.documentElement.style.overflow = 'hidden';
     setTimeout(function () { var x = book.querySelector('.pkd-x'); if (x) x.focus({ preventScroll: true }); }, calm ? 0 : 500);
