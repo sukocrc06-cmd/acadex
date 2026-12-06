@@ -10,6 +10,7 @@
    hiçbir şey kilitlenmez, set paketi içerdiklerini açar, eklenti yalnız kendini açar);
    geçiş kuralı (eski hesap/yönetici/deneme haftası); MedLab kapısı; landing bölümü.
    Görsel doğrulama Playwright ile yapıldı (landing 1440 px ve 390 px, vitrin, Paketlerim).
+   07.12: sahneler MedLab kapakları gibi (Acadia ve Hayri kılıkta); landing tek kart + yan oklar.
    Çalıştırma:  node tests/paketler.js
    ========================================================================== */
 'use strict';
@@ -131,6 +132,31 @@ test('landing: paketler hero\'dan hemen sonra, oklu yatay kaydırıcı; üst men
   assert.ok(LANDING.includes('data-apk-geri') && LANDING.includes('data-apk-ileri') && LANDING.includes("e.key === 'ArrowRight'"));
   assert.doesNotMatch(LANDING, /href="#alan-paketleri"/);
   assert.ok(LANDING.includes('<div data-pkt-bolum=""></div>') && LANDING.includes('P.bolumKartlari()'));
+});
+
+test('landing: tek kart ortada, oklar iki yanda, alt nokta yok; bölüm uçan kâğıdın önünde', () => {
+  const kur = LANDING.slice(LANDING.indexOf('<div class="apk-gez">'), LANDING.indexOf('<div class="apk-alt">'));
+  assert.match(kur, /data-apk-geri[\s\S]*data-apk-ray[\s\S]*data-apk-ileri/, 'sol ok → kart → sağ ok');
+  assert.doesNotMatch(LANDING, /apk-nok|data-apk-nok/, 'alttaki noktalar kaldırıldı');
+  assert.match(LANDING, /\.apk-k\{flex:0 0 100%;scroll-snap-align:center/, 'bir seferde tek kart');
+  const z = (re) => +(LANDING.match(re) || [])[1];
+  assert.ok(z(/\.apk\{[^}]*z-index:(\d+)/) > z(/\.jr-stage\{[^}]*z-index:(\d+)/), 'paketler kâğıdın önünde');
+  assert.ok(z(/\.pkt-dock\{[^}]*z-index:(\d+)/) > z(/\.apk\{[^}]*z-index:(\d+)/), 'ipteki Hayri bölümün arkasında kalmaz');
+});
+test('sahneler: her paket 864×352 sahne, Acadia ve/veya Hayri kılıkta; oynayan öğe transform özniteliği taşımaz', () => {
+  const ctx = { window: {}, document: { getElementById: () => null, readyState: 'complete', addEventListener() {} }, localStorage: { getItem: () => null, setItem() {} } };
+  ctx.addEventListener = () => {}; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(JS, ctx);
+  const P = ctx.acadexPaket;
+  P.KATALOG.forEach((k) => {
+    const svg = P.illu(k.code);
+    assert.match(svg, /viewBox="0 0 864 352"/, k.code);
+    assert.ok(svg.includes('C6 -18 18 -6 50 0') || svg.includes('#F2C7A1'), k.code + ': maskot yok');
+    assert.ok(svg.includes('C6 -18 18 -6 50 0'), k.code + ': Acadia yok');
+    (svg.match(/<[a-z]+ [^>]*class="[^"]*\bpa-[^>]*>/g) || []).forEach((t) => assert.doesNotMatch(t, /\btransform=/, k.code + ': ' + t.slice(0, 60)));
+    assert.doesNotMatch(svg, /stroke-width="[^"]*"[^>]*stroke-width=/, k.code + ': çift öznitelik');
+  });
+  assert.match(JS, /\.pk-sahne\.pk-dur \*\{animation-play-state:paused/);
+  assert.match(JS, /prefers-reduced-motion:reduce\)\{\.pk-sahne \*\{animation:none/);
 });
 
 summary();
