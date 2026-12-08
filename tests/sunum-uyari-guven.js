@@ -207,13 +207,13 @@ test('K2 sunucu uyTur (transpile) ile istemci uyTur bütün matriste ve benchmar
 });
 
 /* ---------- S: sunucu dalı — gerçek kod (index.ts anlam denetimi döngüsü), taklit Groq kararı ---------- */
-const DONGU = cut(TS, '        for (const r of rv.r) {', '        slides.forEach((s: any) => { const weak');
-const dongu = new Function('rv', 'claims', 'slides', 'meaning', 'topic', 'uyTur', 'numTokens', 'dropLead', 'dropAttr', 'dropDated', 'cleanCite', tsJs(DONGU));
+const DONGU = cut(TS, '        const PK = new Set(payload.map(', '        slides.forEach((s: any) => { const weak');      /* #94 F-02: döngü yalnız gönderilen paketin kimliklerini uygular (PK/GOR döngüden önce kurulur) */
+const dongu = new Function('rv', 'payload', 'claims', 'slides', 'meaning', 'topic', 'uyTur', 'numTokens', 'dropLead', 'dropAttr', 'dropDated', 'cleanCite', tsJs(DONGU));
 const numTokens = (t) => String(t || '').match(/\d+(?:[.,]\d+)?/g) || [];
 const kosS = (title, bul, kararlar, ctx) => {
   const s = { title, bullets: bul.slice(), stats: [{ value: '%40', label: 'oran' }], warn: [], notes: '' }; const slides = [s], meaning = { checked: 0, flagged: 0, fixed: 0, betimsel: 0 };
   const claims = bul.map((b, bi) => ({ k: `0.b${bi}`, si: 0, bi, text: b, ctx: ctx || '' })).concat([{ k: '0.s0', si: 0, bi: 0, text: '%40 oran', ctx: '' }]);
-  dongu({ r: kararlar }, claims, slides, meaning, 'Sevgili ayrılığı sonrası hayata dönme stratejileri', SV.uyTur, numTokens, (x) => x, (x) => x, (x) => x, (x) => x);
+  dongu({ r: kararlar }, claims.map((c) => ({ k: c.k })), claims, slides, meaning, 'Sevgili ayrılığı sonrası hayata dönme stratejileri', SV.uyTur, numTokens, (x) => x, (x) => x, (x) => x, (x) => x);
   return { s, meaning };
 };
 test('S1 kullanıcının zaman çizelgesi: Groq "unsupported · X tanımlamıyor" → sunucu uyarı YAZMAZ (kaynağında önlenir)', () => {

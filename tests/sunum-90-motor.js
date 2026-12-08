@@ -133,7 +133,10 @@ test('B4 panel: yalnız bilgi düzeyi VE eylemsiz aileler "küçük öneriler" a
   const b = cut(ink, '    var imAz = function (g)', '    var imSat = function (g)');
   assert.match(b, /g\.pri === 'dusuk' && !dz\[g\.k\] && !\/\^\(eksik\|sayim\|sayi\|atif\|diger:\)\/\.test\(g\.k\)/);
   assert.match(b, /SAFETY_\|KONTROL_CONTRADICTED\$\|CLAIM_SOURCE_CONFLICT\$/);
-  assert.match(ink, /<details class="im-az" data-im-az><summary>' \+ Gz\.length \+ ' küçük öneri \(isteğe bağlı\)<\/summary>/);
+  /* #93 §B6 (bilerek değişti): katlanan satır AİLE sayıyordu (Gz.length), aşağıdaki "N bulgu" ve Düşük çipi BULGU sayıyordu; canlıda "1 küçük öneri" ile
+     "Düşük 9" yan yana duruyordu. Artık katlanan ailelerdeki bulgu sayısı yazılır (GzN). Katlama kuralı (yukarıdaki iki satır) ve EN anahtarı aynı. */
+  assert.match(ink, /var GzN = Gz\.reduce\(function \(n, g\) \{ return n \+ g\.x\.length; \}, 0\);/);
+  assert.match(ink, /<details class="im-az" data-im-az data-im-az-bulgu="' \+ GzN \+ '"><summary>' \+ GzN \+ ' küçük öneri \(isteğe bağlı\)<\/summary>/);
   assert.match(ink, /'\{#\} küçük öneri \(isteğe bağlı\)': '\{#\} minor suggestions \(optional\)'/);
 });
 test('B5 hata iletileri ham kod değil: zaman aşımı/yazım/kaynak yok/anahtar yok kendi metniyle; toplu onarım durumu ("kapali", "sinir") dostça metinle', () => {

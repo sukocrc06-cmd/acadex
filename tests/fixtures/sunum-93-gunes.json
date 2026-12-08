@@ -1,0 +1,604 @@
+{
+ "_not": "#93 fixture: canlı v92 \"Türkiye'de Güneş Enerjisi ve Batarya Depolama Yatırımları\" destesinin (06.12.2026, 12 asetat, TR) PPTX çıktısından geri kurulmuş SUNUCU YANITI TAKLİDİDİR; canlı başarı kanıtı değildir. Başlık, madde, taraf adı, konuşmacı notu ve kaynakça künyesi PPTX metninden birebir. PPTX düzen ve onarım SONRASI çıktıdır; geri kurulanlar: (1) asetat 3 ve asetat 9'un sol kolonu teslim öncesi model onarımıyla yeniden yazılmıştı (\"metin düzeltildi\"); ÖZGÜN maddeler notun \"Ayrıntı:\" kuyruğunda birebir durduğu için maddeler oradan alındı, not kuyruksuz; onarım sonrası ekran metni \"beklenen.asiriKisaltma\" altında. (2) Asetat 5 de \"metin düzeltildi\" geçirdi ama notunda kuyruk yok: ilk iki madde ONARIM SONRASI metindir (\"gerçekleştmektedir\" yazım hatası çıktıdaki gibi); önceki metin kayıtlı değil. (3) Asetat 8 kurguda \"madde listesi\" idi: sunucunun KPI asetatı anlam denetiminde şüpheli değer yüzünden listeye inmiş hâli (\"değer — etiket\" maddeleri, stats boş, plan istenen/tur stat); hangi değerin sarı olduğu görünmüyor: warn dizini VARSAYIM, why gerekçesi yeniden yazıldı. (4) Asetat 5'te warn [3] = 273,8 (kurgu özeti \"1 rakam kaynakta bulunamadı\"; istemci bulgusu “273,8” içindi) çıkarım. (5) Asetat 7'nin src dizisi onarım ÖNCESİ bilinmiyor: çıktıda onarım sonrası yalnız [7] var (\"atıf sayıyı içeren kaynağa düzeltildi\"); burada [2, 7] VARSAYILDI (madde Ember'i anıyor). (6) Tür/tasarım/rol/plan kurgu penceresindeki düzen adlarından geri kuruldu; görsel ipuçları tahmin. (7) konu metni ve not kayıtlı değil: konu deste başlığından. KAYNAK PARÇALARI SENTETİKTİR; canlı kaynak metni değildir: kaynak 3'te Polatlı pil hücresi fabrikası \"ilk etapta 500 MWh/yıl kapasite\", kaynak 2'de 33 GW önlisans stoğu ile 2,1 GW depolama hedefi ayrı olgular, kaynak 7'de tek santral için 50 MW sınırı, kaynak 1 ve 6'da lityum iyon üstünlüğü; HİÇBİR parçada 273,8 yok (desteksiz kalmalı); kaynak 4 ve 5 parçasız. slides[].prov (iddia–parça bağı) #91 biçimindeki gibi YOK: canlıdaki UNSUPPORTED_NUMERIC_CLAIM “273,8” bulgusu bağsız doğmaz, hazır ek \"beklenen.desteksizSayi.provEk\" altında. Temsil edilemeyenler \"beklenen.temsilEdilmeyen\" altında.",
+ "konu": "Türkiye'de güneş enerjisi ve batarya depolama yatırımları",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Türkiye'de Güneş Enerjisi ve Batarya Depolama Yatırımları",
+  "cover_image": {
+   "q": "solar panel farm aerial",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 4,
+   "web": 7,
+   "wiki": 1,
+   "surum": 92
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Depolamalı Güneş Enerjisi Santralleri",
+    "url": "https://voltaenerji.com/depolamali-gunes-enerjisi-santralleri",
+    "site": "voltaenerji.com",
+    "date": "2022",
+    "apa": "voltaenerji.com. (2022). Depolamalı Güneş Enerjisi Santralleri. Erişim tarihi: 6 Aralık 2026. https://voltaenerji.com/depolamali-gunes-enerjisi-santralleri",
+    "parca": [
+     {
+      "metin": "Depolamalı güneş enerjisi santrallerinde gündüz üretilen fazla enerji bataryalarda saklanır ve güneşin az olduğu saatlerde kullanılır. Lityum iyon bataryalar yüksek enerji yoğunluğu ve hızlı şarj kapasitesi nedeniyle en çok tercih edilen seçenektir.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı",
+    "url": "https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti",
+    "site": "ember-energy.org",
+    "date": "2025",
+    "apa": "ember-energy.org. (2025). Güneş kapasitesi 2,5 yılda iki katına çıkarak 2025 hedefini aştı. Erişim tarihi: 6 Aralık 2026. https://ember-energy.org/tr/analizler/gunes-kapasitesi-25-yilda-iki-katina-cikarak-2025-hedefini-asti",
+    "parca": [
+     {
+      "metin": "Türkiye'de önlisans almış yaklaşık 33 GW'lık depolamalı rüzgar ve güneş enerjisi proje stoğu bulunuyor. Ulusal Enerji Planı'nın 2030 yılı için batarya depolama hedefi ise 2,1 GW düzeyinde.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Enerji depolama sektörünün altın çağı başlıyor-1-",
+    "url": "https://www.paradergi.com.tr/sektorler/2023/05/16/enerji-depolama-sektorunun-altin-cagi-basliyor-1",
+    "site": "paradergi.com.tr",
+    "date": "2023",
+    "apa": "paradergi.com.tr. (2023). Enerji depolama sektörünün altın çağı başlıyor-1-. Erişim tarihi: 6 Aralık 2026. https://www.paradergi.com.tr/sektorler/2023/05/16/enerji-depolama-sektorunun-altin-cagi-basliyor-1",
+    "parca": [
+     {
+      "metin": "Pomega Enerji'nin Ankara Polatlı'da kurduğu pil hücresi fabrikasının ilk etapta 500 MWh/yıl kapasite ile faaliyete geçirilmesi planlanıyor.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Enerji Depolama Sistemleri Türkiye İçin Neden Önemli?",
+    "url": "https://emsal.com/enerji-depolama-sistemleri-turkiye-icin-neden-onemli",
+    "site": "emsal.com",
+    "date": "",
+    "apa": "emsal.com. (t.y.). Enerji Depolama Sistemleri Türkiye İçin Neden Önemli?. Erişim tarihi: 6 Aralık 2026. https://emsal.com/enerji-depolama-sistemleri-turkiye-icin-neden-onemli",
+    "parca": []
+   },
+   {
+    "id": 5,
+    "title": "TÜRKİYE ULUSAL ENERJİ PLANI",
+    "url": "https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/T%C3%BCrkiye_Ulusal_Enerji_Plan%C4%B1.pdf",
+    "site": "enerji.gov.tr",
+    "date": "",
+    "apa": "enerji.gov.tr. (t.y.). TÜRKİYE ULUSAL ENERJİ PLANI. Erişim tarihi: 6 Aralık 2026. https://enerji.gov.tr/Media/Dizin/EIGM/tr/Raporlar/TUEP/Türkiye_Ulusal_Enerji_Planı.pdf",
+    "parca": []
+   },
+   {
+    "id": 6,
+    "title": "Güneş enerjisi depolama – güneşten en iyi şekilde yararlanma",
+    "url": "https://www.atlascopco.com/tr-tr/construction-equipment/resources/generators-guide/solar-energy-storage-getting-the-most-out-of-the-sun",
+    "site": "atlascopco.com",
+    "date": "",
+    "apa": "atlascopco.com. (t.y.). Güneş enerjisi depolama – güneşten en iyi şekilde yararlanma. Erişim tarihi: 6 Aralık 2026. https://www.atlascopco.com/tr-tr/construction-equipment/resources/generators-guide/solar-energy-storage-getting-the-most-out-of-the-sun",
+    "parca": [
+     {
+      "metin": "Lityum iyon bataryalar yüksek enerji yoğunluğu, uzun çevrim ömrü ve az yer kaplaması sayesinde güneş enerjisi depolamada yaygın olarak kullanılır.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "Solar power in Turkey",
+    "url": "https://en.wikipedia.org/wiki/Solar_power_in_Turkey",
+    "site": "en.wikipedia.org",
+    "date": "",
+    "apa": "en.wikipedia.org. (t.y.). Solar power in Turkey. Erişim tarihi: 6 Aralık 2026. https://en.wikipedia.org/wiki/Solar_power_in_Turkey",
+    "parca": [
+     {
+      "metin": "The installed capacity of a single solar power plant is limited to 50 MW, which restricts large-scale investment.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Kesintisiz Enerji Arzı İçin Depolamalı GES Dönemi Başladı",
+    "kind": "list",
+    "bullets": [
+     "Enerji arzı: Türkiye'de kesintisiz enerji arzı sağlamanın temeli, 19 Kasım 2022'de Resmi Gazete'de yayımlanan düzenleme ile atıldı.",
+     "Depolama sistemi: Gündüz üretilen fazla enerjinin bataryalarda saklanmasıyla gece veya güneşin az olduğu zamanlarda kesintisiz kullanım mümkün hale geldi.",
+     "Yatırım iştahı: EPDK Başkanı Mustafa Yılmaz, iki haftada toplam bin 400 MW'ı aşan depolamalı GES ve RES önlisansı verildiğini açıkladı.",
+     "Sektörel etki: Bu projeler, enerji bağımsızlığını artırırken dış kaynaklara olan bağımlılığı azaltarak geleceğin enerji sorunlarını çözüyor."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3
+    ],
+    "warn": [],
+    "notes": "Depolama teknolojilerinin gelişmesiyle güneş enerjisi, günün her saatinde kullanılabilen kesintisiz bir kaynağa dönüşmüştür. Resmi Gazete'de yayımlanan Kasım 2022 tarihli düzenleme, Türkiye'de bu alandaki önlisans süreçlerinin hızlanmasını ve milyarlarca dolarlık yatırım iştahının tetiklenmesini sağlamıştır. Sektör temsilcileri bu adımı enerji bağımsızlığında tarihi bir dönüm noktası olarak değerlendirmektedir. Şimdi, lisanslı depolamalı güneş enerjisi projelerinin güncel durumunu ve saha yansımalarını inceleyelim.",
+    "image": {
+     "q": "solar farm battery storage",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "context",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Lisanslı Depolamalı GES Projelerinin Güncel Durumu ve Kapasite Stoku",
+    "kind": "two",
+    "bullets": [
+     "Önlisans stoğu: Türkiye'de halihazırda önlisans almış yaklaşık 33 GW'lık depolamalı rüzgar ve güneş enerji proje stoğu bulunmaktadır.",
+     "Büyük potansiyel: Toplam kurulu gücü 14 GW'ın üzerinde olan 412 depolamalı güneş enerjisi santrali önlisans almayı başarmıştır.",
+     "Mevcut hedef: Bu kapasite, UEP 2030 hedefinde belirtilen toplam 2,1 GW'lık batarya depolama hedefinin oldukça üzerindedir.",
+     "Finansal yansıma: EPDK Başkanı Mustafa Yılmaz, verilen önlisansların sahada yaklaşık 3 milyar dolar yatırım anlamına geldiğini kaydetti."
+    ],
+    "stats": [],
+    "heads": [
+     "Proje Stoku",
+     "Hedef Kıyaslaması"
+    ],
+    "split": 2,
+    "src": [
+     2,
+     3
+    ],
+    "warn": [],
+    "notes": "Yatırımcıların depolamalı GES projelerine gösterdiği yoğun ilgi, 33 gigavatlık devasa bir önlisans stoğunun oluşmasını sağlamıştır. Bu rakam, resmi planlarda yer alan 2030 batarya depolama hedeflerinin çok üzerindedir ve planların güncellenmesini zorunlu kılmaktadır. Sektördeki bu hızlı hareketlilik milyarlarca dolarlık sermaye akışını beraberinde getirmektedir. Bir sonraki slaytta, bu sistemlerin kalbini oluşturan lityum iyon batarya teknolojileri ve tedarik yapısına odaklanacağız.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "evidence",
+    "plan": {
+     "id": "p2",
+     "amac": "evidence",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Lityum İyon Batarya Teknolojileri ve Tedarik Yapısı",
+    "kind": "two",
+    "bullets": [
+     "Lityum iyon avantajı: Yüksek enerji yoğunluğu ve hızlı şarj kapasitesi ile en iyi seçenektir.",
+     "Yerli üretim: Pomega Enerji, Ankara Polatlı'da pil hücresi üretimi gerçekleştmektedir.",
+     "İlk kapasite: Polatlı'daki tesisin ilk etapta 500 MWh/yıl kapasite ile faaliyete geçirilmesi planlanmaktadır.",
+     "Küresel pazar: SphericalInsights raporuna göre lityum iyon pil pazarının küresel büyüklüğünün 2030'a kadar 273,8 milyar dolara ulaşması beklenmektedir."
+    ],
+    "stats": [],
+    "heads": [
+     "Teknik Üstünlük",
+     "Üretim ve Pazar"
+    ],
+    "split": 2,
+    "src": [
+     1,
+     3,
+     6
+    ],
+    "warn": [
+     3
+    ],
+    "notes": "Lityum iyon bataryalar, uzun çevrim ömürleri ve az yer kaplamaları sayesinde güneş enerjisi depolamada standartları belirlemektedir. Küresel pazar hızla büyüerken, Türkiye'de kurulan yerli üretim tesisleri dışa bağımlılığı azaltmada kritik rol oynamaktadır. Ankara Polatlı'da devreye alınan fabrikalar yerli tedarik zincirini güçlendirmektedir. Şimdi, bu yatırımları destekleyen YEKDEM mekanizmaları ve teşvik yapısını ele alacağız.",
+    "image": {
+     "q": "lithium ion battery cells",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p3",
+     "amac": "mechanism",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "YEKDEM Mekanizmaları ve Yatırımcıyı Koruyan Teşvik Yapısı",
+    "kind": "list",
+    "bullets": [
+     "Adım 1: Yasal altyapı — 2022 yılında yayımlanan düzenleme ile depolamalı GES'lerin mevcut yenilenebilir enerji desteklerinden faydalanması sağlandı.",
+     "Adım 2: Gelir güvencesi — Son düzenlemelerle satış fiyatına belirli bir alt sınır fiyat güvencesi ve üretim kısıtlarına karşı gelir kaybı koruması getirildi.",
+     "Adım 3: Mali muafiyet — YEKA ihalelerini kazanan depolamalı santrallere iletim bedeli muafiyeti gibi önemli mali teşvikler tanındı.",
+     "Adım 4: Kapasite tahsisi — Depolamalı rüzgar ve güneş santralleri, şebekelerde kapasite kısıtlaması olmaksızın üretim önlisansı alabilmektedir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Devlet tarafından sunulan YEKDEM ve YEKA teşvikleri, yatırımcıların dalgalı piyasa koşullarında riskini azaltmaktadır. İletim bedeli muafiyeti ve taban fiyat güvencesi gibi mekanizmalar projelerin fizibilitesini güçlendirmektedir. Bu düzenlemeler, Türkiye'nin yenilenebilir enerji hedeflerine ulaşmasında anahtar rol oynamaktadır. Sırada, bu artan kapasitenin şebeke entegrasyonu ve altyapı zorlukları analizi bulunmaktadır.",
+    "image": {
+     "q": "electricity transmission lines",
+     "entity": ""
+    },
+    "tasarim": "process",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p4",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "process"
+    }
+   },
+   {
+    "title": "Şebeke Entegrasyonu ve Altyapı Zorlukları",
+    "kind": "two",
+    "bullets": [
+     "Şebeke kararlılığı: Depolama sistemleri, kesintili yenilenebilir enerjinin şebekeye güvenli entegrasyonu ve arz-talep dengesi için kritik öneme sahiptir.",
+     "Transformatör kapasitesi: Düşünce kuruluşu Ember, trafolarda yeni güneş enerjisi için yeterli kapasite ayrılmamasının önemli bir engel olduğunu belirtmektedir.",
+     "Kapasite sınırı: Tek bir güneş enerjisi santrali için uygulanan 50 MW'lık kurulu güç sınırı büyük ölçekli yatırımları kısıtlamaktadır.",
+     "PPA kısıtı: Büyük tüketicilerin yeni güneş kurulumları için uzun vadeli elektrik alım anlaşmaları imzalayamaması piyasayı yavaşlatmaktadır."
+    ],
+    "stats": [],
+    "heads": [
+     "Entegrasyon Faydaları",
+     "Altyapı Engelleri"
+    ],
+    "split": 2,
+    "src": [
+     2,
+     7
+    ],
+    "warn": [],
+    "notes": "Güneş enerjisinin şebekeye yüksek oranlarda bağlanabilmesi için depolama sistemleri kaçınılmaz bir teknik zorunluluktur. Ancak tranformatör kapasitelerinin yetersizliği ve 50 megavatlık santral sınırları gibi yapısal engeller projelerin önünü tıkamaktadır. Uzun vadeli kurumsal alım sözleşmelerinin önünün açılması bu engellerin aşılmasında hayati önem taşımaktadır. Şimdi, bu projelerin yatırım maliyetleri ve finansman modellerine yakından bakacağız.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "critique",
+    "plan": {
+     "id": "p5",
+     "amac": "critique",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Yatırım Maliyetleri ve Finansman Modelleri",
+    "kind": "list",
+    "bullets": [
+     "2,5 milyar $ — HIT-30 Hücre Yatırımı Desteği",
+     "1,7 milyar $ — Rüzgar ve Kritik Bileşen Kaynağı",
+     "3 milyar $ — İlk Önlisans Saha Yatırımı"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [
+     1
+    ],
+    "notes": "Devlet tarafından hayata geçirilen HIT-30 Yüksek Teknoloji Yatırım Programı, güneş enerjisi ve batarya üretiminde milyarlarca dolarlık hibe desteği sağlamaktadır. Hücre yatırımlarında megavat başına sağlanan sekiz bin dolarlık hibe, ilk etapta açıklanan paketlerle birlikte yatırımcılara güçlü bir finansal kaldıraç sunmaktadır. Bu sermaye girişi, yerli üretim kapasitesini hızla artırmaktadır. Bir sonraki slaytta, sektördeki riskler ve fırsat analizi ele alınacaktır.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence",
+    "why": {
+     "1": "Kaynak parçası bu değeri bu iddia için vermiyor."
+    },
+    "plan": {
+     "id": "p6",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "kpi"
+    }
+   },
+   {
+    "title": "Sektördeki Riskler ve Fırsat Analizi",
+    "kind": "two",
+    "bullets": [
+     "Döviz kuru riski: Ekipmanların çoğunlukla dışarıdan temin edilmesi ve yabancı para cinsinden borçlanma kur dalgalanmalarına karşı risk yaratmaktadır.",
+     "Know-how ihtiyacı: ASPİLSAN Genel Müdürü Ferhat Özsoy, depolama yatırımlarının ciddi bir teknik bilgi birikimi gerektirdiğini ve hesapsız risklerin hayal kırıklığı yaratabileceğini vurguladı.",
+     "İthalat ikamesi: Güneş ve rüzgar üretimi, milyarlarca dolarlık doğalgaz ithalatının önüne geçerek cari açığın azaltılmasına doğrudan katkı sağlamaktadır.",
+     "Bölgesel liderlik: Türkiye, ürettiği projelerle Orta Asya, Kafkasya ve Orta Doğu bölgesinde temiz enerjide lider konumdadır."
+    ],
+    "stats": [],
+    "heads": [
+     "Sektörel Riskler",
+     "Stratejik Fırsatlar"
+    ],
+    "split": 2,
+    "src": [
+     2,
+     3,
+     7
+    ],
+    "warn": [],
+    "notes": "Döviz kuru riski ve know-how ihtiyacı, sektördeki başlıca zorluklar arasında yer almaktadır. Uzmanlar, yeterli teknik birikim olmadan atılacak adımların yatırımcıları riske atabileceği konusunda uyarmaktadır. Buna karşın, fosil yakıt ithalatının ikame edilmesi ve bölgesel liderlik büyük ekonomik fırsatlar sunmaktadır. Son slaytta, elde edilen bulgulardan hareketle stratejik çıkarımları özetleyeceğiz.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "critique",
+    "plan": {
+     "id": "p7",
+     "amac": "critique",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Sonuç ve Stratejik Çıkarımlar",
+    "kind": "list",
+    "bullets": [
+     "Kapasite aşımı: Türkiye, 2025 güneş enerjisi hedefine planlanandan bir buçuk yıl önce ulaşarak güçlü bir büyüme ivmesi yakalamıştır.",
+     "Depolama zorunluluğu: Kesintili yenilenebilir enerjinin şebekeye entegrasyonu ve arz güvenliği için batarya depolama yatırımları stratejik bir zorunluluktur.",
+     "Yasal ve mali destekler: YEKDEM ve YEKA modelleriyle sağlanan teşvikler, yatırımcıların önünü açarak milyarlarca dolarlık sermaye akışı sağlamıştır.",
+     "Gelecek vizyonu: 2035 hedeflerinin güncellenmesi ve yerli batarya üretim ekosisteminin güçlendirilmesi Türkiye'yi küresel bir enerji üssü yapacaktır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     5
+    ],
+    "warn": [],
+    "notes": "Türkiye'nin güneş enerjisi ve depolama alanındaki 2025 başarıları, ülkenin daha iddialı 2035 hedefleri koyması için güçlü bir zemin hazırlamıştır. Şebeke entegrasyonunun tamamlanması ve batarya depolama kapasitelerinin devreye girmesi enerji bağımsızlığını perçinleyecektir. Yapılan analizler, doğru regülasyonlar ve yerli üretim hamleleriyle Türkiye'nin bölgesel bir temiz enerji üssü haline geleceğini göstermektedir. Bu sunum, kaynak verilerine dayanarak 2026 yılı itibarıyla güncel durumu yansıtmaktadır.",
+    "image": {
+     "q": "solar panels sunrise",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "takeaway",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ },
+ "beklenen": {
+  "asetat": 12,
+  "icerik": 8,
+  "sira": [
+   "kapak",
+   "gündem",
+   "içerik 3–10 (sunucu.slides[0..7])",
+   "kaynakça",
+   "kapanış"
+  ],
+  "kurguDuzen": {
+   "3": "fotoğraf + açıklama",
+   "4": "iki kolon",
+   "5": "iki kolon",
+   "6": "fotoğraf + açıklama",
+   "7": "iki kolon",
+   "8": "madde listesi",
+   "9": "iki kolon",
+   "10": "fotoğraf + açıklama"
+  },
+  "gundem": [
+   "Kesintisiz Enerji Arzı İçin Depolamalı GES Dönemi Başladı",
+   "Lisanslı Depolamalı GES Projelerinin Güncel Durumu",
+   "Lityum İyon Batarya Teknolojileri ve Tedarik Yapısı",
+   "YEKDEM Mekanizmaları ve Yatırımcıyı Koruyan Teşvik Yapısı",
+   "Şebeke Entegrasyonu ve Altyapı Zorlukları",
+   "Yatırım Maliyetleri ve Finansman Modelleri",
+   "Sektördeki Riskler ve Fırsat Analizi",
+   "Sonuç ve Stratejik Çıkarımlar"
+  ],
+  "fabrikaKapasitesi": {
+   "asetat": 5,
+   "dizin": 2,
+   "madde": 2,
+   "cumle": "İlk kapasite: Polatlı'daki tesisin ilk etapta 500 MWh/yıl kapasite ile faaliyete geçirilmesi planlanmaktadır.",
+   "deger": "500 MWh/yıl",
+   "kaynak": 3,
+   "canli": "METRIC_SCOPE_CHANGED (kritik, \"kurulu güç enerji birimiyle yazılmış\") bu satıra verildi ve desteyi HAZIR DEĞİL yaptı: yanlış pozitif (pil hücresi fabrikasının yıllık üretim kapasitesi; MWh/yıl doğru birim)."
+  },
+  "desteksizSayi": {
+   "asetat": 5,
+   "dizin": 2,
+   "madde": 3,
+   "cumle": "Küresel pazar: SphericalInsights raporuna göre lityum iyon pil pazarının küresel büyüklüğünün 2030'a kadar 273,8 milyar dolara ulaşması beklenmektedir.",
+   "deger": "273,8",
+   "atif": "[1, 3, 6]",
+   "provEk": [
+    {
+     "t": "b",
+     "i": 3,
+     "kanit": [
+      {
+       "id": 1,
+       "p": 0,
+       "rol": "baglam"
+      },
+      {
+       "id": 3,
+       "p": 0,
+       "rol": "baglam"
+      },
+      {
+       "id": 6,
+       "p": 0,
+       "rol": "baglam"
+      }
+     ]
+    }
+   ],
+   "provNot": "#91 fixture biçiminde slides[].prov yok; UNSUPPORTED_NUMERIC_CLAIM (#69 abBulgu) yalnız iddianın bütün bağları \"baglam\" ise doğar. Canlı bulguyu üretmek isteyen test kopyaya ekler: F.sunucu.slides[2].prov = F.beklenen.desteksizSayi.provEk (sunucunun eşleşmeyen iddiaya verdiği bağlam bağı biçimi; T0 doğrulamasında HEAD istemcisiyle “273,8” [1, 3, 6] bulgusunu üretti).",
+   "canli": "UNSUPPORTED_NUMERIC_CLAIM \"“273,8” [1, 3, 6] atıflı ama atfedilen kaynak parçalarında yok\" + UNVERIFIED_NUMBERS; model onarımı \"Öneri güvenlik denetiminden geçmedi … Sayı eklenmiş ya da korunmamış\" ve \"Kanıt yetersiz · Groq önerisi\" ile sonuçsuz kaldı. Maddenin andığı SphericalInsights kaynakçada yok."
+  },
+  "kuruluGuc": {
+   "asetat": 7,
+   "dizin": 4,
+   "madde": 2,
+   "cumle": "Kapasite sınırı: Tek bir güneş enerjisi santrali için uygulanan 50 MW'lık kurulu güç sınırı büyük ölçekli yatırımları kısıtlamaktadır.",
+   "deger": "50 MW",
+   "kaynak": 7,
+   "canliAtif": "[7]",
+   "canli": "Atıf ailesi bulgusu yerelde düzeltildi: \"Asetat 7: atıf sayıyı içeren kaynağa düzeltildi\"."
+  },
+  "ayriOlgular": {
+   "asetat": 4,
+   "dizin": 1,
+   "stok": "33 GW",
+   "hedef": "2,1 GW",
+   "kaynak": 2,
+   "cumleler": [
+    "Önlisans stoğu: Türkiye'de halihazırda önlisans almış yaklaşık 33 GW'lık depolamalı rüzgar ve güneş enerji proje stoğu bulunmaktadır.",
+    "Mevcut hedef: Bu kapasite, UEP 2030 hedefinde belirtilen toplam 2,1 GW'lık batarya depolama hedefinin oldukça üzerindedir."
+   ]
+  },
+  "asiriKisaltma": {
+   "3": {
+    "ozgun": [
+     "Enerji arzı: Türkiye'de kesintisiz enerji arzı sağlamanın temeli, 19 Kasım 2022'de Resmi Gazete'de yayımlanan düzenleme ile atıldı.",
+     "Depolama sistemi: Gündüz üretilen fazla enerjinin bataryalarda saklanmasıyla gece veya güneşin az olduğu zamanlarda kesintisiz kullanım mümkün hale geldi.",
+     "Yatırım iştahı: EPDK Başkanı Mustafa Yılmaz, iki haftada toplam bin 400 MW'ı aşan depolamalı GES ve RES önlisansı verildiğini açıkladı.",
+     "Sektörel etki: Bu projeler, enerji bağımsızlığını artırırken dış kaynaklara olan bağımlılığı azaltarak geleceğin enerji sorunlarını çözüyor."
+    ],
+    "canliEkran": [
+     "Enerji arzı: Türkiye'de kesintisiz enerji arzı sağlamanın temeli atıldı.",
+     "Depolama sistemi: Gündüz üretilen fazla enerjinin saklanmasıyla kesintisiz kullanım mümkün hale geldi.",
+     "Yatırım iştahı: Depolamalı GES ve RES projelerine ilgi artmaktadır.",
+     "Sektörel etki: Bu projeler enerji bağımsızlığını artırmaktadır."
+    ],
+    "dusen": [
+     "19 Kasım 2022",
+     "bin 400 MW",
+     "EPDK Başkanı Mustafa Yılmaz",
+     "[1, 3]"
+    ],
+    "canliNotKuyruk": "Ayrıntı: Enerji arzı: Türkiye'de kesintisiz enerji arzı sağlamanın temeli, 19 Kasım 2022'de Resmi Gazete'de yayımlanan düzenleme ile atıldı. Depolama sistemi: Gündüz üretilen fazla enerjinin bataryalarda saklanmasıyla gece veya güneşin az olduğu zamanlarda kesintisiz kullanım mümkün hale geldi. Yatırım iştahı: EPDK Başkanı Mustafa Yılmaz, iki haftada toplam bin 400 MW'ı aşan depolamalı GES ve RES önlisansı verildiğini açıkladı. [1, 3] Sektörel etki: Bu projeler, enerji bağımsızlığını artırırken dış kaynaklara olan bağımlılığı azaltarak geleceğin enerji sorunlarını çözüyor."
+   },
+   "9": {
+    "ozgun": [
+     "Döviz kuru riski: Ekipmanların çoğunlukla dışarıdan temin edilmesi ve yabancı para cinsinden borçlanma kur dalgalanmalarına karşı risk yaratmaktadır.",
+     "Know-how ihtiyacı: ASPİLSAN Genel Müdürü Ferhat Özsoy, depolama yatırımlarının ciddi bir teknik bilgi birikimi gerektirdiğini ve hesapsız risklerin hayal kırıklığı yaratabileceğini vurguladı."
+    ],
+    "canliEkran": [
+     "Döviz kuru riski: Ekipmanların dışarıdan temin edilmesi kur dalgalanmalarına karşı risk yaratmaktadır.",
+     "Know-how ihtiyacı: Depolama yatırımları teknik bilgi birikimi gerektirmektedir."
+    ],
+    "dusen": [
+     "ASPİLSAN Genel Müdürü Ferhat Özsoy"
+    ],
+    "canliNotKuyruk": "Ayrıntı: Döviz kuru riski: Ekipmanların çoğunlukla dışarıdan temin edilmesi ve yabancı para cinsinden borçlanma kur dalgalanmalarına karşı risk yaratmaktadır. Know-how ihtiyacı: ASPİLSAN Genel Müdürü Ferhat Özsoy, depolama yatırımlarının ciddi bir teknik bilgi birikimi gerektirdiğini ve hesapsız risklerin hayal kırıklığı yaratabileceğini vurguladı."
+   },
+   "asetat": [
+    3,
+    9
+   ],
+   "dizin": [
+    0,
+    6
+   ],
+   "aciklama": "Teslim öncesi onarım ekrandan sayı, ad ve atıfı düşürdü (asetat 3'te ekranda sayı ve atıf kalmadı); özgün metin nota taşındı, notta \"[1, 3]\" atıf işareti kaldı."
+  },
+  "surecListe": {
+   "asetat": 6,
+   "dizin": 3,
+   "adim": 4,
+   "atif": "[2]",
+   "canli": "Dört paralel teşvik \"Adım 1…4\" diye yazılmış; kurguda \"fotoğraf + açıklama\", çıktıda tek metin kutusu."
+  },
+  "kpiListe": {
+   "asetat": 8,
+   "dizin": 5,
+   "maddeler": [
+    "2,5 milyar $ — HIT-30 Hücre Yatırımı Desteği",
+    "1,7 milyar $ — Rüzgar ve Kritik Bileşen Kaynağı",
+    "3 milyar $ — İlk Önlisans Saha Yatırımı"
+   ],
+   "atif": "[3, 4]",
+   "canli": "Kurguda \"madde listesi\"; UNVERIFIED_NUMBERS aldı."
+  },
+  "kaynakca": {
+   "asetat": 11,
+   "kunye": 7,
+   "canli": "\"Bazı asetatların metni zayıf, uzun ya da yinelenmiş\" ailesinde asetat 11 (kaynakça) da sayıldı: yanlış pozitif."
+  },
+  "kalabalik": {
+   "asetat": [
+    3,
+    6,
+    10
+   ],
+   "canli": "Kurgu akış kontrolü: \"N. asetat kalabalık (4 madde)\"."
+  },
+  "atiflar": {
+   "3": "[1, 3] (üçüncü maddede)",
+   "4": "[2, 3]",
+   "5": "[1, 3, 6]",
+   "6": "[2]",
+   "7": "[7] (onarım sonrası)",
+   "8": "[3, 4]",
+   "9": "[2, 3, 7]",
+   "10": "[2, 3, 5]"
+  },
+  "canliDurum": {
+   "rozet": "HAZIR DEĞİL · 1 kritik bulgu METRIC_SCOPE_CHANGED",
+   "puan": 97,
+   "bulgu": {
+    "once": 16,
+    "sonra": 14
+   },
+   "iddia": "0 destekli · 0 kısmen · 0 doğrulanamadı · 0 çelişkili · 23 bakılmadı",
+   "kurguOzet": {
+    "iddia": 23,
+    "yanlisEtiket": 1,
+    "supheli": 3,
+    "rakam": 15,
+    "bulunamayan": 1,
+    "kaynak": 7,
+    "okunan": "4 sorguyla 7 web + 1 Wikipedia"
+   },
+   "teslimOncesi": [
+    "Asetat 3: metin düzeltildi",
+    "Asetat 10: metin düzeltildi",
+    "Asetat 3: yazı rengi okunur hâle geldi",
+    "Asetat 5: yazı rengi okunur hâle geldi",
+    "Asetat 6: yazı rengi okunur hâle geldi",
+    "Asetat 3: metin düzeltildi",
+    "Asetat 5: metin düzeltildi",
+    "Asetat 9: metin düzeltildi"
+   ],
+   "teslimOncesiNot": "İlk iki satır bir önceki (Rönesans) destenin listesiyle aynı; asetat 10'un notunda onarım izi yok. Aynı sekiz satır sonraki Medical destesinde de birebir göründü (liste desteler arasında sızıyor)."
+  },
+  "temsilEdilmeyen": [
+   "Canlı kaynak parçaları, prov bağları ve check sayaçları (yanıtta yok; sayılar beklenen.canliDurum.kurguOzet altında).",
+   "Asetat 5'in onarım öncesi ilk iki maddesi; asetat 7'nin onarım öncesi atıf kümesi; asetat 8'de hangi değerin şüpheli olduğu.",
+   "Unsplash fotoğrafları ve künyeleri (Andreas Gücklhorn, Chi Lok TSANG, Homa Appliances, American Public Power Association); asetat 10'a fotoğraf yerleşmedi.",
+   "LOW_CONTRAST onarımları (asetat 3, 5, 6) öncesi renkler; PDF'teki ayrık glifler."
+  ]
+ }
+}

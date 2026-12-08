@@ -130,7 +130,7 @@ const yeniSunucu = (secenek) => {
     return { data: q.tek ? rows[0] || null : rows, error: null };
   };
   const srv = http.createServer((req, res) => {
-    let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => {
+    let b = ''; req.setEncoding('utf8'); req.on('data', (c) => { b += c; }); req.on('end', () => {      /* #94-R1 T8/T10: parça (chunk) sınırı çok baytlı harfi bölünce ayrı ayrı çözülen yarılar U+FFFD oluyordu ("g��ndüz"): setEncoding sınırı birleştirir */
       res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Headers', '*');
       if (req.method === 'OPTIONS') { res.end(); return; }
       let q0 = null; try { q0 = JSON.parse(b); } catch (e) { /* aşağıda hata */ }

@@ -23,3 +23,7 @@ kids/ses/_deneme/
 # Acadex Kids: Kokoro Python ortamı (kids/ses/kokoro.js; ~3 GB, yayına gitmez)
 kids/ses/.kokoro/
 dist/
+
+# #94 yayın öncesi (08.12.2026): kökteki iç denetim/güvenlik raporları commit edilmez (repo herkese açık olabilir; Vercel/Pages yayınına da girmez).
+# Dosyalar yerelde kalır. Bkz. tests/vercel-kapsam.js Y bölümü.
+/ACADEX_*_RAPOR.md

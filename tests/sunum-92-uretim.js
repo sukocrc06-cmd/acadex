@@ -179,9 +179,13 @@ test('E4 sayfa bütçesi: doğrulamada boşalan asetatın yeri aynı destenin do
   const k0 = { devam: 0, tablo: 0 }, e = devamAc(kur(), 'en', k0, Math.max(0, nc - 3));      /* eski hesap: slides0.length */
   assert.equal(e.length, 3); assert.match(e[0].notes, /^Detail: a7; a8; a9\.$/, 'eski hesapta içerik nota gidiyordu'); assert.equal(k0.devamNota, 1);
 });
-test('E5 sürüm: istemci = sunucu = önbellek = 92; kaynak kalite sürümü 5', () => {
-  assert.equal(+(ink.match(/var ISTEMCI_SURUM = (\d+);/) || [])[1], 92); assert.equal(+(SRV.match(/const SUNUM_SURUM = (\d+);/) || [])[1], 92);
-  const h = read('dashboard.html'); assert.match(h, /acadex-ink\.js\?v=2026120692/); assert.match(h, /acadex-ink\.css\?v=2026120692/);
+test('E5 sürüm: istemci = sunucu = önbellek sürümü, ≥ 92; kaynak kalite sürümü 5', () => {
+  /* #93: sürüm her turda artar (bu satır sabit 92 arıyordu, #93'te sürüm 93 olunca kırılırdı; sunum-91-motor E1 aynı nedenle #92'de değişti).
+     Sözleşme gevşetilmedi: istemci = sunucu birebir eşit, ≥ 92 ve dashboard.html'de HEM betik HEM stil adresinin son iki hanesi aynı sürüm. */
+  const vi = +(ink.match(/var ISTEMCI_SURUM = (\d+);/) || [])[1], vs = +(SRV.match(/const SUNUM_SURUM = (\d+);/) || [])[1];
+  assert.ok(vi >= 92, 'sürüm ≥ 92'); assert.equal(vi, vs, 'istemci = sunucu');
+  const h = read('dashboard.html'), mj = h.match(/acadex-ink\.js\?v=(\d{8})(\d{2})"/), mc = h.match(/acadex-ink\.css\?v=(\d{8})(\d{2})"/);
+  assert.ok(mj && mc, 'betik ve stil adresi sürümlü'); assert.equal(+mj[2], vi, 'betik önbellek eki = sürüm'); assert.equal(+mc[2], vi, 'stil önbellek eki = sürüm'); assert.equal(mj[1], mc[1], 'betik ve stil aynı tarih damgası');
   assert.match(ink, /var KK_SURUM = 5;/);
 });
 
@@ -345,11 +349,13 @@ else (async () => {
   R.olcu = X.ic("(function () { var ekle = function (s) { deck.slides.push(s); yaziFit(s); return deck.slides.length - 1; }, o = {}, n0 = deck.slides.length;" +
     " var a = ekle(newSlide('table', '2035 Hedef Kapasite', [], { zorla: 1, data: { headers: ['Yıl', 'Hedef kurulu güç', 'Açıklama'], rows: [['2025', '20.000 MW', 'yerli panel üretimi artıyor'], ['2035', '52.900 MW', 'yeni üretim tesisleri devrede']] } }));" +
     " var b = ekle(newSlide('list', 'Depolama', ['Batarya depolama kapasitesi 7.500 MWh olarak planlanıyor', 'Pompaj depolamalı santrallerin kurulu gücü 1.200 MW'], { zorla: 1 }));" +
-    " var c = ekle(newSlide('list', 'Üretim', ['Güneşten elektrik üretimi 20.398 MW olarak gerçekleşti', 'Rüzgâr santrallerinin kurulu gücü 25.000 MWh seviyesine ulaştı'], { zorla: 1 }));" +
+    " var c = ekle(newSlide('list', 'Üretim', ['Güneşten elektrik üretimi 20.398 MW olarak gerçekleşti'], { zorla: 1 }));" +
+    " var c2 = ekle(newSlide('list', 'Rüzgâr', ['Rüzgâr santrallerinin kurulu gücü 25.000 MWh seviyesine ulaştı'], { zorla: 1 }));" +
     " var d2 = ekle(newSlide('list', 'Destek', ['Birim maliyet: kW başına 900 USD', 'Toplam destek paketi 1,2 milyar USD olarak açıklandı [2]'], { zorla: 1 }));" +
     " var e = ekle(newSlide('list', 'Bütçe', ['Birim maliyet: kW başına 900 USD', 'Toplam bütçe 4,5 milyon USD olarak hesaplandı'], { zorla: 1 }));" +
     " var L = qaListe(deck).bulgu, say = function (kod, i) { return L.filter(function (x) { return x.code === kod && x.slideIndex === i; }).length; };" +
     " o.tablo = say('METRIC_SCOPE_CHANGED', a); o.depo = say('METRIC_SCOPE_CHANGED', b); o.gercek = say('METRIC_SCOPE_CHANGED', c); o.neden = L.filter(function (x) { return x.code === 'METRIC_SCOPE_CHANGED' && x.slideIndex === c; }).map(function (x) { return x.why; });" +
+    " o.gercek2 = say('METRIC_SCOPE_CHANGED', c2); o.neden2 = L.filter(function (x) { return x.code === 'METRIC_SCOPE_CHANGED' && x.slideIndex === c2; }).map(function (x) { return x.why; });" +
     " o.aciklanan = say('CALCULATION_BASIS_MISSING', d2); o.turetilen = say('CALCULATION_BASIS_MISSING', e); deck.slides.splice(n0); return o; })()");
   `;
   await test('C8 Güneş (TR): öğretim düzenleri TR = EN (tanım çifti iki sütun, dört sonuç 2×2 tablo); gündem başlıklarla birebir', async () => {
@@ -361,7 +367,11 @@ else (async () => {
   });
   await test('C9 ölçüm kapsamı ve toplam: hedef kapasite tablosu ve depolama kapasitesi (MWh) işaretlenmez, gerçek MW/MWh hatası yakalanır; atıflı açıklanmış toplam hesap temeli istemez, dayanaksız türetilmiş toplam ister', async () => {
     const o = G.olcu; assert.equal(o.tablo, 0, 'hedef kapasite tablosu'); assert.equal(o.depo, 0, 'depolama kapasitesi enerji birimiyle yazılır');
-    assert.equal(o.gercek, 1, 'gerçek birim hatası: ' + JSON.stringify(o)); assert.ok(JSON.stringify(o.neden).includes('güç birimiyle') || JSON.stringify(o.neden).includes('enerji birimiyle'));
+    /* #93 §1 (F5): iki gerçek hata ayrı asetatta, her biri KENDİ gerekçesiyle sınanır. Önce ikisi tek asetattaydı ve "güç birimiyle YA DA enerji birimiyle"
+       kabul ediliyordu: bulgu asetat başına bir kez yazıldığı için yalnız "üretim … MW" görünüyor, çekimli "kurulu gücü … MWh" (eski /kurulu güç/
+       ç→c yumuşamasını kaçırıyordu) hiç yakalanmadığı hâlde test geçiyordu. Beklenti gevşetilmedi, sıkılaştırıldı. */
+    assert.equal(o.gercek, 1, 'gerçek birim hatası (üretim MW): ' + JSON.stringify(o)); assert.ok(JSON.stringify(o.neden).includes('güç birimiyle'), JSON.stringify(o.neden));
+    assert.equal(o.gercek2, 1, 'gerçek birim hatası (kurulu gücü MWh): ' + JSON.stringify(o)); assert.ok(JSON.stringify(o.neden2).includes('enerji birimiyle'), JSON.stringify(o.neden2));
     assert.equal(o.aciklanan, 0, 'açıklanmış bağımsız toplam'); assert.equal(o.turetilen, 1, 'dayanaksız toplam hâlâ sorulur');
   });
   summary();

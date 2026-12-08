@@ -35,7 +35,7 @@ const MIGB = read('supabase/migrations/20261128b_sunum_inceleme.sql');
 const { test, summary } = makeRunner();
 const SVB = (() => { const a = ink.indexOf('  /* ---- 12.3b sürümler'), b = ink.indexOf('  /* ---- pencere ---- */', a); return a > 0 && b > a ? ink.slice(a, b) : ''; })();
 const GUVENLIK = { istemciRolu: 0, iptalSonrasiErisim: 0, inceleyiciYazdi: 0, yorumMetniDegistirdi: 0, belirtecAcik: 0, sessizUzerineYazma: 0, kayitsizSurum: 0, modelCagrisi: 0, disAg: 0 };
-const MIG = ['20261128_sunum_marka_kiti.sql', '20261128b_sunum_inceleme.sql'];
+const MIG = ['20261128_sunum_marka_kiti.sql', '20261128b_sunum_inceleme.sql', '20261210_review_open_not_gizliligi.sql'];      /* #94-R1: göç zinciri; kayıt/paylaşım/sürüm/rol yolları yeni review_open ile de koşar (önce/sonra: sunum-94r1-gizlilik) */
 
 /* ---------- A: kaynak kuralları ---------- */
 test('A1 12.3b/c istemci: ağ/model yok, yalnız 5 RPC; rol istemciden gönderilmez; belirteç adres çubuğundan istekten önce silinir; günlükte yalnız kod', () => {

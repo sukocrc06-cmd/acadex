@@ -16,6 +16,10 @@
 /DEPLOY-*.md
 /Claude outputs/
 /Yeni Metin Belgesi.txt
+# #94 yayın öncesi (08.12.2026): kökteki SQL dosyaları ve ACADEX_* iç raporları/denetimleri
+/*.sql
+/finans/sql/
+/ACADEX_*
 
 # geliştirme yapılandırması ve araçlar
 /package.json
