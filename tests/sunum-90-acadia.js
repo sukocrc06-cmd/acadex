@@ -103,11 +103,12 @@ const fixture = (ad) => { const F = JSON.parse(read('tests/fixtures/sunum-90-' +
   return F; };
 const KANCA = "  window.__X = { ic: function (src) { return eval(src); } };\n";
 const SAR = `(function () {
-  var bul = function (L) { return L.map(function (x) { return { id: x.id, code: x.code, sev: x.severity, sid: x.slideIndex != null && deck.slides[x.slideIndex] ? deck.slides[x.slideIndex].id : null }; }); };
+  var bul = function (L) { return L.map(function (x) { return { id: x.id, code: x.code, sev: x.severity, sid: x.slideIndex != null && deck.slides[x.slideIndex] ? deck.slides[x.slideIndex].id : null, olc: ((x.sources || []).length && (x.sources || []).every(function (q) { return q === 'visual'; })) || /^[a-z0-9_]+$/.test(x.code) ? 1 : 0 }; }); };
   window.__bul = bul;
   var o1 = imOtoBasla; imOtoBasla = function (d) { window.__qa0 = bul(qaListe(d).bulgu); return o1(d); };
-  var o2 = imUygula; imUygula = function (P, d) { var r = o2(P, d); (window.__uy = window.__uy || []).push({ model: P.model.map(function (m) { return { id: m.x.id, red: m.red || null, P: !!m.P }; }),
+  var o2 = imUygula; imUygula = function (P, d) { var once0 = bul(qaListe(d).bulgu); var r = o2(P, d); (window.__uy = window.__uy || []).push({ once: once0, iz: { yap: r.izYap || [], dg: r.izDg || [] }, model: P.model.map(function (m) { return { id: m.x.id, red: m.red || null, P: !!m.P }; }),
     r: { yap: r.yapilan, geri: r.geriAlinan, cozulmedi: r.cozulmedi, kismi: r.kismi, dg: r.dogrulanamadi }, ozet: (function () { var m = /data-top="(\\d+)" data-coz="(\\d+)" data-onay="(\\d+)" data-veri="(\\d+)" data-kal="(\\d+)" data-bilgi="(\\d+)"/.exec(imOzet(P, r)); return m ? m.slice(1).map(Number) : null; })(), qa: bul(qaListe(d).bulgu) }); return r; };
+  var o6 = imPlan; imPlan = function (d, L, oto) { if (oto) window.__plan = (window.__plan || 0) + 1; return o6(d, L, oto); };      /* #93 §K7: otomatik geçişin planlamaya ulaştığının işareti (iş çıkmasa da) */
   var o5 = imHala; imHala = function (d, is, h0) { var r = o5(d, is, h0); if (h0 !== undefined) (window.__hala = window.__hala || []).push({ id: is.x.code + '@' + (is.sid || (is.T && is.T.slId) || ''), r: r }); return r; };
   return 1; })()`;
 const ELLE = `(function () { var P = imPlan(deck, qaListe(deck).bulgu, false); P.oto.forEach(function (p) { if (p.onay) p.secildi = true; });
@@ -130,7 +131,7 @@ const kos = (F, CEV, ink, ek) => new Promise((res, rej) => {
   await window.axSunumPlot({ topic: F.konu, n: F.n || 12 }); var wb = Qp('[data-pl-web]'); if (wb) wb.checked = true;
   if (F.dil === 'en') { var ls = Qp('input[name=pl-lang][value=en]'); if (ls) { ls.checked = true; ls.dispatchEvent(new Event('change', { bubbles: true })); } }
   Qp('[data-pl-go]').click(); await bekle(1500); var ok = Qp('[data-pl-ok]'); if (ok) ok.click(); await bekle(4000); await dur(3000); await bekle(3000);
-  R.qa0 = window.__qa0 || null; R.oto = (window.__uy || []).slice(); window.__uy = []; R.qa1 = X.ic('__bul(qaListe(deck).bulgu)'); R.metin1 = X.ic(${JSON.stringify(METIN)}); R.hala1 = (window.__hala || []).slice(); window.__hala = [];
+  R.qa0 = window.__qa0 || null; R.oto = (window.__uy || []).slice(); window.__uy = []; R.plan = window.__plan || 0; R.gidOto = GID.length; R.qa1 = X.ic('__bul(qaListe(deck).bulgu)'); R.metin1 = X.ic(${JSON.stringify(METIN)}); R.hala1 = (window.__hala || []).slice(); window.__hala = [];
   R.elleDurum = await X.ic(${JSON.stringify(ELLE)}); R.elle = (window.__uy || []).slice(); R.hala2 = window.__hala || [];
   R.qa2 = X.ic('__bul(qaListe(deck).bulgu)'); R.metin2 = X.ic(${JSON.stringify(METIN)}); R.GID = GID;
   ${ek || ''}`;
@@ -161,9 +162,17 @@ else {
     test('B1 ' + ad + ': otomatik onarım yeni destede ÇALIŞIR (fotoğraf yerleşimi kullanıcı düzenlemesi sayılmaz) ve yeni uyarı doğurmaz', async () => {
       const R = SONUC[ad] = await uctan(ad);
       assert.ok(R.qa0 && uyari(R.qa0).length >= 3, 'fixture uyarı üretmeli: ' + JSON.stringify(R.qa0));
-      assert.equal(R.oto.length, 1, 'otomatik geçiş bir kez koşar: ' + R.oto.length);
-      assert.ok(R.oto[0].r.yap.length + R.oto[0].r.cozulmedi >= 3, JSON.stringify(R.oto[0].r));
-      assert.ok(R.sv.is >= 3 && R.sv.kabul === R.sv.is, 'sunucu önerileri: ' + JSON.stringify(R.sv));      /* #92 §8: Rönesans düzeneğinde 4 işten biri rahat sığan (yazısı küçülmemiş, ≤28 sözcük) uzun maddeydi; artık bulgu değil, modele gitmez (ölçüldü: kural kapalıyken 4, açıkken 3) */
+      /* #93 §K7 (bilinçli davranış değişikliği, beklenti güncellendi): doğrulanmamış sayı otomatik akışta artık modele GİTMEZ (kanıtsız sayıda kabul edilir
+         tek model önerisi sayıyı çıkarmaktır ve onay ister; temkin etiketi düzeltme değildir, sunucu 'etkisiz' diye reddeder). Rönesans düzeneğinde
+         otomatik geçişin bütün işleri UNVERIFIED_NUMBERS idi: geçiş yine planlamaya ULAŞIR (R.plan; fotoğraf yerleşimi kullanıcı düzenlemesi
+         sayılmaz, B5 bunu mutasyonla sınar) ama uygulanacak iş ve model isteği yoktur. Medical'da uzun madde işleri sürer: geçiş bir kez uygular.
+         Önceki beklenti: iki düzenekte de oto.length 1, yap + cozulmedi ≥ 3, sunucu her öneriyi kabul eder. */
+      assert.ok(R.plan >= 1, 'otomatik geçiş planlamaya ulaşır: ' + R.plan);
+      if (ad === 'ronesans') { assert.equal(R.oto.length, 0, 'yalnız doğrulanmamış sayı: otomatik uygulanacak iş yok: ' + R.oto.length); assert.equal(R.gidOto, 0, 'otomatik geçiş doğrulanmamış sayı için model isteği göndermez'); }
+      else { assert.equal(R.oto.length, 1, 'otomatik geçiş bir kez koşar: ' + R.oto.length); assert.ok(R.oto[0].r.yap.length + R.oto[0].r.cozulmedi >= 3, JSON.stringify(R.oto[0].r));
+        assert.ok(R.oto[0].model.every((m) => !/^UNVERIFIED_NUMBERS@/.test(m.id)), 'otomatik geçişte doğrulanmamış sayı işi yok'); }
+      const CEV = ONB[ad], red = Object.keys(CEV).filter((k) => !CEV[k].oneri);      /* #92 §8: Rönesans düzeneğinde 4 işten biri rahat sığan (yazısı küçülmemiş, ≤28 sözcük) uzun maddeydi; artık bulgu değil, modele gitmez (ölçüldü: kural kapalıyken 4, açıkken 3) */
+      assert.ok(R.sv.is >= 3 && red.every((k) => k.startsWith('UNVERIFIED_NUMBERS|') && CEV[k].hata === 'etkisiz') && R.sv.kabul === R.sv.is - red.length, 'sunucu yalnız temkin etiketi önerilerini reddeder: ' + JSON.stringify(R.sv) + ' ' + JSON.stringify(red.map((k) => CEV[k].hata)));
       const k0 = new Set(uyari(R.qa0).map(anah)), k1 = uyari(R.qa1).map(anah);
       assert.ok(k1.length <= k0.size, 'uyarılar artmamalı');
       assert.deepEqual(k1.filter((k) => k.startsWith('UNVERIFIED_NUMBERS@')).sort(),
@@ -175,7 +184,14 @@ else {
       const yok = (L, id) => !L.some((x) => anah(x) === id);
       R.hala1.filter((h) => h.r === false).forEach((h) => assert.ok(yok(R.qa1, h.id), 'çözüldü denen bulgu duruyor: ' + h.id));
       R.hala1.filter((h) => h.r === 'kismi').forEach((h) => assert.ok(!yok(R.qa1, h.id), 'kısmi denen bulgu kalkmış: ' + h.id));
-      R.oto.concat(R.elle).forEach((u) => { const coz = u.ozet[1], cozH = u.r.yap.length - u.r.dg - u.r.kismi; assert.equal(coz, cozH, JSON.stringify(u.r)); });
+      /* #93 §B6 (bilerek değişti): beklenen "çözüldü" = uygulanan iş sayısı − doğrulanamayan − kısmi idi (plan anı aritmetiği). O sayım iki yerde listeden
+         ayrılıyordu: boş konuşmacı notu yazma işi (bulgu değil) "çözüldü" sayılıyor, başka işin yan etkisiyle kalkan bulgu ise sayılmıyordu. Artık sonuç
+         kartı uygulamadan SONRAKİ denetim listesinden sayar; test aynı sayıyı önce/sonra listesinden bağımsız hesaplar: çözüldü = önce listede olup
+         sonra olmayan bulgu (kod@asetat kimliği), doğrulanamayan işin bulgusu ve işi uygulanmadan ölçümü eskiyen bulgu (görsel denetim / puan) hariç.
+         Üstteki iki satır (imHala "çözüldü" ↔ bulgu kalktı, "kısmi" ↔ bulgu duruyor) aynen durur. */
+      R.oto.concat(R.elle).forEach((u) => { const coz = u.ozet[1], k = (x) => x.code + '@' + (x.sid == null ? 'd' : x.sid), sonra = new Set(u.qa.map(k)), dg = new Set(u.iz.dg), yap = new Set(u.iz.yap);
+        const cozH = u.once.filter((x) => !sonra.has(k(x)) && !dg.has(k(x)) && (!x.olc || yap.has(k(x)))).length;
+        assert.equal(coz, cozH, JSON.stringify(u.r)); assert.ok(coz <= u.once.length); });
       const el = R.elle[0]; assert.ok(el && el.ozet, 'elle geçiş');
       assert.ok(el.ozet[5] >= 1 || ad === 'ronesans', 'kaynak niteliği bilgi notları "elle düzeltilmeli" sayılmaz: ' + JSON.stringify(el.ozet));
     });
@@ -188,12 +204,17 @@ else {
   }
   test('B4 medical: Acadia temkin etiketini kanıt onarımı olarak uygulamaz', async () => {
     const R = SONUC.medical; assert.ok(R, 'B1 koşmadı');
-    assert.ok(R.oto[0].r.cozulmedi > 0, JSON.stringify(R.oto[0].r));
+    /* #93 §K7 (beklenti güncellendi): önce etiket uygulanıp imHala ile geri alınıyordu (cozulmedi > 0). Artık öneri desteye hiç ulaşmaz: gerçek sunucu
+       doğrulayıcısı (onDogrula) temkin etiketli öneriyi 'etkisiz' diye reddeder; elle geçişte de iş "red"dir. Kural aynı, daha erken uygulanır. */
+    const CEV = ONB.medical, et = Object.keys(CEV).filter((k) => k.startsWith('UNVERIFIED_NUMBERS|') && CEV[k].hata === 'etkisiz');
+    assert.ok(et.length > 0, 'sunucu temkin etiketini reddetti: ' + JSON.stringify(Object.keys(CEV).map((k) => CEV[k].hata || 'ok')));
+    assert.ok(R.elle[0].model.filter((m) => /^UNVERIFIED_NUMBERS@/.test(m.id)).every((m) => m.red && !m.P), JSON.stringify(R.elle[0].model));
     assert.ok(R.metin1.every((s) => s.els.every((e) => !TEMKIN.test(e.text))));
+    assert.ok(R.metin2.every((s) => s.els.every((e) => !TEMKIN.test(e.text))), 'elle geçiş de etiket yazmaz');
   });
   test('B5 mutasyon: fotoğraf yerleşimi sistem adımı sayılmazsa otomatik onarım hiç koşmaz (kök neden 1)', async () => {
     const m = degis(INK, " if (typeof imSistem === 'function') imSistem(deck);", '');
-    const R = await uctan('ronesans', m); assert.equal(R.oto.length, 0, 'mutasyon etkisiz');
+    const R = await uctan('ronesans', m); assert.equal(R.oto.length, 0, 'mutasyon etkisiz'); assert.equal(R.plan, 0, 'mutasyon etkisiz: otomatik geçiş planlamaya ulaştı');      /* #93 §K7: B1 ronesans artık R.plan ≥ 1 ister; mutasyonda 0 */
   });
   /* #90 denetim (06.12): kök neden 5'in düzeltmesi (imSigdir: temkin ekinin doğurduğu taşmayı puntoyla sığdırma) davranışla korunur; kutu, özgün metin sığar,
      ekli metin onarılabilir biçimde taşar olacak kadar daraltılır (gerçek Chrome yerleşimi) */

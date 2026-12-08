@@ -42,3 +42,11 @@
 /package-lock.json  /  302
 /package.json  /  302
 /vercel.json  /  302
+# #94 yayın öncesi (08.12.2026): kökteki SQL ve iç denetim raporları (raporlar .gitignore'da; derleme ayarı unutulsa da kapalı)
+/ACADEX_STAT_01_ISTAT2026_EXPIRY_SQL.sql  /  302
+/finans/sql/*  /  302
+/ACADEX_STAT_01_LIVE_SCHEMA_READONLY_CHECK.sql  /  302
+/ACADEX_93_RAPOR.md  /  302
+/ACADEX_94_RAPOR.md  /  302
+/ACADEX_94_R1_RAPOR.md  /  302
+/ACADEX_94_DEPLOY_RAPOR.md  /  302

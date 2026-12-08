@@ -154,7 +154,9 @@ test('A9 (#88-T §5) görselli asetat metni: uzun TEK CÜMLELİ madde güvenli y
   const tzKisa = new Function(ink.slice(i, j) + ';return tzKisa;')();
   const EN = 'Universal population-based screening involves testing all individuals in a specified category, such as children entering school or newly arriving refugees.';
   const k1 = tzKisa(['Short line.', EN]); assert.ok(k1, 'EN tek cümle kısalır');
-  assert.equal(k1.b[1], 'Universal population-based screening involves testing all individuals in a specified category.'); assert.equal(k1.ek[0], 'such as children entering school or newly arriving refugees.');
+  assert.equal(k1.b[1], 'Universal population-based screening involves testing all individuals in a specified category.'); /* #93 §5 (bilinçli beklenti değişikliği): nota giden parça okunur bir cümle olmalı. "such as …" bağımlı kuyruktur, tek başına cümle değil (canlı v92 Medical 4:
+     "Detail: Sensitivity definition: representing the true positive rate…"); bağımlı kuyrukta nota maddenin TAMAMI yazılır. Ekrandaki kısaltma (k1.b[1]) aynı. */
+  assert.equal(k1.ek[0], EN);
   const TRc = 'Rönesans döneminde Floransa sanatın ve bilimin merkezi oldu; Medici ailesinin himayesi altında ressamlar, heykeltıraşlar ve mimarlar kenti dönüştürdü.';
   const k2 = tzKisa([TRc]); assert.equal(k2.b[0], 'Rönesans döneminde Floransa sanatın ve bilimin merkezi oldu.'); assert.match(k2.ek[0], /^Medici ailesinin himayesi/);
   const DAR = 'Low-dose CT screening is recommended for adults with a heavy smoking history, but only if they currently smoke or have quit within the past years.';
@@ -215,13 +217,19 @@ else {
     const y = r.yediYer.find((x) => /kalabalık/.test(x.msg)); assert.equal(y.fix, 'split'); assert.equal(y.btn, 'ikiye böl (5 sayfa)');
   });
   test('C3 Acadia gerçek bulgulara bağlanır: yoğun "Terim: açıklama" → kısalt+not, olmayan grafiğe gönderme → yeniden ifade, yanlış atıf → kanıtlı numara (onay), boş not → koç notu; uygula → yeniden denetim, tek geri al', async () => {
-    const D = { id: 'da', title: 'Urban Heat Islands', lang: 'en', cur: 0, kaynaklar: [], slides: [{ id: 'k', lay: 'cover', notes: '', els: [H('k', 'Urban Heat Islands')] },
+    /* #93 §K5 (bilinçli davranış değişikliği, beklenti güncellendi): atıf artık yalnız sayının geçtiği kaynağa taşınmaz; hedef kaynak satırı #50 ölçüsüyle
+       (idKarar + bağlam) desteklemeli. Düzenekte kaynak kaydı HİÇ yoktu (kaynaklar: []), yani taşıma çıplak sayı eşleşmesiydi; öyle bir bulgu artık "elle"dir.
+       Düzeneğe gerçek kayıt eklendi: [1] ve [3] satırı aynı bağlamla veriyor (iki aday → iş yine ONAY ister; tek ve tam örtüşen aday olsaydı onaysızdı,
+       bkz. tests/sunum-93-kanit.js A07), [2] başka bir konudan söz ediyor. Önceki beklenti: ekle ['1'], sonuç "night [1].". */
+    const kyH = new Function(ink.match(/  var kyHash = function[^\n]+/)[0] + ';return kyHash;')();
+    const kyn = (n, m) => { const sid = 'w' + kyH('https://ornek.org/' + n); return { sid, n, tur: 'web', url: 'https://ornek.org/' + n, baslik: 'Source ' + n, site: 'ornek.org', tarih: '2024', erisim: '2026', apa: 'APA ' + n, ref: null, kalite: { guvenilir: null, sendika: null }, parca: [{ pid: 'p' + kyH(sid + '|' + m), metin: m, yer: null, tur: 'pasaj' }] }; };
+    const D = { id: 'da', title: 'Urban Heat Islands', lang: 'en', cur: 0, kaynaklar: [kyn(1, 'Cities stay about 2 to 5 degrees warmer at night.'), kyn(2, 'Tree cover lowers surface temperature during summer afternoons.'), kyn(3, 'Cities stay about 2 to 5 degrees warmer at night.')], slides: [{ id: 'k', lay: 'cover', notes: '', els: [H('k', 'Urban Heat Islands')] },
       L('a1', 'Causes of urban heat', UZUN.slice(0, 3).map((x, i) => i === 0 ? x + ' [1]' : x)),
       L('a2', 'Prevalence and predictive value', ['Positive predictive value rises with prevalence.', 'In low-prevalence screening most positives are false.'], { notes: 'This chart demonstrates how predictive value scales with prevalence.' }),
       L('a3', 'Night-time heat', ['Cities stay about 2 to 5 degrees warmer at night [2].'], { notes: '' }),
       { id: 'son', lay: 'end', notes: '', els: [H('son', 'Thank you')] }] };
     const X = (code, i, el, fix) => ({ id: code + '@' + (i + 1), code, severity: 'warning', slideIndex: i, els: el ? [el] : [], why: [], sources: ['content'], fix: fix || null });
-    const Lb = [X('LONG_BULLETS', 1, 'a1u'), X('VISUAL_REFERENCE_MISSING', 2, null), X('CITATION_MISMATCH', 3, 'a3u', { sat: 'Cities stay about 2 to 5 degrees warmer at night [2].', cik: ['2'], ekle: ['1'] })];
+    const Lb = [X('LONG_BULLETS', 1, 'a1u'), X('VISUAL_REFERENCE_MISSING', 2, null), X('CITATION_MISMATCH', 3, 'a3u', { sat: 'Cities stay about 2 to 5 degrees warmer at night [2].', cik: ['2'], ekle: ['1', '3'] })];
     const r = await ac(`var o = {}; Y.yukle(${JSON.stringify(D)}); await Y.hz(); await bekle(400); var u0 = Y.durum().undo; o.p = Y.plan(${JSON.stringify(Lb)}); o.u1 = Y.uygula(false); o.d1 = Y.durum(); o.p2 = Y.plan(${JSON.stringify(Lb.slice(2))}); o.u2 = Y.uygula(true); o.d2 = Y.durum(); o.u0 = u0; Y.geri(); o.d3 = Y.durum(); return o;`);
     assert.deepEqual(r.p.elle, [], 'bağlanmayan bulgu: ' + r.p.elle.join(','));
     ['kisa', 'gorref', 'atifduz*'].forEach((t) => assert.ok(r.p.oto.includes(t), t + ' yok: ' + r.p.oto.join(',')));
@@ -231,7 +239,7 @@ else {
     assert.match(r.d1.notes[1], /Detail: Concept definition: built surfaces absorb and re-emit the heat of the day\./);
     assert.match(r.d1.notes[2], /^This slide demonstrates how predictive value scales/); assert.ok(r.d1.notes[3].length > 20, 'boş nota koç notu');
     assert.ok(r.u1.yap.length >= 3 && r.u1.undo === r.u0 + 1, 'tek geri al adımı: ' + JSON.stringify(r.u1));
-    assert.match(r.d2.txt[3], /night \[1\]\./, 'atıf sayıyı içeren kaynağa'); assert.equal(r.d3.j, r.d1.j, 'geri al yalnız son adımı geri alır');
+    assert.match(r.d2.txt[3], /night \[1, 3\]\./, 'atıf satırı destekleyen kaynaklara'); assert.equal(r.d3.j, r.d1.j, 'geri al yalnız son adımı geri alır');
   });
   test('C5 dinamik görsel politikası: veri ağırlıklı deste az fotoğraf (yalnız varlık), görsel ağırlıklı deste daha çok; sayısal asetat fotoğraf adayı değil; şerit ölçüsü aynı', async () => {
     const im = (q, e) => ({ q: q || '', entity: e || '' });

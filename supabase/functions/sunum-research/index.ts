@@ -38,7 +38,7 @@ const J = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status
 type Src = { id: number; title: string; url: string; site: string; date: string; text: string; snippet: string };
 
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
-const SUNUM_SURUM = 92;
+const SUNUM_SURUM = 94;
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 /* #91 §4: sahte tablo = iki sütun, ilk sütun 1..n sıra numarası, başlığı "#"/"No"/"Sıra"/boş */
 const SAHTE_BAS = /^(#|no\.?|nr\.?|sıra|sira|sıra no|order)$/i;
@@ -68,6 +68,14 @@ const artistOf = (h: string): string => {
   if (n > 1 && n % 2 === 0 && w.slice(0, n / 2).join(" ") === w.slice(n / 2).join(" ")) a = w.slice(0, n / 2).join(" ");
   return /^(?:unknown(?: author| artist)?|author unknown|anonymous|bilinmiyor)$/i.test(a) ? "" : a.slice(0, 60);
 };
+/* #93 kalan: Commons künyesinde 2B eser (tablo/fresk/çizim/gravür) mi? PD-Art dosyada "Artist" ressamdır, fotoğrafçı değil (canlı v93 Rönesans
+   "Fotoğraf: Sandro Botticelli", "Fotoğraf: Leonardo da Vinci"). Yalnız dosyanın kendi künyesinden: lisans kamu malı VE (kategori adında 2B eser
+   türü ya da PD-Art YA DA 1839 öncesi yapım yılı; fotoğraf 1839'dan önce yoktur). Heykel/bina fotoğrafı (3B; fotoğrafçının hakkı) ve CC lisanslı
+   fotoğraf eser sayılmaz. Ad ve lisans aynı alanlardan gelir, uydurma yok; istemci credText yalnız öneki "Eser:"/"Artwork:" yapar. */
+const ESER_KAT = /(?:^|[|,;(\s])(?:paintings?|frescos?|frescoes|murals?|drawings?|engravings?|etchings?|woodcuts?|lithographs?|illuminated manuscripts?|miniatures? \(paintings?\)|altarpieces?|google art project|pd-art)(?![\p{L}])/iu;
+const ESER_PD = /^(?:public domain|pd(?:[-\s]|$))/i;
+const eserMi = (m: any): boolean => { if (!m || !ESER_PD.test(stripTags(m.LicenseShortName?.value || ""))) return false;
+  if (ESER_KAT.test(stripTags(m.Categories?.value || ""))) return true; return /(?:^|[^\d])(1[0-7]\d\d|18[0-2]\d|183[0-8])(?!\d)/.test(stripTags(m.DateTimeOriginal?.value || "")); };
 
 // ---------- Wikipedia: anahtarsız kaynak ----------
 type Wiki = { title: string; url: string; text: string; date: string; lang: string };
@@ -91,7 +99,7 @@ async function wikiPages(lang: string, q: string, n: number): Promise<Wiki[]> {
 }
 
 // ---------- görsel kaynakları ----------
-type Photo = { id: string; alt: string; w: number; h: number; thumb: string; large: string; photographer: string; photographer_url?: string; page: string; source: string; source_url: string; track?: string; license?: string; license_url?: string; title?: string; desc?: string; skor?: number };
+type Photo = { id: string; alt: string; w: number; h: number; thumb: string; large: string; photographer: string; photographer_url?: string; page: string; source: string; source_url: string; track?: string; license?: string; license_url?: string; title?: string; desc?: string; skor?: number; eser?: boolean };
 const UTM = "utm_source=acadex&utm_medium=referral";
 const mapUnsplash = (p: any, q: string): Photo => ({
   id: String(p.id), alt: p.alt_description || p.description || q, w: p.width, h: p.height,
@@ -141,7 +149,7 @@ async function commonsSearch(q: string, per: number): Promise<Photo[]> {
     out.push({ id: "c" + pg.pageid, alt: desc || q, w: ii.thumbwidth || ii.width, h: ii.thumbheight || ii.height,
       thumb: ii.thumburl || ii.url, large: ii.thumburl || ii.url, photographer: artistOf(meta.Artist?.value || ""), page: ii.descriptionurl || "",
       source: "Wikimedia Commons", source_url: "https://commons.wikimedia.org", license: stripTags(meta.LicenseShortName?.value || ""), license_url: stripTags(meta.LicenseUrl?.value || ""),
-      title: dosyaAdi(String(pg.title || "")), desc });
+      title: dosyaAdi(String(pg.title || "")), desc, eser: eserMi(meta) || undefined });      /* #93 kalan: eser künyesi */
   }
   return out;
 }
@@ -152,14 +160,14 @@ const wikiNotPhoto = (file: string, src: string): boolean => /\.svg/i.test(file 
 const dosyaAdi = (t: string): string => String(t || "").replace(/^(?:File|Dosya):/i, "").replace(/\.[a-z0-9]{2,5}$/i, "").replace(/_/g, " ").trim();
 /* Madde görselinin yazarı ve lisansı (Phase 2): pilicense=free yalnız özgür olduğunu söyler; CC BY / BY-SA yazar ve lisans
    adı ister. Dosyanın kendi künyesi okunur; okunamazsa boş kalır (uydurulmaz). */
-async function dosyaBilgi(file: string): Promise<{ yazar: string; lisans: string; lisansUrl: string }> {
+async function dosyaBilgi(file: string): Promise<{ yazar: string; lisans: string; lisansUrl: string; eser: boolean }> {
   for (const host of ["commons.wikimedia.org", "en.wikipedia.org"]) {
     const r = await tfetch(`https://${host}/w/api.php?format=json&origin=*&action=query&prop=imageinfo&iiprop=extmetadata&titles=${encodeURIComponent("File:" + file)}`, { headers: UA }, 5000);
     const j: any = r && r.ok ? await r.json().catch(() => null) : null;
     const m: any = (Object.values(j?.query?.pages || {})[0] as any)?.imageinfo?.[0]?.extmetadata;
-    if (m) return { yazar: artistOf(m.Artist?.value || ""), lisans: stripTags(m.LicenseShortName?.value || ""), lisansUrl: stripTags(m.LicenseUrl?.value || "") };
+    if (m) return { yazar: artistOf(m.Artist?.value || ""), lisans: stripTags(m.LicenseShortName?.value || ""), lisansUrl: stripTags(m.LicenseUrl?.value || ""), eser: eserMi(m) };      /* #93 kalan */
   }
-  return { yazar: "", lisans: "", lisansUrl: "" };
+  return { yazar: "", lisans: "", lisansUrl: "", eser: false };
 }
 async function wikiImage(entity: string): Promise<Photo | null> {
   for (const lang of ["en", "tr"]) {
@@ -178,10 +186,10 @@ async function wikiImage(entity: string): Promise<Photo | null> {
     const th = pg?.thumbnail; if (!th?.source || (th.width || 0) < 420) continue;
     // Ülke/kurum maddelerinin baş görseli çoğu kez bayrak, arma ya da haritadır (SVG): fotoğraf değil, kapakta kırpılıp biçimsiz durur.
     if (wikiNotPhoto(String(pg.pageimage || ""), String(th.source))) continue;
-    const kb = pg.pageimage ? await dosyaBilgi(String(pg.pageimage)) : { yazar: "", lisans: "", lisansUrl: "" };
+    const kb = pg.pageimage ? await dosyaBilgi(String(pg.pageimage)) : { yazar: "", lisans: "", lisansUrl: "", eser: false };
     return { id: "w" + pg.pageid, alt: String(pg.title || entity), w: th.width, h: th.height, thumb: th.source, large: th.source, photographer: kb.yazar,
       page: pg.pageimage ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(pg.pageimage)}` : String(pg.fullurl || ""), source: "Wikimedia Commons", source_url: "https://commons.wikimedia.org",
-      license: kb.lisans, license_url: kb.lisansUrl, title: String(pg.title || entity), skor };
+      license: kb.lisans, license_url: kb.lisansUrl, eser: kb.eser || undefined, title: String(pg.title || entity), skor };      /* #93 kalan: eser künyesi */
   }
   return null;
 }
@@ -725,6 +733,41 @@ const UY_NICEL = /(?:^|[^\p{L}])(?:oran|değer|tutar|miktar|sayı|rakam|süre(?!
 const UY_BETIM = /zaman çizelge|kronoloji|süreç|süreci|aşama|adım|evre|basamak|yol harita|takvim|uygulama plan|eylem plan|öneri|tavsiye|ipuç|strateji|yapılacak|kontrol listesi|rehber|özet|gündem|timeline|chronolog|process|stages?\b|steps?\b|phases?\b|roadmap|milestone|schedule|recommend|tips?\b|strateg|checklist|guide|how to|summary|agenda/iu;
 const UY_HUKUM_TR = /\p{L}{2,}(?:[ıiuü]yor|[ıiuü]r|[ae]r|m[ae]z|d[ıiuü]r|t[ıiuü]r|[dt][ıiuü]|m[ıiuü]ş|[ae]c[ae]k)$/u;
 const UY_HUKUM_EN = /(?:^|[^\p{L}])(?:is|are|was|were|has|have|had|can|cannot|will|does|do|did|pumps?|produces?|contains?|consists?)(?![\p{L}])/iu;
+/* #93 §K2 OLGU DEĞİL (NOT_APPLICABLE): soru, bölüm etiketi ("Özet", "Key takeaways", kısa "Etiket:" satırı), yol haritası/geçiş/özet çerçevesi
+   ("Şimdi … inceleyelim", "Bu bölümde … ele alınmaktadır", "Next, we will look at …", "This section covers …") ve AÇIKÇA işaretli görüş ("bence", "in our view")
+   doğrulanacak olgu taşımaz: anlam denetimi "kaynakta yok" dese de uyarı yazılmaz, "doğrulanmamış" bulgusu çıkmaz. Yalnız SAYISIZ satır (rakam varsa hep iddia);
+   çerçeve tek ve kısa cümledir (≤16 sözcük) ve sunum fiiliyle biter/başlar. Sayısız yalın olgu ("Giotto yaşamdan çizim tekniğini yeniden başlattı.",
+   "A sensitive test is usually positive when disease is present.") iddia KALIR; gerekçe çelişki söylüyorsa (UY_CELISKI) çerçeve de iddia kalır.
+   Canlı v92 Rönesans 8: sayısız satır "doğrulanmamış" + "Sarı sayıları kaynakla karşılaştır" diye gösterildi.
+   İstemci kopyası js/acadex-ink.js → UY_NA_* + uyOlguDegil: biri değişirse öteki de (tests/sunum-93-kanit.js A01-K). */
+const UY_NA_ETIKET = /^(?:gündem|içindekiler|özet|özetle|kısaca|kısacası|sonuç|sonuçlar|sonuç olarak|giriş|kapanış|genel bakış|temel çıkarımlar|ana çıkarımlar|ana fikirler|öne çıkanlar|neler öğrendik|sonraki adımlar|kaynaklar|kaynakça|sorular|soru ve cevap|teşekkürler|agenda|outline|contents|overview|introduction|summary|in summary|in short|conclusions?|in conclusion|key takeaways|takeaways|key points|recap|next steps|references|sources|questions|q ?& ?a|thank you|thanks)[\s.!:…]*$/u;
+const UY_NA_GORUS = /(?:^|[^\p{L}])(?:bence|bizce|bana göre|bize göre|kanımca|kanaatimce|fikrimce|görüşümce|görüşümüzce|bana kalırsa|i think|i believe|we think|we believe|in my opinion|in our opinion|in my view|in our view|from my perspective|from our perspective|personally(?=\s*,))(?![\p{L}])/u;      /* #93 kalan-2 (RB-03): "personally" yalnız virgülle görüş işaretidir (istemciyle birebir) */
+const UY_NA_YOL_TR = /(?:^|[^\p{L}])(?:(?:incele|ele al|bak|özetle|tartış|değerlendir|karşılaştır|açıkla|tanı|tanıt|geç|başla|odaklan|değin|öğren|keşfed|sırala|gözden geçir|gör)(?:y?[ae]c[ae]ğ[ıi]z|y?[ae]l[ıi]m)|(?:ele al|bak|geç|tartış|değerlendir|karşılaştır|odaklan|değin|gözden geçir)[ıiuü]yoruz|(?:incele|ele al|özetle|tartış|değerlendir|karşılaştır|gözden geçir|değin)[dt][ıiuü]k)[.!…]*$/u;
+const UY_NA_BU_TR = /^bu (?:bölüm|sunum|asetat|slayt|kısım)\p{L}*(?![\p{L}])[^.!?]*?(?:ele al[ıi]n(?:maktad[ıi]r|acakt[ıi]r|[ıi]r|[ıi]yor|acak)|incelen(?:mektedir|ecektir|ir|iyor|ecek)|özetlen(?:mektedir|ecektir|ir|iyor|ecek)|sunul(?:maktad[ıi]r|acakt[ıi]r|ur|uyor|acak)|karşılaştır[ıi]l(?:maktad[ıi]r|acakt[ıi]r|[ıi]r|[ıi]yor|acak)|tanıtıl(?:maktad[ıi]r|acakt[ıi]r|[ıi]r|[ıi]yor|acak)|ele al[ıi]r|inceler|özetler|sunar|tanıtır|karşılaştırır)[.!…]*$/u;
+const UY_NA_YOL_EN = /^(?:(?:in this (?:section|part|slide|presentation|talk|deck|chapter|lecture)|next|now|first|then|finally|lastly|to (?:begin|start|conclude|summari[sz]e|sum up|recap|wrap up))[, ]+)?(?:(?:we (?:will|shall|are going to)|we['’]ll|let['’]s|let us)(?: now| next| then| first| also| briefly)* (?:look|examine|explore|discuss|review|cover|turn|see|compare|summari[sz]e|outline|walk|move|consider|introduce|go|begin|start|focus|recap|dive|dig|jump|wrap|kick|get started|take a(?: closer| quick| brief| deeper)? look)|we(?: have|['’]ve)(?: now| just| already)* (?:looked at|examined|explored|discussed|reviewed|covered|compared|summari[sz]ed|outlined|introduced))(?![\p{L}])/u;      /* #93 kalan-2 (RB-03): dive/dig/jump/wrap/kick/get started/take a look (istemciyle birebir) */
+const UY_NA_BU_EN = /^(?:this|the (?:next|following|previous)) (?:section|part|slide|presentation|talk|deck|chapter|lecture) (?:covers|presents|outlines|introduces|summari[sz]es|reviews|describes|looks at|examines|compares|explores|discusses|turns to)(?![\p{L}])/u;
+const UY_NA_TUMCE = /(?:^|[^\p{L}])that(?![\p{L}])|(?:^|[^\p{L}])(?:how|why|whether|what|which)\s+(?!to(?![\p{L}]))\p{L}|[dt][ıiuü]ğ[ıiuü]n|[dt][ıiuü]ğ[ıiuü](?![\p{L}])|[ae]c[ae]ğ[ıi](?:n[ıiae]|nd[ae]n?)?(?![\p{L}])/u;      /* tümleç yan cümlesi ("… olduğunu görelim", "we will see that …") olgu taşır: çerçeve sayılmaz; #93 kalan (R1-04): EN how/why/whether/what/which yan cümlesi de olgu taşır; "how to …" eylem çerçevesidir (istemciyle birebir) */
+const UY_NA_DEGER = /(?:^|[^\p{L}])(?:daha|iyi|kötü|önemli|gerekli|gerekir|lazım|faydalı|yararlı|kullanışlı|anlaşılır|uygun|mantıklı|ilginç|güzel|zor|kolay|hata|hataydı|hatadır|yanlış|başarılı|başarısız|değerli|\p{L}+m[ae]l[ıi](?:d[ıi]r)?(?=[\s.!…"”’)]*$)|better|best|worse|worst|good|bad|important|useful|helpful|should|ought|must|easier|harder|clearer|simpler|interesting|valuable|worthwhile|preferable|recommended|mistake|wrong|wise|unwise|crucial|essential|successful|failure|fascinating|exciting|remarkable|matters|deserves|heyecan verici|dikkat çekici|ilgi çekici|etkileyici)(?![\p{L}])/u;      /* #93 kalan (R1-04): istemci UY_NA_DEGER ile birebir (-malı yalnız cümle sonunda); #93 kalan-2 (RB-03): fascinating/matters/deserves/heyecan verici/dikkat çekici … */
+const UY_NA_NICEL = /(?:^|[^\p{L}])(?:yüzde|percent|most|all|every|none|nobody|majority|minority|half|twice|doubled|tripled|halved|çoğu|çoğunluğu|tüm|bütün|hepsi|herkes|hiçbir|yarısı)(?![\p{L}])/u;
+const UY_NA_ON = /^(?:next|now|first|then|finally|lastly|to (?:begin|start|conclude|summari[sz]e|sum up|recap|wrap up)|in this (?:section|part|slide|presentation|talk|deck|chapter|lecture)|şimdi|önce|öncelikle|ilk olarak|ardından|daha sonra|sonra|son olarak|bu (?:bölümde|sunumda|asetatta)|bence|bizce|bana göre|bize göre|kanımca|in my view|in our view|in my opinion|in our opinion|i think|we think|i believe|we believe)[,\s]+/iu;
+const UY_NA_YAN = /,\s|;|\s(?:ve|ama|ancak|fakat|and|but|while|whereas)\s/iu;      /* #93 denetim: çerçeve/görüş cümlesinde ikinci yan cümle ("…inceledik ve ilacı etkisiz bulduk") olgu taşır */
+const UY_NA_YUKLEM = /(?:^|[^\p{L}])(?:is|are|was|were|be|been|has|have|had|does|did|will|would|can|could|should|may|might|must|shall|found|showed|shown|made|led|became|rose|fell|grew|went|saw|gave|took|kept|left|held|brought|began|won|lost|got|said|told|paid|sold|built|spent|sent)(?![\p{L}])|(?<![\p{L}])\p{Ll}\p{L}{2,}ed(?![\p{L}])|(?<![\p{L}])\p{L}{2,}(?:[dt][ıiuü](?:k|m|n|n[ıiuü]z|l[ae]r)?|m[ıiuü]ş(?:t[ıiuü]r)?|[ıiuü]?yor(?:um|uz|sun|lar)?|[ae]c[ae](?:k|ğ[ıi]z)(?:t[ıi]r|l[ae]r)?|m[ae]l[ıi](?:d[ıi]r)?|m[ae]kt[ae](?:d[ıi]r)?)(?![\p{L}])/u;      /* #93 denetim-2 (R2-3): ayırıcı tek başına yan cümle değildir ("maliyet ve faydaları ele alacağız", "costs and benefits" ad öbeği). Yüklem işareti: EN yardımcı/kip/düz geçmiş, TR çekimli fiil (-dı/-mış/-yor/-acak/-malı/-makta; geniş zaman -ır SAYILMAZ: "anlaşılır" sıfattır) */
+const UY_NA_SORU_EK = /(?:değil mi|(?:isn|aren|wasn|weren|don|doesn|didn|hasn|haven|hadn|can|couldn|won|wouldn|shouldn)['’]t (?:it|they|he|she|we|you|there|this|that)|,\s*(?:right|true|correct|no|eh|doğru mu))\?["”’)]*$/u;      /* #93 kalan (R1-04): ", no?" / ", eh?" kuyruk sorusu da olgu taşır */
+const UY_NA_SORU_IDDIA = /^(?:(?:so|and|but|well|now|okay|ok|then|peki|acaba|evet|şimdi)[,\s]+)?(?:did you (?:know|reali[sz]e|hear)|(?:have|has) you (?:ever )?heard|(?:are|were) you aware|do you know that|isn['’]t it true|is it not true|(?:wouldn|don)['’]t you agree|biliyor mu(?:ydunuz|sunuz|ydun|sun)|farkında mı(?:sınız|ydınız))[,:]?\s+(?!(?:that|this|it|bunu|şunu|onu)[\s?!.…"”’)]*$|(?:about|of)\s)\p{L}|(?:,|ğ[ıiuü]n[ıiuü]n?)\s+(?:biliyor mu(?:ydunuz|sunuz|ydun|sun)|farkında mı(?:sınız|ydınız))\?["”’)]*$/u;      /* #93 kalan (R1-04): istemci UY_NA_SORU_IDDIA ile birebir (iddia taşıyan söz sorusu) */      /* #94-R1 RA-07: başında söylem öbeği ("So, did you know that …?", "Peki, …") ve "Have you (ever) heard that …?", "Did you hear that …?", "Are you aware that …?" de iddiadır; içeriksiz "Have you heard of this?" soru kalır */
+const UY_NA_SORU_BOS = /^(?:(?:peki|acaba|evet|hadi|haydi|şimdi)[,\s]+|(?:ne|neyin|neden|niçin|niye|nasıl|kim|kimin|nerede|nereden|nereye|ne zaman|hangi\p{L}*)\s+\p{L}+?(?:[dt][ıiuü]ğ[ıiuü]n[ıiuü]|[ae]c[ae]ğ[ıi]n[ıi])\s+)?(?:biliyor mu(?:ydunuz|sunuz|ydun|sun)|farkında mı(?:sınız|ydınız))\?["”’)]*$/u;      /* #93 kalan-2 (RB-03): istemci UY_NA_SORU_BOS ile birebir */
+const UY_NA_ACIK = /(?:^|[^\p{L}])(?:what (?:happens|happened|comes|follows|lies ahead|is next)(?: next| after(?:wards)?| then)?|which (?:option|one|choice|approach|alternative|path|route|scenario|way)s? (?:fits|fit|works|work|suits|suit|is|are|matters)(?: (?:best|most))?)(?=[.!…\s"”’)]*$)/gu;      /* #93 kalan-2 (RB-03): istemci UY_NA_ACIK ile birebir */
+const uyOlguDegil = (t: string): boolean => {
+  const x = String(t || "").replace(/\s+/g, " ").trim(), xl = x.toLocaleLowerCase("tr"), xe = x.toLowerCase(), n = x ? x.split(" ").length : 0;
+  const v = (re: RegExp) => re === UY_NA_TUMCE ? re.test(xl.replace(UY_NA_ACIK, " ")) || re.test(xe.replace(UY_NA_ACIK, " ")) : re.test(xl) || re.test(xe);      /* "In"/"I" Türkçe küçük harfte "ın"/"ı" olur: iki katlamayla da sınanır; #93 kalan-2 (RB-03): istemciyle birebir */
+  if (!x || /\d/.test(x)) return false;
+  if (v(UY_NA_SORU_BOS)) return true;      /* #93 kalan-2 (RB-03): istemciyle birebir */
+  if (/\?["”’)]*$/.test(x) && !/[.!?…]\s+\S/.test(x.replace(/\?["”’)]*$/, "")) && !v(UY_NA_SORU_EK) && !v(UY_NA_SORU_IDDIA)) return true;      /* #93 denetim: istemci uyOlguDegil ile birebir; #93 kalan (R1-04): söz sorusu */
+  if (v(UY_NA_ETIKET) || (n <= 5 && /^[^.!?:]{2,48}:$/.test(x))) return true;
+  const iddiaF = v(UY_NA_NICEL) || (typeof UY_MUTLAK !== "undefined" && v(UY_MUTLAK)), iddiaO = iddiaF || (typeof UY_IDDIA !== "undefined" && v(UY_IDDIA)), P = x.replace(UY_NA_ON, "").replace(UY_NA_ON, "").split(UY_NA_YAN).map((s) => UY_NA_YUKLEM.test(s)), yan = P.filter(Boolean).length >= 2, yanG = P.slice(1).some(Boolean);      /* #93 denetim-2 (R2-3): istemci uyOlguDegil ile birebir */
+  if (v(UY_NA_GORUS) && v(UY_NA_DEGER) && !iddiaO && !yanG && !/[.!?…]\s+\S/.test(x) && !v(UY_NA_TUMCE)) return true;      /* #93 kalan-2 (RB-03): istemciyle birebir */
+  if (n > 16 || /[.!?…]\s+\S/.test(x) || v(UY_NA_TUMCE) || iddiaF || yan) return false;
+  return v(UY_NA_YOL_TR) || v(UY_NA_BU_TR) || v(UY_NA_YOL_EN) || v(UY_NA_BU_EN);
+};
 const uyTemiz = (l: string) => String(l || "").replace(/\[\d+(?:\s*[,–-]\s*\d+)*\]/g, " ").replace(/\s+/g, " ").trim();
 const uyAcik = (t: string) => { const x = t.replace(UY_SIRA, ""); return x.split(" ").filter(Boolean).length >= 4 || /^[^:]{1,60}:\s*\S+\s+\S+/.test(x); };
 const uyOzelKok = (t0: string, kaynak: string) => {
@@ -736,7 +779,9 @@ const uyOzelKok = (t0: string, kaynak: string) => {
 const uyTur = (l: string, why: string, baslik: string, konu: string, kaynak: string) => {
   const t0 = uyTemiz(l), t = t0.replace(UY_SIRA, ""), tl = t.toLocaleLowerCase("tr"), y = String(why || "").toLocaleLowerCase("tr");
   const b = String(baslik || "").toLocaleLowerCase("tr"), k = String(konu || "").toLocaleLowerCase("tr"), n = t.split(" ").filter(Boolean).length;
-  if (/\d/.test(tl) || UY_MUTLAK.test(tl) || UY_IDDIA.test(tl) || UY_CELISKI.test(y)) return "yuksek";
+  if (/\d/.test(tl) || UY_CELISKI.test(y)) return "yuksek";
+  if (typeof uyOlguDegil === "function" && uyOlguDegil(t)) return "yok";      /* #93 §K2: istemci uyTur ile birebir (typeof: uyTur'u adıyla yükleyen eski düzenekler) */
+  if (UY_MUTLAK.test(tl) || UY_IDDIA.test(tl)) return "yuksek";
   if (n > 3 && UY_OZEL.test(t) && !uyOzelKok(t, kaynak)) return "yuksek";
   if (UY_SIKI.test(b) || (t.indexOf(":") > 0 && UY_SIKI.test(tl.split(":")[0]))) return "yuksek";
   if (UY_TANIMSIZ.test(y) && !UY_NICEL.test(y) && uyAcik(t)) return "yok";
@@ -839,6 +884,25 @@ const bolNokta = (b: string, lang: string): string[] | null => {
   }
   aday.sort((x, y) => x.d - y.d);
   return aday.length ? [aday[0].a, aday[0].b] : null;
+};
+/* #93 §4 ETİKETLİ BİRİMLER (canlı v92 Rönesans 3 ve 10): model üç ayrı noktayı "Etiket: cümle. Etiket: cümle. Etiket: cümle." diye TEK madde yazınca
+   asetat tek paragraf basılıyordu (60+ sözcük; kart/kolon planlayıcısı tek maddeyi görmez, uzunBol son asetata ve alıntıya bakmaz). Madde kendi
+   etiket sınırlarından ayrı maddelere ayrılır: sözcük eklenmez, atılmaz, sıra değişmez. Sınır = cümle sonu + büyük harfle başlayan kısa "Etiket: ";
+   ilk birim de "Etiket: " ile başlamalı; etiket en çok 5 sözcük, virgülsüz ve öncekine bağlı bir sözcükle başlamaz (BAGLI: "Bunlar şunlardır: …" etiket değil).
+   #44/#47 bekçileri aynen: kısaltma (Dr., vb., F.) ve TR sıra sayısı ("14. Yüzyıl: …") cümle sonu değildir.
+   İstemcide (js/acadex-ink.js) BİREBİR kopyası var (eski sunucu yanıtı + kayıtlı deste onarımı): biri değişirse öteki de (tests/sunum-93-metin.js B02). */
+const etiketBol = (x: any): string[] | null => {
+  const t = String(x || "").trim(), out: string[] = []; let son = 0;
+  const etiket = (u: string) => { const m = u.match(/^([^:.!?\n]{2,48}):\s+\S/); return !!m && m[1].indexOf(",") < 0 && m[1].trim().split(/\s+/).length <= 5 && !BAGLI.test(m[1].trim()); };
+  if (!etiket(t)) return null;
+  const re = /([.!?…])\s+(?=\p{Lu}[^:.!?\n]{1,47}:\s+\S)/gu;
+  for (let m = re.exec(t); m; m = re.exec(t)) {
+    const sol = t.slice(son, m.index + 1);
+    if (KISALTMA.test(sol) || (SIRA.test(sol) && !FIILSAYI.test(sol)) || !etiket(t.slice(m.index + m[0].length))) continue;
+    out.push(sol.trim()); son = m.index + m[0].length;
+  }
+  out.push(t.slice(son).trim());
+  return out.length >= 2 ? out : null;
 };
 /* Terim kolonlu liste ("Şebeke esnekliği: …" her maddede) bölünmez: ikinci parça terimsiz kalır, kolon düzeni bozulur.
    Liste en çok 5 maddeye çıkar, asetat başına en çok iki bölme (aşırı parçalama yok). Uyarı (doğrulanmamış sayı)
@@ -1076,7 +1140,7 @@ const GQ_YAZIM_CIKIS = 7000, GQ_CIKIS_ALT = 4500;
 const GQ_KISA_CIKIS = 3000;
 const GQ_KISA_TUT = /^(You build|Rules:|- Every fact|- Label every number|- Sources may|- Write \d|- INTEGRITY|- AUDIENCE|- The user message may give|- USER DATA|- DATES HAVE ROLES|- For "quote"|- For each slide|  "stat"|  "list"|  "time"|- Today is|- Titles and headings|- No superlatives|- "src"|Return ONLY JSON)/;
 const gqKisaIstem = (sys: string): string => sys.split("\n").filter((l) => GQ_KISA_TUT.test(l)).join("\n").replace(/\nReturn ONLY JSON/, `
-- COMPACT MODE: bullets at most 16 words; "notes" = 2 short spoken sentences (at most 35 words) resting only on the slide and its sources; "design" and "role" may be empty; "image" = {"q":"","entity":""} unless the slide discusses a named artwork, building, object, person or place (then "entity" = that name); dated steps → "time", comparisons → "table", 3+ comparable source values in one unit → "chart"; never invent numbers, steps or dates to fill a layout.
+- COMPACT MODE: bullets at most 16 words; "notes" = 2 short spoken sentences (at most 35 words) resting only on the slide and its sources; "design" and "role" may be empty; "image" = {"q":"","entity":""} unless the slide discusses a named artwork, building, object, person or place (then "entity" = that name); dated steps → "time", comparisons → "table", 3+ comparable source values in one unit → "chart"; a title promising a calculation shows the formula "Name = (numerator) ÷ (denominator)"; false positive and false negative defined together → 2x2 "table"; never invent numbers, steps or dates to fill a layout.
 Return ONLY JSON`);
 /* #83 (A, 04.12.2026) 413 KÖK NEDENİ: bütçe yanlış birimle ölçülüyordu. Groq'un 413'teki "Requested" sayısı gerçek tokenizer (o200k)
    sayısı değil, ondan ~%35–40 büyük ve harf sayısıyla orantılı: tek canlı ölçüm (14.11) ≈ 23,6 bin harf → Requested 8282 (harf/2,85);
@@ -1179,7 +1243,11 @@ const PLAN_ENUM: Record<string, string[]> = {
    değiştirilmez. Rol yalnız "aday" (iddianın en az iki anahtarı ya da sınırlı bir sayısı pencerede) ya da "baglam" (zayıf ya da
    hiç eşleşme yok; ctxFor'un yedeği gibi kaynağın başı). "destek" YOK: kanıt kontrolü Phase 8.2'nindir. Konum uydurulmaz:
    sayfa/bölüm bilinmiyor, yer hep null. Yalnız asetatın kendi atıf ettiği kaynaklara bakılır, başka kaynak yerine konmaz.
-   Sınır: kaynak başına 6, parça en çok 300 karakter, deste başına 40; önce "aday"lar, kalan yer "baglam"a. Log yok. */
+   Sınır: kaynak başına 6, parça en çok 300 karakter, deste başına 40; önce "aday"lar, kalan yer "baglam"a. Log yok.
+   #93 §K4 ÇAPRAZ PARÇA: maddenin ≥2 haneli bir sayısı asetatın KENDİ kaynaklarının metninde hiç yoksa (sayı denetimi o maddeyi bu yüzden uyarır) ve
+   destede BAŞKA bir asetatın atıf yaptığı kaynakta o eksik sayıların hepsini taşıyan pencere varsa o parça da saklanır (madde başına en çok bir
+   kaynak, deste başına en çok 4, kaynak 6 / deste 40 sınırının içinde, iki geçişten SONRA). İddiaya BAĞLANMAZ (prov.kanit değişmez; sayının
+   bulunması destek değildir): yalnız istemcinin onMevcutKanit'ine (#50 idKarar + bağlam) malzemedir. Denetim sonucu okunmaz; asetat değişmez. */
 const PARCA_KAYNAK = 6;
 const PARCA_BOY = 300;
 const PARCA_TOPLAM = 40;
@@ -1236,6 +1304,15 @@ const parcaKur = (slides: any[], srcs: { id: number; text: string; snippet: stri
       const p = w ? ekle(id, w.metin, "pasaj") : h ? ekle(id, sn.slice(h.bas, h.son), "snippet") : -1;
       if (p >= 0) c.kanit.push({ id, p, rol: "baglam" });
     }); }));
+  const atifli = new Set<number>(); slides.forEach((s: any) => ids(s).forEach((id) => atifli.add(id)));
+  let capraz = 0;      /* #93 §K4: en çok 4 çapraz parça */
+  const tamLow = (id: number): string => { const k0 = kay.get(id)!; return k0.low || (k0.low = String(k0.s.text || "").toLocaleLowerCase("tr")); };
+  slides.forEach((s: any) => { const own = ids(s); if (!own.length) return;
+    (Array.isArray(s.bullets) ? s.bullets : []).forEach((b: any) => { if (capraz >= 4) return;
+      const keys = parcaAnahtar(String(b || "")), sayi = keys.filter((k) => /\d/.test(k) && k.replace(/\D/g, "").length >= 2), eksik = sayi.filter((k) => !own.some((id) => parcaSayi(tamLow(id), k))); if (!eksik.length) return;
+      for (const id of atifli) { if (own.includes(id)) continue;
+        const w = bul(id, eksik.concat(keys.filter((k) => !eksik.includes(k)))); if (!w || !eksik.every((k) => parcaSayi(w.metin.toLocaleLowerCase("tr"), k))) continue;
+        if (ekle(id, w.metin, "pasaj") >= 0) capraz++; break; } }); });
   return { prov, parca };
 };
 const PLAN_KIND = ["list", "two", "time", "stat", "chart", "table", "quote"];
@@ -1512,7 +1589,10 @@ const AI_MODEL: Record<string, { model: string; dusun: string | null }> = {
 /* #86 (canlı stabilizasyon, genel doğruluk kuralları; konuya özel değil): canlı 6 destede veri yılı yayın/bugünün yılıyla
    karıştı (Şubat 2025 verisi "2026"), kaynakta geçen büyüme oranı "bulunamadı" yazıldı, 2021–2025 başlığı altında 2020 verisi,
    olumlu etki "olumsuz" başlığı altında, farklı çalışma örnekleri tek senaryoda, paysız/paydasız formül. Yalnız Gemini yazımına
-   eklenir (geniş bütçe); Groq yedeğinin sabit istemi büyümez (#83 413 sınırı, benchmark-onarim 1.3). */
+   eklenir (geniş bütçe); Groq yedeğinin sabit istemi büyümez (#83 413 sınırı, benchmark-onarim 1.3).
+   #93 kalan: NOTES satırı notta kaynak meta-iddiasını yasaklar (canlı v93 Rönesans 10 "Bu sunum, 2015 akademik kaynakları temel alınarak
+   hazırlanmıştır.", Güneş 10 "… 2026 yılı itibarıyla güncel durumu yansıtmaktadır."); istemci ndBulgu (f) aynı iddiayı kaynakçanın künyesiyle sınar.
+   Groq istemi (sys/sysG/COMPACT) değişmez: token-nötr. */
 const YZ_DOGRULUK = `
 ACCURACY (every slide):
 - A figure's year is the period the source reports (its "as of" date, else the source date shown after its title), never the current year.
@@ -1546,9 +1626,14 @@ TEACHING FORMS (#92: build the object the idea needs; do not write bullets first
 - Conceptual forms carry no invented measurement: without a figure in the sources the diagram or matrix stays qualitative and is never drawn as measured data. An illustrative case is labelled as hypothetical ("Hypothetical example:", Turkish "Varsayımsal örnek:").
 - An abstract idea (a definition, ratio, probability, rule or criterion) gets NO "image": a photo of people or equipment explains nothing there; use the form above. A slide about a technique shows a work that demonstrates the technique, never a portrait of its author, and an image must show the thing the slide explains, not merely the same period, person or general topic.
 - A title delivers what it names: every concept in a title ("A and B", "A vs B") is defined or shown on that slide; otherwise name only what the slide covers.
+- A title that promises a calculation ("Calculating ...", "How to calculate ...", "Formula of ..."; Turkish "... Hesaplanması", "Nasıl hesaplanır", "... Formülü") shows the formula on that slide as its own visible line "Name = (numerator) ÷ (denominator)". At most ONE worked example may follow: it is labelled as hypothetical, its arithmetic follows the formula exactly, and it is never mixed with the results of real studies (those stay separate, with their own labels and citations).
+- the error types of a yes/no test (false positive and false negative, with or without the two correct outcomes) -> the 2x2 outcome table: kind "table", rows = test result (positive, negative), columns = true condition (present, absent), each error defined in its own cell; no "image".
+- Citations: put each [n] on the bullet it supports; never collect a slide's citations in one cluster at the end of its last bullet.
+- Adjacent slides have different teaching purposes and clearly different titles (one defines, the next applies or contrasts); never the same title with one word changed over the same kind of content.
+- Speaker notes are what the presenter says to the audience: no reviewer or quality-control vocabulary (unverified, flagged, needs a citation, the source does not support, QA).
 ACADEMIC VOICE: state the finding itself; a website, calculator, blog or "the source" is never the subject of a sentence ("X.com defines...", "According to the Y calculator..."). Name an institution only when it produced the measurement. Prefer peer-reviewed studies, official bodies and professional societies over calculators, exam-preparation pages and blogs when both are given.
 LANGUAGE: proofread every word of the output language; no invented or misspelled words (Turkish "gigavatlarca", never "gigafatlarca"), correct suffixes and standard terminology.
-NOTES: every note 55-75 words (never under 45), with one source detail not on the slide; a separate notes pass is skipped when notes are complete.`;
+NOTES: every note 55-75 words (never under 45), with one source detail not on the slide; a separate notes pass is skipped when notes are complete. A note never describes the sources or the deck itself (no source year, count, type, academic status or "up to date as of" claim).`;
 const YZ_STIL: Record<string, string> = {
   ogret: "teaching deck — build understanding step by step: definition, then a worked example taken from the sources, then a common mistake, with a short check question in the notes; prefer process and timeline designs over plain lists.",
   ikna: "persuasive story — open with a concrete problem, build tension with evidence from the sources, resolve with the proposal and what it changes; one striking KPI or quote; every slide moves the argument forward.",
@@ -2152,34 +2237,71 @@ async function uretimPlan(g: { topic: string; lang: string; nc: number; story: s
 const TO_MAX_IS = 8, TO_MAX_BAYT = 64 * 1024, TO_ZAMAN = 45000;
 const toDurum = { kullanici: new Map<string, number[]>() };
 const TO_SISTEM = (dil: string) => ON_SISTEM(dil).replace("You propose ONE small text repair for ONE slide of a presentation. Input is JSON:", "You propose small text repairs for SEVERAL independent issues of one presentation. Input is JSON {\"jobs\":[…]}; each job is")
-  .replace(/Return ONLY JSON with exactly these fields: \{/, 'Treat every job on its own (its passages are evidence only for that job). Return ONLY JSON {"repairs":[ one object per job, in job order, each with exactly these fields: {') + "]}";
+  .replace(/Return ONLY JSON with exactly these fields: \{/, 'Treat every job on its own (its passages are evidence only for that job). Return ONLY JSON {"repairs":[ one object per job, in job order, each with "job" (that job\'s own "job" number, copied) and exactly these fields: {"job":0,') + "]}";
+/* #93 §O3–§O4 SINIRLAR (tek yer) ve eşleme. Bir 'toplu_onar' isteği en çok TO_SAGLAYICI_MAX sağlayıcı çağrısı yapar: Gemini BİR kez, olmazsa Groq BİR kez
+   (yeniden deneme yok; istemci de kendiliğinden yinelemez: js/acadex-ink.js IM_SINIR). En kötü süre TO_ZAMAN + ID_ZAMAN_MS = 70 sn; istemci IM_MS bunun üstünde.
+   toZarf: modelin zarfı {"repairs":[…]} olmalı; çıplak dizi ya da tek işte tek nesne de okunur, başka biçim "zarf" hatasıdır (Groq yedeği denenir).
+   toEsle: öneri → iş. Önce modelin yankıladığı "job" numarası; numara yoksa kod + hedef öğe kimliği TEK işe uyuyorsa o iş; hiç numara yoksa ve sayı
+   işlerle aynıysa sıra (eski yanıt biçimi). Atlanan iş yalnız kendisi düşer ("eksik"), ötekiler kaymaz (önce 8 işten biri atlanınca sonrakiler
+   yanlış işle doğrulanıp hepsi düşüyordu). */
+const TO_SAGLAYICI_MAX = 2;
+const toZarf = (ham: any, n: number): any[] | null => {
+  if (Array.isArray(ham)) return ham;
+  if (!ham || typeof ham !== "object") return null;
+  if (Array.isArray(ham.repairs)) return ham.repairs;
+  return n === 1 && typeof ham.issue_code === "string" ? [ham] : null;
+};
+const toEsle = (R: any[], tm: any[]): (any | null)[] => {
+  const out: (any | null)[] = tm.map(() => null), kalan: any[] = [];
+  const noVar = R.some((r) => r && typeof r === "object" && Number.isInteger(r.job));
+  if (!noVar && R.length === tm.length) return R.map((r) => (r && typeof r === "object" && !Array.isArray(r) ? r : null));
+  for (const r of R) { if (!r || typeof r !== "object" || Array.isArray(r)) continue;
+    const j = r.job; if (Number.isInteger(j) && j >= 0 && j < tm.length) { if (out[j] === null) out[j] = r; continue; }      /* aynı numara iki kez: ilki */
+    if (j === undefined) kalan.push(r); }
+  for (const r of kalan) { const id = Array.isArray(r.targets) && r.targets[0] && typeof r.targets[0] === "object" ? r.targets[0].element_id : undefined;
+    const A = tm.map((t, i) => i).filter((i) => out[i] === null && tm[i].kod === r.issue_code && (id === undefined ? tm.filter((t, k) => out[k] === null && t.kod === r.issue_code).length === 1 : tm[i].hedefler.some((h: any) => h.element_id === id)));
+    if (A.length === 1) out[A[0]] = r; }
+  return out;
+};
 async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit: any; log: any }> {
   const rid = o.rid(), t0 = o.simdi(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ v: 1, durum, rid, oneriler: [] }, ek), log: { ev: "toplu_onar", rid, durum, ...ek } });
   if (String(o.env("SUNUM_TOPLU_ONARIM") || "").trim().toLowerCase() === "kapali") return bos("kapali");
   if (!body || Number(body.v) !== 1 || !Array.isArray(body.isler) || !body.isler.length || body.isler.length > TO_MAX_IS) return bos("gecersiz");
   const dil = body.dil === "en" ? "en" : "tr", tm: any[] = [];
   for (const x of body.isler) { const t = onIstekTemizle(Object.assign({}, x, { action: "icerik_onar", v: 1, dil })); if ("hata" in t) return bos("gecersiz", { neden: t.hata }); tm.push(t); }
-  const user = JSON.stringify({ jobs: tm.map((t) => ({ issue: { code: t.kod, note: t.neden }, slide_title: t.baslik, targets: t.hedefler.map((h: any) => ({ element_id: h.element_id, hash: h.hash, text: h.metin })), context: t.baglam, passages: t.parcalar.map((p: any) => ({ sid: p.sid, pid: p.pid, text: p.metin })) })) });
+  const user = JSON.stringify({ jobs: tm.map((t, ji) => ({ job: ji, issue: { code: t.kod, note: t.neden }, slide_title: t.baslik, targets: t.hedefler.map((h: any) => ({ element_id: h.element_id, hash: h.hash, text: h.metin })), context: t.baglam, passages: t.parcalar.map((p: any) => ({ sid: p.sid, pid: p.pid, text: p.metin })), ...(t.cikar && t.cikar.length ? { removable_numbers: t.cikar } : {}) })) });
   const bayt = idBayt(user); if (bayt > TO_MAX_BAYT) return bos("sigmadi", { bayt });
   const simdi = o.simdi(), iz = (toDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
   if (iz.length >= ID_KULLANICI_N) { toDurum.kullanici.set(kimlik, iz); return bos("sinir"); }
   iz.push(simdi); toDurum.kullanici.set(kimlik, iz);
   const sistem = TO_SISTEM(dil), gk = String(o.env("GEMINI_API_KEY") || "").trim(), qk = String(o.env("GROQ_API_KEY") || "").trim(), deneme: any[] = [];
   const po: PlanOrtam = { env: o.env, fetch: o.fetch, devreAcik: async () => false, simdi: o.simdi, rid: o.rid, zamanMs: o.zamanMs };
-  let ham: any = null, saglayici = "", model = "";
-  if (gk && !aiGeride(simdi)) {
+  /* #93 §O4: yanıt okunamazsa (bozuk JSON, yanlış zarf) sağlayıcı "tamam" dese de BAŞARISIZDIR: neden kodu yazılır, tek Groq yedeği var olan boy kuralıyla
+     denenir. Yanıt hangi sağlayıcının cevapladığını (saglayici), yedeğe düşülüp düşülmediğini (yedek) ve nedenini (neden: yalnız kod) söyler. */
+  let R: any[] | null = null, saglayici = "", model = "", gNeden = "", qNeden = "";
+  const oku = (metin: string): { R: any[] | null; neden: string } => { const j = jsonCoz(metin); if (j == null) return { R: null, neden: "json" }; const z = toZarf(j, tm.length); return z ? { R: z, neden: "" } : { R: null, neden: "zarf" }; };
+  if (!gk) gNeden = "anahtar_yok"; else if (aiGeride(simdi)) gNeden = "geri_cekildi";
+  else {
     const m = aiModel("onarim", o.env), r = await gmCagir(po, gk, m, sistem, [{ text: user }], { maxTok: 8000, zamanMs: TO_ZAMAN });
-    console.log(JSON.stringify(aiLog("gemini", "toplu_onarim", r))); deneme.push({ saglayici: "gemini", durum: r.durum, ms: r.ms, top: r.tok.top });
-    if (r.durum === "tamam") { ham = jsonCoz(r.metin); saglayici = "gemini"; model = r.model; }
+    console.log(JSON.stringify(aiLog("gemini", "toplu_onarim", r)));
+    if (r.durum === "tamam") { const q = oku(r.metin); R = q.R; gNeden = q.neden; if (R) { saglayici = "gemini"; model = r.model; } } else gNeden = r.durum;
+    deneme.push({ saglayici: "gemini", durum: r.durum === "tamam" && gNeden ? gNeden : r.durum, ms: r.ms, top: r.tok.top });
   }
-  if (!ham && qk && bayt <= 14 * 1024) {      /* Groq yedeği bir kez; TPM 8000'e sığmayacak yük gönderilmez */
-    const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "toplu_onarim", r))); deneme.push({ saglayici: "groq", durum: r.durum, ms: r.ms, top: r.tok.top });
-    if (r.durum === "tamam") { ham = jsonCoz(r.metin); saglayici = "groq"; model = r.model; }
+  if (!R) {
+    if (!qk) qNeden = "anahtar_yok"; else if (bayt > 14 * 1024) qNeden = "boyut";      /* Groq yedeği bir kez; TPM 8000'e sığmayacak yük gönderilmez */
+    else if (deneme.length >= TO_SAGLAYICI_MAX) qNeden = "sinir";
+    else {
+      const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "toplu_onarim", r)));
+      if (r.durum === "tamam") { const q = oku(r.metin); R = q.R; qNeden = q.neden; if (R) { saglayici = "groq"; model = r.model; } } else qNeden = r.durum;
+      deneme.push({ saglayici: "groq", durum: r.durum === "tamam" && qNeden ? qNeden : r.durum, ms: r.ms, top: r.tok.top });
+    }
   }
-  if (!ham) return bos(deneme.some((d) => d.durum === "kota") ? "kota" : "hata", { deneme });
-  const R = Array.isArray(ham.repairs) ? ham.repairs : [], oneriler = tm.map((t, i) => { const v = onDogrula(t, JSON.stringify(R[i] ?? null)); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; });
-  const kabul = oneriler.filter((x: any) => x.oneri).length;
-  return { yanit: { v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme }, log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, saglayici, bayt } };
+  const neden = saglayici === "gemini" ? "" : "gemini_" + gNeden + (saglayici === "groq" ? "" : "+groq_" + qNeden);
+  if (!R) { const D = [gNeden, qNeden];
+    return bos(D.includes("kota") ? "kota" : D.includes("zaman") && !D.some((x) => x === "sunucu" || x === "json" || x === "zarf") ? "zaman" : D.some((x) => x === "json" || x === "zarf") && !D.some((x) => x === "sunucu" || x === "ag") ? "yanit" : "hata", { deneme, neden }); }
+  const E = toEsle(R, tm), oneriler = tm.map((t, i) => { if (E[i] == null) return { i, hata: "eksik" }; const v = onDogrula(t, JSON.stringify(E[i])); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; });
+  const kabul = oneriler.filter((x: any) => x.oneri).length, eksik = oneriler.filter((x: any) => x.hata === "eksik").length;
+  return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}) } };
 }
 
 /* ---------- #50 (Phase 8.2) İDDİA DOĞRULAMA: elle tetiklenen 'iddia_dogrula' eylemi (27.11.2026) ----------
@@ -2370,7 +2492,13 @@ async function kanitAraIsle(body: any, kimlik: string, o: { env: (k: string) => 
 const ON_MAX_HEDEF = 3, ON_MAX_PARCA = 6, ON_PARCA_BOY = 300, ON_HEDEF_BOY = 1200, ON_BAGLAM_N = 3, ON_BAGLAM_BOY = 300, ON_MAX_BAYT = 12 * 1024, ON_YENI_BOY = 1500, ON_MAX_YANIT = 16000;
 const ON_KOD = ["CLAIM_SOURCE_CONFLICT", "CLAIM_PERIOD_DIFFERENCE", "CLAIM_DEFINITION_DIFFERENCE", "CLAIM_PRELIMINARY_FINAL", "SOURCE_STALE", "SOURCE_UNDATED", "SOURCE_LOW_INDEPENDENCE",
   "KONTROL_PARTIAL", "KONTROL_UNSUPPORTED", "KONTROL_UNVERIFIED", "KONTROL_CONTRADICTED", "THIN_SLIDE", "LONG_BULLETS", "DUPLICATE_TITLE", "GENERIC_TITLE", "FILLER_TEXT",
-  "UNVERIFIED_NUMBERS", "UNSUPPORTED_NUMERIC_CLAIM", "GEO_MISMATCH"];      /* #87: zayıf metin; #88: sayı/kaynak kapsamı/coğrafya ailesi (istemci ON_SAYI) */
+  "UNVERIFIED_NUMBERS", "UNSUPPORTED_NUMERIC_CLAIM", "GEO_MISMATCH",      /* #87: zayıf metin; #88: sayı/kaynak kapsamı/coğrafya ailesi (istemci ON_SAYI) */
+  "METRIC_SCOPE_CHANGED", "PERIOD_CHANGED", "VALUE_STATUS_CHANGED", "METRIC_MISLABELED", "CUMULATIVE_AS_ANNUAL", "METRIC_SOURCE_MISMATCH", "CLAIM_SCOPE_TOO_BROAD", "CALCULATION_MISMATCH"];
+/* #93 §O5 KAYNAĞA UYDURMA (istemci ON_UYUM ile birebir aynı liste: biri değişirse öteki de; tests/sunum-93-onarim.js). Ölçünün kapsamı, dönemi, durumu
+   (hedef/gerçekleşen) ya da adı kaynaktakinden farklı yazılmış. Model yalnız bu SÖZCÜKLERİ kaynak parçasına uydurabilir: sayı ve birim eklenemez,
+   değişemez, düşemez (onDogrula: sayı kümesi birebir); öneri hep fact_revision (kanıt parçasıyla; istemcide yalnız kullanıcının onayıyla uygulanır)
+   ya da insufficient_evidence. wording_only / source_qualified bu kodlarda reddedilir ("tur"). */
+const ON_UYUM = ["METRIC_SCOPE_CHANGED", "PERIOD_CHANGED", "VALUE_STATUS_CHANGED", "METRIC_MISLABELED", "CUMULATIVE_AS_ANNUAL", "METRIC_SOURCE_MISMATCH", "CLAIM_SCOPE_TOO_BROAD", "CALCULATION_MISMATCH"];
 const ON_TUR = ["wording_only", "source_qualified", "fact_revision", "insufficient_evidence"];
 const ON_ALAN = ["issue_code", "proposal_type", "targets", "evidence", "preserved_facts", "added_facts", "reason", "limitations"];
 const ON_ATIF = /\[\d+(?:,\s*\d+)*\]/g;      /* [n] atfı sayı değildir; model yeni atıf ekleyemez */
@@ -2412,14 +2540,20 @@ Rules:
 - Never add a fact, number, year, name or source that is not in the target text or in a passage. Do not use outside knowledge. Never convert active/registered, gross/net, percent/points or currencies.
 - If two sources disagree, do not choose one: show both values with their source, or use neutral wording. A single-source rewrite is "fact_revision" and the user must choose it.
 - A missing source is not proof that a claim is wrong. Preliminary and final figures are both kept and labelled.
+- Unverified number (UNVERIFIED_NUMBERS, UNSUPPORTED_NUMERIC_CLAIM): if a passage states the number, cite it (source_qualified). If none does and "removable_numbers" lists it, delete that number with its unit and keep the rest of the line as a complete statement (wording_only); delete no other number, change no other line, never add or change a number. Hedging words or an "unverified" label are not a repair: answer insufficient_evidence instead.
+- Shortening issues (LONG_BULLETS, DENSE_SLIDE, FILLER_TEXT, THIN_SLIDE, TEXT_OVERFLOW) need no evidence: never answer insufficient_evidence for them. Keep the same number of lines (one line = one bullet), keep every number, unit and [n] citation in its line, and keep each line a complete statement (never only its label). Shorten by deleting words; do not introduce new words and never change the spelling of a word you keep.
+- Source-conformance issues (METRIC_SCOPE_CHANGED, PERIOD_CHANGED, VALUE_STATUS_CHANGED, METRIC_MISLABELED, CUMULATIVE_AS_ANNUAL, METRIC_SOURCE_MISMATCH, CLAIM_SCOPE_TOO_BROAD, CALCULATION_MISMATCH): reword only the scope, period, status or label words so the line says what a passage says about the same number; never add, change or delete a number or unit. Answer fact_revision with that passage in evidence; if no passage states it, insufficient_evidence.
 - proposal_type: wording_only (no new facts, added_facts empty), source_qualified (every new qualifier comes from a listed passage, cite it in evidence), fact_revision (changes a value; cite the passage), insufficient_evidence (passages are not enough: targets must be empty).
 - evidence: only sid/pid pairs from the passages. Never invent ids. No HTML, no markup, no links, no new bracket citations like [3].
 - reason: one short sentence, limitations: short notes; both in ${dil === "en" ? "English" : "Turkish"}. replacement_text stays in the slide's language.
 Return ONLY JSON with exactly these fields: {"issue_code":"...","proposal_type":"...","targets":[{"element_id":"...","expected_text_hash":"...","replacement_text":"..."}],"evidence":[{"sid":"...","pid":"..."}],"preserved_facts":["..."],"added_facts":["..."],"reason":"...","limitations":["..."]}.`;
-/* İstek temizliği: yalnız v, dil, kod, neden, baslik, hedefler[{element_id, hash, metin}], baglam[], parcalar[{sid, pid, metin}]. İhlal → geçersiz, çağrı yok. */
+/* İstek temizliği: yalnız v, dil, kod, neden, baslik, hedefler[{element_id, hash, metin}], baglam[], parcalar[{sid, pid, metin}]. İhlal → geçersiz, çağrı yok.
+   #93 §K7: isteğe bağlı cikar[] = istemcinin hesapladığı ÇIKARILABİLİR sayılar (doğrulanmamış, kullanıcı verisi değil, hiçbir kaynak parçasında yok; ≤8,
+   yalnız rakam/ayraç, hedef metinde birebir geçmeli, yalnız UNVERIFIED_NUMBERS/UNSUPPORTED_NUMERIC_CLAIM). Modele removable_numbers diye gider; onDogrula
+   bu iki kodda listede olmayan sayının düşmesini ve hiçbir şeyi çıkarmayan/kaynağa bağlamayan ifade önerisini (yumuşatma) reddeder. */
 const onIstekTemizle = (body: any): any => {
   if (!body || typeof body !== "object" || Number(body.v) !== 1) return { hata: "v" };
-  if (Object.keys(body).some((k) => !["action", "v", "dil", "kod", "neden", "baslik", "hedefler", "baglam", "parcalar"].includes(k))) return { hata: "alan" };
+  if (Object.keys(body).some((k) => !["action", "v", "dil", "kod", "neden", "baslik", "hedefler", "baglam", "parcalar", "cikar"].includes(k))) return { hata: "alan" };
   const kod = String(body.kod || ""); if (!ON_KOD.includes(kod)) return { hata: "kod" };
   const metinMi = (x: any, n: number, bos = false) => typeof x === "string" && (bos || x.trim().length > 0) && x.length <= n && !GUVENSIZ.test(x);
   const neden = body.neden == null ? "" : body.neden, baslik = body.baslik == null ? "" : body.baslik;
@@ -2442,19 +2576,25 @@ const onIstekTemizle = (body: any): any => {
     if (pid !== "p" + idHash(sid + "|" + m) || parcalar.some((x) => x.pid === pid)) return { hata: "pid" };
     parcalar.push({ sid, pid, metin: m });
   }
-  return { dil: body.dil === "en" ? "en" : "tr", kod, neden, baslik, hedefler, baglam: B.slice(), parcalar };
+  const C = body.cikar == null ? [] : body.cikar;
+  if (!Array.isArray(C) || C.length > 8 || (C.length && kod !== "UNVERIFIED_NUMBERS" && kod !== "UNSUPPORTED_NUMERIC_CLAIM") || C.some((x: any, i: number) => typeof x !== "string" || !/^\d[\d., ]{0,23}$/.test(x) || C.indexOf(x) !== i || !hedefler.some((h) => h.metin.replace(/[\u00A0\u2007\u2009\u202F]/g, " ").includes(x)))) return { hata: "cikar" };
+  return { dil: body.dil === "en" ? "en" : "tr", kod, neden, baslik, hedefler, baglam: B.slice(), parcalar, cikar: C.slice() };
 };
 const onGovde = (tm: any) => JSON.stringify({ model: ID_MODEL, temperature: 0, max_completion_tokens: 2500, response_format: { type: "json_object" }, reasoning_effort: "low", include_reasoning: false,
   messages: [{ role: "system", content: ON_SISTEM(tm.dil) }, { role: "user", content: JSON.stringify({ issue: { code: tm.kod, note: tm.neden }, slide_title: tm.baslik,
-    targets: tm.hedefler.map((h: any) => ({ element_id: h.element_id, hash: h.hash, text: h.metin })), context: tm.baglam, passages: tm.parcalar.map((p: any) => ({ sid: p.sid, pid: p.pid, text: p.metin })) }) }] });
+    targets: tm.hedefler.map((h: any) => ({ element_id: h.element_id, hash: h.hash, text: h.metin })), context: tm.baglam, passages: tm.parcalar.map((p: any) => ({ sid: p.sid, pid: p.pid, text: p.metin })), ...(tm.cikar && tm.cikar.length ? { removable_numbers: tm.cikar } : {}) }) }] });
 /* Yanıt doğrulayıcı: tek hata bütün öneriyi düşürür. Dönen öneri istemcide yine doğrulanır. */
 const onDogrula = (tm: any, ham: unknown): { oneri: any } | { hata: string } => {
   if (typeof ham !== "string" || !ham || ham.length > ON_MAX_YANIT) return { hata: "bos" };
-  let j: any = null; try { j = JSON.parse(ham); } catch { return { hata: "json" }; }
+  /* #93 §O4: tek öneri yolu ('icerik_onar') çıplak JSON.parse ile okuyordu; yazım ve toplu onarımın kullandığı sınırlı biçim onarımı (kod çiti, ham satır
+     sonu, geçersiz kaçış, sondaki virgül: jsonCoz/jsonOnar) burada da. Kesik yanıt tamamlanmaz; içerik denetimi aşağıda aynı. */
+  let j: any = null; try { j = JSON.parse(ham); } catch { j = typeof jsonCoz === "function" ? jsonCoz(ham) : null; if (j == null) return { hata: "json" }; }
   /* #85: canlıda öneriler biçim yüzünden düşüyordu (fazladan alan, karmanın yanlış yankılanması, 7. sınırlama). Çıktı zaten yalnız bilinen
      alanlardan yeniden kurulur: fazladan alan okunmaz, karma istek öğesinden yazılır, uzun dizi kırpılır. Güvenlik/sayı/atıf/olumsuzluk aynı. */
   if (!j || typeof j !== "object" || Array.isArray(j) || ON_ALAN.some((k) => !(k in j))) return { hata: "alan" };
   if (j.issue_code !== tm.kod || !ON_TUR.includes(j.proposal_type)) return { hata: "tur" };
+  const uyumKod = typeof ON_UYUM !== "undefined" && ON_UYUM.includes(tm.kod);      /* #93 §O5 (typeof: onDogrula'yı adıyla dilimleyen düzenekler) */
+  if (uyumKod && j.proposal_type !== "fact_revision" && j.proposal_type !== "insufficient_evidence") return { hata: "tur" };
   const dizi = (x: any, n: number, boy: number) => Array.isArray(x) && x.length <= 3 * n && x.every((s: any) => typeof s === "string" && s.length <= boy && !GUVENSIZ.test(s) && !/[<>]/.test(s));
   if (!dizi(j.preserved_facts, 12, 200) || !dizi(j.added_facts, 12, 200) || !dizi(j.limitations, 6, 200) || typeof j.reason !== "string" || j.reason.length > 1200 || GUVENSIZ.test(j.reason) || /[<>]/.test(j.reason)) return { hata: "metin" };
   j.preserved_facts = j.preserved_facts.slice(0, 12); j.limitations = j.limitations.slice(0, 6); j.reason = j.reason.slice(0, 300);      /* added_facts kırpılmaz: wording_only denetimi tam diziye bakar */
@@ -2470,6 +2610,8 @@ const onDogrula = (tm: any, ham: unknown): { oneri: any } | { hata: string } => 
   if ((j.proposal_type === "source_qualified" || j.proposal_type === "fact_revision") && !kanit.length) return { hata: "kanit" };
   if (j.proposal_type === "wording_only" && j.added_facts.length) return { hata: "olgu" };
   const izinli = new Set<string>(tm.parcalar.filter((p: any) => kanit.some((k) => k.pid === p.pid)).flatMap((p: any) => onSayilar(p.metin))), hedefler: any[] = [];
+  /* #93 §K7: doğrulanmamış sayı kodlarında düşen sayı yalnız istekteki cikar listesinden olabilir; yazımı değişen sayı (1.234 → 1,234) düşmüş sayılmaz */
+  const sayiKod = tm.kod === "UNVERIFIED_NUMBERS" || tm.kod === "UNSUPPORTED_NUMERIC_CLAIM", cikar = new Set<string>((tm.cikar || []).flatMap((x: string) => onSayilar(x))), rk = (x: string) => x.replace(/[.,]/g, ""); let cikti = 0;
   for (const t of T) {
     if (!t || typeof t !== "object" || Array.isArray(t)) return { hata: "hedef" };
     const h = tm.hedefler.find((x: any) => x.element_id === t.element_id), y = t.replacement_text;
@@ -2478,9 +2620,12 @@ const onDogrula = (tm: any, ham: unknown): { oneri: any } | { hata: string } => 
     const adres = (s: string): string[] => (s.match(/(https?:\/\/|www\.)[^\s)]+/gi) || []); if (adres(y).some((a) => !adres(h.metin).includes(a))) return { hata: "adres" };
     if (onAtiflar(y).some((a) => !onAtiflar(h.metin).includes(a))) return { hata: "atif" };
     const eski = new Set(onSayilar(h.metin)); if (onSayilar(y).some((n) => !eski.has(n) && (j.proposal_type === "wording_only" || !izinli.has(n)))) return { hata: "sayi" };
+    if (uyumKod) { const sA = onSayilar(h.metin).map(rk).sort().join("|"), sB = onSayilar(y).map(rk).sort().join("|"); if (sA !== sB) return { hata: "sayi" }; }      /* #93 §O5: kaynağa uydurma sayıya dokunamaz (parçadaki sayı da eklenemez) */
+    if (sayiKod) { const yeni = onSayilar(y), yr = new Set(yeni.map(rk)), dusen = [...eski].filter((n) => !yeni.includes(n) && !yr.has(rk(n))); if (dusen.some((n) => !cikar.has(n))) return { hata: "sayi" }; cikti += dusen.length; }
     if (onSay(ON_OLUMSUZ, h.metin) !== onSay(ON_OLUMSUZ, y) || onKutup(h.metin, y)) return { hata: "olumsuz" };      /* #54: olumsuzluk kutbu değişmez */
     hedefler.push({ element_id: h.element_id, expected_text_hash: h.hash, replacement_text: y });
   }
+  if (sayiKod && j.proposal_type === "wording_only" && !cikti) return { hata: "etkisiz" };      /* #93 §K7: yumuşatma düzeltme değil */
   const temiz = (s: string) => s.replace(ID_KONTROL, " ").replace(/\s+/g, " ").trim();
   return { oneri: { issue_code: tm.kod, proposal_type: j.proposal_type, targets: hedefler, evidence: kanit, preserved_facts: j.preserved_facts.map(temiz), added_facts: j.added_facts.map(temiz), reason: temiz(j.reason), limitations: j.limitations.map(temiz) } };
 };
@@ -3189,7 +3334,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     let checked = 0, unverified = 0;
     /* #85 KAYIPSIZ SÖZLEŞME: modelin geçerli içeriği sessizce düşmez. Düşen/taşınan her şey sayılır (engine.kayip) ve her asetat bir
        plan kaydı taşır (plan.id kalıcı; amaç, istenen tür, son tür, dönüşüm nedeni). İstemci aynı kararı yeniden vermez, plan.tur'u okur. */
-    const kayip = { yerTutucu: 0, madde: 0, tablo: 0, donusum: 0, baslikSayi: 0, tekMadde: 0, devam: 0, devamNota: 0, vaatEksik: 0 };
+    const kayip = { yerTutucu: 0, madde: 0, tablo: 0, donusum: 0, baslikSayi: 0, tekMadde: 0, devam: 0, devamNota: 0, vaatEksik: 0, etiket: 0 };      /* #93 §4: etiket: tek maddeden ayrılan etiketli birim sayısı (yalnız sayım) */
     const DONUSUM: Record<string, string> = { chart: "grafik_verisi_gecersiz", table: "tablo_bos", stat: "dogrulanmis_sayi_yok", time: "tarih_eksik", two: "taraf_adi_yok", quote: "cumle_degil", diagram: "diyagram_gecersiz" };
     /* Aynı destede bir özet cümlesi tırnak içinde Margaret Hamilton'a
        atfedilmişti. Söz kaynak metninde harfi harfine geçmiyorsa kişiye
@@ -3234,13 +3379,17 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       const kind = KINDS.includes(s.kind) ? s.kind : "list";
       const tz = { tasarim: YZ_TASARIM.includes(String(s.design)) ? String(s.design) : "", rol: YZ_ROL.includes(String(s.role)) ? String(s.role) : "" };      /* #84 */
       const yt = (t: string) => { const r = yerTutucu(t, lang); kayip.yerTutucu += r.n; return r.t; };      /* #85 */
-      const bullets = dropYear((Array.isArray(s.bullets) ? s.bullets : []).map((x: any) => yt(dropLead(dropAttr(dropDated(cleanCite(String(x || ""))))))).filter(Boolean));
+      const bullets0 = dropYear((Array.isArray(s.bullets) ? s.bullets : []).map((x: any) => yt(dropLead(dropAttr(dropDated(cleanCite(String(x || ""))))))).filter(Boolean));
+      /* #93 §4: "Etiket: cümle. Etiket: cümle." tek madde → ayrı maddeler (liste ve alıntı; son asetat dahil). Doğrulama ve uyarı dizinleri bölünmüş maddelerle hesaplanır */
+      let etk = 0;
+      const bullets: string[] = kind === "list" || kind === "quote" ? bullets0.flatMap((b: string) => { const u = etiketBol(b); if (!u) return [b]; etk += u.length; return u; }) : bullets0;
+      if (etk) kayip.etiket += etk;
       /* #85-T: fazla madde (zaman çizelgesinin 7. olayı dahil) görünür kalır: ayrı "(devam)" asetatına geçer (en çok 2 devam); ancak ondan da fazlası nota */
       /* Parçalar dengeli: 7 madde → 4 + 3 (6 + 1 değil). Bütün maddeler tek sayı serisiyse (≤12 nokta) bölünmez, grafik bütün seriyi çizer. */
       const bol = bullets.length > 6 && !(kind === "list" && bullets.length <= 12 && seriesOf(bullets)) ? Math.min(6, Math.ceil(bullets.length / Math.min(3, Math.ceil(bullets.length / 6)))) : 0;
       const fazlaB = bol ? bullets.splice(bol) : [];
       if (fazlaB.length > bol * 2) { kayip.madde += fazlaB.length - bol * 2; s.notes = `${String(s.notes || "").trim()} ${fazlaB.splice(bol * 2).join(" ")}`.trim(); }
-      if (kind === "quote" && !bullets.length) { const qt = String(s.quote || s.text || "").trim(); if (qt) bullets.push(qt); }
+      if (kind === "quote" && !bullets.length) { const qt = String(s.quote || s.text || "").trim(), qu = qt ? etiketBol(qt) : null; if (qu) { etk += qu.length; kayip.etiket += qu.length; bullets.push(...qu); } else if (qt) bullets.push(qt); }
       if (kind === "quote" && bullets.length) bullets[0] = safeQuote(bullets[0]);
       const warn: number[] = [];
       bullets.forEach((b: string, i: number) => { if (numTokens(b).length) { checked++; if (!verified(b, idx) && !verified(b, knownIdx)) { warn.push(i); unverified++; } } });
@@ -3286,6 +3435,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       /* Tek eksende üç ayrı birim grafik değildir: canlı destede (14.11.2026)
          "10 mil · 7 km · 20 saniye" aynı çubuk grafikte yan yana çizildi. */
       if (chart && mixedUnits(chart.labels)) chartOk = false;
+      if (k === "quote" && etk) k = "list";      /* #93 §4: etiketli birimlere ayrılan "alıntı" listedir */
       if (k === "quote" && bullets.length && !isSentence(bullets[0])) k = "list";
       if (k === "time" && !timeOk(bullets)) k = "list";
       /* İki taraf adı olmayan "two" karşılaştırma değildir: canlı destede (14.11.2026)
@@ -3384,9 +3534,22 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       }
       return (parts.length ? parts : pool.slice(0, 2).map((x) => `[${x.id}] ${x.snippet.slice(0, genisBaglam ? 900 : 500)}`)).join("\n").slice(0, max);
     };
-    const claims: { k: string; si: number; bi: number; text: string; ctx: string; g?: boolean }[] = [];
+    /* #93 §K4 ÇAPRAZ KAYNAK BAĞLAMI (yeni model çağrısı yok): maddenin ≥2 haneli bir sayısı asetatın KENDİ kaynaklarının hiçbirinde yoksa (S1 bu yüzden
+       uyarır) ve o sayıların hepsi başka TEK bir kaynakta geçiyorsa, o kaynaktan sayının çevresindeki pencere AYNI isteğe eklenir. Sınır: madde başına
+       tek kaynak; iddia başına kaynak parçası bütçesi (420 / Gemini 1600) AŞILMAZ, yarısı çapraz parçaya ayrılır; yük sınırları (10 000 / 40 000 /
+       4 500) aynı. Denetçi bağlam kuralıyla (CONTEXT) "ok" derse asetatın kaynak bağı düzelir (hedefli blok gibi: s.src'ye eklenir, S1 uyarısı kalkar);
+       sayı o kaynakta başka bir iddia için geçiyorsa "ok" gelmez, uyarı kalır ve madde o kaynağın bağlamına göre YENİDEN YAZILMAZ. */
+    const disFor = (ids: number[], claim: string): { id: number; text: string; at: number } | null => {
+      if (!ids.length) return null;      /* atıfsız asetatta havuz zaten bütün kaynaklar */
+      const say = numTokens(claim).filter((t) => t.replace(/\D/g, "").length >= 2); if (!say.length || say.length > 8) return null;      /* #93 denetim (GV): maddenin BÜTÜN sayıları; önce ilk dördüne bakılıyordu, beşinci sayı hiçbir kaynakta yokken çapraz parça bağlanıyordu */
+      const own = srcs.filter((x) => ids.includes(x.id)), eksik = say.filter((t) => !own.some((x) => sayiRx(t).test(x.text))); if (!eksik.length) return null;
+      const o = srcs.find((x) => !ids.includes(x.id) && eksik.every((t) => sayiRx(t).test(x.text))); if (!o) return null;
+      const m = sayiRx(eksik[0]).exec(o.text); return m ? { id: o.id, text: o.text, at: m.index } : null;
+    };
+    const disParca = (d: { id: number; text: string; at: number }, boy: number) => { const w = Math.max(40, Math.floor((boy - 14) / 2)); return `[${d.id}] …${d.text.slice(Math.max(0, d.at - w), d.at + w)}…`.slice(0, boy); };
+    const claims: { k: string; si: number; bi: number; text: string; ctx: string; g?: boolean; dis?: number; disK?: { id: number; text: string; at: number } }[] = [];
     slides.forEach((s: any, si: number) => {
-      s.bullets.forEach((b: string, bi: number) => { if (b.length > 12) claims.push({ k: `${si}.b${bi}`, si, bi, text: b, ctx: ctxFor(s.src, b) }); });
+      s.bullets.forEach((b: string, bi: number) => { if (b.length > 12) { const dk = disFor(s.src, b); claims.push({ k: `${si}.b${bi}`, si, bi, text: b, ctx: ctxFor(s.src, b), ...(dk ? { dis: dk.id, disK: dk } : {}) }); } });
       s.stats.forEach((x: any, bi: number) => claims.push({ k: `${si}.s${bi}`, si, bi, text: `${x.value} — ${x.label}`, ctx: ctxFor(s.src, x.value + " " + x.label) }));
     });
     /* KISA NOT UZATILIR (14.11.2026): yazara 45-80 kelime söylendiği hâlde üç
@@ -3428,7 +3591,7 @@ Return ONLY JSON: {"r":[{"i":0,"notes":""}]}`;
       /* #80 L-10: güvenlik bağlamındaki tablo satırı (başlıklarıyla) da denetlenir; önce tablo hücreleri hiç denetime girmiyordu */
       if (s.table && Array.isArray(s.table.rows)) s.table.rows.forEach((r: any, ri: number) => { const hd = (s.table.headers || []).map(String), cs = (Array.isArray(r) ? r : []).map(String); const t = cs.map((c: string, j: number) => (hd[j] ? hd[j] + ": " : "") + c).join(" · "); if (t.length > 12 && GUV_BAGLAM.test(t + " " + s.title)) claims.push({ k: `${si}.r${ri}`, si, bi: ri, text: t, ctx: ctxFor(s.src, t), g: true }); });
     });
-    const meaning = { checked: 0, flagged: 0, fixed: 0, betimsel: 0 };
+    const meaning = { checked: 0, flagged: 0, fixed: 0, betimsel: 0 };      /* #93 §K4: ayrıca capraz / caprazOk (çapraz parça eklenen iddia / bağı düzelen madde; yalnız sayı), aşağıda yazılır */
     if (claims.length && body?.meaningCheck !== false) {
       const LL = lang === "en" ? "English" : "Turkish (Türkçe)";
       const sysV = `You are a strict fact checker. For each CLAIM, read its SOURCE EXCERPTS and decide:
@@ -3445,11 +3608,12 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
       const rank = (c: any) => { const t = c.k.split(".")[1][0]; return t === "s" ? 0 : t === "c" || c.g ? 1 : t === "b" && numTokens(c.text).length ? 2 : t === "n" ? 3 : 4; };
       /* #85: Gemini yazdıysa denetim de Gemini'de (yazımda çalışan model), geniş kanıt penceresiyle (iddia başına 1600, yük 40 bin);
          olmazsa eski Groq yolu (420 / 10 bin). Kalan süre yoksa denetim atlanır ve meaning.atlandi = "sure" (sessiz başarı yok). */
-      const pack = (limit: number, kes = 420) => { const out: any[] = []; let used = 0; for (const c of [...claims].sort((a, b) => rank(a) - rank(b))) { const it = { k: c.k, claim: c.text, source: c.ctx.slice(0, kes) }; const len = JSON.stringify(it).length; if (used + len > limit) break; used += len; out.push(it); } return out; };
+      const pack = (limit: number, kes = 420) => { const out: any[] = []; let used = 0; for (const c of [...claims].sort((a, b) => rank(a) - rank(b))) { const it = { k: c.k, claim: c.text, source: c.ctx.slice(0, kes) }; if (c.disK) { const yari = Math.floor(kes / 2); it.source = c.ctx.slice(0, kes - yari - 1) + "\n" + disParca(c.disK, yari); }      /* #93 §K4: çapraz parça aynı bütçenin (kes) yarısını kullanır */
+        const len = JSON.stringify(it).length; if (used + len > limit) break; used += len; out.push(it); } return out; };
       let payload = genisBaglam ? pack(40000, 1600) : pack(10000);
       let gv: any = { ok: false, status: 0, data: null };
       if (kalan() < 12000) { (meaning as any).atlandi = "sure"; cagri.atlanan.push("anlam"); }
-      else if (genisBaglam) gv = await yardim("anlam", sysV, JSON.stringify(payload), "openai/gpt-oss-20b", 5000, 30000, "gemini", yzIz.model || "", () => JSON.stringify(pack(4500)));      /* #87: Groq yedeği boyuttan atlanıyordu → öncelikli iddialar küçük yükle */
+      else if (genisBaglam) gv = await yardim("anlam", sysV, JSON.stringify(payload), "openai/gpt-oss-20b", 5000, 30000, "gemini", yzIz.model || "", () => { payload = pack(4500); return JSON.stringify(payload); });      /* #94 F-02: Groq yedeği küçük yükle denetlerse sayım ve kimlik kümesi GERÇEKTEN gönderilen paketten */      /* #87: Groq yedeği boyuttan atlanıyordu → öncelikli iddialar küçük yükle */
       else if (gKey && motor === "hibrit") {
         // ayrı model: aynı dakikada ana yazımla aynı token sınırına takılmasın
         cagri.groq++; gv = await groq(gKey, "openai/gpt-oss-20b", sysV, JSON.stringify(payload), 3000, Math.min(30000, kalan() - 6000));
@@ -3458,11 +3622,18 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
       } else gv = await yardim("anlam", sysV, JSON.stringify(payload), "openai/gpt-oss-20b", 3000, 30000, "gemini");
       let rv: any = null; try { rv = JSON.parse(gv.data?.choices?.[0]?.message?.content || ""); } catch { rv = null; }
       if (gv.ok && rv && Array.isArray(rv.r)) {
-        meaning.checked = payload.length;
+        (meaning as any).capraz = payload.filter((p: any) => claims.some((x) => x.k === p.k && x.dis != null)).length;
+        /* #94 F-02: yalnız GÖNDERİLEN paketteki kimliğin kararı uygulanır (paket dışı / uydurma / yinelenen kimlik yok sayılır); denetlenen sayısı = paketteki yanıtlanan farklı kimlik */
+        const PK = new Set(payload.map((p: any) => p.k)), GOR = new Set<string>(); (meaning as any).gonderilen = payload.length;
         for (const r of rv.r) {
-          const c = claims.find((x) => x.k === r?.k); if (!c) continue;
+          const k0 = String(r?.k || ""); if (!PK.has(k0) || GOR.has(k0)) { if (!PK.has(k0)) (meaning as any).paketDisi = ((meaning as any).paketDisi || 0) + 1; continue; }
+          const c = claims.find((x) => x.k === k0); if (!c) continue; GOR.add(k0); meaning.checked = GOR.size;
           const s: any = slides[c.si]; const why = String(r?.why || "").slice(0, 90); const fix = String(r?.fix || "").trim();
           const tur = c.k.split(".")[1][0];
+          /* #93 §K4: çapraz parçalı madde. "ok" → sayı ve bağlam öteki kaynakta: kaynak bağı düzelir, S1 uyarısı kalkar. "mislabel" → madde başka
+             kaynağın bağlamına göre yeniden yazılmaz (aynı sayı, başka iddia): uyarılı kalır. */
+          if (c.dis != null && tur === "b" && r.v === "ok") { if (!s.src.includes(c.dis)) s.src.push(c.dis); s.warn = (s.warn || []).filter((b: number) => b !== c.bi); if (s.why) delete s.why[c.bi]; (meaning as any).caprazOk = ((meaning as any).caprazOk || 0) + 1; continue; }
+          if (c.dis != null && tur === "b" && r.v === "mislabel") { meaning.flagged++; if (!s.warn.includes(c.bi)) s.warn.push(c.bi); (s.why = s.why || {})[c.bi] = why || "kaynakta bu anlamda geçmiyor"; continue; }
           if (tur === "r") { if (r.v === "unsupported" || r.v === "mislabel") { (s.guv = s.guv || []).push({ yer: "tablo", metin: (Array.isArray(s.table?.rows?.[c.bi]) ? s.table.rows[c.bi] : []).map(String).join(" · ").slice(0, 300), why: why || "kaynakta bu anlamda geçmiyor" }); meaning.flagged++; } continue; }      /* #80 L-10: yalnız uyarı */
           if (tur === "n") {   // not cümlesi: düzeltilebiliyorsa düzelt, yoksa söyletme
             if (r.v === "mislabel" && fix && numTokens(fix).every((t) => numTokens(c.text).includes(t))) { s._ns[c.bi] = fix; meaning.fixed++; }
@@ -3522,7 +3693,7 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
       }
     }
     slides.forEach((s: any) => {
-      if (s._ns) { const nt = s._ns.filter(Boolean).join(" "); if (nt) s.notes = nt; delete s._ns; }
+      if (s._ns) { const nt = s._ns.filter(Boolean).join(" "); if (nt) s.notes = nt; else if (s._ns.length) s.notes = ""; delete s._ns; }      /* #94 F-02: bütün not cümleleri reddedildiyse özgün not GERİ GELMEZ (önce "if (nt)" boş sonuçta reddedilen notu bırakıyordu); istemci notu boş görür ve taslağı yerelde, etiketli kurar */
       // Etiketi kaynakla örtüşmeyen grafik çizilmez: değerler uyarılı maddeye iner.
       /* #79 L-24: aynı etiket + aynı değer zaten bir maddedeyse ("2025 … 1,850 t CO₂ avoided") yinelenmez; uyarı o maddeye geçer.
          S10'da 3 madde + 3 yineleme = 6 madde oldu, istemci de onu "(continued)" asetatına böldü (A6 değerleri binliksiz yinelendi). */

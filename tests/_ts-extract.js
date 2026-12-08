@@ -231,11 +231,25 @@ function loadFromSource(relativePath, names) {
 // Tespit fn.constructor.name ile yapilir; `async` ilan edilmemis ama yine de
 // Promise donen bir test eski yoldan (hemen baslayarak) islenir.
 function makeRunner() {
-  const state = { passed: 0 };
+  const state = { passed: 0, skipped: 0 };
+  // #94 F-06: test gövdesi "ATLANDI" satırı yazıp dönerse o test GEÇTİ sayılmaz.
+  // Önce `ok` + "N test gecti" içinde sayılıyordu (sunum-inceleme-yonlendirme C1:
+  // 1 atlanan, 20 gecti). Sıra korunur: senkron ve async (sırayla koşan) testlerde
+  // satır o testin içinde yazılır; async ilan edilmemiş thenable'lar eşzamanlı
+  // koştuğu için ayrıştırılamaz ve eskisi gibi sayılır.
+  let atla = null;
+  const log0 = console.log;
+  console.log = function () {
+    if (atla && /^\s*(?:·\s*)?ATLANDI\b/.test(String(arguments[0]))) atla.v = true;
+    return log0.apply(console, arguments);
+  };
   const deferred = [];   // async test thunk'lari — henuz CAGRILMADI
   const started = [];    // async ilan edilmemis ama thenable donenler
 
-  const pass = (name) => { state.passed++; console.log(`  ok    ${name}`); };
+  const pass = (name, sk) => {
+    if (sk && sk.v) { state.skipped++; log0(`  atla  ${name}  (ATLANDI — gecti sayilmadi)`); return; }
+    state.passed++; log0(`  ok    ${name}`);
+  };
   const fail = (name, e) => {
     console.error(`  FAIL  ${name}\n        ${e && e.message ? e.message : e}`);
     process.exitCode = 1;
@@ -247,17 +261,20 @@ function makeRunner() {
       return;
     }
     let result;
+    const sk = atla = { v: false };
     try {
       result = fn();
     } catch (e) {
+      atla = null;
       fail(name, e);
       return;
     }
+    atla = null;
     if (result && typeof result.then === 'function') {
       started.push(result.then(() => pass(name), (e) => fail(name, e)));
       return;
     }
-    pass(name);
+    pass(name, sk);
   }
 
   async function summary() {
@@ -265,15 +282,18 @@ function makeRunner() {
     if (deferred.length) {
       console.log(`\n  (${deferred.length} async test sirayla kosuyor)\n`);
       for (const { name, fn } of deferred) {
+        const sk = atla = { v: false };
         try {
           await fn();
-          pass(name);
+          atla = null;
+          pass(name, sk);
         } catch (e) {
+          atla = null;
           fail(name, e);
         }
       }
     }
-    console.log(`\n${state.passed} test gecti${process.exitCode ? ' (BASARISIZ olanlar var)' : ''}\n`);
+    log0(`\n${state.passed} test gecti${state.skipped ? `, ${state.skipped} atlandi` : ''}${process.exitCode ? ' (BASARISIZ olanlar var)' : ''}\n`);
   }
 
   return { test, summary, state };

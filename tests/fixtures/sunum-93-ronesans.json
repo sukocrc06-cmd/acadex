@@ -1,0 +1,558 @@
+{
+ "_not": "#93 fixture: canlı v92 Rönesans destesinin (06.12.2026, 12 asetat, TR) PPTX çıktısından geri kurulmuş SUNUCU YANITI TAKLİDİDİR; canlı başarı kanıtı değildir. Başlık, madde, tablo hücresi, konuşmacı notu ve kaynakça künyesi PPTX metninden birebir (tests dışındaki kur betiği satırları önekle çeker). PPTX düzen ve onarım SONRASI çıktıdır; geri kurulanlar: (1) asetat 3 ve 10 çıktıda üç \"Etiket: cümle.\" birimini taşıyan TEK paragraftır; görev tanımı gereği TEK madde olarak bırakıldı (regresyon vakası). DİKKAT: canlı kapanış notu \"Kuramsal Dönüşüm, Hümanist Felsefe, Evrensel Miras\" diye üç etiketi sayıyor (not basım anında sonuç asetatının ilk üç maddesinden yazılır); yani basım anında asetat 10 ÜÇ maddeydi ve tek paragrafa birleşme büyük olasılıkla teslim öncesi onarımda (\"Asetat 3/10: metin düzeltildi\") oldu. Bu fixture basılınca kapanış notu yalnız ilk etiketi sayar (canlıdan tek fark). Üç maddeli hâl \"beklenen.tekMadde.*.birimler\" altında birebir duruyor. (2) Asetat 7 çıktıda \"Adım n\" kutusu + çıplak etiket (\"Kuralların Esnetilmesi.\") + notta \"Ayrıntı:\" kuyruğu; burada yazıcının biçimiyle \"Adım n: etiket — açıklama\" olarak birleştirildi (açıklama nottaki kuyruktan birebir, ayraç \" — \" varsayım), not kuyruksuz. (3) Asetat 4 tarih kutusu + metin \"tarih: metin\" maddesi yapıldı; asetat 6 kart başlığı + metin \"Ad: metin\" yapıldı. (4) src dizileri çıktıdaki [n] etiketlerinden; asetat 3 ve 10 çıktıda atıfsız (src boş). (5) Tür/tasarım/rol/plan kurgu penceresindeki düzen adlarından (fotoğraf + açıklama, zaman çizelgesi, iki kolon, kartlar, ikon kartları, tablo) geri kuruldu; görsel ipuçları künyelerden tahmin, kapak ipucu #91 fixture'ından. (6) warn/why: canlıda asetat 4 ve 8 \"kaynakla doğrulanmamış ifade (sarı)\" aldı; hangi satır olduğu görünmüyor: 4'te sayısız okunan tek satır (14. Yüzyıl), 8'de dizin VARSAYIM, why gerekçeleri yeniden yazıldı. (7) konu metni, not, engine sayıları (queries/web/wiki) kayıtlı değil: konu deste başlığından. KAYNAK PARÇALARI SENTETİKTİR; canlı kaynak metni değildir (her kaynağa asetat 4/5/8 iddialarına gevşekçe uyan düz betimleyici cümleler; Giotto 1267–1337 kaynak 2'de). Temsil edilemeyenler \"beklenen.temsilEdilmeyen\" altında.",
+ "konu": "Rönesans sanatının gelişimi ve dönemleri",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Rönesans Sanatının Gelişimi ve Dönemleri",
+  "cover_image": {
+   "q": "",
+   "entity": "Florence Cathedral"
+  },
+  "engine": {
+   "queries": 4,
+   "web": 7,
+   "wiki": 0,
+   "surum": 92
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "rönesans ve barok dönemi sanatçılarına ait eskizlerin temel sanat ...",
+    "url": "https://atauni.edu.tr/yuklemeler/43a6e497b76be9bfb717c574e03e9623.pdf",
+    "site": "atauni.edu.tr",
+    "date": "",
+    "apa": "atauni.edu.tr. (t.y.). rönesans ve barok dönemi sanatçılarına ait eskizlerin temel sanat .... Erişim tarihi: 6 Aralık 2026. https://atauni.edu.tr/yuklemeler/43a6e497b76be9bfb717c574e03e9623.pdf",
+    "parca": [
+     {
+      "metin": "Rönesans ve Maniyerizm dönemi sanatçıları eskizlerinde uzatılmış figürlere ve hareketli kompozisyonlara yönelmiştir. Kuzey Rönesansı'nda Jan van Eyck ve Albrecht Dürer ayrıntıcı bir doğa gözlemini sürdürmüştür.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Dünya ‘Sanat Tarihini Şekillendiren’ En Ünlü Rönesans Dönemi Sanatçıları ve Eserleri - Webtekno – Güncel Teknoloji Haberleri ve Video İncelemeleri",
+    "url": "https://www.webtekno.com/ronesans-donemi-sanatcilari-h132727.html",
+    "site": "webtekno.com",
+    "date": "",
+    "apa": "webtekno.com. (t.y.). Dünya ‘Sanat Tarihini Şekillendiren’ En Ünlü Rönesans Dönemi Sanatçıları ve Eserleri - Webtekno – Güncel Teknoloji Haberleri ve Video İncelemeleri. Erişim tarihi: 6 Aralık 2026. https://www.webtekno.com/ronesans-donemi-sanatcilari-h132727.html",
+    "parca": [
+     {
+      "metin": "Giotto di Bondone (1267–1337), İtalyan resminin öncüsü sayılır ve kendisinden sonraki Rönesans sanatçılarına yol göstermiştir. Leonardo da Vinci, Michelangelo ve Raffaello Yüksek Rönesans'ın en tanınmış ustalarıdır.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "10 Ünlü Rönesans Sanatçısı Ve Eserleri",
+    "url": "https://www.kitaptansanattan.com/10-unlu-ronesans-sanatcisi-eserleri",
+    "site": "kitaptansanattan.com",
+    "date": "",
+    "apa": "kitaptansanattan.com. (t.y.). 10 Ünlü Rönesans Sanatçısı Ve Eserleri. Erişim tarihi: 6 Aralık 2026. https://www.kitaptansanattan.com/10-unlu-ronesans-sanatcisi-eserleri",
+    "parca": [
+     {
+      "metin": "Giotto, yaşamdan çizim yaparak doğaya sadık figürler resmetmiştir. Masaccio ve Donatello perspektif ve insan anatomisi üzerinde çalışmış, Botticelli mitolojik konuları işlemiştir. Hieronymus Bosch fantastik yaratıklarla dolu resimleriyle tanınır.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "RÖNESANS Ansiklopediler",
+    "url": "https://ansiklopedi.tubitak.gov.tr/ansiklopedi/ronesans",
+    "site": "ansiklopedi.tubitak.gov.tr",
+    "date": "",
+    "apa": "ansiklopedi.tubitak.gov.tr. (t.y.). RÖNESANS Ansiklopediler. Erişim tarihi: 6 Aralık 2026. https://ansiklopedi.tubitak.gov.tr/ansiklopedi/ronesans",
+    "parca": [
+     {
+      "metin": "Rönesans, 14. yüzyıldan 17. yüzyıla kadar Avrupa'da antik Yunan ve Roma kültürüne ilginin yeniden canlandığı dönemdir. Kuzey Avrupa'da Jan van Eyck yağlı boya tekniğini geliştirmiştir.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "İtalyan Rönesans sanatı,",
+    "url": "https://tr.alegsaonline.com/art/48604",
+    "site": "tr.alegsaonline.com",
+    "date": "",
+    "apa": "tr.alegsaonline.com. (t.y.). İtalyan Rönesans sanatı,. Erişim tarihi: 6 Aralık 2026. https://tr.alegsaonline.com/art/48604",
+    "parca": [
+     {
+      "metin": "Erken Rönesans'ta Masaccio ve Donatello üç boyutlu mekân ve gerçekçi insan figürü üzerinde durmuştur. Yüksek Rönesans'ta Leonardo da Vinci, Michelangelo ve Raphael öne çıkar.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "RÖNESANS DÖNEMİ RESİM SANATI.doc",
+    "url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=113401",
+    "site": "acikders.ankara.edu.tr",
+    "date": "",
+    "apa": "acikders.ankara.edu.tr. (t.y.). RÖNESANS DÖNEMİ RESİM SANATI.doc. Erişim tarihi: 6 Aralık 2026. https://acikders.ankara.edu.tr/mod/resource/view.php?id=113401",
+    "parca": [
+     {
+      "metin": "Giotto, Assisi ve Padua'daki fresklerinde Orta Çağ'ın şematik resim anlayışından uzaklaşarak mekân ve hacim duygusu kazandırmıştır. Sfumato ve chiaroscuro Yüksek Rönesans resminde ışık ve gölge geçişlerini yumuşatır.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Rönesans Sanatının Kapsamı ve Antik Kültür Etkisi",
+    "kind": "list",
+    "bullets": [
+     "Tanım ve Anlam: Yeniden doğuş anlamına gelen Rönesans, 14. yüzyıldan 17. yüzyıla kadar Avrupa kültüründe antik Greko-Romen kültürüne ilginin arttığı büyük bir değişim dönemidir. Ekonomik Temel: Coğrafi keşifler sayesinde ticaretin gelişmesi, kasasını altınla dolduran zengin bir sınıfın ve sanata meraklı patronların oluşmasını sağlamıştır. Sanatsal Dönüşüm: Skolastik düşüncenin zayıflamasıyla birlikte resim, heykel ve mimari kuramsal çalışmalarla zanaat olmaktan çıkıp sanat niteliği kazanmıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [],
+    "warn": [],
+    "notes": "Rönesans, Orta Çağ'ın skolastik ve soyut dünya görüşünden uzaklaşılarak antik Greko-Romen kültürüne yönelinen büyük bir kültürel dönüşüm sürecidir. Coğrafi keşifler sonucunda zenginleşen tüccar sınıfı, sanatın en büyük koruyucusu konumuna gelmiştir. Bu dönemde resim, heykel ve mimari alanları kuramsal temeller kazanarak zanaat statüsünden sanat statüsüne yükselmiştir. Şimdi, bu sanatsal uyanışın kökenini oluşturan protorenesans sürecine yakından bakacağız.",
+    "image": {
+     "q": "",
+     "entity": "Sandro Botticelli"
+    },
+    "tasarim": "list",
+    "rol": "definition",
+    "plan": {
+     "id": "p1",
+     "amac": "definition",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Protorenesans Dönemi ve Giotto'nun Devrimci Rolü",
+    "kind": "time",
+    "bullets": [
+     "1267–1337: Giotto di Bondone, yaşamış olduğu dönem tam olarak Rönesans olmasa da kendisinden sonraki sanatçılara fikir babası olması nedeniyle tarihe geçmiştir.",
+     "1300'ler: Assisi ve Padua’daki fresklerde Orta Çağ’ın yüzeysel ve şematik resim anlayışı kırılarak mekan, hacim ve anlatım yenilikleri getirilmiştir.",
+     "14. Yüzyıl: İtalyan ressam Giotto, iki yüz yıldır ihmal edilmiş olan yaşamdan çizim tekniğini yeniden başlatarak doğaya sadık tasvirler üretmiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     6
+    ],
+    "warn": [
+     2
+    ],
+    "notes": "Protorenesans dönemi, İtalyan resminin babası kabul edilen Giotto di Bondone'nin çığır açan çalışmalarıyla şekillenmiştir. Giotto, Padua'daki Arena Şapeli fresklerinde figürlere şaşırtıcı bir hacim kazandırmış ve doğayı o güne kadar görülmemiş bir gerçeklikle resmetmiştir. Bu dönem, sonraki yüzyıllarda tam anlamıyla patlak verecek olan Rönesans estetiğinin hazırlayıcısı olmuştur. Sırada, perspektif kurallarının resim sanatına eklendiği Erken Rönesans dönemi yer almaktadır.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "timeline",
+    "rol": "chronology",
+    "why": {
+     "2": "Kaynak parçası bu ifadeyi bu biçimde desteklemiyor."
+    },
+    "plan": {
+     "id": "p2",
+     "amac": "chronology",
+     "istenen": "time",
+     "tur": "time",
+     "tasarim": "timeline"
+    }
+   },
+   {
+    "title": "Erken Rönesans ve Yüksek Rönesans Ustalarının Karşılaştırması",
+    "kind": "two",
+    "bullets": [
+     "Perspektif ve İnsan: Masaccio ve Donatello gibi öncüler, üç boyutlu mekan algısını ve gerçekçi insan anatomisini sanat dünyasına kazandırmıştır.",
+     "Hümanist Yaklaşım: Botticelli, mitolojik konuları işleyerek güzellik ve erdemi erdemli bir plastik dille eserlerine yansıtmıştır.",
+     "Görsel Zirve: Leonardo da Vinci, Michelangelo ve Raphael üçlüsü, görsel sanatların en kusursuz ve anıtsal zirvesini şekillendirmiştir.",
+     "Teknik Ustalık: Sfumato ve chiaroscuro gibi ileri boyama teknikleriyle ışık ve gölge geçişleri kusursuzlaştırılmıştır."
+    ],
+    "stats": [],
+    "heads": [
+     "Erken Rönesans",
+     "Yüksek Rönesans"
+    ],
+    "split": 2,
+    "src": [
+     3,
+     5,
+     6
+    ],
+    "warn": [],
+    "notes": "Erken Rönesans, perspektif arayışlarının ve insan anatomisinin yeniden keşfedildiği bir dönemdir; Donatello ve Masaccio gibi isimler bu temelleri atmıştır. Buna karşılık Yüksek Rönesans, Leonardo da Vinci, Michelangelo ve Raphael gibi ustalarla görsel sanatların mutlak zirvesini temsil eder. Bu ikinci dönemde teknik kusursuzluk, kompozisyon kolaylığı ve derin bir görsel parlaklık elde edilmiştir. Bir sonraki slaytta Yüksek Rönesans’ın bu büyük ustalarının belirleyici özelliklerini inceleyeceğiz.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "comparison",
+    "plan": {
+     "id": "p3",
+     "amac": "comparison",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Yüksek Rönesans Ustaları ve Evrensel Dehalar",
+    "kind": "list",
+    "bullets": [
+     "Leonardo da Vinci: Anatomi, optik ve mekanik alanlarındaki derin bilgisini Sfumato tekniği ile birleştirerek Mona Lisa ve Son Akşam Yemeği'ni yaratmıştır.",
+     "Michelangelo Buonarroti: Sistina Şapeli tavan freskleri ve Davut heykeli ile batı sanatının en etkili figürlerinden biri olarak ilahi kudreti yansıtmıştır.",
+     "Raffaello Sanzio: Formun netliği ve kompozisyon kolaylığı ile Atina Okulu gibi başyapıtlar üreterek tarihi resim için en iyi modeli sunmuştur."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3
+    ],
+    "warn": [],
+    "notes": "Yüksek Rönesans ustaları, yalnızca sanat alanında değil, bilimin pek çok dalında da çığır açan evrensel dehalardı. Leonardo da Vinci doğayı ve insan anatomisini büyük bir titizlikle incelerken resimlerinde yumuşak geçişler kullandı. Michelangelo heykel ve fresklerinde insan formunu dramatik ve coşkulu bir güçle ele aldı. Raphael ise kompozisyonlarındaki denge ve zarafetle dönemin estetik anlayışını ölümsüzleştirdi. Şimdi, bu mükemmeliyetçi dengenin yerini alan Maniyerizm akımına geçiyoruz.",
+    "image": {
+     "q": "",
+     "entity": "Mona Lisa"
+    },
+    "tasarim": "cards",
+    "rol": "evidence",
+    "plan": {
+     "id": "p4",
+     "amac": "evidence",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Maniyerizm Akımının Doğuşu ve Biçimsel Gelişimi",
+    "kind": "list",
+    "bullets": [
+     "Adım 1: Yüksek Rönesans Ustalarının Mirası — Michelangelo ve diğer büyük ustaların kişisel ve ateşli tarzları sonraki nesillere örnek olmuştur.",
+     "Adım 2: Kuralların Esnetilmesi — Sanatçılar, klasik denge ve orantı kurallarını bir kenara bırakarak uzatılmış figürlere ve yapay renklere yönelmiştir.",
+     "Adım 3: Venedikli Maniyeristler — Tintoretto, uzun ve geniş perspektifler ile coşkulu ışık oyunları kullanarak bu akımı sınırlarına kadar taşımıştır."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3
+    ],
+    "warn": [],
+    "notes": "Maniyerizm akımı, Yüksek Rönesans'ın kusursuz denge ve oran arayışının ardından doğan Geç Rönesans dönemi üslubudur. Sanatçılar, usta eserlerini bireysel bir ifade özgürlüğüyle aşmaya çalışmış, figürlerde uzamalar ve dinamik kompozisyonlar denemiştir. Özellikle Tintoretto gibi isimler, ışık ve mekan deneyleriyle bu dönemin radikal ve modern yüzünü temsil etmiştir. Bu gelişim çizgisi, İtalya sınırlarını aşarak Kuzey Avrupa'ya da yayılmıştır.",
+    "image": {
+     "q": "",
+     "entity": "Tintoretto"
+    },
+    "tasarim": "process",
+    "rol": "chronology",
+    "plan": {
+     "id": "p5",
+     "amac": "chronology",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "process"
+    }
+   },
+   {
+    "title": "Kuzey Rönesansı ve Natüralist Özellikler",
+    "kind": "list",
+    "bullets": [
+     "Jan van Eyck: Detaycı Flaman geleneğini sürdürerek yağlı boya kullanımında ve gündelik yaşam sahnelerinde devrim yaratmıştır.",
+     "Albrecht Dürer: Klasik motifleri Kuzey sanatına sokan, gravür ve baskıcılık tekniklerini bağımsız bir sanat formu haline getiren Alman ustadır.",
+     "Hieronymus Bosch: İnsanların arzularını ve en derin korkularını simgeleyen, fantastik yaratıklarla dolu yenilikçi ve vizyoner eserler vermiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "warn": [
+     1
+    ],
+    "notes": "Kuzey Rönesansı, İtalya'daki insan merkezli klasik antikite anlayışından farklı olarak doğaya sadık bir natüralizm ve detaycılık geliştirmiştir. Jan van Eyck yağlı boya teknikleriyle nesneleri en ince ayrıntısına kadar resmetmiştir. Albrecht Dürer ise baskı sanatını zirveye taşıyarak Kuzey Avrupa ile İtalya arasında sanatsal bir köprü kurmuştur. Hieronymus Bosch ise fantastik ve sembolik alemleriyle Kuzey sanatının en özgün vizyonerlerinden biri olmuştur. Sırada bu iki coğrafi ve üslupsal yapının analitik karşılaştırması bulunmaktadır.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "icons",
+    "rol": "comparison",
+    "why": {
+     "1": "Kaynak parçası bu ifadeyi bu biçimde desteklemiyor."
+    },
+    "plan": {
+     "id": "p6",
+     "amac": "comparison",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "icons"
+    }
+   },
+   {
+    "title": "Rönesans Dönemlerinin Temel Özellikleri ve Karşılaştırmalı Matrisi",
+    "kind": "table",
+    "bullets": [],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3,
+     5,
+     6
+    ],
+    "warn": [],
+    "notes": "Bu matris, Rönesans sanatının yüzyıllar içindeki evrimini dönemler bazında net bir şekilde özetlemektedir. Protorenesans'ın hacim arayışından Erken Rönesans'ın hümanist çizgilerine, Yüksek Rönesans'ın anıtsal zirvesinden Maniyerizm'in bireysel taşkınlıklarına kadar her evrim kendi içinde farklı teknikler barındırmıştır. Bu yapısal değişimler, batı sanatının gelişim çizgisine yön veren temel kilometre taşlarıdır. Son olarak, tüm bu gelişim sürecinin genel çıkarımlarını özetleyeceğiz.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "comparison",
+    "table": {
+     "headers": [
+      "Dönem",
+      "Öncü Sanatçılar",
+      "Temel Odak",
+      "Sanatsal Yaklaşım"
+     ],
+     "rows": [
+      [
+       "Protorenesans",
+       "Giotto",
+       "Mekan ve Hacim",
+       "Şematik dilden canlı betimlemeye geçiş"
+      ],
+      [
+       "Erken Rönesans",
+       "Botticelli, Donatello",
+       "Hümanizm ve Çizgi",
+       "Antik mitoloji ve perspektif deneyleri"
+      ],
+      [
+       "Yüksek Rönesans",
+       "Da Vinci, Michelangelo",
+       "Form Kusursuzluğu",
+       "Anıtsal denge, anatomi ve Sfumato"
+      ],
+      [
+       "Maniyerizm",
+       "Tintoretto, Pontormo",
+       "Bireysel Ekspresyon",
+       "Dinamik hareket, ışık ve uzatılmış formlar"
+      ]
+     ]
+    },
+    "plan": {
+     "id": "p7",
+     "amac": "comparison",
+     "istenen": "table",
+     "tur": "table",
+     "tasarim": "table"
+    }
+   },
+   {
+    "title": "Sonuç ve Temel Çıkarımlar",
+    "kind": "list",
+    "bullets": [
+     "Kuramsal Dönüşüm: Zanaat seviyesindeki resim ve heykel, perspektif ve anatomi çalışmalarıyla bağımsız birer güzel sanat dalına dönüşmüştür. Hümanist Felsefe: Antik dönem anlayışı ve doğaya sadakat, kilisenin tek tip dogmatik dilini kırarak sanata zengin bir konu yelpazesi kazandırmıştır. Evrensel Miras: İtalya ve Kuzey Avrupa'daki usta sanatçıların deneyleri, batı sanatının gelecek nesillerindeki estetik algısını kalıcı olarak şekillendirmiştir."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [],
+    "warn": [],
+    "notes": "Rönesans dönemi sanatı, orta çağın skolastik kalıplarını yıkarak insanı, doğayı ve akılcı perspektifi merkeze alan evrensel bir devrimdir. Sanatçılar kuramsal çalışmalarla kendilerini geliştirmiş, zanaatkarlıktan öte birer düşünür ve bilim insanı gibi hareket etmişlerdir. Elde edilen bu estetik birikim, yalnızca kendi dönemini değil, sonraki tüm batı sanat tarihini derinden etkilemiştir. Bu sunum, 2015 akademik kaynakları temel alınarak hazırlanmıştır.",
+    "image": {
+     "q": "",
+     "entity": "Florence"
+    },
+    "tasarim": "list",
+    "rol": "takeaway",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ },
+ "beklenen": {
+  "asetat": 12,
+  "icerik": 8,
+  "sira": [
+   "kapak",
+   "gündem",
+   "içerik 3–10 (sunucu.slides[0..7])",
+   "kaynakça",
+   "kapanış"
+  ],
+  "kurguDuzen": {
+   "3": "fotoğraf + açıklama",
+   "4": "zaman çizelgesi",
+   "5": "iki kolon",
+   "6": "kartlar",
+   "7": "fotoğraf + açıklama",
+   "8": "ikon kartları",
+   "9": "tablo",
+   "10": "fotoğraf + açıklama",
+   "11": "kaynakça",
+   "12": "kapanış"
+  },
+  "gundem": [
+   "Rönesans Sanatının Kapsamı ve Antik Kültür Etkisi",
+   "Protorenesans Dönemi ve Giotto'nun Devrimci Rolü",
+   "Erken Rönesans ve Yüksek Rönesans Ustalarının Karşılaştırması",
+   "Yüksek Rönesans Ustaları ve Evrensel Dehalar",
+   "Maniyerizm Akımının Doğuşu ve Biçimsel Gelişimi",
+   "Kuzey Rönesansı ve Natüralist Özellikler",
+   "Rönesans Dönemlerinin Temel Özellikleri",
+   "Sonuç ve Temel Çıkarımlar"
+  ],
+  "tekMadde": {
+   "3": {
+    "etiketler": [
+     "Tanım ve Anlam",
+     "Ekonomik Temel",
+     "Sanatsal Dönüşüm"
+    ],
+    "madde": "Tanım ve Anlam: Yeniden doğuş anlamına gelen Rönesans, 14. yüzyıldan 17. yüzyıla kadar Avrupa kültüründe antik Greko-Romen kültürüne ilginin arttığı büyük bir değişim dönemidir. Ekonomik Temel: Coğrafi keşifler sayesinde ticaretin gelişmesi, kasasını altınla dolduran zengin bir sınıfın ve sanata meraklı patronların oluşmasını sağlamıştır. Sanatsal Dönüşüm: Skolastik düşüncenin zayıflamasıyla birlikte resim, heykel ve mimari kuramsal çalışmalarla zanaat olmaktan çıkıp sanat niteliği kazanmıştır.",
+    "birimler": [
+     "Tanım ve Anlam: Yeniden doğuş anlamına gelen Rönesans, 14. yüzyıldan 17. yüzyıla kadar Avrupa kültüründe antik Greko-Romen kültürüne ilginin arttığı büyük bir değişim dönemidir.",
+     "Ekonomik Temel: Coğrafi keşifler sayesinde ticaretin gelişmesi, kasasını altınla dolduran zengin bir sınıfın ve sanata meraklı patronların oluşmasını sağlamıştır.",
+     "Sanatsal Dönüşüm: Skolastik düşüncenin zayıflamasıyla birlikte resim, heykel ve mimari kuramsal çalışmalarla zanaat olmaktan çıkıp sanat niteliği kazanmıştır."
+    ]
+   },
+   "10": {
+    "etiketler": [
+     "Kuramsal Dönüşüm",
+     "Hümanist Felsefe",
+     "Evrensel Miras"
+    ],
+    "madde": "Kuramsal Dönüşüm: Zanaat seviyesindeki resim ve heykel, perspektif ve anatomi çalışmalarıyla bağımsız birer güzel sanat dalına dönüşmüştür. Hümanist Felsefe: Antik dönem anlayışı ve doğaya sadakat, kilisenin tek tip dogmatik dilini kırarak sanata zengin bir konu yelpazesi kazandırmıştır. Evrensel Miras: İtalya ve Kuzey Avrupa'daki usta sanatçıların deneyleri, batı sanatının gelecek nesillerindeki estetik algısını kalıcı olarak şekillendirmiştir.",
+    "birimler": [
+     "Kuramsal Dönüşüm: Zanaat seviyesindeki resim ve heykel, perspektif ve anatomi çalışmalarıyla bağımsız birer güzel sanat dalına dönüşmüştür.",
+     "Hümanist Felsefe: Antik dönem anlayışı ve doğaya sadakat, kilisenin tek tip dogmatik dilini kırarak sanata zengin bir konu yelpazesi kazandırmıştır.",
+     "Evrensel Miras: İtalya ve Kuzey Avrupa'daki usta sanatçıların deneyleri, batı sanatının gelecek nesillerindeki estetik algısını kalıcı olarak şekillendirmiştir."
+    ]
+   },
+   "asetat": [
+    3,
+    10
+   ],
+   "dizin": [
+    0,
+    7
+   ],
+   "birim": 3,
+   "kanit": "Canlı kapanış notu (asetat 12): \"Ana mesajları kısa cümlelerle bir kez daha tekrar et: Kuramsal Dönüşüm, Hümanist Felsefe, Evrensel Miras.\" Not basımda sonuç asetatının ilk üç maddesinin etiketinden kurulur: basım anında asetat 10 üç maddeydi; tek paragraf onarım sonrası durumdur. Asetat 3 için eşdeğer kanıt yok (aynı onarım listesinde).",
+   "canli": "İkisi de yalnız LONG_BULLETS (\"madde çok uzun\") aldı; model onarımı \"Kanıt yetersiz; metin değişmez.\" diye reddedildi; \"Acadia teslimden önce şunları düzeltti: Asetat 3/10: metin düzeltildi\" satırı yine de gösterildi."
+  },
+  "bosEtiket": {
+   "asetat": 7,
+   "dizin": 4,
+   "canliEkran": [
+    "Yüksek Rönesans Ustalarının Mirası.",
+    "Kuralların Esnetilmesi.",
+    "Venedikli Maniyeristler. [1, 2, 3]"
+   ],
+   "canliNotKuyruk": "Ayrıntı: Michelangelo ve diğer büyük ustaların kişisel ve ateşli tarzları sonraki nesillere örnek olmuştur. Sanatçılar, klasik denge ve orantı kurallarını bir kenara bırakarak uzatılmış figürlere ve yapay renklere yönelmiştir. Tintoretto, uzun ve geniş perspektifler ile coşkulu ışık oyunları kullanarak bu akımı sınırlarına kadar taşımıştır.",
+   "aciklama": "Canlı çıktıda üç adım çıplak etikete indi, açıklamalar nota taşındı, atıf iki sözcüklü etikette asılı kaldı. THIN_SLIDE/PROMISED_TERM_MISSING görünmedi."
+  },
+  "kaynakca": {
+   "asetat": 11,
+   "kunye": 6,
+   "sozcuk": 99,
+   "canli": "DENSE_SLIDE \"asetat çok yoğun (95 kelimeden fazla) · 99 sözcük\" kaynakça asetatına verildi (yanlış pozitif)."
+  },
+  "dogrulanmamisIfade": {
+   "asetat": [
+    4,
+    8
+   ],
+   "canli": "UNVERIFIED_NUMBERS \"kaynakla doğrulanmamış ifade (sarı)\" etiketiyle, öneri metni yine \"Sarı sayıları kaynakla karşılaştır.\" idi; asetat 8'de hiç sayı yok."
+  },
+  "zaman": {
+   "asetat": 4,
+   "dizin": 1,
+   "tarihler": [
+    "1267–1337",
+    "1300'ler",
+    "14. Yüzyıl"
+   ],
+   "atif": "[2, 3, 6]"
+  },
+  "tablo": {
+   "asetat": 9,
+   "dizin": 6,
+   "basliklar": [
+    "Dönem",
+    "Öncü Sanatçılar",
+    "Temel Odak",
+    "Sanatsal Yaklaşım"
+   ],
+   "satir": 4,
+   "altyazi": "Kaynak: [1, 3, 5, 6]"
+  },
+  "atiflar": {
+   "4": "[2, 3, 6]",
+   "5": "[3, 5, 6]",
+   "6": "[2, 3]",
+   "7": "[1, 2, 3]",
+   "8": "[1, 2, 3, 4]",
+   "9": "[1, 3, 5, 6]"
+  },
+  "notIddia": {
+   "asetat": 10,
+   "cumle": "Bu sunum, 2015 akademik kaynakları temel alınarak hazırlanmıştır.",
+   "canli": "Kaynakçadaki altı künyenin hepsi \"(t.y.)\"; not cümlesi desteksiz."
+  },
+  "canliDurum": {
+   "rozet": "UYARILARLA HAZIR",
+   "puan": 97,
+   "bulgu": {
+    "once": 14,
+    "sonra": 9
+   },
+   "iddia": "3 destekli · 2 kısmen · 5 doğrulanamadı · 0 çelişkili · 7 model sonucu reddedildi · 1 bakılmadı",
+   "dusukKarsitlik": {
+    "asetat": [
+     3,
+     6,
+     7,
+     9,
+     10
+    ],
+    "oran": "4.12:1 < 4.5:1"
+   },
+   "butceDisi": {
+    "title": "Rönesans Sanatının Özeti ⭐ Escuela PCE",
+    "site": "escuelapce.com"
+   }
+  },
+  "temsilEdilmeyen": [
+   "Bütçe dışı kalan kaynak (escuelapce.com; SOURCE_BUDGET_DROPPED): engine.butce alanı id/öncelik bilinmediği için yazılmadı.",
+   "Canlı kaynak parçaları, prov bağları, check sayaçları (kurgu özeti ekran görüntüsünde yok).",
+   "Fotoğraf künyeleri (Botticelli, Leonardo da Vinci, Didier Descouens, Gary Campbell-Hall, kapak Michael Barera) ve hangi görselin seçildiği.",
+   "Asetat 3 ve 10'un \"metin düzeltildi\" öncesi metni; LOW_CONTRAST onarımı öncesi renkler.",
+   "PDF'teki ayrık ğ/ş/İ glifleri ve 9/11. asetatta eksik alt şerit (görsel)."
+  ]
+ }
+}

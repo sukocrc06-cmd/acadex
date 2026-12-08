@@ -76,7 +76,9 @@ test('A4 tzKisa: "Terim: açıklama" kalabalık listesi TR ve EN aynı biçimde 
     'Grid balance: Storage systems can now cover most of the evening demand peak, enabling grid operators to relax during the most critical hours.'];
   const a = TZ.tzKisa(TR), b = TZ.tzKisa(EN);
   assert.ok(a && b, JSON.stringify({ a, b })); assert.equal(a.b.length, b.b.length); assert.equal(a.ek.length, 2); assert.equal(b.ek.length, 2);
-  assert.match(b.ek[1], /^Grid balance: enabling/); assert.match(a.ek[1], /^Şebeke dengesi: böylece/);
+  /* #93 §5 (bilinçli beklenti değişikliği): EN "enabling …" ortaç kuyruğu tek başına cümle değildir ("Grid balance: enabling grid operators…" sarkan parça;
+     canlı v92 Medical 4) → nota maddenin tamamı yazılır. TR "böylece … rahatlamaktadır" çekimli fiille biten bağımsız cümledir: "Terim: kuyruk" aynen. Ekran metni iki dilde aynı kalır. */
+  assert.equal(b.ek[1], EN[1]); assert.match(a.ek[1], /^Şebeke dengesi: böylece/);
 });
 test('A5 mutasyon: eski ASCII "\\b" olumsuzluk sınaması geri konursa A1 TR çifti yakalar', () => {
   const M = degis(INK, 'TZ_DAR.test(kuyruk) || TZ_OLUMSUZ.test(kuyruk)) return null;', "TZ_DAR.test(kuyruk) || /\\b(?:not|no|never|without|değil|yok|hiç|olmadan|olmaz|asla)\\b|(?:ma|me)(?:z|dı|di|yan|yen|sı|si)\\b/i.test(kuyruk)) return null;");
@@ -186,7 +188,12 @@ test('E1 gündem başlığı TR "İçindekiler / Akış / Sunum akışı" ↔ EN
     assert.equal(R.GUNDEM_RE.test(tr), true, tr); assert.equal(R.GUNDEM_RE.test(en), true, en); });
   assert.equal(R.GUNDEM_RE.test('Akışkanlar mekaniği'), false); assert.equal(R.GUNDEM_RE.test('Contentsless'), false);
   assert.equal(INK.split('/^(gündem|içindekiler|akış|sunum akışı|agenda|outline|contents)\\b/i').length, 1, 'eski ASCII sınırlı gündem kalıbı kalmadı');
-  assert.equal(INK.split('/^(gündem|[iİ]çindekiler|akış|sunum akışı|agenda|outline|contents)(?![\\p{L}\\p{N}])/iu').length, 5, 'kyYapi, QA (2), GUNDEM_RE aynı kural');
+  /* #93 kalan (R2-6): kyYapi artık asetatRol ile ortak ROL_GUNDEM'i kullanır (başlığın KENDİSİ gündem: "Bugünün gündemi" gündem, "Akış hızı…" içerik;
+     iki işlev aynı asetata zıt karar veriyordu). Önek kuralı yalnız QA (2) ve şerit düzeyindeki GUNDEM_RE'de kalır: sayım 5 → 4 bilinçli; yerine iki
+     işlevin ortak tanımı kullandığı sınanır. Davranış testleri tests/sunum-93-rol.js (R1) ve sunum-93-denetim DN-F5'tedir. */
+  assert.equal(INK.split('/^(gündem|[iİ]çindekiler|akış|sunum akışı|agenda|outline|contents)(?![\\p{L}\\p{N}])/iu').length, 4, 'QA (2), GUNDEM_RE aynı önek kuralı');
+  assert.match(INK, /var kyYapi = function \(sl\) \{[^\n]*ROL_GUNDEM\.test\(/, 'kyYapi ortak gündem tanımını kullanır');
+  assert.match(INK, /if \(lay === 'list' && \(\(sl\.v \|\| 0\) === 10 \|\| ROL_GUNDEM\.test\(/, 'asetatRol aynı tanımı kullanır');
 });
 
 /* ================================ F · arayüz dili ≠ deste dili ================================ */

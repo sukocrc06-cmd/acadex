@@ -281,7 +281,7 @@ test('E1 semantik düzen sözleşmesi yalnız Gemini bloğunda (Groq istemi toke
   /* #92: sürüm her turda artar; sözleşme "istemci = sunucu = önbellek sürümü, ≥ 91" (sabit 91 #92'de kırılırdı; eşitlik sunum-92 E bölümünde 92 olarak sınanır) */
   const vi = +(ink.match(/var ISTEMCI_SURUM = (\d+);/) || [])[1], vs = +(SRV.match(/const SUNUM_SURUM = (\d+);/) || [])[1];
   assert.ok(vi >= 91); assert.equal(vi, vs);
-  assert.match(read('dashboard.html'), new RegExp('acadex-ink\\.js\\?v=20261206' + vi));
+  assert.match(read('dashboard.html'), new RegExp('acadex-ink\\.js\\?v=\\d{8}' + vi + '"'));      /* #94-R1: tarih damgası her turda değişir (08.12); sınanan sürüm eki */
   assert.match(SRV, /\.\.\.\(s\.tok\.gorsel != null \? \{ girGorsel: s\.tok\.gorsel \} : \{\}\)/);
 });
 

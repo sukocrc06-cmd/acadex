@@ -86,8 +86,9 @@ for (const file of files) {
     const out = execFileSync(process.execPath, [file], {
       encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000
     });
-    const m = out.match(/(\d+) test gecti/);
-    sonuc.gecti.push({ name, sayi: m ? Number(m[1]) : null });
+    // #94 F-06: makeRunner atlanan testi ayrı sayar ("N test gecti, M atlandi"); atlanan GEÇTİ sayılmaz.
+    const m = out.match(/(\d+) test gecti(?:, (\d+) atlandi)?/);
+    sonuc.gecti.push({ name, sayi: m ? Number(m[1]) : null, atla: m && m[2] ? Number(m[2]) : 0 });
   } catch (err) {
     const ciktI = `${err.stdout || ''}${err.stderr || ''}`;
     // Eksik bir BAGIMLILIK ile basarisiz bir ASSERT ayni sey degil: biri
@@ -100,11 +101,12 @@ for (const file of files) {
 }
 
 const topla = (a) => a.reduce((n, x) => n + (x.sayi || 0), 0);
+const atlaTop = sonuc.gecti.reduce((n, x) => n + (x.atla || 0), 0);
 const satir = '─'.repeat(64);
 
 console.log(`\n${satir}`);
-console.log(`GECTI   ${sonuc.gecti.length} dosya, ${topla(sonuc.gecti)} test`);
-for (const t of sonuc.gecti) console.log(`  ok    ${t.name}${t.sayi ? `  (${t.sayi})` : ''}`);
+console.log(`GECTI   ${sonuc.gecti.length} dosya, ${topla(sonuc.gecti)} test${atlaTop ? `, ${atlaTop} ATLANDI (gecti sayilmadi)` : ''}`);
+for (const t of sonuc.gecti) console.log(`  ok    ${t.name}${t.sayi ? `  (${t.sayi})` : ''}${t.atla ? `  [${t.atla} atlandi]` : ''}`);
 
 if (sonuc.kaldi.length) {
   console.log(`\nBASARISIZ   ${sonuc.kaldi.length} dosya`);
@@ -131,4 +133,5 @@ if (sonuc.kaldi.length) {
   console.log(`SONUC: ${sonuc.kaldi.length} gercek basarisizlik\n`);
   process.exit(1);
 }
-console.log('SONUC: gercek basarisizlik yok\n');
+// #94 F-06: atlanan ya da kodu olmayan kontrol yerel kosuyu dusurmez ama YAYIN KABULU sayilmaz.
+console.log(`SONUC: gercek basarisizlik yok${atlaTop || sonuc.eksikModul.length ? ` — ${atlaTop} kontrol ATLANDI, ${sonuc.eksikModul.length} dosya CALISTIRILAMADI (yayin kabulu icin ayrica kosulmali)` : ''}\n`);

@@ -40,7 +40,7 @@ const eleyici = (k) => { const R = satirlar(k).map(kalip); return (p) => R.some(
 const DISLA = eleyici(KURAL);
 const YAYIN = DOSYA.filter((p) => !DISLA(p));
 
-const IC = [/^tests\//, /^supabase\//, /^\.github\//, /^tools\//, /^Claude outputs\//, /^CLAUDE\.md$/, /^README\.md$/, /^DEPLOY-[^/]*\.md$/, /^package(-lock)?\.json$/, /^deno\.lock$/, /^[^/]*\.ps1$/, /^\.git(attributes|ignore)$/, /^Yeni Metin Belgesi\.txt$/];
+const IC = [/^tests\//, /^supabase\//, /^\.github\//, /^tools\//, /^Claude outputs\//, /^CLAUDE\.md$/, /^README\.md$/, /^DEPLOY-[^/]*\.md$/, /^package(-lock)?\.json$/, /^deno\.lock$/, /^[^/]*\.ps1$/, /^\.git(attributes|ignore)$/, /^Yeni Metin Belgesi\.txt$/, /^[^/]*\.sql$/, /^finans\/sql\//, /^ACADEX_[^/]*$/];      /* #94 yayın öncesi: kökteki SQL ve ACADEX_* iç raporları */
 
 test('1 iç dosyalar yayından çıkar: tests (fixture dahil), supabase/functions + migrations, iç belgeler, geliştirme yapılandırması', () => {
   const sizan = YAYIN.filter((p) => IC.some((r) => r.test(p)));
@@ -147,8 +147,9 @@ test('P1 paketleyici: git\'teki iç dosyaların hiçbiri dist\'e girmez; uygulam
 });
 test('P2 paketleyici: yalnız Node/kaynak/geliştirme dosyaları uygulama klasörlerinden çıkar; dist\'teki sayfa ve service worker başvuruları kırılmaz', () => {
   const cik = DOSYA.filter((p) => /^(js|css|kids|labs|assets|formulo|ingilizce)\//.test(p) && !PAKET_IN.includes(p));
-  assert.deepEqual(cik.sort(), ['kids/assets/birlestir.js', 'kids/assets/kids-uzay3d.src.js', 'kids/ses/katalog.js', 'kids/ses/kayit-metni.csv', 'kids/ses/uret.js'], 'beklenmeyen dışlama');
-  assert.equal(paketNeden(PK.neden, 'kids/ses/uret.js'), 'node-betigi'); assert.equal(paketNeden(PK.neden, 'kids/assets/kids-uzay3d.src.js'), 'kaynak');
+  /* #94 yayın öncesi: Kids Kokoro ses üreticisi (05.12, Node betiği + Python işçisi) yayına girmez; beklenen liste o tarihte güncellenmemişti */
+  assert.deepEqual(cik.sort(), ['kids/assets/birlestir.js', 'kids/assets/kids-uzay3d.src.js', 'kids/ses/katalog.js', 'kids/ses/kayit-metni.csv', 'kids/ses/kokoro.js', 'kids/ses/kokoro_isci.py', 'kids/ses/uret.js'], 'beklenmeyen dışlama');
+  assert.equal(paketNeden(PK.neden, 'kids/ses/uret.js'), 'node-betigi'); assert.equal(paketNeden(PK.neden, 'kids/ses/kokoro.js'), 'node-betigi'); assert.equal(paketNeden(PK.neden, 'kids/ses/kokoro_isci.py'), 'uzanti'); assert.equal(paketNeden(PK.neden, 'kids/assets/kids-uzay3d.src.js'), 'kaynak');
   const VAR = new Set(PAKET_IN), HEP = new Set(DOSYA), kirik = []; let bak = 0;
   for (const p of PAKET_IN.filter((x) => /\.html$|(^|\/)sw\.js$/.test(x))) {
     const t = fs.readFileSync(path.join(ROOT, p), 'utf8'), dizin = path.posix.dirname(p);
@@ -171,6 +172,35 @@ test('P3 izin listesi: adı bilinmeyen yeni iç dosyalar (rapor, denetim zip\'i,
   assert.equal(paketNeden(M1, 'ACADEX_PRESENTATION_V1_MASTER_READINESS_RAPOR.md', 'x'), null, 'mutasyon: kök izin listesi kalkınca rapor girer (P3 bunu yakalar)');
   const M2 = yap("if (/\\.m?js$/i.test(ad) && NODE.test(oku())) return 'node-betigi';", '');
   assert.equal(paketNeden(M2, 'js/anahtar.js', 'process.env.X'), null, 'mutasyon: Node betiği girer');
+});
+
+/* ======================= Y · yerel çalışma ağacı (#94 yayın öncesi, 08.12.2026) =======================
+   Yukarıdaki testler yalnız git'teki dosyalara bakar. Commit edilmemiş (izlenmeyen) ve git'in yok saydığı kök dosyalar da
+   commit/yerel yükleme ile yayına girebilir: kökteki iç raporlar, SQL, göç/geri dönüş, fixture, benchmark, günlük. Burada
+   gerçek çalışma ağacı taranır: her iç dosya ÜÇ katmanda da kapalı olmalı (Vercel .vercelignore, Pages _redirects, paketleyici). */
+const YEREL = [...new Set(execFileSync('git', ['ls-files', '-z', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }).split('\0').filter(Boolean)
+  .concat(fs.readdirSync(ROOT).filter((a) => /^ACADEX_.*\.(md|sql)$|\.sql$/i.test(a))))];
+const IC_YEREL = IC_CF.concat([/(^|\/)fixtures\//, /\.(log|sql)$/i, /^supabase\/rollback\//]);
+test('Y1 çalışma ağacındaki izlenmeyen/yok sayılan iç dosyalar (rapor, SQL, göç, geri dönüş, fixture) Vercel, Pages ve paketleyicide kapalı', () => {
+  const ic = YEREL.filter((p) => IC_YEREL.some((r) => r.test(p)));
+  assert.ok(ic.length >= 1, 'taranacak iç dosya yok (test boş geçerdi)');
+  const acik = ic.filter((p) => !DISLA(p) || !KAPAT(p) || paketNeden(PK.neden, p, fs.existsSync(path.join(ROOT, p)) && fs.statSync(path.join(ROOT, p)).isFile() ? null : 'x') === null)
+    .map((p) => p + ' [vercel ' + (DISLA(p) ? 'kapalı' : 'AÇIK') + ', pages ' + (KAPAT(p) ? 'kapalı' : 'AÇIK') + ']');
+  assert.deepEqual(acik, [], 'yayına açık iç dosya');
+  for (const p of ['ACADEX_94_R1_RAPOR.md', 'supabase/migrations/20261210_review_open_not_gizliligi.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_geri.sql'])
+    if (fs.existsSync(path.join(ROOT, p))) assert.ok(DISLA(p) && KAPAT(p) && paketNeden(PK.neden, p) !== null, p);
+});
+test('Y2 kökteki iç raporlar git\'te yok sayılır (commit edilemez); uygulama dosyaları yok sayılmaz', () => {
+  const ign = (p) => { try { execFileSync('git', ['check-ignore', '-q', '--no-index', p], { cwd: ROOT }); return true; } catch (e) { return false; } };
+  for (const p of ['ACADEX_93_RAPOR.md', 'ACADEX_94_RAPOR.md', 'ACADEX_94_R1_RAPOR.md', 'ACADEX_94_DEPLOY_RAPOR.md', 'ACADEX_YENI_RAPOR.md']) assert.ok(ign(p), 'yok sayılmıyor: ' + p);
+  for (const p of ['index.html', 'dashboard.html', 'js/acadex-ink.js', 'THIRD-PARTY-LICENSES.md', 'supabase/migrations/20261210_review_open_not_gizliligi.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_geri.sql', 'tests/sunum-94r1-gizlilik.js'])
+    assert.ok(!ign(p), 'yanlışlıkla yok sayılıyor: ' + p);
+});
+test('Y3 paketleyicinin gerçek ağaç taraması: dist\'e giren hiçbir dosya iç dosya değil; uygulama sayfaları ve betikleri girer', () => {
+  const T = PK.tara(ROOT, '', []), al = T.filter((x) => x[1] === null).map((x) => x[0]);
+  assert.deepEqual(al.filter((p) => IC_YEREL.some((r) => r.test(p)) || /\.(sql|ts|log|zip|py)$/i.test(p) || /^ACADEX_/.test(p)), [], 'dist\'e giren iç dosya');
+  for (const p of ['index.html', 'dashboard.html', 'js/acadex-ink.js', 'css/acadex-ink.css', 'js/i18n-en.js', 'sw.js', '_redirects', '_headers', 'kids/index.html', 'THIRD-PARTY-LICENSES.md']) assert.ok(al.includes(p), 'girmedi: ' + p);
+  assert.ok(al.some((p) => /\.(woff2?|ttf)$/.test(p)) && al.some((p) => /\.(png|svg|webp|jpe?g)$/.test(p)), 'yazı tipi / görsel girmedi');
 });
 
 summary();

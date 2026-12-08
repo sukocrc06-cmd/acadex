@@ -1,0 +1,587 @@
+{
+ "_not": "#93 fixture: canlı v92 \"Interpreting Medical Screening Results\" destesinin (06.12.2026, 12 asetat, EN) PPTX çıktısından geri kurulmuş SUNUCU YANITI TAKLİDİDİR; canlı başarı kanıtı değildir. Başlık, madde, değer/etiket, taraf adı, konuşmacı notu ve kaynakça künyesi PPTX metninden birebir. PPTX düzen ve onarım SONRASI çıktıdır; geri kurulanlar: (1) asetat 6 ve 7 başlıkları onarım ÖNCESİ hâliyle (\"Calculating and Interpreting Positive/Negative Predictive Value\": kurgu ekranı ve kapak notu böyle; çıktıda \"and Interpreting\" düşmüş). (2) Asetat 6 yazıcının KPI asetatıydı (plan istenen stat) ama kurguda \"madde listesi\" göründü: anlam denetiminde şüpheli değer yüzünden listeye inmiş hâli (\"değer — etiket\" maddeleri, stats boş, warn + why). Bu yüzden kind \"list\"tir; asetat 7 kind \"stat\" (\"3 sayı\"). Hangi değerin sarı olduğu görünmüyor: warn dizini VARSAYIM (51.4%: hiçbir parçada yok), why yeniden yazıldı. Üçüncü maddenin etiketi onarım önizlemesindeki ÖNCEKİ metindir (\"… reported by centerforhealthsecurity.org\"); çıktıdaki \"(95% overall accuracy)\" biçimi ve atıfsızlık sonraki bilinmeyen bir düzenlemeden, \"beklenen.ppv\" altında. src [2, 3, 6] ve asetat 8 src [2, 4, 7, 8] önizlemedeki onarım öncesi etiketlerden (çıktıda sırasıyla atıfsız ve [2, 4, 7]). (3) Asetat 4'ün dört maddesi çıktıda kısaltılmıştı (kuyruklar notta \"Detail:\"); özgün madde \"baş, kuyruk\" diye birleştirildi (virgül ayracı tzKisa bağlaç kuralından çıkarım), not kuyruksuz. (4) Asetat 3 kart başlığı + metin \"Ad: metin\" yapıldı. (5) Asetat 5 çıktıda atıfsız (src boş); 4 maddeli liste + görsel ipucu (ipucu tahmin). (6) Asetat 8 warn dizini VARSAYIM (canlıda UNVERIFIED_NUMBERS; satır görünmüyor). (7) apa: çıktıdaki künye + istemcinin uzun kaynakçada attığı \"Retrieved December 6, 2026, from\" öbeği geri kondu. (8) Tür/tasarım/rol/plan kurgu penceresindeki düzen adlarından; konu #91 fixture'ındaki gibi. KAYNAK PARÇALARI SENTETİKTİR; canlı kaynak metni değildir: kaynak 1 duyarlılık/özgüllük tanımları + PPV = TP / (TP + FP), NPV = TN / (TN + FN); kaynak 2 prostat örneği (PSA yoğunluğu eşiği 0.08: duyarlılık %98, özgüllük %16, PPV %26, NPV %96); kaynak 4 NLST (%93.8, %73.4, PPV %3.8); kaynak 6 %77 PPV şehir taraması örneği; kaynak 3 sayısız tek cümle (asetat 6 satırı [2, 3, 6] atıflı; atıf uyumu kuralı atfedilen HER kaynağın parçası varsa çalışır: canlıdaki \"77 [6] parçasında; atıf yapılan [2, 3] …\" bulgusu için gerekli); HİÇBİR parçada 51.4 ya da 99.4 yok; kaynak 5, 7, 8 parçasız (bu yüzden asetat 8'deki canlı CITATION_MISMATCH \"27 … atıf yapılan [8]\" bu fixture'da doğmaz). Temsil edilemeyenler \"beklenen.temsilEdilmeyen\" altında.",
+ "konu": "Interpreting medical screening results",
+ "dil": "en",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Interpreting Medical Screening Results",
+  "cover_image": {
+   "q": "doctor reviewing test results",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 4,
+   "web": 7,
+   "wiki": 0,
+   "surum": 92
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Sensitivity, Specificity, and Predictive Values of Diagnostic and Screening ...",
+    "url": "https://www.medschool.lsuhsc.edu/medical_education/graduate/Core_Curriculum/MK%204%20-%20Interpretation%20of%20Diagnostic%20Screening%20Tests.pdf",
+    "site": "medschool.lsuhsc.edu",
+    "date": "",
+    "apa": "medschool.lsuhsc.edu. (n.d.). Sensitivity, Specificity, and Predictive Values of Diagnostic and Screening .... Retrieved December 6, 2026, from https://www.medschool.lsuhsc.edu/medical_education/graduate/Core_Curriculum/MK%204%20-%20Interpretation%20of%20Diagnostic%20Screening%20Tests.pdf",
+    "parca": [
+     {
+      "metin": "Sensitivity is the probability that a test will be positive in a patient with disease. Specificity is the probability that a test will be negative in a patient without disease. Positive predictive value: PPV = TP / (TP + FP). Negative predictive value: NPV = TN / (TN + FN).",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8156826",
+    "site": "pmc.ncbi.nlm.nih.gov",
+    "date": "2021",
+    "apa": "pmc.ncbi.nlm.nih.gov. (2021). Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value. Retrieved December 6, 2026, from https://pmc.ncbi.nlm.nih.gov/articles/PMC8156826",
+    "parca": [
+     {
+      "metin": "In the prostate biopsy example of Aminsharifi et al., a PSA density cutoff of 0.08 ng/mL/cc gave a sensitivity of 98% and a specificity of 16%, with a positive predictive value of 26% and a negative predictive value of 96%.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "How to Calculate Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value",
+    "url": "https://www.wikihow.com/Calculate-Sensitivity,-Specificity,-Positive-Predictive-Value,-and-Negative-Predictive-Value",
+    "site": "wikihow.com",
+    "date": "",
+    "apa": "wikihow.com. (n.d.). How to Calculate Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value. Retrieved December 6, 2026, from https://www.wikihow.com/Calculate-Sensitivity,-Specificity,-Positive-Predictive-Value,-and-Negative-Predictive-Value",
+    "parca": [
+     {
+      "metin": "The worked example on this page uses a clinic patient population and a two-by-two table to show how each measure is calculated.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Understanding PPV and NPV in Healthcare Testing: Crucial Tools for Diagnostic Accuracy",
+    "url": "https://harbinger-health.com/understanding-ppv-and-npv-in-healthcare-testing-crucial-tools-for-diagnostic-accuracy",
+    "site": "harbinger-health.com",
+    "date": "",
+    "apa": "harbinger-health.com. (n.d.). Understanding PPV and NPV in Healthcare Testing: Crucial Tools for Diagnostic Accuracy. Retrieved December 6, 2026, from https://harbinger-health.com/understanding-ppv-and-npv-in-healthcare-testing-crucial-tools-for-diagnostic-accuracy",
+    "parca": [
+     {
+      "metin": "In the National Lung Screening Trial, low-dose CT had a sensitivity of 93.8% and a specificity of 73.4%, yet the positive predictive value was only 3.8%.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "Understanding Medical Tests and Test Results - Special Subjects",
+    "url": "https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making/understanding-medical-tests-and-test-results",
+    "site": "merckmanuals.com",
+    "date": "",
+    "apa": "merckmanuals.com. (n.d.). Understanding Medical Tests and Test Results - Special Subjects. Retrieved December 6, 2026, from https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making/understanding-medical-tests-and-test-results",
+    "parca": []
+   },
+   {
+    "id": 6,
+    "title": "Factsheet: Understanding the Accuracy of Diagnostic and Serology Tests: Sensitivity and Specificity",
+    "url": "https://centerforhealthsecurity.org/sites/default/files/2022-11/201207-sensitivity-specificty-factsheet.pdf",
+    "site": "centerforhealthsecurity.org",
+    "date": "2022",
+    "apa": "centerforhealthsecurity.org. (2022). Factsheet: Understanding the Accuracy of Diagnostic and Serology Tests: Sensitivity and Specificity. Retrieved December 6, 2026, from https://centerforhealthsecurity.org/sites/default/files/2022-11/201207-sensitivity-specificty-factsheet.pdf",
+    "parca": [
+     {
+      "metin": "In a city population screened for SARS-CoV-2 with a test of 95% overall accuracy, the positive predictive value is 77%.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "Sensitivity vs Specificity and Predictive Value",
+    "url": "https://www.statisticshowto.com/probability-and-statistics/statistics-definitions/sensitivity-vs-specificity-statistics",
+    "site": "statisticshowto.com",
+    "date": "",
+    "apa": "statisticshowto.com. (n.d.). Sensitivity vs Specificity and Predictive Value. Retrieved December 6, 2026, from https://www.statisticshowto.com/probability-and-statistics/statistics-definitions/sensitivity-vs-specificity-statistics",
+    "parca": []
+   },
+   {
+    "id": 8,
+    "title": "Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value",
+    "url": "https://www.medrxiv.org/lookup/external-ref?access_num=10.3390%2Fmedicina57050503&link_type=DOI",
+    "site": "medrxiv.org",
+    "date": "",
+    "apa": "medrxiv.org. (n.d.). Foundational Statistical Principles in Medical Research: Sensitivity, Specificity, Positive Predictive Value, and Negative Predictive Value. Retrieved December 6, 2026, from https://www.medrxiv.org/lookup/external-ref?access_num=10.3390%2Fmedicina57050503&link_type=DOI",
+    "parca": []
+   }
+  ],
+  "slides": [
+   {
+    "title": "Medical Screening and the Need for Accurate Interpretation",
+    "kind": "list",
+    "bullets": [
+     "Primary prevention: Reduction of risk through behavior change and environmental alteration as reported by medschool.lsuhsc.edu.",
+     "Secondary prevention: Early detection of disease in subclinical stages using screening tests and periodic exams.",
+     "Screening utility: Laboratory testing on asymptomatic persons to detect diseases where early treatment reduces morbidity.",
+     "Clinical context: Test results must be interpreted within the specific clinical situation and prior baseline testing."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     5
+    ],
+    "warn": [],
+    "notes": "Medical screening involves laboratory testing on asymptomatic persons to detect diseases early, which can significantly reduce morbidity and mortality when effective therapy is available. However, laboratory tests are imperfect and require careful interpretation in the context of baseline testing. Understanding these diagnostic characteristics helps patients and clinicians navigate uncertainty effectively. Let us now examine how sensitivity and specificity form the foundation of test evaluation.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "context",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Understanding Sensitivity and Specificity in Screening Tests",
+    "kind": "two",
+    "bullets": [
+     "Sensitivity definition: The probability that a test will be positive in a patient with disease, representing the true positive rate according to medschool.lsuhsc.edu.",
+     "Sensitivity function: A sensitive test is usually positive when disease is present, making it useful for ruling out a disease with a negative result.",
+     "Specificity definition: The probability that a test will be negative in a patient without disease, representing the true negative rate.",
+     "Specificity function: A specific test is usually negative in disease-free patients, making it useful for ruling in a disease with a positive result."
+    ],
+    "stats": [],
+    "heads": [
+     "Sensitivity (SnNout)",
+     "Specificity (SPin)"
+    ],
+    "split": 2,
+    "src": [
+     1,
+     2,
+     7
+    ],
+    "warn": [],
+    "notes": "Sensitivity and specificity are intrinsic operating characteristics of a test that do not change regardless of the population being tested. Sensitivity measures how well a test identifies true positives, summarized by the mnemonic SnNout, where a high sensitivity and negative result rule out disease. Specificity measures true negatives, summarized by SPin, where high specificity and a positive result rule in disease. These two metrics operate in an inverse relationship as cutoff thresholds are adjusted. Next, we examine the implications of false results.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "definition",
+    "plan": {
+     "id": "p2",
+     "amac": "definition",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Evaluating False Positives and False Negatives",
+    "kind": "list",
+    "bullets": [
+     "False positives: Patients without disease who receive a positive test result, leading to needless work-ups and anxiety.",
+     "False negatives: Patients with disease who receive a negative test result, failing to identify asymptomatic individuals.",
+     "Consequences difference: False positives prompt expensive or dangerous follow-up procedures, while false negatives lead to delayed treatment and increased disease transmission.",
+     "Cutoff adjustments: Raising the cutoff point increases specificity but raises false negatives, whereas lowering the cutoff increases sensitivity and false positives."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [],
+    "warn": [],
+    "notes": "Testing errors manifest as either false positives or false negatives, and their consequences are not equivalent. False positives can trigger unnecessary invasive procedures and psychological distress, whereas false negatives risk missing a diagnosis and delaying critical care. Clinicians and manufacturers balance these errors by adjusting test cutoff points, recognizing that optimizing one metric invariably compromises the other. We will now look at how positive predictive values quantify the likelihood of disease following a positive result.",
+    "image": {
+     "q": "medical laboratory test tubes",
+     "entity": ""
+    },
+    "tasarim": "cards",
+    "rol": "mechanism",
+    "plan": {
+     "id": "p3",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "cards"
+    }
+   },
+   {
+    "title": "Calculating and Interpreting Positive Predictive Value",
+    "kind": "list",
+    "bullets": [
+     "26% — Positive predictive value in prostate biopsy analysis reported by Aminsharifi et al.",
+     "51.4% — Positive predictive value calculated in clinic patient population example by Banuelos",
+     "77% — Positive predictive value in SARS-CoV-2 city population screening reported by centerforhealthsecurity.org"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     6
+    ],
+    "warn": [
+     1
+    ],
+    "notes": "Positive predictive value reflects the proportion of subjects with a positive test result who truly have the outcome of interest, answering whether a positive test means actual disease. Unlike sensitivity and specificity, positive predictive value varies depending on disease prevalence in the tested population. When disease prevalence increases, the positive predictive value rises because true positives become more common relative to false positives. We will next examine the complementary metric of negative predictive value.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence",
+    "why": {
+     "1": "The source excerpt does not give this value for this claim."
+    },
+    "plan": {
+     "id": "p4",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "kpi"
+    }
+   },
+   {
+    "title": "Calculating and Interpreting Negative Predictive Value",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "96%",
+      "label": "Negative predictive value in prostate biopsy evaluation reported by Aminsharifi et al.",
+      "ok": true
+     },
+     {
+      "value": "99.4%",
+      "label": "Negative predictive value calculated in clinic patient population sample by Banuelos",
+      "ok": true
+     },
+     {
+      "value": "98%",
+      "label": "Sensitivity in prostate biopsy evaluation reported by Aminsharifi et al.",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2,
+     3,
+     5
+    ],
+    "warn": [],
+    "notes": "Negative predictive value indicates the proportion of patients with a negative test result who are actually disease-free, providing reassurance when a test is negative. As disease prevalence decreases in a population, the negative predictive value increases, making a negative result highly reliable for excluding the condition. High negative predictive values minimize the risk of delayed treatment from false negatives. Let us now review real-world case examples illustrating these statistical principles.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "kpi",
+    "rol": "evidence",
+    "plan": {
+     "id": "p5",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "kpi"
+    }
+   },
+   {
+    "title": "Real-World Case Examples of Screening Test Results",
+    "kind": "two",
+    "bullets": [
+     "National Lung Screening Trial evaluated low-dose CT scans with 93.8% sensitivity and 73.4% specificity as reported by harbinger-health.com.",
+     "Predictive reality: Low-dose CT screening showed a positive predictive value of just 3.8%, meaning 96.2% of positive results were false positives.",
+     "Prostate evaluation: Aminsharifi et al. identified a 98% sensitivity and 16% specificity using a PSA density cutoff of 0.08 ng/mL/cc.",
+     "Infectious disease testing: Nitrate dipstick test for urinary tract infections demonstrated 27% sensitivity and 94% specific operating characteristics."
+    ],
+    "stats": [],
+    "heads": [
+     "Lung Cancer Screening (LDCT)",
+     "Prostate PSA Density Evaluation"
+    ],
+    "split": 2,
+    "src": [
+     2,
+     4,
+     7,
+     8
+    ],
+    "warn": [
+     3
+    ],
+    "notes": "Real-world medical screening applications highlight how test performance metrics translate into clinical practice. While low-dose CT scans for lung cancer boast high sensitivity, low disease prevalence in screened populations results in a low positive predictive value, emphasizing the need for careful follow-up. Similarly, adjusting prostate-specific antigen density thresholds alters sensitivity and specificity trade-offs. We will now outline actionable steps patients and clinicians should take after receiving results.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "comparison",
+    "rol": "evidence",
+    "why": {
+     "3": "The source excerpt does not support this statement as written."
+    },
+    "plan": {
+     "id": "p6",
+     "amac": "evidence",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "comparison"
+    }
+   },
+   {
+    "title": "Actionable Next Steps After Receiving Screening Results",
+    "kind": "list",
+    "bullets": [
+     "Step 1: Review test operating characteristics by understanding the sensitivity and specificity reported in clinical literature.",
+     "Step 2: Contextualize results using prior probability and disease prevalence in the specific population being tested as noted by merckmanuals.com.",
+     "Step 3: Evaluate predictive values to determine the actual probability of disease presence following positive or negative outcomes.",
+     "Step 4: Consult healthcare professionals to interpret findings and guide appropriate follow-up procedures or diagnostic work-ups."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     5,
+     7
+    ],
+    "warn": [],
+    "notes": "Interpreting medical screening results requires a structured approach that moves beyond raw numbers. Patients and providers should review test sensitivity and specificity, account for baseline disease prevalence, and examine predictive values before making clinical decisions. Consulting medical professionals ensures that positive results are properly investigated without causing undue panic over false positives. We will conclude with a summary of key takeaways.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "process",
+    "rol": "recommendation",
+    "plan": {
+     "id": "p7",
+     "amac": "recommendation",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "process"
+    }
+   },
+   {
+    "title": "Core Principles of Medical Screening Interpretation",
+    "kind": "list",
+    "bullets": [
+     "Sensitivity and specificity remain stable intrinsic test properties, whereas predictive values vary depending on underlying disease prevalence.",
+     "False positives and false negatives carry distinct clinical consequences that require careful consideration of test cutoff points and baseline risk.",
+     "Actionable interpretation requires integrating test accuracy metrics with individual clinical context to guide effective follow-up decisions."
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     4,
+     5,
+     6
+    ],
+    "warn": [],
+    "notes": "Proper interpretation of medical screening results hinges on recognizing that sensitivity and specificity are fixed test characteristics, while predictive values depend heavily on disease prevalence. Understanding the trade-offs between false positives and false negatives helps patients and clinicians contextualize screening outcomes accurately. Integrating these statistical principles ensures informed healthcare decisions and appropriate clinical follow-up.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "takeaway",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ },
+ "beklenen": {
+  "asetat": 12,
+  "icerik": 8,
+  "sira": [
+   "cover",
+   "agenda",
+   "content 3–10 (sunucu.slides[0..7])",
+   "references",
+   "closing"
+  ],
+  "kurguDuzen": {
+   "3": "kartlar",
+   "4": "iki kolon",
+   "5": "kartlar",
+   "6": "madde listesi",
+   "7": "3 sayı",
+   "8": "iki kolon",
+   "9": "madde listesi",
+   "10": "madde listesi"
+  },
+  "gundemCanli": [
+   "Medical Screening and the Need for Accurate Interpretation",
+   "Understanding Sensitivity and Specificity in Screening Tests",
+   "Evaluating False Positives and False Negatives",
+   "Calculating Positive Predictive Value",
+   "Calculating Negative Predictive Value",
+   "Real-World Case Examples of Screening Test Results",
+   "Actionable Next Steps After Receiving Screening Results",
+   "Core Principles of Medical Screening Interpretation"
+  ],
+  "kardesBasliklar": {
+   "asetat": [
+    6,
+    7
+   ],
+   "dizin": [
+    3,
+    4
+   ],
+   "basliklar": [
+    "Calculating and Interpreting Positive Predictive Value",
+    "Calculating and Interpreting Negative Predictive Value"
+   ],
+   "daraltilmis": [
+    "Calculating Positive Predictive Value",
+    "Calculating Negative Predictive Value"
+   ],
+   "canli": "Kurgu akış kontrolü \"6. ve 7. asetatın başlığı neredeyse aynı; tekrar ediyor olabilir.\" dedi ve \"7. asetatı sil\" düğmesini sundu (yanlış pozitif; istenen bölümü siler). PROMISED_TERM_MISSING (\"the title names “Interpreting”; the slide does not cover it\") onarımı başlıkları daralttı; asetatlarda formül, 2×2 tablo ya da işlenmiş örnek yine yok."
+  },
+  "formul": {
+   "kaynak": 1,
+   "ppv": "PPV = TP / (TP + FP)",
+   "npv": "NPV = TN / (TN + FN)"
+  },
+  "ppv": {
+   "asetat": 6,
+   "dizin": 3,
+   "kind": "list",
+   "maddeler": [
+    "26% — Positive predictive value in prostate biopsy analysis reported by Aminsharifi et al.",
+    "51.4% — Positive predictive value calculated in clinic patient population example by Banuelos",
+    "77% — Positive predictive value in SARS-CoV-2 city population screening reported by centerforhealthsecurity.org"
+   ],
+   "canliCikti77": "77% — Positive predictive value in SARS-CoV-2 city population screening (95% overall accuracy)",
+   "atifOnce": "[2, 3, 6]",
+   "atifOnarim": "[6]",
+   "kaynak77": 6,
+   "canli": "CITATION_MISMATCH: \"77 [6] parçasında; atıf yapılan [2, 3] bu sayıyı içermiyor ve konusu satırla örtüşmüyor\"; onayla [2, 3, 6] → [6]. UNVERIFIED_NUMBERS onarımdan sonra da kaldı. 51.4 hiçbir parçada yok."
+  },
+  "npv": {
+   "asetat": 7,
+   "dizin": 4,
+   "kind": "stat",
+   "degerler": [
+    "96%",
+    "99.4%",
+    "98%"
+   ],
+   "etiketler": [
+    "Negative predictive value in prostate biopsy evaluation reported by Aminsharifi et al.",
+    "Negative predictive value calculated in clinic patient population sample by Banuelos",
+    "Sensitivity in prostate biopsy evaluation reported by Aminsharifi et al."
+   ],
+   "atif": "[2, 3, 5]",
+   "canli": "Üçüncü gösterge NPV asetatında duyarlılık (98% — Sensitivity …); 99.4 hiçbir parçada yok."
+  },
+  "vaka": {
+   "asetat": 8,
+   "dizin": 5,
+   "atifOnce": "[2, 4, 7, 8]",
+   "atifOnarim": "[2, 4, 7]",
+   "nlst": "National Lung Screening Trial evaluated low-dose CT scans with 93.8% sensitivity and 73.4% specificity as reported by harbinger-health.com.",
+   "prostat": "Prostate evaluation: Aminsharifi et al. identified a 98% sensitivity and 16% specificity using a PSA density cutoff of 0.08 ng/mL/cc.",
+   "bozuk": "Infectious disease testing: Nitrate dipstick test for urinary tract infections demonstrated 27% sensitivity and 94% specific operating characteristics.",
+   "canli": "CITATION_MISMATCH: \"27 [2, 4, 7] parçasında; atıf yapılan [8] …\"; UNVERIFIED_NUMBERS için tekil onarım \"Öneri hizmetinin yanıtı geçersizdi; öneri gösterilmedi.\" ile düştü. Bu fixture'da 27/94 hiçbir parçada yok."
+  },
+  "kisaltma": {
+   "asetat": 4,
+   "dizin": 1,
+   "ozgun": [
+    "Sensitivity definition: The probability that a test will be positive in a patient with disease, representing the true positive rate according to medschool.lsuhsc.edu.",
+    "Sensitivity function: A sensitive test is usually positive when disease is present, making it useful for ruling out a disease with a negative result.",
+    "Specificity definition: The probability that a test will be negative in a patient without disease, representing the true negative rate.",
+    "Specificity function: A specific test is usually negative in disease-free patients, making it useful for ruling in a disease with a positive result."
+   ],
+   "canliEkran": [
+    "Sensitivity definition: The probability that a test will be positive in a patient with disease",
+    "Sensitivity function: A sensitive test is usually positive when disease is present",
+    "Specificity definition: The probability that a test will be negative in a patient without disease",
+    "Specificity function: A specific test is usually negative in disease-free patients"
+   ],
+   "canliNotKuyruk": "Detail: Sensitivity definition: representing the true positive rate according to medschool.lsuhsc.edu. Sensitivity function: making it useful for ruling out a disease with a negative result. Specificity definition: representing the true negative rate. Specificity function: making it useful for ruling in a disease with a positive result.",
+   "canli": "Nottaki kuyruk cümle değil parça (\"Sensitivity definition: representing the true positive rate …\")."
+  },
+  "kalabalik": {
+   "asetat": 5,
+   "dizin": 2,
+   "madde": 4,
+   "gorsel": true,
+   "maddeler": [
+    "False positives: Patients without disease who receive a positive test result, leading to needless work-ups and anxiety.",
+    "False negatives: Patients with disease who receive a negative test result, failing to identify asymptomatic individuals.",
+    "Consequences difference: False positives prompt expensive or dangerous follow-up procedures, while false negatives lead to delayed treatment and increased disease transmission.",
+    "Cutoff adjustments: Raising the cutoff point increases specificity but raises false negatives, whereas lowering the cutoff increases sensitivity and false positives."
+   ],
+   "canli": "Kurgu: \"5. asetat kalabalık (4 madde)\"; LONG_BULLETS; model onarımı \"Önerilen metin boş, aynı ya da çok uzun.\" ile atlandı."
+  },
+  "adimlar": {
+   "asetat": 9,
+   "dizin": 6,
+   "adim": 4,
+   "atif": "[1, 5, 7]",
+   "canli": "Çıktıda numara kutusu (01–04) + \"Step n:\" çift numaralama."
+  },
+  "kaynakca": {
+   "asetat": 11,
+   "kunye": 8,
+   "sozcuk": 123,
+   "canli": "DENSE_SLIDE \"123 sözcük\" References asetatına verildi (yanlış pozitif; \"asetatı ikiye böl\" önerisi anlamsız). [8] künyesi [2] ile aynı başlıklı."
+  },
+  "atiflar": {
+   "3": "[1, 5]",
+   "4": "[1, 2, 7]",
+   "5": "(yok)",
+   "6": "[2, 3, 6] → onarım [6] → çıktıda yok",
+   "7": "[2, 3, 5]",
+   "8": "[2, 4, 7, 8] → [2, 4, 7]",
+   "9": "[1, 5, 7]",
+   "10": "[1, 2, 4, 5, 6]"
+  },
+  "canliDurum": {
+   "rozet": "İNCELEME GEREKLİ · 2 inceleme bulgusu",
+   "bulgu": {
+    "once": 15,
+    "sonra": 12
+   },
+   "iddia": {
+    "once": "0 destekli · 0 kısmen · 0 doğrulanamadı · 0 çelişkili · 25 bakılmadı",
+    "sonra": "7 destekli · 4 kısmen · 10 doğrulanamadı · 0 çelişkili · 4 model sonucu reddedildi"
+   },
+   "kurguOzet": {
+    "iddia": 23,
+    "yanlisEtiket": 1,
+    "supheli": 4,
+    "rakam": 10,
+    "bulunamayan": 0,
+    "kaynak": 8,
+    "okunan": "4 sorguyla 7 web"
+   },
+   "teslimOncesiSizinti": "Panelde gösterilen \"Acadia teslimden önce şunları düzeltti\" listesi bir önceki (Güneş) destenin sekiz satırıyla birebir aynıydı.",
+   "onarimSonrasi": "İçerik denetimi \"bayat\" göründü; kapak notu eski başlığı (\"Calculating and Interpreting Positive Predictive Value\") taşımaya devam etti."
+  },
+  "temsilEdilmeyen": [
+   "Canlı kaynak parçaları, prov bağları ve check sayaçları (sayılar beklenen.canliDurum.kurguOzet altında).",
+   "Asetat 6 ve 8'de hangi satırın sarı olduğu ve gerçek why gerekçeleri; asetat 6'nın çıktıdaki son hâline götüren düzenleme.",
+   "Unsplash fotoğrafları (Testalize.me, National Cancer Institute) ve künyeleri; asetat 7'deki LOW_CONTRAST (2.83:1 < 3:1).",
+   "Asetat 8'deki \"27 [2, 4, 7] parçasında\" eşleşmesi (çıplak sayı eşleşmesi olabilir): 27/94 için parça yazılmadı."
+  ]
+ }
+}

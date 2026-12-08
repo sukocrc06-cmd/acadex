@@ -187,7 +187,10 @@ test('C3 SOURCE_TITLE_MISSING gerçekten çalışır: kayıt alanı baslik (titl
 test('C4 kaynakça notları (tam, kısmi kurgusal, iki basım yolu) "her bilgi bu kaynaklardan" güvencesi vermez', () => {
   const K = Function(cut(ink, '  var BV_REFS_KISMI = {', '\n  };\n') + '\n  };\nreturn BV_REFS_KISMI;')();
   [K.tr, K.en].forEach((t) => assert.doesNotMatch(t, /bilgiler bu kaynaklardan gelir|information comes from these sources|bütün|tüm|every|all /i));
-  assert.match(K.tr, /doğrulanmadı/); assert.match(K.en, /unverified/);
+  /* #93 §B9 (bilerek değişti): not "doğrulanmadı diye işaretli bir değeri…" diyordu; bu, düzenleme görünümündeki sarı işarete (motorun iç işareti)
+     göndermedir ve PPTX/PDF konuşmacı notuyla dışarı çıkıyordu. Uyarının kendisi DURUR, konuşmacının görebildiği şeyle söylenir: atıf numarası. */
+  assert.match(K.tr, /atıf numarası taşımayan bir değeri kaynaklı gibi sunma/); assert.match(K.en, /carries no citation number should not be presented as sourced/);
+  assert.doesNotMatch(K.tr, /doğrulanmadı diye işaretli/); assert.doesNotMatch(K.en, /marked as unverified/);
   assert.doesNotMatch(ink, /bütün verilerin bu kaynaklardan geldiğini|every figure in the deck comes from these sources|Sunumdaki her bilgi ve rakamın bu kaynaklardan/);
 });
 
