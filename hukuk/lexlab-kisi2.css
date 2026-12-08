@@ -1,0 +1,16 @@
+/* LexLab · Karakter 2.0 — boşta canlılık: figürler aynı anda göz kırpıp nefes almasın */
+.lxk .kisi2 .blink{animation-duration:5.2s}
+.lxk g:nth-of-type(3n+1)>.kisi2 .blink,.lxk .lx-yer:nth-of-type(3n+1) .kisi2 .blink{animation-delay:-1.9s}
+.lxk g:nth-of-type(3n+2)>.kisi2 .blink,.lxk .lx-yer:nth-of-type(3n+2) .kisi2 .blink{animation-delay:-3.4s}
+.lxk .lx-yer:nth-of-type(2n) .kisi2 .breath{animation-delay:-1.6s}
+.lxk .lx-yer:nth-of-type(2n) .kisi2 .bas{animation-delay:-2.7s;animation-duration:6.4s}
+.kisi2 .bebek{transition:transform .5s ease}
+@media (prefers-reduced-motion:reduce){.kisi2 .blink,.kisi2 .breath,.kisi2 .bas{animation:none!important}}
+/* yürüyüş: önden görünüş ↔ yandan görünüş, durunca kısa dönüş */
+.kisi2 .k2-on,.kisi2 .k2-yan{transition:transform .32s cubic-bezier(.3,.7,.4,1),opacity .2s ease;transform-box:fill-box;transform-origin:50% 100%}
+.kisi2 .k2-yan{opacity:0;transform:scaleX(.18);pointer-events:none}
+.yuruk .kisi2 .k2-yan,.yuruyor .kisi2 .k2-yan{opacity:1;transform:none}
+.yuruk .kisi2 .k2-on,.yuruyor .kisi2 .k2-on{opacity:0;transform:scaleX(.18)}
+.yuruk .kisi2 .k2-yan .breath,.yuruyor .kisi2 .k2-yan .breath{animation:k2Yaylan var(--a,1.1s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.yuruk .kisi2 .k2-yan .bas,.yuruyor .kisi2 .k2-yan .bas{animation:k2Yaylan var(--a,1.1s) ease-in-out infinite;transform-box:fill-box}
+@keyframes k2Yaylan{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3px)}}

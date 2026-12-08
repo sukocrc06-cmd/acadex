@@ -17,6 +17,10 @@
 /cad/*
   Cache-Control: no-cache, must-revalidate
 
+# Acadex Hukuk · LexLab (08.12.2026): betikler sürüm parametresiz; güncelleme hemen görünsün
+/hukuk/*
+  Cache-Control: no-cache, must-revalidate
+
 /kids/assets/kids-uzay3d.mjs
   Content-Type: text/javascript; charset=utf-8
 

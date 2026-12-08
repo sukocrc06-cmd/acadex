@@ -49,6 +49,15 @@
       ]
     },
     {
+      "source": "/hukuk/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/css/(.*)",
       "headers": [
         {
