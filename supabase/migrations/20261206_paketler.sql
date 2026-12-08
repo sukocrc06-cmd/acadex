@@ -35,7 +35,7 @@ create policy package_catalog_read on public.package_catalog for select using (t
 
 insert into public.package_catalog (code, name, kind, requires, includes, sort, soon) values
   ('mimarlik',   'Mimarlık',        'alan',    '{}', '{}', 10, false),
-  ('hukuk',      'Hukuk',           'alan',    '{}', '{}', 20, true),
+  ('hukuk',      'Hukuk',           'alan',    '{}', '{}', 20, false),
   ('muhendislik','Mühendislik',     'alan',    '{}', '{}', 30, false),
   ('saglik',     'Sağlık Bilimleri','alan',    '{}', '{}', 40, false),
   ('tip',        'Tıp',             'alan',    '{}', '{}', 50, false),
