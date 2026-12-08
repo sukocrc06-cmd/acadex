@@ -91,14 +91,16 @@ const onKur = (src, srvYanit) => new Function('srvYanit', 'var ON_MS = 1000, fn 
 const KART = (() => { const L = ink.split('\n'), i = L.findIndex((l) => l.startsWith("    if (du === 'failed') return h + ")); assert.ok(i > 0, 'başarısız kart satırı'); return L[i]; })();
 const kart = (F, S) => new Function('X', 'ON_HATA_TR', 'ON_RED_TR', 'S', 'var h = "";\n' + KART.replace(/ \+\s*$/, ';').replace("    if (du === 'failed') return h + ", 'return '))(X, F.ON_HATA_TR, F.ON_RED_TR, S);
 const srvRed = async (yeni) => (await kos(K1_GOVDE, { ayar: { acik: true }, groq: (u) => gq(typeof yeni === 'function' ? yeni(u) : JSON.stringify(ONR(u, yeni))) })).j;
-const SN_BEK = [['adres', 'url'], ['atif', 'atif'], ['sayi', 'sayi'], ['olumsuz', 'olumsuz'], ['kanit', 'kanit'], ['tur', 'tur'], ['etkisiz', 'etkisiz'], ['hedef', 'hedef'], ['metin', 'metin'],
+const SN_BEK = [['adres', 'url'], ['atif', 'atif'], ['sayi', 'sayi'], ['olumsuz', 'olumsuz'], ['kanit', 'kanit'], ['tur', 'tur'], ['etkisiz', 'etkisiz'], ['hedef', 'hedef'], ['metin', 'metin'], ['bosmetin', 'bosmetin'], ['aynimetin', 'aynimetin'], ['uzunmetin', 'uzunmetin'],
   ['olgu', undefined], ['json', undefined], ['bos', undefined], ['alan', undefined], ['parca', undefined], ['x<y>', undefined], ['__proto__', undefined], ['toString', undefined]];
 
 test('K5-1 sunucunun içerik reddi gerekçesi kaybolmaz: boş/aynı/1600 harflik öneri (GERÇEK sunucu: neden metin) karta "Önerilen metin boş, aynı ya da çok uzun." diye yazılır; yeni adres → url gerekçesi; biçim hatası gerekçe uydurmaz', async () => {
-  for (const [ad, yeni] of [['ayni', M1], ['bos', '   '], ['uzun', 'x'.repeat(1600)]]) {
-    const y = await srvRed(yeni); assert.deepEqual([y.durum, y.neden], ['yanit', 'metin'], ad + ': sunucu sözleşmesi ' + JSON.stringify(y));
-    const F = onKur(ink, y), m = await F.onModel({}, {}, null); assert.deepEqual(m, { durum: 'yanit', neden: 'metin' }, ad);
-    assert.match(kart(F, { hata: m.durum, neden: m.neden }), /<span>Öneri hizmetinin yanıtı geçersizdi; öneri gösterilmedi\.<\/span> <small>Önerilen metin boş, aynı ya da çok uzun\.<\/small> <span>Sunum değişmedi\.<\/span>/, ad + ': kart gerçek gerekçeyi söyler'); }
+  /* #95 D (X08, bilinçli sözleşme değişikliği): üç neden artık ayrı kod (aynimetin/bosmetin/uzunmetin); içerik reddi başlığı "güvenlik denetiminden geçmedi" */
+  for (const [ad, yeni, kod, msg] of [['ayni', M1, 'aynimetin', 'Model metni değiştirmeden aynısını önerdi\\.'], ['bos', '   ', 'bosmetin', 'Model boş metin önerdi\\.'], ['uzun', 'x'.repeat(1600), 'uzunmetin', 'Önerilen metin izin verilen uzunluğu aşıyor\\.']]) {
+    const y = await srvRed(yeni); assert.deepEqual([y.durum, y.neden], ['yanit', kod], ad + ': sunucu sözleşmesi ' + JSON.stringify(y));
+    const F = onKur(ink, y), m = await F.onModel({}, {}, null); assert.deepEqual(m, { durum: 'yanit', neden: kod }, ad);
+    assert.match(kart(F, { hata: m.durum, neden: m.neden }), new RegExp('<span>Öneri güvenlik denetiminden geçmedi; uygulanmadı\\.</span> <small>' + msg + '</small> <span>Sunum değişmedi\\.</span>'), ad + ': kart gerçek gerekçeyi söyler'); }
+  assert.deepEqual(await onKur(ink, { v: 1, durum: 'yanit', neden: 'metin' }).onModel({}, {}, null), { durum: 'yanit', neden: 'metin' }, 'eski sunucunun ortak kodu tanınmaya devam eder');
   /* gerçek sunucu: yeni adres ekleyen öneri → 'adres' → istemcide 'url' */
   { const y = await srvRed(M1.replace('kısaltılabilir.', 'kısaltılabilir: https://ornek.org/x')); assert.deepEqual([y.durum, y.neden], ['yanit', 'adres']);
     const F = onKur(ink, y), m = await F.onModel({}, {}, null); assert.deepEqual(m, { durum: 'yanit', neden: 'url' });
@@ -115,7 +117,7 @@ test('K5-1b eşleme tablosu: yalnız ON_RED_TR\'de karşılığı olan sunucu ko
   assert.deepEqual(await onKur(ink, { v: 1, durum: 'garip', neden: 'metin' }).onModel({}, {}, null), { durum: 'hata' });
   /* sunucunun onDogrula kodları (kaynaktan) eşleme tablosunun kapsamındadır: yeni bir kod eklenirse burada görünür */
   const kodlar = [...new Set((cut(SRV_K, 'const onDogrula = ', 'const onDurum = ').match(/hata: "([a-z]+)"/g) || []).map((x) => x.slice(7, -1)))].sort();
-  assert.deepEqual(kodlar, ['adres', 'alan', 'atif', 'bos', 'etkisiz', 'hedef', 'json', 'kanit', 'metin', 'olgu', 'olumsuz', 'sayi', 'tur'], 'sunucu kod listesi değişti: eşlemeyi gözden geçir');
+  assert.deepEqual(kodlar, ['adres', 'alan', 'atif', 'aynimetin', 'bos', 'bosmetin', 'etkisiz', 'hedef', 'json', 'kanit', 'metin', 'olgu', 'olumsuz', 'sayi', 'tur', 'uzunmetin'], 'sunucu kod listesi değişti: eşlemeyi gözden geçir');      /* #95 D: metin üçe ayrıldı */
   kodlar.forEach((k) => assert.ok(SN_BEK.some(([s]) => s === k), 'tabloda yok: ' + k));
   assert.match(ink, /onModel\(S\.T, deck\)\.then\(function \(r\) \{[^\n]*S\.hata = r\.durum; S\.neden = r\.neden;/, 'tıklama işleyicisi gerekçeyi karta taşır');
 });
@@ -135,7 +137,7 @@ const araKur = (src) => {
   const KOD = [satir(src, '  var onDil = function'), satir(src, '  var onEl = function'), satir(src, '  var onHedefSatir = function'), satir(src, '  var ON_ATIF = '), satir(src, '  var onSatirAtifsiz = function'),
     cut(src, '  var onKanitAra = function (T, d, cagir) {', '  var onYerel = function (T, d) {'), cut(src, '  var imAra = function (P, d, cagir) {', '  var imAraBirak = function'),
     cut(src, '  var imOzet = function (P, r) {', '  var IM_IS_TR = '), '  var IM_MDURUM_TR = ' + JSON.stringify(obje(src, 'IM_MDURUM_TR')) + ', IM_RED_TR = ' + JSON.stringify(obje(src, 'IM_RED_TR')) + ';',
-    satir(src, '  var imMDurum = function')].join('\n');
+    satir(src, '  var imMDurum = function'), cut(src, '  var IM_ARA_NEDEN = ', '  var imDug = function')].join('\n');      /* #95 H: arama hatasının görünür nedeni */
   return new Function('arr', 'X', 'deck', 'IM_SINIR', 'IM_KALDIR_SAY', KOD + `
     var fn = null, imBasarisiz = {}, undoS = [], KY_BOY = 300, pqT = function (a) { return a; }, imImza = function (d, x) { return x.id; };
     var onHedef = function (x, d) { return { elId: 'e1', metinHash: 'h1', as: 0, satir: 0 }; };
@@ -174,10 +176,10 @@ test('K5-2 (D08) arama adayı model işiyken kanit_ara hizmeti yoksa önizleme v
     assert.equal(r.say.n, 1, ad + ': tek istek, yeniden deneme yok'); assert.deepEqual(r.say.g, ['kanit_ara']);
     assert.equal(r.P.araHata, 1, ad + ': hata kaydı'); assert.equal(r.P.araDurum, du, ad); assert.equal(r.P.araServis || 0, 0, ad + ': yeniden denenebilir sayacı şişmez'); assert.deepEqual(r.P.araServisX || [], [], ad);
     assert.equal(r.P.model.length, 1, ad + ': model işi duruyor'); assert.equal(r.P.oto.length + r.P.elle.length, 0, ad + ': içerik kararı yok'); assert.equal(r.KS.n, 0, ad + ': kaldırma önerilmez');
-    assert.ok(r.pv.indexOf('<span data-im-arahata="' + du + '">web araması yapılamadı</span>') >= 0, ad + ': önizleme ' + r.pv.slice(0, 300));
+    assert.ok(new RegExp('<span data-im-arahata="' + du + '">web araması yapılamadı \\([^)<]{3,}\\)</span>').test(r.pv), ad + ': önizleme (#95 H: neden görünür) ' + r.pv.slice(0, 300));
     assert.doesNotMatch(r.pv, /data-im-yeniden/, ad + ': model işi beklerken "yeniden dene" kendiliğinden çıkmaz');
     assert.deepEqual([sayi(r.pv, 'coz'), sayi(r.pv, 'tekrar')], [0, 0], ad + ': önizleme sayımı');
-    const s1 = r.sonuc(['UNVERIFIED_NUMBERS@s1']); assert.ok(s1.indexOf('<small data-im-arahata="' + du + '">web araması yapılamadı</small>') >= 0, ad + ': sonuç kartı');
+    const s1 = r.sonuc(['UNVERIFIED_NUMBERS@s1']); assert.ok(new RegExp('<small data-im-arahata="' + du + '">web araması yapılamadı \\([^)<]{3,}\\)</small>').test(s1), ad + ': sonuç kartı');
     assert.equal(sayi(s1, 'coz'), 0, ad + ': bulgu duruyorsa "çözüldü" sayılmaz');
     /* model işi bulguyu gerçekten çözdüyse yeniden denetim "çözüldü" der; arama notu yine görünür (iki ayrı olgu) */
     const s2 = r.sonuc([]); assert.equal(sayi(s2, 'coz'), 1); assert.ok(s2.indexOf('data-im-arahata="' + du + '"') >= 0, ad + ': çözülse de arama durumu söylenir'); }
@@ -202,9 +204,9 @@ test('K5-2-M mutasyonlar: (1) model işinde hata yine yutulursa, (2) önizleme k
   const ck = HIZMET[0][1];
   { const F = araKur(degis(ink, [["        if (a.m) { if (!icerik) { P.araHata = (P.araHata || 0) + 1; P.araDurum = a.sonuc; } return; }", '        if (a.m) return;']])), r = await araKos(F, ck, true);
     assert.equal(r.P.araHata, undefined); assert.doesNotMatch(r.pv, /data-im-arahata/); assert.doesNotMatch(r.sonuc(['UNVERIFIED_NUMBERS@s1']), /data-im-arahata/); }
-  { const F = araKur(degis(ink, [["(P.araServis || P.araHata ? '<span data-im-arahata=\"' + X(P.araDurum || 'hata') + '\">web araması yapılamadı</span>; ' : '')", "(P.araServis ? '<span data-im-arahata>web araması yapılamadı</span>; ' : '')"]])), r = await araKos(F, ck, true);
+  { const F = araKur(degis(ink, [["(P.araServis || P.araHata ? '<span data-im-arahata=\"' + X(P.araDurum || 'hata') + '\">web araması yapılamadı (' + imAraNeden(P.araDurum) + ')</span>; ' : '')", "(P.araServis ? '<span data-im-arahata>web araması yapılamadı</span>; ' : '')"]])), r = await araKos(F, ck, true);
     assert.equal(r.P.araHata, 1); assert.doesNotMatch(r.pv, /data-im-arahata/, 'önizleme notu kaybolur'); }
-  { const F = araKur(degis(ink, [["      (S.Pz && (S.Pz.araServis || S.Pz.araHata) ? '<p><small data-im-arahata=\"' + X(S.Pz.araDurum || 'hata') + '\">web araması yapılamadı</small></p>' : '') +", '']])), r = await araKos(F, ck, true);
+  { const F = araKur(degis(ink, [["      (S.Pz && (S.Pz.araServis || S.Pz.araHata) ? '<p><small data-im-arahata=\"' + X(S.Pz.araDurum || 'hata') + '\">web araması yapılamadı (' + imAraNeden(S.Pz.araDurum) + ')</small></p>' : '') +", '']])), r = await araKos(F, ck, true);
     assert.doesNotMatch(r.sonuc(['UNVERIFIED_NUMBERS@s1']), /data-im-arahata/, 'sonuç notu kaybolur'); }
   { const F = araKur(degis(ink, [['/^(desteklenmedi|bulunamadi|bayat|hedef)$/', '/^(desteklenmedi|bayat|hedef)$/']])), r = await araKos(F, (s) => cagirSrv({ tavily: () => tvY(KAYNAK_BOS) }, s), false);
     assert.equal(r.P.araServis, 1, 'eski: bulunamadi hizmet hatası'); assert.match(r.pv, /data-im-yeniden/); assert.equal(r.P.oto.length, 0); }

@@ -177,7 +177,8 @@ const OLCUM = `(function () {
       yap: r && r.yapilan ? r.yapilan.slice() : [], iz: r && r.izYap ? r.izYap.slice() : [], servis: r && r.servis || 0, red: r && r.red || 0, bekleyen: r && r.bekleyen || 0, geri: r && r.geriAlinan || 0, cozulmedi: r && r.cozulmedi || 0, baska: r && r.baskaCozdu || 0, u: [u0, undoS.length], adim: !!(r && r.before) });
     return r; };
   return 1; })()`;
-const fx = (ad, hata) => { const F = JSON.parse(read('tests/fixtures/sunum-93-' + ad + '.json')); assert.equal(F.n, 12); return { ad, konu: F.konu, dil: F.dil, n: F.n, sunucu: F.sunucu, hata: hata || null }; };
+const fx = (ad, hata) => { const y93 = 'tests/fixtures/sunum-93-' + ad + '.json', F = JSON.parse(read(fs.existsSync(path.join(__dirname, '..', y93)) ? y93 : 'tests/fixtures/sunum-95r2-' + ad + '.json'));      /* #95-R2 §11: çıktı kipinde sentetik finans/ml/belge */
+  if (/^(ronesans|gunes|medical)$/.test(ad)) assert.equal(F.n, 12); else assert.ok(F.n >= 3 && F.n <= 15, ad + ' n'); return { ad, konu: F.konu, dil: F.dil, n: F.n, sunucu: F.sunucu, hata: hata || null }; };
 const sayfaKur = (Z, port, govdeF, G, pptx) => { let h = Z.sayfa('ok', port, 0, 'await (' + govdeF.toString() + ')(S, R, d, bekle, sakin, dur, TEMA, ' + JSON.stringify(G).replace(/</g, '\\u003c') + ');');
   assert.equal(h.split(CAPA).length, 2, 'kanca yeri'); h = h.replace(CAPA, () => KANCA + CAPA);
   if (pptx && BUNDLE) h = h.replace('<pre id="diag"></pre>', () => '<script src="' + pathToFileURL(BUNDLE).href + '"></script>\n<pre id="diag"></pre>');
@@ -190,7 +191,9 @@ const GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   var foto = function (i, k, q) { return { id: 'f' + i + k, alt: q + ' photo ' + k, w: 1200, h: 800, thumb: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', large: 'https://img.test/' + i + '-' + k + '.jpg', photographer: 'T', page: 'https://commons.wikimedia.org/wiki/File:' + i + '-' + k, source: 'Wikimedia Commons', source_url: 'https://commons.wikimedia.org', license: 'CC BY', license_url: '', title: q, skor: 0.8 - k * 0.1, i: i }; };
   var http = function (st) { var e = new Error('Edge Function returned a non-2xx status code'); e.name = 'FunctionsHttpError'; e.context = { status: st }; return Promise.resolve({ data: null, error: e }); };
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}, h = (F && F.hata) || {}; GID.push(name + ':' + (b.action || ''));
-    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { r({ data: JSON.parse(JSON.stringify(F.sunucu)), error: null }); }, 300); });
+    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu));
+      /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; teslim öncesi otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */
+      sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { if (h.foto) return http(503); var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar') {
       if (h.toplu === 'anahtar') return Promise.resolve({ data: { v: 1, durum: 'hata', rid: 'r93', oneriler: [], deneme: [], neden: 'gemini_anahtar_yok+groq_anahtar_yok' }, error: null });      /* sunucu zarfı: iki sağlayıcının da anahtarı yok */
@@ -214,6 +217,7 @@ const GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   var IZ = 'JSON.stringify([imOtoIs ? 1 : 0, fqKos ? 1 : 0, typeof fqIsVar === "function" && fqIsVar(deck) ? 1 : 0, kaliteBusy ? 1 : 0, undoS.length, imS ? 1 : 0])';
   var stabil = async function () { var once = null; for (var k = 0; k < 120; k++) { var a = X.ic(IZ); if (a === once && /^\[0,0,0,0,\d+,[01]\]$/.test(a)) return k; once = a; await bekle(2500); } return 'durulmadı ' + once; };
   var pdf = async function () { var b = d.querySelector('[data-pdf]'); if (!b) return null; b.click(); await bekle(700); var pb = d.querySelector('[data-print]'), o = pb ? [].slice.call(pb.children).map(function (c) { return c.textContent.replace(/\s+/g, ' ').trim(); }) : null;
+    if (G.pdfHtml && pb) { R.pdfHtml = R.pdfHtml || []; R.pdfHtml.push({ i: R.u.length, css: [].map.call(d.querySelectorAll('style'), function (s) { return s.textContent; }).join('\n'), link: [].map.call(d.querySelectorAll('link[rel=stylesheet]'), function (l) { return l.href; }), html: pb.outerHTML }); }      /* #95-R1 §10: B93_PDF ile gerçek yazdırma kutusu (DOM + CSS) dışarı alınır; test sonucu değişmez */
     window.dispatchEvent(new Event('afterprint')); d.body.classList.remove('axu-print'); await bekle(100); return o; };
   /* gorselVeri fotoğrafı FileReader ile okur ve 12 sn zaman sınırı koyar; sanal saatte (--virtual-time-budget) okuma sürerken saat o sınıra
      atlayabiliyor ve aktarım bütün fotoğrafları düşürüp EXPORT_IMG_DROPPED yazıyor (aynı deste, aynı adres, önceki aktarımda sorunsuz). Bu
@@ -238,7 +242,7 @@ const GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
     o.son = O.oku(); o.sonMetin = O.tx(g.querySelector('[data-im-sonuc]')) || ''; o.yeniden = !!g.querySelector('[data-im-sonuc] [data-im-yeniden]'); o.pencere = O.tx(g) || '';
     await O.kapat(); await bekle(800);
     o.K = X.ic('window.__K').slice(k0); o.M = X.ic('window.__M').slice(m0); o.undo = X.ic('undoS.length') - u0; o.gid = GID.slice(g0); o.d = durum(); return o; };
-  var cikti = async function (o) { o.pdf = await pdf(); if (G.pptx) o.pptx = await pptx(); return o; };
+  var cikti = async function (o) { o.pdf = await pdf(); if (G.pptx) o.pptx = await pptx(); o.lay = X.ic('deck.slides.map(function (s) { var h = arr(s.els).filter(function (e) { return e.type === "h" && !e.muted; })[0], k = null; if (h) { fitKutu(s); fitBox.innerHTML = elHTML(h, false); var nn = fitBox.firstChild; if (nn) { nn.style.height = "auto"; k = sozBolunuyorN(nn, h.w); } fitBox.innerHTML = ""; } return [s.lay, s.v == null ? "" : s.v, arr(s.els).map(function (e) { return e.type; }).join(","), h ? [h.size, h.w, k, String(h.text).slice(0, 30)] : null]; })'); return o; };
   var uret = async function (i) { F = G.fx[i]; X.ic('window.__S0 = null; window.__kip = "oto"; 1'); var g0 = GID.length, k0 = X.ic('window.__K.length'), m0 = X.ic('window.__M.length');
     await window.axSunumPlot({ topic: F.konu, n: F.n || 12 }); var wb = Qp('[data-pl-web]'); if (wb) wb.checked = true;
     var ls = Qp('input[name=pl-lang][value=' + (F.dil === 'en' ? 'en' : 'tr') + ']'); if (ls) { ls.checked = true; ls.dispatchEvent(new Event('change', { bubbles: true })); }
@@ -252,8 +256,8 @@ const GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
     u.puan = X.ic('deck.quality && typeof deck.quality.score === "number" ? deck.quality.score : null'); u.rozet = O.tx(d.querySelector('[data-kalite]'));
     u.fq = X.ic('(function () { var c = fqIz && fqIz.get(deck); return c && c.sonuc ? { durum: c.sonuc.durum, bulgu: (c.sonuc.bulgu || []).length } : null; })()'); u.sonqa = X.ic('deck.sonqa ? 1 : 0');
     u.fqMetin = O.tx(d.querySelector('[data-fq-durum]')) || O.tx(d.querySelector('[data-fq-son]')) || ''; u.fqAttr = (d.querySelector('[data-fq-durum]') || d.querySelector('[data-fq-son]') || { getAttribute: function () { return null; } }).getAttribute('data-fq-durum') || null;
-    if (G.tam) await cikti(u.A);
-    u.AB = await toplu('toplu'); if (G.tam) await cikti(u.AB.d);
+    if (G.tam || G.cikti) await cikti(u.A);
+    u.AB = await toplu('toplu'); if (G.tam) await cikti(u.AB.d); else if (G.cikti && u.AB.d) await cikti(u.AB.d);
     if (!G.tam) return u;
     u.C = await toplu('toplu2');
     /* S0'a geri al: otomatik + iki toplu koşunun bütün adımları; sonra S0'dan TEK toplu koşu (B) ve tek geri al */
@@ -285,9 +289,21 @@ const metinIz = (K) => { const o = {}; K.forEach((k) => k.iz.forEach((z, i) => {
 const asetatGor = (D, id) => { const s = D.metin.find((x) => x.id === id); return s ? { t: s.t, yazi: s.yazi, notes: s.notes } : null; };
 
 const bitir = () => summary();
-if (!CHROME) { console.log('  ATLANDI  D01, D02-toplu, D03, D04-esit, D05, D06, D07, D08, D-TABLO (gerçek Chrome): Chrome yok — CHROME_BIN ile yol verin. Bu testler GEÇTİ sayılmadı.'); bitir(); }
+/* #95-R2 §11 çıktı kipi: B95_CIKTI=<klasör> [B95_ADLAR=ronesans,gunes,medical,finans,ml,belge] → her deste için teslim (otomatik onarım sonrası, A) ve
+   toplu iyileştirme sonrası (AB) yazdırma kutusu (DOM+CSS) ve PPTX dışarı yazılır; testler koşmaz. PDF'e çevirme düzenek dışında (Chrome --print-to-pdf). */
+if (CHROME && process.env.B95_CIKTI) {
+  const dir = process.env.B95_CIKTI, adlar = (process.env.B95_ADLAR || 'ronesans,gunes,medical,finans,ml,belge').split(',');
+  sayfaKos('c95', { fx: adlar.map((a) => fx(a)), tam: false, cikti: true, pptx: !!BUNDLE, pdfHtml: true }, 1800000).then((r) => {
+    if (r.hata) throw new Error(r.hata);
+    fs.writeFileSync(path.join(dir, 'pdf-kutu.json'), JSON.stringify(r.pdfHtml || []));
+    r.u.forEach((u) => { [['teslim', u.A], ['acadia', u.AB && u.AB.d]].forEach(([k, D]) => { if (D && typeof D.pptx === 'string') fs.writeFileSync(path.join(dir, u.ad + '-' + k + '.pptx'), Buffer.from(D.pptx, 'base64')); });
+      fs.writeFileSync(path.join(dir, u.ad + '-durum.json'), JSON.stringify({ ad: u.ad, n: u.A && u.A.n, rozet: u.rozet, puan: u.puan, st: u.st, qaA: u.A && u.A.qa, lay: u.A && u.A.lay, qaAB: u.AB && u.AB.d && u.AB.d.qa, rapor: u.rapor, pencere0: u.pencere0, fq: u.fq }, null, 1)); });
+    console.log('çıktı yazıldı: ' + dir + ' (' + r.u.map((u) => u.ad + ' ' + (u.A && u.A.n)).join(', ') + ')');
+  }).catch((e) => { console.error('ÇIKTI HATASI ' + (e && e.stack || e)); process.exitCode = 1; });
+}
+else if (!CHROME) { console.log('  ATLANDI  D01, D02-toplu, D03, D04-esit, D05, D06, D07, D08, D-TABLO (gerçek Chrome): Chrome yok — CHROME_BIN ile yol verin. Bu testler GEÇTİ sayılmadı.'); bitir(); }
 else {
-  const U = tembel(() => sayfaKos('u93', { fx: ADLAR.map((a) => fx(a)), tam: true, pptx: !!BUNDLE }).then(hatasiz));
+  const U = tembel(() => sayfaKos('u93', { fx: ADLAR.map((a) => fx(a)), tam: true, pptx: !!BUNDLE, pdfHtml: !!process.env.B93_PDF }).then(hatasiz).then((r) => { if (process.env.B93_PDF && r.pdfHtml) fs.writeFileSync(path.join(process.env.B93_PDF, 'pdf-kutu.json'), JSON.stringify(r.pdfHtml)); return r; }));
   const H = tembel(() => sayfaKos('h93', { fx: ADLAR.map((a) => fx(a, HATA[a])), tam: false, pptx: false }, 900000).then(hatasiz));
 
   test('D05 üç deste her aşamada tam 12 asetat: üretim (onarımdan önce), teslim öncesi otomatik onarım, toplu iyileştirme, ikinci tur (yeniden QA), S0\'a geri alınmış hâl, S0\'dan toplu koşu; PDF kutusu ve PPTX de 12; sayfa sayısı bulgusu hiçbir aşamada yok (hizmet hatalı destelerde de)', async () => {

@@ -1,0 +1,509 @@
+{
+ "_not": "#95-R2 §11 SENTETİK fixture: elle yazılmış sunucu yanıtı taklidi (ml); canlı başarı kanıtı değildir. Görseller düzenekte sentetik.",
+ "konu": "Support vector machines and model selection",
+ "dil": "en",
+ "n": 15,
+ "not": "",
+ "sunucu": {
+  "title": "Support Vector Machines and Model Selection",
+  "cover_image": {
+   "q": "Support Vector Machines and Model Selection",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 0,
+   "web": 5,
+   "wiki": 0,
+   "surum": 95
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Support-vector networks",
+    "url": "https://link.springer.com/article/10.1007/BF00994018",
+    "site": "link.springer.com",
+    "date": "1995-09-01",
+    "apa": "link.springer.com. (1995). Support-vector networks. https://link.springer.com/article/10.1007/BF00994018",
+    "parca": [
+     {
+      "metin": "The support-vector network is a new learning machine for two-group classification problems.",
+      "yer": null
+     },
+     {
+      "metin": "The machine conceptually implements the following idea: input vectors are non-linearly mapped to a very high-dimension feature space.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Sequential Minimal Optimization: A Fast Algorithm for Training Support Vector Machines",
+    "url": "https://www.microsoft.com/en-us/research/publication/sequential-minimal-optimization-a-fast-algorithm-for-training-support-vector-machines/",
+    "site": "microsoft.com",
+    "date": "1998-04-21",
+    "apa": "microsoft.com. (1998). Sequential Minimal Optimization: A Fast Algorithm for Training Support Vector Machines. https://www.microsoft.com/en-us/research/publication/sequential-minimal-optimization-a-fast-algorithm-for-training-support-vector-machines/",
+    "parca": [
+     {
+      "metin": "SMO is an algorithm for training support vector machines.",
+      "yer": null
+     },
+     {
+      "metin": "SMO breaks the large quadratic programming problem into a series of smallest possible QP problems that are solved analytically.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "scikit-learn: Support Vector Machines",
+    "url": "https://scikit-learn.org/stable/modules/svm.html",
+    "site": "scikit-learn.org",
+    "date": "2024-07-01",
+    "apa": "scikit-learn.org. (2024). scikit-learn: Support Vector Machines. https://scikit-learn.org/stable/modules/svm.html",
+    "parca": [
+     {
+      "metin": "Support vector machines are a set of supervised learning methods used for classification, regression and outliers detection.",
+      "yer": null
+     },
+     {
+      "metin": "The advantages of support vector machines are: effective in high dimensional spaces.",
+      "yer": null
+     },
+     {
+      "metin": "If the number of features is much greater than the number of samples, avoid over-fitting in choosing kernel functions and regularization term is crucial.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "An Introduction to Statistical Learning",
+    "url": "https://www.statlearning.com/",
+    "site": "statlearning.com",
+    "date": "2023-06-01",
+    "apa": "statlearning.com. (2023). An Introduction to Statistical Learning. https://www.statlearning.com/",
+    "parca": [
+     {
+      "metin": "Cross-validation estimates the test error by holding out a subset of the training observations.",
+      "yer": null
+     },
+     {
+      "metin": "In k-fold cross-validation the data are divided into k groups of approximately equal size.",
+      "yer": null
+     },
+     {
+      "metin": "No one method dominates all others over all possible data sets.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "UCI Machine Learning Repository: Breast Cancer Wisconsin (Diagnostic)",
+    "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "site": "archive.ics.uci.edu",
+    "date": "1995-11-01",
+    "apa": "archive.ics.uci.edu. (1995). UCI Machine Learning Repository: Breast Cancer Wisconsin (Diagnostic). https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "parca": [
+     {
+      "metin": "569 instances, 30 features.",
+      "yer": null
+     },
+     {
+      "metin": "Features are computed from a digitized image of a fine needle aspirate of a breast mass.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Why classification models matter",
+    "kind": "list",
+    "bullets": [
+     "Supervised learning maps labelled inputs to classes [3]",
+     "Model choice depends on data size, dimensionality and noise [4]",
+     "No single method is best on every data set [4]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "We start from the practical question: given labelled data, which model should we trust? The answer depends on the data, so the talk compares families instead of declaring a winner. The final slides show how to evaluate that choice honestly with cross-validation.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Support vector machines in one idea",
+    "kind": "list",
+    "bullets": [
+     "SVMs separate two classes with the widest possible margin [1]",
+     "Kernels map inputs to a high-dimensional feature space [1]",
+     "Effective in high dimensional spaces [3]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     3
+    ],
+    "warn": [],
+    "notes": "The core idea of an SVM is a separating boundary with the widest margin between the classes. When the classes are not linearly separable, a kernel implicitly maps the data into a richer space. This is why SVMs remain strong when there are many features.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p2",
+     "amac": "definition",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Role of SMO",
+    "kind": "list",
+    "bullets": [
+     "SMO is an algorithm for training SVMs, not a classifier [2]",
+     "It splits the large quadratic program into the smallest sub-problems [2]",
+     "Each sub-problem is solved analytically [2]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "SMO is often listed next to classifiers by mistake. It is an optimisation algorithm that trains an SVM by solving the smallest possible quadratic sub-problems one at a time. The classifier is still the SVM; SMO only makes training faster.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p3",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Kernel choices",
+    "kind": "two",
+    "bullets": [
+     "Linear kernel: fast, interpretable",
+     "Works when classes are almost linearly separable",
+     "RBF kernel: flexible boundaries",
+     "Needs tuning of gamma and C [3]"
+    ],
+    "stats": [],
+    "heads": [
+     "Linear",
+     "RBF"
+    ],
+    "split": 2,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "notes": "Linear kernels train fast and are easy to explain; they suit text and other very high-dimensional data. RBF kernels draw curved boundaries but need careful tuning of gamma and C; with poor tuning they over-fit.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "two",
+    "rol": "content",
+    "plan": {
+     "id": "p4",
+     "amac": "comparison",
+     "istenen": "two",
+     "tur": "two",
+     "tasarim": "two"
+    }
+   },
+   {
+    "title": "Regularisation and over-fitting",
+    "kind": "list",
+    "bullets": [
+     "The C parameter trades margin width against training errors [3]",
+     "Many features and few samples raise over-fitting risk [3]",
+     "Choose kernel and regularisation with validation data [4]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "C controls how much the model tolerates misclassified training points. A large C chases every training example and can over-fit; a small C keeps a wider margin. The choice should come from validation, never from the test set.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p5",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Example data set",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "569",
+      "label": "instances in the Wisconsin diagnostic data set",
+      "ok": true
+     },
+     {
+      "value": "30",
+      "label": "features per instance",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     5
+    ],
+    "warn": [],
+    "notes": "The benchmark used here is the Wisconsin diagnostic breast cancer data set with 569 instances and 30 numeric features computed from images. It is small enough to compare models quickly, but results on it do not generalise automatically to other clinical data.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "stat",
+    "rol": "content",
+    "plan": {
+     "id": "p6",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "stat"
+    }
+   },
+   {
+    "title": "Cross-validated accuracy on the example data",
+    "kind": "chart",
+    "bullets": [
+     "Differences are small; check variance across folds"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [],
+    "warn": [],
+    "notes": "These accuracies are illustrative numbers for the example data, not results from a cited study. The SVM scores highest on this data set under 10-fold cross-validation, but the gap to the random forest is about one point. Report fold variance before claiming one model is better.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "chart",
+    "rol": "content",
+    "plan": {
+     "id": "p7",
+     "amac": "evidence",
+     "istenen": "chart",
+     "tur": "chart",
+     "tasarim": "chart"
+    },
+    "chart": {
+     "type": "bar",
+     "labels": [
+      "Logistic regression",
+      "SVM (RBF)",
+      "Random forest",
+      "k-NN"
+     ],
+     "values": [
+      95.1,
+      97.2,
+      96,
+      93.4
+     ],
+     "unit": "%",
+     "name": "10-fold CV accuracy (illustrative)"
+    }
+   },
+   {
+    "title": "k-fold cross-validation",
+    "kind": "list",
+    "bullets": [
+     "Split the data into k groups of about equal size [4]",
+     "Train on k − 1 groups, test on the remaining one",
+     "Average the k test errors to estimate test error [4]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "warn": [],
+    "notes": "Cross-validation reuses the data so each observation is tested once. With k equal to ten we train ten models and average their errors. The estimate is more stable than a single train-test split, especially on small data sets.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p8",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Comparing model families",
+    "kind": "table",
+    "bullets": [],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "The table summarises trade-offs rather than a ranking. Logistic regression explains itself, SVMs handle many features, random forests need little preprocessing, and k-NN is simple but slow at prediction time.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "content",
+    "plan": {
+     "id": "p9",
+     "amac": "comparison",
+     "istenen": "table",
+     "tur": "table",
+     "tasarim": "table"
+    },
+    "table": {
+     "headers": [
+      "Model",
+      "Strength",
+      "Weakness"
+     ],
+     "rows": [
+      [
+       "Logistic regression",
+       "Interpretable coefficients",
+       "Linear boundary"
+      ],
+      [
+       "SVM",
+       "High-dimensional data",
+       "Kernel tuning"
+      ],
+      [
+       "Random forest",
+       "Little preprocessing",
+       "Less interpretable"
+      ],
+      [
+       "k-NN",
+       "No training phase",
+       "Slow prediction, scale-sensitive"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Limitations",
+    "kind": "list",
+    "bullets": [
+     "Results on one benchmark do not transfer to every data set [4]",
+     "Accuracy hides class imbalance; report precision and recall",
+     "Illustrative numbers here are not published results"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "warn": [],
+    "notes": "Three limitations matter. A single benchmark is not evidence for all data; accuracy can look high when one class dominates; and the chart in this talk is illustrative. Treat model rankings as hypotheses to test on your own data.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p10",
+     "amac": "critique",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Recommendations",
+    "kind": "list",
+    "bullets": [
+     "Start with a simple baseline before an SVM",
+     "Tune C and kernel parameters with cross-validation [4]",
+     "Report variance and class-wise metrics with accuracy"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "warn": [],
+    "notes": "Begin with logistic regression as a baseline, then try an SVM and tune it with cross-validation. Always report the variance across folds and class-wise metrics. A model is better only if the difference survives that scrutiny.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p11",
+     "amac": "recommendation",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ },
+ "beklenen": {
+  "asetat": 15,
+  "icerik": 11
+ }
+}

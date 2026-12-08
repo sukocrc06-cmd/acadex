@@ -62,7 +62,8 @@ test('D2 (#88-T §6) kaynakça: uzun listede (canlı Medical 8 künye) yalnız e
   const R = new Function(cut('  var refsSatir = function', '  var cite = function') + ';return refsSatir;')();
   const en = (i) => ({ apa: 'site' + i + '.org. (n.d.). A fairly long article title number ' + i + ' about screening and overdiagnosis. Retrieved December 5, 2026, from https://www.site' + i + '.org/health/a-very-long-path/article-' + i + '.aspx' });
   const L = R(Array.from({ length: 8 }, (_, i) => en(i + 1)));
-  assert.equal(L.length, 8); assert.ok(L.every((l, i) => l.startsWith('[' + (i + 1) + '] site' + (i + 1) + '.org.') && /https:\/\/www\.site\d\.org\/health/.test(l) && !/Retrieved/.test(l)), L[0]);
+  /* #95-R3-FINAL §3: uzun listede ek olarak yazar yerindeki alan adı (adresle aynı) düşer; başlık, yıl, numara ve tam adres kalır (alan adı adreste) */
+  assert.equal(L.length, 8); assert.ok(L.every((l, i) => l === '[' + (i + 1) + '] A fairly long article title number ' + (i + 1) + ' about screening and overdiagnosis. (n.d.). https://www.site' + (i + 1) + '.org/health/a-very-long-path/article-' + (i + 1) + '.aspx'), L[0]);
   const tr = R(Array.from({ length: 8 }, (_, i) => ({ apa: 'kurum' + i + '.gov.tr. (2024). Uzun bir rapor başlığı ' + i + ' tarama programları, aşırı tanı ve toplum sağlığı hizmetlerinin değerlendirilmesi üzerine. Erişim tarihi: 5 Aralık 2026. https://kurum' + i + '.gov.tr/rapor/' + i })));
   assert.ok(tr.every((l) => !/Erişim tarihi/.test(l) && /https:\/\/kurum\d\.gov\.tr\/rapor/.test(l)));
   const k = R([en(1), en(2)]); assert.ok(k.every((l) => /Retrieved December 5, 2026/.test(l)), 'kısa liste değişmez');

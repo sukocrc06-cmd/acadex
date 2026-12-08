@@ -44,7 +44,7 @@ const K = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', KBLOK + 
 /* #71: fromResearch grafiği chartNum/chartSay ile okur (eksik değer null kalır, 0 olmaz) */
 const CN = new Function('arr', ink.match(/  var chartNum = function[^\n]+/)[0] + ink.match(/  var chartVals = function[^\n]+/)[0] + ink.match(/  var chartSay = function[^\n]+/)[0] + ';return { chartNum, chartSay };')(arr);
 const fromResearch = new Function('arr', 'txt', 'chartNum', 'chartSay', cut(ink, '  var CH_ILERI = ', '  var chartSVG = ') + cut(ink, '  var fromResearch = function (d) {', '  /* akıllı düzen:') + ';return fromResearch;')(arr, txt, CN.chartNum, CN.chartSay);
-const cite = new Function('arr', 'curLang', cut(ink, '  var cite = function (st, srcs) {', '\n  };\n') + '\n  };return cite;')(arr, () => 'tr');
+const cite = new Function('arr', 'curLang', cut(ink, '  var atifEsle = function', '  /* araştırma hatasının türü') + ';return cite;')(arr, () => 'tr');      /* #95: cite(st, srcs, ust) + satır içi kimlik eşlemesi atifEsle */
 
 let eid = 0;
 const el = (type, o) => Object.assign({ id: 'e' + (++eid), type, x: 0, y: 0, w: 400, h: 80, size: 24, text: '' }, o);
@@ -79,7 +79,8 @@ test('A2 sid: izleme parametresi farklı aynı adres → aynı sid; kaynakçadak
   const e = K.kaynakKur(a.kaynaklar, [Object.assign({}, WEB, { n: 3, tmp: 5 })]);
   assert.equal(e.kaynaklar.length, 1); assert.equal(e.kaynaklar[0].n, 1); assert.equal(e.harita['5'].sid, a.kaynaklar[0].sid);
   /* kayıt alanları: tam metin, ctx, snippet alanı yok */
-  assert.deepEqual(Object.keys(a.kaynaklar[0]).sort(), ['apa', 'baslik', 'erisim', 'kalite', 'n', 'parca', 'ref', 'sid', 'site', 'tarih', 'tur', 'url']);
+  /* #95-R4H B02: web/wiki/belge kaynağı sunucunun kanonik kimliğini ayrı alan olarak taşır (kid = sources[].id); n baskı numarası, sid kalıcı kimlik */
+  assert.deepEqual(Object.keys(a.kaynaklar[0]).sort(), ['apa', 'baslik', 'erisim', 'kalite', 'kid', 'n', 'parca', 'ref', 'sid', 'site', 'tarih', 'tur', 'url']);
   assert.deepEqual(a.kaynaklar[0].kalite, { guvenilir: null, sendika: null });
   assert.equal(K.kaynakKur([], [{ tmp: 2, tur: 'web', url: 'https://tr.wikipedia.org/wiki/Kent', baslik: 'Kent' }]).kaynaklar[0].tur, 'wiki');
 });

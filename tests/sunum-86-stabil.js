@@ -215,6 +215,9 @@ else {
     assert.ok(u.b.every((b) => b.length <= 112), JSON.stringify(u.b)); assert.match(u.notes, /^n (?:Ayrıntı|Detail): Concept definition: built surfaces absorb/, u.notes); assert.match(u.notes, /Vegetation loss: streets lacking canopy/);
     const d = r.yediDolu.find((x) => /kalabalık/.test(x.msg)); assert.match(d.btn, /^yine de böl \(5 sayfa\)$/); assert.match(d.msg, /istediğin 4 sayfayı 5 yapar/);
     const y = r.yediYer.find((x) => /kalabalık/.test(x.msg)); assert.equal(y.fix, 'split'); assert.equal(y.btn, 'ikiye böl (5 sayfa)');
+    /* #95 C: istenen sayının altındaki taslak akış kontrolünde "eksik" der (düğme yok, dolgu yok); sayı tamsa demez */
+    const e6 = r.yediYer.find((x) => /^Taslak eksik/.test(x.msg)); assert.ok(e6, JSON.stringify(r.yediYer)); assert.match(e6.msg, /istediğin 6 sayfanın 4 tanesi hazır \(2 eksik\)/); assert.equal(e6.fix, '');
+    assert.ok(!r.yediDolu.some((x) => /^Taslak eksik/.test(x.msg)) && !r.uzun.some((x) => /^Taslak eksik/.test(x.msg)), 'sayı tamken eksik denmez');
   });
   test('C3 Acadia gerçek bulgulara bağlanır: yoğun "Terim: açıklama" → kısalt+not, olmayan grafiğe gönderme → yeniden ifade, yanlış atıf → kanıtlı numara (onay), boş not → koç notu; uygula → yeniden denetim, tek geri al', async () => {
     /* #93 §K5 (bilinçli davranış değişikliği, beklenti güncellendi): atıf artık yalnız sayının geçtiği kaynağa taşınmaz; hedef kaynak satırı #50 ölçüsüyle
@@ -232,9 +235,10 @@ else {
     const Lb = [X('LONG_BULLETS', 1, 'a1u'), X('VISUAL_REFERENCE_MISSING', 2, null), X('CITATION_MISMATCH', 3, 'a3u', { sat: 'Cities stay about 2 to 5 degrees warmer at night [2].', cik: ['2'], ekle: ['1', '3'] })];
     const r = await ac(`var o = {}; Y.yukle(${JSON.stringify(D)}); await Y.hz(); await bekle(400); var u0 = Y.durum().undo; o.p = Y.plan(${JSON.stringify(Lb)}); o.u1 = Y.uygula(false); o.d1 = Y.durum(); o.p2 = Y.plan(${JSON.stringify(Lb.slice(2))}); o.u2 = Y.uygula(true); o.d2 = Y.durum(); o.u0 = u0; Y.geri(); o.d3 = Y.durum(); return o;`);
     assert.deepEqual(r.p.elle, [], 'bağlanmayan bulgu: ' + r.p.elle.join(','));
-    ['kisa', 'gorref', 'atifduz*'].forEach((t) => assert.ok(r.p.oto.includes(t), t + ' yok: ' + r.p.oto.join(',')));
+    /* #95-R1 §5: iki aday da satırı TAM destekliyor → iş artık onaysız (sunum-93-kanit A02b/A07 ile aynı karar); önce "iki aday → onay" */
+    ['kisa', 'gorref', 'atifduz'].forEach((t) => assert.ok(r.p.oto.includes(t), t + ' yok: ' + r.p.oto.join(',')));
     assert.ok(r.p.oto.some((t) => /^notbos/.test(t)), 'boş not işi yok: ' + r.p.oto.join(','));
-    assert.equal(r.u1.bek, 1, 'onaylı atıf düzeltmesi seçilmeden uygulanmaz'); assert.equal(r.d1.n, 5, 'sayfa sayısı değişmez');
+    assert.equal(r.u1.bek, 0, 'tam destekli atıf düzeltmesi onay beklemez');      /* ilk koşuda bulgu sentetik olduğundan gerçek QA onu yeniden üretmez (imUygula baskaCozdu); asıl uygulama p2/u2'de sınanır */ assert.equal(r.d1.n, 5, 'sayfa sayısı değişmez');
     assert.match(r.d1.txt[1], /^Causes of urban heat\nConcept definition: Urban heat islands occur when dense urban areas are warmer than surrounding rural regions \[1\]\n/, 'kısa madde atıfını korur: ' + r.d1.txt[1]);
     assert.match(r.d1.notes[1], /Detail: Concept definition: built surfaces absorb and re-emit the heat of the day\./);
     assert.match(r.d1.notes[2], /^This slide demonstrates how predictive value scales/); assert.ok(r.d1.notes[3].length > 20, 'boş nota koç notu');

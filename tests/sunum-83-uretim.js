@@ -235,6 +235,8 @@ test('E1 sunucu sayım künyesi: model sayısı, doğrulamada boşalan ve komşu
   assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200)); const sy = r.j.engine.sayi;
   const iz = JSON.stringify(sy) + JSON.stringify(r.j.slides.map((x) => [x.title, x.kind, (x.bullets || []).length]));
   assert.equal(sy.model, 4, iz); assert.equal(sy.bos, 1, iz); assert.equal(sy.birlesen, 1, iz); assert.equal(sy.uretilen, 2, iz);
+  /* #95-R1 §6: düşen plan maddeleri adıyla künyede (yalnız kimlik/başlık/amaç/neden; içerik yok) */
+  assert.deepEqual(sy.dusen.map((o) => [o.baslik, o.neden, /^p\d+$/.test(o.id)]), [['C', 'bos', true], ['B', 'birlesen', true]], iz); assert.ok(sy.dusen.every((o) => Object.keys(o).every((k) => ['id', 'baslik', 'amac', 'neden', 'hedef'].includes(k))));
   const SN = new Function(cutI('  var sayiNeden = function (es) {', '  var icerikKapasite') + ';return sayiNeden;')();
   assert.equal(SN({ istenen: 8, uretilen: 7, model: 7, bos: 0, birlesen: 0 }), '; yazım modeli 8 yerine 7 içerik asetatı yazdı');
   assert.equal(SN({ istenen: 8, uretilen: 6, model: 8, bos: 1, birlesen: 1 }), '; 1 asetat kaynakla doğrulanınca boş kaldı, 1 tek maddelik asetat komşusuna taşındı');

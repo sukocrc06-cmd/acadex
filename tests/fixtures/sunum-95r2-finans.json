@@ -1,0 +1,414 @@
+{
+ "_not": "#95-R2 §11 SENTETİK fixture: elle yazılmış sunucu yanıtı taklidi (finans); canlı başarı kanıtı değildir. Görseller düzenekte sentetik.",
+ "konu": "Finansal karar araçları: NBD, katkı payı, ROI ve bileşik faiz",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Finansal karar araçları",
+  "cover_image": {
+   "q": "Finansal karar araçları",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 0,
+   "web": 4,
+   "wiki": 0,
+   "surum": 95
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Net Bugünkü Değer (NBD) yöntemi",
+    "url": "https://www.investopedia.com/terms/n/npv.asp",
+    "site": "investopedia.com",
+    "date": "2024-05-10",
+    "apa": "investopedia.com. (2024). Net Bugünkü Değer (NBD) yöntemi. https://www.investopedia.com/terms/n/npv.asp",
+    "parca": [
+     {
+      "metin": "Net present value (NPV) is the difference between the present value of cash inflows and the present value of cash outflows over a period of time.",
+      "yer": null
+     },
+     {
+      "metin": "NPV = Σ CF_t / (1 + r)^t − C0, where CF_t is the net cash inflow during period t and r is the discount rate.",
+      "yer": null
+     },
+     {
+      "metin": "A positive NPV indicates that the projected earnings exceed the anticipated costs.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "Katkı payı ve başabaş analizi",
+    "url": "https://www.accountingtools.com/articles/contribution-margin",
+    "site": "accountingtools.com",
+    "date": "2023-11-02",
+    "apa": "accountingtools.com. (2023). Katkı payı ve başabaş analizi. https://www.accountingtools.com/articles/contribution-margin",
+    "parca": [
+     {
+      "metin": "Contribution margin is sales minus variable costs.",
+      "yer": null
+     },
+     {
+      "metin": "The break-even point in units is fixed costs divided by the contribution margin per unit.",
+      "yer": null
+     },
+     {
+      "metin": "A product with a price of 50 and variable cost of 30 has a contribution margin of 20 per unit.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "Return on investment",
+    "url": "https://corporatefinanceinstitute.com/resources/accounting/return-on-investment-roi/",
+    "site": "corporatefinanceinstitute.com",
+    "date": "2024-02-18",
+    "apa": "corporatefinanceinstitute.com. (2024). Return on investment. https://corporatefinanceinstitute.com/resources/accounting/return-on-investment-roi/",
+    "parca": [
+     {
+      "metin": "ROI = (Net profit / Cost of investment) × 100.",
+      "yer": null
+     },
+     {
+      "metin": "ROI does not account for the time value of money.",
+      "yer": null
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "Bileşik faiz",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/egitim/bilesik-faiz",
+    "site": "tcmb.gov.tr",
+    "date": "2024-01-15",
+    "apa": "tcmb.gov.tr. (2024). Bileşik faiz. https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/egitim/bilesik-faiz",
+    "parca": [
+     {
+      "metin": "Bileşik faizde gelecek değer FV = PV × (1 + r)^n formülüyle hesaplanır.",
+      "yer": null
+     },
+     {
+      "metin": "Faiz her dönem anaparaya eklenir ve sonraki dönemde faiz getirir.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Neden finansal karar araçları?",
+    "kind": "list",
+    "bullets": [
+     "Yatırım kararları paranın zaman değerini hesaba katmalıdır [1]",
+     "Başabaş analizi hangi satış hacminde zarar etmeyeceğimizi gösterir [2]",
+     "ROI tek başına zaman değerini ölçmez [3]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3
+    ],
+    "warn": [],
+    "notes": "Bu sunumda dört temel aracı karşılaştırıyoruz: net bugünkü değer, katkı payı ve başabaş, yatırım getirisi ve bileşik faiz. Her birinin hangi soruya cevap verdiğini ve hangi durumda yanıltıcı olabileceğini göreceğiz. Amaç ezber değil, doğru aracı doğru kararda kullanmak.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Temel formüller",
+    "kind": "list",
+    "bullets": [
+     "NBD = Σ CF_t / (1 + r)^t − C0: nakit akışlarının bugünkü değeri ile başlangıç yatırımı arasındaki fark [1]",
+     "Katkı payı = Fiyat − Değişken maliyet: birim başına sabit giderleri karşılayan tutar [2]",
+     "ROI = (Net kâr / Yatırım maliyeti) × 100: yatırımın yüzde getirisi [3]",
+     "FV = PV × (1 + r)^n: bileşik faizle gelecek değer [4]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "Formüllerin her birinde girdi, işlem ve sonucu ayrı okuyalım. NBD iskonto oranına duyarlıdır; katkı payı yalnız değişken maliyeti düşer; ROI zaman değerini içermez; bileşik faiz dönem sayısıyla üstel büyür. Bir sonraki asetatta bunları sayısal örnekle çalıştıracağız.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p2",
+     "amac": "definition",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "İşlenmiş örnek: katkı payı ve başabaş",
+    "kind": "list",
+    "bullets": [
+     "Girdi: fiyat 50 TL, değişken maliyet 30 TL, sabit gider 40.000 TL [2]",
+     "İşlem: katkı payı = 50 − 30 = 20 TL; başabaş = 40.000 / 20",
+     "Sonuç: başabaş noktası 2.000 adet; bu hacmin altında zarar edilir"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     2
+    ],
+    "warn": [],
+    "notes": "Örnekte önce girdileri yazıyoruz, sonra katkı payını hesaplıyoruz ve sabit gideri birim katkıya bölüyoruz. 2.000 adet, işletmenin zarar etmediği en düşük satış miktarıdır. Fiyat düşerse katkı payı küçülür ve başabaş noktası yükselir; bu yüzden fiyat kararları başabaşla birlikte okunmalıdır.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p3",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Projelerin NBD karşılaştırması",
+    "kind": "chart",
+    "bullets": [
+     "A projesi en yüksek NBD’ye sahip"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Grafikte üç projenin aynı iskonto oranıyla hesaplanmış net bugünkü değerleri var. C projesi negatif olduğu için beklenen getiri maliyeti karşılamıyor. A ile B arasında seçimde yalnız NBD değil, risk ve proje süresi de dikkate alınmalı.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "chart",
+    "rol": "content",
+    "plan": {
+     "id": "p4",
+     "amac": "evidence",
+     "istenen": "chart",
+     "tur": "chart",
+     "tasarim": "chart"
+    },
+    "chart": {
+     "type": "bar",
+     "labels": [
+      "A projesi",
+      "B projesi",
+      "C projesi"
+     ],
+     "values": [
+      120,
+      85,
+      -15
+     ],
+     "unit": "bin TL",
+     "name": "NBD"
+    }
+   },
+   {
+    "title": "Araçların karşılaştırması",
+    "kind": "table",
+    "bullets": [],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "warn": [],
+    "notes": "Tablo her aracın cevapladığı soruyu ve zaman değerini içerip içermediğini yan yana gösteriyor. Zaman değeri içermeyen araçlar kısa vadeli ve tek dönemlik kararlarda işe yarar; çok dönemli yatırımda NBD ya da bileşik faiz mantığı gerekir.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "content",
+    "plan": {
+     "id": "p5",
+     "amac": "comparison",
+     "istenen": "table",
+     "tur": "table",
+     "tasarim": "table"
+    },
+    "table": {
+     "headers": [
+      "Araç",
+      "Cevapladığı soru",
+      "Zaman değeri",
+      "Sınırlılık"
+     ],
+     "rows": [
+      [
+       "NBD",
+       "Proje değer yaratır mı?",
+       "Var",
+       "İskonto oranına duyarlı"
+      ],
+      [
+       "Katkı payı",
+       "Birim kârlılık ne?",
+       "Yok",
+       "Sabit gideri dağıtmaz"
+      ],
+      [
+       "ROI",
+       "Yüzde getiri ne?",
+       "Yok",
+       "Süreyi yok sayar"
+      ],
+      [
+       "Bileşik faiz",
+       "Para nasıl büyür?",
+       "Var",
+       "Sabit oran varsayar"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Sık yapılan hesap hataları",
+    "kind": "list",
+    "bullets": [
+     "İskonto oranını dönem sayısıyla uyumsuz kullanmak (yıllık oran, aylık akış)",
+     "Sabit gideri birim maliyete katıp katkı payını küçültmek",
+     "ROI’yi farklı sürelerdeki projeler arasında doğrudan karşılaştırmak [3]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     3
+    ],
+    "warn": [],
+    "notes": "En sık hata, yıllık iskonto oranını aylık nakit akışlarına uygulamaktır; oran ve dönem aynı birimde olmalıdır. İkinci hata sabit gideri değişken maliyet gibi davranmaktır. Üçüncüsü, iki yıllık ve beş yıllık projelerin ROI’lerini süreyi düzeltmeden kıyaslamaktır.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p6",
+     "amac": "critique",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Bileşik faiz örneği",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "10.000 TL",
+      "label": "Başlangıç tutarı (PV)",
+      "ok": true
+     },
+     {
+      "value": "%10",
+      "label": "Yıllık faiz oranı (r)",
+      "ok": true
+     },
+     {
+      "value": "16.105 TL",
+      "label": "5 yıl sonra gelecek değer (FV = 10.000 × 1,1^5)",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     4
+    ],
+    "warn": [],
+    "notes": "10.000 TL yüzde on yıllık bileşik faizle beş yılda 16.105 TL olur. Basit faizle aynı süre sonunda 15.000 TL olurdu; aradaki fark faizin faizidir. Dönem sayısı arttıkça bu fark üstel olarak büyür.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "stat",
+    "rol": "content",
+    "plan": {
+     "id": "p7",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "stat"
+    }
+   },
+   {
+    "title": "Karar için öneriler",
+    "kind": "list",
+    "bullets": [
+     "Çok dönemli yatırımda önce NBD’ye bak [1]",
+     "Fiyat ve hacim kararlarında başabaşı birlikte hesapla [2]",
+     "ROI’yi yalnız aynı süreli projeleri kıyaslarken kullan [3]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1,
+     2,
+     3
+    ],
+    "warn": [],
+    "notes": "Kapanışta üç pratik kural bırakıyoruz. Zaman boyutu varsa NBD; birim fiyat kararı varsa katkı payı ve başabaş; hızlı karşılaştırma gerekiyorsa ROI, ama yalnız eşit sürelerde. Bu kurallar araçların sınırlılıklarından doğrudan çıkıyor.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p8",
+     "amac": "recommendation",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ },
+ "beklenen": {
+  "asetat": 12,
+  "icerik": 8
+ }
+}

@@ -81,7 +81,7 @@ test('YAZAR: dolu not, gerçek giriş ve sonuç, asetat başına görsel ipucu',
   assert.match(sr, /"cover_image":\{"q":"","entity":""\}/, 'kapak görseli ipucu istenmiyor');
   assert.match(sr, /image: imgOf\(s\.image\)/, 'ipucu istemciye taşınmıyor');
   // İçeriksiz asetat kurguya girmez.
-  assert.match(sr, /if \(!x\.title \|\| \(!x\.bullets\.length && !x\.stats\.length && !x\.chart && !x\.table(?: && !x\.diagram)?\)\) \{? ?dropAt\(i\)/,      /* #83 (E): düşen asetat sayılır (sayiIz.bos) */
+  assert.match(sr, /if \(!x\.title \|\| \(!x\.bullets\.length && !x\.stats\.length && !x\.chart && !x\.table(?: && !x\.diagram)?\)\) \{? ?(?:dus\(x, \"bos\"\); )?dropAt\(i\)/,      /* #95-R1 §6: düşen öğe kaydı dus() */      /* #83 (E): düşen asetat sayılır (sayiIz.bos) */
     'içeriği olmayan asetat istemciye gidiyor ve yer tutucuyla basılıyor');
 });
 
@@ -366,7 +366,7 @@ test('DÜZEN ÇEŞİTLERİ: aynı tür art arda farklı görünümle basılır (
    21,5 milyar $) beş asetatta tekrarladı, kurum adlarının listesini "alıntı"
    diye bastı, kaynakçaya adresteki yıl aralığından "(2015)" yazdı. Kalite
    puanı yine de 92 çıktı — yani bunu ölçen bir şey yoktu. */
-const SR = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'sameStory', 'dropRepeats', 'isSentence', 'seriesOf', 'timeOk', 'trDec', 'AY', 'findYear']);
+const SR = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'sameStory', 'keysOf', 'ECHO_YENI_KOK', 'REPEAT_AYRINTI', 'ZEMIN_PAY', 'zeminKur', 'zeminVar', 'dropRepeats', 'isSentence', 'seriesOf', 'timeOk', 'trDec', 'AY', 'findYear']);
 
 test('KAYNAK: aynı ajans haberinin kopyası ikinci kaynak sayılmaz', () => {
   const aa = 'Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. 21,5 milyar dolar ithalat önlendi, 354 milyon ton emisyon engellendi.';
@@ -385,7 +385,8 @@ test('KURGU: aynı rakam ikinci kez madde olmaz; özet asetatı hariç', () => {
   assert.equal(SR.dropRepeats(d), 1);
   assert.deepEqual(d[1].bullets, ['Maliyetlerde istikrar']); assert.deepEqual(d[1].warn, [0], 'uyarı sırası kalan maddeye kaymalı');
   assert.equal(d[2].bullets.length, 2, 'zaman çizelgesi bozulmaz'); assert.equal(d[3].bullets.length, 1, 'son asetat özet: tekrar serbest');
-  assert.ok(sr.indexOf('dropRepeats(slides, lang);') < sr.indexOf('const dropAt ='), 'tek maddeye inen asetatı komşuya taşıyan adım sonra çalışmalı');
+  const DR = '    dropRepeats(slides, lang, srcs.map(';      /* #95-R4H §2: üretim kaynak metnini verir */
+  assert.ok(sr.indexOf(DR) > 0 && sr.indexOf(DR) < sr.indexOf('const dropAt ='), 'tek maddeye inen asetatı komşuya taşıyan adım sonra çalışmalı');
 });
 
 test('KURGU: alıntı bir cümledir; ad listesi alıntı diye basılmaz', () => {
@@ -551,7 +552,7 @@ test('ATIF: madde sonundaki kaynak adı atılır, asetatta tek "[n]" kalır', ()
   assert.equal(dropAttr('Program yayımlandı (Devlet).'), 'Program yayımlandı.');
   assert.equal(dropAttr('Tüketici Fiyat Endeksi (TÜFE).'), 'Tüketici Fiyat Endeksi (TÜFE).', 'kısaltma açıklaması kalmalı');
   assert.equal(dropAttr('Etki sınırlı (önemsiz)'), 'Etki sınırlı (önemsiz)');
-  const cm = ink.match(/var cite = function \(st, srcs\) \{[\s\S]*?\n  \};/)[0];
+  const cm = ink.match(/  var atifEsle = function[\s\S]*?\n  var cite = function \(st, srcs, ust0\) \{[\s\S]*?\n  \};/)[0];      /* #95: satır içi kimlik eşlemesi atifEsle cite'tan önce */
   const cite = new Function('arr', 'curLang', cm + '; return cite;')((x) => Array.isArray(x) ? x : [], () => 'tr');
   const st = [{ k: 'time', src: ['a', 'b'], b: ['2023: faiz arttı', '2024: program', '2026: tahmin %29,5'] }, { k: 'stat', src: ['a'], b: ['6,81 — gıda', '6,10 — ulaştırma', '4,71 — konut'] }, { k: 'list', src: ['b'], b: ['Terim: açıklama', 'Öteki: açıklama'] }];
   cite(st, [{ id: 'a' }, { id: 'b' }]);
@@ -640,7 +641,7 @@ test('CANLI DESTE 14.11 (zaman yönetimi) — sunucu: "(src1)", uydurma sayı as
      inmiş asetat için "bu çizgi grafikte" diye anlatıyordu. */
   const pick = (a, b) => { const i = sr.indexOf(a), j = sr.indexOf(b, i); assert.ok(i > 0 && j > i, a + ' bulunamadı'); return sr.slice(i, j); };
   const ts = require('typescript');
-  const js = ts.transpileModule(pick('const keysOf', 'const aspHit') + pick('const SAYI_AD', '/* #85: yapılandırılmış diyagram') + pick('const dropEchoes', '/* "Alıntı" bir cümledir') + pick('const cleanCite', 'async function groq'), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  const js = ts.transpileModule(pick('const keysOf', 'const aspHit') + pick('const SAYI_AD', '/* #85: yapılandırılmış diyagram') + pick('const SAYI_RE', 'const variants') + pick('const pctOf', '/* #85: eşit değerler') + pick('const ECHO_YENI_KOK', '/* "Alıntı" bir cümledir')      /* #95-R4 B03: dropEchoes yeni sayıyı sigNums ile tanır */ + pick('const cleanCite', 'async function groq'), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const f = new Function(js + ';return { cleanCite, statOdd, noteFit, dropEchoes };')();
   assert.equal(f.cleanCite('Pomodoro odaklanmayı artırır (src1). Bitti [src 2, src4]'), 'Pomodoro odaklanmayı artırır. Bitti');
   assert.equal(f.cleanCite('Öncelik matrisi (src2, src4) işleri ayırır (Kaynak 3)'), 'Öncelik matrisi işleri ayırır');
@@ -664,7 +665,8 @@ test('CANLI DESTE 14.11 (zaman yönetimi) — sunucu: "(src1)", uydurma sayı as
   assert.deepEqual(d[2].bullets, ['Uyku düzeni dikkat süresini uzattığı için verimliliği doğrudan belirler']);
   assert.deepEqual(d[2].warn, [0], 'uyarı sırası kayan maddeyle birlikte kaymalı');
   assert.equal(d[3].bullets.length, 1, 'son asetat özettir, yineleyebilir');
-  assert.ok(sr.indexOf('dropEchoes(slides, lang);') > sr.indexOf('dropRepeats(slides, lang);') && sr.indexOf('dropEchoes(slides, lang);') < sr.indexOf('const dropAt ='), 'boşalan asetatı düşüren adım sonra çalışmalı');
+  const DR = sr.indexOf('    dropRepeats(slides, lang, srcs.map('); assert.ok(DR > 0, 'üretim çağrısı bulunmalı');
+  assert.ok(sr.indexOf('dropEchoes(slides, lang);') > DR && sr.indexOf('dropEchoes(slides, lang);') < sr.indexOf('const dropAt ='), 'boşalan asetatı düşüren adım sonra çalışmalı');
   assert.match(sr, /slides\.forEach\(\(x: any\) => \{ x\.notes = noteFit\(x, lang\); \}\);/);
   assert.ok(sr.includes('"(src2)"') && sr.includes('In Turkish say "slayt"') && sr.includes('"Sabah: dakika"'), 'istemde yeni yasaklar yok');
   // üst üste iki fotoğraf: aynı sorgu ikinci kez Unsplash'e gitmez, ikinci fotoğraf aynı "i" ile döner
@@ -892,7 +894,7 @@ test('CANLI DESTE 25.11 (History of Money) — sorgu dili, sabit grafik, yinelen
   assert.match(ts, /const LQ = lang === "en" \? "English" : "Turkish";/, 'sorgu planı deste dilini bilmiyor');
   assert.match(ts, /The deck is written in \$\{LQ\}: q1, q2, ask, aspects and aq are in \$\{LQ\}/);
   assert.match(ts, /a history topic is not ongoing and gets no year/);
-  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'flatChart', 'dropRepeats']);
+  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'flatChart', 'keysOf', 'ECHO_YENI_KOK', 'REPEAT_AYRINTI', 'ZEMIN_PAY', 'zeminKur', 'zeminVar', 'dropRepeats']);      /* #95-R4H B03: dropRepeats yeni kök ölçüsünü (keysOf, ECHO_YENI_KOK) kullanır */
   assert.equal(R.flatChart([1, 1, 1]), true);
   assert.equal(R.flatChart([2009, 2015]), false);
   assert.match(ts, /if \(flatChart\(vals, chart\.unit, chart\.labels\)\) \{ chart = null; chartOk = false; \}/, 'sabit değerli grafik maddeye iniyor');
@@ -923,7 +925,8 @@ test('CANLI DESTE 25.11 (History of Guns) — kaynakça ızgarası, Commons yaza
   assert.match(ink, /sl\.addText\(kaynakSatir\(e\.text\) \? kkRunlar\(ls, kkReg \|\| \(kkReg = kyKayit\(deck\)\), col\(e\)\) : ls\.map\(function \(l\) \{ return \{ text: l, options: \{ bullet: \{ code: '25AA', indent: /, 'PPTX kaynakçasında madde işareti kaldı');
   assert.match(ink, /return \{ text: l, options: hit \? \{ bullet: false, [^\n]+: \{ bullet: false, breakLine: true \} \};/, 'kkRunlar kaynakçada madde işareti koymaz');
   assert.match(css, /\.sx-el ul\.sx-refs\{list-style:none;padding:0\}/);
-  assert.match(css, /\.sx-refs li\{display:grid;grid-template-columns:2\.4em 1fr;gap:\.35em;overflow-wrap:anywhere\}/);
+  /* #95-R3-FINAL §3: ızgara aynı; numara sütunu içeriğe göre (auto; [10] de sığar), madde arası .2em (PPTX REFS_ARA ile eş) */
+  assert.match(css, /\.sx-refs li\{display:grid;grid-template-columns:auto 1fr;gap:\.35em;overflow-wrap:anywhere;margin:0 0 \.2em\}/);
   const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['stripTags', 'artistOf', 'TARIH', 'tarihSorgu']);
   assert.equal(R.artistOf('<span>Unknown author</span> <span>Unknown author</span>'), '');
   assert.equal(R.artistOf('George Henry Taggart'), 'George Henry Taggart');
@@ -1126,7 +1129,7 @@ test('DÜZEN MENÜSÜ + CANLI DESTE 25.11 (E-Commerce) — dönüştürücü, ed
   const ot = new Function(ink.match(/var onekTaraf = function \(hd, p\) \{.*\};/)[0] + 'return onekTaraf;')();
   assert.equal(ot('Artificial Intelligence', 'AI'), true); assert.equal(ot('Mobile Commerce', 'Mobile'), true); assert.equal(ot('Artificial Intelligence', 'Error reduction'), false);
   assert.equal((ink.match(/m && onekTaraf\(hd, m\[1\]\)/g) || []).length, 2);
-  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'onekAt', 'numTokens', 'pctOf', 'sigNums', 'dropRepeats', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto']);
+  const R = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'onekAt', 'numTokens', 'pctOf', 'sigNums', 'keysOf', 'ECHO_YENI_KOK', 'REPEAT_AYRINTI', 'ZEMIN_PAY', 'zeminKur', 'zeminVar', 'dropRepeats', 'OLUMSUZ', 'EKRAN', 'olumsuzFoto']);
   assert.equal(R.onekAt('AI: predicts those spikes, aligns inventory ahead of demand.', 'Artificial Intelligence'), 'Predicts those spikes, aligns inventory ahead of demand.');
   assert.equal(R.onekAt('Error reduction: fewer manual errors in picking.', 'Artificial Intelligence'), 'Error reduction: fewer manual errors in picking.');
   // sayı asetatına ayrılan rakam önceki listede yinelenmez; liste boşalmaz

@@ -19,7 +19,11 @@ const { CHROME, read, duzenek } = require('./_capraz-duzenek.js');
 const B413 = require('./fixtures/benchmark-v1-413.json');
 
 const SRV_K = readSource('supabase/functions/sunum-research/index.ts');
-const derle = (src) => ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText.replace(/^import [^\n]+\n/m, '');
+/* #95-R3-FINAL §5: edge örneğinin kimliği (EK_ORNEK) her açılışta rastgele; düzenekte bir kos = bir örnek, kimliği o.ornek (varsayılan ORNEK).
+   Değiştirilen yalnız rastgelelik kaynağıdır (saat taklidi gibi); karşılaştırma kuralı gerçek koddur. */
+const ORNEK = 'a0a0a0a0a0a0a0a0', ORNEK_SATIR = 'EK_ORNEK = crypto.randomUUID().replace(/-/g, "").slice(0, 16);';
+const ornekli = (src, id) => { assert.equal(src.split(ORNEK_SATIR).length, 2, 'EK_ORNEK satırı tek yerde'); return src.replace(ORNEK_SATIR, 'EK_ORNEK = ' + JSON.stringify(id || ORNEK) + ';'); };
+const derle = (src, id) => ts.transpileModule(ornekli(src, id), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText.replace(/^import [^\n]+\n/m, '');
 const SRV = derle(SRV_K);
 const degis = (src, a, b) => { assert.equal(src.split(a).length, 2, 'mutasyon tek yerde: ' + a.slice(0, 70)); return src.split(a).join(b); };
 const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
@@ -27,30 +31,49 @@ const F21 = B413['21'];
 const YAZAR = { title: 'x', cover_image: { q: '', entity: '' }, slides: [
   { title: 'Identity security', kind: 'list', bullets: ['Multi-factor authentication: reduces account takeover.'], notes: 'n', src: [1], design: 'icons', role: 'mechanism' },
   { title: 'Backups', kind: 'list', bullets: ['Backups are kept offline.'], notes: 'n', src: [2], design: 'hologram', role: 'nonsense' }] };
+/* #95-R4 B02-A: biletin kaydını veren tarama konulu üretim (düşen plan öğesi p2 "Limitations of screening tests"; parçalar sunucudan) */
+const TX_TA = 'Screening tests can produce false positives, which lead to unnecessary follow-up procedures. Low prevalence lowers the positive predictive value even when specificity is 95%. Overdiagnosis finds conditions that would never cause symptoms in a patient lifetime. Screening programmes also need trained staff and follow-up capacity in every region.';
+const SR_TA = [{ id: 1, title: 'CDC screening basics', url: 'https://www.cdc.gov/screening/basics', site: 'cdc.gov', date: '2024', text: TX_TA + ' ' + TX_TA.replace(/Screening/g, 'Population screening'), snippet: TX_TA },
+  { id: 2, title: 'WHO screening programmes', url: 'https://www.who.int/screening', site: 'who.int', date: '2023', text: 'Overdiagnosis finds conditions that would never cause symptoms in a patient lifetime. Organised screening programmes invite people at regular intervals.', snippet: 'Organised screening' }];
+const Y_TA = { title: 'Medical screening', cover_image: { q: '', entity: '' }, slides: [
+  { title: 'What screening does', kind: 'list', bullets: ['Screening tests can produce false positives, which lead to unnecessary follow-up procedures [1]', 'Low prevalence lowers the positive predictive value even when specificity is 95% [1]'], notes: 'n', src: [1], role: 'definition' },
+  { title: 'Limitations of screening tests', kind: 'list', bullets: [], notes: 'n', src: [1], role: 'critique' },
+  { title: 'Organised programmes', kind: 'list', bullets: ['Organised screening programmes invite people at regular intervals [2]', 'Overdiagnosis finds conditions that would never cause symptoms in a patient lifetime [2]'], notes: 'n', src: [2], role: 'evidence' }] };
+const URET = (ek) => Object.assign({}, B413['21'].govde, { topic: 'Limitations of medical screening tests', instructions: '', language: 'en' }, ek || {});
 const gm = (metin, finish) => ({ ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: metin }] }, finishReason: finish || 'STOP' }], usageMetadata: { promptTokenCount: 900, candidatesTokenCount: 300, totalTokenCount: 1200 }, modelVersion: 'gemini-taklit' }) });
 const gq = (metin) => ({ ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: metin } }], usage: { total_tokens: 10 } }), json: async () => ({ choices: [{ message: { content: metin } }] }) });
 const hataY = (st) => ({ ok: false, status: st, text: async () => '{}', json: async () => ({}), headers: { get: () => null } });
 
 /* sunucu: Tavily + Groq + Gemini taklidi. o.gemini(us, sys) → yanıt; yoksa yazım için YAZAR */
 const kos = async (govde, o) => {
-  o = o || {}; const say = { gYaz: 0, gDiger: 0, qYaz: 0, qPlan: 0 }, gonder = [], uyari = [];
+  o = o || {}; const say = { gYaz: 0, gDiger: 0, qYaz: 0, qPlan: 0 }, gonder = [], uyari = []; let faz = 'ana';
+  /* #95-R4 B02-A: asetat_uret bileti gerçek üretimin örnek içi kaydına bağlı. TA gövdesi (işaretli işlev) varsa ve o.once verilmemişse aynı örnekte önce
+     tarama konulu gerçek bir üretim (URET) koşar; o sırada testin sağlayıcı taklitleri ve sayaçları kullanılmaz (önceden yetkili ana çağrılar ayrı sayılır). */
+  const taVar = [].concat(govde).some((g) => typeof g === 'function' && g.__ta);
+  if (o.once === undefined && taVar) o = Object.assign({ once: URET(), yazar: Y_TA, srcs: SR_TA }, o);
   const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini', SUNUM_GROQ_TPM: '30000' }, o.env || {});      /* #88: Groq bütçesi çıktıyı da sayar; ücretsiz 8000 TPM'de yazım isteği gitmez (yayin-kapisi F0) */
   const f = async (url, init) => { url = String(url);
-    if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: F21.srcs.map((s) => ({ url: s.url, title: s.title, content: s.snippet, raw_content: s.text, score: 0.8, published_date: s.date })) }) };
+    if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: (o.srcs || F21.srcs).map((s) => ({ url: s.url, title: s.title, content: s.snippet, raw_content: s.text, score: 0.8, published_date: s.date })) }) };
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sys = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
       if (/SOURCES:/.test(us)) { say.gYaz++; const model = (url.match(/models\/([^:]+):/) || [])[1]; gonder.push({ p: 'gemini', us, sys, model }); return o.gemini ? o.gemini(us, sys, model) : gm(JSON.stringify(o.yazar || YAZAR)); }
+      if (faz === 'once') return hataY(404);
       say.gDiger++; return o.geminiDiger ? o.geminiDiger(us, sys) : hataY(404); }
     if (!/api\.groq\.com/.test(url)) return hataY(404);
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
     if (/web research/i.test(sys)) { say.qPlan++; return gq(JSON.stringify(F21.arama)); }
-    if (!/SOURCES:/.test(us)) return o.groqDiger ? o.groqDiger(us, sys) : gq('{}');
+    if (!/SOURCES:/.test(us)) return faz === 'once' ? gq('{}') : o.groqDiger ? o.groqDiger(us, sys) : gq('{}');
     say.qYaz++; gonder.push({ p: 'groq', us, sys, cikis: g.max_completion_tokens || 0 }); return o.groq ? o.groq(us, sys) : gq(JSON.stringify(o.yazar || YAZAR));
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
-  new Function('createClient', 'Deno', 'fetch', o.kaynak || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok', is_anonymous: !!o.anonim } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f);
+  new Function('createClient', 'Deno', 'fetch', o.kaynak || (o.ornek ? derle(SRV_K, o.ornek) : SRV))(() => ({ auth: { getUser: async () => (o.oturumsuz ? { data: { user: null }, error: { message: 'yok' } } : { data: { user: { id: o.uid || 'u-ok', is_anonymous: !!o.anonim } }, error: null }) }, from: () => zincir(), rpc: () => zincir() }), Deno, f);
   const lg = console.log, w = console.warn, e = console.error, log = []; console.log = (...a) => log.push(a.join(' ')); console.error = () => {}; console.warn = (...a) => uyari.push(a.join(' '));
-  try { const x = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ok' }, body: JSON.stringify(Object.assign({ meaningCheck: false, expandNotes: false }, govde)) }));
-    return { status: x.status, j: await x.json(), say, gonder, uyari, log }; } finally { console.log = lg; console.warn = w; console.error = e; }
+  /* #95-R3 §7: govde dizi ise aynı işlem örneğinde (bellek içi sayaç/kilit ortak) sırayla, o.esZaman ise eşzamanlı; ham dize gövde bozuk istek içindir */
+  const bir = async (g) => { const x = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ok' }, body: typeof g === 'string' ? g : JSON.stringify(Object.assign({ meaningCheck: false, expandNotes: false }, g)) }));
+    let j = null; try { j = await x.json(); } catch (er) { j = null; } return { status: x.status, j }; };
+  const coz = (g, R, ON) => { while (typeof g === 'function') g = g(R, ON); return g; };
+  try { let ON = null; if (o.once) { faz = 'once'; ON = []; for (const g of [].concat(o.once)) ON.push(await bir(g)); faz = 'ana'; Object.keys(say).forEach((k) => { say[k] = 0; }); gonder.length = 0; }
+    if (Array.isArray(govde)) { const R = o.esZaman ? await Promise.all(govde.map((g) => bir(coz(g, [], ON)))) : []; if (!o.esZaman) for (const g of govde) R.push(await bir(coz(g, R, ON))); return { R, ON, say, gonder, uyari, log }; }
+    const x = await bir(coz(govde, [], ON)); return Object.assign(x, { ON, say, gonder, uyari, log }); } finally { console.log = lg; console.warn = w; console.error = e; }
 };
 const G = (ek) => Object.assign({}, F21.govde, ek || {});
 const NOT = 'Kurul için yaz; maliyet ve risk bölümü olsun.';
@@ -88,6 +111,36 @@ test('S2 Gemini 503 / zaman / bozuk JSON / 429 → tam olarak bir Groq yazımı;
     assert.ok(/\[1\] /.test(gq0.us), ad + ' kaynak bloğu yedekte');
   }
 });
+test('R2-PAR (#95-R2 §7) sağlayıcı eşliği: aynı model çıktısı Gemini ve Groq yolundan AYNI asetatlara dönüşür (son işlem sağlayıcıdan bağımsız); doğruluk kuralları Gemini isteminde, Groq istemi token-nötr (bilinen fark: Groq yalnız kısa kuralla, akademik/anlam denetimi istemcide ikisi için aynı koşar)', async () => {
+  const Y = { title: 'Güneş', cover_image: { q: '', entity: '' }, slides: [
+    { title: 'Depolama ve güneş kapasitesi', kind: 'table', bullets: [], table: { headers: ['Kalem', 'Güç'], rows: [['Depolamalı GES/RES önlisans', '33 GW'], ['Hibrit güneş (kurulu)', '3,5 GW'], ['2030 batarya hedefi', '2,1 GW']] }, notes: 'Tablo kapasiteleri karşılaştırır.', src: [1] },
+    { title: 'Örnek hesap', kind: 'list', bullets: ['PPV = 90 / (90 + 40) = 0.80'], notes: 'n', src: [1] }] };
+  const a = await kos(G({ instructions: NOT }), { yazar: Y });
+  const b = await kos(G({ instructions: NOT }), { yazar: Y, gemini: () => hataY(503) });
+  assert.equal(a.j.engine.yazim.saglayici, 'gemini'); assert.equal(b.j.engine.yazim.saglayici, 'groq');
+  const oz = (r) => r.j.slides.map((s) => JSON.stringify([s.title, s.kind, s.bullets, s.table]));
+  assert.deepEqual(oz(b), oz(a), 'aynı çıktı → aynı asetatlar');
+  const gsys = a.gonder.find((x) => x.p === 'gemini').sys, qsys = b.gonder.find((x) => x.p === 'groq').sys;
+  assert.match(gsys, /never share one comparison, column or chart/); assert.doesNotMatch(qsys, /never share one comparison, column or chart/, 'Groq istemi token-nötr (bilinen fark, rapor §9)');
+});
+test('R3-PAR (#95-R3 §8) üretim sözleşmesi iki sağlayıcıda ortak: kaynak sadakati, ölçüm kapsamı, varsayımsal sayı, formül/hesap, örneklem ≠ bulgu, örnek ≠ sonuç Gemini, Groq ve kısa (ücretsiz) Groq isteminde; hatalı taklit yanıt (kaynakta olmayan sayı, tutmayan hesap) iki yoldan aynı uyarı ve aynı asetatla çıkar', async () => {
+  const Y = { title: 'Tarama', cover_image: { q: '', entity: '' }, slides: [
+    { title: 'Örnek hesap', kind: 'list', bullets: ['PPV = 90 / (90 + 40) = 0.80', 'Tarama programları vakaların %47 kadarını erken yakalar'], notes: 'Hesap tablodaki gibi okunur.', src: [1] },
+    { title: 'Kapasite', kind: 'list', bullets: ['Depolama hedefi 2,1 GW olarak açıklandı', 'Örneklem 1200 katılımcıdan oluşuyordu'], notes: 'n', src: [1] }] };
+  const a = await kos(G({ instructions: NOT }), { yazar: Y }), b = await kos(G({ instructions: NOT }), { yazar: Y, gemini: () => hataY(503) });
+  const c = await kos(G({ instructions: NOT }), { yazar: Y, env: { SUNUM_GROQ_TPM: '8000' }, gemini: () => hataY(503) });
+  const oz = (r) => r.j.slides.map((s) => JSON.stringify([s.title, s.kind, s.bullets, s.table, s.warn || [], s.src]));
+  assert.deepEqual(oz(b), oz(a), 'Gemini ↔ Groq aynı son işlem'); assert.equal(c.j.engine.yazim.saglayici, 'groq'); assert.deepEqual(oz(c), oz(a), 'kısa istem yolu da aynı');
+  const gsys = a.gonder.find((x) => x.p === 'gemini').sys, qsys = b.gonder.find((x) => x.p === 'groq').sys, ksys = c.gonder.find((x) => x.p === 'groq').sys;
+  assert.ok(c.j.engine.yazim.kisa, 'üçüncü koşu kısa istemle');
+  for (const [ad, s] of [['gemini', gsys], ['groq', qsys], ['groq-kisa', ksys]]) {
+    [/Every fact, number, date and name must come from the sources/, /A cited number matches the source's metric, population, unit, period and place/, /a number no source gives is marked hypothetical/,
+      /Formula: Name = \(numerator\) ÷ \(denominator\); a worked example shows inputs, operation and a correct result/, /A sample size is method, not a finding; a source's example is not its result/]
+      .forEach((re) => assert.match(s, re, ad + ': ' + re));
+  }
+  assert.match(ksys, /describing its table or chart as drawn; "no data" is never 0 and different measures never share a chart/, 'kısa istem: tablo/not ve ölçü ayrımı');
+  assert.match(qsys, /null, never 0[\s\S]*never share a chart/, 'tam Groq istemi: CHARTS kuralı');
+});
 test('S2b (#88-T §1) iki Gemini modeli de 503 + ücretsiz Groq 8000 TPM: yedek İŞLEVSEL — kısa istemle tek Groq yazımı, girdi + çıktı ≤ %95 × 8000; kullanıcı notu, kaynak kimlikleri ve doğruluk kuralları korunur', async () => {
   const r = await kos(G({ instructions: NOT }), { gemini: () => hataY(503), env: { SUNUM_GROQ_TPM: '' } });
   assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200)); assert.equal(r.say.gYaz, 2, 'iki Gemini modeli'); assert.equal(r.say.qYaz, 1, 'tek Groq yazımı (sonsuz deneme yok)');
@@ -124,6 +177,201 @@ const srvHash = (() => { const m = SRV_K.match(/const idHash = [^\n]+/); return 
 const idHashF = srvHash ? new Function(srvHash.replace(/: string/g, '').replace('const idHash =', 'return') )() : null;
 const IS = (metin, kod) => ({ kod: kod || 'LONG_BULLETS', neden: 'uzun', baslik: 'Başlık', hedefler: [{ element_id: 'e' + hs(metin) % 1000, hash: idHashF(metin), metin }], baglam: [], parcalar: [] });
 const ONR = (is, yeni) => ({ issue_code: is.kod, proposal_type: 'wording_only', targets: [{ element_id: is.hedefler[0].element_id, expected_text_hash: is.hedefler[0].hash, replacement_text: yeni }], evidence: [], preserved_facts: [], added_facts: [], reason: 'kısa', limitations: [] });
+/* ---------------- #95-R2 §5: 'asetat_uret' (düşen TEK plan öğesi; sağlayıcı denemesi istemci bütçesiyle ≤2) ---------------- */
+/* #95-R3 §7: sunucunun ek çağrı biletiyle aynı yöntem (HMAC-SHA256, anahtar sha256("sunum-ek|" + service role)); gerçek araştırma yanıtından alınan bilet R3-TA1'de */
+const BILET = (o) => { o = o || {}; const p = JSON.stringify({ v: 1, uid: o.uid || 'u-ok', id: o.id || 'a1b2c3d4e5f60718', exp: o.exp || Date.now() + 3600000, n: o.n == null ? 2 : o.n, o: o.o || ORNEK });
+  const k = require('crypto').createHash('sha256').update('sunum-ek|' + (o.gizli || 'test-gizli')).digest(); return { p, sig: require('crypto').createHmac('sha256', k).update(p).digest('hex') }; };
+/* #95-R4 B02-A: TA gövdesi aynı örnekteki gerçek üretimin (ON[uret]) bileti, düşen plan öğesi ve SUNUCUNUN döndürdüğü kaynak parçalarıyla kurulur; ek alanlar
+   (bilet, plan, kaynaklar…) üstüne yazar (karşı örnekler). */
+const TA = (ek) => { ek = Object.assign({}, ek || {}); const u = ek.uret || 0; delete ek.uret;
+  const f = (R, ON) => { const j = ON && ON[u] && ON[u].j; assert.ok(j && j.engine && j.engine.ek, 'TA: üretim bileti yok ' + JSON.stringify(ON && ON[u] && ON[u].j).slice(0, 300)); const dz = j.engine.sayi.dusen[0];
+    return Object.assign({ bilet: j.engine.ek, action: 'asetat_uret', v: 1, dil: 'en', plan: { id: dz.id, baslik: dz.baslik, amac: dz.amac }, komsu: ['Sensitivity and specificity'], butce: 2,
+      kaynaklar: j.sources.filter((s) => s.parca && s.parca.length).map((s) => ({ n: s.id, baslik: s.title, parca: s.parca.map((p) => p.metin) })) }, ek); };
+  f.__ta = 1; return f; };
+const TA_OK = JSON.stringify({ ok: true, bullets: ['False positives lead to unnecessary follow-up procedures [1]', 'Even with 95% specificity, low prevalence lowers PPV [1]'], notes: 'Explain why screening has limits even with good tests; the passages give two concrete limits.' });
+test('R2-TA1 asetat_uret: geçerli yanıt → plan başlığıyla tek asetat; tek çağrı; atıf yalnız verilen numara; günlükte metin yok', async () => {
+  const r = await kos(TA(), { geminiDiger: (us, sys) => { assert.match(sys, /ONE missing slide/); assert.match(us, /"purpose":"critique"/); return gm(TA_OK); } });
+  assert.equal(r.j.durum, 'tamam', JSON.stringify(r.j)); assert.equal(r.j.slide.baslik, 'Limitations of screening tests'); assert.equal(r.j.slide.id, 'p2'); assert.deepEqual(r.j.slide.kaynak, [1]); assert.equal(r.say.gDiger, 1); assert.equal(r.j.deneme.length, 1);
+  assert.ok(r.log.some((l) => /"asetat_uret"/.test(l)) && !r.log.some((l) => /unnecessary follow-up/.test(l)), 'günlükte yalnız sayı/kod');
+});
+test('R2-TA2 asetat_uret: parçada olmayan sayı / verilmeyen atıf / kanıt yok → red; içerik reddi Groq ile YİNELENMEZ (aynı kaynak, aynı karar)', async () => {
+  let qs = 0; const q = () => { qs++; return gq(TA_OK); };
+  let r = await kos(TA(), { geminiDiger: () => gm(JSON.stringify({ ok: true, bullets: ['Screening misses 30% of cases [2]', 'False positives lead to unnecessary follow-up procedures [2]'], notes: '' })), groqDiger: q }); assert.deepEqual([r.j.durum, r.j.neden, qs], ['red', 'sayi', 0]);
+  r = await kos(TA(), { geminiDiger: () => gm(JSON.stringify({ ok: true, bullets: ['False positives lead to unnecessary follow-up procedures [5]', 'Low prevalence lowers PPV [2]'] })), groqDiger: q }); assert.deepEqual([r.j.durum, r.j.neden, qs], ['red', 'atif', 0]);
+  r = await kos(TA(), { geminiDiger: () => gm('{"ok":false}'), groqDiger: q }); assert.deepEqual([r.j.durum, r.j.neden, qs], ['red', 'kanit_yok', 0]);
+});
+test('R2-TA3 asetat_uret: Gemini hizmet hatası → bütçe 2 ise tek Groq yedeği; bütçe 1 ise yedek yok; bütçe 0, misafir, kapı kapalı → çağrı yok', async () => {
+  let qs = 0; let r = await kos(TA(), { geminiDiger: () => hataY(503), groqDiger: () => { qs++; return gq(TA_OK); } }); assert.deepEqual([r.j.durum, r.j.saglayici, qs, r.j.deneme.length], ['tamam', 'groq', 1, 2]);
+  qs = 0; r = await kos(TA({ butce: 1 }), { geminiDiger: () => hataY(503), groqDiger: () => { qs++; return gq(TA_OK); } }); assert.deepEqual([r.j.durum, qs], ['hata', 0]);
+  let gs = 0; r = await kos(TA({ butce: 0 }), { geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.deepEqual([r.j.durum, gs], ['butce', 0]);
+  r = await kos(TA(), { anonim: true, geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.deepEqual([r.status, gs], [403, 0]);
+  r = await kos(TA(), { env: { SUNUM_TEK_ASETAT: 'kapali' }, geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.deepEqual([r.j.durum, gs], ['kapali', 0]);
+});
+test('R3-TA1 bilet gerçek araştırma yanıtından gelir (engine.ek, kullanıcıya bağlı, günlüğe yazılmaz) ve asetat_uret onu kabul eder; biletsiz, sahte imzalı, başka kullanıcının, süresi geçmiş bilet → çağrı yok', async () => {
+  let gs = 0; const g = () => { gs++; return gm(TA_OK); };
+  const r = await kos(TA(), { geminiDiger: g });
+  const ek = r.ON[0].j.engine.ek; assert.ok(ek && typeof ek.p === 'string' && /^[0-9a-f]{64}$/.test(ek.sig), JSON.stringify(ek)); assert.equal(JSON.parse(ek.p).uid, 'u-ok'); assert.equal(JSON.parse(ek.p).n, 2);
+  assert.equal(r.j.durum, 'tamam', JSON.stringify(r.j)); assert.equal(r.j.kalan, 1); assert.ok(!r.log.some((l) => l.includes(ek.sig)), 'bilet günlükte yok');
+  gs = 0; const kotu = [undefined, { p: BILET().p, sig: '0'.repeat(64) }, BILET({ uid: 'baskasi' }), BILET({ exp: Date.now() - 1000 }), BILET({ gizli: 'tahmin' }), { p: 'x'.repeat(500), sig: BILET().sig }];
+  for (const b of kotu) { const x = await kos(TA({ bilet: b }), { geminiDiger: g }); assert.deepEqual([x.j.durum, gs], ['bilet', 0], String(b && b.p).slice(0, 60)); }
+});
+test('R3-TA2 ortak bütçe sunucuda sayılır: Gemini başarılı → 1; Gemini 503 + Groq başarılı → 2; iki hak bitince yeni ek istek (bütçe 99 yazılsa da) çağrı yapmaz; zaman aşımı harcanmış sayılır; bütçe 0 → çağrı yok', async () => {
+  let gs = 0, qs = 0; const say = () => [gs, qs];
+  let r = await kos([TA(), TA({ butce: 99 })], { geminiDiger: () => { gs++; return gm(TA_OK); }, groqDiger: () => { qs++; return gq(TA_OK); } });
+  assert.deepEqual([r.R[0].j.kalan, r.R[1].j.kalan, say()], [1, 0, [2, 0]], '1 + 1 ek çağrı, sonra hak bitti');
+  gs = qs = 0; r = await kos([TA({ butce: 99 }), TA({ butce: 99 })], { geminiDiger: () => { gs++; return hataY(503); }, groqDiger: () => { qs++; return gq(TA_OK); } });
+  assert.deepEqual([r.R[0].j.durum, r.R[0].j.saglayici, r.R[0].j.deneme.length, r.R[0].j.kalan], ['tamam', 'groq', 2, 0]); assert.deepEqual([r.R[1].j.durum, say()], ['butce', [1, 1]], 'manipüle bütçe (99): üçüncü deneme yok');
+  gs = qs = 0; r = await kos([TA(), TA()], { geminiDiger: () => { gs++; return hataY(408); }, groqDiger: () => { qs++; return hataY(504); } });
+  assert.deepEqual([r.R[0].j.durum, r.R[0].j.kalan, r.R[1].j.durum, say()], ['hata', 0, 'butce', [1, 1]], 'zaman aşımı ve 5xx denemeleri harcanmıştır');
+  gs = 0; r = await kos(TA({ butce: 0 }), { geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.deepEqual([r.j.durum, gs], ['butce', 0]);
+  gs = 0; r = await kos(TA({ bilet: BILET({ n: 9 }) }), { geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.deepEqual([r.j.durum, r.j.neden, gs], ['bilet', 'kayit', 0], '#95-R4: imzası geçerli ama üretim kaydı olmayan bilet (elle kurulmuş, n: 9) çağrısız red');
+});
+test('R3-TA3 eşzamanlı ve yinelenen istek: aynı biletle süren istek varken ikincisi çağrı yapmaz ("suruyor"); toplam çağrı ≤ 2; ayrı biletler birbirini etkilemez', async () => {
+  let gs = 0; const yavas = () => { gs++; return new Promise((ok) => setTimeout(() => ok(gm(TA_OK)), 60)); };
+  let r = await kos([TA(), TA(), TA()], { esZaman: true, geminiDiger: yavas });
+  const d = r.R.map((x) => x.j.durum).sort(); assert.deepEqual(d, ['suruyor', 'suruyor', 'tamam'], JSON.stringify(d)); assert.equal(gs, 1);
+  gs = 0; r = await kos([TA(), TA({ uret: 1 })], { once: [URET(), URET()], yazar: Y_TA, srcs: SR_TA, esZaman: true, geminiDiger: yavas }); assert.deepEqual(r.R.map((x) => x.j.durum), ['tamam', 'tamam']); assert.equal(gs, 2);
+});
+test('R3F-EK1 (§5) bilet onu veren örneğe bağlı: başka edge örneği ve yeniden başlatılmış örnek imzası geçerli bileti ÇAĞRISIZ reddeder; üç örnekte toplam deneme ≤ 2; sağlayıcı HTTP sayısı = deneme sayısı', async () => {
+  let gs = 0, qs = 0; const g = () => { gs++; return hataY(503); }, q = () => { qs++; return gq(TA_OK); };
+  const A = await kos(TA(), { ornek: 'a1a1a1a1a1a1a1a1', geminiDiger: g, groqDiger: q }), ek = A.ON[0].j.engine.ek;      /* araştırmanın kendi (önceden yetkili) çağrıları ayrı (o.once evresi sayılmaz) */
+  assert.equal(JSON.parse(ek.p).o, 'a1a1a1a1a1a1a1a1', 'bilet örnek kimliğini taşır');
+  assert.deepEqual([A.j.durum, A.j.deneme.length, A.j.kalan, gs, qs], ['tamam', 2, 0, 1, 1], 'veren örnekte iki deneme (Gemini 503 + Groq), HTTP = deneme');
+  for (const orn of ['b2b2b2b2b2b2b2b2', 'c3c3c3c3c3c3c3c3']) { const x = await kos(TA({ bilet: ek }), { ornek: orn, geminiDiger: g, groqDiger: q }); assert.deepEqual([x.j.durum, x.j.neden], ['bilet', 'ornek'], orn); }
+  assert.deepEqual([gs, qs], [1, 1], 'başka örnek / yeniden başlatma: ek deneme yok, toplam 2');
+  const es = await kos([TA({ bilet: ek }), TA({ bilet: ek })], { ornek: 'd4d4d4d4d4d4d4d4', esZaman: true, geminiDiger: g, groqDiger: q });
+  assert.deepEqual(es.R.map((x) => x.j.neden), ['ornek', 'ornek']); assert.deepEqual([gs, qs], [1, 1], 'başka örnekte eşzamanlı iki istek de çağrısız');
+  const D = BILET({ o: 'e5e5e5e5e5e5e5e5' }); const s = await kos(TA({ bilet: D }), { geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.deepEqual([s.j.durum, s.j.neden, gs], ['bilet', 'ornek', 1], 'değiştirilmiş örnek alanı imzayı bozar ya da örnek tutmaz');
+  /* örnek bağı kalkınca bile #95-R4 üretim kaydı başka örnekte yoktur (ikinci savunma); ikisi birden kalkınca bilet başka örnekte yeniden kullanılır (test ısırıyor) */
+  const m1 = derle(degis(SRV_K, '  if (x.o !== EK_ORNEK) return { red: "ornek" as const };', ''), 'f6f6f6f6f6f6f6f6'); let mg = 0;
+  const y1 = await kos(TA({ bilet: ek }), { kaynak: m1, geminiDiger: () => { mg++; return gm(TA_OK); } }); assert.deepEqual([y1.j.durum, y1.j.neden, mg], ['bilet', 'kayit', 0], 'örnek bağı yok: kayıt yine reddeder');
+  const KAYIT = '  const kay = ekKayit.get(bl.id); if (!kay || kay.exp <= o.simdi()) return bos("bilet", { neden: "kayit" });';
+  const m2 = derle(degis(degis(SRV_K, '  if (x.o !== EK_ORNEK) return { red: "ornek" as const };', ''), KAYIT, '  const kay = ekKayit.get(bl.id) || ekKayit.values().next().value;'), 'f6f6f6f6f6f6f6f6');
+  const y = await kos(TA({ bilet: ek }), { kaynak: m2, geminiDiger: () => { mg++; return gm(TA_OK); } }); assert.deepEqual([y.j.durum, mg], ['tamam', 1], 'mutasyon: örnek bağı + kayıt kalkınca başka örnek bileti yeniden kullanır (test ısırıyor)');
+});
+test('R3F-EK2 (§5) tek asetat yanıtı ek anlam denetimi ya da akademik onarım çağrısı açmaz: deneme dışında sağlayıcı HTTP yok; doğrulama deterministik (taDogrula)', async () => {
+  let n = 0; const r = await kos(TA({ meaningCheck: true, expandNotes: true }), { geminiDiger: () => { n++; return gm(TA_OK); }, groqDiger: () => { n++; return gq('{}'); } });
+  assert.equal(r.j.durum, 'tamam'); assert.equal(n, r.j.deneme.length, 'HTTP sayısı = sağlayıcı denemesi'); assert.equal(n, 1);
+  const fn = SRV_K.slice(SRV_K.indexOf('async function tekAsetat('), SRV_K.indexOf('/* ---------- #50 (Phase 8.2)'));
+  assert.equal((fn.match(/gmCagir\(|aiGroq\(|yardim\(|motorFetch\(|o\.fetch\(/g) || []).length, 2, 'tekAsetat içinde yalnız iki sağlayıcı çağrı yeri (Gemini, Groq yedeği)');
+  const ink = read('js/acadex-ink.js'), ak = ink.slice(ink.indexOf('  var imAkMetin = function'), ink.indexOf('  var imAkDuz = function')) + ink.slice(ink.indexOf('  var imAkDuz = function'), ink.indexOf('\n', ink.indexOf('  var imAkDuz = function') + 2000));
+  assert.ok(!/\bfn\(|fetch\(|imTekCagir/.test(ak), 'akademik onarım (imAkDuz/imAkMetin) yereldir, sağlayıcı çağrısı yok');
+});
+test('R3-TA4 yetki ve girdi: oturumsuz 401, misafir 403, bozuk JSON / eksik plan / boş kaynak / aşırı büyük gövde → çağrı yok; kullanıcı sınırı (6 / 10 dk) bilet geçerli olsa da işler', async () => {
+  let gs = 0; const g = () => { gs++; return gm(TA_OK); };
+  const TA0 = { action: 'asetat_uret', v: 1, dil: 'en', bilet: BILET(), plan: { id: 'p2', baslik: 'Limitations of screening tests', amac: 'critique' }, butce: 2, kaynaklar: [{ n: 1, baslik: 'x', parca: ['Screening tests can produce false positives.'] }] };
+  assert.equal((await kos(TA0, { oturumsuz: true, geminiDiger: g })).status, 401); assert.equal((await kos(TA0, { anonim: true, geminiDiger: g })).status, 403);
+  for (const b of [TA({ plan: null }), TA({ kaynaklar: [] }), TA({ v: 2 }), TA({ plan: { id: 'p1', baslik: '   ' } })]) assert.equal((await kos(b, { geminiDiger: g })).j.durum, 'gecersiz');
+  assert.ok((await kos('{"action":"asetat_uret",', { geminiDiger: g })).status >= 400, 'bozuk JSON');
+  const iri = await kos(TA({ kaynaklar: [{ n: 2, baslik: 'x', parca: ['y'.repeat(3000000)] }] }), { geminiDiger: g }); assert.equal(iri.status, 413, 'aşırı büyük gövde');
+  assert.equal(gs, 0, 'hiçbirinde model çağrısı yok');
+  const L = Array.from({ length: 8 }, (_, i) => TA({ uret: i })); const r = await kos(L, { once: Array.from({ length: 8 }, () => URET()), yazar: Y_TA, srcs: SR_TA, geminiDiger: g });
+  assert.deepEqual(r.R.map((x) => x.j.durum), ['tamam', 'tamam', 'tamam', 'tamam', 'tamam', 'tamam', 'sinir', 'sinir']); assert.equal(gs, 6);
+});
+test('R3-TA-M mutasyon: sunucu sayacı (ekHarca) kaldırılırsa hak aşılır; kilit kaldırılırsa yinelenen eşzamanlı istek ikinci model çağrısı yapar (R3-TA2/R3-TA3 yakalar)', async () => {
+  let gs = 0; let m = derle(degis(SRV_K, 'const ekHarca = (b: { id: string; exp: number }) => {', 'const ekHarca = (b: { id: string; exp: number }) => { return;'));
+  let r = await kos([TA(), TA({ butce: 99 }), TA({ butce: 99 })], { kaynak: m, geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.equal(gs, 3, 'sayaçsız: üç ek çağrı (mutasyon ısırdı)');
+  gs = 0; m = derle(degis(SRV_K, 'if (ekDurum.akis.has(bl.id)) return bos("suruyor");', ''));
+  r = await kos([TA(), TA(), TA()], { kaynak: m, esZaman: true, geminiDiger: () => { gs++; return new Promise((ok) => setTimeout(() => ok(gm(TA_OK)), 60)); } }); assert.equal(gs, 2, 'kilitsiz: süren istek varken ikinci istek de model çağırır (sayaç yine ≤ 2 tutar)');
+});
+/* ---------------- #95-R4 B02 (Codex final denetimi): ek çağrı yetkisi + ortak hedefli bütçe ----------------
+   B02-A: bilet aynı hesap + aynı örnekte başka konu / plan / istemci parçasıyla yeniden kullanılıyordu (durum tamam, kaynak [9]). Bilet artık üretimin
+   örnek içi kaydına bağlı; plan ve parça kayıttan kurulur, uyuşmazlık sağlayıcı çağrısından ÖNCE reddedilir. B02-B: tek asetat ve OTOMATİK toplu onarım aynı
+   sunucu sayacını paylaşır (üretim başına ≤ 2 hedefli ek deneme); kullanıcının elle başlattığı toplu onarım kendi sözleşmesinde. */
+const KOD_B02 = { plan: '  const kp = kay.dusen.find((x) => x.baslik === pb && x.id === pid); if (!kp) return bos("yetki", { neden: "plan" });',
+  parca: '    for (const x of P) { const z = kay.parca.get(await ekOzet(x)); if (!z || (kid >= 0 && z.kid !== kid)) return bos("yetki", { neden: "parca" }); kid = z.kid; baslik = z.baslik; ps.push(z.metin.slice(0, TA_PARCA)); }' };
+const CODEX_B02 = { plan: { id: 'p2', baslik: 'Quarterly revenue of hospital groups', amac: 'evidence' }, kaynaklar: [{ n: 9, baslik: 'Invented source', parca: ['Hospital groups reported revenue growth in every quarter of the year.'] }] };
+const TA_9 = JSON.stringify({ ok: true, bullets: ['Hospital groups reported revenue growth in every quarter [9]', 'Revenue grew in every quarter of the year [9]'], notes: 'Revenue grew.' });
+const KOD_B02H = { kont: '    if (n !== kid) return bos("yetki", { neden: "kaynak" });\n', push: 'kaynaklar.push({ n: kid, baslik, parca: ps }); }' };
+const ESKI_B02H = (s) => degis(degis(s, KOD_B02H.kont, ''), KOD_B02H.push, 'kaynaklar.push({ n, baslik, parca: ps }); }');
+test('R4-B02a Codex sondası ve yetki: başka plan + uydurma parça + [9] → çağrısız "yetki" (eski kod: tamam, kaynak [9]); değiştirilmiş plan/parça, kayıtsız kaynak, karışık kaynak → çağrısız; doğru plan + doğru parça → tamam', async () => {
+  let gs = 0; const g = (y) => () => { gs++; return gm(y || TA_OK); };
+  /* eski davranış (bağ kaldırılınca, = R4 öncesi kod): Codex sondası tamam döner */
+  const eski = derle(degis(degis(ESKI_B02H(SRV_K), KOD_B02.plan, '  const kp = { id: pid, baslik: pb, amac: pl.amac };'), KOD_B02.parca, '    for (const x of P) { kid = 0; baslik = String(k.baslik || ""); ps.push(String(x).slice(0, TA_PARCA)); }'));
+  let r = await kos(TA(CODEX_B02), { kaynak: eski, geminiDiger: g(TA_9) }); assert.deepEqual([r.j.durum, r.j.slide && r.j.slide.kaynak, gs], ['tamam', [9], 1], 'eski davranış yeniden üretildi: ' + JSON.stringify(r.j).slice(0, 200));
+  gs = 0; r = await kos(TA(CODEX_B02), { geminiDiger: g(TA_9) }); assert.deepEqual([r.j.durum, r.j.neden, gs], ['yetki', 'plan', 0], 'Codex sondası çağrısız red');
+  const K = (R, ON) => ON[0].j.sources.filter((s) => s.parca.length).map((s) => ({ n: s.id, baslik: s.title, parca: s.parca.map((p) => p.metin) }));
+  const durum = async (f, o) => { gs = 0; const x = await kos(f, Object.assign({ geminiDiger: g() }, o || {})); return [x.j.durum, x.j.neden || null, gs]; };
+  const ta2 = (fn) => { const f = (R, ON) => { const b = TA()(R, ON); fn(b, ON); return b; }; f.__ta = 1; return f; };
+  assert.deepEqual(await durum(ta2((b) => { b.plan.baslik = 'Limitations of screening tests and costs'; })), ['yetki', 'plan', 0], 'değiştirilmiş plan başlığı');
+  assert.deepEqual(await durum(ta2((b) => { b.plan.id = 'p3'; })), ['yetki', 'plan', 0], 'değiştirilmiş plan kimliği');
+  assert.deepEqual(await durum(ta2((b) => { b.kaynaklar[0].parca[0] = b.kaynaklar[0].parca[0].replace('95%', '59%'); })), ['yetki', 'parca', 0], 'değiştirilmiş parça (tek sayı)');
+  assert.deepEqual(await durum(ta2((b) => { b.kaynaklar.push({ n: 7, baslik: 'Extra', parca: ['Screening programmes save money in every country.'] }); })), ['yetki', 'parca', 0], 'kayıtsız kaynak');
+  assert.deepEqual(await durum(ta2((b, ON) => { b.kaynaklar = [{ n: 1, baslik: 'x', parca: [K(null, ON)[0].parca[0], K(null, ON)[1].parca[0]] }]; })), ['yetki', 'parca', 0], 'iki ayrı sunucu kaynağının parçası tek numarada');
+  /* doğru plan + doğru parça: başlığı istemci değiştirse de (yalnız boşluk farkı) kayıttaki başlık ve kaynak başlığı kullanılır */
+  gs = 0; let us = ''; r = await kos(ta2((b) => { b.plan.baslik = '  Limitations   of screening tests '; b.kaynaklar[0].baslik = 'CLIENT TITLE'; }), { geminiDiger: (u) => { gs++; us = u; return gm(TA_OK); } });
+  assert.deepEqual([r.j.durum, r.j.slide.baslik, gs], ['tamam', 'Limitations of screening tests', 1]); assert.ok(!us.includes('CLIENT TITLE') && us.includes('CDC screening basics'), 'kaynak başlığı sunucu kaydından');
+});
+test('R4-B02b bilet sınırları: biletsiz / misafir / oturumsuz / başka kullanıcı / bozuk imza / süresi geçmiş / kayıtsız (elle imzalı) / başka örnek → çağrı yok', async () => {
+  let gs = 0; const g = () => { gs++; return gm(TA_OK); };
+  const tek = async (ek, o) => { gs = 0; const x = await kos(TA(ek), Object.assign({ geminiDiger: g }, o || {})); return [x.status, x.j && x.j.durum, x.j && x.j.neden || null, gs]; };
+  assert.deepEqual(await tek({ bilet: undefined }), [200, 'bilet', null, 0], 'biletsiz');
+  const A = await kos(TA(), { geminiDiger: g }), ek = A.ON[0].j.engine.ek;
+  assert.deepEqual(await tek({ bilet: Object.assign({}, ek, { sig: ek.sig.replace(/^./, (c) => (c === 'a' ? 'b' : 'a')) }) }), [200, 'bilet', null, 0], 'bozuk imza');
+  assert.deepEqual(await tek({ bilet: Object.assign({}, ek, { p: ek.p.replace('"n":2', '"n":9') }) }), [200, 'bilet', null, 0], 'yük değiştirilmiş (n)');
+  assert.deepEqual(await tek({ bilet: BILET({ exp: Date.now() - 1 }) }), [200, 'bilet', null, 0], 'süresi geçmiş');
+  assert.deepEqual(await tek({ bilet: BILET() }), [200, 'bilet', 'kayit', 0], 'kayıtsız (elle imzalı, üretimden değil)');
+  assert.deepEqual(await tek({ bilet: ek }), [200, 'bilet', 'kayit', 0], 'başka üretim örneğindeki gerçek bilet: bu örnekte kaydı yok');
+  const u2 = await kos(TA({ bilet: ek }), { uid: 'u-2', geminiDiger: g }); assert.deepEqual([u2.j.durum, gs], ['bilet', 0], 'başka kullanıcı');
+  const misafir = await kos({ action: 'asetat_uret', v: 1, bilet: ek }, { anonim: true, once: false, geminiDiger: g }), oturumsuz = await kos({ action: 'asetat_uret', v: 1, bilet: ek }, { oturumsuz: true, once: false, geminiDiger: g });
+  assert.deepEqual([misafir.status, oturumsuz.status, gs], [403, 401, 0]);
+});
+const TO_IS = () => [IS('Bu madde aslında gereğinden uzun yazılmış bir açıklama cümlesidir ve kısaltılabilir.')];
+const TO_OK = (is) => JSON.stringify({ repairs: [ONR(is[0], 'Bu madde gereğinden uzun yazılmış bir açıklama cümlesidir ve kısaltılabilir.')] });
+const TOP = (ek) => { const f = (R, ON) => Object.assign({ action: 'toplu_onar', v: 1, dil: 'tr', isler: TO_IS(), oto: 1, bilet: ON[0].j.engine.ek, butce: 2 }, ek || {}); f.__ta = 1; return f; };
+test('R4-B02c ortak hedefli bütçe (üretim başına ≤ 2 sağlayıcı denemesi): Gemini 503 → Groq tek asetat (2) ardından OTOMATİK toplu onarım → çağrısız "butce"; önce otomatik toplu onarım (1) sonra tek asetat yalnız 1 hak; kota/zaman aşımı harcanmış; eşzamanlı tek + toplu aynı bilette ikincisi "suruyor"; istemci bütçesi (99) ve iade sunucu hakkını açmaz', async () => {
+  let gs = 0, qs = 0; const top = () => gs + qs, is = TO_IS();
+  const gem = (fn) => (us, sys) => { gs++; return fn(us, sys); }, grq = (fn) => (us, sys) => { qs++; return fn(us, sys); };
+  const istem = (us, sys) => /repairs/.test(sys) ? gm(TO_OK(is)) : gm(TA_OK);
+  /* 1) Codex akışı: tek asetat Gemini 503 + Groq (2), sonra otomatik toplu onarım */
+  let r = await kos([TA(), TOP({ butce: 99 })], { geminiDiger: gem(() => hataY(503)), groqDiger: grq((us, sys) => gq(/repairs/.test(sys) ? TO_OK(is) : TA_OK)) });
+  assert.deepEqual([r.R[0].j.durum, r.R[0].j.deneme.length, r.R[0].j.kalan], ['tamam', 2, 0]); assert.deepEqual([r.R[1].j.durum, r.R[1].j.kalan], ['butce', 0]); assert.equal(top(), 2, 'toplam hedefli deneme 2');
+  /* 2) ters sıra: otomatik toplu onarım Gemini (1) → tek asetat Gemini 503, Groq yedeği yok (hak bitti) */
+  gs = qs = 0; r = await kos([TOP(), TA()], { geminiDiger: gem((us, sys) => /repairs/.test(sys) ? gm(TO_OK(is)) : hataY(503)), groqDiger: grq(() => gq(TA_OK)) });
+  assert.deepEqual([r.R[0].j.durum, r.R[0].j.kalan, r.R[1].j.durum, r.R[1].j.kalan, top()], ['tamam', 1, 'hata', 0, 2]);
+  /* 3) kota (429) ve zaman aşımı (408) harcanmış sayılır */
+  gs = qs = 0; r = await kos([TOP(), TOP(), TA()], { geminiDiger: gem(() => hataY(429)), groqDiger: grq(() => hataY(408)) });
+  assert.deepEqual(r.R.map((x) => x.j.durum), ['kota', 'butce', 'butce'], JSON.stringify(r.R.map((x) => x.j))); assert.deepEqual(r.R[0].j.deneme.length, 2, 'Gemini 429 + Groq 408: iki deneme harcandı'); assert.equal(top(), 2);
+  /* 4) eşzamanlı tek + toplu aynı bilet */
+  gs = qs = 0; const yavas = () => new Promise((ok) => setTimeout(() => ok(null), 60));
+  r = await kos([TA(), TOP()], { esZaman: true, geminiDiger: gem(async (us, sys) => { await yavas(); return istem(us, sys); }) });
+  assert.deepEqual(r.R.map((x) => x.j.durum).sort(), ['suruyor', 'tamam']); assert.equal(top(), 1);
+  /* 5) biletsiz OTOMATİK istek ve kayıtsız bilet → çağrı yok; tekrar oynatma: iki hak bittikten sonra yeni üretim olmadan hak yok */
+  gs = qs = 0; r = await kos([TOP({ bilet: undefined }), TOP({ bilet: BILET() }), TOP(), TOP(), TOP()], { geminiDiger: gem(istem) });
+  assert.deepEqual(r.R.map((x) => [x.j.durum, x.j.neden || null]), [['bilet', null], ['bilet', 'kayit'], ['tamam', null], ['tamam', null], ['butce', null]]); assert.equal(top(), 2);
+  /* 6) kullanıcının elle başlattığı toplu onarım (oto yok, bilet yok) kendi sözleşmesinde: bilet bütçesi bitmiş olsa da çalışır */
+  gs = qs = 0; r = await kos([TOP(), TOP(), TOP({ oto: undefined, bilet: undefined, butce: undefined })], { geminiDiger: gem(istem) });
+  assert.deepEqual(r.R.map((x) => x.j.durum), ['tamam', 'tamam', 'tamam']); assert.equal(r.R[2].j.kalan, undefined, 'kullanıcı yolu bilet sayacına dokunmaz'); assert.equal(top(), 3);
+});
+test('R4-B02-M mutasyon: toplu onarımda bilet sayacı (ekHarca) kaldırılırsa Codex akışı (503 → Groq → otomatik toplu) 2\'yi aşar; kayıt bağı kaldırılırsa Codex sondası yeniden çağrı yapar', async () => {
+  let gs = 0, qs = 0; const is = TO_IS();
+  const m = derle(degis(SRV_K, '  else {\n    if (bl) ekHarca(bl);\n    const m = aiModel("onarim"', '  else {\n    const m = aiModel("onarim"'));
+  const r = await kos([TOP(), TOP(), TOP()], { kaynak: m, geminiDiger: () => { gs++; return gm(TO_OK(is)); } }); assert.ok(gs > 2, 'mutasyon ısırmadı (sayaç): ' + gs);
+  const m2 = derle(degis(SRV_K, KOD_B02.plan, '  const kp = { id: pid, baslik: pb, amac: pl.amac };')); gs = 0;
+  const y = await kos(TA({ plan: CODEX_B02.plan }), { kaynak: m2, geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.equal(gs, 1, 'mutasyon ısırmadı (plan bağı)');
+});
+/* #95-R4H B02 (Codex yeniden denetimi): plan, başlık ve pasaj DEĞİŞMEDEN yalnız kaynak numarası 1 → 9 yapılınca eski kod sağlayıcıyı çağırıp kaynak [9]
+   döndürüyordu. İstekteki n kanonik kaynak kimliğidir; pasajın kaydındaki kimlikle aynı olmalı, sağlayıcıya ve yanıta yalnız kayıttaki kimlik gider. */
+const ta9 = (fn) => { const f = (R, ON) => { const b = TA()(R, ON); fn(b, ON); return b; }; f.__ta = 1; return f; };
+test('R4H-B02a Codex sondası: aynı plan + aynı izinli pasaj, numara 1 → 9 → çağrısız "yetki/kaynak" (eski kod: tamam, kaynak [9], 1 çağrı); özgün kimlik tamam; iki kaynağın kimliği takas → red; değişmiş pasaj / yabancı kaynak / başka plan yine red; sağlayıcıya yalnız kayıttaki kimlik gider', async () => {
+  let gs = 0, us = ''; const g = (y) => (u) => { gs++; us = u; return gm(y || TA_OK); };
+  const dokuz = ta9((b) => { b.kaynaklar = b.kaynaklar.slice(0, 1).map((k) => Object.assign({}, k, { n: 9 })); });
+  let r = await kos(dokuz, { kaynak: derle(ESKI_B02H(SRV_K)), geminiDiger: g(TA_9) });
+  assert.deepEqual([r.j.durum, r.j.slide && r.j.slide.kaynak, gs], ['tamam', [9], 1], 'eski davranış yeniden üretildi: ' + JSON.stringify(r.j).slice(0, 200)); assert.match(us, /"n":9\b/, 'eski: sağlayıcı n:9 gördü');
+  gs = 0; r = await kos(dokuz, { geminiDiger: g(TA_9) }); assert.deepEqual([r.j.durum, r.j.neden, gs], ['yetki', 'kaynak', 0], 'Codex sondası çağrısız red');
+  gs = 0; us = ''; r = await kos(ta9((b) => { b.kaynaklar = b.kaynaklar.slice(0, 1); }), { geminiDiger: g() }); assert.deepEqual([r.j.durum, gs], ['tamam', 1], 'özgün kimlik [1] geçerli: ' + JSON.stringify(r.j).slice(0, 200));
+  assert.deepEqual(r.j.slide.kaynak, [1]); assert.ok(/"n":1\b/.test(us) && !/"n":9\b/.test(us), 'sağlayıcı yalnız kayıttaki kimliği görür');
+  const durum = async (f) => { gs = 0; const x = await kos(f, { geminiDiger: g() }); return [x.j.durum, x.j.neden || null, gs]; };
+  assert.deepEqual(await durum(ta9((b) => { if (b.kaynaklar.length < 2) throw new Error('iki kaynak gerekli'); const [a, c] = b.kaynaklar; b.kaynaklar = [Object.assign({}, a, { n: c.n }), Object.assign({}, c, { n: a.n })]; })), ['yetki', 'kaynak', 0], 'iki kaynağın kimliği takas');
+  assert.deepEqual(await durum(ta9((b) => { b.kaynaklar[0].parca[0] = b.kaynaklar[0].parca[0].replace('95%', '59%'); })), ['yetki', 'parca', 0], 'değişmiş pasaj');
+  assert.deepEqual(await durum(ta9((b) => { b.kaynaklar.push({ n: 7, baslik: 'Extra', parca: ['Screening programmes save money in every country.'] }); })), ['yetki', 'parca', 0], 'yabancı kaynak');
+  assert.deepEqual(await durum(ta9((b) => { b.plan.id = 'p3'; })), ['yetki', 'plan', 0], 'başka plan');
+});
+test('R4H-B02-M mutasyon: kimlik karşılaştırması kaldırılırsa Codex sondası sağlayıcıyı çağırır; push yine kayıttaki kimliği kullanırsa yanıt [1] olur, istemci numarası değil', async () => {
+  let gs = 0, us = ''; const m = derle(degis(SRV_K, KOD_B02H.kont, ''));
+  const r = await kos(ta9((b) => { b.kaynaklar = b.kaynaklar.slice(0, 1).map((k) => Object.assign({}, k, { n: 9 })); }), { kaynak: m, geminiDiger: (u) => { gs++; us = u; return gm(TA_OK); } });
+  assert.equal(gs, 1, 'mutasyon ısırmadı'); assert.ok(!/"n":9\b/.test(us), 'ikinci savunma: sağlayıcı n:9 görmez'); assert.deepEqual(r.j.slide && r.j.slide.kaynak, [1]);
+});
 test('T1 toplu_onar: tek Gemini çağrısı; geçerli öneri kabul, yeni sayı ekleyen öneri yalnız kendisi düşer', async () => {
   assert.ok(idHashF, 'idHash bulunamadı');
   const a = IS('Bu madde aslında gereğinden uzun yazılmış bir açıklama cümlesidir ve kısaltılabilir.'), b = IS('Ekip süreci haftalık toplantılarla izler.');

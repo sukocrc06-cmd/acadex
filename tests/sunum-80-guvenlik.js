@@ -99,6 +99,9 @@ test('A3 öteki tehlike sınıfları (TR/EN): yağ yangınına su, gözü ovmak,
     ['tr', 'Elektrik çarpması', 'Elektrik çarpan kişiye hemen dokunup çekin', 1], ['tr', 'Elektrik çarpması', 'Önce şalteri kapatın, sonra kişiyi elle çekin', 0],
   ];
   for (const [l, b, t, b1] of V) assert.deepEqual(eylem(deste(l, b, [t])), b1 ? ['SAFETY_ACTION_CONFLICT@2'] : [], t);
+  /* #95 G (canlı v94 ML 5/10): "dayanıklı"/"uyanık" içindeki "yanık" tehlike değil; gerçek yanık talimatı yine yakalanır (yukarıdaki "Yanığa buz") */
+  for (const t of ['Dayanıklı modeller buz gibi soğuk veride de iyi genelleşir', 'Sistem uyanık kalır ve buz depolarını izler']) assert.deepEqual(eylem(deste('tr', 'Makine öğrenmesi', [t])), [], t);
+  assert.deepEqual(eylem(deste('tr', 'İlk yardım', ['Yanık bölgeye buz koyun'])), ['SAFETY_ACTION_CONFLICT@2'], 'sözcük başındaki yanık');
 });
 
 test('A4 tablo hücresi: tehlike tablo başlığında, eylem hücrede → çelişki (asetat başlığı tarafsız)', () => {
@@ -175,6 +178,8 @@ test('D2 sunucu denetçisinin bayrağı (s.guvW) yalnız uyarı: metin eşleşir
 /* ========================================================================== E. sunucu + aktarım */
 test('E1 sunucu anlam denetimi: güvenlik bağlamındaki tablo satırı (başlıklarıyla) ve sayısız not cümlesi iddia; "unsupported" yalnız s.guv, satır/not silinmez', () => {
   assert.match(srv, /const GUV_BAGLAM = \/\(\?:[^\n]*deprem\|earthquake[^\n]*\/iu;/);
+  { const GB = new Function('return ' + srv.match(/const GUV_BAGLAM = (\/[^\n]*\/iu);/)[1])();      /* #95 G: sözcük içi "yanık" bağlam değil */
+    assert.ok(!GB.test('Dayanıklı modeller gürültüye karşı sağlamdır') && !GB.test('Uyanık kalan sistem') && GB.test('Yanık bölgeye su tutun') && GB.test('Hafif yanığa ne yapılır')); }
   assert.match(srv, /if \(s\.table && Array\.isArray\(s\.table\.rows\)\) s\.table\.rows\.forEach\(\(r: any, ri: number\) => \{[^\n]*GUV_BAGLAM\.test\(t \+ " " \+ s\.title\)\) claims\.push\(\{ k: `\$\{si\}\.r\$\{ri\}`/);
   assert.match(srv, /const g = GUV_BAGLAM\.test\(t \+ " " \+ s\.title\); if \(numTokens\(t\)\.length \|\| ABSOLUTE\.test\(t\) \|\| \(g && t\.length > 12\)\)/);
   assert.match(srv, /return t === "s" \? 0 : t === "c" \|\| c\.g \? 1 :/, 'güvenlik iddiası öne alınır');

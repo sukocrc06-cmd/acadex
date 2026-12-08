@@ -151,7 +151,7 @@ test('M3 parantez ayrıntısı denetimi kaldırılınca T07 Salı/Perşembe eksi
   assert.deepEqual(kod(bul(FX('T07', K2), K2)), []);
 });
 test('M4 ölçüt birleştirmesi kaldırılınca T04 "lead time" ayrı bölüm sanılır (yanlış pozitif)', () => {
-  const K2 = kur(degis(ND0, [["if (son && PR.test(son.t) && !/^(?:a|an|the|bir)\\s/i.test(f) && f.split(/\\s+/).length <= 3) son.olcut.push(f); else", '']]));
+  const K2 = kur(degis(ND0, [["if (son && olcutBas(son.t) && !/^(?:a|an|the|bir)\\s/i.test(f) && f.split(/\\s+/).length <= 3) son.olcut.push(f); else", '']]));
   assert.ok(kod(bul(FX('T04', K2), K2)).length > 0);
 });
 test('M5 kapsam işareti denetimi kaldırılınca "bölge genelinde" satırı da uyarı alır (E1 düşer)', () => {

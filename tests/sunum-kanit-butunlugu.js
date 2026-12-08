@@ -273,7 +273,7 @@ const E2E = (() => {
     window.addEventListener('unhandledrejection', function (e) { HATALAR.push('ret: ' + String(e.reason && (e.reason.stack || e.reason.message) || e.reason).slice(0, 300)); });
     window.__MOD = null;
     window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}; LOG.push(name + ':' + (b.action || ''));
-      if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { r({ data: JSON.parse(JSON.stringify(F.sunucu)), error: null }); }, 300); });
+      if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
       if (name === 'generate-slide-content') { var M = window.__MOD; if (!M || M.mod === 'yok') return Promise.reject(new Error('test: model yok'));
         if (M.mod === 'bozuk') return Promise.resolve({ data: { content: M.bozuk, notes: M.bozuk, question: M.bozuk }, error: null });
         var c = String(b.currentText || ''); return Promise.resolve({ data: b.action === 'shorten' ? { content: c } : b.action === 'enrich' ? { content: c + '\\nBu değerler aynı dönemi ve birimi korur' } : b.action === 'notes' ? { notes: c.replace(/\\n/g, '. ') } : { question: 'Bu verilerden hangi soru akla geliyor?' }, error: null }); }

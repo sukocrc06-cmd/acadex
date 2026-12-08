@@ -57,7 +57,10 @@ test('A2 PPTX: iç boşluk 0, satır aralığı punto, madde girintisi 1,1 em, �
   assert.ok(!/margin: 2/.test(ex), 'eski 2 pt iç boşluk');
   assert.ok(/PT = function \(v\) \{ return Math\.round\(\(v \|\| 20\) \* 3\) \/ 4; \}/.test(ex));
   assert.ok(/inset: 0, fit: 'shrink', lineSpacing: Math\.round\(p \* \(h \? 1\.08 : 1\.25\) \* 100\) \/ 100/.test(ex));
-  assert.ok(/indent: Math\.round\(up \* 1\.1 \* 100\) \/ 100/.test(ex) && /paraSpaceAfter: Math\.round\(up \* 0\.45 \* 100\) \/ 100/.test(ex));
+  /* paragraf aralığı editördeki li aralığıyla eş: liste .45em, kaynakça REFS_ARA (#95-R3-FINAL §3; CSS .sx-refs li margin aynı sayı) */
+  assert.ok(/indent: Math\.round\(up \* 1\.1 \* 100\) \/ 100/.test(ex) && /paraSpaceAfter: Math\.round\(up \* \(kaynakSatir\(e\.text\) \? REFS_ARA : 0\.45\) \* 100\) \/ 100/.test(ex));
+  const refsAra = Number((ink.match(/var REFS_ARA = ([\d.]+);/) || [])[1]), cssAra = Number((require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'css', 'acadex-ink.css'), 'utf8').match(/\.sx-refs li\{[^}]*margin:0 0 ([\d.]+)em\}/) || [])[1]);
+  assert.ok(refsAra > 0 && refsAra === cssAra, 'PPTX kaynakça aralığı = editör: ' + refsAra + ' / ' + cssAra);
   assert.ok(!/'contain'/.test(ex), 'contain fotoğrafı geriyordu');
   assert.ok(/sizing: \{ type: 'cover', w: box\.w, h: box\.h \}/.test(ex));
   assert.equal(say(ex, "qaK.push(['EXPORT_ELEMENT_SKIPPED', si, e.id])"), 2, 'formül + tanınmayan tür');

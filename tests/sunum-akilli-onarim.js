@@ -892,4 +892,11 @@ test('R1 kanıt uyarısı: temkin eki eklemek, silmek veya iddiayı aynı değer
   }
 });
 
+test('D95 (#95 D) sunucunun içerik reddi ({hata:yanit, neden:sayi}) "yanıtı geçersizdi" değil "güvenlik denetiminden geçmedi" başlığıyla; gerekçesiz biçim hatası eski başlıkta', () => {
+  const F = kur({ deck: D.catisma({ ek: [], ekAsetat: [] }) }), x = bul(F, 'CLAIM_SOURCE_CONFLICT'); F.qaSec = x.id; F.onBasla(x);
+  F.onS = Object.assign({}, F.onS, { durum: 'failed', hata: 'yanit', neden: 'sayi' }); const h1 = F.onBolum(x);
+  assert.ok(h1.includes(F.ON_HATA_TR.reddedildi) && !h1.includes(F.ON_HATA_TR.yanit) && h1.includes(F.ON_RED_TR.sayi), h1);
+  F.onS = Object.assign({}, F.onS, { durum: 'failed', hata: 'yanit', neden: undefined }); const h2 = F.onBolum(x);
+  assert.ok(h2.includes(F.ON_HATA_TR.yanit) && !h2.includes(F.ON_HATA_TR.reddedildi), h2);
+});
 summary();

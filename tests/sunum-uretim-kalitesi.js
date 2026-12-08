@@ -74,8 +74,8 @@ const el = (type, o) => Object.assign({ id: 'e' + (++eid), type, x: 0, y: 0, w: 
 const asetat = (lay, title, body, o) => Object.assign({ id: 's' + (++eid), lay, bg: 'clear', notes: '', els: [el('h', { text: title, size: 42 })].concat(body) }, o);
 const resim = (s) => 'https://upload.wikimedia.org/test/' + encodeURIComponent((s.img.entity || s.img.q).toLowerCase());
 /* fromResearch → kapak + içerik + kapanış (düzen motoru değil; içerik denetimi için yeterli: başlık, maddeler, grafik, görsel) */
-const istemciDeste = (title, items) => [asetat('cover', title, [])].concat(items.map((s) => asetat(s.k === 'chart' ? 'chart' : 'list', s.t, [].concat(
-  s.k === 'chart' ? [el('chart', { chart: { type: s.data.type, labels: s.data.labels, data: s.data.data } })] : [],
+const istemciDeste = (title, items, eski) => [asetat('cover', title, [])].concat(items.map((s) => asetat(s.k === 'chart' ? 'chart' : 'list', s.t, [].concat(
+  s.k === 'chart' ? [el('chart', { chart: Object.assign({ type: s.data.type, labels: s.data.labels, data: s.data.data }, s.data.unit && !eski ? { unit: s.data.unit } : {}) })] : [],      /* gerçek chartEl gibi birim taşınır (#95-R2 §10); eski = #66/#71 öncesi: birim çizilmiyordu */
   s.b.length ? [el('ul', { text: s.b.join('\n') })] : [], s.img ? [el('img', { src: resim(s) })] : []))), [asetat('end', 'Teşekkürler', [])]);
 const kodlar = (d) => { const b = []; istemci.qaKalite(d, b); return b.map((z) => z.code + '@' + z.slide); };
 const deste = (title, slides) => ({ title, slides });
@@ -225,16 +225,15 @@ test('C8 genel ve yinelenen başlık yalnız sayılır (başlık değişmez); sr
 });
 
 /* ================================ D · GRAFİK BİRİMİ ================================ */
-test('D1 fromResearch: çıkarım maddesi varken birim başlıkta/etikette yoksa başlığa eklenir; değerler aynı; maddesizse eski "(birim)" kutusu', () => {
+test('D1 fromResearch: birim başlığa EKLENMEZ (#95-R2 §10: birim grafiğin eksen başlığında çizilir, data.unit korunur); değerler aynı; maddesizse eski "(birim)" kutusu', () => {
   const s = (t, unit, b) => ({ slides: [C(t, ['2020', '2024'], [12.3, 64.8], unit, b)] });
   const a = fromResearch(s('Enflasyon nasıl değişti', '%', ['Dört yılda beş kattan fazla arttı'])).items[0];
-  assert.equal(a.t, 'Enflasyon nasıl değişti (%)'); assert.deepEqual(a.data.data, [12.3, 64.8]); assert.deepEqual(a.b, ['Dört yılda beş kattan fazla arttı']);
-  assert.equal(fromResearch0(s('Enflasyon nasıl değişti', '%', ['Dört yılda beş kattan fazla arttı'])).items[0].t, 'Enflasyon nasıl değişti', '#66 öncesi: birim kayboluyordu');
-  assert.equal(fromResearch(s('Enflasyon (%), 2020–2024', '%', ['x'])).items[0].t, 'Enflasyon (%), 2020–2024', 'başlıkta varsa eklenmez');
-  assert.equal(fromResearch(s('Kurulu güç', 'MW', ['x'])).items[0].t, 'Kurulu güç (MW)');
-  assert.equal(fromResearch(s('Installed capacity in MW', 'mw', ['x'])).items[0].t, 'Installed capacity in MW', 'büyük/küçük harf duyarsız');
+  assert.equal(a.t, 'Enflasyon nasıl değişti'); assert.equal(a.data.unit, '%', 'birim kaybolmaz: eksen başlığına gider'); assert.deepEqual(a.data.data, [12.3, 64.8]); assert.deepEqual(a.b, ['Dört yılda beş kattan fazla arttı']);
+  assert.equal(fromResearch(s('Enflasyon (%), 2020–2024', '%', ['x'])).items[0].t, 'Enflasyon (%), 2020–2024', 'modelin başlığı aynen');
+  const k = fromResearch(s('Kurulu güç', 'MW', ['x'])).items[0]; assert.equal(k.t, 'Kurulu güç'); assert.equal(k.data.unit, 'MW');
   const m = fromResearch(s('Kurulu güç', 'MW', [])).items[0]; assert.equal(m.t, 'Kurulu güç'); assert.deepEqual(m.b, ['(MW)']);
   assert.equal(fromResearch(s('Kurulu güç', '', ['x'])).items[0].t, 'Kurulu güç', 'birim yoksa uydurulmaz');
+  assert.match(ink, /if \(CS\.birim\) out \+= '<text data-birim/, 'birim grafiğin kendisinde çizilir');
 });
 
 /* ================================ E · İSTEMCİ ÖNERİLERİ (qaKalite) ================================ */
@@ -411,7 +410,7 @@ const say = (kk) => { const o = {}; Object.keys(OLCU).forEach((k) => { o[k] = kk
 const baglac = (slides) => slides.reduce((n, s) => n + arr(s.bullets).filter((b) => F.UR_BAGLAC.test(b)).length, 0);
 const olc = (sen) => {
   const ham = kopya(sen.d), gecen = kopya(sen.d), kal = F.urKalite(gecen, sen.lang);
-  const once = say(kodlar(deste(sen.konu, istemciDeste(sen.konu, fromResearch0({ slides: ham }).items)))); once.BAGLAC = baglac(ham);
+  const once = say(kodlar(deste(sen.konu, istemciDeste(sen.konu, fromResearch0({ slides: ham }).items, true)))); once.BAGLAC = baglac(ham);
   const sonra = say(kodlar(deste(sen.konu, istemciDeste(sen.konu, fromResearch({ slides: gecen }).items)))); sonra.BAGLAC = baglac(gecen);
   return { ham, gecen, kal, once, sonra };
 };

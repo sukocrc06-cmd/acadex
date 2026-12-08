@@ -16,6 +16,7 @@ const { test, summary } = makeRunner();
 const ink = readSource('js/acadex-ink.js');
 const a = ink.indexOf('  var exportPptx = async function (btn) {'), b = ink.indexOf('  /* ---------- paylaşım bağlantısı (salt okunur, notlar gizli) ---------- */', a);
 assert.ok(a > 0 && b > a, 'exportPptx dilimi');
+const KITAP = (() => { const i = ink.indexOf('  var PX_REF = '), j = ink.indexOf('  var pptxLib = function', i); assert.ok(i > 0 && j > i, 'pptxKitapOnar dilimi'); return new Function('window', ink.slice(i, j) + '\nreturn pptxKitapOnar;')({}); })();
 const GOVDE = ink.slice(a, b);
 const degis = (src, M) => { M.forEach(([x, y]) => { assert.equal(src.split(x).length, 2, 'mutasyon tek yerde: ' + x.slice(0, 70)); src = src.replace(x, () => y); }); return src; };
 
@@ -27,6 +28,7 @@ const kur = (govde) => {
   const ortam = { arr: (x) => (Array.isArray(x) ? x : []), say: (m) => S.mesaj.push(m), yaziHazirSoz: async () => {}, commitEdit: () => {}, teknikTazeSonuc: () => ({ issues: [] }), teknikQA: () => ({ issues: [] }), teknikAnahtar: () => 'k',
     document: { createElement: el }, LY: el(), pptxLib: async () => Pp, profile: () => ({}), gorselVeri: () => S.bekle, slideHTML: () => '', koyuMu: () => false, hex: () => 'FFFFFF', renkSec: () => '#000000',
     temaDekor: () => [], temaAlt: () => [], BGC: { clear: 'FFFFFF' }, denetimSil: (t) => t, teknikDisaKaydet: (d, tur, q) => S.kayit.push([d.id, tur, q]), kyHash: (t) => String(t.length) + ':' + t.slice(0, 2000),
+    pptxKitapOnar: KITAP, REFS_ARA: Number((ink.match(/var REFS_ARA = ([\d.]+);/) || [])[1]),      /* #95-R3-FINAL: exportPptx'in yeni bağımlılıkları GERÇEK koddan (taklit PptxGenJS'te exportPresentation yok → kanca 0 döner, akış aynı) */
     svgPng: async () => null, kaynakSatir: () => false, kkRunlar: () => [], tasmaGit: null, latexText: () => '', temaRenk: (c) => c, BLUE: '#2244AA', kontrast: () => 5, tbPptx: () => ({ colW: [], fontSize: 12 }) };
   const ad = Object.keys(ortam);
   const f = new Function(...ad, 'S', 'var deck = null; var zeminKoyu = 0;\n' + govde + '\nreturn { ac: function (d) { deck = d; }, exportPptx: exportPptx };')(...ad.map((k) => ortam[k]), S);

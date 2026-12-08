@@ -157,7 +157,8 @@ test('1.4 sığmazsa açık hata (#83: sabit istem ≈5,8 bin Groq birimi): sın
 test('1.5 sayım künyesi: engine.sayi = { istenen: contentCount, uretilen }; istem "tam nc öğe, istenen bölüm önce, dolgu yok" der', async () => {
   const r = await kos('05', 8000), sy = r.j.engine.sayi;
   /* #83 (E): künye neden eksik kaldığını da söyler: model kaç yazdı, kaçı doğrulamada boşaldı, kaçı komşuya taşındı */
-  assert.deepEqual(sy, { istenen: B413['05'].govde.contentCount, uretilen: r.j.slides.length, model: sy.model, bos: sy.bos, birlesen: sy.birlesen });
+  assert.deepEqual(sy, { istenen: B413['05'].govde.contentCount, uretilen: r.j.slides.length, model: sy.model, bos: sy.bos, birlesen: sy.birlesen, dusen: sy.dusen });      /* #95-R1 §6: düşen plan öğesi kaydı */
+  assert.ok(Array.isArray(sy.dusen) && sy.dusen.length === sy.bos + sy.birlesen, 'her düşen asetat adıyla kayıtlı');
   assert.equal(sy.model - sy.bos - sy.birlesen, sy.uretilen, 'sayım tutarlı: model − boş − taşınan = üretilen');
   assert.match(srv, /Write \$\{nc\} content slides \(cover and closing are added separately\): exactly \$\{nc\} items in "slides"\. Every section the USER INSTRUCTIONS ask for gets its own slide before any optional one; never a filler slide to reach the count\./);
   assert.equal((srv.match(/groq\(/g) || []).length, 10, 'Groq çağrı yeri sayısı artmadı (#86: dört küçük iş tek yzMetin() yerinde; #85: arama planı + not + anlam denetimi tek yardim() çağrı yerinde; çağrı sayısı artmadı, azaldı)'); assert.equal((srv.match(/api\.tavily\.com/g) || []).length, 1);

@@ -37,6 +37,7 @@ const hataY = (st) => ({ ok: false, status: st, text: async () => '{}', json: as
 
 /* denetçi taklidi: her iddiaya karar; KOTU cümlesi "unsupported"; ek kipte: son kimlik yanıtsız, uydurma kimlik, İYİ cümleye yinelenen "mislabel" + düzeltme */
 const denetci = (paket, ek) => { const r = paket.map((p) => ({ k: p.k, v: String(p.claim).includes('42 milyon') ? 'unsupported' : 'ok', why: 'taklit' }));
+  if (ek === 'gecersiz') { r[0].v = 'belki'; return { r }; }      /* #95-R1 §9 (Codex): geçerli kimlik, geçersiz karar */
   if (ek) { const iyi = paket.find((p) => /\.n\d+$/.test(p.k) && p.claim === IYI), son = r.pop(); if (iyi === paket[paket.length - 1]) r.push(son);      /* bir paket kimliği yanıtsız kalır (yanıtlanan < gönderilen) */
     r.push({ k: '99.n0', v: 'unsupported', why: 'uydurma kimlik' }); if (iyi) r.push({ k: iyi.k, v: 'mislabel', fix: 'Floransa atölyeleri 30 sipariş aldı.', why: 'yinelenen kimlik' }); }
   return { r }; };
@@ -80,6 +81,12 @@ test('F02-3 paket dışı (uydurma) ve yinelenen kimlik uygulanmaz; checked = ya
   const r = await sunucuKos(null, true), M = r.j.check.meaning, b = bul(r.j.slides, 'Floransa atölyeleri');
   assert.equal(b.notes, IYI, 'yinelenen "mislabel" kimlik ilk "ok" kararını ezmedi'); assert.ok(r.P.paket.length >= 2, 'paket en az iki iddia');
   assert.equal(M.checked, r.P.paket.length - 1, 'yanıtlanan farklı paket kimliği (yanıtsız sayılmaz): ' + JSON.stringify(M)); assert.equal(M.gonderilen, r.P.paket.length); assert.equal(M.paketDisi, 1);
+});
+test('R1-F02-4 (#95-R1 Codex) geçerli kimlik + geçersiz karar ("belki"): denetlenmiş sayılmaz (checked = paket − 1), gecersizKarar sayılır, karar uygulanmaz', async () => {
+  const r = await sunucuKos(null, 'gecersiz'), M = r.j.check.meaning; assert.equal(r.status, 200);
+  assert.equal(M.checked, r.P.paket.length - 1, JSON.stringify(M)); assert.equal(M.gecersizKarar, 1); assert.equal(M.gonderilen, r.P.paket.length);
+  const m = derle(degis(SRV_K, 'if (r?.v !== "ok" && r?.v !== "mislabel" && r?.v !== "unsupported") { (meaning as any).gecersizKarar = ((meaning as any).gecersizKarar || 0) + 1; continue; }', ''));
+  const r2 = await sunucuKos(m, 'gecersiz'); assert.equal(r2.j.check.meaning.checked, r2.P.paket.length, 'mutasyon: eski davranış geçersiz kararı denetlenmiş sayar');
 });
 test('F02-M mutasyon: (1) eski "if (nt)" satırı reddedilen tek cümlelik notu geri getirir; (2) eski kimlik eşleşmesi yinelenen kararı uygular, yanıtsız iddiayı denetlenmiş sayar', async () => {
   const m1 = derle(degis(SRV_K, 'if (nt) s.notes = nt; else if (s._ns.length) s.notes = "";', 'if (nt) s.notes = nt;'));

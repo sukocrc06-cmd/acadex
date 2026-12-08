@@ -177,7 +177,7 @@ test('B04b bekçi onDenetle\'ye bağlı ve sunucu istemi aynı sözleşmeyi söy
   const od = cut(ink, '  var onDenetle = function (P, T, d) {', '  /* model yanıtı → öneri');
   assert.match(od, /if \(gev && typeof onKisaRed === 'function'\) \{ var kr = onKisaRed\(eski, y, e\.type, tasi\); if \(kr\) return kr; \}/);
   assert.doesNotMatch(od, /if \(!tasi && onSayilar\(eski\)/, 'sayı kuralında nota taşıma istisnası kalmadı'); assert.doesNotMatch(od, /!\(tasi && yt\.every/, 'birim/olgu kuralında da');
-  const im = cut(ink, '  var imModel = function (P, d, cagir) {', '  /* uygulama: tek undo'); assert.match(im, /if \(v && Q\.notaTasi && ON_ASETAT\[m\.x\.code\]\)/); assert.match(im, /m\.red = 'yerel'; m\.redNeden = v;/);
+  const im = cut(ink, '  var imModel = function (P, d, cagir, oto) {', '  /* uygulama: tek undo'); assert.match(im, /if \(v && Q\.notaTasi && ON_ASETAT\[m\.x\.code\]\)/); assert.match(im, /m\.red = 'yerel'; m\.redNeden = v;/);
   const red = satir(ink, '  var ON_RED_TR = { satir: ');
   [['satir', 'Madde sayısı azalmış; maddeler tek paragrafa birleştirilmez.'], ['atifdus', 'Kaynak numarası ekrandan düşmüş.'], ['etiket', 'Madde yalnız etiketine indirilmiş; açıklama ekranda kalmalı.'], ['yazim', 'Bir sözcüğün yazımı bozulmuş.']].forEach(([k, tr]) => {
     assert.ok(red.includes(k + ": '" + tr + "'"), k); assert.ok(ink.includes("'" + tr + "': '"), 'EN karşılığı: ' + tr); });
@@ -246,7 +246,7 @@ const kos = (F, o) => new Promise((res, rej) => {
   var foto = function (i, k, q) { return { id: 'f' + i + k, alt: q + ' photo ' + k, w: 1200, h: 800, thumb: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', large: 'https://img.test/' + i + '-' + k + '.jpg', photographer: 'T', page: 'https://commons.wikimedia.org/wiki/File:' + i + '-' + k, source: 'Wikimedia Commons', source_url: 'https://commons.wikimedia.org', license: 'CC BY', license_url: '', title: q, skor: 0.8 - k * 0.1, i: i }; };
   window.__model = null; window.__cagri = [];
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}; window.__cagri.push(name + ':' + (b.action || ''));
-    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { r({ data: JSON.parse(JSON.stringify(F.sunucu)), error: null }); }, 300); });
+    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar' && window.__model) return Promise.resolve({ data: window.__model(b), error: null });
     return Promise.resolve({ data: b.action === 'plan' ? { plan: null, durum: 'kapali' } : {} }); };
@@ -308,8 +308,9 @@ const SONRA_RON = String.raw`
   R.b04.sayi = await dene(G3, function (t) { return t.replace("iki haftada toplam bin 400 MW'ı aşan ", ''); });
   R.b04.atif = await dene(G3, function (t) { return t.replace(' [1, 3]', ''); });
   R.b04.satir = await dene(G3, function (t) { return t.split('\n').join(' '); });
-  R.b04.yazim = await dene(G3, function (t) { return t.replace('gerçekleştirmektedir', 'gerçekleştmektedir'); });
-  R.b04.etiket = await dene(G3, function (t) { return t.replace(/Sektörel etki: [^\n]+/, 'Sektörel etki.'); });
+  /* #95-R1 §4: model yalnız hedef aralığı görür (uzun satırlar 2–3); mutasyonlar aralıktaki satırda yapılır (önce aralık dışı satır 4–5 → mutasyon hiç uygulanmıyordu) */
+  R.b04.yazim = await dene(G3, function (t) { return t.replace('saklanmasıyla', 'saklanmsıyla'); });
+  R.b04.etiket = await dene(G3, function (t) { return t.replace(/Depolama sistemi: [^\n]+/, 'Depolama sistemi.'); });
   R.b04.iyi = await dene(G3, function (t) { return t.replace(' Mustafa Yılmaz', ''); });
   R.b04.yerel = await dene(F.kisalir, function (t) { return t.split('\n').join(' '); });
   R.b04.girdi = { g3: G3, kisalir: F.kisalir };
@@ -419,14 +420,14 @@ else {
     assert.equal(y.son.yap.length, 1);
   });
 
-  test('C-B05 yapısal asetat yoğunluk bulgusu almaz: kaynakça (Rönesans 11 = 99 sözcük, Medical 11 = 123 sözcük), kapak, gündem, kapanış için DENSE_SLIDE/LONG_BULLETS yok — kayıtlı puanda dense_slides dursa da', async () => {
+  test('C-B05 yapısal asetat yoğunluk bulgusu almaz: kaynakça (Rönesans 11 = 99 sözcük, Medical 11 = 115 sözcük, R3 öncesi 123), kapak, gündem, kapanış için DENSE_SLIDE/LONG_BULLETS yok — kayıtlı puanda dense_slides dursa da', async () => {
     const r = await ron(), m = await med(); const rol = r.sl.map((s) => s.rol);
     assert.deepEqual([rol[0], rol[1], rol[10], rol[11]], ['cover', 'agenda', 'references', 'closing']); assert.deepEqual(yapisal(rol), [1, 2, 11, 12]);
     assert.deepEqual(rol.slice(2, 10), ['content', 'timeline', 'comparison', 'content', 'content', 'content', 'table', 'content'], 'rol adları mevcut düzenden');
-    assert.equal(r.sl[10].soz, 99); assert.ok(r.sl[10].soz > 95); assert.equal(m.m.rol, 'references'); assert.equal(m.m.soz, 123);
+    assert.equal(r.sl[10].soz, 99); assert.ok(r.sl[10].soz > 95); assert.equal(m.m.rol, 'references'); assert.equal(m.m.soz, 115);      /* #95-R3-FINAL §3: 123 − 8 yazar yerindeki alan adı (kompakt künye); hâlâ eşiğin üstünde, kural aynı */
     assert.deepEqual(yogun(r.b05.tam.bulgu, [1, 2, 11, 12]), []); assert.deepEqual(yogun(r.b05.liste, [1, 2, 11, 12]), []); assert.deepEqual(yogun(m.m.bulgu, [1, 2, 11, 12]), []); assert.deepEqual(yogun(m.m.liste, [1, 2, 11, 12]), []);
     assert.ok(!r.b05.tam.bulgu.concat(r.b05.liste, m.m.bulgu, m.m.liste).some((z) => /^dense_slides/.test(z)), 'deste geneli "dense_slides" satırı da kalmaz (yerelde ölçüldü)');
-    assert.equal(m.m.kisa, 0, 'kaynakça kısaltma adayı değil'); assert.equal(m.m.boy, 13);
+    assert.equal(m.m.kisa, 0, 'kaynakça kısaltma adayı değil'); assert.equal(m.m.boy, 15, 'gerçek Medical kaynakçası 15 px (#95-R3-FINAL §3; R3 13 px)');
     /* ağır metin taşıyan yapısal asetat da almaz; aynı metin içerik asetatında alır (kural rol içindir, sözcük sayısı için değil) */
     const a = r.b05.agir; ['cover', 'agenda', 'closing'].forEach((k) => { assert.ok(a[k].soz > 95, k + ' ' + a[k].soz); assert.deepEqual(a[k].kod, [], k); }); assert.equal(a.icerik.rol, 'content'); assert.deepEqual(a.icerik.kod, ['DENSE_SLIDE']);
   });
@@ -451,8 +452,10 @@ else {
     const m = await med(), ky = m.ky; assert.deepEqual(ky.oldugu, [{ s: 8, sev: 'info', why: '[2] ↔ [8]' }], 'fixture: [2] ve [8] aynı asetatta (mevcut #52 kuralı)');
     assert.equal(ky.atifsiz.degisen, 1); const yeni = ky.atifsiz.bulgu.filter((z) => z.s === m.m.i + 1); assert.deepEqual(yeni, [{ s: 11, sev: 'info', why: '[8] ↔ [2] · [8] ×0' }], JSON.stringify(ky.atifsiz.bulgu));
     assert.deepEqual(ky.atifsiz.farkliBaslik, [], 'başlığı farklı atıfsız kaynak bulgu değil'); assert.deepEqual(ky.atifsiz.sonra, ky.oldugu, 'geri alınınca eski durum'); assert.equal(ky.atifsiz.refs, 8);
-    /* refsSatir: site/yazar, yıl (ya da n.d.), başlık ve adres ekranda; sekiz satırın hiçbiri kısalmaz */
-    assert.equal(m.m.refs.length, 8); MED.sunucu.sources.forEach((k, i) => { const l = m.m.refs[i]; assert.ok(l.indexOf('[' + (i + 1) + '] ') === 0, l.slice(0, 20)); assert.match(l, /^\[\d\] \S+\. \((?:\d{4}|n\.d\.)\)\. /);
+    /* refsSatir: yıl (ya da n.d.), başlık ve adres ekranda; sekiz satırın hiçbiri kısalmaz. #95-R3-FINAL §3: uzun kaynakçada yazar yerindeki alan adı
+       adresle aynıysa yazılmaz (APA 7 yazarsız eser: başlık önde); alan adı adreste görünür kalır */
+    assert.equal(m.m.refs.length, 8); MED.sunucu.sources.forEach((k, i) => { const l = m.m.refs[i]; assert.ok(l.indexOf('[' + (i + 1) + '] ') === 0, l.slice(0, 20)); assert.match(l, /^\[\d\] .+?\. \((?:\d{4}|n\.d\.)\)\. https:\/\//);
+      const ev = String(k.url).replace(/^https?:\/\/(www\.)?/, '').split(/[\/?#]/)[0]; assert.ok(l.indexOf(ev) > 0, 'alan adı adreste: ' + ev);
       assert.ok(l.indexOf(String(k.title).replace(/\s+/g, ' ').trim().replace(/\.+$/, '')) > 0, 'başlık tam: ' + l); assert.ok(l.indexOf(k.url) > 0 && l.slice(-k.url.length) === k.url, 'adres tam ve sonda: ' + l.slice(-60)); });
   });
 

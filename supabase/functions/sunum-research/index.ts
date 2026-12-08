@@ -38,7 +38,9 @@ const J = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status
 type Src = { id: number; title: string; url: string; site: string; date: string; text: string; snippet: string };
 
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
-const SUNUM_SURUM = 94;
+const SUNUM_SURUM = 95;
+/* #95-R3 §13 derleme kimliği: sürüm (el sıkışması) aynı kalırken hangi kodun çalıştığını ayırır; yanıtta engine.derleme, kişisel veri yok */
+const SUNUM_DERLEME = "95-r4h2";
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 /* #91 §4: sahte tablo = iki sütun, ilk sütun 1..n sıra numarası, başlığı "#"/"No"/"Sıra"/boş */
 const SAHTE_BAS = /^(#|no\.?|nr\.?|sıra|sira|sıra no|order)$/i;
@@ -491,16 +493,49 @@ const diyagramOf = (x: any, temiz: (t: string) => string, sayiOk: (t: string) =>
   const zincir: [number, number, string][] = N.slice(1).map((_: string, i: number) => [i, i + 1, ""]);
   return { nodes: N, edges: E.length ? E : zincir, yon: x.dir === "TD" || x.yon === "TD" ? "TD" : "LR" };
 };
-const dropRepeats = (slides: any[], lang = "tr"): number => {
-  const seen = new Set<string>(); let n = 0;
-  const ayrilan = new Set<string>(); slides.forEach((s: any) => { if (s.kind === "stat" || s.kind === "chart") [...(s.stats || []).map((x: any) => String(x.value)), ...((s.chart && s.chart.values) || []).map(String)].forEach((v: string) => sigNums(v).forEach((x) => ayrilan.add(x))); });
+/* #95-R4H B03 (Codex: üretim sırası dropRepeats → dropEchoes; Scope 0.804'ü özetleyince Findings'in "0.804, rastgele etkiler modeliyle" maddesi yalnız sayısı
+   daha önce görüldüğü için siliniyor, ikinci madde kaldığından boş taslak bekçisi de tetiklenmiyordu). Aynı sayı tek başına yineleme kanıtı değildir: madde,
+   o sayıyı daha önce taşıyan metinlerin (önceki madde/KPI/grafik/tablo) köklerine göre ≥ECHO_YENI_KOK yeni kök VE o metinlerde olmayan bir yöntem/ölçüm
+   kapsamı terimi (REPEAT_AYRINTI: model, tahmin, güven aralığı, örneklem, alt grup, duyarlılık, yalnız/arasında …) taşıyorsa kalır. Aynı sayının yorumu
+   ("442,2 TWh fosil ihtiyacını azaltır", "%80 … suggests infrastructure gaps") yine yinelemedir ve silinir. Sağlayıcı çağrısı yok. */
+const REPEAT_AYRINTI = /(?:^|[^\p{L}])(?:model\p{L}*|estimat\p{L}*|analys\p{L}*|analyz\p{L}*|meta-analy\p{L}*|regress\p{L}*|random\p{L}*|fixed[- ]effects?|confidence interval\p{L}*|ci|p\s*[<=]|sampl\p{L}*|cohort\p{L}*|subgroup\p{L}*|sensitivity|heterogene\p{L}*|pooled|coded|coding|coders?|trial\p{L}*|control group\p{L}*|methods?|methodolog\p{L}*|measured|adjusted|weighted|odds ratio|hazard ratio|study designs?|among|only|aged|tahmin\p{L}*|analiz\p{L}*|regresyon\p{L}*|rastgele|sabit etki\p{L}*|güven aralığ\p{L}*|örneklem\p{L}*|kohort\p{L}*|alt grup\p{L}*|duyarlılık|yöntem\p{L}*|kodla\p{L}*|deney\p{L}*|kontrol grub\p{L}*|ölçül\p{L}*|düzeltilmiş|ağırlıklı|yalnız\p{L}*|arasında)(?![\p{L}])/giu;
+/* #95-R4H §2 (bilinen açık: sözlükte olmayan yöntem terimiyle verilen özgün ayrıntı siliniyordu, öteki madde kaldığı için boş asetat bekçisi de görmüyordu).
+   Üretim kaynak metinlerini (kanit: web kaynakları ya da belge metni) verir; silmek için YİNELEME KANITI gerekir:
+   (a) yeni kök < ECHO_YENI_KOK (yeni bilgi yok: kopya ya da aynı sözlerle yeniden söyleyiş) ya da
+   (b) yeni sözler kaynakta o sayının çevresinde (sayıyı içeren cümle ± 1 cümle) geçmiyor: sayı daha önce verildi, eklenen yalnız kaynaksız yorum.
+   Yeni sözlerin en az yarısı (≥ 2) sayının yanındaki kaynak cümlelerinde geçiyorsa madde kaynağın kendi ayrıntısıdır, kalır (REPEAT_AYRINTI'da olmasa da).
+   Sözlük terimi tek başına yine tutma nedenidir, silme nedeni değildir. Kaynak metni hiç yoksa yalnız (a) siler (kanıt yok → koru).
+   kanit verilmezse (eski çağıranlar, dilim testleri) R4H öncesi kural: yeni kök + sözlük terimi. Sağlayıcı/model çağrısı yok. */
+const ZEMIN_PAY = 0.5;
+const zeminKur = (kanit: string[]) => { const C: { n: string[]; k: Set<string> }[] = [];
+  kanit.forEach((x) => String(x || "").replace(/\s+/g, " ").split(/(?<=[.!?;])\s+/).forEach((c) => { if (c.trim()) C.push({ n: sigNums(c), k: new Set(keysOf(c)) }); })); return C; };
+const zeminVar = (C: { n: string[]; k: Set<string> }[], t: string[], yeni: string[]): boolean => { if (!yeni.length) return true; const esik = Math.max(2, Math.ceil(yeni.length * ZEMIN_PAY));
+  for (let i = 0; i < C.length; i++) { if (!t.every((v) => C[i].n.includes(v))) continue;
+    const pen = new Set<string>(); for (let j = Math.max(0, i - 1); j <= Math.min(C.length - 1, i + 1); j++) C[j].k.forEach((k) => pen.add(k));
+    if (yeni.filter((k) => pen.has(k)).length >= esik) return true; }
+  return false; };
+const dropRepeats = (slides: any[], lang = "tr", kanit?: string[]): number => {
+  const Z = kanit ? zeminKur(kanit) : null;
+  const seen = new Map<string, Set<string>>(), seenT = new Map<string, string>(); let n = 0;
+  const tasi = (v: string, metin: string) => { const s = seen.get(v) || new Set<string>(); keysOf(metin).forEach((k) => s.add(k)); seen.set(v, s); seenT.set(v, (seenT.get(v) || "") + " " + String(metin || "").toLocaleLowerCase("tr")); };
+  slides.forEach((s: any) => { if (s.kind === "stat" || s.kind === "chart") {
+    (s.stats || []).forEach((x: any) => sigNums(String(x.value)).forEach((v) => tasi(v, String(x.label || "") + " " + String(x.value) + " " + String(s.title || ""))));
+    ((s.chart && s.chart.values) || []).forEach((y: any, i: number) => sigNums(String(y)).forEach((v) => tasi(v, String(((s.chart && s.chart.labels) || [])[i] || "") + " " + String(y) + " " + String(s.title || "")))); } });
+  const yeniK = (b: string, t: string[]) => { const once = new Set<string>(); t.forEach((v) => (seen.get(v) || new Set<string>()).forEach((k) => once.add(k))); return keysOf(b).filter((k) => !once.has(k)); };
+  const yeniKok = (b: string, t: string[]) => yeniK(b, t).length;
+  const yeniAyrinti = (b: string, t: string[]) => { const once = t.map((v) => seenT.get(v) || "").join(" "); return (String(b).toLocaleLowerCase("tr").match(REPEAT_AYRINTI) || []).map((x) => x.replace(/^[^\p{L}]+/u, "")).some((x) => !once.includes(x)); };
+  const yinele = (b: string, t: string[]): boolean => { if (yeniKok(b, t) < ECHO_YENI_KOK) return true; if (yeniAyrinti(b, t)) return false;
+    if (!Z) return true; if (!Z.length) return false; return !zeminVar(Z, t, yeniK(b, t)); };
   slides.forEach((s: any, si: number) => {
     if (s.kind === "list" && si < slides.length - 1 && !vaatKorunur(s, lang)) {
       const keep: string[] = [], warn: number[] = [];
-      s.bullets.forEach((b: string, i: number) => { const t = sigNums(b); if (t.length && t.every((v) => seen.has(v) || ayrilan.has(v))) return; if (s.warn.includes(i)) warn.push(keep.length); keep.push(b); });
+      s.bullets.forEach((b: string, i: number) => { const t = sigNums(b); if (t.length && t.every((v) => seen.has(v)) && yinele(b, t)) return; if (s.warn.includes(i)) warn.push(keep.length); keep.push(b); });
       if (keep.length && keep.length < s.bullets.length) { s.bullets = keep; s.warn = warn; n++; }
     }
-    [...s.bullets, ...s.stats.map((x: any) => x.value), ...(s.table ? s.table.rows.flat() : [])].forEach((b: string) => sigNums(b).forEach((v) => seen.add(v)));
+    /* sayı hücre/değer başına okunur (satırı birleştirmek "240 275 310" boşluk binliği yapar); taşıyıcı metin madde, KPI etiketi ya da tablo satırı */
+    s.bullets.forEach((b: string) => sigNums(b).forEach((v) => tasi(v, b)));
+    s.stats.forEach((x: any) => sigNums(String(x.value)).forEach((v) => tasi(v, String(x.label || "") + " " + String(x.value))));
+    if (s.table) s.table.rows.forEach((r: any) => { const R = Array.isArray(r) ? r.map(String) : []; R.forEach((c: string) => sigNums(c).forEach((v) => tasi(v, R.join(" ")))); });
   });
   return n;
 };
@@ -509,17 +544,27 @@ const dropRepeats = (slides: any[], lang = "tr"): number => {
    Eisenhower/Pareto tanımı iki asetatta yinelendi — sayı taşımadıkları için
    dropRepeats görmüyordu. Ölçü: sözcük köklerinin en az %60'ı önceki bir
    maddede geçiyorsa (en az 4 kök) yinelemedir. Son asetat özettir, hariç. */
+/* #95-R4 B03 (Codex, H7 Chen & Cheung): açılış asetatı makalenin 0.804 sonucunu özetleyince "Findings" maddesi kök örtüşmesiyle yineleme
+   sayılıp siliniyor, asetat boşalıyor ve özgün plan öğesi (p2) "bos" diye düşüyordu. Kök örtüşmesi tek başına yineleme kanıtı değildir:
+   eşleşen önceki maddede olmayan anlamlı bir sayı (sigNums: p değeri, güven aralığı, alt ölçüm) ya da ≥ECHO_YENI_KOK yeni kök taşıyan madde
+   yeni bilgidir, kalır. Asetat yineleme temizliğiyle yalnız BÜTÜN maddeleri önceki maddelerin birebir kopyasıysa (aynı kök dizisi)
+   boşaltılır; aksi halde plan öğesi maddeleriyle kalır (asıl bulgu asetatı, girişte özetlendi diye yok olmaz). Yeni bilgisiz madde yine
+   silinir. Sağlayıcı çağrısı yok. */
+const ECHO_YENI_KOK = 3;
 const dropEchoes = (slides: any[], lang = "tr"): number => {
-  const seen: string[][] = []; let n = 0;
-  const echo = (ks: string[]) => ks.length >= 4 && seen.some((p) => { const o = ks.filter((w) => p.includes(w)).length; return o / Math.min(ks.length, p.length) >= 0.6; });
+  const seen: { ks: string[]; ns: string[]; t: string }[] = []; let n = 0;
+  const iz = (b: string) => { const ks = keysOf(b); return { ks, ns: sigNums(b), t: ks.join(" ") }; };
+  const echo = (x: { ks: string[]; ns: string[] }) => x.ks.length < 4 ? null : seen.find((p) => { const o = x.ks.filter((w) => p.ks.includes(w)).length;
+    return o / Math.min(x.ks.length, p.ks.length) >= 0.6 && !x.ns.some((v) => !p.ns.includes(v)) && x.ks.filter((w) => !p.ks.includes(w)).length < ECHO_YENI_KOK; }) || null;
   slides.forEach((s: any, si: number) => {
-    const add: string[][] = [];
+    const add: { ks: string[]; ns: string[]; t: string }[] = [];
     if (s.kind === "list" && si > 0 && si < slides.length - 1 && !vaatKorunur(s, lang)) {
-      const keep: string[] = [], warn: number[] = [];
-      s.bullets.forEach((b: string, i: number) => { const ks = keysOf(b); if (echo(ks)) return; add.push(ks); if (s.warn.includes(i)) warn.push(keep.length); keep.push(b); });
-      if (keep.length < s.bullets.length) { s.bullets = keep; s.warn = warn; n++; }
-    } else s.bullets.forEach((b: string) => add.push(keysOf(b)));
-    add.forEach((ks) => { if (ks.length >= 4) seen.push(ks); });
+      const keep: string[] = [], warn: number[] = []; let kopya = true;
+      s.bullets.forEach((b: string, i: number) => { const x = iz(b), p = echo(x); if (p) { if (x.t !== p.t) kopya = false; return; } add.push(x); if (s.warn.includes(i)) warn.push(keep.length); keep.push(b); });
+      if (!keep.length && s.bullets.length && !kopya) s.bullets.forEach((b: string) => add.push(iz(b)));      /* plan öğesi boşaltılmaz */
+      else if (keep.length < s.bullets.length) { s.bullets = keep; s.warn = warn; n++; }
+    } else s.bullets.forEach((b: string) => add.push(iz(b)));
+    add.forEach((x) => { if (x.ks.length >= 4) seen.push(x); });
   });
   return n;
 };
@@ -712,7 +757,8 @@ const cleanNote = (t: string) => String(t || "")
 /* #80 L-10: güvenlik bağlamı (istemci GU_BAGLAM + deprem/yangın/yanık/zehirlenme/elektrik; js/acadex-ink.js #80 GÜVENLİK EYLEMİ). Bu bağlamdaki
    tablo satırı ve not cümlesi sayısız da olsa anlam denetimine iddia olarak girer; denetçinin "unsupported" kararı yalnız s.guv'a yazılır
    (istemcide SAFETY_INSTRUCTION_UNVERIFIED, warning). Model hiçbir zaman P0 üretmez, metni silmez. */
-const GUV_BAGLAM = /(?:göz\s*(?:yıkama|duşu?)|eye\s*-?\s*wash|emergency shower|safety shower|acil duş|güvenlik duşu|[iİ]lk\s*yardım|first[\s-]aid|kimyasal\s+(?:temas|sıçra|maruz|yanı)|chemical\s+(?:contact|splash|exposure|burn)|zehirlen|poison|tahliye|evacuat|yangın|\bfires?\b|fire extinguisher|kalp masajı|göğüs bas|\bCPR\b|resuscitat|\bdoz\b|dozu|dosage|deprem|earthquake|seismic|yanık|yanığ|\b(?:a|the|minor|severe|thermal)\s+burns?\b(?!\s*(?:rate|multiple|down))|\bscalds?\b|elektrik çarp|electric\w*\s+shock|electrocut)/iu;
+/* #95 G (canlı v94 ML 5/10): "dayanıklı" (robust) ve "uyanık" içindeki "yanık" güvenlik bağlamı sayılıyordu; yanık yalnız sözcük başında (istemci GU yanik ile aynı) */
+const GUV_BAGLAM = /(?:göz\s*(?:yıkama|duşu?)|eye\s*-?\s*wash|emergency shower|safety shower|acil duş|güvenlik duşu|[iİ]lk\s*yardım|first[\s-]aid|kimyasal\s+(?:temas|sıçra|maruz|yanı)|chemical\s+(?:contact|splash|exposure|burn)|zehirlen|poison|tahliye|evacuat|yangın|\bfires?\b|fire extinguisher|kalp masajı|göğüs bas|\bCPR\b|resuscitat|\bdoz\b|dozu|dosage|deprem|earthquake|seismic|(?:^|[^\p{L}])yan(?:ık|ığ)|\b(?:a|the|minor|severe|thermal)\s+burns?\b(?!\s*(?:rate|multiple|down))|\bscalds?\b|elektrik çarp|electric\w*\s+shock|electrocut)/iu;
 const ABSOLUTE = /(?:^|\s)en (?:hızlı|büyük|küçük|uzun|kısa|yüksek|düşük|önemli|eski|yeni|iyi|kötü|pahalı|ucuz)|\bilk kez\b|\btarihte(?:ki)?\b|\bkanıtla|\bkesin(?:likle)?\b|\brekor|\bthe (?:first|fastest|largest|biggest|smallest|longest|highest|lowest|most|only)\b|\bproved?\b|\brecord\b|\bnever\b|\balways\b/i;
 /* #74-R3 (R3-01): anlam denetiminin "unsupported" kararı iddia türüne bakılmadan her maddeye uyarı yazıyordu. Kullanıcı destesinde
    "Ayrılık Yas Süreci Zaman Çizelgesi"nin dört aşaması ("Şok ve şaşkınlık: Olay gerçekleştiğinde inanamaz…") "şok tanımlamıyor"
@@ -797,6 +843,27 @@ const mixedUnits = (labels: string[]) => new Set((labels || []).map((l) => (Stri
    25 November 2026)" — istem yasaklıyor ama "History of Money" destesinde (25.11.2026)
    dört maddede kaldı; "[n]" atfıyla birlikte iki ayrı atıf biçimi basılıyordu. */
 const dropDated = (b: string): string => String(b || "").replace(/\s*\((?:[^()]{2,80}),\s*(?:\d{1,2}\s+\p{L}+\s+)?(?:1[5-9]|20)\d{2}[a-z]?\)(?=[.!?;]?\s*$|[.!?;]\s)/gu, "").trim();
+/* #95 A1: satır içi atıf kümesi ↔ s.src uzlaştırması (saf; test sunum-95-kaynak). ids = modelin gördüğü kaynak kimlikleri */
+const ATIF_KUME = /\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]/g;
+const atifUzlastir = (slides: any[], ids: number[]) => {
+  const ok = new Set(ids.map(Number)), ust = Math.max(0, ...ids.map(Number)); let bag = 0, yetim = 0;
+  const tara = (t: any, s: any) => { if (typeof t !== "string") return t; let deg = false; const r = t.replace(ATIF_KUME, (m: string, g: string) => {
+    const ns = g.split(/\s*,\s*/).map(Number); if (!ns.every((n) => n >= 1 && n <= ust)) return m;
+    const u = ns.filter((n, i) => ns.indexOf(n) === i), iyi = u.filter((n) => ok.has(n));
+    iyi.forEach((n) => { if (!s.src.includes(n)) { s.src.push(n); bag++; } });
+    if (iyi.length === ns.length) return m;
+    yetim += u.length - iyi.length; deg = true;
+    return iyi.length ? `[${iyi.join(", ")}]` : "";
+  }); return deg ? r.replace(/\s+([.,;:!?])/g, "$1").replace(/\s{2,}/g, " ").trim() : r; };
+  (slides || []).forEach((s: any) => {
+    if (!s || typeof s !== "object") return; if (!Array.isArray(s.src)) s.src = [];
+    if (Array.isArray(s.bullets)) s.bullets = s.bullets.map((b: any) => tara(b, s));
+    if (typeof s.notes === "string") s.notes = tara(s.notes, s);
+    if (s.table && Array.isArray(s.table.rows)) s.table.rows = s.table.rows.map((r: any) => Array.isArray(r) ? r.map((c: any) => tara(c, s)) : r);
+    if (Array.isArray(s.stats)) s.stats.forEach((x: any) => { if (x && typeof x.label === "string") x.label = tara(x.label, s); });
+  });
+  return { bag, yetim };
+};
 const cleanCite = (t: string) => String(t || "").replace(/\s*\(\s*(?:Kaynak(?:lar)?|Sources?)\s*\d+(?:\s*(?:,|ve|and|&)\s*\d+)*\s*\)/gi, "").replace(/\s*[(\[]\s*src\s*\d+(?:\s*(?:,|;|ve|and|&)\s*(?:src\s*)?\d+)*\s*[)\]]/gi, "")
   .replace(/\s*[(\[][^()\[\]\n]{0,80}?\s[–—-]\s*src\s*\d+(?:\s*(?:,|;|ve|and|&)\s*(?:src\s*)?\d+)*\s*[)\]]/gi, "").replace(/\s*[–—-]\s*src\s*\d+(?:\s*(?:,|;)\s*(?:src\s*)?\d+)*(?=\s*(?:[.,;:!?]|\[|$))/gim, "").trim();      /* #81 T07: "(Etiket – src 1)" ve ayraçsız "– src 2" de modelin iç kimliğidir; atıf s.src'den [n] olur */
 /* Üç "sayı" aynı ölçünün üç değeri değilse sayı asetatı olmaz. Aynı destede
@@ -1138,9 +1205,9 @@ const GQ_YAZIM_CIKIS = 7000, GQ_CIKIS_ALT = 4500;
 /* #88-T: Groq kısa yazım istemi. Yeni kural YAZILMAZ: tam istemin satırlarından olgu, sayı etiketi, dil, asetat sayısı, bütünlük, kitle,
    kullanıcı talimatı/verisi, tarih rolü, atıf ve JSON şekli satırları aynen alınır; uzun üslup/tasarım/görsel açıklamaları yerine tek kısa kip satırı. */
 const GQ_KISA_CIKIS = 3000;
-const GQ_KISA_TUT = /^(You build|Rules:|- Every fact|- Label every number|- Sources may|- Write \d|- INTEGRITY|- AUDIENCE|- The user message may give|- USER DATA|- DATES HAVE ROLES|- For "quote"|- For each slide|  "stat"|  "list"|  "time"|- Today is|- Titles and headings|- No superlatives|- "src"|Return ONLY JSON)/;
+const GQ_KISA_TUT = /^(You build|Rules:|- Every fact|- Label every number|- Sources may|- Write \d|- INTEGRITY|- Formula|- AUDIENCE|- The user message may give|- USER DATA|- DATES HAVE ROLES|- For "quote"|- For each slide|  "stat"|  "list"|  "time"|- Today is|- Titles and headings|- No superlatives|- "src"|Return ONLY JSON)/;
 const gqKisaIstem = (sys: string): string => sys.split("\n").filter((l) => GQ_KISA_TUT.test(l)).join("\n").replace(/\nReturn ONLY JSON/, `
-- COMPACT MODE: bullets at most 16 words; "notes" = 2 short spoken sentences (at most 35 words) resting only on the slide and its sources; "design" and "role" may be empty; "image" = {"q":"","entity":""} unless the slide discusses a named artwork, building, object, person or place (then "entity" = that name); dated steps → "time", comparisons → "table", 3+ comparable source values in one unit → "chart"; a title promising a calculation shows the formula "Name = (numerator) ÷ (denominator)"; false positive and false negative defined together → 2x2 "table"; never invent numbers, steps or dates to fill a layout.
+- COMPACT MODE: bullets at most 16 words; "notes" = 2 short spoken sentences (at most 35 words) resting only on the slide and its sources and describing its table or chart as drawn; "no data" is never 0 and different measures never share a chart; "design" and "role" may be empty; "image" = {"q":"","entity":""} unless the slide discusses a named artwork, building, object, person or place (then "entity" = that name); dated steps → "time", comparisons → "table", 3+ comparable source values in one unit → "chart"; a title promising a calculation shows the formula "Name = (numerator) ÷ (denominator)"; false positive and false negative defined together → 2x2 "table"; never invent numbers, steps or dates to fill a layout.
 Return ONLY JSON`);
 /* #83 (A, 04.12.2026) 413 KÖK NEDENİ: bütçe yanlış birimle ölçülüyordu. Groq'un 413'teki "Requested" sayısı gerçek tokenizer (o200k)
    sayısı değil, ondan ~%35–40 büyük ve harf sayısıyla orantılı: tek canlı ölçüm (14.11) ≈ 23,6 bin harf → Requested 8282 (harf/2,85);
@@ -1593,6 +1660,8 @@ const AI_MODEL: Record<string, { model: string; dusun: string | null }> = {
    #93 kalan: NOTES satırı notta kaynak meta-iddiasını yasaklar (canlı v93 Rönesans 10 "Bu sunum, 2015 akademik kaynakları temel alınarak
    hazırlanmıştır.", Güneş 10 "… 2026 yılı itibarıyla güncel durumu yansıtmaktadır."); istemci ndBulgu (f) aynı iddiayı kaynakçanın künyesiyle sınar.
    Groq istemi (sys/sysG/COMPACT) değişmez: token-nötr. */
+/* #95 F (canlı v94 Medical M06/M07 not↔matris yönü, M09/FQ04 işlenmiş örnek, Güneş G06/G07 "yok"=0 ve farklı ölçü, Makale A06/A07 örneklem=bulgu): genel kurallar,
+   yalnız Gemini yazımında (Groq istemi token-nötr, benchmark-onarim 1.3). Konu adı yok. */
 const YZ_DOGRULUK = `
 ACCURACY (every slide):
 - A figure's year is the period the source reports (its "as of" date, else the source date shown after its title), never the current year.
@@ -1605,6 +1674,10 @@ ACCURACY (every slide):
 - Formulas: Name = (numerator) ÷ (denominator), with parentheses and units.
 - A range in the source stays a range ("%15–17", "15–17%"): never split it into one headline value and a different value in the label; a KPI shows one value with the label it belongs to.
 - Keep a figure's own year: a 2018 price is shown as 2018, never as today's price. A source's publication date, its data year and an event's date are different things.
+- Notes describe a table or chart exactly as drawn: same rows, columns, axes and units, never swapping what rows and columns stand for.
+- A worked example shows its inputs, the operation and the result on the slide (e.g. "PPV = 95 ÷ (95 + 495) = 16.1%"); a list of numbers is not an example, and its numbers are labelled hypothetical unless a source gives them.
+- "None", "not available" or "no data" is never written as 0; different measures (installed capacity vs annual addition, stock vs flow) never share one comparison, column or chart.
+- A study's sample or dataset size describes its method, never its finding.
 LAYOUT CAPACITY (visible text fits the chosen design; the rest goes into the notes, never dropped):
 - A slide with an "image" shows at most 3 bullets of at most 12 words each (the photo takes a third of the slide); this overrides the 12-22 word bullet rule, and the rest of each point goes into the notes.
 - cards/icons/bento/process: each explanation after "Key term:" at most 70 characters; list: at most 4 bullets of at most 18 words, all bullets of a slide together at most 520 characters (the client marks a list over 560 characters as crowded; choose fewer bullets).
@@ -2271,6 +2344,17 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   for (const x of body.isler) { const t = onIstekTemizle(Object.assign({}, x, { action: "icerik_onar", v: 1, dil })); if ("hata" in t) return bos("gecersiz", { neden: t.hata }); tm.push(t); }
   const user = JSON.stringify({ jobs: tm.map((t, ji) => ({ job: ji, issue: { code: t.kod, note: t.neden }, slide_title: t.baslik, targets: t.hedefler.map((h: any) => ({ element_id: h.element_id, hash: h.hash, text: h.metin })), context: t.baglam, passages: t.parcalar.map((p: any) => ({ sid: p.sid, pid: p.pid, text: p.metin })), ...(t.cikar && t.cikar.length ? { removable_numbers: t.cikar } : {}) })) });
   const bayt = idBayt(user); if (bayt > TO_MAX_BAYT) return bos("sigmadi", { bayt });
+  /* #95-R4 B02-B (Codex final denetimi): üretim başına hedefli ek sağlayıcı denemesi en çok EK_HAK (2), tek asetat ve OTOMATİK toplu onarım ORTAK sayaçla.
+     Önce tek asetat Gemini 503 → Groq (2) harcayıp ardından otomatik toplu onarım 1–2 deneme daha yapabiliyordu (toplam 4). Otomatik istek (oto) bileti
+     taşımak ZORUNDA; bilet taşıyan her toplu onarım aynı üretim biletinden, sağlayıcı isteğinden ÖNCE harcar (zaman aşımı da harcanmıştır). Biletsiz otomatik
+     istek, kaydı olmayan bilet, süren aynı bilet ya da tükenmiş hak → sağlayıcı çağrısı yok. Kullanıcının elle başlattığı toplu onarım (oto yok, bilet yok)
+     kendi sözleşmesindedir (kullanıcı sınırı, ≤2 sağlayıcı). İstemcinin iadesi sunucu sayacını geri açmaz. */
+  const oto = body.oto === 1 || body.oto === true; let bl: { id: string; exp: number; n: number } | null = null, hak = TO_SAGLAYICI_MAX;
+  if (oto || body.bilet) {
+    const b = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());      /* anahtar yalnız bilet HMAC'ine (plan-golge P12) */
+    if (!b) return bos("bilet"); if ("red" in b) return bos("bilet", { neden: b.red }); if (!ekKayit.has(b.id)) return bos("bilet", { neden: "kayit" });
+    if (ekDurum.akis.has(b.id)) return bos("suruyor");
+    hak = Math.min(TO_SAGLAYICI_MAX, ekKalan(b, o.simdi()), body.butce == null ? EK_HAK : Math.max(0, Math.floor(Number(body.butce) || 0))); if (!hak) return bos("butce", { kalan: 0 }); bl = b; }
   const simdi = o.simdi(), iz = (toDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
   if (iz.length >= ID_KULLANICI_N) { toDurum.kullanici.set(kimlik, iz); return bos("sinir"); }
   iz.push(simdi); toDurum.kullanici.set(kimlik, iz);
@@ -2280,8 +2364,11 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
      denenir. Yanıt hangi sağlayıcının cevapladığını (saglayici), yedeğe düşülüp düşülmediğini (yedek) ve nedenini (neden: yalnız kod) söyler. */
   let R: any[] | null = null, saglayici = "", model = "", gNeden = "", qNeden = "";
   const oku = (metin: string): { R: any[] | null; neden: string } => { const j = jsonCoz(metin); if (j == null) return { R: null, neden: "json" }; const z = toZarf(j, tm.length); return z ? { R: z, neden: "" } : { R: null, neden: "zarf" }; };
+  if (bl) ekDurum.akis.add(bl.id);
+  try {
   if (!gk) gNeden = "anahtar_yok"; else if (aiGeride(simdi)) gNeden = "geri_cekildi";
   else {
+    if (bl) ekHarca(bl);
     const m = aiModel("onarim", o.env), r = await gmCagir(po, gk, m, sistem, [{ text: user }], { maxTok: 8000, zamanMs: TO_ZAMAN });
     console.log(JSON.stringify(aiLog("gemini", "toplu_onarim", r)));
     if (r.durum === "tamam") { const q = oku(r.metin); R = q.R; gNeden = q.neden; if (R) { saglayici = "gemini"; model = r.model; } } else gNeden = r.durum;
@@ -2290,18 +2377,143 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   if (!R) {
     if (!qk) qNeden = "anahtar_yok"; else if (bayt > 14 * 1024) qNeden = "boyut";      /* Groq yedeği bir kez; TPM 8000'e sığmayacak yük gönderilmez */
     else if (deneme.length >= TO_SAGLAYICI_MAX) qNeden = "sinir";
+    else if (deneme.length >= hak) qNeden = "butce";
     else {
+      if (bl) ekHarca(bl);
       const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "toplu_onarim", r)));
       if (r.durum === "tamam") { const q = oku(r.metin); R = q.R; qNeden = q.neden; if (R) { saglayici = "groq"; model = r.model; } } else qNeden = r.durum;
       deneme.push({ saglayici: "groq", durum: r.durum === "tamam" && qNeden ? qNeden : r.durum, ms: r.ms, top: r.tok.top });
     }
   }
+  } finally { if (bl) ekDurum.akis.delete(bl.id); }
+  const kalanEk = bl ? { kalan: ekKalan(bl, o.simdi()) } : {};
   const neden = saglayici === "gemini" ? "" : "gemini_" + gNeden + (saglayici === "groq" ? "" : "+groq_" + qNeden);
   if (!R) { const D = [gNeden, qNeden];
-    return bos(D.includes("kota") ? "kota" : D.includes("zaman") && !D.some((x) => x === "sunucu" || x === "json" || x === "zarf") ? "zaman" : D.some((x) => x === "json" || x === "zarf") && !D.some((x) => x === "sunucu" || x === "ag") ? "yanit" : "hata", { deneme, neden }); }
+    return bos(D.includes("kota") ? "kota" : D.includes("zaman") && !D.some((x) => x === "sunucu" || x === "json" || x === "zarf") ? "zaman" : D.some((x) => x === "json" || x === "zarf") && !D.some((x) => x === "sunucu" || x === "ag") ? "yanit" : "hata", { deneme, neden, ...kalanEk }); }
   const E = toEsle(R, tm), oneriler = tm.map((t, i) => { if (E[i] == null) return { i, hata: "eksik" }; const v = onDogrula(t, JSON.stringify(E[i])); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; });
   const kabul = oneriler.filter((x: any) => x.oneri).length, eksik = oneriler.filter((x: any) => x.hata === "eksik").length;
-  return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}) } };
+  return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}, kalanEk), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}) } };
+}
+
+/* ---------- #95-R2 §5 TEK ASETAT TAMAMLAMA ('asetat_uret') ----------
+   Doğrulama sırasında boşalıp düşen TEK plan öğesi (sayiIz.dusen) yalnız o asetat için yeniden yazılır; öteki asetatlara dokunulmaz, deste yeniden
+   üretilmez. Girdi istemcinin kayıtlı kaynak parçalarıdır (yeni arama yok). Sağlayıcı denemesi istemcinin bütçesiyle sınırlı (≤2: Gemini, gerekirse tek
+   Groq yedeği); yeniden deneme yok. Çıktı katı: başlık plan başlığıdır, 2–5 madde, her sayı verilen parçalarda birebir geçmeli, atıf yalnız verilen
+   numaralar; sığmayan/uyumsuz yanıt → durum "red" (asetat eklenmez, taslak eksik kalır). Kapı SUNUM_TEK_ASETAT=kapali. Misafir 403 (çağıran yerde). */
+const TA_MAX_KAYNAK = 6, TA_MAX_PARCA = 3, TA_PARCA = 300, TA_ZAMAN = 40000, TA_MAX_BAYT = 12 * 1024;
+const taDurum = { kullanici: new Map<string, number[]>() };
+/* #95-R3 §7 EK ÇAĞRI BİLETİ: üretim başına en çok EK_HAK hedefli ek sağlayıcı denemesi. İstemcinin "butce"si yalnız üst sınırdır; asıl sayım sunucudadır.
+   Araştırma yanıtı imzalı bilet döner (engine.ek: kullanıcıya bağlı, EK_MS geçerli; HMAC anahtarı mevcut service role'den türetilir, #72 devam paketiyle
+   aynı yöntem, ayrı ön ek). Her sağlayıcı denemesi (Gemini, Groq yedeği) istekten ÖNCE sayılır: zaman aşımı/hata da harcanmıştır. Aynı biletle süren
+   bir istek varken ikincisi çağrı yapmadan "suruyor" döner. Sayaç ve kilit işlem örneğinin belleğindedir; bu yüzden (#95-R3-FINAL §5) bilet onu veren
+   örneğe bağlıdır (EK_ORNEK, her açılışta rastgele): başka edge örneği ya da yeniden başlatılmış örnek bileti çağrı yapmadan reddeder ("bilet", neden
+   "ornek"). İmza değiştirmeyi önler, örnek bağı yeniden kullanımı: aynı bilet hiçbir yerde ikiden fazla deneme açamaz. Bedel: istek başka örneğe düşerse ek
+   asetat üretilmez (eksik taslak kalır). Örnekler arası ortak sayaç paylaşılan depo (tablo + atomik RPC) ister; sahip kararı. */
+const EK_HAK = 2, EK_MS = 3 * 3600_000, EK_ORNEK = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+const ekDurum = { harcanan: new Map<string, { n: number; exp: number }>(), akis: new Set<string>() };
+/* #95-R4 B02-A (Codex final denetimi): bilet yalnız kullanıcıya ve örneğe bağlıydı; aynı hesap aynı örnekte normal bir üretimin biletini başka konu,
+   başka plan başlığı ve istemcinin uydurduğu parçayla kullanabiliyordu (durum tamam, kaynak [9]). Bilet artık onu veren ÜRETİMİN örnek içi kaydına
+   bağlıdır: kayıt (bilet kimliğiyle) üretimin düşen plan öğelerini (kimlik, başlık, amaç) ve sunucunun kendi döndürdüğü kaynak parçalarını (kanonik
+   metnin sha256 özeti → sunucu metni, kaynak kimliği, başlık) tutar; revizyon üretim anındaki anlık görüntüdür (sonradan istemci düzenlemesi yetkiyi
+   genişletmez). tekAsetat istemcinin plan/parça METNİNE güvenmez: plan kayıttan, parça ve kaynak başlığı kayıttaki sunucu metninden kurulur; kayıtta
+   olmayan plan, değiştirilmiş parça, kayıtsız kaynak ya da kaydı olmayan (başka üretim/örnek, süresi dolmuş, elle imzalı) bilet sağlayıcı çağrısından
+   ÖNCE reddedilir (durum "yetki"/"bilet"). Bellek sınırı EK_KAYIT_MAX (en eski düşer, düşen biletin kaydı yok → çağrısız red). SQL/RPC/secret yok. */
+const EK_KAYIT_MAX = 300;
+const ekKayit = new Map<string, { exp: number; rev: number; dusen: { id: string | null; baslik: string; amac: string | null }[]; parca: Map<string, { kid: number; baslik: string; metin: string }> }>();
+const ekKanon = (t: string) => String(t || "").replace(/\s+/g, " ").trim();
+const ekOzet = async (t: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ekKanon(t))));
+const ekAnahtar = async (gizli: string) => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode("sunum-ek|" + gizli)), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+async function ekBilet(gizli: string, uid: string, simdi = Date.now(), kayit?: { dusen: any[]; parca: { kid: number; baslik: string; metin: string }[] }) {
+  if (!gizli || !uid) return null;
+  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16), exp = simdi + EK_MS;
+  if (kayit) { const pm = new Map<string, { kid: number; baslik: string; metin: string }>();
+    for (const x of kayit.parca.slice(0, 60)) if (x && x.metin) pm.set(await ekOzet(x.metin), { kid: x.kid, baslik: String(x.baslik || "").slice(0, 140), metin: ekKanon(x.metin) });
+    for (const [k, v] of ekKayit) if (v.exp <= simdi) ekKayit.delete(k);
+    while (ekKayit.size >= EK_KAYIT_MAX) ekKayit.delete(ekKayit.keys().next().value as string);
+    ekKayit.set(id, { exp, rev: 1, dusen: (kayit.dusen || []).slice(0, 8).map((d: any) => ({ id: d && d.id ? String(d.id) : null, baslik: ekKanon(d && d.baslik).slice(0, 120), amac: d && d.amac || null })).filter((d) => d.baslik), parca: pm }); }
+  const p = JSON.stringify({ v: 1, uid, id, exp, n: EK_HAK, o: EK_ORNEK });
+  return { p, sig: hex(await crypto.subtle.sign("HMAC", await ekAnahtar(gizli), new TextEncoder().encode(p))) };
+}
+async function ekCoz(gizli: string, b: any, uid: string, simdi: number) {
+  if (!gizli || !b || typeof b.p !== "string" || typeof b.sig !== "string" || !/^[0-9a-f]{64}$/.test(b.sig) || b.p.length > 400) return null;
+  const sig = new Uint8Array(b.sig.match(/../g)!.map((h: string) => parseInt(h, 16)));
+  if (!(await crypto.subtle.verify("HMAC", await ekAnahtar(gizli), sig, new TextEncoder().encode(b.p)))) return null;
+  let x: any = null; try { x = JSON.parse(b.p); } catch { return null; }
+  if (!x || x.v !== 1 || x.uid !== uid || typeof x.id !== "string" || !/^[0-9a-f]{16}$/.test(x.id) || !(Number(x.exp) > simdi)) return null;
+  if (x.o !== EK_ORNEK) return { red: "ornek" as const };      /* başka örneğin ya da yeniden başlatmadan önceki örneğin bileti: sayacı burada değil */
+  return { id: x.id, exp: Number(x.exp), n: Math.min(EK_HAK, Math.max(0, Math.floor(Number(x.n) || 0))) };
+}
+const ekKalan = (b: { id: string; exp: number; n: number }, simdi: number) => { for (const [k, v] of ekDurum.harcanan) if (v.exp <= simdi) ekDurum.harcanan.delete(k);
+  return Math.max(0, b.n - (ekDurum.harcanan.get(b.id)?.n || 0)); };
+const ekHarca = (b: { id: string; exp: number }) => { const v = ekDurum.harcanan.get(b.id) || { n: 0, exp: b.exp }; v.n++; ekDurum.harcanan.set(b.id, v); };
+const TA_SISTEM = (dil: string) => "You write ONE missing slide of an existing presentation. Input JSON: {slide:{id,title,purpose}, neighbours:[titles], sources:[{n,title,passages:[text]}], lang}. " +
+  "Write only what the passages state; no new numbers, names or dates; every number you write must appear verbatim in a passage; put [n] after each bullet using only the given n. " +
+  "The slide must fulfil its purpose (definition: define; mechanism: explain how/why; evidence: give the sourced facts; comparison: compare; chronology: order by time; critique: limits/risks; recommendation: what to do). " +
+  "Do not repeat the neighbours. If the passages cannot support the slide, return {\"ok\":false}. Otherwise return ONLY JSON {\"ok\":true,\"bullets\":[2-5 strings, each ≤ 180 chars],\"notes\":\"45-80 words in the same language\"}. Language: " + (dil === "en" ? "English" : "Turkish") + ".";
+const taSayilar = (t: string) => (String(t || "").replace(/\[\d+(?:\s*[,–-]\s*\d+)*\]/g, " ").match(/\d+(?:[.,]\d+)*/g) || []).map((x) => x.replace(/[.,]$/, ""));
+function taDogrula(j: any, B: any): { ok: true; slide: any } | { ok: false; neden: string } {
+  if (!j || typeof j !== "object" || Array.isArray(j)) return { ok: false, neden: "zarf" };
+  if (j.ok === false) return { ok: false, neden: "kanit_yok" };
+  const L = Array.isArray(j.bullets) ? j.bullets.filter((x: any) => typeof x === "string").map((x: string) => x.replace(/\s+/g, " ").trim()).filter(Boolean) : [];
+  if (j.ok !== true || L.length < 2 || L.length > 5 || L.some((x: string) => x.length > 220)) return { ok: false, neden: "bicim" };
+  const N = new Set(B.kaynaklar.map((k: any) => k.n)), metin = B.kaynaklar.map((k: any) => k.parca.join(" ")).join(" "), kayN = taSayilar(metin), kul: number[] = [];
+  for (const l of L) { const at = [...l.matchAll(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g)].flatMap((m) => m[1].split(/\s*[,–-]\s*/).map(Number));
+    if (!at.length || at.some((n) => !N.has(n))) return { ok: false, neden: "atif" };
+    if (taSayilar(l).some((s) => !kayN.includes(s))) return { ok: false, neden: "sayi" };
+    at.forEach((n) => { if (!kul.includes(n)) kul.push(n); }); }
+  const not = typeof j.notes === "string" ? j.notes.replace(/\s+/g, " ").trim().slice(0, 900) : "";
+  if (not && taSayilar(not).some((s) => !kayN.includes(s))) return { ok: false, neden: "not_sayi" };
+  /* #95-R4 B01: notta verilmeyen kaynak numarası ("[777]") → not kullanılmaz (asetat kalır; istemci deterministik notu yazar, nedeni söyler) */
+  const notAt = [...not.matchAll(/\[(\d+(?:\s*[,–-]\s*\d+)*)\]/g)].flatMap((m) => m[1].split(/\s*[,–-]\s*/).map(Number));
+  if (not && notAt.some((n) => !N.has(n))) return { ok: true, slide: { id: B.plan.id, baslik: B.plan.baslik, maddeler: L, not: "", not_red: "atif", kaynak: kul } };
+  return { ok: true, slide: { id: B.plan.id, baslik: B.plan.baslik, maddeler: L, not, kaynak: kul } };
+}
+async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit: any; log: any }> {
+  const rid = o.rid(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ v: 1, durum, rid }, ek), log: { ev: "asetat_uret", rid, durum, ...ek } });
+  if (String(o.env("SUNUM_TEK_ASETAT") || "").trim().toLowerCase() === "kapali") return bos("kapali");
+  const pl = body && body.plan, butce = Math.min(2, Math.max(0, Math.floor(Number(body && body.butce) || 0)));
+  if (!body || Number(body.v) !== 1 || !pl || typeof pl.baslik !== "string" || !pl.baslik.trim() || !Array.isArray(body.kaynaklar) || !body.kaynaklar.length) return bos("gecersiz");
+  if (!butce) return bos("butce");
+  const bl = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());      /* #95-R3 §7: sunucu sayımı; bilet yoksa ek çağrı yok */
+  if (!bl) return bos("bilet");
+  if ("red" in bl) return bos("bilet", { neden: bl.red });
+  /* #95-R4 B02-A: üretim kaydı. Plan ve parça istemciden değil kayıttan; uyuşmazlık çağrısız red. */
+  const kay = ekKayit.get(bl.id); if (!kay || kay.exp <= o.simdi()) return bos("bilet", { neden: "kayit" });
+  const pb = ekKanon(pl.baslik).slice(0, 120), pid = pl.id == null || pl.id === "" ? null : String(pl.id);
+  const kp = kay.dusen.find((x) => x.baslik === pb && x.id === pid); if (!kp) return bos("yetki", { neden: "plan" });
+  const kaynaklar: { n: number; baslik: string; parca: string[] }[] = [];
+  for (const k of body.kaynaklar.slice(0, TA_MAX_KAYNAK)) { const n = Math.floor(Number(k && k.n)), P = (Array.isArray(k && k.parca) ? k.parca : []).filter((x: any) => typeof x === "string").slice(0, TA_MAX_PARCA);
+    if (!(n > 0) || !P.length) continue; let kid = -1, baslik = ""; const ps: string[] = [];
+    for (const x of P) { const z = kay.parca.get(await ekOzet(x)); if (!z || (kid >= 0 && z.kid !== kid)) return bos("yetki", { neden: "parca" }); kid = z.kid; baslik = z.baslik; ps.push(z.metin.slice(0, TA_PARCA)); }
+    /* #95-R4H B02 (Codex: aynı izinli pasaj n:9 ile gönderilince sağlayıcı [9] gördü ve [9] döndü). İstekteki n KANONİK kaynak kimliğidir (üretimin
+       sources[].id, kayıttaki kid); görünür baskı numarası istemcide ayrı eşlenir (kkNumara yeniden numaralar). Pasajın kaydı başka kimliği söylüyorsa
+       yeniden etiketleme sayılır: sağlayıcıdan önce red. Sağlayıcıya giden ve yanıtta dönen numara hep kayıttaki kid. */
+    if (n !== kid) return bos("yetki", { neden: "kaynak" });
+    if (kaynaklar.some((y: any) => y.n === kid)) return bos("yetki", { neden: "parca" }); kaynaklar.push({ n: kid, baslik, parca: ps }); }
+  if (ekDurum.akis.has(bl.id)) return bos("suruyor");
+  const hak = Math.min(butce, ekKalan(bl, o.simdi())); if (!hak) return bos("butce", { kalan: 0 });
+  const dil = body.dil === "en" ? "en" : "tr", B = { plan: { id: kp.id, baslik: kp.baslik, amac: YZ_ROL.includes(kp.amac as any) ? kp.amac : null },
+    komsu: (Array.isArray(body.komsu) ? body.komsu : []).filter((x: any) => typeof x === "string").slice(0, 4).map((x: string) => x.slice(0, 120)),
+    kaynaklar };
+  if (!B.kaynaklar.length) return bos("gecersiz");
+  const user = JSON.stringify({ slide: { id: B.plan.id, title: B.plan.baslik, purpose: B.plan.amac || "context" }, neighbours: B.komsu, sources: B.kaynaklar.map((k: any) => ({ n: k.n, title: k.baslik, passages: k.parca })), lang: dil });
+  if (idBayt(user) > TA_MAX_BAYT) return bos("sigmadi");
+  const simdi = o.simdi(), iz = (taDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
+  if (iz.length >= ID_KULLANICI_N) { taDurum.kullanici.set(kimlik, iz); return bos("sinir"); }
+  iz.push(simdi); taDurum.kullanici.set(kimlik, iz);
+  const gk = String(o.env("GEMINI_API_KEY") || "").trim(), qk = String(o.env("GROQ_API_KEY") || "").trim(), deneme: any[] = [], sistem = TA_SISTEM(dil);
+  const po: PlanOrtam = { env: o.env, fetch: o.fetch, devreAcik: async () => false, simdi: o.simdi, rid: o.rid, zamanMs: o.zamanMs };
+  let son: any = null, saglayici = "";
+  const isle = (sg: string, r: any) => { deneme.push({ saglayici: sg, durum: r.durum, ms: r.ms }); if (r.durum !== "tamam") return; const v = taDogrula(jsonCoz(r.metin), B); deneme[deneme.length - 1].karar = v.ok ? "ok" : v.neden; if (v.ok) { son = v.slide; saglayici = sg; } else if (!son) son = { red: v.neden }; };
+  ekDurum.akis.add(bl.id);
+  try {
+    if (gk && !aiGeride(simdi)) { ekHarca(bl); const r = await gmCagir(po, gk, aiModel("onarim", o.env), sistem, [{ text: user }], { maxTok: 2000, zamanMs: TA_ZAMAN }); console.log(JSON.stringify(aiLog("gemini", "tek_asetat", r))); isle("gemini", r); }
+    const icerikRed = son && son.red && son.red !== "zarf";      /* içerik reddi (kanıt yok/sayı/atıf) yedekle yinelenmez: aynı kaynakla aynı karar */
+    if ((!son || son.red) && !icerikRed && qk && deneme.length < hak) { ekHarca(bl); const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "tek_asetat", r))); isle("groq", r); }
+  } finally { ekDurum.akis.delete(bl.id); }
+  const kalan = ekKalan(bl, o.simdi());
+  if (son && !son.red) return { yanit: { v: 1, durum: "tamam", rid, saglayici, slide: son, deneme, kalan }, log: { ev: "asetat_uret", rid, durum: "tamam", saglayici, cagri: deneme.length } };
+  return bos(son && son.red ? "red" : deneme.length ? "hata" : "anahtar_yok", { neden: son && son.red || null, deneme, cagri: deneme.length, kalan });
 }
 
 /* ---------- #50 (Phase 8.2) İDDİA DOĞRULAMA: elle tetiklenen 'iddia_dogrula' eylemi (27.11.2026) ----------
@@ -2616,7 +2828,11 @@ const onDogrula = (tm: any, ham: unknown): { oneri: any } | { hata: string } => 
     if (!t || typeof t !== "object" || Array.isArray(t)) return { hata: "hedef" };
     const h = tm.hedefler.find((x: any) => x.element_id === t.element_id), y = t.replacement_text;
     if (!h || hedefler.some((x) => x.element_id === h.element_id)) return { hata: "hedef" };      /* karma: istek öğesinin kendi karması yazılır (tazelik istemcide sınanır) */
-    if (typeof y !== "string" || !y.trim() || y.length > ON_YENI_BOY || y === h.metin || GUVENSIZ.test(y) || /[<>]/.test(y) || /javascript:|data:text/i.test(y)) return { hata: "metin" };
+    /* #95 D (X08): "boş, aynı ya da çok uzun" tek gerekçeydi; kullanıcı hangisi olduğunu bilmiyordu. Ayrı kod (istemci ON_RED_TR; eski istemci tanımazsa başlık kalır) */
+    if (typeof y !== "string" || !y.trim()) return { hata: "bosmetin" };
+    if (y === h.metin) return { hata: "aynimetin" };
+    if (y.length > ON_YENI_BOY) return { hata: "uzunmetin" };
+    if (GUVENSIZ.test(y) || /[<>]/.test(y) || /javascript:|data:text/i.test(y)) return { hata: "metin" };
     const adres = (s: string): string[] => (s.match(/(https?:\/\/|www\.)[^\s)]+/gi) || []); if (adres(y).some((a) => !adres(h.metin).includes(a))) return { hata: "adres" };
     if (onAtiflar(y).some((a) => !onAtiflar(h.metin).includes(a))) return { hata: "atif" };
     const eski = new Set(onSayilar(h.metin)); if (onSayilar(y).some((n) => !eski.has(n) && (j.proposal_type === "wording_only" || !izinli.has(n)))) return { hata: "sayi" };
@@ -2856,6 +3072,12 @@ Deno.serve(async (req) => {
       if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi içerik onarımını kullanamaz; tam hesapla giriş yap." }, 403);      /* #54: misafir (anonim) oturum Groq harcamaz; her yeni anonim oturum taze kullanıcı sınırı demektir (28.11.2026) */
       const r = await icerikOnar(body, u.user.id, { env: (k) => Deno.env.get(k), fetch: motorFetch(fetch, "icerik_onar"), simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12),
         acik: async () => { try { const { data, error } = await sb.from("site_settings").select("value").eq("key", "icerik_onarim").maybeSingle(); if (error) return false; return idAcik((data as any)?.value, Date.now()); } catch { return false; } } });
+      if (r.log) console.log(JSON.stringify(r.log));
+      return J(r.yanit);
+    }
+    if (action === "asetat_uret") {      /* #95-R2 §5: düşen tek plan öğesi, sınırlı sağlayıcı denemesi */
+      if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi Acadia tamamlamasını kullanamaz; tam hesapla giriş yap." }, 403);
+      const r = await tekAsetat(body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12), acik: async () => true });
       if (r.log) console.log(JSON.stringify(r.log));
       return J(r.yanit);
     }
@@ -3175,10 +3397,11 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
     const sys = `You build a factual presentation in ${L} for ${niyet.kitle ? "the AUDIENCE described below" : "university students"}, using ONLY the numbered SOURCES given.
 Rules:
 - Every fact, number, date and name must come from the sources. If the sources do not contain something, leave it out. Never invent numbers.
-- Label every number exactly as the source does: a measured/realised value is not a forecast, a target is not a result, an estimate is not an official figure. Name who reported it (e.g. "TÜİK ölçümü", "ENAG hesaplaması", "TCMB tahmini").
+- Label every number exactly as the source does: a measured/realised value is not a forecast, a target is not a result, an estimate is not an official figure. Name who reported it (e.g. "TÜİK ölçümü").
 - Sources may be in another language; translate faithfully into ${L}, keep proper names and numbers unchanged.
 - Write ${nc} content slides (cover and closing are added separately): exactly ${nc} items in "slides". Every section the USER INSTRUCTIONS ask for gets its own slide before any optional one; never a filler slide to reach the count. Tone: ${tone}.
 - INTEGRITY: a requested section shows its content, not only a title. Plans and assumed costs stay planned, never done. A cited number matches the source's metric, population, unit, period and place. Rates with different denominators are not compared.
+- Formula: Name = (numerator) ÷ (denominator); a worked example shows inputs, operation and a correct result; a number no source gives is marked hypothetical. A sample size is method, not a finding; a source's example is not its result.
 ${niyet.kitle ? `- AUDIENCE: ${niyet.kitle}. Fit vocabulary, depth, examples and tone to this audience (it overrides "Tone" and the ACADEMIC DEPTH defaults where they differ); it never changes facts or numbers.\n` : ""}${UR_YOGUN[niyet.yogunluk] ? `- DENSITY (overrides the bullet counts and lengths below): ${UR_YOGUN[niyet.yogunluk]}.\n` : ""}- ${story} Follow the arc only as far as the sources support it: merge or skip a stage rather than invent content for it. Slide titles should make this arc visible.
 - COVERAGE: before writing, plan the deck so that it tells the whole story, as far as the sources allow: (1) what it is and the context/background, (2) the key people, organisations or actors by name, (3) how it happened or how it works — the chronology or mechanism, (4) the key numbers, (5) the results, impact or legacy. A deck that is only a list of numbers is a failure: at most 2 slides may be "stat" or "chart". Draw on at least 3 different sources when that many are given.
 - ANSWER THE TOPIC AS PHRASED: if the topic asks how, or for ways, methods, strategies or solutions, most body slides present those ways one by one (what it is, evidence from the sources, limits) — background data about the problem takes at most two slides. If the sources do not cover such ways, do not fill the deck with background: say so in one spoken sentence in the notes of the critical slide (scope limit), never as a bullet.
@@ -3198,9 +3421,9 @@ ${YZ_STIL[stilAmac] ? `- STYLE: ${YZ_STIL[stilAmac]}` : `- ACADEMIC DEPTH: this 
   NUMBERS ARE DRAWN, NOT WRITTEN: whenever the sources give 3+ comparable values in one unit (years, countries, segments), that slide MUST be a "chart" (within the two stat/chart slides: further series go in a "table"); a share or rate in percent belongs in "stat" (drawn as a ring). Two items compared on the same criteria are a "table" (Criterion | A | B with short ratings), not "two" — "two" is only for two sides with different kinds of points. Write numbers in words a reader can say aloud: "about 2 times the 2025 level", never "~2x 2025".
   Use at least 4 different layouts across the deck when the sources allow (a "two" or "table" comparison, a "time" chronology, a "stat" or "chart" with real numbers); never two "list" slides in a row unless the content is truly a list; at most half of the slides may be "list". Never invent a number, date or rating to fill a layout.
 - DESIGN (field "design", one per slide): the visual form that carries the message — "cards" (3-4 parallel ideas, each bullet "Key term: explanation", explanation at most 90 characters), "icons" (3-4 short items, each naming a concrete thing), "bento" (one lead idea + 2-3 supporting points), "columns" (2-3 parallel groups), "process" (ordered "Step 1:" bullets), "timeline", "kpi" (headline numbers, kind "stat"), "comparison" (kind "two" or "table"), "chart", "table", "quote", "list" (only for full analytical sentences). Vary the rhythm: never three "list" designs in a row, never everything as cards. On cards/icons/bento/process slides keep bullets short and move supporting detail into "notes"; never drop a number or a source to shorten.
-- When sources disagree on a number, date or time, follow the institutional source (space agency, statistics office, museum, university, encyclopedia) over news or opinion sites, and give a clock time only together with the time zone the source itself states — never invent or translate a time-zone abbreviation; if the source gives none, give the date without the clock time.
+- When sources disagree on a number, date or time, follow the institutional source (agency, statistics office, university) over news or opinion sites, and give a clock time only together with the time zone the source itself states — never invent or translate a time-zone abbreviation; if the source gives none, give the date without the clock time.
 - Today is ${new Date().toISOString().slice(0, 10)}. Say which period every number refers to; if the newest data in the sources is more than a year old, the conclusion's notes say up to which date the deck is current. Never present old data as the present situation.
-- Titles and headings are fully in ${L}; translate foreign terms (e.g. "unorthodox policy" = "alışılmadık politika").
+- Titles and headings are fully in ${L}; translate foreign terms.
 - Do not repeat the same fact, advice or definition on two slides: each slide adds something new, and a method explained once (e.g. the Eisenhower matrix) is not explained again. The closing summary slide states conclusions in new words; it does not quote again a figure already shown on an earlier slide (\"18-20 °C\"). Notes never end with the same linking sentence on several slides. "stat" values are quantities with meaningful labels — never one number under two labels, never a label that is just a category and a unit ("Sabah: dakika"), never calendar dates (those go on a "time" slide).
 - A "quote" slide's title says who said it and when; the title is never the quotation itself.
 - OPENING AND CLOSING: the first content slide names the topic and the purpose of the talk and hooks the audience with one concrete fact from the sources; the LAST content slide is the conclusion: kind "list" with exactly 3 takeaway bullets that answer the opening and add no new fact, number, name or source — every takeaway rests on a slide shown earlier. Every slide has real content — never leave bullets empty.
@@ -3215,8 +3438,8 @@ ${/\d/.test(niyet.talimat) ? `- USER DATA: numbers, periods and units written in
 - No superlatives or absolute claims ("the fastest", "the first", "proved", "en hızlı", "kanıtladı") unless a source states exactly that — this applies to notes too.
 - Use the established ${L} term for technical vocabulary (e.g. breccia = "breş"); if unsure, keep the original term in parentheses.
 - "src" = the source ids used on that slide. Source ids go ONLY in "src": never write "(Kaynak 2)", "(Source 2)" or "(src2)" inside titles, bullets, labels or notes.
-- "notes" = what the presenter SAYS: 3-4 natural spoken sentences, 45-80 words. Explain the slide, add one detail or example from the sources that is NOT written on the slide, and end with a one-sentence bridge to the next slide. Notes rest only on the slide, the user's own data and instructions, and the sources: never invent an example, trend, duration or number that none of them gives (no "60-day LTV", no social-media trend). Growth alone is never proof of scalability or profitability, and an LTV/CAC ratio alone is never proof of return on investment or profit; simple arithmetic on the shown values (240 → 360 = +50%) is fine. Never just repeat the bullets or the title, and never open with "In this slide" / "Bu slaytta". Notes are spoken aloud: never mention source numbers or labels in them (no "Source 1", "Kaynak 2", "[3]"); name the institution or author instead if the origin matters, and never say "X kaynağı", "X blogu" or a website's name. In Turkish say "slayt", never "slide". Notes describe the slide as it is: do not mention a chart or table the slide does not have. Fewer than 45 words is a failure.
-- "image" = a picture that TEACHES something on this slide, chosen by content, not by layout: the artwork, building or object the slide discusses (art history: the work itself as "entity"), the equipment, installation or site a technical slide explains, the person or place it names. A slide with numbers may still need a photo of what is measured. Leave both empty when no photo would teach anything (a formula, a calculation, an abstract argument) or when the slide is a chart/table/stat; for a mechanism or system use kind "diagram" instead of a photo. "q": ENGLISH stock-photo query, 3-6 concrete visual words naming a physical object, place or scene that a camera can photograph, with its period or material ("ancient greek silver coin museum", not "ancient greece" or "economy"); no abstract or action words (growth, deployment, expansion, development, market, cost) — name the physical subject itself ("solar panel farm aerial", "wind turbines offshore"). "entity": the exact English Wikipedia article title if the slide is mainly about one specific person, machine, product, building, place, organisation or event (e.g. "ENIAC", "Grace Hopper"); otherwise "".
+- "notes" = what the presenter SAYS: 3-4 natural spoken sentences, 45-80 words. Explain the slide, add one detail or example from the sources that is NOT written on the slide, and end with a one-sentence bridge to the next slide. Notes rest only on the slide, the user's own data and instructions, and the sources: never invent an example, trend, duration or number that none of them gives. Growth alone is never proof of scalability or profitability, and an LTV/CAC ratio alone is never proof of return on investment or profit; simple arithmetic on the shown values (240 → 360 = +50%) is fine. Never just repeat the bullets or the title, and never open with "In this slide" / "Bu slaytta". Notes are spoken aloud: never mention source numbers or labels in them (no "Source 1", "Kaynak 2", "[3]"); name the institution or author instead if the origin matters, and never say "X kaynağı", "X blogu" or a website's name. In Turkish say "slayt", never "slide". Notes describe the slide as it is: do not mention a chart or table the slide does not have. Fewer than 45 words is a failure.
+- "image" = a picture that TEACHES something on this slide, chosen by content, not by layout: the artwork, building or object the slide discusses (art history: the work itself as "entity"), the equipment, installation or site a technical slide explains, the person or place it names. A slide with numbers may still need a photo of what is measured. Leave both empty when no photo would teach anything (a formula, a calculation, an abstract argument) or when the slide is a chart/table/stat; for a mechanism or system use kind "diagram" instead of a photo. "q": ENGLISH stock-photo query, 3-6 concrete visual words naming a physical object, place or scene that a camera can photograph, with its period or material ("ancient greek silver coin museum", not "ancient greece" or "economy"); no abstract or action words (growth, deployment, expansion, development, market, cost). "entity": the exact English Wikipedia article title if the slide is mainly about one specific person, machine, product, building, place, organisation or event; otherwise "".
 - "cover_image" = same shape, for the cover slide of the whole deck.
 Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""},"slides":[{"title":"","kind":"list|two|time|stat|chart|quote|table|diagram","bullets":[""],"heads":["",""],"n1":0,"stats":[{"value":"","label":""}],"chart":{"type":"bar|line|pie","labels":[""],"values":[0],"unit":""},"table":{"headers":[""],"rows":[[""]]},"diagram":{"nodes":[""],"edges":[[0,1,""]],"dir":"LR"},"design":"","role":"","notes":"","image":{"q":"","entity":""},"src":[1]}]}`;
     // Kaynak bütçesi: #73 kaynakSec (token tahmini + öncelik); kaynak başına en çok 3 bin harf.
@@ -3480,14 +3703,17 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        boşalan asetatın yeri, aynı destenin DOĞRULANMIŞ ve ekrana sığmamış içeriğine açılır. Yeni içerik üretilmez; devam içeriği yoksa eksik dürüstçe kalır. */
     const dolu0 = slides0.filter((x: any) => x && x.title && ((x.bullets || []).length || (x.stats || []).length || x.chart || x.table || x.diagram)).length;
     const slides = devamAc(slides0, lang, kayip, Math.max(0, nc - dolu0));      /* #86: devam yalnız sayfa bütçesi içinde */
-    dropRepeats(slides, lang);
+    dropRepeats(slides, lang, srcs.map((x: any) => String(x.text || x.snippet || "")));      /* #95-R4H §2: yineleme kanıtı kaynak metninden */
     dropEchoes(slides, lang);
     slides.forEach((x: any) => { x.notes = noteFit(x, lang); }); noteEchoes(slides);
     const sentences = (t: string) => String(t || "").split(/(?<=[.!?])\s+/).filter(Boolean);
     const dropAt = (i: number) => { slides.splice(i, 1); const p: any = slides[i - 1]; if (p) { const ns = sentences(p.notes); if (ns.length >= 3) p.notes = ns.slice(0, -1).join(" "); } };
     /* #83 (E): sayım künyesi neden eksik kaldığını söyler (model az yazdı / doğrulamada boşaldı / tek madde komşuya taşındı); dolgu yok */
-    const sayiIz = { model: Array.isArray(out.slides) ? out.slides.length : 0, bos: 0, birlesen: 0 };
-    for (let i = slides.length - 1; i >= 0; i--) { const x: any = slides[i]; if (!x.title || (!x.bullets.length && !x.stats.length && !x.chart && !x.table && !x.diagram)) { dropAt(i); sayiIz.bos++; } }
+    const sayiIz: any = { model: Array.isArray(out.slides) ? out.slides.length : 0, bos: 0, birlesen: 0, dusen: [] };
+    /* #95-R1 §6: düşen plan maddesi kaybolmaz: kimliği, başlığı, amacı ve nedeni künyede kalır (istemci "taslak eksik"te adıyla söyler, Acadia
+       kaynak parçasından onaylı tamamlama dener). Metin/kaynak içeriği yok, yalnız başlık (≤120). */
+    const dus = (x: any, neden: string, hedef?: any) => { if (sayiIz.dusen.length < 8 && x && x.title) sayiIz.dusen.push({ id: x.plan?.id || null, baslik: String(x.title).slice(0, 120), amac: x.plan?.amac || null, neden, ...(hedef?.plan?.id ? { hedef: hedef.plan.id } : {}) }); };
+    for (let i = slides.length - 1; i >= 0; i--) { const x: any = slides[i]; if (!x.title || (!x.bullets.length && !x.stats.length && !x.chart && !x.table && !x.diagram)) { dus(x, "bos"); dropAt(i); sayiIz.bos++; } }
     /* Tek maddelik liste asetat değildir (aynı destede "650 milyon — izleyici"
        tek başına bir asetattı: 3 sayısı olmayan "stat" listeye inince böyle
        kalıyor). Madde komşu listeye taşınır, asetat düşer. */
@@ -3496,14 +3722,16 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
       const x: any = slides[i]; if (!plain(x) || x.bullets.length !== 1) continue;
       /* #85: tek madde sayfa sayısını düşürecekse birleştirilmez ve SAHTE ALINTIYA da çevrilmez (#84-R1 kaldırıldı): tek güçlü ifade asetatı
          olarak kalır (istemci büyük yazı düzeniyle basar). Yalnız istenenden fazla asetat varken komşu listeye taşınır. */
-      const cumle = x.bullets[0].length >= 40 && x.bullets[0].length < 260 && /[.!?…]["”»']?\s*$/.test(x.bullets[0]);
+      /* #95-R4H B03: uzun (≥260) tam cümle "parça" sayılıp komşu plan öğesine taşınıyordu (H7: makalenin özet cümlesi Scope'tan Findings'e, p1 "birlesen" düştü,
+         iki asetatın ayrı görevi kayboldu). Tam cümle uzunluğundan bağımsız olarak sayı istenenin altına düşecekse taşınmaz; uzunluğu istemci nota taşır. */
+      const cumle = x.bullets[0].length >= 40 && /[.!?…]["”»']?\s*$/.test(x.bullets[0]);
       if (cumle && slides.length <= nc) { kayip.tekMadde++; continue; }      /* kısa parça ("Hız önemli") yine komşuya taşınır */
       /* Komşu liste değilse en yakın listeye taşınır: canlı destede (14.11.2026)
          tek maddelik asetatın komşuları kapak ve zaman çizelgesiydi, asetat kaldı. */
       const t: any = slides.map((y: any, j: number) => ({ y, d: Math.abs(j - i) })).filter((o: any) => o.d && plain(o.y) && o.y.bullets.length > 1 && o.y.bullets.length < 4).sort((a: any, b: any) => a.d - b.d).map((o: any) => o.y)[0]; if (!t) continue;
       if (x.warn.length) { t.warn.push(t.bullets.length); }
       t.bullets.push(x.bullets[0]); t.src = [...new Set([...t.src, ...x.src])];
-      dropAt(i); sayiIz.birlesen++;
+      dus(x, "birlesen", t); dropAt(i); sayiIz.birlesen++;
     }
     slides.forEach((x: any) => { const b = baslikSayi(x.title, lang), m = (x.bullets || []).length;      /* #85: "dört hata" + üç madde → başlık üçe iner */
       if (b && m >= 1 && m < b.n && x.kind !== "stat" && x.kind !== "chart" && x.kind !== "table" && vaatIstendi(x, niyet.talimat || "", lang)) { x.vaat = { istenen: b.n, var: m }; kayip.vaatEksik++; return; }      /* #85-T: istenen sayı başlıkta kalır, eksik sayılır */
@@ -3627,7 +3855,9 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
         const PK = new Set(payload.map((p: any) => p.k)), GOR = new Set<string>(); (meaning as any).gonderilen = payload.length;
         for (const r of rv.r) {
           const k0 = String(r?.k || ""); if (!PK.has(k0) || GOR.has(k0)) { if (!PK.has(k0)) (meaning as any).paketDisi = ((meaning as any).paketDisi || 0) + 1; continue; }
-          const c = claims.find((x) => x.k === k0); if (!c) continue; GOR.add(k0); meaning.checked = GOR.size;
+          const c = claims.find((x) => x.k === k0); if (!c) continue;
+          if (r?.v !== "ok" && r?.v !== "mislabel" && r?.v !== "unsupported") { (meaning as any).gecersizKarar = ((meaning as any).gecersizKarar || 0) + 1; continue; }      /* #95-R1 §9 (Codex): geçersiz karar denetlenmiş sayılmaz (sayaç artmaz, kimlik yanıtlanmış diye işaretlenmez) */
+          GOR.add(k0); meaning.checked = GOR.size;
           const s: any = slides[c.si]; const why = String(r?.why || "").slice(0, 90); const fix = String(r?.fix || "").trim();
           const tur = c.k.split(".")[1][0];
           /* #93 §K4: çapraz parçalı madde. "ok" → sayı ve bağlam öteki kaynakta: kaynak bağı düzelir, S1 uyarısı kalkar. "mislabel" → madde başka
@@ -3702,6 +3932,12 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
       delete s._cw;
     });
     /* #49 (8.1): kaynak parçaları ve iddia bağları SON içerikten (anlam denetimi değişmedi, ek çağrı yok); log yok */
+    /* #95 A1 (canlı Rönesans [7]): model satır içi [n]'yi KAYNAK KİMLİĞİYLE yazar; kaynakça ise yalnız s.src'den kurulur. s.src'de olmayan geçerli
+       kimlik kaynakçadan düşüyor, metindeki [7] yetim kalıyordu. Kaynakça budamasından ve parcaKur'dan ÖNCE uzlaştırılır: geçerli kimlik s.src'ye
+       katılır; modelin hiç görmediği kimlik (≤ en büyük kimlik) kümeden çıkar, sayılır. Hiçbir numarası kaynak aralığında olmayan köşeli ayraç atıf sayılmaz. */
+    const az = atifUzlastir(slides, srcs.map((x) => x.id));
+    if (az.bag) (kayip as any).atifBag = az.bag;
+    if (az.yetim) (kayip as any).atifYetim = az.yetim;
     const kp = parcaKur(slides, srcs);
     slides.forEach((s: any, i: number) => { s.prov = kp.prov[i]; });
 
@@ -3713,7 +3949,10 @@ Be lenient on paraphrase and rounding; be strict on meaning. Return ONLY JSON: {
     const focus = { aspects: aspects.length, sources: aspects.filter((a) => aspHit([a], srcs.map((x) => x.text).join(" ").slice(0, 200000))).length, covered: aspects.filter((a) => aspHit([a], body2)).length };
     console.log(`sunum arastirma: konu ${topic.length} | sorgular ${queries.length} | alt basliklar ${aspects.length} | kaynak ${srcs.length} | odak ${focus.covered}/${focus.aspects} (kaynakta ${focus.sources}) | anlati ${JSON.stringify(anlati)} | kalite ${JSON.stringify(kalite)} | niyet ${niyet.talimat.length}/${niyet.profil ? Object.keys(niyet.profil).length : 0}`);
     engine.sayi = { istenen: nc, uretilen: slides.length, ...sayiIz }; fazBitir("son");
-    Object.assign(engine as any, { kayip, hedefli, surum: SUNUM_SURUM, motor, zaman: { ...faz, toplam: Date.now() - istekT0, butce: butceMs }, cagri, anlam: { saglayici: (meaning as any).atlandi ? null : genisBaglam ? "gemini" : gKey ? "groq" : "gemini", ...meaning } });      /* #85: ölçüm (yalnız sayı) */      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
+    /* #95-R4 B02-A: biletin üretim kaydı (düşen plan öğeleri + sunucunun döndürdüğü parçalar; belge yolunda belge parçaları) */
+    const ekK = { dusen: sayiIz.dusen.filter((x: any) => x.neden === "bos"), parca: (docText ? (kp.parca.get(1) || []).map((p: any) => ({ kid: 1, baslik: String((srcs[0] && srcs[0].title) || ""), metin: p.metin }))
+      : sources.flatMap((s: any) => (s.parca || []).map((p: any) => ({ kid: s.id, baslik: String(s.title || ""), metin: p.metin })))) };
+    Object.assign(engine as any, { ek: await ekBilet(gizli, u.user.id, Date.now(), ekK).catch(() => null), kayip, hedefli, surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor, zaman: { ...faz, toplam: Date.now() - istekT0, butce: butceMs }, cagri, anlam: { saglayici: (meaning as any).atlandi ? null : genisBaglam ? "gemini" : gKey ? "groq" : "gemini", ...meaning } });      /* #85: ölçüm (yalnız sayı) */      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
     return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [] } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });
   } catch (e) {
     console.error("sunum-research", String((e as Error)?.name || "hata").slice(0, 40));      /* #56: istisna metni/yığını (adres, içerik) günlüğe ve yanıta girmez */

@@ -1,0 +1,317 @@
+{
+ "_not": "#95-R2 §11 SENTETİK fixture: elle yazılmış sunucu yanıtı taklidi (belge); canlı başarı kanıtı değildir. Görseller düzenekte sentetik.",
+ "konu": "Makale incelemesi: uzaktan çalışmanın verimliliğe etkisi",
+ "dil": "tr",
+ "n": 12,
+ "not": "",
+ "sunucu": {
+  "title": "Uzaktan çalışma ve verimlilik: makale incelemesi",
+  "cover_image": {
+   "q": "Uzaktan çalışma ve verimlilik: makale incelemesi",
+   "entity": ""
+  },
+  "engine": {
+   "queries": 0,
+   "web": 1,
+   "wiki": 0,
+   "surum": 95
+  },
+  "sources": [
+   {
+    "id": 1,
+    "title": "Yerel belge: Uzaktan çalışmanın verimliliğe etkisi (örnek makale)",
+    "url": "belge://makale",
+    "site": "belge",
+    "date": "2025-03-01",
+    "apa": "belge. (2025). Yerel belge: Uzaktan çalışmanın verimliliğe etkisi (örnek makale). belge://makale",
+    "parca": [
+     {
+      "metin": "Çalışmaya 3 kamu kurumundan 412 çalışan katıldı ve veriler anket yoluyla toplandı.",
+      "yer": null
+     },
+     {
+      "metin": "Uzaktan çalışan grupta haftalık tamamlanan iş sayısı ortalama 23, ofiste çalışan grupta 21 olarak ölçüldü.",
+      "yer": null
+     },
+     {
+      "metin": "Katılımcıların %58’i uzaktan çalışmada iletişim gecikmesi yaşadığını belirtti.",
+      "yer": null
+     },
+     {
+      "metin": "Çalışma kesitsel olduğu için neden-sonuç ilişkisi kurulamaz.",
+      "yer": null
+     },
+     {
+      "metin": "Örneklem yalnız kamu kurumlarından oluştuğu için bulgular özel sektöre genellenemez.",
+      "yer": null
+     }
+    ]
+   }
+  ],
+  "slides": [
+   {
+    "title": "Araştırmanın sorusu",
+    "kind": "list",
+    "bullets": [
+     "Uzaktan çalışma, kamu çalışanlarının haftalık iş çıktısını nasıl etkiler? [1]",
+     "Veri: 3 kamu kurumundan 412 çalışan, anket [1]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Makale tek bir soruya odaklanıyor: uzaktan çalışma iş çıktısını değiştiriyor mu? Bunu üç kamu kurumundaki 412 çalışanın anket yanıtlarıyla inceliyor. Örneklemin kamuya sınırlı olduğunu baştan not edelim.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p1",
+     "amac": "context",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Yöntem",
+    "kind": "list",
+    "bullets": [
+     "Kesitsel anket tasarımı [1]",
+     "Ölçüt: haftalık tamamlanan iş sayısı [1]",
+     "Karşılaştırma: uzaktan ve ofiste çalışan gruplar [1]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Yazarlar tek zamanlı bir anket kullanıyor; bu yüzden aynı kişileri zaman içinde izlemiyorlar. Çıktı ölçütü haftalık tamamlanan iş sayısı. İki grup karşılaştırılıyor, rastgele atama yok.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p2",
+     "amac": "mechanism",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Temel bulgu",
+    "kind": "stat",
+    "bullets": [],
+    "stats": [
+     {
+      "value": "23",
+      "label": "uzaktan çalışan grupta haftalık tamamlanan iş (ortalama)",
+      "ok": true
+     },
+     {
+      "value": "21",
+      "label": "ofiste çalışan grupta haftalık tamamlanan iş (ortalama)",
+      "ok": true
+     }
+    ],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Uzaktan çalışan grupta ortalama 23, ofistekilerde 21 iş tamamlanmış. Fark iki iş; makale bunun istatistiksel anlamlılığını bu özette vermiyor. Bu yüzden farkı eğilim olarak okumalıyız.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "stat",
+    "rol": "content",
+    "plan": {
+     "id": "p3",
+     "amac": "evidence",
+     "istenen": "stat",
+     "tur": "stat",
+     "tasarim": "stat"
+    }
+   },
+   {
+    "title": "İletişim sorunu",
+    "kind": "list",
+    "bullets": [
+     "Katılımcıların %58’i iletişim gecikmesi yaşadığını belirtti [1]",
+     "Çıktı artışı ile iletişim maliyeti birlikte değerlendirilmeli"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Katılımcıların yarıdan fazlası iletişimde gecikme yaşadığını söylüyor. Bu, iş sayısındaki küçük artışın bedelini gösterebilir. İki bulgu birlikte okunmadan uzaktan çalışma lehine kesin sonuç çıkmaz.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p4",
+     "amac": "evidence",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Bulguların karşılaştırması",
+    "kind": "table",
+    "bullets": [],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Tablo iki grubu aynı ölçütlerle yan yana koyuyor. İletişim gecikmesi oranı grup ayrımı olmadan bütün katılımcılar için verilmiş; bu yüzden ofis sütununda değer yok, sıfır değil.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "table",
+    "rol": "content",
+    "plan": {
+     "id": "p5",
+     "amac": "comparison",
+     "istenen": "table",
+     "tur": "table",
+     "tasarim": "table"
+    },
+    "table": {
+     "headers": [
+      "Ölçüt",
+      "Uzaktan",
+      "Ofis"
+     ],
+     "rows": [
+      [
+       "Haftalık iş (ort.)",
+       "23",
+       "21"
+      ],
+      [
+       "İletişim gecikmesi bildirimi",
+       "%58 (tüm katılımcılar)",
+       "—"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Sınırlılıklar",
+    "kind": "list",
+    "bullets": [
+     "Kesitsel tasarım neden-sonuç kurmaya izin vermez [1]",
+     "Örneklem yalnız kamu kurumları; özel sektöre genellenemez [1]",
+     "Öz bildirime dayalı ölçüm"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Makalenin kendi belirttiği iki sınırlılık var: kesitsel tasarım ve kamuya sınırlı örneklem. Buna öz bildirim yanlılığını ekleyebiliriz. Bu sınırlar bulgunun gücünü belirliyor.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p6",
+     "amac": "critique",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Tartışma",
+    "kind": "list",
+    "bullets": [
+     "Küçük çıktı farkı iletişim maliyetiyle dengelenebilir [1]",
+     "Boylamsal çalışma neden-sonuç için gerekli [1]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Bulgular uzaktan çalışmanın çıktıyı biraz artırabileceğini ama iletişimi zorlaştırdığını düşündürüyor. Kesin hüküm için aynı kişileri zaman içinde izleyen bir çalışma gerekir.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p7",
+     "amac": "critique",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   },
+   {
+    "title": "Sonuç",
+    "kind": "list",
+    "bullets": [
+     "Uzaktan çalışan grupta iş çıktısı biraz daha yüksek (23’e 21) [1]",
+     "İletişim gecikmesi yaygın (%58) [1]",
+     "Sonuçlar kamuya ve kesitsel veriye sınırlı [1]"
+    ],
+    "stats": [],
+    "heads": [],
+    "split": 0,
+    "src": [
+     1
+    ],
+    "warn": [],
+    "notes": "Makale, uzaktan çalışmanın çıktıyı az da olsa artırdığını, ama iletişimde belirgin sorun yarattığını gösteriyor. Bu sonuçları kamu kurumları ve tek zamanlı veriyle sınırlı tutmalıyız.",
+    "image": {
+     "q": "",
+     "entity": ""
+    },
+    "tasarim": "list",
+    "rol": "content",
+    "plan": {
+     "id": "p8",
+     "amac": "takeaway",
+     "istenen": "list",
+     "tur": "list",
+     "tasarim": "list"
+    }
+   }
+  ]
+ },
+ "beklenen": {
+  "asetat": 12,
+  "icerik": 8
+ }
+}

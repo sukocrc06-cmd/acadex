@@ -55,7 +55,7 @@ test('A2 temkin eki sayımı: eki düşüren öneri reddedilir (onEkSay), ek yal
 test('A3 sözleşme: fotoğraf yerleşimi sistem adımı; otomatik onarım bekleyen görsel işini bekler; metin işleri yeni uyarıda geri; özet bilgi notunu ayırır', () => {
   assert.ok(INK.includes("if (!geri) { push(); geri = true; if (typeof imSistem === 'function') imSistem(deck); }"));
   assert.ok(/fqIsVar\(d\) && Date\.now\(\) - t0 < IM_BEKLE_MAX/.test(INK));
-  assert.ok(/var IM_NOT_IS = \{ notbos: 1, notkoc: 1, not: 1, model: 1, kisa: 1, atifduz: 1, gorref: 1, atif: 1 \};/.test(INK));
+  assert.ok(/var IM_NOT_IS = \{ notbos: 1, notkoc: 1, not: 1, model: 1, kisa: 1, atifduz: 1, gorref: 1, atif: 1, akduz: 1 \};/.test(INK));
   assert.ok(INK.includes("z.severity !== 'info'"), 'yalnız bilgi düzeyi yeni bulgu sayılmaz');
   assert.ok(INK.includes('data-bilgi="') && INK.includes("'{#} bilgi notu (isteğe bağlı)'"), 'özet: bilgi notu ayrı, EN karşılığı var');
   assert.ok(INK.includes("'{#} kısmen iyileşti, sorun sürüyor'"), 'kısmi ayrı sayılır');
@@ -122,7 +122,9 @@ const kos = (F, CEV, ink, ek) => new Promise((res, rej) => {
   var F = ${JSON.stringify(F)}, CEV = ${JSON.stringify(CEV)}, GID = []; var Qp = function (s) { return d.querySelector('[data-plotdlg] ' + s); };
   var foto = function (i, k, q) { return { id: 'f' + i + k, alt: q + ' photo ' + k, w: 1200, h: 800, thumb: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', large: 'https://img.test/' + i + '-' + k + '.jpg', photographer: 'T', page: 'https://commons.wikimedia.org/wiki/File:' + i + '-' + k, source: 'Wikimedia Commons', source_url: 'https://commons.wikimedia.org', license: 'CC BY', license_url: '', title: q, skor: 0.8 - k * 0.1, i: i }; };
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {};
-    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { r({ data: JSON.parse(JSON.stringify(F.sunucu)), error: null }); }, 300); });
+    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu));
+      /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Bu taklit toplu_onar bileti sınamaz. */
+      sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar') { GID.push(b); var y = null; b.isler.forEach(function (j, i) { var k = j.kod + '|' + j.hedefler[0].hash; if (CEV[k]) { y = y || { v: 1, durum: 'tamam', saglayici: 'gemini', oneriler: [] }; var o = JSON.parse(JSON.stringify(CEV[k])); o.i = i; if (o.oneri) o.oneri.targets.forEach(function (t) { t.element_id = j.hedefler[0].element_id; }); y.oneriler.push(o); } });
       return Promise.resolve({ data: y || { v: 1, durum: 'hata', oneriler: [] }, error: null }); }

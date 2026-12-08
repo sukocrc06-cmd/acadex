@@ -194,13 +194,17 @@ test('P12 Sunucu bağlantısı: plan/plan_sonuc eylemleri, kesici yalnız okunur
   /* #74-R2 (R2-07): #72'den beri service role anahtarı YALNIZ "devam" paketinin HMAC malzemesi (CLAUDE.md #72). Niyet aynı kalır:
      ayrıcalıklı istemci yok, anahtar başka hiçbir yerde okunmaz, yalnız devamPaket/devamCoz'a gider. */
   const kod = sr.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-  assert.deepEqual(kod.match(/[^\n]*SERVICE_ROLE[^\n]*/g).map((l) => l.trim().startsWith('const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(')), [true], 'service-role anahtarı eklendi');
+  /* #95-R3 §7: ek çağrı bileti (ekBilet/ekCoz) aynı yöntemle (HMAC, ayrı ön ek) aynı malzemeyi kullanır; asetat_uret anahtarı yalnız ekCoz'a verir */
+  assert.deepEqual(kod.match(/[^\n]*SERVICE_ROLE[^\n]*/g).map((l) => l.trim().startsWith('const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(') || l.trim().startsWith('const bl = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());')
+    || l.trim().startsWith('const b = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());')), [true, true, true], 'service-role anahtarı eklendi');      /* #95-R4 B02-B: toplu_onar oto/biletli istek aynı bilet çözümü */
   assert.deepEqual((kod.match(/createClient\([^\n]*/g) || []).map((l) => /SUPABASE_ANON_KEY[^\n]*Authorization: auth/.test(l)), [true], 'ayrıcalıklı (service-role) istemci kuruluyor');
   const dA = kod.indexOf('const devamAnahtar = async'), dZ = kod.indexOf('\n}\n', kod.indexOf('async function devamCoz('));
   assert.ok(dA > 0 && dZ > dA, 'devam paketi işlevleri bulunamadı');
-  const disi = kod.slice(0, dA) + kod.slice(dZ);      /* devamAnahtar/devamPaket/devamCoz gövdeleri dışı */
+  const eA = kod.indexOf('const ekAnahtar = async'), eZ = kod.indexOf('\n}\n', kod.indexOf('async function ekCoz('));
+  assert.ok(eA > 0 && eZ > eA, 'ek bilet işlevleri bulunamadı');
+  const disi = eA > dZ ? kod.slice(0, dA) + kod.slice(dZ, eA) + kod.slice(eZ) : kod.slice(0, eA) + kod.slice(eZ, dA) + kod.slice(dZ);      /* devamAnahtar/devamPaket/devamCoz ve ekAnahtar/ekBilet/ekCoz gövdeleri dışı */
   /* izinli geçişler tek tek düşülür (satır değil geçiş düzeyinde: aynı satıra eklenen kullanım da yakalanır) */
-  const kalan = disi.replace(/const gizli = Deno\.env\.get\("SUPABASE_SERVICE_ROLE_KEY"\)/g, '').replace(/devam(Coz|Paket)\(gizli, /g, '');
+  const kalan = disi.replace(/const gizli = Deno\.env\.get\("SUPABASE_SERVICE_ROLE_KEY"\)/g, '').replace(/devam(Coz|Paket)\(gizli, /g, '').replace(/ekBilet\(gizli, /g, '');
   assert.deepEqual(kalan.match(/[^\n]{0,40}\bgizli\b[^\n]{0,20}/g) || [], [], 'gizli anahtar devam paketi dışında kullanılıyor'); assert.ok(!/site_settings"\)\.(upsert|update|insert)/.test(sr), 'kesici yazılıyor');
   assert.match(sr, /if \(r\.log\) console\.log\(JSON\.stringify\(r\.log\)\);/); assert.match(sr, /const s = planSonucTemizle\(body\); if \(!s\) return J\(\{ error: "gecersiz" \}, 400\);/);
   ['if (action === "illustrate")', 'if (action === "fill")', 'if (action === "notes")', '// ---------------- araştırma ----------------'].forEach((x) => assert.ok(sr.includes(x)));

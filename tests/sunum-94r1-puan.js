@@ -64,10 +64,14 @@ test('P4 geç gelen eski yanıt: aynı destede bekleyen varken ikinci ölçüm b
   /* deste değişti (başka deste açıldı): yanıt yazılmaz */
   const K2 = kur(ink), a = deste(), b = deste(); b.id = 'baska'; K2.set(a); K2.kaliteOlc(a); K2.set(b); K2.Y.istek[0].coz({ quality: { score: 70, pass: false, issues: [] } }); await bekle(); await bekle();
   assert.equal(a.quality, undefined); assert.equal(b.quality, undefined); assert.equal(K2.Y.kayit, 0);
-  /* mutasyon: bekçi kalkarsa iki istek; yeni yanıt önce, eski sonra gelir → eski puan yazılır */
-  const M = kur(degis(ink, '    if (kaliteBusy === d) return;\n    var sl = arr(d.slides)', '    var sl = arr(d.slides)')), m = deste(); M.set(m); M.kaliteOlc(m); m.slides[1].els[1].text = 'Şirketin payı 15% [2]\nRakip payı düştü'; M.kaliteOlc(m);
-  assert.equal(M.Y.istek.length, 2); M.Y.istek[1].coz({ quality: { score: 90, pass: true, issues: [] } }); await bekle(); await bekle(); M.Y.istek[0].coz({ quality: { score: 60, pass: false, issues: [] } }); await bekle(); await bekle();
-  assert.equal(m.quality.score, 60, 'mutasyon: eski yanıt yeni puanın üstüne yazıldı (test ısırıyor)');
+  /* mutasyon: bekçi kalkarsa iki istek; yeni yanıt önce, eski sonra gelir. #95-R1 §9: ikinci savunma (geç yanıt güncel taze puanı ezmez) tek başına
+     korur (90 kalır); İKİ bekçi de kalkarsa eski puan yazılır (test ısırıyor) */
+  const GEC = '        if (typeof kaliteArsivle === \'function\' && kaliteTaze(d) && d.qualityKey !== k1) { paintKalite(); return; }';
+  const oyna = async (src) => { const M = kur(src), m = deste(); M.set(m); M.kaliteOlc(m); m.slides[1].els[1].text = 'Şirketin payı 15% [2]\nRakip payı düştü'; M.kaliteOlc(m);
+    assert.equal(M.Y.istek.length, 2); M.Y.istek[1].coz({ quality: { score: 90, pass: true, issues: [] } }); await bekle(); await bekle(); M.Y.istek[0].coz({ quality: { score: 60, pass: false, issues: [] } }); await bekle(); await bekle(); return m; };
+  const tek = degis(ink, '    if (kaliteBusy === d) return;\n    var sl = arr(d.slides)', '    var sl = arr(d.slides)');
+  assert.equal((await oyna(tek)).quality.score, 90, 'yalnız eski bekçi kalkınca geç yanıt bekçisi korur');
+  assert.equal((await oyna(degis(tek, GEC, ''))).quality.score, 60, 'mutasyon: iki bekçi de kalkınca eski yanıt yeni puanın üstüne yazıldı (test ısırıyor)');
 });
 test('P5 + P6 açılış: puan izi olmayan kayıt bayat açılır (#94-R1); izi tutan kayıt taze, tutmayan bayat; mutasyon (izsiz satır kalkar) izsiz kayıt taze görünür', () => {
   const K = kur(ink), q = { score: 88, pass: true, issues: [] };

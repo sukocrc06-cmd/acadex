@@ -204,8 +204,8 @@ test('A02b / A07 mevcut kaynak: sayı başka bir iddia için geçen kaynağa at�
   assert.ok(!secenek(F).P.some((p) => p.secenek === 'atifdz'), 'atıf önerisi yok');
   F = kur({ deck: ppvDeste(PPV_DOGRU) }); let mk = F.onMevcutKanit(F.deck, PPV, F.kyKayit(F.deck)); assert.ok(mk && mk.no === '[1]' && mk.adet === 1 && mk.tek === true, JSON.stringify(mk));
   const a = secenek(F).P.filter((p) => p.secenek === 'atifdz')[0]; assert.ok(a && a.tekKaynak === 1, 'tek ve tam örtüşen kaynak: onaysız aday'); assert.equal(a.hedefler[0].replacement_text.split('\n')[1], PPV + ' [1]', 'atıf eklenir, metin aynı');
-  F = kur({ deck: ppvDeste(PPV_DOGRU, 'PPV is 77% in SARS-CoV-2 city screening, a review notes.') }); mk = F.onMevcutKanit(F.deck, PPV, F.kyKayit(F.deck)); assert.ok(mk && mk.adet === 2 && mk.tek === false, 'iki aday: ' + JSON.stringify(mk));
-  assert.equal(secenek(F).P.filter((p) => p.secenek === 'atifdz')[0].tekKaynak, 0, 'iki aday onay ister');
+  F = kur({ deck: ppvDeste(PPV_DOGRU, 'PPV is 77% in SARS-CoV-2 city screening, a review notes.') }); mk = F.onMevcutKanit(F.deck, PPV, F.kyKayit(F.deck)); assert.ok(mk && mk.adet === 2 && mk.tek === true, 'iki TAM aday: ' + JSON.stringify(mk));      /* #95-R1 §5 (bilinçli sözleşme değişikliği): iki kaynak da satırı tam destekliyorsa onay gerekmez */
+  assert.equal(secenek(F).P.filter((p) => p.secenek === 'atifdz')[0].tekKaynak, 1, 'iki tam aday onaysız');
   /* kısmi örtüşme (#88-T düzeneği): "kişidir" kökü parçada yok → destek var ama tam değil → onay */
   const N = 'Türkiye nüfusu 2023 yılında 85,3 milyon kişidir [2]'; const d = uyar(deste(['Göç hareketleri bölgeler arasında farklılaşıyor.', N], [kay('https://www.tuik.gov.tr/a', ['Türkiye nüfusu 2023 yılında 85,3 milyon kişi oldu.']), kay('https://www.haber.com/b', ['Göç hareketleri bölgeler arasında farklılaşıyor.'])]), [N]);
   F = kur({ deck: d }); mk = F.onMevcutKanit(F.deck, N, F.kyKayit(F.deck)); assert.ok(mk && mk.adet === 1 && mk.tek === false, 'kısmi örtüşme otomatik değil: ' + JSON.stringify(mk));
@@ -221,14 +221,14 @@ test('A07 yanlış atıf → doğru mevcut kaynak: atıf çıplak sayı eşleşm
   const e = F.deck.slides[1].els[1], t0 = e.text; e.text = F.imAtifDuzMetin(e.text, is.fx); assert.equal(e.text.split('\n')[1], 'PPV is 77% in SARS-CoV-2 city screening [1]'); F.imAtifSonra(F.deck, e, t0, is.fx);
   assert.equal(e.warn, null, 'destekleyen kaynağa atıflı satırın uyarısı kalkar'); assert.deepEqual(bulgular(F, 'UNVERIFIED_NUMBERS'), []);
   assert.deepEqual(sayilar(e.text), sayilar(t0), 'sayı eklenmedi/değişmedi');
-  F = kur({ deck: ppvDeste(PPV_DOGRU, 'PPV is 77% in SARS-CoV-2 city screening, a review notes.') }); is = F.imAtifDuz(F.deck, CM(['1', '3'])); assert.ok(is && is.onay === 1, 'iki aday onay ister'); assert.deepEqual(is.fx.ekle, ['1', '3']);
+  F = kur({ deck: ppvDeste(PPV_DOGRU, 'PPV is 77% in SARS-CoV-2 city screening, a review notes.') }); is = F.imAtifDuz(F.deck, CM(['1', '3'])); assert.ok(is && is.onay === 0, '#95-R1 §5: iki tam aday onaysız'); assert.deepEqual(is.fx.ekle, ['1', '3']);
   F = kur({ deck: ppvDeste(PPV_BASKA, PPV_DOGRU) }); is = F.imAtifDuz(F.deck, CM(['1', '3'])); assert.ok(is && is.onay === 0, JSON.stringify(is)); assert.deepEqual(is.fx.ekle, ['3'], 'yalnız destekleyen kaynak hedef olur');
   /* desteklemeyen hedefe taşınmış satır (yalnız elle kurulabilir) uyarısını YENİ metinle taşır, düşürmez */
   F = kur({ deck: ppvDeste(PPV_BASKA) }); const e2 = F.deck.slides[1].els[1], t2 = e2.text, fx = { sat: PPV, cik: ['2'], ekle: ['1'] }; e2.text = F.imAtifDuzMetin(e2.text, fx); F.imAtifSonra(F.deck, e2, t2, fx);
   assert.deepEqual(e2.warn, ['PPV is 77% in SARS-CoV-2 city screening [1]'], 'uyarı yeni satırda'); assert.equal(bulgular(F, 'UNVERIFIED_NUMBERS').length, 1);
 });
 test('A07-M mutasyon: destek koşulu kaldırılırsa atıf çıplak sayı eşleşmesiyle taşınır (A07 yakalar)', () => {
-  const m = ink.replace("var ok = arr(fx.ekle).filter(function (n) { var sid = sidOf(n), kd = sid && m ? onKaynakDestek(m, sid, reg) : null; if (kd && kd.tam) tam++; return !!kd; });", () => 'var ok = arr(fx.ekle).slice();'); assert.notEqual(m, ink, 'mutasyon uygulanmadı');
+  const m = ink.replace("var tm = [], ok = arr(fx.ekle).filter(function (n) { var sid = sidOf(n), kd = sid && m ? onKaynakDestek(m, sid, reg) : null; if (kd && kd.tam) { tam++; tm.push(n); } return !!kd; });", () => 'var tm = [], ok = arr(fx.ekle).slice();'); assert.notEqual(m, ink, 'mutasyon uygulanmadı');
   const atf = cut(m, '  var yaNums = function', '  var yaAtiflar = function') + cut(m, '  var imAtifDuzMetin = function', '  var imDevamDene = function');
   const fab = new Function(...FAB_ARG, KS + KB + IB + K52 + B53 + QA + BVS + STUB + atf + ';return { imAtifDuz: imAtifDuz, kyKayit: kyKayit, get deck() { return deck; } };');
   const F = kur({ deck: ppvDeste(PPV_BASKA), fab }); assert.ok(F.imAtifDuz(F.deck, CM(['1'])), 'eski davranış: çıplak sayı eşleşmesi iş üretir');
@@ -236,7 +236,7 @@ test('A07-M mutasyon: destek koşulu kaldırılırsa atıf çıplak sayı eşle�
 
 /* ====================================================================== A06 / C06 / C09 / A08: KANITSIZ SAYI ====================================================================== */
 const OTO = 'Kentte 2023 yılında 412 yeni otobüs hizmete girdi [1]', AG2 = 'Toplu taşıma ağı kent merkezini çevre ilçelere bağlıyor.', OTO_SIZ = 'Kentte 2023 yılında yeni otobüsler hizmete girdi [1]';
-const otoDeste = (o) => { o = o || {}; const ks = [kay('https://a.org/1', ['Belediye toplu taşıma filosunu yeniliyor ve yeni otobüsler hizmete giriyor.']), kay('https://b.org/2', ['Metro hattı 2023 yılında 18 kilometre uzadı.'])];
+const otoDeste = (o) => { o = o || {}; const ks = [kay('https://a.org/1', ['Belediye toplu taşıma filosunu yeniliyor ve yeni otobüsler hizmete giriyor.']), kay('https://b.org/2', [o.ikinci || 'Metro hattı 2023 yılında 18 kilometre uzadı.'])];
   const d = uyar(deste(o.satirlar || [OTO, AG2], ks, { bag: [1] }), o.warn || [o.satirlar ? o.satirlar[0] : OTO]); if (o.butunluk) d.butunluk = o.butunluk; if (o.vaat) d.slides[1].vaat = o.vaat; return d; };
 const cikarSil = (t) => t.replace(' 412 yeni otobüs', ' yeni otobüsler');
 const modelKos = async (model, o) => { const F = hazir(otoDeste(o), model); const T = F.onHedef(bulgular(F, 'UNVERIFIED_NUMBERS')[0], F.deck); const r = await F.onModel(T, F.deck); return { F, T, r }; };
@@ -267,7 +267,29 @@ test('C06 çıkarılamayan sayılar: kullanıcının verdiği değer, kullanıc�
   assert.equal(x.F.onSayiCikar(x.T, x.F.deck), null, 'değer bir kaynak parçasında geçiyor: çıkarılmaz (yanlış atıf olabilir, kanıtsız değil)'); assert.notEqual(x.r.durum, 'tamam');
   x = await modelKos((g) => yanit(g, 'wording_only', (t) => t.replace('2023 yılında 412 yeni otobüs', 'yeni otobüsler'))); assert.notEqual(x.r.durum, 'tamam', 'yıl çıkarılabilir sayı değil');
   const IKI = 'Hat uzunluğu 96 kilometreye ulaştı.'; x = await modelKos((g) => yanit(g, 'wording_only', (t) => cikarSil(t).replace('96 kilometreye', 'onlarca kilometreye')), { satirlar: [OTO, IKI], warn: [OTO] });
-  assert.deepEqual(x.F.onSayiCikar(x.T, x.F.deck).ham, ['412'], 'uyarısız satırın sayısı listede yok'); assert.notEqual(x.r.durum, 'tamam', 'uyarısız satırdaki sayı düşemez');
+  assert.deepEqual(x.F.onSayiCikar(x.T, x.F.deck).ham, ['412'], 'uyarısız satırın sayısı listede yok'); /* #95-R1 §4 (bilinçli sözleşme değişikliği): hedefli istek — uyarısız satır modele HİÇ gitmez; model onu değiştiremez, birleşen öğede birebir kalır */
+  assert.equal(x.F.fn.g[0].hedefler[0].metin, OTO, 'modele yalnız hedef satır gider'); assert.equal(x.r.durum, 'tamam', JSON.stringify(x.r)); assert.equal(x.r.P.hedefler[0].replacement_text, OTO_SIZ + '\n' + IKI, 'uyarısız satır (96 km) birebir kaldı');
+  /* #95 D (O-R04): aynı çıplak değer atıf yapılmayan, KONUSU BAŞKA bir parçada geçiyor → kanıt sayılmaz, sayı çıkarılabilir kalır */
+  x = await modelKos((g) => yanit(g, 'wording_only', cikarSil), { ikinci: 'Şehir stadyumu 412 kişilik yeni tribünü sezon açılışında kullanıma açtı.' });
+  assert.deepEqual(x.F.onSayiCikar(x.T, x.F.deck).ham, ['412'], 'ilgisiz parçadaki çıplak 412 kanıt değil'); assert.equal(x.r.durum, 'tamam', JSON.stringify(x.r));
+  /* #95-R1 §4: konu örtüşmesi değerin cümlesinde ölçülür; parçanın başka cümlesi satırın konusunu taşısa da başka ölçünün sayısı korunmaz */
+  x = await modelKos((g) => yanit(g, 'wording_only', cikarSil), { ikinci: 'Kentte yeni otobüs hatları 2023 yılında hizmete girdi. Şehir stadyumu 412 kişilik yeni tribünü açtı.' });
+  assert.deepEqual(x.F.onSayiCikar(x.T, x.F.deck).ham, ['412'], 'aynı parçadaki başka ölçü (tribün) korunmaz');
+  /* aynı konu, başka dönem: 2019 değeri 2023 iddiasının kanıtı değil */
+  x = await modelKos((g) => yanit(g, 'wording_only', cikarSil), { ikinci: 'Kentte 2019 yılında 412 yeni otobüs hizmete girdi.' });
+  assert.deepEqual(x.F.onSayiCikar(x.T, x.F.deck).ham, ['412'], 'başka yılın değeri korunmaz');
+  /* karşı örnek (#93 C06 sözleşmesi): aynı konu, aynı yıl → korunur */
+  x = await modelKos((g) => yanit(g, 'wording_only', cikarSil), { ikinci: 'Kentte 2023 yılında 412 yeni otobüs hizmete girdi.' });
+  assert.equal(x.F.onSayiCikar(x.T, x.F.deck), null, 'aynı konu ve yıl: yanlış atıf olabilir, kanıtsız değil');
+});
+test('R1-H1 (#95-R1 §4) hedefli onarım: üç maddeli öğede ortadaki uyarılı satır; istekte yalnız o satır + onun karması; yanıt öğeye birleşir, iki komşu birebir; model eski usulle bütün öğeyi döndürürse satırlar ÇİFTLENMEZ ve bekçi tam metni sınar', async () => {
+  let x = await modelKos((g) => yanit(g, 'wording_only', cikarSil), { satirlar: [AG2, OTO, 'Hat uzunluğu 96 kilometreye ulaştı.'], warn: [OTO] });
+  const h = x.F.fn.g[0].hedefler[0]; assert.equal(h.metin, OTO); assert.equal(h.hash, x.F.kyHash(OTO), 'karma gönderilen metnin (eski sunucu sözleşmesi)');
+  assert.equal(x.r.durum, 'tamam', JSON.stringify(x.r)); assert.deepEqual(x.r.P.hedefSatir, [1, 1]); assert.equal(x.r.P.hedefler[0].replacement_text, [AG2, OTO_SIZ, 'Hat uzunluğu 96 kilometreye ulaştı.'].join('\n'));
+  assert.equal(x.r.P.hedefler[0].expected_text_hash, x.F.kyHash(x.F.deck.slides[1].els[1].text), 'tazelik öğenin tamamıyla');
+  const tum = [AG2, OTO_SIZ, 'Hat uzunluğu 96 kilometreye ulaştı.'].join('\n');
+  x = await modelKos((g) => yanit(g, 'wording_only', () => tum), { satirlar: [AG2, OTO, 'Hat uzunluğu 96 kilometreye ulaştı.'], warn: [OTO] });
+  if (x.r.P) assert.equal(x.r.P.hedefler[0].replacement_text, tum, 'bütün öğe döndüyse birleştirilmez (çift satır yok)'); else assert.notEqual(x.r.durum, 'tamam');
 });
 const BOZUK = [['temkin etiketi', (t) => t.replace(' [1]', ' (kaynaklarla doğrulanmadı) [1]'), 'etkisiz', 'etkisiz'], ['yaklaşık', (t) => t.replace('412', 'yaklaşık 412'), 'etkisiz', 'etkisiz'], ['sayı değişti', (t) => t.replace('412', '400'), 'sayi', 'sayi'],
   ['yıl da silindi', (t) => t.replace('2023 yılında 412 yeni otobüs', 'yeni otobüsler'), 'sayi', 'sayi'], ['başka satır değişti', (t) => cikarSil(t).replace('çevre ilçelere', 'ilçelere'), null, 'sayi'],
@@ -276,7 +298,10 @@ test('C09 / A08 güvenlik denetiminden geçmeyen öneri UYGULANMAZ: temkin etike
   const iyi = await modelKos((g) => yanit(g, 'wording_only', cikarSil)); assert.equal(iyi.r.durum, 'tamam');
   for (const [ad, yap, srvKod, istKod] of BOZUK) {
     const { F, T, r } = await modelKos((g) => yanit(g, 'wording_only', yap)), once = JSON.stringify(F.deck);
-    assert.notEqual(r.durum, 'tamam', ad + ': ' + JSON.stringify(r)); assert.ok(!r.P, ad);
+    if (ad === 'başka satır değişti') {      /* #95-R1 §4: komşu satır modele gitmez → model değiştiremez; öneri yalnız hedef satırı değiştirir (komşu birebir) */
+      assert.equal(r.durum, 'tamam', JSON.stringify(r)); assert.deepEqual(r.P.hedefSatir, [0, 0]); assert.equal(r.P.hedefler[0].replacement_text, OTO_SIZ + '\n' + AG2);
+      assert.equal(F.fn.g[0].hedefler[0].metin, OTO, 'gönderilen metin yalnız hedef satır'); assert.ok(!JSON.stringify(F.fn.g[0]).includes('çevre ilçelere'), 'komşu satır istekte yok');
+    } else { assert.notEqual(r.durum, 'tamam', ad + ': ' + JSON.stringify(r)); assert.ok(!r.P, ad); }
     const tm = F.S.onIstekTemizle(F.fn.g[0]), g = JSON.parse(F.groq.govde[0].messages[1].content), sv = F.S.onDogrula(tm, yanit(g, 'wording_only', yap));
     if (srvKod) assert.equal(sv.hata, srvKod, ad + ' (sunucu): ' + JSON.stringify(sv)); else assert.ok(sv.oneri, ad + ': sunucu satır eşlemesini bilmez, istemci yakalar');
     const P2 = Object.assign({}, iyi.r.P, { hedefler: [Object.assign({}, iyi.r.P.hedefler[0], { replacement_text: yap(F.deck.slides[1].els[1].text) })] }); delete P2.sayiCikan;
@@ -296,7 +321,7 @@ test('A06c hiçbir yol yoksa bulgu kalır: model "kanıt yetersiz" derse deste d
   assert.equal(JSON.stringify(F.deck.kaynaklar), JSON.stringify(otoDeste().kaynaklar), 'kaynak kaydına ekleme yok');
 });
 test('A08-M mutasyon: "destekleniyor" koşulu kaldırılırsa kanıtsız satıra atıf önerilir (A06c/A02b yakalar)', () => {
-  const b = degis(B53, [["var kr = idKarar(m, { parcalar: P }); if (kr.durum !== 'supported') return null;", 'var kr = { kullanilan: P };']]);
+  const b = degis(B53, [["var kr = idKarar(m, { parcalar: P }); if (kr.durum !== 'supported') { var da = onDilAsiri(m, P); return da ? { kanit: da, tam: false, dil: 1 } : null; }", 'var kr = { kullanilan: P };']]);
   const F = kur({ deck: ppvDeste(PPV_BASKA), fab: fabKur({ b53: b }) }); assert.ok(secenek(F).P.some((p) => p.secenek === 'atifdz'), 'eski/bozuk davranış: çıplak sayı atıf önerir');
 });
 
@@ -496,11 +521,13 @@ else {
     assert.equal(r.dokunuldu, false, 'kullanıcı araya girdiyse geç adım dokunmaz'); assert.deepEqual(r.txtDok, r.txt0);
     assert.match(r.html, /data-im-oto/, 'yapılan iş panelde görünür'); assert.ok(r.html.includes('atıf satırı destekleyen kaynağa düzeltildi'), 'sonuç iletisi');
   });
-  test('C-A07 yanlış atıf → doğru mevcut kaynak: tek destekleyen kaynak varsa atıf onaysız taşınır; iki kaynak destekliyorsa otomatik UYGULANMAZ (onaylı öneri olarak kalır)', async () => {
+  test('C-A07 yanlış atıf → doğru mevcut kaynak: tek destekleyen kaynak varsa atıf onaysız taşınır; iki kaynak TAM destekliyorsa da onaysız uygulanır (#95-R1 §5); kısmi destek onaylı kalır', async () => {
     const r = await cr(); assert.deepEqual(r.qa0.filter((x) => x.c === 'CITATION_MISMATCH').map((x) => [x.s, x.fix.cik, x.fix.ekle]), [[1, ['2'], ['1']]]);
     assert.equal(r.txt1[1].split('\n')[1], C_NUF + ' [1]', 'atıf doğru kaynağa taşındı'); assert.equal(r.txt1[1].split('\n')[2], 'Göç hareketleri bölgeler arasında farklılaşıyor [2]', 'öteki satırın atfı yerinde');
     assert.deepEqual(r.warn1[1], []); assert.deepEqual(kod(r.qa1, 'CITATION_MISMATCH'), []);
-    assert.deepEqual(r.plan.oto.filter((p) => p[2] === 4), [['yerel', 'UNVERIFIED_NUMBERS', 4, 1, 'atifdz']], 'iki aday: onay ister'); assert.equal(r.txt1[4], r.txt0[4], 'iki adaylı satıra otomatik dokunulmadı'); assert.deepEqual(r.warn1[4], [[C_MET]]);
+    /* #95-R1 §5 (bilinçli sözleşme değişikliği): iki kaynak da satırı TAM destekliyor → teslimden önce otomatik atıf (önce onay bekliyordu); yalnız o satır değişir */
+    assert.deepEqual(r.plan.oto.filter((p) => p[2] === 4), [['yerel', 'UNVERIFIED_NUMBERS', 4, 0, 'atifdz']], 'iki tam aday: onaysız'); const a0 = r.txt0[4].split('\n'), a1 = r.txt1[4].split('\n');
+    assert.equal(a1[1], a0[1] + ' [4]', 'atıf eklendi, metin aynı'); assert.deepEqual(a1.filter((l, i) => i !== 1), a0.filter((l, i) => i !== 1), 'komşu satırlar birebir'); assert.deepEqual(r.warn1[4], [], 'uyarı kalktı');
   });
   test('C-A08 kanıt yoksa hiçbir yol kaynak, sayı, adres ya da atıf eklemez: rakamı başka iddia için taşıyan kaynağa atıf yapılmaz; deste bayt bayt aynı, ağ yok, bulgu ve kapı durur', async () => {
     const r = await cr(); assert.deepEqual(kod(r.qaB, 'UNVERIFIED_NUMBERS'), [1]); assert.deepEqual(r.planB.filter((p) => !p[2]), [], 'onaysız iş yok: ' + JSON.stringify(r.planB));
@@ -522,10 +549,149 @@ else {
     assert.ok(/asetat<\/span> 6/.test(ifade[0]) && !/asetat<\/span> 6/.test(sayi[0]), 'sayısız satır sayı ailesine karışmaz');
   });
   test('C-A08-M mutasyon (gerçek uygulama): "aynı iddiayı destekliyor" koşulu kaldırılırsa rakamı başka iddia için taşıyan kaynağa atıf ÖNERİLİR (C-A08 yakalar); ikinci savunma (konu köklerinin tam örtüşmesi) otomatik uygulamayı yine durdurur', async () => {
-    const m = ink.replace("var kr = idKarar(m, { parcalar: P }); if (kr.durum !== 'supported') return null;", () => 'var kr = { kullanilan: P };'); assert.notEqual(m, ink, 'mutasyon uygulanmadı');
+    const m = ink.replace("var kr = idKarar(m, { parcalar: P }); if (kr.durum !== 'supported') { var da = onDilAsiri(m, P); return da ? { kanit: da, tam: false, dil: 1 } : null; }", () => 'var kr = { kullanilan: P };'); assert.notEqual(m, ink, 'mutasyon uygulanmadı');
     const r = await cKos(m, 'k93m'); if (r.hata) throw new Error(r.hata); assert.ok(r.planB.some((p) => p[0] === 'atifduz' || p[3] === 'atifdz'), 'bozuk davranış: çıplak sayı atıf önerir: ' + JSON.stringify(r.planB));
     assert.ok(r.planB.every((p) => p[2] === 1), 'kısmi örtüşme onaysız uygulanmaz'); assert.equal(r.sonraB, false); assert.equal(r.ayniB, true);
   });
 }
+
+/* ---------- #95-R1 §3: yapısal bağ ≠ anlamsal destek · Rönesans 1550 (TR satır ↔ EN parça) ---------- */
+const R_SAT = 'Vasari 1550 yılında Sanatçıların Hayatları eserini yayımladı [1, 2]', R_M = 'Vasari 1550 yılında Sanatçıların Hayatları eserini yayımladı';
+const R_KAY = () => [kay('https://www.a.com/1', ['Floransa, Rönesans sanatının merkeziydi.']), kay('https://www.b.com/2', ['Medici ailesi sanatçıları destekledi.']), kay('https://www.c.com/3', ['Leonardo 1503 yılında Mona Lisa üzerinde çalışmaya başladı.']),
+  kay('https://www.d.com/4', ['Giorgio Vasari published the Lives of the Most Excellent Painters, Sculptors, and Architects in 1550.']), kay('https://www.e.com/5', ['In 1550 Julius III was elected pope after a long conclave.'])];
+const R_CM = (ekle) => ({ id: 'CITATION_MISMATCH@2', code: 'CITATION_MISMATCH', severity: 'warning', slideIndex: 1, els: ['u1'], why: [], sources: ['content'], fix: { sat: R_SAT, cik: ['1', '2'], ekle } });
+test('R1-A3 Rönesans 1550: doğru pasaj ([4], İngilizce) varken atıf düzeltmesi önerilir (onaylı; dil aşırı eşlik anlamı kanıtlamaz); aynı yıl başka olay ([5] Julius III) reddedilir; aynı dilde tam destek önceki gibi onaysız', () => {
+  let F = kur({ deck: deste(['Rönesans sanatı İtalya kentlerinde gelişti.', R_SAT], R_KAY()) }); const reg = F.kyKayit(F.deck), sid = (n) => Object.keys(reg).filter((k) => reg[k].n === n)[0];
+  const d4 = F.onKaynakDestek(R_M, sid(4), reg); assert.ok(d4 && d4.tam === false && d4.dil === 1, JSON.stringify(d4));
+  assert.equal(F.onKaynakDestek(R_M, sid(5), reg), null, 'aynı yıl, başka özne: destek değil'); [1, 2, 3].forEach((n) => assert.equal(F.onKaynakDestek(R_M, sid(n), reg), null, 'ilgisiz kaynak ' + n));
+  let is = F.imAtifDuz(F.deck, R_CM(['4'])); assert.ok(is && is.onay === 1, JSON.stringify(is)); assert.deepEqual(is.fx.ekle, ['4']);
+  assert.equal(F.imAtifDuz(F.deck, R_CM(['5'])), null, 'yanlış olaya bağlanmaz: iş yok'); is = F.imAtifDuz(F.deck, R_CM(['4', '5'])); assert.deepEqual(is && is.fx.ekle, ['4'], 'yalnız destekleyen kaynak hedef');
+  /* aynı dil (bekçi aynı): tam destek onaysız */
+  const ks = R_KAY(); ks[3] = kay('https://www.d.com/4', ['Giorgio Vasari 1550 yılında Sanatçıların Hayatları adlı eserini yayımladı.']);
+  F = kur({ deck: deste(['Rönesans sanatı İtalya kentlerinde gelişti.', R_SAT], ks) }); is = F.imAtifDuz(F.deck, R_CM(['4'])); assert.ok(is && is.onay === 0, JSON.stringify(is));
+  /* aynı dilde ilgisiz parça dil aşırı yola GİRMEZ (gevşeme yok) */
+  const ks2 = R_KAY(); ks2[3] = kay('https://www.d.com/4', ['Vasari 1550 yılında Roma’ya taşındı ve kilise için fresk yaptı.']);
+  F = kur({ deck: deste(['Rönesans sanatı İtalya kentlerinde gelişti.', R_SAT], ks2) }); const r2 = F.kyKayit(F.deck); assert.equal(F.onKaynakDestek(R_M, Object.keys(r2).filter((k) => r2[k].n === 4)[0], r2), null, 'aynı dil: idKarar karar verir');
+});
+test('R2-S3 dil aşırı aday altı ayrım: doğru olay → onaylı aday (asla tam/SUPPORTED); aynı kişi+yıl başka olay, aynı sayı başka ölçü, olumsuzluk, eksik sayı → aday değil; tanınmayan ilişki → yine yalnız onaylı (tam değil)', () => {
+  const tek = (m, en) => { const F = kur({ deck: deste(['Rönesans sanatı İtalya kentlerinde gelişti.', m + ' [1]'], [kay('https://www.d.com/4', [en])]) }); const reg = F.kyKayit(F.deck), sid = Object.keys(reg)[0];
+    return { d: F.onKaynakDestek(m, sid, reg), k: F.idKarar(m, { parcalar: reg[sid].parca.map((p) => ({ sid, pid: p.pid, metin: p.metin })) }).durum }; };
+  let r = tek(R_M, 'Giorgio Vasari published the Lives of the Most Excellent Painters, Sculptors, and Architects in 1550.'); assert.ok(r.d && r.d.tam === false && r.d.dil === 1, '1 doğru olay: onaylı aday'); assert.notEqual(r.k, 'supported');
+  assert.equal(tek(R_M, 'In 1550 Giorgio Vasari moved to Rome to work for the new pope.').d, null, '2 aynı kişi + yıl, başka olay (taşındı ≠ yayımladı)');
+  assert.equal(tek('Floransa 1550 yılında 60 bin kişilik bir kentti', 'In 1550 Florence spent 60% of its public budget on art.').d, null, '3 aynı sayı, başka ölçü (bin kişi ≠ %)');
+  assert.equal(tek('Vasari 1550 yılında Sanatçıların Hayatları eserini yayımlamadı', 'Giorgio Vasari published the Lives of the Most Excellent Painters in 1550.').d, null, '4 olumsuzluk (yayımlamadı ↔ published)');
+  assert.equal(tek('Vasari 1550 yılında eserini yayımladı', 'Giorgio Vasari did not publish the Lives in 1550; the book appeared in 1568.').d, null, '4b olumsuzluk ters yön');
+  r = tek('Medici ailesi 1434 yılında Floransa yönetimini ele aldı', 'In 1434 the Medici family was exiled from Florence by its rivals.'); assert.ok(!r.d || r.d.tam === false, '5 tanınmayan ilişki: en çok onaylı aday'); assert.notEqual(r.k, 'supported');
+  assert.equal(tek('Vasari 1550 ve 1568 yıllarında eserini yayımladı', 'Giorgio Vasari published the Lives of the Painters in 1550.').d, null, '6 eksik destek (1568 parçada yok)');
+});
+test('R2-S3-M mutasyon: olay sınıfı/olumsuzluk/ölçü ayrımı kaldırılırsa yanlış adaylar geçer', () => {
+  const fab = fabKur({ b53: B53.replace('        return onDilAyni(m, c.c); });', '        return true; });') });
+  const F = kur({ deck: deste(['x', R_M + ' [1]'], [kay('https://www.d.com/4', ['In 1550 Giorgio Vasari moved to Rome to work for the new pope.'])]), fab }); const reg = F.kyKayit(F.deck);
+  assert.ok(F.onKaynakDestek(R_M, Object.keys(reg)[0], reg), 'mutasyon ısırmadı');
+});
+test('R1-A3-M mutasyon: dil aşırı yedek kaldırılırsa doğru [4] pasajı bulunmaz (canlı v94 07 davranışı)', () => {
+  const fab = fabKur({ b53: B53.replace("var da = onDilAsiri(m, P); return da ? { kanit: da, tam: false, dil: 1 } : null;", 'return null;') });
+  const F = kur({ deck: deste(['Rönesans sanatı İtalya kentlerinde gelişti.', R_SAT], R_KAY()), fab }); assert.equal(F.imAtifDuz(F.deck, R_CM(['4'])), null);
+});
+test('R1-A1 yapısal bağ anlamsal destek değildir: satır [5]e (geçerli kimlik, Julius III) ya da [1]e (ilgisiz) bağlı olsa da iddia "unverified" kalır ve #50 yerel karar "supported" demez; bağ kimliği (sid) numaradan bağımsızdır', () => {
+  for (const b of [5, 1]) { const ks = R_KAY(), d = deste(['Rönesans sanatı İtalya kentlerinde gelişti.', R_M + ' [' + b + ']'], ks, { bag: [b] }), F = kur({ deck: d });
+    const r = d.slides[1].els[1].iddia.filter((x) => /Vasari/.test(x.text))[0]; assert.ok(r && r.durum === 'unverified', JSON.stringify(r)); assert.deepEqual(r.kanit.map((k) => k.sid), [ks[b - 1].sid], 'bağ sid ile');
+    const P = ks[b - 1].parca.map((p) => ({ sid: ks[b - 1].sid, pid: p.pid, metin: p.metin })); assert.notEqual(F.idKarar(R_M, { parcalar: P }).durum, 'supported', 'kaynak ' + b);
+    ks.forEach((k, i) => { k.n = 10 + i; }); assert.deepEqual(F.kyKayit(d)[ks[b - 1].sid].parca.map((p) => p.pid), ks[b - 1].parca.map((p) => p.pid), 'yeniden numaralamada parça bağı aynı'); }
+});
+
+/* ---------- #95-R1 §6: düşen plan maddesi kaybolmaz; kanıt yeterliyse aynı başlıkla onaylı tamamlama, yetmezse taslak eksik ---------- */
+const D6 = cut(ink, '  var syDusen = function', '  var sayiNeden = function') + satir(ink, '  var imSayim = function') + '\n' + cut(ink, '  var imDusenKur = function', '  var imBolumEkle = function');
+const fab6 = new Function(...FAB_ARG, KS + KB + IB + K52 + B53 + QA + BVS + STUB + ATF + 'var pqT = function (a) { return a; };\n' + D6 + ';return { syDusen: syDusen, syDusenMetin: syDusenMetin, imDusenKur: imDusenKur, imDusenEkle: imDusenEkle, get deck() { return deck; } };');
+const d6 = (ps, dusen) => { const ks = [kay('https://www.who.int/a', ps), kay('https://b.org/2', ['Tarama programları erken tanıyı destekliyor ve maliyeti düşürüyor.'])], d = deste(['Tarama testleri hastalığı erken yakalamayı amaçlar.', 'Pozitif sonuç ek testle doğrulanır.'], ks);
+  d.yol = { k: 'research', istek: 4, tam: 1, uret: d.slides.map((s) => s.id), dusen }; return d; };
+const DUS = [{ id: 'p3', baslik: 'Duyarlılık ve özgüllük kavramları', amac: 'tanim', neden: 'bos' }, { id: 'p5', baslik: 'Tek madde', amac: null, neden: 'birlesen', hedef: 'p4' }];
+test('R1-S6 düşen bölüm: künye kimlik/başlık/amaç/neden taşır (içerik yok); kaynak parçaları başlığı ve plan amacını karşılıyorsa AYNI başlıkla onaysız (yoksa onaylı) tamamlama, yeni sayı yok; parça yetmezse iş yok (taslak eksik kalır, dolgu yok); başlık zaten destedeyse yinelenmez', () => {
+  let F = kur({ deck: d6(['Duyarlılık, hastalığı olan kişilerde testin pozitif çıkma oranıdır ve tarama testlerinin temel kavramıdır.', 'Özgüllük ise hastalığı olmayan kişilerde testin negatif çıkma oranını ve duyarlılık ile dengesini anlatır.'], DUS), fab: fab6 });
+  const L = F.syDusen(F.deck.yol.dusen); assert.deepEqual(L, [{ id: 'p3', t: 'Duyarlılık ve özgüllük kavramları', amac: 'tanim', neden: 'bos' }, { id: 'p5', t: 'Tek madde', amac: null, neden: 'birlesen' }]);
+  assert.match(F.syDusenMetin(F.deck.yol.dusen), /Düşen bölüm \(kaynakla doğrulanınca boş kaldı\): “Duyarlılık ve özgüllük kavramları”\./); assert.doesNotMatch(F.syDusenMetin(F.deck.yol.dusen), /Tek madde/, 'birleşen madde içerik kaybı değil');
+  const is = F.imDusenEkle(F.deck, { code: 'SLIDE_COUNT_UNDER' }); assert.ok(is && is.tur === 'bolum' && is.onay === 0 && is.dusen.id === 'p3', JSON.stringify(is));      /* #95-R2 §5: kapsam + amaç + güven tamam → onaysız (teslim öncesi otomatik) */
+  /* #95-R2 §5 karşı örnekler: iki birebir cümle tek başına yetmez */
+  const amacli = (amac, ek) => { const G = kur({ deck: d6(['Duyarlılık, hastalığı olan kişilerde testin pozitif çıkma oranıdır ve tarama testlerinin temel kavramıdır.', 'Özgüllük ise hastalığı olmayan kişilerde testin negatif çıkma oranını ve duyarlılık ile dengesini anlatır.'], DUS), fab: fab6 }); G.deck.yol.dusen[0].amac = amac; if (ek) ek(G.deck); return G.imDusenEkle(G.deck, { code: 'SLIDE_COUNT_UNDER' }); };
+  assert.equal(amacli('critique').onay, 1, 'amaç eleştiri/sınırlılık, cümleler yalnız tanım → onay');
+  assert.equal(amacli('definition').onay, 0, 'amaç tanım, cümleler tanım → onaysız');
+  assert.equal(amacli('chronology').onay, 1, 'amaç kronoloji, cümlelerde tarih yok → onay');
+  assert.equal(amacli('definition', (dk) => { dk.kaynaklar[0].kalite = { guvenilir: false }; }).onay, 1, 'güvenilmez işaretli kaynak → onay');
+  const B = F.imDusenKur(F.deck, is.dusen); assert.equal(B.t, 'Duyarlılık ve özgüllük kavramları'); assert.equal(B.b.length, 2); assert.ok(B.b.every((x) => / \[1\]$/.test(x)), 'atıflı birebir cümle');
+  /* parça başlığı karşılamıyor → iş yok */
+  F = kur({ deck: d6(['Hastane bütçeleri her yıl yeniden planlanır ve yönetim kurulunca onaylanır.'], DUS), fab: fab6 }); assert.equal(F.imDusenEkle(F.deck, { code: 'SLIDE_COUNT_UNDER' }), null, 'kanıt yetmez: taslak eksik kalır');
+  /* sayı tamamsa iş yok */
+  F = kur({ deck: d6(['Duyarlılık, hastalığı olan kişilerde testin pozitif çıkma oranıdır ve tarama testlerinin temel kavramıdır.', 'Özgüllük ise hastalığı olmayan kişilerde testin negatif çıkma oranını ve duyarlılık ile dengesini anlatır.'], DUS), fab: fab6 }); F.deck.yol.istek = 3;
+  assert.equal(F.imDusenEkle(F.deck, { code: 'SLIDE_COUNT_UNDER' }), null, 'istenen sayı dolu');
+  /* bozuk künye süzülür */
+  assert.deepEqual(F.syDusen([{ id: 'x;drop', baslik: '<b>Başlık</b>', amac: 'Tanım!', neden: 'bos' }, { baslik: 'X', neden: 'baska' }, null]), [{ id: null, t: 'bBaşlık/b', amac: null, neden: 'bos' }]);
+});
+
+/* #95-R3 §6: birebir (≥6 sözcük) hızlı destek yolu yalnız DOĞRUDAN destekte tam sayılır. Eşleşmenin bulunduğu cümlenin geri kalanı (ve aynı parçadaki
+   sonraki cümle) iddianın kapsamını değiştiriyorsa (olumsuz bağlam, başka çalışmaya atıf, hipotez, sonradan çürütülme, özel koşul, iddiada olmayan
+   dönem/sayı, daha uzun özel ad) birebir yol tam vermez: eski kök kapsamı kuralına düşer ya da hiç destek yoktur. */
+const R3_BIR = (m, p, dil) => { const F = kur({ deck: deste(['Giriş satırı burada.', m + ' [1]'], [kay('https://www.r3.org/1', [p])]) }); const reg = F.kyKayit(F.deck), sid = Object.keys(reg)[0]; return F.onKaynakDestek(m, sid, reg); };
+test('R3-S6 birebir destek karşı örnekleri: Sudan/South Sudan, aynı kişi+yıl başka olay, aynı metrik başka dönem, olumsuz bağlam, başka çalışmadan aktarma, hipotez, sonradan çürütülme, özel koşul → onaysız tam yok; doğrudan destek → tam', () => {
+  const tam = (m, p) => { const d = R3_BIR(m, p); return !!(d && d.tam); };
+  assert.ok(tam('Sudan’s inflation rate was 77% in 2023.', 'Sudan’s inflation rate was 77% in 2023.'), '9 tam ve doğrudan destek');
+  assert.ok(tam('Vasari published the Lives of the Artists in 1550.', 'Giorgio Vasari published the Lives of the Artists in 1550, in Florence.'), '9b doğrudan destek (sonraki yer eki kapsamı daraltmaz)');
+  const yok = [
+    ['1 Sudan / South Sudan', 'Sudan’s inflation rate was 77% in 2023.', 'South Sudan’s inflation rate was 77% in 2023.'],
+    ['2 aynı kişi + yıl, başka olay', 'In 1550 Vasari published the Lives of the Artists.', 'In 1550 Vasari published the Lives of the Artists was a rumour; he moved to Rome that year.'],
+    ['3 aynı metrik, başka dönem', 'the unemployment rate in the region was 5.1%.', 'In 2009 the unemployment rate in the region was 5.1%, the highest of the decade.'],
+    ['4 olumsuz bağlam', 'the new drug reduced mortality by 20% in adults.', 'It is not true that the new drug reduced mortality by 20% in adults.'],
+    ['4b olumsuz bağlam TR', 'yeni ilaç yetişkinlerde ölüm oranını %20 azalttı.', 'Yeni ilaç yetişkinlerde ölüm oranını %20 azalttı iddiası doğrulanmadı.'],
+    ['5 başka çalışmadan aktarma', 'remote work increased productivity by 13% in call centres.', 'Bloom et al. (2015) reported that remote work increased productivity by 13% in call centres.'],
+    ['5b TR aktarma', 'uzaktan çalışma çağrı merkezlerinde verimliliği %13 artırdı.', 'Bloom ve arkadaşlarına göre uzaktan çalışma çağrı merkezlerinde verimliliği %13 artırdı.'],
+    ['6 hipotez', 'higher temperatures increase the reaction rate of enzyme X.', 'We hypothesise that higher temperatures increase the reaction rate of enzyme X.'],
+    ['7 sonradan çürütülme', 'the vaccine caused autism in a small group of children.', 'A 1998 paper claimed the vaccine caused autism in a small group of children. This claim was later retracted and refuted.'],
+    ['8 özel koşul', 'the battery retains 90% of its capacity after 1000 cycles.', 'Under laboratory conditions at 25 °C, the battery retains 90% of its capacity after 1000 cycles.'],
+  ];
+  const kac = yok.filter(([ad, m, p]) => tam(m, p)).map(([ad, m, p]) => ad + ': ' + JSON.stringify(R3_BIR(m, p))); assert.deepEqual(kac, []);
+});
+test('R3-S6-M mutasyon: bağlam bekçisi kaldırılırsa aktarma/hipotez/koşul satırları yeniden onaysız tam olur (R3-S6 yakalar)', () => {
+  const fab = fabKur({ b53: B53.replace('var bglm = onBireBaglam(', 'var bglm = function () { return true; }(') });
+  for (const [m, p] of [['remote work increased productivity by 13% in call centres.', 'Bloom et al. (2015) reported that remote work increased productivity by 13% in call centres.'],
+    ['the battery retains 90% of its capacity after 1000 cycles.', 'Under laboratory conditions at 25 °C, the battery retains 90% of its capacity after 1000 cycles.']]) {
+    const F = kur({ deck: deste(['x', m + ' [1]'], [kay('https://www.r3.org/1', [p])]), fab }); const reg = F.kyKayit(F.deck), d = F.onKaynakDestek(m, Object.keys(reg)[0], reg); assert.ok(d && d.tam, 'mutasyon ısırmadı: ' + JSON.stringify(d)); }
+});
+
+
+/* #95-R4 B01-A (Codex final denetimi): tam destek iddianın kapsamına (topluluk/örneklem, koşul, varlık, ölçü, dönem, olumsuzluk) ve sonucun
+   DURUMUNA (geri çekildi / tekrarlanamadı) çevre cümlelerle birlikte uyar. Geçersiz durumlu parça hiçbir yolda kanıt değildir (aday bile değil). */
+test('R4-B01b kabul tablosu (onKaynakDestek): dar kapsam → yalnız aday; geri çekilmiş/tekrarlanamamış (aynı dil ve dil aşırı) → kanıt yok; Sudan, olay/ölçü/yıl, koşul, olumsuzluk → tam yok; doğrudan → tam', () => {
+  const M = 'The treatment reduced mortality by 20% in 2023.', d = (m, p) => R3_BIR(m, p);
+  const aday = [['hastanede yatanlar', 'Among hospitalized patients, the treatment reduced mortality by 20% in 2023.'], ['önceki cümle kapsamı', 'The trial enrolled only hospitalized patients. The treatment reduced mortality by 20% in 2023.'],
+    ['yalnız farelerde', 'Only in mice, the treatment reduced mortality by 20% in 2023.'], ['TR alt grup', 'Yalnız yaşlı hastalarda tedavi 2023 yılında ölüm oranını %20 azalttı.']];
+  const trM = 'Tedavi 2023 yılında ölüm oranını %20 azalttı.';
+  assert.deepEqual(aday.filter(([ad, p], i) => { const x = d(i === 3 ? trM : M, p); return !x || x.tam; }).map((z) => z[0]), [], 'dar kapsam: aday var, tam yok');
+  const gecersiz = [['geri çekildi', M + ' The authors withdrew this result.'], ['tekrarlanamadı', M + ' This result did not replicate.'], ['aynı cümlede çürütüldü', 'The claim that the treatment reduced mortality by 20% in 2023 was later refuted.'],
+    ['ileriyi gösteren önceki cümle', 'The following finding was later retracted by the journal. ' + M], ['TR geri çekildi', 'Tedavi 2023 yılında ölüm oranını %20 azalttı. Bu sonuç daha sonra geri çekildi.']];
+  assert.deepEqual(gecersiz.map(([ad, p], i) => [ad, d(i === 4 ? trM : M, p)]).filter(([, x]) => x).map(([ad, x]) => ad + ': ' + JSON.stringify(x)), [], 'geçersiz durum: kanıt yok');
+  /* dil aşırı yol (TR satır ↔ EN parça): geri çekilmiş parça aday değil; aynı parça geri çekme cümlesi olmadan onaylı aday */
+  const trV = 'Vasari 1550 yılında Sanatçıların Hayatları eserini yayımladı.', enV = 'Giorgio Vasari published the Lives of the Artists in 1550.';
+  const dv = d(trV, enV); assert.ok(dv && dv.tam === false && dv.dil === 1, 'dil aşırı aday: ' + JSON.stringify(dv));
+  assert.equal(d(trV, enV + ' The publication was later withdrawn and retracted.'), null, 'dil aşırı geri çekilmiş parça aday değil');
+  /* ilgisiz önceki geri çekme cümlesi (ileriyi göstermiyor) desteği bozmaz */
+  const ilgisiz = d(M, 'An unrelated 2019 paper on dosing was retracted. ' + M); assert.ok(ilgisiz && ilgisiz.tam, 'ilgisiz önceki cümle: ' + JSON.stringify(ilgisiz));
+  const tamYok = [['Sudan / South Sudan', 'Sudan’s inflation rate was 77% in 2023.', 'South Sudan’s inflation rate was 77% in 2023.'],
+    ['başka olay', 'In 1550 Vasari published the Lives of the Artists.', 'In 1550 Julius III was elected pope after a long conclave.'],
+    ['başka ölçü', 'The treatment reduced mortality by 20% in 2023.', 'The treatment reduced hospital costs by 20% in 2023.'],
+    ['başka yıl', 'The treatment reduced mortality by 20% in 2023.', 'The treatment reduced mortality by 20% in 2019.'],
+    ['koşul', 'The battery retains 90% of its capacity after 1000 cycles.', 'Under laboratory conditions at 25 °C, the battery retains 90% of its capacity after 1000 cycles.'],
+    ['olumsuzluk', 'The treatment reduced mortality by 20% in 2023.', 'The treatment did not reduce mortality by 20% in 2023.'],
+    ['hipotez', 'Higher temperatures increase the reaction rate of enzyme X by 15%.', 'We hypothesise that higher temperatures increase the reaction rate of enzyme X by 15%.']];
+  assert.deepEqual(tamYok.filter(([, m, p]) => { const x = d(m, p); return x && x.tam; }).map((z) => z[0]), [], 'tam destek yok');
+  for (const [m, p] of [[M, M], [M, M + ' Costs were reviewed separately.'], ['Among hospitalized patients, the treatment reduced mortality by 20% in 2023.', 'Among hospitalized patients, the treatment reduced mortality by 20% in 2023.']]) {
+    const x = d(m, p); assert.ok(x && x.tam, 'doğrudan destek tam: ' + p); }
+});
+test('R4-B01b-M mutasyon: durum süzgeci kaldırılırsa geri çekilmiş sonuç yeniden kanıt olur; kapsam bekçisi kaldırılırsa hastanede yatanlar tam olur', () => {
+  const k1 = "    kn = kn.filter(function (x) { var pp = P.filter(function (z) { return z.pid === x.pid; })[0]; return !(pp && onDurumGecersiz(m, pp.metin)); });", k2 = "    if (onKapsamDar(m, C, bi)) return false;\n";
+  [k1, k2].forEach((k) => assert.equal(B53.split(k).length, 2, 'mutasyon yeri: ' + k.slice(0, 40)));
+  const M = 'The treatment reduced mortality by 20% in 2023.';
+  const R = (fab, p) => { const F = kur({ deck: deste(['x', M + ' [1]'], [kay('https://www.r3.org/1', [p])]), fab }); const reg = F.kyKayit(F.deck); return F.onKaynakDestek(M, Object.keys(reg)[0], reg); };
+  const a = R(fabKur({ b53: B53.replace(k1, '') }), M + ' The authors withdrew this result.'); assert.ok(a, 'durum mutasyonu ısırmadı');
+  const b = R(fabKur({ b53: B53.replace(k2, '') }), 'Among hospitalized patients, the treatment reduced mortality by 20% in 2023.'); assert.ok(b && b.tam, 'kapsam mutasyonu ısırmadı: ' + JSON.stringify(b));
+});
 
 summary();

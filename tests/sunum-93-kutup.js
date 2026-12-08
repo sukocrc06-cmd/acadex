@@ -555,4 +555,33 @@ test('R1-RA06-M mutasyon: yakın ad denetimi kalkarsa Micron ← Microsoft deste
   const N = kur({ fab: fabKur(degis(ink, [[PRV, '']])) }); assert.equal(N.idKarar(RA06_KOSUL[0][0], sec([RA06_KOSUL[0][1]])).durum, 'supported', 'mutasyon: koşullu kaynak destek');
 });
 
+
+/* #95-R4 B01-A (Codex final denetimi): gerçek onKaynakDestek → imAtifDuz. "[2]" atfı [1]'e taşınırken [1]'in parçası iddiayı ancak DAR kapsamda
+   (hastanede yatan hastalar; popülasyon önceki cümlede) ya da GEÇERSİZ durumda (yazarlar geri çekti; tekrarlanamadı) taşıyorsa onaysız tam
+   destek (onay 0) olmaz. Dar kapsam → yalnız onaylı aday (onay 1); geri çekilmiş / tekrarlanamamış sonuç → hiç aday değil (onay da onu
+   geçerli kılmaz). Doğrudan destek onay 0 kalır. */
+const R4_M = 'The treatment reduced mortality by 20% in 2023.';
+const R4_DAR = [['hastanede yatanlar (aynı cümle)', 'Among hospitalized patients, the treatment reduced mortality by 20% in 2023.'],
+  ['popülasyon önceki cümlede', 'The trial enrolled only hospitalized patients. The treatment reduced mortality by 20% in 2023.'],
+  ['yalnız farelerde', 'Only in mice, the treatment reduced mortality by 20% in 2023.']];
+const R4_GECERSIZ = [['geri çekildi', 'The treatment reduced mortality by 20% in 2023. The authors withdrew this result.'],
+  ['tekrarlanamadı', 'The treatment reduced mortality by 20% in 2023. This result did not replicate.'],
+  ['geri çekme önceki cümlede', 'The following finding was later withdrawn by the journal. The treatment reduced mortality by 20% in 2023.']];
+test('R4-B01a dar kapsam ve geçersiz sonuç: popülasyon (aynı/önceki cümle), yalnız farelerde → onaylı aday; geri çekildi / tekrarlanamadı → aday yok; doğrudan destek → onaysız', () => {
+  const s = R4_M + ' [2]';
+  const kac = R4_DAR.map(([ad, p]) => [ad, atifDuz(s, p, 'en')]).filter(([, a]) => !a || a.onay !== 1).map(([ad, a]) => ad + ': ' + JSON.stringify(a && { onay: a.onay }));
+  assert.deepEqual(kac, [], 'dar kapsam yalnız onaylı aday');
+  const kac2 = R4_GECERSIZ.map(([ad, p]) => [ad, atifDuz(s, p, 'en')]).filter(([, a]) => a).map(([ad, a]) => ad + ': onay ' + a.onay);
+  assert.deepEqual(kac2, [], 'geçersiz sonuç aday değil');
+  for (const p of [R4_M, R4_M + ' Costs were reviewed separately by the hospital board.', 'Across all enrolled adults, the treatment reduced mortality by 20% in 2023.'.replace('Across all enrolled adults, the', 'The')]) {
+    const a = atifDuz(s, p, 'en'); assert.ok(a && a.onay === 0 && a.fx.ekle.join() === '1', 'doğrudan destek onaysız: ' + p + ' ' + JSON.stringify(a && a.onay)); }
+  /* iddia kapsamı kendisi söylüyorsa (aynı popülasyon) dar değildir */
+  const a = atifDuz('Among hospitalized patients, the treatment reduced mortality by 20% in 2023. [2]', 'Among hospitalized patients, the treatment reduced mortality by 20% in 2023.', 'en'); assert.ok(a && a.onay === 0, 'aynı kapsam onaysız');
+});
+test('R4-B01a-M mutasyon: kapsam/durum bağlamı onBireBaglam\'dan kaldırılırsa Codex karşı örnekleri yeniden onaysız tam olur', () => {
+  const k = "    if (onKapsamDar(m, C, bi)) return false;\n"; assert.equal(ink.split(k).length, 2, 'mutasyon yeri');
+  const fab = fabKur(ink.replace(k, ''));
+  const tamlar = R4_DAR.slice(0, 2).map(([, p]) => atifDuz(R4_M + ' [2]', p, 'en', fab)).filter((a) => a && a.onay === 0).length; assert.ok(tamlar >= 1, 'mutasyon ısırmadı (kapsam)');
+});
+
 summary();

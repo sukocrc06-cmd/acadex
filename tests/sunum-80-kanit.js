@@ -85,6 +85,13 @@ test('K3 kanıt kontrolü kullanıcı verisini unverified + kullanici_verisi diy
   F.kontrolSozluk(); const en = W.AX_EN.t; assert.ok(en[F.ID_KOD.kullanici_verisi] && en[F.ID_KOD.model_belirsiz], 'EN açıklama');
 });
 
+test('K2b (#95-R3 §10) DOI\'li akademik kaynak iddiayı DESTEKLEMEZSE destekli sayılmaz: karar parçadaki değerden verilir, adres/DOI/akademik nitelikten değil; aynı kaynağın doğru değeri destekler', () => {
+  const doiYap = (d) => { d.kaynaklar.forEach((k) => { k.url = 'https://doi.org/10.1016/j.cell.2020.01.001'; k.doi = '10.1016/j.cell.2020.01.001'; k.site = 'doi.org'; k.kalite = { guvenilir: true }; }); return d; };
+  const yanlis = C.idPlan(doiYap(deste(C, [{ metin: 'Tarama programları vakaların %47 kadarını erken yakalar.', parcalar: ['Programın ilk yılında 1.200 kişi tarandı; erken yakalama oranı raporlanmadı.'] }]))).L.map((x) => x.det);
+  assert.notEqual(yanlis[0].durum, 'supported', 'DOI ya da güvenilir nitelik desteği yerine geçti: ' + JSON.stringify(yanlis[0]));
+  const dogru = C.idPlan(doiYap(deste(C, [{ metin: 'Tarama programları vakaların %47 kadarını erken yakalar.', parcalar: ['Tarama programları vakaların %47 kadarını erken evrede yakaladı.'] }]))).L.map((x) => x.det);
+  assert.equal(dogru[0].durum, 'supported');
+});
 test('K4 bekçi: modelin "doğrulanmadı" kararı model_belirsiz; parçada olmayan kanıt/uydurma pid hâlâ bekci reddi; destek kuralı gevşemedi', () => {
   const sid = 'w' + C.kyHash('k1'), m = 'Satışlar 2023 yılında 120 ton oldu.', pid = 'p' + C.kyHash(sid + '|' + m), sec = { parcalar: [{ sid, pid, metin: m }], tam: true };
   assert.equal(C.idBekci('Satışlar 2023 yılında 120 ton.', sec, { karar: 'unverified', kanit: [] }).kod, 'model_belirsiz');

@@ -151,7 +151,7 @@ const P_GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   var F = null, GID = [], X = window.__X, O = (0, eval)('(' + G.ortak + ')')(d, bekle, X), kes = (0, eval)('(' + G.kes + ')'), Qp = function (s) { return d.querySelector('[data-plotdlg] ' + s); };
   var foto = function (i, k, q) { return { id: 'f' + i + k, alt: q + ' photo ' + k, w: 1200, h: 800, thumb: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', large: 'https://img.test/' + i + '-' + k + '.jpg', photographer: 'T', page: 'https://commons.wikimedia.org/wiki/File:' + i + '-' + k, source: 'Wikimedia Commons', source_url: 'https://commons.wikimedia.org', license: 'CC BY', license_url: '', title: q, skor: 0.8 - k * 0.1, i: i }; };
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}; GID.push(name + ':' + (b.action || ''));
-    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { r({ data: JSON.parse(JSON.stringify(F.sunucu)), error: null }); }, 300); });
+    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar') return Promise.resolve({ data: { v: 1, durum: 'tamam', saglayici: 'gemini', yedek: false, oneriler: b.isler.map(function (j, i) { var t = j.hedefler[0], y = t.metin.split('\n').map(kes).join('\n');
       return { i: i, oneri: { issue_code: j.kod, proposal_type: y === t.metin ? 'insufficient_evidence' : 'wording_only', targets: y === t.metin ? [] : [{ element_id: t.element_id, expected_text_hash: t.hash, replacement_text: y }], evidence: [], preserved_facts: [], added_facts: [], reason: 'Kısa gerekçe.', limitations: [] } }; }) }, error: null });
@@ -185,7 +185,9 @@ const P_GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   var q0 = O.qaL(), a0 = asetat(), un0 = X.ic('undoS.length');
   R.say = await O.kos(); R.say.qa0 = q0; R.say.qa1 = O.qaL(); R.say.a0 = a0; R.say.a1 = asetat(); R.say.undo = X.ic('undoS.length') - un0;
   R.say.iz = X.ic('imS && imS.r ? { yap: imS.r.yapilan, sonra: imS.r.sonra.length, izDg: imS.r.izDg, izYap: imS.r.izYap, not: imS.r.notYazildi || 0 } : null');
-  await O.kapat(); await O.ac(); R.say.yeniden = O.oku();      /* pencere yeniden açılınca üst liste = sonuç kartının "şimdi" sayısı */
+  var kr0 = GID.filter(function (g) { return /critique/.test(g); }).length, qk0 = X.ic('deck.qualityKey');
+  await O.kapat(); await bekle(600); R.say.olcum = GID.filter(function (g) { return /critique/.test(g); }).length - kr0; R.say.taze = X.ic('kaliteTaze(deck)'); R.say.qk1 = X.ic('deck.qualityKey') !== qk0;      /* #95-R1 §9: pencere kapanınca uygulanan revizyon BİR KEZ ölçülür */
+  await O.ac(); R.say.yeniden = O.oku(); R.say.qa2 = O.qaL();
   X.ic('undo(); 1'); await bekle(1000); R.d04geri = { asetat: asetat(), p: O.oku(), qa: O.qaL() }; await O.kapat();
 };
 
@@ -235,7 +237,8 @@ const Q_GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   R.c10.metin = X.ic('deck.slides.map(function (s) { return s.els[1] ? s.els[1].text : ""; })'); R.c10.warn = X.ic('deck.slides.map(function (s) { var e = s.els[1]; return e ? { warn: e.warn || null, why: e.why || null, uy: uySatir(e, s).map(function (q) { return q.l; }), uyarili: imUyarili(s) } : null; })');
   await bekle(1000); R.c10.taze = taze(); R.c10.rozet = rozet(); R.c10.kapi = kapi();
   /* C11: temiz destede ikinci koşu hiçbir şeyi değiştirmez, model çağrılmaz (pencere + üç otomatik giriş) */
-  var g1 = govde(), c1 = C.length, u1 = X.ic('undoS.length'); await O.kapat();
+  var cq = say('critique'); await O.kapat(); await bekle(600); R.c10.olcum = say('critique') - cq; R.c10.tazeSonra = taze();      /* #95-R1 §9: pencere kapanınca bir kez ölçülür */
+  var g1 = govde(), c1 = C.length, u1 = X.ic('undoS.length');
   R.c11 = { el: await O.kos() }; R.c11.elAyni = govde() === g1; R.c11.elCagri = C.slice(c1); R.c11.elUndo = X.ic('undoS.length') - u1; await O.kapat();
   X.ic('imBas = { d: deck, n: undoS.length, top: undoS[undoS.length - 1] }; 1'); R.c11.dokunulmadi = X.ic('imDokunulmadi(deck)');
   R.c11.sonqa = X.ic('imSonQa(deck, { durum: "tamam" }, 2)'); R.c11.kanit = X.ic('imKanitSonra(deck)'); X.ic('imOtoBasla(deck); 1'); await bekle(1500);
@@ -336,7 +339,9 @@ else {
     assert.equal(on.coz + on.onay + on.veri + on.kal + on.bilgi + on.tekrar + on.ara + on.bagli, on.top, 'akıbetler toplamı N: ' + JSON.stringify(on));
     if (s.on.az) { const katli = s.on.aile.filter((a) => a[2]); assert.match(s.on.azMetin, new RegExp('^' + s.on.az + ' küçük öneri')); assert.ok(s.on.az >= katli.length, 'katlanan satır aile değil bulgu sayar'); assert.ok(s.on.az <= on.kucuk, 'katlananlar Düşük çipinin alt kümesi'); katli.forEach((a) => assert.equal(a[1], 0, 'katlanan ailede Acadia düğmesi olmaz')); }
     /* sonuç kartı: uygulamadan SONRAKİ liste */
-    const son = say(s.son, 'sonuç'), giden = s.qa0.filter((x) => s.qa1.indexOf(x) < 0); assert.equal(s.son.sonuc, true, 'sonuç kartı'); assert.equal(son.simdi, s.qa1.length, '"şimdi N bulgu" = güncel liste'); assert.equal(s.son.bulgu, s.qa1.length, 'gelişmiş liste de güncel'); assert.equal(s.yeniden.bulgu, son.simdi, 'pencere yeniden açılınca aynı sayı');
+    const son = say(s.son, 'sonuç'), giden = s.qa0.filter((x) => s.qa1.indexOf(x) < 0); assert.equal(s.son.sonuc, true, 'sonuç kartı'); assert.equal(son.simdi, s.qa1.length, '"şimdi N bulgu" = güncel liste'); assert.equal(s.son.bulgu, s.qa1.length, 'gelişmiş liste de güncel'); assert.equal(s.yeniden.bulgu, s.qa2.length, 'pencere yeniden açılınca güncel liste');
+    /* #95-R1 §9 (bilinçli sözleşme değişikliği): pencere kapanınca yeni revizyon bir kez ölçülür; kartın "şimdi"sinden farkı yalnız yeniden ölçülen ölçüm bulgularıdır */
+    assert.equal(s.olcum, 1, 'tek otomatik ölçüm'); assert.equal(s.taze, true, 'yeni revizyonun puanı taze'); assert.equal(s.qk1, true); assert.deepEqual(s.qa2.filter((x) => s.qa1.indexOf(x) < 0).filter((x) => !/^[a-z0-9_]+@/.test(x)), [], 'fark yalnız ölçüm bulgusu: ' + JSON.stringify(s.qa2));
     assert.equal(son.coz + son.olcum + son.dg, giden.length, 'çözüldü + ölçümü eskiyen + son QA bekleyen = listeden düşen bulgu (' + JSON.stringify(giden) + ') ' + JSON.stringify(son));
     /* yalnız ÖLÇÜMDEN gelen bulgu (Acadia puanı etiketi, son dışa aktarımın kaydı) deste değişince listeden düşer: "çözüldü" sayılmaz, ayrı söylenir */
     const olcum = giden.filter((x) => /^(EXPORT_|[a-z0-9_]+@)/.test(x)); assert.equal(son.olcum, olcum.length, 'ölçümü eskiyen: ' + JSON.stringify(olcum)); assert.equal(son.coz, giden.length - olcum.length - son.dg, 'çözüldü = yeniden denetlenip bulunmayan');
@@ -363,7 +368,9 @@ else {
     assert.equal(c.taze, false, 'gövde değişti: puan bayat'); assert.match(c.rozet, /bayat/, 'rozet: ' + c.rozet); assert.notEqual(c.kapi.durum, 'ready', 'kapı bayat puanla "hazır" demez: ' + JSON.stringify(c.kapi));
   });
   test('C11 temiz destede ikinci onarım koşusu hiçbir şeyi değiştirmez: deste birebir aynı, model çağrısı yok, geri al adımı yok (pencere + son QA sonrası + kanıt sonrası + teslim öncesi otomatik giriş)', async () => {
-    const r = await Q(), c = r.c11; assert.equal(c.elAyni, true, 'pencere koşusu desteyi değiştirdi'); assert.deepEqual(c.elCagri, [], 'pencere koşusu ağ kullandı'); assert.equal(c.elUndo, 0);
+    const r = await Q(), c = r.c11;
+    assert.equal(r.c10.olcum, 1, '#95-R1 §9: C10 onarımından sonra pencere kapanınca tek ölçüm isteği (bu düzenekte ağ yok: puan bayat kalır, döngü yok)'); assert.equal(r.c10.tazeSonra, false);
+ assert.equal(c.elAyni, true, 'pencere koşusu desteyi değiştirdi'); assert.deepEqual(c.elCagri, [], 'pencere koşusu ağ kullandı'); assert.equal(c.elUndo, 0);
     assert.equal(c.dokunulmadi, true, 'otomatik girişlerin ön koşulu sağlandı (yoksa sınanmış sayılmaz)'); assert.equal(c.sonqa, false); assert.equal(c.kanit, false);
     assert.equal(c.otoAyni, true, 'otomatik giriş desteyi değiştirdi'); assert.deepEqual(c.otoCagri.filter((x) => x === 'toplu_onar' || x === 'kanit_ara'), [], 'otomatik giriş model çağırdı: ' + JSON.stringify(c.otoCagri)); assert.equal(c.otoUndo, 0);
     assert.deepEqual(c.qa, r.c10.qa1, 'bulgu listesi aynı');
