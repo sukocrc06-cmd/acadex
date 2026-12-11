@@ -2221,36 +2221,78 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 </div>
 </section>
 
-<!-- ===== ACADINGO · BİR GÜNÜN BEŞ DURAĞI (css/acadingo-tanitim.css, js/acadingo-tanitim.js) ===== -->
-<section id="acadingo" class="acg" data-acg data-a="0" aria-labelledby="acg-t">
+<!-- ===== ACADINGO · ÜÇ SINAV, ÜÇ YOL (css/acadingo-tanitim.css, js/acadingo-tanitim.js) ===== -->
+<section id="acadingo" class="acg" data-acg data-a="0" data-k="-1" aria-labelledby="acg-t">
+<svg class="acg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="acg-s-yol" viewBox="0 0 150 110"><rect x="70" y="14" width="10" height="90" fill="#C9A77A" stroke="#1A2A5C" stroke-width="3"/><path d="M80 14h44l11 11-11 11H80z" fill="#E3A80F" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round"/><path d="M70 42H26L15 53l11 11h44z" fill="#C93B2B" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round"/><path d="M80 70h44l11 11-11 11H80z" fill="#2D5BD3" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round"/><g font-family="Bricolage Grotesque" font-weight="800" font-size="12" text-anchor="middle"><text x="104" y="29" fill="#1A2A5C">YDS</text><text x="46" y="57" fill="#fff">IELTS</text><text x="104" y="85" fill="#fff">TOEFL</text></g></symbol>
+<symbol id="acg-s-kelime" viewBox="0 0 150 110"><rect x="26" y="22" width="62" height="78" rx="8" fill="#fff" stroke="#1A2A5C" stroke-width="3" transform="rotate(-8 57 61)"/><rect x="58" y="14" width="62" height="78" rx="8" style="fill:var(--c)" stroke="#1A2A5C" stroke-width="3"/><text x="89" y="58" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="24" fill="#1A2A5C">Aa</text><path d="M72 74h34" stroke="#1A2A5C" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="acg-s-bosluk" viewBox="0 0 150 110"><rect x="22" y="14" width="106" height="84" rx="6" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M34 32h82M34 48h22M98 48h18M34 64h82M34 80h50" stroke="#1A2A5C" stroke-width="3" stroke-linecap="round"/><rect x="62" y="40" width="30" height="16" rx="4" style="fill:var(--c)" stroke="#1A2A5C" stroke-width="2.5"/></symbol>
+<symbol id="acg-s-okuma" viewBox="0 0 150 110"><path d="M75 26c-14-10-36-12-58-8v70c22-4 44-2 58 8z" fill="#fff" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round"/><path d="M75 26c14-10 36-12 58-8v70c-22-4-44-2-58 8z" fill="#fff" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round"/><path d="M28 36h36M28 48h36M28 60h30M86 36h36M86 48h36M86 60h24" style="stroke:var(--c)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="acg-s-ceviri" viewBox="0 0 150 110"><rect x="10" y="14" width="62" height="40" rx="10" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><text x="41" y="40" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" fill="#1A2A5C">EN</text><rect x="78" y="56" width="62" height="40" rx="10" style="fill:var(--c)" stroke="#1A2A5C" stroke-width="3"/><text x="109" y="82" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" fill="#fff">TR</text><path d="M82 30h30M104 22l8 8-8 8M68 80H38M46 72l-8 8 8 8" fill="none" stroke="#1A2A5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="acg-s-dinle" viewBox="0 0 150 110"><path d="M40 72V58a35 35 0 0 1 70 0v14" fill="none" stroke="#1A2A5C" stroke-width="6" stroke-linecap="round"/><rect x="28" y="62" width="22" height="34" rx="9" style="fill:var(--c)" stroke="#1A2A5C" stroke-width="3"/><rect x="100" y="62" width="22" height="34" rx="9" style="fill:var(--c)" stroke="#1A2A5C" stroke-width="3"/><path d="M128 26q7 7 0 14M136 20q13 13 0 26" fill="none" style="stroke:var(--c)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="acg-s-yaz" viewBox="0 0 150 110"><rect x="16" y="16" width="80" height="84" rx="4" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M28 34h56M28 48h56M28 62h56M28 76h40" stroke="#1A2A5C" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M36 62h34" style="stroke:var(--c)" stroke-width="4" stroke-linecap="round"/><path d="M122 14l14 14-46 46-18 4 4-18z" fill="#FFD86B" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round"/><path d="M114 22l14 14" stroke="#1A2A5C" stroke-width="3"/></symbol>
+<symbol id="acg-s-konus" viewBox="0 0 150 110"><path d="M14 22h70a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H40l-14 12v-12h-12a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" style="fill:var(--c)" stroke="#1A2A5C" stroke-width="3"/><path d="M66 48h70a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10h-12v12l-14-12H66a10 10 0 0 1-10-10V58a10 10 0 0 1 10-10z" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M24 40h50M76 64h56" stroke="#1A2A5C" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
 <div class="acg-intro">
-<span class="acg-eyb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFD86B" stroke="#1A2A5C" stroke-width="2"/><path d="M8 13q4 4 8 0" fill="none" stroke="#1A2A5C" stroke-width="2" stroke-linecap="round"/></svg>Acadingo · by Acadex</span>
-<h2 class="acg-h" id="acg-t">İngilizce, <u>günün içinde</u> öğrenilir.</h2>
-<p class="acg-lead">Acadingo bir ders listesi değil, bir gün. Kahvaltıda kelime, otobüste dinleme, kütüphanede okuma, kafede konuşma, gece yurtta yazma. Kaydır, Acadia'yla bir günü birlikte geçirin.</p>
-<span class="acg-not" aria-hidden="true">aşağı kaydır, gün başlasın ↓</span>
+<span class="acg-eyb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFD86B" stroke="#1A2A5C" stroke-width="2"/><path d="M8 13q4 4 8 0" fill="none" stroke="#1A2A5C" stroke-width="2" stroke-linecap="round"/></svg>Acadingo · YDS · IELTS · TOEFL</span>
+<h2 class="acg-h" id="acg-t">Sınavın hangisiyse, <u>yolun</u> o.</h2>
+<p class="acg-lead">Acadingo artık sınav hazırlığı. YDS, IELTS ve TOEFL için ayrı ayrı kurulmuş dörder panel; her biri o sınavın kendi bölümleri, soru tipleri ve süreleriyle. Kaydır, Acadia kavşaktan yola çıksın.</p>
+<span class="acg-not" aria-hidden="true">aşağı kaydır, yol ayrılıyor ↓</span>
 </div>
 <div class="acg-track">
 <div class="acg-stage">
-<div class="acg-gok" aria-hidden="true"><div class="acg-yildiz"></div><div class="acg-gunes"></div></div>
-<ol class="acg-saat" aria-label="Günün durakları">
-<li style="--c:#E3A80F"><button type="button"><b>07:40</b><span>Vocab</span></button></li>
-<li style="--c:#0F8582"><button type="button"><b>08:15</b><span>Listening</span></button></li>
-<li style="--c:#2C7A4B"><button type="button"><b>10:00</b><span>Reading</span></button></li>
-<li style="--c:#DD5A36"><button type="button"><b>17:00</b><span>Speaking</span></button></li>
-<li style="--c:#C93B2B"><button type="button"><b>21:40</b><span>Writing</span></button></li>
+<ol class="acg-sinav" aria-label="Sınavlar">
+<li style="--c:#E3A80F"><button type="button"><b>YDS</b><span>ÖSYM · 80 soru</span></button></li>
+<li style="--c:#C93B2B"><button type="button"><b>IELTS</b><span>Academic · 0–9</span></button></li>
+<li style="--c:#2D5BD3"><button type="button"><b>TOEFL</b><span>iBT · 1–6</span></button></li>
 </ol>
 <div class="acg-orta">
 <div class="acg-yol" aria-hidden="true">
-<svg viewBox="0 0 600 330">
-<path class="zemin" d="M40 280 C 130 280 110 140 210 160 S 320 300 400 220 S 470 70 560 80"/>
-<path class="serit" d="M40 280 C 130 280 110 140 210 160 S 320 300 400 220 S 470 70 560 80"/>
-<path class="iz" pathLength="1" d="M40 280 C 130 280 110 140 210 160 S 320 300 400 220 S 470 70 560 80"/>
-<g class="durak"><circle r="12" fill="#E3A80F"/><text y="-22">kahvaltı</text></g>
-<g class="durak"><circle r="12" fill="#0F8582"/><text y="-22">otobüs</text></g>
-<g class="durak"><circle r="12" fill="#2C7A4B"/><text y="-22">kütüphane</text></g>
-<g class="durak"><circle r="12" fill="#DD5A36"/><text y="-22">kafe</text></g>
-<g class="durak"><circle r="12" fill="#C93B2B"/><text y="-22">yurt</text></g>
-<g class="acadia-y" transform="translate(40 250)"><g class="gov">
+<svg viewBox="0 0 600 340">
+<g class="zemin">
+<path d="M30 180 H150"/>
+<path data-kol="0" d="M150 180 C 200 180 200 74 262 74 C 340 74 372 98 446 84 S 532 64 560 66"/>
+<path data-kol="1" d="M150 180 C 230 180 262 208 340 190 S 474 162 560 180"/>
+<path data-kol="2" d="M150 180 C 200 180 200 286 262 286 C 340 286 372 262 446 276 S 532 296 560 294"/>
+</g>
+<g class="serit">
+<path d="M30 180 H150"/>
+<path d="M150 180 C 200 180 200 74 262 74 C 340 74 372 98 446 84 S 532 64 560 66"/>
+<path d="M150 180 C 230 180 262 208 340 190 S 474 162 560 180"/>
+<path d="M150 180 C 200 180 200 286 262 286 C 340 286 372 262 446 276 S 532 296 560 294"/>
+</g>
+<path class="iz govde" pathLength="1" d="M30 180 H150"/>
+<g class="kol" style="--c:#E3A80F">
+<path class="iz" pathLength="1" d="M150 180 C 200 180 200 74 262 74 C 340 74 372 98 446 84 S 532 64 560 66"/>
+<g class="durak"><circle r="10"/><text y="34">kelime</text></g>
+<g class="durak"><circle r="10"/><text y="34">cloze</text></g>
+<g class="durak"><circle r="10"/><text y="34">okuma</text></g>
+<g class="durak"><circle r="10"/><text y="34">çeviri</text></g>
+<g class="bayrak"><path class="bez" d="M0 -44h32l-8 9 8 9H0z"/><path class="dir" d="M0 4V-46"/><text x="4" y="-56">YDS · 0–100</text></g>
+</g>
+<g class="kol" style="--c:#C93B2B">
+<path class="iz" pathLength="1" d="M150 180 C 230 180 262 208 340 190 S 474 162 560 180"/>
+<g class="durak"><circle r="10"/><text y="34">listening</text></g>
+<g class="durak"><circle r="10"/><text y="34">reading</text></g>
+<g class="durak"><circle r="10"/><text y="34">writing</text></g>
+<g class="durak"><circle r="10"/><text y="34">speaking</text></g>
+<g class="bayrak"><path class="bez" d="M0 -44h32l-8 9 8 9H0z"/><path class="dir" d="M0 4V-46"/><text x="4" y="-56">IELTS · 0–9</text></g>
+</g>
+<g class="kol" style="--c:#2D5BD3">
+<path class="iz" pathLength="1" d="M150 180 C 200 180 200 286 262 286 C 340 286 372 262 446 276 S 532 296 560 294"/>
+<g class="durak"><circle r="10"/><text y="34">reading</text></g>
+<g class="durak"><circle r="10"/><text y="34">listening</text></g>
+<g class="durak"><circle r="10"/><text y="34">writing</text></g>
+<g class="durak"><circle r="10"/><text y="34">speaking</text></g>
+<g class="bayrak"><path class="bez" d="M0 -44h32l-8 9 8 9H0z"/><path class="dir" d="M0 4V-46"/><text x="4" y="-56">TOEFL · 1–6</text></g>
+</g>
+<g class="tabela" transform="translate(112 176)">
+<rect x="-4" y="-100" width="8" height="100" fill="#C9A77A" stroke="#1A2A5C" stroke-width="2.5"/>
+<path d="M4 -100h40l9 10-9 10H4z" fill="#E3A80F"/><text x="26" y="-85.5">YDS</text>
+<path d="M4 -74h40l9 10-9 10H4z" fill="#C93B2B"/><text x="26" y="-59.5" class="ak">IELTS</text>
+<path d="M4 -48h40l9 10-9 10H4z" fill="#2D5BD3"/><text x="26" y="-33.5" class="ak">TOEFL</text>
+</g>
+<g class="acadia-y" transform="translate(30 150)"><g class="gov">
 <rect x="-14" y="-6" width="28" height="34" rx="12" fill="#C93B2B" stroke="#1A2A5C" stroke-width="3"/>
 <circle cy="-18" r="15" fill="#F6D7B0" stroke="#1A2A5C" stroke-width="3"/>
 <path d="M-15 -22 q15 -16 30 0 q-6 -4 -15 -3 q-9 -1 -15 3z" fill="#1A2A5C"/>
@@ -2261,40 +2303,109 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 </svg>
 </div>
 <div class="acg-kartlar">
+<article class="acg-kart" style="--c:#FFD86B">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-yol"/></svg>
+<b class="acg-rozet">3 sınav × 4 panel</b>
+<span class="mono">kavşak · hangi sınav?</span>
+<h3>Üç sınav, üç ayrı yol.</h3>
+<p>YDS, IELTS ve TOEFL aynı şeyi ölçmüyor. Her birinin kendi dört paneli var; alıştırmalar o sınavın soru tipleri, sırası ve süresiyle kurulu.</p>
+<span class="el">"Which way, Acadia?"</span>
+</article>
 <article class="acg-kart" style="--c:#E3A80F">
-<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><rect x="10" y="78" width="130" height="10" rx="5" fill="#E7DCC3" stroke="#1A2A5C" stroke-width="3"/><path d="M40 40h50v26a18 18 0 0 1-18 18h-14a18 18 0 0 1-18-18z" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M90 48h8a9 9 0 0 1 0 18h-8" fill="none" stroke="#1A2A5C" stroke-width="3"/><path d="M55 30q-5-8 0-16M70 30q-5-8 0-16" fill="none" stroke="#E3A80F" stroke-width="3" stroke-linecap="round"/><rect x="104" y="30" width="34" height="44" rx="4" fill="#FFD86B" stroke="#1A2A5C" stroke-width="3"/><text x="121" y="57" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="13" fill="#1A2A5C">cup</text></svg>
-<span class="mono">07:40 · kahvaltı · Vocab</span>
-<h3>Kelimeyle güne başla.</h3>
-<p>Çay demlenirken beş kelime: kartı çevir, sesini dinle, cümlede gör. Unuttuğun kelime yarın tekrar karşına çıkar.</p>
-<span class="el">"a steaming cup of tea"</span>
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-kelime"/></svg>
+<b class="acg-rozet">16 soru</b>
+<span class="mono">YDS · 1/4 · 1–16. sorular</span>
+<h3>Kelime ve dil bilgisi.</h3>
+<p>Beş seçenekten doğru kelime, doğru zaman, doğru bağlaç. Her yanlışın yanında tek satırlık kural; zorlandığın kalıp ertesi gün yine karşına çıkar.</p>
+<span class="el">"despite · although · however"</span>
 </article>
 <article class="acg-kart" style="--c:#0F8582">
-<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><rect x="12" y="30" width="126" height="54" rx="12" fill="#0F8582" stroke="#1A2A5C" stroke-width="3"/><rect x="24" y="40" width="26" height="20" rx="3" fill="#D9ECF6" stroke="#1A2A5C" stroke-width="2.5"/><rect x="58" y="40" width="26" height="20" rx="3" fill="#D9ECF6" stroke="#1A2A5C" stroke-width="2.5"/><rect x="92" y="40" width="34" height="20" rx="3" fill="#D9ECF6" stroke="#1A2A5C" stroke-width="2.5"/><circle cx="40" cy="88" r="10" fill="#1A2A5C"/><circle cx="110" cy="88" r="10" fill="#1A2A5C"/><path d="M58 18q8-10 16 0M52 14q14-18 28 0" fill="none" stroke="#0F8582" stroke-width="3" stroke-linecap="round"/></svg>
-<span class="mono">08:15 · otobüs · Listening</span>
-<h3>Yolda kulağın açık.</h3>
-<p>Kampüs duyurusu, bir podcast, kafede iki kişi. Önce boşluk doldur, sonra cümleyi tekrar et; hız senin elinde.</p>
-<span class="el">"the next stop is Main Library"</span>
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-bosluk"/></svg>
+<b class="acg-rozet">20 soru</b>
+<span class="mono">YDS · 2/4 · 17–36. sorular</span>
+<h3>Cloze ve cümle tamamlama.</h3>
+<p>Boşluklu paragrafta bağlamı oku, yarım cümlenin öteki yarısını mantığından bul. Bağlaç ve zaman uyumu tek tek işaretlenir.</p>
+<span class="el">"…, whereas the latter"</span>
 </article>
 <article class="acg-kart" style="--c:#2C7A4B">
-<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><rect x="16" y="84" width="118" height="8" fill="#1A2A5C"/><rect x="24" y="30" width="16" height="54" fill="#2C7A4B" stroke="#1A2A5C" stroke-width="3"/><rect x="40" y="40" width="14" height="44" fill="#FFD86B" stroke="#1A2A5C" stroke-width="3"/><rect x="54" y="24" width="18" height="60" fill="#C93B2B" stroke="#1A2A5C" stroke-width="3"/><rect x="80" y="46" width="52" height="38" rx="3" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M86 56h40M86 64h40M86 72h28" stroke="#2C7A4B" stroke-width="3"/></svg>
-<span class="mono">10:00 · kütüphane · Reading</span>
-<h3>Gazeteyi aç, oku.</h3>
-<p>Konusunu küpürden seçtiğin bir gazete: sayfa çevirir, bilmediğin kelimeye dokunursun, sonunda üç soru.</p>
-<span class="el">"campus news, page 2"</span>
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-okuma"/></svg>
+<b class="acg-rozet">29 soru</b>
+<span class="mono">YDS · 3/4 · 43–62 ve 72–80</span>
+<h3>Okuma ve paragraf.</h3>
+<p>Akademik paragrafta ana fikir ve çıkarım; ardından paragrafı tamamla, akışı bozan cümleyi bul. Süre sayacı sınavdaki gibi akar.</p>
+<span class="el">"Which is NOT mentioned?"</span>
 </article>
-<article class="acg-kart" style="--c:#DD5A36">
-<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><path d="M14 22h70a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H40l-14 12v-12h-12a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" fill="#DD5A36" stroke="#1A2A5C" stroke-width="3"/><path d="M66 48h70a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10h-12v12l-14-12H66a10 10 0 0 1-10-10V58a10 10 0 0 1 10-10z" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M24 40h50M76 64h56" stroke="#1A2A5C" stroke-width="3" stroke-linecap="round"/></svg>
-<span class="mono">17:00 · kafe · Speaking</span>
-<h3>Sesli söyle.</h3>
-<p>Kahve siparişi, tanışma, fikrini savunma. Konuşursun, Acadingo dinler; telaffuz ve akıcılık için sana tek bir ipucu verir.</p>
-<span class="el">"could I get a flat white?"</span>
+<article class="acg-kart" style="--c:#2D5BD3">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-ceviri"/></svg>
+<b class="acg-rozet">15 soru</b>
+<span class="mono">YDS · 4/4 · 37–42 ve 63–71</span>
+<h3>Çeviri ve anlam.</h3>
+<p>İngilizce–Türkçe çeviri, diyalog tamamlama, anlamca en yakın cümle. Aynı fikri başka bir cümlede tanımayı öğrenirsin.</p>
+<span class="el">"en yakın anlamlı cümle"</span>
+</article>
+<article class="acg-kart" style="--c:#0F8582">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-dinle"/></svg>
+<b class="acg-rozet">40 soru · ~30 dk</b>
+<span class="mono">IELTS · 1/4 · Listening</span>
+<h3>Dört kayıt, tek dinleyiş.</h3>
+<p>Gündelik bir konuşmadan akademik bir derse dört bölüm; her kayıt bir kez çalınır. Önce soruyu oku, sonra dinle: boşluk doldur, haritayı işaretle.</p>
+<span class="el">"the seminar has moved to room 4B"</span>
+</article>
+<article class="acg-kart" style="--c:#2C7A4B">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-okuma"/></svg>
+<b class="acg-rozet">40 soru · 60 dk</b>
+<span class="mono">IELTS · 2/4 · Reading</span>
+<h3>Üç pasaj, bir saat.</h3>
+<p>True / False / Not Given, başlık eşleştirme, özet tamamlama. Her soru tipinin kendi stratejisi var; sayaç sınavdaki gibi işler.</p>
+<span class="el">"NOT GIVEN ≠ FALSE"</span>
 </article>
 <article class="acg-kart" style="--c:#C93B2B">
-<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><rect x="10" y="80" width="130" height="8" fill="#1A2A5C"/><rect x="30" y="50" width="70" height="30" rx="3" fill="#fff" stroke="#1A2A5C" stroke-width="3"/><path d="M38 60h44M38 68h30" stroke="#C93B2B" stroke-width="3"/><path d="M116 80V40l-12-14h24z" fill="#FFD86B" stroke="#1A2A5C" stroke-width="3"/><path d="M98 72l18-18" stroke="#C93B2B" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="16" r="9" fill="#F5EFE2" stroke="#1A2A5C" stroke-width="2.5"/></svg>
-<span class="mono">21:40 · yurt odası · Writing</span>
-<h3>Günü yaz, kalem düzeltsin.</h3>
-<p>Kısa bir günlük ya da IELTS görevi. Kırmızı kalem hataları işaretler, banda göre ne kadar yaklaştığını gösterir.</p>
-<span class="el">"today I finally understood…"</span>
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-yaz"/></svg>
+<b class="acg-rozet">2 görev · 60 dk</b>
+<span class="mono">IELTS · 3/4 · Writing</span>
+<h3>Grafik ve deneme.</h3>
+<p>Task 1'de grafiği en az 150, Task 2'de görüşünü en az 250 kelimeyle yaz. Kırmızı kalem dört değerlendirme ölçütüne göre işaretler.</p>
+<span class="el">"The chart illustrates…"</span>
+</article>
+<article class="acg-kart" style="--c:#DD5A36">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-konus"/></svg>
+<b class="acg-rozet">3 bölüm · 11–14 dk</b>
+<span class="mono">IELTS · 4/4 · Speaking</span>
+<h3>Tanış, anlat, tartış.</h3>
+<p>Kısa tanışma, iki dakikalık konu kartı, ardından tartışma. Konuşursun, Acadingo dinler; akıcılık ve telaffuz için ipucu verir.</p>
+<span class="el">"I'd like to talk about…"</span>
+</article>
+<article class="acg-kart" style="--c:#2C7A4B">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-okuma"/></svg>
+<b class="acg-rozet">uyarlamalı</b>
+<span class="mono">TOEFL · 1/4 · Reading</span>
+<h3>Kelimeden pasaja.</h3>
+<p>Yarım kalmış kelimeleri tamamla, gündelik bir metni oku, akademik pasaja geç. 2026 biçiminde bölüm iki aşamalı: ikinci aşama ilkine göre ayarlanır.</p>
+<span class="el">"Complete the Words"</span>
+</article>
+<article class="acg-kart" style="--c:#0F8582">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-dinle"/></svg>
+<b class="acg-rozet">uyarlamalı</b>
+<span class="mono">TOEFL · 2/4 · Listening</span>
+<h3>Kısa kayıtlar, tek sefer.</h3>
+<p>Duyduğun cümleye uygun cevabı seç; konuşma, duyuru ve akademik konuşma dinle. Bu bölüm de iki aşamalı ilerler.</p>
+<span class="el">"Listen to an Announcement"</span>
+</article>
+<article class="acg-kart" style="--c:#C93B2B">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-yaz"/></svg>
+<b class="acg-rozet">3 görev · ~23 dk</b>
+<span class="mono">TOEFL · 3/4 · Writing</span>
+<h3>Cümle, e-posta, tartışma.</h3>
+<p>Karışık kelimelerden cümle kur, kısa bir e-posta yaz, sınıf tartışmasına görüşünü ekle. Üç görev, üç ayrı yazı dili.</p>
+<span class="el">"Build a Sentence"</span>
+</article>
+<article class="acg-kart" style="--c:#DD5A36">
+<svg class="sahne" viewBox="0 0 150 110" aria-hidden="true"><use href="#acg-s-konus"/></svg>
+<b class="acg-rozet">2 görev · ~8 dk</b>
+<span class="mono">TOEFL · 4/4 · Speaking</span>
+<h3>Tekrar et, cevapla.</h3>
+<p>Duyduğun cümleyi aynen tekrar et, sonra mülakat sorularına cevap ver. Konuşursun, Acadingo dinler ve telaffuz için ipucu verir.</p>
+<span class="el">"Take an Interview"</span>
 </article>
 </div>
 </div>
@@ -2302,10 +2413,32 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 </div>
 </div>
 <div class="acg-son">
-<span class="acg-renkler" aria-hidden="true"><i style="background:#E3A80F"></i><i style="background:#0F8582"></i><i style="background:#2C7A4B"></i><i style="background:#DD5A36"></i><i style="background:#C93B2B"></i></span>
-<h3>Senin günün de beş durak.</h3>
+<span class="acg-renkler" aria-hidden="true"><i style="background:#E3A80F"></i><i style="background:#C93B2B"></i><i style="background:#2D5BD3"></i></span>
+<h3>Sınavını seç, paketini al.</h3>
+<p class="acg-son-p">Her paket tek bir sınava ayrılmış dört paneli açar.</p>
+<div class="acg-pk">
+<article class="acg-pkt" style="--c:#E3A80F">
+<span class="mono">ÖSYM · 80 soru · 180 dk</span>
+<h4>YDS</h4>
+<ul><li>Kelime ve dil bilgisi</li><li>Cloze ve cümle tamamlama</li><li>Okuma ve paragraf</li><li>Çeviri ve anlam</li></ul>
+<div class="acg-fiyat"><b data-fiyat="yds">çok yakında</b><small>paket fiyatı</small></div>
+</article>
+<article class="acg-pkt" style="--c:#C93B2B">
+<span class="mono">Academic · band 0–9</span>
+<h4>IELTS</h4>
+<ul><li>Listening</li><li>Reading</li><li>Writing</li><li>Speaking</li></ul>
+<div class="acg-fiyat"><b data-fiyat="ielts">çok yakında</b><small>paket fiyatı</small></div>
+</article>
+<article class="acg-pkt" style="--c:#2D5BD3">
+<span class="mono">iBT · 2026 biçimi · 1–6</span>
+<h4>TOEFL</h4>
+<ul><li>Reading</li><li>Listening</li><li>Writing</li><li>Speaking</li></ul>
+<div class="acg-fiyat"><b data-fiyat="toefl">çok yakında</b><small>paket fiyatı</small></div>
+</article>
+</div>
 <a class="acg-btn" href="ingilizce/">Acadingo'yu aç <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <small>Acadex hesabınla açılır · kurulum yok</small>
+<small class="acg-dn">YDS soru aralıkları 2026-YDS/1 İngilizce kitapçığına göredir; ÖSYM sonraki sınavlarda değiştirebilir. TOEFL'da okuma ve dinleme uyarlamalı olduğu için soru sayısı ve süre sınavdan sınava değişir.</small>
 </div>
 </section>
 
@@ -2455,7 +2588,7 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <li><button type="button" class="drt-c" data-drt-c="unut" aria-controls="drt-unut" aria-pressed="false"><i aria-hidden="true"></i>Okuyorum ama unutuyorum</button></li>
 <li><button type="button" class="drt-c" data-drt-c="eksik" aria-controls="drt-eksik" aria-pressed="false"><i aria-hidden="true"></i>Neyi bilmediğimi bilmiyorum</button></li>
 <li><button type="button" class="drt-c" data-drt-c="odak" aria-controls="drt-odak" aria-pressed="false"><i aria-hidden="true"></i>Masaya oturunca dağılıyorum</button></li>
-<li><button type="button" class="drt-c" data-drt-c="ing" aria-controls="drt-ing" aria-pressed="false"><i aria-hidden="true"></i>Dersler İngilizce, zorlanıyorum</button></li>
+<li><button type="button" class="drt-c" data-drt-c="ing" aria-controls="drt-ing" aria-pressed="false"><i aria-hidden="true"></i>YDS, IELTS ya da TOEFL'a hazırlanıyorum</button></li>
 <li><button type="button" class="drt-c" data-drt-c="saglik" aria-controls="drt-saglik" aria-pressed="false"><i aria-hidden="true"></i>Sağlık okuyorum, ezber bitmiyor</button></li>
 </ul>
 <div class="drt-cevap" aria-live="polite">
@@ -2499,10 +2632,10 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <i class="drt-tape" aria-hidden="true"></i>
 <svg class="drt-ic" viewBox="0 0 120 120" aria-hidden="true" style="--k:#E6DDF7"><path class="dolu" d="M14 24h62a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H44l-16 14V70H14a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z"/><path d="M22 42h46M22 54h30"/><path d="M90 52h16a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-4v12l-14-12"/></svg>
 <span class="drt-arac">Acadingo</span>
-<h3>İngilizce, günün içinde.</h3>
-<p>Kahvaltıda kelime, yolda dinleme, kütüphanede okuma, kafede konuşma, gece yazma. Beş kısa durak; yazdığını kırmızı kalem düzeltir, konuştuğunu Acadingo dinler.</p>
-<div class="drt-git"><a class="drt-btn" href="ingilizce/">Acadingo'yu aç</a><a class="drt-lnk" href="#acadingo">beş durağa bak ↑</a></div>
-<span class="drt-not" aria-hidden="true">07:40 → 21:40</span>
+<h3>Sınavına göre İngilizce.</h3>
+<p>YDS, IELTS ve TOEFL için ayrı ayrı dörder panel; alıştırmalar o sınavın soru tipleri ve süreleriyle. Yazdığını kırmızı kalem düzeltir, konuştuğunu Acadingo dinler.</p>
+<div class="drt-git"><a class="drt-btn" href="ingilizce/">Acadingo'yu aç</a><a class="drt-lnk" href="#acadingo">üç yola bak ↑</a></div>
+<span class="drt-not" aria-hidden="true">YDS · IELTS · TOEFL</span>
 </article>
 <article class="drt-k" id="drt-saglik" data-drt-k="saglik" tabindex="-1" hidden>
 <i class="drt-tape" aria-hidden="true"></i>

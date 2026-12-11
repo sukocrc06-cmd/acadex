@@ -75,13 +75,25 @@ test('landing: Acadingo bağlantısı üst menü, yapışkan menü ve alt menüd
   assert.doesNotMatch(h, /Acadex English|>English<\/a>/, 'eski ad kalmadı');
 });
 
-/* 07.11.2026 Acadingo: tanıtım sahnesi "bir günün beş durağı" (css/acadingo-tanitim.css, js/acadingo-tanitim.js) */
-test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, beş durak ve panele giden buton', () => {
+/* 11.12.2026 Acadingo: tanıtım sahnesi "üç sınav, üç yol" (css/acadingo-tanitim.css, js/acadingo-tanitim.js).
+   07.11 "bir günün beş durağı" sahnesinin yerine: kavşak + YDS/IELTS/TOEFL × 4 panel, sonunda paket kartları.
+   YDS'de dinleme/konuşma/yazma yok: YDS kolu kendi soru türlerinden dört panel, aralıklar 80 soruyu kapsar. */
+test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, kavşak + üç sınav × dört panel ve panele giden buton', () => {
   const h = read('index.html'), i = h.indexOf('<section id="acadingo"'), m = h.indexOf('<section id="medlab"'), g = h.indexOf('<section id="gizlilik"');
   assert.ok(m > 0 && m < i && i < g, 'sıra: medlab < acadingo < gizlilik');
   const sec = h.slice(i, g);
-  assert.equal((sec.match(/<article class="acg-kart"/g) || []).length, 5);
-  ['07:40', '08:15', '10:00', '17:00', '21:40'].forEach(t => assert.ok(sec.includes('<b>' + t + '</b>'), t));
+  assert.equal((sec.match(/<article class="acg-kart"/g) || []).length, 13, 'kavşak + 3 × 4 panel');
+  assert.deepEqual((sec.match(/<span class="mono">(YDS|IELTS|TOEFL) · \d\/4/g) || []).map((x) => x.slice(19)), ['YDS · 1/4', 'YDS · 2/4', 'YDS · 3/4', 'YDS · 4/4', 'IELTS · 1/4', 'IELTS · 2/4', 'IELTS · 3/4', 'IELTS · 4/4', 'TOEFL · 1/4', 'TOEFL · 2/4', 'TOEFL · 3/4', 'TOEFL · 4/4']);
+  assert.equal((sec.match(/<g class="kol"/g) || []).length, 3);
+  assert.equal((sec.match(/<g class="durak">/g) || []).length, 12);
+  assert.ok(['<b>YDS</b>', '<b>IELTS</b>', '<b>TOEFL</b>'].every((x) => sec.includes(x)), 'sınav çipleri');
+  /* YDS rozetleri 80 soruyu tam kapsar; YDS kartlarında Listening/Speaking/Writing yok */
+  const yds = [...sec.matchAll(/<b class="acg-rozet">(\d+) soru<\/b>/g)].map((x) => +x[1]);
+  assert.equal(yds.reduce((s, x) => s + x, 0), 80);
+  const ydsKart = sec.split('<article class="acg-kart"').filter((x) => x.includes('<span class="mono">YDS ·')).join('');
+  assert.doesNotMatch(ydsKart, /Listening|Speaking|Writing/);
+  assert.equal((sec.match(/<article class="acg-pkt"/g) || []).length, 3, 'üç paket kartı');
+  assert.equal((sec.match(/data-fiyat="(yds|ielts|toefl)">çok yakında</g) || []).length, 3, 'fiyat yok, "çok yakında"');
   assert.match(sec, /<a class="acg-btn" href="ingilizce\/">Acadingo'yu aç/);
   assert.match(h, /<link rel="stylesheet" href="css\/acadingo-tanitim.css">/);
   assert.match(h, /<script src="js\/acadingo-tanitim.js"><\/script>/);
@@ -92,6 +104,7 @@ test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, beş durak ve pa
   const js = read('js/acadingo-tanitim.js');
   assert.match(js, /getPointAtLength/);
   assert.match(js, /Math\.floor\(p \* N\)/);
+  assert.match(js, /\.zemin \[data-kol=/, 'yol ölçüsü pathLength\'siz zeminden');
 });
 
 /* 08.11.2026 "Derdini seç": tanıtım sayfasındaki ekip notlarının yerine (css/acadex-dert.css, js/acadex-dert.js) */
