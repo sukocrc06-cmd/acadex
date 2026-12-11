@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FORMULO · kapı (formulo/assets/kapi.js), 08.11.2026 (Acadingo kapısının eşi)
+   FORMULO · kapı (formulo/assets/kapi.js), 08.11.2026
    Formulo landing'den ve masadan açılan ayrı bir yer; kendi giriş ya da kayıt
    ekranı yok. Yalnız oturumu açık ve erişimi olan Acadex hesapları görür:
      - oturum yoksa: kilit kartı, "Acadex hesabınla giriş yap" (../login.html)

@@ -35,7 +35,7 @@
    - Teknik kayıt: son JS hataları, başarısız istekler, açık kart/sınav/lab (yalnız ekipte toplanır; e-posta, anahtar, sorgu ayıklanır).
    - Önem, benzer açık kayıt + "bende de oluyor", görüntü üstüne çizme/karartma (js/acadex-test-ciz.js).
    - Benzer kayıt: pencere açılınca o sayfanın açık kayıtları; yazdıkça başlık + açıklamaya göre (benzerler).
-   Öteki sayfalar (CAD, Atölye, Formulo, Acadingo, tanıtım, yeni sekmede lab): js/acadex-test-yukle.js.
+   Öteki sayfalar (CAD, Atölye, Formulo, tanıtım, yeni sekmede lab): js/acadex-test-yukle.js.
    ========================================================================== */
 (function () {
   'use strict';

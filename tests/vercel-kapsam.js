@@ -55,7 +55,7 @@ test('2 uygulama dosyaları ve lisanslar yayında kalır', () => {
     assert.ok(DOSYA.includes(p) && !DISLA(p), 'dışlandı: ' + p);
   const lis = DOSYA.filter((p) => /(^|\/)(LISANS|LICEN[CS]E)[^/]*$|THIRD-PARTY/i.test(p) && !/^(node_modules|tests|supabase)\//.test(p));
   assert.ok(lis.length >= 3, 'lisans dosyası bulunamadı'); lis.forEach((p) => assert.ok(!DISLA(p), 'lisans dışlandı: ' + p));
-  for (const kok of ['js/', 'css/', 'kids/', 'labs/', 'assets/', 'formulo/', 'ingilizce/']) {
+  for (const kok of ['js/', 'css/', 'kids/', 'labs/', 'assets/', 'formulo/']) {
     const hep = DOSYA.filter((p) => p.startsWith(kok)); assert.ok(hep.length > 0, kok); assert.deepEqual(hep.filter(DISLA), [], 'uygulama klasöründen dışlanan: ' + kok);
   }
   assert.ok(DOSYA.filter((p) => /\.html$/.test(p) && !/^(tests|supabase|tools)\//.test(p)).every((p) => !DISLA(p)), 'yayın HTML\'i dışlandı');
@@ -106,7 +106,7 @@ test('R1 Cloudflare: git\'teki her iç dosya _redirects ile kapanır (tests, fix
 test('R2 Cloudflare: uygulama dosyaları, lisanslar ve sayfaların başvurduğu dosyalar yönlendirilmez', () => {
   for (const p of ['index.html', 'dashboard.html', 'acadex-sunum.html', 'js/acadex-ink.js', 'css/acadex-ink.css', 'js/i18n-en.js', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'kids/index.html', 'kids/sw.js', 'THIRD-PARTY-LICENSES.md', 'labs/anatomi/data/LISANS.txt'])
     assert.ok(DOSYA.includes(p) && !KAPAT(p), 'yönlendirildi: ' + p);
-  for (const kok of ['js/', 'css/', 'kids/', 'labs/', 'assets/', 'formulo/', 'ingilizce/']) assert.deepEqual(DOSYA.filter((p) => p.startsWith(kok) && KAPAT(p)), [], kok);
+  for (const kok of ['js/', 'css/', 'kids/', 'labs/', 'assets/', 'formulo/']) assert.deepEqual(DOSYA.filter((p) => p.startsWith(kok) && KAPAT(p)), [], kok);
   const VAR = new Set(DOSYA), kirik = [];
   for (const p of DOSYA.filter((x) => !KAPAT(x) && /\.html$|(^|\/)sw\.js$/.test(x))) {
     const t = fs.readFileSync(path.join(ROOT, p), 'utf8'), dizin = path.posix.dirname(p);
@@ -146,7 +146,7 @@ test('P1 paketleyici: git\'teki iç dosyaların hiçbiri dist\'e girmez; uygulam
   assert.ok(DOSYA.some((p) => /^(js|css|labs|assets)\/.+\.(woff2?|ttf|otf)$/.test(p) && PAKET_IN.includes(p)), 'yazı tipi');
 });
 test('P2 paketleyici: yalnız Node/kaynak/geliştirme dosyaları uygulama klasörlerinden çıkar; dist\'teki sayfa ve service worker başvuruları kırılmaz', () => {
-  const cik = DOSYA.filter((p) => /^(js|css|kids|labs|assets|formulo|ingilizce)\//.test(p) && !PAKET_IN.includes(p));
+  const cik = DOSYA.filter((p) => /^(js|css|kids|labs|assets|formulo)\//.test(p) && !PAKET_IN.includes(p));
   /* #94 yayın öncesi: Kids Kokoro ses üreticisi (05.12, Node betiği + Python işçisi) yayına girmez; beklenen liste o tarihte güncellenmemişti */
   assert.deepEqual(cik.sort(), ['kids/assets/birlestir.js', 'kids/assets/kids-uzay3d.src.js', 'kids/ses/katalog.js', 'kids/ses/kayit-metni.csv', 'kids/ses/kokoro.js', 'kids/ses/kokoro_isci.py', 'kids/ses/uret.js'], 'beklenmeyen dışlama');
   assert.equal(paketNeden(PK.neden, 'kids/ses/uret.js'), 'node-betigi'); assert.equal(paketNeden(PK.neden, 'kids/ses/kokoro.js'), 'node-betigi'); assert.equal(paketNeden(PK.neden, 'kids/ses/kokoro_isci.py'), 'uzanti'); assert.equal(paketNeden(PK.neden, 'kids/assets/kids-uzay3d.src.js'), 'kaynak');

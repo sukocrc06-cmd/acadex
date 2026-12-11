@@ -1,7 +1,7 @@
 /* ==========================================================================
    ACADEX TEST · öteki sayfalar için yükleyici (js/acadex-test-yukle.js) · 08.12.2026
    "Bildir" düğmesini (js/acadex-test.js) panelin dışındaki sayfalara taşır: CAD, Atölye, Formulo,
-   Acadingo, tanıtım sayfası ve yeni sekmede açılan lab'lar.
+   tanıtım sayfası ve yeni sekmede açılan lab'lar.
      <script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadex CAD"></script>
    Ekipte olmayan kullanıcıya yük getirmez: oturum yoksa hiçbir şey yapmaz; varsa tek küçük istekle
    tp_members'a sorar (yanıt cihazda 12 saat saklanır) ve ekipteyse düğmeyi yükler.
