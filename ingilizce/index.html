@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <script>/* kapı: son 30 dk içinde doğrulandıysa açık başla (assets/kapi.js yine denetler) */try{if(Date.now()-(+sessionStorage.getItem('acx.kapi')||0)<18e5)document.documentElement.classList.remove('kapi')}catch(e){}</script>
-<title>Acadingo · by Acadex</title>
-<meta name="description" content="Kahvaltıda kelime, otobüste dinleme, kütüphanede okuma, kafede konuşma, akşam bir paragraf. Üniversite öğrencisinin gününe dağılmış İngilizce.">
+<title>Acadingo · YDS · IELTS · TOEFL · by Acadex</title>
+<meta name="description" content="YDS, IELTS ve TOEFL için ayrı ayrı dörder panel: her biri o sınavın kendi bölümleri, soru tipleri ve süreleriyle. Sınavını seç, hedef puanını yaz.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/ing.css">
+<link rel="stylesheet" href="assets/dosya.css">
 <style>
 body{--c:var(--mavi)}
 /* defter kapağı */
@@ -55,59 +56,79 @@ body{--c:var(--mavi)}
 .mektup .el{font-size:26px;color:var(--mavi)}
 </style>
 </head>
-<body data-panel="" data-sayfa="hub" data-ipucu="Hepsini aynı gün yapmak zorunda değilsin; bir durak bile seri sayılır.|Günün rotası sabah kelimeyle başlar, akşam bir paragrafla biter.|Kaldığın yeri defter hatırlıyor; sayfayı kapatman sorun değil.">
+<body data-panel="" data-sayfa="hub" data-ipucu="Önce sınavını seç; dosya o sınavın sayfasından açılır.|YDS'de dinleme ve konuşma yok; paragrafa ağırlık ver.|Sınav panelleri hazırlanırken genel paneller açık; ilerlemen orada duruyor.">
 <header class="ust"><div class="wrap">
   <a class="marka" href="index.html" aria-current="page"><img src="../assets/landing/acadex-logo.png" alt=""><b>Acadingo</b><span class="el">by Acadex</span></a>
-  <nav class="sekme" aria-label="Beceriler">
-    <a href="vocab.html" style="--t:var(--vocab)"><i></i>Vocab</a>
-    <a href="listening.html" style="--t:var(--listening)"><i></i>Listening</a>
-    <a href="reading.html" style="--t:var(--reading)"><i></i>Reading</a>
-    <a href="speaking.html" style="--t:var(--speaking)"><i></i>Speaking</a>
-    <a href="writing.html" style="--t:var(--writing)"><i></i>Writing</a>
+  <nav class="sekme" aria-label="Sınavlar">
+    <a href="#dosya" data-sinav-git="yds" style="--t:#E3A80F"><i></i>YDS</a>
+    <a href="#dosya" data-sinav-git="ielts" style="--t:#C93B2B"><i></i>IELTS</a>
+    <a href="#dosya" data-sinav-git="toefl" style="--t:#2D5BD3"><i></i>TOEFL</a>
+    <a href="#genel" style="--t:var(--ink3)"><i></i>Genel İngilizce</a>
   </nav>
 </div></header>
 
 <main>
 <section class="kah"><div class="wrap">
   <div>
-    <span class="yer" data-gir="yukari"><span class="saat">güz 2026</span><span class="el">dönem defteri</span></span>
-    <h1 class="disp" data-gir="yukari" style="--d:.08s">İngilizce, gününün <span class="alt">arasına<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 30 2, 64 9, 98 5"/></svg></span> sıkışsın.</h1>
-    <p class="giris" data-gir="yukari" style="--d:.16s">Ayrı bir çalışma saati açmana gerek yok. Kahvaltıda kelime, otobüste dinleme, kütüphanede okuma, kafede konuşma, akşam bir paragraf. Her durak on beş dakika.</p>
-    <div class="dugmeler" data-gir="yukari" style="--d:.24s">
-      <a class="btn ana" href="vocab.html">Sabahtan başla</a>
-      <a class="btn" href="#rota">Günü gör</a>
+    <span class="yer" data-gir="yukari"><span class="saat">güz 2026</span><span class="el">sınav dosyası</span></span>
+    <h1 class="disp" data-gir="yukari" style="--d:.08s">Sınavın belli, <span class="alt">dosyan<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 30 2, 64 9, 98 5"/></svg></span> hazır.</h1>
+    <p class="giris" data-gir="yukari" style="--d:.16s">YDS, IELTS ve TOEFL aynı İngilizceyi ölçmüyor. Her sınav için ayrı dört panel; her biri o sınavın kendi bölümleri, soru tipleri ve süreleriyle. Sınavını seç, hedef puanını yaz.</p>
+    <div class="ds-sec" role="radiogroup" aria-label="Hazırlandığın sınav" data-ds-sec data-gir="yukari" style="--d:.22s">
+      <button type="button" role="radio" aria-checked="false" data-s="yds" style="--t:#E3A80F;--y:var(--ink)"><b>YDS</b><small>ÖSYM · 80 soru</small></button>
+      <button type="button" role="radio" aria-checked="false" data-s="ielts" style="--t:#C93B2B;--y:#fff"><b>IELTS</b><small>Academic · 0–9</small></button>
+      <button type="button" role="radio" aria-checked="false" data-s="toefl" style="--t:#2D5BD3;--y:#fff"><b>TOEFL</b><small>iBT 2026 · 1–6</small></button>
     </div>
-    <div class="postit simdi" id="simdi" data-gir="bant" style="--d:.4s" aria-live="polite"></div>
+    <div class="ds-hedef" data-gir="yukari" style="--d:.28s">
+      <label>hedef puanın <input type="number" inputmode="decimal" data-ds-hedef disabled placeholder="önce sınavı seç" aria-describedby="ds-olcek"></label>
+      <small id="ds-olcek" data-ds-olcek>YDS 0–100 · IELTS 0–9 · TOEFL 1–6</small>
+    </div>
+    <div class="dugmeler" data-gir="yukari" style="--d:.34s">
+      <a class="btn ana" href="#dosya" data-sinav-git="" data-ds-ac>Dosyayı aç</a>
+      <a class="btn" href="#genel">Genel İngilizce</a>
+    </div>
   </div>
   <div class="kapak" data-gir="dus" style="--r:2deg;--d:.1s">
     <div class="cilt">
-      <div class="etk"><small>ad · bölüm · dönem</small><b>Acadingo</b><span class="el">hazırlıktan C1'e, sınava kadar</span></div>
-      <div class="cikartma c1">B1<br>→ B2</div>
+      <div class="etk"><small>ad · sınav · hedef</small><b>Acadingo</b><span class="el">sınav dosyası: YDS, IELTS, TOEFL</span></div>
+      <div class="cikartma c1" data-ds-cikartma>hedef<br>?</div>
       <div class="cikartma c2">dokunma, benim!</div>
     </div>
     <span class="lastik" aria-hidden="true"></span>
-    <a class="ayr" href="vocab.html" style="top:8%;background:var(--vocab)"><span>Vocab</span></a>
-    <a class="ayr" href="listening.html" style="top:25%;background:#7FD3CF"><span>Listening</span></a>
-    <a class="ayr" href="reading.html" style="top:42%;background:#9ED4AE"><span>Reading</span></a>
-    <a class="ayr" href="speaking.html" style="top:59%;background:#F4A487"><span>Speaking</span></a>
-    <a class="ayr" href="writing.html" style="top:76%;background:#EE9A8F"><span>Writing</span></a>
+    <a class="ayr ds-ayr" href="#dosya" data-sinav-git="yds" style="top:10%;background:#E3A80F"><span>YDS</span></a>
+    <a class="ayr ds-ayr" href="#dosya" data-sinav-git="ielts" style="top:38%;background:#E98A7E"><span>IELTS</span></a>
+    <a class="ayr ds-ayr" href="#dosya" data-sinav-git="toefl" style="top:66%;background:#8EA9EA"><span>TOEFL</span></a>
     <svg class="acadia2" viewBox="-62 -62 124 124" aria-hidden="true"><path d="M0 -52 C7 -19 19 -7 52 0 C19 7 7 19 0 52 C-7 19 -19 7 -52 0 C-19 -7 -7 -19 0 -52 Z" fill="#FFD86B" stroke="#1A2A5C" stroke-width="4" stroke-linejoin="round"/><ellipse cx="-17" cy="11" rx="6" ry="3.5" fill="#F29C94"/><ellipse cx="17" cy="11" rx="6" ry="3.5" fill="#F29C94"/><ellipse cx="-10" cy="-4" rx="6.5" ry="8" fill="#fff" stroke="#1A2A5C" stroke-width="2.5"/><circle cx="-9" cy="-3" r="3.6" fill="#1A2A5C"/><ellipse cx="10" cy="-4" rx="6.5" ry="8" fill="#fff" stroke="#1A2A5C" stroke-width="2.5"/><circle cx="11" cy="-3" r="3.6" fill="#1A2A5C"/><path d="M-6 10 Q0 16 6 10" fill="none" stroke="#1A2A5C" stroke-width="3" stroke-linecap="round"/></svg>
   </div>
 </div></section>
 
-<section class="sahne ac-sahne" id="ac" data-adim="6" aria-label="Defterin: beş beceri, beş sayfa" data-acadia="Kaydır; defter açılıyor, her sayfada bir becerinin ağacı var.">
+<section class="sahne ac-sahne ds-sahne" id="dosya" data-adim="13" aria-label="Sınav dosyası: üç sınav, on iki sayfa" data-acadia="Kaydır; dosya açılıyor, her sayfada sınavın bir bölümü var.">
   <div class="ac-yapis">
     <div class="ac-kitap">
+      <div class="ds-sekmeler" aria-label="Sınava git"></div>
       <div class="ac-sag" aria-live="polite"></div>
       <div class="ac-kapak">
-        <div class="yuz"><div class="etk"><small>dönem defteri</small><b>Acadingo</b><span class="el">beş beceri, beş sayfa</span></div><span class="lastik" aria-hidden="true"></span><span class="kaydir mono" aria-hidden="true">kaydır ↓</span></div>
-        <div class="arka"><span class="etiket">içindekiler</span><ol class="ac-ici"></ol><p class="el">Her dal bir basamak. Beşi açılınca rozet “usta” olur.</p></div>
+        <div class="yuz"><div class="etk"><small>sınav dosyası</small><b>Acadingo</b><span class="el">üç sınav, on iki sayfa</span></div><span class="ds-renk" aria-hidden="true"><i style="background:#E3A80F"></i><i style="background:#C93B2B"></i><i style="background:#2D5BD3"></i></span><span class="lastik" aria-hidden="true"></span><span class="kaydir mono" aria-hidden="true">kaydır ↓</span></div>
+        <div class="arka"><span class="etiket">içindekiler</span><ol class="ac-ici"></ol><p class="el">Sayfalar sınavın kendi sırasıyla. Sınav paneli hazır olana kadar her sayfa en yakın genel panele götürür.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="bolum" id="beceri"><div class="wrap">
+<section class="bolum" id="genel"><div class="wrap">
+  <div class="genel-ust">
+    <div class="bolum-b" data-gir="yukari"><span class="el">genel İngilizce</span><h2 class="disp">Sınavdan bağımsız, her gün.</h2><p>Sınav panelleri hazırlanırken beş genel panel açık. Bitirdiğin alıştırmalar, seri ve beceri puanların burada duruyor.</p></div>
+    <div class="postit simdi" id="simdi" data-gir="bant" aria-live="polite"></div>
+  </div>
+  <nav class="gp-liste" aria-label="Genel paneller" data-gir="yukari">
+    <a class="gp" href="vocab.html" style="--t:var(--vocab)"><b>Vocab</b><span>kelime</span><small>Aç →</small></a>
+    <a class="gp" href="listening.html" style="--t:var(--listening)"><b>Listening</b><span>dinleme</span><small>Aç →</small></a>
+    <a class="gp" href="reading.html" style="--t:var(--reading)"><b>Reading</b><span>okuma</span><small>Aç →</small></a>
+    <a class="gp" href="speaking.html" style="--t:var(--speaking)"><b>Speaking</b><span>konuşma</span><small>Aç →</small></a>
+    <a class="gp" href="writing.html" style="--t:var(--writing)"><b>Writing</b><span>yazma</span><small>Aç →</small></a>
+  </nav>
+</div></section>
+
+<section class="bolum" id="beceri" style="padding-top:0"><div class="wrap">
   <div class="bolum-b" data-gir="yukari"><span class="el">beceri radarı</span><h2 class="disp">Beş becerin, tek bakışta.</h2><p>Puanlar yalnız bu tarayıcıdaki kayıtlardan gelir: bitirdiğin alıştırmalar, Defne Hoca oturumları, son iki haftada çalıştığın günler ve panele özel ölçümler.</p></div>
   <div class="kagit radar" id="radar" data-gir="yukari"><div class="radar-svg"></div><ul class="radar-liste"></ul></div>
 </div></section>
@@ -140,13 +161,13 @@ body{--c:var(--mavi)}
 
 <section class="bolum" style="padding-top:0"><div class="wrap">
   <div class="kagit mektup" data-gir="yukari">
-    <p class="el">Neden böyle?</p>
-    <p>Hafta sonu üç saat oturup İngilizce çalışmak kâğıt üstünde iyi duruyor ama pek tutmuyor. Gün içine dağılmış kısa duraklar daha kolay alışkanlığa dönüşüyor. Panellerin hepsi aynı mantıkla kurulu: önce kısa bir gösterim, sonra on beş dakikalık alıştırma.</p>
+    <p class="el">Neden sınava göre?</p>
+    <p>Üç sınav aynı İngilizceyi ölçmüyor. YDS'de dinleme ve konuşma yok, 80 sorunun çoğu paragraf ve cümle; IELTS'te yazı iki görev, konuşma yüz yüze; TOEFL 2026'da kısaldı, okuma ve dinlemesi uyarlamalı. Hazırlığın da sınavın kendi biçimiyle yapılınca puana daha kısa yoldan dönüşür.</p>
     <p class="el" style="text-align:right">— Acadex</p>
   </div>
 </div></section>
 </main>
-<footer class="dip"><div class="wrap"><span>© 2026 Acadingo · by Acadex · <a href="../index.html">Acadex ana sayfa</a></span><span>Kahvaltıdan yurt odasına.</span></div></footer>
+<footer class="dip"><div class="wrap"><span>© 2026 Acadingo · by Acadex · <a href="../index.html">Acadex ana sayfa</a></span><span>YDS · IELTS · TOEFL</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../js/supabase-config.js"></script>
@@ -154,6 +175,7 @@ body{--c:var(--mavi)}
 <script src="assets/kapi.js"></script>
 <script src="assets/ing.js"></script>
 <script src="assets/hub.js"></script>
+<script src="assets/dosya.js"></script>
 <script>
 (function () {
   'use strict';

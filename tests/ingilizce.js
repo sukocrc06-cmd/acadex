@@ -723,9 +723,13 @@ test('hub: radar köşeleri üstten saat yönünde, puanla ölçekli', () => {
 });
 test('hub sayfası: sahne sırası, hub.js ing.js sonrası, şimdiki durak rota sahnesine bağlı', () => {
   const h = read('ingilizce/index.html'), c = read('ingilizce/assets/ing.css'), j = read('ingilizce/assets/hub.js');
-  const sira = ['<section class="kah">', 'id="ac" data-adim="6"', 'id="beceri"', 'id="rota"', 'id="hafta"'].map((x) => h.indexOf(x));
-  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'kapak → defter → radar → harita → şerit');
+  /* 11.12.2026: defter sahnesi (#ac) yerine sınav dosyası (#dosya); eski içerik "Genel İngilizce" altında */
+  const sira = ['<section class="kah">', 'id="dosya" data-adim="13"', 'id="genel"', 'id="beceri"', 'id="rota"', 'id="hafta"'].map((x) => h.indexOf(x));
+  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'kapak → dosya → genel → radar → harita → şerit');
   assert.ok(h.indexOf('assets/hub.js') > h.indexOf('assets/ing.js'));
+  assert.ok(h.indexOf('assets/dosya.js') > h.indexOf('assets/hub.js'), 'dosya.js ACX ve hub sonrası');
+  assert.match(j, /if \(!D \|\| !D\.getElementById \|\| !D\.getElementById\('radar'\)\) return;/, '#ac yokken radar/harita/şerit yine kurulur');
+  assert.match(j, /var el = D\.getElementById\('ac'\); if \(!el\) return;/);
   assert.match(h, /D\.getElementById\('rota'\)\.addEventListener\('adim'/, 'ilk .sahne artık defter sahnesi');
   assert.doesNotMatch(c, /\.ac-kapak \.on\b/, '.on sınıfı içindekiler li.on ile çakışır');
   assert.match(c, /\.ac-kitap\{--ac:clamp\(0,calc\(var\(--p,0\) \* 6\),1\)/);
@@ -733,6 +737,46 @@ test('hub sayfası: sahne sırası, hub.js ing.js sonrası, şimdiki durak rota 
   assert.match(read('ingilizce/assets/ing.js'), /var tk = el\.querySelector\('\.takvim'\); if \(tk\) tk\.innerHTML = hucre;/);
 });
 
+
+/* sınav dosyası (11.12.2026): hub'ın ilk sahnesi; 13 adım = kapak + 3 sınav × 4 bölüm, sınav seçimi + hedef puan */
+function dosyaYukle() { const ctx = { window: null, console, Math, Object, String, parseFloat, isFinite }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(read('ingilizce/assets/dosya.js'), ctx); return ctx.DOSYA; }
+test('dosya: üç sınav × dört bölüm, sınav sırasıyla; YDS 80 soruyu tam kapsar, dinleme/konuşma/yazma yok', () => {
+  const S = dosyaYukle();
+  assert.equal(S.N, 13);
+  assert.deepEqual(S.SINAV.map((s) => s.id).join(), 'yds,ielts,toefl');
+  S.SINAV.forEach((s) => assert.equal(s.bolum.length, 4, s.id));
+  const [y, i, t] = S.SINAV;
+  assert.equal(y.bolum.reduce((a, b) => a + b.w, 0), 80);
+  assert.ok(y.bolum.every((b) => !/Listening|Speaking|Writing/.test(b.ad)));
+  assert.equal(i.bolum.map((b) => b.ad).join(), 'Listening,Reading,Writing,Speaking', 'IELTS sırası');
+  assert.equal(t.bolum.map((b) => b.ad).join(), 'Reading,Listening,Writing,Speaking', 'TOEFL 2026 sırası');
+  const paneller = ['vocab', 'listening', 'reading', 'speaking', 'writing'];
+  S.SINAV.forEach((s) => s.bolum.forEach((b) => { assert.ok(paneller.includes(b.panel), b.ad); assert.ok(fs.existsSync(path.join(ROOT, 'ingilizce', b.panel + '.html'))); }));
+});
+test('dosya: adım → sınav/bölüm; hedef puan aralığa sıkışır ve sınavın adımına yuvarlanır', () => {
+  const S = dosyaYukle(), k = (a) => JSON.parse(JSON.stringify(S.konum(a)));
+  assert.deepEqual(k(0), { k: -1, j: -1 }); assert.deepEqual(k(1), { k: 0, j: 0 }); assert.deepEqual(k(4), { k: 0, j: 3 });
+  assert.deepEqual(k(5), { k: 1, j: 0 }); assert.deepEqual(k(12), { k: 2, j: 3 });
+  assert.equal(S.hedefTemiz('ielts', '7,3'), 7.5); assert.equal(S.hedefTemiz('ielts', 12), 9); assert.equal(S.hedefTemiz('toefl', 0), 1);
+  assert.equal(S.hedefTemiz('toefl', '4.2'), 4); assert.equal(S.hedefTemiz('yds', 71), 71.25); assert.equal(S.hedefTemiz('yds', -5), 0);
+  assert.equal(S.hedefTemiz('yds', ''), null); assert.equal(S.hedefTemiz('xyz', 5), null);
+  assert.equal(S.hedefYaz('ielts', 7), '7.0'); assert.equal(S.hedefYaz('yds', 71.25), '71,25');
+});
+test('dosya sayfası: üst menü ve kapak sınava götürür, seçici radyo grubu, genel paneller altta', () => {
+  const h = read('ingilizce/index.html'), c = read('ingilizce/assets/dosya.css'), j = read('ingilizce/assets/dosya.js');
+  assert.equal((h.match(/data-sinav-git="(yds|ielts|toefl)"/g) || []).length, 6, 'menü 3 + kapak sekmesi 3');
+  assert.match(h, /<div class="ds-sec" role="radiogroup"[^>]*data-ds-sec/);
+  assert.equal((h.match(/role="radio" aria-checked="false" data-s="(yds|ielts|toefl)"/g) || []).length, 3);
+  assert.match(h, /<input type="number"[^>]*data-ds-hedef disabled/);
+  assert.match(h, /<link rel="stylesheet" href="assets\/dosya.css">/);
+  const g = h.slice(h.indexOf('id="genel"'), h.indexOf('id="beceri"'));
+  ['vocab', 'listening', 'reading', 'speaking', 'writing'].forEach((p) => assert.match(g, new RegExp('<a class="gp" href="' + p + '\\.html"')));
+  assert.match(g, /id="simdi"/, 'şu an kartı genel bölümünde');
+  assert.match(c, /\.ds-sahne \.ac-kitap\{--ac:clamp\(0,calc\(var\(--p,0\) \* 13\),1\)\}/, 'kapak ilk adımda açılır');
+  assert.doesNotMatch(c, /(^|[^-\w])\.(on|ust)\b(?![-\w])\s*[{,]/m, 'çakışan çıplak sınıf yok');
+  assert.match(j, /ls\.yaz\('sinavHedef'/, 'seçim yalnız bu tarayıcıda');
+  assert.match(j, /boy = el\.offsetHeight - W\.innerHeight \* \.9/, 'ing.js sahne formülüyle aynı');
+});
 
 /* dinleme stüdyosu (07.11.2026): banka, hizalama, kulak haritası, günün bölümü, havuz doğrulaması */
 function dinleYukle() {
