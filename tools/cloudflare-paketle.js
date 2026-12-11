@@ -21,7 +21,7 @@ const KOK = path.join(__dirname, '..');
 const HEDEF = path.join(KOK, 'dist');
 /* 1: kökte yayına girenler (sayfalar *.html ile ayrıca) */
 const KOK_DOSYA = new Set(['_headers', '_redirects', 'favicon.ico', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'sw.js', 'THIRD-PARTY-LICENSES.md']);
-const KOK_KLASOR = new Set(['assets', 'css', 'js', 'kids', 'labs', 'formulo', 'cad', 'hukuk']); /* cad: Acadex CAD + Atölye (02.12.2026); hukuk: Acadex LexLab, Hukuk paketi (08.12.2026) */
+const KOK_KLASOR = new Set(['assets', 'css', 'js', 'kids', 'labs', 'formulo', 'ingilizce', 'cad', 'hukuk']); /* cad: Acadex CAD + Atölye (02.12.2026); hukuk: Acadex LexLab, Hukuk paketi (08.12.2026) */
 /* 2: klasörlerde sunulan uzantılar */
 const UZANTI = /\.(html|js|mjs|css|woff2?|ttf|otf|png|jpe?g|webp|avif|svg|gif|ico|mp3|mp4|webm|ogg|wav|json|webmanifest|glb|gltf|bin|wasm|csv|txt|xml|md)$/i;
 const DAR = { md: /(^|\/)(THIRD-PARTY-LICENSES|LICEN[CS]E[^/]*)\.md$/i, txt: /(^|\/)(LISANS|LICEN[CS]E|robots)[^/]*\.txt$/i, csv: /^assets\/datasets\/[^/]+\.csv$/ };

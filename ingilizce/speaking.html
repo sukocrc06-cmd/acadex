@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr" class="kapi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>/* kapı: son 30 dk içinde doğrulandıysa açık başla (assets/kapi.js yine denetler) */try{if(Date.now()-(+sessionStorage.getItem('acx.kapi')||0)<18e5)document.documentElement.classList.remove('kapi')}catch(e){}</script>
+<title>Speaking · Acadingo</title>
+<meta name="description" content="Bir dakika hazırlan, iki dakika konuş, kendi sesini dinle. Vurgu, doğal geçişler ve gölge okuma.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/ing.css">
+<style>
+body{--c:var(--speaking)}
+.kafe{position:relative;aspect-ratio:13/10.5}
+.kafe svg{width:100%;height:100%;overflow:visible}
+.kafe .balon1,.kafe .balon2{position:absolute;padding:10px 14px;border:2.5px solid var(--ink);background:#fff;border-radius:16px;box-shadow:3px 3px 0 var(--ink);font:600 16px var(--body)}
+.kafe .balon1{left:4%;top:8%;border-bottom-left-radius:4px;animation:yuz 4s ease-in-out infinite}
+.kafe .balon2{right:2%;top:24%;border-bottom-right-radius:4px;background:var(--postit2);font:600 22px var(--hand);animation:yuz 4s ease-in-out -2s infinite}
+.kafe .balon2 s{text-decoration-color:var(--kirmizi);text-decoration-thickness:3px}
+@keyframes yuz{50%{transform:translateY(-6px)}}
+.kafe .kayit{position:absolute;left:30%;bottom:6%;display:flex;align-items:center;gap:10px;padding:10px 14px;transform:rotate(-3deg)}
+.kafe .kayit i{width:14px;height:14px;border-radius:50%;background:var(--kirmizi);animation:nabiz 1.2s ease-in-out infinite}
+@keyframes nabiz{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--kirmizi) 25%,transparent)}}
+.kafe .kayit span{font:500 13px var(--mono)}
+.kafe .dalga{display:flex;gap:3px;align-items:center;height:26px;width:110px}
+.kafe .dalga b{flex:1;background:var(--speaking);border-radius:2px;height:calc(var(--h)*1%);animation:ses 1s ease-in-out infinite;animation-delay:var(--g)}
+@keyframes ses{50%{transform:scaleY(.3)}}
+.kafe .buhar path{fill:none;stroke:#8A93AE;stroke-width:3;stroke-linecap:round;stroke-dasharray:6 10;animation:buhar 3s linear infinite}
+@keyframes buhar{to{stroke-dashoffset:-64}}
+
+/* sahne */
+.konu{max-width:460px;margin-inline:auto;padding:22px 22px 20px;position:relative}
+.alan{display:grid;margin-top:16px;padding-top:14px;border-top:2px dashed var(--cizgi)}
+.konu h3{font:800 22px/1.2 var(--disp);margin:6px 0 10px}
+.konu ul{margin:0 0 0 18px;padding:0;color:var(--ink2);font-size:16px}
+.konu .katman{grid-area:1/1;opacity:0;transform:translateY(10px);transition:all .45s var(--ease);pointer-events:none}
+.a1:not(.a2) .k1,.a2:not(.a3) .k2,.a3 .k3{opacity:1;transform:none}
+.a0:not(.a1) .alan{opacity:.0}.alan{transition:opacity .4s}
+.saat3{display:flex;align-items:center;gap:16px}
+.saat3 svg{width:84px;height:84px;transform:rotate(-90deg)}
+.saat3 circle{fill:none;stroke-width:8}
+.saat3 .iz{stroke:var(--kagit3)}.saat3 .kalan{stroke:var(--speaking);stroke-dasharray:226;stroke-dashoffset:clamp(0px,calc(226px * (var(--p,0) - .25) * 4),226px);transition:stroke-dashoffset .1s linear}
+.notcuk{font:600 21px/1.2 var(--hand);color:var(--ink2)}
+.konusma{display:flex;gap:4px;align-items:center;height:56px}
+.konusma b{flex:1;background:var(--speaking);border-radius:3px;height:calc(var(--h)*1%);animation:ses 1s ease-in-out infinite;animation-delay:var(--g)}
+.sayac2{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sayac2 span{padding:5px 10px;border:2px solid var(--ink);border-radius:20px;background:#fff;font:500 13px var(--mono)}
+.isi{font-size:17px;line-height:1.9;margin:0 0 10px}
+.isi span{padding:1px 4px;border-radius:4px}
+.isi .iyi{background:#DDF2E3}.isi .orta{background:#FFF0B8}.isi .zayif{background:#FBE0DA;text-decoration:underline wavy var(--kirmizi);text-underline-offset:4px}
+
+/* alıştırmalar */
+.zaman{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.zaman .buyuk{font:500 40px var(--mono);color:var(--speaking);min-width:110px}
+.cue{padding:16px 18px;border:2px dashed var(--ink3);border-radius:12px;background:#FFFDF8;margin-bottom:14px}
+.cue b{font:800 18px var(--disp)}.cue ul{margin:6px 0 0 18px;padding:0;color:var(--ink2)}
+.golge{display:grid;gap:12px}
+.golge .satir{padding:14px;border:2px solid var(--ink);border-radius:12px;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.golge .satir p{margin:0 0 10px;font-size:18px}
+.golge .fark{margin-top:8px;font-size:15.5px;line-height:1.8}
+.golge .fark span{padding:1px 4px;border-radius:4px}.golge .fark .ok{background:#DDF2E3}.golge .fark .yok{background:#FBE0DA}
+</style>
+</head>
+<body data-panel="speaking" data-ipucu="Hazırlıkta cümle yazma, kelime yaz. Cümle yazarsan okursun.|Duraksarken 'um' yerine 'Let me think…' de. Zaman kazanırsın, puan kaybetmezsin.|Kısa cevap verme; her cevaba bir neden, bir örnek ekle.|Kendi sesini dinlemek garip gelir. İkinci kayıttan sonra geçer.">
+<a class="gizli" href="#calis">Alıştırmalara geç</a>
+<header class="ust"><div class="wrap">
+  <a class="marka" href="index.html"><img src="../assets/landing/acadex-logo.png" alt=""><b>Acadingo</b><span class="el">by Acadex</span></a>
+  <nav class="sekme" aria-label="Beceriler">
+    <a href="vocab.html" style="--t:var(--vocab)"><i></i>Vocab</a>
+    <a href="listening.html" style="--t:var(--listening)"><i></i>Listening</a>
+    <a href="reading.html" style="--t:var(--reading)"><i></i>Reading</a>
+    <a href="speaking.html" style="--t:var(--speaking)" aria-current="page"><i></i>Speaking</a>
+    <a href="writing.html" style="--t:var(--writing)"><i></i>Writing</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="kah"><div class="wrap">
+  <div>
+    <span class="yer" data-gir="yukari"><span class="saat">17:00</span><span class="el">kampüs kafesi, cam önü</span></span>
+    <h1 class="disp" data-gir="yukari" style="--d:.08s">Cevabı biliyorsun. <span class="alt">Ağzından<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 26 9, 64 2, 98 6"/></svg></span> çıkmıyor.</h1>
+    <p class="giris" data-gir="yukari" style="--d:.16s">Kafanda Türkçe cümle kurup çevirirken konu değişiyor. Burada önce bir dakika hazırlanırsın, sonra konuşursun, sonra kendi sesini dinlersin.</p>
+    <div class="dugmeler" data-gir="yukari" style="--d:.24s">
+      <a class="btn ana" href="#calis">Konuşmaya başla</a>
+      <span class="not-ok">konu kartı aşağıda<svg viewBox="0 0 46 30" aria-hidden="true"><path d="M3 6 C 16 4, 30 10, 34 25 M27 19 l7 7 l5 -9"/></svg></span>
+    </div>
+  </div>
+  <div class="kafe" data-gir="dus" style="--r:1deg;--d:.1s">
+    <svg viewBox="0 0 520 420" role="img" aria-label="Kafede masa, iki fincan ve telefonda ses kaydı">
+      <defs><filter id="el-ciz"><feTurbulence baseFrequency=".03" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+      <g filter="url(#el-ciz)" stroke="#1A2A5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M150 20 H500 V200 H150 Z" fill="#CFE0EE"/>
+        <path d="M150 20 h350 l-14 36 h-322 z" fill="#DD5A36"/>
+        <path d="M186 56 l-8 20 M226 56 l-8 20 M266 56 l-8 20 M306 56 l-8 20 M346 56 l-8 20 M386 56 l-8 20 M426 56 l-8 20 M466 56 l-8 20" stroke="#F5EFE2" stroke-width="2.5"/>
+        <path d="M325 56 V200" stroke-width="2.5"/>
+        <path d="M60 290 H470 L450 306 H80 Z" fill="#C9A57A"/>
+        <path d="M120 306 L100 410 M410 306 L430 410" stroke-width="4"/>
+        <path d="M150 290 c0 -36 8 -46 30 -46 h28 c22 0 30 10 30 46 z" fill="#F5EFE2"/>
+        <path d="M238 258 a12 12 0 0 1 0 22" fill="none"/>
+        <ellipse cx="194" cy="292" rx="56" ry="8" fill="#F5EFE2"/>
+        <path d="M330 290 c0 -30 6 -38 24 -38 h22 c18 0 24 8 24 38 z" fill="#DD5A36"/>
+        <ellipse cx="365" cy="292" rx="46" ry="7" fill="#F5EFE2"/>
+        <g class="buhar"><path d="M182 234 c-6 -12 6 -18 0 -30 c-6 -12 6 -18 0 -28"/><path d="M204 234 c-6 -12 6 -18 0 -30 c-6 -12 6 -18 0 -28" style="animation-delay:-1.4s"/></g>
+        <path d="M220 140 l6 -6 M228 132 l5 -2" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="balon1">So, my favourite place on campus is…</div>
+    <div class="balon2 el"><s>umm… şey…</s> let me think</div>
+    <div class="kagit kayit"><i></i><span class="dalga"></span><span>01:24</span></div>
+  </div>
+</div></section>
+
+<section class="sahne" data-adim="4" aria-label="Bir konuşma görevinin dört adımı" data-acadia="Kaydırdıkça saat işliyor: hazırlık, konuşma, geri dinleme.">
+  <div class="yapis wrap">
+    <div>
+      <span class="etiket">IELTS part 2, adım adım</span>
+      <ol class="adimlar" style="margin-top:12px">
+        <li><div><b>Konu kartı</b><span>Bir konu, dört ipucu. Sınavdakinin aynısı.</span></div></li>
+        <li><div><b>Bir dakika hazırlık</b><span>Cümle değil kelime yaz. Dört kelime iki dakikalık konuşma taşır.</span></div></li>
+        <li><div><b>Konuş</b><span>İki dakika. Takıldığın yerde susma, “let me think” de, devam et.</span></div></li>
+        <li><div><b>Geri dinle</b><span>Hız, dolgu sesleri, zorlandığın kelimeler. Bir sonraki kayıtta neye dikkat edeceğin belli.</span></div></li>
+      </ol>
+    </div>
+    <div class="kagit konu">
+      <span class="etiket">konu kartı · part 2</span>
+      <h3 lang="en">Describe a place on campus where you like to spend time.</h3>
+      <ul lang="en"><li>where it is</li><li>what you do there</li><li>who you go there with</li><li>and explain why you like it</li></ul>
+      <div class="alan"><div class="katman k1"><div class="saat3"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="iz" cx="42" cy="42" r="36"/><circle class="kalan" cx="42" cy="42" r="36"/></svg><div class="notcuk">library café<br>exam weeks · Elif<br>quiet + cheap tea</div></div></div>
+      <div class="katman k2"><div class="konusma" id="konusma" aria-hidden="true"></div><div class="sayac2"><span>● kayıt 01:12</span><span>“um” × 2</span><span>~120 kelime/dk</span></div></div>
+      <div class="katman k3"><p class="isi" lang="en"><span class="iyi">My favourite place is the</span> <span class="zayif">library</span> <span class="iyi">café because it’s</span> <span class="orta">quite</span> <span class="iyi">quiet and the tea is</span> <span class="zayif">very</span> <span class="iyi">cheap.</span></p><div class="sayac2"><span>hız: rahat</span><span>“very” × 4 → really, pretty</span><span>library: LAI-bruh-ree</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum"><div class="wrap">
+  <div class="bolum-b" data-gir="yukari"><span class="el">panelde ne var?</span><h2 class="disp">Kimse dinlemiyorken prova.</h2><p>Sınıfta yanlış söyleme korkusu konuşmayı durduruyor. Burada kayıt sadece senin cihazında kalır; dinleyen tek kişi sensin.</p></div>
+  <div class="notlar">
+    <div class="postit" data-gir="dus"><span class="el">01</span><h3>Gerçek süreler</h3><p>Hazırlık bir dakika, konuşma iki dakika. Sınav günü saat seni şaşırtmaz.</p></div>
+    <div class="postit" data-gir="dus" style="--d:.12s"><span class="el">02</span><h3>Vurgu ve ritim</h3><p>PHOtograph, phoTOgrapher. Anlaşılmayan çoğu kelime yanlış heceden.</p></div>
+    <div class="postit" data-gir="dus" style="--d:.24s"><span class="el">03</span><h3>Rol kartları</h3><p>Sunum, staj mülakatı, ofis saatinde soru. Kampüste gerçekten konuşacağın yerler.</p></div>
+  </div>
+</div></section>
+
+<section class="bolum" id="hoca" data-acadia="Pratikte yanındayım; sınav modunda gözetmen beni dışarı çıkarıyor."><div class="wrap">
+  <div class="bolum-b" data-gir="yukari"><span class="el">sınav odası</span><h2 class="disp">Üç sınav, tek oda, Defne Hoca gözetmen.</h2><p>Kolay: hazırlık atlama mülakatı. Orta: IELTS tarzı üç bölüm. Zor: TOEFL tarzı dinle-tekrarla ve mülakat. Pratikte bölüm bölüm çalış, sınav modunda baştan sona gir; sonunda kriter kriter tahmini puan, kayıtların ve kendi cümlelerinden düzeltmeler.</p></div>
+  <div class="kagit hoca-kart simulator" id="sinav-oda" data-gir="yukari"></div>
+  <details class="serbest" data-gir="yukari"><summary class="btn sm">Serbest sohbet · puan yok, beş soru</summary>
+  <div class="kagit hoca-kart" data-gir="yukari"><div id="hoca-oturum"></div></div></details>
+</div></section>
+
+<section class="bolum" id="atolye" data-acadia="Bir kitap çek: kategori, seviye, sonra etkinlik. Her turda yeni içerik."><div class="wrap">
+  <div class="bolum-b" data-gir="yukari"><span class="el">konuşma atölyesi</span><h2 class="disp">Raftan bir kitap çek, konuşmaya başla.</h2><p>On dört kategori, A1’den C2’ye altı seviye, yedi etkinlik: tek dakika, münazara, anlat-buldur, rol yapma, grafik, hikâye zinciri ve röportaj. Konular ders kitaplarının seviye sırasına göre seçildi; her turda yeni içerik gelir.</p></div>
+  <div class="atolye" id="konusma-atolye" data-gir="yukari"></div>
+</div></section>
+
+<section class="bolum" id="calis" data-acadia="Her gün yeni dört tur; seviye senin başarına göre kendiliğinden ayarlanır."><div class="wrap">
+  <div class="bolum-b" data-gir="yukari"><span class="el">kafelik</span><h2 class="disp">Çay soğumadan dört tur.</h2><p>Her gün yeni dört kısa tur: telaffuz, akıcılık, dinle-tekrarla, kelime ve kalıp. Seviye, turlardaki başarına göre her gün kendiliğinden ayarlanır. <span class="mono" data-sayac style="color:var(--c)">0 / 4</span></p></div>
+  <div class="calis cay" id="cay-gun"></div>
+</div></section>
+
+<section class="sonraki"><div class="wrap">
+  <a class="kagit" href="writing.html" data-gir="yukari"><div><small>son durak · 21:40</small><b>Yurt odası: Writing</b><span class="el">günün son işi bir paragraf</span></div><span class="ok" aria-hidden="true">→</span></a>
+</div></section>
+</main>
+<footer class="dip"><div class="wrap"><span>© 2026 Acadingo · by Acadex</span><span>Hazırlan, konuş, dinle.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/acadex-erisim.js"></script>
+<script src="assets/kapi.js"></script>
+<script src="assets/ing.js"></script>
+<script src="assets/hoca.js"></script>
+<script src="assets/sinav-banka.js"></script>
+<script src="assets/sinav.js"></script>
+<script src="assets/konusma-banka.js"></script>
+<script src="assets/konusma.js"></script>
+<script src="assets/cay-banka.js"></script>
+<script src="assets/cay.js"></script>
+<script>
+(function () {
+  'use strict';
+  SINAV.kur(document.getElementById('sinav-oda'));
+  KONUSMA.kur(document.getElementById('konusma-atolye'));
+  HOCA.sohbet(document.getElementById('hoca-oturum'), {
+    panel: 'speaking', baslik: 'sohbet · 5 tur', tur: 5,
+    giris_en: "Hi, I'm Defne. Let's have a short chat. Five questions, no stress.", giris_tr: 'Mikrofona basıp konuş ya da yaz. Her cevaptan sonra kısa bir not düşerim; beşinci sorudan sonra karnen çıkar.',
+    ilk_tr: 'Ne okuyorsun, neden seçtin?',
+    sorular: ["Let's start easy. What are you studying, and why did you choose it?", 'Do you prefer studying alone or with friends? Why?', 'Tell me about a place on campus you really like.', 'How do you usually relax after a long day?', 'Some people say university should be free for everyone. What do you think?'],
+    yeniGetir: async function () { var v = await ACX.icerik('sohbet'); return v && Array.isArray(v.sorular) ? { sorular: v.sorular.map(String), ipucu: (v.ipucu || []).map(String) } : null; },
+    ipucu: ['Başlangıç: “I’m studying … because …”', '“I prefer … because … For example, …”', '“My favourite place is … I usually go there to …”', '“After a long day, I usually … It helps me …”', '“I think … because … On the other hand, …”']
+  });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var P = 'speaking', D = document, W = window;
+  function dalga(el, n) { var h = ''; for (var i = 0; i < n; i++) h += '<b style="--h:' + (22 + Math.round(70 * Math.abs(Math.sin(i * 2.1) * Math.cos(i * .5)))) + ';--g:' + (-(i % 7) * .13).toFixed(2) + 's"></b>'; el.innerHTML = h; }
+  dalga(D.querySelector('.kafe .dalga'), 14); dalga(D.getElementById('konusma'), 40);
+
+  /* “çay soğumadan dört tur”: her gün yeni dört tur, otomatik seviye (assets/cay.js) */
+  CAY.kur(D.getElementById('cay-gun'));
+})();
+</script>
+<script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadingo"></script>
+</body>
+</html>

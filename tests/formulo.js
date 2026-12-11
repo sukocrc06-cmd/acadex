@@ -2,13 +2,13 @@
    ACADEX — FORMULO (tests/formulo.js)
 
    NEDEN VAR (08.11.2026): Formulo, mühendislik ortak derslerinin formül
-   atölyesi; panelin dışında ayrı bir yer (formulo/).
+   atölyesi; Acadingo gibi panelin dışında ayrı bir yer (formulo/).
      - formulo/index.html <html class="kapi"> ile görünmez başlar; kapı
        (formulo/assets/kapi.js) yalnız oturumu açık ve erişimi olan hesapları açar,
        kilit kartı ../login.html?sonra=formulo'ya götürür; auth.js oraya döner.
      - Profesör Acadia Acadex'in kendi karakteridir; platformda insan öğretmen,
        sınıf, ödev ya da "öğretmene ilet" yok (tests/sinav-kaydi-koruma.js ile aynı ilke).
-     - Masada (dashboard.html) "günün formülü" kartı pano kartından sonra,
+     - Masada (dashboard.html) "günün formülü" kartı Acadingo kartından sonra,
        saatlerden önce; bağlantılar data-fok-kok ile formulo/ altına gider.
      - Landing'de #formulo kaydırma sahnesi "Her derse uygun teknik" (#akis) ile
        MedLab arasında; site rehberi bu bölümde kenara çekilir.
@@ -53,12 +53,12 @@ test('kapı: kilit kartı login.html?sonra=formulo, auth.js oraya bir kez döner
     vm.createContext(ctx); vm.runInContext(a.slice(i, j) + '\nthis.git = getPostLoginDestination;', ctx); return () => ctx.git('u');
   };
   let g = hedef('?sonra=formulo'); assert.equal(await g(), 'formulo/'); assert.equal(await g(), 'dashboard.html');
-  g = hedef('?sonra=ingilizce'); assert.equal(await g(), 'dashboard.html', 'Acadingo kaldırıldı (11.12.2026): eski hedef panele düşer');
+  g = hedef('?sonra=ingilizce'); assert.equal(await g(), 'ingilizce/', 'Acadingo yolu bozulmadı');
 });
 
-test('dashboard: Formulo kartı saatlerden önce (Acadingo kartı 11.12.2026\'da kalktı); bağlantılar formulo/ altında', () => {
-  const d = read('dashboard.html'), f = d.indexOf('data-fok '), s = d.indexOf('<section class="card sched land"');
-  assert.ok(f > 0 && f < s, 'sıra: formulo < saatler'); assert.ok(!d.includes('data-acg-kart'), 'Acadingo kartı yok');
+test('dashboard: Formulo kartı Acadingo\'dan sonra, saatlerden önce; bağlantılar formulo/ altında', () => {
+  const d = read('dashboard.html'), g = d.indexOf('data-acg-kart'), f = d.indexOf('data-fok '), s = d.indexOf('<section class="card sched land"');
+  assert.ok(g > 0 && g < f && f < s, 'sıra: acadingo < formulo < saatler');
   assert.match(d, /<section class="card c-6 land fok" data-fok data-fok-kok="formulo\/"/);
   assert.match(d, /<link rel="stylesheet" href="formulo\/assets\/formulo-kart\.css">/);
   const sira = ['formulo/assets/formulo-veri.js', 'formulo/assets/formulo-veri-ek.js', 'formulo/assets/formulo-kart.js'].map((x) => d.indexOf('<script src="' + x + '">'));
