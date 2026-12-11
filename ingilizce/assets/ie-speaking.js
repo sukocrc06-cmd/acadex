@@ -17,7 +17,13 @@
   var SR = W.SpeechRecognition || W.webkitSpeechRecognition;
   var KRITER = [['akici', 'Akıcılık ve tutarlılık'], ['kelime', 'Kelime zenginliği'], ['dogru', 'Dil bilgisi'], ['telaffuz', 'Telaffuz']];
 
-  function kayit() { return IE.bolum('speaking')[0] || null; }
+  /* bütün Speaking satırları tek bankada (yönetim panelinde üretilip yayınlanan kartlar dahil) */
+  function kayit() {
+    var L = IE.bolum('speaking'); if (!L.length) return null; if (L.length === 1) return L[0];
+    var v0 = L[0].veri, v = { part1: [], part2: [], ipucu: Object.assign({}, v0.ipucu), kalip: v0.kalip || [], deyim: v0.deyim || [], deyimNot: v0.deyimNot || '' }, gor = {};
+    L.forEach(function (r) { var x = r.veri || {}; v.part1 = v.part1.concat(x.part1 || []); (x.part2 || []).forEach(function (c) { if (!gor[c.id]) { gor[c.id] = 1; v.part2.push(c); } }); });
+    return { id: L[0].id, bolum: 'speaking', baslik: L[0].baslik, sira: L[0].sira, veri: v };
+  }
   function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   IE.sayfa.speaking = function (kok, p) {

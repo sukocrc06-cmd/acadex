@@ -5,7 +5,9 @@
    (bölüm bölüm, durdur/tekrar/hız, bölüm kontrolünden sonra transkript) · sonuc · incele.
    Sınav ekranı, puanlama, sonuç ve inceleme Reading motorundan (ie-reading.js, TUR.listening).
    Ses: önce tarayıcının sesi (speechSynthesis). Rol başına ayrı ses (cins + aksan, yoksa perde
-   farkı). Chrome uzun cümlede susabildiği için metin cümle cümle okunur. Sonra Kokoro dosyaları.
+   farkı). Chrome uzun cümlede susabildiği için metin cümle cümle okunur. Kokoro dosyaları depoda
+   varsa (IE.sesDosya, tools/ielts-ses.js) satır satır onlar çalar; eksik ya da bozuk dosyada o satır
+   tarayıcı sesine düşer. Hız düğmesi dosyada playbackRate'tir.
    Konum taslakta (taslak[id].dinle): sayfa yenilenirse bulunduğu cümlenin başından sürer.
    ========================================================================== */
 (function () {
@@ -44,7 +46,7 @@
     var v = o.v, sinav = mod === 'sinav', L = [];
     v.metinler.forEach(function (m) { m.senaryo.forEach(function (z, i) { L.push({ m: m.no, i: i, z: z }); }); });
     o.t.dinle = o.t.dinle || { i: 0, bitti: false, kontrolBitis: null };
-    var d = o.t.dinle, calisiyor = false, durdu = false, bekTimer = null, kontrolTimer = null, hiz = 1, harita = null, sira = 0;
+    var d = o.t.dinle, calisiyor = false, durdu = false, bekTimer = null, kontrolTimer = null, hiz = 1, harita = null, sira = 0, dosya = null, cal = null;
     var rolRenk = { anlatici: 'var(--ink3)', kadin: 'var(--listening)', erkek: 'var(--writing)', rehber: 'var(--reading)', maya: 'var(--speaking)', tom: 'var(--writing)', hoca: 'var(--listening)' };
 
     el.innerHTML =
@@ -78,9 +80,9 @@
 
     function oyna() {
       if (calisiyor) return;
-      if (!sesVar) { IE.soyle('Tarayıcın sesli okumayı desteklemiyor. Chrome ya da Edge ile dene.', 5000); return; }
+      if (!sesVar && !dosya) { IE.soyle('Tarayıcın sesli okumayı desteklemiyor. Chrome ya da Edge ile dene.', 5000); return; }
       calisiyor = true; durdu = false; sira++;
-      harita = harita || sesAta(v.roller);
+      harita = harita || (sesVar ? sesAta(v.roller) : {});
       $('[data-il-bas]').hidden = true; if (!sinav) { $('[data-il-dur]').hidden = false; }
       adim(sira);
     }
@@ -104,9 +106,23 @@
       var r = v.roller[x.z.k] || {}, parcalar = cumleler(x.z.s || x.z.t), k = 0;
       durumYaz(x.z.k, 'Part ' + x.m + ' · ' + (v.metinler[x.m - 1] || {}).baslik, sinav ? 'Dinle ve yaz.' : 'Durdurabilir, bölümün başına dönebilirsin.');
       konusuyor(true);
+      var sonra = function () { konusuyor(false); d.i++; kaydet(); setTimeout(function () { adim(benim); }, x.z.k === 'anlatici' ? 700 : 350); };
+      var url = dosya && dosya[x.m + '-' + x.i];
+      if (url) {   /* doğal ses */
+        var a = cal = new Audio(url), bitti0 = false;
+        a.playbackRate = hiz; a.preservesPitch = true;
+        var tamam = function () { if (bitti0) return; bitti0 = true; if (benim === sira && !durdu) sonra(); };
+        a.onended = tamam;
+        a.onerror = function () { if (bitti0) return; bitti0 = true; if (benim === sira && !durdu) tts(); };
+        var p = a.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'AbortError') return; a.onerror(); });
+        return;
+      }
+      tts();
+      function tts() {
+      if (!sesVar) { sonra(); return; }
       (function soyle() {
         if (benim !== sira || durdu) return;
-        if (k >= parcalar.length) { konusuyor(false); d.i++; kaydet(); setTimeout(function () { adim(benim); }, x.z.k === 'anlatici' ? 700 : 350); return; }
+        if (k >= parcalar.length) { sonra(); return; }
         var u = new SpeechSynthesisUtterance(parcalar[k++]);
         u.lang = r.aksan || 'en-GB'; if (harita[x.z.k]) u.voice = harita[x.z.k];
         u.rate = (r.hiz || 1) * hiz; u.pitch = r.perde || 1;
@@ -114,6 +130,7 @@
         u.onend = u.onerror = function () { if (bitti) return; bitti = true; clearTimeout(guv); soyle(); };
         try { SS.speak(u); } catch (e) { bitti = true; clearTimeout(guv); setTimeout(soyle, 50); }
       })();
+      }
     }
     function bitis() {
       calisiyor = false; konusuyor(false); d.bitti = true; ilerleme(); kaydet();
@@ -126,16 +143,21 @@
         if (kal <= 0) { clearInterval(kontrolTimer); if (cb && cb.bitti) cb.bitti(); }
       }, 1000);
     }
-    function dur() { durdu = true; calisiyor = false; sira++; clearInterval(bekTimer); clearInterval(kontrolTimer); konusuyor(false); try { if (sesVar) SS.cancel(); } catch (e) { /* yok */ } }
+    function dur() { durdu = true; calisiyor = false; sira++; clearInterval(bekTimer); clearInterval(kontrolTimer); konusuyor(false); if (cal) { try { cal.pause(); } catch (e) { /* yok */ } cal = null; } try { if (sesVar) SS.cancel(); } catch (e) { /* yok */ } }
 
     $('[data-il-bas]').onclick = function () { if (d.bitti && !sinav) { d.i = 0; d.bitti = false; } oyna(); };
     if (!sinav) {
       $('[data-il-dur]').onclick = function () { dur(); $('[data-il-dur]').hidden = true; $('[data-il-bas]').hidden = false; $('[data-il-bas]').textContent = '▶ Sürdür'; durumYaz('', 'Durduruldu', ''); };
       $('[data-il-geri]').onclick = function () { var bas = L.findIndex(function (x) { return x.m === (L[Math.min(d.i, L.length - 1)] || L[0]).m; }); dur(); d.i = Math.max(0, bas); d.bitti = false; kaydet(); ilerleme(); oyna(); };
       $('[data-il-atla]').onclick = function () { clearInterval(bekTimer); $('[data-il-atla]').hidden = true; d.i++; kaydet(); adim(sira); };
-      $('[data-il-hiz]').onchange = function (e) { hiz = +e.target.value; };
+      $('[data-il-hiz]').onchange = function (e) { hiz = +e.target.value; if (cal) cal.playbackRate = hiz; };
     }
     ilerleme();
+    if (IE.sesDosya && o.r && o.r.id) IE.sesDosya(o.r.id).then(function (x) {
+      if (!x || !el.isConnected) return; dosya = x;
+      el.classList.add('dogal');
+      if (!calisiyor) durumYaz(null, null, 'Doğal ses hazır (Kokoro). Kulaklık tak, sesi aç.');
+    });
     if (sinav && d.bitti) bitis();   /* kontrol süresindeyken yenilendi */
     if (sesVar && SS.onvoiceschanged !== undefined) SS.onvoiceschanged = function () { harita = null; };
     return { dur: dur, L: L };
@@ -191,6 +213,7 @@
         IE.el('[data-il-ses-d]', kok).textContent = harita[k] ? 'Ses: ' + harita[k].name + ' (' + harita[k].lang + ')' : 'İngilizce ses bulunamadı; tarayıcının varsayılan sesi kullanılıyor.';
       };
     });
+    if (IE.sesDosya) IE.sesDosya(r.id).then(function (x) { var y = IE.el('[data-il-ses-d]', kok); if (x && y) y.textContent = 'Bu denemenin doğal sesleri hazır: sınavda kayıtlı Kokoro sesleri çalacak (deneme düğmeleri tarayıcı sesidir).'; });
     var dz = IE.el('[data-il-dz]', kok);
     if (dz) dz.onclick = function () {
       var kutu = IE.el('[data-il-duz]', kok); kutu.classList.remove('oyna'); void kutu.offsetWidth; kutu.classList.add('oyna');

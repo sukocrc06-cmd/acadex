@@ -131,6 +131,25 @@
   };
   IE.bul = function (id) { return IE.icerik.filter(function (x) { return x.id === id; })[0] || null; };
   IE.bolum = function (b) { return IE.icerik.filter(function (x) { return x.bolum === b; }).sort(function (a, c) { return a.sira - c.sira; }); };
+  /* Kokoro doğal sesi: depo 'ielts-ses' (özel, yalnız paket sahibi okur) → <id>/liste.json
+     { surum, dosya: { '<bölüm>-<satır>': 'ad.mp3' } }; imzalı adresler 6 saat. Yoksa null → tarayıcı sesi. */
+  IE.sesler = {};
+  IE.sesDosya = function (id) {
+    if (IE.sesler[id] !== undefined) return Promise.resolve(IE.sesler[id]);
+    var sb = istemci(); if (!sb || !sb.storage) return Promise.resolve(null);
+    var d = sb.storage.from('ielts-ses');
+    IE.sesler[id] = (async function () {
+      try {
+        var r = await d.download(id + '/liste.json'); if (r.error || !r.data) return null;
+        var l = JSON.parse(await r.data.text()), anah = Object.keys((l && l.dosya) || {}); if (!anah.length) return null;
+        var yol = anah.map(function (k) { return id + '/' + l.dosya[k]; });
+        var u = await d.createSignedUrls(yol, 21600); if (u.error || !u.data) return null;
+        var out = {}; u.data.forEach(function (x, i) { if (x && x.signedUrl) out[anah[i]] = x.signedUrl; });
+        return Object.keys(out).length ? out : null;
+      } catch (e) { return null; }
+    })().then(function (x) { IE.sesler[id] = x; return x; });
+    return IE.sesler[id];
+  };
   IE.anahtar = async function (id) {
     if (IE.anahtarlar[id]) return IE.anahtarlar[id];
     var sb = istemci(); if (!sb) return null;

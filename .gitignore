@@ -27,3 +27,6 @@ dist/
 # #94 yayın öncesi (08.12.2026): kökteki iç denetim/güvenlik raporları commit edilmez (repo herkese açık olabilir; Vercel/Pages yayınına da girmez).
 # Dosyalar yerelde kalır. Bkz. tests/vercel-kapsam.js Y bölümü.
 /ACADEX_*_RAPOR.md
+
+# Acadingo IELTS: Kokoro Listening sesleri (tools/ielts-ses.js üretir, Supabase deposuna yüklenir; repoya girmez)
+supabase/ielts/ses/

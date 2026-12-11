@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Acadex · Yönetim paneli · IELTS İÇERİK (js/admin-ielts.js), 14.12.2026
+   Çok kullanıcı için içerik havuzu: yapay zekâ taslak üretir, yönetici okur, yayınlar.
+   Öğrenci isteğiyle üretim yok; yayınlanmayan taslak öğrenciye görünmez.
+   Üretim: supabase/functions/ielts-uret (Groq; çok parçalı Reading 3, Listening 4 çağrı,
+   her çağrı bir metin/bölüm; çıktı biçim denetiminden geçer, hata varsa yayınlanamaz,
+   o parça yeniden üretilir). Veri: 20261214_ielts_uretim.sql
+     ielts_taslak_liste / ielts_taslak_yayinla / ielts_taslak_sil (yalnız yönetici)
+     ielts_icerik_yonet / ielts_icerik_aktif (yayındakini gizle/aç)
+   Doğal ses: depo 'ielts-ses' (tools/ielts-ses.js ile PC'de üretilip yüklenir); burada yalnız durum.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var A = window.AXADM; if (!A) return;
+  var X = A.X, $ = A.$, sb = A.sb, toast = A.toast, errMsg = A.errMsg;
+  var Z = { taslak: [], yayin: [], ses: {}, calisiyor: false, acik: {}, mesaj: '' };
+
+  /* ---------- saf yardımcılar (tests/ielts.js da kullanır) ---------- */
+  var BOLUM = {
+    reading: { ad: 'Reading (tam deneme)', parca: 3, parcaAd: 'Passage' },
+    listening: { ad: 'Listening (tam deneme)', parca: 4, parcaAd: 'Part' },
+    task1: { ad: 'Writing Task 1', tur: [['', 'karışık'], ['cizgi', 'çizgi grafik'], ['sutun', 'sütun grafik'], ['pasta', 'pasta grafik'], ['tablo', 'tablo'], ['surec', 'süreç']] },
+    task2: { ad: 'Writing Task 2', tur: [['', 'karışık'], ['gorus', 'görüş'], ['tartisma', 'tartışma'], ['avantaj', 'avantaj/dezavantaj'], ['sorun', 'sorun/çözüm'], ['ikili', 'iki soruluk']] },
+    speaking: { ad: 'Speaking kartları' }
+  };
+  var DURUM = { uretiliyor: ['sürüyor', 'mavi'], hazir: ['yayına hazır', 'yesil'], hatali: ['denetimden geçmedi', 'kirmizi'] };
+  /* çok parçalı taslakta eksik ya da hatalı parça numaraları */
+  var eksikParcalar = function (t) {
+    var b = BOLUM[t.bolum]; if (!b || !b.parca) return [];
+    var var_ = ((t.veri && t.veri.metinler) || []).map(function (m) { return m.no; }), out = [];
+    for (var n = 1; n <= b.parca; n++) {
+      var et = b.parcaAd + ' ' + n + ':';
+      if (var_.indexOf(n) < 0 || (t.hatalar || []).some(function (h) { return String(h).indexOf(et) === 0; })) out.push(n);
+    }
+    return out;
+  };
+  var hataAd = function (e) {
+    var m = errMsg(e);
+    if (/ielts_taslak|ielts_icerik_yonet|does not exist|PGRST20|42P01|42883/i.test(m)) return 'Önce Supabase SQL Editor\'de 20261214_ielts_uretim.sql çalıştırılmalı.';
+    if (/Failed to send|FunctionsFetchError|404/i.test(m)) return 'ielts-uret fonksiyonu yayında değil (Supabase panelinden deploy).';
+    return m;
+  };
+
+  /* ---------- veri ---------- */
+  var yukle = async function () {
+    var a = await sb.rpc('ielts_taslak_liste'); if (a.error) throw a.error;
+    var b = await sb.rpc('ielts_icerik_yonet'); if (b.error) throw b.error;
+    Z.taslak = a.data || []; Z.yayin = b.data || [];
+  };
+  var sesDurum = async function () {
+    var l = Z.yayin.filter(function (r) { return r.bolum === 'listening'; });
+    await Promise.all(l.map(async function (r) {
+      try { var x = await sb.storage.from('ielts-ses').list(r.id, { limit: 1000 }); Z.ses[r.id] = x.error ? null : (x.data || []).filter(function (f) { return /\.mp3$/.test(f.name); }).length; }
+      catch (e) { Z.ses[r.id] = null; }
+    }));
+  };
+  var cagir = async function (govde) {
+    var r = await sb.functions.invoke('ielts-uret', { body: govde });
+    if (r.error) {
+      var ic = null; try { ic = r.error.context && (await r.error.context.json()); } catch (e) { /* yok */ }
+      throw new Error((ic && ic.error) || r.error.message);
+    }
+    return r.data && r.data.taslak;
+  };
+
+  /* ---------- önizleme ---------- */
+  var onizle = function (t) {
+    var v = t.veri || {}, an = t.anahtar || {};
+    if (t.bolum === 'reading' || t.bolum === 'listening') {
+      return (v.metinler || []).map(function (m) {
+        var govde = m.paragraflar ? m.paragraflar.map(function (p, i) { return '<p>' + (m.harfli ? '<b>' + String.fromCharCode(65 + i) + '</b> ' : '') + X(p) + '</p>'; }).join('')
+          : (m.senaryo || []).map(function (z) { return z.bekle ? '<p class="sub">⏸ ' + z.bekle + ' sn · ' + X(z.n || '') + '</p>' : '<p><b>' + X(((v.roller || {})[z.k] || {}).ad || z.k) + ':</b> ' + X(z.t) + '</p>'; }).join('');
+        var sorular = (m.gruplar || []).map(function (g) {
+          var nolar = g.nolar || []; if (!nolar.length) for (var i = g.ilk; i <= g.son; i++) nolar.push(i);
+          return '<li><b>' + X(g.tip) + '</b> ' + X(nolar[0] + '–' + nolar[nolar.length - 1]) + ' · ' + X(g.yonerge || g.soru || '') +
+            '<ul>' + nolar.map(function (n) {
+              var mad = (g.maddeler || []).find(function (x) { return x.no === n; }), c = (an.cevap || {})[n];
+              return '<li>' + n + '. ' + X(mad ? (mad.m || mad.soru || '') : '') + ' → <b>' + X(c && c.set ? c.set.join(', ') : (c || []).join(' / ')) + '</b> <span class="sub">' + X((an.aciklama || {})[n] || '') + '</span></li>';
+            }).join('') + '</ul></li>';
+        }).join('');
+        return '<details class="ai-m"><summary>' + X(BOLUM[t.bolum].parcaAd + ' ' + m.no + ' · ' + m.baslik) + '</summary><div class="ai-metin">' + govde + '</div><ol class="ai-soru">' + sorular + '</ol></details>';
+      }).join('') || '<p class="sub">Henüz parça yok.</p>';
+    }
+    if (t.bolum === 'task1' || t.bolum === 'task2') {
+      return '<p><b>' + X(v.soru || '') + '</b></p>' + (v.model || []).map(function (p) { return '<p>' + X(p.map(function (c) { return c.c; }).join(' ')) + '</p>'; }).join('');
+    }
+    return (v.part2 || []).map(function (c) { return '<p><b>' + X(c.baslik) + '</b> · ' + X(c.madde.join(' / ')) + '</p>'; }).join('') + (v.part1 || []).map(function (p) { return '<p class="sub">' + X(p.konu) + ': ' + X(p.sorular.join(' ')) + '</p>'; }).join('');
+  };
+
+  var taslakHtml = function (t) {
+    var d = DURUM[t.durum] || [t.durum, ''], eksik = eksikParcalar(t), b = BOLUM[t.bolum] || { ad: t.bolum };
+    return '<div class="ai-t" data-t="' + X(t.id) + '"><div class="ai-ust"><span class="ai-d ' + d[1] + '">' + X(d[0]) + '</span><b>' + X(t.baslik) + '</b><span class="sub">' + X(b.ad) + (t.konu ? ' · konu: ' + X(t.konu) : '') + ' · ' + X(t.model || '—') + ' · ' + X(A.AGO ? A.AGO(t.created_at) : t.created_at) + '</span></div>' +
+      ((t.hatalar || []).length ? '<ul class="ai-hata">' + t.hatalar.slice(0, 12).map(function (h) { return '<li>' + X(h) + '</li>'; }).join('') + ((t.hatalar.length > 12) ? '<li>… +' + (t.hatalar.length - 12) + '</li>' : '') + '</ul>' : '') +
+      '<div class="tools">' +
+        '<button type="button" class="btn ghost sm" data-ai-on="' + X(t.id) + '">' + (Z.acik[t.id] ? 'önizlemeyi kapat' : 'önizle') + '</button>' +
+        (t.durum === 'hazir' ? '<button type="button" class="btn blue sm" data-ai-yayin="' + X(t.id) + '">yayınla</button>' : '') +
+        eksik.map(function (n) { return '<button type="button" class="btn sm" data-ai-parca="' + X(t.id) + '" data-n="' + n + '">' + X(b.parcaAd + ' ' + n) + ' üret</button>'; }).join('') +
+        '<button type="button" class="btn ghost sm" data-ai-sil="' + X(t.id) + '">sil</button>' +
+      '</div>' + (Z.acik[t.id] ? '<div class="ai-on">' + onizle(t) + '</div>' : '') + '</div>';
+  };
+
+  /* tıklamalar kapsayıcıya BİR KEZ bağlanır (ciz her çağrıda innerHTML'i yeniler) */
+  var bagla = function (m) {
+    var prog = function (t) { Z.mesaj = t; var p = $('#ai-prog', m); if (p) p.textContent = t; };
+
+    var parcaUret = async function (bolum, nolar, id, konu) {
+      var b = BOLUM[bolum], t = null;
+      for (var i = 0; i < nolar.length; i++) {
+        prog(b.parcaAd + ' ' + nolar[i] + ' yazılıyor… (' + (i + 1) + '/' + nolar.length + ')');
+        t = await cagir({ islem: 'parca', bolum: bolum, parca: nolar[i], taslak_id: id || (t && t.id) || null, konu: konu });
+        id = t.id;
+      }
+      return t;
+    };
+    var bitir = async function (t) {
+      Z.calisiyor = false;
+      prog(t ? (t.durum === 'hazir' ? 'Taslak hazır: önizle, beğenirsen yayınla.' : t.durum === 'hatali' ? 'Taslak denetimden geçmedi: hatalı parçayı yeniden üret ya da sil.' : 'Taslak kaydedildi.') : '');
+      await yukle(); ciz(m); if (t) { Z.acik[t.id] = true; ciz(m); }
+    };
+
+    m.addEventListener('click', async function (e) {
+      var b;
+      if ((b = e.target.closest('[data-ai-on]'))) { var id = b.getAttribute('data-ai-on'); Z.acik[id] = !Z.acik[id]; ciz(m); return; }
+      if ((b = e.target.closest('[data-ai-parca]'))) {
+        if (Z.calisiyor) return; Z.calisiyor = true; b.disabled = true;
+        var tid = b.getAttribute('data-ai-parca'), t = Z.taslak.find(function (x) { return x.id === tid; });
+        try { await bitir(await parcaUret(t.bolum, [+b.getAttribute('data-n')], tid, t.konu)); }
+        catch (er) { toast(hataAd(er), true); prog(''); Z.calisiyor = false; b.disabled = false; }
+        return;
+      }
+      if ((b = e.target.closest('[data-ai-yayin]'))) {
+        if (!A.confirmBox('Bu taslak yayınlansın mı? IELTS paketi olan bütün öğrenciler görür.')) return;
+        try { var r = await sb.rpc('ielts_taslak_yayinla', { p_id: b.getAttribute('data-ai-yayin') }); if (r.error) throw r.error; toast('Yayınlandı: ' + r.data); await yukle(); await sesDurum(); ciz(m); }
+        catch (er) { toast(hataAd(er), true); }
+        return;
+      }
+      if ((b = e.target.closest('[data-ai-sil]'))) {
+        if (!A.confirmBox('Taslak silinsin mi?')) return;
+        try { var r2 = await sb.rpc('ielts_taslak_sil', { p_id: b.getAttribute('data-ai-sil') }); if (r2.error) throw r2.error; await yukle(); ciz(m); }
+        catch (er) { toast(hataAd(er), true); }
+        return;
+      }
+      if ((b = e.target.closest('[data-ai-aktif]'))) {
+        try { var r3 = await sb.rpc('ielts_icerik_aktif', { p_id: b.getAttribute('data-ai-aktif'), p_aktif: b.getAttribute('data-v') === '1' }); if (r3.error) throw r3.error; await yukle(); ciz(m); }
+        catch (er) { toast(hataAd(er), true); }
+      }
+    });
+    return { parcaUret: parcaUret, bitir: bitir, prog: prog };
+  };
+  var IS = null;
+
+  var ciz = function (m) {
+    var say = {}; Z.yayin.forEach(function (r) { if (r.aktif) say[r.bolum] = (say[r.bolum] || 0) + 1; });
+    m.innerHTML =
+      '<style>.ai-t{border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:12px;margin:10px 0}.ai-ust{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.ai-d{font-size:12px;padding:2px 8px;border-radius:99px;background:#eef}.ai-d.yesil{background:#e3f6e8;color:#126b34}.ai-d.kirmizi{background:#fde7e7;color:#a12020}.ai-hata{margin:8px 0;color:#a12020;font-size:13px}.ai-on{margin-top:10px;max-height:520px;overflow:auto;font-size:14px;line-height:1.5}.ai-m summary{cursor:pointer;font-weight:600;margin:6px 0}.ai-metin{background:#fafafa;padding:8px 12px;border-radius:8px}.ai-soru li{margin:4px 0}.ai-prog{font-size:14px;margin-top:8px}</style>' +
+      '<div class="kpis">' + ['reading', 'listening', 'task1', 'task2', 'speaking'].map(function (k) { return '<div class="kpi"><div class="k" lang="en">' + X(BOLUM[k].ad.split(' (')[0]) + '</div><div class="v">' + (say[k] || 0) + '</div><div class="s">yayında</div></div>'; }).join('') + '</div>' +
+      '<div class="card"><h2>Yeni içerik üret</h2><p class="sub">Yapay zekâ özgün bir taslak yazar (kitaplardan metin alınmaz, veriler kurgusal). Taslak denetimden geçerse "yayına hazır" olur; sen okuyup yayınlayınca IELTS paketi olan herkese açılır. Tam Reading 3, Listening 4 ayrı çağrıdır (her biri ~20–60 sn).</p>' +
+        '<form id="ai-form" class="tools" novalidate><label class="fld">Bölüm<select class="in" id="ai-b">' + Object.keys(BOLUM).map(function (k) { return '<option value="' + k + '">' + X(BOLUM[k].ad) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="fld" id="ai-tur-k" hidden>Tür<select class="in" id="ai-tur"></select></label>' +
+        '<label class="fld grow">Konu (isteğe bağlı)<input class="in" id="ai-konu" maxlength="160" placeholder="ör. urban farming, sleep research"></label>' +
+        '<button type="submit" class="btn blue" id="ai-uret">Üret</button></form><div class="ai-prog" id="ai-prog" aria-live="polite">' + X(Z.mesaj || '') + '</div></div>' +
+      '<div class="card"><h2>Taslaklar</h2>' + (Z.taslak.length ? Z.taslak.map(taslakHtml).join('') : '<p class="sub">Taslak yok.</p>') + '</div>' +
+      '<div class="card"><h2>Yayındaki içerik</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bölüm</th><th>Başlık</th><th>Kimlik</th><th>Doğal ses</th><th>Durum</th></tr></thead><tbody>' +
+        Z.yayin.map(function (r) {
+          var s = r.bolum !== 'listening' ? '—' : Z.ses[r.id] == null ? '…' : Z.ses[r.id] ? '✓ ' + Z.ses[r.id] + ' dosya' : 'yok (tarayıcı sesi)';
+          return '<tr><td>' + X(r.bolum) + '</td><td>' + X(r.baslik) + '</td><td class="mono">' + X(r.id) + '</td><td>' + X(s) + '</td><td><button type="button" class="btn ' + (r.aktif ? 'ghost' : '') + ' sm" data-ai-aktif="' + X(r.id) + '" data-v="' + (r.aktif ? '0' : '1') + '">' + (r.aktif ? 'yayında · gizle' : 'gizli · aç') + '</button></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<p class="sub">Doğal ses (Kokoro) PC\'de üretilir: <code>node tools/ielts-ses.js uret --db</code> sonra <code>node tools/ielts-ses.js yukle</code>. Ses yoksa öğrenci tarayıcı sesini duyar.</p></div>';
+
+    var turGuncel = function () {
+      var b = BOLUM[$('#ai-b', m).value], k = $('#ai-tur-k', m);
+      k.hidden = !b.tur; if (b.tur) $('#ai-tur', m).innerHTML = b.tur.map(function (x) { return '<option value="' + x[0] + '">' + X(x[1]) + '</option>'; }).join('');
+    };
+    $('#ai-b', m).addEventListener('change', turGuncel); turGuncel();
+    $('#ai-form', m).addEventListener('submit', async function (e) {
+      e.preventDefault(); if (Z.calisiyor) return;
+      var bolum = $('#ai-b', m).value, konu = $('#ai-konu', m).value.trim(), tur = $('#ai-tur', m).value, btn = $('#ai-uret', m);
+      Z.calisiyor = true; btn.disabled = true;
+      try {
+        var t = BOLUM[bolum].parca ? await IS.parcaUret(bolum, Array.from({ length: BOLUM[bolum].parca }, function (_, i) { return i + 1; }), null, konu)
+          : (IS.prog('Yazılıyor…'), await cagir({ islem: 'tek', bolum: bolum, tur: tur, konu: konu }));
+        await IS.bitir(t);
+      } catch (er) { toast(hataAd(er), true); IS.prog(''); Z.calisiyor = false; btn.disabled = false; await yukle().catch(function () {}); }
+    });
+
+  };
+
+  A.VIEWS.ielts = async function (m) {
+    try { await yukle(); }
+    catch (e) {
+      m.innerHTML = '<div class="card"><h2>IELTS içerik üretimi henüz kurulmadı</h2><p class="sub">' + X(hataAd(e)) + '</p></div>';
+      return;
+    }
+    /* #adm-main bütün görünümlerde ortak: dinleyici kendi kabımıza bağlanır, başka sayfaya taşmaz */
+    m.innerHTML = '<div data-ai-kok></div>'; var k = m.firstChild;
+    IS = bagla(k); ciz(k);
+    sesDurum().then(function () { if (k.isConnected && !Z.calisiyor) ciz(k); });
+  };
+  window.AXIELTS_ADMIN_TEST = { eksikParcalar: eksikParcalar, BOLUM: BOLUM, hataAd: hataAd, onizle: onizle };
+})();
