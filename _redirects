@@ -1,9 +1,6 @@
 # Cloudflare Pages yönlendirmeleri (vercel.json'daki "redirects" karşılığı), 19.11.2026
 # /admin ve /panel için ayrı kural gerekmez: Pages, admin.html'i /admin adresinde kendiliğinden sunar.
 /kids  /kids/  301
-# Acadingo (ingilizce/) 11.12.2026'da kaldırıldı: eski yer imleri ve ana ekran kısayolları panele döner.
-/ingilizce  /dashboard.html  301
-/ingilizce/*  /dashboard.html  301
 
 # #75 (01.12.2026): yayına girmemesi gereken iç dosyalar. Barındırıcı Cloudflare Pages; .vercelignore burada etkisiz.
 # Pages, dosya var olsa da _redirects kuralını önce uygular. Asıl çözüm derleme komutu (node tools/cloudflare-paketle.js → dist);

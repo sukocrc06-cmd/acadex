@@ -77,7 +77,7 @@ test('A7 yükleyici: iframe\'de ve oturumsuz çalışmaz; sayfalar bağlı', () 
   assert.match(yuk, /if \(W\.top !== W\.self\) return;/);
   let istek = 0; const W = { document: { currentScript: { src: 'https://x/js/acadex-test-yukle.js', getAttribute: () => 'X' }, head: { appendChild() { istek++; } }, createElement: () => ({}) }, localStorage: { getItem: () => null, setItem() {} }, location: {}, fetch() { istek++; return Promise.resolve({}); }, setTimeout: (f) => f(), URL };
   W.window = W.top = W.self = W; vm.createContext(W); vm.runInContext(yuk, W); assert.equal(istek, 0, 'oturum yokken ağ isteği yok');
-  for (const [p, ad] of [['cad/index.html', 'Acadex CAD'], ['cad/atolye/index.html', 'CAD Atölye'], ['formulo/index.html', 'Formulo'], ['labs/anatomi/index.html', 'Anatomi Lab'], ['index.html', 'Tanıtım sayfası']]) {
+  for (const [p, ad] of [['cad/index.html', 'Acadex CAD'], ['cad/atolye/index.html', 'CAD Atölye'], ['formulo/index.html', 'Formulo'], ['ingilizce/index.html', 'Acadingo'], ['labs/anatomi/index.html', 'Anatomi Lab'], ['index.html', 'Tanıtım sayfası']]) {
     assert.ok(read(p).includes('<script defer src="' + (p.startsWith('labs/') ? '../../' : '/') + 'js/acadex-test-yukle.js" data-sayfa="' + ad + '"></script>'), p); /* lab'lar tek başına kopyalanabilir: göreli yol (tests/medlab.js) */
     assert.ok(panel.includes("'" + ad + "'"), 'panel sayfa listesinde yok: ' + ad);
   }

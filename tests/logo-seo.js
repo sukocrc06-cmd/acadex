@@ -35,7 +35,7 @@ test('ikon dosyaları var ve Google kuralına uygun (kare, 48 katı)', () => {
 });
 
 test('her sayfada aynı ikon etiketleri, eski tek PNG ikon kalmadı', () => {
-  const sayfalar = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+  const sayfalar = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).concat(fs.readdirSync(path.join(ROOT, 'ingilizce')).filter((f) => f.endsWith('.html')).map((f) => 'ingilizce/' + f));
   let n = 0;
   for (const f of sayfalar) {
     const h = read(f); if (!/rel="icon"/.test(h)) continue; n++;
@@ -45,7 +45,7 @@ test('her sayfada aynı ikon etiketleri, eski tek PNG ikon kalmadı', () => {
     assert.match(h, /rel="apple-touch-icon"/, f);
     assert.doesNotMatch(h, /<link rel="icon" type="image\/png" href=/, f + ': eski ikon etiketi');
   }
-  assert.ok(n >= 12, 'ikonlu sayfa sayısı ' + n); /* 11.12.2026: ingilizce/ (6 sayfa) kaldırıldı */
+  assert.ok(n >= 18, 'ikonlu sayfa sayısı ' + n);
 });
 
 test('ana sayfa: Google site adı + logo yapılandırılmış verisi ve paylaşım görseli', () => {

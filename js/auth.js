@@ -20,13 +20,14 @@ function getMsg(key, defaultVal) {
 // beta: izinsiz hesap oturumdan çıkarılıp girişe döner. Hata olursa
 // öğrenci kilitlenmesin diye yine çalışma masası.
 // ==========================================
-// FORMULO (08.11.2026): formulo/ kapısındaki giriş bağlantısı login.html?sonra=formulo ile gelir;
-// girişten sonra (Google dönüşü dahil, o dönüş login.html'e parametresiz düşer) panel yerine oraya dönülür.
-// İngilizce bölümü (ingilizce/) 11.12.2026'da kaldırıldı; ?sonra=ingilizce artık panele düşer.
+// ACADEX ENGLISH (05.11.2026): ingilizce/ kilit kartındaki giriş bağlantısı
+// login.html?sonra=ingilizce ile gelir; girişten sonra (Google dönüşü dahil,
+// o dönüş login.html'e parametresiz düşer) panel yerine oraya dönülür.
+// FORMULO (08.11.2026): formulo/ kapısı da aynı yolu kullanır (?sonra=formulo).
 // Yalnız listedeki hedefler kabul edilir (açık yönlendirme yok).
 // #62 (B1): ?sonra=inceleme: dashboard.html (axGirisAdresi) inceleme belirtecini bu sekmenin
 // sessionStorage'ına koyar; girişten sonra bir kez okunup silinir ve panelin inceleme adresine dönülür.
-const SONRA_HEDEF = { formulo: 'formulo/', cad: 'cad/', atolye: 'cad/atolye/' }; /* cad, atolye: 02.12.2026 */
+const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/', cad: 'cad/', atolye: 'cad/atolye/' }; /* cad, atolye: 02.12.2026 */
 (function () {
   try { const s = new URLSearchParams(window.location.search).get('sonra'); if (s && (SONRA_HEDEF[s] || s === 'inceleme')) sessionStorage.setItem('acadex.sonra', s); } catch (e) { /* gizli pencere */ }
 })();
