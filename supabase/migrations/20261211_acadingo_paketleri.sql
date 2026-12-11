@@ -74,6 +74,24 @@ end $$;
 revoke all on function public.acadex_paketlerim() from public;
 grant execute on function public.acadex_paketlerim() to authenticated;
 
+-- 4. Yönetim paneli › Paketler (js/admin-paket.js): kimde hangi paket var (yalnız yönetici) ---------
+--    user_packages'ta herkes yalnız kendi satırını okur; yönetici listesi bu fonksiyondan gelir.
+--    Vermek / geri almak için panel acadex_paket_ver / acadex_paket_al kullanır (20261206_paketler.sql).
+create or replace function public.acadex_paket_liste()
+returns table (eposta text, ad text, kod text, kaynak text, bitis timestamptz, verildi timestamptz)
+language plpgsql stable security definer set search_path to 'public' as $$
+begin
+  if not exists (select 1 from profiles pr where pr.id = auth.uid() and pr.is_admin) then raise exception 'yetki yok' using errcode = '42501'; end if;
+  return query
+    select u.email::text, coalesce(nullif(pr.full_name, ''), '')::text, up.code, up.source, up.valid_until, up.created_at
+      from user_packages up
+      join auth.users u on u.id = up.user_id
+      left join profiles pr on pr.id = up.user_id
+     order by up.created_at desc;
+end $$;
+revoke all on function public.acadex_paket_liste() from public;
+grant execute on function public.acadex_paket_liste() to authenticated;
+
 -- Paket vermek (yönetici oturumuyla SQL Editor'da ya da yönetim panelinden):
 --   select acadex_paket_ver('ogrenci@ornek.com', 'ielts');        -- süresiz
 --   select acadex_paket_ver('ogrenci@ornek.com', 'ielts', 120);   -- 120 gün

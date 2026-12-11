@@ -857,6 +857,31 @@ test('IELTS paneli sayfası: iki kapı (beta + paket), sıra, noindex, kayıt yo
   assert.ok(fs.existsSync(path.join(ROOT, 'ingilizce/ielts.html')));
 });
 
+/* Yönetim › Paketler (11.12.2026): e-posta yaz, paket ver/geri al; liste yalnız yöneticiye (acadex_paket_liste) */
+test('yönetim paneli: Paketler menüde, admin-paket.js admin-app.js\'ten sonra, doğru RPC\'ler', () => {
+  const a = read('js/admin-app.js'), h = read('admin.html'), j = read('js/admin-paket.js'), sql = read('supabase/migrations/20261211_acadingo_paketleri.sql');
+  assert.match(a, /\{ k: 'paketler', t: 'Paketler' \}/); assert.match(a, /var TITLES = \{ paketler: 'Paketler',/); assert.match(a, /\n    paketler: '<path/);
+  assert.ok(h.indexOf('js/admin-paket.js') > h.indexOf('js/admin-app.js'));
+  assert.match(j, /A\.VIEWS\.paketler = async function/);
+  assert.match(j, /sb\.rpc\('acadex_paket_ver', \{ p_email: mail, p_code: kod, p_gun: gun \? \+gun : null \}\)/);
+  assert.match(j, /sb\.rpc\('acadex_paket_al', \{ p_email: mail, p_code: kod \}\)/);
+  assert.match(j, /sb\.rpc\('acadex_paket_liste'\)/);
+  const f = sql.slice(sql.indexOf('create or replace function public.acadex_paket_liste()'), sql.indexOf('grant execute on function public.acadex_paket_liste()'));
+  assert.match(f, /if not exists \(select 1 from profiles pr where pr\.id = auth\.uid\(\) and pr\.is_admin\) then raise exception 'yetki yok'/, 'liste yalnız yöneticiye');
+});
+test('yönetim paneli: paket yardımcıları (süre, süzgeç, e-posta, hata metni)', () => {
+  const ctx = { window: { AXADM: { X: String, NF: String, $: () => null, sb: {}, toast() {}, errMsg: (e) => 'E:' + (e && e.message), VIEWS: {} } }, Date, String, console };
+  vm.createContext(ctx); vm.runInContext(read('js/admin-paket.js'), ctx);
+  const T = ctx.window.AXPAKET_ADMIN_TEST, simdi = new Date('2026-12-11T12:00:00Z').getTime();
+  assert.equal(T.bitisDurum(null, simdi), 'suresiz'); assert.equal(T.bitisDurum('2026-12-01', simdi), 'bitti'); assert.equal(T.bitisDurum('2027-01-01', simdi), 'aktif');
+  const L = [{ eposta: 'suko.crc06@gmail.com', ad: 'Suko', kod: 'ielts' }, { eposta: 'b@x.com', ad: 'Bora', kod: 'toefl' }];
+  assert.equal(T.suz(L, 'SUKO', '').length, 1); assert.equal(T.suz(L, '', 'toefl')[0].eposta, 'b@x.com'); assert.equal(T.suz(L, 'bora', 'ielts').length, 0);
+  assert.ok(T.epostaGecerli(' suko.crc06@gmail.com ')); assert.ok(!T.epostaGecerli('suko')); assert.ok(!T.epostaGecerli('a@b'));
+  assert.match(T.hataAd({ message: 'kullanıcı yok: x@y.com' }), /hesabı yok/); assert.equal(T.hataAd({ message: 'baska' }), 'E:baska');
+  assert.equal(T.kaynakAd('yonetici'), 'yönetici verdi');
+  assert.equal(typeof ctx.window.AXADM.VIEWS.paketler, 'function');
+});
+
 /* dinleme stüdyosu (07.11.2026): banka, hizalama, kulak haritası, günün bölümü, havuz doğrulaması */
 function dinleYukle() {
   const ctx = { window: null, console, Math, Date, Object, JSON }; ctx.window = ctx; vm.createContext(ctx);
