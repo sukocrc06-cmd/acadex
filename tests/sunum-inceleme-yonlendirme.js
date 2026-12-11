@@ -75,7 +75,7 @@ test('A5 auth.js sonraHedef: sonra=inceleme belirteci bir kez verir ve siler; bo
   assert.equal(r.h(), 'dashboard.html#inceleme=' + TOK, '#65: girişten dönüş parçayla (HTTP isteğine girmez)'); assert.equal(r.ss.size, 0, 'iki anahtar da silinir'); assert.equal(r.h(), null, 'ikinci okuma yok');
   r = kos('?sonra=inceleme', { 'acadex.inceleme': 'x"><script>' }); assert.equal(r.h(), null); assert.equal(r.ss.size, 0);
   r = kos('?sonra=inceleme'); assert.equal(r.h(), null);
-  r = kos('?sonra=ingilizce'); assert.equal(r.h(), 'ingilizce/'); r = kos('?sonra=formulo'); assert.equal(r.h(), 'formulo/');
+  r = kos('?sonra=ingilizce'); assert.equal(r.h(), null, 'Acadingo kaldırıldı: eski hedef kabul edilmez, panele düşer'); r = kos('?sonra=formulo'); assert.equal(r.h(), 'formulo/');
   r = kos('?sonra=https://kotu.example'); assert.equal(r.h(), null, 'açık yönlendirme yok');
   const g = auth.slice(auth.indexOf('async function getPostLoginDestination'), auth.indexOf('/* GERI TUSU'));
   assert.ok(/if \(!acc\.ok\) \{ try \{ sessionStorage\.removeItem\('acadex\.inceleme'\);/.test(g), 'erişimsiz hesapta belirteç bırakılmaz');
