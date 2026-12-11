@@ -74,16 +74,17 @@
 .acg-cubuk{width:min(520px,80%);height:8px;border:2px solid var(--ink);border-radius:6px;background:var(--kart);overflow:hidden}
 .acg-cubuk i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--ink)}
 /* son: paket kartları + buton */
-.acg-son{max-width:1100px;margin:0 auto;padding:56px 28px 104px;display:grid;justify-items:center;gap:16px;text-align:center}
+.acg-son{max-width:1240px;margin:0 auto;padding:56px 28px 104px;display:grid;justify-items:center;gap:16px;text-align:center}
 .acg-son h3{margin:0;font:800 clamp(30px,4vw,48px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
 .acg-son-p{margin:0;font-size:18px;color:#3F4A68}
-.acg-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;width:100%;margin:14px 0 18px;text-align:left}
+.acg-pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:100%;margin:14px 0 18px;text-align:left}
 .acg-pkt{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:22px 22px 20px;background:var(--kart);border:3px solid var(--ink);border-top:14px solid var(--c);border-radius:18px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s,box-shadow .25s}
 .acg-pkt:nth-child(1){transform:rotate(-1deg)}
 .acg-pkt:nth-child(3){transform:rotate(1deg)}
+.acg-pkt:nth-child(4){transform:rotate(-.6deg)}
 .acg-pkt:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--ink)}
 .acg-pkt .mono{font:500 12.5px 'JetBrains Mono',monospace;color:#5B6584}
-.acg-pkt h4{margin:0;font:800 34px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.acg-pkt h4{margin:0;font:800 clamp(26px,2.4vw,34px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
 .acg-pkt ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px}
 .acg-pkt li{position:relative;padding-left:24px;font-size:16px;line-height:1.35;color:#3F4A68}
 .acg-pkt li::before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;border:2px solid var(--ink);border-radius:4px;background:var(--c)}
@@ -97,6 +98,7 @@
 .acg-son small.acg-dn{max-width:640px;font-size:12.5px;line-height:1.5;color:#7A8299}
 .acg-renkler{display:flex;gap:8px}
 .acg-renkler i{width:34px;height:10px;border-radius:5px;border:2px solid var(--ink)}
+@media (max-width:1100px) and (min-width:861px){.acg-pk{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 @media (max-width:860px){
   .acg-orta{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 18px}
   .acg-yol{max-width:470px;margin:0 auto;width:100%}

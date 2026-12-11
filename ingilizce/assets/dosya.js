@@ -146,4 +146,8 @@
     hedefIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); hedefIn.blur(); } });
   }
   boya();
+  /* paket şeridi (assets/paket.js) için: sınavı seç (hedef başka sınavınsa silinir) ve o sınava kaydır */
+  W.DOSYA.sec = function (id) { if (!SINAV.some(function (s) { return s.id === id; }) || secim.s === id) return; secim = { s: id, h: null }; kaydet(); boya(); };
+  W.DOSYA.git = function (id) { git(kOf(id)); };
+  W.DOSYA.secili = function () { return secim.s || null; };
 })();

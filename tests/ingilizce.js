@@ -92,8 +92,8 @@ test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, kavşak + üç s
   assert.equal(yds.reduce((s, x) => s + x, 0), 80);
   const ydsKart = sec.split('<article class="acg-kart"').filter((x) => x.includes('<span class="mono">YDS ·')).join('');
   assert.doesNotMatch(ydsKart, /Listening|Speaking|Writing/);
-  assert.equal((sec.match(/<article class="acg-pkt"/g) || []).length, 3, 'üç paket kartı');
-  assert.equal((sec.match(/data-fiyat="(yds|ielts|toefl)">çok yakında</g) || []).length, 3, 'fiyat yok, "çok yakında"');
+  assert.equal((sec.match(/<article class="acg-pkt"/g) || []).length, 4, 'üç sınav + Genel İngilizce paket kartı');
+  assert.equal((sec.match(/data-fiyat="(yds|ielts|toefl|ingilizce)">çok yakında</g) || []).length, 4, 'fiyat yok, "çok yakında"');
   assert.match(sec, /<a class="acg-btn" href="ingilizce\/">Acadingo'yu aç/);
   assert.match(h, /<link rel="stylesheet" href="css\/acadingo-tanitim.css">/);
   assert.match(h, /<script src="js\/acadingo-tanitim.js"><\/script>/);
@@ -776,6 +776,45 @@ test('dosya sayfası: üst menü ve kapak sınava götürür, seçici radyo grub
   assert.doesNotMatch(c, /(^|[^-\w])\.(on|ust)\b(?![-\w])\s*[{,]/m, 'çakışan çıplak sınıf yok');
   assert.match(j, /ls\.yaz\('sinavHedef'/, 'seçim yalnız bu tarayıcıda');
   assert.match(j, /boy = el\.offsetHeight - W\.innerHeight \* \.9/, 'ing.js sahne formülüyle aynı');
+});
+
+/* Acadingo paketleri (11.12.2026): YDS/IELTS/TOEFL/Genel İngilizce; e-postaya bağlı hesaba tanımlı, ödeme yok.
+   İş kararı: Acadingo paketleri "eski hesap / deneme" kuralına girmez; yalnız verilen açılır, yönetici hepsini görür. */
+function paketYukle() { const ctx = { window: null, console, Array, Object, String }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(read('ingilizce/assets/paket.js'), ctx); return ctx.ACX_PAKET; }
+test('acadingo paketleri: SQL kataloğu ile paket.js birebir (kod, ad, tür dil)', () => {
+  const sql = read('supabase/migrations/20261211_acadingo_paketleri.sql'), K = paketYukle();
+  const satir = [...sql.matchAll(/\('([a-z]+)',\s*'([^']+)',\s*'dil',\s*'\{\}',\s*'\{\}',\s*(\d+),\s*false\)/g)].map((m) => m[1] + ':' + m[2]);
+  assert.equal(satir.join(), K.PAKET.map((p) => p.code + ':' + p.ad).join());
+  assert.match(sql, /check \(kind in \('alan', 'eklenti', 'set', 'dil'\)\)/);
+});
+test('acadingo paketleri: SQL erişim kuralı; eski hesap/deneme dil paketini kendiliğinden almaz, yönetici hepsini görür', () => {
+  const sql = read('supabase/migrations/20261211_acadingo_paketleri.sql');
+  const f = sql.slice(sql.indexOf('create or replace function public.acadex_paketlerim()'), sql.indexOf('revoke all on function public.acadex_paketlerim()'));
+  assert.match(f, /if coalesce\(admin, false\) then\n    select [^;]+where c\.active and c\.kind <> 'set';/, 'yönetici: set hariç hepsi (dil dahil)');
+  assert.match(f, /where c\.active and c\.kind not in \('set', 'dil'\)/, 'eski/deneme: dil hariç');
+  assert.match(f, /where \(e->>'code'\) in \(select code from package_catalog where kind = 'dil' and active\)/, 'eski/deneme: verilen dil paketleri eklenir');
+  assert.match(f, /'kaynak', 'eski'/); assert.match(f, /'kaynak', 'deneme'/); assert.match(f, /'kaynak', 'paket'/); assert.match(f, /'kaynak', 'misafir'/);
+  assert.match(sql, /grant execute on function public\.acadex_paketlerim\(\) to authenticated;/);
+});
+test('acadingo paketleri: sahip olunanlar ve açılış sınavı', () => {
+  const K = paketYukle(), s = (d) => { const r = K.sahip(d); return r == null ? null : r.join(); };
+  assert.equal(s(null), null); assert.equal(s({ paketler: [] }), '');
+  assert.equal(s({ paketler: [{ code: 'tip' }, { code: 'ielts' }, { code: 'ingilizce' }] }), 'ielts,ingilizce', 'alan paketleri sayılmaz, sıra katalog sırası');
+  assert.equal(K.acilisSinavi(['ielts'], null), 'ielts');
+  assert.equal(K.acilisSinavi(['ielts', 'ingilizce'], null), 'ielts', 'Genel İngilizce sınav değil');
+  assert.equal(K.acilisSinavi(['ielts', 'toefl'], null), null, 'iki sınav: kullanıcı seçer');
+  assert.equal(K.acilisSinavi(['ielts', 'toefl'], 'toefl'), null, 'seçim zaten sahip olunan sınavda');
+  assert.equal(K.acilisSinavi(['ielts'], 'yds'), 'ielts', 'sahip olmadığı sınav seçiliyse paketine döner');
+  assert.equal(K.acilisSinavi(null, null), null);
+});
+test('acadingo paketleri: hub\'da en üstte, paket.js dosya.js\'ten sonra; ana sayfada Genel İngilizce kartı', () => {
+  const h = read('ingilizce/index.html');
+  assert.ok(h.indexOf('<section class="pk-bant" id="paketler"') > 0 && h.indexOf('<section class="pk-bant" id="paketler"') < h.indexOf('<section class="kah">'));
+  assert.ok(h.indexOf('assets/paket.js') > h.indexOf('assets/dosya.js'));
+  assert.match(h, /data-pk-kim/, 'hangi hesaba bakıldığı görünür');
+  const j = read('ingilizce/assets/paket.js');
+  assert.match(j, /sb\.rpc\('acadex_paketlerim'\)/); assert.doesNotMatch(j, /TL|₺|\d+ ?TL/, 'fiyat yok');
+  assert.match(read('index.html'), /<h4>Genel İngilizce<\/h4>/);
 });
 
 /* dinleme stüdyosu (07.11.2026): banka, hizalama, kulak haritası, günün bölümü, havuz doğrulaması */
