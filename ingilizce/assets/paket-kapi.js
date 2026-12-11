@@ -6,8 +6,9 @@
    paketler içinde data-paket kodu varsa "pkapi" kalkar, yoksa kilit kartı.
    Kapalı başlar ve kapalı kalır: istemci yok, RPC hatası, oturum yok → içerik görünmez.
    Paket e-postaya bağlı hesaba yönetici tarafından verilir (20261211_acadingo_paketleri.sql);
-   yönetici hesabı her paketi görür. Not: bu istemci tarafı bir kapıdır; panel içeriği
-   statik dosyada durdukça adresini bilen indirebilir. Asıl içerik Supabase'den RLS ile gelmeli.
+   yönetici hesabı her paketi görür. Not: bu istemci tarafı bir kapıdır; asıl koruma sunucuda:
+   IELTS içeriği Supabase'den RLS ile gelir (ielts_icerik, 20261212_ielts_icerik.sql).
+   Kapı açılınca 'acx:paket' olayı yayılır; ie-cekirdek.js içeriği o zaman yükler.
    ========================================================================== */
 (function () {
   'use strict';

@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/* IELTS içerik SQL üreticisi.
+   Kaynak: supabase/ielts/icerik.js (yayına girmez)
+   Çıktı:  supabase/migrations/20261212b_ielts_icerik_veri.sql (SQL Editor'da elle çalıştırılır)
+   Kullanım: node tools/ielts-veri.js          (yazar)
+             node tools/ielts-veri.js --denetle (yalnız doğrular, dosyaya dokunmaz) */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const KOK = path.join(__dirname, '..');
+const CIKTI = path.join(KOK, 'supabase', 'migrations', '20261212b_ielts_icerik_veri.sql');
+
+function satirlar() { return require(path.join(KOK, 'supabase', 'ielts', 'icerik.js')).satirlar; }
+
+/* metin karşılaştırması: kanıt parçası metinde BİREBİR geçmeli */
+function metinHepsi(v, m) { return v.metinler.find(function (x) { return x.no === m; }).paragraflar.join('\n'); }
+
+function denetle(liste) {
+  const hata = [];
+  const idler = new Set();
+  liste.forEach(function (r) {
+    if (!/^[a-z0-9-]+$/.test(r.id)) hata.push(r.id + ': id biçimi');
+    if (idler.has(r.id)) hata.push(r.id + ': yinelenen id'); idler.add(r.id);
+    if (r.bolum === 'reading') {
+      const v = r.veri, a = r.anahtar, nolar = [];
+      v.metinler.forEach(function (m) {
+        m.gruplar.forEach(function (g) {
+          if (g.nolar) nolar.push.apply(nolar, g.nolar);
+          else for (let i = g.ilk; i <= g.son; i++) nolar.push(i);
+          if (g.tip === 'bosluk') {
+            const n = (g.satirlar.join(' ').match(/\{\d+\}/g) || []).length;
+            if (n !== g.son - g.ilk + 1) hata.push(r.id + ': boşluk sayısı ' + g.ilk);
+          }
+          if (g.tip === 'kutu') {
+            const n = (g.metin.match(/\{\d+\}/g) || []).length;
+            if (n !== g.son - g.ilk + 1) hata.push(r.id + ': kutu boşluk sayısı');
+          }
+        });
+      });
+      if (nolar.length !== v.soru) hata.push(r.id + ': soru sayısı ' + nolar.length);
+      nolar.forEach(function (n, i) { if (n !== i + 1) hata.push(r.id + ': sıra bozuk ' + n); });
+      nolar.forEach(function (n) {
+        if (!a.cevap[n]) hata.push(r.id + ': cevap yok ' + n);
+        if (!a.aciklama[n]) hata.push(r.id + ': açıklama yok ' + n);
+        const k = a.kanit[n];
+        if (!k) hata.push(r.id + ': kanıt yok ' + n);
+        else if (metinHepsi(v, k.m).indexOf(k.s) < 0) hata.push(r.id + ': kanıt metinde yok ' + n);
+      });
+      /* tek kelime boşluk cevabı metinde geçmeli (kelime sınırı ONE WORD ONLY) */
+      v.metinler.forEach(function (m) {
+        m.gruplar.filter(function (g) { return g.tip === 'bosluk'; }).forEach(function (g) {
+          for (let i = g.ilk; i <= g.son; i++) a.cevap[i].forEach(function (c) {
+            if (c.split(/\s+/).length > g.sinir) hata.push(r.id + ': kelime sınırı ' + i);
+            if (metinHepsi(v, m.no).toLowerCase().indexOf(c.toLowerCase()) < 0) hata.push(r.id + ': cevap metinde yok ' + i);
+          });
+        });
+      });
+    }
+    if (r.bolum === 'task1') {
+      const v = r.veri;
+      if (!v.soru || !v.grafik || !v.model || !v.overview) hata.push(r.id + ': eksik alan');
+      if (v.overview.filter(function (o) { return o.dogru; }).length !== 1) hata.push(r.id + ': tek doğru overview');
+      const k = v.model.reduce(function (s, p) { return s + p.map(function (x) { return x.c; }).join(' ').split(/\s+/).length; }, 0);
+      if (k < 150) hata.push(r.id + ': model 150 kelimeden kısa (' + k + ')');
+    }
+  });
+  return hata;
+}
+
+function q(s) { return "'" + String(s).replace(/'/g, "''") + "'"; }
+function j(o) { return q(JSON.stringify(o)) + '::jsonb'; }
+
+function sql(liste) {
+  const bas = [
+    '-- ==========================================================================',
+    '-- Acadex: IELTS içerik SATIRLARI (12.12.2026)',
+    '-- ÜRETİLMİŞ DOSYA: elle düzenleme. Kaynak supabase/ielts/icerik.js → node tools/ielts-veri.js',
+    '-- Önce 20261212_ielts_icerik.sql. Tekrar çalıştırmak güvenli (upsert).',
+    '-- İçerik özgündür; grafik verileri kurgusaldır.',
+    '-- ==========================================================================',
+    ''
+  ];
+  const govde = liste.map(function (r) {
+    return 'insert into public.ielts_icerik (id, bolum, baslik, sira, veri, anahtar, aktif, updated_at) values (' +
+      [q(r.id), q(r.bolum), q(r.baslik), String(r.sira || 0), j(r.veri), r.anahtar ? j(r.anahtar) : 'null', 'true', 'now()'].join(', ') + ')\n' +
+      '  on conflict (id) do update set bolum = excluded.bolum, baslik = excluded.baslik, sira = excluded.sira, veri = excluded.veri, anahtar = excluded.anahtar, aktif = true, updated_at = now();';
+  });
+  return bas.concat(govde).join('\n') + '\n';
+}
+
+module.exports = { denetle: denetle, sql: sql, satirlar: satirlar, CIKTI: CIKTI };
+
+if (require.main === module) {
+  const liste = satirlar(), h = denetle(liste);
+  if (h.length) { console.error('IELTS içerik hatası:\n  ' + h.join('\n  ')); process.exit(1); }
+  if (process.argv.indexOf('--denetle') >= 0) { console.log('IELTS içerik geçerli: ' + liste.length + ' satır'); process.exit(0); }
+  fs.writeFileSync(CIKTI, sql(liste).replace(/\r?\n/g, '\r\n'));
+  console.log('yazıldı: ' + path.relative(KOK, CIKTI) + ' (' + liste.length + ' satır)');
+}

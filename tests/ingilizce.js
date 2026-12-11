@@ -839,15 +839,15 @@ test('IELTS paneli kapısı: paketi olan açılır; paketi yok / RPC hatası / i
   r = await paketKapisi('hata'); assert.ok(r.kilitli, 'RPC hatası açık kapı değil');
   r = await paketKapisi('istemciyok'); assert.ok(r.kilitli, 'Supabase yoksa açık kapı yok');
 });
-test('IELTS paneli sayfası: iki kapı (beta + paket), sıra, noindex, kayıt yok; bölümler tek kaynaktan', () => {
+test('IELTS paneli sayfası: iki kapı (beta + paket), sıra, noindex, kayıt yok; içerik sayfada değil (tests/ielts.js)', () => {
   const h = read('ingilizce/ielts.html'), j = read('ingilizce/assets/paket-kapi.js');
   assert.match(h, /^<!doctype html>\n<html lang="tr" class="kapi pkapi" data-paket="ielts">/);
   assert.match(h, /<meta name="robots" content="noindex">/);
   assert.match(h, /html\.pkapi body>\*:not\(#pkilit\):not\(#kilit\)\{visibility:hidden\}/);
-  const sira = ['supabase-js@2/dist/umd/supabase.min.js', '../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js', 'assets/dosya.js'].map((x) => h.indexOf('src="' + (x.startsWith('supabase') ? 'https://cdn.jsdelivr.net/npm/@supabase/' : '') + x + '"'));
+  const sira = ['supabase-js@2/dist/umd/supabase.min.js', '../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js', 'assets/ie-cekirdek.js', 'assets/ie-grafik.js', 'assets/ie-yol.js', 'assets/ie-tani.js', 'assets/ie-reading.js', 'assets/ie-task1.js'].map((x) => h.indexOf('src="' + (x.startsWith('supabase') ? 'https://cdn.jsdelivr.net/npm/@supabase/' : '') + x + '"'));
   assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
   assert.doesNotMatch(h, /register\.html|Ücretsiz başla/);
-  assert.match(h, /window\.DOSYA\.SINAV\.filter\(function \(s\) \{ return s\.id === 'ielts'; \}\)/);
+  assert.match(h, /<main id="ie" aria-live="polite"><\/main>/, 'panel içeriği betiklerden, metin sayfada yok');
   assert.equal((j.match(/H\.classList\.remove\('pkapi'\)/g) || []).length, 1, 'kilit tek yerde kalkar');
   assert.match(j, /if \(sahipMi\(r\.data, KOD\)\) ac\(\);/);
   /* hub: dosyadaki IELTS sayfaları panele götürür, paket yoksa kilitli; şeritteki IELTS kartı panele gider */
