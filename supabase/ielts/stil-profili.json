@@ -1,0 +1,35 @@
+{
+  "kaynak": "Cambridge IELTS 19 Academic (4 deneme) ve Writing Task 1 / Speaking Part 2 kitaplarının YAPISAL ölçümü, 14.12.2026. Metin, soru, cevap alınmadı; yalnız sayılar ve kendi sözcüklerimizle kurallar.",
+  "reading": {
+    "uzunluk": { "1": [750, 900], "2": [800, 960], "3": [820, 960] },
+    "desen": {
+      "1": [[["tfng", 7], ["not", 6]], [["not", 7], ["tfng", 6]], [["tfng", 6], ["not", 7]]],
+      "2": [[["paragraf", 6], ["coklu", 2], ["coklu", 2], ["ozet", 3]], [["paragraf", 5], ["cumle", 4], ["coklu", 2], ["coklu", 2]], [["paragraf", 4], ["cumle", 5], ["ozellik", 4]], [["paragraf", 4], ["ozellik", 6], ["ozet", 3]], [["baslik", 6], ["ozellik", 4], ["ozet", 3]]],
+      "3": [[["mcq", 4], ["kutu", 6], ["ynng", 4]], [["ozet", 6], ["ynng", 5], ["mcq", 3]], [["mcq", 4], ["sonek", 4], ["ynng", 6]], [["mcq", 4], ["ozet", 5], ["ynng", 5]]]
+    },
+    "kural": [
+      "Passage 3 is argumentative: the writer has clear opinions, so YES/NO/NOT GIVEN tests the writer's claims.",
+      "In every TRUE/FALSE/NOT GIVEN or YES/NO/NOT GIVEN set, each of the three answers appears at least once; NOT GIVEN is roughly one third.",
+      "Question wording paraphrases the passage (synonyms, changed word order); only names, numbers and technical terms are repeated.",
+      "MCQ distractors are mentioned in the passage but do not answer the question.",
+      "Gap answers keep the passage's exact form (plural, spelling); most gaps are concrete nouns."
+    ]
+  },
+  "listening": {
+    "uzunluk": { "1": [600, 730], "2": [640, 700], "3": [700, 900], "4": [650, 790] },
+    "desen": {
+      "1": [[["not", 10]], [["not", 6], ["not", 4]]],
+      "2": [[["mcq", 6], ["coklu", 2], ["coklu", 2]], [["eslestir", 6], ["coklu", 2], ["coklu", 2]], [["coklu", 2], ["coklu", 2], ["eslestir", 6]], [["mcq", 5], ["eslestir", 5]]],
+      "3": [[["coklu", 2], ["coklu", 2], ["eslestir", 6]], [["mcq", 4], ["kutu", 4], ["mcq", 2]], [["mcq", 5], ["kutu", 5]], [["mcq", 5], ["eslestir", 5]]],
+      "4": [[["not", 10]]]
+    },
+    "sinir": { "1": 1, "4": 1 },
+    "kural": [
+      "Part 1 gaps allow ONE WORD AND/OR A NUMBER; Part 4 gaps are ONE WORD ONLY.",
+      "Answers come in question order; distractors are mentioned first and then rejected or corrected.",
+      "Part 3 speakers disagree or change their minds before agreeing."
+    ]
+  },
+  "task1": { "agirlik": { "cizgi": 30, "sutun": 22, "tablo": 18, "surec": 18, "pasta": 12 } },
+  "speaking": { "kategori": { "kisi": 21, "nesne": 20, "olay": 18, "etkinlik": 10, "yer": 10, "diger": 21 } }
+}

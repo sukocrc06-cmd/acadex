@@ -23,6 +23,9 @@
     task2: { ad: 'Writing Task 2', tur: [['', 'karışık'], ['gorus', 'görüş'], ['tartisma', 'tartışma'], ['avantaj', 'avantaj/dezavantaj'], ['sorun', 'sorun/çözüm'], ['ikili', 'iki soruluk']] },
     speaking: { ad: 'Speaking kartları' }
   };
+  /* sunucudaki KAYNAK_ALAN ile aynı (supabase/functions/ielts-uret; test denetler) */
+  var KAYNAK_ALAN = ['nasa.gov', 'noaa.gov', 'weather.gov', 'usgs.gov', 'nps.gov', 'nih.gov', 'cdc.gov', 'epa.gov', 'energy.gov', 'fws.gov', 'usda.gov', 'fs.usda.gov'];
+  var kaynakSatir = function (t) { return String(t || '').split(/\r?\n/).map(function (x) { return x.trim(); }); };
   var DURUM = { uretiliyor: ['sürüyor', 'mavi'], hazir: ['yayına hazır', 'yesil'], hatali: ['denetimden geçmedi', 'kirmizi'] };
   /* çok parçalı taslakta eksik ya da hatalı parça numaraları */
   var eksikParcalar = function (t) {
@@ -78,7 +81,8 @@
               return '<li>' + n + '. ' + X(mad ? (mad.m || mad.soru || '') : '') + ' → <b>' + X(c && c.set ? c.set.join(', ') : (c || []).join(' / ')) + '</b> <span class="sub">' + X((an.aciklama || {})[n] || '') + '</span></li>';
             }).join('') + '</ul></li>';
         }).join('');
-        return '<details class="ai-m"><summary>' + X(BOLUM[t.bolum].parcaAd + ' ' + m.no + ' · ' + m.baslik) + '</summary><div class="ai-metin">' + govde + '</div><ol class="ai-soru">' + sorular + '</ol></details>';
+        var kay = m.kaynak ? '<p class="sub">Bilgi kaynağı (kamu malı): <a href="' + X(m.kaynak.url) + '" target="_blank" rel="noopener noreferrer">' + X(m.kaynak.baslik || m.kaynak.url) + '</a></p>' : '';
+        return '<details class="ai-m"><summary>' + X(BOLUM[t.bolum].parcaAd + ' ' + m.no + ' · ' + m.baslik) + (m.kaynak ? ' · kaynaklı' : '') + '</summary>' + kay + '<div class="ai-metin">' + govde + '</div><ol class="ai-soru">' + sorular + '</ol></details>';
       }).join('') || '<p class="sub">Henüz parça yok.</p>';
     }
     if (t.bolum === 'task1' || t.bolum === 'task2') {
@@ -103,11 +107,12 @@
   var bagla = function (m) {
     var prog = function (t) { Z.mesaj = t; var p = $('#ai-prog', m); if (p) p.textContent = t; };
 
-    var parcaUret = async function (bolum, nolar, id, konu) {
+    var parcaUret = async function (bolum, nolar, id, konu, kaynaklar) {
       var b = BOLUM[bolum], t = null;
       for (var i = 0; i < nolar.length; i++) {
         prog(b.parcaAd + ' ' + nolar[i] + ' yazılıyor… (' + (i + 1) + '/' + nolar.length + ')');
-        t = await cagir({ islem: 'parca', bolum: bolum, parca: nolar[i], taslak_id: id || (t && t.id) || null, konu: konu });
+        var g = { islem: 'parca', bolum: bolum, parca: nolar[i], taslak_id: id || (t && t.id) || null, konu: konu }; if (kaynaklar && kaynaklar[nolar[i] - 1]) g.kaynak = kaynaklar[nolar[i] - 1];
+        t = await cagir(g);
         id = t.id;
       }
       return t;
@@ -158,6 +163,7 @@
         '<form id="ai-form" class="tools" novalidate><label class="fld">Bölüm<select class="in" id="ai-b">' + Object.keys(BOLUM).map(function (k) { return '<option value="' + k + '">' + X(BOLUM[k].ad) + '</option>'; }).join('') + '</select></label>' +
         '<label class="fld" id="ai-tur-k" hidden>Tür<select class="in" id="ai-tur"></select></label>' +
         '<label class="fld grow">Konu (isteğe bağlı)<input class="in" id="ai-konu" maxlength="160" placeholder="ör. urban farming, sleep research"></label>' +
+        '<label class="fld grow" id="ai-kay-k" style="flex-basis:100%">Kaynak adresleri (isteğe bağlı, her satır bir parça)<textarea class="in" id="ai-kay" rows="3" spellcheck="false" placeholder="https://science.nasa.gov/…  (1. satır Passage/Part 1, 2. satır 2 …; boş satır = serbest konu)"></textarea><small class="sub">Yalnız kamu malı ABD kurum siteleri: ' + X(KAYNAK_ALAN.join(', ')) + '. Metin sayfadaki bilgilerden kendi cümleleriyle yazılır; 8 kelimelik birebir parça varsa taslak denetimden geçmez.</small></label>' +
         '<button type="submit" class="btn blue" id="ai-uret">Üret</button></form><div class="ai-prog" id="ai-prog" aria-live="polite">' + X(Z.mesaj || '') + '</div></div>' +
       '<div class="card"><h2>Taslaklar</h2>' + (Z.taslak.length ? Z.taslak.map(taslakHtml).join('') : '<p class="sub">Taslak yok.</p>') + '</div>' +
       '<div class="card"><h2>Yayındaki içerik</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bölüm</th><th>Başlık</th><th>Kimlik</th><th>Doğal ses</th><th>Durum</th></tr></thead><tbody>' +
@@ -169,15 +175,16 @@
 
     var turGuncel = function () {
       var b = BOLUM[$('#ai-b', m).value], k = $('#ai-tur-k', m);
+      $('#ai-kay-k', m).hidden = !b.parca;
       k.hidden = !b.tur; if (b.tur) $('#ai-tur', m).innerHTML = b.tur.map(function (x) { return '<option value="' + x[0] + '">' + X(x[1]) + '</option>'; }).join('');
     };
     $('#ai-b', m).addEventListener('change', turGuncel); turGuncel();
     $('#ai-form', m).addEventListener('submit', async function (e) {
       e.preventDefault(); if (Z.calisiyor) return;
-      var bolum = $('#ai-b', m).value, konu = $('#ai-konu', m).value.trim(), tur = $('#ai-tur', m).value, btn = $('#ai-uret', m);
+      var bolum = $('#ai-b', m).value, konu = $('#ai-konu', m).value.trim(), tur = $('#ai-tur', m).value, btn = $('#ai-uret', m), kay = kaynakSatir($('#ai-kay', m).value);
       Z.calisiyor = true; btn.disabled = true;
       try {
-        var t = BOLUM[bolum].parca ? await IS.parcaUret(bolum, Array.from({ length: BOLUM[bolum].parca }, function (_, i) { return i + 1; }), null, konu)
+        var t = BOLUM[bolum].parca ? await IS.parcaUret(bolum, Array.from({ length: BOLUM[bolum].parca }, function (_, i) { return i + 1; }), null, konu, kay)
           : (IS.prog('Yazılıyor…'), await cagir({ islem: 'tek', bolum: bolum, tur: tur, konu: konu }));
         await IS.bitir(t);
       } catch (er) { toast(hataAd(er), true); IS.prog(''); Z.calisiyor = false; btn.disabled = false; await yukle().catch(function () {}); }
@@ -196,5 +203,5 @@
     IS = bagla(k); ciz(k);
     sesDurum().then(function () { if (k.isConnected && !Z.calisiyor) ciz(k); });
   };
-  window.AXIELTS_ADMIN_TEST = { eksikParcalar: eksikParcalar, BOLUM: BOLUM, hataAd: hataAd, onizle: onizle };
+  window.AXIELTS_ADMIN_TEST = { eksikParcalar: eksikParcalar, BOLUM: BOLUM, hataAd: hataAd, onizle: onizle, KAYNAK_ALAN: KAYNAK_ALAN, kaynakSatir: kaynakSatir };
 })();

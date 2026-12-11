@@ -419,13 +419,14 @@ test('yönetim IELTS içerik: eksik/hatalı parça, birleşik Speaking bankası'
   assert.match(read('ingilizce/assets/ie-speaking.js'), /v\.part2\.push\(c\)/);
 });
 
-test('ielts-uret: Listening Part 3 (çoklu seçim) senaryosu, roller, bekleme ve 21–30 numaralama; pasta toplamı', async () => {
+test('ielts-uret: Listening Part 3 desenle (çoklu seçim + eşleştirme), roller, bekleme, 21–30; pasta toplamı', async () => {
   const { sliceDeclaration } = require('./_ts-extract.js');
   const ts = require('typescript');
   const js = ts.transpileModule(read('supabase/functions/ielts-uret/index.ts'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-  const ad = ['norm', 'kelime', 'bul', 'TF', 'numarala', 'parcaDenetle', 'ROLLER', 'L_PLAN', 'ORNEK_GRUP', 'listeningParca', 'ISTEM_T1', 'task1'];
-  let CEVAP = null;
-  const F = new Function('SISTEM', 'uret', ad.map((n) => sliceDeclaration(js, n)).join('\n') + '\nreturn {' + ad.join(',') + '};')('', async () => ({ veri: JSON.parse(JSON.stringify(CEVAP)), model: 'sahte' }));
+  const ad = ['norm', 'kelime', 'bul', 'TF', 'numarala', 'parcaDenetle', 'STIL', 'rastgele', 'agirlikli', 'TEMEL', 'desenKur', 'KAYNAK_MIN', 'kopyaKontrol', 'kaynakIstem', 'ROLLER', 'L_PLAN', 'ORNEK_GRUP', 'listeningParca', 'ISTEM_T1', 'task1'];
+  let CEVAP = null, ISTEM = '';
+  const F = new Function('SISTEM', 'uret', ad.map((n) => sliceDeclaration(js, n)).join('\n') + '\nreturn {' + ad.join(',') + '};')('', async (_s, ist) => { ISTEM = ist; return { veri: JSON.parse(JSON.stringify(CEVAP)), model: 'sahte' }; });
+  const sec = (l) => l.map((x, i) => [String.fromCharCode(65 + i), x]);
   CEVAP = {
     baslik: 'Planning a survey',
     satirlar: [
@@ -435,23 +436,35 @@ test('ielts-uret: Listening Part 3 (çoklu seçim) senaryosu, roller, bekleme ve
       { k: 'yabanci', t: 'bu satır atılır' }
     ],
     gruplar: [
-      { tip: 'coklu', nolar: [1, 2], sayi: 2, yonerge: 'Choose TWO letters, A-E.', soru: 'Which TWO groups?', secenekler: [['A', 'walkers'], ['B', 'cyclists'], ['C', 'pilots'], ['D', 'drivers'], ['E', 'sailors']] },
-      { tip: 'bosluk', ilk: 3, son: 10, sinir: 1, satirlar: ['{3} {4} {5} {6} {7} {8} {9} {10}'] }
+      { tip: 'coklu', nolar: [1, 2], sayi: 2, soru: 'Which TWO groups?', secenekler: sec(['walkers', 'cyclists', 'pilots', 'drivers', 'sailors']) },
+      { tip: 'coklu', nolar: [3, 4], sayi: 2, soru: 'Which TWO tasks?', secenekler: sec(['a map', 'a poster', 'a video', 'a speech', 'a report']) },
+      { tip: 'eslestir', ilk: 5, son: 10, secenekler: sec(['Monday', 'sixty', 'tutor', 'survey', 'routes', 'commuting', 'map', 'report']), maddeler: [5, 6, 7, 8, 9, 10].map((no) => ({ no, m: 'item ' + no })) }
     ],
-    cevap: { 1: { set: ['B', 'D'] }, 2: { set: ['B', 'D'] }, 3: ['sixty'], 4: ['map'], 5: ['routes'], 6: ['Monday'], 7: ['survey'], 8: ['tutor'], 9: ['report'], 10: ['commuting'] },
-    kanit: { 1: 'both cyclists and drivers', 2: 'both cyclists and drivers', 3: 'at least sixty responses', 4: 'a map of the routes', 5: 'map of the routes', 6: 'start on Monday', 7: 'topic for the survey', 8: 'The tutor said', 9: 'the report must', 10: 'commuting habits' },
+    cevap: { 1: { set: ['B', 'D'] }, 2: { set: ['B', 'D'] }, 3: { set: ['A', 'E'] }, 4: { set: ['A', 'E'] }, 5: ['A'], 6: ['B'], 7: ['C'], 8: ['D'], 9: ['E'], 10: ['F'] },
+    kanit: { 1: 'both cyclists and drivers', 2: 'both cyclists and drivers', 3: 'include a map', 4: 'the report must', 5: 'start on Monday', 6: 'at least sixty responses', 7: 'The tutor said', 8: 'topic for the survey', 9: 'map of the routes', 10: 'commuting habits' },
     aciklama: { 1: 'a', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 'a', 7: 'a', 8: 'a', 9: 'a', 10: 'a' }
   };
-  const r = await F.listeningParca(3, '', []);
-  assert.equal(r.hatalar.length, 0, r.hatalar.join(' | '));
-  assert.equal(r.metin.gruplar[0].nolar.join(), '21,22'); assert.equal(r.metin.gruplar[1].ilk, 23);
-  assert.equal(r.cevap[21].set.join(), 'B,D'); assert.equal(r.kanit[23].m, 3);
-  assert.ok(r.metin.senaryo[1].bekle > 0 && r.metin.senaryo[0].k === 'anlatici', 'anlatıcı girişi ve okuma süresi');
-  assert.ok(!r.metin.senaryo.some((z) => z.k === 'yabanci'), 'tanımsız rol atılır');
-  assert.equal(r.metin.senaryo[r.metin.senaryo.length - 1].bekle, 15);
-  assert.ok(F.ROLLER.ogr1.kokoro && F.ROLLER.hoca.kokoro, 'üretilen içerik Kokoro sesini taşır');
-  CEVAP.cevap[1] = { set: ['B'] };
-  assert.ok((await F.listeningParca(3, '', [])).hatalar.some((x) => /21 çoklu seçim anahtarı bozuk/.test(x)));
+  const mr = Math.random; Math.random = () => 0;
+  try {
+    const r = await F.listeningParca(3, '', []);
+    assert.equal(r.hatalar.length, 0, r.hatalar.join(' | '));
+    assert.match(ISTEM, /Group 1: "coklu"/); assert.match(ISTEM, /Script: 700-900 words/, 'uzunluk stil profilinden');
+    assert.equal(r.metin.gruplar[0].nolar.join(), '21,22'); assert.equal(r.metin.gruplar[2].ilk, 25);
+    assert.equal(r.cevap[21].set.join(), 'B,D'); assert.equal(r.cevap[22].nolar.join(), '21,22', 'oynatıcı biçimi { set, nolar }');
+    assert.equal(r.kanit[25].m, 3);
+    assert.ok(r.metin.senaryo[1].bekle > 0 && r.metin.senaryo[0].k === 'anlatici', 'anlatıcı girişi ve okuma süresi');
+    assert.ok(!r.metin.senaryo.some((z) => z.k === 'yabanci'), 'tanımsız rol atılır');
+    assert.equal(r.metin.senaryo[r.metin.senaryo.length - 1].bekle, 15);
+    assert.ok(F.ROLLER.ogr1.kokoro && F.ROLLER.hoca.kokoro, 'üretilen içerik Kokoro sesini taşır');
+    CEVAP.cevap[1] = { set: ['B'] };
+    assert.ok((await F.listeningParca(3, '', [])).hatalar.some((x) => /21 çoklu seçim anahtarı bozuk/.test(x)));
+    /* kaynaklı üretim: kaynaktaki 8 kelimelik dizi senaryoda geçerse hata, künye metne yazılır */
+    CEVAP.cevap[1] = { set: ['B', 'D'] };
+    const kay = { url: 'https://science.nasa.gov/x', baslik: 'X', metin: 'Researchers said the tutor said we need at least sixty responses for any survey.' };
+    const k = await F.listeningParca(3, '', [], kay);
+    assert.match(ISTEM, /SOURCE NOTES/); assert.equal(k.metin.kaynak.url, kay.url);
+    assert.ok(k.hatalar.some((x) => /kaynaktan 8\+ kelime birebir/.test(x)));
+  } finally { Math.random = mr; }
   CEVAP = { soru: 'The pie charts show energy sources.', grafik: { baslik: 'Energy', birim: '%', x: ['2000', '2020'], seriler: [{ ad: 'Coal', d: [50, 30] }, { ad: 'Wind', d: [40, 60] }] },
     ozellikler: [{ tr: 'a', v: { dilim: 0 } }, { tr: 'b', v: { dilim: 9 } }, { tr: 'c', v: null }], overview: [{ m: 'x', dogru: true }, { m: 'y', dogru: false }],
     model: [[{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }]] };
@@ -459,6 +472,42 @@ test('ielts-uret: Listening Part 3 (çoklu seçim) senaryosu, roller, bekleme ve
   assert.ok(t.hatalar.some((x) => /pasta toplamı 100 değil \(90\)/.test(x)));
   assert.equal(t.veri.ozellikler[1].v, null, 'olmayan dilime vurgu boşaltılır');
   assert.match(t.veri.soru, /Summarise the information/);
+});
+
+test('stil profili: sunucudaki STIL dosyayla birebir; her desen bölümün soru sayısını verir; kitap metni yok', () => {
+  const prof = JSON.parse(read('supabase/ielts/stil-profili.json'));
+  const F = require('./_ts-extract.js').loadFromSource('supabase/functions/ielts-uret/index.ts', ['STIL', 'TEMEL', 'desenKur']);
+  assert.equal(JSON.stringify(F.STIL), JSON.stringify(prof));
+  const say = { reading: { 1: 13, 2: 13, 3: 14 }, listening: { 1: 10, 2: 10, 3: 10, 4: 10 } };
+  for (const b of ['reading', 'listening']) for (const n of Object.keys(say[b])) for (const d of prof[b].desen[n]) {
+    const k = F.desenKur(d, b, +n); assert.equal(k.adet, say[b][n], b + ' ' + n + ' ' + JSON.stringify(d));
+    assert.ok(k.tipler.every((t) => ['tfng', 'ynng', 'bosluk', 'kutu', 'paragraf', 'baslik', 'ozellik', 'sonek', 'mcq', 'coklu', 'eslestir'].includes(t)));
+    if (d.some(([t]) => t === 'paragraf' || t === 'baslik')) assert.ok(k.harfli);
+  }
+  assert.match(F.desenKur([['not', 10]], 'listening', 1).tarif, /ONE WORD AND\/OR A NUMBER/);
+  assert.match(F.desenKur([['not', 10]], 'listening', 4).tarif, /ONE WORD ONLY/);
+  const yazi = JSON.stringify(prof);
+  assert.ok(yazi.length < 6000, 'yalnız ölçüm ve kural'); assert.match(prof.kaynak, /Metin, soru, cevap alınmadı/);
+  for (const w of [400, 900]) assert.ok(prof.reading.uzunluk[1][0] <= w || prof.reading.uzunluk[1][1] >= w);
+});
+
+test('kaynak: yalnız https kamu malı ABD siteleri; HTML temizlenir; 8 kelimelik kopya ve aynen alınmış ifade yakalanır', () => {
+  const F = require('./_ts-extract.js').loadFromSource('supabase/functions/ielts-uret/index.ts', ['KAYNAK_ALAN', 'KAYNAK_MIN', 'kaynakIzin', 'htmlMetin', 'kopyaKontrol', 'norm', 'kelime', 'bul', 'TF', 'parcaDenetle']);
+  assert.ok(F.kaynakIzin('https://science.nasa.gov/earth/facts/'));
+  assert.ok(F.kaynakIzin('https://www.nps.gov/yell/learn/nature/geysers.htm'));
+  for (const u of ['http://nasa.gov/x', 'https://evilnasa.gov/x', 'https://nasa.gov.evil.com/x', 'https://u:p@nasa.gov/x', 'https://nasa.gov:8443/x', 'https://en.wikipedia.org/wiki/X', 'javascript:alert(1)']) assert.equal(F.kaynakIzin(u), null, u);
+  const h = F.htmlMetin('<title>Geysers &amp; Hot Springs</title><nav><p>Menu item one two three four five six</p></nav><script>var a="<p>gizli bir metin burada olmamalı hiç</p>"</script><p>Old Faithful erupts about every ninety minutes on most days.</p><p>kısa</p>');
+  assert.equal(h.baslik, 'Geysers & Hot Springs'); assert.equal(h.metin, 'Old Faithful erupts about every ninety minutes on most days.');
+  assert.equal(F.kopyaKontrol('Old Faithful erupts about every ninety minutes on most days.', 'Visitors know that Old Faithful erupts about every ninety minutes, roughly.'), null, '7 kelime kopya sayılmaz');
+  assert.equal(F.kopyaKontrol('Old Faithful erupts about every ninety minutes on most days.', 'It is said Old Faithful erupts about every ninety minutes on most days.'), 'old faithful erupts about every ninety minutes on');
+  const metin = 'The museum opened in 1990 after a long public campaign. Its first director was a botanist. Funding came mainly from local businesses.';
+  const p = { gruplar: [{ tip: 'tfng', ilk: 1, son: 5, maddeler: [1, 2, 3, 4, 5].map((no) => ({ no, m: 'Statement number ' + no })) }], cevap: { 1: ['TRUE'], 2: ['TRUE'], 3: ['FALSE'], 4: ['FALSE'], 5: ['TRUE'] }, kanit: {}, aciklama: {} };
+  for (let i = 1; i <= 5; i++) { p.kanit[i] = 'The museum opened in 1990'; p.aciklama[i] = 'x'; }
+  assert.ok(F.parcaDenetle(p, metin, 1, 5, ['tfng'], 'Passage 1').some((x) => /cevaplarının hepsi yok/.test(x)), 'NOT GIVEN hiç yok');
+  p.cevap[5] = ['NOT GIVEN']; p.gruplar[0].maddeler[0].m = 'The museum opened in 1990 after a long public campaign.';
+  const h2 = F.parcaDenetle(p, metin, 1, 5, ['tfng'], 'Passage 1');
+  assert.ok(!h2.some((x) => /hepsi yok/.test(x))); assert.ok(h2.some((x) => /1 ifadesi metinden aynen alınmış/.test(x)));
+  const A = /var KAYNAK_ALAN = (\[[^\]]*\]);/.exec(read('js/admin-ielts.js')); assert.equal(A[1].replace(/'/g, '"').replace(/, /g, ','), JSON.stringify(F.KAYNAK_ALAN), 'yönetim ekranı aynı listeyi gösterir');
 });
 
 summary();
