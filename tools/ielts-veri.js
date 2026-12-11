@@ -10,10 +10,10 @@ const path = require('path');
 const KOK = path.join(__dirname, '..');
 const CIKTI = path.join(KOK, 'supabase', 'migrations', '20261212b_ielts_icerik_veri.sql');
 
-function satirlar() { return require(path.join(KOK, 'supabase', 'ielts', 'icerik.js')).satirlar; }
+function satirlar() { return require(path.join(KOK, 'supabase', 'ielts', 'icerik.js')).satirlar.concat(require(path.join(KOK, 'supabase', 'ielts', 'icerik-2.js')).satirlar); }
 
 /* metin karşılaştırması: kanıt parçası metinde BİREBİR geçmeli */
-function metinHepsi(v, m) { return v.metinler.find(function (x) { return x.no === m; }).paragraflar.join('\n'); }
+function metinHepsi(v, m) { var x = v.metinler.find(function (y) { return y.no === m; }); return x.paragraflar ? x.paragraflar.join('\n') : x.senaryo.filter(function (z) { return z.t; }).map(function (z) { return z.t; }).join('\n'); }
 
 function denetle(liste) {
   const hata = [];
@@ -21,7 +21,7 @@ function denetle(liste) {
   liste.forEach(function (r) {
     if (!/^[a-z0-9-]+$/.test(r.id)) hata.push(r.id + ': id biçimi');
     if (idler.has(r.id)) hata.push(r.id + ': yinelenen id'); idler.add(r.id);
-    if (r.bolum === 'reading') {
+    if (r.bolum === 'reading' || r.bolum === 'listening') {
       const v = r.veri, a = r.anahtar, nolar = [];
       v.metinler.forEach(function (m) {
         m.gruplar.forEach(function (g) {
@@ -49,12 +49,31 @@ function denetle(liste) {
       /* tek kelime boşluk cevabı metinde geçmeli (kelime sınırı ONE WORD ONLY) */
       v.metinler.forEach(function (m) {
         m.gruplar.filter(function (g) { return g.tip === 'bosluk'; }).forEach(function (g) {
-          for (let i = g.ilk; i <= g.son; i++) a.cevap[i].forEach(function (c) {
-            if (c.split(/\s+/).length > g.sinir) hata.push(r.id + ': kelime sınırı ' + i);
-            if (metinHepsi(v, m.no).toLowerCase().indexOf(c.toLowerCase()) < 0) hata.push(r.id + ': cevap metinde yok ' + i);
-          });
+          for (let i = g.ilk; i <= g.son; i++) {
+            a.cevap[i].forEach(function (c) { if (c.split(/\s+/).length > g.sinir) hata.push(r.id + ': kelime sınırı ' + i); });
+            if (!a.cevap[i].some(function (c) { return metinHepsi(v, m.no).toLowerCase().indexOf(c.toLowerCase()) >= 0; })) hata.push(r.id + ': cevap metinde yok ' + i);
+          }
         });
       });
+    }
+    if (r.bolum === 'listening') {
+      const roller = r.veri.roller || {};
+      r.veri.metinler.forEach(function (m) { m.senaryo.forEach(function (z, i) { if (z.t && !roller[z.k]) hata.push(r.id + ': rol yok ' + m.no + '/' + i); if (!z.t && !(z.bekle > 0)) hata.push(r.id + ': boş bölüt ' + m.no + '/' + i); }); });
+      r.veri.metinler.forEach(function (m) { m.gruplar.filter(function (g) { return g.tip === 'plan'; }).forEach(function (g) { g.maddeler.forEach(function (x) { const c = r.anahtar.cevap[x.no][0]; if (!g.plan.harf.some(function (h) { return h.h === c; })) hata.push(r.id + ': plan harfi yok ' + x.no); }); }); });
+    }
+    if (r.bolum === 'task2') {
+      const v = r.veri, ROL = ['giris', 'tez', 'konu', 'aciklama', 'ornek', 'sonuc', 'karsi'];
+      const k = v.model.reduce(function (t, p) { return t + p.map(function (x) { return x.c; }).join(' ').split(/\s+/).length; }, 0);
+      if (k < 250) hata.push(r.id + ': model 250 kelimeden kısa (' + k + ')');
+      if (v.model.length < 4) hata.push(r.id + ': en az 4 paragraf');
+      v.model.forEach(function (p) { p.forEach(function (x) { if (ROL.indexOf(x.r) < 0) hata.push(r.id + ': rol ' + x.r); }); });
+      if (!v.model[0].some(function (x) { return x.r === 'tez'; })) hata.push(r.id + ': girişte tez yok');
+      if (!v.cozum || !v.cozum.anahtar.length) hata.push(r.id + ': çözümleme yok');
+    }
+    if (r.bolum === 'speaking') {
+      const v = r.veri;
+      v.part1.forEach(function (t) { if (t.sorular.length < 3) hata.push(r.id + ': part1 ' + t.konu); });
+      v.part2.forEach(function (c) { if (c.madde.length !== 3 || c.part3.length < 3) hata.push(r.id + ': kart ' + c.id); });
     }
     if (r.bolum === 'task1') {
       const v = r.veri;

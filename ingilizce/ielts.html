@@ -23,16 +23,16 @@ html.pkapi body>*:not(#pkilit):not(#kilit){visibility:hidden}
 #pkilit .dugmeler{gap:10px}
 </style>
 </head>
-<body data-panel="" data-sayfa="ielts" data-ipucu="Reading'de yanlış cevap puan götürmez: boş bırakma.|Task 1'de overview yazmazsan görevi karşılama puanı düşer.|Genel band .25 ile bitiyorsa yarım banda, .75 ile bitiyorsa tam banda çıkar.">
+<body data-panel="" data-sayfa="ielts" data-ipucu="Listening'de kayıt bir kez çalar; düzeltilen bilgiyi yaz.|Reading'de yanlış cevap puan götürmez: boş bırakma.|Task 2 Writing puanının üçte ikisi.|Task 1'de overview yazmazsan görevi karşılama puanı düşer.|Genel band .25 ile bitiyorsa yarım banda, .75 ile bitiyorsa tam banda çıkar.">
 <header class="ust"><div class="wrap">
   <a class="marka" href="index.html"><img src="../assets/landing/acadex-logo.png" alt=""><b>Acadingo</b><span class="el">IELTS</span></a>
   <nav class="sekme" aria-label="IELTS paneli">
     <a href="#yol" data-ie-git="yol" style="--t:var(--c)"><i></i>Yolculuk</a>
     <a href="#tani" data-ie-git="tani" style="--t:var(--ink)"><i></i>IELTS'i tanı</a>
-    <a class="yakinda" aria-disabled="true" style="--t:var(--listening)"><i></i>Listening<small>yolda</small></a>
+    <a href="#listening" data-ie-git="listening" style="--t:var(--listening)"><i></i>Listening</a>
     <a href="#reading" data-ie-git="reading" style="--t:var(--reading)"><i></i>Reading</a>
-    <a href="#task1" data-ie-git="task1" style="--t:var(--writing)"><i></i>Writing</a>
-    <a class="yakinda" aria-disabled="true" style="--t:var(--speaking)"><i></i>Speaking<small>yolda</small></a>
+    <a href="#task1" data-ie-git="task1" data-ie-esle="task1 task2" style="--t:var(--writing)"><i></i>Writing</a>
+    <a href="#speaking" data-ie-git="speaking" style="--t:var(--speaking)"><i></i>Speaking</a>
     <a href="index.html" style="--t:var(--ink3)"><i></i>← Acadingo</a>
   </nav>
 </div></header>
@@ -46,12 +46,17 @@ html.pkapi body>*:not(#pkilit):not(#kilit){visibility:hidden}
 <script src="assets/kapi.js"></script>
 <script src="assets/paket-kapi.js"></script>
 <script src="assets/ing.js"></script>
+<script src="assets/hoca.js"></script>
+<script src="assets/sinav.js"></script>
 <script src="assets/ie-cekirdek.js"></script>
 <script src="assets/ie-grafik.js"></script>
 <script src="assets/ie-yol.js"></script>
 <script src="assets/ie-tani.js"></script>
 <script src="assets/ie-reading.js"></script>
 <script src="assets/ie-task1.js"></script>
+<script src="assets/ie-listening.js"></script>
+<script src="assets/ie-task2.js"></script>
+<script src="assets/ie-speaking.js"></script>
 <script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadingo"></script>
 </body>
 </html>

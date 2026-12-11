@@ -43,7 +43,8 @@
         '<div class="it1-bas-g">' +
           '<div data-gir="yukari"><span class="yer"><span class="saat" style="background:var(--writing)">Writing</span><span>Task 1 · 20 dk · en az 150 kelime</span></span>' +
             '<h1 class="disp">Task 1 <span class="alt">stüdyosu</span></h1>' +
-            '<p class="giris">Grafiği yorumlamazsın, raporlarsın. Altı grafik türü, her birinde aynı dört blok: giriş, overview, iki ayrıntı paragrafı.</p></div>' +
+            '<p class="giris">Grafiği yorumlamazsın, raporlarsın. Altı grafik türü, her birinde aynı dört blok: giriş, overview, iki ayrıntı paragrafı.</p>' +
+            '<div class="dugmeler"><a class="btn" href="#task2">Task 2 stüdyosu →</a></div></div>' +
           '<div class="kagit it1-blok" data-gir="dus" style="--r:1.2deg"><span class="etiket">dört blok</span>' +
             [['Giriş', 'soruyu kendi kelimelerinle yeniden yaz', '1 cümle'], ['Overview', 'en önemli 2 eğilim, sayısız', '1–2 cümle'], ['Ayrıntı 1', 'ilk grup veriyi sayılarla karşılaştır', '2–3 cümle'], ['Ayrıntı 2', 'öteki grup veriyi karşılaştır', '2–3 cümle']].map(function (x, i) {
               return '<div class="it1-b" style="--i:' + i + '"><b>' + x[0] + '</b><span>' + x[1] + '</span><small>' + x[2] + '</small></div>';

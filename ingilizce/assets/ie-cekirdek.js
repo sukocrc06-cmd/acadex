@@ -5,6 +5,9 @@
      #tani           IELTS'i tanı                          → ie-tani.js
      #reading[/…]    Reading Lab                           → ie-reading.js
      #task1[/<id>]   Writing Task 1 stüdyosu               → ie-task1.js
+     #listening[/…]  Listening Lab (Reading motoru + ses) → ie-listening.js
+     #task2[/<id>]   Writing Task 2 stüdyosu               → ie-task2.js
+     #speaking[/oda/<kip>[/<kart>]] Speaking odası         → ie-speaking.js (SINAV/HOCA ölçümü)
    İçerik Supabase'den gelir (tablo ielts_icerik, 20261212_ielts_icerik.sql): yalnız IELTS paketi
    olan hesap okur. Cevap anahtarı ayrı: ielts_anahtar(id) sınavı bitirince istenir.
    Sayfa, paket-kapi.js içeriği açınca ('acx:paket') veriyi yükler. İlerleme yalnız bu
@@ -36,7 +39,7 @@
   function kelimeSay(t) { var s = String(t || '').trim(); return s ? s.split(/\s+/).length : 0; }
 
   /* Reading puanlama (saf): veri + anahtar + cevaplar → ayrıntı. metin verilirse yalnız o metin */
-  function puanla(veri, anahtar, cevap, metinNo) {
+  function puanla(veri, anahtar, cevap, metinNo, tablo) {
     var sonuc = { dogru: 0, toplam: 0, soru: {}, tip: {}, metin: {} };
     veri.metinler.forEach(function (m) {
       if (metinNo && m.no !== metinNo) return;
@@ -67,14 +70,14 @@
         }
       });
     });
-    sonuc.band = hamBand(sonuc.dogru, OKUMA);
+    sonuc.band = hamBand(sonuc.dogru, tablo || OKUMA);   /* tablo: Listening için DINLEME */
     return sonuc;
   }
   function aralik(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
 
   /* ---------- ilerleme ---------- */
   var ls = A.ls || { al: function (k, v) { return v; }, yaz: function () {} };
-  function durum() { var s = ls.al('ielts', null); if (!s || s.v !== 1) s = { v: 1, reading: {}, task1: {}, taslak: {} }; return s; }
+  function durum() { var s = ls.al('ielts', null); if (!s || s.v !== 1) s = { v: 1, reading: {}, listening: {}, task1: {}, task2: {}, speaking: {}, taslak: {} }; ['reading', 'listening', 'task1', 'task2', 'speaking', 'taslak'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
   function durumYaz(s) { ls.yaz('ielts', s); }
 
   /* ---------- veri ---------- */
@@ -127,7 +130,7 @@
     var h = (location.hash || '').replace(/^#\/?/, '') || 'yol', p = h.split('/'), ad = p[0];
     if (!IE.sayfa[ad]) { ad = 'yol'; p = ['yol']; }
     D.body.classList.remove('ie-sinav');
-    IE.els('[data-ie-git]').forEach(function (a) { var on = a.getAttribute('data-ie-git') === ad; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    IE.els('[data-ie-git]').forEach(function (a) { var on = (a.getAttribute('data-ie-esle') || a.getAttribute('data-ie-git')).split(' ').indexOf(ad) >= 0; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (IE.ayril) { try { IE.ayril(); } catch (e) { /* önceki sayfa temizliği */ } IE.ayril = null; }
     var ayni = sonRota.split('/')[0] === ad; sonRota = h;
     kok.innerHTML = ''; kok.setAttribute('data-rota', ad);

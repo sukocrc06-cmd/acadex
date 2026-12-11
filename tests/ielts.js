@@ -31,7 +31,7 @@ function yukle() {
   const W = { document: doc, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, matchMedia: () => ({ matches: false }), console,
     ACX: { esc: (t) => String(t), ls: { al: (k, v) => (k in ls ? JSON.parse(ls[k]) : v), yaz: (k, v) => { ls[k] = JSON.stringify(v); } } } };
   W.window = W; const ctx = vm.createContext(W);
-  for (const f of ['ie-cekirdek', 'ie-grafik', 'ie-yol', 'ie-tani', 'ie-reading', 'ie-task1']) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
+  for (const f of ['ie-cekirdek', 'ie-grafik', 'ie-yol', 'ie-tani', 'ie-reading', 'ie-task1', 'ie-listening', 'ie-task2', 'ie-speaking']) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
   return W.IE;
 }
 const IE = yukle();
@@ -42,6 +42,9 @@ const R1 = SATIR.find((r) => r.id === 'reading-1');
 test('içerik geçerli: 40 soru, her sorunun cevabı + açıklaması + metinde birebir kanıtı; Task 1 modelleri ≥150 kelime', () => {
   assert.deepEqual(V.denetle(SATIR), []);
   assert.equal(SATIR.filter((r) => r.bolum === 'task1').length, 6);
+  assert.equal(SATIR.filter((r) => r.bolum === 'task2').length, 5);
+  assert.deepEqual(SATIR.filter((r) => r.bolum === 'task2').map((r) => r.veri.tur).join(), 'gorus,tartisma,avantaj,sorun,ikili');
+  assert.equal(SATIR.filter((r) => r.bolum === 'listening').length, 1); assert.equal(SATIR.filter((r) => r.bolum === 'speaking').length, 1);
   assert.deepEqual(SATIR.filter((r) => r.bolum === 'task1').map((r) => r.veri.tur).join(), 'cizgi,sutun,pasta,tablo,surec,harita');
   assert.equal(R1.veri.metinler.length, 3);
   const tipler = new Set(); R1.veri.metinler.forEach((m) => m.gruplar.forEach((g) => tipler.add(g.tip)));
@@ -69,7 +72,7 @@ test('şema: RLS paket kapısı, anahtar sütunu seçilemez, anahtar RPC paket d
 
 test('içerik sayfa dosyalarında yok: metin ve sorular yalnız Supabase\'den', () => {
   const tum = ['ingilizce/ielts.html', ...fs.readdirSync(path.join(ROOT, 'ingilizce/assets')).filter((f) => /^ie-.*\.js$/.test(f)).map((f) => 'ingilizce/assets/' + f)].map(read).join('\n');
-  for (const p of ['Bees on the rooftops', 'The elastic hour', 'Fresnel', 'Annual visitors to three museums', 'Riverside village']) assert.ok(!tum.includes(p), p);
+  for (const p of ['Bees on the rooftops', 'The elastic hour', 'Fresnel', 'Annual visitors to three museums', 'Riverside village', 'Hollow Marsh', 'Daniel Hartley', 'luciferin', 'Describe a place you visited']) assert.ok(!tum.includes(p), p);
   assert.ok(!tum.includes(R1.anahtar.aciklama[1]), 'açıklama istemcide yok');
 });
 
@@ -153,7 +156,11 @@ test('sayfa: rotalar, sınav kipi tam ekran, taslak ve ilerleme cihazda (acx.ing
   const h = read('ingilizce/ielts.html');
   for (const r of ['yol', 'tani', 'reading', 'task1']) assert.match(h, new RegExp(`data-ie-git="${r}"`));
   assert.match(h, /<link rel="stylesheet" href="assets\/ielts\.css">/);
-  assert.equal((h.match(/class="yakinda"/g) || []).length, 2, 'Listening ve Speaking yolda');
+  assert.equal((h.match(/class="yakinda"/g) || []).length, 0, 'dört bölüm de açık');
+  for (const r of ['listening', 'speaking']) assert.match(h, new RegExp(`data-ie-git="${r}"`));
+  assert.match(h, /data-ie-git="task1" data-ie-esle="task1 task2"/, 'Writing sekmesi Task 2\'de de seçili');
+  const sira = ['assets/ing.js', 'assets/hoca.js', 'assets/sinav.js', 'assets/ie-cekirdek.js', 'assets/ie-reading.js', 'assets/ie-listening.js', 'assets/ie-task2.js', 'assets/ie-speaking.js'].map((x) => h.indexOf('src="' + x + '"'));
+  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
   const c = read('ingilizce/assets/ie-cekirdek.js');
   assert.match(c, /D\.addEventListener\('acx:paket', basla, \{ once: true \}\)/, 'paket kapısı açılınca yüklenir');
   assert.match(c, /ls\.al\('ielts', null\)/);
@@ -165,6 +172,59 @@ test('sayfa: rotalar, sınav kipi tam ekran, taslak ve ilerleme cihazda (acx.ing
   /* ürün kuralı: öğretmen/sınıf/ödev yok */
   const tum = [h, c, r, read('ingilizce/assets/ie-task1.js')].join('\n');
   assert.doesNotMatch(tum, /öğretmene ilet|ödev|sınıfa gönder/i);
+});
+
+const L1 = SATIR.find((r) => r.id === 'listening-1');
+test('Listening: 4 bölüm 40 soru, yedi rol, plan harfleri; Listening band tablosu ile puan', () => {
+  assert.equal(L1.veri.metinler.length, 4);
+  const cevap = {}; const a = L1.anahtar.cevap;
+  Object.keys(a).forEach((n) => { if (Array.isArray(a[n])) cevap[n] = a[n][0]; });
+  cevap.c26 = ['D', 'B'];
+  let s = IE.puanla(L1.veri, L1.anahtar, cevap, null, IE.DINLEME);
+  assert.equal(s.dogru, 40); assert.equal(s.band, 9);
+  /* tuzaklar: düzeltilen gün, üye fiyatı, eski kat; kabul edilen yazımlar */
+  s = IE.puanla(L1.veri, L1.anahtar, Object.assign({}, cevap, { 3: 'Sunday', 6: '120', 8: 'ground', 4: '14th', 10: 'bs47qj', 5: 'six' }), null, IE.DINLEME);
+  assert.equal(s.soru[3].ok, false); assert.equal(s.soru[6].ok, false); assert.equal(s.soru[8].ok, false);
+  assert.equal(s.soru[4].ok, true); assert.equal(s.soru[10].ok, true); assert.equal(s.soru[5].ok, true);
+  assert.equal(s.band, IE.hamBand(37, IE.DINLEME));
+  assert.equal(IE.hamBand(30, IE.DINLEME), 7); assert.equal(IE.hamBand(23, IE.DINLEME), 6); assert.equal(IE.hamBand(16, IE.DINLEME), 5);
+  assert.ok(s.tip.plan && s.tip.eslestir && s.tip.coklu, 'plan ve eşleştirme tipleri puanlanır');
+});
+
+test('Listening oynatıcı: cümle cümle okuma, rol→ses ataması (cins + aksan, roller farklı ses)', () => {
+  assert.equal(IE.dinle.cumleler('Hello there. How are you? Fine.').length, 3);
+  assert.equal(IE.dinle.cumleler("It's at 7.30 a.m. Then lunch.").length, 2, 'ondalık sayıda bölmez');
+  const j = read('ingilizce/assets/ie-listening.js');
+  assert.match(j, /var bitti = false, guv = setTimeout/, 'onend gelmezse takılmaz');
+  assert.match(j, /try \{ SS\.speak\(u\); \} catch/, 'speak hatası akışı durdurmaz');
+  assert.match(j, /d\.kontrolBitis = d\.kontrolBitis \|\| Date\.now\(\) \+ 120e3/, 'sınavda kayıt bitince 2 dk kontrol');
+  assert.match(j, /\(sinav \? '' : '<button class="btn" data-il-dur hidden>/, 'durdurma düğmesi yalnız pratikte');
+});
+
+test('Task 2 denetimi: beş model yazı bütün ölçütleri geçer; kısaltma, "you", sonuçsuz yazı yakalanır', () => {
+  for (const r of SATIR.filter((x) => x.bolum === 'task2')) {
+    const metin = r.veri.model.map((p) => p.map((x) => x.c).join(' ')).join('\n\n');
+    assert.equal(IE.task2.denetle(metin, r.veri).filter((x) => !x.ok).map((x) => x.ad).join(), '', r.id);
+  }
+  const v = SATIR.find((x) => x.id === 'task2-gorus').veri;
+  const kotu = "You can work from home and it's great.\nI don't know.";
+  const d = IE.task2.denetle(kotu, v);
+  for (const ad of ['En az 250 kelime', 'Resmî dil (kısaltma, "you" yok)', 'Sonuç paragrafı', 'Örnek var']) assert.equal(d.find((x) => x.ad === ad).ok, false, ad);
+});
+
+test('Speaking: tam sınav planı Part 1 → 2 → 3; kart seçimi; yerel puan yedeği', () => {
+  const S = SATIR.find((r) => r.id === 'speaking-1').veri;
+  const P = IE.speaking.planKur(S, 'tam', 'yer');
+  assert.deepEqual(P.map((x) => x.part).join(''), '111112' + '3333');
+  assert.equal(P.find((x) => x.part === 2).kart.id, 'yer'); assert.equal(P.find((x) => x.part === 2).hazirlik, 60); assert.equal(P.find((x) => x.part === 2).sure, 120);
+  assert.equal(IE.speaking.planKur(S, 'part3', 'kisi').length, 4);
+  const p = IE.speaking.puanla([{ adim: { soru: 'Where is your hometown?', sure: 30, enaz: 10 }, metin: 'I come from a small town near the sea, which is quiet because few people live there.', sn: 12, guven: 0 }]);
+  ['akici', 'kelime', 'dogru', 'telaffuz'].forEach((k) => assert.ok(p.band[k] >= 1 && p.band[k] <= 9, k));
+  assert.ok(p.genel >= 1 && p.genel <= 9);
+  assert.equal(IE.speaking.puanla([]).genel, 0);
+  const j = read('ingilizce/assets/ie-speaking.js');
+  assert.match(j, /var o = S && W\.HOCA \? S\.olc\(/, 'SINAV + HOCA varsa ortak ölçüm');
+  assert.match(j, /if \(yazili\) sn = Math\.max\(sn, IE\.kelimeSay\(metin\) \/ 2\.2\)/, 'yazılı cevapta hız uydurma değil, varsayılan');
 });
 
 summary();

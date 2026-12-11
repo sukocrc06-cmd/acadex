@@ -10,25 +10,34 @@
   'use strict';
   var W = window, D = document, IE = W.IE; if (!IE) return;
   var esc = IE.esc, A = W.ACX || {};
-  var TIP_AD = { tfng: 'True / False / Not Given', ynng: 'Yes / No / Not Given', bosluk: 'Not ve özet tamamlama', paragraf: 'Paragraf eşleme', coklu: 'İki seçenek seç', mcq: 'Çoktan seçmeli', kutu: 'Kutudan özet tamamlama' };
+  var TIP_AD = { tfng: 'True / False / Not Given', ynng: 'Yes / No / Not Given', bosluk: 'Not ve özet tamamlama', paragraf: 'Paragraf eşleme', coklu: 'İki seçenek seç', mcq: 'Çoktan seçmeli', kutu: 'Kutudan özet tamamlama', plan: 'Plan / harita etiketleme', eslestir: 'Eşleştirme' };
   var SURE = 60 * 60;
   var o = null, tik = null;
-
-  function kayit() { return IE.bolum('reading')[0] || null; }
-
-  /* ================= LOBİ ================= */
-  IE.sayfa.reading = function (kok, p) {
-    var r = kayit();
-    if (!r) { kok.innerHTML = '<div class="ie-yuk kagit">Reading içeriği bulunamadı. Yönetici içerik SQL\'ini çalıştırınca burada açılır.</div>'; return; }
-    var alt = p[0] || '';
-    if (alt === 'sinav' || alt === 'pratik') return sinav(kok, r, alt);
-    if (alt === 'sonuc') return sonuc(kok, r);
-    if (alt === 'incele') return incele(kok, r, +p[1] || 0);
-    lobi(kok, r);
+  /* aynı sınav motoru iki bölüm için: Reading (metin, 60 dk) ve Listening (ses, ie-listening.js) */
+  var TUR = {
+    reading: { bolum: 'reading', ad: 'Reading', parca: 'Passage', PARCA: 'PASSAGE', tablo: IE.OKUMA, renk: 'var(--reading)' },
+    listening: { bolum: 'listening', ad: 'Listening', parca: 'Part', PARCA: 'PART', tablo: IE.DINLEME, renk: 'var(--listening)' }
   };
 
+  function kayit(b) { return IE.bolum(b || 'reading')[0] || null; }
+  function kayitDurum(s, b) { s[b] = s[b] || {}; return s[b]; }
+
+  /* ================= LOBİ ================= */
+  function sayfaGenel(b, lobiFn) {
+    return function (kok, p) {
+      var r = kayit(b);
+      if (!r) { kok.innerHTML = '<div class="ie-yuk kagit">' + TUR[b].ad + ' içeriği bulunamadı. Yönetici içerik SQL\'ini çalıştırınca burada açılır.</div>'; return; }
+      var alt = p[0] || '';
+      if (alt === 'sinav' || alt === 'pratik') return sinav(kok, r, alt);
+      if (alt === 'sonuc') return sonuc(kok, r);
+      if (alt === 'incele') return incele(kok, r, +p[1] || 0);
+      lobiFn(kok, r);
+    };
+  }
+  IE.sayfa.reading = sayfaGenel('reading', function (kok, r) { lobi(kok, r); });
+
   function lobi(kok, r) {
-    var s = IE.durum(), t = (s.taslak || {})[r.id], gec = ((s.reading || {})[r.id] || {}).gecmis || [], v = r.veri;
+    var s = IE.durum(), t = (s.taslak || {})[r.id], gec = (kayitDurum(s, 'reading')[r.id] || {}).gecmis || [], v = r.veri;
     kok.innerHTML =
       '<section class="ir-lobi"><div class="wrap">' +
         '<a class="ie-geri" href="#yol">← yolculuk</a>' +
@@ -92,26 +101,31 @@
   function sinav(kok, r, mod) {
     var s = IE.durum(); s.taslak = s.taslak || {};
     var t = s.taslak[r.id];
-    if (!t || t.mod !== mod) { t = { mod: mod, cevap: {}, isaret: {}, basla: Date.now(), bitis: mod === 'sinav' ? Date.now() + SURE * 1000 : null, metin: 1, kontrol: {} }; s.taslak[r.id] = t; IE.durumYaz(s); }
-    o = { r: r, v: r.veri, t: t, kok: kok, anahtar: null };
+    var c = TUR[r.bolum];
+    if (!t || t.mod !== mod) { t = { mod: mod, cevap: {}, isaret: {}, basla: Date.now(), bitis: mod === 'sinav' && c.bolum === 'reading' ? Date.now() + SURE * 1000 : null, metin: 1, kontrol: {} }; s.taslak[r.id] = t; IE.durumYaz(s); }
+    o = { r: r, v: r.veri, t: t, kok: kok, anahtar: null, c: c };
     D.body.classList.add('ie-sinav');
     kok.innerHTML = gorunum(o, mod);
     kur(o, mod);
   }
 
   function gorunum(o, mod) {
-    var v = o.v;
-    return '<div class="ir-sinav" data-mod="' + mod + '">' +
+    var v = o.v, c = o.c, dinle = c.bolum === 'listening';
+    function sol() {
+      var metinler = v.metinler.map(function (m) { var goster = mod === 'incele' || (o.t && o.t.kontrol && o.t.kontrol[m.no]); return dinle && !goster ? '' : metinHtml(m, goster ? o.anahtar : null, v.roller); }).join('');
+      return dinle && mod !== 'incele' ? '<div class="il-oynat" data-il-oynat></div>' + metinler : metinler;
+    }
+    return '<div class="ir-sinav" data-mod="' + mod + '" data-b="' + c.bolum + '">' +
       '<div class="ir-ust"><div class="ir-ust-g">' +
-        '<a class="ir-cik" href="#reading" title="Çık (cevaplar saklanır)">✕</a>' +
-        '<b class="ir-ad">IELTS Reading' + (mod === 'pratik' ? ' · pratik' : mod === 'incele' ? ' · inceleme' : '') + '</b>' +
-        '<div class="ir-sekmeler" role="tablist">' + v.metinler.map(function (m) { return '<button role="tab" data-ir-m="' + m.no + '">Passage ' + m.no + '<small>' + m.ilk + '–' + m.son + '</small></button>'; }).join('') + '</div>' +
-        (mod !== 'incele' ? '<span class="ir-saat mono" data-ir-saat aria-live="off">' + (mod === 'sinav' ? '60:00' : '00:00') + '</span>' : '') +
-        (mod === 'sinav' ? '<button class="btn ana ir-bitir" data-ir-bitir>Bitir</button>' : mod === 'pratik' ? '<button class="btn ir-bitir" data-ir-bitir>Bitir ve puanla</button>' : '<a class="btn" href="#reading/sonuc">Sonuca dön</a>') +
+        '<a class="ir-cik" href="#' + c.bolum + '" title="Çık (cevaplar saklanır)">✕</a>' +
+        '<b class="ir-ad">IELTS ' + c.ad + (mod === 'pratik' ? ' · pratik' : mod === 'incele' ? ' · inceleme' : '') + '</b>' +
+        '<div class="ir-sekmeler" role="tablist">' + v.metinler.map(function (m) { return '<button role="tab" data-ir-m="' + m.no + '">' + c.parca + ' ' + m.no + '<small>' + m.ilk + '–' + m.son + '</small></button>'; }).join('') + '</div>' +
+        (mod !== 'incele' ? '<span class="ir-saat mono" data-ir-saat aria-live="off">' + (mod === 'sinav' && !dinle ? '60:00' : '00:00') + '</span>' : '') +
+        (mod === 'sinav' ? '<button class="btn ana ir-bitir" data-ir-bitir>Bitir</button>' : mod === 'pratik' ? '<button class="btn ir-bitir" data-ir-bitir>Bitir ve puanla</button>' : '<a class="btn" href="#' + c.bolum + '/sonuc">Sonuca dön</a>') +
       '</div></div>' +
-      '<div class="ir-mobil" role="tablist"><button data-ir-yuz="metin" aria-selected="true">Metin</button><button data-ir-yuz="soru" aria-selected="false">Sorular</button></div>' +
+      '<div class="ir-mobil" role="tablist"><button data-ir-yuz="metin" aria-selected="true">' + (dinle ? (mod === 'incele' ? 'Transkript' : 'Ses') : 'Metin') + '</button><button data-ir-yuz="soru" aria-selected="false">Sorular</button></div>' +
       '<div class="ir-govde" data-yuz="metin">' +
-        '<article class="ir-metin" data-ir-metin>' + v.metinler.map(function (m) { return metinHtml(m, mod === 'incele' || (o.t && o.t.kontrol && o.t.kontrol[m.no]) ? o.anahtar : null); }).join('') + '</article>' +
+        '<article class="ir-metin" data-ir-metin>' + sol() + '</article>' +
         '<div class="ir-ayrac" aria-hidden="true"></div>' +
         '<aside class="ir-sorular" data-ir-sorular>' + v.metinler.map(function (m) { return sorularHtml(m, o, mod); }).join('') + '</aside>' +
       '</div>' +
@@ -123,9 +137,11 @@
   }
 
   /* metin: kanıt verilirse (inceleme) kanıt parçaları işaretlenir */
-  function metinHtml(m, anahtar) {
+  function metinHtml(m, anahtar, roller) {
     var kanit = [];
     if (anahtar) Object.keys(anahtar.kanit).forEach(function (n) { var k = anahtar.kanit[n]; if (k.m === m.no) kanit.push({ s: k.s, n: +n }); });
+    if (m.senaryo) return '<section class="ir-pas il-tr" data-ir-pas="' + m.no + '" hidden><header><span class="mono">TRANSKRİPT · PART ' + m.no + '</span><h2>' + esc(m.baslik) + '</h2></header>' +
+      m.senaryo.filter(function (z) { return z.t; }).map(function (z) { var rl = (roller || {})[z.k] || {}; return '<p class="il-sat' + (z.k === 'anlatici' ? ' anl' : '') + '" data-rol="' + esc(z.k) + '"><b>' + esc(rl.ad || z.k) + '</b><span class="ir-mt">' + isaretli(z.t, kanit) + '</span></p>'; }).join('') + '</section>';
     return '<section class="ir-pas" data-ir-pas="' + m.no + '" hidden>' +
       '<header><span class="mono">READING PASSAGE ' + m.no + '</span><p class="ir-yon">You should spend about ' + m.sure + ' minutes on Questions ' + m.ilk + '–' + m.son + ', which are based on Reading Passage ' + m.no + ' below.</p>' +
       '<h2>' + esc(m.baslik) + '</h2>' + (m.alt ? '<p class="ir-alt">' + esc(m.alt) + '</p>' : '') + '</header>' +
@@ -147,7 +163,7 @@
   function sorularHtml(m, o, mod) {
     var sonuc = mod === 'incele' ? o.sonuc : o.t.kontrol && o.t.kontrol[m.no] ? o.t.kontrol[m.no] : null, salt = !!sonuc;
     return '<section class="ir-qs" data-ir-qs="' + m.no + '" hidden>' + m.gruplar.map(function (g) { return grupHtml(g, o.t.cevap, salt, sonuc, o.anahtar); }).join('') +
-      (mod === 'pratik' && !sonuc ? '<button class="btn ana ir-kontrol" data-ir-kontrol="' + m.no + '">Passage ' + m.no + '\'i kontrol et</button>' : '') +
+      (mod === 'pratik' && !sonuc ? '<button class="btn ana ir-kontrol" data-ir-kontrol="' + m.no + '">' + o.c.parca + ' ' + m.no + '\'i kontrol et</button>' : '') +
       (mod === 'pratik' && sonuc ? '<p class="ir-kontrol-s"><b>' + sonuc.metin[m.no].dogru + '/' + sonuc.metin[m.no].toplam + '</b> doğru. Kanıtlar metinde sarı; numaraya dokun.</p>' : '') +
     '</section>';
   }
@@ -188,6 +204,14 @@
         return '<div class="ir-s' + dur(x.no) + '" data-no="' + x.no + '">' + no(x.no) + '<p>' + esc(x.soru) + '</p><ul class="ir-sec">' +
           x.secenekler.map(function (c) { return '<li><button type="button" data-c="' + c[0] + '" aria-pressed="' + (cevap[x.no] === c[0]) + '"' + (salt ? ' disabled' : '') + '><i>' + c[0] + '</i>' + esc(c[1]) + '</button></li>'; }).join('') + '</ul>' + ac(x.no) + '</div>';
       }).join('');
+    } else if (g.tip === 'eslestir' || g.tip === 'plan') {
+      var harfler = g.tip === 'plan' ? g.harfler : g.secenekler.map(function (x) { return x[0]; });
+      if (g.tip === 'plan') h += planSvg(g.plan);
+      else h += '<div class="ir-kutu il-kutu"><b class="il-kb">' + esc(g.kutuBaslik || '') + '</b>' + g.secenekler.map(function (k) { return '<span><b>' + k[0] + '</b>' + esc(k[1]) + '</span>'; }).join('') + '</div>';
+      h += g.maddeler.map(function (x) {
+        return '<div class="ir-s' + dur(x.no) + '" data-no="' + x.no + '">' + no(x.no) + '<p>' + esc(x.m) + '</p><div class="ir-secim harf" role="group" aria-label="Soru ' + x.no + '">' +
+          harfler.map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (cevap[x.no] === c) + '"' + (salt ? ' disabled' : '') + '>' + c + '</button>'; }).join('') + '</div>' + ac(x.no) + '</div>';
+      }).join('');
     } else if (g.tip === 'kutu') {
       var harf = g.kutu.map(function (k) { return k[0]; });
       h += '<div class="ir-not ozet"><b>' + esc(g.baslik) + '</b><p>' + esc(g.metin).replace(/\{(\d+)\}/g, function (_, n) {
@@ -198,8 +222,20 @@
     return h + '</div>';
   }
 
+  /* plan / harita (Listening): sabit öğeler + harfli noktalar */
+  function planSvg(p) {
+    var s = '<figure class="il-plan"><svg viewBox="0 0 420 300" role="img" aria-label="' + esc(p.baslik) + '"><rect class="ilp-zemin" width="420" height="300" rx="10"/>';
+    p.sabit.forEach(function (x) {
+      if (x.tip === 'yol') { s += '<path class="ilp-yol" d="' + x.d + '"/>'; return; }
+      s += x.tip === 'su' ? '<ellipse class="ilp-su" cx="' + (x.x + x.w / 2) + '" cy="' + (x.y + x.h / 2) + '" rx="' + x.w / 2 + '" ry="' + x.h / 2 + '"/>' : '<rect class="ilp-' + x.tip + '" x="' + x.x + '" y="' + x.y + '" width="' + x.w + '" height="' + x.h + '" rx="5"/>';
+      if (x.ad) s += '<text class="ilp-ad" x="' + (x.x + x.w / 2) + '" y="' + (x.y + x.h / 2 + 4) + '">' + esc(x.ad) + '</text>';
+    });
+    p.harf.forEach(function (x, i) { s += '<g class="ilp-h" style="--i:' + i + '"><circle cx="' + x.x + '" cy="' + x.y + '" r="12"/><text x="' + x.x + '" y="' + (x.y + 5) + '">' + x.h + '</text></g>'; });
+    return s + '<g class="ilp-k"><text x="398" y="20">N</text><path d="M398 24 V40"/></g></svg><figcaption>' + esc(p.baslik) + '</figcaption></figure>';
+  }
+
   function kur(o, mod) {
-    var kok = o.kok, v = o.v;
+    var kok = o.kok, v = o.v, c = o.c;
     function metinSec(n, odak) {
       o.t.metin = n; kaydet();
       IE.els('[data-ir-m]', kok).forEach(function (b) { b.setAttribute('aria-selected', +b.getAttribute('data-ir-m') === n ? 'true' : 'false'); });
@@ -281,7 +317,7 @@
     });
 
     /* vurgulama (yalnız sınav/pratik) */
-    if (mod !== 'incele') {
+    if (mod !== 'incele' && c.bolum === 'reading') {
       var metinEl = IE.el('[data-ir-metin]', kok);
       var vurgula = function () {
         var sel = W.getSelection && W.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
@@ -298,7 +334,7 @@
       var saatEl = IE.el('[data-ir-saat]', kok), uyardi = false;
       var tikla = function () {
         if (!saatEl.isConnected) { clearInterval(tik); return; }
-        if (mod === 'sinav') {
+        if (mod === 'sinav' && o.t.bitis) {
           var kalan = (o.t.bitis - Date.now()) / 1000; saatEl.textContent = IE.sure(kalan);
           saatEl.classList.toggle('az', kalan < 600);
           if (kalan < 600 && !uyardi) { uyardi = true; IE.soyle('Son 10 dakika. Boş soru bırakma: yanlış puan götürmez.', 5000); }
@@ -306,8 +342,9 @@
         } else saatEl.textContent = IE.sure((Date.now() - o.t.basla) / 1000);
       };
       clearInterval(tik); tik = setInterval(tikla, 1000); tikla();
-      IE.ayril = function () { clearInterval(tik); D.body.classList.remove('ie-sinav'); };
+      IE.ayril = function () { clearInterval(tik); D.body.classList.remove('ie-sinav'); if (o.oynatici) o.oynatici.dur(); };
       IE.el('[data-ir-bitir]', kok).onclick = function () { onayla(); };
+      if (c.bolum === 'listening' && IE.dinle) o.oynatici = IE.dinle.kur(o, IE.el('[data-il-oynat]', kok), mod, { bitti: function () { bitir(true); } });
     }
 
     function onayla() {
@@ -323,66 +360,69 @@
       clearInterval(tik);
       var an = await IE.anahtar(o.r.id);
       if (!an) { IE.soyle('Cevap anahtarı alınamadı; cevapların saklı. Bağlantıyı kontrol edip yeniden "Bitir"e bas.', 6000); return; }
-      var sn = IE.puanla(v, an, o.t.cevap), s = IE.durum(), kay = s.reading[o.r.id] = s.reading[o.r.id] || { gecmis: [] };
+      if (o.oynatici) o.oynatici.dur();
+      var sn = IE.puanla(v, an, o.t.cevap, null, c.tablo), s = IE.durum(), kd = kayitDurum(s, c.bolum), kay = kd[o.r.id] = kd[o.r.id] || { gecmis: [] };
       var tipOzet = {}; Object.keys(sn.tip).forEach(function (k) { tipOzet[k] = [sn.tip[k].dogru, sn.tip[k].toplam]; });
       kay.gecmis = (kay.gecmis || []).concat([{ t: Date.now(), dogru: sn.dogru, band: sn.band, mod: mod, sure: Math.round((Date.now() - o.t.basla) / 1000), tip: tipOzet, zaman: !!zamanDoldu }]).slice(-20);
       kay.son = { cevap: o.t.cevap, t: Date.now(), mod: mod, zaman: !!zamanDoldu };
       delete s.taslak[o.r.id]; IE.durumYaz(s);
-      if (A.bitir) A.bitir('ielts', 'reading');
-      IE.git('reading/sonuc');
+      if (A.bitir) A.bitir('ielts', c.bolum);
+      IE.git(c.bolum + '/sonuc');
     }
 
     /* pratik: metin metin kontrol */
     async function kontrol(n) {
       var an = await IE.anahtar(o.r.id); if (!an) { IE.soyle('Cevap anahtarı alınamadı; biraz sonra yeniden dene.', 4000); return; }
-      o.anahtar = an; o.t.kontrol = o.t.kontrol || {}; o.t.kontrol[n] = IE.puanla(v, an, o.t.cevap, n); kaydet();
+      o.anahtar = an; o.t.kontrol = o.t.kontrol || {}; o.t.kontrol[n] = IE.puanla(v, an, o.t.cevap, n, c.tablo); kaydet();
       var m = v.metinler.filter(function (x) { return x.no === n; })[0];
-      IE.el('[data-ir-pas="' + n + '"]', kok).outerHTML = metinHtml(m, an);
+      pasYaz(n, metinHtml(m, an, v.roller));
       IE.el('[data-ir-qs="' + n + '"]', kok).outerHTML = sorularHtml(m, o, 'pratik');
       metinSec(n, true); gezgin();
       var k = o.t.kontrol[n].metin[n]; if (k.dogru / k.toplam >= .7) { if (A.sevin) A.sevin(); } else if (A.uz) A.uz();
     }
+    /* metin/transkript yerine koy (Listening'de kontrolden önce transkript hiç yok: sona eklenir) */
+    function pasYaz(n, html) { var el = IE.el('[data-ir-pas="' + n + '"]', kok); if (el) el.outerHTML = html; else IE.el('[data-ir-metin]', kok).insertAdjacentHTML('beforeend', html); }
     /* pratik kipinde daha önce kontrol edilmiş metinler: anahtarı yeniden çek ve kanıtları çiz */
     if (mod === 'pratik' && o.t.kontrol && Object.keys(o.t.kontrol).length) IE.anahtar(o.r.id).then(function (an) {
       if (!an || !kok.isConnected) return; o.anahtar = an;
-      Object.keys(o.t.kontrol).forEach(function (k) { var m = v.metinler.filter(function (x) { return x.no === +k; })[0]; IE.el('[data-ir-pas="' + k + '"]', kok).outerHTML = metinHtml(m, an); IE.el('[data-ir-qs="' + k + '"]', kok).outerHTML = sorularHtml(m, o, 'pratik'); });
+      Object.keys(o.t.kontrol).forEach(function (k) { var m = v.metinler.filter(function (x) { return x.no === +k; })[0]; pasYaz(+k, metinHtml(m, an, v.roller)); IE.el('[data-ir-qs="' + k + '"]', kok).outerHTML = sorularHtml(m, o, 'pratik'); });
       metinSec(o.t.metin || 1, true); gezgin();
     });
   }
 
   /* ================= SONUÇ ================= */
   async function sonuc(kok, r) {
-    var s = IE.durum(), kay = (s.reading || {})[r.id];
-    if (!kay || !kay.son) { kok.innerHTML = '<div class="ie-yuk kagit">Henüz bitmiş bir denemen yok. <a href="#reading">Reading Lab\'e dön</a></div>'; return; }
+    var c = TUR[r.bolum], s = IE.durum(), kay = kayitDurum(s, c.bolum)[r.id];
+    if (!kay || !kay.son) { kok.innerHTML = '<div class="ie-yuk kagit">Henüz bitmiş bir denemen yok. <a href="#' + c.bolum + '">' + c.ad + ' Lab\'e dön</a></div>'; return; }
     kok.innerHTML = '<div class="ie-yuk"><span class="ie-cark" aria-hidden="true"></span>Kâğıdın okunuyor…</div>';
     var an = await IE.anahtar(r.id);
     if (!an) { kok.innerHTML = '<div class="ie-yuk kagit">Cevap anahtarı alınamadı. Bağlantını kontrol edip yenile.</div>'; return; }
-    var sn = IE.puanla(r.veri, an, kay.son.cevap), gec = kay.gecmis || [], once = gec.length > 1 ? gec[gec.length - 2] : null;
+    var sn = IE.puanla(r.veri, an, kay.son.cevap, null, c.tablo), gec = kay.gecmis || [], once = gec.length > 1 ? gec[gec.length - 2] : null;
     var hedef = W.ACX && W.ACX.ls.al('sinavHedef', null), hb = hedef && hedef.s === 'ielts' ? +hedef.h : null;
-    var gerek = hb != null ? IE.esik(hb, IE.OKUMA) : null;
+    var gerek = hb != null ? IE.esik(hb, c.tablo) : null;
     var yanlisTip = Object.keys(sn.tip).map(function (k) { return [k, sn.tip[k].dogru / sn.tip[k].toplam]; }).sort(function (a, b) { return a[1] - b[1]; })[0];
     kok.innerHTML =
-      '<section class="ir-sonuc"><div class="wrap">' +
-        '<a class="ie-geri" href="#reading">← Reading Lab</a>' +
+      '<section class="ir-sonuc" data-b="' + c.bolum + '"><div class="wrap">' +
+        '<a class="ie-geri" href="#' + c.bolum + '">← ' + c.ad + ' Lab</a>' +
         '<div class="ir-s-g">' +
           '<div class="kagit ir-kadran" data-gir="dus" style="--r:-1deg">' +
             '<svg viewBox="0 0 220 130" aria-hidden="true"><path class="ka-z" d="M20 115 A90 90 0 0 1 200 115" pathLength="1"/><path class="ka-d" d="M20 115 A90 90 0 0 1 200 115" pathLength="1" style="--p:' + (sn.band / 9).toFixed(3) + '"/>' +
               (hb != null ? '<g class="ka-h" style="--a:' + (-90 + hb / 9 * 180) + 'deg"><line x1="110" y1="20" x2="110" y2="34"/></g>' : '') + '</svg>' +
-            '<div class="ka-ic"><small>Reading band (yaklaşık)</small><b data-ir-band>0.0</b><span><b data-ir-ham>0</b>/40 doğru</span></div>' +
+            '<div class="ka-ic"><small>' + c.ad + ' band (yaklaşık)</small><b data-ir-band>0.0</b><span><b data-ir-ham>0</b>/40 doğru</span></div>' +
             '<p class="ka-not">' + (kay.son.zaman ? 'Süre doldu, sınav kendiliğinden bitti. ' : '') + (hb != null ? (sn.band >= hb ? 'Hedefin ' + hb.toFixed(1) + ' tuttu. 🎯' : 'Hedefin ' + hb.toFixed(1) + ' için yaklaşık ' + gerek + ' doğru gerekiyor; ' + Math.max(0, gerek - sn.dogru) + ' eksik.') : '') + (once ? ' Önceki deneme: ' + IE.bandYaz(once.band) + ' (' + once.dogru + '/40).' : '') + '</p>' +
           '</div>' +
           '<div class="ir-s-sag">' +
-            '<div class="kagit ir-s-k" data-gir="yukari"><span class="etiket">metin metin</span>' + r.veri.metinler.map(function (m, i) {
-              var x = sn.metin[m.no]; return '<div class="ir-bar" style="--v:' + (x.dogru / x.toplam).toFixed(3) + ';--d:' + (i * .12) + 's"><span>Passage ' + m.no + ' · ' + esc(m.baslik) + '</span><i></i><b>' + x.dogru + '/' + x.toplam + '</b></div>';
+            '<div class="kagit ir-s-k" data-gir="yukari"><span class="etiket">' + (c.bolum === 'listening' ? 'bölüm bölüm' : 'metin metin') + '</span>' + r.veri.metinler.map(function (m, i) {
+              var x = sn.metin[m.no]; return '<div class="ir-bar" style="--v:' + (x.dogru / x.toplam).toFixed(3) + ';--d:' + (i * .12) + 's"><span>' + c.parca + ' ' + m.no + ' · ' + esc(m.baslik) + '</span><i></i><b>' + x.dogru + '/' + x.toplam + '</b></div>';
             }).join('') + '</div>' +
             '<div class="kagit ir-s-k" data-gir="yukari" style="--d:.08s"><span class="etiket">soru tipine göre</span>' + Object.keys(sn.tip).map(function (k, i) {
               var x = sn.tip[k]; return '<div class="ir-bar" style="--v:' + (x.dogru / x.toplam).toFixed(3) + ';--d:' + (.3 + i * .08) + 's"><span>' + TIP_AD[k] + '</span><i></i><b>' + x.dogru + '/' + x.toplam + '</b></div>';
             }).join('') + (yanlisTip && yanlisTip[1] < 1 ? '<p class="ir-oneri">En çok zorlandığın tip: <b>' + TIP_AD[yanlisTip[0]] + '</b>. Rehberdeki taktiğe bak, sonra inceleme ekranında kanıtları oku.</p>' : '') + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="kagit ir-izgara-k" data-gir="yukari"><header><span class="etiket">40 soru</span><a class="btn ana" href="#reading/incele">Cevapları ve kanıtları incele →</a></header>' +
-          '<div class="ir-izgara">' + IE.aralik(1, 40).map(function (n, i) { var q = sn.soru[n]; return '<a href="#reading/incele/' + n + '" class="' + (q.ok ? 'dogru' : 'yanlis') + '" style="--i:' + i + '" title="' + esc(q.ok ? 'doğru' : 'senin: ' + (q.ver || 'boş') + ' · doğru: ' + q.dogru) + '"><b>' + n + '</b><small>' + (q.ok ? '✓' : esc(q.ver ? q.ver : '—')) + '</small></a>'; }).join('') + '</div>' +
-          '<div class="dugmeler"><a class="btn" href="#reading/sinav">Yeni deneme</a><a class="btn" href="#tani">Band tablosu</a></div>' +
+        '<div class="kagit ir-izgara-k" data-gir="yukari"><header><span class="etiket">40 soru</span><a class="btn ana" href="#' + c.bolum + '/incele">Cevapları ve ' + (c.bolum === 'listening' ? 'transkripti' : 'kanıtları') + ' incele →</a></header>' +
+          '<div class="ir-izgara">' + IE.aralik(1, 40).map(function (n, i) { var q = sn.soru[n]; return '<a href="#' + c.bolum + '/incele/' + n + '" class="' + (q.ok ? 'dogru' : 'yanlis') + '" style="--i:' + i + '" title="' + esc(q.ok ? 'doğru' : 'senin: ' + (q.ver || 'boş') + ' · doğru: ' + q.dogru) + '"><b>' + n + '</b><small>' + (q.ok ? '✓' : esc(q.ver ? q.ver : '—')) + '</small></a>'; }).join('') + '</div>' +
+          '<div class="dugmeler"><a class="btn" href="#' + c.bolum + '/sinav">Yeni deneme</a><a class="btn" href="#tani">Band tablosu</a></div>' +
         '</div>' +
       '</div></section>';
     if (A.girisler) A.girisler(kok);   /* sonuç geç çizildi: rotanın giriş taraması onu görmedi */
@@ -392,12 +432,12 @@
 
   /* ================= İNCELEME ================= */
   async function incele(kok, r, soruNo) {
-    var s = IE.durum(), kay = (s.reading || {})[r.id];
-    if (!kay || !kay.son) { IE.git('reading'); return; }
+    var c = TUR[r.bolum], s = IE.durum(), kay = kayitDurum(s, c.bolum)[r.id];
+    if (!kay || !kay.son) { IE.git(c.bolum); return; }
     kok.innerHTML = '<div class="ie-yuk"><span class="ie-cark" aria-hidden="true"></span>Kanıtlar işaretleniyor…</div>';
     var an = await IE.anahtar(r.id); if (!an) { kok.innerHTML = '<div class="ie-yuk kagit">Cevap anahtarı alınamadı.</div>'; return; }
-    o = { r: r, v: r.veri, t: { cevap: kay.son.cevap, isaret: {}, metin: 1 }, kok: kok, anahtar: an };
-    o.sonuc = IE.puanla(r.veri, an, kay.son.cevap);
+    o = { r: r, v: r.veri, t: { cevap: kay.son.cevap, isaret: {}, metin: 1 }, kok: kok, anahtar: an, c: c };
+    o.sonuc = IE.puanla(r.veri, an, kay.son.cevap, null, c.tablo);
     D.body.classList.add('ie-sinav');
     kok.innerHTML = gorunum(o, 'incele');
     kur(o, 'incele');
@@ -405,5 +445,5 @@
     if (soruNo) setTimeout(function () { o.soruGit(soruNo); setTimeout(function () { o.kanitGit(soruNo); IE.el('.ir-govde', kok).setAttribute('data-yuz', W.innerWidth > 900 ? 'metin' : 'soru'); }, 350); }, 80);
   }
 
-  IE.reading = { TIP_AD: TIP_AD, isaretli: isaretli };
+  IE.reading = { TIP_AD: TIP_AD, isaretli: isaretli, sayfaGenel: sayfaGenel, planSvg: planSvg, TUR: TUR };
 })();

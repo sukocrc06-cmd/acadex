@@ -11,23 +11,32 @@
 
   var DURAK = [
     { id: 'tani', saat: '08:30', ad: 'Kapı', alt: 'IELTS\'i tanı', renk: 'var(--ink)', ikon: '🎫', acik: true, git: 'tani', not: 'Kimlik, sınav düzeni, band hesabı' },
-    { id: 'listening', saat: '09:00', ad: 'Listening', alt: '4 bölüm · 40 soru · ~30 dk', renk: 'var(--listening)', ikon: '🎧', acik: false, not: 'Listening Lab yolda: önce tarayıcı sesi, sonra doğal ses' },
+    { id: 'listening', saat: '09:00', ad: 'Listening', alt: '4 bölüm · 40 soru · ~30 dk', renk: 'var(--listening)', ikon: '🎧', acik: true, git: 'listening', not: 'Kayıt bir kez çalar; transkriptte kanıtlar' },
     { id: 'reading', saat: '09:40', ad: 'Reading', alt: '3 metin · 40 soru · 60 dk', renk: 'var(--reading)', ikon: '📖', acik: true, git: 'reading', not: 'Tam deneme + soru tipi rehberi' },
-    { id: 'writing', saat: '10:40', ad: 'Writing', alt: 'Task 1 + Task 2 · 60 dk', renk: 'var(--writing)', ikon: '✍️', acik: true, git: 'task1', not: 'Task 1 stüdyosu açık; Task 2 yolda' },
-    { id: 'speaking', saat: '±7 gün', ad: 'Speaking', alt: '3 bölüm · 11–14 dk', renk: 'var(--speaking)', ikon: '🗣️', acik: false, not: 'Konuşma odası yolda' }
+    { id: 'writing', saat: '10:40', ad: 'Writing', alt: 'Task 1 + Task 2 · 60 dk', renk: 'var(--writing)', ikon: '✍️', acik: true, git: 'task1', not: '6 grafik + 5 yazı tipi' },
+    { id: 'speaking', saat: '±7 gün', ad: 'Speaking', alt: '3 bölüm · 11–14 dk', renk: 'var(--speaking)', ikon: '🗣️', acik: true, git: 'speaking', not: 'Görevli sorar, sen konuşursun' }
   ];
 
   function ilerleme() {
-    var s = IE.durum(), r = s.reading || {}, enIyi = null, kac = 0;
-    Object.keys(r).forEach(function (k) { (r[k].gecmis || []).forEach(function (g) { kac++; if (enIyi == null || g.band > enIyi) enIyi = g.band; }); });
+    var s = IE.durum();
+    function enIyi(b) { var r = s[b] || {}, e = null, kac = 0; Object.keys(r).forEach(function (k) { (r[k].gecmis || []).forEach(function (g) { kac++; if (e == null || g.band > e) e = g.band; }); }); return [e, kac]; }
+    var ok = enIyi('reading'), di = enIyi('listening'), sp = s.speaking.gecmis || [];
     var t1 = IE.bolum('task1'), t1Bitti = t1.filter(function (x) { var d = (s.task1 || {})[x.id]; return d && d.bitti; }).length;
-    return { okumaBand: enIyi, okumaKac: kac, t1Toplam: t1.length || 6, t1Bitti: t1Bitti, tani: !!s.taniGordu };
+    var t2 = IE.bolum('task2'), t2Bitti = t2.filter(function (x) { var d = (s.task2 || {})[x.id]; return d && d.bitti; }).length;
+    /* Writing: Task 2 yapay zekâ bandı varsa (dört ölçüt); Task 2 puanın üçte ikisi, burada yalnız Task 2 */
+    var yb = null; t2.forEach(function (x) { var d = (s.task2 || {})[x.id]; if (d && d.band) { var b = IE.genelBand(d.band).band; if (yb == null || b > yb) yb = b; } });
+    var hepsi = [di[0], ok[0], yb, sp.length ? Math.max.apply(null, sp.map(function (g) { return g.band; })) : null];
+    return { genel: hepsi.every(function (b) { return b != null; }) ? IE.genelBand(hepsi).band : null, yazBand: yb, okumaBand: ok[0], okumaKac: ok[1], dinleBand: di[0], dinleKac: di[1], konusBand: sp.length ? Math.max.apply(null, sp.map(function (g) { return g.band; })) : null, konusKac: sp.length,
+      t1Toplam: t1.length || 6, t1Bitti: t1Bitti, t2Toplam: t2.length || 5, t2Bitti: t2Bitti, tani: !!s.taniGordu };
   }
 
   function oneri(p) {
     if (!p.tani) return 'tani';
+    if (!p.dinleKac) return 'listening';
     if (!p.okumaKac) return 'reading';
-    if (p.t1Bitti < p.t1Toplam) return 'writing';
+    if (!p.t1Bitti && !p.t2Bitti) return 'writing';
+    if (!p.konusKac) return 'speaking';
+    if (p.t2Bitti < p.t2Toplam) return 'writing';
     return 'reading';
   }
 
@@ -43,8 +52,8 @@
         '</div>' +
         '<div class="kagit iy-kart" data-gir="dus" style="--r:1.4deg">' +
           '<div class="iy-kart-s"><small>hedefin</small><b>' + (hb != null ? (+hb).toFixed(1) : '—') + '</b>' + (hb == null ? '<a href="index.html#dosya">belirle</a>' : '') + '</div>' +
-          '<div class="iy-kart-s"><small>Reading en iyi</small><b>' + IE.bandYaz(p.okumaBand) + '</b><span>' + (p.okumaKac ? p.okumaKac + ' deneme' : 'henüz yok') + '</span></div>' +
-          '<div class="iy-kart-s"><small>Task 1</small><b>' + p.t1Bitti + '<i>/' + p.t1Toplam + '</i></b><span>grafik</span></div>' +
+          '<div class="iy-kart-s"><small>tahmini genel</small><b>' + (p.genel != null ? IE.bandYaz(p.genel) : '—') + '</b><span>' + (p.genel != null ? 'dört bölümden' : 'dört bölüm gerek') + '</span></div>' +
+          '<div class="iy-kart-s"><small>L · R · W · S</small><b class="iy-uc">' + [p.dinleBand, p.okumaBand, p.yazBand, p.konusBand].map(function (b) { return b == null ? '–' : (+b).toFixed(1); }).join(' ') + '</b><span>en iyi bandlar</span></div>' +
         '</div>' +
       '</div></section>' +
       '<section class="iy-gun" data-saat="' + saat.toFixed(2) + '"><div class="wrap">' +
@@ -52,7 +61,7 @@
         '<div class="iy-sahne">' +
           '<svg class="iy-yol" aria-hidden="true"><path class="iy-yol-z"/><path class="iy-yol-c"/><path class="iy-yol-i"/></svg>' +
           '<ol class="iy-duraklar">' + DURAK.map(function (d, i) {
-            var durumMetin = d.id === 'reading' && p.okumaBand != null ? 'en iyi ' + IE.bandYaz(p.okumaBand) : d.id === 'writing' ? p.t1Bitti + '/' + p.t1Toplam + ' grafik' : d.id === 'tani' && p.tani ? 'görüldü ✓' : d.acik ? 'açık' : 'yolda';
+            var durumMetin = d.id === 'reading' && p.okumaBand != null ? 'en iyi ' + IE.bandYaz(p.okumaBand) : d.id === 'listening' && p.dinleBand != null ? 'en iyi ' + IE.bandYaz(p.dinleBand) : d.id === 'speaking' && p.konusBand != null ? 'en iyi ' + IE.bandYaz(p.konusBand) : d.id === 'writing' ? (p.t1Bitti + p.t2Bitti) + '/' + (p.t1Toplam + p.t2Toplam) + ' görev' : d.id === 'tani' && p.tani ? 'görüldü ✓' : d.acik ? 'açık' : 'yolda';
             return '<li class="iy-durak' + (d.acik ? ' acik' : ' kapali') + (d.id === on ? ' iy-on' : '') + '" style="--t:' + d.renk + ';--i:' + i + '" data-durak="' + d.id + '">' +
               (d.acik ? '<a href="#' + d.git + '" class="iy-d">' : '<div class="iy-d" aria-disabled="true">') +
                 '<span class="iy-saat mono">' + esc(d.saat) + '</span>' +
@@ -78,7 +87,9 @@
   function oneriMetin(on, p) {
     if (on === 'tani') return ['Kapıdan gir: IELTS\'i tanı', 'Sınavın gün akışı, band merdiveni ve genel puanın nasıl yuvarlandığı. 5 dakika.'];
     if (on === 'reading') return p.okumaKac ? ['Reading\'e bir deneme daha', 'Son denemende zorlandığın soru tipine rehberden bak, sonra 60 dakikalık denemeye gir.'] : ['İlk Reading denemen', '3 metin, 40 soru, 60 dakika. Sonunda her sorunun metindeki kanıtını görürsün.'];
-    return ['Writing Task 1 stüdyosu', 'Grafiği oku, ana özellikleri bul, overview seç, model cevabın cümle cümle kurulduğunu izle, sonra kendin yaz.'];
+    if (on === 'listening') return ['İlk Listening denemen', 'Kulaklığını tak: dört bölüm, 40 soru, kayıt bir kez çalar. Sonunda transkriptte cevapların duyulduğu yer işaretli.'];
+    if (on === 'speaking') return ['Konuşma odasına gir', 'Görevli soruyu sesli sorar; Part 1, konu kartı ve tartışma. Sonunda dört ölçütte tahmini band.'];
+    return p.t1Bitti ? ['Writing Task 2', 'Writing puanının üçte ikisi: soruyu çözümle, plan kur, model yazıyı izle, 40 dakikada kendin yaz.'] : ['Writing Task 1 stüdyosu', 'Grafiği oku, ana özellikleri bul, overview seç, model cevabın cümle cümle kurulduğunu izle, sonra kendin yaz.'];
   }
 
   /* yol: durak taşlarının gerçek merkezlerinden kıvrımlı çizgi; Acadia önerilen durağa yürür */
