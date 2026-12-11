@@ -85,11 +85,14 @@
     return { vurgula: function (vv) { temizle(el); if (!vv) return; var t = el.querySelector('table'); if (vv.satir != null) { t.classList.add('ig-odak'); dizi(vv.satir).forEach(function (i) { var tr = t.querySelector('tr[data-r="' + i + '"]'); if (tr) tr.classList.add('on'); }); } if (vv.sutun != null) { t.classList.add('ig-odak'); dizi(vv.sutun).forEach(function (j) { t.querySelectorAll('[data-c="' + j + '"]').forEach(function (z) { z.classList.add('on'); }); }); } } };
   }
 
-  var IKON = { kutu: '♻️', kamyon: '🚚', renk: '🎨', su: '💧', kirma: '🔨', ates: '🔥', kalip: '🏭', sise: '🍾' };
+  var IKON = { kutu: '♻️', kamyon: '🚚', renk: '🎨', su: '💧', kirma: '🔨', ates: '🔥', kalip: '🏭', sise: '🍾', zeytin: '🫒', karis: '🌀', ayir: '⚗️', tank: '🛢️' };
   function surec(el, v, mini) {
     var g = v.grafik, n = g.adimlar.length, R = 150, cx = 280, cy = 190;
     var s = '<svg class="ig-svg ig-surec" viewBox="0 0 560 380">';
-    var pt = g.adimlar.map(function (_, i) { var a = -Math.PI / 2 + i / n * 2 * Math.PI; return [cx + Math.cos(a) * R * 1.45, cy + Math.sin(a) * R]; });
+    /* döngü: çember; doğrusal: iki sıra yılan (soldan sağa, sonra sağdan sola) */
+    var yarim = Math.ceil(n / 2);
+    var pt = g.dongu ? g.adimlar.map(function (_, i) { var a = -Math.PI / 2 + i / n * 2 * Math.PI; return [cx + Math.cos(a) * R * 1.45, cy + Math.sin(a) * R]; })
+      : g.adimlar.map(function (_, i) { var ust = i < yarim, j = ust ? i : n - 1 - i, adim = 440 / Math.max(1, yarim - 1); return [60 + j * adim, ust ? 110 : 280]; });
     pt.forEach(function (p, i) {
       var q = pt[(i + 1) % n]; if (!g.dongu && i === n - 1) return;
       var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, k = 34;
@@ -132,6 +135,20 @@
     return { vurgula: function (vv) { temizle(el); if (!vv || vv.oge == null) return; el.classList.add('ig-odak'); dizi(vv.oge).forEach(function (id) { el.querySelectorAll('[data-o="' + id + '"]').forEach(function (z) { z.classList.add('on'); }); }); } };
   }
 
+  /* karma: iki grafik alt alta; vurgu {parca, ...} ilgili grafiğe gider */
+  function karma(el, v, mini) {
+    var g = v.grafik;
+    el.innerHTML = (mini ? '' : '<b class="ig-baslik">' + esc(g.baslik) + '</b>') + '<div class="ig-karma">' + g.parcalar.map(function (_, i) { return '<div class="ig-kp" data-kp="' + i + '"></div>'; }).join('') + '</div>';
+    var alt = g.parcalar.map(function (p, i) { var k = el.querySelector('[data-kp="' + i + '"]'); k.classList.add('ig', 'ig-' + p.tur); return cizgiSutun(k, { tur: p.tur, grafik: p }, mini, p.tur); });
+    return { vurgula: function (vv) {
+      el.querySelectorAll('.ig-kp').forEach(function (k) { temizle(k); k.classList.remove('ig-kon', 'ig-ksoluk'); });
+      if (!vv || vv.parca == null) return;
+      var x = {}; Object.keys(vv).forEach(function (k) { if (k !== 'parca') x[k] = vv[k]; });
+      el.querySelectorAll('.ig-kp').forEach(function (k, i) { k.classList.add(i === vv.parca ? 'ig-kon' : 'ig-ksoluk'); });
+      alt[vv.parca].vurgula(Object.keys(x).length ? x : null);
+    } };
+  }
+
   function temizle(el) {
     el.classList.remove('ig-odak'); el.querySelectorAll('.ig-odak').forEach(function (z) { z.classList.remove('ig-odak'); });
     el.querySelectorAll('.on,.parla').forEach(function (z) { z.classList.remove('on', 'parla'); });
@@ -139,7 +156,7 @@
 
   function ciz(el, v, op) {
     op = op || {}; el.classList.add('ig', 'ig-' + v.tur); if (op.mini) el.classList.add('ig-mini');
-    var f = v.tur === 'cizgi' || v.tur === 'sutun' ? function (a, b, c) { return cizgiSutun(a, b, c, v.tur); } : v.tur === 'pasta' ? pasta : v.tur === 'tablo' ? tablo : v.tur === 'surec' ? surec : harita;
+    var f = v.tur === 'cizgi' || v.tur === 'sutun' ? function (a, b, c) { return cizgiSutun(a, b, c, v.tur); } : v.tur === 'pasta' ? pasta : v.tur === 'tablo' ? tablo : v.tur === 'surec' ? surec : v.tur === 'karma' ? karma : harita;
     var api = f(el, v, op.mini);
     el.classList.remove('oyna'); void el.offsetWidth; el.classList.add('oyna');
     api.temizle = function () { temizle(el); };

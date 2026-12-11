@@ -190,6 +190,7 @@
       var sonuc = puanla(cevaplar);
       var s = IE.durum(); s.speaking.gecmis = (s.speaking.gecmis || []).concat([{ t: Date.now(), kip: kip, band: sonuc.genel, kriter: sonuc.band }]).slice(-20); IE.durumYaz(s);
       if (A.bitir) A.bitir('ielts', 'speaking-' + kip);
+      var denemede = IE.deneme && IE.deneme.speakingBitti(sonuc.genel, kip);   /* tam deneme sürüyorsa karneye işlenir */
       el.innerHTML = '<div class="wrap">' +
         '<div class="ir-s-g is-rg"><div class="kagit ir-kadran"><svg viewBox="0 0 220 130" aria-hidden="true"><path class="ka-z" d="M20 115 A90 90 0 0 1 200 115" pathLength="1"/><path class="ka-d is-kd" d="M20 115 A90 90 0 0 1 200 115" pathLength="1" style="--p:' + (sonuc.genel / 9).toFixed(3) + '"/></svg>' +
           '<div class="ka-ic"><small>Speaking band (tahmini)</small><b data-is-band>0.0</b><span>' + cevaplar.length + ' cevap · ' + sonuc.kelime + ' kelime</span></div>' +
@@ -199,7 +200,7 @@
             '<p class="ir-oneri">' + esc(oneri(sonuc)) + '</p></div></div>' +
         '<div class="kagit is-cevaplar"><span class="etiket">cevapların</span>' + (W.SINAV && SINAV.renkle ? '<div class="t-anahtar"><span class="t-bag">bağlaç</span><span class="t-guclu">güçlü kelime</span><span class="t-dolgu">um / uh</span></div>' : '') +
           cevaplar.map(function (c) { return '<div class="is-cv"><small>Part ' + c.adim.part + ' · ' + Math.round(c.sn) + ' sn</small><b>' + esc(c.adim.soru) + '</b><p>' + (c.metin ? (W.SINAV && SINAV.renkle ? SINAV.renkle(c.metin) : esc(c.metin)) : '<em>tanınan konuşma yok</em>') + '</p>' + (c.url ? '<audio controls preload="none" src="' + c.url + '"></audio>' : '') + '</div>'; }).join('') + '</div>' +
-        '<div class="dugmeler is-son"><a class="btn ana" href="#speaking/oda/' + kip + '">Yeniden dene</a><a class="btn" href="#speaking">Speaking odasına dön</a></div></div>';
+        '<div class="dugmeler is-son">' + (denemede ? '<a class="btn ana" href="#deneme">Tam deneme karnesini gör →</a>' : '') + '<a class="btn' + (denemede ? '' : ' ana') + '" href="#speaking/oda/' + kip + '">Yeniden dene</a><a class="btn" href="#speaking">Speaking odasına dön</a></div></div>';
       IE.say(IE.el('[data-is-band]', el), sonuc.genel, 1200, 1);
       if (A.girisler) A.girisler(el);
     }

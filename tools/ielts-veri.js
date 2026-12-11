@@ -10,7 +10,14 @@ const path = require('path');
 const KOK = path.join(__dirname, '..');
 const CIKTI = path.join(KOK, 'supabase', 'migrations', '20261212b_ielts_icerik_veri.sql');
 
-function satirlar() { return require(path.join(KOK, 'supabase', 'ielts', 'icerik.js')).satirlar.concat(require(path.join(KOK, 'supabase', 'ielts', 'icerik-2.js')).satirlar); }
+function satirlar() {
+  const k = function (f) { return require(path.join(KOK, 'supabase', 'ielts', f)); };
+  const L = k('icerik.js').satirlar.concat(k('icerik-2.js').satirlar, k('icerik-3.js').satirlar);
+  /* Speaking ek konuları aynı bankaya (speaking-1) eklenir */
+  const sp = L.find(function (r) { return r.id === 'speaking-1'; }), ek = k('icerik-3.js').SPEAKING_EK;
+  if (sp && ek && !sp._ek) { sp.veri.part1 = sp.veri.part1.concat(ek.part1); sp.veri.part2 = sp.veri.part2.concat(ek.part2); Object.defineProperty(sp, '_ek', { value: 1 }); }
+  return L;
+}
 
 /* metin karşılaştırması: kanıt parçası metinde BİREBİR geçmeli */
 function metinHepsi(v, m) { var x = v.metinler.find(function (y) { return y.no === m; }); return x.paragraflar ? x.paragraflar.join('\n') : x.senaryo.filter(function (z) { return z.t; }).map(function (z) { return z.t; }).join('\n'); }
@@ -31,6 +38,8 @@ function denetle(liste) {
             const n = (g.satirlar.join(' ').match(/\{\d+\}/g) || []).length;
             if (n !== g.son - g.ilk + 1) hata.push(r.id + ': boşluk sayısı ' + g.ilk);
           }
+          if (g.tip === 'baslik') for (let i = g.ilk; i <= g.son; i++) { if (!g.basliklar.some(function (b) { return b[0] === r.anahtar.cevap[i][0]; })) hata.push(r.id + ': başlık yok ' + i); }
+          if (g.tip === 'sonek' || g.tip === 'ozellik' || g.tip === 'eslestir') for (let i = g.ilk; i <= g.son; i++) { if (!g.secenekler.some(function (b) { return b[0] === r.anahtar.cevap[i][0]; })) hata.push(r.id + ': seçenek yok ' + i); }
           if (g.tip === 'kutu') {
             const n = (g.metin.match(/\{\d+\}/g) || []).length;
             if (n !== g.son - g.ilk + 1) hata.push(r.id + ': kutu boşluk sayısı');
@@ -48,7 +57,7 @@ function denetle(liste) {
       });
       /* tek kelime boşluk cevabı metinde geçmeli (kelime sınırı ONE WORD ONLY) */
       v.metinler.forEach(function (m) {
-        m.gruplar.filter(function (g) { return g.tip === 'bosluk'; }).forEach(function (g) {
+        m.gruplar.filter(function (g) { return g.tip === 'bosluk' || g.tip === 'kisa'; }).forEach(function (g) {
           for (let i = g.ilk; i <= g.son; i++) {
             a.cevap[i].forEach(function (c) { if (c.split(/\s+/).length > g.sinir) hata.push(r.id + ': kelime sınırı ' + i); });
             if (!a.cevap[i].some(function (c) { return metinHepsi(v, m.no).toLowerCase().indexOf(c.toLowerCase()) >= 0; })) hata.push(r.id + ': cevap metinde yok ' + i);
@@ -69,6 +78,18 @@ function denetle(liste) {
       v.model.forEach(function (p) { p.forEach(function (x) { if (ROL.indexOf(x.r) < 0) hata.push(r.id + ': rol ' + x.r); }); });
       if (!v.model[0].some(function (x) { return x.r === 'tez'; })) hata.push(r.id + ': girişte tez yok');
       if (!v.cozum || !v.cozum.anahtar.length) hata.push(r.id + ': çözümleme yok');
+    }
+    if (r.bolum === 'kelime') {
+      const v = r.veri, gor = {};
+      if (v.desteler.length !== 12) hata.push(r.id + ': 12 deste olmalı');
+      v.desteler.forEach(function (d) {
+        if (d.k.length < 10) hata.push(r.id + ': deste kısa ' + d.id);
+        d.k.forEach(function (w) {
+          if (w.length !== 5) hata.push(r.id + ': alan eksik ' + w[0]);
+          if (gor[w[0]]) hata.push(r.id + ': yinelenen kelime ' + w[0]); gor[w[0]] = 1;
+          if (w[4].toLowerCase().indexOf(w[0].toLowerCase().split(' ')[0].slice(0, 5)) < 0) hata.push(r.id + ': örnekte kelime yok ' + w[0]);
+        });
+      });
     }
     if (r.bolum === 'speaking') {
       const v = r.veri;

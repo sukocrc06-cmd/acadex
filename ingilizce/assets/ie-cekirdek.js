@@ -8,6 +8,10 @@
      #listening[/…]  Listening Lab (Reading motoru + ses) → ie-listening.js
      #task2[/<id>]   Writing Task 2 stüdyosu               → ie-task2.js
      #speaking[/oda/<kip>[/<kart>]] Speaking odası         → ie-speaking.js (SINAV/HOCA ölçümü)
+     #deneme[/yazma]  tam deneme (L → R → W → S, karne)      → ie-deneme.js
+     #kelime[/…]      kelime desteleri, aralıklı tekrar      → ie-kelime.js
+     #karne           karne, soru tipi isabeti, haftalık plan → ie-karne.js
+   İlerleme hesaba da yazılır (20261213_ielts_ilerleme.sql, IE.senk; 'guncel' zamanı yeni olan kazanır).
    İçerik Supabase'den gelir (tablo ielts_icerik, 20261212_ielts_icerik.sql): yalnız IELTS paketi
    olan hesap okur. Cevap anahtarı ayrı: ielts_anahtar(id) sınavı bitirince istenir.
    Sayfa, paket-kapi.js içeriği açınca ('acx:paket') veriyi yükler. İlerleme yalnız bu
@@ -59,7 +63,7 @@
         nolar.forEach(function (n) {
           var ver = cevap[n], kabul = anahtar.cevap[n] || [], neden = '', ok = false;
           if (ver == null || norm(ver) === '') neden = 'bos';
-          else if (tip === 'bosluk' && g.sinir && kelimeSay(ver) > g.sinir) neden = 'sinir';
+          else if ((tip === 'bosluk' || tip === 'kisa') && g.sinir && kelimeSay(ver) > g.sinir) neden = 'sinir';
           else ok = kabul.some(function (k) { return norm(k) === norm(ver); });
           kaydet(n, ok, ver == null ? '' : String(ver), kabul[0] || '', neden);
         });
@@ -78,14 +82,36 @@
   /* ---------- ilerleme ---------- */
   var ls = A.ls || { al: function (k, v) { return v; }, yaz: function () {} };
   function durum() { var s = ls.al('ielts', null); if (!s || s.v !== 1) s = { v: 1, reading: {}, listening: {}, task1: {}, task2: {}, speaking: {}, taslak: {} }; ['reading', 'listening', 'task1', 'task2', 'speaking', 'taslak'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
-  function durumYaz(s) { ls.yaz('ielts', s); }
+  function durumYaz(s) { s.guncel = Date.now(); ls.yaz('ielts', s); if (IE && IE.senk) IE.senk.planla(); }
+
+  /* ---------- hesapla eşitleme (20261213_ielts_ilerleme.sql): son yazan kazanır, 'guncel' zamanına göre ---------- */
+  var senk = { son: 0, hata: null, zaman: null, bekliyor: false };
+  senk.indir = async function () {
+    var sb = istemci(); if (!sb) return false;
+    try {
+      var r = await sb.rpc('ielts_ilerleme_al'); if (r.error) { senk.hata = r.error.message; return false; }
+      var uzak = r.data && r.data.veri, yerel = ls.al('ielts', null);
+      senk.hata = null; senk.son = Date.now();
+      if (uzak && uzak.v === 1 && (uzak.guncel || 0) > ((yerel && yerel.guncel) || 0)) { ls.yaz('ielts', uzak); return true; }   /* hesaptaki daha yeni: cihaza al */
+      if (yerel && yerel.guncel && (!uzak || (uzak.guncel || 0) < yerel.guncel)) senk.yaz();                                     /* cihazdaki daha yeni: hesaba yaz */
+    } catch (e) { senk.hata = 'ag'; }
+    return false;
+  };
+  senk.yaz = async function () {
+    var sb = istemci(), s = ls.al('ielts', null); if (!sb || !s || !s.guncel) return;
+    try { var r = await sb.rpc('ielts_ilerleme_yaz', { p_veri: s }); senk.hata = r.error ? r.error.message : null; if (!r.error) senk.son = Date.now(); }
+    catch (e) { senk.hata = 'ag'; }
+    senk.bekliyor = false;
+  };
+  senk.planla = function () { senk.bekliyor = true; clearTimeout(senk.zaman); senk.zaman = setTimeout(senk.yaz, 3000); };
 
   /* ---------- veri ---------- */
   var IE = W.IE = {
     esc: esc, OKUMA: OKUMA, DINLEME: DINLEME, hamBand: hamBand, esik: esik, genelBand: genelBand, BAND_AD: BAND_AD,
     norm: norm, kelimeSay: kelimeSay, puanla: puanla, aralik: aralik, durum: durum, durumYaz: durumYaz,
-    icerik: [], yuklendi: false, hata: null, sayfa: {}, anahtarlar: {}
+    icerik: [], yuklendi: false, hata: null, sayfa: {}, anahtarlar: {}, senk: senk
   };
+  W.addEventListener('pagehide', function () { if (senk.bekliyor) senk.yaz(); });
   function istemci() { try { return supabaseClient; } catch (e) { return null; } }
   var yukleniyor = null;
   IE.yukle = function () {
@@ -151,6 +177,7 @@
     W.addEventListener('hashchange', rota);
     rota();
     IE.yukle().then(function () { if (/^(yol)?$/.test((location.hash || '').replace(/^#\/?/, ''))) rota(); });
+    senk.indir().then(function (degisti) { if (degisti && !D.body.classList.contains('ie-sinav')) rota(); });   /* başka cihazdaki ilerleme geldiyse ekranı tazele (sınav sırasında dokunma) */
   }
   IE.basla = basla;
   /* paket kapısı açınca başla; kapı yoksa (yerel deneme) hemen */

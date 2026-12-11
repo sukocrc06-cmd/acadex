@@ -74,6 +74,11 @@
           '<span class="iy-acadia" aria-hidden="true">' + (W.ACX && W.ACX.acadiaSvg ? W.ACX.acadiaSvg() : '') + '</span>' +
         '</div>' +
       '</div></section>' +
+      '<section class="iy-alt"><div class="wrap"><div class="iy-ek">' +
+        '<a class="kagit" href="#deneme" style="--t:var(--mavi)" data-gir="yukari"><i aria-hidden="true">⏱️</i><b>Tam deneme</b><span>' + (IE.deneme && IE.deneme.aktif() ? 'Süren denemene dön' : 'L → R → W → S, sonunda genel band') + '</span></a>' +
+        '<a class="kagit" href="#kelime" style="--t:var(--vocab)" data-gir="yukari"><i aria-hidden="true">🗂️</i><b>Kelime desteleri</b><span>12 konu · aralıklı tekrar</span></a>' +
+        '<a class="kagit" href="#karne" style="--t:var(--ink2)" data-gir="yukari"><i aria-hidden="true">📊</i><b>Karne ve plan</b><span>gidişat, zayıf soru tipleri, bu hafta</span></a>' +
+      '</div></div></section>' +
       '<section class="iy-alt"><div class="wrap iy-alt-g">' +
         '<a class="kagit iy-oneri" href="#' + (DURAK.filter(function (d) { return d.id === on; })[0].git) + '" data-gir="yukari" style="--t:' + DURAK.filter(function (d) { return d.id === on; })[0].renk + '">' +
           '<small class="etiket">bugünkü durak</small><b>' + esc(oneriMetin(on, p)[0]) + '</b><span>' + esc(oneriMetin(on, p)[1]) + '</span><i aria-hidden="true">→</i></a>' +

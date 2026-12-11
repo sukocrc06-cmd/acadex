@@ -1,7 +1,8 @@
 /* ==========================================================================
    ACADINGO · IELTS · Reading Lab (assets/ie-reading.js), 12.12.2026
-   Rotalar: #reading (lobi + soru tipi rehberi) · #reading/sinav (60 dk) · #reading/pratik
-            (süresiz, metin metin kontrol) · #reading/sonuc · #reading/incele[/<soru>]
+   Rotalar: #reading (lobi + denemeler + soru tipi rehberi) · #reading/sinav[/<id>] (60 dk) ·
+            #reading/pratik[/<id>] (süresiz, metin metin kontrol) · #reading/sonuc[/<id>] ·
+            #reading/incele[/<id>][/<soru>]. id yoksa önerilen (yarım kalan > çözülmemiş > ilk) ya da son çözülen.
    İçerik: IE.bul('reading-1').veri; anahtar sınav bitince IE.anahtar(id) (RPC ielts_anahtar).
    Taslak (cevaplar, bitiş zamanı) ACX.ls 'ielts' → taslak[id]: sayfa yenilense de sürer.
    Vurgulama: metinde seç → sarı kalem; vurguya dokun → silinir (yalnız bu oturum).
@@ -10,7 +11,7 @@
   'use strict';
   var W = window, D = document, IE = W.IE; if (!IE) return;
   var esc = IE.esc, A = W.ACX || {};
-  var TIP_AD = { tfng: 'True / False / Not Given', ynng: 'Yes / No / Not Given', bosluk: 'Not ve özet tamamlama', paragraf: 'Paragraf eşleme', coklu: 'İki seçenek seç', mcq: 'Çoktan seçmeli', kutu: 'Kutudan özet tamamlama', plan: 'Plan / harita etiketleme', eslestir: 'Eşleştirme' };
+  var TIP_AD = { tfng: 'True / False / Not Given', ynng: 'Yes / No / Not Given', bosluk: 'Not ve özet tamamlama', paragraf: 'Paragraf eşleme', coklu: 'İki seçenek seç', mcq: 'Çoktan seçmeli', kutu: 'Kutudan özet tamamlama', plan: 'Plan / harita etiketleme', eslestir: 'Eşleştirme', kisa: 'Kısa cevap', baslik: 'Başlık eşleme', sonek: 'Cümle sonu eşleme', ozellik: 'Özellik eşleme' };
   var SURE = 60 * 60;
   var o = null, tik = null;
   /* aynı sınav motoru iki bölüm için: Reading (metin, 60 dk) ve Listening (ses, ie-listening.js) */
@@ -23,20 +24,42 @@
   function kayitDurum(s, b) { s[b] = s[b] || {}; return s[b]; }
 
   /* ================= LOBİ ================= */
+  /* birden çok deneme: adres #<bölüm>/<kip>/<id>[/<soru>]; id yoksa önerilen deneme */
+  function oneriDeneme(b, liste) {
+    var s = IE.durum(), kd = kayitDurum(s, b);
+    return liste.filter(function (r) { return s.taslak[r.id]; })[0] || liste.filter(function (r) { return !(kd[r.id] && kd[r.id].gecmis && kd[r.id].gecmis.length); })[0] || liste[0];
+  }
+  function sonYapilan(b, liste) {
+    var kd = kayitDurum(IE.durum(), b), en = null;
+    liste.forEach(function (r) { var k = kd[r.id]; if (k && k.son && (!en || k.son.t > kd[en.id].son.t)) en = r; });
+    return en || liste[0];
+  }
   function sayfaGenel(b, lobiFn) {
     return function (kok, p) {
-      var r = kayit(b);
-      if (!r) { kok.innerHTML = '<div class="ie-yuk kagit">' + TUR[b].ad + ' içeriği bulunamadı. Yönetici içerik SQL\'ini çalıştırınca burada açılır.</div>'; return; }
-      var alt = p[0] || '';
-      if (alt === 'sinav' || alt === 'pratik') return sinav(kok, r, alt);
-      if (alt === 'sonuc') return sonuc(kok, r);
-      if (alt === 'incele') return incele(kok, r, +p[1] || 0);
-      lobiFn(kok, r);
+      var liste = IE.bolum(b);
+      if (!liste.length) { kok.innerHTML = '<div class="ie-yuk kagit">' + TUR[b].ad + ' içeriği bulunamadı. Yönetici içerik SQL\'ini çalıştırınca burada açılır.</div>'; return; }
+      var alt = p[0] || '', bul = function (id) { return liste.filter(function (r) { return r.id === id; })[0]; };
+      if (alt === 'sinav' || alt === 'pratik') return sinav(kok, bul(p[1]) || oneriDeneme(b, liste), alt);
+      if (alt === 'sonuc') return sonuc(kok, bul(p[1]) || sonYapilan(b, liste));
+      if (alt === 'incele') { var r0 = bul(p[1]); return incele(kok, r0 || sonYapilan(b, liste), r0 ? +p[2] || 0 : +p[1] || 0); }
+      lobiFn(kok, oneriDeneme(b, liste), liste);
     };
   }
-  IE.sayfa.reading = sayfaGenel('reading', function (kok, r) { lobi(kok, r); });
+  /* lobide deneme listesi (Reading ve Listening ortak) */
+  function denemeler(c, liste) {
+    if (liste.length < 2) return '';
+    var s = IE.durum(), kd = kayitDurum(s, c.bolum);
+    return '<section class="bolum ir-denemeler"><div class="wrap"><span class="etiket">denemeler</span><div class="ir-dl">' + liste.map(function (r, i) {
+      var k = kd[r.id], g = k && k.gecmis || [], en = g.length ? Math.max.apply(null, g.map(function (x) { return x.band; })) : null, t = s.taslak[r.id];
+      return '<div class="kagit ir-dk" style="--i:' + i + '" data-gir="yukari"><span class="mono">' + esc(r.baslik.split('·').pop().trim()) + '</span>' +
+        '<b>' + r.veri.metinler.map(function (m) { return esc(m.baslik); }).join(' · ') + '</b>' +
+        '<span class="ir-dk-d">' + (en != null ? 'en iyi ' + IE.bandYaz(en) + ' · ' + g.length + ' deneme' : t ? 'yarım kaldı' : 'henüz çözülmedi') + '</span>' +
+        '<div class="dugmeler"><a class="btn ana" href="#' + c.bolum + '/' + (t ? t.mod : 'sinav') + '/' + r.id + '">' + (t ? 'Sürdür' : 'Sınav') + '</a><a class="btn" href="#' + c.bolum + '/pratik/' + r.id + '">Pratik</a>' + (g.length ? '<a class="btn" href="#' + c.bolum + '/sonuc/' + r.id + '">Sonuç</a>' : '') + '</div></div>';
+    }).join('') + '</div></div></section>';
+  }
+  IE.sayfa.reading = sayfaGenel('reading', function (kok, r, liste) { lobi(kok, r, liste); });
 
-  function lobi(kok, r) {
+  function lobi(kok, r, liste) {
     var s = IE.durum(), t = (s.taslak || {})[r.id], gec = (kayitDurum(s, 'reading')[r.id] || {}).gecmis || [], v = r.veri;
     kok.innerHTML =
       '<section class="ir-lobi"><div class="wrap">' +
@@ -46,9 +69,9 @@
             '<h1 class="disp">Reading <span class="alt">Lab</span></h1>' +
             '<p class="giris">Üç metin, giderek zorlaşır. Gerçek sınavdaki gibi soru tipleri, süre ve puanlama. Sonunda her cevabın metindeki kanıtını görürsün.</p>' +
             '<div class="dugmeler">' +
-              (t ? '<a class="btn ana" href="#reading/' + t.mod + '">Kaldığın yerden sürdür (' + (t.mod === 'sinav' ? 'sınav' : 'pratik') + ')</a>' : '<a class="btn ana" href="#reading/sinav">Sınava başla · 60 dk</a>') +
-              '<a class="btn" href="#reading/pratik">Pratik kipi</a>' +
-              (gec.length ? '<a class="btn" href="#reading/sonuc">Son sonucun</a>' : '') +
+              (t ? '<a class="btn ana" href="#reading/' + t.mod + '/' + r.id + '">Kaldığın yerden sürdür (' + (t.mod === 'sinav' ? 'sınav' : 'pratik') + ')</a>' : '<a class="btn ana" href="#reading/sinav/' + r.id + '">' + esc(r.baslik.split('·').pop().trim()) + ' · sınava başla</a>') +
+              '<a class="btn" href="#reading/pratik/' + r.id + '">Pratik kipi</a>' +
+              (gec.length ? '<a class="btn" href="#reading/sonuc/' + r.id + '">Son sonucun</a>' : '') +
             '</div>' +
             (t ? '<button class="ir-sil" data-ir-sil>taslağı sil, baştan başla</button>' : '') +
           '</div>' +
@@ -57,8 +80,8 @@
           }).join('') + '</div>' +
         '</div>' +
         (gec.length ? '<div class="ir-gecmis" data-gir="yukari"><span class="etiket">denemelerin</span><div class="ir-cubuk">' + gec.slice(-8).map(function (g) { return '<span style="--b:' + (g.band / 9).toFixed(3) + '"><b>' + IE.bandYaz(g.band) + '</b><small>' + g.dogru + '/40</small></span>'; }).join('') + '</div></div>' : '') +
-      '</div></section>' + rehber();
-    var sil = IE.el('[data-ir-sil]', kok); if (sil) sil.onclick = function () { var s2 = IE.durum(); delete s2.taslak[r.id]; IE.durumYaz(s2); lobi(kok, r); };
+      '</div></section>' + denemeler(TUR.reading, liste || [r]) + rehber();
+    var sil = IE.el('[data-ir-sil]', kok); if (sil) sil.onclick = function () { var s2 = IE.durum(); delete s2.taslak[r.id]; IE.durumYaz(s2); lobi(kok, r, liste); };
     rehberKur(kok);
   }
 
@@ -121,7 +144,7 @@
         '<b class="ir-ad">IELTS ' + c.ad + (mod === 'pratik' ? ' · pratik' : mod === 'incele' ? ' · inceleme' : '') + '</b>' +
         '<div class="ir-sekmeler" role="tablist">' + v.metinler.map(function (m) { return '<button role="tab" data-ir-m="' + m.no + '">' + c.parca + ' ' + m.no + '<small>' + m.ilk + '–' + m.son + '</small></button>'; }).join('') + '</div>' +
         (mod !== 'incele' ? '<span class="ir-saat mono" data-ir-saat aria-live="off">' + (mod === 'sinav' && !dinle ? '60:00' : '00:00') + '</span>' : '') +
-        (mod === 'sinav' ? '<button class="btn ana ir-bitir" data-ir-bitir>Bitir</button>' : mod === 'pratik' ? '<button class="btn ir-bitir" data-ir-bitir>Bitir ve puanla</button>' : '<a class="btn" href="#' + c.bolum + '/sonuc">Sonuca dön</a>') +
+        (mod === 'sinav' ? '<button class="btn ana ir-bitir" data-ir-bitir>Bitir</button>' : mod === 'pratik' ? '<button class="btn ir-bitir" data-ir-bitir>Bitir ve puanla</button>' : '<a class="btn" href="#' + c.bolum + '/sonuc/' + o.r.id + '">Sonuca dön</a>') +
       '</div></div>' +
       '<div class="ir-mobil" role="tablist"><button data-ir-yuz="metin" aria-selected="true">' + (dinle ? (mod === 'incele' ? 'Transkript' : 'Ses') : 'Metin') + '</button><button data-ir-yuz="soru" aria-selected="false">Sorular</button></div>' +
       '<div class="ir-govde" data-yuz="metin">' +
@@ -204,7 +227,17 @@
         return '<div class="ir-s' + dur(x.no) + '" data-no="' + x.no + '">' + no(x.no) + '<p>' + esc(x.soru) + '</p><ul class="ir-sec">' +
           x.secenekler.map(function (c) { return '<li><button type="button" data-c="' + c[0] + '" aria-pressed="' + (cevap[x.no] === c[0]) + '"' + (salt ? ' disabled' : '') + '><i>' + c[0] + '</i>' + esc(c[1]) + '</button></li>'; }).join('') + '</ul>' + ac(x.no) + '</div>';
       }).join('');
-    } else if (g.tip === 'eslestir' || g.tip === 'plan') {
+    } else if (g.tip === 'kisa') {
+      h += g.maddeler.map(function (x) {
+        return '<div class="ir-s' + dur(x.no) + '" data-no="' + x.no + '">' + no(x.no) + '<p>' + esc(x.m) + '</p><label class="ir-bos ir-kisa">' + '<input type="text" data-in="' + x.no + '" value="' + esc(cevap[x.no] || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Soru ' + x.no + '"' + (salt ? ' disabled' : '') + '></label>' + ac(x.no) + '</div>';
+      }).join('');
+    } else if (g.tip === 'baslik') {
+      h += '<div class="ir-kutu il-kutu ir-bl"><b class="il-kb">List of Headings</b>' + g.basliklar.map(function (k) { return '<span><b>' + k[0] + '</b>' + esc(k[1]) + '</span>'; }).join('') + '</div>';
+      h += g.maddeler.map(function (x) {
+        return '<div class="ir-s' + dur(x.no) + '" data-no="' + x.no + '">' + no(x.no) + '<p>' + esc(x.m) + '</p><label class="ir-bos sec ir-blsec"><select data-in="' + x.no + '" aria-label="Soru ' + x.no + '"' + (salt ? ' disabled' : '') + '><option value="">–</option>' +
+          g.basliklar.map(function (k) { return '<option value="' + k[0] + '"' + (cevap[x.no] === k[0] ? ' selected' : '') + '>' + k[0] + '</option>'; }).join('') + '</select></label>' + ac(x.no) + '</div>';
+      }).join('');
+    } else if (g.tip === 'eslestir' || g.tip === 'plan' || g.tip === 'sonek' || g.tip === 'ozellik') {
       var harfler = g.tip === 'plan' ? g.harfler : g.secenekler.map(function (x) { return x[0]; });
       if (g.tip === 'plan') h += planSvg(g.plan);
       else h += '<div class="ir-kutu il-kutu"><b class="il-kb">' + esc(g.kutuBaslik || '') + '</b>' + g.secenekler.map(function (k) { return '<span><b>' + k[0] + '</b>' + esc(k[1]) + '</span>'; }).join('') + '</div>';
@@ -367,7 +400,8 @@
       kay.son = { cevap: o.t.cevap, t: Date.now(), mod: mod, zaman: !!zamanDoldu };
       delete s.taslak[o.r.id]; IE.durumYaz(s);
       if (A.bitir) A.bitir('ielts', c.bolum);
-      IE.git(c.bolum + '/sonuc');
+      if (IE.deneme && IE.deneme.bolumBitti(c.bolum, o.r.id, sn)) return;   /* tam deneme sürüyorsa sıradaki bölüme */
+      IE.git(c.bolum + '/sonuc/' + o.r.id);
     }
 
     /* pratik: metin metin kontrol */
@@ -420,9 +454,9 @@
             }).join('') + (yanlisTip && yanlisTip[1] < 1 ? '<p class="ir-oneri">En çok zorlandığın tip: <b>' + TIP_AD[yanlisTip[0]] + '</b>. Rehberdeki taktiğe bak, sonra inceleme ekranında kanıtları oku.</p>' : '') + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="kagit ir-izgara-k" data-gir="yukari"><header><span class="etiket">40 soru</span><a class="btn ana" href="#' + c.bolum + '/incele">Cevapları ve ' + (c.bolum === 'listening' ? 'transkripti' : 'kanıtları') + ' incele →</a></header>' +
-          '<div class="ir-izgara">' + IE.aralik(1, 40).map(function (n, i) { var q = sn.soru[n]; return '<a href="#' + c.bolum + '/incele/' + n + '" class="' + (q.ok ? 'dogru' : 'yanlis') + '" style="--i:' + i + '" title="' + esc(q.ok ? 'doğru' : 'senin: ' + (q.ver || 'boş') + ' · doğru: ' + q.dogru) + '"><b>' + n + '</b><small>' + (q.ok ? '✓' : esc(q.ver ? q.ver : '—')) + '</small></a>'; }).join('') + '</div>' +
-          '<div class="dugmeler"><a class="btn" href="#' + c.bolum + '/sinav">Yeni deneme</a><a class="btn" href="#tani">Band tablosu</a></div>' +
+        '<div class="kagit ir-izgara-k" data-gir="yukari"><header><span class="etiket">40 soru</span><a class="btn ana" href="#' + c.bolum + '/incele/' + r.id + '">Cevapları ve ' + (c.bolum === 'listening' ? 'transkripti' : 'kanıtları') + ' incele →</a></header>' +
+          '<div class="ir-izgara">' + IE.aralik(1, 40).map(function (n, i) { var q = sn.soru[n]; return '<a href="#' + c.bolum + '/incele/' + r.id + '/' + n + '" class="' + (q.ok ? 'dogru' : 'yanlis') + '" style="--i:' + i + '" title="' + esc(q.ok ? 'doğru' : 'senin: ' + (q.ver || 'boş') + ' · doğru: ' + q.dogru) + '"><b>' + n + '</b><small>' + (q.ok ? '✓' : esc(q.ver ? q.ver : '—')) + '</small></a>'; }).join('') + '</div>' +
+          '<div class="dugmeler"><a class="btn" href="#' + c.bolum + '/sinav/' + r.id + '">Bu denemeyi yeniden çöz</a><a class="btn" href="#' + c.bolum + '">Diğer denemeler</a><a class="btn" href="#tani">Band tablosu</a></div>' +
         '</div>' +
       '</div></section>';
     if (A.girisler) A.girisler(kok);   /* sonuç geç çizildi: rotanın giriş taraması onu görmedi */
@@ -445,5 +479,5 @@
     if (soruNo) setTimeout(function () { o.soruGit(soruNo); setTimeout(function () { o.kanitGit(soruNo); IE.el('.ir-govde', kok).setAttribute('data-yuz', W.innerWidth > 900 ? 'metin' : 'soru'); }, 350); }, 80);
   }
 
-  IE.reading = { TIP_AD: TIP_AD, isaretli: isaretli, sayfaGenel: sayfaGenel, planSvg: planSvg, TUR: TUR };
+  IE.reading = { TIP_AD: TIP_AD, isaretli: isaretli, sayfaGenel: sayfaGenel, planSvg: planSvg, TUR: TUR, denemeler: denemeler, oneriDeneme: oneriDeneme };
 })();

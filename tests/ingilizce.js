@@ -844,7 +844,7 @@ test('IELTS paneli sayfası: iki kapı (beta + paket), sıra, noindex, kayıt yo
   assert.match(h, /^<!doctype html>\n<html lang="tr" class="kapi pkapi" data-paket="ielts">/);
   assert.match(h, /<meta name="robots" content="noindex">/);
   assert.match(h, /html\.pkapi body>\*:not\(#pkilit\):not\(#kilit\)\{visibility:hidden\}/);
-  const sira = ['supabase-js@2/dist/umd/supabase.min.js', '../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js', 'assets/hoca.js', 'assets/sinav.js', 'assets/ie-cekirdek.js', 'assets/ie-grafik.js', 'assets/ie-yol.js', 'assets/ie-tani.js', 'assets/ie-reading.js', 'assets/ie-task1.js', 'assets/ie-listening.js', 'assets/ie-task2.js', 'assets/ie-speaking.js'].map((x) => h.indexOf('src="' + (x.startsWith('supabase') ? 'https://cdn.jsdelivr.net/npm/@supabase/' : '') + x + '"'));
+  const sira = ['supabase-js@2/dist/umd/supabase.min.js', '../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js', 'assets/hoca.js', 'assets/sinav.js', 'assets/ie-cekirdek.js', 'assets/ie-grafik.js', 'assets/ie-yol.js', 'assets/ie-tani.js', 'assets/ie-reading.js', 'assets/ie-task1.js', 'assets/ie-listening.js', 'assets/ie-task2.js', 'assets/ie-speaking.js', 'assets/ie-deneme.js', 'assets/ie-kelime.js', 'assets/ie-karne.js'].map((x) => h.indexOf('src="' + (x.startsWith('supabase') ? 'https://cdn.jsdelivr.net/npm/@supabase/' : '') + x + '"'));
   assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
   assert.doesNotMatch(h, /register\.html|Ücretsiz başla/);
   assert.match(h, /<main id="ie" aria-live="polite"><\/main>/, 'panel içeriği betiklerden, metin sayfada yok');

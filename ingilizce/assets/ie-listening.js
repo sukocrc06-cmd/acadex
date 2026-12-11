@@ -150,7 +150,7 @@
     ['Kelime sınırı', 'ONE WORD ONLY ise iki kelime yanlış. "a/the" ekleme; çoğul eki önemli (satellites ≠ satellite).'],
     ['Yön', 'Planlarda konuşmacının bakış açısını takip et: "as you come in", "opposite", "on the far side".']
   ];
-  function lobi(kok, r) {
+  function lobi(kok, r, liste) {
     var s = IE.durum(), t = (s.taslak || {})[r.id], gec = ((s.listening || {})[r.id] || {}).gecmis || [], v = r.veri;
     kok.innerHTML =
       '<section class="ir-lobi" data-b="listening"><div class="wrap">' +
@@ -160,9 +160,9 @@
             '<h1 class="disp">Listening <span class="alt">Lab</span></h1>' +
             '<p class="giris">Kayıt bir kez çalar. Dört bölüm giderek zorlaşır: gündelik konuşma, tek kişilik anlatım, öğrenci tartışması, akademik ders. Sonunda transkriptte her cevabın duyulduğu yer işaretli.</p>' +
             '<div class="dugmeler">' +
-              (t ? '<a class="btn ana" href="#listening/' + t.mod + '">Kaldığın yerden sürdür (' + (t.mod === 'sinav' ? 'sınav' : 'pratik') + ')</a>' : '<a class="btn ana" href="#listening/sinav">Sınava başla</a>') +
-              '<a class="btn" href="#listening/pratik">Pratik kipi</a>' +
-              (gec.length ? '<a class="btn" href="#listening/sonuc">Son sonucun</a>' : '') +
+              (t ? '<a class="btn ana" href="#listening/' + t.mod + '/' + r.id + '">Kaldığın yerden sürdür (' + (t.mod === 'sinav' ? 'sınav' : 'pratik') + ')</a>' : '<a class="btn ana" href="#listening/sinav/' + r.id + '">' + esc(r.baslik.split('·').pop().trim()) + ' · sınava başla</a>') +
+              '<a class="btn" href="#listening/pratik/' + r.id + '">Pratik kipi</a>' +
+              (gec.length ? '<a class="btn" href="#listening/sonuc/' + r.id + '">Son sonucun</a>' : '') +
             '</div>' +
             (t ? '<button class="ir-sil" data-ir-sil>taslağı sil, baştan başla</button>' : '') +
           '</div>' +
@@ -172,16 +172,16 @@
             '<p class="il-ses-d" data-il-ses-d>' + (sesVar ? '' : 'Bu tarayıcı sesli okumayı desteklemiyor.') + '</p></div>' +
         '</div>' +
         (gec.length ? '<div class="ir-gecmis" data-gir="yukari"><span class="etiket">denemelerin</span><div class="ir-cubuk">' + gec.slice(-8).map(function (g) { return '<span style="--b:' + (g.band / 9).toFixed(3) + '"><b>' + IE.bandYaz(g.band) + '</b><small>' + g.dogru + '/40</small></span>'; }).join('') + '</div></div>' : '') +
-      '</div></section>' +
+      '</div></section>' + IE.reading.denemeler(IE.reading.TUR.listening, liste || [r]) +
       '<section class="bolum"><div class="wrap"><span class="etiket">dört bölüm</span><div class="il-dort">' + v.metinler.map(function (m, i) {
         var tip = m.gruplar.map(function (g) { return IE.reading.TIP_AD[g.tip]; }).filter(function (x, j, a) { return a.indexOf(x) === j; });
-        return '<div class="kagit il-bk" style="--i:' + i + '" data-gir="yukari"><span class="mono">PART ' + m.no + ' · ' + m.ilk + '–' + m.son + '</span><b>' + ['Gündelik konuşma', 'Gündelik anlatım', 'Eğitim ortamında tartışma', 'Akademik ders'][i] + '</b><small>' + esc(tip.join(' · ')) + '</small><i class="ir-zorluk" style="--z:' + (i + 1) + '"></i></div>';
+        return '<div class="kagit il-bk" style="--i:' + i + '" data-gir="yukari"><span class="mono">PART ' + m.no + ' · ' + m.ilk + '–' + m.son + '</span><b>' + ['Gündelik konuşma', 'Gündelik anlatım', 'Eğitim ortamında tartışma', 'Akademik ders'][i] + ' · ' + esc(m.baslik) + '</b><small>' + esc(tip.join(' · ')) + '</small><i class="ir-zorluk" style="--z:' + (i + 1) + '"></i></div>';
       }).join('') + '</div></div></section>' +
       '<section class="bolum"><div class="wrap"><span class="etiket">tuzak rehberi</span><h2 class="disp il-h2">Kayıt seni nasıl kandırır?</h2><div class="il-tuzak">' +
         TUZAK.map(function (x, i) { return '<div class="kagit" data-gir="yukari" style="--d:' + (i * .05) + 's"><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>'; }).join('') +
         '<div class="kagit il-duzeltme" data-gir="yukari" data-il-duz><b>Canlı örnek: düzeltme tuzağı</b><p class="il-dz"><span>The group meets on</span> <s>Sunday</s> <em>… actually, from next term,</em> <mark>Saturday</mark>.</p><button class="btn" data-il-dz>🔊 Dinle</button></div>' +
       '</div></div></section>';
-    var sil = IE.el('[data-ir-sil]', kok); if (sil) sil.onclick = function () { var s2 = IE.durum(); delete s2.taslak[r.id]; IE.durumYaz(s2); lobi(kok, r); };
+    var sil = IE.el('[data-ir-sil]', kok); if (sil) sil.onclick = function () { var s2 = IE.durum(); delete s2.taslak[r.id]; IE.durumYaz(s2); lobi(kok, r, liste); };
     var harita = null;
     IE.els('[data-il-dene]', kok).forEach(function (b) {
       b.onclick = function () {

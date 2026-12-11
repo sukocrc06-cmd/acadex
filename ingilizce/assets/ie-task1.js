@@ -11,7 +11,7 @@
   'use strict';
   var W = window, D = document, IE = W.IE; if (!IE) return;
   var esc = IE.esc, A = W.ACX || {};
-  var TUR_AD = { cizgi: 'Çizgi grafik', sutun: 'Sütun grafik', pasta: 'Pasta grafik', tablo: 'Tablo', surec: 'Süreç', harita: 'Harita' };
+  var TUR_AD = { cizgi: 'Çizgi grafik', sutun: 'Sütun grafik', pasta: 'Pasta grafik', tablo: 'Tablo', surec: 'Süreç', harita: 'Harita', karma: 'Karma grafik' };
   var ADIM = ['Soru', 'Ana özellikler', 'Overview', 'Model cevap', 'Dil kutusu', 'Kendin yaz'];
   var PAR_AD = ['Giriş', 'Overview', 'Ayrıntı 1', 'Ayrıntı 2'];
 
@@ -43,7 +43,7 @@
         '<div class="it1-bas-g">' +
           '<div data-gir="yukari"><span class="yer"><span class="saat" style="background:var(--writing)">Writing</span><span>Task 1 · 20 dk · en az 150 kelime</span></span>' +
             '<h1 class="disp">Task 1 <span class="alt">stüdyosu</span></h1>' +
-            '<p class="giris">Grafiği yorumlamazsın, raporlarsın. Altı grafik türü, her birinde aynı dört blok: giriş, overview, iki ayrıntı paragrafı.</p>' +
+            '<p class="giris">Grafiği yorumlamazsın, raporlarsın. Yedi grafik türü, her birinde aynı dört blok: giriş, overview, iki ayrıntı paragrafı.</p>' +
             '<div class="dugmeler"><a class="btn" href="#task2">Task 2 stüdyosu →</a></div></div>' +
           '<div class="kagit it1-blok" data-gir="dus" style="--r:1.2deg"><span class="etiket">dört blok</span>' +
             [['Giriş', 'soruyu kendi kelimelerinle yeniden yaz', '1 cümle'], ['Overview', 'en önemli 2 eğilim, sayısız', '1–2 cümle'], ['Ayrıntı 1', 'ilk grup veriyi sayılarla karşılaştır', '2–3 cümle'], ['Ayrıntı 2', 'öteki grup veriyi karşılaştır', '2–3 cümle']].map(function (x, i) {
@@ -52,7 +52,7 @@
             '<p class="it1-olcut">Puan: <b>görevi karşılama</b> · <b>tutarlılık</b> · <b>kelime</b> · <b>dil bilgisi</b>, her biri %25. Task 1, Writing puanının üçte biri.</p></div>' +
         '</div>' +
       '</div></section>' +
-      '<section class="bolum"><div class="wrap"><span class="etiket">altı grafik</span><div class="it1-galeri">' + liste.map(function (r, i) {
+      '<section class="bolum"><div class="wrap"><span class="etiket">' + liste.length + ' grafik</span><div class="it1-galeri">' + liste.map(function (r, i) {
         var ilr = ilerle(r.id), adim = ilr.adim || 0;
         return '<a class="kagit it1-kart' + (ilr.bitti ? ' bitti' : '') + '" href="#task1/' + r.id + '" style="--d:' + (i * .06) + 's" data-gir="yukari"><div class="it1-mini" data-mini="' + r.id + '"></div>' +
           '<span class="mono">' + esc(TUR_AD[r.veri.tur]) + '</span><b>' + esc(r.baslik.split('·').pop().trim()) + '</b>' +
