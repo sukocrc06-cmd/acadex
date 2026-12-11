@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr" class="kapi pkapi" data-paket="ielts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>/* kapı: son 30 dk içinde doğrulandıysa açık başla (assets/kapi.js yine denetler); paket kapısı (pkapi) her açılışta yeniden denetlenir */try{if(Date.now()-(+sessionStorage.getItem('acx.kapi')||0)<18e5)document.documentElement.classList.remove('kapi')}catch(e){}</script>
+<title>IELTS paneli · Acadingo · by Acadex</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/ing.css">
+<link rel="stylesheet" href="assets/dosya.css">
+<style>
+body{--c:#C93B2B}
+/* paket kapısı (assets/paket-kapi.js): paket doğrulanana kadar içerik görünmez */
+html.pkapi body>*:not(#pkilit):not(#kilit){visibility:hidden}
+#pkilit{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:var(--kagit)}
+#pkilit .kagit{max-width:460px;padding:28px 26px 24px;transform:rotate(-.6deg)}
+#pkilit .kilit-ik{display:block;font-size:40px;margin:-50px 0 6px}
+#pkilit h1{font:800 27px/1.1 var(--disp);letter-spacing:-.025em;margin:0 0 10px}
+#pkilit p{margin:0 0 18px;color:var(--ink2)}
+#pkilit .dugmeler{gap:10px}
+/* IELTS paneli */
+.ie-zaman{padding:22px 24px}
+.ie-zaman h2{margin:0 0 4px;font:800 22px var(--disp)}
+.ie-zaman p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+.ie-zaman .ds-serit li{padding:10px 10px}
+.ie-zaman .ds-serit li b{font-size:13px}
+.ie-zaman .ds-serit li small{font:500 11px var(--mono);opacity:.85}
+.ie-zaman .acadia-ciz{display:none}   /* ing.js kapaktaki kâğıda Acadia çizer; bu kartta bölüm şeridinin üstüne biniyordu */
+.ie-bolumler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ie-b{scroll-margin-top:90px;padding:22px 24px 20px;border-top:12px solid var(--t)!important;display:grid;gap:12px}
+.ie-b header{display:grid;gap:2px}
+.ie-b header .mono{font:500 12.5px var(--mono);color:var(--ink3)}
+.ie-b header b{font:800 30px/1 var(--disp);letter-spacing:-.03em}
+.ie-b .ds-tip li{font-size:15.5px}
+.ie-b footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1.5px dashed var(--cizgi)}
+.ie-b footer .el{font-size:21px;color:var(--t)}
+@media (max-width:860px){.ie-bolumler{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-panel="" data-sayfa="ielts" data-ipucu="IELTS'te Listening ve Reading 40'ar soru; puan band'e çevrilir.|Writing'de Task 2 puanın daha büyük kısmını taşır.|Speaking yüz yüze yapılır; Part 2'de bir dakika hazırlık var.">
+<header class="ust"><div class="wrap">
+  <a class="marka" href="index.html"><img src="../assets/landing/acadex-logo.png" alt=""><b>Acadingo</b><span class="el">IELTS</span></a>
+  <nav class="sekme" aria-label="IELTS bölümleri">
+    <a href="#listening" style="--t:var(--listening)"><i></i>Listening</a>
+    <a href="#reading" style="--t:var(--reading)"><i></i>Reading</a>
+    <a href="#writing" style="--t:var(--writing)"><i></i>Writing</a>
+    <a href="#speaking" style="--t:var(--speaking)"><i></i>Speaking</a>
+    <a href="index.html" style="--t:var(--ink3)"><i></i>← Acadingo</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="kah"><div class="wrap">
+  <div>
+    <span class="yer" data-gir="yukari"><span class="saat">IELTS</span><span class="el">Academic · band 0–9</span></span>
+    <h1 class="disp" data-gir="yukari" style="--d:.08s">IELTS paneli, <span class="alt">dört<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 30 2, 64 9, 98 5"/></svg></span> bölüm.</h1>
+    <p class="giris" data-gir="yukari" style="--d:.16s">Listening, Reading, Writing, Speaking: sınavın kendi sırası, soru tipleri ve süreleriyle. Bölüm içerikleri hazırlanıyor; geldikçe burada açılacak.</p>
+    <div class="dugmeler" data-gir="yukari" style="--d:.24s">
+      <a class="btn ana" href="#listening">Bölümlere bak</a>
+      <a class="btn" href="index.html#dosya">IELTS dosyası</a>
+    </div>
+    <p class="ie-hedef" data-ie-hedef data-gir="yukari" style="--d:.3s" hidden></p>
+  </div>
+  <div class="kagit ie-zaman" data-gir="dus" style="--r:1.5deg;--d:.1s">
+    <h2>Sınav günü</h2>
+    <p>Listening, Reading ve Writing aynı oturumda; Speaking aynı gün ya da birkaç gün içinde. Toplam yaklaşık 2 saat 45 dakika.</p>
+    <ol class="ds-serit" data-ie-serit aria-label="IELTS bölümleri ve süreleri"></ol>
+  </div>
+</div></section>
+
+<section class="bolum" style="padding-top:20px"><div class="wrap">
+  <div class="ie-bolumler" data-ie-bolumler></div>
+</div></section>
+</main>
+<footer class="dip"><div class="wrap"><span>© 2026 Acadingo · by Acadex · <a href="index.html">Acadingo</a></span><span>IELTS paketi</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/acadex-erisim.js"></script>
+<script src="assets/kapi.js"></script>
+<script src="assets/paket-kapi.js"></script>
+<script src="assets/ing.js"></script>
+<script src="assets/dosya.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* bölüm verisi tek kaynaktan: assets/dosya.js → DOSYA.SINAV (IELTS) */
+  var D = document, S = window.DOSYA && window.DOSYA.SINAV.filter(function (s) { return s.id === 'ielts'; })[0]; if (!S) return;
+  var esc = (window.ACX && window.ACX.esc) || function (t) { return String(t); };
+  var SURE = ['~30 dk', '60 dk', '60 dk', '11–14 dk'];
+  D.querySelector('[data-ie-serit]').innerHTML = S.bolum.map(function (b, i) { return '<li class="on" style="--w:' + b.w + ';--t:' + b.renk + '"><b>' + esc(b.ad) + '</b><small>' + SURE[i] + '</small></li>'; }).join('');
+  D.querySelector('[data-ie-bolumler]').innerHTML = S.bolum.map(function (b, i) {
+    return '<article class="kagit ie-b" id="' + b.ad.toLowerCase() + '" style="--t:' + b.renk + '" data-gir="yukari">' +
+      '<header><span class="mono">' + (i + 1) + '/4 · ' + esc(b.olcu) + '</span><b>' + esc(b.ad) + '</b></header>' +
+      '<ul class="ds-tip">' + b.tip.map(function (t) { return '<li><i aria-hidden="true"></i>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<footer><span class="el">' + esc(b.el) + '</span><span class="ds-yakinda">bölüm hazırlanıyor</span></footer></article>';
+  }).join('');
+  /* hedef puan: hub'daki seçim IELTS ise */
+  var h = window.ACX && window.ACX.ls.al('sinavHedef', null), el = D.querySelector('[data-ie-hedef]');
+  if (h && h.s === 'ielts' && h.h != null && el) { el.innerHTML = '<span class="ds-hk dolu"><small>hedefin</small> <b>' + esc(window.DOSYA.hedefYaz('ielts', h.h)) + '</b></span>'; el.hidden = false; }
+  if (window.ACX && window.ACX.girisler) window.ACX.girisler();
+})();
+</script>
+<script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadingo"></script>
+</body>
+</html>

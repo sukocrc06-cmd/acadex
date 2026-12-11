@@ -124,3 +124,7 @@ html[data-isik=gece] .pk-k{border-color:#0B1230;border-top-color:var(--t);box-sh
   .pk-liste::-webkit-scrollbar{display:none}
   .pk-liste li{scroll-snap-align:start}
 }
+
+/* panel bağlantısı (IELTS): paket yoksa kilitli; genel panel ikinci yol */
+.ds-genel{font:600 13px var(--body);color:var(--ink2)}
+.ds-panel.pk-kilitli{background:var(--kagit3)!important;color:var(--ink3)!important;box-shadow:none;border-style:dashed}

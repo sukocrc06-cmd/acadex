@@ -15,7 +15,7 @@
   /* SQL package_catalog'daki 'dil' satırlarıyla birebir (tests/ingilizce.js) */
   var PAKET = [
     { code: 'yds', ad: 'YDS', renk: '#E3A80F', yazi: 'var(--ink)', alt: 'ÖSYM · 80 soru', icerik: '4 panel: kelime, cloze, okuma, çeviri', sinav: 'yds' },
-    { code: 'ielts', ad: 'IELTS', renk: '#C93B2B', yazi: '#fff', alt: 'Academic · band 0–9', icerik: '4 panel: Listening, Reading, Writing, Speaking', sinav: 'ielts' },
+    { code: 'ielts', ad: 'IELTS', renk: '#C93B2B', yazi: '#fff', alt: 'Academic · band 0–9', icerik: '4 panel: Listening, Reading, Writing, Speaking', sinav: 'ielts', yol: 'ielts.html' },
     { code: 'toefl', ad: 'TOEFL', renk: '#2D5BD3', yazi: '#fff', alt: 'iBT 2026 · 1–6', icerik: '4 panel: Reading, Listening, Writing, Speaking', sinav: 'toefl' },
     { code: 'ingilizce', ad: 'Genel İngilizce', renk: '#2C7A4B', yazi: '#fff', alt: 'sınavdan bağımsız', icerik: '5 panel: Vocab, Listening, Reading, Speaking, Writing', sinav: null }
   ];
@@ -48,9 +48,17 @@
         '<span class="pk-alt">' + dur + '<em>' + (var_ ? 'Aç →' : 'paket fiyatı') + '</em></span></button></li>';
     }).join('');
     if (kim) kim.textContent = eposta ? eposta : 'bu hesap';
+    /* panel bağlantıları (dosyadaki "IELTS paneli →"): paket yoksa kilitli görünür */
+    D.querySelectorAll('[data-pk-gerek]').forEach(function (a) {
+      var kilit = kodlar != null && kodlar.indexOf(a.dataset.pkGerek) < 0;
+      a.classList.toggle('pk-kilitli', kilit);
+      if (!a.dataset.metin) a.dataset.metin = a.textContent;
+      a.textContent = kilit ? '🔒 ' + a.dataset.metin.replace(' →', '') : a.dataset.metin;
+    });
   }
   function soyle(html) { if (!not) return; not.innerHTML = html; not.hidden = false; }
   function git(p) {
+    if (p.yol) { location.href = p.yol; return; }   /* panel sayfası olan paket: doğrudan panele (sayfa kendi paket kapısıyla da denetler) */
     if (p.sinav) {
       if (W.DOSYA && W.DOSYA.sec) W.DOSYA.sec(p.sinav);
       if (W.DOSYA && W.DOSYA.git) W.DOSYA.git(p.sinav); else location.hash = 'dosya';
@@ -62,6 +70,12 @@
     if (kodlar && kodlar.indexOf(p.code) >= 0) { if (not) not.hidden = true; git(p); return; }
     soyle('<b>' + esc(p.ad) + '</b> paketi <b>' + esc(eposta || 'bu hesap') + '</b> hesabında tanımlı değil. Ödeme çok yakında açılıyor; şimdilik paketleri Acadex ekibi tanımlıyor. ' +
       (p.sinav ? '<a href="#dosya" data-pk-goz="' + p.sinav + '">' + esc(p.ad) + ' sayfalarına yine de göz at →</a>' : '<a href="#genel" data-pk-goz="">Genel panellere göz at →</a>'));
+  });
+  D.addEventListener('click', function (e) {   /* kilitli panel bağlantısı: gitme, nedenini söyle */
+    var a = e.target.closest('[data-pk-gerek].pk-kilitli'); if (!a) return; e.preventDefault();
+    var p = PAKET.filter(function (x) { return x.code === a.dataset.pkGerek; })[0];
+    soyle('<b>' + esc(p ? p.ad : '') + '</b> paneli yalnız bu paketi tanımlı hesaplara açık; <b>' + esc(eposta || 'bu hesap') + '</b> hesabında yok. Ödeme çok yakında açılıyor; şimdilik paketleri Acadex ekibi tanımlıyor.');
+    if (not && not.scrollIntoView) not.scrollIntoView({ block: 'center', behavior: W.ACX && W.ACX.sakin ? 'auto' : 'smooth' });
   });
   if (not) not.addEventListener('click', function (e) {
     var a = e.target.closest('[data-pk-goz]'); if (!a) return; e.preventDefault();

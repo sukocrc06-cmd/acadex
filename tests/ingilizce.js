@@ -817,6 +817,46 @@ test('acadingo paketleri: hub\'da en üstte, paket.js dosya.js\'ten sonra; ana s
   assert.match(read('index.html'), /<h4>Genel İngilizce<\/h4>/);
 });
 
+/* IELTS paneli (11.12.2026): ingilizce/ielts.html yalnız IELTS paketi tanımlı hesaba açılır (assets/paket-kapi.js).
+   Kapalı başlar, kapalı kalır: paket yoksa, RPC hata verirse ya da istemci yoksa içerik görünmez. */
+function paketKapisi(durum) {   /* durum: 'var' | 'yok' | 'hata' | 'istemciyok' */
+  const sinif = new Set(['pkapi']), eklenen = [];
+  const el = () => { const e = { id: '', innerHTML: '', setAttribute() {}, remove() { e.silindi = true; }, querySelector: () => ({ textContent: '', focus() {} }) }; return e; };
+  const H = { classList: { add: (c) => sinif.add(c), remove: (c) => sinif.delete(c), contains: (c) => sinif.has(c) }, getAttribute: (a) => (a === 'data-paket' ? 'ielts' : null) };
+  const D = { documentElement: H, readyState: 'complete', body: { appendChild: (e) => eklenen.push(e) }, createElement: el, addEventListener() {}, dispatchEvent() {} };
+  const ctx = { document: D, Event: class { constructor(t) { this.type = t; } }, console };
+  ctx.window = { addEventListener() {} };
+  if (durum !== 'istemciyok') ctx.supabaseClient = {
+    auth: { getSession: async () => ({ data: { session: { user: { id: 'u', email: 'suko.crc06@gmail.com' } } } }), onAuthStateChange() {} },
+    rpc: async () => (durum === 'hata' ? { error: { message: 'x' } } : { data: { paketler: durum === 'var' ? [{ code: 'tip' }, { code: 'ielts' }] : [{ code: 'tip' }, { code: 'toefl' }] } })
+  };
+  vm.createContext(ctx); vm.runInContext(read('ingilizce/assets/paket-kapi.js'), ctx);
+  return new Promise((r) => setTimeout(() => r({ kilitli: sinif.has('pkapi'), kart: eklenen.map((e) => e.innerHTML).join('') }), 20));
+}
+test('IELTS paneli kapısı: paketi olan açılır; paketi yok / RPC hatası / istemci yok → kilitli kalır', async () => {
+  let r = await paketKapisi('var'); assert.ok(!r.kilitli, 'IELTS paketi var');
+  r = await paketKapisi('yok'); assert.ok(r.kilitli, 'TOEFL var ama IELTS yok'); assert.match(r.kart, /href="index\.html#paketler"/);
+  r = await paketKapisi('hata'); assert.ok(r.kilitli, 'RPC hatası açık kapı değil');
+  r = await paketKapisi('istemciyok'); assert.ok(r.kilitli, 'Supabase yoksa açık kapı yok');
+});
+test('IELTS paneli sayfası: iki kapı (beta + paket), sıra, noindex, kayıt yok; bölümler tek kaynaktan', () => {
+  const h = read('ingilizce/ielts.html'), j = read('ingilizce/assets/paket-kapi.js');
+  assert.match(h, /^<!doctype html>\n<html lang="tr" class="kapi pkapi" data-paket="ielts">/);
+  assert.match(h, /<meta name="robots" content="noindex">/);
+  assert.match(h, /html\.pkapi body>\*:not\(#pkilit\):not\(#kilit\)\{visibility:hidden\}/);
+  const sira = ['supabase-js@2/dist/umd/supabase.min.js', '../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js', 'assets/dosya.js'].map((x) => h.indexOf('src="' + (x.startsWith('supabase') ? 'https://cdn.jsdelivr.net/npm/@supabase/' : '') + x + '"'));
+  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
+  assert.doesNotMatch(h, /register\.html|Ücretsiz başla/);
+  assert.match(h, /window\.DOSYA\.SINAV\.filter\(function \(s\) \{ return s\.id === 'ielts'; \}\)/);
+  assert.equal((j.match(/H\.classList\.remove\('pkapi'\)/g) || []).length, 1, 'kilit tek yerde kalkar');
+  assert.match(j, /if \(sahipMi\(r\.data, KOD\)\) ac\(\);/);
+  /* hub: dosyadaki IELTS sayfaları panele götürür, paket yoksa kilitli; şeritteki IELTS kartı panele gider */
+  const d = read('ingilizce/assets/dosya.js'), p = read('ingilizce/assets/paket.js');
+  assert.match(d, /yol: 'ielts\.html'/); assert.match(d, /data-pk-gerek="' \+ s\.id \+ '"/);
+  assert.match(p, /yol: 'ielts\.html' \}/); assert.match(p, /a\.classList\.toggle\('pk-kilitli', kilit\)/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'ingilizce/ielts.html')));
+});
+
 /* dinleme stüdyosu (07.11.2026): banka, hizalama, kulak haritası, günün bölümü, havuz doğrulaması */
 function dinleYukle() {
   const ctx = { window: null, console, Math, Date, Object, JSON }; ctx.window = ctx; vm.createContext(ctx);

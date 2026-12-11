@@ -23,7 +23,7 @@
         { ad: 'Çeviri ve anlam', olcu: '37–42 ve 63–71 · 15 soru', w: 15, renk: 'var(--mavi)', panel: 'reading', el: '"en yakın anlamlı cümle"',
           tip: ['İngilizce–Türkçe çeviri', 'Diyalog tamamlama', 'Anlamca en yakın cümle'] }
       ] },
-    { id: 'ielts', ad: 'IELTS', renk: '#C93B2B', yazi: '#fff', alt: 'Academic · ~2 sa 45 dk · band 0–9', olcek: '0–9', min: 0, max: 9, adim: .5,
+    { id: 'ielts', ad: 'IELTS', renk: '#C93B2B', yazi: '#fff', alt: 'Academic · ~2 sa 45 dk · band 0–9', olcek: '0–9', min: 0, max: 9, adim: .5, yol: 'ielts.html',   /* panel sayfası: yalnız IELTS paketi (assets/paket-kapi.js) */
       bolum: [
         { ad: 'Listening', olcu: '4 bölüm · 40 soru · ~30 dk', w: 30, renk: 'var(--listening)', panel: 'listening', el: '"the seminar has moved to room 4B"',
           tip: ['Form, not ve tablo tamamlama', 'Harita ve plan etiketleme', 'Çoktan seçmeli, eşleştirme'] },
@@ -77,8 +77,12 @@
     return '<article class="ac-sayfa ds-sayfa" data-k="' + k + '" data-j="' + j + '" style="--t:' + b.renk + '">' +
       '<header><span class="mono">' + s.ad + ' · ' + (j + 1) + '/' + P + ' · ' + esc(b.olcu) + '</span><b>' + esc(b.ad) + '</b><span class="el">' + esc(b.el) + '</span></header>' +
       '<div class="ds-govde">' + serit(s, j) + '<ul class="ds-tip">' + b.tip.map(function (t) { return '<li><i aria-hidden="true"></i>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
-      '<footer><span class="ds-hk" data-hk="' + s.id + '"></span><span class="ds-yakinda">sınav paneli hazırlanıyor</span>' +
-      '<a class="btn sm ana" href="' + b.panel + '.html" style="background:' + b.renk + ';color:' + (b.panel === 'vocab' ? 'var(--ink)' : '#fff') + '">Şimdilik genel ' + PANEL_AD[b.panel] + ' →</a></footer></article>';
+      (s.yol
+        /* panel sayfası var: paket sahibine açık (paket.js data-pk-gerek'i kilitler), genel panel ikinci yol */
+        ? '<footer><span class="ds-hk" data-hk="' + s.id + '"></span><a class="ds-genel" href="' + b.panel + '.html">genel ' + PANEL_AD[b.panel] + ' →</a>' +
+          '<a class="btn sm ana ds-panel" href="' + s.yol + '#' + b.ad.toLowerCase() + '" data-pk-gerek="' + s.id + '" style="background:' + b.renk + ';color:#fff">' + s.ad + ' paneli →</a></footer></article>'
+        : '<footer><span class="ds-hk" data-hk="' + s.id + '"></span><span class="ds-yakinda">sınav paneli hazırlanıyor</span>' +
+          '<a class="btn sm ana" href="' + b.panel + '.html" style="background:' + b.renk + ';color:' + (b.panel === 'vocab' ? 'var(--ink)' : '#fff') + '">Şimdilik genel ' + PANEL_AD[b.panel] + ' →</a></footer></article>');
   }
   var sol = el.querySelector('.ac-ici'), sag = el.querySelector('.ac-sag'), sek = el.querySelector('.ds-sekmeler');
   sol.innerHTML = SINAV.map(function (s, k) { return '<li style="--t:' + s.renk + '" data-k="' + k + '"><button type="button"><b>' + s.ad + '</b><span data-hk="' + s.id + '"></span><small>' + esc(s.alt) + '</small><i style="--d:0"></i></button></li>'; }).join('');
