@@ -31,7 +31,7 @@ function yukle(sb) {
   const W = { document: doc, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, matchMedia: () => ({ matches: false }), console,
     ACX: { esc: (t) => String(t), ls: { al: (k, v) => (k in ls ? JSON.parse(ls[k]) : v), yaz: (k, v) => { ls[k] = JSON.stringify(v); } } } };
   W.window = W; if (sb) W.supabaseClient = sb; W._ls = ls; const ctx = vm.createContext(W);
-  for (const f of ['ie-cekirdek', 'ie-grafik', 'ie-yol', 'ie-tani', 'ie-reading', 'ie-task1', 'ie-listening', 'ie-task2', 'ie-speaking', 'ie-deneme', 'ie-kelime', 'ie-karne']) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
+  for (const f of ['ie-cekirdek', 'ie-grafik', 'ie-yol', 'ie-tani', 'ie-reading', 'ie-task1', 'ie-listening', 'ie-task2', 'ie-speaking-ek', 'ie-speaking', 'ie-deneme', 'ie-kelime', 'ie-karne']) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
   W.IE._W = W; return W.IE;
 }
 const IE = yukle();
@@ -739,6 +739,45 @@ test('Acadia tanıtımları: açılış sahnesi + panel turu + bölümlerin 1 da
   assert.match(src, /\.tanitim\.acilis = Date\.now\(\)/, 'görüldü bilgisi hesaba eşitlenen durumda');
   assert.match(src, /if \(!film \|\| \(d\.p && d\.p\.length\)\) return;/, 'düğme yalnız bölüm girişinde, sınavda değil');
   assert.match(read('ingilizce/assets/ielts.css'), /@media \(prefers-reduced-motion:reduce\)\{\s*\.ts-perde \*/);
+});
+
+test('Speaking genişletmesi: sahne, takip soruları, hızlı tur, gölge karşılaştırma, rapor görselleri, arşiv yalnız cihazda', () => {
+  const html = read('ingilizce/ielts.html'), ek = read('ingilizce/assets/ie-speaking-ek.js'), sp = read('ingilizce/assets/ie-speaking.js');
+  assert.ok(html.indexOf('assets/ie-speaking-ek.js') > 0 && html.indexOf('assets/ie-speaking-ek.js') < html.indexOf('assets/ie-speaking.js'), 'ek dosya önce');
+  const K = IE.spk; assert.ok(K && K.sahne && K.gosterge && K.takipSor);
+  const svg = K.sahne(); for (const c of ['so-gorevli', 'so-agiz', 'so-goz', 'so-kol2', 'so-isik', 'so-saniye']) assert.ok(svg.includes(c), c);
+  /* takip: Part 1 < 12 kelime, Part 3 < 25; takibin takibi yok; part başına en çok 2; Part 2'de yok; boş cevaba yok */
+  const say = {}, a1 = { part: 1, soru: 'Do you like sport?' }, a3 = { part: 3, soru: 'Why do people travel?' };
+  const t1 = K.takipSor(a1, 'Yes I do.', say); assert.ok(t1 && t1.takip && t1.part === 1 && K.TAKIP[1].includes(t1.soru));
+  assert.equal(K.takipSor(t1, 'Yes.', say), null, 'takip sorusuna takip yok');
+  assert.equal(K.takipSor(a1, 'I really enjoy playing football with my friends every weekend in the park near my home.', say), null, 'yeterli cevap');
+  assert.equal(K.takipSor({ part: 2, soru: 'x' }, 'short', say), null); assert.equal(K.takipSor(a1, '', say), null);
+  K.takipSor(a1, 'No.', say); assert.equal(K.takipSor(a1, 'No.', say), null, 'part başına en çok iki');
+  assert.ok(K.takipSor(a3, 'Because it is fun and relaxing.', say).sure === 40);
+  assert.match(sp, /var tk = kip !== 'hizli' && SP \? SP\.takipSor\(a, metin, takipSayac\) : null;\s*if \(tk\) P\.splice\(i \+ 1, 0, tk\);/);
+  /* hızlı tur */
+  const v = SATIR.find((r) => r.bolum === 'speaking').veri, P = IE.speaking.planKur(v, 'hizli');
+  assert.equal(P.length, 10); assert.ok(P.every((x) => x.part === 1 && x.sure === 20 && !x.giris));
+  /* gölge konuşma */
+  const G = K.golgeCumleler(v); assert.ok(G.length >= 5 && G.every((x) => !/…/.test(x)) && new Set(G).size === G.length);
+  let k = K.karsilastir('The first exam was a piece of cake.', 'the first exam was piece of cake');
+  assert.equal(k.oran, 88); assert.equal(k.kelime.filter((x) => !x[1]).map((x) => x[0]).join(), 'a');
+  assert.equal(K.karsilastir('Hit the books', '').oran, 0);
+  /* rapor görselleri */
+  assert.match(K.serit([1, 1, 0, 0, 0, 1]), /width:33\.33%.*width:50\.00%.*width:16\.67%/); assert.match(K.serit([1, 1, 0, 0, 0, 1]), /%50 konuşma/); assert.match(K.serit([]), /ses ölçümü yok/);
+  const r = K.radar({ akici: 6.5, kelime: 6, dogru: 6.5, telaffuz: 6 }, { akici: 5, kelime: 5, dogru: 5, telaffuz: 5 });
+  assert.match(r, /class="sr-alan"/); assert.match(r, /class="sr-once"/); assert.match(r, /aria-label="Dört ölçüt: Akıcılık 6\.5/);
+  const kel = K.kelimeler(['I think travelling is important because travelling helps people', 'travelling is fun and travelling is cheap', 'important ideas']);
+  assert.equal(kel.tekrar[0].join(), 'travelling,4'); assert.ok(!kel.tekrar.some((x) => x[0] === 'think' || x[0] === 'because'), 'sık kelimeler sayılmaz');
+  assert.ok(kel.guclu.includes('important'));
+  assert.equal(K.egri([{ band: 5 }]), ''); assert.match(K.egri([{ band: 5 }, { band: 6.5 }]), /<polyline points=/);
+  /* arşiv: yalnız IndexedDB, en çok 60; sunucuya gitmez */
+  assert.match(ek, /var DB = 'acadingo-ielts', ST = 'kayit', ARSIV_EN_COK = 60;/);
+  assert.doesNotMatch(ek, /supabase|storage\.from|fetch\(/, 'kayıt dışarı gönderilmez');
+  assert.match(sp, /SP\.arsiv\.ekle\(\{ oturum: oturum/);
+  /* Part 2: 1 dk işareti, süre sonunda el kaldırır; hareket azaltma */
+  assert.match(sp, /if \(sn >= 60 && !birIsaret\)/); assert.match(sp, /sahneDurum\('el', true\); sor\('Thank you\.'\)/);
+  assert.match(read('ingilizce/assets/ielts.css'), /\.so-sahne \*,\.so-gecis \*,\.spg \*/);
 });
 
 summary();
