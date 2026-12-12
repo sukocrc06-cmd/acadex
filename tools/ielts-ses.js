@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   ACADEX · IELTS Listening doğal ses üreticisi (tools/ielts-ses.js), 14.12.2026
+   ACADEX · IELTS Listening + Speaking görevlisi doğal ses üreticisi (tools/ielts-ses.js), 14.12.2026
 
    Listening senaryolarını Kokoro ile seslendirir ve Supabase'in ÖZEL deposuna ('ielts-ses',
    20261214_ielts_uretim.sql) yükler. Panel (ingilizce/assets/ie-listening.js → IE.sesDosya)
@@ -21,6 +21,13 @@
    Kokoro'da yok → İngiliz). Aynı denemede roller farklı ses alır. Dosya adı metin+ses+hız
    özetini taşır: metin ya da ses değişmezse yeniden üretilmez/yüklenmez.
    Çıktı supabase/ielts/ses/ (git ve yayın dışı: .gitignore, .vercelignore /supabase/).
+
+   Speaking görevlisi (12.12.2026): dört görevlinin (IE.spk.GOREVLI: alex bm_george, sarah bf_emma,
+   priya bf_isabella, daniel bm_daniel) bütün cümleleri (selam, bölüm girişleri, sorular, kart başlıkları,
+   takip soruları, teşekkür) tek klasöre: speaking-gorevli/<g.id>-<ozet>-<sesözeti>.mp3, liste anahtarı
+   '<g.id>-<ozet>'. Cümle listesi ve özet (FNV-1a) panelin kendi kodundan okunur (ie-speaking-ek.js +
+   ie-speaking-sahne.js → IE.spk.satirlar / ozet), böylece panel ile dosya adları hep aynı kalır.
+     node tools/ielts-ses.js uret --id speaking-gorevli        # yalnız Speaking görevlisi
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { spawn, spawnSync } = require('child_process');
@@ -69,9 +76,29 @@ function isler(r) {
   return out;
 }
 
+/* panelin Speaking kodu (tarayıcısız): görevliler, cümle listesi, özet */
+function speakingModul() {
+  const vm = require('vm');
+  const W = { IE: {}, document: {}, console };
+  W.window = W; const ctx = vm.createContext(W);
+  for (const f of ['ie-speaking-ek.js', 'ie-speaking-sahne.js']) vm.runInContext(fs.readFileSync(path.join(KOK, 'ingilizce', 'assets', f), 'utf8'), ctx, { filename: f });
+  return W.IE.spk;
+}
+/* bütün Speaking satırları tek banka (panelin kayit() birleştirmesiyle aynı) → speaking-gorevli işleri */
+function speakingIsler(satirlar) {
+  const SP = speakingModul(), v = { part1: [], part2: [] }, gor = {};
+  satirlar.forEach((r) => { const x = r.veri || {}; v.part1 = v.part1.concat(x.part1 || []); (x.part2 || []).forEach((c) => { if (!gor[c.id]) { gor[c.id] = 1; v.part2.push(c); } }); });
+  const out = [];
+  SP.GOREVLI.forEach((g) => SP.satirlar(v, g).forEach((metin) => {
+    const oz = SP.ozet(metin), hiz = 0.95, s = crypto.createHash('sha1').update(g.ses + '|' + hiz + '|' + metin).digest('hex').slice(0, 6);
+    out.push({ anahtar: g.id + '-' + oz, metin, ses: g.ses, hiz, dosya: g.id + '-' + oz + '-' + s + '.mp3' });
+  }));
+  return out;
+}
 function yerelIcerik() {
-  const veri = require('./ielts-veri.js');
-  return veri.satirlar().filter((r) => r.bolum === 'listening').map((r) => ({ id: r.id, veri: r.veri }));
+  const veri = require('./ielts-veri.js'), L = veri.satirlar();
+  return L.filter((r) => r.bolum === 'listening').map((r) => ({ id: r.id, veri: r.veri }))
+    .concat([{ id: 'speaking-gorevli', isler: speakingIsler(L.filter((r) => r.bolum === 'speaking')) }]);
 }
 function ortam() {
   const url = String(process.env.SUPABASE_URL || '').replace(/\/+$/, ''), key = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -80,9 +107,10 @@ function ortam() {
 }
 async function dbIcerik() {
   const o = ortam();
-  const r = await fetch(o.url + '/rest/v1/ielts_icerik?bolum=eq.listening&select=id,veri&order=sira', { headers: o.h });
+  const r = await fetch(o.url + '/rest/v1/ielts_icerik?bolum=in.(listening,speaking)&select=id,bolum,veri&order=sira', { headers: o.h });
   if (!r.ok) throw new Error('İçerik okunamadı: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  return r.json();
+  const L = await r.json();
+  return L.filter((x) => x.bolum === 'listening').concat([{ id: 'speaking-gorevli', isler: speakingIsler(L.filter((x) => x.bolum === 'speaking')) }]);
 }
 
 function hazirMi() {
@@ -110,7 +138,7 @@ async function uret(liste, kuru) {
   fs.mkdirSync(CIKTI, { recursive: true });
   let topYeni = 0, topHata = 0;
   for (const r of liste) {
-    const L = isler(r), klasor = path.join(CIKTI, r.id), eksik = L.filter((x) => !fs.existsSync(path.join(klasor, x.dosya)));
+    const L = r.isler || isler(r), klasor = path.join(CIKTI, r.id), eksik = L.filter((x) => !fs.existsSync(path.join(klasor, x.dosya)));
     const roller = {}; L.forEach((x) => { roller[x.ses + ' ×' + x.hiz] = (roller[x.ses + ' ×' + x.hiz] || 0) + 1; });
     console.log(r.id + ': ' + L.length + ' satır, ' + eksik.length + ' yeni · ' + Object.keys(roller).map((k) => k + ' (' + roller[k] + ')').join(', '));
     if (kuru || !L.length) continue;
@@ -154,7 +182,7 @@ async function yukle(idler) {
   }
 }
 
-module.exports = { sesAta, isler, aksanOf };
+module.exports = { sesAta, isler, aksanOf, speakingIsler, speakingModul };
 
 if (require.main === module) {
   const a = process.argv.slice(2), komut = a[0];
@@ -164,7 +192,7 @@ if (require.main === module) {
     if (komut !== 'uret' && komut !== 'kuru') { console.log('Kullanım: node tools/ielts-ses.js kuru|uret|yukle [--db] [--id <içerik>]'); return; }
     let liste = a.includes('--db') ? await dbIcerik() : yerelIcerik();
     if (idler.length) liste = liste.filter((r) => idler.includes(r.id));
-    if (!liste.length) throw new Error('Seslendirilecek Listening bulunamadı.');
+    if (!liste.length) throw new Error('Seslendirilecek içerik bulunamadı.');
     await uret(liste, komut === 'kuru');
   })().catch((e) => { console.error('Hata: ' + e.message); process.exit(1); });
 }

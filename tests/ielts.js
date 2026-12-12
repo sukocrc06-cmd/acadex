@@ -31,7 +31,7 @@ function yukle(sb) {
   const W = { document: doc, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, matchMedia: () => ({ matches: false }), console,
     ACX: { esc: (t) => String(t), ls: { al: (k, v) => (k in ls ? JSON.parse(ls[k]) : v), yaz: (k, v) => { ls[k] = JSON.stringify(v); } } } };
   W.window = W; if (sb) W.supabaseClient = sb; W._ls = ls; const ctx = vm.createContext(W);
-  for (const f of ['ie-cekirdek', 'ie-grafik', 'ie-yol', 'ie-tani', 'ie-reading', 'ie-task1', 'ie-listening', 'ie-task2', 'ie-speaking-ek', 'ie-speaking', 'ie-deneme', 'ie-kelime', 'ie-karne']) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
+  for (const f of ['ie-cekirdek', 'ie-grafik', 'ie-yol', 'ie-tani', 'ie-reading', 'ie-task1', 'ie-listening', 'ie-task2', 'ie-speaking-ek', 'ie-speaking-sahne', 'ie-speaking', 'ie-deneme', 'ie-kelime', 'ie-karne']) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
   W.IE._W = W; return W.IE;
 }
 const IE = yukle();
@@ -776,8 +776,62 @@ test('Speaking genişletmesi: sahne, takip soruları, hızlı tur, gölge karş�
   assert.doesNotMatch(ek, /supabase|storage\.from|fetch\(/, 'kayıt dışarı gönderilmez');
   assert.match(sp, /SP\.arsiv\.ekle\(\{ oturum: oturum/);
   /* Part 2: 1 dk işareti, süre sonunda el kaldırır; hareket azaltma */
-  assert.match(sp, /if \(sn >= 60 && !birIsaret\)/); assert.match(sp, /sahneDurum\('el', true\); sor\('Thank you\.'\)/);
+  assert.match(sp, /if \(sn >= 60 && !birIsaret\)/); assert.match(sp, /sahneDurum\('el', true\); tesekkurEdildi = true; sor\(C\.tesekkur, null, true\)/);
   assert.match(read('ingilizce/assets/ielts.css'), /\.so-sahne \*,\.so-gecis \*,\.spg \*/);
+});
+
+test('Speaking sahnesi: dört görevli, katmanlı oda, görevli cümleleri = Kokoro dosya adları, kamera, çıkış, zarf ve kelime kelime oynatma', () => {
+  const html = read('ingilizce/ielts.html'), sh = read('ingilizce/assets/ie-speaking-sahne.js'), sp = read('ingilizce/assets/ie-speaking.js'), ek = read('ingilizce/assets/ie-speaking-ek.js');
+  const sira = ['ie-speaking-ek.js', 'ie-speaking-sahne.js', 'ie-speaking.js'].map((f) => html.indexOf('assets/' + f));
+  assert.ok(sira[0] > 0 && sira[0] < sira[1] && sira[1] < sira[2], 'ek → sahne → speaking');
+  const K = IE.spk, J = (x) => JSON.parse(JSON.stringify(x));
+  /* B · görevliler */
+  assert.equal(K.GOREVLI.length, 4); assert.equal(new Set(K.GOREVLI.map((g) => g.id)).size, 4);
+  K.GOREVLI.forEach((g) => { assert.match(g.ses, /^b[fm]_[a-z]+$/, 'İngiliz Kokoro sesi'); assert.equal(g.ses[1], g.cins === 'k' ? 'f' : 'm', 'ses cinsi görevliyle aynı'); });
+  const ls = IE._W.ACX.ls; ls.yaz('acx.ing.ielts.gorevli', 'alex'); for (let k = 0; k < 12; k++) { const g = K.gorevliSec(); assert.notEqual(g.id, k ? null : 'alex'); }
+  ls.yaz('acx.ing.ielts.gorevli', 'sarah'); assert.notEqual(K.gorevliSec().id, 'sarah', 'bir önceki görevli tekrar gelmez');
+  /* A · sahne: katmanlar, kamera, ışık, kapı, sahne içi göstergeler; görevliye özgü çizim */
+  const pr = K.sahne(K.GOREVLI[2]), dn = K.sahne(K.GOREVLI[3]);
+  for (const c of ['so-kam', 'so-k1', 'so-k2', 'so-k3', 'so-isin', 'so-tozlar', 'so-kapi', 'so-kanat', 'so-hizg', 'so-ibre', 'so-cihaz', 'so-dalga', 'so-centik', 'so-kum', 'so-kart3', 'so-notkagit', 'so-dus', 'so-aday-yol', 'so-lamba', 'so-ton']) assert.ok(pr.includes(c), c);
+  assert.match(pr, />Priya<\/text>/); assert.match(pr, /<circle class="so-sac" cx="482" cy="140" r="18"\/>/, 'topuz'); assert.ok(!pr.includes('so-sakal'));
+  assert.ok(dn.includes('so-sakal') && !K.sahne(K.GOREVLI[1]).includes('so-gozluk'), 'sakal yalnız Daniel, Sarah gözlüksüz');
+  assert.match(pr, /preserveAspectRatio="xMidYMid slice"/);
+  assert.deepEqual(J(Object.keys(K.KAM).sort()), ['aday', 'genel', 'gorevli', 'kapi', 'kart']);
+  /* tek döngü: gizli sekmede ve ekran dışında durur; hareket azaltılınca kamera anında, paralaks/nefes yok */
+  assert.match(sh, /if \(\(hareket \|\| svg\.classList\.contains\('kirp'\)\) && gorunur && !D\.hidden\) raf = requestAnimationFrame\(dongu\);/);
+  assert.match(sh, /new IntersectionObserver/); assert.match(sh, /if \(aninda \|\| sakin\(\)\) \{ cam\.x = k\.x;/);
+  assert.match(sh, /if \(!dar\(\) && !sakin\(\)\) \{ par\.x \+=/); assert.match(sh, /if \(sakin\(\)\) return bitince && bitince\(\);/, 'çıkış hareket azaltılınca atlanır');
+  /* C · cümleler: planKur ve ses üreticisi aynı kaynaktan; özet kararlı */
+  assert.equal(K.ozet(' Thank  you. '), K.ozet('Thank you.')); assert.match(K.ozet('Thank you.'), /^[0-9a-f]{8}$/); assert.notEqual(K.ozet('Why is that?'), K.ozet('Why do you say that?'));
+  const v = SATIR.find((r) => r.bolum === 'speaking').veri, g0 = K.GOREVLI[0], L = K.satirlar(v, g0);
+  assert.equal(new Set(L).size, L.length); assert.ok(L.includes(K.CUMLE.selam(g0)) && L.includes('Why is that?') && L.includes(K.CUMLE.son));
+  const P = IE.speaking.planKur(v, 'tam');
+  P.forEach((a) => { if (a.giris) assert.ok(L.includes(a.giris), 'giriş seslendirilmiş: ' + a.giris); if (a.part !== 2) assert.ok(L.includes(a.soru), 'soru seslendirilmiş'); else assert.ok(L.includes(a.soru)); });
+  assert.equal(P.filter((a) => a.part === 1 && a.giris)[0].giris, K.CUMLE.p1giris(P[0].konu, true));
+  const T = require(path.join(ROOT, 'tools/ielts-ses.js')), is = T.speakingIsler(V.satirlar().filter((r) => r.bolum === 'speaking'));
+  assert.equal(is.length, L.length * 4); assert.equal(new Set(is.map((x) => x.dosya)).size, is.length);
+  assert.ok(is.some((x) => x.anahtar === 'alex-' + K.ozet(K.CUMLE.selam(g0)) && x.ses === 'bm_george'), 'üretici anahtarı = panel anahtarı');
+  assert.match(read('tools/ielts-ses.js'), /bolum=in\.\(listening,speaking\)/);
+  /* ses kararı sınav başında bir kez; kayıt yoksa tarayıcı sesi */
+  assert.match(sh, /return Promise\.race\(\[adresler\(g\), bekle\]\)\.then\(function \(h\) \{ harita = h; mod = h \? 'kokoro' : 'tarayici'; return mod; \}\);/);
+  assert.match(sh, /download\('speaking-gorevli\/liste\.json'\)/); assert.match(sh, /u\.onboundary = function/);
+  assert.match(sp, /if \(SES\) SES\.hazirla\(\);/, 'ses bağlamı dokunuşta açılır');
+  /* G · K: bölüm sonu teşekkür + kâğıt; sınav sonu kapı */
+  assert.match(sp, /if \(onceki && kip !== 'hizli' && !tesekkurEdildi\) \{ if \(ctl\) ctl\.kagitCevir\(\); sor\(C\.tesekkur, gec, true\); \}/);
+  assert.match(sp, /sor\(kip === 'hizli' \? C\.sonHizli : C\.son, function \(\) \{ ctl\.cikis\(raporGoster\); \}\)/);
+  /* L · zarf: konfeti yalnız bir önceki band geçilince */
+  assert.match(ek, /var gecti = onceki != null && band > onceki;/); assert.match(ek, /if \(gecti\) konfeti\(kap\)/);
+  /* M · kelime zamanları */
+  let Z = K.zamanlar({ metin: 'I like it a lot', sn: 6, zaman: [[1200, 2], [2600, 4], [3900, 5]] });
+  assert.deepEqual(J(Z.t), [0.7, 0.7, 2.1, 2.1, 3.4]); assert.equal(Z.kelime.length, 5);
+  Z = K.zamanlar({ metin: 'one two', sn: 2, olc: { ornek: [0, 0, 1, 1, 0, 0, 1, 1, 0, 0] } }); assert.deepEqual(J(Z.t), [0.6, 1.4], 'sesli örneklere dağıtılır');
+  Z = K.zamanlar({ metin: 'one two', sn: 4, yazili: true, zaman: [[100, 2]] }); assert.deepEqual(J(Z.t), [1, 3], 'yazılı: düz');
+  const o = [1, 1].concat(Array(13).fill(0)).concat([1, 1]);
+  assert.deepEqual(J(K.duraklarYer(o)), [{ t: 0.4, sn: 2.6 }]); assert.deepEqual(J(K.duraklarYer([1, 0, 0, 1])), []);
+  const oy = K.oynatici({ metin: 'well um I think so', sn: 3.4, url: 'blob:x', olc: { ornek: o } }, 3);
+  assert.match(oy, /data-kk="3"/); assert.match(oy, /class="kk-d" style="left:11\.76%"/); assert.equal((oy.match(/class="kk-f"/g) || []).length, 1, 'um işareti'); assert.match(oy, /<audio preload="metadata" src="blob:x">/);
+  assert.ok(!K.oynatici({ metin: 'x', sn: 2, olc: { ornek: [] } }, 0).includes('<audio'), 'kayıt yoksa oynatıcı düğmesi yok');
+  assert.match(sp, /<p class="is-tr-m">/); assert.match(sp, /SP\.karaokeKur\(el, cevaplar\)/);
 });
 
 summary();

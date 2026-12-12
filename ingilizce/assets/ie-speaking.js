@@ -13,6 +13,12 @@
    kaldırır), canlı göstergeler (dalga, kelime/dk, dolgu, sessizlik), görsel rapor (radar, konuşma şeridi,
    kelimeler, gidişat eğrisi), takip soruları (kısa cevapta), hızlı tur (#speaking/oda/hizli), gölge
    konuşma (#speaking/golge), kayıt arşivi (#speaking/arsiv; yalnız bu cihaz).
+   12.12.2026 sahne (assets/ie-speaking-sahne.js): perspektifli oda, dört görevli (rastgele), Kokoro sesi +
+   dudak senkronu (yoksa tarayıcı sesi), kamera (genel / görevli / aday / kart / kapı), paralaks, günün
+   saatine göre ışık, canlı tepkiler (baş sallama, not, cesaretlendirme), sahne içi göstergeler (kayıt cihazında
+   dalga, duvarda hız ibresi, kâğıtta duraksama çentikleri), Part 2 kartı/kum saati/el yazısı notlar, bölüm
+   sonunda "Thank you" + kâğıt çevirme, sınav sonunda kapıdan çıkış; raporda sonuç zarfı ve kelime kelime
+   vurgulu yeniden oynatma.
    ========================================================================== */
 (function () {
   'use strict';
@@ -89,6 +95,7 @@
 
   /* ================= PLAN ================= */
   function planKur(v, kip, kartId) {
+    var C = (IE.spk && IE.spk.CUMLE) || {};
     var kart = kartId ? v.part2.filter(function (c) { return c.id === kartId; })[0] : null; kart = kart || karistir(v.part2)[0];
     var P = [];
     if (kip === 'hizli') {   /* hızlı tur: bütün konulardan karışık 10 Part 1 sorusu, 20'şer sn, giriş yok */
@@ -97,10 +104,10 @@
     }
     if (kip === 'part1' || kip === 'tam') {
       var konular = karistir(v.part1).slice(0, kip === 'tam' ? 2 : 3);
-      konular.forEach(function (t, i) { (kip === 'tam' ? t.sorular.slice(0, i ? 2 : 3) : t.sorular).forEach(function (q, j) { P.push({ part: 1, soru: q, giris: j === 0 ? (i === 0 ? 'Let\'s talk about ' : 'Now let\'s talk about ') + t.konu.toLowerCase() + '.' : '', sure: 30, enaz: 10, konu: t.konu }); }); });
+      konular.forEach(function (t, i) { (kip === 'tam' ? t.sorular.slice(0, i ? 2 : 3) : t.sorular).forEach(function (q, j) { P.push({ part: 1, soru: q, giris: j === 0 ? C.p1giris(t.konu, i === 0) : '', sure: 30, enaz: 10, konu: t.konu }); }); });
     }
-    if (kip === 'part2' || kip === 'tam') P.push({ part: 2, kart: kart, soru: kart.baslik, giris: 'Now I\'m going to give you a topic, and I\'d like you to talk about it for one to two minutes. You have one minute to prepare.', hazirlik: 60, sure: 120, enaz: 60 });
-    if (kip === 'part3' || kip === 'tam') kart.part3.forEach(function (q, j) { P.push({ part: 3, soru: q, giris: j === 0 ? 'We\'ve been talking about ' + kart.baslik.replace(/^Describe /, '').replace(/\.$/, '') + '. Now I\'d like to ask you some more general questions.' : '', sure: 45, enaz: 15 }); });
+    if (kip === 'part2' || kip === 'tam') P.push({ part: 2, kart: kart, soru: kart.baslik, giris: C.p2giris, hazirlik: 60, sure: 120, enaz: 60 });
+    if (kip === 'part3' || kip === 'tam') kart.part3.forEach(function (q, j) { P.push({ part: 3, soru: q, giris: j === 0 ? C.p3giris(kart) : '', sure: 45, enaz: 15 }); });
     return P;
   }
 
@@ -108,6 +115,7 @@
   function oda(kok, v, kip, kartId) {
     var P = planKur(v, kip, kartId), i = -1, cevaplar = [], olcer = null, dinleyici = null, kaydedici = null, tik = null, raf = 0, t0 = 0, aktif = true;
     var SP = IE.spk, gost = null, takipSayac = {}, oncekiPart = 0, oturum = Date.now();
+    var C = (SP && SP.CUMLE) || {}, g = SP && SP.gorevliSec ? SP.gorevliSec() : null, ctl = null, SES = SP && SP.ses, anlar = [], tesekkurEdildi = false, cikti = false, kartKam = false;
     var S = W.SINAV;
     D.body.classList.add('ie-sinav');
     kok.innerHTML =
@@ -116,7 +124,7 @@
           '<ol class="is-ray">' + [1, 2, 3].filter(function (n) { return P.some(function (x) { return x.part === n; }); }).map(function (n) { return '<li data-is-ray="' + n + '">Part ' + n + '</li>'; }).join('') + '</ol>' +
           '<span class="ir-saat mono" data-is-sayac>0:00</span></div></div>' +
         '<div class="is-govde">' +
-          '<div class="so-sahne" data-is-yuz><div class="so-oda">' + (SP ? SP.sahne() : '') + '<span class="so-aday" data-so-aday aria-hidden="true">' + (A.acadiaSvg ? A.acadiaSvg('speaking') : '') + '</span>' +
+          '<div class="so-sahne" data-is-yuz><div class="so-oda">' + (SP && SP.sahne ? SP.sahne(g) : '') +
             '<div class="so-gecis" data-so-gecis hidden><small></small><b></b><span></span></div></div>' +
             '<div class="is-balon so-balon"><small data-is-part>hazır</small><p data-is-soru>' + (kip === 'hizli' ? 'Hızlı tur: 10 soru, her birine 20 saniye. Mikrofona izin ver ve başla.' : 'Mikrofona izin ver ve başla. Görevli soruyu sesli soracak.') + '</p><button class="is-yazi" data-is-yazi hidden>soruyu yeniden dinle</button></div></div>' +
           '<div class="is-kartyer" data-is-kartyer hidden></div>' +
@@ -130,26 +138,39 @@
         '<div class="is-rapor" data-is-rapor hidden></div>' +
       '</div>';
     var $ = function (s) { return kok.querySelector(s); };
+    ctl = SP && SP.sahneKur ? SP.sahneKur($('[data-is-yuz]'), g) : null;
     var genelT0 = Date.now(), genelTik = setInterval(function () { var el = $('[data-is-sayac]'); if (!el) { clearInterval(genelTik); return; } el.textContent = IE.sure((Date.now() - genelT0) / 1000); }, 1000);
-    IE.ayril = function () { aktif = false; clearInterval(genelTik); clearInterval(tik); cancelAnimationFrame(raf); kapat(); try { if (sesVar) SS.cancel(); } catch (e) { /* yok */ } D.body.classList.remove('ie-sinav'); };
+    IE.ayril = function () { aktif = false; clearInterval(genelTik); clearInterval(tik); cancelAnimationFrame(raf); kapat(); try { if (sesVar) SS.cancel(); } catch (e) { /* yok */ } D.body.classList.remove('ie-sinav'); if (ctl) ctl.dur(); if (SES) SES.dur(); };
 
     function kapat() { if (olcer) { try { olcer.kapat(); } catch (e) { /* yok */ } olcer = null; } }
-    function yuzKonus(var_) { $('[data-is-yuz]').classList.toggle('konusuyor', var_); }
-    function sahneDurum(ad, var_) { var el = $('[data-is-yuz]'); if (el) el.classList.toggle(ad, var_); }
+    function yuzKonus(var_) { if (ctl) ctl.konus(var_, null); else $('[data-is-yuz]').classList.toggle('konusuyor', var_); }
+    function sahneDurum(ad, var_) { if (ctl) return ctl.durum(ad, var_); var el = $('[data-is-yuz]'); if (el) el.classList.toggle(ad, var_); }
     /* bölüm geçiş kartı: Part değişince 2,2 sn (hareket azaltılınca kısa) */
     var PART_AD = { 1: ['Part 1', 'Introduction & interview', 'tanıdık konular · kısa ve doğal cevaplar'], 2: ['Part 2', 'Long turn', '1 dakika hazırlık · 2 dakika konuşma'], 3: ['Part 3', 'Discussion', 'soyut sorular · görüş, neden, örnek'] };
     function gecis(part, bitti) {
-      var g = $('[data-so-gecis]'); if (!g || kip === 'hizli') return bitti();
-      var a = PART_AD[part]; g.querySelector('small').textContent = a[0]; g.querySelector('b').textContent = a[1]; g.querySelector('span').textContent = a[2];
-      g.hidden = false; g.classList.remove('git'); void g.offsetWidth; g.classList.add('gel');
-      setTimeout(function () { g.classList.add('git'); setTimeout(function () { g.hidden = true; g.classList.remove('gel', 'git'); if (aktif) bitti(); }, IE.sakin() ? 0 : 380); }, IE.sakin() ? 600 : 2200);
+      var gc = $('[data-so-gecis]'); if (!gc || kip === 'hizli') return bitti();
+      if (ctl) ctl.part(part);
+      var a = PART_AD[part]; gc.querySelector('small').textContent = a[0]; gc.querySelector('b').textContent = a[1]; gc.querySelector('span').textContent = a[2];
+      gc.hidden = false; gc.classList.remove('git'); void gc.offsetWidth; gc.classList.add('gel');
+      setTimeout(function () { gc.classList.add('git'); setTimeout(function () { gc.hidden = true; gc.classList.remove('gel', 'git'); if (aktif) bitti(); }, IE.sakin() ? 0 : 380); }, IE.sakin() ? 600 : 2200);
     }
-    function sor(metin, bitti) { yuzKonus(true); soyle(metin, function () { yuzKonus(false); if (bitti) bitti(); }); }
+    /* görevli konuşur: Kokoro kaydı (dudak senkronu) ya da tarayıcı sesi; metin dizi olabilir (giriş + soru) */
+    function sor(metin, bitti, kameraYok) {
+      var L = [].concat(metin).filter(Boolean);
+      if (ctl && !kameraYok && !kartKam) ctl.kamera('gorevli');
+      kartKam = false;
+      if (SES && ctl) return SES.soyle(L, g, ctl, function () { if (bitti) bitti(); });
+      yuzKonus(true); soyle(L.join(' '), function () { yuzKonus(false); if (bitti) bitti(); });
+    }
 
     $('[data-is-bas]').onclick = async function () {
       $('[data-is-bas]').disabled = true;
+      if (SES) SES.hazirla();   /* ses bağlamı dokunuşun içinde açılır */
       if (S && (SR || W.MediaRecorder)) await S.mikrofon();
-      sor(kip === 'hizli' ? 'Quick round. Ten short questions, about twenty seconds each. Here we go.' : kip === 'tam' || kip === 'part1' ? 'Good morning. My name is Alex, and I will be your examiner today. In this first part, I\'d like to ask you some questions about yourself.' : 'Good morning. Let\'s begin.', sonraki);
+      if (SES && g) { $('[data-is-soru]').textContent = 'Görevli hazırlanıyor…'; await SES.basla(g); SES.onYukle(P.slice(0, 2).map(function (x) { return [x.giris, x.soru]; }).reduce(function (a, b) { return a.concat(b); }, [])); }
+      var selam = kip === 'hizli' ? C.hizli : kip === 'tam' || kip === 'part1' ? C.selam(g || { ad: 'Alex' }) : C.selamKisa;
+      $('[data-is-soru]').textContent = selam;
+      sor(selam, sonraki);
       $('[data-is-bas]').hidden = true;
     };
     $('[data-is-yazi]').onclick = function () { var a = P[i]; if (a) sor(a.soru); };
@@ -167,38 +188,45 @@
         if (a.part === 2) return kartAc(a);
         $('[data-is-kartyer]').hidden = true;
         $('[data-is-soru]').textContent = a.soru;
-        var once = a.giris ? a.giris + ' ' : '';
-        sor(once + a.soru, function () { $('[data-is-yazi]').hidden = false; cevapBasla(a); });
+        var sonra = P[i + 1]; if (SES && sonra) SES.onYukle([sonra.giris, sonra.soru]);
+        sor([a.giris, a.soru], function () { $('[data-is-yazi]').hidden = false; cevapBasla(a); });
       };
-      if (a.part !== oncekiPart) { oncekiPart = a.part; gecis(a.part, yap); } else yap();
+      if (a.part !== oncekiPart) {
+        var onceki = oncekiPart; oncekiPart = a.part;
+        var gec = function () { gecis(a.part, yap); };
+        /* bölüm bitti: görevli teşekkür eder ve kâğıdını çevirir (Part 2 süresi dolunca zaten teşekkür etti) */
+        if (onceki && kip !== 'hizli' && !tesekkurEdildi) { if (ctl) ctl.kagitCevir(); sor(C.tesekkur, gec, true); } else gec();
+        tesekkurEdildi = false;
+      } else yap();
     }
 
     function kartAc(a) {
-      var c = a.kart, ky = $('[data-is-kartyer]'); ky.hidden = false;
+      var c = a.kart, ky = $('[data-is-kartyer]'); ky.hidden = false; if (ctl) ctl.kartGel(); kartKam = true;
       $('[data-is-soru]').textContent = 'Konu kartın geliyor. 1 dakika hazırlan; kısa notlar al.';
       ky.innerHTML = '<div class="is-buyukkart so-kart"><div class="is-on"><b>' + esc(c.baslik) + '</b><small>You should say:</small><ul>' + c.madde.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><small>' + esc(c.son) + '</small></div></div>' +
         '<div class="is-hazir"><div class="is-halka" data-is-halka><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="ih-z"/><circle cx="20" cy="20" r="17" class="ih-d" pathLength="1"/></svg><b data-is-hk>60</b></div>' +
         '<textarea data-is-not rows="5" placeholder="notlar: her madde için 2–3 anahtar kelime"></textarea><button class="btn" data-is-hazirim>Hazırım, konuşmaya başla</button></div>';
-      sor(a.giris + ' ' + c.baslik, function () {
-        var kal = a.hazirlik, h = $('[data-is-halka]'); h.classList.add('oyna'); sahneDurum('not', true);
+      var notAlan = ky.querySelector('[data-is-not]'); if (notAlan && ctl) notAlan.addEventListener('input', function () { ctl.notYaz(notAlan.value); });
+      sor([a.giris, c.baslik], function () {
+        var kal = a.hazirlik, h = $('[data-is-halka]'); h.classList.add('oyna'); sahneDurum('not', true); if (ctl) { ctl.kum(true, 0); ctl.kamera('genel'); }
         clearInterval(tik);
-        var basla = function () { clearInterval(tik); sahneDurum('not', false); ky.querySelector('.is-hazir').classList.add('bitti'); a.not = (ky.querySelector('[data-is-not]') || {}).value || '';
+        var basla = function () { clearInterval(tik); sahneDurum('not', false); if (ctl) ctl.kum(false); ky.querySelector('.is-hazir').classList.add('bitti'); a.not = (ky.querySelector('[data-is-not]') || {}).value || '';
           var hz = ky.querySelector('.is-hazir'); if (hz) hz.innerHTML = '<div class="so-halka2" data-so-h2><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="ih-z"/><circle cx="20" cy="20" r="17" class="ih-d" pathLength="1"/></svg><b data-so-h2s>0:00</b><i class="so-bir" hidden>1 dakika ✓</i></div>' +
-            (a.not.trim() ? '<div class="so-notlar"><small>notların</small><p>' + esc(a.not) + '</p></div>' : ''); sor('All right. Remember you have one to two minutes for this. I\'ll tell you when the time is up. Can you start speaking now, please?', function () { cevapBasla(a); }); };
-        tik = setInterval(function () { kal--; var el = $('[data-is-hk]'); if (!el) { clearInterval(tik); return; } el.textContent = kal; if (kal <= 0) basla(); }, 1000);
+            (a.not.trim() ? '<div class="so-notlar"><small>notların</small><p>' + esc(a.not) + '</p></div>' : ''); sor(C.p2basla, function () { cevapBasla(a); }); };
+        tik = setInterval(function () { kal--; var el = $('[data-is-hk]'); if (!el) { clearInterval(tik); return; } el.textContent = kal; if (ctl) ctl.kum(true, 1 - kal / a.hazirlik); if (kal <= 0) basla(); }, 1000);
         ky.querySelector('[data-is-hazirim]').onclick = basla;
       });
     }
 
     function cevapBasla(a) {
       if (!aktif) return;
-      t0 = Date.now();
+      t0 = Date.now(); anlar = [];
       if (a.part === 2) $('[data-is-soru]').textContent = 'Konuşma zamanı: 1–2 dakika. Kartın sırasını izle; son madde en uzun kısım olsun.';
       var canli = $('[data-is-canli]'), yaz = $('[data-is-yaz]'); canli.textContent = '…';
       $('[data-is-bitir]').hidden = false; $('[data-is-mikro]').classList.add('dinliyor'); sahneDurum('dinliyor', true); sahneDurum('el', false);
-      if (S) { kaydedici = S.kaydet(); dinleyici = SR ? S.dinle(function (x) { if (x === null) { canli.textContent = 'Mikrofon izni yok; yazarak cevap ver.'; if (yaz) { yaz.hidden = false; yaz.focus(); } return; } var m = x && typeof x === 'object' ? ((x.son || []).join(' ') + ' ' + (x.gecici || '')).trim() : typeof x === 'string' ? x : ''; canli.textContent = m || '…'; if (gost) gost.metin(m); }) : null; olcer = S.seviyeOlcer ? S.seviyeOlcer() : null; }
-      sahneDurum('kayitta', !!kaydedici);
-      if (SP && $('[data-sg]')) { gost = SP.gosterge($('[data-sg]')); gost.baslat(olcer); }
+      if (S) { kaydedici = S.kaydet(); dinleyici = SR ? S.dinle(function (x) { if (x === null) { canli.textContent = 'Mikrofon izni yok; yazarak cevap ver.'; if (yaz) { yaz.hidden = false; yaz.focus(); } return; } var m = x && typeof x === 'object' ? ((x.son || []).join(' ') + ' ' + (x.gecici || '')).trim() : typeof x === 'string' ? x : ''; canli.textContent = m || '…'; if (gost) gost.metin(m); if (m) anlar.push([Date.now() - t0, IE.kelimeSay ? IE.kelimeSay(m) : m.split(/\s+/).length]); }) : null; olcer = S.seviyeOlcer ? S.seviyeOlcer() : null; }
+      sahneDurum('kayitta', !!kaydedici); if (ctl) ctl.dinle(olcer || { oku: function () { return 0; } });
+      if (SP && $('[data-sg]')) { gost = SP.gosterge($('[data-sg]'), ctl); gost.baslat(olcer); }
       var h2 = $('[data-so-h2]'), h2s = $('[data-so-h2s]'), birIsaret = false;
       if (!dinleyici && yaz) { yaz.hidden = false; yaz.value = ''; yaz.focus(); }
       var bar = $('[data-is-bar]'), dalga = $('[data-is-dalga]');
@@ -206,11 +234,10 @@
       tik = setInterval(function () {
         var sn = (Date.now() - t0) / 1000; bar.style.transform = 'scaleX(' + Math.min(1, sn / a.sure).toFixed(3) + ')'; bar.classList.toggle('az', sn >= a.enaz);
         if (h2 && a.part === 2) { h2.style.setProperty('--p', Math.min(1, sn / a.sure).toFixed(3)); if (h2s) h2s.textContent = IE.sure(sn).replace(/^0/, ''); if (sn >= 60 && !birIsaret) { birIsaret = true; h2.classList.add('bir'); var bi = h2.querySelector('.so-bir'); if (bi) bi.hidden = false; } }
-        if (sn >= a.sure) { clearInterval(tik); if (a.part === 2) { sahneDurum('el', true); sor('Thank you.'); } bitirCevap(); }
+        if (sn >= a.sure) { clearInterval(tik); if (a.part === 2) { sahneDurum('el', true); tesekkurEdildi = true; sor(C.tesekkur, null, true); } bitirCevap(); }
       }, 250);
       cancelAnimationFrame(raf);
-      var aday = $('[data-so-aday]');
-      (function ciz() { if (!aktif || !olcer) return; var s = olcer.oku(); dalga.style.transform = 'scale(' + (1 + s * 1.6).toFixed(3) + ')'; dalga.style.opacity = (.25 + s).toFixed(2); if (aday) aday.style.transform = 'scale(' + (1 + Math.min(.25, s * .35)).toFixed(3) + ')'; raf = requestAnimationFrame(ciz); })();
+      (function ciz() { if (!aktif || !olcer) return; var s = olcer.oku(); dalga.style.transform = 'scale(' + (1 + s * 1.6).toFixed(3) + ')'; dalga.style.opacity = (.25 + s).toFixed(2); raf = requestAnimationFrame(ciz); })();
     }
 
     async function bitirCevap() {
@@ -218,14 +245,14 @@
       clearInterval(tik); cancelAnimationFrame(raf); kapat();
       var sn = (Date.now() - t0) / 1000; t0 = 0;
       $('[data-is-bitir]').hidden = true; $('[data-is-mikro]').classList.remove('dinliyor'); sahneDurum('dinliyor', false); sahneDurum('kayitta', false);
-      var olc = gost ? gost.bitir() : null; gost = null; var aday = $('[data-so-aday]'); if (aday) aday.style.transform = '';
+      var olc = gost ? gost.bitir() : null; gost = null; if (ctl) { ctl.dinle(null); setTimeout(function () { sahneDurum('el', false); }, 1600); }
       var tanima = dinleyici ? await dinleyici.dur() : null, url = kaydedici ? await kaydedici.dur() : '';
       dinleyici = null; kaydedici = null;
       var yaz = $('[data-is-yaz]'), metin = tanima && tanima.metin ? tanima.metin : (yaz && !yaz.hidden && yaz.value.trim() ? yaz.value.trim() : '');
       if (yaz) yaz.hidden = true;
       var yazili = !(tanima && tanima.metin) && !!metin;
       if (yazili) sn = Math.max(sn, IE.kelimeSay(metin) / 2.2);   /* yazılı cevap: hız ölçülemez, doğal konuşma hızı (~130 kelime/dk) varsayılır */
-      cevaplar.push({ adim: a, metin: metin, sn: sn, guven: tanima ? tanima.guven : 0, url: url, yazili: yazili, olc: olc });
+      cevaplar.push({ adim: a, metin: metin, sn: sn, guven: tanima ? tanima.guven : 0, url: url, yazili: yazili, olc: olc, zaman: anlar.slice() });
       /* ses kaydı yalnız bu cihazın arşivine (IndexedDB) */
       if (url && SP && SP.arsiv && W.fetch) fetch(url).then(function (x) { return x.blob(); }).then(function (blob) { return SP.arsiv.ekle({ oturum: oturum, kip: kip, part: a.part, soru: a.soru, sn: Math.round(sn), metin: metin, takip: !!a.takip }, blob); }).catch(function () { /* arşiv olmadan sürer */ });
       /* kısa cevap: görevli bir takip sorusu sorar (hızlı turda değil) */
@@ -234,11 +261,20 @@
       setTimeout(sonraki, 500);
     }
 
+    /* K · sınav sonu: görevli bitişi söyler, Acadia kapıdan çıkar; sonra rapor */
     function rapor() {
-      aktif = false; clearInterval(genelTik); kapat(); D.body.classList.remove('ie-sinav');
+      if (ctl && !cikti) {
+        cikti = true; $('[data-is-soru]').textContent = kip === 'hizli' ? 'Hızlı tur bitti.' : 'Sınav bitti.'; $('[data-is-part]').textContent = 'bitti'; $('[data-is-yazi]').hidden = true;
+        return sor(kip === 'hizli' ? C.sonHizli : C.son, function () { ctl.cikis(raporGoster); });
+      }
+      raporGoster();
+    }
+    function raporGoster() {
+      if (!$('[data-is-rapor]') || !$('[data-is-rapor]').hidden) return;
+      aktif = false; clearInterval(genelTik); kapat(); D.body.classList.remove('ie-sinav'); if (ctl) ctl.dur(); if (SES) SES.dur();
       var el = $('[data-is-rapor]'); $('.is-govde').hidden = true; el.hidden = false;
       var sonuc = puanla(cevaplar);
-      var s = IE.durum(), onceki = (s.speaking.gecmis || []).filter(function (g) { return g.kriter; }).slice(-1)[0];
+      var s = IE.durum(), onceki = (s.speaking.gecmis || []).filter(function (x) { return x.kriter; }).slice(-1)[0], oncekiBand = ((s.speaking.gecmis || []).slice(-1)[0] || {}).band;
       s.speaking.gecmis = (s.speaking.gecmis || []).concat([{ t: Date.now(), kip: kip, band: sonuc.genel, kriter: sonuc.band }]).slice(-20); IE.durumYaz(s);
       var kel = SP ? SP.kelimeler(cevaplar.map(function (c) { return c.metin; })) : null;
       if (A.bitir) A.bitir('ielts', 'speaking-' + kip);
@@ -256,9 +292,11 @@
             (!kel.guclu.length && !kel.tekrar.length ? '<p class="sub">Kelime analizi için tanınan konuşma gerekir.</p>' : '') + '</div>' +
           (s.speaking.gecmis.length > 1 ? '<div class="kagit sr-k"><span class="etiket">gidişat</span>' + SP.egri(s.speaking.gecmis) + '</div>' : '') + '</div>' : '') +
         '<div class="kagit is-cevaplar"><span class="etiket">cevapların</span>' + (W.SINAV && SINAV.renkle ? '<div class="t-anahtar"><span class="t-bag">bağlaç</span><span class="t-guclu">güçlü kelime</span><span class="t-dolgu">um / uh</span></div>' : '') +
-          cevaplar.map(function (c) { var o = c.olc; return '<div class="is-cv' + (c.adim.takip ? ' takip' : '') + '"><small>Part ' + c.adim.part + (c.adim.takip ? ' · takip sorusu' : '') + ' · ' + Math.round(c.sn) + ' sn' + (o && o.wpm && !c.yazili ? ' · ' + o.wpm + ' kelime/dk' : '') + (o && o.duraklar.length ? ' · ' + o.duraklar.length + ' uzun duraksama (en uzun ' + o.enUzun.toFixed(1) + ' sn)' : '') + '</small>' + (SP && o && o.olcum ? SP.serit(o.ornek) : '') + '<b>' + esc(c.adim.soru) + '</b><p>' + (c.metin ? (W.SINAV && SINAV.renkle ? SINAV.renkle(c.metin) : esc(c.metin)) : '<em>tanınan konuşma yok</em>') + '</p>' + (c.url ? '<audio controls preload="none" src="' + c.url + '"></audio>' : '') + '</div>'; }).join('') + '</div>' +
+          cevaplar.map(function (c, ci) { var o = c.olc; return '<div class="is-cv' + (c.adim.takip ? ' takip' : '') + '"><small>Part ' + c.adim.part + (c.adim.takip ? ' · takip sorusu' : '') + ' · ' + Math.round(c.sn) + ' sn' + (o && o.wpm && !c.yazili ? ' · ' + o.wpm + ' kelime/dk' : '') + (o && o.duraklar.length ? ' · ' + o.duraklar.length + ' uzun duraksama (en uzun ' + o.enUzun.toFixed(1) + ' sn)' : '') + '</small>' + (SP && SP.oynatici && (c.url || (o && o.olcum)) ? SP.oynatici(c, ci) : SP && o && o.olcum ? SP.serit(o.ornek) : '') + '<b>' + esc(c.adim.soru) + '</b><p class="is-tr-m">' + (c.metin ? (W.SINAV && SINAV.renkle ? SINAV.renkle(c.metin) : esc(c.metin)) : '<em>tanınan konuşma yok</em>') + '</p>' + (c.url && !(SP && SP.oynatici) ? '<audio controls preload="none" src="' + c.url + '"></audio>' : '') + '</div>'; }).join('') + '</div>' +
         '<div class="dugmeler is-son">' + (denemede ? '<a class="btn ana" href="#deneme">Tam deneme karnesini gör →</a>' : '') + '<a class="btn' + (denemede ? '' : ' ana') + '" href="#speaking/oda/' + kip + '">Yeniden dene</a><a class="btn" href="#speaking">Speaking odasına dön</a></div></div>';
-      IE.say(IE.el('[data-is-band]', el), sonuc.genel, 1200, 1);
+      var sayac = function () { IE.say(IE.el('[data-is-band]', el), sonuc.genel, 1200, 1); };
+      if (SP && SP.zarf) SP.zarf(IE.el('.ir-kadran', el), sonuc.genel, oncekiBand, sayac); else sayac();
+      if (SP && SP.karaokeKur) SP.karaokeKur(el, cevaplar);
       if (A.girisler) A.girisler(el);
     }
   }
