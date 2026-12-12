@@ -8,7 +8,7 @@ body.lx-tam{overflow-x:clip}
 body.lx-tam .lx-top{position:fixed;left:0;right:0;top:0;gap:14px;padding:14px 22px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;transition:background .3s,padding .3s,box-shadow .3s}
 body.lx-tam .lx-top>*{pointer-events:auto}
 body.lx-tam.lt-kaydi .lx-top{padding:8px 18px;background:rgba(255,253,248,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 0 var(--bordo)}
-body.lx-tam .lx-yer{display:none}
+body.lx-tam .lx-top .lx-yer{display:none}
 body.lx-tam .lx-acadex{min-height:48px;border-radius:16px;border:1px solid var(--cam-k);background:var(--cam);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--cam-g)}
 body.lx-tam .lx-logo{padding:7px 20px 7px 7px;border-radius:20px;border:1px solid var(--cam-k);background:var(--cam);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--cam-g)}
 body.lx-tam .lx-logo i{width:48px;height:48px;border-radius:13px;background:linear-gradient(150deg,#9C3442,#6A1622);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
@@ -125,3 +125,39 @@ body.lx-tam #lx-main.lobi{padding-top:0}
   .lt-kart-m{padding:14px 14px 12px}.lt-kart h3{font-size:17px}.lt-kart p{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){.lt-kat,.lt-kat-l li,.lt-kart,.lt-asagi svg,.lt-kart:hover .lt-kisi{animation:none!important}.lt-kart,.lt-kesfet,.lt-tabela,.lt-asistan{transition:none}}
+
+/* ---------- alt kısım: adliye kanatları ---------- */
+.lt-kanat{position:relative;margin:26px 0 34px!important;padding:0 0 22px;border-radius:26px;background:color-mix(in srgb,var(--kc) 5%,#FFFDF8);border:1px solid color-mix(in srgb,var(--kc) 22%,var(--line));box-shadow:0 22px 44px -34px rgba(40,20,20,.55);overflow:hidden}
+.lt-kb{position:relative;height:clamp(150px,15vw,200px);overflow:hidden;border-bottom:3px solid color-mix(in srgb,var(--kc) 55%,#2A1A12)}
+.lt-kb-s{position:absolute;inset:0;width:100%;height:100%}
+.lt-kb-y{position:absolute;left:20px;top:16px;display:grid;gap:2px;padding:10px 18px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.85);background:rgba(255,252,248,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 26px -16px rgba(40,20,20,.6)}
+.lt-kb-k{font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--kc)}
+.lt-kanat .lt-kb-y>h3{margin:0!important;display:flex;align-items:baseline;gap:10px;font:800 26px/1.1 'Bricolage Grotesque',sans-serif!important;color:var(--ink)}
+.lt-kanat .lt-kb-y>h3 small{font-size:10.5px}
+.lt-kb-n{font:600 12px 'JetBrains Mono',monospace;color:var(--muted)}
+.lt-yuru{animation:lt-yuru var(--t,20s) linear infinite}.lt-yuru.ters{animation-direction:reverse}
+@keyframes lt-yuru{from{transform:translateX(-80px)}to{transform:translateX(1280px)}}
+.lt-lamba{animation:lt-lamba 3.4s ease-in-out infinite}@keyframes lt-lamba{50%{opacity:.55}}
+.lt-sayfa{transform-box:fill-box;transform-origin:0 50%;animation:lt-sayfa 3.2s ease-in-out infinite}@keyframes lt-sayfa{50%{transform:scaleX(-1)}}
+.lt-yelkovan{transform-box:view-box;transform-origin:0 0;animation:so-don 12s linear infinite}
+@keyframes so-don{to{transform:rotate(360deg)}}
+.lt-kalem{transform-box:fill-box;transform-origin:0 100%;animation:lt-kalem .5s ease-in-out infinite alternate}.lt-kalem.k1{animation-delay:-.2s}.lt-kalem.k2{animation-delay:-.35s;animation-duration:.6s}
+@keyframes lt-kalem{to{transform:translate(-8px,2px) rotate(-6deg)}}
+.lt-isin{animation:lt-lamba 6s ease-in-out infinite}
+/* kapılar */
+.lx-kapilar.an .lt-kanat .ek-kg-l{gap:20px;padding:22px 22px 0;grid-auto-rows:auto}
+.lt-kanat .lx-kapi.ek-kk.an-k.lt-kapi{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:7px;padding:16px 16px 14px!important;text-align:center;
+  border:3px solid color-mix(in srgb,var(--c) 55%,#5A3421)!important;border-radius:120px 120px 16px 16px / 64px 64px 16px 16px!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,#FFFDF8),#FFFDF8 58%)!important;
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.75),0 14px 26px -18px rgba(40,20,20,.65)!important;transform-origin:0 50%;transition:transform .35s var(--spring),box-shadow .35s}
+.lt-kanat .lt-kapi::after{content:"";position:absolute;right:13px;top:58%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1C2,#B8892A);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.lt-kanat .lt-kapi .an-il{order:-3;position:relative;right:auto;top:auto;width:118px;height:84px;padding:9px 12px;border-radius:70px 70px 10px 10px / 44px 44px 10px 10px;border:3px solid color-mix(in srgb,var(--c) 45%,#5A3421);background:linear-gradient(#F2F8FB,#D3E6EE);box-shadow:inset 0 2px 8px rgba(0,0,0,.12)}
+.lt-kanat .lt-kapi .ek-hk{position:absolute!important;left:12px;top:12px;width:40px;height:40px;margin:0!important}
+.lt-kanat .lt-kapi>b{order:-2;margin-top:2px;padding:4px 14px!important;border-radius:7px;background:linear-gradient(#F7E5AE,#D6AC4C);color:#3A2410!important;font-size:15px;box-shadow:0 2px 0 #9A7425,inset 0 1px 0 rgba(255,255,255,.65);padding-right:14px!important}
+.lt-kanat .lt-kapi>span:not(.ek-hk):not(.ek-et){margin-top:2px!important;font-size:13px!important;line-height:1.4}
+.lt-kanat .lt-kapi .ek-et.an-et{width:100%;margin-top:auto!important;padding-top:8px!important}
+.lt-kanat .lx-kapi.ek-kk.an-k.lt-kapi:hover{transform:perspective(900px) rotateY(-9deg) translateY(-3px);box-shadow:inset 0 0 0 5px rgba(255,255,255,.75),22px 6px 34px -14px rgba(255,200,90,.85),0 18px 30px -18px rgba(40,20,20,.7)!important}
+.lt-kanat .lx-kapi-yk.lt-kapi{border-color:var(--c)!important}
+@media (max-width:1000px){.lx-kapilar.an .lt-kanat .ek-kg-l{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.lx-kapilar.an .lt-kanat .ek-kg-l{grid-template-columns:1fr;padding:16px 14px 0}.lt-kb-y{left:12px;top:12px;padding:8px 12px}.lt-kanat .lt-kb-y>h3{font-size:21px!important}}
+@media (prefers-reduced-motion:reduce){.lt-yuru,.lt-lamba,.lt-sayfa,.lt-yelkovan,.lt-kalem,.lt-isin,.lt-kanat .yuruyor *{animation:none!important}.lt-yuru{transform:translateX(300px)}.lt-yuru.ters{transform:translateX(980px)}.lt-kanat .lx-kapi.ek-kk.an-k.lt-kapi{transition:none}}

@@ -95,4 +95,38 @@ test('giriş holü tam ekran (lexlab-tam): yalnız holde, kat kartı, üç kart,
   assert.match(css, /\.lt-alt\{left:0;right:0;bottom:calc\(34px \+ 61px\)/, 'telefonda alt gezinme çubuğunun üstünde');
 });
 
+test('alt kısım adliye kanatları + moot court girişi: dosya klasörleri, olgu sekmeleri, rol/mahkeme süzgeci', () => {
+  const tam = read('hukuk/lexlab-tam.js'), tcss = read('hukuk/lexlab-tam.css'), mk = read('hukuk/lexlab-moot2.js'), mcss = read('hukuk/lexlab-moot2.css');
+  assert.ok(PAGE.indexOf('<script src="lexlab-moot2.js"></script>') > PAGE.indexOf('<script src="lexlab-tam.js"></script>'));
+  assert.ok(PAGE.indexOf('href="lexlab-moot2.css"') > 0);
+  assert.match(tam, /ad: 'Kütüphane kanadı'[\s\S]*ad: 'Adliye koridoru'[\s\S]*ad: 'Sınav salonu'/);
+  assert.match(tam, /if \(h3\) \$\('\.lt-kb-y', b\)\.insertBefore\(h3/, 'grup başlığı silinmez, banda taşınır');
+  assert.match(tcss, /body\.lx-tam \.lx-top \.lx-yer\{display:none\}/, 'yalnız üst çubuktaki konum çipi gizlenir (salondaki kişiler de .lx-yer)');
+  assert.doesNotMatch(tcss, /body\.lx-tam \.lx-yer\{/);
+  assert.match(mcss, /svg g\.lx-yer\{display:inline\}/);
+  /* moot girişi vm'de */
+  const V = [
+    { id: 'eski1', ad: 'Gece yarısı bahçede', alan: 'ceza', mahkeme: 'Ağır Ceza Mahkemesi', taraf: 'Sanık müdafii', olay: 'Bahçede bir yabancı', renk: '#7A1F2B' },
+    { id: 'kira-a', aile: 'kira', ad: 'Kira artışı · yazılı sözleşme', alan: 'ozel', mahkeme: 'Sulh Hukuk Mahkemesi', taraf: 'Davacı (kiraya veren) vekili', olay: 'Kira', ek: 'yazılı' },
+    { id: 'kira-b', aile: 'kira', ad: 'Kira artışı · sözlü anlaşma', alan: 'ozel', mahkeme: 'Sulh Hukuk Mahkemesi', taraf: 'Davacı (kiraya veren) vekili', olay: 'Kira', ek: 'sözlü' },
+    { id: 'kira-c', aile: 'kira', ad: 'Kira artışı · ihtar yok', alan: 'ozel', mahkeme: 'Sulh Hukuk Mahkemesi', taraf: 'Davacı (kiraya veren) vekili', olay: 'Kira', ek: 'ihtar' }
+  ];
+  let cagri = null;
+  const sb = { document: {}, LX: { L: {}, K: { moot: { puan: { 'kira-b': 85 } } }, RM: true, $: () => null, $$: () => [], X: (t) => String(t), mootVakalar: () => V, moot: (id) => { cagri = id; } } };
+  sb.window = sb; vm.createContext(sb); vm.runInContext(mk, sb);
+  const M = sb.LX.mootGiris; assert.ok(M);
+  const kl = M.klasorler(V);
+  assert.equal(kl.length, 2, 'üç olgu tek klasör'); assert.equal(kl[1].ad, 'Kira artışı'); assert.equal(kl[1].v.length, 3);
+  assert.equal(M.olguAd(V[2]), 'sözlü anlaşma'); assert.equal(M.olguAd(V[0]), '');
+  assert.equal(M.rolOf('Sanık müdafii'), 'mudafi'); assert.equal(M.rolOf('Şüpheli müdafii'), 'mudafi'); assert.equal(M.rolOf('Davalı (kefil) vekili'), 'davali'); assert.equal(M.rolOf('Katılan vekili'), 'katilan'); assert.equal(M.rolOf('Başvurucu vekili'), 'basvurucu'); assert.equal(M.rolOf('Hasım'), 'diger');
+  M.filtre.rol = 'mudafi'; assert.deepEqual(V.filter(M.uyar).map((v) => v.id), ['eski1']); M.filtre.rol = '';
+  M.filtre.yeni = true; assert.deepEqual(V.filter(M.uyar).map((v) => v.id), ['eski1', 'kira-a', 'kira-c'], 'yalnız savunulmamış'); M.filtre.yeni = false;
+  M.filtre.mahkeme = 'Sulh Hukuk Mahkemesi'; M.filtre.q = 'ihtar'; assert.deepEqual(V.filter(M.uyar).map((v) => v.id), ['kira-c'], 'arama kilit olguda da'); M.filtre.mahkeme = ''; M.filtre.q = '';
+  assert.match(M.damga(85), /data-d="iyi">SAVUNULDU · 85/); assert.match(M.damga(60), /orta/); assert.equal(M.damga(undefined), '');
+  assert.equal(M.kisaMah('Acadex 3. Asliye Ceza Mahkemesi'), '3. Asliye Ceza');
+  sb.LX.moot('kira-a'); assert.equal(cagri, 'kira-a', 'vakalı çağrı duruşmaya gider (çekirdek)');
+  assert.match(mk, /havuz = V\.filter\(function \(v\) \{ return uyar\(v\) && P\[v\.id\] == null && v\.id !== sonCek; \}\);/, 'çekiliş: süzgece uyan, savunulmamış, üst üste aynı değil');
+  assert.match(mcss, /\.mf-cek\.sakin \.mf-deste,\.mf-cek\.sakin \.mf-kapak\{display:none\}/);
+});
+
 summary();
