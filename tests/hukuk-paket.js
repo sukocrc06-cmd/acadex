@@ -65,4 +65,34 @@ test('ürün kuralı: öğretmen/sınıf/ödev özelliği yok', () => {
   assert.doesNotMatch(tum, /öğretmene ilet|ödev ver|sınıf oluştur/i);
 });
 
+test('giriş holü tam ekran (lexlab-tam): yalnız holde, kat kartı, üç kart, gezinme var olan kapılara gider', () => {
+  const sira = ['lexlab-ana.js', 'lexlab-tam.js'].map((f) => PAGE.indexOf('<script src="' + f + '"></script>'));
+  assert.ok(sira[0] > 0 && sira[1] > sira[0], 'tam, ana\'dan sonra yüklenir');
+  assert.ok(PAGE.indexOf('href="lexlab-tam.css"') > PAGE.indexOf('href="lexlab-sehir.css"'));
+  const kod = read('hukuk/lexlab-tam.js'), css = read('hukuk/lexlab-tam.css');
+  const sinif = new Set(); const govde = { classList: { add: (...a) => a.forEach((x) => sinif.add(x)), remove: (...a) => a.forEach((x) => sinif.delete(x)), toggle() {}, contains: (x) => sinif.has(x) } };
+  const KAT = [{ id: 'ceza', no: 1, ad: 'Ceza adliyesi', renk: '#B3262E' }, { id: 'sulh', no: 3, ad: 'Sulh hukuk ve icra', renk: '#B9821F' }, { id: 'istinaf', no: 5, ad: 'Bölge adliye mahkemesi', renk: '#5B3E8E', kilit: 3 }];
+  const sb = { document: { body: govde, querySelector: () => null }, addEventListener() {}, LXKISI: { kisi: () => '<g class="kisi"></g>' } };
+  sb.window = sb;
+  sb.LX = { L: { KAT }, K: { rol: 'stajyer' }, S: { ekran: 'kat' }, $: () => null, $$: () => [], X: (t) => String(t), xpHesap: () => ({ sira: 1 }), ciz() { return 'eski'; } };
+  vm.createContext(sb); vm.runInContext(kod, sb);
+  const T = sb.LX.tamEkran; assert.ok(T, 'G.tamEkran');
+  assert.equal(sb.LX.ciz(), 'eski', 'G.ciz sarılır, eskisi çalışır'); assert.ok(!sinif.has('lx-tam'), 'holde değilken tam ekran yok');
+  const h = T.katHTML();
+  assert.ok(h.indexOf('data-lt-kat="istinaf"') < h.indexOf('data-lt-kat="sulh"') && h.indexOf('data-lt-kat="sulh"') < h.indexOf('data-lt-kat="ceza"'), 'üst kat üstte');
+  assert.match(h, /data-lt-kat="sulh" class="on" aria-current="true"/, 'stajyere önerilen kat: sulh');
+  assert.match(h, /istinaf"[^>]*kilitli"><b>5<\/b><span>Bölge adliye mahkemesi<\/span><i class="lt-kilit"/, 'kilitli kat');
+  sb.LX.K.rol = 'ogrenci'; assert.match(T.katHTML(), /data-lt-kat="ceza" class="on"/); sb.LX.K.rol = null; assert.doesNotMatch(T.katHTML(), /class="on"/);
+  assert.deepEqual(Array.from(T.NAV, (x) => x[1]), ['Ana Sayfa', 'Dersler', 'Sınavlar', 'Analizler', 'Profil']);
+  assert.deepEqual(Array.from(T.KART, (x) => x.t), ['Hukuk Fakültesi Öğrencisi', 'Stajyer Avukat', 'HMGS Merkezi']);
+  /* düğmeler var olan kapıları açar (yeni özellik yok) */
+  for (const s of ['[data-fakulte="katalog"]', '[data-arac="hmgs"]', '[data-ek-kapi="rapor"]', '#lx-kar', '[data-arac="moot"]']) assert.ok(kod.includes("'" + s + "'"), s);
+  assert.match(kod, /stajyer: function \(\) \{ G\.asansor\('sulh'\); \}/);
+  assert.match(kod, /if \(G\.S && G\.S\.ekran === 'lobi'\) kur\(\$\('#lx-main'\)\); else birak\(\);/);
+  assert.match(kod, /svg\.setAttribute\('preserveAspectRatio', 'xMidYMid slice'\)/);
+  assert.match(css, /\.lt-hero \.hl-katp\{display:none\}/, 'SVG kat paneli tam ekranda gizli (HTML kartı var)');
+  assert.match(css, /height:100svh/); assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.lt-kat/);
+  assert.match(css, /\.lt-alt\{left:0;right:0;bottom:calc\(34px \+ 61px\)/, 'telefonda alt gezinme çubuğunun üstünde');
+});
+
 summary();
