@@ -439,6 +439,10 @@ test('yönetim IELTS içerik: eksik/hatalı parça, birleşik Speaking bankası'
   assert.match(T.hataAd(new Error('function ielts_taslak_liste() does not exist')), /20261214_ielts_uretim\.sql/);
   /* denetimden geçmemiş taslağın önizlemesi her cevap biçiminde çizilir (dizi, metin, nesne, boş) */
   const on = T.onizle({ bolum: 'listening', veri: { roller: {}, metinler: [{ no: 1, baslik: 'P', senaryo: [{ k: 'kadin', t: 'Hi' }], gruplar: [{ tip: 'mcq', ilk: 1, son: 3, maddeler: [{ no: 1, soru: 'a' }] }, { tip: 'coklu', nolar: [4, 5] }, { tip: 'bosluk' }] }] }, anahtar: { cevap: { 1: 'B', 2: ['x'], 3: { metin: 'y' }, 4: { set: ['A', 'C'] } }, aciklama: { 1: { s: 'k' } } } });
+  const oz = T.kqOzet([{ bolum: 'reading', durum: 'calisiyor', parca: 3 }, { bolum: 'listening', durum: 'bekliyor', parca: 1 }, { bolum: 'task1', durum: 'bitti', parca: 1 }, { bolum: 'task2', durum: 'elle', parca: 1 }]);
+  assert.equal([oz.toplam, oz.bitti, oz.elle, oz.kalan, oz.kalanAdim].join(), '4,1,1,2,5', 'kalan adım: Reading 1 + Listening 4');
+  assert.match(T.kuyrukHtml({ ayar: { acik: true }, isler: [{ id: 1, sira: 1, bolum: 'task1', tur: 'pasta', konular: ['x'], durum: 'elle', parca: 1, deneme: 3, hata: 'h' }] }), /data-kq-yeniden="1"/);
+  assert.match(T.kuyrukHtml({ yok: 'function ielts_kuyruk_liste() does not exist' }), /20261215_ielts_kuyruk\.sql/);
   assert.match(on, /→ <b>B<\/b>/); assert.match(on, /→ <b>A, C<\/b>/); assert.match(on, /<b>bosluk<\/b> \?/);
   const app = read('js/admin-app.js'), html = read('admin.html');
   assert.match(app, /\{ k: 'ielts', t: 'IELTS içerik' \}/); assert.match(app, /ielts: '<path/);
@@ -666,6 +670,88 @@ test('ielts-uret: Reading (kutu "secenekler" ile, Y/N/NG kısaltması, "A." etik
   S.setT0(Date.now());
   const sp = await S.speaking('hobbies');
   assert.equal(sp.hatalar.length, 0, sp.hatalar.join(' | ')); assert.equal(sp.veri.part2[0].baslik, 'Describe a hobby you started recently');
+});
+
+test('kuyruk SQL: yalnız yönetici yönetir, adımı yalnız service role alır, ilk parti 40 konu dönüşümlü, zamanlayıcı gizli anahtarla', () => {
+  const q = read('supabase/migrations/20261215_ielts_kuyruk.sql');
+  assert.match(q, /grant execute on function public\.ielts_kuyruk_al\(boolean\) to service_role;/);
+  assert.match(q, /revoke all on function public\.ielts_kuyruk_al\(boolean\) from public, anon, authenticated;/);
+  for (const f of ['ielts_kuyruk_liste', 'ielts_kuyruk_ac', 'ielts_kuyruk_ekle', 'ielts_kuyruk_yeniden', 'ielts_kuyruk_sil']) {
+    const g = q.slice(q.indexOf('function public.' + f + '('), q.indexOf('end $$', q.indexOf('function public.' + f + '(')));
+    assert.match(g, /if not public\.ielts_yonetici\(\) then raise exception/, f);
+  }
+  assert.doesNotMatch(q.slice(q.indexOf('function public.ielts_kuyruk_liste'), q.indexOf('end $$', q.indexOf('function public.ielts_kuyruk_liste'))), /'anahtar'/, 'anahtar istemciye dönmez');
+  assert.match(q, /a\.kilit > now\(\) - interval '4 minutes'/); assert.match(q, /where not exists \(select 1 from public\.ielts_kuyruk\)/);
+  const satir = [...q.matchAll(/^\s+\((\d+),\s+'(\w+)',\s+'(\[.*\])',\s+'(\w*)'\)/gm)].map((m) => ({ sira: +m[1], bolum: m[2], konular: JSON.parse(m[3]), tur: m[4] }));
+  assert.equal(satir.length, 27);
+  const say = (b) => satir.filter((x) => x.bolum === b).reduce((a, x) => a + x.konular.filter(Boolean).length, 0);
+  assert.equal([say('reading'), say('listening'), say('task1') + say('task2'), say('speaking')].join(), '10,10,10,10', 'her alandan 10 konu');
+  assert.equal(satir.slice(0, 5).map((x) => x.bolum).join(), 'reading,listening,task1,task2,speaking', 'dönüşümlü');
+  assert.ok(satir.filter((x) => x.bolum === 'reading').every((x) => x.konular.length === 3) && satir.filter((x) => x.bolum === 'listening').every((x) => x.konular.length === 4));
+  const pdfKonu = new Set(['the history of glass making', 'a city cycling scheme', 'hobbies and free time', 'how chocolate is made', 'why people move abroad and whether it is positive']);
+  for (const k of pdfKonu) assert.ok(satir.some((x) => x.konular.includes(k)), k);
+  assert.ok(satir.filter((x) => x.bolum === 'task1').every((x) => ['cizgi', 'sutun', 'pasta', 'tablo', 'surec'].includes(x.tur)));
+  assert.ok(satir.filter((x) => x.bolum === 'task2').every((x) => ['gorus', 'tartisma', 'avantaj', 'sorun', 'ikili'].includes(x.tur)));
+  assert.match(q, /'x-ielts-kuyruk', \(select anahtar from public\.ielts_kuyruk_ayar where id = 1\)/);
+  assert.match(q, /where exists \(select 1 from public\.ielts_kuyruk_ayar where id = 1 and acik\)/);
+  const src = read('supabase/functions/ielts-uret/index.ts');
+  assert.match(src, /zAnahtar !== ay\.anahtar \|\| b\.islem !== 'kuyruk'\) return json\(\{ error: 'yetki yok' \}, 403\)/, 'gizli anahtar yalnız kuyruk adımı yapar');
+  assert.match(src, /kuyrukAdim\(db, uid, !zAnahtar && !!b\.zorla, kacin\)/, 'zamanlayıcı zorlayamaz');
+});
+
+test('kuyruk kararı: geçen ilerler, geçmeyen 3 kez denenir sonra sıradakine geçer, model yoksa bekler', () => {
+  const F = uretModul(null);
+  const k = (o) => ({ bolum: 'reading', parca: 1, deneme: 0, hata: '', ...o });
+  let r = F.kuyrukSonuc(k({}), { hatalar: [] }, 3); assert.equal(r.alan.parca, 2); assert.ok(!r.alan.durum && !r.bekle);
+  r = F.kuyrukSonuc(k({ parca: 3 }), { hatalar: [] }, 3); assert.equal(r.alan.durum, 'bitti');
+  r = F.kuyrukSonuc(k({ parca: 3, hata: 'Passage 2: x' }), { hatalar: [] }, 3); assert.equal(r.alan.durum, 'elle', 'önceki parça sorunluysa sonunda elle');
+  r = F.kuyrukSonuc(k({ parca: 2 }), { hatalar: ['Passage 2: 18 seçenek harfi yok'] }, 3); assert.equal(r.alan.deneme, 1); assert.equal(r.alan.parca, undefined);
+  r = F.kuyrukSonuc(k({ parca: 2, deneme: 2 }), { hatalar: ['Passage 2: 18 seçenek harfi yok'] }, 3); assert.equal(r.alan.parca, 3); assert.match(r.alan.hata, /Passage 2: 18 seçenek/); assert.ok(!r.alan.durum);
+  r = F.kuyrukSonuc(k({ parca: 2, deneme: 1 }), { hata: 'model cevap vermedi (openai/gpt-oss-20b: HTTP 429)' }, 3); assert.ok(r.bekle); assert.equal(Object.keys(r.alan).length, 0, 'deneme sayılmaz'); assert.match(r.mesaj, /HTTP 429/);
+  r = F.kuyrukSonuc({ bolum: 'task2', parca: 1, deneme: 0, hata: '' }, { hatalar: ['girişte tez yok'] }, 1); assert.ok(r.silTaslak); assert.equal(r.alan.deneme, 1);
+  r = F.kuyrukSonuc({ bolum: 'task2', parca: 1, deneme: 2, hata: '' }, { hatalar: ['girişte tez yok'] }, 1); assert.equal(r.alan.durum, 'elle'); assert.ok(!r.silTaslak, 'son denemenin taslağı elle bakmak için kalır');
+  r = F.kuyrukSonuc({ bolum: 'speaking', parca: 1, deneme: 0, hata: '' }, { hatalar: [] }, 1); assert.equal(r.alan.durum, 'bitti');
+});
+
+test('kuyruk adımı uçtan uca (sahte veritabanı + sahte model): taslak açılır, parça konusu saklanır, kilit bırakılır', async () => {
+  const log = [], tablo = { ielts_taslak: [] };
+  const db = (al) => ({
+    rpc: async (ad, a) => { log.push({ rpc: ad, a }); return { data: al } },
+    from: (t) => {
+      const q = { t, op: 'select', filt: [], v: null }, son = async () => {
+        log.push(JSON.parse(JSON.stringify(q)));
+        if (t === 'ielts_icerik') return { data: [] };
+        if (q.op === 'insert') { const row = { id: 'tas-' + (tablo.ielts_taslak.length + 1), hatalar: [], ...q.v }; tablo.ielts_taslak.push(row); return { data: row } }
+        if (t === 'ielts_taslak' && q.op === 'update') { const row = tablo.ielts_taslak.find((r) => r.id === q.filt[0][1]); Object.assign(row, q.v); return { data: row } }
+        if (t === 'ielts_taslak' && q.op === 'select') return { data: tablo.ielts_taslak.find((r) => r.id === q.filt[0][1]) || null };
+        return { data: null };
+      };
+      const api = { select: () => api, insert: (v) => { q.op = 'insert'; q.v = v; return api }, update: (v) => { q.op = 'update'; q.v = v; return api }, delete: () => { q.op = 'delete'; return api },
+        eq: (k, v) => { q.filt.push([k, v]); return api }, in: () => api, maybeSingle: son, single: son, then: (a, b) => son().then(a, b) };
+      return api;
+    }
+  });
+  const sec = (l) => l.map((x, i) => [String.fromCharCode(65 + i), x]);
+  const dolgu = Array.from({ length: 10 }, (_, i) => 'We should also keep a clear record of every conversation we have with people in the town centre, because the lecturer reminded everyone that careful notes make the final analysis much easier, and that small details often matter later when we compare the different groups and write up what we actually found in section ' + i + '.');
+  const CEVAP = { baslik: 'Planning a survey', satirlar: ['So, Ben, have we decided on the topic for the survey?', 'I think commuting habits would work well.', 'The tutor said we need at least sixty responses.', 'Then we should ask both cyclists and drivers.', 'And the report must include a map of the routes.', 'Agreed. Let us start on Monday.'].concat(dolgu).map((t, i) => ({ k: i % 2 ? 'ogr2' : 'ogr1', t })),
+    gruplar: [{ tip: 'coklu', nolar: [1, 2], sayi: 2, soru: 'Which TWO groups?', secenekler: sec(['walkers', 'cyclists', 'pilots', 'drivers', 'sailors']) }, { tip: 'coklu', nolar: [3, 4], sayi: 2, soru: 'Which TWO tasks?', secenekler: sec(['a map', 'a poster', 'a video', 'a speech', 'a report']) },
+      { tip: 'eslestir', ilk: 5, son: 10, secenekler: sec(['Monday', 'sixty', 'tutor', 'survey', 'routes', 'commuting', 'map', 'report']), maddeler: [5, 6, 7, 8, 9, 10].map((no) => ({ no, m: 'item ' + no })) }],
+    cevap: { 1: ['B', 'D'], 2: ['B', 'D'], 3: ['A', 'E'], 4: ['A', 'E'], 5: 'A', 6: 'B', 7: 'C', 8: 'D', 9: 'E', 10: 'F' },
+    kanit: { 1: 'both cyclists and drivers', 2: 'both cyclists and drivers', 3: 'include a map', 4: 'the report must', 5: 'start on Monday', 6: 'at least sixty responses', 7: 'The tutor said', 8: 'topic for the survey', 9: 'map of the routes', 10: 'commuting habits' },
+    aciklama: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => [n, 'a'])) };
+  const kayit = [], F = uretModul(groqSahte([CEVAP], kayit)), mr = Math.random; Math.random = () => 0;
+  try {
+    F.setT0(Date.now());
+    const is = { id: 7, bolum: 'listening', konular: ['a city cycling scheme', 'volunteering at a wildlife centre', 'planning a science fair', 'a history of the bicycle'], parca: 3, deneme: 0, hata: '', taslak_id: null, tur: '' };
+    const sonuc = await F.kuyrukAdim(db({ durum: 'tamam', is }), null, false, []);
+    assert.match(kayit[0].govde.messages[1].content, /Topic: planning a science fair/, 'parçanın kendi konusu');
+    const t = tablo.ielts_taslak[0]; assert.equal(t.veri.konular[3], 'planning a science fair'); assert.match(t.konu, /a city cycling scheme · /);
+    const ku = log.find((x) => x.t === 'ielts_kuyruk' && x.op === 'update'); assert.equal(ku.v.parca, 4); assert.equal(ku.v.taslak_id, 'tas-1'); assert.equal(ku.filt[0][1], 7);
+    const ay = log.find((x) => x.t === 'ielts_kuyruk_ayar'); assert.equal(ay.v.kilit, null); assert.match(ay.v.son_mesaj, /Part 3 hazır/); assert.ok(!ay.v.bekle_kadar);
+    assert.match(sonuc.kuyruk.mesaj, /Part 3 hazır/);
+    /* kapalı/meşgul kuyruk: model çağrılmaz */
+    const n0 = kayit.length; const r2 = await F.kuyrukAdim(db({ durum: 'mesgul' }), null, false, []); assert.equal(r2.kuyruk.durum, 'mesgul'); assert.equal(kayit.length, n0);
+  } finally { Math.random = mr; }
 });
 
 summary();

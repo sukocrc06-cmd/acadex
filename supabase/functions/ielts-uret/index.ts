@@ -741,68 +741,153 @@ Mix the cards like the real test: a person, an object, an event or experience, a
   return { model: r.model, hatalar: r.hatalar, veri: r.veri, baslik: 'Speaking · ' + (konu || 'yeni kartlar').slice(0, 80) }
 }
 
+/* ---------------- parça üretimi (yönetim düğmesi ve kuyruk ortak) ----------------
+   Taslak yoksa açılır; parçanın konusu/kaynağı taslakta saklanır (veri.konular[n], veri.kaynaklar[n]):
+   yeniden üretim aynı konuyu kullanır. Dönen r: { hata } ya da { hatalar, metin, … } (parçanın kendi hataları). */
+async function parcaCalis(db: any, uid: string | null, b: any, kacin: string[]) {
+  const n = Number(b.parca), max = b.bolum === 'reading' ? 3 : 4
+  let t: any = null
+  if (b.taslak_id) { const { data } = await db.from('ielts_taslak').select('*').eq('id', b.taslak_id).maybeSingle(); t = data }
+  if (!t) {
+    const veri = b.bolum === 'reading' ? { sure: 60, soru: 40, metinler: [] } : { soru: 40, roller: ROLLER, metinler: [] }
+    const { data, error } = await db.from('ielts_taslak').insert({ bolum: b.bolum, baslik: (b.bolum === 'reading' ? 'Academic Reading' : 'Listening') + ' · yapay zekâ', konu: String(b.etiket || b.konu || '').slice(0, 300), veri, anahtar: { cevap: {}, kanit: {}, aciklama: {} }, durum: 'uretiliyor', olusturan: uid }).select('*').single()
+    if (error) throw error; t = data
+  }
+  const kacin2 = kacin.concat((t.veri.metinler || []).map((m: any) => m.baslik))
+  const etiket = (b.bolum === 'reading' ? 'Passage ' : 'Part ') + n
+  t.veri.kaynaklar = t.veri.kaynaklar || {}; t.veri.konular = t.veri.konular || {}
+  if (typeof b.kaynak === 'string' && b.kaynak.trim()) t.veri.kaynaklar[n] = b.kaynak.trim().slice(0, 500)
+  if (typeof b.parcaKonu === 'string') t.veri.konular[n] = b.parcaKonu.slice(0, 160)
+  const konu = t.veri.konular[n] != null ? t.veri.konular[n] : (t.konu || String(b.konu || ''))
+  let r: any = null, kay: any = null
+  if (t.veri.kaynaklar[n]) { kay = await kaynakGetir(t.veri.kaynaklar[n]); if (kay.hata) { r = { hata: kay.hata }; kay = null } }
+  if (!r) r = b.bolum === 'reading' ? await readingParca(n, konu, kacin2, kay) : await listeningParca(n, konu, kacin2, kay)
+  const hatalar = (t.hatalar || []).filter((x: string) => !x.startsWith(etiket + ':'))
+  if (r.hata) hatalar.push(etiket + ': ' + r.hata)
+  else {
+    hatalar.push(...r.hatalar)
+    t.veri.metinler = (t.veri.metinler || []).filter((m: any) => m.no !== n).concat([r.metin]).sort((x: any, y: any) => x.no - y.no)
+    const an = t.anahtar || { cevap: {}, kanit: {}, aciklama: {} }
+    const pl = (b.bolum === 'reading' ? R_PLAN : L_PLAN)[n - 1]
+    for (let q = pl.ilk; q <= pl.son; q++) { delete an.cevap[q]; delete an.kanit[q]; delete an.aciklama[q] }
+    Object.assign(an.cevap, r.cevap); Object.assign(an.kanit, r.kanit); Object.assign(an.aciklama, r.aciklama)
+    t.anahtar = an
+  }
+  const tamam = (t.veri.metinler || []).length === max
+  const durum = !tamam ? 'uretiliyor' : hatalar.length ? 'hatali' : 'hazir'
+  const baslik = tamam ? (b.bolum === 'reading' ? 'Academic Reading · ' : 'Listening · ') + t.veri.metinler.map((m: any) => m.baslik).join(' / ').slice(0, 120) : t.baslik
+  const { data, error } = await db.from('ielts_taslak').update({ veri: t.veri, anahtar: t.anahtar, hatalar, durum, baslik, model: r.model || t.model, updated_at: new Date().toISOString() }).eq('id', t.id).select('*').single()
+  if (error) throw error
+  console.log(`ielts-uret parca ${b.bolum} ${n}: ${r.hata ? 'HATA' : 'ok'} ${hatalar.length} hata, model ${r.model || '-'}`)
+  return { taslak: data, r }
+}
+async function tekCalis(bolum: string, tur: string, konu: string) {
+  return bolum === 'task1' ? await task1(tur, konu) : bolum === 'task2' ? await task2(tur, konu) : await speaking(konu)
+}
+
+/* ---------------- KUYRUK ----------------
+   kuyrukSonuc saf karar: işin yeni alanları, kuyruğun bekleyip beklemeyeceği, başarısız tek taslağın silinip
+   silinmeyeceği. Kural: parça/taslak denetimden geçerse ilerle; geçmezse aynı adımı en çok KUYRUK_DENEME kez dene,
+   sonra hatayı not edip sıradakine geç (Reading/Listening'de sonraki parça; sonunda "elle"). Model hiç cevap
+   vermezse (kota, ağ, süre) deneme sayılmaz, kuyruk KUYRUK_BEKLE dk bekler. */
+const KUYRUK_DENEME = 3, KUYRUK_BEKLE = 10
+function kuyrukSonuc(k: any, r: any, max: number): { alan: any, bekle: boolean, silTaslak: boolean, mesaj: string } {
+  const ad = k.bolum === 'reading' ? 'Passage ' + k.parca : k.bolum === 'listening' ? 'Part ' + k.parca : k.bolum
+  const sorun: string[] = r.hata ? [r.hata] : r.hatalar || []
+  if (r.hata && /model cevap vermedi|süre doldu/.test(r.hata)) return { alan: {}, bekle: true, silTaslak: false, mesaj: ad + ': model cevap vermedi, ' + KUYRUK_BEKLE + ' dk sonra yeniden (' + r.hata.replace(/^.*?\(/, '').replace(/\)$/, '') + ')' }
+  if (max > 1) {
+    if (!sorun.length) {
+      const son = k.parca >= max
+      return { alan: { parca: k.parca + 1, deneme: 0, ...(son ? { durum: k.hata ? 'elle' : 'bitti' } : {}) }, bekle: false, silTaslak: false, mesaj: ad + ' hazır' + (son ? ' · deneme tamam' : '') }
+    }
+    const d = k.deneme + 1
+    if (d < KUYRUK_DENEME) return { alan: { deneme: d }, bekle: false, silTaslak: false, mesaj: ad + ': denetimden geçmedi, yeniden denenecek (' + d + '/' + KUYRUK_DENEME + ')' }
+    const not = (k.hata ? k.hata + ' · ' : '') + ad + ': ' + sorun.slice(0, 2).join('; ')
+    const son = k.parca >= max
+    return { alan: { parca: k.parca + 1, deneme: 0, hata: not.slice(0, 900), ...(son ? { durum: 'elle' } : {}) }, bekle: false, silTaslak: false, mesaj: ad + ': ' + KUYRUK_DENEME + ' denemede geçmedi, elle bakılacak; sıradakine geçildi' }
+  }
+  if (!sorun.length) return { alan: { durum: 'bitti', deneme: 0, hata: '' }, bekle: false, silTaslak: false, mesaj: ad + ' hazır' }
+  const d = k.deneme + 1
+  if (d < KUYRUK_DENEME) return { alan: { deneme: d }, bekle: false, silTaslak: true, mesaj: ad + ': denetimden geçmedi, yeniden denenecek (' + d + '/' + KUYRUK_DENEME + ')' }
+  return { alan: { durum: 'elle', deneme: d, hata: sorun.slice(0, 3).join('; ').slice(0, 900) }, bekle: false, silTaslak: false, mesaj: ad + ': ' + KUYRUK_DENEME + ' denemede geçmedi, elle bakılacak' }
+}
+async function kuyrukAdim(db: any, uid: string | null, zorla: boolean, kacin: string[]) {
+  const { data: al, error } = await db.rpc('ielts_kuyruk_al', { p_zorla: zorla })
+  if (error) throw error
+  if (!al || al.durum !== 'tamam') return { kuyruk: al }
+  const k = al.is, max = k.bolum === 'reading' ? 3 : k.bolum === 'listening' ? 4 : 1
+  let karar: any = { alan: {}, bekle: true, silTaslak: false, mesaj: 'beklenmeyen hata' }, taslakId = k.taslak_id
+  try {
+    if (max > 1) {
+      const konular = Array.isArray(k.konular) ? k.konular : []
+      const etiket = konular.filter(Boolean).join(' · ') || 'serbest konu'
+      const { taslak, r } = await parcaCalis(db, uid, { bolum: k.bolum, parca: k.parca, taslak_id: k.taslak_id, parcaKonu: String(konular[k.parca - 1] || ''), konu: '', etiket }, kacin)
+      taslakId = taslak.id
+      karar = kuyrukSonuc(k, r, max)
+    } else {
+      const r: any = await tekCalis(k.bolum, k.tur, String((k.konular || [])[0] || ''))
+      if (!r.hata) {
+        const { data, error: e2 } = await db.from('ielts_taslak').insert({ bolum: k.bolum, baslik: r.baslik, konu: String((k.konular || [])[0] || ''), veri: r.veri, anahtar: null, durum: r.hatalar.length ? 'hatali' : 'hazir', hatalar: r.hatalar, model: r.model, olusturan: uid }).select('id').single()
+        if (e2) throw e2
+        taslakId = data.id
+      }
+      karar = kuyrukSonuc(k, r, 1)
+      if (karar.silTaslak && taslakId) { await db.from('ielts_taslak').delete().eq('id', taslakId); taslakId = null }
+    }
+  } catch (e) {
+    console.error('ielts-uret kuyruk hata', e)
+    karar = { alan: {}, bekle: true, silTaslak: false, mesaj: 'sunucu hatası, ' + KUYRUK_BEKLE + ' dk sonra yeniden' }
+  } finally {
+    const simdi = new Date()
+    await db.from('ielts_kuyruk').update({ durum: 'calisiyor', ...karar.alan, taslak_id: taslakId, updated_at: simdi.toISOString() }).eq('id', k.id)
+    await db.from('ielts_kuyruk_ayar').update({ kilit: null, son_adim: simdi.toISOString(), son_mesaj: karar.mesaj.slice(0, 300), ...(karar.bekle ? { bekle_kadar: new Date(simdi.getTime() + KUYRUK_BEKLE * 60000).toISOString() } : {}) }).eq('id', 1)
+  }
+  console.log(`ielts-uret kuyruk #${k.id} ${k.bolum}: ${karar.mesaj}`)
+  return { kuyruk: { durum: 'adim', is: k.id, mesaj: karar.mesaj } }
+}
+
 /* ---------------- sunucu ---------------- */
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   T0 = Date.now(); SON_HATA = ''
   try {
-    const auth = req.headers.get('Authorization') || ''
-    const kul = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', { global: { headers: { Authorization: auth } } })
-    const { data: u } = await kul.auth.getUser()
-    if (!u?.user) return json({ error: 'oturum yok' }, 401)
     const db = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
-    const { data: pr } = await db.from('profiles').select('is_admin').eq('id', u.user.id).maybeSingle()
-    if (!pr?.is_admin) return json({ error: 'yetki yok' }, 403)
+    const b = await req.json().catch(() => ({}))
+    let uid: string | null = null
+    /* zamanlayıcı: veritabanındaki gizli anahtarla (pg_cron → pg_net); yalnız kuyruk adımı yapabilir */
+    const zAnahtar = req.headers.get('x-ielts-kuyruk')
+    if (zAnahtar) {
+      const { data: ay } = await db.from('ielts_kuyruk_ayar').select('anahtar').eq('id', 1).maybeSingle()
+      if (!ay || !ay.anahtar || ay.anahtar.length < 32 || zAnahtar !== ay.anahtar || b.islem !== 'kuyruk') return json({ error: 'yetki yok' }, 403)
+    } else {
+      const auth = req.headers.get('Authorization') || ''
+      const kul = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', { global: { headers: { Authorization: auth } } })
+      const { data: u } = await kul.auth.getUser()
+      if (!u?.user) return json({ error: 'oturum yok' }, 401)
+      const { data: pr } = await db.from('profiles').select('is_admin').eq('id', u.user.id).maybeSingle()
+      if (!pr?.is_admin) return json({ error: 'yetki yok' }, 403)
+      uid = u.user.id
+    }
     if (!Deno.env.get('GROQ_API_KEY') && !Deno.env.get('GEMINI_API_KEY')) return json({ error: 'GROQ_API_KEY ya da GEMINI_API_KEY tanımlı değil' }, 500)
 
-    const b = await req.json().catch(() => ({}))
     const konu = String(b.konu || '').slice(0, 160)
     const { data: mevcut } = await db.from('ielts_icerik').select('bolum,baslik,veri').in('bolum', ['reading', 'listening'])
-    const kacin = (mevcut || []).flatMap((r: any) => (r.veri?.metinler || []).map((m: any) => m.baslik)).slice(0, 40)
+    const kacin = (mevcut || []).flatMap((r: any) => (r.veri?.metinler || []).map((m: any) => m.baslik)).slice(0, 60)
+
+    /* kuyruk adımı: zamanlayıcıdan ya da yöneticinin "şimdi bir adım" düğmesinden (zorla: açık/bekleme yok sayılır) */
+    if (b.islem === 'kuyruk') return json(await kuyrukAdim(db, uid, !zAnahtar && !!b.zorla, kacin))
 
     if (b.islem === 'parca' && (b.bolum === 'reading' || b.bolum === 'listening')) {
       const n = Number(b.parca), max = b.bolum === 'reading' ? 3 : 4
       if (!(n >= 1 && n <= max)) return json({ error: 'parça numarası geçersiz' }, 400)
-      let t: any = null
-      if (b.taslak_id) { const { data } = await db.from('ielts_taslak').select('*').eq('id', b.taslak_id).maybeSingle(); t = data }
-      if (!t) {
-        const veri = b.bolum === 'reading' ? { sure: 60, soru: 40, metinler: [] } : { soru: 40, roller: ROLLER, metinler: [] }
-        const { data, error } = await db.from('ielts_taslak').insert({ bolum: b.bolum, baslik: (b.bolum === 'reading' ? 'Academic Reading' : 'Listening') + ' · yapay zekâ', konu, veri, anahtar: { cevap: {}, kanit: {}, aciklama: {} }, durum: 'uretiliyor', olusturan: u.user.id }).select('*').single()
-        if (error) throw error; t = data
-      }
-      const kacin2 = kacin.concat((t.veri.metinler || []).map((m: any) => m.baslik))
-      const etiket = (b.bolum === 'reading' ? 'Passage ' : 'Part ') + n
-      /* kaynak: istekte verilen ya da bu parça için taslakta saklanan (yeniden üretimde aynı kaynak) */
-      t.veri.kaynaklar = t.veri.kaynaklar || {}
-      if (typeof b.kaynak === 'string' && b.kaynak.trim()) t.veri.kaynaklar[n] = b.kaynak.trim().slice(0, 500)
-      let r: any = null, kay: any = null
-      if (t.veri.kaynaklar[n]) { kay = await kaynakGetir(t.veri.kaynaklar[n]); if (kay.hata) { r = { hata: kay.hata }; kay = null } }
-      if (!r) r = b.bolum === 'reading' ? await readingParca(n, t.konu || konu, kacin2, kay) : await listeningParca(n, t.konu || konu, kacin2, kay)
-      const hatalar = (t.hatalar || []).filter((x: string) => !x.startsWith(etiket + ':'))
-      if (r.hata) hatalar.push(etiket + ': ' + r.hata)
-      else {
-        hatalar.push(...r.hatalar)
-        const metinler = (t.veri.metinler || []).filter((m: any) => m.no !== n).concat([r.metin]).sort((x: any, y: any) => x.no - y.no)
-        t.veri.metinler = metinler
-        const an = t.anahtar || { cevap: {}, kanit: {}, aciklama: {} }
-        const pl = (b.bolum === 'reading' ? R_PLAN : L_PLAN)[n - 1]
-        for (let q = pl.ilk; q <= pl.son; q++) { delete an.cevap[q]; delete an.kanit[q]; delete an.aciklama[q] }
-        Object.assign(an.cevap, r.cevap); Object.assign(an.kanit, r.kanit); Object.assign(an.aciklama, r.aciklama)
-        t.anahtar = an
-      }
-      const tamam = (t.veri.metinler || []).length === max
-      const durum = !tamam ? 'uretiliyor' : hatalar.length ? 'hatali' : 'hazir'
-      const baslik = tamam ? (b.bolum === 'reading' ? 'Academic Reading · ' : 'Listening · ') + t.veri.metinler.map((m: any) => m.baslik).join(' / ').slice(0, 120) : t.baslik
-      const { data, error } = await db.from('ielts_taslak').update({ veri: t.veri, anahtar: t.anahtar, hatalar, durum, baslik, model: r.model || t.model, updated_at: new Date().toISOString() }).eq('id', t.id).select('*').single()
-      if (error) throw error
-      console.log(`ielts-uret parca ${b.bolum} ${n}: ${r.hata ? 'HATA' : 'ok'} ${hatalar.length} hata, model ${r.model || '-'}`)
-      return json({ taslak: data })
+      const { taslak } = await parcaCalis(db, uid, { ...b, konu }, kacin)
+      return json({ taslak })
     }
 
     if (b.islem === 'tek' && ['task1', 'task2', 'speaking'].includes(b.bolum)) {
-      const r: any = b.bolum === 'task1' ? await task1(String(b.tur || ''), konu) : b.bolum === 'task2' ? await task2(String(b.tur || ''), konu) : await speaking(konu)
+      const r: any = await tekCalis(b.bolum, String(b.tur || ''), konu)
       if (r.hata) return json({ error: r.hata }, 502)
-      const { data, error } = await db.from('ielts_taslak').insert({ bolum: b.bolum, baslik: r.baslik, konu, veri: r.veri, anahtar: null, durum: r.hatalar.length ? 'hatali' : 'hazir', hatalar: r.hatalar, model: r.model, olusturan: u.user.id }).select('*').single()
+      const { data, error } = await db.from('ielts_taslak').insert({ bolum: b.bolum, baslik: r.baslik, konu, veri: r.veri, anahtar: null, durum: r.hatalar.length ? 'hatali' : 'hazir', hatalar: r.hatalar, model: r.model, olusturan: uid }).select('*').single()
       if (error) throw error
       console.log(`ielts-uret tek ${b.bolum}: ${r.hatalar.length} hata, model ${r.model}`)
       return json({ taslak: data })
