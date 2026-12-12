@@ -50,8 +50,6 @@
     var a = await sb.rpc('ielts_taslak_liste'); if (a.error) throw a.error;
     var b = await sb.rpc('ielts_icerik_yonet'); if (b.error) throw b.error;
     Z.taslak = a.data || []; Z.yayin = b.data || [];
-    var c = await sb.rpc('ielts_kuyruk_liste');   /* 20261215 çalıştırılmadıysa kuyruk kartı kurulum notu gösterir */
-    Z.kuyruk = c.error ? { yok: errMsg(c.error) } : c.data;
   };
   var sesDurum = async function () {
     var l = Z.yayin.filter(function (r) { return r.bolum === 'listening'; });
@@ -102,49 +100,6 @@
     return (v.part2 || []).map(function (c) { return '<p><b>' + X(c.baslik) + '</b> · ' + X(c.madde.join(' / ')) + '</p>'; }).join('') + (v.part1 || []).map(function (p) { return '<p class="sub">' + X(p.konu) + ': ' + X(p.sorular.join(' ')) + '</p>'; }).join('');
   };
 
-  /* ---------- üretim kuyruğu (20261215_ielts_kuyruk.sql; zamanlayıcı 2 dk'da bir tek adım) ---------- */
-  var KQ_DURUM = { bekliyor: ['sırada', ''], calisiyor: ['sürüyor', 'mavi'], bitti: ['taslak hazır', 'yesil'], elle: ['elle bakılmalı', 'kirmizi'] };
-  var kqMax = function (b) { return b === 'reading' ? 3 : b === 'listening' ? 4 : 1; };
-  var kqOzet = function (isler) {
-    var o = { toplam: isler.length, bitti: 0, elle: 0, kalan: 0, adim: 0, kalanAdim: 0 };
-    isler.forEach(function (k) {
-      var mx = kqMax(k.bolum); o.adim += mx;
-      if (k.durum === 'bitti') o.bitti++; else if (k.durum === 'elle') o.elle++; else { o.kalan++; o.kalanAdim += Math.max(0, mx - (mx > 1 ? k.parca - 1 : 0)); }
-    });
-    return o;
-  };
-  var kqKonu = function (k) {
-    var l = (k.konular || []), ad = k.bolum === 'reading' ? 'P' : 'Part ';
-    if (kqMax(k.bolum) === 1) return X(l[0] || 'serbest');
-    return l.map(function (x, i) { return '<span class="kq-p' + (k.durum !== 'bitti' && i + 1 === k.parca ? ' kq-simdi' : i + 1 < k.parca ? ' kq-tamam' : '') + '">' + X(ad + (i + 1)) + ': ' + X(x || 'serbest') + '</span>'; }).join('');
-  };
-  var kuyrukHtml = function () {
-    var q = Z.kuyruk;
-    if (!q) return '';
-    if (q.yok) return '<div class="card"><h2>Üretim kuyruğu</h2><p class="sub">Kurulmadı: Supabase SQL Editor\'de <code>20261215_ielts_kuyruk.sql</code> çalıştır. (' + X(q.yok) + ')</p></div>';
-    var ay = q.ayar || {}, o = kqOzet(q.isler || []), yuzde = o.toplam ? Math.round(100 * (o.bitti + o.elle) / o.toplam) : 0;
-    var bekle = ay.bekle_kadar && new Date(ay.bekle_kadar) > new Date() ? ' · ' + new Date(ay.bekle_kadar).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '\'e kadar bekliyor' : '';
-    return '<div class="card" id="kq"><div class="ai-ust" style="justify-content:space-between"><h2 style="margin:0">Üretim kuyruğu</h2><span class="ai-d ' + (ay.acik ? 'yesil' : '') + '">' + (ay.acik ? 'çalışıyor' : 'duraklatıldı') + '</span></div>' +
-      '<p class="sub">Sunucu 2 dakikada bir sıradaki adımı üretir (panel kapalıyken de). Sonuç taslaktır: aşağıda okuyup yayınlarsın. Denetimden geçmeyen adım 3 kez denenir, sonra "elle bakılmalı" olur ve sıradakine geçilir; kota dolarsa 10 dk bekler.</p>' +
-      '<div class="kq-bar" role="progressbar" aria-valuenow="' + yuzde + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + yuzde + '%"></i></div>' +
-      '<p class="kq-durum"><b>' + o.bitti + '/' + o.toplam + '</b> iş hazır · ' + o.elle + ' elle bakılmalı · ' + o.kalan + ' sırada (~' + o.kalanAdim + ' adım ≈ ' + Math.ceil(o.kalanAdim * 2.5) + ' dk)' + X(bekle) + '<br><span class="sub">Son: ' + X(ay.son_mesaj || '—') + (ay.son_adim ? ' · ' + X(A.AGO ? A.AGO(ay.son_adim) : ay.son_adim) : '') + '</span></p>' +
-      '<div class="tools"><button type="button" class="btn ' + (ay.acik ? 'ghost' : 'blue') + ' sm" data-kq-ac="' + (ay.acik ? '0' : '1') + '">' + (ay.acik ? 'duraklat' : 'başlat') + '</button>' +
-        '<button type="button" class="btn ghost sm" data-kq-adim>şimdi bir adım</button></div>' +
-      '<details class="kq-liste"' + (Z.kqAcik ? ' open' : '') + '><summary>İşler (' + o.toplam + ')</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Bölüm</th><th>Konu</th><th>Durum</th><th></th></tr></thead><tbody>' +
-        (q.isler || []).map(function (k) {
-          var d = KQ_DURUM[k.durum] || [k.durum, ''], mx = kqMax(k.bolum);
-          var ilerle = mx > 1 && k.durum !== 'bitti' && k.durum !== 'elle' ? ' · ' + Math.min(k.parca - 1, mx) + '/' + mx : '';
-          return '<tr><td>' + k.sira + '</td><td>' + X((BOLUM[k.bolum] || {}).ad ? BOLUM[k.bolum].ad.split(' (')[0] : k.bolum) + (k.tur ? ' <span class="sub">' + X(((BOLUM[k.bolum] && BOLUM[k.bolum].tur || []).find(function (x) { return x[0] === k.tur; }) || [0, k.tur])[1]) + '</span>' : '') + '</td><td class="kq-konu">' + kqKonu(k) +
-            (k.hata ? '<div class="ai-hata">' + X(k.hata) + '</div>' : '') + (k.deneme ? '<div class="sub">deneme ' + k.deneme + '/3</div>' : '') + '</td><td><span class="ai-d ' + d[1] + '">' + X(d[0] + ilerle) + '</span></td><td><div class="tools" style="flex-wrap:nowrap">' +
-            (k.taslak_id ? '<button type="button" class="btn ghost sm" data-kq-taslak="' + X(k.taslak_id) + '">taslak</button>' : '') +
-            (k.durum === 'elle' ? '<button type="button" class="btn sm" data-kq-yeniden="' + k.id + '">yeniden dene</button>' : '') +
-            (k.durum !== 'calisiyor' ? '<button type="button" class="btn ghost sm" data-kq-sil="' + k.id + '">çıkar</button>' : '') + '</div></td></tr>';
-        }).join('') + '</tbody></table></div>' +
-        '<form id="kq-form" class="tools" novalidate style="margin-top:10px"><label class="fld">Bölüm<select class="in" id="kq-b">' + Object.keys(BOLUM).map(function (k) { return '<option value="' + k + '">' + X(BOLUM[k].ad.split(' (')[0]) + '</option>'; }).join('') + '</select></label>' +
-        '<label class="fld" id="kq-tur-k" hidden>Tür<select class="in" id="kq-tur"></select></label>' +
-        '<label class="fld grow">Konu(lar) · Reading 3, Listening 4 satır; boş satır = serbest<textarea class="in" id="kq-konu" rows="3" maxlength="700"></textarea></label>' +
-        '<button type="submit" class="btn sm">kuyruğa ekle</button></form></details></div>';
-  };
   var taslakHtml = function (t) {
     var d = DURUM[t.durum] || [t.durum, ''], eksik = eksikParcalar(t), b = BOLUM[t.bolum] || { ad: t.bolum };
     return '<div class="ai-t" data-t="' + X(t.id) + '"><div class="ai-ust"><span class="ai-d ' + d[1] + '">' + X(d[0]) + '</span><b>' + X(t.baslik) + '</b><span class="sub">' + X(b.ad) + (t.konu ? ' · konu: ' + X(t.konu) : '') + ' · ' + X(t.model || '—') + ' · ' + X(A.AGO ? A.AGO(t.created_at) : t.created_at) + '</span></div>' +
@@ -208,35 +163,6 @@
         catch (er) { toast(hataAd(er), true); }
         return;
       }
-      if ((b = e.target.closest('[data-kq-ac]'))) {
-        try { var r4 = await sb.rpc('ielts_kuyruk_ac', { p_acik: b.getAttribute('data-kq-ac') === '1' }); if (r4.error) throw r4.error; await yukle(); ciz(m); }
-        catch (er) { toast(hataAd(er), true); }
-        return;
-      }
-      if ((b = e.target.closest('[data-kq-adim]'))) {
-        if (Z.calisiyor) return; Z.calisiyor = true; b.disabled = true; prog('Kuyruktan bir adım üretiliyor… (20–90 sn)');
-        try { var r5 = await sb.functions.invoke('ielts-uret', { body: { islem: 'kuyruk', zorla: true } }); if (r5.error) throw r5.error; var kq = (r5.data || {}).kuyruk || {};
-          toast(kq.mesaj || ({ mesgul: 'Şu an başka bir adım çalışıyor.', bos: 'Kuyrukta iş kalmadı.' })[kq.durum] || 'Tamam.'); }
-        catch (er) { toast(hataAd(er), true); }
-        Z.calisiyor = false; prog(''); await yukle().catch(function () {}); ciz(m);
-        return;
-      }
-      if ((b = e.target.closest('[data-kq-yeniden]'))) {
-        try { var r6 = await sb.rpc('ielts_kuyruk_yeniden', { p_id: +b.getAttribute('data-kq-yeniden') }); if (r6.error) throw r6.error; await yukle(); ciz(m); }
-        catch (er) { toast(hataAd(er), true); }
-        return;
-      }
-      if ((b = e.target.closest('[data-kq-sil]'))) {
-        if (!A.confirmBox('Bu iş kuyruktan çıkarılsın mı? (Oluşmuş taslak silinmez.)')) return;
-        try { var r7 = await sb.rpc('ielts_kuyruk_sil', { p_id: +b.getAttribute('data-kq-sil') }); if (r7.error) throw r7.error; await yukle(); ciz(m); }
-        catch (er) { toast(hataAd(er), true); }
-        return;
-      }
-      if ((b = e.target.closest('[data-kq-taslak]'))) {
-        var tid2 = b.getAttribute('data-kq-taslak'); Z.acik[tid2] = true; ciz(m);
-        var el = m.querySelector('[data-t="' + tid2 + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else toast('Taslak listede yok (yayınlanmış ya da silinmiş olabilir).');
-        return;
-      }
       if ((b = e.target.closest('[data-ai-hepsi]'))) {
         var hazir = Z.taslak.filter(function (t) { return t.durum === 'hazir'; });
         if (!hazir.length || !A.confirmBox(hazir.length + ' hazır taslak yayınlansın mı? IELTS paketi olan bütün öğrenciler görür.')) return;
@@ -257,9 +183,8 @@
   var ciz = function (m) {
     var say = {}; Z.yayin.forEach(function (r) { if (r.aktif) say[r.bolum] = (say[r.bolum] || 0) + 1; });
     m.innerHTML =
-      '<style>.ai-t{border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:12px;margin:10px 0}.ai-ust{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.ai-d{font-size:12px;padding:2px 8px;border-radius:99px;background:#eef}.ai-d.yesil{background:#e3f6e8;color:#126b34}.ai-d.kirmizi{background:#fde7e7;color:#a12020}.ai-hata{margin:8px 0;color:#a12020;font-size:13px}.ai-on{margin-top:10px;max-height:520px;overflow:auto;font-size:14px;line-height:1.5}.ai-m summary{cursor:pointer;font-weight:600;margin:6px 0}.ai-metin{background:#fafafa;padding:8px 12px;border-radius:8px}.ai-soru li{margin:4px 0}.ai-prog{font-size:14px;margin-top:8px}.kq-bar{height:8px;border-radius:99px;background:#eee;overflow:hidden;margin:8px 0}.kq-bar i{display:block;height:100%;background:#2b7a4b}.kq-durum{margin:6px 0 10px}.kq-konu span{display:block;font-size:13px}.kq-konu .kq-tamam{color:#2b7a4b}.kq-konu .kq-simdi{font-weight:600}.kq-liste summary{cursor:pointer;font-weight:600;margin-top:8px}</style>' +
+      '<style>.ai-t{border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:12px;margin:10px 0}.ai-ust{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.ai-d{font-size:12px;padding:2px 8px;border-radius:99px;background:#eef}.ai-d.yesil{background:#e3f6e8;color:#126b34}.ai-d.kirmizi{background:#fde7e7;color:#a12020}.ai-hata{margin:8px 0;color:#a12020;font-size:13px}.ai-on{margin-top:10px;max-height:520px;overflow:auto;font-size:14px;line-height:1.5}.ai-m summary{cursor:pointer;font-weight:600;margin:6px 0}.ai-metin{background:#fafafa;padding:8px 12px;border-radius:8px}.ai-soru li{margin:4px 0}.ai-prog{font-size:14px;margin-top:8px}</style>' +
       '<div class="kpis">' + ['reading', 'listening', 'task1', 'task2', 'speaking'].map(function (k) { return '<div class="kpi"><div class="k" lang="en">' + X(BOLUM[k].ad.split(' (')[0]) + '</div><div class="v">' + (say[k] || 0) + '</div><div class="s">yayında</div></div>'; }).join('') + '</div>' +
-      kuyrukHtml() +
       '<div class="card"><h2>Yeni içerik üret</h2><p class="sub">Yapay zekâ özgün bir taslak yazar (kitaplardan metin alınmaz, veriler kurgusal). Taslak denetimden geçerse "yayına hazır" olur; sen okuyup yayınlayınca IELTS paketi olan herkese açılır. Tam Reading 3, Listening 4 ayrı çağrıdır (her biri ~20–60 sn).</p>' +
         '<form id="ai-form" class="tools" novalidate><label class="fld">Bölüm<select class="in" id="ai-b">' + Object.keys(BOLUM).map(function (k) { return '<option value="' + k + '">' + X(BOLUM[k].ad) + '</option>'; }).join('') + '</select></label>' +
         '<label class="fld" id="ai-tur-k" hidden>Tür<select class="in" id="ai-tur"></select></label>' +
@@ -290,20 +215,6 @@
         await IS.bitir(t);
       } catch (er) { toast(hataAd(er), true); IS.prog(''); Z.calisiyor = false; btn.disabled = false; await yukle().catch(function () {}); }
     });
-    var kf = $('#kq-form', m);
-    if (kf) {
-      var kqTur = function () { var bb = BOLUM[$('#kq-b', m).value], kk = $('#kq-tur-k', m); kk.hidden = !bb.tur; if (bb.tur) $('#kq-tur', m).innerHTML = bb.tur.filter(function (x) { return x[0]; }).map(function (x) { return '<option value="' + x[0] + '">' + X(x[1]) + '</option>'; }).join(''); };
-      $('#kq-b', m).addEventListener('change', kqTur); kqTur();
-      $('.kq-liste', m).addEventListener('toggle', function (e) { Z.kqAcik = e.target.open; });
-      kf.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        var bolum = $('#kq-b', m).value, mx = kqMax(bolum), l = $('#kq-konu', m).value.split(/\r?\n/).map(function (x) { return x.trim(); });
-        l = mx === 1 ? [l.filter(Boolean)[0] || ''] : l.slice(0, mx); while (l.length < mx) l.push('');
-        try { var r = await sb.rpc('ielts_kuyruk_ekle', { p_bolum: bolum, p_konular: l, p_tur: BOLUM[bolum].tur ? $('#kq-tur', m).value : '' }); if (r.error) throw r.error; toast('Kuyruğa eklendi.'); Z.kqAcik = true; await yukle(); ciz(m); }
-        catch (er) { toast(hataAd(er), true); }
-      });
-    }
-
   };
 
   A.VIEWS.ielts = async function (m) {
@@ -316,13 +227,6 @@
     m.innerHTML = '<div data-ai-kok></div>'; var k = m.firstChild;
     IS = bagla(k); ciz(k);
     sesDurum().then(function () { if (k.isConnected && !Z.calisiyor) ciz(k); });
-    /* kuyruk açıkken 30 sn'de bir tazele (yazı yazılırken ve üretim sürerken dokunmaz; sayfadan çıkınca durur) */
-    var zam = setInterval(async function () {
-      if (!k.isConnected) { clearInterval(zam); return; }
-      if (Z.calisiyor || !Z.kuyruk || !Z.kuyruk.ayar || !Z.kuyruk.ayar.acik) return;
-      var odak = document.activeElement; if (odak && k.contains(odak) && /INPUT|TEXTAREA|SELECT/.test(odak.tagName)) return;
-      try { await yukle(); if (k.isConnected) ciz(k); } catch (e) { /* sonraki tur */ }
-    }, 30000);
   };
-  window.AXIELTS_ADMIN_TEST = { kqOzet: kqOzet, kuyrukHtml: function (q) { Z.kuyruk = q; return kuyrukHtml(); }, eksikParcalar: eksikParcalar, BOLUM: BOLUM, hataAd: hataAd, onizle: onizle, KAYNAK_ALAN: KAYNAK_ALAN, kaynakSatir: kaynakSatir };
+  window.AXIELTS_ADMIN_TEST = { eksikParcalar: eksikParcalar, BOLUM: BOLUM, hataAd: hataAd, onizle: onizle, KAYNAK_ALAN: KAYNAK_ALAN, kaynakSatir: kaynakSatir };
 })();

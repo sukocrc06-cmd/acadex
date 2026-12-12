@@ -253,10 +253,71 @@ function grupDuzelt(g: any, sira: { n: number }): any {
   return gr
 }
 /* soru grupları + cevap anahtarı; numaralar parçanın kendi 1..adet aralığına getirilir */
+/* SATIR İÇİ BİÇİM (istemde istenen): model soru NUMARASI yazmaz; cevap her maddenin içinde, boşluk cevabı
+   metinde [[cevap]]. Numaraları sistem sırayla verir: numara karışması, eksik/yinelenen numara, cevapsız soru
+   olamaz. Model eski biçimle (numaralı, ayrı cevap anahtarı) yazarsa aşağıdaki eski yol çalışır. */
+const satirIci = (g: any) => {
+  if (!g || typeof g !== 'object') return false
+  if (/\[\[[^\]]+\]\]/.test(JSON.stringify([g.satirlar ?? g.lines ?? g.notes ?? null, g.metin ?? g.text ?? g.summary ?? null]))) return true
+  const mad = g.maddeler ?? g.items ?? g.questions ?? g.statements
+  if (Array.isArray(mad) && mad.length && mad.every((x: any) => x && typeof x === 'object' && (x.cevap ?? x.answer) != null && (x.no ?? x.number) == null)) return true
+  return tipCoz(g.tip ?? g.type) === 'coklu' && (g.cevap ?? g.answer ?? g.answers) != null && (g.nolar ?? g.numbers) == null
+}
+function siraliDuzelt(p: any, ham: any[]) {
+  let no = 1
+  p.cevap = {}; p.kanit = {}; p.aciklama = {}
+  const not = (n: number, x: any) => { const k = x?.kanit ?? x?.evidence ?? x?.quote; if (k != null) p.kanit[n] = k; const a = x?.aciklama ?? x?.explanation; if (a != null) p.aciklama[n] = String(a) }
+  p.gruplar = ham.map((g: any) => {
+    const tip = tipCoz(g.tip ?? g.type ?? g.question_type)
+    const gr: any = { tip, yonerge: String(g.yonerge ?? g.instructions ?? g.instruction ?? '') }
+    if (tip === 'bosluk' || tip === 'kutu') {
+      let satir = g.satirlar ?? g.lines ?? g.notes ?? null; const metin = g.metin ?? g.text ?? g.summary ?? null
+      if (satir != null && !Array.isArray(satir)) satir = [String(satir)]
+      const kl = g.kanitlar ?? g.evidence ?? g.answers_evidence ?? []
+      let i = 0; const ilk = no
+      const cevir = (t: unknown) => String(t ?? '').replace(/\[\[([^\]]+)\]\]/g, (_m: string, c: string) => {
+        p.cevap[no] = c.split(/\s*\/\s*|\s+OR\s+/).map((x) => x.trim()).filter(Boolean)
+        const kx = Array.isArray(kl) ? kl[i] : null; if (kx != null) not(no, typeof kx === 'string' ? { kanit: kx } : kx)
+        i++; return '{' + (no++) + '}'
+      })
+      if (tip === 'kutu') { gr.metin = cevir(metin != null ? metin : (satir || []).join(' ')); gr.kutu = secCoz(g.kutu ?? g.secenekler ?? g.options ?? g.words ?? g.box); gr.baslik = String(g.baslik ?? g.title ?? '') }
+      else { gr.satirlar = (satir || [metin ?? '']).map(cevir); gr.sinir = Math.max(1, sayiAl(g.sinir ?? g.word_limit ?? 1) || 1); gr.bicim = g.bicim === 'ozet' || /summary/i.test(String(g.bicim ?? g.format ?? '')) ? 'ozet' : 'not'; gr.baslik = String(g.baslik ?? g.title ?? '') }
+      gr.ilk = ilk; gr.son = no - 1
+      return gr
+    }
+    if (tip === 'coklu') {
+      const sayi = Math.max(2, sayiAl(g.sayi ?? g.count ?? 2) || 2)
+      gr.nolar = Array.from({ length: sayi }, () => no++); gr.sayi = sayi
+      gr.soru = String(g.soru ?? g.question ?? ''); gr.secenekler = secCoz(g.secenekler ?? g.options ?? g.choices)
+      const c = g.cevap ?? g.answer ?? g.answers
+      gr.nolar.forEach((n: number) => { p.cevap[n] = c; not(n, g) })
+      return gr
+    }
+    const madHam = g.maddeler ?? g.items ?? g.questions ?? g.statements ?? []
+    const mad = (Array.isArray(madHam) ? madHam : []).map((x: any) => (typeof x === 'string' ? { m: x } : x || {}))
+    gr.ilk = no
+    gr.maddeler = mad.map((x: any) => {
+      const n = no++; p.cevap[n] = x.cevap ?? x.answer ?? x.correct; not(n, x)
+      const m = String(x.m ?? x.text ?? x.statement ?? x.question ?? x.item ?? x.prompt ?? x.soru ?? '')
+      return tip === 'mcq' ? { no: n, soru: String(x.soru ?? x.question ?? x.stem ?? m), secenekler: secCoz(x.secenekler ?? x.options ?? x.choices ?? g.secenekler ?? g.options) } : { no: n, m }
+    })
+    gr.son = no - 1
+    if (['eslestir', 'ozellik', 'sonek'].includes(tip)) { gr.secenekler = secCoz(g.secenekler ?? g.options ?? g.kutu ?? g.endings ?? g.box ?? g.list); gr.kutuBaslik = String(g.kutuBaslik ?? g.box_title ?? g.list_title ?? '') }
+    if (tip === 'baslik') gr.basliklar = secCoz(g.basliklar ?? g.headings ?? g.secenekler ?? g.options, true)
+    if (tip === 'paragraf') gr.harfler = Array.isArray(g.harfler) ? g.harfler.map((h: any) => String(h).toUpperCase()) : null
+    return gr
+  })
+}
 function sorulariDuzelt(p: any, adet: number, globalIlk: number, parSay: number) {
   const ham = p.gruplar ?? p.groups ?? p.question_groups ?? p.questions ?? []
+  const liste = (Array.isArray(ham) ? ham : []).filter((g: any) => g && typeof g === 'object')
+  if (liste.length && liste.every(satirIci)) siraliDuzelt(p, liste)
+  else eskiDuzelt(p, liste, adet, globalIlk)
+  cevapBicim(p, parSay)
+}
+function eskiDuzelt(p: any, ham: any[], adet: number, globalIlk: number) {
   const sira = { n: 1 }
-  p.gruplar = (Array.isArray(ham) ? ham : []).filter((g: any) => g && typeof g === 'object').map((g: any) => grupDuzelt(g, sira))
+  p.gruplar = ham.map((g: any) => grupDuzelt(g, sira))
   const harita = (o: any) => {
     const r: any = {}
     if (Array.isArray(o)) o.forEach((x: any, i: number) => { if (x && typeof x === 'object' && !Array.isArray(x)) r[sayiAl(x.no ?? x.number ?? x.q ?? i + 1)] = x.cevap ?? x.answer ?? x.value ?? x.kanit ?? x.evidence ?? x.aciklama ?? x.explanation; else r[i + 1] = x })
@@ -277,7 +338,9 @@ function sorulariDuzelt(p: any, adet: number, globalIlk: number, parSay: number)
   for (const gr of p.gruplar) hepsi.push(...(gr.nolar || (gr.maddeler ? gr.maddeler.map((m: any) => m.no) : []) as number[]), ...(gr.ilk > 0 ? [gr.ilk] : []))
   const enk = hepsi.length ? Math.min(...hepsi) : 1
   if (enk > 1 && (enk === globalIlk || Math.max(...hepsi) - enk + 1 === adet)) numarala(p, 2 - enk)
-  /* cevapları tipe göre biçime getir */
+}
+/* cevapları tipe göre biçime getir (iki yol için ortak) */
+function cevapBicim(p: any, parSay: number) {
   for (const gr of p.gruplar) {
     const nolar: number[] = gr.nolar || Array.from({ length: (gr.son - gr.ilk + 1) || 0 }, (_, i) => gr.ilk + i)
     if (gr.tip === 'coklu') {
@@ -364,7 +427,11 @@ function parcaDenetle(p: any, metin: string, ilk: number, son: number, izinli: s
       if (['eslestir', 'ozellik', 'sonek'].includes(gr.tip) && (gr.secenekler || []).length < 3) { if (n === grNo[0]) h.push(`${etiket}: ${gr.ilk}–${gr.son} seçenek kutusu eksik`) }
       if ((gr.tip === 'bosluk' || gr.tip === 'kisa') && Array.isArray(c)) {
         if (c.some((x: string) => kelime(x) > (gr.sinir || 1))) h.push(`${etiket}: ${n} kelime sınırını aşıyor`)
-        if (!c.some((x: string) => cevapMetinde(metin, x))) h.push(`${etiket}: ${n} cevabı metinde geçmiyor`)
+        if (!c.some((x: string) => cevapMetinde(metin, x))) {
+          /* tekil/çoğul farkı: metindeki biçim kabul edilen cevaplara eklenir (puanlama ikisini de sayar) */
+          const es = c.flatMap((x: string) => [x + 's', x + 'es', x.replace(/(es|s)$/i, ''), x.replace(/s$/i, '')]).find((v: string) => v.length > 2 && cevapMetinde(metin, v))
+          if (es) c.unshift(es); else h.push(`${etiket}: ${n} cevabı metinde geçmiyor`)
+        }
       }
       if (gr.tip === 'mcq') { const m = (gr.maddeler || []).find((x: any) => x.no === n); if (!m || !(m.secenekler || []).some((s: any) => s[0] === ilkC)) h.push(`${etiket}: ${n} seçeneği yok`) }
       if (gr.tip === 'paragraf' && !(gr.harfler || []).includes(ilkC)) h.push(`${etiket}: ${n} paragraf harfi yok`)
@@ -385,7 +452,10 @@ function parcaDenetle(p: any, metin: string, ilk: number, son: number, izinli: s
   /* çoklu seçim anahtarı oynatıcının biçimine: { set, nolar } */
   for (const gr of p.gruplar || []) if (gr.tip === 'coklu' && gr.nolar) for (const n of gr.nolar) { const c = p.cevap[n]; if (c && Array.isArray(c.set)) p.cevap[n] = { set: c.set, nolar: gr.nolar.slice() } }
   const beklenen = Array.from({ length: son - ilk + 1 }, (_, i) => ilk + i)
-  if (nolar.join() !== beklenen.join()) h.push(`${etiket}: sorular ${ilk}–${son} sırasıyla olmalı (gelen: ${nolar.join(',')})`)
+  if (nolar.join() !== beklenen.join()) {
+    const ardisik = nolar.every((x, i) => x === ilk + i)
+    h.push(ardisik ? `${etiket}: ${nolar.length} soru yazıldı, tam ${son - ilk + 1} olmalı (gruplardaki madde/boşluk sayılarını istenen sayılara getir)` : `${etiket}: sorular ${ilk}–${son} sırasıyla olmalı (gelen: ${nolar.join(',')})`)
+  }
   return h
 }
 
@@ -447,46 +517,49 @@ const agirlikli = (o: Record<string, number>): string => { const t = Object.valu
 /* desen (ör. [["tfng",7],["not",6]]) → istem tarifi + izinli tipler; numaralar yerel (1'den) */
 const TEMEL: Record<string, string> = { not: 'bosluk', cumle: 'bosluk', ozet: 'bosluk' }
 function desenKur(desen: [string, number][], bolum: 'reading' | 'listening', n: number) {
-  let no = 1
+  let adet = 0
   const sinirYaz = bolum === 'listening' && n === 1 ? 'Write ONE WORD AND/OR A NUMBER for each answer.' : bolum === 'listening' ? 'Write ONE WORD ONLY for each answer.' : 'Choose ONE WORD ONLY from the passage for each answer.'
   const satir = desen.map(([t, k], i) => {
-    const a = no, b = no + k - 1; no = b + 1
-    const r = `${a}-${b}`, sec = bolum === 'listening' ? 'A, B or C' : 'A, B, C or D'
+    adet += k
+    const sec = bolum === 'listening' ? 'A, B or C' : 'A, B, C or D'
     const d: Record<string, string> = {
-      tfng: `"tfng" ${k} statements (${r})`, ynng: `"ynng" ${k} statements about the writer's claims (${r})`,
-      not: `"bosluk" bicim "not": notes with a title and ${k} gaps (${r}), sinir 1, yonerge "Complete the notes below. ${sinirYaz}"`,
-      cumle: `"bosluk" bicim "not": ${k} separate sentences, one gap each (${r}), sinir 1, yonerge "Complete the sentences below. ${sinirYaz}"`,
-      ozet: `"bosluk" bicim "ozet": one summary paragraph with ${k} gaps (${r}), sinir 1, yonerge "Complete the summary below. ${sinirYaz}"`,
-      kutu: `"kutu": a ${bolum === 'listening' ? 'flow-chart/summary' : 'summary'} ("metin" string) with ${k} gaps (${r}) completed from a list of ${k + 3} words/phrases A-${String.fromCharCode(64 + k + 3)} ("kutu")`,
-      paragraf: `"paragraf" ${k} items (${r}): which lettered paragraph contains the information`,
-      baslik: `"baslik" ${k} paragraphs (${r}) with ${k + 2} headings in roman numerals`,
-      ozellik: `"ozellik" ${k} statements (${r}) matched to 3-5 named people/groups A-E`,
-      sonek: `"sonek" ${k} sentence beginnings (${r}) and ${k + 3} endings A-${String.fromCharCode(64 + k + 3)}`,
-      mcq: `"mcq" ${k} questions (${r}), options ${sec}`,
-      coklu: `"coklu" ONE question worth 2 marks: "nolar":[${a},${b}], "sayi":2, five options A-E, answer key "${a}":{"set":["X","Y"]} and "${b}" the same`,
-      eslestir: `"eslestir" ${k} items (${r}) matched to a box of ${Math.min(k + 2, 8)} options A-${String.fromCharCode(64 + Math.min(k + 2, 8))}`
+      tfng: `"tfng" with exactly ${k} statements`, ynng: `"ynng" with exactly ${k} statements about the writer's claims`,
+      not: `"bosluk" bicim "not": notes with a title and exactly ${k} [[gaps]], sinir 1, yonerge "Complete the notes below. ${sinirYaz}"`,
+      cumle: `"bosluk" bicim "not": exactly ${k} separate sentences, one [[gap]] each, sinir 1, yonerge "Complete the sentences below. ${sinirYaz}"`,
+      ozet: `"bosluk" bicim "ozet": one summary paragraph with exactly ${k} [[gaps]], sinir 1, yonerge "Complete the summary below. ${sinirYaz}"`,
+      kutu: `"kutu": a ${bolum === 'listening' ? 'flow-chart/summary' : 'summary'} with exactly ${k} [[letter]] gaps and a "kutu" list of ${k + 3} words/phrases A-${String.fromCharCode(64 + k + 3)}`,
+      paragraf: `"paragraf" with exactly ${k} items: which lettered paragraph contains the information`,
+      baslik: `"baslik" with exactly ${k} paragraphs (Paragraph A…) and ${k + 2} headings in roman numerals`,
+      ozellik: `"ozellik" with exactly ${k} statements matched to 3-5 named people/groups A-E`,
+      sonek: `"sonek" with exactly ${k} sentence beginnings and ${k + 3} endings A-${String.fromCharCode(64 + k + 3)}`,
+      mcq: `"mcq" with exactly ${k} questions, options ${sec}`,
+      coklu: `"coklu": ONE question with "sayi":2 (counts as 2), five options A-E, "cevap":["X","Y"]`,
+      eslestir: `"eslestir" with exactly ${k} items matched to a box of ${Math.min(k + 2, 8)} options A-${String.fromCharCode(64 + Math.min(k + 2, 8))}`
     }
     return `Group ${i + 1}: ${d[t] || t}`
   })
   const tipler = [...new Set(desen.map(([t]) => TEMEL[t] || t))]
-  return { tarif: satir.join('\n'), tipler, adet: no - 1, harfli: desen.some(([t]) => t === 'paragraf' || t === 'baslik') }
+  return { tarif: satir.join('\n'), tipler, adet, harfli: desen.some(([t]) => t === 'paragraf' || t === 'baslik') }
 }
 
 /* ---------------- READING ---------------- */
 const R_PLAN = [{ ilk: 1, son: 13 }, { ilk: 14, son: 26 }, { ilk: 27, son: 40 }]
-const ORNEK_GRUP = `Group shapes (numbers are LOCAL, starting at 1 for this passage):
-{"tip":"tfng","ilk":1,"son":4,"yonerge":"...","maddeler":[{"no":1,"m":"statement"}]}
-{"tip":"ynng", same as tfng}
-{"tip":"bosluk","ilk":5,"son":9,"sinir":1,"bicim":"not","yonerge":"Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.","baslik":"title","satirlar":["line with gap {5}", "..."]}  (bicim "ozet" = one paragraph string in satirlar[0])
-{"tip":"kisa","ilk":1,"son":4,"sinir":2,"yonerge":"Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.","maddeler":[{"no":1,"m":"question?"}]}
-{"tip":"mcq","ilk":1,"son":4,"yonerge":"Choose the correct letter, A, B, C or D.","maddeler":[{"no":1,"soru":"stem","secenekler":[["A","..."],["B","..."],["C","..."],["D","..."]]}]}
-{"tip":"paragraf","ilk":1,"son":5,"harfler":["A","B","C","D","E","F","G"],"yonerge":"Which paragraph contains the following information?","maddeler":[{"no":1,"m":"a description of ..."}]}
-{"tip":"baslik","ilk":1,"son":7,"yonerge":"Choose the correct heading for each paragraph from the list of headings below.","basliklar":[["i","heading"],["ii","..."]],"maddeler":[{"no":1,"m":"Paragraph A"}]}
-{"tip":"ozellik","ilk":8,"son":11,"yonerge":"Match each statement with the correct group, A-E.","kutuBaslik":"List of groups","secenekler":[["A","..."]],"maddeler":[{"no":8,"m":"statement"}]}
-{"tip":"kutu","ilk":1,"son":5,"yonerge":"Complete the summary using the list of words, A-H, below.","baslik":"title","metin":"text with gaps {1} … {5}","kutu":[["A","word"],["B","..."]]}
-{"tip":"coklu","nolar":[1,2],"sayi":2,"yonerge":"Choose TWO letters, A-E.","soru":"Which TWO ...?","secenekler":[["A","..."],["B","..."],["C","..."],["D","..."],["E","..."]]}
-{"tip":"sonek","ilk":5,"son":9,"yonerge":"Complete each sentence with the correct ending, A-H, below.","kutuBaslik":"List of endings","secenekler":[["A","ending."]],"maddeler":[{"no":5,"m":"sentence beginning"}]}
-Answer key: "cevap":{"1":["TRUE"],"5":["word"],...} (several accepted spellings allowed in the array); "kanit":{"1":"exact quotation copied word for word from the passage that proves the answer"}; "aciklama":{"1":"Türkçe açıklama"}.`
+const ORNEK_GRUP = `QUESTION FORMAT. Do NOT number the questions: the system numbers them in order. Put every answer INSIDE its question as below.
+"kanit" = an exact quotation (6-20 words) copied word for word from the text that proves the answer. "aciklama" = Türkçe, 1-2 short sentences.
+{"tip":"tfng","yonerge":"Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.","maddeler":[{"m":"paraphrased statement","cevap":"TRUE","kanit":"...","aciklama":"..."}]}
+{"tip":"ynng", same as tfng, "cevap":"YES"|"NO"|"NOT GIVEN"}
+{"tip":"bosluk","bicim":"not","sinir":1,"yonerge":"Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.","baslik":"notes title","satirlar":["a note line where the answer sits in double brackets: early glass was coloured with [[copper]]","..."],"kanitlar":[{"kanit":"...","aciklama":"..."}]}
+   - one [[answer]] per gap, one "kanitlar" entry per gap in the same order; the answer is copied EXACTLY from the text (same spelling and number), at most "sinir" words
+   - bicim "ozet" = one summary paragraph in satirlar[0]; sentence completion = bicim "not" with one sentence per line
+{"tip":"kisa","sinir":2,"yonerge":"Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.","maddeler":[{"m":"question?","cevap":"exact words from the text","kanit":"...","aciklama":"..."}]}
+{"tip":"mcq","yonerge":"Choose the correct letter, A, B, C or D.","maddeler":[{"soru":"question stem","secenekler":[["A","..."],["B","..."],["C","..."],["D","..."]],"cevap":"B","kanit":"...","aciklama":"..."}]}
+{"tip":"coklu","sayi":2,"yonerge":"Choose TWO letters, A-E.","soru":"Which TWO ...?","secenekler":[["A","..."],["B","..."],["C","..."],["D","..."],["E","..."]],"cevap":["B","D"],"kanit":"...","aciklama":"..."}   (counts as 2 questions)
+{"tip":"paragraf","yonerge":"Which paragraph contains the following information?","maddeler":[{"m":"a description of ...","cevap":"C","kanit":"...","aciklama":"..."}]}
+{"tip":"baslik","yonerge":"Choose the correct heading for each paragraph from the list of headings below.","basliklar":[["i","heading"],["ii","..."]],"maddeler":[{"m":"Paragraph A","cevap":"iv","kanit":"...","aciklama":"..."}]}
+{"tip":"ozellik","yonerge":"Match each statement with the correct person, A-E.","kutuBaslik":"List of people","secenekler":[["A","..."]],"maddeler":[{"m":"statement","cevap":"C","kanit":"...","aciklama":"..."}]}
+{"tip":"sonek","yonerge":"Complete each sentence with the correct ending, A-H, below.","kutuBaslik":"List of endings","secenekler":[["A","ending."]],"maddeler":[{"m":"sentence beginning","cevap":"F","kanit":"...","aciklama":"..."}]}
+{"tip":"eslestir","yonerge":"...","kutuBaslik":"...","secenekler":[["A","..."]],"maddeler":[{"m":"item","cevap":"B","kanit":"...","aciklama":"..."}]}
+{"tip":"kutu","yonerge":"Complete the summary using the list of words, A-H, below.","baslik":"title","metin":"summary text with the LETTER of the correct word in double brackets: storms lose [[C]] over wetlands ...","kutu":[["A","word"],["B","..."]],"kanitlar":[{"kanit":"...","aciklama":"..."}]}`
 
 const IZIN = { reading: ['tfng', 'ynng', 'bosluk', 'kisa', 'mcq', 'coklu', 'paragraf', 'baslik', 'ozellik', 'sonek', 'eslestir', 'kutu'], listening: ['mcq', 'coklu', 'eslestir', 'bosluk', 'kutu', 'kisa'] }
 async function readingParca(n: number, konu: string, kacin: string[], kay: any = null) {
@@ -494,13 +567,13 @@ async function readingParca(n: number, konu: string, kacin: string[], kay: any =
   if (adet !== pl.son - pl.ilk + 1) return { hata: 'desen soru sayısı tutmuyor' }
   const istem = `Write IELTS Academic Reading Passage ${n} of 3 (difficulty rises from passage 1 to 3).
 Topic: ${kay ? 'the subject of the SOURCE NOTES below' : konu || 'choose an interesting academic topic (science, history, society, environment, technology, psychology)'}. Avoid these topics already used: ${kacin.join('; ') || 'none'}.
-Length ${uz[0]}-${uz[1]} words, 6-8 paragraphs.${dz.harfli ? ' Paragraphs are lettered A, B, C… in order (do not write the letters inside the text).' : ''}
-Questions, exactly ${adet}, numbered 1-${adet}, in these groups and this order:
+LENGTH: ${uz[0]}-${uz[1]} words — write 7 paragraphs of about ${Math.round((uz[0] + uz[1]) / 14)} words each. A short passage is rejected.${dz.harfli ? ' Paragraphs are lettered A, B, C… in order (do not write the letters inside the text).' : ''}
+Questions: exactly ${adet} in total, in these groups and this order:
 ${dz.tarif}
 Style rules: ${STIL.reading.kural.join(' ')}
 ${ORNEK_GRUP}
-Return: {"baslik":"title","alt":"optional subtitle","paragraflar":["paragraph text", ...],"gruplar":[...],"cevap":{},"kanit":{},"aciklama":{}}
-Every gap answer must appear word for word in the passage; every "kanit" must be an exact quotation.${kaynakIstem(kay)}`
+Return: {"baslik":"title","alt":"optional subtitle","paragraflar":["paragraph text", ...],"gruplar":[...]}
+Every gap answer appears word for word in the passage; every "kanit" is an exact quotation.${kaynakIstem(kay)}`
   /* yerel numarayla düzelt + denetle (onarım isteği bu hataları görür) */
   const isle = (p: any) => {
     let par = p.paragraflar ?? p.paragraphs ?? p.passage ?? p.metin ?? p.text
@@ -514,7 +587,7 @@ Every gap answer must appear word for word in the passage; every "kanit" must be
     sorulariDuzelt(p, adet, pl.ilk, par.length)
     const metin = par.join('\n')
     const hatalar = parcaDenetle(p, metin, 1, adet, IZIN.reading, 'Passage ' + n)
-    const kel = kelime(metin); if (kel < uz[0] - 150) hatalar.push('Passage ' + n + ': metin kısa (' + kel + ' kelime, en az ' + uz[0] + ')')
+    const kel = kelime(metin); if (kel < uz[0] - 200) hatalar.push('Passage ' + n + ': metin kısa (' + kel + ' kelime): ' + uz[0] + '-' + uz[1] + ' kelime yaz')
     const kop = kay ? kopyaKontrol(kay.metin, metin) : null
     if (kop) hatalar.push('Passage ' + n + ': kaynaktan ' + KOPYA_N + '+ kelime birebir alınmış ("' + kop + '")')
     return { hatalar, p, metin }
@@ -555,10 +628,9 @@ Questions in these groups and this order:
 ${dz.tarif}
 Style rules: ${STIL.listening.kural.join(' ')}
 Script: ${uz[0]}-${uz[1]} words as "satirlar":[{"k":"<role>","t":"spoken line as shown in the transcript","s":"OPTIONAL spoken form when t contains codes/letters/symbols, e.g. t \\"BS4 7QJ\\" s \\"B. S. four, seven. Q. J.\\""}]. Allowed roles: ${pl.roller.join(', ')}. Answers come in the same order as the questions.
-Exactly ${adet} questions numbered 1-${adet}.
+Exactly ${adet} questions in total. Answers are heard in question order.
 ${ORNEK_GRUP}
-{"tip":"eslestir","ilk":5,"son":10,"yonerge":"...","kutuBaslik":"Days","secenekler":[["A","Friday"]],"maddeler":[{"no":5,"m":"item"}]}
-Return: {"baslik":"title","satirlar":[...],"gruplar":[...],"cevap":{},"kanit":{},"aciklama":{}} ("kanit" = exact words from one script line).${kaynakIstem(kay)}`
+Return: {"baslik":"title","satirlar":[...],"gruplar":[...]} ("kanit" = exact words from one script line "t").${kaynakIstem(kay)}`
   const isle = (p: any) => {
     /* senaryo: rol adları izinli rollere eşlenir (bilinmeyen konuşmacılar sırayla), anlatıcı satırları atılır (sunucu ekler) */
     let ham = p.satirlar ?? p.script ?? p.lines ?? p.transcript ?? p.dialogue ?? []
@@ -741,7 +813,7 @@ Mix the cards like the real test: a person, an object, an event or experience, a
   return { model: r.model, hatalar: r.hatalar, veri: r.veri, baslik: 'Speaking · ' + (konu || 'yeni kartlar').slice(0, 80) }
 }
 
-/* ---------------- parça üretimi (yönetim düğmesi ve kuyruk ortak) ----------------
+/* ---------------- parça üretimi ----------------
    Taslak yoksa açılır; parçanın konusu/kaynağı taslakta saklanır (veri.konular[n], veri.kaynaklar[n]):
    yeniden üretim aynı konuyu kullanır. Dönen r: { hata } ya da { hatalar, metin, … } (parçanın kendi hataları). */
 async function parcaCalis(db: any, uid: string | null, b: any, kacin: string[]) {
@@ -785,67 +857,6 @@ async function tekCalis(bolum: string, tur: string, konu: string) {
   return bolum === 'task1' ? await task1(tur, konu) : bolum === 'task2' ? await task2(tur, konu) : await speaking(konu)
 }
 
-/* ---------------- KUYRUK ----------------
-   kuyrukSonuc saf karar: işin yeni alanları, kuyruğun bekleyip beklemeyeceği, başarısız tek taslağın silinip
-   silinmeyeceği. Kural: parça/taslak denetimden geçerse ilerle; geçmezse aynı adımı en çok KUYRUK_DENEME kez dene,
-   sonra hatayı not edip sıradakine geç (Reading/Listening'de sonraki parça; sonunda "elle"). Model hiç cevap
-   vermezse (kota, ağ, süre) deneme sayılmaz, kuyruk KUYRUK_BEKLE dk bekler. */
-const KUYRUK_DENEME = 3, KUYRUK_BEKLE = 10
-function kuyrukSonuc(k: any, r: any, max: number): { alan: any, bekle: boolean, silTaslak: boolean, mesaj: string } {
-  const ad = k.bolum === 'reading' ? 'Passage ' + k.parca : k.bolum === 'listening' ? 'Part ' + k.parca : k.bolum
-  const sorun: string[] = r.hata ? [r.hata] : r.hatalar || []
-  if (r.hata && /model cevap vermedi|süre doldu/.test(r.hata)) return { alan: {}, bekle: true, silTaslak: false, mesaj: ad + ': model cevap vermedi, ' + KUYRUK_BEKLE + ' dk sonra yeniden (' + r.hata.replace(/^.*?\(/, '').replace(/\)$/, '') + ')' }
-  if (max > 1) {
-    if (!sorun.length) {
-      const son = k.parca >= max
-      return { alan: { parca: k.parca + 1, deneme: 0, ...(son ? { durum: k.hata ? 'elle' : 'bitti' } : {}) }, bekle: false, silTaslak: false, mesaj: ad + ' hazır' + (son ? ' · deneme tamam' : '') }
-    }
-    const d = k.deneme + 1
-    if (d < KUYRUK_DENEME) return { alan: { deneme: d }, bekle: false, silTaslak: false, mesaj: ad + ': denetimden geçmedi, yeniden denenecek (' + d + '/' + KUYRUK_DENEME + ')' }
-    const not = (k.hata ? k.hata + ' · ' : '') + ad + ': ' + sorun.slice(0, 2).join('; ')
-    const son = k.parca >= max
-    return { alan: { parca: k.parca + 1, deneme: 0, hata: not.slice(0, 900), ...(son ? { durum: 'elle' } : {}) }, bekle: false, silTaslak: false, mesaj: ad + ': ' + KUYRUK_DENEME + ' denemede geçmedi, elle bakılacak; sıradakine geçildi' }
-  }
-  if (!sorun.length) return { alan: { durum: 'bitti', deneme: 0, hata: '' }, bekle: false, silTaslak: false, mesaj: ad + ' hazır' }
-  const d = k.deneme + 1
-  if (d < KUYRUK_DENEME) return { alan: { deneme: d }, bekle: false, silTaslak: true, mesaj: ad + ': denetimden geçmedi, yeniden denenecek (' + d + '/' + KUYRUK_DENEME + ')' }
-  return { alan: { durum: 'elle', deneme: d, hata: sorun.slice(0, 3).join('; ').slice(0, 900) }, bekle: false, silTaslak: false, mesaj: ad + ': ' + KUYRUK_DENEME + ' denemede geçmedi, elle bakılacak' }
-}
-async function kuyrukAdim(db: any, uid: string | null, zorla: boolean, kacin: string[]) {
-  const { data: al, error } = await db.rpc('ielts_kuyruk_al', { p_zorla: zorla })
-  if (error) throw error
-  if (!al || al.durum !== 'tamam') return { kuyruk: al }
-  const k = al.is, max = k.bolum === 'reading' ? 3 : k.bolum === 'listening' ? 4 : 1
-  let karar: any = { alan: {}, bekle: true, silTaslak: false, mesaj: 'beklenmeyen hata' }, taslakId = k.taslak_id
-  try {
-    if (max > 1) {
-      const konular = Array.isArray(k.konular) ? k.konular : []
-      const etiket = konular.filter(Boolean).join(' · ') || 'serbest konu'
-      const { taslak, r } = await parcaCalis(db, uid, { bolum: k.bolum, parca: k.parca, taslak_id: k.taslak_id, parcaKonu: String(konular[k.parca - 1] || ''), konu: '', etiket }, kacin)
-      taslakId = taslak.id
-      karar = kuyrukSonuc(k, r, max)
-    } else {
-      const r: any = await tekCalis(k.bolum, k.tur, String((k.konular || [])[0] || ''))
-      if (!r.hata) {
-        const { data, error: e2 } = await db.from('ielts_taslak').insert({ bolum: k.bolum, baslik: r.baslik, konu: String((k.konular || [])[0] || ''), veri: r.veri, anahtar: null, durum: r.hatalar.length ? 'hatali' : 'hazir', hatalar: r.hatalar, model: r.model, olusturan: uid }).select('id').single()
-        if (e2) throw e2
-        taslakId = data.id
-      }
-      karar = kuyrukSonuc(k, r, 1)
-      if (karar.silTaslak && taslakId) { await db.from('ielts_taslak').delete().eq('id', taslakId); taslakId = null }
-    }
-  } catch (e) {
-    console.error('ielts-uret kuyruk hata', e)
-    karar = { alan: {}, bekle: true, silTaslak: false, mesaj: 'sunucu hatası, ' + KUYRUK_BEKLE + ' dk sonra yeniden' }
-  } finally {
-    const simdi = new Date()
-    await db.from('ielts_kuyruk').update({ durum: 'calisiyor', ...karar.alan, taslak_id: taslakId, updated_at: simdi.toISOString() }).eq('id', k.id)
-    await db.from('ielts_kuyruk_ayar').update({ kilit: null, son_adim: simdi.toISOString(), son_mesaj: karar.mesaj.slice(0, 300), ...(karar.bekle ? { bekle_kadar: new Date(simdi.getTime() + KUYRUK_BEKLE * 60000).toISOString() } : {}) }).eq('id', 1)
-  }
-  console.log(`ielts-uret kuyruk #${k.id} ${k.bolum}: ${karar.mesaj}`)
-  return { kuyruk: { durum: 'adim', is: k.id, mesaj: karar.mesaj } }
-}
-
 /* ---------------- sunucu ---------------- */
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -853,29 +864,19 @@ serve(async (req) => {
   try {
     const db = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
     const b = await req.json().catch(() => ({}))
-    let uid: string | null = null
-    /* zamanlayıcı: veritabanındaki gizli anahtarla (pg_cron → pg_net); yalnız kuyruk adımı yapabilir */
-    const zAnahtar = req.headers.get('x-ielts-kuyruk')
-    if (zAnahtar) {
-      const { data: ay } = await db.from('ielts_kuyruk_ayar').select('anahtar').eq('id', 1).maybeSingle()
-      if (!ay || !ay.anahtar || ay.anahtar.length < 32 || zAnahtar !== ay.anahtar || b.islem !== 'kuyruk') return json({ error: 'yetki yok' }, 403)
-    } else {
-      const auth = req.headers.get('Authorization') || ''
-      const kul = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', { global: { headers: { Authorization: auth } } })
-      const { data: u } = await kul.auth.getUser()
-      if (!u?.user) return json({ error: 'oturum yok' }, 401)
-      const { data: pr } = await db.from('profiles').select('is_admin').eq('id', u.user.id).maybeSingle()
-      if (!pr?.is_admin) return json({ error: 'yetki yok' }, 403)
-      uid = u.user.id
-    }
+    /* yalnız yönetici (otomatik kuyruk 12.12.2026'da kaldırıldı: üretim yalnız yönetim ekranından) */
+    const auth = req.headers.get('Authorization') || ''
+    const kul = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', { global: { headers: { Authorization: auth } } })
+    const { data: u } = await kul.auth.getUser()
+    if (!u?.user) return json({ error: 'oturum yok' }, 401)
+    const { data: pr } = await db.from('profiles').select('is_admin').eq('id', u.user.id).maybeSingle()
+    if (!pr?.is_admin) return json({ error: 'yetki yok' }, 403)
+    const uid: string = u.user.id
     if (!Deno.env.get('GROQ_API_KEY') && !Deno.env.get('GEMINI_API_KEY')) return json({ error: 'GROQ_API_KEY ya da GEMINI_API_KEY tanımlı değil' }, 500)
 
     const konu = String(b.konu || '').slice(0, 160)
     const { data: mevcut } = await db.from('ielts_icerik').select('bolum,baslik,veri').in('bolum', ['reading', 'listening'])
     const kacin = (mevcut || []).flatMap((r: any) => (r.veri?.metinler || []).map((m: any) => m.baslik)).slice(0, 60)
-
-    /* kuyruk adımı: zamanlayıcıdan ya da yöneticinin "şimdi bir adım" düğmesinden (zorla: açık/bekleme yok sayılır) */
-    if (b.islem === 'kuyruk') return json(await kuyrukAdim(db, uid, !zAnahtar && !!b.zorla, kacin))
 
     if (b.islem === 'parca' && (b.bolum === 'reading' || b.bolum === 'listening')) {
       const n = Number(b.parca), max = b.bolum === 'reading' ? 3 : 4
