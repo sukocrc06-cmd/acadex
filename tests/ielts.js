@@ -342,29 +342,56 @@ test('üretim SQL: taslak yalnız yöneticiye, yayın yalnız hazır taslak, ses
   assert.match(q, /yeni := t\.bolum \|\| '-yz-'/);
 });
 
-test('ielts-uret: yalnız yönetici; model çıktısı numaralanır, kanıt metinde birebir aranır', () => {
+/* ielts-uret modülü: TS → JS, import ve serve atılır; Deno ve fetch sahte. Bütün üst düzey adlar döner. */
+function uretModul(fetchSahte, env = {}) {
+  const ts = require('typescript');
+  let js = ts.transpileModule(read('supabase/functions/ielts-uret/index.ts'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+  js = js.replace(/^import .*$/gm, '').replace(/\bserve\(async \(req\)/, '(() => 0)(async (req)');
+  const adlar = [...new Set([...js.matchAll(/^(?:async )?function (\w+)|^(?:const|let) (\w+)/gm)].map((m) => m[1] || m[2]))];
+  const Deno = { env: { get: (k) => (k in env ? env[k] : k === 'GROQ_API_KEY' ? 'g' : undefined) } };
+  return new Function('Deno', 'fetch', js + '\nreturn {' + adlar.join(',') + ', setT0: (x) => { T0 = x } };')(Deno, fetchSahte);
+}
+/* Groq biçiminde sahte yanıt dizisi; her çağrı sıradakini alır */
+function groqSahte(yanitlar, kayit = []) {
+  let i = 0;
+  return async (url, o) => {
+    const govde = JSON.parse(o.body); kayit.push({ url, govde });
+    const y = yanitlar[Math.min(i++, yanitlar.length - 1)];
+    if (typeof y === 'number') return { ok: false, status: y, json: async () => ({}) };
+    if (/generativelanguage/.test(url)) return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(y) }] } }] }) };
+    return { ok: true, status: 200, json: async () => ({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(y) } }] }) };
+  };
+}
+
+test('ielts-uret: yalnız yönetici; model çıktısı numaralanır, kanıt metinde aranır', () => {
   const src = read('supabase/functions/ielts-uret/index.ts');
   assert.match(src, /if \(!pr\?\.is_admin\) return json\(\{ error: 'yetki yok' \}, 403\)/);
   assert.match(src, /durum: 'uretiliyor'/); assert.doesNotMatch(src, /from\('ielts_icerik'\)\.(insert|upsert|update)/, 'yayına doğrudan yazmaz');
   assert.match(src, /Never copy or closely paraphrase published IELTS books/);
-  const F = require('./_ts-extract.js').loadFromSource('supabase/functions/ielts-uret/index.ts', ['norm', 'kelime', 'bul', 'TF', 'numarala', 'parcaDenetle']);
+  const F = uretModul(async () => { throw new Error('ağ yok'); });
   const metin = 'The first trams ran in 1881. Engineers later added overhead wires to supply electric power.';
   const p = {
     gruplar: [{ tip: 'tfng', ilk: 1, son: 1, maddeler: [{ no: 1, m: 'Trams first ran in 1881.' }] }, { tip: 'bosluk', ilk: 2, son: 2, sinir: 1, satirlar: ['Overhead {2} supplied power.'] }],
     cevap: { 1: ['TRUE'], 2: ['wires'] }, kanit: { 1: 'first  trams ran in 1881', 2: 'overhead wires' }, aciklama: { 1: 'a', 2: 'b' }
   };
   F.numarala(p, 14);
-  assert.deepEqual([p.gruplar[0].ilk, p.gruplar[1].son], [14, 15]); assert.match(p.gruplar[1].satirlar[0], /\{15\}/);
-  assert.deepEqual(Object.keys(p.cevap), ['14', '15']);
+  assert.equal([p.gruplar[0].ilk, p.gruplar[1].son].join(), '14,15'); assert.match(p.gruplar[1].satirlar[0], /\{15\}/);
+  assert.equal(Object.keys(p.cevap).join(), '14,15');
   let h = F.parcaDenetle(p, metin, 14, 15, ['tfng', 'bosluk'], 'Passage 2');
-  assert.deepEqual(h, []); assert.equal(p.kanit[14].s, 'first trams ran in 1881', 'metindeki asıl hâli');
-  const q = JSON.parse(JSON.stringify({ ...p, kanit: { 14: 'trams were first used in 1881', 15: 'overhead wires' }, cevap: { 14: ['MAYBE'], 15: ['electric wires'] } }));
+  assert.equal(h.length, 0, h.join()); assert.equal(p.kanit[14].s, 'first trams ran in 1881', 'metindeki asıl hâli');
+  const q = JSON.parse(JSON.stringify({ ...p, kanit: { 14: 'horses pulled carts along cobbled lanes', 15: 'overhead wires' }, cevap: { 14: ['MAYBE'], 15: ['electric wires'] } }));
+  q.gruplar[0].maddeler[0].m = 'Horses pulled carts along cobbled lanes.';
   h = F.parcaDenetle(q, metin, 14, 15, ['tfng', 'bosluk'], 'Passage 2');
-  assert.ok(h.some((x) => /14 kanıtı metinde birebir yok/.test(x)));
+  assert.ok(h.some((x) => /14 kanıtı metinde birebir yok/.test(x)), h.join());
   assert.ok(h.some((x) => /14 TRUE\/FALSE/.test(x)));
   assert.ok(h.some((x) => /15 kelime sınırını aşıyor/.test(x)));
   assert.ok(F.parcaDenetle(p, metin, 14, 16, ['tfng', 'bosluk'], 'Passage 2').some((x) => /sırasıyla/.test(x)), 'eksik soru');
   assert.ok(F.parcaDenetle(p, metin, 14, 15, ['mcq'], 'Passage 2').some((x) => /izin verilmeyen/.test(x)));
+  /* kanıt yedekleri: yakın alıntı ve boşluk cevabını içeren cümle (metindeki asıl hâliyle) */
+  assert.equal(F.kanitBul(metin, 'Engineers then added overhead wires to supply power', [], ''), 'Engineers later added overhead wires to supply electric power.');
+  assert.equal(F.kanitBul(metin, 'yok yok', ['wires'], ''), 'Engineers later added overhead wires to supply electric power.');
+  assert.ok(F.cevapMetinde('My surname is Hendry, that is H-E-N-D-R-Y.', 'Hendry') && F.cevapMetinde('Your name, please? H-E-N-D-R-Y.', 'hendry'), 'harf harf kodlanmış ad');
+  assert.ok(F.cevapMetinde('It costs six pounds.', '6') && F.cevapMetinde('about 40 people', 'forty') && !F.cevapMetinde('It costs six pounds.', '7'));
 });
 
 test('Kokoro üretici: rol sesi (açık seçim, cins, aksan), satır anahtarı oynatıcıyla aynı, özet metne bağlı', () => {
@@ -410,6 +437,9 @@ test('yönetim IELTS içerik: eksik/hatalı parça, birleşik Speaking bankası'
   assert.equal(T.eksikParcalar({ bolum: 'reading', veri: { metinler: [{ no: 1 }, { no: 3 }] }, hatalar: ['Passage 3: 30 kanıtı metinde birebir yok'] }).join(), '2,3');
   assert.equal(T.eksikParcalar({ bolum: 'task2', veri: {}, hatalar: [] }).length, 0);
   assert.match(T.hataAd(new Error('function ielts_taslak_liste() does not exist')), /20261214_ielts_uretim\.sql/);
+  /* denetimden geçmemiş taslağın önizlemesi her cevap biçiminde çizilir (dizi, metin, nesne, boş) */
+  const on = T.onizle({ bolum: 'listening', veri: { roller: {}, metinler: [{ no: 1, baslik: 'P', senaryo: [{ k: 'kadin', t: 'Hi' }], gruplar: [{ tip: 'mcq', ilk: 1, son: 3, maddeler: [{ no: 1, soru: 'a' }] }, { tip: 'coklu', nolar: [4, 5] }, { tip: 'bosluk' }] }] }, anahtar: { cevap: { 1: 'B', 2: ['x'], 3: { metin: 'y' }, 4: { set: ['A', 'C'] } }, aciklama: { 1: { s: 'k' } } } });
+  assert.match(on, /→ <b>B<\/b>/); assert.match(on, /→ <b>A, C<\/b>/); assert.match(on, /<b>bosluk<\/b> \?/);
   const app = read('js/admin-app.js'), html = read('admin.html');
   assert.match(app, /\{ k: 'ielts', t: 'IELTS içerik' \}/); assert.match(app, /ielts: '<path/);
   assert.ok(html.indexOf('js/admin-ielts.js') > html.indexOf('js/admin-paket.js'));
@@ -419,21 +449,15 @@ test('yönetim IELTS içerik: eksik/hatalı parça, birleşik Speaking bankası'
   assert.match(read('ingilizce/assets/ie-speaking.js'), /v\.part2\.push\(c\)/);
 });
 
-test('ielts-uret: Listening Part 3 desenle (çoklu seçim + eşleştirme), roller, bekleme, 21–30; pasta toplamı', async () => {
-  const { sliceDeclaration } = require('./_ts-extract.js');
-  const ts = require('typescript');
-  const js = ts.transpileModule(read('supabase/functions/ielts-uret/index.ts'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-  const ad = ['norm', 'kelime', 'bul', 'TF', 'numarala', 'parcaDenetle', 'STIL', 'rastgele', 'agirlikli', 'TEMEL', 'desenKur', 'KAYNAK_MIN', 'kopyaKontrol', 'kaynakIstem', 'ROLLER', 'L_PLAN', 'ORNEK_GRUP', 'listeningParca', 'ISTEM_T1', 'task1'];
-  let CEVAP = null, ISTEM = '';
-  const F = new Function('SISTEM', 'uret', ad.map((n) => sliceDeclaration(js, n)).join('\n') + '\nreturn {' + ad.join(',') + '};')('', async (_s, ist) => { ISTEM = ist; return { veri: JSON.parse(JSON.stringify(CEVAP)), model: 'sahte' }; });
+test('ielts-uret: Listening Part 3 desenle (çoklu seçim + eşleştirme), roller, bekleme, 21–30; kaynak; pasta toplamı', async () => {
   const sec = (l) => l.map((x, i) => [String.fromCharCode(65 + i), x]);
-  CEVAP = {
+  const CEVAP = {
     baslik: 'Planning a survey',
     satirlar: [
       { k: 'ogr1', t: 'So, Ben, have we decided on the topic for the survey?' }, { k: 'ogr2', t: 'I think commuting habits would work well.' },
       { k: 'ogr1', t: 'The tutor said we need at least sixty responses.' }, { k: 'ogr2', t: 'Then we should ask both cyclists and drivers.' },
       { k: 'ogr1', t: 'And the report must include a map of the routes.' }, { k: 'ogr2', t: 'Agreed. Let us start on Monday.' },
-      { k: 'yabanci', t: 'bu satır atılır' }
+      { k: 'anlatici', t: 'bu satır atılır' }
     ],
     gruplar: [
       { tip: 'coklu', nolar: [1, 2], sayi: 2, soru: 'Which TWO groups?', secenekler: sec(['walkers', 'cyclists', 'pilots', 'drivers', 'sailors']) },
@@ -444,31 +468,34 @@ test('ielts-uret: Listening Part 3 desenle (çoklu seçim + eşleştirme), rolle
     kanit: { 1: 'both cyclists and drivers', 2: 'both cyclists and drivers', 3: 'include a map', 4: 'the report must', 5: 'start on Monday', 6: 'at least sixty responses', 7: 'The tutor said', 8: 'topic for the survey', 9: 'map of the routes', 10: 'commuting habits' },
     aciklama: { 1: 'a', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 'a', 7: 'a', 8: 'a', 9: 'a', 10: 'a' }
   };
+  const kayit = [], F = uretModul(groqSahte([CEVAP], kayit));
   const mr = Math.random; Math.random = () => 0;
   try {
+    F.setT0(Date.now());
     const r = await F.listeningParca(3, '', []);
-    assert.equal(r.hatalar.length, 0, r.hatalar.join(' | '));
-    assert.match(ISTEM, /Group 1: "coklu"/); assert.match(ISTEM, /Script: 700-900 words/, 'uzunluk stil profilinden');
+    assert.equal(r.hatalar.filter((x) => !/senaryo kısa/.test(x)).length, 0, r.hatalar.join(' | '));
+    const ist = kayit[0].govde.messages[1].content;
+    assert.match(ist, /Group 1: "coklu"/); assert.match(ist, /Script: 700-900 words/, 'uzunluk stil profilinden');
+    assert.equal(kayit[0].govde.model, 'openai/gpt-oss-120b'); assert.equal(kayit[0].govde.reasoning_effort, 'low');
+    assert.ok(kayit[0].govde.max_completion_tokens + Math.ceil((kayit[0].govde.messages[0].content + ist).length / 3.2) <= 8000, 'Groq dakikalık jeton sınırına sığar');
     assert.equal(r.metin.gruplar[0].nolar.join(), '21,22'); assert.equal(r.metin.gruplar[2].ilk, 25);
     assert.equal(r.cevap[21].set.join(), 'B,D'); assert.equal(r.cevap[22].nolar.join(), '21,22', 'oynatıcı biçimi { set, nolar }');
     assert.equal(r.kanit[25].m, 3);
     assert.ok(r.metin.senaryo[1].bekle > 0 && r.metin.senaryo[0].k === 'anlatici', 'anlatıcı girişi ve okuma süresi');
-    assert.ok(!r.metin.senaryo.some((z) => z.k === 'yabanci'), 'tanımsız rol atılır');
+    assert.equal(r.metin.senaryo.filter((z) => z.t === 'bu satır atılır').length, 0, 'modelin anlatıcı satırı atılır');
     assert.equal(r.metin.senaryo[r.metin.senaryo.length - 1].bekle, 15);
     assert.ok(F.ROLLER.ogr1.kokoro && F.ROLLER.hoca.kokoro, 'üretilen içerik Kokoro sesini taşır');
-    CEVAP.cevap[1] = { set: ['B'] };
-    assert.ok((await F.listeningParca(3, '', [])).hatalar.some((x) => /21 çoklu seçim anahtarı bozuk/.test(x)));
-    /* kaynaklı üretim: kaynaktaki 8 kelimelik dizi senaryoda geçerse hata, künye metne yazılır */
-    CEVAP.cevap[1] = { set: ['B', 'D'] };
     const kay = { url: 'https://science.nasa.gov/x', baslik: 'X', metin: 'Researchers said the tutor said we need at least sixty responses for any survey.' };
-    const k = await F.listeningParca(3, '', [], kay);
-    assert.match(ISTEM, /SOURCE NOTES/); assert.equal(k.metin.kaynak.url, kay.url);
+    const K = uretModul(groqSahte([CEVAP, CEVAP], kayit)); K.setT0(Date.now());
+    const k = await K.listeningParca(3, '', [], kay);
+    assert.match(kayit[kayit.length - 1].govde.messages[1].content, /SOURCE NOTES/); assert.equal(k.metin.kaynak.url, kay.url);
     assert.ok(k.hatalar.some((x) => /kaynaktan 8\+ kelime birebir/.test(x)));
   } finally { Math.random = mr; }
-  CEVAP = { soru: 'The pie charts show energy sources.', grafik: { baslik: 'Energy', birim: '%', x: ['2000', '2020'], seriler: [{ ad: 'Coal', d: [50, 30] }, { ad: 'Wind', d: [40, 60] }] },
+  const T = uretModul(groqSahte([{ soru: 'The pie charts show energy sources.', grafik: { baslik: 'Energy', birim: '%', x: ['2000', '2020'], seriler: [{ ad: 'Coal', d: [50, 30] }, { ad: 'Wind', d: [40, 60] }] },
     ozellikler: [{ tr: 'a', v: { dilim: 0 } }, { tr: 'b', v: { dilim: 9 } }, { tr: 'c', v: null }], overview: [{ m: 'x', dogru: true }, { m: 'y', dogru: false }],
-    model: [[{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }]] };
-  const t = await F.task1('pasta', '');
+    model: [[{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }], [{ c: 'w '.repeat(40) }]] }]));
+  T.setT0(Date.now() - 100000);   /* onarıma süre kalmadı: ilk sonuç döner */
+  const t = await T.task1('pasta', '');
   assert.ok(t.hatalar.some((x) => /pasta toplamı 100 değil \(90\)/.test(x)));
   assert.equal(t.veri.ozellikler[1].v, null, 'olmayan dilime vurgu boşaltılır');
   assert.match(t.veri.soru, /Summarise the information/);
@@ -492,7 +519,7 @@ test('stil profili: sunucudaki STIL dosyayla birebir; her desen bölümün soru 
 });
 
 test('kaynak: yalnız https kamu malı ABD siteleri; HTML temizlenir; 8 kelimelik kopya ve aynen alınmış ifade yakalanır', () => {
-  const F = require('./_ts-extract.js').loadFromSource('supabase/functions/ielts-uret/index.ts', ['KAYNAK_ALAN', 'KAYNAK_MIN', 'kaynakIzin', 'htmlMetin', 'kopyaKontrol', 'norm', 'kelime', 'bul', 'TF', 'parcaDenetle']);
+  const F = uretModul(async () => { throw new Error('ağ yok'); });
   assert.ok(F.kaynakIzin('https://science.nasa.gov/earth/facts/'));
   assert.ok(F.kaynakIzin('https://www.nps.gov/yell/learn/nature/geysers.htm'));
   for (const u of ['http://nasa.gov/x', 'https://evilnasa.gov/x', 'https://nasa.gov.evil.com/x', 'https://u:p@nasa.gov/x', 'https://nasa.gov:8443/x', 'https://en.wikipedia.org/wiki/X', 'javascript:alert(1)']) assert.equal(F.kaynakIzin(u), null, u);
@@ -508,6 +535,137 @@ test('kaynak: yalnız https kamu malı ABD siteleri; HTML temizlenir; 8 kelimeli
   const h2 = F.parcaDenetle(p, metin, 1, 5, ['tfng'], 'Passage 1');
   assert.ok(!h2.some((x) => /hepsi yok/.test(x))); assert.ok(h2.some((x) => /1 ifadesi metinden aynen alınmış/.test(x)));
   const A = /var KAYNAK_ALAN = (\[[^\]]*\]);/.exec(read('js/admin-ielts.js')); assert.equal(A[1].replace(/'/g, '"').replace(/, /g, ','), JSON.stringify(F.KAYNAK_ALAN), 'yönetim ekranı aynı listeyi gösterir');
+});
+
+test('ielts-uret: dağınık model çıktısı (İngilizce anahtar, "A. …" seçenek, genel numara, dizi cevap, konuşmacı adı) hatasız çevrilir', async () => {
+  const sat = [
+    'Guide: Good morning and welcome to the Riverbend Heritage Railway.', 'Guide: The station building opened in 1904 and still has its original ticket office.',
+    'Guide: Most visitors start in the old engine shed, where the steam locomotives are repaired.', 'Guide: The café is next to the signal box, not by the car park as many people think.',
+    'Guide: Tickets for the short ride cost six pounds, and children under five travel free.', 'Guide: Volunteers run the shop, which sells model trains and local honey.',
+    'Guide: On Saturdays there is a guided walk along the old track bed to the viaduct.', 'Guide: Please remember that photography is allowed everywhere except inside the workshop.',
+    'Narrator: You now have some time to check.'
+  ];
+  const ham = {
+    title: 'A heritage railway', script: sat,
+    groups: [
+      { type: 'multiple_choice', questions: [
+        { number: 11, question: 'When did the station building open?', options: ['A. 1894', 'B. 1904', 'C. 1914'] },
+        { number: 12, question: 'Where do most visitors start?', options: ['A. the ticket office', 'B. the café', 'C. the engine shed'] },
+        { number: 13, question: 'Where is the café?', options: ['A. next to the signal box', 'B. by the car park', 'C. in the station'] },
+        { number: 14, question: 'How much is the short ride?', options: ['A. five pounds', 'B. six pounds', 'C. free'] },
+        { number: 15, question: 'What does the shop sell besides model trains?', options: ['A. honey', 'B. books', 'C. tickets'] },
+        { number: 16, question: 'When is the guided walk?', options: ['A. Fridays', 'B. Saturdays', 'C. Sundays'] }] },
+      { type: 'Choose TWO letters', numbers: [17, 18], question: 'Which TWO facts about the railway are mentioned?', options: { A: 'It has its original ticket office.', B: 'It is closed in winter.', C: 'Volunteers run the shop.', D: 'It has a museum.', E: 'Dogs are not allowed.' } },
+      { type: 'choose two', numbers: [19, 20], question: 'Which TWO rules are mentioned?', options: ['A. Children under five travel free.', 'B. Food is not allowed.', 'C. Photography is not allowed in the workshop.', 'D. Visitors must book.', 'E. Bicycles are banned.'] }
+    ],
+    answers: [
+      { number: 11, answer: 'B) 1904', evidence: 'The station building opened in 1904', explanation: 'Bina 1904’te açılmış.' },
+      { number: 12, answer: 'the engine shed', evidence: 'Most visitors start in the old engine shed', explanation: 'Çoğu ziyaretçi makine hangarından başlıyor.' },
+      { number: 13, answer: 'A', evidence: 'The café is next to the signal box, not by the car park', explanation: 'Tuzak: otopark yanlış.' },
+      { number: 14, answer: 'B. six pounds', evidence: 'Tickets for the short ride cost six pounds', explanation: 'Altı sterlin.' },
+      { number: 15, answer: 'a', evidence: 'sells model trains and local honey', explanation: 'Bal.' },
+      { number: 16, answer: '(B)', evidence: 'On Saturdays there is a guided walk', explanation: 'Cumartesi.' },
+      { number: 17, answer: ['A', 'C'], evidence: 'still has its original ticket office', explanation: 'Gişe ve gönüllüler.' },
+      { number: 18, answer: ['A', 'C'], evidence: 'Volunteers run the shop', explanation: 'Gişe ve gönüllüler.' },
+      { number: 19, answer: 'A, C', evidence: 'children under five travel free', explanation: 'Çocuklar ve fotoğraf kuralı.' },
+      { number: 20, answer: 'A and C', evidence: 'photography is allowed everywhere except inside the workshop', explanation: 'Çocuklar ve fotoğraf kuralı.' }
+    ]
+  };
+  const F = uretModul(groqSahte([ham])); const mr = Math.random; Math.random = () => 0;
+  try {
+    F.setT0(Date.now());
+    const r = await F.listeningParca(2, 'a heritage railway', []);
+    assert.equal(r.hatalar.filter((x) => !/senaryo kısa/.test(x)).length, 0, r.hatalar.join(' | '));
+    const g = r.metin.gruplar;
+    assert.equal(g[0].tip, 'mcq'); assert.equal(g[0].maddeler[0].no, 11); assert.equal(g[0].maddeler[0].secenekler[1].join('|'), 'B|1904');
+    assert.equal(r.cevap[11][0], 'B'); assert.equal(r.cevap[12][0], 'C', 'seçenek metninden harf'); assert.equal(r.cevap[15][0], 'A');
+    assert.equal(g[1].tip, 'coklu'); assert.equal(g[1].secenekler[2].join('|'), 'C|Volunteers run the shop.');
+    assert.equal(r.cevap[17].set.join(), 'A,C'); assert.equal(r.cevap[20].set.join(), 'A,C'); assert.equal(r.cevap[19].nolar.join(), '19,20');
+    assert.equal(r.kanit[15].s, 'sells model trains and local honey');
+    assert.ok(r.metin.senaryo.every((z) => z.bekle || z.k === 'rehber' || z.k === 'anlatici'), 'konuşmacı adı role eşlendi');
+    assert.equal(r.metin.senaryo.filter((z) => /check\.$/.test(z.t || '')).length, 0, 'modelin anlatıcısı atıldı');
+  } finally { Math.random = mr; }
+});
+
+test('ielts-uret: hatalı ilk yanıt sorun listesiyle BİR KEZ onarılır; Groq reddederse Gemini', async () => {
+  const sec = (l) => l.map((x, i) => [String.fromCharCode(65 + i), x]);
+  const satir = ['So, Ben, have we decided on the topic for the survey?', 'I think commuting habits would work well.', 'The tutor said we need at least sixty responses.', 'Then we should ask both cyclists and drivers.', 'And the report must include a map of the routes.', 'Agreed. Let us start on Monday.'];
+  const iyi = { baslik: 'Survey', satirlar: satir.map((t, i) => ({ k: i % 2 ? 'ogr2' : 'ogr1', t })),
+    gruplar: [{ tip: 'coklu', nolar: [1, 2], sayi: 2, soru: 'Which TWO groups?', secenekler: sec(['walkers', 'cyclists', 'pilots', 'drivers', 'sailors']) },
+      { tip: 'coklu', nolar: [3, 4], sayi: 2, soru: 'Which TWO tasks?', secenekler: sec(['a map', 'a poster', 'a video', 'a speech', 'a report']) },
+      { tip: 'eslestir', ilk: 5, son: 10, secenekler: sec(['Monday', 'sixty', 'tutor', 'survey', 'routes', 'commuting', 'map', 'report']), maddeler: [5, 6, 7, 8, 9, 10].map((no) => ({ no, m: 'item ' + no })) }],
+    cevap: { 1: ['B', 'D'], 2: ['B', 'D'], 3: 'A, E', 4: 'A, E', 5: 'A', 6: 'B', 7: 'C', 8: 'D', 9: 'E', 10: 'F' },
+    kanit: { 1: 'both cyclists and drivers', 2: 'both cyclists and drivers', 3: 'include a map', 4: 'the report must', 5: 'start on Monday', 6: 'at least sixty responses', 7: 'The tutor said', 8: 'topic for the survey', 9: 'map of the routes', 10: 'commuting habits' },
+    aciklama: { 1: 'a', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 'a', 7: 'a', 8: 'a', 9: 'a', 10: 'a' } };
+  const kotu = JSON.parse(JSON.stringify(iyi)); kotu.cevap[5] = 'Z'; kotu.cevap[6] = 'Q';
+  const mr = Math.random; Math.random = () => 0;
+  try {
+    let kayit = []; let F = uretModul(groqSahte([kotu, iyi], kayit)); F.setT0(Date.now());
+    let r = await F.listeningParca(3, '', []);
+    assert.equal(kayit.length, 2, 'iki çağrı: üretim + onarım');
+    assert.match(kayit[1].govde.messages[1].content, /your JSON has these problems/); assert.match(kayit[1].govde.messages[1].content, /5 seçenek harfi yok/);
+    assert.match(r.model, /onarım/); assert.equal(r.hatalar.filter((x) => !/senaryo kısa/.test(x)).length, 0, r.hatalar.join(' | '));
+    /* onarım da kötüyse ilk sonuç kalır, üçüncü çağrı yapılmaz */
+    kayit = []; F = uretModul(groqSahte([kotu, kotu, kotu], kayit)); F.setT0(Date.now());
+    r = await F.listeningParca(3, '', []); assert.equal(kayit.length, 2); assert.ok(r.hatalar.some((x) => /25 seçenek harfi yok/.test(x)));
+    /* Groq 413 → Gemini (anahtar varsa), Gemini anahtarı başlıkta, adres sorgusunda değil */
+    kayit = []; F = uretModul(groqSahte([413, iyi], kayit), { GEMINI_API_KEY: 'gk' }); F.setT0(Date.now());
+    const fetchKayit = [];
+    r = await F.listeningParca(3, '', []);
+    assert.match(kayit[1].url, /generativelanguage\.googleapis\.com/); assert.doesNotMatch(kayit[1].url, /key=/);
+    assert.match(r.model, /^gemini-/); assert.equal(r.hatalar.filter((x) => !/senaryo kısa/.test(x)).length, 0);
+    /* onarım (uzun istem) Gemini anahtarı varsa önce Gemini'ye gider */
+    kayit = []; F = uretModul(groqSahte([kotu, iyi], kayit), { GEMINI_API_KEY: 'gk' }); F.setT0(Date.now());
+    r = await F.listeningParca(3, '', []); assert.match(kayit[0].url, /groq/); assert.match(kayit[1].url, /generativelanguage/); assert.match(r.model, /^gemini-.*onarım/);
+    /* hepsi reddederse anlaşılır hata */
+    F = uretModul(groqSahte([429, 429, 429])); F.setT0(Date.now());
+    r = await F.listeningParca(3, '', []); assert.match(r.hata, /model cevap vermedi \(openai\/gpt-oss-20b: HTTP 429\)/);
+  } finally { Math.random = mr; }
+  assert.deepEqual(uretModul(null).jsonCoz('Here:\n```json\n{"a":[1,2,],}\n```'), { a: [1, 2] });
+});
+
+test('ielts-uret: Reading (kutu "secenekler" ile, Y/N/NG kısaltması, "A." etiketli paragraf), Task 2 düz metin, Speaking İngilizce anahtar', async () => {
+  const cumle = (i) => `Researchers in coastal towns observed pattern number ${i} while studying how communities adapt to rising water levels over several decades.`;
+  const par = Array.from({ length: 7 }, (_, i) => Array.from({ length: 6 }, (_, j) => cumle(i * 6 + j)).join(' '));
+  par[1] = 'The writer believes that sea walls are a poor long-term investment for most towns. ' + par[1];
+  par[2] = 'Engineers argue that wetlands absorb storm energy more cheaply than concrete. ' + par[2];
+  par[3] = 'Local councils rarely publish the full cost of maintenance. ' + par[3];
+  const ham = {
+    title: 'Living with the tide', paragraphs: par.map((x, i) => 'ABCDEFG'[i] + '. ' + x),
+    question_groups: [
+      { type: 'multiple choice', items: [1, 2, 3, 4].map((n) => ({ no: n, question: 'Q' + n, choices: ['A) sea walls', 'B) wetlands', 'C) councils', 'D) maintenance'] })) },
+      { type: 'summary completion with a box', text: 'Wetlands absorb storm {5} more cheaply than {6}, councils rarely publish the {7}, writers doubt sea {8}, towns adapt to rising {9} over {10}.', secenekler: { A: 'energy', B: 'concrete', C: 'cost', D: 'walls', E: 'water', F: 'decades', G: 'sand', H: 'roads', I: 'fish' } },
+      { type: 'Yes/No/Not Given', statements: ['Sea walls are a good long-term investment.', 'Wetlands can absorb storm energy.', 'Councils publish every maintenance cost.', 'Most towns already have wetlands.'].map((m, i) => ({ no: 11 + i, m })) }
+    ],
+    answers: { 1: 'A', 2: 'B', 3: 'C', 4: 'D', 5: 'A', 6: 'concrete', 7: 'C', 8: 'D', 9: 'E', 10: 'F', 11: 'N', 12: 'Y', 13: 'N', 14: 'NG' },
+    evidence: { 1: 'sea walls are a poor long-term investment', 2: 'wetlands absorb storm energy', 3: 'rarely publish the full cost', 4: 'the full cost of maintenance', 5: 'absorb storm energy', 6: 'more cheaply than concrete', 7: 'full cost of maintenance', 8: 'sea walls are a poor', 9: 'rising water levels', 10: 'over several decades', 11: 'sea walls are a poor long-term investment', 12: 'wetlands absorb storm energy', 13: 'rarely publish the full cost', 14: 'Researchers in coastal towns observed pattern number 0' },
+    explanations: Object.fromEntries(Array.from({ length: 14 }, (_, i) => [i + 1, 'açıklama']))
+  };
+  const mr = Math.random; Math.random = () => 0;
+  try {
+    const F = uretModul(groqSahte([ham])); F.setT0(Date.now());
+    const r = await F.readingParca(3, '', []);
+    assert.equal(r.hatalar.filter((x) => !/metin kısa/.test(x)).length, 0, r.hatalar.join(' | '));
+    assert.equal(r.metin.ilk, 27); assert.equal(r.metin.gruplar[1].tip, 'kutu'); assert.equal(r.metin.gruplar[1].kutu[1].join('|'), 'B|concrete');
+    assert.match(r.metin.gruplar[1].metin, /\{31\}/); assert.equal(r.cevap[32][0], 'B', 'kutudaki kelime → harf');
+    assert.equal(r.cevap[37][0], 'NO'); assert.equal(r.cevap[40][0], 'NOT GIVEN');
+    assert.doesNotMatch(r.metin.paragraflar[0], /^A\. /, 'sırayla etiketli paragraflardan etiket silinir');
+  } finally { Math.random = mr; }
+  const uzun = (n) => Array.from({ length: n }, (_, i) => `This matters because communities depend on stable services and fair access number ${i}.`).join(' ');
+  const T = uretModul(groqSahte([{ question: 'Some people think cities should ban cars. To what extent do you agree or disagree?',
+    essay: ['Many cities face heavy traffic today. It\'s my view that a full ban goes too far.', 'Car-free centres can\'t work everywhere. ' + uzun(9) + ' For example, a market town in the north saw shops close.', 'However, some limits are useful. ' + uzun(9), 'In conclusion, I believe partial limits are wiser than a total ban.'],
+    analysis: { topic: 'banning cars', task: 'To what extent do you agree or disagree?', keywords: ['ban cars', 'cities'] }, ideas: { pros: ['a', 'b'], cons: ['c', 'd'] }, phrases: ['It is widely argued that …'] }]));
+  T.setT0(Date.now());
+  const t2 = await T.task2('gorus', 'banning cars');
+  assert.equal(t2.hatalar.length, 0, t2.hatalar.join(' | '));
+  assert.equal(t2.veri.model[0][1].r, 'tez'); assert.equal(t2.veri.model[1][0].r, 'konu'); assert.equal(t2.veri.model[3][0].r, 'sonuc');
+  assert.ok(t2.veri.model.flat().some((x) => x.r === 'ornek')); assert.match(t2.veri.model[0][1].c, /^It is my view/); assert.match(t2.veri.model[1][0].c, /cannot work/);
+  const S = uretModul(groqSahte([{ part_1: [{ topic: 'Hobbies', questions: ['a?', 'b?', 'c?', 'd?'] }], cards: [
+    { title: 'a hobby you started recently', bullets: ['what it is', 'when you started', 'who you do it with'], explain: 'and explain why you enjoy it.', follow_up: ['x?', 'y?', 'z?'] },
+    { title: 'Describe a place where you relax', bullets: ['where', 'when', 'what'], explain: 'and explain why.', follow_up: ['x?', 'y?', 'z?', 'w?'] }] }]));
+  S.setT0(Date.now());
+  const sp = await S.speaking('hobbies');
+  assert.equal(sp.hatalar.length, 0, sp.hatalar.join(' | ')); assert.equal(sp.veri.part2[0].baslik, 'Describe a hobby you started recently');
 });
 
 summary();

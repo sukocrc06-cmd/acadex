@@ -40,7 +40,8 @@
   var hataAd = function (e) {
     var m = errMsg(e);
     if (/ielts_taslak|ielts_icerik_yonet|does not exist|PGRST20|42P01|42883/i.test(m)) return 'Önce Supabase SQL Editor\'de 20261214_ielts_uretim.sql çalıştırılmalı.';
-    if (/Failed to send|FunctionsFetchError|404/i.test(m)) return 'ielts-uret fonksiyonu yayında değil (Supabase panelinden deploy).';
+    if (/Failed to send|FunctionsFetchError|404/i.test(m)) return 'ielts-uret fonksiyonu yayında değil (Supabase panelinden deploy; adres …/functions/v1/ielts-uret olmalı).';
+    if (/546|504|timeout|WORKER_LIMIT|non-2xx/i.test(m)) return 'Üretim zaman sınırına takıldı: taslaktaki "… üret" düğmesiyle o parçayı yeniden üret.';
     return m;
   };
 
@@ -67,6 +68,14 @@
   };
 
   /* ---------- önizleme ---------- */
+  /* taslak denetimden geçmemiş olabilir: cevap dizi, metin, nesne ya da boş gelebilir; önizleme hiçbirinde çökmez */
+  var cevapYaz = function (c) {
+    if (c == null) return '—';
+    if (Array.isArray(c)) return c.map(metinYaz).join(' / ');
+    if (typeof c === 'object') return Array.isArray(c.set) ? c.set.join(', ') : metinYaz(c);
+    return String(c);
+  };
+  var metinYaz = function (x) { return x == null ? '' : typeof x === 'object' ? (x.s || x.metin || JSON.stringify(x)) : String(x); };
   var onizle = function (t) {
     var v = t.veri || {}, an = t.anahtar || {};
     if (t.bolum === 'reading' || t.bolum === 'listening') {
@@ -74,11 +83,11 @@
         var govde = m.paragraflar ? m.paragraflar.map(function (p, i) { return '<p>' + (m.harfli ? '<b>' + String.fromCharCode(65 + i) + '</b> ' : '') + X(p) + '</p>'; }).join('')
           : (m.senaryo || []).map(function (z) { return z.bekle ? '<p class="sub">⏸ ' + z.bekle + ' sn · ' + X(z.n || '') + '</p>' : '<p><b>' + X(((v.roller || {})[z.k] || {}).ad || z.k) + ':</b> ' + X(z.t) + '</p>'; }).join('');
         var sorular = (m.gruplar || []).map(function (g) {
-          var nolar = g.nolar || []; if (!nolar.length) for (var i = g.ilk; i <= g.son; i++) nolar.push(i);
-          return '<li><b>' + X(g.tip) + '</b> ' + X(nolar[0] + '–' + nolar[nolar.length - 1]) + ' · ' + X(g.yonerge || g.soru || '') +
+          var nolar = (g.nolar || []).slice(); if (!nolar.length && g.ilk > 0 && g.son >= g.ilk && g.son - g.ilk < 60) for (var i = g.ilk; i <= g.son; i++) nolar.push(i);
+          return '<li><b>' + X(g.tip) + '</b> ' + X(nolar.length ? nolar[0] + '–' + nolar[nolar.length - 1] : '?') + ' · ' + X(g.yonerge || g.soru || '') +
             '<ul>' + nolar.map(function (n) {
               var mad = (g.maddeler || []).find(function (x) { return x.no === n; }), c = (an.cevap || {})[n];
-              return '<li>' + n + '. ' + X(mad ? (mad.m || mad.soru || '') : '') + ' → <b>' + X(c && c.set ? c.set.join(', ') : (c || []).join(' / ')) + '</b> <span class="sub">' + X((an.aciklama || {})[n] || '') + '</span></li>';
+              return '<li>' + n + '. ' + X(mad ? (mad.m || mad.soru || '') : '') + ' → <b>' + X(cevapYaz(c)) + '</b> <span class="sub">' + X(metinYaz((an.aciklama || {})[n])) + '</span></li>';
             }).join('') + '</ul></li>';
         }).join('');
         var kay = m.kaynak ? '<p class="sub">Bilgi kaynağı (kamu malı): <a href="' + X(m.kaynak.url) + '" target="_blank" rel="noopener noreferrer">' + X(m.kaynak.baslik || m.kaynak.url) + '</a></p>' : '';
@@ -112,8 +121,17 @@
       for (var i = 0; i < nolar.length; i++) {
         prog(b.parcaAd + ' ' + nolar[i] + ' yazılıyor… (' + (i + 1) + '/' + nolar.length + ')');
         var g = { islem: 'parca', bolum: bolum, parca: nolar[i], taslak_id: id || (t && t.id) || null, konu: konu }; if (kaynaklar && kaynaklar[nolar[i] - 1]) g.kaynak = kaynaklar[nolar[i] - 1];
-        t = await cagir(g);
-        id = t.id;
+        /* bir parça ağ/zaman sınırına takılırsa öteki parçalar yine üretilir; eksik parça taslakta "… üret" düğmesiyle tamamlanır */
+        try { t = await cagir(g); id = t.id; }
+        catch (er) {
+          if (!id) {   /* taslak ilk çağrıda oluşur: kimliği bilmiyorsak sunucudaki son taslağı al */
+            await yukle().catch(function () {});
+            var son = Z.taslak.find(function (x) { return x.bolum === bolum && x.durum === 'uretiliyor'; });
+            if (!son) throw er;
+            id = son.id; t = son;
+          }
+          toast(b.parcaAd + ' ' + nolar[i] + ': ' + hataAd(er), true);
+        }
       }
       return t;
     };

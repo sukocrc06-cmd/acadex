@@ -22,32 +22,84 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' }
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-/* ---------------- model ---------------- */
-async function groq(sistem: string, istem: string, tok: number): Promise<{ veri: any, model: string } | null> {
-  const key = Deno.env.get('GROQ_API_KEY'); if (!key) return null
-  for (const model of ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']) {
+/* ---------------- model ----------------
+   Sıra (IELTS_MODEL_SIRA ile değişir): Groq gpt-oss-120b → Gemini → Groq gpt-oss-20b.
+   Ücretsiz Groq dakikada 8000 jeton sayar ve isteğin İSTEDİĞİ çıktıyı da sayar: çıktı payı istem
+   boyuna göre kısılır, sığmıyorsa Groq atlanır. Her denemenin sonucu günlüğe yazılır (yalnız kod/sayı).
+   Bir isteğin bütün çağrıları 140 sn'ye sığar (T0, kalan); Supabase sınırı ~150 sn. */
+let T0 = Date.now()
+const kalan = () => 140000 - (Date.now() - T0)
+let SON_HATA = ''
+/* model yanıtındaki JSON: ```json çiti, baştaki/sondaki yazı, sondaki virgül tolere edilir */
+function jsonCoz(t: string): any {
+  let s = String(t || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '')
+  const a = s.indexOf('{'), b = s.lastIndexOf('}')
+  if (a < 0 || b <= a) throw new Error('json yok')
+  s = s.slice(a, b + 1)
+  try { return JSON.parse(s) } catch (_e) { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1')) }
+}
+const jetonTah = (t: string) => Math.ceil(t.length / 3.2)
+async function groqCagir(model: string, sistem: string, istem: string, tok: number): Promise<any> {
+  const key = Deno.env.get('GROQ_API_KEY'); if (!key) { SON_HATA = 'groq anahtarı yok'; return null }
+  const tpm = Number(Deno.env.get('SUNUM_GROQ_TPM') || Deno.env.get('IELTS_GROQ_TPM') || 8000)
+  const cikis = Math.min(tok, tpm - 200 - jetonTah(sistem + istem))
+  if (cikis < 2500) { SON_HATA = model + ': istem çok uzun (' + jetonTah(sistem + istem) + ' jeton)'; console.log('ielts-uret ' + SON_HATA); return null }
+  const sure = Math.min(95000, kalan() - 5000); if (sure < 15000) { SON_HATA = 'süre doldu'; return null }
+  try {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(sure), headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, temperature: 0.7, max_completion_tokens: cikis, reasoning_effort: 'low', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sistem }, { role: 'user', content: istem }] }) })
+    if (!r.ok) { SON_HATA = model + ': HTTP ' + r.status; console.log('ielts-uret ' + SON_HATA); return null }
+    const d = await r.json(), ch = d?.choices?.[0]
+    if (ch?.finish_reason === 'length') { SON_HATA = model + ': yanıt kesildi'; console.log('ielts-uret ' + SON_HATA); return null }
+    return jsonCoz(ch?.message?.content || '')
+  } catch (e) { SON_HATA = model + ': ' + (e instanceof Error && e.name === 'TimeoutError' ? 'zaman aşımı' : 'okunamadı'); console.log('ielts-uret ' + SON_HATA); return null }
+}
+async function geminiCagir(sistem: string, istem: string, tok: number): Promise<{ veri: any, model: string } | null> {
+  const key = Deno.env.get('GEMINI_API_KEY'); if (!key) return null
+  const adlar = [...new Set([Deno.env.get('IELTS_GEMINI_MODEL') || '', 'gemini-3.5-flash', 'gemini-2.5-flash'].filter((x) => /^gemini-[\w.-]+$/.test(x)))]
+  for (const model of adlar) {
+    const sure = Math.min(100000, kalan() - 5000); if (sure < 15000) { SON_HATA = 'süre doldu'; return null }
     try {
-      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0.8, max_completion_tokens: tok, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sistem }, { role: 'user', content: istem }] }) })
-      if (!r.ok) continue
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(sure), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sistem }] }, contents: [{ role: 'user', parts: [{ text: istem }] }], generationConfig: { temperature: 0.7, maxOutputTokens: Math.max(tok * 2, 12000), responseMimeType: 'application/json' } }) })
+      if (!r.ok) { SON_HATA = model + ': HTTP ' + r.status; console.log('ielts-uret ' + SON_HATA); if (r.status === 404) continue; return null }
       const d = await r.json()
-      return { veri: JSON.parse(d?.choices?.[0]?.message?.content || ''), model }
-    } catch (_e) { /* sonraki model */ }
+      return { veri: jsonCoz(d?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || '').join('') || ''), model }
+    } catch (e) { SON_HATA = model + ': ' + (e instanceof Error && e.name === 'TimeoutError' ? 'zaman aşımı' : 'okunamadı'); console.log('ielts-uret ' + SON_HATA) }
   }
   return null
 }
-async function gemini(sistem: string, istem: string): Promise<{ veri: any, model: string } | null> {
-  const key = Deno.env.get('GEMINI_API_KEY'); if (!key) return null
-  const model = 'gemini-2.5-flash'
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: sistem }] }, contents: [{ role: 'user', parts: [{ text: istem }] }], generationConfig: { temperature: 0.8, responseMimeType: 'application/json' } }) })
-    if (!r.ok) return null
-    const d = await r.json()
-    return { veri: JSON.parse(d?.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join('') || ''), model }
-  } catch (_e) { return null }
+async function uret(sistem: string, istem: string, tok = 7000, uzun = false): Promise<{ veri: any, model: string } | null> {
+  let sira = String(Deno.env.get('IELTS_MODEL_SIRA') || 'groq120,gemini,groq20').split(',').map((x) => x.trim())
+  /* onarım istemi önceki JSON'u da taşır: Groq'un dakikalık sınırına sığmaz, varsa Gemini önce */
+  if (uzun && sira.includes('gemini')) sira = ['gemini'].concat(sira.filter((x) => x !== 'gemini'))
+  for (const s of sira) {
+    if (kalan() < 20000) break
+    if (s === 'gemini') { const g = await geminiCagir(sistem, istem, tok); if (g && g.veri) return g; continue }
+    const model = s === 'groq20' ? 'openai/gpt-oss-20b' : s === 'groq120' ? 'openai/gpt-oss-120b' : ''
+    if (!model) continue
+    const v = await groqCagir(model, sistem, istem, tok); if (v) return { veri: v, model }
+  }
+  return null
 }
-async function uret(sistem: string, istem: string, tok = 9000) { return (await groq(sistem, istem, tok)) || (await gemini(sistem, istem)) }
+/* üret → düzelt + denetle → sorun varsa BİR KEZ sorun listesiyle onarım isteği (süre yetiyorsa); az hatalı olan kalır */
+async function uretDenetle(istem: string, tok: number, isle: (v: any) => { hatalar: string[], [k: string]: any }): Promise<any> {
+  const s1 = await uret(SISTEM, istem, tok)
+  if (!s1) return { hata: 'model cevap vermedi (' + (SON_HATA || 'bilinmiyor') + ')' }
+  let r: any = isle(JSON.parse(JSON.stringify(s1.veri))), model = s1.model
+  if (r.hatalar.length && kalan() > 60000) {
+    const onar = `${istem}
+
+You already answered this task, but your JSON has these problems (listed in Turkish):
+${r.hatalar.slice(0, 25).map((x: string) => '- ' + x).join('\n')}
+Your previous JSON:
+${JSON.stringify(s1.veri).slice(0, 24000)}
+Return the COMPLETE corrected JSON object in the same shape. Fix every problem; keep everything else the same.`
+    const s2 = await uret(SISTEM, onar, tok, true)
+    if (s2) { const r2 = isle(JSON.parse(JSON.stringify(s2.veri))); console.log(`ielts-uret onarım: ${r.hatalar.length} → ${r2.hatalar.length} hata`); if (r2.hatalar.length < r.hatalar.length) { r = r2; model = s2.model + ' · onarım' } }
+  }
+  return { ...r, model }
+}
 
 const SISTEM = `You write ORIGINAL practice material for IELTS Academic, for Acadex (an education platform). Rules:
 - Everything must be newly written. Never copy or closely paraphrase published IELTS books, tests or websites.
@@ -86,6 +138,209 @@ function numarala(p: any, ilk: number) {
   for (const k of Object.keys(p.cevap)) { const c = p.cevap[k]; if (c && c.nolar) c.nolar = c.nolar.map(g) }
 }
 
+/* ---------------- MODEL ÇIKTISINI DÜZELT ----------------
+   Modeller aynı şeyi farklı biçimde yazabiliyor: İngilizce anahtar adları (type/options/answers),
+   "A. metin" ya da {"A":"…"} seçenekler, "A) Friday" cevap, sınavdaki genel numara (21–30),
+   "___ (5)" boşluk, cevabın maddenin içinde olması… Hepsi önce sitenin biçimine çevrilir, denetim
+   ondan sonra yapılır. Anlam değiştirilmez: çevrilemeyen şey denetimde hata olarak kalır. */
+const TIP_ES: Record<string, string> = {
+  tfng: 'tfng', true_false_not_given: 'tfng', ynng: 'ynng', yes_no_not_given: 'ynng', bosluk: 'bosluk', kisa: 'kisa', short_answer: 'kisa', short_answer_questions: 'kisa',
+  mcq: 'mcq', multiple_choice: 'mcq', coklu: 'coklu', paragraf: 'paragraf', baslik: 'baslik', ozellik: 'ozellik', sonek: 'sonek', eslestir: 'eslestir', kutu: 'kutu', plan: 'plan'
+}
+function tipCoz(t: unknown): string {
+  const k = String(t || '').toLowerCase().trim().replace(/[\s/-]+/g, '_')
+  if (TIP_ES[k]) return TIP_ES[k]
+  if (/true.*false/.test(k)) return 'tfng'
+  if (/yes.*no/.test(k)) return 'ynng'
+  if (/heading/.test(k)) return 'baslik'
+  if (/ending/.test(k)) return 'sonek'
+  if (/(choose|select)_?(two|2|three|3)|multiple_answer|multi_select/.test(k)) return 'coklu'
+  if (/paragraph|section_contain|which_paragraph/.test(k)) return 'paragraf'
+  if (/feature|people|person/.test(k)) return 'ozellik'
+  if (/box|word_list|list_of_words/.test(k)) return 'kutu'
+  if (/match/.test(k)) return 'eslestir'
+  if (/multiple_choice|mcq|choice/.test(k)) return 'mcq'
+  if (/short/.test(k)) return 'kisa'
+  if (/complet|gap|blank|fill|note|form|table|summary|sentence/.test(k)) return 'bosluk'
+  return k
+}
+const ROMA = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii']
+/* seçenek listesi → [[harf, metin]] */
+function secCoz(x: any, roma = false): [string, string][] {
+  if (!x) return []
+  const harf = (i: number) => roma ? ROMA[i] || String(i + 1) : String.fromCharCode(65 + i)
+  const temizH = (h: unknown) => { const s = String(h ?? '').trim().replace(/^\(|[.):]$/g, '').trim(); return roma ? s.toLowerCase() : s.toUpperCase() }
+  if (!Array.isArray(x) && typeof x === 'object') return Object.keys(x).map((k) => [temizH(k), String(x[k])])
+  if (!Array.isArray(x)) return []
+  return x.map((o: any, i: number): [string, string] => {
+    if (Array.isArray(o)) return [temizH(o[0]), String(o[1] ?? '')]
+    if (o && typeof o === 'object') return [temizH(o.harf ?? o.letter ?? o.key ?? o.id ?? o.label ?? harf(i)), String(o.metin ?? o.text ?? o.option ?? o.value ?? o.heading ?? '')]
+    const s = String(o ?? ''), m = roma ? /^\s*\(?([ivx]{1,4})[.):]\s+(.+)$/i.exec(s) : /^\s*\(?([A-Z])[.):]\s+(.+)$/.exec(s)
+    return m ? [temizH(m[1]), m[2]] : [harf(i), s]
+  }).filter((o) => o[0] && o[1])
+}
+/* cevaptaki harfi bul: "B", "(b)", "B. Friday", ya da seçeneğin metni */
+function harfCoz(c: unknown, sec: [string, string][], roma = false): string {
+  const s = String(c ?? '').trim()
+  const m = roma ? /^\(?([ivx]{1,4})\)?(?:[.):\s]|$)/i.exec(s) : /^\(?([A-Za-z])\)?(?:[.):\s]|$)/.exec(s)
+  if (m) { const h = roma ? m[1].toLowerCase() : m[1].toUpperCase(); if (!sec.length || sec.some((x) => x[0] === h)) return h }
+  const es = sec.find((x) => norm(x[1]) === norm(s) || (norm(s).length > 3 && norm(x[1]).includes(norm(s))))
+  return es ? es[0] : (roma ? s.toLowerCase() : s.toUpperCase())
+}
+const sayiAl = (x: unknown) => { const m = /(\d+)/.exec(String(x ?? '')); return m ? Number(m[1]) : NaN }
+/* "___ (5)", "(5) ___", "[5]", "{{5}}", "Q5 ____" → {5} */
+const bosYer = (t: unknown) => String(t ?? '').replace(/\{\{\s*(\d+)\s*\}\}/g, '{$1}').replace(/\{\s*(\d+)\s*\}/g, '{$1}').replace(/\[\s*(\d+)\s*\]/g, '{$1}')
+  .replace(/_{2,}\s*\(\s*(\d+)\s*\)/g, '{$1}').replace(/\(\s*(\d+)\s*\)\s*_{2,}/g, '{$1}').replace(/\b(?:Q|Question\s*)(\d+)\s*_{2,}/gi, '{$1}')
+const yerNolar = (t: string) => (t.match(/\{(\d+)\}/g) || []).map((x) => Number(x.slice(1, -1)))
+
+function grupDuzelt(g: any, sira: { n: number }): any {
+  const tip = tipCoz(g.tip ?? g.type ?? g.question_type)
+  const gr: any = { tip, yonerge: String(g.yonerge ?? g.instructions ?? g.instruction ?? '') }
+  const madHam = g.maddeler ?? g.items ?? g.questions ?? g.statements ?? []
+  let mad = (Array.isArray(madHam) ? madHam : []).map((x: any) => (typeof x === 'string' ? { m: x } : x || {})).map((x: any) => ({
+    no: sayiAl(x.no ?? x.number ?? x.n ?? x.q ?? x.id), m: String(x.m ?? x.text ?? x.statement ?? x.question ?? x.item ?? x.prompt ?? x.soru ?? ''),
+    soru: x.soru ?? x.question ?? x.stem ?? x.m ?? x.text, sec: x.secenekler ?? x.options ?? x.choices, cevap: x.cevap ?? x.answer ?? x.correct, kanit: x.kanit ?? x.evidence ?? x.quote, aciklama: x.aciklama ?? x.explanation
+  }))
+  /* numarası olmayan maddeler sırayla numaralanır */
+  mad.forEach((x: any) => { if (!(x.no > 0)) x.no = NaN })
+  const nolarHam = Array.isArray(g.nolar ?? g.numbers) ? (g.nolar ?? g.numbers).map(sayiAl) : null
+  let ilk = sayiAl(g.ilk ?? g.from ?? g.start), son = sayiAl(g.son ?? g.to ?? g.end)
+  const rng = /(\d+)\s*[-–]\s*(\d+)/.exec(String(g.questions_range ?? g.aralik ?? ''))
+  if (rng) { ilk = +rng[1]; son = +rng[2] }
+
+  if (tip === 'bosluk' || tip === 'kutu') {
+    let satir: string[] = (g.satirlar ?? g.lines ?? g.notes ?? null) as any
+    let metin = g.metin ?? g.text ?? g.summary ?? null
+    if (!satir && !metin && mad.length) satir = mad.map((x: any) => /_{2,}|\{\d+\}|\[\d+\]/.test(x.m) ? x.m.replace(/_{2,}/, '{' + (x.no > 0 ? x.no : '?') + '}') : x.m + ' {' + (x.no > 0 ? x.no : '?') + '}')
+    if (satir && !Array.isArray(satir)) satir = [String(satir)]
+    satir = (satir || []).map(bosYer); if (metin != null) metin = bosYer(metin)
+    /* soru işaretli boşluklar sırayla numaralanır */
+    let say = 0, bas = !isNaN(ilk) ? ilk : sira.n
+    const doldur = (t: string) => t.replace(/\{\?\}/g, () => '{' + (bas + say++) + '}')
+    satir = satir.map(doldur); if (metin != null) metin = doldur(metin)
+    if (tip === 'kutu') { gr.metin = metin != null ? metin : satir.join(' '); gr.kutu = secCoz(g.kutu ?? g.secenekler ?? g.options ?? g.words ?? g.box); gr.baslik = String(g.baslik ?? g.title ?? '') }
+    else { gr.satirlar = satir.length ? satir : [String(metin ?? '')]; gr.sinir = Math.max(1, sayiAl(g.sinir ?? g.word_limit ?? 1) || 1); gr.bicim = g.bicim === 'ozet' || /summary/i.test(String(g.bicim ?? g.format ?? '')) ? 'ozet' : 'not'; gr.baslik = String(g.baslik ?? g.title ?? '') }
+    const nos = yerNolar(tip === 'kutu' ? gr.metin : gr.satirlar.join(' '))
+    if (nos.length) { ilk = Math.min(...nos); son = Math.max(...nos) }
+    gr.ilk = ilk; gr.son = son
+    gr._cevap = mad.filter((x: any) => x.no > 0 && x.cevap != null).map((x: any) => [x.no, x.cevap, x.kanit, x.aciklama])
+    sira.n = (son > 0 ? son : sira.n) + 1
+    return gr
+  }
+  if (tip === 'coklu') {
+    const sayi = Math.max(2, sayiAl(g.sayi ?? g.count ?? g.choose ?? 2) || 2)
+    let nolar = nolarHam && nolarHam.every((x: number) => x > 0) ? nolarHam : !isNaN(ilk) ? Array.from({ length: sayi }, (_, i) => ilk + i) : Array.from({ length: sayi }, (_, i) => sira.n + i)
+    gr.nolar = nolar; gr.sayi = nolar.length; gr.soru = String(g.soru ?? g.question ?? mad[0]?.m ?? ''); gr.secenekler = secCoz(g.secenekler ?? g.options ?? g.choices ?? mad[0]?.sec)
+    const c = g.cevap ?? g.answer ?? g.answers ?? mad[0]?.cevap
+    if (c != null) gr._coklu = c
+    sira.n = Math.max(...nolar) + 1
+    return gr
+  }
+  /* madde tabanlı tipler */
+  let bas = !isNaN(ilk) ? ilk : sira.n
+  mad.forEach((x: any) => { if (!(x.no > 0)) x.no = bas++; else bas = x.no + 1 })
+  if (mad.length) { ilk = mad[0].no; son = mad[mad.length - 1].no }
+  gr.ilk = ilk; gr.son = son
+  const roma = tip === 'baslik'
+  if (tip === 'mcq') gr.maddeler = mad.map((x: any) => ({ no: x.no, soru: String(x.soru ?? x.m), secenekler: secCoz(x.sec ?? g.secenekler ?? g.options) }))
+  else gr.maddeler = mad.map((x: any) => ({ no: x.no, m: x.m }))
+  if (['eslestir', 'ozellik', 'sonek'].includes(tip)) { gr.secenekler = secCoz(g.secenekler ?? g.options ?? g.kutu ?? g.endings ?? g.box ?? g.list); gr.kutuBaslik = String(g.kutuBaslik ?? g.box_title ?? g.list_title ?? '') }
+  if (tip === 'baslik') gr.basliklar = secCoz(g.basliklar ?? g.headings ?? g.secenekler ?? g.options, true)
+  if (tip === 'paragraf') gr.harfler = Array.isArray(g.harfler) ? g.harfler.map((h: any) => String(h).toUpperCase()) : null
+  gr._cevap = mad.filter((x: any) => x.cevap != null).map((x: any) => [x.no, x.cevap, x.kanit, x.aciklama])
+  if (roma) gr._roma = true
+  sira.n = (son > 0 ? son : sira.n) + 1
+  return gr
+}
+/* soru grupları + cevap anahtarı; numaralar parçanın kendi 1..adet aralığına getirilir */
+function sorulariDuzelt(p: any, adet: number, globalIlk: number, parSay: number) {
+  const ham = p.gruplar ?? p.groups ?? p.question_groups ?? p.questions ?? []
+  const sira = { n: 1 }
+  p.gruplar = (Array.isArray(ham) ? ham : []).filter((g: any) => g && typeof g === 'object').map((g: any) => grupDuzelt(g, sira))
+  const harita = (o: any) => {
+    const r: any = {}
+    if (Array.isArray(o)) o.forEach((x: any, i: number) => { if (x && typeof x === 'object' && !Array.isArray(x)) r[sayiAl(x.no ?? x.number ?? x.q ?? i + 1)] = x.cevap ?? x.answer ?? x.value ?? x.kanit ?? x.evidence ?? x.aciklama ?? x.explanation; else r[i + 1] = x })
+    else if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (!isNaN(sayiAl(k))) r[sayiAl(k)] = o[k] })
+    return r
+  }
+  const anahtarDizi = Array.isArray(p.cevap ?? p.answers) ? (p.cevap ?? p.answers) : null
+  p.cevap = harita(p.cevap ?? p.answers ?? p.answer_key ?? {})
+  p.kanit = harita(p.kanit ?? p.evidence ?? {}); p.aciklama = harita(p.aciklama ?? p.explanations ?? p.explanation ?? {})
+  if (anahtarDizi) anahtarDizi.forEach((x: any, i: number) => { if (x && typeof x === 'object') { const n = sayiAl(x.no ?? x.number ?? x.q ?? i + 1); if (x.kanit ?? x.evidence) p.kanit[n] = x.kanit ?? x.evidence; if (x.aciklama ?? x.explanation) p.aciklama[n] = x.aciklama ?? x.explanation } })
+  for (const gr of p.gruplar) {
+    for (const [n, c, k, a] of gr._cevap || []) { if (p.cevap[n] == null) p.cevap[n] = c; if (k != null && p.kanit[n] == null) p.kanit[n] = k; if (a != null && p.aciklama[n] == null) p.aciklama[n] = a }
+    if (gr._coklu != null) for (const n of gr.nolar) if (p.cevap[n] == null) p.cevap[n] = gr._coklu
+    delete gr._cevap; delete gr._coklu
+  }
+  /* sınavdaki genel numarayla yazılmışsa (ör. 21–30) yerel 1..adet'e kaydır */
+  const hepsi: number[] = []
+  for (const gr of p.gruplar) hepsi.push(...(gr.nolar || (gr.maddeler ? gr.maddeler.map((m: any) => m.no) : []) as number[]), ...(gr.ilk > 0 ? [gr.ilk] : []))
+  const enk = hepsi.length ? Math.min(...hepsi) : 1
+  if (enk > 1 && (enk === globalIlk || Math.max(...hepsi) - enk + 1 === adet)) numarala(p, 2 - enk)
+  /* cevapları tipe göre biçime getir */
+  for (const gr of p.gruplar) {
+    const nolar: number[] = gr.nolar || Array.from({ length: (gr.son - gr.ilk + 1) || 0 }, (_, i) => gr.ilk + i)
+    if (gr.tip === 'coklu') {
+      const set = new Set<string>()
+      nolar.forEach((n) => { const c = p.cevap[n]; const l = c && typeof c === 'object' && !Array.isArray(c) ? c.set ?? c.answers ?? [] : Array.isArray(c) ? c : c != null ? String(c).split(/[,&/]|\band\b/) : []; (Array.isArray(l) ? l : [l]).forEach((x: any) => { const h = harfCoz(x, gr.secenekler); if (/^[A-Z]$/.test(h)) set.add(h) }) })
+      const s = [...set].sort(); nolar.forEach((n) => { p.cevap[n] = { set: s, nolar: nolar.slice() } })
+      continue
+    }
+    for (const n of nolar) {
+      let c = p.cevap[n]; if (c == null) continue
+      if (!Array.isArray(c)) c = typeof c === 'object' ? [c.metin ?? c.text ?? c.answer ?? ''] : String(c).split(/\s*\/\s*|\s+OR\s+/)
+      c = c.map((x: any) => String(x ?? '').trim().replace(/^["'“]+|["'”]+$/g, '').replace(/[.;,]+$/, '')).filter(Boolean)
+      if (gr.tip === 'tfng' || gr.tip === 'ynng') c = c.slice(0, 1).map((x: string) => { const u = x.toUpperCase().replace(/_/g, ' '); return /^(T|TRUE)$/.test(u) ? 'TRUE' : /^(F|FALSE)$/.test(u) ? 'FALSE' : /^(NG|NOT ?GIVEN)$/.test(u) ? 'NOT GIVEN' : /^(Y|YES)$/.test(u) ? 'YES' : /^(N|NO)$/.test(u) ? 'NO' : u })
+      else if (gr.tip === 'mcq') { const m = (gr.maddeler || []).find((x: any) => x.no === n); c = c.slice(0, 1).map((x: string) => harfCoz(x, m ? m.secenekler : [])) }
+      else if (gr.tip === 'baslik') c = c.slice(0, 1).map((x: string) => harfCoz(x, gr.basliklar, true))
+      else if (gr.tip === 'paragraf') c = c.slice(0, 1).map((x: string) => harfCoz(x.replace(/^paragraph\s+/i, ''), (gr.harfler || []).map((h: string) => [h, h])))
+      else if (gr.tip === 'kutu') c = c.slice(0, 1).map((x: string) => harfCoz(x, gr.kutu))
+      else if (['eslestir', 'ozellik', 'sonek'].includes(gr.tip)) c = c.slice(0, 1).map((x: string) => harfCoz(x, gr.secenekler))
+      p.cevap[n] = c
+      if (p.aciklama[n] != null && typeof p.aciklama[n] !== 'string') p.aciklama[n] = String(p.aciklama[n])
+    }
+    if (gr.tip === 'paragraf' && !gr.harfler) gr.harfler = harfler(Math.max(parSay, 1))
+    delete gr._roma
+  }
+}
+/* kanıt: önce modelin alıntısı birebir; olmazsa parçaları; olmazsa cevabı içeren ya da alıntıyla en çok örtüşen cümle */
+const cumleBol = (metin: string) => metin.split(/(?<=[.!?…])\s+|\n+/).map((s) => s.trim()).filter((s) => s.split(/\s+/).length >= 3)
+const kacis = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+function kanitBul(metin: string, k: unknown, cev: string[], soru: string): string | null {
+  const adaylar = ([] as any[]).concat(k ?? []).map((x) => (x && typeof x === 'object' ? x.s ?? x.metin ?? x.text : x)).map((x) => String(x ?? '').trim().replace(/^["'“]+|["'”]+$/g, '')).filter(Boolean)
+  for (const a of adaylar) {
+    const b = bul(metin, a); if (b) return b
+    for (const par of a.split(/\.{3}|…|["“”]|;\s/)) { if (par.trim().split(/\s+/).length >= 4) { const b2 = bul(metin, par.trim().replace(/[.,]$/, '')); if (b2) return b2 } }
+  }
+  const C = cumleBol(metin)
+  for (const c of cev) {
+    if (!c || /^(TRUE|FALSE|NOT GIVEN|YES|NO|[A-Z]|[ivx]{1,4})$/.test(c)) continue
+    const re = new RegExp('(^|[^\\w])' + kacis(c) + '($|[^\\w])', 'i'), s = C.find((x) => re.test(x)); if (s) return s
+  }
+  const sozler = (t: string) => [...new Set(norm(t).split(/[^a-z0-9']+/).filter((w) => w.length > 3))]
+  const ort = (hedef: string[], esik: number) => {
+    if (hedef.length < 3) return null
+    let iyi: string | null = null, en = 0
+    for (const s of C) { const w = new Set(sozler(s)), pay = hedef.filter((x) => w.has(x)).length / hedef.length; if (pay > en) { en = pay; iyi = s } }
+    return en >= esik ? iyi : null
+  }
+  return ort(sozler(adaylar.join(' ')), 0.6) || ort(sozler(soru), 0.5)
+}
+
+/* boşluk cevabı metinde mi: harf harf kodlanmış ad (H-E-N-D-R-Y) birleşik sayılır, 0–20 ve onluklar rakam/yazı eşleşir */
+const SAYI_AD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+const ONLUK: Record<string, number> = { thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100 }
+function cevapMetinde(metin: string, c: string): boolean {
+  const m = metin.toLowerCase(), x = String(c).toLowerCase().trim()
+  if (!x) return false
+  if (m.includes(x)) return true
+  const birlesik = m.replace(/\b(?:[a-z][-–.]\s?){2,}[a-z]\b/g, (k) => k.replace(/[-–.\s]/g, ''))
+  if (birlesik.includes(x.replace(/[-–.\s]/g, '')) && x.length > 2) return true
+  const sayi = /^\d+$/.test(x) ? Number(x) : SAYI_AD.indexOf(x) >= 0 ? SAYI_AD.indexOf(x) : ONLUK[x] ?? NaN
+  if (isNaN(sayi)) return false
+  const yazi = sayi <= 20 ? SAYI_AD[sayi] : Object.keys(ONLUK).find((k) => ONLUK[k] === sayi)
+  return new RegExp('\\b(' + sayi + (yazi ? '|' + yazi : '') + ')\\b').test(m)
+}
 /* bir metin/bölüm için denetim (tools/ielts-veri.js ile aynı kurallar) */
 function parcaDenetle(p: any, metin: string, ilk: number, son: number, izinli: string[], etiket: string): string[] {
   const h: string[] = [], nolar: number[] = []
@@ -100,20 +355,22 @@ function parcaDenetle(p: any, metin: string, ilk: number, son: number, izinli: s
       const c = p.cevap[n]
       if (!c) { h.push(`${etiket}: ${n} cevapsız`); continue }
       if (!p.aciklama[n]) h.push(`${etiket}: ${n} açıklamasız`)
-      const k = p.kanit[n], bulunan = typeof k === 'string' ? bul(metin, k) : null
+      const soru = gr.maddeler ? String(((gr.maddeler.find((x: any) => x.no === n) || {}) as any).m || ((gr.maddeler.find((x: any) => x.no === n) || {}) as any).soru || '') : (gr.satirlar || [gr.metin || '']).find((x: string) => x.includes('{' + n + '}')) || gr.soru || ''
+      const bulunan = kanitBul(metin, p.kanit[n], Array.isArray(c) ? c : [], String(soru).replace(/\{\d+\}/g, ' '))
       if (!bulunan) h.push(`${etiket}: ${n} kanıtı metinde birebir yok`); else p.kanit[n] = { m: 0, s: bulunan }
       const ilkC = Array.isArray(c) ? String(c[0] ?? '') : ''
       if (gr.tip === 'tfng' && !TF.includes(ilkC)) h.push(`${etiket}: ${n} TRUE/FALSE/NOT GIVEN değil`)
       if (gr.tip === 'ynng' && !YN.includes(ilkC)) h.push(`${etiket}: ${n} YES/NO/NOT GIVEN değil`)
+      if (['eslestir', 'ozellik', 'sonek'].includes(gr.tip) && (gr.secenekler || []).length < 3) { if (n === grNo[0]) h.push(`${etiket}: ${gr.ilk}–${gr.son} seçenek kutusu eksik`) }
       if ((gr.tip === 'bosluk' || gr.tip === 'kisa') && Array.isArray(c)) {
         if (c.some((x: string) => kelime(x) > (gr.sinir || 1))) h.push(`${etiket}: ${n} kelime sınırını aşıyor`)
-        if (!c.some((x: string) => metin.toLowerCase().includes(String(x).toLowerCase()))) h.push(`${etiket}: ${n} cevabı metinde geçmiyor`)
+        if (!c.some((x: string) => cevapMetinde(metin, x))) h.push(`${etiket}: ${n} cevabı metinde geçmiyor`)
       }
       if (gr.tip === 'mcq') { const m = (gr.maddeler || []).find((x: any) => x.no === n); if (!m || !(m.secenekler || []).some((s: any) => s[0] === ilkC)) h.push(`${etiket}: ${n} seçeneği yok`) }
       if (gr.tip === 'paragraf' && !(gr.harfler || []).includes(ilkC)) h.push(`${etiket}: ${n} paragraf harfi yok`)
       if (gr.tip === 'baslik' && !(gr.basliklar || []).some((b: any) => b[0] === ilkC)) h.push(`${etiket}: ${n} başlık yok`)
       if (['eslestir', 'ozellik', 'sonek'].includes(gr.tip) && !(gr.secenekler || []).some((b: any) => b[0] === ilkC)) h.push(`${etiket}: ${n} seçenek harfi yok`)
-      if (gr.tip === 'kutu' && !(gr.secenekler || []).some((s: any) => s[0] === ilkC)) h.push(`${etiket}: ${n} kutudaki harflerden biri değil`)
+      if (gr.tip === 'kutu' && !(gr.kutu || []).some((s: any) => s[0] === ilkC)) h.push(`${etiket}: ${n} kutudaki harflerden biri değil`)
       if ((gr.tip === 'tfng' || gr.tip === 'ynng') && gr.maddeler) { const mad = gr.maddeler.find((x: any) => x.no === n); if (mad && kelime(mad.m) >= 7 && norm(metin).includes(norm(mad.m))) h.push(`${etiket}: ${n} ifadesi metinden aynen alınmış (yeniden ifade edilmeli)`) }
       if (gr.tip === 'coklu') { const set = c && c.set; if (!Array.isArray(set) || set.length !== gr.sayi || set.some((x: string) => !(gr.secenekler || []).some((s: any) => s[0] === x))) h.push(`${etiket}: ${n} çoklu seçim anahtarı bozuk`) }
     }
@@ -200,7 +457,7 @@ function desenKur(desen: [string, number][], bolum: 'reading' | 'listening', n: 
       not: `"bosluk" bicim "not": notes with a title and ${k} gaps (${r}), sinir 1, yonerge "Complete the notes below. ${sinirYaz}"`,
       cumle: `"bosluk" bicim "not": ${k} separate sentences, one gap each (${r}), sinir 1, yonerge "Complete the sentences below. ${sinirYaz}"`,
       ozet: `"bosluk" bicim "ozet": one summary paragraph with ${k} gaps (${r}), sinir 1, yonerge "Complete the summary below. ${sinirYaz}"`,
-      kutu: `"kutu": a ${bolum === 'listening' ? 'flow-chart/summary' : 'summary'} ("metin" string) with ${k} gaps (${r}) completed from a list of ${k + 3} words/phrases A-${String.fromCharCode(64 + k + 3)} ("secenekler")`,
+      kutu: `"kutu": a ${bolum === 'listening' ? 'flow-chart/summary' : 'summary'} ("metin" string) with ${k} gaps (${r}) completed from a list of ${k + 3} words/phrases A-${String.fromCharCode(64 + k + 3)} ("kutu")`,
       paragraf: `"paragraf" ${k} items (${r}): which lettered paragraph contains the information`,
       baslik: `"baslik" ${k} paragraphs (${r}) with ${k + 2} headings in roman numerals`,
       ozellik: `"ozellik" ${k} statements (${r}) matched to 3-5 named people/groups A-E`,
@@ -226,11 +483,12 @@ const ORNEK_GRUP = `Group shapes (numbers are LOCAL, starting at 1 for this pass
 {"tip":"paragraf","ilk":1,"son":5,"harfler":["A","B","C","D","E","F","G"],"yonerge":"Which paragraph contains the following information?","maddeler":[{"no":1,"m":"a description of ..."}]}
 {"tip":"baslik","ilk":1,"son":7,"yonerge":"Choose the correct heading for each paragraph from the list of headings below.","basliklar":[["i","heading"],["ii","..."]],"maddeler":[{"no":1,"m":"Paragraph A"}]}
 {"tip":"ozellik","ilk":8,"son":11,"yonerge":"Match each statement with the correct group, A-E.","kutuBaslik":"List of groups","secenekler":[["A","..."]],"maddeler":[{"no":8,"m":"statement"}]}
-{"tip":"kutu","ilk":1,"son":5,"yonerge":"Complete the summary using the list of words, A-H, below.","baslik":"title","metin":"text with gaps {1} … {5}","secenekler":[["A","word"],["B","..."]]}
+{"tip":"kutu","ilk":1,"son":5,"yonerge":"Complete the summary using the list of words, A-H, below.","baslik":"title","metin":"text with gaps {1} … {5}","kutu":[["A","word"],["B","..."]]}
 {"tip":"coklu","nolar":[1,2],"sayi":2,"yonerge":"Choose TWO letters, A-E.","soru":"Which TWO ...?","secenekler":[["A","..."],["B","..."],["C","..."],["D","..."],["E","..."]]}
 {"tip":"sonek","ilk":5,"son":9,"yonerge":"Complete each sentence with the correct ending, A-H, below.","kutuBaslik":"List of endings","secenekler":[["A","ending."]],"maddeler":[{"no":5,"m":"sentence beginning"}]}
 Answer key: "cevap":{"1":["TRUE"],"5":["word"],...} (several accepted spellings allowed in the array); "kanit":{"1":"exact quotation copied word for word from the passage that proves the answer"}; "aciklama":{"1":"Türkçe açıklama"}.`
 
+const IZIN = { reading: ['tfng', 'ynng', 'bosluk', 'kisa', 'mcq', 'coklu', 'paragraf', 'baslik', 'ozellik', 'sonek', 'eslestir', 'kutu'], listening: ['mcq', 'coklu', 'eslestir', 'bosluk', 'kutu', 'kisa'] }
 async function readingParca(n: number, konu: string, kacin: string[], kay: any = null) {
   const pl = R_PLAN[n - 1], dz = desenKur(rastgele(STIL.reading.desen[n]), 'reading', n), adet = dz.adet, uz = STIL.reading.uzunluk[n]
   if (adet !== pl.son - pl.ilk + 1) return { hata: 'desen soru sayısı tutmuyor' }
@@ -243,16 +501,32 @@ Style rules: ${STIL.reading.kural.join(' ')}
 ${ORNEK_GRUP}
 Return: {"baslik":"title","alt":"optional subtitle","paragraflar":["paragraph text", ...],"gruplar":[...],"cevap":{},"kanit":{},"aciklama":{}}
 Every gap answer must appear word for word in the passage; every "kanit" must be an exact quotation.${kaynakIstem(kay)}`
-  const s = await uret(SISTEM, istem, 9000); if (!s) return { hata: 'model cevap vermedi' }
-  const p = s.veri || {}
-  if (!Array.isArray(p.paragraflar) || p.paragraflar.length < 4) return { hata: 'metin paragrafları eksik', model: s.model }
+  /* yerel numarayla düzelt + denetle (onarım isteği bu hataları görür) */
+  const isle = (p: any) => {
+    let par = p.paragraflar ?? p.paragraphs ?? p.passage ?? p.metin ?? p.text
+    if (typeof par === 'string') par = par.split(/\n\s*\n|\n/)
+    par = (Array.isArray(par) ? par : []).map((x: any) => String(typeof x === 'object' && x ? x.metin ?? x.text ?? '' : x ?? '').trim()).filter((x: string) => x.split(/\s+/).length > 3)
+    /* "A. …" etiketleri: harfli düzende ya da bütün paragraflar sırayla etiketliyse silinir */
+    const etk = (x: string, i: number) => new RegExp('^\\(?' + String.fromCharCode(65 + i) + '[.):]\\s+')
+    if (dz.harfli || par.every((x: string, i: number) => etk(x, i).test(x))) par = par.map((x: string, i: number) => x.replace(etk(x, i), ''))
+    p.paragraflar = par
+    if (par.length < 4) return { hatalar: ['Passage ' + n + ': metin paragrafları eksik'] }
+    sorulariDuzelt(p, adet, pl.ilk, par.length)
+    const metin = par.join('\n')
+    const hatalar = parcaDenetle(p, metin, 1, adet, IZIN.reading, 'Passage ' + n)
+    const kel = kelime(metin); if (kel < uz[0] - 150) hatalar.push('Passage ' + n + ': metin kısa (' + kel + ' kelime, en az ' + uz[0] + ')')
+    const kop = kay ? kopyaKontrol(kay.metin, metin) : null
+    if (kop) hatalar.push('Passage ' + n + ': kaynaktan ' + KOPYA_N + '+ kelime birebir alınmış ("' + kop + '")')
+    return { hatalar, p, metin }
+  }
+  const r = await uretDenetle(istem, 7000, isle)
+  if (r.hata) return r
+  if (!r.p) return { hata: r.hatalar[0] || 'biçim bozuk', model: r.model }
+  const p = r.p
   numarala(p, pl.ilk)
-  const metin = p.paragraflar.join('\n')
-  const hatalar = parcaDenetle(p, metin, pl.ilk, pl.son, dz.tipler, 'Passage ' + n)
-  const kop = kay ? kopyaKontrol(kay.metin, metin) : null
-  if (kop) hatalar.push('Passage ' + n + ': kaynaktan ' + KOPYA_N + '+ kelime birebir alınmış ("' + kop + '")')
+  const hatalar = parcaDenetle(p, r.metin, pl.ilk, pl.son, IZIN.reading, 'Passage ' + n).concat(r.hatalar.filter((x: string) => /metin kısa|kaynaktan/.test(x)))
   Object.values(p.kanit).forEach((k: any) => { if (k && typeof k === 'object') k.m = n })
-  return { model: s.model, hatalar, metin: { no: n, baslik: String(p.baslik || 'Passage ' + n), alt: p.alt ? String(p.alt) : '', sure: 20, harfli: dz.harfli, paragraflar: p.paragraflar.map(String), ilk: pl.ilk, son: pl.son, gruplar: p.gruplar, ...(kay ? { kaynak: { url: kay.url, baslik: kay.baslik } } : {}) }, cevap: p.cevap, kanit: p.kanit, aciklama: p.aciklama }
+  return { model: r.model, hatalar, metin: { no: n, baslik: String(p.baslik || p.title || 'Passage ' + n), alt: p.alt ? String(p.alt) : '', sure: 20, harfli: dz.harfli || p.gruplar.some((g: any) => g.tip === 'paragraf' || g.tip === 'baslik'), paragraflar: p.paragraflar, ilk: pl.ilk, son: pl.son, gruplar: p.gruplar, ...(kay ? { kaynak: { url: kay.url, baslik: kay.baslik } } : {}) }, cevap: p.cevap, kanit: p.kanit, aciklama: p.aciklama }
 }
 
 /* ---------------- LISTENING ---------------- */
@@ -272,8 +546,8 @@ const L_PLAN = [
   { ilk: 31, son: 40, roller: ['hoca'], tarif: 'Part 4: an academic lecture by hoca on a specific topic with accurate, widely known facts.', anlatim: 'a lecture' }
 ]
 async function listeningParca(n: number, konu: string, kacin: string[], kay: any = null) {
-  const pl = L_PLAN[n - 1], dz = desenKur(rastgele(STIL.listening.desen[n]), 'listening', n), uz = STIL.listening.uzunluk[n]
-  if (dz.adet !== pl.son - pl.ilk + 1) return { hata: 'desen soru sayısı tutmuyor' }
+  const pl = L_PLAN[n - 1], dz = desenKur(rastgele(STIL.listening.desen[n]), 'listening', n), uz = STIL.listening.uzunluk[n], adet = pl.son - pl.ilk + 1
+  if (dz.adet !== adet) return { hata: 'desen soru sayısı tutmuyor' }
   const istem = `Write IELTS Listening Part ${n} of 4 as a script with questions.
 Topic: ${kay ? 'based on the SOURCE NOTES below, fitting ' + pl.anlatim : konu || 'your choice, fitting ' + pl.anlatim}. Avoid: ${kacin.join('; ') || 'none'}.
 ${pl.tarif}
@@ -281,30 +555,81 @@ Questions in these groups and this order:
 ${dz.tarif}
 Style rules: ${STIL.listening.kural.join(' ')}
 Script: ${uz[0]}-${uz[1]} words as "satirlar":[{"k":"<role>","t":"spoken line as shown in the transcript","s":"OPTIONAL spoken form when t contains codes/letters/symbols, e.g. t \\"BS4 7QJ\\" s \\"B. S. four, seven. Q. J.\\""}]. Allowed roles: ${pl.roller.join(', ')}. Answers come in the same order as the questions.
-Exactly ${pl.son - pl.ilk + 1} questions numbered 1-${pl.son - pl.ilk + 1}.
+Exactly ${adet} questions numbered 1-${adet}.
 ${ORNEK_GRUP}
 {"tip":"eslestir","ilk":5,"son":10,"yonerge":"...","kutuBaslik":"Days","secenekler":[["A","Friday"]],"maddeler":[{"no":5,"m":"item"}]}
-{"tip":"coklu","nolar":[1,2],"sayi":2,"yonerge":"Choose TWO letters, A-E.","soru":"Which TWO ...?","secenekler":[["A","..."]]}
 Return: {"baslik":"title","satirlar":[...],"gruplar":[...],"cevap":{},"kanit":{},"aciklama":{}} ("kanit" = exact words from one script line).${kaynakIstem(kay)}`
-  const s = await uret(SISTEM, istem, 9000); if (!s) return { hata: 'model cevap vermedi' }
-  const p = s.veri || {}
-  const satir = (Array.isArray(p.satirlar) ? p.satirlar : []).filter((x: any) => x && pl.roller.includes(x.k) && String(x.t || '').trim())
-  if (satir.length < 6) return { hata: 'senaryo eksik ya da roller yanlış', model: s.model }
+  const isle = (p: any) => {
+    /* senaryo: rol adları izinli rollere eşlenir (bilinmeyen konuşmacılar sırayla), anlatıcı satırları atılır (sunucu ekler) */
+    let ham = p.satirlar ?? p.script ?? p.lines ?? p.transcript ?? p.dialogue ?? []
+    if (typeof ham === 'string') ham = ham.split(/\n+/)
+    const es: Record<string, string> = {}
+    const satir = (Array.isArray(ham) ? ham : []).map((x: any) => {
+      if (typeof x === 'string') { const m = /^\s*([A-Za-z][\w .'-]{0,30}):\s*(.+)$/.exec(x); return m ? { k: m[1], t: m[2] } : { k: '', t: x } }
+      return { k: String(x?.k ?? x?.role ?? x?.speaker ?? x?.rol ?? ''), t: String(x?.t ?? x?.text ?? x?.line ?? x?.metin ?? ''), s: x?.s ?? x?.spoken }
+    }).filter((x: any) => x.t.trim() && !/^(anlatici|narrator|announcer)$/i.test(x.k.trim())).map((x: any) => {
+      let k = x.k.trim(); const kk = k.toLowerCase()
+      if (!pl.roller.includes(kk)) { if (!es[kk]) { const bos = pl.roller.filter((r) => !Object.values(es).includes(r)); es[kk] = pl.roller.length === 1 ? pl.roller[0] : bos[0] || pl.roller[Object.keys(es).length % pl.roller.length] } k = es[kk] } else k = kk
+      return x.s ? { k, t: x.t.trim(), s: String(x.s) } : { k, t: x.t.trim() }
+    })
+    p.satirlar = satir
+    if (satir.length < 6) return { hatalar: ['Part ' + n + ': senaryo eksik (' + satir.length + ' satır)'] }
+    sorulariDuzelt(p, adet, pl.ilk, 0)
+    const metin = satir.map((x: any) => x.t).join('\n')
+    const hatalar = parcaDenetle(p, metin, 1, adet, IZIN.listening, 'Part ' + n)
+    const kel = kelime(metin); if (kel < uz[0] - 200) hatalar.push('Part ' + n + ': senaryo kısa (' + kel + ' kelime, en az ' + uz[0] + ')')
+    const kop = kay ? kopyaKontrol(kay.metin, metin) : null
+    if (kop) hatalar.push('Part ' + n + ': kaynaktan ' + KOPYA_N + '+ kelime birebir alınmış ("' + kop + '")')
+    return { hatalar, p, metin }
+  }
+  const r = await uretDenetle(istem, 7000, isle)
+  if (r.hata) return r
+  if (!r.p) return { hata: r.hatalar[0] || 'biçim bozuk', model: r.model }
+  const p = r.p
   numarala(p, pl.ilk)
-  const metin = satir.map((x: any) => String(x.t)).join('\n')
-  const hatalar = parcaDenetle(p, metin, pl.ilk, pl.son, dz.tipler, 'Part ' + n)
-  const kop = kay ? kopyaKontrol(kay.metin, metin) : null
-  if (kop) hatalar.push('Part ' + n + ': kaynaktan ' + KOPYA_N + '+ kelime birebir alınmış ("' + kop + '")')
+  const hatalar = parcaDenetle(p, r.metin, pl.ilk, pl.son, IZIN.listening, 'Part ' + n).concat(r.hatalar.filter((x: string) => /senaryo kısa|kaynaktan/.test(x)))
   Object.values(p.kanit).forEach((k: any) => { if (k && typeof k === 'object') k.m = n })
   const giris = { k: 'anlatici', t: `Part ${n}. You will hear ${pl.anlatim}. First, you have some time to look at questions ${pl.ilk} to ${pl.son}.` }
   const senaryo = [giris, { bekle: n === 4 ? 30 : 25, n: `Questions ${pl.ilk}–${pl.son}` }, { k: 'anlatici', t: `Now listen carefully and answer questions ${pl.ilk} to ${pl.son}.` },
-    ...satir.map((x: any) => (x.s ? { k: x.k, t: String(x.t), s: String(x.s) } : { k: x.k, t: String(x.t) })),
+    ...p.satirlar,
     n === 4 ? { k: 'anlatici', t: 'That is the end of Part 4. You now have two minutes to check your answers.' } : { k: 'anlatici', t: `That is the end of Part ${n}.` }]
   if (n < 4) senaryo.push({ bekle: 15, n: `Part ${n} cevaplarını gözden geçir` } as any)
-  return { model: s.model, hatalar, metin: { no: n, baslik: String(p.baslik || 'Part ' + n), ilk: pl.ilk, son: pl.son, senaryo, gruplar: p.gruplar, ...(kay ? { kaynak: { url: kay.url, baslik: kay.baslik } } : {}) }, cevap: p.cevap, kanit: p.kanit, aciklama: p.aciklama }
+  return { model: r.model, hatalar, metin: { no: n, baslik: String(p.baslik || p.title || 'Part ' + n), ilk: pl.ilk, son: pl.son, senaryo, gruplar: p.gruplar, ...(kay ? { kaynak: { url: kay.url, baslik: kay.baslik } } : {}) }, cevap: p.cevap, kanit: p.kanit, aciklama: p.aciklama }
 }
 
 /* ---------------- TASK 1 / TASK 2 / SPEAKING ---------------- */
+/* Task 1/2 modeli: dizi içinde dizi {c, v|r}; model düz metin ya da başka anahtarla yazdıysa çevrilir */
+const cumleAyir = (t: string) => String(t).split(/(?<=[.!?])\s+(?=[A-Z"“])/).map((s) => s.trim()).filter(Boolean)
+function paragrafCoz(m: any, rol: boolean): any[][] {
+  if (typeof m === 'string') m = m.split(/\n\s*\n|\n/).filter((x: string) => x.trim())
+  if (!Array.isArray(m)) m = m && typeof m === 'object' ? Object.values(m) : []
+  return m.map((p: any) => {
+    if (typeof p === 'string') return cumleAyir(p).map((c) => (rol ? { c, r: '' } : { c, v: null }))
+    if (p && !Array.isArray(p) && typeof p === 'object') p = p.cumleler ?? p.sentences ?? [p]
+    return (Array.isArray(p) ? p : []).map((x: any) => {
+      if (typeof x === 'string') return rol ? { c: x, r: '' } : { c: x, v: null }
+      const c = String(x?.c ?? x?.text ?? x?.sentence ?? x?.cumle ?? '')
+      return rol ? { c, r: String(x?.r ?? x?.role ?? x?.rol ?? '') } : { c, v: x?.v ?? x?.ref ?? null }
+    }).filter((x: any) => x.c.trim())
+  }).filter((p: any[]) => p.length)
+}
+const ROL_ES: Record<string, string> = { introduction: 'giris', intro: 'giris', background: 'giris', thesis: 'tez', position: 'tez', topic: 'konu', topic_sentence: 'konu', explanation: 'aciklama', support: 'aciklama', development: 'aciklama', example: 'ornek', counter: 'karsi', counterargument: 'karsi', concession: 'karsi', conclusion: 'sonuc', summary: 'sonuc' }
+/* rolü olmayan cümleye konumundan rol verilir: girişin sonu tez, gövdenin başı konu, "For example" örnek, son paragraf sonuç */
+function rolVer(model: any[][]) {
+  model.forEach((p, pi) => p.forEach((x: any, ci: number) => {
+    const k = String(x.r || '').toLowerCase().replace(/[\s-]+/g, '_'); x.r = ROL_ES[k] || k
+    if (['giris', 'tez', 'konu', 'aciklama', 'ornek', 'karsi', 'sonuc'].includes(x.r)) return
+    if (pi === 0) x.r = ci === p.length - 1 ? 'tez' : 'giris'
+    else if (pi === model.length - 1) x.r = 'sonuc'
+    else if (ci === 0) x.r = 'konu'
+    else if (/^(for (example|instance)|to illustrate|a (good|clear) example)/i.test(x.c)) x.r = 'ornek'
+    else if (/^(however|admittedly|although|while it is true|it is true that|some (people )?argue)/i.test(x.c)) x.r = 'karsi'
+    else x.r = 'aciklama'
+  }))
+}
+const KISALTMA: [RegExp, string][] = [[/\bcan't\b/gi, 'cannot'], [/\bwon't\b/gi, 'will not'], [/\bshan't\b/gi, 'shall not'], [/\b(\w+)n't\b/gi, '$1 not'], [/\bit's\b/gi, 'it is'], [/\bthat's\b/gi, 'that is'], [/\bthere's\b/gi, 'there is'], [/\b(they|we|you)'re\b/gi, '$1 are'], [/\b(I|they|we|you)'ve\b/gi, '$1 have'], [/\bI'm\b/g, 'I am'], [/\b(he|she|it|they|we|I)'ll\b/gi, '$1 will'], [/\b(he|she|it|they|we|I)'d\b/gi, '$1 would']]
+const kisaltmaAc = (t: string) => KISALTMA.reduce((s, [r, y]) => s.replace(r, (m: string, a?: string) => (typeof a === 'string' && y.includes('$1') ? y.replace('$1', a) : y).replace(/^./, (c) => (m[0] === m[0].toUpperCase() ? c.toUpperCase() : c))), t)
+
 const ISTEM_T1 = 'Summarise the information by selecting and reporting the main features, and make comparisons where relevant.'
 async function task1(tur: string, konu: string) {
   const t = ['cizgi', 'sutun', 'pasta', 'tablo', 'surec'].includes(tur) ? tur : agirlikli(STIL.task1.agirlik)
@@ -320,26 +645,43 @@ async function task1(tur: string, konu: string) {
 Return {"tur":"${t}","soru":"The ... below shows ... ${ISTEM_T1}",${sekil[t]},
 "ozellikler":[{"tr":"Türkçe ana özellik","v":<ref>}] (exactly 3),
 "overview":[{"m":"Overall, ...","dogru":true,"neden":"Türkçe"},{"m":"wrong overview","dogru":false,"neden":"Türkçe neden yanlış"},{"m":"...","dogru":false,"neden":"..."}],
-"model":[[{"c":"introduction sentence paraphrasing the question","v":null}],[{"c":"Overall sentence","v":<ref>}],[{"c":"detail sentence with figures","v":<ref>}, ...],[{"c":"...","v":<ref>}]] (4 paragraphs, 160-200 words total, figures exactly as in the data),
+"model":[[{"c":"introduction sentence paraphrasing the question","v":null}],[{"c":"Overall sentence","v":<ref>}],[{"c":"detail sentence with figures","v":<ref>}, ...],[{"c":"...","v":<ref>}]] (4 paragraphs, 170-200 words total, figures exactly as in the data),
 "dil":["useful phrase", ... 6-8]}
 <ref> is ${vref[t]} (indexes start at 0) or null.`
-  const s = await uret(SISTEM, istem, 6000); if (!s) return { hata: 'model cevap vermedi' }
-  const v = s.veri || {}; v.tur = t
-  const h: string[] = [], g = v.grafik || {}
-  if (t === 'cizgi' || t === 'sutun') { if (!Array.isArray(g.x) || !Array.isArray(g.seriler) || !g.seriler.length || g.seriler.some((x: any) => !Array.isArray(x.d) || x.d.length !== g.x.length || x.d.some((y: any) => typeof y !== 'number'))) h.push('grafik verisi bozuk') }
-  if (t === 'pasta') { if (!Array.isArray(g.x) || g.x.length !== 2 || !Array.isArray(g.seriler)) h.push('pasta verisi bozuk'); else for (let i = 0; i < 2; i++) { const t2 = g.seriler.reduce((a: number, x: any) => a + Number(x.d?.[i] || 0), 0); if (Math.abs(t2 - 100) > 1) h.push('pasta toplamı 100 değil (' + t2 + ')') } }
-  if (t === 'tablo') { if (!Array.isArray(g.satirlar) || !Array.isArray(g.sutunlar) || !Array.isArray(g.d) || g.d.length !== g.satirlar.length || g.d.some((r: any) => !Array.isArray(r) || r.length !== g.sutunlar.length)) h.push('tablo verisi bozuk') }
-  if (t === 'surec') { if (!Array.isArray(g.adimlar) || g.adimlar.length < 5) h.push('süreç adımları eksik'); else g.dongu = !!g.dongu }
-  if (!Array.isArray(v.model) || v.model.length < 4) h.push('model 4 paragraf değil')
-  else { const k = v.model.flat().reduce((a: number, x: any) => a + kelime(x?.c), 0); if (k < 150) h.push('model 150 kelimeden kısa (' + k + ')') }
-  if (!Array.isArray(v.overview) || v.overview.filter((o: any) => o.dogru).length !== 1) h.push('tam bir doğru overview olmalı')
-  if (!Array.isArray(v.ozellikler) || v.ozellikler.length < 3) h.push('3 ana özellik olmalı')
-  /* geçersiz vurgu kaynağı hata değil: boşaltılır */
-  const say = t === 'tablo' ? 0 : t === 'surec' ? (g.adimlar || []).length : (g.seriler || []).length
-  const temiz = (r: any) => { if (!r || typeof r !== 'object') return null; const vals = Object.values(r).flat().filter((x) => typeof x === 'number') as number[]; return t !== 'tablo' && vals.some((x) => x < 0 || (t !== 'cizgi' && t !== 'sutun' && x >= say)) ? null : r }
-  ;(v.model || []).flat().forEach((x: any) => { if (x) x.v = temiz(x.v) }); (v.ozellikler || []).forEach((x: any) => { x.v = temiz(x.v) })
-  if (!/Summarise the information/i.test(String(v.soru || ''))) v.soru = String(v.soru || '') + ' ' + ISTEM_T1
-  return { model: s.model, hatalar: h, veri: v, baslik: ({ cizgi: 'Çizgi grafik', sutun: 'Sütun grafik', pasta: 'Pasta grafik', tablo: 'Tablo', surec: 'Süreç' } as any)[t] + ' · ' + String(g.baslik || '').slice(0, 60) }
+  const isle = (v: any) => {
+    v.tur = t; v.grafik = v.grafik ?? v.chart ?? v.data ?? {}
+    const h: string[] = [], g = v.grafik
+    if (g.seriler == null && Array.isArray(g.series)) g.seriler = g.series.map((x: any) => ({ ad: String(x.ad ?? x.name ?? ''), d: (x.d ?? x.data ?? x.values ?? []).map(Number) }))
+    if (Array.isArray(g.seriler)) g.seriler.forEach((x: any) => { x.d = (x.d ?? x.data ?? x.values ?? []).map((y: any) => (typeof y === 'string' ? Number(y.replace(/[^\d.-]/g, '')) : y)) })
+    if (t === 'cizgi' || t === 'sutun') { if (!Array.isArray(g.x) || !Array.isArray(g.seriler) || !g.seriler.length || g.seriler.some((x: any) => !Array.isArray(x.d) || x.d.length !== g.x.length || x.d.some((y: any) => typeof y !== 'number' || isNaN(y)))) h.push('grafik verisi bozuk: her serinin d dizisi x ile aynı uzunlukta sayı olmalı') }
+    if (t === 'pasta') {
+      if (!Array.isArray(g.x) || g.x.length !== 2 || !Array.isArray(g.seriler)) h.push('pasta verisi bozuk: x iki yıl, her seride iki yüzde')
+      else for (let i = 0; i < 2; i++) {
+        const t2 = g.seriler.reduce((a: number, x: any) => a + Number(x.d?.[i] || 0), 0)
+        /* 98–102 arası yuvarlama farkı en büyük dilimden düzeltilir */
+        if (Math.abs(t2 - 100) <= 2 && t2 !== 100) { const en = g.seriler.reduce((a: any, x: any) => (Number(x.d?.[i]) > Number(a.d?.[i]) ? x : a)); en.d[i] = Math.round((Number(en.d[i]) + 100 - t2) * 10) / 10 }
+        else if (t2 !== 100) h.push('pasta toplamı 100 değil (' + t2 + ')')
+      }
+    }
+    if (t === 'tablo') { if (!Array.isArray(g.satirlar) || !Array.isArray(g.sutunlar) || !Array.isArray(g.d) || g.d.length !== g.satirlar.length || g.d.some((r: any) => !Array.isArray(r) || r.length !== g.sutunlar.length)) h.push('tablo verisi bozuk: d her satır için sütun sayısı kadar sayı') }
+    if (t === 'surec') { if (!Array.isArray(g.adimlar) || g.adimlar.length < 5) h.push('süreç adımları eksik (en az 5)'); else { g.dongu = !!g.dongu; g.adimlar = g.adimlar.map((a: any) => (typeof a === 'string' ? { ad: a, alt: '', ikon: 'kutu' } : { ad: String(a.ad ?? a.name ?? ''), alt: String(a.alt ?? a.detail ?? ''), ikon: String(a.ikon ?? a.icon ?? 'kutu') })) } }
+    v.model = paragrafCoz(v.model ?? v.model_answer ?? v.answer, false)
+    if (v.model.length < 4) h.push('model 4 paragraf değil (giriş, overview, iki ayrıntı paragrafı)')
+    const k = v.model.flat().reduce((a: number, x: any) => a + kelime(x?.c), 0); if (k < 150) h.push('model 150 kelimeden kısa (' + k + ')')
+    v.overview = (Array.isArray(v.overview) ? v.overview : []).map((o: any) => ({ m: String(o?.m ?? o?.text ?? o ?? ''), dogru: !!(o?.dogru ?? o?.correct), neden: String(o?.neden ?? o?.reason ?? '') }))
+    if (v.overview.filter((o: any) => o.dogru).length !== 1) h.push('overview seçeneklerinden tam biri doğru (dogru:true) olmalı')
+    v.ozellikler = (Array.isArray(v.ozellikler ?? v.features) ? (v.ozellikler ?? v.features) : []).map((o: any) => (typeof o === 'string' ? { tr: o, v: null } : { tr: String(o?.tr ?? o?.text ?? ''), v: o?.v ?? null }))
+    if (v.ozellikler.length < 3) h.push('3 ana özellik olmalı')
+    v.dil = (Array.isArray(v.dil ?? v.phrases) ? (v.dil ?? v.phrases) : []).map(String)
+    const say = t === 'tablo' ? 0 : t === 'surec' ? (g.adimlar || []).length : (g.seriler || []).length
+    const temiz = (r: any) => { if (!r || typeof r !== 'object') return null; const vals = Object.values(r).flat().filter((x) => typeof x === 'number') as number[]; return t !== 'tablo' && vals.some((x) => x < 0 || (t !== 'cizgi' && t !== 'sutun' && x >= say)) ? null : r }
+    v.model.flat().forEach((x: any) => { x.v = temiz(x.v) }); v.ozellikler.forEach((x: any) => { x.v = temiz(x.v) })
+    if (!/Summarise the information/i.test(String(v.soru || ''))) v.soru = String(v.soru || v.question || '') + ' ' + ISTEM_T1
+    return { hatalar: h, veri: v }
+  }
+  const r = await uretDenetle(istem, 5000, isle)
+  if (r.hata) return r
+  return { model: r.model, hatalar: r.hatalar, veri: r.veri, baslik: ({ cizgi: 'Çizgi grafik', sutun: 'Sütun grafik', pasta: 'Pasta grafik', tablo: 'Tablo', surec: 'Süreç' } as any)[t] + ' · ' + String(r.veri.grafik?.baslik || '').slice(0, 60) }
 }
 
 const T2_TUR: Record<string, string> = { gorus: 'Görüş (agree/disagree)', tartisma: 'Tartışma (discuss both views)', avantaj: 'Avantaj ve dezavantaj', sorun: 'Sorun ve çözüm', ikili: 'İki soruluk (two-part question)' }
@@ -351,20 +693,29 @@ Return {"tur":"${t}","turAd":"${T2_TUR[t]}","soru":"question text ending with th
 "fikir":{"lehte":["3 Türkçe fikir"],"aleyhte":["3 Türkçe fikir"]},"pozisyon":"Türkçe: modelin pozisyonu",
 "model":[[{"c":"sentence","r":"giris"},{"c":"thesis sentence","r":"tez"}],[{"c":"...","r":"konu"},{"c":"...","r":"aciklama"},{"c":"...","r":"ornek"}],[...],[{"c":"In conclusion, ...","r":"sonuc"}]],
 "dil":["6-7 useful phrases with … for gaps"]}
-Roles r: giris, tez, konu, aciklama, ornek, karsi, sonuc. Model essay: 4 paragraphs, 270-320 words, formal, no contractions, no "you". Body paragraphs open with a topic sentence; include "For example"; the conclusion starts with "In conclusion".`
-  const s = await uret(SISTEM, istem, 5000); if (!s) return { hata: 'model cevap vermedi' }
-  const v = s.veri || {}; v.tur = t; v.turAd = T2_TUR[t]
-  const h: string[] = [], ROL = ['giris', 'tez', 'konu', 'aciklama', 'ornek', 'sonuc', 'karsi']
-  if (!Array.isArray(v.model) || v.model.length < 4) h.push('model en az 4 paragraf olmalı')
-  else {
+Roles r: giris, tez, konu, aciklama, ornek, karsi, sonuc. Model essay: 4 paragraphs, 280-320 words, formal, no contractions, never "you"/"your" (use "people", "one", "individuals"). Body paragraphs open with a topic sentence; include "For example"; the conclusion starts with "In conclusion".`
+  const isle = (v: any) => {
+    v.tur = t; v.turAd = T2_TUR[t]; v.soru = String(v.soru ?? v.question ?? '')
+    const h: string[] = []
+    v.model = paragrafCoz(v.model ?? v.essay ?? v.model_answer, true)
+    v.model.forEach((p: any[]) => p.forEach((x: any) => { x.c = kisaltmaAc(x.c) }))
+    rolVer(v.model)
+    if (v.model.length < 4) h.push('model en az 4 paragraf olmalı')
     const k = v.model.flat().reduce((a: number, x: any) => a + kelime(x?.c), 0); if (k < 250) h.push('model 250 kelimeden kısa (' + k + ')')
-    v.model.flat().forEach((x: any) => { if (!ROL.includes(x?.r)) h.push('cümle rolü geçersiz: ' + x?.r) })
-    if (!v.model[0].some((x: any) => x.r === 'tez')) h.push('girişte tez yok')
-    if (/\b(don't|can't|won't|isn't|it's|you|your)\b/i.test(v.model.flat().map((x: any) => x.c).join(' '))) h.push('modelde kısaltma ya da "you" var')
+    if (v.model.length && !v.model[0].some((x: any) => x.r === 'tez')) h.push('girişte tez yok')
+    if (/\b(you|your|yours|yourself)\b/i.test(v.model.flat().map((x: any) => x.c).join(' '))) h.push('modelde "you/your" var: genel özne kullan (people, individuals)')
+    const cz = v.cozum ?? v.analysis ?? {}
+    v.cozum = { konu: String(cz.konu ?? cz.topic ?? ''), gorev: String(cz.gorev ?? cz.task ?? ''), anahtar: (Array.isArray(cz.anahtar ?? cz.keywords) ? (cz.anahtar ?? cz.keywords) : []).map(String), not: String(cz.not ?? cz.note ?? '') }
+    if (!v.cozum.anahtar.length) h.push('çözümlemede anahtar ifadeler yok')
+    const fk = v.fikir ?? v.ideas ?? {}
+    v.fikir = { lehte: (fk.lehte ?? fk.for ?? fk.pros ?? []).map(String), aleyhte: (fk.aleyhte ?? fk.against ?? fk.cons ?? []).map(String) }
+    if (!v.fikir.lehte.length || !v.fikir.aleyhte.length) h.push('fikirler eksik (lehte ve aleyhte)')
+    v.dil = (Array.isArray(v.dil ?? v.phrases) ? (v.dil ?? v.phrases) : []).map(String); v.pozisyon = String(v.pozisyon ?? v.position ?? '')
+    return { hatalar: h, veri: v }
   }
-  if (!v.cozum || !Array.isArray(v.cozum.anahtar) || !v.cozum.anahtar.length) h.push('çözümleme eksik')
-  if (!v.fikir || !Array.isArray(v.fikir.lehte) || !Array.isArray(v.fikir.aleyhte)) h.push('fikirler eksik')
-  return { model: s.model, hatalar: h, veri: v, baslik: T2_TUR[t].split(' (')[0] + ' · ' + String(v.cozum?.konu || '').slice(0, 50) }
+  const r = await uretDenetle(istem, 5000, isle)
+  if (r.hata) return r
+  return { model: r.model, hatalar: r.hatalar, veri: r.veri, baslik: T2_TUR[t].split(' (')[0] + ' · ' + String(r.veri.cozum?.konu || '').slice(0, 50) }
 }
 
 async function speaking(konu: string) {
@@ -372,19 +723,28 @@ async function speaking(konu: string) {
 Return {"part1":[{"konu":"Topic","sorular":["4 short Part 1 questions"]}] (3 topics),
 "part2":[{"baslik":"Describe ...","madde":["3 bullet prompts"],"son":"and explain ...","part3":["4 abstract Part 3 questions"]}] (4 cards)}
 Mix the cards like the real test: a person, an object, an event or experience, and an activity or place.`
-  const s = await uret(SISTEM, istem, 4000); if (!s) return { hata: 'model cevap vermedi' }
-  const v = s.veri || {}, h: string[] = []
-  if (!Array.isArray(v.part1) || !Array.isArray(v.part2)) return { hata: 'biçim bozuk', model: s.model }
-  v.part1 = v.part1.filter((t: any) => t && t.konu && Array.isArray(t.sorular) && t.sorular.length >= 3)
-  v.part2 = v.part2.filter((c: any) => c && /^Describe/i.test(c.baslik || '') && Array.isArray(c.madde) && c.madde.length === 3 && Array.isArray(c.part3) && c.part3.length >= 3)
-    .map((c: any, i: number) => ({ id: 'yz' + Date.now().toString(36) + i, baslik: String(c.baslik), madde: c.madde.map(String), son: String(c.son || 'and explain why.'), part3: c.part3.map(String), not: [] }))
-  if (!v.part2.length) h.push('geçerli konu kartı yok')
-  return { model: s.model, hatalar: h, veri: { part1: v.part1, part2: v.part2, ipucu: {}, kalip: [], deyim: [], deyimNot: '' }, baslik: 'Speaking · ' + (konu || 'yeni kartlar') }
+  const isle = (v: any) => {
+    const h: string[] = []
+    const p1 = v.part1 ?? v.part_1 ?? v.partOne ?? [], p2 = v.part2 ?? v.part_2 ?? v.cards ?? v.cue_cards ?? []
+    const part1 = (Array.isArray(p1) ? p1 : []).map((x: any) => ({ konu: String(x?.konu ?? x?.topic ?? ''), sorular: (x?.sorular ?? x?.questions ?? []).map(String) })).filter((x: any) => x.konu && x.sorular.length >= 3)
+    const part2 = (Array.isArray(p2) ? p2 : []).map((c: any, i: number) => {
+      let bas = String(c?.baslik ?? c?.title ?? c?.cue ?? c?.task ?? '').trim()
+      if (bas && !/^Describe/i.test(bas)) bas = 'Describe ' + bas.replace(/^[A-Z]/, (x) => x.toLowerCase())
+      return { id: 'yz' + Date.now().toString(36) + i, baslik: bas, madde: (c?.madde ?? c?.bullets ?? c?.points ?? c?.prompts ?? []).map(String).slice(0, 3), son: String(c?.son ?? c?.explain ?? c?.and_explain ?? 'and explain why.'), part3: (c?.part3 ?? c?.follow_up ?? c?.discussion ?? []).map(String), not: [] }
+    }).filter((c: any) => c.baslik && c.madde.length === 3 && c.part3.length >= 3)
+    if (part2.length < 2) h.push('geçerli konu kartı az (' + part2.length + '): her kartta "Describe …", 3 madde ve en az 3 Part 3 sorusu olmalı')
+    if (!part1.length) h.push('Part 1 konusu yok')
+    return { hatalar: h, veri: { part1, part2, ipucu: {}, kalip: [], deyim: [], deyimNot: '' } }
+  }
+  const r = await uretDenetle(istem, 3500, isle)
+  if (r.hata) return r
+  return { model: r.model, hatalar: r.hatalar, veri: r.veri, baslik: 'Speaking · ' + (konu || 'yeni kartlar').slice(0, 80) }
 }
 
 /* ---------------- sunucu ---------------- */
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
+  T0 = Date.now(); SON_HATA = ''
   try {
     const auth = req.headers.get('Authorization') || ''
     const kul = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', { global: { headers: { Authorization: auth } } })
@@ -393,7 +753,7 @@ serve(async (req) => {
     const db = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
     const { data: pr } = await db.from('profiles').select('is_admin').eq('id', u.user.id).maybeSingle()
     if (!pr?.is_admin) return json({ error: 'yetki yok' }, 403)
-    if (!Deno.env.get('GROQ_API_KEY') && !Deno.env.get('GEMINI_API_KEY')) return json({ error: 'GROQ_API_KEY tanımlı değil' }, 500)
+    if (!Deno.env.get('GROQ_API_KEY') && !Deno.env.get('GEMINI_API_KEY')) return json({ error: 'GROQ_API_KEY ya da GEMINI_API_KEY tanımlı değil' }, 500)
 
     const b = await req.json().catch(() => ({}))
     const konu = String(b.konu || '').slice(0, 160)
