@@ -753,16 +753,10 @@ html[data-isik=gece] .is-mik{color:#BCC4DA}
 .is-p{display:grid;gap:3px;padding:14px 18px;text-decoration:none;border-left:10px solid var(--t)!important;transition:transform .25s var(--yay);animation:ir-kay .5s var(--ease) both;animation-delay:calc(var(--i) * .12s + .3s)}
 .is-p:hover{transform:translateX(6px)}
 .is-p .mono{font-size:12px;color:var(--t)}.is-p b{font:800 21px var(--disp)}.is-p small{font:600 12.5px var(--mono);color:var(--ink3)}.is-p p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
-.is-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:10px;perspective:1000px}
-.is-kart{position:relative;height:236px;text-decoration:none;color:var(--ink);transform-style:preserve-3d;transition:transform .7s var(--ease);animation:ig-td .5s var(--yay) both;animation-delay:calc(var(--i) * .05s)}
-.is-kart:hover,.is-kart:focus-visible{transform:rotateY(180deg)}
-.is-kart>span{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px}
 .is-on{background:var(--kagit2);display:grid;align-content:start;gap:3px}
 .is-on b{font:800 16px/1.25 var(--disp)}
 .is-on small{font-size:12.5px;color:var(--ink3)}
 .is-on ul{margin:0;padding-left:18px;font-size:13.5px}
-.is-arka{background:var(--speaking);color:#fff;transform:rotateY(180deg);display:grid!important;place-content:center;text-align:center;font:700 15px var(--body)}
-.is-arka b{font:800 24px var(--disp)}
 .is-banka{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
 .is-kalip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .is-kalip>div{display:grid;gap:5px;align-content:start}
@@ -1161,6 +1155,80 @@ body.ts-acik{overflow:hidden}
 }
 .ts-perde.ts-sakin *,.ts-perde.ts-sakin *::before{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 
+/* ==========================================================================
+   Speaking lobisi · Part 2 konu masası (.ik-*): dizin kartları masada, kategori bandı, arama, çipler,
+   rastgele kart çekme penceresi (.ik-cekk)
+   ========================================================================== */
+.ik-arac{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:10px 0 6px}
+.ik-ara{flex:1 1 260px;display:flex;align-items:center;gap:8px;padding:0 14px;height:44px;border:2px solid var(--ink);border-radius:99px;background:var(--kagit2);box-shadow:3px 3px 0 var(--ink)}
+.ik-ara svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-linecap:round}
+.ik-ara input{flex:1;min-width:0;border:0;background:none;font:600 15px var(--body);color:var(--ink);outline:none}
+.ik-ara:focus-within{outline:3px solid var(--mavi);outline-offset:2px}
+.ik-cekd{height:44px}
+.ik-cipler{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
+.ik-cip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border:2px solid var(--ink);border-radius:99px;background:var(--kagit);color:var(--ink);font:700 13.5px var(--body);cursor:pointer;transition:transform .15s,background .15s}
+.ik-cip:hover{transform:translateY(-1px)}
+.ik-cip i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--k,var(--ink)) 22%,#fff)}
+.ik-cip i svg{width:13px;height:13px;fill:none;stroke:var(--k,var(--ink));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ik-cip small{font:700 11.5px var(--mono);color:var(--ink3)}
+.ik-cip.on{background:var(--ink);color:#fff}.ik-cip.on small{color:#c9cfe4}.ik-cip.on i{background:#fff}
+.ik-yeni{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--body);color:var(--ink2);cursor:pointer}
+.ik-yeni input{width:18px;height:18px;accent-color:var(--speaking)}
+.ik-ozet{margin:4px 2px 12px;font:600 12.5px var(--mono);color:var(--ink3)}
+/* masa */
+.ik-masa{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:30px 22px;padding:30px 24px 34px;border:2px solid var(--ink);border-radius:20px;
+  background-color:#E5D3AE;background-image:radial-gradient(rgba(122,80,40,.09) 1px,transparent 1.5px),linear-gradient(160deg,rgba(255,255,255,.28),rgba(122,80,40,.06));background-size:7px 7px,100% 100%;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -14px 30px rgba(122,80,40,.12),4px 4px 0 var(--ink)}
+.ik{position:relative;height:200px;transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.3,1.3,.5,1);animation:ik-gel .55s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i,0) * .04s)}
+.ik[hidden]{display:none}
+@keyframes ik-gel{from{opacity:0;transform:translateY(-26px) rotate(calc(var(--r,0deg) * 4))}}
+.ik-k{position:absolute;inset:0;overflow:hidden;padding:48px 16px 14px;border:2px solid var(--ink);border-radius:7px;cursor:pointer;color:var(--ink);
+  background:linear-gradient(transparent 44px,rgba(201,59,43,.5) 44px 45.5px,transparent 45.5px),repeating-linear-gradient(transparent 0 21px,rgba(45,91,211,.15) 21px 22px) 0 46px/100% 100% no-repeat,#FFFDF6;
+  box-shadow:4px 4px 0 var(--ink);transition:box-shadow .3s}
+.ik-k:focus-visible{outline:3px solid var(--mavi);outline-offset:3px}
+.ik-bant{position:absolute;left:10px;top:9px;display:inline-flex;align-items:center;gap:5px;padding:3px 14px 3px 8px;transform:rotate(-2.5deg);
+  background:color-mix(in srgb,var(--k) 26%,#fff);border-left:4px solid var(--k);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+  clip-path:polygon(0 0,100% 0,96% 22%,100% 44%,96% 66%,100% 88%,97% 100%,0 100%)}
+.ik-bant i{display:grid}.ik-bant svg{width:14px;height:14px;fill:none;stroke:var(--k);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ik-muhur{position:absolute;right:10px;top:8px;padding:1px 8px;border:2px solid #1d6b38;border-radius:6px;background:rgba(223,240,228,.85);color:#1d6b38;font:800 12.5px var(--mono);transform:rotate(7deg)}
+.ik-b{display:block;font:800 17px/22px var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.ik-alt{position:absolute;left:16px;bottom:12px;font:600 11.5px var(--mono);color:var(--ink3)}
+.ik-alt::before{content:"···";margin-right:6px;color:var(--k);font-weight:800;letter-spacing:2px}
+.ik-ac{display:none;flex-direction:column;gap:3px;margin:10px -16px -14px;padding:10px 16px 14px;background:#FFFDF6;border-top:2px dashed color-mix(in srgb,var(--k) 55%,#fff)}
+@keyframes ik-ac{from{opacity:0;transform:translateY(-6px)}}
+.ik-ac small{font:600 11.5px var(--mono);color:var(--ink3)}
+.ik-ac ul{margin:0 0 2px;padding-left:18px;font-size:13.5px;line-height:1.35}
+.ik-ac .ik-son{font:500 12.5px/1.3 var(--body);color:var(--ink2)}
+.ik-git{margin-top:8px;align-self:flex-start}
+@media (hover:hover){.ik:hover{transform:translateY(-6px) rotate(0);z-index:3}.ik:hover .ik-k{bottom:auto;min-height:100%;box-shadow:7px 10px 0 var(--ink)}.ik:hover .ik-ac{display:flex;animation:ik-ac .3s both}.ik:hover .ik-alt{display:none}}
+.ik.acik{transform:translateY(-6px) rotate(0);z-index:3}.ik.acik .ik-k{bottom:auto;min-height:100%;box-shadow:7px 10px 0 var(--ink)}.ik.acik .ik-ac{display:flex;animation:ik-ac .3s both}.ik.acik .ik-alt{display:none}
+.ik.calisildi .ik-b{color:var(--ink2)}
+.ik-bos{padding:18px;text-align:center;color:var(--ink2);font-weight:600}
+/* rastgele kart çekme */
+.ik-cekk{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(26,42,92,.55);opacity:0;transition:opacity .25s}
+.ik-cekk.gel{opacity:1}
+.ik-cekic{display:grid;justify-items:center;gap:16px;width:min(500px,100%)}
+.ik-deste{position:relative;width:180px;height:116px;margin-bottom:-132px;z-index:0}
+.ik-deste i{position:absolute;inset:0;border:2px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(45deg,#2D5BD3 0 8px,#3A67DB 8px 16px);box-shadow:3px 3px 0 var(--ink)}
+.ik-cekk.gel .ik-deste i{animation:ik-kar .9s ease-in-out both}
+.ik-deste i:nth-child(1){--x:-70px;--rr:-14deg}.ik-deste i:nth-child(2){--x:70px;--rr:12deg;animation-delay:.05s}.ik-deste i:nth-child(3){--x:-40px;--rr:8deg;animation-delay:.1s}.ik-deste i:nth-child(4){--x:46px;--rr:-9deg;animation-delay:.15s}
+@keyframes ik-kar{30%{transform:translateX(var(--x)) rotate(var(--rr))}60%{transform:translateX(calc(var(--x) * -.4)) rotate(calc(var(--rr) * -1))}100%{transform:none;opacity:0}}
+.ik-cekilen{position:relative;z-index:1;width:100%;height:auto;transform:none;animation:none}
+.ik-cekilen .ik-k{position:relative;inset:auto;cursor:default;padding-bottom:16px}
+.ik-cekilen .ik-ac{display:flex;margin-bottom:-16px}
+.ik-cekilen .ik-alt{display:none}
+.ik-cekilen .ik-b{font-size:21px;line-height:24px}
+.ik-arka{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;border:2px solid var(--ink);border-radius:7px;background:repeating-linear-gradient(45deg,#2D5BD3 0 8px,#3A67DB 8px 16px);color:#fff;opacity:0;pointer-events:none}
+.ik-arka span{font:800 12px var(--mono);letter-spacing:.2em}.ik-arka b{font:800 30px var(--disp)}
+.ik-cekk.gel .ik-cekilen{animation:ik-uc 1.4s cubic-bezier(.3,1.1,.4,1) both}
+.ik-cekk.gel .ik-arka{animation:ik-arka 1.4s steps(1) both}
+@keyframes ik-uc{0%,45%{transform:translateY(40px) scale(.55) scaleX(1);opacity:0}55%{opacity:1;transform:translateY(-10px) scale(.9) scaleX(1)}72%{transform:translateY(-6px) scale(.95) scaleX(0)}100%{transform:none}}
+@keyframes ik-arka{0%,72%{opacity:1}73%,100%{opacity:0}}
+.ik-cekd2{display:flex;gap:10px}
+.ik-cekd2 .btn{background:var(--kagit)}
+.ik-cekk.sakin .ik-deste{display:none}.ik-cekk.sakin .ik-cekilen,.ik-cekk.sakin .ik-arka{animation:none!important}
+@media (max-width:600px){.ik-masa{padding:22px 14px 26px;gap:22px}.ik-ara{flex-basis:100%}.ik-cekd{flex:1}.ik:not(.ik-cekilen){height:auto}.ik:not(.ik-cekilen) .ik-k,.ik.acik:not(.ik-cekilen) .ik-k{position:relative;inset:auto;min-height:0}.ik-alt{position:static;display:block;margin-top:10px}.ik.acik{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.ik,.ik-ac,.ik-cekk,.ik-cekk *{animation:none!important;transition:none!important}}
 /* ==========================================================================
    Speaking odası genişletmesi (assets/ie-speaking-ek.js), 12.12.2026
    .so-* sınav odası sahnesi · .spg/.sg-* canlı göstergeler (.sg tek başına ing.css'te başka şey) · .sr-* görsel rapor · .is-pr pratik kartları

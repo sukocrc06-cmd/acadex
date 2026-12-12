@@ -834,4 +834,28 @@ test('Speaking sahnesi: dört görevli, katmanlı oda, görevli cümleleri = Kok
   assert.match(sp, /<p class="is-tr-m">/); assert.match(sp, /SP\.karaokeKur\(el, cevaplar\)/);
 });
 
+test('Speaking konu masası: kategori başlıktan, denenmemiş önce, arama/çip/rastgele kart; eski çevrilen kart (aynalı yazı) yok', () => {
+  const K = IE.spk, J = (x) => JSON.parse(JSON.stringify(x)), css = read('ingilizce/assets/ielts.css'), sp = read('ingilizce/assets/ie-speaking.js'), ek = read('ingilizce/assets/ie-speaking-ek.js');
+  const kat = (b) => K.kategori({ baslik: b });
+  assert.equal(kat('Describe a person who has had a positive influence on you.'), 'kisi');
+  assert.equal(kat('Describe a time when you helped someone.'), 'olay', '"someone" kişi sayılmaz: önce olay');
+  assert.equal(kat('Describe your ideal home.'), 'hayal'); assert.equal(kat('Describe a place you visited that was very peaceful.'), 'yer');
+  assert.equal(kat('Describe a piece of equipment you use for a hobby.'), 'nesne'); assert.equal(kat('Describe a friend who shares your hobby.'), 'kisi');
+  assert.equal(kat('Describe something you do to help the environment.'), 'etkinlik'); assert.equal(kat('Describe a workshop or class you attended related to a hobby.'), 'olay');
+  assert.equal(kat('Describe a colour you like.'), 'diger');
+  const v = SATIR.find((r) => r.bolum === 'speaking').veri;
+  assert.ok(v.part2.every((c) => K.kategori(c) !== 'diger'), 'yerel kartların hepsi bir kategoride');
+  assert.deepEqual(J(K.masaSira([{ id: 'a' }, { id: 'b' }, { id: 'c' }], { a: { band: 6 } }).map((c) => c.id)), ['b', 'c', 'a']);
+  const m = K.masa(v, { kisi: { t: 1, band: 6.5 } });
+  assert.equal((m.match(/<article class="ik/g) || []).length, v.part2.length);
+  assert.match(m, /12 kart · 1 çalışıldı/); assert.match(m, /<span class="ik-muhur"[^>]*>✓ 6\.5<\/span>/); assert.match(m, /data-ik-cek/); assert.match(m, /data-ik-yeni/); assert.match(m, /data-ik-kat="kisi"/);
+  assert.match(m, /href="#speaking\/oda\/part2\/yer" tabindex="-1"/, 'kapalı kartın bağlantısı sekmeyle odaklanmaz');
+  assert.ok(m.indexOf('data-ik-id="kisi"') > m.indexOf('data-ik-id="karar"'), 'çalışılan kart sona');
+  assert.doesNotMatch(css, /rotateY\(180deg\)\}\s*\.is-kart|\.is-kart\{/, 'eski çevrilen kart kalktı');
+  assert.doesNotMatch(sp, /class="is-kart"/);
+  assert.match(sp, /s\.speaking\.kartlar\[kartCv\.adim\.kart\.id\] = \{ t: Date\.now\(\), band: sonuc\.genel \}/);
+  assert.match(ek, /var havuz = gor\.filter\(function \(id\) \{ return !calisilan\[id\] && id !== sonCekilen; \}\);/, 'rastgele: önce denenmemiş, üst üste aynı değil');
+  assert.match(css, /@media \(hover:hover\)\{\.ik:hover/); assert.match(css, /\.ik-cekk\.sakin \.ik-deste\{display:none\}/);
+});
+
 summary();

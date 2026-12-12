@@ -73,14 +73,13 @@
         ['#speaking/golge', '🗣️', 'Gölge konuşma', 'örnek cümleyi dinle, tekrarla, karşılaştır', 'var(--writing)'],
         ['#speaking/arsiv', '🎧', 'Kayıt arşivi', 'eski kayıtlarını dinle · yalnız bu cihazda', 'var(--ink2)']
       ].map(function (x, i) { return '<a class="kagit is-pr" href="' + x[0] + '" style="--t:' + x[4] + ';--i:' + i + '" data-gir="yukari"><i aria-hidden="true">' + x[1] + '</i><b>' + x[2] + '</b><small>' + x[3] + '</small></a>'; }).join('') + '</div></div></section>' +
-      '<section class="bolum"><div class="wrap"><span class="etiket">Part 2 konu kartları</span><div class="is-kartlar">' + v.part2.map(function (c, i) {
-        return '<a class="is-kart" href="#speaking/oda/part2/' + c.id + '" style="--i:' + i + '"><span class="is-on"><b>' + esc(c.baslik) + '</b><small>You should say:</small><ul>' + c.madde.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><small>' + esc(c.son) + '</small></span><span class="is-arka">Kartı çevir<br><b>1 dk hazırlık</b></span></a>';
-      }).join('') + '</div></div></section>' +
+      '<section class="bolum ik-bolum"><div class="wrap"><span class="etiket">Part 2 konu masası</span>' + (IE.spk && IE.spk.masa ? IE.spk.masa(v, s.speaking.kartlar) : '') + '</div></section>' +
       '<section class="bolum"><div class="wrap is-banka">' +
         '<div class="kagit it1-k" data-gir="yukari"><span class="etiket">kalıp bankası</span><div class="is-kalip">' + v.kalip.map(function (k) { return '<div><b>' + esc(k[0]) + '</b>' + k[1].map(function (x) { return '<button data-is-oku="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>'; }).join('') + '</div></div>' +
         '<div class="kagit it1-k" data-gir="yukari" style="--d:.08s"><span class="etiket">doğal deyimler · yalnız Speaking</span><div class="is-deyim">' + v.deyim.map(function (d) { return '<div><b>' + esc(d[0]) + '</b><small>' + esc(d[1]) + '</small><em>' + esc(d[2]) + '</em></div>'; }).join('') + '</div><p class="it1-ip">' + esc(v.deyimNot) + '</p></div>' +
       '</div></section>';
     IE.els('[data-is-oku]', kok).forEach(function (b) { b.onclick = function () { soyle(b.getAttribute('data-is-oku')); }; });
+    if (IE.spk && IE.spk.masaKur && kok.querySelector('[data-ik-masa]')) IE.spk.masaKur(kok, v, s.speaking.kartlar);
   }
 
   function soyle(t, bitti) {
@@ -275,7 +274,11 @@
       var el = $('[data-is-rapor]'); $('.is-govde').hidden = true; el.hidden = false;
       var sonuc = puanla(cevaplar);
       var s = IE.durum(), onceki = (s.speaking.gecmis || []).filter(function (x) { return x.kriter; }).slice(-1)[0], oncekiBand = ((s.speaking.gecmis || []).slice(-1)[0] || {}).band;
-      s.speaking.gecmis = (s.speaking.gecmis || []).concat([{ t: Date.now(), kip: kip, band: sonuc.genel, kriter: sonuc.band }]).slice(-20); IE.durumYaz(s);
+      s.speaking.gecmis = (s.speaking.gecmis || []).concat([{ t: Date.now(), kip: kip, band: sonuc.genel, kriter: sonuc.band }]).slice(-20);
+      /* Part 2 kartı çalışıldı: lobideki konu masasında ✓ + son band */
+      var kartCv = cevaplar.filter(function (c) { return c.adim.part === 2 && c.adim.kart; })[0];
+      if (kartCv) { s.speaking.kartlar = s.speaking.kartlar || {}; s.speaking.kartlar[kartCv.adim.kart.id] = { t: Date.now(), band: sonuc.genel }; }
+      IE.durumYaz(s);
       var kel = SP ? SP.kelimeler(cevaplar.map(function (c) { return c.metin; })) : null;
       if (A.bitir) A.bitir('ielts', 'speaking-' + kip);
       var denemede = IE.deneme && IE.deneme.speakingBitti(sonuc.genel, kip);   /* tam deneme sürüyorsa karneye işlenir */
