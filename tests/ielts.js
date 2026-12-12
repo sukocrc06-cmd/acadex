@@ -708,4 +708,37 @@ test('otomatik üretim kuyruğu kaldırıldı: zamanlayıcı ve tablolar silinir
   assert.doesNotMatch(read('js/admin-ielts.js'), /kuyruk|data-kq/);
 });
 
+test('Acadia tanıtımları: açılış sahnesi + panel turu + bölümlerin 1 dakikalık anlatımı; sessiz, altyazılı, bilgiler tutarlı', () => {
+  const html = read('ingilizce/ielts.html'), src = read('ingilizce/assets/ie-tanitim.js');
+  assert.ok(html.indexOf('assets/ie-tanitim.js') > html.indexOf('assets/ie-karne.js'), 'betik en sonda');
+  assert.match(read('ingilizce/assets/ie-cekirdek.js'), /new CustomEvent\('ie:sayfa', \{ detail: \{ ad: ad, p: p\.slice\(1\), kok: kok \} \}\)/);
+  assert.doesNotMatch(src, /speechSynthesis|SpeechSynthesisUtterance|ACX\.ses\(|new Audio/, 'ses yok: yalnız altyazı');
+  const olay = {}, W = { ACX: { acadiaSvg: (k) => '<svg data-kos="' + k + '"></svg>' }, matchMedia: () => ({ matches: false }) };
+  W.IE = { sakin: () => false, durum: () => ({}), durumYaz() {}, git() {} };
+  W.document = { addEventListener: (ad, f) => { olay[ad] = f; }, body: { classList: { contains: () => false } } };
+  vm.runInContext(src.replace("var W = window, D = document", "var W = window, D = window.document"), vm.createContext(Object.assign(W, { window: W })));
+  const S = W.IE.sinema, F = S.FILM;
+  assert.ok(olay['ie:sayfa'] && olay.click, 'sayfa olayına ve tıklamaya bağlanır');
+  assert.equal(Object.keys(F).join(), 'acilis,listening,reading,task1,task2,speaking');
+  for (const ad of Object.keys(F)) {
+    const top = S.toplamSure(ad);
+    assert.ok(ad === 'acilis' ? top >= 50000 && top <= 70000 : top >= 20000 && top <= 35000, ad + ' süresi ' + top);
+    F[ad].sahneler.forEach((sh, i) => {
+      const t = sh.alt.map((a) => a[0]);
+      assert.equal(t[0], 0, ad + ' ' + i + ' altyazı baştan'); assert.ok(t.every((x, j) => !j || x > t[j - 1]), 'artan');
+      assert.ok(sh.sure - t[t.length - 1] >= 2000, ad + ' ' + i + ': son altyazı en az 2 sn okunur');
+      sh.alt.forEach((a) => assert.ok(a[1].length <= 110, 'altyazı kısa: ' + a[1]));
+      assert.doesNotMatch(sh.html, /style="[^"]*"\s+style=/, ad + ' ' + i + ': çift style özniteliği yok');
+    });
+  }
+  const acilis = JSON.stringify(F.acilis);
+  for (const k of ['2 saat 45 dakika', '6,25', '6,5', "7'ye yuvarlanır", 'Academic', 'General Training', 'Tanıya başla']) assert.ok(acilis.includes(k), k);
+  assert.ok(F.acilis.sahneler[F.acilis.sahneler.length - 1].son, 'son sahnede kapat ve düğmeler');
+  assert.match(JSON.stringify(F.task2), /iki katı/); assert.match(JSON.stringify(F.speaking), /11 ile 14 dakika/); assert.match(JSON.stringify(F.listening), /bir kez çalar/);
+  for (const [git] of W.IE.tur.DURAK) assert.match(html, new RegExp('data-ie-git="' + git + '"'), 'tur durağı menüde: ' + git);
+  assert.match(src, /\.tanitim\.acilis = Date\.now\(\)/, 'görüldü bilgisi hesaba eşitlenen durumda');
+  assert.match(src, /if \(!film \|\| \(d\.p && d\.p\.length\)\) return;/, 'düğme yalnız bölüm girişinde, sınavda değil');
+  assert.match(read('ingilizce/assets/ielts.css'), /@media \(prefers-reduced-motion:reduce\)\{\s*\.ts-perde \*/);
+});
+
 summary();

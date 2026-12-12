@@ -188,6 +188,8 @@
     if (IE.hata && ad !== 'yol' && ad !== 'tani') { kok.innerHTML = '<div class="ie-yuk kagit"><b>İçerik açılamadı.</b> Bağlantını kontrol edip sayfayı yenile. IELTS içeriği yalnız paket tanımlı hesaba gelir.</div>'; return; }
     try { IE.sayfa[ad](kok, p.slice(1)); } catch (e) { kok.innerHTML = '<div class="ie-yuk kagit">Bu bölüm açılırken bir sorun oldu. Sayfayı yenilemeyi dene.</div>'; if (W.console) console.error(e); }
     if (A.girisler) A.girisler(kok);
+    /* tanıtım düğmeleri ve ilk giriş sahnesi (ie-tanitim.js) bu olayı dinler */
+    try { D.dispatchEvent(new CustomEvent('ie:sayfa', { detail: { ad: ad, p: p.slice(1), kok: kok } })); } catch (e) { /* eski tarayıcı */ }
   }
   IE.git = function (h) { if (location.hash === '#' + h) rota(); else location.hash = h; };
 
