@@ -1,0 +1,79 @@
+/* ===================== ACADEX CAD · AUTOCAD DÜZENİ (13.12.2026) — cad/cad-serit.js ile ===================== */
+.sr,.sr-hz,.sr-ml,.sr-ca{display:none}
+@media (min-width:861px){
+  body.sr-on{--ax0:#20252D;--ax1:#2A3039;--ax2:#353C47;--ax3:#424A57;--axl:#4C5563;--axt:#E3E7ED;--axm:#9AA4B2;--axa:#3B8EEA;background:var(--ax0);color:var(--axt)}
+  /* üst çubuk: ince, koyu, hızlı erişim */
+  .sr-on .cd-ust{background:var(--ax1);border-bottom:1px solid #15191F;box-shadow:none;padding:3px 10px;gap:10px;min-height:38px;color:var(--axt)}
+  .sr-on .cd-logo i{width:26px;height:26px;border-radius:6px;background:#C8102E}.sr-on .cd-logo i::before{inset:6px;border-color:#fff}.sr-on .cd-logo i::after{left:6px;top:19px;width:16px;background:#fff}
+  .sr-on .cd-logo b{font-size:14px;color:#fff}.sr-on .cd-logo small{display:none}
+  .sr-on .cd-atolye{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--axm)!important;font-size:12px;text-decoration:none!important;min-height:26px}
+  .sr-on .cd-atolye:hover{color:#fff!important}
+  .sr-on .cd-ust-r #cd-cekmece-b{display:inline-flex;background:transparent;border-color:var(--axl);color:var(--axt);min-height:26px;font-size:12px}
+  .sr-on .cd-ust-r #cd-cekmece-b[aria-pressed=true]{background:var(--axa);border-color:var(--axa);color:#fff}
+  .sr-on .cd-proje{background:transparent;border:0;color:var(--axt);margin:0 auto;text-align:center;max-width:420px}.sr-on .cd-proje small{color:var(--axm)}
+  .sr-on .cd-ust-r .cd-tb{display:none}
+  .sr-on .cd-ust-r .cd-tb.e2-ub,.sr-on .cd-ust-r [data-is="tema"],.sr-on .cd-ust-r [data-is="tur"]{display:inline-grid;background:transparent;border-color:transparent;color:var(--axt);min-height:28px;width:30px}
+  .sr-on .cd-ust-r .cd-tb.e2-ub:hover,.sr-on .cd-ust-r [data-is]:hover{background:var(--ax3)}
+  .sr-on .cd-ust-r .cd-tb.e2-ub[aria-pressed=true]{background:var(--axa);color:#fff}
+  .sr-hz{display:flex;gap:2px;padding-left:6px;border-left:1px solid var(--axl)}
+  .sr-hz button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:5px;background:transparent;color:var(--axt)}
+  .sr-hz button:hover{background:var(--ax3)}.sr-hz svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* şerit */
+  .sr{display:block;background:var(--ax2);border-bottom:1px solid #15191F;position:relative;z-index:19;user-select:none}
+  .sr-s{display:flex;gap:1px;padding:0 8px;background:var(--ax1);height:28px;align-items:flex-end}
+  .sr-s button{height:25px;padding:0 13px;border:0;border-radius:4px 4px 0 0;background:transparent;color:var(--axm);font-size:12.5px;font-weight:600}
+  .sr-s button:hover{color:#fff}
+  .sr-s button[aria-selected=true]{background:var(--ax2);color:#fff;box-shadow:inset 0 2px 0 var(--axa)}
+  .sr-g{display:flex;align-items:stretch;height:96px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .sr-kucuk .sr-g{display:none}
+  .sr-kucuk .sr-s{border-bottom:1px solid #15191F}
+  .sr-p{display:flex;flex-direction:column;border-right:1px solid var(--axl);padding:4px 6px 0;flex:none}
+  .sr-pi{flex:1;display:flex;align-items:flex-start;gap:2px}
+  .sr-p h4{margin:0 -6px;padding:2px 6px 3px;font:600 11px 'Instrument Sans',sans-serif;letter-spacing:0;color:var(--axm);text-align:center;background:rgba(0,0,0,.14);white-space:nowrap}
+  .sr-d{display:flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--axt);font-size:11.5px;padding:2px 5px;height:22px;white-space:nowrap;text-align:left}
+  .sr-d svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sr-d.b{flex-direction:column;justify-content:flex-start;height:66px;width:58px;padding:5px 2px 2px;gap:3px;text-align:center;white-space:normal;line-height:1.1}
+  .sr-d.b svg{width:28px;height:28px;stroke-width:1.5}
+  .sr-d.b span{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sr-d:hover{background:var(--ax3);border-color:var(--axl)}.sr-d:active{background:var(--axa)}
+  .sr-kk{display:grid;grid-template-rows:repeat(3,22px);grid-auto-flow:column;gap:0 2px;align-content:start}
+  .sr-kat{display:flex;align-items:center;gap:4px;height:22px;padding:0 4px;color:var(--axt)}
+  .sr-kat svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
+  .sr-kat select{height:20px;max-width:130px;background:var(--ax1);color:var(--axt);border:1px solid var(--axl);border-radius:3px;font-size:11.5px}
+  /* eski yüzen araç şeridi: şerit varken gizli */
+  .sr-on .cd-araclar,.sr-on .cd-ar-tut{display:none!important}
+  /* komut satırı, Model/Pafta sekmeleri, durum çubuğu */
+  .sr-on .cd-komut{background:var(--ax1);border-top:1px solid #15191F;color:var(--axt)}
+  .sr-on .cd-log{color:#B9C2CE}.sr-on .cd-satir{background:var(--ax0);border-top:1px solid #15191F}.sr-on .cd-satir span{color:#7FB0F0}
+  .sr-on #cd-girdi{background:transparent;color:#fff}
+  .sr-ml{display:flex;gap:1px;align-items:flex-end;height:24px;padding:0 8px;background:var(--ax1);border-top:1px solid #15191F}
+  .sr-ml button{height:21px;padding:0 14px;border:1px solid var(--axl);border-bottom:0;border-radius:4px 4px 0 0;background:var(--ax2);color:var(--axm);font-size:11.5px;font-weight:600}
+  .sr-ml button.on{background:var(--ax0);color:#fff}.sr-ml button:hover{color:#fff}
+  .sr-ml .arti{padding:0 6px;display:grid;place-items:center}.sr-ml svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2}
+  .sr-on .cd-durum{background:var(--ax1);border-top:1px solid #15191F;color:var(--axm)}
+  .sr-on .cd-durum select{background:var(--ax0);color:var(--axt);border-color:var(--axl)}
+  .sr-on .cd-modlar button{background:transparent;color:var(--axm);border-color:var(--axl)}
+  .sr-on .cd-modlar button[aria-pressed=true]{background:#24456E;color:#BFDBFF;border-color:#3B6FB0}
+  .sr-ca{display:flex;align-items:center;gap:4px;margin-left:auto;position:relative}
+  .sr-ca-et{font-size:11.5px;color:var(--axm)}
+  .sr-ca-b{display:flex;align-items:center;gap:1px;height:22px;padding:0 4px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--axt)}
+  .sr-ca-b:hover,.sr-ca-b[aria-expanded=true]{background:var(--ax3);border-color:var(--axl)}
+  .sr-ca-b svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sr-ca-b svg+svg{width:11px;height:11px}
+  .sr-ca-m{position:absolute;right:0;bottom:28px;z-index:80;min-width:250px;padding:4px 0;background:#2E3440;border:1px solid #15191F;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .sr-ca-m button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--axt);font-size:12.5px;padding:6px 14px 6px 30px;position:relative}
+  .sr-ca-m button:hover{background:var(--axa);color:#fff}
+  .sr-ca-m [aria-checked=true]::before{content:'✓';position:absolute;left:11px}
+  .sr-ca-m hr{border:0;border-top:1px solid var(--axl);margin:4px 0}
+  /* sağ paletler (Inspector, Özellikler · Katman, Öğren): koyu çerçeve */
+  .sr-on .cd-sag{background:var(--ax2);border-left:1px solid #15191F;color:var(--axt)}
+  .sr-on .cd-sekmeler{background:var(--ax1)}.sr-on .cd-sekmeler [role=tab]{color:var(--axm);background:transparent}.sr-on .cd-sekmeler [aria-selected=true]{color:#fff;box-shadow:inset 0 -2px 0 var(--axa)}
+  .sr-on .cd-panel{color:var(--axt)}.sr-on .cd-panel .cd-not{color:var(--axm)}.sr-on .cd-ph{color:#fff}
+  .sr-on .cd-panel .cd-bos{background:var(--ax1);border-color:var(--axl);color:var(--axt)}
+  .sr-on .cd-panel .cd-btn{background:var(--ax3);border-color:var(--axl);color:var(--axt)}.sr-on .cd-panel .cd-btn.pri{background:var(--axa);border-color:var(--axa);color:#fff}
+  .sr-on .cd-panel input,.sr-on .cd-panel select,.sr-on .cd-panel textarea{background:var(--ax0);color:var(--axt);border-color:var(--axl)}
+  /* açılır pencereler açık zeminde kalır: koyu gövde yazı rengini devralmasın */
+  .sr-on .cd-mk{color:var(--ink)}
+  /* Acadia: sağ altta, durum çubuğunun üstünde */
+  .sr-on .cd-acfab{bottom:64px;right:18px}
+}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){.sr-d,.sr-s button{transition:background .12s,color .12s}}

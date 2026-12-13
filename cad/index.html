@@ -407,6 +407,7 @@ body.acik .cd-dyn{background:rgba(255,255,255,.96);color:#1E2230;border-color:rg
 .cd-acw-p .cd-oneri{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.cd-acw-p .cd-oneri button{flex:none;white-space:nowrap}
 
 </style>
+<link rel="stylesheet" href="cad-serit.css?v=1">
 </head>
 <body>
 <!--
@@ -510,7 +511,14 @@ C.yeniBelge = function (o) {
 /* eski kayıtlarda olmayan alanları tamamla */
 C.hazirla = function (d) { if (!d.kisit) d.kisit = []; if (!d.altlik) d.altlik = []; if (!d.bloklar) d.bloklar = {}; if (!d.gruplar) d.gruplar = {}; if (!d.paftalar) d.paftalar = []; if (d.olcuStil === undefined) d.olcuStil = null; return d; };
 C.katman = function (d, ad) { for (var i = 0; i < d.katman.length; i++) if (d.katman[i].ad === ad) return d.katman[i]; return null; };
-C.bul = function (d, id) { for (var i = 0; i < d.v.length; i++) if (d.v[i].id === id) return d.v[i]; return null; };
+/* kimlik → nesne: dizi (ya da uzunluğu) değişince yeniden kurulur; eşleşme her seferinde doğrulanır (13.12.2026, eskiden baştan sona arama) */
+var BUL = { v: null, n: -1, m: null };
+C.bul = function (d, id) {
+  var a = d.v; if (BUL.v !== a || BUL.n !== a.length) { BUL.m = new Map(); for (var i = 0; i < a.length; i++) BUL.m.set(a[i].id, i); BUL.v = a; BUL.n = a.length; }
+  var j = BUL.m.get(id); if (j !== undefined && a[j] && a[j].id === id) return a[j];
+  if (j !== undefined) { BUL.v = null; for (var k = 0; k < a.length; k++) if (a[k].id === id) return a[k]; } /* nesne yerinde değiştirilmiş: bir kez tara, haritayı sonra yenile */
+  return null;
+};
 C.ekle = function (d, v) { v.id = v.id && !C.bul(d, v.id) ? v.id : (v.tip.toUpperCase() + '-' + (++d.sonId)); if (!v.k) v.k = d.aktif; d.v.push(v); return v; };
 C.sil = function (d, id) { d.v = d.v.filter(function (x) { return x.id !== id; }); };
 
@@ -803,27 +811,102 @@ C.olcuGeo = function (d, v) {
 };
 C.bicim = function (d, n, ond) { var b = C.BIRIM[d.birim] || C.BIRIM.mm; var s = n.toFixed(ond == null ? b.ond : ond); if (s.indexOf('.') >= 0) s = s.replace(/\.?0+$/, ''); if (s === '-0') s = '0'; return s.replace('.', ','); };
 
-/* ---------------- geri al / yinele (işlem grubu = belge anlık görüntüsü) ---------------- */
-var gecmis = [], ileri = [];
+/* ---------------- geri al / yinele: FARK TABANLI (13.12.2026) ----------------
+   Eskiden her işlemde bütün belge iki kez JSON'a çevriliyor, geri alma için 120'ye kadar tam kopya tutuluyordu
+   (büyük DXF/DWG projelerinde işlem başına yüzlerce ms ve yüzlerce MB). Şimdi: belgenin son onaylı hâli `TAB`'da nesne
+   nesne tutulur (kimlik → kopya, üst alanlar → kopya). İşlemden sonra yalnız değişen nesneler bulunur (dize üretmeden
+   derin karşılaştırma `esit`) ve adıma yalnız onların ESKİ hâli yazılır. Adım = { v: {id: kopya|null}, sira: [id…]|null,
+   ust: {alan: kopya|undefined}, blok: {ad: kopya|null} }; uygulamak tersini döndürür (geri al ↔ yinele aynı yol).
+   İşlemden ÖNCE de karşılaştırılır: islem dışında yapılmış değişiklikler (içe aktarma, panel) adıma girmez, geri alınmaz.
+   Geri yüklemede değişmeyen nesneler aynı nesne kalır (çizim önbellekleri korunur). Test tests/cad-geri-al.js */
+var gecmis = [], ileri = [], TAB = null, GSINIR = 200;
+var kl = function (o) { /* hızlı derin kopya: yalnız düz nesne/dizi/ilkel (belge JSON'a uygun) */
+  if (o === null || typeof o !== 'object') return o;
+  if (Array.isArray(o)) { var a = new Array(o.length); for (var i = 0; i < o.length; i++) a[i] = kl(o[i]); return a; }
+  var r = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k) && o[k] !== undefined && typeof o[k] !== 'function') r[k] = kl(o[k]); return r;
+};
+var esit = function (a, b) { /* dize üretmeden derin eşitlik; undefined alan yok sayılır (JSON gibi) */
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+  var x, y, i, k, n = 0;
+  if (Array.isArray(a)) { if (!Array.isArray(b) || a.length !== b.length) return false;
+    for (i = 0; i < a.length; i++) { x = a[i]; y = b[i]; if (x !== y && !(typeof x === 'object' && x !== null && esit(x, y))) return false; } return true; }
+  if (Array.isArray(b)) return false;
+  for (k in a) { x = a[k]; if (x === undefined || typeof x === 'function') continue; n++; y = b[k]; if (x !== y && !(typeof x === 'object' && x !== null && esit(x, y))) return false; }
+  for (k in b) { y = b[k]; if (y !== undefined && typeof y !== 'function') n--; }
+  return n === 0;
+};
+C.esit = esit; C.kl = kl;
+var USTSIZ = { v: 1, bloklar: 1 };
+var tabKur = function (d) {
+  var v = new Map(), sira = new Array(d.v.length), ust = {}, blok = {};
+  var arr = new Array(d.v.length);
+  for (var i = 0; i < d.v.length; i++) { var e = d.v[i]; sira[i] = e.id; arr[i] = kl(e); v.set(e.id, arr[i]); }
+  Object.keys(d).forEach(function (k) { if (!USTSIZ[k]) ust[k] = kl(d[k]); });
+  Object.keys(d.bloklar || {}).forEach(function (k) { blok[k] = kl(d.bloklar[k]); });
+  TAB = { d: d, v: v, sira: sira, arr: arr, ust: ust, blok: blok };
+};
+/* TAB ile belgeyi karşılaştır; değişenlerin ESKİ hâlini adım olarak döndür ve TAB'ı güncelle (yoksa null) */
+var farkAl = function (d) {
+  if (!TAB || TAB.d !== d) { tabKur(d); return null; }
+  var adim = { v: {}, sira: null, ust: {}, blok: {} }, var_ = false, V = d.v, n = V.length, A = TAB.arr, i, e, t;
+  /* hızlı yol: aynı uzunluk ve aynı sıra (düzenlemelerin çoğu): Map'siz, hizalı karşılaştırma */
+  var hizali = n === A.length;
+  if (hizali) for (i = 0; i < n; i++) { e = V[i]; t = A[i]; if (t.id !== e.id) { hizali = false; break; } if (t !== e && !esit(t, e)) { adim.v[e.id] = t; t = kl(e); A[i] = t; TAB.v.set(e.id, t); var_ = true; } }
+  if (!hizali) {
+    var gor = new Set(), sira = new Array(n), arr = new Array(n);
+    for (i = 0; i < n; i++) {
+      e = V[i]; var id = e.id; t = TAB.v.get(id); sira[i] = id; gor.add(id);
+      if (t === undefined) { if (!(id in adim.v)) adim.v[id] = null; t = kl(e); TAB.v.set(id, t); }
+      else if (!esit(t, e)) { if (!(id in adim.v)) adim.v[id] = t; t = kl(e); TAB.v.set(id, t); }
+      arr[i] = t;
+    }
+    if (gor.size !== TAB.v.size) TAB.v.forEach(function (t2, id2) { if (!gor.has(id2)) { if (!(id2 in adim.v)) adim.v[id2] = t2; TAB.v.delete(id2); } });
+    adim.sira = TAB.sira; TAB.sira = sira; TAB.arr = arr; var_ = true;
+  }
+  var ak = {}; Object.keys(d).forEach(function (k) { if (!USTSIZ[k]) ak[k] = 1; }); Object.keys(TAB.ust).forEach(function (k) { ak[k] = 1; });
+  Object.keys(ak).forEach(function (k) { if (!esit(TAB.ust[k], d[k])) { adim.ust[k] = TAB.ust[k]; if (d[k] === undefined) delete TAB.ust[k]; else TAB.ust[k] = kl(d[k]); var_ = true; } });
+  var B = d.bloklar || {}, bk = {}; Object.keys(B).forEach(function (k) { bk[k] = 1; }); Object.keys(TAB.blok).forEach(function (k) { bk[k] = 1; });
+  Object.keys(bk).forEach(function (k) { if (!esit(TAB.blok[k], B[k])) { adim.blok[k] = TAB.blok[k] === undefined ? null : TAB.blok[k]; if (B[k] === undefined) delete TAB.blok[k]; else TAB.blok[k] = kl(B[k]); var_ = true; } });
+  return var_ ? adim : null;
+};
+/* adımı belgeye yerinde uygula; tersini döndür. Değişmeyen nesneler aynı nesne olarak kalır. */
+var adimUygula = function (d, adim) {
+  var ters = { v: {}, sira: null, ust: {}, blok: {} }, konum = new Map();
+  for (var i = 0; i < d.v.length; i++) konum.set(d.v[i].id, i);
+  var yeniV = d.v.slice(), sil = new Set(), ekle = [];
+  Object.keys(adim.v).forEach(function (id) {
+    var j = konum.get(id), simdi = j === undefined ? null : d.v[j], hedef = adim.v[id];
+    ters.v[id] = simdi === null ? null : kl(simdi);
+    if (hedef === null) { if (j !== undefined) sil.add(id); }
+    else if (j !== undefined) yeniV[j] = kl(hedef); else ekle.push(kl(hedef));
+  });
+  if (sil.size) yeniV = yeniV.filter(function (e) { return !sil.has(e.id); });
+  yeniV = yeniV.concat(ekle);
+  ters.sira = d.v.map(function (e) { return e.id; });
+  if (adim.sira) { var m = new Map(); yeniV.forEach(function (e) { m.set(e.id, e); }); var s2 = []; adim.sira.forEach(function (id) { var e = m.get(id); if (e) { s2.push(e); m.delete(id); } }); m.forEach(function (e) { s2.push(e); }); yeniV = s2; }
+  Object.keys(adim.ust).forEach(function (k) { ters.ust[k] = d[k] === undefined ? undefined : kl(d[k]); if (adim.ust[k] === undefined) delete d[k]; else d[k] = kl(adim.ust[k]); });
+  if (Object.keys(adim.blok).length) { if (!d.bloklar) d.bloklar = {};
+    Object.keys(adim.blok).forEach(function (k) { ters.blok[k] = d.bloklar[k] === undefined ? null : kl(d.bloklar[k]); if (adim.blok[k] === null) delete d.bloklar[k]; else d.bloklar[k] = kl(adim.blok[k]); }); }
+  d.v = yeniV;
+  farkAl(d); /* TAB'ı yeni hâle getir (adım olarak kullanılmaz) */
+  return ters;
+};
 C.islem = function (d, ad, fn) {
-  var once = JSON.stringify(d); var r = fn(d); if (C.coz && d.kisit && d.kisit.length && !C.islem.cozme) C.coz(d);
-  /* büyük belgede ikinci tam JSON karşılaştırması atlanır (01.12.2026, işlem başına ~100 ms): işlev açıkça false
-     döndürmedikçe değişmiş sayılır; boş bir geri alma adımı, her düzenlemede bütün belgeyi yeniden yazmaktan ucuzdur. */
-  if (once.length > 1e6 ? r !== false : JSON.stringify(d) !== once) { C.surum = (C.surum || 0) + 1; gecmis.push({ ad: ad, d: once, t: Date.now() }); var sinir = once.length > 4e6 ? 8 : once.length > 1e6 ? 30 : 120; while (gecmis.length > sinir) gecmis.shift(); ileri = []; if (C.degisti) C.degisti(ad); }
+  farkAl(d); /* işlem dışında yapılmış değişiklikleri sessizce taban yap */
+  var r = fn(d); if (C.coz && d.kisit && d.kisit.length && !C.islem.cozme) C.coz(d);
+  var adim = farkAl(d);
+  if (adim) { C.surum = (C.surum || 0) + 1; adim.ad = ad; adim.t = Date.now(); gecmis.push(adim); while (gecmis.length > GSINIR) gecmis.shift(); ileri = []; if (C.degisti) C.degisti(ad); }
   return r;
 };
-/* geri yükleme belgeyi yerinde günceller; değişmemiş nesneler ve blok tanımları aynı nesne olarak kalır (önbellekler korunur) */
-var geriYukle = function (d, json) {
-  var y = JSON.parse(json); if (!d || typeof d !== 'object' || !d.v) return y;
-  var eV = {}, eB = d.bloklar || {}; d.v.forEach(function (v) { eV[v.id] = v; });
-  if (y.v) y.v = y.v.map(function (v) { var e = eV[v.id]; return e && e.tip === v.tip && JSON.stringify(e) === JSON.stringify(v) ? e : v; });
-  if (y.bloklar) Object.keys(y.bloklar).forEach(function (k) { var e = eB[k]; if (e && JSON.stringify(e) === JSON.stringify(y.bloklar[k])) y.bloklar[k] = e; });
-  Object.keys(d).forEach(function (k) { if (!(k in y)) delete d[k]; }); Object.keys(y).forEach(function (k) { d[k] = y[k]; });
-  return d;
+var geriIleri = function (d, kaynak, hedef) {
+  var g = kaynak.pop(); if (!g) return null; farkAl(d);
+  C.surum = (C.surum || 0) + 1; var t = adimUygula(d, g); t.ad = g.ad; t.t = Date.now(); hedef.push(t);
+  return { ad: g.ad, d: d };
 };
-C.geriAl = function (d) { var g = gecmis.pop(); if (!g) return null; C.surum = (C.surum || 0) + 1; ileri.push({ ad: g.ad, d: JSON.stringify(d) }); return { ad: g.ad, d: geriYukle(d, g.d) }; };
-C.yinele = function (d) { var g = ileri.pop(); if (!g) return null; C.surum = (C.surum || 0) + 1; gecmis.push({ ad: g.ad, d: JSON.stringify(d) }); return { ad: g.ad, d: geriYukle(d, g.d) }; };
-C.gecmisSifirla = function () { gecmis = []; ileri = []; };
+C.geriAl = function (d) { return geriIleri(d, gecmis, ileri); };
+C.yinele = function (d) { return geriIleri(d, ileri, gecmis); };
+C.gecmisSifirla = function () { gecmis = []; ileri = []; TAB = null; };
 C.gecmisAdi = function () { return { geri: gecmis.length ? gecmis[gecmis.length - 1].ad : null, ileri: ileri.length ? ileri[ileri.length - 1].ad : null }; };
 
 /* ---------------- GÜVENLİ İŞLEM ZİNCİRİ (belge bölüm 7 ve 8.3) ----------------
@@ -3351,7 +3434,10 @@ var TUR = [['#cd-araclar', 'Çizim araçları', 'Soldaki araçlar ya da alttaki 
 A.tur = function (i) {
   var eski = $('.cd-tur'); if (eski) eski.remove();
   if (i >= TUR.length) { C.depo.tur = true; C.depoYaz(); return; }
-  var t = TUR[i], hedef = $(t[0]); if (!hedef) return A.tur(i + 1);
+  var t = TUR[i], hedef = $(t[0]);
+  /* AutoCAD düzeni (cad-serit.js): araçlar şeritte; gizli soldaki şerit yerine şeridi göster */
+  if (t[0] === '#cd-araclar' && D.body.classList.contains('sr-on') && $('#cd-serit') && $('#cd-serit').offsetParent) { hedef = $('#cd-serit'); t = [t[0], 'Şerit', 'AutoCAD gibi: üstteki sekmelerde (Giriş, Mimari, Açıklama…) araçlar panellere ayrılmış. Ya da alttaki komut satırına L yazıp Enter, sonra 0;0 ve @100,0.']; }
+  if (!hedef || !hedef.offsetParent) return A.tur(i + 1);
   var r = hedef.getBoundingClientRect(), b = D.createElement('div'); b.className = 'cd-tur'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', t[1]);
   b.innerHTML = '<span class="k">' + (i + 1) + ' / ' + TUR.length + '</span><b>' + X(t[1]) + '</b><p>' + X(t[2]) + '</p><div class="cd-row"><button type="button" class="cd-btn pri">' + (i < TUR.length - 1 ? 'Sonraki' : 'Başla') + '</button><button type="button" class="cd-btn ince">Turu geç</button></div>';
   D.body.appendChild(b);
@@ -5806,6 +5892,10 @@ window.CKOM.logCb('Acadex CAD hazır. Komut yaz (ör. L) ya da soldan bir araç 
 <script src="cad-bulut.js?v=1"></script>
 <script src="acadia-ajan.js?v=1"></script>
 <script src="acadia-cozum.js?v=1"></script>
+<!-- AutoCAD düzeni (13.12.2026): şerit, hızlı erişim, Model/Pafta, çalışma alanı — en son yüklenir -->
+<script src="cad-serit.js?v=1"></script>
+<!-- Acadia detay motoru (13.12.2026): parametrik mimari detaylar, DETAY komutu, şeritte Detay sekmesi -->
+<script src="cad-detay.js?v=1"></script>
 <script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadex CAD"></script>
 </body>
 </html>
