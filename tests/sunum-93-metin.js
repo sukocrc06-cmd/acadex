@@ -29,6 +29,7 @@ const ts = require('typescript');
 const { execFile } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const { makeRunner, readSource } = require('./_ts-extract.js');
+const { TESLIM } = require('./_teslim-guncel.js');
 const { test, summary } = makeRunner();
 const { CHROME, read, duzenek, yeniSunucu } = require('./_capraz-duzenek.js');
 
@@ -246,7 +247,7 @@ const kos = (F, o) => new Promise((res, rej) => {
   var foto = function (i, k, q) { return { id: 'f' + i + k, alt: q + ' photo ' + k, w: 1200, h: 800, thumb: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', large: 'https://img.test/' + i + '-' + k + '.jpg', photographer: 'T', page: 'https://commons.wikimedia.org/wiki/File:' + i + '-' + k, source: 'Wikimedia Commons', source_url: 'https://commons.wikimedia.org', license: 'CC BY', license_url: '', title: q, skor: 0.8 - k * 0.1, i: i }; };
   window.__model = null; window.__cagri = [];
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}; window.__cagri.push(name + ':' + (b.action || ''));
-    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
+    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, ${JSON.stringify(TESLIM)} /* #96-E2E: güncel sunucunun sürüm/derleme/teslim kapısı (kayıt v93) */, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar' && window.__model) return Promise.resolve({ data: window.__model(b), error: null });
     return Promise.resolve({ data: b.action === 'plan' ? { plan: null, durum: 'kapali' } : {} }); };

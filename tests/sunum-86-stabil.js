@@ -109,7 +109,8 @@ test('A6 kanıt/onarım/sohbet Groq gövdesi Gemini motorunda önce Gemini (moto
 test('A7 istem: kaynak eksikliği yalnız kritik asetatın notunda (madde değil); başlık/açılış/rol kuralları tek yerde; koç sabit fakülte varsaymaz', () => {
   const i = SRV_K.indexOf('const sys = `You build a factual presentation'), sys = SRV_K.slice(i, SRV_K.indexOf('Return ONLY JSON: {"title"', i));
   assert.ok(!/say so on the critical slide|name the uncovered ones on the critical slide\)/.test(sys), 'eski çelişki: eksikliği kritik asetatta söyle'); assert.match(sys, /in the notes of the critical slide/);
-  ['max 9 words', 'exactly 3 takeaway bullets', 'ROLE (field "role")', 'Never put a source name in parentheses', 'Never compute a number yourself', 'Never invent numbers', 'Fewer than 45 words'].forEach((t) => assert.equal(sys.split(t).length, 2, 'tek geçmeli: ' + t));
+  ['max 9 words', 'exactly 3 takeaway bullets', 'ROLE (field "role")', 'Never put a source name in parentheses', 'Fewer than 45 words'].forEach((t) => assert.equal(sys.split(t).length, 2, 'tek geçmeli: ' + t));
+  assert.match(sys, /except clearly labelled user data or hypothetical inputs/, 'kaynak/kullanıcı girdisi ve varsayımsal sayı ayrımı');
   assert.ok(!/const sysC = `[^`]*Business Faculty/.test(SRV_K)); assert.match(SRV_K, /presentation coach for \$\{kimC\}/);
 });
 

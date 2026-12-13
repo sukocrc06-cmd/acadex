@@ -295,9 +295,9 @@ test('TOKEN BÜTÇESİ: anlam denetimi ve büyük model sınıra takılmaz (14.1
   const numTokens = (t) => t.match(/\d+/g) || [];
   const claims = [{ k: '0.b0', text: 'sayısız uzun bir madde', ctx: 'x'.repeat(900) }, { k: '0.n1', text: 'not 5', ctx: 'y' }, { k: '1.s0', text: '%85', ctx: 'z' }, { k: '2.c0', text: 'g: 3', ctx: 'w' }, { k: '0.b1', text: 'madde 7', ctx: 'q' }];
   const pack = new Function('claims', 'numTokens', ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return pack;')(claims, numTokens);
-  assert.deepEqual(pack(10000).map((x) => x.k), ['1.s0', '2.c0', '0.b1', '0.n1', '0.b0']);
-  assert.deepEqual(pack(200).map((x) => x.k), ['1.s0', '2.c0', '0.b1', '0.n1'], 'bütçe dolunca en önemsiz iddia dışarıda kalmalı');
-  assert.ok(pack(10000)[4].source.length === 420, 'kaynak parçası 420 karaktere inmiyor');
+  assert.deepEqual(pack(10000).map((x) => x.k), ['1.s0', '2.c0', '0.b1', '0.b0', '0.n1']);      /* #96-P0: görünür içerik (sayısız madde dahil) not cümlesinden önce */
+  assert.deepEqual(pack(200).map((x) => x.k), ['1.s0', '2.c0', '0.b1'], 'bütçe dolunca en önemsiz iddia dışarıda kalmalı');      /* #96-P0: sığmayan sayısız maddeden sonra gelen not cümlesi de dışarıda (not, maddenin önüne geçmez) */
+  assert.ok(pack(10000)[3].source.length === 420, 'kaynak parçası 420 karaktere inmiyor');
   // Güncellik ve biçim kuralları
   assert.ok(sr.includes('q2 must ask for the latest data and include the current year'), 'güncel konuda güncel veri aranmıyor');
   assert.ok(sr.includes('Never present old data as the present situation'), 'eski veri bugünmüş gibi sunulabiliyor');
@@ -538,7 +538,7 @@ test('ATIF: madde sonundaki kaynak adı atılır, asetatta tek "[n]" kalır', ()
   // Canlı deste 14.11.2026: "… yükselmiştir (SBB ölçümü). [1, 3]", "(Devlet). [2, 4]" — her
   // maddede hem parantezli ad hem aynı etiket vardı.
   assert.match(sr, /const dropAttr = \(b: string\) =>/, 'kaynak adı süzgeci yok');
-  assert.ok(sr.includes('Never put a source name in parentheses') && sr.includes('Never compute a number yourself'), 'istemde parantezli kaynak / hesaplanmış sayı yasağı yok');
+  assert.ok(sr.includes('Never put a source name in parentheses') && sr.includes('Worked examples use source/user values or labelled hypothetical inputs'), 'istem kaynak adını ve hesap girdisini sınırlar');
   const flat = (t) => t.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const srcs = [{ site: 'sbb.gov.tr', title: 'Enflasyon' }, { site: 'npr.org', title: 'Turks often keep gold' }, { site: 'worldbank.org', title: 'Report' }];
   const body = sr.match(/const srcWords = [^\n]+\n[\s\S]*?const dropAttr = [\s\S]*?\? "" : m; \}\);/)[0].replace(/: string/g, '');

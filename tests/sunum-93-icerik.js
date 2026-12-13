@@ -408,6 +408,19 @@ test('IC-5f-M mutasyonlar: (a) siraOn uyarı eşlemesi, (b) iddiaKur siraOn kar�
   assert.notDeepEqual(Array.from(varyKur(d, 'en').siraSade(KARMA.slice())), ['eGFR below 60 mL/min', 'pH under 7.35 on gas', 'iPhone app logs dose'], '(d) "PH"/"EGFR"');
 });
 
+test('IC-96M (#96-M) nota taşınan doğrulanmış madde cümlesi: özeti (ntT) asetatta saklıysa "notta dayanaksız sayı" bulgusu verilmez ve ndOnar cümleyi silmez; özet yoksa ya da cümle sonradan değiştiyse eski kural aynen işler', () => {
+  const EKN = cut(ink, '  var ekNotaSade = function', '  var ekNota = function'), K = ndKur(degis(ink, [['  /* #81-R1 not son */', EKN + '  /* #81-R1 not son */']]));
+  const oz = new Function(satir(ink, '  var kyHash = function') + '\n' + EKN + ';return ekNotaOz;')();
+  const C = 'Economic context: Low socioeconomic status backgrounds yielded a substantial effect size measuring 1.751.', not = 'Explain the points on this slide. ' + C;
+  const d = (ntT, n) => { const x = d1('en', n || not, ky(['2024'])); if (ntT) x.slides[1].ntT = ntT; return x; };
+  const say = (x) => bul(K, x).filter((z) => z.code === 'NOTES_UNSUPPORTED_CLAIM').length;
+  assert.equal(say(d(null)), 1, 'özet yok: eski kural (1.751 asetatta yok)'); assert.equal(say(d([oz(C)])), 0, 'özet tutuyor: bulgu yok');
+  assert.equal(say(d([oz(C)], not.replace('1.751', '1.851'))), 1, 'cümle değişti: özet tutmaz');
+  const a = d([oz(C)]); assert.equal(K.ndOnar(a), 0); assert.equal(a.slides[1].notes, not, 'basımda silinmez');
+  const b = d(null); assert.ok(K.ndOnar(b) >= 1); assert.ok(!/1\.751/.test(b.slides[1].notes), 'özet yoksa eski davranış: cümle nottan çıkar');
+  assert.equal(bul(ND1, d([oz(C)])).filter((z) => z.code === 'NOTES_UNSUPPORTED_CLAIM').length, 1, 'dilimde ekNotaOz yoksa (typeof koruması) eski kural');
+});
+
 test('IC-AG hiçbir test ağa çıkmadı', () => { assert.equal(AG, 0); });
 
 summary();

@@ -91,7 +91,7 @@ const onKur = (src, srvYanit) => new Function('srvYanit', 'var ON_MS = 1000, fn 
 const KART = (() => { const L = ink.split('\n'), i = L.findIndex((l) => l.startsWith("    if (du === 'failed') return h + ")); assert.ok(i > 0, 'başarısız kart satırı'); return L[i]; })();
 const kart = (F, S) => new Function('X', 'ON_HATA_TR', 'ON_RED_TR', 'S', 'var h = "";\n' + KART.replace(/ \+\s*$/, ';').replace("    if (du === 'failed') return h + ", 'return '))(X, F.ON_HATA_TR, F.ON_RED_TR, S);
 const srvRed = async (yeni) => (await kos(K1_GOVDE, { ayar: { acik: true }, groq: (u) => gq(typeof yeni === 'function' ? yeni(u) : JSON.stringify(ONR(u, yeni))) })).j;
-const SN_BEK = [['adres', 'url'], ['atif', 'atif'], ['sayi', 'sayi'], ['olumsuz', 'olumsuz'], ['kanit', 'kanit'], ['tur', 'tur'], ['etkisiz', 'etkisiz'], ['hedef', 'hedef'], ['metin', 'metin'], ['bosmetin', 'bosmetin'], ['aynimetin', 'aynimetin'], ['uzunmetin', 'uzunmetin'],
+const SN_BEK = [['adres', 'url'], ['atif', 'atif'], ['sayi', 'sayi'], ['olumsuz', 'olumsuz'], ['anlamlilik', 'anlamlilik'], ['kanit', 'kanit'], ['tur', 'tur'], ['etkisiz', 'etkisiz'], ['hedef', 'hedef'], ['metin', 'metin'], ['bosmetin', 'bosmetin'], ['aynimetin', 'aynimetin'], ['uzunmetin', 'uzunmetin'],
   ['olgu', undefined], ['json', undefined], ['bos', undefined], ['alan', undefined], ['parca', undefined], ['x<y>', undefined], ['__proto__', undefined], ['toString', undefined]];
 
 test('K5-1 sunucunun içerik reddi gerekçesi kaybolmaz: boş/aynı/1600 harflik öneri (GERÇEK sunucu: neden metin) karta "Önerilen metin boş, aynı ya da çok uzun." diye yazılır; yeni adres → url gerekçesi; biçim hatası gerekçe uydurmaz', async () => {
@@ -117,7 +117,7 @@ test('K5-1b eşleme tablosu: yalnız ON_RED_TR\'de karşılığı olan sunucu ko
   assert.deepEqual(await onKur(ink, { v: 1, durum: 'garip', neden: 'metin' }).onModel({}, {}, null), { durum: 'hata' });
   /* sunucunun onDogrula kodları (kaynaktan) eşleme tablosunun kapsamındadır: yeni bir kod eklenirse burada görünür */
   const kodlar = [...new Set((cut(SRV_K, 'const onDogrula = ', 'const onDurum = ').match(/hata: "([a-z]+)"/g) || []).map((x) => x.slice(7, -1)))].sort();
-  assert.deepEqual(kodlar, ['adres', 'alan', 'atif', 'aynimetin', 'bos', 'bosmetin', 'etkisiz', 'hedef', 'json', 'kanit', 'metin', 'olgu', 'olumsuz', 'sayi', 'tur', 'uzunmetin'], 'sunucu kod listesi değişti: eşlemeyi gözden geçir');      /* #95 D: metin üçe ayrıldı */
+  assert.deepEqual(kodlar, ['adres', 'alan', 'anlamlilik', 'atif', 'aynimetin', 'bos', 'bosmetin', 'etkisiz', 'hedef', 'json', 'kanit', 'metin', 'olgu', 'olumsuz', 'sayi', 'tur', 'uzunmetin'], 'sunucu kod listesi değişti: eşlemeyi gözden geçir');      /* #95 D: metin üçe ayrıldı */
   kodlar.forEach((k) => assert.ok(SN_BEK.some(([s]) => s === k), 'tabloda yok: ' + k));
   assert.match(ink, /onModel\(S\.T, deck\)\.then\(function \(r\) \{[^\n]*S\.hata = r\.durum; S\.neden = r\.neden;/, 'tıklama işleyicisi gerekçeyi karta taşır');
 });

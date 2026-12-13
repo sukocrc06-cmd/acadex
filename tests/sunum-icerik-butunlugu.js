@@ -146,6 +146,27 @@ test('A7 kurgusal veri asetatı kaynaklı kavram asetatıyla birleşmez; sıkı�
   assert.equal(K.icerikKapasite(10, 1), 6); assert.equal(K.icerikKapasite(10, 0), 7); assert.equal(K.icerikKapasite(3, 1), 1);
 });
 
+/* #96-K (gerçek makale kabulü 12.12.2026): sunucu özgün belgeden 9 içerik asetatı yazdı; istemci özet kartından 2 tablo + 2 formül asetatı ekledi, 12 sayfaya
+   sığdırırken veri taşıyan kart asetatları "en son çıkar" sayıldı ve modelin bağlam, öneri, sentez asetatları (liste) düştü. Aşağıdaki dizi o desteyle aynı biçimde. */
+test('A8b (#96-K) belge yolunda karttan eklenen ham tablo/formül asetatı (kartEk) sayfa sınırında modelin yazdığı asetattan ÖNCE çıkar; işaret yoksa eski sıra; notta adıyla istenen kart görseli kalır', () => {
+  const MODEL = [['Evaluating the evidence', 'stat'], ['Theoretical framework', 'list'], ['Effect sizes by domain', 'list'], ['Learner and tool moderators', 'two'], ['Methodological design choices', 'table'], ['Contextual moderating factors', 'list'], ['Publication bias adjustments', 'table'], ['Instructional guidance', 'list'], ['Synthesis of evidence', 'list']];
+  const kurD = (isaret) => [{ t: 'K', k: 'cover', b: [] }].concat(MODEL.map(([t, k]) => ({ t, k, b: ['a one two three', 'b four five six', 'c seven eight nine', 'd ten eleven twelve'], data: /table|stat/.test(k) ? { headers: ['h'], rows: [['1']] } : null })))
+    .concat([{ t: 'Summary of major meta-analyses', k: 'table', b: [], data: { headers: ['a'], rows: [['1']] } }, { t: 'Theoretical framework and rationale', k: 'table', b: [], data: { headers: ['a'], rows: [['1']] } }, { t: 'Key formulas', k: 'math', b: [], data: [{ latex: 'g' }] }, { t: 'More formulas', k: 'math', b: [], data: [{ latex: 'd' }] }].map((x) => isaret ? Object.assign(x, { kartEk: 1 }) : x))
+    .concat([{ t: 'Thank you', k: 'end', b: [] }]);
+  const kalan = (st) => MODEL.filter(([t]) => st.some((s) => s.t === t || String(s.t).split(' · ').includes(t))).length;
+  { const st = kurD(1), pm = { lang: 'en' }; K.sayiAyarla(st, 12, pm, 0, '');
+    assert.equal(kalan(st), 9, 'modelin dokuz içerik asetatı kalır: ' + st.map((s) => s.t).join(' | ')); assert.deepEqual(pm.sayi.cikan, [], 'model asetatı çıkarılmadı'); assert.deepEqual(pm.sayi.birlesen, []);
+    assert.deepEqual(pm.sayi.kartCikan.slice().sort(), ['Key formulas', 'More formulas', 'Summary of major meta-analyses', 'Theoretical framework and rationale'], 'kart ekleri çıktı ve kayda geçti');
+    assert.equal(st[st.length - 2].t, 'Synthesis of evidence', 'deste modelin sentez asetatıyla biter'); assert.ok(pm.sayi.toplam <= 12); }
+  { const st = kurD(1), pm = { lang: 'en' }; K.sayiAyarla(st, 15, pm, 0, '');      /* yer varsa kart görseli girer */
+    assert.equal(kalan(st), 9); assert.ok(st.some((s) => s.kartEk), 'boş yer kart görseliyle dolar'); assert.ok(pm.sayi.toplam <= 15); }
+  { const st = kurD(1), pm = { lang: 'en' }; K.sayiAyarla(st, 12, pm, 0, 'Key formulas asetatını mutlaka koy');      /* kullanıcı adıyla istediyse çıkmaz */
+    assert.ok(st.some((s) => s.t === 'Key formulas'), 'istenen kart görseli kalır'); assert.ok(!pm.sayi.kartCikan.includes('Key formulas')); }
+  { const st = kurD(0), pm = { lang: 'en' }; K.sayiAyarla(st, 12, pm, 0, '');      /* işaret yok (yönetmen/yerel yol): eski sıra, kart tablosu/formülü kalır, model listeleri düşer */
+    assert.deepEqual(pm.sayi.kartCikan, []); assert.ok(kalan(st) < 9, 'eski davranış yeniden üretildi: ' + kalan(st) + '/9'); assert.ok(st.some((s) => s.t === 'More formulas')); }
+  assert.match(ink, /if \(\(o\.researched && plotMeta\.via === 'docstory'\) \|\| plotMeta\.via === 'local'\) v\.forEach\(function \(x\) \{ x\.kartEk = 1; \}\);/, 'işaret yalnız belge yolunda (docstory) ve #96-M ile kullanıcının seçtiği yerel taslakta (local) konur; web/kart yolu aynı');
+});
+
 test('A8 kullanıcının adıyla istediği bölüm hiç çıkmaz; sığmazsa fazla söylenir', () => {
   const st = [{ t: 'K', k: 'cover', b: [] }].concat(['Bir', 'İki', 'Üç', 'Dört', 'Sınırlılıklar', 'Sonuç'].map((t) => ({ t, k: 'stat', b: ['x'], data: { stats: [] } }))).concat([{ t: 'Son', k: 'end', b: [] }]);
   const pm = {}; K.sayiAyarla(st, 5, pm, 0, 'sınırlılıkları mutlaka koy');

@@ -842,7 +842,7 @@ const S02_7 = { lay: 'table', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, si
   { type: 'table', x: 70, y: 150, w: 820, h: 320, size: 27, table: { headers: ['Design', 'Sample size', 'Sleep manipulation', 'Working‑memory measure'], rows: [['Longitudinal survey', '83 students', 'Natural variation (term vs. summer)', 'CANTAB'], ['Within‑subject deprivation', 'Case‑study (small group)', '2‑night restriction', '2‑back spatial task']] } },
   { type: 't', x: 70, y: 478, w: 820, h: 34, size: 15, text: 'Source: [1, 6]' }] };
 const SIGMAZ_TB = { lay: 'table', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, size: 42, text: 'Overflowing table' }, { type: 'table', x: 70, y: 150, w: 820, h: 200, size: 22,
-  table: { headers: ['Step', 'Detail'], rows: Array.from({ length: 8 }, (_, i) => ['Step ' + (i + 1), 'A long explanatory cell that keeps going with several clauses, conditions and qualifiers so that it wraps over many lines even at small sizes']) } },
+  table: { headers: ['Step', 'Detail'], rows: Array.from({ length: 8 }, (_, i) => ['Step ' + (i + 1), 'A long explanatory cell that keeps going with several clauses, conditions and qualifiers so that it wraps over many lines even at small sizes, and then goes on with a second full sentence so that even the tight cell padding of the smallest readable size cannot fit eight rows']) } },      /* #96: sıkı dolgu (sx-tb-sik) tek satırlık hücreleri sığdırır; amaç 12 px'te de sığmayan tablo */
   { type: 't', x: 70, y: 360, w: 820, h: 34, size: 15, text: 'Source: [1]' }] };
 /* yeni konu: göl suyu kalitesi, kısa tablo (taşmaz) ve grafik asetatı (ölçülemez) */
 const GOL_TB = { lay: 'table', els: [{ type: 'h', x: 70, y: 46, w: 820, h: 74, size: 42, text: 'Göl suyu ölçümleri' }, { type: 'table', x: 70, y: 150, w: 820, h: 320, size: 22, table: { headers: ['Nokta', 'pH'], rows: [['Kuzey', '7,4'], ['Güney', '7,9']] } }] };
@@ -874,7 +874,7 @@ test('L05b gerçek Chrome: üretim measureH ile S02/7 tablosu taşar, kısa tabl
   const KANCA = "  window.__U = { fq: fqOlcuTasma, yukle: function (D) { var d = svYeniDeste({ snapshot: { deste: D }, ad: 'p79' }); d.title = D.title; d.butunluk = bvKur(''); renderAll(); return d; } };\n";
   const govde = `var U = window.__U; window.supabaseClient.functions.invoke = function () { return Promise.resolve({ data: {} }); };
   U.yukle(${JSON.stringify(Object.assign({ lang: 'en', title: 'L05' }, { slides: olcDeste().slides.concat([SIGMAZ_TB]) }))}); await sakin(); S.temaSec(TEMA); await sakin(); for (var w = 0; w < 600 && (!S.hazirMi() || S.kuyruk()); w++) await bekle(100);
-  R.fq = [1, 2, 3, 4, 5].map(function (i) { return U.fq(S.deck(), i); }); R.tb = S.deck().slides[1].els.filter(function (e) { return e.type === 'table'; }).map(function (e) { return [e.size, e.h]; })[0];`;
+  R.fq = [1, 2, 3, 4, 5].map(function (i) { return U.fq(S.deck(), i); }); R.tb = S.deck().slides[1].els.filter(function (e) { return e.type === 'table'; }).map(function (e) { return [e.size, e.h]; })[0]; R.sik = [1, 4].map(function (i) { return S.deck().slides[i].els.filter(function (e) { return e.type === 'table'; }).map(function (e) { return [e.size, e.sik ? 1 : 0]; })[0]; });`;
   await new Promise((r) => H.srv.listen(0, '127.0.0.1', r));
   const f = path.join(W, 'p79-l05.html'); fs.writeFileSync(f, sayfa('ok', H.srv.address().port, 0, govde).replace('  window.__S = { set:', () => KANCA + '  window.__S = { set:'));
   const R = await new Promise((res, rej) => execFile(CH.CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', '--window-size=1440,900', '--user-data-dir=' + path.join(W, 'prof-l05'), '--allow-file-access-from-files', '--virtual-time-budget=300000', '--dump-dom', pathToFileURL(f).href], { maxBuffer: 64 << 20, timeout: 300000 }, (e, out) => {
@@ -883,6 +883,8 @@ test('L05b gerçek Chrome: üretim measureH ile S02/7 tablosu taşar, kısa tabl
   /* #88-T §6: S02/7 artık sığdırılır (kutu alt boşluğa uzar, punto ≥ TB_PUNTO_MIN); okunur alt puntoda bile sığmayan tablo yine taşma ölçülür */
   assert.ok(!R.hata, R.hata); assert.deepEqual(R.fq, [false, false, false, null, true], 'kapak yazı / S02/7 sığdırıldı / kısa tablo / grafik / sığmayan tablo');
   assert.ok(R.tb[0] >= 12 && R.tb[0] < 27, 'punto indi ama okunur: ' + R.tb);
+  /* #96: sıkı dolgu yalnız en küçük puntoda da sığmayan tabloda; sığan tabloya dokunulmaz, punto 12'nin altına inmez */
+  assert.deepEqual(R.sik[1], [12, 1], 'sığmayan tablo: punto 12, sıkı dolgu denendi: ' + JSON.stringify(R.sik)); assert.equal(R.sik[0][1], 0, 'sığan tablo sıkı değil');
 });
 
 /* ---------- L-30: tek parça etiket ("02") dar kutuda kırılıyordu ---------- */
@@ -1063,7 +1065,7 @@ test('L24b yeni konu (TR göl fosforu) + karşı örnekler: başka yıl, başka 
   assert.equal(cw(['Q1: 40% churn'], 'Q1 (%)', 40), 0, 'etiketin birim parantezi düşer'); assert.equal(cw([], '2025', 1850), -1);
 });
 test('L34a kaynakça satırı: sunucu apa başlığı tek satır, istemci şerit + "üretilen satır" karşılaştırması aynı düzleştirmeyle', () => {
-  const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['hostOf', 'yearOf', 'adresOku', 'doiOf', 'apa']);
+  const A = loadFromSource('supabase/functions/sunum-research/index.ts', ['hostOf', 'yearOf', 'adresOku', 'doiOf', 'baslikTemiz', 'apa']);
   const x = A.apa({ title: 'Electrification\nof Transit Buses in the United States\nReduces Greenhouse Gas Emissions', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10919085', site: 'pmc.ncbi.nlm.nih.gov', date: '2024' }, 'en', 'December 1, 2026');
   assert.equal(x, 'pmc.ncbi.nlm.nih.gov. (2024). Electrification of Transit Buses in the United States Reduces Greenhouse Gas Emissions. Retrieved December 1, 2026, from https://pmc.ncbi.nlm.nih.gov/articles/PMC10919085');
   assert.ok(!/\n/.test(A.apa({ title: 'Göl\n\tfosforu', url: 'https://ornek.gov.tr/a', site: '', date: '' }, 'tr', '2 Aralık 2026')));
@@ -1080,10 +1082,10 @@ test('L34b not: atıf cümlenin öğesiyse yerine "the source"/"kaynakta"; sıra
 });
 test('L24/34-M mutasyon: yineleme denetimi ya da başlık düzleştirmesi kaldırılınca eski hata döner', () => {
   const M1 = CWV(degis(srv, [['return bl.findIndex((x) => r.test(n(x)) && ', 'return bl.findIndex((x) => false && r.test(n(x)) && ']])); assert.equal(M1(S10_A6, '2025', 1850), -1);
-  const M2 = degis(srv, [['baslik = String(s.title || "").replace(/\\s+/g, " ").trim();', 'baslik = String(s.title || "");']]);
+  const M2 = degis(srv, [['baslik = baslikTemiz(s.title);', 'baslik = String(s.title || "");']]      /* #95-LIVE: düzleştirme baslikTemiz içinde (künye başlığı temizliği) */);
   const fs2 = require('fs'), os = require('os'), p = require('path'), tmp = fs2.mkdtempSync(p.join(os.tmpdir(), 'l34-')); fs2.mkdirSync(p.join(tmp, 'x'));
   fs2.writeFileSync(p.join(tmp, 'x', 'i.ts'), M2);
-  const A = require('./_ts-extract.js').loadFromSource(p.relative(ROOT, p.join(tmp, 'x', 'i.ts')), ['hostOf', 'yearOf', 'adresOku', 'doiOf', 'apa']);
+  const A = require('./_ts-extract.js').loadFromSource(p.relative(ROOT, p.join(tmp, 'x', 'i.ts')), ['hostOf', 'yearOf', 'adresOku', 'doiOf', 'baslikTemiz', 'apa']);
   fs2.rmSync(tmp, { recursive: true, force: true });
   assert.match(A.apa({ title: 'A\nB', url: 'https://a.org', site: 'a.org', date: '' }, 'en', 'x'), /A\nB/);
 });

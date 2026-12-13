@@ -10,7 +10,7 @@
           tonunda kademeli koyulaştırır/açar (marka kiti dokunulmaz); sonradan LOW_CONTRAST bulgusu kalır (kullanıcının seçtiği renk yine yakalanır).
 
    NE SINAR (gerçek Chrome, uygulamanın yazı tipi "Dz Kayip"):
-     T1 gerçek v94 PPTX medyası (masaüstündeki 6 dosya ya da V94_DIR): ML kapağı şema, öteki fotoğraflar değil. Dosyalar ya da `sips` yoksa ATLANDI.
+     T1 gerçek v94 PPTX medyası (yalnız V94_DIR ile verilen özgün baseline): ML kapağı şema, öteki fotoğraflar değil. Dosyalar ya da `sips` yoksa ATLANDI.
      T2 şema kapak: tam sayfa yerine yan kutu, oran korunur (kırpma yok), künye var, başlıkla çakışma yok; arka plan ölçümü yerleşim öncesine döndürür.
      T3 uzun TR/EN sözcük: yeni ölçü 33 px kırılmayı görür, sığdırma sonrası hiçbir başlık bölünmez; eski ölçü (mutasyon) görmez.
      T4 kontrast: 19 şablonda örnek destede LOW_CONTRAST yok; marka kiti renkleri değişmez; kullanıcı rengi soluksa bulgu yine çıkar.
@@ -46,9 +46,10 @@ test('A1 ad kuralı ve eşik: yazılı şema adı tam sayfaya konmaz; eşik aç�
 });
 
 /* ---------- T1: gerçek v94 medyası ---------- */
-const V94 = process.env.V94_DIR || path.join(os.homedir(), 'Desktop');
+/* Masaüstü aynı adda yeni canlı çıktı deste alabilir; eski v94 baseline ile karışmaması için yalnız açık V94_DIR kullanılır. */
+const V94 = process.env.V94_DIR || null;
 const SIPS = ['/usr/bin/sips'].find((p) => fs.existsSync(p));
-const medya = (() => { if (!SIPS || !fs.existsSync(V94)) return null;
+const medya = (() => { if (!SIPS || !V94 || !fs.existsSync(V94)) return null;
   const P = fs.readdirSync(V94).filter((f) => /\.pptx$/i.test(f) && /^(Bilimsel Makaleden|Financial Ratios|Interpreting Medical|Makine Öğrenmesi|Rönesans Sanatının|Türkiye'de Güneş)/.test(f)); if (P.length < 6) return null;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'r3t-')), L = [];
   P.forEach((f) => { const Z = unzip(fs.readFileSync(path.join(V94, f))), r1 = String(Z['ppt/slides/_rels/slide1.xml.rels'] || ''), kapak = (r1.match(/Target="\.\.\/media\/([^"]+)"/) || [])[1] || '';

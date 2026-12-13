@@ -81,6 +81,17 @@ test('K8 istemci: aralık dışı ayraç ([0, 1]) ve kaynakça asetatı değişm
   zincir(I, out, kaynak([1]), 1);
   assert.equal(out[0].b[0], 'Olasılık [0, 1] aralığında.'); assert.equal(out[1].b[0], '[1] K1');
 });
+/* #96-K (gerçek makale kabulü 12.12.2026): belge yolunda kaynakça yok (sources: []); modelin tablo asetatına yazdığı ek maddeler ne asetatta ne notta kalıyordu */
+test('K8b (#96-K) atıfsız tablo asetatında da ek yorum kaybolmaz: tek açıklama satırı asetatta, uyarısız öteki maddeler konuşmacı notunda; uyarılı madde nota taşınmaz; atıflı tabloda eski #85 davranışı aynı; liste asetatı değişmez', () => {
+  const tablo = (ek) => Object.assign({ t: 'Design choices', k: 'table', b: ['Measurement tool bias: tests reported higher effects.', 'Sample size balance: medium samples yielded the highest estimates.', 'Optimal duration window: medium-term interventions outperformed.'], notes: 'Methodological characteristics shape reported effect sizes.', data: { headers: ['a'], rows: [['1']] }, src: [], warnI: [], pv: [[], [], []] }, ek || {});
+  const liste = { t: 'L', k: 'list', b: ['bir', 'iki', 'üç'], notes: 'n', src: [] };
+  { const out = [tablo(), liste]; I.cite(out, [], 0);
+    assert.deepEqual(out[0].b, ['Measurement tool bias: tests reported higher effects.']); assert.equal(out[0].notes, 'Methodological characteristics shape reported effect sizes. Sample size balance: medium samples yielded the highest estimates. Optimal duration window: medium-term interventions outperformed.');
+    assert.deepEqual(out[1].b, ['bir', 'iki', 'üç']); assert.equal(out[1].notes, 'n'); }
+  { const out = [tablo({ warnI: [1] })]; I.cite(out, [], 0); assert.ok(!/Sample size balance/.test(out[0].notes), 'uyarılı madde nota taşınmaz'); assert.match(out[0].notes, /Optimal duration window/); }
+  { const out = [tablo({ src: [1] })]; I.cite(out, kaynak([1]), 1); assert.deepEqual(out[0].b, ['Measurement tool bias: tests reported higher effects. [1]']); assert.match(out[0].notes, /Sample size balance.*Optimal duration window/); }
+  const m = istKur(degis(ink, "if (!ns.length) tabloEkNota(s);", "")), eo = [tablo()]; m.cite(eo, [], 0); assert.ok(ink.includes("if (!srcs.length) out.forEach(tabloEkNota);"), 'kaynak listesi boşken (belge yolu) üretim hattı aynı işlevi çağırır'); assert.ok(!/Sample size balance/.test(eo[0].notes) && eo[0].b.length === 3, 'eski davranış: ek maddeler notta yok, düzen yalnız ilkini basar');
+});
 test('K9 üretim hattı: fromResearch atifSrcKat\'ı budamadan önce, cite\'ı ust ile çağırır; sunucu uzlaştırması parcaKur\'dan önce', () => {
   const i = ink.indexOf('atifSrcKat(out, srcs,'), j = ink.indexOf('var srcs2 = srcs.filter', i), k = ink.indexOf('cite(out, srcs, (+en1.web');
   assert.ok(i > 0 && j > i && k > j, 'sıra: atifSrcKat → budama → cite');

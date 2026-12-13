@@ -24,6 +24,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { pathToFileURL } = require('url');
 const { makeRunner } = require('./_ts-extract.js');
+const { TESLIM } = require('./_teslim-guncel.js');      /* #96-E2E: güncel sunucunun sürüm/derleme/teslim kapısı */
 const { test, summary } = makeRunner();
 const { CHROME, read, duzenek, yeniSunucu } = require('./_capraz-duzenek.js');
 
@@ -151,7 +152,7 @@ const P_GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   var F = null, GID = [], X = window.__X, O = (0, eval)('(' + G.ortak + ')')(d, bekle, X), kes = (0, eval)('(' + G.kes + ')'), Qp = function (s) { return d.querySelector('[data-plotdlg] ' + s); };
   var foto = function (i, k, q) { return { id: 'f' + i + k, alt: q + ' photo ' + k, w: 1200, h: 800, thumb: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', large: 'https://img.test/' + i + '-' + k + '.jpg', photographer: 'T', page: 'https://commons.wikimedia.org/wiki/File:' + i + '-' + k, source: 'Wikimedia Commons', source_url: 'https://commons.wikimedia.org', license: 'CC BY', license_url: '', title: q, skor: 0.8 - k * 0.1, i: i }; };
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}; GID.push(name + ':' + (b.action || ''));
-    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
+    if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu)); /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */ sv.engine = Object.assign({}, sv.engine, G.teslim, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar') return Promise.resolve({ data: { v: 1, durum: 'tamam', saglayici: 'gemini', yedek: false, oneriler: b.isler.map(function (j, i) { var t = j.hedefler[0], y = t.metin.split('\n').map(kes).join('\n');
       return { i: i, oneri: { issue_code: j.kod, proposal_type: y === t.metin ? 'insufficient_evidence' : 'wording_only', targets: y === t.metin ? [] : [{ element_id: t.element_id, expected_text_hash: t.hash, replacement_text: y }], evidence: [], preserved_facts: [], added_facts: [], reason: 'Kısa gerekçe.', limitations: [] } }; }) }, error: null });
@@ -275,7 +276,7 @@ const K_TR = [{ k: 'cover', t: 'Sürdürülebilir şehirler', b: [] },
   { k: 'end', t: 'Teşekkürler', b: [] }];
 const K_PM = { title: 'Bayat93', sub: 't', lang: 'tr', source: 'topic', sourceId: null, yol: { k: 'research', yedek: 0 }, sources: [], istek: 5 };
 
-const G0 = () => ({ ortak: ORTAK.toString(), kes: KES.toString() });
+const G0 = () => ({ ortak: ORTAK.toString(), kes: KES.toString(), teslim: TESLIM });
 const dok = (ad, r) => { if (process.env.B93_DOK) fs.writeFileSync(path.join(process.env.B93_DOK, ad + '.json'), JSON.stringify(r, null, 1)); return r; };
 const pKos = async (kaynak, ad, adlar, tam, pptx) => { const Z = duzenek({ ink: kaynak }), H = yeniSunucu({ senkron: true }); await new Promise((r) => H.srv.listen(0, '127.0.0.1', r));
   try { return dok(ad, await Z.kos(ad + '.html', ad, sayfaKur(Z, H.srv.address().port, P_GOVDE, Object.assign(G0(), { fx: adlar.map(fx), tam: !!tam, pptx: !!pptx }), pptx), ['--window-size=1280,900', '--virtual-time-budget=600000'])); } finally { H.srv.close(); Z.temizle(); } };

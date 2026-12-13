@@ -236,8 +236,8 @@ test('S3 sunucu: özel ad kaynak parçasında (c.ctx) geçiyorsa yok, geçmiyors
   assert.deepEqual(kosS('Eylem Planı', [l], k, 'Belediye projeleri').s.warn, [0]);
 });
 test('S4 sunucu dalı yapısı: süzgeç yalnız unsupported + madde (.b); meaning.betimsel yanıtta; yeni model çağrısı yok', () => {
-  assert.ok(/r\.v === "unsupported" && c\.k\.includes\("\.b"\) && uyTur\(c\.text, why, s\.title, topic, c\.ctx \|\| ""\) === "yok"\) \{\s*meaning\.betimsel\+\+;/.test(DONGU));
-  assert.ok(/const meaning = \{ checked: 0, flagged: 0, fixed: 0, betimsel: 0 \};/.test(TS));
+  assert.ok(/r\.v === "unsupported" && !celis && c\.k\.includes\("\.b"\) && uyTur\(c\.text, why, s\.title, topic, c\.ctx \|\| ""\) === "yok"\) \{\s*meaning\.betimsel\+\+;/.test(DONGU));
+  assert.ok(/unresolved: 0/.test(TS), 'çözümlenmemiş destek sayacı');
   assert.ok(/check: \{[^}]*meaning/.test(TS), 'meaning yanıtta');
   assert.equal((UYS.match(/groq\(|fetch\(|gmCagir\(/g) || []).length, 0);
 });
