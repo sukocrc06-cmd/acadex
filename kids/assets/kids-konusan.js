@@ -136,14 +136,17 @@
   var HAYVAN_KIZ = ' cat bird rabbit chick sheep duck mouse bee butterfly hen squirrel owl dolphin turtle starfish jellyfish seahorse shell clownfish stingray ';
   var IRI = ' lion tiger bear elephant hippo cow horse giraffe zebra panda gorilla rhino camel whale walrus shark crocodile ';
   var DENIZ_ESYA = ' coral seaweed anchor ';
+  var MESLEK_KADIN = ' teacher nurse vet singer artist hairdresser ';
   function rol(kid, r, P) {
     var a0 = asil(kid, r, P); kid = a0[0];
     var id = String(r && r.id || '').toLowerCase(), b = ' ' + id + ' ';
     switch (kid) {
       case 'family': return ROL_INSAN.hasOwnProperty(id) ? ROL_INSAN[id] : cocukSes(id);
       case 'animals': case 'sea': return DENIZ_ESYA.indexOf(b) >= 0 ? 'esya' : IRI.indexOf(b) >= 0 ? 'iri' : HAYVAN_KIZ.indexOf(b) >= 0 ? 'hayvankiz' : 'hayvan';
-      /* meslek cinsiyetsiz: kadın/erkek sesi kimliğe göre sabit ama dengeli dağılır */
-      case 'jobs': for (var h = 0, i = 0; i < id.length; i++) h += id.charCodeAt(i); return h % 2 ? 'kadin' : 'erkek';
+      /* 12.12.2026: ses resimdeki kişiye uyar (eski harf toplamı kadın çizilmiş öğretmene erkek ses veriyordu).
+         kids-resim2/3 → meslek: topuz/uzun/kuyruk saç = kadın (teacher, nurse, vet, singer, artist, hairdresser), gerisi erkek.
+         Çizim değişirse MESLEK_KADIN da değişir. */
+      case 'jobs': return MESLEK_KADIN.indexOf(b) >= 0 ? 'kadin' : 'erkek';
       case 'feelings': case 'actions': return cocukSes(id);
       case 'places': return null;
       default: return 'esya';

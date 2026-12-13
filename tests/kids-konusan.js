@@ -76,6 +76,14 @@ test('hayvan sesleri ve hikâye eşyaları tanımlı', () => {
   assert.equal(KS.ben('sea', yunus, K.al('sea')), 'Hi! I\'m a dolphin!');
   assert.equal(KS.rol('animals', kedi), 'hayvankiz', 'ses karakterin ağzından: öğretmen sesi değil');
   assert.equal(KS.rol('animals', { id: 'dog' }), 'hayvan'); assert.equal(KS.rol('animals', { id: 'lion' }), 'iri', 'hayvanlarda iki ses (kız/erkek) + iri');
+  /* 12.12.2026 meslek sesi resimdeki kişiye uyar: uzun/topuz/kuyruk saçlı çizim kadın sesi, kısa saçlı erkek */
+  ['teacher', 'nurse', 'vet', 'singer', 'artist', 'hairdresser'].forEach((id) => assert.equal(KS.rol('jobs', { id }), 'kadin', id + ' kadın çizili'));
+  ['doctor', 'chef', 'pilot', 'firefighter', 'postman', 'driver'].forEach((id) => assert.equal(KS.rol('jobs', { id }), 'erkek', id + ' erkek çizili'));
+  { const R = fs.readFileSync(path.join(__dirname, '..', 'kids', 'assets', 'kids-resim2.js'), 'utf8') + fs.readFileSync(path.join(__dirname, '..', 'kids', 'assets', 'kids-resim3.js'), 'utf8');
+    for (const m of R.matchAll(/D\.([a-z]+) = function \(\) \{ return meslek\(\{ stil: '([a-z]+)'/g)) {
+      const kadin = /^(topuz|uzun|kuyruk)$/.test(m[2]); if (m[2] === 'kivircik') continue;
+      assert.equal(KS.rol('jobs', { id: m[1] }), kadin ? 'kadin' : 'erkek', m[1] + ' çizimi (' + m[2] + ') ile ses uyuşmalı');
+    } }
   assert.match(ses, /function hayvan\(id\)/); assert.match(ses, /LISTE\['fx:' \+ id\]/, 'kayıtlı çizgi film efekti varsa o çalar');
   /* ElevenLabs efekt listesi: sesi olan her hayvanın bir tarifi var */
   const ef = new Set(require(path.join(ROOT, 'kids/ses/efektler.js')).map((x) => x.id));
