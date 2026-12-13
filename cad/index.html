@@ -4488,6 +4488,8 @@ C.DUVAR_MALZ = MALZ;
 var agOnb = { d: null, s: -1, S: null, y: null };
 var agAl = function (d) { if (agOnb.d !== d || agOnb.s !== C.surum || agOnb.n !== d.v.length) { var S = duvarAg(d, null); agOnb = { d: d, s: C.surum, n: d.v.length, S: S, y: null }; } return agOnb; };
 C.duvarAg = function (d) { return agAl(d).S; };
+/* aynı işlem içinde duvar geometrisi değişince (Acadia komut ajanı) önbelleği boşalt */
+C.duvarAgSifirla = function () { agOnb = { d: null, s: -1, S: null, y: null }; };
 var duvarAc = function (d, v) {
   var gercek = C.bul(d, v.id) === v, S, yuz;
   if (gercek) { var o = agAl(d); S = o.S; if (!o.y) o.y = duvarYuz(d, S, null, true); yuz = o.y.filter(function (f) { return f.q.v === v; }); }
@@ -5513,7 +5515,7 @@ Y.kur = function () {
   p.innerHTML = '<div class="cd-ac-u"><span class="cd-av" aria-hidden="true">A</span><div><b>Acadia</b><small>Yerel mod · çizimin cihazdan çıkmaz</small></div></div><div class="cd-sohbet" id="cd-sohbet" aria-live="polite"></div>' +
     '<div class="cd-oneri">' + ['Merkezi 20;30 ve 80;30 olan Ø10 delik çiz, eksen çizgileriyle', '100x60 dikdörtgen çiz', 'Ötele ne işe yarar?', 'Kontrol et'].map(function (o) { return '<button type="button" data-o>' + X(o) + '</button>'; }).join('') + '</div>' +
     '<form class="cd-sor"><input id="cd-sor" placeholder="Acadia\'ya yaz… (ör. 0;0 noktasından 50 mm yatay çizgi)" aria-label="Acadia\'ya yaz" maxlength="300"><button class="cd-btn pri">Gönder</button></form>';
-  mesaj('a', 'Merhaba, ben Acadia. Çizim isteğini komut planına çeviririm; <b>her planı önce tuvalde önizletirim</b>, sen onaylamadan çizime dokunmam. Kesin ölçümleri ve kontrolleri CAD motoru yapar, ben açıklarım.');
+  mesaj('a', 'Merhaba, ben Acadia. Tek satırla iste, CAD\'de yapayım: <b>“salonun kuzey duvarını kaldır”, “mutfağa 2 pencere ekle”, “salonu doğuya 1 m büyüt”</b>. Küçük işleri hemen yaparım (Ctrl+Z geri alır); toplu ya da yıkıcı işlerde önce tuvalde önizletip onayını beklerim. Kesin ölçümleri ve kontrolleri CAD motoru yapar.');
   $$('[data-o]', p).forEach(function (b) { b.onclick = function () { Y.gonder(b.textContent); }; });
   $('.cd-sor', p).onsubmit = function (e) { e.preventDefault(); var i = $('#cd-sor'); if (i.value.trim()) Y.gonder(i.value); i.value = ''; };
 };
@@ -5937,6 +5939,7 @@ window.CKOM.logCb('Acadex CAD hazır. Komut yaz (ör. L) ya da soldan bir araç 
 <script src="acadia-ciz.js?v=1"></script>
 <!-- Acadia doğrama · cam · giydirme cephe bilgi bankası ve seçici (13.12.2026) -->
 <script src="acadia-dograma.js?v=1"></script>
+<script src="acadia-komut.js?v=1"></script>
 <script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadex CAD"></script>
 </body>
 </html>

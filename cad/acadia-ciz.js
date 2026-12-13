@@ -147,7 +147,7 @@ var bagla = function () {
     AJ.calistir(p);
   };
 };
-if (K.tanimla) K.tanimla({ ad: 'CIZDIR', tr: 'Acadia ile çizdir', kisa: ['ACADIACIZ', 'AJAN'], grup: 'mimari', aciklama: 'İsteğini yaz: Acadia komutları sırayla girerek çizer (oda, kolon ızgarası, pencere/kapı, n+1 daire taslağı).', satir: 'CIZDIR → 3+1 110 m² daire taslağı çiz', adimlar: ['İsteğini yaz', 'Acadia komutları sırayla çalıştırır', 'Durdur / geri al'],
+var TN = (K.ic && K.ic.tanimla) || K.tanimla; if (TN) TN({ ad: 'CIZDIR', tr: 'Acadia ile çizdir', kisa: ['ACADIACIZ', 'AJAN'], grup: 'mimari', aciklama: 'İsteğini yaz: Acadia komutları sırayla girerek çizer (oda, kolon ızgarası, pencere/kapı, n+1 daire taslağı).', satir: 'CIZDIR → 3+1 110 m² daire taslağı çiz', adimlar: ['İsteğini yaz', 'Acadia komutları sırayla çalıştırır', 'Durdur / geri al'],
   basla: function (c) { c.istem('Acadia\'ya ne çizdirelim? (ör. 3+1 110 m² daire taslağı, 6x4 m oda, 4x3 kolon 5 m aralık)'); c.serbestMetin = function () { return true; };
     c.deger = function (t) { var p = AJ.anla(/çiz|koy|ekle|taslak/.test(kucuk(t)) ? t : t + ' çiz'); c.bitir(); if (!p || p.hata) { K.logCb((p && p.hata) || 'Bunu anlayamadım. Örnek: "3+1 110 m² daire taslağı".', 'hata'); return true; } setTimeout(function () { AJ.calistir(p); }, 0); return true; }; } });
 if (W.CSERIT && W.CSERIT.SERIT && W.CSERIT.SERIT.detay) { W.CSERIT.SERIT.detay[1].push(['Çizim ajanı', [{ fn: function () { K.basla('CIZDIR'); var g = D.querySelector('#cd-girdi'); if (g) g.focus(); }, ad: 'Acadia ile çizdir', ik: null }], []]); if (W.CSERIT.ciz) W.CSERIT.ciz(); }
