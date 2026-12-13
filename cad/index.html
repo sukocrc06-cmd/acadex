@@ -1943,13 +1943,16 @@ var altlikCiz = function () {
 /* ---------------- ana çizim ---------------- */
 var sonImza = '', sonD = null, kare = null, kareGor = null, sonMaliyet = 0;
 var imza = function () { var d = U.d; return [C.surum, d.v.length, U.gor.x, U.gor.y, U.gor.z, U.w, U.h, dpr, U.tema, U.mod.grid, U.mod.lwt, d.katman.map(function (k) { return k.ad + (k.gorunur ? 1 : 0) + k.renk + k.kal + k.tip; }).join(), (d.altlik || []).map(function (a) { return a.gorunur + '' + a.opak + a.x + a.y + a.w + a.h; }).join()].join('~'); };
-var anaCiz = function () {
-  var t0 = performance.now(), x = xAna, d = U.d;
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, U.w, U.h);
-  altlikCiz();
-  izgara(x);
-  var pay = 2 / U.gor.z, vx0 = U.wx(0) - pay, vx1 = U.wx(U.w) + pay, vy0 = U.wy(U.h) - pay, vy1 = U.wy(0) + pay, kucuk = .6 / U.gor.z;
-  var liste = U.sorgu(vx0, vy0, vx1, vy1), ix = IX, km = kmapAl(), K = new Kova(), cizilen = 0, nokta = null;
+/* ---------------- UZAKTAN GÖRÜNÜM ÖNBELLEĞİ (13.12.2026) ----------------
+   Büyük çizimde bütün çizim ekrandayken her kare bütün nesneleri yeniden çiziyordu (60 bin nesnede ~240 ms).
+   Şimdi nesneler bir kez, çizimin tamamını kapsayan ekran dışı bir bitmap'e (≤ 4096 px) çizilir; görünüm bu
+   bitmap'in çözünürlüğünü aşmadıkça (yakınlaştırma ≤ bitmap ölçeği) kare doğrudan ondan alınır (~5 ms).
+   Bitmap belge/katman/tema değişince geçersizleşir ve boşta (≥ OZET_MIN nesnede) yeniden kurulur; o arada
+   normal yol çizer. Küçük çizimde hiç devreye girmez. Ölçüm: U.olc.ozet ('kare' | 'kur:ms' | 'yok'). */
+var OZET_MIN = 15000, OZET_PX = 4096, ozet = null, ozetBekle = null;
+var ozetImza = function () { var d = U.d; return [C.surum, d.v.length, dpr, U.tema, U.mod.lwt, d.katman.map(function (k) { return k.ad + (k.gorunur ? 1 : 0) + k.renk + k.kal + k.tip; }).join()].join('~'); };
+var nesneCiz = function (x, vx0, vy0, vx1, vy1) {
+  var d = U.d, kucuk = .6 / U.gor.z, liste = U.sorgu(vx0, vy0, vx1, vy1), ix = IX, km = kmapAl(), K = new Kova(), cizilen = 0, nokta = null;
   for (var i = 0; i < liste.length; i++) {
     var j = liste[i], v = d.v[j], kt = km[v.k]; if (kt && !kt.gorunur) continue;
     var b = ix.b[j];
@@ -1957,9 +1960,43 @@ var anaCiz = function () {
       if (v.tip === 'text') continue; var s = stil(v, kt, {}); nokta = nokta || {}; var pk = nokta[s.r] || (nokta[s.r] = new Path2D()); pk.rect(Math.round(U.sx(b[0])), Math.round(U.sy(b[1])), 1, 1); continue; }
     yay(K, v, {}, km); cizilen++;
   }
-  var tb = performance.now(); U.olc.kur = Math.round(tb - t0); K.bitir(x); U.olc.bitir = Math.round(performance.now() - tb); U.olc.kova = K.cl.length + '/' + K.fl.length + '/' + K.t.length;
+  K.bitir(x);
   if (nokta) Object.keys(nokta).forEach(function (r) { x.fillStyle = r; x.fill(nokta[r]); });
-  sonMaliyet = performance.now() - t0; U.olc.ana = Math.round(sonMaliyet); U.olc.nesne = cizilen; U.olc.aday = liste.length;
+  return { n: cizilen, aday: liste.length, K: K };
+};
+var ozetKur = function () {
+  ozetBekle = null; var d = U.d; if (!d || d.v.length < OZET_MIN || !cAna) { ozet = null; return; }
+  var t0 = performance.now(), ix = U.indeks(), k = [Infinity, Infinity, -Infinity, -Infinity];
+  ix.b.forEach(function (q) { if (!q) return; if (q[0] < k[0]) k[0] = q[0]; if (q[1] < k[1]) k[1] = q[1]; if (q[2] > k[2]) k[2] = q[2]; if (q[3] > k[3]) k[3] = q[3]; }); if (!(k[2] >= k[0])) return;
+  var w = Math.max(k[2] - k[0], 1e-6), h = Math.max(k[3] - k[1], 1e-6), s0 = Math.min(OZET_PX / w, OZET_PX / h), W2 = Math.ceil(w * s0) + 4, H2 = Math.ceil(h * s0) + 4;
+  var cv = ozet && ozet.cv && ozet.cv.width === W2 && ozet.cv.height === H2 ? ozet.cv : D.createElement('canvas'); cv.width = W2; cv.height = H2;
+  var x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W2, H2);
+  var g0 = U.gor, w0 = U.w, h0 = U.h, d0 = dpr;
+  try { U.gor = { x: (k[0] + k[2]) / 2, y: (k[1] + k[3]) / 2, z: s0 }; U.w = W2; U.h = H2; dpr = 1; nesneCiz(x, k[0] - 1, k[1] - 1, k[2] + 1, k[3] + 1); }
+  finally { U.gor = g0; U.w = w0; U.h = h0; dpr = d0; }
+  ozet = { cv: cv, imza: ozetImza(), s: s0, x0: k[0] - 2 / s0, y1: k[3] + 2 / s0 };
+  U.olc.ozet = 'kur:' + Math.round(performance.now() - t0); U.cizIste();
+};
+var ozetIste = function () { if (ozetBekle || U.d.v.length < OZET_MIN) return; var f = function () { ozetKur(); }; ozetBekle = window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 400); };
+U.ozetSifirla = function () { ozet = null; };
+var anaCiz = function () {
+  var t0 = performance.now(), x = xAna, d = U.d;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, U.w, U.h);
+  altlikCiz();
+  izgara(x);
+  var pay = 2 / U.gor.z, vx0 = U.wx(0) - pay, vx1 = U.wx(U.w) + pay, vy0 = U.wy(U.h) - pay, vy1 = U.wy(0) + pay;
+  /* uzaktan görünüm: önbellek geçerli ve görünüm onun çözünürlüğünü aşmıyorsa bitmap'ten */
+  if (d.v.length >= OZET_MIN) {
+    if (ozet && ozet.imza === ozetImza() && U.gor.z * dpr <= ozet.s * 1.05) {
+      var k = U.gor.z / ozet.s; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+      x.drawImage(ozet.cv, U.sx(ozet.x0), U.sy(ozet.y1), ozet.cv.width * k, ozet.cv.height * k);
+      sonMaliyet = performance.now() - t0; U.olc.ana = Math.round(sonMaliyet); U.olc.ozet = 'kare'; kareGor = null; return;
+    }
+    if (!ozet || ozet.imza !== ozetImza()) ozetIste(); U.olc.ozet = U.olc.ozet === 'kare' ? 'yok' : (U.olc.ozet || 'yok');
+  }
+  var tb = performance.now(), r = nesneCiz(x, vx0, vy0, vx1, vy1);
+  U.olc.kur = Math.round(performance.now() - tb); U.olc.kova = r.K.cl.length + '/' + r.K.fl.length + '/' + r.K.t.length;
+  sonMaliyet = performance.now() - t0; U.olc.ana = Math.round(sonMaliyet); U.olc.nesne = r.n; U.olc.aday = r.aday;
   /* pahalı karelerde kaydırma/yakınlaştırma sırasında eski kare dönüştürülerek gösterilir */
   if (sonMaliyet > 22) { if (!kare) kare = D.createElement('canvas'); if (kare.width !== cAna.width || kare.height !== cAna.height) { kare.width = cAna.width; kare.height = cAna.height; } var kx = kare.getContext('2d'); kx.setTransform(1, 0, 0, 1, 0, 0); kx.clearRect(0, 0, kare.width, kare.height); kx.drawImage(cAna, 0, 0); kareGor = { x: U.gor.x, y: U.gor.y, z: U.gor.z }; }
   else kareGor = null;
@@ -5896,6 +5933,10 @@ window.CKOM.logCb('Acadex CAD hazır. Komut yaz (ör. L) ya da soldan bir araç 
 <script src="cad-serit.js?v=1"></script>
 <!-- Acadia detay motoru (13.12.2026): parametrik mimari detaylar, DETAY komutu, şeritte Detay sekmesi -->
 <script src="cad-detay.js?v=1"></script>
+<!-- Acadia çizim ajanı (13.12.2026): komut girerek çizer, n+1 daire taslağı -->
+<script src="acadia-ciz.js?v=1"></script>
+<!-- Acadia doğrama · cam · giydirme cephe bilgi bankası ve seçici (13.12.2026) -->
+<script src="acadia-dograma.js?v=1"></script>
 <script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadex CAD"></script>
 </body>
 </html>

@@ -3,10 +3,11 @@
    (dıştan içe katman dizisi, malzeme, kalınlık, birleşim parçaları). Acadia ya da öğrenci yalnız parametreleri seçer
    (eğim, yalıtım kalınlığı, çap…); çizimi bu motor yapar → ölçülü, katmanlı (DT-*), taralı, numaralı etiketli ve
    geri alınabilir (tek C.islem adımı, d.gruplar['DETAY-n']).
-   Kapsam (v1, 16 tip detay): Çatı (kenet saçak, teras parapet, yeşil çatı, kiremit saçak) · Cephe (havalandırmalı kompozit,
-   mantolama subasman, giydirme dikme, giydirme döşeme önü yangın bariyeri) · Doğrama ve kapı (pencere denizlik,
-   pencere lento, döner kapı planı, otomatik sürme kapı planı, engelsiz eşik) · Zemin/ıslak hacim/iç (bodrum perde,
-   ıslak hacim, kuru duvar tabanı).
+   Kapsam (v2, 22 tip detay): Çatı (kenet saçak, teras parapet, yeşil çatı, kiremit saçak) · Cephe (havalandırmalı kompozit,
+   mantolama subasman, giydirme dikme, giydirme döşeme önü yangın bariyeri, tam silikon SSG, panel/unitized, nokta tutuculu
+   spider, çift kabuk) · Doğrama ve kapı (pencere denizlik, pencere lento, PVC pencere kesiti, kaldır-sür eşiği, döner kapı
+   planı, otomatik sürme kapı planı, engelsiz eşik) · Zemin/ıslak hacim/iç (bodrum perde, ıslak hacim, kuru duvar tabanı).
+   Doğrama/cam/cephe sistemi bilgisi ve seçici: cad/acadia-dograma.js.
    Detaylar ÖZGÜNDÜR: üretici çizimi kopyalanmaz; tip detay, ders anlatımı içindir. Ürün seçimi ve uygulama için
    üreticinin onaylı detayı ve yürürlükteki standart/yönetmelik esas alınır (her kartta yazılı).
    Giriş: DETAY komutu (şeritte "Detay" sekmesi), Acadia'ya "…detayı çiz" yazmak (yerel çözüm, ağ yok).
@@ -301,6 +302,69 @@ tanim({ id: 'giydirme-doseme', aile: 'cephe', ad: 'Giydirme cephe · döşeme ö
     Z.not('Spandrel bölgesi (opak bant) üst kattaki camın alevle aynı anda kırılmasını geciktirir.');
   } });
 
+tanim({ id: 'ssg-silikon', aile: 'cephe', ad: 'Tam silikon (SSG) giydirme cephe · dikme yatay kesiti', olcek: 2, anahtar: ['ssg', 'yapısal silikon', 'tam silikon', 'silikon cephe', 'structural glazing'],
+  param: { cam: ['Cam paketi (mm)', 32, 28, 48] },
+  std: ['TS EN 13022 (yapısal silikonla cam uygulamaları)', 'TS EN 13830', 'Üretici statik ve silikon boyut hesabı'],
+  ciz: function (Z, p) {
+    var c = p.cam;
+    Z.p([[-25, 0], [25, 0], [25, 160], [-25, 160]], 'al', { et: [0, 80], ek: 'taşıyıcı dikme' }); Z.c([[-22, 3], [22, 3], [22, 157], [-22, 157]], 'al', { kapali: true });
+    Z.r(-30, -22, 60, 22, 'al', { tara: false, et: [0, -11], ek: 'cam taşıyıcı çerçeve (adaptör)' });
+    [-1, 1].forEach(function (s) { var x0 = s > 0 ? 9 : -409; Z.r(x0, -22 - c, 400, 8, 'cam', { tara: false }); Z.r(x0, -22 - 8, 400, 8, 'cam', { tara: false }); Z.r(s > 0 ? 9 : -15, -22 - c + 8, 6, c - 16, 'conta', { tara: false });
+      Z.r(s > 0 ? 12 : -24, -22 - 6, 12, 6, 'conta', { tara: false }); });
+    Z.et([18, -25], 'Yapısal silikon (bite × kalınlık hesapla)', ''); Z.et([-12, -22 - c + 8 + (c - 16) / 2], 'İkincil silikon (ısıcam kenar)', '');
+    Z.r(-9, -22 - c, 18, c, 'conta', { tara: false, et: [0, -22 - c / 2], ek: 'derz: hava sızdırmaz silikon + fitil' });
+    Z.c([[-8, -22 - c - 2], [8, -22 - c - 2]], 'al', { et: [0, -22 - c - 2], ek: 'mekanik emniyet tutucusu (ara ara)' });
+    Z.et([200, -22 - c / 2], 'cam', c + ' mm ısıcam, dış cam ısıl işlemli');
+    Z.olc(-409, -22 - c - 40, 409, -22 - c - 40, -6);
+    Z.not('Dıştan kapak görünmez: cam taşıyıcıya yalnız yapısal silikonla bağlıdır; silikonun genişliği rüzgâr yüküne göre hesaplanır.');
+    Z.not('Yapısal silikon yapışması için yüzey hazırlığı ve fabrikada uygulama kalite için önemlidir; bazı ülkelerde mekanik emniyet tutucusu zorunludur.');
+  } });
+
+tanim({ id: 'unitized-panel', aile: 'cephe', ad: 'Panel (unitized) giydirme cephe · panel birleşimi yatay kesiti', olcek: 2, anahtar: ['unitized', 'panel sistem', 'panel cephe', 'erkek dişi', 'yüksek bina cephe'],
+  param: { derinlik: ['Profil derinliği (mm)', 180, 120, 260] },
+  std: ['TS EN 13830', 'Üretici sistem kataloğu (birleşim toleransı, drenaj)'],
+  ciz: function (Z, p) {
+    var d = p.derinlik;
+    Z.p([[-34, 0], [-2, 0], [-2, d], [-34, d]], 'al', { et: [-18, d * .6], ek: 'dişi dikme (sol panel)' }); Z.p([[2, 0], [34, 0], [34, d], [2, d]], 'al', { et: [18, d * .4], ek: 'erkek dikme (sağ panel)' });
+    Z.r(-2, 20, 4, d - 40, 'conta', { tara: false, et: [0, d / 2], ek: 'birleşim contaları (hava ve su, kademeli)' });
+    Z.r(-6, d - 18, 12, 10, 'conta', { tara: false, et: [0, d - 13], ek: 'iç hava contası' });
+    [-1, 1].forEach(function (s) { var x0 = s > 0 ? 34 : -434; Z.r(x0, -36, 400, 8, 'cam', { tara: false }); Z.r(x0, -12, 400, 8, 'cam', { tara: false }); Z.r(s > 0 ? 34 : -40, -40, 6, 40, 'conta', { tara: false }); });
+    Z.et([220, -24], 'cam', 'ısıcam, fabrikada takılır');
+    Z.r(-6, -44, 12, 10, 'kasa', { tara: false, et: [0, -39], ek: 'dış kapak / derz profili' });
+    Z.not('Paneller fabrikada camıyla birleşir; şantiyede vinçle asılır ve komşusuna erkek-dişi geçer.');
+    Z.not('Birleşim, kat hareketini ve ısıl genleşmeyi karşılar; su kademeli contalardan dış drenaj kanalına yönlenir.');
+  } });
+
+tanim({ id: 'spider-cam', aile: 'cephe', ad: 'Nokta tutuculu (spider) cam cephe · bağlantı kesiti', olcek: 5, anahtar: ['spider', 'nokta tutuculu', 'örümcek', 'cam fin', 'kablo cephe', 'lobi camı', 'atrium'],
+  param: { cam: ['Lamine cam (mm)', 25, 17, 33] },
+  std: ['TS EN 14449 (lamine cam)', 'TS EN 12150 (temperli)', 'Statik hesap: cam, tutucu ve taşıyıcı'],
+  ciz: function (Z, p) {
+    var c = p.cam;
+    Z.r(-500, 0, 485, c, 'cam', { tara: false, et: [-250, c / 2], ek: c + ' mm lamine temperli' }); Z.r(15, 0, 485, c, 'cam', { tara: false });
+    Z.r(-15, 0, 30, c, 'conta', { tara: false, et: [0, c / 2], ek: 'silikon derz' });
+    [-1, 1].forEach(function (s) { Z.daire(s * 60, c / 2, 14, 'al'); Z.r(s * 60 - 8, -60, 16, 60, 'celik', { tara: false }); });
+    Z.et([60, c / 2], 'Mafsallı nokta tutucu (havşa başlı, cam delikli)', '');
+    Z.p([[-50, -60], [50, -60], [20, -200], [-20, -200]], 'celik', { et: [0, -130], ek: 'örümcek kol (4 kollu tutucu)' });
+    Z.r(-10, -500, 20, 300, 'cam', { tara: false, et: [0, -350], ek: 'cam kanat (fin) ya da çelik/kablo taşıyıcı' });
+    Z.not('Cam delinerek mafsallı tutucuya asılır: mafsal camda eğilme gerilmesini azaltır.');
+    Z.not('Kırılınca yerinde kalması için lamine-temperli cam şarttır; hesap cam üreticisi ve statikçiyle yapılır.');
+  } });
+
+tanim({ id: 'cift-kabuk', aile: 'cephe', ad: 'Çift kabuk cephe · kat yüksekliği düşey şema', olcek: 20, anahtar: ['çift kabuk', 'double skin', 'ikinci cilt', 'havalandırılan cephe boşluğu'],
+  param: { bosluk: ['Kabuklar arası (mm)', 800, 300, 1500], kat: ['Kat yüksekliği (mm)', 3600, 3000, 4500] },
+  std: ['Binaların Yangından Korunması Hakkında Yönetmelik (boşluk kat kat bölünür)', 'TS 825'],
+  ciz: function (Z, p) {
+    var b = p.bosluk, H = p.kat;
+    for (var k = 0; k < 2; k++) { var y = k * H; Z.r(-1200, y, 1200, 250, 'betonarme', { et: k ? null : [-600, y + 125], ek: 'döşeme' }); Z.r(-30, y + 250, 30, H - 250, 'cam', { tara: false, et: k ? null : [-15, y + 1500], ek: 'iç kabuk (ısıcam, açılır)' });
+      Z.r(b, y, 25, H, 'cam', { tara: false, et: k ? null : [b + 12, y + 1800], ek: 'dış kabuk (tek cam, lamine)' });
+      Z.r(0, y + 230, b, 20, 'izgara', { tara: false, et: k ? null : [b / 2, y + 240], ek: 'ızgaralı bakım platformu' });
+      Z.r(b - 40, y + 300, 40, 120, 'izgara', { tara: false, et: k ? null : [b - 20, y + 360], ek: 'alt hava girişi (ayarlı)' }); Z.r(b - 40, y + H - 420, 40, 120, 'izgara', { tara: false, et: k ? null : [b - 20, y + H - 360], ek: 'üst hava çıkışı' });
+      Z.c([[b * .5, y + 600], [b * .5, y + H - 600]], 'sac', { et: k ? null : [b * .5, y + H / 2], ek: 'boşlukta güneş kırıcı jaluzi' }); }
+    Z.olc(0, 2 * H + 150, b, 2 * H + 150, 6);
+    Z.not('Güneş kırıcı boşlukta olduğu için rüzgârdan korunur, ısıyı boşlukta bırakır; boşluk hava girişi-çıkışıyla havalandırılır.');
+    Z.not('Boşluk kat kat bölünmezse yangın ve duman yukarı taşınır: her katta yatay bölme ya da koridor tipi bölme gerekir.');
+  } });
+
 /* ===== DOĞRAMA VE KAPI ===== */
 tanim({ id: 'pencere-denizlik', aile: 'dograma', ad: 'Pencere · denizlik birleşimi (mantolamalı duvar)', olcek: 5, anahtar: ['denizlik', 'pencere alt', 'pencere detayı', 'doğrama', 'pencere-duvar'],
   param: { yal: ['Mantolama (mm)', 60, 30, 200], cikinti: ['Denizlik çıkıntısı (mm)', 40, 30, 60] },
@@ -389,6 +453,38 @@ tanim({ id: 'engelsiz-esik', aile: 'dograma', ad: 'Engelsiz kapı eşiği · ter
     Z.r(-70, 75, 70, 40 + p.esik, 'kasa', { et: [-35, 90], ek: 'alt kasa' }); Z.r(-60, 75 + p.esik + 40, 50, 300, 'cam', { tara: false });
     Z.olc(0, 75, 0, 75 + p.esik, -6);
     Z.not('Kanal kapı önündeki suyu toplar; böylece eşik 2 cm altında kalırken su içeri girmez.');
+  } });
+
+tanim({ id: 'pvc-pencere', aile: 'dograma', ad: 'PVC pencere · kasa-kanat kesiti (çok odacıklı)', olcek: 1, anahtar: ['pvc pencere', 'plastik doğrama', 'pvc kasa', 'odacık'],
+  param: { derinlik: ['Profil derinliği (mm)', 76, 60, 92], cam: ['Cam paketi (mm)', 24, 20, 48] },
+  std: ['TS EN 12608 (PVC pencere profilleri)', 'TS 825'],
+  ciz: function (Z, p) {
+    var d = p.derinlik, c = p.cam;
+    Z.p([[0, 0], [d, 0], [d, 60], [0, 60]], 'kasa', { tara: false, et: [d / 2, 8], ek: 'kasa (' + d + ' mm)' }); for (var i = 1; i < 5; i++) Z.l(i * d / 5, 4, i * d / 5, 56, 'DT-METAL');
+    Z.r(18, 14, d - 36, 30, 'celik', { et: [d / 2, 29], ek: 'çelik takviye (odacıkta)' });
+    Z.p([[6, 60], [d - 2, 60], [d - 2, 130], [6, 130]], 'kasa', { tara: false, et: [d / 2, 120], ek: 'kanat profili' });
+    Z.r((d - c) / 2, 130, c, 400, 'cam', { tara: false, et: [d / 2, 380], ek: c + ' mm ısıcam' });
+    Z.r((d - c) / 2 - 6, 128, 6, 20, 'conta', { tara: false }); Z.r((d + c) / 2, 128, 6, 20, 'conta', { tara: false, et: [(d + c) / 2 + 3, 138], ek: 'cam contası + çıta' });
+    Z.r(d - 6, 56, 6, 8, 'conta', { tara: false, et: [d - 3, 60], ek: 'dış ve orta conta (çift/üç conta)' });
+    Z.c([[d - 10, 2], [d, 2]], 'su', { et: [d - 5, 2], ek: 'drenaj deliği (dışa)' });
+    Z.olc(0, -20, d, -20, -6);
+    Z.not('Odacık sayısı arttıkça ısı geçişi azalır; büyük ve koyu renkli kanatlarda çelik takviye sehimi önler.');
+    Z.not('Kasa altındaki drenaj kanalı içeri sızan suyu dışarı atar; delikler engellenmemelidir.');
+  } });
+
+tanim({ id: 'kaldir-sur', aile: 'dograma', ad: 'Kaldır-sür (lift & slide) doğrama · alt eşik kesiti', olcek: 2, anahtar: ['kaldır sür', 'lift slide', 'sürme kapı', 'sürme doğrama', 'hebeschiebe'],
+  param: { esik: ['Eşik yüksekliği (mm)', 20, 0, 60] },
+  std: ['TS EN 14351-1 (pencere ve dış kapı ürün standardı)', 'TS 9111 (engelsiz erişim)'],
+  ciz: function (Z, p) {
+    Z.r(-400, -100, 1000, 100, 'betonarme', { tara: false }); Z.r(-400, 0, 400, 60, 'sap', { tara: false }); Z.r(-400, 60, 400, 15, 'parke', { tara: false });
+    Z.r(0, 0, 200, 20 + p.esik, 'kasa', { et: [100, 10], ek: 'alt kasa ray profili (ısı yalıtımlı)' });
+    Z.r(30, 20 + p.esik, 60, 90, 'kasa', { tara: false, et: [60, 60 + p.esik], ek: 'hareketli kanat (tekerlekli)' }); Z.r(120, 20 + p.esik, 60, 90, 'kasa', { tara: false, et: [150, 60 + p.esik], ek: 'sabit kanat' });
+    Z.r(40, 110 + p.esik, 40, 300, 'cam', { tara: false }); Z.r(130, 110 + p.esik, 40, 300, 'cam', { tara: false, et: [150, 300], ek: 'ısıcam' });
+    Z.r(200, -20, 400, 20, 'seramik', { tara: false }); Z.r(210, -100, 100, 80, 'kanal', { tara: false, et: [260, -60], ek: 'drenaj kanalı (eşik önü)' });
+    Z.c([[200, 0], [200, 20], [215, 20]], 'bant', { et: [205, 12], ek: 'su yalıtımı bitişi + bant' });
+    Z.olc(-30, 0, -30, 20 + p.esik, -6);
+    Z.not('Kanat kaldırılınca contadan ayrılır ve kolay kayar; indirilince contaya basar: klasik sürmeden çok daha sızdırmazdır.');
+    Z.not('Engelsiz geçiş için eşik alçak tutulur; dış tarafta drenaj kanalı suyu toplar.');
   } });
 
 /* ===== ZEMİN · ISLAK HACİM · İÇ ===== */
