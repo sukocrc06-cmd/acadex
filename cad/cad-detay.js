@@ -670,7 +670,7 @@ DT.ogret = function (id, prm) {
 };
 
 /* ---------------- komutlar ---------------- */
-var I = K; if (I.tanimla) {
+var I = (K.ic && K.ic.tanimla) ? K.ic : K; if (I.tanimla) {
   I.tanimla({ ad: 'DETAY', tr: 'Detay kütüphanesi', kisa: ['DT', 'DETAYCIZ'], grup: 'mimari', aciklama: 'Acadia\'nın parametrik mimari detayları: çatı, cephe, doğrama/kapı, zemin ve ıslak hacim.', satir: 'DETAY', adimlar: ['Aileyi ve detayı seç', 'Parametreleri gir', 'Çizime ekle'],
     basla: function (c) { DT.pencere(); c.bitir(); } });
   I.tanimla({ ad: 'DETAYOGRET', tr: 'Detayı adım adım öğren', kisa: ['DTO'], grup: 'mimari', aciklama: 'Acadia bir detayı katman katman anlatır, sonunda çizer.', satir: 'DETAYOGRET', adimlar: ['Detayı seç', 'Katmanları sırayla incele'],

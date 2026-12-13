@@ -377,6 +377,30 @@ serve(async (req) => {
       return json({ ozet: t || eski })
     }
 
+    /* komut çevirisi (13.12.2026): serbest CAD isteğini yerel Acadia komut ajanının anladığı kalıp cümlelere çevirir.
+       Çizime dokunmaz; istemci (cad/acadia-komut.js) çevrilen cümleleri yine kendi denetiminden geçirip uygular. Kota harcamaz (hızlı model, boy sınırlı). */
+    if (b.action === 'komut') {
+      const soruK = kes(b.soru, 400); if (soruK.length < 2) return json({ error: 'İstek boş.' }, 400)
+      const kalip = (Array.isArray(b.kalip) ? b.kalip : []).slice(0, 30).map((x: any) => kes(x, 120)).filter(Boolean)
+      const bg = b.baglam && typeof b.baglam === 'object' ? kes(JSON.stringify(b.baglam), 3000) : '{}'
+      const sys = `Sen Acadex CAD'in komut çevirmenisin. Öğrencinin serbest Türkçe isteğini, yerel CAD ajanının anladığı KISA Türkçe emir cümlelerine çevir.
+Kurallar: Yalnız JSON döndür: {"cumleler":["…"]} ya da istek CAD işi değilse/belirsizse {"soru":"tek kısa soru"}. En çok 6 cümle, her biri tek iş.
+Oda, katman ve komut adlarını yalnız BAĞLAM'daki adlarla yaz; uydurma. Ölçüleri cm ya da m ile yaz. Yönler: kuzey, güney, doğu, batı (yukarı=kuzey, sağ=doğu).
+Örnek kalıplar:
+${kalip.map((k: string) => '- ' + k).join('\n')}`
+      try {
+        const r = await fetch(GROQ_UC, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'openai/gpt-oss-20b', temperature: 0.1, max_completion_tokens: 400, reasoning_effort: 'low', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: `BAĞLAM: ${bg}\nİSTEK: ${soruK}` }] }) })
+        const d: any = await r.json().catch(() => null)
+        let o: any = null; try { o = r.ok ? JSON.parse(d?.choices?.[0]?.message?.content || 'null') : null } catch (_e) { o = null }
+        const temiz = (x: any) => kes(String(x ?? '').replace(/[\u0000-\u001f<>]/g, ' ').trim(), 160)
+        const cumleler = (Array.isArray(o?.cumleler) ? o.cumleler : []).map(temiz).filter((x: string) => x.length > 1).slice(0, 6)
+        console.log(JSON.stringify({ fn: 'acadia-mimar', tur: 'komut', n: cumleler.length, ms: Date.now() - t0 }))
+        if (cumleler.length) return json({ tur: 'komut', cumleler })
+        return json({ tur: 'komut', cumleler: [], soru: temiz(o?.soru) || null })
+      } catch (_e) { return json({ error: 'Çeviri yapılamadı.' }, 502) }
+    }
+
     /* ---------------- 4. aşama eylemleri: rehber, jüri ---------------- */
     if (b.action === 'rehber' || b.action === 'juri_baslat' || b.action === 'juri_degerlendir') {
       const pm = b.proje && typeof b.proje === 'object' ? kes(JSON.stringify(b.proje), PROJE_MAX) : ''

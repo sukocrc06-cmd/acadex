@@ -9,7 +9,7 @@
    Örnek projeler (stüdyo daire, müstakil konut, mahalle kütüphanesi): Projeler penceresinde ve ?ornek=…&3b=1. */
 (function () {
 'use strict';
-var C = window.CAD, U = window.CUI, K = window.CKOM, A = window.CAPP, I = window.CKOM, D = document, W = window;
+var C = window.CAD, U = window.CUI, K = window.CKOM, A = window.CAPP, I = (window.CKOM && window.CKOM.ic) || window.CKOM, D = document, W = window;
 if (!C) return;
 var X = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var RM = function () { return W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches; };
