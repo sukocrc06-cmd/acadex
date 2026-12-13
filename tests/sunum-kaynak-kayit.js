@@ -253,7 +253,7 @@ test('D3 sunucu: parçalar anlam denetiminden SONRA, son içerikten; denetimin w
   assert.ok(!/\.warn\b|\.why\b|\.fixed\b/.test(yorumsuz(SRVBLOK)), 'parça bloğu denetim sonucunu okumamalı');
   const slides = [{ bullets: ['Dünya nüfusunun yüzde 56 kadarı kentlerde yaşıyor'], warn: [0], why: { 0: 'x' }, fixed: [], src: [1], stats: [], chart: null, table: null }], once = kopya(slides);
   F.parcaKur(slides, SRCS); assert.deepEqual(slides, once, 'parcaKur asetatı değiştirmemeli');
-  assert.ok(/sources: docText \? \[\] : sources, belge: docText \? \{ parca: kp\.parca\.get\(1\) \|\| \[\] \} : undefined, check:/.test(srv));
+  assert.ok(/sources: docText \? \[\] : sources, belge: docText \? \{ parca: kp\.parca\.get\(1\) \|\| \[\], bolum: belgeBol\.talep \} : undefined, check:/.test(srv));
   assert.equal(srv.split('parcaKur(').length - 1, 1, 'tek çağrı'); assert.equal(srv.split('const parcaKur = ').length - 1, 1);
 });
 

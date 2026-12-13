@@ -134,8 +134,8 @@ test('R3-PAR (#95-R3 §8) üretim sözleşmesi iki sağlayıcıda ortak: kaynak 
   const gsys = a.gonder.find((x) => x.p === 'gemini').sys, qsys = b.gonder.find((x) => x.p === 'groq').sys, ksys = c.gonder.find((x) => x.p === 'groq').sys;
   assert.ok(c.j.engine.yazim.kisa, 'üçüncü koşu kısa istemle');
   for (const [ad, s] of [['gemini', gsys], ['groq', qsys], ['groq-kisa', ksys]]) {
-    [/Every fact, number, date and name must come from the sources/, /A cited number matches the source's metric, population, unit, period and place/, /a number no source gives is marked hypothetical/,
-      /Formula: Name = \(numerator\) ÷ \(denominator\); a worked example shows inputs, operation and a correct result/, /A sample size is method, not a finding; a source's example is not its result/]
+    [/Every fact, number, date and name must come from the sources, except clearly labelled user data or hypothetical inputs/, /A cited number matches the source's metric, population, unit, period and place/, /Worked examples use source\/user values or labelled hypothetical inputs/,
+      /Teaching: explain requested concepts; show formulas and variables/, /sample size is method, not finding; source examples are not study results/]
       .forEach((re) => assert.match(s, re, ad + ': ' + re));
   }
   assert.match(ksys, /describing its table or chart as drawn; "no data" is never 0 and different measures never share a chart/, 'kısa istem: tablo/not ve ölçü ayrımı');
@@ -145,7 +145,7 @@ test('S2b (#88-T §1) iki Gemini modeli de 503 + ücretsiz Groq 8000 TPM: yedek 
   const r = await kos(G({ instructions: NOT }), { gemini: () => hataY(503), env: { SUNUM_GROQ_TPM: '' } });
   assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 200)); assert.equal(r.say.gYaz, 2, 'iki Gemini modeli'); assert.equal(r.say.qYaz, 1, 'tek Groq yazımı (sonsuz deneme yok)');
   const q = r.gonder.find((x) => x.p === 'groq'), tah = Math.ceil((q.sys.length + q.us.length) / 2.85) + q.cikis;
-  assert.ok(tah <= 7600, 'tahmini istek ' + tah); assert.match(q.sys, /COMPACT MODE/); assert.match(q.sys, /Every fact, number, date and name must come from the sources/);
+  assert.ok(tah <= 7600, 'tahmini istek ' + tah); assert.match(q.sys, /COMPACT MODE/); assert.match(q.sys, /Every fact, number, date and name must come from the sources, except clearly labelled user data or hypothetical inputs/);
   assert.ok(q.sys.includes('maliyet ve risk') || q.us.includes('maliyet ve risk'), 'kullanıcı notu'); assert.ok(/\[1\] /.test(q.us), 'kaynak kimlikleri');
   assert.equal(r.j.engine.yazim.saglayici, 'groq'); assert.equal(r.j.engine.yazim.kisa, true); assert.ok(r.j.slides.length >= 2);
 });

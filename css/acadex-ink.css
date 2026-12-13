@@ -6429,6 +6429,9 @@ body.axu-on #pomodoro-widget-container,body.axu-on #acadia-widget-container,body
 :is(#acadexsunum-view.axu,#axu-layer) .sx-tb th{background:#EEF3FF;font-weight:700;text-align:left;padding:8px 12px;border-bottom:2px solid #0D1838}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-tb td{padding:7px 12px;border-bottom:1px solid #E3DECF}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-tb tr:nth-child(even) td{background:#FBF9F3}
+:is(#acadexsunum-view.axu,#axu-layer) .sx-tb.sx-tb-sik{line-height:1.2}
+:is(#acadexsunum-view.axu,#axu-layer) .sx-tb.sx-tb-sik th{padding:5px 10px}
+:is(#acadexsunum-view.axu,#axu-layer) .sx-tb.sx-tb-sik td{padding:3px 10px}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-el[data-type=math]{display:flex;align-items:center;white-space:normal}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-math{width:100%;overflow:hidden}
 :is(#acadexsunum-view.axu,#axu-layer) .sx-math .katex-display{margin:0;text-align:left}

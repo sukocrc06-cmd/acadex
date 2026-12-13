@@ -113,7 +113,7 @@ test('C2 fixture konuları tek şablona yığılmaz (Pitch tekrarı onarımı)',
 /* ========================================================================== D–E. sunucu (her test kendi örneği) */
 const SRV_JS = ts.transpileModule(srv, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
 const DILIM = ['PLAN_MODEL', 'PLAN_UC', 'PLAN_GERI_MS', 'planDurum', 'GQ_TUR', 'GQ_MAX_IMG', 'gqJpegBoyut', 'gqDurum', 'ID_MODEL', 'AI_MODEL', 'AI_KILIT', 'aiModel', 'AI_YON', 'aiYonlendir', 'aiDurum',
-  'aiGeride', 'aiTemiz', 'aiJson', 'aiTamam', 'aiLog', 'gmCagir', 'aiGroq', 'FQ_KODLAR', 'FQ_METIN', 'FQ_GORUNTU', 'FQ_PROFIL', 'FQ_ONEM', 'FQ_MAX_ASETAT', 'FQ_MAX_TOK', 'FQ_MAX_BULGU', 'FQ_AILE', 'FQ_KOKEN', 'FQ_NIYET', 'FQ_GUVEN_ESIK', 'FQ_YONERGE2', 'FQ_SISTEM', 'FQ_YEDEK', 'FQ_ALAN', 'FQ_ALAN2', 'fqSayiDizi', 'fqDizgi', 'fqDizgiDizi', 'fqKokenGecerli', 'fqVeriTemizle', 'fqNiyetTemizle', 'FQ_ETIKET_YOK', 'FQ_ETIKET_BASKA', 'fqEtiketYok', 'UY_MUTLAK', 'UY_IDDIA', 'UY_CELISKI', 'UY_OZEL', 'UY_OZEL_G', 'UY_SIKI', 'UY_SIRA', 'UY_TANIMSIZ', 'UY_NICEL', 'UY_BETIM', 'UY_HUKUM_TR', 'UY_HUKUM_EN', 'uyTemiz', 'uyAcik', 'uyOzelKok', 'uyTur', 'fqIstekTemizle',
+  'aiGeride', 'aiTemiz', 'aiJson', 'aiTamam', 'aiLog', 'gmCagir', 'aiGroq', 'FQ_KODLAR', 'FQ_METIN', 'FQ_GORUNTU', 'FQ_PROFIL', 'FQ_ONEM', 'FQ_MAX_ASETAT', 'FQ_MAX_TOK', 'FQ_MAX_BULGU', 'FQ_AILE', 'FQ_KOKEN', 'FQ_NIYET', 'FQ_OLCULUR', 'FQ_GUVEN_ESIK', 'FQ_YONERGE2', 'FQ_SISTEM', 'FQ_YEDEK', 'FQ_ALAN', 'FQ_ALAN2', 'fqSayiDizi', 'fqDizgi', 'fqDizgiDizi', 'fqKokenGecerli', 'fqVeriTemizle', 'fqNiyetTemizle', 'FQ_ETIKET_YOK', 'FQ_ETIKET_BASKA', 'fqEtiketYok', 'UY_MUTLAK', 'UY_IDDIA', 'UY_CELISKI', 'UY_OZEL', 'UY_OZEL_G', 'UY_SIKI', 'UY_SIRA', 'UY_TANIMSIZ', 'UY_NICEL', 'UY_BETIM', 'UY_HUKUM_TR', 'UY_HUKUM_EN', 'uyTemiz', 'uyAcik', 'uyOzelKok', 'uyTur', 'fqIstekTemizle',
   'fqManifest', 'fqDogrula', 'fqGozlem', 'sonQaIsle', 'AR_MAX_GORSEL', 'AR_KILIT', 'AR_ISTEM', 'gorselUretIsle'];
 const DONUS = DILIM.concat(['ID_UC', 'ID_ZAMAN_MS', 'FQ_MAX_TOPLAM', 'FQ_DESTE_N', 'FQ_KULLANICI_N', 'FQ_GROQ_BAYT', 'AR_MAX_B64']);
 const sunucu = (kilitAcik) => new Function(DILIM.map((n) => sliceDeclaration(SRV_JS, n)).join('\n\n').replace(/const AR_KILIT = true;/, kilitAcik ? 'const AR_KILIT = false;' : 'const AR_KILIT = true;') +'\nreturn { ' + DONUS.join(', ') + ' };')();
@@ -227,6 +227,25 @@ test('E5 bozuk şema: reddedilir, yeniden gönderilmez, yedek yok; güvenlik eng
   }
   const S = sunucu(), f = sahte(() => ({ candidates: [{ finishReason: 'SAFETY', content: { parts: [] } }], usageMetadata: {} })), r = await S.sonQaIsle(istekGovde(), 'u1', ortam(f));
   assert.equal(r.yanit.durum, 'engel'); assert.deepEqual(f.n, { gemini: 1 });
+});
+/* #96-K (gerçek makale kabulü 12.12.2026): kayıtlı GERÇEK son QA yanıtı iki AI_TEXT_OVERFLOW bulgusunu "confidence" alanı OLMADAN verdi; sunucu ikisini
+   de "guven" diye reddetti (red:2). PDF asetat 8'deki taşmayı doğruluyordu. */
+test('E6b güven alanı HİÇ yazılmamış bulgu reddedilmez: ölçülebilir kod (AI_TEXT_OVERFLOW) uyarı kalır (istemci gerçek ölçümle sınar), öteki kod bilgi önerisine iner; sayı olmayan ya da aralık dışı güven yine reddedilir', async () => {
+  const B = [
+    { code: 'AI_TEXT_OVERFLOW', severity: 'warning', slide: 2, evidence: 'Table text extends beyond the bottom boundary of the slide.', explanation: 'The table content is cut off at the bottom of the slide.', action: 'Reduce the number of rows.' },
+    { code: 'AI_TEXT_OVERFLOW', severity: 'warning', slide: 1, evidence: 'Table rows are cut off.', explanation: 'The table does not fit the slide.', action: '' },
+    { code: 'AI_IMAGE_IRRELEVANT', severity: 'warning', slide: 2, evidence: 'Kapak fotoğrafı', explanation: 'Görsel konuyla ilgisiz görünüyor.' },
+    { code: 'AI_OVERLAP', severity: 'warning', slide: 1, evidence: '', confidence: 'yüksek', explanation: 'Sayı olmayan güven.' },
+    { code: 'AI_LOW_CONTRAST', severity: 'warning', slide: 2, evidence: '', confidence: 1.4, explanation: 'Aralık dışı güven.' },
+  ];
+  const S = sunucu(), f = sahte(() => iyi({ bulgular: B })), r = await S.sonQaIsle(istekGovde({ v: 2 }), 'u1', ortam(f)), b = r.yanit.son_qa.bulgular;
+  assert.deepEqual(b.map((z) => z.code + '@' + z.slide + ':' + z.severity).sort(), ['AI_IMAGE_IRRELEVANT@2:info', 'AI_TEXT_OVERFLOW@1:warning', 'AI_TEXT_OVERFLOW@2:warning'], JSON.stringify(r.yanit.son_qa));
+  assert.ok(b.every((z) => z.confidence === null), 'güven uydurulmaz: bildirilmedi = null');
+  assert.equal(r.yanit.redNeden.guven, 2, 'geçersiz güven değeri eskisi gibi reddedilir');
+  /* eski davranış: alan yokken iki doğru bulgu da reddediliyordu */
+  const ESKI_JS = SRV_JS.replace('const gvYok = f.confidence == null;', 'const gvYok = false;'); assert.notEqual(ESKI_JS, SRV_JS, 'mutasyon noktası');
+  const ESKI = new Function(DILIM.map((n) => sliceDeclaration(ESKI_JS, n)).join('\n\n') + '\nreturn { sonQaIsle };')();
+  const e = await ESKI.sonQaIsle(istekGovde({ v: 2 }), 'u1', ortam(sahte(() => iyi({ bulgular: B.slice(0, 2) })))); assert.deepEqual(e.yanit.son_qa.bulgular, []); assert.equal(e.yanit.redNeden.guven, 2);
 });
 test('E6 model P0 üretemez: error/critical reddedilir (p0Red); uncertain → info; uydurma asetat/sid, bilinmeyen kod ve alan, asetat başına >3 atılır', async () => {
   const B = [

@@ -109,7 +109,7 @@ test('T3 çalışma noktaları: basım (A), açılış (C), PPTX başarı+hata v
   const sv = cut('    saveLocal: function (d) {', '\n    },\n'); assert.ok(!/teknik/.test(sv), 'her yerel kayıtta denetim (E)');
   const yu = cut('  var yaziUyum = function () {', '\n  };\n'); assert.ok(!/teknik/.test(yu), 'kesilen dilimde (yaziUyum) teknik çağrı: düzenekler kırılır');
   /* dışa aktarmanın kendisi ve bildirimleri değişmez (Phase 2 hoşgörüsü) */
-  assert.ok(ink.includes("say('PowerPoint dosyası indirildi.' + (skipped ? ' ' + skipped + ' çizim aktarılamadı; PDF çıktısında görünür.' : '') + (oge ? ' ' + oge + ' öğe PowerPoint’e aktarılamadı; denetim penceresinde görünür.' : '') + (atlanan ? ' ' + atlanan + ' fotoğraf açılamadığı için dosyaya konmadı (bağlantısı artık çalışmıyor).' : ''));"));
+  assert.ok(ink.includes("say((tsp ? tsp.ileti + ' ' : '') + 'PowerPoint dosyası indirildi.' + (skipped ? ' ' + skipped + ' çizim aktarılamadı; PDF çıktısında görünür.' : '') + (oge ? ' ' + oge + ' öğe PowerPoint’e aktarılamadı; denetim penceresinde görünür.' : '') + (atlanan ? ' ' + atlanan + ' fotoğraf açılamadığı için dosyaya konmadı (bağlantısı artık çalışmıyor).' : ''));"));
   assert.match(ink, /if \(e\.src && !isrc\) \{ atlanan\+\+; continue; \}/);
 });
 
@@ -453,7 +453,8 @@ if (!CHROME) {
     ['EXPORT_IMG_DROPPED@2!', 'EXPORT_DRAWING_DROPPED@2?', 'EXPORT_CHART_SKIPPED@2!', 'EXPORT_TABLE_SKIPPED@2!', 'CHART_EMPTY@2!', 'TABLE_EMPTY@2!'].forEach((k) => assert.ok(X.bir.includes(k), k + ' yok: ' + JSON.stringify(X.bir)));
     const pp = (t) => t.filter((x) => /PowerPoint/.test(x)).slice(-1);      /* gözlemci önceki bildirimi de yakalayabilir: sonuncusu */
     assert.deepEqual(X.iki, X.bir, 'yeniden aktarım sonucu değişti'); assert.equal(X.pptx2, X.pptx1, 'aktarım çıktısı değişti'); assert.deepEqual(pp(X.toast2), pp(X.toast1));
-    assert.deepEqual(pp(X.toast1), ['PowerPoint dosyası indirildi. 1 çizim aktarılamadı; PDF çıktısında görünür. 1 fotoğraf açılamadığı için dosyaya konmadı (bağlantısı artık çalışmıyor).']);
+    /* #96-E2E: bu deste yayına hazır değil (çizilemeyen diyagram, boş grafik): indirme iletisi bunu da söyler */
+    assert.deepEqual(pp(X.toast1), ['Bu sunum yayına hazır değil: dosya TASLAK olarak indirilir. Nedenleri denetim penceresinde. PowerPoint dosyası indirildi. 1 çizim aktarılamadı; PDF çıktısında görünür. 1 fotoğraf açılamadığı için dosyaya konmadı (bağlantısı artık çalışmıyor).']);
     assert.ok(X.hata.includes('EXPORT_FAILED@null!') && !X.hata.some((x) => /^EXPORT_(IMG|DRAWING|CHART|TABLE)/.test(x)), JSON.stringify(X.hata));
     assert.deepEqual(pp(X.toast3), ['PowerPoint dosyası hazırlanamadı: test: pptx bozuk. PDF indirmeyi deneyebilirsin.']);
     assert.deepEqual(X.pdf, X.hata, 'PDF sayfa sayısı tutarken sorun eklendi');

@@ -172,12 +172,12 @@ const C = new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 
 const kay = (url, ps, o) => { o = o || {}; const sid = (/wikipedia\.org/.test(url) ? 'k' : 'w') + C.kyHash(url); return { sid, n: null, tur: /wikipedia\.org/.test(url) ? 'wiki' : 'web', url, baslik: o.baslik || 'Başlık ' + sid, site: new URL(url).hostname, tarih: o.tarih == null ? '2024' : o.tarih, erisim: '2026', apa: 'APA', ref: null, kalite: { guvenilir: null, sendika: null }, parca: ps.map((m) => ({ pid: 'p' + C.kyHash(sid + '|' + m), metin: m, yer: null, tur: 'pasaj' })) }; };
 const qa = (ks, text) => { const reg = {}; ks.forEach((k, i) => { k.n = i + 1; reg[k.sid] = k; }); const r = { cid: 'c1', text, h: 'h', tur: 'sayi', durum: 'unverified', kanit: [].concat(...ks.map((k) => k.parca.map((p) => ({ sid: k.sid, pid: p.pid, rol: 'aday' })))) };
   const out = []; C.kkBulgu({ src: ks.map((k) => k.sid), els: [{ id: 'e1', type: 'ul', text, iddia: [r] }] }, 1, out, { reg, G: C.kkGruplar(reg) }); return out.map((z) => z.code).sort(); };
-test('C2 Vikipedi (tarihsiz, #90) sayılı iddiada SOURCE_WIKI alır, ayrıca SOURCE_UNDATED almaz; tarihsiz web kaynağı yine SOURCE_UNDATED', () => {
+test('C2 kaynak yayın tarihi eksikliği tek başına bulgu değildir; Vikipedi niteliği korunur, zaman duyarlı dönem denetimi ayrıdır', () => {
   const w = kay('https://tr.wikipedia.org/wiki/Gunes', ['Kurulu güç 2023 yılında 12 GW oldu.'], { tarih: '' });
   assert.equal(C.kkKalite(w).durum, 'wiki');
   assert.deepEqual(qa([w], 'Kurulu güç 2023 yılında 12 GW oldu.'), ['SOURCE_WIKI']);
   const b = kay('https://www.ornekveri.com/a', ['Kurulu güç 2023 yılında 12 GW oldu.'], { tarih: '' });
-  assert.ok(qa([b], 'Kurulu güç 2023 yılında 12 GW oldu.').includes('SOURCE_UNDATED'));
+  assert.deepEqual(qa([b], 'Kurulu güç 2023 yılında 12 GW oldu.'), [], 'yalnız kaynak metadata tarihi yok diye ölçüm uyarısı üretme');
 });
 test('C3 SOURCE_TITLE_MISSING gerçekten çalışır: kayıt alanı baslik (title alanı kayıtta yok; #90 öncesi kural hiç tetiklenmiyordu)', () => {
   const d = kay('https://www.ornekveri.com/b', ['x'], { baslik: 'projelerimiz_20260427142016.pdf' });

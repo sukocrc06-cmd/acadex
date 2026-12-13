@@ -276,7 +276,7 @@ const istek = async (h, tok, govde, ham) => { const L = []; const sak = ['log', 
   try { const r = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: ham != null ? ham : JSON.stringify(govde) })); return { status: r.status, j: await r.json(), L }; }
   finally { sak.forEach(([k, f]) => { console[k] = f; }); } };
 const GIZLI = 'GIZLI-KONU-7Q';
-const tavilyYanit = () => new Response(JSON.stringify({ results: [1, 2, 3].map((i) => ({ title: 'Kaynak ' + i + ' ' + GIZLI, url: 'https://ornek' + i + '.invalid/yol/' + GIZLI + '?k=1', content: ('Olgu ' + i + ' ' + GIZLI + ' ölçüm yüzde 12. ').repeat(40), raw_content: ('Paragraf ' + GIZLI + ' veri 2024 yılında yüzde 12 arttı. ').repeat(60), published_date: '2024-05-01' })) }), { status: 200 });
+const tavilyYanit = () => new Response(JSON.stringify({ results: [1, 2, 3].map((i) => ({ title: 'Kaynak ' + i + ' ' + GIZLI, url: 'https://ornek' + i + '.invalid/yol/' + GIZLI + '?k=1', content: ('Olgu ' + i + ' ' + GIZLI + ' ölçüm yüzde 12. ').repeat(40), raw_content: ('Paragraf ' + ['bir', 'iki', 'üç'][i - 1] + ' ' + GIZLI + ' veri 2024 yılında yüzde 12 arttı. ').repeat(60), published_date: '2024-05-01' })) }), { status: 200 });
 
 const sunucu = async () => {
   test('D1 bozuk JSON / boş konu: 400, model ve arama çağrısı yok', async () => {

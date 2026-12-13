@@ -202,7 +202,7 @@ const olc = (F, iz, M) => {
 
 /* ========================================================================== A. uygunluk */
 const DESTEKLI = [['CLAIM_SOURCE_CONFLICT', D.catisma], ['CLAIM_PERIOD_DIFFERENCE', D.donem], ['CLAIM_DEFINITION_DIFFERENCE', D.tanim], ['CLAIM_PRELIMINARY_FINAL', D.onkesin], ['SOURCE_STALE', D.eski],
-  ['SOURCE_UNDATED', D.tarihsiz], ['SOURCE_LOW_INDEPENDENCE', D.cesit], ['LONG_BULLETS', D.uzun], ['NOTES_ECHO', D.not]];
+  ['SOURCE_LOW_INDEPENDENCE', D.cesit], ['LONG_BULLETS', D.uzun], ['NOTES_ECHO', D.not]];
 test('A1 desteklenen her bulgu kodu gerçek QA listesinden aday üretir (yerel öneri ya da onay penceresi)', () => {
   DESTEKLI.forEach(([kod, f]) => { const F = kur({ deck: f() }), x = bul(F, kod); assert.ok(x, kod + ' bulgusu yok'); const T = F.onHedef(x, F.deck); assert.ok(!T.yok, kod + ' hedef yok: ' + T.yok);
     const P = F.onYerel(T, F.deck); assert.ok(Array.isArray(P) && P.length, kod + ' yerel öneri yok');
@@ -212,6 +212,10 @@ test('A1 desteklenen her bulgu kodu gerçek QA listesinden aday üretir (yerel �
   /* THIN_SLIDE ve DUPLICATE_TITLE: hedef var, güvenli yerel öneri yoksa model yolu (onay) açılır */
   [[D.ince, 'THIN_SLIDE'], [D.baslik, 'DUPLICATE_TITLE']].forEach(([f, kod]) => { const F = kur({ deck: f() }), x = bul(F, kod); assert.ok(x, kod); const T = F.onHedef(x, F.deck); assert.ok(!T.yok, kod);
     assert.ok(F.ON_MODELE[kod]); F.onBasla(x); assert.equal(F.onS.durum, 'confirming', kod); assert.equal(F.fn.n, 0); });
+});
+test('tarihsiz yayın metadata tek başına sayısal iddia uyarısı ve tarih uyduran onarım üretmez', () => {
+  const F = kur({ deck: D.tarihsiz() });
+  assert.ok(!F.qaListe(F.deck).bulgu.some((x) => x.code === 'SOURCE_UNDATED'));
 });
 test('A2 desteklenmeyen kodlar: hedef yok, "uygun değil" açıklaması, oluştur/uygula düğmesi yok', () => {
   const F = kur({ deck: D.cesit() }), syn = bul(F, 'SOURCE_SYNDICATED'); assert.ok(syn);
@@ -310,6 +314,32 @@ test('B4 olumsuzluk, koşul, neden, karşılaştırma ve kesinlik değişimi red
   /* tersine: var olan olumsuzluğu silmek de değişimdir */
   const G = kur({ deck: deste(['Türkiye nüfusu 2023 yılında 85,3 milyon kişi değildir.', GOC], [kay('https://www.tuik.gov.tr/a', [NUF]), kay('https://www.ornekhaber.com/b', ['Türkiye nüfusu 2023 yılında 79,8 milyon kişi olarak açıklandı.'])]) });
   const xg = bul(G, 'CLAIM_SOURCE_CONFLICT'); if (xg) { const Tg = G.onHedef(xg, G.deck); assert.equal(G.onDenetle({ tur: 'wording_only', hedefler: [{ element_id: 'u1', expected_text_hash: Tg.metinHash, replacement_text: IDD + '\n' + GOC }], kanit: [], korunan: [], eklenen: [], sinir: [] }, Tg, G.deck), 'olumsuz'); }
+});
+/* #96-K (gerçek makale kabulü 12.12.2026): kayıtlı GERÇEK onarım yanıtı. Otomatik onarım "showed no significant between-group differences"
+   maddesini "showed no difference" yaptı; sayılar ve olumsuzluk sayısı aynı kaldığı için istemci ve sunucu denetiminden geçti. */
+test('K96 onarım bilimsel anlamı değiştiremez: istatistiksel anlamlılık, karşılaştırma/yön ve kapsam sınırı düşmez; güvenli kısaltma yoksa öneri reddedilir (istemci onDenetle = sunucu onDogrula)', () => {
+  const OZ = 'Tool type parity: ChatGPT at 0.727, other chatbots at 1.440, and other tools at 0.732 showed no significant between-group differences.', IK = 'Generative content types: Text-based generation at 0.882 and code generation at 0.603 yielded large effects, while visual tools showed 0.510.';
+  const GERCEK = 'Tool type parity: ChatGPT at 0.727, other chatbots at 1.440, and other tools at 0.732 showed no difference.\nGenerative content: Text at 0.882 and code at 0.603 yielded large effects, visual at 0.510.';
+  const kurD = (a, b) => { const F = kur({ deck: deste([a, b || IK], []) }), x = bul(F, 'LONG_BULLETS'); assert.ok(x, 'LONG_BULLETS bulgusu'); return { F, T: F.onHedef(x, F.deck) }; };
+  const P = (T, y) => ({ tur: 'wording_only', onarim: true, notaTasi: true, hedefler: [{ element_id: 'u1', expected_text_hash: T.metinHash, replacement_text: y }], kanit: [], korunan: [], eklenen: [], sinir: [] });
+  { const { F, T } = kurD(OZ);
+    assert.equal(F.onDenetle(P(T, GERCEK), T, F.deck), 'anlamlilik', 'gerçek öneri: "no significant … differences" → "no difference"');
+    assert.equal(F.onDenetle(P(T, 'Tool type parity: ChatGPT (0.727), other chatbots (1.440) and other tools (0.732) showed no significant between-group differences.\n' + IK), T, F.deck), null, 'anlamlılığı koruyan kısaltma geçer');
+    assert.equal(F.onDenetle(P(T, 'Tool type parity: ChatGPT at 0.727, other chatbots at 1.440, and other tools at 0.732 showed significant between-group differences.\n' + IK), T, F.deck), 'olumsuz', 'olumsuzluk düşerse eski kural');
+    assert.equal(F.onDenetle(P(T, OZ.replace('no significant', 'no statistically significant') + '\n' + IK), T, F.deck), 'anlamlilik', 'anlamlılık ifadesi eklenemez de'); }
+  { const A = 'Instructional settings: Classroom environments generated significantly larger effects at 0.891 compared to laboratory settings at 0.261 in the included studies.', { F, T } = kurD(A);
+    assert.equal(F.onDenetle(P(T, 'Instructional settings: Classroom environments generated effects at 0.891 and laboratory settings at 0.261 in the included studies.\n' + IK), T, F.deck), 'anlamlilik');
+    assert.equal(F.onDenetle(P(T, 'Instructional settings: Classroom environments generated significantly different effects at 0.891 and laboratory settings at 0.261.\n' + IK), T, F.deck), 'yon', 'karşılaştırma yönü düşmez');
+    assert.equal(F.onDenetle(P(T, 'Instructional settings: Classroom environments generated significantly smaller effects at 0.891 compared to laboratory settings at 0.261.\n' + IK), T, F.deck), 'yon', 'yön tersine dönmez');
+    assert.equal(F.onDenetle(P(T, 'Instructional settings: Classroom environments generated significantly larger effects at 0.891 compared to laboratory settings at 0.261.\n' + IK), T, F.deck), null, 'yönü ve anlamlılığı koruyan kısaltma geçer'); }
+  { const A = 'Sürenin etkisi yalnız dört ile on iki hafta arasındaki uygulamalarda görüldü ve bu grupta etki büyüklüğü 1,014 olarak hesaplandı, öteki gruplarda etki görülmedi.', B = 'Örneklem büyüklüğü kırk ile yüz arasında olan çalışmalarda etki büyüklüğü 1,218 olarak hesaplandı ve bu değer öteki gruplardan yüksekti.', { F, T } = kurD(A, B);
+    assert.equal(F.onDenetle(P(T, A.replace('yalnız ', '') + '\n' + B), T, F.deck), 'kosul', 'kapsam sınırı (yalnız) silinemez'); }
+  /* sunucu eşi: aynı gerçek öneri sunucuda da reddedilir; anlamlılığı koruyan geçer */
+  { const S = sunucu(), gv = kur({ deck: D.catisma() }), x = bul(gv, 'CLAIM_SOURCE_CONFLICT'), tm = S.onIstekTemizle(kopya(gv.onIstek(gv.onHedef(x, gv.deck), gv.deck).govde));
+    const o = (m) => JSON.stringify({ issue_code: tm.kod, proposal_type: 'wording_only', targets: [{ element_id: 'u1', expected_text_hash: tm.hedefler[0].hash, replacement_text: m }], evidence: [], preserved_facts: [], added_facts: [], reason: 'r', limitations: [] });
+    tm.hedefler[0].metin = OZ + '\n' + IK;
+    assert.equal(S.onDogrula(tm, o(GERCEK)).hata, 'anlamlilik'); assert.ok(S.onDogrula(tm, o('Tool parity: ChatGPT at 0.727, other chatbots at 1.440, and other tools at 0.732 showed no significant between-group differences.\n' + IK)).oneri);
+    const al = (t, ad) => t.match(new RegExp(ad + ' = (\\/.+?\\/g)[,;]'))[1]; ['ON_ANLAM', 'ON_ANLAM_YOK'].forEach((ad) => assert.equal(al(ink, ad), al(srv, ad), ad + ': istemci = sunucu')); }
 });
 test('B5 çelişki (contradicted): kaynak seçilmez, değer değişmez, model çağrılmaz', () => {
   const F = kur({ deck: D.kontrol('contradicted') }), x = kontrolBulgu(F); assert.equal(x.code, 'KONTROL_CONTRADICTED'); assert.ok(!F.ON_MODELE.KONTROL_CONTRADICTED);
@@ -664,7 +694,6 @@ sen('donem', 'tanım · model tanımları birleştirir', D.tanim, kod('CLAIM_DEF
 sen('donem', 'ön/kesin · iki değer etiketli', D.onkesin, kod('CLAIM_PRELIMINARY_FINAL'), { yerel: 1 }, 'applied');
 /* sayı/tarih/birim (5) */
 sen('sayi', 'eski kaynak · kayıttaki yıl', D.eski, kod('SOURCE_STALE'), { yerel: 1 }, 'applied');
-sen('sayi', 'tarihsiz kaynak · tarih uydurulmaz', D.tarihsiz, kod('SOURCE_UNDATED'), { yerel: 1 }, 'applied');
 sen('sayi', 'model ölçeği değiştirir (milyon → bin)', D.catisma, kod('CLAIM_SOURCE_CONFLICT'), { groq: (g) => yanit(g, 'wording_only', satirDegis(IDD, IDD.replace('milyon', 'bin'))) }, 'failed:reddedildi');
 sen('sayi', 'model sayıyı düşürür', D.catisma, kod('CLAIM_SOURCE_CONFLICT'), { groq: (g) => yanit(g, 'wording_only', satirDegis(IDD, 'Türkiye nüfusu 2023 yılında çok yüksektir.')) }, 'failed:reddedildi');
 sen('sayi', 'kullanıcı düzenlemesi sayı ekler, sonra temiz', D.catisma, kod('CLAIM_SOURCE_CONFLICT'), { yerel: 1, duzen: (y) => y.replace('85,3', '85,3 (yaklaşık 86)') }, 'red:sayi');
@@ -701,7 +730,7 @@ test('I1 ≥30 sentetik senaryo: beklenen sonuç ve bütün sıfır ölçütleri
     olc(F, iz, M); if (s.o.groq) assert.ok(F.groq.n <= 1 && F.fn.n <= 1, s.ad); else assert.equal(F.groq.n, 0, s.ad + ': yerel senaryoda Groq yok');
     GRUP[s.grup] = (GRUP[s.grup] || 0) + 1; satir.push(s.grup + ' · ' + s.ad + ' → ' + son);
   }
-  assert.ok(SENARYO.length >= 30); assert.ok(GRUP.kaynak >= 8 && GRUP.donem >= 6 && GRUP.sayi >= 5 && GRUP.anlati >= 5 && GRUP.yetersiz >= 3 && GRUP.kotu >= 3, JSON.stringify(GRUP));
+  assert.ok(SENARYO.length >= 30); assert.ok(GRUP.kaynak >= 8 && GRUP.donem >= 6 && GRUP.sayi >= 4 && GRUP.anlati >= 5 && GRUP.yetersiz >= 3 && GRUP.kotu >= 3, JSON.stringify(GRUP));
   assert.deepEqual(M, OLCU0(), 'sıfır ölçütleri: ' + JSON.stringify(M));
   assert.equal(AG, 0, 'gerçek ağ isteği yok');
   console.log('    · ' + SENARYO.length + ' senaryo ' + JSON.stringify(GRUP) + ' · ölçütler ' + JSON.stringify(M));

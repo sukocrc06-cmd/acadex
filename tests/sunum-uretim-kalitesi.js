@@ -110,7 +110,7 @@ test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) ayn�
   assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), (?:"openai\/gpt-oss-20b", )?(?:600|1200)(?:, \d+)?\)/);      /* #85: yardim() (Groq, yoksa Gemini); #87: 1200 (akıl yürütme JSON’u kesiyordu) */
 });
 test('A5 anlatı: açık seçim önce, sonra yalnız işaretle hipotez/neden, yoksa eski varsayılan; eski dört kurgu yerinde', () => {
-  assert.match(srv, /const story = STORY\[String\(body\?\.story \|\| ""\)\] \|\| STORY\[urStoryAuto\(topic, niyet\.talimat\)\] \|\| "Story arc: introduction \(why it matters\) → body → conclusion with key takeaways\.";/);
+  assert.match(srv, /const story = STORY\[String\(body\?\.story \|\| ""\)\] \|\| STORY\[urStoryAuto\(topic, niyet\.talimat\)\] \|\| STORY\[belgeKurgu\] \|\| "Story arc: introduction \(why it matters\) → body → conclusion with key takeaways\.";/);
   const st = cut(srv, '    const STORY: Record<string, string> = {', '    };');
   ['problem:', 'scqa:', 'compare:', 'chrono:', 'hipotez:', 'neden:'].forEach((k) => assert.ok(st.includes('      ' + k), k));
 });
@@ -119,7 +119,7 @@ test('A6 sıra: urKalite #44 geçişinden sonra, anlam denetimi ve parcaKur\'dan
   assert.ok(a > 0 && k > a && p > k);
   assert.match(srv, /\| kalite \$\{JSON\.stringify\(kalite\)\} \| niyet \$\{niyet\.talimat\.length\}\//, 'talimat metni değil uzunluğu');
   assert.ok(!/console\.\w+\([^\n]*niyet\.talimat\}/.test(srv), 'talimat günlüğe yazılmaz');
-  assert.ok(srv.includes('return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [] } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });'));
+  assert.ok(srv.includes('return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [], bolum: belgeBol.talep } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });'));
 });
 test('A7 arayüz: not alanı yalnız "konu yaz" kaynağında, ≤1000 (#68: çok satırlı alan + sayaç); EN karşılıkları var; iki üretim isteği urIstek ile', () => {
   assert.match(html, /<label class="sx-f" data-srcf="topic" hidden><span>Acadia’ya not \(isteğe bağlı\)<\/span><textarea rows="3" maxlength="1000" data-pl-not=""[^>]*>[^<]*<\/textarea><small[^>]*data-pl-not-say=""[^>]*>0 \/ 1000<\/small>/);

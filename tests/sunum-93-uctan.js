@@ -45,6 +45,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { pathToFileURL } = require('url');
 const { makeRunner } = require('./_ts-extract.js');
+const { TESLIM } = require('./_teslim-guncel.js');      /* #96-E2E: güncel sunucunun sürüm/derleme/teslim kapısı */
 const { test, summary } = makeRunner();
 const { CHROME, read, duzenek, yeniSunucu } = require('./_capraz-duzenek.js');
 
@@ -193,7 +194,7 @@ const GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {}, h = (F && F.hata) || {}; GID.push(name + ':' + (b.action || ''));
     if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu));
       /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; teslim öncesi otomatik toplu onarım ancak biletle gider. Taklit toplu_onar bileti sınamaz. */
-      sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
+      sv.engine = Object.assign({}, sv.engine, G.teslim, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { if (h.foto) return http(503); var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar') {
       if (h.toplu === 'anahtar') return Promise.resolve({ data: { v: 1, durum: 'hata', rid: 'r93', oneriler: [], deneme: [], neden: 'gemini_anahtar_yok+groq_anahtar_yok' }, error: null });      /* sunucu zarfı: iki sağlayıcının da anahtarı yok */
@@ -273,7 +274,7 @@ const GOVDE = async function (S, R, d, bekle, sakin, dur, TEMA, G) {
 
 const dok = (ad, r) => { if (process.env.B93_DOK) fs.writeFileSync(path.join(process.env.B93_DOK, ad + '.json'), JSON.stringify(r, null, 1)); return r; };
 const sayfaKos = async (ad, G, butce) => { const Z = duzenek({ ink: read('js/acadex-ink.js') }), H = yeniSunucu({ senkron: true }); await new Promise((r) => H.srv.listen(0, '127.0.0.1', r));
-  try { return dok(ad, await Z.kos(ad + '.html', ad, sayfaKur(Z, H.srv.address().port, GOVDE, Object.assign({ ortak: ORTAK_SRC, kes: KES_SRC, olcum: OLCUM }, G), G.pptx), ['--window-size=1280,900', '--virtual-time-budget=' + (butce || 600000)])); }
+  try { return dok(ad, await Z.kos(ad + '.html', ad, sayfaKur(Z, H.srv.address().port, GOVDE, Object.assign({ ortak: ORTAK_SRC, kes: KES_SRC, olcum: OLCUM, teslim: TESLIM }, G), G.pptx), ['--window-size=1280,900', '--virtual-time-budget=' + (butce || 600000)])); }
   finally { H.srv.close(); Z.temizle(); } };
 const tembel = (f) => { let p = null; return () => p || (p = f()); };
 const hatasiz = (r) => { if (r.hata) throw new Error(r.hata); assert.ok(Array.isArray(r.u), 'sayfa sonucu yok'); return r; };

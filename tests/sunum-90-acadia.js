@@ -22,6 +22,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path'), { execFile } = require('child_process'), { pathToFileURL } = require('url');
 const ts = require('typescript');
 const { makeRunner, readSource } = require('./_ts-extract.js');
+const { TESLIM } = require('./_teslim-guncel.js');      /* #96-E2E: güncel sunucunun sürüm/derleme/teslim kapısı */
 const { test, summary } = makeRunner();
 const { CHROME, read, duzenek, yeniSunucu } = require('./_capraz-duzenek.js');
 
@@ -124,7 +125,7 @@ const kos = (F, CEV, ink, ek) => new Promise((res, rej) => {
   window.supabaseClient.functions.invoke = function (name, opt) { var b = (opt && opt.body) || {};
     if (name === 'sunum-research' && b.action === 'research') return new Promise(function (r) { setTimeout(function () { var sv = JSON.parse(JSON.stringify(F.sunucu));
       /* #95-R4 B02-B: gerçek sunucu her üretimde ek çağrı bileti (engine.ek) döndürür; otomatik toplu onarım ancak biletle gider. Bu taklit toplu_onar bileti sınamaz. */
-      sv.engine = Object.assign({}, sv.engine, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
+      sv.engine = Object.assign({}, sv.engine, ${JSON.stringify(TESLIM)}, { ek: (sv.engine && sv.engine.ek) || { p: '{"v":1,"taklit":1}', sig: '0'.repeat(64) } }); r({ data: sv, error: null }); }, 300); });
     if (name === 'sunum-research' && b.action === 'illustrate') { var c = []; b.slides.forEach(function (s) { [0, 1, 2].forEach(function (k) { c.push(foto(s.i, k, s.entity || s.q || s.title)); }); }); return Promise.resolve({ data: { photos: [], cands: c, sayim: {} }, error: null }); }
     if (name === 'sunum-research' && b.action === 'toplu_onar') { GID.push(b); var y = null; b.isler.forEach(function (j, i) { var k = j.kod + '|' + j.hedefler[0].hash; if (CEV[k]) { y = y || { v: 1, durum: 'tamam', saglayici: 'gemini', oneriler: [] }; var o = JSON.parse(JSON.stringify(CEV[k])); o.i = i; if (o.oneri) o.oneri.targets.forEach(function (t) { t.element_id = j.hedefler[0].element_id; }); y.oneriler.push(o); } });
       return Promise.resolve({ data: y || { v: 1, durum: 'hata', oneriler: [] }, error: null }); }

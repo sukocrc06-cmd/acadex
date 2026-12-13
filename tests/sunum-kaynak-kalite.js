@@ -222,7 +222,7 @@ test('D2 kkBulgu: asetat başına kaynak bulguları, iddia başına çeşitlilik
   const r = iddia('Türkiye nüfusu 2023 yılında 85,3 milyon kişidir.', [a, b]);
   const s = { src: [yt.sid, wk.sid, yt.sid], els: [{ id: 'e1', type: 'ul', text: 'x', iddia: [r, r] }, { id: 'e2', type: 't', muted: true, text: 'y', iddia: [r] }] };
   const out = qaKos([s], [yt, wk, a, b]), kod = out.map((z) => z.code).sort();
-  assert.deepEqual(kod, ['CLAIM_SOURCE_CONFLICT', 'SOURCE_BLOCKED', 'SOURCE_STALE', 'SOURCE_UNDATED', 'SOURCE_WIKI']);
+  assert.deepEqual(kod, ['CLAIM_SOURCE_CONFLICT', 'SOURCE_BLOCKED', 'SOURCE_STALE', 'SOURCE_WIKI']);
   out.forEach((z) => { assert.equal(z.severity, ICERIK[z.code][0]); assert.equal(z.slide, 1); assert.ok(z.sid || z.cid); assert.equal(typeof z.why, 'string'); });
   assert.equal(out.find((z) => z.code === 'CLAIM_SOURCE_CONFLICT').cid, r.cid); assert.equal(out.find((z) => z.code === 'SOURCE_BLOCKED').sid, yt.sid);
   assert.deepEqual(qaKos([s], []), [], 'kayıt yoksa bulgu yok');
