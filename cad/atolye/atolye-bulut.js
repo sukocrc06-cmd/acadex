@@ -22,7 +22,7 @@ var zamanla = function (a, b, alan) { var o = Object.assign({}, nesne(a)); Objec
 /* anahtar anahtar birleştirme kuralları */
 var KURAL = {
   ders: function (a, b) { a = nesne(a); b = nesne(b); return { ok: maksAnah(a.ok, b.ok), izl: maksAnah(a.izl, b.izl), test: maksAnah(a.test, b.test) }; },
-  alis: maksAnah, juri: maksAnah, cadak: maksAnah, arac: maksAnah,
+  alis: maksAnah, juri: maksAnah, juriSert: maksAnah, cadak: maksAnah, arac: maksAnah,
   pratik: function (a, b) { var o = Object.assign({}, nesne(a)); Object.keys(nesne(b)).forEach(function (k) { var x = nesne(o[k]), y = nesne(b[k]); o[k] = { c: (y.c || '').length > (x.c || '').length ? y.c : x.c, p: Math.max(x.p || 0, y.p || 0) }; if (o[k].c == null) delete o[k].c; }); return o; },
   kamp: function (a, b) { return Math.max(+a || 0, +b || 0); },
   sira: function (a, b) { return Math.max(+a || 0, +b || 0); },

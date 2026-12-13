@@ -75,13 +75,25 @@ test('landing: Acadingo bağlantısı üst menü, yapışkan menü ve alt menüd
   assert.doesNotMatch(h, /Acadex English|>English<\/a>/, 'eski ad kalmadı');
 });
 
-/* 07.11.2026 Acadingo: tanıtım sahnesi "bir günün beş durağı" (css/acadingo-tanitim.css, js/acadingo-tanitim.js) */
-test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, beş durak ve panele giden buton', () => {
+/* 11.12.2026 Acadingo: tanıtım sahnesi "üç sınav, üç yol" (css/acadingo-tanitim.css, js/acadingo-tanitim.js).
+   07.11 "bir günün beş durağı" sahnesinin yerine: kavşak + YDS/IELTS/TOEFL × 4 panel, sonunda paket kartları.
+   YDS'de dinleme/konuşma/yazma yok: YDS kolu kendi soru türlerinden dört panel, aralıklar 80 soruyu kapsar. */
+test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, kavşak + üç sınav × dört panel ve panele giden buton', () => {
   const h = read('index.html'), i = h.indexOf('<section id="acadingo"'), m = h.indexOf('<section id="medlab"'), g = h.indexOf('<section id="gizlilik"');
   assert.ok(m > 0 && m < i && i < g, 'sıra: medlab < acadingo < gizlilik');
   const sec = h.slice(i, g);
-  assert.equal((sec.match(/<article class="acg-kart"/g) || []).length, 5);
-  ['07:40', '08:15', '10:00', '17:00', '21:40'].forEach(t => assert.ok(sec.includes('<b>' + t + '</b>'), t));
+  assert.equal((sec.match(/<article class="acg-kart"/g) || []).length, 13, 'kavşak + 3 × 4 panel');
+  assert.deepEqual((sec.match(/<span class="mono">(YDS|IELTS|TOEFL) · \d\/4/g) || []).map((x) => x.slice(19)), ['YDS · 1/4', 'YDS · 2/4', 'YDS · 3/4', 'YDS · 4/4', 'IELTS · 1/4', 'IELTS · 2/4', 'IELTS · 3/4', 'IELTS · 4/4', 'TOEFL · 1/4', 'TOEFL · 2/4', 'TOEFL · 3/4', 'TOEFL · 4/4']);
+  assert.equal((sec.match(/<g class="kol"/g) || []).length, 3);
+  assert.equal((sec.match(/<g class="durak">/g) || []).length, 12);
+  assert.ok(['<b>YDS</b>', '<b>IELTS</b>', '<b>TOEFL</b>'].every((x) => sec.includes(x)), 'sınav çipleri');
+  /* YDS rozetleri 80 soruyu tam kapsar; YDS kartlarında Listening/Speaking/Writing yok */
+  const yds = [...sec.matchAll(/<b class="acg-rozet">(\d+) soru<\/b>/g)].map((x) => +x[1]);
+  assert.equal(yds.reduce((s, x) => s + x, 0), 80);
+  const ydsKart = sec.split('<article class="acg-kart"').filter((x) => x.includes('<span class="mono">YDS ·')).join('');
+  assert.doesNotMatch(ydsKart, /Listening|Speaking|Writing/);
+  assert.equal((sec.match(/<article class="acg-pkt"/g) || []).length, 4, 'üç sınav + Genel İngilizce paket kartı');
+  assert.equal((sec.match(/data-fiyat="(yds|ielts|toefl|ingilizce)">çok yakında</g) || []).length, 4, 'fiyat yok, "çok yakında"');
   assert.match(sec, /<a class="acg-btn" href="ingilizce\/">Acadingo'yu aç/);
   assert.match(h, /<link rel="stylesheet" href="css\/acadingo-tanitim.css">/);
   assert.match(h, /<script src="js\/acadingo-tanitim.js"><\/script>/);
@@ -92,6 +104,7 @@ test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, beş durak ve pa
   const js = read('js/acadingo-tanitim.js');
   assert.match(js, /getPointAtLength/);
   assert.match(js, /Math\.floor\(p \* N\)/);
+  assert.match(js, /\.zemin \[data-kol=/, 'yol ölçüsü pathLength\'siz zeminden');
 });
 
 /* 08.11.2026 "Derdini seç": tanıtım sayfasındaki ekip notlarının yerine (css/acadex-dert.css, js/acadex-dert.js) */
@@ -710,9 +723,13 @@ test('hub: radar köşeleri üstten saat yönünde, puanla ölçekli', () => {
 });
 test('hub sayfası: sahne sırası, hub.js ing.js sonrası, şimdiki durak rota sahnesine bağlı', () => {
   const h = read('ingilizce/index.html'), c = read('ingilizce/assets/ing.css'), j = read('ingilizce/assets/hub.js');
-  const sira = ['<section class="kah">', 'id="ac" data-adim="6"', 'id="beceri"', 'id="rota"', 'id="hafta"'].map((x) => h.indexOf(x));
-  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'kapak → defter → radar → harita → şerit');
+  /* 11.12.2026: defter sahnesi (#ac) yerine sınav dosyası (#dosya); eski içerik "Genel İngilizce" altında */
+  const sira = ['<section class="kah">', 'id="dosya" data-adim="13"', 'id="genel"', 'id="beceri"', 'id="rota"', 'id="hafta"'].map((x) => h.indexOf(x));
+  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'kapak → dosya → genel → radar → harita → şerit');
   assert.ok(h.indexOf('assets/hub.js') > h.indexOf('assets/ing.js'));
+  assert.ok(h.indexOf('assets/dosya.js') > h.indexOf('assets/hub.js'), 'dosya.js ACX ve hub sonrası');
+  assert.match(j, /if \(!D \|\| !D\.getElementById \|\| !D\.getElementById\('radar'\)\) return;/, '#ac yokken radar/harita/şerit yine kurulur');
+  assert.match(j, /var el = D\.getElementById\('ac'\); if \(!el\) return;/);
   assert.match(h, /D\.getElementById\('rota'\)\.addEventListener\('adim'/, 'ilk .sahne artık defter sahnesi');
   assert.doesNotMatch(c, /\.ac-kapak \.on\b/, '.on sınıfı içindekiler li.on ile çakışır');
   assert.match(c, /\.ac-kitap\{--ac:clamp\(0,calc\(var\(--p,0\) \* 6\),1\)/);
@@ -720,6 +737,150 @@ test('hub sayfası: sahne sırası, hub.js ing.js sonrası, şimdiki durak rota 
   assert.match(read('ingilizce/assets/ing.js'), /var tk = el\.querySelector\('\.takvim'\); if \(tk\) tk\.innerHTML = hucre;/);
 });
 
+
+/* sınav dosyası (11.12.2026): hub'ın ilk sahnesi; 13 adım = kapak + 3 sınav × 4 bölüm, sınav seçimi + hedef puan */
+function dosyaYukle() { const ctx = { window: null, console, Math, Object, String, parseFloat, isFinite }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(read('ingilizce/assets/dosya.js'), ctx); return ctx.DOSYA; }
+test('dosya: üç sınav × dört bölüm, sınav sırasıyla; YDS 80 soruyu tam kapsar, dinleme/konuşma/yazma yok', () => {
+  const S = dosyaYukle();
+  assert.equal(S.N, 13);
+  assert.deepEqual(S.SINAV.map((s) => s.id).join(), 'yds,ielts,toefl');
+  S.SINAV.forEach((s) => assert.equal(s.bolum.length, 4, s.id));
+  const [y, i, t] = S.SINAV;
+  assert.equal(y.bolum.reduce((a, b) => a + b.w, 0), 80);
+  assert.ok(y.bolum.every((b) => !/Listening|Speaking|Writing/.test(b.ad)));
+  assert.equal(i.bolum.map((b) => b.ad).join(), 'Listening,Reading,Writing,Speaking', 'IELTS sırası');
+  assert.equal(t.bolum.map((b) => b.ad).join(), 'Reading,Listening,Writing,Speaking', 'TOEFL 2026 sırası');
+  const paneller = ['vocab', 'listening', 'reading', 'speaking', 'writing'];
+  S.SINAV.forEach((s) => s.bolum.forEach((b) => { assert.ok(paneller.includes(b.panel), b.ad); assert.ok(fs.existsSync(path.join(ROOT, 'ingilizce', b.panel + '.html'))); }));
+});
+test('dosya: adım → sınav/bölüm; hedef puan aralığa sıkışır ve sınavın adımına yuvarlanır', () => {
+  const S = dosyaYukle(), k = (a) => JSON.parse(JSON.stringify(S.konum(a)));
+  assert.deepEqual(k(0), { k: -1, j: -1 }); assert.deepEqual(k(1), { k: 0, j: 0 }); assert.deepEqual(k(4), { k: 0, j: 3 });
+  assert.deepEqual(k(5), { k: 1, j: 0 }); assert.deepEqual(k(12), { k: 2, j: 3 });
+  assert.equal(S.hedefTemiz('ielts', '7,3'), 7.5); assert.equal(S.hedefTemiz('ielts', 12), 9); assert.equal(S.hedefTemiz('toefl', 0), 1);
+  assert.equal(S.hedefTemiz('toefl', '4.2'), 4); assert.equal(S.hedefTemiz('yds', 71), 71.25); assert.equal(S.hedefTemiz('yds', -5), 0);
+  assert.equal(S.hedefTemiz('yds', ''), null); assert.equal(S.hedefTemiz('xyz', 5), null);
+  assert.equal(S.hedefYaz('ielts', 7), '7.0'); assert.equal(S.hedefYaz('yds', 71.25), '71,25');
+});
+test('dosya sayfası: üst menü ve kapak sınava götürür, seçici radyo grubu, genel paneller altta', () => {
+  const h = read('ingilizce/index.html'), c = read('ingilizce/assets/dosya.css'), j = read('ingilizce/assets/dosya.js');
+  assert.equal((h.match(/data-sinav-git="(yds|ielts|toefl)"/g) || []).length, 6, 'menü 3 + kapak sekmesi 3');
+  assert.match(h, /<div class="ds-sec" role="radiogroup"[^>]*data-ds-sec/);
+  assert.equal((h.match(/role="radio" aria-checked="false" data-s="(yds|ielts|toefl)"/g) || []).length, 3);
+  assert.match(h, /<input type="number"[^>]*data-ds-hedef disabled/);
+  assert.match(h, /<link rel="stylesheet" href="assets\/dosya.css">/);
+  const g = h.slice(h.indexOf('id="genel"'), h.indexOf('id="beceri"'));
+  ['vocab', 'listening', 'reading', 'speaking', 'writing'].forEach((p) => assert.match(g, new RegExp('<a class="gp" href="' + p + '\\.html"')));
+  assert.match(g, /id="simdi"/, 'şu an kartı genel bölümünde');
+  assert.match(c, /\.ds-sahne \.ac-kitap\{--ac:clamp\(0,calc\(var\(--p,0\) \* 13\),1\)\}/, 'kapak ilk adımda açılır');
+  assert.doesNotMatch(c, /(^|[^-\w])\.(on|ust)\b(?![-\w])\s*[{,]/m, 'çakışan çıplak sınıf yok');
+  assert.match(j, /ls\.yaz\('sinavHedef'/, 'seçim yalnız bu tarayıcıda');
+  assert.match(j, /boy = el\.offsetHeight - W\.innerHeight \* \.9/, 'ing.js sahne formülüyle aynı');
+});
+
+/* Acadingo paketleri (11.12.2026): YDS/IELTS/TOEFL/Genel İngilizce; e-postaya bağlı hesaba tanımlı, ödeme yok.
+   İş kararı: Acadingo paketleri "eski hesap / deneme" kuralına girmez; yalnız verilen açılır, yönetici hepsini görür. */
+function paketYukle() { const ctx = { window: null, console, Array, Object, String }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(read('ingilizce/assets/paket.js'), ctx); return ctx.ACX_PAKET; }
+test('acadingo paketleri: SQL kataloğu ile paket.js birebir (kod, ad, tür dil)', () => {
+  const sql = read('supabase/migrations/20261211_acadingo_paketleri.sql'), K = paketYukle();
+  const satir = [...sql.matchAll(/\('([a-z]+)',\s*'([^']+)',\s*'dil',\s*'\{\}',\s*'\{\}',\s*(\d+),\s*false\)/g)].map((m) => m[1] + ':' + m[2]);
+  assert.equal(satir.join(), K.PAKET.map((p) => p.code + ':' + p.ad).join());
+  assert.match(sql, /check \(kind in \('alan', 'eklenti', 'set', 'dil'\)\)/);
+});
+test('acadingo paketleri: SQL erişim kuralı; eski hesap/deneme dil paketini kendiliğinden almaz, yönetici hepsini görür', () => {
+  const sql = read('supabase/migrations/20261211_acadingo_paketleri.sql');
+  const f = sql.slice(sql.indexOf('create or replace function public.acadex_paketlerim()'), sql.indexOf('revoke all on function public.acadex_paketlerim()'));
+  assert.match(f, /if coalesce\(admin, false\) then\n    select [^;]+where c\.active and c\.kind <> 'set';/, 'yönetici: set hariç hepsi (dil dahil)');
+  assert.match(f, /where c\.active and c\.kind not in \('set', 'dil'\)/, 'eski/deneme: dil hariç');
+  assert.match(f, /where \(e->>'code'\) in \(select code from package_catalog where kind = 'dil' and active\)/, 'eski/deneme: verilen dil paketleri eklenir');
+  assert.match(f, /'kaynak', 'eski'/); assert.match(f, /'kaynak', 'deneme'/); assert.match(f, /'kaynak', 'paket'/); assert.match(f, /'kaynak', 'misafir'/);
+  assert.match(sql, /grant execute on function public\.acadex_paketlerim\(\) to authenticated;/);
+});
+test('acadingo paketleri: sahip olunanlar ve açılış sınavı', () => {
+  const K = paketYukle(), s = (d) => { const r = K.sahip(d); return r == null ? null : r.join(); };
+  assert.equal(s(null), null); assert.equal(s({ paketler: [] }), '');
+  assert.equal(s({ paketler: [{ code: 'tip' }, { code: 'ielts' }, { code: 'ingilizce' }] }), 'ielts,ingilizce', 'alan paketleri sayılmaz, sıra katalog sırası');
+  assert.equal(K.acilisSinavi(['ielts'], null), 'ielts');
+  assert.equal(K.acilisSinavi(['ielts', 'ingilizce'], null), 'ielts', 'Genel İngilizce sınav değil');
+  assert.equal(K.acilisSinavi(['ielts', 'toefl'], null), null, 'iki sınav: kullanıcı seçer');
+  assert.equal(K.acilisSinavi(['ielts', 'toefl'], 'toefl'), null, 'seçim zaten sahip olunan sınavda');
+  assert.equal(K.acilisSinavi(['ielts'], 'yds'), 'ielts', 'sahip olmadığı sınav seçiliyse paketine döner');
+  assert.equal(K.acilisSinavi(null, null), null);
+});
+test('acadingo paketleri: hub\'da en üstte, paket.js dosya.js\'ten sonra; ana sayfada Genel İngilizce kartı', () => {
+  const h = read('ingilizce/index.html');
+  assert.ok(h.indexOf('<section class="pk-bant" id="paketler"') > 0 && h.indexOf('<section class="pk-bant" id="paketler"') < h.indexOf('<section class="kah">'));
+  assert.ok(h.indexOf('assets/paket.js') > h.indexOf('assets/dosya.js'));
+  assert.match(h, /data-pk-kim/, 'hangi hesaba bakıldığı görünür');
+  const j = read('ingilizce/assets/paket.js');
+  assert.match(j, /sb\.rpc\('acadex_paketlerim'\)/); assert.doesNotMatch(j, /TL|₺|\d+ ?TL/, 'fiyat yok');
+  assert.match(read('index.html'), /<h4>Genel İngilizce<\/h4>/);
+});
+
+/* IELTS paneli (11.12.2026): ingilizce/ielts.html yalnız IELTS paketi tanımlı hesaba açılır (assets/paket-kapi.js).
+   Kapalı başlar, kapalı kalır: paket yoksa, RPC hata verirse ya da istemci yoksa içerik görünmez. */
+function paketKapisi(durum) {   /* durum: 'var' | 'yok' | 'hata' | 'istemciyok' */
+  const sinif = new Set(['pkapi']), eklenen = [];
+  const el = () => { const e = { id: '', innerHTML: '', setAttribute() {}, remove() { e.silindi = true; }, querySelector: () => ({ textContent: '', focus() {} }) }; return e; };
+  const H = { classList: { add: (c) => sinif.add(c), remove: (c) => sinif.delete(c), contains: (c) => sinif.has(c) }, getAttribute: (a) => (a === 'data-paket' ? 'ielts' : null) };
+  const D = { documentElement: H, readyState: 'complete', body: { appendChild: (e) => eklenen.push(e) }, createElement: el, addEventListener() {}, dispatchEvent() {} };
+  const ctx = { document: D, Event: class { constructor(t) { this.type = t; } }, console };
+  ctx.window = { addEventListener() {} };
+  if (durum !== 'istemciyok') ctx.supabaseClient = {
+    auth: { getSession: async () => ({ data: { session: { user: { id: 'u', email: 'suko.crc06@gmail.com' } } } }), onAuthStateChange() {} },
+    rpc: async () => (durum === 'hata' ? { error: { message: 'x' } } : { data: { paketler: durum === 'var' ? [{ code: 'tip' }, { code: 'ielts' }] : [{ code: 'tip' }, { code: 'toefl' }] } })
+  };
+  vm.createContext(ctx); vm.runInContext(read('ingilizce/assets/paket-kapi.js'), ctx);
+  return new Promise((r) => setTimeout(() => r({ kilitli: sinif.has('pkapi'), kart: eklenen.map((e) => e.innerHTML).join('') }), 20));
+}
+test('IELTS paneli kapısı: paketi olan açılır; paketi yok / RPC hatası / istemci yok → kilitli kalır', async () => {
+  let r = await paketKapisi('var'); assert.ok(!r.kilitli, 'IELTS paketi var');
+  r = await paketKapisi('yok'); assert.ok(r.kilitli, 'TOEFL var ama IELTS yok'); assert.match(r.kart, /href="index\.html#paketler"/);
+  r = await paketKapisi('hata'); assert.ok(r.kilitli, 'RPC hatası açık kapı değil');
+  r = await paketKapisi('istemciyok'); assert.ok(r.kilitli, 'Supabase yoksa açık kapı yok');
+});
+test('IELTS paneli sayfası: iki kapı (beta + paket), sıra, noindex, kayıt yok; içerik sayfada değil (tests/ielts.js)', () => {
+  const h = read('ingilizce/ielts.html'), j = read('ingilizce/assets/paket-kapi.js');
+  assert.match(h, /^<!doctype html>\n<html lang="tr" class="kapi pkapi" data-paket="ielts">/);
+  assert.match(h, /<meta name="robots" content="noindex">/);
+  assert.match(h, /html\.pkapi body>\*:not\(#pkilit\):not\(#kilit\)\{visibility:hidden\}/);
+  const sira = ['supabase-js@2/dist/umd/supabase.min.js', '../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js', 'assets/hoca.js', 'assets/sinav.js', 'assets/ie-cekirdek.js', 'assets/ie-grafik.js', 'assets/ie-yol.js', 'assets/ie-tani.js', 'assets/ie-reading.js', 'assets/ie-task1.js', 'assets/ie-listening.js', 'assets/ie-task2.js', 'assets/ie-speaking.js', 'assets/ie-deneme.js', 'assets/ie-kelime.js', 'assets/ie-karne.js'].map((x) => h.indexOf('src="' + (x.startsWith('supabase') ? 'https://cdn.jsdelivr.net/npm/@supabase/' : '') + x + '"'));
+  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
+  assert.doesNotMatch(h, /register\.html|Ücretsiz başla/);
+  assert.match(h, /<main id="ie" aria-live="polite"><\/main>/, 'panel içeriği betiklerden, metin sayfada yok');
+  assert.equal((j.match(/H\.classList\.remove\('pkapi'\)/g) || []).length, 1, 'kilit tek yerde kalkar');
+  assert.match(j, /if \(sahipMi\(r\.data, KOD\)\) ac\(\);/);
+  /* hub: dosyadaki IELTS sayfaları panele götürür, paket yoksa kilitli; şeritteki IELTS kartı panele gider */
+  const d = read('ingilizce/assets/dosya.js'), p = read('ingilizce/assets/paket.js');
+  assert.match(d, /yol: 'ielts\.html'/); assert.match(d, /data-pk-gerek="' \+ s\.id \+ '"/);
+  assert.match(p, /yol: 'ielts\.html' \}/); assert.match(p, /a\.classList\.toggle\('pk-kilitli', kilit\)/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'ingilizce/ielts.html')));
+});
+
+/* Yönetim › Paketler (11.12.2026): e-posta yaz, paket ver/geri al; liste yalnız yöneticiye (acadex_paket_liste) */
+test('yönetim paneli: Paketler menüde, admin-paket.js admin-app.js\'ten sonra, doğru RPC\'ler', () => {
+  const a = read('js/admin-app.js'), h = read('admin.html'), j = read('js/admin-paket.js'), sql = read('supabase/migrations/20261211_acadingo_paketleri.sql');
+  assert.match(a, /\{ k: 'paketler', t: 'Paketler' \}/); assert.match(a, /var TITLES = \{ paketler: 'Paketler',/); assert.match(a, /\n    paketler: '<path/);
+  assert.ok(h.indexOf('js/admin-paket.js') > h.indexOf('js/admin-app.js'));
+  assert.match(j, /A\.VIEWS\.paketler = async function/);
+  assert.match(j, /sb\.rpc\('acadex_paket_ver', \{ p_email: mail, p_code: kod, p_gun: gun \? \+gun : null \}\)/);
+  assert.match(j, /sb\.rpc\('acadex_paket_al', \{ p_email: mail, p_code: kod \}\)/);
+  assert.match(j, /sb\.rpc\('acadex_paket_liste'\)/);
+  const f = sql.slice(sql.indexOf('create or replace function public.acadex_paket_liste()'), sql.indexOf('grant execute on function public.acadex_paket_liste()'));
+  assert.match(f, /if not exists \(select 1 from profiles pr where pr\.id = auth\.uid\(\) and pr\.is_admin\) then raise exception 'yetki yok'/, 'liste yalnız yöneticiye');
+});
+test('yönetim paneli: paket yardımcıları (süre, süzgeç, e-posta, hata metni)', () => {
+  const ctx = { window: { AXADM: { X: String, NF: String, $: () => null, sb: {}, toast() {}, errMsg: (e) => 'E:' + (e && e.message), VIEWS: {} } }, Date, String, console };
+  vm.createContext(ctx); vm.runInContext(read('js/admin-paket.js'), ctx);
+  const T = ctx.window.AXPAKET_ADMIN_TEST, simdi = new Date('2026-12-11T12:00:00Z').getTime();
+  assert.equal(T.bitisDurum(null, simdi), 'suresiz'); assert.equal(T.bitisDurum('2026-12-01', simdi), 'bitti'); assert.equal(T.bitisDurum('2027-01-01', simdi), 'aktif');
+  const L = [{ eposta: 'suko.crc06@gmail.com', ad: 'Suko', kod: 'ielts' }, { eposta: 'b@x.com', ad: 'Bora', kod: 'toefl' }];
+  assert.equal(T.suz(L, 'SUKO', '').length, 1); assert.equal(T.suz(L, '', 'toefl')[0].eposta, 'b@x.com'); assert.equal(T.suz(L, 'bora', 'ielts').length, 0);
+  assert.ok(T.epostaGecerli(' suko.crc06@gmail.com ')); assert.ok(!T.epostaGecerli('suko')); assert.ok(!T.epostaGecerli('a@b'));
+  assert.match(T.hataAd({ message: 'kullanıcı yok: x@y.com' }), /hesabı yok/); assert.equal(T.hataAd({ message: 'baska' }), 'E:baska');
+  assert.equal(T.kaynakAd('yonetici'), 'yönetici verdi');
+  assert.equal(typeof ctx.window.AXADM.VIEWS.paketler, 'function');
+});
 
 /* dinleme stüdyosu (07.11.2026): banka, hizalama, kulak haritası, günün bölümü, havuz doğrulaması */
 function dinleYukle() {

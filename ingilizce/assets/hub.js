@@ -78,7 +78,7 @@
   }
 
   W.HUB = { BECERI: BECERI, beceriler: beceriler, agac: agac, rozet: rozet, radarNokta: radarNokta, gunAnahtar: gunAnahtar };
-  if (!D || !D.getElementById || !D.getElementById('ac')) return;
+  if (!D || !D.getElementById || !D.getElementById('radar')) return;   /* 11.12.2026: defter sahnesi (#ac) yerini sınav dosyasına (assets/dosya.js) bıraktı; radar, harita, şerit kalır */
 
   /* ====================================================================== ekran */
   var A = W.ACX, esc = A.esc, sakin = A.sakin;
@@ -107,7 +107,8 @@
       '<footer><span class="rz rz-' + (r === 'gelişiyor' ? 'gelisiyor' : r) + '" title="rozet"><b>' + r + '</b><small>' + n + '/5</small></span><span class="puan"><b>' + s.puan + '</b><small>beceri puanı</small></span><a class="btn sm ana" href="' + b.id + '.html" style="background:' + b.t + ';color:' + (b.id === 'vocab' ? 'var(--ink)' : '#fff') + '">Aç →</a></footer></article>';
   }
   function acKur() {
-    var el = D.getElementById('ac'), sol = el.querySelector('.ac-ici'), sag = el.querySelector('.ac-sag');
+    var el = D.getElementById('ac'); if (!el) return;
+    var sol = el.querySelector('.ac-ici'), sag = el.querySelector('.ac-sag');
     sol.innerHTML = BECERI.map(function (b, i) { return '<li style="--t:' + b.t + '" data-i="' + i + '"><button type="button"><b>' + b.ad + '</b><span>' + S[b.id].puan + '</span><i style="--d:' + S[b.id].puan / 100 + '"></i></button></li>'; }).join('');
     sag.innerHTML = BECERI.map(sayfaHtml).join('');
     var ciz = function (a) {
