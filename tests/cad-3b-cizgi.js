@@ -77,6 +77,16 @@ else {
       var son = CAD.uc3b.yuruYol(s.B.carp, b[0], b[1], b[0], b[1] - 40); R.dur = son[1] > b[1] - 40 + 1;`);
     assert.equal(r.ic, true); assert.equal(r.dur, true);
   });
+  ta('B6 maket gezinmesi: oklar kaydırır, +/− yakınlaştırır; çift tık oraya iner (içeride gez); içeride çift tık oraya yürür; M ve düğme konumu taşır', async () => {
+    const r = await kos(`var C = CAD; CAPP.belgeAc(dxfYap({})); await bekle(700); var a = C.uc3b.ac(); await bekle(1800); var d0 = a.durum();
+      var tus = function (k, ms) { dispatchEvent(new KeyboardEvent('keydown', { key: k })); return bekle(ms).then(function () { dispatchEvent(new KeyboardEvent('keyup', { key: k })); }); };
+      await tus('ArrowUp', 500); await tus('-', 300); var d1 = a.durum(); R.kay = Math.hypot(d1.kam.tx - d0.kam.tx, d1.kam.tz - d0.kam.tz) > .5; R.uzak = d1.kam.dist > d0.kam.dist;
+      var tv = a.kok.querySelector('canvas'), rc = tv.getBoundingClientRect(); tv.dispatchEvent(new MouseEvent('dblclick', { clientX: rc.left + rc.width / 2, clientY: rc.top + rc.height / 2, bubbles: true })); await bekle(100);
+      var d2 = a.durum(); R.indi = d2.mod === 'yuru' && Math.hypot(d2.yuru.x - d1.kam.tx, d2.yuru.z - d1.kam.tz) < 6;
+      tv.dispatchEvent(new MouseEvent('dblclick', { clientX: rc.left + rc.width / 2, clientY: rc.top + rc.height * .85, bubbles: true })); await bekle(1200); var d3 = a.durum(); R.yurudu = Math.hypot(d3.yuru.x - d2.yuru.x, d3.yuru.z - d2.yuru.z) > .3;
+      await tus('m', 50); var d4 = a.durum(); R.maket = d4.mod === 'maket' && Math.abs(d4.kam.tx - d3.yuru.x) < .01; a.kapat();`);
+    assert.deepEqual([r.kay, r.uzak, r.indi, r.yurudu, r.maket], [true, true, true, true, true]);
+  });
   ta('B5 hız: 60 paftalık (4 bin nesne) çizim 2,5 sn altında kurulur', async () => {
     const r = await kos(`var C = CAD, d = dxfYap({}); for (var i = 1; i < 60; i++) { var e = dxfYap({ ofs: [(i % 8) * 25000, Math.floor(i / 8) * 20000] }); e.v.forEach(function (v) { v.id = null; C.ekle(d, v); }); }
       var t0 = performance.now(), s = C.uc3b.insaCizgi(d, {}); R.ms = performance.now() - t0; R.duvar = s.duvar;`);

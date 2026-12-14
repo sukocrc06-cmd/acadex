@@ -272,7 +272,7 @@ var olcekKestir = function (S, T, beyan) {
   S.forEach(function (s) { if (!s.u || D_.length > 6000) return; var en = Infinity;
     adaylar(T, s).forEach(function (c) { if (c === s) return; var g = gore(s, c), dz = g.o - s.o; if (dz <= 1e-9 || dz >= en) return; var ov = Math.min(s.t1, g.t1) - Math.max(s.t0, g.t0); if (ov > Math.min(s.L, c.L) * .5) en = dz; });
     if (isFinite(en)) D_.push(en); });
-  var aday = [beyan, .001, .01, .0254, 1].filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i; }), en = null;
+  var aday = [beyan, .001, .01, 1].filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i; }), en = null;
   aday.forEach(function (k) { var n = D_.filter(function (x) { return x * k >= .08 && x * k <= .45; }).length; if (!en || n > en.n * 1.25 || (k === beyan && n >= en.n * .8)) en = { k: k, n: n }; });
   return { k: en && en.n >= 3 ? en.k : beyan, ornek: D_.length, eslesen: en ? en.n : 0 };
 };
@@ -570,9 +570,13 @@ var uc3bAc = function (d) {
   };
   /* ---- denetimler ---- */
   var modYaz = function (m) {
+    if (sahne && m === 'yuru' && DURUM.mod === 'maket' && !modYaz.ilk) { /* maketin baktığı yere in, aynı yöne bak */
+      var q1 = carp(kam.tx, kam.tz); q1 = carp(q1[0], q1[1]); yuru.x = q1[0]; yuru.z = q1[1]; yuru.yaw = kam.yaw; yuru.pitch = 0; yHedef = null; }
+    if (sahne && m === 'maket' && DURUM.mod === 'yuru' && !modYaz.ilk) { kam.tx = yuru.x; kam.tz = yuru.z; kam.yaw = yuru.yaw; kam.dist = Math.min(kam.dist, 30); kam.pitch = Math.max(kam.pitch, .7); hedef = null; }
+    modYaz.ilk = false;
     DURUM.mod = m; $$('[data-c3-mod]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-c3-mod') === m)); });
     kok.classList.toggle('yuru', m === 'yuru');
-    $('[data-c3-ip]').textContent = m === 'yuru' ? 'WASD / oklar: yürü · Shift: koş · sürükle: etrafına bak · telefonda soldaki joystick' : 'Sürükle: döndür · sağ tık ya da Shift+sürükle: kaydır · tekerlek / iki parmak: yakınlaş';
+    $('[data-c3-ip]').textContent = m === 'yuru' ? 'WASD / oklar: yürü · Shift: koş · sürükle: etrafına bak · çift tık: oraya yürü · M: maket · telefonda soldaki joystick' : 'Oklar / WASD: kaydır · Q/E: döndür · +/−: yakınlaş · sürükle: döndür · çift tık: oraya in ve içeride gez · M';
     if (m === 'yuru' && !DURUM._tavanElle) { $('[data-c3-tavan]').checked = true; DURUM.tavan = true; }
     if (m === 'maket' && !DURUM._tavanElle) { $('[data-c3-tavan]').checked = false; DURUM.tavan = false; }
     kirli = true; tuval.focus({ preventScroll: true });
@@ -619,6 +623,21 @@ var uc3bAc = function (d) {
     else { kam.yaw -= dx * .006; kam.pitch = Math.max(.05, Math.min(1.5, kam.pitch + dy * .005)); }
     kirli = true;
   });
+  /* çift tık: maketten tıklanan yere in; içeridesen oraya yürü */
+  var zeminNoktasi = function (cx, cy) {
+    var r = tuval.getBoundingClientRect(), x = (cx - r.left) / r.width * 2 - 1, y = 1 - (cy - r.top) / r.height * 2, asp = r.width / Math.max(1, r.height), goz, f, fov;
+    if (DURUM.mod === 'yuru') { goz = [yuru.x, 1.6, yuru.z]; f = [-Math.sin(yuru.yaw) * Math.cos(yuru.pitch), Math.sin(yuru.pitch), -Math.cos(yuru.yaw) * Math.cos(yuru.pitch)]; fov = 1.15; }
+    else { goz = [kam.tx + Math.sin(kam.yaw) * Math.cos(kam.pitch) * kam.dist, kam.ty + Math.sin(kam.pitch) * kam.dist, kam.tz + Math.cos(kam.yaw) * Math.cos(kam.pitch) * kam.dist]; var l = Math.hypot(kam.tx - goz[0], kam.ty - goz[1], kam.tz - goz[2]); f = [(kam.tx - goz[0]) / l, (kam.ty - goz[1]) / l, (kam.tz - goz[2]) / l]; fov = .8; }
+    var rr = [-f[2], 0, f[0]], rl = Math.hypot(rr[0], rr[2]) || 1; rr = [rr[0] / rl, 0, rr[2] / rl];
+    var up = [rr[1] * f[2] - rr[2] * f[1], rr[2] * f[0] - rr[0] * f[2], rr[0] * f[1] - rr[1] * f[0]], th = Math.tan(fov / 2);
+    var dv = [0, 1, 2].map(function (i) { return f[i] + rr[i] * x * th * asp + up[i] * y * th; });
+    if (dv[1] >= -1e-4) return null; var t = -goz[1] / dv[1]; return [goz[0] + dv[0] * t, goz[2] + dv[2] * t];
+  };
+  tuval.addEventListener('dblclick', function (e) {
+    var p = zeminNoktasi(e.clientX, e.clientY); if (!p) return; e.preventDefault();
+    if (DURUM.mod === 'yuru') { yHedef = p; kirli = true; return; }
+    var q = carp(p[0], p[1]); q = carp(q[0], q[1]); kam.tx = q[0]; kam.tz = q[1]; modYaz.ilk = false; modYaz('yuru');
+  });
   var birak = function (e) { if (joy && e.pointerId === joy.id) { joyBit(); return; } delete dok[e.pointerId]; if (!Object.keys(dok).length) surukle = null; };
   tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
   tuval.addEventListener('wheel', function (e) { e.preventDefault(); if (DURUM.mod === 'maket') { kam.dist = Math.max(2, Math.min(400, kam.dist * Math.exp(e.deltaY * .0012))); kirli = true; } }, { passive: false });
@@ -631,14 +650,32 @@ var uc3bAc = function (d) {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); kap(); return; }
     e.stopPropagation();   /* açıkken CAD kısayolları ve komut satırı tuş almaz (varsayılan davranış: Tab, kaydırıcı okları sürer) */
     if (/^(INPUT|SELECT|TEXTAREA)$/.test((e.target || {}).tagName)) return;
-    var k = e.key.toLowerCase(); if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', 'q', 'e'].indexOf(k) >= 0) { tusa[k] = true; if (k.indexOf('arrow') === 0 || k === ' ') e.preventDefault(); kirli = true; }
+    var k = e.key.toLowerCase();
+    if (k === 'm' && !e.repeat) { modYaz(DURUM.mod === 'yuru' ? 'maket' : 'yuru'); return; }
+    if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', 'q', 'e', '+', '=', '-', 'pageup', 'pagedown'].indexOf(k) >= 0) { yHedef = null; tusa[k] = true; if (k.indexOf('arrow') === 0 || k === ' ') e.preventDefault(); kirli = true; }
   };
   var tusB = function (e) { e.stopPropagation(); tusa[e.key.toLowerCase()] = false; };
   W.addEventListener('keydown', tus, true); W.addEventListener('keyup', tusB, true);
   var carp = function (x, z) { return carpis(sahne ? sahne.B.carp : [], x, z); };
   var son = 0;
+  var yHedef = null;
   var adim = function (dt) {
-    if (DURUM.mod !== 'yuru') return false;
+    if (DURUM.mod !== 'yuru') {
+      /* maket: oklar/WASD kaydırır (bakılan yöne göre), Q/E döndürür, +/− yakınlaştırır */
+      var il = (tusa.w || tusa.arrowup ? 1 : 0) - (tusa.s || tusa.arrowdown ? 1 : 0), ya = (tusa.d || tusa.arrowright ? 1 : 0) - (tusa.a || tusa.arrowleft ? 1 : 0), dn = (tusa.q ? 1 : 0) - (tusa.e ? 1 : 0), zm = (tusa['+'] || tusa['='] || tusa.pageup ? 1 : 0) - (tusa['-'] || tusa.pagedown ? 1 : 0);
+      if (!il && !ya && !dn && !zm) return false;
+      var hz = kam.dist * (tusa.shift ? 2.4 : .8) * dt, sy = Math.sin(kam.yaw), cy = Math.cos(kam.yaw);
+      kam.tx += (-sy * il + cy * ya) * hz; kam.tz += (-cy * il - sy * ya) * hz; kam.yaw += dn * dt * 1.4;
+      if (zm) kam.dist = Math.max(2, Math.min(400, kam.dist * Math.exp(-zm * dt * 1.6)));
+      hedef = null; return true;
+    }
+    if (yHedef) { /* çift tıklanan yere yürü (duvardan geçmeden; takılırsa durur) */
+      var hx = yHedef[0] - yuru.x, hz2 = yHedef[1] - yuru.z, L = Math.hypot(hx, hz2), st = Math.min(L, 4.5 * dt);
+      if (L < .05) { yHedef = null; return true; }
+      var q0 = yuruYol(sahne ? sahne.B.carp : [], yuru.x, yuru.z, yuru.x + hx / L * st, yuru.z + hz2 / L * st);
+      if (Math.hypot(q0[0] - yuru.x, q0[1] - yuru.z) < st * .2) yHedef = null;
+      yuru.x = q0[0]; yuru.z = q0[1]; var hy = Math.atan2(-hx, -hz2), dy = Math.atan2(Math.sin(hy - yuru.yaw), Math.cos(hy - yuru.yaw)); yuru.yaw += dy * Math.min(1, dt * 6); return true;
+    }
     var ileri = (tusa.w || tusa.arrowup ? 1 : 0) - (tusa.s || tusa.arrowdown ? 1 : 0), yan = (tusa.d ? 1 : 0) - (tusa.a ? 1 : 0), don = (tusa.arrowleft || tusa.q ? 1 : 0) - (tusa.arrowright || tusa.e ? 1 : 0);
     if (joy) { ileri = -joy.dy; yan = joy.dx; }
     if (!ileri && !yan && !don) return false;
@@ -690,7 +727,7 @@ var uc3bAc = function (d) {
   };
   var boyut = function () { kirli = true; };
   W.addEventListener('resize', boyut);
-  kur(); modYaz(DURUM.mod === 'yuru' ? 'yuru' : 'maket'); gunYaz(); kesYaz();
+  kur(); modYaz.ilk = true; modYaz(DURUM.mod === 'yuru' ? 'yuru' : 'maket'); gunYaz(); kesYaz();
   if (!RM()) { hedef = { yaw: kam.yaw, pitch: kam.pitch, dist: kam.dist }; kam.yaw -= .9; kam.dist *= 1.5; }
   raf = requestAnimationFrame(dongu);
   setTimeout(function () { tuval.focus({ preventScroll: true }); }, 30);
