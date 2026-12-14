@@ -18,7 +18,7 @@ const SON = '  if (me()) boot();\n\n  })();';
 const KANCA = "  window.__X = { ic: function (src) { return eval(src); } };\n";
 const degis = (src, a, b) => { assert.equal(src.split(a).length, 2, 'mutasyon tek yerde: ' + a.slice(0, 70)); return src.split(a).join(b); };
 const fs = require('fs'), zlib = require('zlib'), { pathToFileURL } = require('url');
-const BUNDLE = [process.env.PPTXGEN_BUNDLE].filter(Boolean).find((p) => fs.existsSync(p)) || null;
+const BUNDLE = [process.env.PPTXGEN_BUNDLE, require('path').join(__dirname, '..', 'node_modules/pptxgenjs/dist/pptxgen.bundle.js')].filter(Boolean).find((p) => fs.existsSync(p)) || null;      /* v1.0 P02: devDependency pptxgenjs 3.12.0 (CDN ile aynı sürüm) */
 const kos = (kaynak, govde, pptx) => { const Z = duzenek({ ink: kaynak.replace(SON, KANCA + SON) }); let h = Z.sayfa('ok', 1, 0, `await sakin(); var X = window.__X; ${govde}`);
   if (pptx && BUNDLE) h = h.replace('<pre id="diag"></pre>', () => '<script src="' + pathToFileURL(BUNDLE).href + '"></script>\n<pre id="diag"></pre>');      /* #95-R4: gerçek PPTX */
   return Z.kos('r2.html', 'r2' + Math.random().toString(36).slice(2, 7), h, ['--virtual-time-budget=120000']).then((r) => { assert.ok(!r.hata, r.hata); return r.o; }).finally(() => Z.temizle()); };

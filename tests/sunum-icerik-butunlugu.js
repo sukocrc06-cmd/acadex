@@ -281,15 +281,15 @@ test('C3 kurgusal kaynakça notu ve gerçek kaynakça sözleşmesi', () => {
 
 /* ========== D. talimat ========== */
 test('D1 (10) 200–1000 harflik talimat kesilmez; sayaç ve sınır iki yanda 1000', () => {
-  const t = (FX.C.asil + ' ').repeat(3).slice(0, 1000).trim();
-  assert.ok(t.length > 900 && t.length <= 1000);
+  const t = (FX.C.asil + ' ').repeat(12).slice(0, 2400).trim();
+  assert.ok(t.length > 1100 && t.length <= 2500);  /* #A1: epi istemi 1111 harf 1000'de kesiliyordu */
   assert.equal(UR.urNot(t), t);
-  assert.equal(UR.UR_NOT_MAX, 1000);
+  assert.equal(UR.UR_NOT_MAX, 2500);
   [FX.A.asil, FX.B.asil, FX.C.asil].forEach((a) => { assert.ok(a.length > 300); assert.equal(UR.urNot(a), a.replace(/\s+/g, ' ').trim()); });
-  const F = loadFromSource(SRV_PATH, ['UR_TALIMAT_MAX', 'urTalimat']);
-  assert.equal(F.UR_TALIMAT_MAX, 1000); assert.equal(F.urTalimat(t), t);
-  assert.ok(/maxlength="1000"[^>]*data-pl-not|data-pl-not[^>]*maxlength="1000"/.test(html));
-  assert.ok(/data-pl-not-say=""[^>]*>0 \/ 1000</.test(html));
+  const F = loadFromSource(SRV_PATH, ['UR_TALIMAT_MAX', 'urTalimatTam', 'urTalimat']);
+  assert.equal(F.UR_TALIMAT_MAX, 2500); assert.equal(F.urTalimat(t), t);
+  assert.ok(/maxlength="2500"[^>]*data-pl-not|data-pl-not[^>]*maxlength="2500"/.test(html));
+  assert.ok(/data-pl-not-say=""[^>]*>0 \/ 2500</.test(html));
   assert.equal(UR.urNot(''), '', 'boş not eski davranış');
 });
 

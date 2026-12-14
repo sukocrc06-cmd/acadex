@@ -44,7 +44,7 @@ const kos = async (govde, o) => {
       const gorev = /SOURCES:/.test(us) ? 'yazim' : /strict fact checker/i.test(sys) ? 'anlam' : /presenter notes/i.test(sys) ? 'not' : /web research/i.test(sys) ? 'arama' : 'diger';
       iz.push({ p: 'gemini', gorev, sys, us, gc: g.generationConfig, url });
       if (gorev === 'yazim') return o.yazimHata ? hataY(o.yazimHata) : gm(o.yazim, o.tok);
-      if (gorev === 'arama') return gm(JSON.stringify({ queries: ['q1', 'q2'], en: '' }));
+      if (gorev === 'arama') return gm(o.arama ? (typeof o.arama === 'string' ? o.arama : JSON.stringify(o.arama)) : JSON.stringify({ queries: ['q1', 'q2'], en: '' }));      /* v1.0 kapanış: o.arama = TAKLİT planlama yanıtı (req alanı) */
       if (gorev === 'anlam' && o.anlam && o.anlam.metin) return gm(o.anlam.metin);      /* kayıtlı GERÇEK anlam denetimi yanıtı */
       if (gorev === 'anlam' && o.anlam === 'yok') return hataY(503);
       if (gorev === 'anlam' && typeof o.anlam === 'function') return gm(JSON.stringify({ r: o.anlam(JSON.parse(us)) }));      /* #96-P0: karar işlevi (TAKLİT) */
@@ -57,7 +57,7 @@ const kos = async (govde, o) => {
     return hataY(404);
   };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
-  new Function('createClient', 'Deno', 'fetch', 'TEST_KAYNAK', o.srv || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok' } }, error: null }) }, from: (t) => (t === 'document_chunks' && o.parca ? zincirV(o.parca.map((x, i) => ({ chunk_index: i, text: x }))) : zincir()), rpc: () => zincir() }), Deno, f, o.kaynaklar && o.kaynaklar.length ? o.kaynaklar : null);
+  new Function('createClient', 'Deno', 'fetch', 'TEST_KAYNAK', o.srv || SRV)(() => ({ auth: { getUser: async () => ({ data: { user: { id: 'u-ok' } }, error: null }) }, from: (t) => (t === 'document_chunks' && o.parca ? zincirV(o.parca.map((x, i) => ({ chunk_index: i, text: x, ...(o.sayfa ? { page_start: o.sayfa[i] ? o.sayfa[i][0] : null, page_end: o.sayfa[i] ? o.sayfa[i][1] : null } : {}) }))) : zincir()), rpc: () => zincir() }), Deno, f, o.kaynaklar && o.kaynaklar.length ? o.kaynaklar : null);
   const lg = console.log, w = console.warn, e = console.error, log = []; console.log = console.error = console.warn = (...x) => log.push(x.join(' '));
   try { const x = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ok' },
       body: JSON.stringify(Object.assign({ action: 'research', slideCount: 12, contentCount: 8, tone: 'academic', language: 'en', meaningCheck: true, expandNotes: true }, govde || {})) }));
@@ -193,7 +193,7 @@ test('C5 anlam denetimi en kötü uçta (taklit: hepsi "unsupported"): hesap tab
 });
 
 test('M1 mutasyon (önce/sonra): kurgusal sayı sözleşmesi kaldırılırsa gerçek hat hesap alt yazısını "doğrulanmadı" diye işaretler ve kurgusal cümleleri kaynak iddiası diye denetime yollar', async () => {
-  const m = degis(degis(SRV, '+ (b96S ? " " + b96S.sayiMetin : "")', ''), 'const hvMi = (s, t) => !!(s && s._hv)', 'const hvMi = (s, t) => false && !!(s && s._hv)');
+  const m = degis(degis(SRV, 'const knownIdxHv = b96S && b96S.sayiMetin ? new Set([...knownIdx, ...buildNumIndex(b96S.sayiMetin)]) : knownIdx;', 'const knownIdxHv = knownIdx;'),      /* v1.0 P02 A5: hesap sayıları artık yalnız hesap asetatının dizininde (knownIdxHv) */ 'const hvMi = (s, t) => !!(s && s._hv)', 'const hvMi = (s, t) => false && !!(s && s._hv)');
   const o = OYNAT[3], k = FX.konu[o.konu], r = await kos(istek(o.konu, true), { kaynaklar: kaynak(k.sources), yazim: o.yanit(), anlam: 'ok', env: BP, srv: m }); assert.equal(r.status, 200);
   const uy = r.j.slides.reduce((n, x) => n + (x.warn || []).length, 0), P = JSON.parse(r.iz.find((q) => q.gorev === 'anlam').us);
   assert.ok(uy >= 1, 'sözleşmesiz: kurgusal alt yazı uyarı alır (' + uy + ')'); assert.ok(P.some((p) => /Hypothetical example|Also computed/i.test(p.claim)), 'sözleşmesiz: kurgusal cümle denetime gider');
@@ -214,8 +214,8 @@ test('R1-1 gerçek yanıtta calc YOK: kullanıcının verdiği girdiler modelin 
 });
 test('R1-2 türetilmiş toplam ve uydurma sınırı: current ratio, verilen kalemlerin toplamı VARSAYIM etiketiyle türetilerek hesaplanır (2); formülü işlenemeyen ya da kaynakta tanımı eksik ölçüler eksik kalır', async () => {
   const j = (await canli({ metin: FX.yanit.canli.finance.anlam })).j, L = j.slides.find((x) => /^Liquidity Ratios/.test(x.title)), T = L.table.rows.map((q) => q.join(' | '));
-  assert.ok(T.some((q) => /^Current assets \(assumed: sum of the listed items\) \| C \+ STI \+ R \+ I \+ PC = .* \| \$200,000$/.test(q)), T.join(' || ')); assert.ok(T.some((q) => /^Current ratio \| CA \/ CL = 200,000 \/ 100,000 \| 2$/.test(q)));
-  assert.ok(/Assumption: the request gave no total for current assets; the listed items \(cash, short-term investments, receivables, inventory, prepaid costs\) are taken as all of it\./.test(L.notes));
+  assert.ok(T.some((q) => /^Current assets \(sum of the listed items\) \| C \+ STI \+ R \+ I \+ PC = .* \| \$200,000$/.test(q)), T.join(' || ')); assert.ok(T.some((q) => /^Quick ratio \| QA \/ CL = 120,000 \/ 100,000 \| 1\.2$/.test(q)) && T.some((q) => /^Quick ratio \(only inventory excluded\) .* \| 1\.3$/.test(q)), 'v1.0 P02-MS: asit-test esas + alternatif'); assert.ok(T.some((q) => /^Current ratio \| CA \/ CL = 200,000 \/ 100,000 \| 2$/.test(q)));
+  assert.ok(/Definition note: quick assets are cash \+ short-term investments \+ receivables/.test(L.notes) && /Assumption: receivables are taken as net of allowances\./.test(L.notes), L.notes);
   /* #96-K3: kaynağın formülsüz "debt-to-equity …" cümlesi istenen ölçü değil (adı istekte sözcük dizisi olarak geçmiyor); kullanıcının istediği bileşen "debt ratios" hesapsız kalır */
   assert.deepEqual(j.engine.bplus.eksik.map((e) => e.olcu.toLowerCase()).sort(), ['debt ratios', 'net present value']);
   assert.equal(B96.ifadeCoz('current assets / current liabilities', [{ k: 'C', label: 'cash' }, { k: 'CL', label: 'current liabilities' }]), null);
@@ -245,7 +245,7 @@ test('R1-5 denetim kapsamı dürüstçe ayrılır: kapı madde / not cümlesi / 
   assert.ok(INK.includes("extra.push('anlam denetimi kapsamı: madde '"));
 });
 test('R1-6 karşı örnek: önceden başarılı dört yanıtta (koşu 6, kabul) hazır paket ve ortak iddia kuralı içeriği DEĞİŞTİRMEZ (asetat metni mutasyonsuz ve kuralsız sunucuda aynı)', async () => {
-  const m = degis(degis(SRV, 'G.hazir = hazirPaket(G, H);', 'G.hazir = [];').replace('if (G.ozellik && G.ozellik.varsayim && H) { const KP0', 'if (false) { const KP0'), '&& ortakSatir(s, c.text)', '&& false');
+  const m = degis(degis(SRV, 'G.hazir = hazirPaket(G, H, srcs);', 'G.hazir = [];').replace('if (G.ozellik && G.ozellik.varsayim && H) { const KP0', 'if (false) { const KP0'), '&& ortakSatir(s, c.text)', '&& false');
   for (const o of OYNAT) { const k = FX.konu[o.konu], a = (await oynat(o, 'ok')).r.j, b = (await kos(istek(o.konu, o.verilenli), { kaynaklar: kaynak(k.sources.slice(0, o.kaynakN)), yazim: o.yanit(), tok: o.tok, anlam: 'ok', env: BP, srv: m })).j;
     const t = (j) => JSON.stringify(j.slides.map((x) => [x.title, x.kind, x.bullets, x.table, x.notes, x.src, x.warn])); assert.equal(t(a), t(b), o.ad); assert.equal(a.engine.bplus.hazir, 0, o.ad); assert.equal(a.engine.bplus.ornek, 0, o.ad + ': modelin kendi hesabı varken örnek üretilmez'); }
 });
@@ -260,7 +260,7 @@ test('R2-1 izinli varsayımsal örnek (gerçek Finans yanıtı): kullanıcı "hy
      assert.ok(!(s.warn || []).length, ad + ': örnek sayı kaynak iddiası değildir'); }
   /* köken her örnek asetatında TABLODA görünür; not cümlesi hattın yinelenen-not süzgecinden (notSade) yalnız ilk asetatta kalır */
   assert.ok(j.slides.some((x) => /example uses hypothetical inputs chosen by the application for illustration; they do not describe any real organization or study/.test(x.notes)));
-  assert.deepEqual(j.engine.bplus.koken, { kullanici: 1, ornek: 5, model: 0, turetilen: 1 });
+  assert.deepEqual(j.engine.bplus.koken, { kullanici: 1, ornek: 5, model: 0, turetilen: 0 });      /* v1.0 P02-MS: toplam artık sözleşme adımı (türetme varsayımı değil) */
   assert.ok(satir(bul(/Break-Even/)).some((q) => /^Net present value \| Not computed in this example\./.test(q))); assert.ok(!satir(bul(/^Debt Ratios/)).some((q) => /Illustrative|Hypothetical/.test(q)), 'debt-to-equity: kaynak payı vermiyor, modelin tablo hücresi formül sayılmaz');
   assert.ok(satir(bul(/^Compound/)).some((q) => /^FV \| PV × \(1 \+ r \/ m\)\^\(m × t\) = 30,000 × \(1 \+ 5% \/ 5\)\^\(5 × 3\) \| 34,829\.07$/.test(q)), satir(bul(/^Compound/)).join(' || ')); assert.equal(j.engine.kapi.hesapEksik, 2);
   assert.ok(j.engine.bplus.eksik.some((e) => /^debt ratios$/i.test(e.olcu) && e.neden === 'bilesende_hesap_yok') && !j.engine.bplus.eksik.some((e) => /debt-to-equity/i.test(e.olcu)) && j.engine.bplus.eksik.some((e) => /present value/i.test(e.olcu) && e.neden !== 'kaynakta_formul_yok'), 'debt-to-equity: kaynak payı vermiyor → eksik KAYNAK kapsamı; kanıtsız pay tanımıyla hesap üretilmez');
@@ -678,5 +678,25 @@ test('M4 (#96-M) belge kurgusu (gerçek işleyici, otomatik kurgu): araştırma 
     assert.match(yazimIz(r)[0].sys, /Story arc: introduction \(why it matters\)/, ad); assert.ok(!/Story arc RESEARCH/.test(yazimIz(r)[0].sys), ad); assert.equal(r.j.engine.belge.kurgu, undefined, ad); }
   const acik = await kos(M96.govde(M96.makale, { story: 'problem' }), { yazim: M96.yazim, anlam: 'ok', parca: M96.makale }); assert.ok(!/Story arc RESEARCH/.test(yazimIz(acik)[0].sys), 'açık seçim (problem) önce'); assert.equal(acik.j.engine.belge.kurgu, undefined);
 });
+
+/* ---------- v1 CIC (kapanış §5): genelleme/uzlaşı iddiası karşıt-sınırlayıcı pasajla sınanır ---------- */
+const CE = (() => { const dolgu = (i) => 'Section ' + ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][i] + ' of the catchment study describes how infiltration and runoff were monitored at gauging stations across the urban area, with site descriptions, gauge capacity ratings, instrument layouts and maintenance routines listed for every station in the monitoring network over the observation campaign.';
+  const P1 = Array.from({ length: 10 }, (_, i) => dolgu(i)); for (let i = 0; i < 8; i++) P1[i] = 'In catchment ' + (i + 1) + ', infiltration capacity declined exponentially during storms according to the Horton model, and monitoring crews recorded the steady final infiltration rate at every gauging station along the network.';
+  P1[8] = 'However, several saturated catchments showed no significant decline in infiltration capacity during storms, which limits how far the Horton model generalises across urban soils.';
+  const P2 = Array.from({ length: 10 }, (_, i) => dolgu(i).replace('catchment study', 'drainage manual')); P2[7] = 'Permeable pavement delays peak runoff because infiltration through the porous surface course stores stormwater in the aggregate sub-base before slow release.';
+  const kaynaklar = [P1, P2].map((P, i) => ({ url: 'https://example.org/hidro' + i, title: 'Hydrology source ' + (i + 1), content: P.join('\n'), raw_content: P.join('\n'), score: 1 - i * 0.01, published_date: '' }));
+  const _x = [{ url: 'https://example.org/hidro0', title: 'Hydrology source 1', content: P1.join('\n'), raw_content: P1.join('\n'), score: 1, published_date: '' }];
+  const liste = (t, b, src) => ({ title: t, kind: 'list', bullets: b, notes: 'Speaker note for this slide that explains the content in plain words for the audience and links it to the next slide in the deck.', src });
+  const slides = [liste('Infiltration', ['The literature consistently shows that infiltration capacity declines exponentially during storms in the Horton model [1].', 'Gauging stations recorded the steady final infiltration rate in every catchment [1].'], [1])];
+  for (let i = 0; slides.length < 8; i++) slides.push(liste('Monitoring ' + i, ['Infiltration and runoff were monitored at gauging stations across the urban area, part ' + i + ' [1].', 'Instrument layouts were listed for every station in the network, part ' + i + ' [1].'], [1]));
+  return { govde: { topic: 'Infiltration and runoff in urban catchments' }, kaynaklar, yazim: JSON.stringify({ title: 'Urban hydrology', slides }) }; })();
+test('CIC-E1 genelleme iddiasında karşıt/sınırlayıcı pasaj denetçi bağlamına girer; kural kaldırılınca pasaj bütçe dışı kalır', async () => {
+  const al = (r) => JSON.parse(r.iz.find((x) => x.p === 'gemini' && x.gorev === 'anlam').us);
+  const r = await kos(CE.govde, { kaynaklar: CE.kaynaklar, yazim: CE.yazim, anlam: 'ok', env: BP }); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300));
+  const C = al(r), gen = C.find((c) => /literature consistently shows/.test(c.claim));
+  assert.ok(gen, 'genelleme iddiası denetime gitti'); assert.match(gen.source, /no significant decline in infiltration capacity/, 'karşıt pasaj bağlamda');
+  assert.ok(gen.source.length <= 1600, 'iddia başına bütçe aşılmaz: ' + gen.source.length);
+  const eski = await kos(CE.govde, { kaynaklar: CE.kaynaklar, yazim: CE.yazim, anlam: 'ok', env: BP, srv: degis(SRV, 'if (GEN_IDDIA.test(duz)) {', 'if (false) {') });
+  const g0 = al(eski).find((c) => /literature consistently shows/.test(c.claim)); assert.doesNotMatch(g0.source, /no significant decline in infiltration capacity/, 'kural yokken karşıt pasaj bütçe dışında: mutasyon kanıtı'); });
 
 summary();

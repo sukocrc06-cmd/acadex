@@ -392,7 +392,8 @@ test('N1 kcTerim: görünür metinden sık geçen terim; not ("slaytta"), genel 
 });
 test('N2 kcKoc kaynaklı satırı: metindeki [n] düşer, numara bir kez yazılır (iddia ve cümle yolu)', () => {
   const k = cut(INK, '  var kcKoc = function', '  var kcNotMetni = function');
-  assert.match(k, /String\(r\.metin \|\| e\.text \|\| ''\)\.replace\(ON_ATIF, ''\)/);
+  /* P01 MD15 (13.12): iddianın metni r.text; öğenin tamamı (e.text) yazılmaz (eski satır r.metin || e.text idi: r.metin hiç yoktu, iki KPI aynı satırda yineleniyordu) */
+  assert.match(k, /String\(r\.text \|\| r\.metin \|\| ''\)\.replace\(ON_ATIF, ''\)/); assert.ok(!/r\.metin \|\| e\.text/.test(k));
   assert.match(k, /var m = c\.replace\(ON_ATIF, ''\)\.trim\(\)\.slice\(0, 160\)/);
   assert.match(k, /terim = kcTerim\(s\)/);
 });

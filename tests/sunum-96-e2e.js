@@ -34,7 +34,7 @@ const { makeRunner, readSource } = require('./_ts-extract.js');
 const { read, CHROME, yeniSunucu, duzenek } = require('./_capraz-duzenek.js');
 const { test, summary } = makeRunner();
 
-const BUNDLE = [process.env.PPTXGEN_BUNDLE].filter(Boolean).find((p) => fs.existsSync(p)) || null;
+const BUNDLE = [process.env.PPTXGEN_BUNDLE, path.join(__dirname, '..', 'node_modules/pptxgenjs/dist/pptxgen.bundle.js')].filter(Boolean).find((p) => fs.existsSync(p)) || null;      /* v1.0 P02: devDependency pptxgenjs 3.12.0 (CDN ile aynı sürüm) */
 const eskiOku = (ad) => (process.env[ad] ? fs.readFileSync(process.env[ad], 'utf8').replace(/\r\n/g, '\n') : null);
 const ESKI = !!(process.env.ESKI_INK || process.env.ESKI_SRV);
 const SRV_KAYNAK = eskiOku('ESKI_SRV') || readSource('supabase/functions/sunum-research/index.ts');

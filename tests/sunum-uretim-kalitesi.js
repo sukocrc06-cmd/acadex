@@ -36,7 +36,7 @@ const { test, summary } = makeRunner();
 const cut = (src, a, b) => { const i = src.indexOf(a); assert.ok(i >= 0, 'bulunamadı: ' + a.slice(0, 60)); const j = src.indexOf(b, i + a.length); assert.ok(j > i, 'son bulunamadı: ' + b.slice(0, 60)); return src.slice(i, j); };
 const kopya = (x) => JSON.parse(JSON.stringify(x));
 
-const F = loadFromSource(SRV_PATH, ['SAYI_RE', 'numTokens', 'pctOf', 'sigNums', 'kelimeSay', 'kok5', 'SD_PROFIL', 'UR_TALIMAT_MAX', 'UR_PROFIL_EN', 'UR_YOGUN', 'urTalimat', 'urProfil', 'urNiyet',
+const F = loadFromSource(SRV_PATH, ['SAYI_RE', 'numTokens', 'pctOf', 'sigNums', 'kelimeSay', 'kok5', 'SD_PROFIL', 'UR_TALIMAT_MAX', 'urTalimatTam', 'UR_PROFIL_EN', 'UR_YOGUN', 'urTalimat', 'urProfil', 'urNiyet',
   'UR_HIPOTEZ', 'UR_NEDEN', 'urStoryAuto', 'UR_DOLGU', 'UR_BAGLAC', 'UR_GENEL', 'urKalite']);
 
 /* ---------- istemci dilimleri ---------- */
@@ -107,7 +107,7 @@ test('A4 niyet tek istekte: plan üç denemede de (120b, 413 → 120b, 20b) ayn�
   /* #72: üç deneme tek `bas` başlığını paylaşır (en çok iki yazım isteği; 413'te küçülür, 429'da durur) */
   assert.equal((srv.match(/`TOPIC: \$\{topic\}\$\{plan\}\\n\\nSOURCES:\\n`/g) || []).length, 1);
   assert.equal((srv.match(/sysG, bas \+ srcBlock\(/g) || []).length, 3);      /* #88-T: Groq çağrıları sysG (kısa kipte süzülmüş sys, değilse sys'in kendisi) */
-  assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\), (?:"openai\/gpt-oss-20b", )?(?:600|1200)(?:, \d+)?\)/);      /* #85: yardim() (Groq, yoksa Gemini); #87: 1200 (akıl yürütme JSON’u kesiyordu) */
+  assert.match(srv, /sysQ, `TOPIC: \$\{topic\}` \+ \(niyet\.talimat \? `\\nUSER FOCUS: \$\{niyet\.talimat\}` : ""\)(?: \+ \(G0bil\.length \? `\\nREQUIRED COMPONENTS[^`]*\$\{G0bil\.join\("; "\)\}` : ""\))?, (?:"openai\/gpt-oss-20b", )?(?:600|1200)(?:, \d+)?\)/);      /* v1.0 P02 C: zorunlu bileşenler aynı istekte (ek çağrı yok) */      /* #85: yardim() (Groq, yoksa Gemini); #87: 1200 (akıl yürütme JSON’u kesiyordu) */
 });
 test('A5 anlatı: açık seçim önce, sonra yalnız işaretle hipotez/neden, yoksa eski varsayılan; eski dört kurgu yerinde', () => {
   assert.match(srv, /const story = STORY\[String\(body\?\.story \|\| ""\)\] \|\| STORY\[urStoryAuto\(topic, niyet\.talimat\)\] \|\| STORY\[belgeKurgu\] \|\| "Story arc: introduction \(why it matters\) → body → conclusion with key takeaways\.";/);
@@ -122,18 +122,18 @@ test('A6 sıra: urKalite #44 geçişinden sonra, anlam denetimi ve parcaKur\'dan
   assert.ok(srv.includes('return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [], bolum: belgeBol.talep } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });'));
 });
 test('A7 arayüz: not alanı yalnız "konu yaz" kaynağında, ≤1000 (#68: çok satırlı alan + sayaç); EN karşılıkları var; iki üretim isteği urIstek ile', () => {
-  assert.match(html, /<label class="sx-f" data-srcf="topic" hidden><span>Acadia’ya not \(isteğe bağlı\)<\/span><textarea rows="3" maxlength="1000" data-pl-not=""[^>]*>[^<]*<\/textarea><small[^>]*data-pl-not-say=""[^>]*>0 \/ 1000<\/small>/);
+  assert.match(html, /<label class="sx-f" data-srcf="topic doc" hidden><span>Acadia’ya not \(isteğe bağlı\)<\/span><textarea rows="3" maxlength="2500" data-pl-not=""[^>]*>[^<]*<\/textarea><small[^>]*data-pl-not-say=""[^>]*>0 \/ 2500<\/small>/);
   assert.ok(en.includes('"Acadia’ya not (isteğe bağlı)": "note to Acadia (optional)"'));
   assert.ok(en.includes('"ör. KOBİ örneklerine ağırlık ver, terimleri sade anlat":'));
   assert.equal((ink.match(/fn\('sunum-research', urIstek\(\{/g) || []).length, 2);
-  assert.match(ink, /not: nt && src === 'topic' \? nt\.value : '',/);
+  assert.match(ink, /not: nt && \(src === 'topic' \|\| src === 'doc'\) \? nt\.value : '',/);
   assert.match(ink, /plotSon = \{[^\n]*not: o\.not/, '"tekrar dene" notu korur');
 });
 
 /* ================================ B · NİYET ================================ */
 test('B1 urTalimat: denetim karakteri, <>` temizlenir, boşluk sadeleşir, 1000 harf (#68); metin olmayan → ""', () => {
   assert.equal(F.urTalimat('  KOBİ\u0000 örneklerine <b>ağırlık</b>\n ver `x`  '), 'KOBİ örneklerine b ağırlık /b ver x');
-  assert.equal(F.UR_TALIMAT_MAX, 1000); assert.equal(F.urTalimat('a'.repeat(1500)).length, F.UR_TALIMAT_MAX);
+  assert.equal(F.UR_TALIMAT_MAX, 2500); assert.equal(F.urTalimat('a'.repeat(3000)).length, F.UR_TALIMAT_MAX);
   [null, undefined, 42, {}, ['x']].forEach((x) => assert.equal(F.urTalimat(x), ''));
 });
 test('B2 urProfil: yalnız SD_PROFIL anahtar ve değerleri; serbest/izin/bilinmeyen düşer; dizi ya da boş → null', () => {
@@ -159,8 +159,8 @@ test('B4 urStoryAuto: açık işaret → hipotez/neden (TR ekli biçimler, EN); 
 test('B5 istemci urIstek: not temizlenir (≤1000, #68); profil yalnız izinle, izin ve serbest gitmez; boşsa alan yok', () => {
   const b0 = { action: 'research', topic: 'x' };
   const yok = urIstekYap(null)(kopya(b0), { not: '   ' }); assert.deepEqual(yok, b0, 'boş not ve profil yok → istek aynı');
-  const r = urIstekYap({ kitle: 'yonetici', amac: 'karar', serbest: 'bütçe odaklı', izin: true })(kopya(b0), { not: 'KOBİ <örnekleri>\n' + 'x'.repeat(1400) });
-  assert.equal(r.instructions.length, 1000); assert.ok(!/[<>\n]/.test(r.instructions));
+  const r = urIstekYap({ kitle: 'yonetici', amac: 'karar', serbest: 'bütçe odaklı', izin: true })(kopya(b0), { not: 'KOBİ <örnekleri>\n' + 'x'.repeat(2900) });
+  assert.ok(r.instructions.length > 2500, 'istemci kesmez (sunucu instructions_too_long ile reddeder)'); assert.ok(!/[<>\n]/.test(r.instructions));
   assert.deepEqual(r.profil, { kitle: 'yonetici', amac: 'karar' }, 'izin ve serbest not gitmez');
   const iz = urIstekYap({ kitle: 'yonetici', izin: false })(kopya(b0), {}); assert.equal(iz.profil, undefined, 'izinsiz profil gitmez');
   const ys = urIstekYap({ serbest: 'yalnız not', izin: true })(kopya(b0), {}); assert.equal(ys.profil, undefined, 'yalnız serbest notlu profil → alan yok');

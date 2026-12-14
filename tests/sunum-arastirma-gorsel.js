@@ -582,7 +582,8 @@ test('GÖRSEL BİÇİMİ: kutu fotoğrafın oranına uyar, bayrak/SVG fotoğraf 
   // grafikten listeye düşen maddeler de yazım kuralından geçer ("2025: 15.2 %" basılmıştı)
   const Y = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['AYLAR', 'trDec', 'yazim']);
   assert.equal(Y.yazim('2025: 15.2%', 'tr'), '2025: %15,2');
-  assert.match(sr, /s\.bullets\.push\(yazim\(`\$\{s\.chart\.labels\[i\] \|\| ""\}: \$\{v\}\$\{s\.chart\.unit === "%" \? "%" :/, 'grafik yedeği yazım kuralından geçmiyor');
+  /* v1 CIC §5.3: hakem kararı grafiği listeye çevirmez; yazım kuralını kullanan grafik→liste yedeği artık yok (içerik kaybı yok) */
+  assert.ok(!sr.includes('s.bullets.push(yazim(`${s.chart.labels'), 'grafik yedeği kalktı');
 });
 
 test('KONUYA SADAKAT: araştırma konunun alt başlıklarını arar, kaynağı ona göre seçer, yazara plan olarak verir', () => {
