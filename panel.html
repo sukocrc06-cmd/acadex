@@ -553,7 +553,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   var S = {
     user: null, me: null, members: [], items: [], loaded: false,
-    f: Object.assign({ kinds: [], people: [], page: '', device: '', q: '', mine: false, onem: '' }, ls.get('filters', {})), suz: false, oy: {}, yor: {},
+    f: Object.assign({ kinds: [], people: [], page: '', device: '', q: '', mine: false, onem: '', sort: '', kids: false }, ls.get('filters', {})), suz: false, oy: {}, yor: {},
     view: ls.get('view', 'pano'), tab: ls.get('tab', 'yeni'),
     urls: {}, sec: null, topluNot: '', geri: null, open: null, live: false, chan: null, yorL: null, taslakY: {}
   };
@@ -739,6 +739,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
       if (f.onem && onem(it) !== f.onem) return false;
       if (f.page && it.page !== f.page) return false;
       if (f.device && it.device !== f.device) return false;
+      if (f.kids && !(it.page && /^Kids/.test(it.page))) return false;
       if (q) {
         if (/^\d+$/.test(qn) && String(it.no) === qn) return true;
         var d = it.detail || {}, hay = trLower([it.title, it.page, memberOf(kimin(it)).name, d.olan, d.beklenen, d.aciklama, d.olmali, d.neden, d.adres, (d.adimlar || []).join(' ')].join(' '));
@@ -751,17 +752,18 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   function renderTools() {
     var f = S.f, used = {}; S.items.forEach(function (it) { used[it.page] = 1; });
     var pages = PAGES.concat(Object.keys(used).filter(function (p) { return p && PAGES.indexOf(p) < 0; }));
-    var active = f.kinds.length || f.people.length || f.page || f.device || f.q || f.mine || f.onem, say = f.kinds.length + f.people.length + [f.page, f.device, f.mine, f.onem].filter(Boolean).length;
+    var active = f.kinds.length || f.people.length || f.page || f.device || f.q || f.mine || f.onem || f.kids || f.sort, say = f.kinds.length + f.people.length + [f.page, f.device, f.mine, f.onem, f.kids, f.sort].filter(Boolean).length;
     $('#tools').classList.toggle('ac', S.suz);
     $('#tools').innerHTML =
       '<label class="search"><span class="vh">Ara</span>' + I.search + '<input class="inp" type="search" id="q" placeholder="Ara: başlık, açıklama ya da #12" value="' + esc(f.q) + '"></label>' +
       '<div class="chips kinds-f" role="group" aria-label="Tür">' + KINDS.map(function (k) { return '<button type="button" class="chip k-' + k + '" data-fk="' + k + '" aria-pressed="' + (f.kinds.indexOf(k) >= 0) + '"><i></i>' + KIND[k].l + '</button>'; }).join('') + '</div>' +
       '<div class="chips people" role="group" aria-label="Kişi">' + S.members.map(function (m) { return '<button type="button" class="chip p" data-fp="' + esc(m.email) + '" aria-pressed="' + (f.people.indexOf(m.email) >= 0) + '" style="--c:' + esc(m.color) + ';--cb:' + esc(m.color) + '"><span class="av" style="--c:' + esc(m.color) + '">' + esc(initials(m.name)) + '</span>' + esc(m.name) + '</button>'; }).join('') + '</div>' +
       '<button class="btn ghost suz" type="button" id="fsuz" aria-expanded="' + S.suz + '">Süz' + (say ? ' · ' + say : '') + '</button>' +
-      '<div class="chips"><button type="button" class="chip" id="fmine" aria-pressed="' + !!f.mine + '" title="Bildirdiğim ya da üstlendiğim kayıtlar">Benimkiler</button></div>' +
+      '<div class="chips"><button type="button" class="chip" id="fmine" aria-pressed="' + !!f.mine + '" title="Bildirdiğim ya da üstlendiğim kayıtlar">Benimkiler</button><button type="button" class="chip" id="fkids" aria-pressed="' + !!f.kids + '" title="Yalnızca Kids sayfalarındaki kayıtlar">Kids</button></div>' +
       '<select class="sel" id="fpage" aria-label="Sayfa"><option value="">Tüm sayfalar</option>' + pages.map(function (p) { return '<option' + (f.page === p ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select>' +
       '<select class="sel" id="fdev" aria-label="Cihaz"><option value="">Tüm cihazlar</option>' + DEVICES.map(function (d) { return '<option value="' + d.k + '"' + (f.device === d.k ? ' selected' : '') + '>' + d.l + '</option>'; }).join('') + '</select>' +
       '<select class="sel" id="fonem" aria-label="Önem"><option value="">Her önem</option>' + ONEM.map(function (o) { return '<option value="' + o.k + '"' + (f.onem === o.k ? ' selected' : '') + '>' + o.l + '</option>'; }).join('') + '</select>' +
+      '<select class="sel" id="fsort" aria-label="Sıralama"><option value="">Varsayılan sıra</option><option value="yeni"' + (f.sort === 'yeni' ? ' selected' : '') + '>Önce yeni</option><option value="eski"' + (f.sort === 'eski' ? ' selected' : '') + '>Önce eski</option></select>' +
       (active ? '<button class="lnk clear" type="button" id="fclear">Süzgeçleri temizle</button>' : '') +
       '<span class="sp"></span>' +
       '<button type="button" class="chip" id="ftoplu" aria-pressed="' + !!S.sec + '" title="Numara yazarak ya da dokunarak birden çok kaydın durumunu değiştir">Toplu seç</button>' +
@@ -799,8 +801,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   }
   function boardHTML(L) {
     var g = {}; STATUS.forEach(function (s) { g[s.k] = []; }); L.forEach(function (it) { (g[it.status] || (kapali(it) ? g.dogrulandi : g.yeni)).push(it); });
-    /* açık sütunlarda önemli olan üstte; aynı önemde yeni üstte (sunucu sırası) */
-    ['yeni', 'inceleniyor', 'duzeltildi'].forEach(function (k) { g[k] = g[k].map(function (x, i) { return [ON[onem(x)].i, i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); });
+    /* açık sütunlarda önemli olan üstte; tarihe göre sıralama aktifse onu uygula */
+    ['yeni', 'inceleniyor', 'duzeltildi'].forEach(function (k) { if (S.f.sort) { var asc = S.f.sort === 'eski'; g[k] = g[k].slice().sort(function (a, b) { var t = new Date(a.created_at) - new Date(b.created_at); return asc ? t : -t; }); } else { g[k] = g[k].map(function (x, i) { return [ON[onem(x)].i, i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); } });
     if (!ST[S.tab]) S.tab = 'yeni';
     var tabs = '<div class="stabs" role="tablist">' + STATUS.map(function (s) { return '<button type="button" role="tab" data-tab="' + s.k + '" aria-pressed="' + (S.tab === s.k) + '" style="--c:var(--s-' + s.k + ')"><i></i>' + (s.kol || s.l) + ' <small>' + g[s.k].length + '</small></button>'; }).join('') + '</div>';
     var none = !S.items.length;
@@ -813,6 +815,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   }
   function listHTML(L) {
     if (!L.length) return '<div class="list"><div class="empty">' + (S.items.length ? 'bu süzgeçlerle kayıt yok' : 'masa boş, ilk kaydı sen aç') + '</div></div>';
+    if (S.f.sort) { var asc = S.f.sort === 'eski'; L = L.slice().sort(function (a, b) { var t = new Date(a.created_at) - new Date(b.created_at); return asc ? t : -t; }); }
     return '<div class="list" role="list"><div class="row h" aria-hidden="true"><span>no</span><span class="c-kind">tür</span><span>başlık</span><span class="c-page">sayfa</span><span class="c-dev">cihaz</span><span class="c-st">durum</span><span class="c-time">zaman</span></div>' +
       L.map(function (it) {
         var m = memberOf(kimin(it));
@@ -1307,9 +1310,10 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
     if ((x = t.closest('[data-fk]'))) { var k = x.getAttribute('data-fk'), a = S.f.kinds, i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); saveF(); renderTools(); renderBody(); return; }
     if ((x = t.closest('[data-sk]'))) { var k2 = x.getAttribute('data-sk'); S.f.kinds = S.f.kinds.length === 1 && S.f.kinds[0] === k2 ? [] : [k2]; saveF(); renderTools(); renderBody(); return; }
     if ((x = t.closest('[data-fp]'))) { var p = x.getAttribute('data-fp'), b = S.f.people, j = b.indexOf(p); if (j < 0) b.push(p); else b.splice(j, 1); saveF(); renderTools(); renderBody(); return; }
-    if (t.closest('#fclear')) { S.f = { kinds: [], people: [], page: '', device: '', q: '', mine: false, onem: '' }; saveF(); renderTools(); renderBody(); return; }
+    if (t.closest('#fclear')) { S.f = { kinds: [], people: [], page: '', device: '', q: '', mine: false, onem: '', sort: '', kids: false }; saveF(); renderTools(); renderBody(); return; }
     if (t.closest('#fsuz')) { S.suz = !S.suz; renderTools(); $('#fsuz').focus(); return; }
     if (t.closest('#fmine')) { S.f.mine = !S.f.mine; saveF(); renderTools(); renderBody(); return; }
+    if (t.closest('#fkids')) { S.f.kids = !S.f.kids; saveF(); renderTools(); renderBody(); return; }
     if ((x = t.closest('[data-view]'))) { S.view = x.getAttribute('data-view'); ls.set('view', S.view); renderTools(); renderBody(); return; }
     if ((x = t.closest('[data-tab]'))) { S.tab = x.getAttribute('data-tab'); ls.set('tab', S.tab); renderBody(); return; }
     /* ayrıntı */
@@ -1355,6 +1359,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
     if (e.target.id === 'fpage') { S.f.page = e.target.value; saveF(); renderTools(); renderBody(); }
     else if (e.target.id === 'fdev') { S.f.device = e.target.value; saveF(); renderTools(); renderBody(); }
     else if (e.target.id === 'fonem') { S.f.onem = e.target.value; saveF(); renderTools(); renderBody(); }
+    else if (e.target.id === 'fsort') { S.f.sort = e.target.value; saveF(); renderTools(); renderBody(); }
     else if (e.target.id === 'dust' || e.target.id === 'donem') { var ci = S.open && byId(S.open); if (ci) alanDegis(ci, e.target.id === 'dust' ? { assignee_email: e.target.value || null } : { priority: e.target.value }); }
     else if (formState && e.target.hasAttribute('data-fsel')) { syncForm(); formState[e.target.getAttribute('data-fsel')] = e.target.value; syncForm(); paintBenzer(); }
     else if (e.target.id === 'fpick' || e.target.id === 'fcam') { addFiles(e.target.files); e.target.value = ''; }
