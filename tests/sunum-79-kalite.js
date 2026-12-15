@@ -1056,7 +1056,8 @@ const CWV = (src) => new Function(cut(src, '      const cwVar = ', '\n').replace
 const S10_A6 = ['2025: 1,850 t CO₂ avoided with 20 electric buses.', '2027: 4,920 t CO₂ avoided as fleet grows to 55 buses.', '2030: 10,600 t CO₂ avoided at full 120-bus deployment.'];
 test('L24a gerçek S10 A6: grafik 2025/1850, 2027/4920, 2030/10600 maddelerde var → hiçbiri eklenmez (6 madde → 3, bölünecek ≥6 liste kalmaz)', () => {
   const cw = CWV(srv); assert.deepEqual([[ '2025', 1850], ['2027', 4920], ['2030', 10600]].map(([l, v]) => cw(S10_A6, l, v)), [0, 1, 2]);
-  assert.match(srv, /const ln = String\(s\.chart\.labels\[i\] \|\| ""\), j = cwVar\(s\.bullets, ln, v\); if \(j >= 0\) \{ if \(s\._cw\[i\] && !s\.warn\.includes\(j\)\) \{ s\.warn\.push\(j\); \(s\.why = s\.why \|\| \{\}\)\[j\] = s\._cw\[i\]; \} return; \}/, 'yinelenen değerin uyarısı kaybolmaz, var olan maddeye geçer');
+  /* v1 CIC §5.3: tek bir noktanın hakem kararı bütün grafiği listeye çevirmez (önceki kural burada yinelenen değerin uyarısını maddeye taşıyordu); grafik özgün kalır, nokta kayıtta "dogrulanamadi" işaretlenir */
+  assert.ok(!srv.includes('j = cwVar(s.bullets, ln, v)'), 'grafik listeye çevrilmez'); assert.match(srv, /koken: "anlam_karari", durum: "dogrulanamadi"/, 'nokta kararı kayda işlenir');
 });
 test('L24b yeni konu (TR göl fosforu) + karşı örnekler: başka yıl, başka değer, ondalık, kısmi sayı eşleşmez; TR binlik/ondalık; etiket yoksa yalnız değer', () => {
   const cw = CWV(srv), B = ['2019 yılında toplam fosfor 1.250 ton ölçüldü.', 'Klorofil-a 2021’de 3,5 µg/L.', 'Göl yüzeyi 18500 hektar.'];

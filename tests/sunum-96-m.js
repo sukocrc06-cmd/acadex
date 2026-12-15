@@ -35,9 +35,9 @@ test('N1 nota taşıma: grafik ve tablo asetatında tek açıklama satırı aset
 });
 test('N2 üretim hattı: KPI asetatı maddeleri KPI metnine çevrilmeden önce, grafik asetatının 4.+ maddeleri, diyagramın 2.+ maddeleri ve diyagramın liste yedeğinde bütün maddeler nota taşınır (hepsi yalnız UYARISIZ); basım ve kayıt özeti taşır', () => {
   const fr = cut(ink, "      if (k === 'stat' && st.length >= 1) {", "      else if (k === 'table'");
-  assert.match(fr, /if \(k === 'stat' && st\.length >= 1\) \{ if \(b\.length && typeof ekNota === 'function'\) ekNota\(s, b\.filter\(function \(v, i\) \{ return wI\.indexOf\(i\) < 0; \}\)\);/);
-  assert.match(fr, /if \(b\.length > 3 && typeof ekNota === 'function'\) ekNota\(s, b\.slice\(3\)\.filter\(function \(v, i\) \{ return wI\.indexOf\(i \+ 3\) < 0; \}\)\);/);
-  const dg = satir(ink, "      else if (k === 'diagram' && x.diagram && arr(x.diagram.nodes).length >= 2) {"); assert.match(dg, /ekNota\(s, b\.slice\(1\)\.filter\(function \(v, i\) \{ return wI\.indexOf\(i \+ 1\) < 0; \}\)\)/);
+  assert.match(fr, /if \(k === 'stat' && st\.length >= 1\) \{ var stB = b\.filter\(function \(v, i\) \{ return wI\.indexOf\(i\) < 0; \}\);/); assert.match(fr, /if \(b\.length && typeof ekNota === 'function'\) ekNota\(s, typeof ekKur === 'function' \? ekKur\(s, stB\) : stB\);/);      /* v1.0: nesnenin söylemediği madde görünür ek, kalanı nota */
+  assert.match(fr, /if \(b\.length > 3 && typeof ekNota === 'function'\) \{ var chB = b\.slice\(3\)\.filter\(function \(v, i\) \{ return wI\.indexOf\(i \+ 3\) < 0; \}\); ekNota\(s, typeof ekKur === 'function' \? ekKur\(s, chB\) : chB\); \}/);
+  const dg = satir(ink, "      else if (k === 'diagram' && x.diagram && arr(x.diagram.nodes).length >= 2) {"); assert.match(dg, /ekNota\(s, typeof ekKur === 'function' \? ekKur\(s, b\.slice\(1\)\.filter\(function \(v, i\) \{ return wI\.indexOf\(i \+ 1\) < 0; \}\)\)/);
   const yedek = satir(ink, '      return renderMmd(s.data.mermaid).then(function (svg) { if (svg) { s.data.svg = svg; return; }');
   assert.match(yedek, /ekNota\(s, arr\(s\.b\)\.filter\(function \(v, i\) \{ return arr\(s\.warnI\)\.indexOf\(i\) < 0; \}\)\);/); assert.ok(yedek.indexOf('ekNota(s,') < yedek.indexOf("s.k = 'list'"), 'maddeler düğümlerle değiştirilmeden ÖNCE taşınır');
   assert.ok(ink.includes('      if (arr(s.ntT).length) sl.ntT = arr(s.ntT).slice(0, 40);'), 'basım');

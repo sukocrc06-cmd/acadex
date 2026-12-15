@@ -253,7 +253,7 @@ test('D3 sunucu: parçalar anlam denetiminden SONRA, son içerikten; denetimin w
   assert.ok(!/\.warn\b|\.why\b|\.fixed\b/.test(yorumsuz(SRVBLOK)), 'parça bloğu denetim sonucunu okumamalı');
   const slides = [{ bullets: ['Dünya nüfusunun yüzde 56 kadarı kentlerde yaşıyor'], warn: [0], why: { 0: 'x' }, fixed: [], src: [1], stats: [], chart: null, table: null }], once = kopya(slides);
   F.parcaKur(slides, SRCS); assert.deepEqual(slides, once, 'parcaKur asetatı değiştirmemeli');
-  assert.ok(/sources: docText \? \[\] : sources, belge: docText \? \{ parca: kp\.parca\.get\(1\) \|\| \[\], bolum: belgeBol\.talep \} : undefined, check:/.test(srv));
+  assert.ok(/sources: docText \? \[\] : sources, belge: docText \? \{ parca: kp\.parca\.get\(1\) \|\| \[\], bolum: belgeBol\.talep(?:, \.\.\.\(belgeKunye \? \{ kunye: belgeKunye \} : \{\}\))? \} : undefined, check:/.test(srv))      /* CIC kapanış: belge yanıtı künye alanıyla genişler, daralmaz */;
   assert.equal(srv.split('parcaKur(').length - 1, 1, 'tek çağrı'); assert.equal(srv.split('const parcaKur = ').length - 1, 1);
 });
 
@@ -273,7 +273,7 @@ test('F1 belge ve kart: gerçek kimlik (ref), adres UYDURULMAZ; kimliksiz kayıt
   assert.deepEqual(kk.st[0].pv, [[{ id: 'k:card-1', p: 0, rol: 'aday' }]]); assert.deepEqual(kk.st[1].pv, [[{ id: 'k:card-1', p: 1, rol: 'aday' }]]); assert.equal(kk.st[2].src, undefined);
   const rk = K.kaynakKur([], K.kaynakListe({ kartlar: kk.kaynak })); assert.equal(rk.kaynaklar[0].tur, 'kart'); assert.ok(/^k/.test(rk.kaynaklar[0].sid));
   assert.ok(/ref: isUuid\(c\.id\) \? c\.id : null/.test(ink), 'kart kimliği gerçek kayıttan');
-  assert.ok(/plotMeta = o\.pm = \{ [^}]*source: 'study_card', sourceId: c\.id, belgeAd: docLabel\(c\) \};/.test(ink) && /plotMeta\.check = r\.check; plotMeta\.belge = r\.belge;/.test(ink));
+  assert.ok(/plotMeta = o\.pm = \{ [^}]*source: 'study_card', sourceId: c\.id, belgeAd: docLabel\(c\)(?:, belgeId: [^}]*)? \};/.test(ink) && /plotMeta\.check = r\.check; plotMeta\.belge = r\.belge;/.test(ink));
 });
 
 /* ------------------------------ E + G: tarayıcı ------------------------------ */
@@ -434,6 +434,19 @@ if (!CHROME) {
     assert.deepEqual(RE.en, ['Sources and claims', 'Claims', 'Context', 'Not verified', 'text changed', 'Evidence check']);
     assert.ok(/data-no-i18n/.test(cut(ink, '  var kaynakBolum = function', '\n  };\n')));
   });
+
+  /* v1 CIC (kapanış §5): belge künyesi kimlik + belgeden doğrulanan alanlar; yazar/yıl/yayın organı uydurulmaz */
+  test('CIC-K1 belge künyesi: belge kimliği, belge metninden gelen DOI ve sayfa aralığı künyeye bağlanır; geçersiz/yabancı değer yazılmaz', () => {
+    const id = '0f8fad5b-d9cb-469f-a165-70867728950e', pm = { source: 'study_card', sourceId: 'kart-1', via: 'docstory', belgeAd: 'Makale', belgeId: id, belge: { parca: [], kunye: { doi: '10.32329/uad.1556984', doiKoken: 'belge_metni', sayfa: [1, 11] } } };
+    const k = K.kaynakKur([], K.kaynakListe(pm)).kaynaklar.filter((x) => x.tur === 'belge')[0];
+    assert.equal(k.belgeId, id); assert.equal(k.doi, '10.32329/uad.1556984'); assert.equal(k.doiKoken, 'belge_metni'); assert.deepEqual(k.sayfa, [1, 11]);
+    assert.ok(!('yazar' in k) && !('yil' in k) && !('yayin' in k), 'yazar/yıl/yayın organı uydurulmaz');
+    const kotu = K.kaynakKur([], K.kaynakListe(Object.assign({}, pm, { belgeId: 'x', belge: { parca: [], kunye: { doi: 'https://evil.example/10.1/x', doiKoken: 'web', sayfa: [5, 2] } } }))).kaynaklar.filter((x) => x.tur === 'belge')[0];
+    assert.ok(!kotu.belgeId && !kotu.doi && !kotu.sayfa, JSON.stringify(kotu)); });
+  test('CIC-K2 künye yoksa alan yok (sahte DOI/sayfa yok); kayıtlı künye yeniden birleştirmede korunur', () => {
+    const pm = { source: 'study_card', sourceId: 'kart-2', via: 'docstory', belgeAd: 'Not', belgeId: '0f8fad5b-d9cb-469f-a165-70867728950e', belge: { parca: [] } };
+    const a = K.kaynakKur([], K.kaynakListe(pm)), k = a.kaynaklar[0]; assert.ok(!k.doi && !k.sayfa);
+    const pm2 = Object.assign({}, pm, { belge: { parca: [], kunye: { doi: '10.1000/abc.1', doiKoken: 'belge_metni' } } }), b = K.kaynakKur(a.kaynaklar, K.kaynakListe(pm2)); assert.equal(b.kaynaklar.length, 1); });
 
   H.srv.close(); temizle(); summary();
 })();

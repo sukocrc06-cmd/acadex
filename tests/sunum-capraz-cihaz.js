@@ -146,7 +146,7 @@ if (!CHROME) {
     /* #58 (28.11.2026): Faz 12 iki migration ister (marka kiti + inceleme/RLS); hazırlanır, çalıştırılmaz. Öteki migration/RPC yine yasak */
     const P12 = ['supabase/migrations/20261128_sunum_marka_kiti.sql', 'supabase/migrations/20261128b_sunum_inceleme.sql'];
     /* #94-R1 §3 (08.12.2026): review_open not gizliliği göçü + geri dönüşü kalıcı istendi; hazırlanır, çalıştırılmaz (sınama sunum-94r1-gizlilik). Öteki migration/RPC yine yasak */
-    P12.push('supabase/migrations/20261210_review_open_not_gizliligi.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_geri.sql');
+    P12.push('supabase/migrations/20261210_review_open_not_gizliligi.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_geri.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_yeniden_ac.sql');
     assert.deepEqual(degisen.filter((f) => f !== 'supabase/functions/sunum-research/index.ts' && f !== 'supabase/functions/acadia-presentation-director/index.ts' && !P12.includes(f)), [], 'supabase/ altında izinsiz değişiklik (migration, RPC ya da başka fonksiyon)');
   });
   summary();

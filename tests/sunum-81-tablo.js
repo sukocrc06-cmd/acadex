@@ -69,6 +69,6 @@ test('D2 (#88-T §6) kaynakça: uzun listede (canlı Medical 8 künye) yalnız e
   const k = R([en(1), en(2)]); assert.ok(k.every((l) => /Retrieved December 5, 2026/.test(l)), 'kısa liste değişmez');
 });
 test('C1 bağlantı: LAY.table yazı boyunu tbYazi\'den alır (kutu 820 × 320/340)', () => {
-  assert.match(ink, /size: tbYazi\(d, 820, b && b\[0\] \? 320 : 340\) \}\)\]\);/);
+  assert.match(ink, /size: tbYazi\(d, 820, th\) \}\)\]\);/); assert.match(ink, /th = ek\.length \? 250 : b && b\[0\] \? 320 : 340/);      /* v1.0: görünür ek madde yokken kutu eskisiyle aynı 320/340 */
 });
 summary();

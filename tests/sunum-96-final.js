@@ -36,7 +36,7 @@ test('F1 gerçek ML isteği: "… incele" ile biten algoritma listesi bileşendi
   assert.ok(!ad.some((x) => /avantaj|dezavantaj|çalışma mantığ|performans ölçüt|kullanım alan/.test(x)), 'özellik bileşen sayılmadı: ' + ad.join(' | '));
 });
 test('F2 gerçek ML yanıtı (model 4 içerik asetatı yazdı): yazılmayan yedi algoritma adıyla eksik; model yanıtı değiştirilmez, içerik uydurulmaz', () => {
-  const { h, r, ham } = kur('ml'), eks = B96.gerekEksik(h.G, r.slides);
+  const { h, r, ham } = kur('ml'), eks = B96.gerekEksik(Object.assign({}, h.G, { boyut: [] }), r.slides);      /* v1.0 P02-MS: bileşen kapsamı (boyutlar sunum-p02-mimari.js'te) */
   assert.deepEqual(eks.map((x) => x.toLocaleLowerCase('tr')), ['doğrusal regresyon', 'lojistik regresyon', 'karar ağaçları', 'random forest', 'svm', 'knn', 'k-means']);
   assert.equal(r.slides.length, ham.slides.length, 'asetat sayısı model yanıtıyla aynı (sayfa doldurulmadı)');
   assert.equal(r.iz.eksikN, 0, 'kullanıcı formül/sayısal örnek istemedi: bileşende hesap zorunlu değil (yanlış REQUIRED_DATA_MISSING yok)');
@@ -77,25 +77,23 @@ test('F4 istemci kapısı aynı içerik ölçütüyle (#96-K3): sayım, yalnız 
   assert.deepEqual(IST.gerekEksikAd(deste([{ t: 'Giriş', not: 'Karar ağaçları ve SVM notta.' }], E)), E, 'not sayılmaz');
   assert.deepEqual(IST.gerekEksikAd({ yol: { dusen: [{ id: 'p3', t: 'Yöntem', neden: 'bos' }] }, slides: [] }), [], 'gerek işareti olmayan düşen öğe bu kurala girmez');
 });
-test('F5 gerçek Financial (#96-K2, Codex): kaynaklar "short-term investments" ve "prepaid costs" kalemlerinin dönen varlıklara girdiğini söylemiyor; toplam KURULMAZ, 1,3 doğrulanmış diye teslim edilmez, eksik kapıya gider', () => {
-  /* eski F5 "Quick ratio … | 1.3" sonucunu sabitliyordu. Kaynak [2] hızlı oranı (nakit + menkul kıymet + alacak) ile tanımlar (bu veride 1,2), [4] stokla birlikte
-     "nakde hızla çevrilemeyen öteki dönen varlıkları" da dışarıda bırakır (peşin giderler). Hangi tanımın uygulanacağını ve hangi kalemin dönen varlık olduğunu
-     kaynaklar bu veri için doğrulamıyor: tahmin edilmez. */
-  const { r } = kur('finance'), s = r.slides.find((x) => /Liquidity/i.test(x.title)), T = tablo(s);
-  assert.ok(T.some((x) => /^Inputs \(given in the request\) \| Cash = \$40,000; Short-term investments = \$20,000; Receivables = \$60,000; Inventory = \$70,000; Prepaid costs = \$10,000; Current liabilities = \$100,000/.test(x)), T.join('\n'));
-  assert.ok(!T.some((x) => /assumed: sum/.test(x)) && !T.some((x) => /\| 1\.3$|\| 2$/.test(x)), 'toplam ve oran yok: ' + T.join('\n'));
-  assert.ok(T.some((x) => /^Quick ratio \| Not computed\..*not confirmed by the sources: Short-term investments, Prepaid costs\./.test(x)), T.join('\n'));
-  assert.ok(r.iz.eksik.some((e) => /quick ratio/i.test(e.olcu)) && r.iz.eksikN > 0, 'eksik kapıya gider (REQUIRED_DATA_MISSING)');
+test('F5 gerçek Financial (v1.0 P02-MS): kaynaklar kalemlerin üyeliğini söylemese de kullanıcının verdiği altı girdi akademik sözleşmeyle bağlanır: toplam 200.000, cari 2, hızlı varlıklar 120.000, asit-test 1,2; yalnız stoku çıkaran alternatif AYRI satırda 1,3', () => {
+  /* eski F5 (#96-K2) kaynak cümlesinde üyelik bulunmadığı için hesabı reddediyordu; sözleşme (SOZ_ROL) tam ad eşleşmesiyle rolü bağlar, kaynak yalnız formül dayanağıdır. Girdiler istekten, değerler uygulama kodunda DEĞİL. */
+  const { r } = kur('finance'), s = r.slides.find((x) => /Liquidity|Computing/i.test(x.title) && tablo(x).some((y) => /^Inputs/.test(y))), T = tablo(s);
+  assert.ok(T.some((x) => /^Inputs \(given in the request\) \| Cash = \$40,000; Short-term investments = \$20,000; Receivables[^|]*= \$60,000; Inventory = \$70,000; Prepaid costs = \$10,000; Current liabilities = \$100,000/.test(x)), T.join('\n'));
+  const dv = (a) => (T.find((x) => x.startsWith(a)) || '').split(' | ').pop();
+  assert.equal(dv('Current assets'), '$200,000'); assert.equal(dv('Current ratio'), '2'); assert.equal(dv('Quick assets'), '$120,000'); assert.equal(dv('Quick ratio |'), '1.2'); assert.equal(dv('Quick ratio (only inventory excluded)'), '1.3');
+  assert.ok(!r.iz.eksik.some((e) => /current ratio|quick ratio/i.test(e.olcu)), 'CR/QR eksik değil: ' + JSON.stringify(r.iz.eksik));
 });
-test('K2a Financial karşı örnekleri: ilgisiz "advertising expense = 30000" dönen varlıklara katılmaz; kullanıcı kalemleri adıyla bağlarsa ya da toplamı verirse hesap yapılır (olumlu)', () => {
-  const T0 = FX.finance.istek.instructions, ile = (t) => { FX.finance.istek.instructions = t; try { const { r } = kur('finance'); return { r, T: tablo(r.slides.find((x) => /Liquidity/i.test(x.title))) }; } finally { FX.finance.istek.instructions = T0; } };
-  assert.ok(T0.includes('current liabilities = 100000 $.'), 'fixture yeri');
+test('K2a Financial karşı örnekleri: "advertising expense = 30000" dönen varlıklara katılmaz (adı sözleşmede yok, "kullanılmadı" notu); istekte "exclude inventory" denirse stok düşer; toplam verilse de hesap aynı (v1.0 P02-MS)', () => {
+  const T0 = FX.finance.istek.instructions, ile = (t) => { FX.finance.istek.instructions = t; try { const { r } = kur('finance'); const s = r.slides.find((x) => tablo(x).some((y) => /^Inputs/.test(y))); return { r, s, T: tablo(s) }; } finally { FX.finance.istek.instructions = T0; } };
+  assert.ok(T0.includes('current liabilities = 100000 $.'), 'fixture yeri'); const dv = (a, x) => (x.T.find((y) => y.startsWith(a)) || '').split(' | ').pop();
   const a = ile(T0.replace('current liabilities = 100000 $.', 'advertising expense = 30000 $; current liabilities = 100000 $.'));
-  assert.ok(!a.T.some((x) => /230,000|\| 2\.3$|\| 1\.6$/.test(x)), 'reklam gideri toplanmadı: ' + a.T.join('\n')); assert.ok(a.T.some((x) => /not confirmed by the sources:.*Advertising expense/.test(x)), a.T.join('\n'));
-  const b = ile(T0.replace('current liabilities = 100000 $.', 'current liabilities = 100000 $. Current assets consist of cash, short-term investments, receivables, inventory and prepaid costs.'));
-  assert.ok(b.T.some((x) => /^Current ratio \| CA \/ CL = 200,000 \/ 100,000 \| 2$/.test(x)) && b.T.some((x) => /^Quick ratio \| \(CA − I\) \/ CL = \(200,000 − 70,000\) \/ 100,000 \| 1\.3$/.test(x)), 'kullanıcı üyeliği verdi: ' + b.T.join('\n'));
+  assert.ok(!a.T.some((x) => /230,000|\| 2\.3$|\| 1\.6$/.test(x)), 'reklam gideri toplanmadı: ' + a.T.join('\n')); assert.equal(dv('Current assets', a), '$200,000'); assert.match(a.s.notes, /Not used[^.]*advertising expense/);
+  const b = ile(T0.replace('current liabilities = 100000 $.', 'current liabilities = 100000 $. Current assets include cash but exclude inventory.'));
+  assert.equal(dv('Current assets', b), '$130,000', 'istekte dışlanan stok düştü: ' + b.T.join('\n')); assert.equal(dv('Current ratio', b), '1.3');
   const c = ile(T0.replace('current liabilities = 100000 $.', 'current assets = 200000 $; current liabilities = 100000 $.'));
-  assert.ok(c.T.some((x) => /^Current ratio \| CA \/ CL = 200,000 \/ 100,000 \| 2$/.test(x)), 'toplam verildi: ' + c.T.join('\n'));
+  assert.equal(dv('Current ratio', c), '2', 'toplam da verildi: ' + c.T.join('\n'));
 });
 test('K2b tanım tutarlılığı (Codex): Medical FP = U − TN − TN + U kaynak formülüyle (PPV = TP/(TP+FP), Sp) tutarsız → vaka basılmaz; doğru ve EŞDEĞER formül kabul; Güneş "Yıllık Gelir" ile hesaplanıp "yıllık net gelir" diye okunan vaka basılmaz', () => {
   const fp = (e) => kur('medical', (y) => { y.slides[2].calc.steps.find((x) => x.k === 'FP').expr = e; }).r;
@@ -280,7 +278,7 @@ test('K3d istenen ölçü kaynak cümlesinden doğmaz: adı istekte sözcük diz
 test('K3e kanıt haritası: bileşen için kaynak cümlesi ancak onun HAKKINDA bilgi veriyorsa güçlüdür; içindekiler satırı, çıplak liste ögesi ve sayım yalnız adı anar (gerçek ML: Lojistik regresyon, Random Forest, SVM)', () => {
   const k = FXK.konu.mlC, q = k.istek, h = B96.hazirla(q.topic, q.instructions, 'tr', q.slideCount, q.contentCount, k.srcs, ''), g = (ad) => h.H.harita.find((x) => x.ad.toLocaleLowerCase('tr') === ad);
   for (const ad of ['lojistik regresyon', 'random forest', 'svm', 'knn']) assert.deepEqual(g(ad).guclu, [], ad + ': ' + JSON.stringify(g(ad)));
-  for (const ad of ['denetimli', 'k-means', 'yapay sinir ağlarını']) assert.ok(g(ad).guclu.length > 0, ad);
+  for (const ad of ['denetimli öğrenme', 'k-means', 'yapay sinir ağları']) assert.ok(g(ad) && g(ad).guclu.length > 0, ad);      /* v1.0 akademik: bileşen adları hâl ekinden ve ortak baş sözcükten arındırıldı */
   assert.ok(!h.H.harita.some((x) => x.cumle.some((c) => /\.{4,}/.test(c.c) || /^-\s*\S+(?:\s+\S+){0,3}$/.test(c.c.trim()))), 'kanıt cümlesi içindekiler/çıplak öge değil');
   const f = FXK.konu.financeC, hf = B96.hazirla(f.istek.topic, f.istek.instructions, 'en', f.istek.slideCount, f.istek.contentCount, f.srcs, ''); assert.ok(hf.H.harita.filter((x) => x.guclu.length).length >= 6, 'Financial bileşenleri güçlü kalır');
 });
@@ -288,7 +286,7 @@ test('K3f eksik bileşenin nedeni: asetatı VARSA "içerik doğrulanmadı" (basl
   const k = FXK.konu.mlC, q = k.istek, h = B96.hazirla(q.topic, q.instructions, 'tr', q.slideCount, q.contentCount, k.srcs, '');
   const sl = [{ title: 'Destek Vektör Makineleri (SVM)', bullets: ['SVM sınıflar arasındaki ayırıcı düzlemin kenar payını en büyük yapacak biçimde öğrenir.'] }, { title: 'Giriş', bullets: [] }];
   const e = B96.gerekEksik(h.G, sl, () => 'unsupported', k.srcs); assert.ok(e.includes('SVM') && e.includes('KNN'), e.join(' | ')); assert.deepEqual(e.baslikli, ['SVM']); assert.ok(!Object.keys(e).includes('baslikli'), 'dizi biçimi aynı');
-  assert.match(SRV_K, /neden: basli\.includes\(ad\) \? "desteksiz" : "bos"/); assert.match(SRV_K, /dusen: sayiIz\.dusen\.filter\(\(x: any\) => x\.neden === "bos"\)/, 'bilet yalnız "bos"');
+  assert.match(SRV_K, /neden: basli\.includes\(ad\) \? "desteksiz" : \(\(b96\.G\.bilesen \|\| \[\]\)\.some\(\(b: any\) => b\.ad === ad && dilFark\(b\)\) \? "dil" : "bos"\)/);      /* v1.0 akademik: dil farkında "dil" (bölüm yokluğu kanıtlanmadı) */ assert.match(SRV_K, /dusen: sayiIz\.dusen\.filter\(\(x: any\) => x\.neden === "bos"\)/, 'bilet yalnız "bos"');
   const D = new Function('var arr = function (x) { return Array.isArray(x) ? x : []; };' + dilim('  var syDusen = function (L)', '  /* #96-FINAL (gerçek ML: 11') + dilim('  var syDusenMetin = function', '  var sayiNeden = function') + '; return { syDusen: syDusen, syDusenMetin: syDusenMetin };')();
   const L = [{ id: null, baslik: 'SVM', neden: 'desteksiz', gerek: 1, kaynak: 0 }, { id: null, baslik: 'Ağaçlar', neden: 'bos', gerek: 1 }];
   assert.deepEqual(D.syDusen(L).map((o) => o.neden), ['desteksiz', 'bos']); assert.equal(D.syDusen([{ baslik: 'X', neden: 'desteksiz' }]).length, 0, 'gerek olmayan desteksiz kabul edilmez');
