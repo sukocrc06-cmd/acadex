@@ -163,6 +163,9 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
 .colh i{width:12px;height:12px;border-radius:4px;background:var(--c)}
 .colh b{font:800 15px var(--disp)}
 .colh small{margin-left:auto;font:500 12.5px var(--mono);color:var(--soft)}
+.colh .col-sec{display:none;margin-left:6px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;font:600 11.5px var(--mono);color:var(--soft);cursor:pointer;white-space:nowrap}
+.colh .col-sec:hover{border-color:var(--ink);color:var(--ink)}
+.secim .colh .col-sec{display:inline-flex;align-items:center}
 .colh em{display:block;font-style:normal;font-size:12px;color:var(--soft);font-weight:500}
 .cards{display:flex;flex-direction:column;gap:10px}
 .empty{padding:26px 12px;text-align:center;color:var(--soft);font:600 20px/1.2 var(--hand)}
@@ -804,7 +807,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
     return tabs + '<div class="board">' + STATUS.map(function (s) {
       var arr = g[s.k];
       return '<div class="col' + (S.tab === s.k ? ' act' : '') + '" data-col="' + s.k + '" style="--c:var(--s-' + s.k + ')">' +
-        '<div class="colh"><i></i><div><b>' + (s.kol || s.l) + '</b><em>' + (s.kold || s.d) + '</em></div><small>' + arr.length + '</small></div>' +
+        '<div class="colh"><i></i><div><b>' + (s.kol || s.l) + '</b><em>' + (s.kold || s.d) + '</em></div><small>' + arr.length + '</small><button type="button" class="col-sec" data-colsec="' + s.k + '">Tümü</button></div>' +
         '<div class="cards">' + (arr.length ? arr.map(cardHTML).join('') : '<div class="empty">' + (none && s.k === 'yeni' ? 'masa boş, ilk kaydı sen aç' : s.k === 'dogrulandi' ? 'henüz kapanan yok' : 'burada kayıt yok') + '</div>') + '</div></div>';
     }).join('') + '</div>';
   }
@@ -1297,6 +1300,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
       if (t.closest('#tgeri')) { topluGeri(); return; }
       if (t.closest('#tsil')) { S.sec = {}; S.topluNot = ''; secBoya(); renderToplu(); return; }
       if (t.closest('#thep')) { filtered().forEach(function (y) { if (!kapali(y)) S.sec[y.id] = 1; }); S.topluNot = ''; secBoya(); renderToplu(); return; }
+      var cs = t.closest('[data-colsec]'); if (cs) { if (!S.sec) { S.sec = {}; S.topluNot = ''; S.geri = null; renderTools(); renderBody(); } var col = cs.getAttribute('data-colsec'); S.items.filter(function (y) { return y.status === col && !kapali(y); }).forEach(function (y) { S.sec[y.id] = 1; }); S.topluNot = ''; secBoya(); renderToplu(); return; }
       if ((x = t.closest('#body [data-id]'))) { var si = x.getAttribute('data-id'); if (S.sec[si]) delete S.sec[si]; else S.sec[si] = 1; S.topluNot = ''; secBoya(); renderToplu(); return; }
     }
     if ((x = t.closest('[data-id]')) && !layer) { var it = byId(x.getAttribute('data-id')); if (it) openDetail(it); return; }
