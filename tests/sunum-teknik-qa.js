@@ -395,7 +395,7 @@ if (!CHROME) {
     assert.deepEqual(Object.keys(q.yol).sort(), ['istek', 'k', 'kaynak', 'tam', 'uret', 'yedek']); assert.equal(q.yol.k, 'legacy'); assert.equal(q.yol.istek, 7); assert.equal(q.yol.uret.length, A.acik.yol.uret.length);
     assert.ok(!/https?:|Şehir|şehir/.test(JSON.stringify(q.teknik) + JSON.stringify(q.yol)), 'teknik özette kullanıcı metni/URL');
     const k = A.kapali.satir.quality_report; assert.deepEqual(k.teknik, { v: 1, status: 'pass', errors: 0, warnings: 0, codes: [] }); assert.equal(A.kapali.satir.quality_score, 84);
-    assert.equal(A.acik.rozet.kalite, 'puan 84/100');      /* #78 E: destede kaynaklı iddia var, kontrol edilmedi → sayı Acadia'nın puanıdır, "kalite" değil */
+    assert.equal(A.acik.rozet.kalite, 'Acadia denetimi');      /* MASTER V3 F1-01: sayısız rozet;       /* #78 E: destede kaynaklı iddia var, kontrol edilmedi → sayı Acadia'nın puanıdır, "kalite" değil */
   });
 
   test('T10 Çapraz cihaz ve yerel kopya: içerik puanı (etkin değil) ve üretim yolu geri gelir; yeniden ölçüm yok; yapı kodları kaynak cihazla aynı; açılış hesaba yazmaz', () => {
@@ -469,7 +469,8 @@ if (!CHROME) {
     const q = critique(T.body); assert.ok(q.score <= 59 && q.pass === false, 'gerçek critique: ' + JSON.stringify(q));
     assert.equal(T.status, 'error', JSON.stringify(T.kod)); assert.ok(T.kod.includes('FALLBACK_PATH@null?'));
     assert.deepEqual(T.etkin, { score: 59, pass: false }, 'ölçümsüz 100 bile tavanı aşmamalı');
-    assert.ok(/^teknik hata \(\d+\)$/.test(T.rozet.teknik), JSON.stringify(T.rozet)); assert.ok(/Teknik denetim/.test(T.rozet.baslik));
+    /* MASTER V3 F2-D02: rozet öğrenci dilinde ("düzeltilmesi gerekenler var"); teknik hata sayısı küçümsenmez, rozetin title'ında (ayrıntı) kalır */
+    assert.ok(/^düzeltilmesi gerekenler var$/.test(T.rozet.teknik), JSON.stringify(T.rozet)); assert.ok(/Teknik denetim · \d+ teknik hata/.test(T.rozet.baslik), JSON.stringify(T.rozet));
     const E = SN.etkin; assert.deepEqual(E.uyari, { score: 100, pass: true }); assert.deepEqual(E.bilgi, { score: 80, pass: true }); assert.deepEqual(E.yok, { score: 64, pass: false });
     assert.deepEqual(E.dusuk, { score: 40, pass: false }); assert.equal(E.puansiz, null);
     const P = SN.rapor; assert.equal(P.v, 11); assert.deepEqual(P.icerik, { score: 84, pass: true, issues: ['weak_speaker_notes'] }); assert.equal(P.score, 59); assert.equal(P.pass, false); assert.equal(P.teknik.status, 'error');

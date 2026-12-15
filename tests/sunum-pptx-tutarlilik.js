@@ -71,7 +71,9 @@ test('A2 PPTX: iç boşluk 0, satır aralığı punto, madde girintisi 1,1 em, �
 
 test('A3 korunanlar: FMIN aynı, #43.1 (fitSlide 5 kez, künye çağrıları 7), şablon renkleri denetimde değişmez', () => {
   assert.ok(ink.includes('FMIN = { h: 22, t: 12, ul: 13 }'));
-  assert.equal(say(ink, 'fitSlide('), 5);
+  /* MASTER V3 F2-D05: v1.0 Paket E'nin belgeli tek fitSlide çağrısı ayrı sayılır (bkz. sunum-anlati-yogunluk A1) */
+  const pE = 'yaziFit(y); fitSlide(y);      /* v1.0 Paket E'; assert.equal(ink.split(pE).length, 2, 'Paket E çağrısı tek');
+  assert.equal(say(ink.split(pE).join(''), 'fitSlide('), 5);
   assert.equal(ink.split('\n').filter((l) => /kunyeUydur\(|kunyeSonra\(|kunyeBoy\(/.test(l) && !/var kunye(Uydur|Sonra|Boy) = function/.test(l)).length, 7);
   const g = cut('  var qaGorunum = function', '\n  };\n');
   assert.ok(!/\b(s|e|a|d|deck|T)\.[\w$]+\s*=(?!=)/.test(g) && !/\.(splice|unshift|pop|shift)\(/.test(g) && !/\b(s|e|d|deck)\.els\.push\(/.test(g), 'qaGorunum desteye yazıyor');

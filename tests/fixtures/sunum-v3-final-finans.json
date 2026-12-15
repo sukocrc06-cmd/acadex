@@ -1,0 +1,2525 @@
+{
+"_kaynak": "MASTER V3 Faz 4 canlı kabul (15.12.2026), finans konusu, ilk teslim destesi (gerçek Gemini yazımı + gerçek Tavily kaynakları). Kimlik, bilet ve kalite önbelleği alanları çıkarıldı.",
+"title": "Evaluating Capital Investments with NPV and IRR",
+"lang": "en",
+"slides": [
+{
+"id": "mxp1b132hlb5",
+"lay": "cover",
+"bg": "navy",
+"notes": "Introduce yourself and state the topic in one sentence: “Evaluating Capital Investments with NPV and IRR”. Tell the audience what they will know by the end. The flow is: Core Concepts of Capital Budgeting and Project Evaluation, Mechanism of Project Cash Flow Projections and Discounting, Net Present Value Formula and Worked Hypothethical Calculation, Internal Rate of Return Definition and Break-Even Yield. Mention that you have left time for questions at the end.",
+"els": [
+{
+"id": "mxp1b132z5re",
+"type": "h",
+"x": 80,
+"y": 150,
+"w": 800,
+"h": 150,
+"text": "Evaluating Capital Investments with NPV and IRR",
+"size": 55,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b132b72e",
+"type": "mark",
+"x": 80,
+"y": 300,
+"w": 300,
+"h": 22,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b132xesy",
+"type": "t",
+"x": 80,
+"y": 340,
+"w": 800,
+"h": 40,
+"text": "December 2026",
+"size": 22,
+"color": "#6A7593",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13x0l22",
+"type": "t",
+"x": 80,
+"y": 492,
+"w": 800,
+"h": 26,
+"text": "Synthetic data scenario · not real company or customer data",
+"size": 15,
+"color": "#6A7593",
+"align": "left",
+"bold": false,
+"gv": "sentetik"
+}
+],
+"imgq": {
+"q": "financial analysis calculator charts office desk",
+"entity": ""
+},
+"gorsel": {
+"q": "financial analysis calculator charts office desk",
+"entity": "",
+"durum": "miss:sigmaz"
+}
+},
+{
+"id": "mxp1b13xbvdx",
+"lay": "list",
+"bg": "clear",
+"notes": "Walk through the flow in one breath: Core Concepts of Capital Budgeting and Project Evaluation, Mechanism of Project Cash Flow Projections and Discounting, Net Present Value Formula and Worked Hypothethical Calculation, Internal Rate of Return Definition and Break-Even Yield and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+"els": [
+{
+"id": "mxp1b13xg0rl",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Agenda",
+"size": 42,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xrtcc",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xyswq",
+"type": "h",
+"x": 70,
+"y": 160,
+"w": 64,
+"h": 99,
+"text": "01",
+"size": 34,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xtxpp",
+"type": "t",
+"x": 144,
+"y": 164,
+"w": 321,
+"h": 95,
+"text": "Core Concepts of Capital Budgeting and Project Evaluation",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xx9mn",
+"type": "rect",
+"x": 70,
+"y": 264,
+"w": 395,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13xcvzy",
+"type": "h",
+"x": 70,
+"y": 273,
+"w": 64,
+"h": 99,
+"text": "02",
+"size": 34,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xfj7e",
+"type": "t",
+"x": 144,
+"y": 277,
+"w": 321,
+"h": 95,
+"text": "Mechanism of Project Cash Flow Projections and Discounting",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xvlyf",
+"type": "rect",
+"x": 70,
+"y": 377,
+"w": 395,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13xd7mv",
+"type": "h",
+"x": 70,
+"y": 386,
+"w": 64,
+"h": 99,
+"text": "03",
+"size": 34,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xed93",
+"type": "t",
+"x": 144,
+"y": 390,
+"w": 321,
+"h": 95,
+"text": "Net Present Value Formula and Worked Hypothethical Calculation",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xkxzl",
+"type": "h",
+"x": 495,
+"y": 160,
+"w": 64,
+"h": 99,
+"text": "04",
+"size": 34,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xgt7y",
+"type": "t",
+"x": 569,
+"y": 164,
+"w": 321,
+"h": 95,
+"text": "Internal Rate of Return Definition and Break-Even Yield",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xoaaa",
+"type": "rect",
+"x": 495,
+"y": 264,
+"w": 395,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13x9u75",
+"type": "h",
+"x": 495,
+"y": 273,
+"w": 64,
+"h": 99,
+"text": "05",
+"size": 34,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13x2pmt",
+"type": "t",
+"x": 569,
+"y": 277,
+"w": 321,
+"h": 95,
+"text": "Comparative Evaluation of Net Present Value",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13x3ror",
+"type": "rect",
+"x": 495,
+"y": 377,
+"w": 395,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13xc9do",
+"type": "h",
+"x": 495,
+"y": 386,
+"w": 64,
+"h": 99,
+"text": "06",
+"size": 34,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xx74c",
+"type": "t",
+"x": 569,
+"y": 390,
+"w": 321,
+"h": 95,
+"text": "Limitations and Analytical Risks of Capital Budgeting Metrics",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+}
+],
+"v": 10,
+"gundem": [
+"Core Concepts of Capital Budgeting and Project Evaluation",
+"Mechanism of Project Cash Flow Projections and Discounting",
+"Net Present Value Formula and Worked Hypothethical Calculation",
+"Internal Rate of Return Definition and Break-Even Yield",
+"Comparative Evaluation of Net Present Value",
+"Limitations and Analytical Risks of Capital Budgeting Metrics"
+]
+},
+{
+"id": "mxp1b13202dj",
+"lay": "table",
+"bg": "clear",
+"notes": "Evaluating capital investments requires distinguishing between operational expenses and long-term assets that generate future returns. Net Present Value and Internal Rate of Return serve as foundational discounted cash flow metrics in financial decision-making. These tools account for the time value of money to determine whether an investment adds economic value. Understanding these core concepts establishes the framework for analyzing capital budgeting projects effectively.",
+"els": [
+{
+"id": "mxp1b132soxc",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Core Concepts of Capital Budgeting and Project Evaluation",
+"size": 34,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b132ub4v",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b132w08i",
+"type": "table",
+"x": 70,
+"y": 150,
+"w": 820,
+"h": 320,
+"text": "",
+"size": 23,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"table": {
+"headers": [
+"Item",
+"Detail"
+],
+"rows": [
+[
+"Capital investment",
+"Assets utilized over multiple production cycles that generate economic value for the business ."
+],
+[
+"Net Present Value",
+"Quantifies the absolute value added by discounting future cash flows at the cost of capital [3, 5]."
+],
+[
+"Internal Rate of Return",
+"Measures the percentage yield that equates the present value of cash inflows to the initial outlay [2, 5]."
+]
+]
+},
+"iddia": [
+{
+"cid": "c2eo3f71qdj3uz",
+"text": "Capital investment · Assets utilized over multiple production cycles that generate economic value for the business .",
+"h": "16tp1603qw5we",
+"tur": "tablo",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w55ob4e18dajxe",
+"pid": "p15c57u5o7qk0d",
+"rol": "aday"
+},
+{
+"sid": "w6izjbd1wcdcqb",
+"pid": "p1yadwzvf99429",
+"rol": "aday"
+},
+{
+"sid": "wcul1g68eljqu",
+"pid": "p1oe83oa86skpa",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "cb32srw5fq50",
+"text": "Net Present Value · Quantifies the absolute value added by discounting future cash flows at the cost of capital [3, 5].",
+"h": "176ecly1ucpiz0",
+"tur": "tablo",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w55ob4e18dajxe",
+"pid": "p1chyfzsgoryp8",
+"rol": "aday"
+},
+{
+"sid": "w6izjbd1wcdcqb",
+"pid": "p9ycgbj10j6j97",
+"rol": "aday"
+},
+{
+"sid": "wcul1g68eljqu",
+"pid": "p1av2uxhfx3eyt",
+"rol": "aday"
+},
+{
+"sid": "w17vm4b52cfp7",
+"pid": "pcjl7qjotzxr9",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "cyjq9ul1dv9vh5",
+"text": "Internal Rate of Return · Measures the percentage yield that equates the present value of cash inflows to the initial outlay [2, 5].",
+"h": "3qm5ostiwrgg",
+"tur": "tablo",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w55ob4e18dajxe",
+"pid": "pafhuextk0k1f",
+"rol": "aday"
+},
+{
+"sid": "w6izjbd1wcdcqb",
+"pid": "pma5n3k1bzbanw",
+"rol": "aday"
+},
+{
+"sid": "wcul1g68eljqu",
+"pid": "p1pfg89ndg2g41",
+"rol": "aday"
+},
+{
+"sid": "w17vm4b52cfp7",
+"pid": "pr236xy1a1qkq8",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b132ykhy",
+"type": "t",
+"x": 70,
+"y": 478,
+"w": 820,
+"h": 34,
+"text": "Source: [2, 3, 5, 7]",
+"size": 15,
+"color": "#6A7593",
+"align": "left",
+"bold": false,
+"iddia": [
+{
+"cid": "cowhzmj162cfp3",
+"text": "Source:",
+"h": "1axatvq19e7fxs",
+"tur": "madde",
+"durum": "unverified",
+"kanit": []
+}
+]
+}
+],
+"plan": {
+"id": "p1",
+"amac": "definition",
+"istenen": "list",
+"tur": "table",
+"tasarim": "cards",
+"neden": "istenen_gorsel"
+},
+"src": [
+"w55ob4e18dajxe",
+"w6izjbd1wcdcqb",
+"wcul1g68eljqu",
+"w17vm4b52cfp7"
+]
+},
+{
+"id": "mxp1b133duv6",
+"lay": "list",
+"bg": "clear",
+"notes": "Building reliable cash flow projections is the critical starting point for any capital budgeting analysis. Each future cash inflow must be adjusted to present value terms using a designated discount rate that reflects capital costs. Initial outlays are treated as negative cash flows at period zero without discounting. This systematic discounting mechanism allows financial analysts to compare money received at different times on a uniform basis.",
+"els": [
+{
+"id": "mxp1b133dxvd",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Mechanism of Project Cash Flow Projections and Discounting",
+"size": 34,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b133f4f8",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b1335peh",
+"type": "rect",
+"x": 70,
+"y": 225,
+"w": 250,
+"h": 218,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#EEF3FF"
+},
+{
+"id": "mxp1b133qtlm",
+"type": "rect",
+"x": 70,
+"y": 225,
+"w": 250,
+"h": 6,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b133rkrv",
+"type": "ellipse",
+"x": 169,
+"y": 197,
+"w": 52,
+"h": 52,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b133r42w",
+"type": "h",
+"x": 169,
+"y": 205,
+"w": 52,
+"h": 36,
+"text": "1",
+"size": 24,
+"color": "#FFFFFF",
+"align": "center",
+"bold": false
+},
+{
+"id": "mxp1b1331r5t",
+"type": "t",
+"x": 84,
+"y": 265,
+"w": 222,
+"h": 164,
+"text": "Identify the initial cash outflow occurring at period zero as the capital investment outlay [1, 8].",
+"size": 19,
+"color": "#0D1838",
+"align": "center",
+"bold": false,
+"va": "m",
+"siraOn": "Step 1: ",
+"iddia": [
+{
+"cid": "c1y3if5kqgokys",
+"text": "Step 1: Identify the initial cash outflow occurring at period zero as the capital investment outlay [1, 8].",
+"h": "rzqsw21dlxpsw",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "p1gyto5filkbgj",
+"rol": "aday"
+},
+{
+"sid": "wcul1g68eljqu",
+"pid": "prvf1eo14vxfu",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b133bxmp",
+"type": "arrow",
+"x": 324,
+"y": 323,
+"w": 26,
+"h": 22,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b1332imz",
+"type": "rect",
+"x": 354,
+"y": 225,
+"w": 250,
+"h": 218,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#EEF3FF"
+},
+{
+"id": "mxp1b133e3an",
+"type": "rect",
+"x": 354,
+"y": 225,
+"w": 250,
+"h": 6,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b133jwu2",
+"type": "ellipse",
+"x": 453,
+"y": 197,
+"w": 52,
+"h": 52,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b133rmrb",
+"type": "h",
+"x": 453,
+"y": 205,
+"w": 52,
+"h": 36,
+"text": "2",
+"size": 24,
+"color": "#FFFFFF",
+"align": "center",
+"bold": false
+},
+{
+"id": "mxp1b1333gi9",
+"type": "t",
+"x": 368,
+"y": 265,
+"w": 222,
+"h": 164,
+"text": "Estimate projected net cash inflows generated across the expected operational lifespan of the project [1, 7].",
+"size": 19,
+"color": "#0D1838",
+"align": "center",
+"bold": false,
+"va": "m",
+"siraOn": "Step 2: ",
+"iddia": [
+{
+"cid": "c1roro9isooksw",
+"text": "Step 2: Estimate projected net cash inflows generated across the expected operational lifespan of the project [1, 7].",
+"h": "1go5nin8nos7h",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "wcul1g68eljqu",
+"pid": "pn7wpvrad3tl",
+"rol": "aday"
+},
+{
+"sid": "wcjicpzxoaf0z",
+"pid": "p175epj1v7a0o7",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b133r90x",
+"type": "arrow",
+"x": 608,
+"y": 323,
+"w": 26,
+"h": 22,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b133je0a",
+"type": "rect",
+"x": 638,
+"y": 225,
+"w": 250,
+"h": 218,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#EEF3FF"
+},
+{
+"id": "mxp1b1331qiv",
+"type": "rect",
+"x": 638,
+"y": 225,
+"w": 250,
+"h": 6,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b1331fgh",
+"type": "ellipse",
+"x": 737,
+"y": 197,
+"w": 52,
+"h": 52,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b133hwo8",
+"type": "h",
+"x": 737,
+"y": 205,
+"w": 52,
+"h": 36,
+"text": "3",
+"size": 24,
+"color": "#FFFFFF",
+"align": "center",
+"bold": false
+},
+{
+"id": "mxp1b133yff9",
+"type": "t",
+"x": 652,
+"y": 265,
+"w": 222,
+"h": 164,
+"text": "Apply the discount rate to future cash flows to reflect the time value of money and risk. [1, 7, 8]",
+"size": 19,
+"color": "#0D1838",
+"align": "center",
+"bold": false,
+"va": "m",
+"siraOn": "Step 3: ",
+"iddia": [
+{
+"cid": "c1ke38eb1hptzv5",
+"text": "Step 3: Apply the discount rate to future cash flows to reflect the time value of money and risk.",
+"h": "jijed9th3ud",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "p44289nbgn8hj",
+"rol": "aday"
+},
+{
+"sid": "wcul1g68eljqu",
+"pid": "p1akxex755tryd",
+"rol": "aday"
+},
+{
+"sid": "wcjicpzxoaf0z",
+"pid": "pd9mdap1p0eo5f",
+"rol": "aday"
+}
+]
+}
+]
+}
+],
+"v": 12,
+"plan": {
+"id": "p2",
+"amac": "mechanism",
+"istenen": "list",
+"tur": "list",
+"tasarim": "process",
+"neden": "semantik",
+"sp": "sirali_asamalar"
+},
+"src": [
+"w1dmdb0cg6pq8c",
+"wcul1g68eljqu",
+"wcjicpzxoaf0z"
+],
+"gorsel": {
+"q": "",
+"entity": "",
+"durum": "miss:sigmaz"
+}
+},
+{
+"id": "mxp1b13p02zf",
+"lay": "list",
+"bg": "clear",
+"notes": "Applying the net present value formula involves summing discounted future cash flows and subtracting the initial outlay. For our hypothetical project with a five hundred thousand dollar initial investment and annual inflows of one hundred forty thousand dollars, the resulting NPV is positive. This positive net present value indicates that the project generates returns exceeding the required nine percent discount rate. Consequently, the investment is expected to create economic value for the firm.",
+"els": [
+{
+"id": "mxp1b13pgazv",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Net Present Value Formula and Worked Hypothethical Calculation",
+"size": 34,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13p3qmn",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13p0d6s",
+"type": "h",
+"x": 70,
+"y": 160,
+"w": 80,
+"h": 75,
+"text": "01",
+"size": 38,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13pwkdg",
+"type": "t",
+"x": 160,
+"y": 164,
+"w": 730,
+"h": 67,
+"text": "Hypothetical project: Initial investment of 500,000 USD with annual net cash flows of 140,000 USD for 5 years at 9% discount rate.",
+"size": 22,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"warn": [
+"Hypothetical project: Initial investment of 500,000 USD with annual net cash flows of 140,000 USD for 5 years at 9% discount rate."
+],
+"why": {
+"Hypothetical project: Initial investment of 500,000 USD with annual net cash flows of 140,000 USD for 5 years at 9% discount rate.": "Specific numbers not found in excerpts."
+},
+"iddia": [
+{
+"cid": "c187ya5v7xwwl9",
+"text": "Hypothetical project: Initial investment of 500,000 USD with annual net cash flows of 140,000 USD for 5 years at 9% discount rate.",
+"h": "ceyct5lovq6h",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "p1o9k61z1xomblf",
+"rol": "aday"
+},
+{
+"sid": "wce5y7eenq294",
+"pid": "p1266aq3voar0",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b13pzwuw",
+"type": "rect",
+"x": 160,
+"y": 237,
+"w": 730,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13p0ctw",
+"type": "h",
+"x": 70,
+"y": 245,
+"w": 80,
+"h": 75,
+"text": "02",
+"size": 38,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13pt4pk",
+"type": "t",
+"x": 160,
+"y": 249,
+"w": 730,
+"h": 67,
+"text": "NPV formula: NPV = Sum of [CF_t ÷ (1 + r)^t] - C_0, where CF_t is cash flow, r is discount rate, and C_0 is initial outlay.",
+"size": 22,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"iddia": [
+{
+"cid": "c1bisfvub1z3se",
+"text": "NPV formula: NPV = Sum of [CF_t ÷ (1 + r)^t] - C_0, where CF_t is cash flow, r is discount rate, and C_0 is initial outlay.",
+"h": "ap25if4r9hc7",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "pfsqh5gr3b49i",
+"rol": "aday"
+},
+{
+"sid": "wce5y7eenq294",
+"pid": "p1hgvadezpg8e8",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b13pd0yw",
+"type": "rect",
+"x": 160,
+"y": 322,
+"w": 730,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13pwqz9",
+"type": "h",
+"x": 70,
+"y": 330,
+"w": 80,
+"h": 75,
+"text": "03",
+"size": 38,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13pi5ih",
+"type": "t",
+"x": 160,
+"y": 334,
+"w": 730,
+"h": 67,
+"text": "Present value factor: The sum of discount factors for 5 years at 9% equals 3.8897, yielding a total present value of inflows of 544,558 USD.",
+"size": 22,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"warn": [
+"Present value factor: The sum of discount factors for 5 years at 9% equals 3.8897, yielding a total present value of inflows of 544,558 USD."
+],
+"why": {
+"Present value factor: The sum of discount factors for 5 years at 9% equals 3.8897, yielding a total present value of inflows of 544,558 USD.": "Specific factor and sum not in excerpts."
+},
+"iddia": [
+{
+"cid": "c1t8b7vsicq34a",
+"text": "Present value factor: The sum of discount factors for 5 years at 9% equals 3.8897, yielding a total present value of inflows of 544,558 USD.",
+"h": "jebsxq1ybrdpy",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "wce5y7eenq294",
+"pid": "p17zpotc1hg91fc",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b13pl0xz",
+"type": "rect",
+"x": 160,
+"y": 407,
+"w": 730,
+"h": 2,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13pcmu4",
+"type": "h",
+"x": 70,
+"y": 415,
+"w": 80,
+"h": 75,
+"text": "04",
+"size": 38,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13p8adu",
+"type": "t",
+"x": 160,
+"y": 419,
+"w": 730,
+"h": 67,
+"text": "Project result: Subtracting the 500,000 USD initial investment results in a net present value of 44,558 USD, indicating profitability. [1, 4]",
+"size": 22,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"warn": [
+"Project result: Subtracting the 500,000 USD initial investment results in a net present value of 44,558 USD, indicating profitability. [1, 4]"
+],
+"why": {
+"Project result: Subtracting the 500,000 USD initial investment results in a net present value of 44,558 USD, indicating profitability. [1, 4]": "Specific subtraction and result not in excerpts."
+},
+"iddia": [
+{
+"cid": "cy44l88150btha",
+"text": "Project result: Subtracting the 500,000 USD initial investment results in a net present value of 44,558 USD, indicating profitability.",
+"h": "3s0f0g2xp2gc",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "pnfw3uy16zuheq",
+"rol": "aday"
+},
+{
+"sid": "wce5y7eenq294",
+"pid": "p1kuundhe0d8xr",
+"rol": "aday"
+}
+]
+}
+]
+}
+],
+"v": 2,
+"plan": {
+"id": "p3",
+"amac": "evidence",
+"istenen": "list",
+"tur": "list",
+"tasarim": "list"
+},
+"src": [
+"w1dmdb0cg6pq8c",
+"wce5y7eenq294"
+],
+"gorsel": {
+"q": "",
+"entity": "",
+"durum": "miss:veri"
+}
+},
+{
+"id": "mxp1b13qfbwi",
+"lay": "list",
+"bg": "clear",
+"notes": "The internal rate of return provides a percentage-based measure of an investment's inherent profitability. It functions as the break-even discount rate where net present value is precisely zero. Investors compare this percentage yield against their required rate of return to assess project viability. If the internal rate of return exceeds the cost of capital, the investment is deemed acceptable.\n\nSensitivity analysis is essential for evaluating how changes in key financial variables affect project outcomes. As the discount rate increases from seven percent to eleven percent, the net present value declines across all scenarios. This inverse relationship illustrates the vulnerability of project profitability to shifts in capital costs or required returns. Decision-makers use this analysis to understand risk margins before committing capital.",
+"els": [
+{
+"id": "mxp1b13qeqtl",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Internal Rate of Return Definition and Break-Even Yield",
+"size": 34,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13qlm3d",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13qefj0",
+"type": "ul",
+"x": 90,
+"y": 160,
+"w": 780,
+"h": 340,
+"text": "Definition: The discount rate that equates the present value of future cash inflows to the initial investment outlay [1, 2].\nBreak-even yield: Represents the exact threshold where project net present value equals zero in discounted cash flow analysis [2, 5].\nDecision rule: Accept the project if the calculated internal rate of return exceeds the company hurdle rate or cost of capital [2, 3].\nSensitivity analysis examines how fluctuations in the discount rate impact the resulting net present value of the project [3, 5].\nAt a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]",
+"size": 19,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"warn": [
+"At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.",
+"At a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]"
+],
+"why": {
+"At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.": "Specific 7% NPV figure not in excerpts.",
+"At a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]": "Specific 11% NPV figure not in excerpts."
+},
+"iddia": [
+{
+"cid": "c1hh7751ed201j",
+"text": "Definition: The discount rate that equates the present value of future cash inflows to the initial investment outlay [1, 2].",
+"h": "11vl30x1k3haxx",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "pp53t4e1su1nh0",
+"rol": "aday"
+},
+{
+"sid": "w17vm4b52cfp7",
+"pid": "puz661acd0jhg",
+"rol": "aday"
+},
+{
+"sid": "w55ob4e18dajxe",
+"pid": "p1lwnjcy3squlc",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "crhp8tf86f5rb",
+"text": "Break-even yield: Represents the exact threshold where project net present value equals zero in discounted cash flow analysis [2, 5].",
+"h": "88zajn1buojqb",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w17vm4b52cfp7",
+"pid": "p8iy7v0uuf6og",
+"rol": "aday"
+},
+{
+"sid": "w55ob4e18dajxe",
+"pid": "p1qeucu8lswov2",
+"rol": "aday"
+},
+{
+"sid": "w6izjbd1wcdcqb",
+"pid": "p16qjlco1lhke7q",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "capq47ty6rll5",
+"text": "Decision rule: Accept the project if the calculated internal rate of return exceeds the company hurdle rate or cost of capital [2, 3].",
+"h": "1nwhw347ipoey",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w17vm4b52cfp7",
+"pid": "pttsjmc50q09m",
+"rol": "aday"
+},
+{
+"sid": "w55ob4e18dajxe",
+"pid": "pbk5gwou3maag",
+"rol": "aday"
+},
+{
+"sid": "w6izjbd1wcdcqb",
+"pid": "p4of9k21lpnd46",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "c3m5gz31hwfct5",
+"text": "Sensitivity analysis examines how fluctuations in the discount rate impact the resulting net present value of the project [3, 5].",
+"h": "10ve8ti1hc7lte",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w6izjbd1wcdcqb",
+"pid": "ppw7pj21yskoyi",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "cg7mlh91h6rxc3",
+"text": "At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.",
+"h": "jsw8fmsai106",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "p1o9k61z1xomblf",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "c1xomadywi1frg",
+"text": "At a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily.",
+"h": "1bouqfzo2z1fb",
+"tur": "madde",
+"durum": "unverified",
+"kanit": []
+}
+]
+}
+],
+"plan": {
+"id": "p4",
+"amac": "definition",
+"istenen": "list",
+"tur": "list",
+"tasarim": "cards",
+"planli": 1,
+"cesit": 0,
+"cesitNeden": "duzen_zekasi"
+},
+"src": [
+"w1dmdb0cg6pq8c",
+"w17vm4b52cfp7",
+"w55ob4e18dajxe",
+"w6izjbd1wcdcqb"
+],
+"gorsel": {
+"q": "",
+"entity": "",
+"durum": "miss:sigmaz"
+}
+},
+{
+"id": "mxp1b13w5b9o",
+"lay": "two",
+"bg": "clear",
+"notes": "Net present value and internal rate of return offer complementary perspectives on capital investment opportunities. Net present value measures absolute dollar value creation while assuming reinvestment at the cost of capital. Internal rate of return provides a percentage yield but assumes reinvestment at the project rate itself. Financial managers frequently use both metrics in conjunction to reconcile scale differences and reinvestment assumptions.",
+"els": [
+{
+"id": "mxp1b13whmxc",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Comparative Evaluation of Net Present Value and Internal Rate of Return",
+"size": 34,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13wh1g1",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13whekx",
+"type": "rect",
+"x": 479,
+"y": 164,
+"w": 2,
+"h": 320,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#DCE6FF"
+},
+{
+"id": "mxp1b13wrgfz",
+"type": "t",
+"x": 70,
+"y": 160,
+"w": 380,
+"h": 40,
+"text": "Net Present Value",
+"size": 25,
+"color": "#2F6BFF",
+"align": "left",
+"bold": true
+},
+{
+"id": "mxp1b13wk6yk",
+"type": "rect",
+"x": 70,
+"y": 204,
+"w": 56,
+"h": 5,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b13wowx0",
+"type": "ul",
+"x": 60,
+"y": 222,
+"w": 390,
+"h": 260,
+"text": "Measures absolute dollar value added to the firm, making it the preferred metric for wealth maximization [1, 2].\nAssumes intermediate cash flows are reinvested at the specified discount rate or cost of capital.\nProvides a single unambiguous figure even when project cash flow patterns are complex or unconventional.",
+"size": 19,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"iddia": [
+{
+"cid": "cdt4biqeaggu0",
+"text": "Measures absolute dollar value added to the firm, making it the preferred metric for wealth maximization [1, 2].",
+"h": "1yuhskd1j408jr",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w17vm4b52cfp7",
+"pid": "p24yyqzxru5b",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "cphgsc0vk1tuu",
+"text": "Assumes intermediate cash flows are reinvested at the specified discount rate or cost of capital.",
+"h": "lu605spcp7pq",
+"tur": "madde",
+"durum": "unverified",
+"kanit": []
+},
+{
+"cid": "cqe8drsgve8wu",
+"text": "Provides a single unambiguous figure even when project cash flow patterns are complex or unconventional.",
+"h": "1hj4dxo14j6ggm",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "wz4khdcvzwnz4",
+"pid": "poak4wn15pi7xb",
+"rol": "aday"
+}
+]
+}
+]
+},
+{
+"id": "mxp1b13worhe",
+"type": "t",
+"x": 510,
+"y": 160,
+"w": 380,
+"h": 40,
+"text": "Internal Rate of Return",
+"size": 25,
+"color": "#2F6BFF",
+"align": "left",
+"bold": true
+},
+{
+"id": "mxp1b13wylyr",
+"type": "rect",
+"x": 510,
+"y": 204,
+"w": 56,
+"h": 5,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b13wcyuw",
+"type": "ul",
+"x": 500,
+"y": 222,
+"w": 390,
+"h": 260,
+"text": "Expresses profitability as a percentage yield, facilitating intuitive comparisons against hurdle rates [2, 6].\nAssumes intermediate cash inflows are reinvested at the internal rate of return itself, which can be unrealistic [1, 2].\nMay yield multiple solutions or conflict with net present value rankings when evaluating mutually exclusive projects. [1, 2, 6]",
+"size": 19,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"iddia": [
+{
+"cid": "c1s19sy4e1au3y",
+"text": "Expresses profitability as a percentage yield, facilitating intuitive comparisons against hurdle rates [2, 6].",
+"h": "bdp4odncq5d",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "wz4khdcvzwnz4",
+"pid": "plc1qmz1x3vagx",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "cffyjqjaaxfcj",
+"text": "Assumes intermediate cash inflows are reinvested at the internal rate of return itself, which can be unrealistic [1, 2].",
+"h": "agdpuy5ekam",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"pid": "pp53t4e1su1nh0",
+"rol": "aday"
+},
+{
+"sid": "wz4khdcvzwnz4",
+"pid": "psjuvrd7i03v9",
+"rol": "aday"
+}
+]
+},
+{
+"cid": "cri314t97q0tf",
+"text": "May yield multiple solutions or conflict with net present value rankings when evaluating mutually exclusive projects.",
+"h": "9ao1571qtnvgf",
+"tur": "madde",
+"durum": "unverified",
+"kanit": [
+{
+"sid": "wz4khdcvzwnz4",
+"pid": "p4e5ft91ge3l11",
+"rol": "aday"
+}
+]
+}
+]
+}
+],
+"v": 2,
+"plan": {
+"id": "p6",
+"amac": "comparison",
+"istenen": "two",
+"tur": "two",
+"tasarim": "comparison"
+},
+"src": [
+"w1dmdb0cg6pq8c",
+"w17vm4b52cfp7",
+"wz4khdcvzwnz4"
+],
+"gorsel": {
+"q": "",
+"entity": "",
+"durum": "miss:sigmaz"
+}
+},
+{
+"id": "mxp1b13wmanp",
+"lay": "list",
+"bg": "clear",
+"notes": "Capital budgeting metrics possess distinct limitations that require careful qualitative evaluation by management. Inaccurate cash flow forecasts can severely undermine the reliability of both net present value and internal rate of return models. Furthermore, internal rate of return fails to account for absolute project scale, potentially favoring small projects over larger value-creating investments. Recognizing these methodological constraints ensures more robust strategic decision-making.",
+"els": [
+{
+"id": "mxp1b175a10n",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "Limitations and Analytical Risks of Capital Budgeting Metrics",
+"size": 34,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b175j6qy",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b1754pbf",
+"type": "rect",
+"x": 70,
+"y": 156,
+"w": 820,
+"h": 100,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#EEF3FF"
+},
+{
+"id": "mxp1b1751dse",
+"type": "rect",
+"x": 70,
+"y": 156,
+"w": 8,
+"h": 100,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b1754hid",
+"type": "icon",
+"x": 98,
+"y": 189,
+"w": 34,
+"h": 34,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false,
+"icon": "alert"
+},
+{
+"id": "mxp1b175mh3g",
+"type": "t",
+"x": 150,
+"y": 170,
+"w": 724,
+"h": 74,
+"text": "Cash flow uncertainty: Relying on long-term projections introduces forecasting errors that skew investment appraisals [5, 8].",
+"size": 25,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b175cqpc",
+"type": "rect",
+"x": 70,
+"y": 268,
+"w": 820,
+"h": 100,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#EEF3FF"
+},
+{
+"id": "mxp1b1756i0g",
+"type": "rect",
+"x": 70,
+"y": 268,
+"w": 8,
+"h": 100,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b175hb5u",
+"type": "icon",
+"x": 98,
+"y": 301,
+"w": 34,
+"h": 34,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false,
+"icon": "activity"
+},
+{
+"id": "mxp1b17544df",
+"type": "t",
+"x": 150,
+"y": 282,
+"w": 724,
+"h": 74,
+"text": "Reinvestment assumptions: Internal rate of return unrealistic reinvestment rate assumption can distort true project yields [1, 2].",
+"size": 25,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b175li6i",
+"type": "rect",
+"x": 70,
+"y": 380,
+"w": 820,
+"h": 100,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#EEF3FF"
+},
+{
+"id": "mxp1b175van0",
+"type": "rect",
+"x": 70,
+"y": 380,
+"w": 8,
+"h": 100,
+"text": "",
+"size": 24,
+"color": "#0D1838",
+"align": "left",
+"bold": false,
+"fill": "#2F6BFF"
+},
+{
+"id": "mxp1b175ddd4",
+"type": "icon",
+"x": 98,
+"y": 413,
+"w": 34,
+"h": 34,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false,
+"icon": "trending-down"
+},
+{
+"id": "mxp1b1756kyi",
+"type": "t",
+"x": 150,
+"y": 394,
+"w": 724,
+"h": 74,
+"text": "Scale blindness: Percentage-based internal rate of return ignores absolute project size and capital magnitude. [1, 2, 5, 8]",
+"size": 25,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+}
+],
+"v": 5,
+"plan": {
+"id": "p7",
+"amac": "critique",
+"istenen": "list",
+"tur": "list",
+"tasarim": "cards"
+},
+"src": [
+"w1dmdb0cg6pq8c",
+"w17vm4b52cfp7",
+"w6izjbd1wcdcqb",
+"wcjicpzxoaf0z"
+],
+"gorsel": {
+"q": "",
+"entity": "",
+"durum": "miss:sigmaz"
+}
+},
+{
+"id": "mxp1b13w8j4m",
+"lay": "refs",
+"bg": "clear",
+"notes": "Do not read the list aloud. The figures in this deck are the fictional data you were given; these sources only support the concepts and formulas. Offer to share the links, then move on to the closing slide.",
+"els": [
+{
+"id": "mxp1b13w2oha",
+"type": "h",
+"x": 70,
+"y": 46,
+"w": 820,
+"h": 74,
+"text": "References",
+"size": 42,
+"color": "#0D1838",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13w8sk2",
+"type": "mark",
+"x": 70,
+"y": 118,
+"w": 190,
+"h": 16,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13w769o",
+"type": "ul",
+"x": 70,
+"y": 138,
+"w": 850,
+"h": 380,
+"text": "[1] NPV And IRR In Excel: A Quick Guide. (n.d.). https://covid.fabriciano.mg.gov.br/official-origin/npv-and-irr-in-excel-a-quick-guide-1767648042\n[2] Mastering the calculation of irr essentials and applications. (n.d.). https://talk.everout.com/calculation-of-irr\n[3] Internal Rate of Return: IRR: IRR vs NPV: Which One Should You Use for Investment Evaluation. (n.d.). https://fastercapital.com/content/Internal-Rate-of-Return--IRR---IRR-vs-NPV--Which-One-Should-You-Use-for-Investment-Evaluation.html\n[4] Methods Of Evaluating Capital Projects. (n.d.). https://fastercapital.com/topics/methods-of-evaluating-capital-projects.html/1\n[5] Method of Evaluating Capital Investment Proposals. (n.d.). https://accountinguide.com/method-of-evaluating-capital-investment-proposals\n[6] How to Calculate Internal Rate of Return (IRR)?. (n.d.). https://www.accountinghub-online.com/how-to-calculate-internal-rate-of-return-irr\n[7] Financial Statements. (n.d.). https://extension.okstate.edu/programs/farm-management-and-finance/e-farm-management-training/financing-a-farm/site-files/docs/evaluating-capital-investments-buying-the-big-ticket-items.pdf\n[8] Net present value. (n.d.). https://en.wikipedia.org/wiki/Net_present_value",
+"size": 17,
+"color": "#2A3550",
+"align": "left",
+"bold": false
+}
+]
+},
+{
+"id": "mxp1b13wuabf",
+"lay": "end",
+"bg": "navy",
+"notes": "Repeat the key messages once more in short sentences: Cash flow uncertainty, Reinvestment assumptions, Scale blindness. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+"els": [
+{
+"id": "mxp1b13w1phb",
+"type": "h",
+"x": 80,
+"y": 150,
+"w": 800,
+"h": 110,
+"text": "Thank you",
+"size": 64,
+"color": "#0D1838",
+"align": "center",
+"bold": false
+},
+{
+"id": "mxp1b13wijz2",
+"type": "mark",
+"x": 330,
+"y": 262,
+"w": 300,
+"h": 20,
+"text": "",
+"size": 24,
+"color": "#2F6BFF",
+"align": "left",
+"bold": false
+},
+{
+"id": "mxp1b13xlquw",
+"type": "t",
+"x": 80,
+"y": 300,
+"w": 800,
+"h": 50,
+"text": "Questions?",
+"size": 28,
+"color": "#2F6BFF",
+"align": "center",
+"bold": false
+}
+]
+}
+],
+"butunluk": {
+"sentetik": true,
+"talep": [
+"sınırl",
+"kısıt",
+"limitat",
+"caveat",
+"tablo",
+"table",
+"formül",
+"formul"
+],
+"donem": [],
+"yil": [],
+"seri": [],
+"soyulan": [],
+"yillik": [],
+"kaynakIstek": [],
+"gorselIstek": [
+"tablo"
+],
+"formul": [],
+"belirsiz": [],
+"turev": [],
+"yasak": [],
+"yasakSoz": [],
+"notIz": [],
+"notSayi": [],
+"uydur": [],
+"elenen": [],
+"deger": [
+500000,
+140000,
+5,
+9,
+7,
+11
+],
+"tablo": null,
+"birlesen": [
+{
+"a": "Internal Rate of Return Definition and Break-Even Yield",
+"b": "Discount Rate Sensitivity Analysis on Net Present Value",
+"t": "Internal Rate of Return Definition and Break-Even Yield"
+}
+],
+"cikan": [],
+"kritikCikan": [],
+"gundemYok": 0,
+"fazla": 0,
+"varsayim": [
+500000,
+140000,
+5,
+9
+],
+"mkimlik": {
+"nit": [
+"yillik"
+],
+"ad": [
+"yatirim"
+]
+}
+},
+"kaynaklar": [
+{
+"sid": "w1dmdb0cg6pq8c",
+"n": 1,
+"tur": "web",
+"baslik": "NPV And IRR In Excel: A Quick Guide",
+"url": "https://covid.fabriciano.mg.gov.br/official-origin/npv-and-irr-in-excel-a-quick-guide-1767648042",
+"site": "covid.fabriciano.mg.gov.br",
+"tarih": "",
+"apa": "covid.fabriciano.mg.gov.br. (n.d.). NPV And IRR In Excel: A Quick Guide. Retrieved December 15, 2026, from https://covid.fabriciano.mg.gov.br/official-origin/npv-and-irr-in-excel-a-quick-guide-1767648042",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": true,
+"sendika": null,
+"surum": 5,
+"durum": "official",
+"tur": "resmi",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "1ktgo3r1qdxlwd"
+},
+"parca": [
+{
+"pid": "p1gyto5filkbgj",
+"metin": "that the Excel NPV function calculates the present value of the cash flows *starting from the end of the first period*. Therefore, if you have an initial investment (cash outflow) at the beginning of the project (period 0), you need to add it separately to the result of the NPV function. This",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p44289nbgn8hj",
+"metin": "Finascsc: Is BCA Finance App The Future?](https://covid.fabriciano.mg.gov.br/official-origin/oscosc-finascsc-is-bca-finance-app-the-future-1767646865)\n\n### [PSCF Level 1: Your Guide To Corporate",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1o9k61z1xomblf",
+"metin": "## Understanding Net Present Value (NPV)\n\n**Net Present Value (NPV)** is a cornerstone of investment analysis. *It helps you determine whether a project or investment will be profitable by calculating the present value of all future cash flows*. Basically, it tells you if the investment is worth",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pfsqh5gr3b49i",
+"metin": "a specific period. Excel’s NPV function simplifies the calculation, allowing users to quickly assess the profitability of an investment.\n\nThe formula for NPV is:\n\nNPV = Σ (Cash Flow / (1 + Discount Rate)^Period)\n\nWhere:\n\nIn Excel, the NPV function simplifies this calculation. You input the",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pnfw3uy16zuheq",
+"metin": "Therefore, if you have an initial investment (cash outflow) at the beginning of the project (period 0), you need to add it separately to the result of the NPV function. This adjustment ensures an accurate NPV calculation.\n\nUnderstanding NPV is crucial for making informed investment decisions.",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pp53t4e1su1nh0",
+"metin": "The discount rate reflects the minimum return an investor expects to receive from an investment, considering its risk. Cash flows represent the inflows (positive values) and outflows (negative values) of money associated with the investment over a specific period. Excel’s NPV function simplifies",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 1
+},
+{
+"sid": "w17vm4b52cfp7",
+"n": 2,
+"tur": "web",
+"baslik": "Mastering the calculation of irr essentials and applications",
+"url": "https://talk.everout.com/calculation-of-irr",
+"site": "talk.everout.com",
+"tarih": "",
+"apa": "talk.everout.com. (n.d.). Mastering the calculation of irr essentials and applications. Retrieved December 15, 2026, from https://talk.everout.com/calculation-of-irr",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": null,
+"sendika": null,
+"surum": 5,
+"durum": "undated",
+"tur": "bilinmiyor",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "ahz3en14qy1st"
+},
+"parca": [
+{
+"pid": "pcjl7qjotzxr9",
+"metin": "in financial analysis, offering a precise metric to evaluate investment viability. By systematically solving for the discount rate that equates present value of cash inflows to outflows, IRR provides critical insights for capital allocation decisions. Its iterative nature demands both mathematical",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pr236xy1a1qkq8",
+"metin": "of an investment by determining the discount rate that equates the present value of projected cash inflows to the initial outlay. Unlike static measures, IRR accounts for the time value of money, making it indispensable for evaluating projects with varying cash flow patterns. Its iterative",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "puz661acd0jhg",
+"metin": "IRR stands as a cornerstone in financial analysis, offering a precise metric to evaluate investment viability. By systematically solving for the discount rate that equates present value of cash inflows to outflows, IRR provides critical insights for capital allocation decisions. Its iterative",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p8iy7v0uuf6og",
+"metin": "where the sum of discounted cash flows equals zero. This is expressed as:\n\n> NPV = Σ [CFt / (1 + r)t] – Initial Investment = 0\n\nHere, *CFt* represents the cash flow at time *t*, and *r* is the IRR. The solution requires iterative methods (e.g., Newton-Raphson) or financial calculators due to",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pttsjmc50q09m",
+"metin": "acceptance or rejection of a project based on IRR hinges on two fundamental decision rules:  \n 1. IRR ≥ Required Rate of Return (RRR): If the calculated IRR exceeds the investor’s minimum acceptable return (e.g., the weighted average cost of capital, WACC), the project is deemed viable. This rule",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p24yyqzxru5b",
+"metin": "IRR offers a percentage-based metric for performance evaluation, NPV’s absolute value and adherence to reinvestment rate assumptions make it the preferred metric for large-scale or mutually exclusive projects. However, IRR remains valuable for standalone projects or when comparing investments of",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 2
+},
+{
+"sid": "w55ob4e18dajxe",
+"n": 3,
+"tur": "web",
+"baslik": "Internal Rate of Return: IRR: IRR vs NPV: Which One Should You Use for Investment Evaluation",
+"url": "https://fastercapital.com/content/Internal-Rate-of-Return--IRR---IRR-vs-NPV--Which-One-Should-You-Use-for-Investment-Evaluation.html",
+"site": "fastercapital.com",
+"tarih": "",
+"apa": "fastercapital.com. (n.d.). Internal Rate of Return: IRR: IRR vs NPV: Which One Should You Use for Investment Evaluation. Retrieved December 15, 2026, from https://fastercapital.com/content/Internal-Rate-of-Return--IRR---IRR-vs-NPV--Which-One-Should-You-Use-for-Investment-Evaluation.html",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": null,
+"sendika": null,
+"surum": 5,
+"durum": "undated",
+"tur": "bilinmiyor",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "144jbcn1hxin73"
+},
+"parca": [
+{
+"pid": "p15c57u5o7qk0d",
+"metin": "Free Help and discounts from **FasterCapital**!\n\n2026 update summary\n\n**Summary:** The internal Rate of return (IRR) is a powerful financial metric used in investment evaluation. It plays a crucial role in assessing the profitability and feasibility of various projects, investments, and business",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1chyfzsgoryp8",
+"metin": "At its core, NPV quantifies the difference between the present value of cash inflows and outflows associated with an investment project. By discounting future cash flows to their present value, NPV accounts for the opportunity cost of capital. Let's explore NPV from different perspectives:\n\n1\\.",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pafhuextk0k1f",
+"metin": "the intricacies of IRR, exploring its definition, calculation, interpretation, and practical implications.\n\nKey takeaways\n\n1\\. Introduction to Internal Rate of Return (IRR)\n\n**1. What Is IRR?**\n\n\\- The IRR represents the [**discount rate at which the net",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1lwnjcy3squlc",
+"metin": "value (NPV) of cash flows becomes zero. In other words, it's the rate of return that equates the present value of [expected future",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1qeucu8lswov2",
+"metin": "interpretation, and practical implications.\n\nKey takeaways\n\n1\\. Introduction to Internal Rate of Return (IRR)\n\n**1. What Is IRR?**\n\n\\- The IRR represents the [**discount rate at which the net",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pbk5gwou3maag",
+"metin": "returns greater than the cost of capital. Investors often compare the IRR to their required rate of return (hurdle rate) to make investment decisions.\n\n\\- However, IRR has limitations:\n\n\\- **Multiple IRRs**: Some projects may have multiple IRRs, making interpretation complex.\n\n\\-",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 3
+},
+{
+"sid": "wce5y7eenq294",
+"n": 4,
+"tur": "web",
+"baslik": "Methods Of Evaluating Capital Projects",
+"url": "https://fastercapital.com/topics/methods-of-evaluating-capital-projects.html/1",
+"site": "fastercapital.com",
+"tarih": "",
+"apa": "fastercapital.com. (n.d.). Methods Of Evaluating Capital Projects. Retrieved December 15, 2026, from https://fastercapital.com/topics/methods-of-evaluating-capital-projects.html/1",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": null,
+"sendika": null,
+"surum": 5,
+"durum": "undated",
+"tur": "bilinmiyor",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "1i3shotxje2tz"
+},
+"parca": [
+{
+"pid": "p1266aq3voar0",
+"metin": "inflows to the initial** investment.\n\n- Formula: *[$$PI = rac{ ext{PV](https://fastercapital.com/keyword/pi-pv.html)* of Cash Inflows}}{\\text{Initial Investment}}$$\n\n- Example: For our project, calculate the PI:\n\n$$PI = \\frac{300,000}{(1+0.10)^1} + \\frac{400,000}{(1+0.10)^2} + \\ldots +",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1hgvadezpg8e8",
+"metin": "flows back to the present** using *[a discount rate](https://fastercapital.com/keyword/discount-rate.html)* (usually the cost of capital).\n\n- Formula: $$NPV = \\sum\\_{t=0}^{T} \\frac{CF\\_t}{(1+r)^t} - C\\_0$$\n\n- Example: Suppose we're assessing a manufacturing expansion project. The initial",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p17zpotc1hg91fc",
+"metin": "flows](https://fastercapital.com/keyword/annual-cash-flows.html)*, the payback period would be 5 years ($100,000 divided by $20,000).\n\n2. Net Present Value (NPV): NPV takes into account the time value of money by **discounting future cash flows** to their present value. *[A positive",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1kuundhe0d8xr",
+"metin": "investment is $1 million, and expected *[cash flows](https://fastercapital.com/keyword/cash-flows.html)* over five years are $300,000, $400,000, $500,000, $600,000, and $700,000. If the discount rate is 10%, the NPV is calculated as follows:\n\n$$NPV = \\frac{300,000}{(1+0.10)^1} +",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 4
+},
+{
+"sid": "w6izjbd1wcdcqb",
+"n": 5,
+"tur": "web",
+"baslik": "Method of Evaluating Capital Investment Proposals",
+"url": "https://accountinguide.com/method-of-evaluating-capital-investment-proposals",
+"site": "accountinguide.com",
+"tarih": "",
+"apa": "accountinguide.com. (n.d.). Method of Evaluating Capital Investment Proposals. Retrieved December 15, 2026, from https://accountinguide.com/method-of-evaluating-capital-investment-proposals",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": null,
+"sendika": null,
+"surum": 5,
+"durum": "undated",
+"tur": "bilinmiyor",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "so085ed3hz7q"
+},
+"parca": [
+{
+"pid": "p1yadwzvf99429",
+"metin": "a fixed asset such as land, buildings, and machinery rather than daily operations. The company expects to generate a return from such an investment.\n\nThe company invests more capital to expand the operation, create new products, and increase production. Sometimes, new investment also helps",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p9ycgbj10j6j97",
+"metin": "the four methods which used to evaluate capital investment proposals:\n\n* The average rate of return method\n* The payback period method\n* The net present value method\n* The internal rate of return method.\n\n### The average rate of return method (ARR)\n\nARR is the rate of return that the company",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pma5n3k1bzbanw",
+"metin": "with limited financial expertise.\n* **Focus on average annual return:** Unlike more sophisticated methods like Net Present Value (NPV) or Internal Rate of Return (IRR), ARR does not consider the timing of cash flows. It assumes a uniform annual return throughout the investment’s life, which",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p16qjlco1lhke7q",
+"metin": "generated by the project.\n\n**Key characteristics of the IRR method:**\n\n* **Profitability metric:** By equating NPV to zero, IRR effectively represents the **break-even discount rate** for the project. A higher IRR signifies a more attractive investment, as it implies a superior internal rate of",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p4of9k21lpnd46",
+"metin": "be a useful tool for the initial screening of potential investment options. It provides a quick indication of relative profitability, allowing decision-makers to prioritize options for further analysis.\n* **Limited to short-term projects:** The time value of money becomes increasingly important",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "ppw7pj21yskoyi",
+"metin": "potentially posing a barrier for those unfamiliar with financial concepts.\n* **Discount rate sensitivity:** The chosen discount rate significantly impacts the NPV result. Selecting an inappropriate rate can lead to misleading conclusions. Careful consideration of relevant cost of capital or",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 5
+},
+{
+"sid": "wz4khdcvzwnz4",
+"n": 6,
+"tur": "web",
+"baslik": "How to Calculate Internal Rate of Return (IRR)?",
+"url": "https://www.accountinghub-online.com/how-to-calculate-internal-rate-of-return-irr",
+"site": "accountinghub-online.com",
+"tarih": "",
+"apa": "accountinghub-online.com. (n.d.). How to Calculate Internal Rate of Return (IRR)?. Retrieved December 15, 2026, from https://www.accountinghub-online.com/how-to-calculate-internal-rate-of-return-irr",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": null,
+"sendika": null,
+"surum": 5,
+"durum": "undated",
+"tur": "bilinmiyor",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "mzx6zt1xg0lwh"
+},
+"parca": [
+{
+"pid": "poak4wn15pi7xb",
+"metin": "return in present terms same the NPV method which makes the comparison easier\n- The percentage term of IRR can easily be compared with WACC\n- It provides the opportunity to compare different investment and project appraisals\n\n## How to Calculate Internal Rate of Return?\n\nThe internal rate of return",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "plc1qmz1x3vagx",
+"metin": "methods such as payback period analysis.\n\n- IRR focuses on discounting cash flows in NPV terms i.e. it emphasis more on cash flows than the profitability of the project\n- Takes into account the initial investment in the project and full cash flows arising over the project life\n- Its percentage",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "psjuvrd7i03v9",
+"metin": "then becomes the threshold rate of return in project appraisals.\n\nIn this article, we will cover how to calculate the internal rate of return (IRR). This includes the key definition, Formula, example calculation as well as advantages and limitations.\n\n## What is Internal",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p4e5ft91ge3l11",
+"metin": "considers future cash flows only, discounting to present value\n- It ignores future cash flows that may arise during the project\n- It may offer multiple IRRs with using different interest costs\n- In absolute terms, IRR offers no precise information about the project profitability\n- IRR and NPV",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 6
+},
+{
+"sid": "wcul1g68eljqu",
+"n": 7,
+"tur": "web",
+"baslik": "Financial Statements",
+"url": "https://extension.okstate.edu/programs/farm-management-and-finance/e-farm-management-training/financing-a-farm/site-files/docs/evaluating-capital-investments-buying-the-big-ticket-items.pdf",
+"site": "extension.okstate.edu",
+"tarih": "",
+"apa": "extension.okstate.edu. (n.d.). Financial Statements. Retrieved December 15, 2026, from https://extension.okstate.edu/programs/farm-management-and-finance/e-farm-management-training/financing-a-farm/site-files/docs/evaluating-capital-investments-buying-the-big-ticket-items.pdf",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": true,
+"sendika": null,
+"surum": 5,
+"durum": "academic_site",
+"tur": "akademik_kurum",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "1rdhbbl10xndat"
+},
+"parca": [
+{
+"pid": "p1oe83oa86skpa",
+"metin": "make something a capital investment. First, it is something that is not “used up” in just one production cycle, but rather can be utilized for a period of time. So inputs like fertilizer or feed would not be considered a capital investment, because we use them up as we buy them.",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1av2uxhfx3eyt",
+"metin": "one year, and again, most of the time we are talking about things that cost a significant amount of money. The second characteristic that must be present in order for something to be considered a “capital investment” is that it does (or would if we are considering buying something) have some",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1pfg89ndg2g41",
+"metin": "for you. What is important here is that you understand the concept.\n\nAnother profitability evaluation tool that is closely related to NPV, is Internal rate of return or IRR. Without getting too bogged down in details, when doing the NPV calculation on any set of facts (net cash flows), the",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "prvf1eo14vxfu",
+"metin": "process of evaluating capital investments is “capital budgeting”. The steps to evaluating capital investments (from an economic perspective) include 1. Identifying the alternatives to consider, 2. Estimate streams of cash receipts and cash costs over the expected life of the asset for each",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pn7wpvrad3tl",
+"metin": "“capital budgeting”. The steps to evaluating capital investments (from an economic perspective) include 1. Identifying the alternatives to consider, 2. Estimate streams of cash receipts and cash costs over the expected life of the asset for each alternative, 3. Evaluate feasibility and profitability",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "p1akxex755tryd",
+"metin": "but when compounding, we multiply dollars today time 1 plus the interest rate to the nth power. For example, 1 dollar invested for 3 years at 8% annually compounding interest would be worth 1.26 in three years.\n\nWhat’s the point, if we are using money that we have on hand to buy things there",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 7
+},
+{
+"sid": "wcjicpzxoaf0z",
+"n": 8,
+"tur": "wiki",
+"baslik": "Net present value",
+"url": "https://en.wikipedia.org/wiki/Net_present_value",
+"site": "en.wikipedia.org",
+"tarih": "",
+"apa": "en.wikipedia.org. (n.d.). Net present value. Retrieved December 15, 2026, from https://en.wikipedia.org/wiki/Net_present_value",
+"erisim": "December 15, 2026",
+"ref": null,
+"kalite": {
+"guvenilir": null,
+"sendika": null,
+"surum": 5,
+"durum": "wiki",
+"tur": "ansiklopedi",
+"yil": null,
+"tarih": "yok",
+"doi": null,
+"yontem": null,
+"kunye": [
+"tarih"
+],
+"imza": "lsdrrk1c3gzjs"
+},
+"parca": [
+{
+"pid": "p175epj1v7a0o7",
+"metin": "between two mutually exclusive alternatives, the one yielding the higher NPV should be selected. A positive net present value indicates that the projected earnings generated by a project or investment (in present dollars) exceeds the anticipated costs (also in present dollars). This concept is the",
+"yer": null,
+"tur": "pasaj"
+},
+{
+"pid": "pd9mdap1p0eo5f",
+"metin": "as:NPV(i,N)=∑t=0NRt(1+i)tBy convention, the initial period occurs at time t=0, where cash flows in successive periods are then discounted from t=1,2,3... and so on. Furthermore, all future cash flows during a period are assumed to be at the end of each period. For constant cash flow R, the net",
+"yer": null,
+"tur": "pasaj"
+}
+],
+"kid": 8
+}
+],
+"yol": {
+"k": "research",
+"yedek": 0,
+"kaynak": 8,
+"istek": 10,
+"tam": 1,
+"uret": [
+"mxp1b132hlb5",
+"mxp1b13xbvdx",
+"mxp1b13202dj",
+"mxp1b133duv6",
+"mxp1b13p02zf",
+"mxp1b13qfbwi",
+"mxp1b13w5b9o",
+"mxp1b13wmanp",
+"mxp1b13w8j4m",
+"mxp1b13wuabf"
+],
+"gereksinim": [],
+"kapi": {
+"denetim": "sorunlu",
+"iddia": 29,
+"denetlenen": 29,
+"destek": 5,
+"cikan": 0,
+"notCikan": 0,
+"bos": 0,
+"cikti": [
+{
+"tur": "tablo",
+"durum": "eksik",
+"asetat": []
+},
+{
+"tur": "hesap",
+"durum": "eksik",
+"asetat": []
+}
+],
+"hesapEksik": 2,
+"hesapZorunlu": 2,
+"kapsam": {
+"madde": [
+25,
+25
+],
+"not": [
+4,
+28
+],
+"tablo": [
+0,
+0
+],
+"hesap": 0,
+"ortak": {
+"tablo": 0,
+"not": 0,
+"sorunlu": 0
+},
+"aday": {
+"madde": 25,
+"not": 4,
+"tablo": 0
+}
+},
+"karar": {
+"destekli": 24,
+"desteksiz": 5,
+"celiskili": 0,
+"denetlenmeyen": 0
+}
+},
+"ekCagri": 1
+}
+}

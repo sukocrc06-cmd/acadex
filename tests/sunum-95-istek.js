@@ -126,7 +126,8 @@ test('M3 etiket eşlemesi kaldırılırsa B6 ham kök gösterir', () => {
 });
 
 test('M4 çok konulu başlık ifade kuralı kaldırılırsa FQ07 (marginal cost) kaçar', () => {
-  const KM = kur(degis(INK, "if (q.kok.length >= 2 && /,|\\s(?:and|ve|&)\\s/i.test(bas) && !ndIfadeVar(govde, q.ad))", 'if (false)'));
+  /* MASTER V3 FIX-01: ifade kuralının koşulu ndCokKonu(bas) oldu ("ve/and" ile biten boyut listesi çok konu sayılmaz); mutasyon aynı kuralı kaldırır */
+  const KM = kur(degis(INK, "if (q.kok.length >= 2 && ndCokKonu(bas) && !ndIfadeVar(govde, q.ad)", 'if (false'));
   assert.ok(!scm(KM, finDeste(KM)).some((x) => /marginal cost/.test(x)));
 });
 

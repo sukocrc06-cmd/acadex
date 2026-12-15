@@ -23,7 +23,7 @@ test('H1 kanıt kontrolü süreç durumu: kapalı / sürüyor (otomatik ya da el
   assert.equal(surec({ d }), '');
 });
 test('H2 panel sayacı: bakılmayan iddia sayısı süreç durumuyla yazılır ("kontrol ediliyor…"), bitince "bakılmadı"; EN karşılıkları var', () => {
-  const s = cut("    if (top + kz.bakilmadi) h += '<p class=\"im-kz\" data-im-kanit>", "    if (Pt.oto.length");
+  const s = cut("    if (top + kz.bakilmadi) h += (kz.celiski", "    if (Pt.oto.length");      /* MASTER V3 F2-D03: satır "Kanıt ayrıntıları" altına taşındı; içerik aynı */
   assert.match(s, /data-im-surec="' \+ idSurec\(d\)/);
   ['kontrol ediliyor…', 'kontrol sırada', 'bakılmadı (kanıt kontrolü kapalı)'].forEach((k) => { assert.ok(s.includes(k), k); assert.ok(INK.includes("'{#} " + k + "': '{#} "), 'EN: ' + k); });
   assert.match(cut('  var iddiaOtomatik = function', '  var idOtoBekle = '), /idOtoKos = iddiaKontrol[\s\S]*if \(D === deck && typeof imPaint === 'function'\) try \{ imPaint\(\); \}[\s\S]*return idOtoKos;/, 'başlarken ve bitince panel yeniden boyanır');
@@ -92,7 +92,7 @@ test('R2-9b kapsam ve ölçüt görünür: son QA "sorun bulunmadı" kapsamını
   assert.ok(!INK.includes("', hepsi kaynakta var'"), 'sayı eşleşmesi "hepsi kaynakta var" demez'); assert.ok(INK.includes('yalnız sayı eşleşmesi; atıf ve anlam desteği ayrıca denetlenir'));
   assert.match(INK, /'\. asetat kalabalık \(' \+ b\.length \+ ' madde, ' \+ len \+ ' harf; sınır: 5’ten fazla madde ya da 560 harf\)/);
   assert.match(INK, /maxlength="80" value="' \+ X\(s\.t\) \+ '" title="' \+ X\(s\.t\) \+ '" data-st-t=""/);
-  assert.match(cut('    var imSat = function (g) {', "    if (Ga.length) h +="), /data-im-cumle title="' \+ X\(cm\) \+ '"/);
+  assert.match(cut('    var imSat = function (g) {', "    /* MASTER V3 F1-03/F1-05"), /data-im-cumle title="' \+ X\(cm\) \+ '"/);
   const EN = fs.readFileSync(path.join(__dirname, '..', 'js/i18n-en.js'), 'utf8'); assert.ok(EN.includes('"{#}. asetat kalabalık ({#} madde, {#} harf; sınır:'));
   assert.match(cut('  var imOnizle = function', '  /* #93 §B5/§B6'), /imDug\('data-im-uygula', 'uygula', true, !uyg\)/, 'uygulanacak öneri yoksa uygula kapalı');
 });
@@ -109,7 +109,7 @@ test('R2-9c rozet puanın neyi ölçtüğünü söyler; açık inceleme bulgusuy
   assert.equal(k.metin, 'kalite 100/100'); assert.ok(!k.bilesen.some((x) => /yayına hazır demek değil/.test(x)), 'karşı örnek: hazır destede uyarı yok');
   k = KE({ score: 100 }, { score: 100 }, null, nr);
   assert.ok(!k.bilesen.some((x) => /puanın ölçtüğü|yayına hazır demek/.test(x)), 'bo yoksa yeni bileşen yok (#87 sırası)');
-  assert.match(INK, /' — biçim ve içerik kurallarında sorun bulunmadı \(kaynak doğruluğu ayrıca denetlenir\)\.'/);
+  assert.match(INK, /': biçim ve içerik kurallarında sorun bulunmadı \(kaynak doğruluğu ayrıca denetlenir\)\.'/);
 });
 
 test('R2-12 teşhis (teshisKur): sürüm/yol/ilk-son plan/düşen/tamamlanan/ek çağrı/ret kodu/onarım (uygulanan ≠ kapanan)/QA ve dışa aktarım revizyonu; metin, not, kaynak içeriği yok', () => {
@@ -130,7 +130,7 @@ test('R2-12 teşhis (teshisKur): sürüm/yol/ilk-son plan/düşen/tamamlanan/ek 
   assert.deepEqual(T2(d).derleme, { istemci: '95-r3', sunucu: '95-r3' });
   /* #95-R3-FINAL: final derleme ara çıktıdan (95-r3) ayrı; istemci ve sunucu aynı kimliği taşır (sürüm 95 ve ?v= önbellek sözleşmesi değişmez) */
   const di = (INK.match(/var ISTEMCI_DERLEME = '([^']+)';/) || [])[1], ds = (SRV.match(/const SUNUM_DERLEME = "([^"]+)";/) || [])[1];
-  assert.equal(di, '96-e2e'); assert.equal(ds, di, 'istemci ve sunucu derlemesi eşit'); assert.match(SRV, /surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor,/);
+  assert.equal(di, 'v3-ff');      /* MASTER V3 FINAL FIX: yeni sunucu "dogrulanmadi" nedeni gönderir; eski sekme derleme farkıyla "uyumsuz" sayılmalı */ assert.equal(ds, di, 'istemci ve sunucu derlemesi eşit'); assert.match(SRV, /surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor,/);
   assert.match(INK, /derleme: r && r\.engine && typeof r\.engine\.derleme === 'string' \? r\.engine\.derleme\.slice\(0, 24\) : null/);
   assert.match(INK, /if \(r\.yol && typeof teshisKur === 'function'\) r\.teshis = teshisKur\(d\);/);
   assert.match(INK, /disaIz\.set\(d, \{ k: deckKey\(d\), tur: tur \}\)/, 'PDF/PPTX dışa aktarımı revizyonu işaretler (deste nesnesine yazmadan)');

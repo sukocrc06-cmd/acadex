@@ -59,7 +59,7 @@ const kos = async (govde, o) => {
       if (gorev === 'yazim') { if (o.iptalYazimda) ac.abort(); if (o.gemYazim) return o.gemYazim(model); return gm(JSON.stringify(YAZAR)); }
       if (gorev === 'arama') return gm(JSON.stringify(ARAMA));
       if (gorev === 'anlam') return o.anlam503 ? hataY(503) : gm(o.anlamYaniti ? o.anlamYaniti(us) : anlamYanit(us));
-      if (gorev === 'not') return gm(JSON.stringify({ r: [] }));
+      if (gorev === 'not') { if (o.ilkNot503 && !o._not503) { o._not503 = 1; return hataY(503); } return gm(JSON.stringify({ r: [] })); }      /* MASTER V3 FIX-02: ilk not çağrısı geçici hata → ikinci deneme yazım modeliyle */
       return hataY(404); }
     if (!/api\.groq\.com/.test(url)) return hataY(404);
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
@@ -163,8 +163,13 @@ test('M1 RC1 geri alınırsa (çağrı yeri + yardim + gmCagir bekçisi) A2 sena
   let K = degis(SRV_K, 'genisBaglam ? "gemini" : "groq", yzIz.saglayici === "gemini" ? yzIz.model || "" : "")', 'genisBaglam ? "gemini" : "groq", yzIz.model || "")');
   K = degis(K, 'const gmm = /^gemini-/.test(gmModel) ? gmModel : aiModel(', 'const gmm = gmModel || aiModel(');
   K = degis(K, 'if (!/^gemini-[\\w.-]+$/.test(String(m.model || ""))) { s.durum = "model"; s.hata = "model_saglayici"; return s; }', '');
-  const r = await kos({}, { kaynak: derle(K), gemYazim: (m) => (/lite/.test(m) ? hataY(503) : hataY(503)) });
+  /* MASTER V3 FIX-02: not/anlam önce plan modeline (lite) gider; yazım modeli (burada Groq yazdığı için gpt-oss) yalnız geçici hatadan sonraki ikinci denemede kullanılır.
+     RC1 korumaları kaldırılınca yanlış model o denemede Gemini'ye gider: ilk not çağrısı 503 verdirilir. */
+  const r = await kos({}, { kaynak: derle(K), ilkNot503: 1, gemYazim: (m) => (/lite/.test(m) ? hataY(503) : hataY(503)) });
   assert.ok(gemYanlis(r.iz).some((x) => /gpt-oss/.test(x.model)), 'mutasyon yakalandı: ' + JSON.stringify(r.iz.filter((x) => x.p === 'gemini')));
+  const r0 = await kos({}, { ilkNot503: 1, gemYazim: (m) => (/lite/.test(m) ? hataY(503) : hataY(503)) });
+  assert.deepEqual(gemYanlis(r0.iz), [], 'asıl kodda aynı senaryoda Gemini uç noktasına yalnız gemini-*');
+  assert.ok(r0.iz.filter((x) => x.p === 'gemini' && x.gorev === 'not').length === 2, 'not: plan modeli 503 → TEK yeniden deneme: ' + JSON.stringify(r0.iz.filter((x) => x.gorev === 'not')));
 });
 
 test('M2 açık kanıt durumu kapısı kaldırılırsa çıktı sorunlu görünmez — A1 bunu yakalar', async () => {

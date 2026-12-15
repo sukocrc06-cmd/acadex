@@ -101,7 +101,9 @@ test('A5 üretim motoru: varsayılan gemini → arama planı ve görsel ipucu ö
 });
 test('A6 kanıt/onarım/sohbet Groq gövdesi Gemini motorunda önce Gemini (motorFetch); koşuda iki Gemini 5xx sonrası küçük işler Groq; Gemini çağrı tavanı', () => {
   ['icerikOnar', 'sohbetDuzenle', 'iddiaIsle'].forEach((f) => assert.match(SRV_K, new RegExp('await ' + f + '\\(body, u\\.user\\.id, \\{ env: \\(k\\) => Deno\\.env\\.get\\(k\\), fetch: motorFetch\\(fetch, "'), f));
-  assert.match(SRV_K, /cagri\.gemini < GM_KOSU_MAX && gmHata < 2\)/); assert.match(SRV_K, /if \(r\.durum === "sunucu" \|\| r\.durum === "zaman"\) gmHata\+\+;/);
+  assert.match(SRV_K, /cagri\.gemini < GM_KOSU_MAX && gmHata < 2\)/); /* MASTER V3 FIX-02 (BİLEREK): görev içi yeniden deneme eklendi; kesici yine yalnız 5xx/zaman aşımını sayar ama GÖREV başına bir kez (gHataSay), yoksa
+     tek görevin iki denemesi koşunun iki hakkını tüketip anlam denetimini Gemini'siz bırakıyordu (davranış: tests/sunum-v3-final.js T06b, mutasyonlu) */
+  assert.match(SRV_K, /if \(\(r\.durum === "sunucu" \|\| r\.durum === "zaman"\) && !gHataSay\) \{ gmHata\+\+; gHataSay = true; \}/);
   assert.match(SRV_K, /const motorModu = [^\n]*=== "hibrit" \? "hibrit" : "gemini"/);
   assert.match(SRV_K, /if \(r\.durum === "sunucu" \|\| r\.durum === "zaman" \|\| r\.durum === "kota"\) dus = 1;/, 'motorFetch: işlem içinde bir Gemini düşüşünden sonra Gemini yeniden beklenmez');
   assert.ok(['gf', 'gn'].every((v) => SRV_K.includes('if (!' + v + '.ok && gk && motorModu((k) => Deno.env.get(k)) === "hibrit") ' + v + ' = await groq(gk, "openai/gpt-oss-20b"')), 'Gemini motorunda Groq 20b ikinci yedeği yok');
@@ -124,7 +126,7 @@ test('A8 #87 görsel planlayıcı: ipucusuz asetat planlayıcıya gider; "öğre
   assert.equal(ev2.plan, 'yedek'); assert.equal(ev2.istenen, 2, 'planlayıcı yoksa eski yedek');
   assert.match(SRV_K, /const aiTamam = \(s: AiSonuc\) => s\.durum === "tamam" && s\.finish !== "MAX_TOKENS";/);
   assert.match(SRV_K, /kesik: s\.finish === "MAX_TOKENS" \? 1 : 0, json:/);
-  assert.match(SRV_K, /\? "minimal" : "low"/); assert.match(SRV_K, /dusun: gorev === "anlam" \? "low" : kisaDusun\(gmm/);
+  assert.match(SRV_K, /\? "minimal" : "low"/); assert.match(SRV_K, /dusun: gorev === "anlam" \? "low" : kisaDusun\((?:gmm|mdl)/);
   assert.match(SRV_K, /ymKotu\(modeller\[0\], Date\.now\(\)\)\) \{ modeller = \[modeller\[1\], modeller\[0\]\];/, 'sağlıksız birincil yazım modeli ikinci sıraya');
   assert.match(SRV_K, /yardim\("arama_plan", [^\n]*"openai\/gpt-oss-20b", 1200, 15000\)/, 'Groq arama planı JSON kesilmesin');
 });

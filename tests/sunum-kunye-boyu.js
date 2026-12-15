@@ -57,7 +57,9 @@ test('A3 yerleşim işlevleri saf geometri kalır; boy yerleşimden sonra verili
   assert.match(ink, /kc\.text = kun0\[j\]; kunyeUydur\(s, kc\);/, 'düzen değişiminde eski künye metni geri yazılınca');
   assert.match(cut('  var kunyeKaydir = function', '\n  };'), /if \(o\.w !== ow\) kunyeBoy\(s, c\);[^\n]*\n[^\n]*ce\.style\.height = c\.h \+ 'px';/);
   assert.match(cut('  var kunyeSonra = function', '\n'), /yaziSonra\(function \(hemen\) \{[^\n]*'kunye:' \+ c\.id\)/, 'yazı yaşam döngüsü: aynı anahtarlı işten sonuncusu');
-  assert.equal(ink.split('fitSlide(').length - 1, 5, 'yeni fitSlide çağrısı yok');
+  /* MASTER V3 F2-D05: v1.0 Paket E'nin belgeli tek fitSlide çağrısı ayrı sayılır (bkz. sunum-anlati-yogunluk A1); öteki çağrıların sayısı aynı kural */
+  const pE = 'yaziFit(y); fitSlide(y);      /* v1.0 Paket E'; assert.equal(ink.split(pE).length, 2, 'Paket E çağrısı tek');
+  assert.equal(ink.split(pE).join('').split('fitSlide(').length - 1, 5, 'yeni fitSlide çağrısı yok');
   assert.deepEqual(Object.keys(eval('(' + cut('  var YUVA = ', ';\n').slice('  var YUVA = '.length) + ')')).sort(), ['iki', 'kapak', 'kunye', 'orta', 'sag', 'sol', 'tam', 'yan', 'yer']);
   assert.match(ink, /kunye: \{ h: 22, ara: 4, boy: 12 \}/, 'tek satırlık kompakt boy korunur; kör 34 px yok');
 });

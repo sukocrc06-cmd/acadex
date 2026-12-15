@@ -124,7 +124,7 @@ test('B2 kaynak niteliği genel sınıflarla (konu listesi değil): satış/ür�
   assert.equal(knSinif('https://www.example.org/a', 'SATIN AL – Konteyner'), 'ticari'); assert.equal(knSinif('https://www.example.org/a', 'BUY NOW – Container'), 'ticari');
 });
 test('B3 istemci kalite: zayıf tür yalnız bilgi (SOURCE_WEAK_TYPE info), "güvenilmez" yazılmaz (guvenilir true|null); kalite sürümü 4; kaynakça notu "her bilgi bu kaynaklardan" diye yanlış güvence vermez', () => {
-  assert.match(ink, /var KK_SURUM = 5;/);      /* #92: tür kümesi genişledi (arac, sinav), eski kayıt yeniden hesaplanır */
+  assert.match(ink, /var KK_SURUM = 6;/);      /* #92: tür kümesi genişledi (arac, sinav), eski kayıt yeniden hesaplanır; MASTER V3 FIX-07: geri/yz/parazit/topluluk → 6 */
   assert.match(ink, /SOURCE_WEAK_TYPE: \['info',/);
   assert.match(ink, /guv = !!h && KK_GUVEN\.test\(h\) && !nit/);
   assert.doesNotMatch(ink, /every fact and number in the deck comes from these sources|Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini|bütün verilerin bu kaynaklardan geldiğini|every figure in the deck comes from these sources/);

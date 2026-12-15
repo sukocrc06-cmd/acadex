@@ -147,15 +147,17 @@ test('R4H2-AKIS asetat_uret notunun tek yolu: tek istek yeri, yanıt yalnız imT
 
 if (!CHROME) console.log('  ATLANDI  E1–E3 (gerçek Chrome yok). Bu testler GEÇTİ sayılmadı.');
 else {
-  test('E1 Codex akışı uçtan uca: tek asetat Gemini 503 → Groq (2 deneme) → otomatik toplu onarım GİTMEZ; yerel onarım sürer; toplam hedefli sağlayıcı denemesi 2; ana üretim çağrıları ayrı', async () => {
+  /* MASTER V3 FIX-03 (BİLEREK değişen sözleşme): hak öğrenci İŞLEMİ başınadır. Tek asetatın Gemini 503 + Groq yedeği TEK hak harcar (eskiden 2: ardından otomatik
+     onarım hiç gidemiyordu, canlı Faz 4 P1-4); otomatik toplu onarım ikinci hakla gider; E3 (istemci sayacı sıfırlanmış) sunucuda çağrısız "butce". Fiziksel ≤ 4. */
+  test('E1 Codex akışı uçtan uca (FIX-03): tek asetat Gemini 503 → Groq = 1 hak → otomatik toplu onarım ikinci hakla GİDER; E3 çağrısız "butce"; fiziksel hedefli çağrı ≤ 4; yerel onarım sürer; ana üretim çağrıları ayrı', async () => {
     const r = await kos({ tekGemini: '503' }), o = r.o;
     assert.ok(o.plan.model.length >= 1, 'model işi var (otomatik toplu onarım adayı): ' + JSON.stringify(o.plan));
     assert.deepEqual([r.say.asetat_uret && r.say.asetat_uret.gemini, r.say.asetat_uret && r.say.asetat_uret.groq], [1, 1], 'tek asetat: Gemini 503 + Groq');
-    assert.equal(o.yeni, 1, 'düşen öğe eklendi'); assert.equal(o.ek, 2, 'istemci sayacı iki denemeyi saydı');
+    assert.equal(o.yeni, 1, 'düşen öğe eklendi'); assert.equal(o.ek, 2, 'istemci sayacı iki İŞLEMİ saydı (tek asetat + otomatik toplu onarım)');
     const otoIstek = r.istek.filter((x) => x.action === 'toplu_onar' && x.oto);
-    assert.equal(otoIstek.length, 1, 'otomatik akışta toplu onarım isteği yok; tek istek E3 (elle) — ' + JSON.stringify(r.istek));
-    assert.equal((r.say.toplu_onar || {}).gemini || 0, 0); assert.equal((r.say.toplu_onar || {}).groq || 0, 0);
-    assert.equal(hedefli(r.say), 2, 'toplam hedefli deneme 2: ' + JSON.stringify(r.say));
+    assert.equal(otoIstek.length, 2, 'otomatik toplu onarım ikinci hakla + E3 — ' + JSON.stringify(r.istek)); assert.deepEqual([otoIstek[0].bilet, otoIstek[0].butce], [true, 1]);
+    assert.ok(((r.say.toplu_onar || {}).gemini || 0) + ((r.say.toplu_onar || {}).groq || 0) >= 1, 'otomatik toplu onarım sağlayıcıya gitti');
+    assert.ok(hedefli(r.say) >= 3 && hedefli(r.say) <= 4, 'fiziksel hedefli deneme 3–4 (tavan 4): ' + JSON.stringify(r.say));
     assert.deepEqual(o.e3, { durum: 'butce', kalan: 0 }, 'E3: istemci sayacı sıfırlansa da sunucu tükenmiş bileti çağrısız reddeder');
     assert.ok(o.yap.some((y) => /Asetat|Slide/.test(y)), 'yerel onarımlar yapıldı: ' + JSON.stringify(o.yap));
     console.log('        ölçüm E1: üretim ' + JSON.stringify(r.uretim) + ' · hedefli ' + JSON.stringify({ asetat_uret: r.say.asetat_uret, toplu_onar: r.say.toplu_onar || {} }));

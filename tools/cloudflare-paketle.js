@@ -13,6 +13,11 @@
      3  her düzeyde: nokta dosyaları, tests/fixtures/node_modules klasörleri, *.src.js,
         Node betikleri (fs/child_process/vm require'ı ya da process.env okuyan .js) çıkar
    Dışarıda kalan her dosya nedeniyle sayılır; `--liste` dist manifestini ve dışlananları yazar.
+
+   MASTER V3 FIX-10 (15.12.2026): (a) "_" ile başlayan KLASÖR her düzeyde geliştirme klasörüdür (yerel kids/ses/_deneme ElevenLabs denemeleri
+   gitignore'da ama yerelde derlenen dist'e giriyordu); kökteki _headers/_redirects DOSYADIR, etkilenmez. (b) GİZLİ ANAHTAR KAPISI: yayına girecek
+   metin dosyalarında sunucu anahtarı örüntüsü (service_role / sb_secret Supabase anahtarı, Google/Gemini, Groq, Tavily, OpenAI, ElevenLabs, özel
+   anahtar bloğu) varsa derleme DURUR; iletide yalnız dosya yolu ve tür yazılır, değer asla. Herkese açık anon/publishable anahtar engellenmez.
    ========================================================================== */
 'use strict';
 const fs = require('fs');
@@ -26,7 +31,14 @@ const KOK_KLASOR = new Set(['assets', 'css', 'js', 'kids', 'labs', 'formulo', 'i
 const UZANTI = /\.(html|js|mjs|css|woff2?|ttf|otf|png|jpe?g|webp|avif|svg|gif|ico|mp3|mp4|webm|ogg|wav|json|webmanifest|glb|gltf|bin|wasm|csv|txt|xml|md)$/i;
 const DAR = { md: /(^|\/)(THIRD-PARTY-LICENSES|LICEN[CS]E[^/]*)\.md$/i, txt: /(^|\/)(LISANS|LICEN[CS]E|robots)[^/]*\.txt$/i, csv: /^assets\/datasets\/[^/]+\.csv$/ };
 /* 3: her düzeyde dışarıda */
-const YASAK_KLASOR = /(^|\/)(tests?|__tests__|fixtures|node_modules|supabase|tools)(\/|$)/i;
+const YASAK_KLASOR = /(^|\/)(tests?|__tests__|fixtures|node_modules|supabase|tools|_[^/]*)(\/|$)/i;
+/* FIX-10 (b): değer döndürmez; yalnız tür adları */
+const GIZLI_METIN = /\.(html|js|mjs|css|json|webmanifest|txt|xml|md|csv|svg)$/i;
+const GIZLI = [['google', /AIza[0-9A-Za-z_-]{35}/], ['groq', /gsk_[A-Za-z0-9]{20,}/], ['tavily', /tvly-[A-Za-z0-9-]{16,}/], ['openai', /sk-(?:proj-)?[A-Za-z0-9_-]{20,}/],
+  ['elevenlabs', /\bsk_[a-f0-9]{40,}\b/], ['supabase-secret', /sb_secret_[A-Za-z0-9_-]{10,}/], ['ozel-anahtar', /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/]];
+const gizliTara = (metin) => { const t = String(metin || ''), o = GIZLI.filter(([, re]) => re.test(t)).map(([k]) => k);
+  (t.match(/eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g) || []).forEach((j) => { try { const p = JSON.parse(Buffer.from(j.split('.')[1], 'base64url').toString('utf8')); if (p && p.role === 'service_role' && o.indexOf('supabase-service-role') < 0) o.push('supabase-service-role'); } catch (e) { /* JWT değil */ } });
+  return o; };
 const NODE = /require\(\s*['"](?:node:)?(fs|child_process|vm|path|os)['"]\s*\)|process\.env\b|Deno\.env\b/;
 
 /* yol (dist'e göre, "/" ayraçlı) → null (yayında) ya da dışlanma nedeni */
@@ -61,6 +73,8 @@ const tara = (k, rel, cik) => {
 
 if (require.main === module) {
   const T = tara(KOK, '', []), al = T.filter((x) => x[1] === null), dis = T.filter((x) => x[1] !== null);
+  const sizinti = al.filter(([r]) => GIZLI_METIN.test(r)).map(([r]) => [r, gizliTara(fs.readFileSync(path.join(KOK, r), 'utf8'))]).filter((x) => x[1].length);
+  if (sizinti.length) throw new Error('Yayın durduruldu: gizli anahtar örüntüsü (değer yazılmadı): ' + sizinti.map((x) => x[0] + ' [' + x[1].join(',') + ']').join('; '));
   fs.rmSync(HEDEF, { recursive: true, force: true });
   fs.mkdirSync(HEDEF);
   let boyut = 0;
@@ -75,4 +89,4 @@ if (require.main === module) {
   console.log('dist/ hazır: ' + al.length + ' dosya, ' + (boyut / 1048576).toFixed(1) + ' MB · dışarıda: ' + JSON.stringify(say));
   if (process.argv.includes('--liste')) { al.forEach((x) => console.log('+ ' + x[0])); dis.forEach((x) => console.log('- ' + x[0] + '  [' + x[1] + ']')); }
 }
-module.exports = { neden, tara, KOK_DOSYA, KOK_KLASOR };
+module.exports = { neden, tara, gizliTara, KOK_DOSYA, KOK_KLASOR };
