@@ -21,6 +21,10 @@
 /hukuk/*
   Cache-Control: no-cache, must-revalidate
 
+# Acadex Analiz (16.12.2026): analiz/ tanıtım + analiz/stat/ tek dosya uygulama; güncelleme hemen görünsün
+/analiz/*
+  Cache-Control: no-cache, must-revalidate
+
 /kids/assets/kids-uzay3d.mjs
   Content-Type: text/javascript; charset=utf-8
 

@@ -35,3 +35,6 @@
 /.claude/
 /.env
 /.env.*
+
+# Acadex Analiz (16.12.2026): Acadex Stat kaynak birleştiricisi (Node betiği; yayına yalnız analiz/stat/index.html girer)
+/analiz/stat/kaynak/birlestir.js

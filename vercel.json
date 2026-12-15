@@ -4,6 +4,16 @@
       "source": "/kids",
       "destination": "/kids/",
       "permanent": true
+    },
+    {
+      "source": "/analiz",
+      "destination": "/analiz/",
+      "permanent": true
+    },
+    {
+      "source": "/analiz/stat",
+      "destination": "/analiz/stat/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -50,6 +60,15 @@
     },
     {
       "source": "/hukuk/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/analiz/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
