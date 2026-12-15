@@ -40,7 +40,7 @@ test('A1 exportPptx yerli grafik dalı: bar/line/pie/doughnut addChart, ring →
   assert.ok(ex.includes("sl.addChart(pp.ChartType.doughnut, [{ name: titleOf(s) || 'Oran', labels: ['', ''], values: [rv0, 100 - rv0] }]"));
   assert.ok(ex.includes("if (!vd.length) { qaK.push(['EXPORT_CHART_SKIPPED', si, e.id]); continue; }"), '#71: yalnız dolu değer sayılır');
   assert.ok(ex.includes("ond ? { dataLabelFormatCode: '#,##0.' + '0'.repeat(ond) } : {}") && /var ond = ct === pp\.ChartType\.bar \|\| ct === pp\.ChartType\.line \?/.test(ex), '#47 ondalık etiket');
-  assert.ok(/LAY\.chart = \{ l: 'grafik', f: function \(t, b, c\) \{ var d = \(c && c\.data\) \|\| \{\}; return head\(t\)\.concat\(\[E\('chart'/.test(ink));
+  assert.ok(/LAY\.chart = \{ l: 'grafik', f: function \(t, b, c\) \{ var d = \(c && c\.data\) \|\| \{\}, ek = ekBas\(c\);/.test(ink) && /return head\(t\)\.concat\(\[E\('chart', 90, 146, 780, 316/.test(ink));
 });
 
 /* ---------- Node: ZIP okuyucu (bağımlılıksız; sunum-pptx-tutarlilik.js ile aynı) ---------- */

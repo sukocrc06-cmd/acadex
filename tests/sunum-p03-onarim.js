@@ -54,7 +54,7 @@ test('P3A-6 yetkisiz iş kendiliğinden uygulanmaz: iş kaydı onay ister (onay 
   assert.equal(dilim.imBoyut(deste([RF()], kaynakMetin(S_AV + ' ' + S_DZ, 3)), { eksikAd: ['SVM'] }), null);
 });
 test('P3A-7 bağlantı: SECTION_DROPPED bulgusu (eksikAd) imPlan zincirinde imBoyut işine bağlıdır; uygulama imUygula dalı var; gerekEksikAd plan asetatında yalnız onarılmış satırı sayar', () => {
-  assert.match(ink, /else if \(x\.code === 'SECTION_DROPPED' && arr\(x\.eksikAd\)\.length\) p = imBoyut\(d, x\);/); assert.match(ink, /if \(is\.tur === 'boyutek'\) return imBoyutUygula\(d, is\);/);
+  assert.match(ink, /else if \(\(x\.code === 'SECTION_DROPPED' \|\| x\.code === 'REQUIRED_DIMENSION_MISSING'\) && arr\(x\.eksikAd\)\.length\) p = imBoyut\(d, x\);/); assert.match(ink, /if \(is\.tur === 'boyutek'\) return imBoyutUygula\(d, is\);/);
   assert.match(ink, /\(!pl \|\| arr\(el\.onarSat\)\.length\)/);
 });
 summary();

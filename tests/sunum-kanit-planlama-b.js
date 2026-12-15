@@ -30,7 +30,9 @@ test('D2 aynı kimlikler yazımdan sonra: kapi.gereksinim rid = plan rid; asetat
 });
 test('D3 plan modelin istemine kısa satır olarak girer (Gemini, ≥2 bileşen); kaynaksız bileşen "[no source]"; boyut, kimlik ve görülen kaynak', async () => {
   const r = await kos(); const y = r.iz.find((x) => x.p === 'gemini' && x.gorev === 'yazim'); const m = y.us.match(/REQUIREMENT PLAN[^\n]*\n/); assert.ok(m, 'plan satırı'); console.log('PLAN-SATIR', m[0].length, m[0].trim());
-  assert.ok(/g:finite-element-method [a-z/]+ \[\d/.test(m[0]) && /g:finite-difference-method [a-z/]+ \[no source\]/.test(m[0])); assert.ok(m[0].length < 700, 'kısa');
+  /* v1.0 klasik sözleşme (15.12): boyutlar numaralı ("1 avantaj; 2 dezavantaj …"), model cov kimliğini "g:slug.n" diye geri verebilir */
+  assert.ok(/g:finite-element-method "[^"]*" 1 [^|\[]*; 2 [^|\[]*\[\d/.test(m[0]) && /g:finite-difference-method "[^"]*" 1 [^|\[]*\[no source\]/.test(m[0])); assert.ok(m[0].length < 700, 'kısa');
+  assert.ok(/COVERAGE FIELD/.test(y.us) && /"cov":\[/.test(y.us), 'cov alanı tarifi tek yazım isteminde'); assert.ok(!r.iz.some((x) => x.gorev === 'cov'), 'yeni çağrı yolu yok');
 });
 test('D4 plan çıkarılamazsa (tek bileşen / liste yok) eksiksiz kapsam iddiası yok: plan boş, istem satırı yok', async () => {
   const r = await H.kos({ topic: 'Numerical methods for engineering', instructions: 'Make it concise.', story: 'auto', slideCount: 5, contentCount: 3, tone: 'academic', language: 'en' }, { yazim: yz, anlam: 'ok', kaynaklar: [src('Finite element method', 'https://a.example/fe', govde), src('Finite volume method', 'https://b.example/fv', govde)] }); assert.equal(r.status, 200);

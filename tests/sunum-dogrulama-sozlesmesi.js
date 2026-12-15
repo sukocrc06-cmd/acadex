@@ -108,7 +108,7 @@ const gr = (talimat, dil) => { const v = B96.verilenAl(talimat); return B96.gere
 const sl = (title, ...b) => ({ title, kind: 'list', bullets: b, src: [1] });
 test('A1 karşı örnek (TR + EN): "yalnız güneş ve rüzgârın avantajı" hidroelektrik için avantaj şartı doğurmaz; genel kapsam herkese bağlanır', () => {
   let g = gr('Güneş, rüzgâr ve hidroelektrik enerjisini açıkla. Yalnız güneş ve rüzgâr enerjisinin avantajlarını karşılaştır.', 'tr');
-  assert.deepEqual(g.boyutBilesen, { 'Güneş': ['avantaj'], 'rüzgâr': ['avantaj'], 'hidroelektrik enerjisini': [] });
+  assert.deepEqual(g.boyutBilesen, { 'Güneş': ['avantaj'], 'rüzgâr': ['avantaj'], 'hidroelektrik enerjisi': [] });      /* v1.0 akademik: bileşen adı hâl ekinden arındırıldı (…enerjisini → …enerjisi) */
   g = gr('Explain solar, wind and hydroelectric power. Compare the advantages of solar and wind only.');
   assert.deepEqual(g.boyutBilesen, { solar: ['avantaj'], wind: ['avantaj'], 'hydroelectric power': [] });
   g = gr('Explain solar, wind and hydroelectric power. Cover their advantages and limitations.'); assert.deepEqual(Object.values(g.boyutBilesen).map((x) => x.join()), ['avantaj,dezavantaj', 'avantaj,dezavantaj', 'avantaj,dezavantaj']);

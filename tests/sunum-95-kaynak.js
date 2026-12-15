@@ -26,7 +26,8 @@ const srvKur = (src) => { const d = cut(src, '/* #95 A1: satır içi atıf küme
   const js = ts.transpileModule(d, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   return new Function(js + '\nreturn atifUzlastir;')(); };
 const istKur = (src) => { const d = cut(src, '  /* #95 A1 (canlı Rönesans [7])', '  /* araştırma hatasının türü');
-  return new Function('arr', 'curLang', d + '\nreturn { atifSrcKat: atifSrcKat, cite: cite };')(arr, () => 'tr'); };
+  const satir1 = (a) => { const i = src.indexOf(a); assert.ok(i >= 0, 'satır yok: ' + a); return src.slice(i, src.indexOf('\n', i)); }, bv = satir1('  var bvK = ') + '\n' + satir1('  var bvKat = ');      /* v1.0 içerik korunumu: ekKur nesne metnini katlar */
+  return new Function('arr', 'curLang', bv + '\n' + d + '\nreturn { atifSrcKat: atifSrcKat, cite: cite };')(arr, () => 'tr'); };
 const uz = srvKur(SRV), I = istKur(ink);
 const kaynak = (ids) => ids.map((id) => ({ id, title: 'K' + id, url: 'https://ornek.org/' + id }));
 /* fromResearch zinciri: atifSrcKat → (kaynakça budaması, 20177. satırın kopyası) → cite */
@@ -86,10 +87,11 @@ test('K8b (#96-K) atıfsız tablo asetatında da ek yorum kaybolmaz: tek açıkl
   const tablo = (ek) => Object.assign({ t: 'Design choices', k: 'table', b: ['Measurement tool bias: tests reported higher effects.', 'Sample size balance: medium samples yielded the highest estimates.', 'Optimal duration window: medium-term interventions outperformed.'], notes: 'Methodological characteristics shape reported effect sizes.', data: { headers: ['a'], rows: [['1']] }, src: [], warnI: [], pv: [[], [], []] }, ek || {});
   const liste = { t: 'L', k: 'list', b: ['bir', 'iki', 'üç'], notes: 'n', src: [] };
   { const out = [tablo(), liste]; I.cite(out, [], 0);
-    assert.deepEqual(out[0].b, ['Measurement tool bias: tests reported higher effects.']); assert.equal(out[0].notes, 'Methodological characteristics shape reported effect sizes. Sample size balance: medium samples yielded the highest estimates. Optimal duration window: medium-term interventions outperformed.');
+    /* v1.0 içerik korunumu: nesnenin söylemediği doğrulanmış maddeler artık görünür ek maddedir (s.data.ek), nota gitmez */
+    assert.deepEqual(out[0].b, ['Measurement tool bias: tests reported higher effects.']); assert.deepEqual(out[0].data.ek, ['Sample size balance: medium samples yielded the highest estimates.', 'Optimal duration window: medium-term interventions outperformed.']); assert.equal(out[0].notes, 'Methodological characteristics shape reported effect sizes.');
     assert.deepEqual(out[1].b, ['bir', 'iki', 'üç']); assert.equal(out[1].notes, 'n'); }
-  { const out = [tablo({ warnI: [1] })]; I.cite(out, [], 0); assert.ok(!/Sample size balance/.test(out[0].notes), 'uyarılı madde nota taşınmaz'); assert.match(out[0].notes, /Optimal duration window/); }
-  { const out = [tablo({ src: [1] })]; I.cite(out, kaynak([1]), 1); assert.deepEqual(out[0].b, ['Measurement tool bias: tests reported higher effects. [1]']); assert.match(out[0].notes, /Sample size balance.*Optimal duration window/); }
+  { const out = [tablo({ warnI: [1] })]; I.cite(out, [], 0); assert.ok(!/Sample size balance/.test(out[0].notes) && !/Sample size balance/.test(JSON.stringify(out[0].data.ek)), 'uyarılı madde ne nota ne görünür alana taşınır'); assert.deepEqual(out[0].data.ek, ['Optimal duration window: medium-term interventions outperformed.']); }
+  { const out = [tablo({ src: [1] })]; I.cite(out, kaynak([1]), 1); assert.deepEqual(out[0].b, ['Measurement tool bias: tests reported higher effects.']); assert.deepEqual(out[0].data.ek, ['Sample size balance: medium samples yielded the highest estimates.', 'Optimal duration window: medium-term interventions outperformed. [1]'], 'tek atıf bloğun son satırında'); assert.equal(out[0].notes, 'Methodological characteristics shape reported effect sizes.'); }
   const m = istKur(degis(ink, "if (!ns.length) tabloEkNota(s);", "")), eo = [tablo()]; m.cite(eo, [], 0); assert.ok(ink.includes("if (!srcs.length) out.forEach(tabloEkNota);"), 'kaynak listesi boşken (belge yolu) üretim hattı aynı işlevi çağırır'); assert.ok(!/Sample size balance/.test(eo[0].notes) && eo[0].b.length === 3, 'eski davranış: ek maddeler notta yok, düzen yalnız ilkini basar');
 });
 test('K9 üretim hattı: fromResearch atifSrcKat\'ı budamadan önce, cite\'ı ust ile çağırır; sunucu uzlaştırması parcaKur\'dan önce', () => {

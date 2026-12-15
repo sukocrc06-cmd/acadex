@@ -171,6 +171,13 @@ test('R2-6a güvenilir kaynak ORANI: tek güvenilir kaynak yetmez (temel sayıl�
   w = scm(K, istekD('Include reliable references and speaker notes.', S([4, 4, 2]), { kaynaklar: K4 })); assert.ok(w.some((x) => /0\/3.*DOI tek başına güvenilirlik değil/.test(x)), 'DOI reliable değil: ' + w.join(' | '));
   w = scm(K, istekD('Include academic references and speaker notes.', S([4, 4, 2]), { kaynaklar: K4 })); assert.ok(!w.some((x) => /iddiaların/.test(x)), 'academic: DOI sayılır: ' + w.join(' | '));
 });
+test('v1.0-B ndIstek: numaralı bileşen listesinin giriş cümlesi ("Cover these components: (1) …") ve açıklama parçaları sahte konu olmaz (EN/TR); numarasız listede eski davranış aynı', () => {
+  const EN = 'Create a 12-slide deck. Use only the sources. Cover these components: (1) Alpha mechanism: what it is and what it is not, and how it behaves. (2) Beta phase: first stage and inputs. (3) Gamma effect: outcomes and limits.';
+  assert.deepEqual(K.ndIstek(EN), [], 'sahte konu üretildi: ' + JSON.stringify(K.ndIstek(EN).map((q) => q.ad)));
+  assert.deepEqual(K.ndIstek('Şu bileşenleri kapsa: (1) Tanım: kavram nedir ve ne değildir. (2) Evre: hedef ve plan. (3) Sonuç: ölçülen çıktılar.'), []);
+  assert.deepEqual(K.ndIstek('Include TCP, UDP and QUIC.').map((q) => q.ad.toLowerCase()), ['tcp', 'udp', 'quic'], 'numarasız liste eski gibi ayrılır');
+  assert.deepEqual(K.ndIstek('Include a matrix and a timeline. (1) first (2) second.').map((q) => q.ad.toLowerCase()), ['matrix', 'timeline'], 'iki numara liste değildir; mevcut davranış');
+});
 test('R2-6b kavram düzeyi isteğin kendisinden: "Define X" tanım ister, adı geçmek yetmez; "Compare A and B" karşılaştırma; "explain how X works" mekanizma; not asetatı anlatmalı (TR/EN, konuya özgü kural yok)', () => {
   const B = K.ndIstek('Define sensitivity and specificity. Compare PPV and NPV. Include an explanation of lead-time bias.');
   assert.deepEqual(B.map((q) => [q.ad, q.seviye]), [['sensitivity', 'tanim'], ['specificity', 'tanim'], ['PPV', 'karsilastirma'], ['NPV', 'karsilastirma'], ['lead-time bias', 'mekanizma']]);

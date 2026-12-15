@@ -115,7 +115,7 @@ test('BOŞ ŞERİT: basmadan önce yazılır, çift tık ikinci boş şerit ekle
   assert.match(ink, /var hazirla = function \(\)/, 'basım öncesi doldurma yok');
   assert.match(ink, /if \(!bos\.length \|\| plotMeta\.via === 'skeleton'\) return Promise\.resolve\(0\);/,
     'iskelet yolunda soluk yerler bilerek kullanıcıya bırakılır; ona dokunulmamalı');
-  assert.match(ink, /if \(x\.k === 'stat' && statsOf\(x\.b, \{ data: x\.data \}\)\.length < 3\) x\.k = 'list';/,
+  assert.match(ink, /if \(x\.k === 'stat' && statsOf\(x\.b, \{ data: x\.data \}\)\.length < \(x\.data && arr\(x\.data\.stats\)\.length \? 1 : 3\)\) x\.k = 'list';/,
     '3 sayısı olmayan "3 sayı" asetatı "—" kutularıyla basılıyor');
   assert.match(ink, /else bas\('replace'\); \}\);/, 'ilk basım doldurmadan geçiyor');
   assert.match(ink, /bas\(plot\.querySelector\('input\[name=pl-mode\]:checked'\)\.value\)/, 'ikinci adımdaki basım doldurmadan geçiyor');

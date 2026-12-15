@@ -145,7 +145,7 @@ const obj = (ad) => new Function('return ' + cut(ink, '\n  var ' + ad + ' = {', 
 const YOL = (() => new Function(cut(ink, '  var IM_YOL = {', '  var imEngel = ') + '; return { IM_YOL: IM_YOL, TR: IM_ENGEL_TR, EN: IM_ENGEL_EN };')())();
 const STR = new Function('return ' + ink.match(/\n  var IM_STR = (\{[^\n]+\});/)[1])();
 test('C14 yol tablosu: QA_KRITIK ve YK_P1\'in HER kodu sıralı strateji listesine çıkar; her strateji uygulanmış bir işleve (IM_STR) ya da TR + EN metni olan açık engele karşılık gelir; kritik kodda onaysız yol yalnız kanıt denetimli stratejidir', () => {
-  const KR = Object.keys(obj('QA_KRITIK')), P1 = Object.keys(obj('YK_P1')); assert.equal(KR.length, 18); assert.equal(P1.length, 37);      /* #95-LIVE: +EVIDENCE_CHECK_INCOMPLETE / EVIDENCE_SUPPORT_UNCONFIRMED (yol engel:denetim) */
+  const KR = Object.keys(obj('QA_KRITIK')), P1 = Object.keys(obj('YK_P1')); assert.equal(KR.length, 18); assert.equal(P1.length, 39);      /* #95-LIVE: +EVIDENCE_CHECK_INCOMPLETE / EVIDENCE_SUPPORT_UNCONFIRMED (yol engel:denetim); v1.0 akademik: +REQUIRED_DIMENSION_MISSING / REQUEST_LANGUAGE_UNVERIFIED (yol engel:bolum) */
   const UY = Object.keys(obj('ON_UYUM'));
   KR.concat(P1).forEach((k) => { const y = YOL.IM_YOL[k]; assert.ok(Array.isArray(y) && y.length, 'yol yok: ' + k);
     y.forEach((s, i) => { if (s.indexOf('engel:') === 0) { const n = s.slice(6); assert.equal(i, y.length - 1, k + ': engel son çaredir'); assert.ok(YOL.TR[n] && YOL.EN[n], k + ' engel metni: ' + n); } else assert.ok(STR[s], k + ': uygulanmamış strateji ' + s); });

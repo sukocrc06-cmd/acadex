@@ -278,7 +278,7 @@ test('K3d istenen ölçü kaynak cümlesinden doğmaz: adı istekte sözcük diz
 test('K3e kanıt haritası: bileşen için kaynak cümlesi ancak onun HAKKINDA bilgi veriyorsa güçlüdür; içindekiler satırı, çıplak liste ögesi ve sayım yalnız adı anar (gerçek ML: Lojistik regresyon, Random Forest, SVM)', () => {
   const k = FXK.konu.mlC, q = k.istek, h = B96.hazirla(q.topic, q.instructions, 'tr', q.slideCount, q.contentCount, k.srcs, ''), g = (ad) => h.H.harita.find((x) => x.ad.toLocaleLowerCase('tr') === ad);
   for (const ad of ['lojistik regresyon', 'random forest', 'svm', 'knn']) assert.deepEqual(g(ad).guclu, [], ad + ': ' + JSON.stringify(g(ad)));
-  for (const ad of ['denetimli', 'k-means', 'yapay sinir ağlarını']) assert.ok(g(ad).guclu.length > 0, ad);
+  for (const ad of ['denetimli öğrenme', 'k-means', 'yapay sinir ağları']) assert.ok(g(ad) && g(ad).guclu.length > 0, ad);      /* v1.0 akademik: bileşen adları hâl ekinden ve ortak baş sözcükten arındırıldı */
   assert.ok(!h.H.harita.some((x) => x.cumle.some((c) => /\.{4,}/.test(c.c) || /^-\s*\S+(?:\s+\S+){0,3}$/.test(c.c.trim()))), 'kanıt cümlesi içindekiler/çıplak öge değil');
   const f = FXK.konu.financeC, hf = B96.hazirla(f.istek.topic, f.istek.instructions, 'en', f.istek.slideCount, f.istek.contentCount, f.srcs, ''); assert.ok(hf.H.harita.filter((x) => x.guclu.length).length >= 6, 'Financial bileşenleri güçlü kalır');
 });
@@ -286,7 +286,7 @@ test('K3f eksik bileşenin nedeni: asetatı VARSA "içerik doğrulanmadı" (basl
   const k = FXK.konu.mlC, q = k.istek, h = B96.hazirla(q.topic, q.instructions, 'tr', q.slideCount, q.contentCount, k.srcs, '');
   const sl = [{ title: 'Destek Vektör Makineleri (SVM)', bullets: ['SVM sınıflar arasındaki ayırıcı düzlemin kenar payını en büyük yapacak biçimde öğrenir.'] }, { title: 'Giriş', bullets: [] }];
   const e = B96.gerekEksik(h.G, sl, () => 'unsupported', k.srcs); assert.ok(e.includes('SVM') && e.includes('KNN'), e.join(' | ')); assert.deepEqual(e.baslikli, ['SVM']); assert.ok(!Object.keys(e).includes('baslikli'), 'dizi biçimi aynı');
-  assert.match(SRV_K, /neden: basli\.includes\(ad\) \? "desteksiz" : "bos"/); assert.match(SRV_K, /dusen: sayiIz\.dusen\.filter\(\(x: any\) => x\.neden === "bos"\)/, 'bilet yalnız "bos"');
+  assert.match(SRV_K, /neden: basli\.includes\(ad\) \? "desteksiz" : \(\(b96\.G\.bilesen \|\| \[\]\)\.some\(\(b: any\) => b\.ad === ad && dilFark\(b\)\) \? "dil" : "bos"\)/);      /* v1.0 akademik: dil farkında "dil" (bölüm yokluğu kanıtlanmadı) */ assert.match(SRV_K, /dusen: sayiIz\.dusen\.filter\(\(x: any\) => x\.neden === "bos"\)/, 'bilet yalnız "bos"');
   const D = new Function('var arr = function (x) { return Array.isArray(x) ? x : []; };' + dilim('  var syDusen = function (L)', '  /* #96-FINAL (gerçek ML: 11') + dilim('  var syDusenMetin = function', '  var sayiNeden = function') + '; return { syDusen: syDusen, syDusenMetin: syDusenMetin };')();
   const L = [{ id: null, baslik: 'SVM', neden: 'desteksiz', gerek: 1, kaynak: 0 }, { id: null, baslik: 'Ağaçlar', neden: 'bos', gerek: 1 }];
   assert.deepEqual(D.syDusen(L).map((o) => o.neden), ['desteksiz', 'bos']); assert.equal(D.syDusen([{ baslik: 'X', neden: 'desteksiz' }]).length, 0, 'gerek olmayan desteksiz kabul edilmez');

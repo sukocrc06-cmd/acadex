@@ -22,7 +22,7 @@ const ulluSurum = () => { const d = klon(); d.slides.forEach((s) => { if (!s.els
 test('P4D-1 gerçek bulgu alanı: qaListe birleştirmesi eksikAd\'ı taşır (önce düşüyordu); imPlan SECTION_DROPPED + eksikAd için imBoyut\'a bağlıdır', () => {
   const i0 = ink.indexOf('  var qaListe = function (d) {'); assert.ok(i0 > 0); const ql = ink.slice(i0, i0 + 5000);
   assert.ok(/if \(z\.eksikAd && !x\.eksikAd\) x\.eksikAd = z\.eksikAd;/.test(ql), 'qaListe eksikAd taşımıyor');
-  assert.ok(/x\.code === 'SECTION_DROPPED' && arr\(x\.eksikAd\)\.length\) p = imBoyut\(d, x\)/.test(ink));
+  assert.ok(/x\.code === 'REQUIRED_DIMENSION_MISSING'\) && arr\(x\.eksikAd\)\.length\) p = imBoyut\(d, x\)/.test(ink));
   const bulguUretici = ink.slice(ink.indexOf("code: 'SECTION_DROPPED', severity: ICERIK.SECTION_DROPPED[0]"), ink.indexOf("code: 'SECTION_DROPPED', severity: ICERIK.SECTION_DROPPED[0]") + 200);
   assert.ok(/eksikAd: gEks\.slice\(0, 8\)/.test(bulguUretici), 'bulguyu üreten yer eksikAd veriyor');
 });
