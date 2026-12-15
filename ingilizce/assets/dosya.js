@@ -12,15 +12,15 @@
   'use strict';
   var W = window, D = W.document;
   var SINAV = [
-    { id: 'yds', ad: 'YDS', renk: '#E3A80F', yazi: 'var(--ink)', alt: 'ÖSYM · 80 soru · 180 dk', olcek: '0–100', min: 0, max: 100, adim: 1.25,
+    { id: 'yds', ad: 'YDS', renk: '#E3A80F', yazi: 'var(--ink)', alt: 'ÖSYM · 80 soru · 180 dk', olcek: '0–100', min: 0, max: 100, adim: 1.25, yol: 'yds.html',   /* panel sayfası: yalnız YDS paketi (assets/paket-kapi.js) */
       bolum: [
-        { ad: 'Kelime ve dil bilgisi', olcu: '1–16. sorular · 16 soru', w: 16, renk: 'var(--vocab)', panel: 'vocab', el: '"despite · although · however"',
+        { ad: 'Kelime ve dil bilgisi', olcu: '1–16. sorular · 16 soru', w: 16, renk: 'var(--vocab)', panel: 'vocab', git: 'lab/kelime', el: '"despite · although · however"',
           tip: ['Kelime: isim, fiil, sıfat, zarf', 'Dil bilgisi: zaman, edat, bağlaç', 'Beş seçenekten tek doğru'] },
-        { ad: 'Cloze ve cümle tamamlama', olcu: '17–36. sorular · 20 soru', w: 20, renk: 'var(--listening)', panel: 'reading', el: '"…, whereas the latter"',
+        { ad: 'Cloze ve cümle tamamlama', olcu: '17–36. sorular · 20 soru', w: 20, renk: 'var(--listening)', panel: 'reading', git: 'lab/cloze', el: '"…, whereas the latter"',
           tip: ['Cloze test: boşluklu paragraf', 'Cümle tamamlama', 'Bağlaç ve zaman uyumu'] },
-        { ad: 'Okuma ve paragraf', olcu: '43–62 ve 72–80 · 29 soru', w: 29, renk: 'var(--reading)', panel: 'reading', el: '"Which is NOT mentioned?"',
+        { ad: 'Okuma ve paragraf', olcu: '43–62 ve 72–80 · 29 soru', w: 29, renk: 'var(--reading)', panel: 'reading', git: 'lab/okuma', el: '"Which is NOT mentioned?"',
           tip: ['Paragraf soruları: ana fikir, çıkarım', 'Paragraf tamamlama', 'Anlam bütünlüğünü bozan cümle'] },
-        { ad: 'Çeviri ve anlam', olcu: '37–42 ve 63–71 · 15 soru', w: 15, renk: 'var(--mavi)', panel: 'reading', el: '"en yakın anlamlı cümle"',
+        { ad: 'Çeviri ve anlam', olcu: '37–42 ve 63–71 · 15 soru', w: 15, renk: 'var(--mavi)', panel: 'reading', git: 'lab/ceviri', el: '"en yakın anlamlı cümle"',
           tip: ['İngilizce–Türkçe çeviri', 'Diyalog tamamlama', 'Anlamca en yakın cümle'] }
       ] },
     { id: 'ielts', ad: 'IELTS', renk: '#C93B2B', yazi: '#fff', alt: 'Academic · ~2 sa 45 dk · band 0–9', olcek: '0–9', min: 0, max: 9, adim: .5, yol: 'ielts.html',   /* panel sayfası: yalnız IELTS paketi (assets/paket-kapi.js) */
@@ -80,7 +80,7 @@
       (s.yol
         /* panel sayfası var: paket sahibine açık (paket.js data-pk-gerek'i kilitler), genel panel ikinci yol */
         ? '<footer><span class="ds-hk" data-hk="' + s.id + '"></span><a class="ds-genel" href="' + b.panel + '.html">genel ' + PANEL_AD[b.panel] + ' →</a>' +
-          '<a class="btn sm ana ds-panel" href="' + s.yol + '#' + b.ad.toLowerCase() + '" data-pk-gerek="' + s.id + '" style="background:' + b.renk + ';color:#fff">' + s.ad + ' paneli →</a></footer></article>'
+          '<a class="btn sm ana ds-panel" href="' + s.yol + '#' + (b.git || b.ad.toLowerCase()) + '" data-pk-gerek="' + s.id + '" style="background:' + b.renk + ';color:' + (b.panel === 'vocab' ? 'var(--ink)' : '#fff') + '">' + s.ad + ' paneli →</a></footer></article>'
         : '<footer><span class="ds-hk" data-hk="' + s.id + '"></span><span class="ds-yakinda">sınav paneli hazırlanıyor</span>' +
           '<a class="btn sm ana" href="' + b.panel + '.html" style="background:' + b.renk + ';color:' + (b.panel === 'vocab' ? 'var(--ink)' : '#fff') + '">Şimdilik genel ' + PANEL_AD[b.panel] + ' →</a></footer></article>');
   }

@@ -14,7 +14,7 @@
   var W = window, D = W.document;
   /* SQL package_catalog'daki 'dil' satırlarıyla birebir (tests/ingilizce.js) */
   var PAKET = [
-    { code: 'yds', ad: 'YDS', renk: '#E3A80F', yazi: 'var(--ink)', alt: 'ÖSYM · 80 soru', icerik: '4 panel: kelime, cloze, okuma, çeviri', sinav: 'yds' },
+    { code: 'yds', ad: 'YDS', renk: '#E3A80F', yazi: 'var(--ink)', alt: 'ÖSYM · 80 soru', icerik: 'Optik form paneli: 10 soru tipi laboratuvarı, tam deneme, kelime ve dil bilgisi', sinav: 'yds', yol: 'yds.html' },
     { code: 'ielts', ad: 'IELTS', renk: '#C93B2B', yazi: '#fff', alt: 'Academic · band 0–9', icerik: '4 panel: Listening, Reading, Writing, Speaking', sinav: 'ielts', yol: 'ielts.html' },
     { code: 'toefl', ad: 'TOEFL', renk: '#2D5BD3', yazi: '#fff', alt: 'iBT 2026 · 1–6', icerik: '4 panel: Reading, Listening, Writing, Speaking', sinav: 'toefl' },
     { code: 'ingilizce', ad: 'Genel İngilizce', renk: '#2C7A4B', yazi: '#fff', alt: 'sınavdan bağımsız', icerik: '5 panel: Vocab, Listening, Reading, Speaking, Writing', sinav: null }

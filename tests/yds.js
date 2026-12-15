@@ -1,0 +1,201 @@
+/* ==========================================================================
+   ACADEX — ACADINGO YDS PANELİ (tests/yds.js), 16.12.2026
+
+   NEDEN VAR: ingilizce/yds.html (YDS paketi, "optik form atölyesi") içeriği sayfada değil,
+   Supabase'de (yds_icerik, 20261217_yds.sql). Kaynak supabase/yds/*.js → node tools/yds-veri.js
+   → 20261217b SQL.
+     - Paketsiz hesap içerik satırı göremez (RLS), cevap anahtarını kimse sütundan seçemez;
+       anahtar yalnız yds_anahtar(id) ile, paket denetimli. Denemede anahtar sınav bitince istenir.
+     - İçerik özgün: yüklenen yayınevi/kurs PDF'leri yalnız şablon (dağılım, süre, puanlama, kart yapısı).
+     - Deneme ÖSYM 2026 düzeni: 1–6 kelime, 7–16 dil bilgisi, 17–26 cloze, 27–36 tamamlama,
+       37–42 çeviri, 43–62 okuma, 63–67 diyalog, 68–71 anlamca yakın, 72–75 paragraf, 76–80 bozan.
+     - Puan = doğru × 1,25; yanlış götürmez.
+   Tarayıcı ucu (sahte Supabase: tanıtım, form, lab, eleme, deneme → teslim → sonuç → inceleme,
+   kelime kartı/test/eşleştirme, dil bilgisi, tanı, karne; masaüstü + telefon) scratchpad e2e ile denendi.
+   Calistirma:  node tests/yds.js
+   ========================================================================== */
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { makeRunner } = require('./_ts-extract.js');
+const ROOT = path.join(__dirname, '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
+const { test, summary } = makeRunner();
+
+const DOSYALAR = ['yd-cekirdek', 'yd-soru', 'yd-form', 'yd-tani', 'yd-lab', 'yd-deneme', 'yd-kelime', 'yd-karne', 'yd-tanitim'];
+function yukle(sb) {
+  const ls = {};
+  const doc = { readyState: 'complete', getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], documentElement: { classList: { contains: () => false } }, addEventListener() {}, removeEventListener() {}, body: { classList: { add() {}, remove() {} } } };
+  const W = { document: doc, addEventListener() {}, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, matchMedia: () => ({ matches: false }), console, location: { hash: '' },
+    ACX: { esc: (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), ls: { al: (k, v) => (k in ls ? JSON.parse(ls[k]) : v), yaz: (k, v) => { ls[k] = JSON.stringify(v); } } } };
+  W.window = W; if (sb) W.supabaseClient = sb; W._ls = ls; const ctx = vm.createContext(W);
+  for (const f of DOSYALAR) vm.runInContext(read(`ingilizce/assets/${f}.js`), ctx, { filename: f });
+  return W.YD;
+}
+const V = require(path.join(ROOT, 'tools/yds-veri.js'));
+const SATIR = V.satirlar();
+const D1 = SATIR.find((r) => r.id === 'deneme-1');
+function yerlestir(YD) { YD.icerik = SATIR.map((r) => ({ id: r.id, bolum: r.bolum, baslik: r.baslik, sira: r.sira, veri: JSON.parse(JSON.stringify(r.veri)) })); YD.yuklendi = true; }
+
+test('içerik geçerli: deneme 80 soru ÖSYM düzeninde, 10 laboratuvar, 8 deste × 10 kelime, 30 phrasal, 8 dil bilgisi konusu', () => {
+  assert.deepEqual(V.denetle(SATIR), []);
+  assert.equal(D1.veri.sorular.length, 80);
+  D1.veri.sorular.forEach((q) => assert.equal(q.tip.replace(/-(et|te)$/, ''), V.duzenTip(q.no).replace(/-(et|te)$/, '').replace('ceviri-et', 'ceviri'), 'soru ' + q.no));
+  assert.equal(SATIR.filter((r) => r.bolum === 'lab').map((r) => r.veri.tip).join(), 'kelime,dilbilgisi,cloze,tamamlama,ceviri,okuma,diyalog,anlam,paragraf,bozan');
+  const k = SATIR.find((r) => r.id === 'kelime-1').veri; assert.equal(k.desteler.length, 8); assert.ok(k.desteler.every((d) => d.kelimeler.length === 10)); assert.equal(k.phrasal.length, 30);
+  assert.equal(SATIR.find((r) => r.id === 'dilbilgisi-1').veri.konular.length, 8);
+  /* cevap harfleri dengeli: hiçbir harf %30'u geçmez */
+  const say = {}; Object.values(SATIR.find((r) => r.id === 'deneme-1').anahtar.cevap).forEach((h) => { say[h] = (say[h] || 0) + 1; });
+  Object.values(say).forEach((n) => assert.ok(n <= 24, JSON.stringify(say)));
+});
+
+test('üretilmiş SQL kaynakla eşit (node tools/yds-veri.js yeniden çalıştırılmış)', () => {
+  assert.equal(read('supabase/migrations/20261217b_yds_icerik_veri.sql'), V.sql(SATIR));
+});
+
+test('şema: RLS paket kapısı, anahtar sütunu seçilemez, anahtar RPC paket denetimli, yazma politikası yok, ilerleme yalnız RPC', () => {
+  const q = read('supabase/migrations/20261217_yds.sql');
+  assert.match(q, /alter table public\.yds_icerik enable row level security;/);
+  assert.match(q, /create policy yds_icerik_oku on public\.yds_icerik for select to authenticated\n  using \(aktif and public\.acadex_paket_var\('yds'\)\);/);
+  assert.match(q, /revoke all on public\.yds_icerik from anon, authenticated;\ngrant select \(id, bolum, baslik, sira, veri, aktif, updated_at\) on public\.yds_icerik to authenticated;/);
+  assert.doesNotMatch(q, /on public\.yds_icerik for (insert|update|delete|all)/);
+  assert.match(q, /if not public\.acadex_paket_var\('yds'\) then raise exception 'YDS paketi gerekli'/);
+  assert.match(q, /grant execute on function public\.yds_anahtar\(text\) to authenticated;/);
+  assert.match(q, /octet_length\(p_veri::text\) > 1000000/);
+  assert.doesNotMatch(q, /on public\.yds_ilerleme for (insert|update|delete|all)/);
+  assert.doesNotMatch(q, /create or replace function public\.acadex_paket_var/, 'paket denetimi IELTS migration\'ında tanımlı, yeniden yazılmaz');
+});
+
+test('içerik sayfa dosyalarında yok: soru, parça ve cevaplar yalnız Supabase\'den', () => {
+  const sayfa = read('ingilizce/yds.html') + DOSYALAR.map((f) => read(`ingilizce/assets/${f}.js`)).join('');
+  for (const parca of ['Octopuses are among the most intelligent', 'Imagery and metaphor', 'The researchers had to ---- their original hypothesis', 'Kentlerde yaşayan insan sayısı arttıkça', 'Mount Tambora']) assert.ok(!sayfa.includes(parca), parca);
+  assert.match(read('ingilizce/assets/yd-cekirdek.js'), /\.from\('yds_icerik'\)\.select\('id,bolum,baslik,sira,veri'\)/, 'anahtar sütunu istenmez');
+  assert.match(read('ingilizce/assets/yd-cekirdek.js'), /sb\.rpc\('yds_anahtar', \{ p_id: id \}\)/);
+  /* denemede anahtar yalnız bitir/sonuç/incele yollarında */
+  const d = read('ingilizce/assets/yd-deneme.js'), sinav = d.slice(d.indexOf('function sinav('), d.indexOf('async function bitir('));
+  assert.doesNotMatch(sinav, /YD\.anahtar\(/, 'sınav sürerken anahtar istenmez');
+});
+
+test('telif: kaynak PDF\'lerden metin yok; künye ve uyarı yerinde', () => {
+  const k = ['icerik.js', 'icerik-lab.js', 'icerik-kelime.js'].map((f) => read('supabase/yds/' + f)).join('');
+  for (const yasak of ['remzihoca.com', 'zaferhoca', 'Deakin University', 'Tristan', 'Imagery and metaphor', 'Although the ground we walk on']) assert.ok(!k.slice(800).includes(yasak), yasak);
+  assert.match(read('supabase/yds/icerik.js'), /İÇERİK ÖZGÜNDÜR/);
+  assert.match(read('ingilizce/yds.html'), /içerik özgündür, ÖSYM materyali değildir/);
+});
+
+test('puanlama: doğru × 1,25, yanlış götürmez; tip dökümü; ceviri-et/te tek tip', () => {
+  const YD = yukle();
+  assert.equal(YD.puan(80), 100); assert.equal(YD.puan(56), 70); assert.equal(YD.puan(57), 71.25); assert.equal(YD.puanYaz(71.25), '71,25'); assert.equal(YD.puanYaz(70), '70');
+  const an = SATIR.find((r) => r.id === 'deneme-1').anahtar, s = D1.veri.sorular;
+  const hepsi = {}; s.forEach((q) => { hepsi[q.no] = an.cevap[q.no]; });
+  let p = YD.puanla(s, an, hepsi); assert.equal(p.dogru, 80); assert.equal(p.puan, 100); assert.equal(p.tip.ceviri.n, 6); assert.equal(p.tip.okuma.n, 20);
+  const yarim = {}; s.slice(0, 40).forEach((q) => { yarim[q.no] = an.cevap[q.no]; }); s.slice(40, 60).forEach((q) => { yarim[q.no] = an.cevap[q.no] === 'A' ? 'B' : 'A'; });
+  p = YD.puanla(s, an, yarim); assert.equal(p.dogru, 40); assert.equal(p.yanlis, 20); assert.equal(p.bos, 20); assert.equal(p.puan, 50, 'yanlış puan düşürmez');
+  assert.equal(YD.noTip(1), 'kelime'); assert.equal(YD.noTip(42), 'ceviri'); assert.equal(YD.noTip(80), 'bozan'); assert.equal(YD.tipSay('okuma'), 20);
+  assert.equal(YD.SIRA.reduce((t, x) => t + YD.tipSay(x), 0), 80);
+});
+
+test('isabet + tahmin: 5 tipten az veriyle tahmin yok; son deneme varsa o; lab "baştan çöz" turları sayılır', () => {
+  const YD = yukle(), st = YD.durum();
+  assert.equal(YD.tahmin(st).puan, null);
+  ['kelime', 'dilbilgisi', 'cloze', 'tamamlama'].forEach((t) => { st.lab['lab-' + t] = { cozum: { 1: { s: 'A', ok: true, tip: t }, 2: { s: 'A', ok: true, tip: t }, 3: { s: 'A', ok: false, tip: t } }, gecmis: [] }; });
+  assert.equal(YD.tahmin(st).puan, null, '4 tip yetmez');
+  st.lab['lab-ceviri'] = { cozum: { 1: { s: 'A', ok: true, tip: 'ceviri-et' }, 2: { s: 'A', ok: true, tip: 'ceviri-te' }, 3: { s: 'B', ok: false, tip: 'ceviri-te' } }, gecmis: [{ t: 1, d: 3, n: 3 }] };
+  const t = YD.tahmin(st); assert.equal(t.kaynak, 'tip'); assert.equal(t.isabet.ceviri.n, 6); assert.equal(t.isabet.ceviri.d, 5);
+  assert.ok(t.puan > 60 && t.puan < 75, String(t.puan));
+  st.deneme['deneme-1'] = { gecmis: [{ t: 5, puan: 47.5, d: 38, y: 30, b: 12, tip: {} }] };
+  assert.equal(YD.tahmin(st).puan, 47.5); assert.equal(YD.tahmin(st).kaynak, 'deneme');
+});
+
+test('seri ve kalan gün', () => {
+  const YD = yukle(), s = YD.durum(), g = (d) => { const x = new Date('2026-12-16T12:00:00'); x.setDate(x.getDate() - d); return YD.gunAnahtar(x); };
+  s.gunluk[g(1)] = 4; s.gunluk[g(2)] = 1; s.gunluk[g(4)] = 9;
+  assert.equal(YD.seri(s, '2026-12-16T12:00:00'), 2, 'bugün çalışılmadıysa dünden sayar');
+  s.gunluk[g(0)] = 3; assert.equal(YD.seri(s, '2026-12-16T12:00:00'), 3);
+  assert.equal(YD.kalanGun('2026-12-26', '2026-12-16T12:00:00'), 10); assert.equal(YD.kalanGun(null), null);
+});
+
+test('optik form: 80 satır × 5 balon, tip etiketleri, ilerleme isabete göre dolar, sınav/sonuç kipleri', () => {
+  const YD = yukle();
+  let h = YD.form.html({ kip: 'ilerleme', isabet: {} });
+  assert.equal((h.match(/class="yf-s[ "]/g) || []).length, 80); assert.equal((h.match(/<i class="yf-b/g) || []).length, 400);
+  assert.equal((h.match(/class="yf-etk"/g) || []).length, 10); assert.equal((h.match(/yf-b dol/g) || []).length, 0);
+  const is = {}; YD.SIRA.forEach((t) => { is[t] = { oran: null }; }); is.okuma = { oran: .5 }; is.kelime = { oran: 1 };
+  h = YD.form.html({ kip: 'ilerleme', isabet: is });
+  assert.equal((h.match(/yf-b dol/g) || []).length, 16, '20 okumanın 10\'u + 6 kelime');
+  assert.match(h, /href="#lab\/okuma" data-tip="okuma"/);
+  h = YD.form.html({ kip: 'sinav', dolu: { 3: 'C' }, aktif: 3, bayrak: { 7: 1 } });
+  assert.match(h, /class="yf-s aktif" data-yf-no="3"[^>]*aria-label="3\. soru, işaretli: C"/); assert.match(h, /yf-s ilk bayrak" data-yf-no="7"/);
+  h = YD.form.html({ kip: 'sonuc', sonuc: { 1: { ver: 'B', dogru: 'D', r: 'y' }, 2: { ver: 'A', dogru: 'A', r: 'd' } }, adres: '#x/' });
+  assert.match(h, /<i class="yf-b dol yan">B<\/i>/); assert.match(h, /<i class="yf-b halka">D<\/i>/); assert.match(h, /<i class="yf-b dol ok">A<\/i>/);
+});
+
+test('soru kartı: boşluk, cloze numarası, diyalog balonu, bozan cümle şeridi, eleme ve sonuç sınıfları', () => {
+  const YD = yukle(), s = D1.veri.sorular;
+  let h = YD.soru.html(s[0], { no: 1, elenen: ['A'], secim: 'D' });
+  assert.match(h, /<span class="ys-bos"/); assert.match(h, /class="ys-s ele" data-h="A"/); assert.match(h, /class="ys-s sec" data-h="D"/); assert.match(h, /data-yd-ele="B"/);
+  h = YD.soru.html(s[18], { no: 19, parca: D1.veri.parcalar.c1 });
+  assert.match(h, /<mark class="ys-cz on" data-cz="19">/); assert.match(h, /<mark class="ys-cz" data-cz="17">/);
+  h = YD.soru.html(s[62], { no: 63 }); assert.equal((h.match(/class="ys-konus k/g) || []).length, 3);
+  h = YD.soru.html(s[75], { no: 76 }); assert.equal((h.match(/<li data-r="(I|II|III|IV|V)"/g) || []).length, 5);
+  h = YD.soru.html(s[0], { no: 1, secim: 'A', sonuc: { dogru: 'D', aciklama: 'x' } });
+  assert.match(h, /class="ys-s sec yanlis"/); assert.match(h, /class="ys-s dogru"/); assert.match(h, /Doğrusu D\./); assert.doesNotMatch(h, /data-yd-ele/, 'sonuçta eleme yok');
+  h = YD.soru.html(s[36], { no: 37 }); assert.match(h, /<span class="ys-dil">EN<\/span>/); assert.match(h, /en yakın <b>Türkçe<\/b>/);
+});
+
+test('günün planı ve haftalık plan: zayıf tip önce, tekrar kartları, yarım deneme', () => {
+  const YD = yukle(), st = YD.durum();
+  let p = YD.gunPlan(st, 0); assert.equal(p[0].git, 'lab/okuma', 'hiç çalışılmamışsa en çok sorulu tip'); assert.equal(p[1].git, 'kelime'); assert.equal(p[2].git, 'deneme');
+  YD.SIRA.forEach((t) => { st.lab['lab-' + t] = { cozum: { 1: { s: 'A', ok: t !== 'anlam', tip: t } } }; });
+  st.deneme['deneme-1'] = { taslak: { bitis: Date.now() + 1e6 } };
+  p = YD.gunPlan(st, 7); assert.equal(p[0].git, 'lab/anlam'); assert.equal(p[1].git, 'kelime/tekrar'); assert.match(p[1].ad, /^7 kelime/); assert.equal(p[2].git, 'deneme/deneme-1/sinav');
+  const h = YD.haftalik(st); assert.equal(h.length, 7); assert.equal(h[6].is[0].git, 'deneme'); assert.equal(h[0].is[0].git, 'lab/anlam');
+});
+
+test('kelime: Leitner (bilinen kutu atlar, bilinmeyen 1. kutuya), vakti gelenler, test üretimi, boşluk', () => {
+  const YD = yukle(); yerlestir(YD); const K = YD.kelime, st = YD.durum();
+  let x = K.notla(st, 'decline', true); assert.equal(x.k, 1); x = K.notla(st, 'decline', true); assert.equal(x.k, 2);
+  x = K.notla(st, 'decline', false); assert.equal(x.k, 1); x = K.notla(st, 'decline', false, true); assert.equal(x.k, 1, 'zordu en az 1');
+  st.kelime.kutu.decline.son = Date.now() - 2 * 864e5; st.kelime.kutu.expand = { k: 3, son: Date.now() };
+  assert.equal(K.tekrarListe(st).map((w) => w.w).join(), 'decline');
+  assert.equal(K.bosalt('Birth rates have declined steadily.', 'decline'), 'Birth rates have ---- steadily.');
+  assert.equal(K.bosalt('Many of the conflicts stem from a lack of communication.', 'stem'), 'Many of the conflicts ---- from a lack of communication.');
+  const liste = YD.bul('kelime-1').veri.desteler[0].kelimeler, t = K.testUret(liste, 42);
+  assert.equal(t.length, 10); t.forEach((q) => { assert.equal(q.secenekler.length, 5); assert.equal(new Set(q.secenekler).size, 5); assert.ok(q.dogru >= 0); });
+  assert.ok(t.some((q) => q.tur === 'bosluk') && t.some((q) => q.tur === 'anlam'));
+  YD.bul('kelime-1').veri.desteler.forEach((d) => d.kelimeler.forEach((w) => assert.ok(K.bosalt(w.en, w.w), 'örnekte boşluk açılamadı: ' + w.w)));
+});
+
+test('süre bütçesi 180 dakikaya sığar, kontrol payı kalır', () => {
+  const YD = yukle(), b = YD.sureButce();
+  assert.ok(b.toplam < 165 && b.pay > 15, JSON.stringify([b.toplam, b.pay]));
+  assert.equal(b.satir.length, 10);
+});
+
+test('yds.html: iki kapı (beta + paket), betik sırası, noindex; hub ve paket listesi panele götürür', () => {
+  const h = read('ingilizce/yds.html');
+  assert.match(h, /^<!doctype html>\n<html lang="tr" class="kapi pkapi" data-paket="yds">/);
+  assert.match(h, /<meta name="robots" content="noindex">/);
+  assert.match(h, /html\.pkapi body>\*:not\(#pkilit\):not\(#kilit\)\{visibility:hidden\}/);
+  const sira = ['../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js'].concat(DOSYALAR.map((f) => 'assets/' + f + '.js')).map((x) => h.indexOf('src="' + x + '"'));
+  assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
+  assert.match(h, /<main id="yd" aria-live="polite"><\/main>/);
+  assert.equal((h.match(/data-yd-git="(form|tani|lab|deneme|kelime|dilbilgisi|karne)"/g) || []).length, 7);
+  const d = read('ingilizce/assets/dosya.js'), p = read('ingilizce/assets/paket.js');
+  assert.match(d, /adim: 1\.25, yol: 'yds\.html'/); assert.match(d, /git: 'lab\/kelime'/); assert.match(d, /\(b\.git \|\| b\.ad\.toLowerCase\(\)\)/);
+  assert.match(p, /sinav: 'yds', yol: 'yds\.html' \}/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'ingilizce/assets/yds.css')));
+});
+
+test('erişilebilirlik ve hareket: optik form grubu, sayaç rolü, tanıtım diyaloğu, hareket azaltma kuralları', () => {
+  const c = read('ingilizce/assets/yds.css'), t = read('ingilizce/assets/yd-tanitim.js'), d = read('ingilizce/assets/yd-deneme.js');
+  assert.match(c, /@media \(prefers-reduced-motion:reduce\)\{/);
+  assert.match(t, /setAttribute\('aria-modal', 'true'\)/); assert.match(t, /e\.key === 'Escape'/);
+  assert.match(d, /role="timer"/); assert.match(d, /setAttribute\('role', 'dialog'\)/);
+  assert.doesNotMatch(d + t, /window\.(alert|confirm|prompt)\(|[^.\w](alert|confirm)\(/, 'tarayıcı diyaloğu yok');
+  assert.doesNotMatch(c, /(^|[^-\w])\.(on|ust|sec|dol)\b(?![-\w])\s*[{,]/m, 'çakışan çıplak sınıf yok');
+});
+
+summary();

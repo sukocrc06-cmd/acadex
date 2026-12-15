@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico">
+<meta name="description" content="Acadex Analiz: temel istatistik, SEM, PLS-SEM ve güç analizi tek tarayıcı panelinde. İlk modül Acadex Stat açık.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acadex Analiz — Dört analiz programı, tek panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060a18; --bg2:#0b1226; --panel:#0f1830; --line:rgba(150,175,255,.12);
+  --ink:#e9eeff; --mute:#8d99c2;
+  --stat:#4de8ff; --sem:#ff5ca8; --pls:#b6ff5c; --pow:#ffc24d;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.mono{font-family:var(--mono)}
+/* grain + grid backdrop */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);opacity:.5}
+main,header,footer{position:relative;z-index:1}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s}
+.nav.scrolled{background:rgba(6,10,24,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.1rem}
+.logo-mark{width:30px;height:30px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;background:var(--panel);border:1px solid var(--line)}
+.logo-mark i{border-radius:2px}
+.logo-mark i:nth-child(1){background:var(--stat)}.logo-mark i:nth-child(2){background:var(--sem)}
+.logo-mark i:nth-child(3){background:var(--pls)}.logo-mark i:nth-child(4){background:var(--pow)}
+.logo small{font-weight:500;color:var(--mute);font-size:.8rem;margin-left:2px}
+.nav-links{display:flex;gap:30px;font-size:.92rem;color:var(--mute)}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-ghost:hover{border-color:var(--mute)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:42px;height:42px;font-size:1.2rem}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:72px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;color:var(--mute);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:28px}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--pls);box-shadow:0 0 12px var(--pls)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,7.2vw,6.2rem);line-height:.98;letter-spacing:-.02em}
+h1 em{font-style:italic;background:linear-gradient(90deg,var(--stat),var(--sem) 40%,var(--pls) 70%,var(--pow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--mute);max-width:520px;margin:26px 0 34px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;margin-top:48px;flex-wrap:wrap}
+.hero-stats div{font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.hero-stats strong{display:block;font-family:var(--sans);font-size:1.5rem;color:var(--ink);font-weight:800}
+.scatter-box{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--bg2),var(--bg));overflow:hidden}
+.scatter-box svg{width:100%;height:100%;display:block}
+.scatter-cap{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-size:.72rem;color:var(--mute)}
+.scatter-cap span{color:var(--stat)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--mute),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:rgba(15,24,48,.4)}
+.marquee-track{display:flex;gap:46px;width:max-content;font-family:var(--serif);font-size:1.6rem;color:var(--mute);white-space:nowrap}
+.marquee-track span::after{content:"✦";margin-left:46px;font-size:.9rem;color:var(--line);vertical-align:middle}
+
+/* SECTION HEADS */
+section{padding:130px 0}
+.sec-head{max-width:720px;margin-bottom:70px}
+.sec-kicker{font-family:var(--mono);font-size:.78rem;color:var(--mute);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5vw,4rem);line-height:1.02;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--mute)}
+.sec-head p{color:var(--mute);margin-top:20px;font-size:1.05rem}
+.split-line{display:block;overflow:hidden}
+.split-line > span{display:inline-block}
+
+/* STORY (scrollytelling) */
+.story{padding-top:60px}
+.story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px}
+.steps{padding:10vh 0 30vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.step.active{opacity:1}
+.step-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;margin-bottom:16px;color:var(--c)}
+.step-tag::before{content:"";width:22px;height:2px;background:var(--c)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:1.08;margin-bottom:16px}
+.step p{color:var(--mute);max-width:420px}
+.step .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-family:var(--mono);font-size:.72rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.stage-col{position:relative}
+.stage{position:sticky;top:calc(50vh - min(42vh,300px));height:min(84vh,600px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(170deg,#0d1530,#070c1d);overflow:hidden;box-shadow:0 40px 120px -40px rgba(77,232,255,.18)}
+.stage-bar{display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:var(--mute)}
+.stage-bar i{width:10px;height:10px;border-radius:50%;background:#26304f}
+.stage-bar .file{margin-left:12px}
+.stage-bar .mod{margin-left:auto;padding:3px 10px;border-radius:999px;border:1px solid currentColor;transition:color .4s}
+.layer{position:absolute;inset:46px 0 0 0;padding:26px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.layer.on{opacity:1;visibility:visible}
+.layer svg{width:100%;height:100%;display:block}
+.tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:clamp(.66rem,1vw,.8rem)}
+.tbl th,.tbl td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--mute);font-weight:400;font-size:.92em}
+.tbl tr.hl td{color:var(--stat)}
+.out-title{font-family:var(--mono);font-size:.78rem;color:var(--mute);margin-bottom:12px}
+.out-title b{color:var(--ink);font-weight:600}
+.apa{margin-top:20px;padding:16px 18px;border-left:2px solid var(--stat);background:rgba(77,232,255,.06);border-radius:0 12px 12px 0;font-size:.9rem;color:var(--ink)}
+.apa small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--stat);margin-bottom:6px}
+.note{position:absolute;right:18px;bottom:14px;font-family:var(--mono);font-size:.66rem;color:#5a6690}
+
+/* MODULES */
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mod-card{position:relative;padding:30px 26px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(15,24,48,.8),rgba(6,10,24,.6));overflow:hidden;transition:transform .35s,border-color .35s}
+.mod-card:hover{transform:translateY(-6px);border-color:var(--c)}
+.mod-card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--c);filter:blur(90px);opacity:.13;top:-90px;right:-90px;transition:opacity .35s}
+.mod-card:hover::after{opacity:.28}
+.mod-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);margin-bottom:26px;color:var(--c)}
+.mod-card h3{font-size:1.32rem;font-weight:800;letter-spacing:-.02em}
+.mod-card h3 span{color:var(--c)}
+.mod-like{font-family:var(--mono);font-size:.72rem;color:var(--mute);margin:6px 0 16px}
+.mod-card p{color:var(--mute);font-size:.93rem;margin-bottom:18px}
+.mod-card ul{list-style:none;display:grid;gap:8px;font-size:.88rem}
+.mod-card li{display:flex;gap:10px}
+.mod-card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);margin-top:.6em}
+
+/* HOW */
+.how{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.how-step{padding:40px 34px;border-right:1px solid var(--line);position:relative}
+.how-step:last-child{border-right:none}
+.how-num{font-family:var(--serif);font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--mute);margin-bottom:24px}
+.how-step h4{font-size:1.15rem;margin-bottom:10px}
+.how-step p{color:var(--mute);font-size:.94rem}
+.how-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--stat),var(--sem),var(--pls),var(--pow));transform:scaleX(0);transform-origin:left}
+
+/* TRUST */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.trust-list{display:grid;gap:14px}
+.trust-item{display:flex;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(15,24,48,.5)}
+.trust-item .ti{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(182,255,92,.1);color:var(--pls);font-family:var(--mono);font-weight:600}
+.trust-item h4{font-size:1rem;margin-bottom:4px}
+.trust-item p{font-size:.9rem;color:var(--mute)}
+
+/* PRICING */
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pk{padding:28px 24px;border:1px solid var(--line);border-radius:22px;background:rgba(15,24,48,.55);display:flex;flex-direction:column}
+.pk .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);margin-bottom:18px}
+.pk h4{font-size:1.15rem;font-weight:800}
+.pk .pk-like{font-family:var(--mono);font-size:.7rem;color:var(--mute);margin:4px 0 18px}
+.pk .price{font-family:var(--serif);font-size:2rem;line-height:1;margin-bottom:4px}
+.pk .price-sub{font-family:var(--mono);font-size:.7rem;color:var(--mute);margin-bottom:20px}
+.pk ul{list-style:none;display:grid;gap:8px;font-size:.88rem;color:var(--mute);margin-bottom:26px;flex:1}
+.pk li::before{content:"✓ ";color:var(--c)}
+.pk .btn{justify-content:center;width:100%}
+.pk:hover{border-color:var(--c)}
+.pk-all{margin-top:18px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:30px;align-items:center;padding:34px 38px;border-radius:26px;border:1px solid transparent;
+  background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(90deg,var(--stat),var(--sem),var(--pls),var(--pow)) border-box}
+.pk-all h4{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1.05}
+.pk-all p{color:var(--mute);font-size:.94rem;margin-top:8px}
+.pk-badge{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);margin-bottom:12px}
+.pk-all ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.88rem}
+.pk-all li::before{content:"✓ ";color:var(--pls)}
+
+/* CTA + FOOTER */
+.cta{text-align:center;padding:150px 0}
+.cta h2{font-size:clamp(2.6rem,6.5vw,5.4rem)}
+.cta p{color:var(--mute);margin:22px auto 36px;max-width:520px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:.84rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.disclaimer{font-size:.74rem;color:#5a6690;max-width:640px}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .mods,.pk-grid{grid-template-columns:repeat(2,1fr)}
+  .pk-all{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .nav-links,.nav .btn-primary{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,10,24,.97);border-bottom:1px solid var(--line)}
+  .nav-links.open a{padding:16px 4vw;border-top:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr}
+  .scatter-box{max-width:420px;width:100%;margin:0 auto}
+  .scroll-hint{display:none}
+  section{padding:90px 0}
+  .story-grid{grid-template-columns:1fr;gap:0}
+  .stage-col{order:-1;position:sticky;top:72px;z-index:2;height:0;overflow:visible}
+  .stage{position:relative;top:0;height:46vh;min-height:300px}
+  .steps{padding:calc(46vh + 40px) 0 52vh}
+  .step{min-height:70vh;justify-content:flex-end;padding-bottom:6vh}
+  .step-inner{background:rgba(6,10,24,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .layer{padding:16px}
+  .how{grid-template-columns:1fr}
+  .how-step{border-right:none;border-bottom:1px solid var(--line)}
+  .trust{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .mods,.pk-grid{grid-template-columns:1fr}
+  .pk-all{padding:26px 22px}
+  .pk-all ul{grid-template-columns:1fr}
+  .hero-stats{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="./" class="logo"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>Analiz</small></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hikaye">Nasıl Görünür</a>
+      <a href="#moduller">Modüller</a>
+      <a href="#dogruluk">Doğruluk</a>
+      <a href="#paketler">Paketler</a>
+      <a href="/dashboard.html">Acadex'e dön</a>
+    </nav>
+    <a href="stat/" class="btn btn-primary">Acadex Stat'ı aç</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><b></b>Yeni · Acadex Stat açıldı (beta)</div>
+      <h1 class="hero-title"><span class="split-line"><span>Dört analiz programı.</span></span><span class="split-line"><span><em>Tek panel.</em></span></span></h1>
+      <p class="lead hero-fade">Temel istatistik, kovaryans tabanlı SEM, PLS-SEM ve güç analizi tek bir tarayıcı panelinde. Kurulum ve ayrı lisans gerekmez. Sonuçların APA 7 formatında, rapora hazır gelir.</p>
+      <div class="hero-ctas hero-fade">
+        <a href="stat/" class="btn btn-primary">Acadex Stat'ı başlat →</a>
+        <a href="#hikaye" class="btn btn-ghost">Nasıl çalıştığını gör</a>
+      </div>
+      <div class="hero-stats hero-fade">
+        <div><strong>4</strong>modül</div>
+        <div><strong>APA 7</strong>otomatik rapor</div>
+        <div><strong>.sav .xlsx .csv</strong>veri desteği</div>
+      </div>
+    </div>
+    <div class="scatter-box hero-fade">
+      <svg id="scatter" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="scatter-cap">kaydır → <span id="rVal">r = 0.00</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">kaydır<i></i></div>
+</section>
+
+<div class="marquee"><div class="marquee-track" id="marquee">
+  <span>t-Testi</span><span>ANOVA</span><span>Regresyon</span><span>Açımlayıcı Faktör Analizi</span><span>Doğrulayıcı Faktör Analizi</span><span>Yapısal Eşitlik Modeli</span><span>PLS-SEM</span><span>Bootstrap</span><span>Aracı Değişken</span><span>Düzenleyici Değişken</span><span>Cronbach α</span><span>Ki-Kare</span><span>Güç Analizi</span><span>Örneklem Büyüklüğü</span>
+</div></div>
+
+<!-- STORY -->
+<section class="story" id="hikaye">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Veriden rapora</div>
+      <h2 class="reveal-h">Bir araştırmanın tüm yolculuğu, <em>aynı ekranda.</em></h2>
+    </div>
+    <div class="story-grid">
+      <div class="steps">
+        <div class="step" data-layer="0" data-mod="Veri" data-color="#e9eeff" style="--c:#e9eeff"><div class="step-inner">
+          <div class="step-tag">01 · Veri</div>
+          <h3>Veriyi yükle, gerisini panel halletsin.</h3>
+          <p>SPSS (.sav), Excel veya CSV dosyanı sürükle bırak. Değişken türleri, eksik veriler ve ters kodlanacak maddeler otomatik algılanır.</p>
+          <div class="chip-row"><span class="chip">.sav</span><span class="chip">.xlsx</span><span class="chip">.csv</span></div>
+        </div></div>
+        <div class="step" data-layer="1" data-mod="Acadex Stat" data-color="#4de8ff" style="--c:var(--stat)"><div class="step-inner">
+          <div class="step-tag">02 · Acadex Stat</div>
+          <h3>Testi seç, varsayımlar arka planda kontrol edilsin.</h3>
+          <p>t-testi, ANOVA, regresyon, faktör analizi. Normallik ve varyans homojenliği otomatik kontrol edilir; etki büyüklüğü ve güven aralığı her zaman yanında gelir.</p>
+          <div class="chip-row"><span class="chip">Levene</span><span class="chip">Shapiro-Wilk</span><span class="chip">Cohen d</span></div>
+        </div></div>
+        <div class="step" data-layer="2" data-mod="Acadex SEM" data-color="#ff5ca8" style="--c:var(--sem)"><div class="step-inner">
+          <div class="step-tag">03 · Acadex SEM</div>
+          <h3>Modelini çiz, katsayılar okların üstüne yazılsın.</h3>
+          <p>Gizil değişkenleri ve göstergeleri sürükle bırak ile bağla. Doğrulayıcı faktör analizi ve yapısal model uyum indeksleriyle birlikte hesaplanır.</p>
+          <div class="chip-row"><span class="chip">CFI</span><span class="chip">TLI</span><span class="chip">RMSEA</span><span class="chip">SRMR</span></div>
+        </div></div>
+        <div class="step" data-layer="3" data-mod="Acadex PLS" data-color="#b6ff5c" style="--c:var(--pls)"><div class="step-inner">
+          <div class="step-tag">04 · Acadex PLS</div>
+          <h3>Küçük örneklem mi? Normal dağılmıyor mu? Sorun değil.</h3>
+          <p>PLS-SEM ile bootstrap, aracı ve düzenleyici etkiler, HTMT ve R² tek tıkla. Yol katsayılarının güven aralıkları grafikle gösterilir.</p>
+          <div class="chip-row"><span class="chip">Bootstrap</span><span class="chip">HTMT</span><span class="chip">f²</span><span class="chip">Q²</span></div>
+        </div></div>
+        <div class="step" data-layer="4" data-mod="Acadex Power" data-color="#ffc24d" style="--c:var(--pow)"><div class="step-inner">
+          <div class="step-tag">05 · Acadex Power</div>
+          <h3>Kaç katılımcıya ihtiyacın var? Önceden bil.</h3>
+          <p>Etki büyüklüğü, alfa ve hedef gücü gir; gereken örneklem büyüklüğü ve güç eğrisi anında çıksın. Tez önerinde gerekçen hazır olsun.</p>
+          <div class="chip-row"><span class="chip">a priori</span><span class="chip">post hoc</span><span class="chip">duyarlılık</span></div>
+        </div></div>
+      </div>
+
+      <div class="stage-col">
+        <div class="stage" id="stage">
+          <div class="stage-bar"><i></i><i></i><i></i><span class="file">musteri_anketi.sav</span><span class="mod" id="stageMod" style="color:#e9eeff">Veri</span></div>
+
+          <!-- L0 data -->
+          <div class="layer on" data-l="0">
+            <table class="tbl" id="dataTbl">
+              <thead><tr><th>id</th><th>cinsiyet</th><th>yaş</th><th>kalite</th><th>memnuniyet</th><th>sadakat</th></tr></thead>
+              <tbody>
+                <tr><td>001</td><td>K</td><td>22</td><td>4.2</td><td>4.0</td><td>3.8</td></tr>
+                <tr><td>002</td><td>E</td><td>25</td><td>3.6</td><td>3.4</td><td>3.1</td></tr>
+                <tr><td>003</td><td>K</td><td>21</td><td>4.8</td><td>4.6</td><td>4.5</td></tr>
+                <tr><td>004</td><td>K</td><td>30</td><td>2.9</td><td>3.1</td><td>2.7</td></tr>
+                <tr><td>005</td><td>E</td><td>24</td><td>4.1</td><td>3.9</td><td>4.0</td></tr>
+                <tr><td>006</td><td>E</td><td>27</td><td>3.3</td><td>3.5</td><td>3.2</td></tr>
+                <tr><td>007</td><td>K</td><td>23</td><td>4.5</td><td>4.4</td><td>4.1</td></tr>
+                <tr><td>008</td><td>E</td><td>29</td><td>3.8</td><td>3.6</td><td>3.7</td></tr>
+                <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+              </tbody>
+            </table>
+            <div class="note">n = 200 · 6 değişken</div>
+          </div>
+
+          <!-- L1 stat output -->
+          <div class="layer" data-l="1">
+            <div class="out-title"><b>Bağımsız Örneklem t-Testi</b> · memnuniyet × cinsiyet</div>
+            <table class="tbl stat-tbl">
+              <thead><tr><th>Grup</th><th>n</th><th>Ort.</th><th>SS</th></tr></thead>
+              <tbody><tr><td>Kadın</td><td>104</td><td>3.92</td><td>0.61</td></tr><tr><td>Erkek</td><td>96</td><td>3.67</td><td>0.63</td></tr></tbody>
+            </table>
+            <table class="tbl stat-tbl" style="margin-top:14px">
+              <thead><tr><th>Test</th><th>t</th><th>sd</th><th>p</th><th>d</th></tr></thead>
+              <tbody><tr><td>Levene F = 0.42</td><td></td><td></td><td>.518</td><td></td></tr><tr class="hl"><td>Eşit varyans</td><td><span class="cnt" data-to="2.84" data-dec="2">0.00</span></td><td>198</td><td>.005</td><td><span class="cnt" data-to="0.40" data-dec="2">0.00</span></td></tr></tbody>
+            </table>
+            <div class="apa stat-apa"><small>APA 7 · otomatik yorum</small>Kadın katılımcıların memnuniyet puanları (O = 3.92, SS = 0.61) erkeklerden (O = 3.67, SS = 0.63) anlamlı düzeyde yüksektir, t(198) = 2.84, p = .005, d = 0.40.</div>
+            <div class="note">temsilî çıktı</div>
+          </div>
+
+          <!-- L2 SEM -->
+          <div class="layer" data-l="2">
+            <svg viewBox="0 0 520 420" id="semSvg">
+              <defs><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ff5ca8"/></marker>
+              <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8d99c2"/></marker></defs>
+              <g class="sem-ind" font-family="JetBrains Mono" font-size="11" fill="#8d99c2"></g>
+              <g class="sem-lines"></g>
+              <g class="sem-lat"></g>
+              <g class="sem-fit" font-family="JetBrains Mono" font-size="11"></g>
+            </svg>
+            <div class="note">temsilî model</div>
+          </div>
+
+          <!-- L3 PLS -->
+          <div class="layer" data-l="3">
+            <svg viewBox="0 0 520 420" id="plsSvg"></svg>
+            <div class="note">temsilî bootstrap dağılımı</div>
+          </div>
+
+          <!-- L4 Power -->
+          <div class="layer" data-l="4">
+            <svg viewBox="0 0 520 420" id="powSvg"></svg>
+            <div class="note">t-testi · iki grup · d = 0.5 · α = .05</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="moduller">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Modüller</div>
+      <h2 class="reveal-h">Alıştığın araçlar, <em>tek çatı altında.</em></h2>
+      <p>Her modül, araştırmacıların yıllardır kullandığı masaüstü programların yaptığı işi yapar. Tanıdık bir akışla, tarayıcında.</p>
+    </div>
+    <div class="mods">
+      <article class="mod-card" style="--c:var(--stat)">
+        <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Acadex <span>Stat</span></h3>
+        <div class="mod-like">SPSS kullanıcılarına tanıdık</div>
+        <p>Betimsel istatistikten çok değişkenli analize kadar temel istatistik.</p>
+        <ul><li>t-testi, ANOVA, MANOVA</li><li>Korelasyon ve regresyon</li><li>Açımlayıcı faktör analizi, Cronbach α</li><li>Parametrik olmayan testler</li></ul>
+      </article>
+      <article class="mod-card" style="--c:var(--sem)">
+        <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="6" cy="12" rx="4" ry="3"/><ellipse cx="18" cy="12" rx="4" ry="3"/><path d="M10 12h4"/></svg></div>
+        <h3>Acadex <span>SEM</span></h3>
+        <div class="mod-like">AMOS kullanıcılarına tanıdık</div>
+        <p>Kovaryans tabanlı yapısal eşitlik modelleri, çizerek.</p>
+        <ul><li>Sürükle bırak path diyagramı</li><li>Doğrulayıcı faktör analizi</li><li>Uyum indeksleri ve modifikasyon önerileri</li><li>Çok gruplu analiz</li></ul>
+      </article>
+      <article class="mod-card" style="--c:var(--pls)">
+        <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6.8l9 4.4M7.5 17.2l9-4.4"/></svg></div>
+        <h3>Acadex <span>PLS</span></h3>
+        <div class="mod-like">SmartPLS kullanıcılarına tanıdık</div>
+        <p>Varyans tabanlı PLS-SEM; tahmin odaklı ve esnek.</p>
+        <ul><li>Bootstrap ile anlamlılık testi</li><li>Aracı ve düzenleyici etkiler</li><li>HTMT, AVE, R², f², Q²</li><li>Ölçüm ve yapısal model raporu</li></ul>
+      </article>
+      <article class="mod-card" style="--c:var(--pow)">
+        <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20c4-1 6-14 9-14s4 9 9 9"/><path d="M3 9h18" stroke-dasharray="2 3"/></svg></div>
+        <h3>Acadex <span>Power</span></h3>
+        <div class="mod-like">G*Power kullanıcılarına tanıdık</div>
+        <p>Çalışmayı başlatmadan önce örneklem büyüklüğünü planla.</p>
+        <ul><li>a priori, post hoc, duyarlılık</li><li>t, F, χ², korelasyon, regresyon</li><li>SEM ve PLS için örneklem hesabı</li><li>Etkileşimli güç eğrileri</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Üç adım</div>
+      <h2 class="reveal-h">Kurulum yok. <em>Lisans anahtarı yok.</em></h2>
+    </div>
+    <div class="how" id="how">
+      <div class="how-step"><div class="how-num">01</div><h4>Giriş yap</h4><p>Acadex hesabınla panele gir. Bilgisayar, tablet veya telefondan.</p></div>
+      <div class="how-step"><div class="how-num">02</div><h4>Veriyi yükle, analizi seç</h4><p>Dört modül arasında aynı veri dosyasıyla geçiş yap; veriyi tekrar yüklemene gerek kalmaz.</p></div>
+      <div class="how-step"><div class="how-num">03</div><h4>Raporu indir</h4><p>Tablolar ve grafikler APA 7 formatında Word ve PDF olarak hazır.</p></div>
+      <div class="how-prog" id="howProg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="dogruluk">
+  <div class="wrap trust">
+    <div class="sec-head" style="margin-bottom:0">
+      <div class="sec-kicker">Doğruluk</div>
+      <h2 class="reveal-h">Sonuçlarına <em>güvenebilmelisin.</em></h2>
+      <p>Bir tez savunmasında “program böyle verdi” yetmez. Bu yüzden her analiz, akademik literatürde kabul görmüş yöntemlerle hesaplanır ve şeffaf biçimde belgelenir.</p>
+    </div>
+    <div class="trust-list">
+      <div class="trust-item"><div class="ti">01</div><div><h4>Referans yazılımlarla karşılaştırma</h4><p>Her modül yayın öncesinde aynı veri setlerinde referans programların sonuçlarıyla karşılaştırılarak doğrulanır.</p></div></div>
+      <div class="trust-item"><div class="ti">02</div><div><h4>Kabul görmüş yöntemler</h4><p>Hesaplamalar, akademik çevrede yaygın kullanılan açık kaynaklı istatistik kütüphanelerine dayanır.</p></div></div>
+      <div class="trust-item"><div class="ti">03</div><div><h4>Kaynakça hazır</h4><p>Her çıktının altında kullanılan yöntem ve atıf bilgisi yer alır; tezine doğrudan ekleyebilirsin.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="paketler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Paketler</div>
+      <h2 class="reveal-h">İhtiyacın olanı seç, <em>ya da hepsini al.</em></h2>
+      <p>Her modül ayrı bir paket olacak. İlk modül Acadex Stat beta olarak açık; SEM, PLS ve Power sırayla geliyor.</p>
+    </div>
+    <div class="pk-grid">
+      <div class="pk" style="--c:var(--stat)"><div class="dot"></div><h4>Acadex Stat</h4><div class="pk-like">temel istatistik</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Betimsel ve çıkarımsal testler</li><li>Faktör analizi, güvenirlik</li><li>APA 7 rapor</li></ul><a href="stat/" class="btn btn-primary">Aç →</a></div>
+      <div class="pk" style="--c:var(--sem)"><div class="dot"></div><h4>Acadex SEM</h4><div class="pk-like">kovaryans tabanlı SEM</div><div class="price">Yakında</div><div class="price-sub">fiyat açıklanacak</div><ul><li>Path diyagramı tuvali</li><li>DFA ve yapısal model</li><li>Uyum indeksleri</li></ul><a href="#paketler" class="btn btn-ghost">Yakında</a></div>
+      <div class="pk" style="--c:var(--pls)"><div class="dot"></div><h4>Acadex PLS</h4><div class="pk-like">PLS-SEM</div><div class="price">Yakında</div><div class="price-sub">fiyat açıklanacak</div><ul><li>Bootstrap</li><li>Aracı / düzenleyici etki</li><li>Ölçüm modeli raporu</li></ul><a href="#paketler" class="btn btn-ghost">Yakında</a></div>
+      <div class="pk" style="--c:var(--pow)"><div class="dot"></div><h4>Acadex Power</h4><div class="pk-like">güç analizi</div><div class="price">Yakında</div><div class="price-sub">fiyat açıklanacak</div><ul><li>Örneklem hesabı</li><li>Güç eğrileri</li><li>SEM/PLS örneklem</li></ul><a href="#paketler" class="btn btn-ghost">Yakında</a></div>
+    </div>
+    <div class="pk-all">
+      <div><span class="pk-badge">EN AVANTAJLI</span><h4>Tam Paket</h4><p>Dört modül, tek abonelik. Aynı veriyle modüller arasında serbestçe geç.</p></div>
+      <ul><li>Acadex Stat</li><li>Acadex SEM</li><li>Acadex PLS</li><li>Acadex Power</li><li>Ortak veri alanı</li><li>Birleşik rapor</li></ul>
+      <a href="stat/" class="btn btn-primary">Şimdilik Acadex Stat'ı aç →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="reveal-h">Analizin hazır olsun, <em>sen yazmaya odaklan.</em></h2>
+    <p>İlk modül Acadex Stat açık: veri dosyanı yükle, analizini seç, APA tablosu hazır.</p>
+    <a href="stat/" class="btn btn-primary">Acadex Stat'ı aç →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Acadex · Acadex Analiz</div>
+    <div class="disclaimer">SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+/* NAV */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const links = document.getElementById('navLinks');
+document.getElementById('menuBtn').addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+/* ---------- build visuals ---------- */
+// Hero scatter: random cloud -> correlated line
+const sc = document.getElementById('scatter');
+for (let i = 40; i <= 360; i += 40) { el('line', { x1: i, y1: 20, x2: i, y2: 380, stroke: 'rgba(150,175,255,.07)' }, sc); el('line', { x1: 20, y1: i, x2: 380, y2: i, stroke: 'rgba(150,175,255,.07)' }, sc); }
+const cols = ['#4de8ff', '#ff5ca8', '#b6ff5c', '#ffc24d'];
+const pts = [];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+for (let i = 0; i < 70; i++) {
+  const x = 50 + rnd() * 300;
+  const ty = 340 - (x - 50) * 0.9 + gauss() * 18;
+  const c = el('circle', { cx: 50 + rnd() * 300, cy: 50 + rnd() * 300, r: 4.5, fill: cols[i % 4], opacity: .85 }, sc);
+  pts.push({ c, tx: x, ty: Math.max(30, Math.min(370, ty)) });
+}
+const regLine = el('line', { x1: 50, y1: 340, x2: 350, y2: 70, stroke: '#e9eeff', 'stroke-width': 2, 'stroke-dasharray': 420, 'stroke-dashoffset': 420, opacity: .8 }, sc);
+
+// SEM diagram
+const sem = document.getElementById('semSvg');
+const gInd = sem.querySelector('.sem-ind'), gLines = sem.querySelector('.sem-lines'), gLat = sem.querySelector('.sem-lat'), gFit = sem.querySelector('.sem-fit');
+const lats = [{ x: 95, y: 200, t: 'Kalite' }, { x: 260, y: 120, t: 'Memnuniyet' }, { x: 425, y: 200, t: 'Sadakat' }];
+const inds = [
+  { x: 40, y: 60, l: 0, t: 'k1' }, { x: 40, y: 330, l: 0, t: 'k3' }, { x: 150, y: 330, l: 0, t: 'k2' },
+  { x: 205, y: 20, l: 1, t: 'm1' }, { x: 315, y: 20, l: 1, t: 'm2' },
+  { x: 370, y: 330, l: 2, t: 's1' }, { x: 480, y: 330, l: 2, t: 's2' }, { x: 480, y: 60, l: 2, t: 's3' }
+];
+inds.forEach(d => {
+  const L = lats[d.l];
+  el('line', { x1: L.x, y1: L.y, x2: d.x, y2: d.y, stroke: '#8d99c2', 'stroke-width': 1.2, 'marker-end': 'url(#arG)', class: 'draw', opacity: .7 }, gLines);
+  const g = el('g', { class: 'pop' }, gInd);
+  el('rect', { x: d.x - 20, y: d.y - 13, width: 40, height: 26, rx: 5, fill: '#0b1226', stroke: '#3a4670' }, g);
+  const t = el('text', { x: d.x, y: d.y + 4, 'text-anchor': 'middle' }, g); t.textContent = d.t;
+});
+const paths = [[0, 1, '.62'], [1, 2, '.71'], [0, 2, '.18']];
+paths.forEach(([a, b, v]) => {
+  const A = lats[a], B = lats[b];
+  const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy);
+  const x1 = A.x + dx / len * 58, y1 = A.y + dy / len * 30, x2 = B.x - dx / len * 60, y2 = B.y - dy / len * 32;
+  el('line', { x1, y1, x2, y2, stroke: '#ff5ca8', 'stroke-width': 2.4, 'marker-end': 'url(#arS)', class: 'draw' }, gLines);
+  const t = el('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 8, 'text-anchor': 'middle', fill: '#ff5ca8', 'font-family': 'JetBrains Mono', 'font-size': 13, 'font-weight': 600, class: 'pop' }, gFit);
+  t.textContent = 'β = ' + v;
+});
+lats.forEach(L => {
+  const g = el('g', { class: 'pop' }, gLat);
+  el('ellipse', { cx: L.x, cy: L.y, rx: 58, ry: 30, fill: '#1a0f26', stroke: '#ff5ca8', 'stroke-width': 1.6 }, g);
+  const t = el('text', { x: L.x, y: L.y + 5, 'text-anchor': 'middle', fill: '#e9eeff', 'font-family': 'Manrope', 'font-size': 13, 'font-weight': 700 }, g); t.textContent = L.t;
+});
+[['CFI .96', 150], ['TLI .95', 245], ['RMSEA .048', 350]].forEach(([s, x]) => {
+  const g = el('g', { class: 'pop' }, gFit);
+  el('rect', { x: x - 44, y: 388, width: 88, height: 24, rx: 12, fill: 'rgba(255,92,168,.12)', stroke: 'rgba(255,92,168,.4)' }, g);
+  const t = el('text', { x, y: 404, 'text-anchor': 'middle', fill: '#ff5ca8' }, g); t.textContent = s;
+});
+
+// PLS bootstrap histogram
+const pls = document.getElementById('plsSvg');
+const bins = 26, lo = 0.25, hi = 0.85, bw = (hi - lo) / bins, mu = 0.535, sd = 0.064;
+const X0 = 40, X1 = 490, Y0 = 330, H = 240, ciL = 0.41, ciH = 0.66;
+const xs = v => X0 + (v - lo) / (hi - lo) * (X1 - X0);
+el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: '#3a4670' }, pls);
+const band = el('rect', { x: xs(ciL), y: Y0 - H - 20, width: xs(ciH) - xs(ciL), height: H + 20, fill: 'rgba(182,255,92,.07)', class: 'pls-band' }, pls);
+for (let i = 0; i < bins; i++) {
+  const c = lo + bw * (i + .5);
+  const h = Math.exp(-((c - mu) ** 2) / (2 * sd * sd)) * H;
+  const inside = c >= ciL && c <= ciH;
+  el('rect', { x: xs(lo + bw * i) + 1.5, y: Y0 - h, width: (X1 - X0) / bins - 3, height: h, rx: 2, fill: inside ? '#b6ff5c' : '#3d5a2a', class: 'bar', style: `transform-origin:center ${Y0}px;transform-box:view-box` }, pls);
+}
+[0.3, 0.4, 0.5, 0.6, 0.7, 0.8].forEach(v => { const t = el('text', { x: xs(v), y: Y0 + 20, 'text-anchor': 'middle', fill: '#8d99c2', 'font-family': 'JetBrains Mono', 'font-size': 11 }, pls); t.textContent = v.toFixed(1); });
+const plsLbl = el('g', { class: 'pls-lbl' }, pls);
+[['Memnuniyet → Sadakat', 22, '#e9eeff', 14, 700, 'Manrope'], ['β = 0.535  ·  t = 8.36  ·  p < .001', 44, '#b6ff5c', 12, 600, 'JetBrains Mono'], ['5000 alt örneklem  ·  %95 GA [0.41, 0.66]', 64, '#8d99c2', 11, 400, 'JetBrains Mono']]
+  .forEach(([s, y, f, fs, fw, ff]) => { const t = el('text', { x: X0, y, fill: f, 'font-size': fs, 'font-weight': fw, 'font-family': ff }, plsLbl); t.textContent = s; });
+const ciLine = el('line', { x1: xs(ciL), y1: 375, x2: xs(ciH), y2: 375, stroke: '#b6ff5c', 'stroke-width': 3, 'stroke-linecap': 'round', class: 'ci' }, pls);
+el('circle', { cx: xs(mu), cy: 375, r: 5, fill: '#060a18', stroke: '#b6ff5c', 'stroke-width': 2, class: 'ci' }, pls);
+
+// Power curve: two-sample t, d = .5, alpha .05 (normal approx)
+const pow = document.getElementById('powSvg');
+const Phi = z => { const t = 1 / (1 + .2316419 * Math.abs(z)); const d = .3989423 * Math.exp(-z * z / 2); const p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+const powF = n => Phi(0.5 * Math.sqrt(n / 4) - 1.96);
+const PX0 = 60, PX1 = 490, PY0 = 340, PY1 = 70, nMax = 260;
+const px = n => PX0 + n / nMax * (PX1 - PX0), py = p => PY0 - p * (PY0 - PY1);
+for (let p = 0; p <= 1.001; p += .2) { el('line', { x1: PX0, y1: py(p), x2: PX1, y2: py(p), stroke: 'rgba(150,175,255,.08)' }, pow); const t = el('text', { x: PX0 - 10, y: py(p) + 4, 'text-anchor': 'end', fill: '#8d99c2', 'font-family': 'JetBrains Mono', 'font-size': 11 }, pow); t.textContent = p.toFixed(1); }
+[0, 50, 100, 150, 200, 250].forEach(n => { const t = el('text', { x: px(n), y: PY0 + 20, 'text-anchor': 'middle', fill: '#8d99c2', 'font-family': 'JetBrains Mono', 'font-size': 11 }, pow); t.textContent = n; });
+const lblN = el('text', { x: (PX0 + PX1) / 2, y: PY0 + 42, 'text-anchor': 'middle', fill: '#8d99c2', 'font-family': 'JetBrains Mono', 'font-size': 11 }, pow); lblN.textContent = 'toplam örneklem (N)';
+el('line', { x1: PX0, y1: py(.8), x2: PX1, y2: py(.8), stroke: '#ffc24d', 'stroke-dasharray': '4 5', opacity: .6 }, pow);
+const t80 = el('text', { x: PX1, y: py(.8) - 8, 'text-anchor': 'end', fill: '#ffc24d', 'font-family': 'JetBrains Mono', 'font-size': 11 }, pow); t80.textContent = 'hedef güç .80';
+let dStr = ''; for (let n = 4; n <= nMax; n += 2) dStr += (n === 4 ? 'M' : 'L') + px(n).toFixed(1) + ',' + py(powF(n)).toFixed(1);
+const curve = el('path', { d: dStr, fill: 'none', stroke: '#ffc24d', 'stroke-width': 3, 'stroke-linecap': 'round' }, pow);
+const cLen = curve.getTotalLength(); curve.style.strokeDasharray = cLen; curve.style.strokeDashoffset = cLen;
+const marker = el('g', { opacity: 0 }, pow);
+el('line', { x1: px(128), y1: py(powF(128)), x2: px(128), y2: PY0, stroke: '#ffc24d', 'stroke-dasharray': '3 4' }, marker);
+el('circle', { cx: px(128), cy: py(powF(128)), r: 7, fill: '#060a18', stroke: '#ffc24d', 'stroke-width': 3 }, marker);
+const mb = el('g', {}, marker);
+el('rect', { x: px(128) + 14, y: py(powF(128)) + 12, width: 150, height: 50, rx: 10, fill: '#1c1608', stroke: 'rgba(255,194,77,.5)' }, mb);
+const m1 = el('text', { x: px(128) + 28, y: py(powF(128)) + 33, fill: '#ffc24d', 'font-family': 'Manrope', 'font-weight': 800, 'font-size': 15 }, mb); m1.textContent = 'N = 128';
+const m2 = el('text', { x: px(128) + 28, y: py(powF(128)) + 52, fill: '#8d99c2', 'font-family': 'JetBrains Mono', 'font-size': 10.5 }, mb); m2.textContent = 'grup başına 64 · güç .80';
+const powTitle = el('text', { x: PX0, y: 30, fill: '#e9eeff', 'font-family': 'Manrope', 'font-weight': 700, 'font-size': 14 }, pow); powTitle.textContent = 'Güç eğrisi';
+
+/* ---------- motion ---------- */
+if (typeof gsap === 'undefined') { pts.forEach(p => { p.c.setAttribute('cx', p.tx); p.c.setAttribute('cy', p.ty); }); return; }
+gsap.registerPlugin(ScrollTrigger);
+
+// Smooth scroll (desktop only, not for reduced motion)
+if (!reduce && !isTouch && typeof Lenis !== 'undefined') {
+  const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1) { e.preventDefault(); lenis.scrollTo(id, { offset: -60 }); } }));
+}
+
+if (reduce) {
+  pts.forEach(p => { p.c.setAttribute('cx', p.tx); p.c.setAttribute('cy', p.ty); });
+  regLine.setAttribute('stroke-dashoffset', 0); curve.style.strokeDashoffset = 0; marker.setAttribute('opacity', 1);
+}
+
+// Hero intro
+if (!reduce) {
+  gsap.from('.hero-title .split-line > span', { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .12 });
+  gsap.from('.hero-fade', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: .35 });
+}
+
+// Hero scatter: scroll scrubs points into a correlated cloud
+const rEl = document.getElementById('rVal');
+if (!reduce) {
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: 1, onUpdate: s => rEl.textContent = 'r = ' + (s.progress * 0.87).toFixed(2) } });
+  pts.forEach((p, i) => tl.to(p.c, { attr: { cx: p.tx, cy: p.ty }, ease: 'power2.inOut', duration: 1 }, i * 0.004));
+  tl.to(regLine, { attr: { 'stroke-dashoffset': 0 }, duration: .6, ease: 'none' }, .55);
+}
+
+// Marquee
+const mq = document.getElementById('marquee'); mq.innerHTML += mq.innerHTML;
+gsap.to('#marquee', { xPercent: -50, ease: 'none', duration: 40, repeat: -1 });
+
+// Section heading reveals
+gsap.utils.toArray('.reveal-h').forEach(h => {
+  gsap.from(h, { y: 50, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+});
+
+/* Story: step activation + per-step scrubbed animation */
+const layers = document.querySelectorAll('.layer');
+const stageMod = document.getElementById('stageMod');
+const setLayer = (i, step) => {
+  layers.forEach(l => l.classList.toggle('on', +l.dataset.l === i));
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('active', s === step));
+  stageMod.textContent = step.dataset.mod; stageMod.style.color = step.dataset.color;
+};
+const stepTl = {
+  0: () => gsap.timeline().from('#dataTbl tbody tr', { opacity: 0, x: -20, stagger: .1, duration: .5 }),
+  1: () => {
+    const tl = gsap.timeline();
+    tl.from('.stat-tbl tbody tr', { opacity: 0, y: 12, stagger: .15, duration: .4 });
+    document.querySelectorAll('.cnt').forEach(c => { const o = { v: 0 }; tl.to(o, { v: +c.dataset.to, duration: .6, onUpdate: () => c.textContent = o.v.toFixed(+c.dataset.dec) }, .3); });
+    tl.from('.stat-apa', { opacity: 0, y: 16, duration: .5 }, .7);
+    return tl;
+  },
+  2: () => {
+    const tl = gsap.timeline();
+    sem.querySelectorAll('.sem-lat .pop').forEach((g, i) => tl.from(g, { opacity: 0, scale: .6, transformOrigin: 'center', duration: .35 }, i * .1));
+    sem.querySelectorAll('.draw').forEach(l => { const len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value); l.style.strokeDasharray = len; tl.fromTo(l, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: .4 }, .3); });
+    tl.from(sem.querySelectorAll('.sem-ind .pop'), { opacity: 0, duration: .3, stagger: .04 }, .45);
+    tl.from(sem.querySelectorAll('.sem-fit .pop'), { opacity: 0, y: 8, duration: .3, stagger: .08 }, .75);
+    return tl;
+  },
+  3: () => gsap.timeline()
+    .from(pls.querySelectorAll('.bar'), { scaleY: 0, duration: .5, stagger: .02, ease: 'power2.out' })
+    .from('.pls-band', { opacity: 0, duration: .3 }, .55)
+    .from(pls.querySelectorAll('.ci'), { opacity: 0, duration: .3 }, .65)
+    .from('.pls-lbl', { opacity: 0, y: -10, duration: .3 }, .7),
+  4: () => gsap.timeline()
+    .to(curve, { strokeDashoffset: 0, duration: 1, ease: 'none' })
+    .to(marker, { attr: { opacity: 1 }, duration: .25 }, .65)
+};
+
+document.querySelectorAll('.step').forEach(step => {
+  const i = +step.dataset.layer;
+  ScrollTrigger.create({ trigger: step, start: 'top 60%', end: 'bottom 40%', onToggle: s => s.isActive && setLayer(i, step) });
+  if (!reduce) {
+    const tl = stepTl[i]();
+    ScrollTrigger.create({ trigger: step, start: 'top 75%', end: 'center 45%', scrub: .6, animation: tl });
+  }
+});
+setLayer(0, document.querySelector('.step'));
+
+// Module cards
+gsap.from('.mod-card', { y: 70, opacity: 0, rotate: 1.5, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.mods', start: 'top 80%' } });
+
+// How: progress bar + steps
+gsap.to('#howProg', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#how', start: 'top 75%', end: 'bottom 45%', scrub: true } });
+gsap.from('.how-step', { opacity: 0, y: 30, stagger: .15, duration: .7, scrollTrigger: { trigger: '#how', start: 'top 78%' } });
+
+// Trust + pricing
+gsap.from('.trust-item', { x: 50, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.trust-list', start: 'top 80%' } });
+gsap.from('.pk', { y: 50, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.pk-grid', start: 'top 82%' } });
+gsap.from('.pk-all', { y: 40, opacity: 0, scale: .97, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.pk-all', start: 'top 88%' } });
+
+window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

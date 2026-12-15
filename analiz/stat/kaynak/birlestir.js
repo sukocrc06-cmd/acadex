@@ -1,0 +1,27 @@
+/* ==========================================================================
+   ACADEX ANALİZ · Acadex Stat tek dosya üretici (analiz/stat/kaynak/birlestir.js), 16.12.2026
+   sayfa.html şablonuna style.css'i ve betikleri SIRAYLA gömer → analiz/stat/index.html
+   Çalıştırma (Windows/macOS aynı):  node analiz/stat/kaynak/birlestir.js
+   analiz/stat/index.html ELLE DÜZENLENMEZ; her değişiklik kaynakta yapılır, sonra bu betik.
+   Sıra önemli: istatistik çekirdeği (stats*) → okuma/çizim → analizler → veri araçları → app.js
+   Test: node tests/analiz-stat.js (üretilen dosya kaynakla birebir mi, sıra, hesap doğruluğu)
+   ========================================================================== */
+'use strict';
+const fs = require('fs'), path = require('path'), A = __dirname;
+const SIRA = ['stats.js', 'stats2.js', 'io.js', 'charts.js', 'analyses.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'analyses2.js', 'analyses3.js', 'analyses4.js', 'data5.js', 'analyses6.js', 'app.js'];
+const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
+const uret = () => {
+  const js = SIRA.map(oku).join('\n')
+    .replace("if (typeof module !== 'undefined') module.exports = ST;", '')
+    .replace("if (typeof module !== 'undefined') module.exports = IO;", '');
+  if (/<\/script/i.test(js)) throw new Error('betik içinde </script> var');
+  const sayfa = oku('sayfa.html');
+  if (!sayfa.includes('/*CSS*/') || !sayfa.includes('/*JS*/')) throw new Error('şablon işareti eksik');
+  return sayfa.replace('/*CSS*/', () => oku('style.css')).replace('/*JS*/', () => js);
+};
+if (require.main === module) {
+  const html = uret();
+  fs.writeFileSync(path.join(A, '..', 'index.html'), html);
+  console.log('analiz/stat/index.html', Math.round(html.length / 1024) + ' KB');
+}
+module.exports = { SIRA, uret };
