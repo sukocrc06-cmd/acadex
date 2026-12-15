@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr" class="kapi pkapi" data-paket="yds">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>/* kapı: son 30 dk içinde doğrulandıysa açık başla (assets/kapi.js yine denetler); paket kapısı (pkapi) her açılışta yeniden denetlenir */try{if(Date.now()-(+sessionStorage.getItem('acx.kapi')||0)<18e5)document.documentElement.classList.remove('kapi')}catch(e){}</script>
+<title>YDS paneli · Acadingo · by Acadex</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/ing.css">
+<link rel="stylesheet" href="assets/yds.css">
+<style>
+body{--c:#E3A80F}
+/* paket kapısı (assets/paket-kapi.js): paket doğrulanana kadar içerik görünmez */
+html.pkapi body>*:not(#pkilit):not(#kilit){visibility:hidden}
+#pkilit{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:var(--kagit)}
+#pkilit .kagit{max-width:460px;padding:28px 26px 24px;transform:rotate(-.6deg)}
+#pkilit .kilit-ik{display:block;font-size:40px;margin:-50px 0 6px}
+#pkilit h1{font:800 27px/1.1 var(--disp);letter-spacing:-.025em;margin:0 0 10px}
+#pkilit p{margin:0 0 18px;color:var(--ink2)}
+#pkilit .dugmeler{gap:10px}
+</style>
+</head>
+<body data-panel="" data-sayfa="yds" data-ipucu="Yanlış cevap doğruyu götürmez: boş bırakma.|Diyalog sorusunda boşluktan SONRAKİ satırı oku.|Anlamı bozan cümle ilk cümle de olabilir.|Çeviride sayıları, olumsuzluğu ve modal fiilleri tek tek eşle.|Okuma 20 soru: kelime ve dil bilgisini hızlı geç.">
+<header class="ust"><div class="wrap">
+  <a class="marka" href="index.html"><img src="../assets/landing/acadex-logo.png" alt=""><b>Acadingo</b><span class="el">YDS</span></a>
+  <nav class="sekme" aria-label="YDS paneli">
+    <a href="#form" data-yd-git="form" style="--t:var(--c)"><i></i>Optik form</a>
+    <a href="#tani" data-yd-git="tani" style="--t:var(--ink)"><i></i>Tanı</a>
+    <a href="#lab" data-yd-git="lab" style="--t:#0F8582"><i></i>Laboratuvar</a>
+    <a href="#deneme" data-yd-git="deneme" style="--t:var(--ink)"><i></i>Deneme</a>
+    <a href="#kelime" data-yd-git="kelime" style="--t:#E3A80F"><i></i>Kelime</a>
+    <a href="#dilbilgisi" data-yd-git="dilbilgisi" style="--t:#2D5BD3"><i></i>Dil bilgisi</a>
+    <a href="#karne" data-yd-git="karne" style="--t:var(--ink2)"><i></i>Karne</a>
+    <a href="index.html" style="--t:var(--ink3)"><i></i>← Acadingo</a>
+  </nav>
+</div></header>
+
+<main id="yd" aria-live="polite"></main>
+<footer class="dip"><div class="wrap"><span>© 2026 Acadingo · by Acadex · <a href="index.html">Acadingo</a></span><span>YDS paketi · içerik özgündür, ÖSYM materyali değildir</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/acadex-erisim.js"></script>
+<script src="assets/kapi.js"></script>
+<script src="assets/paket-kapi.js"></script>
+<script src="assets/ing.js"></script>
+<script src="assets/yd-cekirdek.js"></script>
+<script src="assets/yd-soru.js"></script>
+<script src="assets/yd-form.js"></script>
+<script src="assets/yd-tani.js"></script>
+<script src="assets/yd-lab.js"></script>
+<script src="assets/yd-deneme.js"></script>
+<script src="assets/yd-kelime.js"></script>
+<script src="assets/yd-karne.js"></script>
+<script src="assets/yd-tanitim.js"></script>
+<script defer src="/js/acadex-test-yukle.js" data-sayfa="Acadingo"></script>
+</body>
+</html>
