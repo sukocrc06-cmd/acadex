@@ -40,7 +40,7 @@ type Src = { id: number; title: string; url: string; site: string; date: string;
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
 const SUNUM_SURUM = 96;
 /* #95-R3 §13 derleme kimliği: sürüm (el sıkışması) aynı kalırken hangi kodun çalıştığını ayırır; yanıtta engine.derleme, kişisel veri yok */
-const SUNUM_DERLEME = "96-e2e";
+const SUNUM_DERLEME = "v3-ff";
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 /* #91 §4: sahte tablo = iki sütun, ilk sütun 1..n sıra numarası, başlığı "#"/"No"/"Sıra"/boş */
 const SAHTE_BAS = /^(#|no\.?|nr\.?|sıra|sira|sıra no|order)$/i;
@@ -888,11 +888,34 @@ const KN_BASLIK: [string, RegExp][] = [["police", /\b(clinical|medical|coverage|
    KN_CEZA kadar geri düşer, akademik/resmî kaynak varken geride kalır; tek kaynaksa yine kullanılır. İstemci kopyası KK_ARAC/KK_SINAV (birebir). */
 const KN_ARAC = /(^|[\/.-])(calculators?|calc|hesaplama|hesaplayici|hesap-makinesi)([\/.-]|$)/, KN_SINAV = /(^|[\/.-])(test-?prep|exam-?prep|mcat|usmle|nclex|flashcards?|study-?guides?|quizlet|sinav-?hazirlik|soru-?bankasi|ders-?notlari)([\/.-]|$)/;
 const KN_SATIS = /(?<![a-zçğıöşü])(?:sepete ekle|add to (?:cart|bag|basket)|satın al(?:ın|abilirsiniz)?|buy now|shop now|ücretsiz kargo|free shipping|stokta(?:dır)?|kdv dahil|teklif al(?:ın)?|get a (?:free )?quote|request a quote)(?![a-zçğıöşü])/gi, KN_CEZA = 0.3;
+/* MASTER V3 FIX-07 (canlı Faz 4: enerji [2] grokipedia.com; finans [1] covid.fabriciano.mg.gov.br/official-origin/npv-and-irr-in-excel-a-quick-guide-1767648042,
+   6 atıf, istemcide "resmî/güvenilir" sayıldı). GENEL sınıflar, konu listesi değil; istemci kkNitelik adres/başlık kurallarının birebir kopyası (test):
+   geri     = geri çekilmiş yayın: başlık dergi biçimiyle başlar ("RETRACTED:", "Retraction Note to:", "Notice of Retraction", "Geri çekilmiş makale");
+              sunucuda ayrıca sayfanın ilk 400 harfinde "This article has been retracted". Kanıt değildir: web adayına HİÇ girmez.
+   yz       = yapay zekâ ile üretilmiş ansiklopedi/içerik (KN_YZ alan adı ya da başlık soneki; sunucuda sayfa başındaki açık üretim beyanı).
+   parazit  = kurumsal (TRUSTED) alan adında arama motoru tuzağı sayfa: son yol parçası "<slug>-<10/13 haneli zaman damgası>" ya da (sunucu) sayfa aynı
+              alan adında ≥2 böyle sayfaya bağlanıyor. .gov/.edu adresi tek başına güven vermez; kurumsal güven puanı ve "resmî" türü verilmez.
+   topluluk = Vikipedi dışı herkesin düzenleyebildiği viki (/wiki/ yolu, fandom/wikia/wikidot/miraheze); kurumsal alan adında sayılmaz; projenin kendi
+              belge sitesi (wiki.<proje>.org/title/…, docs.*, learn.*) bu sınıfa girmez.
+   geri dışındakiler ENGEL DEĞİL: KN_CEZA kadar geri düşer (#90 sözleşmesi). Resmî belge/dokümantasyon (kurumsal alan, zaman damgasız yol) etkilenmez. */
+const KN_YZ = /(^|\.)(grokipedia\.com)$/i, KN_YZ_BASLIK = /[|–—-]\s*grokipedia\s*$/i, KN_YZ_METIN = /(?:^|[.!?\n]\s*)(?:this|the following) (?:article|page|entry|content) (?:was|is|has been) (?:generated|written|created|produced) (?:by|with|using) (?:an? )?(?:ai|artificial intelligence|large language models?|llms?|grok)\b|\bfact-checked by grok\b|(?:bu|aşağıdaki) (?:makale|sayfa|içerik) yapay zek[aâ] (?:ile|tarafından) (?:oluşturul|üretil|yazıl)/i;
+const KN_TOPLULUK = /(^|\.)(fandom\.com|wikia\.com|wikia\.org|wikidot\.com|miraheze\.org)$/i, KN_TOPLULUK_YOL = /(^|\/)wiki(\/|$)/;
+const KN_GERI = /^\s*\[?\s*(?:retracted|withdrawn)(?:\s+(?:article|paper))?\s*[:\]\-–]|^\s*retraction\s+(?:note|notice)\b|^\s*retraction\s*(?:(?:to|for|of)\s*)?[:\-–]|^\s*notice of retraction\b|^\s*geri çekil(?:miş|en|di)(?![a-zçğıöşü])/i, KN_GERI_METIN = /\bthis (?:article|paper|publication) (?:has been|was|is) retracted\b|\bbu (?:makale|yayın) geri çekil/i;
+const knParazit = (url: string, text = ""): boolean => {      /* kurumsal alan adında tuzak sayfa (kendi içinde kapalı: kaynakSec ve knSinif aynı kuralı kullanır; istemci KK_PARAZIT_YOL = yol kuralı) */
+  const h = hostOf(url); if (!h || !TRUSTED.test(h)) return false; let p = ""; try { p = decodeURIComponent(new URL(url).pathname).toLowerCase(); } catch { p = ""; }
+  if (/-1\d{9}(?:\d{3})?(?:\.html?)?\/?$/.test(p)) return true;
+  if (!text) return false; const e = h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return (String(text).slice(0, 20000).match(new RegExp(`https?://(?:www\\.)?${e}/[^\\s)"'<>]*-1\\d{9}(?:\\d{3})?(?![\\d])`, "gi")) || []).length >= 2;
+};
 const knSinif = (url: string, title = "", text = ""): string => {
   const h = hostOf(url); if (!h) return ""; let p = ""; try { p = decodeURIComponent(new URL(url).pathname).toLowerCase(); } catch { p = ""; }
+  const tb = String(title || ""), bas = String(text || "").slice(0, 400);
+  if (KN_GERI.test(tb) || KN_GERI.test(tb.toLocaleLowerCase("tr")) || KN_GERI_METIN.test(bas)) return "geri";
+  if (KN_YZ.test(h) || KN_YZ_BASLIK.test(tb) || KN_YZ_METIN.test(String(text || "").slice(0, 600))) return "yz";
   if (KN_KULLANICI.test(h)) return "kullanici";
   if (/^blogs?\./.test(h) || /(^|\/)blogs?(\/|$)/.test(p)) return "blog";
-  if (TRUSTED.test(h)) return "";
+  if (TRUSTED.test(h)) return knParazit(url, String(text || "")) ? "parazit" : "";
+  if (KN_TOPLULUK.test(h) || KN_TOPLULUK_YOL.test(p)) return "topluluk";
   if (KN_SATIS_YOL.test(p)) return "ticari";
   if (KN_VIDEO_YOL.test(p)) return "video";
   if (KN_ARAC.test(h + p)) return "arac";
@@ -934,6 +957,17 @@ const yearOf = (d: string) => { const m = String(d || "").match(/(19|20)\d{2}/);
    (%20 ve ayraçlar kalır, adres tek parça kalır); çözülen parça boşluk/denetim/yön değiştirici içerirse kodlu kalır.
    İstemcideki adresOku bunun birebir kopyasıdır (PPTX bağlantısı hedefi yine kayıttaki ham adres): biri değişirse öteki de. */
 const adresOku = (u: string) => String(u || "").replace(/(?:%[C-F][0-9A-F](?:%[89AB][0-9A-F]){1,3})+/gi, (m) => { try { const d = decodeURIComponent(m); return [].some.call(d, (h: string) => { const c = h.charCodeAt(0); return c <= 32 || (c >= 127 && c <= 159) || (c >= 8203 && c <= 8207) || (c >= 8234 && c <= 8238) || (c >= 8294 && c <= 8297); }) ? m : d; } catch { return m; } });
+/* MASTER V3 FIX-07 (canlı Faz 4 tıp [2]: başlık yerine 200 harfe kesilmiş kodlu adres "https://www.ksu.edu.tr/depo/belgeler/%C4%B0Y.RH.01%20AKILCI…"):
+   arama sonucu başlığı adres ya da yüzde kodlu dizeyse okunur başlık TAM adresin son yol parçasından kurulur (çözülür, uzantı, "_<uzun sayı>" kimlikleri ve
+   ayraç karakterleri atılır). Hiçbir sözcük eklenmez; anlamlı parça kalmazsa alan adı. Başlık normalse aynen döner. */
+const baslikAdres = (t: string, url: string): string => {
+  const b = String(t || "").trim(); if (!/^https?:\/\//i.test(b) && !/%[0-9a-f]{2}/i.test(b)) return b;
+  let son = ""; try { son = new URL(String(url || (/^https?:\/\//i.test(b) ? b : ""))).pathname.split("/").filter(Boolean).pop() || ""; } catch { son = ""; }
+  if (!son && !/^https?:\/\//i.test(b)) son = b;
+  try { son = decodeURIComponent(son); } catch { son = adresOku(son).replace(/%20/g, " "); }
+  son = son.replace(/\.(?:pdf|docx?|pptx?|xlsx?|html?|aspx?|php)$/i, "").replace(/(?:_\d{6,})+$/, "").replace(/[_+]+/g, " ").replace(/\s+/g, " ").trim();
+  return (son.match(/\p{L}/gu) || []).length >= 4 ? son.slice(0, 200) : hostOf(url) || b;
+};
 /* #79 L-34: PDF başlığı satır sonlu gelir ("Electrification\nof Transit Buses…"); kaynakça bir madde = bir satır */
 /* #95-LIVE (canlı Rönesans kaynakçası: "[2] … Jan Van Eyck<sup>…</sup>", "[4] … ⭐"): başlık sayfa başlığından gelir; HTML etiketi, karakter
    varlığı ve süs simgesi künyeye girmez. Yalnız biçim temizliği: sözcük, yıl, yazar eklenmez/uydurulmaz. */
@@ -1462,7 +1496,7 @@ const doiOf = (url: string) => {
 const kaynakSec = (srcs: Src[], keys: string[], aspects: string[], harfB: number, tokB: number, ust = KB_UST, tahmin: (t: string) => number = gqGroq): KbSecim => {      /* #85: tahmin sağlayıcıya göre (Groq harf birimi yalnız Groq yolunda; Gemini yolu gqTok) */      /* #84: ust = kaynak başına harf (Gemini daha geniş bağlam alır) */
   const kd = srcs.map((s, i) => {
     const t = kaynakTemiz(s.text), low = t.slice(0, 12000).toLocaleLowerCase("tr"), h = String(s.site || hostOf(s.url));
-    const birincil = TRUSTED.test(h) ? 1 : 0, ilgi = keys.length ? keys.filter((k) => low.includes(k)).length / keys.length : 0;
+    const ilgi = keys.length ? keys.filter((k) => low.includes(k)).length / keys.length : 0, birincil = TRUSTED.test(h) && !knParazit(s.url, s.text) ? 1 : 0;      /* MASTER V3 FIX-07: tuzak sayfa kurumsal kaynak sayılmaz */
     const onem = (birincil || AKADEMIK_YER.test(h) || !!doiOf(s.url)) && ilgi > 0 ? 1 : 0;
     return { s: { ...s, text: t }, i, h, birincil, onem, puan: 2 * birincil + 3 * ilgi + 0.5 * aspHit(aspects, s.title + " " + t.slice(0, 12000)) };
   }).sort((a, b) => b.puan - a.puan || a.i - b.i);
@@ -2034,7 +2068,12 @@ const B96: any = (() => {
   const DUR = /^(?:the|and|for|with|from|into|that|this|these|those|are|was|were|has|have|its|their|ve|ile|icin|bir|olan|gibi|veya|analysis|analizi|method|yontemi|versus|vs)$/;      /* bağlaç: "A versus B" kimlik taşımaz */
   /* bileşen sözcüğü metindeki bir sözcüğün BAŞI olmalı (çoğul/ek toleransı): ortak kök yetmez ("marginal" ≠ "margin") */
   const kokler = (t: any) => (kat(t).match(/[a-z0-9]{3,}/g) || []).filter((w) => !DUR.test(w)).map((w) => { w = w.length > 4 ? w.replace(/(?:ies|es|s)$/, (m) => m === "ies" ? "" : "") : w; /* v1.0 yayın adayı: KAPALI liste Türkçe çoğul/iyelik eki ("ağaçları"→"ağaç"); ≥7 harf ve kalan ≥4 harf şart, bulanık eşleştirme yok */ if (w.length >= 7) { const t = w.replace(/(?:larin|lerin|lari|leri)(?:ni|nin|na|ne|nda|nde)?$/, ""); if (t.length >= 4 && t !== w) return t; } return w; });
-  const cumleler = (t: any) => String(t || '').split(/\n+|(?<=[.!?])\s+(?=[\p{Lu}\d"'(\[])/u).map((x) => x.trim()).filter(Boolean);
+  /* MASTER V3 FIX-01 (gerçek Faz 4 tarih: "Sadâbâd, III. Ahmed Çeşmesi gibi yapıları" "III." noktasında bölünüp bileşen "Ahmed Çeşmesi gibi yapıları" oluyordu):
+     sıra sayısı (III., 2.), baş harf (F., U.S.) ve kısaltma (Dr., e.g.) cümle sınırı değildir. Kurallar #47 KISALTMA/SIRA/FIILSAYI ile birebir (test; B96 dilimi
+     tek başına derlendiği için kopya). Satır sonu yine sınırdır. YALNIZ kullanıcının isteğine uygulanır (istekCumle). */
+  const CM_KIS = /(?:^|[\s(])(?:(?:\p{L}\.)+|(?:vb|vd|vs|örn|bkz|yy|Dr|Prof|Doç|St|Mr|Mrs|Ms|No|ca|etc|Jr|Sr|Inc|Ltd|Corp|Co|Şti)\.)$/iu, CM_SIRA = /(?:^|[\s(])(?:\d{1,3}|[IVXLCDM]{2,})\.$/u, CM_FIIL = /\p{L}(?:yor|[dt][ıiuü]|m[ıiuü]ş|[dt][ıiuü]r)\s+\d{1,3}\.$/u, CM_DEGER = /[=:<>≈≤≥+×*\/]\s*\d{1,3}\.$/u, CM_BIRIM = /\d\s*\p{L}{1,3}\.$/u;      /* CM_DEGER: "units = 5." bir DEĞERİN cümle sonudur, sıra sayısı değil (sunum-dogrulama-sozlesmesi B4) */
+  const cumleler = (t: any) => String(t || '').split(/\n+|(?<=[.!?])\s+(?=[\p{Lu}\d"'(\[])/u).map((x) => x.trim()).filter(Boolean);      /* kaynak/not metni: eski kural (kaynak cümlesi seçimi değişmesin; K3c) */
+  const istekCumle = (t: any) => String(t || '').split(/\n+/).reduce((R: string[], satir: string) => { satir.split(/(?<=[.!?])\s+(?=[\p{Lu}\d"'(\[])/u).map((x) => x.trim()).filter(Boolean).forEach((p, i) => { const o = R[R.length - 1]; if (i && o && !CM_FIIL.test(o) && !CM_BIRIM.test(o) && (CM_KIS.test(o) || (CM_SIRA.test(o) && !CM_DEGER.test(o)))) R[R.length - 1] = o + ' ' + p;      /* CM_BIRIM: sayıdan sonraki kısa birim ("80 C.", "2 g.", "5 ml.") cümle sonudur, baş harf değil (sunum-akademik-icerik-korunumu R3-1) */ else R.push(p); }); return R; }, []);
 
   /* ---------- 1. ÖĞRETİM GEREKSİNİMİ ---------- */
   const OG_OZELLIK: any = {
@@ -2109,13 +2148,43 @@ const B96: any = (() => {
     return (SINIF_SON.test(K[K.length - 1]) && var1(K[0]) && var1(K[K.length - 1])) || (SINIF_SON.test(K[K.length - 1]) && K.slice(0, -1).every(var1)); };      /* v1.0 F-02-R: ilk+son kök yalnız sınıf sözcüğü sonda ise */      /* son kök sınıf sözcüğüyse ("… sistemi") başlıkta düşebilir: "Periyodik Gözden Geçirme Karşılaştırması" */
   /* kaynak çerçevesi ("…as stated in the sources", "what the sources say about …") kullanıcının istek kalıbıdır; kavram kimliği değil */
   const adCek = (ad: string) => ad.replace(/\b(?:as\s+(?:stated|described|given|reported|shown)\s+in|according\s+to|in|from)\s+the\s+(?:provided\s+|given\s+)?(?:sources?|materials?|texts?|documents?)\b/gi, ' ').replace(/\bwhat\s+the\s+(?:provided\s+|given\s+)?(?:sources?|materials?|texts?|documents?)\s+say\s+about\b/gi, ' ');
+  /* MASTER V3 FINAL FIX-01 (gerçek Faz 4: tarih/enerji): istenen öğenin BİÇİMİ (tablo, şema, zaman çizelgesi, grafik, görsel, işlenmiş örnek, formül) ve ÜSLUBU
+     (ayrı başlıkta, kısaca, ayrıntılı) konu kimliği değildir. "Dönemin önemli olaylarını kronolojik bir zaman çizelgesiyle", "minyatür sanatını görsellerle",
+     "Patrona Halil İsyanını ayrı", "comparison table with lithium-ion battery storage", "process diagram of the pumping and generating modes" adın sözcükleri
+     sayıldığı için var olan asetat "bölüm yok" (SECTION_DROPPED) alıyordu. Ad yalnız konuyu taşır; biçim ayrı alanda kalır (yapısal biçimi deste düzeyinde
+     REQUESTED_VISUAL_MISSING, görseli istemci gerekBicim sınar). Konusu yalnız genel sözcük olan istek ("Dönemin önemli olayları" + zaman çizelgesi) bileşen
+     değil biçim isteğidir (bicimYalniz). Türkçe biçim sözcüğü yalnız -la/-le/-da/-de (ya da ile/halinde) hâlindeyken ayrılır: "periyodik tabloyu" konudur.
+     İstemci ndBicim ile birebir (test). */
+  const bicimTur = (w: string): string => { const x = kat(w); return /zaman|kronolo|timeline|chronolog/.test(x) ? 'zaman' : /sema|diyagram|diagram|flow\s*chart|schematic/.test(x) ? 'diyagram' : /tablo|matris|table|matri/.test(x) ? 'tablo' : /grafik|chart|graph|plot/.test(x) ? 'grafik' : /worked|ornek|example/.test(x) ? 'ornek' : /formul|denklem|formula|equation/.test(x) ? 'formul' : /gorsel|resim|fotograf|goruntu|visual|image|picture|photo|illustration|figure/.test(x) ? 'gorsel' : ''; };
+  const BICIM_EN_ON = /^(?:(?:a|an|the|one|two|three)\s+)?(?:(?:clear|short|simple|brief|detailed|separate|comparison|comparative|process|flow|data[- ]flow|summary|step[- ]by[- ]step|annotated|labell?ed|numerical|fully|step-wise)\s+)*(worked\s+examples?|flow\s*charts?|diagrams?|schematics?|tables?|timelines?|charts?|graphs?|matri(?:x|ces)|figures?|visuals?|illustrations?|images?|pictures?|photos?|examples?|formulas?|equations?)\s+(?:of|for|with|showing|comparing|on|about|between|illustrating|summari[sz]ing|that\s+(?:shows?|compares?|summari[sz]es?))\s+(?:the\s+)?/i;
+  const BICIM_EN_SON = /\s+(?:in|with|using|as|via|through|on)\s+(?:(?:a|an|one)\s+)?(?:(?:clear|short|simple|separate|comparison|process|flow|summary)\s+)*(diagrams?|flow\s*charts?|tables?|timelines?|charts?|graphs?|figures?|visuals?|images?|pictures?|photos?|examples?)$/i;
+  const BICIM_TR_SON = /(?:\s+(?:bir|kronolojik|ayrıntılı|kısa|karşılaştırmalı|özet|süreç|akış|basit|net|açıklayıcı))*\s+(zaman\s+(?:çizelge|tünel|şerid|cetvel|ekseni)\p{L}*|kronoloji\p{L}*|akış\s+şema\p{L}*|şema\p{L}*|diyagram\p{L}*|tablo\p{L}*|matris\p{L}*|grafik\p{L}*|görsel\p{L}*|resim\p{L}*|fotoğraf\p{L}*|görüntü\p{L}*|örnek\p{L}*)$/iu;
+  const BICIM_TR_HAL = /(?:[yn]?l[ae]|[yn]?[dt][ae]|s[ıiuü]yl[ae]|s[ıiuü]nd[ae]|ler[ie]?yle|lar[ıi]?yla|lerle|larla)$/iu;
+  const USLUP_SON = /\s+(?:ayrı\s+(?:ayrı\s+)?(?:başlık\p{L}*|bölüm\p{L}*|asetat\p{L}*|slayt\p{L}*|sayfa\p{L}*)(?:\s+(?:altında|halinde))?|ayrı\s+ayrı|ayrı|ayrıca|kısaca|ayrıntılı(?:ca)?|detaylı(?:ca)?|açıkça|adım\s+adım|separately|briefly|in\s+(?:more\s+)?detail|clearly|step\s+by\s+step|(?:on|in)\s+(?:a\s+)?separate\s+(?:slides?|sections?|headings?))$/iu;
+  const BICIM_DETAY = /\s+with\s+(?:clearly\s+)?(?:stated\s+|given\s+|assumed\s+|sample\s+|example\s+|illustrative\s+|hypothetical\s+)+(?:values|inputs|numbers|data|figures|parameters)\b.*$/i;
+  const BICIM_GENEL = /^(?:donem|onemli|olay|temel|ana|genel|baslica|belli|event|key|major|main|important|period|overview|summary|general|basic|core)(?:s|lar|ler|in|i|u|ini|lari|leri|nin|un|nun)*$/;
+  const bicimAyir = (ad0: string): { ad: string; bicim: string[]; uslup: boolean; yalniz: boolean } => { let ad = String(ad0 || '').replace(/\s+/g, ' ').trim(); const bicim: string[] = []; let uslup = false;
+    const ekle = (w: string) => { const b = bicimTur(w); if (b && !bicim.includes(b)) bicim.push(b); };
+    for (let i = 0; i < 6; i++) { const once = ad;
+      ad = ad.replace(/\s*\([^()]*\)\s*$/, '').replace(BICIM_DETAY, '').replace(/\s+[\p{L}\p{N}_]{1,6}\s*=\s*\S.*$/u, '').trim();
+      const u = ad.match(USLUP_SON); if (u && ad.length - u[0].length >= 3) { ad = ad.slice(0, u.index).trim(); uslup = true; }
+      const p = ad.match(BICIM_EN_ON); if (p && ad.length - p[0].length >= 3) { ekle(p[1]); ad = ad.slice(p[0].length).trim(); }
+      const q = ad.match(BICIM_EN_SON); if (q && ad.length - q[0].length >= 3) { ekle(q[1]); ad = ad.slice(0, q.index).trim(); }
+      const r = ad.match(BICIM_TR_SON); if (r && ad.length - r[0].length >= 3 && BICIM_TR_HAL.test(r[1].split(/\s+/).pop() || '')) { ekle(r[1]); ad = ad.slice(0, r.index).trim(); }
+      const f = ad.match(/\s+(formulas?|equations?|formül\p{L}*|denklem\p{L}*)$/iu); if (f && bicim.length && ad.length - f[0].length >= 3) { ekle(f[1]); ad = ad.slice(0, f.index).trim(); }      /* "worked example of the X formula" → X (yalnız başka biçim de istenmişse; "Black-Scholes formülü" tek başına konudur) */
+      ad = ad.replace(/^(?:the|a|an)\s+/i, '').replace(/[,;:]+$/, '').trim(); if (ad === once) break; }
+    const ic = (kokler(adCek(ad)) as string[]).filter((w: string) => !GEREK_GENEL.test(w) && !BICIM_GENEL.test(w));
+    /* "X gibi yapıları" / "structures such as X": sınıf sözcüğü örnekle tanımlanır; bileşen örnektir (gerçek tarih: "III. Ahmed Çeşmesi gibi yapıları"). */
+    const gb = ad.match(/^(.+?)\s+gibi\s+\p{L}+(?:\s+\p{L}+)?$/u) || ad.match(/^\p{L}+(?:\s+\p{L}+)?\s+such\s+as\s+(.+)$/iu);
+    if (gb && (kokler(adCek(gb[1])) as string[]).some((w: string) => !GEREK_GENEL.test(w))) ad = gb[1].trim();
+    return { ad: ad || String(ad0 || '').trim(), bicim, uslup, yalniz: bicim.length > 0 && !ic.length }; };
   const gereksinim = (konu: any, talimat: any, dil: any, n: any, kapasite: any) => {
     /* v1 CIC §6: kullanıcının AÇIK YASAĞI ("… oluşturma", "do not add …") pozitif gereksinim değildir. Cümle (ya da virgül/ama ile ayrılmış yan cümle) yasaksa
        özgün metniyle `yasak` listesine yazılır; açıklama boyutu ve çıktı gereksinimi ÇIKARILMAZ. Yasağın hedefi (bileşen adı, kısaltma, kök eşleşmesi) aşağıda
        çözülür; bileşen anılmıyorsa bütün bileşenler. Kapalı liste: -ma/-me ad biçimi ("açıklama") yasak sayılmaz, yalnız emir-olumsuz fiil gövdeleri. */
-    const bilesen: any[] = [], ek: any[] = [], boyutAday: string[] = [], yasakHam: any[] = [], prosedur: any[] = []; let bilesenKesik = 0;
+    const bilesen: any[] = [], ek: any[] = [], boyutAday: string[] = [], yasakHam: any[] = [], prosedur: any[] = [], bicimYalniz: any[] = []; let bilesenKesik = 0;
  const boyutIfadesi = (ad: string): boolean => { const dims = Object.keys(BOYUT_ISTEK).filter((k) => BOYUT_ISTEK[k].test(ad)); return dims.length > 0 && (Object.values(BOYUT_ISARET).reduce((k: string, r: any) => k.replace(new RegExp('(?:' + r.source + ')[a-z0-9]*', 'g'), ' '), kat(ad)).match(/[a-z0-9]{3,}/g) || []).filter((w) => !DUR.test(w)).filter((w) => !Object.values(BOYUT_ISARET).some((r) => r.test(w)) && !GEREK_GENEL.test(w) && !/^(?:each|every|their|them|both|all|her|herbir|hepsi|bunlar)/.test(w)).length === 0; };      /* teknik sınır 14: aşan zorunlu bileşen sayılır, sessizce düşmez */
-    const cs0 = cumleler(numaraNormal(talimat)), listeler = numaraliListe(cs0) || [], numIx = new Set<number>(), listeBas = new Map<number, any>();
+    const cs0 = istekCumle(numaraNormal(talimat)), listeler = numaraliListe(cs0) || [], numIx = new Set<number>(), listeBas = new Map<number, any>();
     listeler.forEach((L: any) => { for (let q = L.ilk; q <= L.son; q++) numIx.add(q); listeBas.set(L.ilk, L); if (!L.giris && L.ilk > 0 && /:\s*$/.test(cs0[L.ilk - 1] || '')) { L.sentIntro = cs0[L.ilk - 1]; numIx.add(L.ilk - 1); listeBas.set(L.ilk - 1, L); } });      /* giriş cümlesi ("Cover these components:") bileşen olmaz */
     /* v1.0 AKADEMİK İÇERİK KORUNUMU · B: her numaralı madde = bir bileşen (ad = ":" öncesi başlık); açıklama kökleri kayıtlı kalır, boyut/kapsam yalnız o bileşene aittir (genel boyuta yayılmaz).
        F-03: maddeler arasındaki açıklama cümleleri önceki bileşenin açıklamasıdır; girişi yasak olan liste ("Do not cover: (1) …") bileşen üretmez; her liste ayrı işlenir. */
@@ -2126,9 +2195,9 @@ const B96: any = (() => {
       L.oge.forEach((o: any, k: number) => { let son: any = null; const x0 = o.metin.replace(/[.!]+$/, '');
       if (girisYasak || yasakMi(x0)) { if (!girisYasak) yasakYaz(x0); }
       else { const ix = o.metin.indexOf(':'), bas = ix > 2 && ix <= 100 ? o.metin.slice(0, ix) : o.metin, ac = ix > 2 && ix <= 100 ? o.metin.slice(ix + 1).trim().replace(/[.!]+$/, '') : '';
-      const kisa = (bas.match(/\(([\p{Lu}\d/&-]{2,10})\)/u) || [])[1] || '', ad = bas.replace(/\s*\([^)]*\)/g, '').replace(/[.!]+$/, '').replace(/^(?:the|a|an)\s+/i, '').trim(), kok0 = kokler(adCek(ad)).filter((w: string) => !NUM_META.test(w)), kok = kok0.length ? kok0 : (kat(ad).match(/[a-z0-9]{3,}/g) || []).filter((w: string) => !NUM_META.test(w)).slice(0, 3);      /* yalnız genel sözcüklerden oluşan ad ("Method", "Birinci kavram") yine kullanıcının adlandırdığı bileşendir: ham sözcük kökü */
+      const kisa = (bas.match(/\(([\p{Lu}\d/&-]{2,10})\)/u) || [])[1] || '', baN = bicimAyir(bas.replace(/\s*\([^)]*\)/g, '').replace(/[.!]+$/, '').replace(/^(?:the|a|an)\s+/i, '').trim()), ad = baN.ad, kok0 = kokler(adCek(ad)).filter((w: string) => !NUM_META.test(w)), kok = kok0.length ? kok0 : (kat(ad).match(/[a-z0-9]{3,}/g) || []).filter((w: string) => !NUM_META.test(w)).slice(0, 3);      /* yalnız genel sözcüklerden oluşan ad ("Method", "Birinci kavram") yine kullanıcının adlandırdığı bileşendir: ham sözcük kökü */
       if (!ad || !kok.length) { if (o.metin.split(/\s+/).length >= 3) ek.push(o.metin.replace(/[.!]+$/, '')); }
-      else { if (bilesen.length < 14) { son = { ad, kisa, kok, ...(ac ? { aciklama: ac.slice(0, 300) } : {}), numara: o.no }; bilesen.push(son); } else bilesenKesik++;
+      else { if (bilesen.length < 14) { son = { ad, kisa, kok, ...(ac ? { aciklama: ac.slice(0, 300) } : {}), numara: o.no, ...(baN.bicim.length ? { bicim: baN.bicim } : {}) }; bilesen.push(son); } else bilesenKesik++;
         if (ac.split(/\s+/).length >= 3) ek.push(ac); } }
       const sonraki = k + 1 < L.oge.length ? L.oge[k + 1].ix : o.ix + 1;      /* madde ile sonraki numara arasındaki cümleler: önceki maddenin açıklaması ya da yasak */
       for (let q = o.ix + 1; q < sonraki; q++) { const c1 = String(cs0[q] || '').replace(/[.!]+$/, ''); if (!c1) continue; if (yasakMi(c1)) { yasakYaz(c1); continue; } if (girisYasak) continue; if (son) son.aciklama = ((son.aciklama ? son.aciklama + ' ' : '') + c1).slice(0, 300); if (c1.split(/\s+/).length >= 3) ek.push(c1); } }); };
@@ -2141,9 +2210,12 @@ const B96: any = (() => {
       const m = t.match(OG_FIIL) || t.match(OG_FIIL_TR);
       /* #96-FINAL: konu listesi (≥3 bileşen) alındıktan sonra gelen ikinci "… açıkla" cümlesi o konuların ÖZELLİKLERİNİ sayar ("çalışma mantığını, avantajlarını …"):
          yeni bileşen değildir; üç sözcük ve üstü öğeleri ek istek olur (hiçbir istek düşmez). */
-      if (m && bilesen.length >= 3) { boyutAday.push('!' + t); ogeBol(m[1]).forEach((it) => { if (!Object.values(OG_OZELLIK).some((r: any) => r.test(it)) && it.split(/\s+/).length >= 3) ek.push(it); }); return; }
-      if (m) { const trIstek = TR_ISTEK.test(String(talimat || '')); ogeBol(trIstek ? ortakBas(m[1]) : m[1]).forEach((it) => { const kisa = (it.match(/\(([\p{Lu}\d/&-]{2,10})\)/u) || [])[1] || ''; let ad = it.replace(/\s*\([^)]*\)/g, '').replace(PROP_SON, '').replace(/\s+yakla[şs][ıi]m\p{L}*$/iu, '').replace(/['’](?:[yn]?[ıiuü]|[yn]?[ae])$/u, '').replace(/\s+(?:konu\p{L}*|topics?|subjects?|ba[sş]l[ıi]k\p{L}*)$/iu, '').trim();      /* "… konularını" sınıf sözcüğü bileşen adı değildir */ if (trIstek) ad = trAdHal(ad); if (ad && boyutIfadesi(ad)) { boyutAday.push('!' + t); return; }      /* "the causes and the consequences of each" bir bileşen değil açıklama boyutudur (genel kural: yalnız boyut sözcüğü + kapsam sözcüğü) */
-        if (ad && bilesen.length < 14) bilesen.push({ ad, kisa, kok: kokler(adCek(ad)) }); else if (ad) bilesenKesik++; }); return; }
+      /* MASTER V3 FIX-01 (gerçek tarih: "Matbaanın kuruluşunu ve … Patrona Halil İsyanını ayrı başlıklarda açıkla" yeni KONU cümlesiydi, özellik sayılıp bileşen düşüyordu):
+         özellik cümlesi yalnız listeye geri gönderme ("her", "bunların", "each", "their") ya da özellik/boyut sözcüğü taşıyorsa; yeni adlar sayan cümle konu cümlesidir. */
+      const ozCumle = !!m && (/(?:^|\s)(?:her|herbir|bunlar\p{L}*|onlar\p{L}*|these|their|each|them|those|every)(?=\s|$)/iu.test(t) || ogeBol(m[1]).some((it: string) => Object.values(OG_OZELLIK).some((r: any) => r.test(it)) || Object.values(BOYUT_ISTEK).some((r: any) => r.test(it)) || GEREK_NITELIK.test(kat(it))));
+      if (m && bilesen.length >= 3 && ozCumle) { boyutAday.push('!' + t); ogeBol(m[1]).forEach((it) => { if (!Object.values(OG_OZELLIK).some((r: any) => r.test(it)) && it.split(/\s+/).length >= 3) ek.push(it); }); return; }
+      if (m) { const trIstek = TR_ISTEK.test(String(talimat || '')); ogeBol(trIstek ? ortakBas(m[1]) : m[1]).forEach((it) => { const kisa = (it.match(/\(([\p{Lu}\d/&-]{2,10})\)/u) || [])[1] || ''; let ad = it.replace(/\s*\([^)]*\)/g, '').replace(PROP_SON, '').replace(/\s+yakla[şs][ıi]m\p{L}*$/iu, '').replace(/['’](?:[yn]?[ıiuü]|[yn]?[ae])$/u, '').replace(/\s+(?:konu\p{L}*|topics?|subjects?|ba[sş]l[ıi]k\p{L}*)$/iu, '').trim();      /* "… konularını" sınıf sözcüğü bileşen adı değildir */ const ba = bicimAyir(ad); if (ba.yalniz) { bicimYalniz.push({ ad: ad.slice(0, 80), bicim: ba.bicim }); return; } ad = ba.ad; if (trIstek) ad = trAdHal(ad);      /* MASTER V3 FIX-01: biçim/üslup ad değildir */ if (ad && boyutIfadesi(ad)) { boyutAday.push('!' + t); return; }      /* "the causes and the consequences of each" bir bileşen değil açıklama boyutudur (genel kural: yalnız boyut sözcüğü + kapsam sözcüğü) */
+        if (ad && bilesen.length < 14) bilesen.push({ ad, kisa, kok: kokler(adCek(ad)), ...(ba.bicim.length ? { bicim: ba.bicim } : {}) }); else if (ad) bilesenKesik++; }); return; }
       /* özellik cümlesi: tanınan özellik sözcüğü taşımayan öğe aynen "ek istek" olur (hiçbir istek düşmez) */
       const g = t.replace(/^(?:please\s+)?(?:include|show|add|use|give|provide)\s+/i, ''); boyutAday.push(t);
       ogeBol(g).forEach((it) => { if (!Object.values(OG_OZELLIK).some((r: any) => r.test(it)) && it.split(/\s+/).length >= 3) ek.push(it); }); });
@@ -2175,7 +2247,7 @@ const B96: any = (() => {
     const olumlu: { ad: string; boyut: string }[] = []; if (bilesen.length >= 2) { const CAL = /çal[ıi]ş(?:ma)?\s+mant[ıi][ğg]|working\s+(?:logic|principles?)|how\s+(?:it|they)\s+works?|nas[ıi]l\s+çal[ıi]ş|i[şs]leyi[şs]/iu, cum = String(talimat || '').split(/(?<=[.!?])\s+/);
       bilesen.forEach((b: any) => { (boyutBilesen[b.ad] || []).forEach((k: string) => { if (k === 'kullanim') olumlu.push({ ad: b.ad, boyut: 'kullanim' }); });
         if (cum.some((c) => CAL.test(c) && adAnilir(b, c) && !yasakHam.some((y: any) => c.includes(y.metin)))) olumlu.push({ ad: b.ad, boyut: 'calisma' }); }); }
-    return { konu, talimat, dil, bilesen, bilesenKesik, prosedur, ek, etki, ozellik, boyut, boyutBilesen, yasak, olumlu, sayfa: { istenen: n, icerik: nc, yerel: { kapak: 1, gundem, kaynakca: refs, kapanis: 1 }, tamam: 1 + gundem + nc + refs + 1 === n } };
+    return { konu, talimat, dil, bilesen, bilesenKesik, prosedur, ek, etki, ozellik, boyut, boyutBilesen, yasak, olumlu, bicimYalniz, sayfa: { istenen: n, icerik: nc, yerel: { kapak: 1, gundem, kaynakca: refs, kapanis: 1 }, tamam: 1 + gundem + nc + refs + 1 === n } };
   };
 
   /* v1 CIC §6: açık kullanıcı yasağının TESLİMDE korunması. Yasağın hedefi (bileşen) ve boyutu (avantaj, sınırlama…) aynı başlık/madde/tablo satırı BAŞINDA birlikte geçiyorsa
@@ -2253,12 +2325,12 @@ const B96: any = (() => {
     const birim = new Map<string, number>(); const ekle = (b: any, n: number) => birim.set(b.ad, (birim.get(b.ad) || 0) + n), k5 = (w: string) => w.slice(0, 5);
     const konuK = new Set<string>(icerik(String(G.konu || '') + ' ' + String(G.talimat || '')).map(k5)), bagli = (ic: string[], S: Set<string>, capa: boolean) => capa || ic.filter((w: string) => S.has(w)).length >= 2 || ic.filter((w: string) => konuK.has(k5(w))).length >= 2;
     const basli = new Set<string>(), varlik = new Set<string>(), bosB = new Set<string>(), dm = new Map<string, string[]>(), D = (b: any, t: any) => { const L = dm.get(b.ad) || []; L.push(String(t)); dm.set(b.ad, L); };      /* v1.0 akademik güvenlik: varlik = bileşen destede FİZİKSEL olarak anılıyor (madde/tablo satırı; ≤2 bileşen anan satır), anlam kararından bağımsız. Kapsam (içerik birimi, boyut) kararı `ok`a bağlı kalır: varlık ≠ yeterlilik */
-    (slides || []).forEach((s: any) => { if (!s) return; const tB = B.filter((b: any) => var_(b, soz(s.title))), bas: any[] = []; let capa = false; tB.forEach((b: any) => basli.add(b.ad)); /* P02 C: sayılı KPI etiketi ya da bağlantılı diyagram düğümü bileşeni anlatıyorsa: anlam denetimi bunları sınamadığı için kapsam sayılmaz (ad + sayı eşleşmesi kanıt değil), ama "asetat yok" da değildir → neden "desteksiz", telafi asetatı eklenmez */
+    (slides || []).forEach((s: any) => { if (!s) return; const tB = B.filter((b: any) => var_(b, soz(s.title))), bas: any[] = [], bBoy = Object.values(BOYUT_ISARET).some((x: any) => x.test(kat(String(s.title || '')))); let capa = false; tB.forEach((b: any) => basli.add(b.ad)); /* P02 C: sayılı KPI etiketi ya da bağlantılı diyagram düğümü bileşeni anlatıyorsa: anlam denetimi bunları sınamadığı için kapsam sayılmaz (ad + sayı eşleşmesi kanıt değil), ama "asetat yok" da değildir → neden "desteksiz", telafi asetatı eklenmez */
       (s.stats || []).forEach((x: any) => { if (x && /\d/.test(String(x.value || ''))) B.filter((b: any) => var_(b, soz(x.label))).forEach((b: any) => basli.add(b.ad)); });
       if (s.diagram && Array.isArray(s.diagram.nodes)) { const E: any[] = Array.isArray(s.diagram.edges) ? s.diagram.edges : []; s.diagram.nodes.forEach((t: any, i: number) => { if (E.some((e: any) => e[0] === i || e[1] === i)) B.filter((b: any) => var_(b, soz(t))).forEach((b: any) => basli.add(b.ad)); }); }
      
       if (s._hv && s.table) B.forEach((b: any) => { if (var_(b, soz([s.title].concat(...(s.table.rows || [])).join(' ')))) ekle(b, 2); });
-      (s.bullets || []).forEach((m: any) => { const W = soz(m), an = B.filter((b: any) => var_(b, W)), ic = icerik(m); if (an.length <= 2) an.forEach((b: any) => varlik.add(b.ad)); if (bosBildirim(m)) { (an.length && an.length <= 2 ? an : (tB.length === 1 ? tB : [])).forEach((b: any) => bosB.add(b.ad)); return; }      /* v1.0 klasik sözleşme: dürüst kaynak yetersizliği bildirimi içerik kredisi değildir */ if (an.length > 2 || ic.length < 3 || !ok('b', String(m), s)) return; const tk = (b: any) => (tB.length === 1 && tB[0] === b ? String(s.title || '') + ' ' : '') + m; an.forEach((b: any) => D(b, tk(b))); if (!an.length && tB.length === 1) D(tB[0], tk(tB[0]));      /* v1.0 akademik: başlığı yalnız bu bileşeni anan asetatta başlıktaki boyut işareti ("… Kullanım Alanları") altındaki maddelere de geçer */
+      (s.bullets || []).forEach((m: any) => { const W = soz(m), an = B.filter((b: any) => var_(b, W)), ic = icerik(m); if (an.length <= 2) an.forEach((b: any) => varlik.add(b.ad)); if (bosBildirim(m)) { (an.length && an.length <= 2 ? an : (tB.length === 1 ? tB : [])).forEach((b: any) => bosB.add(b.ad)); return; }      /* v1.0 klasik sözleşme: dürüst kaynak yetersizliği bildirimi içerik kredisi değildir */ if (an.length > 2 || ic.length < 3 || !ok('b', String(m), s)) return; const tk = (b: any) => ((tB.length === 1 && tB[0] === b) || (!tB.length && an.length === 1 && bBoy) ? String(s.title || '') + ' ' : '') + m;      /* MASTER V3 FINAL FIX-01: başlık hiçbir bileşeni anmıyor ama boyut işareti taşıyorsa ("Limitations and Analytical Risks of …") işaret, TEK bileşeni anan satıra geçer */ an.forEach((b: any) => D(b, tk(b))); if (!an.length && tB.length === 1) D(tB[0], tk(tB[0]));      /* v1.0 akademik: başlığı yalnız bu bileşeni anan asetatta başlıktaki boyut işareti ("… Kullanım Alanları") altındaki maddelere de geçer */
         if (an.length) { an.forEach((b: any) => ekle(b, 1)); if (tB.length === 1 && an.length === 1 && an[0] === tB[0]) capa = true; } if (tB.length === 1 && !an.includes(tB[0])) bas.push(ic); });
       if (s.table && !s._hv) (s.table.rows || []).forEach((r: any) => { const cs = (Array.isArray(r) ? r : []).map(String), an0 = B.filter((b: any) => cs.some((c: string) => var_(b, soz(c))));
         /* P02-K (B, gerçek ML: "Doğrusal Regresyon | Denetimli | Sayısal Tahmin | …" satırı, nitelik hücresi "Denetimli" de bir bileşen adı olduğu için iki bileşen
@@ -2276,7 +2348,11 @@ const B96: any = (() => {
     /* #96-K3: eksik bileşenin başlığını taşıyan asetat VARSA eksiklik "içerik doğrulanmadı"dır, "asetat yok" değil (gerçek Financial/ML: 5 ve 8 bileşenin hepsinin
        kendi asetatı vardı; "bos" diye bildiriliyordu, telafi bir kopya asetat eklerdi). Dizi biçimi aynı; bilgi sayılmayan bir alanda (baslikli). */
     const bm = new Map<string, string[]>(); (G.boyut || []).length && B.forEach((b: any) => { const eks = ((G.boyutBilesen ? (G.boyutBilesen[b.ad] || []) : G.boyut) as string[]).filter((d) => BOYUT_ISARET[d] && !(dm.get(b.ad) || []).some((t) => BOYUT_ISARET[d].test(kat(t)) && icerik(t).length >= 2)); if (eks.length) bm.set(b.ad, eks); });
-    const out = B.filter((b: any) => (birim.get(b.ad) || 0) < (cok ? 2 : 1) || bm.has(b.ad)).map((b: any) => b.ad); Object.defineProperty(out, 'boyut', { value: bm, enumerable: false }); Object.defineProperty(out, 'baslikli', { value: out.filter((a: string) => basli.has(a) || varlik.has(a)), enumerable: false }); Object.defineProperty(out, 'varlik', { value: out.filter((a: string) => varlik.has(a) && !basli.has(a)), enumerable: false }); Object.defineProperty(out, 'bildirim', { value: out.filter((a: string) => bosB.has(a)), enumerable: false }); return out; };      /* baslikli = başlığı/etiketi/düğümü ya da içeriği destede VAR (içerik doğrulanmadı ≠ bölüm yok); varlik = yalnız içerikte anılanlar */
+    /* MASTER V3 FIX-01: govdeli = başlığı yalnız bu bileşeni anan asetatın gövdesinde en az iki ÖZLÜ satır var (madde ya da tablo satırı, ≥3 içerik kökü). Yalnız denetim
+       yapılamadığında "henüz doğrulanamadı" ile "yalnız başlık" (içerik boşluğu) arasını ayırmak için kullanılır; karşılandı sayılmaz. */
+    const govdeA = new Set<string>(); (slides || []).forEach((s: any) => { if (!s) return; const tB = B.filter((b: any) => var_(b, soz(s.title))); if (tB.length !== 1) return;
+      const L = [...(s.bullets || []), ...(((s.table && s.table.rows) || []) as any[]).map((r: any) => (Array.isArray(r) ? r : []).join(' '))].filter((m: any) => icerik(String(m || '')).length >= 3); if (L.length >= 2) govdeA.add(tB[0].ad); });
+    const out = B.filter((b: any) => (birim.get(b.ad) || 0) < (cok ? 2 : 1) || bm.has(b.ad)).map((b: any) => b.ad); Object.defineProperty(out, 'boyut', { value: bm, enumerable: false }); Object.defineProperty(out, 'govdeli', { value: out.filter((a: string) => govdeA.has(a)), enumerable: false }); Object.defineProperty(out, 'baslikli', { value: out.filter((a: string) => basli.has(a) || varlik.has(a)), enumerable: false }); Object.defineProperty(out, 'varlik', { value: out.filter((a: string) => varlik.has(a) && !basli.has(a)), enumerable: false }); Object.defineProperty(out, 'bildirim', { value: out.filter((a: string) => bosB.has(a)), enumerable: false }); return out; };      /* baslikli = başlığı/etiketi/düğümü ya da içeriği destede VAR (içerik doğrulanmadı ≠ bölüm yok); varlik = yalnız içerikte anılanlar */
 
   /* ---------- 2. KANIT HARİTASI (yazımdan ÖNCE: bileşen → pasaj) ---------- */
   const FORMUL_C = /[\p{L})\]]\s*=\s*[\p{L}\d(−-]|divided\s+by|multiplied\s+by|\bminus\b|\bsum\s+of\b|numerator|denominator|payda\p{L}*|b[öo]l[üu]\p{L}*|[çc]arp[ıi]\p{L}*/iu;
@@ -2499,7 +2575,7 @@ const B96: any = (() => {
     const ol = (v.measures || []).map((ad: any) => ({ ad: String(ad), t: /current ratio|cari oran/.test(kat(ad)) ? 'cur' : /quick ratio|acid.?test|asit.?test|hizli oran/.test(kat(ad)) ? 'quick' : '' })).filter((x: any) => x.t);
     const yok = { ele, not, kaynak }; if (!ol.length) return yok;
     const CUE = /\b(?:exclud\w*|except\w*|not includ\w*|not part of|hari[cç]\w*|dahil degil\w*)\b/, VAR = /\b(?:assets?|varlik\w*)\b/;
-    const haric = (x: any) => { const kx = sozKey(x.label); return !!kx && cumleler(String(G.talimat || '')).some((c) => { const kc = kat(c).replace(/[^a-z0-9]+/g, ' '), m = kc.match(CUE); return !!m && VAR.test(kc) && kc.slice((m.index || 0) + m[0].length).includes(kx); }); };
+    const haric = (x: any) => { const kx = sozKey(x.label); return !!kx && istekCumle(String(G.talimat || '')).some((c) => { const kc = kat(c).replace(/[^a-z0-9]+/g, ' '), m = kc.match(CUE); return !!m && VAR.test(kc) && kc.slice((m.index || 0) + m[0].length).includes(kx); }); };
     const rol: Record<string, any> = {}, kul: any[] = []; let belirsiz = false;
     inputs.forEach((x: any) => { const r = sozRol(x.label); if (!r || haric(x)) { not.push(String(x.label)); return; } if (rol[r]) belirsiz = true; rol[r] = x; kul.push(x); });
     const dahil = ['nakit', 'yatirim', 'alacak', 'stok', 'pesin'].filter((r) => rol[r]), b = rol.borc;
@@ -2855,7 +2931,7 @@ const B96: any = (() => {
     /* kullanıcının talimatta verdiği kurgusal girdiler: "… for X to compute A and B: ad = 40000 $; ad = 20000 $" (≥2 "ad = sayı" çifti taşıyan cümle) */
     const VER_C = /(?<=^|[:;,(]\s*)([\p{L}][\p{L}\d' -]{1,40}?)\s*=\s*([−-]?\d[\d.,]*\d|\d)\s*(%|[$€₺£]|[\p{L}]{1,12})?\s*(?=;|,\s|\)|\.?\s*$)/gu;
     const verilenAl = (talimat: any) => { const out: any[] = [], kalan: any[] = [];
-      cumleler(talimat).forEach((c) => { const M = [...c.matchAll(VER_C)]; if (M.length < 2) { kalan.push(c); return; }
+      istekCumle(talimat).forEach((c) => { const M = [...c.matchAll(VER_C)]; if (M.length < 2) { kalan.push(c); return; }
         const bas = c.slice(0, M[0].index), f = (bas.match(/\bfor\s+(?:the\s+)?(.+?)(?:\s+to\s+(?:compute|calculate|show)\b|\s*[:(]|\s*$)/i) || bas.match(/(\S.*?)\s+i[çc]in\b/i) || [])[1] || '', ms = (bas.match(/\b(?:compute|calculate|show)\s+(?:the\s+)?(.+?)\s*[:(]?\s*$/i) || [])[1] || '';
         const sayi = (x: any) => { const s = String(x).replace(/−/g, '-'); return +(/^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.')); };
         const inputs = M.map((m) => [m[1].trim(), sayi(m[2]), m[3] || '']).filter((x) => isFinite(x[1] as number)); if (inputs.length < 2) { kalan.push(c); return; }
@@ -2882,7 +2958,7 @@ const B96: any = (() => {
       return out; };
     const gerekPlan = (G: any, H: any) => { const rids = ridler((G.bilesen || []).map((b: any) => b.ad)), T = String(G.talimat || '') + ' ' + String(G.konu || '');
       const istenen = { tablo: /\b(?:table|tablo)\w*/i.test(T), grafik: /\b(?:chart|graph|grafik|diagram)\w*/i.test(T), hesap: /\b(?:calculat|worked example|formula|compute|hesapl|formül|işlenmiş)\w*/i.test(T) || ((G.verilen || []).length > 0) };
-      const satirlar = cumleler(G.talimat);
+      const satirlar = istekCumle(G.talimat);
       if (G.modelReq) G.modelReq.cikti.forEach((c: string) => { if (c === 'table') istenen.tablo = true; if (c === 'chart') istenen.grafik = true; if (c === 'calculation') istenen.hesap = true; });
       return { istenen, ...(G.modelReq ? { model: { verilen: G.modelReq.verilen, eklenen: G.modelReq.eklenen, birlesen: G.modelReq.birlesen, reddedilen: G.modelReq.reddedilen } } : {}), ...(G.bilesenKesik ? { kesik: G.bilesenKesik } : {}), ...((G.yasak || []).length ? { yasak: (G.yasak || []).slice(0, 4).map((y: any) => ({ metin: String(y.metin || '').slice(0, 120), bilesen: (y.bilesen || []).slice(0, 4), boyut: (y.boyut || []).slice(0, 4) })) } : {}), gereksinim: (G.bilesen || []).slice(0, 24).map((b: any, i: number) => { const h = (H && H.harita || []).find((x: any) => x.ad === b.ad) || { guclu: [], zayif: [], cumle: [] }, boyut = ((G.boyutBilesen || {})[b.ad] || []).slice(0, 6);
         return { rid: rids[i], ad: String(b.ad).slice(0, 60), ifade: String(b.dayanak || satirlar.find((c: string) => c.includes(b.ad)) || satirlar[0] || '').slice(0, 160), ...(b.model ? { koken: 'model_dogrulanmis' } : { koken: 'belirleyici' }), boyut, ...((G.olumlu || []).some((o: any) => o.ad === b.ad && o.boyut === 'calisma') ? { calisma: 1 } : {}), zorunlu: 1, aciKisit: boyut.length ? 1 : 0,
@@ -2890,26 +2966,72 @@ const B96: any = (() => {
     /* v1.0 KAPANIŞ · Paket A: MEVCUT araştırma planı çağrısının yapısal çıktısı (`req`) genel gereksinim çıkarımına katkı verir; YENİ çağrı yok, sözlük yok. Modelin çıktısı kullanıcı isteği DEĞİLDİR:
        her öğe özgün talimata dayanmalıdır: `quote` talimatın içinde (büyük/küçük harf ve boşluk dışında birebir) geçmeli, `ad` quote içinde geçmeli, boyut yalnız quote içinde o boyutun kendi sözcüğü varsa kabul edilir
        (kapalı küme), çıktı türü yalnız quote içinde ilgili sözcük varsa. Belirleyici çıkarımla çelişirse zorunlu istek KALDIRILMAZ: model yalnız ekler ya da boyutu birleştirir. */
+    const maKes = (t: string, n: number) => { if (t.length <= n) return t; const k = t.slice(0, n); return /[\p{L}\d]/u.test(t[n]) && /[\p{L}\d]$/u.test(k) && k.includes(' ') ? k.slice(0, k.lastIndexOf(' ')).replace(/[\s,;:]+(?:and|or|ve|ile)?$/i, '').trim() : k; };      /* MASTER V3 FINAL FIX-01: 60 harf sınırı sözcük ortasında kesmez ("… steps and res") */
+    const BOY_SOZ = '(?:limitations?|advantages?|disadvantages?|drawbacks?|weakness(?:es)?|strengths?|s[ıi]n[ıi]rl[ıi]l[ıi]k\\p{L}*|s[ıi]n[ıi]rlama\\p{L}*|k[ıi]s[ıi]t\\p{L}*|avantaj\\p{L}*|dezavantaj\\p{L}*)';
+    const BOLUM_BOY = new RegExp('(?<!(?:için|icin|hakkında|hakkinda|ilgili|for|of)\\s+(?:\\p{L}+\\s+)?)(?:(?:a|an|one|bir)\\s+)?(?:(?:separate|ayrı|ayri)\\s+)?' + BOY_SOZ + '\\s+(?:sections?|parts?|slides?|b[öo]l[üu]m\\p{L}*|k[ıi]sm\\p{L}*|ba[şs]l[ıi][ğk]\\p{L}*)(?!\\s+(?:for|of|on|about|regarding|covering)(?![\\p{L}]))', 'giu');
+    const BOLUM_BOY_EN = new RegExp('(?:(?:a|an|one)\\s+)?(?:separate\\s+)?(?:section|slide|part)\\s+(?:on|about|covering)\\s+(?:the\\s+)?' + BOY_SOZ + '(?!\\s+(?:of|for)(?![\\p{L}]))', 'giu');
     const reqDogrula = (ham: any, talimat: any) => { const T = String(talimat || '').toLocaleLowerCase('en').normalize('NFC').replace(/\s+/g, ' '), nrm = (x: any) => String(x || '').toLocaleLowerCase('en').normalize('NFC').replace(/\s+/g, ' ').trim();
       const BOY: Record<string, string> = { advantages: 'avantaj', limitations: 'dezavantaj', performance: 'performans', use_cases: 'kullanim', causes: 'neden', consequences: 'sonuc' };
       const CIK: Record<string, RegExp> = { table: /\b(?:tables?|tablo\p{L}*)/iu, chart: /\b(?:charts?|graphs?|grafik\p{L}*)/iu, calculation: /\b(?:calculat\p{L}*|worked|formula\p{L}*|compute\p{L}*|hesap\p{L}*|form[üu]l\p{L}*|[öo]rnek\p{L}*)/iu, references: /\b(?:references?|bibliograph\p{L}*|kaynak[çc]a\p{L}*)/iu, notes: /\b(?:notes?|not(?:lar\p{L}*)?)\b/iu };
-      const out: any[] = []; let red = 0; (Array.isArray(ham) ? ham : []).slice(0, 14).forEach((r: any) => { const ad = String(r?.name || '').replace(/\s+/g, ' ').trim().slice(0, 60), q = nrm(r?.quote).slice(0, 200);
+      const out: any[] = []; let red = 0; (Array.isArray(ham) ? ham : []).slice(0, 14).forEach((r: any) => { const ad = maKes(String(r?.name || '').replace(/\s+/g, ' ').trim(), 60), q = nrm(r?.quote).slice(0, 200);
         if (ad.length < 2 || q.length < 4 || !T.includes(q) || !q.includes(nrm(ad))) { red++; return; }
         /* v1 CIC §6: alıntı kullanıcının AÇIK YASAĞI ise ("Do not add limitations for JIT.") pozitif gereksinim çıkmaz; alıntının bulunduğu cümle de yasaksa aynı */
-        if (yasakMi(String(r?.quote || '').trim()) || yasakMi(String(cumleler(talimat).find((x: string) => nrm(x).includes(q)) || '').replace(/[.!]+$/, ''))) { red++; return; }
+        if (yasakMi(String(r?.quote || '').trim()) || yasakMi(String(istekCumle(talimat).find((x: string) => nrm(x).includes(q)) || '').replace(/[.!]+$/, ''))) { red++; return; }
         /* boyut/çıktı dayanağı: kullanıcının KENDİ cümlesi, o cümle bileşenin adını ya da kapsam sözcüğünü ("each/her/their…") taşıyorsa ("Compare A, B, C. For each explain causes.") */
         const KAP = /\b(?:each|every|their|all of|both)\b|\b(?:her|herbir|hepsi\p{L}*|bunlar\p{L}*)\b/iu, cum = String(talimat || '').split(/\n+|(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean), kapsam = cum.filter((x) => nrm(x).includes(nrm(ad)) || KAP.test(x)).concat([q]);
-        const boyut = [...new Set((Array.isArray(r?.dims) ? r.dims : []).map((d: any) => BOY[String(d)]).filter((k: any) => k && BOYUT_ISTEK[k] && kapsam.some((x) => BOYUT_ISTEK[k].test(x))))] as string[];
+        /* MASTER V3 FINAL FIX-01 (Faz 4 tıp yeniden oynatması: "Akılcı antibiyotik kullanımı ilkelerini ve bir sınırlılıklar bölümünü ekle" → ilkelere "dezavantaj" boyutu yazılıyordu; deste ayrı
+           "Sınırlılıklar" asetatı içeriyordu): bir bileşene BAĞLANMAMIŞ bölüm ifadesi ("a limitations section", "bir sınırlılıklar bölümü") ayrı bölüm isteğidir, bileşenin boyutu değil.
+           Bağlıysa ("a limitations section for NPV", "NPV için bir sınırlılıklar bölümü", "limitations of X") boyut kalır. */
+        const kapsamB = kapsam.map((x: string) => String(x).replace(BOLUM_BOY, ' ').replace(BOLUM_BOY_EN, ' '));
+        const boyut = [...new Set((Array.isArray(r?.dims) ? r.dims : []).map((d: any) => BOY[String(d)]).filter((k: any) => k && BOYUT_ISTEK[k] && kapsamB.some((x) => BOYUT_ISTEK[k].test(x))))] as string[];
         const cikti = [...new Set((Array.isArray(r?.out) ? r.out : [r?.out]).map((o: any) => String(o || '')).filter((o: string) => CIK[o] && kapsam.some((x) => CIK[o].test(x))))] as string[];
         /* v1.0 akademik: deste dilindeki karşılık (yalnız eşleştirme içindir, istek ya da olgu DEĞİLDİR): 2–5 sözcük, harf/rakam/tire, adın kendisi değil, ad ya da alıntıyla çakışan kısaltma değil */
         const alias = (() => { const a = String(r?.alias || '').replace(/\s+/g, ' ').trim(); return /^[\p{L}\d][\p{L}\d \-]{2,46}$/u.test(a) && a.split(' ').length <= 5 && nrm(a) !== nrm(ad) && !T.includes(nrm(a)) ? a : ''; })();
         out.push({ ad, quote: String(cum.find((x) => nrm(x).includes(q)) || q).slice(0, 200), boyut, cikti, ...(alias ? { alias } : {}) }); }); return { oge: out, verilen: Array.isArray(ham) ? Math.min(ham.length, 14) : 0, reddedilen: red }; };
-    const modelEkle = (G: any, mr: any) => { if (!mr || !Array.isArray(mr.oge) || !mr.oge.length) return; const ayni = (b: any, ad: string) => { const K = kokler(ad); if (!K.length) return String(b.ad).toLocaleLowerCase('en') === ad.toLocaleLowerCase('en'); const ek = (A: string[], B: string[]) => A.every((k) => B.some((q) => q.startsWith(k) || k.startsWith(q))); return ek(K, b.kok || []) || ((b.kok || []).length > 0 && ek(b.kok, K)); };
+    /* MASTER V3 FINAL FIX-01 (Faz 4 finans yeniden oynatması: FIX-02 ile ilk istek yazılınca planlama modelinin `req` adları İLK KEZ sınandı: "explain IRR", "limitations section for NPV
+       and IRR", "sensitivity table for discount rates of 7%, 9% and 11%", "NPV formula, a worked calculation with inputs, steps and res"; deste dördünü de işliyordu, kapı dördünü "yok"
+       saydı. Aynı girdiyle eski kod da aynı sonucu verir: önceden de vardı, canlıda ikinci istek devam paketiyle planlamayı atladığı için görünmemişti.) Modelin ADI istek ifadesidir; kimlik
+       onun çekirdeğidir. Yalnız MODEL adlarına (belirleyici çıkarım ve istemci ndBicim eşliği olan bicimAyir değişmez): baştaki istek fiili, kap sözcüğü (section/part/bölüm…), sondaki
+       "with inputs, steps and result" ayrıntısı, sondaki sayısal parametre listesi ("of 7%, 9% and 11%"), ortadaki biçim adı ("X table for Y" → X Y, biçim tablo), virgülle eklenen
+       yalnız biçim/ayrıntı parçası ("…, a worked calculation") ayrılır; baştaki boyut sözcüğü ("limitations for X") → X + o boyut. Her parçası değer taşıyan ad ("initial investment
+       500,000 USD; annual net cash flows of 140,000 USD") bileşen değil GİRDİ tanımıdır (hesap kapısı sınar). Kullanıcının kendi metninde tanımladığı kısaltma ("net present value (NPV)")
+       adın deste dilindeki eşdeğeri olur (alias; uydurma açılım yok). Çekirdek boşa düşerse özgün ad kalır. */
+    const MA_FIIL = /^(?:please\s+)?(?:explain|describe|cover|teach|introduce|discuss|define|present|examine|analy[sz]e|investigate|review|show|add|include|give|provide|compare|outline|summari[sz]e|illustrate|list|state)\s+(?:(?:the|a|an)\s+)?/i;
+    const MA_FIIL_TR = /\s+(?:a[çc][ıi]kla|anlat|tan[ıi]mla|ele\s+al|incele|irdele|g[öo]ster|ekle|belirt|kar[şs][ıi]la[şs]t[ıi]r)\p{L}*$/iu;
+    const MA_KAP = /(?:^|\s)(?:sub)?(?:sections?|parts?|slides?|chapters?|b[öo]l[üu]m\p{L}*|k[ıi]s[ıi]m\p{L}*|slayt\p{L}*)(?=\s|$)/giu;
+    const MA_AY = '(?:inputs?|values?|steps?|results?|outputs?|assumptions?|parameters?|figures?|numbers?)';
+    const MA_DETAY = new RegExp('\\s+(?:with|including|showing)\\s+(?:the\\s+)?' + MA_AY + '(?:\\s*(?:,|\\band\\b|&)\\s*(?:the\\s+)?' + MA_AY + ')*\\s*$', 'i');
+    const MA_PARAM = /\s+(?:of|at|for|=|:)\s+(\d[\d.,]*\s*%?(?:\s*(?:,|\band\b|\bor\b|&|\bve\b|\bveya\b)\s*\d[\d.,]*\s*%?)*)\s*$/i;
+    const MA_BICIM_ORTA = /^(.*?\p{L}.*?)\s+(tables?|charts?|graphs?|diagrams?|timelines?|tablo\p{L}*|grafi\p{L}*|diyagram\p{L}*)\s+(?:for|showing|comparing|across|by)\s+(.+)$/iu;      /* "of" yok: "periodic table of elements", "table of contents" addır */
+    const MA_YALNIZ = /^(?:a|an|the|worked|calculations?|examples?|steps?|inputs?|results?|outputs?|values?|formulas?|equations?|tables?|charts?|graphs?|diagrams?|figures?|with|and|of|for|its|their|hesap\p{L}*|örnek\p{L}*|ornek\p{L}*|adım\p{L}*|sonuç\p{L}*|ve|ile)$/iu;
+    const MA_DEGER = /\d[\d.,]*\s*(?:%|usd|eur|try|tl|gbp|\$|€|₺|£|years?|yıl|months?|ay|units?|adet|mwh|kwh|mw|kw)|\$\s*\d|\d{1,3}(?:[.,]\d{3})+|\d{3,}/i;
+    const maKisaltma = (metin: string) => { const M = new Map<string, string>(), R = /((?:[\p{L}][\p{L}\-]*\s+){1,8}?)\(([\p{Lu}]{2,6})\)/gu; let m: any;
+      while ((m = R.exec(String(metin || '')))) { const kis = m[2], W = m[1].trim().split(/\s+/); for (let i = W.length - 1; i >= 0; i--) { const parca = W.slice(i), bas = parca.filter((w: string) => !/^(?:of|and|the|for|in|on|de|da|ve|ile)$/i.test(w)).map((w: string) => w[0]).join('');
+          if (bas.toLocaleUpperCase('en') === kis.toLocaleUpperCase('en') && /^[\p{L}]/u.test(parca[0]) && !/^(?:of|and|the|for|in|on|de|da|ve|ile)$/i.test(parca[0])) { if (!M.has(kis)) M.set(kis, parca.join(' ')); break; } } }
+      return M; };
+    const maSade = (ad0: string, KM: Map<string, string>) => { let ad = String(ad0 || '').replace(/\s+/g, ' ').trim(); const bicim: string[] = [], boyut: string[] = []; const ek = (b: string) => { if (b && !bicim.includes(b)) bicim.push(b); };
+      const deger = (p: string) => MA_DEGER.test(p) && kokler(p.replace(/\d[\d.,]*/g, ' ')).some((w: string) => !/^(?:and|or|ve|veya|usd|eur|try|gbp|years?|months?|units?)$/.test(w));      /* girdi tanımı: her parça hem değer hem büyüklük adı taşır ("9% and 11%" ad taşımaz) */ const parcalar = ad.split(/\s*;\s*|,\s+(?=\p{L})/u).filter(Boolean);      /* binlik ayracı (500,000) parça sınırı değildir */
+      if (parcalar.length >= 2 && parcalar.every(deger)) return { veri: true, ad: ad0, bicim, boyut };
+      ad = ad.replace(MA_FIIL, '').replace(MA_FIIL_TR, '').replace(MA_DETAY, '').replace(MA_PARAM, '').replace(/[.;:]+$/, '').trim();
+      const P = ad.split(/,\s+(?=\p{L})/u); if (P.length > 1) { const tut = [P[0]]; P.slice(1).forEach((p: string) => { const w = p.replace(MA_DETAY, '').split(/\s+/).filter(Boolean); if (w.length && w.every((x: string) => MA_YALNIZ.test(x))) w.forEach((x: string) => ek(bicimTur(x))); else tut.push(p); }); ad = tut.join(', '); }
+      ad = ad.replace(MA_KAP, ' ').replace(/\s+/g, ' ').trim().replace(/\s+(?:for|of|on|and|with|ve|ile)$/i, '');
+      const o = ad.match(MA_BICIM_ORTA); if (o && kokler(o[1]).length && kokler(o[3]).length) { ek(bicimTur(o[2])); ad = (o[1] + ' ' + o[3].replace(MA_PARAM, '')).trim(); }
+      const bb = ad.match(/^(.+?)\s+(?:for|of|in|on|regarding)\s+(.+)$/i); if (bb) { const k = Object.keys(BOYUT_ISTEK).filter((x) => BOYUT_ISTEK[x].test(bb[1])); if (k.length && !kokler(bb[1]).some((w: string) => !k.some((x) => BOYUT_ISTEK[x].test(w)) && !/^(?:analytic|key|main|major|potential|known|risk)/.test(w))) { k.forEach((x) => { if (!boyut.includes(x)) boyut.push(x); }); ad = bb[2].trim(); } }
+      ad = ad.replace(/^(?:the|a|an)\s+/i, '').replace(/\s+/g, ' ').trim(); if (!kokler(ad).length) ad = String(ad0 || '').trim();
+      let alias = ''; KM.forEach((uzun, kis) => { if (new RegExp('(?:^|[^\\p{L}])' + kis + '(?![\\p{L}])', 'u').test(alias || ad)) alias = (alias || ad).replace(new RegExp('(^|[^\\p{L}])' + kis + '(?![\\p{L}])', 'gu'), (m: string, p: string) => p + uzun); });
+      return { veri: false, ad, bicim, boyut, ...(alias && alias !== ad && alias.length <= 64 ? { alias } : {}) }; };
+    const modelEkle = (G: any, mr: any) => { if (!mr || !Array.isArray(mr.oge) || !mr.oge.length) return;
+      const KM = maKisaltma(String(G.konu || '') + ' . ' + String(G.talimat || ''));
+      mr = { ...mr, oge: mr.oge.map((r: any) => { const z = maSade(r.ad, KM); if (z.veri) return { ...r, veri: 1 }; return { ...r, ad: z.ad, ...((r.bicim || []).concat(z.bicim).length ? { bicim: [...new Set((r.bicim || []).concat(z.bicim).filter(Boolean))] } : {}), boyut: [...new Set((r.boyut || []).concat(z.boyut))], ...(!r.alias && (z as any).alias ? { alias: (z as any).alias } : {}) }; }) }; const ayni = (b: any, ad: string) => { const K = kokler(ad); if (!K.length) return String(b.ad).toLocaleLowerCase('en') === ad.toLocaleLowerCase('en'); const ek = (A: string[], B: string[]) => A.every((k) => B.some((q) => q.startsWith(k) || k.startsWith(q))); return ek(K, b.kok || []) || ((b.kok || []).length > 0 && ek(b.kok, K)); };
       const once = G.bilesen.length; G.modelReq = { verilen: mr.verilen, reddedilen: mr.reddedilen, eklenen: 0, birlesen: 0, cikti: [] as string[] }; G.boyutBilesen = G.boyutBilesen || {};
       const yasakBoyut = (b: any) => (G.yasak || []).filter((y: any) => y.tumu || (y.bilesen || []).includes(b.ad)).flatMap((y: any) => y.boyut || []);      /* CIC §6: yasaklanan boyut modelden de eklenmez */
-      mr.oge.forEach((r: any) => { G.modelReq.cikti.push(...r.cikti); let b = G.bilesen.find((x: any) => ayni(x, r.ad)); if (b) r = { ...r, boyut: r.boyut.filter((k: string) => !yasakBoyut(b).includes(k)) };
+      mr.oge.forEach((r: any) => { G.modelReq.cikti.push(...r.cikti); if (r.veri) { G.modelReq.veri = (G.modelReq.veri || 0) + 1; return; } const ba = bicimAyir(r.ad); if (ba.yalniz) { (G.bicimYalniz = G.bicimYalniz || []).push({ ad: String(r.ad).slice(0, 80), bicim: ba.bicim, model: 1 }); return; } if (ba.ad !== r.ad || ba.bicim.length) r = { ...r, ad: ba.ad, bicim: [...new Set((r.bicim || []).concat(ba.bicim))] };      /* MASTER V3 FIX-01: modelin adındaki biçim/üslup da ayrılır (gerçek enerji: "comparison table with …") */
+        /* MASTER V3 FINAL FIX-01: "X and Y" adının her parçası VAR OLAN bir bileşense yeni bileşen açılmaz, boyut ikisine birden yazılır ("limitations for NPV and IRR"); eskiden ilk eşleşene gidiyordu */
+        const vePar = String(r.ad).split(/\s+(?:and|ve|&)\s+/i).filter(Boolean), veEs = vePar.length >= 2 ? vePar.map((p: string) => G.bilesen.find((x: any) => ayni(x, p))) : [];
+        if (veEs.length && veEs.every(Boolean) && new Set(veEs).size === veEs.length) { veEs.forEach((b0: any) => { const bo = r.boyut.filter((k: string) => !yasakBoyut(b0).includes(k)), mv = G.boyutBilesen[b0.ad] || (G.boyutBilesen[b0.ad] = []); if (bo.some((k: string) => !mv.includes(k))) G.modelReq.birlesen++; bo.forEach((k: string) => { if (!mv.includes(k)) mv.push(k); if (!(G.boyut || []).includes(k)) (G.boyut = G.boyut || []).push(k); }); }); return; }
+        let b = G.bilesen.find((x: any) => ayni(x, r.ad)); if (b) r = { ...r, boyut: r.boyut.filter((k: string) => !yasakBoyut(b).includes(k)) };
         const aliasOk = (b0: any) => !!r.alias && !b0.alias && !G.bilesen.some((x: any) => x !== b0 && ayni(x, r.alias));      /* alias başka bileşenin adıyla çakışmaz */
-        if (!b) { if (G.bilesen.length >= 14) { G.bilesenKesik = (G.bilesenKesik || 0) + 1; return; } b = { ad: r.ad, kisa: '', kok: kokler(r.ad), model: 1, dayanak: r.quote, ...(r.alias ? { alias: r.alias } : {}) }; G.bilesen.push(b); G.modelReq.eklenen++; } else { if (aliasOk(b)) b.alias = r.alias; if (r.boyut.some((k: string) => !(G.boyutBilesen[b.ad] || []).includes(k))) G.modelReq.birlesen++; }
+        if (!b) { if (G.bilesen.length >= 14) { G.bilesenKesik = (G.bilesenKesik || 0) + 1; return; } b = { ad: r.ad, kisa: '', kok: kokler(r.ad), model: 1, dayanak: r.quote, ...(r.alias ? { alias: r.alias } : {}), ...((r.bicim || []).length ? { bicim: r.bicim } : {}) }; G.bilesen.push(b); G.modelReq.eklenen++; } else { if (aliasOk(b)) b.alias = r.alias; if (r.boyut.some((k: string) => !(G.boyutBilesen[b.ad] || []).includes(k))) G.modelReq.birlesen++; }
         const mevcut = G.boyutBilesen[b.ad] || (G.boyutBilesen[b.ad] = []); r.boyut.forEach((k: string) => { if (!mevcut.includes(k)) mevcut.push(k); }); r.boyut.forEach((k: string) => { if (!(G.boyut || []).includes(k)) (G.boyut = G.boyut || []).push(k); }); });
       if (once < 2 && G.bilesen.length >= 2) G.bilesen.forEach((b: any) => { G.boyutBilesen[b.ad] = G.boyutBilesen[b.ad] || []; });
       G.modelReq.cikti = [...new Set(G.modelReq.cikti)]; };
@@ -2985,7 +3107,7 @@ const B96: any = (() => {
       if (gorulen.size !== S.length) return hesapIstek ? { hata: 'kayip' } : null;      /* özgün asetat düştüyse katman uygulanmaz; istenen hesap varsa bu başarı değildir (P02 A6) */
       return { ...r, slides, ortak: 1, hesapIstek, iz: { ...r.iz, ortak: 1, eksikN: hesapIstek ? r.iz.eksikN : 0, kapsam: hesapIstek ? r.iz.kapsam : 0 } }; };
     const istekDil = (G: any): string => (TR_ISTEK.test(String(G?.talimat || '')) ? 'tr' : 'en');      /* v1.0: isteğin dili (deste dilinden ayrı) */
-    return { akHesap, akSayi, vakaHesap, yasakIhlal, istekDil, olumluKapsam, mrAyarla, reqDogrula, ridler, gerekPlan, onHesap, sozlesmeUygula, sozRol, SOZ_ENVANTER, SOZ_SURUM, notEkle, TANIK_C, anlamKoru, gerekNitelik, gerekEksik, kokler, gereksinim, kanitHarita, kapsam, olculer, verilenAl, sema, hazirla, hazirPaket, ifadeCoz, toplamCoz, duzFormul, simgeFormul, ornekGirdi, isle, isleOrtak, tekIstem, tekIsle, vakaHesap, akHesap, TEK };
+    return { bicimAyir, cumleler, istekCumle, CM_KIS, CM_SIRA, CM_FIIL, CM_DEGER, CM_BIRIM, akHesap, akSayi, vakaHesap, yasakIhlal, istekDil, olumluKapsam, mrAyarla, reqDogrula, ridler, gerekPlan, onHesap, sozlesmeUygula, sozRol, SOZ_ENVANTER, SOZ_SURUM, notEkle, TANIK_C, anlamKoru, gerekNitelik, gerekEksik, kokler, gereksinim, kanitHarita, kapsam, olculer, verilenAl, sema, hazirla, hazirPaket, ifadeCoz, toplamCoz, duzFormul, simgeFormul, ornekGirdi, isle, isleOrtak, tekIstem, tekIsle, vakaHesap, akHesap, TEK };
 })();
 /* #96 son */
 const yazimAyar = (env: (k: string) => string | undefined) => {
@@ -3074,7 +3196,15 @@ const aiDurum = { geriCekilme: 0, kullanici: new Map<string, number[]>(), deste:
 const aiGeride = (simdi: number) => simdi < Math.max(aiDurum.geriCekilme, gqDurum.geriCekilme, planDurum.geriCekilme);
 const aiTemiz = (t: unknown, n: number) => String(t == null ? "" : t).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 /* #74-R1: model = SEÇİLEN model; surum = sağlayıcının döndürdüğü modelVersion (ayrı alan, ikisi karıştırılmaz) */
-type AiSonuc = { durum: string; metin: string; gorsel: { mime: string; b64: string } | null; model: string; surum: string | null; ms: number; tok: { gir: number; cik: number; dusun: number; top: number; gorsel?: number }; finish: string | null; hata: string | null; kod: number | null };
+type AiSonuc = { durum: string; metin: string; gorsel: { mime: string; b64: string } | null; model: string; surum: string | null; ms: number; tok: { gir: number; cik: number; dusun: number; top: number; gorsel?: number }; finish: string | null; hata: string | null; kod: number | null; bekle?: number | null };
+/* MASTER V3 FIX-02: sağlayıcı hata sınıfı. GEÇİCİ = 5xx ("sunucu"), ağ ("ag"), Retry-After'ı bütçe içinde (≤ GM_TEKRAR_UST) olan 429; KALICI = 400/401/403/404/413,
+   engel (güvenlik reddi), model/sağlayıcı eşi; BELİRSİZ = zaman aşımı (istek sağlayıcıya ulaşmış ve ücretlenmiş olabilir): yeniden denenmez. Faz 4 canlı kabulünde
+   (15.12) flash-lite 503'leri 0,6–4,6 sn'de döndü ve kullanıcı birkaç saniye/dakika sonra "tekrar dene"ye basınca aynı istek 200 aldı; anlam denetimi ve yazım
+   tek 503'te pes ediyordu. Kural: geçici hatada EN ÇOK BİR kısa bekleme (Retry-After varsa o, yoksa GM_TEKRAR_MS) ve bir yeniden deneme; döngü yok. */
+const GM_TEKRAR_MS = 1500, GM_TEKRAR_UST = 6000;
+const gmGecici = (r: AiSonuc) => r.durum === "sunucu" || r.durum === "ag" || (r.durum === "kota" && r.bekle != null && r.bekle <= GM_TEKRAR_UST);
+const gmBekleme = (r: AiSonuc) => Math.min(GM_TEKRAR_UST, Math.max(GM_TEKRAR_MS, Number(r.bekle) || 0));
+const gmUyku = (ms: number) => new Promise<void>((ok) => setTimeout(ok, Math.max(0, ms)));
 /* #87: HTTP başarısı (durum/kod), bitiş nedeni (finish: STOP | MAX_TOKENS), JSON geçerliliği (json) ve görev başarısı (anlamsal, çağıran
    ayrıca "ev" satırında sayar) ayrı alanlar: canlıda MAX_TOKENS ile kesilen not genişletmesi "tamam" görünüyordu. */
 const aiJson = (t: string) => { if (!t) return null; try { JSON.parse(t); return 1; } catch { return 0; } };
@@ -3161,7 +3291,10 @@ async function gmCagir(o: PlanOrtam, key: string, m: { model: string; dusun: str
       body: JSON.stringify(Object.assign(sistem ? { systemInstruction: { parts: [{ text: sistem }] } } : {}, { contents: [{ role: "user", parts }], generationConfig: gc })) });
     const govde = await res.text(); s.ms = o.simdi() - t0; s.kod = res.status;
     if (!res.ok) {
-      if (res.status === 429) aiDurum.geriCekilme = o.simdi() + PLAN_GERI_MS;
+      /* MASTER V3 FIX-02: Retry-After (saniye ya da HTTP tarihi) okunur; 6000 = GM_TEKRAR_UST (dilim testleri gmCagir'ı tek başına keser: dış yardımcı yok, eşitlik testte) */
+      const raH = (res.status === 429 || res.status >= 500) && res.headers && typeof res.headers.get === "function" ? res.headers.get("retry-after") : null, raN = raH == null || raH === "" ? NaN : Number(raH), raT = raH && !Number.isFinite(raN) ? Date.parse(String(raH)) : NaN;
+      s.bekle = Number.isFinite(raN) && raN >= 0 ? Math.round(raN * 1000) : Number.isFinite(raT) ? Math.max(0, raT - o.simdi()) : null;
+      if (res.status === 429) aiDurum.geriCekilme = o.simdi() + (s.bekle != null && s.bekle <= 6000 ? s.bekle : Math.max(PLAN_GERI_MS, s.bekle || 0));      /* kısa Retry-After bütçe içinde beklenir; yoksa eski geri çekilme */
       s.durum = res.status === 429 ? "kota" : res.status === 413 ? "buyuk" : res.status === 404 ? "model" : res.status === 401 || res.status === 403 ? "yetki" : res.status >= 500 ? "sunucu" : "istek"; s.hata = "http_" + res.status; return s;
     }
     let data: any = null; try { data = JSON.parse(govde); } catch { s.durum = "yanit"; s.hata = "json"; return s; }
@@ -3664,12 +3797,12 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
      taşımak ZORUNDA; bilet taşıyan her toplu onarım aynı üretim biletinden, sağlayıcı isteğinden ÖNCE harcar (zaman aşımı da harcanmıştır). Biletsiz otomatik
      istek, kaydı olmayan bilet, süren aynı bilet ya da tükenmiş hak → sağlayıcı çağrısı yok. Kullanıcının elle başlattığı toplu onarım (oto yok, bilet yok)
      kendi sözleşmesindedir (kullanıcı sınırı, ≤2 sağlayıcı). İstemcinin iadesi sunucu sayacını geri açmaz. */
-  const oto = body.oto === 1 || body.oto === true; let bl: { id: string; exp: number; n: number } | null = null, hak = TO_SAGLAYICI_MAX;
+  const oto = body.oto === 1 || body.oto === true; let bl: EkB | null = null, hak = TO_SAGLAYICI_MAX;
   if (oto || body.bilet) {
     const b = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());      /* anahtar yalnız bilet HMAC'ine (plan-golge P12) */
-    if (!b) return bos("bilet"); if ("red" in b) return bos("bilet", { neden: b.red }); if (!ekKayit.has(b.id)) return bos("bilet", { neden: "kayit" });
-    if (ekDurum.akis.has(b.id)) return bos("suruyor");
-    hak = Math.min(TO_SAGLAYICI_MAX, ekKalan(b, o.simdi()), body.butce == null ? EK_HAK : Math.max(0, Math.floor(Number(body.butce) || 0))); if (!hak) return bos("butce", { kalan: 0 }); bl = b; }
+    if (!b) return bos("bilet"); if ("red" in b) return bos("bilet", { neden: b.red }); const ea = await ekAl(o, b, kimlik); if (!ea) return bos("bilet", { neden: "kayit" });
+    if (!b.db && ekDurum.akis.has(b.id)) return bos("suruyor");
+    hak = Math.min(TO_SAGLAYICI_MAX, ea.kalan, body.butce == null ? EK_HAK : Math.max(0, Math.floor(Number(body.butce) || 0))); if (!hak) return bos("butce", { kalan: 0 }); bl = b; }
   const simdi = o.simdi(), iz = (toDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
   if (iz.length >= ID_KULLANICI_N) { toDurum.kullanici.set(kimlik, iz); return bos("sinir"); }
   iz.push(simdi); toDurum.kullanici.set(kimlik, iz);
@@ -3679,35 +3812,40 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
      denenir. Yanıt hangi sağlayıcının cevapladığını (saglayici), yedeğe düşülüp düşülmediğini (yedek) ve nedenini (neden: yalnız kod) söyler. */
   let R: any[] | null = null, saglayici = "", model = "", gNeden = "", qNeden = "";
   const oku = (metin: string): { R: any[] | null; neden: string } => { const j = jsonCoz(metin); if (j == null) return { R: null, neden: "json" }; const z = toZarf(j, tm.length); return z ? { R: z, neden: "" } : { R: null, neden: "zarf" }; };
-  if (bl) ekDurum.akis.add(bl.id);
+  if (bl && !(await ekKilitAl(o, bl, kimlik))) return bos("suruyor");
+  let op: EkOp | null = null, hakS = "";      /* MASTER V3 FIX-03: biletli istek = tek işlem, tek hak; denemeler fiziksel sayaçtan (ekCagri), işlem bir kez sonuçlanır */
+  const sonuclar: any[] = [];
+  try {
+  if (bl && !(op = await ekAyir(o, bl, kimlik))) return bos("butce", { kalan: await ekKalanSon(o, bl, kimlik) });
   try {
   if (!gk) gNeden = "anahtar_yok"; else if (aiGeride(simdi)) gNeden = "geri_cekildi";
+  else if (bl && op && !(await ekCagri(o, bl, kimlik, op))) gNeden = "butce";
   else {
-    if (bl) ekHarca(bl);
     const m = aiModel("onarim", o.env), r = await gmCagir(po, gk, m, sistem, [{ text: user }], { maxTok: 8000, zamanMs: TO_ZAMAN });
-    console.log(JSON.stringify(aiLog("gemini", "toplu_onarim", r)));
+    console.log(JSON.stringify(aiLog("gemini", "toplu_onarim", r))); sonuclar.push(r);
     if (r.durum === "tamam") { const q = oku(r.metin); R = q.R; gNeden = q.neden; if (R) { saglayici = "gemini"; model = r.model; } } else gNeden = r.durum;
     deneme.push({ saglayici: "gemini", durum: r.durum === "tamam" && gNeden ? gNeden : r.durum, ms: r.ms, top: r.tok.top });
   }
   if (!R) {
     if (!qk) qNeden = "anahtar_yok"; else if (bayt > 14 * 1024) qNeden = "boyut";      /* Groq yedeği bir kez; TPM 8000'e sığmayacak yük gönderilmez */
     else if (deneme.length >= TO_SAGLAYICI_MAX) qNeden = "sinir";
-    else if (deneme.length >= hak) qNeden = "butce";
+    else if (deneme.length >= hak && !bl) qNeden = "butce";      /* biletli işlemde yedek aynı hakla: sınır fiziksel tavan (ekCagri) */
+    else if (bl && op && !(await ekCagri(o, bl, kimlik, op))) qNeden = "butce";
     else {
-      if (bl) ekHarca(bl);
-      const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "toplu_onarim", r)));
+      const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "toplu_onarim", r))); sonuclar.push(r);
       if (r.durum === "tamam") { const q = oku(r.metin); R = q.R; qNeden = q.neden; if (R) { saglayici = "groq"; model = r.model; } } else qNeden = r.durum;
       deneme.push({ saglayici: "groq", durum: r.durum === "tamam" && qNeden ? qNeden : r.durum, ms: r.ms, top: r.tok.top });
     }
   }
-  } finally { if (bl) ekDurum.akis.delete(bl.id); }
-  const kalanEk = bl ? { kalan: ekKalan(bl, o.simdi()) } : {};
+  } finally { if (bl && op) { const ia = !R && sonuclar.every(ekIslenmedi); await ekSonuc(o, bl, kimlik, op, ia); hakS = ia ? "iade" : "harcandi"; } }      /* okunamayan yanıt (json/zarf) = model işledi → harcandı */
+  } finally { if (bl) await ekKilitBirak(o, bl, kimlik); }
+  const kalanEk = bl ? { kalan: await ekKalanSon(o, bl, kimlik), hak: hakS } : {};
   const neden = saglayici === "gemini" ? "" : "gemini_" + gNeden + (saglayici === "groq" ? "" : "+groq_" + qNeden);
   if (!R) { const D = [gNeden, qNeden];
     return bos(D.includes("kota") ? "kota" : D.includes("zaman") && !D.some((x) => x === "sunucu" || x === "json" || x === "zarf") ? "zaman" : D.some((x) => x === "json" || x === "zarf") && !D.some((x) => x === "sunucu" || x === "ag") ? "yanit" : "hata", { deneme, neden, ...kalanEk }); }
   const E = toEsle(R, tm), oneriler = tm.map((t, i) => { if (E[i] == null) return { i, hata: "eksik" }; const v = onDogrula(t, JSON.stringify(E[i])); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; });
   const kabul = oneriler.filter((x: any) => x.oneri).length, eksik = oneriler.filter((x: any) => x.hata === "eksik").length;
-  return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}, kalanEk), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}) } };
+  return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}, kalanEk), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}), ...(bl && bl.db ? { depo: 1 } : {}) } };
 }
 
 /* ---------- #95-R2 §5 TEK ASETAT TAMAMLAMA ('asetat_uret') ----------
@@ -3725,7 +3863,7 @@ const taDurum = { kullanici: new Map<string, number[]>() };
    "ornek"). İmza değiştirmeyi önler, örnek bağı yeniden kullanımı: aynı bilet hiçbir yerde ikiden fazla deneme açamaz. Bedel: istek başka örneğe düşerse ek
    asetat üretilmez (eksik taslak kalır). Örnekler arası ortak sayaç paylaşılan depo (tablo + atomik RPC) ister; sahip kararı. */
 const EK_HAK = 2, EK_MS = 3 * 3600_000, EK_ORNEK = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-const ekDurum = { harcanan: new Map<string, { n: number; exp: number }>(), akis: new Set<string>() };
+const ekDurum = { harcanan: new Map<string, { n: number; exp: number; f?: number; ops?: Map<string, string> }>(), akis: new Set<string>() };
 /* #95-R4 B02-A (Codex final denetimi): bilet yalnız kullanıcıya ve örneğe bağlıydı; aynı hesap aynı örnekte normal bir üretimin biletini başka konu,
    başka plan başlığı ve istemcinin uydurduğu parçayla kullanabiliyordu (durum tamam, kaynak [9]). Bilet artık onu veren ÜRETİMİN örnek içi kaydına
    bağlıdır: kayıt (bilet kimliğiyle) üretimin düşen plan öğelerini (kimlik, başlık, amaç) ve sunucunun kendi döndürdüğü kaynak parçalarını (kanonik
@@ -3734,19 +3872,25 @@ const ekDurum = { harcanan: new Map<string, { n: number; exp: number }>(), akis:
    olmayan plan, değiştirilmiş parça, kayıtsız kaynak ya da kaydı olmayan (başka üretim/örnek, süresi dolmuş, elle imzalı) bilet sağlayıcı çağrısından
    ÖNCE reddedilir (durum "yetki"/"bilet"). Bellek sınırı EK_KAYIT_MAX (en eski düşer, düşen biletin kaydı yok → çağrısız red). SQL/RPC/secret yok. */
 const EK_KAYIT_MAX = 300;
-const ekKayit = new Map<string, { exp: number; rev: number; dusen: { id: string | null; baslik: string; amac: string | null }[]; parca: Map<string, { kid: number; baslik: string; metin: string }> }>();
+const ekKayit = new Map<string, { exp: number; rev: number; dusen: { id: string | null; baslik: string; amac: string | null }[]; uret?: { id: string; baslik: string; amac: string | null }[]; parca: Map<string, { kid: number; baslik: string; metin: string }> }>();
 const ekKanon = (t: string) => String(t || "").replace(/\s+/g, " ").trim();
 const ekOzet = async (t: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ekKanon(t))));
 const ekAnahtar = async (gizli: string) => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode("sunum-ek|" + gizli)), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
-async function ekBilet(gizli: string, uid: string, simdi = Date.now(), kayit?: { dusen: any[]; parca: { kid: number; baslik: string; metin: string }[] }) {
+async function ekBilet(gizli: string, uid: string, simdi = Date.now(), kayit?: { dusen: any[]; uret?: any[]; parca: { kid: number; baslik: string; metin: string }[] }, depo?: any) {
   if (!gizli || !uid) return null;
-  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16), exp = simdi + EK_MS;
+  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16), exp = simdi + EK_MS; let db = false;
   if (kayit) { const pm = new Map<string, { kid: number; baslik: string; metin: string }>();
     for (const x of kayit.parca.slice(0, 60)) if (x && x.metin) pm.set(await ekOzet(x.metin), { kid: x.kid, baslik: String(x.baslik || "").slice(0, 140), metin: ekKanon(x.metin) });
     for (const [k, v] of ekKayit) if (v.exp <= simdi) ekKayit.delete(k);
     while (ekKayit.size >= EK_KAYIT_MAX) ekKayit.delete(ekKayit.keys().next().value as string);
-    ekKayit.set(id, { exp, rev: 1, dusen: (kayit.dusen || []).slice(0, 8).map((d: any) => ({ id: d && d.id ? String(d.id) : null, baslik: ekKanon(d && d.baslik).slice(0, 120), amac: d && d.amac || null })).filter((d) => d.baslik), parca: pm }); }
-  const p = JSON.stringify({ v: 1, uid, id, exp, n: EK_HAK, o: EK_ORNEK });
+    ekKayit.set(id, { exp, rev: 1, dusen: (kayit.dusen || []).slice(0, 8).map((d: any) => ({ id: d && d.id ? String(d.id) : null, baslik: ekKanon(d && d.baslik).slice(0, 120), amac: d && d.amac || null })).filter((d) => d.baslik), parca: pm,
+      /* MASTER V3 F3-07: üretilen plan öğeleri (kimlik p<n>, başlık, amaç). "Asetatı yeniden oluştur" yalnız bu kayıttaki kimliği yeniden yazar (istemcinin başlığına/amacına
+         güvenilmez); aynı bilet, aynı EK_HAK sayacı, aynı parça kaydı. Kayıtta olmayan kimlik sağlayıcıdan önce red (yetki/plan). */
+      uret: (kayit.uret || []).slice(0, 16).map((d: any) => ({ id: d && d.id ? String(d.id).slice(0, 24) : "", baslik: ekKanon(d && d.baslik).slice(0, 120), amac: d && d.amac || null })).filter((d: any) => d.id && /^p\d+(?:b\d+)?$/.test(d.id) && d.baslik) });
+    /* MASTER V3 F4: depo onay (true) verirse bilet o:"db" taşır ve her örnekte geçer; vermezse örneğe bağlı bellek bileti (#95-R4 birebir) */
+    if (depo) { const j = JSON.stringify(ekDepoKayit(ekKayit.get(id)!)), s = hex(await crypto.subtle.sign("HMAC", await ekAnahtar(gizli), new TextEncoder().encode(ekKayitIz(id, uid, exp, j))));
+      db = (await ekRpc(depo, "sunum_ek_kaydet", { p_id: id, p_exp: exp, p_kayit: { j, s } })) === true; } }
+  const p = JSON.stringify({ v: 1, uid, id, exp, n: EK_HAK, o: db ? "db" : EK_ORNEK });
   return { p, sig: hex(await crypto.subtle.sign("HMAC", await ekAnahtar(gizli), new TextEncoder().encode(p))) };
 }
 async function ekCoz(gizli: string, b: any, uid: string, simdi: number) {
@@ -3755,13 +3899,82 @@ async function ekCoz(gizli: string, b: any, uid: string, simdi: number) {
   if (!(await crypto.subtle.verify("HMAC", await ekAnahtar(gizli), sig, new TextEncoder().encode(b.p)))) return null;
   let x: any = null; try { x = JSON.parse(b.p); } catch { return null; }
   if (!x || x.v !== 1 || x.uid !== uid || typeof x.id !== "string" || !/^[0-9a-f]{16}$/.test(x.id) || !(Number(x.exp) > simdi)) return null;
-  if (x.o !== EK_ORNEK) return { red: "ornek" as const };      /* başka örneğin ya da yeniden başlatmadan önceki örneğin bileti: sayacı burada değil */
-  return { id: x.id, exp: Number(x.exp), n: Math.min(EK_HAK, Math.max(0, Math.floor(Number(x.n) || 0))) };
+  if (x.o !== EK_ORNEK && x.o !== "db") return { red: "ornek" as const };      /* başka örneğin ya da yeniden başlatmadan önceki örneğin BELLEK bileti: sayacı burada değil */
+  const db = x.o === "db";      /* MASTER V3 F4: kayıt ve sayaç paylaşılan depoda; depodaki kaydın imzası bu anahtarla (dışa aktarılamaz CryptoKey) sınanır */
+  return { id: x.id, exp: Number(x.exp), n: Math.min(EK_HAK, Math.max(0, Math.floor(Number(x.n) || 0))), db, ...(db ? { anah: await ekAnahtar(gizli) } : {}) };
 }
 const ekKalan = (b: { id: string; exp: number; n: number }, simdi: number) => { for (const [k, v] of ekDurum.harcanan) if (v.exp <= simdi) ekDurum.harcanan.delete(k);
-  return Math.max(0, b.n - (ekDurum.harcanan.get(b.id)?.n || 0)); };
-const ekHarca = (b: { id: string; exp: number }) => { const v = ekDurum.harcanan.get(b.id) || { n: 0, exp: b.exp }; v.n++; ekDurum.harcanan.set(b.id, v); };
-const TA_SISTEM = (dil: string) => "You write ONE missing slide of an existing presentation. Input JSON: {slide:{id,title,purpose}, neighbours:[titles], sources:[{n,title,passages:[text]}], lang}. " +
+  const v = ekDurum.harcanan.get(b.id); return Math.max(0, Math.min(b.n - (v?.n || 0), EK_FIZIKSEL - (v?.f || 0))); };
+/* MASTER V3 FIX-03: bellek sayacı artık ekAyir/ekSonuc (ayır → sonuçlandır); eski ekHarca/ekHarcaA kaldırıldı */
+/* MASTER V3 F4 (15.12.2026, canlı kabul hazırlığı) PAYLAŞILAN BİLET DEPOSU. Kayıt ve sayaç işçi belleğindeydi; Supabase işçisi en çok 150/400 sn yaşar, bu yüzden
+   canlıda "Asetatı yeniden oluştur", "Eksik bölümü oluştur" ve otomatik toplu onarım birkaç dakika sonra "bilet/ornek" ile reddediliyordu (günlük 15.12 13:28 UTC).
+   Depo: sunum_ek_bilet (20261215_sunum_ek_bilet.sql). AYRICALIKLI İSTEMCİ YOK (#74-R2 P12 sözleşmesi): çağrılar kullanıcının kendi oturum istemcisiyle (sb),
+   security definer işlevler yalnız auth.uid()'nin satırına dokunur, misafire kapalı. Kullanıcı işlevleri doğrudan çağırsa da: kayıt sunucunun HMAC imzasını taşır
+   (ekKayitIz: kimlik + kullanıcı + bitiş + metin; anahtar bilet anahtarıdır) → uydurma/değiştirilmiş kayıt reddedilir; sayaç yalnız artar (harcanan ≤ EK_HAK,
+   ATOMİK) → hak geri açılamaz; kilit yalnız eşzamanlılık içindir. Depoya yazılan bilet imzalı o:"db" taşır ve her örnekte geçer. Depo yoksa (göç uygulanmamış,
+   hata, zaman aşımı, SUNUM_EK_DEPO=kapali) ya da kayıt onay (true) döndürmezse bilet eskisi gibi örneğe bağlı bellek kaydıdır (#95-R4 birebir; düzeneklerin sahte
+   istemcisi data:null döner). Depo bileti için depo okunamazsa çağrısız "kayit" reddi (bellek yoluna düşülmez: sayaç kaçmasın). Günlüğe yalnız depo=1. */
+const EK_DEPO_MS = 4000, EK_KILIT_MS = 150_000;
+const ekDepoSec = (sb: any) => (String(Deno.env.get("SUNUM_EK_DEPO") || "").trim().toLowerCase() === "kapali" ? null : sb || null);
+const ekKayitIz = (id: string, uid: string, exp: number, j: string) => "sunum-ek-kayit|" + id + "|" + uid + "|" + exp + "|" + j;
+async function ekRpc(depo: any, ad: string, arg: any): Promise<any> { return (await ekRpcR(depo, ad, arg)).data; }
+/* MASTER V3 FIX-03: hata kodunu da veren biçim. "eksik" yalnız işlev göçte YOKSA (PostgREST PGRST202 / Postgres 42883): zaman aşımı ya da başka hata eksik sayılmaz
+   (eski sayaca düşüp aynı işlemi iki kez saymamak için). */
+async function ekRpcR(depo: any, ad: string, arg: any): Promise<{ data: any; eksik: boolean }> {
+  if (!depo) return { data: undefined, eksik: false }; let t: any;
+  try { const r: any = await Promise.race([Promise.resolve(depo.rpc(ad, arg)), new Promise((s) => { t = setTimeout(() => s({ error: { code: "zaman" } }), EK_DEPO_MS); })]);
+    const kod = String(r && r.error && r.error.code || ""); return r && !r.error ? { data: r.data, eksik: false } : { data: undefined, eksik: kod === "PGRST202" || kod === "42883" }; }
+  catch { return { data: undefined, eksik: false }; } finally { clearTimeout(t); }
+}
+const ekDepoKayit = (k: { rev: number; dusen: any[]; uret?: any[]; parca: Map<string, { kid: number; baslik: string; metin: string }> }) => ({ rev: k.rev, dusen: k.dusen, uret: k.uret || [], parca: [...k.parca].map(([oz, v]) => [oz, v.kid, v.baslik, v.metin]) });
+const ekDepoCoz = (j: any, exp: number) => { if (!j || typeof j !== "object" || !Array.isArray(j.dusen) || !Array.isArray(j.parca)) return null;
+  const pm = new Map<string, { kid: number; baslik: string; metin: string }>();
+  for (const x of j.parca.slice(0, 60)) if (Array.isArray(x) && typeof x[0] === "string" && /^[0-9a-f]{64}$/.test(x[0]) && typeof x[3] === "string") pm.set(x[0], { kid: Number(x[1]), baslik: String(x[2] || "").slice(0, 140), metin: x[3] });
+  return { exp, rev: Number(j.rev) || 1, dusen: j.dusen as { id: string | null; baslik: string; amac: string | null }[], uret: (Array.isArray(j.uret) ? j.uret : []) as { id: string; baslik: string; amac: string | null }[], parca: pm }; };
+type EkB = { id: string; exp: number; n: number; db?: boolean; anah?: CryptoKey };
+async function ekAl(o: IdOrtam, b: EkB, uid: string) {
+  if (!b.db) { const kay = ekKayit.get(b.id); return kay ? { kay, kalan: ekKalan(b, o.simdi()) } : null; }
+  const j = await ekRpc(o.depo, "sunum_ek_al", { p_id: b.id }), k = j && j.kayit;
+  if (!b.anah || !k || typeof k.j !== "string" || typeof k.s !== "string" || !/^[0-9a-f]{64}$/.test(k.s) || k.j.length > 65000) return null;
+  const sig = new Uint8Array(k.s.match(/../g)!.map((h: string) => parseInt(h, 16)));
+  if (!(await crypto.subtle.verify("HMAC", b.anah, sig, new TextEncoder().encode(ekKayitIz(b.id, uid, b.exp, k.j))))) return null;      /* uydurma/değiştirilmiş kayıt */
+  let kj: any = null; try { kj = JSON.parse(k.j); } catch { return null; } const kay = ekDepoCoz(kj, b.exp);
+  const fz = Math.max(0, Math.floor(Number(j.fiziksel) || 0));      /* MASTER V3 FIX-03: eski satırda alan yok → 0 (hak tavanı yine bağlar) */
+  return kay ? { kay, kalan: Math.max(0, Math.min(b.n - Math.max(0, Math.floor(Number(j.harcanan) || 0)), EK_FIZIKSEL - fz)) } : null;
+}
+const ekKilitAl = async (o: IdOrtam, b: EkB, uid: string) => { if (!b.db) { if (ekDurum.akis.has(b.id)) return false; ekDurum.akis.add(b.id); return true; }
+  return (await ekRpc(o.depo, "sunum_ek_kilit", { p_id: b.id, p_ms: EK_KILIT_MS })) === true; };
+const ekKilitBirak = async (o: IdOrtam, b: EkB, uid: string) => { if (!b.db) { ekDurum.akis.delete(b.id); return; } await ekRpc(o.depo, "sunum_ek_birak", { p_id: b.id }); };
+const ekKalanSon = async (o: IdOrtam, b: EkB, uid: string) => { if (!b.db) return ekKalan(b, o.simdi()); const r = await ekAl(o, b, uid); return r ? r.kalan : 0; };
+/* MASTER V3 FIX-03 (15.12, canlı Faz 4: tek asetat Gemini 503 + Groq 503 = iki hak gitti, sonuç yok): öğrenci HAKKI ile FİZİKSEL sağlayıcı ÇAĞRISI ayrıdır.
+   Bir öğrenci işlemi (tek asetat / yeniden oluşturma / otomatik toplu onarım isteği) BAŞTA tek hak AYIRIR (sunucunun ürettiği işlem kimliği, istemciye verilmez);
+   o işlemin bütün denemeleri (Gemini, Groq yedeği) aynı kimliğe bağlıdır ve her biri istekten ÖNCE fiziksel sayacı artırır (ekCagri; iade EDİLMEZ, tavan EK_FIZIKSEL).
+   İşlem BİR kez sonuçlanır (ekSonuc): kullanılabilir sonuç → kesinleşir; model yanıt verdi ama güvenlik/içerik denetimi reddetti → kesinleşir (sağlayıcı hatası değil);
+   hiçbir deneme yapılamadı ya da bütün denemeler sağlayıcının isteği kesin İŞLEMEDİĞİ kodla döndü (EK_IADE_KOD; istek hiç gitmediyse "model") → hak İADE.
+   Belirsiz sonuç (istemci zaman aşımı, ağ kopması, 502/504/408 ağ geçidi: istek işlenmiş ve ücretlenmiş olabilir), okunamayan çıktı ve güvenlik engeli → harcanmış.
+   Saldırı yüzeyi: aynı istek yeniden gönderilirse yeni işlem = yeni hak (tavan 2); çift iade yok (yalnız 'r' durumundaki işlem bir kez sonuçlanır); eşzamanlı istek kilit
+   (ekKilitAl) + atomik ayırma; başka kullanıcı/kayıt bilet imzası + uid süzgeci; sunucu yeniden başlarsa bellek bileti örnek bağıyla reddedilir, depoda yarım kalan
+   işlem 'r' kalır (harcanmış); istemcinin butce/iadesi sunucu sayacını açmaz. Hak iade edilse de bilet başına fiziksel çağrı ≤ EK_FIZIKSEL (= EK_HAK × 2 sağlayıcı).
+   Depo: sunum_ek_ayir / sunum_ek_cagri / sunum_ek_sonuc; göçün eski taslağı (yalnız sunum_ek_harca) varsa her deneme eskisi gibi harcar, iade yok (F4 birebir). */
+const EK_FIZIKSEL = 4;
+const EK_IADE_KOD = new Set([400, 401, 403, 404, 413, 429, 500, 503]);
+const ekIslenmedi = (r: { durum?: string; kod?: number | null } | null | undefined) => !!r && ((r.durum === "model" && r.kod == null) || EK_IADE_KOD.has(Number(r.kod)));
+type EkOp = { id: string; f: number; eski?: number };
+const ekAyir = async (o: IdOrtam, b: EkB, uid: string): Promise<EkOp | null> => { const op: EkOp = { id: crypto.randomUUID().replace(/-/g, "").slice(0, 16), f: 0 };
+  if (!b.db) { ekKalan(b, o.simdi()); const v = ekDurum.harcanan.get(b.id) || { n: 0, exp: b.exp, f: 0, ops: new Map<string, string>() }; if (!v.ops) v.ops = new Map(); if (v.f == null) v.f = v.n;
+    if (v.n >= b.n || v.f >= EK_FIZIKSEL || v.ops.size >= 16) return null; v.n++; v.ops.set(op.id, "r");      /* 16: depodaki işlem sınırıyla aynı */ ekDurum.harcanan.set(b.id, v); return op; }
+  const a = await ekRpcR(o.depo, "sunum_ek_ayir", { p_id: b.id, p_max: EK_HAK, p_op: op.id });
+  if (a.eksik) { const e = await ekRpc(o.depo, "sunum_ek_harca", { p_id: b.id, p_max: EK_HAK }); if (!(typeof e === "number" && e >= 1)) return null; op.eski = 1; return op; }      /* eski göç: ilk deneme sayıldı */
+  return typeof a.data === "number" && a.data >= 1 ? op : null; };      /* depo hak vermezse sağlayıcı çağrılmaz */
+const ekCagri = async (o: IdOrtam, b: EkB, uid: string, op: EkOp): Promise<boolean> => {
+  if (op.eski) { if (op.f++ === 0) return true; const e = await ekRpc(o.depo, "sunum_ek_harca", { p_id: b.id, p_max: EK_HAK }); return typeof e === "number" && e >= 1; }
+  if (!b.db) { const v = ekDurum.harcanan.get(b.id); if (!v || !v.ops || v.ops.get(op.id) !== "r" || (v.f || 0) >= EK_FIZIKSEL) return false; v.f = (v.f || 0) + 1; op.f++; return true; }
+  const n = await ekRpc(o.depo, "sunum_ek_cagri", { p_id: b.id, p_op: op.id }); if (typeof n === "number" && n >= 1) { op.f++; return true; } return false; };
+const ekSonuc = async (o: IdOrtam, b: EkB, uid: string, op: EkOp | null, iade: boolean): Promise<boolean> => { if (!op || op.eski) return false;
+  if (!b.db) { const v = ekDurum.harcanan.get(b.id); if (!v || !v.ops || v.ops.get(op.id) !== "r") return false; v.ops.set(op.id, iade ? "i" : "c"); if (iade) v.n = Math.max(0, v.n - 1); return true; }
+  return (await ekRpc(o.depo, "sunum_ek_sonuc", { p_id: b.id, p_op: op.id, p_iade: !!iade })) === true; };
+/* MASTER V3 F3-07: yeniden oluşturma aynı kuralla yazar; tek fark giriş: mevcut taslak (hatalı olabilir) yalnız bağlamdır, passages'ta olmayan hiçbir şey taşınmaz. */
+const TA_SISTEM = (dil: string, yeniden = false) => (yeniden ? "You REWRITE ONE existing slide of a presentation from scratch. Input JSON: {slide:{id,title,purpose}, current:[old bullets, may contain errors], neighbours:[titles], sources:[{n,title,passages:[text]}], lang}. Keep nothing from current that the passages do not state. " : "You write ONE missing slide of an existing presentation. Input JSON: {slide:{id,title,purpose}, neighbours:[titles], sources:[{n,title,passages:[text]}], lang}. ") +
   "Write only what the passages state; no new numbers, names or dates; every number you write must appear verbatim in a passage; put [n] after each bullet using only the given n. " +
   "The slide must fulfil its purpose (definition: define; mechanism: explain how/why; evidence: give the sourced facts; comparison: compare; chronology: order by time; critique: limits/risks; recommendation: what to do). " +
   "Do not repeat the neighbours. If the passages cannot support the slide, return {\"ok\":false}. Otherwise return ONLY JSON {\"ok\":true,\"bullets\":[2-5 strings, each ≤ 180 chars],\"notes\":\"45-80 words in the same language\"}. Language: " + (dil === "en" ? "English" : "Turkish") + ".";
@@ -3793,9 +4006,10 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   if (!bl) return bos("bilet");
   if ("red" in bl) return bos("bilet", { neden: bl.red });
   /* #95-R4 B02-A: üretim kaydı. Plan ve parça istemciden değil kayıttan; uyuşmazlık çağrısız red. */
-  const kay = ekKayit.get(bl.id); if (!kay || kay.exp <= o.simdi()) return bos("bilet", { neden: "kayit" });
+  const ea = await ekAl(o, bl, kimlik), kay = ea && ea.kay; if (!ea || !kay || kay.exp <= o.simdi()) return bos("bilet", { neden: "kayit" });
   const pb = ekKanon(pl.baslik).slice(0, 120), pid = pl.id == null || pl.id === "" ? null : String(pl.id);
-  const kp = kay.dusen.find((x) => x.baslik === pb && x.id === pid); if (!kp) return bos("yetki", { neden: "plan" });
+  const yeniden = pl.mod === "yeniden";      /* MASTER V3 F3-07: üretilmiş plan öğesi kimlikle (başlık kullanıcı düzenlemesiyle değişebilir; yetki kimlikte) */
+  const kp = yeniden ? (pid ? (kay.uret || []).find((x) => x.id === pid) : undefined) : kay.dusen.find((x) => x.baslik === pb && x.id === pid); if (!kp) return bos("yetki", { neden: "plan" });
   const kaynaklar: { n: number; baslik: string; parca: string[] }[] = [];
   for (const k of body.kaynaklar.slice(0, TA_MAX_KAYNAK)) { const n = Math.floor(Number(k && k.n)), P = (Array.isArray(k && k.parca) ? k.parca : []).filter((x: any) => typeof x === "string").slice(0, TA_MAX_PARCA);
     if (!(n > 0) || !P.length) continue; let kid = -1, baslik = ""; const ps: string[] = [];
@@ -3805,30 +4019,35 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
        yeniden etiketleme sayılır: sağlayıcıdan önce red. Sağlayıcıya giden ve yanıtta dönen numara hep kayıttaki kid. */
     if (n !== kid) return bos("yetki", { neden: "kaynak" });
     if (kaynaklar.some((y: any) => y.n === kid)) return bos("yetki", { neden: "parca" }); kaynaklar.push({ n: kid, baslik, parca: ps }); }
-  if (ekDurum.akis.has(bl.id)) return bos("suruyor");
-  const hak = Math.min(butce, ekKalan(bl, o.simdi())); if (!hak) return bos("butce", { kalan: 0 });
+  if (!bl.db && ekDurum.akis.has(bl.id)) return bos("suruyor");
+  const hak = Math.min(butce, bl.db ? ea.kalan : ekKalan(bl, o.simdi())); if (!hak) return bos("butce", { kalan: 0 });
   const dil = body.dil === "en" ? "en" : "tr", B = { plan: { id: kp.id, baslik: kp.baslik, amac: YZ_ROL.includes(kp.amac as any) ? kp.amac : null },
     komsu: (Array.isArray(body.komsu) ? body.komsu : []).filter((x: any) => typeof x === "string").slice(0, 4).map((x: string) => x.slice(0, 120)),
     kaynaklar };
   if (!B.kaynaklar.length) return bos("gecersiz");
-  const user = JSON.stringify({ slide: { id: B.plan.id, title: B.plan.baslik, purpose: B.plan.amac || "context" }, neighbours: B.komsu, sources: B.kaynaklar.map((k: any) => ({ n: k.n, title: k.baslik, passages: k.parca })), lang: dil });
+  const simdiki = yeniden ? (Array.isArray(body.mevcut) ? body.mevcut : []).filter((x: any) => typeof x === "string").slice(0, 6).map((x: string) => x.replace(/\s+/g, " ").trim().slice(0, 220)).filter(Boolean) : [];
+  const user = JSON.stringify({ slide: { id: B.plan.id, title: B.plan.baslik, purpose: B.plan.amac || "context" }, ...(yeniden ? { current: simdiki } : {}), neighbours: B.komsu, sources: B.kaynaklar.map((k: any) => ({ n: k.n, title: k.baslik, passages: k.parca })), lang: dil });
   if (idBayt(user) > TA_MAX_BAYT) return bos("sigmadi");
   const simdi = o.simdi(), iz = (taDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
   if (iz.length >= ID_KULLANICI_N) { taDurum.kullanici.set(kimlik, iz); return bos("sinir"); }
   iz.push(simdi); taDurum.kullanici.set(kimlik, iz);
-  const gk = String(o.env("GEMINI_API_KEY") || "").trim(), qk = String(o.env("GROQ_API_KEY") || "").trim(), deneme: any[] = [], sistem = TA_SISTEM(dil);
+  const gk = String(o.env("GEMINI_API_KEY") || "").trim(), qk = String(o.env("GROQ_API_KEY") || "").trim(), deneme: any[] = [], sistem = TA_SISTEM(dil, yeniden);
   const po: PlanOrtam = { env: o.env, fetch: o.fetch, devreAcik: async () => false, simdi: o.simdi, rid: o.rid, zamanMs: o.zamanMs };
   let son: any = null, saglayici = "";
-  const isle = (sg: string, r: any) => { deneme.push({ saglayici: sg, durum: r.durum, ms: r.ms }); if (r.durum !== "tamam") return; const v = taDogrula(jsonCoz(r.metin), B); deneme[deneme.length - 1].karar = v.ok ? "ok" : v.neden; if (v.ok) { son = v.slide; saglayici = sg; } else if (!son) son = { red: v.neden }; };
-  ekDurum.akis.add(bl.id);
+  const isle = (sg: string, r: any) => { deneme.push({ saglayici: sg, durum: r.durum, ms: r.ms }); sonuclar.push(r); if (r.durum !== "tamam") return; const v = taDogrula(jsonCoz(r.metin), B); deneme[deneme.length - 1].karar = v.ok ? "ok" : v.neden; if (v.ok) { son = v.slide; saglayici = sg; } else if (!son) son = { red: v.neden }; };
+  if (!(await ekKilitAl(o, bl, kimlik))) return bos("suruyor");
+  const sonuclar: any[] = []; let hakS = "harcandi";      /* MASTER V3 FIX-03: işlem başına tek hak (ayır → denemeler aynı işlemde → bir kez sonuçlandır) */
   try {
-    if (gk && !aiGeride(simdi)) { ekHarca(bl); const r = await gmCagir(po, gk, aiModel("onarim", o.env), sistem, [{ text: user }], { maxTok: 2000, zamanMs: TA_ZAMAN }); console.log(JSON.stringify(aiLog("gemini", "tek_asetat", r))); isle("gemini", r); }
-    const icerikRed = son && son.red && son.red !== "zarf";      /* içerik reddi (kanıt yok/sayı/atıf) yedekle yinelenmez: aynı kaynakla aynı karar */
-    if ((!son || son.red) && !icerikRed && qk && deneme.length < hak) { ekHarca(bl); const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "tek_asetat", r))); isle("groq", r); }
-  } finally { ekDurum.akis.delete(bl.id); }
-  const kalan = ekKalan(bl, o.simdi());
-  if (son && !son.red) return { yanit: { v: 1, durum: "tamam", rid, saglayici, slide: son, deneme, kalan }, log: { ev: "asetat_uret", rid, durum: "tamam", saglayici, cagri: deneme.length } };
-  return bos(son && son.red ? "red" : deneme.length ? "hata" : "anahtar_yok", { neden: son && son.red || null, deneme, cagri: deneme.length, kalan });
+    const op = await ekAyir(o, bl, kimlik); if (!op) return bos("butce", { kalan: await ekKalanSon(o, bl, kimlik) });
+    try {
+      if (gk && !aiGeride(simdi) && await ekCagri(o, bl, kimlik, op)) { const r = await gmCagir(po, gk, aiModel("onarim", o.env), sistem, [{ text: user }], { maxTok: 2000, zamanMs: TA_ZAMAN }); console.log(JSON.stringify(aiLog("gemini", "tek_asetat", r))); isle("gemini", r); }
+      const icerikRed = son && son.red && son.red !== "zarf";      /* içerik reddi (kanıt yok/sayı/atıf) yedekle yinelenmez: aynı kaynakla aynı karar */
+      if ((!son || son.red) && !icerikRed && qk && deneme.length < TO_SAGLAYICI_MAX && await ekCagri(o, bl, kimlik, op)) { const r = await aiGroq(po, qk, sistem, user); console.log(JSON.stringify(aiLog("groq", "tek_asetat", r))); isle("groq", r); }
+    } finally { const ia = !son && sonuclar.every(ekIslenmedi); await ekSonuc(o, bl, kimlik, op, ia); if (ia) hakS = "iade"; }      /* son.red = model yanıt verdi → harcandı */
+  } finally { await ekKilitBirak(o, bl, kimlik); }
+  const kalan = await ekKalanSon(o, bl, kimlik);
+  if (son && !son.red) return { yanit: { v: 1, durum: "tamam", rid, saglayici, slide: son, deneme, kalan, hak: hakS, ...(yeniden ? { mod: "yeniden" } : {}) }, log: { ev: "asetat_uret", rid, durum: "tamam", saglayici, cagri: deneme.length, ...(yeniden ? { mod: "yeniden" } : {}), ...(bl.db ? { depo: 1 } : {}) } };
+  return bos(son && son.red ? "red" : deneme.length ? "hata" : "anahtar_yok", { neden: son && son.red || null, deneme, cagri: deneme.length, kalan, hak: hakS });
 }
 
 /* ---------- #50 (Phase 8.2) İDDİA DOĞRULAMA: elle tetiklenen 'iddia_dogrula' eylemi (27.11.2026) ----------
@@ -3931,7 +4150,7 @@ const idDogrula = (parti: any[], ham: unknown) => {
   return s;
 };
 const idDurum = { geriCekilme: 0, kullanici: new Map<string, number[]>() };      /* yalnız bu işlem örneği */
-type IdOrtam = { env: (k: string) => string | undefined; fetch: typeof fetch; acik: () => Promise<boolean>; simdi: () => number; rid: () => string; zamanMs?: number; birincil?: () => boolean };      /* #90 §8: birincil = Groq dışı birincil sağlayıcı (Gemini motoru) şu an kullanılabilir */
+type IdOrtam = { env: (k: string) => string | undefined; fetch: typeof fetch; acik: () => Promise<boolean>; simdi: () => number; rid: () => string; zamanMs?: number; birincil?: () => boolean; depo?: any };      /* #90 §8: birincil = Groq dışı birincil sağlayıcı (Gemini motoru) şu an kullanılabilir */
 async function iddiaIsle(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit: any; log: any }> {
   const rid = o.rid(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ v: 1, durum, rid, sonuc: [], sigmadi: [], atlanan: [] }, ek), log: null as any });
   const kayit = (r: { yanit: any; log: any }, n: number) => { r.log = { ev: "iddia_dogrula", rid, durum: r.yanit.durum, n, istek: r.yanit.istek || 0, red: r.yanit.red || 0, sonuc: r.yanit.sonuc.length, ms: r.yanit.ms ?? null }; if (r.yanit.red) r.log.redNeden = r.yanit.redNeden; if (r.yanit.atlanan && r.yanit.atlanan.length) { const a: Record<string, number> = {}; r.yanit.atlanan.forEach((x: any) => { a[x.neden] = (a[x.neden] || 0) + 1; }); r.log.atlanan = a; } if (r.yanit.sigmadi && r.yanit.sigmadi.length) r.log.sigmadi = r.yanit.sigmadi.length; return r; };      /* #90 §8: ret varsa kategorileri (yalnız sayı: alan/cid/tekrar/karar/gerekce/kanit/iliski); "durum:kismi" için sonuç dönmeyen iddiaların nedeni (kota/zaman/hata/yanit/red/donmedi) ve 12 KB/2 isteğe sığmayan iddia sayısı (canlı "n:20 sonuc:10 durum:kismi" nedeni günlükte yoktu). Yalnız sayı; iddia/parça/kimlik yok */
@@ -4180,10 +4399,10 @@ async function icerikOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yani
   iz.push(simdi); onDurum.kullanici.set(kimlik, iz);
   if (onDurum.kullanici.size > 500) for (const [k, v] of onDurum.kullanici) if (!v.some((t) => simdi - t < ID_KULLANICI_MS)) onDurum.kullanici.delete(k);
   const t0 = o.simdi(), ctrl = new AbortController(), zaman = setTimeout(() => ctrl.abort(), o.zamanMs || ID_ZAMAN_MS);
-  let durum = "hata", oneri: any = null, neden = "";
+  let durum = "hata", oneri: any = null, neden = "", sg = "";
   try {
     const res = await o.fetch(ID_UC, { method: "POST", signal: ctrl.signal, headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }, body: govde });
-    const metin = await res.text();
+    const metin = await res.text(); sg = res.headers?.get?.("x-acadex-saglayici") === "gemini" ? "gemini" : "groq";      /* MASTER V3 FIX-09 */
     if (!res.ok) { durum = res.status === 429 ? "kota" : "hata"; if (res.status === 429) onDurum.geriCekilme = o.simdi() + ID_GERI_MS; }
     else {
       let d: any = null; try { d = JSON.parse(metin); } catch { d = null; }
@@ -4192,7 +4411,7 @@ async function icerikOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yani
     }
   } catch (e) { durum = (e as any)?.name === "AbortError" ? "zaman" : "hata"; }
   finally { clearTimeout(zaman); }
-  return kayit({ yanit: Object.assign({ v: 1, durum, rid, model: ID_MODEL, ms: o.simdi() - t0, istek: 1, bayt, oneri }, neden ? { neden } : {}), log: null }, n, np);
+  return kayit({ yanit: Object.assign({ v: 1, durum, rid, model: ID_MODEL, ms: o.simdi() - t0, istek: 1, bayt, oneri }, neden ? { neden } : {}, durum === "tamam" && sg ? { saglayici: sg } : {}), log: null }, n, np);
 }
 
 /* ---------- #55 (Phase 10): sohbet editörü önerisi (28.11.2026) ----------
@@ -4326,10 +4545,10 @@ async function sohbetDuzenle(body: any, kimlik: string, o: IdOrtam): Promise<{ y
   iz.push(simdi); sdDurum.kullanici.set(kimlik, iz);
   if (sdDurum.kullanici.size > 500) for (const [k, v] of sdDurum.kullanici) if (!v.some((t) => simdi - t < ID_KULLANICI_MS)) sdDurum.kullanici.delete(k);
   const t0 = o.simdi(), ctrl = new AbortController(), zaman = setTimeout(() => ctrl.abort(), o.zamanMs || ID_ZAMAN_MS);
-  let durum = "hata", plan: any = null, neden = "";
+  let durum = "hata", plan: any = null, neden = "", sg = "";
   try {
     const res = await o.fetch(ID_UC, { method: "POST", signal: ctrl.signal, headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }, body: govde });
-    const metin = await res.text();
+    const metin = await res.text(); sg = res.headers?.get?.("x-acadex-saglayici") === "gemini" ? "gemini" : "groq";      /* MASTER V3 FIX-09: öneriyi kim yazdı (motorFetch Gemini yanıtını işaretler); arayüz "Groq önerisi" diye sabit yazıyordu */
     if (!res.ok) { durum = res.status === 429 ? "kota" : "hata"; if (res.status === 429) sdDurum.geriCekilme = o.simdi() + ID_GERI_MS; }
     else {
       let d: any = null; try { d = JSON.parse(metin); } catch { d = null; }
@@ -4338,7 +4557,7 @@ async function sohbetDuzenle(body: any, kimlik: string, o: IdOrtam): Promise<{ y
     }
   } catch (e) { durum = (e as any)?.name === "AbortError" ? "zaman" : "hata"; }
   finally { clearTimeout(zaman); }
-  return kayit({ yanit: Object.assign({ v: 1, durum, rid, model: ID_MODEL, ms: o.simdi() - t0, istek: 1, bayt, plan }, neden ? { neden } : {}), log: null }, n, np);
+  return kayit({ yanit: Object.assign({ v: 1, durum, rid, model: ID_MODEL, ms: o.simdi() - t0, istek: 1, bayt, plan }, neden ? { neden } : {}, durum === "tamam" && sg ? { saglayici: sg } : {}), log: null }, n, np);
 }
 
 Deno.serve(async (req) => {
@@ -4397,13 +4616,13 @@ Deno.serve(async (req) => {
     }
     if (action === "asetat_uret") {      /* #95-R2 §5: düşen tek plan öğesi, sınırlı sağlayıcı denemesi */
       if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi Acadia tamamlamasını kullanamaz; tam hesapla giriş yap." }, 403);
-      const r = await tekAsetat(body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12), acik: async () => true });
+      const r = await tekAsetat(body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12), acik: async () => true, depo: ekDepoSec(sb) });      /* MASTER V3 F4: bilet deposu kullanıcının kendi istemcisiyle */
       if (r.log) console.log(JSON.stringify(r.log));
       return J(r.yanit);
     }
     if (action === "toplu_onar") {      /* #84: İyileştirme Merkezi / otomatik onarım, tek sınırlı çağrı */
       if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi Acadia onarımını kullanamaz; tam hesapla giriş yap." }, 403);
-      const r = await topluOnar(body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12), acik: async () => true });
+      const r = await topluOnar(body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12), acik: async () => true, depo: ekDepoSec(sb) });
       if (r.log) console.log(JSON.stringify(r.log));
       return J(r.yanit);
     }
@@ -4619,7 +4838,7 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
       if (req.signal?.aborted) { if (!iptalYazildi) { iptalYazildi = true; console.warn(JSON.stringify({ ev: "istemci_iptal", ms: Date.now() - istekT0 })); } return 0; }
       return istekT0 + butceMs - Date.now(); };
     const faz: Record<string, number> = {}; let fazT = Date.now(); const fazBitir = (ad: string) => { const t = Date.now(); faz[ad] = (faz[ad] || 0) + (t - fazT); fazT = t; };
-    const cagri = { groq: 0, gemini: 0, tavily: 0, atlanan: [] as string[] }, motor = motorModu((k) => Deno.env.get(k)); let gmHata = 0;
+    const cagri = { groq: 0, gemini: 0, tavily: 0, atlanan: [] as string[] }, motor = motorModu((k) => Deno.env.get(k)); let gmHata = 0, gmTekrar = 0;      /* MASTER V3 FIX-02: gmTekrar = geçici hatadan sonra yapılan yeniden deneme sayısı (engine.cagri.tekrar, yalnız >0) */
     const ortam: PlanOrtam = { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => "",
       devreAcik: async () => { try { const { data } = await sb.from("site_settings").select("value").eq("key", "gemini_devre").maybeSingle(); return (Date.parse(String((data as any)?.value?.until || "")) || 0) > Date.now(); } catch { return false; } } };      /* #84: plan ve yazım aynı Gemini ortamı/devresi */
     /* yardımcı metin işi: Groq varsa önce o (hızlı, ayrı kota), yoksa/başarısızsa Gemini; süre yoksa çağrı yok. Groq yanıt biçimi korunur. */
@@ -4633,10 +4852,19 @@ Return ONLY JSON: {"overall":"","slides":[{"n":1,"good":"","tip":"","issue":""}]
         if (p === "groq" && gKey && groqYuk && gqGroq(sistem + user) + maxTok > GQ_TPM) { const k = groqYuk(); if (k) user = k; }
         if (p === "groq" && gKey && gqGroq(sistem + user) + maxTok > GQ_TPM) { cagri.atlanan.push(gorev + ":groq_boyut"); console.warn(JSON.stringify({ ev: "yardim", gorev, saglayici: "groq", atlandi: "boyut" })); continue; }
         if (p === "groq" && gKey) { cagri.groq++; const g = await groq(gKey, gModel, sistem, user, maxTok, z); if (g.ok) return g; console.warn(JSON.stringify({ ev: "yardim", gorev, saglayici: "groq", status: g.status })); }
-        if (p === "gemini" && gmKey && !aiGeride(Date.now()) && cagri.gemini < GM_KOSU_MAX && gmHata < 2) { cagri.gemini++;      /* #86: koşuda iki Gemini 5xx/zaman → kalan küçük işler Groq (canlı 04.12: flash-lite 503 ort. 1–6 sn) */ const gmm = /^gemini-/.test(gmModel) ? gmModel : aiModel("plan", (k) => Deno.env.get(k)).model;      /* #95-LIVE: Gemini uç noktasına yalnız gemini-* model (canlı: yazım Groq'a düşünce not görevi openai/gpt-oss-120b'yi Gemini'ye yolluyordu → http_404) */      /* #87: düşünme açık verilir (önce gmModel'de null → modelin varsayılanı medium; not genişletmesi MAX_TOKENS'ta kesiliyordu) */
-          const r = await gmCagir(ortam, gmKey, { model: gmm, dusun: gorev === "anlam" ? "low" : kisaDusun(gmm, (k) => Deno.env.get(k)) }, sistem, [{ text: user }], { maxTok: maxTok + 1200, zamanMs: z });
-          console.log(JSON.stringify(aiLog("gemini", gorev, r))); if (aiTamam(r)) return { ok: true, status: 200, data: { choices: [{ message: { content: r.metin } }] }, retry: null }; if (r.durum === "sunucu" || r.durum === "zaman") gmHata++;
-          if (gorev === "anlam" && r.durum === "tamam" && r.finish === "MAX_TOKENS") { const ks = aiKismiR(r.metin); if (ks) return { ok: true, status: 200, data: { choices: [{ message: { content: JSON.stringify(ks) } }] }, retry: null, kismi: ks.r.length } as any; } }
+        if (p === "gemini" && gmKey && !aiGeride(Date.now()) && cagri.gemini < GM_KOSU_MAX && gmHata < 2) {      /* #86: koşuda iki Gemini 5xx/zaman → kalan küçük işler Groq (canlı 04.12: flash-lite 503 ort. 1–6 sn) */ const gmm = /^gemini-/.test(gmModel) ? gmModel : aiModel("plan", (k) => Deno.env.get(k)).model;      /* #95-LIVE: Gemini uç noktasına yalnız gemini-* model (canlı: yazım Groq'a düşünce not görevi openai/gpt-oss-120b'yi Gemini'ye yolluyordu → http_404) */      /* #87: düşünme açık verilir (önce gmModel'de null → modelin varsayılanı medium; not genişletmesi MAX_TOKENS'ta kesiliyordu) */
+          /* MASTER V3 FIX-02: not/anlam yazım modeline KİLİTLENMEZ. Önce hızlı plan modeli (Flash-Lite; RPD 500); yazım modeli (gmm) yalnız geçici hatadan sonra ikinci denemedir.
+             Canlı Faz 4 RAG (15.12): yazım lite 503 yüzünden Flash ile yazıldı, not ve anlam da Flash'a kilitlendi ve 20/30 sn sınırında kesildi (AbortError): denetim yapılamadı.
+             Yavaş (lite olmayan) modele görev süresinin iki katı verilir (kalan bütçe içinde). Geçici hatada (gmGecici) bir kısa bekleme + bir yeniden deneme; zaman aşımı ve kalıcı hata denenmez. */
+          const plm = aiModel("plan", (k) => Deno.env.get(k)).model, gsira = [plm, gmm]; let gHataSay = false;      /* devre kesici (gmHata) GÖREV başına bir kez sayar: görev içi yeniden deneme kesicinin iki hakkını tek görevde tüketip sonraki anlam denetimini Gemini'siz bırakmasın (sunum-96-e2e P1/S6) */
+          for (let gi = 0; gi < 2; gi++) { cagri.gemini++;
+          const mdl = gsira[gi], zz = gi === 0 ? z : Math.min(/lite/.test(mdl) ? ustMs : ustMs * 2, kalan() - 6000);
+          const r = await gmCagir(ortam, gmKey, { model: mdl, dusun: gorev === "anlam" ? "low" : kisaDusun(mdl, (k) => Deno.env.get(k)) }, sistem, [{ text: user }], { maxTok: maxTok + 1200, zamanMs: zz });
+          console.log(JSON.stringify(aiLog("gemini", gorev, r))); if (aiTamam(r)) return { ok: true, status: 200, data: { choices: [{ message: { content: r.metin } }] }, retry: null }; if ((r.durum === "sunucu" || r.durum === "zaman") && !gHataSay) { gmHata++; gHataSay = true; }
+          if (gorev === "anlam" && r.durum === "tamam" && r.finish === "MAX_TOKENS") { const ks = aiKismiR(r.metin); if (ks) return { ok: true, status: 200, data: { choices: [{ message: { content: JSON.stringify(ks) } }] }, retry: null, kismi: ks.r.length } as any; }
+          if (gi > 0 || !gmGecici(r)) break; const bk = gmBekleme(r);
+          if (kalan() - 6000 - bk < 4000 || cagri.gemini >= GM_KOSU_MAX || gmHata >= 2) { cagri.atlanan.push(gorev + ":tekrar_yok"); break; }
+          gmTekrar++; console.warn(JSON.stringify({ ev: "yardim", gorev, saglayici: "gemini", tekrar: 1, bekle: bk, durum: r.durum })); await gmUyku(bk); } }
       }
       return { ok: false, status: 0, data: null as any, retry: null as string | null };
     };
@@ -4744,13 +4972,17 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
       const onTopic = (w: Wiki) => { const low = (w.title + " " + w.text).toLocaleLowerCase("tr"); return [topic, topicEn].filter(Boolean).some((t) => { const k = stems(t); return k.length > 0 && k.every((x) => low.includes(x)); }); };
       // 3) Birleştir: aynı adres bir kez, alan adı başına en çok 2, puana göre sırala.
       const seen = new Set<string>(); const perHost: Record<string, number> = {}; let untrusted = 0;
+      /* MASTER V3 FIX-07: kurumsal güven puanı (_tr) yalnız konuyla ilgili ve tuzak olmayan sayfaya; .gov/.edu adresi tek başına öne geçirmez. Geri çekilmiş yayın aday değildir. */
+      const konuK = [...stems(topic), ...stems(topicEn || "")];
       const web = tv.flat().filter((r: any) => r?.url && (r.content || r.raw_content) && !blocked(hostOf(r.url)))
         .map((r: any) => ({ ...r, _asp: aspHit(aspects, String(r.title || "") + " " + String(r.raw_content || r.content || "").slice(0, 12000)), _kn: knSirala(String(r.url), String(r.title || ""), String(r.raw_content || r.content || "")) }))
+        .filter((r: any) => r._kn !== "geri")
+        .map((r: any) => { const low = (String(r.title || "") + " " + String(r.raw_content || r.content || "").slice(0, 12000)).toLocaleLowerCase("tr"); const tr0 = trust(hostOf(r.url)), ok = r._kn !== "parazit" && (!konuK.length || konuK.some((k) => low.includes(k))); return { ...r, _tr: ok ? tr0 : 0, _trYok: ok ? 0 : tr0 }; })
         // alt başlıkları taşıyan kaynak öne geçer: kurumsal ama konuyu yanıtlamayan sayfa (yalnız veri) tek başına deste kurmasın
-        .sort((a: any, b: any) => (Number(b.score) || 0) + trust(hostOf(b.url)) + 0.12 * b._asp - (Number(a.score) || 0) - trust(hostOf(a.url)) - 0.12 * a._asp - KN_CEZA * ((b._kn ? 1 : 0) - (a._kn ? 1 : 0)))
+        .sort((a: any, b: any) => (Number(b.score) || 0) + trust(hostOf(b.url)) + 0.12 * b._asp - (Number(a.score) || 0) - trust(hostOf(a.url)) - 0.12 * a._asp - (b._trYok - a._trYok) - KN_CEZA * ((b._kn ? 1 : 0) - (a._kn ? 1 : 0)))      /* _trYok: tuzak/konu dışı kurumsal sayfanın güven puanı geri alınır (FIX-07) */
         .filter((r: any) => { const u0 = String(r.url).split("#")[0]; const h = hostOf(u0); if (seen.has(u0) || (perHost[h] || 0) >= 2 || /wikipedia\.org$/.test(h)) return false; seen.add(u0); perHost[h] = (perHost[h] || 0) + 1; return true; })
         // En az 3 kurumsal kaynak varsa ötekilerden en çok 2 alınır.
-        .filter((r: any, _i: number, all: any[]) => { if (trust(hostOf(r.url)) || r._asp >= 2 || all.filter((x) => trust(hostOf(x.url))).length < 3) return true; return ++untrusted <= 2; })
+        .filter((r: any, _i: number, all: any[]) => { if (r._tr || r._asp >= 2 || all.filter((x) => x._tr).length < 3) return true; return ++untrusted <= 2; })
         .filter((r: any, i: number, all: any[]) => !all.slice(0, i).some((x) => sameStory(String(x.raw_content || x.content), String(r.raw_content || r.content))));
       /* v1.0 P02-KS: KULLANICININ VERDİĞİ GİRDİLERİN kanıtı seçimde korunur. Gerçek Financial (13.12): kalemlerin dönen varlık olduğunu sıralayan kaynaklar
          (klipfolio, paddle, nova …) puan sırasında 15–20. düştü, `slice(0, 7)` kesti; kullanıcı kaynakların sözcüğünü yazsaydı ("prepaid expenses") 23 aday hesabı
@@ -4770,7 +5002,7 @@ If USER FOCUS is given, the queries and aspects follow that focus within the top
       web.splice(7);
       engine.web = web.length;
       srcs = web.map((r: any, i: number) => ({
-        id: i + 1, title: String(r.title || hostOf(r.url)).replace(/\s+[|–-]\s+[^|–-]{2,40}$/, "").slice(0, 200), url: r.url, site: hostOf(r.url), date: String(r.published_date || "") || findYear(String(r.raw_content || r.content || ""), r.url),
+        id: i + 1, title: baslikAdres(String(r.title || hostOf(r.url)), String(r.url)).replace(/\s+[|–-]\s+[^|–-]{2,40}$/, "").slice(0, 200), url: r.url, site: hostOf(r.url), date: String(r.published_date || "") || findYear(String(r.raw_content || r.content || ""), r.url),
         text: String(r.raw_content || r.content || "").slice(0, 20000), snippet: String(r.content || "").slice(0, 1400),
       }));
       for (const w of [...wTr, ...wEn].filter(onTopic)) { srcs.push({ id: srcs.length + 1, title: w.title, url: w.url, site: `${w.lang}.wikipedia.org`, date: w.date, text: w.text, snippet: w.text.slice(0, 1400) }); engine.wiki++; }
@@ -4792,9 +5024,9 @@ Rules:
 ${niyet.kitle ? `- AUDIENCE: ${niyet.kitle}. Fit vocabulary, depth, examples and tone to this audience (it overrides "Tone" and the ACADEMIC DEPTH defaults where they differ); it never changes facts or numbers.\n` : ""}${UR_YOGUN[niyet.yogunluk] ? `- DENSITY (overrides the bullet counts and lengths below): ${UR_YOGUN[niyet.yogunluk]}.\n` : ""}- ${story} Follow the arc only as far as the sources support it: merge or skip a stage rather than invent content for it. Slide titles should make this arc visible.
 - COVERAGE: before writing, plan the deck so that it tells the whole story, as far as the sources allow: (1) what it is and the context/background, (2) the key people, organisations or actors by name, (3) how it happened or how it works — the chronology or mechanism, (4) the key numbers, (5) the results, impact or legacy. A deck that is only a list of numbers is a failure: at most 2 slides may be "stat" or "chart". Draw on at least 3 different sources when that many are given.
 - ANSWER THE TOPIC AS PHRASED: if the topic asks how, or for ways, methods, strategies or solutions, most body slides present those ways one by one (what it is, evidence from the sources, limits) — background data about the problem takes at most two slides. If the sources do not cover such ways, do not fill the deck with background: say so in one spoken sentence in the notes of the critical slide (scope limit), never as a bullet.
-${ask || aspects.length ? `- The user message may give AUDIENCE EXPECTS and ASPECTS. They are the plan of the talk: the body is organised around the aspects, and each aspect the sources cover gets its own slide (or at least its own bullet) saying what it is, the evidence the sources give for it, and its limit or risk. They are NOT facts: say nothing about an aspect that the sources do not say, and leave out an aspect the sources do not cover (a requirement the user listed in the REQUIREMENT PLAN is the exception: one short visible bullet says the sources do not address it, see COVERAGE FIELD; other uncovered aspects are named only in the notes of the critical slide). Slides about background that the audience did not ask for (general data on the problem, what the government or central bank does when the topic asks what a person can do) take at most two slides.
+${ask || aspects.length ? `- The user message may give AUDIENCE EXPECTS and ASPECTS. They are the plan of the talk: the body is organised around the aspects, and each aspect the sources cover gets its own slide (or at least its own bullet) saying what it is, the evidence the sources give for it, and its limit or risk. They are NOT facts: say nothing about an aspect that the sources do not say, and leave out an aspect the sources do not cover (name the uncovered ones only in the notes of the critical slide). Slides about background that the audience did not ask for (general data on the problem, what the government or central bank does when the topic asks what a person can do) take at most two slides.
 ` : ""}- Never put a source name in parentheses inside a bullet ("(NPR)", "(TCMB)", "(Yılmaz et al., 2023)"; naming the reporting institution is fine), never start a bullet with "Kaynak", "Source(s)" or a website name and never write a domain name inside a bullet — sources are cited through "src" only. A year in front of a bullet is only for an event in that year, never the publication year of the source.
-${YZ_STIL[stilAmac] ? `- STYLE: ${YZ_STIL[stilAmac]}` : `- ACADEMIC DEPTH: this is a university seminar, not a fact sheet. As far as the sources allow, the deck contains (a) one slide that defines the key concepts and the scope, (b) at least one analysis slide that explains WHY — causes, mechanisms, drivers, (c) one comparison (kind "two" or "table") of periods, countries, methods or viewpoints, and (d) one critical slide: limitations, risks, open debates, or points where the sources disagree. That slide is about the subject itself (its costs, risks, disputed interpretations, unresolved questions); it never lists what the sources fail to provide ("data not provided in the sources") except for a listed requirement (COVERAGE FIELD); other scope limits are said once in its notes. The conclusion states implications ("what follows from this"), not a recap of numbers.`}
+${YZ_STIL[stilAmac] ? `- STYLE: ${YZ_STIL[stilAmac]}` : `- ACADEMIC DEPTH: this is a university seminar, not a fact sheet. As far as the sources allow, the deck contains (a) one slide that defines the key concepts and the scope, (b) at least one analysis slide that explains WHY — causes, mechanisms, drivers, (c) one comparison (kind "two" or "table") of periods, countries, methods or viewpoints, and (d) one critical slide: limitations, risks, open debates, or points where the sources disagree. That slide is about the subject itself (its costs, risks, disputed interpretations, unresolved questions); it never lists what the sources fail to provide ("data not provided in the sources"); a scope limit is said once in its notes. The conclusion states implications ("what follows from this"), not a recap of numbers.`}
 - A bullet is an analytical statement, not a label: 12-22 words (max 150 characters; shorter on cards/icons/bento/process designs, see DESIGN) that give a claim together with its cause, mechanism, comparison or consequence, written as a full sentence. Never write a bare number with a two-word label as a bullet ("%5,7 güneş" is a failure). On analysis, concept and critical slides start each bullet with a 2-4 word key term and a colon ("Şebeke esnekliği: ...").
 - Every "list" slide has 3-4 bullets; never write a slide with a single bullet. "stat" = 1-4 numbers written exactly as the source ("20 398 MW", "%17,5"); leave a missing value out, never "%?"/"TBD". Density follows the role: explanation and analysis slides carry 3-4 full bullets, while "quote", "stat" and "chart" slides stay short on purpose. One bullet is one idea: a point that needs two sentences becomes two bullets.
 - For "quote", "time" and "two" slides the content goes in "bullets" (quote: bullets[0] is the sentence).
@@ -4853,6 +5085,9 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
        gelirse büyük model 9 binle bir kez daha denenir, küçük modele ondan sonra
        inilir. */
     let uretimPlani: any = null;      /* v1.0 B/D: yazım öncesi gereksinim planı */
+    /* MASTER V3 FIX-02 (sunum-benchmark-onarim 1.1/1.3/M2/R2 kökü): v1.0 klasik sözleşme "listelenen gereksinim istisnası"nı ortak `sys`'e yazmıştı; `sys` Groq yazımıyla ortaktır
+       ve Groq istemi token-nötr olmalıdır (#83/#88: sabit istem 8000 TPM'nin ~%80'i). +218 harf ikinci (küçültülmüş) yazımı 7200 sınırında sığmaz yaptı (too_large) ve 8000'de
+       tutulan kaynak 5 → 4'e indi. İstisna yalnız planın olduğu Gemini isteğindeki COVERAGE FIELD satırındadır (orada zaten görünür madde kuralı var). */
     /* v1.0 D: plan yazım istemine KISA bir satır olarak girer (yalnız Gemini klasik yolu; ≥2 bileşen): her gereksinimin kimliği, istenen boyutları ve modelin GÖRDÜĞÜ kaynak adayları. Kaynağı olmayan gereksinim silinmez, uydurulmaz: model kaynak yetersizliğini notta söyler. */
     /* v1.0 KLASİK SÖZLEŞME (15.12.2026): kapasite tek hesap. Kullanıcının metinde yazdığı sayfa sayısı (istenen), ürün tavanı (15), yazıma giden içerik asetatı (nc) ve sabit asetatlar (n − nc) aynı kayıtta;
        istenen ürün tavanını ya da seçili sayıyı aşıyorsa çatışma AÇIKÇA bildirilir (engine.sayi.kapasite → istemci uyarısı), kullanıcının sayısı sessizce değiştirilmez ya da karşılanmış sayılmaz. Asetat başına sabit boyut sayısı varsayımı YOK. */
@@ -4862,7 +5097,7 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
     const planMetni = (tutulan: number[]): string => { const G0 = uretimPlani && uretimPlani.gereksinim; if (!Array.isArray(G0) || G0.length < 2) return ""; const gor = new Set(tutulan || []); kapasite.bilesen = G0.length;
       const satir = "\nREQUIREMENT PLAN (title or name each requirement by its quoted name in the deck language; cover every requirement and each of its numbered dimensions from the listed sources only; requirements may share a slide, none is dropped): " + G0.slice(0, 14).map((g: any) => { const k = (g.kaynak?.guclu || []).filter((i: number) => gor.has(i)).slice(0, 4), d = (g.calisma ? ["how_it_works"] : []).concat(g.boyut || []).map((x: any) => String(x).slice(0, 60)); return g.rid + " \"" + String(g.ad || "").slice(0, 40) + "\" " + (d.length ? d.map((x: string, i: number) => (i + 1) + " " + x).join("; ") : "-") + " " + (k.length ? "[" + k.join(",") + "]" : "[no source]"); }).join(" | ") + ((uretimPlani.yasak || []).length ? " | USER PROHIBITIONS (write none of this, even as a bullet): " + uretimPlani.yasak.map((y: any) => y.metin + (y.bilesen.length ? " (" + y.bilesen.join(", ") + ")" : "")).join("; ") : "") + (uretimPlani.kesik ? " (+" + uretimPlani.kesik + " more requested, not listed: technical limit)" : "") + "\n";
       const kap = kapasite.cakisma ? "CAPACITY: the user text names " + kapasite.istenen + " slides but this deck has exactly " + kapasite.icerik + " content slides (limit " + kapasite.tavan + " in total): write exactly " + kapasite.icerik + ", cover required requirements first, group related ones, never drop one. " : "";
-      return satir + kap + "COVERAGE FIELD: each slide object may add \"cov\":[{\"id\":\"g:xyz.2\",\"st\":\"full|part|none\",\"at\":\"b1|stat|table|chart|diagram\",\"src\":[1]}] before \"src\": one entry per requirement id (or id.n numbered dimension) that slide answers, at = the visible element answering it (bullets counted from b1), src = the source numbers behind that statement. part = only partly covered; none = the listed sources do not cover it: then ONE short visible bullet says so (\"The provided sources do not directly address X.\"), no number, no general knowledge, never only in the notes. cov is your own claim; the app checks it.\n"; };
+      return satir + kap + "COVERAGE FIELD: each slide object may add \"cov\":[{\"id\":\"g:xyz.2\",\"st\":\"full|part|none\",\"at\":\"b1|stat|table|chart|diagram\",\"src\":[1]}] before \"src\": one entry per requirement id (or id.n numbered dimension) that slide answers, at = the visible element answering it (bullets counted from b1), src = the source numbers behind that statement. part = only partly covered; none = the listed sources do not cover it: then ONE short visible bullet says so (\"The provided sources do not directly address X.\"), no number, no general knowledge, never only in the notes (this overrides the rules that keep uncovered aspects and missing data in the notes). cov is your own claim; the app checks it.\n"; };
     let hesapOn = ""; if (!docText && !b96Acik((k) => Deno.env.get(k))) { try { const hb = B96.hazirla(topic, niyet.talimat || "", lang, n, nc, srcs, "", modelReq); hesapOn = B96.onHesap(hb.G, hb.H, srcs); try { uretimPlani = B96.gerekPlan(hb.G, hb.H); kapasite.bilesen = ((uretimPlani && uretimPlani.gereksinim) || []).length; } catch { uretimPlani = null; } } catch { hesapOn = ""; } }      /* P02-KAPANIS A */
     const bas = `TOPIC: ${topic}${plan}\n\nSOURCES:\n`;      /* hesapOn kaynak bütçesine SAYILMAZ (kaynak/sorgu bütçesi büyümez); yalnız Gemini klasik yazım metninin sonuna eklenir */
     let blok = gqBlok(sys, bas);      /* #72: çağrıdan önce girdi bütçesi; istem uzunsa kaynak bloğu kısalır, model değişmez */
@@ -4905,6 +5140,10 @@ Return ONLY JSON: {"title":"short deck title","cover_image":{"q":"","entity":""}
             const o2 = r.durum === "tamam" ? jsonCoz(r.metin) : null;
             if (yazimTamam(o2, nc)) { out = o2; Object.assign(yzIz, { saglayici: "gemini", model: r.model, surum: r.surum, ms: r.ms, tok: { gir: r.tok.gir, cik: r.tok.cik, dusun: r.tok.dusun } }); }
             else yzIz.neden = r.durum === "tamam" ? (r.finish === "MAX_TOKENS" ? "gemini_kesik" : o2 ? "gemini_eksik" : "gemini_okunamadi") : "gemini_" + r.durum;
+            /* MASTER V3 FIX-02: bütün denemeler GEÇİCİ sunucu hatasıysa (5xx; zaman aşımı değil) bütçe yetiyorsa BİR kısa bekleme + birincil modelle BİR yeniden deneme.
+               Canlı Faz 4 tip/finans/RAG: lite 503 → flash 503 (2–11 sn) → yazım düştü; kullanıcı "tekrar dene" deyince aynı istek 200. Döngü yok (yzIz.tekrar en çok 1). */
+            if (!out && mi === modeller.length - 1 && !yzIz.tekrar && gmGecici(r) && yzIz.deneme.length && yzIz.deneme.every((d: any) => d.durum === "sunucu")) { const bk = gmBekleme(r);
+              if (kalan() - YZ_SON_PAY - bk >= 30000) { yzIz.tekrar = 1; modeller.push(modeller[0]); console.warn(JSON.stringify({ ev: "yazim", saglayici: "gemini", tekrar: 1, bekle: bk })); await gmUyku(bk); } }
           }
         } else yzIz.neden = "gemini_kaynak_yok";
       }
@@ -5610,7 +5849,11 @@ Return ONLY JSON: {"r":[{"k":"","v":"ok|mislabel|contradicted|unsupported","fix"
     if (belgeIz) { kapi.belge = belgeIz.tur; (engine as any).belge = belgeIz; }      /* #96-P0: "ozet" = özgün belge metni yok, denetim özet kartına göre (tam belge denetimi sayılmaz) */
     if (b96Hata) { kapi.bplusHata = b96Hata; }      /* #96-P0: B+ hazırlık/işlem hatası → istemci REQUIRED_DATA_MISSING (yayına hazır değil) */      /* #96-R5: desteklenmedi / çelişkili / denetlenemedi ayrı sayılır */
     const gerekKarar: Map<string, string> = (meaning as any)._gk || new Map(); delete (meaning as any)._gk;
-    let gerekEks: string[] | null = null; if (b96 && b96S) { try { gerekEks = B96.gerekEksik(b96.G, slides, (tur: string, metin: string) => gerekKarar.get(tur + "|" + metin), srcs); } catch (e) { gerekEks = null; console.warn(JSON.stringify({ ev: "gerek_hata", m: String((e as any)?.message || e).slice(0, 120) })); } }      /* #ZD: sessiz düşme yok (yalnız hata türü) */      /* #96-K3: _hv silinmeden önce */
+    let gerekEks: string[] | null = null, gerekGevsek: string[] | null = null; if (b96 && b96S) { try { gerekEks = B96.gerekEksik(b96.G, slides, (tur: string, metin: string) => gerekKarar.get(tur + "|" + metin), srcs);
+        /* MASTER V3 FIX-01 (gerçek Faz 4 tarih/RAG: anlam çağrısı 503/zaman aşımı → var olan zaman çizelgesi ve Patrona asetatı "bos"): denetim TAMAMLANMADIYSA kararı
+           olmayan satır engel değildir. İkinci sayım kararsız satırı "ok" sayar; yalnız bu yüzden eksik görünen bileşen "dogrulanmadi" olur (var, henüz doğrulanamadı):
+           eksik bölüm değil, karşılandı da değil; telafi asetatı açılmaz. Denetim koştuysa ("tamam"/"sorunlu") kural aynen (desteksiz/eksik). */
+        if (!/^(?:tamam|sorunlu)$/.test(String(kapi.denetim || ""))) { gerekGevsek = B96.gerekEksik(b96.G, slides, (tur: string, metin: string) => { const v = gerekKarar.get(tur + "|" + metin); return v == null ? "ok" : v; }, srcs); const gv = (gerekEks as any).govdeli || []; gerekGevsek = (gerekGevsek as string[]).filter((x) => !gv.includes(x)); } } catch (e) { gerekEks = null; console.warn(JSON.stringify({ ev: "gerek_hata", m: String((e as any)?.message || e).slice(0, 120) })); } }      /* #ZD: sessiz düşme yok (yalnız hata türü) */      /* #96-K3: _hv silinmeden önce */
     slides.forEach((s: any) => { delete s._mv; delete s._hv; delete s._tn; delete s._uyg; });
     (engine as any).kapi = kapi;
     /* v1 CIC §6: açık kullanıcı yasakları (hangi yolda olursa olsun) kapıya yazılır; teslimde çiğnenen yasak ayrıca listelenir (yalnız bulgu, metne dokunulmaz) */
@@ -5637,7 +5880,8 @@ Return ONLY JSON: {"r":[{"k":"","v":"ok|mislabel|contradicted|unsupported","fix"
        düşen plan öğelerine (neden "bos": mevcut tek asetat telafisi ve "Taslak eksik" iletisi; izinli ek çağrı hakkı aynı, EK_HAK) yazılır. Kaynağı olan eksik
        için kanıt haritasının birebir kaynak cümleleri parça olarak döner (telafi yalnız bu parçalara dayanabilir); kaynağı olmayan eksik telafi edilemez. */
     if (b96 && b96S && gerekEks) { try { const eks: string[] = gerekEks, buyuk = (x: string) => x.charAt(0).toLocaleUpperCase(lang === "tr" ? "tr" : "en") + x.slice(1);
-        (engine as any).kapi.gerekIstenen = (b96.G.bilesen || []).length + (b96.G.bilesenKesik || 0); if (b96.G.bilesenKesik) (engine as any).kapi.gerekKesik = b96.G.bilesenKesik; if (!b96.G.modelReq && (b96.G.bilesen || []).length >= 2) (engine as any).kapi.gerekModelsiz = 1;      /* v1.0 akademik: model destekli `req` çıktısı yok (hizmet/kapı/ayrıştırma): yalnız kural çıkarımı; istemci son QA kapsamında "tam çıkarım" demez */      /* v1.0: teknik sınırı aşan zorunlu bileşen sayısı: eksiksiz kapsam iddiası yok */ (engine as any).kapi.gerekEksik = eks.length;
+        const dogr: string[] = gerekGevsek ? eks.filter((a) => !(gerekGevsek as string[]).includes(a)) : []; if (dogr.length) (engine as any).kapi.gerekDogrulanmadi = dogr.length;      /* MASTER V3 FIX-01 */
+        (engine as any).kapi.gerekIstenen = (b96.G.bilesen || []).length + (b96.G.bilesenKesik || 0); if (b96.G.bilesenKesik) (engine as any).kapi.gerekKesik = b96.G.bilesenKesik; if (!b96.G.modelReq && (b96.G.bilesen || []).length >= 2) (engine as any).kapi.gerekModelsiz = 1;      /* v1.0 akademik: model destekli `req` çıktısı yok (hizmet/kapı/ayrıştırma): yalnız kural çıkarımı; istemci son QA kapsamında "tam çıkarım" demez */      /* v1.0: teknik sınırı aşan zorunlu bileşen sayısı: eksiksiz kapsam iddiası yok */ (engine as any).kapi.gerekEksik = eks.length - dogr.length;
         /* #96-K3: neden "desteksiz" = bileşenin asetatı var, içeriği kaynakla doğrulanmadı (yeni asetat telafisi uygulanmaz); kaynak 0 = kanıt haritasında bileşen
            hakkında bilgi veren hiçbir kaynak cümlesi yok (kaynaklar yalnız adını anıyor): o bileşen bu kaynaklarla telafi de edilemez */
         const basli: string[] = (gerekEks as any).baslikli || [], bildir: string[] = (gerekEks as any).bildirim || [];      /* v1.0 klasik sözleşme: görünür "kaynaklar vermiyor" bildirimi taşıyan bileşenler */
@@ -5646,8 +5890,9 @@ Return ONLY JSON: {"r":[{"k":"","v":"ok|mislabel|contradicted|unsupported","fix"
         const ridM = B96.ridler((b96.G.bilesen || []).map((b: any) => b.ad)), ridOf = (ad: string) => { const i = (b96.G.bilesen || []).findIndex((b: any) => b.ad === ad); return i >= 0 ? ridM[i] : B96.ridler([ad])[0]; }, bmap: Map<string, string[]> = (gerekEks as any).boyut || new Map();      /* v1.0: çakışmasız kimlik (yazım öncesi plan ile aynı işlev) */
         const dilFark = (b: any) => !b.alias && B96.istekDil(b96.G) !== lang;      /* istek ve deste dili farklı, deste dilindeki karşılık bilinmiyor: adın destede olmaması bölüm yokluğunu KANITLAMAZ (yalnız doğrulanamadı) */
         const planId = new Map<string, any>(((uretimPlani || (b96 ? B96.gerekPlan(b96.G, b96.H) : null))?.gereksinim || []).map((x: any) => [x.rid, x])); (engine as any).gerekPlan = uretimPlani || (b96 ? B96.gerekPlan(b96.G, b96.H) : null);
-        (engine as any).kapi.gereksinim = (b96.G.bilesen || []).slice(0, 24).map((b: any) => ({ rid: ridOf(String(b.ad)), ad: String(b.ad).slice(0, 60), ...(() => { const pl = planId.get(ridOf(String(b.ad))), kk: string[] = B96.kokler(String(b.ad)), at = slides.findIndex((sl: any) => kk.length && kk.every((k: string) => B96.kokler(String(sl.title || "")).some((w: string) => w.startsWith(k)))); return { ifade: pl ? pl.ifade : "", kaynak: pl ? pl.kaynak : undefined, asetat: at >= 0 ? at + 1 : null, asetatDayanak: at >= 0 ? "baslik" : undefined }; })(), boyut: ((b96.G.boyutBilesen || {})[b.ad] || []).slice(0, 6), durum: eks.includes(b.ad) ? (bildir.includes(b.ad) ? (((planId.get(ridOf(String(b.ad))) || {}).kaynak?.guclu || []).length || ((planId.get(ridOf(String(b.ad))) || {}).kaynak?.zayif || []).length ? "bildirim_desteksiz" : "kaynak_yok_bildirildi") : basli.includes(b.ad) ? "desteksiz" : (dilFark(b) ? "dil" : "eksik")) : "karsilandi", eksikBoyut: (bmap.get(b.ad) || []).slice(0, 6) }));
+        (engine as any).kapi.gereksinim = (b96.G.bilesen || []).slice(0, 24).map((b: any) => ({ rid: ridOf(String(b.ad)), ad: String(b.ad).slice(0, 60), ...(() => { const pl = planId.get(ridOf(String(b.ad))), kk: string[] = B96.kokler(String(b.ad)), at = slides.findIndex((sl: any) => kk.length && kk.every((k: string) => B96.kokler(String(sl.title || "")).some((w: string) => w.startsWith(k)))); return { ifade: pl ? pl.ifade : "", kaynak: pl ? pl.kaynak : undefined, asetat: at >= 0 ? at + 1 : null, asetatDayanak: at >= 0 ? "baslik" : undefined }; })(), boyut: ((b96.G.boyutBilesen || {})[b.ad] || []).slice(0, 6), ...((b.bicim || []).length ? { bicim: b.bicim.slice(0, 4) } : {}), durum: dogr.includes(b.ad) ? "dogrulanmadi" : eks.includes(b.ad) ? (bildir.includes(b.ad) ? (((planId.get(ridOf(String(b.ad))) || {}).kaynak?.guclu || []).length || ((planId.get(ridOf(String(b.ad))) || {}).kaynak?.zayif || []).length ? "bildirim_desteksiz" : "kaynak_yok_bildirildi") : basli.includes(b.ad) ? "desteksiz" : (dilFark(b) ? "dil" : "eksik")) : "karsilandi", eksikBoyut: (bmap.get(b.ad) || []).slice(0, 6) }));
         eks.forEach((ad, i) => { const h = (b96.H.harita || []).find((x: any) => x.ad === ad); if (sayiIz.dusen.length < 8) sayiIz.dusen.push({ id: null, rid: ridOf(ad), baslik: buyuk(ad).slice(0, 120), amac: null, neden: basli.includes(ad) ? "desteksiz" : ((b96.G.bilesen || []).some((b: any) => b.ad === ad && dilFark(b)) ? "dil" : "bos"), gerek: 1, ifade: String((planId.get(ridOf(ad)) || {}).ifade || "").slice(0, 300), ...(kapasite.bilesen > kapasite.icerik ? { kapasite: 1 } : {}), ...(((b96.G.bilesen || []).find((b: any) => b.ad === ad) || {}).alias ? { alias: String((b96.G.bilesen.find((b: any) => b.ad === ad)).alias).slice(0, 48) } : {}), ...(B96.gerekNitelik(b96.G) ? { cok: 1 } : {}), ...(h && !h.guclu.length ? { kaynak: 0 } : {}), ...(h && !h.guclu.length && (h.zayif || []).length ? { zayif: 1 } : {}), ...(bildir.includes(ad) ? { bildirim: 1 } : {}), ...(((gerekEks as any).boyut || new Map()).has(ad) ? { boyut: ((gerekEks as any).boyut as Map<string, string[]>).get(ad) } : {}) });      });      /* #96-K3: cok = istenen nitelik var, bileşen için iki içerik birimi aranır (istemci aynı) */
+        sayiIz.dusen.forEach((o: any) => { if (o && o.gerek && dogr.some((ad) => ridOf(ad) === o.rid)) o.neden = "dogrulanmadi"; });      /* MASTER V3 FIX-01: D durumu (denetim tamamlanmadı, kararsız satır engel sayılmayınca bileşen var) */
         let top = sources.reduce((t: number, x: any) => t + (x.parca || []).length, 0);
         eks.forEach((ad) => { const h = (b96.H.harita || []).find((x: any) => x.ad === ad); (h ? h.cumle : []).forEach((c: any) => { const k: any = sources.find((x: any) => x.id === c.id), metin = String(c.c || "").trim(); if (!k || metin.length < 40 || metin.length > 300 || /\.{4,}|…{2,}/.test(metin) || top >= PARCA_TOPLAM || (k.parca || []).length >= PARCA_KAYNAK + 2 || (k.parca || []).some((p: any) => p.metin === metin)) return; (k.parca = k.parca || []).push({ metin, yer: null, tur: "gerek" }); top++; }); });
       } catch (e) { /* kapsam denetimi düşerse kapı eski hâliyle kalır */ console.warn(JSON.stringify({ ev: "gerek_blok_hata", m: String((e as any)?.message || e).slice(0, 120) })); } }
@@ -5665,9 +5910,9 @@ Return ONLY JSON: {"r":[{"k":"","v":"ok|mislabel|contradicted|unsupported","fix"
     if (cicNesne.length || cicKay.length) (engine as any).cic = { surum: 1, nesne: cicNesne, ...(cicHesap ? { hesap: cicHesap } : {}), ...(cicKay.length ? { kaynak: cicKay, belge: { parca: belgeParag.length, sayfali: belgeSayfa.filter(Boolean).length, ...(belgeSayfaYok ? { sayfaAlaniYok: 1 } : {}) } } : {}) };
     engine.sayi = { istenen: nc, uretilen: slides.length, ...(covK.beyan ? { cov: covK } : {}), ...(kapasite.cakisma || kapasite.bilesen > kapasite.icerik ? { kapasite } : {}), ...sayiIz }; fazBitir("son");
     /* #95-R4 B02-A: biletin üretim kaydı (düşen plan öğeleri + sunucunun döndürdüğü parçalar; belge yolunda belge parçaları) */
-    const ekK = { dusen: sayiIz.dusen.filter((x: any) => x.neden === "bos"), parca: (docText ? (kp.parca.get(1) || []).map((p: any) => ({ kid: 1, baslik: String((srcs[0] && srcs[0].title) || ""), metin: p.metin }))
+    const ekK = { dusen: sayiIz.dusen.filter((x: any) => x.neden === "bos"), uret: slides.filter((x: any) => x && x.plan && x.plan.id).map((x: any) => ({ id: x.plan.id, baslik: x.title, amac: x.plan.amac || null })), parca: (docText ? (kp.parca.get(1) || []).map((p: any) => ({ kid: 1, baslik: String((srcs[0] && srcs[0].title) || ""), metin: p.metin }))
       : sources.flatMap((s: any) => (s.parca || []).map((p: any) => ({ kid: s.id, baslik: String(s.title || ""), metin: p.metin })))) };
-    Object.assign(engine as any, { ek: await ekBilet(gizli, u.user.id, Date.now(), ekK).catch(() => null), kayip, hedefli, surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor, zaman: { ...faz, toplam: Date.now() - istekT0, butce: butceMs }, cagri, anlam: { saglayici: (meaning as any).atlandi ? null : genisBaglam ? "gemini" : gKey ? "groq" : "gemini", ...meaning } });      /* #85: ölçüm (yalnız sayı) */      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
+    Object.assign(engine as any, { ek: await ekBilet(gizli, u.user.id, Date.now(), ekK, ekDepoSec(sb)).catch(() => null), kayip, hedefli, surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor, zaman: { ...faz, toplam: Date.now() - istekT0, butce: butceMs }, cagri: gmTekrar ? { ...cagri, tekrar: gmTekrar } : cagri, anlam: { saglayici: (meaning as any).atlandi ? null : genisBaglam ? "gemini" : gKey ? "groq" : "gemini", ...meaning } });      /* #85: ölçüm (yalnız sayı) */      /* #73: istenen/üretilen içerik asetatı (yalnız sayı; ek çağrı yok) */
     return J({ title: String(out.title || topic).trim(), cover_image: imgOf(out.cover_image), slides, sources: docText ? [] : sources, belge: docText ? { parca: kp.parca.get(1) || [], bolum: belgeBol.talep, ...(belgeKunye ? { kunye: belgeKunye } : {}) } : undefined, check: { checked, unverified, meaning }, engine: { ...engine, focus } });
   } catch (e) {
     console.error("sunum-research", String((e as Error)?.name || "hata").slice(0, 40));      /* #56: istisna metni/yığını (adres, içerik) günlüğe ve yanıta girmez */

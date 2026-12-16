@@ -248,7 +248,8 @@ test('P15 Gölge dokunmazlığı (kaynak): dirty/save/push/görüntü/DOM/bildir
 test('P16 Phase 1 seçici dilimi değişmedi; gölge kodu seçici/sığdırma dilimlerinin dışında', () => {
   const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map'));
   assert.ok(!/golge|planKayit|PLAN_/.test(vs), 'seçici diliminde gölge kodu');
-  assert.equal(ink.split('fitSlide(').length - 1, 5, 'yeni fitSlide çağrısı eklendi');
+  const pE = 'yaziFit(y); fitSlide(y);      /* v1.0 Paket E'; assert.equal(ink.split(pE).length, 2, 'belgeli Paket E çağrısı tek');      /* MASTER V3 F2-D05: v1.0 Paket E çağrısı (CLAUDE.md) ayrı sayılır; kunye-boyu/pptx-tutarlilik A3 ile aynı yöntem */
+  assert.equal(ink.split(pE).join('').split('fitSlide(').length - 1, 5, 'yeni fitSlide çağrısı eklendi');
   assert.ok(!/fitSlide|yaziFit|newSlide|DZ\.sec|vSec\(/.test(GOLGE), 'gölge kodu seçici/sığdırma çağırıyor');
 });
 

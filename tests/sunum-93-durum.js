@@ -39,7 +39,7 @@ const vm = require('vm');
 const { makeRunner, readSource } = require('./_ts-extract.js');
 const { test, summary } = makeRunner();
 
-const ink = readSource('js/acadex-ink.js');
+const ink = readSource('js/acadex-ink.js').replace('var UY_CIZ = false;', 'var UY_CIZ = true;');      /* MASTER V3 F1-02: üretimde işaret çizilmez; K5-4 işaret KARAR mantığını sınar */
 const EN = readSource('js/i18n-en.js');
 const I18N = readSource('js/acadex-i18n.js');
 const SRV_K = readSource('supabase/functions/sunum-research/index.ts');

@@ -241,7 +241,7 @@ test('S1 yazım sözleşmesi Gemini bloğunda: hesap vaadi → görünür formü
     'put each [n] on the bullet it supports', 'Adjacent slides have different teaching purposes', 'no reviewer or quality-control vocabulary'].forEach((k) => assert.ok(yz.includes(k), 'sözleşmede yok: ' + k));
   /* Groq yedeği (kısa istem): TEK sıkıştırılmış öğretim biçimi cümlesi; boyut sınırlarını 84-motor S2b, yayin-kapisi F0/F0b ve benchmark-onarim 1.3 sınar */
   const kisa = satir(SRV, '- COMPACT MODE: '); assert.equal(kisa.split('a title promising a calculation shows the formula "Name = (numerator) ÷ (denominator)"; false positive and false negative defined together → 2x2 "table";').length, 2, 'kısa istemde tek cümle');
-  const dis = SRV.replace(yz, '').replace(kisa, ''); assert.ok(!/promis(?:es|ing) a calculation|2x2/.test(dis), 'ortak istem (sys) değişmedi: Groq tam istemi token-nötr');
+  const dis = SRV.replace(yz, '').replace(kisa, ''); assert.ok(!/promis(?:es|ing) a calculation|\b2x2\b/.test(dis), 'ortak istem (sys) değişmedi: Groq tam istemi token-nötr');      /* MASTER V3 F2-D05: kod tanımlayıcısı "tablo2x2" (görsel istek türü) istem metni değil; sözcük sınırı */
 });
 test('S2 bağlantılar: önleyici geçiş spPlanla → ritimKur sırasından sonra; basımda formül şeridi görünür içerik yerleşiminden sonra, sığdırmadan önce; Acadia önce tamamlar, daraltma yedek; yeni yazıların EN karşılığı var', () => {
   const ss = cut(ink, '        strips = o; help.hidden = false;', "        if (fx.lang > 0)");

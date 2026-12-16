@@ -147,6 +147,8 @@ if (!CHROME) {
     const P12 = ['supabase/migrations/20261128_sunum_marka_kiti.sql', 'supabase/migrations/20261128b_sunum_inceleme.sql'];
     /* #94-R1 §3 (08.12.2026): review_open not gizliliği göçü + geri dönüşü kalıcı istendi; hazırlanır, çalıştırılmaz (sınama sunum-94r1-gizlilik). Öteki migration/RPC yine yasak */
     P12.push('supabase/migrations/20261210_review_open_not_gizliligi.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_geri.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_yeniden_ac.sql');
+    /* MASTER V3 F4 (15.12.2026): ürün sahibinin onayladığı (seçenek a) kalıcı ek bilet deposu; hazırlanır, çalıştırılmaz (sınama sunum-v3-faz4). Öteki migration/RPC yine yasak */
+    P12.push('supabase/migrations/20261215_sunum_ek_bilet.sql');
     assert.deepEqual(degisen.filter((f) => f !== 'supabase/functions/sunum-research/index.ts' && f !== 'supabase/functions/acadia-presentation-director/index.ts' && !P12.includes(f)), [], 'supabase/ altında izinsiz değişiklik (migration, RPC ya da başka fonksiyon)');
   });
   summary();

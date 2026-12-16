@@ -130,6 +130,25 @@ test('N2 (§4 G12) yanlış sonraki asetat: sıradaki kaynakça → geçiş cüm
   assert.deepEqual(nt([son('Key message: investment\nNext: Kaynakça'), REF], 'en'), [], 'EN koç notu');
   assert.match(INK, /EN \? ' Link to the next slide in one sentence\.' : ' Bir cümleyle sıradaki slayta bağla\.'/, 'EN destede yönerge İngilizce');
 });
+test('N2b (MASTER V3 F4 RAG canlı) cümle içindeki konum anlamlı "sırada" geçiş değildir: MRR notu temiz; cümle başındaki "Sırada …"/"Şimdi sırada …" yine geçiş; eski düzenli ifade gerçek notu bozar (mutasyon)', () => {
+  const OLC = ntS('Getirme ve Üretim Kalite Değerlendirme Ölçütleri', 'Recall@k: ilgili belgelerin ilk k sonuçta bulunma oranı\nMRR: ilk ilgili belgenin sırasının tersi\nFaithfulness: yanıtın bağlama sadakati [2, 5, 7]',
+    'RAG sistemlerinin başarısı hem getirme hem de üretim aşamalarında ayrı ölçütlerle değerlendirilir. Recall@k ilgili belgelerin kaçının çekildiğini ölçerken, Ortalama Karşılıklı Sıra yani MRR doğru bilginin kaçıncı sırada geldiğini inceler. Sadakat yani faithfulness metriği ise üretilen metnin getirilen bağlama ne kadar bağlı kaldığını doğrular. Şimdi geleneksel RAG ile gelişmiş Self-RAG yaklaşımlarını karşılaştıralım.');
+  const SELF = ntS('Geleneksel RAG ve Self-RAG Mimarileri', 'Sabit getirme\nİsteğe bağlı getirme [7]', 'n');
+  assert.deepEqual(nt([OLC, SELF]), [], 'gerçek RAG notu (6. asetat): bilgi cümlesi geçiş sayılmaz');
+  assert.deepEqual(nt([ntS('Sıralama', 'Türkiye kurulu güçte ilk sırada [1]', 'Türkiye bu sıralamada ilk sırada yer alıyor ve maliyet verileri düşüyor.'), ntS('Kurulu güç', 'Kurulu güç 19,8 GW [1]', 'n')]), [], 'cümle içi "ilk sırada"');
+  const KG = ntS('Kurulu güç', 'Kurulu güç 19,8 GW [1]', 'n');
+  let b = nt([ntS('Sonuç', 'Güneş yatırımları [2]', 'Yatırımlar artıyor. Sırada maliyet verilerini inceleyeceğiz.'), KG]); assert.equal(b.length, 1, 'cümle başı "Sırada …" yine geçiş'); assert.equal(b[0].fix.yeni, 'Sıradaki slaytta “Kurulu güç” ele alınıyor.');
+  b = nt([ntS('Sonuç', 'Güneş yatırımları [2]', 'Yatırımlar artıyor. Şimdi sırada maliyet verilerini inceleyeceğiz.'), KG]); assert.equal(b.length, 1, '"Şimdi sırada …" yine geçiş');
+  const ESKI = "|(?:^|[^\\p{L}])(?:sırada(?:ki)?|next,?\\s+we|we\\s+will\\s+(?:now\\s+)?(?:turn|move|look))(?!\\p{L})/iu;";
+  const YENI = INK.match(/\|\^\\s\*\(\?:\(\?:şimdi\|artık\|ve\|now\)\\s\+\)\?sırada\(\?:ki\)\?\(\?!\\p\{L\}\)\|\(\?:\^\|\[\^\\p\{L\}\]\)\(\?:next,\?\\s\+we\|we\\s\+will\\s\+\(\?:now\\s\+\)\?\(\?:turn\|move\|look\)\)\(\?!\\p\{L\}\)\/iu;/);
+  assert.ok(YENI, 'yeni dal kaynakta');
+  /* MASTER V3 FIX-05: ikinci katman ntBilgi (asetatın kendi içeriğini anlatan not cümlesi geçiş değildir) de bu notu korur. Mutasyon NT_SONRA katmanını tek başına
+     sınamak için ikinci katmanı da kapatır; yalnız eski ifade geri gelirse not FIX-05 sayesinde yine temiz kalır (iki katman). */
+  const ATLA = "        if (ntBilgi(s, C[k], '')) continue;";
+  const KM = kur(degis(degis(INK, YENI[0], ESKI), ATLA, '')); const bm = []; KM.ntBulgu({ lang: 'tr', slides: [{ id: 'k', lay: 'cover', els: [] }, OLC, SELF] }, bm);
+  assert.equal(bm.length, 1, 'eski ifade (ikinci katman kapalı): MRR cümlesi yanlış geçiş sanılır (canlıda teslim öncesi onarım bunu siliyordu)'); assert.match(bm[0].fix.cumle, /kaçıncı sırada/);
+  const K2 = kur(degis(INK, YENI[0], ESKI)), b2 = []; K2.ntBulgu({ lang: 'tr', slides: [{ id: 'k', lay: 'cover', els: [] }, OLC, SELF] }, b2); assert.deepEqual(b2, [], 'FIX-05 ntBilgi tek başına da korur');
+});
 test('N3 (§4) not niteliği: öğretici not temiz; asetata değmeyen uzun dolgu (≥40 sözcük) NOTES_SLIDE_MISMATCH (yük yok → koç notu onayla); kısa genel not ve sayıyı tekrarlayan not dolgu sayılmaz', () => {
   const ppv = 'PPV = TP / (TP + FP); prevalans düşünce PPV düşer [1]';
   assert.deepEqual(nt([ntS('Pozitif prediktif değer', ppv, 'Pozitif prediktif değer, pozitif sonuç alan kişinin gerçekten hasta olma olasılığıdır. Prevalans düştükçe yanlış pozitiflerin payı büyür; bu yüzden aynı test tarama topluluğunda daha düşük PPV verir. Paydaki gerçek pozitifler sabit kalırken paydadaki yanlış pozitifler artar.'), REF]), []);

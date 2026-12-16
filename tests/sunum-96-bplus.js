@@ -511,7 +511,7 @@ test('P0-3 teslim kapısı kapsamı: kaynaklı tablo satırı ve olgusal not cü
 test('P0-4 B+ sağlayıcı sözleşmesi: B+ etkinken Gemini yazamazsa klasik Groq istemine DÜŞÜLMEZ (kontrollü hata + devam paketi); bayrak kapalıyken eski Groq yedeği aynen; B96.isle / hazırlık hatası başarı sayılmaz (kapı bplusHata → istemci error)', async () => {
   const r = await kos(R5.govde, { kaynaklar: R5.kaynaklar, yazim: R5.yazim, yazimHata: 503, env: BP });
   assert.equal(r.status, 502); assert.equal(r.j.code, 'write_failed'); assert.equal(r.j.yontem, 'bplus'); assert.ok(r.j.devam && r.j.devam.p && r.j.devam.sig, 'devam paketi (kaynaklar korunur)');
-  assert.equal(r.iz.filter((x) => x.p === 'groq' && x.gorev === 'yazim').length, 0, 'Groq yazım çağrısı yok'); assert.equal(yazimIz(r).length, 2, 'Flash-Lite → ikinci Gemini modeli yönlendirmesi korunur');
+  assert.equal(r.iz.filter((x) => x.p === 'groq' && x.gorev === 'yazim').length, 0, 'Groq yazım çağrısı yok'); assert.equal(yazimIz(r).length, 3, 'Flash-Lite → ikinci Gemini modeli yönlendirmesi korunur (+ MASTER V3 FIX-02: geçici 5xx\'te TEK yeniden deneme)');
   const k = await kos(R5.govde, { kaynaklar: R5.kaynaklar, yazim: R5.yazim, yazimHata: 503 });
   assert.ok(k.iz.filter((x) => x.p === 'groq' && x.gorev === 'yazim').length >= 1, 'bayrak kapalı: klasik Groq yedeği denenir (davranış aynı)');
   const mi = degis(SRV, 'b96S = B96.isle(out, b96, srcs);', 'throw new Error("x");');
@@ -524,7 +524,7 @@ test('P0-4 B+ sağlayıcı sözleşmesi: B+ etkinken Gemini yazamazsa klasik Gro
 });
 test('P0-5 yayın bütünlüğü: istemci ve Edge aynı #96 derleme kimliği ve sürümü; sürüm aynı derleme farklıysa ya da sunucu yeniyse bir kez "yenile" denir ve uyumsuzluk kayda geçer; eşleşen derlemede sessiz', () => {
   const sd = /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1], id = /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1], ss = +/const SUNUM_SURUM = (\d+);/.exec(SRV_K)[1], is = +/var ISTEMCI_SURUM = (\d+);/.exec(INK)[1];
-  assert.equal(sd, id); assert.match(sd, /^96-/); assert.equal(ss, is); assert.equal(ss, 96);
+  assert.equal(sd, id); assert.match(sd, /^(96-|v3-f[\da-z])/); assert.equal(ss, is);      /* MASTER V3 F4: derleme v3-f4, sürüm 96 aynı */ assert.equal(ss, 96);
   const a = INK.indexOf('  var arSurum = function (r) {'), b = INK.indexOf('  var plTemiz', a); assert.ok(a > 0 && b > a);
   const kur = () => { const S = { dedi: [], plotMeta: {} }; S.f = new Function('plotMeta', 'say', 'gqDil', 'location', 'ISTEMCI_SURUM', 'ISTEMCI_DERLEME', INK.slice(a, b) + '; return arSurum;')(S.plotMeta, (t) => S.dedi.push(t), () => 'tr', { href: 'http://x/#y' }, is, id); return S; };
   let S = kur(); S.f({ engine: { surum: is, derleme: id } }); assert.equal(S.dedi.length, 0); assert.ok(!S.plotMeta.surum.uyumsuz, 'eşleşen derleme');
@@ -625,7 +625,7 @@ test('E2E-6 kesilmiş özgün belge (Codex karşı örneği): 400 parça ya da 4
   assert.ok(INK.includes("kpx.belge === 'kismi'") && INK.includes("kpi.belge === 'kismi'"), 'istemci: kısmi belge kapıya ve bulguya');
 });
 test('E2E-7s derleme kimliği: istemci ve Edge aynı yeni #96 kimliği; dashboard varlık eki tarih + sürüm biçiminde kalır', () => {
-  const sd = /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1], id = /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1]; assert.equal(sd, id); assert.equal(sd, '96-e2e');
+  const sd = /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1], id = /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1]; assert.equal(sd, id); assert.equal(sd, 'v3-ff');      /* MASTER V3 F4: bilet deposuyla derleme v3-f4 */
   assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121296') && readSource('dashboard.html').includes('css/acadex-ink.css?v=2026121296'));
 });
 

@@ -105,7 +105,10 @@ const olc = (srvSlides) => {
 const BLOK = cut(srv, '/* ===== #44 Phase 7.1 + 7.2: ANLATI VE YOĞUNLUK', 'async function groq(');
 test('A1 sunucu geçişi ağa çıkmaz, model çağırmaz, yeniden denemez; yalnız for döngüsü (P9) ve fitSlide sayısı değişmedi', () => {
   assert.ok(!/groq\(|fetch\(|await |gemini|setTimeout|while \(/i.test(BLOK), 'anlatı bloğunda yasak çağrı: ' + (BLOK.match(/groq\(|fetch\(|await |gemini|setTimeout|while \(/i) || [])[0]);
-  assert.equal((ink.match(/fitSlide\(/g) || []).length, 5, 'istemci fitSlide sayısı (DZ sözleşmesi)');
+  /* MASTER V3 F2-D05: v1.0 Paket E tek asetat telafisinde yeni asetat desteye girmeden ölçülür (yaziFit henüz desteye girmemiş asetatta bir şey yapmaz): o tek
+     belgelenmiş çağrı ayrıca sınanır, geri kalan sayım DZ sözleşmesiyle aynı 5 kalır (yeni sığdırma yolu eklenirse yine düşer). */
+  const pE = 'yaziFit(y); fitSlide(y);      /* v1.0 Paket E'; assert.equal(ink.split(pE).length, 2, 'Paket E tek asetat sığdırması tek yerde');
+  assert.equal((ink.split(pE).join('').match(/fitSlide\(/g) || []).length, 5, 'istemci fitSlide sayısı (DZ sözleşmesi)');
 });
 test('A2 bağlama: tek satır, dizinin İÇİNDE ve anlam denetiminden/not uzatmadan ÖNCE; yanıt sözleşmesi aynı, yalnız log satırı', () => {
   const i = srv.indexOf('const anlati = { ...anlatiBicim(slides, lang), bolunen: 0, notCumle: 0 };');

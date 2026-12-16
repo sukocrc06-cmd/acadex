@@ -130,7 +130,8 @@ test('C2 ağ hatası: not önizlemede yerel taslak diye etiketli (sessiz yedek y
     const L = (k) => O.ai[f].L.find((x) => x.k === k && x.mod === 'yok');
     assert.equal(L('note').pv, true, f + ' not önizlemesiz'); assert.equal(L('note').yerel, true); assert.match(L('note').toast, /ulaşılamadı.*yerel taslak/);
     assert.equal(L('rich').adim, 0); assert.match(L('rich').toast, /ulaşılamadı; asetat değişmedi/);
-    assert.match(L('short').toast, /ulaşılamadı; maddeleri ben kısalttım/); assert.match(L('q').toast, /ulaşılamadı; genel bir soru/);
+    /* MASTER V3 FIX-09 (BİLEREK değişen sözleşme, canlı Faz 4 #11): yerel yedek cümleyi yarıda "…" ile kesmez; güvenli noktalama sınırı yoksa metin değişmez ve ileti bunu söyler. */
+    assert.match(L('short').toast, /ulaşılamadı; (?:maddeleri ben kısalttım|güvenle kısaltılabilecek bir yer bulamadım, metin değişmedi)/); assert.match(L('q').toast, /ulaşılamadı; genel bir soru/);
   });
 });
 

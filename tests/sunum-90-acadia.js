@@ -172,7 +172,17 @@ else {
          Önceki beklenti: iki düzenekte de oto.length 1, yap + cozulmedi ≥ 3, sunucu her öneriyi kabul eder. */
       assert.ok(R.plan >= 1, 'otomatik geçiş planlamaya ulaşır: ' + R.plan);
       if (ad === 'ronesans') { assert.equal(R.oto.length, 0, 'yalnız doğrulanmamış sayı: otomatik uygulanacak iş yok: ' + R.oto.length); assert.equal(R.gidOto, 0, 'otomatik geçiş doğrulanmamış sayı için model isteği göndermez'); }
-      else { assert.equal(R.oto.length, 1, 'otomatik geçiş bir kez koşar: ' + R.oto.length); assert.ok(R.oto[0].r.yap.length + R.oto[0].r.cozulmedi >= 3, JSON.stringify(R.oto[0].r));
+      else { assert.equal(R.oto.length, 1, 'otomatik geçiş bir kez koşar: ' + R.oto.length);
+        /* MASTER V3 F4 (bilinçli, kural aynı): önceki beklenti "yap + cozulmedi ≥ 3" idi (LONG_BULLETS@5, @7, @8). @5 ve @7'nin öğesi doğrulanmamış sayı
+           taşıyordu ama F3 D02 okunurluk geçişi basımda liste çeşidini değiştirince uyarı sessizce düşüyordu; uyarı artık taşınıyor (imTurDene → edUyariTasi).
+           imPlan aynı öğeye tek iş verir ve doğrulanmamış sayı işi otomatik akışta modele gitmez (#93 §K7): aynı kural önceden de @6 ve @9'daki uzun
+           madde işini otomatik akış dışında tutuyordu (bu düzenekte uyarılı satır ile uzun satır aynı öğede). Sayı yerine kural sınanır. */
+        const ns = (id) => String(id).split('@')[1], unv = new Set(uyari(R.qa0).filter((x) => x.code === 'UNVERIFIED_NUMBERS').map((x) => ns(x.id)));
+        const lb = (R.qa0 || []).filter((x) => x.code === 'LONG_BULLETS').map((x) => ns(x.id)), otoId = R.oto[0].model.map((m) => m.id);
+        assert.ok(['5', '7'].every((n) => unv.has(n)), 'D02 çeşit değişimi uyarıyı düşürmez (taşımasız sürümde 5 ve 7 uyarısız kalıyordu): ' + [...unv]);
+        assert.ok(otoId.every((id) => !unv.has(ns(id))), 'doğrulanmamış sayılı öğe otomatik akışta modele gitmez: ' + otoId);
+        assert.deepEqual(otoId.filter((id) => id.startsWith('LONG_BULLETS@')).sort(), lb.filter((n) => !unv.has(n)).map((n) => 'LONG_BULLETS@' + n).sort(), 'uyarısız öğedeki uzun madde işleri otomatik gider');
+        assert.ok(R.oto[0].r.yap.length + R.oto[0].r.cozulmedi >= 1, JSON.stringify(R.oto[0].r));
         assert.ok(R.oto[0].model.every((m) => !/^UNVERIFIED_NUMBERS@/.test(m.id)), 'otomatik geçişte doğrulanmamış sayı işi yok'); }
       const CEV = ONB[ad], red = Object.keys(CEV).filter((k) => !CEV[k].oneri);      /* #92 §8: Rönesans düzeneğinde 4 işten biri rahat sığan (yazısı küçülmemiş, ≤28 sözcük) uzun maddeydi; artık bulgu değil, modele gitmez (ölçüldü: kural kapalıyken 4, açıkken 3) */
       assert.ok(R.sv.is >= 3 && red.every((k) => k.startsWith('UNVERIFIED_NUMBERS|') && CEV[k].hata === 'etkisiz') && R.sv.kabul === R.sv.is - red.length, 'sunucu yalnız temkin etiketi önerilerini reddeder: ' + JSON.stringify(R.sv) + ' ' + JSON.stringify(red.map((k) => CEV[k].hata)));

@@ -31,7 +31,7 @@ const { makeRunner } = require('./_ts-extract.js');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
-const ink = read('js/acadex-ink.js');
+const ink = read('js/acadex-ink.js').replace('var UY_CIZ = false;', 'var UY_CIZ = true;');      /* MASTER V3 F1-02: üretimde işaret çizilmez; bu test işaretin KARAR mantığını (uyGuven/uyCiz) sınar */
 const css = read('css/acadex-ink.css');
 const { test, summary } = makeRunner();
 const cut = (src, a, b) => { const i = src.indexOf(a); assert.ok(i >= 0, 'bulunamadı: ' + a.slice(0, 60)); const j = src.indexOf(b, i + a.length); assert.ok(j > i, 'son bulunamadı: ' + b.slice(0, 60)); return src.slice(i, j); };
@@ -208,7 +208,9 @@ test('K2 sunucu uyTur (transpile) ile istemci uyTur bütün matriste ve benchmar
 
 /* ---------- S: sunucu dalı — gerçek kod (index.ts anlam denetimi döngüsü), taklit Groq kararı ---------- */
 const DONGU = cut(TS, '        const PK = new Set(payload.map(', '        slides.forEach((s: any) => { const weak');      /* #94 F-02: döngü yalnız gönderilen paketin kimliklerini uygular (PK/GOR döngüden önce kurulur) */
-const dongu = new Function('rv', 'payload', 'claims', 'slides', 'meaning', 'topic', 'uyTur', 'numTokens', 'dropLead', 'dropAttr', 'dropDated', 'cleanCite', tsJs(DONGU));
+/* MASTER V3 F2-D05: #96-P0'dan beri döngü geniş bağlam bayrağını (genisBaglam: Gemini yazımı) okur; bu bölüm Groq dalını sınar → false (sunum-arastirma-gorsel TOKEN ile aynı) */
+const dongu0 = new Function('rv', 'payload', 'claims', 'slides', 'meaning', 'topic', 'uyTur', 'numTokens', 'dropLead', 'dropAttr', 'dropDated', 'cleanCite', 'genisBaglam', tsJs(DONGU));
+const dongu = (...a) => dongu0(...a, false);
 const numTokens = (t) => String(t || '').match(/\d+(?:[.,]\d+)?/g) || [];
 const kosS = (title, bul, kararlar, ctx) => {
   const s = { title, bullets: bul.slice(), stats: [{ value: '%40', label: 'oran' }], warn: [], notes: '' }; const slides = [s], meaning = { checked: 0, flagged: 0, fixed: 0, betimsel: 0 };
@@ -321,22 +323,21 @@ if (!CH || !CH.CHROME) {
 
   /* gerçek hat (#44 anlatiBicim): "Aşama: açıklama" maddesi başlık + açıklama öğelerine bölünür; warn/why her parçaya taşınır */
   const PARCA = L1.flatMap((x) => { const [a, b] = x[0].split(': '); return [[a, x[1]], [b[0].toLocaleUpperCase('tr') + b.slice(1), x[1]]]; });
+  /* MASTER V3 F3 D02 (okunurluk geçişi) gövde yazısı 21 px'in altındaki liste çeşidini yazıyı büyüten başka bir çeşitle değiştirebilir: o çeşit maddeyi
+     bölmeden tek öğe yapar (BUTUN). İki biçimde de sözleşme aynı: her öğe uyarısını ve nedenini taşır, metin birebir. F4'te bulunan gerileme: çeşit değişince
+     uyarı düşüyordu (imTurDene → edUyariTasi ile düzeldi; C3 UNVERIFIED_NUMBERS bunu da sınar). */
+  const BUTUN = L1.map((x) => [x[0], x[1]]);
   test('C1 gerçek üretim hattı (printDeck): warn/why parçalara taşındı, metin değişmedi', () => {
     assert.deepEqual(R.hata, []);
     assert.ok(R.veri[1].length >= 4, 'işaretli öğe: ' + R.veri[1].length);
-    R.veri[1].forEach((e) => { const p = PARCA.find((x) => x[0] === e.text); assert.ok(p, 'beklenmeyen öğe: ' + e.text); assert.deepEqual(e.warn, [e.text]); assert.equal(e.why[e.text], p[1]); });
+    R.veri[1].forEach((e) => { const p = PARCA.find((x) => x[0] === e.text) || BUTUN.find((x) => x[0] === e.text); assert.ok(p, 'beklenmeyen öğe: ' + e.text); assert.deepEqual(e.warn, [e.text]); assert.equal(e.why[e.text], p[1]); });
     assert.deepEqual(R.veri[2].map((e) => e.warn), [[L6[0][0]]]);
     assert.deepEqual(R.veri[3].map((e) => e.warn), [[L7[0][0]]]);
   });
-  test('C2 düzenleyici: kullanıcının zaman çizelgesinde HİÇ işaret yok (R2: 7 silik); nedensel iddia görünür; yalın terim silik', () => {
-    assert.equal(R.e1.warn, 0); assert.equal(R.e1.oneri, 0, 'R3: tanım gerekçeli betimleyici satır işaretlenmez');
+  test('C2 düzenleyici (MASTER V3 F1-02): denetim işareti HİÇ çizilmez; maddeler ekranda; e.warn verisi ve QA bulgusu durur (C3)', () => {
+    [R.e1, R.e2, R.e3].forEach((e) => { assert.equal(e.warn, 0, 'warn işareti yok'); assert.equal(e.oneri, 0, 'warn-o işareti yok'); });
     NEDEN.slice(0, 4).forEach((n) => assert.ok(R.e1.metin.indexOf(n) < 0, 'ekranda etiket: ' + n));
     L1.forEach((x) => assert.ok(R.e1.metin.indexOf(x[0].split(': ')[0]) >= 0, 'madde ekranda: ' + x[0]));
-    assert.equal(R.e2.warn, 1); assert.equal(R.e2.oneri, 0);
-    assert.equal(R.e2.etiket[0], '"' + L6[0][1] + '"'); assert.ok(/^wavy\|underline\|Acadia: /.test(R.e2.sus[0]), R.e2.sus[0]);
-    assert.equal(R.e3.warn, 0); assert.equal(R.e3.oneri, 1, 'gerçekten belirsiz yalın terim warn-o ile kalır');
-    R.e3.etiket.forEach((a) => assert.ok(a === 'none' || a === 'normal', 'etiket: ' + a));
-    R.e3.sus.forEach((s) => assert.ok(/^dotted\|underline\|Acadia önerisi \(düşük güven\)/.test(s), s));
   });
   test('C3 QA: zaman çizelgesi bulgu üretmez; iddia UNVERIFIED_NUMBERS warning; yalın terim info; kapı değişmez', () => {
     assert.deepEqual(R.qa.sort(), ['SOURCE_MATCH_UNCERTAIN@4@info', 'UNVERIFIED_NUMBERS@3@warning'], 'info asetat başına bir kez');
@@ -352,7 +353,7 @@ if (!CH || !CH.CHROME) {
     assert.ok(R.pptx.yazildi && R.pptx.madde); assert.deepEqual(R.pptx.neden, []);
   });
   test('C6 kayıt: kaydedilen madde metni etiketsiz, birebir', () => {
-    assert.ok(R.kayit, 'yerel kayıt'); assert.equal(R.kayit[1], PARCA.map((x) => x[0]).join('\n'));
+    assert.ok(R.kayit, 'yerel kayıt'); assert.ok([PARCA, BUTUN].some((L) => R.kayit[1] === L.map((x) => x[0]).join('\n')), 'kayıtta metin birebir değil: ' + R.kayit[1]);
     NEDEN.forEach((n) => assert.ok(R.kayit.join(' ').indexOf(n) < 0, 'kayda etiket girdi: ' + n));
   });
   summary();

@@ -1592,6 +1592,7 @@ window.AX_EN = {
 "Acadia’ya dön": "Back to Acadia",
 "Acadia’ya ulaşılamadı; genel bir soru ekledim.": "Couldn't reach Acadia; I added a general question.",
 "Acadia’ya ulaşılamadı; maddeleri ben kısalttım.": "Couldn't reach Acadia; I shortened the bullets myself.",
+"Acadia’ya ulaşılamadı; güvenle kısaltılabilecek bir yer bulamadım, metin değişmedi.": "Couldn't reach Acadia; I found no place that could be shortened safely, so the text is unchanged.",
 "Acadia’ya ulaşılamadı; not maddelerinden yazıldı.": "Couldn't reach Acadia; written from the note bullets.",
 "Acadia’ya şu an ulaşılamadı": "Can't reach Acadia right now",
 "Acadia’ya şu an ulaşılamadı.": "Can't reach Acadia right now.",

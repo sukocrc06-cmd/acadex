@@ -147,7 +147,8 @@ test('M2 kaynak parçası izni kaldırılınca kaynaklı not sayısı da bulgu o
   d.butunluk = K2.bvKur('Kısa.'); const b = []; K2.ndBulgu(d, b); assert.equal(b.length, 1);
 });
 test('M3 parantez ayrıntısı denetimi kaldırılınca T07 Salı/Perşembe eksiği kaçar', () => {
-  const K2 = kur(degis(ND0, [["var ek = q.zor.filter(function (z) { return !new RegExp('(?:^|[^\\\\p{L}])' + z, 'iu').test(tum); });", 'var ek = [];']]));
+  /* MASTER V3 FINAL FIX-01: aynı denetim artık ndZorVar ile (birebir ya da ≥6 harfli ortak baş: "lifetime" ↔ "lifespan"); mutasyon aynı denetimi kaldırır */
+  const K2 = kur(degis(ND0, [["var ek = q.zor.filter(function (z) { return !ndZorVar(z, tum); });", 'var ek = [];']]));
   assert.deepEqual(kod(bul(FX('T07', K2), K2)), []);
 });
 test('M4 ölçüt birleştirmesi kaldırılınca T04 "lead time" ayrı bölüm sanılır (yanlış pozitif)', () => {

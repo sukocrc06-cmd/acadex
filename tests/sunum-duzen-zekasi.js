@@ -335,7 +335,7 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   /* sığdırma ve ölçüm yapan her yol yazı kapısından geçer */
   ['placePhoto(s0, p, imQ.value.trim()); yaziFit(s0);'].forEach((x) => assert.ok(ink.includes(x), 'düzenleyici sığdırması beklemeli: ' + x));
   /* #70: düzen değişince önce atıf/sayı karşılaştırması (atifKoru, duzSay), sonra sığdırma */
-  { const a = ink.indexOf('s.lay = k; s.v = alt ? v : 0;'), b = ink.indexOf('yaziFit(s); selId = null;', a); assert.ok(a > 0 && b > a && b - a < 1600, 'düzenleyici sığdırması beklemeli: s.v = alt ? v : 0; … yaziFit(s);'); }
+  { const a = ink.indexOf('s.lay = k; s.v = alt ? v : 0;'), b = ink.indexOf('yaziFit(s); selId = null;', a); assert.ok(a > 0 && b > a && b - a < 4000 && !/addEventListener\(|\n  \}\);/.test(ink.slice(a, b)), 'düzenleyici sığdırması beklemeli: s.v = alt ? v : 0; … yaziFit(s);'); }      /* MASTER V3 F2-D05: v1.0 F-04 (kayıp madde nota) araya ~2000 harf ekledi; ölçüt: aynı işleyicide (araya işleyici sonu/yeni dinleyici girmez) */
   /* Phase 2: otomatik fotoğraf yerleştirme yuva motorundan geçer; ölçüm yalnız doğrulanmış yazıyla (gorselSec kapısı, yanıtlar yaziSonra içinde) */
   assert.match(ink, /var gorselSec = function \(sl, ps, bic, alt\) \{\n    if \(!yaziHazirMi\(\)\) return null;/);
   /* #88: illustrate denemesi tek yerel işlevde (dene); düzen dönüşümünden sonra aynı işlev yeniden çağrılır, yeni yuvaDene çağrı yeri yok */
@@ -343,7 +343,10 @@ test('D0 P1 kaynak kuralları: check() kapı değil, sabitler, basım sırası, 
   assert.match(ink, /var dn = null; if \(hazir\) \{ dn = dene\(\);/);
   assert.ok((ink.match(/yuvaDene\(/g) || []).length === 2, 'yuvaDene yalnız gorselSec ve illustrate denemesinden çağrılır');
   assert.ok(!/fitHazir/.test(ink), '"şimdi sığdır, sonra bir daha" yolu kalmamalı');
-  assert.equal(ink.split('fitSlide(').length - 1, 5, 'fitSlide çağrıları: yaziUyum, yaziFit, DZ ölçümü, printDeck, yuvaDene (Phase 2, kapıdan geçer) — yenisi eklendiyse yazı kapısından geçmeli');
+  /* MASTER V3 F2-D05: v1.0 Paket E tek asetat telafisi yazı kapısından geçen yaziFit(y)'nin hemen ardından eşzamanlı sığdırır (asetat henüz desteye girmediği için yaziFit bir şey yapmaz);
+     bu tek belgelenmiş çağrı ayrıca sınanır ve sayımdan düşülür: başka yeni çağrı yine bu sınamayı düşürür. */
+  const pE = 'yaziFit(y); fitSlide(y);      /* v1.0 Paket E'; assert.equal(ink.split(pE).length, 2, 'Paket E sığdırması yalnız yaziFit(y) ardından, tek yerde');
+  assert.equal(ink.split(pE).join('').split('fitSlide(').length - 1, 5, 'fitSlide çağrıları: yaziUyum, yaziFit, DZ ölçümü, printDeck, yuvaDene (Phase 2, kapıdan geçer) — yenisi eklendiyse yazı kapısından geçmeli');
   assert.match(cut('  var openAudit = function () {', '    var paint = function'), /if \(!yaziHazirMi\(\) \|\| yaziKuyruk\.length\) \{ say\([^)]*\); yaziSonra\(openAudit, 'denetim'\); return; \}/);
   assert.match(cut('  var qaHedef = function (x) {', '\n  };\n'), /x\.els\.length && snapHazir\(deck\)/, 'denetim onarımı (fitEl) yalnız doğrulanmış şablon yazısıyla');
   assert.match(ink, /var apply = function \(\) \{\n        if \(!yaziHazirMi\(\) \|\| yaziKuyruk\.length\) \{ yaziSonra\(apply, 'ai:' \+ sid\); return; \}/);

@@ -253,7 +253,7 @@ if (!CHROME) {
     /* sunum-research yok (port kapalı) → hata ekranı → kullanıcı seçimi → yönetmen; yönetmen yanıtı kapı taşımaz */
     const r = await kos('yonetmen', async () => { const D = await kur({ ad: 'yonetmen', anlam: 'yok', parca: PARAG }); try { return { A: await D.A({ port: 0, taslak: 1 }) }; } finally { D.kapat(); } });
     const D = r.A.durum; assert.ok(!r.A.hata, r.A.hata); assert.deepEqual(r.A.gid.filter((x) => /research:research|director:generate/.test(x)), ['sunum-research:research', 'acadia-presentation-director:generate']);
-    assert.ok(r.A.hataEkrani && r.A.hataEkrani.deste === 0, 'seçimden önce deste yok'); assert.match(r.A.kurguMetni || '', /özet kartından taslak \(senin seçiminle\): kanıt denetimi yapılmadı/); assert.match(String(r.A.cikti && r.A.cikti.pdfBaslik), /TASLAK/);
+    assert.ok(r.A.hataEkrani && r.A.hataEkrani.deste === 0, 'seçimden önce deste yok'); assert.match(r.A.kurguMetni || '', /özet kartından taslak \(senin seçiminle\): kanıt denetimi yapılmadı/); assert.match(String(r.A.cikti && r.A.cikti.pdfBaslik), /\(DRAFT - (?:needs review|not ready)\)$/);      /* MASTER V3 FIX-09 (BİLEREK değişen sözleşme, canlı Faz 4): dosya adı eki DESTENİN dilinde (İngilizce deste → DRAFT); ileti arayüz dilinde kalır */
     assert.equal(D.yol.k, 'director'); assert.equal(D.yol.yedek, 1); assert.equal(D.kapi.denetim, 'yapilamadi'); assert.equal(D.kapi.belge, 'ozet'); assert.equal(kanitBulgu(D).length, 1); assert.ok(hazirDegil(D.yayin), JSON.stringify(D.yayin));
   });
 
@@ -278,8 +278,8 @@ if (!CHROME) {
     const { A, B } = await v1();
     [['üretim', A], ['temiz profil', B]].forEach(([ad, r]) => { const c = r.cikti;
       assert.ok(c.pdfSayfa === r.durum.n, ad + ': PDF sayfa sayısı ' + c.pdfSayfa); assert.match(c.pdfIleti, /TASLAK/, ad + ' PDF iletisi: ' + c.pdfIleti); assert.match(c.pdfIleti, /inceleme gerektiriyor|yayına hazır değil/);
-      assert.match(c.pdfBaslik, /^Urban runoff survey.* \(TASLAK - (inceleme gerekli|hazır değil)\)$/, ad + ' PDF adı: ' + c.pdfBaslik); assert.equal(c.baslikSonra, 'Acadex', ad + ': başlık geri geldi');
-      if (BUNDLE) { assert.ok(!c.pptxHata, c.pptxHata); assert.match(String(c.pptxAd), /\(TASLAK - (inceleme gerekli|hazır değil)\)\.pptx$/, ad + ' PPTX adı: ' + c.pptxAd); assert.ok(c.pptxBoy > 1000, 'gerçek PPTX yazıldı'); assert.match(c.pptxIleti, /TASLAK/, ad + ' PPTX iletisi: ' + c.pptxIleti); } });
+      assert.match(c.pdfBaslik, /^Urban runoff survey.* \(DRAFT - (needs review|not ready)\)$/, ad + ' PDF adı: ' + c.pdfBaslik);      /* FIX-09: ek destenin dilinde (EN) */ assert.equal(c.baslikSonra, 'Acadex', ad + ': başlık geri geldi');
+      if (BUNDLE) { assert.ok(!c.pptxHata, c.pptxHata); assert.match(String(c.pptxAd), /\(DRAFT - (needs review|not ready)\)\.pptx$/, ad + ' PPTX adı: ' + c.pptxAd); assert.ok(c.pptxBoy > 1000, 'gerçek PPTX yazıldı'); assert.match(c.pptxIleti, /TASLAK/, ad + ' PPTX iletisi: ' + c.pptxIleti); } });
     assert.equal(A.cikti.pdfBaslik, B.cikti.pdfBaslik, 'iki oturumda aynı durum');
   });
 
@@ -293,7 +293,7 @@ if (!CHROME) {
     assert.equal(A.durum.via, 'research'); assert.equal(A.durum.kapi.bplusHata, 'islem'); assert.equal(A.durum.yayin.durum, 'not_ready', JSON.stringify(A.durum.yayin)); assert.ok(A.durum.yayin.p0.includes('REQUIRED_DATA_MISSING'));
     const t = db.s.filter((r) => r.content && r.content.teslim).map((r) => r.content.teslim); assert.equal(t.length, 1); assert.equal(t[0].kapi.bplusHata, 'islem');
     assert.equal(B.yerel, 0); assert.equal(B.durum.dbId, A.kayit.dbId); assert.equal(B.durum.kapi.bplusHata, 'islem', JSON.stringify(B.durum.kapi)); assert.equal(B.durum.yayin.durum, 'not_ready', JSON.stringify(B.durum.yayin)); assert.ok(B.durum.yayin.p0.includes('REQUIRED_DATA_MISSING'));
-    [A, B].forEach((r) => { assert.match(r.cikti.pdfBaslik, /\(TASLAK - hazır değil\)$/, r.cikti.pdfBaslik); assert.match(r.cikti.pdfIleti, /yayına hazır değil/); if (BUNDLE) assert.match(String(r.cikti.pptxAd), /\(TASLAK - hazır değil\)\.pptx$/, String(r.cikti.pptxAd)); });
+    [A, B].forEach((r) => { assert.match(r.cikti.pdfBaslik, /\(DRAFT - not ready\)$/, r.cikti.pdfBaslik);      /* FIX-09: EN deste */ assert.match(r.cikti.pdfIleti, /yayına hazır değil/); if (BUNDLE) assert.match(String(r.cikti.pptxAd), /\(DRAFT - not ready\)\.pptx$/, String(r.cikti.pptxAd)); });
   });
 
   test('S6 kesilmiş özgün belge: okuma sınırını (400 parça) aşan belge "kismi" bildirilir; denetim tamamlansa da kapı hazır teslim vermez ve nedeni söyler', async () => {
@@ -309,10 +309,10 @@ if (!CHROME) {
     assert.ok(!a.A.hata, a.A.hata); assert.ok(a.S.yanit[0].kapi, 'gerçek işleyici kapı üretti; yanıttan çıkarıldı (eski Edge taklidi)');
     let D = a.A.durum; assert.equal(D.kapi.eksik, 1, JSON.stringify(D.kapi)); assert.equal(D.kapi.uyumsuz, 1); assert.equal(D.kapi.denetim, 'yapilamadi');
     assert.match(kanitBulgu(D)[0][1], /teslim kapısı bilgisi göndermedi/); assert.ok(hazirDegil(D.yayin)); assert.ok(taslakMi(a.A.cikti));
-    const b = await tek('derleme', { anlam: 'ok', parca: PARAG, srv: degis(SRV_KAYNAK, 'const SUNUM_DERLEME = "96-e2e";', 'const SUNUM_DERLEME = "96-baska";') });
+    const b = await tek('derleme', { anlam: 'ok', parca: PARAG, srv: degis(SRV_KAYNAK, 'const SUNUM_DERLEME = "' + /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_KAYNAK)[1] + '";', 'const SUNUM_DERLEME = "96-baska";') });
     D = b.A.durum; assert.equal(b.S.yanit[0].derleme, '96-baska'); assert.equal(D.kapi.uyumsuz, 1, JSON.stringify(D.kapi)); assert.ok(!D.kapi.eksik);
     assert.match(kanitBulgu(D)[0][1], /derlemesi eşleşmiyor/); assert.ok(hazirDegil(D.yayin));
-    const c = await tek('sekme', { anlam: 'ok', parca: PARAG, ink: degis(INK_KAYNAK, "var ISTEMCI_DERLEME = '96-e2e';", "var ISTEMCI_DERLEME = '96-onceki';") });
+    const c = await tek('sekme', { anlam: 'ok', parca: PARAG, ink: degis(INK_KAYNAK, "var ISTEMCI_DERLEME = '" + /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK_KAYNAK)[1] + "';", "var ISTEMCI_DERLEME = '96-onceki';") });
     D = c.A.durum; assert.equal(D.kapi.uyumsuz, 1, JSON.stringify(D.kapi)); assert.match(kanitBulgu(D)[0][1], /derlemesi eşleşmiyor/); assert.ok(hazirDegil(D.yayin));
   });
 

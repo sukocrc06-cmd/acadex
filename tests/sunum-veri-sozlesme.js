@@ -533,8 +533,8 @@ test('S2 karşı örnek: P0 yokken başlık etkin puanı söyler; teknik hata s�
   assert.equal(K.kaliteEtiket({ score: 70 }, { score: 70 }, null, null).bilesen[1], 'teknik: ölçülmedi'); assert.equal(K.kaliteEtiket(null, null, null, null), null);
 });
 test('S3 kablo: paintKalite başlığı kaliteEtiket\'ten alır, title bileşenleri ekler; eski "kalite X/100 · yayına hazır değil" birleşimi yok', () => {
-  assert.ok(INK.includes("el.textContent = busy ? 'ölçülüyor…' : ke ? ke.metin + (bayat ? ' · bayat' : '') : 'kaliteyi ölç';"));
-  assert.ok(INK.includes("(ke ? ' ' + ke.bilesen.join(' · ') + '.' : '')")); assert.ok(!INK.includes("' · yayına hazır değil' : ''"));
+  assert.ok(INK.includes("el.textContent = busy ? 'ölçülüyor…' : ke ? kaliteGorunen(ke) + (bayat ? ' · bayat' : '') : 'kaliteyi ölç';"));   /* MASTER V3 F1-01: sayısız rozet */
+  assert.ok(INK.includes("(ke ? ' ' + ke.bilesen.filter(function (t) { return !/\\d\\s*\\/\\s*\\d/.test(t); }).join(' · ') + '.' : '')")); assert.ok(!INK.includes("' · yayına hazır değil' : ''"));
 });
 
 test('S4 #78 E: dört ayrı boyut (teknik · kanıt · istek kapsamı · yayın); doğrulanmamış kanıt tam sayılmaz, rozet "kalite" değil "puan" der (rozet genişlemez); birleşik puan yok', () => {

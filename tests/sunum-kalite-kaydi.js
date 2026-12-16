@@ -55,11 +55,12 @@ test('KALİTE SUNUMA KAYDEDİLİR (13.11.2026)', () => {
 test('PUAN SORUNLARIYLA BİRLİKTE GÖRÜNÜR (13.11.2026)', () => {
   /* Tek gerçek ölçüm 96/100 "geçti" idi ve aynı anda slide_count_mismatch
      bildiriyordu. Yalnız puan gösterilirse bu sorun görünmez kalır. */
-  assert.match(ink, /Acadia kalite notu ' \+ Math\.round\(kq\.score\) \+ '\/100'/,
-    'kalite notu ekranda gösterilmiyor');
+  /* MASTER V3 F1-01: sayısal puan gösterilmez; sorun etiketleri (qi) yine bildirilir */
+  assert.match(ink, /extra\.push\('Acadia denetimi — ' \+ qi\.join/, 'sorun etiketleri bildirimde yok');
+  assert.doesNotMatch(ink, /Acadia kalite notu ' \+ Math\.round/, 'sayısal puan öğrenciye gösterilmemeli');
   /* 14.11.2026: karşılıklar KALITE_TR'ye taşındı, üretim özeti kaliteYazi ile
      okur — ama sorunlar hâlâ puanın yanında görünmek zorunda. */
-  assert.match(ink, /qi\.length \? ' — ' \+ qi\.join\(', '\) : ''/,
+  assert.match(ink, /if \(qi\.length\) extra\.push\('Acadia denetimi — ' \+ qi\.join\(', '\)\)/,
     'sorunlar puanın yanında gösterilmiyor');
   for (const k of ['slide_count_mismatch', 'duplicate_titles', 'weak_speaker_notes', 'dense_slides', 'visual_repetition', 'weak_grounding'])
     assert.ok(ink.includes(k + ':'), k + ' için Türkçe karşılık yok (ham anahtar görünür)');

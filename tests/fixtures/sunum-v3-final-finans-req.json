@@ -1,0 +1,134 @@
+{
+ "_kaynak": "Faz 4 canlı kabulü (15.12.2026) finans: planlama yanıtının req alanı (ham/31, gerçek Gemini) + aynı istekle yeniden oynatılan yazım yanıtının asetatları (ham/34, gerçek Gemini; MASTER V3 FINAL çağrısız oynatma). Kaynak metni ve kişisel veri yok.",
+ "topic": "Evaluating a capital investment with net present value (NPV) and internal rate of return (IRR)",
+ "instructions": "Use this hypothetical project: initial investment 500,000 USD; annual net cash flows of 140,000 USD for 5 years; discount rate 9%. Show the NPV formula, a worked calculation with inputs, steps and result, explain IRR, add a sensitivity table for discount rates of 7%, 9% and 11%, and a limitations section for NPV and IRR.",
+ "language": "en",
+ "req": [
+  {
+   "name": "initial investment 500,000 USD; annual net cash flows of 140,000 USD for 5 years; discount rate 9%",
+   "quote": "initial investment 500,000 USD; annual net cash flows of 140,000 USD for 5 years; discount rate 9%",
+   "dims": [
+    "performance"
+   ],
+   "out": [
+    "calculation"
+   ]
+  },
+  {
+   "name": "NPV formula, a worked calculation with inputs, steps and result",
+   "quote": "Show the NPV formula, a worked calculation with inputs, steps and result",
+   "dims": [
+    "performance"
+   ],
+   "out": [
+    "calculation"
+   ]
+  },
+  {
+   "name": "explain IRR",
+   "quote": "explain IRR",
+   "dims": [
+    "performance"
+   ],
+   "out": [
+    "notes"
+   ]
+  },
+  {
+   "name": "sensitivity table for discount rates of 7%, 9% and 11%",
+   "quote": "add a sensitivity table for discount rates of 7%, 9% and 11%",
+   "dims": [
+    "performance"
+   ],
+   "out": [
+    "table"
+   ]
+  },
+  {
+   "name": "limitations section for NPV and IRR",
+   "quote": "and a limitations section for NPV and IRR.",
+   "dims": [
+    "limitations"
+   ],
+   "out": [
+    "notes"
+   ]
+  }
+ ],
+ "slides": [
+  {
+   "kind": "list",
+   "title": "Core Concepts of Capital Budgeting and Project Evaluation",
+   "bullets": [
+    "Capital investment: Assets utilized over multiple production cycles that generate economic value for the business [7].",
+    "Net Present Value: Quantifies the absolute value added by discounting future cash flows at the cost of capital [3, 5].",
+    "Internal Rate of Return: Measures the percentage yield that equates the present value of cash inflows to the initial outlay [2, 5]."
+   ],
+   "stats": []
+  },
+  {
+   "kind": "list",
+   "title": "Mechanism of Project Cash Flow Projections and Discounting",
+   "bullets": [
+    "Step 1: Identify the initial cash outflow occurring at period zero as the capital investment outlay [1, 8].",
+    "Step 2: Estimate projected net cash inflows generated across the expected operational lifespan of the project [1, 7].",
+    "Step 3: Apply the discount rate to future cash flows to reflect the time value of money and risk [1, 8]."
+   ],
+   "stats": []
+  },
+  {
+   "kind": "list",
+   "title": "Net Present Value Formula and Worked Hypothethical Calculation",
+   "bullets": [
+    "Hypothetical project: Initial investment of 500,000 USD with annual net cash flows of 140,000 USD for 5 years at 9% discount rate.",
+    "NPV formula: NPV = Sum of [CF_t ÷ (1 + r)^t] - C_0, where CF_t is cash flow, r is discount rate, and C_0 is initial outlay [4].",
+    "Present value factor: The sum of discount factors for 5 years at 9% equals 3.8897, yielding a total present value of inflows of 544,558 USD.",
+    "Project result: Subtracting the 500,000 USD initial investment results in a net present value of 44,558 USD, indicating profitability."
+   ],
+   "stats": []
+  },
+  {
+   "kind": "list",
+   "title": "Internal Rate of Return Definition and Break-Even Yield",
+   "bullets": [
+    "Definition: The discount rate that equates the present value of future cash inflows to the initial investment outlay [1, 2].",
+    "Break-even yield: Represents the exact threshold where project net present value equals zero in discounted cash flow analysis [2, 5].",
+    "Decision rule: Accept the project if the calculated internal rate of return exceeds the company hurdle rate or cost of capital [2, 3]."
+   ],
+   "stats": []
+  },
+  {
+   "kind": "list",
+   "title": "Discount Rate Sensitivity Analysis on Net Present Value",
+   "bullets": [
+    "Sensitivity analysis examines how fluctuations in the discount rate impact the resulting net present value of the project [3, 5].",
+    "At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting [1].",
+    "At a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily [1]."
+   ],
+   "stats": []
+  },
+  {
+   "kind": "two",
+   "title": "Comparative Evaluation of Net Present Value and Internal Rate of Return",
+   "bullets": [
+    "Measures absolute dollar value added to the firm, making it the preferred metric for wealth maximization [1, 2].",
+    "Assumes intermediate cash flows are reinvested at the specified discount rate or cost of capital [2].",
+    "Provides a single unambiguous figure even when project cash flow patterns are complex or unconventional [2].",
+    "Expresses profitability as a percentage yield, facilitating intuitive comparisons against hurdle rates [2, 6].",
+    "Assumes intermediate cash inflows are reinvested at the internal rate of return itself, which can be unrealistic [1, 2].",
+    "May yield multiple solutions or conflict with net present value rankings when evaluating mutually exclusive projects [1, 2]."
+   ],
+   "stats": []
+  },
+  {
+   "kind": "list",
+   "title": "Limitations and Analytical Risks of Capital Budgeting Metrics",
+   "bullets": [
+    "Cash flow uncertainty: Relying on long-term projections introduces forecasting errors that skew investment appraisals [5, 8].",
+    "Reinvestment assumptions: Internal rate of return unrealistic reinvestment rate assumption can distort true project yields [1, 2].",
+    "Scale blindness: Percentage-based internal rate of return ignores absolute project size and capital magnitude [2, 8]."
+   ],
+   "stats": []
+  }
+ ]
+}

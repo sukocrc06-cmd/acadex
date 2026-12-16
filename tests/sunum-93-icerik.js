@@ -327,7 +327,7 @@ test('IC-5b TR/EN kısa adım listeleri: 1/2/8/10/12 çeşitlerinin hiçbirinde 
   assert.deepEqual(e12.filter((e) => e.type === 't').map((e) => e.text), ['Numuneleri topla', 'Tüpleri etiketle', 'Laboratuvara gönder', 'Sonuçları kaydet']);
 });
 test('IC-5b-M mutasyon: süreç oklarında (12) siraSade geri alınırsa "1" + "Adım 1:" çift numarası döner', () => {
-  const m = degis(ink, [["        var sb = siraSade(b); sb.forEach(function (x, i) { var X0 = 70 + i * (w + g);", "        var sb = b; sb.forEach(function (x, i) { var X0 = 70 + i * (w + g);"]]);
+  const m = degis(ink, [["        var sb = siraSade(b), fs = n === 4 ? 17 : 19, sat = 0;", "        var sb = b, fs = n === 4 ? 17 : 19, sat = 0;"]]);      /* MASTER V3 F2-D05: Faz 2'de siraSade kutu boyu ölçümünün satırına taşındı (tests/sunum-v3-faz2.js); mutasyon aynı: adım listesi soyulmaz */
   assert.ok(ciftler(varyKur(m, 'tr').VARY.list[11]('Numune süreci', KISA.tr.slice())).length >= 3);
 });
 test('IC-5c karşı örnekler aynen kalır: tek madde "1. Meşrutiyet", Phase/Aşama adı, bozuk sıra (2,1,3), ondalık "1.5 milyon", çıplak "Step 1:" etiketi, 1\'den başlamayan bölünmüş dizi', () => {

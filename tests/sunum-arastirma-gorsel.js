@@ -153,9 +153,10 @@ test('UYDURMA ALINTI VE NOTTA KAYNAK ETİKETİ (14.11.2026, dördüncü canlı d
   const ts = require('typescript');
   const a = sr.indexOf('const cleanNote'), a2 = sr.indexOf('async function groq'), b0 = sr.indexOf('const flat = (t: string)'), b = sr.indexOf('const slides0 = out.slides');      /* #85-T: eşleme sonucu slides0, devam asetatları ondan sonra (devamAc) */
   assert.ok(a > 0 && a2 > a && b0 > a2 && b > b0, 'cleanNote / safeQuote bulunamadı');
-  const js = ts.transpileModule(sr.slice(a, a2) + sr.slice(b0, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  const b1 = sr.indexOf('/* Madde sonundaki kaynak adı', b0); assert.ok(b1 > b0 && b1 < b, 'safeQuote sonu bulunamadı');      /* MASTER V3 F2-D05: dilim yalnız flat/srcFlat/safeQuote; v1.0 ile bu aralığa eklenen ve değerlendirilince başka kapsam değişkeni isteyen kod sınanan işlevlerin parçası değil */
+  const js = ts.transpileModule(sr.slice(a, a2) + sr.slice(b0, b1), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const srcs = [{ text: 'Hamilton said: There was no choice but to be pioneers.', snippet: '' }];
-  const f = new Function('srcs', js + ';return { cleanNote, safeQuote };')(srcs);
+  const f = new Function('srcs', 'belgeIsaret', 'niyet', js + ';return { cleanNote, safeQuote };')(srcs, null, { talimat: '' });      /* MASTER V3 F2-D05: v1.0 C1 belge pasaj kimliği ve #66 niyet dilimin dışında tanımlı; web yolunda null / talimatsız */
   assert.equal(f.cleanNote('İlk programdan bahsediyoruz. Kaynak1 ve 3’e göre, Tom Kilburn yazdı.'),
     'İlk programdan bahsediyoruz. Tom Kilburn yazdı.');
   assert.equal(f.cleanNote('Diller geliştirmeyi hızlandırdı (Kaynak1,5). Fortran öne çıktı [1, 5].'),
@@ -294,7 +295,7 @@ test('TOKEN BÜTÇESİ: anlam denetimi ve büyük model sınıra takılmaz (14.1
   const a = sr.indexOf('const rank = '), b = sr.indexOf('let payload = ', a);      /* #85: payload satırı Gemini/Groq seçimiyle başlar */
   const numTokens = (t) => t.match(/\d+/g) || [];
   const claims = [{ k: '0.b0', text: 'sayısız uzun bir madde', ctx: 'x'.repeat(900) }, { k: '0.n1', text: 'not 5', ctx: 'y' }, { k: '1.s0', text: '%85', ctx: 'z' }, { k: '2.c0', text: 'g: 3', ctx: 'w' }, { k: '0.b1', text: 'madde 7', ctx: 'q' }];
-  const pack = new Function('claims', 'numTokens', ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return pack;')(claims, numTokens);
+  const pack = new Function('claims', 'numTokens', 'genisBaglam', ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return pack;')(claims, numTokens, false);      /* MASTER V3 F2-D05: genisBaglam dilimin dışında tanımlı; Groq yolu (false) */
   assert.deepEqual(pack(10000).map((x) => x.k), ['1.s0', '2.c0', '0.b1', '0.b0', '0.n1']);      /* #96-P0: görünür içerik (sayısız madde dahil) not cümlesinden önce */
   assert.deepEqual(pack(200).map((x) => x.k), ['1.s0', '2.c0', '0.b1'], 'bütçe dolunca en önemsiz iddia dışarıda kalmalı');      /* #96-P0: sığmayan sayısız maddeden sonra gelen not cümlesi de dışarıda (not, maddenin önüne geçmez) */
   assert.ok(pack(10000)[3].source.length === 420, 'kaynak parçası 420 karaktere inmiyor');

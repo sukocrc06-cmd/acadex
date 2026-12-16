@@ -186,7 +186,7 @@ test('E5 sürüm: istemci = sunucu = önbellek sürümü, ≥ 92; kaynak kalite 
   assert.ok(vi >= 92, 'sürüm ≥ 92'); assert.equal(vi, vs, 'istemci = sunucu');
   const h = read('dashboard.html'), mj = h.match(/acadex-ink\.js\?v=(\d{8})(\d{2})"/), mc = h.match(/acadex-ink\.css\?v=(\d{8})(\d{2})"/);
   assert.ok(mj && mc, 'betik ve stil adresi sürümlü'); assert.equal(+mj[2], vi, 'betik önbellek eki = sürüm'); assert.equal(+mc[2], vi, 'stil önbellek eki = sürüm'); assert.equal(mj[1], mc[1], 'betik ve stil aynı tarih damgası');
-  assert.match(ink, /var KK_SURUM = 5;/);
+  assert.match(ink, /var KK_SURUM = 6;/);      /* MASTER V3 FIX-07: kaynak türü genişledi (geri/yz/parazit/topluluk), eski kayıt yeniden hesaplanır */
 });
 
 /* ---------- C: gerçek Chrome + üretim hattı ---------- */

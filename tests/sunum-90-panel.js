@@ -76,7 +76,7 @@ test('A5 mutasyon: kapı satırı kaldırılınca A1 yakalar (eski davranış: n
   const M = IMB0.replace('var kapi = [].concat(y.kod.p0, y.kod.p1)', 'var kapi = [].concat([])'); assert.notEqual(M, IMB0);
   const Pm = panel(M)(Y, X, () => 'öneri'); Y.y = yk('needs_review', [], ['KONTROL_CONTRADICTED']);
   assert.match(Pm.imBolum(deste, []), /data-im-yok>Düzeltilecek bir sorun bulunmadı/);
-  const M2 = IMB0.replace(' || imKapi(x); });', '; });'); assert.notEqual(M2, IMB0);
+  const M2 = IMB0.split(' || imKapi(x); });').join('; });'); assert.notEqual(M2, IMB0);      /* MASTER V3 F1-04: imIfade de aynı korumayı taşır; ikisi birden kaldırılır */
   Y.y = yk('needs_review', [], ['NOTES_SLIDE_MISMATCH']);
   assert.match(detay(panel(M2)(Y, X, () => 'öneri').imBolum(deste, [bul('NOTES_SLIDE_MISMATCH', 'info', 2)])), /data-im-aile="not"/, 'koruma kalkınca P1 katlanır');
 });
