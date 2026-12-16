@@ -1,0 +1,27 @@
+/* ==========================================================================
+   BÖLÜM RAYI · ana sayfa içindekiler (js/acadex-bolum-ray.js), 16.12.2026
+   Sağ kenarda dikey çentikler: her çentik bir bölüm. Bulunulan bölüm uzar ve
+   içi bölümde ilerledikçe dolar; üstüne gelince ya da bölüm değişince ad görünür.
+   Koyu bölümlerde açık renge döner. Yalnız geniş ekranda (≥ 1100 px). Önek bry-.
+   ========================================================================== */
+.bry{position:fixed;right:14px;top:50%;z-index:45;transform:translate(24px,-50%);opacity:0;pointer-events:none;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1);
+  --bry-c:#0D1838;--bry-z:rgba(13,24,56,.22);--bry-a:#2F6BFF;--bry-et:#fff;--bry-etz:#0D1838}
+.bry.goster{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.bry.koyu{--bry-c:#F1F4FA;--bry-z:rgba(241,244,250,.35);--bry-a:#FFD86B;--bry-et:#0D1838;--bry-etz:#F1F4FA}
+.bry ol{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.bry a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:44px;height:22px;text-decoration:none;outline:none}
+.bry a i{display:block;width:12px;height:3px;border-radius:3px;background:var(--bry-z);overflow:hidden;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s,background .35s}
+.bry a i b{display:block;width:100%;height:100%;background:var(--bry-a);transform-origin:left;transform:scaleX(var(--bp,0))}
+.bry a.gecti i{background:var(--bry-c);opacity:.55}
+.bry a.su i{width:30px;height:4px;background:var(--bry-z);opacity:1}
+.bry a:hover i,.bry a:focus-visible i{width:24px;background:var(--bry-c);opacity:1}
+.bry a.su:hover i,.bry a.su:focus-visible i{width:30px;background:var(--bry-z)}
+.bry a span{position:absolute;right:52px;top:50%;transform:translate(8px,-50%);white-space:nowrap;padding:5px 11px;border-radius:999px;background:var(--bry-etz);color:var(--bry-et);font:600 13px/1.2 'Instrument Sans',system-ui,sans-serif;box-shadow:0 8px 20px -10px rgba(13,24,56,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.bry a:hover span,.bry a:focus-visible span,.bry a.duyur span{opacity:1;transform:translate(0,-50%)}
+.bry a:focus-visible{box-shadow:none}
+.bry a:focus-visible i{outline:2px solid var(--bry-a);outline-offset:3px}
+@media (max-width:1099px),(pointer:coarse){.bry{display:none}}
+@media (prefers-reduced-motion:reduce){.bry,.bry a i,.bry a span{transition:none}}
+@media print{.bry{display:none}}
+/* üst menüdeki Stat bağlantısı: dar ekranda öteki bağlantılara yer kalsın */
+@media (max-width:1240px){.snav-links a[data-sec="stat"]{display:none}}

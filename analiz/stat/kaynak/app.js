@@ -221,7 +221,7 @@ function editCell(g, r, c, initial) {
   g.appendChild(inp); inp.focus(); if (initial === undefined) inp.select();
   let done = false;
   const commit = (move) => { if (done) return; done = true; const ok = setCell(r, c, inp.value, true); inp.remove(); if (ok && move) S.cur = { r: Math.min(DS.N() - 1, r + 1), c }; renderGrid.redraw(); g.focus({ preventScroll: true }); };
-  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); commit(true); } else if (e.key === 'Escape') { done = true; inp.remove(); g.focus(); } else if (e.key === 'Tab') { e.preventDefault(); commit(false); S.cur.c = Math.min(S.ds.vars.length - 1, c + 1); renderGrid.redraw(); } };
+  inp.onkeydown = e => { if (['Enter', 'Tab', 'Escape'].includes(e.key)) e.stopPropagation(); /* ızgaranın Enter'ı yeni düzenleyici açmasın */ if (e.key === 'Enter') { e.preventDefault(); commit(true); } else if (e.key === 'Escape') { done = true; inp.remove(); g.focus(); } else if (e.key === 'Tab') { e.preventDefault(); commit(false); S.cur.c = Math.min(S.ds.vars.length - 1, c + 1); renderGrid.redraw(); } };
   inp.onblur = () => commit(false);
 }
 function setCell(r, c, raw, fromText) {

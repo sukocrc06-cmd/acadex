@@ -150,7 +150,7 @@ AN.nlr = {
   opts: [{ key: 'expr', label: 'Model ifadesi', type: 'text', def: 'a + b * x' }, { key: 'par', label: 'Parametreler ve başlangıç değerleri', type: 'text', def: 'a=1, b=1' }],
   run(sp) {
     const Y = DS.get(sp.f.dep[0]); if (!Y) return []; const pars = String(sp.o.par).split(',').map(s => s.split('=').map(x => x.trim())).filter(p => p[0]); if (!pars.length) return [{ t: 'note', text: 'Parametreleri "a=1, b=0.5" biçiminde girin.' }];
-    let c; try { c = DS.withAll(() => compileExpr(sp.o.expr, pars.map(p => p[0]))); } catch (e) { return [{ t: 'note', bad: true, text: 'Model ifadesi hatalı: ' + CH.esc(e.message) }]; }
+    let c; try { c = DS.withAll(() => compileExpr(sp.o.expr, pars.map(p => p[0]))); } catch (e) { return [{ t: 'note', bad: !/Değişken bulunamadı/.test(e.message), text: 'Model ifadesi hatalı: ' + CH.esc(e.message) + (/Değişken bulunamadı/.test(e.message) ? '. İfadede veri setinizdeki bağımsız değişkenin adını kullanın (ör. <span class="mono">a + b * yas</span>) ve parametrelerin başlangıç değerlerini yazın.' : '') }]; }
     const rows = allRows().filter(r => validNum(Y, r)); const full = DS.active ? rows.map(r => DS.active[r]) : rows, y = nums(Y, rows);
     const fn = (P, i) => { P.forEach((v, j) => c.P[j] = v); return c.f(full[i]); }; const P0 = pars.map(p => parseNum(p[1], 1));
     if (!isFinite(fn(P0, 0))) return [{ t: 'note', text: 'Başlangıç değerlerinde model hesaplanamıyor (ör. log(0)); farklı değerler deneyin.' }];
