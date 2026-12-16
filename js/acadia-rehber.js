@@ -27,8 +27,6 @@
     /* 02.12.2026 Atölye: paftada bina kat kat yükselir; rehber o sırada kenara çekilir (css/acadex-atolye-tanitim.css) */
     { q: '#atolye', side: 'r', pose: 'isaret', mood: 'mutlu', y: 30, sakla: true, t: 'Atölyeye geçtim; kaydır, bina yükselsin.' },
     { q: '#medlab', side: 'r', pose: 'isaret', mood: 'mutlu', y: 40, costume: 'medlab', t: 'Stetoskobumu taktım; sağlık kampüsünü birlikte gezelim.' },
-    /* 16.12.2026 Acadex Stat: kâğıtta Profesör Acadia anlatır; rehber o sırada kenara çekilir (css/acadex-stat-tanitim.css) */
-    { q: '#stat', side: 'r', pose: 'isaret', mood: 'odakli', y: 30, sakla: true, t: 'Acadex Stat\'a geçtim; kaydır, analiz başlasın.' },
     { q: '#gizlilik', side: 'l', pose: 'dur', mood: 'odakli', y: 20, t: 'Notların sende kalır; kimseye göstermem.' },
     { q: '#soru', side: 'r', pose: 'dusun', mood: 'dusunuyor', y: 42, t: 'Aklına takılan bir şey mi var? Sor, cevaplayalım.' },
     { q: '#kayit', side: 'l', pose: 'zipla', mood: 'kutlama', y: 22, t: 'Hazırsan başlayalım!' }

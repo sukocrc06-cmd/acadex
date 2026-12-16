@@ -1353,8 +1353,6 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <link rel="stylesheet" href="css/acadex-kampus-tur-maskot.css">
 <link rel="stylesheet" href="css/acadingo-tanitim.css">
 <link rel="stylesheet" href="css/acadex-formulo.css">
-<link rel="stylesheet" href="css/acadex-stat-tanitim.css">
-<link rel="stylesheet" href="css/acadex-bolum-ray.css">
 <link rel="stylesheet" href="css/acadex-atolye-tanitim.css">
 <link rel="stylesheet" href="css/acadex-dert.css">
 <link rel="stylesheet" href="css/acadex-sahne-canli.css">
@@ -1381,7 +1379,6 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 <a href="#yontemler" data-sec="yontemler">Yöntemler</a>
 <a href="#medlab" data-sec="medlab">MedLab</a>
 <a href="#acadingo" data-sec="acadingo">Acadingo</a>
-<a href="#stat" data-sec="stat">Stat</a>
 <a href="#gizlilik" data-sec="gizlilik">Gizlilik</a>
 <a href="#soru" data-sec="soru">Soru sor</a>
 <a href="#paketler">Paketler</a>
@@ -2451,101 +2448,6 @@ transform:translateY(calc(var(--hp,0) * 90px))}
 </div>
 </section>
 
-
-<!-- ===== ACADEX STAT · VERİDEN BULGUYA (css/acadex-stat-tanitim.css, js/acadex-stat-tanitim.js) · 16.12.2026 ===== -->
-<section id="stat" class="sta" data-sta data-a="0" aria-labelledby="sta-t">
-<div class="sta-intro">
-<span class="sta-eyb"><b aria-hidden="true">σ</b>Acadex Stat · akademik istatistik</span>
-<h2 class="sta-h" id="sta-t">Verinden <u>bulgular bölümüne</u>, tek ekranda.</h2>
-<p class="sta-lead">SPSS dosyanı aç, testi birlikte seç, APA tablosunu ve bulgular paragrafını hazır al. Bütün hesap tarayıcında yapılır; veri cihazından çıkmaz. Tez öğrencileri, araştırma görevlileri ve akademisyenler için.</p>
-<span class="sta-not" aria-hidden="true">kaydır, analiz başlasın ↓</span>
-</div>
-<div class="sta-track">
-<div class="sta-stage">
-<ol class="sta-plan" aria-label="Veriden bulguya beş adım">
-<li style="--c:#2F6BFF"><button type="button"><b>1</b><span>Veri</span></button><p>.sav, .xlsx ya da .csv aç; değişken türleri, etiketler ve eksik değerler korunur.</p></li>
-<li style="--c:#7A5BD6"><button type="button"><b>2</b><span>Analiz seçimi</span></button><p>Analiz sihirbazı birkaç soruyla doğru testi önerir.</p></li>
-<li style="--c:#E07035"><button type="button"><b>3</b><span>Grafik</span></button><p>Kutu, saçılım, hata çubuğu… Grafikler yayına hazır çizilir.</p></li>
-<li style="--c:#2FA36B"><button type="button"><b>4</b><span>APA tablosu</span></button><p>Tablo APA 7 biçiminde gelir; denetçi varsayımları kontrol eder.</p></li>
-<li style="--c:#C9529E"><button type="button"><b>5</b><span>Bulgular</span></button><p>Bulgular paragrafı ve yöntem taslağı yazılır, Word'e aktarılır.</p></li>
-</ol>
-<div class="sta-kagit" aria-hidden="true">
-<div class="sta-ust"><i></i><i></i><i></i><div class="sta-sek"><span class="on">Veri</span><span>Değişkenler</span><span>Çıktı</span></div><span class="sta-dosya">ornek_kaygi.sav · 60 vaka</span></div>
-<div class="sta-ic">
-<div class="sta-k sta-k0">
-<table class="sta-tab">
-<thead><tr><th>#</th><th>grup<small>nominal</small></th><th>kaygi<small>ölçek</small></th><th class="sta-gz">yas<small>ölçek</small></th></tr></thead>
-<tbody>
-<tr class="sta-sat"><td>1</td><td class="sta-g1">Deney</td><td>38</td><td class="sta-gz">21</td></tr>
-<tr class="sta-sat"><td>2</td><td class="sta-g2">Kontrol</td><td>51</td><td class="sta-gz">22</td></tr>
-<tr class="sta-sat"><td>3</td><td class="sta-g1">Deney</td><td>44</td><td class="sta-gz">20</td></tr>
-<tr class="sta-sat"><td>4</td><td class="sta-g2">Kontrol</td><td>47</td><td class="sta-gz">23</td></tr>
-<tr class="sta-sat"><td>5</td><td class="sta-g1">Deney</td><td>41</td><td class="sta-gz">21</td></tr>
-<tr class="sta-sat"><td>6</td><td class="sta-g2">Kontrol</td><td>53</td><td class="sta-gz">22</td></tr>
-<tr class="sta-sat"><td>7</td><td class="sta-g1">Deney</td><td>36</td><td class="sta-gz">24</td></tr>
-<tr class="sta-sat"><td>…</td><td>…</td><td>…</td><td class="sta-gz">…</td></tr>
-</tbody>
-</table>
-<p class="sta-etk">veri tarayıcında kalır, hiçbir sunucuya gitmez</p>
-</div>
-<div class="sta-k sta-k1">
-<div class="sta-sih">
-<div class="sta-sor"><span>Neyi karşılaştırıyorsun?</span><em>iki grup</em></div>
-<div class="sta-sor"><span>Gruplar birbirinden bağımsız mı?</span><em>evet</em></div>
-<div class="sta-sor"><span>Puanlar sürekli ve dağılım normal mi?</span><em>evet</em></div>
-<div class="sta-sonuc"><small>önerilen analiz</small><b>Bağımsız örneklem t testi</b><p>Dağılım normal olmasaydı Mann-Whitney U testini önerirdim.</p></div>
-</div>
-</div>
-<div class="sta-k sta-k2">
-<svg class="sta-gr" viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet">
-<text class="bas" x="52" y="18">Kaygı puanı</text>
-<g><line class="kl" x1="52" y1="231.25" x2="500" y2="231.25"/><line class="kl" x1="52" y1="173.75" x2="500" y2="173.75"/><line class="kl" x1="52" y1="116.25" x2="500" y2="116.25"/><line class="kl" x1="52" y1="58.75" x2="500" y2="58.75"/>
-<text x="42" y="235" text-anchor="end">30</text><text x="42" y="178" text-anchor="end">40</text><text x="42" y="120" text-anchor="end">50</text><text x="42" y="63" text-anchor="end">60</text></g>
-<path class="ek" d="M52 30V266H500"/>
-<path class="kutu" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#2F6BFF" fill="rgba(47,107,255,.12)" d="M130 185.25H210V139.25H130Z"/>
-<path class="ciz" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#2F6BFF" d="M170 231.25V185.25M130 162.25H210M170 139.25V87.5M155 231.25H185M155 87.5H185"/>
-<path class="kutu" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#E07035" fill="rgba(224,112,53,.12)" d="M310 156.5H390V104.75H310Z"/>
-<path class="ciz" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#E07035" d="M350 202.5V156.5M310 127.75H390M350 104.75V53M335 202.5H365M335 53H365"/>
-<g data-sta-nok></g>
-<path class="ort" d="M170 155.7L176 161.7L170 167.7L164 161.7Z" fill="#1E2A44"/>
-<path class="ort" d="M350 122.9L356 128.9L350 134.9L344 128.9Z" fill="#1E2A44"/>
-<path class="ort" d="M226 161.7H440M440 161.7V128.9M434 128.9H446" fill="none" stroke="#0E6F7C" stroke-width="1.5" stroke-dasharray="4 4"/>
-<text class="fark" x="448" y="152">fark 5,7</text>
-<text x="170" y="286" text-anchor="middle">Deney (n = 30)</text><text x="350" y="286" text-anchor="middle">Kontrol (n = 30)</text>
-</svg>
-</div>
-<div class="sta-k sta-k3">
-<div class="sta-apa-no">Tablo 1</div>
-<p class="sta-apa-bas">Gruplara Göre Kaygı Puanları ve Bağımsız Örneklem t Testi Sonuçları</p>
-<table class="sta-apa">
-<thead><tr><th>Grup</th><th>n</th><th>Ort.</th><th>SS</th><th>t</th><th>sd</th><th>p</th><th>d</th></tr></thead>
-<tbody>
-<tr><td>Deney</td><td>30</td><td>42,1</td><td>6,3</td><td rowspan="2">−3,32</td><td rowspan="2">58</td><td rowspan="2">,002</td><td rowspan="2">0,86</td></tr>
-<tr><td>Kontrol</td><td>30</td><td>47,8</td><td>7,0</td></tr>
-</tbody>
-</table>
-<p class="sta-apa-dn"><i>Not.</i> d = Cohen'in etki büyüklüğü.</p>
-<div class="sta-denet"><small>analiz denetçisi</small>Varyanslar eşit (Levene), iki grupta da dağılım normale yakın. Bu test bu veri için uygun.</div>
-</div>
-<div class="sta-k sta-k4">
-<div class="sta-word"><h4>4.1. Kaygı Puanlarının Gruplara Göre Karşılaştırılması</h4><p data-sta-yazi></p></div>
-<div class="sta-cip"><span>Word'e aktar (.docx)</span><span>Yöntem taslağı + kaynakça</span><span>Yeniden üretilebilir paket</span></div>
-</div>
-</div>
-</div>
-<div class="sta-alt"><span class="sta-acd" data-sta-acd></span><p class="sta-balon" data-sta-balon aria-live="polite"></p></div>
-<div class="sta-cubuk" aria-hidden="true"><i></i></div>
-</div>
-</div>
-<div class="sta-son">
-<ul class="sta-aile" aria-label="Acadex Stat analizleri">
-<li style="--c:#2F6BFF">t testleri ve ANOVA</li><li style="--c:#7A5BD6">Korelasyon ve regresyon</li><li style="--c:#E07035">Parametrik olmayan testler</li><li style="--c:#2FA36B">AFA, DFA ve güvenirlik</li><li style="--c:#C9529E">Lojistik ve karma modeller</li><li style="--c:#0E6F7C">Meta-analiz</li><li style="--c:#D99A00">Bayes faktörleri</li><li style="--c:#5B6582">Pivot tablo ve grafik oluşturucu</li>
-</ul>
-<h3>Doksandan fazla analiz, tek tarayıcı sekmesi.</h3>
-<div class="sta-git"><a class="sta-btn" href="analiz/stat/">Acadex Stat'ı aç <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sta-lnk" href="analiz/">neler yapabildiğine bak</a></div>
-<small>Kurulum yok · veri tarayıcında kalır · .sav, .xlsx ve .csv açar</small>
-</div>
-</section>
 
 <section id="gizlilik" style="background: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 130px 28px">
@@ -4485,8 +4387,6 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <script src="js/acadex-kampus-tur.js"></script>
 <script src="js/acadingo-tanitim.js"></script>
 <script src="js/acadex-formulo.js"></script>
-<script src="js/acadex-stat-tanitim.js"></script>
-<script src="js/acadex-bolum-ray.js"></script>
 <script src="js/acadex-atolye-tanitim.js"></script>
 <script src="js/acadex-dert.js"></script>
 <script src="js/acadex-sahne-canli.js"></script>

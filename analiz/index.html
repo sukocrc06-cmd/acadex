@@ -2,8 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="/favicon.ico">
-<meta name="description" content="Acadex Analiz: temel istatistik, SEM, PLS-SEM ve güç analizi tek tarayıcı panelinde. İlk modül Acadex Stat açık.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico">
+<meta name="description" content="Acadex Analiz: tarayıcıda çalışan akademik istatistik paneli. Acadex Stat açık: 90'dan fazla analiz, APA 7 tablolar, bulgular ve yöntem taslağı. SEM, PLS-SEM ve güç analizi yakında.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acadex Analiz — Dört analiz programı, tek panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +115,81 @@ h2 em{font-style:italic;color:var(--mute)}
 .apa small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--stat);margin-bottom:6px}
 .note{position:absolute;right:18px;bottom:14px;font-family:var(--mono);font-size:.66rem;color:#5a6690}
 
+
+/* LOGO (16.12.2026): çan eğrisi A; sayfa açılınca eğri kendini çizer */
+.logo-svg{width:32px;height:32px;display:block;flex:none}
+.logo-svg .lg-c{stroke-dasharray:1;stroke-dashoffset:0;animation:lgCiz 1.4s cubic-bezier(.6,.05,.25,1) .15s both}
+.logo-svg .lg-x{animation:lgBar .5s ease-out 1.25s both}
+.logo-svg .lg-m{animation:lgBar .5s ease-out 1.45s both}
+@keyframes lgCiz{from{stroke-dashoffset:1}}
+@keyframes lgBar{from{opacity:0}}
+.logo:hover .lg-c{animation:lgCiz 1s cubic-bezier(.6,.05,.25,1) both}
+
+/* RAPOR SAHNESİ (16.12.2026): çıktı kartları Word sayfasına uçar, bulgular yazılır, yöntem + kaynakça eklenir.
+   Varsayılan (GSAP yok / hareket azaltılmış) = son durum; betik başlangıç durumlarını kendisi kurar. */
+.rapor{padding:110px 0 0}
+.rp-pin{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;align-items:center}
+.rp-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:center}
+.rp-sol{display:flex;flex-direction:column;gap:14px}
+.rp-pencere{position:relative;z-index:3;border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,#0d1530,#070c1d);overflow:visible;box-shadow:0 40px 120px -50px rgba(255,92,168,.25)}
+.rp-pencere .stage-bar .mod{color:var(--stat)}
+.rp-kart{z-index:4}
+.rp-kartlar{display:grid;gap:12px;padding:18px}
+.rp-kart{position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(15,24,48,.9);padding:12px 14px;will-change:transform}
+.rp-kart small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--mute);margin-bottom:6px}
+.rp-kart .tbl{font-size:.7rem}
+.rp-kart .tbl th,.rp-kart .tbl td{padding:5px 6px}
+.rp-kart p{font-size:.78rem;line-height:1.5;color:var(--ink)}
+.rp-kart svg{width:100%;height:84px;display:block}
+.rp-adim{list-style:none;display:grid;gap:6px;font-family:var(--mono);font-size:.74rem;color:var(--mute)}
+.rp-adim li{display:flex;align-items:center;gap:10px;transition:color .3s}
+.rp-adim li::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none;transition:background .3s}
+.rp-adim li.on{color:var(--ink)}
+.rp-adim li.on::before{background:var(--pls);border-color:var(--pls);box-shadow:0 0 10px var(--pls)}
+.rp-sag{position:relative;height:min(82vh,700px);perspective:1600px}
+.rp-sayfa{position:absolute;inset:0;margin:0 auto;max-width:560px;background:#fbfaf6;color:#1b2033;border-radius:6px;padding:34px 40px;box-shadow:0 50px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);font-family:'Times New Roman',Times,Georgia,serif;font-size:.8rem;line-height:1.55;overflow:hidden;transform-origin:left center}
+.rp-sayfa .rp-ust{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.58rem;color:#8b90a3;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;border-bottom:1px solid #e4e2da;padding-bottom:8px}
+.rp-sayfa h5{font-size:.86rem;font-weight:700;margin:0 0 4px;text-align:center}
+.rp-sayfa h6{font-size:.8rem;font-weight:700;margin:12px 0 6px}
+.rp-sayfa .rp-tno{font-weight:700;margin-top:4px}
+.rp-sayfa .rp-tad{font-style:italic;margin-bottom:6px}
+.rp-apa{width:100%;border-collapse:collapse;font-size:.74rem;margin-bottom:4px}
+.rp-apa th{font-weight:400;font-style:italic;border-top:1.4px solid #1b2033;border-bottom:1px solid #1b2033;padding:4px 6px;text-align:center}
+.rp-apa td{padding:4px 6px;text-align:center}
+.rp-apa th:first-child,.rp-apa td:first-child{text-align:left;font-style:normal}
+.rp-apa tbody tr:last-child td{border-bottom:1.4px solid #1b2033}
+.rp-dn{font-size:.66rem;color:#4a5068}
+.rp-yazi{text-indent:2em;min-height:5.2em;margin:8px 0}
+.rp-yazi .im{display:inline-block;width:1px;height:1em;background:#1b2033;vertical-align:-2px;margin-left:1px;animation:rpIm 1s steps(1) infinite}
+@keyframes rpIm{50%{opacity:0}}
+.rp-sekil svg{width:72%;height:auto;display:block;margin:2px auto 0}
+.rp-sekil .rp-tad{text-align:left}
+.rp-s2{z-index:2}
+.rp-kay p{padding-left:2em;text-indent:-2em;margin-bottom:5px;font-size:.74rem}
+.rp-son{position:absolute;left:0;right:0;bottom:-58px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.rp-son span{font-family:var(--mono);font-size:.72rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(15,24,48,.9);color:var(--mute)}
+.rp-son span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.rp-son span.ok{color:var(--pls);border-color:rgba(182,255,92,.4)}
+@media (max-width:900px){
+  .rapor{padding-top:80px}
+  .rp-pin{height:auto;min-height:0;display:block}
+  .rp-grid{grid-template-columns:1fr;gap:24px}
+  .rp-pencere{display:none}
+  .rp-adim{grid-auto-flow:column;justify-content:center;font-size:.68rem;gap:12px}
+  .rp-sag{height:auto;perspective:none;display:grid;gap:16px;padding-bottom:70px}
+  .rp-sayfa{position:relative;inset:auto;padding:24px 22px;font-size:.78rem}
+  .rp-son{position:static;margin-top:4px}
+  .rp-sag{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.logo-svg *{animation:none!important}}
+.rp-statik .rp-pin{height:auto;min-height:0;padding:60px 0 40px}
+.rp-statik .rp-sag{height:auto;display:grid;gap:18px;padding-bottom:70px;perspective:none}
+.rp-statik .rp-sayfa{position:relative;inset:auto}
+.rp-statik .rp-son{position:static}
+.rp-statik .rp-sag{padding-bottom:0}
+.rp-statik .rp-adim li{color:var(--ink)}
+.rp-statik .rp-adim li::before{background:var(--pls);border-color:var(--pls)}
+
 /* MODULES */
 .mods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .mod-card{position:relative;padding:30px 26px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(15,24,48,.8),rgba(6,10,24,.6));overflow:hidden;transition:transform .35s,border-color .35s}
@@ -214,9 +290,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="./" class="logo"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>Analiz</small></a>
+    <a href="./" class="logo" aria-label="Acadex Analiz ana sayfa"><svg class="logo-svg" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="axA" x1="4" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4de8ff"/><stop offset=".4" stop-color="#ff5ca8"/><stop offset=".72" stop-color="#ffc24d"/><stop offset="1" stop-color="#b6ff5c"/></linearGradient></defs><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#0f1830" stroke="rgba(150,175,255,.22)"/><path class="lg-m" d="M16 6.5V25.5" stroke="#e9eeff" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="1.4 1.9"/><path class="lg-c" pathLength="1" d="M4 25.5C9 25.5 11.2 6.5 16 6.5S23 25.5 28 25.5" fill="none" stroke="url(#axA)" stroke-width="2.6" stroke-linecap="round"/><path class="lg-x" d="M10 19H22" stroke="#e9eeff" stroke-width="2.1" stroke-linecap="round"/></svg>Acadex <small>Analiz</small></a>
     <nav class="nav-links" id="navLinks">
       <a href="#hikaye">Nasıl Görünür</a>
+      <a href="#rapor">Rapor</a>
       <a href="#moduller">Modüller</a>
       <a href="#dogruluk">Doğruluk</a>
       <a href="#paketler">Paketler</a>
@@ -232,15 +309,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><b></b>Yeni · Acadex Stat açıldı (beta)</div>
+      <div class="eyebrow"><b></b>Yeni · Acadex Stat 2.0: rapor, denetçi ve meta-analiz</div>
       <h1 class="hero-title"><span class="split-line"><span>Dört analiz programı.</span></span><span class="split-line"><span><em>Tek panel.</em></span></span></h1>
-      <p class="lead hero-fade">Temel istatistik, kovaryans tabanlı SEM, PLS-SEM ve güç analizi tek bir tarayıcı panelinde. Kurulum ve ayrı lisans gerekmez. Sonuçların APA 7 formatında, rapora hazır gelir.</p>
+      <p class="lead hero-fade">İstatistik, kovaryans tabanlı SEM, PLS-SEM ve güç analizi tek bir tarayıcı panelinde. İlk modül Acadex Stat açık: 90'dan fazla analiz, APA 7 tablolar ve hazır bulgular paragrafı. Kurulum yok; veri tarayıcında kalır.</p>
       <div class="hero-ctas hero-fade">
         <a href="stat/" class="btn btn-primary">Acadex Stat'ı başlat →</a>
         <a href="#hikaye" class="btn btn-ghost">Nasıl çalıştığını gör</a>
       </div>
       <div class="hero-stats hero-fade">
-        <div><strong>4</strong>modül</div>
+        <div><strong>90+</strong>analiz</div>
         <div><strong>APA 7</strong>otomatik rapor</div>
         <div><strong>.sav .xlsx .csv</strong>veri desteği</div>
       </div>
@@ -254,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <div class="marquee"><div class="marquee-track" id="marquee">
-  <span>t-Testi</span><span>ANOVA</span><span>Regresyon</span><span>Açımlayıcı Faktör Analizi</span><span>Doğrulayıcı Faktör Analizi</span><span>Yapısal Eşitlik Modeli</span><span>PLS-SEM</span><span>Bootstrap</span><span>Aracı Değişken</span><span>Düzenleyici Değişken</span><span>Cronbach α</span><span>Ki-Kare</span><span>Güç Analizi</span><span>Örneklem Büyüklüğü</span>
+  <span>t-Testi</span><span>ANOVA</span><span>Regresyon</span><span>Açımlayıcı Faktör Analizi</span><span>Doğrulayıcı Faktör Analizi</span><span>Yapısal Eşitlik Modeli</span><span>PLS-SEM</span><span>Bootstrap</span><span>Aracı Değişken</span><span>Düzenleyici Değişken</span><span>Cronbach α</span><span>Ki-Kare</span><span>Güç Analizi</span><span>Örneklem Büyüklüğü</span><span>Meta-Analiz</span><span>Bayes Faktörü</span><span>Karma Modeller</span><span>Lojistik Regresyon</span><span>ROC Eğrisi</span><span>Kapsam Geçerliği</span>
 </div></div>
 
 <!-- STORY -->
@@ -275,23 +352,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="step" data-layer="1" data-mod="Acadex Stat" data-color="#4de8ff" style="--c:var(--stat)"><div class="step-inner">
           <div class="step-tag">02 · Acadex Stat</div>
           <h3>Testi seç, varsayımlar arka planda kontrol edilsin.</h3>
-          <p>t-testi, ANOVA, regresyon, faktör analizi. Normallik ve varyans homojenliği otomatik kontrol edilir; etki büyüklüğü ve güven aralığı her zaman yanında gelir.</p>
-          <div class="chip-row"><span class="chip">Levene</span><span class="chip">Shapiro-Wilk</span><span class="chip">Cohen d</span></div>
+          <p>Hangi testi seçeceğini bilmiyorsan sihirbaz sorar. Normallik ve varyans homojenliği kontrol edilir; analiz denetçisi yanlış test seçimini, küçük örneklemi ve varsayım ihlallerini işaretler. Etki büyüklüğü ve güven aralığı her zaman yanında gelir.</p>
+          <div class="chip-row"><span class="chip">Levene</span><span class="chip">Shapiro-Wilk</span><span class="chip">Cohen d</span><span class="chip">denetçi</span></div>
         </div></div>
         <div class="step" data-layer="2" data-mod="Acadex SEM" data-color="#ff5ca8" style="--c:var(--sem)"><div class="step-inner">
-          <div class="step-tag">03 · Acadex SEM</div>
+          <div class="step-tag">03 · Acadex SEM · yakında</div>
           <h3>Modelini çiz, katsayılar okların üstüne yazılsın.</h3>
-          <p>Gizil değişkenleri ve göstergeleri sürükle bırak ile bağla. Doğrulayıcı faktör analizi ve yapısal model uyum indeksleriyle birlikte hesaplanır.</p>
+          <p>Gizil değişkenleri ve göstergeleri sürükle bırak ile bağla; yapısal model uyum indeksleriyle birlikte hesaplansın. Doğrulayıcı faktör analizi şimdiden Acadex Stat'ta.</p>
           <div class="chip-row"><span class="chip">CFI</span><span class="chip">TLI</span><span class="chip">RMSEA</span><span class="chip">SRMR</span></div>
         </div></div>
         <div class="step" data-layer="3" data-mod="Acadex PLS" data-color="#b6ff5c" style="--c:var(--pls)"><div class="step-inner">
-          <div class="step-tag">04 · Acadex PLS</div>
+          <div class="step-tag">04 · Acadex PLS · yakında</div>
           <h3>Küçük örneklem mi? Normal dağılmıyor mu? Sorun değil.</h3>
           <p>PLS-SEM ile bootstrap, aracı ve düzenleyici etkiler, HTMT ve R² tek tıkla. Yol katsayılarının güven aralıkları grafikle gösterilir.</p>
           <div class="chip-row"><span class="chip">Bootstrap</span><span class="chip">HTMT</span><span class="chip">f²</span><span class="chip">Q²</span></div>
         </div></div>
         <div class="step" data-layer="4" data-mod="Acadex Power" data-color="#ffc24d" style="--c:var(--pow)"><div class="step-inner">
-          <div class="step-tag">05 · Acadex Power</div>
+          <div class="step-tag">05 · Acadex Power · yakında</div>
           <h3>Kaç katılımcıya ihtiyacın var? Önceden bil.</h3>
           <p>Etki büyüklüğü, alfa ve hedef gücü gir; gereken örneklem büyüklüğü ve güç eğrisi anında çıksın. Tez önerinde gerekçen hazır olsun.</p>
           <div class="chip-row"><span class="chip">a priori</span><span class="chip">post hoc</span><span class="chip">duyarlılık</span></div>
@@ -366,6 +443,68 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+
+<!-- RAPOR SAHNESİ (16.12.2026): çıktıdan tez sayfasına -->
+<section class="rapor rp-statik" id="rapor">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0">
+      <div class="sec-kicker">Çıktıdan teze</div>
+      <h2 class="reveal-h">Tablo hazır, paragraf hazır, <em>kaynakça hazır.</em></h2>
+      <p>Acadex Stat çıktıyı bırakıp gitmez: tabloyu APA 7 biçiminde, bulgular paragrafını Türkçe, yöntem bölümünü kaynakçasıyla yazar. Sen yalnız kontrol edersin.</p>
+    </div>
+  </div>
+  <div class="rp-pin" id="rpPin">
+    <div class="wrap rp-grid">
+      <div class="rp-sol">
+        <div class="rp-pencere">
+          <div class="stage-bar"><i></i><i></i><i></i><span class="file">musteri_anketi.sav</span><span class="mod">Çıktı</span></div>
+          <div class="rp-kartlar">
+            <div class="rp-kart" data-k="0"><small>Bağımsız örneklem t testi</small>
+              <table class="tbl"><thead><tr><th>Grup</th><th>n</th><th>Ort.</th><th>SS</th><th>t</th><th>p</th></tr></thead>
+              <tbody><tr><td>Kadın</td><td>104</td><td>3.92</td><td>0.61</td><td>2.84</td><td>.005</td></tr><tr><td>Erkek</td><td>96</td><td>3.67</td><td>0.63</td><td></td><td></td></tr></tbody></table></div>
+            <div class="rp-kart" data-k="1"><small>APA 7 · otomatik yorum</small><p>Kadın katılımcıların memnuniyet puanları erkeklerden anlamlı düzeyde yüksektir, t(198) = 2.84, p = .005, d = 0.40.</p></div>
+            <div class="rp-kart" data-k="2"><small>Hata çubuğu grafiği · %95 GA</small>
+              <svg viewBox="0 0 240 84"><line x1="20" y1="76" x2="230" y2="76" stroke="#3a4670"/><rect x="58" y="22" width="44" height="54" rx="3" fill="#4de8ff" opacity=".75"/><rect x="138" y="32" width="44" height="44" rx="3" fill="#ff5ca8" opacity=".75"/><path d="M80 14V30M74 14H86M74 30H86M160 24V40M154 24H166M154 40H166" stroke="#e9eeff" stroke-width="1.5"/></svg></div>
+          </div>
+        </div>
+        <ol class="rp-adim" id="rpAdim"><li>Tablo 4.1 yerine oturur</li><li>Bulgular paragrafı yazılır</li><li>Şekil 4.1 eklenir</li><li>Yöntem ve kaynakça gelir</li></ol>
+      </div>
+      <div class="rp-sag">
+        <article class="rp-sayfa rp-s1" aria-label="Örnek bulgular sayfası">
+          <div class="rp-ust"><span>Tez · Bölüm 4</span><span>s. 47</span></div>
+          <h5>4. BULGULAR</h5>
+          <h6>4.1. Memnuniyet Puanlarının Cinsiyete Göre Karşılaştırılması</h6>
+          <div class="rp-slot" data-s="0">
+            <div class="rp-tno">Tablo 4.1</div>
+            <div class="rp-tad">Memnuniyet Puanlarının Cinsiyete Göre Bağımsız Örneklem t Testi Sonuçları</div>
+            <table class="rp-apa"><thead><tr><th>Grup</th><th>n</th><th>Ort.</th><th>SS</th><th>t</th><th>sd</th><th>p</th><th>d</th></tr></thead>
+            <tbody><tr><td>Kadın</td><td>104</td><td>3.92</td><td>0.61</td><td rowspan="2">2.84</td><td rowspan="2">198</td><td rowspan="2">.005</td><td rowspan="2">0.40</td></tr><tr><td>Erkek</td><td>96</td><td>3.67</td><td>0.63</td></tr></tbody></table>
+            <div class="rp-dn"><i>Not.</i> d = Cohen'in etki büyüklüğü. Levene F = 0.42, p = .518.</div>
+          </div>
+          <p class="rp-yazi rp-slot" data-s="1" id="rpYazi">Tablo 4.1'de görüldüğü gibi, kadın katılımcıların memnuniyet puanları (<i>Ort.</i> = 3.92, <i>SS</i> = 0.61) erkek katılımcılarınkinden (<i>Ort.</i> = 3.67, <i>SS</i> = 0.63) anlamlı düzeyde yüksektir, <i>t</i>(198) = 2.84, <i>p</i> = .005, <i>d</i> = 0.40. Etki büyüklüğü küçük ile orta arasındadır (Cohen, 1988).</p>
+          <div class="rp-sekil rp-slot" data-s="2">
+            <div class="rp-tno">Şekil 4.1</div>
+            <div class="rp-tad">Cinsiyete Göre Memnuniyet Ortalamaları (%95 Güven Aralığı)</div>
+            <svg viewBox="0 0 240 90"><line x1="20" y1="82" x2="230" y2="82" stroke="#1b2033"/><rect x="58" y="26" width="44" height="56" fill="#cfd5e6" stroke="#1b2033"/><rect x="138" y="36" width="44" height="46" fill="#9aa3bd" stroke="#1b2033"/><path d="M80 18V34M74 18H86M74 34H86M160 28V44M154 28H166M154 44H166" stroke="#1b2033" stroke-width="1.2"/><text x="80" y="90" font-size="7" text-anchor="middle" fill="#1b2033">Kadın</text><text x="160" y="90" font-size="7" text-anchor="middle" fill="#1b2033">Erkek</text></svg>
+          </div>
+        </article>
+        <article class="rp-sayfa rp-s2" aria-label="Örnek yöntem ve kaynakça sayfası">
+          <div class="rp-ust"><span>Tez · Bölüm 3 ve Kaynakça</span><span>s. 38 · 92</span></div>
+          <h6>3.4. Verilerin Analizi</h6>
+          <p class="rp-yazi" style="min-height:0">Gruplar arasındaki farkı incelemek için bağımsız örneklem <i>t</i> testi kullanılmıştır. Varsayımlar test edilmeden önce dağılımın normalliği Shapiro-Wilk testiyle (Shapiro ve Wilk, 1965), varyansların eşitliği Levene testiyle (Levene, 1960) incelenmiştir. Etki büyüklüğü Cohen'in <i>d</i> değeriyle raporlanmış, anlamlılık düzeyi .05 alınmıştır.</p>
+          <h5 style="margin-top:22px">KAYNAKÇA</h5>
+          <div class="rp-kay">
+            <p>Cohen, J. (1988). <i>Statistical power analysis for the behavioral sciences</i> (2nd ed.). Lawrence Erlbaum Associates.</p>
+            <p>Levene, H. (1960). Robust tests for equality of variances. In I. Olkin (Ed.), <i>Contributions to probability and statistics</i> (pp. 278–292). Stanford University Press.</p>
+            <p>Shapiro, S. S., &amp; Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). <i>Biometrika, 52</i>(3–4), 591–611.</p>
+          </div>
+        </article>
+        <div class="rp-son" id="rpSon"><span>Word'e aktar (.docx)</span><span>Yöntem taslağı</span><span class="ok">✓ denetçi: uyarı yok</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MODULES -->
 <section id="moduller">
   <div class="wrap">
@@ -378,28 +517,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <article class="mod-card" style="--c:var(--stat)">
         <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
         <h3>Acadex <span>Stat</span></h3>
-        <div class="mod-like">SPSS kullanıcılarına tanıdık</div>
-        <p>Betimsel istatistikten çok değişkenli analize kadar temel istatistik.</p>
-        <ul><li>t-testi, ANOVA, MANOVA</li><li>Korelasyon ve regresyon</li><li>Açımlayıcı faktör analizi, Cronbach α</li><li>Parametrik olmayan testler</li></ul>
+        <div class="mod-like">SPSS kullanıcılarına tanıdık · şimdi açık</div>
+        <p>Betimselden çok düzeyli modellere 90'dan fazla analiz; çıktıdan tez bölümüne.</p>
+        <ul><li>t-testi, ANOVA, MANOVA, karma modeller</li><li>Doğrusal ve lojistik regresyon, GEE</li><li>AFA, DFA, güvenirlik, madde analizi</li><li>Meta-analiz ve Bayes faktörleri</li><li>Bulgular, yöntem taslağı, analiz denetçisi</li></ul>
       </article>
       <article class="mod-card" style="--c:var(--sem)">
         <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="6" cy="12" rx="4" ry="3"/><ellipse cx="18" cy="12" rx="4" ry="3"/><path d="M10 12h4"/></svg></div>
         <h3>Acadex <span>SEM</span></h3>
-        <div class="mod-like">AMOS kullanıcılarına tanıdık</div>
+        <div class="mod-like">AMOS kullanıcılarına tanıdık · yakında</div>
         <p>Kovaryans tabanlı yapısal eşitlik modelleri, çizerek.</p>
         <ul><li>Sürükle bırak path diyagramı</li><li>Doğrulayıcı faktör analizi</li><li>Uyum indeksleri ve modifikasyon önerileri</li><li>Çok gruplu analiz</li></ul>
       </article>
       <article class="mod-card" style="--c:var(--pls)">
         <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6.8l9 4.4M7.5 17.2l9-4.4"/></svg></div>
         <h3>Acadex <span>PLS</span></h3>
-        <div class="mod-like">SmartPLS kullanıcılarına tanıdık</div>
+        <div class="mod-like">SmartPLS kullanıcılarına tanıdık · yakında</div>
         <p>Varyans tabanlı PLS-SEM; tahmin odaklı ve esnek.</p>
         <ul><li>Bootstrap ile anlamlılık testi</li><li>Aracı ve düzenleyici etkiler</li><li>HTMT, AVE, R², f², Q²</li><li>Ölçüm ve yapısal model raporu</li></ul>
       </article>
       <article class="mod-card" style="--c:var(--pow)">
         <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20c4-1 6-14 9-14s4 9 9 9"/><path d="M3 9h18" stroke-dasharray="2 3"/></svg></div>
         <h3>Acadex <span>Power</span></h3>
-        <div class="mod-like">G*Power kullanıcılarına tanıdık</div>
+        <div class="mod-like">G*Power kullanıcılarına tanıdık · yakında</div>
         <p>Çalışmayı başlatmadan önce örneklem büyüklüğünü planla.</p>
         <ul><li>a priori, post hoc, duyarlılık</li><li>t, F, χ², korelasyon, regresyon</li><li>SEM ve PLS için örneklem hesabı</li><li>Etkileşimli güç eğrileri</li></ul>
       </article>
@@ -415,9 +554,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2 class="reveal-h">Kurulum yok. <em>Lisans anahtarı yok.</em></h2>
     </div>
     <div class="how" id="how">
-      <div class="how-step"><div class="how-num">01</div><h4>Giriş yap</h4><p>Acadex hesabınla panele gir. Bilgisayar, tablet veya telefondan.</p></div>
-      <div class="how-step"><div class="how-num">02</div><h4>Veriyi yükle, analizi seç</h4><p>Dört modül arasında aynı veri dosyasıyla geçiş yap; veriyi tekrar yüklemene gerek kalmaz.</p></div>
-      <div class="how-step"><div class="how-num">03</div><h4>Raporu indir</h4><p>Tablolar ve grafikler APA 7 formatında Word ve PDF olarak hazır.</p></div>
+      <div class="how-step"><div class="how-num">01</div><h4>Aç</h4><p>Acadex Stat doğrudan tarayıcında açılır; kurulum yok. Bilgisayar, tablet veya telefondan.</p></div>
+      <div class="how-step"><div class="how-num">02</div><h4>Veriyi yükle, analizi seç</h4><p>.sav, .xlsx ya da .csv aç. Hesaplar tarayıcında yapılır; veri hiçbir sunucuya gönderilmez.</p></div>
+      <div class="how-step"><div class="how-num">03</div><h4>Raporu indir</h4><p>Tablolar, grafikler ve bulgular paragrafı APA 7 biçiminde Word'e; yazdırarak PDF'e.</p></div>
       <div class="how-prog" id="howProg"></div>
     </div>
   </div>
@@ -429,12 +568,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="sec-head" style="margin-bottom:0">
       <div class="sec-kicker">Doğruluk</div>
       <h2 class="reveal-h">Sonuçlarına <em>güvenebilmelisin.</em></h2>
-      <p>Bir tez savunmasında “program böyle verdi” yetmez. Bu yüzden her analiz, akademik literatürde kabul görmüş yöntemlerle hesaplanır ve şeffaf biçimde belgelenir.</p>
+      <p>Bir tez savunmasında “program böyle verdi” yetmez. Bu yüzden her analiz literatürde kabul görmüş yöntemlerle hesaplanır, referans yazılımlarla karşılaştırılarak test edilir ve şeffaf biçimde belgelenir.</p>
     </div>
     <div class="trust-list">
-      <div class="trust-item"><div class="ti">01</div><div><h4>Referans yazılımlarla karşılaştırma</h4><p>Her modül yayın öncesinde aynı veri setlerinde referans programların sonuçlarıyla karşılaştırılarak doğrulanır.</p></div></div>
-      <div class="trust-item"><div class="ti">02</div><div><h4>Kabul görmüş yöntemler</h4><p>Hesaplamalar, akademik çevrede yaygın kullanılan açık kaynaklı istatistik kütüphanelerine dayanır.</p></div></div>
-      <div class="trust-item"><div class="ti">03</div><div><h4>Kaynakça hazır</h4><p>Her çıktının altında kullanılan yöntem ve atıf bilgisi yer alır; tezine doğrudan ekleyebilirsin.</p></div></div>
+      <div class="trust-item"><div class="ti">01</div><div><h4>Referans yazılımlarla karşılaştırma</h4><p>Hesaplar kendi kodumuz; her sürümde aynı veri setlerinde SciPy, statsmodels, pingouin ve semopy sonuçlarıyla otomatik testlerde karşılaştırılır.</p></div></div>
+      <div class="trust-item"><div class="ti">02</div><div><h4>Doğrulama raporu panelde</h4><p>Yardım › Doğrulama raporu, her analizin hangi referansla karşılaştırıldığını gösterir. Bilinen farklar ve yaklaşık yöntemler açıkça yazılır.</p></div></div>
+      <div class="trust-item"><div class="ti">03</div><div><h4>Denetçi ve kaynakça</h4><p>Analiz denetçisi varsayım ihlallerini ve yanlış test seçimini işaretler; yöntem taslağı yalnız kullandığın testlerin APA 7 kaynakçasıyla gelir.</p></div></div>
     </div>
   </div>
 </section>
@@ -448,7 +587,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Her modül ayrı bir paket olacak. İlk modül Acadex Stat beta olarak açık; SEM, PLS ve Power sırayla geliyor.</p>
     </div>
     <div class="pk-grid">
-      <div class="pk" style="--c:var(--stat)"><div class="dot"></div><h4>Acadex Stat</h4><div class="pk-like">temel istatistik</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Betimsel ve çıkarımsal testler</li><li>Faktör analizi, güvenirlik</li><li>APA 7 rapor</li></ul><a href="stat/" class="btn btn-primary">Aç →</a></div>
+      <div class="pk" style="--c:var(--stat)"><div class="dot"></div><h4>Acadex Stat</h4><div class="pk-like">istatistik · 90+ analiz</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Betimsel ve çıkarımsal testler</li><li>AFA, DFA, güvenirlik, meta-analiz</li><li>APA 7 tablo, bulgular, yöntem</li></ul><a href="stat/" class="btn btn-primary">Aç →</a></div>
       <div class="pk" style="--c:var(--sem)"><div class="dot"></div><h4>Acadex SEM</h4><div class="pk-like">kovaryans tabanlı SEM</div><div class="price">Yakında</div><div class="price-sub">fiyat açıklanacak</div><ul><li>Path diyagramı tuvali</li><li>DFA ve yapısal model</li><li>Uyum indeksleri</li></ul><a href="#paketler" class="btn btn-ghost">Yakında</a></div>
       <div class="pk" style="--c:var(--pls)"><div class="dot"></div><h4>Acadex PLS</h4><div class="pk-like">PLS-SEM</div><div class="price">Yakında</div><div class="price-sub">fiyat açıklanacak</div><ul><li>Bootstrap</li><li>Aracı / düzenleyici etki</li><li>Ölçüm modeli raporu</li></ul><a href="#paketler" class="btn btn-ghost">Yakında</a></div>
       <div class="pk" style="--c:var(--pow)"><div class="dot"></div><h4>Acadex Power</h4><div class="pk-like">güç analizi</div><div class="price">Yakında</div><div class="price-sub">fiyat açıklanacak</div><ul><li>Örneklem hesabı</li><li>Güç eğrileri</li><li>SEM/PLS örneklem</li></ul><a href="#paketler" class="btn btn-ghost">Yakında</a></div>
@@ -464,7 +603,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="cta">
   <div class="wrap">
     <h2 class="reveal-h">Analizin hazır olsun, <em>sen yazmaya odaklan.</em></h2>
-    <p>İlk modül Acadex Stat açık: veri dosyanı yükle, analizini seç, APA tablosu hazır.</p>
+    <p>İlk modül Acadex Stat açık: veri dosyanı yükle, analizini seç; APA tablosu, bulgular paragrafı ve kaynakça hazır.</p>
     <a href="stat/" class="btn btn-primary">Acadex Stat'ı aç →</a>
   </div>
 </section>
@@ -472,7 +611,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Acadex · Acadex Analiz</div>
+    <div class="logo" style="font-size:.95rem"><svg class="logo-svg" style="width:24px;height:24px" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="axB" x1="4" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4de8ff"/><stop offset=".4" stop-color="#ff5ca8"/><stop offset=".72" stop-color="#ffc24d"/><stop offset="1" stop-color="#b6ff5c"/></linearGradient></defs><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#0f1830" stroke="rgba(150,175,255,.22)"/><path class="lg-m" d="M16 6.5V25.5" stroke="#e9eeff" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="1.4 1.9"/><path class="lg-c" pathLength="1" d="M4 25.5C9 25.5 11.2 6.5 16 6.5S23 25.5 28 25.5" fill="none" stroke="url(#axB)" stroke-width="2.6" stroke-linecap="round"/><path class="lg-x" d="M10 19H22" stroke="#e9eeff" stroke-width="2.1" stroke-linecap="round"/></svg>© 2026 Acadex · Acadex Analiz</div>
     <div class="disclaimer">SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.</div>
   </div>
 </footer>
@@ -675,6 +814,57 @@ document.querySelectorAll('.step').forEach(step => {
   }
 });
 setLayer(0, document.querySelector('.step'));
+
+
+/* Rapor sahnesi (16.12.2026): çıktı kartları Word sayfasındaki yerlerine uçar, paragraf yazılır,
+   yöntem + kaynakça sayfası gelir. Varsayılan sınıf rp-statik = son durum (GSAP yok / hareket azaltılmış). */
+(() => {
+  const sec = document.getElementById('rapor'); if (!sec) return;
+  const yazi = document.getElementById('rpYazi');
+  const parcalar = yazi.innerHTML.split(/(<i>[^<]*<\/i>)/).filter(Boolean).map(s => /^<i>/.test(s) ? { t: s.slice(3, -4), i: 1 } : { t: s, i: 0 });
+  const toplam = parcalar.reduce((a, p) => a + p.t.length, 0);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let sonN = -1;
+  const yaz = u => {
+    const n = Math.round(toplam * Math.max(0, Math.min(1, u))); if (n === sonN) return; sonN = n;
+    let kalan = n, h = '';
+    for (const p of parcalar) { if (kalan <= 0) break; const s = esc(p.t.slice(0, kalan)); kalan -= p.t.length; h += p.i ? '<i>' + s + '</i>' : s; }
+    yazi.innerHTML = h + (n < toplam ? '<span class="im"></span>' : '');
+  };
+  const adim = [...document.querySelectorAll('#rpAdim li')];
+  const adimYak = k => adim.forEach((li, j) => li.classList.toggle('on', j < k));
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+    sec.classList.remove('rp-statik');
+    const kart = [...sec.querySelectorAll('.rp-kart')], slot = [...sec.querySelectorAll('.rp-s1 .rp-slot')];
+    const s1 = sec.querySelector('.rp-s1'), s2 = sec.querySelector('.rp-s2'), son = document.getElementById('rpSon');
+    const fark = (k, s, ek) => () => { const a = k.getBoundingClientRect(), b = s.getBoundingClientRect(), sc = gsap.getProperty(k, 'scale') || 1;
+      return ek === 'x' ? b.left - a.left + gsap.getProperty(k, 'x') : ek === 'y' ? b.top - a.top + gsap.getProperty(k, 'y') : Math.min(1.4, b.width / (a.width / sc)); };
+    gsap.set(slot, { opacity: 0 }); gsap.set(s2, { xPercent: 115, rotate: 5, opacity: 0 }); gsap.set(son, { opacity: 0, y: 16 });
+    const ilerle = { u: 0 };
+    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onUpdate: () => { const p = tl.time(); adimYak(p > 7.2 ? 4 : p > 5 ? 3 : p > 2.2 ? 2 : p > 1 ? 1 : 0); } });
+    kart.forEach((k, i) => {
+      const t = i * 2.2, s = slot[i];
+      tl.to(k, { x: fark(k, s, 'x'), y: fark(k, s, 'y'), scale: fark(k, s, 's'), transformOrigin: 'left top', duration: 1 }, t)
+        .to(k, { opacity: 0, duration: .3, ease: 'none' }, t + .85)
+        .to(s, { opacity: 1, duration: .3, ease: 'none' }, t + .8);
+      if (i === 1) tl.fromTo(ilerle, { u: 0 }, { u: 1, duration: 1.3, ease: 'none', onUpdate: () => yaz(ilerle.u) }, t + .85);
+    });
+    tl.to(s1, { scale: .9, x: -40, rotate: -2.5, opacity: .45, duration: 1.1 }, 6.8)
+      .to(s2, { xPercent: 0, rotate: 0, opacity: 1, duration: 1.2, ease: 'power3.out' }, 6.9)
+      .to(son, { opacity: 1, y: 0, duration: .5 }, 8.1)
+      .to({}, { duration: .6 });
+    ScrollTrigger.create({ trigger: '#rpPin', start: 'top top', end: '+=330%', pin: true, scrub: .8, animation: tl, invalidateOnRefresh: true });
+    return () => { sec.classList.add('rp-statik'); yaz(1); adimYak(4); gsap.set([kart, slot, s1, s2, son], { clearProps: 'all' }); };
+  });
+  mm.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const ogeler = [...sec.querySelectorAll('.rp-s1 .rp-slot, .rp-s2, #rpSon')];
+    ogeler.forEach(o => gsap.from(o, { opacity: 0, y: 30, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: o, start: 'top 88%' } }));
+    const ilerle = { u: 0 }; yaz(0);
+    gsap.to(ilerle, { u: 1, duration: 2.4, ease: 'none', onUpdate: () => yaz(ilerle.u), scrollTrigger: { trigger: yazi, start: 'top 80%' } });
+    return () => yaz(1);
+  });
+})();
 
 // Module cards
 gsap.from('.mod-card', { y: 70, opacity: 0, rotate: 1.5, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.mods', start: 'top 80%' } });
