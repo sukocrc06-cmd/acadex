@@ -13,6 +13,7 @@
       karmaşık örneklem regresyonu (statsmodels küme-sağlam × G/(G−1)), CATPCA/CATREG sayısal = PCA/OLS; girdiler tests/fixtures/analiz-stat-faz9.json
    G) Faz 10: DFA (semopy; F_min, standart yükler, faktör korelasyonu, χ² ve CFI/TLI N ölçeğinde), Lawshe kritik KGO
       (Ayre ve Scally, 2014 tablosu), söz dizimi blokları ve .sav tarih biçimi kancaları
+   H) Faz 11: meta-analiz (statsmodels / SciPy REML), pivot / grafik oluşturucu / kart notu / seçili dışa aktarım / atıf kancaları
    E) Faz 7 (SPSS kapsamı): ROC, kappa, CMH/Breslow-Day, ICC, işaret, iki örneklem K-S, Dunnett = SciPy/statsmodels;
       SPSS söz dizimi çevirmeni ve arayüz kancaları yerinde
    Çalıştır: node tests/analiz-stat.js
@@ -77,7 +78,7 @@ t('A7 tarayıcı uygulaması: ham veri sunucuya gitmez (yalnız tablolar + APA),
 
 /* --- B: hesap doğruluğu (SciPy referansları, 16.12.2026) --- */
 const ctx = { console, Math, JSON, Float64Array, Array, Number, Object, Set, Map, isFinite, isNaN }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js']) vm.runInContext(read(K + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), ctx, { filename: f });
+for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js', 'stats11.js']) vm.runInContext(read(K + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), ctx, { filename: f });
 const R = (e) => vm.runInContext(e, ctx);
 const yakin = (a, b, tol, ad) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${ad}: ${a} ≠ ${b}`);
 ctx.a = [12.1, 14.3, 11.8, 15.2, 13.9, 12.7, 14.8, 13.3, 12.2, 15.6]; ctx.b = [10.4, 11.9, 12.8, 10.1, 11.2, 13.0, 10.8, 11.5, 12.1, 10.9, 11.7];
@@ -205,6 +206,24 @@ t('G3 söz dizimi blokları (DO IF, LOOP, DO REPEAT, VECTOR) ve yeni komutlar (C
   for (const k of ['DO\\s+IF', 'LOOP', 'DO\\s+REPEAT', 'VECTOR']) assert.ok(ek.includes(`/^${k}\\b/i.test(st)`), k);
   for (const k of ['COUNT', 'AGGREGATE', 'VARSTOCASES', 'CASESTOVARS', 'NUMERIC']) assert.ok(ek.includes(`basla('${k}')`), k);
   assert.match(io, /v\.fmt = 'tarih'/); assert.match(d5, /v\.fmt === 'tarih' \? \(20 << 16\) \| \(11 << 8\)/); assert.match(d5, /GERI\.kaydet\(\)/);
+});
+
+/* --- H: Faz 11 --- */
+t('H1 meta-analiz: Hedges g = statsmodels; FE, DL, PM (τ², μ, SH, Q, I²) = combine_effects; REML ve Knapp-Hartung = SciPy; Egger = OLS; meta-regresyon REML', () => {
+  const M = F9.meta; ctx.MA = M; const es = R('MA.m1.map((_, i) => ST.esSMD(MA.m1[i], MA.s1[i], MA.n1[i], MA.m2[i], MA.s2[i], MA.n2[i]))'); dizi(es.map((e) => e.y), M.g, 1e-12, 'g'); ctx.my = es.map((e) => e.y); ctx.mv = es.map((e) => e.v);
+  for (const k of ['DL', 'PM']) { const r = R(`ST.meta(my, mv, { yontem: '${k}' })`); yakin(r.t2, M[k].tau2, 1e-8, k + ' τ²'); yakin(r.mu, M[k].mu, 1e-9, k + ' μ'); yakin(r.se, M[k].se, 1e-8, k + ' SH'); yakin(r.Q, M[k].q, 1e-10, 'Q'); yakin(r.I2, M[k].i2, 1e-10, 'I²'); }
+  const fe = R("ST.meta(my, mv, { yontem: 'FE' })"); yakin(fe.mu, M.DL.muFE, 1e-12, 'FE μ'); yakin(fe.se, M.DL.seFE, 1e-12, 'FE SH');
+  const re = R("ST.meta(my, mv, { yontem: 'REML' })"); yakin(re.t2, M.REML.tau2, 1e-6, 'REML τ²'); yakin(re.mu, M.REML.mu, 1e-8, 'REML μ'); yakin(R("ST.meta(my, mv, { yontem: 'REML', kh: true })").se, M.REML.seKH, 1e-8, 'KH SH');
+  const eg = R('ST.egger(my, mv)'); yakin(eg.b0, M.egger.b0, 1e-10, 'Egger'); yakin(eg.p, M.egger.p, 1e-8, 'Egger p');
+  ctx.mx = M.mreg.x; const mr = R("ST.metaReg(my, mv, mx.map(a => [a]), ['x'])"); yakin(mr.t2, M.mreg.tau2, 1e-6, 'MR τ²'); dizi(mr.coefs.map((c) => c.b), M.mreg.b, 1e-8, 'MR b'); dizi(mr.coefs.map((c) => c.se), M.mreg.se, 1e-7, 'MR SH');
+  const tf = R('ST.kirpDoldur([.9, .8, .75, .6, .55, .5, .45, .42, .4, .35, .3], [.45, .4, .38, .3, .28, .22, .2, .15, .12, .1, .08].map(s => s * s))'); assert.ok(tf.k0 > 0 && tf.taraf === 'sol' && tf.mu < .5, 'kırp-doldur asimetrik veride sola ekler');
+  const or = R('ST.esOR(0, 25, 4, 21)'); yakin(or.y, Math.log(.5 * 21.5 / (25.5 * 4.5)), 1e-12, 'OR sıfır hücre'); yakin(R('ST.esCor(.3, 50)').v, 1 / 47, 1e-15, 'Fisher z');
+});
+t('H2 arayüz: pivot tepsisi ve dışa aktarım dönüşümü, grafik oluşturucu, kart notu (Word\'e), çıktı ağacında sıralama/seçim, Yardım menüsü (atıf, doğrulama raporu)', () => {
+  const app = read(K + 'app.js'), ek = read(K + 'ek11.js'), d5 = read(K + 'data5.js'), an = read(K + 'analyses11.js');
+  assert.match(app, /PIV\.tepsi\(o, b0, k\)/); assert.match(app, /PIV\.bagla\(o, el\); NOT8\.bagla\(o, el\)/); assert.match(ek, /if \(b && b\.t === 'pivot'\) \{ const t = PIV\.tablo/); assert.match(d5, /if \(o\.not\) body \+= para/);
+  for (const f of ['seciliWord', 'seciliYazdir', 'dlgAtif', 'dlgDogrulama', 'dlgKisayol']) assert.ok(app.includes(f + '()'), f); for (const a of ['meta_es', 'meta_smd', 'meta_kor', 'meta_or', 'pivot', 'gb']) assert.ok(app.includes(`openAnalysis('${a}')`), a);
+  assert.match(an, /AN\.gb = \{/); assert.match(app, /not: o\.not/);
 });
 
 /* --- C: Supabase --- */

@@ -200,6 +200,7 @@ async function exportDocx(ids) {
     body += para(run('Acadex Stat — Analiz Çıktısı', { b: true, sz: 32 }), { after: 60 }) + para(run(`${S.ds.name} · N = ${DS.N()} · ${new Date().toLocaleString('tr-TR')} · ${VERSION}`, { sz: 18, color: '666666' }), { after: 360 });
     for (const o of S.outputs.filter(o => !ids || ids.includes(o.id))) {
       const def = AN[o.aid]; body += para(run(def.title, { b: true, sz: 28 }), { before: 240, after: 120, keep: true });
+      if (o.not) body += para(run('Not: ', { b: true, sz: 20 }) + run(o.not, { i: true, sz: 20 }), { after: 120 });
       const svgs = [...document.querySelectorAll(`.card[data-id="${o.id}"] .chart svg`)]; let si = 0;
       for (const [k, b0] of (o.blocks || []).entries()) { const b = EK.duzen(o, b0, k); if (b.gizli) continue;
         if (b.t === 'table') { tno++; body += para(run(`Tablo ${tno}`, { b: true }), { after: 0, keep: true }) + para(run(b.title + (b.sub ? ` (${b.sub})` : ''), { i: true }), { after: 80, keep: true }) + docTable(b) + (b.foot || []).map(f => para(run('Not. ', { i: true, sz: 18 }) + run(f, { sz: 18 }), { after: 0 })).join('') + para('', { after: 120 }); }

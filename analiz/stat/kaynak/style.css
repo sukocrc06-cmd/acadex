@@ -300,3 +300,27 @@ a.brand{color:inherit;text-decoration:none}
 .rp table.ot{font-family:inherit;color:#111}.rp table.ot th,.rp table.ot td{color:#111;background:none}
 .rp .rp-svg svg{max-width:100%;height:auto}
 @media (max-width:900px){.rp{padding:16px;font-size:14px}.denet{margin:0 10px 12px}}
+/* ===== Faz 11: pivot tepsisi, kart notu, çıktı ağacı seçimi ===== */
+.pv-tepsi{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:4px 0 10px;padding:8px;border:1px dashed var(--line);border-radius:12px;background:var(--panel2)}
+.pv-alan{flex:1 1 150px;min-height:38px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:.74rem}
+.pv-alan b{font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-right:4px}
+.pv-alan i{color:var(--faint)}
+.pv-alan.over{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.pv-chip{padding:3px 9px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;cursor:grab;font-size:.72rem;user-select:none}
+.pv-kats{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.pv-kat{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;color:var(--mute)}
+.pv-kat select{font-size:.76rem;padding:3px 6px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.pv-cevir{align-self:center;font-size:.76rem}
+.kart-not{margin:12px 18px 0;padding:10px 14px;border-left:3px solid var(--acc);background:var(--panel2);border-radius:8px;position:relative;font-size:.86rem}
+.kart-not .lbl{display:block;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.kart-not [contenteditable]{outline:none;min-height:1.4em;white-space:pre-wrap}
+.kart-not [contenteditable]:empty::before{content:'Notunuzu yazın…';color:var(--faint)}
+.kart-not [data-notsil]{position:absolute;top:6px;right:8px;font-size:.72rem}
+.ot-o{position:relative}.ot-o .ot-a{padding-right:64px}
+.ot-ar{position:absolute;right:2px;top:5px;display:flex;gap:2px;align-items:center}
+.ot-ar button{border:none;background:none;color:var(--faint);font-size:.62rem;cursor:pointer;padding:1px 3px;border-radius:4px}
+.ot-ar button:hover:not(:disabled){color:var(--acc);background:var(--panel2)}
+.ot-ar button:disabled{opacity:.25;cursor:default}
+.ot-ar input{margin:0 3px 0 0;accent-color:var(--acc)}
+.ot-sec{font-size:.68rem;color:var(--faint);padding:0 6px 6px}
+@media print{body.yazdir-secili .card.yazdirma{display:none!important}.pv-tepsi,.kart-not [data-notsil]{display:none!important}}
