@@ -55,7 +55,7 @@ async function parseFileDS(file) {
   else { const { rows, delim } = IO.parseCSV(await file.text(), ext === 'tsv' ? '\t' : null); ds = IO.fromMatrix(rows, { delim }); }
   ds.vars.forEach((v, i) => { v.measure = IO.guessMeasure(v, ds.cols[i]); v.valueLabels = v.valueLabels || {}; v.missing = v.missing || { values: [], range: null }; }); return ds;
 }
-function pickFile() { return new Promise(ok => { const i = h('<input type="file" accept=".sav,.csv,.txt,.tsv,.xlsx,.xls">'); i.onchange = () => ok(i.files[0]); i.click(); }); }
+function pickFile() { return new Promise(ok => dosyaSec('.sav,.csv,.txt,.tsv,.xlsx,.xls', ok)); }
 async function mergeCases() {
   const f = await pickFile(); if (!f) return; let o; try { o = await parseFileDS(f); } catch (e) { return APP.toast('Dosya okunamadı: ' + esc(e.message), 5000); }
   const N = DS.N(), M = o.cols[0] ? o.cols[0].length : 0; let matched = 0, added = 0;
@@ -266,7 +266,7 @@ function syntaxWindow(extra) {
   $('#syn', s).value = extra || sessionScript();
   const f = $('.dr-f', s); const b1 = h('<button class="btn sm">.acx indir</button>'), b2 = h('<button class="btn sm">Dosyadan yükle</button>'); f.insertBefore(b2, f.children[1]); f.insertBefore(b1, f.children[1]);
   b1.onclick = () => download((S.ds.name || 'komutlar').replace(/\.[^.]+$/, '') + '.acx', $('#syn', s).value, 'text/plain');
-  b2.onclick = () => { const i = h('<input type="file" accept=".acx,.txt,.sps">'); i.onchange = async () => { $('#syn', s).value = await i.files[0].text(); }; i.click(); };
+  b2.onclick = () => dosyaSec('.acx,.txt,.sps', async f => { $('#syn', s).value = await f.text(); });
 }
 
 /* ---------- test seçici sihirbazı (kural tabanlı) ---------- */

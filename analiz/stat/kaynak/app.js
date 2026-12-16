@@ -3,7 +3,9 @@ const VERSION = 'Acadex Stat 1.6 · Faz 7';
 let S = { ds: null, outputs: [], view: 'data', labels: false, active: null, pick: new Set(), cur: { r: 0, c: 0 } };
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return document.adoptNode(t.content.firstElementChild); };
+/* dosya seçici: girdi belgeye eklenir (şablon içeriğindeki ya da belgede olmayan girdi bazı tarayıcılarda pencere açmaz) */
+function dosyaSec(accept, cb) { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'; document.body.appendChild(i); i.onchange = () => { const f = i.files && i.files[0]; i.remove(); if (f) cb(f); }; i.click(); setTimeout(() => { if (i.isConnected && !i.files.length) i.remove(); }, 120000); }
 const MI = {
   scale: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 11.5l10-10 3 3-10 10z"/><path d="M4.5 8.5l1.5 1.5M7 6l1.5 1.5M9.5 3.5l1.5 1.5"/></svg>',
   ordinal: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="10" width="3" height="4.5" rx=".6"/><rect x="6.5" y="6.5" width="3" height="8" rx=".6"/><rect x="11.5" y="2.5" width="3" height="12" rx=".6"/></svg>',
@@ -38,11 +40,11 @@ APP.addVar = (v, col) => { if (col && DS.active && !DS._bypass && col.length ===
 function changed(skipRun) { refreshActive(); if (!skipRun) rerunAll(); GERI.kaydet(); persist(); renderSub(); }
 
 /* ---------- dosya açma ---------- */
-function openFilePicker(accept = '.sav,.csv,.txt,.tsv,.xlsx,.xls') { const i = h(`<input type="file" accept="${accept}">`); i.onchange = () => i.files[0] && loadFile(i.files[0]); i.click(); }
+function openFilePicker(accept = '.sav,.csv,.txt,.tsv,.xlsx,.xls,.acadex,.json') { dosyaSec(accept, loadFile); }
 async function loadFile(file) {
   const ext = file.name.split('.').pop().toLowerCase(), base = file.name.replace(/\.[^.]+$/, '');
   try {
-    if (ext === 'acadex' || ext === 'json') { const j = JSON.parse(await file.text()); if (!j.ds) throw new Error('Geçersiz proje dosyası.'); S.ds = j.ds; S.outputs = j.outputs || []; rerunAll(); persist(); S.view = S.outputs.length ? 'output' : 'data'; renderAll(); APP.toast('Proje açıldı.'); return; }
+    if (ext === 'acadex' || ext === 'json') { const j = JSON.parse(await file.text()); if (!j.ds) throw new Error('Geçersiz proje dosyası.'); S.ds = j.ds; S.outputs = j.outputs || []; refreshActive(); rerunAll(); GERI.basla(); persist(); S.view = S.outputs.length ? 'output' : 'data'; renderAll(); APP.toast('Proje açıldı.'); return; }
     if (ext === 'sav') { const r = IO.readSav(await file.arrayBuffer()); setDataset({ vars: r.vars, cols: r.cols }, file.name); return; }
     if (ext === 'xlsx' || ext === 'xls') {
       busy(true); await loadXLSX(); const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });

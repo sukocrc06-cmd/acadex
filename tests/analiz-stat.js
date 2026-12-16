@@ -134,6 +134,11 @@ t('E5 arayüz: SPSS söz dizimi çevirmeni runScript içinde, geri al kancası c
   assert.match(d5, /SPSS\.mi\(text\)/); assert.match(d5, /SPSS\.yurut\(/); assert.match(app, /GERI\.kaydet\(\); persist\(\)/); assert.match(app, /GERI\.basla\(\)/);
   assert.match(d5, /EK\.duzen\(o, b0, k\); if \(b\.gizli\) continue;/); assert.match(app, /dz: o\.dz/);
 });
+t('E6 dosya seçici: girdi belgeye eklenir (şablon içeriğindeki girdi "Dosya seç" penceresini açmıyordu); h() düğümü belgeye alır', () => {
+  const app = read(K + 'app.js'), d5 = read(K + 'data5.js');
+  assert.match(app, /return document\.adoptNode\(t\.content\.firstElementChild\)/); assert.match(app, /function dosyaSec\(accept, cb\) \{[^\n]*document\.body\.appendChild\(i\)/);
+  for (const [ad, s] of [['app.js', app], ['data5.js', d5]]) assert.doesNotMatch(s, /h\(['`"]<input type="file"/, ad);
+});
 
 /* --- C: Supabase --- */
 const fn = read('supabase/functions/analiz-acikla/index.ts');
