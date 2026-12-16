@@ -6098,6 +6098,11 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
         { kim: 'blue', soz: 'Blue, blue, the sea is blue.' },
         { kim: 'green', soz: 'Green, green, the frog is green.' },
         { kim: 'orange', soz: 'Orange and purple, look at me!' },
+        { kim: 'pink', soz: 'Pink, pink, like a flower!' },
+        { kim: 'brown', soz: 'Brown, brown, like the earth!' },
+        { kim: 'black', soz: 'Black, black, like the night!' },
+        { kim: 'white', soz: 'White, white, like the snow!' },
+        { kim: 'grey', soz: 'Grey, grey, like a cloud!' },
         { kim: null, soz: 'Colours, colours, one, two, three!' }
       ],
       ev: [['What colour is it?', 'Bu ne renk?'], ['It\'s red!', 'Kırmızı!'], ['I like blue.', 'Maviyi severim.']],
@@ -6121,6 +6126,9 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
         { kim: 'five', soz: 'Four and five, give me a high five!' },
         { kim: 'seven', soz: 'Six and seven, reach the sky!' },
         { kim: 'ten', soz: 'Eight, nine, ten, let\'s count again!' },
+        { kim: 'twelve', soz: 'Eleven and twelve, almost there!' },
+        { kim: 'sixteen', soz: 'Thirteen to sixteen, count some more!' },
+        { kim: 'twenty', soz: 'Seventeen to twenty, we\'re all done!' },
         { kim: null, soz: 'Numbers, numbers, one to ten!' }
       ],
       ev: [['How many?', 'Kaç tane?'], ['One, two, three!', 'Bir, iki, üç!'], ['I am five.', 'Ben beş yaşındayım.']],
@@ -6312,6 +6320,13 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
       { kim: 'milk', soz: 'Milk and bread for breakfast time!' },
       { kim: 'cake', soz: 'Cake for a party, one, two, three!' },
       { kim: 'carrot', soz: 'Carrots are orange, good for me!' },
+      { kim: 'strawberry', soz: 'Strawberries are red and sweet!' },
+      { kim: 'pizza', soz: 'Pizza, pizza, hot and round!' },
+      { kim: 'cookie', soz: 'Cookies, cookies, one more please!' },
+      { kim: 'chicken', soz: 'Chicken, chicken, yummy for me!' },
+      { kim: 'pasta', soz: 'Pasta, pasta, round and round!' },
+      { kim: 'honey', soz: 'Honey, honey, sweet and gold!' },
+      { kim: 'chocolate', soz: 'Chocolate, chocolate, what a treat!' },
       { kim: null, soz: 'I like food, food, yummy food!' }
     ],
     ev: [['I like apples.', 'Elmayı severim.'], ['I\'m hungry!', 'Acıktım!'], ['Yummy!', 'Çok lezzetli!']],
@@ -6886,7 +6901,7 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
         while ((m = re.exec(metin))) (function (ci) { zaman.push(setTimeout(function () { try { ek.sinir(ci); } catch (x) { } }, sure * ci / uz)); })(m.index);
       };
       zaman.push(setTimeout(function () { bitir(true); }, 15000));
-      a.src = adres(dosya); a.muted = false;
+      a.src = adres(dosya); a.muted = false; a.load();
       var p = a.play(); if (p && p.catch) p.catch(function () { var b = bekleyen; bekleyen = null; if (b) yedek().then(b); });
     });
   }
@@ -8348,8 +8363,8 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
       temizle(); var ns = tepsi.children, h = hedef;
       SES.soyle('Let\'s count together!', 'en').then(function () {
         if (bitti || h !== hedef) return;
-        [].forEach.call(ns, function (el, i) { sayac.push(setTimeout(function () { el.classList.remove('ko-sayildi'); void el.offsetWidth; el.classList.add('ko-sayildi'); }, i * 620)); });
-        SES.soyle(W.KIDS_VERI.SAYI.slice(0, h.n).map(function (x) { return x.en; }).join(', '), 'en');
+        var sayilar = W.KIDS_VERI.SAYI.slice(0, h.n);
+        [].forEach.call(ns, function (el, i) { sayac.push(setTimeout(function () { el.classList.remove('ko-sayildi'); void el.offsetWidth; el.classList.add('ko-sayildi'); SES.soyle(sayilar[i].en, 'en'); }, i * 620)); });
       });
     }
     alan.addEventListener('click', function (e) {
@@ -12240,9 +12255,9 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
       '<div class="kdb-kartlar" data-kdbkart></div></main></div>';
     oz.kok.dataset.gorunum = 'dinlebul';
     oz.kok.querySelector('[data-kdbgeri]').addEventListener('click', function () { if (SES) SES.fx('dokun'); bahce(); });
-    var nk = [].slice.call(oz.kok.querySelectorAll('.kdb-nokta li')), kutu = oz.kok.querySelector('[data-kdbkart]'), acdEl = oz.kok.querySelector('.kdb-acd'), dinleB = oz.kok.querySelector('[data-kdbdinle]');
+    var nk = [].slice.call(oz.kok.querySelectorAll('.kdb-nokta li')), kutu = oz.kok.querySelector('[data-kdbkart]'), acdEl = oz.kok.querySelector('.kdb-acd'), dinleB = oz.kok.querySelector('[data-kdbdinle]'), yanlisZaman = null;
     function konus(m) { dinleB.classList.add('kdb-konusuyor'); return soyle(m, 'en').then(function () { dinleB.classList.remove('kdb-konusuyor'); }); }
-    dinleB.addEventListener('click', function () { if (SES) SES.sus(); konus(L[n][0]); });
+    dinleB.addEventListener('click', function () { if (yanlisZaman !== null) { clearTimeout(yanlisZaman); yanlisZaman = null; } if (SES) SES.sus(); konus(L[n][0]); });
     function tur() {
       if (ben !== durum) return; var q = L[n], secler = karistir(q.slice(1)), cozuldu = false, yanlis = 0;
       nk.forEach(function (li, j) { li.className = j < n ? 'tamam' : j === n ? 'simdi' : ''; });
@@ -12257,7 +12272,7 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
         } else {
           hataT++; yanlis++; if (SES) SES.fx('yanlis'); b.classList.remove('kdb-salla'); void b.offsetWidth; b.classList.add('kdb-salla'); acdEl.innerHTML = acd('dusun');
           if (yanlis >= 2) { var d = kutu.querySelector('[data-kdbs="' + q[1] + '"]'); if (d) d.classList.add('kdb-ipucu'); }
-          setTimeout(function () { if (ben === durum && !cozuldu) konus(q[0]); }, 450);
+          yanlisZaman = setTimeout(function () { yanlisZaman = null; if (ben === durum && !cozuldu) konus(q[0]); }, 450);
         }
       };
       bekle(n ? 200 : 0).then(function () { if (ben === durum) konus(q[0]); });

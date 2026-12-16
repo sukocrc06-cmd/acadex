@@ -146,8 +146,8 @@
       temizle(); var ns = tepsi.children, h = hedef;
       SES.soyle('Let\'s count together!', 'en').then(function () {
         if (bitti || h !== hedef) return;
-        [].forEach.call(ns, function (el, i) { sayac.push(setTimeout(function () { el.classList.remove('ko-sayildi'); void el.offsetWidth; el.classList.add('ko-sayildi'); }, i * 620)); });
-        SES.soyle(W.KIDS_VERI.SAYI.slice(0, h.n).map(function (x) { return x.en; }).join(', '), 'en');
+        var sayilar = W.KIDS_VERI.SAYI.slice(0, h.n);
+        [].forEach.call(ns, function (el, i) { sayac.push(setTimeout(function () { el.classList.remove('ko-sayildi'); void el.offsetWidth; el.classList.add('ko-sayildi'); SES.soyle(sayilar[i].en, 'en'); }, i * 620)); });
       });
     }
     alan.addEventListener('click', function (e) {

@@ -105,9 +105,9 @@
       '<div class="kdb-kartlar" data-kdbkart></div></main></div>';
     oz.kok.dataset.gorunum = 'dinlebul';
     oz.kok.querySelector('[data-kdbgeri]').addEventListener('click', function () { if (SES) SES.fx('dokun'); bahce(); });
-    var nk = [].slice.call(oz.kok.querySelectorAll('.kdb-nokta li')), kutu = oz.kok.querySelector('[data-kdbkart]'), acdEl = oz.kok.querySelector('.kdb-acd'), dinleB = oz.kok.querySelector('[data-kdbdinle]');
+    var nk = [].slice.call(oz.kok.querySelectorAll('.kdb-nokta li')), kutu = oz.kok.querySelector('[data-kdbkart]'), acdEl = oz.kok.querySelector('.kdb-acd'), dinleB = oz.kok.querySelector('[data-kdbdinle]'), yanlisZaman = null;
     function konus(m) { dinleB.classList.add('kdb-konusuyor'); return soyle(m, 'en').then(function () { dinleB.classList.remove('kdb-konusuyor'); }); }
-    dinleB.addEventListener('click', function () { if (SES) SES.sus(); konus(L[n][0]); });
+    dinleB.addEventListener('click', function () { if (yanlisZaman !== null) { clearTimeout(yanlisZaman); yanlisZaman = null; } if (SES) SES.sus(); konus(L[n][0]); });
     function tur() {
       if (ben !== durum) return; var q = L[n], secler = karistir(q.slice(1)), cozuldu = false, yanlis = 0;
       nk.forEach(function (li, j) { li.className = j < n ? 'tamam' : j === n ? 'simdi' : ''; });
@@ -122,7 +122,7 @@
         } else {
           hataT++; yanlis++; if (SES) SES.fx('yanlis'); b.classList.remove('kdb-salla'); void b.offsetWidth; b.classList.add('kdb-salla'); acdEl.innerHTML = acd('dusun');
           if (yanlis >= 2) { var d = kutu.querySelector('[data-kdbs="' + q[1] + '"]'); if (d) d.classList.add('kdb-ipucu'); }
-          setTimeout(function () { if (ben === durum && !cozuldu) konus(q[0]); }, 450);
+          yanlisZaman = setTimeout(function () { yanlisZaman = null; if (ben === durum && !cozuldu) konus(q[0]); }, 450);
         }
       };
       bekle(n ? 200 : 0).then(function () { if (ben === durum) konus(q[0]); });

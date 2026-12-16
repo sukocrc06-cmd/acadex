@@ -391,6 +391,9 @@ export function kur(o) {
   let cikis = null;
   if (donusI >= 0 && !sakin) { cikis = { i: donusI, t0: performance.now() + 60, sure: 1700, u1: uzakSon }; uzak = PR * 1.25; A.a.visible = false; if (kap.parentNode) kap.parentNode.classList.add('kz3-dal'); }
   const ro = window.ResizeObserver ? new ResizeObserver(boyut) : null; if (ro) ro.observe(kap);
+  /* #184: ilk boyut() çağrısında kap layout henüz yerleşmemiş olabilir (async module + tablet);
+     rAF sonrası browser paint tamamlanmış olur, boyutlar doğru okunur */
+  requestAnimationFrame(boyut);
 
   /* sürükle: kaydır; tekerlek / iki parmak: yaklaş */
   const isaret = new Map(); let ilkMesafe = 0, ilkUzak = 0;
