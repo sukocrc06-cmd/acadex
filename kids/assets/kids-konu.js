@@ -36,6 +36,11 @@
         { kim: 'blue', soz: 'Blue, blue, the sea is blue.' },
         { kim: 'green', soz: 'Green, green, the frog is green.' },
         { kim: 'orange', soz: 'Orange and purple, look at me!' },
+        { kim: 'pink', soz: 'Pink, pink, like a flower!' },
+        { kim: 'brown', soz: 'Brown, brown, like the earth!' },
+        { kim: 'black', soz: 'Black, black, like the night!' },
+        { kim: 'white', soz: 'White, white, like the snow!' },
+        { kim: 'grey', soz: 'Grey, grey, like a cloud!' },
         { kim: null, soz: 'Colours, colours, one, two, three!' }
       ],
       ev: [['What colour is it?', 'Bu ne renk?'], ['It\'s red!', 'Kırmızı!'], ['I like blue.', 'Maviyi severim.']],
@@ -59,6 +64,9 @@
         { kim: 'five', soz: 'Four and five, give me a high five!' },
         { kim: 'seven', soz: 'Six and seven, reach the sky!' },
         { kim: 'ten', soz: 'Eight, nine, ten, let\'s count again!' },
+        { kim: 'twelve', soz: 'Eleven and twelve, almost there!' },
+        { kim: 'sixteen', soz: 'Thirteen to sixteen, count some more!' },
+        { kim: 'twenty', soz: 'Seventeen to twenty, we\'re all done!' },
         { kim: null, soz: 'Numbers, numbers, one to ten!' }
       ],
       ev: [['How many?', 'Kaç tane?'], ['One, two, three!', 'Bir, iki, üç!'], ['I am five.', 'Ben beş yaşındayım.']],

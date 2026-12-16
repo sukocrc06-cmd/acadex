@@ -61,7 +61,7 @@
         while ((m = re.exec(metin))) (function (ci) { zaman.push(setTimeout(function () { try { ek.sinir(ci); } catch (x) { } }, sure * ci / uz)); })(m.index);
       };
       zaman.push(setTimeout(function () { bitir(true); }, 15000));
-      a.src = adres(dosya); a.muted = false;
+      a.src = adres(dosya); a.muted = false; a.load();
       var p = a.play(); if (p && p.catch) p.catch(function () { var b = bekleyen; bekleyen = null; if (b) yedek().then(b); });
     });
   }

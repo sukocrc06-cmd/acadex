@@ -152,6 +152,13 @@
       { kim: 'milk', soz: 'Milk and bread for breakfast time!' },
       { kim: 'cake', soz: 'Cake for a party, one, two, three!' },
       { kim: 'carrot', soz: 'Carrots are orange, good for me!' },
+      { kim: 'strawberry', soz: 'Strawberries are red and sweet!' },
+      { kim: 'pizza', soz: 'Pizza, pizza, hot and round!' },
+      { kim: 'cookie', soz: 'Cookies, cookies, one more please!' },
+      { kim: 'chicken', soz: 'Chicken, chicken, yummy for me!' },
+      { kim: 'pasta', soz: 'Pasta, pasta, round and round!' },
+      { kim: 'honey', soz: 'Honey, honey, sweet and gold!' },
+      { kim: 'chocolate', soz: 'Chocolate, chocolate, what a treat!' },
       { kim: null, soz: 'I like food, food, yummy food!' }
     ],
     ev: [['I like apples.', 'Elmayı severim.'], ['I\'m hungry!', 'Acıktım!'], ['Yummy!', 'Çok lezzetli!']],
