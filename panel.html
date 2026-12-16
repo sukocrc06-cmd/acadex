@@ -767,6 +767,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
       (active ? '<button class="lnk clear" type="button" id="fclear">Süzgeçleri temizle</button>' : '') +
       '<span class="sp"></span>' +
       '<button type="button" class="chip" id="ftoplu" aria-pressed="' + !!S.sec + '" title="Numara yazarak ya da dokunarak birden çok kaydın durumunu değiştir">Toplu seç</button>' +
+      '<button type="button" class="btn ghost" id="fexport" title="Görünen kayıtları CSV olarak indir (Excel\'de açılır)">↓ CSV</button>' +
       '<div class="seg" role="group" aria-label="Görünüm"><button type="button" data-view="pano" aria-pressed="' + (S.view === 'pano') + '">Pano</button><button type="button" data-view="liste" aria-pressed="' + (S.view === 'liste') + '">Liste</button></div>';
   }
 
@@ -826,6 +827,41 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
           '<span class="c-st"><span class="sb" style="--c:var(--s-' + (kapali(it) ? 'dogrulandi' : it.status) + ')" title="' + esc(ST[it.status].l) + '"><i></i><span class="lbl">' + ST[it.status].l + '</span></span></span>' +
           '<span class="c c-time">' + ago(it.created_at) + '</span></button>';
       }).join('') + '</div>';
+  }
+
+  /* ---------- dışa aktar ---------- */
+  function exportCSV() {
+    var L = filtered();
+    if (!L.length) { toast('Dışa aktarılacak kayıt yok.', true); return; }
+    var cols = ['#', 'Tür', 'Başlık', 'Sayfa', 'Cihaz', 'Durum', 'Önem', 'Bildiren', 'Üstlenen', 'Tarih', '+1', 'Yorum', 'Açıklama / Olan', 'Beklenen', 'Olmalı / Neden', 'Adımlar'];
+    var csvRow = function (arr) { return arr.map(function (v) { var s = String(v == null ? '' : v).replace(/"/g, '""'); return /[",\n\r]/.test(s) ? '"' + s + '"' : s; }).join(','); };
+    var rows = [csvRow(cols)];
+    L.forEach(function (it) {
+      var d = it.detail || {}, ad = (d.adimlar || []).join(' → ');
+      rows.push(csvRow([
+        it.no,
+        KIND[it.kind] ? KIND[it.kind].long : it.kind,
+        it.title,
+        it.page || '',
+        DEV[it.device] || it.device || '',
+        ST[it.status] ? ST[it.status].l : it.status,
+        ON[onem(it)] ? ON[onem(it)].l : onem(it),
+        memberOf(kimin(it)).name + ' <' + kimin(it) + '>',
+        it.assignee_email ? memberOf(it.assignee_email).name + ' <' + it.assignee_email + '>' : '',
+        new Date(it.created_at).toLocaleString('tr-TR'),
+        (S.oy[it.id] || []).length || '',
+        S.yor[it.id] || '',
+        d.olan || d.aciklama || '',
+        d.beklenen || '',
+        d.olmali || d.neden || '',
+        ad
+      ]));
+    });
+    var bom = '﻿', blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a'), url = URL.createObjectURL(blob);
+    a.href = url; a.download = 'panel-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    toast(L.length + ' kayıt indirildi.');
   }
 
   /* ======================= DURUM ======================= */
@@ -1312,6 +1348,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
     if ((x = t.closest('[data-fp]'))) { var p = x.getAttribute('data-fp'), b = S.f.people, j = b.indexOf(p); if (j < 0) b.push(p); else b.splice(j, 1); saveF(); renderTools(); renderBody(); return; }
     if (t.closest('#fclear')) { S.f = { kinds: [], people: [], page: '', device: '', q: '', mine: false, onem: '', sort: '', kids: false }; saveF(); renderTools(); renderBody(); return; }
     if (t.closest('#fsuz')) { S.suz = !S.suz; renderTools(); $('#fsuz').focus(); return; }
+    if (t.closest('#fexport')) { exportCSV(); return; }
     if (t.closest('#fmine')) { S.f.mine = !S.f.mine; saveF(); renderTools(); renderBody(); return; }
     if (t.closest('#fkids')) { S.f.kids = !S.f.kids; saveF(); renderTools(); renderBody(); return; }
     if ((x = t.closest('[data-view]'))) { S.view = x.getAttribute('data-view'); ls.set('view', S.view); renderTools(); renderBody(); return; }
