@@ -173,7 +173,7 @@ table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
 .help b{color:var(--ink)}
 .help p+p{margin-top:6px}
 .vpick{display:grid;grid-template-columns:1fr;gap:12px}
-.vlist{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;max-height:230px}
+.vlist{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;max-height:min(46vh,380px)}
 .vlist input{border:none;border-bottom:1px solid var(--line);padding:8px 10px;outline:none;background:var(--panel2);font-size:.82rem}
 .vlist .items{overflow:auto;flex:1}
 .vi{display:flex;align-items:center;gap:7px;padding:6px 9px;font-size:.82rem;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
@@ -222,6 +222,33 @@ table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
 .busy{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,15,31,.3);z-index:98;color:#fff;font-weight:700}
 
 /* ---------- duyarlı ---------- */
+/* ===== Faz 7: çıktı düzenleme, ağaç, değişken süzgeci ===== */
+.vfil{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.vfil button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:2px 9px;font-size:.7rem;cursor:pointer;font-weight:600}
+.vfil button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.vi.dim{opacity:.38}
+.blk-wrap{position:relative;border-radius:10px;transition:box-shadow .3s}
+.blk-wrap.vurgu{box-shadow:0 0 0 3px var(--acc)}
+.pv-ar{position:absolute;top:-4px;right:0;display:flex;gap:3px;opacity:0;transition:opacity .15s;z-index:2}
+.blk-wrap:hover .pv-ar,.blk-wrap:focus-within .pv-ar{opacity:1}
+.pv-ar button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:7px;font-size:.7rem;padding:2px 7px;cursor:pointer;font-weight:700;line-height:1.4}
+.pv-ar button:hover{color:var(--acc);border-color:var(--acc)}
+.pv-ar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pv-ar button:disabled{opacity:.35;cursor:not-allowed}
+.blk-title[contenteditable=true]{outline:2px dashed var(--acc);outline-offset:2px;border-radius:4px}
+.otree{position:fixed;left:14px;top:118px;bottom:70px;width:230px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;font-size:.76rem;z-index:3}
+.ot-h{font-weight:800;color:var(--mute);padding:4px 6px 8px;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.04em;font-size:.68rem}
+.ot-a{display:block;width:100%;text-align:left;border:none;background:none;font-weight:700;color:var(--ink);padding:5px 6px;border-radius:7px;cursor:pointer;font-size:.76rem}
+.ot-o.on .ot-a{background:var(--sel)}
+.ot-a:hover,.ot-k button:hover{background:var(--panel2)}
+.ot-b{padding-left:10px;border-left:1px solid var(--line);margin:0 0 6px 10px}
+.ot-k{display:flex;align-items:center}
+.ot-k button{border:none;background:none;color:var(--mute);text-align:left;padding:3px 5px;border-radius:6px;cursor:pointer;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ot-k button.ot-g{flex:0 0 auto;font-size:.66rem;color:var(--faint)}
+.ot-k.gizli button:first-child{text-decoration:line-through;opacity:.55}
+@media (max-width:1499px){.otree{display:none}}
+@media (min-width:1500px){.outwrap:has(.otree) .outcol{margin-left:max(260px,calc((100% - 1000px)/2))}}
+@media print{.otree,.pv-ar{display:none!important}}
 @media (max-width:1279px){body.drawer-dock .view{margin-right:0}}
 @media (max-width:900px){
   .menubar,.search-btn span,.search-btn kbd{display:none}
@@ -235,7 +262,10 @@ table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
   .drawer{width:100%;top:auto;height:88vh;border-radius:18px 18px 0 0;transform:translateY(100%);border-left:none;border-top:1px solid var(--line)}
   .drawer.open{transform:none}
   .vpick{grid-template-columns:1fr}
-  .vlist{max-height:200px}
+  .vlist{max-height:240px}
+  .otree{display:none!important}
+  .pv-ar{opacity:1;position:static;justify-content:flex-end;margin-bottom:4px}
+  .vfil button{padding:5px 9px}
   .outwrap{padding:12px 10px 120px}
   .card-b{padding:12px}
   .card-h .acts .t{display:none}
@@ -256,6 +286,7 @@ a.brand{color:inherit;text-decoration:none}
 .ai{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.07);padding:12px 14px;border-radius:0 10px 10px 0;font-size:.88rem}.ai .lbl{display:block;font-family:var(--mono);font-size:.66rem;color:#8b5cf6;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
 .wiz-opts{display:grid;gap:8px}.wiz-opt{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:600}.wiz-opt:hover{border-color:var(--acc);background:var(--accbg)}.wiz-opt small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
 .dlg textarea.syn{font-family:var(--mono);font-size:.8rem;min-height:320px;white-space:pre;tab-size:2}
+.welcome .marka{margin-top:22px;font-size:.72rem;color:var(--faint);line-height:1.5;max-width:640px}
 </style>
 </head>
 <body>
@@ -2228,6 +2259,249 @@ Object.assign(ST, (() => {
   return { acf, acfTable, pacf, nelderMead, expSmooth, arima, crt, knn, mlp, emNormal, littleMCAR, mice, rubin, correspondence, cmds, runsTest, mcExact, ordinalGeneral };
 })());
 
+/* ===== Acadex Stat — Faz 7 istatistik çekirdeği (16.12.2026) =====
+   ROC (AUC, DeLong SH, sıfır hipotezi SH'si), Cohen kappa (ASE1/ASE0), risk tahmini (OR, RR),
+   Cochran-Mantel-Haenszel + Breslow-Day (Tarone), ICC (McGraw & Wong 1996), yaşam tablosu (aktüeryal),
+   ek post hoc (LSD, Šidák, Scheffé, Dunnett), ileri/geri seçim, iki iç faktörlü tekrarlı ölçüm,
+   bootstrap (yüzdelik + BCa), medyan testi, işaret testi, Jonckheere-Terpstra, iki örneklem K-S, Moses,
+   klasik mevsimsel ayrıştırma. Referans: tests/analiz-stat.js (E) SciPy/statsmodels/pingouin değerleri. */
+Object.assign(ST, (() => {
+  'use strict';
+  const { pnorm, qnorm, pt, qt, pchisqUpper, pfUpper, mean, variance, sum, lgamma } = ST;
+  const sq = x => x * x;
+  const lchoose = (n, k) => k < 0 || k > n ? -Infinity : lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1);
+
+  /* ---------- ROC ---------- */
+  function roc(pos, neg) { // pos: pozitif sınıfın test değerleri, neg: negatif; büyük değer = pozitif
+    const m = pos.length, n = neg.length; if (!m || !n) return null;
+    const V10 = new Float64Array(m), V01 = new Float64Array(n);
+    for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const s = pos[i] > neg[j] ? 1 : pos[i] === neg[j] ? .5 : 0; V10[i] += s; V01[j] += s; }
+    let A = 0; for (let i = 0; i < m; i++) { V10[i] /= n; A += V10[i]; } A /= m; for (let j = 0; j < n; j++) V01[j] /= m;
+    const s10 = variance(Array.from(V10)), s01 = variance(Array.from(V01)), se = Math.sqrt(s10 / m + s01 / n);
+    const se0 = Math.sqrt((m + n + 1) / (12 * m * n)), z = (A - .5) / se0, p = 2 * (1 - pnorm(Math.abs(z)));
+    const all = [...new Set(pos.concat(neg))].sort((a, b) => a - b), cuts = [all[0] - 1];
+    for (let i = 0; i + 1 < all.length; i++) cuts.push((all[i] + all[i + 1]) / 2); cuts.push(all[all.length - 1] + 1);
+    const pts = cuts.map(c => ({ c, sens: pos.filter(x => x >= c).length / m, fpr: neg.filter(x => x >= c).length / n }));
+    let best = pts[0]; pts.forEach(q => { if (q.sens - q.fpr > best.sens - best.fpr) best = q; });
+    return { auc: A, se, se0, z, p, lo: A - 1.959963984540054 * se, hi: A + 1.959963984540054 * se, pts, best, m, n };
+  }
+
+  /* ---------- Cohen kappa ---------- */
+  function kappa(T) { // kare tablo
+    const k = T.length, N = sum(T.map(r => sum(r))); if (!N || T.some(r => r.length !== k)) return null;
+    const P = T.map(r => r.map(x => x / N)), pr = P.map(r => sum(r)), pc = P[0].map((_, j) => sum(P.map(r => r[j])));
+    const po = sum(P.map((r, i) => r[i])), pe = sum(pr.map((x, i) => x * pc[i])); if (pe >= 1) return null;
+    const K = (po - pe) / (1 - pe);
+    let a = 0, b = 0; for (let i = 0; i < k; i++) { a += P[i][i] * sq(1 - (pr[i] + pc[i]) * (1 - K)); for (let j = 0; j < k; j++) if (i !== j) b += P[i][j] * sq(pc[i] + pr[j]); }
+    const ase1 = Math.sqrt(Math.max(0, a + sq(1 - K) * b - sq(K - pe * (1 - K))) / N) / (1 - pe);
+    const ase0 = Math.sqrt(Math.max(0, pe + pe * pe - sum(pr.map((x, i) => x * pc[i] * (x + pc[i]))))) / ((1 - pe) * Math.sqrt(N));
+    const z = K / ase0; return { k: K, ase1, ase0, z, p: 2 * (1 - pnorm(Math.abs(z))), po, pe, N };
+  }
+
+  /* ---------- risk tahmini (2×2) ---------- */
+  function risk(T) {
+    const [[a, b], [c, d]] = T, z = 1.959963984540054, out = {};
+    if (a && b && c && d) { const or = a * d / (b * c), s = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d); out.or = { v: or, lo: Math.exp(Math.log(or) - z * s), hi: Math.exp(Math.log(or) + z * s) }; }
+    const rr = (x, y, u, w) => { if (!x || !u) return null; const v = (x / (x + y)) / (u / (u + w)), s = Math.sqrt(y / (x * (x + y)) + w / (u * (u + w))); return { v, lo: Math.exp(Math.log(v) - z * s), hi: Math.exp(Math.log(v) + z * s) }; };
+    out.rr1 = rr(a, b, c, d); out.rr2 = rr(b, a, d, c); out.N = a + b + c + d; return out;
+  }
+
+  /* ---------- Cochran-Mantel-Haenszel (2×2×K) ---------- */
+  function cmh(tabs) { // tabs: [[[a,b],[c,d]], ...]
+    const L = tabs.filter(t => sum(t.flat()) > 1); if (!L.length) return null;
+    let sA = 0, sE = 0, sV = 0, R = 0, Sn = 0, Pr = 0, PSQR = 0, Qs = 0;
+    L.forEach(t => { const [[a, b], [c, d]] = t, n = a + b + c + d, r1 = a + b, r2 = c + d, c1 = a + c, c2 = b + d;
+      sA += a; sE += r1 * c1 / n; sV += r1 * r2 * c1 * c2 / (n * n * (n - 1));
+      const Rk = a * d / n, Sk = b * c / n, Pk = (a + d) / n, Qk = (b + c) / n; R += Rk; Sn += Sk; Pr += Pk * Rk; PSQR += Pk * Sk + Qk * Rk; Qs += Qk * Sk; });
+    const vCoch = L.reduce((s, t) => { const [[a, b], [c, d]] = t, n = a + b + c + d; return s + (a + b) * (c + d) * (a + c) * (b + d) / (n * n * n); }, 0);
+    const cochran = sq(sA - sE) / vCoch, mh = sq(Math.abs(sA - sE) - .5) / sV;
+    const or = R / Sn, varLog = Pr / (2 * R * R) + PSQR / (2 * R * Sn) + Qs / (2 * Sn * Sn), se = Math.sqrt(varLog), z = 1.959963984540054;
+    // Breslow-Day: her katmanda ortak OR altında beklenen a
+    let bd = 0, tar = 0, tarV = 0, bdOk = true;
+    L.forEach(t => { const [[a, b], [c, d]] = t, r1 = a + b, r2 = c + d, c1 = a + c, lo = Math.max(0, c1 - r2), hi = Math.min(r1, c1);
+      // (A)(r2-c1+A) = or (r1-A)(c1-A) çöz
+      const qa = 1 - or, qb = r2 - c1 + or * (r1 + c1), qc = -or * r1 * c1; let A;
+      if (Math.abs(qa) < 1e-12) A = -qc / qb; else { const disc = Math.sqrt(qb * qb - 4 * qa * qc); const r1_ = (-qb + disc) / (2 * qa), r2_ = (-qb - disc) / (2 * qa); A = r1_ >= lo - 1e-9 && r1_ <= hi + 1e-9 ? r1_ : r2_; }
+      const B = r1 - A, C = c1 - A, D = r2 - C, v = 1 / (1 / A + 1 / B + 1 / C + 1 / D); if (!(v > 0)) { bdOk = false; return; }
+      bd += sq(a - A) / v; tar += a - A; tarV += v; });
+    const bdTar = bdOk ? bd - sq(tar) / tarV : NaN, dfBD = L.length - 1;
+    return { K: L.length, cochran, pCochran: pchisqUpper(cochran, 1), mh, pMH: pchisqUpper(mh, 1), or, lnOr: Math.log(or), seLn: se, lo: Math.exp(Math.log(or) - z * se), hi: Math.exp(Math.log(or) + z * se), pOr: 2 * (1 - pnorm(Math.abs(Math.log(or) / se))),
+      bd: bdOk ? bd : NaN, pBD: bdOk && dfBD > 0 ? pchisqUpper(bd, dfBD) : NaN, bdTar, pBDTar: bdOk && dfBD > 0 ? pchisqUpper(bdTar, dfBD) : NaN, dfBD };
+  }
+
+  /* ---------- ICC (McGraw & Wong 1996; SPSS RELIABILITY /ICC) ---------- */
+  function icc(M, model = 'mixed', type = 'consistency', alpha = .05, test = 0) { // M: n × k tam satırlar
+    const n = M.length, k = M[0].length, g = mean(M.flat()), rm = M.map(r => mean(r)), cm = M[0].map((_, j) => mean(M.map(r => r[j])));
+    const SSR = k * sum(rm.map(x => sq(x - g))), SSC = n * sum(cm.map(x => sq(x - g))), SST = sum(M.flat().map(x => sq(x - g))), SSW = SST - SSR, SSE = SST - SSR - SSC;
+    const MSR = SSR / (n - 1), MSC = SSC / (k - 1), MSW = SSW / (n * (k - 1)), MSE = SSE / ((n - 1) * (k - 1));
+    const qF = ST.qF, u = 1 - alpha / 2, res = {};
+    const conv = (FL, FU) => ({ s: [(FL - 1) / (FL + k - 1), (FU - 1) / (FU + k - 1)], a: [1 - 1 / FL, 1 - 1 / FU] });
+    if (model === 'oneway') {
+      const F0 = MSR / MSW, d1 = n - 1, d2 = n * (k - 1), FL = F0 / qF(u, d1, d2), FU = F0 * qF(u, d2, d1), c = conv(FL, FU);
+      res.single = { v: (MSR - MSW) / (MSR + (k - 1) * MSW), ci: c.s }; res.avg = { v: (MSR - MSW) / MSR, ci: c.a };
+      const Fs = MSR / MSW * (1 - test) / (1 + (k - 1) * test), Fa = MSR / MSW * (1 - test);
+      res.single.F = Fs; res.single.df1 = d1; res.single.df2 = d2; res.single.p = pfUpper(Fs, d1, d2); res.avg.F = Fa; res.avg.df1 = d1; res.avg.df2 = d2; res.avg.p = pfUpper(Fa, d1, d2);
+    } else if (type === 'consistency') {
+      const F0 = MSR / MSE, d1 = n - 1, d2 = (n - 1) * (k - 1), FL = F0 / qF(u, d1, d2), FU = F0 * qF(u, d2, d1), c = conv(FL, FU);
+      res.single = { v: (MSR - MSE) / (MSR + (k - 1) * MSE), ci: c.s, F: F0, df1: d1, df2: d2, p: pfUpper(F0, d1, d2) };
+      res.avg = { v: (MSR - MSE) / MSR, ci: c.a, F: F0, df1: d1, df2: d2, p: pfUpper(F0, d1, d2) };
+    } else { // mutlak uyum, iki yönlü
+      const rho = (MSR - MSE) / (MSR + (k - 1) * MSE + k * (MSC - MSE) / n);
+      const a = k * rho / (n * (1 - rho)), b = 1 + k * rho * (n - 1) / (n * (1 - rho)), v = sq(a * MSC + b * MSE) / (sq(a * MSC) / (k - 1) + sq(b * MSE) / ((n - 1) * (k - 1)));
+      const Fs = qF(u, n - 1, v), Fu = qF(u, v, n - 1);
+      const lo = n * (MSR - Fs * MSE) / (Fs * (k * MSC + (k * n - k - n) * MSE) + n * MSR), hi = n * (Fu * MSR - MSE) / (k * MSC + (k * n - k - n) * MSE + n * Fu * MSR);
+      const F0 = MSR / MSE, d1 = n - 1, d2 = (n - 1) * (k - 1);
+      res.single = { v: rho, ci: [lo, hi], F: F0, df1: d1, df2: d2, p: pfUpper(F0, d1, d2) };
+      res.avg = { v: (MSR - MSE) / (MSR + (MSC - MSE) / n), ci: [lo * k / (1 + lo * (k - 1)), hi * k / (1 + hi * (k - 1))], F: F0, df1: d1, df2: d2, p: pfUpper(F0, d1, d2) };
+    }
+    return Object.assign(res, { n, k, MSR, MSC, MSW, MSE });
+  }
+
+  /* ---------- yaşam tablosu (aktüeryal) ---------- */
+  function lifeTable(time, event, width, maxT) {
+    const n0 = time.length, top = maxT || Math.max(...time), K = Math.max(1, Math.ceil((top + 1e-12) / width)), rows = [];
+    let entering = n0, S = 1, varSum = 0, med = null;
+    for (let i = 0; i < K && entering > 0; i++) {
+      const a = i * width, b = (i + 1) * width, last = i === K - 1;
+      const inI = time.map((t, j) => j).filter(j => time[j] >= a && (last ? time[j] <= b : time[j] < b));
+      const d = inI.filter(j => event[j]).length, w = inI.length - d, exp = entering - w / 2, q = exp > 0 ? d / exp : 0, p = 1 - q;
+      const Sstart = S; S = S * p; if (exp > 0 && p > 0) varSum += q / (exp * p);
+      const se = S * Math.sqrt(varSum), dens = (Sstart - S) / width, hz = exp - d / 2 > 0 ? d / (width * (exp - d / 2)) : 0;
+      if (med === null && S <= .5 && Sstart > .5) med = a + width * (Sstart - .5) / (Sstart - S);
+      rows.push({ a, entering, w, exp, d, q, p, S, se, dens, hz }); entering -= inI.length;
+    }
+    return { rows, median: med };
+  }
+
+  /* ---------- ek post hoc ---------- */
+  function cDunnett(b, nu) { // iki yönlü: P(max|T_i| ≤ c) için
+    const sig = b.map(x => Math.sqrt(1 - x * x)), Y = 80, ys = [], wy = [];
+    for (let i = 0; i <= Y; i++) { const y = -7 + 14 * i / Y; ys.push(y); wy.push((i === 0 || i === Y ? 1 : i % 2 ? 4 : 2) * (14 / Y) / 3 * Math.exp(-y * y / 2) / Math.sqrt(2 * Math.PI)); }
+    const inner = cs => { let P = 0; for (let i = 0; i <= Y; i++) { let pr = 1; for (let j = 0; j < b.length; j++) pr *= pnorm((cs - b[j] * ys[i]) / sig[j]) - pnorm((-cs - b[j] * ys[i]) / sig[j]); P += wy[i] * pr; } return P; };
+    if (!isFinite(nu) || nu > 2000) return c => inner(c);
+    // s = chi_nu / sqrt(nu) yoğunluğu üzerinde Gauss-Laguerre yerine sıkı Simpson
+    const S = 120, lo = Math.max(1e-4, 1 - 6 / Math.sqrt(2 * nu)), hi = 1 + 7 / Math.sqrt(2 * nu), h = (hi - lo) / S, ss = [], ws = [];
+    const lf = (nu / 2) * Math.log(nu / 2) - lgamma(nu / 2) + Math.log(2);
+    for (let i = 0; i <= S; i++) { const s = lo + h * i; ss.push(s); ws.push((i === 0 || i === S ? 1 : i % 2 ? 4 : 2) * h / 3 * Math.exp(lf + (nu - 1) * Math.log(s) - nu * s * s / 2)); }
+    const tot = ws.reduce((a, v) => a + v, 0);
+    return c => { let P = 0; for (let i = 0; i <= S; i++) P += ws[i] * inner(c * ss[i]); return P / tot; };
+  }
+  function postHoc2(groups, method, alpha = .05, ctrl = 'last') {
+    const k = groups.length, n = groups.map(g => g.length), m = groups.map(mean), a = ST.anova1(groups), out = [], mPairs = k * (k - 1) / 2;
+    if (method === 'dunnett') {
+      const c0 = ctrl === 'first' ? 0 : k - 1, others = [...Array(k).keys()].filter(i => i !== c0), b = others.map(i => Math.sqrt(n[i] / (n[i] + n[c0]))), P = cDunnett(b, a.dfw);
+      let lo = 0, hi = 10; for (let it = 0; it < 60; it++) { const mid = (lo + hi) / 2; if (P(mid) < 1 - alpha) lo = mid; else hi = mid; } const crit = (lo + hi) / 2;
+      others.forEach(i => { const d = m[i] - m[c0], se = Math.sqrt(a.msw * (1 / n[i] + 1 / n[c0])), t = Math.abs(d / se); out.push({ i, j: c0, d, se, p: Math.max(0, Math.min(1, 1 - P(t))), lo: d - crit * se, hi: d + crit * se }); });
+      return out;
+    }
+    const scheffeC = method === 'scheffe' ? Math.sqrt((k - 1) * ST.qF(1 - alpha, k - 1, a.dfw)) : 0;
+    const tLSD = qt(1 - alpha / 2, a.dfw), tSid = qt(1 - (1 - Math.pow(1 - alpha, 1 / mPairs)) / 2, a.dfw);
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { if (i === j) continue;
+      const d = m[i] - m[j], se = Math.sqrt(a.msw * (1 / n[i] + 1 / n[j])), t = d / se, pl = 2 * (1 - pt(Math.abs(t), a.dfw)); let p, c;
+      if (method === 'lsd') { p = pl; c = tLSD; } else if (method === 'sidak') { p = 1 - Math.pow(1 - pl, mPairs); c = tSid; } else { p = pfUpper(t * t / (k - 1), k - 1, a.dfw); c = scheffeC; }
+      out.push({ i, j, d, se, p: Math.max(0, Math.min(1, p)), lo: d - c * se, hi: d + c * se }); }
+    return out;
+  }
+  const PH_AD = { lsd: 'LSD', sidak: 'Šidák', scheffe: 'Scheffé', dunnett: 'Dunnett (iki yönlü)' };
+  const _ph = ST.postHoc;
+  function postHoc(groups, method, alpha, ctrl) { return PH_AD[method] ? postHoc2(groups, method, alpha, ctrl || ST._phCtrl || 'last') : _ph(groups, method, alpha); }
+
+  /* ---------- ileri / geri seçim (doğrusal regresyon) ---------- */
+  function secim(y, Xall, names, mode, pin = .05, pout = .10) {
+    if (mode === 'stepwise') return ST.stepwise(y, Xall, names, pin, pout);
+    const fit = cols => ST.linreg(y, Xall.map(r => cols.map(c => r[c])), cols.map(c => names[c]));
+    const steps = []; let cur;
+    if (mode === 'forward') { cur = []; for (let g = 0; g < names.length; g++) { let best = null; for (let j = 0; j < names.length; j++) { if (cur.includes(j)) continue; const m = fit([...cur, j]); if (!m) continue; const c = m.coefs[m.coefs.length - 1]; if (c.p < pin && (!best || c.p < best.p)) best = { j, p: c.p }; } if (!best) break; cur.push(best.j); steps.push({ add: names[best.j], vars: cur.slice() }); } }
+    else { cur = names.map((_, j) => j); steps.push({ add: names.join(', '), vars: cur.slice() }); for (let g = 0; g < names.length; g++) { const m = fit(cur); if (!m) break; const w = m.coefs.slice(1).map((c, i) => ({ i, p: c.p })).sort((p, q) => q.p - p.p)[0]; if (!w || w.p < pout || cur.length <= 1) break; const rem = cur.splice(w.i, 1)[0]; steps.push({ remove: names[rem], vars: cur.slice() }); } }
+    return steps;
+  }
+
+  /* ---------- iki iç faktörlü tekrarlı ölçüm ---------- */
+  function polyOrtho(L) { // ortonormal polinom karşıtlıkları (L-1) × L
+    const x = [...Array(L).keys()].map(i => i - (L - 1) / 2), P = [x.map(() => 1)];
+    for (let d = 1; d < L; d++) { let v = x.map(t => Math.pow(t, d)); P.forEach(q => { const c = sum(v.map((a, i) => a * q[i])) / sum(q.map(a => a * a)); v = v.map((a, i) => a - c * q[i]); }); P.push(v); }
+    return P.slice(1).map(v => { const s = Math.sqrt(sum(v.map(a => a * a))); return v.map(a => a / s); });
+  }
+  function kron(A, B) { const R = []; A.forEach(a => B.forEach(b => { const r = []; a.forEach(x => b.forEach(y => r.push(x * y))); R.push(r); })); return R; }
+  function rm2(Y, a, b) { // Y: n × (a·b), sıra: A1B1, A1B2, …
+    const n = Y.length, one = L => [new Array(L).fill(1 / Math.sqrt(L))], CA = kron(polyOrtho(a), one(b)), CB = kron(one(a), polyOrtho(b)), CAB = kron(polyOrtho(a), polyOrtho(b));
+    const effect = (C, ad) => {
+      const Z = Y.map(r => C.map(c => sum(c.map((w, j) => w * r[j])))), df = C.length, zm = C.map((_, q) => mean(Z.map(r => r[q])));
+      const Sm = C.map((_, p) => C.map((__, q) => sum(Z.map(r => (r[p] - zm[p]) * (r[q] - zm[q]))) / (n - 1)));
+      const SS = n * sum(zm.map(x => x * x)), SSe = (n - 1) * sum(Sm.map((r, i) => r[i])), tr = sum(Sm.map((r, i) => r[i])), tr2 = sum(Sm.map(r => sum(r.map(x => x * x))));
+      const gg = df > 1 ? Math.min(1, tr * tr / (df * tr2)) : 1, hf = df > 1 ? Math.min(1, (n * df * gg - 2) / (df * (n - 1 - df * gg))) : 1, lb = 1 / df;
+      const F = (SS / df) / (SSe / (df * (n - 1)));
+      let mau = null; if (df > 1) { const det = LA.det ? LA.det(Sm) : null; if (det !== null && det > 0) { const W = det / Math.pow(tr / df, df), f = 1 - (2 * df * df + df + 2) / (6 * df * (n - 1)), chi = -(n - 1) * f * Math.log(W), dfm = df * (df + 1) / 2 - 1; mau = { W, chi, df: dfm, p: pchisqUpper(chi, dfm) }; } }
+      const row = e => ({ e, df: df * e, dfe: df * (n - 1) * e, p: pfUpper(F, df * e, df * (n - 1) * e) });
+      return { ad, SS, SSe, df, dfe: df * (n - 1), F, eta: SS / (SS + SSe), gg, hf, lb, mau, kos: { sph: row(1), gg: row(gg), hf: row(hf), lb: row(lb) } };
+    };
+    return [effect(CA, 'A'), effect(CB, 'B'), effect(CAB, 'A×B')];
+  }
+
+  /* ---------- bootstrap ---------- */
+  function bootstrap(n, stat, B = 1000, seed = 2000000, jack = true) { // stat(idx) → sayı ya da dizi
+    const r = ST.rng(seed), th = [].concat(stat([...Array(n).keys()])), K = th.length, dist = th.map(() => []);
+    for (let b = 0; b < B; b++) { const idx = new Array(n); for (let i = 0; i < n; i++) idx[i] = Math.floor(r() * n); const v = [].concat(stat(idx)); v.forEach((x, j) => { if (isFinite(x)) dist[j].push(x); }); }
+    let J = null; if (jack && n <= 3000) { J = th.map(() => []); for (let i = 0; i < n; i++) { const idx = []; for (let j = 0; j < n; j++) if (j !== i) idx.push(j); [].concat(stat(idx)).forEach((x, j) => J[j].push(x)); } }
+    return th.map((t, j) => { const d = dist[j].sort((a, b) => a - b), Bv = d.length, m = mean(d), sd = Math.sqrt(variance(d)), q = p => d[Math.min(Bv - 1, Math.max(0, Math.round(p * (Bv - 1))))];
+      let bca = null; if (J) { const z0 = qnorm(Math.max(1e-6, Math.min(1 - 1e-6, (d.filter(x => x < t).length + .5 * d.filter(x => x === t).length) / Bv))), jm = mean(J[j]), num = sum(J[j].map(x => Math.pow(jm - x, 3))), den = 6 * Math.pow(sum(J[j].map(x => sq(jm - x))), 1.5), acc = den ? num / den : 0;
+        const adj = z => pnorm(z0 + (z0 + z) / (1 - acc * (z0 + z))); bca = [q(adj(-1.959963984540054)), q(adj(1.959963984540054))]; }
+      return { t, bias: m - t, se: sd, lo: q(.025), hi: q(.975), bca, B: Bv }; });
+  }
+
+  /* ---------- parametrik olmayan ek testler ---------- */
+  function medianTest(groups) {
+    const all = Array.from(ST.sortNum(groups.flat())), med = ST.median(all), up = groups.map(g => g.filter(x => x > med).length), dn = groups.map((g, i) => g.length - up[i]);
+    const T = [up, dn], X = ST.chiSquareTests(T.map(r => r.slice()), null, null);
+    return { med, up, dn, N: all.length, chi: X.chi, df: X.df, p: X.pChi, yates: groups.length === 2 ? X.yates : null, pYates: groups.length === 2 ? X.pYates : null, fisher: groups.length === 2 ? X.fisher2 : null };
+  }
+  function signTest(a, b) {
+    let pos = 0, neg = 0, tie = 0; a.forEach((x, i) => { const d = b[i] - x; if (d > 0) pos++; else if (d < 0) neg++; else tie++; });
+    const n = pos + neg, k = Math.min(pos, neg); let pEx = null, z = null, p;
+    if (n <= 25) { let s = 0; for (let i = 0; i <= k; i++) s += Math.exp(lchoose(n, i) - n * Math.LN2); pEx = Math.min(1, 2 * s); p = pEx; }
+    else { z = (Math.max(pos, neg) - .5 - n / 2) / (.5 * Math.sqrt(n)); z = -Math.abs(z); p = 2 * pnorm(z); }
+    return { pos, neg, tie, n, z, pEx, p };
+  }
+  function jonckheere(groups) {
+    const k = groups.length, n = groups.map(g => g.length), N = sum(n); let J = 0;
+    for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) for (const x of groups[i]) for (const y of groups[j]) J += y > x ? 1 : y === x ? .5 : 0;
+    const all = groups.flat(), cnt = new Map(); all.forEach(x => cnt.set(x, (cnt.get(x) || 0) + 1)); const t = [...cnt.values()];
+    const EJ = (N * N - sum(n.map(x => x * x))) / 4;
+    const V = (N * (N - 1) * (2 * N + 5) - sum(n.map(x => x * (x - 1) * (2 * x + 5))) - sum(t.map(x => x * (x - 1) * (2 * x + 5)))) / 72
+      + sum(n.map(x => x * (x - 1) * (x - 2))) * sum(t.map(x => x * (x - 1) * (x - 2))) / (36 * N * (N - 1) * (N - 2))
+      + sum(n.map(x => x * (x - 1))) * sum(t.map(x => x * (x - 1))) / (8 * N * (N - 1));
+    const sd = Math.sqrt(V), z = (J - EJ) / sd; return { J, EJ, sd, z, p: 2 * (1 - pnorm(Math.abs(z))), N, k };
+  }
+  function ksKolmogorovP(Z) { if (Z < .27) return 1; let s = 0; for (let k = 1; k <= 100; k++) { const t = 2 * Math.pow(-1, k - 1) * Math.exp(-2 * k * k * Z * Z); s += t; if (Math.abs(t) < 1e-12) break; } return Math.max(0, Math.min(1, s)); }
+  function ks2(a, b) {
+    const x = Array.from(ST.sortNum(a)), y = Array.from(ST.sortNum(b)), n1 = x.length, n2 = y.length, all = x.concat(y).sort((p, q) => p - q); let dPos = 0, dNeg = 0, i = 0, j = 0;
+    for (const v of [...new Set(all)]) { while (i < n1 && x[i] <= v) i++; while (j < n2 && y[j] <= v) j++; const d = i / n1 - j / n2; if (d > dPos) dPos = d; if (d < dNeg) dNeg = d; }
+    const D = Math.max(dPos, -dNeg), Z = D * Math.sqrt(n1 * n2 / (n1 + n2)); return { D, dPos, dNeg, Z, p: ksKolmogorovP(Z), n1, n2 };
+  }
+  function moses(ctrl, exp, trimPct = .05) {
+    const m = ctrl.length, nE = exp.length, N = m + nE, r = ST.ranks(ctrl.concat(exp)), cr = r.slice(0, m).sort((a, b) => a - b);
+    const prob = (s, h) => { const mm = m - 2 * h; if (mm < 2) return NaN; let tot = 0; for (let i = 0; i <= s - mm; i++) tot += Math.exp(lchoose(i + mm - 2, i) + lchoose(nE + 2 * h + 1 - i, nE - i) - lchoose(N, m)); return Math.min(1, tot); };
+    const span = Math.round(cr[m - 1] - cr[0] + 1), h = Math.floor(trimPct * m), tr = cr.slice(h, m - h), tspan = Math.round(tr[tr.length - 1] - tr[0] + 1);
+    return { span, p: prob(span, 0), h, tspan, pT: prob(tspan, h), m, nE };
+  }
+
+  /* ---------- klasik mevsimsel ayrıştırma (SPSS SEASON) ---------- */
+  function seasonal(y, p, carp = true, endpoints = true) {
+    const n = y.length, ma = new Array(n).fill(null);
+    if (p % 2 === 0 && endpoints) { for (let t = p / 2; t < n - p / 2; t++) { let s = .5 * y[t - p / 2] + .5 * y[t + p / 2]; for (let j = t - p / 2 + 1; j < t + p / 2; j++) s += y[j]; ma[t] = s / p; } }
+    else { const hh = Math.floor(p / 2); for (let t = hh; t < n - hh; t++) { let s = 0; for (let j = t - hh; j <= t + hh - (p % 2 ? 0 : 1); j++) s += y[j]; ma[t] = s / p; } }
+    const ratio = y.map((v, t) => ma[t] === null ? null : carp ? v / ma[t] : v - ma[t]);
+    const raw = [...Array(p).keys()].map(s => { const v = ratio.filter((r, t) => r !== null && t % p === s); return v.length ? mean(v) : (carp ? 1 : 0); });
+    const adj = carp ? raw.map(v => v * p / sum(raw)) : raw.map(v => v - mean(raw));
+    const saf = y.map((_, t) => adj[t % p]), sas = y.map((v, t) => carp ? v / saf[t] : v - saf[t]);
+    const stc = sas.map((_, t) => { const lo = Math.max(0, t - 1), hi = Math.min(n - 1, t + 1); return mean(sas.slice(lo, hi + 1)); });
+    const err = sas.map((v, t) => carp ? v / stc[t] : v - stc[t]);
+    return { ma, ratio, factors: adj, saf, sas, stc, err };
+  }
+
+  return { roc, kappa, risk, cmh, icc, lifeTable, postHoc, postHoc2, PH_AD, cDunnett, secim, polyOrtho, rm2, bootstrap, medianTest, signTest, jonckheere, ks2, ksKolmogorovP, moses, seasonal };
+})());
+
 /* ===== Acadex Stat — Faz 2 analizleri ===== */
 const numVals = (it, rows) => rows.map(r => it.col[r]);
 const validNum = (it, r) => typeof it.col[r] === 'number' && !DS.isMiss(it.v, it.col[r]);
@@ -2376,7 +2650,7 @@ AN.anova = {
       if (o.assump) out.push(...assumptionBlock(grs.map((G, i) => normalityRows(`${dv.v.name} · ${G.label}`, X[i]))));
       const unequal = lev.p < .05; let ph = o.ph === 'auto' ? (unequal ? 'gh' : 'tukey') : o.ph; let sigPairs = [];
       if (ph !== 'none' && grs.length > 2) {
-        const P = ST.postHoc(X, ph), name = { tukey: 'Tukey HSD', bonferroni: 'Bonferroni', gh: 'Games-Howell' }[ph];
+        const P = ST.postHoc(X, ph), name = { tukey: 'Tukey HSD', bonferroni: 'Bonferroni', gh: 'Games-Howell' }[ph] || (ST.PH_AD && ST.PH_AD[ph]);
         const tr = []; const sep = []; grs.forEach((G, i) => { if (i) sep.push(tr.length); P.filter(x => x.i === i).forEach((x, k) => { tr.push([cell(k ? '' : G.label, 'rh'), cell(grs[x.j].label, 'rh2'), fmtN(x.d) + (x.p < .05 ? '*' : ''), fmtN(x.se), cell(fmtP(x.p), x.p < .05 ? 'sig' : ''), fmtN(x.lo), fmtN(x.hi)]); if (x.p < .05 && x.i < x.j) sigPairs.push(x); }); });
         out.push({ t: 'table', title: `Çoklu Karşılaştırmalar — ${name}`, sub: T_, head: [['(I) ' + DS.title(f.v), '(J) ' + DS.title(f.v), 'Ort. farkı (I−J)', 'Std. hata', 'p', '%95 GA alt', '%95 GA üst']], rows: tr, rh: 2, sep, foot: ['* Ortalama farkı .05 düzeyinde anlamlıdır.' + (o.ph === 'auto' ? ` Levene ${unequal ? 'anlamlı olduğundan (varyanslar eşit değil) Games-Howell' : 'anlamlı olmadığından Tukey HSD'} seçildi.` : '')] });
       }
@@ -2594,14 +2868,14 @@ AN.linreg = {
     if (rows.length < items.length + 3) return [{ t: 'note', text: 'Eksiksiz vaka sayısı model için yetersiz.' }];
     const y = rows.map(r => Y.col[r]), colOf = n => rows.map(r => DS.get(n).col[r]);
     let models = []; // [{names}]
-    if (o.method === 'stepwise') { const st = ST.stepwise(y, transpose(allNames.map(colOf)), allNames); models = st.map(s => ({ names: s.vars.map(i => allNames[i]), add: s.add, remove: s.remove })); if (!models.length) return [{ t: 'note', text: 'Adımsal yöntemde hiçbir değişken giriş ölçütünü (p < .05) karşılamadı.' }]; }
+    if (o.method && o.method !== 'enter') { const st = ST.secim ? ST.secim(y, transpose(allNames.map(colOf)), allNames, o.method) : ST.stepwise(y, transpose(allNames.map(colOf)), allNames); models = st.map(s => ({ names: s.vars.map(i => allNames[i]), add: s.add, remove: s.remove })); if (!models.length) return [{ t: 'note', text: 'Adımsal yöntemde hiçbir değişken giriş ölçütünü (p < .05) karşılamadı.' }]; }
     else { let acc = []; blocks.forEach(b => { acc = [...acc, ...b.filter(n => !acc.includes(n))]; models.push({ names: acc.slice(), add: b.join(', ') }); }); }
     const fits = models.map(m => ST.linreg(y, transpose(m.names.map(colOf)), m.names));
     if (fits.some(f => !f)) return [{ t: 'note', bad: true, text: 'Model tahmin edilemedi: yordayıcılar arasında tam doğrusal bağımlılık var (ör. bir değişken diğerlerinin toplamı).' }];
     const out = [], lab = n => DS.title(DS.get(n).v);
     if (o.desc) out.push({ t: 'table', title: 'Betimsel İstatistikler', head: [['', 'Ortalama', 'Std. sapma', 'N']], rows: [Y.v.name, ...allNames].map(n => { const d = ST.describe(colOf(n)); return [cell(lab(n), 'rh'), fmtN(d.mean), fmtN(d.sd), d.n]; }), rh: 1 });
-    out.push({ t: 'table', title: 'Girilen / Çıkarılan Değişkenler', head: [['Model', 'Girilen', 'Çıkarılan', 'Yöntem']], rows: models.map((m, i) => [cell(i + 1, 'rh'), m.add || '', m.remove || '', o.method === 'stepwise' ? 'Adımsal (giriş p ≤ .05, çıkış p ≥ .10)' : 'Enter']), rh: 1, foot: ['Bağımlı değişken: ' + DS.title(Y.v)] });
-    const last = fits[fits.length - 1], ch = fits.map((f, i) => { const prev = i ? fits[i - 1] : { r2: 0, k: 0 }; const dr2 = f.r2 - prev.r2, df1 = f.k - prev.k, df2 = f.dfe, F = df1 > 0 ? (dr2 / df1) / ((1 - f.r2) / df2) : NaN; return { dr2, df1, df2, F, p: df1 > 0 ? ST.pfUpper(F, df1, df2) : NaN }; });
+    out.push({ t: 'table', title: 'Girilen / Çıkarılan Değişkenler', head: [['Model', 'Girilen', 'Çıkarılan', 'Yöntem']], rows: models.map((m, i) => [cell(i + 1, 'rh'), m.add || '', m.remove || '', ({ stepwise: 'Adımsal (giriş p ≤ .05, çıkış p ≥ .10)', forward: 'İleri (giriş p ≤ .05)', backward: 'Geri (çıkış p ≥ .10)' })[o.method] || 'Enter']), rh: 1, foot: ['Bağımlı değişken: ' + DS.title(Y.v)] });
+    const last = fits[fits.length - 1], ch = fits.map((f, i) => { const prev = i ? fits[i - 1] : { r2: 0, k: 0 }; const dr2 = f.r2 - prev.r2, q = f.k - prev.k; if (q < 0) { /* çıkarma adımı: SPSS gibi büyük modelin artığıyla */ const df1 = -q, df2 = prev.dfe, F = (-dr2 / df1) / ((1 - prev.r2) / df2); return { dr2, df1, df2, F, p: ST.pfUpper(F, df1, df2) }; } const df1 = q, df2 = f.dfe, F = df1 > 0 ? (dr2 / df1) / ((1 - f.r2) / df2) : NaN; return { dr2, df1, df2, F, p: df1 > 0 ? ST.pfUpper(F, df1, df2) : NaN }; });
     out.push({ t: 'table', title: 'Model Özeti', head: [[{ v: '', cs: 5 }, { v: 'Değişim istatistikleri', cs: 5, cls: 'grp' }, ...(o.diag ? [''] : [])], ['Model', 'R', 'R²', 'Düzeltilmiş R²', 'Tahminin SH', 'ΔR²', 'ΔF', 'sd1', 'sd2', 'p (ΔF)', ...(o.diag ? ['Durbin-Watson'] : [])]],
       rows: fits.map((f, i) => [cell(i + 1, 'rh'), fmtN(f.r), fmtN(f.r2), fmtN(f.adj), fmtN(f.see), fmtN(ch[i].dr2), fmtN(ch[i].F), ch[i].df1, ch[i].df2, sigC(ch[i].p), ...(o.diag ? [i === fits.length - 1 ? fmtN(f.dw) : ''] : [])]), rh: 1, foot: models.map((m, i) => `${i + 1}. model yordayıcıları: (Sabit), ${m.names.join(', ')}`) });
     out.push({ t: 'table', title: 'ANOVA', head: [['Model', '', 'Kareler toplamı', 'sd', 'Kareler ort.', 'F', 'p']], rows: fits.flatMap((f, i) => [[cell(i + 1, 'rh'), cell('Regresyon', 'rh2'), fmtN(f.ssr), f.k, fmtN(f.ssr / f.k), fmtN(f.F), sigC(f.pF)], [cell('', 'rh'), cell('Artık', 'rh2'), fmtN(f.sse), f.dfe, fmtN(f.mse), '', ''], [cell('', 'rh'), cell('Toplam', 'rh2'), fmtN(f.sst), f.n - 1, '', '', '']]), rh: 2, sep: fits.map((_, i) => i * 3).slice(1) });
@@ -2626,8 +2900,8 @@ AN.linreg = {
     if (warn.length) out.push({ t: 'note', text: '<b>Varsayım uyarıları</b><br>' + warn.join('<br>') });
     // APA
     const sigP = last.coefs.slice(1).filter(c => c.p < .05);
-    let apa = `${titleL(Y.v)} değişkenini yordamak için ${o.method === 'stepwise' ? 'adımsal' : fits.length > 1 ? 'hiyerarşik' : 'çoklu'} doğrusal regresyon analizi yapılmıştır. `;
-    if (fits.length > 1 && o.method !== 'stepwise') apa += fits.map((f, i) => `${i + 1}. blok${i ? ` modele eklendiğinde açıklanan varyans anlamlı ${ch[i].p < .05 ? 'biçimde artmıştır' : 'düzeyde değişmemiştir'}, Δ<i>R</i>² = ${apaR(ch[i].dr2)}, Δ<i>F</i>(${ch[i].df1}, ${ch[i].df2}) = ${apaN(ch[i].F)}, ${apaP(ch[i].p)}` : `, <i>R</i>² = ${apaR(f.r2)}, <i>F</i>(${f.k}, ${f.dfe}) = ${apaN(f.F)}, ${apaP(f.pF)}`}`).join('; ') + '. ';
+    let apa = `${titleL(Y.v)} değişkenini yordamak için ${({ stepwise: 'adımsal', forward: 'ileri seçimli', backward: 'geri elemeli' })[o.method] || (fits.length > 1 ? 'hiyerarşik' : 'çoklu')} doğrusal regresyon analizi yapılmıştır. `;
+    if (fits.length > 1 && (!o.method || o.method === 'enter')) apa += fits.map((f, i) => `${i + 1}. blok${i ? ` modele eklendiğinde açıklanan varyans anlamlı ${ch[i].p < .05 ? 'biçimde artmıştır' : 'düzeyde değişmemiştir'}, Δ<i>R</i>² = ${apaR(ch[i].dr2)}, Δ<i>F</i>(${ch[i].df1}, ${ch[i].df2}) = ${apaN(ch[i].F)}, ${apaP(ch[i].p)}` : `, <i>R</i>² = ${apaR(f.r2)}, <i>F</i>(${f.k}, ${f.dfe}) = ${apaN(f.F)}, ${apaP(f.pF)}`}`).join('; ') + '. ';
     apa += `Son model ${last.pF < .05 ? 'anlamlıdır' : 'anlamlı değildir'}, <i>F</i>(${last.k}, ${last.dfe}) = ${apaN(last.F)}, ${apaP(last.pF)}, <i>R</i>² = ${apaR(last.r2)}, düzeltilmiş <i>R</i>² = ${apaR(last.adj)}; model bağımlı değişkendeki varyansın yaklaşık yüzde ${(100 * last.r2).toFixed(1)} kadarını açıklamaktadır. `;
     apa += sigP.length ? sigP.map(c => `${CH.esc(lab(c.name))} (β = ${apaR(c.beta)}, <i>t</i> = ${apaN(c.t)}, ${apaP(c.p)})`).join(', ') + (sigP.length > 1 ? ' anlamlı yordayıcılardır.' : ' anlamlı bir yordayıcıdır.') : 'Hiçbir yordayıcı tek başına anlamlı değildir.';
     const ns = last.coefs.slice(1).filter(c => c.p >= .05); if (sigP.length && ns.length) apa += ` ${ns.map(c => CH.esc(lab(c.name))).join(', ')} anlamlı bir yordayıcı değildir.`;
@@ -3260,7 +3534,7 @@ async function exportDocx(ids) {
     for (const o of S.outputs.filter(o => !ids || ids.includes(o.id))) {
       const def = AN[o.aid]; body += para(run(def.title, { b: true, sz: 28 }), { before: 240, after: 120, keep: true });
       const svgs = [...document.querySelectorAll(`.card[data-id="${o.id}"] .chart svg`)]; let si = 0;
-      for (const b of o.blocks || []) {
+      for (const [k, b0] of (o.blocks || []).entries()) { const b = EK.duzen(o, b0, k); if (b.gizli) continue;
         if (b.t === 'table') { tno++; body += para(run(`Tablo ${tno}`, { b: true }), { after: 0, keep: true }) + para(run(b.title + (b.sub ? ` (${b.sub})` : ''), { i: true }), { after: 80, keep: true }) + docTable(b) + (b.foot || []).map(f => para(run('Not. ', { i: true, sz: 18 }) + run(f, { sz: 18 }), { after: 0 })).join('') + para('', { after: 120 }); }
         else if (b.t === 'apa' || b.t === 'ai') body += para(htmlRuns(b.text), { after: 160, jc: 'both' });
         else if (b.t === 'note') body += para(run('Not: ', { b: true, sz: 20 }) + htmlRuns(b.text, { sz: 20 }), { after: 120 });
@@ -3283,7 +3557,7 @@ async function exportDocx(ids) {
 async function exportXlsx() {
   if (!S.outputs.length) return APP.toast('Dışa aktarılacak çıktı yok.'); busy(true);
   try { await loadXLSX(); const wb = XLSX.utils.book_new(), used = new Set();
-    S.outputs.forEach((o, k) => { const aoa = [[AN[o.aid].title]]; (o.blocks || []).forEach(b => { if (b.t === 'table') { aoa.push([], [b.title]); b.head.forEach(r => { const row = []; r.forEach(c => { const x = c && typeof c === 'object' ? c : { v: c }; row.push(x.v ?? ''); for (let i = 1; i < (x.cs || 1); i++) row.push(''); }); aoa.push(row); }); b.rows.forEach(r => aoa.push(r.map(c => { const x = c && typeof c === 'object' ? c.v : c; const n = Number(String(x ?? '').replace(/^\./, '0.').replace(/^-\./, '-0.')); return x !== '' && x !== null && isFinite(n) && /^[-−]?\d*\.?\d+$/.test(String(x).replace('−', '-')) ? n : (x ?? ''); }))); (b.foot || []).forEach(f => aoa.push([f])); } else if (b.t === 'apa' || b.t === 'note' || b.t === 'split') aoa.push([], [b.text.replace(/<[^>]+>/g, '')]); });
+    S.outputs.forEach((o, k) => { const aoa = [[AN[o.aid].title]]; (o.blocks || []).map((b0, k) => EK.duzen(o, b0, k)).filter(b => !b.gizli).forEach(b => { if (b.t === 'table') { aoa.push([], [b.title]); b.head.forEach(r => { const row = []; r.forEach(c => { const x = c && typeof c === 'object' ? c : { v: c }; row.push(x.v ?? ''); for (let i = 1; i < (x.cs || 1); i++) row.push(''); }); aoa.push(row); }); b.rows.forEach(r => aoa.push(r.map(c => { const x = c && typeof c === 'object' ? c.v : c; const n = Number(String(x ?? '').replace(/^\./, '0.').replace(/^-\./, '-0.')); return x !== '' && x !== null && isFinite(n) && /^[-−]?\d*\.?\d+$/.test(String(x).replace('−', '-')) ? n : (x ?? ''); }))); (b.foot || []).forEach(f => aoa.push([f])); } else if (b.t === 'apa' || b.t === 'note' || b.t === 'split') aoa.push([], [b.text.replace(/<[^>]+>/g, '')]); });
       let nm = `${k + 1} ${AN[o.aid].title}`.replace(/[\\/?*[\]:]/g, '').slice(0, 31); while (used.has(nm)) nm = nm.slice(0, 28) + '_' + k; used.add(nm); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), nm); });
     XLSX.writeFile(wb, (S.ds.name || 'cikti').replace(/\.[^.]+$/, '') + '_cikti.xlsx'); APP.toast('Excel dosyası hazır.');
   } catch (e) { APP.toast('Excel aktarımı başarısız: ' + esc(e.message), 5000); } finally { busy(false); }
@@ -3299,8 +3573,10 @@ function cmdFor(o) {
 function sessionScript() { const L = (S.ds && S.ds.log) || []; return [`* Acadex Stat komut dosyası — ${S.ds ? S.ds.name : ''} — ${new Date().toLocaleString('tr-TR')}`, '* Veri işlemleri', ...(L.length ? L : ['* (henüz yok)']), '* Analizler', ...S.outputs.flatMap(o => { const c = o.ctx; if (!c) return [cmdFor(o)]; return [...(c.filter && c.filter.expr ? [`FILTER BY ${c.filter.expr}.`] : []), ...(c.split ? [`SPLIT BY ${c.split}.`] : []), ...(c.weight ? [`WEIGHT BY ${c.weight}.`] : []), cmdFor(o), ...(c.filter && c.filter.expr ? ['FILTER OFF.'] : []), ...(c.split ? ['SPLIT OFF.'] : []), ...(c.weight ? ['WEIGHT OFF.'] : [])]; })].join('\n'); }
 function parseArgs(s) { const out = {}; const re = /([\p{L}_][\p{L}\p{N}_]*)\s*=\s*(\(([^)]*)\)|"((?:[^"\\]|\\.)*)"|[^\s]+)/gu; let m; while ((m = re.exec(s))) out[m[1]] = m[3] !== undefined ? m[3].trim().split(/\s+/).filter(Boolean) : m[4] !== undefined ? JSON.parse('"' + m[4] + '"') : m[2]; return out; }
 function runScript(text) {
-  const log = []; let made = 0;
-  text.split('\n').forEach((raw, ln) => { const line = raw.trim().replace(/\.$/, ''); if (!line || line.startsWith('*')) return;
+  const log = []; let made = 0, spss = false;
+  if (typeof SPSS !== 'undefined' && SPSS.mi(text)) { text = SPSS.cevir(text); spss = true; log.push('ⓘ SPSS söz dizimi algılandı; komutlar Acadex karşılıklarına çevrilerek sırayla çalıştırıldı.'); }
+  const exec = (raw, ln, ic) => { const line = raw.trim().replace(/\.$/, ''); if (!line || line.startsWith('*')) return;
+    if (/^SPSSDO\s/i.test(line)) { try { const r = SPSS.yurut(line.split(/\s+/)[1]); if (r.atla) { log.push(`· ${ln + 1}: ${r.ad} (bu ortamda gerekmiyor, atlandı)`); return; } r.not.forEach(t => log.push(`ⓘ ${ln + 1}: ${t}`)); const e0 = log.filter(x => x.startsWith('✕')).length; r.satir.forEach(x => exec(x, ln, true)); const ic2 = r.satir.map(x => x.split(/\s/)[0].replace(/\.$/, '')).filter(x => x !== 'SPSSDO'); if (r.ad && !ic && log.filter(x => x.startsWith('✕')).length === e0) log.push(`✓ ${ln + 1}: ${r.ad}${ic2.length ? ' → ' + ic2.join(', ') : ''}`); } catch (e) { log.push(`✕ ${ln + 1}: ${e.message}`); } return; }
     try {
       const [cmd0, ...rest] = line.split(/\s+/), cmd = cmd0.toUpperCase(), arg = rest.join(' ');
       if (cmd === 'COMPUTE') { const m = arg.match(/^([\p{L}][\p{L}\p{N}_.]*)\s*=\s*(.+)$/u); if (!m) throw new Error('Biçim: COMPUTE ad = ifade'); DS.withAll(() => { const c = compileExpr(m[2]), col = Array.from({ length: DS.N() }, (_, r) => { const x = c.f(r); return isFinite(x) ? x : null; }); const ex = DS.get(m[1]); if (ex) S.ds.cols[ex.i] = col; else APP.addVar({ name: m[1], label: m[2], type: 'numeric', decimals: 2, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col); }); logCmd(`COMPUTE ${m[1]} = ${m[2]}.`); }
@@ -3311,14 +3587,15 @@ function runScript(text) {
       else { const aid = Object.keys(AN).find(k => k.toUpperCase() === cmd); if (!aid) throw new Error('Bilinmeyen komut: ' + cmd0); const def = AN[aid], a = parseArgs(arg), sp = { f: {}, o: {} };
         def.fields.forEach(f => { sp.f[f.key] = (a[f.key] || []).filter(n => { if (!DS.get(n)) throw new Error('Değişken yok: ' + n); return true; }); });
         def.opts.forEach(op => { if (!op.key) return; let v = a[op.key] !== undefined ? a[op.key] : op.def; if (typeof op.def === 'boolean') v = v === true || v === '1' || /^(true|evet)$/i.test(String(v)); sp.o[op.key] = v; });
-        const ctx = { filter: S.ds.filter ? JSON.parse(JSON.stringify(S.ds.filter)) : null, split: S.ds.split || null, weight: S.ds.weight || null }; const o = { id: 'o' + Date.now() + '_' + ln, aid, sp, ts: Date.now(), ctx: ctx.filter || ctx.split || ctx.weight ? ctx : undefined }; S.outputs.push(o); made++; }
-      log.push(`✓ ${ln + 1}: ${cmd0}`);
+        const ctx = { filter: S.ds.filter ? JSON.parse(JSON.stringify(S.ds.filter)) : null, split: S.ds.split || null, weight: S.ds.weight || null }; const o = { id: 'o' + Date.now() + '_' + ln + '_' + made, aid, sp, ts: Date.now(), ctx: ctx.filter || ctx.split || ctx.weight ? ctx : undefined }; S.outputs.push(o); made++; }
+      if (!ic) log.push(`✓ ${ln + 1}: ${cmd0}`);
     } catch (e) { log.push(`✕ ${ln + 1}: ${e.message}`); }
-  });
+  };
+  text.split('\n').forEach((raw, ln) => exec(raw, ln, false));
   refreshActive(); S.outputs.forEach(runOut); persist(); if (made) S.view = 'output'; renderAll(); return log;
 }
 function syntaxWindow(extra) {
-  const s = dialog('Komut penceresi', `<div class="help">Oturumda yaptığınız veri işlemleri ve analizler komut olarak listelenir. Düzenleyip "Çalıştır" ile yeniden üretebilir, .acx dosyası olarak saklayabilirsiniz. Desteklenen veri komutları: COMPUTE, FILTER BY/OFF, SPLIT BY/OFF, WEIGHT BY/OFF, SORT; her analiz kendi adıyla (ör. FREQ, TIND, LINREG). <b>*</b> ile başlayan satırlar açıklamadır.</div><textarea class="syn" id="syn" spellcheck="false"></textarea><div class="help mono hidden" id="slog"></div>`, s => { const log = runScript($('#syn', s).value); const L = $('#slog', s); L.classList.remove('hidden'); L.innerHTML = log.map(esc).join('<br>') || 'Çalıştırılacak komut yok.'; return log.some(l => l.startsWith('✕')) ? 'Bazı satırlarda hata var (aşağıda).' : null; }, 'Çalıştır', true);
+  const s = dialog('Komut penceresi', `<div class="help">Oturumda yaptığınız veri işlemleri ve analizler komut olarak listelenir. Düzenleyip "Çalıştır" ile yeniden üretebilir, .acx dosyası olarak saklayabilirsiniz. Desteklenen veri komutları: COMPUTE, FILTER BY/OFF, SPLIT BY/OFF, WEIGHT BY/OFF, SORT; her analiz kendi adıyla (ör. FREQ, TIND, LINREG). <b>*</b> ile başlayan satırlar açıklamadır. <b>SPSS söz dizimi</b> (.sps) de yapıştırılabilir: FREQUENCIES, DESCRIPTIVES, EXAMINE, CROSSTABS, T-TEST, ONEWAY, CORRELATIONS, REGRESSION, LOGISTIC REGRESSION, RELIABILITY, FACTOR, NPAR TESTS, UNIANOVA, GLM, KM, COXREG, ROC ve RECODE, IF, SELECT IF, VALUE LABELS, MISSING VALUES gibi veri komutları otomatik çevrilir.</div><textarea class="syn" id="syn" spellcheck="false"></textarea><div class="help mono hidden" id="slog"></div>`, s => { const log = runScript($('#syn', s).value); const L = $('#slog', s); L.classList.remove('hidden'); L.innerHTML = log.map(esc).join('<br>') || 'Çalıştırılacak komut yok.'; return log.some(l => l.startsWith('✕')) ? 'Bazı satırlarda hata var (aşağıda).' : null; }, 'Çalıştır', true);
   $('#syn', s).value = extra || sessionScript();
   const f = $('.dr-f', s); const b1 = h('<button class="btn sm">.acx indir</button>'), b2 = h('<button class="btn sm">Dosyadan yükle</button>'); f.insertBefore(b2, f.children[1]); f.insertBefore(b1, f.children[1]);
   b1.onclick = () => download((S.ds.name || 'komutlar').replace(/\.[^.]+$/, '') + '.acx', $('#syn', s).value, 'text/plain');
@@ -3840,8 +4117,593 @@ function dlgRestructure() {
   setTimeout(() => $$('input[name=mode]').forEach(r => r.onchange = () => { $('#w2l').classList.toggle('hidden', r.value !== 'w2l' || !r.checked); $('#l2w').classList.toggle('hidden', r.value !== 'l2w' || !r.checked); }), 0);
 }
 
+/* ===== Acadex Stat — Faz 7 analizleri (16.12.2026) =====
+   Yeni: ROC eğrisi, yaşam tablosu, ICC, iki iç faktörlü tekrarlı ölçüm, bootstrap, medyan testi, işaret testi,
+   Jonckheere-Terpstra, iki örneklem K-S, Moses, mevsimsel ayrıştırma.
+   Eklenen seçenekler: çapraz tabloda katman + Kappa / risk / McNemar / CMH; güvenirlikte ICC; ANOVA'da LSD, Šidák,
+   Scheffé, Dunnett; regresyonda ileri/geri seçim. Eksik APA cümleleri ve küçük düzeltmeler en altta. */
+const G7 = { np: 'Parametrik Olmayan Testler', sc: 'Ölçek ve Boyut İndirgeme', cl: 'Sınıflama', surv: 'Sağkalım', fc: 'Tahminleme (Zaman Serisi)', glm: 'Genel Doğrusal Model', bs: 'Bootstrap' };
+const fmtCI = (a, b, d = 3) => `[${fmtN(a, d)}, ${fmtN(b, d)}]`;
+const rowsOk = its => allRows().filter(r => its.every(it => validNum(it, r)));
+
+/* ---------- ROC eğrisi çizimi ---------- */
+function rocSvg(curves) {
+  const cs = getComputedStyle(document.documentElement), g = k => cs.getPropertyValue(k).trim(), dark = document.documentElement.dataset.theme === 'dark';
+  const P = { panel: g('--panel') || '#fff', mute: g('--mute') || '#667', line: g('--line') || '#ddd', ink: g('--ink') || '#111', series: dark ? ['#4de8ff', '#ff5ca8', '#b6ff5c', '#ffc24d'] : ['#0e7490', '#be185d', '#4d7c0f', '#b45309'] };
+  const W = 600, H = 420, L = 62, R = 150, T = 24, B = 58, sx = v => L + v * (W - L - R), sy = v => H - B - v * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Manrope, sans-serif" font-size="11"><rect width="${W}" height="${H}" fill="${P.panel}"/>`;
+  [0, .2, .4, .6, .8, 1].forEach(t => { s += `<line x1="${sx(0)}" x2="${sx(1)}" y1="${sy(t)}" y2="${sy(t)}" stroke="${P.line}"/><text x="${L - 8}" y="${sy(t) + 4}" text-anchor="end" fill="${P.mute}" font-family="JetBrains Mono" font-size="10">${t.toFixed(1)}</text><text x="${sx(t)}" y="${H - B + 18}" text-anchor="middle" fill="${P.mute}" font-family="JetBrains Mono" font-size="10">${t.toFixed(1)}</text>`; });
+  s += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="${P.mute}" stroke-dasharray="5 4"/>`;
+  curves.forEach((c, k) => { const pts = c.pts.slice().sort((a, b) => a.fpr - b.fpr || a.sens - b.sens); s += `<path d="${pts.map((q, i) => (i ? 'L' : 'M') + sx(q.fpr).toFixed(1) + ',' + sy(q.sens).toFixed(1)).join('')}" fill="none" stroke="${P.series[k % 4]}" stroke-width="2.2"/>`;
+    s += `<line x1="${W - R + 14}" x2="${W - R + 34}" y1="${T + 12 + k * 18}" y2="${T + 12 + k * 18}" stroke="${P.series[k % 4]}" stroke-width="3"/><text x="${W - R + 40}" y="${T + 16 + k * 18}" fill="${P.ink}">${CH.esc(c.name)}</text>`; });
+  s += `<text x="${W - R + 14}" y="${T + 16 + curves.length * 18}" fill="${P.mute}">- - kaynak çizgisi</text>`;
+  return s + `<text x="${L + (W - L - R) / 2}" y="${H - 14}" text-anchor="middle" fill="${P.mute}" font-size="12" font-weight="600">1 − Özgüllük</text><text transform="translate(16 ${T + (H - T - B) / 2}) rotate(-90)" text-anchor="middle" fill="${P.mute}" font-size="12" font-weight="600">Duyarlılık</text></svg>`;
+}
+
+AN.roc = {
+  title: 'ROC Eğrisi', group: G7.cl, icon: '⌒', keys: 'roc eğrisi auc eğri altındaki alan duyarlılık özgüllük kesim noktası youden tanı testi sensitivity specificity',
+  help: '<p><b>Ne zaman?</b> Bir ölçümün (ör. tarama testi puanı) ikili bir durumu (hasta / sağlıklı) ne kadar iyi ayırt ettiğini görmek ve en iyi kesim noktasını bulmak için.</p><p><b>Okuma:</b> AUC .5 = şans, .7–.8 kabul edilebilir, .8–.9 mükemmel, > .9 olağanüstü (Hosmer ve Lemeshow). En iyi kesim noktası Youden indeksine (duyarlılık + özgüllük − 1) göre önerilir.</p><p><b>Not:</b> Varsayılan olarak büyük test değeri pozitif durumu gösterir; tersiyse seçeneği değiştirin.</p>',
+  fields: [{ key: 'test', label: 'Test değişkenleri', multi: true, min: 1, numeric: true }, { key: 'state', label: 'Durum değişkeni', multi: false, min: 1 }],
+  opts: [{ key: 'posv', label: 'Pozitif durumun kodu', type: 'text', def: '1' }, { key: 'dir', label: 'Pozitif durum için', type: 'select', def: 'big', choices: [['big', 'Büyük test değeri'], ['small', 'Küçük test değeri']] }, { key: 'coord', label: 'Eğrinin koordinat noktaları', def: false }, { key: 'plot', label: 'ROC eğrisi grafiği', def: true }],
+  run(sp) {
+    const o = sp.o, St = DS.get(sp.f.state[0]), tests = sp.f.test.map(DS.get).filter(Boolean); if (!St || !tests.length) return [];
+    const pv = St.v.type === 'numeric' ? parseNum(o.posv, 1) : String(o.posv).trim(), rows = allRows().filter(r => !DS.isMiss(St.v, St.col[r]) && tests.every(t => validNum(t, r)));
+    const isPos = r => St.col[r] === pv, np = rows.filter(isPos).length, nn = rows.length - np;
+    if (!np || !nn) return [{ t: 'note', text: `Durum değişkeninde pozitif kod (${CH.esc(String(o.posv))}) ve en az bir başka değer olmalı.` }];
+    const sgn = o.dir === 'small' ? -1 : 1, out = [{ t: 'table', title: 'Vaka İşleme Özeti', head: [[DS.title(St.v), 'Geçerli N (listwise)']], rows: [[cell(`Pozitifᵃ (${DS.lab(St.v, pv)})`, 'rh'), np], [cell('Negatif', 'rh'), nn]], rh: 1, foot: ['a. Pozitif gerçek durum: ' + DS.lab(St.v, pv) + '. Büyük test değeri ' + (sgn > 0 ? 'pozitif' : 'negatif') + ' durumu gösterir.'] }];
+    const R = tests.map(t => { const pos = [], neg = []; rows.forEach(r => (isPos(r) ? pos : neg).push(sgn * t.col[r])); return { t, r: ST.roc(pos, neg) }; });
+    out.push({ t: 'table', title: 'Eğri Altındaki Alan', head: [['Test değişkeni', 'Alan', 'Std. hataᵃ', 'Asimp. pᵇ', '%95 GA alt', '%95 GA üst']], rows: R.map(x => [cell(DS.title(x.t.v), 'rh'), fmtN(x.r.auc), fmtN(x.r.se), cell(fmtP(x.r.p), x.r.p < .05 ? 'sig' : ''), fmtN(Math.max(0, x.r.lo)), fmtN(Math.min(1, x.r.hi))]), rh: 1, foot: ['a. Parametrik olmayan varsayım altında (DeLong).', 'b. Sıfır hipotezi: gerçek alan = 0,5.'] });
+    out.push({ t: 'table', title: 'Önerilen Kesim Noktası (Youden)', head: [['Test değişkeni', 'Kesim (≥)', 'Duyarlılık', 'Özgüllük', 'Youden J']], rows: R.map(x => [cell(DS.title(x.t.v), 'rh'), fmtN(sgn * x.r.best.c), fmtN(x.r.best.sens), fmtN(1 - x.r.best.fpr), fmtN(x.r.best.sens - x.r.best.fpr)]), rh: 1, foot: sgn < 0 ? ['Küçük değer pozitif olduğundan kesim "≤" olarak okunur.'] : [] });
+    if (o.coord) R.forEach(x => out.push({ t: 'table', title: 'Eğrinin Koordinatları — ' + DS.title(x.t.v), head: [['Pozitif sayılır: ' + (sgn > 0 ? '≥' : '≤'), 'Duyarlılık', '1 − Özgüllük']], rows: x.r.pts.map(q => [cell(fmtN(sgn * q.c), 'rh'), fmtN(q.sens), fmtN(q.fpr)]), rh: 1 }));
+    if (o.plot) out.push({ t: 'chart', title: 'ROC Eğrisi', svg: rocSvg(R.map(x => ({ name: x.t.v.name, pts: x.r.pts }))) });
+    const lab = a => a >= .9 ? 'olağanüstü' : a >= .8 ? 'mükemmel' : a >= .7 ? 'kabul edilebilir' : 'zayıf';
+    out.push({ t: 'apa', text: R.map(x => `${titleL(x.t.v)} değişkeninin ${titleL(St.v)} durumunu ayırt etme gücü ROC analiziyle incelenmiştir. Eğri altındaki alan ${apaR(x.r.auc, 3)} olarak bulunmuştur (%95 GA [${apaR(Math.max(0, x.r.lo), 3)}, ${apaR(Math.min(1, x.r.hi), 3)}], ${apaP(x.r.p)}); bu değer ${lab(x.r.auc)} düzeyde bir ayırt ediciliğe işaret eder. Youden indeksine göre en uygun kesim noktası ${apaN(sgn * x.r.best.c)} olup bu noktada duyarlılık %${(100 * x.r.best.sens).toFixed(1)}, özgüllük %${(100 * (1 - x.r.best.fpr)).toFixed(1)}'dir.`).join('<br><br>') });
+    return out;
+  }
+};
+
+AN.lifetab = {
+  title: 'Yaşam Tablosu', group: G7.surv, icon: 'ℓₓ', keys: 'yaşam tablosu life table aktüeryal aralık sağkalım hazard',
+  help: '<p><b>Ne zaman?</b> Sağkalım süresi aralıklarla (ör. 0–6 ay, 6–12 ay) gruplandığında ya da çok sayıda vaka olduğunda, her aralıktaki olay oranını ve birikimli sağkalımı görmek için.</p><p><b>Okuma:</b> "Aralık sonunda birikimli sağkalım" Kaplan-Meier eğrisinin aralıklı karşılığıdır; tehlike oranı o aralıkta birim zamandaki olay hızıdır.</p>',
+  fields: [{ key: 'time', label: 'Süre değişkeni', multi: false, min: 1, numeric: true }, { key: 'status', label: 'Durum (olay) değişkeni', multi: false, min: 1, numeric: true }, { key: 'g', label: 'Faktör (isteğe bağlı)', multi: false, min: 0, opt: true }],
+  opts: [{ key: 'ev', label: 'Olayı gösteren kod', type: 'text', def: '1' }, { key: 'w', label: 'Aralık genişliği', type: 'text', def: '' }, { key: 'max', label: 'Üst sınır (boş = en büyük süre)', type: 'text', def: '' }],
+  run(sp) {
+    const P = survPrep(sp); if (!P) return []; if (!P.t.length) return [{ t: 'note', text: 'Geçerli süre verisi yok.' }];
+    const G = sp.f.g && sp.f.g[0] ? DS.get(sp.f.g[0]) : null, mx = Math.max(...P.t), w = parseNum(sp.o.w, null) || (CH && Math.max(1, +(mx / 8).toPrecision(1))), top = parseNum(sp.o.max, mx);
+    const groups = G ? groupRows(G, P.rows.filter(r => !DS.isMiss(G.v, G.col[r]))) : [{ label: null, rows: P.rows }], idx = new Map(P.rows.map((r, i) => [r, i])), out = [], med = [];
+    groups.forEach(gr => {
+      const t = gr.rows.map(r => P.t[idx.get(r)]), e = gr.rows.map(r => P.e[idx.get(r)]), L = ST.lifeTable(t, e, w, top);
+      out.push({ t: 'table', title: 'Yaşam Tablosu' + (gr.label ? ' — ' + DS.title(G.v) + ' = ' + gr.label : ''), head: [['Aralık başı', 'Girenler', 'Çekilenler', 'Riske maruz', 'Olay', 'Olay oranı', 'Sağkalım oranı', 'Birikimli sağkalım', 'SH', 'Olasılık yoğunluğu', 'Tehlike oranı']],
+        rows: L.rows.map(x => [cell(fmtN(x.a, 2), 'rh'), x.entering, x.w, fmtN(x.exp, 1), x.d, fmtN(x.q, 2), fmtN(x.p, 2), fmtN(x.S, 2), fmtN(x.se, 2), fmtN(x.dens, 3), fmtN(x.hz, 3)]), rh: 1, foot: [`Aralık genişliği ${fmtN(w, 2)}. Riske maruz = girenler − çekilenler / 2.`] });
+      med.push([gr.label || 'Genel', L.median]);
+    });
+    out.push({ t: 'table', title: 'Medyan Sağkalım Süresi', head: [['', 'Medyan']], rows: med.map(([l, m]) => [cell(l, 'rh'), m === null ? '> son aralık' : fmtN(m, 2)]), rh: 1 });
+    out.push({ t: 'apa', text: `${titleL(P.T.v)} süresi için aralık genişliği ${apaN(w)} olan aktüeryal yaşam tablosu oluşturulmuştur. ` + med.map(([l, m]) => `${G ? CH.esc(l) + ' grubunda ' : ''}medyan sağkalım süresi ${m === null ? 'gözlem süresi içinde ulaşılmamıştır' : apaN(m)}`).join('; ') + '.' });
+    return out;
+  }
+};
+
+/* ---------- ICC ---------- */
+const ICC_OPTS = [{ key: 'iccM', label: 'Model', type: 'select', def: 'mixed', choices: [['mixed', 'İki yönlü karma'], ['random', 'İki yönlü rastgele'], ['oneway', 'Tek yönlü rastgele']] }, { key: 'iccT', label: 'Tür', type: 'select', def: 'consistency', choices: [['consistency', 'Tutarlılık'], ['absolute', 'Mutlak uyum']] }, { key: 'iccV', label: 'Test değeri', type: 'text', def: '0' }];
+function iccBlocks(its, o) {
+  const rows = rowsOk(its); if (rows.length < 3) return [{ t: 'note', text: 'ICC için en az 3 tam vaka gerekir.' }];
+  const M = rows.map(r => its.map(it => it.col[r])), m = o.iccM || 'mixed', ty = m === 'oneway' ? 'consistency' : o.iccT || 'consistency', R = ST.icc(M, m, ty, .05, parseNum(o.iccV, 0));
+  const row = (l, x) => [cell(l, 'rh'), fmtN(x.v), fmtN(x.ci[0]), fmtN(x.ci[1]), fmtN(x.F), x.df1, x.df2, cell(fmtP(x.p), x.p < .05 ? 'sig' : '')];
+  const ad = { mixed: 'İki yönlü karma etkiler modeli', random: 'İki yönlü rastgele etkiler modeli', oneway: 'Tek yönlü rastgele etkiler modeli' }[m], ta = ty === 'absolute' ? 'mutlak uyum' : 'tutarlılık';
+  const yor = v => v < .5 ? 'zayıf' : v < .75 ? 'orta' : v < .9 ? 'iyi' : 'mükemmel';
+  return [{ t: 'table', title: 'Sınıf İçi Korelasyon Katsayısı', head: [['', 'ICC', '%95 GA alt', '%95 GA üst', 'F', 'sd1', 'sd2', 'p']], rows: [row('Tek ölçüm', R.single), row('Ortalama ölçüm', R.avg)], rh: 1, foot: [`${ad}; ${ta} tanımı. N = ${R.n}, ${R.k} ölçüm/değerlendirici.${m === 'mixed' ? ' Karma modelde kişi etkisi rastgele, ölçüm etkisi sabittir.' : ''}`] },
+    { t: 'apa', text: `${its.length} ölçüm arasındaki uyum sınıf içi korelasyon katsayısı ile incelenmiştir (${ad.toLocaleLowerCase('tr')}, ${ta}). Tek ölçüm için ICC = ${apaR(R.single.v)} (%95 GA [${apaR(R.single.ci[0])}, ${apaR(R.single.ci[1])}]), ortalama ölçüm için ICC = ${apaR(R.avg.v)} (%95 GA [${apaR(R.avg.ci[0])}, ${apaR(R.avg.ci[1])}]), <i>F</i>(${R.single.df1}, ${R.single.df2}) = ${apaN(R.single.F)}, ${apaP(R.single.p)}. Koo ve Li (2016) ölçütlerine göre tek ölçüm güvenirliği ${yor(R.single.v)} düzeydedir.` }];
+}
+AN.icc = {
+  title: 'Sınıf İçi Korelasyon (ICC)', group: G7.sc, icon: 'ρ', keys: 'icc sınıf içi korelasyon intraclass değerlendiriciler arası uyum güvenirlik test tekrar test',
+  help: '<p><b>Ne zaman?</b> Birden çok değerlendiricinin (ya da aynı ölçümün tekrarlarının) sürekli puanlarda ne kadar uyumlu olduğunu görmek için: gözlemciler arası güvenirlik, test-tekrar test.</p><p><b>Model seçimi:</b> Değerlendiriciler daha geniş bir havuzdan seçildiyse <i>iki yönlü rastgele</i>, yalnız bu değerlendiriciler ilgileniyorsa <i>iki yönlü karma</i>. Puanların birebir aynı olması gerekiyorsa <i>mutlak uyum</i>, sıralamanın tutması yetiyorsa <i>tutarlılık</i>.</p><p><b>Okuma (Koo ve Li, 2016):</b> < .50 zayıf, .50–.75 orta, .75–.90 iyi, > .90 mükemmel.</p>',
+  fields: [{ key: 'items', label: 'Ölçümler / değerlendiriciler (en az 2)', multi: true, min: 2, numeric: true }],
+  opts: ICC_OPTS,
+  run(sp) { const its = sp.f.items.map(DS.get).filter(Boolean); return its.length < 2 ? [] : iccBlocks(its, sp.o); }
+};
+
+/* ---------- iki iç faktörlü tekrarlı ölçüm ---------- */
+AN.rm2 = {
+  title: 'Tekrarlı Ölçümler (iki iç faktör)', group: G7.glm, icon: 'A×B', keys: 'tekrarlı ölçümler iki faktör içi denek within subjects 2x3 karma desen etkileşim greenhouse geisser huynh feldt mauchly',
+  help: '<p><b>Ne zaman?</b> Aynı kişiler iki iç faktörün her birleşiminde ölçüldüğünde (ör. 2 koşul × 3 zaman).</p><p><b>Sıra önemli:</b> Ölçümleri A faktörünün her düzeyi içinde B düzeyleri gelecek biçimde girin: A1B1, A1B2, A1B3, A2B1, A2B2, A2B3.</p><p><b>Küresellik:</b> Mauchly p < .05 ise Greenhouse-Geisser düzeltilmiş satırı raporlayın.</p>',
+  fields: [{ key: 'ws', label: 'Ölçümler (A1B1, A1B2, … sırasıyla)', multi: true, min: 4, numeric: true }],
+  opts: [{ key: 'an', label: 'A faktörünün adı', type: 'text', def: 'A' }, { key: 'al', label: 'A düzey sayısı', type: 'text', def: '2' }, { key: 'bn', label: 'B faktörünün adı', type: 'text', def: 'B' }, { key: 'desc', label: 'Betimsel istatistikler', def: true }, { key: 'plot', label: 'Profil grafiği', def: true }],
+  run(sp) {
+    const o = sp.o, its = sp.f.ws.map(DS.get).filter(Boolean), a = Math.round(parseNum(o.al, 2)), K = its.length;
+    if (a < 2 || K % a || K / a < 2) return [{ t: 'note', text: `${K} ölçüm ${a} düzeyli A faktörüne eşit bölünemiyor. A ve B en az ikişer düzeyli olmalı (ör. 2 × 3 = 6 ölçüm).` }];
+    const b = K / a, rows = rowsOk(its); if (rows.length < 3) return [{ t: 'note', text: 'En az 3 tam vaka gerekir.' }];
+    const Y = rows.map(r => its.map(it => it.col[r])), E = ST.rm2(Y, a, b), An = String(o.an || 'A'), Bn = String(o.bn || 'B'), nm = { A: An, B: Bn, 'A×B': An + ' × ' + Bn }, out = [];
+    out.push({ t: 'table', title: 'İç Denek Faktörleri', head: [[An, Bn, 'Bağımlı değişken']], rows: its.map((it, i) => [cell(String(Math.floor(i / b) + 1), 'rh'), String(i % b + 1), it.v.name]), rh: 1 });
+    if (o.desc) out.push({ t: 'table', title: 'Betimsel İstatistikler', head: [['', 'Ortalama', 'Std. sapma', 'N']], rows: its.map((it, i) => { const d = ST.describe(Y.map(r => r[i])); return [cell(DS.title(it.v), 'rh'), fmtN(d.mean), fmtN(d.sd), d.n]; }), rh: 1 });
+    const mau = E.filter(e => e.df > 1).map(e => [cell(nm[e.ad], 'rh'), fmtN(e.mau ? e.mau.W : NaN), fmtN(e.mau ? e.mau.chi : NaN), e.mau ? e.mau.df : '', cell(e.mau ? fmtP(e.mau.p) : '', e.mau && e.mau.p < .05 ? 'lb' : ''), fmtN(e.gg), fmtN(e.hf), fmtN(e.lb)]);
+    if (mau.length) out.push({ t: 'table', title: 'Mauchly Küresellik Testi', head: [['İç denek etkisi', 'Mauchly W', 'Yaklaşık χ²', 'sd', 'p', 'Greenhouse-Geisser ε', 'Huynh-Feldt ε', 'Alt sınır ε']], rows: mau, rh: 1, foot: ['İki düzeyli etkilerde küresellik sorunu yoktur (ε = 1).'] });
+    const tr = [], sep = [];
+    E.forEach(e => { if (tr.length) sep.push(tr.length); [['Küresellik varsayıldı', 'sph'], ['Greenhouse-Geisser', 'gg'], ['Huynh-Feldt', 'hf'], ['Alt sınır', 'lb']].forEach(([l, k], i) => { const c = e.kos[k]; tr.push([cell(i ? '' : nm[e.ad], 'rh'), cell(l, 'rh2'), fmtN(e.SS), fmtN(c.df, 3), fmtN(e.SS / c.df), fmtN(e.F), cell(fmtP(c.p), c.p < .05 ? 'sig' : ''), i ? '' : fmtN(e.eta)]); });
+      [['Küresellik varsayıldı', 'sph'], ['Greenhouse-Geisser', 'gg'], ['Huynh-Feldt', 'hf'], ['Alt sınır', 'lb']].forEach(([l, k], i) => { const c = e.kos[k]; tr.push([cell(i ? '' : 'Hata (' + nm[e.ad] + ')', 'rh'), cell(l, 'rh2'), fmtN(e.SSe), fmtN(c.dfe, 3), fmtN(e.SSe / c.dfe), '', '', '']); }); });
+    out.push({ t: 'table', title: 'İç Denek Etkilerinin Testleri', head: [['Kaynak', '', 'Tip III KT', 'sd', 'Kareler ort.', 'F', 'p', 'Kısmi η²']], rows: tr, rh: 2, sep });
+    if (o.plot) { const ms = [...Array(a).keys()].map(i => [...Array(b).keys()].map(j => ST.mean(Y.map(r => r[i * b + j])))); out.push({ t: 'chart', title: 'Profil grafiği', svg: CH.lines([...Array(b).keys()].map(j => Bn + ' ' + (j + 1)), ms.map((v, i) => ({ name: An + ' ' + (i + 1), values: v })), Bn, 'Tahmini marjinal ortalama', An) }); }
+    const use = e => e.df > 1 && e.mau && e.mau.p < .05 ? e.kos.gg : e.kos.sph;
+    out.push({ t: 'apa', text: `${An} (${a} düzey) ve ${Bn} (${b} düzey) iç denek faktörlerinin etkileri iki faktörlü tekrarlı ölçümler ANOVA ile incelenmiştir (<i>N</i> = ${rows.length}). ` + E.map(e => { const c = use(e); return `${nm[e.ad]} ${e.ad === 'A×B' ? 'etkileşimi' : 'ana etkisi'} ${c.p < .05 ? 'anlamlıdır' : 'anlamlı değildir'}, <i>F</i>(${apaN(c.df, c.df % 1 ? 2 : 0)}, ${apaN(c.dfe, c.dfe % 1 ? 2 : 0)}) = ${apaN(e.F)}, ${apaP(c.p)}, η<sub>p</sub>² = ${apaR(e.eta)}${c !== e.kos.sph ? ' (Greenhouse-Geisser düzeltmesi)' : ''}`; }).join('; ') + '.' });
+    return out;
+  }
+};
+
+/* ---------- bootstrap ---------- */
+AN.boot = {
+  title: 'Bootstrap Güven Aralıkları', group: G7.bs, icon: '↻', keys: 'bootstrap yeniden örnekleme güven aralığı bca yüzdelik resampling',
+  help: '<p><b>Ne zaman?</b> Dağılım varsayımlarına güvenilemediğinde ya da örneklem küçük olduğunda istatistiğin (ortalama, medyan, fark, korelasyon, regresyon katsayısı) güven aralığını veriden yeniden örnekleyerek kestirmek için.</p><p><b>Okuma:</b> %95 GA sıfırı (fark/korelasyon/katsayı için) içermiyorsa etki .05 düzeyinde anlamlıdır. BCa aralığı yanlılığı ve çarpıklığı düzelttiği için tercih edilir.</p><p><b>Tekrarlanabilirlik:</b> Rastgele tohum sabittir (2000000); aynı veri aynı sonucu verir.</p>',
+  fields: [{ key: 'y', label: 'Değişken (Y)', multi: false, min: 1, numeric: true }, { key: 'x', label: 'Grup ya da X / yordayıcılar', multi: true, min: 0, opt: true }],
+  opts: [{ key: 'stat', label: 'İstatistik', type: 'select', def: 'mean', choices: [['mean', 'Ortalama, medyan, standart sapma (Y)'], ['diff', 'İki grubun ortalama farkı (X = grup)'], ['corr', 'Pearson korelasyonu (Y ile X)'], ['reg', 'Regresyon katsayıları (Y ← X)']] }, { key: 'B', label: 'Örneklem sayısı', type: 'select', def: '1000', choices: [['1000', '1000'], ['2000', '2000'], ['5000', '5000']] }, { key: 'g1', label: 'Grup 1 kodu (fark için, isteğe bağlı)', type: 'text', def: '' }, { key: 'g2', label: 'Grup 2 kodu', type: 'text', def: '' }],
+  run(sp) {
+    const o = sp.o, Y = DS.get(sp.f.y[0]), X = (sp.f.x || []).map(DS.get).filter(Boolean), B = +o.B || 1000; if (!Y) return [];
+    let lab = [], stat, n, info = '';
+    if (o.stat === 'mean') { const v = allRows().filter(r => validNum(Y, r)).map(r => Y.col[r]); n = v.length; lab = ['Ortalama', 'Medyan', 'Standart sapma']; stat = idx => { const s = idx.map(i => v[i]); const so = Array.from(ST.sortNum(s)); return [ST.mean(s), ST.median(so), Math.sqrt(ST.variance(s))]; }; info = DS.title(Y.v); }
+    else if (o.stat === 'diff') { if (!X[0]) return [{ t: 'note', text: 'Grup değişkenini X alanına ekleyin.' }]; const G = X[0], tg = twoGroups(G, o); if (tg.err) return [{ t: 'note', text: tg.err }]; const rows = allRows().filter(r => validNum(Y, r) && (G.col[r] === tg.a || G.col[r] === tg.b)); n = rows.length; const y = rows.map(r => Y.col[r]), g = rows.map(r => G.col[r] === tg.a);
+      lab = [`Ortalama farkı (${tg.la} − ${tg.lb})`]; stat = idx => { let s1 = 0, n1 = 0, s2 = 0, n2 = 0; idx.forEach(i => { if (g[i]) { s1 += y[i]; n1++; } else { s2 += y[i]; n2++; } }); return n1 && n2 ? s1 / n1 - s2 / n2 : NaN; }; info = `${DS.title(Y.v)} · ${DS.title(G.v)}`; }
+    else if (o.stat === 'corr') { if (!X.length) return [{ t: 'note', text: 'X alanına en az bir sayısal değişken ekleyin.' }]; const rows = rowsOk([Y, ...X]); n = rows.length; lab = X.map(x => `r(${Y.v.name}, ${x.v.name})`); const y = rows.map(r => Y.col[r]), xs = X.map(x => rows.map(r => x.col[r])); stat = idx => xs.map(x => ST.pearson(idx.map(i => y[i]), idx.map(i => x[i])).r); info = DS.title(Y.v); }
+    else { if (!X.length) return [{ t: 'note', text: 'X alanına yordayıcıları ekleyin.' }]; const rows = rowsOk([Y, ...X]); n = rows.length; const y = rows.map(r => Y.col[r]), xs = rows.map(r => X.map(x => x.col[r])), nm = X.map(x => x.v.name); lab = ['(Sabit)', ...nm]; stat = idx => { const m = ST.linreg(idx.map(i => y[i]), idx.map(i => xs[i]), nm); return m ? m.coefs.map(c => c.b) : lab.map(() => NaN); }; info = DS.title(Y.v); }
+    if (n < 5) return [{ t: 'note', text: 'Bootstrap için en az 5 geçerli vaka gerekir.' }];
+    const R = ST.bootstrap(n, stat, B, 2000000, n <= 1500);
+    const out = [{ t: 'table', title: 'Bootstrap Sonuçları — ' + info, head: [['', { v: '', cs: 1 }, { v: 'Bootstrapᵃ', cs: 5, cls: 'grp' }], ['', 'İstatistik', 'Yanlılık', 'Std. hata', '%95 GA alt (yüzdelik)', '%95 GA üst', 'BCa %95 GA']], rows: R.map((r, i) => [cell(lab[i], 'rh'), fmtN(r.t), fmtN(r.bias), fmtN(r.se), fmtN(r.lo), fmtN(r.hi), r.bca ? fmtCI(r.bca[0], r.bca[1]) : '—']), rh: 1, foot: [`a. ${B} bootstrap örneklemi (geçerli ${R[0].B}), N = ${n}, tohum 2000000.${n > 1500 ? ' BCa için jackknife n > 1500 olduğundan atlandı.' : ''}`] }];
+    out.push({ t: 'apa', text: R.map((r, i) => { const ci = r.bca || [r.lo, r.hi], zero = o.stat !== 'mean' && (ci[0] > 0 || ci[1] < 0); return `${CH.esc(lab[i])} için ${B} örneklemli bootstrap ${r.bca ? 'BCa' : 'yüzdelik'} %95 güven aralığı [${apaN(ci[0], 3)}, ${apaN(ci[1], 3)}] bulunmuştur (gözlenen değer ${apaN(r.t, 3)})${o.stat !== 'mean' ? `; aralık sıfırı ${zero ? 'içermediğinden etki anlamlıdır' : 'içerdiğinden etki anlamlı değildir'}` : ''}.`; }).join(' ') });
+    return out;
+  }
+};
+
+/* ---------- parametrik olmayan ek testler ---------- */
+const npGroups = (sp, need) => { const Y = DS.get(sp.f.vars[0]), G = DS.get(sp.f.g[0]); if (!Y || !G) return null; const rows = allRows().filter(r => validNum(Y, r) && !DS.isMiss(G.v, G.col[r])); return { Y, G, grs: groupRows(G, rows).filter(x => x.rows.length), rows }; };
+AN.medtest = {
+  title: 'Medyan Testi (k bağımsız örneklem)', group: G7.np, icon: 'M̃', keys: 'medyan testi median test bağımsız gruplar k örneklem',
+  help: '<p><b>Ne zaman?</b> İki ya da daha fazla bağımsız grubun aynı medyana sahip popülasyonlardan gelip gelmediğini test etmek için. Kruskal-Wallis\'ten daha kaba ama aykırı değerlere dayanıklıdır.</p>',
+  fields: [{ key: 'vars', label: 'Test değişkenleri', multi: true, min: 1, numeric: true }, { key: 'g', label: 'Gruplama değişkeni', multi: false, min: 1 }], opts: [],
+  run(sp) {
+    const out = [], apa = []; sp.f.vars.forEach(v => { const X = npGroups({ f: { vars: [v], g: sp.f.g } }); if (!X || X.grs.length < 2) return; const R = ST.medianTest(X.grs.map(g => g.rows.map(r => X.Y.col[r])));
+      out.push({ t: 'table', title: 'Frekanslar — ' + DS.title(X.Y.v), head: [['', ...X.grs.map(g => g.label)]], rows: [[cell('> Medyan', 'rh'), ...R.up], [cell('≤ Medyan', 'rh'), ...R.dn]], rh: 1 });
+      const tr = [[cell('N', 'rh'), R.N], [cell('Medyan', 'rh'), fmtN(R.med)], [cell('Ki-kare', 'rh'), fmtN(R.chi)], [cell('sd', 'rh'), R.df], [cell('Asimp. p', 'rh'), cell(fmtP(R.p), R.p < .05 ? 'sig' : '')]];
+      if (R.yates !== null) tr.push([cell('Yates düzeltmeli ki-kare', 'rh'), fmtN(R.yates)], [cell('Yates p', 'rh'), fmtP(R.pYates)], [cell('Fisher kesin p', 'rh'), fmtP(R.fisher)]);
+      out.push({ t: 'table', title: 'Test İstatistikleri — ' + DS.title(X.Y.v), head: [['', DS.title(X.Y.v)]], rows: tr, rh: 1 });
+      const pp = R.yates !== null ? R.pYates : R.p; apa.push(`${titleL(X.Y.v)} medyanlarının ${titleL(X.G.v)} gruplarına göre farklılaşıp farklılaşmadığı medyan testiyle incelenmiştir (genel medyan = ${apaN(R.med)}). Gruplar arasında ${pp < .05 ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, χ²(${R.df}, <i>N</i> = ${R.N}) = ${apaN(R.yates !== null ? R.yates : R.chi)}, ${apaP(pp)}.`); });
+    if (apa.length) out.push({ t: 'apa', text: apa.join('<br><br>') }); return out;
+  }
+};
+AN.sign = {
+  title: 'İşaret Testi (2 ilişkili ölçüm)', group: G7.np, icon: '±', keys: 'işaret testi sign test eşleştirilmiş ilişkili iki ölçüm',
+  help: '<p><b>Ne zaman?</b> Aynı kişilerin iki ölçümü arasında artış/azalış yönünü test etmek için; Wilcoxon\'dan daha az varsayım ister (yalnız farkın işaretine bakar). n ≤ 25 için kesin binom olasılığı verilir.</p>',
+  fields: [{ key: 'a', label: '1. ölçüm', multi: true, min: 1, numeric: true }, { key: 'b', label: '2. ölçüm', multi: true, min: 1, numeric: true }], opts: [],
+  run(sp) {
+    const A = sp.f.a.map(DS.get).filter(Boolean), Bv = sp.f.b.map(DS.get).filter(Boolean), K = Math.min(A.length, Bv.length); if (!K) return [];
+    const fr = [], ts = [], apa = [];
+    for (let i = 0; i < K; i++) { const rows = rowsOk([A[i], Bv[i]]), R = ST.signTest(rows.map(r => A[i].col[r]), rows.map(r => Bv[i].col[r])), nm = `${Bv[i].v.name} – ${A[i].v.name}`;
+      fr.push([cell(nm, 'rh'), cell('Negatif farklar', 'rh2'), R.neg], [cell('', 'rh'), cell('Pozitif farklar', 'rh2'), R.pos], [cell('', 'rh'), cell('Eşitlikler', 'rh2'), R.tie], [cell('', 'rh'), cell('Toplam', 'rh2'), R.n + R.tie]);
+      ts.push([cell(nm, 'rh'), R.z === null ? '' : fmtN(R.z), cell(fmtP(R.p), R.p < .05 ? 'sig' : ''), R.pEx === null ? 'normal yaklaşım' : 'kesin binom']);
+      apa.push(`${titleL(A[i].v)} ve ${titleL(Bv[i].v)} ölçümleri işaret testiyle karşılaştırılmıştır: ${R.pos} kişide artış, ${R.neg} kişide azalış, ${R.tie} kişide eşitlik görülmüştür. Fark ${R.p < .05 ? 'anlamlıdır' : 'anlamlı değildir'}${R.z === null ? '' : `, <i>z</i> = ${apaN(R.z)}`}, ${apaP(R.p)}${R.pEx === null ? '' : ' (kesin binom)'}.`); }
+    return [{ t: 'table', title: 'Frekanslar', head: [['', '', 'N']], rows: fr, rh: 2 }, { t: 'table', title: 'Test İstatistikleri', head: [['', 'Z', 'p (2-yönlü)', 'Yöntem']], rows: ts, rh: 1 }, { t: 'apa', text: apa.join(' ') }];
+  }
+};
+AN.jt = {
+  title: 'Jonckheere-Terpstra', group: G7.np, icon: 'J', keys: 'jonckheere terpstra sıralı alternatif trend k bağımsız grup doz',
+  help: '<p><b>Ne zaman?</b> Bağımsız gruplar doğal bir sırada (ör. doz düzeyi, sınıf) olduğunda ve değerlerin bu sırayla arttığını/azaldığını test etmek istediğinizde. Kruskal-Wallis\'ten daha güçlüdür çünkü sıralı alternatifi kullanır.</p>',
+  fields: [{ key: 'vars', label: 'Test değişkenleri', multi: true, min: 1, numeric: true }, { key: 'g', label: 'Gruplama değişkeni (sıralı)', multi: false, min: 1 }], opts: [],
+  run(sp) {
+    const rows = [], apa = []; let G;
+    sp.f.vars.forEach(v => { const X = npGroups({ f: { vars: [v], g: sp.f.g } }); if (!X || X.grs.length < 2) return; G = X.G; const R = ST.jonckheere(X.grs.map(g => g.rows.map(r => X.Y.col[r])));
+      rows.push([cell(DS.title(X.Y.v), 'rh'), X.grs.length, R.N, fmtN(R.J, 1), fmtN(R.EJ, 1), fmtN(R.sd), fmtN(R.z), cell(fmtP(R.p), R.p < .05 ? 'sig' : '')]);
+      apa.push(`${titleL(X.Y.v)} puanlarının ${titleL(X.G.v)} düzeyleri boyunca sıralı bir eğilim gösterip göstermediği Jonckheere-Terpstra testiyle incelenmiştir. ${R.p < .05 ? `Anlamlı bir ${R.z > 0 ? 'artış' : 'azalış'} eğilimi bulunmuştur` : 'Anlamlı bir eğilim bulunmamıştır'}, <i>J</i> = ${apaN(R.J, 1)}, <i>z</i> = ${apaN(R.z)}, ${apaP(R.p)}.`); });
+    return rows.length ? [{ t: 'table', title: 'Jonckheere-Terpstra Testi', head: [['', 'Grup sayısı', 'N', 'Gözlenen J', 'Ortalama J', 'J std. sapma', 'Std. J', 'Asimp. p (2-yönlü)']], rows, rh: 1, foot: ['Gruplar ' + (G ? DS.title(G.v) : '') + ' kodlarının artan sırasıyla alınmıştır; eşitlikler için düzeltilmiş varyans.'] }, { t: 'apa', text: apa.join('<br><br>') }] : [];
+  }
+};
+const twoInd = sp => { const X = npGroups(sp); if (!X) return null; const tg = twoGroups(X.G, sp.o); if (tg.err) return { err: tg.err }; const a = X.rows.filter(r => X.G.col[r] === tg.a).map(r => X.Y.col[r]), b = X.rows.filter(r => X.G.col[r] === tg.b).map(r => X.Y.col[r]); return { ...X, tg, a, b }; };
+AN.ks2 = {
+  title: 'İki Örneklem Kolmogorov-Smirnov', group: G7.np, icon: 'D', keys: 'kolmogorov smirnov iki örneklem dağılım farkı bağımsız',
+  help: '<p><b>Ne zaman?</b> İki bağımsız grubun yalnız konumunda değil, dağılımlarının biçiminde (yayılım, çarpıklık) de fark olup olmadığını test etmek için.</p>',
+  fields: [{ key: 'vars', label: 'Test değişkenleri', multi: true, min: 1, numeric: true }, { key: 'g', label: 'Gruplama değişkeni', multi: false, min: 1 }],
+  opts: [{ g: 'Grupları tanımla (isteğe bağlı)' }, { key: 'g1', label: 'Grup 1', type: 'text', def: '' }, { key: 'g2', label: 'Grup 2', type: 'text', def: '' }],
+  run(sp) {
+    const rows = [], apa = []; let note = null;
+    sp.f.vars.forEach(v => { const X = twoInd({ f: { vars: [v], g: sp.f.g }, o: sp.o }); if (!X) return; if (X.err) { note = X.err; return; } const R = ST.ks2(X.a, X.b);
+      rows.push([cell(DS.title(X.Y.v), 'rh'), `${R.n1} / ${R.n2}`, fmtN(R.D), fmtN(R.dPos), fmtN(R.dNeg), fmtN(R.Z), cell(fmtP(R.p), R.p < .05 ? 'sig' : '')]);
+      apa.push(`${titleL(X.Y.v)} dağılımının ${CH.esc(X.tg.la)} ve ${CH.esc(X.tg.lb)} gruplarında farklılaşıp farklılaşmadığı iki örneklem Kolmogorov-Smirnov testiyle incelenmiştir. Dağılımlar arasında ${R.p < .05 ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, <i>D</i> = ${apaR(R.D)}, <i>Z</i> = ${apaN(R.Z)}, ${apaP(R.p)}.`); });
+    if (note) return [{ t: 'note', text: note }];
+    return rows.length ? [{ t: 'table', title: 'İki Örneklem Kolmogorov-Smirnov Testi', head: [['', 'n₁ / n₂', 'En uç fark (mutlak)', 'Pozitif', 'Negatif', 'Kolmogorov-Smirnov Z', 'Asimp. p (2-yönlü)']], rows, rh: 1 }, { t: 'apa', text: apa.join('<br><br>') }] : [];
+  }
+};
+AN.moses = {
+  title: 'Moses Aşırı Tepkiler', group: G7.np, icon: '⟷', keys: 'moses aşırı tepkiler extreme reactions kontrol grubu yayılım',
+  help: '<p><b>Ne zaman?</b> Deney koşulunun bazı kişileri bir yönde, bazılarını öbür yönde etkilediği (aşırı tepki) durumlarda; kontrol grubunun yayılımı (span) ile karşılaştırma yapar. Grup 1 kontrol grubudur.</p>',
+  fields: [{ key: 'vars', label: 'Test değişkenleri', multi: true, min: 1, numeric: true }, { key: 'g', label: 'Gruplama değişkeni', multi: false, min: 1 }],
+  opts: [{ g: 'Grupları tanımla (Grup 1 = kontrol)' }, { key: 'g1', label: 'Grup 1 (kontrol)', type: 'text', def: '' }, { key: 'g2', label: 'Grup 2 (deney)', type: 'text', def: '' }, { key: 'trim', label: 'Her uçtan atılacak oran', type: 'text', def: '0.05' }],
+  run(sp) {
+    const rows = [], apa = []; let note = null;
+    sp.f.vars.forEach(v => { const X = twoInd({ f: { vars: [v], g: sp.f.g }, o: sp.o }); if (!X) return; if (X.err) { note = X.err; return; } const R = ST.moses(X.a, X.b, parseNum(sp.o.trim, .05));
+      rows.push([cell(DS.title(X.Y.v), 'rh'), cell('Gözlenen kontrol yayılımı', 'rh2'), R.span, cell(fmtP(R.p), R.p < .05 ? 'sig' : '')], [cell('', 'rh'), cell('Kırpılmış kontrol yayılımı', 'rh2'), R.tspan, fmtP(R.pT)], [cell('', 'rh'), cell('Her uçtan atılan aykırı', 'rh2'), R.h, '']);
+      apa.push(`${titleL(X.Y.v)} için Moses aşırı tepkiler testinde kontrol grubu (${CH.esc(X.tg.la)}) yayılımı ${R.span} bulunmuştur, ${apaP(R.p)} (tek yönlü); kırpılmış yayılım ${R.tspan}, ${apaP(R.pT)}.`); });
+    if (note) return [{ t: 'note', text: note }];
+    return rows.length ? [{ t: 'table', title: 'Moses Testi', head: [['', '', 'Değer', 'Kesin p (1-yönlü)']], rows, rh: 2 }, { t: 'apa', text: apa.join('<br><br>') }] : [];
+  }
+};
+
+/* ---------- mevsimsel ayrıştırma ---------- */
+AN.seasdec = {
+  title: 'Mevsimsel Ayrıştırma', group: G7.fc, icon: '∿', keys: 'mevsimsel ayrıştırma seasonal decomposition mevsim faktörü düzeltilmiş seri trend',
+  help: '<p><b>Ne zaman?</b> Aylık/çeyreklik serilerde mevsim etkisini ayırmak ve mevsimsellikten arındırılmış seriyi görmek için (SPSS SEASON).</p><p><b>Model:</b> Mevsim dalgası serinin düzeyiyle büyüyorsa çarpımsal, sabit genlikliyse toplamsal.</p>',
+  fields: [{ key: 'v', label: 'Seri', multi: false, min: 1, numeric: true }],
+  opts: [{ key: 'p', label: 'Dönem (ör. 12 aylık, 4 çeyreklik)', type: 'text', def: '12' }, { key: 'model', label: 'Model', type: 'select', def: 'mul', choices: [['mul', 'Çarpımsal'], ['add', 'Toplamsal']] }, { key: 'ep', label: 'Uç noktaları 0,5 ağırlıkla', def: true }],
+  actions: [{ label: 'Bileşenleri yeni değişken olarak kaydet (ERR, SAS, SAF, STC)', fn: sp => { const V = DS.get(sp.f.v[0]); if (!V) return; const y = tsVals(V); if (!y) return APP.toast('Seride eksik değer var.'); const p = Math.round(parseNum(sp.o.p, 12)), R = ST.seasonal(y, p, sp.o.model !== 'add', sp.o.ep); [['ERR', 'Hata bileşeni', R.err], ['SAS', 'Mevsimsellikten arındırılmış seri', R.sas], ['SAF', 'Mevsim faktörü', R.saf], ['STC', 'Düzeltilmiş trend-döngü', R.stc]].forEach(([k, l, arr]) => APP.addVar({ name: uniqueName(k + '_' + V.v.name), label: l + ': ' + DS.title(V.v), type: 'numeric', decimals: 3, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, arr)); APP.toast('4 bileşen değişkeni eklendi.'); } }],
+  run(sp) {
+    const V = DS.get(sp.f.v[0]); if (!V) return []; const y = tsVals(V); if (!y) return [{ t: 'note', text: 'Seride eksik değer olmamalı.' }];
+    const p = Math.round(parseNum(sp.o.p, 12)); if (p < 2 || y.length < 2 * p) return [{ t: 'note', text: `Dönem ${p} için en az ${2 * p} gözlem gerekir.` }];
+    const carp = sp.o.model !== 'add'; if (carp && y.some(v => v <= 0)) return [{ t: 'note', text: 'Çarpımsal model pozitif değerler ister; toplamsal modeli seçin.' }];
+    const R = ST.seasonal(y, p, carp, sp.o.ep);
+    return [{ t: 'table', title: 'Mevsim Faktörleri — ' + DS.title(V.v), head: [['Dönem', carp ? 'Mevsim faktörü (%)' : 'Mevsim faktörü']], rows: R.factors.map((f, i) => [cell(String(i + 1), 'rh'), carp ? fmtN(100 * f, 1) : fmtN(f)]), rh: 1, foot: [`${carp ? 'Çarpımsal' : 'Toplamsal'} model, dönem ${p}, ${sp.o.ep ? 'uç noktalar 0,5 ağırlıklı' : 'eşit ağırlıklı'} hareketli ortalama.`] },
+      { t: 'chart', title: 'Gözlenen ve mevsimsellikten arındırılmış seri', svg: CH.tsplot(y, R.sas, [], [], [], DS.title(V.v)) },
+      { t: 'apa', text: `${titleL(V.v)} serisi (${y.length} gözlem) dönem ${p} ile ${carp ? 'çarpımsal' : 'toplamsal'} klasik mevsimsel ayrıştırmaya tabi tutulmuştur. En yüksek mevsim faktörü ${R.factors.indexOf(Math.max(...R.factors)) + 1}. dönemde (${carp ? '%' + (100 * Math.max(...R.factors)).toFixed(1) : apaN(Math.max(...R.factors))}), en düşük faktör ${R.factors.indexOf(Math.min(...R.factors)) + 1}. dönemde (${carp ? '%' + (100 * Math.min(...R.factors)).toFixed(1) : apaN(Math.min(...R.factors))}) görülmüştür.` }];
+  }
+};
+
+/* =================== var olan analizlere eklenenler =================== */
+/* ANOVA: LSD, Šidák, Scheffé, Dunnett (kontrol grubu seçimiyle) */
+(() => { const ph = AN.anova.opts.find(x => x.key === 'ph'); ph.choices.splice(ph.choices.length - 1, 0, ['lsd', 'LSD'], ['sidak', 'Šidák'], ['scheffe', 'Scheffé'], ['dunnett', 'Dunnett (kontrol grubuna karşı)']);
+  AN.anova.opts.splice(AN.anova.opts.indexOf(ph) + 1, 0, { key: 'ctrl', label: 'Dunnett kontrol grubu', type: 'select', def: 'last', choices: [['last', 'Son kategori'], ['first', 'İlk kategori']] });
+  const run = AN.anova.run; AN.anova.run = function (sp) { ST._phCtrl = sp.o.ctrl || 'last'; try { return run.call(this, sp); } finally { ST._phCtrl = null; } };
+  AN.anova.keys += ' lsd sidak scheffe dunnett kontrol'; })();
+
+/* Regresyon: ileri / geri seçim */
+(() => { const m = AN.linreg.opts.find(x => x.key === 'method'); m.choices.push(['forward', 'İleri seçim (forward)'], ['backward', 'Geri eleme (backward)']); AN.linreg.keys += ' ileri geri forward backward eleme'; })();
+
+/* Çapraz tablo: katman + Kappa / risk / McNemar / CMH */
+(() => { const C = AN.crosstab; C.fields.push({ key: 'layer', label: 'Katman (isteğe bağlı)', multi: false, min: 0, opt: true });
+  const gi = C.opts.findIndex(x => x.g === 'Grafik'); C.opts.splice(gi, 0, { key: 'kappa', label: 'Cohen kappa (aynı kategoriler)', def: false }, { key: 'risk', label: 'Risk (odds oranı, göreli risk; 2×2)', def: false }, { key: 'mcn', label: 'McNemar (2×2, ilişkili)', def: false }, { key: 'cmh', label: 'Cochran ve Mantel-Haenszel (katmanlı 2×2)', def: false });
+  C.keys += ' kappa uyum risk odds oranı göreli risk mantel haenszel cochran katman layer breslow day';
+  const run = C.run; C.run = function (sp) {
+    const L = sp.f.layer && sp.f.layer[0] ? DS.get(sp.f.layer[0]) : null, A = DS.get(sp.f.row[0]), B = DS.get(sp.f.col[0]); if (!A || !B) return run.call(this, sp);
+    const o = sp.o, out = [];
+    const build = rows => { const ra = DS.cats(A.v, A.col, rows), cb = DS.cats(B.v, B.col, rows), ri = new Map(ra.map((c, i) => [c.x, i])), ci = new Map(cb.map((c, i) => [c.x, i])), T = ra.map(() => cb.map(() => 0)); rows.forEach(r => T[ri.get(A.col[r])][ci.get(B.col[r])]++); return { ra, cb, T }; };
+    const valid = r => !DS.isMiss(A.v, A.col[r]) && !DS.isMiss(B.v, B.col[r]);
+    if (L) { const rows = allRows().filter(r => valid(r) && !DS.isMiss(L.v, L.col[r])); groupRows(L, rows).forEach(g => { const sub = Object.assign({}, sp, { f: Object.assign({}, sp.f, { layer: [] }) }); const save = DS.active; DS.setActive(save ? g.rows.map(i => save[i]) : g.rows); try { out.push({ t: 'split', text: `${DS.title(L.v)} = ${g.label}  (n = ${g.rows.length})` }, ...C.run(sub)); } finally { DS.setActive(save); } }); }
+    else out.push(...run.call(this, sp));
+    const rows = allRows().filter(valid), X = build(rows), is22 = X.ra.length === 2 && X.cb.length === 2;
+    if (!L && o.kappa) { const same = X.ra.length === X.cb.length && X.ra.every((c, i) => c.x === X.cb[i].x); const K = same ? ST.kappa(X.T) : null; out.push(K ? { t: 'table', title: 'Simetrik Ölçüler — Uyum', head: [['', 'Değer', 'Asimp. std. hataᵃ', 'Yaklaşık Tᵇ', 'Yaklaşık p']], rows: [[cell('Uyum ölçüsü: Kappa', 'rh'), fmtN(K.k), fmtN(K.ase1), fmtN(K.z), cell(fmtP(K.p), K.p < .05 ? 'sig' : '')], [cell('Geçerli vaka sayısı', 'rh'), K.N, '', '', '']], rh: 1, foot: ['a. Sıfır hipotezi varsayılmadan.', 'b. Sıfır hipotezi altındaki asimptotik standart hata kullanılarak.'] } : { t: 'note', text: 'Kappa için satır ve sütun değişkeni aynı kategorilere sahip olmalı (kare tablo).' });
+      if (K) out.push({ t: 'apa', text: `${titleL(A.v)} ile ${titleL(B.v)} arasındaki uyum Cohen kappa katsayısıyla incelenmiştir, κ = ${apaR(K.k)}, ${apaP(K.p)}. Landis ve Koch (1977) ölçütlerine göre bu değer ${K.k < .2 ? 'zayıf' : K.k < .4 ? 'düşük-orta' : K.k < .6 ? 'orta' : K.k < .8 ? 'iyi' : 'çok iyi'} düzeyde uyuma karşılık gelir.` }); }
+    if (!L && o.risk) { if (!is22) out.push({ t: 'note', text: 'Risk tahmini yalnız 2×2 tablolar için hesaplanır.' }); else { const R = ST.risk(X.T), rr = []; if (R.or) rr.push([cell(`Odds oranı: ${DS.title(A.v)} (${X.ra[0].label} / ${X.ra[1].label})`, 'rh'), fmtN(R.or.v), fmtN(R.or.lo), fmtN(R.or.hi)]); [[R.rr1, X.cb[0]], [R.rr2, X.cb[1]]].forEach(([x, c]) => { if (x) rr.push([cell(`Kohort ${DS.title(B.v)} = ${c.label} için`, 'rh'), fmtN(x.v), fmtN(x.lo), fmtN(x.hi)]); }); rr.push([cell('Geçerli vaka sayısı', 'rh'), R.N, '', '']);
+      out.push({ t: 'table', title: 'Risk Tahmini', head: [['', 'Değer', '%95 GA alt', '%95 GA üst']], rows: rr, rh: 1 }); if (R.or) out.push({ t: 'apa', text: `${CH.esc(X.ra[0].label)} grubunda ${titleL(B.v)} için "${CH.esc(X.cb[0].label)}" yanıtının odds değeri ${CH.esc(X.ra[1].label)} grubuna göre ${apaN(R.or.v)} kat bulunmuştur (OR = ${apaN(R.or.v)}, %95 GA [${apaN(R.or.lo)}, ${apaN(R.or.hi)}]).` }); } }
+    if (!L && o.mcn) { if (!is22) out.push({ t: 'note', text: 'Çapraz tablodaki McNemar testi 2×2 tablo ister.' }); else { const b = X.T[0][1], c = X.T[1][0], n = b + c; let s = 0; for (let i = 0; i <= Math.min(b, c); i++) s += Math.exp(ST.lgamma(n + 1) - ST.lgamma(i + 1) - ST.lgamma(n - i + 1) - n * Math.LN2); const p = Math.min(1, 2 * s); out.push({ t: 'table', title: 'McNemar Testi', head: [['', 'Değer', 'Kesin p (2-yönlü)']], rows: [[cell('McNemar testi (binom)', 'rh'), n, cell(fmtP(p), p < .05 ? 'sig' : '')]], rh: 1, foot: ['Uyumsuz hücreler: ' + b + ' ve ' + c + '.'] }); } }
+    if (L && o.cmh) { const lr = allRows().filter(r => valid(r) && !DS.isMiss(L.v, L.col[r])), all = build(lr); if (all.ra.length !== 2 || all.cb.length !== 2) out.push({ t: 'note', text: 'Cochran-Mantel-Haenszel istatistikleri katman başına 2×2 tablo ister.' });
+      else { const tabs = groupRows(L, lr).map(g => { const t = [[0, 0], [0, 0]]; g.rows.forEach(r => t[A.col[r] === all.ra[0].x ? 0 : 1][B.col[r] === all.cb[0].x ? 0 : 1]++); return t; }), R = ST.cmh(tabs);
+        if (R) out.push({ t: 'table', title: 'Odds Oranlarının Homojenlik Testleri', head: [['', 'Ki-kare', 'sd', 'Asimp. p']], rows: [[cell('Breslow-Day', 'rh'), fmtN(R.bd), R.dfBD, fmtP(R.pBD)], [cell('Tarone', 'rh'), fmtN(R.bdTar), R.dfBD, fmtP(R.pBDTar)]], rh: 1 },
+          { t: 'table', title: 'Koşullu Bağımsızlık Testleri', head: [['', 'Ki-kare', 'sd', 'Asimp. p']], rows: [[cell('Cochran', 'rh'), fmtN(R.cochran), 1, cell(fmtP(R.pCochran), R.pCochran < .05 ? 'sig' : '')], [cell('Mantel-Haenszel', 'rh'), fmtN(R.mh), 1, cell(fmtP(R.pMH), R.pMH < .05 ? 'sig' : '')]], rh: 1, foot: ['Mantel-Haenszel süreklilik düzeltmelidir.'] },
+          { t: 'table', title: 'Mantel-Haenszel Ortak Odds Oranı Tahmini', head: [['', 'Değer']], rows: [[cell('Tahmin', 'rh'), fmtN(R.or)], [cell('ln(tahmin)', 'rh'), fmtN(R.lnOr)], [cell('ln(tahmin) std. hatası', 'rh'), fmtN(R.seLn)], [cell('Asimp. p', 'rh'), fmtP(R.pOr)], [cell('%95 GA alt (ortak OR)', 'rh'), fmtN(R.lo)], [cell('%95 GA üst (ortak OR)', 'rh'), fmtN(R.hi)]], rh: 1 },
+          { t: 'apa', text: `${titleL(L.v)} katmanları kontrol edildiğinde ${titleL(A.v)} ile ${titleL(B.v)} arasındaki ilişki ${R.pMH < .05 ? 'anlamlı kalmıştır' : 'anlamlı değildir'}, Mantel-Haenszel χ²(1) = ${apaN(R.mh)}, ${apaP(R.pMH)}; ortak odds oranı ${apaN(R.or)} (%95 GA [${apaN(R.lo)}, ${apaN(R.hi)}]). Odds oranlarının katmanlar arasında homojen olduğu ${R.pBD < .05 ? 'varsayımı reddedilmiştir' : 'varsayımı korunmuştur'} (Breslow-Day χ²(${R.dfBD}) = ${apaN(R.bd)}, ${apaP(R.pBD)}).` }); } }
+    return out;
+  }; })();
+
+/* Güvenirlik: ICC seçeneği */
+(() => { const R = AN.reliab; R.opts.push({ g: 'Sınıf içi korelasyon' }, { key: 'icc', label: 'ICC (sınıf içi korelasyon) hesapla', def: false }, ...ICC_OPTS); R.keys += ' icc sınıf içi korelasyon'; const run = R.run; R.run = function (sp) { const out = run.call(this, sp); if (sp.o.icc) { const its = sp.f.items.map(DS.get).filter(Boolean); if (its.length >= 2) out.push(...iccBlocks(its, sp.o)); } return out; }; })();
+
+/* Cochran Q: tek değişkenle NaN yerine açıklama */
+(() => { const run = AN.cochq.run; AN.cochq.run = function (sp) { return (sp.f.vars || []).length < 2 ? [{ t: 'note', text: 'Cochran Q için en az iki ikili ölçüm seçin.' }] : run.call(this, sp); }; })();
+
+/* 2SLS: negatif R² açıklaması */
+(() => { const run = AN.tsls.run; AN.tsls.run = function (sp) { const out = run.call(this, sp), ms = out.find(b => b.t === 'table' && /Model Özeti/.test(b.title)); if (ms && ms.rows[0] && parseFloat(ms.rows[0][1]) < 0) { ms.rows[0][0] = ''; out.splice(out.indexOf(ms) + 1, 0, { t: 'note', text: 'İki aşamalı EKK\'de R² yapısal denklemin artıklarından hesaplandığı için negatif çıkabilir; bu, modelin uyumu hakkında yorumlanmamalıdır. Araç değişkenin içsel değişkenle ilişkisi zayıfsa (zayıf araç) katsayılar güvenilmez olur.' }); } return out; }; })();
+
+/* ---------- eksik APA cümleleri: tablolardan üretilir ---------- */
+function apaEkle(aid, fn) { const d = AN[aid]; if (!d) return; const run = d.run; d.run = function (sp) { const out = run.call(this, sp); try { if (!out.some(b => b.t === 'apa') && out.some(b => b.t === 'table')) { const t = fn(out, sp); if (t) out.push({ t: 'apa', text: t }); } } catch (e) { /* APA üretilemedi: çıktı yine gösterilir */ } return out; }; }
+const tabBul = (out, re) => out.find(b => b.t === 'table' && re.test(b.title));
+const cv = c => c && typeof c === 'object' ? c.v : c;
+apaEkle('means', (out, sp) => out.filter(b => b.t === 'table').map(t => { const r = t.rows.filter(x => cv(x[0]) !== 'Toplam'); const tot = t.rows.find(x => cv(x[0]) === 'Toplam'); return `${CH.esc(t.title.split(' — ')[0])} ortalamaları gruplara göre şöyledir: ${r.map(x => `${CH.esc(cv(x[0]))} (<i>M</i> = ${cv(x[1])}, <i>SD</i> = ${cv(x[3])}, <i>n</i> = ${cv(x[2])})`).join(', ')}${tot ? `; genel ortalama <i>M</i> = ${cv(tot[1])}` : ''}.`; }).join('<br>'));
+apaEkle('ks1', out => { const t = tabBul(out, /Kolmogorov/); return t.rows.map(x => `${CH.esc(cv(x[0]))} puanlarının normal dağılıma uyumu Kolmogorov-Smirnov (Lilliefors düzeltmeli) testiyle incelenmiştir, <i>D</i>(${cv(x[1])}) = ${cv(x[4])}, <i>p</i> ${String(cv(x[5])).startsWith('<') ? '< .001' : '= ' + String(cv(x[5])).replace('*', '')}${/\*/.test(String(cv(x[5]))) ? ' (alt sınır)' : ''}; dağılım ${parseFloat(String(cv(x[5])).replace(/[^\d.]/g, '')) < .05 ? 'normallikten anlamlı biçimde sapmaktadır' : 'normal kabul edilebilir'}.`).join(' '); });
+apaEkle('runs', out => { const t = tabBul(out, /Runs/); return t.rows.map(x => `${CH.esc(cv(x[0]))} değerlerinin rastgele sıralanıp sıralanmadığı runs testiyle incelenmiştir (test değeri ${cv(x[1])}, ${cv(x[5])} akış); diziliş ${parseFloat(String(cv(x[7])).replace('<', '')) < .05 ? 'rastgele değildir' : 'rastgele kabul edilebilir'}, <i>z</i> = ${cv(x[6])}, <i>p</i> ${String(cv(x[7])).startsWith('<') ? '< .001' : '= ' + cv(x[7])}.`).join(' '); });
+apaEkle('wls', (out, sp) => { const m = tabBul(out, /Model Özeti/), k = tabBul(out, /Katsayılar/); const r = m.rows[0]; return `Ağırlıklı en küçük kareler regresyonunda (ağırlık kaynağı ${CH.esc(sp.f.w[0])}) model ${parseFloat(String(cv(r[6])).replace('<', '')) < .05 ? 'anlamlıdır' : 'anlamlı değildir'}, <i>R</i>² = ${String(cv(r[0])).replace(/^0/, '')}, <i>F</i>(${cv(r[4])}, ${cv(r[5])}) = ${cv(r[3])}, <i>p</i> ${String(cv(r[6])).startsWith('<') ? '< .001' : '= ' + cv(r[6])}. ` + k.rows.filter(x => cv(x[0]) !== '(Sabit)').map(x => `${CH.esc(cv(x[0]))} için <i>B</i> = ${cv(x[1])}, <i>t</i> = ${cv(x[3])}, <i>p</i> ${String(cv(x[4])).startsWith('<') ? '< .001' : '= ' + cv(x[4])}`).join('; ') + '.'; });
+apaEkle('tsls', (out, sp) => { const k = tabBul(out, /Katsayılar/); return `İki aşamalı en küçük kareler yöntemiyle (araç değişkenler: ${sp.f.ins.map(CH.esc).join(', ')}) ${CH.esc(sp.f.dep[0])} için tahmin yapılmıştır. ` + k.rows.filter(x => cv(x[0]) !== '(Sabit)').map(x => `${CH.esc(cv(x[0]))}: <i>B</i> = ${cv(x[1])}, <i>SE</i> = ${cv(x[2])}, <i>p</i> ${String(cv(x[4])).startsWith('<') ? '< .001' : '= ' + cv(x[4])}`).join('; ') + '.'; });
+apaEkle('tree', out => { const m = tabBul(out, /Model Özeti/), s = tabBul(out, /Sınıflama/), im = tabBul(out, /Önem/); const g = s && s.rows[s.rows.length - 1]; return `Sınıflama ve regresyon ağacı (CRT) ${cv(m.rows[2][1])} düğüm ve ${cv(m.rows[3][1])} uç düğümle oluşmuştur${g ? `; genel doğru sınıflama oranı %${cv(g[g.length - 1])}` : ''}. ${im && im.rows.length ? `En önemli yordayıcı ${CH.esc(cv(im.rows[0][0]))} olmuştur.` : ''}`; });
+apaEkle('mlp', out => { const m = tabBul(out, /Model Özeti/), s = tabBul(out, /Sınıflama/); const g = s && s.rows[s.rows.length - 1]; return `Çok katmanlı algılayıcı ağında eğitim kümesinde yanlış tahmin oranı ${cv(m.rows[0][1])}, test kümesinde ${cv(m.rows[1][1])} bulunmuştur${g ? `; test kümesinde genel doğru sınıflama %${cv(g[g.length - 1])}` : ''}. Ağ rastgele başlatıldığı için sonuçlar başka bir tohumla az farklılık gösterebilir.`; });
+apaEkle('mi', out => { const t = out.filter(b => b.t === 'table')[0]; const r = out.find(b => b.t === 'table' && /Havuzlanmış/.test(b.title)); return `Eksik değerler zincirleme denklemlerle çoklu atama (MICE) yöntemiyle doldurulmuştur; ${t.rows.filter(x => +cv(x[1]) > 0).map(x => `${CH.esc(cv(x[0]))} (%${cv(x[2])} eksik)`).join(', ') || 'eksik değer yoktur'}. ${r ? 'Havuzlanmış regresyon sonuçları Rubin kurallarıyla birleştirilmiştir: ' + r.rows.filter(x => cv(x[0]) !== '(Sabit)').map(x => `${CH.esc(cv(x[0]))} için <i>B</i> = ${cv(x[1])}, <i>p</i> ${String(cv(x[5])).startsWith('<') ? '< .001' : '= ' + cv(x[5])}`).join('; ') + '.' : ''}`; });
+apaEkle('ratio', out => { const t = out.filter(b => b.t === 'table')[0]; const g = t.rows.find(x => cv(x[0]) === 'Genel') || t.rows[0]; return `${CH.esc(t.title.replace('Oran İstatistikleri: ', ''))} oranının medyanı ${cv(g[2])}, ortalaması ${cv(g[1])} bulunmuştur; dağılım katsayısı (COD) %${cv(g[7])}, fiyatla ilişkili fark (PRD) ${cv(g[8])}'dir (<i>N</i> = ${cv(g[9])}).`; });
+apaEkle('ctables', out => { const t = out.filter(b => b.t === 'table')[0]; return `${CH.esc(t.title.replace('Özel Tablo — ', ''))} için değişkenlerin dağılımı özel tabloda sunulmuştur; kategorik değişkenler sayı ve sütun yüzdesi, sürekli değişkenler ortalama (standart sapma) ile verilmiştir.`; });
+apaEkle('autoclus', out => { const s = out.find(b => b.t === 'table' && /Küme Büyüklükleri/.test(b.title)); return s ? `BIC ölçütüne dayalı otomatik küme sayısı belirleme sonucunda ${s.rows.length} kümeli çözüm seçilmiştir; küme büyüklükleri ${s.rows.map(x => `${CH.esc(cv(x[0]))} <i>n</i> = ${cv(x[1])} (%${cv(x[2])})`).join(', ')}.` : ''; });
+apaEkle('mrset', out => { const t = out.filter(b => b.t === 'table')[0]; const tot = t.rows.find(x => cv(x[0]) === 'Toplam'); return `Çoklu yanıt setinde en sık işaretlenen seçenekler: ${t.rows.filter(x => cv(x[0]) !== 'Toplam').sort((a, b) => +cv(b[1]) - +cv(a[1])).slice(0, 3).map(x => `${CH.esc(cv(x[0]))} (${cv(x[1])} yanıt, vakaların ${cv(x[3])})`).join(', ')}${tot ? `; toplam ${cv(tot[1])} yanıt` : ''}.`; });
+apaEkle('turf', out => { const ts = out.filter(b => b.t === 'table' && b.rows.length); const t = ts[ts.length - 1]; return t ? `TURF analizinde ${CH.esc(t.title.split(' ')[0])} seçenekli en iyi kombinasyon "${CH.esc(cv(t.rows[0][1]))}" olup katılımcıların %${cv(t.rows[0][3])}'üne erişmektedir.` : ''; });
+apaEkle('dist', (out, sp) => `${sp.f.vars.length} değişken arasındaki uzaklıklar yakınlık matrisinde sunulmuştur.`);
+apaEkle('mds', out => { const u = out.find(b => b.t === 'table' && /Uyum/.test(b.title)); return u ? `Klasik çok boyutlu ölçekleme ile iki boyutlu çözüm elde edilmiştir; Kruskal stres-1 değeri ${cv(u.rows[0][0])} olup ${parseFloat(cv(u.rows[0][0])) < .1 ? 'iyi' : parseFloat(cv(u.rows[0][0])) < .2 ? 'kabul edilebilir' : 'zayıf'} bir uyuma işaret eder.` : ''; });
+
+/* Sıralı / multinomial: bağımlı değişkende çok fazla kategori (ör. sürekli GANO) modeli kilitler; SPSS gibi uyar */
+['ordreg', 'mnlogit'].forEach(aid => { const d = AN[aid], r0 = d.run; d.run = sp => { const Y = DS.get((sp.f.dep || [])[0]); if (Y) { const k = DS.cats(Y.v, Y.col, allRows()).length; if (k > 15) return [{ t: 'note', text: `<b>${esc(DS.title(Y.v))}</b> değişkeninde ${k} farklı değer var. ${aid === 'ordreg' ? 'Sıralı' : 'Multinomial'} lojistik regresyon en fazla 15 kategorili bağımlı değişkenle çalıştırılır; sürekli bir sonuç için Doğrusal regresyonu kullanın ya da değişkeni Dönüştür → Görsel gruplama ile kategorilere ayırın.` }]; } return r0(sp); }; });
+
+/* ===== Acadex Stat — Faz 7 arayüz (16.12.2026) =====
+   GERI   geri al / yinele (veri anlık görüntüsü, 300 bin hücreye kadar; Ctrl+Z / Ctrl+Y)
+   SPSS   SPSS söz dizimi çevirmeni: FREQUENCIES, DESCRIPTIVES, EXAMINE, CROSSTABS, T-TEST, ONEWAY, CORRELATIONS,
+          NONPAR CORR, PARTIAL CORR, REGRESSION, LOGISTIC REGRESSION, NOMREG, PLUM, RELIABILITY, FACTOR, NPAR TESTS,
+          UNIANOVA, GLM, MEANS, KM, COXREG, ROC, SURVIVAL, QUICK CLUSTER, DISCRIMINANT, GRAPH; veri: COMPUTE, IF, RECODE,
+          SELECT IF, FILTER, USE ALL, SPLIT FILE, WEIGHT, SORT CASES, VARIABLE LABELS, VALUE LABELS, MISSING VALUES,
+          VARIABLE LEVEL, FORMATS, RENAME VARIABLES, DELETE VARIABLES. Komutlar data5.js runScript içinde sırayla koşar.
+   EK     tablo düzenleme (satır↔sütun, ondalık, başlık, gizle), grafik düzenleyici (başlık, eksen adları, palet,
+          boyut, yazı, kılavuz), çıktı ağacı, değişken türü süzgeci, tarih değişkenleri, gecikme/öncül/fark,
+          yinelenen vakalar, rastgele örneklem, değişken kümeleri. Hepsi app.js'teki kancalardan çağrılır. */
+
+/* ---------- geri al / yinele ---------- */
+const GERI = {
+  yigin: [], ileri: [], son: null, sinir: 30, kilit: 0, SINIR_HUCRE: 300000,
+  boyut() { return S.ds ? S.ds.cols.length * DS.N() : 0; },
+  anlik() { const d = S.ds; return JSON.stringify({ vars: d.vars, cols: d.cols, filter: d.filter || null, split: d.split || null, weight: d.weight || null, sets: d.sets || null, useSet: d.useSet || null }); },
+  basla() { this.yigin = []; this.ileri = []; this.son = S.ds && this.boyut() <= this.SINIR_HUCRE ? this.anlik() : null; },
+  kaydet() { if (!S.ds || this.kilit) return; if (this.boyut() > this.SINIR_HUCRE) { this.son = null; this.yigin = []; this.ileri = []; return; } const y = this.anlik(); if (this.son && y !== this.son) { this.yigin.push(this.son); if (this.yigin.length > this.sinir) this.yigin.shift(); this.ileri = []; } this.son = y; },
+  uygula(j) { const o = JSON.parse(j); Object.assign(S.ds, o); this.son = j; this.kilit++; try { changed(); } finally { this.kilit--; } renderAll(); },
+  geri() { if (!S.ds) return; if (this.boyut() > this.SINIR_HUCRE) return APP.toast('Veri çok büyük (300 bin hücre üstü); geri alma kapalı. Önemli adımlardan önce projeyi kaydedin.', 4500); if (!this.yigin.length) return APP.toast('Geri alınacak işlem yok.'); this.ileri.push(this.son); this.uygula(this.yigin.pop()); APP.toast('Son veri işlemi geri alındı.'); },
+  yinele() { if (!this.ileri.length) return APP.toast('Yinelenecek işlem yok.'); this.yigin.push(this.son); this.uygula(this.ileri.pop()); APP.toast('İşlem yinelendi.'); }
+};
+
+/* ---------- SPSS söz dizimi ---------- */
+const SPSS = {
+  bekleyen: {}, say: 0,
+  KOMUT: ['FREQUENCIES', 'DESCRIPTIVES', 'EXAMINE', 'CROSSTABS', 'T-TEST', 'ONEWAY', 'CORRELATIONS', 'NONPAR CORR', 'PARTIAL CORR', 'REGRESSION', 'LOGISTIC REGRESSION', 'NOMREG', 'PLUM', 'RELIABILITY', 'FACTOR', 'NPAR TESTS', 'UNIANOVA', 'GLM', 'MEANS', 'KM', 'COXREG', 'ROC', 'SURVIVAL', 'QUICK CLUSTER', 'DISCRIMINANT', 'GRAPH', 'RECODE', 'SELECT IF', 'USE ALL', 'SPLIT FILE', 'SORT CASES', 'VARIABLE LABELS', 'VALUE LABELS', 'ADD VALUE LABELS', 'MISSING VALUES', 'VARIABLE LEVEL', 'FORMATS', 'RENAME VARIABLES', 'DELETE VARIABLES', 'IF', 'EXECUTE', 'DATASET', 'GET', 'SAVE', 'OUTPUT', 'SET', 'TITLE', 'COMMENT', 'COMPUTE', 'FILTER', 'WEIGHT'],
+  mi(text) { return /^\s*(FREQUENCIES|DESCRIPTIVES|EXAMINE|CROSSTABS|T-TEST|ONEWAY|CORRELATIONS|NONPAR\s+CORR|PARTIAL\s+CORR|REGRESSION|LOGISTIC\s+REGRESSION|NOMREG|PLUM|RELIABILITY|FACTOR|NPAR\s+TESTS|UNIANOVA|GLM|MEANS|KM|COXREG|ROC|SURVIVAL|QUICK\s+CLUSTER|DISCRIMINANT|GRAPH|RECODE|SELECT\s+IF|USE\s+ALL|SPLIT\s+FILE|SORT\s+CASES|VARIABLE\s+LABELS|VALUE\s+LABELS|ADD\s+VALUE\s+LABELS|MISSING\s+VALUES|VARIABLE\s+LEVEL|FORMATS|RENAME\s+VARIABLES|DELETE\s+VARIABLES|IF\s*\(|EXECUTE|DATASET|GET\s+FILE)\b/im.test(text); },
+  /* SPSS deyimlerini ayır: satır sonundaki nokta deyimi bitirir */
+  deyimler(text) {
+    const out = []; let cur = [];
+    text.replace(/\r/g, '').split('\n').forEach(raw => { const l = raw.replace(/\s+$/, ''); if (!cur.length && (/^\s*\*/.test(l) || /^\s*COMMENT\b/i.test(l))) { if (!/\.\s*$/.test(l)) cur = ['*']; return; } if (cur[0] === '*') { if (/\.\s*$/.test(l)) cur = []; return; } if (!l.trim()) { if (cur.length) { out.push(cur.join(' ')); cur = []; } return; } cur.push(l.trim()); if (/\.$/.test(l)) { out.push(cur.join(' ').replace(/\.$/, '')); cur = []; } });
+    if (cur.length && cur[0] !== '*') out.push(cur.join(' ').replace(/\.$/, ''));
+    return out.map(s => s.trim()).filter(Boolean);
+  },
+  /* değişken listesi: TO ve ALL açılır, adlar veri setindeki yazımla döner */
+  liste(s) {
+    const t = String(s || '').replace(/[,]/g, ' ').split(/\s+/).filter(Boolean), out = [], ad = n => { const v = S.ds.vars.find(x => x.name.toLowerCase() === n.toLowerCase()); return v ? v.name : null; };
+    for (let i = 0; i < t.length; i++) {
+      if (/^ALL$/i.test(t[i])) { S.ds.vars.forEach(v => out.push(v.name)); continue; }
+      if (/^TO$/i.test(t[i]) && out.length && t[i + 1]) { const a = DS.idx(out[out.length - 1]), b = DS.idx(ad(t[i + 1]) || ''); if (a >= 0 && b >= a) { for (let k = a + 1; k <= b; k++) out.push(S.ds.vars[k].name); i++; continue; } }
+      const n = ad(t[i]); if (n) out.push(n); else if (!/^\(/.test(t[i])) throw new Error('Değişken yok: ' + t[i]);
+    }
+    return [...new Set(out)];
+  },
+  alt(st) { const p = st.split('/'); let bas = p.shift(); const sub = {}; const b0 = bas.trim().match(/^([A-Z][A-Z0-9-]*)\s*=\s*([\s\S]*)$/i); if (b0) { p.unshift(bas.trim()); bas = ''; } p.forEach(x => { const m = x.trim().match(/^([A-Z][A-Z0-9-]*)\s*(?:=\s*)?([\s\S]*)$/i); if (m) { const k = m[1].toUpperCase(); sub[k] = (sub[k] ? sub[k] + ' / ' : '') + m[2].trim(); } }); return { bas: bas.trim(), sub }; },
+  ifade(e) { return String(e).replace(/([\p{L}_][\p{L}\p{N}_.]*)\s+TO\s+([\p{L}_][\p{L}\p{N}_.]*)/giu, (m, x, y) => this.liste(x + ' TO ' + y).join(', ')).replace(/\bEQ\b/gi, '=').replace(/\bNE\b/gi, '<>').replace(/\bLT\b/gi, '<').replace(/\bLE\b/gi, '<=').replace(/\bGT\b/gi, '>').replace(/\bGE\b/gi, '>=').replace(/~=/g, '<>'); },
+  kod(s) { const n = Number(String(s).replace(/['"]/g, '').trim()); return isFinite(n) && String(s).trim() !== '' ? n : String(s).replace(/^['"]|['"]$/g, ''); },
+  grp(s) { const m = String(s).match(/^\s*([\p{L}_][\p{L}\p{N}_.]*)\s*(?:\(([^)]*)\))?/u); if (!m) throw new Error('Grup değişkeni okunamadı: ' + s); const g = this.liste(m[1])[0]; const k = (m[2] || '').split(/[\s,]+/).filter(Boolean); return { g, k }; },
+  cmd(aid, f, o) { const p = [aid.toUpperCase()]; Object.entries(f).forEach(([k, v]) => { if (v && v.length) p.push(`${k}=(${v.join(' ')})`); }); Object.entries(o || {}).forEach(([k, v]) => { if (v !== undefined && v !== null) p.push(`${k}=${typeof v === 'boolean' ? (v ? 1 : 0) : /^[\p{L}\p{N}_.-]+$/u.test(String(v)) ? v : JSON.stringify(String(v))}`); }); return p.join(' ') + '.'; },
+  islem(fn, ad) { const id = 'k' + (++this.say); this.bekleyen[id] = { fn, ad }; return `SPSSDO ${id}.`; },
+  /* bir SPSS deyimini iç komutlara çevir */
+  tek(st) {
+    const U = st.toUpperCase(), basla = w => new RegExp('^' + w.replace(/ /g, '\\s+') + '\\b', 'i').test(st), sonrasi = w => st.replace(new RegExp('^' + w.replace(/ /g, '\\s+') + '\\b', 'i'), '').trim();
+    const L = s => this.liste(s), out = [];
+    if (/^(EXECUTE|DATASET|GET|SAVE|OUTPUT|SET|TITLE|PRESERVE|RESTORE|CACHE|SHOW|DISPLAY|NEW FILE)\b/i.test(st)) return { atla: true };
+    if (basla('FREQUENCIES')) { const { sub } = this.alt(sonrasi('FREQUENCIES')); const o = {}; if (sub.STATISTICS) { const M = { MEAN: 'mean', SEMEAN: 'se', MEDIAN: 'median', MODE: 'mode', STDDEV: 'sd', VARIANCE: 'var', MINIMUM: 'min', MAXIMUM: 'max', RANGE: 'range', SUM: 'sum', QUARTILES: 'quart', SKEWNESS: 'skew', KURTOSIS: 'kurt' }; const want = sub.STATISTICS.toUpperCase().split(/\s+/); Object.entries(M).forEach(([k, v]) => o['st_' + v] = want.includes(k) || want.includes('ALL')); } if (sub.BARCHART !== undefined) o.chart = 'bar'; if (sub.PIECHART !== undefined) o.chart = 'pie'; if (sub.HISTOGRAM !== undefined) o.chart = 'hist'; if (/NOTABLE/i.test(sub.FORMAT || '')) o.table = false; return [this.cmd('freq', { vars: L(sub.VARIABLES || this.alt(sonrasi('FREQUENCIES')).bas) }, o)]; }
+    if (basla('DESCRIPTIVES')) { const { bas, sub } = this.alt(sonrasi('DESCRIPTIVES')); return [this.cmd('desc', { vars: L((sub.VARIABLES || bas).replace(/^VARIABLES\s*=?/i, '')) }, {})]; }
+    if (basla('EXAMINE')) { const { sub } = this.alt(sonrasi('EXAMINE')); const v = (sub.VARIABLES || '').split(/\s+BY\s+/i); return [this.cmd('explore', { dep: L(v[0]), factor: v[1] ? L(v[1]).slice(0, 1) : [] }, {})]; }
+    if (basla('CROSSTABS')) { const { sub } = this.alt(sonrasi('CROSSTABS')); const tb = (sub.TABLES || '').split(/\s+BY\s+/i); if (tb.length < 2) throw new Error('CROSSTABS /TABLES=a BY b biçiminde olmalı.'); const S2 = (sub.STATISTICS || 'CHISQ').toUpperCase(), C = (sub.CELLS || 'COUNT ROW').toUpperCase();
+      const o = { chi: /CHISQ/.test(S2), meas: /PHI|CC|LAMBDA/.test(S2), kappa: /KAPPA/.test(S2), risk: /RISK/.test(S2), mcn: /MCNEMAR/.test(S2), cmh: /CMH/.test(S2), expected: /EXPECTED/.test(C), prow: /ROW/.test(C), pcol: /COLUMN/.test(C), ptot: /TOTAL/.test(C) };
+      L(tb[0]).forEach(r => L(tb[1]).forEach(c => out.push(this.cmd('crosstab', { row: [r], col: [c], layer: tb[2] ? L(tb[2]).slice(0, 1) : [] }, o)))); return out; }
+    if (basla('T-TEST')) { const r = sonrasi('T-TEST'), { bas, sub } = this.alt(r); const all = Object.assign({}, sub); const b0 = bas.match(/^(GROUPS|PAIRS|TESTVAL)\s*=?\s*([\s\S]*)$/i); if (b0) all[b0[1].toUpperCase()] = b0[2];
+      if (all.GROUPS) { const g = this.grp(all.GROUPS); return [this.cmd('tind', { vars: L(all.VARIABLES), g: [g.g] }, { g1: g.k[0] !== undefined ? g.k[0] : null, g2: g.k[1] !== undefined ? g.k[1] : null })]; }
+      if (all.PAIRS) { const p = all.PAIRS.replace(/\(PAIRED\)/i, ''), w = p.split(/\s+WITH\s+/i); const A = L(w[0]), B = w[1] ? L(w[1]) : A.slice(1); return [this.cmd('tpair', { a: w[1] ? A : A.slice(0, 1), b: B }, {})]; }
+      if (all.TESTVAL !== undefined) { return [this.cmd('t1', { vars: L(all.VARIABLES) }, { mu: all.TESTVAL.trim() })]; } throw new Error('T-TEST için GROUPS, PAIRS ya da TESTVAL gerekir.'); }
+    if (basla('ONEWAY')) { const { bas, sub } = this.alt(sonrasi('ONEWAY')); const p = bas.split(/\s+BY\s+/i); const o = {}; const ph = (sub.POSTHOC || '').toUpperCase(); const M = [['GH', 'gh'], ['TUKEY', 'tukey'], ['BONFERRONI', 'bonferroni'], ['LSD', 'lsd'], ['SIDAK', 'sidak'], ['SCHEFFE', 'scheffe'], ['DUNNETT', 'dunnett']].find(([k]) => new RegExp('\\b' + k + '\\b').test(ph)); o.ph = M ? M[1] : ph ? 'auto' : 'none'; if (/DUNNETT\s*\(\s*1\s*\)/.test(ph)) o.ctrl = 'first'; return [this.cmd('anova', { dep: L(p[0]), f: L(p[1]).slice(0, 1) }, o)]; }
+    if (basla('NONPAR CORR')) { const { sub } = this.alt(sonrasi('NONPAR CORR')); const pr = (sub.PRINT || 'SPEARMAN').toUpperCase(); return [this.cmd('corr', { vars: L((sub.VARIABLES || '').replace(/\s+WITH\s+/i, ' ')) }, { pearson: false, spearman: /SPEARMAN|BOTH/.test(pr), kendall: /KENDALL|BOTH/.test(pr) })]; }
+    if (basla('PARTIAL CORR')) { const { sub } = this.alt(sonrasi('PARTIAL CORR')); const p = (sub.VARIABLES || '').split(/\s+BY\s+/i); return [this.cmd('pcorr', { vars: L(p[0]), ctrl: L(p[1] || '') }, {})]; }
+    if (basla('CORRELATIONS')) { const { bas, sub } = this.alt(sonrasi('CORRELATIONS')); return [this.cmd('corr', { vars: L((sub.VARIABLES || bas.replace(/^VARIABLES\s*=?/i, '')).replace(/\s+WITH\s+/i, ' ')) }, {})]; }
+    if (basla('LOGISTIC REGRESSION')) { const r = sonrasi('LOGISTIC REGRESSION').replace(/^VARIABLES\s*=?/i, ''), { bas, sub } = this.alt(r); const meth = []; st.split('/').forEach(x => { const m = x.trim().match(/^METHOD\s*=?\s*\w+\s+([\s\S]*)$/i); if (m) meth.push(m[1]); }); const w = bas.split(/\s+WITH\s+/i); if (w[1]) meth.push(w[1]); const all = L(meth.join(' ')), cats = sub.CATEGORICAL ? L(sub.CATEGORICAL) : []; return [this.cmd('logit', { dep: L(w[0]).slice(0, 1), covs: all.filter(x => !cats.includes(x)), cats }, {})]; }
+    if (basla('REGRESSION')) { const blocks = [], dep = []; let method = 'enter'; st.split('/').forEach(x => { const m = x.trim().match(/^DEPENDENT\s*=?\s*([\s\S]*)$/i); if (m) dep.push(...L(m[1])); const k = x.trim().match(/^METHOD\s*=?\s*(ENTER|STEPWISE|FORWARD|BACKWARD|REMOVE)\s*([\s\S]*)$/i); if (k) { const mm = k[1].toLowerCase(); if (mm !== 'enter' && mm !== 'remove') method = mm; if (k[2].trim()) blocks.push(L(k[2])); } }); if (!dep.length || !blocks.length) throw new Error('REGRESSION için /DEPENDENT ve /METHOD gerekir.');
+      const f = { dep: dep.slice(0, 1) }; if (method !== 'enter') f.b1 = [...new Set(blocks.flat())]; else blocks.slice(0, 3).forEach((b, i) => f['b' + (i + 1)] = b); return [this.cmd('linreg', f, method !== 'enter' ? { method } : {})]; }
+    if (basla('NOMREG') || basla('PLUM')) { const aid = basla('NOMREG') ? 'mnlogit' : 'ordreg', { bas } = this.alt(sonrasi(basla('NOMREG') ? 'NOMREG' : 'PLUM')); const w = bas.split(/\s+WITH\s+/i), b = w[0].split(/\s+BY\s+/i); return [this.cmd(aid, { dep: L(b[0]).slice(0, 1), fac: b[1] ? L(b[1]) : [], cov: w[1] ? L(w[1]) : [] }, {})]; }
+    if (basla('RELIABILITY')) { const { sub } = this.alt(sonrasi('RELIABILITY')); const o = {}; if (sub.ICC) { const m = sub.ICC.toUpperCase(); o.icc = true; o.iccM = /ONEWAY/.test(m) ? 'oneway' : /RANDOM/.test(m) ? 'random' : 'mixed'; o.iccT = /ABSOLUTE/.test(m) ? 'absolute' : 'consistency'; } return [this.cmd('reliab', { items: L(sub.VARIABLES) }, o)]; }
+    if (basla('FACTOR')) { const { sub } = this.alt(sonrasi('FACTOR')); const o = {}; const ex = (sub.EXTRACTION || '').toUpperCase(), ro = (sub.ROTATION || '').toUpperCase(), cr = (sub.CRITERIA || '').toUpperCase(); if (/PAF|PA2|PA1/.test(ex)) o.method = 'paf'; if (/VARIMAX/.test(ro)) o.rot = 'varimax'; else if (/PROMAX/.test(ro)) o.rot = 'promax'; else if (/OBLIMIN/.test(ro)) o.rot = 'oblimin'; else if (/NOROTATE/.test(ro)) o.rot = 'none'; const nf = cr.match(/FACTORS\s*\(\s*(\d+)\s*\)/); if (nf) o.nfix = nf[1]; return [this.cmd('efa', { vars: L(sub.VARIABLES) }, o)]; }
+    if (basla('NPAR TESTS')) { const { sub } = this.alt(sonrasi('NPAR TESTS'));
+      const ikiGrup = (aid, s) => { const p = s.split(/\s+BY\s+/i), g = this.grp(p[1]); return this.cmd(aid, { vars: L(p[0]), g: [g.g] }, aid === 'kw' || aid === 'medtest' || aid === 'jt' ? {} : { g1: g.k[0] !== undefined ? g.k[0] : null, g2: g.k[1] !== undefined ? g.k[1] : null }); };
+      const esli = (aid, s) => { const w = s.replace(/\(PAIRED\)/i, '').split(/\s+WITH\s+/i); const A = L(w[0]), B = w[1] ? L(w[1]) : A.slice(1); return this.cmd(aid, { a: w[1] ? A : A.slice(0, 1), b: B }, {}); };
+      Object.entries(sub).forEach(([k, v]) => { const val = v.replace(/^\(([^)]*)\)\s*=?\s*/, ''), arg = (v.match(/^\(([^)]*)\)/) || [])[1];
+        if (k === 'M-W') out.push(ikiGrup('mw', val)); else if (k === 'K-W') out.push(ikiGrup('kw', val)); else if (k === 'MEDIAN') out.push(ikiGrup('medtest', val)); else if (k === 'J-T') out.push(ikiGrup('jt', val)); else if (k === 'MOSES') out.push(ikiGrup('moses', val));
+        else if (k === 'K-S' && /\sBY\s/i.test(val)) out.push(ikiGrup('ks2', val)); else if (k === 'K-S') out.push(this.cmd('ks1', { vars: L(val) }, {}));
+        else if (k === 'WILCOXON') out.push(esli('wil', val)); else if (k === 'SIGN') out.push(esli('sign', val)); else if (k === 'MCNEMAR') { const w = val.replace(/\(PAIRED\)/i, '').split(/\s+WITH\s+/i); out.push(this.cmd('mcn', { a: L(w[0]).slice(0, 1), b: L(w[1] || '').slice(0, 1) }, {})); }
+        else if (k === 'FRIEDMAN') out.push(this.cmd('fried', { vars: L(val) }, {})); else if (k === 'COCHRAN') out.push(this.cmd('cochq', { vars: L(val) }, {}));
+        else if (k === 'CHISQUARE') out.push(this.cmd('gof', { x: L(val).slice(0, 1) }, {})); else if (k === 'BINOMIAL') out.push(this.cmd('binom', { x: L(val).slice(0, 1) }, arg ? { p0: arg } : {})); else if (k === 'RUNS') out.push(this.cmd('runs', { vars: L(val) }, {}));
+        else if (!['MISSING', 'STATISTICS', 'METHOD', 'EXPECTED', 'CRITERIA', 'OPTIONS'].includes(k)) throw new Error('NPAR TESTS /' + k + ' desteklenmiyor.'); });
+      return out; }
+    if (basla('UNIANOVA')) { const { bas, sub } = this.alt(sonrasi('UNIANOVA')); const w = bas.split(/\s+WITH\s+/i), b = w[0].split(/\s+BY\s+/i); const o = {}; if (sub.POSTHOC) o.ph = /TUKEY/i.test(sub.POSTHOC) ? 'tukey' : 'bonferroni'; return [this.cmd('glmuni', { dep: L(b[0]).slice(0, 1), fac: b[1] ? L(b[1]) : [], cov: w[1] ? L(w[1]) : [] }, o)]; }
+    if (basla('GLM')) { const { bas, sub } = this.alt(sonrasi('GLM')); const w = bas.split(/\s+WITH\s+/i), b = w[0].split(/\s+BY\s+/i), deps = L(b[0]);
+      if (sub.WSFACTOR) { const parts = sub.WSFACTOR.replace(/\b(Polynomial|Simple|Repeated|Deviation|Difference|Helmert)\b/gi, '').trim().split(/\s+/); const fs = []; for (let i = 0; i + 1 < parts.length; i += 2) fs.push([parts[i], +parts[i + 1]]);
+        if (fs.length >= 2) return [this.cmd('rm2', { ws: deps }, { an: fs[0][0], al: String(fs[0][1]), bn: fs[1][0] })]; return [this.cmd('rmanova', { ws: deps, bf: b[1] ? L(b[1]).slice(0, 1) : [] }, { fname: fs[0] ? fs[0][0] : 'zaman' })]; }
+      if (deps.length > 1) return [this.cmd('manova', { deps, fac: b[1] ? L(b[1]) : [], cov: w[1] ? L(w[1]) : [] }, {})]; return [this.cmd('glmuni', { dep: deps, fac: b[1] ? L(b[1]) : [], cov: w[1] ? L(w[1]) : [] }, {})]; }
+    if (basla('MEANS')) { const { bas, sub } = this.alt(sonrasi('MEANS')); const t = (sub.TABLES || bas.replace(/^TABLES\s*=?/i, '')).split(/\s+BY\s+/i); return [this.cmd('means', { dep: L(t[0]), ind: L(t[1] || '').slice(0, 1) }, {})]; }
+    if (basla('KM')) { const { bas, sub } = this.alt(sonrasi('KM')); const b = bas.split(/\s+BY\s+/i), s = this.grp(sub.STATUS || ''); return [this.cmd('km', { time: L(b[0]).slice(0, 1), status: [s.g], g: b[1] ? L(b[1]).slice(0, 1) : [] }, { ev: s.k[0] || '1' })]; }
+    if (basla('COXREG')) { const { bas, sub } = this.alt(sonrasi('COXREG')); const s = this.grp(sub.STATUS || ''); const m = (st.match(/\/METHOD\s*=?\s*\w+\s+([^/]*)/i) || [])[1] || ''; const cats = sub.CATEGORICAL ? L(sub.CATEGORICAL) : [], all = m ? L(m) : []; return [this.cmd('cox', { time: L(bas).slice(0, 1), status: [s.g], cov: all.filter(x => !cats.includes(x)), cat: cats }, { ev: s.k[0] || '1' })]; }
+    if (basla('ROC')) { const { bas } = this.alt(sonrasi('ROC')); const b = bas.split(/\s+BY\s+/i), g = this.grp(b[1] || ''); return [this.cmd('roc', { test: L(b[0]), state: [g.g] }, { posv: g.k[0] || '1' })]; }
+    if (basla('SURVIVAL')) { const { sub } = this.alt(sonrasi('SURVIVAL')); const t = (sub.TABLES || '').split(/\s+BY\s+/i), s = this.grp(sub.STATUS || ''), iv = (sub.INTERVALS || '').match(/THRU\s+([\d.]+)\s+BY\s+([\d.]+)/i); return [this.cmd('lifetab', { time: L(t[0]).slice(0, 1), status: [s.g], g: t[1] ? L(t[1]).slice(0, 1) : [] }, { ev: s.k[0] || '1', w: iv ? iv[2] : '', max: iv ? iv[1] : '' })]; }
+    if (basla('QUICK CLUSTER')) { const { bas, sub } = this.alt(sonrasi('QUICK CLUSTER')); const k = ((sub.CRITERIA || '').match(/CLUSTER\s*\(\s*(\d+)/i) || [])[1]; return [this.cmd('kmeans', { vars: L(bas || sub.VARIABLES || '') }, k ? { k } : {})]; }
+    if (basla('DISCRIMINANT')) { const { sub } = this.alt(sonrasi('DISCRIMINANT')); const g = this.grp(sub.GROUPS || ''); return [this.cmd('discrim', { grp: [g.g], vars: L(sub.VARIABLES) }, {})]; }
+    if (basla('GRAPH')) { const { sub } = this.alt(sonrasi('GRAPH')); Object.entries(sub).forEach(([k, v]) => { const val = v.replace(/^\([^)]*\)\s*=?\s*/, '');
+        if (k === 'HISTOGRAM') out.push(this.cmd('c_hist', { x: L(val).slice(0, 1) }, {})); else if (k === 'BAR') { const m = val.match(/^(?:COUNT|MEAN\(([^)]*)\))\s+BY\s+(\S+)/i); if (m) out.push(this.cmd('c_bar', { x: L(m[2]).slice(0, 1), y: m[1] ? L(m[1]).slice(0, 1) : [] }, {})); }
+        else if (k === 'SCATTERPLOT') { const w = val.split(/\s+WITH\s+/i); out.push(this.cmd('c_scatter', { x: L(w[0]).slice(0, 1), y: L(w[1] || '').slice(0, 1) }, {})); } else if (k === 'PIE') { const m = val.match(/BY\s+(\S+)/i); if (m) out.push(this.cmd('c_pie', { x: L(m[1]).slice(0, 1) }, {})); } else if (k === 'ERRORBAR') { const m = val.match(/^(\S+)\s+BY\s+(\S+)/i); if (m) out.push(this.cmd('c_err', { x: L(m[2]).slice(0, 1), y: L(m[1]).slice(0, 1) }, {})); } });
+      return out; }
+    /* ---- veri komutları ---- */
+    if (basla('COMPUTE')) return [`COMPUTE ${this.ifade(sonrasi('COMPUTE'))}.`];
+    if (basla('SELECT IF')) { const e = this.ifade(sonrasi('SELECT IF').replace(/^\(([\s\S]*)\)$/, '$1')); return [`FILTER BY ${e}.`, { not: 'SELECT IF vakaları silmez; burada süzgeç olarak uygulandı (FILTER OFF ile geri alınır).' }]; }
+    if (basla('USE ALL')) return ['FILTER OFF.'];
+    if (basla('FILTER')) { const r = sonrasi('FILTER').replace(/^BY\s+/i, ''); if (/^OFF$/i.test(r)) return ['FILTER OFF.']; return [/^[\p{L}_][\p{L}\p{N}_.]*$/u.test(r) ? `FILTER BY ${this.liste(r)[0]} <> 0.` : `FILTER BY ${this.ifade(r)}.`]; }
+    if (basla('SPLIT FILE')) { const r = sonrasi('SPLIT FILE').replace(/^(LAYERED|SEPARATE)\s+/i, ''); return [/^OFF$/i.test(r) ? 'SPLIT OFF.' : `SPLIT BY ${L(r.replace(/^BY\s+/i, ''))[0]}.`]; }
+    if (basla('WEIGHT')) { const r = sonrasi('WEIGHT'); return [/^OFF$/i.test(r) ? 'WEIGHT OFF.' : `WEIGHT BY ${L(r.replace(/^BY\s+/i, ''))[0]}.`]; }
+    if (basla('SORT CASES')) { const m = sonrasi('SORT CASES').replace(/^BY\s+/i, '').match(/^(\S+)\s*(?:\((A|D)\))?/i); return [`SORT ${L(m[1])[0]} ${m[2] && /D/i.test(m[2]) ? 'D' : 'A'}.`]; }
+    if (basla('VARIABLE LABELS')) { const r = sonrasi('VARIABLE LABELS'); return [this.islem(() => { r.split('/').forEach(p => { const m = p.trim().match(/^(\S+)\s+(['"])([\s\S]*)\2$/); if (m) { const v = DS.get(L(m[1])[0]); if (v) v.v.label = m[3]; } }); }, 'VARIABLE LABELS')]; }
+    if (basla('VALUE LABELS') || basla('ADD VALUE LABELS')) { const ekle = basla('ADD VALUE LABELS'), r = sonrasi(ekle ? 'ADD VALUE LABELS' : 'VALUE LABELS'); return [this.islem(() => { r.split('/').forEach(p => { const m = p.trim().match(/^([^'"]+?)\s+((?:[^'"\s]+\s+(['"])[^'"]*\3\s*)+)$/); if (!m) return; const vars = L(m[1].replace(/\s+TO\s+/gi, ' TO ')), pairs = [...m[2].matchAll(/([^'"\s]+)\s+(['"])([^'"]*)\2/g)]; vars.forEach(n => { const v = DS.get(n).v; if (!ekle) v.valueLabels = {}; pairs.forEach(q => { v.valueLabels[String(SPSS.kod(q[1]))] = q[3]; }); }); }); }, 'VALUE LABELS')]; }
+    if (basla('MISSING VALUES')) { const r = sonrasi('MISSING VALUES'); return [this.islem(() => { [...r.matchAll(/([^()]+?)\s*\(([^)]*)\)/g)].forEach(m => { const vars = L(m[1].replace(/^\//, '')), a = m[2].trim(); vars.forEach(n => { const v = DS.get(n).v; if (!a) { v.missing = { values: [], range: null }; return; } const th = a.match(/^(LO|LOWEST|[-\d.]+)\s+THRU\s+(HI|HIGHEST|[-\d.]+)(?:\s*,?\s*([-\d.]+))?$/i); if (th) v.missing = { values: th[3] ? [+th[3]] : [], range: [/^LO/i.test(th[1]) ? -1e300 : +th[1], /^HI/i.test(th[2]) ? 1e300 : +th[2]] }; else v.missing = { values: a.split(/[\s,]+/).map(x => SPSS.kod(x)), range: null }; }); }); }, 'MISSING VALUES')]; }
+    if (basla('VARIABLE LEVEL')) { const r = sonrasi('VARIABLE LEVEL'); return [this.islem(() => { [...r.matchAll(/([^()]+?)\s*\((SCALE|ORDINAL|NOMINAL)\)/gi)].forEach(m => L(m[1].replace(/^\//, '')).forEach(n => { const v = DS.get(n).v; v.measure = m[2].toLowerCase(); })); }, 'VARIABLE LEVEL')]; }
+    if (basla('FORMATS')) { const r = sonrasi('FORMATS'); return [this.islem(() => { [...r.matchAll(/([^()]+?)\s*\(\s*[A-Z]+(\d+)(?:\.(\d+))?\s*\)/gi)].forEach(m => L(m[1].replace(/^\//, '')).forEach(n => { const v = DS.get(n).v; if (v.type === 'numeric') v.decimals = +(m[3] || 0); })); }, 'FORMATS')]; }
+    if (basla('RENAME VARIABLES')) { const r = sonrasi('RENAME VARIABLES'); return [this.islem(() => { [...r.matchAll(/\(?\s*(\S+)\s*=\s*(\S+?)\s*\)?(?=\s|$)/g)].forEach(m => { const i = DS.idx(L(m[1])[0]); if (i >= 0) { const old = S.ds.vars[i].name; S.ds.vars[i].name = m[2]; S.outputs.forEach(o => Object.keys(o.sp.f).forEach(f => o.sp.f[f] = o.sp.f[f].map(x => x === old ? m[2] : x))); } }); }, 'RENAME VARIABLES')]; }
+    if (basla('DELETE VARIABLES')) { const r = sonrasi('DELETE VARIABLES'); return [this.islem(() => { L(r).forEach(n => { const i = DS.idx(n); if (i >= 0) { S.ds.vars.splice(i, 1); S.ds.cols.splice(i, 1); } }); }, 'DELETE VARIABLES')]; }
+    if (basla('RECODE')) { const r = sonrasi('RECODE'); return [this.islem(() => SPSS.recode(r), 'RECODE')]; }
+    if (/^IF\s*\(/i.test(st)) { const m = st.match(/^IF\s*\(([\s\S]+)\)\s*([\p{L}_][\p{L}\p{N}_.]*)\s*=\s*([\s\S]+)$/iu); if (!m) throw new Error('IF (koşul) değişken = ifade biçiminde olmalı.'); return [this.islem(() => SPSS.kosullu(m[2], this.ifade(m[1]), this.ifade(m[3])), 'IF')]; }
+    throw new Error('Desteklenmeyen SPSS komutu: ' + st.split(/\s+/).slice(0, 2).join(' '));
+  },
+  recode(r) {
+    const into = r.split(/\s+INTO\s+/i), hedef = into[1] ? into[1].trim().split(/\s+/) : null, body = into[0], kaynak = [], kurallar = [];
+    const parts = body.split('/'); parts.forEach(p => { const m = p.trim().match(/^([^(]+)([\s\S]*)$/); if (!m) return; const vs = this.liste(m[1]); const ks = [...m[2].matchAll(/\(([^)]*)\)/g)].map(x => x[1]); vs.forEach(v => { kaynak.push(v); kurallar.push(ks); }); });
+    kaynak.forEach((n, k) => { const it = DS.get(n), rules = kurallar[k].map(x => { const [old, nw] = x.split('='); return { old: old.trim(), nw: nw === undefined ? null : nw.trim() }; });
+      const yeni = /^SYSMIS$/i, cv = s => yeni.test(s) ? null : /^COPY$/i.test(s) ? 'COPY' : SPSS.kod(s);
+      const col = it.col.map(x => { const sys = x === null || x === undefined; for (const R of rules) { let hit = false; const t = R.old.trim();
+        if (/^ELSE$/i.test(t)) hit = true; else if (/^SYSMIS$/i.test(t)) hit = sys; else if (/^MISSING$/i.test(t)) hit = sys || DS.isUserMiss(it.v, x); else if (/THRU/i.test(t)) { const [a, b] = t.split(/\s+THRU\s+/i); const lo = /^LO/i.test(a) ? -Infinity : +a, hi = /^HI/i.test(b) ? Infinity : +b; hit = !sys && typeof x === 'number' && x >= lo && x <= hi; } else hit = t.split(/[\s,]+/).some(v => !sys && SPSS.kod(v) === x);
+        if (hit) { const n2 = cv(R.nw); return n2 === 'COPY' ? x : n2; } } return hedef ? null : x; });
+      if (hedef && hedef[k]) { const ex = DS.get(hedef[k]); if (ex) S.ds.cols[ex.i] = col; else APP.addVar({ name: hedef[k], label: '', type: 'numeric', decimals: 0, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col); } else S.ds.cols[it.i] = col; });
+  },
+  kosullu(ad, kosul, ifd) {
+    const kc = compileExpr(kosul), ec = compileExpr(ifd), N = DS.N(), ex = DS.get(ad), col = ex ? S.ds.cols[ex.i].slice() : new Array(N).fill(null);
+    for (let r = 0; r < N; r++) { const k = kc.f(r); if (isFinite(k) && k) { const v = ec.f(r); col[r] = isFinite(v) ? v : null; } }
+    if (ex) S.ds.cols[ex.i] = col; else APP.addVar({ name: ad, label: '', type: 'numeric', decimals: 2, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col);
+  },
+  /* metni iç komut satırlarına çevir: SPSS deyimleri çalışma anında (önceki adımlar uygulanmışken) çözülür */
+  cevir(text) {
+    if (!FN.SYSMIS) { FN.SYSMIS = a => isNaN(a[0]) ? 1 : 0; FN.MISSING = a => isNaN(a[0]) ? 1 : 0; FN.VALUE = a => a[0]; }
+    return this.deyimler(text).map(st => {
+      const w = st.split(/\s+/)[0];
+      if (AN[w.toLowerCase()] && /=\(/.test(st)) return st + '.';                    /* zaten Acadex biçiminde */
+      if (/^(SPLIT\s+(BY|OFF)|WEIGHT\s+OFF|SORT\s+(?!CASES)\S+(\s+[AD])?$)/i.test(st)) return st + '.';
+      const id = 'k' + (++this.say); this.bekleyen[id] = { st }; return `SPSSDO ${id}.`;
+    }).join('\n');
+  },
+  /* runScript içinden: bir SPSSDO kaydını çalıştır; üretilen iç satırları ve notları döndürür */
+  yurut(id) {
+    const k = this.bekleyen[id]; if (!k) throw new Error('Komut kaydı bulunamadı.'); delete this.bekleyen[id];
+    if (k.fn) { DS.withAll(k.fn); DS._cache.clear(); logCmd(`* ${k.ad} uygulandı.`); return { satir: [], not: [] }; }
+    const r = DS.withAll(() => this.tek(k.st)); if (r && r.atla) return { atla: true, ad: k.st.split(/\s+/).slice(0, 2).join(' ') };
+    return { satir: r.filter(x => typeof x === 'string'), not: r.filter(x => typeof x !== 'string').map(x => x.not), ad: k.st.split(/\s+/).slice(0, 2).join(' ') };
+  }
+};
+
+/* ---------- çıktı düzenleme ---------- */
+const PALETLER = { varsayilan: null, mavi: ['#08306b', '#2171b5', '#6baed6', '#9ecae1', '#c6dbef', '#4292c6', '#084594', '#deebf7'], gri: ['#111111', '#555555', '#888888', '#aaaaaa', '#cccccc', '#333333', '#777777', '#999999'], canli: ['#e63946', '#2a9d8f', '#f4a261', '#264653', '#e9c46a', '#8338ec', '#06d6a0', '#ef476f'], okabe: ['#0072B2', '#E69F00', '#009E73', '#D55E00', '#CC79A7', '#56B4E9', '#F0E442', '#000000'] };
+const EK = {
+  dz(o, k) { o.dz = o.dz || {}; return (o.dz[k] = o.dz[k] || {}); },
+  /* blok kopyası: kullanıcı düzenlemeleri uygulanmış */
+  duzen(o, b, k) {
+    const d = o.dz && o.dz[k]; if (!d) return b; const c = Object.assign({}, b);
+    if (d.gizli) c.gizli = true; if (d.bas) c.title = d.bas;
+    if (b.t === 'table') { if (d.cev) { const t = EK.cevir(c); if (t) Object.assign(c, t); } if (d.ond !== undefined && d.ond !== null) { const f = x => typeof x === 'string' && /^-?\d+\.\d+$/.test(x) ? Number(x).toFixed(d.ond) : typeof x === 'number' && !Number.isInteger(x) ? x.toFixed(d.ond) : x; const fc = cl => cl && typeof cl === 'object' ? Object.assign({}, cl, { v: f(cl.v) }) : f(cl); c.rows = c.rows.map(r => r.map(fc)); } }
+    if (b.t === 'chart') { c.svg = EK.svgDuzen(b.svg, d); if (d.boy) c.boy = d.boy; }
+    return c;
+  },
+  cevirilebilir(b) { return b.head && b.head.length === 1 && !b.head[0].some(x => x && typeof x === 'object' && x.cs > 1) && b.rows.every(r => r.length === b.head[0].length); },
+  cevir(b) { if (!EK.cevirilebilir(b)) return null; const M = [b.head[0], ...b.rows], R = M[0].map((_, j) => M.map(r => r[j])); const v = x => x && typeof x === 'object' ? x.v : x; return { head: [R[0].map(x => ({ v: v(x) }))], rows: R.slice(1).map(r => r.map((x, i) => i === 0 ? cell(v(x), 'rh') : (x && typeof x === 'object' ? { v: x.v, cls: x.cls === 'rh' || x.cls === 'rh2' ? '' : x.cls } : x))), rh: 1, sep: [] }; },
+  ondalik(b) { let m = 0; b.rows.forEach(r => r.forEach(x => { const s = String(x && typeof x === 'object' ? x.v : x); const q = s.match(/^-?\d+\.(\d+)$/); if (q) m = Math.max(m, q[1].length); })); return m || 3; },
+  svgDuzen(svg, d) {
+    if (!d || (!d.pal && !d.font && d.izgara !== false && !d.xt && !d.yt)) return svg;
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml'), root = doc.documentElement; if (root.nodeName !== 'svg') return svg;
+    const cs = getComputedStyle(document.documentElement), acc = cs.getPropertyValue('--acc').trim().toLowerCase(), line = cs.getPropertyValue('--line').trim().toLowerCase();
+    const seri = ['#0e7490', '#be185d', '#4d7c0f', '#b45309', '#6d28d9', '#c2410c', '#047857', '#9d174d', '#4de8ff', '#ff5ca8', '#b6ff5c', '#ffc24d', '#a78bfa', '#fb923c', '#34d399', '#f472b6'];
+    const P = PALETLER[d.pal]; if (P) root.querySelectorAll('[fill],[stroke]').forEach(el => ['fill', 'stroke'].forEach(a => { const v = (el.getAttribute(a) || '').toLowerCase(); let i = seri.indexOf(v); if (i >= 8) i -= 8; if (v && v === acc) i = 0; if (i >= 0) el.setAttribute(a, P[i % P.length]); }));
+    if (d.font) root.querySelectorAll('[font-size]').forEach(el => el.setAttribute('font-size', (parseFloat(el.getAttribute('font-size')) * d.font).toFixed(1))), root.setAttribute('font-size', (11 * d.font).toFixed(1));
+    if (d.izgara === false) root.querySelectorAll('line').forEach(el => { if ((el.getAttribute('stroke') || '').toLowerCase() === line && el.getAttribute('y1') === el.getAttribute('y2')) el.remove(); });
+    const ax = [...root.querySelectorAll('text[font-weight="600"]')]; if (d.xt && ax[0]) ax[0].textContent = d.xt; if (d.yt && ax[1]) ax[1].textContent = d.yt;
+    return new XMLSerializer().serializeToString(root);
+  },
+  /* tablo ve grafik araç çubukları */
+  tabloAraclari(o, b, k) { const d = (o.dz && o.dz[k]) || {}; return `<span class="pv-ar" data-pvk="${k}"><button data-pv="cev" title="Satır ↔ sütun çevir" ${EK.cevirilebilir(b) ? '' : 'disabled'} class="${d.cev ? 'on' : ''}">⇄</button><button data-pv="ond-" title="Ondalık azalt">.0−</button><button data-pv="ond+" title="Ondalık artır">.0+</button><button data-pv="bas" title="Başlığı düzenle">✎</button><button data-pv="gizle" title="Gizle (çıktı ağacından geri açılır)">◌</button>${o.dz && o.dz[k] && Object.keys(o.dz[k]).length ? '<button data-pv="sifir" title="Özgün hâline döndür">↺</button>' : ''}</span>`; },
+  grafikAraclari(k) { return `<span class="pv-ar" data-pvk="${k}"><button data-pv="grafik" title="Grafiği düzenle">✎ Düzenle</button><button data-pv="gizle" title="Gizle">◌</button></span>`; },
+  bagla(o, el) {
+    el.querySelectorAll('[data-pv]').forEach(btn => btn.onclick = e => { e.stopPropagation(); const k = +btn.closest('[data-pvk]').dataset.pvk, a = btn.dataset.pv, d = EK.dz(o, k), b = o.blocks[k];
+      if (a === 'cev') d.cev = !d.cev; else if (a === 'ond+' || a === 'ond-') { const cur = d.ond ?? EK.ondalik(b); d.ond = Math.max(0, Math.min(6, cur + (a === 'ond+' ? 1 : -1))); }
+      else if (a === 'gizle') d.gizli = true; else if (a === 'sifir') delete o.dz[k];
+      else if (a === 'bas') { const t = btn.closest('.blk-wrap').querySelector('.blk-title'); t.contentEditable = 'true'; t.focus(); const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); t.blur(); } }; t.onblur = () => { d.bas = t.textContent.trim() || undefined; persist(); paintCard(o); EK.agac(); }; return; }
+      else if (a === 'grafik') return EK.grafikDlg(o, k);
+      persist(); paintCard(o); EK.agac(); });
+  },
+  grafikDlg(o, k) {
+    const d = EK.dz(o, k), b = o.blocks[k], doc = new DOMParser().parseFromString(b.svg, 'image/svg+xml'), ax = [...doc.querySelectorAll('text[font-weight="600"]')].map(x => x.textContent);
+    const s = dialog('Grafiği düzenle', `<label class="f">Başlık<input type="text" id="gb" value="${esc(d.bas || b.title || '')}"></label><div class="row2"><label class="f">X ekseni adı<input type="text" id="gx" value="${esc(d.xt || ax[0] || '')}"></label><label class="f">Y ekseni adı<input type="text" id="gy" value="${esc(d.yt || ax[1] || '')}"></label></div>
+      <div class="row2"><label class="f">Renk paleti<select id="gp">${[['varsayilan', 'Acadex (varsayılan)'], ['mavi', 'Mavi tonları'], ['gri', 'Gri (siyah-beyaz baskı)'], ['canli', 'Canlı'], ['okabe', 'Renk körü dostu (Okabe-Ito)']].map(([v, l]) => `<option value="${v}" ${(d.pal || 'varsayilan') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f">Boyut<select id="gs">${[[100, 'Tam genişlik'], [80, '%80'], [65, '%65'], [50, '%50']].map(([v, l]) => `<option value="${v}" ${(d.boy || 100) == v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+      <div class="row2"><label class="f">Yazı boyutu<select id="gf">${[[1, 'Normal'], [1.2, 'Büyük'], [1.4, 'Çok büyük'], [.9, 'Küçük']].map(([v, l]) => `<option value="${v}" ${(d.font || 1) == v ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="chk" style="align-self:end"><input type="checkbox" id="gi" ${d.izgara === false ? '' : 'checked'}>Yatay kılavuz çizgileri</label></div>
+      <div class="help">Düzenlemeler bu çıktıya kaydedilir; Word ve PNG dışa aktarımı da düzenlenmiş grafiği kullanır.</div>`, s => {
+      const bs = $('#gb', s).value.trim(), xt = $('#gx', s).value.trim(), yt = $('#gy', s).value.trim();
+      Object.assign(d, { bas: bs && bs !== b.title ? bs : undefined, xt: xt && xt !== ax[0] ? xt : undefined, yt: yt && yt !== ax[1] ? yt : undefined, pal: $('#gp', s).value === 'varsayilan' ? undefined : $('#gp', s).value, boy: +$('#gs', s).value === 100 ? undefined : +$('#gs', s).value, font: +$('#gf', s).value === 1 ? undefined : +$('#gf', s).value, izgara: $('#gi', s).checked ? undefined : false });
+      Object.keys(d).forEach(x => d[x] === undefined && delete d[x]); persist(); setTimeout(() => { paintCard(o); EK.agac(); }, 0);
+    }, 'Uygula');
+  },
+  /* çıktı ağacı */
+  agac() {
+    const nav = $('.otree'); if (!nav) return;
+    nav.innerHTML = `<div class="ot-h">Çıktı ağacı <span>${S.outputs.length}</span></div>` + S.outputs.map((o, i) => { const def = AN[o.aid]; return `<div class="ot-o ${S.active === o.id ? 'on' : ''}"><button class="ot-a" data-ot="${o.id}">${i + 1}. ${esc(def.title)}</button><div class="ot-b">${(o.blocks || []).map((b, k) => { const c = EK.duzen(o, b, k); if (!['table', 'chart', 'apa'].includes(b.t)) return ''; const ad = b.t === 'apa' ? 'APA metni' : c.title || (b.t === 'chart' ? 'Grafik' : 'Tablo'); return `<div class="ot-k ${c.gizli ? 'gizli' : ''}"><button data-ot="${o.id}" data-otk="${k}" title="${esc(ad)}">${b.t === 'table' ? '▦' : b.t === 'chart' ? '∿' : '¶'} ${esc(ad)}</button><button class="ot-g" data-otg="${o.id}:${k}" title="${c.gizli ? 'Göster' : 'Gizle'}">${c.gizli ? '◌' : '●'}</button></div>`; }).join('')}</div></div>`; }).join('');
+    nav.querySelectorAll('[data-ot]').forEach(b => b.onclick = () => { const card = $(`.card[data-id="${b.dataset.ot}"]`); if (!card) return; const k = b.dataset.otk; const t = k !== undefined ? card.querySelector(`[data-blk="${k}"]`) : card; (t || card).scrollIntoView({ behavior: 'smooth', block: 'start' }); if (t) { t.classList.add('vurgu'); setTimeout(() => t.classList.remove('vurgu'), 1200); } });
+    nav.querySelectorAll('[data-otg]').forEach(b => b.onclick = () => { const [id, k] = b.dataset.otg.split(':'), o = S.outputs.find(x => x.id === id); if (!o) return; const d = EK.dz(o, +k); d.gizli = !d.gizli; if (!d.gizli) delete d.gizli; persist(); paintCard(o); EK.agac(); });
+  },
+  /* değişken listesi süzgeci (analiz çekmecesi) */
+  vfiltre: 'all',
+  vUygun(v) { const f = EK.vfiltre, set = S.ds.useSet && S.ds.sets && S.ds.sets[S.ds.useSet]; if (set && !set.includes(v.name)) return false; return f === 'all' || (f === 'string' ? v.type === 'string' : v.type !== 'string' && v.measure === f); },
+  vCipler() { return `<div class="vfil">${[['all', 'Tümü'], ['scale', 'Ölçek'], ['ordinal', 'Sıralı'], ['nominal', 'Nominal'], ['string', 'Metin']].map(([k, l]) => `<button data-vf="${k}" class="${EK.vfiltre === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; },
+  /* ---------- tarih ---------- */
+  GUN: 864e5,
+  tarihYaz(x) { if (typeof x !== 'number' || !isFinite(x)) return ''; const d = new Date(Math.round(x) * this.GUN); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`; },
+  tarihOku(s) { s = String(s).trim(); let m; if ((m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/))) return Date.UTC(+m[3], +m[2] - 1, +m[1]) / this.GUN; if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return Date.UTC(+m[1], +m[2] - 1, +m[3]) / this.GUN; return null; },
+  tarihCevir(i) { const v = S.ds.vars[i], col = S.ds.cols[i]; let bos = 0; const nc = col.map(x => { if (x === null || x === undefined || x === '') return null; if (typeof x === 'number') return x > 20000 && x < 80000 && v.fmt !== 'tarih' ? x - 25569 : x; const t = EK.tarihOku(x); if (t === null) bos++; return t; }); return { nc, bos }; }
+};
+
+/* ---------- veri araçları (menü diyalogları) ---------- */
+function dlgTarih() {
+  const s = dialog('Tarih ve saat sihirbazı', `<div class="help">Tarihler gün sayısı olarak saklanır ve gg.aa.yyyy biçiminde gösterilir. Değişkenler görünümünde türü "Tarih" seçerek de dönüştürebilirsiniz.</div>
+    <label class="f">İşlem<select id="ti"><option value="cevir">Metin / Excel sayısından tarih değişkeni oluştur</option><option value="fark">İki tarih arasındaki farkı hesapla</option><option value="parca">Tarihten parça çıkar (yıl, ay, gün, haftanın günü)</option></select></label>
+    <div class="row2"><label class="f">Kaynak (tarih 1)<select id="t1">${S.ds.vars.map(v => `<option>${esc(v.name)}</option>`).join('')}</select></label><label class="f">Tarih 2 (fark için)<select id="t2">${S.ds.vars.map(v => `<option>${esc(v.name)}</option>`).join('')}</select></label></div>
+    <div class="row2"><label class="f">Birim / parça<select id="tb"><option value="gun">Gün</option><option value="hafta">Hafta</option><option value="ay">Ay (tam)</option><option value="yil">Yıl (tam)</option><option value="yilp">Yıl (parça: yıl)</option><option value="ayp">Ay (parça: 1–12)</option><option value="gunp">Gün (parça: 1–31)</option><option value="hg">Haftanın günü (1=Pazartesi)</option></select></label><label class="f">Yeni değişken adı<input type="text" id="tn" placeholder="ör. yas_gun"></label></div>`, s => {
+    const op = $('#ti', s).value, A = DS.get($('#t1', s).value), nm = $('#tn', s).value.trim() || uniqueName(op === 'cevir' ? 'TARIH' : 'TFARK'); if (DS.get(nm)) return 'Bu adda bir değişken var.';
+    const N = DS.N(), a = A.v.fmt === 'tarih' ? A.col : EK.tarihCevir(A.i).nc;
+    if (op === 'cevir') { APP.addVar({ name: nm, label: 'Tarih: ' + DS.title(A.v), type: 'numeric', fmt: 'tarih', decimals: 0, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, a.slice()); logCmd(`* ${nm} tarih değişkeni ${A.v.name}'den oluşturuldu.`); return; }
+    const B = DS.get($('#t2', s).value), b = B.v.fmt === 'tarih' ? B.col : EK.tarihCevir(B.i).nc, u = $('#tb', s).value, col = new Array(N).fill(null);
+    const ay = (x, y) => { const p = new Date(x * EK.GUN), q = new Date(y * EK.GUN); let m = (q.getUTCFullYear() - p.getUTCFullYear()) * 12 + q.getUTCMonth() - p.getUTCMonth(); if (q.getUTCDate() < p.getUTCDate()) m--; return m; };
+    for (let r = 0; r < N; r++) { const x = a[r], y = b[r]; if (typeof x !== 'number') continue; const d = new Date(x * EK.GUN);
+      if (op === 'parca') col[r] = u === 'yilp' ? d.getUTCFullYear() : u === 'ayp' ? d.getUTCMonth() + 1 : u === 'gunp' ? d.getUTCDate() : u === 'hg' ? (d.getUTCDay() + 6) % 7 + 1 : null;
+      else if (typeof y === 'number') col[r] = u === 'gun' ? y - x : u === 'hafta' ? Math.floor((y - x) / 7) : u === 'ay' ? ay(x, y) : u === 'yil' ? Math.floor(ay(x, y) / 12) : null; }
+    if (op === 'parca' && !['yilp', 'ayp', 'gunp', 'hg'].includes(u)) return 'Parça için yıl/ay/gün/haftanın günü seçin.';
+    if (op === 'fark' && !['gun', 'hafta', 'ay', 'yil'].includes(u)) return 'Fark için gün/hafta/ay/yıl seçin.';
+    APP.addVar({ name: nm, label: op === 'fark' ? `${DS.title(B.v)} − ${DS.title(A.v)} (${u})` : `${DS.title(A.v)} (${u})`, type: 'numeric', decimals: 0, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col); logCmd(`* ${nm} tarih sihirbazıyla oluşturuldu.`);
+  }, 'Oluştur', true);
+}
+function dlgZamanSerisi() {
+  const s = dialog('Zaman serisi oluştur (gecikme / öncül / fark)', `<div class="help">Vaka sırası zaman sırası kabul edilir. İlk/son k vaka eksik kalır.</div>
+    <div class="row2"><label class="f">Değişken<select id="zv">${S.ds.vars.filter(v => v.type === 'numeric').map(v => `<option>${esc(v.name)}</option>`).join('')}</select></label><label class="f">İşlev<select id="zf"><option value="lag">Gecikme (LAG)</option><option value="lead">Öncül (LEAD)</option><option value="dif">Fark (DIFF)</option><option value="sdif">Mevsimsel fark (SDIFF)</option><option value="csum">Birikimli toplam (CSUM)</option></select></label></div>
+    <div class="row2"><label class="f">Sıra / dönem (k)<input type="text" id="zk" value="1"></label><label class="f">Yeni değişken adı<input type="text" id="zn" placeholder="boş = otomatik"></label></div>`, s => {
+    const V = DS.get($('#zv', s).value), f = $('#zf', s).value, k = Math.max(1, parseInt($('#zk', s).value) || 1), nm = $('#zn', s).value.trim() || uniqueName(V.v.name + '_' + f + k); if (DS.get(nm)) return 'Bu adda bir değişken var.';
+    const c = V.col.map(x => typeof x === 'number' && !DS.isMiss(V.v, x) ? x : null), N = c.length, col = new Array(N).fill(null); let acc = 0;
+    for (let r = 0; r < N; r++) { if (f === 'lag') col[r] = r >= k ? c[r - k] : null; else if (f === 'lead') col[r] = r + k < N ? c[r + k] : null; else if (f === 'dif' || f === 'sdif') col[r] = r >= k && c[r] !== null && c[r - k] !== null ? +(c[r] - c[r - k]).toFixed(10) : null; else { if (c[r] !== null) acc += c[r]; col[r] = c[r] === null ? null : acc; } }
+    APP.addVar({ name: nm, label: `${f.toUpperCase()}(${V.v.name}, ${k})`, type: 'numeric', decimals: V.v.decimals, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col); logCmd(`* CREATE ${nm} = ${f.toUpperCase()}(${V.v.name}, ${k}).`);
+  }, 'Oluştur');
+}
+function dlgYinelenen() {
+  const s = dialog('Yinelenen vakaları bul', `<div class="help">Seçilen anahtar değişkenlerde aynı değerlere sahip vakalar yinelenen sayılır. Her grubun birincil vakası 1, diğerleri 0 olarak işaretlenir.</div>
+    <div class="fl" style="font-size:.78rem;font-weight:700;color:var(--mute)">Eşleşme anahtarı</div>${varChecklist(() => true)}
+    <div class="row2"><label class="f">Birincil vaka<select id="yb"><option value="son">Her grubun son vakası</option><option value="ilk">Her grubun ilk vakası</option></select></label><label class="chk" style="align-self:end"><input type="checkbox" id="yf">Yinelenenleri süz (yalnız birincil vakalar)</label></div>`, s => {
+    const keys = checked(s); if (!keys.length) return 'En az bir anahtar değişken seçin.'; const its = keys.map(DS.get), N = DS.N(), grp = new Map();
+    for (let r = 0; r < N; r++) { const k = JSON.stringify(its.map(it => it.col[r] ?? null)); if (!grp.has(k)) grp.set(k, []); grp.get(k).push(r); }
+    const bir = new Array(N).fill(0), say = new Array(N).fill(1), son = $('#yb', s).value === 'son'; let dup = 0;
+    grp.forEach(rs => { bir[son ? rs[rs.length - 1] : rs[0]] = 1; rs.forEach((r, i) => say[r] = i + 1); dup += rs.length - 1; });
+    APP.addVar({ name: uniqueName('BIRINCIL'), label: 'Birincil vaka göstergesi', type: 'numeric', decimals: 0, measure: 'nominal', valueLabels: { 0: 'Yinelenen', 1: 'Birincil' }, missing: { values: [], range: null } }, bir);
+    APP.addVar({ name: uniqueName('YINELEME_SIRA'), label: 'Eşleşen vakalar içindeki sıra', type: 'numeric', decimals: 0, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, say);
+    if ($('#yf', s).checked) S.ds.filter = { type: 'mask', mask: bir.map(Boolean), expr: 'birincil vakalar' }; logCmd(`* Yinelenen vakalar (${keys.join(' ')}): ${dup} yineleme.`); APP.toast(`${dup} yinelenen vaka bulundu; ${grp.size} benzersiz grup.`, 4000);
+  }, 'Bul', true);
+}
+function dlgRastgele() {
+  const s = dialog('Rastgele vaka örneklemi seç', `<div class="help">Seçilmeyen vakalar süzülür (silinmez); Veri → Vakaları seç ile geri açılır. Tohum sabit olduğundan aynı seçim tekrar üretilebilir.</div>
+    <label class="chk"><input type="radio" name="rt" value="yuzde" checked>Yaklaşık yüzde: <input type="text" id="ry" value="50" style="width:70px"> %</label>
+    <label class="chk"><input type="radio" name="rt" value="tam">Tam olarak <input type="text" id="rn" value="100" style="width:70px"> vaka, ilk <input type="text" id="rf" value="${DS.N()}" style="width:80px"> vakadan</label>
+    <label class="f">Rastgele tohum<input type="text" id="rs" value="2000000"></label>`, s => {
+    const N = DS.N(), r = ST.rng(parseInt($('#rs', s).value) || 2000000), mask = new Array(N).fill(false), tip = $('input[name=rt]:checked', s).value;
+    if (tip === 'yuzde') { const p = Math.max(0, Math.min(100, parseFloat($('#ry', s).value) || 0)) / 100; for (let i = 0; i < N; i++) mask[i] = r() < p; }
+    else { const F = Math.min(N, parseInt($('#rf', s).value) || N), n = Math.min(F, parseInt($('#rn', s).value) || 0), idx = [...Array(F).keys()]; for (let i = F - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } idx.slice(0, n).forEach(i => mask[i] = true); }
+    S.ds.filter = { type: 'mask', mask, expr: 'rastgele örneklem' }; logCmd(`* Rastgele örneklem: ${mask.filter(Boolean).length}/${N} vaka.`); APP.toast(`${mask.filter(Boolean).length} vaka seçildi.`);
+  }, 'Seç');
+}
+function dlgKumeler() {
+  const sets = S.ds.sets || {}, ad = Object.keys(sets);
+  const s = dialog('Değişken kümeleri', `<div class="help">Küme etkinken analiz çekmecesindeki değişken listesi ve Değişkenler görünümü yalnız kümedeki değişkenleri gösterir. Büyük veri setlerinde (yüzlerce madde) işinizi kolaylaştırır.</div>
+    <div class="row2"><label class="f">Küme adı<input type="text" id="ka" placeholder="ör. memnuniyet_olcegi"></label><label class="f">Etkin küme<select id="ke"><option value="">Tüm değişkenler</option>${ad.map(a => `<option ${S.ds.useSet === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>
+    <div class="fl" style="font-size:.78rem;font-weight:700;color:var(--mute)">Kümeye girecek değişkenler (ad yazıp seçin; boş bırakırsanız yalnız etkin küme değişir)</div>${varChecklist(() => true)}
+    ${ad.length ? `<div class="help">Tanımlı kümeler: ${ad.map(a => `<b>${esc(a)}</b> (${sets[a].length})`).join(', ')}</div>` : ''}`, s => {
+    const n = $('#ka', s).value.trim(), ch = checked(s); S.ds.sets = S.ds.sets || {};
+    if (n) { if (!ch.length) { delete S.ds.sets[n]; if (S.ds.useSet === n) S.ds.useSet = null; } else S.ds.sets[n] = ch; }
+    const e = $('#ke', s).value; S.ds.useSet = n && ch.length ? n : e || null; changed(); APP.toast(S.ds.useSet ? `"${esc(S.ds.useSet)}" kümesi etkin.` : 'Tüm değişkenler gösteriliyor.');
+  }, 'Kaydet', true);
+}
+
+/* Ctrl+Z / Ctrl+Y: metin kutusu dışında veri işlemini geri al / yinele */
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || !S.ds) return; const t = e.target, yazi = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); if (yazi) return;
+  const k = e.key.toLowerCase(); if (k === 'z' && !e.shiftKey) { e.preventDefault(); GERI.geri(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); GERI.yinele(); }
+});
+
 /* ===== Acadex Stat — uygulama ===== */
-const VERSION = 'Acadex Stat 1.5 · Faz 6';
+const VERSION = 'Acadex Stat 1.6 · Faz 7';
 let S = { ds: null, outputs: [], view: 'data', labels: false, active: null, pick: new Set(), cur: { r: 0, c: 0 } };
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3862,7 +4724,7 @@ APP.toast = (msg, ms = 2600) => { $$('.toast').forEach(x => x.remove()); const t
 let saveT;
 function persist() {
   clearTimeout(saveT); saveT = setTimeout(() => {
-    try { localStorage.setItem('acadexStat.v1', JSON.stringify({ ds: S.ds, outputs: S.outputs.map(o => ({ id: o.id, aid: o.aid, sp: o.sp, ts: o.ts, ai: o.ai, ctx: o.ctx })), labels: S.labels })); }
+    try { localStorage.setItem('acadexStat.v1', JSON.stringify({ ds: S.ds, outputs: S.outputs.map(o => ({ id: o.id, aid: o.aid, sp: o.sp, ts: o.ts, ai: o.ai, ctx: o.ctx, dz: o.dz })), labels: S.labels })); }
     catch { if (!persist.warned) { APP.toast('Veri tarayıcı belleğine sığmadı; çalışmanızı "Dosya → Projeyi kaydet" ile indirin.', 5000); persist.warned = true; } }
   }, 700);
 }
@@ -3873,11 +4735,11 @@ function setDataset(ds, name) {
   ds.name = name || ds.name || 'veri';
   ds.vars.forEach((v, i) => { v.measure = IO.guessMeasure(v, ds.cols[i]); v.missing = v.missing || { values: [], range: null }; v.valueLabels = v.valueLabels || {}; v.decimals = v.decimals ?? 2; });
   S.ds = ds; S.outputs = []; S.cur = { r: 0, c: 0 }; S.view = 'data'; closeDrawer();
-  changed(true); renderAll();
+  changed(true); GERI.basla(); renderAll();
   APP.toast(`${ds.name}: ${DS.n()} vaka, ${ds.vars.length} değişken yüklendi.`);
 }
 APP.addVar = (v, col) => { if (col && DS.active && !DS._bypass && col.length === DS.active.length) { const full = new Array(DS.N()).fill(null); DS.active.forEach((r, k) => { if (col[k] !== null && col[k] !== undefined) full[r] = col[k]; }); col = full; } S.ds.vars.push(v); S.ds.cols.push(col || new Array(DS.N()).fill(null)); DS._cache.clear(); changed(); };
-function changed(skipRun) { refreshActive(); if (!skipRun) rerunAll(); persist(); renderSub(); }
+function changed(skipRun) { refreshActive(); if (!skipRun) rerunAll(); GERI.kaydet(); persist(); renderSub(); }
 
 /* ---------- dosya açma ---------- */
 function openFilePicker(accept = '.sav,.csv,.txt,.tsv,.xlsx,.xls') { const i = h(`<input type="file" accept="${accept}">`); i.onchange = () => i.files[0] && loadFile(i.files[0]); i.click(); }
@@ -3905,7 +4767,7 @@ function exportCSV() {
   for (let r = 0; r < DS.N(); r++) lines.push(ds.cols.map(c => c[r] === null || c[r] === undefined ? '' : q(String(c[r]))).join(','));
   download(ds.name.replace(/\.[^.]+$/, '') + '.csv', '﻿' + lines.join('\n'), 'text/csv');
 }
-function saveProject() { download((S.ds.name || 'proje').replace(/\.[^.]+$/, '') + '.acadex', JSON.stringify({ app: VERSION, ds: S.ds, outputs: S.outputs.map(o => ({ id: o.id, aid: o.aid, sp: o.sp, ts: o.ts, ai: o.ai, ctx: o.ctx })) }), 'application/json'); }
+function saveProject() { download((S.ds.name || 'proje').replace(/\.[^.]+$/, '') + '.acadex', JSON.stringify({ app: VERSION, ds: S.ds, outputs: S.outputs.map(o => ({ id: o.id, aid: o.aid, sp: o.sp, ts: o.ts, ai: o.ai, ctx: o.ctx, dz: o.dz })) }), 'application/json'); }
 
 /* ---------- örnek veri ---------- */
 function sampleData() {
@@ -3938,24 +4800,25 @@ function blankData() { const vars = [1, 2, 3].map(i => ({ name: 'VAR' + i, label
 /* ---------- menüler ---------- */
 const MENUS = {
   Dosya: [['Veri dosyası aç… (.sav, .xlsx, .csv)', () => openFilePicker(), 'Ctrl+O'], ['Örnek veri setini yükle', sampleData], ['Yeni boş veri', blankData], '-', ['Projeyi kaydet (.acadex)', () => needDS() && saveProject()], ['Proje aç…', () => openFilePicker('.acadex,.json')], '-', ['Veriyi SPSS (.sav) olarak kaydet', () => needDS() && saveSav()], ['Veriyi CSV olarak indir', () => needDS() && exportCSV()], '-', ['Çıktıyı Word\'e aktar (.docx)', () => needDS() && exportDocx()], ['Çıktıyı Excel\'e aktar (.xlsx)', () => needDS() && exportXlsx()], ['Çıktıyı yazdır / PDF', () => { S.view = 'output'; renderAll(); setTimeout(print, 200); }], '-', ['Komut penceresi (syntax)', () => needDS() && syntaxWindow(), 'Ctrl+J'], ['Yapay zekâ asistanı ayarları', aiSettings]],
-  Veri: [['Değişken ekle', () => needDS() && addVariable()], ['Vaka (satır) ekle', () => needDS() && addRows(1)], '-', ['Vakaları seç / filtrele', () => needDS() && dlgSelect()], ['Dosyayı böl (split file)', () => needDS() && dlgSplit()], ['Vakaları ağırlıklandır', () => needDS() && dlgWeight()], ['Vakaları sırala', () => needDS() && dlgSort()], '-', ['Dosya birleştir: vaka ekle', () => needDS() && mergeCases()], ['Dosya birleştir: değişken ekle (anahtarla)', () => needDS() && mergeVars()], ['Toplulaştır (aggregate)', () => needDS() && dlgAggregate()], ['Yeniden yapılandır (geniş ↔ uzun)', () => needDS() && dlgRestructure()], '-', ['Veri kalite kontrolü', () => openAnalysis('quality')]],
-  'Dönüştür': [['Değişken hesapla (formül)', () => needDS() && dlgCompute()], ['Ölçek puanı hesapla', () => needDS() && dlgScale()], ['Ters kodla (Likert)', () => needDS() && dlgReverse()], '-', ['Aynı değişkene yeniden kodla', () => needDS() && dlgRecode(true)], ['Farklı değişkene yeniden kodla', () => needDS() && dlgRecode()], ['Otomatik yeniden kodla', () => needDS() && dlgAutorecode()], ['Görsel gruplama (binning)', () => needDS() && dlgBin()], '-', ['Vakalar içinde değerleri say', () => needDS() && dlgCount()], ['Vaka sıralama (rank)', () => needDS() && dlgRank()], ['Eksik değerleri değiştir', () => needDS() && dlgReplace()]],
+  'Düzenle': [['Geri al', () => GERI.geri(), 'Ctrl+Z'], ['Yinele', () => GERI.yinele(), 'Ctrl+Y'], '-', ['Değişken kümeleri…', () => needDS() && dlgKumeler()], ['Gizlenen çıktı parçalarını göster', () => { S.outputs.forEach(o => o.dz && Object.values(o.dz).forEach(d => delete d.gizli)); persist(); if (S.view === 'output') renderAll(); }], '-', ['Koyu / açık tema', () => toggleTheme()]],
+  Veri: [['Değişken ekle', () => needDS() && addVariable()], ['Vaka (satır) ekle', () => needDS() && addRows(1)], '-', ['Vakaları seç / filtrele', () => needDS() && dlgSelect()], ['Dosyayı böl (split file)', () => needDS() && dlgSplit()], ['Vakaları ağırlıklandır', () => needDS() && dlgWeight()], ['Vakaları sırala', () => needDS() && dlgSort()], ['Rastgele vaka örneklemi seç', () => needDS() && dlgRastgele()], ['Yinelenen vakaları bul', () => needDS() && dlgYinelenen()], '-', ['Dosya birleştir: vaka ekle', () => needDS() && mergeCases()], ['Dosya birleştir: değişken ekle (anahtarla)', () => needDS() && mergeVars()], ['Toplulaştır (aggregate)', () => needDS() && dlgAggregate()], ['Yeniden yapılandır (geniş ↔ uzun)', () => needDS() && dlgRestructure()], '-', ['Değişken kümeleri', () => needDS() && dlgKumeler()], ['Veri kalite kontrolü', () => openAnalysis('quality')]],
+  'Dönüştür': [['Değişken hesapla (formül)', () => needDS() && dlgCompute()], ['Ölçek puanı hesapla', () => needDS() && dlgScale()], ['Ters kodla (Likert)', () => needDS() && dlgReverse()], '-', ['Aynı değişkene yeniden kodla', () => needDS() && dlgRecode(true)], ['Farklı değişkene yeniden kodla', () => needDS() && dlgRecode()], ['Otomatik yeniden kodla', () => needDS() && dlgAutorecode()], ['Görsel gruplama (binning)', () => needDS() && dlgBin()], '-', ['Vakalar içinde değerleri say', () => needDS() && dlgCount()], ['Vaka sıralama (rank)', () => needDS() && dlgRank()], ['Eksik değerleri değiştir', () => needDS() && dlgReplace()], '-', ['Tarih ve saat sihirbazı', () => needDS() && dlgTarih()], ['Zaman serisi oluştur (gecikme / fark)', () => needDS() && dlgZamanSerisi()]],
   Analiz: [['✦ Test seçici (hangi analizi yapmalıyım?)', () => needDS() && wizard()], '#Betimsel İstatistikler', ['Frekanslar', () => openAnalysis('freq')], ['Betimsel İstatistikler', () => openAnalysis('desc')], ['Keşfet (Normallik)', () => openAnalysis('explore')], ['Çapraz Tablolar (Ki-Kare)', () => openAnalysis('crosstab')],
     '#Ortalamaları Karşılaştır', ['Ortalamalar', () => openAnalysis('means')], ['Tek örneklem t-testi', () => openAnalysis('t1')], ['Bağımsız örneklem t-testi', () => openAnalysis('tind')], ['Eşleştirilmiş örneklem t-testi', () => openAnalysis('tpair')], ['Tek yönlü ANOVA', () => openAnalysis('anova')],
     '#Korelasyon', ['İki değişkenli korelasyon', () => openAnalysis('corr')], ['Kısmi korelasyon', () => openAnalysis('pcorr')],
-    '#Parametrik Olmayan Testler', ['Mann-Whitney U (2 bağımsız grup)', () => openAnalysis('mw')], ['Wilcoxon (2 ilişkili ölçüm)', () => openAnalysis('wil')], ['Kruskal-Wallis H (k bağımsız grup)', () => openAnalysis('kw')], ['Friedman (k ilişkili ölçüm)', () => openAnalysis('fried')], ['Ki-kare uyum iyiliği', () => openAnalysis('gof')], ['Binom testi', () => openAnalysis('binom')], ['Tek örneklem Kolmogorov-Smirnov', () => openAnalysis('ks1')], ['McNemar', () => openAnalysis('mcn')], ['Cochran Q', () => openAnalysis('cochq')],
-    '#Genel Doğrusal Model', ['Faktöriyel ANOVA / ANCOVA', () => openAnalysis('glmuni')], ['Çok değişkenli (MANOVA)', () => openAnalysis('manova')], ['Tekrarlı ölçümler / karma desen', () => openAnalysis('rmanova')],
+    '#Parametrik Olmayan Testler', ['Mann-Whitney U (2 bağımsız grup)', () => openAnalysis('mw')], ['Wilcoxon (2 ilişkili ölçüm)', () => openAnalysis('wil')], ['Kruskal-Wallis H (k bağımsız grup)', () => openAnalysis('kw')], ['Friedman (k ilişkili ölçüm)', () => openAnalysis('fried')], ['Ki-kare uyum iyiliği', () => openAnalysis('gof')], ['Binom testi', () => openAnalysis('binom')], ['Tek örneklem Kolmogorov-Smirnov', () => openAnalysis('ks1')], ['McNemar', () => openAnalysis('mcn')], ['Cochran Q', () => openAnalysis('cochq')], ['Medyan testi (k bağımsız grup)', () => openAnalysis('medtest')], ['Jonckheere-Terpstra (sıralı gruplar)', () => openAnalysis('jt')], ['İki örneklem Kolmogorov-Smirnov', () => openAnalysis('ks2')], ['Moses uç tepki testi', () => openAnalysis('moses')], ['İşaret testi (2 ilişkili ölçüm)', () => openAnalysis('sign')],
+    '#Genel Doğrusal Model', ['Faktöriyel ANOVA / ANCOVA', () => openAnalysis('glmuni')], ['Çok değişkenli (MANOVA)', () => openAnalysis('manova')], ['Tekrarlı ölçümler / karma desen', () => openAnalysis('rmanova')], ['İki iç-denek faktörlü tekrarlı ölçümler', () => openAnalysis('rm2')],
     '#Regresyon', ['Doğrusal regresyon', () => openAnalysis('linreg')], ['İkili lojistik regresyon', () => openAnalysis('logit')], ['Multinomial lojistik regresyon', () => openAnalysis('mnlogit')], ['Sıralı lojistik regresyon', () => openAnalysis('ordreg')], ['Eğri tahmini', () => openAnalysis('curve')], ['Doğrusal olmayan regresyon', () => openAnalysis('nlr')], ['Ağırlık tahmini (WLS)', () => openAnalysis('wls')], ['İki aşamalı EKK (2SLS)', () => openAnalysis('tsls')],
-    '#Ölçek ve Boyut İndirgeme', ['Güvenirlik analizi (Cronbach α)', () => openAnalysis('reliab')], ['Faktör analizi (AFA / TBA)', () => openAnalysis('efa')],
+    '#Ölçek ve Boyut İndirgeme', ['Güvenirlik analizi (Cronbach α)', () => openAnalysis('reliab')], ['Faktör analizi (AFA / TBA)', () => openAnalysis('efa')], ['Sınıf içi korelasyon (ICC)', () => openAnalysis('icc')],
     '#Aracı / Düzenleyici (PROCESS)', ['Aracı değişken analizi (Model 4)', () => openAnalysis('proc4')], ['Düzenleyici değişken analizi (Model 1)', () => openAnalysis('proc1')],
-    '#Sınıflama', ['K-ortalamalar kümeleme', () => openAnalysis('kmeans')], ['Hiyerarşik kümeleme', () => openAnalysis('hclust')], ['Diskriminant analizi', () => openAnalysis('discrim')],
+    '#Sınıflama', ['K-ortalamalar kümeleme', () => openAnalysis('kmeans')], ['Hiyerarşik kümeleme', () => openAnalysis('hclust')], ['Diskriminant analizi', () => openAnalysis('discrim')], ['ROC eğrisi', () => openAnalysis('roc')],
     ['Otomatik küme sayısı (iki aşamalı benzeri)', () => openAnalysis('autoclus')], ['Karar ağacı (CRT)', () => openAnalysis('tree')], ['En yakın komşu (KNN)', () => openAnalysis('knn')], ['Yapay sinir ağı (MLP)', () => openAnalysis('mlp')],
     '#Genelleştirilmiş ve Karma Modeller', ['Genelleştirilmiş doğrusal model (Poisson, Gamma…)', () => openAnalysis('genlin')], ['Karma doğrusal model (çok düzeyli)', () => openAnalysis('mixed')],
-    '#Sağkalım', ['Kaplan-Meier', () => openAnalysis('km')], ['Cox regresyonu', () => openAnalysis('cox')],
-    '#Tahminleme (Zaman Serisi)', ['Otokorelasyonlar (ACF / PACF)', () => openAnalysis('tsacf')], ['Üstel düzeltme', () => openAnalysis('expsm')], ['ARIMA', () => openAnalysis('arima')],
+    '#Sağkalım', ['Kaplan-Meier', () => openAnalysis('km')], ['Cox regresyonu', () => openAnalysis('cox')], ['Yaşam tabloları', () => openAnalysis('lifetab')],
+    '#Tahminleme (Zaman Serisi)', ['Otokorelasyonlar (ACF / PACF)', () => openAnalysis('tsacf')], ['Üstel düzeltme', () => openAnalysis('expsm')], ['ARIMA', () => openAnalysis('arima')], ['Mevsimsel ayrıştırma', () => openAnalysis('seasdec')],
     '#Eksik Değerler', ['Eksik değer analizi (Little MCAR)', () => openAnalysis('mva')], ['Çoklu atama (MICE)', () => openAnalysis('mi')],
     '#Ölçekleme ve Tablolar', ['Uyum analizi', () => openAnalysis('corresp')], ['Çok boyutlu ölçekleme', () => openAnalysis('mds')], ['Uzaklıklar', () => openAnalysis('dist')], ['Özel tablolar', () => openAnalysis('ctables')], ['Çoklu yanıt analizi', () => openAnalysis('mrset')], ['TURF analizi', () => openAnalysis('turf')],
-    '#Diğer', ['Runs (akış) testi', () => openAnalysis('runs')], ['Oran istatistikleri', () => openAnalysis('ratio')], ['Güç analizi (örneklem büyüklüğü)', () => openAnalysis('power')]],
+    '#Diğer', ['Runs (akış) testi', () => openAnalysis('runs')], ['Oran istatistikleri', () => openAnalysis('ratio')], ['Bootstrap (yeniden örnekleme)', () => openAnalysis('boot')], ['Güç analizi (örneklem büyüklüğü)', () => openAnalysis('power')]],
   Grafikler: [['Histogram', () => openAnalysis('c_hist')], ['Çubuk grafik', () => openAnalysis('c_bar')], ['Kutu grafiği', () => openAnalysis('c_box')], ['Saçılım grafiği', () => openAnalysis('c_scatter')], ['Pasta grafik', () => openAnalysis('c_pie')], '-', ['Çizgi grafik', () => openAnalysis('c_line')], ['Hata çubuğu grafiği', () => openAnalysis('c_err')], ['Yığılmış çubuk (%)', () => openAnalysis('c_stack')], ['Saçılım matrisi', () => openAnalysis('c_spm')]]
 };
 function needDS() { if (!S.ds) { APP.toast('Önce bir veri dosyası açın veya örnek veriyi yükleyin.'); return false; } return true; }
@@ -4001,6 +4864,7 @@ function renderWelcome(v) {
     <div class="drop" id="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--acc)"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b>Dosyayı buraya sürükle</b><span>.sav · .xlsx · .csv · .acadex</span></div>
     <div class="wacts"><button class="btn pri" id="wOpen">Dosya seç</button><button class="btn" id="wSample">Örnek anket verisiyle dene</button><button class="btn" id="wBlank">Boş veri</button></div>
     <div class="feat"><div><b>Gizlilik</b>Hesaplamalar cihazında yapılır; sağlık ve anket verileri için güvenli.</div><div><b>APA 7 yorumu</b>Her analizin altında rapora hazır Türkçe cümle.</div><div><b>Canlı sonuç</b>Değişkeni değiştir, tablo anında güncellensin.</div></div>
+    <p class="marka">SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Stat bu kuruluşlarla bağlantılı değildir; .sav dosyalarını açabilmesi ve SPSS söz dizimini çevirebilmesi yalnızca birlikte çalışabilirlik içindir.</p>
   </div></div>`));
   $('#wOpen').onclick = () => openFilePicker(); $('#wSample').onclick = sampleData; $('#wBlank').onclick = blankData;
   const d = $('#drop'); d.onclick = () => openFilePicker();
@@ -4024,7 +4888,7 @@ function renderGrid(v) {
       html += `<div class="g-row ${act && !act.has(r) ? 'off' : ''}" style="top:${r * RH}px"><div class="g-c rn" ${act && !act.has(r) ? 'title="Filtre dışında"' : ''}>${r + 1}</div>`;
       ds.vars.forEach((vv, c) => {
         const x = ds.cols[c][r]; const sys = x === null || x === undefined, um = !sys && DS.isUserMiss(vv, x);
-        const txt = sys ? (vv.type === 'numeric' ? '·' : '') : (S.labels ? DS.lab(vv, x) : (vv.type === 'numeric' ? fmtN(x, vv.decimals) : x));
+        const txt = sys ? (vv.type === 'numeric' ? '·' : '') : vv.fmt === 'tarih' && !(S.labels && vv.valueLabels[String(x)] !== undefined) ? EK.tarihYaz(x) : (S.labels ? DS.lab(vv, x) : (vv.type === 'numeric' ? fmtN(x, vv.decimals) : x));
         html += `<div class="g-c ${vv.type === 'numeric' && !(S.labels && vv.valueLabels[String(x)] !== undefined) ? 'num' : ''} ${sys ? 'miss' : ''} ${um ? 'umiss' : ''} ${S.cur.r === r && S.cur.c === c ? 'cur' : ''}" data-r="${r}" data-c="${c}">${esc(txt)}</div>`;
       });
       html += '</div>';
@@ -4049,7 +4913,7 @@ function renderGrid(v) {
 }
 function editCell(g, r, c, initial) {
   const el = $(`.g-c[data-r="${r}"][data-c="${c}"]`, g); if (!el) return; const vv = S.ds.vars[c], x = S.ds.cols[c][r];
-  const inp = h(`<input class="g-edit">`); inp.value = initial ?? (x === null || x === undefined ? '' : String(x));
+  const inp = h(`<input class="g-edit">`); inp.value = initial ?? (x === null || x === undefined ? '' : vv.fmt === 'tarih' ? EK.tarihYaz(x) : String(x));
   const rect = el.getBoundingClientRect(), gr = g.getBoundingClientRect();
   Object.assign(inp.style, { left: rect.left - gr.left + g.scrollLeft + 'px', top: rect.top - gr.top + g.scrollTop + 'px', width: rect.width + 'px', height: rect.height + 'px' });
   g.appendChild(inp); inp.focus(); if (initial === undefined) inp.select();
@@ -4063,6 +4927,7 @@ function setCell(r, c, raw, fromText) {
   if (fromText) {
     const s = String(raw).trim();
     if (s === '') val = null;
+    else if (vv.fmt === 'tarih') { const t = EK.tarihOku(s); if (t === null) { APP.toast(`"${esc(vv.name)}" bir tarih değişkeni; gg.aa.yyyy biçiminde girin.`); return false; } val = t; }
     else if (vv.type === 'numeric') { const num = Number(s.replace(',', '.')); if (!isFinite(num)) { APP.toast(`"${esc(vv.name)}" sayısal bir değişken; sayı girin.`); return false; } val = num; }
     else val = s;
   }
@@ -4078,10 +4943,11 @@ function renderVars(v) {
   v.appendChild(w);
   const tb = $('tbody', w);
   ds.vars.forEach((vv, i) => {
+    if (ds.useSet && ds.sets && ds.sets[ds.useSet] && !ds.sets[ds.useSet].includes(vv.name)) return;
     const vl = Object.entries(vv.valueLabels || {}), ms = missText(vv);
     const tr = h(`<tr><td class="rn">${i + 1}</td>
       <td><input value="${esc(vv.name)}" data-k="name"></td>
-      <td><select data-k="type"><option value="numeric" ${vv.type === 'numeric' ? 'selected' : ''}>Sayısal</option><option value="string" ${vv.type === 'string' ? 'selected' : ''}>Metin</option></select></td>
+      <td><select data-k="type"><option value="numeric" ${vv.type === 'numeric' && vv.fmt !== 'tarih' ? 'selected' : ''}>Sayısal</option><option value="tarih" ${vv.fmt === 'tarih' ? 'selected' : ''}>Tarih</option><option value="string" ${vv.type === 'string' ? 'selected' : ''}>Metin</option></select></td>
       <td><input type="number" min="0" max="8" value="${vv.decimals ?? 0}" data-k="decimals" ${vv.type === 'string' ? 'disabled' : ''}></td>
       <td><input value="${esc(vv.label || '')}" data-k="label" placeholder="Açıklama ekle…"></td>
       <td><button class="pill-btn" data-a="vl">${vl.length ? esc(vl.slice(0, 3).map(([k, l]) => `${k}=${l}`).join(', ')) + (vl.length > 3 ? ' …' : '') : 'Yok — ekle'}</button></td>
@@ -4104,6 +4970,8 @@ function updateVar(i, k, val, inp) {
     if (S.ds.vars.some((x, j) => j !== i && x.name.toLowerCase() === val.toLowerCase())) { APP.toast('Bu adda bir değişken zaten var.'); inp.value = v.name; return; }
     const old = v.name; v.name = val; S.outputs.forEach(o => Object.keys(o.sp.f).forEach(f => o.sp.f[f] = o.sp.f[f].map(x => x === old ? val : x)));
   } else if (k === 'type') {
+    if (val === 'tarih') { const { nc, bos } = EK.tarihCevir(i); if (bos && !confirm(`${bos} hücre tarih olarak okunamıyor ve boş (eksik) olacak. Devam edilsin mi?`)) { inp.value = v.type; return; } S.ds.cols[i] = nc; v.type = 'numeric'; v.fmt = 'tarih'; v.decimals = 0; v.measure = 'scale'; changed(); return renderAll(); }
+    delete v.fmt;
     if (val === 'string') { for (let r = 0; r < col.length; r++) if (col[r] !== null) col[r] = String(col[r]); v.type = 'string'; if (v.measure === 'scale') v.measure = 'nominal'; }
     else { let lost = 0; const nc = col.map(x => { if (x === null) return null; const n = Number(String(x).replace(',', '.')); if (!isFinite(n) || String(x).trim() === '') { lost++; return null; } return n; });
       if (lost && !confirm(`${lost} hücre sayıya çevrilemiyor ve boş (eksik) olacak. Devam edilsin mi?`)) { inp.value = 'string'; return; }
@@ -4260,7 +5128,7 @@ function runOut(o) {
     if (!sv) o.blocks = def.run(o.sp);
     else { const base = DS.active || [...Array(DS.N()).keys()], si = DS.idx(sv), v = S.ds.vars[si], col = S.ds.cols[si]; const keys = [...new Set(base.map(r => col[r]).filter(x => !DS.isMiss(v, x)))].sort((p, q) => typeof p === 'number' ? p - q : String(p).localeCompare(String(q), 'tr'));
       o.blocks = []; try { keys.forEach(k => { DS.setActive(base.filter(r => col[r] === k)); o.blocks.push({ t: 'split', text: `${DS.title(v)} = ${DS.lab(v, k)}  (n = ${DS.active.length})` }, ...def.run(o.sp)); }); } finally { refreshActive(); } }
-  } catch (e) { console.error(e); o.blocks = [{ t: 'note', bad: true, text: 'Analiz çalıştırılırken hata oluştu: ' + esc(e.message) }]; }
+  } catch (e) { console.error(e); o.blocks = [{ t: 'note', bad: true, text: /Cannot read properties of (null|undefined)|is not iterable|NaN/.test(e.message) ? 'Model bu değişkenlerle kestirilemedi (tekil matris ya da yakınsamama). Aynı değişkenin iki alanda olup olmadığını, sabit ya da çok az farklı değer içeren değişken seçilip seçilmediğini ve vaka sayısının yeterli olduğunu kontrol edin.' : 'Analiz çalıştırılırken hata oluştu: ' + esc(e.message) }]; }
   if (saved) { Object.assign(S.ds, saved); refreshActive(); if (o.blocks && (o.ctx.filter || o.ctx.split || o.ctx.weight)) o.blocks.unshift({ t: 'hint', text: `Bu çıktı komut dosyasındaki koşullarla üretildi:${o.ctx.filter ? ' filtre <b>' + esc(o.ctx.filter.expr || 'örneklem') + '</b>' : ''}${o.ctx.split ? ' · bölme <b>' + esc(o.ctx.split) + '</b>' : ''}${o.ctx.weight ? ' · ağırlık <b>' + esc(o.ctx.weight) + '</b>' : ''}.` }); }
   if (o.ai) o.blocks.push({ t: 'ai', text: o.ai });
 }
@@ -4282,7 +5150,7 @@ function blockHTML(b, k) {
 function cardHTML(o) {
   const def = AN[o.aid]; const n = DS.n();
   return `<div class="card-h"><span class="tag">${esc(def.group)}</span><h3>${esc(def.title)}</h3><div class="acts"><button data-a="edit">⚙ <span class="t">Ayarlar</span></button><button data-a="cmd" title="Bu analizin komutunu göster">⌘ <span class="t">Komut</span></button><button data-a="ai" title="Yapay zekâ ile sade dilde açıkla">✦ <span class="t">Açıkla</span></button><button data-a="copy">⧉ <span class="t">Word'e kopyala</span></button><button data-a="dup">＋ <span class="t">Kopya</span></button><button data-a="del">✕</button></div></div>
-    <div class="card-b">${(o.blocks || []).map(blockHTML).join('')}</div><div class="card-f">${VERSION} · ${esc(S.ds.name)} · N = ${n}${S.ds.filter ? ' (filtreli)' : ''}${S.ds.weight ? ' (ağırlıklı: ' + esc(S.ds.weight) + ')' : ''} · ${new Date(o.ts).toLocaleString('tr-TR')}</div>`;
+    <div class="card-b">${(o.blocks || []).map((b0, k) => { const b = EK.duzen(o, b0, k); if (b.gizli) return ''; const ar = b.t === 'table' ? EK.tabloAraclari(o, b0, k) : b.t === 'chart' ? EK.grafikAraclari(k) : ''; return ar ? `<div class="blk-wrap" data-blk="${k}"${b.boy ? ` style="max-width:${b.boy}%"` : ''}>${ar}${blockHTML(b, k)}</div>` : blockHTML(b, k); }).join('')}</div><div class="card-f">${VERSION} · ${esc(S.ds.name)} · N = ${n}${S.ds.filter ? ' (filtreli)' : ''}${S.ds.weight ? ' (ağırlıklı: ' + esc(S.ds.weight) + ')' : ''} · ${new Date(o.ts).toLocaleString('tr-TR')}</div>`;
 }
 function paintCard(o) {
   const el = $(`.card[data-id="${o.id}"]`); if (!el) return; el.innerHTML = cardHTML(o); el.classList.toggle('active', S.active === o.id);
@@ -4293,12 +5161,13 @@ function paintCard(o) {
   $('[data-a=dup]', el).onclick = e => { e.stopPropagation(); const c = { id: 'o' + Date.now(), aid: o.aid, sp: JSON.parse(JSON.stringify(o.sp)), ts: Date.now() }; runOut(c); S.outputs.splice(S.outputs.indexOf(o) + 1, 0, c); persist(); renderAll(); openDrawer(c.id); };
   $('[data-a=del]', el).onclick = e => { e.stopPropagation(); S.outputs = S.outputs.filter(x => x !== o); if (S.active === o.id) closeDrawer(); persist(); renderAll(); };
   $('.card-h', el).onclick = () => openDrawer(o.id);
-  $$('[data-png]', el).forEach(b => b.onclick = () => svgToPng(o.blocks[+b.dataset.png], b.closest('.chart').querySelector('svg')));
+  $$('[data-png]', el).forEach(b => b.onclick = () => svgToPng(EK.duzen(o, o.blocks[+b.dataset.png], +b.dataset.png), b.closest('.chart').querySelector('svg')));
+  EK.bagla(o, el); clearTimeout(paintCard.t); paintCard.t = setTimeout(() => EK.agac(), 60);
 }
 function renderOutput(v) {
-  const w = h(`<div class="outwrap"><div class="outcol"></div></div>`); v.appendChild(w); const col = $('.outcol', w);
+  const w = h(`<div class="outwrap"><div class="outcol"></div>${S.outputs.length ? '<nav class="otree" aria-label="Çıktı ağacı"></nav>' : ''}</div>`); v.appendChild(w); const col = $('.outcol', w);
   if (!S.outputs.length) { col.appendChild(h(`<div class="empty-out"><h2>Henüz çıktı yok</h2><p>Bir analiz seçin; sonuçlar burada birikecek. <span class="mono">Ctrl+K</span> ile analiz adını yazarak da arayabilirsiniz.</p><div class="quick">${['freq', 'desc', 'explore', 'crosstab', 'tind', 'anova', 'corr', 'linreg', 'reliab', 'efa', 'proc4', 'quality'].map(a => `<button class="qbtn" data-a="${a}">${AN[a].icon} ${AN[a].title}</button>`).join('')}</div></div>`)); $$('.qbtn', col).forEach(b => b.onclick = () => openAnalysis(b.dataset.a)); return; }
-  S.outputs.forEach(o => { col.appendChild(h(`<div class="card" data-id="${o.id}"></div>`)); paintCard(o); });
+  S.outputs.forEach(o => { col.appendChild(h(`<div class="card" data-id="${o.id}"></div>`)); paintCard(o); }); EK.agac();
 }
 function svgToPng(b, svgEl) {
   const xml = new XMLSerializer().serializeToString(svgEl), img = new Image(), sc = 2;
@@ -4308,7 +5177,7 @@ function svgToPng(b, svgEl) {
 async function copyCard(o) {
   const css = 'font-family:Times New Roman,serif;font-size:11pt;';
   let html = `<div style="${css}">`;
-  for (const b of o.blocks || []) {
+  for (const [k, b0] of (o.blocks || []).entries()) { const b = EK.duzen(o, b0, k); if (b.gizli) continue;
     if (b.t === 'table') {
       html += `<p style="${css}margin:12pt 0 4pt"><i>${esc(b.title)}</i></p><table style="border-collapse:collapse;${css}">`;
       b.head.forEach((r, ri) => { html += '<tr>' + r.map(c => { const oo = typeof c === 'object' && c !== null ? c : { v: c }; return `<th ${oo.cs ? `colspan="${oo.cs}"` : ''} style="${css}font-weight:normal;padding:2pt 8pt;${ri === 0 ? 'border-top:1px solid #000;' : ''}${ri === b.head.length - 1 ? 'border-bottom:1px solid #000;' : ''}text-align:center">${esc(oo.v)}</th>`; }).join('') + '</tr>'; });
@@ -4317,7 +5186,7 @@ async function copyCard(o) {
     } else if (b.t === 'apa') html += `<p style="${css}">${b.text}</p>`;
   }
   html += '</div>';
-  const plain = (o.blocks || []).filter(b => b.t === 'apa').map(b => b.text.replace(/<[^>]+>/g, '')).join('\n');
+  const plain = (o.blocks || []).filter((b, k) => b.t === 'apa' && !(o.dz && o.dz[k] && o.dz[k].gizli)).map(b => b.text.replace(/<[^>]+>/g, '')).join('\n');
   try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); APP.toast('Tablolar APA biçiminde kopyalandı. Word\'e yapıştırabilirsiniz.'); }
   catch { const d = h(`<div style="position:fixed;left:-9999px">${html}</div>`); document.body.appendChild(d); const r = document.createRange(); r.selectNodeContents(d); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); d.remove(); APP.toast('Kopyalandı.'); }
 }
@@ -4339,7 +5208,7 @@ function openDrawer(id) {
   const d = $('.drawer'); d.classList.add('open'); if (innerWidth >= 1280) document.body.classList.add('drawer-dock');
   d.innerHTML = `<div class="dr-h"><span style="font-size:1.2rem;color:var(--acc)">${def.icon}</span><h3>${esc(def.title)}</h3><button class="icon-btn" id="hb" title="Bu analiz ne işe yarar?" style="margin-left:auto">?</button><button class="icon-btn" id="dx">✕</button></div>
     <div class="dr-b"><div class="help hidden" id="hp">${def.help}</div>
-    <div class="vpick"><div class="vlist"><input placeholder="Değişken ara…" id="vs"><div class="items" id="vitems"></div></div><div class="fields">${def.fields.map(f => `<div class="field" data-f="${f.key}"><div class="fl">${esc(f.label)} ${f.numeric ? '<small>sayısal</small>' : ''}${f.multi ? '' : ' <small>tek</small>'}</div><div class="fbox"></div></div>`).join('')}</div></div>
+    <div class="vpick"><div class="vlist"><input placeholder="Değişken ara…" id="vs">${EK.vCipler()}<div class="items" id="vitems"></div></div><div class="fields">${def.fields.map(f => `<div class="field" data-f="${f.key}"><div class="fl">${esc(f.label)} ${f.numeric ? '<small>sayısal</small>' : ''}${f.multi ? '' : ' <small>tek</small>'}</div><div class="fbox"></div></div>`).join('')}</div></div>
     <div class="opts">${def.opts.map(op => op.g ? `<div class="opt-g">${esc(op.g)}</div>` : op.type === 'select' ? `<label class="sel-row">${esc(op.label)}<select data-o="${op.key}">${op.choices.map(([k, l]) => `<option value="${k}" ${o.sp.o[op.key] === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : op.type === 'text' ? `<label class="sel-row">${esc(op.label)}<input type="text" data-o="${op.key}" value="${esc(o.sp.o[op.key] ?? '')}"></label>` : `<label class="chk"><input type="checkbox" data-o="${op.key}" ${o.sp.o[op.key] ? 'checked' : ''}>${esc(op.label)}</label>`).join('')}
     ${(def.actions || []).map((a, i) => `<button class="btn sm" data-act="${i}" style="margin-top:8px;align-self:flex-start">${esc(a.label)}</button>`).join('')}</div></div>
     <div class="dr-f"><span style="margin-right:auto;font-size:.76rem;color:var(--faint)">Sonuç değiştikçe güncellenir</span><button class="btn sm pri" id="dok">Tamam</button></div>`;
@@ -4348,7 +5217,8 @@ function openDrawer(id) {
   $$('[data-act]', d).forEach(b => b.onclick = () => def.actions[+b.dataset.act].fn(o.sp));
   const drawList = () => {
     const q = norm($('#vs').value || ''); const used = new Set(Object.values(o.sp.f).flat());
-    $('#vitems').innerHTML = S.ds.vars.filter(v => !q || norm(v.name + ' ' + (v.label || '')).includes(q)).map(v => `<div class="vi ${S.pick.has(v.name) ? 'sel' : ''}" draggable="true" data-n="${esc(v.name)}" style="${used.has(v.name) ? 'opacity:.5' : ''}">${micon(v)}<span class="nm">${esc(v.name)}</span><span class="lb">${esc(v.label || '')}</span></div>`).join('');
+    const sadeceSayi = def.fields.every(f => f.numeric);
+    $('#vitems').innerHTML = S.ds.vars.filter(v => EK.vUygun(v) && (!q || norm(v.name + ' ' + (v.label || '')).includes(q))).map(v => `<div class="vi ${S.pick.has(v.name) ? 'sel' : ''} ${sadeceSayi && v.type === 'string' ? 'dim' : ''}" title="${sadeceSayi && v.type === 'string' ? 'Bu analiz sayısal değişken ister' : esc(v.label || v.name)}" draggable="true" data-n="${esc(v.name)}" style="${used.has(v.name) ? 'opacity:.5' : ''}">${micon(v)}<span class="nm">${esc(v.name)}</span><span class="lb">${esc(v.label || '')}</span></div>`).join('');
     $$('#vitems .vi').forEach(e => { e.onclick = () => { const n = e.dataset.n; S.pick.has(n) ? S.pick.delete(n) : S.pick.add(n); e.classList.toggle('sel'); }; e.ondblclick = () => { const f = def.fields.find(f => f.multi || !o.sp.f[f.key].length) || def.fields[0]; addTo(f, [e.dataset.n]); }; e.ondragstart = ev => { if (!S.pick.has(e.dataset.n)) { S.pick.clear(); S.pick.add(e.dataset.n); } ev.dataTransfer.setData('text/plain', [...S.pick].join('\n')); }; });
   };
   const drawFields = () => def.fields.forEach(f => {
@@ -4367,7 +5237,7 @@ function openDrawer(id) {
     o.sp.f[f.key] = f.multi ? [...new Set([...o.sp.f[f.key], ...ok])] : [ok[0]];
     S.pick.clear(); drawFields(); drawList(); liveUpdate(o);
   };
-  $('#vs').oninput = drawList; drawList(); drawFields();
+  $('#vs').oninput = drawList; $$('[data-vf]', d).forEach(b => b.onclick = () => { EK.vfiltre = b.dataset.vf; $$('[data-vf]', d).forEach(x => x.classList.toggle('on', x === b)); drawList(); }); drawList(); drawFields();
 }
 function closeDrawer() { $('.drawer').classList.remove('open'); document.body.classList.remove('drawer-dock'); S.active = null; $$('.card.active').forEach(c => c.classList.remove('active')); }
 
@@ -4379,6 +5249,7 @@ function palette() {
     { l: 'Değişken hesapla (formül)', g: 'Dönüştür', k: 'compute hesapla formül', fn: () => needDS() && dlgCompute() }, { l: 'Farklı değişkene yeniden kodla', g: 'Dönüştür', k: 'recode grupla', fn: () => needDS() && dlgRecode() },
     { l: 'Veri dosyası aç', g: 'Dosya', k: 'aç open sav excel csv', fn: () => openFilePicker() }, { l: 'Örnek veri setini yükle', g: 'Dosya', k: 'örnek demo', fn: sampleData }, { l: 'Projeyi kaydet', g: 'Dosya', k: 'kaydet save', fn: () => needDS() && saveProject() },
     { l: 'Test seçici sihirbazı', g: 'Yardım', k: 'hangi test analiz seç öneri sihirbaz', fn: () => needDS() && wizard() }, { l: 'Vakaları seç / filtrele', g: 'Veri', k: 'filtre select if koşul', fn: () => needDS() && dlgSelect() }, { l: 'Dosyayı böl', g: 'Veri', k: 'split file grup', fn: () => needDS() && dlgSplit() }, { l: 'Vakaları ağırlıklandır', g: 'Veri', k: 'weight ağırlık', fn: () => needDS() && dlgWeight() }, { l: 'Vakaları sırala', g: 'Veri', k: 'sort sırala', fn: () => needDS() && dlgSort() }, { l: 'Dosya birleştir: vaka ekle', g: 'Veri', k: 'merge add cases birleştir', fn: () => needDS() && mergeCases() }, { l: 'Dosya birleştir: değişken ekle', g: 'Veri', k: 'merge match files anahtar', fn: () => needDS() && mergeVars() }, { l: 'Toplulaştır', g: 'Veri', k: 'aggregate grup ortalaması', fn: () => needDS() && dlgAggregate() }, { l: 'Değerleri say', g: 'Dönüştür', k: 'count say', fn: () => needDS() && dlgCount() }, { l: 'Vaka sıralama (rank)', g: 'Dönüştür', k: 'rank sıra yüzdelik çeyrek ntile', fn: () => needDS() && dlgRank() }, { l: 'Otomatik yeniden kodla', g: 'Dönüştür', k: 'autorecode metin kod', fn: () => needDS() && dlgAutorecode() }, { l: 'Görsel gruplama', g: 'Dönüştür', k: 'binning grupla kategori kesim', fn: () => needDS() && dlgBin() }, { l: 'Eksik değerleri değiştir', g: 'Dönüştür', k: 'eksik doldur ortalama replace missing', fn: () => needDS() && dlgReplace() }, { l: 'Aynı değişkene yeniden kodla', g: 'Dönüştür', k: 'recode same', fn: () => needDS() && dlgRecode(true) }, { l: 'Veriyi .sav olarak kaydet', g: 'Dosya', k: 'spss sav kaydet', fn: () => needDS() && saveSav() }, { l: 'Çıktıyı Word\'e aktar', g: 'Dosya', k: 'word docx rapor', fn: () => needDS() && exportDocx() }, { l: 'Çıktıyı Excel\'e aktar', g: 'Dosya', k: 'excel xlsx', fn: () => needDS() && exportXlsx() }, { l: 'Komut penceresi', g: 'Dosya', k: 'syntax komut', fn: () => needDS() && syntaxWindow() },
+    { l: 'Geri al', g: 'Düzenle', k: 'undo geri ctrl z', fn: () => GERI.geri() }, { l: 'Yinele', g: 'Düzenle', k: 'redo yinele', fn: () => GERI.yinele() }, { l: 'Tarih ve saat sihirbazı', g: 'Dönüştür', k: 'tarih date yaş fark gün ay yıl', fn: () => needDS() && dlgTarih() }, { l: 'Zaman serisi oluştur', g: 'Dönüştür', k: 'lag lead gecikme fark diff create', fn: () => needDS() && dlgZamanSerisi() }, { l: 'Yinelenen vakaları bul', g: 'Veri', k: 'duplicate yinelenen tekrar', fn: () => needDS() && dlgYinelenen() }, { l: 'Rastgele vaka örneklemi', g: 'Veri', k: 'random sample örneklem', fn: () => needDS() && dlgRastgele() }, { l: 'Değişken kümeleri', g: 'Veri', k: 'variable sets küme', fn: () => needDS() && dlgKumeler() },
     { l: 'Veri görünümü', g: 'Görünüm', k: 'tablo data', fn: () => { S.view = 'data'; renderAll(); } }, { l: 'Değişken görünümü', g: 'Görünüm', k: 'variable view etiket', fn: () => { S.view = 'vars'; renderAll(); } }, { l: 'Koyu / açık tema', g: 'Görünüm', k: 'tema dark', fn: toggleTheme }];
   const s = h(`<div class="scrim"><div class="pal"><input placeholder="Analiz veya komut ara… (ör. ki kare, normallik, ters kodla)"><div class="res"></div></div></div>`); document.body.appendChild(s);
   const inp = $('input', s), res = $('.res', s); let sel = 0, list = [];

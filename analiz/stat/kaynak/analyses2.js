@@ -146,7 +146,7 @@ AN.anova = {
       if (o.assump) out.push(...assumptionBlock(grs.map((G, i) => normalityRows(`${dv.v.name} · ${G.label}`, X[i]))));
       const unequal = lev.p < .05; let ph = o.ph === 'auto' ? (unequal ? 'gh' : 'tukey') : o.ph; let sigPairs = [];
       if (ph !== 'none' && grs.length > 2) {
-        const P = ST.postHoc(X, ph), name = { tukey: 'Tukey HSD', bonferroni: 'Bonferroni', gh: 'Games-Howell' }[ph];
+        const P = ST.postHoc(X, ph), name = { tukey: 'Tukey HSD', bonferroni: 'Bonferroni', gh: 'Games-Howell' }[ph] || (ST.PH_AD && ST.PH_AD[ph]);
         const tr = []; const sep = []; grs.forEach((G, i) => { if (i) sep.push(tr.length); P.filter(x => x.i === i).forEach((x, k) => { tr.push([cell(k ? '' : G.label, 'rh'), cell(grs[x.j].label, 'rh2'), fmtN(x.d) + (x.p < .05 ? '*' : ''), fmtN(x.se), cell(fmtP(x.p), x.p < .05 ? 'sig' : ''), fmtN(x.lo), fmtN(x.hi)]); if (x.p < .05 && x.i < x.j) sigPairs.push(x); }); });
         out.push({ t: 'table', title: `Çoklu Karşılaştırmalar — ${name}`, sub: T_, head: [['(I) ' + DS.title(f.v), '(J) ' + DS.title(f.v), 'Ort. farkı (I−J)', 'Std. hata', 'p', '%95 GA alt', '%95 GA üst']], rows: tr, rh: 2, sep, foot: ['* Ortalama farkı .05 düzeyinde anlamlıdır.' + (o.ph === 'auto' ? ` Levene ${unequal ? 'anlamlı olduğundan (varyanslar eşit değil) Games-Howell' : 'anlamlı olmadığından Tukey HSD'} seçildi.` : '')] });
       }

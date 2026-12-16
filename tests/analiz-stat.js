@@ -9,6 +9,8 @@
    B) Hesap doğruluğu: çekirdek istatistikler SciPy 1.x referans değerleriyle (vm, tarayıcısız)
    C) Supabase: göç kapı satırı + ön koşul, edge function kuralları (oturum, misafir, kapı, kota, boy)
    D) Sayı bekçisi: edge function'daki saf işlevler dilimlenip koşar (typescript yoksa ATLANDI)
+   E) Faz 7 (SPSS kapsamı): ROC, kappa, CMH/Breslow-Day, ICC, işaret, iki örneklem K-S, Dunnett = SciPy/statsmodels;
+      SPSS söz dizimi çevirmeni ve arayüz kancaları yerinde
    Çalıştır: node tests/analiz-stat.js
    Not: geniş arayüz testleri (40 analiz, 3 ekran boyu, NaN taraması) geliştirme sırasında Playwright ile koşuldu;
    bu dosya Windows/macOS'ta bağımlılıksız koşan çekirdektir.
@@ -69,7 +71,7 @@ t('A7 tarayıcı uygulaması: ham veri sunucuya gitmez (yalnız tablolar + APA),
 
 /* --- B: hesap doğruluğu (SciPy referansları, 16.12.2026) --- */
 const ctx = { console, Math, JSON, Float64Array, Array, Number, Object, Set, Map, isFinite, isNaN }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js']) vm.runInContext(read(K + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), ctx, { filename: f });
+for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js']) vm.runInContext(read(K + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), ctx, { filename: f });
 const R = (e) => vm.runInContext(e, ctx);
 const yakin = (a, b, tol, ad) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${ad}: ${a} ≠ ${b}`);
 ctx.a = [12.1, 14.3, 11.8, 15.2, 13.9, 12.7, 14.8, 13.3, 12.2, 15.6]; ctx.b = [10.4, 11.9, 12.8, 10.1, 11.2, 13.0, 10.8, 11.5, 12.1, 10.9, 11.7];
@@ -103,6 +105,34 @@ t('B6 dağılım fonksiyonları: t, χ², F kuyrukları ve normal ters = scipy',
 t('B7 güç analizi: d = .5, α = .05 çift yönlü, %80 güç → grup başına 64 (G*Power ile aynı)', () => {
   const n = R('ST.solveN(n => ST.power.tInd(.5, n, n, .05, 2), .8, 2)'); assert.equal(n, 64);
   yakin(R('ST.power.tInd(.5,64,64,.05,2)'), 0.8014596, 1e-5, 'güç');
+});
+
+/* --- E: Faz 7 — SPSS kapsamı (referans: scipy 1.x / statsmodels 0.14, 16.12.2026) --- */
+t('E1 ROC AUC = Mann-Whitney U/(n1·n2); Cohen kappa + ASE1/ASE0 = statsmodels cohens_kappa', () => {
+  yakin(R('ST.roc([7.1,6.4,8.2,5.9,7.7,6.8,9.0,5.5,7.3,6.1],[5.2,6.0,4.8,5.7,6.6,4.9,5.4,6.2,5.0,7.0,5.8]).auc'), 0.8545454545454545, 1e-12, 'AUC');
+  const k = R('ST.kappa([[20,5,2],[4,15,6],[1,3,18]])'); yakin(k.k, 0.574712643678161, 1e-12, 'κ'); yakin(k.ase1, 0.07814648514985925, 1e-9, 'ASE1'); yakin(k.ase0, 0.08188833523016167, 1e-9, 'ASE0');
+});
+t('E2 Mantel-Haenszel ortak OR + %95 GA, MH χ² (düzeltmeli), Breslow-Day = statsmodels StratifiedTable', () => {
+  const r = R('ST.cmh([[[12,8],[6,14]],[[9,11],[5,15]],[[15,5],[10,10]]])');
+  yakin(r.or, 2.96078431372549, 1e-10, 'OR'); yakin(r.lo, 1.374910683016406, 1e-8, 'alt'); yakin(r.hi, 6.3758641638966145, 1e-8, 'üst');
+  yakin(r.mh, 6.734801762114538, 1e-9, 'MH'); yakin(r.pMH, 0.009454973875033357, 1e-8, 'p'); yakin(r.bd, 0.13820906551612427, 1e-6, 'BD'); yakin(r.pBD, 0.9332291219652585, 1e-6, 'p BD');
+});
+t('E3 ICC (McGraw-Wong): tek yönlü, iki yönlü rastgele mutlak, karma tutarlılık tek/ortalama', () => {
+  ctx.M = [[9, 2, 5, 8], [6, 1, 3, 2], [8, 4, 6, 8], [7, 1, 2, 6], [10, 5, 6, 9], [6, 2, 4, 7]];
+  yakin(R("ST.icc(M,'mixed','consistency').single.v"), 0.7148407148407154, 1e-12, 'ICC(3,1)'); yakin(R("ST.icc(M,'mixed','consistency').avg.v"), 0.9093155423770697, 1e-12, 'ICC(3,k)');
+  yakin(R("ST.icc(M,'random','absolute').single.v"), 0.2897637795275592, 1e-12, 'ICC(2,1)'); yakin(R("ST.icc(M,'oneway').single.v"), 0.16574176840547553, 1e-12, 'ICC(1)');
+});
+t('E4 işaret testi (kesin binom), iki örneklem K-S (Kolmogorov asimptotik), Dunnett (ilk grup kontrol) = scipy', () => {
+  const s = R('ST.signTest([5,7,6,8,4,9,7,6,8,5,7,6],[6,7,8,9,5,8,9,7,9,6,8,8])'); assert.equal(s.pos + s.neg, 11); yakin(s.pEx, 0.01171875, 1e-12, 'p kesin');
+  const k = R('ST.ks2([1.2,2.3,2.9,3.1,4.0,4.4,5.2,6.1],[2.0,3.5,3.8,4.6,5.5,6.0,6.6,7.1,7.9])'); yakin(k.D, 0.4305555555555556, 1e-12, 'D'); yakin(k.p, 0.4122401689915279, 1e-6, 'p');
+  const d = R("ST.postHoc(g,'dunnett',.05,'first')"); const p = (i) => d.find((x) => (x.i === 0 && x.j === i) || (x.j === 0 && x.i === i)).p;
+  yakin(p(1), 0.00060125, 2e-3, 'Dunnett 1'); yakin(p(2), 0.40104142, 2e-3, 'Dunnett 2');
+});
+t('E5 arayüz: SPSS söz dizimi çevirmeni runScript içinde, geri al kancası changed() içinde, çıktı düzenlemeleri dışa aktarımda', () => {
+  const ek = read(K + 'ek7.js'), d5 = read(K + 'data5.js'), app = read(K + 'app.js');
+  for (const k of ['FREQUENCIES', 'CROSSTABS', 'T-TEST', 'ONEWAY', 'REGRESSION', 'NPAR TESTS', 'RELIABILITY', 'GLM', 'RECODE', 'VALUE LABELS', 'SELECT IF']) assert.ok(ek.includes("basla('" + k + "')"), k);
+  assert.match(d5, /SPSS\.mi\(text\)/); assert.match(d5, /SPSS\.yurut\(/); assert.match(app, /GERI\.kaydet\(\); persist\(\)/); assert.match(app, /GERI\.basla\(\)/);
+  assert.match(d5, /EK\.duzen\(o, b0, k\); if \(b\.gizli\) continue;/); assert.match(app, /dz: o\.dz/);
 });
 
 /* --- C: Supabase --- */
