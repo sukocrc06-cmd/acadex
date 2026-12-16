@@ -216,8 +216,8 @@ const EK = {
   vCipler() { return `<div class="vfil">${[['all', 'Tümü'], ['scale', 'Ölçek'], ['ordinal', 'Sıralı'], ['nominal', 'Nominal'], ['string', 'Metin']].map(([k, l]) => `<button data-vf="${k}" class="${EK.vfiltre === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; },
   /* ---------- tarih ---------- */
   GUN: 864e5,
-  tarihYaz(x) { if (typeof x !== 'number' || !isFinite(x)) return ''; const d = new Date(Math.round(x) * this.GUN); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`; },
-  tarihOku(s) { s = String(s).trim(); let m; if ((m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/))) return Date.UTC(+m[3], +m[2] - 1, +m[1]) / this.GUN; if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return Date.UTC(+m[1], +m[2] - 1, +m[3]) / this.GUN; return null; },
+  tarihYaz(x) { if (typeof x !== 'number' || !isFinite(x)) return ''; const d = new Date(Math.round(x) * EK.GUN); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`; },
+  tarihOku(s) { s = String(s).trim(); let m; if ((m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/))) return Date.UTC(+m[3], +m[2] - 1, +m[1]) / EK.GUN; if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return Date.UTC(+m[1], +m[2] - 1, +m[3]) / EK.GUN; return null; },
   tarihCevir(i) { const v = S.ds.vars[i], col = S.ds.cols[i]; let bos = 0; const nc = col.map(x => { if (x === null || x === undefined || x === '') return null; if (typeof x === 'number') return x > 20000 && x < 80000 && v.fmt !== 'tarih' ? x - 25569 : x; const t = EK.tarihOku(x); if (t === null) bos++; return t; }); return { nc, bos }; }
 };
 
@@ -291,3 +291,88 @@ document.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || !S.ds) return; const t = e.target, yazi = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); if (yazi) return;
   const k = e.key.toLowerCase(); if (k === 'z' && !e.shiftKey) { e.preventDefault(); GERI.geri(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); GERI.yinele(); }
 });
+
+/* ===== Faz 10: SPSS söz dizimi genişletmeleri =====
+   Blok komutları çeviri öncesi açılır: DO IF / ELSE IF / ELSE / END IF (içinde COMPUTE ve IF), LOOP #i = a TO b [BY c] / END LOOP,
+   DO REPEAT a = … / b = … / END REPEAT, VECTOR (var olan değişken listesi ya da v(n) yeni değişkenler).
+   Yeni tekil komutlar: NUMERIC, STRING, COUNT, AGGREGATE (MODE=ADDVARIABLES ya da etkin veriyi değiştir), VARSTOCASES, CASESTOVARS.
+   MATCH FILES / ADD FILES tarayıcıda dosya yolu açamadığı için menüye yönlendirilir. */
+Object.assign(SPSS, {
+  vek: {},
+  hata: m => 'ACXHATA ' + m,
+  sayiIfade(e) { const t = String(e).replace(/\s+/g, ''); if (!/^[\d+\-*/().]+$/.test(t)) return NaN; try { return Function('"use strict";return (' + t + ')')(); } catch { return NaN; } },
+  vekCoz(st) { return st.replace(/([\p{L}_][\p{L}\p{N}_.]*)\s*\(\s*([^()]+?)\s*\)/gu, (m, ad, ix) => { const v = this.vek[ad.toLowerCase()]; if (!v) return m; const k = this.sayiIfade(ix); if (!(k >= 1 && k <= v.length)) throw new Error(`VECTOR ${ad}: geçersiz indeks ${ix}`); return v[k - 1]; }); },
+  vektorTanim(govde) { const ekle = []; govde.split('/').map(x => x.trim()).filter(Boolean).forEach(p => {
+      let m = p.match(/^([\p{L}_][\p{L}\p{N}_.]*)\s*\(\s*(\d+)\s*(?:,\s*([A-Z]\d+(?:\.\d+)?))?\s*\)$/iu); if (m) { const ad = m[1], n = +m[2], adlar = Array.from({ length: n }, (_, i) => ad + (i + 1)); this.vek[ad.toLowerCase()] = adlar; const yok = adlar.filter(x => !DS.get(x)); if (yok.length) ekle.push(`NUMERIC ${yok.join(' ')}`); return; }
+      m = p.match(/^([\p{L}_][\p{L}\p{N}_.]*)\s*=\s*([\s\S]+)$/u); if (!m) throw new Error('VECTOR biçimi: VECTOR v = a TO e  ya da  VECTOR v(5)');
+      let adlar; try { adlar = this.liste(m[2]); } catch (e) { const t = m[2].match(/^([\p{L}_][\p{L}_.]*?)(\d+)\s+TO\s+\1(\d+)$/iu); if (!t) throw e; adlar = []; for (let i = +t[2]; i <= +t[3]; i++) adlar.push(t[1] + i); }
+      this.vek[m[1].toLowerCase()] = adlar; }); return ekle; },
+  /* bloklu deyim listesini düz listeye aç */
+  genislet(L) {
+    const out = [], esle = (st, re) => re.test(st);
+    const topla = (i, acRe, kapRe) => { let d = 0; const body = []; for (; i < L.length; i++) { const st = L[i]; if (esle(st, acRe)) d++; if (esle(st, kapRe)) { if (!d) return { body, i }; d--; } body.push(st); } throw new Error('Kapanmamış blok: ' + kapRe.source.replace(/\\s\+|\^|\\b/g, ' ').trim()); };
+    const isle = (st, kos) => { st = this.vekCoz(st); if (!kos) return st; let m;
+      if ((m = st.match(/^COMPUTE\s+([\s\S]+?)\s*=\s*([\s\S]+)$/i))) return `IF (${kos}) ${m[1]} = ${m[2]}`;
+      if ((m = st.match(/^IF\s*\(([\s\S]+)\)\s*([\p{L}_][\p{L}\p{N}_.]*)\s*=\s*([\s\S]+)$/iu))) return `IF ((${kos}) AND (${m[1]})) ${m[2]} = ${m[3]}`;
+      return this.hata('DO IF bloğunda yalnız COMPUTE ve IF desteklenir: ' + st.split(/\s+/).slice(0, 2).join(' ')); };
+    const ac = (liste, kos) => { const L0 = L; L = liste; const sonuc = []; for (let i = 0; i < L.length; i++) { const st = L[i];
+        if (/^VECTOR\b/i.test(st)) { sonuc.push(...this.vektorTanim(st.replace(/^VECTOR\s+/i, ''))); continue; }
+        if (/^LOOP\b/i.test(st)) { const m = st.match(/^LOOP\s+(#[\p{L}\p{N}_]+)\s*=\s*(\S+)\s+TO\s+(\S+)(?:\s+BY\s+(\S+))?\s*$/iu); const b = topla(i + 1, /^LOOP\b/i, /^END\s+LOOP\b/i); i = b.i; if (!m) { sonuc.push(this.hata('LOOP biçimi: LOOP #i = 1 TO 5')); continue; }
+          const a = this.sayiIfade(m[2]), z = this.sayiIfade(m[3]), by = m[4] ? this.sayiIfade(m[4]) : 1; if (![a, z, by].every(isFinite) || !by || Math.abs((z - a) / by) > 10000) { sonuc.push(this.hata('LOOP sınırları sayı olmalı (en çok 10 000 adım)')); continue; }
+          for (let k = a; by > 0 ? k <= z : k >= z; k += by) sonuc.push(...ac(b.body.map(x => x.replace(new RegExp(m[1].replace('#', '#') + '(?![\\p{L}\\p{N}_])', 'giu'), String(k))), kos)); continue; }
+        if (/^DO\s+REPEAT\b/i.test(st)) { const b = topla(i + 1, /^DO\s+REPEAT\b/i, /^END\s+REPEAT\b/i); i = b.i; const tan = st.replace(/^DO\s+REPEAT\s+/i, '').split('/').map(x => x.trim()).filter(Boolean).map(p => { const m = p.match(/^([\p{L}_#][\p{L}\p{N}_.]*)\s*=\s*([\s\S]+)$/u); if (!m) throw new Error('DO REPEAT biçimi: DO REPEAT x = a b c / y = 1 2 3');
+            const ham = m[2].trim(), sayi = ham.match(/^(-?\d+)\s+TO\s+(-?\d+)$/i); let deg; if (sayi) { deg = []; for (let k = +sayi[1]; k <= +sayi[2]; k++) deg.push(String(k)); } else if (/^[\d\s.-]+$/.test(ham)) deg = ham.split(/\s+/); else { try { deg = this.liste(ham); } catch { deg = ham.split(/[\s,]+/).filter(x => !/^TO$/i.test(x)); } } return { ad: m[1], deg }; });
+          const n = tan[0].deg.length; if (tan.some(t => t.deg.length !== n)) { sonuc.push(this.hata('DO REPEAT listelerinin uzunlukları eşit olmalı')); continue; }
+          for (let k = 0; k < n; k++) sonuc.push(...ac(b.body.map(x => tan.reduce((s, t) => s.replace(new RegExp('(?<![\\p{L}\\p{N}_.])' + t.ad.replace(/[.#]/g, '\\$&') + '(?![\\p{L}\\p{N}_.])', 'giu'), t.deg[k]), x)), kos)); continue; }
+        if (/^DO\s+IF\b/i.test(st)) { const dallar = [{ kos: st.replace(/^DO\s+IF\s*/i, ''), body: [] }]; let d = 0, j = i + 1;
+          for (; j < L.length; j++) { const s2 = L[j]; if (/^DO\s+IF\b/i.test(s2)) d++; if (/^END\s+IF\b/i.test(s2)) { if (!d) break; d--; }
+            if (!d && /^ELSE\s+IF\b/i.test(s2)) { dallar.push({ kos: s2.replace(/^ELSE\s+IF\s*/i, ''), body: [] }); continue; } if (!d && /^ELSE$/i.test(s2)) { dallar.push({ kos: null, body: [] }); continue; } dallar[dallar.length - 1].body.push(s2); }
+          if (j >= L.length) throw new Error('DO IF bloğu END IF ile kapanmamış'); i = j; const onceki = [];
+          dallar.forEach(dl => { const parca = [...onceki.map(c => `NOT (${c})`), ...(dl.kos !== null ? [`(${dl.kos})`] : [])], k2 = [kos ? `(${kos})` : '', ...parca].filter(Boolean).join(' AND '); sonuc.push(...ac(dl.body, this.ifade(k2))); if (dl.kos !== null) onceki.push(dl.kos); }); continue; }
+        if (/^(END\s+(IF|LOOP|REPEAT)|ELSE(\s+IF\b.*)?)$/i.test(st)) { sonuc.push(this.hata('Eşleşmeyen ' + st)); continue; }
+        try { sonuc.push(isle(st, kos)); } catch (e) { sonuc.push(this.hata(e.message)); } }
+      L = L0; return sonuc; };
+    this.vek = {}; return ac(L, null);
+  },
+  cevir(text) {
+    if (!FN.SYSMIS) { FN.SYSMIS = a => isNaN(a[0]) ? 1 : 0; FN.MISSING = a => isNaN(a[0]) ? 1 : 0; FN.VALUE = a => a[0]; }
+    let L; try { L = this.genislet(this.deyimler(text)); } catch (e) { L = [this.hata(e.message)]; }
+    return L.map(st => { const w = st.split(/\s+/)[0];
+      if (AN[w.toLowerCase()] && /=\(/.test(st)) return st + '.';
+      if (/^(SPLIT\s+(BY|OFF)|WEIGHT\s+OFF|SORT\s+(?!CASES)\S+(\s+[AD])?$)/i.test(st)) return st + '.';
+      const id = 'k' + (++this.say); this.bekleyen[id] = { st }; return `SPSSDO ${id}.`; }).join('\n');
+  }
+});
+SPSS.mi = (mi0 => text => mi0(text) || /^\s*(DO\s+IF|DO\s+REPEAT|LOOP|VECTOR|COUNT|AGGREGATE|VARSTOCASES|CASESTOVARS|NUMERIC|STRING|MATCH\s+FILES|ADD\s+FILES)\b/im.test(text))(SPSS.mi.bind(SPSS));
+SPSS.tek = (tek0 => function (st) {
+  const basla = w => new RegExp('^' + w.replace(/ /g, '\\s+') + '\\b', 'i').test(st), sonrasi = w => st.replace(new RegExp('^' + w.replace(/ /g, '\\s+') + '\\b', 'i'), '').trim(), L = s => this.liste(s);
+  if (/^ACXHATA /.test(st)) throw new Error(st.slice(8));
+  if (basla('MATCH FILES') || basla('ADD FILES')) throw new Error(`${st.split(/\s+/).slice(0, 2).join(' ')}: tarayıcı başka bir dosyayı yoldan açamaz; Veri → Dosya birleştir menüsünü kullanın.`);
+  if (basla('NUMERIC') || basla('STRING')) { const num = basla('NUMERIC'), r = sonrasi(num ? 'NUMERIC' : 'STRING'); return [this.islem(() => { r.replace(/\([^)]*\)/g, ' ').split(/[\s/]+/).filter(Boolean).forEach(n => { if (!/^[\p{L}][\p{L}\p{N}_.]*$/u.test(n)) throw new Error('Geçersiz ad: ' + n); if (!DS.get(n)) APP.addVar({ name: n, label: '', type: num ? 'numeric' : 'string', decimals: num ? 2 : 0, measure: num ? 'scale' : 'nominal', valueLabels: {}, missing: { values: [], range: null } }, new Array(DS.N()).fill(null)); }); }, num ? 'NUMERIC' : 'STRING')]; }
+  if (basla('COUNT')) { const r = sonrasi('COUNT'); return [this.islem(() => { r.split('/').map(x => x.trim()).filter(Boolean).forEach(p => { const m = p.match(/^([\p{L}_][\p{L}\p{N}_.]*)\s*=\s*([\s\S]+)$/u); if (!m) throw new Error('COUNT biçimi: COUNT n = v1 v2 (1 2)');
+      const gruplar = [...m[2].matchAll(/([^()]+)\(([^)]*)\)/g)].map(g => ({ vars: L(g[1]), deg: g[2].trim() })), N = DS.N(), col = new Array(N).fill(0);
+      gruplar.forEach(g => { const testler = g.deg.replace(/\s+THRU\s+/gi, '…').split(/[\s,]+/).filter(Boolean); g.vars.forEach(n => { const it = DS.get(n); for (let r = 0; r < N; r++) { const x = it.col[r], sys = x === null || x === undefined; if (testler.some(t => /^SYSMIS$/i.test(t) ? sys : /^MISSING$/i.test(t) ? (sys || DS.isUserMiss(it.v, x)) : t.includes('…') ? (() => { const [a, b] = t.split('…'), lo = /^LO/i.test(a) ? -Infinity : +a, hi = /^HI/i.test(b) ? Infinity : +b; return !sys && typeof x === 'number' && x >= lo && x <= hi; })() : !sys && SPSS.kod(t) === x)) col[r]++; } }); });
+      const ex = DS.get(m[1]); if (ex) S.ds.cols[ex.i] = col; else APP.addVar({ name: m[1], label: 'COUNT', type: 'numeric', decimals: 0, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col); }); }, 'COUNT')]; }
+  if (basla('AGGREGATE')) { const { sub } = this.alt(sonrasi('AGGREGATE')), parts = sonrasi('AGGREGATE').split('/').map(x => x.trim()).filter(Boolean); return [this.islem(() => {
+      const ekle = /ADDVARIABLES/i.test(parts.find(p => /^OUTFILE/i.test(p)) || '') || /MODE\s*=\s*ADDVARIABLES/i.test(sonrasi('AGGREGATE')), br = L((sub.BREAK || '').trim()); if (!br.length) throw new Error('AGGREGATE /BREAK= gerekli');
+      const fonk = parts.filter(p => !/^(OUTFILE|BREAK|PRESORTED|DOCUMENT|MISSING)\b/i.test(p)).map(p => { const m = p.match(/^([\p{L}_][\p{L}\p{N}_.\s]*?)\s*=\s*([A-Z]+)\s*(?:\(\s*([^)]*)\))?$/iu); if (!m) throw new Error('AGGREGATE fonksiyonu okunamadı: ' + p); return { hedef: m[1].trim().split(/\s+/), f: m[2].toUpperCase(), kaynak: m[3] ? L(m[3]) : [] }; });
+      const B = br.map(n => DS.get(n)), N = DS.N(), g = new Map(); for (let r = 0; r < N; r++) { const k = JSON.stringify(B.map(b => b.col[r])); if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+      const F = { MEAN: a => a.length ? ST.mean(a) : null, SUM: a => ST.sum(a), SD: a => a.length > 1 ? Math.sqrt(ST.variance(a)) : null, MIN: a => a.length ? Math.min(...a) : null, MAX: a => a.length ? Math.max(...a) : null, MEDIAN: a => a.length ? ST.median(a) : null, FIRST: a => a.length ? a[0] : null, LAST: a => a.length ? a[a.length - 1] : null, N: a => a.length, NU: (a, rs) => rs.length, NMISS: (a, rs) => rs.length - a.length };
+      const sonuc = fonk.flatMap(fn => { if (!F[fn.f]) throw new Error('Desteklenmeyen AGGREGATE fonksiyonu: ' + fn.f); const ks = fn.kaynak.length ? fn.kaynak : [null]; return fn.hedef.map((h, k) => ({ h, f: fn.f, it: ks[k] ? DS.get(ks[k]) : null })); });
+      const deger = (s, rs) => { const a = s.it ? rs.map(r => s.it.col[r]).filter(x => typeof x === 'number' && !DS.isMiss(s.it.v, x)) : rs; return F[s.f](a, rs); };
+      if (ekle) sonuc.forEach(s => { const col = new Array(N).fill(null); g.forEach(rs => { const v = deger(s, rs); rs.forEach(r => col[r] = v); }); const ex = DS.get(s.h); if (ex) S.ds.cols[ex.i] = col; else APP.addVar({ name: s.h, label: `${s.f}${s.it ? '(' + s.it.v.name + ')' : ''} / ${br.join(' ')}`, type: 'numeric', decimals: 2, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, col); });
+      else { const gr = [...g.values()], vars = [...B.map(b => Object.assign({}, b.v)), ...sonuc.map(s => ({ name: s.h, label: `${s.f}${s.it ? '(' + s.it.v.name + ')' : ''}`, type: 'numeric', decimals: 2, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }))], cols = [...B.map(b => gr.map(rs => b.col[rs[0]])), ...sonuc.map(s => gr.map(rs => deger(s, rs)))];
+        S.ds = Object.assign({}, S.ds, { vars, cols, filter: null, split: null, weight: null, name: (S.ds.name || 'veri').replace(/\.[^.]+$/, '') + '_toplu' }); DS.setActive(null); DS._cache.clear(); } }, 'AGGREGATE')]; }
+  if (basla('VARSTOCASES')) { const parts = sonrasi('VARSTOCASES').split('/').map(x => x.trim()).filter(Boolean); return [this.islem(() => {
+      const mk = parts.filter(p => /^MAKE\b/i.test(p)).map(p => { const m = p.match(/^MAKE\s+([\p{L}_][\p{L}\p{N}_.]*)\s+FROM\s+([\s\S]+)$/iu); if (!m) throw new Error('VARSTOCASES /MAKE y FROM a b c'); return { ad: m[1], kay: L(m[2]) }; }); if (!mk.length) throw new Error('VARSTOCASES için en az bir /MAKE gerekir');
+      const n = mk[0].kay.length; if (mk.some(m => m.kay.length !== n)) throw new Error('MAKE listelerinin uzunluğu eşit olmalı'); const ixP = parts.find(p => /^INDEX\b/i.test(p)), ix = ixP ? ixP.replace(/^INDEX\s*=?\s*/i, '').split(/[\s(]/)[0] : 'indeks1', keepP = parts.find(p => /^KEEP\b/i.test(p)), nullKeep = parts.some(p => /^NULL\s*=?\s*KEEP/i.test(p));
+      const kul = new Set(mk.flatMap(m => m.kay)), ds = S.ds, keep = keepP ? L(keepP.replace(/^KEEP\s*=?\s*/i, '')).map(n => DS.idx(n)) : ds.vars.map((v, i) => i).filter(i => !kul.has(ds.vars[i].name)), N = DS.N();
+      const vars = [...keep.map(i => ds.vars[i]), { name: ix, label: 'Dizin', type: 'numeric', decimals: 0, measure: 'ordinal', valueLabels: {}, missing: { values: [], range: null } }, ...mk.map(m => Object.assign({}, DS.get(m.kay[0]).v, { name: m.ad, label: m.ad }))], cols = vars.map(() => []);
+      for (let r = 0; r < N; r++) for (let k = 0; k < n; k++) { const vals = mk.map(m => ds.cols[DS.idx(m.kay[k])][r]); if (!nullKeep && vals.every(v => v === null || v === undefined)) continue; let c = 0; keep.forEach(i => cols[c++].push(ds.cols[i][r])); cols[c++].push(k + 1); vals.forEach(v => cols[c++].push(v ?? null)); }
+      S.ds = Object.assign({}, ds, { vars, cols, filter: null, split: null, weight: null, name: (ds.name || 'veri').replace(/\.[^.]+$/, '') + '_uzun' }); DS.setActive(null); DS._cache.clear(); }, 'VARSTOCASES')]; }
+  if (basla('CASESTOVARS')) { const { sub } = this.alt(sonrasi('CASESTOVARS')); return [this.islem(() => { const id = DS.get(L(sub.ID || '')[0] || ''), ix = DS.get(L(sub.INDEX || '')[0] || ''); if (!id || !ix || id.i === ix.i) throw new Error('CASESTOVARS /ID=kimlik /INDEX=dizin gerekli');
+      const ds = S.ds, ids = [...new Set(id.col.filter(v => v !== null))], lv = [...new Set(ix.col.filter(v => v !== null))].sort((a, b) => typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'tr')), other = ds.vars.map((v, i) => i).filter(i => i !== id.i && i !== ix.i), pos = new Map(); id.col.forEach((v, r) => { if (v !== null) pos.set(JSON.stringify([v, ix.col[r]]), r); });
+      const vars = [ds.vars[id.i]], cols = [ids.slice()]; other.forEach(i => lv.forEach(l => { vars.push(Object.assign({}, ds.vars[i], { name: `${ds.vars[i].name}.${l}`, label: `${DS.title(ds.vars[i])} (${DS.lab(ix.v, l)})` })); cols.push(ids.map(k => { const r = pos.get(JSON.stringify([k, l])); return r === undefined ? null : ds.cols[i][r]; })); }));
+      S.ds = Object.assign({}, ds, { vars, cols, filter: null, split: null, weight: null, name: (ds.name || 'veri').replace(/\.[^.]+$/, '') + '_genis' }); DS.setActive(null); DS._cache.clear(); }, 'CASESTOVARS')]; }
+  return tek0.call(this, st);
+})(SPSS.tek);

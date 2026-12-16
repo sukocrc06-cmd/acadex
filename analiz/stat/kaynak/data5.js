@@ -144,7 +144,7 @@ function writeSav() {
   let idx = 1; V.forEach(x => { x.idx = idx; idx += x.segs;
     const v = x.v; pushI(2); pushI(v.type === 'string' ? x.w : 0); const lab = enc.encode(v.label || ''), hasL = lab.length > 0 ? 1 : 0; pushI(hasL);
     const m = v.missing || {}; let nm = 0, mv = []; if (v.type === 'numeric') { if (m.range) { nm = m.values && m.values.length ? -3 : -2; mv = [m.range[0], m.range[1], ...(m.values || []).slice(0, 1)]; } else if (m.values && m.values.length) { nm = Math.min(3, m.values.length); mv = m.values.slice(0, 3); } } else if (m.values && m.values.length && x.w <= 8) { nm = Math.min(3, m.values.length); mv = m.values.slice(0, 3); }
-    pushI(nm); const fmt = v.type === 'string' ? (1 << 16) | (x.w << 8) : (5 << 16) | (8 << 8) | Math.min(16, v.decimals || 0); pushI(fmt); pushI(fmt); parts.push(str(x.short, 8));
+    pushI(nm); const fmt = v.type === 'string' ? (1 << 16) | (x.w << 8) : v.fmt === 'tarih' ? (20 << 16) | (11 << 8) : (5 << 16) | (8 << 8) | Math.min(16, v.decimals || 0); pushI(fmt); pushI(fmt); parts.push(str(x.short, 8));
     if (hasL) { const L = Math.min(255, lab.length); pushI(L); parts.push(pad(lab, Math.ceil(L / 4) * 4, 32)); }
     mv.forEach(val => v.type === 'numeric' ? pushD(val) : parts.push(str(String(val), 8)));
     for (let k = 1; k < x.segs; k++) { pushI(2); pushI(-1); pushI(0); pushI(0); pushI(0); pushI(0); parts.push(str('', 8)); } });
@@ -157,7 +157,7 @@ function writeSav() {
   { const t = enc.encode('UTF-8'); ext(20, 1, t.length, t); }
   pushI(999); pushI(0);
   const rowBytes = nseg * 8, data = new Uint8Array(rowBytes * N), dv = new DataView(data.buffer);
-  for (let r = 0; r < N; r++) { let o = r * rowBytes; V.forEach(x => { const val = x.col[r]; if (x.v.type === 'numeric') { dv.setFloat64(o, typeof val === 'number' && isFinite(val) ? val : SYS, le); o += 8; } else { data.set(pad(enc.encode(val === null || val === undefined ? '' : String(val)), x.segs * 8), o); o += x.segs * 8; } }); }
+  for (let r = 0; r < N; r++) { let o = r * rowBytes; V.forEach(x => { const val = x.col[r]; if (x.v.type === 'numeric') { dv.setFloat64(o, typeof val === 'number' && isFinite(val) ? (x.v.fmt === 'tarih' ? val * 86400 - Date.UTC(1582, 9, 14) / 1000 : val) : SYS, le); o += 8; } else { data.set(pad(enc.encode(val === null || val === undefined ? '' : String(val)), x.segs * 8), o); o += x.segs * 8; } }); }
   parts.push(data); return new Blob(parts, { type: 'application/octet-stream' });
 }
 function saveSav() { const b = writeSav(); download((S.ds.name || 'veri').replace(/\.[^.]+$/, '') + '.sav', b); const long = S.ds.vars.filter((v, i) => v.type === 'string' && S.ds.cols[i].some(x => x !== null && new TextEncoder().encode(String(x)).length > 255)); APP.toast(long.length ? `.sav kaydedildi. Uyarı: ${long.length} metin değişkeni 255 baytta kesildi.` : '.sav dosyası kaydedildi (SPSS ile açılabilir).', 4500); }
@@ -259,6 +259,7 @@ function runScript(text) {
     } catch (e) { log.push(`✕ ${ln + 1}: ${e.message}`); }
   };
   text.split('\n').forEach((raw, ln) => exec(raw, ln, false));
+  if (typeof GERI !== 'undefined') GERI.kaydet();
   refreshActive(); S.outputs.forEach(runOut); persist(); if (made) S.view = 'output'; renderAll(); return log;
 }
 function syntaxWindow(extra) {

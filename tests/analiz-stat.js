@@ -9,6 +9,10 @@
    B) Hesap doğruluğu: çekirdek istatistikler SciPy 1.x referans değerleriyle (vm, tarayıcısız)
    C) Supabase: göç kapı satırı + ön koşul, edge function kuralları (oturum, misafir, kapı, kota, boy)
    D) Sayı bekçisi: edge function'daki saf işlevler dilimlenip koşar (typescript yoksa ATLANDI)
+   F) Faz 9: Bayes faktörleri (pingouin), GEE / karma model rastgele eğim / ARIMA kesin ML (statsmodels),
+      karmaşık örneklem regresyonu (statsmodels küme-sağlam × G/(G−1)), CATPCA/CATREG sayısal = PCA/OLS; girdiler tests/fixtures/analiz-stat-faz9.json
+   G) Faz 10: DFA (semopy; F_min, standart yükler, faktör korelasyonu, χ² ve CFI/TLI N ölçeğinde), Lawshe kritik KGO
+      (Ayre ve Scally, 2014 tablosu), söz dizimi blokları ve .sav tarih biçimi kancaları
    E) Faz 7 (SPSS kapsamı): ROC, kappa, CMH/Breslow-Day, ICC, işaret, iki örneklem K-S, Dunnett = SciPy/statsmodels;
       SPSS söz dizimi çevirmeni ve arayüz kancaları yerinde
    Çalıştır: node tests/analiz-stat.js
@@ -73,7 +77,7 @@ t('A7 tarayıcı uygulaması: ham veri sunucuya gitmez (yalnız tablolar + APA),
 
 /* --- B: hesap doğruluğu (SciPy referansları, 16.12.2026) --- */
 const ctx = { console, Math, JSON, Float64Array, Array, Number, Object, Set, Map, isFinite, isNaN }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js']) vm.runInContext(read(K + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), ctx, { filename: f });
+for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js']) vm.runInContext(read(K + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), ctx, { filename: f });
 const R = (e) => vm.runInContext(e, ctx);
 const yakin = (a, b, tol, ad) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${ad}: ${a} ≠ ${b}`);
 ctx.a = [12.1, 14.3, 11.8, 15.2, 13.9, 12.7, 14.8, 13.3, 12.2, 15.6]; ctx.b = [10.4, 11.9, 12.8, 10.1, 11.2, 13.0, 10.8, 11.5, 12.1, 10.9, 11.7];
@@ -150,6 +154,57 @@ t('E7 Faz 8: denetçi runOut içinde, kartta ve Rapor menüsünde; bulgular/yön
   for (const k of new Set(atif)) assert.ok(new RegExp('(\\n  |get )' + k + '\\b').test(kay), 'kaynakçada yok: ' + k);
   const c = {}; vm.createContext(c); vm.runInContext(ek.slice(ek.indexOf('  ek(no) {'), ek.indexOf('  p: v =>')).replace('  ek(no) {', 'this.ek = function (no) {').replace(/\},\s*$/, '};'), c);
   assert.equal(c.ek('4.1'), "4.1'de"); assert.equal(c.ek('3'), "3'te"); assert.equal(c.ek('4.6'), "4.6'da"); assert.equal(c.ek('40'), "40'ta"); assert.equal(c.ek('4.10'), "4.10'da");
+});
+
+/* --- F: Faz 9 (girdi ve referanslar tests/fixtures/analiz-stat-faz9.json) --- */
+const F9 = JSON.parse(fs.readFileSync(path.join(kok, 'tests/fixtures/analiz-stat-faz9.json'), 'utf8')); ctx.F9 = F9;
+const dizi = (a, b, tol, ad) => a.forEach((v, i) => yakin(v, b[i], tol, `${ad}[${i}]`));
+t('F1 Bayes faktörü: JZS t (bağımsız, tek örneklem), Ly korelasyonu (4 durum, 10²⁰\'ye kadar), ANOVA k = 2 ≡ t (r = 1/2 ↔ √2/2) = pingouin', () => {
+  yakin(R('ST.bfT(F9.bft.t, 25, 22)'), 4.161493240055369, 1e-7, 'BF t (yüksek doğruluk)'); yakin(R('ST.bfT(F9.bft.t, 25, 22)'), F9.bft.bf, 1e-4, 'BF t (pingouin)'); yakin(R('ST.bfT(F9.bft1.t, 18)'), F9.bft1.bf, 1e-4, 'BF t1');
+  F9.bfr.forEach((x, i) => yakin(R(`ST.bfCor(F9.bfr[${i}].r, F9.bfr[${i}].n)`), x.bf, 1e-8, 'BF r ' + x.r)); yakin(R('ST.bfAnova([F9.bft.a, F9.bft.b], .5)'), R('ST.bfT(F9.bft.t, 25, 22)'), 1e-6, 'BF ANOVA k=2');
+  assert.ok(R('ST.bfTablo([[30,10],[10,30]])') > 100 && R('ST.bfTablo([[20,20],[20,20]])') < 1, 'çapraz tablo BF yönü');
+});
+t('F2 GEE: normal/binom/Poisson × bağımsız/değiştirilebilir; katsayı, sağlam ve model tabanlı SH, α = statsmodels', () => {
+  for (const [fam, col] of [['gaussian', 'yg'], ['binomial', 'yb'], ['poisson', 'yp']]) for (const cs of ['ind', 'exch']) { const r = R(`ST.gee(F9.gee.${col}, F9.gee.x.map(v=>[v]), ['x'], F9.gee.g, '${fam}', '${cs}')`), ref = F9.gee.ref[fam + '_' + cs];
+    dizi(r.coefs.map((c) => c.b), ref.b, 1e-6, fam + cs + ' b'); dizi(r.coefs.map((c) => c.seR), ref.se, 1e-5, fam + cs + ' seR'); dizi(r.coefs.map((c) => c.seM), ref.seN, 1e-5, fam + cs + ' seM'); if (cs === 'exch') yakin(r.alpha, ref.alpha, 1e-6, 'α'); }
+});
+t('F3 karma model rastgele kesişim + eğim (REML; yapılandırılmamış ve VC) = statsmodels MixedLM', () => {
+  let m = R("ST.mixedRS(F9.mix.y, F9.mix.x.map(v=>[v]), ['x'], F9.mix.g, F9.mix.x, 'un')"); dizi(m.coefs.map((c) => c.b), F9.mix.fe, 1e-5, 'β'); dizi(m.coefs.map((c) => c.se), F9.mix.bse.slice(0, 2), 1e-3, 'SH');
+  dizi([m.D[0][0], m.D[0][1], m.D[1][1], m.s2], [F9.mix.cov[0][0], F9.mix.cov[0][1], F9.mix.cov[1][1], F9.mix.scale], 1e-3, 'D, σ²');
+  m = R("ST.mixedRS(F9.mix.y, F9.mix.x.map(v=>[v]), ['x'], F9.mix.g, F9.mix.x, 'vc')"); dizi(m.coefs.map((c) => c.b), F9.mixvc.fe, 1e-5, 'β vc'); dizi([m.D[0][0], m.D[1][1], m.s2], [F9.mixvc.cov[0][0], F9.mixvc.cov[1][1], F9.mixvc.scale], 1e-3, 'vc');
+});
+t('F4 ARIMA kesin ML: (2,0,1) sabitli ve (1,1,1) sabitsiz; log olabilirlik, katsayılar (MA SPSS işaretli), öngörü = statsmodels', () => {
+  let a = R('ST.arimaML(F9.arima.y, 2, 0, 1, 3, true)'); yakin(a.ll, F9.arima.llf, 1e-8, 'll'); dizi(a.P, [F9.arima.p[0], F9.arima.p[1], F9.arima.p[2], -F9.arima.p[3]], 1e-4, 'φθ');
+  a = R('ST.arimaML(F9.arima.y2, 1, 1, 1, 3, false)'); yakin(a.ll, F9.arima.llf2, 1e-8, 'll2'); dizi(a.P, [F9.arima.p2[0], -F9.arima.p2[1]], 1e-4, 'φθ2'); dizi(a.fc, F9.arima.fc2, 1e-4, 'öngörü');
+});
+t('F5 karmaşık örneklem: ağırlıklı oran ortalaması SH (Taylor) ve regresyon SH = küme-sağlam × √(G/(G−1)); CATPCA/CATREG sayısal = PCA/OLS', () => {
+  const m = R('ST.csOrt(F9.gee.yg, F9.cs.w, null, F9.gee.g)'); yakin(m.m, F9.csm.m, 1e-12, 'ort'); yakin(m.se, F9.csm.se, 1e-10, 'SH');
+  const r = R("ST.csReg(F9.gee.yg, F9.gee.x.map(v=>[v]), ['x'], F9.cs.w, null, F9.gee.g)"); dizi(r.coefs.map((c) => c.b), F9.cs.b, 1e-9, 'B'); dizi(r.coefs.map((c) => c.se), F9.cs.se.map((v) => v * Math.sqrt(15 / 14)), 1e-8, 'SH');
+  ctx.Hc = F9.pca.H[0].map((_, j) => { const c = [...new Set(F9.pca.H.map((r) => r[j]))].sort((x, y) => x - y); return F9.pca.H.map((r) => c.indexOf(r[j])); }); ctx.Kc = F9.pca.H[0].map((_, j) => [...new Set(F9.pca.H.map((r) => r[j]))].sort((x, y) => x - y));
+  dizi(R("ST.catpca(Hc, Kc, ['numeric','numeric','numeric','numeric','numeric'], 2).lam"), F9.pca.ev.slice(0, 2), 1e-8, 'λ');
+  const c = R("ST.catreg(Hc[0], Kc[0], 'numeric', Hc.slice(1), Kc.slice(1), ['numeric','numeric','numeric','numeric'])"); dizi(c.coefs.map((x) => x.b), F9.catreg.beta, 1e-8, 'β'); yakin(c.r2, F9.catreg.r2, 1e-9, 'R²');
+  const o = R("ST.catreg(Hc[0], Kc[0], 'ordinal', Hc.slice(1), Kc.slice(1), ['ordinal','ordinal','nominal','ordinal'])"); assert.ok(o.r2 >= c.r2 - 1e-9, 'optimal ölçekleme R² sayısaldan küçük olamaz');
+});
+
+/* --- G: Faz 10 --- */
+t('G1 DFA (2 faktör, 8 madde; hata kovaryanslı model): F_min ≤ semopy, standart yükler ve faktör korelasyonu, χ²/CFI/TLI (N ölçeğinde) = semopy', () => {
+  const X = F9.cfa.X, N = X.length, p = X[0].length, m = X[0].map((_, j) => X.reduce((s, r) => s + r[j], 0) / N); ctx.S10 = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, r) => s + (r[a] - m[a]) * (r[b] - m[b]), 0) / (N - 1))); ctx.N10 = N;
+  const c = R('ST.cfa(S10, N10, { F: [[0,1,2,3],[4,5,6,7]] })'); assert.ok(c.conv, 'yakınsama'); assert.ok(c.F <= F9.cfa.fun + 1e-9, `F ${c.F} > semopy ${F9.cfa.fun}`); yakin(c.F, F9.cfa.fun, 1e-4, 'F');
+  dizi(c.std.slice(0, 8), F9.cfa.stdl, 2e-3, 'β'); yakin(c.std[16], F9.cfa.fcor, 1e-3, 'φ'); assert.equal(c.df, 19);
+  const chiN = N * c.F, chiBN = c.chiB / (N - 1) * N; yakin(chiN, F9.cfa.chi2, 1e-4, 'χ²'); yakin(chiBN, F9.cfa.chi2b, 1e-6, 'χ² taban');
+  yakin(1 - Math.max(chiN - c.df, 0) / Math.max(chiBN - c.dfB, chiN - c.df), F9.cfa.cfi, 1e-5, 'CFI'); yakin(((chiBN / c.dfB) - (chiN / c.df)) / ((chiBN / c.dfB) - 1), F9.cfa.tli, 1e-5, 'TLI');
+  const c2 = R('ST.cfa(S10, N10, { F: [[0,1,2,3],[4,5,6,7]], hk: [[5,6]] })'); assert.ok(c2.F <= F9.cfa.fun2 + 1e-9, 'F2'); dizi(c2.std.slice(0, 8), F9.cfa.stdl2, 2e-3, 'β2');
+  const mi = c.MI.find((x) => x.t === 'c' && x.i === 5 && x.j === 6); assert.ok(mi && mi.mi > 3.84 && Math.abs(mi.mi - (N - 1) * (c.F - c2.F)) < 2, 'MI ≈ Δχ²');
+});
+t('G2 Lawshe kritik KGO (tek yönlü α = .05, kesin binom) = Ayre ve Scally (2014) tablosu; KGO formülü', () => {
+  for (const [n, v] of [[5, 1], [7, 1], [8, .75], [9, .778], [10, .8], [11, .636], [12, .667], [15, .6], [20, .5], [30, .333], [40, .3]]) yakin(R(`ST.kgoKritik(${n}).kgo`), v, 1.5e-3, 'N=' + n);
+  yakin(R('ST.kgo([[1,1,1,2,1,3,1,1,1,1]])[0].kgo'), .6, 1e-12, 'KGO');
+});
+t('G3 söz dizimi blokları (DO IF, LOOP, DO REPEAT, VECTOR) ve yeni komutlar (COUNT, AGGREGATE, VARSTOCASES, CASESTOVARS) çeviride; .sav tarih biçimi okunur ve DATE11 yazılır', () => {
+  const ek = read(K + 'ek7.js'), io = read(K + 'io.js'), d5 = read(K + 'data5.js');
+  for (const k of ['DO\\s+IF', 'LOOP', 'DO\\s+REPEAT', 'VECTOR']) assert.ok(ek.includes(`/^${k}\\b/i.test(st)`), k);
+  for (const k of ['COUNT', 'AGGREGATE', 'VARSTOCASES', 'CASESTOVARS', 'NUMERIC']) assert.ok(ek.includes(`basla('${k}')`), k);
+  assert.match(io, /v\.fmt = 'tarih'/); assert.match(d5, /v\.fmt === 'tarih' \? \(20 << 16\) \| \(11 << 8\)/); assert.match(d5, /GERI\.kaydet\(\)/);
 });
 
 /* --- C: Supabase --- */

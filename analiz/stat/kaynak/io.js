@@ -145,15 +145,16 @@ const IO = (() => {
         });
         v.width = width; outVars.push(v); outCols.push(col); vi = groupEnd;
       } else if (v.isDate) {
-        outCols.push(cols[vi].map(x => x === null ? null : new Date((x + SPSS_EPOCH) * 1000).toISOString().slice(0, 10)));
-        v.type = 'string'; v.measure = 'nominal'; outVars.push(v);
+        /* Faz 10: tarih biçimli değişkenler 1970'ten gün sayısı + fmt 'tarih' olarak okunur (saat bilgisi atılır) */
+        outCols.push(cols[vi].map(x => x === null || !isFinite(x) ? null : Math.floor((x + SPSS_EPOCH) / 86400)));
+        v.fmt = 'tarih'; v.decimals = 0; v.measure = 'scale'; outVars.push(v);
       } else { outVars.push(v); outCols.push(cols[vi]); }
     }
     return { vars: outVars.map(clean), cols: outCols, meta: { encoding: enc, compression, cases: outCols[0] ? outCols[0].length : 0 } };
   }
   function clean(v) {
     const vl = {}; Object.keys(v.valueLabels).forEach(k => { vl[k] = v.valueLabels[k]; });
-    return { name: v.name, label: v.label, type: v.type, decimals: v.type === 'numeric' ? v.decimals : 0, measure: v.measure, valueLabels: vl, missing: v.missing, width: v.width || 8 };
+    return Object.assign({ name: v.name, label: v.label, type: v.type, decimals: v.type === 'numeric' ? v.decimals : 0, measure: v.measure, valueLabels: vl, missing: v.missing, width: v.width || 8 }, v.fmt ? { fmt: v.fmt } : {});
   }
 
   // ---------- CSV ----------
