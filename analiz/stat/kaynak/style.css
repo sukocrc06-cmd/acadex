@@ -277,3 +277,26 @@ a.brand{color:inherit;text-decoration:none}
 .wiz-opts{display:grid;gap:8px}.wiz-opt{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:600}.wiz-opt:hover{border-color:var(--acc);background:var(--accbg)}.wiz-opt small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
 .dlg textarea.syn{font-family:var(--mono);font-size:.8rem;min-height:320px;white-space:pre;tab-size:2}
 .welcome .marka{margin-top:22px;font-size:.72rem;color:var(--faint);line-height:1.5;max-width:640px}
+
+/* ===== Faz 8: denetçi ve rapor ===== */
+.denet{margin:0 18px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:.82rem}
+.denet.temiz{padding:9px 14px;color:var(--mute)}
+.denet.temiz .dn-ik{color:#2C7A4B;font-weight:800}
+.denet summary{cursor:pointer;padding:9px 14px;font-weight:700;color:var(--ink);list-style:none}
+.denet summary::-webkit-details-marker{display:none}
+.denet.var-u{border-color:#D9822B;background:color-mix(in srgb,#D9822B 7%,var(--panel))}
+.denet .dn-ik{color:var(--acc);margin-right:4px}
+.denet ul,.dn-l{margin:0;padding:0 14px 12px 14px;list-style:none;display:flex;flex-direction:column;gap:7px}
+.denet li,.dn-l li{line-height:1.5;padding-left:2px}
+.dn-e{display:inline-block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 7px;border-radius:999px;margin-right:7px;vertical-align:1px}
+.dn-u .dn-e{background:#D9822B;color:#fff}.dn-o .dn-e{background:var(--acc);color:#fff}.dn-h .dn-e{background:var(--line);color:var(--ink)}
+.dd-ozet{margin:6px 0 10px;font-size:.9rem}.dd-o{margin:10px 0;border-top:1px solid var(--line);padding-top:8px}.dd-o .lnk{font-weight:700;margin-bottom:6px;display:inline-block}
+.rp-dlg .dlg{width:min(980px,100%)!important}
+.rp{background:#fff;color:#111;font-family:'Times New Roman',Georgia,serif;font-size:15px;line-height:1.6;padding:28px 34px;border-radius:8px;max-height:62vh;overflow:auto;border:1px solid var(--line)}
+.rp .rp-h1{font-size:1.15rem;margin:6px 0 14px;font-family:inherit}.rp .rp-h2{font-size:1rem;margin:20px 0 8px;font-family:inherit}
+.rp .rp-p{text-align:justify;margin:0 0 10px}.rp .rp-cap{margin:2px 0}.rp .rp-t{margin:14px 0 18px;overflow-x:auto}
+.rp table.ot th,.rp table.ot td{font-family:inherit!important;font-size:13px}
+.rp .rp-kay{padding-left:36px;text-indent:-36px;margin:0 0 6px}
+.rp table.ot{font-family:inherit;color:#111}.rp table.ot th,.rp table.ot td{color:#111;background:none}
+.rp .rp-svg svg{max-width:100%;height:auto}
+@media (max-width:900px){.rp{padding:16px;font-size:14px}.denet{margin:0 10px 12px}}

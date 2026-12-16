@@ -66,7 +66,9 @@ t('A7 tarayıcı uygulaması: ham veri sunucuya gitmez (yalnız tablolar + APA),
   assert.match(p, /tablolar:/); assert.match(p, /apa:/); assert.doesNotMatch(p, /S\.ds|\.cols|DS\.get/);
   assert.match(d, /functions\.invoke\(AI\.FN/); assert.match(d, /FN: 'analiz-acikla'/); assert.match(d, /aiYukle\('\/js\/supabase-config\.js'\)/);
   const html = read('analiz/stat/index.html'), uzak = [...html.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]);
-  for (const u of new Set(uzak)) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/, u);
+  /* acadex.com.tr yalnız metin olarak geçer (Faz 8 kaynakça girdisi ve paket BENIOKU'su); yükleme değildir */
+  for (const u of new Set(uzak)) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/acadex\.com\.tr$/, u);
+  assert.doesNotMatch(html, /(src|href)=["'`]https:\/\/acadex\.com\.tr/);
 });
 
 /* --- B: hesap doğruluğu (SciPy referansları, 16.12.2026) --- */
@@ -138,6 +140,16 @@ t('E6 dosya seçici: girdi belgeye eklenir (şablon içeriğindeki girdi "Dosya 
   const app = read(K + 'app.js'), d5 = read(K + 'data5.js');
   assert.match(app, /return document\.adoptNode\(t\.content\.firstElementChild\)/); assert.match(app, /function dosyaSec\(accept, cb\) \{[^\n]*document\.body\.appendChild\(i\)/);
   for (const [ad, s] of [['app.js', app], ['data5.js', d5]]) assert.doesNotMatch(s, /h\(['`"]<input type="file"/, ad);
+});
+
+t('E7 Faz 8: denetçi runOut içinde, kartta ve Rapor menüsünde; bulgular/yöntem/paket bağlı; kaynakçada atıf yapılan her eser var; Türkçe ek', () => {
+  const ek = read(K + 'ek8.js'), app = read(K + 'app.js');
+  assert.match(app, /o\.denet = DENET\.calistir\(o\)/); assert.match(app, /\$\{DENET\.html\(o\)\}/); for (const f of ['dlgBulgular', 'dlgYontem', 'dlgDenetim', 'reproPaket']) assert.ok(app.includes(f + '()'), f);
+  for (const a of ['tind', 'anova', 'corr', 'linreg', 'logit', 'crosstab', 'reliab', 'efa']) assert.match(ek, new RegExp('DK\\.' + a + ' = '), a);
+  const atif = [...ek.matchAll(/cite\(([^)]*)\)/g)].flatMap((m) => m[1].split(',').map((x) => x.trim().replace(/'/g, ''))), kay = ek.slice(ek.indexOf('const KAYNAK'));
+  for (const k of new Set(atif)) assert.ok(new RegExp('(\\n  |get )' + k + '\\b').test(kay), 'kaynakçada yok: ' + k);
+  const c = {}; vm.createContext(c); vm.runInContext(ek.slice(ek.indexOf('  ek(no) {'), ek.indexOf('  p: v =>')).replace('  ek(no) {', 'this.ek = function (no) {').replace(/\},\s*$/, '};'), c);
+  assert.equal(c.ek('4.1'), "4.1'de"); assert.equal(c.ek('3'), "3'te"); assert.equal(c.ek('4.6'), "4.6'da"); assert.equal(c.ek('40'), "40'ta"); assert.equal(c.ek('4.10'), "4.10'da");
 });
 
 /* --- C: Supabase --- */
