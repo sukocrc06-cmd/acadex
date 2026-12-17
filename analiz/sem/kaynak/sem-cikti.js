@@ -93,7 +93,43 @@ const SC = (() => {
     const r2 = Object.entries(r.r2).filter(([a]) => !model.hata[a] && model.gizil.includes(a)); if (r2.length) t += r2.map(([a, v]) => `${esc(a)} için açıklanan varyans <i>R</i>² = ${apaS(v)}`).join('; ') + '.';
     return `<div class="apa"><span class="lbl">APA 7 · rapor taslağı</span>${t}</div>`;
   }
+
+  /* ====================== Faz 2 kartları ====================== */
+  const matris = (baslik, satAd, sutAd, M, o = {}) => { if (!satAd.length || !sutAd.length) return ''; const alt = o.alt; return `<div><div class="blk-title">${esc(baslik)}</div><div style="overflow-x:auto"><table class="ot"><thead><tr><th style="text-align:left"></th>${sutAd.map((a) => `<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${satAd.map((a, i) => `<tr><td class="rh">${esc(a)}</td>${sutAd.map((_, j) => { if (alt && j > i) return '<td></td>'; const v = M[i][j]; if (v === null || v === undefined) return '<td></td>'; const c = o.renk ? o.renk(v, i, j) : ''; return `<td class="${c}">${o.bicim ? o.bicim(v) : n3(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>${o.not ? `<div class="fn">${o.not}</div>` : ''}</div>`; };
+  function kartlar2(r, model, b) {
+    const out = [], H = r.H, obs = H.ad.slice(0, H.p);
+    /* etkiler */
+    const E = SEMM.etkiler(r), dolu = (M) => M.some((row) => row.some((v) => v !== 0));
+    if (E.hedef.length) { let g = ''; for (const [ad, M, MS] of [['Toplam etkiler', E.toplam, E.toplamS], ['Doğrudan etkiler', E.dogrudan, E.dogrudanS], ['Dolaylı etkiler', E.dolayli, E.dolayliS]]) { if (!dolu(M)) continue; g += matris(ad, E.hedef, E.kaynak, M) + matris(ad + ' (standartlaştırılmış)', E.hedef, E.kaynak, MS); }
+      g += '<div class="fn">Satırlar etkilenen, sütunlar etkileyen değişkenlerdir. Dolaylı etkilerin anlamlılığı (standart hata ve güven aralığı) bootstrap ile Faz 3\'te gelir.</div>';
+      out.push({ id: 'etki', baslik: 'Doğrudan, dolaylı ve toplam etkiler', tag: 'Effects', govde: g, kapali: !dolu(E.dolayli) }); }
+    /* değişiklik indeksleri */
+    const MI = b.mi || [], esik = b.miEsik || 4, mt = (ls) => ls.map((x) => `<tr><td class="rh">${esc(x.h)} ${x.tur === 'yol' ? '<span style="color:var(--faint)">&larr;</span>' : '<span style="color:var(--faint)">&harr;</span>'} ${esc(x.k)}</td><td>${n3(x.mi)}</td><td>${n3(x.epc)}</td><td>${n3(x.sepc)}</td><td><button class="btn sm" data-mi="${MI.indexOf(x)}" style="padding:3px 9px;font-size:.72rem">Modele ekle</button></td></tr>`);
+    const kv = MI.filter((x) => x.tur === 'kovaryans'), yl = MI.filter((x) => x.tur === 'yol'), bas = ['', 'M.I.', 'Par. değişimi', 'Std. değişim', ''];
+    out.push({ id: 'mi', baslik: 'Değişiklik indeksleri', tag: 'Modification Indices', govde: (MI.length ? tablo('Kovaryanslar', bas, mt(kv)) + tablo('Regresyon ağırlıkları', bas, mt(yl)) : `<div class="fn">Eşik ${esik} üzerinde değişiklik indeksi yok.</div>`) + `<div class="note">Değişiklik indeksi, o parametre serbest bırakılırsa χ²'nin yaklaşık ne kadar düşeceğini söyler (eşik: ${esik}). Yalnız kuramsal bir gerekçe varsa ekleyin; sırf uyumu artırmak için yapılan eklemeler modeli veriye uydurur ve başka örneklemde tekrarlanmayabilir. "Modele ekle" geri alınabilir; model yeniden çalıştırılmalıdır.</div>`, kapali: false });
+    /* artıklar */
+    const A = SEMM.artiklar(r), dikkat = (v) => (Math.abs(v) > 2.58 ? 'neg' : '');
+    out.push({ id: 'artik', baslik: 'Artık kovaryanslar', tag: 'Residual Moments', govde: matris('Standartlaştırılmış artık kovaryanslar', obs, obs, A.std, { alt: true, renk: dikkat, not: 'Normalize artık: (s − σ) / √((σᵢᵢσⱼⱼ + σᵢⱼ²)/n). Mutlak değeri 2,58\'i aşanlar (kırmızı) modelin o ilişkiyi iyi açıklamadığını gösterir.' }) + matris('Artık kovaryanslar (S − Σ)', obs, obs, A.ham, { alt: true }), kapali: true });
+    /* momentler */
+    const cor = (M) => M.map((row, i) => row.map((v, j) => v / Math.sqrt(M[i][i] * M[j][j])));
+    const tum = H.ad.map((a, k) => k).filter((k) => !(model.hata && model.hata[H.ad[k]])), Ct = tum.map((i) => tum.map((j) => r.C[i][j] / Math.sqrt(r.C[i][i] * r.C[j][j])));
+    out.push({ id: 'moment', baslik: 'Örneklem ve örtük momentler', tag: 'Sample / Implied Moments', govde: matris('Örneklem kovaryansları', obs, obs, r.Sm, { alt: true }) + matris('Örneklem korelasyonları', obs, obs, cor(r.Sm), { alt: true }) + matris('Örtük kovaryanslar', obs, obs, r.Sg, { alt: true }) + matris('Örtük korelasyonlar (bütün değişkenler)', tum.map((k) => H.ad[k]), tum.map((k) => H.ad[k]), Ct, { alt: true }), kapali: true });
+    /* normallik */
+    const N = b.normal; if (N) { const tek = N.tek.map((x) => tr(esc(x.ad), n3(x.min), n3(x.max), n3(x.sk), { v: n3(x.skKO), c: Math.abs(x.skKO) > 2.58 ? 'neg' : '' }, n3(x.ku), { v: n3(x.kuKO), c: Math.abs(x.kuKO) > 2.58 ? 'neg' : '' })); if (N.mardia !== null) tek.push(tr('<b>Çok değişkenli (Mardia)</b>', '', '', '', '', n3(N.mardia), { v: n3(N.mardiaKO), c: Math.abs(N.mardiaKO) > 5 ? 'neg' : '' }));
+      const uz = N.uzak.slice(0, b.uzakTam ? 100 : 15).map((x) => tr(x.vaka, n3(x.d2), n3(x.p1), { v: n3(x.p2), c: x.p2 < 0.05 ? 'neg' : '' }));
+      out.push({ id: 'normal', baslik: 'Normallik ve uç değerler', tag: 'Assessment of Normality', govde: tablo('Normallik değerlendirmesi', ['Değişken', 'En küçük', 'En büyük', 'Çarpıklık', 'K.O.', 'Basıklık', 'K.O.'], tek, 'Çarpıklık ve basıklık (fazlalık) N bölenli momentlerle; K.O. = değer / standart hata. |K.O.| > 2,58 tek değişkenli normallikten anlamlı sapma; Mardia K.O. > 5 çok değişkenli normallikten belirgin sapma olarak yorumlanır (Bentler, 2005). Sapma varsa Faz 3\'teki bootstrap önerilir.') + tablo('Ağırlık merkezine en uzak gözlemler (Mahalanobis d²)', ['Vaka', 'd²', 'p1', 'p2'], uz, `p1: tek gözlem için P(χ²${N.tek.length} > d²). p2: k'ıncı en büyük d²'nin bu kadar büyük olma olasılığı; p2 < .05 olası uç değer. İlk ${uz.length} vaka gösteriliyor.`), kapali: true }); }
+    /* faktör puan ağırlıkları */
+    const PA = SEMM.puanAgirlik(r); if (PA.gizil.length) out.push({ id: 'puan', baslik: 'Faktör puanı ağırlıkları', tag: 'Factor Score Weights', govde: matris('Regresyon yöntemi ağırlıkları', PA.gizil, PA.gozlenen, PA.w) + '<div class="fn">Faktör puanı = ağırlıklar × (gözlenen − ortalama). Puanları veri setine kaydetme Faz 6\'da gelir.</div>', kapali: true });
+    /* ölçme geçerliliği */
+    const G = SEMM.gecerlilik(r); if (G.F.length) { const ad = G.F.map((f) => f.ad), msv = G.F.map((f, i) => Math.max(0, ...G.kor[i].filter((_, j) => j !== i).map((v) => v * v)));
+      const sat = G.F.map((f, i) => tr(esc(f.ad), f.k, { v: n3(f.cr), c: f.cr >= 0.7 ? 'sig' : 'lb' }, { v: n3(f.ave), c: f.ave >= 0.5 ? 'sig' : 'lb' }, G.F.length > 1 ? { v: n3(msv[i]), c: msv[i] < f.ave ? '' : 'lb' } : '', { v: n3(f.alfa), c: f.alfa >= 0.7 ? 'sig' : 'lb' }, f.capraz ? 'çapraz yük var' : ''));
+      const fl = G.kor.map((row, i) => row.map((v, j) => (i === j ? Math.sqrt(G.F[i].ave) : v)));
+      let g = tablo('Güvenirlik ve yakınsak geçerlilik', ['Gizil', 'Gösterge', 'CR', 'AVE', 'MSV', 'Cronbach α', ''], sat, 'CR = (Σλ)² / ((Σλ)² + Σ(1 − λ²)), AVE = Σλ²/k (λ: standartlaştırılmış yük). Yol gösterici ölçütler: CR ≥ .70, AVE ≥ .50, MSV < AVE (Hair ve ark., 2019).');
+      if (G.F.length > 1) g += matris('Fornell-Larcker ölçütü', ad, ad, fl, { alt: true, renk: (v, i, j) => (i === j ? 'sig' : Math.abs(v) >= Math.min(fl[i][i], fl[j][j]) ? 'neg' : ''), not: 'Köşegen: √AVE; altı: gizil değişkenler arası korelasyon. Ayırt edici geçerlilik için her köşegen değeri kendi satır ve sütunundaki korelasyonlardan büyük olmalıdır (Fornell ve Larcker, 1981).' }) + matris('HTMT oranı', ad, ad, G.htmt, { alt: true, bicim: (v) => (v === null ? '' : n3(v)), renk: (v) => (v === null ? '' : v >= 0.9 ? 'neg' : v >= 0.85 ? 'lb' : ''), not: 'Heterotrait-monotrait oranı (Henseler, Ringle ve Sarstedt, 2015). .85 (kavramsal olarak benzer yapılarda .90) altı ayırt edici geçerliliği destekler.' });
+      out.push({ id: 'gecer', baslik: 'Ölçme geçerliliği', tag: 'Acadex ek modülü', govde: g + '<div class="fn">Bu ölçüler AMOS\'un standart çıktısında yoktur; Acadex ek ölçme değerlendirmesidir. Çapraz yükü olan göstergelerde CR/AVE yorumlanırken dikkatli olunmalıdır.</div>', kapali: false }); }
+    return out;
+  }
   /* kart → sekmeyle ayrılmış metin (kopyala) */
   function metne(html) { const d = document.createElement('div'); d.innerHTML = html; return [...d.querySelectorAll('table')].map((t) => { const bas = t.previousElementSibling ? t.previousElementSibling.textContent + '\n' : ''; return bas + [...t.rows].map((r) => [...r.cells].map((c) => c.textContent.trim()).join('\t')).join('\n'); }).join('\n\n') || d.textContent; }
-  return { eslestir, kartlar, karsilastirma, metne, pYaz };
+  return { eslestir, kartlar, kartlar2, karsilastirma, metne, pYaz };
 })();

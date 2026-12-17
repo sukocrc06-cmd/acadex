@@ -1,0 +1,490 @@
+{
+ "aciklama": "Acadex SEM'in IBM SPSS Amos özelliklerine yakınlığı. Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı (sınırlı/yakında). Ek Acadex özellikleri (CR/AVE/HTMT, APA metni, Türkçe rehber) sayılmaz.",
+ "guncel_faz": 2,
+ "ozellik": [
+  {
+   "grup": "Çizim",
+   "ad": "Gizil, gözlenen ve hata terimi çizimi",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-tuval.js",
+    "desen": "gizil"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Gösterge aracı (gizile gösterge + hata ekleme)",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-model.js",
+    "desen": "function gostergeEkle"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Değişken listesinden diyagrama sürükle-bırak",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-tuval.js",
+    "desen": "birak"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Geri al / yinele",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "function geri"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Parametre sabitleme ve etiketleme (nesne özellikleri)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "ozPanel"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Eşitlik kısıtları (aynı etiket = aynı parametre)",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "same label|aynı etiket|etiket"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Diyagram üzerinde ham/standart kestirimler",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-tuval.js",
+    "desen": "S\\.mod"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Diyagramı resim olarak dışa aktarma",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "function diyagramIndir"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Otomatik yerleşim (touch up)",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-model.js",
+    "desen": "function yerlesim"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Model tanımlama ön denetimi",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-model.js",
+    "desen": "function denetle"
+   }
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Metin makroları ve şekil başlığı (\\\\cmin vb.)",
+   "agirlik": 1,
+   "faz": 6,
+   "durum": 0
+  },
+  {
+   "grup": "Çizim",
+   "ad": "Program/sözdizimi ile model girişi (Amos Program Editor karşılığı: lavaan sözdizimi)",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 0.5,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-model.js",
+    "desen": "function sozdizimiOku"
+   }
+  },
+  {
+   "grup": "Veri",
+   "ad": "SPSS .sav okuma",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "readSav"
+   }
+  },
+  {
+   "grup": "Veri",
+   "ad": "CSV / Excel okuma",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "loadXLSX"
+   }
+  },
+  {
+   "grup": "Veri",
+   "ad": "Özet veri girişi (kovaryans/korelasyon matrisi + N)",
+   "agirlik": 2,
+   "faz": 6,
+   "durum": 0
+  },
+  {
+   "grup": "Veri",
+   "ad": "Eksik veri: FIML",
+   "agirlik": 3,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Veri",
+   "ad": "Veri atama (imputation)",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Maksimum olabilirlik (ML)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function kestir"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "GLS / ULS / SLS / ADF",
+   "agirlik": 2,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Bootstrap (yüzdelik, düzeltilmiş güven aralığı)",
+   "agirlik": 3,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Bollen-Stine bootstrap",
+   "agirlik": 2,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Bayesçi kestirim (MCMC)",
+   "agirlik": 2,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Sıralı / sansürlü veri",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Karışım (mixture) modelleri",
+   "agirlik": 1,
+   "faz": 0,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Belirtim araması (specification search)",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Özyinelemeli olmayan (geri beslemeli) modeller + kararlılık indeksi",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Model notları ve serbestlik derecesi hesabı",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "notlar"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Regresyon ağırlıkları (S.E., C.R., p)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "tahmin"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Standartlaştırılmış regresyon ağırlıkları",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "[Ss]tandartlaştırılmış"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Kovaryans, korelasyon ve varyans tabloları",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "Korelasyon|korelasyon"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Açıklanan varyans (SMC / R²)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "r2"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Tam uyum tablosu (CMIN, RMR/GFI, baseline, parsimony, RMSEA, AIC, ECVI, HOELTER)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "hoelter05"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Doğrudan, dolaylı ve toplam etkiler",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function etkiler"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Standartlaştırılmış etkiler",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "dolayliS"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Değişiklik indeksleri ve beklenen parametre değişimi",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function degisiklik"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Artık momentler ve standartlaştırılmış artıklar",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function artiklar"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Örneklem ve örtük momentler",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "Örtük kovaryanslar"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Normallik değerlendirmesi (tek değişkenli + Mardia)",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "mardiaKO"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Uç değerler (Mahalanobis d², p1, p2)",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "p2: binomUst"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Faktör puanı ağırlıkları",
+   "agirlik": 1,
+   "faz": 2,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function puanAgirlik"
+   }
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Kestirimlerin kovaryans/korelasyonları",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Parametre farkları için kritik oranlar",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Dolaylı etkinin anlamlılığı (bootstrap S.E./GA)",
+   "agirlik": 3,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Çıktı",
+   "ad": "Kullanıcı tanımlı kestirimler (a*b vb.)",
+   "agirlik": 2,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Çoklu",
+   "ad": "Çoklu grup analizi",
+   "agirlik": 3,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Çoklu",
+   "ad": "Değişmezlik ve iç içe model karşılaştırması (Manage Models)",
+   "agirlik": 3,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Çoklu",
+   "ad": "Model karşılaştırma (χ² farkı)",
+   "agirlik": 2,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Çoklu",
+   "ad": "Ortalamalar ve kesişimler",
+   "agirlik": 2,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Çoklu",
+   "ad": "Gizil büyüme modelleri",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Dosya",
+   "ad": "Proje kaydet / aç",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "function projeKaydet"
+   }
+  },
+  {
+   "grup": "Dosya",
+   "ad": "Çıktıyı kopyalama / Word-Excel aktarımı",
+   "agirlik": 2,
+   "faz": 6,
+   "durum": 0.3,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "function metne"
+   }
+  },
+  {
+   "grup": "Dosya",
+   "ad": "Faktör puanlarını veri setine kaydetme",
+   "agirlik": 1,
+   "faz": 6,
+   "durum": 0
+  }
+ ]
+}

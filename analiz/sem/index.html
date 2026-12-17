@@ -650,7 +650,7 @@ const SEMM = (() => {
     for (const s of satir) if (s.tur === 'varyans' && !s.sabit && s.deger < 0) uyari.push({ kod: 'heywood', metin: `${s.h} için negatif varyans (${s.deger.toFixed(3)}): uygunsuz çözüm (Heywood durumu). Sonuçları yorumlamadan önce modeli gözden geçirin.` });
     for (const a of Object.keys(r2)) if (r2[a] > 1.0000001) uyari.push({ kod: 'heywood', metin: `${a} için R² > 1: uygunsuz çözüm.` });
     if (df < 0) uyari.push({ kod: 'df', metin: `Serbestlik derecesi negatif (${df}): model tanımlanamaz. Serbest parametre sayısını azaltın.` });
-    return { H, t, F, chi2, df, q, p, pstar, N, n, lik, yakinsadi: yak, iter: it, satir, r2, Sg: O.Sg, Sm, C: O.C, uyari, kovT, uyum: uyum(chi2, df, q, p, Sm, O.Sg, cur.W, N, n, ldS, lik, mom) };
+    return { H, t, F, chi2, df, q, p, pstar, N, n, lik, yakinsadi: yak, iter: it, satir, r2, Sg: O.Sg, Sm, C: O.C, uyari, kovT, uyum: uyum(chi2, df, q, p, Sm, O.Sg, cur.W, N, n, ldS, lik, mom), _ic: { O, W, WD, Hi, model } };
   }
 
   /* ---------- uyum indeksleri (AMOS düzeni) ---------- */
@@ -676,7 +676,66 @@ const SEMM = (() => {
       pratio: df / dfB, pnfi: (df / dfB) * nfi, pcfi: (df / dfB) * cfi, ncp: Math.max(chi2 - df, 0), aic: chi2 + 2 * q, ecvi: (chi2 + 2 * q) / n, ll, ll1, aicLL: -2 * ll + 2 * q, bicLL: -2 * ll + q * Math.log(N), hoelter05: hoelter(0.05), hoelter01: hoelter(0.01), q, N, n, lik };
   }
 
-  return { kestir, momentler, hazirla, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
+
+  /* ====================== Faz 2 · AMOS çıktısının geri kalanı (18.12.2026) ======================
+     Hepsi kestirim sonucundan (r) türetilir; yeni kestirim yapmaz. Formüller dosya başındaki RAM gösterimine dayanır. */
+  const vekGI = (O, p, k) => { const v = new Float64Array(p); for (let a = 0; a < p; a++) v[a] = O.B[a][k]; return v; };
+  /* tek bir (eklenecek) parametrenin ∂Σ/∂θ'sı: A(i←j) ya da S(i,j) */
+  function deltaTek(O, p, tur, i, j) { const D = sifir(p, p), g = vekGI(O, p, i); if (tur === 'A') { const h = new Float64Array(p); for (let a = 0; a < p; a++) h[a] = O.C[a][j]; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) D[a][b] = g[a] * h[b] + h[a] * g[b]; } else { const gj = vekGI(O, p, j); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) D[a][b] = i === j ? g[a] * g[b] : g[a] * gj[b] + gj[a] * g[b]; } return D; }
+  /* Değişiklik indeksleri (Sörbom): MI = (n/2)·g²/(H_jj − H_jf H_ff⁻¹ H_fj), EPC = −g/(…). Adaylar: tanımlı olmayan
+     kovaryanslar (dışsal değişkenler/hatalar arasında) ve yük/yol (döngü oluşturmayan, hataya gitmeyen). esik altı atılır. */
+  function degisiklik(r, esik = 4) {
+    const { O, W, WD, Hi, model } = r._ic, H = r.H, p = H.p, m = H.m; if (!Hi) return [];
+    const Rm = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Rm[i][j] = O.Sg[i][j] - r.Sm[i][j];
+    const M = carp(carp(W, Rm), W), Cd = O.C.map((row, i) => row[i]);
+    const var_ = new Set(H.girdi.map((g) => g.tur + ':' + g.i + ':' + g.j)), hata = (k) => !!(model.hata && model.hata[H.ad[k]]), dissal = (k) => !H.ic.has(H.ad[k]);
+    const cocuk = Array.from({ length: m }, () => []); for (const g of H.girdi) if (g.tur === 'A') cocuk[g.j].push(g.i);
+    const ulasir = (a, b) => { const z = new Set([a]), q = [a]; while (q.length) { const u = q.shift(); if (u === b) return true; for (const v of cocuk[u]) if (!z.has(v)) { z.add(v); q.push(v); } } return false; };
+    const aday = [];
+    for (let i = 0; i < m; i++) for (let j = 0; j < i; j++) if (dissal(i) && dissal(j) && !var_.has('S:' + i + ':' + j) && !var_.has('S:' + j + ':' + i)) aday.push({ tur: 'S', i, j });
+    for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) { if (i === j || hata(i) || hata(j) || var_.has('A:' + i + ':' + j) || var_.has('A:' + j + ':' + i)) continue; if (dissal(i) && i >= p) continue; /* dışsal giziller yordanmaz */ if (ulasir(i, j)) continue; /* döngü */ if (i >= p && j < p && !H.ic.has(H.ad[i])) continue; aday.push({ tur: 'A', i, j }); }
+    const q = Hi.length, out = [];
+    for (const a of aday) { const D = deltaTek(O, p, a.tur, a.i, a.j); let g = 0; for (let x = 0; x < p; x++) for (let y = 0; y < p; y++) g += M[x][y] * D[y][x];
+      const WDj = carp(W, D), hjj = iz(WDj, WDj), hjf = new Float64Array(q); for (let f = 0; f < q; f++) hjf[f] = iz(WDj, WD[f]); let qf = 0; for (let a1 = 0; a1 < q; a1++) { let s = 0; for (let b1 = 0; b1 < q; b1++) s += Hi[a1][b1] * hjf[b1]; qf += hjf[a1] * s; }
+      const sch = hjj - qf; if (!(sch > 1e-10)) continue; const mi = (r.n / 2) * g * g / sch, epc = -g / sch; if (!(mi >= esik)) continue;
+      const sepc = a.tur === 'A' ? epc * Math.sqrt(Cd[a.j]) / Math.sqrt(Cd[a.i]) : epc / Math.sqrt(Cd[a.i] * Cd[a.j]);
+      out.push({ tur: a.tur === 'A' ? 'yol' : 'kovaryans', h: H.ad[a.i], k: H.ad[a.j], mi, epc, sepc }); }
+    return out.sort((x, y) => y.mi - x.mi);
+  }
+  /* artık momentler: ham (S − Σ) ve normalize artık (Jöreskog-Sörbom): (s−σ)/√((σii σjj + σij²)/n) */
+  function artiklar(r) { const p = r.p, S = r.Sm, G = r.Sg, ham = sifir(p, p), std = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) { ham[i][j] = S[i][j] - G[i][j]; std[i][j] = ham[i][j] / Math.sqrt((G[i][i] * G[j][j] + G[i][j] * G[i][j]) / r.n); } return { ham, std }; }
+  /* doğrudan / dolaylı / toplam etkiler (hata terimleri hariç): T = (I−A)⁻¹ − I, dolaylı = T − A; standart: × sd(kaynak)/sd(hedef) */
+  function etkiler(r) { const { O, model } = r._ic, H = r.H, ix = H.ad.map((a, k) => k).filter((k) => !(model.hata && model.hata[H.ad[k]])), sd = O.C.map((row, i) => Math.sqrt(Math.max(row[i], 0)));
+    const T = (i, j) => O.B[i][j] - (i === j ? 1 : 0), A = (i, j) => O.A[i][j]; const hedef = ix.filter((i) => H.ic.has(H.ad[i])), kaynak = ix.filter((j) => hedef.some((i) => i !== j && Math.abs(T(i, j)) > 1e-12));
+    const mat = (f, s) => hedef.map((i) => kaynak.map((j) => { const v = i === j ? 0 : f(i, j) * (s ? sd[j] / sd[i] : 1); return Math.abs(v) < 1e-12 ? 0 : v; }));
+    return { hedef: hedef.map((i) => H.ad[i]), kaynak: kaynak.map((j) => H.ad[j]), toplam: mat(T), dogrudan: mat(A), dolayli: mat((i, j) => T(i, j) - A(i, j)), toplamS: mat(T, 1), dogrudanS: mat(A, 1), dolayliS: mat((i, j) => T(i, j) - A(i, j), 1) }; }
+  /* faktör puanı ağırlıkları (regresyon yöntemi): W = Cov(gizil, gözlenen)·Σ⁻¹ */
+  function puanAgirlik(r) { const { O, W, model } = r._ic, H = r.H, p = H.p, lat = []; for (let k = p; k < H.m; k++) if (!(model.hata && model.hata[H.ad[k]])) lat.push(k); return { gizil: lat.map((k) => H.ad[k]), gozlenen: H.ad.slice(0, p), w: lat.map((k) => { const row = new Float64Array(p); for (let j = 0; j < p; j++) { let s = 0; for (let a = 0; a < p; a++) s += O.C[k][a] * W[a][j]; row[j] = s; } return row; }) }; }
+  /* normallik (AMOS "Assessment of normality"): çarpıklık/basıklık N bölenli momentlerle, K.O. = değer/√(6/N), /√(24/N);
+     Mardia çok değişkenli basıklık b2p − p(p+2), K.O. = …/√(8p(p+2)/N); Mahalanobis d² (N bölenli kovaryans), p1 = P(χ²p > d²),
+     p2 = en büyük k'ıncı değerin bu kadar büyük olma olasılığı = P(Binom(N, p1) ≥ k) */
+  function normallik(cols, adlar) { const p = cols.length, n0 = p ? cols[0].length : 0, ok = []; for (let r = 0; r < n0; r++) if (cols.every((c) => typeof c[r] === 'number' && isFinite(c[r]))) ok.push(r); const N = ok.length; if (N < 3) return null;
+    const tek = cols.map((c, j) => { const x = ok.map((r) => c[r]), mu = x.reduce((a, b) => a + b, 0) / N; let m2 = 0, m3 = 0, m4 = 0; for (const v of x) { const d = v - mu; m2 += d * d; m3 += d * d * d; m4 += d * d * d * d; } m2 /= N; m3 /= N; m4 /= N; const sk = m3 / Math.pow(m2, 1.5), ku = m4 / (m2 * m2) - 3; return { ad: adlar[j], min: Math.min(...x), max: Math.max(...x), sk, skKO: sk / Math.sqrt(6 / N), ku, kuKO: ku / Math.sqrt(24 / N), mu }; });
+    const K = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j <= i; j++) { let s = 0; for (const r of ok) s += (cols[i][r] - tek[i].mu) * (cols[j][r] - tek[j].mu); K[i][j] = K[j][i] = s / N; }
+    const L = chol(K); if (!L) return { tek, N, mardia: null, uzak: [] }; const Ki = cholTers(L), d2 = ok.map((r) => { const z = cols.map((c, j) => c[r] - tek[j].mu); let s = 0; for (let a = 0; a < p; a++) { let t = 0; for (let b = 0; b < p; b++) t += Ki[a][b] * z[b]; s += z[a] * t; } return { r, d2: s }; });
+    const b2p = d2.reduce((a, x) => a + x.d2 * x.d2, 0) / N, mardia = b2p - p * (p + 2), mardiaKO = mardia / Math.sqrt(8 * p * (p + 2) / N);
+    const sira = d2.slice().sort((a, b) => b.d2 - a.d2).slice(0, 100), lfak = (k) => lgam(k + 1), binomUst = (n, k, q) => { if (q <= 0) return 0; if (q >= 1) return 1; let s = 0; for (let j = k; j <= n; j++) { const l = lfak(n) - lfak(j) - lfak(n - j) + j * Math.log(q) + (n - j) * Math.log(1 - q); s += Math.exp(l); if (j > k + 50 && Math.exp(l) < 1e-16) break; } return Math.min(1, s); };
+    const uzak = sira.map((x, k) => { const p1 = 1 - pchisq(x.d2, p); return { vaka: x.r + 1, d2: x.d2, p1, p2: binomUst(N, k + 1, p1) }; });
+    return { tek, N, mardia, mardiaKO, uzak };
+  }
+  /* ölçme geçerliliği (AMOS çekirdeğinde yok; Acadex ek modülü): CR, AVE, α, √AVE ile Fornell-Larcker, HTMT (Henseler, Ringle ve Sarstedt, 2015).
+     Yalnız tek faktöre yüklenen, gözlenen göstergeli giziller; çapraz yükte not düşülür. */
+  function gecerlilik(r) { const { O, model } = r._ic, H = r.H, p = H.p, Cd = O.C.map((row, i) => row[i]), sd = Cd.map((v) => Math.sqrt(Math.max(v, 0))), Sm = r.Sm, sdS = Sm.map((row, i) => Math.sqrt(row[i])), cor = (a, b) => Sm[a][b] / (sdS[a] * sdS[b]);
+    const yukler = new Map(); for (const g of H.girdi) if (g.tur === 'A' && g.i < p && g.j >= p && !(model.hata && model.hata[H.ad[g.j]])) { if (!yukler.has(g.j)) yukler.set(g.j, []); const v = g.k === undefined ? g.sabit : r.t[g.k]; yukler.get(g.j).push({ i: g.i, std: v * sd[g.j] / sd[g.i] }); }
+    const ebeveyn = new Map(); for (const [j, ls] of yukler) for (const l of ls) ebeveyn.set(l.i, (ebeveyn.get(l.i) || 0) + 1);
+    const F = [...yukler.entries()].filter(([, ls]) => ls.length >= 2).map(([j, ls]) => { const sl = ls.reduce((a, l) => a + l.std, 0), se = ls.reduce((a, l) => a + (1 - l.std * l.std), 0), k = ls.length, ix = ls.map((l) => l.i); let vt = 0, vs = 0; for (const a of ix) { vs += Sm[a][a]; for (const b of ix) vt += Sm[a][b]; }
+      return { j, ad: H.ad[j], k, cr: (sl * sl) / (sl * sl + se), ave: ls.reduce((a, l) => a + l.std * l.std, 0) / k, alfa: (k / (k - 1)) * (1 - vs / vt), capraz: ls.some((l) => ebeveyn.get(l.i) > 1), ix }; });
+    const kor = F.map((a) => F.map((b) => (a === b ? 1 : O.C[a.j][b.j] / (sd[a.j] * sd[b.j]))));
+    const ort = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length, mono = (f) => { const v = []; for (let a = 0; a < f.ix.length; a++) for (let b = a + 1; b < f.ix.length; b++) v.push(cor(f.ix[a], f.ix[b])); return ort(v); };
+    const htmt = F.map((a) => F.map((b) => { if (a === b) return null; const h = []; for (const x of a.ix) for (const y of b.ix) h.push(cor(x, y)); return ort(h) / Math.sqrt(mono(a) * mono(b)); }));
+    return { F: F.map(({ ix, j, ...x }) => x), kor, htmt }; }
+
+  return { kestir, momentler, hazirla, degisiklik, artiklar, etkiler, puanAgirlik, normallik, gecerlilik, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
 })();
 
 
@@ -944,9 +1003,45 @@ const SC = (() => {
     const r2 = Object.entries(r.r2).filter(([a]) => !model.hata[a] && model.gizil.includes(a)); if (r2.length) t += r2.map(([a, v]) => `${esc(a)} için açıklanan varyans <i>R</i>² = ${apaS(v)}`).join('; ') + '.';
     return `<div class="apa"><span class="lbl">APA 7 · rapor taslağı</span>${t}</div>`;
   }
+
+  /* ====================== Faz 2 kartları ====================== */
+  const matris = (baslik, satAd, sutAd, M, o = {}) => { if (!satAd.length || !sutAd.length) return ''; const alt = o.alt; return `<div><div class="blk-title">${esc(baslik)}</div><div style="overflow-x:auto"><table class="ot"><thead><tr><th style="text-align:left"></th>${sutAd.map((a) => `<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${satAd.map((a, i) => `<tr><td class="rh">${esc(a)}</td>${sutAd.map((_, j) => { if (alt && j > i) return '<td></td>'; const v = M[i][j]; if (v === null || v === undefined) return '<td></td>'; const c = o.renk ? o.renk(v, i, j) : ''; return `<td class="${c}">${o.bicim ? o.bicim(v) : n3(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>${o.not ? `<div class="fn">${o.not}</div>` : ''}</div>`; };
+  function kartlar2(r, model, b) {
+    const out = [], H = r.H, obs = H.ad.slice(0, H.p);
+    /* etkiler */
+    const E = SEMM.etkiler(r), dolu = (M) => M.some((row) => row.some((v) => v !== 0));
+    if (E.hedef.length) { let g = ''; for (const [ad, M, MS] of [['Toplam etkiler', E.toplam, E.toplamS], ['Doğrudan etkiler', E.dogrudan, E.dogrudanS], ['Dolaylı etkiler', E.dolayli, E.dolayliS]]) { if (!dolu(M)) continue; g += matris(ad, E.hedef, E.kaynak, M) + matris(ad + ' (standartlaştırılmış)', E.hedef, E.kaynak, MS); }
+      g += '<div class="fn">Satırlar etkilenen, sütunlar etkileyen değişkenlerdir. Dolaylı etkilerin anlamlılığı (standart hata ve güven aralığı) bootstrap ile Faz 3\'te gelir.</div>';
+      out.push({ id: 'etki', baslik: 'Doğrudan, dolaylı ve toplam etkiler', tag: 'Effects', govde: g, kapali: !dolu(E.dolayli) }); }
+    /* değişiklik indeksleri */
+    const MI = b.mi || [], esik = b.miEsik || 4, mt = (ls) => ls.map((x) => `<tr><td class="rh">${esc(x.h)} ${x.tur === 'yol' ? '<span style="color:var(--faint)">&larr;</span>' : '<span style="color:var(--faint)">&harr;</span>'} ${esc(x.k)}</td><td>${n3(x.mi)}</td><td>${n3(x.epc)}</td><td>${n3(x.sepc)}</td><td><button class="btn sm" data-mi="${MI.indexOf(x)}" style="padding:3px 9px;font-size:.72rem">Modele ekle</button></td></tr>`);
+    const kv = MI.filter((x) => x.tur === 'kovaryans'), yl = MI.filter((x) => x.tur === 'yol'), bas = ['', 'M.I.', 'Par. değişimi', 'Std. değişim', ''];
+    out.push({ id: 'mi', baslik: 'Değişiklik indeksleri', tag: 'Modification Indices', govde: (MI.length ? tablo('Kovaryanslar', bas, mt(kv)) + tablo('Regresyon ağırlıkları', bas, mt(yl)) : `<div class="fn">Eşik ${esik} üzerinde değişiklik indeksi yok.</div>`) + `<div class="note">Değişiklik indeksi, o parametre serbest bırakılırsa χ²'nin yaklaşık ne kadar düşeceğini söyler (eşik: ${esik}). Yalnız kuramsal bir gerekçe varsa ekleyin; sırf uyumu artırmak için yapılan eklemeler modeli veriye uydurur ve başka örneklemde tekrarlanmayabilir. "Modele ekle" geri alınabilir; model yeniden çalıştırılmalıdır.</div>`, kapali: false });
+    /* artıklar */
+    const A = SEMM.artiklar(r), dikkat = (v) => (Math.abs(v) > 2.58 ? 'neg' : '');
+    out.push({ id: 'artik', baslik: 'Artık kovaryanslar', tag: 'Residual Moments', govde: matris('Standartlaştırılmış artık kovaryanslar', obs, obs, A.std, { alt: true, renk: dikkat, not: 'Normalize artık: (s − σ) / √((σᵢᵢσⱼⱼ + σᵢⱼ²)/n). Mutlak değeri 2,58\'i aşanlar (kırmızı) modelin o ilişkiyi iyi açıklamadığını gösterir.' }) + matris('Artık kovaryanslar (S − Σ)', obs, obs, A.ham, { alt: true }), kapali: true });
+    /* momentler */
+    const cor = (M) => M.map((row, i) => row.map((v, j) => v / Math.sqrt(M[i][i] * M[j][j])));
+    const tum = H.ad.map((a, k) => k).filter((k) => !(model.hata && model.hata[H.ad[k]])), Ct = tum.map((i) => tum.map((j) => r.C[i][j] / Math.sqrt(r.C[i][i] * r.C[j][j])));
+    out.push({ id: 'moment', baslik: 'Örneklem ve örtük momentler', tag: 'Sample / Implied Moments', govde: matris('Örneklem kovaryansları', obs, obs, r.Sm, { alt: true }) + matris('Örneklem korelasyonları', obs, obs, cor(r.Sm), { alt: true }) + matris('Örtük kovaryanslar', obs, obs, r.Sg, { alt: true }) + matris('Örtük korelasyonlar (bütün değişkenler)', tum.map((k) => H.ad[k]), tum.map((k) => H.ad[k]), Ct, { alt: true }), kapali: true });
+    /* normallik */
+    const N = b.normal; if (N) { const tek = N.tek.map((x) => tr(esc(x.ad), n3(x.min), n3(x.max), n3(x.sk), { v: n3(x.skKO), c: Math.abs(x.skKO) > 2.58 ? 'neg' : '' }, n3(x.ku), { v: n3(x.kuKO), c: Math.abs(x.kuKO) > 2.58 ? 'neg' : '' })); if (N.mardia !== null) tek.push(tr('<b>Çok değişkenli (Mardia)</b>', '', '', '', '', n3(N.mardia), { v: n3(N.mardiaKO), c: Math.abs(N.mardiaKO) > 5 ? 'neg' : '' }));
+      const uz = N.uzak.slice(0, b.uzakTam ? 100 : 15).map((x) => tr(x.vaka, n3(x.d2), n3(x.p1), { v: n3(x.p2), c: x.p2 < 0.05 ? 'neg' : '' }));
+      out.push({ id: 'normal', baslik: 'Normallik ve uç değerler', tag: 'Assessment of Normality', govde: tablo('Normallik değerlendirmesi', ['Değişken', 'En küçük', 'En büyük', 'Çarpıklık', 'K.O.', 'Basıklık', 'K.O.'], tek, 'Çarpıklık ve basıklık (fazlalık) N bölenli momentlerle; K.O. = değer / standart hata. |K.O.| > 2,58 tek değişkenli normallikten anlamlı sapma; Mardia K.O. > 5 çok değişkenli normallikten belirgin sapma olarak yorumlanır (Bentler, 2005). Sapma varsa Faz 3\'teki bootstrap önerilir.') + tablo('Ağırlık merkezine en uzak gözlemler (Mahalanobis d²)', ['Vaka', 'd²', 'p1', 'p2'], uz, `p1: tek gözlem için P(χ²${N.tek.length} > d²). p2: k'ıncı en büyük d²'nin bu kadar büyük olma olasılığı; p2 < .05 olası uç değer. İlk ${uz.length} vaka gösteriliyor.`), kapali: true }); }
+    /* faktör puan ağırlıkları */
+    const PA = SEMM.puanAgirlik(r); if (PA.gizil.length) out.push({ id: 'puan', baslik: 'Faktör puanı ağırlıkları', tag: 'Factor Score Weights', govde: matris('Regresyon yöntemi ağırlıkları', PA.gizil, PA.gozlenen, PA.w) + '<div class="fn">Faktör puanı = ağırlıklar × (gözlenen − ortalama). Puanları veri setine kaydetme Faz 6\'da gelir.</div>', kapali: true });
+    /* ölçme geçerliliği */
+    const G = SEMM.gecerlilik(r); if (G.F.length) { const ad = G.F.map((f) => f.ad), msv = G.F.map((f, i) => Math.max(0, ...G.kor[i].filter((_, j) => j !== i).map((v) => v * v)));
+      const sat = G.F.map((f, i) => tr(esc(f.ad), f.k, { v: n3(f.cr), c: f.cr >= 0.7 ? 'sig' : 'lb' }, { v: n3(f.ave), c: f.ave >= 0.5 ? 'sig' : 'lb' }, G.F.length > 1 ? { v: n3(msv[i]), c: msv[i] < f.ave ? '' : 'lb' } : '', { v: n3(f.alfa), c: f.alfa >= 0.7 ? 'sig' : 'lb' }, f.capraz ? 'çapraz yük var' : ''));
+      const fl = G.kor.map((row, i) => row.map((v, j) => (i === j ? Math.sqrt(G.F[i].ave) : v)));
+      let g = tablo('Güvenirlik ve yakınsak geçerlilik', ['Gizil', 'Gösterge', 'CR', 'AVE', 'MSV', 'Cronbach α', ''], sat, 'CR = (Σλ)² / ((Σλ)² + Σ(1 − λ²)), AVE = Σλ²/k (λ: standartlaştırılmış yük). Yol gösterici ölçütler: CR ≥ .70, AVE ≥ .50, MSV < AVE (Hair ve ark., 2019).');
+      if (G.F.length > 1) g += matris('Fornell-Larcker ölçütü', ad, ad, fl, { alt: true, renk: (v, i, j) => (i === j ? 'sig' : Math.abs(v) >= Math.min(fl[i][i], fl[j][j]) ? 'neg' : ''), not: 'Köşegen: √AVE; altı: gizil değişkenler arası korelasyon. Ayırt edici geçerlilik için her köşegen değeri kendi satır ve sütunundaki korelasyonlardan büyük olmalıdır (Fornell ve Larcker, 1981).' }) + matris('HTMT oranı', ad, ad, G.htmt, { alt: true, bicim: (v) => (v === null ? '' : n3(v)), renk: (v) => (v === null ? '' : v >= 0.9 ? 'neg' : v >= 0.85 ? 'lb' : ''), not: 'Heterotrait-monotrait oranı (Henseler, Ringle ve Sarstedt, 2015). .85 (kavramsal olarak benzer yapılarda .90) altı ayırt edici geçerliliği destekler.' });
+      out.push({ id: 'gecer', baslik: 'Ölçme geçerliliği', tag: 'Acadex ek modülü', govde: g + '<div class="fn">Bu ölçüler AMOS\'un standart çıktısında yoktur; Acadex ek ölçme değerlendirmesidir. Çapraz yükü olan göstergelerde CR/AVE yorumlanırken dikkatli olunmalıdır.</div>', kapali: false }); }
+    return out;
+  }
   /* kart → sekmeyle ayrılmış metin (kopyala) */
   function metne(html) { const d = document.createElement('div'); d.innerHTML = html; return [...d.querySelectorAll('table')].map((t) => { const bas = t.previousElementSibling ? t.previousElementSibling.textContent + '\n' : ''; return bas + [...t.rows].map((r) => [...r.cells].map((c) => c.textContent.trim()).join('\t')).join('\n'); }).join('\n\n') || d.textContent; }
-  return { eslestir, kartlar, karsilastirma, metne, pYaz };
+  return { eslestir, kartlar, kartlar2, karsilastirma, metne, pYaz };
 })();
 
 /* ==========================================================================
@@ -1073,7 +1168,7 @@ const TV = (() => {
    otomatik kayıt (IndexedDB 'acadex-sem'/'proje'), .acxsem proje dosyası, çalıştırma ve çıktı defteri.
    Veri cihazdan çıkmaz; sunucuya hiçbir şey gönderilmez (Faz 6'ya kadar).
    ========================================================================== */
-const SURUM = 'Acadex SEM 0.1 · Faz 1';
+const SURUM = 'Acadex SEM 0.2 · Faz 2';
 const S = { ir: SM.bos(), veri: null, sec: null, coklu: new Set(), arac: 'sec', gor: { x: 0, y: 0, z: 1 }, gorunum: 'model', sagSek: 'oz', sonuc: null, mod: 'girdi', gecmis: [], ileri: [], denetim: [], hedef: null };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1203,7 +1298,9 @@ const APP = (() => {
     try { const mom = SEMM.momentler(cols); r = SEMM.kestir(model, mom, { olabilirlik: S.ir.ayar.olabilirlik }); r._dusen = mom.dusen; }
     catch (e) { toast('Kestirim yapılamadı: ' + esc(e.message), 6000); return; }
     const ms = Math.round(performance.now() - t0), es = SC.eslestir(S.ir, r, model);
-    S.sonuc = { r, model, bag: es.bag, dug: es.dug, hataYol: es.hataYol, bayat: false, ms, kartlar: SC.kartlar(r, model, { dusen: r._dusen, ms, soz: SM.sozdizimi(S.ir) }), zaman: new Date() };
+    const mi = SEMM.degisiklik(r, S.miEsik || 4), normal = SEMM.normallik(cols, model.gozlenen), bg = { dusen: r._dusen, ms, soz: SM.sozdizimi(S.ir), mi, miEsik: S.miEsik || 4, normal };
+    const k1 = SC.kartlar(r, model, bg), k2 = SC.kartlar2(r, model, bg), sira = ['ozet', 'tahmin', 'uyum', 'gecer', 'mi', 'etki', 'artik', 'normal', 'moment', 'puan', 'notlar', 'soz'];
+    S.sonuc = { r, model, mi, bag: es.bag, dug: es.dug, hataYol: es.hataYol, bayat: false, ms: Math.round(performance.now() - t0), kartlar: [...k1, ...k2].sort((a, b) => sira.indexOf(a.id) - sira.indexOf(b.id)), zaman: new Date() };
     S.mod = 'std'; $('#ciktiSay').textContent = '●';
     if (S.gorunum === 'model') { ustCiz(); TV.ciz(); } else gorunum('model'); panel();
     const w = r.uyari.filter((u) => u.kod !== 'df'); toast(w.length ? `Model kestirildi (${ms} ms) · ${w.length} uyarı: Çıktı sekmesine bakın.` : `Model kestirildi (${ms} ms). Diyagramda standartlaştırılmış tahminler gösteriliyor.`, 4000);
@@ -1211,8 +1308,16 @@ const APP = (() => {
   function ciktiCiz() { const el = $('#gor'), s = S.sonuc; if (!s) { el.innerHTML = '<div class="cikti-bos"><h2>Henüz çıktı yok</h2><p>Modeli çizin ve ▶ Çalıştır\'a basın.</p></div>'; return; }
     el.innerHTML = `<div class="outwrap"><div class="outcol">${s.bayat ? '<div class="note">Bu çıktı modelin önceki hâline aittir. Model değişti; güncel sonuç için yeniden çalıştırın.</div>' : ''}${s.kartlar.map((k) => `<div class="card" id="k-${k.id}"><div class="card-h" data-ac="${k.id}"><h3>${esc(k.baslik)}</h3><span class="tag">${esc(k.tag)}</span><div class="acts"><button data-kop="${k.id}">Kopyala</button><button data-ac2="${k.id}">${k.kapali ? 'Aç' : 'Kapat'}</button></div></div><div class="card-b${k.kapali ? ' hidden' : ''}">${k.govde}</div></div>`).join('')}<div class="fn" style="text-align:center">${SURUM} · ${s.zaman.toLocaleString('tr-TR')} · ${s.ms} ms · hesap tarayıcıda yapıldı</div></div></div>`;
     $$('[data-kop]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const k = s.kartlar.find((x) => x.id === b.dataset.kop); navigator.clipboard && navigator.clipboard.writeText(SC.metne(k.govde)); toast('Tablolar kopyalandı (Excel/Word\'e yapıştırılabilir).'); }));
-    $$('[data-ac],[data-ac2]', el).forEach((b) => (b.onclick = (e) => { if (e.target.dataset.kop) return; const id = b.dataset.ac || b.dataset.ac2, k = s.kartlar.find((x) => x.id === id); k.kapali = !k.kapali; ciktiCiz(); })); }
+    $$('[data-mi]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); miEkle(s.mi[+b.dataset.mi]); }));
+    $$('[data-ac],[data-ac2]', el).forEach((b) => (b.onclick = (e) => { if (e.target.dataset.kop) return; e.stopPropagation(); const id = b.dataset.ac || b.dataset.ac2, k = s.kartlar.find((x) => x.id === id); k.kapali = !k.kapali; ciktiCiz(); })); }
 
+  /* menüden çıktı kartına git: sonuç yoksa önce çalıştırılır */
+  function kartaGit(id) { if (!S.sonuc || S.sonuc.bayat) calistir(); if (!S.sonuc) return; const k = S.sonuc.kartlar.find((x) => x.id === id); if (!k) return toast('Bu model için bu çıktı yok.'); k.kapali = false; gorunum('cikti'); setTimeout(() => { const el = document.getElementById('k-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+  function miEsikSor() { dialog('Değişiklik indeksi eşiği', `<label class="help" style="font-size:.84rem;color:var(--mute)">Bu değerin altındaki indeksler listelenmez (AMOS varsayılanı 4).<input class="inp" data-esik type="number" min="0" step="0.5" value="${S.miEsik || 4}" style="display:block;margin-top:8px;width:120px"></label>`, (d) => { const n = +String($('[data-esik]', d).value).replace(',', '.'); if (!(n >= 0)) return 'Geçerli bir sayı girin.'; S.miEsik = n; if (S.sonuc) { S.sonuc.bayat = true; calistir(); } toast(`Eşik ${n}.`); }); }
+  /* değişiklik indeksinden parametre ekle: kullanıcı tıklar, tek geri al adımı; model yeniden çalıştırılmalı */
+  function miEkle(x) { if (!x) return; const a = SM.adla(S.ir, x.k), b = SM.adla(S.ir, x.h); if (!a || !b) return toast('Değişken modelde bulunamadı.'); let sonuc = null;
+    islem(() => { sonuc = SM.bagEkle(S.ir, x.tur === 'yol' ? 'yol' : 'kov', a.id, b.id); }, 'Değişiklik indeksinden eklendi');
+    if (!sonuc) return toast('Bu parametre eklenemedi (döngü ya da zaten var).'); toast(`${esc(x.h)} ${x.tur === 'yol' ? '←' : '↔'} ${esc(x.k)} eklendi. Modeli yeniden çalıştırın (Ctrl+Enter); geri almak için Ctrl+Z.`, 5000); ciktiCiz(); }
   /* ---------- kayıt ---------- */
   const IDB = (db, store) => new Promise((ok, no) => { if (!window.indexedDB) return no(new Error('IndexedDB yok')); const r = indexedDB.open(db, 1); r.onupgradeneeded = () => r.result.createObjectStore(store); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const idbAl = async (db, store, k) => { const d = await IDB(db, store); return new Promise((ok, no) => { const q = d.transaction(store).objectStore(store).get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
@@ -1230,7 +1335,7 @@ const APP = (() => {
   /* ---------- menüler ---------- */
   const MENU = [['Dosya', [['Veri dosyası aç (.sav, .csv, .xlsx)', veriAc, 'Ctrl+O'], ['Örnek veri ve model…', ornekDiyalog], '-', ['Yeni model', yeni], ['Projeyi indir (model + veri)', () => projeKaydet(true), 'Ctrl+S'], ['Yalnız modeli indir', () => projeKaydet(false)], ['Proje aç (.acxsem)', veriAc], '-', ['Diyagramı indir (PNG)', () => diyagramIndir('png')], ['Diyagramı indir (SVG)', () => diyagramIndir('svg')], '-', ['Acadex Stat\'a dön', () => (location.href = '../stat/')]]],
     ['Model', [['lavaan sözdizimi yapıştır…', sozDiyalog], ['Otomatik yerleşim', () => { islem(() => SM.yerlesim(S.ir), 'Yerleşim'); setTimeout(TV.yerlestir, 0); }], ['Ekrana sığdır', () => TV.yerlestir()], '-', ['Dışsal gizilleri ilişkilendir', () => islem(() => { const dg = S.ir.dugumler.filter((d) => d.tur === 'gizil' && !SM.icsel(S.ir, d.id)); for (let i = 0; i < dg.length; i++) for (let j = i + 1; j < dg.length; j++) SM.bagEkle(S.ir, 'kov', dg[i].id, dg[j].id); }, 'Kovaryanslar')], ['Tümünü seç', () => { S.coklu = new Set(S.ir.dugumler.map((d) => d.id)); S.sec = null; TV.ciz(); panel(); }, 'Ctrl+A'], ['Seçileni sil', () => sil(), 'Del']]],
-    ['Analiz', [['Modeli çalıştır', calistir, 'Ctrl+↵'], '-', ['Kestirim: ML · AMOS uyumlu', () => islem(() => { S.ir.ayar.olabilirlik = 'wishart'; }, 'Olabilirlik')], ['Kestirim: ML · lavaan uyumlu', () => islem(() => { S.ir.ayar.olabilirlik = 'normal'; }, 'Olabilirlik')], '-', ['Bootstrap ve aracılık (Faz 3)', null], ['Çoklu grup ve değişmezlik (Faz 4)', null], ['Değişiklik indeksleri (Faz 2)', null]]],
+    ['Analiz', [['Modeli çalıştır', calistir, 'Ctrl+↵'], '-', ['Kestirim: ML · AMOS uyumlu', () => islem(() => { S.ir.ayar.olabilirlik = 'wishart'; }, 'Olabilirlik')], ['Kestirim: ML · lavaan uyumlu', () => islem(() => { S.ir.ayar.olabilirlik = 'normal'; }, 'Olabilirlik')], '-', ['Bootstrap ve aracılık (Faz 3)', null], ['Çoklu grup ve değişmezlik (Faz 4)', null], ['Değişiklik indeksleri', () => kartaGit('mi')], ['Ölçme geçerliliği (CR, AVE, HTMT)', () => kartaGit('gecer')], ['Etkiler', () => kartaGit('etki')], ['Normallik ve uç değerler', () => kartaGit('normal')], ['Değişiklik indeksi eşiği…', miEsikSor]]],
     ['Görünüm', [['Model', () => gorunum('model')], ['Çıktı', () => gorunum('cikti')], ['Veri', () => gorunum('veri')], '-', ['Karanlık / açık tema', tema]]]];
   function menuKur() { const mb = $('#menubar'); mb.innerHTML = MENU.map(([ad], i) => `<button class="mbtn" data-m="${i}">${ad}</button>`).join(''); let acik = null; const kapa = () => { $$('.menu').forEach((m) => m.remove()); $$('.mbtn').forEach((b) => b.classList.remove('open')); acik = null; };
     $$('.mbtn', mb).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const i = +b.dataset.m; if (acik === i) return kapa(); kapa(); acik = i; b.classList.add('open'); const r = b.getBoundingClientRect(), m = h(`<div class="menu" style="left:${r.left}px">${MENU[i][1].map((x, j) => (x === '-' ? '<div class="sep"></div>' : `<button class="mi" data-j="${j}" ${x[1] ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(x[0])}${x[2] ? `<span class="k">${x[2]}</span>` : ''}</button>`)).join('')}</div>`); document.body.appendChild(m); $$('[data-j]', m).forEach((x) => (x.onclick = () => { const f = MENU[i][1][+x.dataset.j][1]; kapa(); if (f) f(); })); }));

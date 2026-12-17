@@ -123,7 +123,7 @@ const SEMM = (() => {
     for (const s of satir) if (s.tur === 'varyans' && !s.sabit && s.deger < 0) uyari.push({ kod: 'heywood', metin: `${s.h} için negatif varyans (${s.deger.toFixed(3)}): uygunsuz çözüm (Heywood durumu). Sonuçları yorumlamadan önce modeli gözden geçirin.` });
     for (const a of Object.keys(r2)) if (r2[a] > 1.0000001) uyari.push({ kod: 'heywood', metin: `${a} için R² > 1: uygunsuz çözüm.` });
     if (df < 0) uyari.push({ kod: 'df', metin: `Serbestlik derecesi negatif (${df}): model tanımlanamaz. Serbest parametre sayısını azaltın.` });
-    return { H, t, F, chi2, df, q, p, pstar, N, n, lik, yakinsadi: yak, iter: it, satir, r2, Sg: O.Sg, Sm, C: O.C, uyari, kovT, uyum: uyum(chi2, df, q, p, Sm, O.Sg, cur.W, N, n, ldS, lik, mom) };
+    return { H, t, F, chi2, df, q, p, pstar, N, n, lik, yakinsadi: yak, iter: it, satir, r2, Sg: O.Sg, Sm, C: O.C, uyari, kovT, uyum: uyum(chi2, df, q, p, Sm, O.Sg, cur.W, N, n, ldS, lik, mom), _ic: { O, W, WD, Hi, model } };
   }
 
   /* ---------- uyum indeksleri (AMOS düzeni) ---------- */
@@ -149,6 +149,65 @@ const SEMM = (() => {
       pratio: df / dfB, pnfi: (df / dfB) * nfi, pcfi: (df / dfB) * cfi, ncp: Math.max(chi2 - df, 0), aic: chi2 + 2 * q, ecvi: (chi2 + 2 * q) / n, ll, ll1, aicLL: -2 * ll + 2 * q, bicLL: -2 * ll + q * Math.log(N), hoelter05: hoelter(0.05), hoelter01: hoelter(0.01), q, N, n, lik };
   }
 
-  return { kestir, momentler, hazirla, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
+
+  /* ====================== Faz 2 · AMOS çıktısının geri kalanı (18.12.2026) ======================
+     Hepsi kestirim sonucundan (r) türetilir; yeni kestirim yapmaz. Formüller dosya başındaki RAM gösterimine dayanır. */
+  const vekGI = (O, p, k) => { const v = new Float64Array(p); for (let a = 0; a < p; a++) v[a] = O.B[a][k]; return v; };
+  /* tek bir (eklenecek) parametrenin ∂Σ/∂θ'sı: A(i←j) ya da S(i,j) */
+  function deltaTek(O, p, tur, i, j) { const D = sifir(p, p), g = vekGI(O, p, i); if (tur === 'A') { const h = new Float64Array(p); for (let a = 0; a < p; a++) h[a] = O.C[a][j]; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) D[a][b] = g[a] * h[b] + h[a] * g[b]; } else { const gj = vekGI(O, p, j); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) D[a][b] = i === j ? g[a] * g[b] : g[a] * gj[b] + gj[a] * g[b]; } return D; }
+  /* Değişiklik indeksleri (Sörbom): MI = (n/2)·g²/(H_jj − H_jf H_ff⁻¹ H_fj), EPC = −g/(…). Adaylar: tanımlı olmayan
+     kovaryanslar (dışsal değişkenler/hatalar arasında) ve yük/yol (döngü oluşturmayan, hataya gitmeyen). esik altı atılır. */
+  function degisiklik(r, esik = 4) {
+    const { O, W, WD, Hi, model } = r._ic, H = r.H, p = H.p, m = H.m; if (!Hi) return [];
+    const Rm = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Rm[i][j] = O.Sg[i][j] - r.Sm[i][j];
+    const M = carp(carp(W, Rm), W), Cd = O.C.map((row, i) => row[i]);
+    const var_ = new Set(H.girdi.map((g) => g.tur + ':' + g.i + ':' + g.j)), hata = (k) => !!(model.hata && model.hata[H.ad[k]]), dissal = (k) => !H.ic.has(H.ad[k]);
+    const cocuk = Array.from({ length: m }, () => []); for (const g of H.girdi) if (g.tur === 'A') cocuk[g.j].push(g.i);
+    const ulasir = (a, b) => { const z = new Set([a]), q = [a]; while (q.length) { const u = q.shift(); if (u === b) return true; for (const v of cocuk[u]) if (!z.has(v)) { z.add(v); q.push(v); } } return false; };
+    const aday = [];
+    for (let i = 0; i < m; i++) for (let j = 0; j < i; j++) if (dissal(i) && dissal(j) && !var_.has('S:' + i + ':' + j) && !var_.has('S:' + j + ':' + i)) aday.push({ tur: 'S', i, j });
+    for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) { if (i === j || hata(i) || hata(j) || var_.has('A:' + i + ':' + j) || var_.has('A:' + j + ':' + i)) continue; if (dissal(i) && i >= p) continue; /* dışsal giziller yordanmaz */ if (ulasir(i, j)) continue; /* döngü */ if (i >= p && j < p && !H.ic.has(H.ad[i])) continue; aday.push({ tur: 'A', i, j }); }
+    const q = Hi.length, out = [];
+    for (const a of aday) { const D = deltaTek(O, p, a.tur, a.i, a.j); let g = 0; for (let x = 0; x < p; x++) for (let y = 0; y < p; y++) g += M[x][y] * D[y][x];
+      const WDj = carp(W, D), hjj = iz(WDj, WDj), hjf = new Float64Array(q); for (let f = 0; f < q; f++) hjf[f] = iz(WDj, WD[f]); let qf = 0; for (let a1 = 0; a1 < q; a1++) { let s = 0; for (let b1 = 0; b1 < q; b1++) s += Hi[a1][b1] * hjf[b1]; qf += hjf[a1] * s; }
+      const sch = hjj - qf; if (!(sch > 1e-10)) continue; const mi = (r.n / 2) * g * g / sch, epc = -g / sch; if (!(mi >= esik)) continue;
+      const sepc = a.tur === 'A' ? epc * Math.sqrt(Cd[a.j]) / Math.sqrt(Cd[a.i]) : epc / Math.sqrt(Cd[a.i] * Cd[a.j]);
+      out.push({ tur: a.tur === 'A' ? 'yol' : 'kovaryans', h: H.ad[a.i], k: H.ad[a.j], mi, epc, sepc }); }
+    return out.sort((x, y) => y.mi - x.mi);
+  }
+  /* artık momentler: ham (S − Σ) ve normalize artık (Jöreskog-Sörbom): (s−σ)/√((σii σjj + σij²)/n) */
+  function artiklar(r) { const p = r.p, S = r.Sm, G = r.Sg, ham = sifir(p, p), std = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) { ham[i][j] = S[i][j] - G[i][j]; std[i][j] = ham[i][j] / Math.sqrt((G[i][i] * G[j][j] + G[i][j] * G[i][j]) / r.n); } return { ham, std }; }
+  /* doğrudan / dolaylı / toplam etkiler (hata terimleri hariç): T = (I−A)⁻¹ − I, dolaylı = T − A; standart: × sd(kaynak)/sd(hedef) */
+  function etkiler(r) { const { O, model } = r._ic, H = r.H, ix = H.ad.map((a, k) => k).filter((k) => !(model.hata && model.hata[H.ad[k]])), sd = O.C.map((row, i) => Math.sqrt(Math.max(row[i], 0)));
+    const T = (i, j) => O.B[i][j] - (i === j ? 1 : 0), A = (i, j) => O.A[i][j]; const hedef = ix.filter((i) => H.ic.has(H.ad[i])), kaynak = ix.filter((j) => hedef.some((i) => i !== j && Math.abs(T(i, j)) > 1e-12));
+    const mat = (f, s) => hedef.map((i) => kaynak.map((j) => { const v = i === j ? 0 : f(i, j) * (s ? sd[j] / sd[i] : 1); return Math.abs(v) < 1e-12 ? 0 : v; }));
+    return { hedef: hedef.map((i) => H.ad[i]), kaynak: kaynak.map((j) => H.ad[j]), toplam: mat(T), dogrudan: mat(A), dolayli: mat((i, j) => T(i, j) - A(i, j)), toplamS: mat(T, 1), dogrudanS: mat(A, 1), dolayliS: mat((i, j) => T(i, j) - A(i, j), 1) }; }
+  /* faktör puanı ağırlıkları (regresyon yöntemi): W = Cov(gizil, gözlenen)·Σ⁻¹ */
+  function puanAgirlik(r) { const { O, W, model } = r._ic, H = r.H, p = H.p, lat = []; for (let k = p; k < H.m; k++) if (!(model.hata && model.hata[H.ad[k]])) lat.push(k); return { gizil: lat.map((k) => H.ad[k]), gozlenen: H.ad.slice(0, p), w: lat.map((k) => { const row = new Float64Array(p); for (let j = 0; j < p; j++) { let s = 0; for (let a = 0; a < p; a++) s += O.C[k][a] * W[a][j]; row[j] = s; } return row; }) }; }
+  /* normallik (AMOS "Assessment of normality"): çarpıklık/basıklık N bölenli momentlerle, K.O. = değer/√(6/N), /√(24/N);
+     Mardia çok değişkenli basıklık b2p − p(p+2), K.O. = …/√(8p(p+2)/N); Mahalanobis d² (N bölenli kovaryans), p1 = P(χ²p > d²),
+     p2 = en büyük k'ıncı değerin bu kadar büyük olma olasılığı = P(Binom(N, p1) ≥ k) */
+  function normallik(cols, adlar) { const p = cols.length, n0 = p ? cols[0].length : 0, ok = []; for (let r = 0; r < n0; r++) if (cols.every((c) => typeof c[r] === 'number' && isFinite(c[r]))) ok.push(r); const N = ok.length; if (N < 3) return null;
+    const tek = cols.map((c, j) => { const x = ok.map((r) => c[r]), mu = x.reduce((a, b) => a + b, 0) / N; let m2 = 0, m3 = 0, m4 = 0; for (const v of x) { const d = v - mu; m2 += d * d; m3 += d * d * d; m4 += d * d * d * d; } m2 /= N; m3 /= N; m4 /= N; const sk = m3 / Math.pow(m2, 1.5), ku = m4 / (m2 * m2) - 3; return { ad: adlar[j], min: Math.min(...x), max: Math.max(...x), sk, skKO: sk / Math.sqrt(6 / N), ku, kuKO: ku / Math.sqrt(24 / N), mu }; });
+    const K = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j <= i; j++) { let s = 0; for (const r of ok) s += (cols[i][r] - tek[i].mu) * (cols[j][r] - tek[j].mu); K[i][j] = K[j][i] = s / N; }
+    const L = chol(K); if (!L) return { tek, N, mardia: null, uzak: [] }; const Ki = cholTers(L), d2 = ok.map((r) => { const z = cols.map((c, j) => c[r] - tek[j].mu); let s = 0; for (let a = 0; a < p; a++) { let t = 0; for (let b = 0; b < p; b++) t += Ki[a][b] * z[b]; s += z[a] * t; } return { r, d2: s }; });
+    const b2p = d2.reduce((a, x) => a + x.d2 * x.d2, 0) / N, mardia = b2p - p * (p + 2), mardiaKO = mardia / Math.sqrt(8 * p * (p + 2) / N);
+    const sira = d2.slice().sort((a, b) => b.d2 - a.d2).slice(0, 100), lfak = (k) => lgam(k + 1), binomUst = (n, k, q) => { if (q <= 0) return 0; if (q >= 1) return 1; let s = 0; for (let j = k; j <= n; j++) { const l = lfak(n) - lfak(j) - lfak(n - j) + j * Math.log(q) + (n - j) * Math.log(1 - q); s += Math.exp(l); if (j > k + 50 && Math.exp(l) < 1e-16) break; } return Math.min(1, s); };
+    const uzak = sira.map((x, k) => { const p1 = 1 - pchisq(x.d2, p); return { vaka: x.r + 1, d2: x.d2, p1, p2: binomUst(N, k + 1, p1) }; });
+    return { tek, N, mardia, mardiaKO, uzak };
+  }
+  /* ölçme geçerliliği (AMOS çekirdeğinde yok; Acadex ek modülü): CR, AVE, α, √AVE ile Fornell-Larcker, HTMT (Henseler, Ringle ve Sarstedt, 2015).
+     Yalnız tek faktöre yüklenen, gözlenen göstergeli giziller; çapraz yükte not düşülür. */
+  function gecerlilik(r) { const { O, model } = r._ic, H = r.H, p = H.p, Cd = O.C.map((row, i) => row[i]), sd = Cd.map((v) => Math.sqrt(Math.max(v, 0))), Sm = r.Sm, sdS = Sm.map((row, i) => Math.sqrt(row[i])), cor = (a, b) => Sm[a][b] / (sdS[a] * sdS[b]);
+    const yukler = new Map(); for (const g of H.girdi) if (g.tur === 'A' && g.i < p && g.j >= p && !(model.hata && model.hata[H.ad[g.j]])) { if (!yukler.has(g.j)) yukler.set(g.j, []); const v = g.k === undefined ? g.sabit : r.t[g.k]; yukler.get(g.j).push({ i: g.i, std: v * sd[g.j] / sd[g.i] }); }
+    const ebeveyn = new Map(); for (const [j, ls] of yukler) for (const l of ls) ebeveyn.set(l.i, (ebeveyn.get(l.i) || 0) + 1);
+    const F = [...yukler.entries()].filter(([, ls]) => ls.length >= 2).map(([j, ls]) => { const sl = ls.reduce((a, l) => a + l.std, 0), se = ls.reduce((a, l) => a + (1 - l.std * l.std), 0), k = ls.length, ix = ls.map((l) => l.i); let vt = 0, vs = 0; for (const a of ix) { vs += Sm[a][a]; for (const b of ix) vt += Sm[a][b]; }
+      return { j, ad: H.ad[j], k, cr: (sl * sl) / (sl * sl + se), ave: ls.reduce((a, l) => a + l.std * l.std, 0) / k, alfa: (k / (k - 1)) * (1 - vs / vt), capraz: ls.some((l) => ebeveyn.get(l.i) > 1), ix }; });
+    const kor = F.map((a) => F.map((b) => (a === b ? 1 : O.C[a.j][b.j] / (sd[a.j] * sd[b.j]))));
+    const ort = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length, mono = (f) => { const v = []; for (let a = 0; a < f.ix.length; a++) for (let b = a + 1; b < f.ix.length; b++) v.push(cor(f.ix[a], f.ix[b])); return ort(v); };
+    const htmt = F.map((a) => F.map((b) => { if (a === b) return null; const h = []; for (const x of a.ix) for (const y of b.ix) h.push(cor(x, y)); return ort(h) / Math.sqrt(mono(a) * mono(b)); }));
+    return { F: F.map(({ ix, j, ...x }) => x), kor, htmt }; }
+
+  return { kestir, momentler, hazirla, degisiklik, artiklar, etkiler, puanAgirlik, normallik, gecerlilik, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
 })();
 if (typeof module !== 'undefined') module.exports = SEMM;
