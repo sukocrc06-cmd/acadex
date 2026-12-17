@@ -45,10 +45,11 @@ function ayir(liste, onek) {
 
 function satirlar() {
   const K = kaynak(), L = [];
-  let sira = 0;
+  /* sıra: deneme = numarası; öteki bölümler 100'den başlar (yeni deneme eklenince değişmesin) */
+  let sira = 100;
   K.ana.deneme.forEach(function (d) {
     const a = ayir(d.sorular);
-    L.push({ id: d.id, bolum: 'deneme', baslik: d.baslik, sira: ++sira, veri: { sure: 180, meta: d.meta, parcalar: d.parcalar, sorular: a.sorular }, anahtar: { cevap: a.cevap, aciklama: a.aciklama } });
+    L.push({ id: d.id, bolum: 'deneme', baslik: d.baslik, sira: d.meta.no, veri: { sure: 180, meta: d.meta, parcalar: d.parcalar, sorular: a.sorular }, anahtar: { cevap: a.cevap, aciklama: a.aciklama } });
   });
   K.lab.lab.forEach(function (l) {
     const a = ayir(l.sorular), v = { tip: l.tip, sorular: a.sorular };
