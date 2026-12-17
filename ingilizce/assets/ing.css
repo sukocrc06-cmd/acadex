@@ -1800,3 +1800,15 @@ html.gz-acik{overflow:hidden}
 @media (max-width:980px){.yz-ust,.yz-alis{grid-template-columns:1fr}.yz-yazi{grid-template-columns:1fr}.yz-canli{position:static;grid-template-columns:auto 1fr;align-items:start}.yz-halka{grid-row:span 4}.yz-kalem{grid-template-columns:1fr}}
 @media (max-width:640px){.yz-masa{padding:16px 12px 18px}.yz-kagit{padding-left:40px;background-image:linear-gradient(90deg,transparent 26px,var(--marj) 26px,var(--marj) 28px,transparent 28px),repeating-linear-gradient(transparent 0 31px,#DCE4F2 31px 32px);font-size:17px}.yz-canli{grid-template-columns:1fr}.yz-halka{grid-row:auto;width:96px;height:96px}.yz-band{grid-template-columns:1fr}.yz-genel{grid-row:auto;justify-self:center}.yz-band .say{grid-column:1}.yz-olcut{grid-template-columns:1fr 34px}.yz-olcut span{grid-column:1/-1;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.kk del{animation:none;background-size:100% 2.5px}.kk ins,.yz-kenar li{animation:none;opacity:1}.yz-grafik rect,.yz-grafik .hat,.yz-cubuk i{animation:none;stroke-dashoffset:0}}
+
+/* ORBIS (18.12.2026): Acadingo'nun yeni adı. Harfler sınav renkleriyle (YDS sarı, IELTS kırmızı, TOEFL mavi)
+   ve sırayla parlar; üst bar (.marka), dosya kapağı ve "dosyan hazır" kartında kullanılır. */
+.orbis{display:inline-flex;letter-spacing:-.01em}
+.orbis span{--o:#E3A80F;color:var(--o);text-shadow:0 0 0 transparent;animation:orbisParla 4.2s ease-in-out infinite}
+.orbis span:nth-child(2){--o:#C93B2B;animation-delay:.35s}
+.orbis span:nth-child(3){--o:#2D5BD3;animation-delay:.7s}
+.orbis span:nth-child(4){--o:#C93B2B;animation-delay:1.05s}
+.orbis span:nth-child(5){--o:#E3A80F;animation-delay:1.4s}
+@keyframes orbisParla{0%,60%,100%{text-shadow:0 0 0 transparent;filter:none}20%{text-shadow:0 0 6px var(--o),0 0 14px color-mix(in srgb,var(--o) 55%,transparent);filter:brightness(1.12)}}
+.marka:hover .orbis span{animation-duration:1.6s}
+@media (prefers-reduced-motion:reduce){.orbis span{animation:none;text-shadow:0 0 5px color-mix(in srgb,var(--o) 45%,transparent)}}

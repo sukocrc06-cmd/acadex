@@ -179,9 +179,12 @@
       var sb = istemci();
       try {
         if (!sb) throw new Error('istemci');
-        var r = await sb.from('yds_icerik').select('id,bolum,baslik,sira,veri').eq('aktif', true).order('sira', { ascending: true });
+        /* 18.12.2026: 30 deneme × 80 soru ~1,5 MB; denemelerin yalnız künyesi (meta) gelir, sorular açılınca (YD.denemeVeri) */
+        var r = await sb.from('yds_icerik').select('id,bolum,baslik,sira,veri').eq('aktif', true).neq('bolum', 'deneme').order('sira', { ascending: true });
         if (r.error) throw r.error;
-        YD.icerik = Array.isArray(r.data) ? r.data : []; YD.hata = null;
+        var dn = await sb.from('yds_icerik').select('id,bolum,baslik,sira,meta:veri->meta').eq('aktif', true).eq('bolum', 'deneme').order('sira', { ascending: true });
+        if (dn.error) throw dn.error;
+        YD.icerik = (Array.isArray(r.data) ? r.data : []).concat(Array.isArray(dn.data) ? dn.data : []); YD.hata = null;
       } catch (e) { YD.hata = e && e.message || 'yuklenemedi'; YD.icerik = []; yukleniyor = null; }
       YD.yuklendi = true;
       return YD.icerik;
@@ -190,6 +193,12 @@
   };
   YD.bul = function (id) { return YD.icerik.filter(function (x) { return x.id === id; })[0] || null; };
   YD.bolum = function (b) { return YD.icerik.filter(function (x) { return x.bolum === b; }).sort(function (a, c) { return a.sira - c.sira; }); };
+  /* deneme sorularını gerektiğinde iste (lobi yalnız künyeyi bilir) */
+  YD.denemeVeri = async function (id) {
+    var d = YD.bul(id); if (!d) return null; if (d.veri) return d.veri;
+    var sb = istemci(); if (!sb) return null;
+    try { var r = await sb.from('yds_icerik').select('veri').eq('id', id).eq('aktif', true).single(); if (r.error || !r.data) return null; d.veri = r.data.veri; d.meta = d.meta || d.veri.meta; return d.veri; } catch (e) { return null; }
+  };
   YD.anahtar = async function (id) {
     if (YD.anahtarlar[id]) return YD.anahtarlar[id];
     var sb = istemci(); if (!sb) return null;

@@ -474,3 +474,20 @@ html[data-isik=gece] .yd-alti path{stroke:color-mix(in srgb,var(--c) 70%,#fff)}
   .yl-adim li .yl-tik::before{transform:rotate(40deg) scale(1)}
   .yk-kart{transition:none}
 }
+
+/* 30 deneme rafı (18.12.2026): özet, süzgeç çipleri, zorluk damgası, temalar */
+.yn-ozet{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:18px;color:inherit}
+.yn-ozet span{opacity:.85}
+.yn-ozet b{font:800 22px var(--disp);color:inherit;margin-right:4px}
+.yn-ozet .btn{margin-left:auto}
+.yn-cipler{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.yn-cip{font:600 14px var(--govde,inherit);padding:7px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--kagit,#fff);color:var(--ink);cursor:pointer}
+.yn-cip b{font-weight:800;margin-left:4px;opacity:.7}
+.yn-cip.on{background:var(--ink);color:var(--kagit,#fff)}
+.yn-cip:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.yn-zor{justify-self:start;font:700 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);transform:rotate(-2deg)}
+.yn-kitap[data-zorluk="orta"] .yn-zor{background:#E8F4EA}
+.yn-kitap[data-zorluk="sinav"] .yn-zor{background:#FFF1C9}
+.yn-kitap[data-zorluk="zor"] .yn-zor{background:#FBE0DB}
+.yn-tema{margin:18px 22px 0;font-size:13px;color:var(--ink2)}
+html[data-isik=gece] .yn-zor{color:var(--ink)}

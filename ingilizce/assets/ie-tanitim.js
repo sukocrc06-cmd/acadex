@@ -22,7 +22,7 @@
   var FILM = {
     acilis: { baslik: 'Acadia ile 1 dakikada IELTS', sahneler: [
       { kos: 'hub', sure: 7200, alt: [[0, 'Merhaba! Ben Acadia.'], [2200, 'Bu panelde IELTS Academic\'e birlikte hazırlanacağız.'], [4600, 'Önce sınavı bir dakikada tanıyalım.']],
-        html: '<div class="ts-orta"><div class="ts-dev ts-pop">' + ac('hub') + '</div><h2 class="ts-bas ts-gir" ' + g(.5) + '>IELTS\'e hoş geldin</h2><p class="ts-alt ts-gir" ' + g(1.1) + '>Acadingo · IELTS Academic paneli</p></div>' },
+        html: '<div class="ts-orta"><div class="ts-dev ts-pop">' + ac('hub') + '</div><h2 class="ts-bas ts-gir" ' + g(.5) + '>IELTS\'e hoş geldin</h2><p class="ts-alt ts-gir" ' + g(1.1) + '>Orbis · IELTS Academic paneli</p></div>' },
       { kos: 'hub', sure: 8200, alt: [[0, 'IELTS dört beceriyi ölçer.'], [2300, 'Dinleme, okuma, yazma ve konuşma.'], [4800, 'Her biri 0 ile 9 arasında ayrı bir band alır.']],
         html: '<div class="ts-izgara4">' + BECERI.map(function (b, i) { return '<div class="ts-kart ts-pop" style="--g:' + (.3 + i * .45) + 's;--t:' + b[3] + '"><span class="ts-mini">' + ac(b[0]) + '</span><b>' + b[1] + '</b><small>' + b[2] + '</small><i class="ts-band ts-gir" ' + g(4.9 + i * .2) + '>0–9</i></div>'; }).join('') + '</div>' },
       { kos: 'hub', sure: 9600, alt: [[0, 'Sınav günü Listening, Reading ve Writing arka arkaya yapılır.'], [3200, 'Aralarında mola yoktur; toplam yaklaşık 2 saat 45 dakika.'], [6200, 'Speaking yüz yüze bir görüşmedir: aynı gün ya da birkaç gün önce veya sonra olabilir.']],

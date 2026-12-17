@@ -47,7 +47,7 @@
     }
     var iz = ''; for (var k = 0; k < 20; k++) iz += '<b></b>';
     return '<div class="yf yf-' + kip + '" role="group" aria-label="Optik form">' +
-      '<div class="yf-ust"><span class="yf-baslik">ACADINGO · YDS</span><span class="yf-alt">CEVAP KÂĞIDI · İNGİLİZCE</span><span class="yf-kod mono">' + esc(o.kod || 'FORM 1') + '</span></div>' +
+      '<div class="yf-ust"><span class="yf-baslik">ORBIS · YDS</span><span class="yf-alt">CEVAP KÂĞIDI · İNGİLİZCE</span><span class="yf-kod mono">' + esc(o.kod || 'FORM 1') + '</span></div>' +
       '<div class="yf-govde"><div class="yf-iz" aria-hidden="true">' + iz + '</div><div class="yf-sutlar">' + out.join('') + '</div></div>' +
       '<div class="yf-dip">Kurşun kalem kullanınız · Silgi izi bırakmayınız · <span class="el">yanlış cevap götürmez</span></div></div>';
   }

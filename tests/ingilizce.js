@@ -67,11 +67,11 @@ test('kapi.js: oturum yok → kilit ve giriş bağlantısı; izinsiz → kilit; 
   r = await kos(true, true, true); assert.ok(r.kilitli, 'Supabase yoksa açık kapı yok');
 });
 
-test('landing: Acadingo bağlantısı üst menü, yapışkan menü ve alt menüde', () => {
+test('landing: Orbis (eski Acadingo) bağlantısı üst menü, yapışkan menü ve alt menüde', () => {
   const h = read('index.html');
-  assert.match(h, /<a href="#medlab" data-sec="medlab">MedLab<\/a>\n<a href="#acadingo" data-sec="acadingo">Acadingo<\/a>/);
-  assert.match(h, /<a href="#acadingo" style="color: #C5CFE6; text-decoration: none">Acadingo<\/a>/);
-  assert.match(h, /<a href="ingilizce\/" style="color: #B4C0DA; text-decoration: none">Acadingo<\/a>/);
+  assert.match(h, /<a href="#medlab" data-sec="medlab">MedLab<\/a>\n<a href="#acadingo" data-sec="acadingo">Orbis<\/a>/);
+  assert.match(h, /<a href="#acadingo" style="color: #C5CFE6; text-decoration: none">Orbis<\/a>/);
+  assert.match(h, /<a href="ingilizce\/" style="color: #B4C0DA; text-decoration: none">Orbis<\/a>/);
   assert.doesNotMatch(h, /Acadex English|>English<\/a>/, 'eski ad kalmadı');
 });
 
@@ -94,7 +94,7 @@ test('landing: #acadingo sahnesi MedLab ile Gizlilik arasında, kavşak + üç s
   assert.doesNotMatch(ydsKart, /Listening|Speaking|Writing/);
   assert.equal((sec.match(/<article class="acg-pkt"/g) || []).length, 4, 'üç sınav + Genel İngilizce paket kartı');
   assert.equal((sec.match(/data-fiyat="(yds|ielts|toefl|ingilizce)">çok yakında</g) || []).length, 4, 'fiyat yok, "çok yakında"');
-  assert.match(sec, /<a class="acg-btn" href="ingilizce\/">Acadingo'yu aç/);
+  assert.match(sec, /<a class="acg-btn" href="ingilizce\/">Orbis'i aç/);
   assert.match(h, /<link rel="stylesheet" href="css\/acadingo-tanitim.css">/);
   assert.match(h, /<script src="js\/acadingo-tanitim.js"><\/script>/);
   const css = read('css/acadingo-tanitim.css');
@@ -115,7 +115,7 @@ test('landing: #dert bölümü Soru sor ile Kayıt arasında, ekip notları ve a
   const c = (sec.match(/data-drt-c="([a-z]+)"/g) || []).map(x => x.slice(12, -1)), kk = (sec.match(/data-drt-k="([a-z]+)"/g) || []).map(x => x.slice(12, -1));
   assert.equal(c.length, 6); assert.deepEqual(c, kk, 'her derdin bir cevabı');
   assert.equal((sec.match(/<article class="drt-k"[^>]*hidden>/g) || []).length, 5, 'betik yokken ilk cevap açık');
-  assert.match(sec, /href="ingilizce\/">Acadingo'yu aç/);
+  assert.match(sec, /href="ingilizce\/">Orbis'i aç/);
   assert.doesNotMatch(h, /class="note-sec"|data-nf=""|Test koordinatöründen not|Kurucu ortaktan not/);
   assert.match(h, /<div class="fsig"><span>© 2026 Acadex<\/span>/);
   assert.match(h, /<link rel="stylesheet" href="css\/acadex-dert.css">/);
@@ -150,7 +150,7 @@ test('dashboard: Acadingo kartı yarım genişlik, panodan sonra, saatlerden ön
   const d = read('dashboard.html'), k = d.indexOf('data-acg-kart'), w = d.indexOf('aria-labelledby="t-news"'), s = d.indexOf('<section class="card sched land"');
   assert.ok(w < k && k < s);
   assert.match(d, /<section class="card c-6 land acg-kart" data-acg-kart/);
-  assert.match(d, /<a class="acg-k-btn" data-acg-git href="ingilizce\/">Acadingo'ya git →<\/a>/);
+  assert.match(d, /<a class="acg-k-btn" data-acg-git href="ingilizce\/">Orbis'e git →<\/a>/);
   assert.match(d, /<script src="js\/acadingo-kart.js"><\/script>/);
   assert.match(read('css/acadex-ink.css'), /#home-view\.axd \.acg-kart\{/);
 });
@@ -160,14 +160,19 @@ test('dashboard kartı: saat dilimleri ing.js simdi ile aynı', () => {
   [510, 600, 840, 1140].forEach(n => assert.ok(g.includes('dk < ' + n), 'ing.js ' + n));
   assert.match(k, /'acx\.ing\.' \+ k/);
 });
-test('ad: her görünen yerde Acadingo, adres ingilizce/ aynı', () => {
+test('ad: her görünen yerde Orbis (eski Acadingo, 18.12.2026), renkli parlayan marka; adres ingilizce/ aynı', () => {
   ['index', 'vocab', 'listening', 'reading', 'speaking', 'writing'].forEach(f => {
     const h = read('ingilizce/' + f + '.html');
-    assert.match(h, /<b>Acadingo<\/b><span class="el">by Acadex<\/span>/, f);
-    assert.match(h, /<title>[^<]*Acadingo[^<]*<\/title>/, f);
+    assert.match(h, /<b class="orbis"><span>O<\/span><span>r<\/span><span>b<\/span><span>i<\/span><span>s<\/span><\/b><span class="el">by Acadex<\/span>/, f);
+    assert.match(h, /<title>[^<]*Orbis[^<]*<\/title>/, f);
+    assert.doesNotMatch(h.replace(/<!--[\s\S]*?-->/g, ''), /Acadingo/, f + ': görünen eski ad kaldı');
     assert.doesNotMatch(h, /Acadex English|Acadex · English/, f);
   });
   assert.doesNotMatch(read('ingilizce/assets/kapi.js'), /Acadex English/);
+  /* Orbis harfleri sınav renkleriyle (YDS sarı, IELTS kırmızı, TOEFL mavi) sırayla parlar; hareket azaltılınca durur */
+  const css = read('ingilizce/assets/ing.css');
+  ['#E3A80F', '#C93B2B', '#2D5BD3'].forEach((c) => assert.ok(css.includes('--o:' + c), c));
+  assert.match(css, /@keyframes orbisParla/); assert.match(css, /prefers-reduced-motion:reduce\)\{\.orbis span\{animation:none/);
 });
 
 /* auth.js: ?sonra=ingilizce → girişten sonra panel değil ingilizce/ (Google dönüşü sessionStorage ile) */
