@@ -256,6 +256,45 @@ t('G8 Web Worker: motor kaynağı gömülü (SEMM_KAYNAK = sem-motor.js), ağ is
   assert.match(read(K + 'ornek-veri.js'), /BENZETİM verisi[^]*Gerçek bir çalışmaya ait değildir/); assert.match(read(K + 'ornek-veri.js'), /benzetim verisi, gerçek çalışma değil/);
 });
 
+/* --- H: Faz 4 (ortalama yapısı, çoklu grup, ölçme değişmezliği, FIML) --- */
+R(`var HSG = (() => { const d = veri('hs'), m = SM.derle(SM.sozdizimiOku(${JSON.stringify(HS)}, d.vars.map((v) => v.name))), sc = d.cols[d.vars.findIndex((v) => v.name === 'school')], cols = m.gozlenen.map((a) => d.cols[d.vars.findIndex((v) => v.name === m.veriAdi[a])]), ok = [...new Set(sc)]; return { m, cols, gr: ok.map((o) => ({ ad: o, cols: cols.map((c) => c.filter((_, i) => sc[i] === o)) })) }; })()`);
+t('H1 ölçme değişmezliği lavaan\'ın yayımlanmış HS okul değerleriyle aynı (configural 115.851/48, metric 124.044/54, scalar 164.103/60; Δ testleri)', () => {
+  const D = R(`SEMM.degismezlik(HSG.m, HSG.gr, { olabilirlik: 'normal' }).map((x) => ({ kod: x.kod, chi2: x.chi2, df: x.df, cfi: x.cfi, rmsea: x.rmsea, pf: x.pfark, yak: x.yak }))`);
+  const ref = { configural: [115.851, 48], metric: [124.044, 54], scalar: [164.103, 60] };
+  for (const x of D) { if (!ref[x.kod]) continue; yakin(x.chi2, ref[x.kod][0], 5e-4, x.kod + ' χ²'); assert.equal(x.df, ref[x.kod][1]); assert.ok(x.yak, x.kod + ' yakınsamadı'); }
+  yakin(D[1].pf, 0.2244, 5e-5, 'metric Δ p'); yakin(D[2].pf, 4.435e-7, 5e-10, 'scalar Δ p'); yakin(D[0].cfi, 0.923, 5e-4, 'configural CFI'); yakin(D[0].rmsea, 0.097, 5e-4, 'configural RMSEA');
+  assert.equal(D[3].kod, 'strict'); assert.equal(D[3].df, 69);
+});
+t('H2 tek grupta ortalama yapısı uyumu değiştirmez (χ², sd, CFI, RMSEA = kestir) ve kesişimler örneklem ortalamalarıdır', () => {
+  const o = R(`(() => { const a = SEMM.kestirCok(HSG.m, [{ ad: 'T', cols: HSG.cols }], { olabilirlik: 'normal' }), b = SEMM.kestir(HSG.m, SEMM.momentler(HSG.cols), { olabilirlik: 'normal' }), ort = HSG.cols.map((c) => c.reduce((x, y) => x + y, 0) / c.length); return { a: [a.chi2, a.df, a.uyum.cfi, a.uyum.rmsea, a.uyum.ll], b: [b.chi2, b.df, b.uyum.cfi, b.uyum.rmsea, b.uyum.ll], k: a.gruplar[0].satir.filter((x) => x.tur === 'kesisim').map((x) => x.deger), ort }; })()`);
+  o.a.forEach((v, i) => yakin(v, o.b[i], 1e-7, 'alan ' + i)); o.k.forEach((v, i) => yakin(v, o.ort[i], 1e-8, 'kesişim ' + i));
+});
+t('H3 FIML bağımsız SciPy çözümüyle aynı (doğrudan vaka olabilirliği, doymuş model Cholesky ile): χ², log-olabilirlik, yükler, kesişimler', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-fiml.json')), csv = read('tests/fixtures/sem-hs-eksik.csv').trim().split(/\r?\n/).slice(1).map((l) => l.split(',').map((x) => (x === '' ? null : +x)));
+  const cols = Array.from({ length: 9 }, (_, j) => csv.map((r) => r[j])), r = R(`SEMM.kestirCok(HSG.m, [{ ad: 'T', cols: ${JSON.stringify(cols)} }], { fiml: true })`);
+  yakin(r.chi2, F.chi2, 1e-6, 'χ²'); yakin(r.uyum.ll, F.ll, 1e-6, 'LL'); yakin(r.uyum.ll1, F.ll1, 1e-6, 'LL doymuş'); assert.ok(r.yakinsadi && r.gruplar[0].desen > 20);
+  const nm = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9'], L = ['visual', 'textual', 'speed'], S = r.gruplar[0].satir;
+  [[1, 0], [2, 0], [4, 1], [5, 1], [7, 2], [8, 2]].forEach(([i, f]) => yakin(S.find((x) => x.tur === 'yol' && x.h === nm[i] && x.k === L[f]).deger, F.lam[i][f], 1e-5, 'yük ' + nm[i]));
+  nm.forEach((a, i) => yakin(S.find((x) => x.tur === 'kesisim' && x.h === a).deger, F.nu[i], 1e-5, 'kesişim ' + a));
+});
+t('H4 eksiksiz veride FIML = ortalamalı ML; EM tam veride örneklem ortalaması ve N bölenli kovaryansı verir', () => {
+  const o = R(`(() => { const f = SEMM.kestirCok(HSG.m, [{ ad: 'T', cols: HSG.cols }], { fiml: true }), b = SEMM.kestir(HSG.m, SEMM.momentler(HSG.cols), { olabilirlik: 'normal' }), em = SEMM.emDoymus(HSG.cols, HSG.cols[0].map((_, i) => i), 9), mo = SEMM.momentler(HSG.cols); return { f: f.chi2, b: b.chi2, mu: em.mu.map((v, i) => v - mo.ort[i]), S: em.Sig[3][1] - mo.kare[3][1] / mo.N }; })()`);
+  yakin(o.f, o.b, 1e-7, 'χ²'); o.mu.forEach((d) => assert.ok(Math.abs(d) < 1e-10)); assert.ok(Math.abs(o.S) < 1e-10);
+});
+t('H5 eşitlik anahtarları: metrikte yükler gruplarda ortak; ölçekte ilk grubun gizil ortalaması 0, diğerinde serbest; etiket bütün gruplarda ortak', () => {
+  const o = R(`(() => { const m = SEMM.kestirCok(HSG.m, HSG.gr, { olabilirlik: 'normal', esit: { yuk: true } }), s = SEMM.kestirCok(HSG.m, HSG.gr, { olabilirlik: 'normal', esit: { yuk: true, kesisim: true } }), y = (r, g) => r.gruplar[g].satir.filter((x) => x.tur === 'yol' && !x.sabit && /^x/.test(x.h)).map((x) => x.deger); const go = (g) => s.gruplar[g].satir.filter((x) => x.tur === 'ortalama' && ['visual', 'textual', 'speed'].includes(x.h)); return { esit: JSON.stringify(y(m, 0)) === JSON.stringify(y(m, 1)), isaret: m.gruplar[0].satir.filter((x) => x.esit).length, g0: go(0).map((x) => [x.deger, x.sabit]), g1: go(1).map((x) => x.sabit) }; })()`);
+  assert.ok(o.esit && o.isaret === 6, JSON.stringify(o)); assert.ok(o.g0.every(([v, sb]) => v === 0 && sb)); assert.ok(o.g1.every((sb) => !sb));
+  const l = R(`(() => { const d = veri('hs'), m = SM.derle(SM.sozdizimiOku('visual =~ x1 + a*x2 + x3\\ntextual =~ x4 + x5 + x6\\nspeed =~ x7 + x8 + x9', d.vars.map((v) => v.name))); return SEMM.kestirCok(m, HSG.gr, { olabilirlik: 'normal' }).df; })()`);
+  assert.equal(l, 49, 'aynı etiket iki grupta tek parametre (configural 48 + 1)');
+});
+t('H6 arayüz: Analiz menüsünde ortalama, FIML, çoklu grup ve değişmezlik; çoklu grup/FIML\'de desteklenmeyen kartlar gösterilmez ve bu söylenir', () => {
+  const a = read(K + 'sem-app.js'), c = read(K + 'sem-cikti.js');
+  for (const m of ['Ortalamaları ve kesişimleri kestir', 'Eksik veri: tam bilgi ML (FIML)', "['Çoklu grup analizi…', () => grupDiyalog(false)]", "['Ölçme değişmezliği testi…', () => grupDiyalog(true)]"]) assert.ok(a.includes(m), m);
+  assert.doesNotMatch(a, /\(Faz 4\)', null\]/); assert.match(a, /if \(S\.ir\.ayar\.grup \|\| S\.ir\.ayar\.eksik === 'fiml'\) return calistirCok\(model, cols\);/);
+  assert.match(c, /eksik veriyle değişiklik indeksleri, artık momentler ve bootstrap verilmez/); assert.match(c, /Değişiklik indeksleri, bootstrap ve aracılık bu fazda tek grupta çalışır/);
+  assert.match(c, /ΔCFI ≥ −\.010 \(Cheung ve Rensvold, 2002\) ve ΔRMSEA ≤ \.015 \(Chen, 2007\)/); assert.match(c, /x\.dcfi >= -0\.01 && \(x\.drmsea === null \|\| x\.drmsea <= 0\.015\)/);
+});
+
 /* --- F: AMOS yakınlığı (ölçülür; her faz sonunda raporlanır) --- */
 t('F1 AMOS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur, eksikler bir faza bağlı ya da açıkça planlanmamış', () => {
   const k = JSON.parse(read('tests/fixtures/sem-kapsam.json')); let tw = 0, kw = 0, n = 0, tam = 0;

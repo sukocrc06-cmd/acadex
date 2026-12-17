@@ -340,6 +340,116 @@ const SEMM = (() => {
   /* iç içe modeller için χ² farkı (kullanıcı modelleri seçer; iç içelik doğrulanamaz, aynı veri/N/olabilirlik zorunlu) */
   function farkTesti(a, b) { if (a.df === b.df) return null; const [kisit, serbest] = a.df > b.df ? [a, b] : [b, a], d = kisit.chi2 - serbest.chi2, ddf = kisit.df - serbest.df; return { kisit, serbest, dchi2: d, ddf, p: d >= 0 ? 1 - pchisq(d, ddf) : null, dcfi: kisit.cfi - serbest.cfi, drmsea: kisit.rmsea - serbest.rmsea }; }
 
-  return { kestir, momentler, hazirla, bootstrap, bootOzet, turetilmis, kestirimKov, farkTesti, tanimliKur, ifadeCoz, ozelYollar, qnorm, simKok, degisiklik, artiklar, etkiler, puanAgirlik, normallik, gecerlilik, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
+  /* ====================== Faz 4 · ortalama yapısı, çoklu grup, değişmezlik, FIML (18.12.2026) ======================
+     Tek olabilirlik, gruplar × eksik veri desenleri ("parça") üzerinden toplanır:
+       amaç = Σ_parça n_k [ log|Σ_o| + tr(Σ_o⁻¹ (S_k + r rᵀ)) ],  r = ȳ_k − μ_o,  Σ = F B S Bᵀ Fᵀ,  μ = F B m  (B = (I − A)⁻¹)
+     Tam veride her grup tek parçadır; FIML'de (tam bilgi ML) her eksik veri deseni ayrı parçadır ve yalnız gözlenen alt kümeyi kullanır.
+     χ² = amaç − doymuş amaç (tam veride n(log|S| + p); FIML'de EM ile kestirilen kısıtsız μ, Σ). Beklenen bilgi:
+       H_kl = Σ n_k [ tr(W ∂Σ_k W ∂Σ_l) + 2 ∂μ_kᵀ W ∂μ_l ],  Cov(θ̂) = 2 H⁻¹ (tek grupta kestir'in (2/n)·H⁻¹'i ile aynı).
+     Eşitlik: aynı anahtar = aynı parametre. Kullanıcı etiketi bütün gruplarda ortaktır (lavaan gibi); değişmezlik düzeyleri
+     yük ('Y'), kesişim ('K'), artık varyans ('R') anahtarlarını gruplar arasında paylaştırır. Gizil ortalamalar: kesişimler eşitse
+     ilk grupta 0, diğerlerinde serbest; değilse hepsinde 0 (tanımlama). */
+  function parcalar(cols, satirlar, n0, lik) {
+    const p = cols.length, map = new Map();
+    for (const r of satirlar) { const o = []; for (let j = 0; j < p; j++) { const x = cols[j][r]; if (typeof x === 'number' && isFinite(x)) o.push(j); } if (!o.length) continue; const k = o.join(','); if (!map.has(k)) map.set(k, { o, rows: [] }); map.get(k).rows.push(r); }
+    const out = []; for (const { o, rows } of map.values()) { const n = rows.length, q = o.length, yb = new Array(q).fill(0); for (const r of rows) for (let a = 0; a < q; a++) yb[a] += cols[o[a]][r] / n; const S = sifir(q, q); for (const r of rows) for (let a = 0; a < q; a++) { const da = cols[o[a]][r] - yb[a]; for (let b = 0; b <= a; b++) S[a][b] += da * (cols[o[b]][r] - yb[b]); } for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) S[b][a] = S[a][b] = S[a][b] / (lik === 'wishart' ? Math.max(n - 1, 1) : n); out.push({ o, n: lik === 'wishart' ? n - 1 : n, N: n, yb, S }); }
+    return out;
+  }
+  const altMat = (M, o) => o.map((i) => o.map((j) => M[i][j]));
+  /* EM: kısıtsız μ, Σ (eksik veride doymuş model) */
+  function emDoymus(cols, satirlar, p) {
+    let mu = new Array(p).fill(0), Sig = birim(p); { const c = new Array(p).fill(0); for (let j = 0; j < p; j++) { let s = 0, s2 = 0; for (const r of satirlar) { const x = cols[j][r]; if (typeof x === 'number' && isFinite(x)) { s += x; s2 += x * x; c[j]++; } } mu[j] = s / (c[j] || 1); Sig[j][j] = Math.max(s2 / (c[j] || 1) - mu[j] * mu[j], 1e-6); } }
+    let ll0 = -Infinity, N = 0; const rows = satirlar.filter((r) => cols.some((c) => typeof c[r] === 'number' && isFinite(c[r])));
+    for (let it = 0; it < 5000; it++) { const T1 = new Array(p).fill(0), T2 = sifir(p, p); let ll = 0; N = rows.length;
+      for (const r of rows) { const o = [], m = []; for (let j = 0; j < p; j++) (typeof cols[j][r] === 'number' && isFinite(cols[j][r]) ? o : m).push(j); const Soo = altMat(Sig, o), L = chol(Soo); if (!L) return null; const Wi = cholTers(L), d = o.map((j) => cols[j][r] - mu[j]); let qf = 0; for (let a = 0; a < o.length; a++) { let s = 0; for (let b = 0; b < o.length; b++) s += Wi[a][b] * d[b]; qf += d[a] * s; } ll += logdetL(L) + qf;
+        const x = mu.slice(), Wd = o.map((_, a) => d.reduce((s, v, b) => s + Wi[a][b] * v, 0)); for (const j of o) x[j] = cols[j][r]; for (const i of m) { let s = 0; for (let a = 0; a < o.length; a++) s += Sig[i][o[a]] * Wd[a]; x[i] = mu[i] + s; }
+        for (let i = 0; i < p; i++) T1[i] += x[i]; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) T2[i][j] += x[i] * x[j];
+        if (m.length) { for (const i of m) for (const j of m) { let s = 0; for (let a = 0; a < o.length; a++) for (let b = 0; b < o.length; b++) s += Sig[i][o[a]] * Wi[a][b] * Sig[o[b]][j]; T2[i][j] += Sig[i][j] - s; } } }
+      mu = T1.map((v) => v / N); Sig = T2.map((row, i) => row.map((v, j) => v / N - mu[i] * mu[j]));
+      if (Math.abs(ll - ll0) < 1e-12 * Math.max(1, Math.abs(ll))) break; ll0 = ll; }
+    return { mu, Sig, N };
+  }
+  /* parametre yuvaları: her grup için A/S girdileri ve ortalama (m) girdileri → parametre ya da sabit */
+  function cokKur(model, G, a) {
+    const H = hazirla(model), p = H.p, m = H.m, hata = (i) => !!(model.hata && model.hata[H.ad[i]]), ic = (i) => H.ic.has(H.ad[i]);
+    const anah = new Map(), par = [], yer = (key, bilgi) => { if (!anah.has(key)) { anah.set(key, par.length); par.push(Object.assign({ key, yer: [] }, bilgi)); } return anah.get(key); };
+    const esit = a.esit || {}, ort = a.ortalama !== false, gruplar = [];
+    for (let g = 0; g < G; g++) { const sA = H.girdi.map((gi, n) => { if (gi.k === undefined) return { sabit: gi.sabit }; const pr = H.par[gi.k];
+        let key = `g${g}:${gi.tur}${gi.i}:${gi.j}`; if (pr.etiket) key = 'L:' + pr.etiket; else if (esit.yuk && gi.tur === 'A' && gi.i < p && gi.j >= p && !hata(gi.j)) key = `Y:${gi.i}:${gi.j}`; else if (esit.artik && gi.tur === 'S' && gi.i === gi.j && hata(gi.i) && H.ix.get(model.hataSahibi[H.ad[gi.i]]) < p) key = `R:${gi.i}`; else if (esit.yapisal && gi.tur === 'S' && gi.i >= p && gi.j >= p && !hata(gi.i) && !hata(gi.j)) key = `Z:${gi.i}:${gi.j}`;
+        const k = yer(key, { tur: gi.tur, i: gi.i, j: gi.j, etiket: pr.etiket || '' }); par[k].yer.push({ g, tur: gi.tur, i: gi.i, j: gi.j }); return { k }; });
+      const sM = []; if (ort) for (let v = 0; v < m; v++) { if (hata(v)) { sM.push({ sabit: 0 }); continue; } if (v >= p) { /* gizil ortalama (dışsal) ya da kesişim (içsel) */ const serbest = (esit.kesisim || a.gizilOrtalama) && g > 0; if (!serbest) { sM.push({ sabit: 0 }); continue; } } const key = v < p && esit.kesisim && ic(v) ? `K:${v}` : `g${g}:M${v}`, k = yer(key, { tur: 'M', i: v, j: v, etiket: '' }); par[k].yer.push({ g, tur: 'M', i: v }); sM.push({ k }); }
+      gruplar.push({ sA, sM }); }
+    return { H, p, m, par, gruplar, ort };
+  }
+  function cokMatris(K, t, g) { const { H, m } = K, A = sifir(m, m), S = sifir(m, m), mv = new Array(m).fill(0), Gr = K.gruplar[g]; H.girdi.forEach((gi, n) => { const s = Gr.sA[n], v = s.k === undefined ? s.sabit : t[s.k]; if (gi.tur === 'A') A[gi.i][gi.j] = v; else { S[gi.i][gi.j] = v; S[gi.j][gi.i] = v; } }); Gr.sM.forEach((s, v) => { mv[v] = s.k === undefined ? s.sabit : t[s.k]; });
+    const IA = birim(m); for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) IA[i][j] -= A[i][j]; const B = ters(IA); if (!B) return null; const C = carp(carp(B, S), devrik(B)), nu = B.map((row) => row.reduce((s, x, j) => s + x * mv[j], 0)); return { A, S, B, C, nu, mv, Sg: C.slice(0, K.p).map((r) => r.slice(0, K.p)), mu: nu.slice(0, K.p) }; }
+  /* amaç ve (istenirse) eğim + beklenen bilgi */
+  function cokAmac(K, t, veri, turev) {
+    const q = K.par.length, g0 = new Array(q).fill(0), Hs = turev ? sifir(q, q) : null, O = []; let F = 0;
+    for (let g = 0; g < veri.length; g++) { const o = cokMatris(K, t, g); if (!o) return null; O.push(o); let D = null, Dm = null;
+      if (turev) { const p = K.p, Bp = o.B.slice(0, p), col = (M, k) => M.map((r) => r[k]); D = new Array(q).fill(null); Dm = new Array(q).fill(null);
+        const dS = (k) => D[k] || (D[k] = sifir(p, p)), dM = (k) => Dm[k] || (Dm[k] = new Array(p).fill(0));
+        K.par.forEach((pr, k) => { for (const y of pr.yer) { if (y.g !== g) continue; if (y.tur === 'A') { const gi = col(Bp, y.i), h = o.C.slice(0, p).map((r) => r[y.j]), X = dS(k), M2 = dM(k); for (let a = 0; a < p; a++) { M2[a] += gi[a] * o.nu[y.j]; for (let b = 0; b < p; b++) X[a][b] += gi[a] * h[b] + h[a] * gi[b]; } } else if (y.tur === 'S') { const gI = col(Bp, y.i), gJ = col(Bp, y.j), X = dS(k); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) X[a][b] += y.i === y.j ? gI[a] * gI[b] : gI[a] * gJ[b] + gJ[a] * gI[b]; } else { const gi = col(Bp, y.i), M2 = dM(k); for (let a = 0; a < p; a++) M2[a] += gi[a]; } } }); }
+      for (const pc of veri[g]) { const Sgo = altMat(o.Sg, pc.o), L = chol(Sgo); if (!L) return null; const W = cholTers(L), r = pc.o.map((j, a) => pc.yb[a] - o.mu[j]), n = pc.n, z = pc.o.length; let tr = 0, qf = 0; const Wr = W.map((row) => row.reduce((s, v, b) => s + v * r[b], 0)); for (let a = 0; a < z; a++) { qf += r[a] * Wr[a]; for (let b = 0; b < z; b++) tr += pc.S[a][b] * W[b][a]; } F += n * (logdetL(L) + tr + qf);
+        if (!turev) continue; const T = pc.S.map((row, a) => row.map((v, b) => v + r[a] * r[b])), M = carp(carp(W, Sgo.map((row, a) => row.map((v, b) => v - T[a][b]))), W), ks = [], WDs = [], dms = [];
+        for (let k = 0; k < q; k++) { if (!D[k] && !Dm[k]) continue; const Dk = D[k] ? altMat(D[k], pc.o) : null, dmk = Dm[k] ? pc.o.map((j) => Dm[k][j]) : null; let gk = 0; if (Dk) for (let a = 0; a < z; a++) for (let b = 0; b < z; b++) gk += M[a][b] * Dk[b][a]; if (dmk) for (let a = 0; a < z; a++) gk -= 2 * Wr[a] * dmk[a]; g0[k] += n * gk; ks.push(k); WDs.push(Dk ? carp(W, Dk) : null); dms.push(dmk ? dmk.map((_, a) => dmk.reduce((s, v, b) => s + W[a][b] * v, 0)) : null); dms[dms.length - 1] = dms[dms.length - 1] && { Wd: dms[dms.length - 1], d: dmk }; }
+        for (let x = 0; x < ks.length; x++) for (let y = 0; y <= x; y++) { let h = 0; if (WDs[x] && WDs[y]) h += iz(WDs[x], WDs[y]); if (dms[x] && dms[y]) { let s = 0; for (let a = 0; a < z; a++) s += dms[x].d[a] * dms[y].Wd[a]; h += 2 * s; } Hs[ks[x]][ks[y]] += n * h; if (x !== y) Hs[ks[y]][ks[x]] += n * h; } } }
+    return { F, O, g: g0, Hs };
+  }
+  /* gruplar: [{ ad, cols (model.gozlenen sırasında; null = eksik) }]; a: { olabilirlik, fiml, esit:{yuk,kesisim,artik,yapisal}, ortalama } */
+  function kestirCok(model, gruplarV, a = {}) {
+    const fiml = !!a.fiml, lik = fiml ? 'normal' : a.olabilirlik === 'normal' ? 'normal' : 'wishart', K = cokKur(model, gruplarV.length, a), p = K.p, q = K.par.length, uyari = [];
+    if (!K.ort && fiml) throw new Error('FIML ortalama yapısı ister.');
+    const veri = [], sat = [], bilgi = [];
+    for (const gr of gruplarV) { const n0 = gr.cols[0].length, hepsi = Array.from({ length: n0 }, (_, i) => i), tam = hepsi.filter((r) => gr.cols.every((c) => typeof c[r] === 'number' && isFinite(c[r]))), satirlar = fiml ? hepsi : tam, ps = parcalar(gr.cols, satirlar, n0, lik);
+      if (!ps.length) throw new Error(`"${gr.ad}" grubunda kullanılabilir vaka yok.`); veri.push(ps); const N = ps.reduce((s, x) => s + x.N, 0); if (!fiml && N <= p) throw new Error(`"${gr.ad}" grubunda tam vaka sayısı (${N}) değişken sayısından (${p}) az.`);
+      let Ssat, musat; if (fiml && ps.length > 1) { const em = emDoymus(gr.cols, satirlar, p); if (!em) throw new Error(`"${gr.ad}" grubunda doymuş model (EM) kestirilemedi.`); Ssat = em.Sig; musat = em.mu; } else { Ssat = ps[0].S.map((r) => r.slice()); musat = ps[0].yb.slice(); if (fiml) { Ssat = ps[0].S; } }
+      let doy = 0; for (const pc of ps) { const So = altMat(Ssat, pc.o), L = chol(So); if (!L) throw new Error(`"${gr.ad}" grubunda örneklem kovaryans matrisi pozitif tanımlı değil.`); const W = cholTers(L), r = pc.o.map((j, x) => pc.yb[x] - musat[j]); let tr = 0, qf = 0; for (let x = 0; x < pc.o.length; x++) for (let y = 0; y < pc.o.length; y++) { tr += pc.S[x][y] * W[y][x]; qf += r[x] * W[x][y] * r[y]; } doy += pc.n * (logdetL(L) + tr + qf); }
+      sat.push(doy); bilgi.push({ ad: gr.ad, N, dusen: n0 - N, desen: ps.length, Ssat, musat, eksik: fiml ? gr.cols.map((c) => satirlar.filter((r) => !(typeof c[r] === 'number' && isFinite(c[r]))).length) : null }); }
+    /* başlangıç: birleşik kovaryansla tek grup başlangıcı, ortalamalar grup ortalaması */
+    const Sh = sifir(p, p); let nh = 0; bilgi.forEach((b) => { for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Sh[i][j] += b.Ssat[i][j] * b.N; nh += b.N; }); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Sh[i][j] /= nh;
+    const t0 = baslangic(K.H, Sh, model); let t = new Array(q).fill(0);
+    K.par.forEach((pr, k) => { const y = pr.yer[0]; if (y.tur === 'M') t[k] = y.i < p ? bilgi[y.g].musat[y.i] : 0; else { const gi = K.H.girdi.findIndex((x) => x.tur === y.tur && x.i === y.i && x.j === y.j); t[k] = gi >= 0 && K.H.girdi[gi].k !== undefined ? t0[K.H.girdi[gi].k] : 0.1; } });
+    let cur = cokAmac(K, t, veri, true); if (!cur) throw new Error('Başlangıç değerlerinde örtük kovaryans matrisi hesaplanamadı.');
+    let it = 0, yak = false, Hi = null;
+    for (; it < (a.maxIter || 500); it++) { Hi = ters(cur.Hs); if (!Hi) { uyari.push({ kod: 'tanimsiz', metin: 'Model tanımlanamıyor: bilgi matrisi tekil. Gruplarda gizil değişken ölçekleri ve ortalama kısıtları yeterli mi kontrol edin.' }); break; }
+      const d = new Array(q).fill(0); for (let x = 0; x < q; x++) { let s = 0; for (let y = 0; y < q; y++) s -= Hi[x][y] * cur.g[y]; d[x] = s; } const dmax = Math.max(0, ...d.map(Math.abs)), gmax = Math.max(0, ...cur.g.map(Math.abs));
+      if (gmax < 1e-9 || dmax < 1e-10 * (1 + Math.max(...t.map(Math.abs)))) { yak = true; break; }
+      let adim = 1, yeni = null, tn = null; for (let h = 0; h < 40; h++) { tn = t.map((v, k) => v + adim * d[k]); yeni = cokAmac(K, tn, veri, false); if (yeni && yeni.F <= cur.F + 1e-12 * Math.max(1, Math.abs(cur.F))) break; yeni = null; adim /= 2; }
+      if (!yeni) { yak = gmax < 1e-5; if (!yak) uyari.push({ kod: 'yakinsama', metin: 'En iyileme ilerleyemedi; çözüm yerel olabilir.' }); break; }
+      const dF = cur.F - yeni.F; t = tn; cur = cokAmac(K, t, veri, true); if (dF < 1e-13 * Math.max(1, Math.abs(cur.F)) && dmax * adim < 1e-9) { yak = true; it++; break; } }
+    cur = cokAmac(K, t, veri, true); Hi = ters(cur.Hs); if (!Hi && !uyari.some((u) => u.kod === 'tanimsiz')) uyari.push({ kod: 'tanimsiz', metin: 'Bilgi matrisi tekil: standart hatalar hesaplanamadı.' });
+    const kovT = Hi ? Hi.map((r) => r.map((v) => 2 * v)) : null, satT = sat.reduce((x, y) => x + y, 0), chi2 = Math.max(0, cur.F - satT), G = gruplarV.length;
+    const mom = G * (p * (p + 1) / 2 + (K.ort ? p : 0)), df = mom - q, Ntop = bilgi.reduce((s, b) => s + b.N, 0);
+    /* grup çıktıları: kestir ile aynı biçimde satırlar (+ kesişim/ortalama satırları) */
+    const se = (k) => (kovT ? Math.sqrt(Math.max(kovT[k][k], 0)) : null), paylasilan = new Set(K.par.map((pr, k) => (new Set(pr.yer.map((y) => y.g)).size > 1 ? k : -1)).filter((k) => k >= 0));
+    const grupSonuc = bilgi.map((b, g) => { const o = cur.O[g], Cd = o.C.map((r, i) => r[i]), ad = K.H.ad, satir = [];
+      K.H.girdi.forEach((gi, n) => { const s = K.gruplar[g].sA[n], v = s.k === undefined ? s.sabit : t[s.k], e = s.k === undefined ? null : se(s.k), z = e ? v / e : null, tur = gi.tur === 'A' ? 'yol' : gi.i === gi.j ? 'varyans' : 'kovaryans', std = gi.tur === 'A' ? (v * Math.sqrt(Math.max(Cd[gi.j], 0))) / Math.sqrt(Math.max(Cd[gi.i], 1e-300)) : gi.i === gi.j ? (Cd[gi.i] > 0 ? v / Cd[gi.i] : NaN) : v / Math.sqrt(Math.max(Cd[gi.i] * Cd[gi.j], 1e-300));
+        satir.push({ tur, k: ad[gi.j], h: ad[gi.i], deger: v, se: e, z, p: z === null ? null : pIki(z), sabit: s.k === undefined, etiket: s.k !== undefined ? K.par[s.k].etiket : '', parIx: s.k, std, esit: s.k !== undefined && paylasilan.has(s.k) }); });
+      if (K.ort) K.gruplar[g].sM.forEach((s, v) => { if (model.hata && model.hata[ad[v]]) return; const val = s.k === undefined ? s.sabit : t[s.k], e = s.k === undefined ? null : se(s.k), z = e ? val / e : null; satir.push({ tur: K.H.ic.has(ad[v]) ? 'kesisim' : 'ortalama', h: ad[v], k: ad[v], deger: val, se: e, z, p: z === null ? null : pIki(z), sabit: s.k === undefined, parIx: s.k, esit: s.k !== undefined && paylasilan.has(s.k), etiket: '' }); });
+      const r2 = {}; for (const an of K.H.ic) { const i = K.H.ix.get(an); let art = 0; for (const gi of K.H.girdi) if (gi.tur === 'A' && gi.i === i && model.hata && model.hata[ad[gi.j]]) { const n = K.H.girdi.indexOf(gi), s = K.gruplar[g].sA[n], lam = s.k === undefined ? s.sabit : t[s.k]; art += lam * lam * o.S[gi.j][gi.j]; } r2[an] = Cd[i] > 0 ? 1 - art / Cd[i] : NaN; }
+      for (const s of satir) if (s.tur === 'varyans' && !s.sabit && s.deger < 0) uyari.push({ kod: 'heywood', metin: `${b.ad}: ${s.h} için negatif varyans (${s.deger.toFixed(3)}), uygunsuz çözüm.` });
+      let sr = 0; for (let i = 0; i < p; i++) for (let j = 0; j <= i; j++) { const dd = b.Ssat[i][j] - o.Sg[i][j]; sr += (dd * dd) / (b.Ssat[i][i] * b.Ssat[j][j]); }
+      return { ad: b.ad, N: b.N, dusen: b.dusen, desen: b.desen, eksik: b.eksik, satir, r2, Sg: o.Sg, mu: o.mu, Sm: b.Ssat, ybar: b.musat, C: o.C, srmr: Math.sqrt(sr / (p * (p + 1) / 2)) }; });
+    /* bağımsızlık (temel) modeli: ortalamalar ve varyanslar serbest, kovaryanslar 0; tam veride kapalı biçim, FIML'de kestirilir */
+    let chiB = 0; if (!fiml || veri.every((v) => v.length === 1)) { bilgi.forEach((b, g) => { let ld = 0; for (let i = 0; i < p; i++) ld += Math.log(b.Ssat[i][i]); chiB += veri[g][0].n * (ld - logdetL(chol(b.Ssat))); }); }
+    else if (!a._temel) { const bm = { gozlenen: model.gozlenen, gizil: [], yollar: [], kovlar: [], hata: {}, hataSahibi: {}, varyans: {} }; chiB = kestirCok(bm, gruplarV, { fiml: true, ortalama: true, _temel: true }).chi2; }
+    const dfB = mom - G * (K.ort ? 2 * p : p), pv = df > 0 ? 1 - pchisq(chi2, df) : null, cfi = 1 - Math.max(chi2 - df, 0) / Math.max(chi2 - df, chiB - dfB, 1e-300), tli = df > 0 ? (chiB / dfB - chi2 / df) / (chiB / dfB - 1) : null;
+    const nR = veri.reduce((s, v) => s + v.reduce((x, pc) => x + pc.n, 0), 0), rm = (c) => Math.sqrt(Math.max(c / (df * nR), 0)) * Math.sqrt(G);
+    let rLo = null, rHi = null, pclose = null; if (df > 0) { rLo = rm(lamBul(chi2, df, 0.95)); rHi = rm(lamBul(chi2, df, 0.05)); pclose = 1 - pnchisq(chi2, df, (0.05 * 0.05 * df * nR) / G); }
+    /* log-olabilirlik (normal kuram, sabitler dahil) */
+    const ll = lik === 'normal' ? -0.5 * veri.reduce((s, v) => s + v.reduce((x, pc) => x + pc.N * pc.o.length * Math.log(2 * Math.PI), 0), 0) - 0.5 * cur.F : null, ll1 = lik === 'normal' ? ll + 0.5 * chi2 : null;
+    const srmr = grupSonuc.reduce((s, x) => s + x.srmr * x.N, 0) / Ntop;
+    const uyum = { chi2, df, p: pv, cmindf: df > 0 ? chi2 / df : null, chiB, dfB, nfi: 1 - chi2 / chiB, rfi: df > 0 ? 1 - chi2 / df / (chiB / dfB) : null, ifi: (chiB - chi2) / (chiB - df), tli, cfi, rmsea: df > 0 ? rm(chi2 - df) : null, rmseaLo: rLo, rmseaHi: rHi, pclose, srmr, pratio: df / dfB, pnfi: (df / dfB) * (1 - chi2 / chiB), pcfi: (df / dfB) * cfi, ncp: Math.max(chi2 - df, 0), aic: chi2 + 2 * q, ecvi: (chi2 + 2 * q) / nR, ll, ll1, aicLL: ll === null ? null : -2 * ll + 2 * q, bicLL: ll === null ? null : -2 * ll + q * Math.log(Ntop), hoelter05: df > 0 && chi2 > 0 ? Math.floor((nR * qchisq(0.95, df)) / chi2 + 1) : null, hoelter01: df > 0 && chi2 > 0 ? Math.floor((nR * qchisq(0.99, df)) / chi2 + 1) : null, q, N: Ntop, n: nR, lik, G, mom };
+    if (df < 0) uyari.push({ kod: 'df', metin: `Serbestlik derecesi negatif (${df}): model tanımlanamaz.` });
+    return { cok: true, G, gruplar: grupSonuc, t, q, df, chi2, F: cur.F, mom, p, N: Ntop, n: nR, lik, fiml, ortalama: K.ort, yakinsadi: yak, iter: it, uyari, kovT, uyum, par: K.par.map((pr) => ({ key: pr.key, tur: pr.tur, etiket: pr.etiket, gruplar: [...new Set(pr.yer.map((y) => y.g))] })), _K: K };
+  }
+  /* ölçme değişmezliği: configural → metric → scalar → strict, art arda iç içe modeller; Δχ², ΔCFI (Cheung ve Rensvold, 2002), ΔRMSEA (Chen, 2007) */
+  function degismezlik(model, gruplarV, a = {}) { const D = [['configural', 'Biçimsel', {}, 'aynı yapı'], ['metric', 'Metrik', { yuk: true }, 'yükler eşit'], ['scalar', 'Ölçek', { yuk: true, kesisim: true }, '+ kesişimler'], ['strict', 'Katı', { yuk: true, kesisim: true, artik: true }, '+ artık varyanslar']], out = [];
+    for (const [kod, ad, esit, acik] of D) { let r; try { r = kestirCok(model, gruplarV, Object.assign({}, a, { esit, ortalama: true })); } catch (e) { out.push({ kod, ad, hata: e.message }); continue; } const u = r.uyum, onc = out.length && !out[out.length - 1].hata ? out[out.length - 1] : null, f = onc ? farkTesti({ chi2: onc.chi2, df: onc.df, cfi: onc.cfi, rmsea: onc.rmsea }, { chi2: u.chi2, df: u.df, cfi: u.cfi, rmsea: u.rmsea }) : null;
+      out.push({ kod, ad, acik, chi2: u.chi2, df: u.df, p: u.p, cfi: u.cfi, tli: u.tli, rmsea: u.rmsea, srmr: u.srmr, aic: u.aic, bic: u.bicLL, yak: r.yakinsadi, uyari: r.uyari, dchi2: f ? f.dchi2 : null, ddf: f ? f.ddf : null, pfark: f ? f.p : null, dcfi: f ? u.cfi - onc.cfi : null, drmsea: f ? u.rmsea - onc.rmsea : null, sonuc: r }); }
+    return out; }
+
+  return { kestirCok, degismezlik, emDoymus, kestir, momentler, hazirla, bootstrap, bootOzet, turetilmis, kestirimKov, farkTesti, tanimliKur, ifadeCoz, ozelYollar, qnorm, simKok, degisiklik, artiklar, etkiler, puanAgirlik, normallik, gecerlilik, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
 })();
 if (typeof module !== 'undefined') module.exports = SEMM;

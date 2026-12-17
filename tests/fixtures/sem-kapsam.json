@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex SEM'in IBM SPSS Amos özelliklerine yakınlığı. Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı (sınırlı/yakında). Ek Acadex özellikleri (CR/AVE/HTMT, APA metni, Türkçe rehber) sayılmaz.",
- "guncel_faz": 3,
+ "guncel_faz": 4,
  "ozellik": [
   {
    "grup": "Çizim",
@@ -164,7 +164,11 @@
    "ad": "Eksik veri: FIML",
    "agirlik": 3,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function emDoymus"
+   }
   },
   {
    "grup": "Veri",
@@ -451,14 +455,22 @@
    "ad": "Çoklu grup analizi",
    "agirlik": 3,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function kestirCok"
+   }
   },
   {
    "grup": "Çoklu",
    "ad": "Değişmezlik ve iç içe model karşılaştırması (Manage Models)",
    "agirlik": 3,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function degismezlik"
+   }
   },
   {
    "grup": "Çoklu",
@@ -476,7 +488,11 @@
    "ad": "Ortalamalar ve kesişimler",
    "agirlik": 2,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "tur: K\\.H\\.ic\\.has\\(ad\\[v\\]\\) \\? 'kesisim' : 'ortalama'"
+   }
   },
   {
    "grup": "Çoklu",
