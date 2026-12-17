@@ -87,8 +87,9 @@ test('T01c FIX-01 modelin gereksinim ADI istek ifadesidir (gerçek Faz 4 finans 
   assert.ok((B96.gerekEksik(G, L('Limitations and Analytical Risks of Capital Budgeting Metrics', ik), () => 'ok', []).boyut || new Map()).has('IRR'), 'iki bileşen anan satır işaret almaz');
   assert.ok((B96.gerekEksik(G, L('Practical Notes on Capital Budgeting Metrics', 'Reinvestment assumptions: Internal rate of return unrealistic reinvestment rate assumption can distort yields [2].'), () => 'ok', []).boyut || new Map()).has('IRR'), 'boyutsuz başlık işaret vermez');
   /* mutasyon: çekirdek ad kaldırılırsa (eski davranış) dört istenen bölüm "yok" */
-  const MS = SRV_TS.split("mr = { ...mr, oge: mr.oge.map((r: any) => { const z = maSade(r.ad, KM);"); assert.equal(MS.length, 2, 'mutasyon hedefi');
-  const BM = new Function(derleTs(cut('const B96: any = (() => {', '/* #96 son */', MS.join("mr = { ...mr, oge: mr.oge.map((r: any) => { const z = { veri: false, ad: r.ad, bicim: [], boyut: [] };"))) + '; return B96;')();
+  /* FINAL AF-01: modelEkle yan cümleleri önce ayırır (oge0) ve tam adı (adTam) sadeleştirir; mutasyon yine sadeleştirmeyi kapatır */
+  const MS = SRV_TS.split("mr = { ...mr, oge: oge0.map((r: any) => { const z: any = maSade(r.adTam || r.ad, KM);"); assert.equal(MS.length, 2, 'mutasyon hedefi');
+  const BM = new Function(derleTs(cut('const B96: any = (() => {', '/* #96 son */', MS.join("mr = { ...mr, oge: oge0.map((r: any) => { const z: any = { veri: false, ad: r.ad, bicim: [], boyut: [] };"))) + '; return B96;')();
   const GM2 = kur(BM, FX.instructions), eM = BM.gerekEksik(GM2, FX.slides, () => 'ok', []); assert.ok([...eM].length >= 4 && [...eM].filter((a) => !(eM.baslikli || []).includes(a)).length >= 3, 'mutasyon yakalandı: ' + JSON.stringify([...eM]));
   /* istemci eşliği: kullanıcının eklediği "Limitations" asetatında aynı işaret kuralı (gerekDegerle) */
   const D = { yol: { dusen: [{ t: 'IRR', gerek: 1, neden: 'desteksiz', alias: 'internal rate of return', boyut: ['dezavantaj'] }] }, slides: [{ els: [{ type: 'h', text: 'Limitations and Analytical Risks of Capital Budgeting Metrics' }, { type: 'ul', text: 'Reinvestment assumptions: Internal rate of return unrealistic reinvestment rate assumption can distort true project yields [2].' }] }] };
@@ -238,6 +239,20 @@ test('T25 FIX-10 paketleyici (gerçek betik, geçici kopya kökte): anahtar ör�
   const anon = 'eyJ' + Buffer.from('{"alg":"HS256"}').toString('base64url').slice(3) + '.' + Buffer.from(JSON.stringify({ role: 'anon', iss: 'x' })).toString('base64url') + '.' + 'sig_'.repeat(5);
   assert.deepEqual(P.gizliTara('var a = "' + k + '";'), ['groq']); assert.deepEqual(P.gizliTara(sr), ['supabase-service-role']); assert.deepEqual(P.gizliTara(anon), [], 'herkese açık anon anahtar engellenmez');
   assert.deepEqual(P.gizliTara('AIza' + 'x'.repeat(35)), ['google']); assert.deepEqual(P.gizliTara('düz metin'), []);
+  /* RC-04: ses dosyası yolu anahtar değil; gerçek anahtar örüntüleri yine durdurur */
+  assert.deepEqual(P.gizliTara('{"Sit at your desk and open your book!": "en/sit-at-your-desk-and-open-your-book-2459af.mp3"}'), [], 'yanlış pozitif');
+  for (const k2 of ['sk-' + 'A1b2C3d4E5f6G7h8I9j0K1l2', 'sk-proj-' + 'Ab12'.repeat(8), 'OPENAI_API_KEY=sk-' + 'Zz9'.repeat(10), '"sk-' + 'q'.repeat(24) + '"']) assert.deepEqual(P.gizliTara(k2), ['openai'], 'gerçek örüntü durdurur: ' + k2.slice(0, 12));
+  assert.deepEqual(P.gizliTara(fs.readFileSync(path.join(__dirname, '..', 'kids/ses/liste.json'), 'utf8')), [], 'kayıtlı kids/ses/liste.json temiz');
+  /* FINAL RC MICRO FIX (Codex: '{"credentialPath":"fixture/sk-proj-…"}' eşleşmiyordu): önüne yol/karakter eklenmiş gerçek biçimler durdurur; sözcük-tire ses yolları durdurmaz.
+     Sentetik değerler yalnız örüntü biçimidir (gerçek anahtar değil). */
+  const SY = 'SYNTHETIC_NOT_A_REAL_KEY_'.repeat(2), ALN = 'Q7w'.repeat(16);
+  for (const k3 of [JSON.stringify({ credentialPath: 'fixture/sk-proj-' + SY }), 'fixture/sk-proj-' + SY, 'a/b.c/sk-' + 'q'.repeat(24), 'x.sk-' + 'q'.repeat(24), 'x-sk-' + 'q'.repeat(24), 'x_sk-' + 'q'.repeat(24),
+    'keysk-proj-' + SY, 'Xsk-svcacct-' + SY, 'prefixsk-admin-' + SY, 'zzsk-ant-api03-' + SY, 'abcsk-' + ALN, '/assets/sk-' + ALN + '.js'])
+    assert.deepEqual(P.gizliTara(k3), ['openai'], 'önekli gerçek biçim durdurur: ' + k3.slice(0, 18));
+  for (const k4 of ['xsk_' + 'ab12'.repeat(11), 'sk_' + 'ab12'.repeat(11) + 'gz', 'fixture/sk_' + 'ab12'.repeat(11)]) assert.deepEqual(P.gizliTara(k4), ['elevenlabs'], 'önekli/sonekli ElevenLabs biçimi: ' + k4.slice(0, 10));
+  for (const ok of ['en/sit-at-your-desk-and-open-your-book-2459af.mp3', 'en/ask-for-help-and-say-thank-you-please-7e801c.mp3', 'kids/ses/en/risk-assessment-checklist-for-students-c6d0ea.mp3',
+    'fx/task-and-desk-and-kiosk-and-whisk-and-brisk-543539.mp3', 'en/a-desk-sk-ok-543539.mp3', '.kiosk-banner-and-desk-layout-wrapper{}', 'labs/brisk-walking-and-dusk-skyline-loop.mp4'])
+    assert.deepEqual(P.gizliTara(ok), [], 'olağan yol anahtar değil: ' + ok);
   const T = fs.mkdtempSync(path.join(os.tmpdir(), 'axpkt-')); try {
     const yaz = (r, m) => { fs.mkdirSync(path.dirname(path.join(T, r)), { recursive: true }); fs.writeFileSync(path.join(T, r), m); };
     fs.mkdirSync(path.join(T, 'tools')); fs.copyFileSync(path.join(__dirname, '..', 'tools', 'cloudflare-paketle.js'), path.join(T, 'tools', 'cloudflare-paketle.js'));
@@ -395,6 +410,13 @@ else {
       o.dis = X.ic('onAraUygun')(T2, deck); o.disV = X.ic('onAraVarsayim')(T2, deck); R.o = o;`);
     assert.equal(o.web, true); assert.equal(o.varsayim, true, 'destenin kendi senaryosundan hesaplanan satır'); assert.equal(o.uygun, false, 'web araması önerilmez'); assert.equal(o.temkin, null, 'yanlış olduğu bilinen değer temkinle yumuşatılmaz (doğru yol hesap düzeltmesi)');
     assert.equal(o.disV, false); assert.equal(o.dis, true, 'karşı örnek: kaynaklı dış sayı aranabilir');
+  });
+  test('T15b FINAL-LIVE kuru koşu: gerçek MIB-02 finans2 satırları (kullanıcının vakası: 120,000 USD; 30,000 USD per year for 5 years) dile göre okunur, web\'de aranmaz; kaynaktan tek bir sayı (179 GW) taşıyan satır yine aranabilir; mutasyonda eski arama geri gelir', async () => {
+    const D = { id: 'f2', title: 'Lease Versus Buy', lang: 'en', cur: 1, butunluk: { deger: [120000, 30000, 5, 8, 6, 10] }, kaynaklar: [{ sid: 'w1', kid: 1, n: 1, tur: 'web', url: 'https://example.org/a', baslik: 'A' }], slides: [{ id: 'k', lay: 'cover', notes: '', els: [{ id: 'kh', type: 'h', text: 'Lease' }] },
+      { id: 's1', lay: 'list', notes: '', src: ['w1'], els: [{ id: 'h1', type: 'h', text: 'Buy Option' }, { id: 'u1', type: 'ul', text: 'Cash flow timeline: Initial outflow of 120,000 USD with zero subsequent operating cash flows in this simplified case.\nLease payments of 30,000 USD per year for 5 years paid at year end.\nGlobal equipment leasing volume reached 1,340 billion USD in 2023 [1].\nLease payments of 30,000 USD per year for 7 years.' }] }] };
+    const kod = `var o = {}; ${YUKLE(D)} var deck = X.ic('deck'); o.v = [0, 1, 2, 3].map(function (i) { return X.ic('onAraVarsayim')({ as: 1, elId: 'u1', satir: i, kod: 'UNVERIFIED_NUMBERS' }, deck); }); o.u = [0, 1, 2].map(function (i) { return X.ic('onAraUygun')({ as: 1, elId: 'u1', satir: i, kod: 'UNVERIFIED_NUMBERS' }, deck); }); R.o = o;`;
+    const o = await kosC(kod); assert.deepEqual(o.v, [true, true, false, false], 'kullanıcı satırları varsayım; kaynak sayısı ve kullanıcıda olmayan 7 yıl değil'); assert.deepEqual(o.u, [false, false, true]);
+    const m = await kosC(kod, degisC(ink, "if (DV.length && AD.length && AD.some(", "if (false && DV.length && AD.length && AD.some(")); assert.deepEqual(m.v.slice(0, 2), [false, false], 'mutasyon: kuru koşuda görülen arama geri gelir');
   });
   test('T18 FIX-05 yön bekçisi: gerçek RAG A08 kısaltmasında izlenen nesne ("kalite düşüşleri izlenir") yön iddiası değildir → onarım reddedilmez; nesneyi düşürmek serbest; nesneyi çevirmek / gerçek yön iddiası eklemek yine "yon"; mutasyonda eski yanlış red geri gelir', async () => {
     const ESKI = 'Değerlendirme döngüsü — Getirme ve üretim çıktıları recall@k, MRR ve faithfulness gibi ölçütlerle düzenli aralıklarla ölçülür ve kalite düşüşleri izlenir.';

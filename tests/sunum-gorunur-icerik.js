@@ -254,7 +254,9 @@ test('B13 (§8.17) #68–#71 korunur: R2 öncesi kodla (aynı kaynak, R2 satırl
     assert.ok(m, 'yerleştirme fitSlide\'dan önce, yalnız yeni basım');      /* #81-R1: arada yalnız yeni basımla sınırlı onarım (hzOnar/ykUydurOnar/ndOnar) olabilir */
     assert.ok(m[1].split('\n').every((l) => /^\s*\/\*.*\*\/\s*$/.test(l) || /^ {4}if \(mode !== 'append' && plotMeta\.butunluk && typeof hzOnar === 'function'\)/.test(l) || /^ {6}var oh = 0/.test(l)
       /* #93 §10: hesap vaadinin formül satırı da burada (gvYerlestir'den SONRA: aynı asetata iki formül konmaz; fitSlide'dan ÖNCE). Sabit gevşetilmedi: yalnız bu tek satır eklendi */
-      || /^ {4}if \(typeof hfYerlestir === 'function'\) \{ try \{ plotMeta\.formul = hfYerlestir\(golgeCift, ENn, plotMeta\.sources\); \} catch \(ehf\) \{ plotMeta\.formul = null; \} \}$/.test(l)), 'arada yalnız yeni basım onarımı: ' + m[1]); }
+      || /^ {4}if \(typeof hfYerlestir === 'function'\) \{ try \{ plotMeta\.formul = hfYerlestir\(golgeCift, ENn, plotMeta\.sources\); \} catch \(ehf\) \{ plotMeta\.formul = null; \} \}$/.test(l)
+      /* Solution First: kullanıcının kirala/al vakası (finUygula) da yalnız yeni basımda, fitSlide'dan ÖNCE; tek satır */
+      || /^ {4}if \(mode !== 'append' && plotMeta\.butunluk && plotMeta\.butunluk\.fin && typeof finUygula === 'function'\) \{ var finDeste = \{ slides: made, butunluk: plotMeta\.butunluk, lang: ENn \? 'en' : 'tr' \}; finUygula\(finDeste, finAsetatlar\(finDeste\)\); \}$/.test(l)), 'arada yalnız yeni basım onarımı: ' + m[1]); }
 });
 
 test('B14 (§8.18 · yerleşim) QA desteyi değiştirmez (bütün B vakaları); yerleştirilen öğeler asetata sığar, başka içerik öğesiyle çakışmaz; yer yoksa eklenmez (QA söyler)', () => {

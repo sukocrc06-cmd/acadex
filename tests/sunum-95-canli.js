@@ -158,6 +158,32 @@ test('A6 gmCagir bekçisi: gemini-* olmayan model adıyla istek hiç atılmaz (d
   assert.equal(n, 0); assert.equal(r.durum, 'model'); assert.equal(r.hata, 'model_saglayici');
 });
 
+/* FINAL-LIVE A4 (16.12.2026): çelişki YALNIZ deterministik kip denetiminden geliyorsa (denetçi "ok" dedi) bağlam belirsizdir: madde silinmez ve notta aynı cümle
+   silinmez; uyarılı kalır ve kapının sorun listesinde "celiskili" görünür (gerçek çelişki gizlenmez, otomatik silme gerekçesi de olmaz). */
+const arr0 = (x) => (Array.isArray(x) ? x : []), KIP_M = 'Floransa’da dini olmayan konuların resmedilmesi yasaktı [1]', KIP_KAY = KAYNAK.map((k) => Object.assign({}, k, { raw_content: k.raw_content + ' Floransa’da dini olmayan konuların resmedilmesine izin verildi.' }));      /* kaynak sırası sunucuda yeniden dizilir: cümle her kaynakta */
+const kipKos = (kaynak) => kos({}, { kaynaklar: KIP_KAY, kaynak, anlamYaniti: (us) => { let P = []; try { P = JSON.parse(us); } catch { P = []; } return JSON.stringify({ r: P.map((p) => ({ k: p.k, v: 'ok', fix: '', why: '' })) }); },
+  gemYazim: () => gm(JSON.stringify(Object.assign({}, YAZAR, { slides: [Object.assign({}, YAZAR.slides[0], { bullets: ['Rönesans terimi İtalyanca rinascimento sözcüğünden gelir [1]', KIP_M], notes: 'Floransa’da dini olmayan konuların resmedilmesi yasaktı. Medici ailesi sanatçıları destekledi.' })].concat(YAZAR.slides.slice(1)) }))) });
+test('A7 FINAL-LIVE A4: denetçi "ok" + deterministik kip çelişkisi → madde ve aynı not cümlesi SİLİNMEZ; madde uyarılı, kapı sorunlu, sorun listesinde "celiskili"; mutasyon: koruma kaldırılırsa not cümlesi silinir', async () => {
+  const r = await kipKos(); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300));
+  const s = r.j.slides.find((x) => (x.bullets || []).some((b) => /resmedilmesi yasaktı/.test(b))); assert.ok(s, 'madde kaldı: ' + JSON.stringify(maddeler(r.j)));
+  const bi = s.bullets.findIndex((b) => /resmedilmesi yasaktı/.test(b)); assert.ok((s.warn || []).includes(bi), 'uyarılı: ' + JSON.stringify(s.warn));
+  assert.match(String(s.notes || ''), /resmedilmesi yasaktı/, 'not cümlesi korunur');
+  const k = r.j.engine.kapi; assert.equal(k.denetim, 'sorunlu', JSON.stringify(k)); assert.ok(k.karar && k.karar.celiskili >= 1, 'çelişki sayıldı: ' + JSON.stringify(k.karar)); assert.ok(arr0(k.sorun).some((z) => z.karar === 'celiskili' && /resmedilmesi yasaktı/.test(z.metin)), 'sorun listesi: ' + JSON.stringify(k.sorun));
+  const M = await kipKos(derle(degis(SRV_K, ' && !(c as any).kipOk && typeof genisBaglam !== "undefined"', ' && typeof genisBaglam !== "undefined"')));
+  const s2 = M.j.slides.find((x) => (x.bullets || []).some((b) => /resmedilmesi yasaktı/.test(b))); assert.ok(s2 && !/resmedilmesi yasaktı/.test(String(s2.notes || '')), 'mutasyon: not cümlesi silinir (eski davranış)');
+});
+
+/* FINAL-LIVE A2 (gerçek finans2 anlam yanıtı 47: "8% … ignored" → "6% … included"): denetçinin düzeltmesi yeni rakam ya da dışarıda bırakma ↔ dahil etme kutbu getiriyorsa uygulanmaz; madde uyarılı kalır */
+const FIX_M = 'İskonto oranı %8 alındı ve vergiler yok sayıldı [1]';
+const fixKos = (kaynak) => kos({}, { kaynak, anlamYaniti: (us) => { let P = []; try { P = JSON.parse(us); } catch { P = []; } return JSON.stringify({ r: P.map((p) => (/İskonto oranı/.test(p.claim) ? { k: p.k, v: 'mislabel', fix: 'İskonto oranı %6 alındı ve vergiler dahil edildi.', why: 'kaynakta %6' } : { k: p.k, v: 'ok', fix: '', why: '' })) }); },
+  gemYazim: () => gm(JSON.stringify(Object.assign({}, YAZAR, { slides: [Object.assign({}, YAZAR.slides[0], { bullets: ['Rönesans terimi İtalyanca rinascimento sözcüğünden gelir [1]', FIX_M] })].concat(YAZAR.slides.slice(1)) }))) });
+test('A8 FINAL-LIVE A2: kullanıcı vakasını kaynak örneğiyle değiştiren denetçi düzeltmesi (tek haneli oran + kutup) uygulanmaz, madde özgün ve uyarılı kalır; mutasyon: bekçi kapatılırsa madde yanlış metne döner', async () => {
+  const r = await fixKos(); const M = maddeler(r.j); assert.ok(M.some((b) => /%8 alındı ve vergiler yok sayıldı/.test(b)), JSON.stringify(M)); assert.ok(!M.some((b) => /%6|dahil edildi/.test(b)));
+  const s = r.j.slides.find((x) => (x.bullets || []).some((b) => /İskonto/.test(b))); assert.ok((s.warn || []).includes(s.bullets.findIndex((b) => /İskonto/.test(b))), 'uyarılı');
+  const X = await fixKos(derle(degis(SRV_K, 'const E = new Set(R(eski)); if (R(fix).some((x) => !E.has(x))) return false; return FIX_HARIC.test(eski) === FIX_HARIC.test(fix); };', 'return true; };')));
+  assert.ok(maddeler(X.j).some((b) => /%6 alındı ve vergiler dahil edildi/.test(b)), 'mutasyon: canlıdaki kusur geri gelir');
+});
+
 /* =============================== M · mutasyon =============================== */
 test('M1 RC1 geri alınırsa (çağrı yeri + yardim + gmCagir bekçisi) A2 senaryosunda Gemini uç noktasına gpt-oss gider — test bunu yakalar', async () => {
   let K = degis(SRV_K, 'genisBaglam ? "gemini" : "groq", yzIz.saglayici === "gemini" ? yzIz.model || "" : "")', 'genisBaglam ? "gemini" : "groq", yzIz.model || "")');

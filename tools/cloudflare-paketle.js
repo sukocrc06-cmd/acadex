@@ -34,8 +34,13 @@ const DAR = { md: /(^|\/)(THIRD-PARTY-LICENSES|LICEN[CS]E[^/]*)\.md$/i, txt: /(^
 const YASAK_KLASOR = /(^|\/)(tests?|__tests__|fixtures|node_modules|supabase|tools|_[^/]*)(\/|$)/i;
 /* FIX-10 (b): değer döndürmez; yalnız tür adları */
 const GIZLI_METIN = /\.(html|js|mjs|css|json|webmanifest|txt|xml|md|csv|svg)$/i;
-const GIZLI = [['google', /AIza[0-9A-Za-z_-]{35}/], ['groq', /gsk_[A-Za-z0-9]{20,}/], ['tavily', /tvly-[A-Za-z0-9-]{16,}/], ['openai', /sk-(?:proj-)?[A-Za-z0-9_-]{20,}/],
-  ['elevenlabs', /\bsk_[a-f0-9]{40,}\b/], ['supabase-secret', /sb_secret_[A-Za-z0-9_-]{10,}/], ['ozel-anahtar', /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/]];
+/* RC-04 (yanlış pozitif "…/sit-at-your-desk-and-open-your-book-2459af.mp3": "sk-" önünde harf) + FINAL RC MICRO FIX (Codex son doğrulaması: "fixture/sk-proj-…" yol önekiyle
+   kaçıyordu, sol sınır "/ . - _" karakterlerini de dışlıyordu). Üç biçim: (1) ayırt edici önekli anahtar (proj/svcacct/admin/None/ant) HİÇBİR sol sınır istemez; (2) eski tür
+   "sk-" + ≥32 harf-rakam (tire/alt çizgisiz gövde: sözcük-tire yolu bu biçimde olamaz) sol sınır istemez; (3) genel "sk-" + ≥20 yalnız önünde harf/rakam YOKSA (yol, tırnak, =, /, -, _ önekleri
+   yakalanır; "desk-and-…" gibi sözcük içi "sk-" değil). ElevenLabs "sk_" + onaltılık: \b sınırları kalktı (önüne/arkasına harf eklenince kaçıyordu). */
+const GIZLI = [['google', /AIza[0-9A-Za-z_-]{35}/], ['groq', /gsk_[A-Za-z0-9]{20,}/], ['tavily', /tvly-[A-Za-z0-9-]{16,}/],
+  ['openai', /sk-(?:proj|svcacct|admin|None|ant)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}/],
+  ['elevenlabs', /sk_[a-f0-9]{40,}/], ['supabase-secret', /sb_secret_[A-Za-z0-9_-]{10,}/], ['ozel-anahtar', /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/]];
 const gizliTara = (metin) => { const t = String(metin || ''), o = GIZLI.filter(([, re]) => re.test(t)).map(([k]) => k);
   (t.match(/eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g) || []).forEach((j) => { try { const p = JSON.parse(Buffer.from(j.split('.')[1], 'base64url').toString('utf8')); if (p && p.role === 'service_role' && o.indexOf('supabase-service-role') < 0) o.push('supabase-service-role'); } catch (e) { /* JWT değil */ } });
   return o; };

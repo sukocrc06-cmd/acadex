@@ -6,8 +6,10 @@
 
    NE SINAR (GERÇEK Chrome, gerçek imOtoBasla → imPlan → imUygula → qaListe yolu; taklit olan yalnız 'asetat_uret' yanıtı):
      O1 beş kusurlu deste: yanlış atıf, uzun madde, tutmayan hesap, matris/not çelişkisi düzelir; desteksiz sayı açık kalır; tek geri al hepsini geri alır.
-     O2 Medical 12 → bir öğe düştü (11): kanıt yeterli → 12 anlamlı asetat, plan kimliği korunur; taklit sunucu yanıtı kanıt yok → 11 açık taslak.
-     O3 mutasyon: akduz uygulaması ve tek asetat adımı kaldırılınca O1/O2 düşer.
+     O2 Medical 12 → bir öğe düştü (11). RC §5 (BİLEREK değişen sözleşme): teslim öncesi akış tek asetatı ERTELER (istek yok, öğrenci hakkı harcanmaz, eksik
+        açık, sayım dolgusu yok); öğrencinin yolu panelde SLIDE_COUNT_UNDER satırındaki "Eksik bölümü oluştur" (gerçek tıklama → önizleme → ekle):
+        kanıt yeterli → 12 anlamlı asetat, plan kimliği korunur; taklit sunucu yanıtı kanıt yok → 11 açık taslak. O5/O6 aynı doğrulamaları bu yoldan sınar.
+     O3 mutasyon: akduz uygulaması, panel düğmesi kaldırılınca O1/O2 düşer; eski otomatik tek asetat geri gelirse O2'nin "teslim öncesi istek yok" denetimi ısırır.
    NE SINAMAZ: canlı Gemini/Groq; taklit yanıt kalitesi canlı başarı değildir. Chrome yoksa ATLANDI. */
 const assert = require('node:assert/strict');
 const { makeRunner } = require('./_ts-extract.js');
@@ -68,9 +70,16 @@ const O1 = `var o = {}; var D = ${JSON.stringify(BES())}; X.ic('deck = JSON.pars
 const O2 = (yanit, ps) => `var o = {}; var D = ${JSON.stringify(MED12(ps))}; X.ic('deck = JSON.parse(' + JSON.stringify(JSON.stringify(D)) + '); renderAll(); 1'); await bekle(600);
   window.__tek = []; X.ic('imTekCagir = function (ad, g) { window.__tek.push(g); return Promise.resolve(' + JSON.stringify(${JSON.stringify(yanit)}) + '); }; 1');
   o.q0 = X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })'); X.ic('imOtoBasla(deck); 1'); for (var k = 0; k < 400 && X.ic('imOtoIs'); k++) await bekle(50); await bekle(300);
+  o.oto = { n: X.ic('deck.slides.length'), istek: window.__tek.length, ek: X.ic('deck.yol.ekCagri || 0'), ertele: X.ic('deck.yol.tekErtele || 0'), ertelenen: X.ic('deck.yol.otoIs ? deck.yol.otoIs.ertelenen : null'), q: X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })') };
+  /* RC §5: öğrencinin yolu — panelde "Eksik bölümü oluştur" (gerçek tıklama, imTikla → imTekAsetat → önizleme → [data-im-yo-uygula] → imBolumUygula) */
+  X.ic('openAudit(); 1'); await bekle(300); var bE = document.querySelector('[data-im-ek="0"]'); o.dugme = bE ? bE.textContent : null; o.dugmeSay = document.querySelectorAll('[data-im-ek]').length;
+  o.dugmeSatir = bE && bE.closest('[data-im-aile]') ? bE.closest('[data-im-aile]').getAttribute('data-im-aile') : null;
+  if (bE) { bE.click(); for (var k2 = 0; k2 < 80 && !document.querySelector('[data-im-ek-pv], [data-im-ek-red]'); k2++) await bekle(50); }
+  var rdE = document.querySelector('[data-im-ek-red]'); o.red = rdE ? rdE.getAttribute('data-im-ek-red') : null; o.pv = !!document.querySelector('[data-im-ek-pv]');
+  var uE = o.pv ? document.querySelector('[data-im-yo-uygula]') : null; if (uE) { uE.click(); await bekle(300); } o.elleMsg = X.ic('imS && imS.yo && imS.yo.r ? imS.yo.r.msg : null');
   o.n = X.ic('deck.slides.length'); o.tek = window.__tek.map(function (g) { return { action: g.action, plan: g.plan, butce: g.butce, nk: g.kaynaklar.length, parca: JSON.stringify(g.kaynaklar).length }; });
   o.yeni = X.ic('deck.slides.filter(function (s) { return s.plan && s.plan.id === "p12"; }).map(function (s) { return { t: titleOf(s), plan: s.plan, src: s.src, txt: arr(s.els).map(function (e) { return e.text || ""; }).join("\\\\n"), not: s.notes }; })');
-  o.ek = X.ic('deck.yol.ekCagri || 0'); o.red = X.ic('deck.yol.tekRed || null'); o.q1 = X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })'); R.o = o;`;
+  o.ek = X.ic('deck.yol.ekCagri || 0'); o.q1 = X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })'); R.o = o;`;
 
 if (!CHROME) console.log('  ATLANDI  O1–O3 (gerçek Chrome yok). Bu testler GEÇTİ sayılmadı.');
 else {
@@ -86,14 +95,17 @@ else {
     assert.match(r.txt[5], /37% in every program studied/, 'desteksiz iddia kendiliğinden değişmez');
     assert.equal(r.du, 1, 'tek geri al adımı'); assert.match(r.geri[3], /= 0\.80/); assert.match(r.geri[4], /\|\| Rows show the actual disease status/); assert.match(r.geri[1], /\[2\]\./, 'atıf geri');
   });
-  test('O2 Medical 12 → 11: deterministik yetmezse TEK asetat_uret (bütçe 2, kayıtlı parçalar); kanıt yeterli → 12, plan kimliği korunur; sunucu red → 11 açık taslak, dolgu yok', async () => {
+  test('O2 Medical 12 → 11 (RC §5): teslim öncesi akış tek asetatı erteler (istek yok, hak harcanmaz, eksik açık, sayım dolgusu yok); panelde "Eksik bölümü oluştur" → TEK asetat_uret (bütçe 2, kayıtlı parçalar); kanıt yeterli → 12, plan kimliği korunur; sunucu red → 11 açık taslak, dolgu yok', async () => {
     let r = await kos(ink, O2(TA_OK, PS));
     assert.ok(r.q0.includes('SLIDE_COUNT_UNDER'), r.q0.join(','));
+    assert.deepEqual([r.oto.n, r.oto.istek, r.oto.ek, r.oto.ertele], [11, 0, 0, 1], 'teslim öncesi: istek yok, öğrenci hakkı harcanmadı, ertelendi: ' + JSON.stringify(r.oto));
+    assert.ok(r.oto.ertelenen >= 1, JSON.stringify(r.oto)); assert.ok(r.oto.q.includes('SLIDE_COUNT_UNDER'), 'eksik gizlenmedi (bölme/grafik dolgusu yok): ' + r.oto.q.join(','));
+    assert.ok(r.dugme && /Limitations of screening programmes/.test(r.dugme), 'panelde öğrencinin yolu: ' + r.dugme); assert.equal(r.dugmeSatir, 'sayim', 'SLIDE_COUNT_UNDER satırında'); assert.equal(r.dugmeSay, 1, 'tek düğme');
     assert.equal(r.tek.length, 1, 'tek istek'); assert.equal(r.tek[0].action, 'asetat_uret'); assert.equal(r.tek[0].butce, 2); assert.deepEqual(r.tek[0].plan, { id: 'p12', baslik: 'Limitations of screening programmes', amac: 'critique' });
     assert.equal(r.n, 12, 'kapak + 9 içerik + kaynakça + son = 12 (istek)'); assert.equal(r.yeni.length, 1); assert.equal(r.yeni[0].t, 'Limitations of screening programmes'); assert.equal(r.yeni[0].plan.neden, 'tek_asetat');
     assert.match(r.yeni[0].not, /^Read each point aloud/); assert.ok(!r.q1.includes('SLIDE_COUNT_UNDER'), r.q1.join(',')); assert.equal(r.ek, 1);
     r = await kos(ink, O2({ v: 1, durum: 'red', neden: 'kanit_yok', deneme: [{ saglayici: 'gemini', durum: 'tamam', karar: 'kanit_yok' }] }, PS));
-    assert.equal(r.n, 11, 'eklenmez'); assert.equal(r.yeni.length, 0); assert.equal(r.red, 'kanit_yok'); assert.ok(r.q1.includes('SLIDE_COUNT_UNDER'), 'eksik taslak açık kalır');
+    assert.equal(r.n, 11, 'eklenmez'); assert.equal(r.yeni.length, 0); assert.equal(r.red, 'kanit_yok'); assert.ok(r.q1.includes('SLIDE_COUNT_UNDER'), 'eksik taslak açık kalır'); assert.equal(r.pv, false, 'önizleme yok');
     r = await kos(ink, O2(Object.assign({}, TA_OK, { slide: Object.assign({}, TA_OK.slide, { maddeler: ['Screening misses 30% of cases [2]', 'Overdiagnosis detects conditions that would never cause symptoms [2]'] }) }), PS));
     assert.equal(r.n, 11, 'parçada olmayan sayı istemcide de reddedilir'); assert.equal(r.red, 'istemci');
   });
@@ -122,23 +134,23 @@ else {
   test('O5 tek asetat anlam denetimi: aynı sayı kaynakta BAŞKA olay için geçiyor → red (destek); konu dışı madde → red; komşu asetatı yineleyen madde → red (tekrar); hepsinde öteki asetatlar birebir aynı, taslak eksik kalır', async () => {
     const PS2 = PS.concat(['In the 2019 trial, 30% of participants dropped out before the second screening round.']);
     const yan = (b) => Object.assign({}, TA_OK, { slide: Object.assign({}, TA_OK.slide, { maddeler: b }) });
-    const durum = async (b, y) => { const S = O2(y || yan(b), PS2) + `; o.sonra = JSON.stringify(X.ic('deck.slides.map(function (s) { return arr(s.els).map(function (e) { return e.text || ""; }).join("|"); })')); o.red = X.ic('deck.yol.tekRed || null'); R.o = o;`; return kos(ink, S); };
+    const durum = async (b, y) => { const S = O2(y || yan(b), PS2) + `; o.sonra = JSON.stringify(X.ic('deck.slides.map(function (s) { return arr(s.els).map(function (e) { return e.text || ""; }).join("|"); })')); R.o = o;`; return kos(ink, S); };
     const taban = await durum(null, { v: 1, durum: 'red', neden: 'kanit_yok', deneme: [{ saglayici: 'gemini', durum: 'tamam', karar: 'kanit_yok' }] });      /* sunucu reddiyle aynı akış: öteki otomatik onarımlar dahil */
     let r = await durum(['Screening misses 30% of disease cases [2]', 'Overdiagnosis detects conditions that would never cause symptoms [2]']);
     assert.deepEqual([r.n, r.red], [11, 'destek'], 'aynı sayı başka olay (bırakma oranı ≠ kaçırılan vaka)'); assert.equal(r.sonra, taban.sonra, 'öteki asetatlar sunucu reddindeki akışla birebir aynı');
     r = await durum(['Quarterly revenue of hospital groups rose sharply last year [2]', 'Overdiagnosis detects conditions that would never cause symptoms [2]']); assert.deepEqual([r.n, r.red], [11, 'destek'], 'konu dışı madde');
     const P3 = PS.concat(['A false positive labels a healthy person as sick.']);
-    r = await kos(ink, O2(yan(['A false positive labels a healthy person as sick [2]', 'Overdiagnosis detects conditions that would never cause symptoms [2]']), P3) + `; o.red = X.ic('deck.yol.tekRed || null'); R.o = o;`);
+    r = await kos(ink, O2(yan(['A false positive labels a healthy person as sick [2]', 'Overdiagnosis detects conditions that would never cause symptoms [2]']), P3));
     assert.deepEqual([r.n, r.red], [11, 'tekrar'], 'komşu asetatın maddesini yineliyor (False positives asetatı)');
   });
   /* #95-R4 B01-B (Codex final denetimi): tek asetat yolunda her görünür atıf kendi iddiasını desteklemeli; not da aynı kaynak/sayı sözleşmesinden
-     geçer. Gerçek Chrome, gerçek imOtoBasla → imTekAsetat → imBolumUygula; taklit yalnız 'asetat_uret' yanıtı. Yanlış atıf ve yanlış not PDF
+     geçer. Gerçek Chrome, gerçek panel tıklaması (RC §5) → imTekAsetat → imBolumUygula; taklit yalnız 'asetat_uret' yanıtı. Yanlış atıf ve yanlış not PDF
      (slideHTML = [data-pdf] yazdırma kutusunun içeriği) ve gerçek PPTX'e (exportPptx, konuşmacı notu dahil) girmez. */
   const PS6 = PS.concat(['Follow-up biopsy rates increased by 20% after programme expansion in 2023.']);
   const yan6 = (b, not) => Object.assign({}, TA_OK, { slide: Object.assign({}, TA_OK.slide, { maddeler: b, not }) });
   const B_COK = ['Screening programmes can produce false positives that lead to unnecessary follow-up [1, 2]', 'Follow-up biopsy rates increased by 20% after programme expansion in 2023 [2]'];
   const NOT_OK = 'Follow-up biopsy rates increased by 20% after programme expansion in 2023 [2]. Pause here and invite questions from the audience.';      /* #95-R4H B01: eski olumlu not kaynakta olmayan iddia taşıyordu ("every extra biopsy carries cost and anxiety"); iddiasız yönerge */
-  const O6 = (y) => O2(y, PS6) + `; o.mesaj = JSON.stringify(X.ic('(imRapor.get(deck) || {}).yapilan || []')); o.tekNot = X.ic('(function(){ var s = deck.slides.filter(function (s) { return s.plan && s.plan.id === "p12"; })[0]; return s ? s.notes : null; })()');
+  const O6 = (y) => O2(y, PS6) + `; o.mesaj = JSON.stringify([].concat(X.ic('(imRapor.get(deck) || {}).yapilan || []'), o.elleMsg ? [o.elleMsg] : [])); o.tekNot = X.ic('(function(){ var s = deck.slides.filter(function (s) { return s.plan && s.plan.id === "p12"; })[0]; return s ? s.notes : null; })()');
     o.pdf = X.ic('deck.slides.map(slideHTML).join(" ")').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ');
     if (window.PptxGenJS) { window.__pptx = []; window.PptxGenJS.prototype.writeFile = function (q) { return this.write({ outputType: 'base64' }).then(function (b) { window.__pptx.push(b); return q && q.fileName; }); };
       try { await X.ic('exportPptx(null)'); } catch (e) { o.pptxHata = String(e && e.message || e); } o.pptx = window.__pptx[window.__pptx.length - 1] || null; } R.o = o;`;
@@ -179,13 +191,15 @@ else {
     const r = (await dog(m)).h;
     assert.match(r.b[0], /\[1, 2\]/, 'mutasyon ısırmadı (atıf)'); assert.match(r.not, /fell by 20%/, 'mutasyon ısırmadı (not)');
   });
-  test('O3 mutasyon: akduz uygulaması, birebir kaynak desteği ve tek asetat adımı kaldırılınca O1/O2 düşer', async () => {
+  test('O3 mutasyon: akduz uygulaması, birebir kaynak desteği ve panel düğmesi kaldırılınca O1/O2 düşer; eski teslim öncesi tek asetat geri gelirse O2 yakalar', async () => {
     let m = degis(ink, "      if (is.tur === 'akduz') { if (!sz) return false;", "      if (is.tur === 'akduz') { return false;");
     let r = await kos(m, O1); assert.ok(r.q1.includes('CALCULATION_MISMATCH@4'), 'mutasyon ısırmadı (hesap)');
     m = degis(ink, 'tam: ck.length > 0 && (en >= 1 || bire) && bglm };', 'tam: ck.length > 0 && en >= 1 && bglm };');
     r = await kos(m, O1); assert.ok(r.q1.includes('CITATION_MISMATCH@2'), 'mutasyon ısırmadı (birebir destek → onaysız atıf)');
-    m = degis(ink, '      var tekP = dz0 ? imTekAsetat(d, dz0) : Promise.resolve(null);', '      var tekP = Promise.resolve(null);');
-    r = await kos(m, O2(TA_OK, PS)); assert.equal(r.yeni.length, 0, 'mutasyon ısırmadı (tek asetat)');
+    m = degis(ink, "(q.k === 'sayim' && q.x.some(function (z) { return z.code === 'SLIDE_COUNT_UNDER'; }))", 'false');
+    r = await kos(m, O2(TA_OK, PS)); assert.deepEqual([r.dugme, r.yeni.length], [null, 0], 'mutasyon ısırmadı (panel düğmesi: ertelenen tek asetatın öğrenci yolu)');
+    m = degis(ink, 'var tekP = Promise.resolve(null);', 'var tekP = dz0 ? imTekAsetat(d, dz0) : Promise.resolve(null);');
+    r = await kos(m, O2(TA_OK, PS)); assert.deepEqual([r.oto.istek, r.oto.ek], [1, 1], 'mutasyon ısırmadı (eski teslim öncesi tek asetat: istek + hak; O2 bunu yakalar)');
   });
 }
 summary();

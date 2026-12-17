@@ -225,7 +225,7 @@ test('R1-3 zorunlu hesap kapsamı teslim durumuna yansır: kapıda hesapEksik > 
   const j = (await canli({ metin: FX.yanit.canli.finance.anlam })).j; assert.ok(j.engine.kapi.hesapEksik === 2 && j.engine.kapi.hesapZorunlu === 10, JSON.stringify(j.engine.kapi));
   assert.equal(j.engine.kapi.hesapEksik, j.engine.bplus.eksikN);
   const iyi = (await oynat(OYNAT[2], 'ok')).r.j; assert.equal(iyi.engine.kapi.hesapEksik, 0, JSON.stringify(iyi.engine.bplus.eksik)); assert.equal(iyi.engine.bplus.hazir, 0, 'model girdileri kendi kullandıysa paket bağlanmaz');
-  assert.ok(INK.includes("if (kpi && +kpi.hesapEksik > 0) out.bulgu.push({ code: 'REQUIRED_DATA_MISSING', severity: ICERIK.REQUIRED_DATA_MISSING[0]") && /REQUIRED_DATA_MISSING: \['error'/.test(INK));
+  /* Solution First / Student First: istemcide hesaplanan kirala/al vakası (finAsetatlar) sunucunun basım öncesi sayımından muaf; sözleşme öteki bütün hesaplar için aynı */ assert.ok(INK.includes("if (kpi && +kpi.hesapEksik > 0 && !(typeof finAsetatlar === 'function' && finAsetatlar(d))) out.bulgu.push({ code: 'REQUIRED_DATA_MISSING', severity: ICERIK.REQUIRED_DATA_MISSING[0]") && /REQUIRED_DATA_MISSING: \['error'/.test(INK));
   assert.ok(INK.includes('if (+kpx.hesapEksik > 0) { deck.yol.kapi.hesapEksik = +kpx.hesapEksik;'));
 });
 test('R1-4 ortak iddia: gerçek denetçinin "pay belirtilmemiş" dediği Debt-to-equity maddesi denetçi metniyle YENİDEN YAZILMAZ (aynı iddia tabloda duruyor); madde uyarılı, iddia çözülmemiş, kapı "sorunlu"; tabloda karşılığı olmayan düzeltme eskisi gibi uygulanır; mutasyonda eski davranış', async () => {
@@ -531,7 +531,12 @@ test('P0-5 yayın bütünlüğü: istemci ve Edge aynı #96 derleme kimliği ve 
   S = kur(); S.f({ engine: { surum: is, derleme: '96-baska' } }); S.f({ engine: { surum: is, derleme: '96-baska' } }); assert.equal(S.dedi.length, 1, 'bir kez söylenir'); assert.equal(S.plotMeta.surum.uyumsuz, 1);
   S = kur(); S.f({ engine: { surum: is + 1, derleme: 'yeni' } }); assert.equal(S.dedi.length, 1); assert.equal(S.plotMeta.surum.uyumsuz, 1);
   S = kur(); S.f({ engine: { surum: is - 1, derleme: '95-live2' } }); assert.equal(S.dedi.length, 0, 'sunucu eski (henüz deploy edilmedi): akış durmaz'); assert.equal(S.plotMeta.surum.uyumsuz, 1, 'ama kayda geçer');
-  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121296'));
+  /* RC-06 (17.12): RC sözleşmesi yeni derleme kimliği taşır; bir önceki yayın derlemesi (v3-ff) ile iki yönde de eşleşmez: eski sekme + yeni Edge, yeni istemci + eski Edge */
+  assert.equal(id, '96-rc1'); const kur2 = (cd) => { const S = { dedi: [], plotMeta: {} }; S.f = new Function('plotMeta', 'say', 'gqDil', 'location', 'ISTEMCI_SURUM', 'ISTEMCI_DERLEME', INK.slice(a, b) + '; return arSurum;')(S.plotMeta, (t) => S.dedi.push(t), () => 'tr', { href: 'http://x/#y' }, is, cd); return S; };
+  S = kur2('v3-ff'); S.f({ engine: { surum: 96, derleme: '96-rc1' } }); assert.deepEqual([S.plotMeta.surum.uyumsuz, S.dedi.length], [1, 1], 'eski sekme (v3-ff) + yeni Edge (96-rc1): uyumsuz, bir kez yenile');
+  S = kur2('96-rc1'); S.f({ engine: { surum: 96, derleme: 'v3-ff' } }); assert.equal(S.plotMeta.surum.uyumsuz, 1, 'yeni istemci + eski Edge (v3-ff): uyumsuz (kapi.uyumsuz → hazır teslim yok; ileti "yenile" der: deploy sırası önce Edge)');
+  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121796'));
+  assert.ok(!readSource('dashboard.html').includes('acadex-ink.js?v=2026121296'), 'son yayınlanan (HEAD) önbellek adresi kalmadı');
 });
 
 test('P0-2c özet kartı metni: yapılandırılmış tablo, grafik, formül ve işlenmiş örnek sunucuya gider; sınır aşılınca yapı ortasından kesilmez, en düşük öncelikli grup bütün olarak düşer (tablo ve özet en son); istemci belge kimliğini ve sunucunun engine/kapi bilgisini docstory yolunda taşır', () => {
@@ -625,8 +630,8 @@ test('E2E-6 kesilmiş özgün belge (Codex karşı örneği): 400 parça ya da 4
   assert.ok(INK.includes("kpx.belge === 'kismi'") && INK.includes("kpi.belge === 'kismi'"), 'istemci: kısmi belge kapıya ve bulguya');
 });
 test('E2E-7s derleme kimliği: istemci ve Edge aynı yeni #96 kimliği; dashboard varlık eki tarih + sürüm biçiminde kalır', () => {
-  const sd = /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1], id = /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1]; assert.equal(sd, id); assert.equal(sd, 'v3-ff');      /* MASTER V3 F4: bilet deposuyla derleme v3-f4 */
-  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121296') && readSource('dashboard.html').includes('css/acadex-ink.css?v=2026121296'));
+  const sd = /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1], id = /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1]; assert.equal(sd, id); assert.equal(sd, '96-rc1');      /* RC-06 */      /* MASTER V3 F4: bilet deposuyla derleme v3-f4 */
+  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121796') && readSource('dashboard.html').includes('css/acadex-ink.css?v=2026121796'));
 });
 
 /* ====================== #96-M (12.12.2026): ortak mekanizmaların belge yolunda yeniden kullanımı (sunucu) ====================== */

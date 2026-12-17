@@ -406,7 +406,7 @@ test('S-A02 / K4 sunucu (gerçek istek yolu): sayı asetatın kendi kaynağında
 });
 test('S-A02-M mutasyon: çapraz parçalı "mislabel" dalı kaldırılırsa madde öteki kaynağın cümlesiyle yeniden yazılır (S-A02 yakalar)', async () => {
   const a = '          if (c.dis != null && tur === "b" && r.v === "mislabel") {', i = SRV_K.indexOf(a); assert.ok(i > 0, 'dal yok'); const j = SRV_K.indexOf('continue; }', i); assert.ok(j > i);
-  const r = await arastir(derle(SRV_K.slice(0, i) + SRV_K.slice(j + 'continue; }'.length))); assert.equal(r.status, 200); const s3 = r.j.slides.find((x) => x.title === YAZAR.slides[2].title);
+  const r = await arastir(derle((SRV_K.slice(0, i) + SRV_K.slice(j + 'continue; }'.length)).replace('const E = new Set(R(eski)); if (R(fix).some((x) => !E.has(x))) return false; return FIX_HARIC.test(eski) === FIX_HARIC.test(fix); };', 'return true; };')));      /* FINAL-LIVE A2: fixKoru ikinci savunma hattı (yeni rakam "2" getiren düzeltme); eski kusuru görmek için ikisi birden kapatılır */ assert.equal(r.status, 200); const s3 = r.j.slides.find((x) => x.title === YAZAR.slides[2].title);
   assert.equal(s3.bullets[0], B_PPV, 'eski davranış: değer aynı diye madde başka iddiaya çevrildi');
 });
 test('S-K4 parça kaydı: sayısı asetatın kendi kaynağında olmayan madde için, destede atıf yapılan BAŞKA kaynaktaki pencere de saklanır (iddiaya bağlanmaz, en çok 4); hiç atıf yapılmamış kaynaktan parça alınmaz', () => {
@@ -443,7 +443,9 @@ test('S-A06b toplu_onar (gerçek Deno.serve, taklit Gemini): çıkarılabilir sa
   assert.equal(x.r.j.oneriler[0].oneri.targets[0].replacement_text, OTO_SIZ + '\n' + AG2);
   x = await kos((t) => t.replace(' [1]', ' (kaynaklarla doğrulanmadı) [1]')); assert.ok(!x.r.j.oneriler[0].oneri && x.r.j.oneriler[0].hata === 'etkisiz', JSON.stringify(x.r.j.oneriler));
   x = await kos((t) => t.replace('2023 yılında 412 yeni otobüs', 'yeni otobüsler')); assert.equal(x.r.j.oneriler[0].hata, 'sayi', 'yıl listede değil');
-  x = await kos(cikarSil, { cikar: undefined }); assert.equal(x.r.j.oneriler[0].hata, 'sayi', 'liste yoksa hiçbir sayı düşemez'); assert.ok(!('removable_numbers' in x.gid[0][0]));
+  /* FINAL AF-02: kanıt parçası da çıkarılabilir sayı listesi de yoksa iş sağlayıcıya HİÇ gitmez (eskiden gidip "sayi" diye reddediliyordu; sonuç yine değişiklik yok, ama çağrı ve hak yok) */
+  x = await kos(cikarSil, { cikar: undefined }); assert.equal(x.r.j.oneriler[0].hata, 'kanit_yok', 'liste yoksa hiçbir sayı düşemez, model çağrılmaz'); assert.equal(x.gid.length, 0, 'sağlayıcı çağrısı yok');
+  x = await kos(cikarSil, { cikar: undefined, parcalar: [{ sid: 'w1abcd', pid: 'p' + S.idHash('w1abcd|' + 'Kaynak parçası 2023 yılı otobüs filosu.'), metin: 'Kaynak parçası 2023 yılı otobüs filosu.' }] }); assert.equal(x.r.j.oneriler[0].hata, 'sayi', 'parça varken eski yol: liste yoksa hiçbir sayı düşemez'); assert.ok(!('removable_numbers' in x.gid[0][0]));
 });
 test('S-A06c yeni istemci × eski sunucu: cikar alanını tanımayan sunucu "gecersiz/alan" derse istek alan olmadan BİR kez yinelenir (ilk istek modele ulaşmadı); cikar yoksa tek istek', async () => {
   const fn = sahteFn((g) => ('cikar' in g ? { v: 1, durum: 'gecersiz', neden: 'alan' } : { v: 1, durum: 'kota' })); let F = kur({ deck: otoDeste(), fn });
