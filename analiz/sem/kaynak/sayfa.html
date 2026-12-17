@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Acadex SEM: tarayıcıda çalışan yapısal eşitlik modellemesi (DFA, SEM, yol analizi). Modeli çiz, çalıştır; AMOS düzeninde çıktı. Veriniz cihazınızdan çıkmaz.">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acadex SEM · Yapısal Eşitlik Modellemesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn ham" id="hamSol" title="Değişkenler">☰</button>
+  <a class="brand" href="../" title="Acadex Analiz ana sayfası"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>SEM</small></a>
+  <nav class="menubar" id="menubar"></nav>
+  <div class="top-right">
+    <button class="icon-btn" id="geriBtn" title="Geri al (Ctrl+Z)">↶</button>
+    <button class="icon-btn" id="ileriBtn" title="Yinele (Ctrl+Y)">↷</button>
+    <button class="icon-btn" id="temaBtn" title="Açık / karanlık tema"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button class="icon-btn ham" id="hamSag" title="Özellikler">⚙</button>
+    <button class="run-btn" id="calistir" title="Modeli çalıştır (Ctrl+Enter)">▶ Çalıştır <kbd>Ctrl ↵</kbd></button>
+  </div>
+</header>
+<main class="ana">
+  <aside class="sol" id="sol"></aside>
+  <section class="merkez">
+    <div class="gsek" id="gsek">
+      <button data-g="model" class="on">Model</button>
+      <button data-g="cikti">Çıktı<span class="say" id="ciktiSay"></span></button>
+      <button data-g="veri">Veri</button>
+    </div>
+    <div class="gor" id="gor"></div>
+  </section>
+  <aside class="sag" id="sag"></aside>
+</main>
+<script>/*JS*/</script>
+</body>
+</html>
