@@ -249,3 +249,19 @@ a.brand{color:inherit;text-decoration:none}
   .arac button[data-ipucu]:hover::after{display:none}
   .zum{bottom:auto;top:12px}
 }
+
+/* Faz 3: bootstrap formu, ilerleme, ortak giriş alanı */
+.inp{font:inherit;font-size:.86rem;padding:7px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);color:var(--ink);outline:none}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.chk{display:flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;cursor:pointer}
+.bootf{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-top:10px}
+.bootf label:not(.chk){display:flex;flex-direction:column;gap:4px;font-size:.74rem;font-weight:600;color:var(--mute)}
+.bootf select,.bootf input[type=number]{font:inherit;font-size:.86rem;padding:6px 9px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);color:var(--ink);width:120px}
+.bootf .chk{padding-bottom:7px}
+.bootil{display:flex;align-items:center;gap:12px;margin:6px 0}
+.bootil .bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bootil .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+.bootil span{font-family:var(--mono);font-size:.78rem;color:var(--mute);min-width:150px}
+details.tekrar{margin-top:12px}details.tekrar summary{cursor:pointer;font-size:.82rem;font-weight:600;color:var(--acc)}
+button.lnk{border:0;background:none;color:var(--faint);cursor:pointer;font-size:.8rem;padding:0 4px}button.lnk:hover{color:var(--bad)}
+.tkay{overflow-x:auto;max-width:100%}

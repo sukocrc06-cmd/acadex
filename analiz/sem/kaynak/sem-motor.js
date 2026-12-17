@@ -12,7 +12,8 @@
 const SEMM = (() => {
   'use strict';
   /* ---------- küçük doğrusal cebir (yoğun, Float64) ---------- */
-  const sifir = (r, c) => Array.from({ length: r }, () => new Float64Array(c));
+  /* satırlar düz dizi: küçük matrislerde V8'de Float64Array'den çok daha hızlı ayrılır (bootstrap binlerce kez çağırır) */
+  const sifir = (r, c) => { const M = new Array(r); for (let i = 0; i < r; i++) { const x = new Array(c); for (let j = 0; j < c; j++) x[j] = 0; M[i] = x; } return M; };
   const birim = (n) => { const M = sifir(n, n); for (let i = 0; i < n; i++) M[i][i] = 1; return M; };
   const carp = (A, B) => { const n = A.length, k = B.length, m = B[0].length, C = sifir(n, m); for (let i = 0; i < n; i++) { const Ai = A[i], Ci = C[i]; for (let t = 0; t < k; t++) { const a = Ai[t]; if (a === 0) continue; const Bt = B[t]; for (let j = 0; j < m; j++) Ci[j] += a * Bt[j]; } } return C; };
   const devrik = (A) => { const n = A.length, m = A[0].length, T = sifir(m, n); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) T[j][i] = A[i][j]; return T; };
@@ -77,6 +78,26 @@ const SEMM = (() => {
   }
 
   /* ---------- kestirim ---------- */
+  /* Fisher puanlaması + adım yarılama (kestir ve bootstrap ortak); t, cur başlangıç noktası */
+  function enIyile(H, Sm, ldS, t, cur, maxIter, tol) {
+    const q = H.par.length, p = H.p, uyari = [];
+    let it = 0, yak = false, Hs = null, g = null;
+    for (; it < maxIter; it++) {
+      const D = turevler(H, cur.O), W = cur.W, Rm = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Rm[i][j] = cur.O.Sg[i][j] - Sm[i][j];
+      const M = carp(carp(W, Rm), W); g = D.map((Dk) => { let s = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) s += M[i][j] * Dk[j][i]; return s; });
+      const WD = D.map((Dk) => carp(W, Dk)); Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]);
+      const Hi = ters(Hs); if (!Hi) { uyari.push({ kod: 'tanimsiz', metin: 'Model tanımlanamıyor: bilgi matrisi tekil. Her gizil değişkenin ölçeği (bir yükü 1 ya da varyansı 1) sabitlenmiş mi, gösterge sayısı yeterli mi kontrol edin.' }); break; }
+      const d = new Float64Array(q); for (let a = 0; a < q; a++) { let s = 0; for (let b = 0; b < q; b++) s -= Hi[a][b] * g[b]; d[a] = s; }
+      const gmax = Math.max(0, ...g.map(Math.abs)), dmax = Math.max(0, ...Array.from(d, Math.abs));
+      if (gmax < 1e-10 || dmax < 1e-11 || (tol && dmax < tol * (1 + Math.max(...Array.from(t, Math.abs))))) { yak = true; break; }
+      let adim = 1, yeni = null, tn = null;
+      for (let h = 0; h < 40; h++) { tn = t.map((v, k) => v + adim * d[k]); yeni = amac(H, tn, Sm, ldS); if (yeni && yeni.F <= cur.F + 1e-14) break; adim /= 2; yeni = null; }
+      if (!yeni) { yak = Math.abs(gmax) < 1e-6; if (!yak) uyari.push({ kod: 'yakinsama', metin: 'En iyileme ilerleyemedi; çözüm yerel olabilir. Başlangıç değerlerini ya da modeli gözden geçirin.' }); break; }
+      const dF = cur.F - yeni.F; t = tn; cur = yeni; if (dF < 1e-15 && dmax * adim < 1e-9) { yak = true; it++; break; }
+    }
+    if (it >= maxIter) uyari.push({ kod: 'yakinsama', metin: `En iyileme ${it} yinelemede yakınsamadı.` });
+    return { t, cur, yak, it, uyari };
+  }
   function kestir(model, mom, ayar = {}) {
     const lik = ayar.olabilirlik === 'normal' ? 'normal' : 'wishart', N = mom.N, n = lik === 'normal' ? N : N - 1;
     const H = hazirla(model); const q = H.par.length, p = H.p, pstar = p * (p + 1) / 2, df = pstar - q;
@@ -88,23 +109,9 @@ const SEMM = (() => {
     let t = ayar.baslangic ? Float64Array.from(ayar.baslangic) : baslangic(H, Sm, model), cur = amac(H, t, Sm, ldS);
     if (!cur) { for (let k = 0; k < q; k++) if (H.par[k].tur === 'A' && H.par[k].i !== H.par[k].j) t[k] *= 0.1; cur = amac(H, t, Sm, ldS); }
     if (!cur) throw new Error('Başlangıç değerlerinde örtük kovaryans matrisi hesaplanamadı (model döngüsel ya da tanımsız olabilir).');
-    let it = 0, yak = false, Hs = null, g = null;
-    for (; it < (ayar.maxIter || 500); it++) {
-      const D = turevler(H, cur.O), W = cur.W, Rm = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Rm[i][j] = cur.O.Sg[i][j] - Sm[i][j];
-      const M = carp(carp(W, Rm), W); g = D.map((Dk) => { let s = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) s += M[i][j] * Dk[j][i]; return s; });
-      const WD = D.map((Dk) => carp(W, Dk)); Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]);
-      const Hi = ters(Hs); if (!Hi) { uyari.push({ kod: 'tanimsiz', metin: 'Model tanımlanamıyor: bilgi matrisi tekil. Her gizil değişkenin ölçeği (bir yükü 1 ya da varyansı 1) sabitlenmiş mi, gösterge sayısı yeterli mi kontrol edin.' }); break; }
-      const d = new Float64Array(q); for (let a = 0; a < q; a++) { let s = 0; for (let b = 0; b < q; b++) s -= Hi[a][b] * g[b]; d[a] = s; }
-      const gmax = Math.max(0, ...g.map(Math.abs)), dmax = Math.max(0, ...Array.from(d, Math.abs));
-      if (gmax < 1e-10 || dmax < 1e-11) { yak = true; break; }
-      let adim = 1, yeni = null, tn = null;
-      for (let h = 0; h < 40; h++) { tn = t.map((v, k) => v + adim * d[k]); yeni = amac(H, tn, Sm, ldS); if (yeni && yeni.F <= cur.F + 1e-14) break; adim /= 2; yeni = null; }
-      if (!yeni) { yak = Math.abs(gmax) < 1e-6; if (!yak) uyari.push({ kod: 'yakinsama', metin: 'En iyileme ilerleyemedi; çözüm yerel olabilir. Başlangıç değerlerini ya da modeli gözden geçirin.' }); break; }
-      const dF = cur.F - yeni.F; t = tn; cur = yeni; if (dF < 1e-15 && dmax * adim < 1e-9) { yak = true; it++; break; }
-    }
-    if (it >= (ayar.maxIter || 500)) uyari.push({ kod: 'yakinsama', metin: `En iyileme ${it} yinelemede yakınsamadı.` });
+    const E = enIyile(H, Sm, ldS, t, cur, ayar.maxIter || 500); t = E.t; cur = E.cur; const yak = E.yak, it = E.it; uyari.push(...E.uyari);
     /* son noktada bilgi matrisi (yeniden) */
-    const D = turevler(H, cur.O), W = cur.W, WD = D.map((Dk) => carp(W, Dk)); Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]);
+    const D = turevler(H, cur.O), W = cur.W, WD = D.map((Dk) => carp(W, Dk)), Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]);
     const Hi = ters(Hs), ev = q ? ozdeger(Hs) : [];
     if (q && (!Hi || ev[0] / Math.max(1e-300, ev[ev.length - 1]) < 1e-11)) { if (!uyari.some((u) => u.kod === 'tanimsiz')) uyari.push({ kod: 'tanimsiz', metin: 'Model tanımlanamıyor ya da neredeyse tanımlanamıyor (bilgi matrisi tekile yakın). Standart hatalar güvenilir değil.' }); }
     const kovT = Hi ? Hi.map((r) => r.map((v) => (2 / n) * v)) : null;
@@ -178,7 +185,8 @@ const SEMM = (() => {
   /* artık momentler: ham (S − Σ) ve normalize artık (Jöreskog-Sörbom): (s−σ)/√((σii σjj + σij²)/n) */
   function artiklar(r) { const p = r.p, S = r.Sm, G = r.Sg, ham = sifir(p, p), std = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) { ham[i][j] = S[i][j] - G[i][j]; std[i][j] = ham[i][j] / Math.sqrt((G[i][i] * G[j][j] + G[i][j] * G[i][j]) / r.n); } return { ham, std }; }
   /* doğrudan / dolaylı / toplam etkiler (hata terimleri hariç): T = (I−A)⁻¹ − I, dolaylı = T − A; standart: × sd(kaynak)/sd(hedef) */
-  function etkiler(r) { const { O, model } = r._ic, H = r.H, ix = H.ad.map((a, k) => k).filter((k) => !(model.hata && model.hata[H.ad[k]])), sd = O.C.map((row, i) => Math.sqrt(Math.max(row[i], 0)));
+  function etkiler(r) { return etkiMat(r.H, r._ic.model, r._ic.O); }
+  function etkiMat(H, model, O) { const ix = H.ad.map((a, k) => k).filter((k) => !(model.hata && model.hata[H.ad[k]])), sd = O.C.map((row, i) => Math.sqrt(Math.max(row[i], 0)));
     const T = (i, j) => O.B[i][j] - (i === j ? 1 : 0), A = (i, j) => O.A[i][j]; const hedef = ix.filter((i) => H.ic.has(H.ad[i])), kaynak = ix.filter((j) => hedef.some((i) => i !== j && Math.abs(T(i, j)) > 1e-12));
     const mat = (f, s) => hedef.map((i) => kaynak.map((j) => { const v = i === j ? 0 : f(i, j) * (s ? sd[j] / sd[i] : 1); return Math.abs(v) < 1e-12 ? 0 : v; }));
     return { hedef: hedef.map((i) => H.ad[i]), kaynak: kaynak.map((j) => H.ad[j]), toplam: mat(T), dogrudan: mat(A), dolayli: mat((i, j) => T(i, j) - A(i, j)), toplamS: mat(T, 1), dogrudanS: mat(A, 1), dolayliS: mat((i, j) => T(i, j) - A(i, j), 1) }; }
@@ -208,6 +216,130 @@ const SEMM = (() => {
     const htmt = F.map((a) => F.map((b) => { if (a === b) return null; const h = []; for (const x of a.ix) for (const y of b.ix) h.push(cor(x, y)); return ort(h) / Math.sqrt(mono(a) * mono(b)); }));
     return { F: F.map(({ ix, j, ...x }) => x), kor, htmt }; }
 
-  return { kestir, momentler, hazirla, degisiklik, artiklar, etkiler, puanAgirlik, normallik, gecerlilik, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
+  /* ====================== Faz 3 · bootstrap, aracılık, tanımlı parametreler, model karşılaştırma (18.12.2026) ====================== */
+  /* standart normal dağılım: Φ(z) = ½(1 ± P(½, z²/2)); erfc yaklaşımı (~1e-7) güven aralığı uçları için yeterince kesin değil */
+  const Phi = (z) => (z < 0 ? 0.5 * (1 - gamP(0.5, (z * z) / 2)) : 0.5 * (1 + gamP(0.5, (z * z) / 2)));
+  /* standart normal ters dağılım (Acklam; bir Halley adımıyla makine kesinliğine yakın) */
+  function qnorm(p) { if (p <= 0) return -Infinity; if (p >= 1) return Infinity; const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572], c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], pl = 0.02425;
+    let q, r, x; if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); } else if (p <= 1 - pl) { q = p - 0.5; r = q * q; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); } else { q = Math.sqrt(-2 * Math.log(1 - p)); x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    const e = Phi(x) - p, u = e * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2); return x - u / (1 + x * u / 2); }
+  /* tohumlu üreteç (mulberry32): aynı tohum → aynı bootstrap örneklemleri */
+  const uretec = (tohum) => { let a = tohum >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  /* simetrik özayrışım (Jacobi, özvektörlerle) ve simetrik kök A^(±1/2) */
+  function ozAyrisim(A) { const n = A.length, M = A.map((r) => Float64Array.from(r)), V = birim(n); for (let sw = 0; sw < 100; sw++) { let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += M[i][j] * M[i][j]; if (off < 1e-26) break; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { if (Math.abs(M[p][q]) < 1e-300) continue; const th = (M[q][q] - M[p][p]) / (2 * M[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c; for (let k = 0; k < n; k++) { const a = M[k][p], b = M[k][q]; M[k][p] = c * a - s * b; M[k][q] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = M[p][k], b = M[q][k]; M[p][k] = c * a - s * b; M[q][k] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = V[k][p], b = V[k][q]; V[k][p] = c * a - s * b; V[k][q] = s * a + c * b; } } } return { d: Array.from({ length: n }, (_, i) => M[i][i]), V }; }
+  function simKok(A, us) { const { d, V } = ozAyrisim(A), n = A.length, R = sifir(n, n); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { let s = 0; for (let k = 0; k < n; k++) s += V[i][k] * Math.pow(Math.max(d[k], 1e-300), us) * V[j][k]; R[i][j] = s; } return R; }
+
+  /* --- tanımlı parametre ifadeleri: etiketler, sayılar, + − * / ^ ( ); eval yok, kendi ayrıştırıcı --- */
+  function ifadeCoz(metin) {
+    const s = String(metin), tok = []; let i = 0;
+    while (i < s.length) { const c = s[i]; if (/\s/.test(c)) { i++; continue; } if (/[0-9.]/.test(c)) { const m = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(s.slice(i)); if (!m) throw new Error(`Sayı okunamadı: "${s.slice(i, i + 8)}"`); tok.push({ t: 'n', v: +m[0] }); i += m[0].length; continue; } const m = /^[\p{L}_][\p{L}\p{N}_.]*/u.exec(s.slice(i)); if (m) { tok.push({ t: 'a', v: m[0] }); i += m[0].length; continue; } if ('+-*/^()'.includes(c)) { tok.push({ t: c }); i++; continue; } throw new Error(`İfadede izin verilmeyen karakter: "${c}". Yalnız etiketler, sayılar ve + − * / ^ ( ) kullanılabilir.`); }
+    let k = 0; const bak = () => tok[k], al = (t) => { if (!tok[k] || tok[k].t !== t) throw new Error(`İfade eksik ya da hatalı: "${s}"`); return tok[k++]; };
+    const birincil = () => { const x = bak(); if (!x) throw new Error(`İfade eksik: "${s}"`); if (x.t === 'n') { k++; return { n: x.v }; } if (x.t === 'a') { k++; return { a: x.v }; } if (x.t === '(') { k++; const e = topla(); al(')'); return e; } if (x.t === '-') { k++; return { op: 'neg', x: us() }; } if (x.t === '+') { k++; return us(); } throw new Error(`İfade hatalı: "${s}"`); };
+    const us = () => { const b = birincil(); if (bak() && bak().t === '^') { k++; return { op: '^', x: b, y: us() }; } return b; };
+    const carpim = () => { let e = us(); while (bak() && (bak().t === '*' || bak().t === '/')) { const o = tok[k++].t; e = { op: o, x: e, y: us() }; } return e; };
+    const topla = () => { let e = carpim(); while (bak() && (bak().t === '+' || bak().t === '-')) { const o = tok[k++].t; e = { op: o, x: e, y: carpim() }; } return e; };
+    const e = topla(); if (k !== tok.length) throw new Error(`İfade hatalı: "${s}"`); return e;
+  }
+  const ifadeAdlar = (e, out = new Set()) => { if (e.a !== undefined) out.add(e.a); if (e.x) ifadeAdlar(e.x, out); if (e.y) ifadeAdlar(e.y, out); return out; };
+  const ifadeDeger = (e, env) => { if (e.n !== undefined) return e.n; if (e.a !== undefined) return env(e.a); const x = ifadeDeger(e.x, env); if (e.op === 'neg') return -x; const y = ifadeDeger(e.y, env); return e.op === '+' ? x + y : e.op === '-' ? x - y : e.op === '*' ? x * y : e.op === '/' ? x / y : Math.pow(x, y); };
+  /* tanımlı listeyi doğrula: ad benzersiz, ifadedeki her ad serbest bir parametrenin etiketi ya da önceki tanımlı ad */
+  function tanimliKur(H, tanimli) {
+    const etk = new Map(); H.par.forEach((pr, k) => { if (pr.etiket) etk.set(pr.etiket, k); }); const out = [], adlar = new Set();
+    for (const d of tanimli || []) { if (!d || !d.ad) continue; if (etk.has(d.ad) || adlar.has(d.ad)) throw new Error(`Tanımlı parametre adı "${d.ad}" zaten kullanılıyor.`); const ast = ifadeCoz(d.ifade); for (const a of ifadeAdlar(ast)) if (!etk.has(a) && !adlar.has(a)) throw new Error(`"${d.ad} := ${d.ifade}": "${a}" adında etiketli serbest parametre yok. Önce yolu ya da kovaryansı bu etiketle adlandırın.`); out.push({ ad: d.ad, ifade: d.ifade, ast }); adlar.add(d.ad); }
+    const deger = (t) => { const v = new Map(); for (const d of out) v.set(d.ad, ifadeDeger(d.ast, (a) => (v.has(a) ? v.get(a) : t[etk.get(a)]))); return out.map((d) => v.get(d.ad)); };
+    return { liste: out, deger };
+  }
+  /* özel dolaylı yollar: X → M1 (→ M2 …) → Y; ölçüm göstergelerine giden yollar ve hata terimleri hariç, en çok 6 adım, 300 yol */
+  function ozelYollar(H, model) {
+    const hata = (a) => !!(model.hata && model.hata[a]), gizilSet = new Set(model.gizil), cikan = new Set(model.yollar.map((y) => y.k));
+    const gosterge = (a) => !gizilSet.has(a) && !cikan.has(a) && model.yollar.some((y) => y.h === a && gizilSet.has(y.k) && !hata(y.k));
+    const kenar = new Map(); for (const y of model.yollar) { if (hata(y.k) || gosterge(y.h)) continue; if (!kenar.has(y.k)) kenar.set(y.k, []); kenar.get(y.k).push(y.h); }
+    const out = [], dfs = (yol) => { if (out.length >= 300 || yol.length > 7) return; const son = yol[yol.length - 1]; for (const h of kenar.get(son) || []) { if (yol.includes(h)) continue; const y2 = [...yol, h]; if (y2.length >= 3) out.push(y2); dfs(y2); } };
+    for (const a of kenar.keys()) dfs([a]);
+    return out.map((ad) => ({ ad, ix: ad.map((a) => H.ix.get(a)) }));
+  }
+  const yolCarpim = (A, ix) => { let v = 1; for (let k = 1; k < ix.length; k++) v *= A[ix[k]][ix[k - 1]]; return v; };
+  /* bootstrap'ta izlenen bütün büyüklükler: serbest parametreler, standart kestirimler, etkiler, özel dolaylı etkiler, tanımlı parametreler */
+  function istatistikKur(H, model, tanimli, O0) {
+    const meta = [], hata = (a) => !!(model.hata && model.hata[a]);
+    H.par.forEach((pr, k) => { const g = H.girdi.find((x) => x.k === k); meta.push({ grup: 'par', k, tur: g.tur === 'A' ? 'yol' : g.i === g.j ? 'varyans' : 'kovaryans', h: H.ad[g.i], kaynak: H.ad[g.j], etiket: pr.etiket }); });
+    const stdIx = []; H.girdi.forEach((g, gi) => { if (g.tur === 'A' ? !hata(H.ad[g.j]) : g.i !== g.j) { stdIx.push(gi); meta.push({ grup: 'std', gi, tur: g.tur === 'A' ? 'yol' : 'kovaryans', h: H.ad[g.i], kaynak: H.ad[g.j] }); } });
+    const E0 = etkiMat(H, model, O0), cift = []; E0.hedef.forEach((h, i) => E0.kaynak.forEach((k, j) => { if (Math.abs(E0.toplam[i][j]) > 1e-12 || Math.abs(E0.dolayli[i][j]) > 1e-12) cift.push([i, j]); }));
+    for (const [tur, S] of [['toplam', ''], ['dogrudan', ''], ['dolayli', ''], ['toplam', 'S'], ['dogrudan', 'S'], ['dolayli', 'S']]) for (const [i, j] of cift) meta.push({ grup: 'etki' + S, tur, h: E0.hedef[i], kaynak: E0.kaynak[j], i, j });
+    const oz = ozelYollar(H, model); for (const y of oz) meta.push({ grup: 'ozel', yol: y.ad }); for (const y of oz) meta.push({ grup: 'ozelS', yol: y.ad });
+    const tk = tanimliKur(H, tanimli); for (const d of tk.liste) meta.push({ grup: 'tanim', ad: d.ad, ifade: d.ifade });
+    const f = (t, O) => { const v = new Float64Array(meta.length); let n = 0; for (let k = 0; k < H.par.length; k++) v[n++] = t[k]; const Cd = O.C.map((r, i) => r[i]);
+      for (const gi of stdIx) { const g = H.girdi[gi], x = g.k === undefined ? g.sabit : t[g.k]; v[n++] = g.tur === 'A' ? x * Math.sqrt(Math.max(Cd[g.j], 0)) / Math.sqrt(Math.max(Cd[g.i], 1e-300)) : x / Math.sqrt(Math.max(Cd[g.i] * Cd[g.j], 1e-300)); }
+      const E = etkiMat(H, model, O); for (const key of ['toplam', 'dogrudan', 'dolayli', 'toplamS', 'dogrudanS', 'dolayliS']) for (const [i, j] of cift) { const ii = E.hedef.indexOf(E0.hedef[i]), jj = E.kaynak.indexOf(E0.kaynak[j]); v[n++] = ii < 0 || jj < 0 ? 0 : E[key][ii][jj]; }
+      for (const y of oz) v[n++] = yolCarpim(O.A, y.ix); for (const y of oz) v[n++] = yolCarpim(O.A, y.ix) * Math.sqrt(Math.max(Cd[y.ix[0]], 0)) / Math.sqrt(Math.max(Cd[y.ix[y.ix.length - 1]], 1e-300));
+      const tv = tk.deger(t); for (const x of tv) v[n++] = x; return v; };
+    return { meta, f, tk, oz };
+  }
+  /* delta yöntemi: ∇f ᵀ Cov(θ̂) ∇f (sayısal merkezî türev) — bootstrap yapılmadan önceki yaklaşık S.E. (Sobel'in genellemesi) */
+  function deltaSE(r, fn) { if (!r.kovT) return null; const q = r.t.length, g = new Float64Array(q); for (let k = 0; k < q; k++) { const h = 1e-6 * Math.max(1, Math.abs(r.t[k])), a = Float64Array.from(r.t), b = Float64Array.from(r.t); a[k] += h; b[k] -= h; g[k] = (fn(a) - fn(b)) / (2 * h); } let s = 0; for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) s += g[i] * r.kovT[i][j] * g[j]; return Math.sqrt(Math.max(s, 0)); }
+  /* bootstrap yapılmadan: tanımlı parametreler ve özel dolaylı etkiler için nokta kestirimi + delta S.E. */
+  function turetilmis(r, tanimli) { const H = r.H, model = r._ic.model, tk = tanimliKur(H, tanimli), oz = ozelYollar(H, model), Ad = (t) => matrisler(H, t).A, Cd = r.C.map((row, i) => row[i]);
+    const z = (v, se) => (se ? v / se : null), tv = tk.deger(r.t);
+    return { tanim: tk.liste.map((d, i) => { const se = deltaSE(r, (t) => tk.deger(t)[i]); return { ad: d.ad, ifade: d.ifade, deger: tv[i], se, z: z(tv[i], se), p: se ? pIki(tv[i] / se) : null }; }),
+      ozel: oz.map((y) => { const v = yolCarpim(r._ic.O.A, y.ix), se = deltaSE(r, (t) => yolCarpim(Ad(t), y.ix)); return { yol: y.ad, deger: v, std: v * Math.sqrt(Cd[y.ix[0]]) / Math.sqrt(Cd[y.ix[y.ix.length - 1]]), se, z: z(v, se), p: se ? pIki(v / se) : null }; }) }; }
+  /* parametre kestirimlerinin kovaryans/korelasyonları ve farklar için kritik oranlar (AMOS: Covariances of Estimates, Critical Ratios for Differences) */
+  function kestirimKov(r) { const K = r.kovT; if (!K) return null; const q = K.length, kor = K.map((row, i) => row.map((v, j) => v / Math.sqrt(K[i][i] * K[j][j]))), fark = sifir(q, q); for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) { const vr = K[i][i] + K[j][j] - 2 * K[i][j]; fark[i][j] = i === j ? 0 : (r.t[i] - r.t[j]) / Math.sqrt(Math.max(vr, 1e-300)); } return { kov: K, kor, fark }; }
+
+  /* bootstrap için hızlı en iyileme: BFGS (ters Hessian başlangıcı = Fisher bilgisinin tersi; bilgi matrisi yalnız başta ve yön bozulursa
+     yeniden). Kötü uyumlu modelde Fisher puanlaması doğrusal (yavaş) yakınsar; BFGS süperdoğrusaldır. Yalnız bootstrap kullanır. */
+  function egim(H, Sm, cur) { const p = H.p, D = turevler(H, cur.O), W = cur.W, Rm = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Rm[i][j] = cur.O.Sg[i][j] - Sm[i][j]; const M = carp(carp(W, Rm), W); return { D, g: Float64Array.from(D, (Dk) => { let s = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) s += M[i][j] * Dk[j][i]; return s; }) }; }
+  function fisherTers(H, cur, D) { const q = H.par.length, WD = D.map((Dk) => carp(cur.W, Dk)), Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]); return ters(Hs); }
+  function enIyileHizli(H, Sm, ldS, t, cur, maxIter, tol) {
+    const q = H.par.length; let { D, g } = egim(H, Sm, cur), Hv = fisherTers(H, cur, D); if (!Hv) return { yak: false };
+    for (let it = 0; it < maxIter; it++) {
+      let d = new Float64Array(q), gd = 0; for (let a = 0; a < q; a++) { let s2 = 0; for (let b = 0; b < q; b++) s2 -= Hv[a][b] * g[b]; d[a] = s2; gd += g[a] * s2; }
+      if (!(gd < 0)) { Hv = fisherTers(H, cur, D); if (!Hv) return { yak: false }; gd = 0; for (let a = 0; a < q; a++) { let s2 = 0; for (let b = 0; b < q; b++) s2 -= Hv[a][b] * g[b]; d[a] = s2; gd += g[a] * s2; } if (!(gd < 0)) return { t, cur, yak: Math.max(...Array.from(g, Math.abs)) < 1e-8, it }; }
+      const tmax = 1 + Math.max(...Array.from(t, Math.abs)), dmax = Math.max(...Array.from(d, Math.abs)); if (dmax < tol * tmax) return { t, cur, yak: true, it };
+      let adim = 1, yeni = null, tn = null; for (let h = 0; h < 40; h++) { tn = t.map((v, k) => v + adim * d[k]); yeni = amac(H, tn, Sm, ldS); if (yeni && yeni.F <= cur.F + 1e-4 * adim * gd) break; adim /= 2; yeni = null; }
+      if (!yeni) return { t, cur, yak: dmax < 1e-5 * tmax, it };
+      const e2 = egim(H, Sm, yeni), sv = tn.map((v, k) => v - t[k]), yv = e2.g.map((v, k) => v - g[k]); let sy = 0; for (let k = 0; k < q; k++) sy += sv[k] * yv[k];
+      if (sy > 1e-14) { const Hy = new Float64Array(q); for (let a = 0; a < q; a++) { let s2 = 0; for (let b = 0; b < q; b++) s2 += Hv[a][b] * yv[b]; Hy[a] = s2; } let yHy = 0; for (let k = 0; k < q; k++) yHy += yv[k] * Hy[k]; const c1 = (sy + yHy) / (sy * sy); for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) Hv[a][b] += c1 * sv[a] * sv[b] - (Hy[a] * sv[b] + sv[a] * Hy[b]) / sy; }
+      t = tn; cur = yeni; g = e2.g; D = e2.D; if (adim * dmax < tol * tmax) return { t, cur, yak: true, it: it + 1 };
+    }
+    return { t, cur, yak: false, it: maxIter };
+  }
+  /* bootstrap dağılımından özet: S.E., yüzdelik ve BC güven aralığı, iki yönlü p (yüzdelik ve BC) */
+  function bootOzet(v, th, alfa) { const Bk = v.length, zA = qnorm(1 - alfa / 2), q7 = (s, pr) => { const h = (s.length - 1) * pr, lo = Math.floor(h), hi = Math.ceil(h); return s[lo] + (h - lo) * (s[hi] - s[lo]); }; const s = Float64Array.from(v).sort(), ort = v.reduce((a, b) => a + b, 0) / Bk; let ss = 0; for (const x of v) ss += (x - ort) * (x - ort); const se = Math.sqrt(ss / (Bk - 1));
+      if (!(se > 1e-12 * Math.max(1, Math.abs(th)))) return { est: th, ort, yanlilik: ort - th, se: 0, sabit: true };
+      let az = 0, es = 0; for (const x of v) { if (x < th) az++; else if (x === th) es++; } const z0 = qnorm(Math.min(1 - 0.5 / Bk, Math.max(0.5 / Bk, (az + 0.5 * es) / Bk)));
+      const bc = (z) => Math.min(1, Math.max(0, Phi(2 * z0 + z))), lim = 0.5 / Bk;
+      let sifirAlt = 0; for (const x of v) if (x <= 0) sifirAlt++; const q0 = Math.min(1 - lim, Math.max(lim, sifirAlt / Bk)), sinir = sifirAlt === 0 || sifirAlt === Bk;
+      const pYap = (z0v) => { const tail = Phi(qnorm(q0) - 2 * z0v); return Math.min(1, 2 * Math.min(tail, 1 - tail)); };
+      return { est: th, ort, yanlilik: ort - th, se, yAlt: q7(s, alfa / 2), yUst: q7(s, 1 - alfa / 2), bcAlt: q7(s, bc(-zA)), bcUst: q7(s, bc(zA)), pY: pYap(0), pBC: pYap(z0), sinir, z0, B: Bk }; }
+  /* --- bootstrap ----------------------------------------------------------------------------------------------
+     girdi = { model, cols (model.gozlenen sırasında), olabilirlik, B, tohum, guven (.90/.95/.99), bollenStine, tanimli }
+     Liste bazında tam vakalardan iadeli örneklem; her örneklemde ML yeniden (başlangıç = özgün kestirim). Yakınsamayan ya da
+     tekil örneklem atılır ve yerine yenisi çekilir (AMOS gibi), sayısı raporlanır.
+     Güven aralığı: yüzdelik (doğrusal ara değer) ve yanlılığı düzeltilmiş (BC; z0 = Φ⁻¹(#θ* < θ̂ / B)). p: 0'ı dışarıda bırakan en
+     küçük α (iki yönlü; AMOS'un "Two Tailed Significance" tanımı). Bollen-Stine: veri Ŷ = Yc S^(−1/2) Σ̂^(1/2) ile modele uydurulur,
+     p = (χ²* ≥ χ² olan örneklem + 1)/(B + 1). */
+  function bootstrap(g, ilerle) {
+    const t0 = Date.now(), lik = g.olabilirlik === 'normal' ? 'normal' : 'wishart', B = Math.max(10, Math.min(100000, g.B | 0 || 1000)), alfa = 1 - (g.guven || 0.95);
+    const r = kestir(g.model, momentler(g.cols), { olabilirlik: lik }); if (!r.kovT) throw new Error('Özgün model tanımlanamadığı için bootstrap yapılamaz.');
+    const H = r.H, p = H.p, ok = []; const n0 = g.cols[0].length; for (let i = 0; i < n0; i++) if (g.cols.every((c) => typeof c[i] === 'number' && isFinite(c[i]))) ok.push(i);
+    const N = ok.length, n = lik === 'normal' ? N : N - 1, X = ok.map((i) => Float64Array.from(g.cols, (c) => c[i]));
+    const ist = istatistikKur(H, g.model, g.tanimli, r._ic.O), est = ist.f(r.t, r._ic.O), M = est.length;
+    const tekOrneklem = (veri, idx) => { const ort = new Float64Array(p); for (const i of idx) for (let a = 0; a < p; a++) ort[a] += veri[i][a]; for (let a = 0; a < p; a++) ort[a] /= N; const Sm = sifir(p, p); for (const i of idx) { const x = veri[i]; for (let a = 0; a < p; a++) { const da = x[a] - ort[a]; for (let b = 0; b <= a; b++) Sm[a][b] += da * (x[b] - ort[b]); } } for (let a = 0; a < p; a++) for (let b = 0; b <= a; b++) Sm[b][a] = Sm[a][b] = Sm[a][b] / n; const L = chol(Sm); if (!L) return null; const ldS = logdetL(L), cur = amac(H, Float64Array.from(r.t), Sm, ldS); if (!cur) return null; const E = enIyileHizli(H, Sm, ldS, Float64Array.from(r.t), cur, 300, 1e-7); if (!E.yak) return null; return E; };
+    const dongu = (veri, istenen, isle, faz) => { const rnd = uretec((g.tohum >>> 0) + (faz === 'bs' ? 7919 : 0)), idx = new Int32Array(N); let tamam = 0, kotu = 0; while (tamam < istenen && kotu <= istenen + 50) { for (let i = 0; i < N; i++) idx[i] = Math.floor(rnd() * N); const E = tekOrneklem(veri, idx); if (!E) { kotu++; continue; } if (g.idxDondur && faz === 'ana' && tamam < g.idxDondur) (g._idx = g._idx || []).push(Array.from(idx)); isle(E, tamam); tamam++; if (ilerle && tamam % 25 === 0) ilerle(faz, tamam, istenen); } return { tamam, kotu }; };
+    const rep = Array.from({ length: M }, () => new Float64Array(B));
+    const ana = dongu(X, B, (E, b) => { const v = ist.f(E.t, E.cur.O); for (let m = 0; m < M; m++) rep[m][b] = v[m]; }, 'ana');
+    const Bk = ana.tamam; if (Bk < 10) throw new Error('Bootstrap örneklemlerinin çoğu yakınsamadı; model bu veriyle kararsız.');
+    const ozet = Array.from(est, (th, m) => bootOzet(rep[m].subarray(0, Bk), th, alfa));
+    let bs = null;
+    if (g.bollenStine && r.df <= 0) bs = { atlandi: true };
+    else if (g.bollenStine) { const ort = new Float64Array(p); for (const x of X) for (let a = 0; a < p; a++) ort[a] += x[a] / N; const T = carp(simKok(r.Sm, -0.5), simKok(r.Sg, 0.5)), Y = X.map((x) => { const z = new Float64Array(p); for (let b = 0; b < p; b++) { let s2 = 0; for (let a = 0; a < p; a++) s2 += (x[a] - ort[a]) * T[a][b]; z[b] = s2; } return z; });
+      let iyi = 0, esit = 0, kotu = 0; const say = dongu(Y, B, (E) => { const c = n * E.cur.F; if (c < r.chi2 - 1e-9) iyi++; else if (c > r.chi2 + 1e-9) kotu++; else esit++; }, 'bs'); kotu += say.kotu;
+      bs = { iyi, esit, kotu, B: say.tamam, basarisiz: say.kotu, p: (kotu + esit + 1) / (say.tamam + say.kotu + 1) }; }
+    return { meta: ist.meta, ozet, B: Bk, istenen: B, basarisiz: ana.kotu, tohum: g.tohum >>> 0, guven: 1 - alfa, lik, N, chi2: r.chi2, bs, ms: Date.now() - t0, _rep: g.repDondur ? rep : undefined, _idx: g._idx };
+  }
+  /* iç içe modeller için χ² farkı (kullanıcı modelleri seçer; iç içelik doğrulanamaz, aynı veri/N/olabilirlik zorunlu) */
+  function farkTesti(a, b) { if (a.df === b.df) return null; const [kisit, serbest] = a.df > b.df ? [a, b] : [b, a], d = kisit.chi2 - serbest.chi2, ddf = kisit.df - serbest.df; return { kisit, serbest, dchi2: d, ddf, p: d >= 0 ? 1 - pchisq(d, ddf) : null, dcfi: kisit.cfi - serbest.cfi, drmsea: kisit.rmsea - serbest.rmsea }; }
+
+  return { kestir, momentler, hazirla, bootstrap, bootOzet, turetilmis, kestirimKov, farkTesti, tanimliKur, ifadeCoz, ozelYollar, qnorm, simKok, degisiklik, artiklar, etkiler, puanAgirlik, normallik, gecerlilik, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
 })();
 if (typeof module !== 'undefined') module.exports = SEMM;

@@ -141,9 +141,12 @@ t('C4 içsel değişkene çizilen kovaryans hatasına taşınır ve söylenir (s
   assert.ok(m.kovlar.some((k) => [k.a, k.b].sort().join() === [...[...m.gizil].filter((g) => m.hataSahibi[g] === 'x4'), ...[...m.gizil].filter((g) => m.hataSahibi[g] === 'x1')].sort().join()));
   assert.ok(m.not.length >= 1 && /hatasına taşındı/.test(m.not[0]));
 });
-t('C5 desteklenmeyen sözdizimi açıkça reddedilir (tanımlı parametre :=, kısıt ==) — varmış gibi davranılmaz', () => {
-  assert.throws(() => R(`SM.sozdizimiOku('F =~ x1 + x2 + x3\\nab := a*b', null)`), /Faz 1'de desteklenmiyor/);
+t('C5 tanımlı parametre (:=) okunur ve geri yazılır; desteklenmeyen kısıtlar (==, <, >) açıkça reddedilir — varmış gibi davranılmaz', () => {
+  const ir = R(`SM.sozdizimiOku('F =~ x1 + x2 + x3\\nx4 ~ b*F\\nab := b*2', null)`); assert.equal(JSON.stringify(ir.tanimli), '[{"ad":"ab","ifade":"b*2"}]');
+  assert.match(R(`SM.sozdizimi(SM.sozdizimiOku('F =~ x1 + x2 + x3\\nx4 ~ b*F\\nab := b*2', null))`), /# tanımlı parametreler\nab := b\*2/);
+  assert.throws(() => R(`SM.sozdizimiOku('F =~ x1 + x2 + x3\\na == b', null)`), /desteklenmiyor[^]*aynı etiketi/);
   assert.throws(() => R(`SM.sozdizimiOku('F =~ x1 + x2 + q9', ['x1', 'x2'])`), /veri setinde yok/);
+  assert.throws(() => R(`SM.sozdizimiOku('F =~ x1 + x2 + x3\\nk := 2 + ;', null)`), /hatalı|eksik/);
 });
 
 /* --- D: Stat köprüsü --- */
@@ -197,6 +200,60 @@ t('E7 MI\'dan "Modele ekle" tek geri al adımıdır ve kullanıcı tıklar (sess
   assert.match(a, /function miEkle\(x\) \{[^]*?islem\(\(\) => \{ sonuc = SM\.bagEkle\(/); assert.match(a, /\[data-mi\]/);
   assert.match(a, /\['Değişiklik indeksleri', \(\) => kartaGit\('mi'\)\]/); assert.doesNotMatch(a, /\(Faz 2\)', null\]/);
   assert.match(a, /e\.stopPropagation\(\); const id = b\.dataset\.ac \|\| b\.dataset\.ac2/);
+});
+
+/* --- G: Faz 3 (bootstrap, Bollen-Stine, tanımlı parametre, aracılık, model karşılaştırma) --- */
+R(`var AR = kur('arac', ORNEK.arac.model, 'wishart')`);
+t('G1 bootstrap örneklemleri bağımsız SciPy çözümüyle aynı: aynı satırlar (tohum 11) → aynı kestirimler (5 örneklem × 21 parametre, 1e-5)', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-boot-ornek.json')), b = R(`(() => { const { m, cols } = kur('hs', HS, 'wishart'); return SEMM.bootstrap({ model: m, cols, olabilirlik: 'wishart', B: 20, tohum: 11, idxDondur: 5, repDondur: true }); })()`);
+  assert.equal(JSON.stringify(b._idx), JSON.stringify(F.idx), 'aynı tohum aynı örneklem dizinini vermeli (platformdan bağımsız üreteç)');
+  let mx = 0; b.meta.forEach((m, i) => { if (m.grup !== 'par') return; const key = m.tur === 'yol' ? `yol|${m.h}|${m.kaynak}` : m.tur === 'varyans' ? (/^e\d$/.test(m.h) ? `varyans|x${m.h.slice(1)}|x${m.h.slice(1)}` : `varyans|${m.h}|${m.h}`) : `kovaryans|${[m.h, m.kaynak].sort().join('|')}`; for (let k = 0; k < 5; k++) { const e = F.beklenen[k][key]; assert.ok(e !== undefined, key); mx = Math.max(mx, Math.abs(e - b._rep[i][k])); } });
+  assert.ok(mx < 1e-5, 'fark ' + mx);
+});
+t('G2 güven aralıkları ve p (yüzdelik, BC) numpy/scipy ile aynı (sabit üç dağılım, 1e-9)', () => {
+  for (const o of JSON.parse(read('tests/fixtures/sem-boot.json'))) { const z = R(`SEMM.bootOzet(Float64Array.from(${JSON.stringify(o.v)}), ${o.th}, 0.05)`);
+    for (const k of ['se', 'yAlt', 'yUst', 'bcAlt', 'bcUst', 'pY', 'pBC']) assert.ok(Math.abs(z[k] - o[k]) < 1e-9, `${k}: ${z[k]} ≠ ${o[k]}`); }
+  assert.ok(Math.abs(R('SEMM.qnorm(0.975)') - 1.959963984540054) < 1e-12 && Math.abs(R('SEMM.qnorm(0.001)') + 3.090232306167813) < 1e-12);
+});
+t('G3 Bollen-Stine: dönüşüm Tᵀ S T = Σ̂; kötü uyan HS modelinde p küçük, doymuş modelde test yapılmaz', () => {
+  const k = R(`(() => { const { r } = kur('hs', HS, 'wishart'), T = SEMM.ic.carp(SEMM.simKok(r.Sm, -0.5), SEMM.simKok(r.Sg, 0.5)), TT = T.map((_, i) => T.map((__, j) => T.reduce((a, row) => a, 0))); const Tt = T[0].map((_, j) => T.map((row) => row[j])), M = SEMM.ic.carp(SEMM.ic.carp(Tt, r.Sm), T); let mx = 0; for (let i = 0; i < M.length; i++) for (let j = 0; j < M.length; j++) mx = Math.max(mx, Math.abs(M[i][j] - r.Sg[i][j])); return mx; })()`);
+  assert.ok(k < 1e-10, 'dönüşüm ' + k);
+  const bs = R(`(() => { const { m, cols } = kur('hs', HS, 'wishart'); return SEMM.bootstrap({ model: m, cols, olabilirlik: 'wishart', B: 60, tohum: 3, bollenStine: true }).bs; })()`);
+  assert.ok(bs.B === 60 && bs.p > 0 && bs.p < 0.05 && bs.iyi + bs.esit + bs.kotu >= 60, JSON.stringify(bs));
+  assert.equal(R(`SEMM.bootstrap({ model: AR.m, cols: AR.cols, olabilirlik: 'wishart', B: 20, tohum: 3, bollenStine: true }).bs.atlandi`), true);
+});
+t('G4 aynı tohum aynı sonucu, farklı tohum farklı sonucu verir; yakınsamayan örneklemler sayılır ve yerine yenisi çekilir', () => {
+  const a = R(`SEMM.bootstrap({ model: AR.m, cols: AR.cols, B: 40, tohum: 9 }).ozet[0].se`), b = R(`SEMM.bootstrap({ model: AR.m, cols: AR.cols, B: 40, tohum: 9 }).ozet[0].se`), c = R(`SEMM.bootstrap({ model: AR.m, cols: AR.cols, B: 40, tohum: 10 }).ozet[0].se`);
+  assert.equal(a, b); assert.notEqual(a, c);
+  assert.match(read(K + 'sem-motor.js'), /if \(!E\) \{ kotu\+\+; continue; \}/);
+});
+t('G5 tanımlı parametre: delta S.E. = Sobel formülü; etiket yoksa açık hata ve ön denetimde engel', () => {
+  const o = R(`(() => { const { r } = AR, T = SEMM.turetilmis(r, AR.m.tanimli), w = (l) => r.satir.find((x) => x.etiket === l), a = w('a1'), b = w('b1'), K = r.kovT; return { d: T.tanim.find((x) => x.ad === 'dolayli1'), sob: Math.sqrt(b.deger ** 2 * K[a.parIx][a.parIx] + a.deger ** 2 * K[b.parIx][b.parIx] + 2 * a.deger * b.deger * K[a.parIx][b.parIx]), ab: a.deger * b.deger }; })()`);
+  assert.ok(Math.abs(o.d.deger - o.ab) < 1e-12 && Math.abs(o.d.se - o.sob) < 1e-7, JSON.stringify(o));
+  assert.throws(() => R(`SEMM.turetilmis(AR.r, [{ ad: 'x', ifade: 'a1*zz' }])`), /"zz" adında etiketli serbest parametre yok/);
+  assert.ok(R(`SM.denetle(SM.sozdizimiOku('Oz_yeterlik ~ a1*Destek\\nq := a1*zz', null), null)`).some((b) => b.duzey === 'hata' && /Tanımlı parametre/.test(b.metin)));
+  assert.throws(() => R(`SEMM.ifadeCoz('a1*b1; alert(1)')`), /izin verilmeyen karakter/);
+});
+t('G6 aracılık: özel dolaylı etkilerin toplamı toplam dolaylı etkiye eşit (paralel + seri); ölçüm göstergeleri yol sayılmaz', () => {
+  const o = R(`(() => { const T = SEMM.turetilmis(AR.r, []), E = SEMM.etkiler(AR.r), i = E.hedef.indexOf('Performans'), j = E.kaynak.indexOf('Destek'); return { top: T.ozel.filter((x) => x.yol[0] === 'Destek' && x.yol.at(-1) === 'Performans').reduce((a, x) => a + x.deger, 0), dol: E.dolayli[i][j], n: T.ozel.length }; })()`);
+  assert.ok(Math.abs(o.top - o.dol) < 1e-12 && o.n === 5, JSON.stringify(o));
+  assert.equal(R(`JSON.stringify(SEMM.turetilmis(kur('pd', ORNEK.pd.model, 'wishart').r, []).ozel.map((x) => x.yol.join('>')))`), '["ind60>dem60>dem65"]');
+  const b = R(`SEMM.bootstrap({ model: AR.m, cols: AR.cols, B: 50, tohum: 2, tanimli: AR.m.tanimli })`), m = b.meta.findIndex((x) => x.grup === 'tanim' && x.ad === 'dolayli1'), z = b.meta.findIndex((x) => x.grup === 'ozel' && x.yol.join('>') === 'Destek>Oz_yeterlik>Performans');
+  assert.ok(m >= 0 && z >= 0 && Math.abs(b.ozet[m].se - b.ozet[z].se) < 1e-12, 'aynı büyüklüğün iki yolu aynı bootstrap dağılımını vermeli');
+});
+t('G7 χ² farkı: kısıtlı − serbest, p = 1 − F(Δχ²; Δdf); eşit df\'de test yok', () => {
+  const o = R(`(() => { const a = kur('hs', HS, 'wishart').r, b = kur('hs', 'visual =~ x1 + l*x2 + l*x3\\ntextual =~ x4 + x5 + x6\\nspeed =~ x7 + x8 + x9', 'wishart').r, f = SEMM.farkTesti({ ad: 'serbest', chi2: a.chi2, df: a.df, cfi: a.uyum.cfi, rmsea: a.uyum.rmsea }, { ad: 'kısıtlı', chi2: b.chi2, df: b.df, cfi: b.uyum.cfi, rmsea: b.uyum.rmsea }); return { f, a: a.chi2, b: b.chi2, da: a.df, db: b.df }; })()`);
+  assert.equal(o.f.kisit.ad, 'kısıtlı'); assert.equal(o.f.ddf, 1); assert.ok(Math.abs(o.f.dchi2 - (o.b - o.a)) < 1e-12); assert.ok(Math.abs(o.f.p - (1 - R(`SEMM.pchisq(${o.f.dchi2}, 1)`))) < 1e-14);
+  assert.equal(R(`SEMM.farkTesti({ chi2: 1, df: 3 }, { chi2: 2, df: 3 })`), null);
+});
+t('G8 Web Worker: motor kaynağı gömülü (SEMM_KAYNAK = sem-motor.js), ağ isteği yok; arayüz bağlantıları ve veri değişikliği yalnız kullanıcı isteğiyle', () => {
+  const html = read('analiz/sem/index.html'), a = read(K + 'sem-app.js'), j = html.match(/const SEMM_KAYNAK = (".*?");\n/s);
+  assert.ok(j, 'SEMM_KAYNAK yok'); assert.equal(JSON.parse(j[1].replace(/<\\\//g, '</')), read(K + 'sem-motor.js').replace(/\r\n/g, '\n').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''));
+  assert.match(a, /new Worker\(URL\.createObjectURL\(new Blob\(\[SEMM_KAYNAK/); assert.match(a, /SEMM\.bootstrap\(e\.data/);
+  assert.match(a, /\['Tanımlı parametreler \(a\*b\)…', tanimliDiyalog\]/); assert.match(a, /\['Etkileşim terimi oluştur…', etkilesimDiyalog\]/); assert.doesNotMatch(a, /\(Faz 3\)', null\]/);
+  assert.match(a, /S\.veri\.not = S\.veri\.not \|\| \[\]\)\.push\(`\$\{new Date\(\)\.toLocaleString\('tr-TR'\)\}: kullanıcı isteğiyle/, 'türetilen sütun kaydı');
+  assert.doesNotMatch(a.slice(a.indexOf('function etkilesimDiyalog'), a.indexOf('function ciktiCiz')), /S\.veri\.cols\[[^\]]+\]\s*=(?!=)/, 'var olan sütun değişmemeli');
+  assert.match(read(K + 'ornek-veri.js'), /BENZETİM verisi[^]*Gerçek bir çalışmaya ait değildir/); assert.match(read(K + 'ornek-veri.js'), /benzetim verisi, gerçek çalışma değil/);
 });
 
 /* --- F: AMOS yakınlığı (ölçülür; her faz sonunda raporlanır) --- */

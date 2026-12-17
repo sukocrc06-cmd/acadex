@@ -12,7 +12,7 @@ const SM = (() => {
   'use strict';
   let sayac = 0;
   const yeniId = (on) => on + Date.now().toString(36) + (++sayac).toString(36);
-  const bos = () => ({ surum: 1, dugumler: [], baglar: [], varyans: {}, ayar: { olabilirlik: 'wishart', otoHata: true } });
+  const bos = () => ({ surum: 1, dugumler: [], baglar: [], varyans: {}, tanimli: [], ayar: { olabilirlik: 'wishart', otoHata: true } });
   const dug = (ir, id) => ir.dugumler.find((d) => d.id === id);
   const adla = (ir, ad) => ir.dugumler.find((d) => d.ad === ad);
   const gelen = (ir, id) => ir.baglar.filter((b) => b.tur === 'yol' && b.h === id);
@@ -70,7 +70,8 @@ const SM = (() => {
     for (const b of ir.baglar.filter((x) => x.tur === 'kov')) { let a = b.k, c = b.h; const ea = icsel(ir, a) ? hataOf(ir, a) : null, ec = icsel(ir, c) ? hataOf(ir, c) : null; if (ea) a = ea.id; if (ec) c = ec.id; if (ea || ec) not.push(`${adOf(b.k)} ↔ ${adOf(b.h)} kovaryansı içsel değişkenin hatasına taşındı.`); kovlar.push({ a: adOf(a), b: adOf(c), sabit: b.sabit, etiket: b.etiket }); }
     for (const [id, v] of Object.entries(ir.varyans || {})) { const d = dug(ir, id); if (d && v !== null && v !== '' && v !== undefined) varyans[d.ad] = +v; }
     const veriAdi = Object.fromEntries(ir.dugumler.filter((d) => d.tur === 'gozlenen').map((d) => [d.ad, d.veri || null]));
-    return { gozlenen, gizil, yollar, kovlar, hata, hataSahibi, varyans, veriAdi, not };
+    const tanimli = (ir.tanimli || []).filter((d) => d && d.ad && d.ifade).map((d) => ({ ad: d.ad, ifade: d.ifade }));
+    return { gozlenen, gizil, yollar, kovlar, hata, hataSahibi, varyans, veriAdi, not, tanimli };
   }
 
   /* ---------- ön denetim ---------- */
@@ -103,7 +104,7 @@ const SM = (() => {
     for (const k of ir.baglar.filter((b) => b.tur === 'kov')) { const y = ir.baglar.find((b) => b.tur === 'yol' && ((b.k === k.k && b.h === k.h) || (b.k === k.h && b.h === k.k))); if (y) B.push({ duzey: 'hata', metin: `${dug(ir, k.k).ad} ile ${dug(ir, k.h).ad} arasında hem yol hem kovaryans var; bu iki parametre birlikte tanımlanamaz.`, id: k.k, duzelt: { ad: 'Kovaryansı kaldır', fn: (m) => { m.baglar = m.baglar.filter((b) => b.id !== k.id); } } }); }
     if (dongu(ir)) B.push({ duzey: 'hata', metin: 'Modelde döngü var (karşılıklı ya da dairesel yollar). Faz 1 yalnız özyinelemesiz (recursive) modelleri destekler.' });
     /* serbestlik derecesi */
-    const p = ir.dugumler.filter((d) => d.tur === 'gozlenen').length; if (p && !B.some((b) => b.duzey === 'hata')) { try { const H = SEMM.hazirla(derle(ir)); const df = p * (p + 1) / 2 - H.par.length; B.push({ duzey: df < 0 ? 'hata' : 'bilgi', metin: `Örneklem momenti ${p * (p + 1) / 2}, serbest parametre ${H.par.length}: serbestlik derecesi ${df}.${df < 0 ? ' Model tanımlanamaz.' : df === 0 ? ' Model doymuş (tam uyum; uyum testi yapılamaz).' : ''}` }); } catch (e) { B.push({ duzey: 'hata', metin: e.message }); } }
+    const p = ir.dugumler.filter((d) => d.tur === 'gozlenen').length; if (p && !B.some((b) => b.duzey === 'hata')) { try { const H = SEMM.hazirla(derle(ir)); const df = p * (p + 1) / 2 - H.par.length; B.push({ duzey: df < 0 ? 'hata' : 'bilgi', metin: `Örneklem momenti ${p * (p + 1) / 2}, serbest parametre ${H.par.length}: serbestlik derecesi ${df}.${df < 0 ? ' Model tanımlanamaz.' : df === 0 ? ' Model doymuş (tam uyum; uyum testi yapılamaz).' : ''}` }); if ((ir.tanimli || []).length) { try { SEMM.tanimliKur(H, ir.tanimli); } catch (e) { B.push({ duzey: 'hata', metin: 'Tanımlı parametre: ' + e.message }); } } } catch (e) { B.push({ duzey: 'hata', metin: e.message }); } }
     return B;
   }
   function dongu(ir) { const k = new Map(); for (const b of ir.baglar) if (b.tur === 'yol') { if (!k.has(b.k)) k.set(b.k, []); k.get(b.k).push(b.h); } const dur = new Map(); const ziyaret = (u) => { dur.set(u, 1); for (const v of k.get(u) || []) { if (dur.get(v) === 1) return true; if (!dur.get(v) && ziyaret(v)) return true; } dur.set(u, 2); return false; }; return ir.dugumler.some((d) => !dur.get(d.id) && ziyaret(d.id)); }
@@ -119,7 +120,8 @@ const SM = (() => {
     for (const [h, bs] of hed) yapi.push(`${ad(h)} ~ ${bs.map((b) => terim(b, ad(b.k))).join(' + ')}`);
     const kov = ir.baglar.filter((x) => x.tur === 'kov').map((b) => `${ad(sahip(b.k))} ~~ ${terim(b, ad(sahip(b.h)))}`);
     const vr = Object.entries(ir.varyans || {}).filter(([id]) => dug(ir, id)).map(([id, v]) => `${ad(sahip(id))} ~~ ${sayiYaz(+v)}*${ad(sahip(id))}`);
-    if (olcum.length) L.push('# ölçme modeli', ...olcum); if (yapi.length) L.push((L.length ? '\n' : '') + '# yapısal ilişkiler', ...yapi); if (kov.length) L.push((L.length ? '\n' : '') + '# kovaryanslar', ...kov); if (vr.length) L.push((L.length ? '\n' : '') + '# sabit varyanslar', ...vr);
+    const tn = (ir.tanimli || []).filter((d) => d && d.ad && d.ifade).map((d) => `${d.ad} := ${d.ifade}`);
+    if (olcum.length) L.push('# ölçme modeli', ...olcum); if (yapi.length) L.push((L.length ? '\n' : '') + '# yapısal ilişkiler', ...yapi); if (kov.length) L.push((L.length ? '\n' : '') + '# kovaryanslar', ...kov); if (vr.length) L.push((L.length ? '\n' : '') + '# sabit varyanslar', ...vr); if (tn.length) L.push((L.length ? '\n' : '') + '# tanımlı parametreler', ...tn);
     return L.join('\n');
   }
   /* lavaan sözdizimini IR'ye çevirir. dissalKov: lavaan varsayılanı gibi dışsal gizilleri (ve yol modelinde dışsal gözlenenleri) ilişkilendirir. */
@@ -135,7 +137,8 @@ const SM = (() => {
         if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*=~\s*(.+)$/u))) { const g = al(m[1]); const ts = terimler(m[2]); ts.forEach((t, i) => { const d = al(t.ad); const sabit = t.sabit === undefined ? null : t.sabit !== null ? t.sabit : i === 0 && !t.etiket && !ts.some((x) => x.sabit === undefined) ? 1 : null; ir.baglar.push({ id: yeniId('b'), tur: 'yol', k: g.id, h: d.id, sabit, etiket: t.etiket }); }); olcum.push(g.id); if (ts[0].sabit === undefined) o.naVar = true; }
         else if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*~~\s*(.+)$/u))) { const a = al(m[1]); for (const t of terimler(m[2])) { const b = al(t.ad); if (a.id === b.id) { if (t.sabit !== null && t.sabit !== undefined) ir.varyans[a.id] = t.sabit; } else ir.baglar.push({ id: yeniId('b'), tur: 'kov', k: a.id, h: b.id, sabit: t.sabit ?? null, etiket: t.etiket }); } }
         else if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*~\s*(.+)$/u))) { const h = al(m[1]); for (const t of terimler(m[2])) { const k = al(t.ad); ir.baglar.push({ id: yeniId('b'), tur: 'yol', k: k.id, h: h.id, sabit: t.sabit ?? null, etiket: t.etiket }); } }
-        else if (/:=|==|<|>|\|/.test(s)) throw new Error(`Bu işleç Faz 1'de desteklenmiyor: "${s}" (tanımlı parametre ve kısıtlar Faz 3'te)`);
+        else if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*:=\s*(.+)$/u))) { if (ir.tanimli.some((d) => d.ad === m[1])) throw new Error(`"${m[1]}" iki kez tanımlanmış.`); if (typeof SEMM !== 'undefined') SEMM.ifadeCoz(m[2]); ir.tanimli.push({ ad: m[1], ifade: m[2].trim() }); }
+        else if (/==|<|>|\|/.test(s)) throw new Error(`Bu işleç desteklenmiyor: "${s}". Eşitlik kısıtı için iki parametreye aynı etiketi verin (ör. a*x1 ve a*x2); eşitsizlik kısıtları yok.`);
         else throw new Error(`Anlaşılamayan satır: "${s}"`);
       } catch (e) { throw new Error(`${satirNo}. satır: ${e.message}`); } }
     /* varyansı sabitlenen gizilde ilk yükü serbest bırak (std.lv yazımı) */

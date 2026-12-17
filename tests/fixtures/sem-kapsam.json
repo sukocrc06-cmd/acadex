@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex SEM'in IBM SPSS Amos özelliklerine yakınlığı. Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı (sınırlı/yakında). Ek Acadex özellikleri (CR/AVE/HTMT, APA metni, Türkçe rehber) sayılmaz.",
- "guncel_faz": 2,
+ "guncel_faz": 3,
  "ozellik": [
   {
    "grup": "Çizim",
@@ -196,14 +196,22 @@
    "ad": "Bootstrap (yüzdelik, düzeltilmiş güven aralığı)",
    "agirlik": 3,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function bootstrap"
+   }
   },
   {
    "grup": "Kestirim",
    "ad": "Bollen-Stine bootstrap",
    "agirlik": 2,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "Bollen-Stine"
+   }
   },
   {
    "grup": "Kestirim",
@@ -399,28 +407,44 @@
    "ad": "Kestirimlerin kovaryans/korelasyonları",
    "agirlik": 1,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function kestirimKov"
+   }
   },
   {
    "grup": "Çıktı",
    "ad": "Parametre farkları için kritik oranlar",
    "agirlik": 1,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "fark\\[i\\]\\[j\\] = i === j"
+   }
   },
   {
    "grup": "Çıktı",
    "ad": "Dolaylı etkinin anlamlılığı (bootstrap S.E./GA)",
    "agirlik": 3,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-cikti.js",
+    "desen": "id: 'araci'"
+   }
   },
   {
    "grup": "Çıktı",
    "ad": "Kullanıcı tanımlı kestirimler (a*b vb.)",
    "agirlik": 2,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function tanimliKur"
+   }
   },
   {
    "grup": "Çoklu",
@@ -441,7 +465,11 @@
    "ad": "Model karşılaştırma (χ² farkı)",
    "agirlik": 2,
    "faz": 3,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function farkTesti"
+   }
   },
   {
    "grup": "Çoklu",
