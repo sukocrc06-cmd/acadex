@@ -39,9 +39,9 @@ test('H3 web araması hatası nedeni görünür (tür adı, sağlayıcı/ayrınt
 test('H4 onarımdan sonra bayat puan: sonuç kartında "yeniden ölç" düğmesi (yalnız önceden ölçülmüş VE bayat destede; otomatik ölçüm başarısızsa yedek yol); uygula kendisi ölçmez (#95-R1: ölçüm pencere kapanınca, R1-Q1)', () => {
   const g = (q, taze) => new Function('deck', 'kaliteOlc', 'kaliteTaze', 'deckKey', cut('  var imOlcGerek = function', '  var imDug = function') + ';return imOlcGerek(deck);')(q, () => {}, () => taze, () => 'k');
   assert.equal(g({ quality: { score: 80 } }, false), true, 'bayat → düğme'); assert.equal(g({ quality: { score: 80 } }, true), false, 'taze → yok'); assert.equal(g({ quality: null }, false), false, 'hiç ölçülmemiş → yok');
-  assert.match(INK, /\(imOlcGerek\(deck\) \? imDug\('data-im-olc', 'içerik puanını yeniden ölç'\) : ''\)/, 'sonuç kartında');
+  assert.match(INK, /\(imOlcGerek\(deck\) \? imDug\('data-im-olc', 'sunumu yeniden denetle'\) : ''\)/, 'sonuç kartında');
   assert.match(INK, /if \(a\('data-im-olc'\)\) \{ if \(imOlcGerek\(deck\)\) \{ deck\.quality = null; deck\.qualityKey = null; kaliteOlc\(deck, true\); \}/, 'rozet tıkıyla aynı iş');
-  assert.ok(!/imUygula\(Pz, deck\)[^\n]*kaliteOlc/.test(INK), 'uygula kendiliğinden ölçmez'); assert.ok(INK.includes("ek['içerik puanını yeniden ölç'] = '"), 'EN');
+  assert.ok(!/imUygula\(Pz, deck\)[^\n]*kaliteOlc/.test(INK), 'uygula kendiliğinden ölçmez'); assert.ok(INK.includes("ek['sunumu yeniden denetle'] = '"), 'EN');
 });
 test('H5 "uygula" hazır öneri yokken kapalı (önceden vardı, #95 doğruladı)', () => {
   assert.match(INK, /imDug\('data-im-uygula', 'uygula', true, !uyg\)/);
@@ -130,7 +130,7 @@ test('R2-12 teşhis (teshisKur): sürüm/yol/ilk-son plan/düşen/tamamlanan/ek 
   assert.deepEqual(T2(d).derleme, { istemci: '95-r3', sunucu: '95-r3' });
   /* #95-R3-FINAL: final derleme ara çıktıdan (95-r3) ayrı; istemci ve sunucu aynı kimliği taşır (sürüm 95 ve ?v= önbellek sözleşmesi değişmez) */
   const di = (INK.match(/var ISTEMCI_DERLEME = '([^']+)';/) || [])[1], ds = (SRV.match(/const SUNUM_DERLEME = "([^"]+)";/) || [])[1];
-  assert.equal(di, 'v3-ff');      /* MASTER V3 FINAL FIX: yeni sunucu "dogrulanmadi" nedeni gönderir; eski sekme derleme farkıyla "uyumsuz" sayılmalı */ assert.equal(ds, di, 'istemci ve sunucu derlemesi eşit'); assert.match(SRV, /surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor,/);
+  assert.equal(di, '96-rc1');      /* RC-06 (17.12): RC sözleşmesi (celis/celisG, paket sırası) yeni derleme */      /* MASTER V3 FINAL FIX: yeni sunucu "dogrulanmadi" nedeni gönderir; eski sekme derleme farkıyla "uyumsuz" sayılmalı */ assert.equal(ds, di, 'istemci ve sunucu derlemesi eşit'); assert.match(SRV, /surum: SUNUM_SURUM, derleme: SUNUM_DERLEME, motor,/);
   assert.match(INK, /derleme: r && r\.engine && typeof r\.engine\.derleme === 'string' \? r\.engine\.derleme\.slice\(0, 24\) : null/);
   assert.match(INK, /if \(r\.yol && typeof teshisKur === 'function'\) r\.teshis = teshisKur\(d\);/);
   assert.match(INK, /disaIz\.set\(d, \{ k: deckKey\(d\), tur: tur \}\)/, 'PDF/PPTX dışa aktarımı revizyonu işaretler (deste nesnesine yazmadan)');

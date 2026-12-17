@@ -371,7 +371,7 @@ test('F3 429: hiç ek çağrı yok (küçük model yedeği yok), rate_limited (4
 });
 test('F4 5xx: yalnız burada küçük model bir kez; ikisi de düşerse write_failed (502), başarı gösterilmez', async () => {
   const f = sahte([{ status: 503 }, { status: 200 }]); const r = await istek(isleyici(f), GOVDE());
-  assert.equal(r.status, 200); assert.deepEqual(f.yazim.map((y) => y.model), ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+  assert.equal(r.status, 200); assert.deepEqual(f.yazim.map((y) => y.model), ['openai/gpt-oss-120b', 'openai/gpt-oss-120b']);      /* FINAL AF-06 (ürün kararı): 5xx'ten sonraki tek ek deneme yine 120B; asetat metni 20B ile yazılmaz. İstek sayısı (2) ve 502 yolu aynı */
   const g = sahte([{ status: 503 }, { status: 500 }]); const s = await istek(isleyici(g), GOVDE());
   assert.equal(s.status, 502); assert.equal(s.j.code, 'write_failed'); assert.equal(g.yazim.length, 2); assert.ok(!s.j.slides);
   const h = sahte([{ status: 503 }, { status: 429 }]); const t = await istek(isleyici(h), GOVDE()); assert.equal(t.status, 429); assert.equal(h.yazim.length, 2);
@@ -415,7 +415,7 @@ test('F9 (R1 madde 2) toplam Groq sınırı: yedi senaryonun yazım ve toplam Gr
     ['120B → 413 → küçük 120B başarılı', [B413, { status: 200 }], 2, 200, [T, T]],
     ['120B → 413 → küçük 120B → 413', [B413, B413], 2, 413, [T, T]],
     ['120B → 429', [{ status: 429, retry: '9' }], 1, 429, [T]],
-    ['120B → 5xx → 20B başarılı', [{ status: 503 }, { status: 200 }], 2, 200, [T, K]],
+    ['120B → 5xx → 120B başarılı', [{ status: 503 }, { status: 200 }], 2, 200, [T, T]],      /* FINAL AF-06: eskiden [T, K] (20B); sayı aynı */
     ['120B → 413 → küçük 120B → 5xx', [B413, { status: 503 }, { status: 200 }], 2, 502, [T, T]],
     ['devam isteği → 429', null, 1, 429, [T]],
     ['120B → 413 (sığmaz) → ikinci istek yok', [B413Z, { status: 200 }], 1, 413, [T]]];      /* #73 */

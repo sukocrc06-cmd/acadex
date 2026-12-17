@@ -6,10 +6,11 @@
    yerel HTTP'de koşan GERÇEK sunum-research işleyicisine bağlar (Deno.serve taklidi, 84-motor/H7 ile aynı düzen); taklit olan yalnız sağlayıcılardır
    (Gemini/Groq/Tavily). Bilet gerçek bir araştırma üretiminden alınır (engine.ek, üretimin örnek içi kaydı). Sağlayıcı HTTP istekleri eylem başına
    sayılır (AsyncLocalStorage); ana yazım ve üretimin kendi çağrıları hedefli bütçeden AYRI raporlanır.
-     E1 Gemini 503 → Groq tek asetat (2 deneme) → otomatik toplu onarım GİTMEZ (istemci bütçesi biter; sunucu da reddederdi); yerel onarımlar sürer.
-     E2 Gemini tek asetatı başarır (1) → otomatik toplu onarım yalnız 1 hakla, biletle (oto) gider → toplam 2.
-     E3 istemci sayacı elle sıfırlansa (iade/manipülasyon) bile sunucu tükenmiş bileti çağrısız reddeder.
-     E-M mutasyon: istemci kapısı kaldırılınca otomatik istek yine gider, sunucu "butce" der, sağlayıcı sayısı 2'de kalır (ikinci kilit).
+     RC §5 (17.12, BİLEREK değişen sözleşme): teslim öncesi otomatik akış hedefli model isteği HİÇ atmaz (tek asetat ve toplu onarım ertelenir; yerel onarımlar
+     sürer). Tek asetat öğrencinin panel tıklamasıyla ("Eksik bölümü oluştur") gider; bütün doğrulamalar o yoldan sınanır.
+     E1 otomatik akış: istek 0, hak 0; panel → Gemini 503 → Groq tek asetat = 1 hak (FIX-03); E3 biletli doğrudan istek: kalan 1 hakla gider, sonraki çağrısız "butce".
+     E2 aynı, Gemini tek asetatı başarır (1 sağlayıcı denemesi).
+     E-M mutasyon: eski teslim öncesi çağrılar (tek asetat + toplu onarım) geri gelirse E1'in "otomatik akışta istek yok" denetimi düşer.
    NE SINAMAZ: canlı Gemini/Groq; örnekler arası dağıtık sayaç (kapsam dışı). Chrome yoksa ATLANDI (geçti sayılmaz).
    ========================================================================== */
 'use strict';
@@ -107,18 +108,27 @@ const kos = async (kip, ink) => {
     let sayfaH = null;
     const govde = `var X = window.__X, port = ${S.srv.address().port};
       var xhr = function (body) { return new Promise(function (res) { var x = new XMLHttpRequest(); x.open('POST', 'http://127.0.0.1:' + port + '/'); x.setRequestHeader('Content-Type', 'text/plain'); x.onload = function () { res(JSON.parse(x.responseText)); }; x.onerror = function () { res({ st: 0, j: null }); }; x.send(JSON.stringify(body)); }); };
-      window.supabaseClient.functions.invoke = function (name, opt) { if (name !== 'sunum-research') return Promise.resolve({ data: null, error: new Error('yok') }); return xhr((opt && opt.body) || {}).then(function (r) { return r.st >= 200 && r.st < 300 ? { data: r.j, error: null } : { data: null, error: Object.assign(new Error('Edge Function returned a non-2xx status code'), { name: 'FunctionsHttpError', context: { status: r.st || 503 } }) }; }); };
+      window.supabaseClient.functions.invoke = function (name, opt) { if (name !== 'sunum-research') return Promise.resolve({ data: null, error: new Error('yok') }); var bd = (opt && opt.body) || {}; window.__inv.push({ a: bd.action, faz: window.__faz, oto: bd.oto || 0 }); return xhr(bd).then(function (r) { return r.st >= 200 && r.st < 300 ? { data: r.j, error: null } : { data: null, error: Object.assign(new Error('Edge Function returned a non-2xx status code'), { name: 'FunctionsHttpError', context: { status: r.st || 503 } }) }; }); };
+      window.__inv = []; window.__faz = 'oto';
       await sakin(); X.ic('deck = JSON.parse(' + JSON.stringify(${JSON.stringify(JSON.stringify(D))}) + '); renderAll(); 1'); await bekle(600);
       var o = {}; o.q0 = X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })'); o.plan = X.ic('(function () { var P = imPlan(deck, qaListe(deck).bulgu, false); return { oto: P.oto.map(function (p) { return p.tur; }), model: P.model.map(function (p) { return p.x.code; }) }; })()');
       var is0 = X.ic('(function () { var P = imPlan(deck, qaListe(deck).bulgu, false); var g = P.model[0] && Object.assign({}, P.model[0].I.govde); if (g) { delete g.action; delete g.v; delete g.dil; } return g || null; })()');
       X.ic('imOtoBasla(deck); 1'); for (var k = 0; k < 600 && X.ic('imOtoIs'); k++) await bekle(50); await bekle(400);
+      /* RC §5: teslim öncesi akış hedefli model isteği atmaz (öğrenci hakkı harcanmaz); düşen bölüm ve model işi ertelenir */
+      o.oto = { inv: window.__inv.filter(function (x) { return x.faz === 'oto'; }).map(function (x) { return x.a; }), ek: X.ic('deck.yol.ekCagri || 0'), ertele: X.ic('deck.yol.tekErtele || 0'), otoIs: X.ic('deck.yol.otoIs || null'), yap: X.ic('(imRapor.get(deck) || {}).yapilan || []'), n: X.ic('deck.slides.length') };
+      /* öğrencinin yolu: panelde "Eksik bölümü oluştur" (gerçek tıklama → imTekAsetat → önizleme → [data-im-yo-uygula] → imBolumUygula) */
+      window.__faz = 'elle'; X.ic('openAudit(); 1'); await bekle(300); var bE = document.querySelector('[data-im-ek="0"]'); o.dugme = bE ? bE.textContent : null;
+      if (bE) { bE.click(); for (var k2 = 0; k2 < 160 && !document.querySelector('[data-im-ek-pv], [data-im-ek-red]'); k2++) await bekle(50); }
+      var rdE = document.querySelector('[data-im-ek-red]'); o.elleRed = rdE ? rdE.getAttribute('data-im-ek-red') : null; var uE = document.querySelector('[data-im-ek-pv]') ? document.querySelector('[data-im-yo-uygula]') : null; if (uE) { uE.click(); await bekle(400); }
+      o.elleMsg = X.ic('imS && imS.yo && imS.yo.r ? imS.yo.r.msg : null'); window.__faz = 'sonra';
       o.tekSl = X.ic('(function () { var s = deck.slides.filter(function (s) { return s.plan && s.plan.id === "p2"; })[0]; return s ? { txt: arr(s.els).map(function (e) { return e.text || ""; }).join("\\\\n"), not: s.notes, src: s.src } : null; })()');
       o.pdf = X.ic('deck.slides.map(slideHTML).join(" ")').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ');
-      o.n = X.ic('deck.slides.length'); o.yeni = X.ic('deck.slides.filter(function (s) { return s.plan && s.plan.id === "p2"; }).length'); o.ek = X.ic('deck.yol.ekCagri || 0'); o.red = X.ic('deck.yol.tekRed || null');
-      o.yap = X.ic('(imRapor.get(deck) || {}).yapilan || []'); o.q1 = X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })');
-      /* E3: istemci sayacı elle sıfırlanır (iade/manipülasyon) ve otomatik toplu onarım isteği doğrudan biletle gönderilir: sunucu sayacı esastır */
-      X.ic('deck.yol.ekCagri = 0; 1'); window.__is0 = is0; var g = await X.ic('fn("sunum-research", { action: "toplu_onar", v: 1, dil: "tr", oto: 1, bilet: deck.yol.ekBilet, butce: 2, isler: [window.__is0] }, 20000)');
-      o.e3 = { durum: g && g.durum, kalan: g && g.kalan };
+      o.n = X.ic('deck.slides.length'); o.yeni = X.ic('deck.slides.filter(function (s) { return s.plan && s.plan.id === "p2"; }).length'); o.ek = X.ic('deck.yol.ekCagri || 0'); o.red = o.elleRed;
+      o.yap = [].concat(X.ic('(imRapor.get(deck) || {}).yapilan || []'), o.elleMsg ? [o.elleMsg] : []); o.q1 = X.ic('qaListe(deck).bulgu.map(function (x) { return x.code; })');
+      /* E3: istemci sayacı elle sıfırlanır (iade/manipülasyon) ve biletli istek doğrudan gönderilir (güncel istemci bunu otomatik akışta GÖNDERMEZ, RC §5): sunucu sayacı
+         esastır. Öğrencinin tek işlemi 1 hak kullandı → ilk doğrudan istek kalan 1 hakla gider, ikincisi çağrısız "butce" */
+      X.ic('deck.yol.ekCagri = 0; 1'); window.__is0 = is0; window.__faz = 'e3'; var e3i = 'fn("sunum-research", { action: "toplu_onar", v: 1, dil: "tr", oto: 1, bilet: deck.yol.ekBilet, butce: 2, isler: [window.__is0] }, 20000)';
+      var g = await X.ic(e3i); o.e3 = { durum: g && g.durum, kalan: g && g.kalan }; var g2 = await X.ic(e3i); o.e3b = { durum: g2 && g2.durum, kalan: g2 && g2.kalan };
       /* #95-R4H B01: gerçek PPTX (konuşmacı notu XML dahil) + geri al / yinele: reddedilen not hiçbir adımda geri gelmez */
       if (window.PptxGenJS) { window.__pptx = []; window.PptxGenJS.prototype.writeFile = function (q) { return this.write({ outputType: 'base64' }).then(function (b) { window.__pptx.push(b); return q && q.fileName; }); };
         try { await X.ic('exportPptx(null)'); } catch (e) { o.pptxHata = String(e && e.message || e); } o.pptx = window.__pptx[window.__pptx.length - 1] || null; }
@@ -149,24 +159,27 @@ if (!CHROME) console.log('  ATLANDI  E1–E3 (gerçek Chrome yok). Bu testler GE
 else {
   /* MASTER V3 FIX-03 (BİLEREK değişen sözleşme): hak öğrenci İŞLEMİ başınadır. Tek asetatın Gemini 503 + Groq yedeği TEK hak harcar (eskiden 2: ardından otomatik
      onarım hiç gidemiyordu, canlı Faz 4 P1-4); otomatik toplu onarım ikinci hakla gider; E3 (istemci sayacı sıfırlanmış) sunucuda çağrısız "butce". Fiziksel ≤ 4. */
-  test('E1 Codex akışı uçtan uca (FIX-03): tek asetat Gemini 503 → Groq = 1 hak → otomatik toplu onarım ikinci hakla GİDER; E3 çağrısız "butce"; fiziksel hedefli çağrı ≤ 4; yerel onarım sürer; ana üretim çağrıları ayrı', async () => {
+  const OTO_HEDEF = ['asetat_uret', 'toplu_onar', 'kanit_ara', 'icerik_onar', 'iddia_dogrula'];
+  const otoBos = (o) => { assert.deepEqual(o.oto.inv.filter((a) => OTO_HEDEF.includes(a)), [], 'RC §5: teslim öncesi hedefli istek yok: ' + JSON.stringify(o.oto.inv));
+    assert.deepEqual([o.oto.ek, o.oto.ertele], [0, 1], 'öğrenci hakkı harcanmadı, tek asetat ertelendi: ' + JSON.stringify(o.oto)); assert.ok(o.oto.otoIs && o.oto.otoIs.ertelenen >= 1 && o.oto.otoIs.cagri === 0, JSON.stringify(o.oto.otoIs));
+    assert.ok(o.oto.yap.some((y) => /Asetat|Slide/.test(y)), 'yerel onarımlar teslim öncesi yapıldı: ' + JSON.stringify(o.oto.yap));
+    assert.ok(o.dugme && /Limitations of screening tests/.test(o.dugme), 'panelde öğrencinin yolu: ' + o.dugme); };
+  test('E1 RC §5 + FIX-03 uçtan uca: teslim öncesi akış istek atmaz, hak harcamaz (yerel onarımlar sürer); panelden tek asetat Gemini 503 → Groq = 1 hak; E3 biletli doğrudan istek kalan 1 hakla gider, sonraki çağrısız "butce"; fiziksel hedefli 3; ana üretim çağrıları ayrı', async () => {
     const r = await kos({ tekGemini: '503' }), o = r.o;
-    assert.ok(o.plan.model.length >= 1, 'model işi var (otomatik toplu onarım adayı): ' + JSON.stringify(o.plan));
-    assert.deepEqual([r.say.asetat_uret && r.say.asetat_uret.gemini, r.say.asetat_uret && r.say.asetat_uret.groq], [1, 1], 'tek asetat: Gemini 503 + Groq');
-    assert.equal(o.yeni, 1, 'düşen öğe eklendi'); assert.equal(o.ek, 2, 'istemci sayacı iki İŞLEMİ saydı (tek asetat + otomatik toplu onarım)');
-    const otoIstek = r.istek.filter((x) => x.action === 'toplu_onar' && x.oto);
-    assert.equal(otoIstek.length, 2, 'otomatik toplu onarım ikinci hakla + E3 — ' + JSON.stringify(r.istek)); assert.deepEqual([otoIstek[0].bilet, otoIstek[0].butce], [true, 1]);
-    assert.ok(((r.say.toplu_onar || {}).gemini || 0) + ((r.say.toplu_onar || {}).groq || 0) >= 1, 'otomatik toplu onarım sağlayıcıya gitti');
-    assert.ok(hedefli(r.say) >= 3 && hedefli(r.say) <= 4, 'fiziksel hedefli deneme 3–4 (tavan 4): ' + JSON.stringify(r.say));
-    assert.deepEqual(o.e3, { durum: 'butce', kalan: 0 }, 'E3: istemci sayacı sıfırlansa da sunucu tükenmiş bileti çağrısız reddeder');
-    assert.ok(o.yap.some((y) => /Asetat|Slide/.test(y)), 'yerel onarımlar yapıldı: ' + JSON.stringify(o.yap));
-    console.log('        ölçüm E1: üretim ' + JSON.stringify(r.uretim) + ' · hedefli ' + JSON.stringify({ asetat_uret: r.say.asetat_uret, toplu_onar: r.say.toplu_onar || {} }));
+    assert.ok(o.plan.model.length >= 1, 'model işi var (eskiden otomatik toplu onarım adayı; şimdi ertelenir): ' + JSON.stringify(o.plan)); otoBos(o);
+    assert.deepEqual([r.say.asetat_uret && r.say.asetat_uret.gemini, r.say.asetat_uret && r.say.asetat_uret.groq], [1, 1], 'tek asetat (panel): Gemini 503 + Groq');
+    const tek = r.istek.filter((x) => x.action === 'asetat_uret'); assert.equal(tek.length, 1); assert.deepEqual([tek[0].bilet, tek[0].butce], [true, 2]);
+    assert.equal(o.yeni, 1, 'düşen öğe eklendi'); assert.equal(o.ek, 1, 'öğrencinin tek işlemi = 1 hak');
+    assert.equal(r.istek.filter((x) => x.action === 'toplu_onar').length, 2, 'yalnız E3\'ün iki doğrudan isteği (otomatik akış göndermedi): ' + JSON.stringify(r.istek));
+    assert.ok(o.e3.durum && o.e3.durum !== 'butce' && o.e3.durum !== 'bilet', 'kalan 1 hak: ' + JSON.stringify(o.e3)); assert.deepEqual(o.e3b, { durum: 'butce', kalan: 0 }, 'E3: istemci sayacı sıfırlansa da sunucu tükenmiş bileti çağrısız reddeder');
+    assert.equal(hedefli(r.say), 3, 'fiziksel hedefli deneme: tek asetat 2 + E3 1: ' + JSON.stringify(r.say));
+    console.log('        ölçüm E1: üretim ' + JSON.stringify(r.uretim) + ' · otomatik ' + JSON.stringify(o.oto.inv) + ' · hedefli ' + JSON.stringify({ asetat_uret: r.say.asetat_uret, toplu_onar: r.say.toplu_onar || {} }));
   });
-  test('E2 tek asetat Gemini başarılı (1) → otomatik toplu onarım biletle (oto, bütçe 1) gider → toplam 2; E3 ile üçüncü deneme yok', async () => {
-    const r = await kos({ tekGemini: 'ok' }), o = r.o;
-    assert.equal(o.yeni, 1); const oto = r.istek.filter((x) => x.action === 'toplu_onar');
-    assert.ok(oto.length >= 1 && oto[0].oto === 1 && oto[0].bilet && oto[0].butce === 1, 'otomatik toplu onarım biletle ve kalan 1 hakla: ' + JSON.stringify(oto));
-    assert.equal(hedefli(r.say), 2, JSON.stringify(r.say)); assert.deepEqual(o.e3, { durum: 'butce', kalan: 0 });
+  test('E2 RC §5: teslim öncesi istek yok; panelden tek asetat Gemini başarılı (1 deneme, 1 hak); E3 kalan 1 hakla gider, sonraki "butce" → fiziksel toplam 2', async () => {
+    const r = await kos({ tekGemini: 'ok' }), o = r.o; otoBos(o);
+    assert.equal(o.yeni, 1); assert.equal(o.ek, 1); assert.deepEqual([(r.say.asetat_uret || {}).gemini, (r.say.asetat_uret || {}).groq || 0], [1, 0]);
+    assert.ok(o.e3.durum && o.e3.durum !== 'butce', JSON.stringify(o.e3)); assert.deepEqual(o.e3b, { durum: 'butce', kalan: 0 });
+    assert.equal(hedefli(r.say), 2, JSON.stringify(r.say));
     console.log('        ölçüm E2: üretim ' + JSON.stringify(r.uretim) + ' · hedefli ' + JSON.stringify({ asetat_uret: r.say.asetat_uret, toplu_onar: r.say.toplu_onar }));
   });
   /* #95-R4 B01-B uçtan uca: gerçek Edge taDogrula + istemci imTekAsetat. Çok atıflı maddede desteklemeyen [2] düşer; notta izinsiz [777] → sunucu notu düşürür
@@ -249,11 +262,12 @@ else {
     const r = await notB01('Remind them screening is cheap.', m); assert.equal(r.o.tekSl.not, 'Remind them screening is cheap.', 'mutasyon ısırmadı');
     if (BUNDLE) assert.ok(notXml(r.o.pptx).includes('screening is cheap'), 'eski davranış: PPTX notesSlide');
   });
-  test('E-M mutasyon: istemci kapısı kaldırılırsa (otomatik istek biletsiz, kullanıcı yolundan) Codex akışı 2\'yi aşar: "otomatik çağrı bilet taşır" kuralını istemci uygular; sunucu biletsiz isteği kullanıcı tıklamasından ayıramaz (raporda açık)', async () => {
-    const ink = read('js/acadex-ink.js'), k = "      imModel(P, d, null, true).then(function (m) {";
-    assert.equal(ink.split(k).length, 2, 'mutasyon yeri');
-    const r = await kos({ tekGemini: '503' }, ink.replace(k, "      imModel(P, d).then(function (m) {"));
-    assert.ok(hedefli(r.say) > 2, 'mutasyon ısırmadı: ' + JSON.stringify(r.say) + ' ' + JSON.stringify(r.istek));
+  test('E-M mutasyon (RC §5): eski teslim öncesi çağrılar geri gelirse (tek asetat + ertelenmeyen model işi) otomatik akış hedefli istek atar ve hak harcar: E1/E2\'nin "otomatik akışta istek yok" denetimi bunu yakalar', async () => {
+    const ink = read('js/acadex-ink.js'), k1 = 'var tekP = Promise.resolve(null);', k2 = 'var ertele = P.model.slice(); P.model = [];';
+    assert.equal(ink.split(k1).length, 2, 'mutasyon yeri 1'); assert.equal(ink.split(k2).length, 2, 'mutasyon yeri 2');
+    const r = await kos({ tekGemini: '503' }, ink.replace(k1, 'var tekP = dz0 ? imTekAsetat(d, dz0) : Promise.resolve(null);').replace(k2, 'var ertele = [];'));
+    assert.ok(r.o.oto.inv.some((a) => a === 'asetat_uret' || a === 'toplu_onar') && r.o.oto.ek > 0, 'mutasyon ısırmadı: ' + JSON.stringify(r.o.oto));
+    assert.throws(() => otoBos(r.o), 'E1 denetimi eski davranışı yakalar');
   });
 }
 summary();

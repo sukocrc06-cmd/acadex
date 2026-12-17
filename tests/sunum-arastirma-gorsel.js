@@ -70,7 +70,7 @@ test('ARAŞTIRMA: modele kaynağın başı değil, konuyla örtüşen paragrafla
   assert.ok(!sr.includes('s.text.slice(0, 900)'), 'eski "ilk 900 karakter" kesimi duruyor');
   // Yedek model yarı bütçeyle denenir: aynı isteği yinelemek token sınırını aşmaz.
   /* #74-R2 (R2-07): #72/#73'ten beri blok sabit 9000 değil, token bütçesiyle (`tokB`) kesilir; yedek yine en çok 9000 harf */
-  assert.match(sr, /"openai\/gpt-oss-20b", sysG?, bas \+ srcBlock\(Math\.min\(blok, 9000\), tokB\)/      /* #88-T: Groq istemi sysG (sığmazsa kısa istem) */, 'yedek deneme aynı büyük istekle gidiyor');
+  assert.match(sr, /"openai\/gpt-oss-20b"\)?, sysG?, bas \+ srcBlock\(Math\.min\(blok, 9000\), tokB\)/      /* #88-T: Groq istemi sysG (sığmazsa kısa istem) */, 'yedek deneme aynı büyük istekle gidiyor');
 });
 
 test('YAZAR: dolu not, gerçek giriş ve sonuç, asetat başına görsel ipucu', () => {
@@ -289,13 +289,15 @@ test('TOKEN BÜTÇESİ: anlam denetimi ve büyük model sınıra takılmaz (14.1
   assert.match(sr, /blok = nb; tokB = yeni\.tok; gqSay\+\+; (?:cagri\.groq\+\+; )?g = await groq\(gKey!?, "openai\/gpt-oss-120b", sysG?, bas \+ srcBlock\(blok, tokB\)/, '413\'te büyük model küçük blokla yeniden denenmiyor');
   assert.match(sr, /let payload = (?:genisBaglam \? pack\(40000, 1600\) : )?pack\(10000\);/, 'denetim yükü karakter bütçesiyle kesilmiyor');      /* #85: Gemini yolunda geniş bütçe, Groq yolunda 10000 aynı */
   assert.match(sr, /payload = pack\(4500\);/, 'yedek model yarım yükle denenmiyor');
-  assert.match(sr, /const pack = \(limit: number, kes = 420\) =>[^\n]*source: c\.ctx\.slice\(0, kes\)/, 'iddia başına kaynak parçası kısaltılmıyor (#85: Groq yolunda 420, Gemini yolunda 1600)');
+  /* PIPELINE CLOSURE §1: iddia nesnesi packIt'te kurulur (aile dağıtımı pack içinde); kesim kuralı aynı */
+  assert.match(sr, /const pack = \(limit: number, kes = 420\) =>[^\n]*packIt\(c, kes\)/, 'iddia başına kaynak parçası kısaltılmıyor (#85: Groq yolunda 420, Gemini yolunda 1600)');
+  assert.match(sr, /const packIt = \(c: any, kes: number\) => \{ const it: any = \{ k: c\.k, claim: c\.text, source: c\.ctx\.slice\(0, kes\) \}/, 'iddia başına kaynak parçası kısaltılmıyor');
   // Öncelik sırası gerçek kodla: sayı kutusu ve grafik, sayısız maddeden önce gider.
   const ts = require('typescript');
   const a = sr.indexOf('const rank = '), b = sr.indexOf('let payload = ', a);      /* #85: payload satırı Gemini/Groq seçimiyle başlar */
   const numTokens = (t) => t.match(/\d+/g) || [];
   const claims = [{ k: '0.b0', text: 'sayısız uzun bir madde', ctx: 'x'.repeat(900) }, { k: '0.n1', text: 'not 5', ctx: 'y' }, { k: '1.s0', text: '%85', ctx: 'z' }, { k: '2.c0', text: 'g: 3', ctx: 'w' }, { k: '0.b1', text: 'madde 7', ctx: 'q' }];
-  const pack = new Function('claims', 'numTokens', 'genisBaglam', ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return pack;')(claims, numTokens, false);      /* MASTER V3 F2-D05: genisBaglam dilimin dışında tanımlı; Groq yolu (false) */
+  const pack = new Function('claims', 'numTokens', 'genisBaglam', 'meaning', ts.transpileModule(sr.slice(a, b), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText + ';return pack;')(claims, numTokens, false, {});      /* PIPELINE CLOSURE §1: pack kesilince meaning.dagitim yazar (dilimin dışında tanımlı) */      /* MASTER V3 F2-D05: genisBaglam dilimin dışında tanımlı; Groq yolu (false) */
   assert.deepEqual(pack(10000).map((x) => x.k), ['1.s0', '2.c0', '0.b1', '0.b0', '0.n1']);      /* #96-P0: görünür içerik (sayısız madde dahil) not cümlesinden önce */
   assert.deepEqual(pack(200).map((x) => x.k), ['1.s0', '2.c0', '0.b1'], 'bütçe dolunca en önemsiz iddia dışarıda kalmalı');      /* #96-P0: sığmayan sayısız maddeden sonra gelen not cümlesi de dışarıda (not, maddenin önüne geçmez) */
   assert.ok(pack(10000)[3].source.length === 420, 'kaynak parçası 420 karaktere inmiyor');

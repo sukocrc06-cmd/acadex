@@ -157,7 +157,7 @@ test('F11 gerçek Financial ve Güneş: hesap tablosu kurulurken modelin özgün
     assert.ok(n > 0, ad + ': en az bir hesap asetatında model tablosu vardı'); }
 });
 test('F12 B+ kaynak taşıyan sunucu kuralları kaynakta duruyor: reddedilen maddenin aynı ifadesi notta kalmaz; genişletmenin eklediği cümle dayanak ister; zaman kuralı istemde', () => {
-  assert.match(SRV_K, /if \(c\.k\.includes\("\.b"\) && r\.v !== "ok" && typeof genisBaglam !== "undefined" && genisBaglam && Array\.isArray\(s\._ns\)\) s\._ns\.forEach\(\(nc: string, ni: number\) => \{ if \(nc && iddiaAyni\(c\.text, nc\)\)/);
+  assert.match(SRV_K, /if \(c\.k\.includes\("\.b"\) && r\.v !== "ok" && !\(c as any\)\.kipOk && typeof genisBaglam !== "undefined" && genisBaglam && Array\.isArray\(s\._ns\)\) s\._ns\.forEach\(\(nc: string, ni: number\) => \{ if \(nc && iddiaAyni\(c\.text, nc\)\)/);
   assert.match(SRV_K, /ntK = ntC\.filter\(\(c: string\) => !B96\.TANIK_C\.test\(c\.trim\(\)\) && \(eskiNot\.includes\(c\.trim\(\)\) \|\| dayanak\(c\)\)\)/);
   assert.match(SRV_K, /TIME: an event the excerpts report as already happened, restated as expected or forecast \(or the reverse\), is "mislabel"/);
   assert.match(SRV_K, /hvEtMi\(t\) \|\| hvUyg\(s, t\) \|\| \(hvIdx\.size > 0/, 'etiket muafiyeti yalnız etiketin KENDİSİ (#96-K3: ve uygulamanın yazdığı köken cümlesinin birebir metni); formül/girdi/hesap ayrı koşullarda');

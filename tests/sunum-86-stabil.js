@@ -106,7 +106,7 @@ test('A6 kanıt/onarım/sohbet Groq gövdesi Gemini motorunda önce Gemini (moto
   assert.match(SRV_K, /if \(\(r\.durum === "sunucu" \|\| r\.durum === "zaman"\) && !gHataSay\) \{ gmHata\+\+; gHataSay = true; \}/);
   assert.match(SRV_K, /const motorModu = [^\n]*=== "hibrit" \? "hibrit" : "gemini"/);
   assert.match(SRV_K, /if \(r\.durum === "sunucu" \|\| r\.durum === "zaman" \|\| r\.durum === "kota"\) dus = 1;/, 'motorFetch: işlem içinde bir Gemini düşüşünden sonra Gemini yeniden beklenmez');
-  assert.ok(['gf', 'gn'].every((v) => SRV_K.includes('if (!' + v + '.ok && gk && motorModu((k) => Deno.env.get(k)) === "hibrit") ' + v + ' = await groq(gk, "openai/gpt-oss-20b"')), 'Gemini motorunda Groq 20b ikinci yedeği yok');
+  assert.ok([['gf', 'bos_asetat'], ['gn', 'not_yaz']].every(([v, g]) => SRV_K.includes('if (!' + v + '.ok && gk && motorModu((k) => Deno.env.get(k)) === "hibrit") ' + v + ' = await groq(gk, gqYetki("' + g + '", "openai/gpt-oss-20b")')), 'Gemini motorunda Groq 20b ikinci yedeği yok');      /* FINAL AF-06: ikinci yedek yalnız hibrit motorda ve gqYetki ile 120B */
 });
 test('A7 istem: kaynak eksikliği yalnız kritik asetatın notunda (madde değil); başlık/açılış/rol kuralları tek yerde; koç sabit fakülte varsaymaz', () => {
   const i = SRV_K.indexOf('const sys = `You build a factual presentation'), sys = SRV_K.slice(i, SRV_K.indexOf('Return ONLY JSON: {"title"', i));

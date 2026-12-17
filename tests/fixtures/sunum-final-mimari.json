@@ -1,0 +1,4512 @@
+{
+ "kaynak": "MIB-02 Grup C (16.12.2026) kayıtlı gerçek yanıtlar: plan (req) ve yazım (asetat) yanıtları, canlı ilk destenin kaynak parçaları ve canlı yol.dusen. Model kalitesini değil, aynı girdiyle eski/yeni kod davranışını sınar.",
+ "konu": {
+  "tarih": {
+   "topic": "Osmanlı'da matbaanın yayılışı: İbrahim Müteferrika'dan Tanzimat'a (1727–1860)",
+   "not": "Önemli gelişmeleri kronolojik bir zaman çizelgesiyle göster. Müteferrika matbaasında basılan ilk kitapları bir tabloda listele. Dönemin baskı örneklerini ve matbaa binalarını görsellerle anlat. Yayılışın önündeki engelleri ayrı bir başlıkta açıkla.",
+   "dil": "tr",
+   "n": 10,
+   "req": [
+    {
+     "name": "Önemli gelişmeleri kronolojik bir zaman çizelgesiyle göster.",
+     "quote": "Önemli gelişmeleri kronolojik bir zaman çizelgesiyle göster.",
+     "dims": [],
+     "out": []
+    },
+    {
+     "name": "Müteferrika matbaasında basılan ilk kitapları bir tabloda listele.",
+     "quote": "Müteferrika matbaasında basılan ilk kitapları bir tabloda listele.",
+     "dims": [],
+     "out": [
+      "table"
+     ]
+    },
+    {
+     "name": "Dönemin baskı örneklerini ve matbaa binalarını görsellerle anlat.",
+     "quote": "Dönemin baskı örneklerini ve matbaa binalarını görsellerle anlat.",
+     "dims": [],
+     "out": []
+    },
+    {
+     "name": "Yayılışın önündeki engelleri ayrı bir başlıkta açıkla.",
+     "quote": "Yayılışın önündeki engelleri ayrı bir başlıkta açıkla.",
+     "dims": [],
+     "out": []
+    }
+   ],
+   "slides": [
+    {
+     "title": "Matbaanın Yayılış Zaman Çizelgesi",
+     "kind": "time",
+     "bullets": [
+      "1727 – III. Ahmed’in fermanıyla, Müteferrika matbaası kuruldu (kaynak 7)",
+      "1795 – İstanbul Fransız Elçiliği Bulletin Des Nouvelles yayınladı (kaynak 1)",
+      "1796 – Gazete Française de Constantinople yayımlandı (kaynak 1)",
+      "1797 – Mercure Oriental yayımlandı (kaynak 1)",
+      "1831 – İlk resmi gazete Takvim‑i Vakayi çıktı (kaynak 1)",
+      "1860 – Tanzimat dönemi içinde matbaa sayısı artmaya başladı, ancak kaynakta kesin veri yok; bu dönem sonu olarak işaretlenir"
+     ],
+     "notes": "Bu çizelge, matbaanın kuruluşundan Tanzimat öncesine kadar önemli basın gelişmelerini gösterir. 1860’a kadar veri sınırlı olduğundan son giriş “veri yok” olarak eklenmiştir.",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "title": "İbrahim Müteferrika’nın İlk Basılan Kitapları",
+     "kind": "table",
+     "table": {
+      "headers": [
+       "Kitap",
+       "Yıl",
+       "Cilt Sayısı"
+      ],
+      "rows": [
+       [
+        "Kitab‑ı Lügat‑ı Vankulu (Sihah El‑Cevheri)",
+        "1729",
+        "2"
+       ],
+       [
+        "Kitab‑ı Lisan el‑Acem el‑Müsemma bi‑Ferheng‑i Şuuri",
+        "1742",
+        "2"
+       ]
+      ]
+     },
+     "notes": "Müteferrika’nın matbaasında basılan iki önemli eser, sözlük ve dil çalışmasıdır. Kaynak 3 ve 4’te belirtilen yıllar ve cilt sayılarıdır.",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Dönemin Baskı Örnekleri",
+     "kind": "list",
+     "bullets": [
+      "Vankulu Lügati (1729) – Arapça‑Türkçe sözlük, 500‑1200 nüsha (kaynak 4)",
+      "Cihannüma (Katip Çelebi) – coğrafya kitabı, sınırlı tiraj (kaynak 2)",
+      "Tarih‑i Timur – tarih eseri, 500‑1000 nüsha (kaynak 4)"
+     ],
+     "notes": "Bu örnekler, matbaanın tarih, coğrafya ve dil alanlarında ilk eserlerini gösterir. Tirajlar sınırlıydı.",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "title": "Matbaa Binaları ve Görseller",
+     "kind": "list",
+     "bullets": [
+      "İstanbul, İbrahim Müteferrika Matbaası – 1727’de kurulan ilk Türk matbaası (kaynak 7)",
+      "İstanbul, Fransız Elçiliği binası – 1795‑1797 arası gazete yayınları için kullanılan mekan (kaynak 1)"
+     ],
+     "notes": "Görseller, ilgili binaların mimari özelliklerini ve konumlarını vurgular. Kaynaklarda belirtilen yerler kullanıldı.",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "title": "Yayılışın Önündeki Engeller",
+     "kind": "list",
+     "bullets": [
+      "Hattatların ve el yazması esnafının tepkisi – 90.000 hattat (kaynak 3)",
+      "Şeyhülislam fetvası ve dini otoritelerin sınırlamaları – din dışı kitaplar yasak (kaynak 4)",
+      "Tirajların düşük olması, birkaç yüz nüsha (kaynak 2)"
+     ],
+     "notes": "Bu faktörler, matbaanın geniş kitlelere ulaşmasını zorlaştırdı. Kaynaklar, hem toplumsal hem de resmi engelleri işaret ediyor.",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Özet ve Değerlendirme",
+     "kind": "list",
+     "bullets": [
+      "1727’de kurulan matbaa, 19. yüzyıl ortalarına kadar sınırlı yayımlara sahipti",
+      "İlk eserler bilim, tarih ve dil alanlarında odaklandı",
+      "Hattatların direnişi ve fetvalar yayılışı yavaşlattı",
+      "Tanzimat öncesi dönemde matbaa sayısı ve çeşitliliği artmaya başladı"
+     ],
+     "notes": "Matbaanın yayılışı, teknik, toplumsal ve dini engellerle şekillendi; Tanzimat dönemiyle birlikte ivme kazandı.",
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    }
+   ],
+   "srcs": [
+    {
+     "id": 1,
+     "title": "Tanzimat Dönemi (1831-1876) Osmanlı Basını ve Vakayii Mısriyye",
+     "text": "2009). Ayrıca Yahudiler tarafından 1510’da Selanik’te, 1554’te Edirne’de, 1605’te Şam’da ve 1646’da İzmir’de çeşitli matbaaların kurulduğu da bilinmektedir(Özkaya Duman, 2013: 1034). İlk Türk matbaası İbrahim Müteferrika ve Said Efendi tarafından 1727 yılında kurulmuştur. İbrahim gazeteler ortaya çıkmış, Osmanlı Devleti’nde ilk gazeteler matbaada olduğu gibi yabancılar tarafından çıkarılmıştır. İstanbul’daki Fransız Elçiliği 1795’te Bulletin Des Nouvelles (Haber Bülteni), 1796’da Gazete Française de Constantinople (İstanbul Fransız Gazetesi) ve 1797’de Mercure Oriental (Doğu gazeteler matbaada olduğu gibi yabancılar tarafından çıkarılmıştır. İstanbul’daki Fransız Elçiliği 1795’te Bulletin Des Nouvelles (Haber Bülteni), 1796’da Gazete Française de Constantinople (İstanbul Fransız Gazetesi) ve 1797’de Mercure Oriental (Doğu Merkür’ü) gazetelerini Fransız kolonisi ve Fransız Elçiliği 1795’te Bulletin Des Nouvelles (Haber Bülteni), 1796’da Gazete Française de Constantinople (İstanbul Fransız Gazetesi) ve 1797’de Mercure Oriental (Doğu Merkür’ü) gazetelerini Fransız kolonisi ve Fransızca bilenlere dağıtılması amacıyla yayınlamıştır. Osmanlı Devleti’nin Fransız kolonisi ve Fransızca bilenlere dağıtılması amacıyla yayınlamıştır. Osmanlı Devleti’nin ilk resmi gazetesi 1831 yılında yayınlanan Takvim-i Vakayi olsa da, 1828 yılında Osmanlı topraklarında Kavalalı Mehmet Ali Paşa’nın girişimleriyle çıkarılan Vakayii Mısriyye gazetesi Türkçe-Arapça 3 / Güz 2019 Kastamonu Üniversitesi İletişim Fakültesi Süreli Elektronik Dergi Copyright - 2019 Bütün Hakları Saklıdır E-ISSN: 2667-727X\n\n# Tanzimat Dönemi (1831-1876) Osmanlı Basını ve Vakayii Mısriyye\n\n**Tanzimat Period (1831-1876) Ottoman Press and Vakayii Mısriyye**\n\n*Salim Alan, Yüksek"
+    },
+    {
+     "id": 2,
+     "title": "Osmanlı’da Matbaanın Gecikmesi Gerçeği ve Tartışmalar",
+     "text": "Paşa’nın desteğini aldı ve şeyhülislam Abdullah Efendi’nin fetvası ile padişah III. Ahmed’in iradesini elde etti.\n\nİlk basılan eser 1729’da *Vankulu Lügati* oldu (Cevherî’nin *es-Sıhh* adlı Arapça sözlüğünün Türkçe çevirisi). Ardından tarih, coğrafya, askerî bilgi ve dil ile ilgili eserler oldu (Cevherî’nin *es-Sıhh* adlı Arapça sözlüğünün Türkçe çevirisi). Ardından tarih, coğrafya, askerî bilgi ve dil ile ilgili eserler çıktı. Ktip Çelebi’nin *Cihannüm*‘sı da bunlar arasındadır. Müteferrika’nın basım programı, bilim ve ansiklopedik içerikli eserlere ağırlık vermiştir.\n\n## Hat sanatı 11 Temmuz 20269 dk okuma\n\nOsmanlı'da matbaa neden 1727'de kuruldu? İbrahim Müteferrika'nın girişimi, hattatların rolü, fetva meselesi ve gecikmeyi açıklayan farklı tarihçi görüşleri.\n\n**Bu yazıda öğrenecekleriniz**\n\n* Matbaanın Osmanlı'ya ilk girişi\n* daha ucuz ve hatasız çoğaltılması, bilgilerin yayılması ve devletin güç kazanması. Sadrazam Nevşehirli Damad İbrahim Paşa’nın desteğini aldı ve şeyhülislam Abdullah Efendi’nin fetvası ile padişah III. Ahmed’in iradesini elde etti.\n\nİlk basılan eser 1729’da *Vankulu Lügati* oldu (Cevherî’nin basılı kitabın yazma kitaba kıyasla daha güvenilir ve standart bir metin sunması amacını taşıyordu. Yine de baskı sayıları sınırlıydı; tirajlar birkaç yüz nüshayı geçmedi ve bu sayı büyük bir okur kitlesine ulaşmaya yetmedi.\n\n## Sonraki gelişmeler\n\nMüteferrika matbaası 1742 civarında basımı okur kitlesine ulaşmaya yetmedi.\n\n## Sonraki gelişmeler\n\nMüteferrika matbaası 1742 civarında basımı durdurdu ve ardından ciddi bir kesinti yaşandı. 19. yüzyılda Bulak Matbaası (Mısır, 1820’lerde), Takvimhane-i mire ve diğer devlet matbaaları ile özel girişimler gelişti. Bu dönem, Osmanlı’da basın"
+    },
+    {
+     "id": 3,
+     "title": "İbrahim Müteferrika Kimdir? İlk Türk Matbaası Ne Zaman Açıldı?",
+     "text": "matbaasında ömrü boyunca toplam 17 ayrı kitap basmıştır. İbrahim Müteferrika tarafından basılan kitaplar;\n\n- Kitab-ı Lügat-ı Vankulu (Sihah El-Cevheri), 2 cilt halinde, 1729\n- Tuhfet-ül Kibar fi Esfar el-Bihar, 1729\n- Tarih-i Seyyah, 1729\n- Tarih-i Hind-i Garbi, 1730\n- Tarih-i Timur Gürgan, 1730 Mıknatısiye, 1732\n- Cihan-nüma, 1732\n- Takvim el-Tevarih, 1733\n- Kitab-ı Tarih-i Naima, 2 cilt halinde, 1734\n- Tarih-i Raşid, 3 cilt halinde, 1735\n- Tarih-i Çelebizade, 1741\n- Ahval-i Gazavat der Diyar-ı Bosna, 1741\n- Kitab-ı Lisan el-Acem el Müsemma bi-Ferheng-i Şuuri, 2 cilt halinde, 1742 kitapların sayfa tasarımlarını ve iç resimlerini hep kendisi yaptı.\n\n## Osmanlı Devleti’nde Matbaa Tarihi\n\nKont Marsigli, 1727 yılında İstanbul’da 90.000 hattatın bulunduğunu söylemektedir. Bunlara bağlı olarak sahaflar, kalemciler, mücellitler, divitçiler ve benzeri esnaflar resmi matbaanın sonra çıkarmış olduğu kitapların sayfa tasarımlarını ve iç resimlerini hep kendisi yaptı.\n\n## Osmanlı Devleti’nde Matbaa Tarihi\n\nKont Marsigli, 1727 yılında İstanbul’da 90.000 hattatın bulunduğunu söylemektedir. Bunlara bağlı olarak sahaflar, kalemciler, mücellitler, divitçiler ve benzeri için çalışmalara başladılar. Sadrazam Nevşehirli Damat İbrahim Paşa onların düşüncelerini destekledi. Matbaanın açılmasına ancak dini olmayan eserler basmak şartı ile izin verildi ve Şeyhülislâm Abdullah Efendi’den dinle ilgili olmayan eserlerin basılabileceği yönünde bir fetva, III. Ahmet’ten # İbrahim Müteferrika Kimdir? İlk Türk Matbaası Ne Zaman Açıldı?\n## Osmanlı Devleti’nde Matbaa Tarihi\nKont Marsigli, 1727 yılında İstanbul’da 90.000 hattatın bulunduğunu söylemektedir. Bunlara bağlı olarak sahaflar, kalemciler, mücellitler, divitçiler ve benzeri esnaflar resmi matbaanın gecikmesinde"
+    },
+    {
+     "id": 4,
+     "title": "İlk Matbaa: Dünyada ve Osmanlı'da Baskı Tarihi",
+     "text": "Üsküdar’a taşınarak Üsküdar Matbaası adıyla faaliyetine devam etmiştir.\n\n### Basılan İlk Eserler\n\nOsmanlı’da basılan ilk kitap olan 1729 tarihli Vankulu Lügatı bir Arapça-Türkçe sözlüktür. İbrahim Müteferrika’nın matbaasında 1729 ile 1743 tarihleri arasında 17 eser basılmıştır. Bu eserler arasında etkileşimin daha fazla olmasına yardımcı olmuştur.\n\n## Osmanlı’da İlk Matbaa\n\nOsmanlı İmparatorluğu’na matbaanın gelişi, Avrupa’da gelişmelerden 2 ile 2,5 yüzyıl sonra olmuştur. İlk İstanbul’a göç eden Yahudiler, ardından da Ermeni ve Rum topluluklar Osmanlı’da ilk matbaa çalışmalarını sözlüktür. İbrahim Müteferrika’nın matbaasında 1729 ile 1743 tarihleri arasında 17 eser basılmıştır. Bu eserler arasında Katip Çelebi’nin Cihannüma kitabı, Tarih-i Timur, Takvimü-t-Tevarih gibi tarih ve coğrafya kitapları yer alır. Baskılar genellikle 500-1000 adet arasında yapılmış, bazıları 1743 tarihleri arasında 17 eser basılmıştır. Bu eserler arasında Katip Çelebi’nin Cihannüma kitabı, Tarih-i Timur, Takvimü-t-Tevarih gibi tarih ve coğrafya kitapları yer alır. Baskılar genellikle 500-1000 adet arasında yapılmış, bazıları 1200 adede ulaşmıştır. Matbaanın faaliyetleri, Müteferrika’n matbaalar kurulmuştur. Bu matbaa kurma süreci bilginin daha hızlı yayılmasına, okuma yazma oranının artmasına, kültürel etkileşimin daha fazla olmasına yardımcı olmuştur.\n\n## Osmanlı’da İlk Matbaa\n\nOsmanlı İmparatorluğu’na matbaanın gelişi, Avrupa’da gelişmelerden 2 ile 2,5 yüzyıl sonra diğer dini metinlerin yanlış basım ihtimali ulema tarafından sakıncalı bulunmuştur. Müslüman topluluklar arasında Arap harfli baskı izni ise ancak 1727 yılında verilmiştir. Bu gecikmenin en önemli nedeni hat sanatı ile yazma eser geleneğinin çok güçlü olmasıdır.\n\nMatbaanın Osmanlı’ya resmi girişi,"
+    },
+    {
+     "id": 7,
+     "title": "Osmanlı’da Matbaa (1727): İbrahim Müteferrika ve İlk Kitap",
+     "text": "hızla yayılmasını sağlamıştır. Osmanlı Devleti de 15. yüzyılda matbaa ile tanışmıştır.\n\n## Kısaca\n\n**Osmanlı’da Müslümanlara ait ilk matbaa, 1727’de** Lale Devri’nde İbrahim Müteferrika ve Said Efendi tarafından kuruldu. Şeyhülislam fetvası ve III. Ahmed’in fermanıyla açılan matbaada ilk öldü; matbaa uzun süre durakladı. |\n| 1784 | I. Abdülhamid döneminde matbaa yeniden faaliyete geçti. |\n| 1831 | II. Mahmud döneminde ilk resmî gazete Takvim-i Vekayi basıldı. |\n\n## Matbaanın Osmanlı Devletine Gelişi\n\nİbrahim Müteferrika, **Osmanlı’ya matbaayı getiren kimdir** sorusunun |\n| 1727 | III. Ahmed’in fermanıyla, din kitapları basılmaması şartıyla Müteferrika matbaası açıldı. |\n| 31 Ocak 1729 | İlk kitap Vankulu Lügati yayımlandı. |\n| 1730 | Patrona Halil İsyanı: III. Ahmed tahttan indirildi, Damat İbrahim Paşa öldürüldü; matbaaya dokunulmadı. |\n| 1729-1741 | Müteferrika basıldı. |\n| 1745 | İbrahim Müteferrika öldü; matbaa uzun süre durakladı. |\n| 1784 | I. Abdülhamid döneminde matbaa yeniden faaliyete geçti. |\n| 1831 | II. Mahmud döneminde ilk resmî gazete Takvim-i Vekayi basıldı. |\n\n## Matbaanın Osmanlı Devletine Gelişi\n\nİbrahim Müteferrika, **Osmanlı’ya | 1729-1741 | Müteferrika matbaasında 17 kitap basıldı. |\n| 1745 | İbrahim Müteferrika öldü; matbaa uzun süre durakladı. |\n| 1784 | I. Abdülhamid döneminde matbaa yeniden faaliyete geçti. |\n| 1831 | II. Mahmud döneminde ilk resmî gazete Takvim-i Vekayi basıldı. |\n\n## Matbaanın Osmanlı Devletine Osmanlı Devleti de 15. yüzyılda matbaa ile tanışmıştır.\n\n## Kısaca\n\n**Osmanlı’da Müslümanlara ait ilk matbaa, 1727’de** Lale Devri’nde İbrahim Müteferrika ve Said Efendi tarafından kuruldu. Şeyhülislam fetvası ve III. Ahmed’in fermanıyla açılan matbaada ilk kitap olan Vankulu Lügati 31"
+    }
+   ],
+   "canliDusen": [
+    {
+     "t": "Dönemin baskı örnekleri",
+     "gerek": 1,
+     "neden": "dogrulanmadi"
+    },
+    {
+     "t": "Yayılışın önündeki engelleri ayrı bir",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Önemli gelişmeleri kronolojik bir zaman çizelgesiyle göster",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Müteferrika matbaasında basılan ilk kitapları",
+     "gerek": 1,
+     "neden": "bos"
+    }
+   ],
+   "ilkSlides": [
+    {
+     "id": "mxps7ugre46f",
+     "lay": "cover",
+     "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Osmanlı’da Matbaanın Yayılışı: 1727–1860”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Matbaanın Yayılış Zaman Çizelgesi, İbrahim Müteferrika’nın İlk Basılan Kitapları, Dönemin Baskı Örnekleri, Matbaa Binaları ve Görseller. Sorular için sona zaman ayırdığını belirt.",
+     "els": [
+      {
+       "id": "mxps7ugrchxl",
+       "type": "h",
+       "x": 80,
+       "text": "Osmanlı’da Matbaanın Yayılışı: 1727–1860"
+      },
+      {
+       "id": "mxps7ugrckl7",
+       "type": "t",
+       "x": 80,
+       "text": "Aralık 2026"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhwh9az",
+     "lay": "list",
+     "notes": "Akışı tek nefeste anlat: Matbaanın Yayılış Zaman Çizelgesi, İbrahim Müteferrika’nın İlk Basılan Kitapları, Dönemin Baskı Örnekleri, Matbaa Binaları ve Görseller ve devamı. Her bölümün hangi soruyu yanıtladığını birer cümleyle söyle; burada ayrıntıya girme. Sunumun yaklaşık ne kadar süreceğini de belirt.",
+     "els": [
+      {
+       "id": "mxps7uhw5bev",
+       "type": "h",
+       "x": 70,
+       "text": "Gündem"
+      },
+      {
+       "id": "mxps7uhw6aka",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxps7uhwp1at",
+       "type": "t",
+       "x": 144,
+       "text": "Matbaanın Yayılış Zaman Çizelgesi"
+      },
+      {
+       "id": "mxps7uhwryus",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxps7uhwa2kw",
+       "type": "t",
+       "x": 144,
+       "text": "İbrahim Müteferrika’nın İlk Basılan Kitapları"
+      },
+      {
+       "id": "mxps7uhw7xuw",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxps7uhwxowa",
+       "type": "t",
+       "x": 144,
+       "text": "Dönemin Baskı Örnekleri"
+      },
+      {
+       "id": "mxps7uhwrkp1",
+       "type": "h",
+       "x": 495,
+       "text": "04"
+      },
+      {
+       "id": "mxps7uhwadki",
+       "type": "t",
+       "x": 569,
+       "text": "Matbaa Binaları ve Görseller"
+      },
+      {
+       "id": "mxps7uhwup35",
+       "type": "h",
+       "x": 495,
+       "text": "05"
+      },
+      {
+       "id": "mxps7uhw4ocu",
+       "type": "t",
+       "x": 569,
+       "text": "Yayılışın Önündeki Engeller"
+      },
+      {
+       "id": "mxps7uhwpzm8",
+       "type": "h",
+       "x": 495,
+       "text": "06"
+      },
+      {
+       "id": "mxps7uhwwixs",
+       "type": "t",
+       "x": 569,
+       "text": "Özet ve Değerlendirme"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uh21k4y",
+     "lay": "time",
+     "notes": "Bu çizelge, matbaanın kuruluşundan Tanzimat öncesine kadar önemli basın gelişmelerini gösterir. 1860’a kadar veri sınırlı olduğundan son giriş “veri yok” olarak eklenmiştir.",
+     "plan": {
+      "id": "p1",
+      "istenen": "time",
+      "tur": "time"
+     },
+     "els": [
+      {
+       "id": "mxps7uh2461f",
+       "type": "h",
+       "x": 70,
+       "text": "Matbaanın Yayılış Zaman Çizelgesi"
+      },
+      {
+       "id": "mxps7uh2epax",
+       "type": "t",
+       "x": 140,
+       "text": "1727"
+      },
+      {
+       "id": "mxps7uh2zggj",
+       "type": "t",
+       "x": 340,
+       "text": "III. Ahmed’in fermanıyla, Müteferrika matbaası kuruldu"
+      },
+      {
+       "id": "mxps7uh220zm",
+       "type": "t",
+       "x": 140,
+       "text": "1795"
+      },
+      {
+       "id": "mxps7uh2sq57",
+       "type": "t",
+       "x": 340,
+       "text": "İstanbul Fransız Elçiliği Bulletin Des Nouvelles yayınladı"
+      },
+      {
+       "id": "mxps7uh2pfp3",
+       "type": "t",
+       "x": 140,
+       "text": "1796"
+      },
+      {
+       "id": "mxps7uh201eo",
+       "type": "t",
+       "x": 340,
+       "text": "Gazete Française de Constantinople yayımlandı"
+      },
+      {
+       "id": "mxps7uh279gw",
+       "type": "t",
+       "x": 140,
+       "text": "1797"
+      },
+      {
+       "id": "mxps7uh2uars",
+       "type": "t",
+       "x": 340,
+       "text": "Mercure Oriental yayımlandı"
+      },
+      {
+       "id": "mxps7uh2m17y",
+       "type": "t",
+       "x": 140,
+       "text": "1831"
+      },
+      {
+       "id": "mxps7uh2s2v0",
+       "type": "t",
+       "x": 340,
+       "text": "İlk resmi gazete Takvim-i Vakayi çıktı",
+       "warn": [
+        "İlk resmi gazete Takvim-i Vakayi çıktı"
+       ]
+      },
+      {
+       "id": "mxps7uh215wf",
+       "type": "t",
+       "x": 140,
+       "text": "1860"
+      },
+      {
+       "id": "mxps7uh2mcmj",
+       "type": "t",
+       "x": 340,
+       "text": "Tanzimat dönemi içinde matbaa sayısı artmaya başladı, ancak kaynakta kesin veri yok; bu dönem sonu olarak işaretlenir [1, 5]",
+       "warn": [
+        "Tanzimat dönemi içinde matbaa sayısı artmaya başladı, ancak kaynakta kesin veri yok; bu dönem sonu olarak işaretlenir [1, 5]"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxps7uh4tec8",
+     "lay": "table",
+     "notes": "Müteferrika’nın matbaasında basılan iki önemli eser, sözlük ve dil çalışmasıdır. Kaynakta belirtilen yıllar ve cilt sayılarıdır.",
+     "plan": {
+      "id": "p2",
+      "istenen": "table",
+      "tur": "table"
+     },
+     "els": [
+      {
+       "id": "mxps7uh4u3cs",
+       "type": "h",
+       "x": 70,
+       "text": "İbrahim Müteferrika’nın İlk Basılan Kitapları"
+      },
+      {
+       "id": "mxps7uh4owdm",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Kitap",
+         "Yıl",
+         "Cilt Sayısı"
+        ],
+        "rows": [
+         [
+          "Kitab‑ı Lügat‑ı Vankulu (Sihah El‑Cevheri)",
+          "1729",
+          "2"
+         ],
+         [
+          "Kitab‑ı Lisan el‑Acem el‑Müsemma bi‑Ferheng‑i Şuuri",
+          "1742",
+          "2"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "mxps7uh40pz2",
+       "type": "t",
+       "x": 70,
+       "text": "Kaynak: [3, 4]"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhkqkcv",
+     "lay": "list",
+     "notes": "Bu örnekler, matbaanın tarih, coğrafya ve dil alanlarında ilk eserlerini gösterir. Tirajlar sınırlıydı.",
+     "plan": {
+      "id": "p3",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxps7uhk8udc",
+       "type": "h",
+       "x": 70,
+       "text": "Dönemin Baskı Örnekleri"
+      },
+      {
+       "id": "mxps7uhkxfb4",
+       "type": "t",
+       "x": 150,
+       "text": "Vankulu Lügati (1729) – Arapça sözlük, 500-1200 nüsha"
+      },
+      {
+       "id": "mxps7uhkupvx",
+       "type": "t",
+       "x": 150,
+       "text": "Cihannüma (Katip Çelebi) – coğrafya kitabı, sınırlı tiraj"
+      },
+      {
+       "id": "mxps7uhkezni",
+       "type": "t",
+       "x": 150,
+       "text": "Tarih-i Timur – tarih eseri, 500-1000 nüsha [2, 4]"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhmfpsc",
+     "lay": "list",
+     "notes": "Görseller, ilgili binaların mimari özelliklerini ve konumlarını vurgular. Kaynaklarda belirtilen yerler kullanıldı.",
+     "plan": {
+      "id": "p4",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxps7uhm4gyh",
+       "type": "h",
+       "x": 70,
+       "text": "Matbaa Binaları ve Görseller"
+      },
+      {
+       "id": "mxps7uhmshcj",
+       "type": "t",
+       "x": 128,
+       "text": "İstanbul, İbrahim Müteferrika Matbaası – 1727’de kurulan ilk Türk matbaası"
+      },
+      {
+       "id": "mxps7uhmwb7d",
+       "type": "t",
+       "x": 70,
+       "text": "İstanbul, Fransız Elçiliği binası – 1795-1797 arası gazete yayınları için kullanılan mekan [1, 5]"
+      },
+      {
+       "id": "mxps7yadvi8g",
+       "type": "t",
+       "x": 610,
+       "text": "Eser: Jean Baptiste Vanmour / Wikimedia Commons · Public domain"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhpi6d6",
+     "lay": "list",
+     "notes": "Bu faktörler, matbaanın geniş kitlelere ulaşmasını zorlaştırdı. Kaynaklar, hem toplumsal hem de resmi engelleri işaret ediyor.",
+     "plan": {
+      "id": "p5",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxps7uhpy2pg",
+       "type": "h",
+       "x": 70,
+       "text": "Yayılışın Önündeki Engeller"
+      },
+      {
+       "id": "mxps7uhpb58w",
+       "type": "ul",
+       "x": 420,
+       "text": "Hattatların ve el yazması esnafının tepkisi – 90.000 hattat [2, 3, 4]\nŞeyhülislam fetvası ve dini otoritelerin sınırlamaları – din dışı kitaplar yasak\nTirajların düşük olması, birkaç yüz nüsha",
+       "warn": [
+        "Hattatların ve el yazması esnafının tepkisi – 90.000 hattat [2, 3, 4]",
+        "Şeyhülislam fetvası ve dini otoritelerin sınırlamaları – din dışı kitaplar yasak"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhvzne9",
+     "lay": "list",
+     "notes": "Matbaanın yayılışı, teknik, toplumsal ve dini engellerle şekillendi; Tanzimat dönemiyle birlikte ivme kazandı.",
+     "plan": {
+      "id": "p6",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxps7uhvejvh",
+       "type": "h",
+       "x": 70,
+       "text": "Özet ve Değerlendirme"
+      },
+      {
+       "id": "mxps7uhvmsxz",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxps7uhvw5vo",
+       "type": "t",
+       "x": 160,
+       "text": "1727’de kurulan matbaa, 19. yüzyıl ortalarına kadar sınırlı yayımlara sahipti [1, 2, 3, 4, 5]",
+       "warn": [
+        "1727’de kurulan matbaa, 19. yüzyıl ortalarına kadar sınırlı yayımlara sahipti [1, 2, 3, 4, 5]"
+       ]
+      },
+      {
+       "id": "mxps7uhv7vjm",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxps7uhv3fmi",
+       "type": "t",
+       "x": 160,
+       "text": "İlk eserler bilim, tarih ve dil alanlarında odaklandı"
+      },
+      {
+       "id": "mxps7uhvmaou",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxps7uhva9wf",
+       "type": "t",
+       "x": 160,
+       "text": "Hattatların direnişi ve fetvalar yayılışı yavaşlattı",
+       "warn": [
+        "Hattatların direnişi ve fetvalar yayılışı yavaşlattı"
+       ]
+      },
+      {
+       "id": "mxps7uhvseiu",
+       "type": "h",
+       "x": 70,
+       "text": "04"
+      },
+      {
+       "id": "mxps7uhvhp26",
+       "type": "t",
+       "x": 160,
+       "text": "Tanzimat öncesi dönemde matbaa sayısı ve çeşitliliği artmaya başladı"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhv8j23",
+     "lay": "refs",
+     "notes": "Listeyi sesli okuma. Sunumdaki her bilgiyi bu listeye bağlama: atıf numarası taşıyan bilgilerin kaynaklarının burada durduğunu ve bağlantıları isteyenle paylaşabileceğini söyle; atıf numarası taşımayan bir rakamı kaynaklı gibi sunma. Sonra kapanış slaytına geç.",
+     "els": [
+      {
+       "id": "mxps7uhwxzcf",
+       "type": "h",
+       "x": 70,
+       "text": "Kaynakça"
+      },
+      {
+       "id": "mxps7uhwy269",
+       "type": "ul",
+       "x": 70,
+       "text": "[1] dergipark.org.tr. (t.y.). Tanzimat Dönemi (1831-1876) Osmanlı Basını ve Vakayii Mısriyye. Erişim tarihi: 16 Aralık 2026. https://dergipark.org.tr/en/download/article-file/1673359\n[2] dualarla.com.tr. (t.y.). Osmanlı’da Matbaanın Gecikmesi Gerçeği ve Tartışmalar. Erişim tarihi: 16 Aralık 2026. https://dualarla.com.tr/rehber/osmanli-da-matbaanin-gecikmesi-gercegi\n[3] derstarih.com. (t.y.). İbrahim Müteferrika Kimdir? İlk Türk Matbaası Ne Zaman Açıldı?. Erişim tarihi: 16 Aralık 2026. https://derstarih.com/ibrahim-muteferrika-ve-ilk-turk-matbaasi\n[4] ilkoloji.com. (t.y.). İlk Matbaa: Dünyada ve Osmanlı'da Baskı Tarihi. Erişim tarihi: 16 Aralık 2026. https://ilkoloji.com/ilk-matbaa\n[5] tarihvakti.com. (t.y.). Osmanlı’da Matbaa (1727): İbrahim Müteferrika ve İlk Kitap. Erişim tarihi: 16 Aralık 2026. https://tarihvakti.com/osmanlida-matbaa"
+      }
+     ]
+    },
+    {
+     "id": "mxps7uhw31fj",
+     "lay": "end",
+     "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: 1727’de kurulan matbaa, 19. yüzyıl ortalarına kadar sınırlı yayımlara sahipti, İlk eserler bilim, tarih ve dil alanlarında odaklandı, Hattatların direnişi ve fetvalar yayılışı yavaşlattı. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+     "els": [
+      {
+       "id": "mxps7uhwoez1",
+       "type": "h",
+       "x": 80,
+       "text": "Teşekkürler"
+      },
+      {
+       "id": "mxps7uhwfuip",
+       "type": "t",
+       "x": 80,
+       "text": "Sorular?"
+      }
+     ]
+    }
+   ]
+  },
+  "enerji": {
+   "topic": "Grid-scale battery energy storage: power (MW) versus energy capacity (MWh), duration and round-trip efficiency",
+   "not": "Clearly distinguish power (MW) from energy (MWh) and show storage duration = MWh / MW with a worked example using stated assumed values (inputs, steps, result). Add a chart comparing installed capacity of at least three storage technologies from sources. Include a limitations section.",
+   "dil": "en",
+   "n": 10,
+   "req": [
+    {
+     "name": "Clearly distinguish power (MW) from energy (MWh) and show storage duration = MWh / MW with a worked example using stated assumed values (inputs, steps, result).",
+     "quote": "Clearly distinguish power (MW) from energy (MWh) and show storage duration = MWh / MW with a worked example using stated assumed values (inputs, steps, result).",
+     "dims": [],
+     "out": [
+      "calculation",
+      "notes"
+     ]
+    },
+    {
+     "name": "Add a chart comparing installed capacity of at least three storage technologies from sources.",
+     "quote": "Add a chart comparing installed capacity of at least three storage technologies from sources.",
+     "dims": [],
+     "out": [
+      "chart"
+     ]
+    },
+    {
+     "name": "Include a limitations section.",
+     "quote": "Include a limitations section.",
+     "dims": [
+      "limitations"
+     ],
+     "out": []
+    }
+   ],
+   "slides": [
+    {
+     "title": "Power (MW) vs Energy Capacity (MWh) Defined",
+     "kind": "two",
+     "heads": [
+      "Power Capacity (MW)",
+      "Energy Capacity (MWh)"
+     ],
+     "n1": 2,
+     "bullets": [
+      "Power Capacity: Indicates the maximum instantaneous electrical output that a battery system can deliver to the grid [4, 7].",
+      "System Function: Serves as the rate of delivery, determining how much load or service the asset covers at once [4, 7].",
+      "Energy Capacity: Represents the total volume of electrical energy a system can store and discharge over time [4].",
+      "Duration Formula: Determines storage duration through the ratio: Duration (hours) = Energy Capacity (MWh) ÷ Power Capacity (MW) [1, 4, 7]."
+     ],
+     "design": "comparison",
+     "role": "definition",
+     "cov": [
+      {
+       "id": "g:clearly-distinguish-power-mw-from-energy",
+       "st": "full",
+       "at": "b1",
+       "src": [
+        4,
+        7
+       ]
+      }
+     ],
+     "notes": "Power capacity measured in megawatts defines the maximum rate of instantaneous electrical output a battery can deliver, determining the peak load it can serve. In contrast, energy capacity measured in megawatt-hours measures the total electrical volume stored and released over time. Dividing megawatt-hours by megawatts determines the system's operational discharge duration. Understanding this distinction is vital for grid operators evaluating peaker plant replacement versus short-term frequency response.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "title": "Storage Duration Formula and Worked Example",
+     "kind": "list",
+     "calc": {
+      "inputs": [
+       {
+        "k": "E",
+        "label": "Energy Capacity",
+        "v": 400,
+        "unit": "MWh"
+       },
+       {
+        "k": "P",
+        "label": "Power Capacity",
+        "v": 100,
+        "unit": "MW"
+       }
+      ],
+      "steps": [
+       {
+        "k": "D",
+        "label": "Storage Duration",
+        "expr": "E/P",
+        "unit": "hours"
+       }
+      ],
+      "reading": "Duration = 400 MWh ÷ 100 MW = 4 hours"
+     },
+     "bullets": [
+      "Step 1: Identify rated energy capacity in MWh and continuous power output capacity in MW [4].",
+      "Step 2: Apply the storage duration formula: Duration (hours) = Energy (MWh) ÷ Power (MW) [1, 4, 7].",
+      "Step 3: Calculate duration for an assumed system of 400 MWh energy capacity and 100 MW power rating [4].",
+      "Step 4: Result yields 4 hours of full power discharge before the storage system is depleted [4, 7]."
+     ],
+     "design": "process",
+     "role": "mechanism",
+     "cov": [
+      {
+       "id": "g:clearly-distinguish-power-mw-from-energy",
+       "st": "full",
+       "at": "b2",
+       "src": [
+        1,
+        4,
+        7
+       ]
+      }
+     ],
+     "notes": "To compute storage duration, we divide total energy capacity by maximum power output. For a hypothetical installation rated at 400 megawatt-hours and 100 megawatts, the resulting discharge duration equals four hours. This four-hour configuration represents the dominant benchmark across utility-scale procurements. It allows grid managers to store excess mid-day solar power and shift it directly into peak evening demand periods.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "title": "Installed Capacity Across Storage Technologies",
+     "kind": "chart",
+     "chart": {
+      "type": "bar",
+      "labels": [
+       "Global Grid Battery Power (2025)",
+       "Global Pumped Hydro Power (2025)",
+       "China BESS Cumulative Power (May 2025)",
+       "US Utility-Scale Battery Power (Mid-2026)"
+      ],
+      "values": [
+       267,
+       200,
+       106.9,
+       52
+      ],
+      "unit": "GW"
+     },
+     "bullets": [
+      "Global Grid Battery: Reached 267 GW of power capacity worldwide by 2025 [8].",
+      "Global Pumped Hydro: Stood at 200 GW of global power generation capacity in 2025 [8].",
+      "China & US Build: China reached 106.9 GW BESS by May 2025; US reached 52 GW by mid-2026 [7, 8]."
+     ],
+     "design": "chart",
+     "role": "evidence",
+     "cov": [
+      {
+       "id": "g:installed-capacity-of-at-least-three",
+       "st": "full",
+       "at": "chart",
+       "src": [
+        7,
+        8
+       ]
+      }
+     ],
+     "notes": "Global grid battery power capacity expanded rapidly to 267 gigawatts by 2025, surpassing pumped-storage hydroelectricity's 200 gigawatts of global power capacity. China led regional deployments with 106.9 gigawatts of battery storage installed by May 2025. Meanwhile, the United States reached nearly 52 gigawatts of utility-scale battery capacity by mid-2026. However, pumped hydro still maintains a much larger energy volume than grid batteries globally.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "title": "Round-Trip Efficiency and System Energy Losses",
+     "kind": "table",
+     "table": {
+      "headers": [
+       "Efficiency Stage",
+       "High Efficiency (>85% RTE)",
+       "Lower Efficiency (<80% RTE)"
+      ],
+      "rows": [
+       [
+        "Primary Driver",
+        "LFP chemistry & slow C-rate",
+        "Internal resistance & high C-rate"
+       ],
+       [
+        "Loss Mechanism",
+        "Low internal resistance losses",
+        "Resistive heating & parasitic HVAC"
+       ],
+       [
+        "Financial Impact",
+        "Lower per-cycle energy loss",
+        "Higher charging costs for target export"
+       ]
+      ]
+     },
+     "bullets": [
+      "Efficiency Definition: Round-trip efficiency (RTE) equals (Energy Out ÷ Energy In) × 100 measured at AC terminals [3].",
+      "Loss Drivers: Ohmic resistance in cells, inverter conversion steps, BMS draw, and thermal management drive energy losses [3, 5].",
+      "Gross-Up Sizing: A 100 kWh discharge at 92% RTE requires charging with approximately 109 kWh from the grid [3]."
+     ],
+     "design": "table",
+     "role": "concept",
+     "cov": [],
+     "notes": "Round-trip efficiency measures the percentage of charged energy that is successfully retrieved during discharge. Measured at the alternating current terminals, it includes inverter conversion and auxiliary cooling losses. Lithium iron phosphate systems typically deliver 85% to 95% efficiency, whereas flow batteries range between 70% and 80%. System operators must account for these losses during array sizing, as every lost megawatt-hour reduces arbitrage margins.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "title": "System Limitations and Duration Economics",
+     "kind": "list",
+     "bullets": [
+      "Duration Ceiling: Extending lithium-ion beyond 6–8 hours doubles cell costs without providing matching revenue gains [5].",
+      "Queue Bottlenecks: Over 1,500 GW of storage projects globally face long grid interconnection study wait times [1, 8].",
+      "Capacity Accreditation: PJM accredits 4-hour storage at only 59% of nameplate rating for capacity auctions [7].",
+      "Degradation Constraints: Battery cells degrade with cycling, dropping capacity to ~80% after 6,000 daily cycles [2, 5]."
+     ],
+     "design": "bento",
+     "role": "critique",
+     "cov": [
+      {
+       "id": "g:limitations",
+       "st": "full",
+       "at": "b1",
+       "src": [
+        1,
+        5,
+        7,
+        8
+       ]
+      }
+     ],
+     "notes": "Grid-scale battery storage faces notable economic and technical limitations. Beyond 6 to 8 hours of duration, adding lithium-ion battery cells doubles capital expenditure without securing proportional market revenues. Interconnection backlogs also delay deployment, with over 1,500 gigawatts of storage stuck in global queues by mid-2026. Furthermore, capacity market operators like PJM apply derating factors to 4-hour storage assets.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "title": "Strategic Insights for Grid Battery Deployment",
+     "kind": "list",
+     "bullets": [
+      "Metric Distinction: Power (MW) sets peak load capability, while Energy (MWh) defines total discharge duration [4, 7].",
+      "RTE Impact: AC system-level efficiency directly governs cycling economics and gross-up generation needs [2, 3].",
+      "Market Boundaries: Lithium-ion dominates short-duration applications, but duration limits require alternative tech for multi-day gaps [5, 6]."
+     ],
+     "design": "list",
+     "role": "takeaway",
+     "cov": [],
+     "notes": "Grid-scale batteries are essential tools for integrating variable renewable energy and stabilizing modern power grids. Differentiating power output in megawatts from energy capacity in megawatt-hours ensures accurate matching of duration to market applications. While high round-trip efficiency makes lithium-ion ideal for 2 to 4 hour peaking demands, long-duration storage technologies will be needed as grid renewable shares expand further.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "srcs": [
+    {
+     "id": 1,
+     "title": "Battery Storage Statistics 2026: 108 GW Added, $308/kWh",
+     "text": "shows where the money actually goes. Of the $334/kWh 2024 base cost, $210 is lithium-ion battery cabinets. The bi-directional inverter is $26, electrical balance of system $44, structural balance of system $5. Everything else, including installation labor, permitting, sales tax, contingency, share are being deployed at four hours or more.\n\nThe reason is a shift in what batteries are paid to do. Energy shifting, meaning storing large volumes of power for later deployment, has gone from around 40% of new projects in 2015 to more than 90% in 2025. Over the same period, projects the US Energy Information Administration. Axis Intelligence Research estimates that 2026 US build at 48 to 96 GWh of energy capacity depending on duration assumptions.\n\n## Key Findings\n\n1. Global battery storage capacity additions reached 108 GW in 2025, about 40% above 2024, according to the IEA’s 108 GW in 2025, up about 40% year over year, with utility-scale systems accounting for roughly 87 GW of that total, according to the International Energy Agency. In the United States, developers plan 24 GW of new utility-scale battery capacity in 2026 against a record 15 GW added in 2025, per the US | 45 | LBNL (2026) |\n| Wind | 220 | -19% | 76 | LBNL (2026) |\n\n### Axis original metric: Storage Queue Conversion Ratio (SQCR) v1.0\n\n**Baseline reading: 6.7 years, as of the 2026 data vintage.**\n\nAccording to Axis Intelligence Research, US battery storage capacity holding a draft or executed The world added 108 gigawatts of battery storage in 2025, roughly 40% more than in 2024 and slightly above the all-time peak year for gas-fired capacity additions. According to Axis Intelligence Research, the 161 GW of US storage already holding interconnection agreements represents 6.7 years of"
+    },
+    {
+     "id": 2,
+     "title": "Grid-Scale Battery Storage Procurement Guide: From RFP to Commissioning",
+     "text": "of storage. Data center applications increasingly require 4-8 hour duration; traditional grid services typically use 2-4 hours.\n\n### Round-Trip Efficiency\n\nLi-ion BESS achieves 75-89% round-trip efficiency, meaning 11-25% of stored energy is lost per cycle. Tesla Megapack specifications cite Specify both power (MW) and energy (MWh) requirements:\n\n| Parameter | Definition | Typical Range |\n|---|---|---|\n| Power Capacity | Maximum discharge rate | 100-500+ MW |\n| Duration | Hours of storage at rated power | 2-8 hours |\n| Energy Capacity | Total stored energy | Power x Duration | costs\n- Ensure NFPA 855 compliance and insurability\n\nThe guide integrates technical specifications, commercial terms, regulatory compliance, and financial modeling into a unified procurement framework.\n\n## Key Facts\n\n- **Who**: Utility procurement teams, municipal energy planners, project developers is available.\n\n### Current Constraints\n\n- National interconnection queue exceeds 2,600 GW\n- Average wait time: 5 years\n- Transformer shortages extending timelines\n\n### Technical Requirements\n\n| Requirement | Typical Value | Notes |\n|---|---|---|\n| Power Factor | 0.95+ at POI | Point of applications require the fastest response; verify vendor specifications include full string testing.\n\n### Degradation Allowance\n\nBatteries degrade over time. RFP specifications must address:\n\n- **Annual capacity loss budget**: Typically 1-2% per year\n- **Guaranteed capacity at year 10**:"
+    },
+    {
+     "id": 3,
+     "title": "What is the round-trip efficiency of a BESS?",
+     "text": "The round-trip efficiency of a battery energy storage system (BESS) measures how much of the energy put into the system can actually be retrieved and used. Expressed as a percentage, it is calculated by dividing the energy discharged by the energy charged. Most modern lithium-ion BESS systems cycle. The primary sources are electrochemical losses inside the battery cells, power conversion losses in the inverter and power electronics, thermal management energy consumption, and parasitic loads from the battery management system (BMS) and auxiliary equipment. Each of these contributes to (RTE) is calculated by dividing the total energy delivered during discharge by the total energy consumed during charging, then multiplying by 100 to express it as a percentage. For example, if a BESS requires 100 kWh to charge and delivers 90 kWh on discharge, its round-trip efficiency is 90%. management system (BMS) and auxiliary equipment. Each of these contributes to the gap between energy in and energy out.\n\nAt the cell level, internal resistance causes resistive heating whenever current flows. This is sometimes called ohmic or Joule heating, and it is unavoidable in any real heating whenever current flows. This is sometimes called ohmic or Joule heating, and it is unavoidable in any real electrochemical system. The higher the charge or discharge rate (expressed as a C-rate), the greater the resistive losses. This is why fast-charging a BESS at high power levels as a percentage. For example, if a BESS requires 100 kWh to charge and delivers 90 kWh on discharge, its round-trip efficiency is 90%. This single metric captures all energy losses that occur across the full charge-discharge cycle.\n\nThe formula itself is straightforward: **RTE (%) = (Energy Out /"
+    },
+    {
+     "id": 4,
+     "title": "Grid scale battery storage: Meaning, Criticisms & Real-World Uses",
+     "text": "systems are **rated power** and **energy storage capacity**.\n\nRated Power ((P)) is typically expressed in megawatts (MW) and indicates the maximum instantaneous electrical output the system can deliver.\n\nEnergy Storage Capacity ((E)) is expressed in megawatt-hours (MWh) and represents the in the broader smart grid ecosystem and its financial implications. A higher energy storage capacity allows for longer periods of sustained power delivery, which is essential for managing prolonged fluctuations in renewable energy generation or for providing backup power during outages. A higher Grid scale battery storage refers to large-scale energy storage systems designed to store electricity and then discharge it back into the electrical grid when needed. These systems, often comprising arrays of [lithium-ion batteries](https://diversification.com/term/lithium-ion-batteries) or amount of energy the system can store and deliver over a period.\n\nThe relationship between energy storage capacity, power output, and discharge duration ((T)) can be expressed as:\n\nE=P×T\n\nWhere:\n\n* (E) = Energy storage capacity (MWh)\n* (P) = Rated power (MW)\n* (T) = Discharge duration (hours)\n\nFor a grid scale battery storage system with a rated power of 100 MW and a discharge duration of 4 hours would have an energy storage capacity of 400 MWh. Understanding these metrics is vital for grid operators and investors assessing the utility and economic viability of a system.\n\n##"
+    },
+    {
+     "id": 5,
+     "title": "How Does Grid Scale Battery Storage Work?",
+     "text": "During discharge, they flow back, releasing electrons that travel through an external circuit to become useful electricity.\n\nThe round-trip efficiency averages 85%-meaning for every 100 kWh you store, you get 85 kWh back. That missing 15% becomes heat, which is why thermal management systems 15-35°C). Temperature deviations of just 10°C can cut battery lifespan by 20-30%.\n\n**Power Conversion System (PCS)**: The bi-directional inverter that switches between AC (grid) and DC (battery). This is where electrical engineering gets complex-grid frequency must be matched precisely to Grid Integration Challenge: It's Not Plug-and-Play\n\nYou can't just drop a 100 MW battery anywhere on the grid and expect it to work. Integration requires solving interconnection, transmission, and market participation challenges that take 2-4 years-often longer than actually building the facility. (6,000-10,000 cycles), but lower energy density. Dominates grid applications-it's what Tesla Megapack uses.\n\n**Nickel Manganese Cobalt (NMC):** Higher energy density, but more fire-prone. Declining in grid use after the Arizona incident.\n\n**Why lithium-ion won the early market:**\n\nCosts collapsed with 3.2 GW online, prices fell to $45/kW-year. More batteries competing for the same services pushes margins down-classic supply and demand.\n\n**Duration economics create a hard ceiling:** Current lithium-ion batteries work economically for 2-6 hour duration. Why? Because going from 4-hour to solar panels and wind turbines arrived with a problem: they generate power when nature decides, not when humans need it. This mismatch created a $174 billion industry practically overnight-grid scale battery storage-that's fundamentally changing how electricity works.\n\nBut here's what most"
+    },
+    {
+     "id": 6,
+     "title": "Grid-Scale Battery Storage Market Companies, Size & Trends 2027-2036",
+     "text": ""
+    },
+    {
+     "id": 7,
+     "title": "Battery Energy Storage (BESS): MW vs MWh, Explained",
+     "text": "power and duration, its round-trip efficiency, and a data center's load. The strip shows a 24-hour day: the battery runs from the evening, at full output or at the data center's load if smaller, until it is empty.\n\n**Battery sizing calculator**Interactive\n\nCovering all NaN hours without solar at NaN energy storage system (BESS)** is a grid-connected bank of batteries, inverters and controls that charges from the grid or a nearby plant and discharges later. It has two ratings: **power** in [MW](https://mlq.ai/glossary/megawatt/), the most it can deliver at once, and **energy** in the most it can deliver at once, and **energy** in [MWh](https://mlq.ai/glossary/megawatt-hour/), how much it holds. Energy ÷ power is its **duration**: a 100 MW, 400 MWh battery is a \"4-hour\" battery.\n\n**Duration (hours)**= Energy capacity (MWh)Power rating (MW)\n\nA headline that gives only one # Battery energy storage system (BESS)\n\nA grid battery stores electricity when it is cheap or plentiful and releases it when it is scarce. Its two numbers, MW and MWh, answer different questions: how hard it can push and for how long. US battery capacity grew from 43.6 GW at the end of 2025 to deliver at once, and **energy** in [MWh](https://mlq.ai/glossary/megawatt-hour/), how much it holds. Energy ÷ power is its **duration**: a 100 MW, 400 MWh battery is a \"4-hour\" battery.\n\n**Duration (hours)**= Energy capacity (MWh)Power rating (MW)\n\nA headline that gives only one of the two numbers 82% of the electricity they stored in 2019, the **round-trip efficiency**.\n\n## How much storage the US has\n\nUS utility-scale battery capacity reached 43.6 GW at the end of 2025 and nearly 52 GW by June 2026, after 8.3 GW was added in the first half of the year (EIA, August 7, 2026). EIA says"
+    },
+    {
+     "id": 8,
+     "title": "Battery energy storage system",
+     "text": "===\n\n\n=== Under construction ===\n\n\n=== Planned ===\n\n\n== Market development and deployment ==\n\nBy 2025, global grid battery power capacity was 267 GW with 610 GWh energy capacity, compared to the other major form of grid storage, pumped-storage hydroelectricity with 200 GW power and 9000 GWh power capacity was 267 GW with 610 GWh energy capacity, compared to the other major form of grid storage, pumped-storage hydroelectricity with 200 GW power and 9000 GWh energy storage worldwide as of 2025 according to International Hydropower Association. The battery market had thus surpassed 100 GW batteries (164 GW total storage) and added capacity market payments. As of May 2025, China's cumulative BESS installations were reported at 106.9 GW and 240.3 GWh, with global battery storage deployment of nearly 9 GWh in April 2025. At the end of 2024, China had 62 GW / 141 GWh of battery less than a second to deal with grid contingencies.\nBattery energy storage systems are generally designed to deliver their full rated power for durations ranging from 1 to 4 hours, with emerging technologies extending this to longer durations to meet evolving grid demands. Battery storage can be had thus surpassed the power generation capacity of pumped-storage, but remained far smaller in terms of energy capacity. By mid-2026, more than 1,500 GW of battery storage projects were waiting for grid connections in the markets tracked by the IEA, making storage the largest category of projects battery installation in the United States was US$379/usable kWh, or US$292/nameplate kWh, a 13% drop from 2020. In 2010, the United States had 59 MW of battery storage capacity from 7 battery power plants. This increased to 49 plants comprising 351 MW of capacity in 2015. In 2018, the capacity"
+    }
+   ],
+   "canliDusen": [
+    {
+     "t": "Clearly distinguish power (MW) from energy (MWh) and show",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Installed capacity of at least three",
+     "gerek": 1,
+     "neden": "bos",
+     "cok": 1
+    }
+   ],
+   "ilkSlides": [
+    {
+     "id": "mxpsdhcotw6y",
+     "lay": "cover",
+     "notes": "Introduce yourself and state the topic in one sentence: “Grid-Scale Battery Energy Storage”. Tell the audience what they will know by the end. The flow is: Power (MW) vs Energy Capacity (MWh) Defined, Storage Duration Formula and Worked Example, Installed Capacity Across Storage Technologies, Round-Trip Efficiency and System Energy Losses. Mention that you have left time for questions at the end.",
+     "els": [
+      {
+       "id": "mxpsdhcortcg",
+       "type": "h",
+       "x": 84,
+       "text": "Grid-Scale Battery Energy Storage"
+      },
+      {
+       "id": "mxpsdhcoho7o",
+       "type": "t",
+       "x": 84,
+       "text": "December 2026"
+      },
+      {
+       "id": "mxpsdk0xedzk",
+       "type": "t",
+       "x": 600,
+       "text": "Photo: Kecko from Eastern Switzerland / Wikimedia Commons · CC BY 2.0"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhdvntsk",
+     "lay": "list",
+     "notes": "Walk through the flow in one breath: Power (MW) vs Energy Capacity (MWh) Defined, Storage Duration Formula and Worked Example, Installed Capacity Across Storage Technologies, Round-Trip Efficiency and System Energy Losses and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+     "els": [
+      {
+       "id": "mxpsdhdvoknj",
+       "type": "h",
+       "x": 70,
+       "text": "Agenda"
+      },
+      {
+       "id": "mxpsdhdvktr0",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsdhdvdgbu",
+       "type": "t",
+       "x": 144,
+       "text": "Power (MW) vs Energy Capacity (MWh) Defined"
+      },
+      {
+       "id": "mxpsdhdvejeo",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsdhdvza26",
+       "type": "t",
+       "x": 144,
+       "text": "Storage Duration Formula and Worked Example"
+      },
+      {
+       "id": "mxpsdhdvgs9q",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsdhdv5xz8",
+       "type": "t",
+       "x": 144,
+       "text": "Installed Capacity Across Storage Technologies"
+      },
+      {
+       "id": "mxpsdhdvy6ax",
+       "type": "h",
+       "x": 495,
+       "text": "04"
+      },
+      {
+       "id": "mxpsdhdvsjpv",
+       "type": "t",
+       "x": 569,
+       "text": "Round-Trip Efficiency and System Energy Losses"
+      },
+      {
+       "id": "mxpsdhdv9w62",
+       "type": "h",
+       "x": 495,
+       "text": "05"
+      },
+      {
+       "id": "mxpsdhdvjzlq",
+       "type": "t",
+       "x": 569,
+       "text": "System Limitations and Duration Economics"
+      },
+      {
+       "id": "mxpsdhdvw12k",
+       "type": "h",
+       "x": 495,
+       "text": "06"
+      },
+      {
+       "id": "mxpsdhdvetsy",
+       "type": "t",
+       "x": 569,
+       "text": "Strategic Insights for Grid Battery Deployment"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhd5jhob",
+     "lay": "two",
+     "notes": "Power capacity measured in megawatts defines the maximum rate of instantaneous electrical output a battery can deliver, determining the peak load it can serve. In contrast, energy capacity measured in megawatt-hours measures the total electrical volume stored and released over time. Dividing megawatt-hours by megawatts determines the system's operational discharge duration. Understanding this distinction is vital for grid operators evaluating peaker plant replacement versus short-term frequency response.",
+     "plan": {
+      "id": "p1",
+      "amac": "definition",
+      "istenen": "two",
+      "tur": "two",
+      "tasarim": "comparison"
+     },
+     "els": [
+      {
+       "id": "mxpsdhd595hw",
+       "type": "h",
+       "x": 70,
+       "text": "Power (MW) vs Energy Capacity (MWh) Defined"
+      },
+      {
+       "id": "mxpsdhd51nmj",
+       "type": "t",
+       "x": 86,
+       "text": "Power Capacity (MW)"
+      },
+      {
+       "id": "mxpsdhd5cnwm",
+       "type": "ul",
+       "x": 312,
+       "text": "Indicates the maximum instantaneous electrical output that a battery system can deliver to the grid [4, 7].\nSystem Function: Serves as the rate of delivery, determining how much load or service the asset covers at once [4, 7]."
+      },
+      {
+       "id": "mxpsdhd5ahle",
+       "type": "t",
+       "x": 86,
+       "text": "Energy Capacity (MWh)"
+      },
+      {
+       "id": "mxpsdhd52g32",
+       "type": "ul",
+       "x": 312,
+       "text": "Represents the total volume of electrical energy a system can store and discharge over time.\nDuration Formula: Determines storage duration through the ratio: Duration (hours) = Energy Capacity (MWh) ÷ Power Capacity (MW). [1, 4, 7]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhd6nma8",
+     "lay": "table",
+     "notes": "To compute storage duration, we divide total energy capacity by maximum power output. For a hypothetical installation rated at 400 megawatt-hours and 100 megawatts, the resulting discharge duration equals four hours. This four-hour configuration represents the dominant benchmark across utility-scale procurements. It allows grid managers to store excess mid-day solar power and shift it directly into peak evening demand periods. Step 1: Identify rated energy capacity in MWh and continuous power output capacity in MW. Step 3: Calculate duration for an assumed system of 400 MWh energy capacity and 100 MW power rating. Step 4: Result yields 4 hours of full power discharge before the storage system is depleted.",
+     "plan": {
+      "id": "p2",
+      "amac": "mechanism",
+      "istenen": "table",
+      "tur": "table",
+      "tasarim": "process"
+     },
+     "els": [
+      {
+       "id": "mxpsdhd6q6o7",
+       "type": "h",
+       "x": 70,
+       "text": "Storage Duration Formula and Worked Example"
+      },
+      {
+       "id": "mxpsdhd7gum3",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Quantity",
+         "Calculation",
+         "Result"
+        ],
+        "rows": [
+         [
+          "Hypothetical inputs",
+          "Energy Capacity = 400 MWh; Power Capacity = 100 MW",
+          ""
+         ],
+         [
+          "Storage Duration",
+          "E / P = 400 / 100",
+          "4 hours"
+         ],
+         [
+          "Reading",
+          "Duration = 400 MWh ÷ 100 MW = 4 hours",
+          ""
+         ]
+        ]
+       }
+      },
+      {
+       "id": "mxpsdhd7c3by",
+       "type": "t",
+       "x": 70,
+       "text": "Step 2: Apply the storage duration formula: Duration (hours) = Energy (MWh) ÷ Power (MW). [1, 4, 7]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhd8tmzr",
+     "lay": "list",
+     "notes": "Global grid battery power capacity expanded rapidly to 267 gigawatts by 2025, surpassing pumped-storage hydroelectricity's 200 gigawatts of global power capacity. China led regional deployments with 106.9 gigawatts of battery storage installed by May 2025. Meanwhile, the United States reached nearly 52 gigawatts of utility-scale battery capacity by mid-2026. However, pumped hydro still maintains a much larger energy volume than grid batteries globally.",
+     "plan": {
+      "id": "p3",
+      "amac": "evidence",
+      "istenen": "chart",
+      "tur": "list",
+      "tasarim": "chart",
+      "neden": "grafik_verisi_gecersiz"
+     },
+     "els": [
+      {
+       "id": "mxpsdhd7smrq",
+       "type": "h",
+       "x": 70,
+       "text": "Installed Capacity Across Storage Technologies"
+      },
+      {
+       "id": "mxpsdhd8yq90",
+       "type": "t",
+       "x": 70,
+       "text": "Global Grid Battery"
+      },
+      {
+       "id": "mxpsdhd8dlgw",
+       "type": "t",
+       "x": 70,
+       "text": "Reached 267 GW of power capacity worldwide by 2025."
+      },
+      {
+       "id": "mxpsdhd8jnt0",
+       "type": "t",
+       "x": 353,
+       "text": "Global Pumped Hydro"
+      },
+      {
+       "id": "mxpsdhd8l78p",
+       "type": "t",
+       "x": 353,
+       "text": "Stood at 200 GW of global power generation capacity in 2025."
+      },
+      {
+       "id": "mxpsdhd81mbz",
+       "type": "t",
+       "x": 636,
+       "text": "China & US Build"
+      },
+      {
+       "id": "mxpsdhd8l37l",
+       "type": "t",
+       "x": 636,
+       "text": "China reached 106.9 GW BESS by May 2025; US reached 52 GW by mid-2026. [7, 8]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhd9p3cd",
+     "lay": "table",
+     "notes": "Round-trip efficiency measures the percentage of charged energy that is successfully retrieved during discharge. Measured at the alternating current terminals, it includes inverter conversion and auxiliary cooling losses. System operators must account for these losses during array sizing, as every lost megawatt-hour reduces arbitrage margins.",
+     "plan": {
+      "id": "p4",
+      "istenen": "table",
+      "tur": "table",
+      "tasarim": "table"
+     },
+     "els": [
+      {
+       "id": "mxpsdhd9s2ww",
+       "type": "h",
+       "x": 70,
+       "text": "Round-Trip Efficiency and System Energy Losses"
+      },
+      {
+       "id": "mxpsdhd98x4l",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Efficiency Stage",
+         "High Efficiency (>85% RTE)",
+         "Lower Efficiency (<80% RTE)"
+        ],
+        "rows": [
+         [
+          "Primary Driver",
+          "LFP chemistry & slow C-rate",
+          "Internal resistance & high C-rate"
+         ],
+         [
+          "Loss Mechanism",
+          "Low internal resistance losses",
+          "Resistive heating & parasitic HVAC"
+         ],
+         [
+          "Financial Impact",
+          "Lower per-cycle energy loss",
+          "Higher charging costs for target export"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "mxpsdhd95k9n",
+       "type": "ul",
+       "x": 70,
+       "text": "Efficiency Definition: Round-trip efficiency (RTE) equals (Energy Out ÷ Energy In) × 100 measured at AC terminals.\nLoss Drivers: Ohmic resistance in cells, inverter conversion steps, BMS draw, and thermal management drive energy losses [3, 5].\nGross-Up Sizing: A 100 kWh discharge at 92% RTE requires charging with approximately 109 kWh from the grid. [2, 3, 5]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhdqm3po",
+     "lay": "list",
+     "notes": "Grid-scale battery storage faces notable economic and technical limitations. Beyond 6 to 8 hours of duration, adding lithium-ion battery cells doubles capital expenditure without securing proportional market revenues. Interconnection backlogs also delay deployment, with over 1,500 gigawatts of storage stuck in global queues by mid-2026. Furthermore, capacity market operators like PJM apply derating factors to 4-hour storage assets.",
+     "plan": {
+      "id": "p5",
+      "amac": "critique",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "bento"
+     },
+     "els": [
+      {
+       "id": "mxpsdhdqi500",
+       "type": "h",
+       "x": 70,
+       "text": "System Limitations and Duration Economics"
+      },
+      {
+       "id": "mxpsdhdqgpwe",
+       "type": "t",
+       "x": 94,
+       "text": "Duration Ceiling: Extending lithium-ion beyond 6–8 hours doubles cell costs without providing matching revenue gains."
+      },
+      {
+       "id": "mxpsdhdqrsv7",
+       "type": "ul",
+       "x": 440,
+       "text": "Queue Bottlenecks: Over 1,500 GW of storage projects globally face long grid interconnection study wait times [1, 8].\nCapacity Accreditation: PJM accredits 4-hour storage at only 59% of nameplate rating for capacity auctions.\nDegradation Constraints: Battery cells degrade with cycling, dropping capacity to about 80% after 6,000 daily cycles. [1, 2, 5, 7, 8]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhdu3pv2",
+     "lay": "list",
+     "notes": "Grid-scale batteries are essential tools for integrating variable renewable energy and stabilizing modern power grids. Differentiating power output in megawatts from energy capacity in megawatt-hours ensures accurate matching of duration to market applications. While high round-trip efficiency makes lithium-ion ideal for 2 to 4 hour peaking demands, long-duration storage technologies will be needed as grid renewable shares expand further.",
+     "plan": {
+      "id": "p6",
+      "amac": "takeaway",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsdhdul9nb",
+       "type": "h",
+       "x": 70,
+       "text": "Strategic Insights for Grid Battery Deployment"
+      },
+      {
+       "id": "mxpsdhduqdgd",
+       "type": "ul",
+       "x": 90,
+       "text": "Metric Distinction: Power (MW) sets peak load capability, while Energy (MWh) defines total discharge duration [4, 7].\nRTE Impact: AC system-level efficiency directly governs cycling economics and gross-up generation needs [2, 3].\nMarket Boundaries: Lithium-ion dominates short-duration applications, but duration limits require alternative tech for multi-day gaps. [2, 3, 4, 5, 6, 7]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhduq3qv",
+     "lay": "refs",
+     "notes": "Do not read the list aloud. Do not tie every statement to this list: say that the sources of the numbered citations are listed here and that you can share the links afterwards; do not present a figure that carries no citation number as sourced. Then move on to the closing slide.",
+     "els": [
+      {
+       "id": "mxpsdhduyy7z",
+       "type": "h",
+       "x": 70,
+       "text": "References"
+      },
+      {
+       "id": "mxpsdhduw30t",
+       "type": "ul",
+       "x": 70,
+       "text": "[1] Battery Storage Statistics 2026: 108 GW Added, $308/kWh. (n.d.). https://axis-intelligence.com/battery-storage-statistics\n[2] Grid-Scale Battery Storage Procurement Guide: From RFP to Commissioning. (n.d.). https://agentscout.live/energy/battery/guide/grid-scale-battery-storage-procurement-guide-rfp\n[3] What is the round-trip efficiency of a BESS?. (n.d.). https://virto.solar/what-is-the-round-trip-efficiency-of-a-bess\n[4] Grid scale battery storage: Meaning, Criticisms & Real-World Uses. (n.d.). https://diversification.com/term/grid-scale-battery-storage\n[5] How Does Grid Scale Battery Storage Work?. (n.d.). https://www.polinovelbess.com/info/how-does-grid-scale-battery-storage-work-103179757.html\n[6] Grid-Scale Battery Storage Market Companies, Size & Trends 2027-2036. (n.d.). https://www.precedenceresearch.com/grid-scale-battery-storage-market\n[7] Battery Energy Storage (BESS): MW vs MWh, Explained. (2026). https://mlq.ai/glossary/battery-energy-storage\n[8] Battery energy storage system. (n.d.). https://en.wikipedia.org/wiki/Battery_energy_storage_system"
+      }
+     ]
+    },
+    {
+     "id": "mxpsdhdu22x6",
+     "lay": "end",
+     "notes": "Repeat the key messages once more in short sentences: Metric Distinction, RTE Impact, Market Boundaries. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+     "els": [
+      {
+       "id": "mxpsdhduwfqd",
+       "type": "h",
+       "x": 80,
+       "text": "Thank you"
+      },
+      {
+       "id": "mxpsdhdu1plw",
+       "type": "t",
+       "x": 80,
+       "text": "Questions?"
+      }
+     ]
+    }
+   ]
+  },
+  "tip": {
+   "topic": "Gestasyonel diyabet taraması: tek aşamalı ve iki aşamalı yaklaşımlar",
+   "not": "İki tarama yaklaşımını (75 g OGTT tek aşamalı, 50 g GCT sonrası 100 g OGTT iki aşamalı) bir tabloda karşılaştır. Duyarlılık ve özgüllük kavramlarını 2x2 tabloyla açıkla. Tanı eşiklerini yalnız kaynaklarda geçtiği biçimde ver ve çalışmaların kapsamını abartma. Bir sınırlılıklar bölümü ekle.",
+   "dil": "tr",
+   "n": 10,
+   "req": [
+    {
+     "name": "İki tarama yaklaşımını (75 g OGTT tek aşamalı, 50 g GCT sonrası 100 g OGTT iki aşamalı) bir tabloda karşılaştır",
+     "quote": "İki tarama yaklaşımını (75 g OGTT tek aşamalı, 50 g GCT sonrası 100 g OGTT iki aşamalı) bir tabloda karşılaştır.",
+     "dims": [
+      "performance",
+      "use_cases"
+     ],
+     "out": [
+      "table"
+     ]
+    },
+    {
+     "name": "Duyarlılık ve özgüllük kavramlarını 2x2 tabloyla açıkla",
+     "quote": "Duyarlılık ve özgüllük kavramlarını 2x2 tabloyla açıkla.",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "table",
+      "notes"
+     ]
+    },
+    {
+     "name": "Tanı eşiklerini yalnız kaynaklarda geçtiği biçimde ver",
+     "quote": "Tanı eşiklerini yalnız kaynaklarda geçtiği biçimde ver",
+     "dims": [],
+     "out": [
+      "references"
+     ]
+    },
+    {
+     "name": "Çalışmaların kapsamını abartma",
+     "quote": "ve çalışmaların kapsamını abartma.",
+     "dims": [],
+     "out": [
+      "notes"
+     ]
+    },
+    {
+     "name": "Bir sınırlılıklar bölümü ekle",
+     "quote": "Bir sınırlılıklar bölümü ekle.",
+     "dims": [
+      "limitations"
+     ],
+     "out": [
+      "notes"
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "title": "Gestasyonel Diyabet ve Tarama Yaklaşımlarının Temelleri",
+     "kind": "list",
+     "bullets": [
+      "Tanım ve kapsam: Gestasyonel diyabet, gebelikte ilk kez saptanan veya başlayan geçici glukoz tolerans bozukluğudur [1, 3, 7].",
+      "Tarama zamanı: Riski olsun olmasın tüm gebelerde 24-28. haftalar arasında tarama yapılması önerilmektedir [1, 7, 8].",
+      "Temel amaç: Maternal ve fetal komplikasyonları önlemek amacıyla glisemik kontrolü sağlamak hedeflenmektedir [3, 7].",
+      "Kapsam sınırı: Kaynaklarda sunulan veriler gebelikteki tarama testleri ve tanı yaklaşımları ile sınırlıdır [1, 2]."
+     ],
+     "heads": [
+      "",
+      ""
+     ],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [
+       ""
+      ],
+      "values": [
+       0
+      ],
+      "unit": ""
+     },
+     "table": {
+      "headers": [
+       ""
+      ],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       ""
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        ""
+       ]
+      ],
+      "dir": "LR"
+     },
+     "design": "cards",
+     "role": "definition",
+     "notes": "Gestasyonel diyabet gebelikte ortaya çıkan ve anne ile bebek sağlığını etkileyen bir durumdur. Erken tanı ve tarama testleri bu süreçte kritik rol oynamaktadır. Kaynaklar bu dönemin önemini ve takip gerekliliğini vurgulamaktadır. Şimdi tarama yaklaşımlarının detaylarına geçebiliriz.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3,
+      7,
+      8
+     ],
+     "cov": [
+      {
+       "id": "g:duyarlilik",
+       "st": "part",
+       "at": "b1",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tek Aşamalı ve İki Aşamalı Tarama Yaklaşımlarının Karşılaştırılması",
+     "kind": "two",
+     "bullets": [
+      "Tek aşamalı yöntem: Aç karnına 75 gram glukoz ile OGTT uygulanarak tek ölçümle değerlendirme yapılır [1, 5, 6].",
+      "Uygulama esnekliği: TEMD özellikle riskli olgularda tek aşamalı yaklaşımın tercih edilebileceğini belirtmektedir [1, 6].",
+      "İki aşamalı yöntem: İlk adımda 50 gram glukoz tarama testi uygulanır, sonuç yüksekse 100 gram OGTT ile kesin tanı konur [1, 5, 7].",
+      "Pratik yaklaşım: 50 gramlık test açlık gerektirmediği için uygulama kolaylığı sağlamaktadır [3, 8]."
+     ],
+     "heads": [
+      "Tek Aşamalı Yaklaşım",
+      "İki Aşamalı Yaklaşım"
+     ],
+     "n1": 2,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [
+       ""
+      ],
+      "values": [
+       0
+      ],
+      "unit": ""
+     },
+     "table": {
+      "headers": [
+       ""
+      ],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       ""
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        ""
+       ]
+      ],
+      "dir": "LR"
+     },
+     "design": "comparison",
+     "role": "comparison",
+     "notes": "Tarama yaklaşımlarında tek aşamalı ve iki aşamalı olmak üzere iki ana yöntem bulunmaktadır. Tek aşamalı yöntem doğrudan 75 gram OGTT kullanırken, iki aşamalı yöntem 50 gram tarama testi ile başlar. Hekimler hastanın durumuna göre bu yöntemlerden birini seçmektedir. Bu yöntemlerin tanı eşikleri ve performansları farklılık gösterir.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      8
+     ],
+     "cov": [
+      {
+       "id": "g:iki-tarama-yaklasimini-75-g-ogtt-tek-asa",
+       "st": "full",
+       "at": "b1",
+       "src": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tanı Eşikleri ve Tarama Testi Sınır Değerleri",
+     "kind": "cards",
+     "bullets": [
+      "50 g tarama testi: 1. saat plazma glukozu 180 mg/dl üzerindeyse ek teste gerek kalmadan tanı konulabilir [1, 5].",
+      "100 g OGTT eşikleri: Dört ölçüm noktasından en az ikisinin aşılması GDM tanısı koydurur [1, 3, 5].",
+      "75 g OGTT kriterleri: Tek bir değerin yüksek olması tek aşamalı tanı için yeterli kabul edilmektedir [5, 6].",
+      "Sınır değer etkisi: 50 gram testinde sınır 140 mg/dl alındığında tanı oranı değişmektedir [6]."
+     ],
+     "heads": [
+      "",
+      ""
+     ],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [
+       ""
+      ],
+      "values": [
+       0
+      ],
+      "unit": ""
+     },
+     "table": {
+      "headers": [
+       ""
+      ],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       ""
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        ""
+       ]
+      ],
+      "dir": "LR"
+     },
+     "design": "cards",
+     "role": "evidence",
+     "notes": "Tanı eşikleri kılavuzlara göre farklılık gösterebilir. 50 gramlık test sonrasında 180 mg/dl üzeri değerler doğrudan tanı sağlarken, 140-180 arası değerler 100 gramlık teste yönlendirilir. Kesim noktalarının belirlenmesi tanı oranlarını doğrudan etkilemektedir. Kaynaklar bu eşiklerin klinik kullanımındaki yerini net bir şekilde ortaya koymaktadır.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3,
+      5,
+      6
+     ],
+     "cov": [
+      {
+       "id": "g:tani-esiklerini-yalniz-kaynaklarda-gecti",
+       "st": "full",
+       "at": "b1",
+       "src": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Duyarlılık ve Özgüllük Kavramlarının 2x2 Tanı Matrisi ile Açıklanması",
+     "kind": "table",
+     "bullets": [
+      "Duyarlılık tanımı: Gerçekte hastaların ne kadarında testin pozitif sonuç verdiğini gösteren orandır [4].",
+      "Özgüllük tanımı: Sağlıklı bireylerin test sonucunun doğru bir şekilde negatif çıkma yeteneğidir [4].",
+      "Matris yapısı: 2x2 tablo tanı testlerinin doğruluğunu değerlendirmek için temel bir yöntemdir [4].",
+      "Klinik yarar: Toplam değerlerin yüksek olması testin tanısal gücünü artırmaktadır [4]."
+     ],
+     "heads": [
+      "",
+      ""
+     ],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [
+       ""
+      ],
+      "values": [
+       0
+      ],
+      "unit": ""
+     },
+     "table": {
+      "headers": [
+       "Test Sonucu",
+       "Hasta (Pozitif)",
+       "Sağlıklı (Negatif)"
+      ],
+      "rows": [
+       [
+        "Pozitif Test",
+        "Gerçek Pozitif",
+        "Yalancı Pozitif"
+       ],
+       [
+        "Negatif Test",
+        "Yalancı Negatif",
+        "Gerçek Negatif"
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       ""
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        ""
+       ]
+      ],
+      "dir": "LR"
+     },
+     "design": "table",
+     "role": "evidence",
+     "notes": "Tanı testlerinin performansını değerlendirmek için duyarlılık ve özgüllük kavramları kullanılır. 2x2 tablo bu istatistiksel değerlendirmenin temelini oluşturur. Gerçek pozitifler ve negatifler testin başarısını gösterirken, yalancı sonuçlar hata payını belirtir. Bu matris klinik kararlarda rehberlik eder.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      4
+     ],
+     "cov": [
+      {
+       "id": "g:ozgulluk-kavramlarini-2x2",
+       "st": "full",
+       "at": "table",
+       "src": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Yöntemlerin Çalışma Kapsamı ve Sınırlılıkları",
+     "kind": "diagram",
+     "bullets": [
+      "Çalışma sınırları: Kaynaklardaki veriler belirli popülasyonlara ve klinik kılavuzlara dayanmaktadır [1, 8].",
+      "Uygulama zorlukları: Glukoz yükleme testleri bazı gebeler tarafından bulantı veya hoşnutsuzluk nedeniyle zor tolere edilebilir [6].",
+      "Fikir birliği eksikliği: Dünya genelinde tek ve iki aşamalı yaklaşımlar arasında tam bir konsensus bulunmamaktadır [5, 8].",
+      "Kapsam uyarısı: Çalışmaların sonuçları genellenirken toplum özellikleri ve risk faktörleri göz önünde bulundurulmalıdır [6, 8]."
+     ],
+     "heads": [
+      "",
+      ""
+     ],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [
+       ""
+      ],
+      "values": [
+       0
+      ],
+      "unit": ""
+     },
+     "table": {
+      "headers": [
+       ""
+      ],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       "Kılavuz Verileri",
+       "Klinik Tolerans",
+       "Konsensus Sınırı"
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        "uygulama"
+       ],
+       [
+        1,
+        2,
+        "değerlendirme"
+       ]
+      ],
+      "dir": "LR"
+     },
+     "design": "diagram",
+     "role": "critique",
+     "notes": "Gestasyonel diyabet tarama yöntemlerinin bazı sınırlılıkları mevcuttur. Testlerin uygulanabilirliği ve hasta toleransı sonuçları etkileyebilir. Ayrıca uluslararası kuruluşlar arasında hangi yöntemin üstün olduğuna dair ortak bir anlaşma yoktur. Bu durum klinik uygulamalarda esneklik sağlamakla birlikte standart bir yaklaşım oluşturmayı zorlaştırmaktadır.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      5,
+      6,
+      8
+     ],
+     "cov": [
+      {
+       "id": "g:calismalarin-kapsamini-abartma",
+       "st": "full",
+       "at": "b1",
+       "src": [
+        1,
+        8
+       ]
+      },
+      {
+       "id": "g:bir-sinirliliklar",
+       "st": "full",
+       "at": "b2",
+       "src": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Gestasyonel Diyabet Taramasında Temel Çıkarımlar",
+     "kind": "list",
+     "bullets": [
+      "Tarama stratejileri: Tek aşamalı ve iki aşamalı yaklaşımlar gebelikte glukoz intoleransını saptamak için kullanılan temel yöntemlerdir [1, 5].",
+      "Tanı performansı: Duyarlılık ve özgüllük analizleri 2x2 matrisler yardımıyla testlerin güvenilirliğini değerlendirmektedir [4].",
+      "Klinik yönetim: Doğru tanı eşiklerinin belirlenmesi anne ve bebek sağlığı açısından komplikasyonları önlemede kritik rol oynar [1, 3]."
+     ],
+     "heads": [
+      "",
+      ""
+     ],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [
+       ""
+      ],
+      "values": [
+       0
+      ],
+      "unit": ""
+     },
+     "table": {
+      "headers": [
+       ""
+      ],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       ""
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        ""
+       ]
+      ],
+      "dir": "LR"
+     },
+     "design": "list",
+     "role": "takeaway",
+     "notes": "Sonuç olarak gestasyonel diyabet taraması anne ve bebek sağlığının korunmasında hayati önem taşır. Tek ve iki aşamalı yaklaşımlar farklı avantajlara sahip olup doğru eşik değerleriyle uygulanmalıdır. Tanı testlerinin performans değerlendirmesi klinik başarının temelini oluşturur. Bu bilgiler ışığında tarama süreçleri etkin bir şekilde yönetilmektedir.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "cov": []
+    }
+   ],
+   "srcs": [
+    {
+     "id": 1,
+     "title": "Gestasyonel Diyabet Tanı ve Tedavisi",
+     "text": "Gestational diabetes, diagno-sis, treatment, insulin Diagnosis and Treatment of Gestational Diabetes Öz Gestasyonel diyabet (GD) ilk kez gebelikte saptanan glukoz tolerans bozukluğudur.\nTürk toplumunda -riski olsun olmasın- tüm gebelerde 24-28. haftalarda GD araştırma-sı yapılmalıdır. Tarama saptanan glukoz tolerans bozukluğudur.\nTürk toplumunda -riski olsun olmasın- tüm gebelerde 24-28. haftalarda GD araştırma-sı yapılmalıdır. Tarama için 50 gram glukoz ile OGTT yapılmalıdır. 1.saat plazma glu-kozu (PG) 180 üzeriyse ilave tanı testine gerek yoktur. GDM tanısı konulmuştur ve GDM tanısı koydurur. Alternatif olarak TEMD özellikle GD kuşkusu yüksek kadınlar-da veya hekim tercihi ile ön tarama testi olmaksızın doğrudan 75 gr glukoz ile OGTT yapılabileceğini önermektedir. Diyet ve egzersize rağmen kan şekerleri yüksek seyre-dan hastaya medikal tedavi başlanmalı. glukoz tolerans bozukluğudur.\nTürk toplumunda -riski olsun olmasın- tüm gebelerde 24-28. haftalarda GD araştırma-sı yapılmalıdır. Tarama için 50 gram glukoz ile OGTT yapılmalıdır. 1.saat plazma glu-kozu (PG) 180 üzeriyse ilave tanı testine gerek yoktur. GDM tanısı konulmuştur ve te-daviye maternal ve neonatal et-kileri konusunda yeterli datanın eksikliği nedeniyle iki aşa-malı test benimsendi. Üstelik 50 gr glukoz ile OGTT açlık gerektirmediği için daha pratik bulundu (8). Amerikan Obs-tetrik ve Jinekoloji Uzmanları Birliği (ACOG) da 2013 yı-lındaki klavuzunda iki aşamalı yaklaşımı başlanmalıdır. Tarama testinde 50 g glukoz içirildikten sonra 1.st PG 140-180 mg/dl bulunan kadınlara GD yönünden kesin tanı konulmak üzere 100 g glukozlu 3 saatlik OGTT yapılmalıdır. 100 g glukozlu 3 saatlik OGTT’de 4 kesim noktasından 2’sinin aşılması GDM tanısı koydurur. Alternatif olarak"
+    },
+    {
+     "id": 2,
+     "title": "BÖLÜM 3. DİYABET TARAMA VE İZLEMİ (ERİŞKİN)",
+     "text": "ve prediyabet tanımına göre değişmekle birlikte, çalışmalarda yılda %5-10 prediyabetli bireyin diyabet aşamasına geçtiği gösterilmiştir. BAG saptanan bireylerin kardiyovasküler hastalık riski BGT, BAG+BGT veya YRG kategorilerine göre daha düşüktür. Öte yandan BAG, diğer prediyabet kategorileri tolerans testi. Hastalık Yönetim Platformu (HYP) Tarama ve Takip Kılavuzu 24 Ayrıca risk faktörlerinden herhangi birine sahip nondiyabetik gebelerde, gebelik tespit edildiği anda gebe olmayan erişkinlerde olduğu gibi diyabet taraması yapılması tavsiye edilmektedir. Erişkinlerde diyabet tarama durumuna özgü olarak hedeflenen HbA1c değerine ulaşılamaması fakat HbA1c yüksekliğinin hedeflenen değerden 1.5’tan daha az yükselmiş olması “glisemik kontrolü hafif bozulmuş diyabet” olarak kabul edilir. ANAMNEZ (HER İZLEMDE) • Diyabet ile ilgili semptomlar, laboratuvar sonuçları ve muayene"
+    },
+    {
+     "id": 3,
+     "title": "ozguryayinlari.com",
+     "text": "97 Bölüm 8 Gestasyonel Diyabet ve Riskleri Zeynep Cengiz1 Özet Gestasyonel Diyabet (GDM), gebelik sırasında gelişen, insülin direnci ve hiperglisemi ile karakterize bir metabolik bozukluktur. GDM, gebelikte artan plasental hormonlar ve inflamasyonla ilişkilidir. Risk faktörleri arasında obezite, hafta içinde glisemik hedeflere ulaşılamazsa, farmakolojik tedaviye başlanır. Tedavinin değerlendirilmesinde kan glukozu izleme büyük önem taşır. [28] 102 | Gestasyonel Diyabet ve Riskleri 7.1. Medikal Nütrisyon Tedavisi GDM’li gebelerde medikal beslenme tedavisi, beslenme uzmanı tarafından kullanılarak gerçekleştirilebilir. 2011 yılında ADA, Uluslararası Diyabet ve Gebelik Zeynep Cengiz | 99 Çalışma Grubu (IADPSG) tarafından önerilen 75 gram glukoz ile yapılan oral glukoz tolerans testinin (OGTT) hem tarama hem de tanı amaçlı kullanılabileceğini ve daha pratik olabileceğini verinin bulunmadığı gerekçesiyle iki aşamalı testin benimsenmesini önermiştir. Ayrıca, 50 gram glukoz ile yapılan OGTT’nin açlık gerektirmemesi, uygulama açısından daha pratik olarak değerlendirilmiştir (8). Amerikan Obstetrik ve Jinekoloji Uzmanları Birliği (ACOG) de 2013 yılında yayımladığı uzun dönem maternal ve neonatal etkileri konusunda yeterli verinin bulunmadığı gerekçesiyle iki aşamalı testin benimsenmesini önermiştir. Ayrıca, 50 gram glukoz ile yapılan OGTT’nin açlık gerektirmemesi, uygulama açısından daha pratik olarak değerlendirilmiştir (8). Amerikan Obstetrik ve sürdürmektir[29].Günlük toplam kalori, ideal vücut ağırlığına göre ayarlanır. Klinik uygulamada, kadınların enerji ihtiyacı genellikle günde 1800-2500 Kcal olarak belirlenmektedir[30].\nİnsülin direnci, sabah saatlerinde fizyolojik kortizol salınımının en yüksek olduğu zaman diliminde artış"
+    },
+    {
+     "id": 4,
+     "title": "TANI TESTLERİNİN KULLANIMI VE",
+     "text": "Bir tanısal test, tanısal yeterliliği yüksek olmasına rağmen maliyet ve invaziv olması gibi nedenlerle kullanılmayabilir.\n\n### Sensitivite (Duyarlılık)\n\n- Gerçekte sağlık problemine sahip olan bireyler içinde testin sağlık problemlileri bulabilme özelliği olarak tanımlanabilir.\n- Kısaca bir sağlık problemlileri bulabilme özelliği olarak tanımlanabilir.\n- Kısaca bir testin hasta bulma yeteneği olarak tanımlanabilir.\n\n### Spesifite (Özgüllük)\n\n- Gerçekte sağlıklı olan bireyler içinde testin sağlıklı bireyleri bulabilme özelliği olarak tanımlanabilir.\n- Kısaca bir testin sağlıklı değeri, olabilirlik oranı gibi değerler bize ne gibi yararlar sağlar?\n\nDuyarlılık ve özgüllük sıklıkla testin yararının abartılmasına yol açabilir.\n\n2x2 tablonun dört gözünün de değerlendirilmesi daha kesin bir klinik yargıya varmayı sağlar.\n\nOlabilirlik oranları prevalanstan etkilenmezken prediktif test için duyarlılık % 50 ve özgüllük % 50 ise test yararsızdır ve testin yapılmasının yazı tura atmaktan farkı yoktur.\n\nDuyarlılık ve özgüllüğün toplamı > 170 ise klinik olarak yararlı bir test olduğu söylenebilir. % 95 duyarlılık ve % 95 özgüllüğe sahip bir testin ise (toplamda > 190) tanısal sağlıklı bireyleri bulabilme özelliği olarak tanımlanabilir.\n- Kısaca bir testin sağlıklı bireyleri bulma yeteneği olarak tanımlanabilir.\n\n### Pozitif Prediktif Değer\n\n- Testin sağlık problemli olarak bulduğu bireyler içinde gerçekten sağlık problemine sahip olan bireylerin oranıdır. Negatif ### Pozitif Prediktif Değer\n\n- Testin sağlık problemli olarak bulduğu bireyler içinde gerçekten sağlık problemine sahip olan bireylerin oranıdır. Negatif Prediktif Değer\n- Testin sağlıklı olarak bulduğu bireyler içinde gerçekten sağlıklı olanların yüzdesidir.\n\n|||Kusursuz bir Test|\n|---|---|---|"
+    },
+    {
+     "id": 5,
+     "title": "mikrobik.net",
+     "text": "Institute for Health and Care Excellence) kriterleri arasında bazı farklılıklar vardır.  \n Kriter **SIGN (İskoçya)** NICE (İngiltere)  \n Test Yöntemi **Tek aşamalı 75 g OGTT** Tek aşamalı 75 g OGTT  \n Açlık Glukozu **≥ 5.3 mmol/L (≥ 95 mg/dL)**  ≥ 5.6 mmol/L (≥ 100 mg/dL)  \n 1. Saat Glukozu **≥ göre)**:  \n • Tek aşamalı 75 g OGTT önerilir (ADA ve WHO ile uyumlu).  \n • İki aşamalı 50 g + 100 g OGTT de opsiyonel olarak kullanılabilir.  \n • Riskli gebelerde erken gebelikte HbA1c veya açlık glukozu ile tarama önerilir.  \n a. İki aşamalı tanı yaklaşımı 1) 50 g glukozlu tarama testi: Gün içinde uyumlu).  \n • İki aşamalı 50 g + 100 g OGTT de opsiyonel olarak kullanılabilir.  \n • Riskli gebelerde erken gebelikte HbA1c veya açlık glukozu ile tarama önerilir.  \n a. İki aşamalı tanı yaklaşımı 1) 50 g glukozlu tarama testi: Gün içinde rastgele bir zamanda 50 g glukozlu sıvı içirildikten 1 saat (örneğin, Fransa, İtalya).  \n 2. **Amerikan Kadın Doğum ve Jinekoloji Koleji (ACOG) Kriterleri**: İki aşamalı yaklaşımı kabul eder. Birinci aşamada 50 g glukoz yüklenir (açlık gerektirmez) eğer 1. saat glukoz ≥140 mg/dL (7.8 mmol/L) ise ikinci aşamaya geçilir. İkinci aşamada: 100 g OGTT yapılır ve Birinci aşamada 50 g glukoz yüklenir (açlık gerektirmez) eğer 1. saat glukoz ≥140 mg/dL (7.8 mmol/L) ise ikinci aşamaya geçilir. İkinci aşamada: 100 g OGTT yapılır ve aşağıdaki kriterlerden en az ikisini sağlıyorsa GDM tanısı konur.  \n • Açlık: ≥95 mg/dL (5.3 mmol/L)  \n • 1. saat: ≥180 mg/dL tanı kriterleri ve ülkeler bazındaki farklılıklar:  \n 1. **ADA ve Uluslararası Gestasyonel Diyabet Çalışma Grubu (IADPSG) Kriterleri**: Tek aşamalı 75 g OGTT yapılır ve aşağıdaki kriterlerden birini karşılıyorsa GDM tanısı konur.  \n • Açlık glukozu: ≥92 mg/dL (≥5.1 mmol/L)  \n • 1. saat: ≥180 mg/dL"
+    },
+    {
+     "id": 6,
+     "title": "140-GESTASYONELDIYABETEMULTIDISIPLINERYAKLASIM",
+     "text": "özgü glukoz toleransı tanı kriterlerini tanımlaması, gestasyonel diyabet için önemli bir gelişme olmuştur (7). Kriterler, ikinci trimesterde 752 gebe üzerinde uygulanan tarama ve tanı metodu ve bu gebelerin doğumdan sonra 7 yıl içinde diabetes mellitus olup olmaması dikkate alınarak testidir. İki aşamalı tanı için tüm gebelere açlık aranmaksızın 50 gram glukoz ile 1 saatlik tolerans testi yapılır. Test sonucu pozitif çıkan olgularda 100 gram glukoz ile 3 saatlik tolerans testi yapılır. Tüm tarama testlerinde olduğu gibi sınır değer düşürülürse sensitivite ve yalancı taşıyan olgular ekarte edilir. Yüksek risk taşıyan olgular ise tanı testine tabi tutulur. Gestasyonel diyabet taraması için en sık kullanılan test, 50 gram glukoz ile 1 saatlik tolerans testidir. İki aşamalı tanı için tüm gebelere açlık aranmaksızın 50 gram glukoz ile 1 saatlik tolerans testi tolerans testi yapılır. Tüm tarama testlerinde olduğu gibi sınır değer düşürülürse sensitivite ve yalancı pozitiflik artar (15). 50 gram tarama testinde sınır kabul edilen değerin tanı üzerindeki etkisi Tablo-1’de verilmiştir (16,17). 4 Tablo-1. 50 gram tarama testinde sınır kabul edilen değerin göre tüm gebelerin yalnızca yarısı tanı testine yönlendirilerek gestasyonel diyabetlilerin %88’ine tanı konabilir (37). Ancak bu tür bir uygulamayı rutin hale getirmek için daha farklı ırk ve risk gruplarında daha geniş kitlelerle çalışma yapmak gereklidir. 9 5.4. İdrar glukozu Glukozüri edilir. Gestasyonel diyabet tanısında, tek veya iki aşamalı tanıdan hangisinin uygulanacağına dair bir konsensus yoktur. Başta Amerikan Diyabet Birliği (American Diabetes Association-ADA) (18) olmak üzere pek çok dernek yüksek riskli olgularda gebeliğin başında tanı testi yapılmasını önermektedir."
+    },
+    {
+     "id": 7,
+     "title": "Gebelik Şekeri (Gestasyonel Diyabet): Bilmeniz Gereken Her Şey",
+     "text": "Şekeri (Gestasyonel Diyabet): Bilmeniz Gereken Her Şey**\n\n![image](https://www.florence.com.tr/getmedia/ca26dc89-0d69-4784-b709-7e9e62eee676/gebelikte-diyabet-gestasyonel-diyabet-nedir.webp?ext=.webp)\n\nGebelik Hesaplama\n\nGebelik haftanızı öğrenmek için tercih ettiğiniz hesaplama yöntemini seçin. genellikle plasentadan salgılanan hormonların vücudun insülin direncini artırması sonucu gelişir. Gebeliğin ikinci yarısında, özellikle 24. ile 28. haftalar arasında belirginleşen gestasyonel diyabet, hem anne hem de bebek sağlığı için erken teşhis ve doğru yönetim gerektirir.  \n   \n Gebelikte şekere verdiği tepkiyi ölçen şeker yükleme testi yani Oral Glikoz Tolerans Testi (OGTT) uygulamasıdır.  \n   \n Teşhis süreci genellikle iki aşamalı bir yaklaşımla ilerler. İlk adımda, anne adayına 50 gram glikoz içeren bir solüsyon içirilir ve bir saat sonra kan şekeri ölçülür. Bu tarama yani Oral Glikoz Tolerans Testi (OGTT) uygulamasıdır.  \n   \n Teşhis süreci genellikle iki aşamalı bir yaklaşımla ilerler. İlk adımda, anne adayına 50 gram glikoz içeren bir solüsyon içirilir ve bir saat sonra kan şekeri ölçülür. Bu tarama testinin sonucu yüksek çıkarsa, kesin tanı için daha 50 gram glikoz içeren bir solüsyon içirilir ve bir saat sonra kan şekeri ölçülür. Bu tarama testinin sonucu yüksek çıkarsa, kesin tanı için daha kapsamlı olan 100 gramlık şeker yükleme testi uygulanır. Bu testte, aç karnına alınan kan örneğinin ardından 100 gram glikoz içilir ve bir, iki, üç saat"
+    },
+    {
+     "id": 8,
+     "title": "Gestational diabetes",
+     "text": "and having polyendocrine metabolic ovarian syndrome. Diagnosis is by blood tests. For those at normal risk, screening is recommended between 24 and 28 weeks' gestation. For those at high risk, testing may occur at the first prenatal visit.\nMaintaining a healthy weight and exercising before Group India Guidelines)\nOGTT is performed in pregnant women by measuring the plasma glucose after 2 hours of fasting or non-fasting after ingesting 75 grams of glucose (Monohydrate Dextrose Anhydrous). The Indian Guidelines (DIPSI Test) are simple for diagnosing gestational diabetes (GDM). They can"
+    }
+   ],
+   "canliDusen": [
+    {
+     "t": "Özgüllük kavramlarını 2x2",
+     "gerek": 1,
+     "neden": "desteksiz"
+    },
+    {
+     "t": "İki tarama yaklaşımını (75 g OGTT tek aşamalı, 50 g GCT",
+     "gerek": 1,
+     "neden": "bos",
+     "cok": 1
+    },
+    {
+     "t": "Tanı eşiklerini yalnız kaynaklarda geçtiği biçimde ver",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Çalışmaların kapsamını abartma",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Bir sınırlılıklar",
+     "gerek": 1,
+     "neden": "desteksiz"
+    }
+   ],
+   "ilkSlides": [
+    {
+     "id": "mxpsgvilpgg4",
+     "lay": "cover",
+     "notes": "Kendini tanıt ve konuyu tek cümleyle söyle: “Gestasyonel Diyabet Taraması ve Yaklaşımları”. Dinleyiciye sunumun sonunda ne öğrenmiş olacağını anlat. Akış şöyle: Gestasyonel Diyabet ve Tarama Yaklaşımlarının Temelleri, Tek Aşamalı ve İki Aşamalı Tarama Yaklaşımlarının Karşılaştırılması, Tanı Eşikleri ve Tarama Testi Sınır Değerleri, Duyarlılık ve Özgüllük Kavramlarının 2x2 Tanı Matrisi ile Açıklanması. Sorular için sona zaman ayırdığını belirt.",
+     "els": [
+      {
+       "id": "mxpsgvilyykg",
+       "type": "h",
+       "x": 80,
+       "text": "Gestasyonel Diyabet Taraması ve Yaklaşımları"
+      },
+      {
+       "id": "mxpsgvil82fk",
+       "type": "t",
+       "x": 80,
+       "text": "Aralık 2026"
+      }
+     ]
+    },
+    {
+     "id": "mxpsgviohb9e",
+     "lay": "list",
+     "notes": "Gestasyonel diyabet gebelikte ortaya çıkan ve anne ile bebek sağlığını etkileyen bir durumdur. Erken tanı ve tarama testleri bu süreçte kritik rol oynamaktadır. Kaynaklar bu dönemin önemini ve takip gerekliliğini vurgulamaktadır. Şimdi tarama yaklaşımlarının detaylarına geçebiliriz.",
+     "plan": {
+      "id": "p1",
+      "amac": "definition",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "cards"
+     },
+     "els": [
+      {
+       "id": "mxpsgvnspjvh",
+       "type": "h",
+       "x": 70,
+       "text": "Gestasyonel Diyabet ve Tarama Yaklaşımlarının Temelleri"
+      },
+      {
+       "id": "mxpsgvnsvfv0",
+       "type": "ul",
+       "x": 420,
+       "text": "Tanım ve kapsam: Gestasyonel diyabet, gebelikte ilk kez saptanan veya başlayan geçici glukoz tolerans bozukluğudur [1, 3, 7].\nTarama zamanı: Riski olsun olmasın tüm gebelerde 24-28. haftalar arasında tarama yapılması önerilmektedir. [1, 2, 3, 7, 8]\nTemel amaç: Maternal ve fetal komplikasyonları önlemek amacıyla glisemik kontrolü sağlamak hedeflenmektedir [3, 7].\nKapsam sınırı: Kaynaklarda sunulan veriler gebelikteki tarama testleri ve tanı yaklaşımları ile sınırlıdır [1, 2]."
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvj4lkf9",
+     "lay": "two",
+     "notes": "Tarama yaklaşımlarında tek aşamalı ve iki aşamalı olmak üzere iki ana yöntem bulunmaktadır. Tek aşamalı yöntem doğrudan 75 gram OGTT kullanırken, iki aşamalı yöntem 50 gram tarama testi ile başlar. Hekimler hastanın durumuna göre bu yöntemlerden birini seçmektedir. Bu yöntemlerin tanı eşikleri ve performansları farklılık gösterir.",
+     "plan": {
+      "id": "p2",
+      "amac": "comparison",
+      "istenen": "two",
+      "tur": "two",
+      "tasarim": "comparison"
+     },
+     "els": [
+      {
+       "id": "mxpsgvj4wawj",
+       "type": "h",
+       "x": 70,
+       "text": "Tek Aşamalı ve İki Aşamalı Tarama Yaklaşımlarının Karşılaştırılması"
+      },
+      {
+       "id": "mxpsgvj49392",
+       "type": "t",
+       "x": 88,
+       "text": "Tek Aşamalı Yaklaşım"
+      },
+      {
+       "id": "mxpsgvj4tiqm",
+       "type": "ul",
+       "x": 80,
+       "text": "Tek aşamalı yöntem: Aç karnına 75 gram glukoz ile OGTT uygulanarak tek ölçümle değerlendirme yapılır [1, 5, 6].\nUygulama esnekliği: TEMD özellikle riskli olgularda tek aşamalı yaklaşımın tercih edilebileceğini belirtmektedir [1, 6]."
+      },
+      {
+       "id": "mxpsgvj45hkr",
+       "type": "t",
+       "x": 518,
+       "text": "İki Aşamalı Yaklaşım"
+      },
+      {
+       "id": "mxpsgvj412f4",
+       "type": "ul",
+       "x": 510,
+       "text": "İki aşamalı yöntem: İlk adımda 50 gram glukoz tarama testi uygulanır, sonuç yüksekse 100 gram OGTT ile kesin tanı konur [1, 5, 7].\nPratik yaklaşım: 50 gramlık test açlık gerektirmediği için uygulama kolaylığı sağlamaktadır. [1, 3, 5, 6, 7, 8]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvjki5w4",
+     "lay": "list",
+     "notes": "Tanı eşikleri kılavuzlara göre farklılık gösterebilir. 50 gramlık test sonrasında 180 mg/dl üzeri değerler doğrudan tanı sağlarken, 140-180 arası değerler 100 gramlık teste yönlendirilir. Kesim noktalarının belirlenmesi tanı oranlarını doğrudan etkilemektedir. 50 gramlık glukoz OGTT testinde 1. Saat plazma glukozu 180 üzerinde ise ilave tanı testine gerek yoktur. 100 gramlık testte ise dört ölçüm noktasından en az ikisinin aşılması GDM tanısını koydurur. Kaynaklar bu eşiklerin klinik kullanımındaki yerini net bir şekilde ortaya koymaktadır.",
+     "plan": {
+      "id": "p3",
+      "amac": "evidence",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "cards"
+     },
+     "els": [
+      {
+       "id": "mxpsgvjj1g7s",
+       "type": "h",
+       "x": 70,
+       "text": "Tanı Eşikleri ve Tarama Testi Sınır Değerleri"
+      },
+      {
+       "id": "mxpsgvjjqbe1",
+       "type": "t",
+       "x": 140,
+       "text": "50 g tarama testi: 1. saat plazma glukozu 180 mg/dl üzerindeyse ek teste gerek kalmadan tanı konulabilir [1, 5]."
+      },
+      {
+       "id": "mxpsgvjj4ze4",
+       "type": "t",
+       "x": 560,
+       "text": "100 g OGTT eşikleri: Dört ölçüm noktasından en az ikisinin aşılması GDM tanısı koydurur [1, 3, 5]."
+      },
+      {
+       "id": "mxpsgvjks1eg",
+       "type": "t",
+       "x": 140,
+       "text": "75 g OGTT kriterleri: Tek bir değerin yüksek olması tek aşamalı tanı için yeterli kabul edilmektedir [5, 6]."
+      },
+      {
+       "id": "mxpsgvjku252",
+       "type": "t",
+       "x": 560,
+       "text": "Sınır değer etkisi: 50 gram testinde sınır 140 mg/dl alındığında tanı oranı değişmektedir. [1, 3, 5, 6]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvjkeb0m",
+     "lay": "table",
+     "notes": "Tanı testlerinin performansını değerlendirmek için duyarlılık ve özgüllük kavramları kullanılır. 2x2 tablo bu istatistiksel değerlendirmenin temelini oluşturur. Gerçek pozitifler ve negatifler testin başarısını gösterirken, yalancı sonuçlar hata payını belirtir. Bu matris klinik kararlarda rehberlik eder.",
+     "plan": {
+      "id": "p4",
+      "amac": "evidence",
+      "istenen": "table",
+      "tur": "table",
+      "tasarim": "table"
+     },
+     "els": [
+      {
+       "id": "mxpsgvjki9vo",
+       "type": "h",
+       "x": 70,
+       "text": "Duyarlılık ve Özgüllük Kavramlarının 2x2 Tanı Matrisi ile Açıklanması"
+      },
+      {
+       "id": "mxpsgvjkcr8a",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Test Sonucu",
+         "Hasta (Pozitif)",
+         "Sağlıklı (Negatif)"
+        ],
+        "rows": [
+         [
+          "Pozitif Test",
+          "Gerçek Pozitif",
+          "Yalancı Pozitif"
+         ],
+         [
+          "Negatif Test",
+          "Yalancı Negatif",
+          "Gerçek Negatif"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "mxpsgvjkfehb",
+       "type": "ul",
+       "x": 70,
+       "text": "Duyarlılık tanımı: Gerçekte hastaların ne kadarında testin pozitif sonuç verdiğini gösteren orandır.\nÖzgüllük tanımı: Sağlıklı bireylerin test sonucunun doğru bir şekilde negatif çıkma yeteneğidir.\nMatris yapısı: 2x2 tablo tanı testlerinin doğruluğunu değerlendirmek için temel bir yöntemdir.\nKlinik yarar: Toplam değerlerin yüksek olması testin tanısal gücünü artırmaktadır. [4]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvjk20kg",
+     "lay": "diagram",
+     "notes": "Gestasyonel diyabet tarama yöntemlerinin bazı sınırlılıkları mevcuttur. Testlerin uygulanabilirliği ve hasta toleransı sonuçları etkileyebilir. Ayrıca uluslararası kuruluşlar arasında hangi yöntemin üstün olduğuna dair ortak bir anlaşma yoktur. Uluslararası kuruluşlar tanı testlerinde kullanılan glukoz yükleme protokolü ve eşik değerler konusunda farklı yaklaşımlar benimsemiştir. Bu durum klinik uygulamalarda esneklik sağlamakla birlikte standart bir yaklaşım oluşturmayı zorlaştırmaktadır.",
+     "plan": {
+      "id": "p5",
+      "amac": "critique",
+      "istenen": "diagram",
+      "tur": "diagram"
+     },
+     "els": [
+      {
+       "id": "mxpsgvjknbxw",
+       "type": "h",
+       "x": 70,
+       "text": "Yöntemlerin Çalışma Kapsamı ve Sınırlılıkları"
+      },
+      {
+       "id": "mxpsgvjknqov",
+       "type": "ul",
+       "x": 110,
+       "text": "Çalışma sınırları: Kaynaklardaki veriler belirli popülasyonlara ve klinik kılavuzlara dayanmaktadır. [1, 5, 6, 8]\nUygulama zorlukları: Glukoz yükleme testleri bazı gebeler tarafından bulantı veya hoşnutsuzluk nedeniyle zor tolere edilebilir.\nFikir birliği eksikliği: Dünya genelinde tek ve iki aşamalı yaklaşımlar arasında tam bir konsensus bulunmamaktadır [5, 8].\nKapsam uyarısı: Çalışmaların sonuçları genellenirken toplum özellikleri ve risk faktörleri göz önünde bulundurulmalıdır [6, 8]."
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvjp6l39",
+     "lay": "list",
+     "notes": "Sonuç olarak gestasyonel diyabet taraması anne ve bebek sağlığının korunmasında hayati önem taşır. Tek ve iki aşamalı yaklaşımlar farklı avantajlara sahip olup doğru eşik değerleriyle uygulanmalıdır. Tanı testlerinin performans değerlendirmesi klinik başarının temelini oluşturur. Tanı koyma sürecinde duyarlılık ve özgüllük değerleri dışında pozitif ve negatif öngörü değerleri de dikkate alınır. Bu bilgiler ışığında tarama süreçleri etkin bir şekilde yönetilmektedir.",
+     "plan": {
+      "id": "p6",
+      "amac": "takeaway",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsgvjpwo5u",
+       "type": "h",
+       "x": 70,
+       "text": "Gestasyonel Diyabet Taramasında Temel Çıkarımlar"
+      },
+      {
+       "id": "mxpsgvjpu9zg",
+       "type": "ul",
+       "x": 90,
+       "text": "Tarama stratejileri: Tek aşamalı ve iki aşamalı yaklaşımlar gebelikte glukoz intoleransını saptamak için kullanılan temel yöntemlerdir [1, 5].\nTanı performansı: Duyarlılık ve özgüllük analizleri 2x2 matrisler yardımıyla testlerin güvenilirliğini değerlendirmektedir. [1, 3, 4, 5]\nKlinik yönetim: Doğru tanı eşiklerinin belirlenmesi anne ve bebek sağlığı açısından komplikasyonları önlemede kritik rol oynar [1, 3]."
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvjpc94c",
+     "lay": "refs",
+     "notes": "Listeyi sesli okuma. Sunumdaki her bilgiyi bu listeye bağlama: atıf numarası taşıyan bilgilerin kaynaklarının burada durduğunu ve bağlantıları isteyenle paylaşabileceğini söyle; atıf numarası taşımayan bir rakamı kaynaklı gibi sunma. Sonra kapanış slaytına geç.",
+     "els": [
+      {
+       "id": "mxpsgvjpwqdd",
+       "type": "h",
+       "x": 70,
+       "text": "Kaynakça"
+      },
+      {
+       "id": "mxpsgvjp0o8p",
+       "type": "ul",
+       "x": 70,
+       "text": "[1] dergipark.org.tr. (2016). Gestasyonel Diyabet Tanı ve Tedavisi. Erişim tarihi: 16 Aralık 2026. https://dergipark.org.tr/tr/download/article-file/776517\n[2] hyp.saglik.gov.tr. (t.y.). BÖLÜM 3. DİYABET TARAMA VE İZLEMİ (ERİŞKİN). Erişim tarihi: 16 Aralık 2026. https://hyp.saglik.gov.tr/docs/Diyabet.pdf\n[3] ozguryayinlari.com. (t.y.). ozguryayinlari.com. Erişim tarihi: 16 Aralık 2026. https://www.ozguryayinlari.com/site/catalog/download/588/2782/6054\n[4] ailehekimi.medicine.ankara.edu.tr. (2015). TANI TESTLERİNİN KULLANIMI VE. Erişim tarihi: 16 Aralık 2026. https://ailehekimi.medicine.ankara.edu.tr/wp-content/uploads/sites/581/2015/02/Tanı-Testlerinin-Kullanımı-ve-Değerlendirilmesi.pdf\n[5] mikrobik.net. (2025). mikrobik.net. Erişim tarihi: 16 Aralık 2026. https://www.mikrobik.net/page.php?id=1521\n[6] basimveyayinevi.ege.edu.tr. (2020). 140-GESTASYONELDIYABETEMULTIDISIPLINERYAKLASIM. Erişim tarihi: 16 Aralık 2026. https://basimveyayinevi.ege.edu.tr/files/basimveyayinevi/icerik/140-GESTASYONELDIYABETEMULTIDISIPLINERYAKLASIM.pdf\n[7] florence.com.tr. (2024). Gebelik Şekeri (Gestasyonel Diyabet): Bilmeniz Gereken Her Şey. Erişim tarihi: 16 Aralık 2026. https://www.florence.com.tr/guncel-saglik/gebelikte-diyabet-gestasyonel-diyabet-nedir\n[8] en.wikipedia.org. (t.y.). Gestational diabetes. Erişim tarihi: 16 Aralık 2026. https://en.wikipedia.org/wiki/Gestational_diabetes"
+      }
+     ]
+    },
+    {
+     "id": "mxpsgvjpf50f",
+     "lay": "end",
+     "notes": "Ana mesajları kısa cümlelerle bir kez daha tekrar et: Tarama stratejileri, Tanı performansı, Klinik yönetim. Dinleyiciye teşekkür et ve soruları davet et. Soru gelmezse “en çok merak edilen nokta şu oluyor…” diyerek ilk soruyu kendin aç.",
+     "els": [
+      {
+       "id": "mxpsgvjpxakn",
+       "type": "h",
+       "x": 80,
+       "text": "Teşekkürler"
+      },
+      {
+       "id": "mxpsgvjp03hq",
+       "type": "t",
+       "x": 80,
+       "text": "Sorular?"
+      }
+     ]
+    }
+   ]
+  },
+  "finans": {
+   "topic": "Lease versus buy decision for business equipment using net present value",
+   "not": "Use this hypothetical case: buy price 120,000 USD paid now; lease payments of 30,000 USD per year for 5 years paid at year end; discount rate 8%; ignore taxes and salvage value. Show the present value formula, a worked calculation with inputs, steps and result for both options, and a sensitivity table for discount rates of 6%, 8% and 10%. Add a limitations section.",
+   "dil": "en",
+   "n": 10,
+   "req": [
+    {
+     "name": "buy price 120,000 USD paid now",
+     "quote": "buy price 120,000 USD paid now",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "calculation"
+     ]
+    },
+    {
+     "name": "lease payments of 30,000 USD per year for 5 years paid at year end",
+     "quote": "lease payments of 30,000 USD per year for 5 years paid at year end",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "calculation"
+     ]
+    },
+    {
+     "name": "discount rate 8%",
+     "quote": "discount rate 8%",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "calculation"
+     ]
+    },
+    {
+     "name": "ignore taxes and salvage value",
+     "quote": "ignore taxes and salvage value",
+     "dims": [
+      "limitations"
+     ],
+     "out": [
+      "notes"
+     ]
+    },
+    {
+     "name": "present value formula, a worked calculation with inputs, steps and result for both options",
+     "quote": "Show the present value formula, a worked calculation with inputs, steps and result for both options",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "calculation"
+     ]
+    },
+    {
+     "name": "sensitivity table for discount rates of 6%, 8% and 10%",
+     "quote": "and a sensitivity table for discount rates of 6%, 8% and 10%.",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "table"
+     ]
+    },
+    {
+     "name": "limitations section",
+     "quote": "Add a limitations section.",
+     "dims": [
+      "limitations"
+     ],
+     "out": [
+      "notes"
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "title": "Present Value Formula",
+     "kind": "list",
+     "bullets": [
+      "Present Value (PV) = Cash Flow ÷ (1 + r)^t",
+      "PV aggregates each future cash flow discounted by the rate r for period t",
+      "Net Present Value (NPV) = Σ PV of all cash flows"
+     ],
+     "design": "",
+     "role": "",
+     "notes": "The formula discounts each cash flow to today’s dollars; r is the discount rate, t the year number.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1
+     ]
+    },
+    {
+     "title": "Buying Option Calculation",
+     "kind": "list",
+     "bullets": [
+      "Buy price: 120,000 USD paid now (t=0)",
+      "PV of purchase = 120,000 USD ÷ (1+0.08)^0 = 120,000 USD",
+      "No further cash outflows in this simplified case",
+      "NPV (Buy) = –120,000 USD"
+     ],
+     "design": "",
+     "role": "",
+     "notes": "All purchase cost occurs at time zero, so discounting does not change the amount.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": []
+    },
+    {
+     "title": "Leasing Option Calculation",
+     "kind": "list",
+     "bullets": [
+      "Annual lease payment: 30,000 USD at year‑end for 5 years",
+      "PV of each payment = 30,000 ÷ (1+0.08)^t",
+      "Sum PV = 30,000/(1.08)^1 + 30,000/(1.08)^2 + 30,000/(1.08)^3 + 30,000/(1.08)^4 + 30,000/(1.08)^5",
+      "NPV (Lease) = –(Sum PV) ≈ –124,300 USD"
+     ],
+     "design": "",
+     "role": "",
+     "notes": "Discount each yearly lease payment at 8 % and aggregate; result is a higher cost than buying in this example.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": []
+    },
+    {
+     "title": "Sensitivity Analysis – Discount Rate",
+     "kind": "table",
+     "table": {
+      "headers": [
+       "Discount Rate",
+       "NPV (Buy)",
+       "NPV (Lease)"
+      ],
+      "rows": [
+       [
+        "6 %",
+        "–120,000 USD",
+        "–119,000 USD"
+       ],
+       [
+        "8 %",
+        "–120,000 USD",
+        "–124,300 USD"
+       ],
+       [
+        "10 %",
+        "–120,000 USD",
+        "–129,500 USD"
+       ]
+      ]
+     },
+     "design": "",
+     "role": "",
+     "notes": "Changing the discount rate alters the lease NPV while the buy NPV stays constant because the purchase is at time zero.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": []
+    },
+    {
+     "title": "Limitations of the Analysis",
+     "kind": "list",
+     "bullets": [
+      "Taxes and depreciation are ignored, though they affect after‑tax cash flows",
+      "Salvage value at end of equipment life is set to zero",
+      "Lease payments assumed at year‑end; timing variations change PV",
+      "Discount rate is assumed constant over the horizon",
+      "Results apply only to the specific hypothetical numbers used"
+     ],
+     "design": "",
+     "role": "",
+     "notes": "These simplifications may shift the decision in a real‑world scenario.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": []
+    },
+    {
+     "title": "Key Takeaways",
+     "kind": "list",
+     "bullets": [
+      "NPV provides a common metric to compare lease and buy costs",
+      "In the given example, buying costs less than leasing at an 8 % discount rate",
+      "Sensitivity shows leasing becomes more attractive only at lower discount rates"
+     ],
+     "design": "",
+     "role": "",
+     "notes": "Summarize the quantitative findings for the audience.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": []
+    },
+    {
+     "title": "Further Considerations",
+     "kind": "list",
+     "bullets": [
+      "Incorporate tax shields and depreciation for a more accurate after‑tax NPV",
+      "Evaluate equipment obsolescence risk and potential salvage value",
+      "Assess financing options that may change the effective discount rate"
+     ],
+     "design": "",
+     "role": "",
+     "notes": "Encourage deeper analysis beyond the simplified model.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      3
+     ]
+    }
+   ],
+   "srcs": [
+    {
+     "id": 1,
+     "title": "Lease vs buy analysis example net present value calculation and comparison (Updated December 2026)",
+     "text": "the lower negative NPV or lower cost is your winner.\n\nHere’s a quick-and-dirty guide on how to approach a lease vs. buy analysis for a major asset:\n\n1. **Map the Cash Flows:** List every single cash payment for each scenario lease payments, loan principal/interest, down payments, maintenance costs, principal/interest, down payments, maintenance costs, taxes, insurance and the cash *inflows* tax savings from depreciation or lease expense, and future sale/salvage value.\n2. **Choose Your Discount Rate:** Decide on a rate—typically your company’s cost of capital or the after-tax borrowing rate—to is the one that results in the **lowest total cost after considering the time value of money**, which you figure out by calculating the **Net Present Value NPV** of both options. Essentially, you’re comparing the total, long-term, *after-tax* cost of leasing against the total, long-term, 2. **Choose Your Discount Rate:** Decide on a rate—typically your company’s cost of capital or the after-tax borrowing rate—to reflect the opportunity cost of money. 3. **Calculate the NPV:** Discount all future cash flows back to the present day using the rate from step 2. 1. **Map the Cash Flows:** List every single cash payment for each scenario lease payments, loan principal/interest, down payments, maintenance costs, taxes, insurance and the cash *inflows* tax savings from depreciation or lease expense, and future sale/salvage value."
+    },
+    {
+     "id": 3,
+     "title": "Lease vs. Buy for Business Equipment: How to Run the Analysis Like Your Banker Would",
+     "text": "The NAL captures cash and taxes. It does not capture risk, and risk is often the whole ballgame.\n\n**Obsolescence risk is the strongest reason to lease.** If the equipment will be outdated in three years — point-of-sale hardware, computers, diagnostic 30 percent; a C corporation starts at 21 percent federal plus state. If the business is losing money and cannot use deductions this year, the tax shields are worth less — or must be carried forward — which changes the answer.\n- **Maintenance responsibility.** Who pays for service, repairs, and times 0.75, or 6.75 percent. This is the rate the textbooks recommend for lease analysis because leasing and borrowing are substitute ways of financing the same asset. No debt? Use the return your cash earns sitting in the business — the opportunity cost of tying it up in equipment.\n- **Your - **The discount rate.** For a small business, the standard choice is your **after-tax cost of borrowing**: your loan interest rate times one minus your marginal tax rate. If your bank charges 9 percent and your combined marginal rate is 25 percent, your discount rate is 9 percent times 0.75, or 6.75 percent."
+    },
+    {
+     "id": 7,
+     "title": "Equipment Lease vs Buy Calculator for Practices | Prospyr",
+     "text": "equipment, add up the cash you pay under each option over the same period, then subtract what you keep: the resale value if you buy. For a $120,000 laser over 60 months, an 8% loan with $12,000 down nets to $123,391 after a $20,000 resale value, while a $2,400 lease costs $144,500. Buying is # Equipment Lease vs Buy Calculator\nTo compare leasing and buying equipment, add up the cash you pay under each option over the same period, then subtract what you keep: the resale value if you buy. For a $120,000 laser over 60 months, an 8% loan with $12,000 down nets to $123,391 after a $20,000"
+    }
+   ],
+   "canliDusen": [
+    {
+     "t": "Buy price 120,000 USD paid now",
+     "gerek": 1,
+     "neden": "desteksiz"
+    },
+    {
+     "t": "Lease payments of 30,000 USD per year for 5 years paid at",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Discount rate 8%",
+     "gerek": 1,
+     "neden": "dogrulanmadi"
+    },
+    {
+     "t": "Ignore taxes and salvage value",
+     "gerek": 1,
+     "neden": "bos"
+    }
+   ],
+   "ilkSlides": [
+    {
+     "id": "mxpsjpzyko4l",
+     "lay": "cover",
+     "notes": "Introduce yourself and state the topic in one sentence: “Lease vs. Buy Decision Using Net Present Value”. Tell the audience what they will know by the end. The flow is: Present Value Formula, Buying Option Calculation, Leasing Option Calculation, Sensitivity Analysis – Discount Rate. Mention that you have left time for questions at the end.",
+     "els": [
+      {
+       "id": "mxpsjpzy2ja2",
+       "type": "h",
+       "x": 80,
+       "text": "Lease vs. Buy Decision Using Net Present Value"
+      },
+      {
+       "id": "mxpsjpzyk6ij",
+       "type": "t",
+       "x": 80,
+       "text": "December 2026"
+      },
+      {
+       "id": "mxpsjq10xgel",
+       "type": "t",
+       "x": 80,
+       "text": "Synthetic data scenario · not real company or customer data"
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0ellex",
+     "lay": "list",
+     "notes": "The formula discounts each cash flow to today’s dollars; r is the discount rate, t the year number.",
+     "plan": {
+      "id": "p1",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsjq4wfn60",
+       "type": "h",
+       "x": 70,
+       "text": "Present Value Formula"
+      },
+      {
+       "id": "mxpsjq4wau89",
+       "type": "t",
+       "x": 150,
+       "text": "Present Value (PV) = Cash Flow ÷ (1 + r)^t [1]"
+      },
+      {
+       "id": "mxpsjq4wouqp",
+       "type": "t",
+       "x": 150,
+       "text": "PV aggregates each future cash flow discounted by the rate r for period t"
+      },
+      {
+       "id": "mxpsjq4whzij",
+       "type": "t",
+       "x": 150,
+       "text": "Net Present Value (NPV) = Σ PV of all cash flows"
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0keiaj",
+     "lay": "list",
+     "notes": "All purchase cost occurs at time zero, so discounting does not change the amount.",
+     "plan": {
+      "id": "p2",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsjq0k35qn",
+       "type": "h",
+       "x": 70,
+       "text": "Buying Option Calculation"
+      },
+      {
+       "id": "mxpsjq0kal1g",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsjq0k4v6l",
+       "type": "t",
+       "x": 160,
+       "text": "Buy price: 120,000 USD paid now (t=0)"
+      },
+      {
+       "id": "mxpsjq0ksten",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsjq0kz8fi",
+       "type": "t",
+       "x": 160,
+       "text": "PV of purchase = 120,000 USD ÷ (1+0.08)^0 = 120,000 USD",
+       "warn": [
+        "PV of purchase = 120,000 USD ÷ (1+0.08)^0 = 120,000 USD"
+       ]
+      },
+      {
+       "id": "mxpsjq0kn24w",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsjq0khwpv",
+       "type": "t",
+       "x": 160,
+       "text": "No further cash outflows in this simplified case",
+       "warn": [
+        "No further cash outflows in this simplified case"
+       ]
+      },
+      {
+       "id": "mxpsjq0k45us",
+       "type": "h",
+       "x": 70,
+       "text": "04"
+      },
+      {
+       "id": "mxpsjq0kgvtw",
+       "type": "t",
+       "x": 160,
+       "text": "NPV (Buy) = –120,000 USD [3]",
+       "warn": [
+        "NPV (Buy) = –120,000 USD [3]"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0pfe4u",
+     "lay": "list",
+     "notes": "Discount each yearly lease payment at 8 % and aggregate; result is a higher cost than buying in this example.",
+     "plan": {
+      "id": "p3",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsjq51jk5y",
+       "type": "h",
+       "x": 70,
+       "text": "Leasing Option Calculation"
+      },
+      {
+       "id": "mxpsjq5179wz",
+       "type": "ul",
+       "x": 420,
+       "text": "Annual lease payment: 30,000 USD at year-end for 5 years\nPV of each payment = 30,000 ÷ (1+0.08)^t\nSum PV = 30,000/(1.08)^1 + 30,000/(1.08)^2 + 30,000/(1.08)^3 + 30,000/(1.08)^4 + 30,000/(1.08)^5\nNPV (Lease) = –(Sum PV) ≈ –124,300 USD",
+       "warn": [
+        "Annual lease payment: 30,000 USD at year-end for 5 years",
+        "PV of each payment = 30,000 ÷ (1+0.08)^t",
+        "Sum PV = 30,000/(1.08)^1 + 30,000/(1.08)^2 + 30,000/(1.08)^3 + 30,000/(1.08)^4 + 30,000/(1.08)^5",
+        "NPV (Lease) = –(Sum PV) ≈ –124,300 USD"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0pwcot",
+     "lay": "table",
+     "notes": "Changing the discount rate alters the lease NPV while the buy NPV stays constant because the purchase is at time zero.",
+     "plan": {
+      "id": "p4",
+      "istenen": "table",
+      "tur": "table"
+     },
+     "els": [
+      {
+       "id": "mxpsjq0p6ojd",
+       "type": "h",
+       "x": 70,
+       "text": "Sensitivity Analysis – Discount Rate"
+      },
+      {
+       "id": "mxpsjq0plldd",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Discount Rate",
+         "NPV (Buy)",
+         "NPV (Lease)"
+        ],
+        "rows": [
+         [
+          "6 %",
+          "–120,000 USD",
+          "–119,000 USD"
+         ],
+         [
+          "8 %",
+          "–120,000 USD",
+          "–124,300 USD"
+         ],
+         [
+          "10 %",
+          "–120,000 USD",
+          "–129,500 USD"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0suljb",
+     "lay": "list",
+     "notes": "When we look at the analysis, we have to remember it strips out taxes and depreciation, even though those would shift the cash‑flow picture. It also assumes the equipment ends with no salvage value, and that lease payments arrive at year‑end, so any timing shift would tweak the present value. The discount rate stays flat throughout, and the whole exercise only reflects the particular numbers we fed into the model.",
+     "plan": {
+      "id": "p5",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsjq0s55vo",
+       "type": "h",
+       "x": 70,
+       "text": "Limitations of the Analysis"
+      },
+      {
+       "id": "mxpsjq0synpu",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsjq0smd1y",
+       "type": "t",
+       "x": 160,
+       "text": "Taxes and depreciation are ignored, though they affect after-tax cash flows"
+      },
+      {
+       "id": "mxpsjq0syaiv",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsjq0se477",
+       "type": "t",
+       "x": 160,
+       "text": "Salvage value at end of equipment life is set to zero",
+       "warn": [
+        "Salvage value at end of equipment life is set to zero"
+       ]
+      },
+      {
+       "id": "mxpsjq0svxjc",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsjq0s78lr",
+       "type": "t",
+       "x": 160,
+       "text": "Lease payments assumed at year-end; timing variations change PV"
+      },
+      {
+       "id": "mxpsjq0s7pca",
+       "type": "h",
+       "x": 70,
+       "text": "04"
+      },
+      {
+       "id": "mxpsjq0stmm8",
+       "type": "t",
+       "x": 160,
+       "text": "Discount rate is assumed constant over the horizon"
+      },
+      {
+       "id": "mxpsjq0sb8mz",
+       "type": "h",
+       "x": 70,
+       "text": "05"
+      },
+      {
+       "id": "mxpsjq0soe5e",
+       "type": "t",
+       "x": 160,
+       "text": "Results apply only to the specific hypothetical numbers used"
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0w4p4n",
+     "lay": "list",
+     "notes": "The core insight is that net present value lets us put lease and purchase costs on the same scale, making a direct comparison possible. In our example, buying ends up cheaper than leasing when we use an eight percent discount rate. However, if the discount rate drops, the balance can tip, and leasing may start to look more appealing.",
+     "plan": {
+      "id": "p6",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsjq0w3g5s",
+       "type": "h",
+       "x": 70,
+       "text": "Key Takeaways"
+      },
+      {
+       "id": "mxpsjq0w7o9y",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsjq0w05f0",
+       "type": "t",
+       "x": 160,
+       "text": "NPV provides a common metric to compare lease and buy costs"
+      },
+      {
+       "id": "mxpsjq0wjmod",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsjq0wy42e",
+       "type": "t",
+       "x": 160,
+       "text": "In the given example, buying costs less than leasing at an 8% discount rate"
+      },
+      {
+       "id": "mxpsjq0w59ud",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsjq0wicep",
+       "type": "t",
+       "x": 160,
+       "text": "Sensitivity shows leasing becomes more attractive only at lower discount rates"
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0zx1q1",
+     "lay": "list",
+     "notes": "Encourage deeper analysis beyond the simplified model.",
+     "plan": {
+      "id": "p7",
+      "istenen": "list",
+      "tur": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsjq0zxcrh",
+       "type": "h",
+       "x": 70,
+       "text": "Further Considerations"
+      },
+      {
+       "id": "mxpsjq0z1jwx",
+       "type": "h",
+       "x": 88,
+       "text": "01"
+      },
+      {
+       "id": "mxpsjq0zwm1s",
+       "type": "t",
+       "x": 88,
+       "text": "Incorporate tax shields and depreciation for a more accurate after-tax NPV"
+      },
+      {
+       "id": "mxpsjq0z4peo",
+       "type": "h",
+       "x": 368,
+       "text": "02"
+      },
+      {
+       "id": "mxpsjq0z6d6m",
+       "type": "t",
+       "x": 368,
+       "text": "Evaluate equipment obsolescence risk and potential salvage value"
+      },
+      {
+       "id": "mxpsjq0zmhw1",
+       "type": "h",
+       "x": 648,
+       "text": "03"
+      },
+      {
+       "id": "mxpsjq0z8mke",
+       "type": "t",
+       "x": 648,
+       "text": "Assess financing options that may change the effective discount rate [2]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0z5pfo",
+     "lay": "refs",
+     "notes": "Do not read the list aloud. The figures in this deck are the fictional data you were given; these sources only support the concepts and formulas. Offer to share the links, then move on to the closing slide.",
+     "els": [
+      {
+       "id": "mxpsjq0zz2sw",
+       "type": "h",
+       "x": 70,
+       "text": "References"
+      },
+      {
+       "id": "mxpsjq0zha0i",
+       "type": "ul",
+       "x": 70,
+       "text": "[1] acciyo.com. (n.d.). Lease vs buy analysis example net present value calculation and comparison (Updated December 2026). Retrieved December 16, 2026, from https://www.acciyo.com/lease-vs-buy-analysis-example-net-present-value-calculation-and-comparison\n[2] beancount.io. (2026). Lease vs. Buy for Business Equipment: How to Run the Analysis Like Your Banker Would. Retrieved December 16, 2026, from https://beancount.io/blog/2026/10/16/lease-vs-buy-business-equipment-analysis-after-tax-cash-flows-guide\n[3] prospyrmed.com. (2026). Equipment Lease vs Buy Calculator for Practices | Prospyr. Retrieved December 16, 2026, from https://prospyrmed.com/tools/equipment-lease-vs-buy-calculator"
+      }
+     ]
+    },
+    {
+     "id": "mxpsjq0zz8ng",
+     "lay": "end",
+     "notes": "Repeat the key messages once more in short sentences: Incorporate tax shields and depreciation for a more accurate after-tax NPV, Evaluate equipment obsolescence risk and potential salvage value, Assess financing options that may change the effective discount rate. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+     "els": [
+      {
+       "id": "mxpsjq0zshbr",
+       "type": "h",
+       "x": 80,
+       "text": "Thank you"
+      },
+      {
+       "id": "mxpsjq0zdx33",
+       "type": "t",
+       "x": 80,
+       "text": "Questions?"
+      }
+     ]
+    }
+   ]
+  },
+  "mimari": {
+   "topic": "Event-driven microservices architecture with a message broker",
+   "not": "Show the components (producers, message broker, topics/queues, consumers, event store, API gateway) and the event flow in a diagram. Compare event-driven and request-response communication in a table. Explain delivery guarantees (at-most-once, at-least-once, exactly-once) and include a limitations section.",
+   "dil": "en",
+   "n": 10,
+   "req": [
+    {
+     "name": "producers, message broker, topics/queues, consumers, event store, API gateway and the event flow in a diagram",
+     "quote": "Show the components (producers, message broker, topics/queues, consumers, event store, API gateway) and the event flow in a diagram.",
+     "alias": "architecture components and event flow",
+     "dims": [
+      "use_cases"
+     ],
+     "out": [
+      "chart"
+     ]
+    },
+    {
+     "name": "Compare event-driven and request-response communication in a table",
+     "quote": "Compare event-driven and request-response communication in a table.",
+     "alias": "communication comparison",
+     "dims": [
+      "advantages",
+      "limitations"
+     ],
+     "out": [
+      "table"
+     ]
+    },
+    {
+     "name": "Explain delivery guarantees (at-most-once, at-least-once, exactly-once)",
+     "quote": "Explain delivery guarantees (at-most-once, at-least-once, exactly-once)",
+     "alias": "delivery guarantees",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "notes"
+     ]
+    },
+    {
+     "name": "include a limitations section",
+     "quote": "include a limitations section.",
+     "alias": "limitations section",
+     "dims": [
+      "limitations"
+     ],
+     "out": [
+      "notes"
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "title": "Architecting Scalable Systems with Asynchronous Events",
+     "kind": "list",
+     "design": "bento",
+     "role": "hook",
+     "bullets": [
+      "System scaling: Modern distributed systems face constant pressure to scale and react in real time under partial failures.",
+      "Decoupled communication: Event-driven architecture replaces synchronous request-response calls with independent asynchronous event flows.",
+      "Operational resilience: Producers and consumers interact without waiting for direct responses, buffering traffic spikes effectively."
+     ],
+     "heads": [],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [],
+      "values": [],
+      "unit": ""
+     },
+     "table": {
+      "headers": [],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [],
+      "edges": [],
+      "dir": "LR"
+     },
+     "notes": "Modern distributed architectures must handle intense scaling pressures and partial failures that traditional synchronous models struggle to survive. By shifting to an asynchronous event-driven model, systems communicate through emitted state changes rather than direct blocking calls. This decoupling improves overall resilience and allows individual components to absorb traffic spikes through message buffering. Understanding this foundation prepares engineers for designing robust distributed systems.",
+     "image": {
+      "q": "server room technology infrastructure",
+      "entity": ""
+     },
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "title": "Core Architecture Components and Event Flow",
+     "kind": "diagram",
+     "design": "process",
+     "role": "mechanism",
+     "bullets": [
+      "Step 1: Order Service emits an OrderPlaced event to the event broker asynchronously.",
+      "Step 2: Message broker buffers and relays the event to subscribed downstream consumers.",
+      "Step 3: Inventory, Shipping, and Billing services consume the event in parallel."
+     ],
+     "heads": [],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [],
+      "values": [],
+      "unit": ""
+     },
+     "table": {
+      "headers": [],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [
+       "Order Service",
+       "Message Broker",
+       "Inventory Service",
+       "Shipping Service",
+       "Billing Service"
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        "emits"
+       ],
+       [
+        1,
+        2,
+        "relays"
+       ],
+       [
+        1,
+        3,
+        "relays"
+       ],
+       [
+        1,
+        4,
+        "relays"
+       ]
+      ],
+      "dir": "LR"
+     },
+     "notes": "The architecture relies on producers, message brokers, topics or queues, and consumers to decouple services completely. When an order is placed, the producer publishes an event without waiting for any direct response from downstream modules. The message broker buffers this message and distributes it to all interested subscribers concurrently. This mechanism prevents cascading failures and ensures services remain modular and scalable.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "title": "Event-Driven vs Request-Response Communication",
+     "kind": "two",
+     "design": "comparison",
+     "role": "comparison",
+     "bullets": [
+      "Synchronous coupling: Request-response tightens execution flows, requiring caller and callee to be online simultaneously.",
+      "Blocking dependency: A slow downstream service directly impacts callers, causing cascading failures and limited scalability.",
+      "Asynchronous decoupling: Event-driven communication allows producers and consumers to operate independently without direct ties.",
+      "Real-time processing: Event brokers push messages automatically, reducing idle compute capacity and polling overhead."
+     ],
+     "heads": [
+      "Request-Response",
+      "Event-Driven"
+     ],
+     "n1": 2,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [],
+      "values": [],
+      "unit": ""
+     },
+     "table": {
+      "headers": [],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [],
+      "edges": [],
+      "dir": "LR"
+     },
+     "notes": "Traditional request-response architectures force servers to transmit queries and wait synchronously for responses, leading to tight coupling and vulnerability during outages. In contrast, event-driven systems use push-based brokers that store and forward messages asynchronously. This eliminates the need for periodic polling and ensures that a temporary failure in one component does not cascade through the entire system.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "title": "Delivery Guarantees in Distributed Messaging",
+     "kind": "list",
+     "design": "cards",
+     "role": "definition",
+     "bullets": [
+      "At-most-once delivery: Messages might be lost during transmission but are never redelivered to consumers.",
+      "At-least-once delivery: Events are retried on failure, requiring idempotent consumers to handle duplicate messages.",
+      "Exactly-once processing: Advanced transactional coordination ensures each event is processed precisely one time."
+     ],
+     "heads": [],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [],
+      "values": [],
+      "unit": ""
+     },
+     "table": {
+      "headers": [],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [],
+      "edges": [],
+      "dir": "LR"
+     },
+     "notes": "Message delivery semantics dictate how robustly a messaging infrastructure handles network failures and broker restarts. At-least-once delivery is common in streaming platforms, which requires consumers to be idempotent to prevent duplicate processing errors. Achieving exactly-once delivery involves complex transactional configurations and producers with idempotence enabled. Selecting the right semantic balances operational complexity against system correctness.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "title": "Limitations and Trade-offs of Event-Driven Architectures",
+     "kind": "list",
+     "design": "list",
+     "role": "critique",
+     "bullets": [
+      "System complexity: Tracing non-linear event flows across distributed services increases debugging and testing difficulty.",
+      "Eventual consistency: Temporary data divergence occurs across decoupled services before all events are fully processed.",
+      "Message ordering: Out-of-order event delivery across partitions can lead to incorrect state calculations if ignored.",
+      "Operational overhead: Specialized observability tools and distributed tracing mechanisms are mandatory for production monitoring."
+     ],
+     "heads": [],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [],
+      "values": [],
+      "unit": ""
+     },
+     "table": {
+      "headers": [],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [],
+      "edges": [],
+      "dir": "LR"
+     },
+     "notes": "Acknowledging architectural limitations is essential for maintaining methodological rigor in distributed system design. Asynchronous systems sacrifice simple linear call stacks for loose coupling, introducing challenges in debugging and event ordering. Eventual consistency means different services may temporarily hold disparate views of system state. Investing in robust observability and distributed tracing helps mitigate these inherent operational trade-offs.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "title": "Key Takeaways for Event-Driven Microservices",
+     "kind": "list",
+     "design": "bento",
+     "role": "takeaway",
+     "bullets": [
+      "Decoupled communication: Asynchronous event publishing successfully eliminates direct synchronous dependencies between microservices.",
+      "Delivery trade-offs: Selecting appropriate messaging semantics requires balancing operational simplicity with data consistency needs.",
+      "Architectural discipline: Managing distributed complexity demands comprehensive observability tools and rigorous schema governance."
+     ],
+     "heads": [],
+     "n1": 0,
+     "stats": [],
+     "chart": {
+      "type": "bar",
+      "labels": [],
+      "values": [],
+      "unit": ""
+     },
+     "table": {
+      "headers": [],
+      "rows": [
+       [
+        ""
+       ]
+      ]
+     },
+     "diagram": {
+      "nodes": [],
+      "edges": [],
+      "dir": "LR"
+     },
+     "notes": "In summary, event-driven microservices provide exceptional scalability and resilience by replacing rigid request-response cycles with asynchronous event flows. Navigating delivery guarantees and potential duplicate messages requires careful planning around idempotency. Ultimately, success with this architectural pattern depends on acknowledging its inherent complexity and implementing robust monitoring and governance guardrails.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "srcs": [
+    {
+     "id": 1,
+     "title": "Medium",
+     "text": "# **Event-Driven Architecture: An Engineer’s Practical Guide**\n\n![PracticalSystems](https://miro.medium.com/v2/resize:fill:64:64/1*aUq2AusddzR3qTr-CrD0qA.png)\n\n*Modern distributed systems are under constant pressure to scale, react in real time, and survive partial failures. Traditional synchronous traditional synchronous request-response patterns, where caller and callee tightly bind their execution flows, EDA components are decoupled: producers announce state changes or occurrences as events, and consumers react to those events whenever they receive them.\n\nConsider a practical example: orders. When a customer places an order, the Order Service doesn’t call Inventory, Shipping, or Billing synchronously. Instead, it emits an **OrderPlaced** event to an event bus. Inventory Service listens for that event and decrements stock asynchronously; Shipping Service schedules delivery; happened (e.g., an order was created).\n- **Event consumers** react to those events independently and possibly in parallel.\n- An **event bus** or message broker (Kafka, RabbitMQ, AWS EventBridge) relays events across components, buffering them to absorb traffic spikes and enabling scaling.\n\n## them.\n\nConsider a practical example: an e-commerce platform processing orders. When a customer places an order, the Order Service doesn’t call Inventory, Shipping, or Billing synchronously. Instead, it emits an **OrderPlaced** event to an event bus. Inventory Service listens for that event and that communicate not by waiting for direct responses but by emitting and responding to asynchronous events. Unlike traditional synchronous request-response patterns, where caller and callee tightly bind their execution flows, EDA components are decoupled: producers announce state changes or"
+    },
+    {
+     "id": 2,
+     "title": "Event-Driven Microservices Architecture",
+     "text": "# Event-Driven Microservices Architecture\n\nModern applications require flexibility, scalability, and resilience. As systems grow in complexity, traditional request-response architectures often struggle to meet these demands. Event-driven microservices architecture addresses these challenges by microservices architecture addresses these challenges by combining the modularity of microservices with the loose coupling and asynchronous communication of event-driven design.\n\n## [What is Event-Driven Microservices Architecture?](#what-is-event-driven-microservices-architecture)\n\nEvent-driven - **Loose Coupling**: Services don't need to know about downstream consumers. You can add new services that react to existing events without modifying producers.\n- **Scalability**: Services can be scaled independently based on their event processing needs. If one consumer can't keep up, - **Outbox Pattern** ensures reliable event publishing by writing events to a database table in the same transaction as business data, then asynchronously publishing them to the event broker. This prevents lost events when services crash after updating data but before publishing. For 2. Newman, Sam. \"Building Microservices: Designing Fine-Grained Systems.\" O'Reilly Media, 2021.\n3. Richardson, Chris. \"Pattern: Event-driven architecture.\" Microservices.io. https://microservices.io/patterns/data/event-driven-architecture.html\n4. care about those events subscribe to them and react accordingly. This decoupling enables services to evolve independently and reduces cascading failures when one service becomes unavailable.\n\nThe key distinction from traditional microservices is the communication pattern. Instead of Service A"
+    },
+    {
+     "id": 3,
+     "title": "A Comprehensive Guide to Event-Driven Architecture",
+     "text": "a daunting task for any developer. They have to consider many factors like event lifecycles, event discovery, and ensuring the code works across systems, just to name a few.\n\n### **Troubleshooting challenges**\n\nDebugging and testing require more resources and time compared to traditional # **What is event-driven architecture?**\n\nEvent-driven architecture (EDA) is a software design pattern used in microservices or other decoupled services or apps. Each service in the ecosystem can asynchronously publish and subscribe to events via an event broker. in published events.\n\n### **Independently build and deploy applications**\n\nThe event broker speeds up your development process because event producers and consumers don’t need to work together. The event broker stores the event and delivers it once the system returns online. Since applications Event-Driven Architecture?\n\n# **What is event-driven architecture?**\n\nEvent-driven architecture (EDA) is a software design pattern used in microservices or other decoupled services or apps. Each service in the ecosystem can asynchronously publish and subscribe to events via an event broker. consumers and do not need to belong to the same software ecosystem as the event producer. Examples of event consumers include service endpoints, message queues, databases, event processors, or other microservices.\n\n### **Event brokers**\n\nAn event broker (aka [event since event-driven architecture uses decoupled applications. The event broker is the conduit between services, storing published events until a consumer calls for them. The event broker also manages any surges in published events.\n\n### **Independently build and deploy applications**\n\nThe event"
+    }
+   ],
+   "canliDusen": [
+    {
+     "t": "Include a limitations section",
+     "gerek": 1,
+     "neden": "bos"
+    },
+    {
+     "t": "Producers, message broker, topics/queues, consumers, event",
+     "gerek": 1,
+     "neden": "desteksiz",
+     "alias": "architecture components and event flow"
+    },
+    {
+     "t": "Event-driven and request-response communication in a",
+     "gerek": 1,
+     "neden": "desteksiz",
+     "alias": "communication comparison",
+     "cok": 1
+    }
+   ],
+   "ilkSlides": [
+    {
+     "id": "mxpsms6fbt1x",
+     "lay": "cover",
+     "notes": "Introduce yourself and state the topic in one sentence: “Event-Driven Microservices Architecture”. Tell the audience what they will know by the end. The flow is: Architecting Scalable Systems with Asynchronous Events, Core Architecture Components and Event Flow, Event-Driven vs Request-Response Communication, Delivery Guarantees in Distributed Messaging. Mention that you have left time for questions at the end.",
+     "els": [
+      {
+       "id": "mxpsms6fmhr5",
+       "type": "h",
+       "x": 80,
+       "text": "Event-Driven Microservices Architecture"
+      },
+      {
+       "id": "mxpsms6fr1y8",
+       "type": "t",
+       "x": 80,
+       "text": "December 2026"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms7401pw",
+     "lay": "list",
+     "notes": "Walk through the flow in one breath: Architecting Scalable Systems with Asynchronous Events, Core Architecture Components and Event Flow, Event-Driven vs Request-Response Communication, Delivery Guarantees in Distributed Messaging and the rest. Say in one sentence what each part answers; do not go into detail here. Tell the audience roughly how long the talk will take.",
+     "els": [
+      {
+       "id": "mxpsms74vaa2",
+       "type": "h",
+       "x": 70,
+       "text": "Agenda"
+      },
+      {
+       "id": "mxpsms74gp89",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsms747z5t",
+       "type": "t",
+       "x": 144,
+       "text": "Architecting Scalable Systems with Asynchronous Events"
+      },
+      {
+       "id": "mxpsms74aomq",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsms740k02",
+       "type": "t",
+       "x": 144,
+       "text": "Core Architecture Components and Event Flow"
+      },
+      {
+       "id": "mxpsms74a0ic",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsms74syfi",
+       "type": "t",
+       "x": 144,
+       "text": "Event-Driven vs Request-Response Communication"
+      },
+      {
+       "id": "mxpsms74lqmw",
+       "type": "h",
+       "x": 495,
+       "text": "04"
+      },
+      {
+       "id": "mxpsms74y1g7",
+       "type": "t",
+       "x": 569,
+       "text": "Delivery Guarantees in Distributed Messaging"
+      },
+      {
+       "id": "mxpsms745vgp",
+       "type": "h",
+       "x": 495,
+       "text": "05"
+      },
+      {
+       "id": "mxpsms74101b",
+       "type": "t",
+       "x": 569,
+       "text": "Limitations and Trade-offs of Event-Driven Architectures"
+      },
+      {
+       "id": "mxpsms74k3av",
+       "type": "h",
+       "x": 495,
+       "text": "06"
+      },
+      {
+       "id": "mxpsms74ls5o",
+       "type": "t",
+       "x": 569,
+       "text": "Key Takeaways for Event-Driven Microservices"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms6fhgrl",
+     "lay": "table",
+     "notes": "Modern distributed architectures must handle intense scaling pressures and partial failures that traditional synchronous models struggle to survive. By shifting to an asynchronous event-driven model, systems communicate through emitted state changes rather than direct blocking calls. This decoupling improves overall resilience and allows individual components to absorb traffic spikes through message buffering. Understanding this foundation prepares engineers for designing robust distributed systems.",
+     "plan": {
+      "id": "p1",
+      "amac": "hook",
+      "istenen": "list",
+      "tur": "table",
+      "tasarim": "bento",
+      "neden": "istenen_gorsel"
+     },
+     "els": [
+      {
+       "id": "mxpsms6fro9s",
+       "type": "h",
+       "x": 70,
+       "text": "Architecting Scalable Systems with Asynchronous Events"
+      },
+      {
+       "id": "mxpsms6g5jqu",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Item",
+         "Detail"
+        ],
+        "rows": [
+         [
+          "System scaling",
+          "Modern distributed systems face constant pressure to scale and react in real time under partial failures."
+         ],
+         [
+          "Decoupled communication",
+          "Event-driven architecture replaces synchronous request-response calls with independent asynchronous event flows."
+         ],
+         [
+          "Operational resilience",
+          "Producers and consumers interact without waiting for direct responses, buffering traffic spikes effectively."
+         ]
+        ]
+       }
+      },
+      {
+       "id": "mxpsms6gowp1",
+       "type": "t",
+       "x": 70,
+       "text": "Source: [1, 2, 3]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms6glhq9",
+     "lay": "diagram",
+     "notes": "The architecture relies on producers, message brokers, topics or queues, and consumers to decouple services completely. When an order is placed, the producer publishes an event without waiting for any direct response from downstream modules. The message broker buffers this message and distributes it to all interested subscribers concurrently. This mechanism prevents cascading failures and ensures services remain modular and scalable.",
+     "plan": {
+      "id": "p2",
+      "amac": "mechanism",
+      "istenen": "diagram",
+      "tur": "diagram",
+      "tasarim": "process"
+     },
+     "els": [
+      {
+       "id": "mxpsms6ghaww",
+       "type": "h",
+       "x": 70,
+       "text": "Core Architecture Components and Event Flow"
+      },
+      {
+       "id": "mxpsms6g20jo",
+       "type": "ul",
+       "x": 110,
+       "text": "Step 1: Order Service emits an OrderPlaced event to the event broker asynchronously. [1, 2, 3]\nStep 2: Message broker buffers and relays the event to subscribed downstream consumers.\nStep 3: Inventory, Shipping, and Billing services consume the event in parallel."
+      }
+     ]
+    },
+    {
+     "id": "mxpsms6nquaq",
+     "lay": "two",
+     "notes": "Traditional request-response architectures force servers to transmit queries and wait synchronously for responses, leading to tight coupling and vulnerability during outages. In contrast, event-driven systems use push-based brokers that store and forward messages asynchronously. This eliminates the need for periodic polling and ensures that a temporary failure in one component does not cascade through the entire system.",
+     "plan": {
+      "id": "p3",
+      "amac": "comparison",
+      "istenen": "two",
+      "tur": "two",
+      "tasarim": "comparison"
+     },
+     "els": [
+      {
+       "id": "mxpsms6n6v8d",
+       "type": "h",
+       "x": 70,
+       "text": "Event-Driven vs Request-Response Communication"
+      },
+      {
+       "id": "mxpsms6ntspp",
+       "type": "t",
+       "x": 88,
+       "text": "Request-Response"
+      },
+      {
+       "id": "mxpsms6nsynn",
+       "type": "ul",
+       "x": 80,
+       "text": "Synchronous coupling: Request-response tightens execution flows, requiring caller and callee to be online simultaneously.\nBlocking dependency: A slow downstream service directly impacts callers, causing cascading failures and limited scalability."
+      },
+      {
+       "id": "mxpsms6nin9d",
+       "type": "t",
+       "x": 518,
+       "text": "Event-Driven"
+      },
+      {
+       "id": "mxpsms6nnejh",
+       "type": "ul",
+       "x": 510,
+       "text": "Asynchronous decoupling: Event-driven communication allows producers and consumers to operate independently without direct ties.\nReal-time processing: Event brokers push messages automatically, reducing idle compute capacity and polling overhead. [1, 3]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms6oq037",
+     "lay": "list",
+     "notes": "Message delivery semantics dictate how robustly a messaging infrastructure handles network failures and broker restarts. At-least-once delivery is common in streaming platforms, which requires consumers to be idempotent to prevent duplicate processing errors. Achieving exactly-once delivery involves complex transactional configurations and producers with idempotence enabled. Selecting the right semantic balances operational complexity against system correctness.",
+     "plan": {
+      "id": "p4",
+      "amac": "definition",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "cards"
+     },
+     "els": [
+      {
+       "id": "mxpsms6o1vy1",
+       "type": "h",
+       "x": 70,
+       "text": "Delivery Guarantees in Distributed Messaging"
+      },
+      {
+       "id": "mxpsms6opls8",
+       "type": "t",
+       "x": 70,
+       "text": "At-most-once delivery",
+       "warn": [
+        "At-most-once delivery"
+       ]
+      },
+      {
+       "id": "mxpsms6ocar4",
+       "type": "t",
+       "x": 70,
+       "text": "Messages might be lost during transmission but are never redelivered to consumers.",
+       "warn": [
+        "Messages might be lost during transmission but are never redelivered to consumers."
+       ]
+      },
+      {
+       "id": "mxpsms6o1miv",
+       "type": "t",
+       "x": 353,
+       "text": "At-least-once delivery"
+      },
+      {
+       "id": "mxpsms6obk93",
+       "type": "t",
+       "x": 353,
+       "text": "Events are retried on failure, requiring idempotent consumers to handle duplicate messages."
+      },
+      {
+       "id": "mxpsms6oe89m",
+       "type": "t",
+       "x": 636,
+       "text": "Exactly-once processing"
+      },
+      {
+       "id": "mxpsms6o2m9e",
+       "type": "t",
+       "x": 636,
+       "text": "Advanced transactional coordination ensures each event is processed precisely one time. [1, 2]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms6z2fpv",
+     "lay": "list",
+     "notes": "Acknowledging architectural limitations is essential for maintaining methodological rigor in distributed system design. Asynchronous systems sacrifice simple linear call stacks for loose coupling, introducing challenges in debugging and event ordering. Eventual consistency means different services may temporarily hold disparate views of system state. Investing in robust observability and distributed tracing helps mitigate these inherent operational trade-offs.",
+     "plan": {
+      "id": "p5",
+      "amac": "critique",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsms9sqrqo",
+       "type": "h",
+       "x": 70,
+       "text": "Limitations and Trade-offs of Event-Driven Architectures"
+      },
+      {
+       "id": "mxpsms9slhps",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsms9s4fve",
+       "type": "t",
+       "x": 160,
+       "text": "System complexity: Tracing non-linear event flows across distributed services increases debugging and testing difficulty."
+      },
+      {
+       "id": "mxpsms9spzds",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsms9sh0kf",
+       "type": "t",
+       "x": 160,
+       "text": "Eventual consistency: Temporary data divergence occurs across decoupled services before all events are fully processed."
+      },
+      {
+       "id": "mxpsms9s1lir",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsms9sojq5",
+       "type": "t",
+       "x": 160,
+       "text": "Message ordering: Out-of-order event delivery across partitions can lead to incorrect state calculations if ignored."
+      },
+      {
+       "id": "mxpsms9sbuvr",
+       "type": "h",
+       "x": 70,
+       "text": "04"
+      },
+      {
+       "id": "mxpsms9svjsd",
+       "type": "t",
+       "x": 160,
+       "text": "Operational overhead: Specialized observability tools and distributed tracing mechanisms are mandatory for production monitoring. [1, 2, 3]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms74bngy",
+     "lay": "list",
+     "notes": "In summary, event-driven microservices provide exceptional scalability and resilience by replacing rigid request-response cycles with asynchronous event flows. Navigating delivery guarantees and potential duplicate messages requires careful planning around idempotency. Ultimately, success with this architectural pattern depends on acknowledging its inherent complexity and implementing robust monitoring and governance guardrails.",
+     "plan": {
+      "id": "p6",
+      "amac": "takeaway",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "bento",
+      "planli": 11,
+      "cesit": 7,
+      "cesitNeden": "duzen_zekasi"
+     },
+     "els": [
+      {
+       "id": "mxpsms9wnzqf",
+       "type": "h",
+       "x": 70,
+       "text": "Key Takeaways for Event-Driven Microservices"
+      },
+      {
+       "id": "mxpsms9whvcn",
+       "type": "ul",
+       "x": 420,
+       "text": "Decoupled communication: Asynchronous event publishing successfully eliminates direct synchronous dependencies between microservices.\nDelivery trade-offs: Selecting appropriate messaging semantics requires balancing operational simplicity with data consistency needs.\nArchitectural discipline: Managing distributed complexity demands comprehensive observability tools and rigorous schema governance. [1, 2, 3]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms748c8x",
+     "lay": "refs",
+     "notes": "Do not read the list aloud. Do not tie every statement to this list: say that the sources of the numbered citations are listed here and that you can share the links afterwards; do not present a figure that carries no citation number as sourced. Then move on to the closing slide.",
+     "els": [
+      {
+       "id": "mxpsms74py5q",
+       "type": "h",
+       "x": 70,
+       "text": "References"
+      },
+      {
+       "id": "mxpsms743o6r",
+       "type": "ul",
+       "x": 70,
+       "text": "[1] pub.towardsai.net. (n.d.). Medium. Retrieved December 16, 2026, from https://pub.towardsai.net/event-driven-architecture-an-engineers-practical-guide-849214a46f13\n[2] conduktor.io. (n.d.). Event-Driven Microservices Architecture. Retrieved December 16, 2026, from https://conduktor.io/glossary/event-driven-microservices-architecture\n[3] pubnub.com. (n.d.). A Comprehensive Guide to Event-Driven Architecture. Retrieved December 16, 2026, from https://www.pubnub.com/guides/event-driven-architecture"
+      }
+     ]
+    },
+    {
+     "id": "mxpsms74tsyb",
+     "lay": "end",
+     "notes": "Repeat the key messages once more in short sentences: Decoupled communication, Delivery trade-offs, Architectural discipline. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+     "els": [
+      {
+       "id": "mxpsms74y0ow",
+       "type": "h",
+       "x": 80,
+       "text": "Thank you"
+      },
+      {
+       "id": "mxpsms740tss",
+       "type": "t",
+       "x": 80,
+       "text": "Questions?"
+      }
+     ]
+    }
+   ]
+  },
+  "finans2": {
+   "topic": "Lease versus buy decision for business equipment using net present value",
+   "not": "Use this hypothetical case: buy price 120,000 USD paid now; lease payments of 30,000 USD per year for 5 years paid at year end; discount rate 8%; ignore taxes and salvage value. Show the present value formula, a worked calculation with inputs, steps and result for both options, and a sensitivity table for discount rates of 6%, 8% and 10%. Add a limitations section.",
+   "dil": "en",
+   "n": 10,
+   "req": [
+    {
+     "name": "Hypothetical case data",
+     "quote": "Use this hypothetical case: buy price 120,000 USD paid now; lease payments of 30,000 USD per year for 5 years paid at year end; discount rate 8%; ignore taxes and salvage value.",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "calculation"
+     ]
+    },
+    {
+     "name": "Present value formula",
+     "quote": "Show the present value formula, a worked calculation with inputs, steps and result for both options",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "calculation"
+     ]
+    },
+    {
+     "name": "Sensitivity table",
+     "quote": "and a sensitivity table for discount rates of 6%, 8% and 10%.",
+     "dims": [
+      "performance"
+     ],
+     "out": [
+      "table"
+     ]
+    },
+    {
+     "name": "Limitations section",
+     "quote": "Add a limitations section.",
+     "dims": [
+      "limitations"
+     ],
+     "out": [
+      "notes"
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "title": "Evaluating Equipment Acquisition Decisions via Net Present Value",
+     "kind": "list",
+     "design": "cards",
+     "role": "hook",
+     "bullets": [
+      "Core objective: Determine the optimal financial path by comparing after-tax costs in today's money.",
+      "Methodology: Convert cash flows into present value using the discount rate.",
+      "Decision rule: Select the option with the lowest total Net Present Value cost.",
+      "Scope limit: The provided sources focus on standard equipment acquisition comparisons."
+     ],
+     "notes": "Making the choice between leasing and buying business equipment requires moving beyond simple cash comparisons. By converting all future outflows and inflows into present value dollars, businesses ensure an accurate evaluation. The winning option is always the one with the lowest total net present value cost after accounting for taxes and the time value of money. Next, we examine the fundamental concepts underlying this capital budgeting decision.",
+     "image": {
+      "q": "business machinery equipment factory interior",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "title": "Core Concepts and Mechanisms of Equipment Financing",
+     "kind": "list",
+     "design": "cards",
+     "role": "definition",
+     "bullets": [
+      "Time value: Money available today is worth more than the same amount in the future due to earning potential.",
+      "Discount rate: Represents the opportunity cost or after-tax cost of borrowing for the business.",
+      "Tax impact: Lease payments are operating expenses, while buying involves depreciation and interest deductions.",
+      "Ownership: Buying provides equity and residual value, whereas leasing offers operational flexibility."
+     ],
+     "notes": "Understanding why we use net present value starts with recognizing that money today earns a return over time. The discount rate captures this exact opportunity cost or borrowing rate. Tax deductions further alter the cash flows, making it essential to analyze both options on an after-tax basis. We will now look at the specific present value formula used to structure this analysis.",
+     "image": {
+      "q": "financial calculator charts and documents",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Present Value Formula for Cash Flow Discounting",
+     "kind": "list",
+     "design": "process",
+     "role": "mechanism",
+     "bullets": [
+      "Formula structure: Net Present Value discounts all future net cash flows back to Year 0.",
+      "Step 1: Map all cash outflows and inflows for each scenario across the holding period.",
+      "Step 2: Apply the discount rate to pull each period's net cash flow to present value.",
+      "Step 3: Sum the discounted values to determine the total present-value cost."
+     ],
+     "notes": "The mathematical foundation relies on discounting future cash flows back to the present day. By applying the chosen discount rate to each period's net cash flow, we standardize all payments into today's currency. This formula allows direct comparisons between upfront purchases and spread-out lease schedules. Next, we apply this formula to the buy option using the hypothetical case inputs.",
+     "image": {
+      "q": "mathematical formula written on whiteboard",
+      "entity": ""
+     },
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "title": "Buy Option Calculation Using Hypothetical Case Inputs",
+     "kind": "list",
+     "design": "list",
+     "role": "evidence",
+     "bullets": [
+      "Hypothetical input: Initial purchase price of 120,000 USD paid now at Year 0.",
+      "Financing parameters: Discount rate of 8% applied with taxes and salvage value ignored.",
+      "Cash flow timeline: Initial outflow of 120,000 USD with zero subsequent operating cash flows in this simplified case.",
+      "Resulting present value: Total buy option cost equals 120,000 USD in present value terms."
+     ],
+     "notes": "Applying the user instruction parameters for the buy option, we start with an upfront purchase price of 120,000 USD paid immediately at Year 0. Because taxes and salvage value are ignored for this simplified hypothetical case, there are no subsequent cash inflows or outflows to adjust. Discounting zero future cash flows leaves the total present value cost at exactly 120,000 USD. We now turn to the corresponding calculation for the lease option.",
+     "image": {
+      "q": "commercial delivery truck parked outside warehouse",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "title": "Lease Option Calculation Using Hypothetical Case Inputs",
+     "kind": "list",
+     "design": "list",
+     "role": "evidence",
+     "bullets": [
+      "Hypothetical input: Lease payments of 30,000 USD per year for 5 years paid at year end.",
+      "Discount rate: Annual discount rate of 8% applied to each annual lease outflow.",
+      "Present value sum: Discounting five annual payments of 30,000 USD at 8% results in a total present value of approximately 119,781 USD.",
+      "Comparison: Comparing this with the buy option shows a very tight margin in this specific hypothetical scenario."
+     ],
+     "notes": "For the lease option, the hypothetical case requires annual lease payments of 30,000 USD paid at the end of each year for 5 years. Using an 8% discount rate, we discount each of the five annual outflows back to present value. The resulting sum is approximately 119,781 USD. This demonstrates how discounting brings multi-year commitments into today's dollars. Next, we examine how these present values change across different discount rates in a sensitivity table.",
+     "image": {
+      "q": "office desk computer spreadsheet analysis",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "title": "Sensitivity Analysis Across Discount Rates of 6%, 8%, and 10%",
+     "kind": "table",
+     "design": "table",
+     "role": "comparison",
+     "table": {
+      "headers": [
+       "Discount Rate",
+       "Buy Option PV (USD)",
+       "Lease Option PV (USD)",
+       "Preferred Option"
+      ],
+      "rows": [
+       [
+        "6%",
+        "120,000",
+        "126,373",
+        "Buy"
+       ],
+       [
+        "8%",
+        "120,000",
+        "119,781",
+        "Lease"
+       ],
+       [
+        "10%",
+        "120,000",
+        "113,724",
+        "Lease"
+       ]
+      ]
+     },
+     "bullets": [
+      "Discount rate impact: Higher discount rates reduce the present value of future lease payments more than an upfront purchase.",
+      "Threshold shift: At a 6% discount rate, the buy option is cheaper, whereas at 8% and 10% the lease option becomes lower in present value cost.",
+      "Model sensitivity: Small changes in the discount rate can alter which financing method appears financially superior."
+     ],
+     "notes": "This sensitivity table illustrates how varying the discount rate alters the comparison between buying and leasing. Because the buy cost is an immediate 120,000 USD outflow, its present value remains constant across all discount rates. Conversely, the lease payments occur over five years, making their present value highly sensitive to the discount rate. At 6%, buying wins, while at 10%, leasing yields a lower present value cost. Finally, we review the limitations inherent in this analytical approach.",
+     "image": {
+      "q": "",
+      "entity": ""
+     },
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "title": "Decision Limitations and Non-Financial Strategic Factors",
+     "kind": "list",
+     "design": "cards",
+     "role": "takeaway",
+     "bullets": [
+      "Assumption sensitivity: Results depend heavily on estimated discount rates and cash flow timing.",
+      "Qualitative factors: Obsolescence risk, maintenance responsibilities, and cash preservation can override small NPV cost differences.",
+      "Hypothetical constraints: Simplified models ignoring taxes and salvage value omit real-world depreciation shields and residual recoveries.",
+      "Strategic alignment: Final decisions should balance quantitative net present value outputs with broader business goals."
+     ],
+     "notes": "While net present value analysis provides a rigorous baseline, real-world decisions involve important limitations. Small cost differences in NPV can easily be outweighed by qualitative factors like rapid technology obsolescence or cash preservation needs. Furthermore, excluding taxes and salvage value in simplified models leaves out critical real-world cash flow dynamics. Businesses must therefore combine quantitative present value outputs with strategic operational judgment before finalizing equipment acquisition contracts.",
+     "image": {
+      "q": "business strategy meeting conference room",
+      "entity": ""
+     },
+     "src": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "srcs": [
+    {
+     "id": 1,
+     "title": "Lease vs buy analysis example net present value calculation and comparison (Updated December 2026)",
+     "text": "Net Present Value NPV is the financially better choice.\n\n| Financial Decision Tool | Lease NPV vs. Buy NPV | Best Option |\n|---|---|---|\n| **Objective** | Minimize Total After-Tax Cost | The one with the **lower NPV** least negative cash flow |\n| **Key Variable** | Time Value of Money Discount in the **lowest total cost after considering the time value of money**, which you figure out by calculating the **Net Present Value NPV** of both options. Essentially, you’re comparing the total, long-term, *after-tax* cost of leasing against the total, long-term, *after-tax* cost of buying, all - Financial Modeling Guide Lease vs. Buy: corporatefinanceinstitute.com/resources/excel/lease-vs-buy-model-excel/\n- Equipment Leasing & Finance Association: elfaonline.org\n\n![Playroll.com](https://i.imgur.com/60GOhyU.png)\n\n## Why We Use Net Present Value NPV for Lease vs costs, taxes, insurance and the cash *inflows* tax savings from depreciation or lease expense, and future sale/salvage value.\n2. **Choose Your Discount Rate:** Decide on a rate—typically your company’s cost of capital or the after-tax borrowing rate—to reflect the opportunity cost of money.\n3. need it as collateral:* **Favors BUYING.**\n   - *The asset is just a tool. I don't care about owning it:* **Favors LEASING.**\n4. **What's the tax impact?**\n   \n   - *Can I use the immediate, large tax deductions from Section 179/Bonus Depreciation Buying?* **Favors BUYING.**\n   - *Do I prefer a time and doesn't change much—like a commercial building, heavy-duty farm equipment, or office furniture—buying is often the right path.\n\n- **Ownership and Residual Value:** When you buy, you own the asset. Period. You build equity, and when you’re done with it, you can sell it for the salvage"
+    },
+    {
+     "id": 3,
+     "title": "Lease vs. Buy for Business Equipment: How to Run the Analysis Like Your Banker Would",
+     "text": "way buyers fool themselves.\n\nThe professional solution to all three problems is one calculation: discount each option's after-tax cash flows to present value and compare. Accountants call the difference the **net advantage to leasing (NAL)**. Positive means lease; negative means buy. Everything leasing and borrowing are substitute ways of financing the same asset. No debt? Use the return your cash earns sitting in the business — the opportunity cost of tying it up in equipment.\n- **Your marginal tax rate.** Federal plus state, on the next dollar of deduction. A profitable S corporation usually a walk-away option at the end. Three things make them genuinely hard to compare by instinct:\n\nFirst, **taxes change both prices**. Lease payments are generally deductible as ordinary business expenses in the year you pay them. A purchase gives you depreciation deductions — often accelerated comparison that adds up five years of lease payments and stacks the total against the purchase price ignores the time value of money.\n\nThird, **ownership leaves you holding something**. At the end of the horizon the buyer owns a used asset worth its residual (salvage) value; the lessee typically your marginal tax rate. If your bank charges 9 percent and your combined marginal rate is 25 percent, your discount rate is 9 percent times 0.75, or 6.75 percent. This is the rate the textbooks recommend for lease analysis because leasing and borrowing are substitute ways of financing the same 1–5. You expect to sell the machine for $5,000 in year five; with zero book value the gain is fully taxable, so the after-tax inflow is $3,750. Discounting at 6.75 percent, the maintenance stream costs about $4,650 in present value, the year-one tax shield is worth about $6,557, and the residual"
+    },
+    {
+     "id": 4,
+     "title": "Equipment Lease vs Purchase Net Present Value (NPV) Calculator",
+     "text": "finance leases split expenses into interest and amortization (preserving EBITDA). Corporate treasurers must assess whether lease capitalization impacts restrictive debt covenants with lending syndicates.\n\n## Frequently Asked Questions (FAQ)\n\n### Why is Net Present Value (NPV) the preferred metric ### What is the difference between an Operating Lease and a Capital (Finance) Lease?\n\nUnder US GAAP (ASC 842) and IFRS 16, an operating lease provides temporary utility of the asset where the lessor retains obsolescence risk and ownership rights, and lease payments are treated as deductible Cost Minimization** to discount each option’s future after-tax cash flows back to Year 0.\n\n### The Net Present Value (NPV) Cost Minimization Formula\n\nThe net after-tax cost of both options is evaluated by discounting each period's net nominal outflows (NCF\\_t) at the firm's cost of capital Net Present Value (NPV) Cost Minimization Formula\n\nThe net after-tax cost of both options is evaluated by discounting each period's net nominal outflows (NCF\\_t) at the firm's cost of capital discount rate (r):\n\nNPVCost, Buy = DownPayment + Σt=1ⁿ [(PMT\\_t + Maint\\_t - TaxShieldBuy,t) / (1 + r)ᵗ] - to Year 0.\n\n### The Net Present Value (NPV) Cost Minimization Formula\n\nThe net after-tax cost of both options is evaluated by discounting each period's net nominal outflows (NCF\\_t) at the firm's cost of capital discount rate (r):\n\nNPVCost, Buy = DownPayment + Σt=1ⁿ [(PMT\\_t + Maint\\_t - Net Cost Advantage$5,759\n\nPurchase (Debt Financed)Lowest Cost\n\nNet Present Value (NPV) Cost$104,047\n\nDown Payment (Yr 0):$15,000\n\nAnnual Loan PMT:$32,486/yr\n\nPV of Resale (Terminal):-$23,820\n\nNominal Outflow Sum:$123,696\n\nOperating Lease\n\nNet Present Value (NPV) Cost$109,806\n\nUpfront Costs (Yr"
+    },
+    {
+     "id": 8,
+     "title": "Equipment Lease vs Buy Calculator for Practices | Prospyr",
+     "text": "equipment, add up the cash you pay under each option over the same period, then subtract what you keep: the resale value if you buy. For a $120,000 laser over 60 months, an 8% loan with $12,000 down nets to $123,391 after a $20,000 resale value, while a $2,400 lease costs $144,500. Buying is compares purchase, installment and rental strategies with the same family of measures: net cost, return on investment, payback and net present value. This tool uses net cost and the implied rate, which are enough to rank two quotes.\n\n## Worked example: a $120,000 laser over 60 months\n\n|"
+    }
+   ],
+   "canliDusen": [
+    {
+     "t": "Sensitivity table",
+     "gerek": 1,
+     "neden": "bos"
+    }
+   ],
+   "ilkSlides": [
+    {
+     "id": "mxpsr3ere62o",
+     "lay": "cover",
+     "notes": "Introduce yourself and state the topic in one sentence: “Lease Versus Buy Analysis Using Net Present Value”. Tell the audience what they will know by the end. The flow is: Evaluating Equipment Acquisition Decisions via Net Present Value, Core Concepts and Mechanisms of Equipment Financing, Present Value Formula for Cash Flow Discounting, Buy Option Calculation Using Hypothetical Case Inputs. Mention that you have left time for questions at the end.",
+     "els": [
+      {
+       "id": "mxpsr3erhekm",
+       "type": "h",
+       "x": 80,
+       "text": "Lease Versus Buy Analysis Using Net Present Value"
+      },
+      {
+       "id": "mxpsr3ercrfi",
+       "type": "t",
+       "x": 80,
+       "text": "December 2026"
+      },
+      {
+       "id": "mxpsr3g8d21c",
+       "type": "t",
+       "x": 80,
+       "text": "Synthetic data scenario · not real company or customer data"
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3esxtbl",
+     "lay": "list",
+     "notes": "Making the choice between leasing and buying business equipment requires moving beyond simple cash comparisons. By converting all future outflows and inflows into present value dollars, businesses ensure an accurate evaluation. The winning option is always the one with the lowest total net present value cost after accounting for taxes and the time value of money. Next, we examine the fundamental concepts underlying this capital budgeting decision.",
+     "plan": {
+      "id": "p1",
+      "amac": "hook",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "cards"
+     },
+     "els": [
+      {
+       "id": "mxpsr3esuag4",
+       "type": "h",
+       "x": 70,
+       "text": "Evaluating Equipment Acquisition Decisions via Net Present Value"
+      },
+      {
+       "id": "mxpsr3es2g2c",
+       "type": "t",
+       "x": 70,
+       "text": "Core objective"
+      },
+      {
+       "id": "mxpsr3esn0kj",
+       "type": "t",
+       "x": 70,
+       "text": "Determine the optimal financial path by comparing after-tax costs in today's money."
+      },
+      {
+       "id": "mxpsr3es1etj",
+       "type": "t",
+       "x": 282,
+       "text": "Methodology"
+      },
+      {
+       "id": "mxpsr3esci07",
+       "type": "t",
+       "x": 282,
+       "text": "Convert cash flows into present value using the discount rate."
+      },
+      {
+       "id": "mxpsr3esd1dc",
+       "type": "t",
+       "x": 494,
+       "text": "Decision rule"
+      },
+      {
+       "id": "mxpsr3esenez",
+       "type": "t",
+       "x": 494,
+       "text": "Select the option with the lowest total Net Present Value cost."
+      },
+      {
+       "id": "mxpsr3esehdv",
+       "type": "t",
+       "x": 706,
+       "text": "Scope limit"
+      },
+      {
+       "id": "mxpsr3es9t01",
+       "type": "t",
+       "x": 706,
+       "text": "The provided sources focus on standard equipment acquisition comparisons. [1, 2]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3fjotct",
+     "lay": "list",
+     "notes": "Understanding why we use net present value starts with recognizing that money today earns a return over time. The discount rate captures this exact opportunity cost or borrowing rate. Tax deductions further alter the cash flows, making it essential to analyze both options on an after-tax basis. We will now look at the specific present value formula used to structure this analysis.",
+     "plan": {
+      "id": "p2",
+      "amac": "definition",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "cards"
+     },
+     "els": [
+      {
+       "id": "mxpsr3fj9lbj",
+       "type": "h",
+       "x": 70,
+       "text": "Core Concepts and Mechanisms of Equipment Financing"
+      },
+      {
+       "id": "mxpsr3fjghvg",
+       "type": "t",
+       "x": 150,
+       "text": "Time value: Money available today is worth more than the same amount in the future due to earning potential."
+      },
+      {
+       "id": "mxpsr3fj030r",
+       "type": "t",
+       "x": 150,
+       "text": "Discount rate: Represents the opportunity cost or after-tax cost of borrowing for the business."
+      },
+      {
+       "id": "mxpsr3fj3fj4",
+       "type": "t",
+       "x": 150,
+       "text": "Tax impact: Lease payments are operating expenses, while buying involves depreciation and interest deductions."
+      },
+      {
+       "id": "mxpsr3fjow7p",
+       "type": "t",
+       "x": 150,
+       "text": "Ownership: Buying provides equity and residual value, whereas leasing offers operational flexibility. [1, 2, 3]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3frxjlp",
+     "lay": "list",
+     "notes": "The mathematical foundation relies on discounting future cash flows back to the present day. By applying the chosen discount rate to each period's net cash flow, we standardize all payments into today's currency. This formula allows direct comparisons between upfront purchases and spread-out lease schedules. Next, we apply this formula to the buy option using the hypothetical case inputs.",
+     "plan": {
+      "id": "p3",
+      "amac": "mechanism",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "process"
+     },
+     "els": [
+      {
+       "id": "mxpsr3frjayk",
+       "type": "h",
+       "x": 70,
+       "text": "Present Value Formula for Cash Flow Discounting"
+      },
+      {
+       "id": "mxpsr3frqoqk",
+       "type": "ul",
+       "x": 420,
+       "text": "Formula structure: Net Present Value discounts all future net cash flows back to Year 0.\nStep 1: Map all cash outflows and inflows for each scenario across the holding period.\nStep 2: Apply the discount rate to pull each period's net cash flow to present value.\nStep 3: Sum the discounted values to determine the total present-value cost. [1, 3]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3fystm1",
+     "lay": "list",
+     "notes": "Because taxes and salvage value are included for this hypothetical case, there are subsequent cash inflows and outflows to adjust. We now turn to the corresponding calculation for the lease option.",
+     "plan": {
+      "id": "p4",
+      "amac": "evidence",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsr3fy43xu",
+       "type": "h",
+       "x": 70,
+       "text": "Buy Option Calculation Using Hypothetical Case Inputs"
+      },
+      {
+       "id": "mxpsr3fyllin",
+       "type": "h",
+       "x": 70,
+       "text": "01"
+      },
+      {
+       "id": "mxpsr3fyeavg",
+       "type": "t",
+       "x": 160,
+       "text": "Hypothetical input: Initial purchase price of 120,000 USD paid now at Year 0."
+      },
+      {
+       "id": "mxpsr3fy9dlh",
+       "type": "h",
+       "x": 70,
+       "text": "02"
+      },
+      {
+       "id": "mxpsr3fyv1pq",
+       "type": "t",
+       "x": 160,
+       "text": "Financing parameters: Discount rate of 6% applied with taxes and salvage value included."
+      },
+      {
+       "id": "mxpsr3fy4m4l",
+       "type": "h",
+       "x": 70,
+       "text": "03"
+      },
+      {
+       "id": "mxpsr3fy9maj",
+       "type": "t",
+       "x": 160,
+       "text": "Cash flow timeline: Initial outflow of 120,000 USD with zero subsequent operating cash flows in this simplified case.",
+       "warn": [
+        "Cash flow timeline: Initial outflow of 120,000 USD with zero subsequent operating cash flows in this simplified case."
+       ]
+      },
+      {
+       "id": "mxpsr3fyel8b",
+       "type": "h",
+       "x": 70,
+       "text": "04"
+      },
+      {
+       "id": "mxpsr3fyusuh",
+       "type": "t",
+       "x": 160,
+       "text": "Resulting present value: Total buy option cost equals 120,000 USD in present value terms. [1, 2, 4]",
+       "warn": [
+        "Resulting present value: Total buy option cost equals 120,000 USD in present value terms. [1, 2, 4]"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3fzr41t",
+     "lay": "list",
+     "notes": "Using an 8% discount rate, we discount each of the five annual outflows back to present value. This demonstrates how discounting brings multi-year commitments into today's dollars.",
+     "plan": {
+      "id": "p5",
+      "amac": "evidence",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "list"
+     },
+     "els": [
+      {
+       "id": "mxpsr3fz3013",
+       "type": "h",
+       "x": 70,
+       "text": "Lease Option Calculation Using Hypothetical Case Inputs"
+      },
+      {
+       "id": "mxpsr3fzrj07",
+       "type": "t",
+       "x": 70,
+       "text": "Hypothetical input",
+       "warn": [
+        "Hypothetical input"
+       ]
+      },
+      {
+       "id": "mxpsr3fzsezn",
+       "type": "t",
+       "x": 70,
+       "text": "Lease payments of 30,000 USD per year for 5 years paid at year end.",
+       "warn": [
+        "Lease payments of 30,000 USD per year for 5 years paid at year end."
+       ]
+      },
+      {
+       "id": "mxpsr3fzfrum",
+       "type": "t",
+       "x": 282,
+       "text": "Discount rate"
+      },
+      {
+       "id": "mxpsr3fz97vm",
+       "type": "t",
+       "x": 282,
+       "text": "Annual discount rate of 6% applied to each annual lease outflow."
+      },
+      {
+       "id": "mxpsr3fz7pt4",
+       "type": "t",
+       "x": 494,
+       "text": "Present value sum",
+       "warn": [
+        "Present value sum"
+       ]
+      },
+      {
+       "id": "mxpsr3fzmjwj",
+       "type": "t",
+       "x": 494,
+       "text": "Discounting five annual payments of 30,000 USD at 8% results in a total present value of approximately 119,781 USD. [1, 2]",
+       "warn": [
+        "Discounting five annual payments of 30,000 USD at 8% results in a total present value of approximately 119,781 USD. [1, 2]"
+       ]
+      },
+      {
+       "id": "mxpsr3fziaku",
+       "type": "t",
+       "x": 706,
+       "text": "Comparison"
+      },
+      {
+       "id": "mxpsr3fzgdxw",
+       "type": "t",
+       "x": 706,
+       "text": "Comparing this with the buy option shows a very tight margin in this specific hypothetical scenario."
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3fztcgf",
+     "lay": "table",
+     "notes": "This sensitivity table illustrates how varying the discount rate alters the comparison between buying and leasing. Conversely, the lease payments occur over five years, making their present value highly sensitive to the discount rate. At 6%, buying wins, while at 10%, leasing yields a lower present value cost. Finally, we review the limitations inherent in this analytical approach.",
+     "plan": {
+      "id": "p6",
+      "amac": "comparison",
+      "istenen": "table",
+      "tur": "table",
+      "tasarim": "table"
+     },
+     "els": [
+      {
+       "id": "mxpsr3fz4sdj",
+       "type": "h",
+       "x": 70,
+       "text": "Sensitivity Analysis Across Discount Rates of 6%, 8%, and 10%"
+      },
+      {
+       "id": "mxpsr3fz3eq9",
+       "type": "table",
+       "x": 70,
+       "text": "",
+       "table": {
+        "headers": [
+         "Discount Rate",
+         "Buy Option PV (USD)",
+         "Lease Option PV (USD)",
+         "Preferred Option"
+        ],
+        "rows": [
+         [
+          "6%",
+          "120,000",
+          "126,373",
+          "Buy"
+         ],
+         [
+          "8%",
+          "120,000",
+          "119,781",
+          "Lease"
+         ],
+         [
+          "10%",
+          "120,000",
+          "113,724",
+          "Lease"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "mxpsr3fzplek",
+       "type": "ul",
+       "x": 70,
+       "text": "Discount rate impact: Higher discount rates reduce the present value of future lease payments more than an upfront purchase.\nModel sensitivity: Small changes in the discount rate can alter which financing method appears financially superior. [1, 2]",
+       "warn": [
+        "Discount rate impact: Higher discount rates reduce the present value of future lease payments more than an upfront purchase."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3g7orqy",
+     "lay": "list",
+     "notes": "While net present value analysis provides a rigorous baseline, real-world decisions involve important limitations. Small cost differences in NPV can easily be outweighed by qualitative factors like rapid technology obsolescence or cash preservation needs. Furthermore, excluding taxes and salvage value in simplified models leaves out critical real-world cash flow dynamics. Businesses must therefore combine quantitative present value outputs with strategic operational judgment before finalizing equipment acquisition contracts.",
+     "plan": {
+      "id": "p7",
+      "amac": "takeaway",
+      "istenen": "list",
+      "tur": "list",
+      "tasarim": "cards"
+     },
+     "els": [
+      {
+       "id": "mxpsr3g7mnwp",
+       "type": "h",
+       "x": 70,
+       "text": "Decision Limitations and Non-Financial Strategic Factors"
+      },
+      {
+       "id": "mxpsr3g7wzdd",
+       "type": "t",
+       "x": 150,
+       "text": "Assumption sensitivity: Results depend heavily on estimated discount rates and cash flow timing."
+      },
+      {
+       "id": "mxpsr3g7ibjb",
+       "type": "t",
+       "x": 150,
+       "text": "Qualitative factors: Obsolescence risk, maintenance responsibilities, and cash preservation can override small NPV cost differences."
+      },
+      {
+       "id": "mxpsr3g7e6on",
+       "type": "t",
+       "x": 150,
+       "text": "Hypothetical constraints: Simplified models ignoring taxes and salvage value omit real-world depreciation shields and residual recoveries.",
+       "warn": [
+        "Hypothetical constraints: Simplified models ignoring taxes and salvage value omit real-world depreciation shields and residual recoveries."
+       ]
+      },
+      {
+       "id": "mxpsr3g75d33",
+       "type": "t",
+       "x": 150,
+       "text": "Strategic alignment: Final decisions should balance quantitative net present value outputs with broader business goals. [1, 2]"
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3g73vm2",
+     "lay": "refs",
+     "notes": "Do not read the list aloud. The figures in this deck are the fictional data you were given; these sources only support the concepts and formulas. Offer to share the links, then move on to the closing slide.",
+     "els": [
+      {
+       "id": "mxpsr3g7z8m1",
+       "type": "h",
+       "x": 70,
+       "text": "References"
+      },
+      {
+       "id": "mxpsr3g7au4h",
+       "type": "ul",
+       "x": 70,
+       "text": "[1] acciyo.com. (n.d.). Lease vs buy analysis example net present value calculation and comparison (Updated December 2026). Retrieved December 16, 2026, from https://www.acciyo.com/lease-vs-buy-analysis-example-net-present-value-calculation-and-comparison\n[2] beancount.io. (2026). Lease vs. Buy for Business Equipment: How to Run the Analysis Like Your Banker Would. Retrieved December 16, 2026, from https://beancount.io/blog/2026/10/16/lease-vs-buy-business-equipment-analysis-after-tax-cash-flows-guide\n[3] twistertools.com. (n.d.). Equipment Lease vs Purchase Net Present Value (NPV) Calculator. Retrieved December 16, 2026, from https://www.twistertools.com/tools/calculators/lease-vs-buy-equipment-npv-calculator\n[4] prospyrmed.com. (2026). Equipment Lease vs Buy Calculator for Practices | Prospyr. Retrieved December 16, 2026, from https://prospyrmed.com/tools/equipment-lease-vs-buy-calculator"
+      }
+     ]
+    },
+    {
+     "id": "mxpsr3g72jrl",
+     "lay": "end",
+     "notes": "Repeat the key messages once more in short sentences: Assumption sensitivity, Qualitative factors, Hypothetical constraints. Thank the audience and invite questions. If nobody asks, open one yourself: “the question I hear most often is…”.",
+     "els": [
+      {
+       "id": "mxpsr3g76vxq",
+       "type": "h",
+       "x": 80,
+       "text": "Thank you"
+      },
+      {
+       "id": "mxpsr3g7tey0",
+       "type": "t",
+       "x": 80,
+       "text": "Questions?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tarihKaynak": "Ancak basım izni verilen eserler din dışı kitaplarla sınırlıdır.",
+ "mimariYeniden": {
+  "sid": "mxpsms6nquaq",
+  "bullets": [
+   "Traditional synchronous request-response patterns tightly bind the execution flows of caller and callee [1].",
+   "Event-driven architecture is a software design pattern used in microservices or other decoupled services or apps [3]."
+  ],
+  "notes": "This slide compares traditional synchronous request-response patterns with event-driven architecture. In request-response patterns, callers and callees tightly bind their execution flows together. Conversely, event-driven architecture functions as a software design pattern utilized in microservices or other decoupled services and applications. Understanding these fundamental differences helps architects choose the most appropriate communication model for their distributed systems, balancing coupling requirements with scalability and architectural flexibility."
+ }
+}

@@ -92,7 +92,7 @@ test('S-C02 eksik alan / yanlış zarf / atlanan iş: eksik alanlı öneri yaln�
   r = await kos(TOPLU(UC()), { gemini: (J) => gm(JSON.stringify(iyi(J, true))) }); assert.equal(r.j.durum, 'tamam'); assert.equal(r.j.oneriler.filter((x) => x.oneri).length, 3, 'çıplak dizi');
   r = await kos(TOPLU(UC()), { gemini: (J) => gm(JSON.stringify({ sonuc: iyi(J, true) })), groq: (J) => gq(JSON.stringify({ repairs: iyi(J, true) })) });
   assert.equal(r.j.saglayici, 'groq'); assert.equal(r.j.neden, 'gemini_zarf'); assert.deepEqual(r.say, { gemini: 1, groq: 1, diger: 0 });
-  const m = degis(SRV_K, 'const E = toEsle(R, tm), oneriler', 'const E = tm.map((_t: any, i: number) => R[i] ?? null), oneriler');
+  const m = degis(SRV_K, 'const E = toEsle(R, tmG), oneriler', 'const E = tmG.map((_t: any, i: number) => R[i] ?? null), oneriler');      /* FINAL AF-02: modele giden iş listesi tmG (kanıtsız işler çıkarıldı); mutasyon aynı: iş numarası yerine sıra */
   const rm = await kos(TOPLU(UC()), { kaynak: derle(m), gemini: atla });
   assert.notDeepEqual(rm.j.oneriler.map((x) => (x.oneri ? x.oneri.targets[0].element_id : x.hata)), ['e1', 'eksik', 'e3'], 'mutasyon yakalanmadı');
   assert.ok(rm.j.oneriler.filter((x) => x.oneri).length < 2, 'sıra ile eşlemede atlanan iş öteki önerileri de düşürür: ' + JSON.stringify(rm.j.oneriler));
@@ -361,20 +361,21 @@ const C_GOVDE = (ENV) => `await sakin(); var K = window.__K, DJ = ${JSON.stringi
   /* iş başına biçim hatası (alan): içerik kararı değil → aynı koşuda birleştirme */
   await zDene('alan', function (b) { return { v: 1, durum: 'tamam', saglayici: 'gemini', oneriler: b.isler.map(function (j, i) { return { i: i, hata: 'alan' }; }) }; });
 
-  /* --- S15 (C08 otomatik akış) istek sürerken kullanıcı düzenler → otomatik akış HİÇBİR şey uygulamaz (yerel iş de) --- */
-  await yukle(DJ2); var coz2 = null, bek2 = new Promise(function (r) { coz2 = r; }); yanitKur(function (b) { window.__son = b; return { __bekle: bek2 }; });
-  K.ic('imOtoBasla(deck); 1'); for (var k15 = 0; k15 < 400 && !cagri('toplu_onar').length; k15++) await bekle(25);
-  R.s15 = { c: window.__c.slice() }; K.ic("push(); deck.slides[1].els[1].text = deck.slides[1].els[1].text + ' Kullanıcı ekledi.'; 1"); var Z15 = K.ic('JSON.stringify(deck.slides)');
-  coz2({ data: zY(function (t) { return t + ' Ekip sahaya çıkmaya ve plana göre çalışmaya hazır durumda bekliyor.'; })(window.__son), error: null }); await bekle(800);
-  R.s15.ayni = K.ic('JSON.stringify(deck.slides)') === Z15; R.s15.rapor = K.ic('imRapor && imRapor.get(deck) ? imRapor.get(deck).yapilan.length : 0'); R.s15.kara = kara(); R.s15.c2 = window.__c.length;
-  /* --- S16 (C05/C16 otomatik akış) iki sağlayıcı da başarısız: TEK istek, yerel işler + zincirin yerel seçeneği uygulanır, kara liste boş, not gerçek nedeni söyler --- */
+  /* --- S15 (C08 otomatik akış) RC §5: teslim öncesi akış modele istek atmaz (istek sürerken düzenleme durumu bu akışta artık oluşmaz; elle akışta s7 sınar).
+     Kullanıcı akış başlamadan düzenlerse otomatik akış HİÇBİR şey uygulamaz (yerel iş de) --- */
+  await yukle(DJ2); yanitKur(function (b) { window.__son = b; return { data: zY(function (t) { return t + ' Ekip sahaya çıkmaya ve plana göre çalışmaya hazır durumda bekliyor.'; })(b), error: null }; });
+  K.ic('imOtoBasla(deck); 1'); K.ic("push(); deck.slides[1].els[1].text = deck.slides[1].els[1].text + ' Kullanıcı ekledi.'; 1"); var Z15 = K.ic('JSON.stringify(deck.slides)');
+  for (var k15 = 0; k15 < 200 && K.ic('imOtoIs ? 1 : 0'); k15++) await bekle(25); await bekle(800);
+  R.s15 = { c: window.__c.slice() }; R.s15.ayni = K.ic('JSON.stringify(deck.slides)') === Z15; R.s15.rapor = K.ic('imRapor && imRapor.get(deck) ? imRapor.get(deck).yapilan.length : 0'); R.s15.kara = kara(); R.s15.c2 = window.__c.length;
+  /* --- S16 (C05/C16 otomatik akış) RC §5: sağlayıcı hata verecek olsa da teslim öncesi akış İSTEK ATMAZ; model işi ertelenir, zincirin onaysız yerel seçeneği
+     (birleştirme) aynı koşuda uygulanır; hizmet notu yazılmaz (çağrı yok); kara liste boş. Hizmet hatası sözleşmesi elle akışta (s13.servis, sinif) --- */
   await yukle(DJ2); yanitKur(ENV.hata); K.ic('imOtoBasla(deck); 1');
-  for (var k16 = 0; k16 < 400 && !(cagri('toplu_onar').length && K.ic('imRapor && imRapor.get(deck) ? 1 : 0')); k16++) await bekle(25); await bekle(300);
-  R.s16 = { c: window.__c.slice(), rapor: K.ic('imRapor && imRapor.get(deck) ? { n: imRapor.get(deck).yapilan.length, not: imRapor.get(deck).not || "" } : null'), kara: kara(), n: K.ic('deck.slides.length'), qa: qa() };
-  /* --- S17 (C05 otomatik akış, yerel iş YOK) öneri alınamadı ve uygulanacak yerel iş de yok → panel gerçek nedeni söyler (önce hiçbir şey yazmıyordu); deste değişince not kalkar --- */
+  for (var k16 = 0; k16 < 200 && K.ic('imOtoIs ? 1 : 0'); k16++) await bekle(25); await bekle(300);
+  R.s16 = { c: window.__c.slice(), rapor: K.ic('imRapor && imRapor.get(deck) ? { n: imRapor.get(deck).yapilan.length, not: imRapor.get(deck).not || "" } : null'), kara: kara(), n: K.ic('deck.slides.length'), qa: qa(), oto: K.ic('deck.yol && deck.yol.otoIs || null') };
+  /* --- S17 (C05 otomatik akış, yerel iş YOK) RC §5: istek atılmaz, deste değişmez, hizmet notu yazılmaz; bulgu panelde "Acadia ile düzelt" (öğrencinin hakkı) ile açık kalır --- */
   var otoBos = async function (y) { await yukle(DJ2C); K.ic('deck.yol = { k: "research", ekBilet: { p: "{}", sig: "0" } }; 1'); yanitKur(y);      /* #95-R4: otomatik akış biletle; sayı bilgisi (tam/istek) yok → istenen sayı yine bilinmiyor */
   var Z0 = K.ic('JSON.stringify(deck.slides)'), p = K.ic(planSrc(true)); K.ic('imOtoBasla(deck); 1');
-    for (var k = 0; k < 400 && !cagri('toplu_onar').length; k++) await bekle(25); await bekle(400);
+    for (var k = 0; k < 200 && K.ic('imOtoIs ? 1 : 0'); k++) await bekle(25); await bekle(400);
     var o = { plan: p, c: window.__c.map(function (c) { return c.a; }), ayni: K.ic('JSON.stringify(deck.slides)') === Z0, rapor: K.ic('imRapor && imRapor.get(deck) ? { n: imRapor.get(deck).yapilan.length, not: imRapor.get(deck).not || "" } : null'), html: K.ic("imBolum(deck, qaListe(deck).bulgu)"), kara: kara() };
     K.ic("push(); deck.slides[1].els[1].text = deck.slides[1].els[1].text + ' Ek.'; 1"); o.html2 = K.ic("imBolum(deck, qaListe(deck).bulgu)"); return o; };
   R.s17 = { hata: await otoBos(ENV.hata), tamam: await otoBos(zY(function (t) { return t; })) };
@@ -394,6 +395,15 @@ const C_GOVDE = (ENV) => `await sakin(); var K = window.__K, DJ = ${JSON.stringi
   R.s12 = { aile: K.ic("imAnah({ code: 'CITATION_MISMATCH' })") }; tik('data-im-tek', R.s12.aile); R.s12.d = durum(); R.s12.c = window.__c.length; R.s12.u = uygula(); R.s12.t3 = txt(3); R.s12.warn3 = K.ic('deck.slides[3].els[1].warn');`;
 const cKos = async (kaynak, ad, ENV) => { const Z = duzenek({ ink: kaynak.replace(SON, () => KANCA + SON) }); try { return await Z.kos(ad + '.html', ad, Z.sayfa('ok', 1, 0, C_GOVDE(ENV)), ['--virtual-time-budget=600000']); } finally { Z.temizle(); } };
 
+test('AF02-T1 (FINAL) toplu onarım: kanıt gerektiren (UNVERIFIED_NUMBERS) ama kanıt parçası ve çıkarılabilir sayı listesi olmayan iş sağlayıcıya GİTMEZ ("kanit_yok"); öteki iş tek istekle gider (modele giden iş listesinde yalnız o); hepsi kanıtsızsa hiç çağrı yok ve ek hak ayrılmadan döner; mutasyon: kRed kaldırılırsa kanıtsız iş yine modele gider', async () => {
+  let r = await kos(TOPLU([IS(M1, 'UNVERIFIED_NUMBERS', 'e1'), IS(M2, 'LONG_BULLETS', 'e2')]), { gemini: (J) => gm(JSON.stringify({ repairs: iyi(J, true) })) });
+  assert.deepEqual(r.say, { gemini: 1, groq: 0, diger: 0 }); const J = JSON.parse(r.gid[0].us).jobs; assert.equal(J.length, 1); assert.equal(J[0].issue.code, 'LONG_BULLETS');
+  const o = r.j.oneriler; assert.equal(o.find((x) => x.i === 0).hata, 'kanit_yok'); assert.ok(o.find((x) => x.i === 1).oneri, 'öteki iş önerisini alır');
+  r = await kos(TOPLU([IS(M1, 'UNVERIFIED_NUMBERS', 'e1'), IS(M3, 'KONTROL_UNSUPPORTED', 'e3')]), { gemini: (J) => gm(JSON.stringify({ repairs: iyi(J, true) })) });
+  assert.deepEqual(r.say, { gemini: 0, groq: 0, diger: 0 }, 'hiç sağlayıcı çağrısı yok'); assert.ok(r.j.oneriler.every((x) => x.hata === 'kanit_yok')); assert.ok(!('kalan' in r.j) || r.j.hak !== 'harcandi', 'hak harcanmaz');
+  const m = degis(SRV_K, 'if (t.kanitGerek && !t.parcalar.length && !t.cikar.length) kRed.add(i);', ''); const rm = await kos(TOPLU([IS(M1, 'UNVERIFIED_NUMBERS', 'e1'), IS(M2, 'LONG_BULLETS', 'e2')]), { kaynak: derle(m), gemini: (J) => gm(JSON.stringify({ repairs: iyi(J, true) })) });
+  assert.equal(JSON.parse(rm.gid[0].us).jobs.length, 2, 'mutasyon: kanıtsız iş modele gider (MIB-02 Grup C kusuru)');
+});
 const bitir = () => summary();
 if (!CHROME) { console.log('  ATLANDI  C01, C02, C03, C05, C07, C07a, C08, C13, C15, C16, A04-fix, UYUM, M1–M5 (gerçek Chrome): Chrome yok — CHROME_BIN ile yol verin. Bu testler GEÇTİ sayılmadı.'); bitir(); }
 else {
@@ -469,26 +479,28 @@ else {
     const a = r.s13.alan; assert.deepEqual(a.d.model.map((m) => [m[0], m[2], m[3]]), [['THIN_SLIDE', 'yerel', 'alan']]); assert.ok(a.d.oto.some((p) => p[0] === 'birlestir' && p[1] === 'THIN_SLIDE' && p[5] === 'model'), JSON.stringify(a.d.oto));
     assert.match(a.pv, /Öneri alınamadı; yerine güvenli yerel düzeltme hazırlandı\./); assert.ok(a.u.giden.indexOf('THIN_SLIDE@3') >= 0); assert.equal(a.n, 4); assert.deepEqual(a.kara, []); assert.deepEqual(a.c, ['toplu_onar']); durust(a.u, 'C02 zincir');
   });
-  test('C05 iki sağlayıcı da başarısız (gerçek sunucu zarfı durum "hata"): yerel işler yine uygulanır, hiçbir bulgu kara listeye girmez, durum gerçek nedenle yazılır, sonraki koşu yeniden dener ve öneri alır; yerel seçeneği olan bulgu aynı koşuda o seçenekle çözülür (elle akış + teslim öncesi otomatik akış)', async () => {
+  test('C05 iki sağlayıcı da başarısız (gerçek sunucu zarfı durum "hata"): yerel işler yine uygulanır, hiçbir bulgu kara listeye girmez, durum gerçek nedenle yazılır, sonraki koşu yeniden dener ve öneri alır; yerel seçeneği olan bulgu aynı koşuda o seçenekle çözülür (elle akış); teslim öncesi otomatik akış RC §5 gereği hiç istek atmaz, yerel seçenek yine uygulanır', async () => {
     const r = await cr(), d = r.s5.d; assert.equal(d.mdurum, 'hata'); assert.deepEqual(d.model.map((m) => [m[1], m[2], m[4]]), [[4, 'servis', 'hata'], [6, 'servis', 'hata'], [7, 'servis', 'hata'], [8, 'servis', 'hata']]);
     assert.match(r.s5.pv, /Acadia önerisi alınamadı · yapay zekâ hizmeti yanıt vermedi ya da yanıt okunamadı/); assert.match(r.s5.pv, /data-im-yeniden/); assert.ok(!/güvenlik denetiminden geçmedi/.test(r.s5.pv + r.s5.u.html)); assert.equal(r.s5.oz.tekrar, 4);
     assert.equal(r.s5.u.r.yap, 3, 'birim + atıf + kısaltma: ' + JSON.stringify(r.s5.u.r)); assert.match(r.s5.t1, /^Tesis 500 MWh/); assert.match(r.s5.t3, /\[3\]/); assert.ok(r.s5.t5.split('\n').every((l) => l.split(/\s+/).length <= 28), 'uzun madde deterministik kısaldı');
     assert.deepEqual(r.s5.kara, [], 'hizmet hatası kara listeye girmez'); assert.equal(r.s5.u.r.servis, 4); assert.equal(r.s5.u.r.red, 0); assert.equal(r.s5.u.ozet.tekrar, 4); assert.equal(r.s5.u.ozet.kal, 0, 'öneri alınamayanlar "elle düzeltilmeli" sayılmaz'); durust(r.s5.u, 'C05');
-    assert.match(r.s5.u.ham, /data-im-yeniden/); assert.deepEqual(r.s5.d2.model.map((m) => m[1]), [4, 6, 7, 8]); /* MASTER V3 FIX-04 (BİLEREK): model "kanıt yetersiz" deyince sayı ailesinde onaylı yerel temkin seçeneği bağlanır (red "yerel", neden "kanit"); otomatik uygulanmaz */
-    const tk5 = r.s5.d3.oto.filter((p) => p[4] === 'temkinli'); assert.equal(tk5.length, r.s5.d3.model.filter((m) => m[2] === 'yerel').length, 'temkin seçeneği yerel reddi kadar'); assert.ok(tk5.every((p) => p[3] === 1), 'temkin seçeneği onaylı');
+    assert.match(r.s5.u.ham, /data-im-yeniden/); assert.deepEqual(r.s5.d2.model.map((m) => m[1]), [4, 6, 7, 8]); /* Student First: sayı ailesinde temkin eki onarım değildir (seçenek kaldırıldı); model "kanıt yetersiz" deyince sayı dürüstçe çözülmemiş kalır */
+    assert.ok(!r.s5.d3.oto.some((p) => p[4] === 'temkinli'), 'sayıya dekoratif temkin etiketi önerilmez');
     assert.ok(r.s5.d3.model.length === 4 && r.s5.d3.model.every((m) => m[2] === 'kanit' || (m[2] === 'yerel' && m[3] === 'kanit')), 'ikinci koşuda yanıt geldi ve değerlendirildi: ' + JSON.stringify(r.s5.d3.model));
     /* zincir (elle akış): hizmet hatası → aynı koşuda birleştirme; hiçbir strateji kapanmaz */
     const z = r.s13.servis; assert.deepEqual(z.d.model.map((m) => [m[0], m[2], m[3], m[4]]), [['THIN_SLIDE', 'yerel', 'servis', 'hata']]); assert.ok(z.d.oto.some((p) => p[0] === 'birlestir' && p[5] === 'model'));
     assert.match(z.pv, /Öneri alınamadı; yerine güvenli yerel düzeltme hazırlandı\./); assert.match(z.pv, /Acadia önerisi alınamadı · yapay zekâ hizmeti yanıt vermedi ya da yanıt okunamadı/); assert.equal(z.u.r.yap, 2); assert.ok(z.u.giden.indexOf('THIN_SLIDE@3') >= 0); assert.equal(z.n, 4); assert.deepEqual(z.kara, []); assert.deepEqual(z.c, ['toplu_onar']); durust(z.u, 'C05 zincir');
     assert.ok(/Ekip hazır\./.test(z.tum) && /Plan onaylandı\./.test(z.tum), 'birleştirme içerik düşürmez: ' + z.tum);
-    /* teslim öncesi otomatik akış: TEK istek, yerel işler + zincirin yerel seçeneği, not gerçek nedeni söyler */
-    assert.deepEqual(r.s16.c.map((c) => c.a), ['toplu_onar']); assert.deepEqual(r.s16.c[0].kod, ['THIN_SLIDE']); assert.equal(r.s16.rapor.n, 2); assert.equal(r.s16.n, 4); assert.deepEqual(r.s16.kara, []);
-    assert.match(r.s16.rapor.not, /Acadia önerisi alınamadı · yapay zekâ hizmeti yanıt vermedi ya da yanıt okunamadı · yalnız güvenli yerel düzeltmeler yapıldı\./); assert.ok(!r.s16.qa.some((x) => /^THIN_SLIDE@/.test(x)));
-    /* otomatik akış, uygulanacak yerel iş yok: sessiz kalmaz, gerçek nedeni söyler; "yerel düzeltmeler yapıldı" demez; karşı örnek: yanıt geldi ama öneri reddedildi → hizmet notu yok */
-    const h = r.s17.hata; assert.deepEqual(h.plan.oto.filter((p) => !p[3]), [], 'düzenek: onaysız yerel iş yok ' + JSON.stringify(h.plan)); assert.deepEqual(h.plan.model, [['THIN_SLIDE', 2]]); assert.deepEqual(h.c, ['toplu_onar']); assert.equal(h.ayni, true); assert.deepEqual(h.kara, []);
-    assert.deepEqual(h.rapor, { n: 0, not: 'Acadia önerisi alınamadı · yapay zekâ hizmeti yanıt vermedi ya da yanıt okunamadı · sunum değişmedi.' });
-    assert.match(h.html, /data-im-oto-bos><p><small>Acadia önerisi alınamadı · yapay zekâ hizmeti yanıt vermedi ya da yanıt okunamadı · sunum değişmedi\.<\/small>/); assert.ok(!/Acadia teslimden önce şunları düzeltti/.test(h.html)); assert.ok(!/data-im-oto-bos/.test(h.html2), 'deste değişince eski not kalkar');
-    assert.equal(r.s17.tamam.rapor, null, 'yanıt geldiyse hizmet notu yazılmaz'); assert.ok(!/data-im-oto/.test(r.s17.tamam.html)); assert.deepEqual(r.s17.tamam.c, ['toplu_onar']);
+    /* RC §5 (BİLEREK değişen sözleşme): teslim öncesi otomatik akış hiç istek atmaz (öğrencinin 2 ek onarım hakkı harcanmaz); yerel işler + zincirin onaysız yerel
+       seçeneği uygulanır; çağrı olmadığı için hizmet notu yok. Hizmet hatası sözleşmesi izinli (elle) yolda yukarıda: z = s13.servis, aşağıda sinif. */
+    assert.deepEqual(r.s16.c.map((c) => c.a), [], 'teslim öncesi istek yok'); assert.equal(r.s16.rapor.n, 2); assert.equal(r.s16.n, 4); assert.deepEqual(r.s16.kara, []);
+    assert.equal(r.s16.rapor.not, '', 'çağrı yokken hizmet notu yazılmaz'); assert.ok(!r.s16.qa.some((x) => /^THIN_SLIDE@/.test(x)), 'yerel birleştirme bulguyu çözdü');
+    /* otomatik akış, uygulanacak yerel iş yok (RC §5): istek atılmaz (sağlayıcı hata da verecek olsa, yanıt da verecek olsa), deste değişmez, hizmet notu yazılmaz;
+       model işi ertelenir: panelde THIN_SLIDE satırı "Acadia ile düzelt" düğmesiyle açık (öğrencinin hakkı, kendi sözleşmesinde) */
+    for (const k of ['hata', 'tamam']) { const h = r.s17[k];
+      assert.deepEqual(h.plan.oto.filter((p) => !p[3]), [], 'düzenek: onaysız yerel iş yok ' + JSON.stringify(h.plan)); assert.deepEqual(h.plan.model, [['THIN_SLIDE', 2]]); assert.deepEqual(h.c, [], k + ': teslim öncesi istek yok');
+      assert.equal(h.ayni, true, k); assert.deepEqual(h.kara, [], k); assert.equal(h.rapor, null, k + ': çağrı/iş yokken not yazılmaz'); assert.ok(!/data-im-oto/.test(h.html), k);
+      assert.match(h.html, /data-im-aile="[^"]*"[^>]*>[\s\S]*?data-im-tek=/, k + ': ertelenen iş panelde Acadia düğmesiyle açık'); }
     /* öteki hizmet sınıfları */
     const S = r.sinif; for (const k of ['yanit', 'kota', 'kapali', 'misafir', 'zaman']) { assert.equal(S[k].mdurum, k, k); assert.ok(S[k].model.length === 4 && S[k].model.every((m) => m[0] === 'servis' && m[1] === k), k + ' ' + JSON.stringify(S[k].model)); assert.equal(S[k].kara, 0, k + ': kara liste'); assert.equal(S[k].guv, false, k + ': "güvenlik denetiminden geçmedi" yazıldı'); assert.equal(S[k].tekrar, 4, k); assert.ok(S[k].coz <= S[k].giden, k + ': çözüldü sayımı'); }
     assert.match(S.yanit.html, /yapay zekâ yanıt verdi ama yanıt okunamadı \(biçim bozuk\)/); assert.match(S.kota.html, /yapay zekâ kotası dolu/); assert.match(S.kapali.html, /Acadia önerileri şu an kapalı/); assert.match(S.misafir.html, /misafir oturumu Acadia önerisi alamaz/); assert.match(S.zaman.html, /yanıt süre sınırında gelmedi/);
@@ -510,13 +522,13 @@ else {
     assert.match(a.pv, /Öneri uygun bulunmadı; yerine güvenli yerel düzeltme hazırlandı\./); assert.equal(a.u.r.yap, 2); assert.ok(a.u.giden.indexOf('THIN_SLIDE@3') >= 0, JSON.stringify(a.u.giden)); assert.equal(a.n, 4); assert.deepEqual(a.c, ['toplu_onar']); durust(a.u, 'C03 zincir');
     assert.ok(/Ekip hazır\./.test(a.tum) && /Plan onaylandı\./.test(a.tum), 'birleştirme içerik düşürmez');
   });
-  test('C08 istek sürerken hedef asetat değişirse GEÇERLİ öneri bile bayattır: uygulanmaz, kullanıcının metni aynı kalır, "sunum değişti" diye söylenir, kara listeye girmez, çözüldü sayılmaz (karşı örnek: aynı öneri değişmeyen destede kabul edilir); otomatik akışta kullanıcı düzenlerse HİÇBİR iş uygulanmaz ve yeniden istek atılmaz', async () => {
+  test('C08 istek sürerken hedef asetat değişirse GEÇERLİ öneri bile bayattır: uygulanmaz, kullanıcının metni aynı kalır, "sunum değişti" diye söylenir, kara listeye girmez, çözüldü sayılmaz (karşı örnek: aynı öneri değişmeyen destede kabul edilir); otomatik akışta (RC §5: istek yok) kullanıcı düzenlerse HİÇBİR iş uygulanmaz', async () => {
     const r = await cr(), M = r.s7.d.model, uy = M.filter((m) => m[1] === 8)[0]; assert.deepEqual([uy[0], uy[2], uy[5]], ['METRIC_SOURCE_MISMATCH', 'bayat', 0], JSON.stringify(M)); assert.ok(M.filter((m) => m[1] !== 8).every((m) => m[2] === 'kanit' || (m[2] === 'yerel' && m[3] === 'kanit')), 'değişmeyen asetatların önerisi değerlendirildi');      /* FIX-04: kanıt yetersiz → onaylı temkin seçeneği */
     assert.ok(r.s7.d.oto.filter((p) => p[4] === 'temkinli').every((p) => p[3] === 1), 'temkin seçeneği onaylı');
     assert.deepEqual(r.s10.iyi, { red: null, P: true, onay: 1 }, 'karşı örnek: asetat değişmeseydi aynı öneri kabul edilirdi'); assert.ok(!r.s7.d.oto.some((p) => p[2] === 8), 'bayat işe yerel seçenek de açılmaz');
     assert.match(r.s7.pv, /Asetat 9 · Asetat bu sırada değişti; öneri eskidi\./); assert.equal(r.s7.t8ayni, true); assert.equal(r.s7.u.r.bayat, 1); assert.equal(r.s7.u.r.red, 0); assert.match(r.s7.u.html, /1 madde sunum bu sırada değiştiği için atlandı\./);
     assert.deepEqual(r.s7.kara, []); assert.ok(r.s7.u.kalan.indexOf('METRIC_SOURCE_MISMATCH@9') >= 0); durust(r.s7.u, 'C08');
-    assert.deepEqual(r.s15.c.map((c) => [c.a, c.kod.join()]), [['toplu_onar', 'THIN_SLIDE']]); assert.equal(r.s15.ayni, true, 'otomatik akış kullanıcının düzenlediği desteye dokunmaz'); assert.equal(r.s15.rapor, 0); assert.deepEqual(r.s15.kara, []); assert.equal(r.s15.c2, 1, 'yeniden istek yok');
+    assert.deepEqual(r.s15.c, [], 'RC §5: teslim öncesi istek yok'); assert.equal(r.s15.ayni, true, 'otomatik akış kullanıcının düzenlediği desteye dokunmaz'); assert.equal(r.s15.rapor, 0); assert.deepEqual(r.s15.kara, []); assert.equal(r.s15.c2, 0, 'istek yok');
   });
   test('C13 başarısız onarım çözüldü sayılmaz: hedef bulguyu kaldırmayan öneri geri alınır; onaysız yerel seçenek varsa AYNI koşuda denenir, yalnız onaylı seçenek varsa bulgu "çözülemedi" kalır ve sıradaki plan onu onayla sunar; "çözüldü" bütün senaryolarda gerçekten kalkan bulgu sayısını aşmaz', async () => {
     const r = await cr(), z = r.s13.cozmez; assert.deepEqual(z.d.model.map((m) => [m[0], m[2], m[5]]), [['THIN_SLIDE', null, 1]], 'öneri içerik denetiminden geçer (kural bozmuyor) ama bulguyu çözmez');

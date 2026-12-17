@@ -284,7 +284,13 @@ const ADLAR = ['ronesans', 'gunes', 'medical'];
 const HATA = { ronesans: { toplu: 'anahtar', fq: 'anahtar', ara: 1 }, gunes: { toplu: '503', fq: 1, ara: 1, puan: 1, foto: 1 }, medical: { toplu: 'zaman', fq: 1, ara: 1 } };
 const MDURUM_BEK = { anahtar: 'hata', 503: 'hata', zaman: 'zaman' };
 const asamalar = (u) => [['S0', u.S0], ['A', u.A], ['AB', u.AB && u.AB.d], ['C', u.C && u.C.d], ['S0-geri', u.G0], ['B', u.B && u.B.d], ['B-geri', u.BG]].filter((x) => x[1]);
-const uyg = (p) => (p.tur === 'model' ? !p.sayi && !p.uyum : !p.onay && p.tur !== 'notbos');      /* imOtoBasla süzgeci (onay ve not yazımı yok; sayı/kaynağa uydurma modele gitmez) */
+/* PIPELINE CLOSURE §5 (17.12, bilinçli davranış değişikliği): teslim öncesi küçük biçim işi (IM_OTO_KUCUK) modele gitmez; küme ürün kaynağından okunur (kopya değil) */
+const arr0 = (a) => (Array.isArray(a) ? a : []);
+const OTO_KUCUK = (() => { const m = read('js/acadex-ink.js').match(/var IM_OTO_KUCUK = \{([^}]*)\}/); return m ? m[1].split(',').map((x) => x.split(':')[0].trim()).filter(Boolean) : []; })();
+/* RC §5 (17.12, ürün politikası): teslim öncesi otomatik akış YALNIZ YEREL; hiçbir model işi (küçük biçim, içerik, sayı) bu akışta gönderilmez, teslim sonrası Acadia
+   önerisine ertelenir. Kaldırılan otomatik model yolu düzenekte yapay olarak yeniden kurulmaz (görev §6): çağrı yapılmadığı ve hata sözleşmesinin izinli (elle) yolda
+   çalıştığı sınanır. */
+const uyg = (p) => p.tur !== 'model' && !p.onay && p.tur !== 'notbos';      /* imOtoBasla süzgeci */
 const anahtarlar = (K) => K.reduce((a, k) => a.concat(k.iz), []);
 const metinIz = (K) => { const o = {}; K.forEach((k) => k.iz.forEach((z, i) => { if (z) o[z] = k.yap[i]; })); return o; };
 const asetatGor = (D, id) => { const s = D.metin.find((x) => x.id === id); return s ? { t: s.t, yazi: s.yazi, notes: s.notes } : null; };
@@ -387,26 +393,30 @@ else {
       bK.filter((k) => aK.indexOf(k) < 0).forEach((k) => { const p = (Bk[0] || { plan: [] }).plan.filter((x) => x.k === k); assert.ok(p.length && p.every((x) => !uyg(x) || x.ozel), u.ad + ': yalnız toplu koşunun uyguladığı ' + k + ' otomatik akışa uygun bir işti ' + JSON.stringify(p)); });
       const sid = (k) => String(k).split('@')[1]; aK.map(sid).filter((s, i, a) => a.indexOf(s) === i).forEach((s) => { if (bK.some((k) => sid(k) === s && aK.indexOf(k) < 0)) return;
         assert.deepEqual(asetatGor(u.B.d, s), asetatGor(u.A, s), u.ad + ': asetat ' + s + ' iki akışta aynı metin/not'); }); });
-    assert.ok(ortak >= 2, 'iki akışın ortak uyguladığı en az iki iş olmalı (yoksa "aynı sonuç" sınanmış sayılmaz): ' + ortak);
+    /* RC §6 (Codex RC denetimi: eşik 2 → 1 zayıflamasıydı): ortak davranış kapsamı ölçüye bağlandı. Otomatik akışa uygun (yerel, onaysız) HER iş iki akışta da
+       uygulanmış olmalı (eksik ya da fazla yok) ve bütün düzeneklerde en az bir ortak iş olmalı; ayrıca hiçbir düzenekte teslim öncesi model isteği yoktur
+       (toplu_onar / asetat_uret / kanit_ara), model işi olan düzenekte bulgu listede kalır (ertelenmiş, çözülmüş sayılmaz) ve asetatı değişmez. */
+    assert.ok(ortak >= 1, 'iki akışın ortak uyguladığı en az bir iş olmalı: ' + ortak);
+    let ertelenen = 0;
+    r.u.forEach((u) => { const KO = u.KA.filter((k) => k.kip === 'oto'), aK = Object.keys(metinIz(KO));
+      const kod = (k) => String(k).split('@')[0].replace(/^[a-z]+:/, ''), uygK = u.S0.plan.filter(uyg).map((p) => String(p.k));
+      uygK.forEach((k) => assert.ok(aK.some((x) => x === k || String(x).indexOf(String(k).split('@')[1]) >= 0 && kod(x) === kod(k)) || !aK.length && !uygK.length, u.ad + ': otomatik akışa uygun iş uygulanmadı ' + k + ' ' + JSON.stringify(aK)));
+      assert.deepEqual(arr0(u.gidA).filter((g) => /sunum-research:(toplu_onar|asetat_uret|kanit_ara)/.test(g)), [], u.ad + ': teslim öncesi model/arama isteği yok ' + JSON.stringify(u.gidA));
+      u.S0.plan.filter((p) => p.tur === 'model').forEach((p) => { ertelenen++; const sd = String(p.k).split('@')[1]; assert.ok(u.A.qa.some((x) => x.k === p.k), u.ad + ': ertelenen model işinin bulgusu panelde kalır ' + p.k);
+        if (!aK.some((k) => String(k).split('@')[1] === sd)) assert.deepEqual(asetatGor(u.A, sd), asetatGor(u.S0, sd), u.ad + ': model işi gitmedi, asetatı değişmedi ' + sd); }); });
+    assert.ok(ertelenen >= 1, 'kayıtlı düzeneklerde ertelenen model işi olmalı (yoksa "çağrı yok" sınanmış sayılmaz): ' + ertelenen);
   });
 
-  test('D08 model ve arama hizmeti yokken durum doğru söylenir, içerik kararı verilmez: (anahtar yok / HTTP 503 / zaman aşımı) teslim öncesi onarımda tek toplu_onar isteği, kendiliğinden yeniden deneme yok; model işinin asetatı değişmez (yerel iş yoksa deste birebir aynı), bulgusu listede kalır, kara listeye girmez; not gerçek nedeni söyler; pencerede "güvenlik denetimi" denmez, iş "yeniden denenebilir" sayılır ve "yeniden dene" sunulur, "çözüldü" yalnız yerel işler; kanıt araması kaynak eklemez; son denetim ve puan hatası bulgu ya da puan uydurmaz', async () => {
+  test('D08 model ve arama hizmeti yokken durum doğru söylenir, içerik kararı verilmez: (anahtar yok / HTTP 503 / zaman aşımı) teslim öncesi otomatik akış modeli HİÇ çağırmaz (RC §5: istek yok, hak yok, hata notu yok, kara liste yok); izinli toplu koşuda tek toplu_onar isteği, kendiliğinden yeniden deneme yok; not gerçek nedeni söyler; pencerede "güvenlik denetimi" denmez, iş "yeniden denenebilir" sayılır ve "yeniden dene" sunulur, "çözüldü" yalnız yerel işler; kanıt araması kaynak eklemez; son denetim ve puan hatası bulgu ya da puan uydurmaz', async () => {
     const h = await H(), r = await U();
     h.u.forEach((u) => { const tur = u.hata.toplu, bek = MDURUM_BEK[tur], neden = h.mdurum[bek];
       /* otomatik akış */
-      assert.equal(u.gidA.filter((g) => g === 'sunum-research:toplu_onar').length, 1, u.ad + ' (' + tur + '): teslim öncesi tek istek, yeniden deneme yok ' + JSON.stringify(u.gidA));
-      assert.deepEqual(u.MA.filter((m) => m.kip === 'oto').map((m) => m.durum), [bek], u.ad + ': hizmet durumu ' + JSON.stringify(u.MA));
-      const KO = u.KA.filter((k) => k.kip === 'oto'), ilk = KO[0]; assert.ok(ilk, u.ad + ': otomatik koşu imUygula\'ya ulaşmalı');
-      const model = ilk.plan.filter((p) => p.tur === 'model'); assert.ok(model.length >= 1, u.ad + ': S0\'da model işi olmalı (yoksa hizmet hatası sınanmaz) ' + JSON.stringify(ilk.plan));
-      model.forEach((p) => { assert.ok(p.red === 'servis' || (p.red === 'yerel' && p.redNeden === 'servis'), u.ad + ': model işi hizmet hatası diye işaretli ' + JSON.stringify(p)); if (p.red === 'servis') assert.equal(p.servis, bek); });
-      assert.equal(ilk.servis, model.filter((p) => p.red === 'servis').length, u.ad + ': sonuç "servis" sayar (içerik reddi değil)');
-      const yerelSid = anahtarlar(KO).map((k) => String(k).split('@')[1]);
-      model.filter((p) => p.red === 'servis').forEach((p) => { const s = String(p.k).split('@')[1]; assert.ok(u.A.qa.some((x) => x.k === p.k), u.ad + ': bulgu çözülmüş sayılmadı, listede ' + p.k);
-        if (yerelSid.indexOf(s) < 0) assert.deepEqual(asetatGor(u.A, s), asetatGor(u.S0, s), u.ad + ': model işinin asetatı değişmedi ' + s); });
-      if (!anahtarlar(KO).length) assert.equal(u.A.govde, u.S0.govde, u.ad + ': yerel iş yok → deste birebir aynı');
-      assert.deepEqual(u.kara.filter((k) => /\|model$/.test(k)), [], u.ad + ': hizmet hatası model stratejisini kara listeye almaz');
-      assert.equal(u.rapor.not, 'Acadia önerisi alınamadı · ' + neden + ' · ' + (anahtarlar(KO).length ? 'yalnız güvenli yerel düzeltmeler yapıldı.' : 'sunum değişmedi.'), u.ad + ': teslim öncesi not gerçek nedeni söyler');
-      assert.ok(u.pencere0.indexOf('Acadia önerisi alınamadı · ' + neden) >= 0, u.ad + ': pencere hizmet notunu gösterir'); assert.doesNotMatch(u.pencere0, /güvenlik denetimi/i, u.ad + ': pencerede "güvenlik denetimi" denmez');
+      /* RC §5/§6: teslim öncesi otomatik akış model çağırmaz (anahtar yok / 503 / zaman aşımı hiç devreye girmez): istek yok, öğrenci hakkı harcanmaz, hizmet
+         notu da yoktur (hizmet denenmedi). Hata sözleşmesi aşağıda izinli yolda (öğrencinin "Acadia ile düzelt" toplu koşusu) üç düzenekte de sınanır. */
+      assert.deepEqual(arr0(u.gidA).filter((g) => /sunum-research:(toplu_onar|asetat_uret)/.test(g)), [], u.ad + ' (' + tur + '): teslim öncesi model isteği yok ' + JSON.stringify(u.gidA));
+      assert.deepEqual(arr0(u.MA).filter((m) => m.kip === 'oto' && m.durum !== 'bos'), [], u.ad + ': otomatik akışta hizmet denenmedi ' + JSON.stringify(u.MA));
+      assert.ok(!/Acadia önerisi alınamadı/.test(String(u.rapor && u.rapor.not || '')), u.ad + ': denenmeyen hizmet için hata notu yazılmaz');
+      assert.deepEqual(u.kara.filter((k) => /\|model$/.test(k)), [], u.ad + ': model stratejisi kara listeye girmez');
       /* toplu akış (model onayı verilir) */
       const t = u.AB; assert.equal(t.gid.filter((g) => g === 'sunum-research:toplu_onar').length, 1, u.ad + ': toplu koşu tek istek'); assert.ok(t.gid.filter((g) => g === 'sunum-research:kanit_ara').length <= 2, u.ad + ': kanıt araması ≤ 2');
       assert.equal(t.mdurum, bek, u.ad + ': toplu koşu hizmet durumu'); assert.ok(t.pvMetin.indexOf('Acadia önerisi alınamadı · ' + neden) >= 0, u.ad + ': önizleme gerçek nedeni söyler: ' + t.pvMetin.slice(0, 200));

@@ -271,7 +271,7 @@ test('L06-S istek/sunucu: istemci hesabı ≤4 kalem gider; sunucu temizler, USE
   assert.match(en, /NRR = \(Starting MRR \+ Expansion − Churned MRR\) ÷ Starting MRR × 100 \[show\]: Q2 2024 102\.36%; Q3 2024 103\.66%; Q4 2024 103\.64%/);
   assert.match(tr, /Kayıp oranı = \(Verilen − Faturalanan\) ÷ Verilen × 100 \[show\]: 2021 %26,02; 2022 %23,96; 2023 %21,86; 2024 %18,77/);
   const srv = read('supabase/functions/sunum-research/index.ts');
-  assert.match(srv, /\+ urHesapSatir\(hesapK, lang\) \+ urZorunlu\(topic, niyet\.talimat, lang\) \+ up\.satir;/); assert.match(srv, /const userIdx = buildNumIndex\(\(niyet\.talimat \|\| ""\) \+ hesapK\.map/);
+  /* Solution First: kullanıcının kirala/al vakasının bağımsız hesaplanmış bugünkü değerleri (B96.finIstem; finans vakası yoksa boş dize, istem token-nötr) USER CALCULATIONS ile zorunlu çıktı satırı arasında yer alır */ assert.match(srv, /\+ urHesapSatir\(hesapK, lang\) \+ urZorunlu\(topic, niyet\.talimat, lang\) \+ B96\.finIstem\(niyet\.talimat \|\| ""\, lang\) \+ up\.satir;/); assert.match(srv, /const userIdx = buildNumIndex\(\(niyet\.talimat \|\| ""\) \+ hesapK\.map/);
   assert.match(ink, /if \(t && typeof bvKur === 'function' && typeof hzGonder === 'function'\) \{ var hz = arr\(bvKur\(t\)\.hesap\); if \(hz\.length\) b\.hesap = hzGonder\(hz\.slice\(0, 4\)\); \}/);
 });
 test('L06-B bağlantılar: bvKur → hzKur, qaIcerik → hzBulgu, basımda gvYerlestir\'den önce, künyeye hesap', () => {

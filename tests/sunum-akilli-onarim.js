@@ -780,9 +780,11 @@ test('N1 (#88) sayı/kapsam/coğrafya ailesi Acadia onarımına bağlı; öneri 
     assert.ok(F.ON_SAYI[kod] && F.ON_MODELE[kod] && F.ON_ASETAT[kod], kod);
     const T = F.onHedef(bulgu(kod), F.deck); assert.ok(!T.yok, kod + ' hedef: ' + T.yok); assert.equal(T.satir, 1, 'yıl dışı sayılı satır');
     const P = F.onYerel(T, F.deck); assert.ok(Array.isArray(P) && P.length >= 2, kod);
-    const tm = P.filter((p) => p.secenek === 'temkinli')[0]; assert.ok(tm, kod + ' temkinli öneri');
-    assert.equal(F.onDenetle(tm, T, F.deck), null, kod + ' öneri kendi denetiminden geçmeli');
-    assert.match(tm.hedefler[0].replacement_text, /20 398 MW’a ulaştı (\(kaynaktaki değer başka bir yer için\)|\(kaynaklarla doğrulanmadı\)) \[1\]/, 'sayı ve atıf korunur');
+    /* Solution/Student First (SF-05): sayı ailesinde "doğrulanmadı" eki onarım değildir, seçenek olarak sunulmaz; gerçek seçenekler onaylı kaldırma ve kaynak ekleme */
+    assert.ok(!P.some((p) => p.secenek === 'temkinli'), kod + ' sayı ailesinde temkin eki önerilmez');
+    const kd = P.filter((p) => p.secenek === 'kaldir')[0]; assert.ok(kd, kod + ' onaylı kaldırma');
+    assert.equal(F.onDenetle(kd, T, F.deck), null, kod + ' öneri kendi denetiminden geçmeli');
+    assert.equal(kd.hedefler[0].replacement_text, 'Gölge alanları planlanmalı.', 'yalnız uyarılı satır düşer');
     assert.ok(P.some((p) => p.tur === 'insufficient_evidence'), 'kaynak ekle seçeneği'); });
   const SRV = fs.readFileSync(path.join(__dirname, '..', 'supabase/functions/sunum-research/index.ts'), 'utf8');
   ['UNVERIFIED_NUMBERS', 'UNSUPPORTED_NUMERIC_CLAIM', 'GEO_MISMATCH'].forEach((k) => assert.ok(new RegExp('const ON_KOD = \\[[^\\]]*"' + k + '"').test(SRV), 'sunucu ON_KOD ' + k));
@@ -891,7 +893,7 @@ test('N3 (#90 onarım) birleşik UNVERIFIED_NUMBERS: önce henüz bağlam eklenm
   const F = kur({ deck: d }), x = F.qaListe(d).bulgu.filter((z) => z.code === 'UNVERIFIED_NUMBERS')[0]; assert.ok(x, 'B satırı bulgu üretir');
   const T = F.onHedef(x, d); assert.equal(T.satir, 1, 'hedef bulguyu taşıyan B satırı'); assert.match(T.why, /Medici/); assert.doesNotMatch(T.why, /Floransa/, 'temkinli satır modele uyarılı diye söylenmez');
   const P = F.onYerel(T, d), m = (k) => (P.filter((p) => p.secenek === k)[0] || { hedefler: [] }).hedefler[0];
-  const tk = m('temkinli'); assert.ok(tk, 'temkinli seçenek'); const L = tk.replacement_text.split('\n'); assert.equal(L[0], A, 'A değişmez (ek iki kez yazılmaz)'); assert.match(L[1], /^Medici bankası 1450 yılında 16 şubeye ulaştı \(kaynaklarla doğrulanmadı\) \[1\]$/);
+  assert.ok(!m('temkinli'), 'SF-05: sayı ailesinde temkin eki seçenek değil');
   const kd = m('kaldir'); assert.ok(kd, 'kaldir seçenek'); assert.equal(kd.replacement_text, A, 'bulgu taşıyan B silinir, A kalır');
   /* Temkin eki tek bulguyu gizlemez ve başka bir sayı hedef seçilmez. */
   const d2 = deste(['Sunum süresi 20 dakika', A], []), u2 = d2.slides[1].els[1]; u2.warn = [A]; u2.why = { [A]: 'sayı kaynakta bulunamadı' };
@@ -899,6 +901,14 @@ test('N3 (#90 onarım) birleşik UNVERIFIED_NUMBERS: önce henüz bağlam eklenm
   const target = H.onHedef(h, d2);
   assert.equal(h.severity, 'warning'); assert.equal(target.satir, 1);
   assert.ok(H.onYerel(target, d2).every((p) => p.secenek !== 'temkinli'), 'var olan temkin eki tekrar önerilmez');
+});
+test('N3b SF-05 mutasyon: sayı ailesi koşulu kalkarsa temkin eki yine "onarım" seçeneği olarak döner', () => {
+  const sat = "      if (!ON_SAYI[T.kod] && onHedefSatir(e, T.satir).indexOf(ON_EK[kp][L]) < 0) ekle('temkinli'";
+  assert.ok(B53.includes(sat), 'kural yerinde');
+  const MF = fabKur(FAB_GOVDE.replace(sat, "      if (onHedefSatir(e, T.satir).indexOf(ON_EK[kp][L]) < 0) ekle('temkinli'"));
+  const bul = { id: 'UNVERIFIED_NUMBERS@2', code: 'UNVERIFIED_NUMBERS', source: 'content', sources: ['content'], severity: 'warning', slideIndex: 1, els: ['u1'], why: ['test'], cids: [] };
+  const sec = (fab) => { const F = kur({ fab, deck: deste(['Gölge alanları planlanmalı.', 'Türkiye’de kurulu güneş gücü 20 398 MW’a ulaştı [1]'], []) }); return F.onYerel(F.onHedef(bul, F.deck), F.deck).map((p) => p.secenek); };
+  assert.ok(!sec(FAB).includes('temkinli')); assert.ok(sec(MF).includes('temkinli'), 'mutasyon: koşul kalkınca temkin eki yine döner (test gerçek kuralı ölçüyor)');
 });
 test('L5 (#90 denetim) -madan kutbu kök tabanlı, istemci = sunucu: zarf-fiil olumluya dönerse ret (TR = EN "without → after/by"); ad biçimi ("uygulamadan memnun → uygulamayı beğeniyor") ret değil', () => {
   const S = sunucu(), ikisi = (a, b) => { const c = F0.onKutup(a, b), s = S.onKutup(a, b); assert.equal(c, s, 'istemci = sunucu: ' + a + ' → ' + b); return c; };

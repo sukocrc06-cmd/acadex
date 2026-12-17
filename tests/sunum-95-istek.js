@@ -127,7 +127,7 @@ test('M3 etiket eşlemesi kaldırılırsa B6 ham kök gösterir', () => {
 
 test('M4 çok konulu başlık ifade kuralı kaldırılırsa FQ07 (marginal cost) kaçar', () => {
   /* MASTER V3 FIX-01: ifade kuralının koşulu ndCokKonu(bas) oldu ("ve/and" ile biten boyut listesi çok konu sayılmaz); mutasyon aynı kuralı kaldırır */
-  const KM = kur(degis(INK, "if (q.kok.length >= 2 && ndCokKonu(bas) && !ndIfadeVar(govde, q.ad)", 'if (false'));
+  const KM = kur(degis(INK, "if (q.kok.length >= 2 && ndCokKonu(bas, q.ad) && !ndIfadeVar(govde, q.ad)", 'if (false'));
   assert.ok(!scm(KM, finDeste(KM)).some((x) => /marginal cost/.test(x)));
 });
 
@@ -299,6 +299,28 @@ test('R2-7M mutasyon: tablo durum/ölçü denetimi ve yöntem rolü kaldırılı
   const K1 = kur(m1), b1 = []; K1.ak2Bulgu({ lang: 'tr', slides: [{ id: 'k', lay: 'cover', els: [] }, tbl('x', ['Kalem', 'Güç'], [['GES önlisans', '33 GW'], ['2030 batarya hedefi', '2,1 GW']])] }, b1); assert.equal(b1.length, 0, 'mutasyon ısırmadı (G07)');
   const K2 = kur(INK.replace("    var opt = ak2Roller(desteMetin + '\\n' + kaynakMetin);", "    var opt = [];")), b2 = [];
   K2.ak2Bulgu({ lang: 'en', kaynaklar: [{ n: 1, parca: [{ metin: 'Sequential minimal optimization (SMO) is an algorithm for solving the problem that arises during the training of support-vector machines.' }] }], slides: [{ id: 'k', lay: 'cover', els: [] }, tbl('x', ['Algorithm', 'Accuracy'], [['SMO', '89%'], ['SVM', '91%']])] }, b2); assert.equal(b2.length, 0, 'mutasyon ısırmadı (L05)');
+});
+
+test('SF-P3 ndIstek: "and" + yeni istek fiili ikinci istek yan cümlesidir ("Explain delivery guarantees (…) and include a limitations section"); "limitations" teslim garantileri öğesine yapışmaz (SF canlı mimari sahte SECTION_CONTENT_MISSING). Fiilsiz and bölünmez; mutasyon: bölme kalkınca "limit" kökü yine yapışır', () => {
+  const NOT = 'Show the components (producers, message broker, topics/queues, consumers, event store, API gateway) and the event flow in a diagram. Compare event-driven and request-response communication in a table. Explain delivery guarantees (at-most-once, at-least-once, exactly-once) and include a limitations section.';
+  const dg = (k) => k.ndKur({}, 'Event-driven microservices architecture with a message broker', NOT).istekBolum.find((q) => /deliv/.test(q.ad));
+  const q = dg(K); assert.ok(q, 'teslim garantileri öğesi var');
+  assert.ok(!q.kok.some((x) => /^limit/.test(x)), 'limitations yapışmaz: ' + JSON.stringify(q.kok)); assert.deepEqual(q.zor, ['at-most-once', 'at-least-once', 'exactly-once']);
+  const B = K.ndKur({}, 'x', NOT).istekBolum.map((x) => x.ad); assert.ok(B.some((x) => /^event-driven$/.test(x)) && B.some((x) => /request-response/.test(x)), 'Compare A and B iki öğe kalır: ' + JSON.stringify(B));
+  const M = kur(INK.replace('|\\s+and\\s+(?=(?:include|add|cover|show|explain|define|compare|describe)\\s)/i).forEach(function (c) {', '/).forEach(function (c) {'));
+  assert.ok(dg(M).kok.some((x) => /^limit/.test(x)), 'mutasyon: limitations yine yapışır');
+});
+
+test('SF-P4 çok konulu başlık kuralı (#95 B) eylem başlığına uygulanmaz: "Delivery Guarantees Balance System Performance and Correctness" konu listesi değil, gövde üç garantiyi adlarıyla anlatıyor → "başlık diyor ama gövde onu anlatmıyor" gerekçesi yok (SF canlı mimari; sözcük tabanlı mekanizma düzeyi ölçütü ayrı bir inceleme uyarısıdır ve kalabilir). #95 B listesi aynen: "Break-Even Analysis, Marginal Cost, and …" yine yakalanır; mutasyon: ad parametresi kalkarsa sahte bulgu geri gelir', () => {
+  const NOT = 'Compare event-driven and request-response communication in a table. Explain delivery guarantees (at-most-once, at-least-once, exactly-once) and include a limitations section.';
+  const dst = (KK) => mini(KK, NOT, 'Event-driven microservices architecture with a message broker', [
+    sl('Delivery Guarantees Balance System Performance and Correctness', /* canlı destenin metni birebir */ 'At-most-once: Messages can vanish without retries, offering the highest throughput but requiring handlers to tolerate gaps\nAt-least-once: Messages are redelivered upon failure, ensuring zero message loss while requiring idempotent consumer handlers\nExactly-once: Advanced coordination and transactional APIs guarantee single processing, though adding operational complexity [2, 4, 5, 6]'),
+    sl('Limitations and Trade-Offs of Event-Driven Microservices', 'Tracing asynchronous flows needs distributed tracing tools\nEventual consistency leaves replicas temporarily inconsistent')].concat([refs()]));
+  const BAS = /delivery guarantees” diyor ama gövde onu anlatmıyor/;
+  assert.ok(!scm(K, dst(K)).some((x) => BAS.test(x)), 'eylem başlığında sahte gerekçe yok: ' + JSON.stringify(scm(K, dst(K))));
+  assert.ok(scm(K, finDeste(K)).some((x) => /marginal cost/.test(x)), '#95 B gerçek listesi hâlâ yakalanır');
+  const KM = kur(degis(INK, "if (q.kok.length >= 2 && ndCokKonu(bas, q.ad) && !ndIfadeVar(govde, q.ad)", "if (q.kok.length >= 2 && ndCokKonu(bas) && !ndIfadeVar(govde, q.ad)"));
+  assert.ok(scm(KM, dst(KM)).some((x) => BAS.test(x)), 'mutasyon: sahte gerekçe geri gelir');
 });
 
 summary();

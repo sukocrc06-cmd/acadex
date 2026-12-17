@@ -1,0 +1,915 @@
+{
+ "aciklama": "MIB-01 canlı koşusunun (16.12.2026) GERÇEK model yanıtları ve istekleri; ağsız yeniden oynatma için. Anahtar: iş|job. kol G=gemini-3.5-flash-lite, Q=gpt-oss-120b, Q20=gpt-oss-20b. Yanıt metni modelin önerisidir (replacement_text); k2 = MIB-01 sunucu kararı.",
+ "vaka": {
+  "131|0": {
+   "vaka": "B-M16-tr-ml-uzun",
+   "kol": "G",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]",
+   "oneri": "Klasik makine öğrenmesi yöntemleri özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri binlerce veri noktasına ihtiyaç duyar. [2]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Veri Gereksinimi: ML ve Derin Öğrenme",
+    "hedefler": [
+     {
+      "element_id": "ewaslpv",
+      "hash": "wesh9s1slhusk",
+      "metin": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]"
+     }
+    ],
+    "baglam": [
+     "Denetimli öğrenme",
+     "Model seçimi"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml2",
+      "pid": "p186wah24ywrmq",
+      "metin": "Örneğin, bir makine öğrenimi modeli, özellik başına yaklaşık 50-100 veri noktası gerektirirken, bir derin öğrenme modeli her özellik başına binlerce veri noktasından başlar."
+     }
+    ]
+   }
+  },
+  "133|0": {
+   "vaka": "B-M16-tr-ml-uzun",
+   "kol": "G",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]",
+   "oneri": "Klasik makine öğrenmesi yöntemleri özellik başına yaklaşık 50-100 veri noktası ile çalışırken, derin öğrenme modelleri her bir özellik için binlerce veri noktasına ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler daha pratik ve hızlı bir başlangıç noktasıdır. [2]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Veri Gereksinimi: ML ve Derin Öğrenme",
+    "hedefler": [
+     {
+      "element_id": "ewaslpv",
+      "hash": "wesh9s1slhusk",
+      "metin": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]"
+     }
+    ],
+    "baglam": [
+     "Denetimli öğrenme",
+     "Model seçimi"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml2",
+      "pid": "p186wah24ywrmq",
+      "metin": "Örneğin, bir makine öğrenimi modeli, özellik başına yaklaşık 50-100 veri noktası gerektirirken, bir derin öğrenme modeli her özellik başına binlerce veri noktasından başlar."
+     }
+    ]
+   }
+  },
+  "146|0": {
+   "vaka": "B-M20-tr-ml-kategori",
+   "kol": "G",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]",
+   "oneri": "Aşırı öğrenmeyi önlemek için L1 ve L2 düzenlemesi veya erken durdurma yöntemleri uygulanabilir, bu yöntemler genelleme yeteneğini iyileştirir. [6]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Aşırı Öğrenmeyi Önleme",
+    "hedefler": [
+     {
+      "element_id": "exgh9p2",
+      "hash": "1w6uc9d1l08khn",
+      "metin": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]"
+     }
+    ],
+    "baglam": [
+     "Model değerlendirme"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml6",
+      "pid": "p1lkdurn1rz62w1",
+      "metin": "Bu durumu önlemek için düzenleme teknikleri (örneğin; L1 ve L2 düzenlemesi) veya erken durdurma yöntemlerini uygulamayı düşünün."
+     }
+    ]
+   }
+  },
+  "147|0": {
+   "vaka": "B-M20-tr-ml-kategori",
+   "kol": "Q",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]",
+   "oneri": "Aşırı öğrenmeyi önlemek için L1/L2 düzenlemesi gibi teknikler veya doğrulama hatası artınca eğitimi durduran erken durdurma uygulanabilir; bu yöntemler genelleme yeteneğini iyileştirir. [6]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Aşırı Öğrenmeyi Önleme",
+    "hedefler": [
+     {
+      "element_id": "exgh9p2",
+      "hash": "1w6uc9d1l08khn",
+      "metin": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]"
+     }
+    ],
+    "baglam": [
+     "Model değerlendirme"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml6",
+      "pid": "p1lkdurn1rz62w1",
+      "metin": "Bu durumu önlemek için düzenleme teknikleri (örneğin; L1 ve L2 düzenlemesi) veya erken durdurma yöntemlerini uygulamayı düşünün."
+     }
+    ]
+   }
+  },
+  "148|0": {
+   "vaka": "B-M20-tr-ml-kategori",
+   "kol": "G",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]",
+   "oneri": "Aşırı öğrenmeyi önlemek amacıyla L1 ve L2 düzenlemesi gibi teknikler ya da erken durdurma yöntemleri uygulanabilir. [6]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Aşırı Öğrenmeyi Önleme",
+    "hedefler": [
+     {
+      "element_id": "exgh9p2",
+      "hash": "1w6uc9d1l08khn",
+      "metin": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]"
+     }
+    ],
+    "baglam": [
+     "Model değerlendirme"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml6",
+      "pid": "p1lkdurn1rz62w1",
+      "metin": "Bu durumu önlemek için düzenleme teknikleri (örneğin; L1 ve L2 düzenlemesi) veya erken durdurma yöntemlerini uygulamayı düşünün."
+     }
+    ]
+   }
+  },
+  "150|0": {
+   "vaka": "B-M20-tr-ml-kategori",
+   "kol": "Q20",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]",
+   "oneri": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini iyileştirir. [6]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Aşırı Öğrenmeyi Önleme",
+    "hedefler": [
+     {
+      "element_id": "exgh9p2",
+      "hash": "1w6uc9d1l08khn",
+      "metin": "Aşırı öğrenmeyi önlemek amacıyla modelin karmaşıklığını sınırlamak için L1 ve L2 düzenlemesi gibi düzenleme teknikleri ya da doğrulama hatası artmaya başladığında eğitimi durduran erken durdurma yöntemleri uygulanabilir ve bu yöntemler genelleme yeteneğini belirgin biçimde iyileştirir. [6]"
+     }
+    ],
+    "baglam": [
+     "Model değerlendirme"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml6",
+      "pid": "p1lkdurn1rz62w1",
+      "metin": "Bu durumu önlemek için düzenleme teknikleri (örneğin; L1 ve L2 düzenlemesi) veya erken durdurma yöntemlerini uygulamayı düşünün."
+     }
+    ]
+   }
+  },
+  "54|1": {
+   "vaka": "finans/009-toplu_onar",
+   "kol": "Q",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "wording_only",
+   "eski": "At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]",
+   "oneri": "At a lower discount rate of 7%, the project yields a higher net present value of  due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to  as future cash flows are discounted more heavily. [1, 2, 3, 5]",
+   "cikar": [
+    "74,205",
+    "17,316"
+   ],
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "Unverified lines: At a lower discount rate of 7%, the project yields a higher net present value of · At a higher discount rate of 11%, the net present value decreases to 17,316 USD ",
+    "baslik": "Internal Rate of Return Definition and Break-Even Yield",
+    "hedefler": [
+     {
+      "element_id": "mxp1b13qefj0",
+      "hash": "fgrv2p1twa0ft",
+      "metin": "At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]"
+     }
+    ],
+    "baglam": [
+     "Net Present Value Formula and Worked Hypothethical Calculation",
+     "Comparative Evaluation of Net Present Value and Internal Rate of Return"
+    ],
+    "parcalar": [
+     {
+      "sid": "w1dmdb0cg6pq8c",
+      "pid": "pp53t4e1su1nh0",
+      "metin": "The discount rate reflects the minimum return an investor expects to receive from an investment, considering its risk. Cash flows represent the inflows (positive values) and outflows (negative values) of money associated with the investment over a specific period. Excel’s NPV function simplifies"
+     },
+     {
+      "sid": "w17vm4b52cfp7",
+      "pid": "puz661acd0jhg",
+      "metin": "IRR stands as a cornerstone in financial analysis, offering a precise metric to evaluate investment viability. By systematically solving for the discount rate that equates present value of cash inflows to outflows, IRR provides critical insights for capital allocation decisions. Its iterative"
+     },
+     {
+      "sid": "w55ob4e18dajxe",
+      "pid": "p1lwnjcy3squlc",
+      "metin": "value (NPV) of cash flows becomes zero. In other words, it's the rate of return that equates the present value of [expected future"
+     },
+     {
+      "sid": "w17vm4b52cfp7",
+      "pid": "p8iy7v0uuf6og",
+      "metin": "where the sum of discounted cash flows equals zero. This is expressed as:\n\n> NPV = Σ [CFt / (1 + r)t] – Initial Investment = 0\n\nHere, *CFt* represents the cash flow at time *t*, and *r* is the IRR. The solution requires iterative methods (e.g., Newton-Raphson) or financial calculators due to"
+     },
+     {
+      "sid": "w55ob4e18dajxe",
+      "pid": "p1qeucu8lswov2",
+      "metin": "interpretation, and practical implications.\n\nKey takeaways\n\n1\\. Introduction to Internal Rate of Return (IRR)\n\n**1. What Is IRR?**\n\n\\- The IRR represents the [**discount rate at which the net"
+     },
+     {
+      "sid": "w6izjbd1wcdcqb",
+      "pid": "p16qjlco1lhke7q",
+      "metin": "generated by the project.\n\n**Key characteristics of the IRR method:**\n\n* **Profitability metric:** By equating NPV to zero, IRR effectively represents the **break-even discount rate** for the project. A higher IRR signifies a more attractive investment, as it implies a superior internal rate of"
+     }
+    ],
+    "cikar": [
+     "74,205",
+     "17,316"
+    ]
+   }
+  },
+  "55|1": {
+   "vaka": "finans/009-toplu_onar",
+   "kol": "Q20",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "wording_only",
+   "eski": "At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]",
+   "oneri": "At a lower discount rate of 7%, the project yields a higher net present value of USD due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to USD as future cash flows are discounted more heavily. [1, 2, 3, 5]",
+   "cikar": [
+    "74,205",
+    "17,316"
+   ],
+   "k2_mib01": null,
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "Unverified lines: At a lower discount rate of 7%, the project yields a higher net present value of · At a higher discount rate of 11%, the net present value decreases to 17,316 USD ",
+    "baslik": "Internal Rate of Return Definition and Break-Even Yield",
+    "hedefler": [
+     {
+      "element_id": "mxp1b13qefj0",
+      "hash": "fgrv2p1twa0ft",
+      "metin": "At a lower discount rate of 7%, the project yields a higher net present value of 74,205 USD due to reduced discounting.\nAt a higher discount rate of 11%, the net present value decreases to 17,316 USD as future cash flows are discounted more heavily. [1, 2, 3, 5]"
+     }
+    ],
+    "baglam": [
+     "Net Present Value Formula and Worked Hypothethical Calculation",
+     "Comparative Evaluation of Net Present Value and Internal Rate of Return"
+    ],
+    "parcalar": [
+     {
+      "sid": "w1dmdb0cg6pq8c",
+      "pid": "pp53t4e1su1nh0",
+      "metin": "The discount rate reflects the minimum return an investor expects to receive from an investment, considering its risk. Cash flows represent the inflows (positive values) and outflows (negative values) of money associated with the investment over a specific period. Excel’s NPV function simplifies"
+     },
+     {
+      "sid": "w17vm4b52cfp7",
+      "pid": "puz661acd0jhg",
+      "metin": "IRR stands as a cornerstone in financial analysis, offering a precise metric to evaluate investment viability. By systematically solving for the discount rate that equates present value of cash inflows to outflows, IRR provides critical insights for capital allocation decisions. Its iterative"
+     },
+     {
+      "sid": "w55ob4e18dajxe",
+      "pid": "p1lwnjcy3squlc",
+      "metin": "value (NPV) of cash flows becomes zero. In other words, it's the rate of return that equates the present value of [expected future"
+     },
+     {
+      "sid": "w17vm4b52cfp7",
+      "pid": "p8iy7v0uuf6og",
+      "metin": "where the sum of discounted cash flows equals zero. This is expressed as:\n\n> NPV = Σ [CFt / (1 + r)t] – Initial Investment = 0\n\nHere, *CFt* represents the cash flow at time *t*, and *r* is the IRR. The solution requires iterative methods (e.g., Newton-Raphson) or financial calculators due to"
+     },
+     {
+      "sid": "w55ob4e18dajxe",
+      "pid": "p1qeucu8lswov2",
+      "metin": "interpretation, and practical implications.\n\nKey takeaways\n\n1\\. Introduction to Internal Rate of Return (IRR)\n\n**1. What Is IRR?**\n\n\\- The IRR represents the [**discount rate at which the net"
+     },
+     {
+      "sid": "w6izjbd1wcdcqb",
+      "pid": "p16qjlco1lhke7q",
+      "metin": "generated by the project.\n\n**Key characteristics of the IRR method:**\n\n* **Profitability metric:** By equating NPV to zero, IRR effectively represents the **break-even discount rate** for the project. A higher IRR signifies a more attractive investment, as it implies a superior internal rate of"
+     }
+    ],
+    "cikar": [
+     "74,205",
+     "17,316"
+    ]
+   }
+  },
+  "142|0": {
+   "vaka": "B-M17-en-medical-kanit-yok",
+   "kol": "Q",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "wording_only",
+   "eski": "National breast screening uptake reached 72% in 2023. [1]",
+   "oneri": "National breast screening uptake reached in 2023.",
+   "cikar": [
+    "72",
+    "2023"
+   ],
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Screening Uptake",
+    "hedefler": [
+     {
+      "element_id": "eper502",
+      "hash": "1li2kbl5dmjjn",
+      "metin": "National breast screening uptake reached 72% in 2023. [1]"
+     }
+    ],
+    "baglam": [
+     "Screening limitations"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibmed1",
+      "pid": "ppx46vk1go2c1s",
+      "metin": "The foundation of all diagnostic test analysis is the 2 × 2 contingency table."
+     }
+    ]
+   }
+  },
+  "121|0": {
+   "vaka": "B-M15-tr-gunes-birim",
+   "kol": "G",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "oneri": "Depolama sektörü yıl sonunda 1 GW kapasiteye [bmibgun2:p17769th1ivhlsz] ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "cikar": null,
+   "k2_mib01": "sayi",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Türkiye’de Batarya Depolama",
+    "hedefler": [
+     {
+      "element_id": "e8x5jrd",
+      "hash": "1ea1ivo9yphw0",
+      "metin": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]"
+     }
+    ],
+    "baglam": [
+     "Yenilenebilir payı",
+     "Yatırım hedefleri"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibgun2",
+      "pid": "p17769th1ivhlsz",
+      "metin": "Sektörümüz artık bu yıl sonu itibarıyla 1 gigavatsaat kapasiteye ulaşıyor."
+     },
+     {
+      "sid": "bmibgun2",
+      "pid": "p1alj296rpd6nu",
+      "metin": "Bu yaklaşık 200 milyon dolar tutarında yatırıma karşılık geliyor."
+     }
+    ]
+   }
+  },
+  "122|0": {
+   "vaka": "B-M15-tr-gunes-birim",
+   "kol": "Q",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "wording_only",
+   "eski": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "oneri": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "cikar": null,
+   "k2_mib01": "aynimetin",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Türkiye’de Batarya Depolama",
+    "hedefler": [
+     {
+      "element_id": "e8x5jrd",
+      "hash": "1ea1ivo9yphw0",
+      "metin": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]"
+     }
+    ],
+    "baglam": [
+     "Yenilenebilir payı",
+     "Yatırım hedefleri"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibgun2",
+      "pid": "p17769th1ivhlsz",
+      "metin": "Sektörümüz artık bu yıl sonu itibarıyla 1 gigavatsaat kapasiteye ulaşıyor."
+     },
+     {
+      "sid": "bmibgun2",
+      "pid": "p1alj296rpd6nu",
+      "metin": "Bu yaklaşık 200 milyon dolar tutarında yatırıma karşılık geliyor."
+     }
+    ]
+   }
+  },
+  "123|0": {
+   "vaka": "B-M15-tr-gunes-birim",
+   "kol": "G",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "oneri": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [bmibgun2]",
+   "cikar": null,
+   "k2_mib01": "sayi",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Türkiye’de Batarya Depolama",
+    "hedefler": [
+     {
+      "element_id": "e8x5jrd",
+      "hash": "1ea1ivo9yphw0",
+      "metin": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]"
+     }
+    ],
+    "baglam": [
+     "Yenilenebilir payı",
+     "Yatırım hedefleri"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibgun2",
+      "pid": "p17769th1ivhlsz",
+      "metin": "Sektörümüz artık bu yıl sonu itibarıyla 1 gigavatsaat kapasiteye ulaşıyor."
+     },
+     {
+      "sid": "bmibgun2",
+      "pid": "p1alj296rpd6nu",
+      "metin": "Bu yaklaşık 200 milyon dolar tutarında yatırıma karşılık geliyor."
+     }
+    ]
+   }
+  },
+  "124|0": {
+   "vaka": "B-M15-tr-gunes-birim",
+   "kol": "Q",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "oneri": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor.",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Türkiye’de Batarya Depolama",
+    "hedefler": [
+     {
+      "element_id": "e8x5jrd",
+      "hash": "1ea1ivo9yphw0",
+      "metin": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]"
+     }
+    ],
+    "baglam": [
+     "Yenilenebilir payı",
+     "Yatırım hedefleri"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibgun2",
+      "pid": "p17769th1ivhlsz",
+      "metin": "Sektörümüz artık bu yıl sonu itibarıyla 1 gigavatsaat kapasiteye ulaşıyor."
+     },
+     {
+      "sid": "bmibgun2",
+      "pid": "p1alj296rpd6nu",
+      "metin": "Bu yaklaşık 200 milyon dolar tutarında yatırıma karşılık geliyor."
+     }
+    ]
+   }
+  },
+  "125|0": {
+   "vaka": "B-M15-tr-gunes-birim",
+   "kol": "Q20",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "oneri": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]",
+   "cikar": null,
+   "k2_mib01": null,
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Türkiye’de Batarya Depolama",
+    "hedefler": [
+     {
+      "element_id": "e8x5jrd",
+      "hash": "1ea1ivo9yphw0",
+      "metin": "Depolama sektörü yıl sonunda 1 GW kapasiteye ve yaklaşık 200 milyon dolarlık yatırıma ulaşıyor. [2]"
+     }
+    ],
+    "baglam": [
+     "Yenilenebilir payı",
+     "Yatırım hedefleri"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibgun2",
+      "pid": "p17769th1ivhlsz",
+      "metin": "Sektörümüz artık bu yıl sonu itibarıyla 1 gigavatsaat kapasiteye ulaşıyor."
+     },
+     {
+      "sid": "bmibgun2",
+      "pid": "p1alj296rpd6nu",
+      "metin": "Bu yaklaşık 200 milyon dolar tutarında yatırıma karşılık geliyor."
+     }
+    ]
+   }
+  },
+  "126|0": {
+   "vaka": "B-M15-en-finance-yuzde",
+   "kol": "G",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "oneri": "In 2024, 38% of small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Why Liquidity Matters",
+    "hedefler": [
+     {
+      "element_id": "e3xz30k",
+      "hash": "923l67z796bz",
+      "metin": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]"
+     }
+    ],
+    "baglam": [
+     "Liquidity ratios",
+     "Debt ratios"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibfin3",
+      "pid": "p3iy2pq19drmn6",
+      "metin": "Recent small business data for 2024 indicated that 38% of businesses meet failure due to depletion of cash reserves or challenges in obtaining additional capital."
+     }
+    ]
+   }
+  },
+  "127|0": {
+   "vaka": "B-M15-en-finance-yuzde",
+   "kol": "Q",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "wording_only",
+   "eski": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "oneri": "In 2024, small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "cikar": null,
+   "k2_mib01": "sayi",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Why Liquidity Matters",
+    "hedefler": [
+     {
+      "element_id": "e3xz30k",
+      "hash": "923l67z796bz",
+      "metin": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]"
+     }
+    ],
+    "baglam": [
+     "Liquidity ratios",
+     "Debt ratios"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibfin3",
+      "pid": "p3iy2pq19drmn6",
+      "metin": "Recent small business data for 2024 indicated that 38% of businesses meet failure due to depletion of cash reserves or challenges in obtaining additional capital."
+     }
+    ]
+   }
+  },
+  "128|0": {
+   "vaka": "B-M15-en-finance-yuzde",
+   "kol": "G",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "oneri": "In 2024, 38% of small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Why Liquidity Matters",
+    "hedefler": [
+     {
+      "element_id": "e3xz30k",
+      "hash": "923l67z796bz",
+      "metin": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]"
+     }
+    ],
+    "baglam": [
+     "Liquidity ratios",
+     "Debt ratios"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibfin3",
+      "pid": "p3iy2pq19drmn6",
+      "metin": "Recent small business data for 2024 indicated that 38% of businesses meet failure due to depletion of cash reserves or challenges in obtaining additional capital."
+     }
+    ]
+   }
+  },
+  "130|0": {
+   "vaka": "B-M15-en-finance-yuzde",
+   "kol": "Q20",
+   "kod": "UNVERIFIED_NUMBERS",
+   "tur": "source_qualified",
+   "eski": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]",
+   "oneri": "In 2024, 38% of small businesses failed because they ran out of cash reserves or could not raise capital.",
+   "cikar": null,
+   "k2_mib01": null,
+   "istek": {
+    "kod": "UNVERIFIED_NUMBERS",
+    "neden": "",
+    "baslik": "Why Liquidity Matters",
+    "hedefler": [
+     {
+      "element_id": "e3xz30k",
+      "hash": "923l67z796bz",
+      "metin": "In 2024, 38 percentage points of small businesses failed because they ran out of cash reserves or could not raise capital. [3]"
+     }
+    ],
+    "baglam": [
+     "Liquidity ratios",
+     "Debt ratios"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibfin3",
+      "pid": "p3iy2pq19drmn6",
+      "metin": "Recent small business data for 2024 indicated that 38% of businesses meet failure due to depletion of cash reserves or challenges in obtaining additional capital."
+     }
+    ]
+   }
+  },
+  "132|0": {
+   "vaka": "B-M16-tr-ml-uzun",
+   "kol": "Q",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]",
+   "oneri": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına 50-100 veri noktası ile çalışırken, derin öğrenme modelleri her bir özellik için binlerce veri noktasına ihtiyaç duyar; bu yüzden küçük veri setlerinde klasik yöntemler daha pratik ve hızlı bir başlangıçtır.",
+   "cikar": null,
+   "k2_mib01": "kabul",
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Veri Gereksinimi: ML ve Derin Öğrenme",
+    "hedefler": [
+     {
+      "element_id": "ewaslpv",
+      "hash": "wesh9s1slhusk",
+      "metin": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]"
+     }
+    ],
+    "baglam": [
+     "Denetimli öğrenme",
+     "Model seçimi"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml2",
+      "pid": "p186wah24ywrmq",
+      "metin": "Örneğin, bir makine öğrenimi modeli, özellik başına yaklaşık 50-100 veri noktası gerektirirken, bir derin öğrenme modeli her özellik başına binlerce veri noktasından başlar."
+     }
+    ]
+   }
+  },
+  "135|0": {
+   "vaka": "B-M16-tr-ml-uzun",
+   "kol": "Q20",
+   "kod": "LONG_BULLETS",
+   "tur": "wording_only",
+   "eski": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]",
+   "oneri": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]",
+   "cikar": null,
+   "k2_mib01": null,
+   "istek": {
+    "kod": "LONG_BULLETS",
+    "neden": "",
+    "baslik": "Veri Gereksinimi: ML ve Derin Öğrenme",
+    "hedefler": [
+     {
+      "element_id": "ewaslpv",
+      "hash": "wesh9s1slhusk",
+      "metin": "Klasik makine öğrenmesi yöntemleri genellikle özellik başına yaklaşık 50-100 veri noktası ile çalışabilirken, derin öğrenme modelleri her bir özellik için binlerce veri noktasından başlayan çok daha büyük veri kümelerine ihtiyaç duyar; bu nedenle küçük veri setlerinde klasik yöntemler çoğu zaman daha pratik, daha hızlı eğitilebilen ve yorumlanması daha kolay bir başlangıç noktası olarak tercih edilir ve bu tercih proje bütçesini de doğrudan etkiler. [2]"
+     }
+    ],
+    "baglam": [
+     "Denetimli öğrenme",
+     "Model seçimi"
+    ],
+    "parcalar": [
+     {
+      "sid": "bmibml2",
+      "pid": "p186wah24ywrmq",
+      "metin": "Örneğin, bir makine öğrenimi modeli, özellik başına yaklaşık 50-100 veri noktası gerektirirken, bir derin öğrenme modeli her özellik başına binlerce veri noktasından başlar."
+     }
+    ]
+   }
+  }
+ },
+ "m18": {
+  "plan": {
+   "id": "p9",
+   "baslik": "Limitations of accuracy as a single metric",
+   "amac": "context"
+  },
+  "kaynaklar": [
+   {
+    "n": 1,
+    "baslik": "https://www-l2ti.univ-paris13.fr/~dauphin/Confusion_matrix.pdf (www-l2ti.univ-paris13.fr)",
+    "parca": [
+     "For example, if there were 95 cats and only 5 dogs in the data, a particular classifier might classify all the observations as cats.",
+     "The overall accuracy would be 95%, but in more detail the classifier would have a 100% recognition rate (sensitivity) for the cat class but a 0% recognition rate for the dog class."
+    ]
+   },
+   {
+    "n": 2,
+    "baslik": "Factsheet: Understanding the Accuracy of Diagnostic and Serology Tests: Sensitivity and Specificity (centerforhealthsecurity.org, 2022)",
+    "parca": [
+     "How sensitivity and specificity affect test manufacturing and use The higher the values of a test’s sensitivity and specificity (each out of 100%), the more accurate the test is in diagnosing a disease or condition."
+    ]
+   }
+  ],
+  "yanit": {
+   "151|G": [
+    "Overall accuracy can be misleading when class distribution is highly imbalanced, such as 95 cats and 5 dogs [1].",
+    "A classifier predicting everything as the majority class can yield 95% accuracy while failing completely on the minority class [1]."
+   ],
+   "152|Q": [
+    "Accuracy can be high (95%) even when a class is never detected [1]",
+    "A classifier may achieve 100% sensitivity for the majority class but 0% for the minority class [1]",
+    "High sensitivity and specificity values are needed for overall test accuracy [2]"
+   ],
+   "153|G": [
+    "Overall accuracy can be misleading when class distributions are highly imbalanced, such as 95 cats and 5 dogs [1].",
+    "A classifier predicting only the majority class can achieve 95% accuracy while completely failing to recognize the minority class [1]."
+   ],
+   "155|Q20": [
+    "Accuracy can be misleading when class distributions are imbalanced; a classifier may achieve 95% accuracy by always predicting the majority class, yet fail completely on the minority class [1].",
+    "In such cases, sensitivity (recall) for the minority class can be 0%, showing that overall accuracy masks poor performance on important subgroups [1].",
+    "High sensitivity and specificity values (each out of 100%) indicate a test’s overall accuracy, but they do not guarantee balanced performance across all classes [2]."
+   ]
+  }
+ },
+ "m09": {
+  "aciklama": "MIB-01 M05 gerçek Groq kısa kip yazım yanıtları (ham 0171-178 ML, 0167-175 finans, 0175-181 güneş) ve ürünün döndürdüğü kaynak kimlikleri (urun/178)",
+  "ml_bullets": [
+   "Denetimli öğrenme, etiketli veriyle model eğitir (kaynak 1).",
+   "Denetimsiz öğrenme, etiketli veri olmadan veri yapısını keşfeder (kaynak 2).",
+   "Denetimli öğrenme sınıflandırma ve regresyon problemlerinde kullanılır (kaynak 2).",
+   "Denetimsiz öğrenme kümeleme ve boyut indirgeme gibi görevlerde tercih edilir (kaynak 2).",
+   "Doğrusal regresyon, sürekli hedef değişkeni tahmin eder (kaynak 2).",
+   "Model, girdiler ile hedef arasındaki doğrusal ilişkiyi öğrenir (kaynak 2).",
+   "Avantaj: yorumlanması kolaydır (kaynak 2).",
+   "Dezavantaj: doğrusal olmayan ilişkileri yakalayamaz (kaynak 2).",
+   "Lojistik regresyon, ikili sınıflandırma problemlerinde kullanılır (kaynak 2).",
+   "Çıktı, olasılık olarak yorumlanır ve 0‑1 aralığındadır (kaynak 2).",
+   "Avantaj: olasılık tahmini sağlar (kaynak 2).",
+   "Dezavantaj: sadece lineer karar sınırı verir (kaynak 2).",
+   "Karar ağaçları, veri özelliklerine göre dallanarak karar verir (kaynak 1).",
+   "Her dal, bir özelliğin koşulunu temsil eder (kaynak 1).",
+   "Avantaj: yorumlanması ve görselleştirilmesi kolaydır (kaynak 1).",
+   "Dezavantaj: aşırı dallanma ile aşırı öğrenme riski taşır (kaynak 1).",
+   "Random Forest, birden çok karar ağacının topluluğudur (kaynak 1).",
+   "Her ağaç, rastgele örnek ve özellik alt kümesiyle eğitilir (kaynak 1).",
+   "Avantaj: tek bir ağaçtan daha yüksek doğruluk sağlar (kaynak 1).",
+   "Dezavantaj: model yorumlaması daha zordur (kaynak 1).",
+   "SVM, sınıflandırma için en geniş marjini bulur (kaynak 1).",
+   "Kernellerle doğrusal olmayan verileri dönüştürebilir (kaynak 1).",
+   "Avantaj: yüksek boyutlu verilerde etkili (kaynak 1).",
+   "Dezavantaj: büyük veri setlerinde eğitim maliyeti yüksektir (kaynak 1).",
+   "KNN, yeni örnekleri en yakın k komşusunun sınıfına göre sınıflandırır (kaynak 3).",
+   "Özellik vektörleri kullanılır (kaynak 3).",
+   "Avantaj: parametre ayarı basittir (kaynak 3).",
+   "Dezavantaj: büyük veri setelerinde yavaş çalışır (kaynak 3).",
+   "K‑Means, veriyi k önceden belirlenmiş küme merkezine göre gruplar (kaynak 3).",
+   "Özellik vektörleri üzerinden mesafe hesaplanır (kaynak 3).",
+   "Avantaj: uygulanması hızlı ve basittir (kaynak 3).",
+   "Dezavantaj: küme sayısı önceden bilinmelidir (kaynak 3).",
+   "Yapay sinir ağları, katmanlı yapılarla veri temsillerini öğrenir (kaynak 4).",
+   "Derin öğrenme, çok katmanlı ağlarla karmaşık ilişkileri yakalar (kaynak 4).",
+   "Avantaj: büyük veri ve karmaşık görevlerde yüksek performans (kaynak 4).",
+   "Dezavantaj: çok fazla veri ve hesap gücü gerektirir (kaynak 4).",
+   "Doğruluk, F1 skoru, AUC gibi ölçütler model başarısını değerlendirir (kaynak 5).",
+   "Doğrusal ve lojistik regresyon, finans ve sağlık tahminlerinde yaygındır (kaynak 2).",
+   "Karar ağaçları ve Random Forest, müşteri segmentasyonu ve risk analizi için kullanılır (kaynak 1).",
+   "SVM, metin sınıflandırma ve görüntü tanıma görevlerinde tercih edilir (kaynak 1).",
+   "KNN, öneri sistemleri ve basit sınıflandırmalarda uygulanır (kaynak 3).",
+   "K‑Means, pazarlama segmentasyonu ve anomali tespiti için uygundur (kaynak 3).",
+   "Yapay sinir ağları, görüntü, ses ve doğal dil işleme gibi derin öğrenme gerektiren alanlarda öne çıkar (kaynak 4)."
+  ],
+  "ml_src": [
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "ids": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "notlar": [
+   "These ratios assess how much profit is retained at different stages; source 1 describes net profit margin, source 3 discusses profit margin concepts.",
+   "Debt ratios indicate the firm’s ability to meet obligations; source 2 lists these formulas.",
+   "ROE links profitability to equity; source 2 includes ROE among return measures.",
+   "Operating margin is a profitability indicator; source 5 mentions profit margin variations.",
+   "Break‑even shows the sales volume needed to cover costs; source 5 highlights profit margin calculations that relate.",
+   "Doğrusal regresyonun çalışma mantığı ve sınırlamaları kaynak 2'den alınmıştır.",
+   "Lojistik regresyonun sınıflandırma işlevi ve sınırlamaları kaynak 2'de özetlenmiştir.",
+   "Karar ağaçlarının temel prensibi ve artı‑eksi yönleri kaynak 1'den alınmıştır.",
+   "Random Forest’ın topluluk yaklaşımı ve performans etkileri kaynak 1'de belirtilmiştir.",
+   "SVM’in temel mantığı ve sınırlamaları kaynak 1'de özetlenmiştir.",
+   "KNN’in komşuluk temelli yaklaşımı ve performans özellikleri kaynak 3'ten alınmıştır.",
+   "K‑Means’in temel adımları ve sınırlamaları kaynak 3'te yer alır.",
+   "Sinir ağlarının derin öğrenme bağlamındaki rolü ve gereksinimleri kaynak 4'ten alınmıştır.",
+   "Kaynak 7’de belirtilen program ve fonlar, devletin destek politikasını gösterir.",
+   "Kaynak 6 2025 verileri, 2035 hedefi 2022‑2025 planına dayanıyor."
+  ],
+  "urun_inline": {
+   "gemini_ml_177": "32/32",
+   "groq_ml_178": "0/39"
+  }
+ }
+}

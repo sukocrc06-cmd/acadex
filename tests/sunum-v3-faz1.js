@@ -90,7 +90,9 @@ let CH = null; try { CH = require('./_capraz-duzenek.js'); } catch (_) { CH = nu
 if (!CH || !CH.CHROME) { console.log('  ATLANDI  B (başsız Chrome): Chrome bulunamadı. Geçti sayılmadı.'); summary(); }
 else (async () => {
   const ROOT = CH.ROOT, FX = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/kanit-butunlugu-' + (process.env.V3_FX || 'A') + '.json'), 'utf8'));
-  const HEAD = (() => { try { return execSync('git show HEAD:js/acadex-ink.js', { cwd: ROOT, maxBuffer: 64 << 20 }).toString().replace(/\r\n/g, '\n'); } catch (_) { return null; } })();
+  /* RC §6 (Codex RC denetimi: "önce" HEAD'den okunuyordu; F1 commit edildikten sonra HEAD da puansızdı ve F1-T01 eski davranışı kuramıyordu): tarihsel taban
+     F1'den ÖNCEKİ commit'e sabitlendi (36ff892d = F1-02'yi getiren commit; ^ onun atası). V3_TABAN ile değiştirilebilir. */
+  const HEAD = (() => { try { return execSync('git show ' + (process.env.V3_TABAN || '36ff892d^') + ':js/acadex-ink.js', { cwd: ROOT, maxBuffer: 64 << 20 }).toString().replace(/\r\n/g, '\n'); } catch (_) { return null; } })();
   const KANCA = "  window.__U = { ql: qaListe, dk: deckKey, pk: paintKalite, go: go, yukle: function (D, not) { var d = svYeniDeste({ snapshot: { deste: D }, ad: 'v3' }); d.title = D.title; d.butunluk = bvKur(not); renderAll(); return d; } };\n";
   const STYLE = '<link rel="stylesheet" href="' + pathToFileURL(path.join(ROOT, 'css/style.css')).href + '">';
   const govde = `

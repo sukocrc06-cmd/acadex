@@ -172,20 +172,20 @@ else {
          Önceki beklenti: iki düzenekte de oto.length 1, yap + cozulmedi ≥ 3, sunucu her öneriyi kabul eder. */
       assert.ok(R.plan >= 1, 'otomatik geçiş planlamaya ulaşır: ' + R.plan);
       if (ad === 'ronesans') { assert.equal(R.oto.length, 0, 'yalnız doğrulanmamış sayı: otomatik uygulanacak iş yok: ' + R.oto.length); assert.equal(R.gidOto, 0, 'otomatik geçiş doğrulanmamış sayı için model isteği göndermez'); }
-      else { assert.equal(R.oto.length, 1, 'otomatik geçiş bir kez koşar: ' + R.oto.length);
-        /* MASTER V3 F4 (bilinçli, kural aynı): önceki beklenti "yap + cozulmedi ≥ 3" idi (LONG_BULLETS@5, @7, @8). @5 ve @7'nin öğesi doğrulanmamış sayı
-           taşıyordu ama F3 D02 okunurluk geçişi basımda liste çeşidini değiştirince uyarı sessizce düşüyordu; uyarı artık taşınıyor (imTurDene → edUyariTasi).
-           imPlan aynı öğeye tek iş verir ve doğrulanmamış sayı işi otomatik akışta modele gitmez (#93 §K7): aynı kural önceden de @6 ve @9'daki uzun
-           madde işini otomatik akış dışında tutuyordu (bu düzenekte uyarılı satır ile uzun satır aynı öğede). Sayı yerine kural sınanır. */
+      else {
+        /* PIPELINE CLOSURE §5 (17.12, bilinçli davranış değişikliği, beklenti güncellendi): teslim öncesi küçük biçim işleri (IM_OTO_KUCUK: uzun madde, dolgu,
+           başlık, taşma, not, düzen, kontrast) modele GİTMEZ; öğrencinin 2 ek onarım hakkından birini harcıyordu (canlı mimari: tek LONG_BULLETS işi 1 hak).
+           Yerel güvenli kısaltma (imSonraki) onaysızsa uygulanır, değilse iş öğrenciye kalır. Bu düzenekteki uzun maddeler güvenli sınırda kısalamıyor:
+           otomatik geçiş planlamaya ulaşır ama uygulayacak iş ve model isteği yoktur. Önceki beklenti: oto.length 1, uyarısız öğedeki LONG_BULLETS işleri
+           modele gider. D02 uyarı taşıma sözleşmesi (5 ve 7 uyarılı kalır) aynen sınanır. */
         const ns = (id) => String(id).split('@')[1], unv = new Set(uyari(R.qa0).filter((x) => x.code === 'UNVERIFIED_NUMBERS').map((x) => ns(x.id)));
-        const lb = (R.qa0 || []).filter((x) => x.code === 'LONG_BULLETS').map((x) => ns(x.id)), otoId = R.oto[0].model.map((m) => m.id);
         assert.ok(['5', '7'].every((n) => unv.has(n)), 'D02 çeşit değişimi uyarıyı düşürmez (taşımasız sürümde 5 ve 7 uyarısız kalıyordu): ' + [...unv]);
-        assert.ok(otoId.every((id) => !unv.has(ns(id))), 'doğrulanmamış sayılı öğe otomatik akışta modele gitmez: ' + otoId);
-        assert.deepEqual(otoId.filter((id) => id.startsWith('LONG_BULLETS@')).sort(), lb.filter((n) => !unv.has(n)).map((n) => 'LONG_BULLETS@' + n).sort(), 'uyarısız öğedeki uzun madde işleri otomatik gider');
-        assert.ok(R.oto[0].r.yap.length + R.oto[0].r.cozulmedi >= 1, JSON.stringify(R.oto[0].r));
-        assert.ok(R.oto[0].model.every((m) => !/^UNVERIFIED_NUMBERS@/.test(m.id)), 'otomatik geçişte doğrulanmamış sayı işi yok'); }
+        assert.ok((R.qa0 || []).some((x) => x.code === 'LONG_BULLETS'), 'düzenekte küçük biçim işi var');
+        assert.equal(R.gidOto, 0, 'teslim öncesi küçük biçim işi modele gitmez (öğrenci ek hakkı harcanmaz)');
+        assert.ok(R.oto.every((o) => o.model.length === 0), 'otomatik geçişte model işi yok: ' + JSON.stringify(R.oto.map((o) => o.model))); }
       const CEV = ONB[ad], red = Object.keys(CEV).filter((k) => !CEV[k].oneri);      /* #92 §8: Rönesans düzeneğinde 4 işten biri rahat sığan (yazısı küçülmemiş, ≤28 sözcük) uzun maddeydi; artık bulgu değil, modele gitmez (ölçüldü: kural kapalıyken 4, açıkken 3) */
-      assert.ok(R.sv.is >= 3 && red.every((k) => k.startsWith('UNVERIFIED_NUMBERS|') && CEV[k].hata === 'etkisiz') && R.sv.kabul === R.sv.is - red.length, 'sunucu yalnız temkin etiketi önerilerini reddeder: ' + JSON.stringify(R.sv) + ' ' + JSON.stringify(red.map((k) => CEV[k].hata)));
+      /* Student First (SF-05): sayı ailesinde temkin önerisi artık hiç üretilmez, o işler sunucuya gitmez; önceki eşik (is ≥ 3) reddedilen temkin işlerini sayıyordu */
+      assert.ok(R.sv.is >= 1 && red.every((k) => k.startsWith('UNVERIFIED_NUMBERS|') && CEV[k].hata === 'etkisiz') && R.sv.kabul === R.sv.is - red.length, 'sunucu yalnız temkin etiketi önerilerini reddeder: ' + JSON.stringify(R.sv) + ' ' + JSON.stringify(red.map((k) => CEV[k].hata)));
       const k0 = new Set(uyari(R.qa0).map(anah)), k1 = uyari(R.qa1).map(anah);
       assert.ok(k1.length <= k0.size, 'uyarılar artmamalı');
       assert.deepEqual(k1.filter((k) => k.startsWith('UNVERIFIED_NUMBERS@')).sort(),
@@ -220,10 +220,17 @@ else {
     /* #93 §K7 (beklenti güncellendi): önce etiket uygulanıp imHala ile geri alınıyordu (cozulmedi > 0). Artık öneri desteye hiç ulaşmaz: gerçek sunucu
        doğrulayıcısı (onDogrula) temkin etiketli öneriyi 'etkisiz' diye reddeder; elle geçişte de iş "red"dir. Kural aynı, daha erken uygulanır. */
     const CEV = ONB.medical, et = Object.keys(CEV).filter((k) => k.startsWith('UNVERIFIED_NUMBERS|') && CEV[k].hata === 'etkisiz');
-    assert.ok(et.length > 0, 'sunucu temkin etiketini reddetti: ' + JSON.stringify(Object.keys(CEV).map((k) => CEV[k].hata || 'ok')));
+    /* FINAL AF-02 (beklenti güncellendi): kanıt parçası ve çıkarılabilir sayı listesi olmayan UNVERIFIED_NUMBERS işi artık sunucuya HİÇ gitmez (çağrı ve hak yok); eskiden gidip
+       'etkisiz' diye reddediliyordu. İki yol da "etiket desteye girmez" demektir; aşağıdaki üç denetim (model işi red, metinde etiket yok) aynen kalır. */
+    const gitti = Object.keys(CEV).some((k) => k.startsWith('UNVERIFIED_NUMBERS|'));
+    assert.ok(et.length > 0 || !gitti, 'sunucu temkin etiketini reddetti ya da kanıtsız iş hiç gönderilmedi: ' + JSON.stringify(Object.keys(CEV).map((k) => CEV[k].hata || 'ok')));
     assert.ok(R.elle[0].model.filter((m) => /^UNVERIFIED_NUMBERS@/.test(m.id)).every((m) => m.red && !m.P), JSON.stringify(R.elle[0].model));
     assert.ok(R.metin1.every((s) => s.els.every((e) => !TEMKIN.test(e.text))));
-    assert.ok(R.metin2.every((s) => s.els.every((e) => !TEMKIN.test(e.text))), 'elle geçiş de etiket yazmaz');
+    /* FINAL AF-02 (beklenti güncellendi): kanıt parçası olmayan sayı bulgusu modele gitmeden FIX-04'ün ONAYLI temkin seçeneğini alır (eskiden yalnız model "kanıt yetersiz" deyince
+       çıkıyordu; bu fixture'da model 'etkisiz' dediği için hiç çıkmıyordu). ELLE geçişi bütün onaylı işleri seçer. Etiket yazılabilir AMA kanıt onarımı sayılmaz:
+       her etiket bir 'kismi' sonuca karşılık gelmeli (çözüldü değil). Otomatik geçişte (metin1) etiket hiç yok: yukarıdaki satır aynen. */
+    const etk = R.metin2.reduce((n, s) => n + s.els.filter((e) => TEMKIN.test(e.text)).length, 0), ks = R.elle.reduce((n, u) => n + ((u.r && u.r.kismi) || 0), 0);
+    assert.ok(etk === 0 || ks >= etk, 'elle geçişte temkin etiketi yalnız onaylı ve kısmi sayılan işle: etiket ' + etk + ', kısmi ' + ks);
   });
   test('B5 mutasyon: fotoğraf yerleşimi sistem adımı sayılmazsa otomatik onarım hiç koşmaz (kök neden 1)', async () => {
     const m = degis(INK, " if (typeof imSistem === 'function') imSistem(deck);", '');
@@ -259,8 +266,9 @@ else {
   return out; })()`;
   test('B8 dar kutu: teknik bir ek bulguyu çözmediğinde toplu işlem geri alınır', async () => {
     const R = await uctan('ronesans', null, 'R.sig = X.ic(' + JSON.stringify(SIG) + ');');
-    assert.equal(R.sig.deneme, 1, JSON.stringify(R.sig));
-    assert.equal(R.sig.yap, 0); assert.equal(R.sig.ek, false); assert.equal(R.sig.tasma, false);
+    /* Student First (SF-05): sayı ailesinde (UNVERIFIED_NUMBERS) temkin eki artık önerilmez; bu senaryonun adayı kalmadı. imSigdir yalnız öteki
+       temkin kodlarında (KONTROL_CONTRADICTED) çalışır, onun Chrome düzeneği yok (raporda kapsam açığı). Burada değişmezlik sınanır: aday yok, deste değişmez. */
+    assert.equal(R.sig.aday, 0, 'sayı ailesinde temkin önerisi yok: ' + JSON.stringify(R.sig)); assert.equal(R.sig.deneme, 0);
   });
   test('B7 önizleme: yerel (atıf ekleyen) işte mevcut → önerilen metin farkı gösterilir', async () => {
     const R = await uctan('ronesans', null, `R.pv = X.ic('(function () { var L = qaListe(deck).bulgu, x = L.filter(function (z) { return z.code === "REPEATED_LAYOUT" || z.code === "SOURCE_MATCH_UNCERTAIN"; })[0] || L[0]; var s = deck.slides[x.slideIndex], e = s.els.filter(function (z) { return z.type === "ul" || (z.type === "t" && z.text.length > 30); })[0];' +
