@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Acadex SEM: tarayıcıda çalışan yapısal eşitlik modellemesi (DFA, SEM, yol analizi). Modeli çiz, çalıştır; AMOS düzeninde çıktı. Veriniz cihazınızdan çıkmaz.">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acadex SEM · Yapısal Eşitlik Modellemesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>/* Acadex SEM · stil (Stat ile ortak tasarım dili: belirteçler, üst çubuk, menü, kart, tablo, diyalog aynen Stat'tan) */
+:root{
+  --bg:#f5f6fa;--panel:#fff;--panel2:#f9fafc;--ink:#101627;--mute:#5d6782;--faint:#8b94ad;--line:#e3e7ef;--line2:#d4dae6;
+  --acc:#0e7490;--acc2:#0891b2;--accbg:#e6f6fa;--warn:#b45309;--warnbg:#fff7ed;--bad:#be123c;--badbg:#fff1f3;--ok:#15803d;
+  --sel:#dff3f8;--shadow:0 10px 30px -12px rgba(16,22,39,.18);
+  --sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--serif:'Instrument Serif',Georgia,serif;
+  --rowH:30px;
+}
+[data-theme=dark]{
+  --bg:#0a0f1f;--panel:#111a31;--panel2:#0e162b;--ink:#e7ecfb;--mute:#97a2c4;--faint:#6b7699;--line:#1f2a47;--line2:#2a375a;
+  --acc:#4de8ff;--acc2:#22d3ee;--accbg:rgba(77,232,255,.1);--warn:#fbbf24;--warnbg:rgba(251,191,36,.08);--bad:#fb7185;--badbg:rgba(251,113,133,.08);--ok:#4ade80;
+  --sel:rgba(77,232,255,.12);--shadow:0 16px 40px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+.mono{font-family:var(--mono)}
+.hidden{display:none!important}
+
+/* ---------- üst çubuk ---------- */
+.top{height:56px;display:flex;align-items:center;gap:6px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;margin-right:14px;white-space:nowrap}
+.brand-mark{width:28px;height:28px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;background:var(--ink)}
+.brand-mark i{border-radius:2px;background:#4de8ff}.brand-mark i:nth-child(n+2){opacity:.25;background:#fff}
+.brand small{font-weight:600;color:var(--acc);font-size:.8rem}
+.menubar{display:flex;gap:2px}
+.mbtn{padding:7px 11px;border-radius:8px;color:var(--mute);font-weight:600;font-size:.9rem}
+.mbtn:hover,.mbtn.open{background:var(--panel2);color:var(--ink)}
+.menu{position:absolute;top:50px;min-width:250px;max-height:calc(100vh - 70px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:60}
+.menu .mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:.9rem}
+.menu .mi:hover{background:var(--sel)}
+.menu .mi .k{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--faint)}
+.menu .sep{height:1px;background:var(--line);margin:5px 4px}
+.menu .mh{font-size:.68rem;font-family:var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding:8px 10px 4px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search-btn{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--faint);min-width:220px;background:var(--panel2)}
+.search-btn kbd{margin-left:auto;font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute);border:1px solid var(--line)}
+.icon-btn:hover{color:var(--ink);background:var(--panel2)}
+.ham{display:none}
+
+.outwrap{position:absolute;inset:0;overflow:auto;padding:22px 22px 120px}
+.outcol{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card.active{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.card-h h3{font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.card-h .tag{font-family:var(--mono);font-size:.68rem;color:var(--acc);background:var(--accbg);padding:2px 8px;border-radius:99px}
+.card-h .acts{margin-left:auto;display:flex;gap:4px}
+.card-h .acts button{padding:5px 9px;border-radius:7px;font-size:.78rem;color:var(--mute);font-weight:600}
+.card-h .acts button:hover{background:var(--panel2);color:var(--ink)}
+.card-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:18px;overflow-x:auto}
+.card-f{padding:8px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.66rem;color:var(--faint);background:var(--panel2)}
+.blk-title{font-weight:800;font-size:.86rem;margin-bottom:8px}
+.blk-sub{font-weight:500;color:var(--mute)}
+table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
+.ot th,.ot td{padding:5px 12px;text-align:right;white-space:nowrap}
+.ot thead th{border-bottom:1px solid var(--ink);font-weight:700;font-size:.76rem;color:var(--ink);vertical-align:bottom}
+.ot thead tr:first-child th{border-top:2px solid var(--ink)}
+.ot thead th.grp{border-bottom:1px solid var(--line2);text-align:center}
+.ot tbody td{font-family:var(--mono);font-size:.78rem}
+.ot tbody td.rh{font-family:var(--sans);text-align:left;font-weight:600;font-size:.8rem}
+.ot tbody td.rh2{font-family:var(--sans);text-align:left;font-size:.8rem;color:var(--mute)}
+.ot tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.ot tbody tr.sep td{border-top:1px solid var(--line2)}
+.ot td.sig{color:var(--acc);font-weight:700}
+.ot td.lb{color:var(--warn)}
+.fn{font-size:.74rem;color:var(--mute);margin-top:6px;max-width:760px}
+.apa{border-left:3px solid var(--acc);background:var(--accbg);padding:12px 14px;border-radius:0 10px 10px 0;font-size:.88rem}
+.apa .lbl{display:block;font-family:var(--mono);font-size:.66rem;color:var(--acc);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.84rem}
+.note.bad{background:var(--badbg);border-color:var(--bad)}
+.chart{max-width:640px}
+.chart svg{width:100%;height:auto;display:block}
+.chart.wide{max-width:none;overflow-x:auto}.chart.wide svg{min-width:var(--tw,640px);max-width:var(--tw,640px)}
+.empty-out{text-align:center;padding:70px 20px;color:var(--mute)}
+.empty-out h2{font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--ink);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font-weight:700;font-size:.88rem;border:1px solid var(--line2);background:var(--panel)}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-theme=dark] .btn.pri{background:var(--acc);color:#04121a;border-color:var(--acc)}
+.btn.sm{padding:6px 11px;font-size:.8rem}
+/* ---------- komut paleti & diyaloglar ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,15,31,.45);backdrop-filter:blur(2px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+.dlg{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:84vh}
+.dlg .dr-b{padding:16px 18px}
+.dlg label.f{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:700;color:var(--mute)}
+.dlg input[type=text],.dlg input[type=number],.dlg select,.dlg textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);outline:none;font-weight:500;color:var(--ink);font-size:.88rem}
+.dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:var(--acc)}
+.dlg textarea{font-family:var(--mono);min-height:74px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab-rows{display:flex;flex-direction:column;gap:6px}
+.lab-row{display:grid;grid-template-columns:90px 1fr 32px;gap:6px}
+.lab-row.r3{grid-template-columns:130px 1fr 1fr 32px}
+.err{color:var(--bad);font-size:.8rem;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.86rem;font-weight:600;z-index:99;box-shadow:var(--shadow);max-width:92vw}
+.busy{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,15,31,.3);z-index:98;color:#fff;font-weight:700}
+
+
+/* ======================= Acadex SEM düzeni ======================= */
+a.brand{color:inherit;text-decoration:none}
+.brand small{color:#a78bfa}
+.brand-mark i{background:#a78bfa}
+.run-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 16px;border-radius:10px;font-weight:800;font-size:.88rem;background:var(--ink);color:var(--bg)}
+[data-theme=dark] .run-btn{background:#a78bfa;color:#140a2e}
+.run-btn:hover{filter:brightness(1.1)}
+.run-btn kbd{font-family:var(--mono);font-size:.66rem;opacity:.6}
+.ana{display:grid;grid-template-columns:250px 1fr 330px;height:calc(100vh - 56px);min-height:0}
+.sol,.sag{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.sol{border-right:1px solid var(--line)}.sag{border-left:1px solid var(--line)}
+.blk-h{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;font-size:.7rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.blk-h b{color:var(--ink);font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.86rem;font-weight:800}
+.ds-ad{padding:0 14px 8px;font-size:.78rem;color:var(--mute)}
+.ds-ad b{color:var(--ink)}
+.ara{margin:0 12px 8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);outline:none;font-size:.84rem}
+.ara:focus{border-color:var(--acc)}
+.dvl{flex:1;overflow:auto;padding:0 8px 8px}
+.dv{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:.84rem;cursor:grab;user-select:none;border:1px solid transparent}
+.dv:hover{background:var(--panel2);border-color:var(--line)}
+.dv i{font-style:normal;font-family:var(--mono);font-size:.64rem;width:22px;height:18px;border-radius:5px;display:grid;place-items:center;background:var(--accbg);color:var(--acc);flex:none}
+.dv.str i{background:var(--panel2);color:var(--faint)}
+.dv.str{opacity:.55;cursor:not-allowed}
+.dv small{color:var(--faint);font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv .bag{margin-left:auto;color:var(--ok);font-weight:800;font-size:.8rem}
+.sol-alt{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sol-alt .btn{justify-content:center}
+.merkez{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
+.gsek{display:flex;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--line);background:var(--panel)}
+.gsek button{padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:.86rem;color:var(--mute);border:1px solid transparent;border-bottom:none;position:relative;top:1px}
+.gsek button.on{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.gsek button .say{font-family:var(--mono);font-size:.66rem;color:var(--acc);margin-left:4px}
+.gor{position:relative;flex:1;min-height:0}
+/* tuval */
+.tuval{position:absolute;inset:0;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tuval svg{width:100%;height:100%;display:block;touch-action:none;user-select:none}
+.tuval.kaydir{cursor:grab}.tuval.kaydir.tut{cursor:grabbing}
+.tuval.ekle{cursor:crosshair}
+.arac{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:3px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);z-index:5}
+.arac button{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:var(--mute);position:relative}
+.arac button:hover{background:var(--panel2);color:var(--ink)}
+.arac button.on{background:var(--ink);color:var(--bg)}
+[data-theme=dark] .arac button.on{background:#a78bfa;color:#140a2e}
+.arac button svg{width:22px;height:22px}
+.arac .ayr{height:1px;background:var(--line);margin:3px 4px}
+.arac button[data-ipucu]:hover::after{content:attr(data-ipucu);position:absolute;left:48px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:.74rem;font-weight:600;padding:5px 9px;border-radius:7px;pointer-events:none}
+.zum{position:absolute;left:12px;bottom:12px;display:flex;gap:3px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px;z-index:5;align-items:center}
+.zum button{width:32px;height:30px;border-radius:7px;font-weight:800;color:var(--mute)}
+.zum button:hover{background:var(--panel2);color:var(--ink)}
+.zum span{font-family:var(--mono);font-size:.7rem;color:var(--faint);min-width:40px;text-align:center}
+.gosmod{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:11px;z-index:5;box-shadow:var(--shadow)}
+.gosmod button{padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:700;color:var(--mute);white-space:nowrap}
+.gosmod button.on{background:var(--accbg);color:var(--acc)}
+.gosmod button:disabled{opacity:.4;cursor:not-allowed}
+.rozet{position:absolute;top:12px;right:12px;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:var(--mono);font-size:.72rem;line-height:1.6;box-shadow:var(--shadow);cursor:pointer;min-width:170px}
+.rozet b{font-family:var(--sans);font-size:.74rem;display:block;margin-bottom:2px}
+.rozet .ok{color:var(--ok)}.rozet .zayif{color:var(--warn)}.rozet .kotu{color:var(--bad)}
+.ipucu-k{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.8rem;color:var(--mute);z-index:4;pointer-events:none;max-width:70%;text-align:center}
+.bos-tuval{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.bos-tuval>div{text-align:center;max-width:460px;pointer-events:auto;padding:24px}
+.bos-tuval h2{font-family:var(--serif);font-weight:400;font-size:2.1rem;margin-bottom:6px}
+.bos-tuval p{color:var(--mute);font-size:.9rem;margin-bottom:16px}
+.bos-tuval .wacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* diyagram öğeleri */
+.d-dug ellipse,.d-dug rect,.d-dug circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+.d-dug.hata circle{stroke-width:1.3}
+.d-dug.bagsiz rect{stroke:var(--warn);stroke-dasharray:5 4}
+.d-dug.sec ellipse,.d-dug.sec rect,.d-dug.sec circle{stroke:var(--acc);stroke-width:2.6;filter:drop-shadow(0 0 6px var(--accbg))}
+.d-dug.hedef ellipse,.d-dug.hedef rect,.d-dug.hedef circle{stroke:#a78bfa;stroke-width:3}
+.d-dug.sorun ellipse,.d-dug.sorun rect,.d-dug.sorun circle{stroke:var(--bad)}
+.d-dug text{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.d-dug.hata text{font-size:11px;font-weight:600}
+.d-dug .alt{font-size:10px;font-weight:500;fill:var(--faint)}
+.d-dug .tah{font-family:var(--mono);font-size:10.5px;font-weight:600;fill:var(--acc)}
+.d-bag path{fill:none;stroke:var(--ink);stroke-width:1.4}
+.d-bag.kov path{stroke-width:1.2}
+.d-bag .vur{stroke:transparent;stroke-width:14;fill:none}
+.d-bag.sec path:not(.vur){stroke:var(--acc);stroke-width:2.4}
+.d-bag .et rect{fill:var(--bg);stroke:none}
+.d-bag .et text{font-family:var(--mono);font-size:10.5px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;font-weight:600}
+.d-bag .et.tah text{fill:var(--acc)}
+.d-bag .et.sabit text{fill:var(--faint)}
+.d-taslak{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:5 4;fill:none;pointer-events:none}
+.d-kutu{fill:var(--accbg);stroke:var(--acc);stroke-dasharray:4 3;pointer-events:none}
+/* sağ panel */
+.sag-sek{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid var(--line)}
+.sag-sek button{padding:7px 10px;border-radius:8px 8px 0 0;font-size:.8rem;font-weight:700;color:var(--mute);position:relative;top:1px;border:1px solid transparent;border-bottom:none}
+.sag-sek button.on{color:var(--ink);background:var(--panel2);border-color:var(--line)}
+.sag-sek button .say{font-family:var(--mono);font-size:.64rem;margin-left:3px;padding:0 5px;border-radius:99px;background:var(--badbg);color:var(--bad)}
+.sag-sek button .say.u{background:var(--warnbg);color:var(--warn)}
+.sag-ic{flex:1;overflow:auto;padding:14px;background:var(--panel2);display:flex;flex-direction:column;gap:12px}
+.ozf{display:flex;flex-direction:column;gap:5px;font-size:.74rem;font-weight:700;color:var(--mute)}
+.ozf input,.ozf select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);outline:none;font-size:.86rem;font-weight:500;color:var(--ink)}
+.ozf input:focus,.ozf select:focus{border-color:var(--acc)}
+.ozf .yan{display:flex;gap:6px;align-items:center}
+.ozf .yan input{flex:1}
+.oz-bas{font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.oz-bas .tur{font-family:var(--mono);font-size:.66rem;padding:2px 7px;border-radius:99px;background:var(--accbg);color:var(--acc);font-weight:600}
+.oz-acik{font-size:.8rem;color:var(--mute);line-height:1.5}
+.oz-tah{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.8rem;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.oz-tah span{color:var(--mute)}.oz-tah b{font-family:var(--mono);font-weight:600;text-align:right}
+.seg{display:flex;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.seg button{flex:1;padding:6px 8px;border-radius:7px;font-size:.78rem;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--accbg);color:var(--acc)}
+.syn{width:100%;min-height:260px;flex:1;font-family:var(--mono);font-size:.8rem;line-height:1.55;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);outline:none;resize:vertical;white-space:pre;tab-size:2;color:var(--ink)}
+.syn:focus{border-color:var(--acc)}
+.dn{display:flex;gap:9px;padding:10px 12px;border-radius:10px;font-size:.8rem;line-height:1.45;background:var(--panel);border:1px solid var(--line)}
+.dn .i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#fff;margin-top:1px}
+.dn.hata .i{background:var(--bad)}.dn.uyari .i{background:var(--warn)}.dn.bilgi .i{background:var(--acc)}
+.dn.hata{border-color:var(--bad)}
+.dn button{margin-top:6px;padding:4px 10px;border-radius:7px;border:1px solid var(--line2);font-size:.74rem;font-weight:700;background:var(--panel2)}
+.dn button:hover{border-color:var(--acc)}
+.kisa{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:.76rem;color:var(--mute)}
+.kisa kbd{font-family:var(--mono);font-size:.68rem;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--panel);color:var(--ink)}
+/* veri görünümü */
+.vtab{position:absolute;inset:0;overflow:auto}
+.vtab table{border-collapse:collapse;font-size:.8rem}
+.vtab th,.vtab td{border:1px solid var(--line);padding:4px 10px;white-space:nowrap}
+.vtab th{position:sticky;top:0;background:var(--panel);font-weight:700;text-align:left;z-index:1}
+.vtab td{font-family:var(--mono);font-size:.76rem;text-align:right;background:var(--panel)}
+.vtab td.rn{color:var(--faint);text-align:center;background:var(--panel2)}
+.vtab td.mis{color:var(--faint)}
+/* çıktı */
+.cikti-bos{text-align:center;padding:80px 20px;color:var(--mute)}
+.cikti-bos h2{font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--ink);margin-bottom:6px}
+.ozet-ust{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.ozet-ust div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ozet-ust span{display:block;font-size:.7rem;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ozet-ust b{font-family:var(--mono);font-size:1.15rem}
+.ozet-ust small{display:block;font-size:.68rem;color:var(--faint)}
+.ozet-ust .ok b{color:var(--ok)}.ozet-ust .zayif b{color:var(--warn)}.ozet-ust .kotu b{color:var(--bad)}
+.ot td.neg{color:var(--bad);font-weight:700}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.drag-hayalet{position:fixed;pointer-events:none;z-index:100;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:700;box-shadow:var(--shadow)}
+@media (max-width:1100px){.ana{grid-template-columns:210px 1fr 290px}}
+@media (max-width:860px){
+  .ana{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .sol{display:none}.sag{position:fixed;right:0;top:56px;bottom:0;width:min(330px,92vw);z-index:40;transform:translateX(100%);transition:.25s;box-shadow:var(--shadow)}
+  body.sag-acik .sag{transform:none}
+  body.sol-acik .sol{display:flex;position:fixed;left:0;top:56px;bottom:0;width:min(270px,88vw);z-index:40;box-shadow:var(--shadow)}
+  .menubar{display:none}.ham{display:grid}
+  .top{gap:4px;padding:0 8px}.top-right{gap:4px}.top .icon-btn{width:32px;height:32px}.brand{margin-right:2px}.run-btn{padding:7px 11px}.run-btn kbd{display:none}
+  .gosmod{top:auto;bottom:64px}.gosmod button{padding:5px 8px;font-size:.7rem}.rozet{min-width:0;font-size:.64rem;padding:6px 9px;max-width:60vw}
+  .arac{top:auto;bottom:10px;left:50%;transform:translateX(-50%);flex-direction:row;overflow-x:auto;max-width:94vw}
+  .arac button{width:36px;height:36px}
+  .toast{bottom:120px}
+  .arac .ayr{width:1px;height:auto;margin:4px 3px}
+  .arac button[data-ipucu]:hover::after{display:none}
+  .zum{bottom:auto;top:12px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn ham" id="hamSol" title="Değişkenler">☰</button>
+  <a class="brand" href="../" title="Acadex Analiz ana sayfası"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>SEM</small></a>
+  <nav class="menubar" id="menubar"></nav>
+  <div class="top-right">
+    <button class="icon-btn" id="geriBtn" title="Geri al (Ctrl+Z)">↶</button>
+    <button class="icon-btn" id="ileriBtn" title="Yinele (Ctrl+Y)">↷</button>
+    <button class="icon-btn" id="temaBtn" title="Açık / karanlık tema"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button class="icon-btn ham" id="hamSag" title="Özellikler">⚙</button>
+    <button class="run-btn" id="calistir" title="Modeli çalıştır (Ctrl+Enter)">▶ Çalıştır <kbd>Ctrl ↵</kbd></button>
+  </div>
+</header>
+<main class="ana">
+  <aside class="sol" id="sol"></aside>
+  <section class="merkez">
+    <div class="gsek" id="gsek">
+      <button data-g="model" class="on">Model</button>
+      <button data-g="cikti">Çıktı<span class="say" id="ciktiSay"></span></button>
+      <button data-g="veri">Veri</button>
+    </div>
+    <div class="gor" id="gor"></div>
+  </section>
+  <aside class="sag" id="sag"></aside>
+</main>
+<script>/* ===== Acadex Stat — veri içe aktarma: .sav, CSV, Excel ===== */
+const IO = (() => {
+  'use strict';
+  const SPSS_EPOCH = Date.UTC(1582, 9, 14) / 1000; // saniye
+  const DATE_FMT = new Set([20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 38, 39]);
+
+  function decoderFor(enc) {
+    try { return new TextDecoder(enc || 'utf-8'); } catch { return new TextDecoder('windows-1254'); }
+  }
+
+  function readSav(buf) {
+    const dv = new DataView(buf), u8 = new Uint8Array(buf);
+    const magic = String.fromCharCode(...u8.slice(0, 4));
+    if (magic === '$FL3') throw new Error('Sıkıştırılmış .zsav dosyaları şimdilik desteklenmiyor. SPSS\'te "Kaydet → sıkıştırmasız" seçeneğiyle kaydedip tekrar deneyin.');
+    if (magic !== '$FL2') throw new Error('Bu dosya geçerli bir SPSS .sav dosyası değil.');
+    let le = true; const lc = dv.getInt32(64, true); if (lc !== 2 && lc !== 3) le = false;
+    const i32 = o => dv.getInt32(o, le), f64 = o => dv.getFloat64(o, le);
+    const compression = i32(72), ncasesHdr = i32(80), bias = f64(84);
+    let pos = 176;
+    const raw = []; // sözlük girdileri (8 baytlık segmentler)
+    const vlSets = []; const ext = {}; let rawBytesDict = [];
+    const bytes = (o, n) => u8.subarray(o, o + n);
+    while (true) {
+      const rt = i32(pos); pos += 4;
+      if (rt === 2) {
+        const type = i32(pos), hasLabel = i32(pos + 4), nMiss = i32(pos + 8), print = i32(pos + 12);
+        const nameB = bytes(pos + 20, 8); pos += 28;
+        let labelB = null;
+        if (hasLabel) { const len = i32(pos); pos += 4; labelB = bytes(pos, len); pos += Math.ceil(len / 4) * 4; }
+        const miss = [];
+        for (let k = 0; k < Math.abs(nMiss); k++) { miss.push(type === 0 ? f64(pos) : bytes(pos, 8)); pos += 8; }
+        raw.push({ type, nameB, labelB, nMiss, miss, print });
+      } else if (rt === 3) {
+        const cnt = i32(pos); pos += 4; const labels = [];
+        for (let k = 0; k < cnt; k++) {
+          const valB = bytes(pos, 8), valN = f64(pos); pos += 8;
+          const len = u8[pos]; const labB = bytes(pos + 1, len); pos += Math.ceil((len + 1) / 8) * 8;
+          labels.push({ valB, valN, labB });
+        }
+        const rt4 = i32(pos); pos += 4; if (rt4 !== 4) throw new Error('Değer etiketi kaydı bozuk.');
+        const nv = i32(pos); pos += 4; const idx = [];
+        for (let k = 0; k < nv; k++) { idx.push(i32(pos)); pos += 4; }
+        vlSets.push({ labels, idx });
+      } else if (rt === 6) {
+        const n = i32(pos); pos += 4 + n * 80;
+      } else if (rt === 7) {
+        const sub = i32(pos), size = i32(pos + 4), count = i32(pos + 8); pos += 12;
+        ext[sub] = { off: pos, size, count, b: bytes(pos, size * count) }; pos += size * count;
+      } else if (rt === 999) { pos += 4; break; }
+      else throw new Error('Tanınmayan .sav kayıt türü: ' + rt);
+    }
+    // kodlama
+    let enc = 'windows-1254';
+    if (ext[20]) enc = new TextDecoder('ascii').decode(ext[20].b).trim();
+    else if (ext[3]) { const cp = new DataView(ext[3].b.buffer, ext[3].b.byteOffset).getInt32(28, le); if (cp === 65001) enc = 'utf-8'; else if (cp > 0) enc = 'windows-' + cp; }
+    const dec = decoderFor(enc);
+    const str = b => dec.decode(b).replace(/[\s\0]+$/, '');
+
+    // değişkenleri kur
+    const vars = []; const segOf = []; // her sözlük indeksi (1 tabanlı) → değişken
+    raw.forEach((r, i) => {
+      if (r.type === -1) { segOf[i + 1] = segOf[i]; return; }
+      const fmtType = (r.print >> 16) & 0xff, dec_ = r.print & 0xff;
+      const v = {
+        short: str(r.nameB), name: str(r.nameB), label: r.labelB ? str(r.labelB) : '',
+        type: r.type === 0 ? 'numeric' : 'string', width: r.type, decimals: r.type === 0 ? dec_ : 0,
+        isDate: r.type === 0 && DATE_FMT.has(fmtType), valueLabels: {}, missing: { values: [], range: null }, measure: null, rawIndex: i + 1, segs: r.type > 0 ? Math.ceil(r.type / 8) : 1
+      };
+      if (r.type === 0) {
+        if (r.nMiss > 0) v.missing.values = r.miss.slice();
+        else if (r.nMiss < 0) { v.missing.range = [r.miss[0], r.miss[1]]; if (r.nMiss === -3) v.missing.values = [r.miss[2]]; }
+      } else if (r.nMiss > 0) v.missing.values = r.miss.map(b => str(b));
+      vars.push(v); segOf[i + 1] = v;
+    });
+    // ölçüm düzeyi
+    if (ext[11]) {
+      const d = new DataView(ext[11].b.buffer, ext[11].b.byteOffset, ext[11].b.byteLength);
+      const per = ext[11].count / vars.length;
+      vars.forEach((v, k) => { const m = d.getInt32(k * per * 4, le); v.measure = m === 1 ? 'nominal' : m === 2 ? 'ordinal' : m === 3 ? 'scale' : null; });
+    }
+    // uzun adlar
+    if (ext[13]) str(ext[13].b).split('\t').forEach(p => { const [s, l] = p.split('='); const v = vars.find(x => x.short === s); if (v && l) v.name = l; });
+    // çok uzun dizgeler
+    const vls = {};
+    if (ext[14]) str(ext[14].b).split(/\0?\t/).forEach(p => { const [s, w] = p.split('='); if (s && w) vls[s] = parseInt(w); });
+    // değer etiketleri
+    vlSets.forEach(set => set.idx.forEach(ix => {
+      const v = segOf[ix]; if (!v) return;
+      set.labels.forEach(l => { const key = v.type === 'numeric' ? String(l.valN) : str(l.valB); v.valueLabels[key] = str(l.labB); });
+    }));
+
+    // veri
+    const nSeg = raw.length; const cols = vars.map(() => []);
+    const segMap = []; // her segment → [değişken indeksi, segment sırası]
+    { let vi = -1; raw.forEach((r) => { if (r.type !== -1) vi++; segMap.push(vi); }); }
+    const sysmisRaw = -Number.MAX_VALUE;
+    let p = pos; const end = u8.length;
+    const caseBuf = new Array(nSeg);
+    const flushCase = () => {
+      let k = 0;
+      vars.forEach((v, vi) => {
+        if (v.type === 'numeric') { const x = caseBuf[k]; cols[vi].push(x === null || x === sysmisRaw || Number.isNaN(x) ? null : x); k++; }
+        else { const parts = []; for (let s = 0; s < v.segs; s++) parts.push(caseBuf[k + s]); k += v.segs; cols[vi].push(parts); }
+      });
+    };
+    if (compression === 0) {
+      while (p + nSeg * 8 <= end && (ncasesHdr < 0 || cols[0].length < ncasesHdr)) {
+        for (let s = 0; s < nSeg; s++) { const v = vars[segMap[s]]; caseBuf[s] = v.type === 'numeric' ? f64(p) : bytes(p, 8); p += 8; }
+        flushCase();
+      }
+    } else if (compression === 1) {
+      let s = 0, done = false;
+      while (!done && p + 8 <= end) {
+        const cmds = bytes(p, 8); p += 8;
+        for (let c = 0; c < 8; c++) {
+          const code = cmds[c]; if (code === 0) continue;
+          if (code === 252) { done = true; break; }
+          const v = vars[segMap[s]]; let val;
+          if (code === 253) { val = v.type === 'numeric' ? f64(p) : bytes(p, 8); p += 8; }
+          else if (code === 254) val = v.type === 'numeric' ? null : new Uint8Array(8).fill(32);
+          else if (code === 255) val = null;
+          else val = v.type === 'numeric' ? code - bias : new Uint8Array(8).fill(32);
+          caseBuf[s++] = val;
+          if (s === nSeg) { flushCase(); s = 0; }
+        }
+      }
+    } else throw new Error('Bu .sav sıkıştırma türü desteklenmiyor (zlib).');
+
+    // dizgeleri birleştir, çok uzun dizgeleri tek değişkene indir
+    const outVars = [], outCols = [];
+    for (let vi = 0; vi < vars.length; vi++) {
+      const v = vars[vi];
+      if (v.type === 'string') {
+        let width = v.width, groupEnd = vi;
+        if (vls[v.short]) { width = vls[v.short]; let total = 0; while (groupEnd < vars.length && total < width) { total += 252; groupEnd++; } groupEnd--; }
+        const col = cols[vi].map((parts, ci) => {
+          let bytesAll = [];
+          for (let g = vi; g <= groupEnd; g++) {
+            const pp = g === vi ? parts : cols[g][ci];
+            const flat = new Uint8Array(pp.length * 8); pp.forEach((b, k) => flat.set(b || new Uint8Array(8).fill(32), k * 8));
+            bytesAll.push(flat.subarray(0, g === groupEnd ? flat.length : 255));
+          }
+          const len = bytesAll.reduce((a, b) => a + b.length, 0), merged = new Uint8Array(len); let o = 0; bytesAll.forEach(b => { merged.set(b, o); o += b.length; });
+          const s = str(merged); return s === '' ? null : s;
+        });
+        v.width = width; outVars.push(v); outCols.push(col); vi = groupEnd;
+      } else if (v.isDate) {
+        /* Faz 10: tarih biçimli değişkenler 1970'ten gün sayısı + fmt 'tarih' olarak okunur (saat bilgisi atılır) */
+        outCols.push(cols[vi].map(x => x === null || !isFinite(x) ? null : Math.floor((x + SPSS_EPOCH) / 86400)));
+        v.fmt = 'tarih'; v.decimals = 0; v.measure = 'scale'; outVars.push(v);
+      } else { outVars.push(v); outCols.push(cols[vi]); }
+    }
+    return { vars: outVars.map(clean), cols: outCols, meta: { encoding: enc, compression, cases: outCols[0] ? outCols[0].length : 0 } };
+  }
+  function clean(v) {
+    const vl = {}; Object.keys(v.valueLabels).forEach(k => { vl[k] = v.valueLabels[k]; });
+    return Object.assign({ name: v.name, label: v.label, type: v.type, decimals: v.type === 'numeric' ? v.decimals : 0, measure: v.measure, valueLabels: vl, missing: v.missing, width: v.width || 8 }, v.fmt ? { fmt: v.fmt } : {});
+  }
+
+  // ---------- CSV ----------
+  function sniffDelim(text) {
+    const line = text.split(/\r?\n/).slice(0, 5).join('\n');
+    const cands = [',', ';', '\t', '|']; let best = ',', bc = -1;
+    for (const c of cands) { const n = line.split(c).length; if (n > bc) { bc = n; best = c; } }
+    return best;
+  }
+  function parseCSV(text, delim) {
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    delim = delim || sniffDelim(text);
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === delim) { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    while (rows.length && rows[rows.length - 1].every(c => c === '')) rows.pop();
+    return { rows, delim };
+  }
+  // 2B diziyi (başlık satırı + veri) veri setine çevir
+  function fromMatrix(rows, opts = {}) {
+    const header = rows[0].map((h, i) => String(h ?? '').trim() || ('V' + (i + 1)));
+    const used = new Set();
+    const names = header.map(h => { let n = h.replace(/\s+/g, '_').replace(/[^\p{L}\p{N}_.]/gu, ''); if (!/^[\p{L}]/u.test(n)) n = 'V_' + n; let b = n, k = 2; while (used.has(n.toLowerCase())) n = b + '_' + k++; used.add(n.toLowerCase()); return n; });
+    const body = rows.slice(1);
+    const decComma = opts.delim === ';';
+    const vars = [], cols = [];
+    names.forEach((name, j) => {
+      const rawCol = body.map(r => r[j]);
+      const parsed = rawCol.map(v => {
+        if (v === null || v === undefined) return null;
+        if (typeof v === 'number') return v;
+        if (v instanceof Date) return v;
+        let s = String(v).trim(); if (s === '' || s === '.' ) return null;
+        if (decComma || /^-?\d+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+        const n = Number(s); return isFinite(n) && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? n : String(v).trim();
+      });
+      const nonNull = parsed.filter(v => v !== null);
+      const isNum = nonNull.length > 0 && nonNull.every(v => typeof v === 'number');
+      const col = isNum ? parsed : parsed.map(v => v === null ? null : (v instanceof Date ? v.toISOString().slice(0, 10) : String(v)));
+      let decimals = 0;
+      if (isNum) for (const v of nonNull) { const s = String(v); const d = s.includes('.') ? s.split('.')[1].length : 0; if (d > decimals) decimals = Math.min(d, 4); }
+      vars.push({ name, label: header[j] !== name ? header[j] : '', type: isNum ? 'numeric' : 'string', decimals, measure: null, valueLabels: {}, missing: { values: [], range: null }, width: 8 });
+      cols.push(col);
+    });
+    return { vars, cols };
+  }
+  function guessMeasure(v, col) {
+    if (v.measure) return v.measure;
+    if (v.type === 'string') return 'nominal';
+    const vals = col.filter(x => x !== null);
+    const uniq = new Set(vals); const allInt = vals.every(x => Number.isInteger(x));
+    if (Object.keys(v.valueLabels).length) return uniq.size <= 2 ? 'nominal' : (allInt && uniq.size <= 7 ? 'ordinal' : 'nominal');
+    if (allInt && uniq.size <= 2) return 'nominal';
+    if (allInt && uniq.size <= 7) return 'ordinal';
+    return 'scale';
+  }
+  return { readSav, parseCSV, fromMatrix, guessMeasure };
+})();
+
+
+/* Acadex SEM · örnek veriler (ornek-veri.js)
+   Holzinger & Swineford (1939): 301 öğrenci, dokuz zihinsel yetenek testi (x1–x9), cinsiyet (1 erkek, 2 kız), okul, sınıf.
+   Bollen (1989) Political Democracy: 75 ülke; 1960 sanayileşme (x1–x3), 1960 ve 1965 demokrasi göstergeleri (y1–y8).
+   İkisi de SEM eğitiminde standart, yayımlanmış kamu verileridir (lavaan/semopy örnekleri). Doğrulama testleri bu verileri kullanır. */
+const ORNEK = {
+  hs: { ad: 'Holzinger-Swineford (1939)', csv: "sex,school,grade,x1,x2,x3,x4,x5,x6,x7,x8,x9\n1,Pasteur,7,3.3333333,7.75,0.375,2.3333333,5.75,1.2857143,3.3913043,5.75,6.3611111\n2,Pasteur,7,5.3333333,5.25,2.125,1.6666667,3,1.2857143,3.7826087,6.25,7.9166667\n2,Pasteur,7,4.5,5.25,1.875,1,1.75,0.42857143,3.2608696,3.9,4.4166667\n1,Pasteur,7,5.3333333,7.75,3,2.6666667,4.5,2.4285714,3,5.3,4.8611111\n2,Pasteur,7,4.8333333,4.75,0.875,2.6666667,4,2.5714286,3.6956522,6.3,5.9166667\n2,Pasteur,7,5.3333333,5,2.25,1,3,0.85714286,4.3478261,6.65,7.5\n1,Pasteur,7,2.8333333,6,1,3.3333333,6,2.8571429,4.6956522,6.2,4.8611111\n2,Pasteur,7,5.6666667,6.25,1.875,3.6666667,4.25,1.2857143,3.3913043,5.15,3.6666667\n2,Pasteur,7,4.5,5.75,1.5,2.6666667,5.75,2.7142857,4.5217391,4.65,7.3611111\n2,Pasteur,7,3.5,5.25,0.75,2.6666667,5,2.5714286,4.1304348,4.55,4.3611111\n1,Pasteur,7,3.6666667,5.75,2,2,3.5,1.5714286,3.7391304,5.7,4.3055556\n1,Pasteur,7,5.8333333,6,2.875,2.6666667,4.5,2.7142857,3.6956522,5.15,4.1388889\n2,Pasteur,7,5.6666667,4.5,4.125,2.6666667,4,2.2857143,5.8695652,5.2,5.8611111\n2,Pasteur,7,6,5.5,1.75,4.6666667,4,1.5714286,5.1304348,4.7,4.4444444\n1,Pasteur,7,5.8333333,5.75,3.625,5,5.5,3,4,4.35,5.8611111\n2,Pasteur,7,4.6666667,4.75,2.375,2.6666667,4.25,0.71428571,4.0869565,3.8,5.1388889\n2,Pasteur,7,4.3333333,4.75,1.5,2,4,1.2857143,3.6956522,6.65,5.25\n1,Pasteur,7,5,6.75,2.25,2,2.5,1.7142857,4,5.25,5.4444444\n2,Pasteur,7,5.6666667,5.25,4,4.3333333,5.25,3.7142857,3.9130435,4.85,5.75\n2,Pasteur,7,6.3333333,8.75,3,3.6666667,3.75,2.5714286,3.4782609,5.35,4.9166667\n1,Pasteur,7,5.8333333,8,2,1.6666667,2.5,0.57142857,2.6086957,4.6,5.3888889\n1,Pasteur,7,6.6666667,8.5,4.125,2,3.25,2.1428571,4.4782609,5.45,7\n1,Pasteur,7,5,6.25,1.875,3.3333333,5.75,3.1428571,3.4782609,4.6,5\n2,Pasteur,7,3.8333333,5.5,1.625,2.6666667,3,1,5.826087,5.3,6.7777778\n1,Pasteur,7,5.6666667,5.5,1.25,2.3333333,3.75,1.2857143,4.6956522,4.6,4.1388889\n1,Pasteur,7,5.3333333,4,3.375,1.6666667,3.5,1.4285714,5.7391304,6.25,4.3333333\n1,Pasteur,7,5.5,5.25,4.5,2.6666667,2.25,0.71428571,4.1304348,5.1,4.5277778\n2,Pasteur,7,6,5,2.125,1.6666667,3,1.1428571,2.826087,5.55,4.4166667\n2,Pasteur,7,4.6666667,6,4.25,2,3,2,5.1304348,5.85,8.6111111\n2,Pasteur,7,5,4.5,0.75,2.6666667,3.25,1.8571429,4.6521739,4.85,5.4444444\n2,Pasteur,7,3.5,5.75,1.375,2,3.5,1.8571429,4.826087,6.95,5.9722222\n1,Pasteur,7,3,6,0.25,1.6666667,3,1,2.0434783,3.65,3.3611111\n2,Pasteur,7,5,5.25,1.75,2.6666667,5.25,2,2.6956522,4.3,4.8055556\n2,Pasteur,7,4.1666667,6,2.375,3.3333333,4.25,1.8571429,5.3913043,4.35,5.6388889\n2,Pasteur,7,3.3333333,3.75,1.5,1.3333333,3,0.85714286,2.7826087,5.2,4.8333333\n1,Pasteur,7,4.8333333,5.25,0.5,1.6666667,4.75,1.4285714,3.1304348,3.75,4.9166667\n1,Pasteur,7,5.5,7,3.5,2.6666667,4,2,3.826087,4,5.3055556\n2,Pasteur,7,3.8333333,4.5,2.25,3,3,1.7142857,4.0869565,3.5,5.0833333\n2,Pasteur,7,6.3333333,4,3.875,4,5.25,3.2857143,5.5217391,5.45,5.1111111\n1,Pasteur,7,5.8333333,7.75,2.5,3,5.25,3.1428571,3.2173913,4.5,4.8888889\n2,Pasteur,7,3.8333333,5.75,1.625,2.6666667,4.25,2.1428571,4.9130435,5.1,4.6388889\n2,Pasteur,7,3.1666667,5,1.25,1.6666667,4.25,1.5714286,2.826087,5.3,4.7777778\n2,Pasteur,7,1.8333333,5.25,1,1.6666667,3.75,0.57142857,3.9565217,4.75,2.7777778\n1,Pasteur,7,4.1666667,5.25,1.875,2,3,1.4285714,3.9565217,5.6,6.6666667\n1,Pasteur,7,6.3333333,5.5,2.75,4.6666667,5.5,2,5.3913043,5,6.8611111\n1,Pasteur,7,6,5.5,4.5,3,4.25,1.2857143,4.826087,5,5\n1,Pasteur,7,7.1666667,8.5,4,0.66666667,1,1,3.3478261,6.35,6.2777778\n2,Pasteur,7,3.1666667,4.75,1.375,2.6666667,3.25,1.2857143,6.1304348,8,5.4444444\n1,Pasteur,7,4.3333333,5.5,2.75,2,2.25,1,5.6521739,5.9,6.0555556\n2,Pasteur,7,4.5,6.25,1.125,3.6666667,5.5,2.1428571,2.5652174,4.8,5.5277778\n1,Pasteur,7,5.5,5.75,3.75,1.6666667,2.25,0.14285714,2.3478261,5.05,5.5\n1,Pasteur,7,7,6,2.125,2.3333333,4.5,1.4285714,3.6521739,5.15,4.7777778\n1,Pasteur,7,3.8333333,7.5,3.25,0.66666667,1.5,0.14285714,3.2608696,4.2,5.3888889\n1,Pasteur,7,5.1666667,4.75,1.75,3.3333333,3.5,2.1428571,3.4782609,5.1,4.1944444\n1,Pasteur,7,5,6,4.125,2,4.5,2.1428571,4.173913,4.8,4.4166667\n1,Pasteur,7,5.6666667,5.25,2.125,2.6666667,4.5,1.4285714,4.0434783,5.7,5.5555556\n1,Pasteur,7,4,4.75,3.25,1.6666667,3,1.7142857,4.173913,5.25,5.6388889\n1,Pasteur,7,5.8333333,5.25,3.875,2.6666667,5.5,2.4285714,3.4347826,5.8,4.75\n2,Pasteur,7,3.8333333,6.5,2,1,2.5,1.2857143,3.3913043,4.55,4.8333333\n1,Pasteur,7,4.1666667,5.75,1.75,1.3333333,3,1,3.5217391,6.15,3.9444444\n2,Pasteur,7,5.3333333,5.75,3.375,4,5.5,2.5714286,5.2608696,6.2,6.1388889\n2,Pasteur,7,4,6,3.625,2.6666667,5,2.1428571,4.9130435,5.35,4.7777778\n2,Pasteur,7,5.3333333,6.75,1.375,1.6666667,2.5,0.71428571,2.6521739,3.85,5.3333333\n2,Pasteur,7,5.3333333,5,1.25,3.3333333,4.5,2.4285714,5.5217391,5.45,5.8333333\n2,Pasteur,7,3.6666667,5.75,3.625,2.6666667,5,1.4285714,3.3043478,4.5,5.0277778\n2,Pasteur,7,6.5,6,2.5,3.6666667,4.5,3,5.6956522,5.4,6.3055556\n1,Pasteur,7,4,9.25,4,3,3.75,1,3.6086957,5.75,6.1944444\n2,Pasteur,7,4.6666667,5.75,3.625,2.6666667,2.75,1.8571429,3.8695652,6.1,4.25\n2,Pasteur,7,2.8333333,5,0.875,3,2.5,1.5714286,6.826087,5.7,3.9166667\n1,Pasteur,7,4.6666667,5,0.75,4.3333333,4,2.7142857,4.7391304,5.95,5.4166667\n2,Pasteur,7,0.66666667,4.5,0.75,2,3,1,3.6086957,5.5,4.6111111\n1,Pasteur,7,4.3333333,9.25,3.375,1.3333333,2.25,1.1428571,3.7391304,5.75,5.1666667\n1,Pasteur,7,5,4.5,2.625,1.6666667,2.75,1.5714286,5.2608696,7.35,5.9722222\n1,Pasteur,7,5,6,3.25,3.3333333,5.75,2.7142857,3.4782609,4.6,4.2777778\n2,Pasteur,7,4.1666667,5.25,2.125,3,3.25,0.71428571,3.4782609,5.7,4.5833333\n2,Pasteur,7,3.8333333,5.25,2.375,1.6666667,2.25,1,3.1304348,5.75,4.6666667\n1,Pasteur,7,5.6666667,7,2.125,4,4.75,2.2857143,5.6521739,5.7,6.4722222\n1,Pasteur,7,1.6666667,5.75,1.375,0,1.5,1.1428571,5.6956522,4,5.6388889\n2,Pasteur,8,6.3333333,5.5,4.125,4,3.25,1.8571429,5.5652174,7.35,5.75\n1,Pasteur,8,4,5.25,2.5,1,1.5,1.8571429,4.6956522,5.15,5.3333333\n1,Pasteur,8,4.5,6,1.75,1.6666667,2,1.5714286,5.8695652,6.45,6.0277778\n1,Pasteur,8,4.6666667,8,4.25,3,4.75,2.4285714,5.1304348,5.75,5.3055556\n1,Pasteur,8,4.8333333,8.25,2.25,0.33333333,2.25,0.57142857,5.3478261,5.2,5.7777778\n2,Pasteur,8,4.8333333,6.5,1.75,2.3333333,3.5,0.71428571,5.7826087,5.75,4.9722222\n2,Pasteur,8,3,5.25,0.625,1,1.5,1,4.9565217,4.85,4.5833333\n2,Pasteur,8,6.3333333,6.25,2.5,3.3333333,5.75,3.7142857,4.6086957,6.85,5.4722222\n2,Pasteur,8,5.5,7,2.875,2.6666667,4,0.85714286,4.0869565,5.4,5.9722222\n2,Pasteur,8,5.3333333,6,2.75,4,5,2.1428571,5.5217391,4.55,5.1388889\n2,Pasteur,8,3.3333333,7.25,3.25,1.3333333,1.25,0.57142857,3.5652174,5.55,4.8888889\n2,Pasteur,8,5.5,5,2.25,3.6666667,4.5,1.7142857,4.173913,5.95,6.6666667\n1,Pasteur,8,4,6.5,2.625,2.6666667,2.75,1.8571429,6.6521739,7.5,5.4444444\n2,Pasteur,8,3.8333333,6.25,3.375,2,3.75,0.42857143,5.3913043,7.8,6.1111111\n1,Pasteur,8,5.1666667,4.75,2.125,1,2,1.5714286,3.5652174,6.4,5.7222222\n1,Pasteur,8,4.3333333,3.5,0.875,2.6666667,3.25,1.1428571,3.6086957,4.8,3.9444444\n1,Pasteur,8,4.1666667,5.5,0.875,4.6666667,4.75,2.1428571,4.1304348,5.35,3.7777778\n1,Pasteur,8,5,5.75,4.25,4,4.25,2.4285714,3.5652174,3.6,5.4444444\n1,Pasteur,8,4.3333333,4.75,0.5,3.3333333,5.75,2.8571429,5.5217391,5.85,4.2222222\n2,Pasteur,8,7.5,7.5,2.125,5.3333333,6.75,2.7142857,5.1304348,5.55,7.2222222\n2,Pasteur,8,5,3.75,1.375,1.6666667,2.75,1.4285714,5.5652174,6.1,4.6111111\n1,Pasteur,8,5.5,6.25,2.75,3.6666667,4.5,3.2857143,4.9130435,5.15,5.75\n1,Pasteur,8,6.1666667,3.75,4.375,2.6666667,3.25,1,4.2608696,5.3,6.25\n2,Pasteur,8,6.5,6.5,1.875,3.6666667,3.75,1.7142857,4.5217391,4.4,6.5833333\n1,Pasteur,8,4.3333333,7.75,1.875,4.3333333,4.5,1.8571429,5.8695652,6.25,4.1111111\n1,Pasteur,8,4.6666667,5.25,1.625,3.3333333,4.5,2.8571429,3.826087,4.85,4.8333333\n1,Pasteur,8,6.8333333,9,4.375,2.6666667,5.75,5,3,6.2,6.0277778\n2,Pasteur,8,4.5,6.5,3.125,2.6666667,5.5,2.1428571,6.3478261,6.5,6.1666667\n2,Pasteur,8,6.8333333,6.5,0.75,5.3333333,5.75,3.1428571,7.4347826,5.7,5.1944444\n2,Pasteur,8,5.5,6.75,3.75,2.6666667,2.75,2,4.173913,6.8,7\n2,Pasteur,8,6.3333333,5.5,1.625,5.6666667,5.5,4,5.6956522,6.4,7.5277778\n2,Pasteur,8,4.1666667,4.25,2.25,3.3333333,3.5,1.4285714,4.4782609,4.15,3.3611111\n1,Pasteur,8,5.6666667,9.25,4.375,3.6666667,4.75,3,3.2608696,3.9,4.8611111\n2,Pasteur,8,6.3333333,5.25,2.625,4.3333333,4.25,1.5714286,2.8695652,6,5.4444444\n1,Pasteur,8,6.1666667,6.25,4.25,5,3.5,1.8571429,4.5652174,5.35,5.4444444\n2,Pasteur,8,5.1666667,6.5,1.75,4,5.25,1.8571429,4.6956522,4.3,6\n1,Pasteur,8,4.1666667,7.5,3.875,1,2,0.85714286,3.5652174,3.95,6.3333333\n2,Pasteur,8,4.1666667,5.75,1,3.6666667,4.75,1.8571429,4.826087,5.85,5.4166667\n1,Pasteur,8,5.1666667,5.75,2.5,2.6666667,4.75,2.7142857,5.3043478,6.85,5\n1,Pasteur,8,4.3333333,5.25,4,3,2.75,1,5.5652174,6.6,6.4444444\n1,Pasteur,8,3.5,7.25,3.375,2.3333333,2.25,1.1428571,3.6956522,5.2,5.1666667\n1,Pasteur,8,4.6666667,4.75,1.625,2.6666667,3.25,2,4.0869565,5.55,5.4444444\n2,Pasteur,8,4.8333333,6,1.5,2.6666667,4.25,1.2857143,5.826087,6.4,6.8611111\n1,Pasteur,8,5,5.5,2.375,3.3333333,3,2,4.6086957,6.4,3.3055556\n2,Pasteur,8,7.5,7,4.25,4,6.5,3.5714286,3.7391304,7.6,6.5\n2,Pasteur,8,5.3333333,5.25,4.125,2.3333333,3.75,1.5714286,3.6521739,5.35,4.7777778\n1,Pasteur,8,6.1666667,6.75,4.125,3.3333333,5,2.8571429,5,6.9,6.3888889\n2,Pasteur,8,5.3333333,8.75,3.125,4.3333333,4,1.1428571,4,6.95,5.6666667\n2,Pasteur,8,4.3333333,7,1,4.3333333,5.5,3,5.1304348,5.65,4.9166667\n2,Pasteur,8,4.8333333,7,1.125,3.3333333,5,2.2857143,4.9130435,5.25,4.9722222\n2,Pasteur,8,6,7.5,3.25,3,6,2.4285714,3.3043478,5.1,5.7777778\n1,Pasteur,8,5,4.5,1.625,2,2.75,0.57142857,4.5217391,6.25,6.3055556\n1,Pasteur,8,4.1666667,8,4.375,4.3333333,6.25,3.1428571,4.5652174,7.8,7\n2,Pasteur,8,5.6666667,5.5,3.5,4,4.25,2.2857143,7.2608696,6.35,7.1944444\n2,Pasteur,8,5,6.25,1.75,1.3333333,2,0.57142857,4.9130435,6,4.8055556\n2,Pasteur,8,3.5,5.25,2.25,2,3.75,1.8571429,4.6956522,5.25,3.7222222\n1,Pasteur,8,7.3333333,8,2.625,2.6666667,5,2.4285714,3.4347826,6,6.1666667\n1,Pasteur,8,6.1666667,7.5,3.625,4,6.25,2.5714286,4.3913043,5.85,6.1111111\n1,Pasteur,8,4.8333333,5.25,4.5,4.3333333,5.75,2.8571429,3.3478261,5.1,5.4444444\n1,Pasteur,8,5.6666667,6.25,2.75,3.3333333,5.25,2.1428571,4.4347826,5.15,4.5555556\n2,Pasteur,8,5.5,6.75,4.5,2.3333333,4.5,2.5714286,6.2608696,6.55,6.8888889\n2,Pasteur,8,5.1666667,5,2.5,3.3333333,5.75,3,6.4347826,8.3,7.0833333\n2,Pasteur,8,3.1666667,3.75,1.5,3.3333333,5.75,2.2857143,6.0434783,5.25,6.2222222\n2,Pasteur,8,5,7.5,4.5,2,1.5,0.42857143,3.3043478,5.25,5.7222222\n1,Pasteur,8,7.1666667,9,3.875,3.6666667,5.25,4.7142857,3.826087,7.1,5.7777778\n2,Pasteur,8,7.3333333,6.75,4,6,6.5,6.1428571,5.3478261,5.75,6.6111111\n2,Pasteur,8,2,5.5,0.625,2.6666667,5,0.85714286,2.3913043,5.6,5.9722222\n2,Pasteur,8,3.8333333,5.5,1.875,3.6666667,5,3,5.6086957,4.9,3.8611111\n2,Pasteur,8,4.1666667,6,1.25,4,5,2.5714286,6.9565217,6.25,6.3055556\n2,Pasteur,8,4.6666667,5.75,1.625,0.66666667,2.5,1.4285714,4.5217391,5,4.75\n1,Pasteur,8,5.8333333,4.75,2.625,5.6666667,5.5,4.1428571,3.5652174,6.3,5.4722222\n1,Pasteur,8,6.6666667,5.5,4.375,2.6666667,3.75,1,5.1304348,4.75,5.2222222\n1,Pasteur,8,6.8333333,7.25,4.25,5,5.75,4.8571429,5.6521739,7.55,6.1666667\n1,Pasteur,8,5.3333333,4.75,2.625,3,5.5,2.1428571,5.7826087,7.9,6.9444444\n1,Pasteur,8,4.8333333,5,2.375,3,4.25,2.4285714,5.3913043,7.5,5.4166667\n2,Pasteur,8,5.1666667,6,2.375,1.3333333,2.25,1.1428571,5.3913043,6.15,5.1944444\n2,Pasteur,8,6.3333333,6.75,1.125,3,2.5,1.4285714,4.6956522,5.6,4.1388889\n2,Pasteur,8,4.8333333,5.75,1.25,3,4.75,2.1428571,3.6086957,6.15,4.6944444\n1,Grant-White,7,3.8333333,4.75,0.5,3.3333333,4.25,1.4285714,3,4.1,4.3333333\n2,Grant-White,7,5.5,5.5,2.125,2.6666667,4.25,1.4285714,2.826087,4.9,5.4166667\n1,Grant-White,7,5.6666667,6,2.75,3.6666667,4.75,2.7142857,2.173913,4.3,6.3333333\n1,Grant-White,7,4.8333333,5.75,1.125,3,4.75,1.5714286,4.9565217,5.15,4\n1,Grant-White,7,2.6666667,6.25,1.25,2.6666667,6.25,3.4285714,4.8695652,6.1,4.4444444\n2,Grant-White,7,5,6.25,2.5,3.3333333,5.75,2.5714286,4.0869565,5.65,5.5833333\n2,Grant-White,7,6,8.25,4.5,5.6666667,6.25,5.8571429,5.6086957,6.95,9.25\n2,Grant-White,7,4.6666667,6.25,1.125,3.3333333,4.5,1.5714286,4.173913,4.75,4.8333333\n2,Grant-White,7,5,6.25,1.375,3.6666667,5.25,1.1428571,4.4782609,5.7,5.4722222\n2,Grant-White,7,3.3333333,6.25,0.75,3,5.25,2.2857143,3.8695652,5.05,4.9444444\n1,Grant-White,7,4.5,6.5,0.75,3.3333333,4,1.8571429,3.826087,5.35,3.8055556\n1,Grant-White,7,5.3333333,5.25,1,0.33333333,1.75,1.5714286,4.4782609,6.8,4.2777778\n1,Grant-White,7,6.3333333,7.75,1.5,3.3333333,2.75,2,3.6086957,5.4,5.5833333\n2,Grant-White,7,2.8333333,5.25,0.75,1.6666667,2.5,1.4285714,4.3043478,4.35,4.0833333\n1,Grant-White,7,5.6666667,7,3,4.6666667,5.5,3.7142857,2.1304348,4.2,4.75\n1,Grant-White,7,4.1666667,7.75,2.25,2.3333333,3,1.5714286,2.826087,4,3.4722222\n2,Grant-White,7,5.5,7.75,3.75,3.6666667,5.75,2.5714286,2.8695652,5.65,5.1666667\n1,Grant-White,7,6.6666667,5.75,2.5,3.3333333,5.75,5,3.1304348,5.2,6.1666667\n2,Grant-White,7,5,5.5,2.5,2.6666667,4.25,2.8571429,4.1304348,5.5,4.4722222\n2,Grant-White,7,6,7,2.75,4.3333333,6,5.1428571,3.5652174,5.15,5.6944444\n1,Grant-White,7,4,4,1.75,1.6666667,4.25,1.5714286,4.6086957,4,3.2777778\n1,Grant-White,7,6.6666667,6.5,3.25,4.3333333,6,3.5714286,3.826087,6.05,6.25\n2,Grant-White,7,5,6,2.375,4.6666667,6.5,3.4285714,4.8695652,5.75,5.1388889\n1,Grant-White,7,7,6.75,3.375,2.3333333,3.25,0.57142857,5.4782609,10,6.5555556\n2,Grant-White,7,5.5,6.75,2,2.6666667,4.25,1.8571429,2.9565217,5.8,6.0833333\n2,Grant-White,7,5.3333333,5.5,1.875,3,5,2.4285714,3.2173913,5.9,5.3055556\n1,Grant-White,7,5.1666667,5.25,0.625,4.3333333,4.75,2.7142857,4.173913,6.05,5\n2,Grant-White,7,4.5,5.75,0.5,3,2.75,1,2.3913043,5.9,4.9444444\n1,Grant-White,7,5.1666667,5.75,1.375,1.3333333,4,2.2857143,3.5217391,6.4,5.25\n1,Grant-White,7,5.1666667,8.5,0.375,3,4.75,2.4285714,2.2173913,4.6,5.0555556\n2,Grant-White,7,2.8333333,7.5,1.625,3,4.25,1.8571429,2.2608696,4.7,3.9722222\n1,Grant-White,7,5,5,1.625,3,5,3,4.6956522,5.65,5\n1,Grant-White,7,4.6666667,4.75,1,3,3.5,2.8571429,3.5217391,5.8,4.4166667\n1,Grant-White,7,3.1666667,5.5,1,1.6666667,3,0.57142857,2.173913,3.6,4.5\n1,Grant-White,7,4.6666667,5,1.75,2.6666667,3.75,1.1428571,4.3478261,7.2,5.6944444\n2,Grant-White,7,6.3333333,6.25,1.625,3,5.75,2.1428571,2.4347826,6.5,5.5\n2,Grant-White,7,5.6666667,7,1.25,3,5.5,2.8571429,3.5217391,4.8,5.5277778\n2,Grant-White,7,3,5.5,0.625,0.66666667,1,0.28571429,1.3043478,3.05,3.1111111\n2,Grant-White,7,2.6666667,5,1,2,4.5,1.8571429,4.0434783,5.55,5.1388889\n2,Grant-White,7,3,7.5,2.125,6.3333333,6,4.7142857,4,5.4,4.1111111\n2,Grant-White,7,5.3333333,5.25,1.125,5,5,3.5714286,4.1304348,4.6,4.9444444\n1,Grant-White,7,5.6666667,5.25,1.125,3,5.75,3.4285714,2.5217391,4.55,4.8055556\n1,Grant-White,7,3.5,5.5,1,3,3,1.1428571,2.826087,4.2,3.8055556\n2,Grant-White,7,4.6666667,5,1.75,2.6666667,4.5,1.4285714,2.6521739,5,5.9444444\n2,Grant-White,7,6.5,6,3.125,4.6666667,4.25,1.5714286,3.5652174,5.2,6.7777778\n2,Grant-White,7,5.3333333,6.5,1.25,3.6666667,5.75,3.2857143,2.6956522,4.15,3.9722222\n2,Grant-White,7,4.6666667,6,1,2,2.5,1.4285714,2.6521739,3.85,4.4166667\n1,Grant-White,7,4,5,2.75,3.6666667,4.75,2.5714286,3.0869565,4.7,4.2777778\n2,Grant-White,7,5.1666667,4.75,1.625,2.6666667,5.5,2.4285714,2.6521739,3.5,3.3333333\n2,Grant-White,7,4.8333333,6.5,3.125,3.3333333,5.5,2.5714286,3.6956522,6.4,5.6111111\n1,Grant-White,7,4.8333333,7.5,1.875,2.3333333,4,1.7142857,2.7826087,3.7,4.5833333\n1,Grant-White,7,2.6666667,5.75,0.625,2.3333333,5,1.8571429,4.1304348,6.4,3.8055556\n2,Grant-White,7,4.1666667,6.25,3.25,1.6666667,1.75,0.71428571,2,3.6,3.3611111\n1,Grant-White,7,4.1666667,6.75,1.875,2,4,1.8571429,3.7391304,4.95,5.9444444\n2,Grant-White,7,6.1666667,7.75,2,4.6666667,7,2.8571429,3.826087,5.7,6.1944444\n2,Grant-White,7,5,6.5,2.375,2.3333333,5.25,2,3.8695652,6.05,6.1666667\n1,Grant-White,7,4.8333333,6,1.25,3,5.25,2.4285714,4.3478261,6.05,5.7222222\n2,Grant-White,7,6.1666667,8.5,2.125,6,6,3.8571429,3.4782609,5.6,6.3611111\n2,Grant-White,7,4.6666667,5,0.5,2.6666667,4.5,0.85714286,3.173913,4.2,4.4722222\n1,Grant-White,7,3.6666667,8.5,2.375,3.3333333,4.25,2.1428571,3.4782609,5.05,5.1388889\n2,Grant-White,7,6.3333333,5.25,2.25,6,6.5,4.4285714,5.2173913,5.45,5.6944444\n1,Grant-White,7,4.8333333,5.25,2.25,2.3333333,4,1,2.9130435,4.4,5\n1,Grant-White,7,4.1666667,6.25,3.75,3,4,2.2857143,4.6086957,6.35,4.8611111\n2,Grant-White,7,4.6666667,6.75,1.625,1.6666667,1.5,0.57142857,4.3913043,5.3,4.7777778\n1,Grant-White,7,3.8333333,5,2.25,2,3,0.85714286,1.8695652,5,4.0277778\n2,Grant-White,7,1.8333333,5,1.125,4.3333333,4,2.1428571,3.173913,3.65,3.6111111\n2,Grant-White,7,7.5,9.25,3.625,3.3333333,4,2.2857143,3.173913,5.05,6.1111111\n2,Grant-White,7,3.1666667,3.75,0.875,5,4.75,2.7142857,4.3913043,5.6,3.2222222\n2,Grant-White,7,6.8333333,5.25,1.375,3,4,2,5.3913043,5.95,6.1111111\n1,Grant-White,7,5.8333333,7.5,4.125,2.6666667,3.75,1.7142857,3.9130435,6.3,6.7222222\n2,Grant-White,7,5.6666667,6,2,3,3.5,1.4285714,3.8695652,5.8,6.5555556\n1,Grant-White,7,3.1666667,5.5,1.5,3.3333333,4,2.4285714,5.1304348,5.8,7\n1,Grant-White,7,4.1666667,5.25,1.875,2.6666667,4.25,2.4285714,2.9565217,4.1,4.7222222\n1,Grant-White,7,6,7,4.125,5,6,5.5714286,3.5217391,5.2,5.8333333\n2,Grant-White,7,3.1666667,5.75,0.75,2.3333333,3.25,2.7142857,2.9565217,4.85,4.1388889\n2,Grant-White,7,4.5,5.25,0.875,3,4.75,3.1428571,3.826087,5.45,5.3055556\n2,Grant-White,7,3.5,2.25,1.75,5,6.25,4.2857143,2.9565217,4.55,5.0277778\n1,Grant-White,7,4.5,5.5,4,2.6666667,3.25,1.8571429,2.4347826,3.75,4.9166667\n2,Grant-White,7,4.3333333,5.5,1,1.6666667,2.75,1.5714286,3.3043478,5.7,4.3333333\n1,Grant-White,8,3.3333333,6.75,1.875,3,4.75,1.5714286,5.6521739,5.25,6.6944444\n2,Grant-White,8,5.5,5.5,1.75,4.3333333,6.25,3.7142857,3.6521739,6.35,6.3888889\n2,Grant-White,8,6.3333333,6.5,0.875,5.3333333,6.25,2.1428571,4.7391304,5.55,5.5555556\n2,Grant-White,8,5.5,6.25,4.25,5,5.75,3,4.7391304,7.15,6.8333333\n1,Grant-White,8,6,7.25,2,3,5.75,3.2857143,6.4782609,7.8,6.8611111\n1,Grant-White,8,6.3333333,7.25,4.375,4.3333333,5.5,2.4285714,4.8695652,6.3,6.3055556\n2,Grant-White,8,5.1666667,6.25,3.5,3.3333333,6.25,3.8571429,4.4782609,4.9,4.6666667\n2,Grant-White,8,6,7,1.625,3.6666667,5.75,2.5714286,5.826087,5.1,6.2222222\n1,Grant-White,8,5.1666667,6.5,3.625,3.6666667,6.5,1.7142857,3.6956522,4.95,5.25\n2,Grant-White,8,4.6666667,6,0.75,2.6666667,4.25,2.1428571,4,4.75,5.9722222\n1,Grant-White,8,6.3333333,9.25,3.5,3.3333333,4.75,2.7142857,4.7826087,6.75,5.5277778\n1,Grant-White,8,4.8333333,8.5,2.75,3.3333333,5,2.7142857,3.6521739,6.6,4.0833333\n1,Grant-White,8,5.8333333,6,1.875,4,5,3.2857143,4,6.25,6.4444444\n2,Grant-White,8,5.8333333,6.25,3.125,3.6666667,6,2.7142857,5.7391304,5.9,5.1944444\n2,Grant-White,8,3.8333333,5.25,0.375,3,5.25,1.7142857,5.7826087,5.55,6.5277778\n2,Grant-White,8,5.1666667,7,3.125,4,5.75,2.1428571,6.0434783,5.5,5.5277778\n1,Grant-White,8,8.5,6.5,4.25,6,6.5,5.4285714,5.7826087,8.05,6.9166667\n2,Grant-White,8,5.5,7,2.25,5,5.75,4.2857143,4.173913,6.1,5.8888889\n2,Grant-White,8,3.5,6.5,2.125,4,4,4.7142857,5.1304348,5.6,3.6666667\n2,Grant-White,8,6.1666667,8,1.375,5.3333333,6.25,4.5714286,3.4782609,4.75,4.75\n1,Grant-White,8,6.1666667,5,2.625,2.6666667,4.75,2.7142857,3.3913043,5.05,4.9722222\n1,Grant-White,8,6.1666667,6.5,3.625,2.3333333,4.75,2.7142857,4.4347826,5.65,5.8333333\n1,Grant-White,8,6.5,6.5,3,5.6666667,6.5,4.2857143,5,6.8,7.3888889\n2,Grant-White,8,6.5,8.5,4.125,3.3333333,4.75,2.2857143,4.1304348,5.95,6.6666667\n2,Grant-White,8,3,4,0.5,3.3333333,5.25,2.7142857,2.9565217,4,3.4722222\n2,Grant-White,8,4.6666667,7,2.25,3.3333333,6.25,3.2857143,3.7826087,4.65,4.7222222\n1,Grant-White,8,4.8333333,5.75,1.125,2,6,1.2857143,4.3478261,9.1,6.3055556\n2,Grant-White,8,4.1666667,5,1.375,4,4.75,2.4285714,4.826087,6.25,5.7222222\n1,Grant-White,8,4.8333333,8.25,1.375,4.3333333,5.75,3.7142857,3.3913043,5.15,5.5\n2,Grant-White,8,5.3333333,5.25,1.875,4.6666667,5,4.1428571,5.0869565,5.4,6.5833333\n1,Grant-White,8,5,5.25,2.625,4,6,3.8571429,4.173913,5.65,5.7222222\n2,Grant-White,8,5.8333333,7,2.375,6,6.75,4.7142857,6.3043478,5.85,6.2777778\n1,Grant-White,8,2.6666667,8.5,4,4.6666667,5.5,3.4285714,4.3043478,5.4,5.9722222\n2,Grant-White,8,6.3333333,7.5,4.125,4.6666667,5.5,4.1428571,4.2173913,6,7\n2,Grant-White,8,4.3333333,6.25,0.875,3.3333333,3.75,1.8571429,5,6.45,5.0833333\n2,Grant-White,8,5.5,7,1.5,4.6666667,5.25,2,4.6086957,5.3,5.1944444\n1,Grant-White,8,4.6666667,6.75,4,3.3333333,4.75,2.4285714,3,6.5,5.5\n2,Grant-White,8,4.5,5.5,2,2.6666667,4.75,2.1428571,5.8695652,7.1,6.25\n2,Grant-White,8,4.3333333,7.25,1.25,2.6666667,4.75,1.8571429,3.6956522,5.45,6.1111111\n1,Grant-White,8,5,8,3.25,2.3333333,3.75,1.4285714,4.7391304,7,4.9444444\n1,Grant-White,8,3.6666667,5.75,1,1.3333333,3.25,2.4285714,4,4.05,4.1666667\n1,Grant-White,8,5.3333333,6,1,3,4.75,2,3.3913043,4.45,5.3055556\n1,Grant-White,8,5.1666667,5.75,1.625,4,4.75,2.1428571,3.5652174,5.4,5.0555556\n1,Grant-White,8,5.3333333,6.25,2.125,1.6666667,2.75,2.2857143,4.6086957,7.15,5.5555556\n1,Grant-White,8,6.6666667,5.25,1.875,2.6666667,4.5,1.8571429,3.6521739,6.3,5.9722222\n1,Grant-White,8,3.5,5,1.375,2.3333333,4.75,1.1428571,3.4782609,5.85,6.5277778\n1,Grant-White,8,5.1666667,6.25,3.25,5,6,3.2857143,2.3913043,4,4.2777778\n2,Grant-White,8,4,6,2,2.6666667,4.5,1.7142857,3.3478261,4.7,3.75\n1,Grant-White,8,6.8333333,6.25,1.875,4,5.25,2.7142857,2.7826087,4.7,5.25\n2,Grant-White,8,5,5.75,1.25,2.6666667,3.5,1.7142857,4.2608696,6.6,6.6666667\n1,Grant-White,8,5.8333333,5,2,3.3333333,4,1.4285714,3.4782609,5.25,5.6944444\n1,Grant-White,8,5.6666667,6.75,2.125,4.3333333,6.25,4.5714286,3.3478261,5.95,5.4166667\n1,Grant-White,8,4.1666667,5.5,1.625,2.3333333,4,1.5714286,5.8695652,6.3,5.6666667\n2,Grant-White,8,4,6.25,0.75,3,4.75,3.2857143,5.2173913,6.55,5.7222222\n1,Grant-White,8,6,6.5,2.125,3.3333333,4.75,1.4285714,2.4347826,5.75,5\n1,Grant-White,8,3.3333333,4.75,0.875,2.6666667,5,0.85714286,5.826087,5.5,6.7777778\n1,Grant-White,8,4.6666667,6,1.125,1.3333333,3,1.5714286,4.173913,5.75,4.8333333\n2,Grant-White,8,5.6666667,5.5,1.625,3.3333333,4.25,2,5.4782609,6,4.5\n1,Grant-White,8,5.6666667,5.25,2.375,3.3333333,4.5,2,3.3913043,5.15,6.3333333\n2,Grant-White,8,5.8333333,7,1.25,3,3.25,1.5714286,4.173913,4.85,5.7777778\n1,Grant-White,8,6.1666667,6.5,3,3,4.25,2.8571429,3.0434783,4.25,5.6666667\n1,Grant-White,8,4,7,1.375,2.6666667,4.25,1,5.0869565,5.6,5.25\n2,Grant-White,8,3,6,1.625,2.3333333,4,1,4.6086957,6.05,6.0833333\n2,Grant-White,8,4.6666667,5.5,1.875,3.6666667,5.75,4.2857143,4,6,7.6111111\n1,Grant-White,8,4.3333333,6.75,0.5,3.6666667,4.5,2,5.0869565,6.2,4.3888889\n1,Grant-White,,4.3333333,6,3.375,3.6666667,5.75,3.1428571,4.0869565,6.95,5.1666667",
+    etiket: { sex: 'Cinsiyet', school: 'Okul', grade: 'Sınıf', x1: 'Görsel algı', x2: 'Küplar', x3: 'Pastil', x4: 'Paragraf anlama', x5: 'Cümle tamamlama', x6: 'Kelime anlamı', x7: 'Hızlı toplama', x8: 'Nokta sayma', x9: 'Düz/eğri büyük harf' },
+    degerEtiket: { sex: { 1: 'Erkek', 2: 'Kız' } },
+    model: 'Görsel =~ x1 + x2 + x3\nSözel =~ x4 + x5 + x6\nHız =~ x7 + x8 + x9', baslik: 'Üç faktörlü DFA (Holzinger-Swineford)' },
+  pd: { ad: 'Political Democracy (Bollen, 1989)', csv: "y1,y2,y3,y4,y5,y6,y7,y8,x1,x2,x3\n2.5,0,3.333333,0,1.25,0,3.72636,3.333333,4.442651,3.637586,2.557615\n1.25,0,3.333333,0,6.25,1.1,6.666666,0.736999,5.384495,5.062595,3.568079\n7.5,8.8,9.999998,9.199991,8.75,8.094061,9.999998,8.211809,5.961005,6.25575,5.224433\n8.9,8.8,9.999998,9.199991,8.907948,8.127979,9.999998,4.615086,6.285998,7.567863,6.267495\n10,3.333333,9.999998,6.666666,7.5,3.333333,9.999998,6.666666,5.863631,6.818924,4.573679\n7.5,3.333333,6.666666,6.666666,6.25,1.1,6.666666,0.3685,5.533389,5.135798,3.89227\n7.5,3.333333,6.666666,6.666666,5,2.233333,8.271257,1.485166,5.308268,5.075174,3.316213\n7.5,2.233333,9.999998,1.496333,6.25,3.333333,9.999998,6.666666,5.347108,4.85203,4.263183\n2.5,3.333333,3.333333,3.333333,6.25,3.333333,3.333333,3.333333,5.521461,5.241747,4.115168\n10,6.666666,9.999998,8.899991,8.75,6.666666,9.999998,10,5.828946,5.370638,4.446216\n7.5,3.333333,9.999998,6.666666,8.75,3.333333,9.999998,6.666666,5.916202,6.423247,3.791545\n7.5,3.333333,6.666666,6.666666,8.75,3.333333,6.666666,6.666666,5.398163,6.246107,4.535708\n7.5,3.333333,9.999998,6.666666,7.5,3.333333,6.666666,10,6.622736,7.872074,4.906154\n7.5,7.766664,9.999998,6.666666,7.5,0,9.999998,0,5.204007,5.225747,4.561047\n7.5,9.999998,3.333333,10,7.5,6.666666,9.999998,10,5.509388,6.202536,4.586286\n7.5,9.999998,9.999998,7.766666,7.5,1.1,6.666666,6.666666,5.26269,5.820083,3.948911\n2.5,3.333333,6.666666,6.666666,5,1.1,6.666666,0.3685,4.70048,5.023881,4.394491\n1.25,0,3.333333,3.333333,1.25,3.333333,3.333333,3.333333,5.209486,4.465908,4.510268\n10,9.999998,9.999998,10,8.75,9.999998,9.999998,10,5.916202,6.732211,5.829084\n7.5,3.333299,3.333333,6.666666,7.5,2.233299,6.666666,2.948164,6.523562,6.992096,6.424591\n10,9.999998,9.999998,10,10,9.999998,9.999998,10,6.238325,6.746412,5.741711\n1.25,0,0,0,2.5,0,0,0,5.976351,6.712956,5.948168\n2.5,0,3.333333,3.333333,2.5,0,3.333333,3.333333,5.631212,5.937536,5.686755\n7.5,6.666666,9.999998,10,7.5,6.666666,9.999998,7.766666,6.033086,6.09357,4.611429\n8.5,9.999998,6.666666,6.666666,8.75,9.999998,7.351018,6.666666,6.196444,6.704414,5.475261\n6.1,0,5.4,3.333333,0,0,4.696028,3.333333,4.248495,2.70805,1.74083\n3.3,0,6.666666,3.333333,6.25,0,6.666666,3.333333,5.141664,4.564348,2.255134\n2.9,3.333333,6.666666,3.333333,2.385559,0,3.177568,1.116666,4.174387,3.688879,3.046927\n9.2,0,9.9,3.333333,7.60966,0,8.118828,3.333333,4.382027,2.890372,1.711279\n6.9,0,6.666666,3.333333,4.226033,0,0,0,4.290459,1.609438,1.001674\n2.9,0,3.333333,3.333333,5,0,3.333333,3.333333,4.934474,4.234107,1.418971\n2,0,0,0,0,0,0,0,3.850148,1.94591,2.345229\n5,0,3.333333,3.333333,5,0,3.333333,3.333333,5.181784,4.394449,3.167167\n5,0,9.999998,3.333333,0,0,3.333333,0.74437,5.062595,4.59512,3.83497\n4.1,9.999998,4.7,6.666666,3.75,0,7.827667,6.666666,4.691348,4.143135,2.255134\n6.3,9.999998,9.999998,6.666666,6.25,2.233333,6.666666,2.955702,4.248495,3.367296,3.217506\n5.2,4.999998,6.6,3.333333,3.633403,1.1,3.314128,3.333333,5.56452,5.236442,2.677633\n5,3.333333,6.4,6.666666,2.844997,0,4.429657,1.485166,4.727388,3.610918,1.418971\n3.1,4.999998,4.2,5,3.75,0,6.164304,3.333333,4.143135,2.302585,1.418971\n4.1,9.999998,6.666666,3.333333,5,0,4.938089,2.233333,4.317488,4.955827,4.249888\n5,9.999998,6.666666,1.666666,5,0,6.666666,0.3685,5.141664,4.430817,3.046927\n5,7.7,6.666666,8.399997,6.25,4.358243,9.999998,4.141377,4.488636,3.465736,2.013579\n5,6.2,9.999998,6.060997,5,2.782771,6.666666,4.974739,4.615121,4.941642,2.255134\n5.6,4.9,0,0,6.555647,4.055463,6.666666,3.821796,3.850148,2.397895,1.74083\n5.7,4.8,0,0,6.555647,4.055463,0,0,3.970292,2.397895,1.050741\n7.5,9.999998,7.9,6.666666,3.75,9.999998,7.631891,6.666666,3.78419,3.091042,2.113313\n2.5,0,6.666666,3.333333,2.5,0,0,0,3.806662,2.079442,2.137561\n8.9,9.999998,9.7,6.666666,5,9.999998,9.556024,6.666666,4.532599,3.610918,1.587802\n7.6,0,10,0,5,1.1,6.666666,1.099999,5.117994,4.934474,3.83497\n7.8,9.999998,6.666666,6.666666,5,3.333333,6.666666,6.666666,5.049856,5.111988,4.38149\n2.5,0,6.666666,3.333333,5,0,6.666666,3.333333,5.393628,5.638355,4.169451\n3.8,0,5.1,0,3.75,0,6.666666,1.485166,4.477337,3.931826,2.474671\n5,3.333333,3.333333,2.233333,5,3.333333,6.666666,5.566663,5.257495,5.840642,5.001796\n6.25,3.333333,9.999998,2.955702,6.25,5.566663,9.999998,6.666666,5.379897,5.505332,3.299937\n1.25,0,3.333333,0,2.5,0,0,0,5.298317,6.274762,4.38149\n1.25,0,4.7,0.736999,2.5,0,3.333333,3.333333,4.859812,5.669881,3.537416\n1.25,0,6.666666,0,2.5,0,5.228375,0,4.969813,5.56452,4.510268\n7.5,7.766664,9.999998,6.666666,7.5,3.333333,9.999998,6.666666,6.011267,6.253829,5.001796\n2.5,0,6.666666,4.433333,5,0,6.666666,1.485166,5.075174,5.252273,5.350708\n7.5,9.999998,9.999998,10,8.75,9.999998,9.999998,10,6.736967,7.125283,6.330518\n1.25,0,0,0,1.25,0,0,0,5.225747,5.451038,3.167167\n1.25,0,0,0,0,0,0,0,4.025352,1.791759,2.657972\n2.5,0,0,0,0,0,6.666666,2.948164,4.234107,2.70805,2.474671\n6.25,2.233299,6.666666,2.970332,3.75,3.333299,6.666666,3.333333,4.644391,5.56452,3.046927\n7.5,9.999998,9.999998,10,7.5,9.999998,9.999998,10,4.418841,4.941642,3.380653\n5,0,6.1,0,5,3.333333,9.999998,3.333333,4.26268,4.219508,4.368462\n7.5,9.999998,9.999998,10,3.75,9.999998,9.999998,10,4.875197,4.70048,3.83497\n4.9,2.233333,9.999998,0,5,0,3.621989,3.333333,4.189655,1.386294,1.418971\n5,0,8.2,0,5,0,0,0,4.521789,4.127134,2.113313\n2.9,3.333333,6.666666,3.333333,2.5,3.333333,6.666666,3.333333,4.65396,3.555348,1.881917\n5.4,9.999998,6.666666,3.333333,3.75,6.666666,6.666666,1.485166,4.477337,3.091042,1.987909\n7.5,8.8,9.999998,6.066666,7.5,6.666666,9.999998,6.666666,5.337538,5.631212,3.491004\n7.5,7,9.999998,6.852998,7.5,6.34834,6.666666,7.508044,6.12905,6.403574,5.001796\n10,6.666666,9.999998,10,10,6.666666,9.999998,10,5.003946,4.962845,3.976994\n3.75,3.333333,0,0,1.25,3.333333,0,0,4.488636,4.89784,2.867566",
+    etiket: { y1: 'Basın özgürlüğü 1960', y2: 'Muhalefet özgürlüğü 1960', y3: 'Seçim adaleti 1960', y4: 'Seçilmiş meclis 1960', y5: 'Basın özgürlüğü 1965', y6: 'Muhalefet özgürlüğü 1965', y7: 'Seçim adaleti 1965', y8: 'Seçilmiş meclis 1965', x1: 'Kişi başı GSMH 1960', x2: 'Kişi başı enerji 1960', x3: 'Sanayi işgücü oranı 1960' },
+    model: 'ind60 =~ x1 + x2 + x3\ndem60 =~ y1 + y2 + y3 + y4\ndem65 =~ y5 + y6 + y7 + y8\ndem60 ~ ind60\ndem65 ~ ind60 + dem60\ny1 ~~ y5\ny2 ~~ y4 + y6\ny3 ~~ y7\ny4 ~~ y8\ny6 ~~ y8', baslik: 'Yapısal eşitlik modeli (Political Democracy)' }
+};
+
+/* ==========================================================================
+   Acadex SEM · hesap motoru (sem-motor.js), Faz 1 · 18.12.2026
+   Kovaryans yapısı ML kestirimi, RAM gösterimi:  v = A v + u,  Cov(u) = S,  Σ(θ) = F (I−A)⁻¹ S (I−A)⁻ᵀ Fᵀ
+   - Gözlenenler değişken listesinin başında (F = [I 0]); A[i][j] ≠ 0  ⇔  j → i yolu.
+   - Hata terimleri açık gizil değişkendir (hata → sahip yolu 1'e sabit), AMOS'taki gibi.
+   - En iyileme: Fisher puanlaması (beklenen Hessian) + adım yarılama; aynı etiketli parametreler eşittir.
+   - Olabilirlik: 'wishart' (AMOS: S n−1 ile, χ² = (N−1)·F) ya da 'normal' (lavaan varsayılanı: S N ile, χ² = N·F).
+   - Standart hata: Cov(θ̂) = (2/n)·H⁻¹, H_kl = tr(Σ⁻¹ Δk Σ⁻¹ Δl)  (beklenen bilgi).
+   Doğrulama: tests/analiz-sem.js — bağımsız SciPy çözümü + lavaan'ın yayımlanmış Holzinger-Swineford / Political Democracy değerleri.
+   DOM'a dokunmaz; Node'da da çalışır (testler vm ile yükler).
+   ========================================================================== */
+const SEMM = (() => {
+  'use strict';
+  /* ---------- küçük doğrusal cebir (yoğun, Float64) ---------- */
+  const sifir = (r, c) => Array.from({ length: r }, () => new Float64Array(c));
+  const birim = (n) => { const M = sifir(n, n); for (let i = 0; i < n; i++) M[i][i] = 1; return M; };
+  const carp = (A, B) => { const n = A.length, k = B.length, m = B[0].length, C = sifir(n, m); for (let i = 0; i < n; i++) { const Ai = A[i], Ci = C[i]; for (let t = 0; t < k; t++) { const a = Ai[t]; if (a === 0) continue; const Bt = B[t]; for (let j = 0; j < m; j++) Ci[j] += a * Bt[j]; } } return C; };
+  const devrik = (A) => { const n = A.length, m = A[0].length, T = sifir(m, n); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) T[j][i] = A[i][j]; return T; };
+  /* Cholesky; pozitif tanımlı değilse null */
+  const chol = (A) => { const n = A.length, L = sifir(n, n); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; if (i === j) { if (!(s > 1e-14)) return null; L[i][i] = Math.sqrt(s); } else L[i][j] = s / L[j][j]; } return L; };
+  const cholTers = (L) => { const n = L.length, Li = sifir(n, n); for (let i = 0; i < n; i++) { Li[i][i] = 1 / L[i][i]; for (let j = 0; j < i; j++) { let s = 0; for (let k = j; k < i; k++) s -= L[i][k] * Li[k][j]; Li[i][j] = s / L[i][i]; } } const R = sifir(n, n); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = 0; for (let k = i; k < n; k++) s += Li[k][i] * Li[k][j]; R[i][j] = R[j][i] = s; } return R; };
+  const logdetL = (L) => { let s = 0; for (let i = 0; i < L.length; i++) s += Math.log(L[i][i]); return 2 * s; };
+  /* genel ters (kısmi pivotlu Gauss-Jordan); tekilse null */
+  const ters = (A) => { const n = A.length, M = A.map((r) => Float64Array.from(r)), I = birim(n); for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-13) return null; [M[c], M[p]] = [M[p], M[c]]; [I[c], I[p]] = [I[p], I[c]]; const d = M[c][c]; for (let j = 0; j < n; j++) { M[c][j] /= d; I[c][j] /= d; } for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let j = 0; j < n; j++) { M[r][j] -= f * M[c][j]; I[r][j] -= f * I[c][j]; } } } return I; };
+  /* simetrik matris özdeğerleri (Jacobi) — tanımlanabilirlik denetimi için */
+  const ozdeger = (A) => { const n = A.length, M = A.map((r) => Float64Array.from(r)); for (let sw = 0; sw < 80; sw++) { let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += M[i][j] * M[i][j]; if (off < 1e-22) break; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { if (Math.abs(M[p][q]) < 1e-300) continue; const th = (M[q][q] - M[p][p]) / (2 * M[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c; for (let k = 0; k < n; k++) { const a = M[k][p], b = M[k][q]; M[k][p] = c * a - s * b; M[k][q] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = M[p][k], b = M[q][k]; M[p][k] = c * a - s * b; M[q][k] = s * a + c * b; } } } return Array.from({ length: n }, (_, i) => M[i][i]).sort((a, b) => a - b); };
+
+  /* ---------- dağılımlar ---------- */
+  const lgam = (x) => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (const k of c) s += k / ++y; return -t + Math.log(2.5066282746310005 * s / x); };
+  const gamP = (a, x) => { if (x <= 0) return 0; if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 2000; n++) { d *= x / ++ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-16) break; } return s * Math.exp(-x + a * Math.log(x) - lgam(a)); } let b = x + 1 - a, c = 1 / 1e-300, d = 1 / b, h = d; for (let i = 1; i < 2000; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-16) break; } return 1 - Math.exp(-x + a * Math.log(x) - lgam(a)) * h; };
+  const pchisq = (x, df) => gamP(df / 2, x / 2);
+  /* merkezi olmayan ki-kare dağılım fonksiyonu (Poisson karışımı, kip çevresinden iki yöne) */
+  const pnchisq = (x, df, lam) => { if (lam <= 0) return pchisq(x, df); const h = lam / 2, k0 = Math.floor(h), w = (k) => Math.exp(-h + k * Math.log(h) - lgam(k + 1)); let s = 0; for (let k = k0; k < k0 + 100000; k++) { const t = w(k); s += t * pchisq(x, df + 2 * k); if (t < 1e-14 && k > k0 + 5) break; } for (let k = k0 - 1; k >= 0; k--) { const t = w(k); s += t * pchisq(x, df + 2 * k); if (t < 1e-14) break; } return Math.min(1, Math.max(0, s)); };
+  const pnorm = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989422804014327 * Math.exp(-z * z / 2); let p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); if (Math.abs(z) > 6) { /* uç kuyruk: Mills oranı */ const az = Math.abs(z); p = d / az * (1 - 1 / (az * az) + 3 / Math.pow(az, 4)); } return z > 0 ? 1 - p : p; };
+  /* çift yönlü normal p: erfc ile yüksek doğruluk */
+  const erfc = (x) => { const z = Math.abs(x), t = 1 / (1 + 0.5 * z); const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))); return x >= 0 ? r : 2 - r; };
+  const pIki = (z) => Math.min(1, erfc(Math.abs(z) / Math.SQRT2));
+  const qchisq = (p, df) => { let lo = 0, hi = Math.max(10, df * 10 + 100); while (pchisq(hi, df) < p) hi *= 2; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (pchisq(m, df) < p) lo = m; else hi = m; } return (lo + hi) / 2; };
+  /* pnchisq(x, df, λ) = hedef olacak λ (λ'ya göre azalan) */
+  const lamBul = (x, df, hedef) => { if (pnchisq(x, df, 0) < hedef) return 0; let lo = 0, hi = Math.max(1, x); while (pnchisq(x, df, hi) > hedef) hi *= 2; for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (pnchisq(x, df, m) > hedef) lo = m; else hi = m; if (hi - lo < 1e-10 * Math.max(1, hi)) break; } return (lo + hi) / 2; };
+
+  /* ---------- örneklem momentleri (liste bazında silme) ---------- */
+  const momentler = (cols) => { const p = cols.length, n0 = p ? cols[0].length : 0, ok = []; for (let r = 0; r < n0; r++) if (cols.every((c) => typeof c[r] === 'number' && isFinite(c[r]))) ok.push(r); const N = ok.length, ort = cols.map((c) => ok.reduce((s, r) => s + c[r], 0) / (N || 1)), K = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j <= i; j++) { let s = 0; for (const r of ok) s += (cols[i][r] - ort[i]) * (cols[j][r] - ort[j]); K[i][j] = K[j][i] = s; } return { N, dusen: n0 - N, ort, kare: K }; };
+
+  /* ---------- model → parametreler ----------
+     model = { gozlenen:[ad…] (veri sırası), gizil:[ad…] (hatalar dahil), yollar:[{k, h, sabit?, etiket?}], kovlar:[{a, b, sabit?, etiket?}],
+               varyans:{ad: sabit} (dışsal değişkenin varyansını sabitlemek için, ör. faktör varyansı = 1) }
+     Dışsal (içeri yol almayan) her değişkenin varyansı serbesttir (varyans[ad] verilmediyse); içsel değişkenin varyansı hatasından gelir. */
+  function hazirla(model) {
+    const ad = [...model.gozlenen, ...model.gizil], p = model.gozlenen.length, m = ad.length, ix = new Map(ad.map((a, i) => [a, i]));
+    if (ix.size !== m) throw new Error('Aynı adı taşıyan iki değişken var.');
+    const ic = new Set(model.yollar.map((y) => y.h)), girdi = [], par = [], etk = new Map();
+    const ekle = (tur, i, j, y) => { if (y.sabit !== undefined && y.sabit !== null && y.sabit !== '') { girdi.push({ tur, i, j, sabit: +y.sabit }); return; } let k; if (y.etiket && etk.has(y.etiket)) k = etk.get(y.etiket); else { k = par.length; par.push({ tur, i, j, etiket: y.etiket || '', yer: [] }); if (y.etiket) etk.set(y.etiket, k); } par[k].yer.push({ tur, i, j }); girdi.push({ tur, i, j, k }); };
+    for (const y of model.yollar) { if (!ix.has(y.k) || !ix.has(y.h)) throw new Error(`Yol için değişken bulunamadı: ${y.k} → ${y.h}`); if (y.k === y.h) throw new Error(`Değişken kendine yol veremez: ${y.k}`); ekle('A', ix.get(y.h), ix.get(y.k), y); }
+    for (const a of ad) if (!ic.has(a)) ekle('S', ix.get(a), ix.get(a), { sabit: model.varyans && model.varyans[a] !== undefined ? model.varyans[a] : undefined, etiket: model.etiketVar && model.etiketVar[a] });
+    for (const c of model.kovlar || []) { if (!ix.has(c.a) || !ix.has(c.b)) throw new Error(`Kovaryans için değişken bulunamadı: ${c.a} ↔ ${c.b}`); const i = ix.get(c.a), j = ix.get(c.b); if (i === j) continue; ekle('S', Math.max(i, j), Math.min(i, j), c); }
+    /* döngüsel (özyinelemeli) model uyarısı: (I−A) tersinir olmalı; Faz 1 özyinelemesiz modeller için */
+    return { ad, p, m, ix, ic, girdi, par };
+  }
+  function matrisler(H, t) { const A = sifir(H.m, H.m), S = sifir(H.m, H.m); for (const g of H.girdi) { const v = g.k === undefined ? g.sabit : t[g.k]; if (g.tur === 'A') A[g.i][g.j] = v; else { S[g.i][g.j] = v; S[g.j][g.i] = v; } } return { A, S }; }
+  function ortuk(H, t) { const { A, S } = matrisler(H, t), IA = birim(H.m); for (let i = 0; i < H.m; i++) for (let j = 0; j < H.m; j++) IA[i][j] -= A[i][j]; const B = ters(IA); if (!B) return null; const C = carp(carp(B, S), devrik(B)); const Sg = sifir(H.p, H.p); for (let i = 0; i < H.p; i++) for (let j = 0; j < H.p; j++) Sg[i][j] = C[i][j]; return { A, S, B, C, Sg }; }
+  /* her parametre için ∂Σ/∂θ (p×p) */
+  function turevler(H, O) { const p = H.p, G = O.B.slice(0, p), Hc = O.C.slice(0, p); return H.par.map((pr) => { const D = sifir(p, p); for (const y of pr.yer) { const gi = (k) => { const v = new Float64Array(p); for (let r = 0; r < p; r++) v[r] = G[r][k]; return v; }; if (y.tur === 'A') { const g = gi(y.i), h = new Float64Array(p); for (let r = 0; r < p; r++) h[r] = Hc[r][y.j]; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) D[a][b] += g[a] * h[b] + h[a] * g[b]; } else { const gI = gi(y.i), gJ = gi(y.j); for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) D[a][b] += y.i === y.j ? gI[a] * gI[b] : gI[a] * gJ[b] + gJ[a] * gI[b]; } } return D; }); }
+  const iz = (X, Y) => { let s = 0; const n = X.length; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += X[i][j] * Y[j][i]; return s; };
+  function amac(H, t, Sm, ldS) { const O = ortuk(H, t); if (!O) return null; const L = chol(O.Sg); if (!L) return null; const W = cholTers(L); let tr = 0; for (let i = 0; i < H.p; i++) for (let j = 0; j < H.p; j++) tr += Sm[i][j] * W[j][i]; return { F: logdetL(L) + tr - ldS - H.p, O, W }; }
+
+  /* başlangıç değerleri: işaretçi göstergeye göre kaba yük, varyansların yarısı artık */
+  function baslangic(H, Sm, model) {
+    const t = new Float64Array(H.par.length), vr = (i) => (i < H.p ? Sm[i][i] : null), yuk = new Map();
+    /* gizil değişkenin ölçek göstergesi: 1'e sabit ilk gözlenen çocuk */
+    const cocuk = new Map(); for (const y of model.yollar) { const k = H.ix.get(y.k), h = H.ix.get(y.h); if (k >= H.p && h < H.p) { if (!cocuk.has(k)) cocuk.set(k, []); cocuk.get(k).push({ h, sabit: y.sabit }); } }
+    const fiVar = new Map(); for (const [k, ls] of cocuk) { const mk = ls.find((c) => c.sabit !== undefined && c.sabit !== null && c.sabit !== '') || ls[0]; const fv = model.varyans && model.varyans[H.ad[k]] !== undefined ? +model.varyans[H.ad[k]] : 0.5 * vr(mk.h) * (mk.sabit ? 1 / (mk.sabit * mk.sabit) : 1); fiVar.set(k, { fv, mk: mk.h, lm: +mk.sabit || Math.sqrt(0.5 * vr(mk.h) / (fv || 1)) }); }
+    H.par.forEach((pr, k) => { const { tur, i, j } = pr; if (tur === 'A') { if (i < H.p && fiVar.has(j)) { const f = fiVar.get(j); t[k] = model.varyans && model.varyans[H.ad[j]] !== undefined ? Math.sqrt(0.5 * vr(i)) : Sm[i][f.mk] / (f.lm * f.fv || 1); if (!isFinite(t[k]) || Math.abs(t[k]) > 50) t[k] = 1; } else t[k] = model.hata && model.hata[H.ad[j]] ? 1 : 0; }
+      else if (i === j) { const sahip = model.hataSahibi && model.hataSahibi[H.ad[i]]; if (sahip !== undefined) { const si = H.ix.get(sahip); t[k] = si < H.p ? 0.5 * vr(si) : 0.5 * (fiVar.has(si) ? fiVar.get(si).fv : 1); } else if (i < H.p) t[k] = vr(i); else t[k] = fiVar.has(i) ? fiVar.get(i).fv : 1; if (!(t[k] > 0)) t[k] = 0.5; }
+      else t[k] = i < H.p && j < H.p ? Sm[i][j] : 0; });
+    return t;
+  }
+
+  /* ---------- kestirim ---------- */
+  function kestir(model, mom, ayar = {}) {
+    const lik = ayar.olabilirlik === 'normal' ? 'normal' : 'wishart', N = mom.N, n = lik === 'normal' ? N : N - 1;
+    const H = hazirla(model); const q = H.par.length, p = H.p, pstar = p * (p + 1) / 2, df = pstar - q;
+    const uyari = [];
+    if (N < 2) throw new Error('Kestirim için en az 2 tam vaka gerekir.');
+    const Sm = mom.kare.map((r) => Float64Array.from(r, (v) => v / n)), LS = chol(Sm);
+    if (!LS) throw new Error('Örneklem kovaryans matrisi pozitif tanımlı değil (değişkenlerden biri sabit ya da başkalarının doğrusal birleşimi).');
+    const ldS = logdetL(LS);
+    let t = ayar.baslangic ? Float64Array.from(ayar.baslangic) : baslangic(H, Sm, model), cur = amac(H, t, Sm, ldS);
+    if (!cur) { for (let k = 0; k < q; k++) if (H.par[k].tur === 'A' && H.par[k].i !== H.par[k].j) t[k] *= 0.1; cur = amac(H, t, Sm, ldS); }
+    if (!cur) throw new Error('Başlangıç değerlerinde örtük kovaryans matrisi hesaplanamadı (model döngüsel ya da tanımsız olabilir).');
+    let it = 0, yak = false, Hs = null, g = null;
+    for (; it < (ayar.maxIter || 500); it++) {
+      const D = turevler(H, cur.O), W = cur.W, Rm = sifir(p, p); for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) Rm[i][j] = cur.O.Sg[i][j] - Sm[i][j];
+      const M = carp(carp(W, Rm), W); g = D.map((Dk) => { let s = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) s += M[i][j] * Dk[j][i]; return s; });
+      const WD = D.map((Dk) => carp(W, Dk)); Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]);
+      const Hi = ters(Hs); if (!Hi) { uyari.push({ kod: 'tanimsiz', metin: 'Model tanımlanamıyor: bilgi matrisi tekil. Her gizil değişkenin ölçeği (bir yükü 1 ya da varyansı 1) sabitlenmiş mi, gösterge sayısı yeterli mi kontrol edin.' }); break; }
+      const d = new Float64Array(q); for (let a = 0; a < q; a++) { let s = 0; for (let b = 0; b < q; b++) s -= Hi[a][b] * g[b]; d[a] = s; }
+      const gmax = Math.max(0, ...g.map(Math.abs)), dmax = Math.max(0, ...Array.from(d, Math.abs));
+      if (gmax < 1e-10 || dmax < 1e-11) { yak = true; break; }
+      let adim = 1, yeni = null, tn = null;
+      for (let h = 0; h < 40; h++) { tn = t.map((v, k) => v + adim * d[k]); yeni = amac(H, tn, Sm, ldS); if (yeni && yeni.F <= cur.F + 1e-14) break; adim /= 2; yeni = null; }
+      if (!yeni) { yak = Math.abs(gmax) < 1e-6; if (!yak) uyari.push({ kod: 'yakinsama', metin: 'En iyileme ilerleyemedi; çözüm yerel olabilir. Başlangıç değerlerini ya da modeli gözden geçirin.' }); break; }
+      const dF = cur.F - yeni.F; t = tn; cur = yeni; if (dF < 1e-15 && dmax * adim < 1e-9) { yak = true; it++; break; }
+    }
+    if (it >= (ayar.maxIter || 500)) uyari.push({ kod: 'yakinsama', metin: `En iyileme ${it} yinelemede yakınsamadı.` });
+    /* son noktada bilgi matrisi (yeniden) */
+    const D = turevler(H, cur.O), W = cur.W, WD = D.map((Dk) => carp(W, Dk)); Hs = sifir(q, q); for (let a = 0; a < q; a++) for (let b = 0; b <= a; b++) Hs[a][b] = Hs[b][a] = iz(WD[a], WD[b]);
+    const Hi = ters(Hs), ev = q ? ozdeger(Hs) : [];
+    if (q && (!Hi || ev[0] / Math.max(1e-300, ev[ev.length - 1]) < 1e-11)) { if (!uyari.some((u) => u.kod === 'tanimsiz')) uyari.push({ kod: 'tanimsiz', metin: 'Model tanımlanamıyor ya da neredeyse tanımlanamıyor (bilgi matrisi tekile yakın). Standart hatalar güvenilir değil.' }); }
+    const kovT = Hi ? Hi.map((r) => r.map((v) => (2 / n) * v)) : null;
+    const F = cur.F, chi2 = n * F, O = cur.O;
+    /* parametre tablosu */
+    const Cd = O.C.map((r, i) => r[i]), adOf = (i) => H.ad[i];
+    const stdA = (i, j, v) => v * Math.sqrt(Math.max(Cd[j], 0)) / Math.sqrt(Math.max(Cd[i], 1e-300));
+    const stdS = (i, j, v) => (i === j ? (Cd[i] > 0 ? v / Cd[i] : NaN) : v / Math.sqrt(Math.max(Cd[i] * Cd[j], 1e-300)));
+    const satir = [];
+    for (const gi of H.girdi) { const v = gi.k === undefined ? gi.sabit : t[gi.k], se = gi.k !== undefined && kovT ? Math.sqrt(Math.max(kovT[gi.k][gi.k], 0)) : null, z = se ? v / se : null;
+      const tur = gi.tur === 'A' ? 'yol' : gi.i === gi.j ? 'varyans' : 'kovaryans';
+      satir.push({ tur, k: gi.tur === 'A' ? adOf(gi.j) : adOf(gi.j), h: adOf(gi.i), deger: v, se, z, p: z === null ? null : pIki(z), sabit: gi.k === undefined, etiket: gi.k !== undefined ? H.par[gi.k].etiket : '', parIx: gi.k, std: gi.tur === 'A' ? stdA(gi.i, gi.j, v) : stdS(gi.i, gi.j, v) }); }
+    /* R²: içsel değişken için 1 − (hata katkısı)/varyans */
+    const r2 = {}; for (const a of H.ic) { const i = H.ix.get(a); let art = 0; for (const gi of H.girdi) if (gi.tur === 'A' && gi.i === i && model.hata && model.hata[adOf(gi.j)]) { const lam = gi.k === undefined ? gi.sabit : t[gi.k]; art += lam * lam * (O.S[gi.j][gi.j]); } r2[a] = Cd[i] > 0 ? 1 - art / Cd[i] : NaN; }
+    /* uygunsuz çözüm (Heywood) */
+    for (const s of satir) if (s.tur === 'varyans' && !s.sabit && s.deger < 0) uyari.push({ kod: 'heywood', metin: `${s.h} için negatif varyans (${s.deger.toFixed(3)}): uygunsuz çözüm (Heywood durumu). Sonuçları yorumlamadan önce modeli gözden geçirin.` });
+    for (const a of Object.keys(r2)) if (r2[a] > 1.0000001) uyari.push({ kod: 'heywood', metin: `${a} için R² > 1: uygunsuz çözüm.` });
+    if (df < 0) uyari.push({ kod: 'df', metin: `Serbestlik derecesi negatif (${df}): model tanımlanamaz. Serbest parametre sayısını azaltın.` });
+    return { H, t, F, chi2, df, q, p, pstar, N, n, lik, yakinsadi: yak, iter: it, satir, r2, Sg: O.Sg, Sm, C: O.C, uyari, kovT, uyum: uyum(chi2, df, q, p, Sm, O.Sg, cur.W, N, n, ldS, lik, mom) };
+  }
+
+  /* ---------- uyum indeksleri (AMOS düzeni) ---------- */
+  function uyum(chi2, df, q, p, Sm, Sg, W, N, n, ldS, lik, mom) {
+    const pstar = p * (p + 1) / 2;
+    /* bağımsızlık modeli: köşegen Σ = köşegen S */
+    let ldD = 0; for (let i = 0; i < p; i++) ldD += Math.log(Sm[i][i]); const chiB = n * (ldD - ldS), dfB = pstar - p;
+    const pv = df > 0 ? 1 - pchisq(chi2, df) : null;
+    const nfi = 1 - chi2 / chiB, rfi = df > 0 ? 1 - (chi2 / df) / (chiB / dfB) : null, ifi = (chiB - chi2) / (chiB - df), tli = df > 0 ? ((chiB / dfB) - (chi2 / df)) / ((chiB / dfB) - 1) : null;
+    const cfi = 1 - Math.max(chi2 - df, 0) / Math.max(chi2 - df, chiB - dfB, 0 || 1e-300);
+    const rmsea = df > 0 ? Math.sqrt(Math.max((chi2 - df) / (df * n), 0)) : null;
+    let rLo = null, rHi = null, pclose = null; if (df > 0) { const lL = lamBul(chi2, df, 0.95), lH = lamBul(chi2, df, 0.05); rLo = Math.sqrt(lL / (n * df)); rHi = Math.sqrt(lH / (n * df)); pclose = 1 - pnchisq(chi2, df, 0.05 * 0.05 * n * df); }
+    /* RMR, SRMR (Bentler: (s−σ)/√(s_ii s_jj), köşegen dahil), GFI/AGFI/PGFI (ML) */
+    let rmr = 0, srmr = 0; for (let i = 0; i < p; i++) for (let j = 0; j <= i; j++) { const d = Sm[i][j] - Sg[i][j]; rmr += d * d; srmr += d * d / (Sm[i][i] * Sm[j][j]); } rmr = Math.sqrt(rmr / pstar); srmr = Math.sqrt(srmr / pstar);
+    const WS = carp(W, Sm), E = WS.map((r, i) => r.map((v, j) => v - (i === j ? 1 : 0))), a = iz(E, E), b = iz(WS, WS);
+    const gfi = 1 - a / b, agfi = df > 0 ? 1 - (pstar / df) * (1 - gfi) : null, pgfi = (df / pstar) * gfi;
+    /* bilgi ölçütleri: AMOS (χ² + 2q) ve olabilirlik tabanlı (lavaan) */
+    const SN = Sm.map((r) => r.map((v) => (v * n) / N)), LSN = chol(SN); const ldSN = logdetL(LSN); let trSW = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) trSW += SN[i][j] * W[j][i];
+    const LSg = chol(Sg), ldSg = LSg ? logdetL(LSg) : NaN;
+    const ll = -N / 2 * (p * Math.log(2 * Math.PI) + ldSg + trSW), ll1 = -N / 2 * (p * Math.log(2 * Math.PI) + ldSN + p);
+    const hoelter = (al) => (df > 0 && chi2 > 0 ? Math.floor(n * qchisq(1 - al, df) / chi2 + 1) : null);
+    return { chi2, df, p: pv, cmindf: df > 0 ? chi2 / df : null, chiB, dfB, nfi, rfi, ifi, tli, cfi, rmsea, rmseaLo: rLo, rmseaHi: rHi, pclose, rmr, srmr, gfi, agfi, pgfi,
+      pratio: df / dfB, pnfi: (df / dfB) * nfi, pcfi: (df / dfB) * cfi, ncp: Math.max(chi2 - df, 0), aic: chi2 + 2 * q, ecvi: (chi2 + 2 * q) / n, ll, ll1, aicLL: -2 * ll + 2 * q, bicLL: -2 * ll + q * Math.log(N), hoelter05: hoelter(0.05), hoelter01: hoelter(0.01), q, N, n, lik };
+  }
+
+  return { kestir, momentler, hazirla, pchisq, pnchisq, qchisq, pIki, ic: { chol, cholTers, ters, carp, ozdeger, lamBul } };
+})();
+
+
+/* ==========================================================================
+   Acadex SEM · Model IR (sem-model.js), Faz 1 · 18.12.2026
+   Diyagram = modelin TEK kaynağı (IR). Motor, sözdizimi ve çizim bu nesneden türetilir.
+   IR = { surum:1, dugumler:[{id, tur:'gizil'|'gozlenen'|'hata', ad, x, y, sahip?, veri?}],
+          baglar:[{id, tur:'yol'|'kov', k, h, sabit:null|sayı, etiket:''}], varyans:{id: sabit}, ayar:{olabilirlik, otoHata} }
+   - 'hata' düğümü bir sahibe bağlıdır (sahip → id). Hata → sahip yolu örtüktür ve 1'e sabittir (AMOS gibi).
+   - Gözlenen düğüm veri sütununa `veri` (değişken adı) ile bağlanır; ad ile veri aynı olmak zorunda değil.
+   - İçe yol alan değişkene otomatik hata eklenir (ayar.otoHata), yol kalkınca hata silinir.
+   - Ön denetim yalnız uyarır; veriyi ve modeli sessizce değiştirmez (düzeltme düğmeyle, tek geri al adımı).
+   ========================================================================== */
+const SM = (() => {
+  'use strict';
+  let sayac = 0;
+  const yeniId = (on) => on + Date.now().toString(36) + (++sayac).toString(36);
+  const bos = () => ({ surum: 1, dugumler: [], baglar: [], varyans: {}, ayar: { olabilirlik: 'wishart', otoHata: true } });
+  const dug = (ir, id) => ir.dugumler.find((d) => d.id === id);
+  const adla = (ir, ad) => ir.dugumler.find((d) => d.ad === ad);
+  const gelen = (ir, id) => ir.baglar.filter((b) => b.tur === 'yol' && b.h === id);
+  const giden = (ir, id) => ir.baglar.filter((b) => b.tur === 'yol' && b.k === id);
+  const hataOf = (ir, id) => ir.dugumler.find((d) => d.tur === 'hata' && d.sahip === id);
+  const icsel = (ir, id) => gelen(ir, id).length > 0;
+  /* benzersiz ad: önek + en küçük boş numara */
+  const yeniAd = (ir, on) => { for (let i = 1; ; i++) if (!adla(ir, on + i)) return on + i; };
+  const gostergeler = (ir, id) => giden(ir, id).map((b) => dug(ir, b.h)).filter((d) => d && d.tur === 'gozlenen');
+
+  /* içe yol alan değişkene hata ekle, almayanınkini kaldır */
+  function hatalariEsle(ir) {
+    if (!ir.ayar.otoHata) return;
+    for (const d of ir.dugumler.slice()) {
+      if (d.tur === 'hata') continue; const e = hataOf(ir, d.id), ic = icsel(ir, d.id);
+      if (ic && !e) { const yon = d.tur === 'gozlenen' ? hataYonu(ir, d) : { dx: 0, dy: -70 }; ir.dugumler.push({ id: yeniId('e'), tur: 'hata', ad: yeniAd(ir, d.tur === 'gizil' ? 'd' : 'e'), sahip: d.id, x: d.x + yon.dx, y: d.y + yon.dy }); }
+      if (!ic && e) sil(ir, e.id);
+    }
+  }
+  /* gösterge hatası, göstergenin gizilden uzak tarafına konur */
+  function hataYonu(ir, d) { const gb = gelen(ir, d.id).map((b) => dug(ir, b.k)).filter(Boolean)[0]; if (!gb) return { dx: 0, dy: -70 }; const vx = d.x - gb.x, vy = d.y - gb.y, L = Math.hypot(vx, vy) || 1; return Math.abs(vx) > Math.abs(vy) ? { dx: Math.sign(vx) * 92, dy: 0 } : { dx: 0, dy: Math.sign(vy || 1) * 70 }; }
+  function sil(ir, id) { const d = dug(ir, id); if (!d) return; ir.baglar = ir.baglar.filter((b) => b.k !== id && b.h !== id); ir.dugumler = ir.dugumler.filter((x) => x.id !== id); delete ir.varyans[id]; for (const e of ir.dugumler.filter((x) => x.tur === 'hata' && x.sahip === id)) sil(ir, e.id); }
+
+  function dugumEkle(ir, tur, x, y, ad, veri) { const d = { id: yeniId(tur[0]), tur, ad: ad || yeniAd(ir, tur === 'gizil' ? 'F' : 'V'), x, y }; if (veri) d.veri = veri; ir.dugumler.push(d); return d; }
+  function bagEkle(ir, tur, k, h, o = {}) {
+    if (k === h) return null; const dk = dug(ir, k), dh = dug(ir, h); if (!dk || !dh) return null;
+    if (tur === 'yol' && dh.tur === 'hata') return null; /* hataya yol çizilmez */
+    const var_ = ir.baglar.find((b) => b.tur === tur && ((b.k === k && b.h === h) || (tur === 'kov' && b.k === h && b.h === k))); if (var_) return var_;
+    if (tur === 'yol' && ir.baglar.some((b) => b.tur === 'yol' && b.k === h && b.h === k)) return null; /* karşılıklı yol: Faz 1'de özyinelemesiz modeller */
+    const b = { id: yeniId('b'), tur, k, h, sabit: o.sabit ?? null, etiket: o.etiket || '' }; ir.baglar.push(b); hatalariEsle(ir); return b;
+  }
+  /* gizile gösterge ekle (AMOS "gösterge çiz"): ilk yük 1'e sabit */
+  function gostergeEkle(ir, gid, veri, yer) {
+    const g = dug(ir, gid); if (!g || g.tur !== 'gizil') return null; const var_ = gostergeler(ir, gid), n = var_.length;
+    const p = yer || gostergeYeri(ir, g, n); const d = dugumEkle(ir, 'gozlenen', p.x, p.y, veri ? benzersiz(ir, veri) : yeniAd(ir, 'V'), veri);
+    bagEkle(ir, 'yol', gid, d.id, { sabit: n === 0 && ir.varyans[gid] === undefined ? 1 : null }); yaySira(ir, gid); return d;
+  }
+  const benzersiz = (ir, ad) => { if (!adla(ir, ad)) return ad; for (let i = 2; ; i++) if (!adla(ir, ad + '_' + i)) return ad + '_' + i; };
+  /* göstergeleri gizilin sol tarafında dikey sıraya diz (varsayılan) */
+  function gostergeYeri(ir, g, n) { const t = yonu(ir, g); return t === 'sol' ? { x: g.x - 210, y: g.y + (n - 1) * 0 } : t === 'sag' ? { x: g.x + 210, y: g.y } : t === 'ust' ? { x: g.x, y: g.y - 150 } : { x: g.x, y: g.y + 150 }; }
+  function yonu(ir, g) { return g.gYon || 'sol'; }
+  /* göstergeleri gizilin bir yanında eşit aralıkla diz, hatalarını dışa al */
+  function yaySira(ir, gid) {
+    const g = dug(ir, gid), xs = gostergeler(ir, gid); if (!g || !xs.length) return; const yon = yonu(ir, g), n = xs.length, ara = yon === 'sol' || yon === 'sag' ? 58 : 104;
+    xs.forEach((d, i) => { const o = (i - (n - 1) / 2) * ara; if (yon === 'sol') { d.x = g.x - 210; d.y = g.y + o; } else if (yon === 'sag') { d.x = g.x + 210; d.y = g.y + o; } else if (yon === 'ust') { d.x = g.x + o; d.y = g.y - 150; } else { d.x = g.x + o; d.y = g.y + 150; } const e = hataOf(ir, d.id); if (e) { const dx = yon === 'sol' ? -98 : yon === 'sag' ? 98 : 0, dy = yon === 'ust' ? -70 : yon === 'alt' ? 70 : 0; e.x = d.x + dx; e.y = d.y + dy; } });
+  }
+
+  /* ---------- IR → motor modeli ---------- */
+  /* Gözlenenler veri sütununa bağlıdır; motorda değişken adı = düğüm adı. Kovaryans içsel değişkene çizildiyse hatasına taşınır (AMOS bunu yasaklar; biz dönüştürüp söyleriz). */
+  function derle(ir) {
+    const gozlenen = [], gizil = [], yollar = [], kovlar = [], hata = {}, hataSahibi = {}, varyans = {}, not = [], adOf = (id) => dug(ir, id).ad;
+    for (const d of ir.dugumler) if (d.tur === 'gozlenen') gozlenen.push(d.ad); else gizil.push(d.ad);
+    for (const d of ir.dugumler.filter((x) => x.tur === 'hata')) { const s = dug(ir, d.sahip); if (!s) continue; hata[d.ad] = 1; hataSahibi[d.ad] = s.ad; yollar.push({ k: d.ad, h: s.ad, sabit: 1 }); }
+    for (const b of ir.baglar) if (b.tur === 'yol') yollar.push({ k: adOf(b.k), h: adOf(b.h), sabit: b.sabit, etiket: b.etiket });
+    for (const b of ir.baglar.filter((x) => x.tur === 'kov')) { let a = b.k, c = b.h; const ea = icsel(ir, a) ? hataOf(ir, a) : null, ec = icsel(ir, c) ? hataOf(ir, c) : null; if (ea) a = ea.id; if (ec) c = ec.id; if (ea || ec) not.push(`${adOf(b.k)} ↔ ${adOf(b.h)} kovaryansı içsel değişkenin hatasına taşındı.`); kovlar.push({ a: adOf(a), b: adOf(c), sabit: b.sabit, etiket: b.etiket }); }
+    for (const [id, v] of Object.entries(ir.varyans || {})) { const d = dug(ir, id); if (d && v !== null && v !== '' && v !== undefined) varyans[d.ad] = +v; }
+    const veriAdi = Object.fromEntries(ir.dugumler.filter((d) => d.tur === 'gozlenen').map((d) => [d.ad, d.veri || null]));
+    return { gozlenen, gizil, yollar, kovlar, hata, hataSahibi, varyans, veriAdi, not };
+  }
+
+  /* ---------- ön denetim ---------- */
+  /* her bulgu: {duzey:'hata'|'uyari'|'bilgi', metin, duzelt?:{ad, fn(ir)}} */
+  function denetle(ir, veri) {
+    const B = [], vs = veri ? new Map(veri.vars.map((v, i) => [v.name, i])) : new Map();
+    const yapi = ir.dugumler.filter((d) => d.tur !== 'hata');
+    if (!yapi.length) return [{ duzey: 'bilgi', metin: 'Tuval boş. Soldan bir değişkeni tuvale sürükleyin ya da araç çubuğundan gizil değişken ekleyin.' }];
+    for (const d of ir.dugumler.filter((x) => x.tur === 'gozlenen')) {
+      if (!d.veri) B.push({ duzey: 'hata', metin: `"${d.ad}" bir veri sütununa bağlı değil. Değişkeni listeden kutunun üstüne sürükleyin ya da Özellikler'den seçin.`, id: d.id });
+      else if (veri && !vs.has(d.veri)) B.push({ duzey: 'hata', metin: `"${d.ad}" için veri sütunu "${d.veri}" etkin veri setinde yok.`, id: d.id });
+      else if (veri && veri.vars[vs.get(d.veri)].type !== 'numeric') B.push({ duzey: 'hata', metin: `"${d.veri}" sayısal değil; SEM sürekli (sayısal) gösterge ister.`, id: d.id });
+    }
+    const bagli = new Map(); for (const d of ir.dugumler.filter((x) => x.tur === 'gozlenen' && x.veri)) { if (bagli.has(d.veri)) B.push({ duzey: 'hata', metin: `"${d.veri}" sütunu iki kutuya bağlı (${bagli.get(d.veri)}, ${d.ad}).`, id: d.id }); bagli.set(d.veri, d.ad); }
+    for (const g of ir.dugumler.filter((x) => x.tur === 'gizil')) {
+      const gs = giden(ir, g.id), sabitVar = ir.varyans[g.id] !== undefined || (icsel(ir, g.id) && false), yukSabit = gs.some((b) => b.sabit !== null && b.sabit !== undefined);
+      if (!gs.length && !gelen(ir, g.id).length) B.push({ duzey: 'hata', metin: `"${g.ad}" hiçbir değişkene bağlı değil.`, id: g.id });
+      else if (!yukSabit && !sabitVar && gs.length) B.push({ duzey: 'hata', metin: `"${g.ad}" ölçeklenmemiş: bir yükü 1'e sabitleyin ya da varyansını 1'e sabitleyin.`, id: g.id, duzelt: { ad: 'İlk yükü 1 yap', fn: (m) => { const b = giden(m, g.id)[0]; if (b) b.sabit = 1; } } });
+      const gg = gostergeler(ir, g.id); if (gs.length && gg.length && gg.length < 3 && !icsel(ir, g.id) && !giden(ir, g.id).some((b) => dug(ir, b.h).tur === 'gizil')) B.push({ duzey: 'uyari', metin: `"${g.ad}" yalnız ${gg.length} göstergeye sahip; tek başına tanımlanabilmesi için başka faktörlerle ilişkili olması gerekir (en az 3 gösterge önerilir).`, id: g.id });
+    }
+    /* dışsal gizil değişkenler arası kovaryans eksikse */
+    const dissal = ir.dugumler.filter((d) => d.tur === 'gizil' && !icsel(ir, d.id)), eksik = [];
+    for (let i = 0; i < dissal.length; i++) for (let j = i + 1; j < dissal.length; j++) if (!ir.baglar.some((b) => b.tur === 'kov' && ((b.k === dissal[i].id && b.h === dissal[j].id) || (b.k === dissal[j].id && b.h === dissal[i].id)))) eksik.push([dissal[i].id, dissal[j].id]);
+    if (eksik.length) B.push({ duzey: 'uyari', metin: `${eksik.length} dışsal gizil değişken çifti arasında kovaryans yok: bu faktörler ilişkisiz (dik) kabul edilir. Kuramınız böyle değilse kovaryansları ekleyin.`, duzelt: { ad: 'Kovaryansları ekle', fn: (m) => eksik.forEach(([a, b]) => bagEkle(m, 'kov', a, b)) } });
+    const dissalG = ir.dugumler.filter((d) => d.tur === 'gozlenen' && !icsel(ir, d.id) && giden(ir, d.id).length), eksikG = [];
+    for (let i = 0; i < dissalG.length; i++) for (let j = i + 1; j < dissalG.length; j++) if (!ir.baglar.some((b) => b.tur === 'kov' && ((b.k === dissalG[i].id && b.h === dissalG[j].id) || (b.k === dissalG[j].id && b.h === dissalG[i].id)))) eksikG.push([dissalG[i].id, dissalG[j].id]);
+    if (eksikG.length) B.push({ duzey: 'uyari', metin: `${eksikG.length} dışsal gözlenen değişken çifti ilişkisiz kabul ediliyor. Yol analizinde dışsal değişkenler genellikle ilişkilendirilir.`, duzelt: { ad: 'Kovaryansları ekle', fn: (m) => eksikG.forEach(([a, b]) => bagEkle(m, 'kov', a, b)) } });
+    for (const d of yapi) if (icsel(ir, d.id) && !hataOf(ir, d.id)) B.push({ duzey: 'hata', metin: `"${d.ad}" içsel ama hata terimi yok.`, id: d.id, duzelt: { ad: 'Hata ekle', fn: (m) => { m.ayar.otoHata = true; hatalariEsle(m); } } });
+    /* aynı çift arasında hem yol hem kovaryans: tanımlanamaz */
+    for (const k of ir.baglar.filter((b) => b.tur === 'kov')) { const y = ir.baglar.find((b) => b.tur === 'yol' && ((b.k === k.k && b.h === k.h) || (b.k === k.h && b.h === k.k))); if (y) B.push({ duzey: 'hata', metin: `${dug(ir, k.k).ad} ile ${dug(ir, k.h).ad} arasında hem yol hem kovaryans var; bu iki parametre birlikte tanımlanamaz.`, id: k.k, duzelt: { ad: 'Kovaryansı kaldır', fn: (m) => { m.baglar = m.baglar.filter((b) => b.id !== k.id); } } }); }
+    if (dongu(ir)) B.push({ duzey: 'hata', metin: 'Modelde döngü var (karşılıklı ya da dairesel yollar). Faz 1 yalnız özyinelemesiz (recursive) modelleri destekler.' });
+    /* serbestlik derecesi */
+    const p = ir.dugumler.filter((d) => d.tur === 'gozlenen').length; if (p && !B.some((b) => b.duzey === 'hata')) { try { const H = SEMM.hazirla(derle(ir)); const df = p * (p + 1) / 2 - H.par.length; B.push({ duzey: df < 0 ? 'hata' : 'bilgi', metin: `Örneklem momenti ${p * (p + 1) / 2}, serbest parametre ${H.par.length}: serbestlik derecesi ${df}.${df < 0 ? ' Model tanımlanamaz.' : df === 0 ? ' Model doymuş (tam uyum; uyum testi yapılamaz).' : ''}` }); } catch (e) { B.push({ duzey: 'hata', metin: e.message }); } }
+    return B;
+  }
+  function dongu(ir) { const k = new Map(); for (const b of ir.baglar) if (b.tur === 'yol') { if (!k.has(b.k)) k.set(b.k, []); k.get(b.k).push(b.h); } const dur = new Map(); const ziyaret = (u) => { dur.set(u, 1); for (const v of k.get(u) || []) { if (dur.get(v) === 1) return true; if (!dur.get(v) && ziyaret(v)) return true; } dur.set(u, 2); return false; }; return ir.dugumler.some((d) => !dur.get(d.id) && ziyaret(d.id)); }
+
+  /* ---------- lavaan sözdizimi ---------- */
+  const sayiYaz = (v) => (Number.isInteger(v) ? String(v) : String(+v.toFixed(6)));
+  const terim = (b, ad) => (b.sabit !== null && b.sabit !== undefined ? sayiYaz(b.sabit) + '*' : b.etiket ? b.etiket + '*' : '') + ad;
+  function sozdizimi(ir) {
+    const L = [], ad = (id) => { const d = dug(ir, id); return d.tur === 'gozlenen' && d.veri ? d.veri : d.ad; }, sahip = (id) => { const d = dug(ir, id); return d.tur === 'hata' ? d.sahip : id; };
+    const olcum = [], yapi = [];
+    for (const g of ir.dugumler.filter((d) => d.tur === 'gizil')) { const gs = giden(ir, g.id).filter((b) => dug(ir, b.h).tur === 'gozlenen'); if (!gs.length) continue; const ilk = gs[0], varsay = ilk.sabit === 1 && !ilk.etiket && ir.varyans[g.id] === undefined; /* lavaan ilk yükü zaten 1'e sabitler */ olcum.push(`${g.ad} =~ ${gs.map((b, i) => (varsay && i === 0 ? ad(b.h) : i === 0 && ilk.sabit === null && !ilk.etiket ? 'NA*' + ad(b.h) : terim(b, ad(b.h)))).join(' + ')}`); }
+    const hed = new Map(); for (const b of ir.baglar.filter((x) => x.tur === 'yol' && !(dug(ir, x.k).tur === 'gizil' && dug(ir, x.h).tur === 'gozlenen'))) { if (!hed.has(b.h)) hed.set(b.h, []); hed.get(b.h).push(b); }
+    for (const [h, bs] of hed) yapi.push(`${ad(h)} ~ ${bs.map((b) => terim(b, ad(b.k))).join(' + ')}`);
+    const kov = ir.baglar.filter((x) => x.tur === 'kov').map((b) => `${ad(sahip(b.k))} ~~ ${terim(b, ad(sahip(b.h)))}`);
+    const vr = Object.entries(ir.varyans || {}).filter(([id]) => dug(ir, id)).map(([id, v]) => `${ad(sahip(id))} ~~ ${sayiYaz(+v)}*${ad(sahip(id))}`);
+    if (olcum.length) L.push('# ölçme modeli', ...olcum); if (yapi.length) L.push((L.length ? '\n' : '') + '# yapısal ilişkiler', ...yapi); if (kov.length) L.push((L.length ? '\n' : '') + '# kovaryanslar', ...kov); if (vr.length) L.push((L.length ? '\n' : '') + '# sabit varyanslar', ...vr);
+    return L.join('\n');
+  }
+  /* lavaan sözdizimini IR'ye çevirir. dissalKov: lavaan varsayılanı gibi dışsal gizilleri (ve yol modelinde dışsal gözlenenleri) ilişkilendirir. */
+  function sozdizimiOku(metin, veriAdlari, o = {}) {
+    const ir = bos(); ir.ayar.otoHata = true; const veri = new Set(veriAdlari || []), satirlar = [];
+    for (let s of String(metin).replace(/\r/g, '').split(/\n|;/)) { s = s.replace(/#.*$/, '').trim(); if (s) satirlar.push(s); }
+    const gizilAd = new Set(); for (const s of satirlar) { const m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*=~/u); if (m) gizilAd.add(m[1]); }
+    const terimler = (sag) => sag.split('+').map((t) => t.trim()).filter(Boolean).map((t) => { const m = t.match(/^(?:([^*]+)\*)?\s*([\p{L}_.][\p{L}\p{N}_.]*)$/u); if (!m) throw new Error(`Anlaşılamayan terim: "${t}"`); let sabit = null, etiket = '', on = m[1] ? m[1].trim() : ''; if (on) { if (/^NA$/i.test(on)) sabit = undefined; else if (/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(on)) sabit = +on; else if (/^[\p{L}_.][\p{L}\p{N}_.]*$/u.test(on)) etiket = on; else throw new Error(`Desteklenmeyen değiştirici: "${on}*" (Faz 1: sayı, etiket ya da NA)`); } return { ad: m[2], sabit, etiket }; });
+    const al = (ad) => { let d = adla(ir, ad); if (d) return d; const tur = gizilAd.has(ad) ? 'gizil' : 'gozlenen'; if (tur === 'gozlenen' && veri.size && !veri.has(ad)) throw new Error(`"${ad}" veri setinde yok ve bir gizil değişken olarak da tanımlanmamış.`); d = dugumEkle(ir, tur, 0, 0, ad, tur === 'gozlenen' ? ad : undefined); return d; };
+    const olcum = []; let satirNo = 0;
+    for (const s of satirlar) { satirNo++; let m;
+      try {
+        if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*=~\s*(.+)$/u))) { const g = al(m[1]); const ts = terimler(m[2]); ts.forEach((t, i) => { const d = al(t.ad); const sabit = t.sabit === undefined ? null : t.sabit !== null ? t.sabit : i === 0 && !t.etiket && !ts.some((x) => x.sabit === undefined) ? 1 : null; ir.baglar.push({ id: yeniId('b'), tur: 'yol', k: g.id, h: d.id, sabit, etiket: t.etiket }); }); olcum.push(g.id); if (ts[0].sabit === undefined) o.naVar = true; }
+        else if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*~~\s*(.+)$/u))) { const a = al(m[1]); for (const t of terimler(m[2])) { const b = al(t.ad); if (a.id === b.id) { if (t.sabit !== null && t.sabit !== undefined) ir.varyans[a.id] = t.sabit; } else ir.baglar.push({ id: yeniId('b'), tur: 'kov', k: a.id, h: b.id, sabit: t.sabit ?? null, etiket: t.etiket }); } }
+        else if ((m = s.match(/^([\p{L}_.][\p{L}\p{N}_.]*)\s*~\s*(.+)$/u))) { const h = al(m[1]); for (const t of terimler(m[2])) { const k = al(t.ad); ir.baglar.push({ id: yeniId('b'), tur: 'yol', k: k.id, h: h.id, sabit: t.sabit ?? null, etiket: t.etiket }); } }
+        else if (/:=|==|<|>|\|/.test(s)) throw new Error(`Bu işleç Faz 1'de desteklenmiyor: "${s}" (tanımlı parametre ve kısıtlar Faz 3'te)`);
+        else throw new Error(`Anlaşılamayan satır: "${s}"`);
+      } catch (e) { throw new Error(`${satirNo}. satır: ${e.message}`); } }
+    /* varyansı sabitlenen gizilde ilk yükü serbest bırak (std.lv yazımı) */
+    for (const [id] of Object.entries(ir.varyans)) { const g = dug(ir, id); if (g && g.tur === 'gizil') { const b = giden(ir, id)[0]; if (b && b.sabit === 1 && !o.naVar) b.sabit = null; } }
+    hatalariEsle(ir);
+    if (o.dissalKov !== false) { const dg = ir.dugumler.filter((d) => d.tur === 'gizil' && !icsel(ir, d.id)); for (let i = 0; i < dg.length; i++) for (let j = i + 1; j < dg.length; j++) bagEkle(ir, 'kov', dg[i].id, dg[j].id); const dx = ir.dugumler.filter((d) => d.tur === 'gozlenen' && !icsel(ir, d.id) && giden(ir, d.id).length); for (let i = 0; i < dx.length; i++) for (let j = i + 1; j < dx.length; j++) bagEkle(ir, 'kov', dx[i].id, dx[j].id); }
+    yerlesim(ir); return ir;
+  }
+
+  /* ---------- otomatik yerleşim ----------
+     Yapısal değişkenler (gizil + gösterge olmayan gözlenen) en uzun yol katmanlarına; göstergeler gizilin dış yanına; hatalar en dışa. */
+  function yerlesim(ir) {
+    const gost = new Set(); for (const g of ir.dugumler.filter((d) => d.tur === 'gizil')) for (const d of gostergeler(ir, g.id)) if (!gelen(ir, d.id).some((b) => dug(ir, b.k).tur === 'gozlenen')) gost.add(d.id);
+    const yapi = ir.dugumler.filter((d) => d.tur !== 'hata' && !gost.has(d.id)), kat = new Map(yapi.map((d) => [d.id, 0]));
+    for (let t = 0; t < yapi.length; t++) for (const b of ir.baglar) if (b.tur === 'yol' && kat.has(b.k) && kat.has(b.h) && kat.get(b.h) < kat.get(b.k) + 1) kat.set(b.h, kat.get(b.k) + 1);
+    const K = Math.max(0, ...kat.values()), sut = Array.from({ length: K + 1 }, () => []); for (const d of yapi) sut[kat.get(d.id)].push(d);
+    const tekKat = K === 0, aralikX = 330;
+    sut.forEach((ds, k) => { const yuk = (d) => Math.max(1, gostergeler(ir, d.id).length); let y = 0; const top = ds.reduce((s, d) => s + (d.tur === 'gizil' ? Math.max(150, yuk(d) * 60 + 40) : 110), 0); y = -top / 2;
+      ds.forEach((d) => { const h = d.tur === 'gizil' ? Math.max(150, yuk(d) * 60 + 40) : 110; d.x = 420 + k * aralikX; d.y = y + h / 2 + 320; y += h; d.gYon = tekKat ? 'sol' : k === 0 ? 'sol' : k === K ? 'sag' : 'ust'; }); });
+    /* orta katmandaki gizillerin göstergelerini üst-alt dönüşümlü koy */
+    let sira = 0; for (const d of yapi) if (d.tur === 'gizil' && d.gYon === 'ust') { d.gYon = sira++ % 2 ? 'alt' : 'ust'; }
+    for (const d of yapi) if (d.tur === 'gizil') yaySira(ir, d.id);
+    for (const d of yapi) { const e = hataOf(ir, d.id); if (e) { e.x = d.x; e.y = d.y - (d.tur === 'gizil' ? 78 : 62); if (d.tur === 'gizil' && d.gYon === 'ust') e.y = d.y + 78; } }
+    /* tuvali pozitif alana taşı */
+    const xs = ir.dugumler.map((d) => d.x), ys = ir.dugumler.map((d) => d.y); if (xs.length) { const dx = 80 - Math.min(...xs), dy = 70 - Math.min(...ys); for (const d of ir.dugumler) { d.x += dx; d.y += dy; } }
+  }
+
+  return { bos, yeniId, yeniAd, dug, adla, gelen, giden, hataOf, icsel, gostergeler, dugumEkle, bagEkle, gostergeEkle, yaySira, sil, hatalariEsle, derle, denetle, sozdizimi, sozdizimiOku, yerlesim };
+})();
+
+
+/* ==========================================================================
+   Acadex SEM · sonuçlar (sem-cikti.js), Faz 1 · 18.12.2026
+   - eslestir(): motor satırlarını IR düğüm/bağ kimliklerine bağlar (diyagram üstü tahminler için)
+   - kartlar(): AMOS çıktı düzeni (Notes for Model, Estimates, Model Fit) Türkçe başlıklarla
+   - Uyum yorumu yol gösterir, karar vermez (belgenin ilkesi: tek ve evrensel eşik yok).
+   Bütün sayılar motorun sonucudur; burada hesaplanan tek şey doymuş/bağımsızlık satırlarıdır (tanım gereği).
+   ========================================================================== */
+const SC = (() => {
+  'use strict';
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const n3 = (v) => (v === null || v === undefined || !isFinite(v) ? '' : v.toFixed(3));
+  const n2 = (v) => (v === null || v === undefined || !isFinite(v) ? '' : v.toFixed(2));
+  const apaS = (v, d = 2) => (v === null || !isFinite(v) ? '—' : v.toFixed(d).replace(/^(-?)0\./, '$1.'));
+  const pYaz = (p) => (p === null || p === undefined ? '' : p < 0.001 ? '***' : p.toFixed(3));
+  const apaP = (p) => (p === null || p === undefined ? '' : p < 0.001 ? '<i>p</i> < .001' : `<i>p</i> = ${apaS(p, 3)}`);
+
+  /* motor sonucu → IR kimlikleri */
+  function eslestir(ir, r, model) {
+    const byAd = new Map(ir.dugumler.map((d) => [d.ad, d])), bag = new Map(), dug = new Map(), hataYol = new Map();
+    const motorAd = (id) => { const d = SM.dug(ir, id); if (SM.icsel(ir, id)) { const e = SM.hataOf(ir, id); if (e) return e.ad; } return d.ad; };
+    for (const b of ir.baglar) { const s = b.tur === 'yol' ? r.satir.find((x) => x.tur === 'yol' && x.k === SM.dug(ir, b.k).ad && x.h === SM.dug(ir, b.h).ad) : (() => { const A = motorAd(b.k), B = motorAd(b.h); return r.satir.find((x) => x.tur === 'kovaryans' && ((x.k === A && x.h === B) || (x.k === B && x.h === A))); })(); if (s) bag.set(b.id, s); }
+    for (const s of r.satir) { if (s.tur === 'varyans') { const d = byAd.get(s.h); if (d) dug.set(d.id, Object.assign(dug.get(d.id) || {}, { varyans: s.deger, varS: s })); } if (s.tur === 'yol' && model.hata[s.k]) { const e = byAd.get(s.k); if (e) hataYol.set(e.id, s.std); } }
+    for (const [ad, v] of Object.entries(r.r2)) { const d = byAd.get(ad); if (d) dug.set(d.id, Object.assign(dug.get(d.id) || {}, { r2: v })); }
+    return { bag, dug, hataYol };
+  }
+
+  /* tablo yardımcısı */
+  const tablo = (baslik, bas, satirlar, not) => satirlar.length ? `<div><div class="blk-title">${esc(baslik)}</div><table class="ot"><thead><tr>${bas.map((b, i) => `<th${i === 0 ? ' style="text-align:left"' : ''}>${b}</th>`).join('')}</tr></thead><tbody>${satirlar.join('')}</tbody></table>${not ? `<div class="fn">${not}</div>` : ''}</div>` : '';
+  const tr = (h, ...c) => `<tr><td class="rh">${h}</td>${c.map((x) => (typeof x === 'object' && x ? `<td class="${x.c || ''}">${x.v}</td>` : `<td>${x ?? ''}</td>`)).join('')}</tr>`;
+
+  /* doymuş ve bağımsızlık modelleri (AMOS'un karşılaştırma satırları) */
+  function karsilastirma(r) {
+    const u = r.uyum, p = r.p, pstar = r.pstar, Sm = r.Sm, n = u.n;
+    let rmrI = 0; for (let i = 0; i < p; i++) for (let j = 0; j < i; j++) rmrI += Sm[i][j] * Sm[i][j]; rmrI = Math.sqrt(rmrI / pstar);
+    /* bağımsızlık GFI: Σ = diag(S) */
+    const DS = Sm.map((row, i) => row.map((v) => v / Sm[i][i])); let a = 0, b = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) { const x = DS[i][j] - (i === j ? 1 : 0); a += x * (DS[j][i] - (i === j ? 1 : 0)); b += DS[i][j] * DS[j][i]; }
+    const gfiI = 1 - a / b, agfiI = 1 - (pstar / u.dfB) * (1 - gfiI), pgfiI = (u.dfB / pstar) * gfiI;
+    const rmseaI = Math.sqrt(Math.max((u.chiB - u.dfB) / (u.dfB * n), 0)), lI = SEMM.ic.lamBul(u.chiB, u.dfB, 0.95), hI = SEMM.ic.lamBul(u.chiB, u.dfB, 0.05), pcI = 1 - SEMM.pnchisq(u.chiB, u.dfB, 0.0025 * n * u.dfB);
+    return { rmrI, gfiI, agfiI, pgfiI, rmseaI, rmseaLoI: Math.sqrt(lI / (n * u.dfB)), rmseaHiI: Math.sqrt(hI / (n * u.dfB)), pcloseI: pcI, aicS: 2 * pstar, aicI: u.chiB + 2 * p, hoelterI05: Math.floor(n * SEMM.qchisq(0.95, u.dfB) / u.chiB + 1), hoelterI01: Math.floor(n * SEMM.qchisq(0.99, u.dfB) / u.chiB + 1), pI: 1 - SEMM.pchisq(u.chiB, u.dfB) };
+  }
+
+  /* uyum yorumu: yol gösterici sınıf (Hu & Bentler 1999; Browne & Cudeck 1993) */
+  const sinif = { cfi: (v) => (v >= 0.95 ? 'ok' : v >= 0.9 ? 'zayif' : 'kotu'), tli: (v) => (v >= 0.95 ? 'ok' : v >= 0.9 ? 'zayif' : 'kotu'), rmsea: (v) => (v <= 0.06 ? 'ok' : v <= 0.08 ? 'zayif' : 'kotu'), srmr: (v) => (v <= 0.08 ? 'ok' : v <= 0.1 ? 'zayif' : 'kotu'), cmindf: (v) => (v <= 3 ? 'ok' : v <= 5 ? 'zayif' : 'kotu') };
+
+  function kartlar(r, model, baglam) {
+    const u = r.uyum, K = karsilastirma(r), lb = (s) => (s.etiket ? esc(s.etiket) : ''), yolAd = (s) => `${esc(s.h)} <span style="color:var(--faint)">&larr;</span> ${esc(s.k)}`, kovAd = (s) => `${esc(s.h)} <span style="color:var(--faint)">&harr;</span> ${esc(s.k)}`;
+    const yollar = r.satir.filter((s) => s.tur === 'yol' && !model.hata[s.k]), kov = r.satir.filter((s) => s.tur === 'kovaryans'), vr = r.satir.filter((s) => s.tur === 'varyans');
+    const neg = (v) => (v < 0 ? { v: n3(v), c: 'neg' } : n3(v));
+    const out = [];
+    /* --- özet --- */
+    const kpi = (ad, v, alt, cls) => `<div class="${cls || ''}"><span>${ad}</span><b>${v}</b>${alt ? `<small>${alt}</small>` : ''}</div>`;
+    const ozet = `<div class="ozet-ust">${kpi('χ²', n3(u.chi2), `sd = ${u.df}${u.p !== null ? ', p ' + (u.p < 0.001 ? '< .001' : '= ' + u.p.toFixed(3)) : ''}`)}${u.df > 0 ? kpi('χ²/sd', n3(u.cmindf), '', sinif.cmindf(u.cmindf)) + kpi('CFI', n3(u.cfi), '', sinif.cfi(u.cfi)) + kpi('TLI', n3(u.tli), '', sinif.tli(u.tli)) + kpi('RMSEA', n3(u.rmsea), `%90 GA [${n3(u.rmseaLo)}, ${n3(u.rmseaHi)}]`, sinif.rmsea(u.rmsea)) : ''}${kpi('SRMR', n3(u.srmr), '', sinif.srmr(u.srmr))}${kpi('N', r.N, baglam.dusen ? `${baglam.dusen} vaka eksik veri yüzünden çıkarıldı` : 'tam vaka')}</div>`;
+    const uyar = r.uyari.map((w) => `<div class="note${w.kod === 'heywood' || w.kod === 'tanimsiz' ? ' bad' : ''}">${esc(w.metin)}</div>`).join('') + (model.not || []).map((m) => `<div class="note">${esc(m)}</div>`).join('');
+    const yorum = u.df > 0 ? `<div class="fn">Renkler yol göstericidir (CFI/TLI ≥ .95, RMSEA ≤ .06, SRMR ≤ .08 iyi; Hu ve Bentler, 1999). Tek bir evrensel kabul eşiği yoktur: örneklem büyüklüğü, model karmaşıklığı ve kuram birlikte değerlendirilmelidir.</div>` : `<div class="note">Model doymuş (sd = 0): veriyi birebir üretir, uyum test edilemez. Uyum indeksleri anlamlı değildir.</div>`;
+    out.push({ id: 'ozet', baslik: 'Model özeti', tag: r.lik === 'wishart' ? 'ML · AMOS uyumlu' : 'ML · lavaan uyumlu', govde: ozet + yorum + uyar + apa(r, model, baglam) });
+    /* --- notlar (Notes for Model) --- */
+    const not = tablo('Serbestlik derecesi hesabı', ['', 'Değer'], [tr('Farklı örneklem momenti sayısı', r.pstar), tr('Kestirilen farklı parametre sayısı', r.q), tr('Serbestlik derecesi', `${r.pstar} − ${r.q} = ${r.df}`)])
+      + tablo('Kestirim', ['', 'Değer'], [tr('Yöntem', 'En çok olabilirlik (ML)'), tr('Olabilirlik', r.lik === 'wishart' ? 'Wishart: S = n−1 ile, χ² = (N−1)·F (AMOS)' : 'Normal: S = N ile, χ² = N·F (lavaan)'), tr('Örneklem (N)', r.N), tr('Eksik veri', baglam.dusen ? `liste bazında silme: ${baglam.dusen} vaka çıkarıldı (FIML Faz 4'te)` : 'yok'), tr('Yineleme', `${r.iter} (${r.yakinsadi ? 'yakınsadı' : 'yakınsamadı'})`), tr('Minimum F', r.F.toFixed(6)), tr('Süre', baglam.ms + ' ms')]);
+    out.push({ id: 'notlar', baslik: 'Model notları', tag: 'Notes for Model', govde: not, kapali: true });
+    /* --- tahminler --- */
+    const pNot = '*** p < .001. K.O. = kritik oran (tahmin / standart hata). Sabit parametrelerin standart hatası yoktur.';
+    let est = tablo('Regresyon ağırlıkları', ['', 'Tahmin', 'S.H.', 'K.O.', 'p', 'Etiket'], yollar.map((s) => tr(yolAd(s), n3(s.deger), s.sabit ? '' : n3(s.se), s.sabit ? '' : n3(s.z), s.sabit ? '' : { v: pYaz(s.p), c: s.p < 0.05 ? 'sig' : '' }, lb(s))), pNot);
+    est += tablo('Standartlaştırılmış regresyon ağırlıkları', ['', 'Tahmin'], yollar.map((s) => tr(yolAd(s), neg(s.std))));
+    est += tablo('Kovaryanslar', ['', 'Tahmin', 'S.H.', 'K.O.', 'p', 'Etiket'], kov.map((s) => tr(kovAd(s), n3(s.deger), s.sabit ? '' : n3(s.se), s.sabit ? '' : n3(s.z), s.sabit ? '' : { v: pYaz(s.p), c: s.p < 0.05 ? 'sig' : '' }, lb(s))));
+    est += tablo('Korelasyonlar', ['', 'Tahmin'], kov.map((s) => tr(kovAd(s), Math.abs(s.std) > 1 ? { v: n3(s.std), c: 'neg' } : n3(s.std))), kov.some((s) => Math.abs(s.std) > 1) ? 'Mutlak değeri 1\'i aşan korelasyon uygunsuz çözüm belirtisidir.' : '');
+    est += tablo('Varyanslar', ['', 'Tahmin', 'S.H.', 'K.O.', 'p', 'Etiket'], vr.map((s) => tr(esc(s.h), neg(s.deger), s.sabit ? '' : n3(s.se), s.sabit ? '' : n3(s.z), s.sabit ? '' : { v: pYaz(s.p), c: s.p < 0.05 ? 'sig' : '' }, lb(s))));
+    est += tablo('Açıklanan varyans (R²)', ['', 'Tahmin'], Object.entries(r.r2).filter(([a]) => !model.hata[a]).map(([a, v]) => tr(esc(a), v > 1 || v < 0 ? { v: n3(v), c: 'neg' } : n3(v))));
+    out.push({ id: 'tahmin', baslik: 'Tahminler', tag: 'Estimates', govde: est });
+    /* --- model uyumu (AMOS düzeni) --- */
+    const sat = 'Doymuş model', bag = 'Bağımsızlık modeli', var_ = 'Varsayılan model';
+    let fit = tablo('CMIN', ['Model', 'NPAR', 'CMIN', 'SD', 'p', 'CMIN/SD'], [tr(var_, r.q, n3(u.chi2), u.df, u.p === null ? '' : n3(u.p), n3(u.cmindf)), tr(sat, r.pstar, '.000', 0, '', ''), tr(bag, r.p, n3(u.chiB), u.dfB, n3(K.pI), n3(u.chiB / u.dfB))]);
+    fit += tablo('RMR, GFI', ['Model', 'RMR', 'GFI', 'AGFI', 'PGFI'], [tr(var_, n3(u.rmr), n3(u.gfi), n3(u.agfi), n3(u.pgfi)), tr(sat, '.000', '1.000', '', ''), tr(bag, n3(K.rmrI), n3(K.gfiI), n3(K.agfiI), n3(K.pgfiI))], `SRMR (standartlaştırılmış RMR) = ${n3(u.srmr)}.`);
+    fit += tablo('Temel model karşılaştırmaları', ['Model', 'NFI', 'RFI', 'IFI', 'TLI', 'CFI'], [tr(var_, n3(u.nfi), n3(u.rfi), n3(u.ifi), n3(u.tli), n3(u.cfi)), tr(sat, '1.000', '', '1.000', '', '1.000'), tr(bag, '.000', '.000', '.000', '.000', '.000')]);
+    fit += tablo('Tutumluluk düzeltmeli ölçüler', ['Model', 'PRATIO', 'PNFI', 'PCFI'], [tr(var_, n3(u.pratio), n3(u.pnfi), n3(u.pcfi)), tr(sat, '.000', '.000', '.000'), tr(bag, '1.000', '.000', '.000')]);
+    fit += tablo('RMSEA', ['Model', 'RMSEA', 'LO 90', 'HI 90', 'PCLOSE'], [tr(var_, n3(u.rmsea), n3(u.rmseaLo), n3(u.rmseaHi), n3(u.pclose)), tr(bag, n3(K.rmseaI), n3(K.rmseaLoI), n3(K.rmseaHiI), n3(K.pcloseI))]);
+    fit += tablo('AIC', ['Model', 'AIC'], [tr(var_, n3(u.aic)), tr(sat, n3(K.aicS)), tr(bag, n3(K.aicI))], 'AMOS tanımı: AIC = CMIN + 2·NPAR (modelleri karşılaştırmak için; küçük olan tercih edilir).');
+    fit += tablo('ECVI', ['Model', 'ECVI'], [tr(var_, n3(u.ecvi)), tr(sat, n3(K.aicS / u.n)), tr(bag, n3(K.aicI / u.n))]);
+    fit += tablo('HOELTER', ['Model', '.05', '.01'], [tr(var_, u.hoelter05 ?? '', u.hoelter01 ?? ''), tr(bag, K.hoelterI05, K.hoelterI01)], 'Modelin p = .05 (.01) düzeyinde reddedilmeyeceği en büyük örneklem.');
+    fit += tablo('Olabilirlik tabanlı ölçütler (lavaan/Mplus tanımı)', ['', 'Değer'], [tr('Log olabilirlik (H0)', n3(u.ll)), tr('Log olabilirlik (doymuş, H1)', n3(u.ll1)), tr('AIC (−2LL + 2q)', n3(u.aicLL)), tr('BIC (−2LL + q·ln N)', n3(u.bicLL))]);
+    out.push({ id: 'uyum', baslik: 'Model uyumu', tag: 'Model Fit', govde: fit });
+    out.push({ id: 'soz', baslik: 'Model sözdizimi', tag: 'lavaan', govde: `<pre class="mono" style="font-size:.8rem;white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px">${esc(baglam.soz)}</pre><div class="fn">Aynı model lavaan'da (R) bu sözdizimiyle kurulabilir. AMOS uyumlu sonuç için <span class="mono">likelihood = "wishart"</span> seçeneği kullanılır.</div>`, kapali: true });
+    return out;
+  }
+
+  /* APA 7 paragrafı: yalnız motor çıktısından */
+  function apa(r, model, b) {
+    const u = r.uyum; if (!r.yakinsadi) return '';
+    const yuk = r.satir.filter((s) => s.tur === 'yol' && !model.hata[s.k] && model.gizil.includes(s.k) && model.gozlenen.includes(s.h)), yap = r.satir.filter((s) => s.tur === 'yol' && !model.hata[s.k] && !(model.gizil.includes(s.k) && model.gozlenen.includes(s.h)));
+    let t = `Model, ${r.N} gözlem üzerinde en çok olabilirlik yöntemiyle kestirilmiştir${b.dusen ? ` (eksik veri nedeniyle ${b.dusen} gözlem çıkarılmıştır)` : ''}. `;
+    t += u.df > 0 ? `Uyum değerleri χ²(${u.df}) = ${apaS(u.chi2)}, ${apaP(u.p)}; CFI = ${apaS(u.cfi, 3)}; TLI = ${apaS(u.tli, 3)}; RMSEA = ${apaS(u.rmsea, 3)}, %90 GA [${apaS(u.rmseaLo, 3)}, ${apaS(u.rmseaHi, 3)}]; SRMR = ${apaS(u.srmr, 3)} olarak bulunmuştur. ` : 'Model doymuştur (sd = 0); uyum test edilememiştir. ';
+    if (yuk.length) { const v = yuk.map((s) => s.std).filter(isFinite), ns = yuk.filter((s) => !s.sabit && s.p >= 0.05).length; t += `Standartlaştırılmış faktör yükleri ${apaS(Math.min(...v))} ile ${apaS(Math.max(...v))} arasında değişmektedir${ns ? `; ${ns} yük anlamlı değildir (<i>p</i> ≥ .05)` : yuk.some((s) => !s.sabit) ? ` ve serbest kestirilen yüklerin tümü anlamlıdır (${yuk.filter((s) => !s.sabit).every((s) => s.p < 0.001) ? '<i>p</i> < .001' : '<i>p</i> < .05'})` : ''}. `; }
+    if (yap.length) t += yap.slice(0, 6).map((s) => `${esc(s.k)} → ${esc(s.h)} yolu ${s.sabit ? 'sabittir' : `${s.p < 0.05 ? 'anlamlıdır' : 'anlamlı değildir'} (β = ${apaS(s.std)}, <i>B</i> = ${apaS(s.deger)}, <i>SH</i> = ${apaS(s.se)}, ${apaP(s.p)})`}`).join('; ') + '. ';
+    const r2 = Object.entries(r.r2).filter(([a]) => !model.hata[a] && model.gizil.includes(a)); if (r2.length) t += r2.map(([a, v]) => `${esc(a)} için açıklanan varyans <i>R</i>² = ${apaS(v)}`).join('; ') + '.';
+    return `<div class="apa"><span class="lbl">APA 7 · rapor taslağı</span>${t}</div>`;
+  }
+  /* kart → sekmeyle ayrılmış metin (kopyala) */
+  function metne(html) { const d = document.createElement('div'); d.innerHTML = html; return [...d.querySelectorAll('table')].map((t) => { const bas = t.previousElementSibling ? t.previousElementSibling.textContent + '\n' : ''; return bas + [...t.rows].map((r) => [...r.cells].map((c) => c.textContent.trim()).join('\t')).join('\n'); }).join('\n\n') || d.textContent; }
+  return { eslestir, kartlar, karsilastirma, metne, pYaz };
+})();
+
+/* ==========================================================================
+   Acadex SEM · diyagram tuvali (sem-tuval.js), Faz 1 · 18.12.2026
+   SVG; model IR'den her değişiklikte yeniden çizilir (yüzlerce öğeye kadar hızlı).
+   Araçlar: sec (V) · gizil (L) · gozlenen (R) · gosterge (I) · yol (A) · kov (C) · sil (X)
+   Boş alanı sürüklemek tuvali kaydırır, Shift+sürükle kutu seçimi; tekerlek yakınlaştırır.
+   Gizil değişken sürüklenince göstergeleri ve hataları birlikte taşınır (Alt basılıysa yalnız kendisi).
+   Değişken listesinden sürükleme: boş alana → gözlenen kutu; gizile → gösterge; kutuya → veri bağlama.
+   ========================================================================== */
+const TV = (() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  let svg = null, kok = null, tas = null;
+  const metinG = (s) => Math.max(1, String(s).length) * 7.4;
+  /* düğüm boyutu */
+  const boy = (d) => d.tur === 'gizil' ? { rx: Math.max(46, metinG(d.ad) / 2 + 20), ry: 28 } : d.tur === 'gozlenen' ? { w: Math.max(74, metinG(d.ad) + 24), h: 36 } : { r: 15 };
+  /* (x,y) yönünde sınır noktası */
+  function sinir(d, tx, ty) { const vx = tx - d.x, vy = ty - d.y, L = Math.hypot(vx, vy) || 1, b = boy(d); let t;
+    if (d.tur === 'gizil') t = 1 / Math.sqrt((vx / b.rx) ** 2 + (vy / b.ry) ** 2); else if (d.tur === 'gozlenen') t = Math.min(b.w / 2 / Math.abs(vx || 1e-9), b.h / 2 / Math.abs(vy || 1e-9)); else t = b.r / L;
+    return { x: d.x + vx * t, y: d.y + vy * t }; }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f2 = (v) => (v === null || v === undefined || !isFinite(v) ? '' : Math.abs(v) >= 100 ? v.toFixed(1) : v.toFixed(2)).replace(/^(-?)0\./, '$1.');
+
+  function kur(el) {
+    el.innerHTML = `<svg xmlns="${NS}" id="tsvg"><defs>
+      <marker id="ok" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="context-stroke"/></marker>
+      <marker id="okS" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--acc)"/></marker>
+    </defs><g id="tkok"></g></svg>`;
+    svg = el.querySelector('svg'); kok = svg.querySelector('#tkok'); olaylar(el); ciz();
+  }
+  /* ekran ↔ model koordinatı */
+  const modele = (cx, cy) => { const r = svg.getBoundingClientRect(), g = S.gor; return { x: (cx - r.left - g.x) / g.z, y: (cy - r.top - g.y) / g.z }; };
+
+  /* ---------- çizim ---------- */
+  function ciz() {
+    if (!svg) return; const ir = S.ir, g = S.gor, son = S.sonuc && !S.sonuc.bayat ? S.sonuc : null, mod = son ? S.mod : 'girdi';
+    kok.setAttribute('transform', `translate(${g.x},${g.y}) scale(${g.z})`);
+    const secD = new Set(S.coklu), secB = S.sec && S.sec.tur === 'b' ? S.sec.id : null; if (S.sec && S.sec.tur === 'd') secD.add(S.sec.id);
+    const sorunlu = new Set((S.denetim || []).filter((b) => b.duzey === 'hata' && b.id).map((b) => b.id));
+    const merkez = ir.dugumler.length ? { x: ir.dugumler.reduce((s, d) => s + d.x, 0) / ir.dugumler.length, y: ir.dugumler.reduce((s, d) => s + d.y, 0) / ir.dugumler.length } : { x: 0, y: 0 };
+    const tah = (b) => (son ? son.bag.get(b) : null);
+    let h = '';
+    /* bağlar */
+    const etiket = (x, y, t, cls) => { if (t === '' || t === null || t === undefined) return ''; const w = String(t).length * 6.6 + 8; return `<g class="et ${cls || ''}"><rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="4"/><text x="${x}" y="${y}">${esc(t)}</text></g>`; };
+    const bagEt = (b, s) => { if (mod === 'girdi') return b.sabit !== null && b.sabit !== undefined ? [String(+b.sabit), 'sabit'] : b.etiket ? [b.etiket, ''] : ['', '']; if (!s) return ['', '']; return [mod === 'std' ? f2(s.std) : f2(s.deger), 'tah']; };
+    for (const b of ir.baglar) { const k = SM.dug(ir, b.k), hh = SM.dug(ir, b.h); if (!k || !hh) continue; const sec = b.id === secB ? ' sec' : '';
+      if (b.tur === 'yol') { const p1 = sinir(k, hh.x, hh.y), p2 = sinir(hh, k.x, k.y); const [t, c] = bagEt(b, tah(b.id)); const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        h += `<g class="d-bag yol${sec}" data-b="${b.id}"><path class="vur" d="M${p1.x},${p1.y}L${p2.x},${p2.y}"/><path d="M${p1.x},${p1.y}L${p2.x},${p2.y}" marker-end="url(#${sec ? 'okS' : 'ok'})"/>${etiket(mx, my, t, c)}</g>`; }
+      else { const mx = (k.x + hh.x) / 2, my = (k.y + hh.y) / 2, dx = hh.x - k.x, dy = hh.y - k.y, L = Math.hypot(dx, dy) || 1; let nx = -dy / L, ny = dx / L; if ((mx + nx - merkez.x) * nx + (my + ny - merkez.y) * ny < 0) { nx = -nx; ny = -ny; } const bk = Math.max(34, Math.min(140, L * 0.32)), cx = mx + nx * bk, cy = my + ny * bk;
+        const p1 = sinir(k, cx, cy), p2 = sinir(hh, cx, cy), qx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x, qy = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y; const [t, c] = bagEt(b, tah(b.id));
+        h += `<g class="d-bag kov${sec}" data-b="${b.id}"><path class="vur" d="M${p1.x},${p1.y}Q${cx},${cy} ${p2.x},${p2.y}"/><path d="M${p1.x},${p1.y}Q${cx},${cy} ${p2.x},${p2.y}" marker-start="url(#${sec ? 'okS' : 'ok'})" marker-end="url(#${sec ? 'okS' : 'ok'})"/>${etiket(qx, qy, t, c)}</g>`; } }
+    /* hata → sahip yolları (örtük, 1'e sabit) */
+    for (const e of ir.dugumler.filter((d) => d.tur === 'hata')) { const s = SM.dug(ir, e.sahip); if (!s) continue; const p1 = sinir(e, s.x, s.y), p2 = sinir(s, e.x, e.y); const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, t = mod === 'std' && son ? f2(son.hataYol.get(e.id)) : mod === 'girdi' || son ? '1' : '';
+      h += `<g class="d-bag yol hy" data-h="${e.id}"><path d="M${p1.x},${p1.y}L${p2.x},${p2.y}" marker-end="url(#ok)"/>${etiket(mx, my, t, mod === 'std' ? 'tah' : 'sabit')}</g>`; }
+    /* düğümler */
+    for (const d of ir.dugumler) { const b = boy(d), cls = `d-dug ${d.tur}${secD.has(d.id) ? ' sec' : ''}${S.hedef === d.id ? ' hedef' : ''}${d.tur === 'gozlenen' && !d.veri ? ' bagsiz' : ''}${sorunlu.has(d.id) ? ' sorun' : ''}`;
+      let sek = d.tur === 'gizil' ? `<ellipse cx="${d.x}" cy="${d.y}" rx="${b.rx}" ry="${b.ry}"/>` : d.tur === 'gozlenen' ? `<rect x="${d.x - b.w / 2}" y="${d.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="3"/>` : `<circle cx="${d.x}" cy="${d.y}" r="${b.r}"/>`;
+      sek += `<text x="${d.x}" y="${d.y}">${esc(d.ad)}</text>`;
+      if (d.tur === 'gozlenen' && d.veri && d.veri !== d.ad) sek += `<text class="alt" x="${d.x}" y="${d.y + b.h / 2 + 10}">${esc(d.veri)}</text>`;
+      /* tahmin: dışsal varyans (ham) ya da R² (std), AMOS gibi sağ üstte */
+      if (son) { const a = son.dug.get(d.id); let t = ''; if (mod === 'ham' && a && a.varyans !== undefined) t = f2(a.varyans); else if (mod === 'std' && a && a.r2 !== undefined) t = f2(a.r2);
+        if (t !== '') { const ox = d.tur === 'gizil' ? b.rx * 0.78 : d.tur === 'gozlenen' ? b.w / 2 - 2 : b.r + 2, oy = d.tur === 'gizil' ? -b.ry - 6 : d.tur === 'gozlenen' ? -b.h / 2 - 6 : -b.r - 4; sek += `<text class="tah" x="${d.x + ox}" y="${d.y + oy}" style="text-anchor:end">${t}</text>`; } }
+      h += `<g class="${cls}" data-d="${d.id}">${sek}</g>`; }
+    if (tas && tas.taslak) h += `<path class="d-taslak" d="M${tas.taslak.x1},${tas.taslak.y1}L${tas.taslak.x2},${tas.taslak.y2}"/>`;
+    if (tas && tas.kutu) { const k = tas.kutu; h += `<rect class="d-kutu" x="${Math.min(k.x1, k.x2)}" y="${Math.min(k.y1, k.y2)}" width="${Math.abs(k.x2 - k.x1)}" height="${Math.abs(k.y2 - k.y1)}"/>`; }
+    kok.innerHTML = h;
+    const z = document.getElementById('zumYuzde'); if (z) z.textContent = Math.round(g.z * 100) + '%';
+  }
+
+  /* ---------- etkileşim ---------- */
+  const hedefOf = (el) => { const d = el.closest && el.closest('[data-d]'); if (d) return { tur: 'd', id: d.dataset.d }; const b = el.closest && el.closest('[data-b]'); if (b) return { tur: 'b', id: b.dataset.b }; return null; };
+  function olaylar(el) {
+    svg.addEventListener('pointerdown', (ev) => {
+      if (ev.button === 1 || (ev.button === 0 && APP.bosluk)) { ev.preventDefault(); tas = { kaydir: true, sx: ev.clientX, sy: ev.clientY, gx: S.gor.x, gy: S.gor.y }; el.classList.add('tut'); svg.setPointerCapture(ev.pointerId); return; }
+      if (ev.button !== 0) return; const t = hedefOf(ev.target), p = modele(ev.clientX, ev.clientY), a = S.arac;
+      if (a === 'sil') { if (t) APP.sil(t); return; }
+      if (a === 'gizil' || a === 'gozlenen') { if (!t) APP.islem(() => { const d = SM.dugumEkle(S.ir, a, p.x, p.y); APP.sec({ tur: 'd', id: d.id }); }, a === 'gizil' ? 'Gizil değişken eklendi' : 'Gözlenen değişken eklendi'); return; }
+      if (a === 'gosterge') { if (t && t.tur === 'd' && SM.dug(S.ir, t.id).tur === 'gizil') APP.islem(() => { SM.gostergeEkle(S.ir, t.id); APP.sec(t); }, 'Gösterge eklendi'); else if (!t) APP.islem(() => { const g = SM.dugumEkle(S.ir, 'gizil', p.x, p.y); for (let i = 0; i < 3; i++) SM.gostergeEkle(S.ir, g.id); APP.sec({ tur: 'd', id: g.id }); }, 'Üç göstergeli gizil değişken eklendi'); else APP.toast('Gösterge eklemek için bir gizil değişkene (elips) tıklayın.'); return; }
+      if (a === 'yol' || a === 'kov') { if (t && t.tur === 'd') { const d = SM.dug(S.ir, t.id); if (a === 'yol' && d.tur === 'hata') return APP.toast('Hata teriminden yol çizilmez; hata zaten sahibine bağlıdır.'); tas = { bag: a, k: t.id, taslak: { x1: d.x, y1: d.y, x2: p.x, y2: p.y } }; svg.setPointerCapture(ev.pointerId); } return; }
+      /* seç */
+      if (t && t.tur === 'd') { if (ev.shiftKey) { APP.cokluTersle(t.id); return; } if (!S.coklu.has(t.id)) APP.sec(t); const ids = S.coklu.size && S.coklu.has(t.id) ? [...S.coklu] : [t.id]; const tasinan = tasinacak(ids, ev.altKey); tas = { surukle: true, sx: p.x, sy: p.y, ilk: tasinan.map((d) => ({ d, x: d.x, y: d.y })), oynadi: false, once: JSON.stringify(S.ir) }; svg.setPointerCapture(ev.pointerId); return; }
+      if (t && t.tur === 'b') { APP.sec(t); return; }
+      if (ev.shiftKey) { tas = { kutu: { x1: p.x, y1: p.y, x2: p.x, y2: p.y } }; svg.setPointerCapture(ev.pointerId); return; }
+      APP.sec(null); tas = { kaydir: true, sx: ev.clientX, sy: ev.clientY, gx: S.gor.x, gy: S.gor.y }; el.classList.add('tut'); svg.setPointerCapture(ev.pointerId);
+    });
+    svg.addEventListener('pointermove', (ev) => { if (!tas) { const t = hedefOf(ev.target); const yeni = (S.arac === 'yol' || S.arac === 'kov' || S.arac === 'gosterge') && t && t.tur === 'd' ? t.id : null; if (yeni !== S.hedef) { S.hedef = yeni; ciz(); } return; }
+      const p = modele(ev.clientX, ev.clientY);
+      if (tas.kaydir) { S.gor.x = tas.gx + ev.clientX - tas.sx; S.gor.y = tas.gy + ev.clientY - tas.sy; ciz(); return; }
+      if (tas.surukle) { const dx = p.x - tas.sx, dy = p.y - tas.sy; if (Math.abs(dx) + Math.abs(dy) > 1) tas.oynadi = true; const izgara = ev.ctrlKey ? (v) => Math.round(v / 10) * 10 : (v) => v; for (const o of tas.ilk) { o.d.x = izgara(o.x + dx); o.d.y = izgara(o.y + dy); } ciz(); return; }
+      if (tas.taslak) { const t = hedefOf(document.elementFromPoint(ev.clientX, ev.clientY) || svg); tas.taslak.x2 = p.x; tas.taslak.y2 = p.y; S.hedef = t && t.tur === 'd' && t.id !== tas.k ? t.id : null; ciz(); return; }
+      if (tas.kutu) { tas.kutu.x2 = p.x; tas.kutu.y2 = p.y; ciz(); }
+    });
+    const bitir = (ev) => { if (!tas) return; const t = tas; tas = null; el.classList.remove('tut');
+      if (t.surukle && t.oynadi) APP.islem(() => {}, 'Taşındı', t.once);
+      if (t.taslak) { const h = S.hedef; S.hedef = null; if (h && h !== t.k) APP.islem(() => { const b = SM.bagEkle(S.ir, t.bag, t.k, h); if (!b) APP.toast(t.bag === 'yol' ? 'Bu yol eklenemez (hataya yol, karşılıklı yol ya da aynı değişken).' : 'Bu kovaryans eklenemez.'); else APP.sec({ tur: 'b', id: b.id }); }, t.bag === 'yol' ? 'Yol eklendi' : 'Kovaryans eklendi'); }
+      if (t.kutu) { const k = t.kutu, x1 = Math.min(k.x1, k.x2), x2 = Math.max(k.x1, k.x2), y1 = Math.min(k.y1, k.y2), y2 = Math.max(k.y1, k.y2); S.coklu = new Set(S.ir.dugumler.filter((d) => d.x >= x1 && d.x <= x2 && d.y >= y1 && d.y <= y2).map((d) => d.id)); S.sec = null; APP.panel(); }
+      ciz(); };
+    svg.addEventListener('pointerup', bitir); svg.addEventListener('pointercancel', bitir);
+    svg.addEventListener('dblclick', (ev) => { const t = hedefOf(ev.target); if (t && t.tur === 'd') APP.yenidenAdlandir(t.id); else if (!t) yerlestir(); });
+    svg.addEventListener('wheel', (ev) => { ev.preventDefault(); const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, z0 = S.gor.z, z1 = Math.min(3, Math.max(0.2, z0 * Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0015)))); S.gor.x = mx - (mx - S.gor.x) * z1 / z0; S.gor.y = my - (my - S.gor.y) * z1 / z0; S.gor.z = z1; ciz(); }, { passive: false });
+  }
+  /* sürüklenince birlikte gidecek düğümler: hatalar daima; gizilin göstergeleri ve onların hataları (Alt yoksa) */
+  function tasinacak(ids, yalniz) { const ir = S.ir, set = new Set(ids); for (const id of ids) { const d = SM.dug(ir, id); if (!d || d.tur === 'hata') continue; if (d.tur === 'gizil' && !yalniz) for (const x of SM.gostergeler(ir, id)) if (SM.gelen(ir, x.id).length === 1) set.add(x.id); } for (const id of [...set]) { const e = SM.hataOf(ir, id); if (e) set.add(e.id); } return [...set].map((id) => SM.dug(ir, id)).filter(Boolean); }
+  /* modeli ekrana sığdır */
+  function yerlestir() { const ds = S.ir.dugumler; if (!ds.length || !svg) { S.gor = { x: 0, y: 0, z: 1 }; return ciz(); } const xs = ds.map((d) => d.x), ys = ds.map((d) => d.y), x1 = Math.min(...xs) - 90, x2 = Math.max(...xs) + 90, y1 = Math.min(...ys) - 70, y2 = Math.max(...ys) + 70, r = svg.getBoundingClientRect(); const z = Math.min(1.6, Math.max(0.25, Math.min(r.width / (x2 - x1), (r.height - 40) / (y2 - y1)))); S.gor = { z, x: (r.width - (x2 - x1) * z) / 2 - x1 * z, y: (r.height - (y2 - y1) * z) / 2 - y1 * z + 10 }; ciz(); }
+  function zum(k) { const r = svg.getBoundingClientRect(), mx = r.width / 2, my = r.height / 2, z0 = S.gor.z, z1 = Math.min(3, Math.max(0.2, z0 * k)); S.gor.x = mx - (mx - S.gor.x) * z1 / z0; S.gor.y = my - (my - S.gor.y) * z1 / z0; S.gor.z = z1; ciz(); }
+  /* değişken listesinden bırakma */
+  function birak(cx, cy, veriAd) { if (!svg) return false; const r = svg.getBoundingClientRect(); if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return false; const el = document.elementFromPoint(cx, cy), t = el ? hedefOf(el) : null, p = modele(cx, cy);
+    APP.islem(() => { if (t && t.tur === 'd') { const d = SM.dug(S.ir, t.id); if (d.tur === 'gizil') { const x = SM.gostergeEkle(S.ir, d.id, veriAd); APP.sec({ tur: 'd', id: x.id }); return; } if (d.tur === 'gozlenen') { const eskiOto = /^V\d+$/.test(d.ad); d.veri = veriAd; if (eskiOto && !SM.adla(S.ir, veriAd)) d.ad = veriAd; APP.sec(t); return; } }
+      const d = SM.dugumEkle(S.ir, 'gozlenen', p.x, p.y, SM.adla(S.ir, veriAd) ? undefined : veriAd, veriAd); APP.sec({ tur: 'd', id: d.id }); }, 'Değişken bağlandı'); return true; }
+  /* dışa aktarma için bağımsız SVG (açık tema renkleri gömülü) */
+  function svgMetni() { const ds = S.ir.dugumler; if (!ds.length) return null; const xs = ds.map((d) => d.x), ys = ds.map((d) => d.y), x1 = Math.min(...xs) - 100, x2 = Math.max(...xs) + 100, y1 = Math.min(...ys) - 70, y2 = Math.max(...ys) + 70;
+    const cs = getComputedStyle(document.documentElement), v = (n) => cs.getPropertyValue(n).trim(); const ic = kok.innerHTML.replace(/var\(--([a-z0-9]+)\)/g, (_, n) => v('--' + n));
+    const stil = `.d-dug ellipse,.d-dug rect,.d-dug circle{fill:${v('--panel')};stroke:${v('--ink')};stroke-width:1.6}.d-dug text{fill:${v('--ink')};font:700 13px Manrope,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}.d-dug.hata text{font-size:11px}.d-dug .alt{font-size:10px;font-weight:500;fill:${v('--faint')}}.d-dug .tah{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--acc')}}.d-bag path{fill:none;stroke:${v('--ink')};stroke-width:1.4}.d-bag .vur{stroke:none}.d-bag .et rect{fill:${v('--bg')}}.d-bag .et text{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--ink')};text-anchor:middle;dominant-baseline:central}.d-bag .et.tah text{fill:${v('--acc')}}.d-bag .et.sabit text{fill:${v('--faint')}}`;
+    return `<svg xmlns="${NS}" viewBox="${x1} ${y1} ${x2 - x1} ${y2 - y1}" width="${x2 - x1}" height="${y2 - y1}"><defs><marker id="ok" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${v('--ink')}"/></marker><marker id="okS" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${v('--ink')}"/></marker><style>${stil}</style></defs><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${v('--panel')}"/>${ic.replace(/ class="d-bag([^"]*) sec"/g, ' class="d-bag$1"').replace(/ sec"/g, '"')}</svg>`; }
+  return { kur, ciz, yerlestir, zum, birak, svgMetni, boy, sinir, modele: (x, y) => modele(x, y) };
+})();
+
+/* ==========================================================================
+   Acadex SEM · uygulama kabuğu (sem-app.js), Faz 1 · 18.12.2026
+   Durum S, geri al/yinele (IR anlık görüntüsü), menüler, sol (değişkenler) / sağ (özellikler · sözdizimi · denetim) paneller,
+   veri yükleme (.sav/.csv/.xlsx — Stat'ın io.js'i ortak), Stat → SEM köprüsü (IndexedDB 'acadex-analiz'/'aktar'),
+   otomatik kayıt (IndexedDB 'acadex-sem'/'proje'), .acxsem proje dosyası, çalıştırma ve çıktı defteri.
+   Veri cihazdan çıkmaz; sunucuya hiçbir şey gönderilmez (Faz 6'ya kadar).
+   ========================================================================== */
+const SURUM = 'Acadex SEM 0.1 · Faz 1';
+const S = { ir: SM.bos(), veri: null, sec: null, coklu: new Set(), arac: 'sec', gor: { x: 0, y: 0, z: 1 }, gorunum: 'model', sagSek: 'oz', sonuc: null, mod: 'girdi', gecmis: [], ileri: [], denetim: [], hedef: null };
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+const APP = (() => {
+  'use strict';
+  /* ---------- bildirim, diyalog ---------- */
+  let tId = null;
+  function toast(m, ms = 3200) { $$('.toast').forEach((x) => x.remove()); const el = h(`<div class="toast">${m}</div>`); document.body.appendChild(el); clearTimeout(tId); tId = setTimeout(() => el.remove(), ms); }
+  function dialog(baslik, govde, tamam, onay = 'Tamam') { const s = h(`<div class="scrim"><div class="dlg"><div class="dr-h" style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center"><b>${baslik}</b><button class="icon-btn" data-x style="margin-left:auto;width:30px;height:30px">✕</button></div><div class="dr-b" style="overflow:auto;display:flex;flex-direction:column;gap:12px">${govde}<div class="err" data-err></div></div><div class="dr-f" style="padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end"><button class="btn sm" data-x>Vazgeç</button>${tamam ? `<button class="btn sm pri" data-ok>${onay}</button>` : ''}</div></div></div>`); document.body.appendChild(s); const kapa = () => s.remove(); $$('[data-x]', s).forEach((b) => (b.onclick = kapa)); s.addEventListener('mousedown', (e) => { if (e.target === s) kapa(); }); if (tamam) $('[data-ok]', s).onclick = async () => { try { const r = await tamam(s); if (typeof r === 'string') { $('[data-err]', s).textContent = r; return; } kapa(); } catch (e) { $('[data-err]', s).textContent = e.message; } }; const ilk = $('input,select,textarea', s); if (ilk) setTimeout(() => ilk.focus(), 30); s.addEventListener('keydown', (e) => { if (e.key === 'Escape') kapa(); if (e.key === 'Enter' && tamam && e.target.tagName !== 'TEXTAREA') $('[data-ok]', s).click(); }); return s; }
+
+  /* ---------- geri al / yinele ---------- */
+  function islem(fn, etiket, once) { const onceJ = once || JSON.stringify(S.ir); fn(); SM.hatalariEsle(S.ir); const sonra = JSON.stringify(S.ir); if (sonra === onceJ) { TV.ciz(); return; } S.gecmis.push(onceJ); if (S.gecmis.length > 150) S.gecmis.shift(); S.ileri = []; degisti(); }
+  function geri() { if (!S.gecmis.length) return toast('Geri alınacak adım yok.'); S.ileri.push(JSON.stringify(S.ir)); S.ir = JSON.parse(S.gecmis.pop()); S.sec = null; S.coklu.clear(); degisti(); }
+  function ileri() { if (!S.ileri.length) return toast('Yinelenecek adım yok.'); S.gecmis.push(JSON.stringify(S.ir)); S.ir = JSON.parse(S.ileri.pop()); S.sec = null; S.coklu.clear(); degisti(); }
+  /* model değişti: sonuç bayatlar, denetim yenilenir, kaydedilir */
+  function degisti() { bagliGuncelle(); if (S.sonuc) S.sonuc.bayat = true; S.mod = S.sonuc && !S.sonuc.bayat ? S.mod : 'girdi'; S.denetim = SM.denetle(S.ir, S.veri); TV.ciz(); panel(); ustCiz(); kaydetGecikmeli(); }
+
+  /* ---------- seçim ---------- */
+  function sec(t) { S.sec = t; S.coklu.clear(); TV.ciz(); panel(); }
+  function cokluTersle(id) { if (S.sec && S.sec.tur === 'd') S.coklu.add(S.sec.id); S.sec = null; if (S.coklu.has(id)) S.coklu.delete(id); else S.coklu.add(id); TV.ciz(); panel(); }
+  function sil(t) { islem(() => { const ids = t ? [t] : S.coklu.size ? [...S.coklu].map((id) => ({ tur: 'd', id })) : S.sec ? [S.sec] : []; for (const x of ids) { if (x.tur === 'd') { const d = SM.dug(S.ir, x.id); if (d && d.tur === 'hata') { toast('Hata terimi, sahibine gelen yollar kalktığında kendiliğinden silinir.'); continue; } SM.sil(S.ir, x.id); } else S.ir.baglar = S.ir.baglar.filter((b) => b.id !== x.id); } S.sec = null; S.coklu.clear(); }, 'Silindi'); }
+
+  /* ---------- araçlar ---------- */
+  const ARAC = [['sec', 'Seç ve taşı', 'V', '<path d="M5 3l13 8-6 1.5L9 19z" fill="currentColor"/>'], ['gizil', 'Gizil değişken (elips)', 'L', '<ellipse cx="12" cy="12" rx="9" ry="6" fill="none" stroke="currentColor" stroke-width="1.8"/>'], ['gozlenen', 'Gözlenen değişken (kutu)', 'R', '<rect x="4" y="7" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'], ['gosterge', 'Gösterge ekle (gizile tıklayın)', 'I', '<ellipse cx="15" cy="12" rx="6" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1.5" y="3" width="6" height="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9.75" width="6" height="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="16.5" width="6" height="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>'], ['yol', 'Tek yönlü ok: yol / yük (sürükleyin)', 'A', '<path d="M4 18L18 6" stroke="currentColor" stroke-width="1.8"/><path d="M19 5l-6 1.5 4.5 4.5z" fill="currentColor"/>'], ['kov', 'Çift yönlü ok: kovaryans (sürükleyin)', 'C', '<path d="M5 17Q12 3 19 17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 18.5l1-5 3.5 3z M20.5 18.5l-1-5-3.5 3z" fill="currentColor"/>'], ['sil', 'Sil (tıklayın)', 'X', '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/>']];
+  function aracSec(a) { S.arac = a; $$('.arac [data-a]').forEach((b) => b.classList.toggle('on', b.dataset.a === a)); const tv = $('.tuval'); if (tv) tv.classList.toggle('ekle', a !== 'sec'); ipucu(); }
+  const IPUCU = { sec: '', gizil: 'Gizil değişken eklemek için tuvale tıklayın · Esc: seçime dön', gozlenen: 'Gözlenen değişken eklemek için tuvale tıklayın; sonra listeden bir değişkeni üstüne sürükleyin', gosterge: 'Bir gizil değişkene tıklayın: gösterge ve hata terimi eklenir · boş alana tıklarsanız 3 göstergeli faktör', yol: 'Kaynaktan hedefe sürükleyin (nedensel yol ya da faktör yükü)', kov: 'İki değişken arasında sürükleyin (kovaryans / korelasyon)', sil: 'Silmek istediğiniz öğeye tıklayın' };
+  function ipucu() { const el = $('#ipucu'); if (el) { el.textContent = IPUCU[S.arac] || ''; el.classList.toggle('hidden', !IPUCU[S.arac]); } }
+
+  /* ---------- görünümler ---------- */
+  function gorunum(g) { S.gorunum = g; $$('#gsek [data-g]').forEach((b) => b.classList.toggle('on', b.dataset.g === g)); const el = $('#gor'); el.innerHTML = '';
+    if (g === 'model') { el.innerHTML = `<div class="tuval" id="tuval"></div><div class="arac">${ARAC.map(([a, t, k, i], n) => `${n === 4 ? '<div class="ayr"></div>' : ''}<button data-a="${a}" data-ipucu="${t} (${k})" class="${S.arac === a ? 'on' : ''}"><svg viewBox="0 0 24 24">${i}</svg></button>`).join('')}<div class="ayr"></div><button data-k="yerlesim" data-ipucu="Otomatik yerleşim"><svg viewBox="0 0 24 24"><path d="M4 5h6v4H4zM14 5h6v4h-6zM9 15h6v4H9z M7 9v3h10V9 M12 12v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div><div class="gosmod" id="gosmod"></div><div class="zum"><button data-z="-">−</button><span id="zumYuzde">100%</span><button data-z="+">+</button><button data-z="sig" title="Ekrana sığdır">⤢</button></div><div id="rozet"></div><div class="ipucu-k hidden" id="ipucu"></div><div class="bos-tuval hidden" id="bosTuval"></div>`;
+      TV.kur($('#tuval')); $$('.arac [data-a]').forEach((b) => (b.onclick = () => aracSec(b.dataset.a))); $('.arac [data-k="yerlesim"]').onclick = () => islem(() => SM.yerlesim(S.ir), 'Yerleşim') || setTimeout(TV.yerlestir, 0);
+      $$('.zum [data-z]').forEach((b) => (b.onclick = () => (b.dataset.z === '+' ? TV.zum(1.2) : b.dataset.z === '-' ? TV.zum(1 / 1.2) : TV.yerlestir()))); aracSec(S.arac); ustCiz(); if (S._sig) { S._sig = false; setTimeout(TV.yerlestir, 0); } }
+    else if (g === 'cikti') ciktiCiz(); else veriCiz(); }
+  /* tuval üstü: gösterim kipi, uyum rozeti, boş tuval */
+  function ustCiz() { const son = S.sonuc && !S.sonuc.bayat; const gm = $('#gosmod'); if (gm) { gm.innerHTML = [['girdi', 'Model'], ['ham', 'Standartlaştırılmamış'], ['std', 'Standartlaştırılmış']].map(([k, t]) => `<button data-m="${k}" class="${S.mod === k ? 'on' : ''}" ${k !== 'girdi' && !son ? 'disabled title="Önce modeli çalıştırın"' : ''}>${t}</button>`).join(''); $$('[data-m]', gm).forEach((b) => (b.onclick = () => { S.mod = b.dataset.m; ustCiz(); TV.ciz(); panel(); })); }
+    const rz = $('#rozet'); if (rz) { if (son && S.sonuc.r.df > 0) { const u = S.sonuc.r.uyum, c = (v, a, b) => (v >= a ? 'ok' : v >= b ? 'zayif' : 'kotu'), cr = (v, a, b) => (v <= a ? 'ok' : v <= b ? 'zayif' : 'kotu'); rz.innerHTML = `<div class="rozet" title="Çıktıyı aç"><b>Model uyumu</b>χ²(${u.df}) = ${u.chi2.toFixed(2)}, p ${u.p < 0.001 ? '< .001' : '= ' + u.p.toFixed(3)}<br>CFI <span class="${c(u.cfi, 0.95, 0.9)}">${u.cfi.toFixed(3)}</span> · TLI <span class="${c(u.tli, 0.95, 0.9)}">${u.tli.toFixed(3)}</span><br>RMSEA <span class="${cr(u.rmsea, 0.06, 0.08)}">${u.rmsea.toFixed(3)}</span> · SRMR <span class="${cr(u.srmr, 0.08, 0.1)}">${u.srmr.toFixed(3)}</span></div>`; $('.rozet', rz).onclick = () => gorunum('cikti'); } else if (S.sonuc && S.sonuc.bayat) rz.innerHTML = `<div class="rozet" title="Model değişti"><b>Sonuç eski</b>Model değişti; yeniden çalıştırın (Ctrl+Enter).</div>`; else rz.innerHTML = ''; }
+    const bt = $('#bosTuval'); if (bt) { const bos = !S.ir.dugumler.length; bt.classList.toggle('hidden', !bos); if (bos) { bt.innerHTML = `<div><h2>Modelini çiz</h2><p>${S.veri ? 'Soldaki listeden bir değişkeni tuvale sürükle, araç çubuğundan gizil değişken ekle ya da lavaan sözdizimini yapıştır.' : 'Önce bir veri dosyası aç ya da Acadex Stat\'tan veri gönder. Örnek modellerle de başlayabilirsin.'}</p><div class="wacts">${S.veri ? '' : '<button class="btn pri sm" data-w="ac">Veri dosyası aç</button>'}<button class="btn sm" data-w="hs">Örnek: Üç faktörlü DFA</button><button class="btn sm" data-w="pd">Örnek: SEM</button><button class="btn sm" data-w="soz">Sözdizimi yapıştır</button></div></div>`; $$('[data-w]', bt).forEach((b) => (b.onclick = () => (b.dataset.w === 'ac' ? veriAc() : b.dataset.w === 'soz' ? sozDiyalog() : ornek(b.dataset.w)))); } } }
+
+  /* ---------- sol panel: değişkenler ---------- */
+  function solCiz() { const el = $('#sol'), v = S.veri, bagli = new Set(S.ir.dugumler.filter((d) => d.veri).map((d) => d.veri));
+    el.innerHTML = `<div class="blk-h"><b>Değişkenler</b>${v ? `<span style="margin-left:auto">${v.vars.length}</span>` : ''}</div>${v ? `<div class="ds-ad"><b>${esc(v.ad)}</b> · ${v.cols[0] ? v.cols[0].length : 0} vaka</div><input class="ara" id="ara" placeholder="Ara…">` : '<div class="ds-ad">Veri yok.</div>'}<div class="dvl" id="dvl"></div><div class="sol-alt"><button class="btn sm" id="veriAc">Veri dosyası aç</button><button class="btn sm" id="ornekAc">Örnek veri ve model</button></div>`;
+    $('#veriAc').onclick = veriAc; $('#ornekAc').onclick = ornekDiyalog;
+    const liste = () => { const q = ($('#ara') || {}).value ? $('#ara').value.toLocaleLowerCase('tr') : ''; $('#dvl').innerHTML = v ? v.vars.map((x, i) => ({ x, i })).filter(({ x }) => !q || (x.name + ' ' + (x.label || '')).toLocaleLowerCase('tr').includes(q)).map(({ x, i }) => `<div class="dv${x.type !== 'numeric' ? ' str' : ''}" data-v="${i}" title="${esc(x.label || x.name)}${x.type !== 'numeric' ? ' (sayısal değil)' : ''}"><i>${x.type === 'numeric' ? '#' : 'A'}</i><div style="min-width:0;display:flex;flex-direction:column"><span>${esc(x.name)}</span>${x.label ? `<small>${esc(x.label)}</small>` : ''}</div>${bagli.has(x.name) ? '<span class="bag">✓</span>' : ''}</div>`).join('') : ''; $$('.dv', $('#dvl')).forEach(surukleBagla); };
+    liste(); if ($('#ara')) $('#ara').oninput = liste; }
+  /* listedeki ✓ işaretleri: hangi veri sütunu modele bağlı */
+  function bagliGuncelle() { if (!S.veri) return; const bagli = new Set(S.ir.dugumler.filter((d) => d.veri).map((d) => d.veri)); $$('#dvl .dv').forEach((el) => { const v = S.veri.vars[+el.dataset.v], b = el.querySelector('.bag'); if (bagli.has(v.name) && !b) el.appendChild(h('<span class="bag">✓</span>')); else if (!bagli.has(v.name) && b) b.remove(); }); }
+  /* değişken sürükleme (fare + dokunma) */
+  function surukleBagla(el) { const v = S.veri.vars[+el.dataset.v]; if (v.type !== 'numeric') return; el.addEventListener('pointerdown', (ev) => { if (ev.button !== 0) return; ev.preventDefault(); let g = null; const sx = ev.clientX, sy = ev.clientY;
+      const mv = (e) => { if (!g && Math.hypot(e.clientX - sx, e.clientY - sy) < 5) return; if (!g) { g = h(`<div class="drag-hayalet">${esc(v.name)}</div>`); document.body.appendChild(g); } g.style.left = e.clientX + 12 + 'px'; g.style.top = e.clientY + 8 + 'px'; };
+      const up = (e) => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); if (g) { g.remove(); if (S.gorunum !== 'model') gorunum('model'); if (!TV.birak(e.clientX, e.clientY, v.name)) {} } else { /* tıklama: seçili gözlenene bağla ya da seçili giziline gösterge ekle */ const d = S.sec && S.sec.tur === 'd' ? SM.dug(S.ir, S.sec.id) : null; if (d && d.tur === 'gizil') islem(() => { SM.gostergeEkle(S.ir, d.id, v.name); }, 'Gösterge eklendi'); else if (d && d.tur === 'gozlenen') islem(() => { d.veri = v.name; if (/^V\d+$/.test(d.ad) && !SM.adla(S.ir, v.name)) d.ad = v.name; }, 'Bağlandı'); else toast('Değişkeni tuvale sürükleyin; ya da önce bir gizil değişken seçip buna tıklayın.'); } };
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); }); }
+
+  /* ---------- sağ panel ---------- */
+  function panel() { const el = $('#sag'); if (!el) return; const ds = S.denetim || [], hata = ds.filter((b) => b.duzey === 'hata').length, uy = ds.filter((b) => b.duzey === 'uyari').length;
+    el.innerHTML = `<div class="sag-sek">${[['oz', 'Özellikler'], ['soz', 'Sözdizimi'], ['den', `Denetim${hata ? `<span class="say">${hata}</span>` : uy ? `<span class="say u">${uy}</span>` : ''}`]].map(([k, t]) => `<button data-s="${k}" class="${S.sagSek === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="sag-ic" id="sagIc"></div>`;
+    $$('[data-s]', el).forEach((b) => (b.onclick = () => { S.sagSek = b.dataset.s; panel(); })); const ic = $('#sagIc');
+    if (S.sagSek === 'soz') return sozPanel(ic); if (S.sagSek === 'den') return denPanel(ic); ozPanel(ic); }
+  const son = () => (S.sonuc && !S.sonuc.bayat ? S.sonuc : null);
+  function ozPanel(ic) { const ir = S.ir, t = S.sec, f3 = (v) => (v === null || v === undefined || !isFinite(v) ? '—' : v.toFixed(3));
+    if (S.coklu.size) { ic.innerHTML = `<div class="oz-bas">${S.coklu.size} öğe seçili</div><div class="btnrow"><button class="btn sm" id="cSil">Sil</button></div><div class="oz-acik">Shift ile tıklayarak seçime ekleyip çıkarın; birlikte sürükleyerek taşıyın.</div>`; $('#cSil').onclick = () => sil(); return; }
+    if (!t) { const n = (tr) => ir.dugumler.filter((d) => d.tur === tr).length; ic.innerHTML = `<div class="oz-bas">Model</div><div class="oz-tah"><span>Gizil</span><b>${n('gizil')}</b><span>Gözlenen</span><b>${n('gozlenen')}</b><span>Hata terimi</span><b>${n('hata')}</b><span>Yol / yük</span><b>${ir.baglar.filter((b) => b.tur === 'yol').length}</b><span>Kovaryans</span><b>${ir.baglar.filter((b) => b.tur === 'kov').length}</b></div>
+      <label class="ozf">Kestirim (olabilirlik)<select id="olb"><option value="wishart"${ir.ayar.olabilirlik !== 'normal' ? ' selected' : ''}>ML · AMOS uyumlu (N−1)</option><option value="normal"${ir.ayar.olabilirlik === 'normal' ? ' selected' : ''}>ML · lavaan uyumlu (N)</option></select></label>
+      <label class="ozf" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="otoH"${ir.ayar.otoHata ? ' checked' : ''}> İçsel değişkenlere hata terimini otomatik ekle</label>
+      <div class="oz-acik"><b>Nasıl kurulur?</b> Araç çubuğundaki <b>gösterge</b> aracıyla gizil değişkene tıklayın ya da soldan bir değişkeni gizilin üstüne sürükleyin: gösterge, hata terimi ve ilk yükün 1'e sabitlenmesi kendiliğinden yapılır. Yolları ve kovaryansları ok araçlarıyla sürükleyerek çizin.</div>
+      <div class="kisa"><span>Seç · Gizil · Gözlenen · Gösterge</span><span><kbd>V</kbd> <kbd>L</kbd> <kbd>R</kbd> <kbd>I</kbd></span><span>Yol · Kovaryans · Sil</span><span><kbd>A</kbd> <kbd>C</kbd> <kbd>X</kbd></span><span>Çalıştır</span><span><kbd>Ctrl</kbd>+<kbd>↵</kbd></span><span>Geri al · Yinele</span><span><kbd>Ctrl Z</kbd> <kbd>Ctrl Y</kbd></span><span>Kaydır · Kutu seçimi</span><span>sürükle · <kbd>Shift</kbd>+sürükle</span><span>Yeniden adlandır · Sığdır</span><span>çift tık · boşa çift tık</span></div>`;
+      $('#olb').onchange = (e) => islem(() => { S.ir.ayar.olabilirlik = e.target.value; }, 'Olabilirlik'); $('#otoH').onchange = (e) => islem(() => { S.ir.ayar.otoHata = e.target.checked; }, 'Otomatik hata'); return; }
+    if (t.tur === 'd') { const d = SM.dug(ir, t.id); if (!d) return; const a = son() ? son().dug.get(d.id) : null, turAd = { gizil: 'Gizil', gozlenen: 'Gözlenen', hata: 'Hata' }[d.tur], dissal = !SM.icsel(ir, d.id);
+      let s = `<div class="oz-bas">${esc(d.ad)} <span class="tur">${turAd}</span></div><label class="ozf">Ad<input id="ozAd" value="${esc(d.ad)}"></label>`;
+      if (d.tur === 'gozlenen') s += `<label class="ozf">Veri sütunu<select id="ozVeri"><option value="">— bağlı değil —</option>${S.veri ? S.veri.vars.filter((v) => v.type === 'numeric').map((v) => `<option value="${esc(v.name)}"${d.veri === v.name ? ' selected' : ''}>${esc(v.name)}${v.label ? ' · ' + esc(v.label) : ''}</option>`).join('') : ''}</select></label>`;
+      if (d.tur === 'gizil') { const gs = SM.giden(ir, d.id), olc = ir.varyans[d.id] !== undefined ? 'var' : 'yuk'; s += `<div class="ozf">Ölçek<div class="seg" id="ozOlc"><button data-o="yuk" class="${olc === 'yuk' ? 'on' : ''}">İlk yük = 1</button><button data-o="var" class="${olc === 'var' ? 'on' : ''}"${!dissal ? ' disabled title="İçsel gizilin varyansı sabitlenemez"' : ''}>Varyans = 1</button></div></div><div class="ozf">Göstergeler<div class="seg" id="ozYon">${['sol', 'sag', 'ust', 'alt'].map((y) => `<button data-y="${y}" class="${(d.gYon || 'sol') === y ? 'on' : ''}">${{ sol: '← Sol', sag: 'Sağ →', ust: '↑ Üst', alt: '↓ Alt' }[y]}</button>`).join('')}</div></div><div class="oz-acik">${gs.length} giden yol. Göstergeyi soldan sürükleyip bu elipsin üstüne bırakarak ekleyin.</div>`; }
+      if (dissal && d.tur !== 'gizil') s += `<label class="ozf">Varyans<div class="yan"><input id="ozVar" placeholder="serbest" value="${ir.varyans[d.id] ?? ''}"><span style="font-size:.72rem;color:var(--faint)">boş = serbest</span></div></label>`;
+      if (a) s += `<div class="oz-tah">${a.varyans !== undefined ? `<span>Varyans</span><b>${f3(a.varyans)}</b>${a.varS && !a.varS.sabit ? `<span>S.H.</span><b>${f3(a.varS.se)}</b><span>p</span><b>${SC.pYaz(a.varS.p)}</b>` : ''}` : ''}${a.r2 !== undefined ? `<span>R²</span><b>${f3(a.r2)}</b>` : ''}</div>`;
+      s += `<div class="btnrow"><button class="btn sm" id="ozSil">Sil</button>${d.tur === 'gizil' ? '<button class="btn sm" id="ozGost">Gösterge ekle</button>' : ''}</div>`; ic.innerHTML = s;
+      $('#ozAd').onchange = (e) => { const v = e.target.value.trim(); if (!v) return; if (SM.adla(ir, v) && SM.adla(ir, v) !== d) return toast('Bu ad kullanılıyor.'); islem(() => { d.ad = v; }, 'Ad'); };
+      if ($('#ozVeri')) $('#ozVeri').onchange = (e) => islem(() => { d.veri = e.target.value || undefined; if (e.target.value && /^V\d+$/.test(d.ad) && !SM.adla(ir, e.target.value)) d.ad = e.target.value; }, 'Veri bağlama');
+      if ($('#ozOlc')) $$('#ozOlc [data-o]').forEach((b) => (b.onclick = () => islem(() => { const gs = SM.giden(S.ir, d.id); if (b.dataset.o === 'var') { S.ir.varyans[d.id] = 1; gs.forEach((x) => { if (x.sabit === 1) x.sabit = null; }); } else { delete S.ir.varyans[d.id]; if (gs[0] && !gs.some((x) => x.sabit !== null && x.sabit !== undefined)) gs[0].sabit = 1; } }, 'Ölçek')));
+      if ($('#ozYon')) $$('#ozYon [data-y]').forEach((b) => (b.onclick = () => islem(() => { d.gYon = b.dataset.y; SM.yaySira(S.ir, d.id); }, 'Gösterge yönü')));
+      if ($('#ozVar')) $('#ozVar').onchange = (e) => islem(() => { const v = e.target.value.trim().replace(',', '.'); if (v === '') delete S.ir.varyans[d.id]; else if (isFinite(+v)) S.ir.varyans[d.id] = +v; }, 'Varyans');
+      $('#ozSil').onclick = () => sil({ tur: 'd', id: d.id }); if ($('#ozGost')) $('#ozGost').onclick = () => islem(() => SM.gostergeEkle(S.ir, d.id), 'Gösterge eklendi'); return; }
+    const b = ir.baglar.find((x) => x.id === t.id); if (!b) return; const k = SM.dug(ir, b.k), hh = SM.dug(ir, b.h), e = son() ? son().bag.get(b.id) : null;
+    ic.innerHTML = `<div class="oz-bas">${esc(k.ad)} ${b.tur === 'yol' ? '→' : '↔'} ${esc(hh.ad)} <span class="tur">${b.tur === 'yol' ? (k.tur === 'gizil' && hh.tur === 'gozlenen' ? 'Faktör yükü' : 'Yol') : 'Kovaryans'}</span></div>
+      <div class="ozf">Parametre<div class="seg" id="ozSab"><button data-s="serbest" class="${b.sabit === null || b.sabit === undefined ? 'on' : ''}">Serbest</button><button data-s="sabit" class="${b.sabit !== null && b.sabit !== undefined ? 'on' : ''}">Sabit</button></div></div>
+      ${b.sabit !== null && b.sabit !== undefined ? `<label class="ozf">Sabit değer<input id="ozDeger" value="${b.sabit}"></label>` : ''}
+      <label class="ozf">Etiket (aynı etiket = eşit parametre)<input id="ozEt" value="${esc(b.etiket || '')}" placeholder="ör. a"></label>
+      ${e ? `<div class="oz-tah"><span>Tahmin</span><b>${f3(e.deger)}</b>${e.sabit ? '' : `<span>S.H.</span><b>${f3(e.se)}</b><span>K.O.</span><b>${f3(e.z)}</b><span>p</span><b>${SC.pYaz(e.p)}</b>`}<span>${b.tur === 'yol' ? 'Standart (β)' : 'Korelasyon'}</span><b>${f3(e.std)}</b></div>` : ''}
+      <div class="btnrow"><button class="btn sm" id="ozSil">Sil</button>${b.tur === 'yol' ? '<button class="btn sm" id="ozTers">Yönü çevir</button>' : ''}</div>`;
+    $$('#ozSab [data-s]').forEach((x) => (x.onclick = () => islem(() => { b.sabit = x.dataset.s === 'sabit' ? (b.sabit ?? 1) : null; }, 'Parametre')));
+    if ($('#ozDeger')) $('#ozDeger').onchange = (ev) => { const v = +ev.target.value.replace(',', '.'); if (!isFinite(v)) return toast('Sayı girin.'); islem(() => { b.sabit = v; }, 'Sabit değer'); };
+    $('#ozEt').onchange = (ev) => { const v = ev.target.value.trim(); if (v && !/^[\p{L}_][\p{L}\p{N}_.]*$/u.test(v)) return toast('Etiket harfle başlamalı; harf, rakam, _ ve . içerebilir.'); islem(() => { b.etiket = v; }, 'Etiket'); };
+    $('#ozSil').onclick = () => sil({ tur: 'b', id: b.id }); if ($('#ozTers')) $('#ozTers').onclick = () => islem(() => { if (S.ir.baglar.some((x) => x.tur === 'yol' && x.k === b.h && x.h === b.k)) return; [b.k, b.h] = [b.h, b.k]; }, 'Yön'); }
+  function sozPanel(ic) { ic.innerHTML = `<div class="oz-acik">Diyagramın lavaan karşılığı. Düzenleyip <b>Sözdiziminden çiz</b>'e basarsanız model bu metinden yeniden kurulur (geri alınabilir).</div><textarea class="syn" id="synT" spellcheck="false">${esc(SM.sozdizimi(S.ir))}</textarea><div class="btnrow"><button class="btn sm pri" id="synCiz">Sözdiziminden çiz</button><button class="btn sm" id="synKop">Kopyala</button></div><div class="kisa"><span><span class="mono">F =~ x1 + x2</span></span><span>ölçme</span><span><span class="mono">y ~ a*x + z</span></span><span>yol, etiket</span><span><span class="mono">x1 ~~ x2</span></span><span>kovaryans</span><span><span class="mono">F ~~ 1*F</span></span><span>sabit varyans</span><span><span class="mono">NA*x1</span></span><span>serbest ilk yük</span></div>`;
+    $('#synCiz').onclick = () => sozUygula($('#synT').value); $('#synKop').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('#synT').value); toast('Sözdizimi kopyalandı.'); }; }
+  function sozUygula(metin) { let ir; try { ir = SM.sozdizimiOku(metin, S.veri ? S.veri.vars.map((v) => v.name) : null); } catch (e) { return toast(esc(e.message), 6000); } ir.ayar = Object.assign({}, S.ir.ayar); islem(() => { S.ir = ir; S.sec = null; }, 'Sözdiziminden çizildi'); setTimeout(TV.yerlestir, 0); toast('Model sözdiziminden çizildi. Dışsal gizil değişkenler lavaan varsayılanı gibi ilişkilendirildi.', 4200); return true; }
+  function sozDiyalog() { dialog('lavaan sözdizimi yapıştır', `<div class="help" style="font-size:.84rem;color:var(--mute)">Bir makaledeki ya da R kodundaki modeli yapıştırın. Desteklenen işleçler: <span class="mono">=~ ~ ~~</span>, sabitler (<span class="mono">1*x</span>), etiketler (<span class="mono">a*x</span>), <span class="mono">NA*x</span>. Gözlenen adlar veri setindeki sütun adlarıyla aynı olmalı.</div><textarea id="sozIn" class="syn" style="min-height:220px" placeholder="F1 =~ x1 + x2 + x3\nF2 =~ x4 + x5 + x6\nF2 ~ F1"></textarea>`, (s) => (sozUygula($('#sozIn', s).value) ? undefined : 'Sözdizimi uygulanamadı.'), 'Çiz'); }
+  function denPanel(ic) { const ds = S.denetim || []; ic.innerHTML = ds.length ? ds.map((b, i) => `<div class="dn ${b.duzey}"><span class="i">${b.duzey === 'hata' ? '!' : b.duzey === 'uyari' ? '!' : 'i'}</span><div>${esc(b.metin)}${b.duzelt ? `<div><button data-f="${i}">${esc(b.duzelt.ad)}</button></div>` : ''}</div></div>`).join('') : '<div class="oz-acik">Sorun bulunmadı.</div>';
+    $$('[data-f]', ic).forEach((x) => (x.onclick = () => { const b = ds[+x.dataset.f]; islem(() => b.duzelt.fn(S.ir), b.duzelt.ad); })); $$('.dn', ic).forEach((x, i) => { if (ds[i] && ds[i].id) { x.style.cursor = 'pointer'; x.onclick = (e) => { if (e.target.tagName === 'BUTTON') return; sec({ tur: 'd', id: ds[i].id }); }; } }); }
+
+  /* ---------- veri ---------- */
+  function veriYukle(v, ad) { v.ad = ad; v.vars.forEach((x) => { x.missing = x.missing || { values: [], range: null }; }); S.veri = v; solCiz(); degisti(); if (S.gorunum === 'veri') veriCiz(); }
+  const isMiss = (v, x) => x === null || x === undefined || (typeof x === 'number' && isNaN(x)) || (v.missing && ((v.missing.values || []).some((c) => c === x || String(c) === String(x)) || (v.missing.range && typeof x === 'number' && x >= v.missing.range[0] && x <= v.missing.range[1])));
+  function loadXLSX() { return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = () => no(new Error('Excel okuyucu yüklenemedi (internet bağlantısı gerekli).')); document.head.appendChild(s); }); }
+  async function dosyaOku(file) { const ext = file.name.split('.').pop().toLowerCase(); let ds;
+    if (ext === 'acxsem') { const j = JSON.parse(await file.text()); if (!j || !j.ir) throw new Error('Geçerli bir Acadex SEM proje dosyası değil.'); return { proje: j }; }
+    if (ext === 'sav') { const r = IO.readSav(await file.arrayBuffer()); ds = { vars: r.vars, cols: r.cols }; }
+    else if (ext === 'xlsx' || ext === 'xls') { await loadXLSX(); const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true }); ds = IO.fromMatrix(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null })); }
+    else { const { rows, delim } = IO.parseCSV(await file.text(), ext === 'tsv' ? '\t' : null); ds = IO.fromMatrix(rows, { delim }); }
+    return { veri: ds }; }
+  function veriAc() { const i = h('<input type="file" accept=".sav,.csv,.txt,.tsv,.xlsx,.xls,.acxsem">'); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const r = await dosyaOku(f); if (r.proje) projeYukle(r.proje, f.name); else { veriYukle(r.veri, f.name); toast(`${esc(f.name)} açıldı: ${r.veri.vars.length} değişken, ${r.veri.cols[0] ? r.veri.cols[0].length : 0} vaka.`); } } catch (e) { toast('Dosya okunamadı: ' + esc(e.message), 5000); } }; i.click(); }
+  function ornekVeri(k) { const o = ORNEK[k], { rows } = IO.parseCSV(o.csv.replace(/\\n/g, '\n'), ','), ds = IO.fromMatrix(rows, { delim: ',' }); ds.vars.forEach((v) => { v.label = o.etiket[v.name] || ''; v.valueLabels = (o.degerEtiket || {})[v.name] || {}; }); return ds; }
+  function ornek(k) { const o = ORNEK[k]; veriYukle(ornekVeri(k), o.ad); sozUygula(o.model); S.gecmis = []; S.ileri = []; toast(`${o.baslik} yüklendi. Çalıştırmak için ▶ (Ctrl+Enter).`, 4200); }
+  function ornekDiyalog() { const s = dialog('Örnek veri ve model', Object.entries(ORNEK).map(([k, o]) => `<button class="btn" data-o="${k}" style="justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:2px"><b>${esc(o.baslik)}</b><span style="font-weight:500;font-size:.78rem;color:var(--mute)">${esc(o.ad)}</span></button>`).join('') + '<div class="fn">Örnekler SEM eğitiminde standart, yayımlanmış verilerdir. Acadex SEM sonuçları bu verilerde lavaan ile birebir aynıdır.</div>', null); $$('[data-o]', s).forEach((b) => (b.onclick = () => { s.remove(); if (S.ir.dugumler.length && !confirmKucuk()) return; ornek(b.dataset.o); })); }
+  const confirmKucuk = () => true; /* mevcut model geri al ile geri getirilebilir; onay diyaloğu gereksiz */
+  function veriCiz() { const el = $('#gor'), v = S.veri; if (!v) { el.innerHTML = '<div class="cikti-bos"><h2>Veri yok</h2><p>Bir dosya açın ya da Acadex Stat\'tan veri gönderin.</p></div>'; return; } const n = v.cols[0] ? v.cols[0].length : 0, lim = Math.min(n, 500);
+    el.innerHTML = `<div class="vtab"><table><thead><tr><th>#</th>${v.vars.map((x) => `<th title="${esc(x.label || '')}">${esc(x.name)}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: lim }, (_, r) => `<tr><td class="rn">${r + 1}</td>${v.vars.map((x, j) => { const c = v.cols[j][r]; return isMiss(x, c) ? '<td class="mis">·</td>' : `<td>${esc(typeof c === 'number' ? +c.toFixed(6) : c)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${n > lim ? `<div class="fn" style="padding:10px">İlk ${lim} vaka gösteriliyor (toplam ${n}).</div>` : ''}</div>`; }
+
+  /* ---------- çalıştır ---------- */
+  function calistir() {
+    S.denetim = SM.denetle(S.ir, S.veri); const hata = S.denetim.filter((b) => b.duzey === 'hata');
+    if (!S.veri) { toast('Önce veri açın.'); return; }
+    if (!S.ir.dugumler.some((d) => d.tur === 'gozlenen')) { toast('Modelde gözlenen değişken yok. Önce modeli çizin.'); return; }
+    if (hata.length) { S.sagSek = 'den'; panel(); TV.ciz(); toast(`Model çalıştırılamadı: ${hata.length} sorun var (Denetim sekmesi).`, 4200); return; }
+    const model = SM.derle(S.ir), vIx = new Map(S.veri.vars.map((v, i) => [v.name, i])), cols = model.gozlenen.map((ad) => { const i = vIx.get(model.veriAdi[ad]), v = S.veri.vars[i]; return S.veri.cols[i].map((x) => (isMiss(v, x) ? null : typeof x === 'number' ? x : null)); });
+    const t0 = performance.now(); let r;
+    try { const mom = SEMM.momentler(cols); r = SEMM.kestir(model, mom, { olabilirlik: S.ir.ayar.olabilirlik }); r._dusen = mom.dusen; }
+    catch (e) { toast('Kestirim yapılamadı: ' + esc(e.message), 6000); return; }
+    const ms = Math.round(performance.now() - t0), es = SC.eslestir(S.ir, r, model);
+    S.sonuc = { r, model, bag: es.bag, dug: es.dug, hataYol: es.hataYol, bayat: false, ms, kartlar: SC.kartlar(r, model, { dusen: r._dusen, ms, soz: SM.sozdizimi(S.ir) }), zaman: new Date() };
+    S.mod = 'std'; $('#ciktiSay').textContent = '●';
+    if (S.gorunum === 'model') { ustCiz(); TV.ciz(); } else gorunum('model'); panel();
+    const w = r.uyari.filter((u) => u.kod !== 'df'); toast(w.length ? `Model kestirildi (${ms} ms) · ${w.length} uyarı: Çıktı sekmesine bakın.` : `Model kestirildi (${ms} ms). Diyagramda standartlaştırılmış tahminler gösteriliyor.`, 4000);
+  }
+  function ciktiCiz() { const el = $('#gor'), s = S.sonuc; if (!s) { el.innerHTML = '<div class="cikti-bos"><h2>Henüz çıktı yok</h2><p>Modeli çizin ve ▶ Çalıştır\'a basın.</p></div>'; return; }
+    el.innerHTML = `<div class="outwrap"><div class="outcol">${s.bayat ? '<div class="note">Bu çıktı modelin önceki hâline aittir. Model değişti; güncel sonuç için yeniden çalıştırın.</div>' : ''}${s.kartlar.map((k) => `<div class="card" id="k-${k.id}"><div class="card-h" data-ac="${k.id}"><h3>${esc(k.baslik)}</h3><span class="tag">${esc(k.tag)}</span><div class="acts"><button data-kop="${k.id}">Kopyala</button><button data-ac2="${k.id}">${k.kapali ? 'Aç' : 'Kapat'}</button></div></div><div class="card-b${k.kapali ? ' hidden' : ''}">${k.govde}</div></div>`).join('')}<div class="fn" style="text-align:center">${SURUM} · ${s.zaman.toLocaleString('tr-TR')} · ${s.ms} ms · hesap tarayıcıda yapıldı</div></div></div>`;
+    $$('[data-kop]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const k = s.kartlar.find((x) => x.id === b.dataset.kop); navigator.clipboard && navigator.clipboard.writeText(SC.metne(k.govde)); toast('Tablolar kopyalandı (Excel/Word\'e yapıştırılabilir).'); }));
+    $$('[data-ac],[data-ac2]', el).forEach((b) => (b.onclick = (e) => { if (e.target.dataset.kop) return; const id = b.dataset.ac || b.dataset.ac2, k = s.kartlar.find((x) => x.id === id); k.kapali = !k.kapali; ciktiCiz(); })); }
+
+  /* ---------- kayıt ---------- */
+  const IDB = (db, store) => new Promise((ok, no) => { if (!window.indexedDB) return no(new Error('IndexedDB yok')); const r = indexedDB.open(db, 1); r.onupgradeneeded = () => r.result.createObjectStore(store); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const idbAl = async (db, store, k) => { const d = await IDB(db, store); return new Promise((ok, no) => { const q = d.transaction(store).objectStore(store).get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
+  const idbYaz = async (db, store, k, v) => { const d = await IDB(db, store); return new Promise((ok, no) => { const tx = d.transaction(store, 'readwrite'); tx.objectStore(store).put(v, k); tx.oncomplete = ok; tx.onerror = () => no(tx.error); }); };
+  const idbSil = async (db, store, k) => { const d = await IDB(db, store); return new Promise((ok) => { const tx = d.transaction(store, 'readwrite'); tx.objectStore(store).delete(k); tx.oncomplete = ok; tx.onerror = ok; }); };
+  let kT = null; function kaydetGecikmeli() { clearTimeout(kT); kT = setTimeout(() => idbYaz('acadex-sem', 'proje', 'son', { surum: 1, ir: S.ir, veri: S.veri, gor: S.gor, t: Date.now() }).catch(() => {}), 600); }
+  function projeYukle(j, ad) { S.ir = j.ir; if (j.veri) S.veri = j.veri; S.gecmis = []; S.ileri = []; S.sonuc = null; S.sec = null; solCiz(); degisti(); S._sig = true; gorunum('model'); toast(`${esc(ad || 'Proje')} açıldı.`); }
+  function indir(ad, icerik, tur) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([icerik], { type: tur })); a.download = ad; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function projeKaydet(veriyle) { indir(((S.veri && S.veri.ad) || 'model').replace(/\.[^.]+$/, '') + '.acxsem', JSON.stringify({ surum: 1, uygulama: SURUM, ir: S.ir, veri: veriyle ? S.veri : null, t: new Date().toISOString() }), 'application/json'); toast(veriyle ? 'Proje (model + veri) indirildi.' : 'Model indirildi (veri dahil değil).'); }
+  function diyagramIndir(tur) { const s = TV.svgMetni(); if (!s) return toast('Tuval boş.'); const ad = ((S.veri && S.veri.ad) || 'model').replace(/\.[^.]+$/, '') + '-diyagram';
+    if (tur === 'svg') return indir(ad + '.svg', s, 'image/svg+xml'); const img = new Image(); img.onload = () => { const k = 2, c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; const x = c.getContext('2d'); x.scale(k, k); x.drawImage(img, 0, 0); c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = ad + '.png'; a.click(); }); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); }
+  function yeni() { islem(() => { S.ir = SM.bos(); S.sec = null; }, 'Yeni model'); S.sonuc = null; toast('Yeni model. Eskisine Ctrl+Z ile dönebilirsiniz.'); }
+  function yenidenAdlandir(id) { const d = SM.dug(S.ir, id); if (!d) return; dialog('Yeniden adlandır', `<label class="f">Ad<input type="text" id="yAd" value="${esc(d.ad)}"></label>${d.tur === 'gozlenen' && S.veri ? `<label class="f">Veri sütunu<select id="yVeri"><option value="">— bağlı değil —</option>${S.veri.vars.filter((v) => v.type === 'numeric').map((v) => `<option${d.veri === v.name ? ' selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : ''}`, (s) => { const v = $('#yAd', s).value.trim(); if (!v) return 'Ad boş olamaz.'; if (!/^[\p{L}_][\p{L}\p{N}_.]*$/u.test(v)) return 'Ad harfle başlamalı; boşluk içermemeli.'; if (SM.adla(S.ir, v) && SM.adla(S.ir, v) !== d) return 'Bu ad kullanılıyor.'; islem(() => { d.ad = v; if ($('#yVeri', s)) d.veri = $('#yVeri', s).value || undefined; }, 'Ad'); }); }
+
+  /* ---------- menüler ---------- */
+  const MENU = [['Dosya', [['Veri dosyası aç (.sav, .csv, .xlsx)', veriAc, 'Ctrl+O'], ['Örnek veri ve model…', ornekDiyalog], '-', ['Yeni model', yeni], ['Projeyi indir (model + veri)', () => projeKaydet(true), 'Ctrl+S'], ['Yalnız modeli indir', () => projeKaydet(false)], ['Proje aç (.acxsem)', veriAc], '-', ['Diyagramı indir (PNG)', () => diyagramIndir('png')], ['Diyagramı indir (SVG)', () => diyagramIndir('svg')], '-', ['Acadex Stat\'a dön', () => (location.href = '../stat/')]]],
+    ['Model', [['lavaan sözdizimi yapıştır…', sozDiyalog], ['Otomatik yerleşim', () => { islem(() => SM.yerlesim(S.ir), 'Yerleşim'); setTimeout(TV.yerlestir, 0); }], ['Ekrana sığdır', () => TV.yerlestir()], '-', ['Dışsal gizilleri ilişkilendir', () => islem(() => { const dg = S.ir.dugumler.filter((d) => d.tur === 'gizil' && !SM.icsel(S.ir, d.id)); for (let i = 0; i < dg.length; i++) for (let j = i + 1; j < dg.length; j++) SM.bagEkle(S.ir, 'kov', dg[i].id, dg[j].id); }, 'Kovaryanslar')], ['Tümünü seç', () => { S.coklu = new Set(S.ir.dugumler.map((d) => d.id)); S.sec = null; TV.ciz(); panel(); }, 'Ctrl+A'], ['Seçileni sil', () => sil(), 'Del']]],
+    ['Analiz', [['Modeli çalıştır', calistir, 'Ctrl+↵'], '-', ['Kestirim: ML · AMOS uyumlu', () => islem(() => { S.ir.ayar.olabilirlik = 'wishart'; }, 'Olabilirlik')], ['Kestirim: ML · lavaan uyumlu', () => islem(() => { S.ir.ayar.olabilirlik = 'normal'; }, 'Olabilirlik')], '-', ['Bootstrap ve aracılık (Faz 3)', null], ['Çoklu grup ve değişmezlik (Faz 4)', null], ['Değişiklik indeksleri (Faz 2)', null]]],
+    ['Görünüm', [['Model', () => gorunum('model')], ['Çıktı', () => gorunum('cikti')], ['Veri', () => gorunum('veri')], '-', ['Karanlık / açık tema', tema]]]];
+  function menuKur() { const mb = $('#menubar'); mb.innerHTML = MENU.map(([ad], i) => `<button class="mbtn" data-m="${i}">${ad}</button>`).join(''); let acik = null; const kapa = () => { $$('.menu').forEach((m) => m.remove()); $$('.mbtn').forEach((b) => b.classList.remove('open')); acik = null; };
+    $$('.mbtn', mb).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const i = +b.dataset.m; if (acik === i) return kapa(); kapa(); acik = i; b.classList.add('open'); const r = b.getBoundingClientRect(), m = h(`<div class="menu" style="left:${r.left}px">${MENU[i][1].map((x, j) => (x === '-' ? '<div class="sep"></div>' : `<button class="mi" data-j="${j}" ${x[1] ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(x[0])}${x[2] ? `<span class="k">${x[2]}</span>` : ''}</button>`)).join('')}</div>`); document.body.appendChild(m); $$('[data-j]', m).forEach((x) => (x.onclick = () => { const f = MENU[i][1][+x.dataset.j][1]; kapa(); if (f) f(); })); }));
+    document.addEventListener('click', kapa); }
+  function tema() { const d = document.documentElement, yeni = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = yeni; try { localStorage.setItem('acadexSem.tema', yeni); } catch {} TV.ciz(); }
+
+  /* ---------- klavye ---------- */
+  function klavye(e) { const yaz = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('.scrim'); const c = e.ctrlKey || e.metaKey;
+    if (c && e.key === 'Enter') { e.preventDefault(); return calistir(); } if (yaz) return;
+    if (c && (e.key === 'z' || e.key === 'Z') && !e.shiftKey) { e.preventDefault(); return geri(); } if (c && (e.key === 'y' || ((e.key === 'z' || e.key === 'Z') && e.shiftKey))) { e.preventDefault(); return ileri(); }
+    if (c && e.key === 'o') { e.preventDefault(); return veriAc(); } if (c && e.key === 's') { e.preventDefault(); return projeKaydet(true); } if (c && e.key === 'a') { e.preventDefault(); S.coklu = new Set(S.ir.dugumler.map((d) => d.id)); S.sec = null; TV.ciz(); return panel(); }
+    if (c) return; if (S.gorunum !== 'model') return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return sil(); } if (e.key === 'Escape') { aracSec('sec'); return sec(null); }
+    const k = { v: 'sec', l: 'gizil', r: 'gozlenen', i: 'gosterge', a: 'yol', c: 'kov', x: 'sil' }[e.key.toLowerCase()]; if (k) return aracSec(k);
+    if (e.key === ' ') { APP.bosluk = true; const t = $('.tuval'); if (t) t.classList.add('kaydir'); e.preventDefault(); }
+    if (/^Arrow/.test(e.key) && (S.sec || S.coklu.size)) { e.preventDefault(); const d = e.shiftKey ? 10 : 2, dx = e.key === 'ArrowLeft' ? -d : e.key === 'ArrowRight' ? d : 0, dy = e.key === 'ArrowUp' ? -d : e.key === 'ArrowDown' ? d : 0; const ids = S.coklu.size ? [...S.coklu] : S.sec.tur === 'd' ? [S.sec.id] : []; islem(() => ids.forEach((id) => { const n = SM.dug(S.ir, id); n.x += dx; n.y += dy; const er = SM.hataOf(S.ir, id); if (er && !ids.includes(er.id)) { er.x += dx; er.y += dy; } }), 'Kaydır'); } }
+
+  /* ---------- açılış ---------- */
+  async function baslat() {
+    try { const t = localStorage.getItem('acadexSem.tema'); if (t) document.documentElement.dataset.theme = t; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch {}
+    menuKur(); $$('#gsek [data-g]').forEach((b) => (b.onclick = () => gorunum(b.dataset.g))); $('#calistir').onclick = calistir; $('#geriBtn').onclick = geri; $('#ileriBtn').onclick = ileri; $('#temaBtn').onclick = tema;
+    $('#hamSol').onclick = () => document.body.classList.toggle('sol-acik'); $('#hamSag').onclick = () => document.body.classList.toggle('sag-acik');
+    document.addEventListener('keydown', klavye); document.addEventListener('keyup', (e) => { if (e.key === ' ') { APP.bosluk = false; const t = $('.tuval'); if (t) t.classList.remove('kaydir'); } });
+    /* Stat'tan gelen veri önceliklidir; yoksa son proje */
+    const q = new URLSearchParams(location.search); let stat = null;
+    if (q.get('veri') === 'stat') { try { stat = await idbAl('acadex-analiz', 'aktar', 'stat'); if (stat) await idbSil('acadex-analiz', 'aktar', 'stat'); } catch {} history.replaceState(null, '', location.pathname); }
+    let son_ = null; try { son_ = await idbAl('acadex-sem', 'proje', 'son'); } catch {}
+    if (son_ && son_.ir) { S.ir = son_.ir; S.veri = son_.veri || null; if (son_.gor) S.gor = son_.gor; }
+    if (stat && stat.vars) { S.veri = { ad: stat.ad || 'Acadex Stat verisi', vars: stat.vars, cols: stat.cols }; const adlar = new Set(stat.vars.map((v) => v.name)); const kopuk = S.ir.dugumler.filter((d) => d.veri && !adlar.has(d.veri)).length; setTimeout(() => toast(`Acadex Stat'tan veri alındı: ${stat.vars.length} değişken, ${stat.cols[0] ? stat.cols[0].length : 0} vaka.${kopuk ? ` ${kopuk} kutu bu veride olmayan sütuna bağlı.` : ''}`, 5000), 300); }
+    solCiz(); S.denetim = SM.denetle(S.ir, S.veri); gorunum('model'); panel(); if (!son_ || !son_.gor) setTimeout(TV.yerlestir, 0); }
+  return { baslat, islem, sec, cokluTersle, sil, panel, toast, yenidenAdlandir, calistir, gorunum, ornek, sozUygula, veriYukle, bosluk: false, _test: () => S };
+})();
+document.addEventListener('DOMContentLoaded', APP.baslat);
+</script>
+</body>
+</html>
