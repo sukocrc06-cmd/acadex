@@ -76,11 +76,15 @@ test('denemeler: sıralı numara, künye (zorluk + tema), ÖSYM düzeni, cevap d
   D.forEach((d) => { assert.doesNotMatch(JSON.stringify(d.veri), /"cevap"|"aciklama"|"dogruIlk"/); assert.ok(d.veri.meta.temalar.length >= 4); });
 });
 
-test('denemeler istemcide tembel: lobi yalnız künye, sorular açılınca; raf süzgeci', () => {
+test('denemeler istemcide tembel: lobi yalnız künye, sorular açılınca; üç zarf', () => {
   const c = read('ingilizce/assets/yd-cekirdek.js'), d = read('ingilizce/assets/yd-deneme.js');
   assert.match(c, /\.neq\('bolum', 'deneme'\)/); assert.match(c, /select\('id,bolum,baslik,sira,meta:veri->meta'\)\.eq\('aktif', true\)\.eq\('bolum', 'deneme'\)/);
   assert.match(c, /YD\.denemeVeri = async function \(id\)/); assert.match(d, /YD\.denemeVeri\(id\)\.then/);
-  assert.match(d, /data-yn-suz="' \+ c\[0\]/); ['orta', 'sinav', 'zor', 'yeni', 'hepsi'].forEach((k) => assert.ok(d.includes("'" + k + "'"), k));
+  /* lobi iki katlı: üç mühürlü zarf (orta · sinav · zor) → açılınca kompakt kartlar; geçiş hareket azaltmaya uyar */
+  assert.match(d, /var KATLAR = \['orta', 'sinav', 'zor'\]/); assert.match(d, /data-yn-zarf="' \+ kt/); assert.match(d, /data-yn-katlar/); assert.match(d, /YD\.denemeKat/);
+  assert.match(d, /if \(YD\.sakin\(\)\) \{ lobi\(kok, 'ac'\); return; \}/); assert.doesNotMatch(d, /denemeSuz|data-yn-suz/);
+  const css = read('ingilizce/assets/yds.css');
+  assert.match(css, /@keyframes ynYelpaze/); assert.match(css, /\[data-zorluk="orta"\]\{--zc:/); assert.match(css, /prefers-reduced-motion:reduce\)\{\.yn-zarflar \.yn-zarf/);
 });
 
 test('şema: RLS paket kapısı, anahtar sütunu seçilemez, anahtar RPC paket denetimli, yazma politikası yok, ilerleme yalnız RPC', () => {
