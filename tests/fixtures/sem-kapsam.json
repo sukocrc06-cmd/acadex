@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex SEM'in IBM SPSS Amos özelliklerine yakınlığı. Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı (sınırlı/yakında). Ek Acadex özellikleri (CR/AVE/HTMT, APA metni, Türkçe rehber) sayılmaz.",
- "guncel_faz": 4,
+ "guncel_faz": 5,
  "ozellik": [
   {
    "grup": "Çizim",
@@ -175,7 +175,11 @@
    "ad": "Veri atama (imputation)",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 0.8,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function atama"
+   }
   },
   {
    "grup": "Kestirim",
@@ -193,7 +197,11 @@
    "ad": "GLS / ULS / SLS / ADF",
    "agirlik": 2,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function kestirYontem"
+   }
   },
   {
    "grup": "Kestirim",
@@ -222,14 +230,22 @@
    "ad": "Bayesçi kestirim (MCMC)",
    "agirlik": 2,
    "faz": 5,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function bayes"
+   }
   },
   {
    "grup": "Kestirim",
    "ad": "Sıralı / sansürlü veri",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 0.5,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function polikorik"
+   }
   },
   {
    "grup": "Kestirim",
@@ -243,14 +259,22 @@
    "ad": "Belirtim araması (specification search)",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function belirtimAra"
+   }
   },
   {
    "grup": "Kestirim",
    "ad": "Özyinelemeli olmayan (geri beslemeli) modeller + kararlılık indeksi",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function kararlilik"
+   }
   },
   {
    "grup": "Çıktı",
@@ -499,7 +523,11 @@
    "ad": "Gizil büyüme modelleri",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "function buyumeDiyalog"
+   }
   },
   {
    "grup": "Dosya",
@@ -527,8 +555,12 @@
    "grup": "Dosya",
    "ad": "Faktör puanlarını veri setine kaydetme",
    "agirlik": 1,
-   "faz": 6,
-   "durum": 0
+   "faz": 5,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "gizil puanlar eklendi"
+   }
   }
  ]
 }
