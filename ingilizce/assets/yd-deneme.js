@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ACADINGO · YDS · tam deneme (assets/yd-deneme.js), 16.12.2026
-   #deneme                         mühürlü kitapçıklar, son puanlar, yarım kalan
+   ORBIS (eski Acadingo) · YDS · tam deneme (assets/yd-deneme.js), 16.12.2026 · 18.12.2026 30 deneme, üç zarf
+   #deneme                         üç mühürlü zarf (orta · sınav · zor) → açılınca kompakt kartlar, son puanlar, yarım kalan
    #deneme/<id>/sinav[/<n>]        180 dk; süre taslak.bitis'ten (yenilense de sürer, dolunca kendiliğinden biter)
                                    yanda optik form (sinav kipi), bayrak = "sonra dön", eleme ✕, klavye A–E / ← →
    #deneme/<id>/sonuc              puan sayarak (doğru × 1,25), tip dökümü, önceki denemeyle fark, form (sonuç kipi)
@@ -17,34 +17,101 @@
   function cevapSay(c) { return Object.keys(c || {}).filter(function (k) { return c[k]; }).length; }
 
   /* ---------- lobi ---------- */
-  function lobi(kok) {
-    var st = YD.durum(), ler = YD.bolum('deneme');
-    kok.innerHTML = '<section class="yd-ust-bas"><div class="wrap">' +
+  /* 18.12.2026: 30 deneme. Künye (meta) yds_icerik.veri->meta: no, zorluk (orta · sinav · zor), temalar.
+     Lobi iki katlı: önce üç mühürlü zarf (seviye), zarf açılınca o seviyenin kompakt kartları.
+     Açık zarf ACX.ls'te değil, oturumda: YD.denemeKat (sonuçtan "← denemeler" ile aynı zarfa dönülür).
+     Geçiş: mühür kırılır, kapak açılır, kartlar yelpaze gibi iner; hareket azaltmada doğrudan çizilir. */
+  var ZOR = { orta: ['Orta', 'ısınma · ~60–70 puan seviyesi'], sinav: ['Sınav ayarı', 'gerçek YDS zorluğu'], zor: ['Zor', 'sınavdan zor · 85+ hedefi'] };
+  var KATLAR = ['orta', 'sinav', 'zor'], KAT_HARF = { orta: 'O', sinav: 'S', zor: 'Z' };
+  function enIyi(k) { return k.gecmis.reduce(function (mx, g) { return Math.max(mx, g.puan); }, -1); }
+  function aralik(dz) { var n = dz.map(function (d) { return (d.meta || {}).no; }).filter(Boolean); return n.length ? Math.min.apply(null, n) + '–' + Math.max.apply(null, n) : ''; }
+
+  function lobi(kok, gecis) {
+    var st = YD.durum(), ler = YD.bolum('deneme'), kat = YD.denemeKat;
+    if (kat && KATLAR.indexOf(kat) < 0) kat = YD.denemeKat = null;
+    var coz = ler.filter(function (d) { return kayit(st, d.id).gecmis.length; }), en = -1, oneri = null;
+    ler.forEach(function (d) { var k = kayit(st, d.id); k.gecmis.forEach(function (g) { en = Math.max(en, g.puan); }); if (!oneri && !k.gecmis.length && !(k.taslak && k.taslak.bitis)) oneri = d; });
+    var ust = '<section class="yd-ust-bas"><div class="wrap">' +
       '<span class="etiket">tam deneme · sınav salonu</span><h1 class="disp">Mührü kır, <span class="yd-alt">saati başlat.</span></h1>' +
-      '<p class="giris">80 soru, 180 dakika, ÖSYM sırası. Saat sayfayı yenilesen de işler. Her doğru 1,25 puan; yanlış götürmez, o yüzden boş bırakma.</p></div></section>' +
-      '<section class="wrap yn-raf">' + (ler.length ? ler.map(function (d, i) {
-        var k = kayit(st, d.id), son = k.gecmis[k.gecmis.length - 1], en = k.gecmis.reduce(function (m, g) { return Math.max(m, g.puan); }, -1), yarim = k.taslak && k.taslak.bitis;
-        var kalan = yarim ? Math.max(0, k.taslak.bitis - Date.now()) : 0;
-        return '<article class="yn-kitap kagit" data-gir="dus" style="--r:' + (i % 2 ? .8 : -.8) + 'deg">' +
-          '<div class="yn-kapak"><span class="mono">YDS · İNGİLİZCE</span><b>' + esc(d.baslik) + '</b><span class="yn-muhur' + (k.gecmis.length || yarim ? ' kirik' : '') + '" aria-hidden="true"><i>A</i></span></div>' +
-          '<ul class="yn-bil"><li><b>80</b> soru</li><li><b>180</b> dk</li><li><b>' + k.gecmis.length + '</b> kez çözüldü</li>' + (en >= 0 ? '<li><b>' + YD.puanYaz(en) + '</b> en iyi</li>' : '') + '</ul>' +
-          (son ? '<p class="yn-son">Son: <b>' + YD.puanYaz(son.puan) + '</b> puan · ' + son.d + ' D / ' + son.y + ' Y / ' + son.b + ' B</p>' : '') +
-          '<div class="yn-d">' + (yarim ? '<a class="btn ana" href="#deneme/' + d.id + '/sinav">Devam et · ' + YD.sure(kalan / 1000) + ' kaldı</a>' : '<button type="button" class="btn ana" data-yn-basla="' + esc(d.id) + '">Mührü kır, başla</button>') +
-            (son ? '<a class="btn" href="#deneme/' + d.id + '/sonuc">Son sonuç</a>' : '') + '</div></article>';
-      }).join('') : '<div class="yd-yuk kagit">Henüz deneme yok.</div>') +
-      '<aside class="kagit yn-kural" data-gir="yukari"><span class="etiket">salon kuralları</span><ul>' +
-        '<li>Soruları istediğin sırayla çöz; takıldığına <b>bayrak</b> koy, sonra dön.</li>' +
-        '<li>Seçeneğin yanındaki <b>✕</b> ile yanlışları ele; elemek cevap sayılmaz.</li>' +
-        '<li>Okuma 20 soru: süreyi oraya sakla. Önerilen dağılım YDS\'yi tanı sayfasında.</li>' +
-        '<li>Süre dolunca kâğıt kendiliğinden toplanır.</li></ul></aside></section>';
+      '<p class="giris">80 soru, 180 dakika, ÖSYM sırası. Saat sayfayı yenilesen de işler. Her doğru 1,25 puan; yanlış götürmez, o yüzden boş bırakma.</p>' +
+      (ler.length ? '<div class="yn-ozet"><span><b>' + ler.length + '</b> deneme</span><span><b>' + coz.length + '</b> çözüldü</span>' + (en >= 0 ? '<span><b>' + YD.puanYaz(en) + '</b> en iyi puan</span>' : '') +
+        (oneri ? '<button type="button" class="btn ana" data-yn-basla="' + esc(oneri.id) + '">Sıradaki: ' + esc(oneri.baslik) + '</button>' : '') + '</div>' : '') +
+      '</div></section>';
+    kok.innerHTML = ust + (!ler.length ? '<section class="wrap"><div class="yd-yuk kagit">Henüz deneme yok.</div></section>' : kat ? katCiz(st, ler, kat, gecis) : zarfCiz(st, ler, gecis));
+    if (W.ACX && W.ACX.girisler) W.ACX.girisler(kok);   /* yeniden çizilince data-gir öğeleri görünür olsun */
+
+    YD.els('[data-yn-zarf]', kok).forEach(function (z) {
+      z.addEventListener('click', function () {
+        var k = z.getAttribute('data-yn-zarf'); if (kok.querySelector('.yn-zarflar.aciliyor')) return;
+        YD.denemeKat = k;
+        if (YD.sakin()) { lobi(kok, 'ac'); return; }
+        var mh = z.querySelector('.yn-muhur'); if (mh) mh.classList.add('kirik');
+        z.classList.add('acik'); kok.querySelector('.yn-zarflar').classList.add('aciliyor');
+        setTimeout(function () { if (location.hash.replace(/^#/, '').split('/')[0] === 'deneme') lobi(kok, 'ac'); }, 560);
+      });
+    });
+    var geri = YD.el('[data-yn-katlar]', kok);
+    if (geri) geri.addEventListener('click', function () { var eski = YD.denemeKat; YD.denemeKat = null; lobi(kok, 'don'); var z = YD.el('[data-yn-zarf="' + eski + '"]', kok); if (z) z.focus(); });
+    if (gecis === 'ac' && geri) { geri.focus({ preventScroll: true }); var r = YD.el('.yn-kat', kok); if (r && r.getBoundingClientRect().top < 70) r.scrollIntoView({ block: 'start', behavior: YD.sakin() ? 'auto' : 'smooth' }); }
+
     YD.els('[data-yn-basla]', kok).forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-yn-basla'), s = YD.durum(), k = kayit(s, id);
         k.taslak = { cevap: {}, bayrak: {}, elenen: {}, n: 1, bas: Date.now(), bitis: Date.now() + SURE }; YD.durumYaz(s);
-        var m = b.closest('.yn-kitap').querySelector('.yn-muhur'); if (m) m.classList.add('kirik');
-        setTimeout(function () { YD.git('deneme/' + id + '/sinav/1'); }, YD.sakin() ? 0 : 650);
+        var kt = b.closest('.yn-kart'), m = kt && kt.querySelector('.yn-muhur'); if (m) m.classList.add('kirik');
+        setTimeout(function () { YD.git('deneme/' + id + '/sinav/1'); }, YD.sakin() || !m ? 0 : 650);
       });
     });
+  }
+
+  /* üç mühürlü zarf: seviye adı, deneme aralığı, kaç deneme, ilerleme çubuğu */
+  function zarfCiz(st, ler, gecis) {
+    return '<section class="wrap yn-zarflar' + (gecis === 'don' ? ' donus' : '') + '" aria-label="Deneme seviyeleri">' + KATLAR.map(function (kt, i) {
+      var dz = ler.filter(function (d) { return (d.meta || {}).zorluk === kt; }); if (!dz.length) return '';
+      var cz = dz.filter(function (d) { return kayit(st, d.id).gecmis.length; }).length, yarim = dz.some(function (d) { var k = kayit(st, d.id); return k.taslak && k.taslak.bitis; });
+      var en = dz.reduce(function (mx, d) { return Math.max(mx, enIyi(kayit(st, d.id))); }, -1);
+      return '<button type="button" class="yn-zarf kagit" data-yn-zarf="' + kt + '" data-zorluk="' + kt + '"' + (gecis === 'don' ? '' : ' data-gir="dus"') + ' style="--r:' + [-1.2, .6, -.4][i] + 'deg;--k:' + i + '" aria-label="' + ZOR[kt][0] + ' seviyesi, ' + dz.length + ' deneme, ' + cz + ' çözüldü. Zarfı aç">' +
+        '<span class="yn-z-kapak" aria-hidden="true"></span>' +
+        '<span class="yn-muhur yn-z-muhur" aria-hidden="true"><i>' + KAT_HARF[kt] + '</i></span>' +
+        '<span class="yn-z-ic">' +
+          '<span class="mono yn-z-no">DENEME ' + aralik(dz) + '</span>' +
+          '<b class="yn-z-ad">' + ZOR[kt][0] + '</b>' +
+          '<span class="yn-z-acik">' + esc(ZOR[kt][1]) + '</span>' +
+          '<span class="yn-z-bil"><span><b>' + dz.length + '</b> deneme</span>' + (en >= 0 ? '<span><b>' + YD.puanYaz(en) + '</b> en iyi</span>' : '') + (yarim ? '<span class="yn-z-yarim">yarım kalan var</span>' : '') + '</span>' +
+          '<span class="yn-z-cubuk" aria-hidden="true"><i style="--w:' + (cz / dz.length * 100) + '%"></i></span>' +
+          '<span class="yn-z-say"><b>' + cz + '</b>/' + dz.length + ' çözüldü</span>' +
+          '<span class="yn-z-ac">Zarfı aç →</span>' +
+        '</span></button>';
+    }).join('') + '</section>' +
+      '<section class="wrap"><aside class="kagit yn-kural" data-gir="yukari"><span class="etiket">salon kuralları</span><ul>' +
+        '<li>Soruları istediğin sırayla çöz; takıldığına <b>bayrak</b> koy, sonra dön.</li>' +
+        '<li>Seçeneğin yanındaki <b>✕</b> ile yanlışları ele; elemek cevap sayılmaz.</li>' +
+        '<li>Okuma 20 soru: süreyi oraya sakla. Önerilen dağılım YDS\'yi tanı sayfasında.</li>' +
+        '<li>Zarflar kolaydan zora: <b>orta</b> 1–10, <b>sınav ayarı</b> 11–22, <b>zor</b> 23–30.</li>' +
+        '<li>Süre dolunca kâğıt kendiliğinden toplanır.</li></ul></aside></section>';
+  }
+
+  /* açık zarf: o seviyenin kompakt kartları (yelpaze gibi iner) */
+  function katCiz(st, ler, kat, gecis) {
+    var dz = ler.filter(function (d) { return (d.meta || {}).zorluk === kat; });
+    var cz = dz.filter(function (d) { return kayit(st, d.id).gecmis.length; }).length, n = dz.length;
+    return '<section class="wrap yn-kat' + (gecis === 'ac' ? ' yelpaze' : '') + '" data-zorluk="' + kat + '">' +
+      '<div class="yn-kat-bas"><button type="button" class="btn yn-kat-geri" data-yn-katlar>← Seviyeler</button>' +
+        '<h2 class="yn-kat-ad"><span class="yn-zor">' + ZOR[kat][0] + '</span> Deneme ' + aralik(dz) + '</h2>' +
+        '<span class="yn-kat-say"><b>' + cz + '</b>/' + n + ' çözüldü</span>' +
+        '<span class="yn-z-cubuk yn-kat-cubuk" aria-hidden="true"><i style="--w:' + (n ? cz / n * 100 : 0) + '%"></i></span></div>' +
+      '<div class="yn-raf kompakt">' + dz.map(function (d, i) {
+        var m = d.meta || {}, k = kayit(st, d.id), son = k.gecmis[k.gecmis.length - 1], enD = enIyi(k), yarim = k.taslak && k.taslak.bitis;
+        var kalan = yarim ? Math.max(0, k.taslak.bitis - Date.now()) : 0, orta = (n - 1) / 2;
+        return '<article class="yn-kart kagit" data-zorluk="' + kat + '" style="--i:' + i + ';--fr:' + ((i - orta) * 4).toFixed(1) + 'deg;--fx:' + ((i - orta) * -26).toFixed(0) + 'px">' +
+          '<div class="yn-kart-bas"><span class="mono">NO ' + String(m.no || i + 1).padStart(2, '0') + '</span><b>' + esc(d.baslik) + '</b>' +
+            '<span class="yn-muhur' + (k.gecmis.length || yarim ? ' kirik' : '') + '" aria-hidden="true"><i>A</i></span></div>' +
+          (m.temalar && m.temalar.length ? '<p class="yn-tema">' + m.temalar.map(esc).join(' · ') + '</p>' : '') +
+          '<p class="yn-kart-bil">80 soru · 180 dk' + (k.gecmis.length ? ' · <b>' + k.gecmis.length + '</b>× çözüldü' : '') + (enD >= 0 ? ' · en iyi <b>' + YD.puanYaz(enD) + '</b>' : '') + '</p>' +
+          (son ? '<p class="yn-son">Son: <b>' + YD.puanYaz(son.puan) + '</b> · ' + son.d + 'D ' + son.y + 'Y ' + son.b + 'B</p>' : '') +
+          '<div class="yn-d">' + (yarim ? '<a class="btn ana" href="#deneme/' + d.id + '/sinav">Devam · ' + YD.sure(kalan / 1000) + '</a>' : '<button type="button" class="btn ana" data-yn-basla="' + esc(d.id) + '">' + (k.gecmis.length ? 'Yeniden çöz' : 'Mührü kır, başla') + '</button>') +
+            (son ? '<a class="btn" href="#deneme/' + d.id + '/sonuc">Sonuç</a>' : '') + '</div></article>';
+      }).join('') + '</div></section>';
   }
 
   /* ---------- sınav ---------- */
@@ -178,6 +245,17 @@
   YD.sayfa.deneme = function (kok, p) {
     var id = p[0], kip = p[1];
     if (!id) return lobi(kok);
+    /* sorular ilk açılışta istenir (lobi yalnız künyeyi bilir) */
+    var d = YD.bul(id);
+    if (d && !d.veri && (kip === 'sinav' || kip === 'sonuc' || kip === 'incele')) {
+      kok.innerHTML = '<div class="yd-yuk"><span class="yd-cark" aria-hidden="true"></span>Kitapçık getiriliyor…</div>';
+      YD.denemeVeri(id).then(function (v) {
+        if (location.hash.indexOf('#deneme/' + id) !== 0) return;
+        if (!v) { kok.innerHTML = '<div class="yd-yuk kagit"><b>Kitapçık alınamadı.</b> Bağlantını kontrol et. <a class="btn" href="#deneme">Salona dön</a></div>'; return; }
+        YD.sayfa.deneme(kok, p);
+      });
+      return;
+    }
     if (kip === 'sinav') return sinav(kok, id, parseInt(p[2], 10));
     if (kip === 'sonuc') return sonuc(kok, id);
     if (kip === 'incele') return incele(kok, id, parseInt(p[2], 10));

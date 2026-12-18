@@ -52,7 +52,39 @@ test('içerik geçerli: deneme 80 soru ÖSYM düzeninde, 10 laboratuvar, 8 deste
 });
 
 test('üretilmiş SQL kaynakla eşit (node tools/yds-veri.js yeniden çalıştırılmış)', () => {
-  assert.equal(read('supabase/migrations/20261217b_yds_icerik_veri.sql'), V.sql(SATIR));
+  const G = V.grupla(SATIR);
+  assert.equal(read('supabase/migrations/20261217b_yds_icerik_veri.sql'), V.sql(G.ana));
+  Object.keys(G.gruplar).forEach((ad) => assert.equal(read('supabase/migrations/' + ad), V.sql(G.gruplar[ad], '-- YDS denemeleri ' + G.gruplar[ad].map((x) => x.veri.meta.no).join(', ') + ' (20261217b_yds_icerik_veri.sql\'den sonra)\n'), ad));
+});
+
+/* 18.12.2026: 30 deneme hedefi (partiler hâlinde). Her deneme ÖSYM düzeninde, künyeli, dengeli, birbirinden farklı. */
+test('denemeler: sıralı numara, künye (zorluk + tema), ÖSYM düzeni, cevap dengesi, denemeler arası yineleme yok', () => {
+  const D = SATIR.filter((r) => r.bolum === 'deneme');
+  assert.ok(D.length >= 5, 'en az 5 deneme: ' + D.length);
+  D.forEach((d, i) => {
+    assert.equal(d.id, 'deneme-' + (i + 1)); assert.equal(d.veri.meta.no, i + 1);
+    const z = i + 1 <= 10 ? 'orta' : i + 1 <= 22 ? 'sinav' : 'zor';
+    assert.equal(d.veri.meta.zorluk, z, d.id + ' zorluk');
+    assert.equal(d.veri.sorular.length, 80);
+    d.veri.sorular.forEach((q) => assert.equal(q.tip.replace(/-(et|te)$/, ''), V.duzenTip(q.no).replace(/-(et|te)$/, ''), d.id + ' #' + q.no));
+    const say = {}; Object.values(d.anahtar.cevap).forEach((h) => { say[h] = (say[h] || 0) + 1; });
+    ['A', 'B', 'C', 'D', 'E'].forEach((h) => assert.ok(say[h] >= 10 && say[h] <= 22, d.id + ' ' + JSON.stringify(say)));
+  });
+  /* aynı soru iki denemede çıkmaz */
+  const g = new Set(); D.forEach((d) => d.veri.sorular.forEach((q) => { if (q.tip === 'cloze' || q.tip === 'okuma') return; assert.ok(!g.has(q.govde), 'yinelenen: ' + q.govde.slice(0, 50)); g.add(q.govde); }));
+  /* deneme verisinde anahtar/açıklama yok, künye var */
+  D.forEach((d) => { assert.doesNotMatch(JSON.stringify(d.veri), /"cevap"|"aciklama"|"dogruIlk"/); assert.ok(d.veri.meta.temalar.length >= 4); });
+});
+
+test('denemeler istemcide tembel: lobi yalnız künye, sorular açılınca; üç zarf', () => {
+  const c = read('ingilizce/assets/yd-cekirdek.js'), d = read('ingilizce/assets/yd-deneme.js');
+  assert.match(c, /\.neq\('bolum', 'deneme'\)/); assert.match(c, /select\('id,bolum,baslik,sira,meta:veri->meta'\)\.eq\('aktif', true\)\.eq\('bolum', 'deneme'\)/);
+  assert.match(c, /YD\.denemeVeri = async function \(id\)/); assert.match(d, /YD\.denemeVeri\(id\)\.then/);
+  /* lobi iki katlı: üç mühürlü zarf (orta · sinav · zor) → açılınca kompakt kartlar; geçiş hareket azaltmaya uyar */
+  assert.match(d, /var KATLAR = \['orta', 'sinav', 'zor'\]/); assert.match(d, /data-yn-zarf="' \+ kt/); assert.match(d, /data-yn-katlar/); assert.match(d, /YD\.denemeKat/);
+  assert.match(d, /if \(YD\.sakin\(\)\) \{ lobi\(kok, 'ac'\); return; \}/); assert.doesNotMatch(d, /denemeSuz|data-yn-suz/);
+  const css = read('ingilizce/assets/yds.css');
+  assert.match(css, /@keyframes ynYelpaze/); assert.match(css, /\[data-zorluk="orta"\]\{--zc:/); assert.match(css, /prefers-reduced-motion:reduce\)\{\.yn-zarflar \.yn-zarf/);
 });
 
 test('şema: RLS paket kapısı, anahtar sütunu seçilemez, anahtar RPC paket denetimli, yazma politikası yok, ilerleme yalnız RPC', () => {

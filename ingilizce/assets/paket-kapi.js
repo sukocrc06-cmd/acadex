@@ -23,7 +23,7 @@
   function goster(baslik, metin) {
     H.classList.add('pkapi');
     if (!el) { el = D.createElement('div'); el.id = 'pkilit'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'pkilit-b'); D.body.appendChild(el); }
-    el.innerHTML = '<div class="kagit"><span class="kilit-ik" aria-hidden="true">🔒</span><h1 id="pkilit-b"></h1><p></p><div class="dugmeler"><a class="btn ana" href="index.html#paketler">Acadingo paketlerine dön</a><a class="btn" href="index.html">Acadingo</a></div></div>';
+    el.innerHTML = '<div class="kagit"><span class="kilit-ik" aria-hidden="true">🔒</span><h1 id="pkilit-b"></h1><p></p><div class="dugmeler"><a class="btn ana" href="index.html#paketler">Orbis paketlerine dön</a><a class="btn" href="index.html">Orbis</a></div></div>';
     el.querySelector('h1').textContent = baslik; el.querySelector('p').textContent = metin;
     var a = el.querySelector('a'); if (a) a.focus({ preventScroll: true });
   }

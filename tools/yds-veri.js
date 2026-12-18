@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /* YDS içerik SQL üreticisi.
    Kaynak: supabase/yds/icerik.js, icerik-lab.js, icerik-kelime.js (yayına girmez)
-   Çıktı:  supabase/migrations/20261217b_yds_icerik_veri.sql (SQL Editor'da elle çalıştırılır)
+   Çıktı:  supabase/migrations/20261217b_yds_icerik_veri.sql (deneme 1 + lab + kelime + dil bilgisi)
+           supabase/migrations/20261218_yds_denemeler_NN_MM.sql (denemeler/ klasörü, beşerli gruplar:
+           2–6, 7–11, 12–16, 17–21, 22–26, 27–30; SQL Editor'da tek tek çalıştırılır, yeniden çalıştırmak güvenli)
+   Denemeler: supabase/yds/denemeler/deneme-NN.js → { id, baslik, meta: { no, zorluk, temalar }, parcalar, sorular }
    Kullanım: node tools/yds-veri.js          (yazar)
              node tools/yds-veri.js --denetle (yalnız doğrular, dosyaya dokunmaz) */
 'use strict';
@@ -16,9 +19,16 @@ const ROMA = ['I', 'II', 'III', 'IV', 'V'];
 const DUZEN = [[1, 6, 'kelime'], [7, 16, 'dilbilgisi'], [17, 26, 'cloze'], [27, 36, 'tamamlama'], [37, 39, 'ceviri-et'], [40, 42, 'ceviri-te'], [43, 62, 'okuma'], [63, 67, 'diyalog'], [68, 71, 'anlam'], [72, 75, 'paragraf'], [76, 80, 'bozan']];
 function duzenTip(no) { for (const d of DUZEN) if (no >= d[0] && no <= d[1]) return d[2]; return null; }
 
+const ZORLUK = ['orta', 'sinav', 'zor'];
+function denemeDosyalari() {
+  const kl = path.join(KOK, 'supabase', 'yds', 'denemeler');
+  if (!fs.existsSync(kl)) return [];
+  return fs.readdirSync(kl).filter((f) => /^deneme-\d{2}\.js$/.test(f)).sort().map((f) => require(path.join(kl, f)));
+}
 function kaynak() {
   const k = (f) => require(path.join(KOK, 'supabase', 'yds', f));
-  return { ana: k('icerik.js'), lab: k('icerik-lab.js'), kel: k('icerik-kelime.js') };
+  const ana = k('icerik.js');
+  return { ana: { deneme: ana.deneme.concat(denemeDosyalari()) }, lab: k('icerik-lab.js'), kel: k('icerik-kelime.js') };
 }
 
 /* soru dizisi → {sorular (veri), anahtar} ; numaralar 1..n */
@@ -35,10 +45,11 @@ function ayir(liste, onek) {
 
 function satirlar() {
   const K = kaynak(), L = [];
-  let sira = 0;
+  /* sıra: deneme = numarası; öteki bölümler 100'den başlar (yeni deneme eklenince değişmesin) */
+  let sira = 100;
   K.ana.deneme.forEach(function (d) {
     const a = ayir(d.sorular);
-    L.push({ id: d.id, bolum: 'deneme', baslik: d.baslik, sira: ++sira, veri: { sure: 180, parcalar: d.parcalar, sorular: a.sorular }, anahtar: { cevap: a.cevap, aciklama: a.aciklama } });
+    L.push({ id: d.id, bolum: 'deneme', baslik: d.baslik, sira: d.meta.no, veri: { sure: 180, meta: d.meta, parcalar: d.parcalar, sorular: a.sorular }, anahtar: { cevap: a.cevap, aciklama: a.aciklama } });
   });
   K.lab.lab.forEach(function (l) {
     const a = ayir(l.sorular), v = { tip: l.tip, sorular: a.sorular };
@@ -80,7 +91,21 @@ function denetle(liste) {
       if (kontrolTip && duzenTip(no) !== s.tip) hata.push(yer + ': ÖSYM düzeni ' + duzenTip(no) + ' bekleniyordu, ' + s.tip);
     });
   };
+  const govdeler = new Map(), basliklar = new Map(), nolar = new Set();
   K.ana.deneme.forEach(function (d) {
+    const m = d.meta || {};
+    if (!m.no || nolar.has(m.no)) hata.push(d.id + ': meta.no eksik/yinelenen'); nolar.add(m.no);
+    if (d.id !== 'deneme-' + m.no) hata.push(d.id + ': id meta.no ile uyuşmuyor');
+    if (ZORLUK.indexOf(m.zorluk) < 0) hata.push(d.id + ': zorluk ' + m.zorluk);
+    if (!Array.isArray(m.temalar) || m.temalar.length < 4) hata.push(d.id + ': en az 4 tema');
+    /* cevap dengesi: her harf 80 soruda 10–22 kez */
+    const hs = {}; d.sorular.forEach(function (s) { hs[s.cevap] = (hs[s.cevap] || 0) + 1; });
+    HARF.forEach(function (h) { if ((hs[h] || 0) < 10 || (hs[h] || 0) > 22) hata.push(d.id + ': cevap ' + h + ' dengesiz (' + (hs[h] || 0) + ')'); });
+    /* denemeler arası yineleme yok: soru gövdesi (cloze numaraları hariç) ve parça başlığı */
+    d.sorular.forEach(function (s, i) { if (s.tip === 'cloze' || s.tip === 'okuma') return; const g = s.govde.trim().toLowerCase(); if (govdeler.has(g)) hata.push(d.id + ' #' + (i + 1) + ': gövde ' + govdeler.get(g) + ' ile aynı'); else govdeler.set(g, d.id + ' #' + (i + 1)); });
+    Object.keys(d.parcalar).forEach(function (k) { const b = d.parcalar[k].baslik.trim().toLowerCase(); if (basliklar.has(b)) hata.push(d.id + ': parça başlığı yineleniyor ' + b); else basliklar.set(b, d.id); });
+    /* tamamlama/paragraf/diyalog/anlam/çeviri seçenekleri yinelenmesin; okuma parçası en az 120 sözcük */
+    Object.keys(d.parcalar).forEach(function (k) { const n = d.parcalar[k].metin.split(/\s+/).length; if (k[0] === 'o' && n < 120) hata.push(d.id + ': okuma ' + k + ' kısa (' + n + ')'); });
     if (d.sorular.length !== 80) hata.push(d.id + ': 80 soru değil (' + d.sorular.length + ')');
     sorulari(d.id, d.sorular, d.parcalar, true);
     /* okuma: her parçaya 4 soru; cloze: her parçaya 5 */
@@ -116,8 +141,8 @@ function denetle(liste) {
 
 function sqlMetin(t) { return "'" + String(t).replace(/'/g, "''") + "'"; }
 function sqlJson(o) { return o == null ? 'null' : sqlMetin(JSON.stringify(o)) + '::jsonb'; }
-function sql(liste) {
-  const bas = '-- ÜRETİLMİŞ DOSYA: elle düzenleme. Kaynak supabase/yds/*.js → node tools/yds-veri.js\n' +
+function sql(liste, bas2) {
+  const bas = (bas2 || '') + '-- ÜRETİLMİŞ DOSYA: elle düzenleme. Kaynak supabase/yds/*.js → node tools/yds-veri.js\n' +
     '-- 20261217_yds.sql\'den SONRA SQL Editor\'da çalıştır. İçerik özgündür.\n';
   return bas + liste.map(function (r) {
     return 'insert into public.yds_icerik (id, bolum, baslik, sira, veri, anahtar, aktif, updated_at) values (' +
@@ -126,13 +151,33 @@ function sql(liste) {
   }).join('\n') + '\n';
 }
 
-module.exports = { satirlar: satirlar, denetle: denetle, sql: sql, DUZEN: DUZEN, duzenTip: duzenTip };
+/* deneme 2+ satırları beşerli gruplara: [2–6], [7–11] … → dosya adı */
+function grupla(liste) {
+  const ana = [], gr = {};
+  liste.forEach(function (r) {
+    const no = r.bolum === 'deneme' && r.veri.meta ? r.veri.meta.no : 1;
+    if (no <= 1) { ana.push(r); return; }
+    const g = Math.floor((no - 2) / 5), a = 2 + g * 5, b = Math.min(30, a + 4);
+    const ad = '20261218_yds_denemeler_' + String(a).padStart(2, '0') + '_' + String(b).padStart(2, '0') + '.sql';
+    (gr[ad] = gr[ad] || []).push(r);
+  });
+  return { ana: ana, gruplar: gr };
+}
+
+module.exports = { satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
 
 if (require.main === module) {
   const L = satirlar(), h = denetle(L);
   if (h.length) { console.error('İÇERİK HATALI:\n  ' + h.join('\n  ')); process.exit(1); }
   const say = L.reduce(function (t, r) { return t + ((r.veri.sorular || []).length) + ((r.veri.konular || []).reduce(function (x, k) { return x + k.sorular.length; }, 0)); }, 0);
   if (process.argv.indexOf('--denetle') >= 0) { console.log('tamam: ' + L.length + ' satır, ' + say + ' soru'); process.exit(0); }
-  fs.writeFileSync(CIKTI, sql(L));
-  console.log('yazıldı: ' + path.relative(KOK, CIKTI) + ' (' + L.length + ' satır, ' + say + ' soru)');
+  const G = grupla(L);
+  fs.writeFileSync(CIKTI, sql(G.ana));
+  console.log('yazıldı: ' + path.relative(KOK, CIKTI) + ' (' + G.ana.length + ' satır)');
+  Object.keys(G.gruplar).sort().forEach(function (ad) {
+    const r = G.gruplar[ad];
+    fs.writeFileSync(path.join(KOK, 'supabase', 'migrations', ad), sql(r, '-- YDS denemeleri ' + r.map(function (x) { return x.veri.meta.no; }).join(', ') + ' (20261217b_yds_icerik_veri.sql\'den sonra)\n'));
+    console.log('yazıldı: supabase/migrations/' + ad + ' (' + r.length + ' deneme)');
+  });
+  console.log('toplam: ' + L.length + ' satır, ' + say + ' soru');
 }

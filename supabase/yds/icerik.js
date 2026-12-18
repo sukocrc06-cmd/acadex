@@ -124,4 +124,5 @@ var D1 = [
   S('bozan', '(I) Learning a musical instrument in childhood appears to have benefits that go beyond music itself. (II) Several studies have found that children who receive music lessons perform better on tests of memory and attention. (III) Playing an instrument requires the brain to coordinate hearing, movement and reading at the same time. (IV) The violin was developed in Italy in the early sixteenth century. (V) Some researchers suggest that this kind of complex coordination may strengthen connections between different brain regions.', ['I', 'II', 'III', 'IV', 'V'], 'D', 'Konu çalgı eğitiminin bilişsel faydası; IV. cümle kemanın tarihçesi. Ayrıca V\'teki "this kind of complex coordination" III\'e bağlanır; arada IV akışı kesiyor.')
 ];
 
-module.exports = { S: S, deneme: [{ id: 'deneme-1', baslik: 'YDS Deneme 1', parcalar: D1_PARCA, sorular: D1 }] };
+module.exports = { S: S, deneme: [{ id: 'deneme-1', baslik: 'YDS Deneme 1', meta: { no: 1, zorluk: 'orta', temalar: ['biyoloji', 'sağlık', 'tarih', 'çevre', 'psikoloji'] }, parcalar: D1_PARCA, sorular: D1 }] };
+/* Deneme 2–30: supabase/yds/denemeler/deneme-NN.js (tools/yds-veri.js sırayla okur). */
