@@ -10,14 +10,16 @@
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname;
-const SIRA = ['../../stat/kaynak/io.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-rapor.js', 'sem-program.js', 'sem-tuval.js', 'sem-app.js'];
+const SIRA = ['../../stat/kaynak/io.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-process.js', 'sem-rapor.js', 'sem-program.js', 'sem-tuval.js', 'sem-app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const temiz = (t) => t.replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '');
   /* bootstrap Web Worker'da çalışır: motorun kaynağı bir dize olarak da gömülür (SEMM_KAYNAK; ayrı dosya ya da ağ isteği yok) */
   const motor = 'const SEMM_KAYNAK = ' + JSON.stringify(temiz(oku('sem-motor.js'))).replace(/<\//g, '<\\/') + ';';
   const model = 'const SM_KAYNAK = ' + JSON.stringify(temiz(oku('sem-model.js'))).replace(/<\//g, '<\\/') + ';';
-  const js = motor + '\n' + model + '\n' + temiz(SIRA.map(oku).join('\n'));
+  /* Faz 8: PROCESS bootstrap'ı da Worker'da (PRC_KAYNAK; SEMM'in t/F dağılımlarını kullanır) */
+  const prc = 'const PRC_KAYNAK = ' + JSON.stringify(temiz(oku('sem-process.js'))).replace(/<\//g, '<\\/') + ';';
+  const js = motor + '\n' + model + '\n' + prc + '\n' + temiz(SIRA.map(oku).join('\n'));
   if (/<\/script/i.test(js)) throw new Error('betik içinde </script> var');
   const sayfa = oku('sayfa.html');
   if (!sayfa.includes('/*CSS*/') || !sayfa.includes('/*JS*/')) throw new Error('şablon işareti eksik');

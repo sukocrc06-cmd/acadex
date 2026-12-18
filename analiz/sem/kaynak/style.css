@@ -287,3 +287,16 @@ button.lnk{border:0;background:none;color:var(--faint);cursor:pointer;font-size:
 .ot td.olc-h{text-align:left;font-family:inherit;white-space:normal;min-width:150px}
 .ot td.olc-h b{display:block;font-size:.8rem}
 .ot td.olc-h small{display:block;color:var(--mute);font-size:.72rem;font-family:var(--mono)}
+/* Faz 8: PROCESS diyaloğu */
+.prc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.prc-s{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--mute)}
+.prc-s .inp{width:100%}
+.prc-k{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ink)}
+.prc-l{font-size:.8rem;color:var(--mute);margin-bottom:6px}
+.prc-denk{font-size:.76rem;color:var(--ink);background:var(--soft,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.prc-cip{display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow:auto}
+.prc-c{font:inherit;font-size:.78rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.prc-c.on{background:var(--acc);border-color:transparent;color:#fff}
+.prc-c b{font-weight:800}
+.prc-blok{margin-bottom:14px}
+.ot.prc-sol td{text-align:left;font-family:inherit}

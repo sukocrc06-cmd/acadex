@@ -394,7 +394,7 @@ t('J3 özet veri: kovaryans matrisinden kestirim = ham veriyle kestirim (HS, Wis
 });
 t('J4 yapay zekâ: SEM kartı uygulama:\'sem\' ile gider; istem SEM\'e göre; sayı bekçisi ve kota aynı yol', () => {
   const fn = read('supabase/functions/analiz-acikla/index.ts'); assert.match(fn, /const sem = b\.uygulama === 'sem'/); assert.match(fn, /SISTEM\(dil, sem\)/); assert.match(fn, /değişiklik indekslerini kuram olmadan/);
-  const a = read(K + 'sem-app.js'); assert.match(a, /AI\.metin\[id\] = \{ imza: s\.imza/); assert.match(a, /m\.imza === S\.sonuc\.imza/);
+  const a = read(K + 'sem-app.js'); assert.match(a, /AI\.metin\[id\] = \{ imza: s\.imza/); assert.match(a, /m\.imza === ref\.imza/);
 });
 t('J5 bulut göçü: RLS açık, yazma yalnız sem_proje_yaz (insert/update politikası yok), anon yetkisiz, iyimser kilit, son 20 sürüm, 100 proje', () => {
   const g = read('supabase/migrations/20261219_sem_bulut.sql');
@@ -552,6 +552,45 @@ t('O4 APA paragrafı iki dilde aynı sayılarla (PD); Word raporu İngilizcede "
   assert.ok(b.includes('Table 1') && b.includes('en-US') && b.includes('Note.') && !b.includes('Tablo 1')); assert.ok(bt.includes('Tablo 1') && bt.includes('tr-TR'));
   const a = read(K + 'sem-app.js'); assert.match(a, /data-dil-sec="en"/); assert.match(a, /'Çıktı dili: English'/); assert.match(a, /SC\.metne\(kartDil\(k\)\.govde\)/); assert.match(a, /parcaDil\(RAPOR\.kartParcala\(k\.govde\)\)/); assert.match(a, /RAPOR\.kartParcala\(DIL\.uygula\(k\.govde, 'tr'\)\)/); assert.match(a, /lang="\$\{dil\(\)\}"/);
   assert.match(a, /function gorunumAyar\(fn\) \{ fn\(\); kaydetGecikmeli\(\);/, 'dil ve ölçüt seçimi modeli bayatlatmaz, geri al adımı değildir');
+});
+/* --- Faz 8 (19.12.2026): PROCESS tipi modeller (Hayes) --- */
+const c8 = { console, Math, JSON, Float64Array, Int32Array, Array, Number, Object, Set, Map, isFinite, isNaN, Date, String, Error, RegExp }; vm.createContext(c8);
+for (const f of ['../../stat/kaynak/io.js', 'sem-motor.js', 'sem-process.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c8, { filename: f });
+c8.CSV = read('tests/fixtures/sem-process.csv');
+const PV = vm.runInContext(`(() => { const { rows } = IO.parseCSV(CSV, ','); const d = IO.fromMatrix(rows, { delim: ',' }); return { ad: d.vars.map((v) => v.name), cols: d.cols }; })()`, c8);
+const PF = JSON.parse(read('tests/fixtures/sem-process.json')), PS = {};
+const prc = (t) => { c8.V = PV; c8.T = t; return vm.runInContext('PRC.calistir(V, T)', c8); };
+t('P1 PROCESS 1, 4, 6, 7, 8, 14, 15, 58 = bağımsız statsmodels/numpy/scipy (EKK ve HC3 katsayı, S.H., p, GA; R², MSE, Wald F; R²-değişimi; koşullu etkiler; Johnson-Neyman; toplam etki; aynı dizinlerle yüzdelik bootstrap) 1e-8', () => {
+  let en = 0; const y = (a, b, ne) => { const d = Math.abs(a - b); en = Math.max(en, d); assert.ok(d < 1e-8, `${ne}: ${a} ≠ ${b}`); };
+  for (const [k, o] of Object.entries(PF)) { if (k === '_not') continue; const s = prc(o.tanim), r = o.ref; PS[k] = s; assert.equal(s.n, r.n, k + ' n');
+    s.denklemler.forEach((d, j) => { const q = r.denklemler[j]; assert.equal(d.df2, q.df2); d.sat.forEach((x, i) => { y(x.b, q.b[i], k + ' b'); y(x.se, q.se[i], k + ' se'); y(x.p, q.p[i], k + ' p'); y(x.ll, q.ll[i], k + ' ll'); y(x.ul, q.ul[i], k + ' ul'); }); y(d.R2, q.R2, k + ' R2'); y(d.MSE, q.MSE, k + ' MSE'); y(d.F, q.F, k + ' F'); y(d.pF, q.pF, k + ' pF'); d.etkilesim.forEach((e, i) => { y(e.R2chng, q.etkilesim[i].R2chng, k + ' ΔR2'); y(e.F, q.etkilesim[i].F, k + ' ΔF'); y(e.p, q.etkilesim[i].p, k + ' Δp'); }); });
+    if (r.wler) r.wler.forEach((w, i) => y(s.wler[i], w, k + ' W değeri'));
+    if (r.kosullu) r.kosullu.forEach((c, i) => { const x = s.kosullu[i]; y(x.etki, c.etki, k + ' koşullu'); y(x.se, c.se, k + ' koşullu se'); y(x.p, c.p, k + ' koşullu p'); y(x.ll, c.ll, k + ' koşullu ll'); y(x.ul, c.ul, k + ' koşullu ul'); });
+    if (r.jn) { assert.equal(s.jn.kokler.length, r.jn.length, k + ' JN'); r.jn.forEach((c, i) => { y(s.jn.kokler[i].w, c.w, k + ' JN kök'); y(s.jn.kokler[i].alt, c.alt, k + ' JN %'); }); }
+    if (r.toplam) { y(s.toplam.b, r.toplam.b, k + ' c'); y(s.toplam.se, r.toplam.se, k + ' c se'); y(s.toplam.p, r.toplam.p, k + ' c p'); }
+    if (r.hedef) { assert.equal(s.hedef.length, r.hedef.length, k + ' hedef'); r.hedef.forEach((c, i) => { const x = s.hedef[i]; y(x.v, c.v, k + ' dolaylı'); y(x.bootSE, c.bootSE, k + ' BootSE'); y(x.ll, c.ll, k + ' BootLL'); y(x.ul, c.ul, k + ' BootUL'); }); } }
+  assert.ok(en < 1e-8);
+});
+t('P2 PROCESS kuralları: Hayes yüzdelik GA (5000 → 125. ve 4876.), tip 7 yüzdelik, aynı tohum aynı sonuç, ikili W iki değer, Model 58 indeks yok, seri yollar sırayla; tanım denetimi', () => {
+  const R8 = (e) => vm.runInContext(e, c8), v = Array.from({ length: 5000 }, (_, i) => i + 1);
+  c8.VV = v; assert.equal(R8('JSON.stringify(PRC.bootGA(VV, 0.95))'), '[125,4876]'); assert.equal(R8('JSON.stringify(PRC.bootGA(VV, 0.9))'), '[250,4751]'); assert.ok(Math.abs(R8('PRC.yuzdelik([1,2,3,4,5], 0.16)') - 1.64) < 1e-12);
+  const a = prc(PF.C.tanim), b = prc(PF.C.tanim); assert.equal(JSON.stringify(a.hedef), JSON.stringify(b.hedef)); const c = prc(Object.assign({}, PF.C.tanim, { tohum: 8 })); assert.notDeepEqual(a.hedef.map((x) => x.ll), c.hedef.map((x) => x.ll));
+  assert.equal(PS.B.wler.length, 2); assert.ok(Math.abs(PS.B.wler[1] - PS.B.wler[0] - 1) < 1e-12, 'ikili W (merkezlenmiş): iki değer, fark 1'); assert.equal(PS.B.wTur, 'ikili'); assert.equal(PS.G.wTur, 'ikili'); assert.equal(PS.I.hedef.filter((x) => x.tur === 'indeks').length, 0); assert.equal(PS.E.hedef.filter((x) => x.tur === 'indeks').length, 1);
+  assert.equal(JSON.stringify(PS.D.hedef.map((x) => x.ad)), JSON.stringify(['X → M1 → Y', 'X → M2 → Y', 'X → M1 → M2 → Y', 'TOPLAM'])); assert.ok(Math.abs(PS.D.hedef.slice(0, 3).reduce((s, x) => s + x.v, 0) - PS.D.hedef[3].v) < 1e-12);
+  assert.ok(Math.abs(PS.C.hedef[0].v + PS.C.hedef[1].v - PS.C.hedef[2].v) < 1e-12); assert.ok(Math.abs(PS.C.toplam.b - (PS.C.dogrudan.b + PS.C.hedef[2].v)) < 1e-10, 'c = c′ + ab (EKK, aynı kovaryatlar)');
+  const D = (t) => R8(`PRC.tanimDenetle(${JSON.stringify(t)}, ['X','Y','M1','M2','W','C'])`);
+  assert.match(D({ model: 4, x: 'X', y: 'Y', m: [] }), /aracı/); assert.match(D({ model: 1, x: 'X', y: 'Y', m: ['M1'], w: 'W' }), /Model 1/); assert.match(D({ model: 7, x: 'X', y: 'Y', m: ['M1'] }), /W/); assert.match(D({ model: 4, x: 'X', y: 'Y', m: ['X'] }), /iki rolde/); assert.match(D({ model: 6, x: 'X', y: 'Y', m: ['M1'] }), /2–4/); assert.equal(D({ model: 14, x: 'X', y: 'Y', m: ['M1'], w: 'W', cov: ['C'] }), null);
+  assert.match(R8(`PRC.sozdizimi({ model: 6, x: 'X', y: 'Y', m: ['M1', 'M2'] })`), /M2 ~ a2\*X \+ d21\*M1\nY ~ cp\*X \+ b1\*M1 \+ b2\*M2[\s\S]*ind3 := a1\*d21\*b2/); assert.equal(R8(`PRC.sozdizimi({ model: 7, x: 'X', y: 'Y', m: ['M1'], w: 'W' })`), null);
+});
+t('P3 PROCESS kartı iki dilde: İngilizcede Türkçe kalmaz; APA paragrafı yalnız hesaplanan sayılar (dolaylı etki ve GA kart tablosuyla aynı); arayüz: menü, Worker (PRC_KAYNAK), rapor ve aktarım', () => {
+  const k = vm.runInContext('PRC.kart', c8)(PS.C), en = k.govde.split('<div data-dil="en" hidden>')[1], tr_ = k.govde.split('<div data-dil="en" hidden>')[0];
+  assert.ok(!/[çğıöşüÇĞİÖŞÜ]/.test(en.replace(/<[^>]+>/g, '')), 'İngilizce kartta Türkçe harf'); assert.match(k.govde, /^<div data-dil="tr">/); assert.equal(k.id, 'process');
+  const d = PS.C.hedef[0], g = (v) => v.toFixed(2).replace(/^(-?)0\./, '$1.'); assert.ok(tr_.includes(`${g(d.v)} olarak bulunmuştur (%95 bootstrap GA [${g(d.ll)}, ${g(d.ul)}])`)); assert.ok(en.includes(`was ${g(d.v)} (95% bootstrap CI [${g(d.ll)}, ${g(d.ul)}])`));
+  assert.ok(tr_.includes(d.v.toFixed(4)) && tr_.includes(d.ll.toFixed(4)));
+  const k1 = vm.runInContext('PRC.kart', c8)(PS.A); assert.match(k1.govde, /Johnson-Neyman/); assert.match(k1.govde, /<svg/); assert.match(k1.govde, /Δ<i>R<\/i>² = /);
+  const a = read(K + 'sem-app.js'), b = read(K + 'birlestir.js'); assert.match(a, /\['PROCESS modelleri \(Hayes\)…', processDiyalog\]/); assert.match(a, /new Blob\(\[SEMM_KAYNAK, '\\n', PRC_KAYNAK, '\\n', PRC_ISCI\]/); assert.match(b, /const PRC_KAYNAK = /);
+  assert.match(a, /P\.push\(\.\.\.prcParca\(\)\)/); assert.match(a, /\[\.\.\.\(S\.process \? \[S\.process\.kart\] : \[\]\), \.\.\.\(s \? s\.kartlar : \[\]\)\]/); assert.match(a, /function processAktar\(\)[^\n]*sozUygula\(soz\)/); assert.match(a, /function veriYukle\(v, ad\) \{ S\.process = null;/);
+  assert.match(a, /isMiss\(vars\[j\], x\) \? null : x/, 'kullanıcı tanımlı eksik değer kodları PROCESS\'te de eksik');
 });
 console.log(`\n${gec} geçti, ${kal} kaldı`);
 process.exit(kal ? 1 : 0);
