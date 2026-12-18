@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex SEM'in IBM SPSS Amos özelliklerine yakınlığı. Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı (sınırlı/yakında). Ek Acadex özellikleri (CR/AVE/HTMT, APA metni, Türkçe rehber) sayılmaz.",
- "guncel_faz": 5,
+ "guncel_faz": 6,
  "ozellik": [
   {
    "grup": "Çizim",
@@ -117,17 +117,21 @@
    "ad": "Metin makroları ve şekil başlığı (\\\\cmin vb.)",
    "agirlik": 1,
    "faz": 6,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-rapor.js",
+    "desen": "function makroDoldur"
+   }
   },
   {
    "grup": "Çizim",
    "ad": "Program/sözdizimi ile model girişi (Amos Program Editor karşılığı: lavaan sözdizimi)",
    "agirlik": 1,
    "faz": 1,
-   "durum": 0.5,
+   "durum": 1,
    "kanit": {
-    "dosya": "analiz/sem/kaynak/sem-model.js",
-    "desen": "function sozdizimiOku"
+    "dosya": "analiz/sem/kaynak/sem-program.js",
+    "desen": "acx\\.kestir"
    }
   },
   {
@@ -157,7 +161,11 @@
    "ad": "Özet veri girişi (kovaryans/korelasyon matrisi + N)",
    "agirlik": 2,
    "faz": 6,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function ozetParca"
+   }
   },
   {
    "grup": "Veri",
@@ -175,10 +183,10 @@
    "ad": "Veri atama (imputation)",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0.8,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/sem/kaynak/sem-motor.js",
-    "desen": "function atama"
+    "desen": "function cokluAtama"
    }
   },
   {
@@ -230,10 +238,10 @@
    "ad": "Bayesçi kestirim (MCMC)",
    "agirlik": 2,
    "faz": 5,
-   "durum": 0.75,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/sem/kaynak/sem-motor.js",
-    "desen": "function bayes"
+    "desen": "function bayesParametreler"
    }
   },
   {
@@ -241,18 +249,22 @@
    "ad": "Sıralı / sansürlü veri",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0.5,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/sem/kaynak/sem-motor.js",
-    "desen": "function polikorik"
+    "desen": "function tobit[^]*function siraliGamma"
    }
   },
   {
    "grup": "Kestirim",
    "ad": "Karışım (mixture) modelleri",
    "agirlik": 1,
-   "faz": 0,
-   "durum": 0
+   "faz": 6,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/sem/kaynak/sem-motor.js",
+    "desen": "function karisim\\("
+   }
   },
   {
    "grup": "Kestirim",
@@ -545,10 +557,10 @@
    "ad": "Çıktıyı kopyalama / Word-Excel aktarımı",
    "agirlik": 2,
    "faz": 6,
-   "durum": 0.3,
+   "durum": 1,
    "kanit": {
-    "dosya": "analiz/sem/kaynak/sem-cikti.js",
-    "desen": "function metne"
+    "dosya": "analiz/sem/kaynak/sem-rapor.js",
+    "desen": "function docx[^]*function xlsxKitap"
    }
   },
   {

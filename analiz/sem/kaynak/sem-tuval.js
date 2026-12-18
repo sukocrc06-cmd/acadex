@@ -31,6 +31,11 @@ const TV = (() => {
   const modele = (cx, cy) => { const r = svg.getBoundingClientRect(), g = S.gor; return { x: (cx - r.left - g.x) / g.z, y: (cy - r.top - g.y) / g.z }; };
 
   /* ---------- çizim ---------- */
+  /* şekil başlığı (AMOS "figure caption"): diyagramın altına, metin makroları son sonuçla doldurulur; dışa aktarımlara da girer */
+  function baslikSvg() { const b = S.ir.baslik; if (!b || !b.metin || !S.ir.dugumler.length) return { svg: '', boy: 0 }; const ds = S.ir.dugumler, x1 = Math.min(...ds.map((d) => d.x)) - 90, y2 = Math.max(...ds.map((d) => d.y)) + 62, son = S.sonuc && !S.sonuc.bayat ? S.sonuc : null;
+    const u = son ? (son.r && son.r.saglam && son.r.saglam.c ? Object.assign({}, son.r.uyum, { chi2: son.r.saglam.chiSB, p: son.r.saglam.p }) : son.r.uyum) : null, grup = son && son.cokMod && son.rc.G > 1 ? son.rc.gruplar[son.gsec].ad : '', yon = son && son.r && son.r.yontem ? son.r.yontem.toUpperCase() : son ? 'ML' : '';
+    const satir = RAPOR.makroDoldur(b.metin, u, { grup, model: b.model || '', yontem: yon }).split('\n');
+    return { svg: `<g class="d-baslik">${satir.map((t, i) => `<text x="${x1}" y="${y2 + i * 18}">${String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</text>`).join('')}</g>`, boy: satir.length * 18 + 10, sag: x1 + Math.max(...satir.map((t) => String(t).length)) * 7.6 }; }
   function ciz() {
     if (!svg) return; const ir = S.ir, g = S.gor, son = S.sonuc && !S.sonuc.bayat ? S.sonuc : null, mod = son ? S.mod : 'girdi';
     kok.setAttribute('transform', `translate(${g.x},${g.y}) scale(${g.z})`);
@@ -62,6 +67,7 @@ const TV = (() => {
       h += `<g class="${cls}" data-d="${d.id}">${sek}</g>`; }
     if (tas && tas.taslak) h += `<path class="d-taslak" d="M${tas.taslak.x1},${tas.taslak.y1}L${tas.taslak.x2},${tas.taslak.y2}"/>`;
     if (tas && tas.kutu) { const k = tas.kutu; h += `<rect class="d-kutu" x="${Math.min(k.x1, k.x2)}" y="${Math.min(k.y1, k.y2)}" width="${Math.abs(k.x2 - k.x1)}" height="${Math.abs(k.y2 - k.y1)}"/>`; }
+    const bs = baslikSvg(); h += bs.svg;
     kok.innerHTML = h;
     const z = document.getElementById('zumYuzde'); if (z) z.textContent = Math.round(g.z * 100) + '%';
   }
@@ -108,9 +114,9 @@ const TV = (() => {
     APP.islem(() => { if (t && t.tur === 'd') { const d = SM.dug(S.ir, t.id); if (d.tur === 'gizil') { const x = SM.gostergeEkle(S.ir, d.id, veriAd); APP.sec({ tur: 'd', id: x.id }); return; } if (d.tur === 'gozlenen') { const eskiOto = /^V\d+$/.test(d.ad); d.veri = veriAd; if (eskiOto && !SM.adla(S.ir, veriAd)) d.ad = veriAd; APP.sec(t); return; } }
       const d = SM.dugumEkle(S.ir, 'gozlenen', p.x, p.y, SM.adla(S.ir, veriAd) ? undefined : veriAd, veriAd); APP.sec({ tur: 'd', id: d.id }); }, 'Değişken bağlandı'); return true; }
   /* dışa aktarma için bağımsız SVG (açık tema renkleri gömülü) */
-  function svgMetni() { const ds = S.ir.dugumler; if (!ds.length) return null; const xs = ds.map((d) => d.x), ys = ds.map((d) => d.y), x1 = Math.min(...xs) - 100, x2 = Math.max(...xs) + 100, y1 = Math.min(...ys) - 70, y2 = Math.max(...ys) + 70;
+  function svgMetni() { const ds = S.ir.dugumler; if (!ds.length) return null; const xs = ds.map((d) => d.x), ys = ds.map((d) => d.y), x1 = Math.min(...xs) - 100, bs = baslikSvg(), x2 = Math.max(Math.max(...xs) + 100, bs.svg ? bs.sag + 20 : 0), y1 = Math.min(...ys) - 70, y2 = Math.max(...ys) + 70 + bs.boy;
     const cs = getComputedStyle(document.documentElement), v = (n) => cs.getPropertyValue(n).trim(); const ic = kok.innerHTML.replace(/var\(--([a-z0-9]+)\)/g, (_, n) => v('--' + n));
-    const stil = `.d-dug ellipse,.d-dug rect,.d-dug circle{fill:${v('--panel')};stroke:${v('--ink')};stroke-width:1.6}.d-dug text{fill:${v('--ink')};font:700 13px Manrope,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}.d-dug.hata text{font-size:11px}.d-dug .alt{font-size:10px;font-weight:500;fill:${v('--faint')}}.d-dug .tah{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--acc')}}.d-bag path{fill:none;stroke:${v('--ink')};stroke-width:1.4}.d-bag .vur{stroke:none}.d-bag .et rect{fill:${v('--bg')}}.d-bag .et text{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--ink')};text-anchor:middle;dominant-baseline:central}.d-bag .et.tah text{fill:${v('--acc')}}.d-bag .et.sabit text{fill:${v('--faint')}}`;
+    const stil = `.d-baslik text{fill:${v('--ink')};font:600 13px Manrope,Arial,sans-serif}.d-dug ellipse,.d-dug rect,.d-dug circle{fill:${v('--panel')};stroke:${v('--ink')};stroke-width:1.6}.d-dug text{fill:${v('--ink')};font:700 13px Manrope,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}.d-dug.hata text{font-size:11px}.d-dug .alt{font-size:10px;font-weight:500;fill:${v('--faint')}}.d-dug .tah{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--acc')}}.d-bag path{fill:none;stroke:${v('--ink')};stroke-width:1.4}.d-bag .vur{stroke:none}.d-bag .et rect{fill:${v('--bg')}}.d-bag .et text{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--ink')};text-anchor:middle;dominant-baseline:central}.d-bag .et.tah text{fill:${v('--acc')}}.d-bag .et.sabit text{fill:${v('--faint')}}`;
     return `<svg xmlns="${NS}" viewBox="${x1} ${y1} ${x2 - x1} ${y2 - y1}" width="${x2 - x1}" height="${y2 - y1}"><defs><marker id="ok" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${v('--ink')}"/></marker><marker id="okS" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${v('--ink')}"/></marker><style>${stil}</style></defs><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${v('--panel')}"/>${ic.replace(/ class="d-bag([^"]*) sec"/g, ' class="d-bag$1"').replace(/ sec"/g, '"')}</svg>`; }
   return { kur, ciz, yerlestir, zum, birak, svgMetni, boy, sinir, modele: (x, y) => modele(x, y) };
 })();

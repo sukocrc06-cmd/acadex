@@ -40,10 +40,14 @@ t('A3 yayın: /analiz/sem sonuna / eklenir, /analiz/(.*) önbelleksiz; birleşti
   const C = require(path.join(kok, 'tools/cloudflare-paketle.js')); assert.equal(C.neden('analiz/sem/index.html', () => ''), null); assert.equal(C.neden('analiz/sem/kaynak/birlestir.js', () => read(K + 'birlestir.js')), 'node-betigi');
   assert.match(read('analiz/index.html'), /href="sem\/"/);
 });
-t('A4 dışarıya hiçbir istek yok (yalnız yazı tipi ve tembel SheetJS); veri sunucuya gitmez', () => {
+t('A4 dışarıya giden yollar sayılı: yazı tipi, tembel SheetJS/supabase-js; Açıkla yalnız kart tablosu, bulut yalnız işaretliyse veri', () => {
   const html = read('analiz/sem/index.html'), uzak = new Set([...html.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]));
   for (const u of uzak) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/, u);
-  assert.doesNotMatch(read(K + 'sem-app.js'), /fetch\(|functions\.invoke|XMLHttpRequest/);
+  const app = read(K + 'sem-app.js'); assert.doesNotMatch(app, /fetch\(|XMLHttpRequest/);
+  assert.deepEqual([...app.matchAll(/functions\.invoke\(([^,]+)/g)].map((m) => m[1]), ['AI.FN']); assert.match(app, /FN: 'analiz-acikla'/);
+  const gov = app.slice(app.indexOf('function aiGovde'), app.indexOf('async function aiAcikla')); assert.doesNotMatch(gov, /S\.veri|cols/); assert.match(gov, /uygulama: 'sem'/);
+  assert.deepEqual([...new Set([...app.matchAll(/\.rpc\('([a-z_]+)'/g)].map((m) => m[1]))], ['sem_proje_yaz']); for (const m of app.matchAll(/\.from\('([a-z_]+)'\)/g)) assert.match(m[1], /^sem_proje(ler|_surumleri)$/);
+  assert.match(app, /veri: veriyle \? S\.veri : null/); assert.match(app, /id="bVeri"\$\{S\.veri \? '' : ' disabled'\}>/);
 });
 
 /* --- yükleme (vm, tarayıcısız) --- */
@@ -341,11 +345,11 @@ t('I7 veri atama: tam veride gizil puanlar = faktör puanı ağırlıkları × (
   const e = cols.map((c, j) => c.map((x, i) => ((i * 7 + j * 3) % 11 === 0 ? null : x))), kop = JSON.stringify(e), B = SEMMd.atama(m, e, { stokastik: true, tohum: 3 });
   assert.equal(JSON.stringify(e), kop, 'girdi değişmemeli'); e.forEach((c, j) => c.forEach((x, i) => { if (x !== null) assert.equal(B.gozl[j][i], x); else assert.ok(isFinite(B.gozl[j][i])); })); assert.ok(B.fiml && B.stokastik);
 });
-t('I8 sıralı veri: Φ₂ ve polikorik korelasyonlar SciPy ile aynı; DWLS yükleri bağımsız Python (tam Σᵢᵢ = 1 kısıtı) ile aynı; χ² ve S.E. verilmez', () => {
+t('I8 sıralı veri: Φ₂ ve polikorik korelasyonlar SciPy ile aynı; ULS seçilirse χ² ve S.E. verilmez (DWLS = WLSMV, L bölümü)', () => {
   for (const [hh, k, r, e] of [[0.3, -1.2, 0.95, 0.11506964661080876], [1, 1, -0.8, 0.6827457365707977], [-0.5, 0.7, 0.4, 0.2749153357404001], [2, -2, 0.99, 0.022750131948179195]]) yakin(SEMMd.phi2(hh, k, r), e, 1e-12, 'Φ₂');
   const F = JSON.parse(read('tests/fixtures/sem-sirali.json')), { h, rows } = csvOku('tests/fixtures/sem-sirali.csv'), m = modelOf('A =~ m1 + m2 + m3\nB =~ m4 + m5 + m6'), cols = m.gozlenen.map((a) => rows.map((x) => x[h.indexOf(a)])), r = SEMMd.kestirSirali(m, cols, cols.map(() => true));
   for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) yakin(r.R[i][j], F.R[i][j], 1e-6, `R[${i}][${j}]`);
-  ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].forEach((a, i) => yakin(r.satir.find((x) => x.tur === 'yol' && x.h === a && !/^e/.test(x.k)).std, F.yuk[i], 1e-6, a)); assert.ok(r.chi2 === null && r.satir.every((x) => x.se === null) && r.uyari.some((u) => u.kod === 'sirali'));
+  const ru = SEMMd.kestirSirali(m, cols, cols.map(() => true), { yontem: 'uls' }); assert.ok(ru.chi2 === null && ru.satir.every((x) => x.se === null) && ru.uyari.some((u) => u.kod === 'sirali'), 'ULS: yalnız nokta kestirimi');
 });
 t('I9 Bayes (tohum 1, 10.000 çekiliş, 3 zincir): sonsal ortalamalar ML\'ye yakın, S.S. ≈ ML S.E., R̂ < 1.06, kabul oranı ~%25, kötü uyan HS modelinde PPP < .05', () => {
   const B = SEMMd.bayes({ model: modelOf(HS), cols: hsCols(), tohum: 1, isinma: 2000, ornek: 10000 }), yk = B.ozet.filter((x) => x.tur === 'yol');
@@ -356,9 +360,136 @@ t('I9 Bayes (tohum 1, 10.000 çekiliş, 3 zincir): sonsal ortalamalar ML\'ye yak
 t('I10 arayüz: kestirim yöntemi, Bayes, belirtim araması, büyüme, atama menüde; Worker işleri; ML dışı yöntemlerde MI/bootstrap, S.E. yoksa hipotez kartları gösterilmez', () => {
   const a = read(K + 'sem-app.js');
   for (const m of ["['Kestirim yöntemi…', yontemDiyalog]", "['Bayesçi kestirim (MCMC)…', bayesDiyalog]", "['Belirtim araması', aramaBaslat]", "['Gizil büyüme modeli…', buyumeDiyalog]", "['Veri atama…', atamaDiyalog]"]) assert.ok(a.includes(m), m);
-  assert.match(a, /e\.data && e\.data\.is \? SEMM\[\{ belirtimAra: 'belirtimAra', bayes: 'bayes' \}\[e\.data\.is\]\]/); assert.match(a, /seYok = \['uls', 'sls', 'dwls'\]\.includes\(yon\)/); assert.match(a, /'mi', 'boot'/);
+  assert.match(a, /e\.data && e\.data\.is \? SEMM\[\{ belirtimAra: 'belirtimAra', bayes: 'bayes', cokluAtama: 'cokluAtama', karisim: 'karisim', karisimKarsilastir: 'karisimKarsilastir' \}\[e\.data\.is\]\]/); assert.match(a, /seYok = \['uls', 'sls'\]\.includes\(yon\) \|\| \(yon === 'dwls' && !s\.r\.wlsmv\)/); assert.match(a, /'mi', 'boot'/);
   assert.match(a, /id="ozSec"[^]*İsteğe bağlı \(belirtim araması\)/); assert.match(read(K + 'sem-tuval.js'), /b\.secmeli \? ' secmeli' : ''/);
 });
+
+/* --- J: Faz 6 (rapor, makro, özet veri, yapay zekâ, bulut, doğrulama raporu) --- */
+const RP = new Function(read(K + 'sem-rapor.js') + '\nreturn RAPOR;')();
+t('J1 Word yazıcısı: geçerli ZIP (STORE, CRC32), [Content_Types] + word/document.xml; APA tablo ve resim parçaları XML\'e girer', () => {
+  assert.equal(RP.crc32(new TextEncoder().encode('123456789')).toString(16), 'cbf43926');
+  const png = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]);
+  const b = RP.docx([{ tur: 'baslik', metin: 'Rapor' }, { tur: 'tablo', baslik: 'Uyum', bas: ['Ölçü', 'Değer'], satirlar: [['CFI', '.931'], ['A & B < C', '1']], not: 'Not metni' }, { tur: 'resim', png, gen: 300, yuk: 200, baslik: 'Diyagram' }], { baslik: 'x' });
+  assert.equal(b[0], 0x50); assert.equal(b[1], 0x4b); const t = Buffer.from(b).toString('latin1');
+  for (const ad of ['[Content_Types].xml', 'word/document.xml', 'word/styles.xml', 'word/media/sekil1.png']) assert.ok(t.includes(ad), ad);
+  const dx = Buffer.from(b).toString('utf8'); assert.match(dx, /Tablo 1/); assert.match(dx, /Şekil 1/); assert.match(dx, /A &amp; B &lt; C/); assert.doesNotMatch(dx, /A & B < C/);
+  /* her yerel başlıktaki CRC, içeriğin CRC'si (STORE: sıkıştırılmış = sıkıştırılmamış boy) */
+  let i = 0, n = 0; const v = new DataView(b.buffer, b.byteOffset); while (v.getUint32(i, true) === 0x04034b50) { const crc = v.getUint32(i + 14, true), boy = v.getUint32(i + 18, true), al = v.getUint16(i + 26, true), ek = v.getUint16(i + 28, true), bas = i + 30 + al + ek; assert.equal(RP.crc32(b.subarray(bas, bas + boy)), crc); i = bas + boy; n++; } assert.ok(n >= 5);
+});
+t('J2 metin makroları: AMOS adları sayıyla dolar (APA biçimi), bilinmeyen makro olduğu gibi kalır; şekil başlığı diyagrama ve dışa aktarılan resme girer', () => {
+  const u = { chi2: 85.0221, df: 24, p: 2e-8, cfi: 0.9306, tli: 0.8959, rmsea: 0.0920, srmr: 0.0652, N: 301 };
+  const m = RP.makroDoldur('χ²(\\df) = \\cmin, p \\p; CFI = \\cfi; RMSEA = \\rmsea; N = \\n; \\bilinmez', u);
+  assert.equal(m, 'χ²(24) = 85.02, p < .001; CFI = .931; RMSEA = .092; N = 301; \\bilinmez');
+  const tv = read(K + 'sem-tuval.js'); assert.match(tv, /function baslikSvg/); assert.match(tv, /RAPOR\.makroDoldur\(b\.metin/); assert.match(tv, /y2 = Math\.max\(\.\.\.ys\) \+ 70 \+ bs\.boy/);
+});
+t('J3 özet veri: kovaryans matrisinden kestirim = ham veriyle kestirim (HS, Wishart χ² 85.022); ham veri isteyen işler korunur', () => {
+  const r = R(`(() => { const { m, d } = kur('hs', ${JSON.stringify(HS)}, 'wishart'), cols = m.gozlenen.map((a) => d.cols[d.vars.findIndex((v) => v.name === m.veriAdi[a])]), n = cols[0].length, ort = cols.map((c) => c.reduce((a, b) => a + b, 0) / n);
+    const S = cols.map((a, i) => cols.map((b, j) => a.reduce((s, x, k) => s + (x - ort[i]) * (b[k] - ort[j]), 0) / (n - 1)));
+    const yuv = S.map((r) => r.map((x) => +x.toFixed(10))), mom = { N: n, kare: yuv.map((r) => r.map((x) => x * (n - 1))), dusen: 0, ort: null };
+    return [SEMM.kestir(m, mom, { olabilirlik: 'wishart' }).chi2, SEMM.kestir(m, SEMM.momentler(cols), { olabilirlik: 'wishart' }).chi2]; })()`);
+  yakin(r[0], r[1], 1e-6, 'özet ↔ ham χ²'); yakin(r[0], REF.hs_wishart.chi2, 1e-5, 'χ²');
+  const a = read(K + 'sem-app.js'); assert.match(a, /function ozetMom\(model\)/); assert.match(a, /kare: ix\.map\(\(i\) => ix\.map\(\(j\) => oz\.S\[i\]\[j\] \* \(oz\.N - 1\)\)\)/);
+  for (const f of ['bootBasla', 'bayesDiyalog', 'etkilesimDiyalog', 'atamaDiyalog', 'grupDiyalog']) assert.match(a, new RegExp('function ' + f + '\\([^)]*\\) \\{ if \\(hamGerek\\('), f);
+  assert.match(a, /oz && \(S\.ir\.ayar\.grup \|\| S\.ir\.ayar\.eksik === 'fiml' \|\| \['mlm', 'adf', 'dwls'\]\.includes/); assert.match(a, /oz && !oz\.ort && \(S\.ir\.ayar\.ortalama/); assert.match(a, /if \(!SEMM\.ic\.chol\(S2\)\) return 'Matris pozitif tanımlı değil/);
+});
+t('J4 yapay zekâ: SEM kartı uygulama:\'sem\' ile gider; istem SEM\'e göre; sayı bekçisi ve kota aynı yol', () => {
+  const fn = read('supabase/functions/analiz-acikla/index.ts'); assert.match(fn, /const sem = b\.uygulama === 'sem'/); assert.match(fn, /SISTEM\(dil, sem\)/); assert.match(fn, /değişiklik indekslerini kuram olmadan/);
+  const a = read(K + 'sem-app.js'); assert.match(a, /AI\.metin\[id\] = \{ imza: s\.imza/); assert.match(a, /m\.imza === S\.sonuc\.imza/);
+});
+t('J5 bulut göçü: RLS açık, yazma yalnız sem_proje_yaz (insert/update politikası yok), anon yetkisiz, iyimser kilit, son 20 sürüm, 100 proje', () => {
+  const g = read('supabase/migrations/20261219_sem_bulut.sql');
+  for (const tb of ['sem_projeler', 'sem_proje_surumleri']) assert.match(g, new RegExp(`alter table public\\.${tb} enable row level security`));
+  assert.doesNotMatch(g, /create policy [^\n]* for (insert|update|all)/); assert.match(g, /revoke all on function public\.sem_proje_yaz\([^)]*\) from public, anon/);
+  assert.match(g, /p_beklenen is distinct from r\.surum then raise exception 'cakisma'/); assert.match(g, /offset 20 limit 1/); assert.match(g, />= 100 then raise exception 'sinir'/); assert.match(g, /is_anonymous/);
+  assert.match(g, /security definer set search_path = public/);
+});
+t('J6 doğrulama raporu: gömülü yayımlanmış değerler geliştirme testlerindekiyle aynı (B3, B4, H1)', () => {
+  const a = read(K + 'sem-app.js'), sh = a.slice(a.indexOf('const DOGRU_REF'), a.indexOf('function dogrulamaRaporu'));
+  for (const v of ['85.306', '918.852', '0.931', '0.896', '0.092', '0.071', '0.114', '0.065', '-3737.745', '7517.49', '7595.339', '38.125', '0.995', '0.993', '0.035', '0.044', '3157.582', '3229.424']) assert.ok(sh.includes(v), v);
+  for (const [k, v] of Object.entries({ configural: '115.851, 48', metric: '124.044, 54', scalar: '164.103, 60' })) assert.ok(a.includes(`${k}: [${v}]`), k);
+  for (const [, h, k, v] of [[0, 'x2', 'visual', 0.5535], [0, 'x9', 'speed', 1.0815]]) { const ref = REF.hs_normal.est.find((e) => e[1] === h && e[2] === k)[3]; yakin(ref, v, 1e-4, h); }
+});
+
+t('J7 özet veride ortalamalar: kovaryans + ortalama vektöründen ortalama yapılı model (gizil büyüme) = ham veriyle (Wishart ve normal χ²)', () => {
+  const r = R(`(() => { const d = veri('buyume'), m = SM.derle(SM.sozdizimiOku(ORNEK.buyume.model, d.vars.map((v) => v.name))), cols = m.gozlenen.map((a) => d.cols[d.vars.findIndex((v) => v.name === m.veriAdi[a])]), n = cols[0].length, ort = cols.map((c) => c.reduce((a, b) => a + b, 0) / n), S = cols.map((a, i) => cols.map((b, j) => a.reduce((s, x, k) => s + (x - ort[i]) * (b[k] - ort[j]), 0) / (n - 1)));
+    return ['wishart', 'normal'].map((lik) => [SEMM.kestirCok(m, [{ ad: 'T', ozet: { N: n, S, ort } }], { olabilirlik: lik, ortalama: true }).chi2, SEMM.kestirCok(m, [{ ad: 'T', cols }], { olabilirlik: lik, ortalama: true }).chi2]); })()`);
+  for (const [a, b] of r) yakin(a, b, 1e-6, 'özet ↔ ham'); yakin(r[1][0], 4.549993, 1e-5, 'büyüme χ² (bağımsız SciPy)');
+  assert.throws(() => R(`SEMM.kestirCok(SM.derle(SM.sozdizimiOku('a =~ x1 + x2 + x3', ['x1','x2','x3'])), [{ ad: 'T', ozet: { N: 50, S: [[1,.3,.3],[.3,1,.3],[.3,.3,1]] } }], { ortalama: true })`), /ortalama vektörü/);
+});
+const MI = JSON.parse(read('tests/fixtures/sem-mi.json'));
+t('J8 çoklu atama birleştirmesi = bağımsız numpy/scipy (Rubin: tahmin, S.H., ν, λ, p; D2: F ve p; tamamlanmamış beta)', () => {
+  for (const c of MI.rubin) { const r = R(`SEMM.rubin(${JSON.stringify(c.Q)}, ${JSON.stringify(c.U)})`); for (const k of ['est', 'se', 'nu', 'fmi', 't']) yakin(r[k], c[k], 1e-9 * Math.max(1, Math.abs(c[k])), k); yakin(r.p, c.p, 1e-10, 'p'); }
+  for (const c of MI.d2) { const r = R(`SEMM.d2Birlestir(${JSON.stringify(c.chi)}, ${c.k})`); yakin(r.D2, c.D2, 1e-10, 'D2'); yakin(r.df2, c.df2, 1e-8 * c.df2, 'sd2'); yakin(r.p, c.p, 1e-10, 'p'); }
+  for (const [a, b, x, v] of MI.beta) yakin(R(`SEMM.betai(${a}, ${b}, ${x})`), v, 1e-12, `I(${a},${b},${x})`);
+});
+t('J9 çoklu atama (doğru model, MAR eksik): birleştirilmiş tahmin ve S.H. FIML\'e yakın; eksik veri yoksa açık hata', () => {
+  const S9 = new Function(read(K + 'sem-motor.js') + '\nreturn SEMM;')();
+  const o = R(`(() => { const d = veri('hs'), m = SM.derle(SM.sozdizimiOku(${JSON.stringify(HS)}, d.vars.map((v) => v.name))), c = m.gozlenen.map((a) => d.cols[d.vars.findIndex((v) => v.name === m.veriAdi[a])]); return { m, O: SEMM.kestirCok(m, [{ ad: 'T', cols: c }], { ortalama: true, olabilirlik: 'normal' }).gruplar[0] }; })()`);
+  let a = 99; const rnd = () => ((a = (a * 1103515245 + 12345) % 2147483648) / 2147483648), g = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); }, L = S9.ic.chol(o.O.Sg), N = 800, cols = Array.from({ length: 9 }, () => []);
+  for (let r2 = 0; r2 < N; r2++) { const z = Array.from({ length: 9 }, g); for (let i = 0; i < 9; i++) { let v = o.O.mu[i]; for (let k = 0; k <= i; k++) v += L[i][k] * z[k]; cols[i].push(v); } }
+  for (let r2 = 0; r2 < N; r2++) { if (cols[6][r2] > o.O.mu[6] && rnd() < 0.5) cols[8][r2] = null; if (rnd() < 0.15) cols[1][r2] = null; }
+  const F = S9.kestirCok(o.m, [{ ad: 'T', cols }], { fiml: true, ortalama: true, olabilirlik: 'normal' }).gruplar[0].satir;
+  for (const am of ['doymus', 'model']) { const C = S9.cokluAtama({ model: o.m, cols, m: 30, tohum: 5, olabilirlik: 'normal', atamaModeli: am });
+    for (const s of C.satir.filter((x) => !x.sabit && x.tur === 'yol')) { const f = F.find((x) => x.tur === s.tur && x.k === s.k && x.h === s.h); assert.ok(Math.abs(s.est - f.deger) < 0.6 * f.se, `${am} ${s.h}: ${s.est} ↔ ${f.deger}`); assert.ok(s.se / f.se > 0.85 && s.se / f.se < 1.25, `${am} ${s.h} S.H. ${s.se} ↔ ${f.se}`); } }
+  assert.throws(() => S9.cokluAtama({ model: o.m, cols: cols.map((c) => c.map((x) => (x === null ? 0 : x))), m: 5 }), /eksik değer yok/);
+});
+t('J10 Bayes öncülleri: normal öncüllü tek değişkenli modelin sonsalı = sayısal tümlev (numpy ızgara); düzgün öncül sınırları korunur; ESS ve iz üretilir', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-bayes-oncul.json')), S9 = new Function(read(K + '../../stat/kaynak/io.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '') + read(K + 'sem-motor.js') + read(K + 'sem-model.js') + '\nreturn { SEMM, SM };')();
+  const m = S9.SM.derle(S9.SM.sozdizimiOku('x1 ~~ x1', ['x1'])), B = S9.SEMM.bayes({ model: m, cols: [F.x], ornek: 40000, isinma: 3000, tohum: 2, oncul: { 'ortalama|x1|x1': { tur: 'normal', m: 4, s: 0.1 } } });
+  const mu = B.ozet.find((x) => x.anahtar === 'ortalama|x1|x1'), v = B.ozet.find((x) => x.anahtar === 'varyans|x1|x1');
+  yakin(mu.ort, F.mu_ort, 0.01, 'μ sonsal ort'); yakin(mu.sd, F.mu_sd, 0.008, 'μ sonsal SS'); yakin(v.ort, F.v_ort, 0.05, 'σ² sonsal ort'); yakin(v.sd, F.v_sd, 0.04, 'σ² sonsal SS'); assert.ok(B.rhatMax < 1.01);
+  const B2 = S9.SEMM.bayes({ model: m, cols: [F.x], ornek: 8000, isinma: 2000, tohum: 3, oncul: { 'ortalama|x1|x1': { tur: 'duzgun', a: 5.0, b: 5.2 } } }), mu2 = B2.ozet.find((x) => x.anahtar === 'ortalama|x1|x1');
+  assert.ok(mu2.alt >= 5.0 && mu2.ust <= 5.2, `${mu2.alt} ${mu2.ust}`); assert.ok(mu2.ess > 100); assert.equal(mu2.iz.length, 3); assert.equal(mu2.iz[0].length, 120); assert.ok(mu.duyar < -3, 'kayma görünür');
+});
+/* --- K: program düzenleyici --- */
+const PRG = require(path.join(kok, K, 'sem-program.js')), isciKur = () => { const temiz = (f) => read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), self = { postMessage() {} }; return new Function('self', temiz('sem-motor.js') + temiz('sem-model.js') + PRG.ISCI + '\nreturn self;')(self); };
+t('K1 program düzenleyici: örnek betikler çalışır; tek faktör HS χ² = lavaan 312.264 (normal), üç faktör = referans; fark testi; hata satır numarası', () => {
+  const W = isciKur(), d = R(`(() => { const d = veri('hs'); return { ad: d.vars.map((v) => v.name), cols: d.cols }; })()`), cal = (kod, lik) => W.PROG_CALISTIR({ kod, veri: d, olabilirlik: lik || 'wishart' });
+  for (const [k, o] of Object.entries(PRG.ORNEK_PROG)) { const r = cal(o.kod); assert.equal(r.hata, null, k + ': ' + r.hata); assert.ok(r.cikti.length, k); }
+  const r = cal(`const a = acx.kestir(acx.model('g =~ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9'), { olabilirlik: 'normal' }), b = acx.kestir(acx.model(${JSON.stringify(HS)}), { olabilirlik: 'normal' }), f = acx.fark(a, b); acx.yaz(a.chi2, a.df, b.chi2, f.ddf, f.dchi2);`).cikti[0].metin.split(' ').map(Number);
+  yakin(r[0], 312.264, 5e-4, 'tek faktör χ² (lavaan)'); assert.equal(r[1], 27); yakin(r[2], REF.hs_normal.chi2, 1e-3, 'üç faktör'); assert.equal(r[3], 3); yakin(r[4], r[0] - r[2], 2e-3, 'Δχ²');
+  assert.match(cal('acx.yaz(1)\nyokBoyle()').hata, /yokBoyle is not defined \(satır 2\)/); assert.match(cal('acx.kestir(acx.model("a =~ q1 + q2 + q3"))').hata, /Veride olmayan değişken|q1/);
+});
+t('K2 betik yalıtımı: ağ/depolama işlevleri yok, sonsuz döngüye süre sınırı ve Durdur; çıktı sınırı; uygulamada kart ve proje dosyasında saklama', () => {
+  const W = isciKur(), r = W.PROG_CALISTIR({ kod: "acx.yaz(typeof fetch, typeof XMLHttpRequest, typeof importScripts, typeof WebSocket, typeof indexedDB)", veri: { ad: ['x'], cols: [[1, 2, 3]] } });
+  assert.equal(r.cikti[0].metin, 'undefined undefined undefined undefined undefined'); assert.match(W.PROG_CALISTIR({ kod: 'for (let i = 0; i < 3000; i++) acx.yaz(i)', veri: { ad: ['x'], cols: [[1]] } }).hata, /Çıktı sınırı/);
+  assert.match(PRG.ISCI, /Object\.defineProperty\(self, k, \{ value: undefined, configurable: false, writable: false \}\)/);
+  const a = read(K + 'sem-app.js'); assert.match(a, /setTimeout\(\(\) => bitir\(null, 'Süre sınırı \(60 sn\) aşıldı/); assert.match(a, /new Blob\(\[SEMM_KAYNAK, '\\n', SM_KAYNAK, '\\n', PROG\.ISCI\]/); assert.match(a, /S\.ir\.program = ta\.value/); assert.match(a, /'program', 'notlar', 'soz'\]/);
+  assert.match(read(K + 'birlestir.js'), /const SM_KAYNAK = /); assert.ok(read('analiz/sem/index.html').includes('const SM_KAYNAK = '));
+});
+
+/* --- L: WLSMV (sıralı / sansürlü) --- */
+const WL = JSON.parse(read('tests/fixtures/sem-wlsmv.json'));
+t('L1 WLSMV (6 sıralı gösterge, 2 faktör) = bağımsız numpy/scipy: polikorik R, Γ köşegeni, DWLS tahminleri, sağlam S.H., T, ölçek a, kaydırma b, χ²_WLSMV ve p', () => {
+  const F = WL.sirali, { h, rows } = csvOku('tests/fixtures/sem-sirali.csv'), m = modelOf('A =~ m1 + m2 + m3\nB =~ m4 + m5 + m6'), cols = m.gozlenen.map((a) => rows.map((x) => x[h.indexOf(a)])), r = SEMMd.kestirSirali(m, cols, cols.map(() => true)), G = SEMMd.siraliGamma(cols, cols.map(() => 'sirali'));
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) yakin(r.R[i][j], F.R[i][j], 1e-6, `R[${i}][${j}]`); G.G.forEach((row, a) => yakin(row[a], F.Gdiag[a], 1e-5 * F.Gdiag[a], `Γ[${a}]`)); yakin(G.G[0][1], F.G01, 1e-5 * Math.abs(F.G01), 'Γ[0][1]');
+  const est = (hh, k) => r.satir.find((x) => x.tur === 'yol' && x.h === hh && x.k === k); for (const [ad, hh, k] of [['m2', 'm2', 'A'], ['m3', 'm3', 'A'], ['m5', 'm5', 'B'], ['m6', 'm6', 'B']]) { yakin(est(hh, k).deger, F.theta[ad], 2e-6, ad); yakin(est(hh, k).se, F.se[ad], 2e-5 * F.se[ad], ad + ' S.H.'); }
+  const fac = (tur, hh, k) => r.satir.find((x) => x.tur === tur && ((x.h === hh && x.k === k) || (x.h === k && x.k === hh))); yakin(fac('varyans', 'A', 'A').deger, F.theta.phiA, 2e-6, 'φA'); yakin(fac('kovaryans', 'A', 'B').deger, F.theta.phiAB, 2e-6, 'φAB'); yakin(fac('kovaryans', 'A', 'B').se, F.se.phiAB, 2e-5 * F.se.phiAB, 'φAB S.H.');
+  yakin(r.wlsmv.T, F.T, 1e-5, 'T'); yakin(r.wlsmv.a, F.a, 1e-6, 'a'); yakin(r.wlsmv.b, F.b, 1e-6, 'b'); yakin(r.chi2, F.Tss, 1e-5, 'χ² WLSMV'); assert.equal(r.df, F.df); yakin(r.uyum.p, F.p, 1e-6, 'p');
+  assert.ok(r.uyum.cfi !== undefined && r.uyum.rmsea !== undefined && r.uyum.tli !== undefined);
+});
+t('L2 karma veri (2 sıralı, 2 sürekli, 1 soldan sansürlü tobit) = bağımsız numpy/scipy: tobit μ/σ, poliseri/sansürlü korelasyonlar, tahmin, S.H., χ²', () => {
+  const F = WL.karma, { h, rows } = csvOku('tests/fixtures/sem-karma.csv'), m = modelOf('F =~ y1 + y2 + y3 + y4 + y5'), cols = m.gozlenen.map((a) => rows.map((x) => x[h.indexOf(a)])), r = SEMMd.kestirSirali(m, cols, [true, true, false, { sansur: { alt: 4, ust: null } }, false]);
+  yakin(r.sansur[3].mu, F.tobit[0], 1e-6, 'tobit μ'); yakin(r.sansur[3].sd, F.tobit[1], 1e-6, 'tobit σ'); assert.equal(r.sansur[3].nAlt, F.nSansur);
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) yakin(r.R[i][j], F.R[i][j], 1e-6, `R[${i}][${j}]`);
+  ['y2', 'y3', 'y4', 'y5'].forEach((a, i) => { const s = r.satir.find((x) => x.tur === 'yol' && x.h === a && x.k === 'F'); yakin(s.deger, F.theta[i], 2e-6, a); yakin(s.se, F.se[i], 3e-5 * F.se[i], a + ' S.H.'); });
+  yakin(r.chi2, F.Tss, 2e-5, 'χ²'); assert.ok(r.uyari.some((u) => u.kod === 'sansur'));
+});
+/* --- M: karışım modelleri --- */
+const KR = JSON.parse(read('tests/fixtures/sem-karisim.json'));
+t('M1 karışım (EM) = scikit-learn GaussianMixture: full / tied / diag, K = 2 ve 3 (log-olabilirlik, oranlar, ortalamalar)', () => {
+  const { h, rows } = csvOku('tests/fixtures/sem-karisim.csv'), full = 'u1 ~~ u2 + u3 + u4\nu2 ~~ u3 + u4\nu3 ~~ u4', diag = 'u1 ~~ u1\nu2 ~~ u2\nu3 ~~ u3\nu4 ~~ u4';
+  for (const [ad, soz, esit] of [['full', full, {}], ['tied', full, { gozlenen: true }], ['diag', diag, {}]]) for (const K of [2, 3]) { const m = modelOf(soz), cols = m.gozlenen.map((a) => rows.map((x) => x[h.indexOf(a)])), r = SEMMd.karisim({ model: m, cols, K, esit, baslangic: 10, tohum: 1, seHesapla: false }), R = KR[ad + K], o = r.pi.map((v, k) => k).sort((a, b) => r.pi[b] - r.pi[a]);
+    yakin(r.ll, R.ll, 1e-3, `${ad}${K} LL`); o.forEach((k, j) => { yakin(r.pi[k], R.pi[j], 1e-4, `${ad}${K} π`); ['u1', 'u2', 'u3', 'u4'].forEach((v, i) => yakin(r.siniflar[k].satir.find((x) => (x.tur === 'ortalama' || x.tur === 'kesisim') && x.h === v).deger, R.mu[j][i], 2e-3, `${ad}${K} μ`)); }); assert.ok(r.tekrar >= 2, 'LL tekrarı'); }
+});
+t('M2 karışım S.H. (gözlenen bilgi) = bağımsız numpy sayısal Hessian; entropi, BIC ve sınıf üyeliği; K = 1 = tek grup ML', () => {
+  const { h, rows } = csvOku('tests/fixtures/sem-karisim.csv'), m = modelOf('u1 ~~ u1\nu2 ~~ u2\nu3 ~~ u3\nu4 ~~ u4'), cols = m.gozlenen.map((a) => rows.map((x) => x[h.indexOf(a)])), r = SEMMd.karisim({ model: m, cols, K: 2, esit: {}, baslangic: 10, tohum: 1 }), b = r.pi[0] > r.pi[1] ? 0 : 1, R = KR.diag2se;
+  ['u1', 'u2', 'u3', 'u4'].forEach((v, i) => { const s = r.siniflar[b].satir.find((x) => x.tur === 'ortalama' && x.h === v), w = r.siniflar[b].satir.find((x) => x.tur === 'varyans' && x.h === v); yakin(s.deger, R.mu1[i], 1e-4, v); yakin(s.se, R.se_mu1[i], 2e-3 * R.se_mu1[i], v + ' S.H.'); yakin(w.se, R.se_v1[i], 2e-3 * R.se_v1[i], v + ' var S.H.'); });
+  yakin(r.piSe[b], R.se_pi, 2e-3 * R.se_pi, 'π S.H.'); yakin(r.bic, -2 * r.ll + r.npar * Math.log(r.N), 1e-9, 'BIC'); assert.ok(r.entropi > 0 && r.entropi < 1); assert.equal(r.sayi.reduce((a, c) => a + c, 0), r.N);
+  const r1 = SEMMd.karisim({ model: m, cols, K: 1, seHesapla: false }), ml = SEMMd.kestirCok(m, [{ ad: 'T', cols }], { olabilirlik: 'normal', ortalama: true }); yakin(r1.ll, ml.uyum.ll, 1e-6, 'K = 1 LL');
+  const a = read(K + 'sem-app.js'); assert.match(a, /function karisimUyeEkle\(\)/); assert.match(a, /kullanıcı isteğiyle karışım sınıf üyelikleri eklendi/); assert.match(read(K + 'sem-cikti.js'), /data-kar-ekle/);
+});
+
 
 /* --- F: AMOS yakınlığı (ölçülür; her faz sonunda raporlanır) --- */
 t('F1 AMOS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur, eksikler bir faza bağlı ya da açıkça planlanmamış', () => {
