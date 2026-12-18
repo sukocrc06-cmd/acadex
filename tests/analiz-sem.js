@@ -42,7 +42,7 @@ t('A3 yayın: /analiz/sem sonuna / eklenir, /analiz/(.*) önbelleksiz; birleşti
 });
 t('A4 dışarıya giden yollar sayılı: yazı tipi, tembel SheetJS/supabase-js; Açıkla yalnız kart tablosu, bulut yalnız işaretliyse veri', () => {
   const html = read('analiz/sem/index.html'), uzak = new Set([...html.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]));
-  for (const u of uzak) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/, u);
+  for (const u of uzak) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/doi\.org$/, u);   /* doi.org: Faz 7 kaynakçasında yalnız metin (istek yok) */
   const app = read(K + 'sem-app.js'); assert.doesNotMatch(app, /fetch\(|XMLHttpRequest/);
   assert.deepEqual([...app.matchAll(/functions\.invoke\(([^,]+)/g)].map((m) => m[1]), ['AI.FN']); assert.match(app, /FN: 'analiz-acikla'/);
   const gov = app.slice(app.indexOf('function aiGovde'), app.indexOf('async function aiAcikla')); assert.doesNotMatch(gov, /S\.veri|cols/); assert.match(gov, /uygulama: 'sem'/);
@@ -508,6 +508,50 @@ t('N1 dosya açma: <input type=file> belgeye eklenir (ayrık girdi çöpe gidinc
   assert.ok(f.indexOf('appendChild(i)') < f.indexOf('i.click()'), 'girdi tıklanmadan önce belgeye eklenmeli');
   assert.match(a, /function cokNeden\(\)/); assert.doesNotMatch(a, /'Bu analiz tek grupla çalışır; grubu kaldırın\.'/);
   assert.match(a, /data-ipucu="\$\{t\} \(\$\{k\}\)" aria-label="\$\{t\} \(\$\{k\}\)"/);
+});
+/* --- Faz 7 (19.12.2026): uyum ölçütleri kaynak tablosu + İngilizce çıktı --- */
+const c7 = { console, Math, JSON, Float64Array, Array, Number, Object, Set, Map, isFinite, isNaN, Date, String, Error, RegExp, Uint8Array, Uint32Array, TextEncoder }; vm.createContext(c7);
+for (const f of ['../../stat/kaynak/io.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-rapor.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c7, { filename: f });
+const R7 = (e) => vm.runInContext(e, c7);
+R7(`var veri = (k) => { const { rows } = IO.parseCSV(ORNEK[k].csv.replace(/\\\\n/g, '\\n'), ','); return IO.fromMatrix(rows, { delim: ',' }); };
+   var kur = (k, soz, lik) => { const d = veri(k), ir = SM.sozdizimiOku(soz, d.vars.map((v) => v.name)), m = SM.derle(ir); const cols = m.gozlenen.map((a) => d.cols[d.vars.findIndex((v) => v.name === m.veriAdi[a])]); return { ir, m, r: SEMM.kestir(m, SEMM.momentler(cols), { olabilirlik: lik }) }; };`);
+t('O1 uyum ölçütleri: kaynak eşikleri yayımlandığı gibi (Hu ve Bentler 1999; Schermelleh-Engel ve ark. 2003; Browne ve Cudeck 1993 / MacCallum ve ark. 1996 / Bentler ve Bonett 1980); sınır değerler dahil; kaynakça tam', () => {
+  const O = R7('OLC'), hb = O.SETLER.hb.o, se = O.SETLER.se.o, kl = O.SETLER.kl.o;
+  assert.deepEqual([hb.cfi.iyi, hb.tli.iyi, hb.rmsea.iyi, hb.srmr.iyi], [0.95, 0.95, 0.06, 0.08]);
+  assert.deepEqual([se.cmindf.iyi, se.cmindf.kabul, se.rmsea.iyi, se.rmsea.kabul, se.srmr.iyi, se.srmr.kabul, se.nfi.iyi, se.nfi.kabul, se.tli.iyi, se.tli.kabul, se.cfi.iyi, se.cfi.kabul, se.gfi.iyi, se.gfi.kabul, se.agfi.iyi, se.agfi.kabul], [2, 3, 0.05, 0.08, 0.05, 0.1, 0.95, 0.9, 0.97, 0.95, 0.97, 0.95, 0.95, 0.9, 0.9, 0.85]);
+  assert.deepEqual([kl.rmsea.iyi, kl.rmsea.kabul, kl.rmsea.orta, kl.nfi.kabul, kl.tli.kabul], [0.05, 0.08, 0.1, 0.9, 0.9]);
+  assert.equal(O.durum(hb.cfi, 0.95), 'iyi'); assert.equal(O.durum(hb.cfi, 0.9499), 'disi'); assert.equal(O.durum(se.rmsea, 0.08), 'kabul'); assert.equal(O.durum(kl.rmsea, 0.09), 'orta'); assert.equal(O.durum(kl.rmsea, 0.1001), 'disi');
+  const kc = O.kaynakca('kl').join('\n'); ['10.1037/1082-989X.1.2.130', '10.1037/0033-2909.88.3.588', 'Testing structural equation models (pp. 136–162)', 'Principles and practice of structural equation modeling (4th ed.)'].forEach((x) => assert.ok(kc.includes(x), x));
+  assert.ok(O.kaynakca('hb').join('').includes('10.1080/10705519909540118')); assert.ok(O.kaynakca('se').join('').includes('Methods of Psychological Research Online, 8(2), 23–74'));
+});
+t('O2 ölçüt paragrafı yalnız motor sayılarından, iki dilde; karar cümlesi yok; df = 0 ya da uyum yoksa kart yok; kart yalnız AMOS çıktısına eklenir (yeni kestirim yok)', () => {
+  const u = R7(`kur('hs', ORNEK.hs.model, 'wishart').r.uyum`), O = R7('OLC');
+  const trp = O.paragraf(u, 'hb', 'tr'), enp = O.paragraf(u, 'hb', 'en');
+  assert.ok(trp.includes(`χ²(${u.df}) = ${u.chi2.toFixed(2)}`) && enp.includes(`χ²(${u.df}) = ${u.chi2.toFixed(2)}`));
+  assert.ok(trp.includes(`RMSEA (${u.rmsea.toFixed(3).replace(/^0/, '')})`) && trp.includes("Hu ve Bentler'in (1999)") && enp.includes('Hu and Bentler (1999)'));
+  assert.doesNotMatch(trp + enp, /kabul edilmiştir|reddedil|model doğrulan|confirmed|accepted the model|the model was supported/i);
+  assert.ok(trp.includes('Kline (2016)') && enp.includes('Kline (2016)'));
+  for (const s of ['se', 'kl']) { assert.ok(O.paragraf(u, s, 'tr').length > 100); assert.ok(!/[çğıöşüİ]/.test(O.paragraf(u, s, 'en').replace(/Schermelleh-Engel|Müller/g, ''))); }
+  assert.equal(O.kart(Object.assign({}, u, { df: 0 }), {}), null); assert.equal(O.kart(null, {}), null);
+  const k = O.kart(u, { olcut: 'se' }); assert.equal(k.id, 'olcut'); assert.match(k.govde, /<option value="se" selected>/); assert.match(k.govde, /data-dil="tr"/); assert.match(k.govde, /data-dil="en" hidden/);
+  const a = read(K + 'sem-app.js'); assert.match(a, /OLC\.kart\(s\.r\.uyum, S\.ir\.ayar\)/); assert.match(a, /OLC\.kart\(s\.rc\.uyum, S\.ir\.ayar\)/); assert.match(a, /'uyum', 'olcut'/);
+});
+t('O3 İngilizce çıktı: bilinen bütün kart metinleri (tests/fixtures/sem-dil-metin.json) çevrilir; değişken/gizil/grup adları çevrilmez; sözdizimi yorumları çevrilir, kod satırı değişmez', () => {
+  const D = R7('DIL'), F = JSON.parse(read('tests/fixtures/sem-dil-metin.json')), h = new Set(F.haric), kalan = F.metinler.filter((x) => D.turkceMi(D.metin(x, h), h));
+  assert.equal(kalan.length, 0, 'çevrilmeyen: ' + kalan.slice(0, 5).join(' | ')); assert.ok(F.metinler.length > 400);
+  for (const [k, v] of D.SOZ) assert.ok(!/[çğıöşüÇĞİÖŞÜ]/.test(v), k);
+  assert.equal(D.metin('Kesişim', new Set(['Kesişim'])), 'Kesişim'); assert.equal(D.metin('Kesişim', new Set()), 'Intercept'); assert.equal(D.metin('Görsel (varyans)', new Set(['Görsel'])), 'Görsel (variance)');
+  assert.equal(D.yorumlar('# ölçme modeli\nGörsel =~ x1 + x2\n# kovaryanslar'), '# measurement model\nGörsel =~ x1 + x2\n# covariances');
+});
+t('O4 APA paragrafı iki dilde aynı sayılarla (PD); Word raporu İngilizcede "Table/Figure/Note" ve en-US; arayüz bağlantıları (dil seçici, menü, kopyala/Word/Excel/AI dil süzgecinden geçer)', () => {
+  const k = R7(`(() => { const o = kur('pd', ORNEK.pd.model, 'wishart'); return SC.kartlar(o.r, o.m, {}).find((x) => x.id === 'ozet').govde; })()`);
+  const tr_ = k.match(/data-dil="tr"><span class="lbl">[^<]*<\/span>([\s\S]*?)<\/div>/)[1], en_ = k.match(/data-dil="en" hidden><span class="lbl">[^<]*<\/span>([\s\S]*?)<\/div>/)[1];
+  const say = (x) => (x.replace(/<[^>]+>/g, '').match(/(?<![A-Za-z\d.])[-−]?\d*\.?\d+/g) || []).filter((v) => !['90'].includes(v)).join(' ');
+  assert.equal(say(tr_), say(en_)); assert.match(en_, /^The model was estimated with maximum likelihood on 75 observations\./); assert.match(en_, /The path from ind60 to dem60 was significant/);
+  const P = [{ tur: 'tablo', baslik: 'Fit', bas: ['A', 'B'], satirlar: [['x', '1']], not: 'n' }], b = Buffer.from(R7('RAPOR').docx(P, { dil: 'en' })).toString('latin1'), bt = Buffer.from(R7('RAPOR').docx(P, {})).toString('latin1');
+  assert.ok(b.includes('Table 1') && b.includes('en-US') && b.includes('Note.') && !b.includes('Tablo 1')); assert.ok(bt.includes('Tablo 1') && bt.includes('tr-TR'));
+  const a = read(K + 'sem-app.js'); assert.match(a, /data-dil-sec="en"/); assert.match(a, /'Çıktı dili: English'/); assert.match(a, /SC\.metne\(kartDil\(k\)\.govde\)/); assert.match(a, /parcaDil\(RAPOR\.kartParcala\(k\.govde\)\)/); assert.match(a, /RAPOR\.kartParcala\(DIL\.uygula\(k\.govde, 'tr'\)\)/); assert.match(a, /lang="\$\{dil\(\)\}"/);
+  assert.match(a, /function gorunumAyar\(fn\) \{ fn\(\); kaydetGecikmeli\(\);/, 'dil ve ölçüt seçimi modeli bayatlatmaz, geri al adımı değildir');
 });
 console.log(`\n${gec} geçti, ${kal} kaldı`);
 process.exit(kal ? 1 : 0);

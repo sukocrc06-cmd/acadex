@@ -8,6 +8,7 @@
    ========================================================================== */
 const RAPOR = (() => {
   'use strict';
+  let RDIL = 'tr';   /* Faz 7: docx() çağrısının dili (Tablo/Table, Şekil/Figure, Not./Note., w:lang) */
   /* ---------- ZIP (STORE) ---------- */
   const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -37,18 +38,19 @@ const RAPOR = (() => {
     const hucre = (v, i, ust, alt, kalin) => `<w:tc><w:tcPr>${cizgi(ust, alt)}</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="${i === 0 ? 'left' : 'right'}"/></w:pPr>${kosu(v, { b: kalin, sz: 18 })}</w:p></w:tc>`;
     const satir = (r, ust, alt, kalin) => `<w:tr>${Array.from({ length: kol }, (_, i) => hucre(r[i] ?? '', i, ust, alt, kalin)).join('')}</w:tr>`;
     const n = t.satirlar.length;
-    return para(kosu(`Tablo ${no}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(t.baslik, { i: true }), { sonra: 60 })
+    return para(kosu(`${RDIL === 'en' ? 'Table' : 'Tablo'} ${no}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(t.baslik, { i: true }), { sonra: 60 })
       + `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLook w:val="0000"/></w:tblPr>${t.bas.length ? satir(t.bas, true, true, false) : ''}${t.satirlar.map((r, i) => satir(r, !t.bas.length && i === 0, i === n - 1, false)).join('')}</w:tbl>`
-      + (t.not ? para(zengin('*Not.* ' + t.not, { sz: 18 }), { once: 60 }) : '');
+      + (t.not ? para(zengin((RDIL === 'en' ? '*Note.* ' : '*Not.* ') + t.not, { sz: 18 }), { once: 60 }) : '');
   }
   function resimXml(r, no) {
     const emu = 9525, cx = Math.round(r.gen * emu), cy = Math.round(r.yuk * emu);
-    return para(kosu(`Şekil ${no}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(r.baslik, { i: true }), { sonra: 60 })
+    return para(kosu(`${RDIL === 'en' ? 'Figure' : 'Şekil'} ${no}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(r.baslik, { i: true }), { sonra: 60 })
       + para(`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${no}" name="Şekil ${no}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${no}" name="sekil${no}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdResim${no}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`, { hizala: 'center' })
-      + (r.not ? para(zengin('*Not.* ' + r.not, { sz: 18 })) : '');
+      + (r.not ? para(zengin((RDIL === 'en' ? '*Note.* ' : '*Not.* ') + r.not, { sz: 18 })) : '');
   }
   /* parcalar: [{tur:'baslik'|'altbaslik'|'paragraf'|'not'|'tablo'|'resim', ...}] → Uint8Array (.docx) */
   function docx(parcalar, meta = {}) {
+    RDIL = meta.dil === 'en' ? 'en' : 'tr';
     let tNo = 0, rNo = 0; const resimler = [];
     const govde = parcalar.map((p) => {
       if (p.tur === 'baslik') return para(kosu(p.metin, { b: true, sz: 32 }), { stil: 'Heading1', sonra: 200 });
@@ -61,7 +63,7 @@ const RAPOR = (() => {
     }).join('');
     const ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
     const belge = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${ns}><w:body>${govde}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-    const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="tr-TR"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>`;
+    const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="${meta.dil === 'en' ? 'en-US' : 'tr-TR'}"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>`;
     const tur = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
     const kok = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
     const iliski = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStil" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${resimler.map((r) => `<Relationship Id="rIdResim${r.no}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/sekil${r.no}.png"/>`).join('')}</Relationships>`;
