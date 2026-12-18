@@ -290,9 +290,74 @@ t('H5 eşitlik anahtarları: metrikte yükler gruplarda ortak; ölçekte ilk gru
 t('H6 arayüz: Analiz menüsünde ortalama, FIML, çoklu grup ve değişmezlik; çoklu grup/FIML\'de desteklenmeyen kartlar gösterilmez ve bu söylenir', () => {
   const a = read(K + 'sem-app.js'), c = read(K + 'sem-cikti.js');
   for (const m of ['Ortalamaları ve kesişimleri kestir', 'Eksik veri: tam bilgi ML (FIML)', "['Çoklu grup analizi…', () => grupDiyalog(false)]", "['Ölçme değişmezliği testi…', () => grupDiyalog(true)]"]) assert.ok(a.includes(m), m);
-  assert.doesNotMatch(a, /\(Faz 4\)', null\]/); assert.match(a, /if \(S\.ir\.ayar\.grup \|\| S\.ir\.ayar\.eksik === 'fiml'\) return calistirCok\(model, cols\);/);
+  assert.doesNotMatch(a, /\(Faz 4\)', null\]/); assert.match(a, /if \(S\.ir\.ayar\.grup \|\| S\.ir\.ayar\.eksik === 'fiml' \|\| \(S\.ir\.ayar\.ortalama && Object\.keys\(S\.ir\.ortAyar \|\| \{\}\)\.length\)\) \{[^}]*return calistirCok\(model, cols\); \}/);
   assert.match(c, /eksik veriyle değişiklik indeksleri, artık momentler ve bootstrap verilmez/); assert.match(c, /Değişiklik indeksleri, bootstrap ve aracılık bu fazda tek grupta çalışır/);
   assert.match(c, /ΔCFI ≥ −\.010 \(Cheung ve Rensvold, 2002\) ve ΔRMSEA ≤ \.015 \(Chen, 2007\)/); assert.match(c, /x\.dcfi >= -0\.01 && \(x\.drmsea === null \|\| x\.drmsea <= 0\.015\)/);
+});
+
+/* --- I: Faz 5 (kestirim yöntemleri, sağlam ML, özyinelemesiz, büyüme, ikinci düzey, belirtim araması, atama, sıralı veri, Bayes) --- */
+/* ağır hesaplar vm dışında (vm küresel aramaları yavaşlatır): motorun kendisi doğrudan yüklenir */
+const SEMMd = new Function(read(K + 'sem-motor.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '') + '\nreturn SEMM;')();
+const csvOku = (f) => { const L = read(f).trim().split(/\r?\n/), h = L[0].split(','), rows = L.slice(1).map((l) => l.split(',').map(Number)); return { h, rows }; };
+const modelOf = (soz) => JSON.parse(JSON.stringify(R(`SM.derle(SM.sozdizimiOku(${JSON.stringify(soz)}, null))`)));
+const hsCols = () => JSON.parse(JSON.stringify(R('HSG.cols')));
+t('I1 GLS, ULS, SLS ve ADF bağımsız SciPy çözümüyle aynı (amaç değeri ve yükler); ULS/SLS\'te χ² ve S.E. yok', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-yontem.json')), m = modelOf(HS), cols = hsCols(), mom = SEMMd.momentler(cols), L = ['visual', 'textual', 'speed'], nm = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9'];
+  for (const y of ['gls', 'uls', 'sls', 'adf']) { const r = SEMMd.kestirYontem(m, mom, { yontem: y, cols, olabilirlik: 'wishart' }); yakin(r.F, F[y].F, 1e-9, y + ' F'); assert.ok(r.yakinsadi, y);
+    [[1, 0], [2, 0], [4, 1], [5, 1], [7, 2], [8, 2]].forEach(([i, f]) => yakin(r.satir.find((x) => x.tur === 'yol' && x.h === nm[i] && x.k === L[f]).deger, F[y].lam[i][f], 1e-6, `${y} ${nm[i]}`));
+    if (y === 'uls' || y === 'sls') assert.ok(r.chi2 === null && r.satir.every((x) => x.se === null)); else assert.ok(r.chi2 > 0 && r.satir.some((x) => x.se > 0)); }
+});
+t('I2 sağlam ML (Satorra-Bentler) lavaan\'ın HS MLM çıktısıyla aynı (ölçekleme 1.055, ölçekli χ² 80.872) ve bağımsız Python (vech/duplikasyon) çözümüyle aynı', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-yontem.json')).mlm, m = modelOf(HS), cols = hsCols(), r = SEMMd.kestir(m, SEMMd.momentler(cols), { olabilirlik: 'normal' }), S = SEMMd.saglamML(r, cols);
+  yakin(S.c, 1.055, 5e-4, 'c (lavaan)'); yakin(S.chiSB, 80.872, 5e-4, 'χ²_SB (lavaan)'); yakin(S.c, F.c, 1e-6, 'c'); yakin(S.chiSB, F.chiSB, 1e-4, 'χ²_SB');
+  const nm = [['x2', 'visual'], ['x3', 'visual'], ['x5', 'textual'], ['x6', 'textual'], ['x8', 'speed'], ['x9', 'speed']]; nm.forEach(([h, k], i) => yakin(S.se[r.satir.find((x) => x.tur === 'yol' && x.h === h && x.k === k).parIx], F.se_yuk[i], 1e-6, 'robust S.E. ' + h));
+});
+t('I3 özyinelemesiz model (karşılıklı yollar + araç değişkenler) bağımsız SciPy ile aynı; kararlılık indeksi numpy özdeğeriyle aynı; ön denetim uyarı verir, engellemez', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-nonrec.json')), { h, rows } = csvOku('tests/fixtures/sem-nonrec.csv'), m = modelOf('y1 ~ x1 + y2\ny2 ~ x2 + y1'), cols = m.gozlenen.map((a) => rows.map((r) => r[h.indexOf(a)])), r = SEMMd.kestir(m, SEMMd.momentler(cols), { olabilirlik: 'wishart' }), w = (a, b) => r.satir.find((x) => x.tur === 'yol' && x.h === a && x.k === b).deger;
+  yakin(r.chi2, F.chi2, 1e-6, 'χ²'); yakin(w('y1', 'y2'), F.b12, 1e-6, 'b12'); yakin(w('y2', 'y1'), F.b21, 1e-6, 'b21'); yakin(r.kararlilik, F.stab, 1e-8, 'kararlılık');
+  const den = R(`SM.denetle(SM.sozdizimiOku('y1 ~ x1 + y2\\ny2 ~ x2 + y1', null), null)`); assert.ok(den.some((b) => b.duzey === 'uyari' && /özyinelemesiz/.test(b.metin)) && !den.some((b) => b.duzey === 'hata' && /döngü/i.test(b.metin)));
+  assert.ok(R(`(() => { const ir = SM.sozdizimiOku('y1 ~ x1', null), a = SM.adla(ir, 'y1'), b = SM.adla(ir, 'x1'); return !!SM.bagEkle(ir, 'yol', a.id, b.id); })()`), 'karşılıklı yol eklenebilmeli');
+  yakin(SEMMd.spektral([[0, 2], [0.5, 0]]), 1, 1e-9, 'spektral'); assert.equal(SEMMd.spektral([[0, 1], [0, 0]]), 0);
+});
+t('I4 gizil büyüme: "~ 1" sözdizimi (gözlenen kesişim 0, gizil ortalama serbest) bağımsız SciPy ile aynı; sözdizimi gidiş-dönüş; ön denetimde ortalamalı sd', () => {
+  const F = JSON.parse(read('tests/fixtures/sem-buyume.json')), o = R(`(() => { const d = veri('buyume'), ir = SM.sozdizimiOku(ORNEK.buyume.model, d.vars.map((v) => v.name)), m = SM.derle(ir), cols = m.gozlenen.map((a) => d.cols[d.vars.findIndex((v) => v.name === m.veriAdi[a])]), r = SEMM.kestirCok(m, [{ ad: 'T', cols }], { olabilirlik: 'normal' }); return { chi2: r.chi2, df: r.df, ort: r.gruplar[0].satir.filter((x) => x.tur === 'ortalama').map((x) => x.deger), soz: SM.sozdizimi(ir), ayar: ir.ayar.ortalama, den: SM.denetle(ir, d).find((b) => b.duzey === 'bilgi').metin }; })()`);
+  yakin(o.chi2, F.chi2, 1e-6, 'χ²'); assert.equal(o.df, 5); yakin(o.ort[0], F.th[0], 1e-5, 'kesişim ort.'); yakin(o.ort[1], F.th[1], 1e-5, 'eğim ort.'); assert.ok(o.ayar);
+  assert.match(o.soz, /Puan_1 ~ 0\*1/); assert.match(o.soz, /Kesişim ~ 1\n/); assert.match(o.den, /serbestlik derecesi 5/);
+});
+t('I5 ikinci düzey faktör: HS\'te tam tanımlı olduğu için χ² üç ilişkili faktörlü modelle aynı', () => {
+  const cols = hsCols(), a = SEMMd.kestir(modelOf(HS + '\ng =~ visual + textual + speed'), SEMMd.momentler(cols), { olabilirlik: 'normal' }), b = SEMMd.kestir(modelOf(HS), SEMMd.momentler(cols), { olabilirlik: 'normal' });
+  assert.ok(a.yakinsadi); yakin(a.chi2, b.chi2, 1e-6, 'χ²'); assert.equal(a.df, b.df);
+});
+t('I6 belirtim araması: 2^k alt model, her birinin χ²\'si alt modelin doğrudan kestirimiyle aynı, BIC sırası; 12\'den fazla isteğe bağlı ok reddedilir', () => {
+  const m = modelOf(HS + '\nvisual =~ x9\nx7 ~~ x8'); m.yollar.forEach((y) => { if (y.k === 'visual' && y.h === 'x9') y.secmeli = true; }); m.kovlar.forEach((c) => { if (c.a === 'e7' || c.b === 'e7') c.secmeli = true; });
+  const cols = hsCols(), A = SEMMd.belirtimAra({ model: m, cols, olabilirlik: 'wishart' }); assert.equal(A.k, 2); assert.equal(A.liste.length, 4); assert.ok(A.liste.every((x) => !x.hata), 'hatalı model: ' + JSON.stringify(A.liste.map((x) => [x.mask, x.hata, x.chi2])));
+  for (const x of A.liste) { const m2 = Object.assign({}, m, { yollar: m.yollar.filter((y) => !y.secmeli || x.mask & 1), kovlar: m.kovlar.filter((c) => !c.secmeli || x.mask & 2) }); yakin(x.chi2, SEMMd.kestir(m2, SEMMd.momentler(cols), { olabilirlik: 'wishart' }).chi2, 1e-9, 'maske ' + x.mask); }
+  assert.ok(A.liste.every((x, i) => i === 0 || A.liste[i - 1].bic <= x.bic), 'BIC sırası'); yakin(A.liste.find((x) => x.mask === 1).chi2 * 301 / 300, 52.382, 5e-3, 'visual=~x9 (lavaan normal 52.382)');
+  const m3 = modelOf(HS); m3.yollar.forEach((y) => (y.secmeli = true)); m3.kovlar.forEach((c) => (c.secmeli = true)); assert.throws(() => SEMMd.belirtimAra({ model: m3, cols }), /En çok 12/);
+});
+t('I7 veri atama: tam veride gizil puanlar = faktör puanı ağırlıkları × (x − x̄); eksik veride gözlenen değerler korunur, eksikler doldurulur; özgün sütunlar değişmez', () => {
+  const m = modelOf(HS), cols = hsCols(), A = SEMMd.atama(m, cols, {}), r = SEMMd.kestir(m, SEMMd.momentler(cols), { olabilirlik: 'normal' }), P = SEMMd.puanAgirlik(r), mu = cols.map((c) => c.reduce((a, b) => a + b, 0) / c.length);
+  for (let i = 0; i < 5; i++) P.gizil.forEach((g, k) => yakin(A.giz[A.gizil.indexOf(g)][i], P.w[k].reduce((s, w, j) => s + w * (cols[j][i] - mu[j]), 0), 1e-7, `${g}[${i}]`));
+  const e = cols.map((c, j) => c.map((x, i) => ((i * 7 + j * 3) % 11 === 0 ? null : x))), kop = JSON.stringify(e), B = SEMMd.atama(m, e, { stokastik: true, tohum: 3 });
+  assert.equal(JSON.stringify(e), kop, 'girdi değişmemeli'); e.forEach((c, j) => c.forEach((x, i) => { if (x !== null) assert.equal(B.gozl[j][i], x); else assert.ok(isFinite(B.gozl[j][i])); })); assert.ok(B.fiml && B.stokastik);
+});
+t('I8 sıralı veri: Φ₂ ve polikorik korelasyonlar SciPy ile aynı; DWLS yükleri bağımsız Python (tam Σᵢᵢ = 1 kısıtı) ile aynı; χ² ve S.E. verilmez', () => {
+  for (const [hh, k, r, e] of [[0.3, -1.2, 0.95, 0.11506964661080876], [1, 1, -0.8, 0.6827457365707977], [-0.5, 0.7, 0.4, 0.2749153357404001], [2, -2, 0.99, 0.022750131948179195]]) yakin(SEMMd.phi2(hh, k, r), e, 1e-12, 'Φ₂');
+  const F = JSON.parse(read('tests/fixtures/sem-sirali.json')), { h, rows } = csvOku('tests/fixtures/sem-sirali.csv'), m = modelOf('A =~ m1 + m2 + m3\nB =~ m4 + m5 + m6'), cols = m.gozlenen.map((a) => rows.map((x) => x[h.indexOf(a)])), r = SEMMd.kestirSirali(m, cols, cols.map(() => true));
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) yakin(r.R[i][j], F.R[i][j], 1e-6, `R[${i}][${j}]`);
+  ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].forEach((a, i) => yakin(r.satir.find((x) => x.tur === 'yol' && x.h === a && !/^e/.test(x.k)).std, F.yuk[i], 1e-6, a)); assert.ok(r.chi2 === null && r.satir.every((x) => x.se === null) && r.uyari.some((u) => u.kod === 'sirali'));
+});
+t('I9 Bayes (tohum 1, 10.000 çekiliş, 3 zincir): sonsal ortalamalar ML\'ye yakın, S.S. ≈ ML S.E., R̂ < 1.06, kabul oranı ~%25, kötü uyan HS modelinde PPP < .05', () => {
+  const B = SEMMd.bayes({ model: modelOf(HS), cols: hsCols(), tohum: 1, isinma: 2000, ornek: 10000 }), yk = B.ozet.filter((x) => x.tur === 'yol');
+  assert.ok(B.rhatMax < 1.06, 'R̂ ' + B.rhatMax); assert.ok(B.kabul.every((a) => a > 0.15 && a < 0.4), B.kabul.join()); assert.ok(B.ppp < 0.05, 'PPP ' + B.ppp);
+  assert.ok(yk.filter((x) => Math.abs(x.ort - x.ml) < 0.35 * x.mlSe).length >= 5, 'sonsal ortalama ML\'ye yakın'); assert.ok(yk.filter((x) => Math.abs(x.sd / x.mlSe - 1) < 0.25).length >= 5, 'S.S. ≈ S.E.');
+  assert.equal(JSON.stringify(SEMMd.bayes({ model: modelOf('visual =~ x1 + x2 + x3'), cols: hsCols().slice(0, 3), tohum: 5, isinma: 500, ornek: 500 }).ozet[0].ort), JSON.stringify(SEMMd.bayes({ model: modelOf('visual =~ x1 + x2 + x3'), cols: hsCols().slice(0, 3), tohum: 5, isinma: 500, ornek: 500 }).ozet[0].ort), 'aynı tohum aynı sonuç');
+});
+t('I10 arayüz: kestirim yöntemi, Bayes, belirtim araması, büyüme, atama menüde; Worker işleri; ML dışı yöntemlerde MI/bootstrap, S.E. yoksa hipotez kartları gösterilmez', () => {
+  const a = read(K + 'sem-app.js');
+  for (const m of ["['Kestirim yöntemi…', yontemDiyalog]", "['Bayesçi kestirim (MCMC)…', bayesDiyalog]", "['Belirtim araması', aramaBaslat]", "['Gizil büyüme modeli…', buyumeDiyalog]", "['Veri atama…', atamaDiyalog]"]) assert.ok(a.includes(m), m);
+  assert.match(a, /e\.data && e\.data\.is \? SEMM\[\{ belirtimAra: 'belirtimAra', bayes: 'bayes' \}\[e\.data\.is\]\]/); assert.match(a, /seYok = \['uls', 'sls', 'dwls'\]\.includes\(yon\)/); assert.match(a, /'mi', 'boot'/);
+  assert.match(a, /id="ozSec"[^]*İsteğe bağlı \(belirtim araması\)/); assert.match(read(K + 'sem-tuval.js'), /b\.secmeli \? ' secmeli' : ''/);
 });
 
 /* --- F: AMOS yakınlığı (ölçülür; her faz sonunda raporlanır) --- */
