@@ -502,5 +502,12 @@ t('F1 AMOS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur, eks
   assert.ok(yuzde >= 45);
 });
 
+t('N1 dosya açma: <input type=file> belgeye eklenir (ayrık girdi çöpe gidince change gelmiyordu), iptalde ve seçimden sonra kaldırılır; çoklu kip iletisi nedeni söyler; araç düğmelerinin erişilebilir adı var', () => {
+  const a = read(K + 'sem-app.js'), f = a.match(/function veriAc\(\) \{[^\n]*/)[0];
+  assert.match(f, /document\.body\.appendChild\(i\)/); assert.match(f, /addEventListener\('cancel', \(\) => i\.remove\(\)\)/); assert.match(f, /i\.remove\(\); if \(!f\) return;/);
+  assert.ok(f.indexOf('appendChild(i)') < f.indexOf('i.click()'), 'girdi tıklanmadan önce belgeye eklenmeli');
+  assert.match(a, /function cokNeden\(\)/); assert.doesNotMatch(a, /'Bu analiz tek grupla çalışır; grubu kaldırın\.'/);
+  assert.match(a, /data-ipucu="\$\{t\} \(\$\{k\}\)" aria-label="\$\{t\} \(\$\{k\}\)"/);
+});
 console.log(`\n${gec} geçti, ${kal} kaldı`);
 process.exit(kal ? 1 : 0);
