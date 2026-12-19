@@ -830,8 +830,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
   }
 
   /* ---------- dışa aktar ---------- */
-  function exportCSV() {
-    var L = filtered();
+  function exportCSV(liste, ek) {
+    var L = liste || filtered();
     if (!L.length) { toast('Dışa aktarılacak kayıt yok.', true); return; }
     var cols = ['#', 'Tür', 'Başlık', 'Sayfa', 'Cihaz', 'Durum', 'Önem', 'Bildiren', 'Üstlenen', 'Tarih', '+1', 'Yorum', 'Açıklama / Olan', 'Beklenen', 'Olmalı / Neden', 'Adımlar'];
     var csvRow = function (arr) { return arr.map(function (v) { var s = String(v == null ? '' : v).replace(/"/g, '""'); return /[",\n\r]/.test(s) ? '"' + s + '"' : s; }).join(','); };
@@ -859,7 +859,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
     });
     var bom = '﻿', blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a'), url = URL.createObjectURL(blob);
-    a.href = url; a.download = 'panel-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.href = url; a.download = 'panel-' + (ek ? ek + '-' : '') + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     toast(L.length + ' kayıt indirildi.');
   }
@@ -910,7 +910,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
       '<button type="button" class="lnk" id="thep">Görünen açık kayıtlar</button>' + (L.length ? '<button type="button" class="lnk" id="tsil">Seçimi temizle</button>' : '') + '</div>' +
       '<form id="tform"><input class="inp" id="tno" autocomplete="off" aria-label="Kayıt numaraları" placeholder="125, 126, 130-136" value="' + esc(yaz) + '"><button class="btn ghost" type="submit">Seç</button>' +
       '<select class="sel" id="tst" aria-label="Yeni durum">' + ['yeni', 'inceleniyor', 'duzeltildi', 'dogrulandi', 'yapilmayacak'].map(function (x) { return '<option value="' + x + '"' + (x === st ? ' selected' : '') + '>' + ST[x].l + '</option>'; }).join('') + '</select>' +
-      '<button class="btn pri" type="button" id="tuyg"' + (L.length && !is ? '' : ' disabled') + '>' + (is ? 'Kaydediliyor…' : 'Uygula') + '</button><button class="ib" type="button" id="tkapat" aria-label="Toplu seçimi kapat">' + I.x + '</button></form>' +
+      '<button class="btn pri" type="button" id="tuyg"' + (L.length && !is ? '' : ' disabled') + '>' + (is ? 'Kaydediliyor…' : 'Uygula') + '</button><button class="btn ghost" type="button" id="tcsv" title="Seçili kayıtları CSV olarak indir (Excel\'de açılır)"' + (L.length ? '' : ' disabled') + '>↓ CSV</button><button class="ib" type="button" id="tkapat" aria-label="Toplu seçimi kapat">' + I.x + '</button></form>' +
       (S.topluNot ? '<p class="tp-not" role="alert">' + esc(S.topluNot) + '</p>' : '') + '</div>';
     if (/^t(no|st)$/.test(odak || '')) { var o = $('#' + odak); o.focus(); if (odak === 'tno') o.setSelectionRange(yaz.length, yaz.length); }
   }
@@ -1336,6 +1336,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
     if (S.sec && !layer) {
       if (t.closest('#tkapat')) { topluAc(false); return; }
       if (t.closest('#tuyg')) { topluUygula(); return; }
+      if (t.closest('#tcsv')) { exportCSV(secili(), 'secili'); return; }
       if (t.closest('#tgeri')) { topluGeri(); return; }
       if (t.closest('#tsil')) { S.sec = {}; S.topluNot = ''; secBoya(); renderToplu(); return; }
       if (t.closest('#thep')) { filtered().forEach(function (y) { if (!kapali(y)) S.sec[y.id] = 1; }); S.topluNot = ''; secBoya(); renderToplu(); return; }

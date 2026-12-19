@@ -491,3 +491,79 @@ button.ka-ben:hover{border-color:var(--m);background:var(--beyaz)}
 }
 @media (prefers-reduced-motion:reduce){.ka-dock-yeni,.ka-halka-tam{animation:none}.ka-dock-b,.ka-dock-r{transition:none}}
 @media print{.ka-dock{display:none}}
+
+/* 19.12.2026 üst çubuk sağda: ayarlar · yıldız · avatar (sağ üst köşe); Ayarlar penceresi (ses, ses seviyesi, sesli komut düğmesi, veli köşesi) */
+.ka-cubuk{justify-content:flex-end}
+.ka-cubuk button.ka-ben{margin-right:0;padding:4px 4px 4px 12px;text-align:right}
+.ka-ben-ad{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}
+.ka-ayar-ac .kc{width:100%;height:100%}
+.ka-ayar{display:grid;gap:14px;margin-top:16px}
+.ka-ayar-sat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:3px solid var(--m);border-radius:18px;background:var(--beyaz)}
+.ka-ayar-ad{display:flex;align-items:center;gap:10px;min-width:0;font:800 20px/1.15 var(--bas)}
+.ka-ayar-ad .kc{width:36px;height:36px;flex:none}
+.ka-ayar-ad small{display:block;font:600 14px/1.3 inherit;color:var(--soluk)}
+.ka-ayar-sat .ka-orta{min-height:48px;min-width:104px;justify-content:center;font-size:18px}
+.ka-ayar-sat .ka-orta[aria-pressed="true"]{background:var(--yesil);color:#fff}
+.ka-ayar-sev{flex-wrap:wrap}
+.ka-ayar-sev input{flex:1 1 180px;min-width:0;height:44px;accent-color:var(--mavi);cursor:pointer}
+.ka-ayar-sev input:disabled{opacity:.4;cursor:not-allowed}
+.ka-ayar-sev output{min-width:52px;text-align:right;font:800 20px/1 var(--bas)}
+.ka-ayar-veli{display:flex;align-items:center;gap:12px;padding:12px 14px;border:3px solid var(--m);border-radius:18px;background:var(--krem);box-shadow:var(--golge-k);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ka-ayar-veli .kc{width:40px;height:40px;flex:none}
+.ka-ayar-veli b{display:block;font:800 20px/1.15 var(--bas)}
+.ka-ayar-veli small{display:block;font-size:14px;color:var(--soluk)}
+@media (max-width:560px){
+  .ka-ayar-ad{font-size:18px}
+  .ka-ayar-sat .ka-orta{min-width:88px}
+}
+
+/* 19.12.2026 üst çubuk şeffaf ve haritanın üstünde yüzer: zemin/çizgi yok, yer kaplamaz; yalnız sağ üstteki kutular görünür.
+   Avatar kutusu (eski üzerine gelince hâli) hep görünür */
+.ka-cubuk{position:fixed;top:0;left:0;right:0;background:transparent;border-bottom:0;pointer-events:none}
+.ka-cubuk>*{pointer-events:auto}
+.ka-cubuk button.ka-ben{border-color:var(--m);background:var(--beyaz);box-shadow:var(--golge-k)}
+.ka-cubuk button.ka-ben:hover{background:var(--krem)}
+
+/* 19.12.2026 Dolabım Ayarlar penceresinde; dolapta yeni giysi varsa dişlide nokta */
+.ka-ayar-ac{position:relative}
+.ka-ayar-nokta{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border:3px solid var(--m);border-radius:50%;background:var(--mercan)}
+.ka-ayar-dolap{position:relative;background:var(--beyaz)}
+.ka-ayar-dolap>svg,.ka-ayar-dolap>.kc{width:40px;height:40px;flex:none}
+.ka-ayar-dolap .ka-dock-yeni{position:static;margin-left:auto}
+
+/* 19.12.2026 madalya seviyesine göre oyun farkı (kids-oyun.js → seviyeEtiket, balon, hafiza) */
+.ko-sv{display:inline-block;margin-left:8px;padding:3px 12px;border:2px solid var(--m);border-radius:99px;font-weight:800;font-size:.85rem;background:#E3E8F2}
+.ko-sv3{background:#FFE27A}
+.ko-balon-L2 .ko-b,.ko-balon-L3 .ko-b{animation:koSuz 2.6s calc(var(--i) * -.6s) ease-in-out infinite alternate,koGez calc(3s + var(--i) * .7s) calc(var(--i) * -1.1s) ease-in-out infinite alternate}
+.ko-balon-L3 .ko-b{animation-duration:2s,calc(2.2s + var(--i) * .5s)}
+.ko-balon-L2 .ko-b.ko-pat,.ko-balon-L3 .ko-b.ko-pat{animation:koPat .35s forwards}
+.ko-balon-L2 .ko-b.ko-salla,.ko-balon-L3 .ko-b.ko-salla{animation:koSalla .5s}
+@keyframes koGez{from{translate:-45px 0}to{translate:45px 0}}
+.ko-kart-ses .ko-on .kc{width:55%;height:auto;color:var(--mor)}
+.ko-kartlar.ko-karisti .ko-kart:not(.ko-bulundu){animation:koKaris .45s}
+@keyframes koKaris{50%{transform:scale(.85) rotate(-6deg)}}
+
+/* 19.12.2026 madalyaya göre İzle/Şarkı/Dokun farkı ve kaldığı yerden devam (kids-app.js → devamAl, pencereyeDon; kids-anlat.js kn-golge) */
+.kn-golge .kn-oge .kn-resim{filter:brightness(0) opacity(.7)}
+.kn-oge .kn-resim{transition:filter .6s}
+.ka-sarki-bos:not(.ka-sarki-acik) .ka-soz-renk:not(.ka-yanan){color:transparent;text-shadow:none;border-bottom:3px dashed var(--r,#23304D);border-radius:0}
+.ka-sarki-L3 .ka-soz-r{visibility:hidden}
+.ka-sarki-L3.ka-sarki-acik .ka-soz-r{visibility:visible}
+.ka-dokun-bul .ka-yon{display:flex;align-items:center;justify-content:center;gap:10px}
+.ka-lekeb.ka-salla{animation:koSalla .5s}
+.ka-kb-blok em.ka-kb-devamsatir{display:flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;background:none;box-shadow:none}
+.ka-kb-devamsatir .ka-kb-devam{padding:3px 10px;border:2px solid #0B1033;border-radius:999px}
+.ka-kb-bastan{display:grid;place-items:center;width:30px;height:30px;flex:none;border:2px solid #0B1033;box-shadow:0 3px 0 #0B1033;border-radius:50%;background:var(--beyaz);color:var(--m);font-size:1.1rem;font-weight:800;line-height:1;cursor:pointer}
+.ka-kb-bastan:hover{background:var(--krem)}
+
+/* 19.12.2026 pencerelerde (katman) kaydırma çubuğu görünmez; kaydırma (dokunma, tekerlek) çalışır */
+.ka-ort,.ka-ort *{scrollbar-width:none;-ms-overflow-style:none}
+.ka-ort::-webkit-scrollbar,.ka-ort *::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* 19.12.2026 sayfanın ana kaydırma çubuğu: ince, yuvarlak, yarı saydam gri-mavi tutamak (açık ve koyu zeminde görünür), zemin yok */
+html{scrollbar-width:thin;scrollbar-color:rgba(154,167,189,.6) transparent}
+html::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:rgba(154,167,189,.6);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+html::-webkit-scrollbar-thumb:hover{background-color:rgba(154,167,189,.9)}
+html::-webkit-scrollbar-button{display:none}

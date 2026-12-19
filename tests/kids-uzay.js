@@ -233,7 +233,7 @@ test('22.11.2026: sade gezegen etiketleri ve uçuşta sesli rehber', () => {
   assert.match(src, /if \(i !== suan && ucarken\) ucarken\(\);/); assert.match(js, /return U3\.uc\(kid, sonra, ucarken\);/);
   assert.match(app, /SES\.soyle\(k\.tr \+ ' gezegenine yolculuk başlıyor!', 'tr'\)\)\.then\(function \(\) \{ return SES\.soyle\('Let\\'s go to ' \+ k\.en \+ '!', 'en'\);/);
   assert.match(app, /if \(hosgeldin === kid\) \{ hosgeldin = null; SES\.soyle\(k\.tr \+ ' gezegenine hoş geldin!', 'tr'\); \}/);
-  assert.match(app, /if \(sv < 1 && np === 1\) \{ hosgeldin = null;/, 'doğrudan konuya girişte konu kendi sesini keser değil');
+  assert.match(app, /if \(!zorla && sv < 1 && np === 1 && !devamAl\(il, kid, 1\)\) \{ hosgeldin = null;/, 'doğrudan konuya girişte konu kendi sesini keser değil');
 });
 
 test('06.12.2026: 3B harita yüksekliği dvh ile (svh iPad Safari\'de sekme çubuğunu açık sayıp altta boş şerit bırakıyordu)', () => {

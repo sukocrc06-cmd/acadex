@@ -14,6 +14,23 @@
 .kd-gos.kd-yeniden{background:#FFF6DB}
 @keyframes kdNabiz{0%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}100%{box-shadow:0 0 0 16px rgba(229,72,77,0)}}
 
+/* 19.12.2026 "senin sıran" mikrofonu (KIDS_DINLE.sira): içerikte, dokun-başla / dokun-bitir */
+.kd-sira{grid-column:1/-1;justify-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:6px 0 0}
+.kd-mik-d{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:6px 20px 6px 8px;border:3px solid var(--m,#23304D);border-radius:999px;background:#fff;box-shadow:0 5px 0 var(--m,#23304D);font:800 clamp(17px,2.2vw,21px)/1 var(--bas,system-ui);color:var(--m,#23304D);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s ease-out,box-shadow .1s ease-out,background-color .15s ease-out}
+.kd-mik-d .kd-mik{width:48px;height:48px}
+.kd-mik-d:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--m,#23304D)}
+.kd-mik-d:active{transform:translateY(3px);box-shadow:0 2px 0 var(--m,#23304D)}
+.kd-mik-d:focus-visible{outline:4px solid #FFD23F;outline-offset:3px}
+.kd-mik-d:disabled{opacity:.5;cursor:default;transform:none}
+.kd-sira.kd-dinliyor .kd-mik-d{background:#FFF0F0;border-color:#E5484D;box-shadow:0 5px 0 #B3262B}
+.kd-sira.kd-dinliyor .kd-mik i{animation:kdNabiz 1.2s ease-out infinite}
+.kd-sira.kd-tamam .kd-mik-d{background:#E6F8EE;border-color:#2E9E5B;box-shadow:0 5px 0 #2E9E5B}
+.kd-sira-y{flex-basis:100%;margin:0;min-height:1.2em;text-align:center;font:800 16px/1.2 var(--bas,system-ui);color:var(--m,#23304D)}
+.kd-sira-y:empty{display:none}
+.kd-sira-gec{order:2;padding:8px 12px;border:0;border-radius:999px;background:none;font:700 15px var(--govde,system-ui);color:#5A6785;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.kd-sira-gec:hover{color:var(--m,#23304D)}
+.kd-sira-gec:focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
+
 /* yüzen komut düğmesi: alt çubuğun üstünde, sağda */
 .kd-komut{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;padding:6px;border:3px solid var(--m,#23304D);border-radius:999px;background:#fff;box-shadow:0 5px 0 var(--m,#23304D);cursor:pointer;-webkit-tap-highlight-color:transparent;font:800 15px/1 var(--bas,system-ui);color:var(--m,#23304D)}
 .kd-komut[hidden]{display:none}
@@ -26,4 +43,4 @@
 html.kz-uzay .kd-komut{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (max-width:600px){.kd-komut{bottom:calc(86px + env(safe-area-inset-bottom,0px))}.kd-komut .kd-mik{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.kd-mik i{animation:none!important;transition:none}}
-@media print{.kd-komut,.kd-gos{display:none!important}}
+@media print{.kd-komut,.kd-gos,.kd-sira{display:none!important}}

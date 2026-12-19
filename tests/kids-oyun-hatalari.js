@@ -160,7 +160,7 @@ test('masal sorusu: soru okunurken mikrofon kapalı; duyulmazsa yeniden dinler, 
 });
 test('konu akışı: Söyle dinlenmeden geçilmez; madalyadan sonra gezegene dönülür; açılışta son gezegen söylenir', () => {
   const app = read('kids/assets/kids-app.js');
-  assert.match(app, /gec\.hidden = !!\(DN && DN\.hazir\(\)\);/); assert.match(app, /yeniden söyle\.'; gec\.hidden = false;/);
+  assert.match(app, /gec\.hidden = !!\(DN && DN\.hazir\(\)\);/); assert.match(app, /return; \}\s*gec\.hidden = false;\s*if \(x\.durum === 'sessiz'\)/, '#258: "Söyledim!" ancak bir deneme bitince');
   assert.match(app, /data-harita data-odak>Gezegene dön/); assert.match(app, /app\.dataset\.gorunum === 'harita' && !uykuAcik\) adaSec\(kid\);/);
   assert.match(app, /devam \? 'Son gittiğin gezegen ' \+ sonK\.tr\.toLocaleLowerCase\('tr'\) \+ '\. Hadi devam edelim!'/);
   assert.match(read('kids/ses/katalog.js'), /'Son gittiğin gezegen ' \+ k\.tr\.toLocaleLowerCase\('tr'\) \+ '\. Hadi devam edelim!'/, 'cümle ses listesinde');

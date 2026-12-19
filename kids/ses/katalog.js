@@ -27,7 +27,8 @@ const TR = [
   'Mola zamanı! Bugün çok güzel çalıştın.', 'Bugünlük bu kadar! Yarın yine görüşürüz.', 'İki dakika kaldı. Oyununu bitirebilirsin.', 'Dolabına yeni bir şey geldi!', 'Hadi birlikte şarkı söyleyelim!',
   'Dolabına hoş geldin! Yıldız topladıkça yeni şeyler açılır.', 'Yeni bir rozet kazandın!', 'Kitaplığa hoş geldin! Bir kitap seç.', 'Adan büyüdü!', 'Yeni bir gezegen açıldı!', 'Cümle galaksisine hoş geldin! Kaçıncı sınıftasın?', 'Dinle, sonra blokları doğru sıraya diz!', 'Mükemmel! Üç yıldız!', 'Aferin! Cümleleri kurdun!', 'Hadi bir sahne kuralım!', 'Önce bir önceki paketi bitir.', 'Yeni bir kelime paketi açıldı!', 'Gümüş madalya kazandın!', 'Altın madalya kazandın!', 'Kelimelere dokun ve dinle.', 'Kim oynuyor? Resmine dokun.',
   /* 15.11.2026 · oyun odası çubuğu */ 'Adalara bakalım!', 'Kelimelerime bakalım!', 'Çıkartma albümüme bakalım!', 'Daha çok oyun var!',
-  /* 22.11.2026 · cümle galaksisi durakları */ 'Türkçesine bak, İngilizcesini seç.', 'Cümleye uyan kelimeyi seç.', 'Acadia soruyor. Doğru cevabı seç.', 'Aferin! Durağı bitirdin!'
+  /* 22.11.2026 · cümle galaksisi durakları */ 'Türkçesine bak, İngilizcesini seç.', 'Cümleye uyan kelimeyi seç.', 'Acadia soruyor. Doğru cevabı seç.', 'Aferin! Durağı bitirdin!',
+  /* 19.12.2026 · Gümüş/Altın Dokun: dinle ve bul */ 'Söylediğimi bul!'
 ];
 const EN = ['Let\'s learn our class words!', 'Great job! Our class words, done!', 'Find the pairs!', 'Say it with me!', 'Yes! Let\'s see!', 'Hmm! Let\'s see!', 'I like it too!', 'Good try!', 'Well done!', 'Super!', 'Let\'s count together!', 'Simon says!', 'What is it?', 'The end! Great reading!'];
 
@@ -73,6 +74,7 @@ module.exports = function katalog() {
   });
   /* oyun parkı ve anlatım */
   (O.parkCumleler || []).forEach((m) => ekle('en', m, 'park / anlatım'));
+  ekle('en', 'Who is it?', 'izle · gölge (Gümüş)');
   /* sahne kur: sayılabilir her kelimenin çoğulu ("two" + "cats!") */
   ['Pick a picture!', 'Big!', 'Small!', 'Great picture!'].forEach((m) => ekle('en', m, 'sahne kur'));
   /* konuşan kelimeler: Acadia'nın sorusu, kelimenin kendini tanıtması, selam, mini hikâye */

@@ -95,14 +95,17 @@
       [].forEach.call(sira.children, function (x, j) { x.classList.toggle('kn-bu', j === i); if (j < i) x.classList.add('kn-gordu'); });
       var rp = KS ? KS.replik(o.konu, r, P) : null, dur = function () { return iptal || benim !== kosu; };
       kel.innerHTML = ''; sen.hidden = true; acdK.innerHTML = o.acd('mutlu', 'isaret'); hikayeBitir();
+      /* 19.12.2026 Gümüş/Altın: kelime önce gölge olarak gelir, çocuk tahmin eder; adı söylenince renklenir */
+      var golge = (o.bant.seviye || 1) >= 2; sk.classList.toggle('kn-golge', golge);
       sahneCiz(r); SES.fx('pat');
       await bekle(azHareket() ? 100 : Math.max(900, sahneCiz.sure || 0)); if (dur()) return false;
       /* giriş bitti: konuşma/hikâye animasyonu kalkınca giriş baştan oynamasın */
       sk.classList.add('kn-durgun');
-      function yaz() { kel.innerHTML = yazi ? harfler(r.en) : ''; kel.classList.remove('kn-yaz'); void kel.offsetWidth; kel.classList.add('kn-yaz'); }
+      function yaz() { sk.classList.remove('kn-golge'); kel.innerHTML = yazi ? harfler(r.en) : ''; kel.classList.remove('kn-yaz'); void kel.offsetWidth; kel.classList.add('kn-yaz'); }
       if (rp) {
         /* diyalog: Acadia sorar, kelime kendini tanıtır, Acadia selam verir */
         await soyle(rp.soru); if (dur()) return false;
+        if (golge) { await bekle(azHareket() ? 300 : 1500); if (dur()) return false; }
         var hs = KS.hayvanSesi(r);
         if (hs) { sk.classList.add('kn-oge-konus'); await (SES.hayvan ? SES.hayvan(hs) : bekle(900)); sk.classList.remove('kn-oge-konus'); if (dur()) return false; await bekle(150); }
         yaz(); await ogeSoyle(rp.ben, KS.rol && KS.rol(o.konu, r, P)); if (dur()) return false; await bekle(200);
@@ -116,6 +119,7 @@
           await soyle(rp.hikaye, { hiz: 0.9 }); if (dur()) return false; await bekle(400);
         }
       } else {
+        if (golge) { await soyle('Who is it?'); if (dur()) return false; await bekle(azHareket() ? 300 : 1300); if (dur()) return false; }
         yaz(); await bekle(azHareket() ? 0 : 150 + r.en.length * 80); if (dur()) return false;
         await karaoke(soyle(r.en + '.')); if (dur()) return false; await bekle(250);
         await soyle(P.izleCumle(r), { hiz: 0.9 }); if (dur()) return false;
@@ -125,16 +129,17 @@
       sen.hidden = false; acdK.innerHTML = o.acd('dusun'); sk.classList.add('kn-dinle');
       await bekle(400); if (iptal || benim !== kosu) return false;
       await karaoke(soyle(r.en + '!')); if (iptal || benim !== kosu) return false;
-      /* mikrofon açıksa (veli izni, kids-dinle.js) çocuğu dinle: doğruysa "Aferin!", değilse bir daha */
-      var DN = W.KIDS_DINLE;
-      if (DN && DN.hazir()) { await DN.tekrarla({ en: r.en, kok: sen.parentNode, soyle: function () { return karaoke(soyle(r.en + '!')); } }); DN.gosterge(sen.parentNode, 'gizli'); }
-      else await bekle(1500);
+      /* 19.12.2026: içerikteki mikrofon (kids-dinle.js → sira): çocuk dokunur, söyler, yeniden dokunur; Acadia analiz eder.
+         Akış beklemeden geçmez; izin ilk dokunuşta sorulur. Mikrofon yoksa / veli kapattıysa eskisi gibi kısa bekleme. */
+      var DN = W.KIDS_DINLE, sr = DN && DN.sira ? await DN.sira({ en: r.en, kok: sen.parentNode, soyle: function () { return karaoke(soyle(r.en + '!')); } }) : 'yok';
+      if (sr === 'iptal') return false;
+      if (sr === 'yok') await bekle(1500);
       sk.classList.remove('kn-dinle'); sen.hidden = true;
       if (iptal || benim !== kosu) return false;
       sira.children[i].classList.add('kn-gordu'); return true;
     }
     async function oyna(bas) {
-      var benim = ++kosu; alt.hidden = true;
+      var benim = ++kosu; alt.hidden = true; if (W.KIDS_DINLE && W.KIDS_DINLE.siraBitir) W.KIDS_DINLE.siraBitir();
       if (!bas) { acdK.classList.add('kn-konus'); await soyle(P.izleGiris); if (iptal || benim !== kosu) return; await soyle('Repeat after me!'); if (iptal || benim !== kosu) return; }
       for (var i = bas || 0; i < rs.length; i++) { var ok = await bir(i, benim); if (!ok) return; await bekle(300); }
       hikayeBitir(); acdK.innerHTML = o.acd('kutlama'); balon.textContent = ''; alt.hidden = false; SES.fx('dogru'); kok.classList.add('kn-bitti');
@@ -146,7 +151,7 @@
     sahne.querySelector('[data-yeniden]').addEventListener('click', function () { SES.fx('dokun'); kok.classList.remove('kn-bitti'); oyna(0); });
     sahne.querySelector('[data-ileri]').addEventListener('click', function () { SES.fx('dokun'); o.ileri(); });
     oyna(0);
-    return { dur: function () { iptal = true; kTim.forEach(clearTimeout); if (W.KIDS_DINLE) W.KIDS_DINLE.durdur(); SES.sus(); } };
+    return { dur: function () { iptal = true; kTim.forEach(clearTimeout); if (W.KIDS_DINLE) { W.KIDS_DINLE.durdur(); if (W.KIDS_DINLE.siraBitir) W.KIDS_DINLE.siraBitir(); } SES.sus(); } };
   }
   W.KIDS_ANLAT = { izle: izle, HAREKET: HAREKET };
 })(window);

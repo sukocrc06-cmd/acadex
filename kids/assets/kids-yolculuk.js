@@ -29,6 +29,8 @@
    29.11.2026 (2): yukarıdaki dört sahnenin oturtma/scrub/snap zaman çizelgeleri kaldırıldı (dalış, kart
    dönüşümü, kaydırınca patlayan balonlar, gelen otobüs dahil). Her ekranda sahne içeriği diğer bölümler
    gibi tek seferde gelir; çizimler CSS'teki bitmiş hâlinde durur. Balonlar dokununca yine patlar.
+   19.12.2026 (#256): dört sahneye sahneye özel, ekrana girince bir kez oynayan sıralı giriş geri geldi
+   (sahneGirisleri); pin/scrub/snap yine yok.
    W.KIDS_YOLCULUK = { kur, durum, ritim }
    ========================================================================== */
 (function (W) {
@@ -300,13 +302,75 @@
   var GIRIS = '.kl-bolum>h2,.kl-dene h2,.kkn-bas>h2,.kt2-sol>h2,.kl-soz>*,.kl-adimlar>li,.kl-guvenler>li,.kl-sss>details,.kt2-kart,.kl-dene-oyun,.kkn-bas>p,.kl-alt,.kb-sekmeler,.kb-paneller,.kl-dene-yazi>p,.kl-dene-yazi>.kl-dugme';
   /* 29.11 (2): uzay sahneleri de tek giriş; oturtma (pin), kaydırmayla oynatma (scrub), yakalama (snap), dalış yok */
   function girisler() {
-    gs.utils.toArray('#icerik > section:not(.kyo-hero)').forEach(function (sec) {
-      var o = sec.classList.contains('kyo-sahne') ? sec.querySelectorAll('.kyo-icerik > *')
-        : [].filter.call(sec.querySelectorAll(GIRIS), function (el) { return !el.closest('.kt2-kart') || el.classList.contains('kt2-kart'); });
+    gs.utils.toArray('#icerik > section:not(.kyo-hero):not(.kyo-sahne)').forEach(function (sec) {
+      var o = [].filter.call(sec.querySelectorAll(GIRIS), function (el) { return !el.closest('.kt2-kart') || el.classList.contains('kt2-kart'); });
       if (!o.length) return;
       /* 27.11 dersi: bitiş değeri açıkça verilir, gs.from gizli hâli bitiş sanmasın */
       gs.fromTo(o, { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: RITIM.ara, scrollTrigger: { trigger: sec, start: 'top 80%', once: true } });
     });
+    sahneGirisleri();
+  }
+
+  /* 19.12.2026 (Test Paneli #256): hero'dan "Evde oyna!"ya kadar dört uzay sahnesi yine kaydırınca oynar.
+     29.11 (2) kararı korunur: oturtma (pin), kaydırmayla oynatma (scrub), yakalama (snap) yok; her sahne
+     ekrana girince BİR KEZ, sıralı oynar (aynı anda en çok iki öğe), dokunmatikte de aynı. Bitiş hâli CSS'teki
+     bitmiş hâldir: transform bitince temizlenir (clearProps), CSS (hover, telefon düzeni) yeniden yönetir. */
+  function cizgiCiz(tl, el, konum) {
+    var L = [].slice.call(el ? el.querySelectorAll('.kyo-cizgi') : []);
+    var t = el && el.querySelector('text');
+    /* tek ritim: süre ve eğri GSAP varsayılanı (RITIM) */
+    if (t) tl.fromTo(t, { strokeDashoffset: 1400, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, clearProps: 'strokeDashoffset,fillOpacity' }, konum);
+    L.forEach(function (p) { var n = +p.style.getPropertyValue('--L') || 300; tl.fromTo(p, { strokeDashoffset: n }, { strokeDashoffset: 0 }, t ? '-=0.5' : konum); });
+  }
+  function sahneTl(id, start) {
+    var sec = D.getElementById(id); if (!sec) return null;
+    return { sec: sec, q: function (s) { return sec.querySelector(s); }, qa: function (s) { return [].slice.call(sec.querySelectorAll(s)); },
+      tl: gs.timeline({ scrollTrigger: { trigger: sec.querySelector('.kyo-icerik') || sec, start: start || 'top 72%', once: true } }) };
+  }
+  var GIR = { y: 28, autoAlpha: 0 }, VAR = { y: 0, autoAlpha: 1, clearProps: 'transform' };
+  function sahneGirisleri() {
+    /* 1 · okulla aynı gün: el yazısı çizilir → başlık, metin → 09:00 kartı → ok çizilir → 18:30 kartı */
+    var s = sahneTl('kyo-okul');
+    if (s) {
+      cizgiCiz(s.tl, s.q('.kyo-el'), 0);
+      s.tl.fromTo(s.qa('.kyo-icerik > h2, .kyo-icerik > .kyo-alt'), GIR, Object.assign({ stagger: RITIM.ara }, VAR), 0.2)
+        .fromTo(s.q('.kyo-k1'), { x: -48, autoAlpha: 0 }, { x: 0, autoAlpha: 1, clearProps: 'transform' }, '-=0.55');
+      cizgiCiz(s.tl, s.q('.kyo-ok'), '-=0.5');
+      s.tl.fromTo(s.q('.kyo-k2'), { x: 48, autoAlpha: 0 }, { x: 0, autoAlpha: 1, clearProps: 'transform' }, '-=0.35');
+    }
+    /* 2 · kolay giriş: metin ve adımlar sırayla → kart döner gelir → kartın içi (yüz, ad, resimler, QR) dolar */
+    s = sahneTl('kyo-giris');
+    if (s) {
+      s.tl.fromTo(s.qa('.kyo-metin > h2, .kyo-metin > .kyo-alt'), GIR, Object.assign({ stagger: RITIM.ara }, VAR), 0)
+        .fromTo(s.qa('.kyo-adim > li'), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: RITIM.ara, clearProps: 'transform' }, '-=0.6')
+        .fromTo(s.q('.kyo-mkart'), { rotateY: -32, y: 36, autoAlpha: 0, transformPerspective: 900 }, { rotateY: 0, y: 0, autoAlpha: 1, clearProps: 'transform' }, 0.25)
+        .fromTo(s.qa('.kyo-mkart-ic > *'), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: RITIM.ara, clearProps: 'transform' }, '-=0.5');
+    }
+    /* 3 · söyle: başlık → mikrofon belirir → balonlar aşağıdan sırayla yükselir (CSS süzülmesi translate/rotate'te, çakışmaz) */
+    s = sahneTl('kyo-soyle');
+    if (s) {
+      var bl = s.qa('.kyo-balon');
+      s.tl.fromTo(s.qa('.kyo-icerik > h2, .kyo-icerik > .kyo-alt'), GIR, Object.assign({ stagger: RITIM.ara }, VAR), 0)
+        .fromTo(s.q('.kyo-mik'), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, clearProps: 'transform' }, '-=0.5')
+        .fromTo(s.q('.kyo-dalga'), { autoAlpha: 0 }, { autoAlpha: 1 }, '-=0.6')
+        /* balonun CSS transform geçişi (hover) GSAP'in her karesini geciktirmesin: yükselirken kapalı */
+        .fromTo(bl, { y: 140, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, clearProps: 'transform,transition',
+          onStart: function () { bl.forEach(function (b) { b.style.transition = 'none'; }); } }, '-=0.5');
+    }
+    /* 4 · masal ("Evde oyna!"): el yazısı → başlık → kitap açılır → kelime kartı → yol uzar → otobüs soldan, tren sağdan, kuş yukarıdan */
+    s = sahneTl('kyo-masal');
+    if (s) {
+      cizgiCiz(s.tl, s.q('.kyo-el'), 0);
+      s.tl.fromTo(s.qa('.kyo-icerik > h2, .kyo-icerik > .kyo-alt'), GIR, Object.assign({ stagger: RITIM.ara }, VAR), 0.2)
+        .fromTo(s.q('.kyo-sayfa-sol'), { rotateY: 70, autoAlpha: 0, transformPerspective: 1200 }, { rotateY: 0, autoAlpha: 1, clearProps: 'transform' }, '-=0.5')
+        .fromTo(s.q('.kyo-sayfa-sag'), { rotateY: -70, autoAlpha: 0, transformPerspective: 1200 }, { rotateY: 0, autoAlpha: 1, clearProps: 'transform' }, '-=0.75')
+        .fromTo(s.q('.kyo-kelime-kart'), { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, clearProps: 'transform' }, '-=0.5')
+        .fromTo(s.q('.kyo-yol'), { scaleX: 0 }, { scaleX: 1, clearProps: 'transform' }, '-=0.6')
+        /* araçların bitmiş hâli CSS transform'unda (masaüstü ±230px, telefonda yok): göreli kaydırma, bitince CSS'e bırakılır */
+        .from(s.q('.kyo-a-bus'), { x: '-=520', autoAlpha: 0, clearProps: 'transform' }, '-=0.5')
+        .from(s.q('.kyo-a-train'), { x: '+=520', autoAlpha: 0, clearProps: 'transform' }, '-=0.75')
+        .from(s.q('.kyo-a-bird'), { y: '-=80', autoAlpha: 0, clearProps: 'transform' }, '-=0.6');
+    }
   }
 
   function sahneler() {
