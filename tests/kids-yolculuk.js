@@ -82,8 +82,12 @@ test('önek kyo-: yazdırma modülünün ky- sınıflarıyla çakışmaz', () =>
 test('27.11.2026 telefon/tablet akıcılığı; 29.11 (2): uzay sahneleri de tek giriş, oturtma yok; adres çubuğu zıplatmaz', () => {
   /* 29.11 (2): pin/scrub/snap ve sahne zaman çizelgeleri kalktı; her ekranda tek giriş */
   assert.doesNotMatch(js, /pin: |scrub: |snap: |sahneKur|KY_OTURTMA/, 'ekrana oturtma ve kaydırmayla oynatma yok');
-  assert.match(js, /var o = sec\.classList\.contains\('kyo-sahne'\) \? sec\.querySelectorAll\('\.kyo-icerik > \*'\)/, 'uzay sahnesi tek giriş');
-  assert.match(js, /gs\.utils\.toArray\('#icerik > section:not\(\.kyo-hero\)'\)/);
+  assert.match(js, /gs\.utils\.toArray\('#icerik > section:not\(\.kyo-hero\):not\(\.kyo-sahne\)'\)/);
+  /* 19.12.2026 (#256): dört sahne kaydırınca kendi sıralı girişini bir kez oynar (once), bitişte transform CSS'e bırakılır */
+  for (const id of ['kyo-okul', 'kyo-giris', 'kyo-soyle', 'kyo-masal']) assert.match(js, new RegExp("sahneTl\\('" + id + "'\\)"), id + ' sahne girişi');
+  assert.match(js, /gs\.timeline\(\{ scrollTrigger: \{ trigger: [^}]*once: true \} \}\)/, 'sahne girişi bir kez oynar');
+  assert.match(js, /\.from\(s\.q\('\.kyo-a-bus'\), \{ x: '-=520', autoAlpha: 0, clearProps: 'transform' \}/, 'araç bitişi CSS transform (telefonda yok)');
+  assert.match(js, /onStart: function \(\) \{ bl\.forEach\(function \(b\) \{ b\.style\.transition = 'none'; \}\); \}/, 'balon CSS geçişi GSAP karelerini geciktirmez');
   assert.doesNotMatch(css, /html\.kyo-gsap \.kyo-dalis|html:not\(\.kyo-gsap\)/, 'bitmiş hâl GSAP\'a bağlı değil');
   assert.match(js, /b\.addEventListener\('click', function \(\) \{ if \(b\.classList\.contains\('kyo-patladi'\)\)/, 'balonlar dokununca patlar');
   assert.match(js, /ST\.config\(\{ ignoreMobileResize: true \}\)/);

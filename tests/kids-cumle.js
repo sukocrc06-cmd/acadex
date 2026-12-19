@@ -67,8 +67,15 @@ test('denetim, yıldız, karıştırma', () => {
   for (let i = 0; i < 30; i++) { const k = KC.karisik(p); assert.notDeepEqual(Array.from(k), [0, 1, 2]); }
 });
 test('haritada kapı yalnız ilkokulda; veli köşesinde sınıf; oyun bağlı', () => {
-  assert.match(app, /function portalAcik\(il\) \{ return !!W\.KIDS_CUMLE && \(!!W\.KIDS_EKIP \|\| il\.ilkSinif > 0 \|\| \(il\.ilkSinif === undefined && ilkokulMu\(\)\)\); \}/);
+  /* 19.12.2026 (#257): test ekibi / test okulu yaş kapısını delmez; anaokulunda ilkokul kapısı yok */
+  assert.match(app, /function ilkSeviye\(il\) \{ return il\.ilkSinif > 0 \|\| \(il\.ilkSinif === undefined && ilkokulMu\(\)\); \}/);
+  assert.match(app, /function portalAcik\(il\) \{ return !!W\.KIDS_CUMLE && ilkSeviye\(il\); \}/);
+  assert.match(app, /function ilkokulMu\(\) \{ return S\.okul && S\.okul\.tur \? S\.okul\.tur === 'ilkokul' : !!\(S\.sinif && S\.sinif\.bant === 'yildiz'\); \}/);
   assert.match(app, /gunBandi\(bugun\) \+ portalHtml\(il\) \+/);
+  /* 768px altında kapılar tek "Dünyalar" düğmesinde (gezegenlerin üstüne binmez) */
+  assert.match(app, /<div class="ka-portallar" data-portallar><button type="button" class="ka-portal-ac" data-portal-ac aria-expanded="false"/);
+  assert.match(css, /@media \(max-width:768px\)\{\s*\.ka-portallar\{/); assert.match(css, /\.ka-portallar\.acik \.ka-portal-liste\{display:flex/);
+  assert.match(css, /\.ka-portallar \.ka-portal-liste > \.ka-portal\{position:relative;top:auto;right:auto\}/, 'tek tek top: değerleri yok sayılır');
   assert.match(app, /W\.KIDS_CUMLE\.ac\(\{ kok: app, il: ilerleme, kaydet:/);
   assert.match(app, /<select data-vilk>/); assert.match(app, /x\.ilkSinif = Math\.max\(0, \+this\.value\)/);
   assert.match(js, /if \(gy > \(i\.cumle\[id\] \|\| 0\)\) i\.cumle\[id\] = gy;/, 'gezegenin en iyi yıldızı saklanır');

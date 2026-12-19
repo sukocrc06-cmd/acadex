@@ -257,16 +257,22 @@
      haritanın sağ üstünde dönen bir galaksi kapısı */
   /* 22.11.2026: ilkokulda (kurum türü) açık; tür bilinmiyorsa (eski önbellek) Yıldızlar sınıfında; veli kapatabilir ya da başka çocukta açabilir */
   /* 03.12.2026 TEST-26: test kurumunda tür yok (sunucu null döner); galaksi her yaş dünyasında açık başlar, veli ayarı yine kapatabilir */
-  function ilkokulMu() { return S.okul && S.okul.tur ? S.okul.tur === 'ilkokul' : !!(S.sinif && (S.sinif.bant === 'yildiz' || (S.okul && S.okul.test))); }
-  function portalAcik(il) { return !!W.KIDS_CUMLE && (!!W.KIDS_EKIP || il.ilkSinif > 0 || (il.ilkSinif === undefined && ilkokulMu())); }
+  /* 19.12.2026 #257: yaş kapısını test ekibi / test okulu da delmez: anaokulunda (Minikler, Kâşifler) ilkokul kapısı,
+     ilkokulda anaokulu kapısı görünmez. Test ekibi ilkokul kapılarını görmek için Yıldızlar sınıfına girer. */
+  function ilkokulMu() { return S.okul && S.okul.tur ? S.okul.tur === 'ilkokul' : !!(S.sinif && S.sinif.bant === 'yildiz'); }
+  function ilkSeviye(il) { return il.ilkSinif > 0 || (il.ilkSinif === undefined && ilkokulMu()); }
+  function portalAcik(il) { return !!W.KIDS_CUMLE && ilkSeviye(il); }
   function portalHtml(il) {
-    if (!portalAcik(il)) return '';
-    return '<button type="button" class="ka-portal" data-cumle aria-label="Cümle Galaksisine uç"><span class="ka-portal-g" aria-hidden="true"><i></i><i></i><i></i></span><span class="ka-portal-y"><small>İlkokul</small><b>Cümle Galaksisi</b></span></button>' +
-      /* 27.11.2026 Zaman Makinesi Kasabası (kids-gramer.js): dil bilgisi, kolay/orta/zor */
+    var ic = (portalAcik(il) ? '<button type="button" class="ka-portal" data-cumle aria-label="Cümle Galaksisine uç"><span class="ka-portal-g" aria-hidden="true"><i></i><i></i><i></i></span><span class="ka-portal-y"><small>İlkokul</small><b>Cümle Galaksisi</b></span></button>' : '') +
+      /* 27.11.2026 Zaman Makinesi Kasabası (kids-gramer.js): dil bilgisi, kolay/orta/zor; ilkokul */
       /* geliştirmede: yalnız test ekibi (W.KIDS_EKIP, kids-test.js); diğer kullanıcılarda kapı hiç çizilmez */
-      (W.KIDS_GRAMER && (W.KIDS_EKIP || W.KIDS_T26) ? '<button type="button" class="ka-portal kzm-portal" data-gramer aria-label="Zaman Makinesi Kasabasına git"><span class="kzm-portal-g" aria-hidden="true"><i></i><i></i></span><span class="ka-portal-y"><small>Dil bilgisi</small><b>Zaman Kasabası</b></span></button>' : '') +
+      (W.KIDS_GRAMER && (W.KIDS_EKIP || W.KIDS_T26) && ilkSeviye(il) ? '<button type="button" class="ka-portal kzm-portal" data-gramer aria-label="Zaman Makinesi Kasabasına git"><span class="kzm-portal-g" aria-hidden="true"><i></i><i></i></span><span class="ka-portal-y"><small>Dil bilgisi</small><b>Zaman Kasabası</b></span></button>' : '') +
       /* 27.11.2026 Dinle ve Bul (kids-dinlebul.js): anaokulu, yazısız; dinle, resme dokun. Yalnız test ekibi */
-      (W.KIDS_DINLEBUL && (W.KIDS_EKIP || W.KIDS_T26) ? '<button type="button" class="ka-portal kdb-portal" data-dinlebul aria-label="Dinle ve Bul"><span class="kdb-portal-g" aria-hidden="true"><i></i></span><span class="ka-portal-y"><small>Anaokulu</small><b>Dinle ve Bul</b></span></button>' : '');
+      (W.KIDS_DINLEBUL && (W.KIDS_EKIP || W.KIDS_T26) && !ilkokulMu() && !(il.ilkSinif > 0) ? '<button type="button" class="ka-portal kdb-portal" data-dinlebul aria-label="Dinle ve Bul"><span class="kdb-portal-g" aria-hidden="true"><i></i></span><span class="ka-portal-y"><small>Anaokulu</small><b>Dinle ve Bul</b></span></button>' : '');
+    if (!ic) return '';
+    /* geniş ekranda sağ üstte alt alta; 768px altında gezegenlerin üstüne binmesin diye tek düğmede toplanır (açılır liste) */
+    return '<div class="ka-portallar" data-portallar><button type="button" class="ka-portal-ac" data-portal-ac aria-expanded="false" aria-controls="ka-portal-liste" aria-label="Diğer dünyalar">' +
+      '<span class="ka-portal-ac-i" aria-hidden="true"><i></i><i></i><i></i></span><b>Dünyalar</b></button><div class="ka-portal-liste" id="ka-portal-liste">' + ic + '</div></div>';
   }
   var karsilanan = '';   /* son karşılanan çocuk|gün|konu (bellekte: sayfa yenilenince yeni giriş sayılır) */
   /* R1 (TEST-26) açık sekme bekçisi: Acadex oturumu bu ya da başka sekmede kapanınca, sunucu ilerleme yazımını reddedince,
@@ -340,6 +346,14 @@
     S.bugunId = bid;
     if (W.KIDS_UZAY) W.KIDS_UZAY.yerlestir(app, { anahtar: S.okul.kod + '|' + (S.ogr[2] || S.sinif.id + ':' + S.ogr[0]), hayvan: S.ogr[1], renk: S.ogr[4], bugun: bid, donus: donusK,
       konular: V.KONU.map(function (k) { return { id: k.id, renk: k.renk, simge: k.simge, kilit: !k.acik, yeniAcik: !!yeniAcik[k.id], asama: k.acik ? OD.asama(il, k.id) : 0 }; }) });
+    var pk = app.querySelector('[data-portallar]');
+    if (pk) {
+      var pa = pk.querySelector('[data-portal-ac]'), pAc = function (v) { pk.classList.toggle('acik', v); pa.setAttribute('aria-expanded', v ? 'true' : 'false'); };
+      pa.addEventListener('click', function (e) { e.stopPropagation(); SES.fx('dokun'); pAc(!pk.classList.contains('acik')); });
+      pk.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pk.classList.contains('acik')) { pAc(false); pa.focus(); } });
+    }
+    /* dışarı dokununca liste kapanır (her çizimde yeni dinleyici birikmesin: tek belge dinleyicisi) */
+    if (!W.__kidsPortalDis) { W.__kidsPortalDis = true; D.addEventListener('click', function (e) { var p = D.querySelector('[data-portallar].acik'); if (p && !p.contains(e.target)) { p.classList.remove('acik'); var b = p.querySelector('[data-portal-ac]'); if (b) b.setAttribute('aria-expanded', 'false'); } }); }
     var cg = app.querySelector('[data-cumle]');
     if (cg) cg.addEventListener('click', function () { SES.fx('dokun'); jole(cg); var r = W.KIDS_CUMLE.ac({ kok: app, il: ilerleme, kaydet: function (x) { koy(ilAnahtar(), x); }, geri: panel, dur: dur, sinifAd: V.ilkSinifAd(S.sinif && S.sinif.ad) }); if (r && r.dur) aktif = r; });
     var gk = app.querySelector('[data-gramer]');
@@ -633,39 +647,51 @@
         '<p class="ka-durum" data-durum aria-live="polite"></p><div class="ka-izle-alt"><button type="button" class="ka-buyuk" data-soyledim>Söyledim! ' + C.simge('oynat') + '</button></div>' +
         '<p class="ka-gizlilik">' + (DN && DN.hazir() ? 'Acadia seni dinliyor. Ses kaydedilmez, yalnız yazıya çevrilir.' : 'Ses kaydı yalnız bu cihazda çalınır, hiçbir yere gönderilmez.') + '</p></div>';
       var durum = sahne.querySelector('[data-durum]'), mik = sahne.querySelector('[data-mik]'), benim = ++tur;
-      /* Acadia anlasın: "Say: blue" → çocuk "blue" → "Aferin!" → sonraki */
+      /* Acadia anlasın (elle): mikrofona dokun → dinler; yeniden dokun → durur ve arada söyleneni analiz eder.
+         İzin yalnız ilk dokunuşta sorulur (kids.mik kalıcı). Sabit sağ-alt sesli komut düğmesi yok (#258). */
+      var dinliyor = false, bitiyor = false, kokD = sahne.querySelector('.ka-soyle-dugme');
+      function mikDurum(acik) { dinliyor = acik; if (!acik && bitiyor) { bitiyor = false; mik.disabled = false; } mik.classList.toggle('ka-kayit', acik); mik.setAttribute('aria-pressed', acik ? 'true' : 'false'); mik.setAttribute('aria-label', acik ? 'Bitirdim (dinlemeyi durdur)' : 'Söyle (mikrofon)'); }
       function anla() {
         if (iptal || benim !== tur) return;
-        mik.classList.add('ka-kayit'); mik.disabled = true; durum.textContent = '';
-        DN.tekrarla({ en: r.en, kok: durum.parentNode.querySelector('.ka-soyle-dugme'), soyle: function () { return SES.soyle(r.en, 'en'); } }).then(function (x) {
+        mikDurum(true); durum.textContent = 'Söyle, bitince mikrofona yeniden dokun.'; DN.gosterge(kokD, 'dinliyor', 'Seni dinliyorum…');
+        DN.dinle({ kelimeler: [r.en], dil: 'en', elle: true, sure: 15000, seviye: function (v) { var g = kokD.querySelector('.kd-gos'); if (g) g.style.setProperty('--sv', v.toFixed(2)); } }).then(function (x) {
           if (iptal || benim !== tur) return;
-          mik.classList.remove('ka-kayit'); mik.disabled = false; DN.gosterge(sahne.querySelector('.ka-soyle-dugme'), 'gizli');
-          if (x === 'tamam') { durum.textContent = '✓ ' + r.en; ustaArtir(r.id); setTimeout(function () { if (!iptal && benim === tur) { i++; goster(); } }, 1300); }
-          else { durum.textContent = 'İstersen mikrofona dokunup yeniden söyle.'; gec.hidden = false; }
+          mikDurum(false); DN.gosterge(kokD, 'gizli');
+          if (x.durum === 'iptal') { durum.textContent = ''; return; }
+          if (x.durum === 'tamam') { durum.textContent = '✓ ' + r.en; ustaArtir(r.id); SES.fx('dogru'); SES.soyle('Aferin!', 'tr'); setTimeout(function () { if (!iptal && benim === tur) { i++; goster(); } }, 1300); return; }
+          gec.hidden = false;
+          if (x.durum === 'sessiz') { durum.textContent = 'Seni duyamadım. Mikrofona dokunup yeniden söyle.'; SES.fx('dokun'); return; }
+          if (x.durum === 'yanlis') { durum.textContent = (x.metin ? '“' + x.metin + '”? ' : '') + 'Bir daha dene!'; SES.fx('yanlis'); SES.soyle('Bir daha dene!', 'tr'); return; }
+          durum.textContent = x.durum === 'hata' ? 'Bağlantı takıldı. Mikrofona dokunup yeniden söyle.' : 'Mikrofon açılamadı. Sesli söyle, sonra “Söyledim!”e dokun.';
         });
       }
-      /* mikrofon açıkken söylediği duyulmadan geçilmez: "Söyledim!" ancak dinleme bitince (iki deneme ya da mikrofon sorunu) çıkar */
+      /* mikrofon açıkken söylediği duyulmadan geçilmez: "Söyledim!" ancak bir deneme bitince (ya da mikrofon sorunu) çıkar */
       var gec = sahne.querySelector('[data-soyledim]'); gec.hidden = !!(DN && DN.hazir());
-      sahne.querySelector('[data-dinle]').addEventListener('click', function () { if (mik.disabled) return; SES.fx('dokun'); SES.soyle(r.en, 'en'); });
+      sahne.querySelector('[data-dinle]').addEventListener('click', function () { if (dinliyor || mik.disabled) return; SES.fx('dokun'); SES.soyle(r.en, 'en'); });
       sahne.querySelector('[data-soyledim]').addEventListener('click', function () { if (DN) DN.durdur(); SES.fx('dogru'); i++; goster(); });
       if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder)) mik.hidden = true;
+      mik.setAttribute('aria-pressed', 'false');
       mik.addEventListener('click', async function () {
+        /* "Bitirdim": hemen tepki, sonuç gelene kadar ikinci dokunuş alınmaz */
+        if (dinliyor) { if (bitiyor) return; bitiyor = true; mik.disabled = true; durum.textContent = 'Bakıyorum…'; if (kayit && kayit.state === 'recording') kayit.stop(); else DN.yeter(); return; }
         if (mik.disabled) return;
-        if (DN && DN.hazir()) return anla();
-        if (DN && DN.izin() === 'sor') { var ok = await DN.izinSor(); if (ok && DN.hazir()) return anla(); }
+        if (DN && DN.hazir()) { SES.sus(); return anla(); }
+        if (DN && DN.izin() !== 'acik') { var ok = await DN.izinSor(); if (ok && DN.hazir()) { SES.sus(); return anla(); } }
+        /* Acadia dinlemiyorsa (izin kapalı/desteksiz): kendi sesini kaydet-dinle; yine dokun-başla, dokun-bitir */
         mik.disabled = true; SES.sus();
         try {
           akis = akis || await navigator.mediaDevices.getUserMedia({ audio: true }); if (iptal) return temizle();
           var parca = []; kayit = new W.MediaRecorder(akis); kayit.ondataavailable = function (e) { if (e.data && e.data.size) parca.push(e.data); };
           kayit.onstop = function () {
-            if (iptal) return; mik.classList.remove('ka-kayit'); mik.disabled = false; if (url) URL.revokeObjectURL(url);
+            clearTimeout(sinir); if (iptal) return; mikDurum(false); if (url) URL.revokeObjectURL(url);
             url = URL.createObjectURL(new Blob(parca, { type: kayit.mimeType || 'audio/webm' })); durum.textContent = 'İşte senin sesin!';
             var a = new Audio(url); a.play().catch(function () { });
           };
-          mik.classList.add('ka-kayit'); durum.textContent = 'Şimdi söyle…'; kayit.start(); setTimeout(function () { try { if (kayit.state !== 'inactive') kayit.stop(); } catch (e) { } }, 2600);
-        } catch (e) { mik.hidden = true; durum.textContent = 'Mikrofon açılamadı. Sesli söyle, sonra “Söyledim!”e dokun.'; }
+          mik.disabled = false; mikDurum(true); durum.textContent = 'Şimdi söyle… Bitince mikrofona yeniden dokun.'; kayit.start();
+          var sinir = setTimeout(function () { try { if (kayit.state !== 'inactive') kayit.stop(); } catch (e) { } }, 10000);
+        } catch (e) { mik.disabled = false; mik.hidden = true; durum.textContent = 'Mikrofon açılamadı. Sesli söyle, sonra “Söyledim!”e dokun.'; }
       });
-      SES.soyle('Say: ' + r.en, 'en').then(function () { if (DN && DN.hazir()) anla(); });
+      SES.soyle('Say: ' + r.en, 'en').then(function () { if (!iptal && benim === tur && DN && DN.hazir() && !dinliyor) durum.textContent = 'Mikrofona dokun ve söyle.'; });
     }
     var DN = W.KIDS_DINLE, tur = 0;
     goster();

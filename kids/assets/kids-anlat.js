@@ -125,16 +125,17 @@
       sen.hidden = false; acdK.innerHTML = o.acd('dusun'); sk.classList.add('kn-dinle');
       await bekle(400); if (iptal || benim !== kosu) return false;
       await karaoke(soyle(r.en + '!')); if (iptal || benim !== kosu) return false;
-      /* mikrofon açıksa (veli izni, kids-dinle.js) çocuğu dinle: doğruysa "Aferin!", değilse bir daha */
-      var DN = W.KIDS_DINLE;
-      if (DN && DN.hazir()) { await DN.tekrarla({ en: r.en, kok: sen.parentNode, soyle: function () { return karaoke(soyle(r.en + '!')); } }); DN.gosterge(sen.parentNode, 'gizli'); }
-      else await bekle(1500);
+      /* 19.12.2026: içerikteki mikrofon (kids-dinle.js → sira): çocuk dokunur, söyler, yeniden dokunur; Acadia analiz eder.
+         Akış beklemeden geçmez; izin ilk dokunuşta sorulur. Mikrofon yoksa / veli kapattıysa eskisi gibi kısa bekleme. */
+      var DN = W.KIDS_DINLE, sr = DN && DN.sira ? await DN.sira({ en: r.en, kok: sen.parentNode, soyle: function () { return karaoke(soyle(r.en + '!')); } }) : 'yok';
+      if (sr === 'iptal') return false;
+      if (sr === 'yok') await bekle(1500);
       sk.classList.remove('kn-dinle'); sen.hidden = true;
       if (iptal || benim !== kosu) return false;
       sira.children[i].classList.add('kn-gordu'); return true;
     }
     async function oyna(bas) {
-      var benim = ++kosu; alt.hidden = true;
+      var benim = ++kosu; alt.hidden = true; if (W.KIDS_DINLE && W.KIDS_DINLE.siraBitir) W.KIDS_DINLE.siraBitir();
       if (!bas) { acdK.classList.add('kn-konus'); await soyle(P.izleGiris); if (iptal || benim !== kosu) return; await soyle('Repeat after me!'); if (iptal || benim !== kosu) return; }
       for (var i = bas || 0; i < rs.length; i++) { var ok = await bir(i, benim); if (!ok) return; await bekle(300); }
       hikayeBitir(); acdK.innerHTML = o.acd('kutlama'); balon.textContent = ''; alt.hidden = false; SES.fx('dogru'); kok.classList.add('kn-bitti');
@@ -146,7 +147,7 @@
     sahne.querySelector('[data-yeniden]').addEventListener('click', function () { SES.fx('dokun'); kok.classList.remove('kn-bitti'); oyna(0); });
     sahne.querySelector('[data-ileri]').addEventListener('click', function () { SES.fx('dokun'); o.ileri(); });
     oyna(0);
-    return { dur: function () { iptal = true; kTim.forEach(clearTimeout); if (W.KIDS_DINLE) W.KIDS_DINLE.durdur(); SES.sus(); } };
+    return { dur: function () { iptal = true; kTim.forEach(clearTimeout); if (W.KIDS_DINLE) { W.KIDS_DINLE.durdur(); if (W.KIDS_DINLE.siraBitir) W.KIDS_DINLE.siraBitir(); } SES.sus(); } };
   }
   W.KIDS_ANLAT = { izle: izle, HAREKET: HAREKET };
 })(window);

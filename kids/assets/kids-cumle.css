@@ -14,6 +14,30 @@
 .ka-portal-y small{justify-self:start;padding:1px 8px;border-radius:999px;background:#FFD23F;color:#23304D;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .ka-portal-y b{font:800 18px/1.1 var(--bas);text-shadow:0 2px 0 rgba(11,16,51,.45)}
 @media (max-width:760px){.ka-portal{top:76px;right:12px;min-height:48px;padding:4px 12px 4px 6px}.ka-portal-y b{font-size:15px}.ka-portal-g{width:36px;height:36px}}
+/* 19.12.2026 #257: kapılar tek kapta. Geniş ekranda sağ üstte alt alta (tek tek top: değerleri yok sayılır);
+   768px altında gezegenlerin üstüne binmesin diye "Dünyalar" düğmesinde toplanır, dokununca liste açılır. */
+.ka-portallar{position:absolute;right:16px;top:14px;z-index:6}
+.ka-portallar .ka-portal-liste > .ka-portal{position:relative;top:auto;right:auto}
+.ka-portal-liste{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.ka-portal-ac{display:none;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 6px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;
+  background:linear-gradient(135deg,rgba(142,92,246,.55),rgba(74,168,255,.35)),rgba(20,26,74,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(5,8,30,.35),inset 0 1px 0 rgba(255,255,255,.25);color:#fff;font:800 15px/1 var(--bas);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out,box-shadow .12s ease-out}
+.ka-portal-ac:hover{transform:translateY(-2px)}
+.ka-portal-ac:active{transform:translateY(1px) scale(.97);box-shadow:0 3px 10px rgba(5,8,30,.35)}
+.ka-portal-ac:focus-visible{outline:4px solid #FFD23F;outline-offset:2px}
+.ka-portal-ac[aria-expanded="true"]{background:linear-gradient(135deg,rgba(142,92,246,.8),rgba(74,168,255,.55)),rgba(20,26,74,.7)}
+.ka-portal-ac-i{display:grid;place-content:center;gap:4px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16)}
+.ka-portal-ac-i i{display:block;width:16px;height:2.5px;border-radius:2px;background:#fff;transition:transform .2s ease-out,opacity .15s ease-in}
+.ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(2){opacity:0}
+.ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media (max-width:768px){
+  .ka-portallar{top:76px;right:12px;display:flex;flex-direction:column;align-items:flex-end}
+  .ka-portal-ac{display:inline-flex;animation:kc2Gel .6s .45s cubic-bezier(.3,1.5,.5,1) both}
+  .ka-portal-liste{display:none;position:absolute;right:0;top:calc(100% + 8px);gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:10px;border:1.5px solid rgba(255,255,255,.22);border-radius:28px;background:rgba(14,18,58,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(5,8,30,.5)}
+  .ka-portallar.acik .ka-portal-liste{display:flex;animation:kc2Liste .22s ease-out both}
+  .ka-portallar .ka-portal-liste > .ka-portal{animation:none}
+}
+@keyframes kc2Liste{from{opacity:0;transform:translateY(-8px)}}
 @keyframes kc2Gel{from{opacity:0;transform:translateY(-14px) scale(.92)}}
 @keyframes kc2Don{to{transform:rotate(360deg)}}
 
@@ -119,7 +143,7 @@
 .kc2-bitis-d{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
 @keyframes kc2Pop2{from{opacity:0;transform:scale(.2) rotate(-40deg)}}
 @media (max-width:560px){.kc2-kart{padding:14px}.kc2-acd{width:56px;height:56px}.kc2-dinle{min-width:58px}.kc2-b{min-height:46px;padding:0 13px}.kc2-yuva{min-width:48px;min-height:46px}.kc2-loko{width:48px}.kc2 .kc2-ust{flex-wrap:wrap}.kc2-sinif-sec button{min-height:34px;padding:0 9px;font-size:12px}}
-@media (prefers-reduced-motion:reduce){.ka-portal,.ka-portal-g,.kc2-gezegenler li,.kc2-roket,.kc2-warp-c,.kc2-tren > *,.kc2-yildizlar em,.kc2-ipucu{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ka-portal,.ka-portal-g,.ka-portal-ac,.ka-portallar.acik .ka-portal-liste,.kc2-gezegenler li,.kc2-roket,.kc2-warp-c,.kc2-tren > *,.kc2-yildizlar em,.kc2-ipucu{animation:none!important}}
 
 /* ===== 22.11.2026: beş duraklı gezegen, ilerleme, yeni oyunlar, veli raporu ===== */
 .kc2-kilit .kc2-gz{cursor:not-allowed}.kc2-kilit .kc2-gz .kc{filter:grayscale(.6) brightness(.7)}
