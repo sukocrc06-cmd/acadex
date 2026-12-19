@@ -285,9 +285,11 @@
     D.body.appendChild(b);
     var yazi = b.querySelector('.kd-komut-y'), t = 0;
     function goster(s) { clearTimeout(t); yazi.textContent = s || ''; b.classList.toggle('kd-yazili', !!s); if (s) t = setTimeout(function () { b.classList.remove('kd-yazili'); }, 2600); }
-    function gorunur() { var k = o.kok && o.kok(); b.hidden = !(k && k.isConnected && k.getClientRects().length && k.dataset.gorunum && k.dataset.gorunum !== 'giris'); }
+    function gorunur() { var k = o.kok && o.kok(); b.hidden = !((!o.acik || o.acik()) && k && k.isConnected && k.getClientRects().length && k.dataset.gorunum && k.dataset.gorunum !== 'giris'); }
     gorunur(); if (W.MutationObserver) { var k0 = o.kok && o.kok(); if (k0) new MutationObserver(gorunur).observe(k0, { attributes: true, attributeFilter: ['data-gorunum'] }); }
     W.addEventListener('hashchange', function () { setTimeout(gorunur, 0); });
+    /* 19.12.2026: düğme Ayarlar'dan açılıp kapanır (o.acik); ayar değişince kids:komut olayı */
+    W.addEventListener('kids:komut', function () { if (b.classList.contains('kd-dinliyor')) durdur(); gorunur(); });
     b.addEventListener('click', function () {
       if (b.classList.contains('kd-dinliyor')) { durdur(); return; }
       var basla = function () {
