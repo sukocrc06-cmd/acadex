@@ -34,6 +34,67 @@ function yukle(ls) {
 }
 const W = yukle(), DN = W.KIDS_DINLE, MS = W.KIDS_MASAL, V = W.KIDS_VERI;
 
+/* 19.12.2026 "Bitirdim bazen çalışmıyor": sahte tarayıcı motorlarıyla elle dinleme davranışı.
+   sr: SpeechRecognition sahtesi (her örnek SRL'e eklenir); kayit: MediaRecorder + getUserMedia + fetch sahtesi */
+function yukleSahte(o) {
+  const depo = { 'kids.mik': 'acik' }, SRL = [];
+  const W2 = { document: { createElement: () => ({ style: {} }), addEventListener() { }, dispatchEvent() { } }, addEventListener() { }, console, Blob, setTimeout, clearTimeout,
+    requestAnimationFrame: (f) => setTimeout(f, 16), cancelAnimationFrame: clearTimeout,
+    localStorage: { getItem: (k) => (k in depo ? depo[k] : null), setItem: (k, v) => { depo[k] = String(v); }, removeItem: (k) => { delete depo[k]; } }, CustomEvent: function () { }, KIDS_SES: { sus() { } }, navigator: {} };
+  if (o.sr) W2.SpeechRecognition = function () { const r = this; r.basladi = 0; r.start = function () { o.sr.start(r); }; r.stop = function () { o.sr.stop(r); }; r.abort = function () { }; SRL.push(r); };
+  if (o.kayit) {
+    W2.navigator.mediaDevices = { getUserMedia: () => new Promise((ok) => setTimeout(() => ok({ active: true, getTracks: () => [{ stop() { o.kayit.durdu = (o.kayit.durdu || 0) + 1; } }] }), o.kayit.izinMs || 0)) };
+    W2.MediaRecorder = function () { const m = this; m.state = 'inactive'; m.start = function () { m.state = 'recording'; }; m.stop = function () { if (m.state === 'inactive') return; m.state = 'inactive'; setTimeout(() => { m.ondataavailable({ data: { size: 3 } }); m.onstop(); }, 5); }; };
+    W2.MediaRecorder.isTypeSupported = () => true;
+    W2.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ metin: o.kayit.metin || '' }) });
+  }
+  W2.window = W2; vm.createContext(W2); vm.runInContext(read('kids/assets/kids-dinle.js'), W2, { filename: 'kids-dinle.js' });
+  return { DN: W2.KIDS_DINLE, SRL };
+}
+const uyu = (ms) => new Promise((r) => setTimeout(r, ms));
+const sonucIle = (r, s) => r.onresult({ resultIndex: 0, results: [[{ transcript: s }]] });
+
+test('Bitirdim: tarayıcı sessizlikte tanımayı kapatsa ve yeniden açma bir kez hata verse de dinleme kendi kendine bitmez; dokununca duyulanı değerlendirir', async () => {
+  let ilkHata = true;
+  const { DN: D2, SRL } = yukleSahte({ sr: {
+    start(r) { if (r.basladi++ && ilkHata) { ilkHata = false; throw new Error('InvalidStateError: already started'); } },
+    stop(r) { setTimeout(() => r.onend(), 10); } } });
+  let sonuc = null; D2.dinle({ kelimeler: ['red'], dil: 'en', elle: true, sure: 15000 }).then((x) => { sonuc = x; });
+  const r = SRL[0]; sonucIle(r, 'red');
+  r.onend();                       /* sessizlikte tarayıcı kapattı */
+  await uyu(600);
+  assert.equal(sonuc, null, 'çocuk dokunmadan bitmemeli: ' + JSON.stringify(sonuc));
+  D2.yeter(); await uyu(60);
+  assert.equal(sonuc && sonuc.durum, 'tamam', JSON.stringify(sonuc));
+});
+
+test('Bitirdim: tanıma "Bitirdim"den sonra ağ hatası verirse duyulan atılmaz (sunucuya geçip boş kayıt açılmaz)', async () => {
+  const { DN: D2, SRL } = yukleSahte({ sr: { start() { }, stop(r) { setTimeout(() => { r.onerror({ error: 'network' }); r.onend(); }, 10); } }, kayit: { metin: '' } });
+  let sonuc = null; D2.dinle({ kelimeler: ['red'], dil: 'en', elle: true, sure: 15000 }).then((x) => { sonuc = x; });
+  sonucIle(SRL[0], 'red'); D2.yeter(); await uyu(60);
+  assert.equal(sonuc && sonuc.durum, 'tamam', JSON.stringify(sonuc)); assert.equal(sonuc.yol, 'cihaz');
+});
+
+test('Bitirdim: mikrofon daha açılırken (cihaz tanıması yok → sunucu kaydı) gelen dokunuş kaybolmaz; eski dokunuş yenisini kesmez', async () => {
+  const { DN: D2 } = yukleSahte({ kayit: { izinMs: 80, metin: 'red' } });
+  let sonuc = null; D2.dinle({ kelimeler: ['red'], dil: 'en', elle: true, sure: 15000 }).then((x) => { sonuc = x; });
+  await uyu(10); D2.yeter();       /* motor henüz hazır değil */
+  await uyu(200);
+  assert.equal(sonuc && sonuc.durum, 'tamam', 'dokunuş uygulanmalı: ' + JSON.stringify(sonuc));
+  /* önceki dinlemeden kalan dokunuş yenisini kesmez */
+  let s2 = null; D2.yeter(); D2.dinle({ kelimeler: ['red'], dil: 'en', elle: true, sure: 15000 }).then((x) => { s2 = x; });
+  await uyu(200); assert.equal(s2, null, 'eski dokunuş yeni dinlemeyi bitirmemeli');
+  D2.yeter(); await uyu(100); assert.equal(s2 && s2.durum, 'tamam');
+});
+
+test('sesler gitmesin: dinleme biter bitmez mikrofon kapanır (açık akış telefonda Acadia sesini ahizeye verip kısar)', async () => {
+  const k = { metin: 'red' }, { DN: D3 } = yukleSahte({ kayit: k });
+  let x = null; D3.dinle({ kelimeler: ['red'], dil: 'en', elle: true, sure: 15000 }).then((y) => { x = y; });
+  await uyu(30); D3.yeter(); await uyu(100);
+  assert.equal(x && x.durum, 'tamam'); assert.equal(k.durdu, 1, 'mikrofon izi hemen durmalı (20 sn bekleme yok)');
+  const app = read('kids/assets/kids-app.js');
+  assert.match(app, /kayit\.onstop = function \(\) \{[\s\S]{0,200}clearTimeout\(sinir\); try \{ if \(akis\) akis\.getTracks\(\)\.forEach\(function \(t\) \{ t\.stop\(\); \}\);/, 'kendi sesini dinletmeden önce mikrofon kapanır');
+});
 test('çocuk telaffuzu: esnek eşleştirme', () => {
   const evet = [['kar', 'car'], ['Car.', 'car'], ['the car', 'car'], ['blu', 'blue'], ['3', 'three'], ['tree', 'three'], ['ret', 'red'], ['yelo', 'yellow'], ['dok', 'dog'], ['katt', 'cat'], ['elefant', 'elephant'],
     ['epıl', 'apple'], ['fire engine', 'fire engine'], ['fireengine', 'fire engine'], ['bırd', 'bird'], ['grin', 'green'], ['orınç', 'orange'], ['I said car', 'car'], ['çiz', 'cheese'], ['hepi', 'happy'], ['bas', 'bus']];
@@ -125,9 +186,26 @@ test('masal sesleri katalogda; kitaplık ve akış bağlantıları', () => {
   assert.ok(k.has('tr:Araba, İngilizce') && k.has('en:car!'));
   const kitap = read('kids/assets/kids-kitap.js'), anlat = read('kids/assets/kids-anlat.js'), app = read('kids/assets/kids-app.js'), b = read('kids/assets/birlestir.js');
   assert.match(kitap, /data-masal="' \+ b\.id/); assert.match(kitap, /L = o\.bant === 'minik' \? \[\] : kitaplar\(o\.bant\)/, 'Minikler yalnız masal');
-  assert.match(anlat, /if \(DN && DN\.hazir\(\)\) \{ await DN\.tekrarla\(\{ en: r\.en/, 'İzle: senin sıran');
-  assert.match(app, /SES\.soyle\('Say: ' \+ r\.en, 'en'\)\.then\(function \(\) \{ if \(DN && DN\.hazir\(\)\) anla\(\); \}\)/, 'Söyle durağı: söyleyince dinler');
-  assert.match(app, /secenekler: oyunSecenekleri/, 'oyunda cevabı söyleyerek');
+  /* 19.12.2026: İzle ve masal "senin sıran" içerikteki mikrofonu bekler (dokun-başla / dokun-bitir); izin ilk dokunuşta */
+  assert.match(anlat, /sr = DN && DN\.sira \? await DN\.sira\(\{ en: r\.en, kok: sen\.parentNode/, 'İzle: senin sıran mikrofonu bekler');
+  assert.match(anlat, /if \(sr === 'yok'\) await bekle\(1500\);/, 'mikrofon yoksa kısa bekleme');
+  assert.match(read('kids/assets/kids-masal.js'), /if \(DN && DN\.sira\) return DN\.sira\(\{ en: en\(h\), kok: sira, soyle: enSoyle \}\)/, 'masal: senin sıran mikrofonu');
+  const dn0 = read('kids/assets/kids-dinle.js');
+  assert.doesNotMatch(dn0, /izin\(\) === 'kapali'\) return Promise\.resolve\('yok'\)/, 'düğme her zaman çizilir (izin kapalı kayıtlıysa da)');
+  assert.match(dn0, /if \(!d\.cihaz && !d\.kayit\) \{ yazi\.textContent = W\.isSecureContext === false \?/, 'desteksizse nedeni yazılır');
+  assert.match(dn0, /if \(dinliyor\) \{ mik\.disabled = true; etiket\.textContent = 'Bakıyorum…';[^}]*yeter\(\); return; \}/, 'ikinci dokunuş dinlemeyi bitirir; sonuç gelene kadar üçüncü dokunuş alınmaz');
+  assert.match(dn0, /if \(izin\(\) === 'acik'\) return dinlet\(\);\s*izinSor\(\)\.then\(function \(ok\) \{ if \(bitti\) return; if \(ok && hazir\(\)\) dinlet\(\);/, 'açık değilse dokununca izin sorulur');
+  /* 19.12.2026 (#258): Söyle durağı elle: dokun → dinler, yeniden dokun → durur ve duyulanı analiz eder; kendiliğinden dinlemez */
+  assert.doesNotMatch(app, /SES\.soyle\('Say: ' \+ r\.en, 'en'\)\.then\(function \(\) \{ if \(DN && DN\.hazir\(\)\) anla\(\); \}\)/, 'Söyle durağı kendiliğinden dinlemez');
+  assert.match(app, /DN\.dinle\(\{ kelimeler: \[r\.en\], dil: 'en', elle: true/, 'Söyle durağı elle dinler');
+  assert.match(app, /if \(dinliyor\) \{ if \(bitiyor\) return; bitiyor = true; mik\.disabled = true; durum\.textContent = 'Bakıyorum…'; if \(kayit && kayit\.state === 'recording'\) kayit\.stop\(\); else DN\.yeter\(\); return; \}/, 'ikinci dokunuş dinlemeyi bitirir; üçüncü alınmaz');
+  assert.match(app, /if \(DN && DN\.izin\(\) !== 'acik'\) \{ var ok = await DN\.izinSor\(\);/, 'izin açık değilse dokununca sorulur');
+  /* sağ alttaki her ekran sesli komut düğmesi kaldırıldı */
+  assert.match(app, /komutDugmesi\(\{ acik: komutAcik,/, 'sağ alttaki sabit düğme yalnız Ayarlar\'dan açılınca (varsayılan kapalı)'); assert.match(app, /function komutAcik\(\) \{ return al\('komut', false\) === true; \}/);
+  const dn = read('kids/assets/kids-dinle.js');
+  assert.match(dn, /r\.continuous = !!o\.elle;/); assert.match(dn, /if \(son\.durum === 'tamam' && !o\.elle\) bitir\(son\);/, 'elle modda doğruyu duyunca kesmez');
+  assert.match(dn, /if \(!o\.elle && !konustu && simdi - basla >/); assert.match(dn, /else if \(konustu && !o\.elle\)/, 'elle modda sessizlikte bitmez');
+  assert.match(dn, /function yeter\(\) \{ if \(aktif && aktif\.yeter\) aktif\.yeter\(\); else bekleyenYeter = true; \}/);
   for (const f of ["'kids-dinle.js'", "'kids-masal.js'", "'kids-dinle.css'", "'kids-masal.css'"]) assert.ok(b.includes(f), f);
   assert.ok(b.indexOf("'kids-dinle.js'") < b.indexOf("'kids-anlat.js'") && b.indexOf("'kids-masal.js'") > b.indexOf("'kids-kitap.js'"));
 });

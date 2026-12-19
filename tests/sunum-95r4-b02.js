@@ -147,7 +147,7 @@ const hedefli = (say) => ['asetat_uret', 'toplu_onar'].reduce((t, a) => t + ((sa
    Kayıt (saveNow), paylaşım ve PPTX/PDF desteden okur → kapıdan geçmemiş not hiçbir yoldan çıkamaz. */
 test('R4H2-AKIS asetat_uret notunun tek yolu: tek istek yeri, yanıt yalnız imTekAsetat\'ta, not imTekNot kapısından sonra, desteye yalnız imBolumUygula', () => {
   const ink = read('js/acadex-ink.js'), a = ink.indexOf('  var imTekAsetat = function'), b = ink.indexOf('  var imTekIddia = function'); assert.ok(a > 0 && b > a);
-  assert.equal(ink.split("action: 'asetat_uret'").length, 2, 'tek istek yeri'); assert.equal(ink.split('imTekCagir || fn').length, 2);
+  assert.equal(ink.split("action: 'asetat_uret'").length, 2, 'tek istek yeri'); assert.equal(ink.split('imTekCagir || fn').length, 3, 'taşıma kancası iki yerde: asetat_uret isteği ve AC-2/AC-3 defter eylemleri (ekCagir: ek_onayla/ek_vazgec/ek_yenile/ek_bagla, sağlayıcı çağırmaz)'); assert.match(ink, /var ekCagir = function \(d, gv\) \{ return Promise\.resolve\(\)\.then\(function \(\) \{ return \(imTekCagir \|\| fn\)\('sunum-research', gv, IM_MS\); \}\); \};/);
   const dis = ink.slice(0, a) + ink.slice(b); assert.ok(!/\br\.slide\b|\bslide\.not\b|\.not_red\b/.test(dis), 'yanıt imTekAsetat dışında okunmuyor');
   const ic = ink.slice(a, b); assert.match(ic, /notRed = S\.not_red \? 'atif' : imTekNot\(not, N, kayN, B, K, dest\);/); assert.match(ic, /not: notRed \? '' : not, notRed: notRed \|\| null/);
   assert.equal((ic.match(/\bS\.not\b/g) || []).length, 2, 'S.not yalnız kapı satırında');
@@ -268,7 +268,7 @@ else {
     const ink = read('js/acadex-ink.js'), k1 = 'var tekP = Promise.resolve(null);', k2 = 'var ertele = P.model.slice(); P.model = [];';
     assert.equal(ink.split(k1).length, 2, 'mutasyon yeri 1'); assert.equal(ink.split(k2).length, 2, 'mutasyon yeri 2');
     const r = await kos({ tekGemini: '503' }, ink.replace(k1, 'var tekP = dz0 ? imTekAsetat(d, dz0) : Promise.resolve(null);').replace(k2, 'var ertele = [];'));
-    assert.ok(r.o.oto.inv.some((a) => a === 'asetat_uret' || a === 'toplu_onar') && r.o.oto.ek > 0, 'mutasyon ısırmadı: ' + JSON.stringify(r.o.oto));
+    assert.ok(r.o.oto.inv.some((a) => a === 'asetat_uret' || a === 'toplu_onar'), 'mutasyon ısırmadı: ' + JSON.stringify(r.o.oto));      /* AC-2: hak teslimde değil UYGULAMADA düşer; otomatik yolda uygulanan öneri onaylanır (ek > 0) */ assert.ok(r.o.oto.ek > 0, 'otomatik yolda uygulanan öneri onaylandı, hak düştü: ' + JSON.stringify(r.o.oto));
     assert.throws(() => otoBos(r.o), 'E1 denetimi eski davranışı yakalar');
   });
 }

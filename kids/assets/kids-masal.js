@@ -221,10 +221,11 @@
         return bekle(250).then(function () { return iptal ? 0 : SES.soyle(trAd(h) + ', İngilizce', 'tr'); }).then(function () { return iptal ? 0 : enSoyle(); }).then(function () { return iptal ? 0 : SES.soyle('Hadi sen de söyle!', 'tr'); }).then(function () { return iptal ? 0 : sendeSira(); });
       });
     }
-    /* çocuğun sırası: mikrofon açıksa dinle; değilse "Söyledim!" */
+    /* çocuğun sırası (19.12.2026): içerikteki mikrofon (kids-dinle.js → sira): dokun, söyle, yeniden dokun.
+       İzin ilk dokunuşta sorulur. Mikrofon yoksa / veli kapattıysa / açılamadıysa "Söyledim!" */
     function sendeSira() {
       var DN = W.KIDS_DINLE;
-      if (DN && DN.hazir()) return DN.tekrarla({ en: en(h), kok: sira, soyle: enSoyle }).then(function (r) { if (iptal) return; if (r === 'yok') return soyledimDugmesi(); tamam(r); });
+      if (DN && DN.sira) return DN.sira({ en: en(h), kok: sira, soyle: enSoyle }).then(function (r) { if (iptal || r === 'iptal') return; if (r === 'yok') return soyledimDugmesi(); tamam(r); });
       return soyledimDugmesi();
     }
     function soyledimDugmesi() {

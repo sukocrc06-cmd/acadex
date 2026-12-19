@@ -196,7 +196,8 @@ test('P12 Sunucu bağlantısı: plan/plan_sonuc eylemleri, kesici yalnız okunur
   const kod = sr.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
   /* #95-R3 §7: ek çağrı bileti (ekBilet/ekCoz) aynı yöntemle (HMAC, ayrı ön ek) aynı malzemeyi kullanır; asetat_uret anahtarı yalnız ekCoz'a verir */
   assert.deepEqual(kod.match(/[^\n]*SERVICE_ROLE[^\n]*/g).map((l) => l.trim().startsWith('const gizli = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", oz = await devamOzet(') || l.trim().startsWith('const bl = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());')
-    || l.trim().startsWith('const b = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());')), [true, true, true], 'service-role anahtarı eklendi');      /* #95-R4 B02-B: toplu_onar oto/biletli istek aynı bilet çözümü */
+    || l.trim().startsWith('const b = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());')
+    || l.trim().startsWith('const rid = o.rid(), ekG = String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), UU = ')), [true, true, true, true], 'service-role anahtarı eklendi');      /* AC-3: ek_yenile/ek_onayla (ekDefterIsle) bilet HMAC'i için aynı malzemeyi yalnız ekYenileBilet/ekCoz'a verir */      /* #95-R4 B02-B: toplu_onar oto/biletli istek aynı bilet çözümü */
   assert.deepEqual((kod.match(/createClient\([^\n]*/g) || []).map((l) => /SUPABASE_ANON_KEY[^\n]*Authorization: auth/.test(l)), [true], 'ayrıcalıklı (service-role) istemci kuruluyor');
   const dA = kod.indexOf('const devamAnahtar = async'), dZ = kod.indexOf('\n}\n', kod.indexOf('async function devamCoz('));
   assert.ok(dA > 0 && dZ > dA, 'devam paketi işlevleri bulunamadı');

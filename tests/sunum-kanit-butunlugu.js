@@ -363,7 +363,8 @@ test('G1 (15) uçtan uca: gerçek üretim hattı + QA kodları + PDF/PPTX değer
     assert.equal(r.pdf.sayfa, r.deste.slides.length, k + ': PDF sayfa = asetat');
     DEG[k].forEach((v) => { assert.ok(r.pptx.metin.includes(v), k + ' PPTX: ' + v); assert.ok(r.pdf.metin.includes(v), k + ' PDF: ' + v); });
     /* üretim hattı #69 öncesindeki çağrılarla sınırlı (#69 bloğunda ağ yok, F2); her eylem bir kez */
-    r.uretimInv.forEach((x) => assert.ok(/^(sunum-research:(research|plan|illustrate|images|notes|final_qa|toplu_onar|iddia_dogrula)|acadia-presentation-director:critique)$/.test(x), k + ': ' + x));
+    r.uretimInv.forEach((x) => assert.ok(/^(sunum-research:(research|plan|illustrate|images|notes|final_qa|toplu_onar|iddia_dogrula|ek_bagla)|acadia-presentation-director:critique)$/.test(x), k + ': ' + x));
+    assert.ok(r.uretimInv.filter((x) => x === 'sunum-research:ek_bagla').length <= 1, k + ': AC-3 defter bağlama (sağlayıcı çağırmaz) kayıt başına en çok bir kez');
     assert.ok(r.uretimInv.filter((x) => x === 'sunum-research:final_qa').length <= 1, k + ': #74 son QA basım başına en çok bir kez');
     assert.ok(r.uretimInv.filter((x) => x === 'sunum-research:toplu_onar').length <= 1, k + ': #84 otomatik Acadia onarımı basım başına en çok bir kez');
     assert.ok(r.uretimInv.filter((x) => x === 'sunum-research:iddia_dogrula').length <= 1, k + ': #86 otomatik kanıt kontrolü basım başına en çok bir kez');

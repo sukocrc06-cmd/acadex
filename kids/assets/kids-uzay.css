@@ -147,7 +147,10 @@ html.kz-uzay .ka-harita.kz3-bekle,html.kz-uzay .ka-harita.kz3-acik{height:clamp(
 .ka-serit-serbest .ka-serit-uc{background:#4AA8FF}
 @keyframes kaSeritGel{from{opacity:0;transform:translateY(-14px) scale(.92)}}
 @keyframes kaSeritSuz{50%{transform:translateY(-3px) rotate(-5deg)}}
-@media (max-width:760px){.ka-serit{left:12px;right:12px;top:10px;max-width:none}.ka-serit-acd{width:38px;height:38px}.ka-serit-yazi b{font-size:17px}.ka-serit-yazi em{font-size:12.5px}.ka-serit-uc{font-size:15px;padding-left:12px}}
+/* 19.12.2026: sabit üst çubuk sağ üstte ~380px kaplar; geniş ekranda şerit ona yetişmez, dar ekranda altına iner.
+   Dünyalar düğmesi (kids-cumle.css) de dar ekranda şeridin altına iner */
+.ka-serit{max-width:min(460px,calc(100% - 32px - 380px))}
+@media (max-width:760px){.ka-serit{left:12px;right:12px;top:64px;max-width:none}.ka-serit-acd{width:38px;height:38px}.ka-serit-yazi b{font-size:17px}.ka-serit-yazi em{font-size:12.5px}.ka-serit-uc{font-size:15px;padding-left:12px}}
 @media (prefers-reduced-motion:reduce){.ka-serit,.ka-serit-acd,.ka-harita:not(.kz3-acik) .ka-ada-bugun::before{animation:none!important}}
 .ka-harita:not(.kz3-acik) .ka-ada-bugun::before{content:"";position:absolute;left:50%;bottom:30%;width:46%;height:220%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:linear-gradient(0deg,rgba(255,214,90,.55),rgba(255,214,90,0));pointer-events:none;z-index:-1;animation:kaRhSutun 2.4s ease-in-out infinite}
 @keyframes kaRhSutun{50%{opacity:.55}}

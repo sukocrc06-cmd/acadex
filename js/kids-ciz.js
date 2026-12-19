@@ -127,6 +127,32 @@
   function boyamaResmi(n) {
     var B = 'fill="#fff" stroke="' + M + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
     var par = function (id, ic) { return '<g data-parca="' + id + '" tabindex="0" role="button" aria-label="' + id + '">' + ic + '</g>'; }, ks = ' stroke="' + M + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    /* 19.12.2026 madalya başına ayrı resim: 2 deniz, 3 bahçe (temel renkler), 4 hayvanlar, 5 parti (ikinci renk paketi) */
+    var SV = function (ic) { return '<svg class="kc kc-boyama" viewBox="0 0 400 300" role="img" aria-label="Boyama resmi">' + ic + '</svg>'; };
+    var gz = function (cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + M + '"/>'; };
+    if (n === 2) return SV('<path d="M0 124 q50 -12 100 0 t100 0 t100 0 t100 0 v176 h-400 z" fill="#D6F0FF"' + ks + '/>' +
+      '<path d="M96 98 V30 l46 60 z" fill="#FFF7E0"' + ks + '/>' +
+      par('boat', '<path d="M40 100 h126 l-22 34 h-82 z" ' + B + '/>') +
+      par('fish', '<path d="M262 200 q32 -30 64 0 q-32 30 -64 0 z" ' + B + '/><path d="M326 200 l20 -16 v32 z" ' + B + '/>' + gz(280, 196)) +
+      par('starfish', '<path d="M80 222 l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-18 11 l5 -20 l-15 -13 l20 -2 z" ' + B + '/>') +
+      par('seaweed', '<path d="M186 296 q-18 -30 0 -58 q18 -28 0 -56 h30 q18 28 0 56 q-18 28 0 58 z" ' + B + '/>') +
+      par('octopus', '<path d="M300 112 q0 -34 34 -34 q34 0 34 34 v24 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -10 0 z" ' + B + '/>' + gz(322, 108) + gz(346, 108)));
+    if (n === 3) return SV('<path d="M0 236 q100 -24 200 -4 q100 20 200 -6 v74 h-400 z" fill="#EAF7E3"' + ks + '/>' +
+      par('kite', '<path d="M318 22 l30 40 l-30 42 l-30 -42 z" ' + B + '/>') + '<path d="M318 104 q-10 30 8 54 q-14 24 4 52" fill="none"' + ks + '/>' +
+      par('butterfly', '<path d="M186 84 q-38 -40 -44 0 q6 36 44 0 z M190 84 q38 -40 44 0 q-6 36 -44 0 z" ' + B + '/>') + '<path d="M188 62 v44" fill="none"' + ks + '/>' +
+      par('car', '<path d="M30 252 v-28 q0 -8 8 -8 h20 l18 -24 h60 l20 24 h20 q8 0 8 8 v28 z" ' + B + '/>') + '<circle cx="70" cy="254" r="14" fill="' + M + '"/><circle cx="160" cy="254" r="14" fill="' + M + '"/><path d="M84 214 l10 -14 h40 l10 14 z" fill="#BDE8FF"' + ks + '/>' +
+      par('carrot', '<path d="M224 196 l16 72 l16 -72 z" ' + B + '/>') + '<path d="M240 196 q-12 -20 -4 -26 q6 8 4 26 q8 -18 16 -16 q-2 10 -16 16" fill="#7ED39C"' + ks + '/>' +
+      par('frog', '<path d="M290 270 q0 -42 40 -42 q40 0 40 42 z" ' + B + '/><circle cx="312" cy="230" r="11" ' + B + '/><circle cx="348" cy="230" r="11" ' + B + '/>' + gz(312, 230) + gz(348, 230)));
+    if (n === 4) return SV('<path d="M0 236 q100 -24 200 -4 q100 20 200 -6 v74 h-400 z" fill="#EAF7E3"' + ks + '/>' +
+      par('pig', '<path d="M50 160 l-6 -26 l24 12 z M110 160 l6 -26 l-24 12 z" ' + B + '/><circle cx="80" cy="180" r="36" ' + B + '/><circle cx="80" cy="192" r="14" ' + B + '/>' + gz(68, 168) + gz(92, 168) + '<circle cx="75" cy="192" r="3" fill="' + M + '"/><circle cx="85" cy="192" r="3" fill="' + M + '"/>') +
+      par('bear', '<circle cx="176" cy="118" r="13" ' + B + '/><circle cx="224" cy="118" r="13" ' + B + '/><circle cx="200" cy="148" r="38" ' + B + '/>' + '<circle cx="200" cy="162" r="15" fill="#F3E3C8"' + ks + '/>' + gz(186, 140) + gz(214, 140) + '<circle cx="200" cy="158" r="4" fill="' + M + '"/>') +
+      par('cat', '<path d="M292 128 l6 -32 l20 20 z M352 128 l-6 -32 l-20 20 z" ' + B + '/><path d="M290 150 q0 -36 32 -36 q32 0 32 36 q0 28 -32 28 q-32 0 -32 -28 z" ' + B + '/>') + '<circle cx="308" cy="146" r="6" fill="#FFD23F"' + ks + '/><circle cx="336" cy="146" r="6" fill="#FFD23F"' + ks + '/>' +
+      par('mouse', '<circle cx="232" cy="242" r="11" ' + B + '/><path d="M220 276 q0 -30 34 -30 q34 0 34 30 z" ' + B + '/>' + gz(270, 262)) + '<path d="M220 274 q-26 6 -34 -12" fill="none"' + ks + '/>');
+    if (n === 5) return SV('<path d="M0 248 h400 v52 h-400 z" fill="#FFF1D6"' + ks + '/>' +
+      par('cake', '<rect x="40" y="196" width="100" height="56" rx="8" ' + B + '/><path d="M40 214 q12 12 25 0 q12 12 25 0 q12 12 25 0 q12 12 25 0" fill="none"' + ks + '/>') + '<rect x="84" y="170" width="12" height="26" rx="4" fill="#4AA8FF"' + ks + '/><path d="M90 168 q-8 -12 0 -20 q8 8 0 20" fill="#FFD23F"' + ks + '/>' +
+      par('box', '<rect x="170" y="176" width="84" height="76" rx="6" ' + B + '/>') + '<path d="M212 176 v76 M170 214 h84" fill="none" stroke="#E5484D" stroke-width="7"/>' +
+      par('umbrella', '<path d="M262 104 q58 -72 116 0 q-14 -10 -29 0 q-15 -10 -29 0 q-15 -10 -29 0 q-15 -10 -29 0 z" ' + B + '/>') + '<path d="M320 102 v62 q0 14 -14 10" fill="none"' + ks + '/>' +
+      par('rock', '<path d="M290 252 q2 -32 36 -36 q34 -2 42 36 z" ' + B + '/>'));
     if (n === 1) return '<svg class="kc kc-boyama" viewBox="0 0 400 300" role="img" aria-label="Boyama resmi">' +
       '<path d="M0 240 q100 -22 200 -6 q100 18 200 -6 v74 h-400 z" fill="#EAF7E3"' + ks + '/>' +
       par('cloud', '<path d="M56 92 c-30 0 -34 -38 -6 -42 c4 -30 48 -34 58 -8 c22 -12 48 4 42 26 c16 8 8 24 -8 24 z" ' + B + '/>') +

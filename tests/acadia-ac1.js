@@ -11,7 +11,9 @@
 const assert = require('node:assert/strict');
 const { makeRunner, readSource } = require('./_ts-extract.js');
 const { test, summary } = makeRunner();
-const KOS = require('./_ar-kos.js');
+const KOS0 = require('./_ar-kos.js');
+/* AC-1 KART V2: bu dosya AC-1 sözleşmesini belgeler; V2 anlam katmanı SUNUM_ANLAM=kapali ile kapalıyken sunucu AC-1 ile BİREBİR aynı davranır (V2 testi: tests/acadia-ac1-v2.js). */
+const KOS = Object.assign({}, KOS0, { kos: (g, o) => KOS0.kos(g, Object.assign({}, o || {}, { env: Object.assign({ SUNUM_ANLAM: 'kapali' }, (o || {}).env) })) });
 const INK = readSource('js/acadex-ink.js'), SRV = readSource('supabase/functions/sunum-research/index.ts');
 const cut = (src, a, b) => { const i = src.indexOf(a); assert.ok(i >= 0, 'yok: ' + a.slice(0, 50)); const j = src.indexOf(b, i + a.length); assert.ok(j > i, 'son yok: ' + b.slice(0, 50)); return src.slice(i, j); };
 
@@ -336,7 +338,7 @@ test('H5j (dev pilot r3) uzun kartta (>14 sözcük) görünür kısalma yoksa ("
   assert.equal(SRVF.ta2DKazanc('One very long sentence that keeps going on and on without any stop until the very end of the line here [1]', 'One very long sentence that keeps going on. It has no stop until the very end of the line here [1]'), true, 'cümle bölme kazanç');
 });
 test('H5h defter istemi sadeleştirmeyi GÖRÜNÜR ister (dev pilot d1: sözcük takası, ~%5 kısalma): kısa sözcük, uzun cümleyi bölme, >15 sözcüklük yuvada ~%20-30 kısalma, "tiny wording swap is not a simplification"; kesin kurallar (1)-(7) aynen', () => {
-  const m = SRV.match(/const TA2_SISTEM_SADE = [\s\S]*?\n(?=const ta2DMesaj)/); assert.ok(m, 'istem bulunamadı'); const k = m[0];
+  const m = SRV.match(/const TA2_SISTEM_SADE_V1 = [\s\S]*?\n(?=\/\* =+ AC-1 KART V2)/); assert.ok(m, 'istem bulunamadı (V1 istemi SUNUM_ANLAM=kapali yolunda aynen durur)'); const k = m[0];
   assert.ok(/VISIBLE to a student/.test(k) && /split a sentence longer than about 18 words/.test(k) && /20-30% fewer words/.test(k) && /tiny wording swap is not a simplification/.test(k));
   for (let n = 1; n <= 7; n++) assert.ok(new RegExp('\\(' + n + '\\) ').test(k), 'kesin kural ' + n + ' duruyor');
 });

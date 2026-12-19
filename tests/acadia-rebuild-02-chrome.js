@@ -27,6 +27,7 @@ const SL = [{ k: 'cover', t: 'Rebuild 02', b: [] }, { k: 'list', t: 'Yer tutucu 
 const govde = (op) => PRELUDE + `
   await sakin(); d.querySelector('[data-newdeck]').click(); S.temaSec(TEMA); S.set(${JSON.stringify(SL)}, ${JSON.stringify(PM)}); S.bas('new'); await sakin(); await bekle(3000); await dur(1500);
   var X = window.__X; X.ic('(function (a) { deck.slides.splice(1, 2, a[0], a[1]); renderAll(); })')(${JSON.stringify([F.k6.asetat, F.k4.asetat])}); await bekle(1500);
+  /* AC-3: bu deste hak defteri olmayan (eski) sunumdur: sunucu kayit_yok der → pencere yerel yolları söyler (bilet yokken K6/K4 yerelde çözülür) */ X.ic('ekGecD(deck).yok = 1; 1');
   var ozet = function (i) { return X.ic('JSON.stringify(deck.slides[' + i + '])'); }, ua = function () { return window.__inv.filter(function (x) { return /asetat_uret|toplu_onar|sohbet/.test(x); }).length; };
   var isle = async function (i, istek) { var o = { i: i }; d.querySelector('[data-thumbs] [data-go="' + i + '"]').click(); await bekle(600);
     o.once = ozet(i); o.puntoOnce = X.ic('imYoPunto(deck.slides[' + i + '].els)'); o.iddiaOnce = X.ic('deck.slides[' + i + '].els.reduce(function (n, e) { return n + (e && e.iddia ? e.iddia.length : 0); }, 0)'); o.undo0 = X.ic('undoS.length');
