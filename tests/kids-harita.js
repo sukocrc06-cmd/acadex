@@ -21,16 +21,27 @@ const { test, summary } = makeRunner();
 const app = read('kids/assets/kids-app.js'), css = read('kids/assets/kids.css');
 const fn = (ad) => { const i = app.indexOf('  function ' + ad + '('); assert.ok(i > -1, ad); const j = app.indexOf('\n  function ', i + 10); return app.slice(i, j); };
 
-test('üst çubuk: yalnız yüz, yıldız, ses ve veli', () => {
+test('üst çubuk: sağda ayarlar, yıldız, avatar; ses, seviye, sesli komut ve veli Ayarlar penceresinde', () => {
   const u = fn('ustCubuk');
-  for (const a of ['data-kim', 'ka-sayac', 'data-ses', 'data-veli']) assert.ok(u.includes(a), a);
+  const i = ['data-ayar', 'ka-sayac', 'data-kim'].map((a) => u.indexOf(a));
+  assert.ok(i.every((x) => x > -1) && i[0] < i[1] && i[1] < i[2], 'sıra: ayarlar · yıldız · avatar (köşede)');
+  for (const a of ['data-ses', 'data-veli']) assert.ok(!u.includes(a), a + ' artık Ayarlar içinde');
+  const ay = fn('ayarlar');
+  for (const a of ['data-ses', 'data-seviye', 'data-komutac', 'data-veli', 'SES.seviye(']) assert.ok(ay.includes(a), a);
+  assert.match(fn('cubukKur'), /\[data-ayar\][\s\S]{0,120}ayarlar\(\)/);
+  assert.match(app, /komutDugmesi\(\{ acik: komutAcik,/, 'sağ alttaki mikrofon yalnız Ayarlar\'dan açılınca');
+  assert.match(css, /\.ka-cubuk\{justify-content:flex-end\}/);
+  const ses = read('kids/assets/kids-ses.js'), dn = read('kids/assets/kids-dinle.js');
+  assert.match(ses, /seviye: seviye/); assert.doesNotMatch(ses, /connect\(c\.destination\)\; o\.start/, 'efektler ana kazançtan geçer');
+  assert.match(dn, /o\.acik \|\| o\.acik\(\)/); assert.match(dn, /'kids:komut'/);
   for (const a of ['data-kitap', 'data-sozluk', 'data-sahnekur', 'data-album', 'data-dolap']) assert.ok(!u.includes(a), a + ' artık altta');
 });
 
-test('oyun odası: yedi büyük düğme, hepsi bağlı, dokununca adı söylenir', () => {
+test('oyun odası: altı büyük düğme (Dolabım Ayarlar\'da), hepsi bağlı, dokununca adı söylenir', () => {
   const m = app.match(/var DOK = \[([\s\S]*?)\n  \];/); assert.ok(m);
   const kler = [...m[1].matchAll(/k: '(\w+)'/g)].map((x) => x[1]);
-  assert.deepEqual(kler, ['adalar', 'kitap', 'sahnekur', 'sozluk', 'dolap', 'album', 'daha']);
+  assert.deepEqual(kler, ['adalar', 'kitap', 'sahnekur', 'sozluk', 'album', 'daha']);
+  assert.match(fn('ayarlar'), /\[data-dolap\][\s\S]{0,120}dolap\(\)/, 'Dolabım Ayarlar penceresinde');
   const ck = fn('cubukKur');
   for (const k of kler) assert.ok(ck.includes("'[data-" + k + "]'"), k + ' bağlı değil');
   assert.match(ck, /if \(d && d\.s\) SES\.soyle\(d\.s, 'tr'\)/);

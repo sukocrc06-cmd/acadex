@@ -12,6 +12,9 @@
   'use strict';
   var acik = true, ctx = null, sesler = [];
   try { acik = localStorage.getItem('kids.ses') !== '0'; } catch (e) { }
+  /* 19.12.2026 uygulama içi ses seviyesi (0–1, Ayarlar penceresi): kayıtlı ses, yedek ses ve efektlerin hepsine uygulanır */
+  var sev = 1, ana = null;
+  try { var sv0 = parseFloat(localStorage.getItem('kids.sesSeviye')); if (isFinite(sv0)) sev = Math.max(0, Math.min(1, sv0)); } catch (e) { }
   function yukle() { try { sesler = W.speechSynthesis ? W.speechSynthesis.getVoices() : []; } catch (e) { sesler = []; } }
   if (W.speechSynthesis) { yukle(); try { W.speechSynthesis.addEventListener('voiceschanged', yukle); } catch (e) { } }
   /* yedek ses: dilde en doğal kadın sesi */
@@ -38,7 +41,7 @@
   function anahtar(metin, dil) { return (dil || 'en') + ':' + String(metin).trim().replace(/\s+/g, ' '); }
   function oyn() {
     if (oynatici) return oynatici;
-    oynatici = new W.Audio(); oynatici.preload = 'auto';
+    oynatici = new W.Audio(); oynatici.preload = 'auto'; oynatici.volume = sev;
     return oynatici;
   }
   /* iOS/Safari: ilk dokunuşta oynatıcıyı "uyandır" ki sonraki sesler gecikmeli de çalabilsin */
@@ -61,7 +64,7 @@
         while ((m = re.exec(metin))) (function (ci) { zaman.push(setTimeout(function () { try { ek.sinir(ci); } catch (x) { } }, sure * ci / uz)); })(m.index);
       };
       zaman.push(setTimeout(function () { bitir(true); }, 15000));
-      a.src = adres(dosya); a.muted = false; a.load();
+      a.src = adres(dosya); a.muted = false; a.volume = sev; a.load();
       var p = a.play(); if (p && p.catch) p.catch(function () { var b = bekleyen; bekleyen = null; if (b) yedek().then(b); });
     });
   }
@@ -90,7 +93,7 @@
         bitir(false); if (oynatici) oynatici.pause();
         W.speechSynthesis.cancel();
         var u = new W.SpeechSynthesisUtterance(metin); if (v) u.voice = v; u.lang = v ? v.lang : (dil === 'tr' ? 'tr-TR' : 'en-GB');
-        u.rate = ek && ek.hiz ? ek.hiz : dil === 'tr' ? 0.95 : 0.85; u.pitch = ek && ek.perde ? ek.perde : 1.1;
+        u.rate = ek && ek.hiz ? ek.hiz : dil === 'tr' ? 0.95 : 0.85; u.pitch = ek && ek.perde ? ek.perde : 1.1; u.volume = sev;
         if (ek && ek.sinir) u.onboundary = function (e) { if (e.name === 'word' || e.name === undefined) try { ek.sinir(e.charIndex); } catch (x) { } };
         /* süre yalnız onend hiç gelmezse takılmamak için. Cihaz sesi geç başlayabilir: söz sürerken "bitti" denirse mikrofon açılır ve
            kelime yarıda kesilirdi (Söyle durağı). Bu yüzden ses sürdükçe beklenir, tavana kadar */
@@ -110,7 +113,7 @@
       var o = c.createOscillator(), k = c.createGain(), t = c.currentTime + t0;
       o.type = tip || 'sine'; o.frequency.setValueAtTime(f, t);
       k.gain.setValueAtTime(0.0001, t); k.gain.exponentialRampToValueAtTime(g || 0.16, t + 0.02); k.gain.exponentialRampToValueAtTime(0.0001, t + sure);
-      o.connect(k); k.connect(c.destination); o.start(t); o.stop(t + sure + 0.05);
+      o.connect(k); k.connect(cikis(c)); o.start(t); o.stop(t + sure + 0.05);
     } catch (e) { }
   }
   /* kayan nota (miyav, möö…): f0 → f1, isteğe bağlı titreşim (vib Hz) */
@@ -123,7 +126,7 @@
       if (vib) { var l = c.createOscillator(), lg = c.createGain(); l.frequency.value = vib; lg.gain.value = f0 * 0.06; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + sure + 0.05); }
       var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = Math.min(4000, f0 * 4);
       k.gain.setValueAtTime(0.0001, t); k.gain.exponentialRampToValueAtTime(g || 0.12, t + Math.min(0.05, sure / 4)); k.gain.exponentialRampToValueAtTime(0.0001, t + sure);
-      o.connect(f); f.connect(k); k.connect(c.destination); o.start(t); o.stop(t + sure + 0.05);
+      o.connect(f); f.connect(k); k.connect(cikis(c)); o.start(t); o.stop(t + sure + 0.05);
     } catch (e) { }
   }
   /* hışırtı (yılan, kükreme, şapırtı): süzülmüş gürültü */
@@ -135,7 +138,7 @@
       var s = c.createBufferSource(), f = c.createBiquadFilter(), k = c.createGain(), t = c.currentTime + t0;
       s.buffer = b; f.type = tip || 'highpass'; f.frequency.value = ff || 3000;
       k.gain.setValueAtTime(0.0001, t); k.gain.exponentialRampToValueAtTime(g || 0.1, t + 0.03); k.gain.exponentialRampToValueAtTime(0.0001, t + sure);
-      s.connect(f); f.connect(k); k.connect(c.destination); s.start(t);
+      s.connect(f); f.connect(k); k.connect(cikis(c)); s.start(t);
     } catch (e) { }
   }
   /* hayvan sesleri: sentezlenir (kayıt dosyası yok, telif yok); ardından kelime kendini tanıtır */
@@ -237,7 +240,7 @@
       var d = LISTE && LISTE['fx:' + id], son = false, bit = function (x) { if (!son) { son = true; coz(x); } };
       if (d) {
         try {
-          fxCalar = fxCalar || new W.Audio(); fxCalar.pause(); fxCalar.src = adres(d); fxCalar.volume = 0.9;
+          fxCalar = fxCalar || new W.Audio(); fxCalar.pause(); fxCalar.src = adres(d); fxCalar.volume = 0.9 * sev;
           fxCalar.onended = function () { bit(true); }; fxCalar.onerror = function () { if (HAYVAN[id]) HAYVAN[id](); setTimeout(function () { bit(true); }, 900); };
           var p = fxCalar.play(); if (p && p.catch) p.catch(function () { fxCalar.onerror(); });
           return setTimeout(function () { bit(true); }, 4500);
@@ -278,6 +281,14 @@
     var i = 0, adim = function () { if (!acik) return; var f = NINNI[i % NINNI.length]; if (f) { nota(f, 0, 1.1, 'sine', 0.045); if (i % 3 === 0) nota(f / 2, 0, 1.6, 'sine', 0.03); } i++; };
     adim(); ninniT = setInterval(adim, 850);
   }
+  /* WebAudio efektleri tek ana kazançtan geçer: seviye değişince çalan nota da kısılır */
+  function cikis(c) { if (!ana || ana.context !== c) { ana = c.createGain(); ana.connect(c.destination); } ana.gain.value = sev; return ana; }
+  function seviye(v) {
+    if (v === undefined) return sev;
+    sev = Math.max(0, Math.min(1, +v || 0)); try { localStorage.setItem('kids.sesSeviye', String(sev)); } catch (e) { }
+    if (oynatici) oynatici.volume = sev; if (fxCalar) fxCalar.volume = 0.9 * sev; if (ana) ana.gain.value = sev;
+    return sev;
+  }
   function ayar(v) { acik = !!v; try { localStorage.setItem('kids.ses', acik ? '1' : '0'); } catch (e) { } if (!acik) sus(); return acik; }
   /* parça parça söyle (karışık sorular: "Find" + "three" + "red" + "cars"): bütün cümle kayıtlıysa onu,
      değilse kayıtlı parçaları art arda çalar; böylece sınırsız birleşim de öğretmen sesiyle duyulur */
@@ -287,5 +298,5 @@
     if (kayitliMi(tam, dil) || !LISTE || !parcalar.every(function (x) { return kayitliMi(x, dil); })) return soyle(tam, dil);
     var i = 0; return (function sira() { if (i >= parcalar.length || !acik) return Promise.resolve(true); return soyle(parcalar[i++], dil).then(function (ok) { return ok === false ? false : sira(); }); })();
   }
-  W.KIDS_SES = { fxDinle: fxDinle, ninni: ninni, hayvan: hayvan, kayitliMi: kayitliMi, dizi: dizi, surumler: function () { return SURUMLER; }, kayitli: function () { return LISTE ? Object.keys(LISTE).length : 0; }, eksikler: function () { return Object.keys(eksik); }, soyle: soyle, sus: sus, fx: fx, muzik: muzik, ayar: ayar, acikMi: function () { return acik; }, trVar: function () { return !!sesSec('tr'); } };
+  W.KIDS_SES = { fxDinle: fxDinle, ninni: ninni, hayvan: hayvan, kayitliMi: kayitliMi, dizi: dizi, surumler: function () { return SURUMLER; }, kayitli: function () { return LISTE ? Object.keys(LISTE).length : 0; }, eksikler: function () { return Object.keys(eksik); }, soyle: soyle, sus: sus, fx: fx, muzik: muzik, ayar: ayar, seviye: seviye, acikMi: function () { return acik; }, trVar: function () { return !!sesSec('tr'); } };
 })(window);
