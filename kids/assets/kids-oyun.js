@@ -28,16 +28,24 @@
     balon: { soz: function (o) { return 'Pop the ' + o.en + ' balloon!'; }, html: function (o) { return 'Pop the <b style="--r:' + o.hex + '">' + o.en + '</b> balloon!'; }, ciz: function (o) { return C.balon(o.hex); } },
     hafiza: { soz: 'Find the same colours!', a: function (o) { return C.leke(o.hex); }, b: function (o, bant) { return bant.kelimeKart ? '<b lang="en" style="--r:' + o.hex + '">' + o.en + '</b>' : C.leke(o.hex); } }
   };
+  /* 19.12.2026 madalya seviyesi oyunu değiştirir (yalnız sayılar değil):
+     Gümüş: balonlar ekranda gezinir, yönerge yazısı gizli (yalnız dinleyerek);
+     Altın: her turda iki balon sırayla istenir, ilki patlayınca kalanlar yer değiştirir. */
+  function seviyeEtiket(L, ad) { return L > 1 ? '<span class="ko-sv ko-sv' + L + '">' + (L === 2 ? 'Gümüş' : 'Altın') + ' · ' + ad + '</span>' : ''; }
   function balon(kok, a) {
     var B = (a.paket || RENK_PAKET).balon, renk = a.renkler, siradaki = torba(renk), tur = 0, yanlis = 0, hedef = null, bitti = false, kilit = false;
-    kok.innerHTML = '<div class="ko ko-balon">' + yonerge('', a.bant.yazi) + '<div class="ko-gok" data-ko-alan></div></div>';
+    var L = a.bant.seviye || 1, ikili = L >= 3 && renk.length > 2, turSay = ikili ? Math.max(3, Math.ceil(a.bant.tur * 0.6)) : a.bant.tur, sira = [];
+    kok.innerHTML = '<div class="ko ko-balon ko-balon-L' + L + '">' + yonerge('', a.bant.yazi && L !== 2).replace('</div>', seviyeEtiket(L, ikili ? 'İki balon' : 'Uçan balonlar') + '</div>') + '<div class="ko-gok" data-ko-alan></div></div>';
     var alan = kok.querySelector('[data-ko-alan]'), soz = kok.querySelector('[data-ko-soz]'), tn = kok.querySelector('[data-ko-tur]');
     function sor() { soz.innerHTML = B.html(hedef); return SES.soyle(B.soz(hedef), 'en'); }
+    function karistir() { var bs = kar([].slice.call(alan.querySelectorAll('.ko-b:not(.ko-pat)'))); bs.forEach(function (b) { alan.appendChild(b); }); }
     function yeni() {
-      if (tur >= a.bant.tur) { bitti = true; return a.bitti(yildizHesap(yanlis, [1, 3])); }
-      kilit = false; turNokta(tn, tur, a.bant.tur);
-      hedef = siradaki();
-      var sec = kar([hedef].concat(kar(renk.filter(function (r) { return r !== hedef; })).slice(0, a.bant.secenek - 1)));
+      if (tur >= turSay) { bitti = true; return a.bitti(yildizHesap(yanlis, [1, 3])); }
+      kilit = false; turNokta(tn, tur, turSay);
+      hedef = siradaki(); sira = [];
+      if (ikili) { var h2 = siradaki(); for (var d = 0; d < 6 && h2 === hedef; d++) h2 = siradaki(); if (h2 !== hedef) sira.push(h2); }
+      var hed = [hedef].concat(sira);
+      var sec = kar(hed.concat(kar(renk.filter(function (r) { return hed.indexOf(r) < 0; })).slice(0, Math.max(1, a.bant.secenek - hed.length + (ikili ? 1 : 0)))));
       alan.innerHTML = sec.map(function (r, i) { return '<button type="button" class="ko-b" data-ko-renk="' + r.id + '" style="--i:' + i + ';--n:' + sec.length + '" aria-label="' + r.en + '">' + B.ciz(r) + '</button>'; }).join('');
       sor();
     }
@@ -45,7 +53,9 @@
       var b = e.target.closest('[data-ko-renk]'); if (!b || kilit || bitti) return;
       var id = b.getAttribute('data-ko-renk');
       if (id === hedef.id) {
-        kilit = true; SES.fx('pat'); b.classList.add('ko-pat'); tur++; if (a.dogru) a.dogru(hedef.id);
+        kilit = true; SES.fx('pat'); b.classList.add('ko-pat'); if (a.dogru) a.dogru(hedef.id);
+        if (sira.length) { hedef = sira.shift(); setTimeout(function () { if (bitti) return; karistir(); kilit = false; sor(); }, 450); return; }
+        tur++;
         SES.soyle(hedef.en + '!', 'en').then(function () { if (!bitti) setTimeout(yeni, 250); });
       } else { yanlis++; if (a.yanlis) a.yanlis(hedef.id); SES.fx('yanlis'); salla(b); var y = renk.filter(function (r) { return r.id === id; })[0];
         if (B.yanlis) { var iki = B.yanlis(y, hedef), h0 = hedef; SES.soyle(iki[0], 'en').then(function () { if (!bitti && h0 === hedef) SES.soyle(iki[1], 'en'); }); } else SES.soyle('That is ' + y.en + '. Find ' + hedef.en + '!', 'en'); }
@@ -58,12 +68,22 @@
 
   /* ---------------- 2. hafıza kartları ---------------- */
   function hafiza(kok, a) {
+    /* 19.12.2026 Gümüş: her bulunan çiftten sonra kapalı kartlar yer değiştirir; Altın: ayrıca çiftin ikinci kartı resim değil ses kartı (dinleyip eşleştir) */
+    var L = a.bant.seviye || 1, karisan = L >= 2, sesKart = L >= 3;
     var H = (a.paket || RENK_PAKET).hafiza, cift = kar(a.renkler).slice(0, Math.min(a.bant.cift, a.renkler.length)), kartlar = [], acik = [], bulunan = 0, deneme = 0, kilit = false, bitti = false;
-    cift.forEach(function (r) { kartlar.push({ r: r, t: 'leke' }); kartlar.push({ r: r, t: a.paket || a.bant.kelimeKart ? 'kelime' : 'leke' }); });
+    cift.forEach(function (r) { kartlar.push({ r: r, t: 'leke' }); kartlar.push({ r: r, t: sesKart ? 'ses' : a.paket || a.bant.kelimeKart ? 'kelime' : 'leke' }); });
     kartlar = kar(kartlar);
-    kok.innerHTML = '<div class="ko ko-hafiza">' + yonerge(H.soz, a.bant.yazi) + '<div class="ko-kartlar ko-k' + kartlar.length + '" data-ko-alan>' +
-      kartlar.map(function (k, i) { return '<button type="button" class="ko-kart" data-ko-i="' + i + '" aria-label="Kart ' + (i + 1) + '"><span class="ko-arka">' + C.simge('yildiz') + '</span><span class="ko-on">' + (k.t === 'kelime' ? H.b(k.r, a.bant) : H.a(k.r)) + '</span></button>'; }).join('') + '</div></div>';
-    var alan = kok.querySelector('[data-ko-alan]');
+    kok.innerHTML = '<div class="ko ko-hafiza ko-hafiza-L' + L + '">' + yonerge(H.soz, a.bant.yazi).replace('</div>', seviyeEtiket(L, sesKart ? 'Ses kartları' : 'Karışan kartlar') + '</div>') + '<div class="ko-kartlar ko-k' + kartlar.length + '" data-ko-alan>' +
+      kartlar.map(function (k, i) { return '<button type="button" class="ko-kart' + (k.t === 'ses' ? ' ko-kart-ses' : '') + '" data-ko-i="' + i + '" aria-label="Kart ' + (i + 1) + '"><span class="ko-arka">' + C.simge('yildiz') + '</span><span class="ko-on">' + (k.t === 'ses' ? C.simge('ses') : k.t === 'kelime' ? H.b(k.r, a.bant) : H.a(k.r)) + '</span></button>'; }).join('') + '</div></div>';
+    function karistir() {
+      var kapali = [].slice.call(alan.querySelectorAll('.ko-kart:not(.ko-bulundu):not(.ko-acik)')); if (kapali.length < 3) return;
+      /* yalnız kapalı kartların yuvaları karışır: bulunan kartların yeri değişmez */
+      var yeni = kar(kapali), j = 0;
+      kartSira = kartSira.map(function (bt) { return kapali.indexOf(bt) >= 0 ? yeni[j++] : bt; });
+      kartSira.forEach(function (bt) { alan.appendChild(bt); });
+      SES.fx('cevir'); alan.classList.remove('ko-karisti'); void alan.offsetWidth; alan.classList.add('ko-karisti');
+    }
+    var alan = kok.querySelector('[data-ko-alan]'), kartSira = [].slice.call(alan.children);
     SES.soyle(H.soz, 'en');
     alan.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ko-i]'); if (!b || kilit || bitti || b.classList.contains('ko-acik')) return;
@@ -73,7 +93,7 @@
       deneme++; kilit = true; var x = acik[0], y = acik[1]; acik = [];
       if (x.k.r === y.k.r) {
         setTimeout(function () { x.b.classList.add('ko-bulundu'); y.b.classList.add('ko-bulundu'); SES.fx('dogru'); kilit = false; bulunan++; if (a.dogru) a.dogru(x.k.r.id);
-          if (bulunan === cift.length) { bitti = true; setTimeout(function () { a.bitti(yildizHesap(deneme - cift.length, [2, 5])); }, 700); } }, 450);
+          if (bulunan === cift.length) { bitti = true; setTimeout(function () { a.bitti(yildizHesap(deneme - cift.length, [2, 5])); }, 700); } else if (karisan) setTimeout(function () { if (!bitti && !acik.length) karistir(); }, 350); }, 450);
       } else setTimeout(function () { x.b.classList.remove('ko-acik'); y.b.classList.remove('ko-acik'); kilit = false; }, 1100);
     });
     kok.querySelector('[data-ko-dinle]').addEventListener('click', function () { SES.fx('dokun'); SES.soyle(H.soz, 'en'); });
@@ -82,11 +102,19 @@
 
   /* ---------------- 3. boyama ---------------- */
   /* görev: [parça, renk, resim]. Her renk paketinin boyayacak şeyi olsun diye iki resim var; beyaz kâğıt rengi olduğu için görev değil */
-  var BOYA_GOREV = [['sun', 'yellow', 0], ['tree', 'green', 0], ['apple', 'red', 0], ['ball', 'blue', 0], ['cloud', 'grey', 1], ['house', 'brown', 1], ['hat', 'black', 1], ['flower', 'pink', 1]];
-  /* paletle en çok görevi yapılabilen resim; ikisi de yapılabiliyorsa madalya seviyesine göre değişir */
+  var BOYA_GOREV = [['sun', 'yellow', 0], ['tree', 'green', 0], ['apple', 'red', 0], ['ball', 'blue', 0], ['cloud', 'grey', 1], ['house', 'brown', 1], ['hat', 'black', 1], ['flower', 'pink', 1],
+    /* 19.12.2026 madalya başına ayrı resim: Bronz/Gümüş/Altın aynı resmi boyamaz */
+    ['boat', 'red', 2], ['fish', 'orange', 2], ['starfish', 'yellow', 2], ['seaweed', 'green', 2], ['octopus', 'purple', 2],
+    ['car', 'blue', 3], ['kite', 'red', 3], ['butterfly', 'purple', 3], ['carrot', 'orange', 3], ['frog', 'green', 3],
+    ['pig', 'pink', 4], ['bear', 'brown', 4], ['cat', 'black', 4], ['mouse', 'grey', 4],
+    ['cake', 'pink', 5], ['box', 'brown', 5], ['umbrella', 'black', 5], ['rock', 'grey', 5]];
+  /* her madalyanın kendi resmi (BOYA_SIRA): seviyenin tercih sırasında en az 4 görevi (yoksa en çok görevi) olan ilk resim.
+     Temel renklerde Bronz 0, Gümüş 2, Altın 3; ikinci pakette 1, 4, 5 */
+  var BOYA_SIRA = [[0, 1, 2, 3, 4, 5], [2, 4, 0, 1, 3, 5], [3, 5, 2, 4, 0, 1]];
   function boyaSec(renkler, seviye) {
-    var l = [0, 1].map(function (n) { return BOYA_GOREV.filter(function (g) { return g[2] === n && renkler.some(function (r) { return r.id === g[1]; }); }); });
-    var n = l[0].length === l[1].length ? ((seviye || 1) - 1) % 2 : l[0].length > l[1].length ? 0 : 1;
+    var l = [0, 1, 2, 3, 4, 5].map(function (n) { return BOYA_GOREV.filter(function (g) { return g[2] === n && renkler.some(function (r) { return r.id === g[1]; }); }); });
+    var en = Math.max.apply(null, l.map(function (x) { return x.length; })), esik = Math.min(4, en);
+    var n = BOYA_SIRA[Math.min(3, Math.max(1, seviye || 1)) - 1].filter(function (k) { return l[k].length >= esik; })[0];
     return { resim: n, gorev: l[n] };
   }
   function boyama(kok, a) {

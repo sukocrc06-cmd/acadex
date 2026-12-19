@@ -95,14 +95,17 @@
       [].forEach.call(sira.children, function (x, j) { x.classList.toggle('kn-bu', j === i); if (j < i) x.classList.add('kn-gordu'); });
       var rp = KS ? KS.replik(o.konu, r, P) : null, dur = function () { return iptal || benim !== kosu; };
       kel.innerHTML = ''; sen.hidden = true; acdK.innerHTML = o.acd('mutlu', 'isaret'); hikayeBitir();
+      /* 19.12.2026 Gümüş/Altın: kelime önce gölge olarak gelir, çocuk tahmin eder; adı söylenince renklenir */
+      var golge = (o.bant.seviye || 1) >= 2; sk.classList.toggle('kn-golge', golge);
       sahneCiz(r); SES.fx('pat');
       await bekle(azHareket() ? 100 : Math.max(900, sahneCiz.sure || 0)); if (dur()) return false;
       /* giriş bitti: konuşma/hikâye animasyonu kalkınca giriş baştan oynamasın */
       sk.classList.add('kn-durgun');
-      function yaz() { kel.innerHTML = yazi ? harfler(r.en) : ''; kel.classList.remove('kn-yaz'); void kel.offsetWidth; kel.classList.add('kn-yaz'); }
+      function yaz() { sk.classList.remove('kn-golge'); kel.innerHTML = yazi ? harfler(r.en) : ''; kel.classList.remove('kn-yaz'); void kel.offsetWidth; kel.classList.add('kn-yaz'); }
       if (rp) {
         /* diyalog: Acadia sorar, kelime kendini tanıtır, Acadia selam verir */
         await soyle(rp.soru); if (dur()) return false;
+        if (golge) { await bekle(azHareket() ? 300 : 1500); if (dur()) return false; }
         var hs = KS.hayvanSesi(r);
         if (hs) { sk.classList.add('kn-oge-konus'); await (SES.hayvan ? SES.hayvan(hs) : bekle(900)); sk.classList.remove('kn-oge-konus'); if (dur()) return false; await bekle(150); }
         yaz(); await ogeSoyle(rp.ben, KS.rol && KS.rol(o.konu, r, P)); if (dur()) return false; await bekle(200);
@@ -116,6 +119,7 @@
           await soyle(rp.hikaye, { hiz: 0.9 }); if (dur()) return false; await bekle(400);
         }
       } else {
+        if (golge) { await soyle('Who is it?'); if (dur()) return false; await bekle(azHareket() ? 300 : 1300); if (dur()) return false; }
         yaz(); await bekle(azHareket() ? 0 : 150 + r.en.length * 80); if (dur()) return false;
         await karaoke(soyle(r.en + '.')); if (dur()) return false; await bekle(250);
         await soyle(P.izleCumle(r), { hiz: 0.9 }); if (dur()) return false;
