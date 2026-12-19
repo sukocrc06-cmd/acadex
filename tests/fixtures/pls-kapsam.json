@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex PLS'in SmartPLS 4 yöntem ve özelliklerine yakınlığı (smartpls.com/documentation/algorithms-and-techniques listesi esas alındı). Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı. Ek Acadex özellikleri (Türkçe rehber, tarayıcıda çalışma, Stat/SEM köprüsü) sayılmaz.",
- "guncel_faz": 1,
+ "guncel_faz": 2,
  "ozellik": [
   {
    "grup": "Kestirim",
@@ -205,105 +205,167 @@
    "ad": "Cronbach α",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "alfa"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "rho_A",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "rhoA"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "Bileşik güvenirlik (rho_c)",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "rhoC"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "AVE",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "ave:"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "Fornell-Larcker ölçütü",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Fornell-Larcker ölçütü"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "HTMT",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function htmtHesap"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "HTMT güven aralığı (bootstrap)",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "HTMT güven aralıkları"
+   }
   },
   {
    "grup": "Ölçüm kalitesi",
    "ad": "Gösterge tanımlayıcıları (ortalama, ss, çarpıklık, basıklık)",
    "agirlik": 1,
    "faz": 2,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "carpik"
+   },
+   "not": "SmartPLS'in Cramér-von Mises normallik testi yok"
   },
   {
    "grup": "Yeniden örnekleme",
    "ad": "Bootstrap (t, p, güven aralığı)",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function bootOzet"
+   }
   },
   {
    "grup": "Yeniden örnekleme",
    "ad": "Yüzdelik ve BCa güven aralıkları",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "bca ="
+   }
   },
   {
    "grup": "Yapısal model",
    "ad": "Toplam ve dolaylı etkiler",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function etkiler"
+   }
   },
   {
    "grup": "Yapısal model",
    "ad": "Aracılık analizi (belirli dolaylı etkiler)",
    "agirlik": 3,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Aracılık: belirli dolaylı etkiler"
+   }
   },
   {
    "grup": "Yapısal model",
    "ad": "f² etki büyüklüğü",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function fkare"
+   }
   },
   {
    "grup": "Yapısal model",
    "ad": "Blindfolding Q²",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function blindfold"
+   }
   },
   {
    "grup": "Yapısal model",
    "ad": "Model uyumu (SRMR, d_ULS, d_G, NFI)",
    "agirlik": 2,
    "faz": 2,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function uyum"
+   },
+   "not": "d_ULS ve d_G için bootstrap güven aralığı (uyum testi) yok; SRMR formülü bağımsız sayısal referansla doğrulanmadı"
   },
   {
    "grup": "Tahmin",

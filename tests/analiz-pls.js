@@ -1,5 +1,5 @@
 /* ==========================================================================
-   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1 (19.12.2026)
+   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–2 (19.12.2026)
    NEDEN VAR: PLS-SEM sonuçları (yol katsayısı, yük, ağırlık, R²) doğrudan tezlere girer; motor tarayıcıda ve bizim kodumuz.
    Referans: seminr (SmartPLS ile karşılaştırmalı doğrulanmış R paketi) kendi test beklentileri, tests/fixtures/pls-seminr/.
    Python plspm 0.5.7 referans olarak KULLANILMAZ: sonucu girdi ölçeğiyle değişiyor (sabit nokta değil), 19.12.2026'da denendi.
@@ -7,6 +7,7 @@
    B) Motor: mobi modeli yol ve faktör şemalarında (ağırlık, yol, puan), çapraz yükler; kurumsal itibar modeli (Mod B, eksik veri, faktör şeması)
    C) Model IR: sözdizimi gidiş-dönüş, denetim kuralları, yerleşim, derleme
    D) Köprüler: Stat → PLS (anahtar 'pls'), PLS → SEM (anahtar 'stat')
+   E) Faz 2: güvenirlik, HTMT, f², tanımlayıcılar (seminr); SmartPLS 4 yayımlanmış çıktısı (Primer 3. baskı); bootstrap, BCa, etkiler, uyum, Q²
    F) SmartPLS yakınlığı: tests/fixtures/pls-kapsam.json (ölçülür, her faz sonunda raporlanır)
    Çalıştır: node tests/analiz-pls.js
    Arayüz akışları (sürükle-bırak çoklu seçim, yol çizme, geri al, cihaz kaydı, puanı veriye ekleme, karanlık tema) Playwright ile koşuldu.
@@ -94,6 +95,77 @@ t('B6 liste boyu silme; sıfır varyans ve eksik gösterge anlaşılır hata ver
   const z = PLSM.kestir(crM, cr, { sema: 'path', maxIter: 1, durdur: 1e-12 }); assert.equal(z.yakinsadi, false);
 });
 
+/* --- E: Faz 2 — ölçüm kalitesi, etkiler, bootstrap, uyum, Q² --- */
+const crMod = (sema, durdur) => PLSM.kestir(crM, cr, { sema, durdur });
+t('E1 güvenirlik (seminr reliability.csv, mobi): Cronbach α, rho_C, AVE, rho_A 1e-6 içinde aynı', () => {
+  const r = PLSM.kestir(mobiM, mobi, { sema: 'path' }), C = csv('reliability.csv'); let m = 0;
+  C.r.forEach((row) => { const n = r.nit[r.yapilar.indexOf(row[0])]; [n.alfa, n.rhoC, n.ave, n.rhoA].forEach((v, k) => (m = Math.max(m, Math.abs(v - +row[k + 1])))); }); assert.ok(m < 1e-6, m);
+});
+t('E2 HTMT (seminr htmt.csv, mobi) 1e-6 içinde aynı; HTMT2 ≤ HTMT değil ama aynı mertebede; Fornell-Larcker köşegeni √AVE', () => {
+  const r = PLSM.kestir(mobiM, mobi, { sema: 'path' }), C = csv('htmt.csv'); let m = 0;
+  C.r.forEach((row) => row.slice(1).forEach((v, k) => { if (v !== 'NA') { const i = r.yapilar.indexOf(row[0]), j = r.yapilar.indexOf(C.h[k + 1]); m = Math.max(m, Math.abs(r.htmt[i][j] - +v)); } })); assert.ok(m < 1e-6, m);
+  r.yapilar.forEach((_, i) => { assert.ok(Math.abs(r.fl[i][i] - Math.sqrt(r.nit[i].ave)) < 1e-12); for (let j = 0; j < i; j++) assert.ok(Math.abs(r.htmt2[i][j] - r.htmt[i][j]) < 0.1); });
+});
+t('E3 R², düzeltilmiş R² ve f² (seminr rsquared1 / fsquared1: Image → Satisfaction, yol yeniden kestirilerek) aynı', () => {
+  const r = PLSM.kestir(mobiM, mobi, {}), j = r.yapilar.indexOf('Satisfaction'), R2 = csv('rsquared1.csv'), F2 = csv('fsquared1.csv');
+  assert.ok(Math.abs(r.r2[j] - +R2.r[0][1]) < 1e-9 && Math.abs(r.r2d[j] - +R2.r[1][1]) < 1e-9); assert.ok(Math.abs(r.fkare.find((f) => f.k === 'Image').f2 - +F2.r[0][1]) < 1e-8);
+});
+t('E4 gösterge tanımlayıcıları (seminr item_stats.csv): N, eksik, ortalama, medyan, en küçük/büyük, S.S., basıklık (fazla = seminr − 3), çarpıklık', () => {
+  const r = PLSM.kestir(mobiM, mobi, {}), C = csv('item_stats.csv'); let m = 0;
+  C.r.forEach((row) => { const d = r.tanim.find((x) => x.ad === row[0]); [d.eksik, d.ort, d.medyan, d.min, d.max, d.ss, d.basik + 3, d.carpik].forEach((v, k) => (m = Math.max(m, Math.abs(v - +row[k + 2])))); }); assert.ok(m < 1e-9, m);
+});
+/* SmartPLS 4'ün yayımlanmış çıktısı: Hair, Hult, Ringle ve Sarstedt (2022) A Primer on PLS-SEM, 3. baskı, Bölüm 6 vaka çalışması
+   (smartpls.com/primer-book-case-studies/primer_3e_chap6_case_new.pdf): genişletilmiş kurumsal itibar modeli, yol şeması, varsayılan ayarlar. */
+const SP = { r2: { COMP: 0.631, CUSL: 0.562, LIKE: 0.558, CUSA: 0.292 }, f2: { 'LIKE>CUSA': 0.159, 'LIKE>CUSL': 0.138, 'COMP>CUSA': 0.018, 'COMP>CUSL': 0.0 },
+  yol: { 'ATTR>COMP': [0.086, 1.579, -0.016, 0.195], 'ATTR>LIKE': [0.167, 2.666, 0.044, 0.292], 'COMP>CUSA': [0.146, 2.173, 0.012, 0.279], 'COMP>CUSL': [0.006, 0.103, -0.1, 0.114], 'CSOR>COMP': [0.059, 1.086, -0.048, 0.164], 'CSOR>LIKE': [0.178, 3.2, 0.067, 0.284], 'CUSA>CUSL': [0.505, 11.96, 0.42, 0.584], 'LIKE>CUSA': [0.436, 7.381, 0.316, 0.545], 'LIKE>CUSL': [0.344, 6.207, 0.236, 0.451], 'PERF>COMP': [0.295, 4.457, 0.162, 0.418], 'PERF>LIKE': [0.117, 1.684, -0.022, 0.252], 'QUAL>COMP': [0.43, 6.4, 0.299, 0.558], 'QUAL>LIKE': [0.38, 5.834, 0.246, 0.5] },
+  dolayli: { 'ATTR>CUSA': 0.086, 'ATTR>CUSL': 0.101, 'COMP>CUSL': 0.074, 'CSOR>CUSA': 0.086, 'CSOR>CUSL': 0.105, 'LIKE>CUSL': 0.22, 'PERF>CUSA': 0.094, 'PERF>CUSL': 0.089, 'QUAL>CUSA': 0.228, 'QUAL>CUSL': 0.248 } };
+const crTam = crMod('path');
+t('E5 SmartPLS 4 yayımlanmış çıktısı (Primer 3. baskı, Bölüm 6): R², 13 yol, f², qual_6 ağırlığı ve 10 dolaylı etki üç basamakta aynı', () => {
+  const r = crTam, ad = r.yapilar, ix = (a) => ad.indexOf(a);
+  for (const [a, v] of Object.entries(SP.r2)) assert.ok(Math.abs(r.r2[ix(a)] - v) <= 0.0006, a);
+  for (const [k, v] of Object.entries(SP.yol)) { const [a, b] = k.split('>'); assert.ok(Math.abs(r.yol[ix(a)][ix(b)] - v[0]) <= 0.0006, k); }
+  for (const [k, v] of Object.entries(SP.f2)) { const [a, b] = k.split('>'); assert.ok(Math.abs(r.fkare.find((f) => f.k === a && f.h === b).f2 - v) <= 0.0006, k); }
+  assert.ok(Math.abs(r.satir.find((q) => q.gosterge === 'qual_6').agirlik - 0.398) <= 0.0006);
+  for (const [k, v] of Object.entries(SP.dolayli)) { const [a, b] = k.split('>'); assert.ok(Math.abs(r.etki.dolayli[ix(a)][ix(b)] - v) <= 0.001, k + ' ' + r.etki.dolayli[ix(a)][ix(b)]); }
+});
+const crH = PLSM.hazirla(crM, cr, {}), crK = PLSM.anahtar(crTam), crTamV = crK.map((k) => PLSM.deger(crTam, k));
+const crBoot = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'path' }, crK, 7, 0, 1000), crOz = PLSM.bootOzet(crK, crTamV, crBoot, 1000, {});
+t('E6 bootstrap SmartPLS 4 ile (B = 1000, yüzdelik): 13 yolda t değeri %10, güven aralığı uçları .035 içinde, .05 düzeyinde anlamlılık kararları aynı', () => {
+  for (const o of crOz.filter((x) => x.tur === 'yol')) { const R = SP.yol[o.k + '>' + o.h]; assert.ok(Math.abs(o.t - R[1]) / R[1] < 0.1 || Math.abs(o.t - R[1]) < 0.06, o.k + o.h + ' t ' + o.t);
+    assert.ok(Math.abs(o.alt - R[2]) < 0.035 && Math.abs(o.ust - R[3]) < 0.035, o.k + o.h + ' GA'); assert.equal(o.p < 0.05, R[2] > 0 || R[3] < 0, o.k + o.h + ' karar'); }
+});
+t('E7 bootstrap seminr ile (kurumsal itibar, faktör şeması, eksik veri, stopCriterion 1; seminr B = 200): ortalama .03, S.S. oranı [.8, 1.25] içinde', () => {
+  const r = crMod('factor', 1e-1), K = PLSM.anahtar(r).filter((k) => k.tur === 'yol'), M = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'factor', durdur: 1e-1 }, K, 3, 0, 600), O = PLSM.bootOzet(K, K.map((k) => PLSM.deger(r, k)), M, 600, {}), C = csv('missing_cases_paths.csv');
+  C.r.forEach((row) => { const [k, h] = row[0].split('->').map((x) => x.trim()), o = O.find((x) => x.k === k && x.h === h); assert.ok(Math.abs(o.ort - +row[2]) < 0.03, row[0]); const q = o.ss / +row[3]; assert.ok(q > 0.8 && q < 1.25, row[0] + ' ' + q); });
+});
+t('E8 bootstrap yeniden üretilebilir: aynı tohum aynı sonuç; iş parçalara bölünse de (Worker sayısı) birebir aynı; farklı tohum farklı', () => {
+  const K = crK.slice(0, 20), a = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'path' }, K, 5, 0, 40), b1 = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'path' }, K, 5, 0, 17), b2 = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'path' }, K, 5, 17, 40);
+  assert.deepEqual([...a], [...b1, ...b2]); const c = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'path' }, K, 6, 0, 40); assert.notDeepEqual([...a], [...c]);
+});
+t('E9 BCa: z0 ve ivme jackknife ile; simetrik/yansız durumda yüzdelik aralığa yakın; tek yönlü test iki yönlünün yarısı p verir', () => {
+  const K = crK.filter((k) => k.tur === 'yol').slice(0, 3), M = PLSM.bootParca(crM, crH.X, crH.gAd, { sema: 'path' }, K, 9, 0, 400), J = PLSM.jackParca(crM, crH.X, crH.gAd, { sema: 'path' }, K, 0, crH.N);
+  const tam = K.map((k) => PLSM.deger(crTam, k)), O = PLSM.bootOzet(K, tam, M, 400, { jack: J }), O1 = PLSM.bootOzet(K, tam, M, 400, { yon: 'tek' });
+  O.forEach((o, i) => { assert.ok(o.bca && Math.abs(o.bca.a) < 0.2 && Math.abs(o.bca.alt - o.alt) < 0.05, o.k); assert.ok(Math.abs(O1[i].p - o.p / 2) < 1e-12); });
+  assert.ok(Math.abs(PLSM.qnorm(0.975) - 1.959963985) < 1e-8 && Math.abs(PLSM.pnorm(1.959963985) - 0.975) < 2e-7 && Math.abs(PLSM.tCdf(2.0, 10) - 0.963305) < 1e-5);
+});
+t('E10 etkiler: toplam = doğrudan + dolaylı; belirli dolaylı yollar çarpım ve toplamları toplam dolaylıya eşit', () => {
+  const r = crTam, J = r.yapilar.length; for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) { const oz = r.etki.ozel.filter((o) => o.yol[0] === i && o.yol[o.yol.length - 1] === j).reduce((s, o) => s + o.deger, 0); assert.ok(Math.abs(oz - r.etki.dolayli[i][j]) < 1e-12); }
+  assert.equal(r.etki.ozel.length, 26); /* 4 sürücü × (COMP|LIKE) × (→ CUSA, → CUSL, → CUSA → CUSL) = 24, + COMP/LIKE → CUSA → CUSL */
+});
+t('E11 model uyumu: yapısal modeli doymuş modelde ikisi aynı; kısıtlı modelde kestirilen SRMR ≥ doymuş; değerler sonlu ve NFI (0,1)', () => {
+  const m = PLSM.kestir(mobiM, mobi, {}).uyum; assert.ok(Math.abs(m.doymus.srmr - m.tahmin.srmr) < 1e-12);
+  const u = crTam.uyum; assert.ok(u.tahmin.srmr >= u.doymus.srmr && u.doymus.srmr > 0 && u.doymus.srmr < 0.2); for (const x of [u.doymus, u.tahmin]) assert.ok(isFinite(x.duls) && isFinite(x.dg) && x.chi2 > 0 && x.nfi > 0 && x.nfi < 1);
+});
+t('E12 blindfolding Q²: yalnız içsel yapılar; 0 < Q² < R² + .05; aynı D aynı sonuç; D değişince değişir', () => {
+  const a = PLSM.blindfold(crM, cr, {}, 7), b = PLSM.blindfold(crM, cr, {}, 7), c = PLSM.blindfold(crM, cr, {}, 9); assert.deepEqual(a.map((x) => x.yapi), ['COMP', 'LIKE', 'CUSA', 'CUSL']); assert.deepEqual(a, b);
+  a.forEach((x) => { const r2 = crTam.r2[crTam.yapilar.indexOf(x.yapi)]; assert.ok(x.q2 > 0 && x.q2 < r2 + 0.05, x.yapi + ' ' + x.q2); }); assert.notDeepEqual(a.map((x) => x.q2), c.map((x) => x.q2));
+});
+t('E13 arayüz: Bootstrap ve Blindfolding menüde (Ctrl+B), Worker motoru PLSM_KAYNAK ile kurar, iptal edilebilir; aracılık türü Zhao ve ark. (2010) sınıflaması', () => {
+  const a = read(K + 'pls-app.js'), c = read(K + 'pls-cikti.js');
+  assert.match(a, /\['Bootstrap…', bootDiyalog, 'Ctrl\+B'\]/); assert.match(a, /\['Blindfolding \(Q²\)…', q2Diyalog\]/); assert.match(a, /new Blob\(\[PLSM_KAYNAK \+/); assert.match(a, /w\.terminate\(\)/);
+  for (const x of ['tamamlayıcı (kısmi) aracılık', 'rekabetçi (kısmi) aracılık', 'yalnız dolaylı (tam) aracılık', 'yalnız doğrudan: aracılık yok']) assert.ok(c.includes(x), x);
+});
+
 /* --- C: model IR (tarayıcısız) --- */
 const c = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp }; vm.createContext(c);
 vm.runInContext(read(K + 'pls-model.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: 'pls-model.js' });
@@ -147,7 +219,7 @@ t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur,
     else assert.ok(o.faz > k.guncel_faz || o.faz === 0, 'faz geçti ama yok: ' + o.ad);
     tw += o.agirlik; kw += o.agirlik * o.durum; n++; tam += o.durum; }
   const yuzde = (100 * kw) / tw, sayi = (100 * tam) / n; console.log(`    SmartPLS yakınlığı (Faz ${k.guncel_faz}): kullanım ağırlıklı %${yuzde.toFixed(1)}, özellik sayısı %${sayi.toFixed(1)} (${n} madde)`);
-  assert.ok(yuzde >= 30);
+  assert.ok(yuzde >= 58);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`); if (kal) process.exit(1);

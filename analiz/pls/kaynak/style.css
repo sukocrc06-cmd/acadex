@@ -348,3 +348,5 @@ button.lnk{border:0;background:none;color:var(--faint);cursor:pointer;font-size:
 .rozet .rz-d{display:inline;font-family:var(--mono);font-size:.72rem;font-weight:600;margin:0;color:var(--mod)}
 .rozet{max-width:240px}
 .ot-metin .ot tbody td:not(.rh){font-family:var(--sans);text-align:left;white-space:normal}
+.bt-cubuk{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}.bt-cubuk i{display:block;height:100%;width:0;background:var(--mod);transition:width .2s}
+.ot td.tur{font-family:var(--sans);text-align:left;white-space:normal;min-width:150px;font-size:.76rem}

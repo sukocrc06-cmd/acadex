@@ -4,7 +4,7 @@
    (IndexedDB 'acadex-pls'/'proje'/'son'). Veri cihazdan çıkmaz. Acadex Stat'tan gelen veri: ?veri=stat
    (IndexedDB 'acadex-analiz'/'aktar'/'pls', okununca silinir).
    ========================================================================== */
-const SURUM = 'Acadex PLS 1.0 (Faz 1)';
+const SURUM = 'Acadex PLS 2.0 (Faz 2)';
 const S = { ir: PM.bos(), veri: null, sec: null, coklu: new Set(), arac: 'sec', gor: { x: 0, y: 0, z: 1 }, gorunum: 'model', sagSek: 'oz', sonuc: null, mod: 'girdi', gecmis: [], ileri: [], denetim: [], hedef: null, secVar: new Set(), kapali: {} };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -134,6 +134,44 @@ const APP = (() => {
     S.sonuc = { r, zaman: new Date(), veriAd: S.veri.ad, ayar: JSON.parse(JSON.stringify(a)), bayat: false }; S.mod = 'sonuc';
     TV.ciz(); ustCiz(); panel(); kaydetGecikmeli(); toast(r.yakinsadi ? `Model kestirildi: ${r.iter} yineleme, ${r.ms} ms. Ayrıntılar Çıktı sekmesinde.` : `Algoritma ${r.maxIter} yinelemede yakınsamadı. Çıktı sekmesine bakın.`, 4200); if (S.gorunum === 'cikti') ciktiCiz(); }
 
+  /* ---------- bootstrap (Web Worker; PLSM_KAYNAK) ---------- */
+  const veriHazir = () => { const model = PM.derle(S.ir), adlar = [...new Set(model.yapilar.flatMap((y) => y.gostergeler))], vIx = new Map(S.veri.vars.map((v, i) => [v.name, i]));
+    return { model, veri: { ad: adlar, cols: adlar.map((a) => { const i = vIx.get(a), v = S.veri.vars[i]; return S.veri.cols[i].map((x) => (isMiss(v, x) ? null : typeof x === 'number' ? x : null)); }) }, ayar: { sema: S.ir.ayar.sema, maxIter: S.ir.ayar.maxIter, durdur: Math.pow(10, -S.ir.ayar.durdur), eksik: S.ir.ayar.eksik } }; };
+  const sonucHazir = () => { if (S.sonuc && !S.sonuc.bayat) return true; calistir(); return !!(S.sonuc && !S.sonuc.bayat); };
+  let isci = [];
+  function bootDiyalog() { if (!S.veri) return toast('Önce veri açın.'); const a = S.bootAyar || { B: 5000, ci: 'yuzdelik', yon: 'iki', alfa: 0.05, tohum: 1 };
+    dialog('Bootstrap', `<div class="oz-acik">Vakalar yerine koyarak çekilir ve model her örnekte yeniden kestirilir. Yol katsayıları, dolaylı ve toplam etkiler, yükler, ağırlıklar, R², HTMT ve güvenirlik ölçütleri için t, p ve güven aralığı verir. Hesap cihazınızda, arka planda çalışır.</div>
+      <label class="fl">Örnek sayısı<select class="inp" id="bB">${[500, 1000, 5000, 10000].map((x) => `<option value="${x}" ${a.B === x ? 'selected' : ''}>${x.toLocaleString('tr-TR')}${x === 5000 ? ' · önerilen' : x === 500 ? ' · hızlı deneme' : ''}</option>`).join('')}</select></label>
+      <label class="fl">Güven aralığı<select class="inp" id="bCi"><option value="yuzdelik">Yüzdelik (percentile) · SmartPLS varsayılanı</option><option value="bca">BCa (yanlılığı düzeltilmiş ve hızlandırılmış)</option></select></label>
+      <label class="fl">Test<select class="inp" id="bYon"><option value="iki">İki yönlü</option><option value="tek">Tek yönlü</option></select></label>
+      <label class="fl">Anlamlılık düzeyi<select class="inp" id="bAl"><option value="0.05">.05</option><option value="0.01">.01</option><option value="0.1">.10</option></select></label>
+      <label class="fl">Tohum (aynı tohum = aynı sonuç)<input class="inp" id="bT" type="number" min="1" value="${a.tohum}"></label>`, (s) => {
+      const y = { B: +$('#bB', s).value, ci: $('#bCi', s).value, yon: $('#bYon', s).value, alfa: +$('#bAl', s).value, tohum: Math.max(1, Math.round(+$('#bT', s).value) || 1) }; S.bootAyar = y; setTimeout(() => bootstrap(y), 0); }, 'Başlat');
+    setTimeout(() => { const d = $('.dlg'); if (!d) return; $('#bCi', d).value = a.ci; $('#bYon', d).value = a.yon; $('#bAl', d).value = String(a.alfa); }, 0); }
+  function bootstrap(ayar) { if (!sonucHazir()) return; const { model, veri, ayar: pa } = veriHazir(); let H; try { H = PLSM.hazirla(model, veri, pa); } catch (e) { return toast(esc(e.message), 5000); }
+    const r = S.sonuc.r, K = PLSM.anahtar(r), tam = K.map((k) => PLSM.deger(r, k)), B = ayar.B, jack = ayar.ci === 'bca', W = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), L = K.length, N = H.N;
+    const M = new Float64Array(B * L), J = jack ? new Float64Array(N * L) : null, is = []; const parca = (n, k) => Array.from({ length: k }, (_, i) => [Math.floor((n * i) / k), Math.floor((n * (i + 1)) / k)]).filter(([a, b]) => b > a);
+    parca(B, W).forEach(([bas, bit]) => is.push({ tur: 'boot', bas, bit })); if (jack) parca(N, W).forEach(([bas, bit]) => is.push({ tur: 'jack', bas, bit }));
+    const toplam = B + (jack ? N : 0), ilerleme = new Array(is.length).fill(0), t0 = Date.now(); let biten = 0, iptal = false;
+    const pen = h(`<div class="scrim"><div class="dlg" style="padding:20px 22px;gap:12px"><b>Bootstrap çalışıyor</b><div class="oz-acik">${B.toLocaleString('tr-TR')} örnek${jack ? ` + ${N} jackknife` : ''} · ${W} iş parçacığı</div><div class="bt-cubuk"><i id="btDol"></i></div><div class="oz-acik" id="btMet">Başlıyor…</div><div class="btnrow" style="justify-content:flex-end"><button class="btn sm" id="btIp">İptal</button></div></div></div>`); document.body.appendChild(pen);
+    const guncelle = () => { const n = ilerleme.reduce((a, b) => a + b, 0), p = n / toplam, ms = Date.now() - t0; $('#btDol', pen).style.width = (100 * p).toFixed(1) + '%'; $('#btMet', pen).textContent = `${n.toLocaleString('tr-TR')} / ${toplam.toLocaleString('tr-TR')}${p > 0.05 ? ` · kalan ≈ ${Math.max(1, Math.round((ms / p - ms) / 1000))} sn` : ''}`; };
+    const bitir = () => { isci.forEach((w) => w.terminate()); isci = []; pen.remove(); };
+    $('#btIp', pen).onclick = () => { iptal = true; bitir(); toast('Bootstrap iptal edildi.'); };
+    const url = URL.createObjectURL(new Blob([PLSM_KAYNAK + '\nonmessage = (e) => { const d = e.data; try { const out = d.tur === "boot" ? PLSM.bootParca(d.model, d.X, d.gAd, d.ayar, d.K, d.tohum, d.bas, d.bit, (n) => postMessage({ ilerle: n })) : PLSM.jackParca(d.model, d.X, d.gAd, d.ayar, d.K, d.bas, d.bit); postMessage({ out }, [out.buffer]); } catch (err) { postMessage({ hata: String(err && err.message || err) }); } };'], { type: 'text/javascript' }));
+    is.forEach((p, n) => { const w = new Worker(url); isci.push(w); w.onmessage = (e) => { if (iptal) return; const d = e.data; if (d.hata) { iptal = true; bitir(); return toast('Bootstrap hatası: ' + esc(d.hata), 6000); } if (d.ilerle) { ilerleme[n] = d.ilerle; return guncelle(); }
+        (p.tur === 'boot' ? M : J).set(d.out, p.bas * L); ilerleme[n] = p.bit - p.bas; guncelle(); if (++biten === is.length) { URL.revokeObjectURL(url); bitir(); bootBitti(K, tam, M, J, ayar, Date.now() - t0); } };
+      w.postMessage({ tur: p.tur, model, X: H.X, gAd: H.gAd, ayar: pa, K, tohum: ayar.tohum, bas: p.bas, bit: p.bit }); }); }
+  function bootBitti(K, tam, M, J, ayar, ms) { const ozet = PLSM.bootOzet(K, tam, M, ayar.B, { alfa: ayar.alfa, yon: ayar.yon, jack: J }), harita = {}, yol = {}; let bos = 0;
+    ozet.forEach((o) => { const anah = o.tur === 'ozel' ? `ozel|${o.yol.join('→')}|` : `${o.tur}|${o.k || ''}|${o.h || ''}`; harita[anah] = o; if (o.tur === 'yol') yol[o.k + '→' + o.h] = o; if (o.n < ayar.B) bos = Math.max(bos, ayar.B - o.n); });
+    S.sonuc.boot = { ayar, ozet, harita, yol, ms, gecersiz: bos }; TV.ciz(); ustCiz(); kaydetGecikmeli(); if (S.gorunum === 'cikti') ciktiCiz(); else gorunum('cikti');
+    toast(`Bootstrap bitti: ${ayar.B.toLocaleString('tr-TR')} örnek, ${(ms / 1000).toFixed(1)} sn.${bos ? ` ${bos} örnek kestirilemedi ve dışarıda bırakıldı.` : ''}`, 5000); }
+
+  /* ---------- blindfolding Q² ---------- */
+  function q2Diyalog() { if (!S.veri) return toast('Önce veri açın.'); const N = S.sonuc && S.sonuc.r ? S.sonuc.r.N : null;
+    dialog('Blindfolding (Q²)', `<div class="oz-acik">İçsel yapıların göstergelerinden her D. veri noktası sırayla çıkarılır, model yeniden kestirilir ve çıkarılan değerler tahmin edilir (çapraz doğrulanmış artıklık).</div><label class="fl">Çıkarma uzaklığı (D)<input class="inp" id="qD" type="number" min="5" max="12" value="7"></label><div class="oz-acik">5 ile 12 arası önerilir; N, D'nin tam katı olmamalı${N ? ` (N = ${N})` : ''}.</div>`, (s) => { const D = Math.round(+$('#qD', s).value); if (!(D >= 2 && D <= 25)) return 'D 2 ile 25 arasında olmalı.'; if (N && N % D === 0) return `N = ${N}, D = ${D}'nin tam katı: başka bir D seçin.`; setTimeout(() => blindfolding(D), 0); }, 'Çalıştır'); }
+  function blindfolding(D) { if (!sonucHazir()) return; const { model, veri, ayar } = veriHazir(); let liste; try { liste = PLSM.blindfold(model, veri, ayar, D); } catch (e) { return toast('Blindfolding yapılamadı: ' + esc(e.message), 5000); }
+    S.sonuc.q2 = { D, liste }; kaydetGecikmeli(); if (S.gorunum === 'cikti') ciktiCiz(); else gorunum('cikti'); toast(`Blindfolding bitti (D = ${D}).`); }
+
   /* ---------- çıktı ---------- */
   function ciktiCiz() { const el = $('#gor'), s = S.sonuc; if (!s) { el.innerHTML = '<div class="cikti-bos"><h2>Henüz çıktı yok</h2><p>Modeli kurun ve ▶ Çalıştır\'a basın.</p></div>'; return; }
     const K = PC.kartlar(s);
@@ -141,6 +179,7 @@ const APP = (() => {
     $$('[data-git]', el).forEach((a) => (a.onclick = (e) => { e.preventDefault(); const c = $('#k-' + a.dataset.git); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
     $$('[data-ac2]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); S.kapali[b.dataset.ac2] = !S.kapali[b.dataset.ac2]; ciktiCiz(); }));
     $$('[data-kop]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const c = $('#k-' + b.dataset.kop + ' .card-b'); const html = c.innerHTML; try { navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([c.innerText], { type: 'text/plain' }) })]); } catch { navigator.clipboard && navigator.clipboard.writeText(c.innerText); } toast('Kart panoya kopyalandı (Word\'e tablo olarak yapışır).'); }));
+    $$('[data-boot-ac]', el).forEach((b) => (b.onclick = bootDiyalog)); $$('[data-q2-ac]', el).forEach((b) => (b.onclick = q2Diyalog));
     const pc = $('[data-puan-csv]', el); if (pc) pc.onclick = puanCsv; const pe = $('[data-puan-ekle]', el); if (pe) pe.onclick = puanEkle; }
   function puanCsv() { const r = son(); if (!r) return toast('Önce modeli çalıştırın.'); const satir = ['satir,' + r.yapilar.join(','), ...r.satirIx.map((ix, i) => [ix + 1, ...r.puan.map((c) => c[i].toFixed(6))].join(','))]; indir('yapi-puanlari.csv', '\ufeff' + satir.join('\n'), 'text/csv'); }
   function puanEkle() { const r = son(); if (!r) return toast('Önce modeli çalıştırın.'); const v = S.veri, n = v.cols[0].length, ad = (a) => { let s = 'PLS_' + a, i = 2; while (v.vars.some((x) => x.name === s)) s = 'PLS_' + a + '_' + i++; return s; };
@@ -165,9 +204,9 @@ const APP = (() => {
   /* ---------- menü ---------- */
   const MENU = [['Dosya', [['Veri dosyası aç (.sav, .csv, .xlsx)', veriAc, 'Ctrl+O'], ['Örnek veri ve model…', ornekDiyalog], '-', ['Yeni model', yeni], ['Projeyi indir (model + veri)', () => projeKaydet(true), 'Ctrl+S'], ['Yalnız modeli indir', () => projeKaydet(false)], ['Proje aç (.acxpls)', veriAc], '-', ['Diyagramı indir (PNG)', () => diyagramIndir('png')], ['Diyagramı indir (SVG)', () => diyagramIndir('svg')], ['Yapı puanlarını indir (CSV)', puanCsv], '-', ['Veriyi Acadex SEM\'e gönder (CB-SEM)', semeGonder], ['Acadex Stat\'a dön', () => (location.href = '../stat/')]]],
     ['Model', [['Otomatik yerleşim', () => { islem(() => PM.yerlesim(S.ir), 'Yerleşim'); setTimeout(TV.yerlestir, 0); }], ['Ekrana sığdır', () => TV.yerlestir()], '-', ['Tüm yapıları seç', () => { S.coklu = new Set(S.ir.yapilar.map((y) => y.id)); S.sec = null; TV.ciz(); panel(); }, 'Ctrl+A'], ['Sözdizimi', () => { S.sagSek = 'soz'; panel(); }], ['Denetim', () => { S.sagSek = 'den'; panel(); }]]],
-    ['Hesapla', [['PLS-SEM algoritması', calistir, 'Ctrl+↵'], ['Algoritma ayarları…', () => { S.sagSek = 'ayar'; panel(); }], '-', ['Bootstrap (Faz 2)', null], ['Blindfolding Q² (Faz 2)', null], ['PLSpredict (Faz 3)', null], ['Çok gruplu analiz (Faz 4)', null]]],
+    ['Hesapla', [['PLS-SEM algoritması', calistir, 'Ctrl+↵'], ['Algoritma ayarları…', () => { S.sagSek = 'ayar'; panel(); }], '-', ['Bootstrap…', bootDiyalog, 'Ctrl+B'], ['Blindfolding (Q²)…', q2Diyalog], ['PLSpredict (Faz 3)', null], ['Çok gruplu analiz (Faz 4)', null]]],
     ['Görünüm', [['Model', () => gorunum('model')], ['Çıktı', () => gorunum('cikti')], ['Veri', () => gorunum('veri')], '-', ['Açık / karanlık tema', () => tema()]]],
-    ['Yardım', [['Kısayollar', () => dialog('Kısayollar', `<div class="kisa"><span>Ctrl+Enter</span><span>Çalıştır</span><span>Ctrl+Z / Ctrl+Y</span><span>Geri al / yinele</span><span>V · L · A · X</span><span>Seç · Yapı · Yol · Sil</span><span>Delete</span><span>Seçileni sil</span><span>Boşluk + sürükle</span><span>Kaydır</span><span>Tekerlek</span><span>Yakınlaştır</span><span>Çift tık (boşluk)</span><span>Ekrana sığdır</span><span>Çift tık (yapı)</span><span>Yeniden adlandır</span></div>`)], ['Hakkında', () => dialog('Acadex PLS', `<div class="oz-acik"><b>${SURUM}</b><br>PLS-SEM (varyans tabanlı yapısal eşitlik modellemesi) tarayıcıda, kendi motorumuzla çalışır; veriniz cihazınızdan çıkmaz. Motor, SmartPLS ile karşılaştırmalı doğrulanmış seminr R paketinin test verilerinde doğrulanır. SmartPLS, SmartPLS GmbH'nin tescilli markasıdır; Acadex PLS bağımsız bir üründür ve onunla bağlantılı değildir.</div>`)]]]];
+    ['Yardım', [['Kısayollar', () => dialog('Kısayollar', `<div class="kisa"><span>Ctrl+Enter</span><span>Çalıştır</span><span>Ctrl+B</span><span>Bootstrap</span><span>Ctrl+Z / Ctrl+Y</span><span>Geri al / yinele</span><span>V · L · A · X</span><span>Seç · Yapı · Yol · Sil</span><span>Delete</span><span>Seçileni sil</span><span>Boşluk + sürükle</span><span>Kaydır</span><span>Tekerlek</span><span>Yakınlaştır</span><span>Çift tık (boşluk)</span><span>Ekrana sığdır</span><span>Çift tık (yapı)</span><span>Yeniden adlandır</span></div>`)], ['Hakkında', () => dialog('Acadex PLS', `<div class="oz-acik"><b>${SURUM}</b><br>PLS-SEM (varyans tabanlı yapısal eşitlik modellemesi) tarayıcıda, kendi motorumuzla çalışır; veriniz cihazınızdan çıkmaz. Motor, SmartPLS ile karşılaştırmalı doğrulanmış seminr R paketinin test verilerinde doğrulanır. SmartPLS, SmartPLS GmbH'nin tescilli markasıdır; Acadex PLS bağımsız bir üründür ve onunla bağlantılı değildir.</div>`)]]]];
   function menuKur() { const mb = $('#menubar'); mb.innerHTML = MENU.map(([ad], i) => `<button class="mbtn" data-m="${i}">${ad}</button>`).join(''); let acik = null; const kapa = () => { $$('.menu').forEach((m) => m.remove()); $$('.mbtn').forEach((b) => b.classList.remove('open')); acik = null; };
     $$('.mbtn', mb).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const i = +b.dataset.m; if (acik === i) return kapa(); kapa(); acik = i; b.classList.add('open'); const r = b.getBoundingClientRect(), m = h(`<div class="menu" style="left:${r.left}px">${MENU[i][1].map((x, j) => (x === '-' ? '<div class="sep"></div>' : `<button class="mi" data-j="${j}" ${x[1] ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(x[0])}${x[2] ? `<span class="k">${x[2]}</span>` : ''}</button>`)).join('')}</div>`); document.body.appendChild(m); $$('[data-j]', m).forEach((x) => (x.onclick = () => { const f = MENU[i][1][+x.dataset.j][1]; kapa(); if (f) f(); })); }));
     document.addEventListener('click', kapa); }
@@ -175,7 +214,7 @@ const APP = (() => {
 
   /* ---------- klavye ---------- */
   function klavye(e) { const yaz = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('.scrim'); const c = e.ctrlKey || e.metaKey;
-    if (c && e.key === 'Enter') { e.preventDefault(); calistir(); return; } if (yaz) return;
+    if (c && e.key === 'Enter') { e.preventDefault(); calistir(); return; } if (c && (e.key === 'b' || e.key === 'B') && !yaz) { e.preventDefault(); bootDiyalog(); return; } if (yaz) return;
     if (c && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); e.shiftKey ? ileri() : geri(); return; } if (c && (e.key === 'y' || e.key === 'Y')) { e.preventDefault(); ileri(); return; }
     if (c && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); veriAc(); return; } if (c && (e.key === 's' || e.key === 'S')) { e.preventDefault(); projeKaydet(true); return; }
     if (c && (e.key === 'a' || e.key === 'A') && S.gorunum === 'model') { e.preventDefault(); S.coklu = new Set(S.ir.yapilar.map((y) => y.id)); S.sec = null; TV.ciz(); panel(); return; }
@@ -196,6 +235,6 @@ const APP = (() => {
     if (stat && stat.vars) { S.veri = { ad: stat.ad || 'Acadex Stat verisi', vars: stat.vars, cols: stat.cols }; const adlar = new Set(stat.vars.map((v) => v.name)); if (S.ir.yapilar.some((y) => y.gostergeler.some((g) => !adlar.has(g)))) { S.ir = PM.bos(); } }
     solCiz(); S.denetim = PM.denetle(S.ir, S.veri); panel(); gorunum('model'); setTimeout(TV.yerlestir, 0);
     if (stat) toast(`Acadex Stat'tan veri geldi: ${esc(S.veri.ad)}, ${S.veri.vars.length} değişken. Değişkenleri tuvale sürükleyin.`, 5000); }
-  return { toast, dialog, islem, geri, ileri, sec, cokluTersle, sil, yapiYeni, yenidenAdlandir, panel, calistir, gorunum, ornek, veriYukle, sozUygula, aracSec, bosluk: false, baslat, _test: { S, PM, PLSM, ornekVeri, puanEkle } };
+  return { bootstrap, blindfolding, bootDiyalog, toast, dialog, islem, geri, ileri, sec, cokluTersle, sil, yapiYeni, yenidenAdlandir, panel, calistir, gorunum, ornek, veriYukle, sozUygula, aracSec, bosluk: false, baslat, _test: { S, PM, PLSM, ornekVeri, puanEkle } };
 })();
 document.addEventListener('DOMContentLoaded', APP.baslat);
