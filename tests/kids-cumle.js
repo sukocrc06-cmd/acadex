@@ -76,6 +76,13 @@ test('haritada kapı yalnız ilkokulda; veli köşesinde sınıf; oyun bağlı',
   assert.match(app, /<div class="ka-portallar" data-portallar><button type="button" class="ka-portal-ac" data-portal-ac aria-expanded="false"/);
   assert.match(css, /@media \(max-width:768px\)\{\s*\.ka-portallar\{/); assert.match(css, /\.ka-portallar\.acik \.ka-portal-liste\{display:flex/);
   assert.match(css, /\.ka-portallar \.ka-portal-liste > \.ka-portal\{position:relative;top:auto;right:auto\}/, 'tek tek top: değerleri yok sayılır');
+  /* 19.12.2026: üst çubuk haritanın üstünde sabit (kids.css); kapılar ve Bugün şeridi onun altına binmez */
+  const uz = read('kids/assets/kids-uzay.css'), kcss = read('kids/assets/kids.css');
+  assert.match(kcss, /\.ka-cubuk\{position:fixed;top:0;left:0;right:0;/);
+  assert.match(css, /\.ka-portallar\{position:absolute;right:16px;top:80px;z-index:6\}/, 'geniş ekranda avatar kutusunun altından başlar');
+  assert.match(css, /@media \(max-width:760px\)\{\.ka-portallar\{top:136px\}\}/, 'dar ekranda Bugün şeridinin altında');
+  assert.match(uz, /\.ka-serit\{max-width:min\(460px,calc\(100% - 32px - 380px\)\)\}/, 'geniş ekranda şerit üst çubuğa yetişmez');
+  assert.match(uz, /@media \(max-width:760px\)\{\.ka-serit\{left:12px;right:12px;top:64px;max-width:none\}/, 'dar ekranda şerit üst çubuğun altında');
   assert.match(app, /W\.KIDS_CUMLE\.ac\(\{ kok: app, il: ilerleme, kaydet:/);
   assert.match(app, /<select data-vilk>/); assert.match(app, /x\.ilkSinif = Math\.max\(0, \+this\.value\)/);
   assert.match(js, /if \(gy > \(i\.cumle\[id\] \|\| 0\)\) i\.cumle\[id\] = gy;/, 'gezegenin en iyi yıldızı saklanır');

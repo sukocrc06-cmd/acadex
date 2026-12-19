@@ -16,7 +16,9 @@
 @media (max-width:760px){.ka-portal{top:76px;right:12px;min-height:48px;padding:4px 12px 4px 6px}.ka-portal-y b{font-size:15px}.ka-portal-g{width:36px;height:36px}}
 /* 19.12.2026 #257: kapılar tek kapta. Geniş ekranda sağ üstte alt alta (tek tek top: değerleri yok sayılır);
    768px altında gezegenlerin üstüne binmesin diye "Dünyalar" düğmesinde toplanır, dokununca liste açılır. */
-.ka-portallar{position:absolute;right:16px;top:14px;z-index:6}
+/* 19.12.2026: üst çubuk (ayar · yıldız · avatar) artık haritanın üstünde sabit yüzüyor (kids.css) ve sağ üst köşeyi
+   kaplıyor; kapılar onun altından başlar, avatar kutusunun arkasına girmez */
+.ka-portallar{position:absolute;right:16px;top:80px;z-index:6}
 .ka-portallar .ka-portal-liste > .ka-portal{position:relative;top:auto;right:auto}
 .ka-portal-liste{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .ka-portal-ac{display:none;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 6px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;
@@ -31,7 +33,8 @@
 .ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(2){opacity:0}
 .ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 @media (max-width:768px){
-  .ka-portallar{top:76px;right:12px;display:flex;flex-direction:column;align-items:flex-end}
+  .ka-portallar{top:80px;right:12px;display:flex;flex-direction:column;align-items:flex-end}
+  @media (max-width:760px){.ka-portallar{top:136px}}   /* dar ekranda Bugün şeridi üst çubuğun altında; Dünyalar onun altında */
   .ka-portal-ac{display:inline-flex;animation:kc2Gel .6s .45s cubic-bezier(.3,1.5,.5,1) both}
   .ka-portal-liste{display:none;position:absolute;right:0;top:calc(100% + 8px);gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:10px;border:1.5px solid rgba(255,255,255,.22);border-radius:28px;background:rgba(14,18,58,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(5,8,30,.5)}
   .ka-portallar.acik .ka-portal-liste{display:flex;animation:kc2Liste .22s ease-out both}

@@ -43,7 +43,7 @@ function yukleSahte(o) {
     localStorage: { getItem: (k) => (k in depo ? depo[k] : null), setItem: (k, v) => { depo[k] = String(v); }, removeItem: (k) => { delete depo[k]; } }, CustomEvent: function () { }, KIDS_SES: { sus() { } }, navigator: {} };
   if (o.sr) W2.SpeechRecognition = function () { const r = this; r.basladi = 0; r.start = function () { o.sr.start(r); }; r.stop = function () { o.sr.stop(r); }; r.abort = function () { }; SRL.push(r); };
   if (o.kayit) {
-    W2.navigator.mediaDevices = { getUserMedia: () => new Promise((ok) => setTimeout(() => ok({ active: true, getTracks: () => [] }), o.kayit.izinMs || 0)) };
+    W2.navigator.mediaDevices = { getUserMedia: () => new Promise((ok) => setTimeout(() => ok({ active: true, getTracks: () => [{ stop() { o.kayit.durdu = (o.kayit.durdu || 0) + 1; } }] }), o.kayit.izinMs || 0)) };
     W2.MediaRecorder = function () { const m = this; m.state = 'inactive'; m.start = function () { m.state = 'recording'; }; m.stop = function () { if (m.state === 'inactive') return; m.state = 'inactive'; setTimeout(() => { m.ondataavailable({ data: { size: 3 } }); m.onstop(); }, 5); }; };
     W2.MediaRecorder.isTypeSupported = () => true;
     W2.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ metin: o.kayit.metin || '' }) });
@@ -87,6 +87,14 @@ test('Bitirdim: mikrofon daha açılırken (cihaz tanıması yok → sunucu kayd
   D2.yeter(); await uyu(100); assert.equal(s2 && s2.durum, 'tamam');
 });
 
+test('sesler gitmesin: dinleme biter bitmez mikrofon kapanır (açık akış telefonda Acadia sesini ahizeye verip kısar)', async () => {
+  const k = { metin: 'red' }, { DN: D3 } = yukleSahte({ kayit: k });
+  let x = null; D3.dinle({ kelimeler: ['red'], dil: 'en', elle: true, sure: 15000 }).then((y) => { x = y; });
+  await uyu(30); D3.yeter(); await uyu(100);
+  assert.equal(x && x.durum, 'tamam'); assert.equal(k.durdu, 1, 'mikrofon izi hemen durmalı (20 sn bekleme yok)');
+  const app = read('kids/assets/kids-app.js');
+  assert.match(app, /kayit\.onstop = function \(\) \{[\s\S]{0,200}clearTimeout\(sinir\); try \{ if \(akis\) akis\.getTracks\(\)\.forEach\(function \(t\) \{ t\.stop\(\); \}\);/, 'kendi sesini dinletmeden önce mikrofon kapanır');
+});
 test('çocuk telaffuzu: esnek eşleştirme', () => {
   const evet = [['kar', 'car'], ['Car.', 'car'], ['the car', 'car'], ['blu', 'blue'], ['3', 'three'], ['tree', 'three'], ['ret', 'red'], ['yelo', 'yellow'], ['dok', 'dog'], ['katt', 'cat'], ['elefant', 'elephant'],
     ['epıl', 'apple'], ['fire engine', 'fire engine'], ['fireengine', 'fire engine'], ['bırd', 'bird'], ['grin', 'green'], ['orınç', 'orange'], ['I said car', 'car'], ['çiz', 'cheese'], ['hepi', 'happy'], ['bas', 'bus']];

@@ -193,8 +193,9 @@
     if (akis && akis.active) return Promise.resolve(akis);
     return W.navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) { akis = s; return s; });
   }
-  /* 20 sn kullanılmayan mikrofonu kapat (tarayıcıdaki kırmızı nokta sönsün) */
-  function mikBirak(hemen) { clearTimeout(akisT); akisT = setTimeout(function () { if (akis) akis.getTracks().forEach(function (t) { t.stop(); }); akis = null; }, hemen ? 0 : 20000); }
+  /* 19.12.2026: mikrofon dinleme biter bitmez kapanır. Akış açık kaldıkça telefon (özellikle iPhone) Acadia'nın sesini
+     ahizeye verip kısar: içerikteki mikrofon her ekranda açıldığından sonraki cümleler duyulmuyordu ("sesler gitti") */
+  function mikBirak() { clearTimeout(akisT); if (akis) akis.getTracks().forEach(function (t) { t.stop(); }); akis = null; }
   function turSec() { var L = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/aac']; for (var i = 0; i < L.length; i++) if (W.MediaRecorder.isTypeSupported && W.MediaRecorder.isTypeSupported(L[i])) return L[i]; return ''; }
   function sunucuDinle(o) {
     return mikAl().then(function (s) {

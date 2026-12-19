@@ -2805,7 +2805,10 @@ html.kz-uzay .ka-harita.kz3-bekle,html.kz-uzay .ka-harita.kz3-acik{height:clamp(
 .ka-serit-serbest .ka-serit-uc{background:#4AA8FF}
 @keyframes kaSeritGel{from{opacity:0;transform:translateY(-14px) scale(.92)}}
 @keyframes kaSeritSuz{50%{transform:translateY(-3px) rotate(-5deg)}}
-@media (max-width:760px){.ka-serit{left:12px;right:12px;top:10px;max-width:none}.ka-serit-acd{width:38px;height:38px}.ka-serit-yazi b{font-size:17px}.ka-serit-yazi em{font-size:12.5px}.ka-serit-uc{font-size:15px;padding-left:12px}}
+/* 19.12.2026: sabit üst çubuk sağ üstte ~380px kaplar; geniş ekranda şerit ona yetişmez, dar ekranda altına iner.
+   Dünyalar düğmesi (kids-cumle.css) de dar ekranda şeridin altına iner */
+.ka-serit{max-width:min(460px,calc(100% - 32px - 380px))}
+@media (max-width:760px){.ka-serit{left:12px;right:12px;top:64px;max-width:none}.ka-serit-acd{width:38px;height:38px}.ka-serit-yazi b{font-size:17px}.ka-serit-yazi em{font-size:12.5px}.ka-serit-uc{font-size:15px;padding-left:12px}}
 @media (prefers-reduced-motion:reduce){.ka-serit,.ka-serit-acd,.ka-harita:not(.kz3-acik) .ka-ada-bugun::before{animation:none!important}}
 .ka-harita:not(.kz3-acik) .ka-ada-bugun::before{content:"";position:absolute;left:50%;bottom:30%;width:46%;height:220%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:linear-gradient(0deg,rgba(255,214,90,.55),rgba(255,214,90,0));pointer-events:none;z-index:-1;animation:kaRhSutun 2.4s ease-in-out infinite}
 @keyframes kaRhSutun{50%{opacity:.55}}
@@ -3555,7 +3558,9 @@ html.kyo .kyo-a-bus{transform:translateX(-230px)}html.kyo .kyo-a-train{transform
 @media (max-width:760px){.ka-portal{top:76px;right:12px;min-height:48px;padding:4px 12px 4px 6px}.ka-portal-y b{font-size:15px}.ka-portal-g{width:36px;height:36px}}
 /* 19.12.2026 #257: kapılar tek kapta. Geniş ekranda sağ üstte alt alta (tek tek top: değerleri yok sayılır);
    768px altında gezegenlerin üstüne binmesin diye "Dünyalar" düğmesinde toplanır, dokununca liste açılır. */
-.ka-portallar{position:absolute;right:16px;top:14px;z-index:6}
+/* 19.12.2026: üst çubuk (ayar · yıldız · avatar) artık haritanın üstünde sabit yüzüyor (kids.css) ve sağ üst köşeyi
+   kaplıyor; kapılar onun altından başlar, avatar kutusunun arkasına girmez */
+.ka-portallar{position:absolute;right:16px;top:80px;z-index:6}
 .ka-portallar .ka-portal-liste > .ka-portal{position:relative;top:auto;right:auto}
 .ka-portal-liste{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .ka-portal-ac{display:none;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 6px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;
@@ -3570,7 +3575,8 @@ html.kyo .kyo-a-bus{transform:translateX(-230px)}html.kyo .kyo-a-train{transform
 .ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(2){opacity:0}
 .ka-portal-ac[aria-expanded="true"] .ka-portal-ac-i i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 @media (max-width:768px){
-  .ka-portallar{top:76px;right:12px;display:flex;flex-direction:column;align-items:flex-end}
+  .ka-portallar{top:80px;right:12px;display:flex;flex-direction:column;align-items:flex-end}
+  @media (max-width:760px){.ka-portallar{top:136px}}   /* dar ekranda Bugün şeridi üst çubuğun altında; Dünyalar onun altında */
   .ka-portal-ac{display:inline-flex;animation:kc2Gel .6s .45s cubic-bezier(.3,1.5,.5,1) both}
   .ka-portal-liste{display:none;position:absolute;right:0;top:calc(100% + 8px);gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:10px;border:1.5px solid rgba(255,255,255,.22);border-radius:28px;background:rgba(14,18,58,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(5,8,30,.5)}
   .ka-portallar.acik .ka-portal-liste{display:flex;animation:kc2Liste .22s ease-out both}
@@ -7603,8 +7609,9 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
     if (akis && akis.active) return Promise.resolve(akis);
     return W.navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) { akis = s; return s; });
   }
-  /* 20 sn kullanılmayan mikrofonu kapat (tarayıcıdaki kırmızı nokta sönsün) */
-  function mikBirak(hemen) { clearTimeout(akisT); akisT = setTimeout(function () { if (akis) akis.getTracks().forEach(function (t) { t.stop(); }); akis = null; }, hemen ? 0 : 20000); }
+  /* 19.12.2026: mikrofon dinleme biter bitmez kapanır. Akış açık kaldıkça telefon (özellikle iPhone) Acadia'nın sesini
+     ahizeye verip kısar: içerikteki mikrofon her ekranda açıldığından sonraki cümleler duyulmuyordu ("sesler gitti") */
+  function mikBirak() { clearTimeout(akisT); if (akis) akis.getTracks().forEach(function (t) { t.stop(); }); akis = null; }
   function turSec() { var L = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/aac']; for (var i = 0; i < L.length; i++) if (W.MediaRecorder.isTypeSupported && W.MediaRecorder.isTypeSupported(L[i])) return L[i]; return ''; }
   function sunucuDinle(o) {
     return mikAl().then(function (s) {
@@ -13749,7 +13756,9 @@ body.ka-gece .kd-komut,body.ka-gece .kms{display:none}
           akis = akis || await navigator.mediaDevices.getUserMedia({ audio: true }); if (iptal) return temizle();
           var parca = []; kayit = new W.MediaRecorder(akis); kayit.ondataavailable = function (e) { if (e.data && e.data.size) parca.push(e.data); };
           kayit.onstop = function () {
-            clearTimeout(sinir); if (iptal) return; mikDurum(false); if (url) URL.revokeObjectURL(url);
+            /* mikrofon kapanmadan çalınan ses telefonda ahizeye gider ve duyulmaz: önce akış kapanır */
+            clearTimeout(sinir); try { if (akis) akis.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { } akis = null;
+            if (iptal) return; mikDurum(false); if (url) URL.revokeObjectURL(url);
             url = URL.createObjectURL(new Blob(parca, { type: kayit.mimeType || 'audio/webm' })); durum.textContent = 'İşte senin sesin!';
             var a = new Audio(url); a.play().catch(function () { });
           };

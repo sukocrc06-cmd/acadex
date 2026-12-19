@@ -725,7 +725,9 @@
           akis = akis || await navigator.mediaDevices.getUserMedia({ audio: true }); if (iptal) return temizle();
           var parca = []; kayit = new W.MediaRecorder(akis); kayit.ondataavailable = function (e) { if (e.data && e.data.size) parca.push(e.data); };
           kayit.onstop = function () {
-            clearTimeout(sinir); if (iptal) return; mikDurum(false); if (url) URL.revokeObjectURL(url);
+            /* mikrofon kapanmadan çalınan ses telefonda ahizeye gider ve duyulmaz: önce akış kapanır */
+            clearTimeout(sinir); try { if (akis) akis.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { } akis = null;
+            if (iptal) return; mikDurum(false); if (url) URL.revokeObjectURL(url);
             url = URL.createObjectURL(new Blob(parca, { type: kayit.mimeType || 'audio/webm' })); durum.textContent = 'İşte senin sesin!';
             var a = new Audio(url); a.play().catch(function () { });
           };
