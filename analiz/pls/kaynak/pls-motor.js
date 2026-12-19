@@ -17,7 +17,7 @@
    ========================================================================== */
 const PLSM = (() => {
   'use strict';
-  const SURUM_MOTOR = 'pls-motor 2.0';
+  const SURUM_MOTOR = 'pls-motor 4.0';
   /* ---------- küçük doğrusal cebir ---------- */
   const sifir = (r, c) => Array.from({ length: r }, () => new Array(c).fill(0));
   function cozum(A, b) { /* A x = b, kısmi pivotlu Gauss; tekilse null */ const n = A.length, M = A.map((r, i) => [...r, b[i]]); for (let k = 0; k < n; k++) { let p = k; for (let i = k + 1; i < n; i++) if (Math.abs(M[i][k]) > Math.abs(M[p][k])) p = i; if (Math.abs(M[p][k]) < 1e-12) return null; [M[k], M[p]] = [M[p], M[k]]; for (let i = k + 1; i < n; i++) { const f = M[i][k] / M[k][k]; if (!f) continue; for (let j = k; j <= n; j++) M[i][j] -= f * M[k][j]; } } const x = new Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; } return x; }
@@ -49,7 +49,7 @@ const PLSM = (() => {
     const Z = X.map((c, j) => c.map((v) => (v - mu[j]) / s[j]));
     /* gösterge tanımlayıcıları ham (doldurulmamış) veriden: seminr desc() ile aynı tanımlar (moment çarpıklığı; basıklık = m4/m2², fazlası −3) */
     const tanim = ham.map((c, j) => { const v = c.filter((x) => x !== null).sort((a, b) => a - b), n = v.length; if (!n) return { ad: gAd[j], n: 0, eksik: c.length }; const m = ort(v); let m2 = 0, m3 = 0, m4 = 0; v.forEach((x) => { const d = x - m; m2 += d * d; m3 += d * d * d; m4 += d * d * d * d; });
-      const med = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; return { ad: gAd[j], n, eksik: c.length - n, ort: m, medyan: med, min: v[0], max: v[n - 1], ss: n > 1 ? Math.sqrt(m2 / (n - 1)) : null, basik: m2 > 0 ? (n * m4) / (m2 * m2) - 3 : null, carpik: m2 > 0 ? (m3 / n) / Math.pow(m2 / n, 1.5) : null }; });
+      const med = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; return { ad: gAd[j], n, eksik: c.length - n, ort: m, medyan: med, min: v[0], max: v[n - 1], ss: n > 1 ? Math.sqrt(m2 / (n - 1)) : null, basik: m2 > 0 ? (n * m4) / (m2 * m2) - 3 : null, carpik: m2 > 0 ? (m3 / n) / Math.pow(m2 / n, 1.5) : null, cvm: cvm(v) }; });
     return { gAd, Z, X, N, w, satir, n0, eksikSay, eksikYontem: yontem, ort: mu, ss: s, tanim }; }
 
   /* ---------- PLS algoritması (standart sütunlar Z üzerinde) ----------
@@ -292,6 +292,184 @@ const PLSM = (() => {
     const tumu = gosterge.map((_, q) => q), cvpat = { genel: { ia: testEt(tumu, 'naif'), lm: testEt(tumu, 'lm') }, yapi: endo.map((j) => { const ids = tumu.filter((q) => hedef[q].j === j); return { yapi: Y[j].ad, ia: testEt(ids, 'naif'), lm: testEt(ids, 'lm') }; }) };
     gosterge.forEach((x) => delete x._e); return { teknik, k: loo ? 'loo' : k, tekrar, tohum, N, gosterge, cvpat }; }
 
+  /* =====================================================================
+     FAZ 4 · heterojenlik, segmentasyon, IPMA/NCA, içsellik, doğrulama, PCA
+     ===================================================================== */
+
+  /* ---------- gruplar: grup başına kestirim ---------- */
+  const altKume = (X, ix) => X.map((c) => ix.map((i) => c[i]));
+  function grupKestir(model, X, gAd, w, ayar, ix) { return tamKestir(model, gAd, altKume(X, ix), w ? ix.map((i) => w[i]) : null, ayar, false); }
+
+  /* ---------- çok gruplu analiz (MGA) ----------
+     Bootstrap: her grup kendi içinde bootstrap edilir (bootParca, aynı istatistik anahtarı). Üç test (SmartPLS 4 ile aynı adlar):
+       PLS-MGA (Henseler, Ringle ve Sinkovics, 2009; seminr pls_mga_p): p = 1 − (1/B²) Σ_i Σ_j Θ(2·ort₁ − θ₁ᵢ − 2·ort₂ + θ₂ⱼ), tek yönlü (G1 > G2); iki yönlü = 2·min(p, 1 − p).
+       Parametrik (Keil ve ark., 2000): t = (θ₁ − θ₂) / [√(((n₁−1)²/(n₁+n₂−2))·se₁² + ((n₂−1)²/(n₁+n₂−2))·se₂²) · √(1/n₁ + 1/n₂)], sd = n₁ + n₂ − 2.
+       Welch-Satterthwaite: t = (θ₁ − θ₂) / √(((n₁−1)/n₁)·se₁² + ((n₂−1)/n₂)·se₂²), sd = (…)² / (((n₁−1)/n₁²)·se₁⁴ + ((n₂−1)/n₂²)·se₂⁴) − 2.
+     Permütasyon (Chin ve Dibbern, 2010): grup etiketleri karıştırılır, iki grup yeniden kestirilir; p = (#|fark*| ≥ |fark| + 1)/(P + 1) değil,
+     SmartPLS gibi #|fark*| ≥ |fark| / P (iki yönlü). Aynı permütasyonlar MICOM'un 2. ve 3. adımında da kullanılır. */
+  function mgaHenseler(b1, b2, m1, m2) { const s2 = Float64Array.from(b2).sort(), J1 = b1.length, J2 = s2.length, d = 2 * (m2 - m1); let say = 0;
+    for (const x of b1) { const esik = x + d; let lo = 0, hi = J2; while (lo < hi) { const mid = (lo + hi) >> 1; if (s2[mid] > esik) hi = mid; else lo = mid + 1; } say += J2 - lo; }
+    return 1 - say / (J1 * J2); }
+  function mgaOzet(K, r1, r2, n1, n2, M1, M2, B1, B2, P) { const L = K.length, sut = (M, B, c) => { const v = []; for (let b = 0; b < B; b++) { const x = M[b * L + c]; if (isFinite(x)) v.push(x); } return v; };
+    return K.map((k, c) => { const t1 = deger(r1, k), t2 = deger(r2, k), v1 = sut(M1, B1, c), v2 = sut(M2, B2, c), m1 = ort(v1), m2 = ort(v2), s1 = sd(v1, m1), s2 = sd(v2, m2), fark = t1 - t2;
+      const pH = v1.length > 1 && v2.length > 1 ? mgaHenseler(v1, v2, m1, m2) : null, df = n1 + n2 - 2;
+      const sp = Math.sqrt(((n1 - 1) ** 2 / df) * s1 * s1 + ((n2 - 1) ** 2 / df) * s2 * s2) * Math.sqrt(1 / n1 + 1 / n2), tP = sp > 0 ? fark / sp : null;
+      const a = ((n1 - 1) / n1) * s1 * s1, b = ((n2 - 1) / n2) * s2 * s2, tW = a + b > 0 ? fark / Math.sqrt(a + b) : null, dfW = (a + b) ** 2 / (((n1 - 1) / (n1 * n1)) * s1 ** 4 + ((n2 - 1) / (n2 * n2)) * s2 ** 4) - 2;
+      let pPerm = null; if (P) { const v = []; for (let p = 0; p < P.n; p++) { const x = P.M[p * P.L + c]; if (isFinite(x)) v.push(x); } if (v.length) pPerm = v.filter((x) => Math.abs(x) >= Math.abs(fark)).length / v.length; }
+      return Object.assign({}, k, { t1, t2, fark, se1: s1, se2: s2, m1, m2, pHtek: pH, pH: pH === null ? null : 2 * Math.min(pH, 1 - pH), tP, pP: tP === null ? null : 2 * (1 - tCdf(Math.abs(tP), df)), tW, dfW, pW: tW === null ? null : 2 * (1 - tCdf(Math.abs(tW), Math.max(1, dfW))), pPerm }); }); }
+
+  /* ---------- MICOM (Henseler, Ringle ve Sarstedt, 2016) ----------
+     2. adım (bileşimsel değişmezlik): c = cor(Zₕ·w₁, Zₕ·w₂); Zₕ havuz verisinin standartlaştırılmışı, w₁ ve w₂ grup ağırlıkları. c'nin permütasyon dağılımının %5'lik
+     değeri aşılıyorsa (p = P(c* ≤ c) > .05) değişmez. 3. adım: havuz modelinin ağırlıklarıyla bileşik puanlar; grup ortalama farkı ve log varyans oranı
+     permütasyon %95 aralığının içindeyse eşit. Yalnız gösterge ölçümlü (özel olmayan) yapılar. */
+  function micomKur(model, X, gAd, w, ayar) { const Zh = standart(X, w), r = tamKestir(model, gAd, X, w, ayar, true), Y = model.yapilar, ix = [];
+    Y.forEach((y, j) => { if (!y.tur) ix.push(j); }); const puanH = ix.map((j) => { const N = X[0].length, v = new Array(N).fill(0); Y[j].gostergeler.forEach((g, a) => { const z = Zh[gAd.indexOf(g)]; for (let k = 0; k < N; k++) v[k] += r.W[j][a] * z[k]; }); return v; });
+    return { Zh, ix, puanH }; }
+  function micomC(model, gAd, Zh, ix, r1, r2) { return ix.map((j) => { const y = model.yapilar[j], N = Zh[0].length, p1 = new Array(N).fill(0), p2 = new Array(N).fill(0); y.gostergeler.forEach((g, a) => { const z = Zh[gAd.indexOf(g)]; for (let k = 0; k < N; k++) { p1[k] += r1.W[j][a] * z[k]; p2[k] += r2.W[j][a] * z[k]; } }); return kor(p1, p2); }); }
+  function micomMV(puanH, g) { return puanH.map((v) => { const a = [], b = []; v.forEach((x, i) => (g[i] ? a : b).push(x)); const ma = ort(a), mb = ort(b), va = sd(a, ma) ** 2, vb = sd(b, mb) ** 2; return [ma - mb, Math.log(va) - Math.log(vb)]; }); }
+  /* permütasyon parçası: her permütasyon için [K farkları (L), MICOM c (Jn), ortalama farkı (Jn), log varyans oranı (Jn)] */
+  function permParca(model, X, gAd, ayar, K, grup, tohum, bas, bit, w, ilerle) { const N = X[0].length, L = K.length, mi = micomKur(model, X, gAd, w, ayar), Jn = mi.ix.length, S = L + 3 * Jn, out = new Float64Array((bit - bas) * S);
+    for (let p = bas; p < bit; p++) { const rnd = mulberry(tohumOf(tohum, 700000 + p)), g = grup.slice(); for (let i = N - 1; i > 0; i--) { const q = Math.floor(rnd() * (i + 1)); [g[i], g[q]] = [g[q], g[i]]; }
+      const i1 = [], i2 = []; g.forEach((v, i) => (v ? i1 : i2).push(i)); let r1 = null, r2 = null; try { r1 = tamKestir(model, gAd, altKume(X, i1), w ? i1.map((i) => w[i]) : null, ayar, true); r2 = tamKestir(model, gAd, altKume(X, i2), w ? i2.map((i) => w[i]) : null, ayar, true); } catch { r1 = r2 = null; }
+      const o = (p - bas) * S; for (let k = 0; k < L; k++) out[o + k] = r1 && r2 ? deger(r1, K[k]) - deger(r2, K[k]) : NaN;
+      const c = r1 && r2 ? micomC(model, gAd, mi.Zh, mi.ix, r1, r2) : mi.ix.map(() => NaN), mv = micomMV(mi.puanH, g); for (let j = 0; j < Jn; j++) { out[o + L + j] = c[j]; out[o + L + Jn + j] = mv[j][0]; out[o + L + 2 * Jn + j] = mv[j][1]; }
+      if (ilerle && (p - bas) % 10 === 9) ilerle(p - bas + 1); }
+    return out; }
+  function micomOzet(model, X, gAd, w, ayar, grup, r1, r2, PM_, P, L) { const mi = micomKur(model, X, gAd, w, ayar), Jn = mi.ix.length, S = L + 3 * Jn, c0 = micomC(model, gAd, mi.Zh, mi.ix, r1, r2), mv0 = micomMV(mi.puanH, grup);
+    const kol = (o) => { const v = []; for (let p = 0; p < P; p++) { const x = PM_[p * S + o]; if (isFinite(x)) v.push(x); } return v.sort((a, b) => a - b); }, q = (v, pr) => { const h = (v.length - 1) * pr, lo = Math.floor(h); return lo + 1 < v.length ? v[lo] + (h - lo) * (v[lo + 1] - v[lo]) : v[v.length - 1]; };
+    return mi.ix.map((j, n) => { const cv = kol(L + n), md = kol(L + Jn + n), vr = kol(L + 2 * Jn + n), pC = cv.filter((x) => x <= c0[n]).length / cv.length;
+      const pM = md.filter((x) => Math.abs(x) >= Math.abs(mv0[n][0])).length / md.length, pV = vr.filter((x) => Math.abs(x) >= Math.abs(mv0[n][1])).length / vr.length;
+      return { yapi: model.yapilar[j].ad, c: c0[n], c5: q(cv, 0.05), pC, bilesim: pC > 0.05, ortFark: mv0[n][0], ortAlt: q(md, 0.025), ortUst: q(md, 0.975), pOrt: pM, varOran: mv0[n][1], varAlt: q(vr, 0.025), varUst: q(vr, 0.975), pVar: pV, esitOrt: pM > 0.05, esitVar: pV > 0.05 }; }); }
+
+  /* ---------- IPMA (Ringle ve Sarstedt, 2016) ve standartlaştırılmamış sonuçlar ----------
+     Göstergeler 0–100'e ölçeklenir: x' = (x − alt)/(üst − alt)·100 (alt/üst ölçeğin kuramsal uçları; verilmezse gözlenen). Standartlaştırılmamış ağırlık
+     w/s.s.(x), yapı içinde toplamı 1 olacak biçimde normalleştirilir; yapı performansı = Σ w̃·x' ortalaması. Önem = standartlaştırılmamış toplam etki:
+     yollar 0–100 yapı puanları üzerinde EKK (sabitli) ile kestirilir, toplam etki T = B + B² + …. Gösterge önemi = w̃ × yapının toplam etkisi.
+     standartsiz: aynı hesap 0–100 yerine göstergelerin kendi ölçeğinde (ölçeklenmemiş). */
+  function ipmaHesap(model, veri, ayar = {}, sec = {}) { ozelYok(model, 'IPMA'); const H = hazirla(model, veri, ayar), r = tamKestir(model, H.gAd, H.X, H.w, ayar, false), Y = model.yapilar, J = Y.length, N = H.N, yi = new Map(Y.map((y, j) => [y.ad, j]));
+    const ol = sec.olcek || {}, uyari = []; const olc = H.gAd.map((g, p) => { const c = H.X[p], o = ol[g] || sec.genel; let a = o ? o[0] : Math.min(...c), b = o ? o[1] : Math.max(...c); if (!(b > a)) { a = Math.min(...c); b = a + 1; } return [a, b]; });
+    const hesap = (yuz) => { const Xr = H.X.map((c, p) => (yuz ? c.map((v) => ((v - olc[p][0]) / (olc[p][1] - olc[p][0])) * 100) : c.slice()));
+      const wt = Y.map((y, j) => { const s = y.gostergeler.map((g, a) => { const p = H.gAd.indexOf(g), m = ort(H.X[p]); return r.W[j][a] / (sd(H.X[p], m) || 1); }), top = s.reduce((x, v) => x + v, 0); if (s.some((v) => v < 0) && yuz) uyari.push(`${y.ad}: negatif gösterge ağırlığı var; IPMA'da performans yorumu bozulur (göstergelerin yönünü denetleyin)`); return s.map((v) => v / top); });
+      const LV = Y.map((y, j) => { const v = new Array(N).fill(0); y.gostergeler.forEach((g, a) => { const c = Xr[H.gAd.indexOf(g)]; for (let k = 0; k < N; k++) v[k] += wt[j][a] * c[k]; }); return v; });
+      const B = sifir(J, J); for (let j = 0; j < J; j++) { const o = []; model.yollar.forEach(([a, b]) => { if (yi.get(b) === j) o.push(yi.get(a)); }); if (!o.length) continue; const A = (n) => [1, ...o.map((i) => LV[i][n])], XtX = A(0).map((_, a) => A(0).map((_, b2) => { let s = 0; for (let n = 0; n < N; n++) { const v = A(n); s += v[a] * v[b2]; } return s; })), Xty = A(0).map((_, a) => { let s = 0; for (let n = 0; n < N; n++) s += A(n)[a] * LV[j][n]; return s; }), b = cozum(XtX, Xty); if (b) o.forEach((i, k) => (B[i][j] = b[k + 1])); }
+      return { wt, LV, B, T: etkiler(B, J).T, perf: LV.map(ort), gperf: Xr.map(ort) }; };
+    const P = hesap(true), U = hesap(false), hedef = sec.hedef ? yi.get(sec.hedef) : J - 1; if (hedef === undefined) throw new Error('IPMA hedef yapısı bulunamadı.');
+    const yapi = Y.map((y, j) => ({ yapi: y.ad, onem: P.T[j][hedef], performans: P.perf[j] })).filter((x, j) => j !== hedef && P.T[j][hedef] !== 0);
+    const gosterge = []; Y.forEach((y, j) => { if (j === hedef || !P.T[j][hedef]) return; y.gostergeler.forEach((g, a) => gosterge.push({ gosterge: g, yapi: y.ad, onem: P.wt[j][a] * P.T[j][hedef], performans: P.gperf[H.gAd.indexOf(g)], agirlik: P.wt[j][a] })); });
+    return { hedef: Y[hedef].ad, hedefPerf: P.perf[hedef], yapi, gosterge, olcek: Object.fromEntries(H.gAd.map((g, p) => [g, olc[p]])), uyari: [...new Set(uyari)], LV: P.LV, yapilar: Y.map((y) => y.ad),
+      standartsiz: { agirlik: Y.map((y, j) => ({ yapi: y.ad, g: y.gostergeler.map((g, a) => ({ gosterge: g, w: U.wt[j][a] })) })), yol: model.yollar.map(([a, b]) => ({ k: a, h: b, b: U.B[yi.get(a)][yi.get(b)] })), ortalama: Y.map((y, j) => ({ yapi: y.ad, ort: U.perf[j], ss: sd(U.LV[j]) })) } }; }
+
+  /* ---------- NCA (Dul, 2016; Dul ve ark., 2020) ----------
+     Tavan çizgisi CE-FDH (basamaklı, en yüksek y'nin x'e göre birikimli zarfı) ve CR-FDH (CE-FDH köşe noktalarına EKK doğrusu, kapsamla kırpılır).
+     Kapsam S = (xmax − xmin)(ymax − ymin); tavan bölgesi C = tavanın üstündeki boş alan; etki büyüklüğü d = C / S.
+     p: y permütasyonu (Dul ve ark., 2020; varsayılan 10.000). Darboğaz tablosu: y'nin %0…100 düzeyleri için gerekli en küçük x (%). */
+  function ncaD(x, y, tur = 'ce') { const n = x.length, xa = Math.min(...x), xb = Math.max(...x), ya = Math.min(...y), yb = Math.max(...y), S = (xb - xa) * (yb - ya); if (!(S > 0)) return { d: 0, S: 0, C: 0, tepe: [] };
+    const ord = Array.from({ length: n }, (_, i) => i).sort((a, b) => x[a] - x[b] || y[b] - y[a]); const tepe = []; let m = -Infinity; for (const i of ord) if (y[i] > m) { m = y[i]; tepe.push([x[i], y[i]]); }
+    /* aynı x'te birden çok tepe olmasın */ const T = []; tepe.forEach((p) => { if (T.length && T[T.length - 1][0] === p[0]) T[T.length - 1] = p; else T.push(p); });
+    let C = 0; if (tur === 'ce') { for (let k = 0; k < T.length; k++) { const x0 = T[k][0], x1 = k + 1 < T.length ? T[k + 1][0] : xb; C += (x1 - x0) * (yb - T[k][1]); } return { d: C / S, S, C, tepe: T }; }
+    /* CR-FDH: köşe noktalarına doğru; alan sayısal (1000 dilim) */ const mx = ort(T.map((p) => p[0])), my = ort(T.map((p) => p[1])); let sxy = 0, sxx = 0; T.forEach(([a, b]) => { sxy += (a - mx) * (b - my); sxx += (a - mx) ** 2; }); const eg = sxx > 0 ? sxy / sxx : 0, kes = my - eg * mx;
+    const ad = 1000; for (let k = 0; k < ad; k++) { const xx = xa + ((k + 0.5) / ad) * (xb - xa), c = Math.min(yb, Math.max(ya, kes + eg * xx)); C += ((xb - xa) / ad) * (yb - c); } return { d: C / S, S, C, tepe: T, egim: eg, kesisim: kes }; }
+  function ncaHesap(x, y, sec = {}) { const tur = sec.tur || 'ce', d0 = ncaD(x, y, tur), P = sec.perm === undefined ? 10000 : sec.perm, rnd = mulberry(tohumOf(sec.tohum || 1, 900000)); let say = 0, yy = y.slice();
+    for (let p = 0; p < P; p++) { for (let i = yy.length - 1; i > 0; i--) { const q = Math.floor(rnd() * (i + 1)); [yy[i], yy[q]] = [yy[q], yy[i]]; } if (ncaD(x, yy, tur).d >= d0.d - 1e-12) say++; }
+    const xa = Math.min(...x), xb = Math.max(...x), ya = Math.min(...y), yb = Math.max(...y), T = d0.tepe;
+    const darbo = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((yp) => { const yv = ya + (yp / 100) * (yb - ya); let xg; if (tur === 'ce') { const t = T.find((p) => p[1] >= yv - 1e-12); xg = t ? t[0] : xb; } else xg = d0.egim > 0 ? (yv - d0.kesisim) / d0.egim : xa; const xp = Math.max(0, Math.min(100, ((xg - xa) / (xb - xa || 1)) * 100)); return { y: yp, x: xp <= 1e-9 ? null : xp }; });
+    const ust = (xx) => (tur === 'ce' ? (() => { let c = -Infinity; for (const p of T) if (p[0] <= xx) c = p[1]; return c; })() : d0.kesisim + d0.egim * xx), dogru = x.filter((v, i) => y[i] <= ust(v) + 1e-9).length / x.length;
+    return { tur, d: d0.d, p: P ? (say + 1) / (P + 1) : null, perm: P, dogruluk: dogru, darbogaz: darbo, tepe: T, kapsam: d0.S }; }
+
+  /* ---------- Gauss kopula (Park ve Gupta, 2012; Hult ve ark., 2018) ----------
+     Hedef yapının denkleminde öncül X için kopula terimi c = Φ⁻¹(H(X)), H ampirik dağılım (sıra/(N+1)). Hedef puanı, öncüller ve kopula terim(ler)i ile EKK;
+     terimin anlamlılığı (içsellik) yapı puanları üzerinde bootstrap (B) ile. Önce öncülün normal dağılmadığı denetlenir (Cramér-von Mises): normal ise kopula tanımlanamaz. */
+  function kopula(puan, onc, hedefP, sec = {}) { const N = hedefP.length, ck = (x) => { const s = x.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]), c = new Array(N); let i = 0; while (i < N) { let k = i; while (k + 1 < N && s[k + 1][0] === s[i][0]) k++; const rk = (i + k) / 2 + 1; for (let q = i; q <= k; q++) c[s[q][1]] = qnorm(rk / (N + 1)); i = k + 1; } return c; };
+    const kombin = []; onc.forEach((_, i) => kombin.push([i])); if (onc.length > 1) kombin.push(onc.map((_, i) => i));
+    const ols = (cols, y) => { const m = cols.length + 1, n0 = y.length, XtX = sifir(m, m), Xty = new Array(m).fill(0), row = new Array(m); row[0] = 1; for (let n = 0; n < n0; n++) { for (let a = 1; a < m; a++) row[a] = cols[a - 1][n]; for (let a = 0; a < m; a++) { Xty[a] += row[a] * y[n]; for (let b = a; b < m; b++) XtX[a][b] += row[a] * row[b]; } } for (let a = 0; a < m; a++) for (let b = 0; b < a; b++) XtX[a][b] = XtX[b][a]; return cozum(XtX, Xty); };
+    const B = sec.B || 1000, rnd = mulberry(tohumOf(sec.tohum || 1, 950000));
+    return kombin.map((kb) => { const cols = [...onc.map((i) => puan[i]), ...kb.map((i) => ck(puan[onc[i]]))], b0 = ols(cols, hedefP); if (!b0) return { kopula: kb, hata: 'tekil' };
+      const bs = []; for (let b = 0; b < B; b++) { const ix = Array.from({ length: N }, () => Math.floor(rnd() * N)); /* kopula terimi her örnekte o örneğin ampirik dağılımından yeniden üretilir */
+        const yen = [...onc.map((i) => ix.map((n) => puan[i][n])), ...kb.map((i) => ck(ix.map((n) => puan[onc[i]][n])))], y2 = ix.map((n) => hedefP[n]), bb = ols(yen, y2); if (bb) bs.push(bb); }
+      const terim = cols.map((_, q) => { const v = bs.map((x) => x[q + 1]), m = ort(v), s = sd(v, m), t = s > 0 ? b0[q + 1] / s : null; return { ad: q < onc.length ? 'yol' : 'kopula', i: q < onc.length ? q : kb[q - onc.length], b: b0[q + 1], ss: s, t, p: t === null ? null : 2 * (1 - tCdf(Math.abs(t), v.length - 1)) }; });
+      return { kopula: kb, terim }; }); }
+  /* Cramér-von Mises normallik testi (parametreler kestirilmiş; Stephens 1986 düzeltmesi, nortest::cvm.test ile aynı p yaklaşımı) */
+  function cvm(x) { const v = x.filter((a) => a !== null && isFinite(a)).sort((a, b) => a - b), n = v.length; if (n < 8) return { W: null, p: null }; const m = ort(v), s = sd(v, m); if (!(s > 0)) return { W: null, p: null };
+    let W = 1 / (12 * n); v.forEach((a, i) => { W += (pnorm((a - m) / s) - (2 * i + 1) / (2 * n)) ** 2; }); const Wz = (1 + 0.5 / n) * W; let p;
+    if (Wz > 1.1) p = 7.37e-10; /* nortest: daha küçük p hesaplanamaz */ else if (Wz < 0.0275) p = 1 - Math.exp(-13.953 + 775.5 * Wz - 12542.61 * Wz * Wz); else if (Wz < 0.051) p = 1 - Math.exp(-5.903 + 179.546 * Wz - 1515.29 * Wz * Wz); else if (Wz < 0.092) p = Math.exp(0.886 - 31.62 * Wz + 10.897 * Wz * Wz); else p = Math.exp(1.111 - 34.242 * Wz + 12.832 * Wz * Wz);
+    return { W, p: Math.min(1, Math.max(0, p)) }; }
+
+  /* ---------- CTA-PLS (Gudergan ve ark., 2008; Bollen ve Ting, 2000) ----------
+     ≥ 4 göstergeli yansıtıcı blokta model kapsamlı kaybolan tetradlar τ = σ_gh·σ_ij − σ_gi·σ_hj (her dörtlü için ikisi; üçüncüsü bunlara bağımlı).
+     Bootstrap güven aralığı (yanlılığı düzeltilmiş), Bonferroni düzeltmesi (α / tetrad sayısı). Aralıkların hepsi 0'ı içeriyorsa yansıtıcı model reddedilmez. */
+  function ctaHesap(model, veri, ayar = {}, sec = {}) { ozelYok(model, 'CTA-PLS'); const H = hazirla(model, veri, ayar), N = H.N, B = sec.B || 5000, alfa = sec.alfa || 0.05, rnd = mulberry(tohumOf(sec.tohum || 1, 980000));
+    return model.yapilar.filter((y) => y.gostergeler.length >= 4).map((y) => { const p = y.gostergeler.map((g) => H.gAd.indexOf(g)), k = p.length, tet = [];
+      for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) for (let c = b + 1; c < k; c++) for (let d = c + 1; d < k; d++) { tet.push([a, b, c, d, 1]); tet.push([a, b, c, d, 2]); }
+      const deg = (ix) => { const cols = p.map((q) => (ix ? ix.map((i) => H.X[q][i]) : H.X[q])), ms = cols.map((c) => ort(c)), cv = (u, v) => { let s = 0; for (let n = 0; n < cols[u].length; n++) s += (cols[u][n] - ms[u]) * (cols[v][n] - ms[v]); return s / (cols[u].length - 1); };
+        return tet.map(([a, b, c, d, t]) => (t === 1 ? cv(a, b) * cv(c, d) - cv(a, c) * cv(b, d) : cv(a, b) * cv(c, d) - cv(a, d) * cv(b, c))); };
+      const t0 = deg(null), M = tet.map(() => []); for (let s = 0; s < B; s++) { const ix = Array.from({ length: N }, () => Math.floor(rnd() * N)); deg(ix).forEach((v, i) => M[i].push(v)); }
+      const aB = alfa / tet.length; const sonuc = tet.map((t, i) => { const v = M[i].sort((u, w) => u - w), n = v.length, z0 = qnorm(Math.min(1 - 1e-9, Math.max(1e-9, v.filter((x) => x < t0[i]).length / n))), q = (pr) => { const pp = pnorm(2 * z0 + qnorm(pr)), h = (n - 1) * pp, lo = Math.floor(h); return lo + 1 < n ? v[lo] + (h - lo) * (v[lo + 1] - v[lo]) : v[n - 1]; };
+        const m = ort(v), s2 = sd(v, m), alt = q(aB / 2), ust = q(1 - aB / 2); return { ad: `${y.gostergeler[t[0]]},${y.gostergeler[t[1]]},${y.gostergeler[t[2]]},${y.gostergeler[t[3]]} (${t[4]})`, deger: t0[i], ort: m, ss: s2, t: s2 > 0 ? t0[i] / s2 : null, alt, ust, sifir: alt <= 0 && ust >= 0 }; });
+      return { yapi: y.ad, tetrad: sonuc, yansitici: sonuc.every((s) => s.sifir), aB }; }); }
+
+  /* ---------- PCA: korelasyon matrisinin özdeğerleri; isteğe bağlı varimaks döndürme (Kaiser normalleştirmeli) ---------- */
+  function ozvek(A0) { const n = A0.length, A = A0.map((r) => r.slice()), V = A.map((_, i) => A.map((__, j) => (i === j ? 1 : 0)));
+    for (let sw = 0; sw < 100; sw++) { let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] ** 2; if (off < 1e-22) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { if (Math.abs(A[p][q]) < 1e-300) continue; const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const a = A[k][p], b = A[k][q]; A[k][p] = c * a - s * b; A[k][q] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = A[p][k], b = A[q][k]; A[p][k] = c * a - s * b; A[q][k] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = V[k][p], b = V[k][q]; V[k][p] = c * a - s * b; V[k][q] = s * a + c * b; } } }
+    const ix = A.map((_, i) => i).sort((a, b) => A[b][b] - A[a][a]); return { deger: ix.map((i) => A[i][i]), vek: ix.map((i) => V.map((r) => r[i])) }; }
+  function varimaks(L0) { const p = L0.length, m = L0[0].length; if (m < 2) return L0; const h = L0.map((r) => Math.sqrt(r.reduce((s, v) => s + v * v, 0)) || 1), L = L0.map((r, i) => r.map((v) => v / h[i]));
+    for (let it = 0; it < 100; it++) { let deg = 0; for (let a = 0; a < m; a++) for (let b = a + 1; b < m; b++) { let A = 0, B = 0, C = 0, D = 0; for (let i = 0; i < p; i++) { const u = L[i][a] ** 2 - L[i][b] ** 2, v = 2 * L[i][a] * L[i][b]; A += u; B += v; C += u * u - v * v; D += 2 * u * v; }
+        const fi = 0.25 * Math.atan2(D - (2 * A * B) / p, C - (A * A - B * B) / p); if (Math.abs(fi) < 1e-10) continue; deg = 1; const c = Math.cos(fi), s = Math.sin(fi); for (let i = 0; i < p; i++) { const x = L[i][a], y = L[i][b]; L[i][a] = c * x + s * y; L[i][b] = -s * x + c * y; } } if (!deg) break; }
+    return L.map((r, i) => r.map((v) => v * h[i])); }
+  function pcaHesap(veri, adlar, sec = {}) { const cols = adlar.map((a) => { const j = veri.ad.indexOf(a); if (j < 0) throw new Error(`PCA: "${a}" veride yok.`); return veri.cols[j]; }), satir = cols[0].map((_, i) => i).filter((i) => cols.every((c) => c[i] !== null && isFinite(c[i])));
+    if (satir.length < adlar.length + 2) throw new Error('PCA için yeterli tam vaka yok.'); const Z = standart(cols.map((c) => satir.map((i) => c[i]))), R = korMat(Z), e = ozvek(R), p = adlar.length;
+    const k = sec.k ? Math.min(p, sec.k) : Math.max(1, e.deger.filter((v) => v > 1).length); let L = adlar.map((_, i) => Array.from({ length: k }, (__, c) => { let v = e.vek[c][i] * Math.sqrt(Math.max(0, e.deger[c])); return v; }));
+    /* işaret: her bileşende yük toplamı pozitif */ for (let c = 0; c < k; c++) { if (L.reduce((s, r) => s + r[c], 0) < 0) L.forEach((r) => (r[c] = -r[c])); }
+    if (sec.dondur === 'varimaks' && k > 1) L = varimaks(L);
+    return { adlar, N: satir.length, ozdeger: e.deger, aciklanan: e.deger.map((v) => v / p), k, yuk: L, ortaklik: L.map((r) => r.reduce((s, v) => s + v * v, 0)), dondur: sec.dondur === 'varimaks' && k > 1 ? 'varimaks' : 'yok' }; }
+
+  /* ---------- GoF (Tenenhaus ve ark., 2005): √(ortalama ortaklık × ortalama R²); ortaklık çok göstergeli yansıtıcı bloklarda AVE, gösterge sayısıyla ağırlıklı ---------- */
+  function gof(r) { let s = 0, n = 0; r.nit.forEach((x, j) => { if (r.modlar[j] === 'A' && !x.tek && r.turler[j] === 'yapi') { const k = r.blok[j].length; s += x.ave * k; n += k; } }); const r2 = r.r2.filter((v) => v !== null); return n && r2.length ? Math.sqrt((s / n) * ort(r2)) : null; }
+
+  /* ---------- FIMIX-PLS (Hahn ve ark., 2002; Sarstedt ve ark., 2011) ----------
+     Bütün örneklem modelinin yapı puanları üzerinde sonlu karışım regresyonu: her segment k, her içsel yapı j için η_j = B_kj·öncüller + ζ, ζ ~ N(0, ψ_kj).
+     EM (azami yineleme, durma ölçütü), çok başlangıç (tekrar); en yüksek log olabilirlikli çözüm. Ölçütler (Sarstedt ve ark., 2011): AIC, AIC3, AIC4, BIC, CAIC, HQ, MDL5, EN.
+     Parametre sayısı: (K − 1) + K·R + K·Q (R: yapısal yol, Q: içsel yapı). */
+  function fimix(puan, model, sec = {}) { const Y = model.yapilar.map((y) => y.ad), yi = new Map(Y.map((a, j) => [a, j])), J = Y.length, endo = [], onc = {}; model.yollar.forEach(([a, b]) => { const j = yi.get(b); (onc[j] = onc[j] || []).push(yi.get(a)); });
+    Object.keys(onc).forEach((j) => endo.push(+j)); const N = puan[0].length, Kmax = sec.K || 2, tekrar = sec.tekrar || 10, maxIt = sec.maxIter || 5000, olcut = sec.durdur || 1e-10, R = endo.reduce((s, j) => s + onc[j].length, 0), Q = endo.length;
+    const fit = (P) => { /* P: N × K sonsal; ağırlıklı EKK */ const K = P[0].length, pi = Array.from({ length: K }, (_, k) => P.reduce((s, r) => s + r[k], 0) / N), B = [], psi = [];
+      for (let k = 0; k < K; k++) { B.push({}); psi.push({}); for (const j of endo) { const o = onc[j], m = o.length, XtX = sifir(m, m), Xty = new Array(m).fill(0); for (let n = 0; n < N; n++) { const w = P[n][k]; for (let a = 0; a < m; a++) { Xty[a] += w * puan[o[a]][n] * puan[j][n]; for (let b = 0; b < m; b++) XtX[a][b] += w * puan[o[a]][n] * puan[o[b]][n]; } }
+          const b = cozum(XtX, Xty) || new Array(m).fill(0); let ss = 0, ws = 0; for (let n = 0; n < N; n++) { const e = puan[j][n] - o.reduce((s, i, a) => s + b[a] * puan[i][n], 0); ss += P[n][k] * e * e; ws += P[n][k]; } B[k][j] = b; psi[k][j] = Math.max(ss / Math.max(ws, 1e-12), 1e-8); } }
+      return { pi, B, psi }; };
+    const lik = (th) => { const K = th.pi.length, f = Array.from({ length: N }, () => new Array(K).fill(0)); for (let n = 0; n < N; n++) for (let k = 0; k < K; k++) { let l = Math.log(Math.max(th.pi[k], 1e-300)); for (const j of endo) { const e = puan[j][n] - onc[j].reduce((s, i, a) => s + th.B[k][j][a] * puan[i][n], 0); l += -0.5 * Math.log(2 * Math.PI * th.psi[k][j]) - (e * e) / (2 * th.psi[k][j]); } f[n][k] = l; }
+      let LL = 0; const P = f.map((r) => { const m = Math.max(...r), s = r.reduce((a, v) => a + Math.exp(v - m), 0); LL += m + Math.log(s); return r.map((v) => Math.exp(v - m) / s); }); return { LL, P }; };
+    const sonuclar = []; for (let K = 1; K <= Kmax; K++) { let en = null; for (let t = 0; t < (K === 1 ? 1 : tekrar); t++) { const rnd = mulberry(tohumOf(sec.tohum || 1, 990000 + K * 100 + t)); let P = Array.from({ length: N }, () => { const r = Array.from({ length: K }, () => rnd() + 0.01), s = r.reduce((a, v) => a + v, 0); return r.map((v) => v / s); });
+        let th = fit(P), L0 = -Infinity, it = 0; for (; it < maxIt; it++) { const l = lik(th); P = l.P; th = fit(P); if (Math.abs(l.LL - L0) < olcut * Math.max(1, Math.abs(l.LL))) { L0 = l.LL; break; } L0 = l.LL; }
+        const l = lik(th); if (!en || l.LL > en.LL) en = { LL: l.LL, P: l.P, th, iter: it }; }
+      const np = K - 1 + K * R + K * Q, LL = en.LL, ent = K > 1 ? 1 - en.P.reduce((s, r) => s + r.reduce((a, v) => a - (v > 0 ? v * Math.log(v) : 0), 0), 0) / (N * Math.log(K)) : null;
+      const sinif = en.P.map((r) => r.indexOf(Math.max(...r))), boy = Array.from({ length: K }, (_, k) => sinif.filter((c) => c === k).length / N);
+      const seg = Array.from({ length: K }, (_, k) => ({ oran: en.th.pi[k], atanan: boy[k], yol: endo.flatMap((j) => onc[j].map((i, a) => ({ k: Y[i], h: Y[j], b: en.th.B[k][j][a] }))), r2: endo.map((j) => { const w = en.P.map((r) => r[k]), W = w.reduce((a, v) => a + v, 0), my = puan[j].reduce((s, v, n) => s + w[n] * v, 0) / W, sst = puan[j].reduce((s, v, n) => s + w[n] * (v - my) ** 2, 0); return { yapi: Y[j], r2: sst > 0 ? 1 - (en.th.psi[k][j] * W) / sst : null }; }) }));
+      sonuclar.push({ K, LL, np, AIC: -2 * LL + 2 * np, AIC3: -2 * LL + 3 * np, AIC4: -2 * LL + 4 * np, BIC: -2 * LL + Math.log(N) * np, CAIC: -2 * LL + (Math.log(N) + 1) * np, HQ: -2 * LL + 2 * np * Math.log(Math.log(N)), MDL5: -2 * LL + 5 * np * Math.log(N), EN: ent, iter: en.iter, seg, sinif }); }
+    return { N, sonuc: sonuclar }; }
+
+  /* ---------- PLS-POS (Becker ve ark., 2013) ----------
+     Amaç: segmentlerdeki içsel yapıların R² toplamının segment büyüklüğüyle ağırlıklı ortalaması. Başlangıç rastgele bölme; her yinelemede gözlemler,
+     kendi segmentindeki ve en iyi başka segmentteki hata kareleri farkına göre sıralanır; ilk "arama derinliği" kadar aday tek tek taşınır, iki segment
+     modeli yeniden kestirilir; amaç büyürse taşıma kalır. Segment başına en az n gözlem (varsayılan: en büyük öncül sayısının 10 katı, en az 30). */
+  function plsPos(model, veri, ayar = {}, sec = {}) { ozelYok(model, 'PLS-POS'); const H = hazirla(model, veri, ayar), N = H.N, K = sec.K || 2, derin = sec.derinlik || Math.min(N, 50), maxIt = sec.maxIter || 30, Y = model.yapilar, rnd = mulberry(tohumOf(sec.tohum || 1, 995000));
+    const onc = Y.map((y) => model.yollar.filter(([, b]) => b === y.ad).length), enAz = sec.enAz || Math.max(30, 10 * Math.max(...onc));
+    if (N < K * enAz) throw new Error(`PLS-POS için en az ${K * enAz} gözlem gerekir (${K} segment × ${enAz}).`);
+    const kes = (ix) => { try { return tamKestir(model, H.gAd, altKume(H.X, ix), null, ayar, true); } catch { return null; } };
+    const amac = (rs, nn) => rs.reduce((s, r, k) => s + (r ? (nn[k] / N) * r.r2.filter((v) => v !== null).reduce((a, v) => a + v, 0) : -1e9), 0);
+    let seg = Array.from({ length: N }, (_, i) => i % K); for (let i = N - 1; i > 0; i--) { const q = Math.floor(rnd() * (i + 1)); [seg[i], seg[q]] = [seg[q], seg[i]]; }
+    const ixOf = (s) => Array.from({ length: K }, (_, k) => s.map((v, i) => [v, i]).filter(([v]) => v === k).map(([, i]) => i));
+    let IX = ixOf(seg), RS = IX.map(kes), A = amac(RS, IX.map((x) => x.length)), it = 0, tasima = 0;
+    const hata = (k, i) => { const r = RS[k]; if (!r) return Infinity; const ix = IX[k], Xs = altKume(H.X, ix), mu = Xs.map(ort), sg = Xs.map((c, p) => sd(c, mu[p]) || 1), sk = Y.map((y, j) => y.gostergeler.reduce((s, g, a) => { const p = H.gAd.indexOf(g); return s + r.W[j][a] * ((H.X[p][i] - mu[p]) / sg[p]); }, 0));
+      let e = 0; Y.forEach((_, j) => { if (!onc[j]) return; let yh = 0; for (let q = 0; q < Y.length; q++) if (r.yol[q][j]) yh += r.yol[q][j] * sk[q]; e += (sk[j] - yh) ** 2; }); return e; };
+    for (; it < maxIt; it++) { const aday = []; for (let i = 0; i < N; i++) { const k0 = seg[i], e0 = hata(k0, i); let en = null; for (let k = 0; k < K; k++) if (k !== k0) { const e = hata(k, i); if (!en || e < en.e) en = { k, e }; } if (en && en.e < e0) aday.push({ i, k: en.k, kazanc: e0 - en.e }); }
+      aday.sort((a, b) => b.kazanc - a.kazanc); let iyi = false;
+      for (const c of aday.slice(0, derin)) { const k0 = seg[c.i]; if (IX[k0].length - 1 < enAz) continue; const s2 = seg.slice(); s2[c.i] = c.k; const IX2 = IX.map((x, k) => (k === k0 ? x.filter((i) => i !== c.i) : k === c.k ? [...x, c.i].sort((a, b) => a - b) : x)), RS2 = RS.slice(); RS2[k0] = kes(IX2[k0]); RS2[c.k] = kes(IX2[c.k]);
+        const A2 = amac(RS2, IX2.map((x) => x.length)); if (A2 > A + 1e-12) { seg = s2; IX = IX2; RS = RS2; A = A2; iyi = true; tasima++; } }
+      if (sec.ilerle) sec.ilerle(it + 1); if (!iyi) break; }
+    const tam = kes(Array.from({ length: N }, (_, i) => i));
+    return { K, N, amac: A, amacTek: tam ? amac([tam], [N]) : null, iter: it, tasima, seg: RS.map((r, k) => ({ n: IX[k].length, yol: r ? model.yollar.map(([a, b]) => ({ k: a, h: b, b: r.yol[r.yapilar.indexOf(a)][r.yapilar.indexOf(b)] })) : [], r2: r ? r.yapilar.map((a, j) => ({ yapi: a, r2: r.r2[j] })).filter((x) => x.r2 !== null) : [] })), sinif: seg }; }
+
   /* ---------- dağılımlar ---------- */
   const pnorm = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
   function erf(x) { /* Abramowitz-Stegun 7.1.26 (|hata| < 1.5e-7) */ const s = Math.sign(x), a = Math.abs(x), t = 1 / (1 + 0.3275911 * a); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a)); }
@@ -302,6 +480,6 @@ const PLSM = (() => {
   function betacf(a, b, x) { let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - (qab * x) / qap; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d; for (let m = 1; m <= 300; m++) { const m2 = 2 * m; let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c; aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-16) break; } return h; }
   function ibeta(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? (bt * betacf(a, b, x)) / a : 1 - (bt * betacf(b, a, 1 - x)) / b; }
   const tCdf = (t, df) => { const x = df / (df + t * t), p = 0.5 * ibeta(df / 2, 0.5, x); return t >= 0 ? 1 - p : p; };
-  return { kestir, cekirdek, hazirla, korMat, regStd, vif, cozum, ters, kor, ort, sd, olcekle, nitelik, htmtHesap, etkiler, uyum, fkare, anahtar, deger, bootParca, jackParca, bootOzet, blindfold, plsPredict, tamKestir, hamGostergeler, mulberry, tohumOf, tCdf, pnorm, qnorm, ozdeger, SURUM_MOTOR };
+  return { kestir, cekirdek, hazirla, korMat, regStd, vif, cozum, ters, kor, ort, sd, olcekle, nitelik, htmtHesap, etkiler, uyum, fkare, anahtar, deger, bootParca, jackParca, bootOzet, blindfold, plsPredict, tamKestir, hamGostergeler, grupKestir, mgaHenseler, mgaOzet, permParca, micomOzet, ipmaHesap, ncaD, ncaHesap, kopula, cvm, ctaHesap, pcaHesap, ozvek, varimaks, gof, fimix, plsPos, standart, altKume, mulberry, tohumOf, tCdf, pnorm, qnorm, ozdeger, SURUM_MOTOR };
 })();
 if (typeof module !== 'undefined') module.exports = PLSM;

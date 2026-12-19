@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex PLS'in SmartPLS 4 yöntem ve özelliklerine yakınlığı (smartpls.com/documentation/algorithms-and-techniques listesi esas alındı). Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı. Ek Acadex özellikleri (Türkçe rehber, tarayıcıda çalışma, Stat/SEM köprüsü) sayılmaz.",
- "guncel_faz": 3,
+ "guncel_faz": 4,
  "ozellik": [
   {
    "grup": "Kestirim",
@@ -282,12 +282,11 @@
    "ad": "Gösterge tanımlayıcıları (ortalama, ss, çarpıklık, basıklık)",
    "agirlik": 1,
    "faz": 2,
-   "durum": 0.75,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/pls/kaynak/pls-motor.js",
-    "desen": "carpik"
-   },
-   "not": "SmartPLS'in Cramér-von Mises normallik testi yok"
+    "desen": "cvm: cvm\\(v\\)"
+   }
   },
   {
    "grup": "Yeniden örnekleme",
@@ -483,99 +482,158 @@
    "ad": "Standartlaştırılmamış sonuçlar ve ikili/kontrol değişkenleri",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0,
-   "not": "IPMA ile birlikte (yeniden ölçeklenmiş puanlar), Faz 4"
+   "durum": 1,
+   "not": "Kontrol değişkeni tek göstergeli yapı olarak girilir (SmartPLS'te de böyle)",
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Standartlaştırılmamış sonuçlar"
+   }
   },
   {
    "grup": "Heterojenlik",
    "ad": "MICOM ölçme değişmezliği",
    "agirlik": 2,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function micomOzet"
+   }
   },
   {
    "grup": "Heterojenlik",
    "ad": "Permütasyon çok gruplu analiz",
    "agirlik": 2,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function permParca"
+   }
   },
   {
    "grup": "Heterojenlik",
    "ad": "Bootstrap MGA (Henseler, parametrik, Welch-Satterthwaite)",
    "agirlik": 2,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function mgaHenseler"
+   }
   },
   {
    "grup": "Segmentasyon",
    "ad": "FIMIX-PLS",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function fimix"
+   }
   },
   {
    "grup": "Segmentasyon",
    "ad": "PLS-POS",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function plsPos"
+   },
+   "not": "Tek başlangıçlı tepe tırmanma; SmartPLS'in çoklu başlangıç ve bölünmüş arama seçenekleri yok"
   },
   {
    "grup": "Tahmin",
    "ad": "IPMA önem-performans",
    "agirlik": 2,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function ipmaHesap"
+   }
   },
   {
    "grup": "Tahmin",
    "ad": "cIPMA ve NCA",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function ncaHesap"
+   }
   },
   {
    "grup": "İçsellik",
    "ad": "Gaussian copula",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function kopula"
+   }
   },
   {
    "grup": "Doğrulama",
    "ad": "CTA-PLS",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function ctaHesap"
+   }
   },
   {
    "grup": "Doğrulama",
    "ad": "Doğrulayıcı bileşik analizi (CCA)",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Doğrulayıcı bileşik analizi \\(CCA\\)"
+   },
+   "not": "Var olan sonuçlarla kontrol listesi (SmartPLS'te de ayrı algoritma yok)"
   },
   {
    "grup": "Doğrulama",
    "ad": "GoF",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "GoF \\(Tenenhaus"
+   }
   },
   {
    "grup": "Kestirim",
    "ad": "Temel bileşenler analizi (PCA)",
    "agirlik": 1,
    "faz": 4,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function pcaHesap"
+   }
   },
   {
    "grup": "Heterojenlik",
    "ad": "Gruplar oluşturma ve grup bazlı kestirim",
    "agirlik": 2,
    "faz": 4,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function grupKestir"
+   },
+   "not": "Grup başına kestirim MGA içinde; SmartPLS'teki gibi ayrı grup tanımlama ve grup başına bütün raporlar yok"
   },
   {
    "grup": "Regresyon",

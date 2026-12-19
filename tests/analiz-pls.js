@@ -1,5 +1,5 @@
 /* ==========================================================================
-   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–3 (19.12.2026)
+   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–4 (20.12.2026)
    NEDEN VAR: PLS-SEM sonuçları (yol katsayısı, yük, ağırlık, R²) doğrudan tezlere girer; motor tarayıcıda ve bizim kodumuz.
    Referans: seminr (SmartPLS ile karşılaştırmalı doğrulanmış R paketi) kendi test beklentileri, tests/fixtures/pls-seminr/.
    Python plspm 0.5.7 referans olarak KULLANILMAZ: sonucu girdi ölçeğiyle değişiyor (sabit nokta değil), 19.12.2026'da denendi.
@@ -9,6 +9,7 @@
    D) Köprüler: Stat → PLS (anahtar 'pls'), PLS → SEM (anahtar 'stat')
    E) Faz 2: güvenirlik, HTMT, f², tanımlayıcılar (seminr); SmartPLS 4 yayımlanmış çıktısı (Primer 3. baskı); bootstrap, BCa, etkiler, uyum, Q²
    G) Faz 3: PLSc, üst düzey yapı, PLSpredict LOOCV (seminr); düzenleyici etki, BIC, PLSpredict (SmartPLS 4 Primer); WPLS
+   H) Faz 4: MGA (Henseler/parametrik/Welch/permütasyon), MICOM, IPMA, NCA, Cramér-von Mises, FIMIX, POS, kopula, CTA, GoF, PCA (formül + özellik + sentetik geri kazanım)
    F) SmartPLS yakınlığı: tests/fixtures/pls-kapsam.json (ölçülür, her faz sonunda raporlanır)
    Çalıştır: node tests/analiz-pls.js
    Arayüz akışları (sürükle-bırak çoklu seçim, yol çizme, geri al, cihaz kaydı, puanı veriye ekleme, karanlık tema) Playwright ile koşuldu.
@@ -284,6 +285,95 @@ t('D2 veri yalnız kullanıcı tıklamasıyla değişir: puanlar yeni değişken
   assert.match(f, /'PLS_' \+ a/); assert.match(f, /v\.vars\.push/); assert.match(f, /yapı puanı \(PLS/); assert.match(read(K + 'pls-cikti.js'), /data-puan-ekle/);
 });
 
+/* --- H: Faz 4 (heterojenlik, segmentasyon, IPMA/NCA, içsellik, doğrulama, PCA) ---
+   Bu yöntemlerin SmartPLS'te yayımlanmış sayısal çıktısı elimizde yok (Primer 8. bölüm erişilemedi): testler formül (elle hesap),
+   özellik (değişmezlik, simetri, sentetik veriden geri kazanım) ve belirlenimcilik üzerine. */
+const cr2D = csv('corp_rep_data2.csv'), cr2 = { ad: cr2D.h, cols: cr2D.h.map((_, j) => cr2D.r.map((r) => (r[j] === '' || r[j] === 'NA' || +r[j] === -99 ? null : +r[j]))) };
+const H2 = PLSM.hazirla(crM, cr2, {}), st2 = cr2.cols[cr2.ad.indexOf('servicetype')], grp2 = H2.satir.map((i) => st2[i] === 1), i1 = [], i2 = []; grp2.forEach((g, i) => (g ? i1 : i2).push(i));
+const g1 = PLSM.grupKestir(crM, H2.X, H2.gAd, null, {}, i1), g2 = PLSM.grupKestir(crM, H2.X, H2.gAd, null, {}, i2), gH = PLSM.tamKestir(crM, H2.gAd, H2.X, null, {}, false);
+const gK = PLSM.anahtar(gH).filter((k) => k.tur === 'yol'), gL = gK.length, gB = 300, gP = 200;
+const gM1 = PLSM.bootParca(crM, PLSM.altKume(H2.X, i1), H2.gAd, {}, gK, 1, 0, gB), gM2 = PLSM.bootParca(crM, PLSM.altKume(H2.X, i2), H2.gAd, {}, gK, 2, 0, gB), gPM = PLSM.permParca(crM, H2.X, H2.gAd, {}, gK, grp2, 3, 0, gP);
+const gS = gL + 3 * crM.yapilar.length, gOz = PLSM.mgaOzet(gK, g1, g2, i1.length, i2.length, gM1, gM2, gB, gB, { M: gPM, n: gP, L: gS });
+t('H1 MGA: Henseler PLS-MGA p kaba kuvvet çift döngüyle aynı (seminr pls_mga_p); parametrik ve Welch t elle hesapla aynı; permütasyon iki yönlü', () => {
+  const sut = (M, c) => Array.from({ length: gB }, (_, b) => M[b * gL + c]);
+  gOz.forEach((o, c) => { const b1 = sut(gM1, c), b2 = sut(gM2, c), m1 = b1.reduce((a, v) => a + v, 0) / gB, m2 = b2.reduce((a, v) => a + v, 0) / gB; let s = 0; for (const x of b1) for (const y of b2) if (2 * m1 - x - 2 * m2 + y > 0) s++;
+    assert.ok(Math.abs(o.pHtek - (1 - s / (gB * gB))) < 1e-12, 'Henseler ' + o.k);
+    const n1 = i1.length, n2 = i2.length, df = n1 + n2 - 2, se = Math.sqrt(((n1 - 1) ** 2 / df) * o.se1 ** 2 + ((n2 - 1) ** 2 / df) * o.se2 ** 2) * Math.sqrt(1 / n1 + 1 / n2); assert.ok(Math.abs(o.tP - o.fark / se) < 1e-12);
+    const w = Math.sqrt(((n1 - 1) / n1) * o.se1 ** 2 + ((n2 - 1) / n2) * o.se2 ** 2); assert.ok(Math.abs(o.tW - o.fark / w) < 1e-12); assert.ok(o.pPerm >= 0 && o.pPerm <= 1 && o.pH >= 0 && o.pH <= 1); });
+  const L = gOz.find((o) => o.k === 'LIKE' && o.h === 'CUSA'); assert.ok(L.t1 > 0.5 && L.t2 < 0.32 && L.pPerm < 0.1 && L.pP < 0.1, 'LIKE→CUSA hizmet türüne göre ayrışır');
+  /* parça bölünmesinden bağımsız: permütasyon tohumu örnek başına */ const p2 = PLSM.permParca(crM, H2.X, H2.gAd, {}, gK, grp2, 3, 50, 60); assert.deepEqual(Array.from(p2), Array.from(gPM.slice(50 * gS, 60 * gS)));
+});
+t('H2 MICOM: c ∈ [−1, 1], özdeş ağırlıkta 1; rastgele bölmede bileşimsel değişmezlik ve eşit ortalama/varyans; hizmet türü bölmesi raporlanır', () => {
+  const mi = PLSM.micomOzet(crM, H2.X, H2.gAd, null, {}, grp2, g1, g2, gPM, gP, gL); assert.equal(mi.length, crM.yapilar.length);
+  mi.forEach((x) => { assert.ok(x.c <= 1 + 1e-12 && x.c > 0.8 && x.c5 <= 1 && x.ortAlt < x.ortUst && x.varAlt < x.varUst, x.yapi); }); assert.ok(mi.filter((x) => x.bilesim).length >= 6);
+  const rnd = PLSM.mulberry(42), rg = H2.satir.map(() => rnd() < 0.5), j1 = [], j2 = []; rg.forEach((g, i) => (g ? j1 : j2).push(i)); const a = PLSM.grupKestir(crM, H2.X, H2.gAd, null, {}, j1), b = PLSM.grupKestir(crM, H2.X, H2.gAd, null, {}, j2), PM = PLSM.permParca(crM, H2.X, H2.gAd, {}, gK, rg, 9, 0, 100);
+  const m2 = PLSM.micomOzet(crM, H2.X, H2.gAd, null, {}, rg, a, b, PM, 100, gL); assert.ok(m2.filter((x) => x.bilesim).length >= 7 && m2.filter((x) => x.esitOrt && x.esitVar).length >= 6, 'rastgele bölme değişmez olmalı');
+});
+const ipM = { yapilar: crM.yapilar, yollar: crM.yollar }, ip = PLSM.ipmaHesap(ipM, cr, {}, { hedef: 'CUSL', genel: [1, 7] });
+t('H3 IPMA: performans 0–100, gösterge önemi = göreli ağırlık × yapı önemi, göreli ağırlıklar toplamı 1; önem standartlaştırılmamış toplam etki (tek öncülde EKK eğimi)', () => {
+  ip.yapi.forEach((y) => assert.ok(y.performans >= 0 && y.performans <= 100)); assert.ok(ip.hedefPerf > 0 && ip.hedefPerf < 100);
+  ip.gosterge.forEach((g) => { const y = ip.yapi.find((q) => q.yapi === g.yapi); assert.ok(Math.abs(g.onem - g.agirlik * y.onem) < 1e-12); });
+  ip.standartsiz.agirlik.forEach((y) => assert.ok(Math.abs(y.g.reduce((a, x) => a + x.w, 0) - 1) < 1e-12));
+  const Cs = ip.yapi.find((y) => y.yapi === 'CUSA'), cs = ip.LV[ip.yapilar.indexOf('CUSA')], cl = ip.LV[ip.yapilar.indexOf('CUSL')], co = ip.LV[ip.yapilar.indexOf('COMP')], lk = ip.LV[ip.yapilar.indexOf('LIKE')];
+  /* CUSL ← COMP, LIKE, CUSA: CUSA'nın doğrudan etkisi = toplam etki (sonrasında yol yok) = üç öncüllü EKK'deki katsayı */
+  const N = cs.length, Xm = (n) => [1, co[n], lk[n], cs[n]], A = [0, 1, 2, 3].map((a) => [0, 1, 2, 3].map((b) => { let s = 0; for (let n = 0; n < N; n++) s += Xm(n)[a] * Xm(n)[b]; return s; })), y = [0, 1, 2, 3].map((a) => { let s = 0; for (let n = 0; n < N; n++) s += Xm(n)[a] * cl[n]; return s; });
+  const gj = (M, v) => { const n = v.length, Q = M.map((r, i) => [...r, v[i]]); for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(Q[k][i]) > Math.abs(Q[p][i])) p = k; [Q[i], Q[p]] = [Q[p], Q[i]]; for (let k = 0; k < n; k++) if (k !== i) { const f = Q[k][i] / Q[i][i]; for (let j = i; j <= n; j++) Q[k][j] -= f * Q[i][j]; } } return Q.map((r, i) => r[n] / r[i]); };
+  assert.ok(Math.abs(gj(A, y)[3] - Cs.onem) < 1e-9, 'CUSA önemi');
+  assert.ok(ip.uyari.some((u) => /QUAL/.test(u)), 'negatif ağırlık uyarısı (QUAL)');
+});
+t('H4 NCA: elle hesaplanan örnek (CE-FDH tavan alanı, d = C / S, darboğaz); CR-FDH d aralıkta; permütasyon p', () => {
+  /* noktalar: (0,0) (1,2) (2,1) (3,3) (4,4); CE-FDH tepe (0,0) (1,2) (3,3) (4,4); kapsam 4×4 = 16; tavan üstü alan: [0,1)×(4−0) + [1,3)×(4−2) + [3,4)×(4−3) = 4 + 4 + 1 = 9 → d = .5625 */
+  const x = [0, 1, 2, 3, 4], y = [0, 2, 1, 3, 4], N = PLSM.ncaHesap(x, y, { perm: 500 });
+  assert.ok(Math.abs(N.d - 9 / 16) < 1e-12); assert.deepEqual(N.tepe, [[0, 0], [1, 2], [3, 3], [4, 4]]); assert.equal(N.dogruluk, 1);
+  assert.deepEqual(N.darbogaz.filter((b) => [0, 50, 75, 100].includes(b.y) || b.y === 70 || b.y === 80).map((b) => [b.y, b.x]), [[0, null], [50, 25], [70, 75], [80, 100], [100, 100]]);
+  const C = PLSM.ncaHesap(x, y, { perm: 0, tur: 'cr' }); assert.ok(C.d > 0 && C.d < 1 && C.p === null); assert.ok(N.p > 0 && N.p <= 1);
+  const rnd = PLSM.mulberry(5), u = Array.from({ length: 200 }, () => rnd()), v = u.map((a) => a * rnd()); assert.ok(PLSM.ncaHesap(u, v, { perm: 300 }).p < 0.01, 'zorunlu koşul verisi');
+});
+t('H5 Cramér-von Mises: W² tanım formülüyle aynı, p nortest eşiklerinde; normal veri reddedilmez, düzgün dağılım reddedilir; tanımlayıcılarda', () => {
+  const rnd = PLSM.mulberry(11), nrm = () => { let a = 0; while (!a) a = rnd(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rnd()); };
+  const z = Array.from({ length: 400 }, nrm), u = Array.from({ length: 400 }, () => rnd()), cz = PLSM.cvm(z), cu = PLSM.cvm(u);
+  const v = z.slice().sort((a, b) => a - b), n = v.length, m = v.reduce((a, b) => a + b, 0) / n, s = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (n - 1)); let W = 1 / (12 * n); v.forEach((a, i) => (W += (PLSM.pnorm((a - m) / s) - (2 * (i + 1) - 1) / (2 * n)) ** 2));
+  assert.ok(Math.abs(cz.W - W) < 1e-12); assert.ok(cz.p > 0.05, 'normal: ' + cz.p); assert.ok(cu.p < 0.01, 'düzgün: ' + cu.p); assert.ok(PLSM.cvm([1, 2, 3]).p === null);
+  assert.ok(crTam.tanim.every((x) => x.cvm && 'p' in x.cvm));
+});
+t('H6 FIMIX-PLS ve PLS-POS: iki segmentli sentetik veriden segment sayısı (BIC, AIC3) ve zıt eğimler geri kazanılır; ölçütler formülle', () => {
+  const rnd = PLSM.mulberry(7), nrm = () => { let a = 0; while (!a) a = rnd(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rnd()); }, N = 400, cols = {}, gs = []; ['x', 'y', 'z'].forEach((p) => [1, 2, 3].forEach((k) => (cols[p + k] = [])));
+  for (let i = 0; i < N; i++) { const g = i < N / 2 ? 0 : 1; gs.push(g); const X = nrm(), Z = nrm(), Y = (g ? -0.3 : 0.8) * X + (g ? 0.6 : 0.1) * Z + nrm() * 0.5; [1, 2, 3].forEach((k) => { cols['x' + k].push(X * 0.85 + nrm() * 0.5); cols['y' + k].push(Y * 0.85 + nrm() * 0.5); cols['z' + k].push(Z * 0.85 + nrm() * 0.5); }); }
+  const v = { ad: Object.keys(cols), cols: Object.values(cols) }, m = { yapilar: [{ ad: 'X', mod: 'A', gostergeler: ['x1', 'x2', 'x3'] }, { ad: 'Z', mod: 'A', gostergeler: ['z1', 'z2', 'z3'] }, { ad: 'Y', mod: 'A', gostergeler: ['y1', 'y2', 'y3'] }], yollar: [['X', 'Y'], ['Z', 'Y']] };
+  const r = PLSM.kestir(m, v, {}), F = PLSM.fimix(r.puan, m, { K: 3, tekrar: 5 }), en = (o) => F.sonuc.reduce((a, b) => (b[o] < a[o] ? b : a)).K; assert.equal(en('BIC'), 2); assert.equal(en('AIC3'), 2);
+  F.sonuc.forEach((s) => { assert.ok(Math.abs(s.BIC - (-2 * s.LL + Math.log(N) * s.np)) < 1e-9 && s.np === s.K - 1 + s.K * 2 + s.K); });
+  const s2 = F.sonuc[1], eg = s2.seg.map((q) => q.yol[0].b).sort((a, b) => a - b); assert.ok(eg[0] < 0 && eg[1] > 0.5, 'zıt eğimler ' + eg); const d = s2.sinif.filter((c, i) => c === gs[i]).length / N; assert.ok(Math.max(d, 1 - d) > 0.65);
+  const Q = PLSM.plsPos(m, v, {}, { K: 2, maxIter: 20, derinlik: 40, tohum: 3 }); assert.ok(Q.amac > Q.amacTek); const e2 = Q.seg.map((q) => q.yol[0].b).sort((a, b) => a - b); assert.ok(e2[0] < 0 && e2[1] > 0.5); const d2 = Q.sinif.filter((c, i) => c === gs[i]).length / N; assert.ok(Math.max(d2, 1 - d2) > 0.65); assert.ok(Q.seg.every((q) => q.n >= 30));
+});
+t('H7 Gauss kopula (terim düzeni, içsel öncülü yakalar), CTA-PLS (tetrad sayısı 2·C(k,4), yansıtıcı veri reddedilmez), GoF formülle', () => {
+  const rnd = PLSM.mulberry(21), nrm = () => { let a = 0; while (!a) a = rnd(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rnd()); }, N = 600, e = [], X = [], Y = [];
+  for (let i = 0; i < N; i++) { const ei = nrm(), x = Math.exp(0.8 * nrm()) + 0.7 * ei; e.push(ei); X.push(x); Y.push(0.5 * x + ei); }
+  const sx = (a) => { const m = a.reduce((p, q) => p + q, 0) / a.length, s = Math.sqrt(a.reduce((p, q) => p + (q - m) ** 2, 0) / (a.length - 1)); return a.map((q) => (q - m) / s); };
+  const K1 = PLSM.kopula([sx(X), sx(Y)], [0], sx(Y), { B: 300 }); assert.equal(K1.length, 1); assert.deepEqual(K1[0].terim.map((q) => q.ad), ['yol', 'kopula']); assert.ok(K1[0].terim[1].p < 0.05, 'içsel öncül: kopula anlamlı');
+  const T = PLSM.ctaHesap(crM, cr, {}, { B: 500 }), Q = T.find((x) => x.yapi === 'QUAL'), P = T.find((x) => x.yapi === 'PERF'); assert.equal(Q.tetrad.length, 2 * 70); assert.equal(P.tetrad.length, 2 * 5); assert.ok(T.every((x) => x.aB === 0.05 / x.tetrad.length));
+  const rk = PLSM.mulberry(3), f = Array.from({ length: 500 }, () => { let a = 0; while (!a) a = rk(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rk()); }), gost = {}; ['a1', 'a2', 'a3', 'a4', 'a5'].forEach((g) => (gost[g] = f.map((q) => 0.8 * q + 0.6 * (rk() - 0.5) * 3.46)));
+  const vR = { ad: [...Object.keys(gost), 'b1', 'b2'], cols: [...Object.values(gost), f.map(() => rk()), f.map(() => rk())] }, mR = { yapilar: [{ ad: 'A', mod: 'A', gostergeler: ['a1', 'a2', 'a3', 'a4', 'a5'] }, { ad: 'B', mod: 'A', gostergeler: ['b1', 'b2'] }], yollar: [['A', 'B']] };
+  assert.ok(PLSM.ctaHesap(mR, vR, {}, { B: 500 })[0].yansitici, 'tek faktörlü veri yansıtıcı');
+  let s = 0, n = 0; crTam.nit.forEach((x, j) => { if (crTam.modlar[j] === 'A' && crTam.blok[j].length > 1) { s += x.ave * crTam.blok[j].length; n += crTam.blok[j].length; } }); const r2 = crTam.r2.filter((v) => v !== null);
+  assert.ok(Math.abs(PLSM.gof(crTam) - Math.sqrt((s / n) * (r2.reduce((a, b) => a + b, 0) / r2.length))) < 1e-12);
+});
+t('H8 PCA: özdeğerler toplamı = değişken sayısı, özvektörler dik; varimaks ortaklığı korur; ayrışan iki faktör geri kazanılır', () => {
+  const ad = ['comp_1', 'comp_2', 'comp_3', 'like_1', 'like_2', 'like_3'], A = PLSM.pcaHesap(cr, ad, { k: 2 }), V = PLSM.pcaHesap(cr, ad, { k: 2, dondur: 'varimaks' });
+  assert.ok(Math.abs(A.ozdeger.reduce((a, b) => a + b, 0) - 6) < 1e-9); const e = PLSM.ozvek([[2, 1, 0], [1, 2, 0], [0, 0, 5]]); assert.ok(Math.abs(e.deger[0] - 5) < 1e-12 && Math.abs(e.deger[1] - 3) < 1e-12 && Math.abs(e.deger[2] - 1) < 1e-12);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const d = e.vek[i].reduce((a, v, k) => a + v * e.vek[j][k], 0); assert.ok(Math.abs(d - (i === j ? 1 : 0)) < 1e-10); }
+  A.ortaklik.forEach((h, i) => assert.ok(Math.abs(h - V.ortaklik[i]) < 1e-9)); assert.equal(V.dondur, 'varimaks');
+  const rk = PLSM.mulberry(8), nr = () => { let a = 0; while (!a) a = rk(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rk()); }, f1 = Array.from({ length: 400 }, nr), f2 = f1.map((q) => 0.3 * q + 0.95 * nr()), sv = { ad: ['p1', 'p2', 'p3', 'q1', 'q2', 'q3'], cols: [f1, f1, f1, f2, f2, f2].map((f) => f.map((q) => q + 0.5 * nr())) };
+  const SV = PLSM.pcaHesap(sv, sv.ad, { dondur: 'varimaks' }); assert.equal(SV.k, 2, 'Kaiser: iki bileşen'); const bas = SV.yuk.map((r) => (Math.abs(r[0]) > Math.abs(r[1]) ? 0 : 1)); assert.ok(bas.slice(0, 3).every((b) => b === bas[0]) && bas.slice(3).every((b) => b === bas[3]) && bas[0] !== bas[3], 'iki faktör ayrışır');
+});
+t('H9 arayüz: Hesapla menüsünde MGA, FIMIX, POS, IPMA, kopula, CTA, PCA; ortak Worker yürütücüsü (perm, fn); kartlar (MGA, MICOM, IPMA haritası, cIPMA, CCA, standartlaştırılmamış, GoF); motor sürümü 4.0; bütün kaynaklar derlenir', () => {
+  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'), mt = read(K + 'pls-motor.js');
+  for (const f of ['pls-app.js', 'pls-cikti.js', 'pls-motor.js', 'pls-model.js', 'pls-tuval.js']) new vm.Script(read(K + f), { filename: f }); /* sözdizimi: kaynak require edilmeyen dosyalar dahil derlenir */
+  ['mgaDiyalog', 'fimixDiyalog', 'posDiyalog', 'ipmaDiyalog', 'kopulaDiyalog', 'ctaCalistir', 'pcaDiyalog'].forEach((f) => assert.match(app, new RegExp(`\\['[^']+', ${f}\\]`), f));
+  assert.match(app, /d\.tur === "perm"/); assert.match(app, /PLSM\[d\.fn\]\.apply/); assert.match(app, /function isler\(/);
+  ["id: 'mga'", "id: 'micom'", "id: 'ipma'", "cIPMA: gereklilik koşulları", "id: 'cca'", "id: 'standartsiz'", 'GoF (Tenenhaus', 'function ipmaSvg', "id: 'fimix'", "id: 'pos'", "id: 'kopula'", "id: 'cta'", "id: 'pca'"].forEach((k) => assert.ok(ck.includes(k), k));
+  assert.match(mt, /SURUM_MOTOR = 'pls-motor 4\.0'/); assert.ok(!/smartpls/i.test(read('analiz/pls/index.html').replace(/SmartPLS kullanıcılarına[^<]*/g, '').match(/<title>[^<]*<\/title>/)[0]));
+});
+
 /* --- F: SmartPLS yakınlığı --- */
 t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur, eksikler bir faza bağlı', () => {
   const k = JSON.parse(read('tests/fixtures/pls-kapsam.json')); let tw = 0, kw = 0, n = 0, tam = 0;
@@ -292,7 +382,7 @@ t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur,
     else assert.ok(o.faz > k.guncel_faz || o.faz === 0, 'faz geçti ama yok: ' + o.ad);
     tw += o.agirlik; kw += o.agirlik * o.durum; n++; tam += o.durum; }
   const yuzde = (100 * kw) / tw, sayi = (100 * tam) / n; console.log(`    SmartPLS yakınlığı (Faz ${k.guncel_faz}): kullanım ağırlıklı %${yuzde.toFixed(1)}, özellik sayısı %${sayi.toFixed(1)} (${n} madde)`);
-  assert.ok(yuzde >= 72);
+  assert.ok(yuzde >= 86);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`); if (kal) process.exit(1);
