@@ -3100,7 +3100,9 @@ const APP = (() => {
     let son_ = null; try { son_ = await idbAl('acadex-sem', 'proje', 'son'); } catch {}
     if (son_ && son_.ir) { S.ir = son_.ir; S.veri = son_.veri || null; if (son_.gor) S.gor = son_.gor; }
     if (stat && stat.vars) { S.veri = { ad: stat.ad || 'Acadex Stat verisi', vars: stat.vars, cols: stat.cols }; const adlar = new Set(stat.vars.map((v) => v.name)); const kopuk = S.ir.dugumler.filter((d) => d.veri && !adlar.has(d.veri)).length; setTimeout(() => toast(`Acadex Stat'tan veri alındı: ${stat.vars.length} değişken, ${stat.cols[0] ? stat.cols[0].length : 0} vaka.${kopuk ? ` ${kopuk} kutu bu veride olmayan sütuna bağlı.` : ''}`, 5000), 300); }
-    solCiz(); S.denetim = SM.denetle(S.ir, S.veri); gorunum('model'); panel(); if (!son_ || !son_.gor) setTimeout(TV.yerlestir, 0); }
+    /* Acadex PLS → CB-SEM: aktarım kaydında model sözdizimi de varsa (kaynak 'pls') diyagram ondan kurulur */
+    let plsModel = false; if (stat && stat.vars && stat.model) { try { const ir = SM.sozdizimiOku(stat.model, stat.vars.map((v) => v.name)); ir.ayar = Object.assign({}, S.ir.ayar || {}, ir.ayar); S.ir = ir; plsModel = true; setTimeout(() => toast(`Acadex PLS modeli CB-SEM olarak kuruldu (ML kestirimi; sonuçlar PLS-SEM'den farklı olabilir).${(stat.uyari || []).length ? ' ' + stat.uyari.map(esc).join(' ') : ''}`, 9000), 900); } catch (e) { setTimeout(() => toast('Acadex PLS modeli aktarılamadı: ' + esc(e.message), 7000), 900); } }
+    solCiz(); S.denetim = SM.denetle(S.ir, S.veri); gorunum('model'); panel(); if (!son_ || !son_.gor || plsModel) setTimeout(TV.yerlestir, 0); }
   return { baslat, islem, sec, cokluTersle, sil, panel, toast, yenidenAdlandir, calistir, gorunum, ornek, sozUygula, veriYukle, bosluk: false, _test: () => S };
 })();
 document.addEventListener('DOMContentLoaded', APP.baslat);

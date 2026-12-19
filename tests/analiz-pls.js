@@ -1,5 +1,5 @@
 /* ==========================================================================
-   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–4 (20.12.2026)
+   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–5 (20.12.2026)
    NEDEN VAR: PLS-SEM sonuçları (yol katsayısı, yük, ağırlık, R²) doğrudan tezlere girer; motor tarayıcıda ve bizim kodumuz.
    Referans: seminr (SmartPLS ile karşılaştırmalı doğrulanmış R paketi) kendi test beklentileri, tests/fixtures/pls-seminr/.
    Python plspm 0.5.7 referans olarak KULLANILMAZ: sonucu girdi ölçeğiyle değişiyor (sabit nokta değil), 19.12.2026'da denendi.
@@ -10,6 +10,7 @@
    E) Faz 2: güvenirlik, HTMT, f², tanımlayıcılar (seminr); SmartPLS 4 yayımlanmış çıktısı (Primer 3. baskı); bootstrap, BCa, etkiler, uyum, Q²
    G) Faz 3: PLSc, üst düzey yapı, PLSpredict LOOCV (seminr); düzenleyici etki, BIC, PLSpredict (SmartPLS 4 Primer); WPLS
    H) Faz 4: MGA (Henseler/parametrik/Welch/permütasyon), MICOM, IPMA, NCA, Cramér-von Mises, FIMIX, POS, kopula, CTA, GoF, PCA (formül + özellik + sentetik geri kazanım)
+   I) Faz 5: regresyon ve lojistik (statsmodels), PROCESS (Acadex SEM modülü ortak, sem-process.json), GSCA (bağımsız sayısal en küçükleme), CB-SEM köprüsü
    F) SmartPLS yakınlığı: tests/fixtures/pls-kapsam.json (ölçülür, her faz sonunda raporlanır)
    Çalıştır: node tests/analiz-pls.js
    Arayüz akışları (sürükle-bırak çoklu seçim, yol çizme, geri al, cihaz kaydı, puanı veriye ekleme, karanlık tema) Playwright ile koşuldu.
@@ -369,9 +370,65 @@ t('H9 arayüz: Hesapla menüsünde MGA, FIMIX, POS, IPMA, kopula, CTA, PCA; orta
   const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'), mt = read(K + 'pls-motor.js');
   for (const f of ['pls-app.js', 'pls-cikti.js', 'pls-motor.js', 'pls-model.js', 'pls-tuval.js']) new vm.Script(read(K + f), { filename: f }); /* sözdizimi: kaynak require edilmeyen dosyalar dahil derlenir */
   ['mgaDiyalog', 'fimixDiyalog', 'posDiyalog', 'ipmaDiyalog', 'kopulaDiyalog', 'ctaCalistir', 'pcaDiyalog'].forEach((f) => assert.match(app, new RegExp(`\\['[^']+', ${f}\\]`), f));
-  assert.match(app, /d\.tur === "perm"/); assert.match(app, /PLSM\[d\.fn\]\.apply/); assert.match(app, /function isler\(/);
+  assert.match(app, /d\.tur === "perm"/); assert.match(app, /M\[d\.fn\]\.apply/); assert.match(app, /function isler\(/);
   ["id: 'mga'", "id: 'micom'", "id: 'ipma'", "cIPMA: gereklilik koşulları", "id: 'cca'", "id: 'standartsiz'", 'GoF (Tenenhaus', 'function ipmaSvg', "id: 'fimix'", "id: 'pos'", "id: 'kopula'", "id: 'cta'", "id: 'pca'"].forEach((k) => assert.ok(ck.includes(k), k));
   assert.match(mt, /SURUM_MOTOR = 'pls-motor 4\.0'/); assert.ok(!/smartpls/i.test(read('analiz/pls/index.html').replace(/SmartPLS kullanıcılarına[^<]*/g, '').match(/<title>[^<]*<\/title>/)[0]));
+});
+
+/* --- I: Faz 5 (regresyon, lojistik, PROCESS, GSCA, CB-SEM köprüsü) ---
+   Referans: statsmodels 0.15 (tests/fixtures/pls-regresyon.json), Acadex SEM'in PROCESS referansı (tests/fixtures/sem-process.json,
+   statsmodels/numpy/scipy), GSCA için bağımsız sayısal en küçükleme (tests/fixtures/pls-gsca.json, scipy BFGS). */
+const PLSE = require(path.join(kok, K, 'pls-ek.js')), RF = JSON.parse(read('tests/fixtures/pls-regresyon.json'));
+const fark = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
+t('I1 doğrusal regresyon = statsmodels OLS (B, S.H., t, p, GA, R², düz. R², F, p, VIF, Durbin-Watson, β) ve HC3 (S.H., Wald F) 1e-9', () => {
+  const R = PLSE.regresyon(cr2, RF.reg.y, RF.reg.xs, {}), H = PLSE.regresyon(cr2, RF.reg.y, RF.reg.xs, { hc3: true }), c = R.katsayi; assert.equal(R.n, RF.reg.n);
+  assert.ok(fark(c.map((x) => x.b), RF.reg.b) < 1e-9 && fark(c.map((x) => x.se), RF.reg.se) < 1e-9 && fark(c.map((x) => x.t), RF.reg.t) < 1e-8 && fark(c.map((x) => x.p), RF.reg.p) < 1e-10);
+  assert.ok(fark(c.map((x) => x.alt), RF.reg.ci.map((x) => x[0])) < 1e-9 && fark(c.map((x) => x.ust), RF.reg.ci.map((x) => x[1])) < 1e-9);
+  assert.ok(Math.abs(R.R2 - RF.reg.R2) < 1e-12 && Math.abs(R.R2d - RF.reg.R2d) < 1e-12 && Math.abs(R.F - RF.reg.F) < 1e-9 && Math.abs(R.pF - RF.reg.pF) < 1e-15);
+  assert.ok(fark(R.vif, RF.reg.vif) < 1e-9 && Math.abs(R.dw - RF.reg.dw) < 1e-12 && fark(c.slice(1).map((x) => x.beta), RF.reg.beta) < 1e-12);
+  assert.ok(fark(H.katsayi.map((x) => x.se), RF.reg.seHC3) < 1e-9 && Math.abs(H.F - RF.reg.FHC3) < 1e-8);
+  const B1 = PLSE.regresyon(cr2, RF.reg.y, RF.reg.xs, { B: 300, tohum: 4 }), B2 = PLSE.regresyon(cr2, RF.reg.y, RF.reg.xs, { B: 300, tohum: 4 }); assert.deepEqual(B1.katsayi.map((x) => x.bootAlt), B2.katsayi.map((x) => x.bootAlt)); assert.ok(B1.katsayi.every((x) => x.bootAlt < x.b && x.b < x.bootUst));
+  assert.throws(() => PLSE.regresyon(cr2, 'cusa', ['cusa']), /bağımsızlar/);
+});
+t('I2 lojistik regresyon = statsmodels Logit (B, S.H., z, p, LL, LL₀, LR χ² ve p, McFadden, AIC, BIC, Exp(B) GA); Nagelkerke/Cox-Snell formülle; ayrışma uyarısı; iki değerli olmayan Y reddedilir', () => {
+  const L = PLSE.lojistik(cr2, RF.loj.y, RF.loj.xs, {}), c = L.katsayi; assert.equal(L.n, RF.loj.n);
+  assert.ok(fark(c.map((x) => x.b), RF.loj.b) < 1e-9 && fark(c.map((x) => x.se), RF.loj.se) < 1e-9 && fark(c.map((x) => x.z), RF.loj.z) < 1e-8 && fark(c.map((x) => x.p), RF.loj.p) < 1e-10);
+  assert.ok(Math.abs(L.LL - RF.loj.LL) < 1e-9 && Math.abs(L.LL0 - RF.loj.LL0) < 1e-8 && Math.abs(L.LR - RF.loj.LR) < 1e-8 && Math.abs(L.pLR - RF.loj.pLR) < 1e-9 /* statsmodels LL₀'ı yinelemeyle kestirir (~1e-9); bizde kapalı biçim */ && Math.abs(L.mcfadden - RF.loj.mcfadden) < 1e-10 && Math.abs(L.aic - RF.loj.aic) < 1e-9 && Math.abs(L.bic - RF.loj.bic) < 1e-9);
+  assert.ok(fark(c.map((x) => x.orAlt), RF.loj.orci.map((x) => x[0])) < 1e-8 && fark(c.map((x) => x.orUst), RF.loj.orci.map((x) => x[1])) < 1e-8);
+  assert.ok(Math.abs(L.coxSnell - (1 - Math.exp((2 * (L.LL0 - L.LL)) / L.n))) < 1e-15 && Math.abs(L.nagelkerke - L.coxSnell / (1 - Math.exp((2 * L.LL0) / L.n))) < 1e-15);
+  const S_ = L.sinif; assert.equal(S_.tp + S_.tn + S_.fp + S_.fn, L.n); assert.equal(L.hl.df, 8); assert.equal(L.hl.gruplar.reduce((a, g) => a + g.n, 0), L.n);
+  assert.ok(PLSE.lojistik({ ad: ['y', 'x'], cols: [[0, 0, 0, 1, 1, 1], [1, 2, 3, 4, 5, 6]] }, 'y', ['x']).ayrisma); assert.throws(() => PLSE.lojistik(cr2, 'cusa', ['comp_1']), /iki değerli/);
+  assert.ok(Math.abs(PLSE.pKi(3.841458820694124, 1) - 0.05) < 1e-12 && Math.abs(PLSE.pZIki(1.959963984540054) - 0.05) < 1e-12 && Math.abs(PLSE.ptIki(2.0, 10) - 0.07338803477074) < 1e-11);
+});
+t('I3 PROCESS: Acadex SEM\'in modülü (sem-process.js) PLS\'te ortak; PLS\'in t/F dağılımlarıyla sem-process.json referansı (9 model) 1e-8 tutar', () => {
+  assert.ok(B.SIRA.includes('../../sem/kaynak/sem-process.js')); const cP = { console, Math, JSON, Float64Array, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp }; vm.createContext(cP);
+  for (const f of ['../../stat/kaynak/io.js', 'pls-ek.js', '../../sem/kaynak/sem-process.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cP, { filename: f });
+  assert.ok(vm.runInContext('typeof SEMM.ptIki === "function" && typeof SEMM.pF === "function"', cP)); cP.CSV = read('tests/fixtures/sem-process.csv');
+  const PV = vm.runInContext(`(() => { const { rows } = IO.parseCSV(CSV, ','); const d = IO.fromMatrix(rows, { delim: ',' }); return { ad: d.vars.map((v) => v.name), cols: d.cols }; })()`, cP), PF = JSON.parse(read('tests/fixtures/sem-process.json')); let en = 0;
+  for (const [k, o] of Object.entries(PF)) { if (k === '_not') continue; cP.V = PV; cP.T = o.tanim; const s = vm.runInContext('PRC.calistir(V, T)', cP), r = o.ref; assert.equal(s.n, r.n);
+    s.denklemler.forEach((d, j) => { const q = r.denklemler[j]; d.sat.forEach((x, i) => { en = Math.max(en, Math.abs(x.p - q.p[i]), Math.abs(x.ll - q.ll[i]), Math.abs(x.se - q.se[i])); }); en = Math.max(en, Math.abs(d.pF - q.pF)); });
+    if (r.hedef) r.hedef.forEach((c, i) => { en = Math.max(en, Math.abs(s.hedef[i].ll - c.ll), Math.abs(s.hedef[i].ul - c.ul)); }); }
+  assert.ok(en < 1e-8, 'en büyük fark ' + en);
+});
+t('I4 GSCA = bağımsız sayısal en küçükleme (scipy BFGS, 6 başlangıç): FIT 1e-9, yol/yük/ağırlık 1e-4; FIT_M/FIT_S/AFIT formülle; bootstrap belirlenimci; etkileşimli model reddedilir', () => {
+  const GF = JSON.parse(read('tests/fixtures/pls-gsca.json')), G = PLSE.gsca(crM, cr, {}); assert.equal(G.N, GF.N); assert.ok(Math.abs(G.FIT - GF.FIT) < 1e-9, G.FIT + ' ' + GF.FIT); assert.ok(G.yakinsadi);
+  G.anahtar.forEach((k) => { const y = crM.yapilar.find((q) => q.ad === k.h), ref = k.tur === 'yol' ? GF.yol[k.k + '>' + k.h] : (k.tur === 'yuk' ? GF.yuk : GF.agirlik)[k.h][y.gostergeler.indexOf(k.k)]; assert.ok(Math.abs(k.deger - ref) < 1e-4, `${k.tur} ${k.k} ${k.h}`); });
+  assert.ok(G.FIT_M > 0 && G.FIT_M < 1 && G.FIT_S > 0 && G.FIT_S < 1 && G.AFIT < G.FIT && G.R2.length === 4);
+  const b1 = PLSE.gsca(mobiM, mobi, { B: 40, tohum: 2 }), b2 = PLSE.gsca(mobiM, mobi, { B: 40, tohum: 2 }); assert.deepEqual(b1.anahtar.map((k) => k.se), b2.anahtar.map((k) => k.se)); assert.ok(b1.anahtar.every((k) => k.alt <= k.ust));
+  assert.throws(() => PLSE.gsca(SC, cr, {}), /etkileşim/);
+});
+t('I5 CB-SEM köprüsü: PLS modeli lavaan biçimine (=~, ~), uyarılarla (biçimlendirici, tek gösterge, etkileşim); Acadex SEM sözdizimini okur ve aktarım kaydındaki modeli kurar', () => {
+  const cb = PLSE.cbSozdizimi(crM); assert.match(cb.metin, /^QUAL =~ qual_1 \+ qual_2/m); assert.match(cb.metin, /^CUSL ~ COMP \+ LIKE \+ CUSA$/m); assert.ok(cb.uyari.some((u) => /QUAL: biçimlendirici/.test(u)) && cb.uyari.some((u) => /CUSA: tek göstergeli/.test(u)));
+  const ce = PLSE.cbSozdizimi(SC); assert.ok(!/×/.test(ce.metin) && ce.uyari.some((u) => /etkileşim/.test(u)));
+  const cs = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Float64Array }; vm.createContext(cs); for (const f of ['sem-motor.js', 'sem-model.js']) vm.runInContext(read('analiz/sem/kaynak/' + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cs);
+  cs.M = cb.metin; cs.A = cr.ad; const n = vm.runInContext('(() => { const ir = SM.sozdizimiOku(M, A); return [ir.dugumler.filter((d) => d.tur === "gizil").length, ir.baglar.filter((b) => b.tur === "yol").length]; })()', cs); assert.equal(n[0], 8); assert.ok(n[1] > 30);
+  const sa = read('analiz/sem/kaynak/sem-app.js'), pa = read(K + 'pls-app.js'); assert.match(sa, /stat && stat\.vars && stat\.model\) \{ try \{ const ir = SM\.sozdizimiOku\(stat\.model/); assert.match(pa, /kaynak: 'pls', model: cb\.metin, uyari: cb\.uyari/); assert.match(pa, /location\.href = '\.\.\/sem\/\?veri=stat'/);
+});
+t('I6 arayüz: Hesapla menüsünde regresyon, lojistik, PROCESS, GSCA; Dosya menüsünde CB-SEM; ek kartlar PLS sonucu olmadan da çizilir; Worker EK_KAYNAK ile PRC/PLSE çalıştırır', () => {
+  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'), html = read('analiz/pls/index.html');
+  ["['Doğrusal regresyon…', () => regDiyalog('regresyon')]", "['Lojistik regresyon…', () => regDiyalog('lojistik')]", "['PROCESS modelleri (Hayes)…', processDiyalog]", "['GSCA…', gscaDiyalog]", "cbsemGonder]"].forEach((k) => assert.ok(app.includes(k), k));
+  assert.match(app, /EK = PC\.ekKartlar\(S\.ekler\); if \(!s && !EK\.length\)/); assert.match(app, /d\.mod === "PRC" \? PRC : d\.mod === "PLSE" \? PLSE : PLSM/); assert.match(app, /PLSM_KAYNAK \+ '\\n' \+ EK_KAYNAK/);
+  ["id: 'regresyon'", "id: 'lojistik'", "id: 'gsca'", 'PRC.kart(E.process)', 'Hosmer-Lemeshow'].forEach((k) => assert.ok(ck.includes(k), k)); assert.match(html, /const EK_KAYNAK = "/);
 });
 
 /* --- F: SmartPLS yakınlığı --- */
@@ -382,7 +439,7 @@ t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur,
     else assert.ok(o.faz > k.guncel_faz || o.faz === 0, 'faz geçti ama yok: ' + o.ad);
     tw += o.agirlik; kw += o.agirlik * o.durum; n++; tam += o.durum; }
   const yuzde = (100 * kw) / tw, sayi = (100 * tam) / n; console.log(`    SmartPLS yakınlığı (Faz ${k.guncel_faz}): kullanım ağırlıklı %${yuzde.toFixed(1)}, özellik sayısı %${sayi.toFixed(1)} (${n} madde)`);
-  assert.ok(yuzde >= 86);
+  assert.ok(yuzde >= 94);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`); if (kal) process.exit(1);

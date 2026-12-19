@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex PLS'in SmartPLS 4 yöntem ve özelliklerine yakınlığı (smartpls.com/documentation/algorithms-and-techniques listesi esas alındı). Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı. Ek Acadex özellikleri (Türkçe rehber, tarayıcıda çalışma, Stat/SEM köprüsü) sayılmaz.",
- "guncel_faz": 4,
+ "guncel_faz": 5,
  "ozellik": [
   {
    "grup": "Kestirim",
@@ -640,35 +640,58 @@
    "ad": "Doğrusal regresyon (+ bootstrap)",
    "agirlik": 2,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-ek.js",
+    "desen": "function regresyon"
+   }
   },
   {
    "grup": "Regresyon",
    "ad": "Lojistik regresyon",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-ek.js",
+    "desen": "function lojistik"
+   },
+   "not": "İkili lojistik; çok kategorili yok"
   },
   {
    "grup": "Regresyon",
    "ad": "PROCESS modelleri",
    "agirlik": 2,
    "faz": 5,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "function processDiyalog"
+   },
+   "not": "Acadex SEM ile ortak modül: Model 1, 4, 6, 7, 8, 14, 15, 58 (SmartPLS 4 PROCESS’in tam model listesi değil; en çok kullanılanlar)"
   },
   {
    "grup": "Kestirim",
    "ad": "GSCA",
    "agirlik": 1,
    "faz": 5,
-   "durum": 0
+   "durum": 0.75,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-ek.js",
+    "desen": "function gsca\\("
+   },
+   "not": "Temel GSCA (ALS); GSCA_M (ölçüm hatalı) yok"
   },
   {
    "grup": "CB-SEM",
    "ad": "CB-SEM (Acadex SEM köprüsü)",
    "agirlik": 2,
    "faz": 5,
-   "durum": 0
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-ek.js",
+    "desen": "function cbSozdizimi"
+   }
   },
   {
    "grup": "Rapor",
