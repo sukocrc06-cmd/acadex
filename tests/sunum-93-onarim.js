@@ -92,7 +92,7 @@ test('S-C02 eksik alan / yanlış zarf / atlanan iş: eksik alanlı öneri yaln�
   r = await kos(TOPLU(UC()), { gemini: (J) => gm(JSON.stringify(iyi(J, true))) }); assert.equal(r.j.durum, 'tamam'); assert.equal(r.j.oneriler.filter((x) => x.oneri).length, 3, 'çıplak dizi');
   r = await kos(TOPLU(UC()), { gemini: (J) => gm(JSON.stringify({ sonuc: iyi(J, true) })), groq: (J) => gq(JSON.stringify({ repairs: iyi(J, true) })) });
   assert.equal(r.j.saglayici, 'groq'); assert.equal(r.j.neden, 'gemini_zarf'); assert.deepEqual(r.say, { gemini: 1, groq: 1, diger: 0 });
-  const m = degis(SRV_K, 'const E = toEsle(R, tmG), oneriler', 'const E = tmG.map((_t: any, i: number) => R[i] ?? null), oneriler');      /* FINAL AF-02: modele giden iş listesi tmG (kanıtsız işler çıkarıldı); mutasyon aynı: iş numarası yerine sıra */
+  const m = degis(SRV_K, 'const E = toEsle(R, tmG);', 'const E = tmG.map((_t: any, i: number) => R[i] ?? null);');      /* FINAL AF-02: modele giden iş listesi tmG (kanıtsız işler çıkarıldı); mutasyon aynı: iş numarası yerine sıra */
   const rm = await kos(TOPLU(UC()), { kaynak: derle(m), gemini: atla });
   assert.notDeepEqual(rm.j.oneriler.map((x) => (x.oneri ? x.oneri.targets[0].element_id : x.hata)), ['e1', 'eksik', 'e3'], 'mutasyon yakalanmadı');
   assert.ok(rm.j.oneriler.filter((x) => x.oneri).length < 2, 'sıra ile eşlemede atlanan iş öteki önerileri de düşürür: ' + JSON.stringify(rm.j.oneriler));

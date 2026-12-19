@@ -40,7 +40,7 @@ type Src = { id: number; title: string; url: string; site: string; date: string;
 /* #85: istemci–sunucu sürüm el sıkışması (engine.surum); istemci ISTEMCI_SURUM ile karşılaştırır, eski sekmeye yenile der */
 const SUNUM_SURUM = 96;
 /* #95-R3 §13 derleme kimliği: sürüm (el sıkışması) aynı kalırken hangi kodun çalıştığını ayırır; yanıtta engine.derleme, kişisel veri yok */
-const SUNUM_DERLEME = "96-rc1";      /* RC-06: istemci ISTEMCI_DERLEME ile birebir */
+const SUNUM_DERLEME = "96-ac23";      /* RC-06: istemci ISTEMCI_DERLEME ile birebir */
 const KINDS = ["list", "two", "time", "stat", "chart", "quote", "table", "diagram"];      /* #85: diagram = gerçek diyagram nesnesi (düğüm + bağ) */
 /* #91 §4: sahte tablo = iki sütun, ilk sütun 1..n sıra numarası, başlığı "#"/"No"/"Sıra"/boş */
 const SAHTE_BAS = /^(#|no\.?|nr\.?|sıra|sira|sıra no|order)$/i;
@@ -4433,12 +4433,12 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
      taşımak ZORUNDA; bilet taşıyan her toplu onarım aynı üretim biletinden, sağlayıcı isteğinden ÖNCE harcar (zaman aşımı da harcanmıştır). Biletsiz otomatik
      istek, kaydı olmayan bilet, süren aynı bilet ya da tükenmiş hak → sağlayıcı çağrısı yok. Kullanıcının elle başlattığı toplu onarım (oto yok, bilet yok)
      kendi sözleşmesindedir (kullanıcı sınırı, ≤2 sağlayıcı). İstemcinin iadesi sunucu sayacını geri açmaz. */
-  const oto = body.oto === 1 || body.oto === true; let bl: EkB | null = null, hak = TO_SAGLAYICI_MAX;
+  const oto = body.oto === 1 || body.oto === true, ek2 = Number(body.ek2) === 1; let bl: EkB | null = null, hak = TO_SAGLAYICI_MAX;      /* AC-2: ek2 = hak yalnız onaylı uygulamada harcanır */
   if (oto || body.bilet) {
     const b = await ekCoz(String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), body.bilet, kimlik, o.simdi());      /* anahtar yalnız bilet HMAC'ine (plan-golge P12) */
     if (!b) return bos("bilet"); if ("red" in b) return bos("bilet", { neden: b.red }); const ea = await ekAl(o, b, kimlik); if (!ea) return bos("bilet", { neden: "kayit" });
     if (!b.db && ekDurum.akis.has(b.id)) return bos("suruyor");
-    hak = Math.min(TO_SAGLAYICI_MAX, ea.kalan, body.butce == null ? EK_HAK : Math.max(0, Math.floor(Number(body.butce) || 0))); if (!hak) return bos("butce", { kalan: 0 }); bl = b; }
+    hak = Math.min(TO_SAGLAYICI_MAX, ea.kalan, body.butce == null ? EK_HAK : Math.max(0, Math.floor(Number(body.butce) || 0))); if (!hak) return bos("butce", { kalan: 0, hakKalan: ea.hak }); bl = b; }
   const simdi = o.simdi(), iz = (toDurum.kullanici.get(kimlik) || []).filter((t) => simdi - t < ID_KULLANICI_MS);
   if (iz.length >= ID_KULLANICI_N) { toDurum.kullanici.set(kimlik, iz); return bos("sinir"); }
   iz.push(simdi); toDurum.kullanici.set(kimlik, iz);
@@ -4452,7 +4452,7 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   let op: EkOp | null = null, hakS = "";      /* MASTER V3 FIX-03: biletli istek = tek işlem, tek hak; denemeler fiziksel sayaçtan (ekCagri), işlem bir kez sonuçlanır */
   const sonuclar: any[] = [];
   try {
-  if (bl && !(op = await ekAyir(o, bl, kimlik))) return bos("butce", { kalan: await ekKalanSon(o, bl, kimlik) });
+  if (bl && !(op = await ekAyir(o, bl, kimlik))) { const hs = await ekHakSon(o, bl, kimlik); return bos("butce", { kalan: hs.kalan, hakKalan: hs.hak, ...(hs.kalan > 0 ? { neden: "onizleme" } : {}) }); }
   try {
   if (!gk) gNeden = "anahtar_yok"; else if (aiGeride(simdi)) gNeden = "geri_cekildi";
   else if (bl && op && !(await ekCagri(o, bl, kimlik, op))) gNeden = "butce";
@@ -4473,14 +4473,18 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
       deneme.push({ saglayici: "groq", durum: r.durum === "tamam" && qNeden ? qNeden : r.durum, ms: r.ms, top: r.tok.top });
     }
   }
-  } finally { if (bl && op) { const ia = !R && sonuclar.every(ekIslenmedi); await ekSonuc(o, bl, kimlik, op, ia); hakS = ia ? "iade" : "harcandi"; } }      /* okunamayan yanıt (json/zarf) = model işledi → harcandı */
+  } finally { if (bl && op && !(ek2 && R)) { const ia = !R && sonuclar.every(ekIslenmedi), mS = await ekSonuc(o, bl, kimlik, op, ia, false, ek2); hakS = mS || (ia ? "iade" : "harcandi"); } }      /* eski kural: okunamayan yanıt (json/zarf) = model işledi → harcandı. AC-2 (ek2): okunan yanıt aşağıda öneri sayısıyla sonuçlanır; okunamayan = hak harcanmaz */
   } finally { if (bl) await ekKilitBirak(o, bl, kimlik); }
-  const kalanEk = bl ? { kalan: await ekKalanSon(o, bl, kimlik), hak: hakS } : {};
+  const kalanSon = async () => { if (!bl) return {}; const hs = await ekHakSon(o, bl, kimlik); return { kalan: hs.kalan, hakKalan: hs.hak, hak: hakS, ...(hakS === "tutuldu" && op ? { onay: { id: bl.id, op: (op as EkOp).id } } : {}) }; };      /* AC-2: tutulan işlem → onay kimliği yanıtta (öneri uygulanınca istemci onaylar) */
   const neden = saglayici === "gemini" ? "" : "gemini_" + gNeden + (saglayici === "groq" ? "" : "+groq_" + qNeden);
   if (!R) { const D = [gNeden, qNeden];
-    return bos(D.includes("kota") ? "kota" : D.includes("zaman") && !D.some((x) => x === "sunucu" || x === "json" || x === "zarf") ? "zaman" : D.some((x) => x === "json" || x === "zarf") && !D.some((x) => x === "sunucu" || x === "ag") ? "yanit" : "hata", { deneme, neden, ...kalanEk }); }
-  const E = toEsle(R, tmG), oneriler = tm.map((t, i) => { if (kRed.has(i)) return { i, hata: "kanit_yok" }; const gi = gIx.indexOf(i); if (E[gi] == null) return { i, hata: "eksik" }; const v = onDogrula(t, JSON.stringify(E[gi])); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; });
+    return bos(D.includes("kota") ? "kota" : D.includes("zaman") && !D.some((x) => x === "sunucu" || x === "json" || x === "zarf") ? "zaman" : D.some((x) => x === "json" || x === "zarf") && !D.some((x) => x === "sunucu" || x === "ag") ? "yanit" : "hata", { deneme, neden, ...(await kalanSon()) }); }
+  let oneriler: any[];
+  try { const E = toEsle(R, tmG); oneriler = tm.map((t, i) => { if (kRed.has(i)) return { i, hata: "kanit_yok" }; const gi = gIx.indexOf(i); if (E[gi] == null) return { i, hata: "eksik" }; const v = onDogrula(t, JSON.stringify(E[gi])); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; }); }
+  catch (e) { if (bl && op && ek2) await ekSonuc(o, bl, kimlik, op, true, false, true); throw e; }      /* tutma açık kalmasın */
   const kabul = oneriler.filter((x: any) => x.oneri).length, eksik = oneriler.filter((x: any) => x.hata === "eksik").length;
+  if (bl && op && ek2) { const mS = await ekSonuc(o, bl, kimlik, op, false, kabul > 0, true); hakS = mS || "iade"; }      /* AC-2: yalnız kabul edilen öneri varsa TUTMA; hak uygulanınca harcanır */
+  const kalanEk = await kalanSon();
   return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}, kalanEk), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}), ...(bl && bl.db ? { depo: 1 } : {}) } };
 }
 
@@ -4499,7 +4503,7 @@ const taDurum = { kullanici: new Map<string, number[]>() };
    "ornek"). İmza değiştirmeyi önler, örnek bağı yeniden kullanımı: aynı bilet hiçbir yerde ikiden fazla deneme açamaz. Bedel: istek başka örneğe düşerse ek
    asetat üretilmez (eksik taslak kalır). Örnekler arası ortak sayaç paylaşılan depo (tablo + atomik RPC) ister; sahip kararı. */
 const EK_HAK = 2, EK_MS = 3 * 3600_000, EK_ORNEK = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-const ekDurum = { harcanan: new Map<string, { n: number; exp: number; f?: number; ops?: Map<string, string> }>(), akis: new Set<string>() };
+const ekDurum = { harcanan: new Map<string, { n: number; exp: number; f?: number; ops?: Map<string, string>; tut?: Map<string, number> }>(), akis: new Set<string>() };      /* AC-2: n = ONAYLI uygulama sayısı (hak harcanan); açık tutmalar ops r/p + tut */
 /* #95-R4 B02-A (Codex final denetimi): bilet yalnız kullanıcıya ve örneğe bağlıydı; aynı hesap aynı örnekte normal bir üretimin biletini başka konu,
    başka plan başlığı ve istemcinin uydurduğu parçayla kullanabiliyordu (durum tamam, kaynak [9]). Bilet artık onu veren ÜRETİMİN örnek içi kaydına
    bağlıdır: kayıt (bilet kimliğiyle) üretimin düşen plan öğelerini (kimlik, başlık, amaç) ve sunucunun kendi döndürdüğü kaynak parçalarını (kanonik
@@ -4534,15 +4538,15 @@ async function ekBilet(gizli: string, uid: string, simdi = Date.now(), kayit?: {
   const p = JSON.stringify({ v: 1, uid, id, exp, n: EK_HAK, o: db ? "db" : EK_ORNEK });
   return { p, sig: hex(await crypto.subtle.sign("HMAC", await ekAnahtar(gizli), new TextEncoder().encode(p))) };
 }
-async function ekCoz(gizli: string, b: any, uid: string, simdi: number) {
+async function ekCoz(gizli: string, b: any, uid: string, simdi: number, suresiz = false) {
   if (!gizli || !b || typeof b.p !== "string" || typeof b.sig !== "string" || !/^[0-9a-f]{64}$/.test(b.sig) || b.p.length > 400) return null;
   const sig = new Uint8Array(b.sig.match(/../g)!.map((h: string) => parseInt(h, 16)));
   if (!(await crypto.subtle.verify("HMAC", await ekAnahtar(gizli), sig, new TextEncoder().encode(b.p)))) return null;
   let x: any = null; try { x = JSON.parse(b.p); } catch { return null; }
-  if (!x || x.v !== 1 || x.uid !== uid || typeof x.id !== "string" || !/^[0-9a-f]{16}$/.test(x.id) || !(Number(x.exp) > simdi)) return null;
+  if (!x || x.v !== 1 || x.uid !== uid || typeof x.id !== "string" || !/^[0-9a-f]{16}$/.test(x.id) || !(suresiz || Number(x.exp) > simdi)) return null;      /* AC-2: onay/vazgeç yalnız imza + kullanıcıya bakar (süre dolsa da bekleyen onay gidebilir) */
   if (x.o !== EK_ORNEK && x.o !== "db") return { red: "ornek" as const };      /* başka örneğin ya da yeniden başlatmadan önceki örneğin BELLEK bileti: sayacı burada değil */
   const db = x.o === "db";      /* MASTER V3 F4: kayıt ve sayaç paylaşılan depoda; depodaki kaydın imzası bu anahtarla (dışa aktarılamaz CryptoKey) sınanır */
-  return { id: x.id, exp: Number(x.exp), n: Math.min(EK_HAK, Math.max(0, Math.floor(Number(x.n) || 0))), db, ...(db ? { anah: await ekAnahtar(gizli) } : {}) };
+  return { id: x.id, exp: Number(x.exp), kx: Number(x.x) > 0 ? Number(x.x) : Number(x.exp), n: Math.min(EK_HAK, Math.max(0, Math.floor(Number(x.n) || 0))), db, ...(db ? { anah: await ekAnahtar(gizli) } : {}) };
 }
 const ekKalan = (b: { id: string; exp: number; n: number }, simdi: number) => { for (const [k, v] of ekDurum.harcanan) if (v.exp <= simdi) ekDurum.harcanan.delete(k);
   const v = ekDurum.harcanan.get(b.id); return Math.max(0, Math.min(b.n - (v?.n || 0), EK_FIZIKSEL - (v?.f || 0))); };
@@ -4573,21 +4577,24 @@ const ekDepoCoz = (j: any, exp: number) => { if (!j || typeof j !== "object" || 
   for (const x of j.parca.slice(0, 60)) if (Array.isArray(x) && typeof x[0] === "string" && /^[0-9a-f]{64}$/.test(x[0]) && typeof x[3] === "string") pm.set(x[0], { kid: Number(x[1]), baslik: String(x[2] || "").slice(0, 140), metin: x[3],
     ...(Array.isArray(x[4]) && x[4].length ? { ek: x[4].slice(0, 8).filter((e: any) => Array.isArray(e) && Number.isFinite(Number(e[0]))).map((e: any) => ({ kid: Number(e[0]), baslik: String(e[1] || "").slice(0, 140) })) } : {}) });
   return { exp, rev: Number(j.rev) || 1, dusen: j.dusen as { id: string | null; baslik: string; amac: string | null }[], uret: (Array.isArray(j.uret) ? j.uret : []) as { id: string; baslik: string; amac: string | null }[], istek: j.istek && typeof j.istek === "object" ? { konu: String(j.istek.konu || "").slice(0, 250), talimat: String(j.istek.talimat || "").slice(0, 1000) } : null, parca: pm }; };
-type EkB = { id: string; exp: number; n: number; db?: boolean; anah?: CryptoKey };
+type EkB = { id: string; exp: number; n: number; db?: boolean; anah?: CryptoKey; kx?: number };      /* kx: kayıt imzasının bağlı olduğu İLK bitiş (AC-3: bilet yenilense de kayıt imzası değişmez) */
 async function ekAl(o: IdOrtam, b: EkB, uid: string) {
-  if (!b.db) { const kay = ekKayit.get(b.id); return kay ? { kay, kalan: ekKalan(b, o.simdi()) } : null; }
+  if (!b.db) { const kay = ekKayit.get(b.id); if (!kay) return null; const v = ekDurum.harcanan.get(b.id); return { kay, kalan: ekKalan(b, o.simdi()), hak: Math.max(0, b.n - (v ? v.n : 0)), defter: true, fiz: v && v.f || 0 }; }
   const j = await ekRpc(o.depo, "sunum_ek_al", { p_id: b.id }), k = j && j.kayit;
   if (!b.anah || !k || typeof k.j !== "string" || typeof k.s !== "string" || !/^[0-9a-f]{64}$/.test(k.s) || k.j.length > 65000) return null;
   const sig = new Uint8Array(k.s.match(/../g)!.map((h: string) => parseInt(h, 16)));
-  if (!(await crypto.subtle.verify("HMAC", b.anah, sig, new TextEncoder().encode(ekKayitIz(b.id, uid, b.exp, k.j))))) return null;      /* uydurma/değiştirilmiş kayıt */
+  if (!(await crypto.subtle.verify("HMAC", b.anah, sig, new TextEncoder().encode(ekKayitIz(b.id, uid, b.kx || b.exp, k.j))))) return null;      /* uydurma/değiştirilmiş kayıt */
   let kj: any = null; try { kj = JSON.parse(k.j); } catch { return null; } const kay = ekDepoCoz(kj, b.exp);
   const fz = Math.max(0, Math.floor(Number(j.fiziksel) || 0));      /* MASTER V3 FIX-03: eski satırda alan yok → 0 (hak tavanı yine bağlar) */
-  return kay ? { kay, kalan: Math.max(0, Math.min(b.n - Math.max(0, Math.floor(Number(j.harcanan) || 0)), (Number(j.tavan) >= EK_FIZIKSEL ? EK_FIZIKSEL : 4) - fz)) } : null;      /* REBUILD 02: göçsüz depo tavanı 4 */
+  const hr = Math.max(0, Math.floor(Number(j.harcanan) || 0));      /* AC-2: göç 20261220 varsa harcanan = yalnız ONAYLI uygulamalar (j.defter); yoksa eski kural (teslimde harcanır) */
+  return kay ? { kay, kalan: Math.max(0, Math.min(b.n - hr, (Number(j.tavan) >= EK_FIZIKSEL ? EK_FIZIKSEL : 4) - fz)), hak: Math.max(0, b.n - hr), defter: Number(j.defter) >= 1, fiz: fz } : null;      /* REBUILD 02: göçsüz depo tavanı 4 */
 }
 const ekKilitAl = async (o: IdOrtam, b: EkB, uid: string) => { if (!b.db) { if (ekDurum.akis.has(b.id)) return false; ekDurum.akis.add(b.id); return true; }
   return (await ekRpc(o.depo, "sunum_ek_kilit", { p_id: b.id, p_ms: EK_KILIT_MS })) === true; };
 const ekKilitBirak = async (o: IdOrtam, b: EkB, uid: string) => { if (!b.db) { ekDurum.akis.delete(b.id); return; } await ekRpc(o.depo, "sunum_ek_birak", { p_id: b.id }); };
 const ekKalanSon = async (o: IdOrtam, b: EkB, uid: string) => { if (!b.db) return ekKalan(b, o.simdi()); const r = await ekAl(o, b, uid); return r ? r.kalan : 0; };
+/* AC-2: öğrenci HAKKI (n − onaylı uygulama) ayrı, kalan = hak ile fiziksel pay arasındaki küçük olan (öneri üretebilme) */
+const ekHakSon = async (o: IdOrtam, b: EkB, uid: string) => { const r = await ekAl(o, b, uid); return r ? { kalan: r.kalan, hak: r.hak } : { kalan: 0, hak: 0 }; };
 /* MASTER V3 FIX-03 (15.12, canlı Faz 4: tek asetat Gemini 503 + Groq 503 = iki hak gitti, sonuç yok): öğrenci HAKKI ile FİZİKSEL sağlayıcı ÇAĞRISI ayrıdır.
    Bir öğrenci işlemi (tek asetat / yeniden oluşturma / otomatik toplu onarım isteği) BAŞTA tek hak AYIRIR (sunucunun ürettiği işlem kimliği, istemciye verilmez);
    o işlemin bütün denemeleri (Gemini, Groq yedeği) aynı kimliğe bağlıdır ve her biri istekten ÖNCE fiziksel sayacı artırır (ekCagri; iade EDİLMEZ, tavan EK_FIZIKSEL).
@@ -4602,9 +4609,11 @@ const EK_FIZIKSEL = 8;      /* REBUILD 02: işlem başına en çok TA2_OP_FIZ (4
 const EK_IADE_KOD = new Set([400, 401, 403, 404, 413, 429, 500, 503]);
 const ekIslenmedi = (r: { durum?: string; kod?: number | null } | null | undefined) => !!r && ((r.durum === "model" && r.kod == null) || EK_IADE_KOD.has(Number(r.kod)));
 type EkOp = { id: string; f: number; eski?: number };
+const EK_TUT_MS = 3600_000;      /* AC-2: açık tutmanın ömrü (göçteki 3600000 ile aynı) */
+const ekTutma = (v: { ops?: Map<string, string>; tut?: Map<string, number> }, simdi: number) => { let n = 0; if (v.ops) for (const [k, st] of v.ops) if ((st === "r" || st === "p") && ((v.tut && v.tut.get(k)) || 0) > simdi - EK_TUT_MS) n++; return n; };
 const ekAyir = async (o: IdOrtam, b: EkB, uid: string): Promise<EkOp | null> => { const op: EkOp = { id: crypto.randomUUID().replace(/-/g, "").slice(0, 16), f: 0 };
-  if (!b.db) { ekKalan(b, o.simdi()); const v = ekDurum.harcanan.get(b.id) || { n: 0, exp: b.exp, f: 0, ops: new Map<string, string>() }; if (!v.ops) v.ops = new Map(); if (v.f == null) v.f = v.n;
-    if (v.n >= b.n || v.f >= EK_FIZIKSEL || v.ops.size >= 16) return null; v.n++; v.ops.set(op.id, "r");      /* 16: depodaki işlem sınırıyla aynı */ ekDurum.harcanan.set(b.id, v); return op; }
+  if (!b.db) { ekKalan(b, o.simdi()); const v = ekDurum.harcanan.get(b.id) || { n: 0, exp: b.exp, f: 0, ops: new Map<string, string>(), tut: new Map<string, number>() }; if (!v.ops) v.ops = new Map(); if (!v.tut) v.tut = new Map(); if (v.f == null) v.f = 0;
+    if (v.n + ekTutma(v, o.simdi()) >= b.n || v.f >= EK_FIZIKSEL || v.ops.size >= 16) return null; v.ops.set(op.id, "r"); v.tut.set(op.id, o.simdi());      /* 16: depodaki işlem sınırıyla aynı. AC-2: ayırma hak HARCAMAZ, yalnız TUTAR (harcanan + açık tutma < n) */ ekDurum.harcanan.set(b.id, v); return op; }
   const a = await ekRpcR(o.depo, "sunum_ek_ayir", { p_id: b.id, p_max: EK_HAK, p_op: op.id });
   if (a.eksik) { const e = await ekRpc(o.depo, "sunum_ek_harca", { p_id: b.id, p_max: EK_HAK }); if (!(typeof e === "number" && e >= 1)) return null; op.eski = 1; return op; }      /* eski göç: ilk deneme sayıldı */
   return typeof a.data === "number" && a.data >= 1 ? op : null; };      /* depo hak vermezse sağlayıcı çağrılmaz */
@@ -4612,9 +4621,53 @@ const ekCagri = async (o: IdOrtam, b: EkB, uid: string, op: EkOp): Promise<boole
   if (op.eski) { if (op.f++ === 0) return true; const e = await ekRpc(o.depo, "sunum_ek_harca", { p_id: b.id, p_max: EK_HAK }); return typeof e === "number" && e >= 1; }
   if (!b.db) { const v = ekDurum.harcanan.get(b.id); if (!v || !v.ops || v.ops.get(op.id) !== "r" || (v.f || 0) >= EK_FIZIKSEL) return false; v.f = (v.f || 0) + 1; op.f++; return true; }
   const n = await ekRpc(o.depo, "sunum_ek_cagri", { p_id: b.id, p_op: op.id }); if (typeof n === "number" && n >= 1) { op.f++; return true; } return false; };
-const ekSonuc = async (o: IdOrtam, b: EkB, uid: string, op: EkOp | null, iade: boolean): Promise<boolean> => { if (!op || op.eski) return false;
-  if (!b.db) { const v = ekDurum.harcanan.get(b.id); if (!v || !v.ops || v.ops.get(op.id) !== "r") return false; v.ops.set(op.id, iade ? "i" : "c"); if (iade) v.n = Math.max(0, v.n - 1); return true; }
-  return (await ekRpc(o.depo, "sunum_ek_sonuc", { p_id: b.id, p_op: op.id, p_iade: !!iade })) === true; };
+/* AC-2 SONUÇ: ek2 (yeni istemci) + kullanılabilir öneri → TUTMA ('p'; hak HARCANMAZ, uygulanınca ekOnayla ile 'c'); ek2 + öneri yok → 'v' (hak harcanmaz); eski istemci
+   (ek2 yok) ya da göç 20261220 yok → eski kural (iade ? 'v' : hemen 'c', yani teslimde harcanır). Fiziksel sayaç hiçbir yolda iade edilmez. Dönen: "tutuldu" | "harcandi" | "iade" | "" (işlem bulunamadı) */
+const ekSonuc = async (o: IdOrtam, b: EkB, uid: string, op: EkOp | null, iade: boolean, oneri = false, ek2 = false): Promise<string> => { if (!op || op.eski) return "";
+  if (!b.db) { const v = ekDurum.harcanan.get(b.id); if (!v || !v.ops || v.ops.get(op.id) !== "r") return "";
+    if (ek2) { v.ops.set(op.id, oneri ? "p" : "v"); if (oneri) { if (!v.tut) v.tut = new Map(); v.tut.set(op.id, o.simdi()); } return oneri ? "tutuldu" : "iade"; }
+    if (iade) { v.ops.set(op.id, "v"); return "iade"; } v.ops.set(op.id, "c"); v.n++; return "harcandi"; }
+  if (ek2) { const r = await ekRpcR(o.depo, "sunum_ek_bitir", { p_id: b.id, p_op: op.id, p_sonuc: oneri ? "p" : "v" }); if (!r.eksik) return r.data === true ? (oneri ? "tutuldu" : "iade") : ""; }
+  return (await ekRpc(o.depo, "sunum_ek_sonuc", { p_id: b.id, p_op: op.id, p_iade: !!iade })) === true ? (iade ? "iade" : "harcandi") : ""; };
+/* AC-2 ONAY / VAZGEÇ: öneri istemcide GERÇEKTEN uygulanınca onayla ('p' → 'c', hak harcanır, idempotent), uygulanmayınca vazgec ('p' → 'v'). İstemci yalnız bu iki
+   geçişi isteyebilir; harcanmış ('c') hak geri alınamaz, sayaç yazılamaz. Yetki: oturum kimliği + satır sahibi + işlem kimliği (sunucunun ürettiği, yalnız yanıtla gelir). */
+const ekOnay = async (o: IdOrtam, b: EkB, op: string, kip: "onayla" | "vazgec"): Promise<{ durum: string; hak?: number; fiz?: number }> => {
+  if (!/^[0-9a-f]{16}$/.test(op)) return { durum: "gecersiz" };
+  if (!b.db) { const v = ekDurum.harcanan.get(b.id), st = v && v.ops && v.ops.get(op); if (!v || !st) return { durum: "bilinmiyor" }; const hak = () => Math.max(0, b.n - v.n);
+    if (kip === "onayla") { if (st === "c") return { durum: "zaten", hak: hak(), fiz: v.f || 0 };
+      if (st === "p" && ((v.tut && v.tut.get(op)) || 0) > o.simdi() - EK_TUT_MS && v.n < b.n) { v.ops!.set(op, "c"); v.n++; return { durum: "tamam", hak: hak(), fiz: v.f || 0 }; } return { durum: "gecersiz", hak: hak(), fiz: v.f || 0 }; }
+    if (st === "p") { v.ops!.set(op, "v"); return { durum: "tamam", hak: hak(), fiz: v.f || 0 }; } return { durum: st === "c" ? "harcandi" : st === "v" ? "zaten" : "gecersiz", hak: hak(), fiz: v.f || 0 }; }
+  const r = await ekRpcR(o.depo, kip === "onayla" ? "sunum_ek_onayla" : "sunum_ek_vazgec", { p_id: b.id, p_op: op });
+  if (r.eksik) return { durum: "depo_yok" }; if (r.data === undefined) return { durum: "hata" }; if (r.data == null) return { durum: "bilinmiyor" };
+  return { durum: String(r.data.durum || "gecersiz"), hak: Math.max(0, b.n - Math.max(0, Math.floor(Number(r.data.harcanan) || 0))), fiz: Math.max(0, Math.floor(Number(r.data.fiziksel) || 0)) }; };
+/* AC-3 KALICI DÜZENLEME YETKİSİ: bilet (HMAC, EK_MS) kısa ömürlü zarf kalır; HAK sunuma bağlı kalıcı DEFTERDE (sunum_ek_bilet, göç 20261220). Kayıtlı sunum yeniden açılınca
+   istemci ek_yenile ister: sunucu sahipliği (presentations.user_id = auth.uid()) ve bağlı defteri RPC'de doğrular, AYNI kimlikle yeni bilet imzalar (kx: kayıt imzası ilk
+   bitişe bağlı kalır). Yenileme yeni hak ÜRETMEZ (n her zaman EK_HAK, sayaç satırda). Defteri olmayan (eski) sunum → "kayit_yok" (hak verilmez, geçmiş uydurulmaz).
+   ek_bagla: ilk kayıttan sonra bilet satırı ↔ sunum (yalnız gerçek sahip). ek_onayla / ek_vazgec: AC-2 geçişleri. Hiçbiri sağlayıcı çağırmaz; kullanıcı başına 120 / 10 dk. */
+const EK_HAFIF_N = 120, EK_HAFIF_MS = 600_000, ekHafif = new Map<string, number[]>();
+const ekHafifSinir = (uid: string, simdi: number) => { const iz = (ekHafif.get(uid) || []).filter((t) => simdi - t < EK_HAFIF_MS); if (iz.length >= EK_HAFIF_N) { ekHafif.set(uid, iz); return true; } iz.push(simdi); ekHafif.set(uid, iz); return false; };
+async function ekYenileBilet(ekG: string, uid: string, id: string, kx: number, exp: number) {
+  const p = JSON.stringify({ v: 1, uid, id, exp, n: EK_HAK, o: "db", x: kx });
+  return { p, sig: hex(await crypto.subtle.sign("HMAC", await ekAnahtar(ekG), new TextEncoder().encode(p))) }; }
+async function ekDefterIsle(eylem: string, body: any, kimlik: string, o: IdOrtam): Promise<any> {
+  const rid = o.rid(), ekG = String(o.env("SUPABASE_SERVICE_ROLE_KEY") || ""), UU = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, bos = (durum: string, ek: any = {}) => ({ v: 1, durum, rid, ...ek });
+  if (!body || typeof body !== "object") return bos("gecersiz"); if (ekHafifSinir(kimlik, o.simdi())) return bos("sinir"); if (!ekG) return bos("anahtar_yok");
+  const say = (r: { hak?: number; fiz?: number }) => { const hak = Math.max(0, Math.floor(Number(r.hak) || 0)), fz = Math.max(0, Math.floor(Number(r.fiz) || 0)); return { hak, kalan: Math.max(0, Math.min(hak, EK_FIZIKSEL - fz)), fiziksel: fz }; };
+  if (eylem === "ek_yenile") { const sunum = String(body.sunum || ""); if (!UU.test(sunum)) return bos("gecersiz"); if (!o.depo) return bos("depo_yok");
+    const exp = o.simdi() + EK_MS, r = await ekRpcR(o.depo, "sunum_ek_yenile", { p_sunum: sunum.toLowerCase(), p_exp: exp });
+    if (r.eksik) return bos("depo_yok"); if (r.data === undefined) return bos("hata");
+    const j = r.data; if (!j || typeof j.id !== "string" || !/^[0-9a-f]{16}$/.test(j.id) || !(Number(j.kayit_exp) > 0)) return bos("kayit_yok");
+    return bos("tamam", { bilet: await ekYenileBilet(ekG, kimlik, j.id, Number(j.kayit_exp), exp), id: j.id, ...say({ hak: EK_HAK - Math.max(0, Math.floor(Number(j.harcanan) || 0)), fiz: j.fiziksel }), rezerv: Math.max(0, Math.floor(Number(j.rezerv) || 0)), surum: typeof j.surum === "string" ? j.surum.slice(0, 64) : null }); }
+  if (eylem === "ek_bagla") { const sunum = String(body.sunum || ""); if (!UU.test(sunum)) return bos("gecersiz"); if (!o.depo) return bos("depo_yok");
+    const b = await ekCoz(ekG, body.bilet, kimlik, o.simdi(), true); if (!b) return bos("bilet"); if ("red" in b) return bos("bilet", { neden: b.red }); if (!b.db) return bos("bellek");
+    const r = await ekRpcR(o.depo, "sunum_ek_bagla", { p_id: b.id, p_sunum: sunum.toLowerCase() }); if (r.eksik) return bos("depo_yok"); if (r.data === undefined) return bos("hata");
+    const d = String(r.data); return bos(/^(tamam|gecersiz|sahip_degil|bilet_yok|baska_sunum|sunum_dolu)$/.test(d) ? d : "hata"); }
+  if (eylem === "ek_onayla" || eylem === "ek_vazgec") { const op = String(body.op || ""); let b: EkB | null = null;
+    if (body.bilet) { const c = await ekCoz(ekG, body.bilet, kimlik, o.simdi(), true); if (!c || "red" in c) return bos("bilet"); b = c as EkB; }
+    else if (/^[0-9a-f]{16}$/.test(String(body.id || ""))) b = { id: String(body.id), exp: 0, n: EK_HAK, db: true };      /* defter kimliği yetki DEĞİL: RPC satır sahibini (auth.uid) ve işlem kimliğini sınar */
+    else return bos("gecersiz");
+    const r = await ekOnay(o, b, op, eylem === "ek_onayla" ? "onayla" : "vazgec"); return bos(r.durum, r.hak != null ? say(r) : {}); }
+  return bos("gecersiz"); }
 /* ACADIA ÇÖZÜM MOTORU P0-2: öğrencinin kendi girdileri (senaryo, varsayım, istek, mevcut not) KAYNAK DEĞİLDİR ve kaynak eksikliği sayılmaz. Modele ayrı blokta ("user_inputs") verilir:
    aynen korunur, [n] almaz, gerçek dünya iddiası sayılmaz; sayıları taSayilar ile ayrı kümede (B.girdi.sayilar) denetlenir. Gerçek dünya iddiası yine pasaj + [n] ister. */
 const TA_GIRDI = " user_inputs holds the STUDENT'S OWN scenario (request, given numbers/assumptions, table rows, speaker note). They are not sources. Keep every given number and assumption exactly as given and keep every correct statement of current; a bullet that only restates, combines or computes from user_inputs needs no [n] (at most 3 such bullets) and must not be presented as a finding of the sources. Any claim about the real world still needs a passage and [n].";
@@ -4692,7 +4745,7 @@ const ta2GenelSec = (B: any): string => { const Y: any[] = Array.isArray(B.yuva)
 /* kurum/kaynak kısaltması ("according to IRENA", "(IRENA, 2025)", "TÜİK verilerine göre") atfa taşınabilir: yeni metin başlığında o kısaltma geçen kaynağa atıf yapıyorsa kayıp değildir */
 const ta2KisAtif = (eski: string, a: string): boolean => { const q = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(?:according\\s+to|reported\\s+by|published\\s+by|per|by|from)\\s+(?:the\\s+)?${q}(?![\\p{L}\\d])|\\(\\s*${q}\\s*[,;)]|(?<![\\p{L}\\d])${q}(?:['’]\\p{L}*)?\\s+(?:göre|verilerine|raporuna|tahminine|verisine)`, "iu").test(eski); };
-const TA2_MAX_YUVA = 10, TA2_YUVA = 320, TA2_KAPSAM = 0.85, TA2_HAKEM_MS = 25000;
+const TA2_MAX_YUVA = 10, TA2_YUVA = 640, TA2_KAPSAM = 0.85, TA2_HAKEM_MS = 25000;
 const TA2_DUR = new Set("with that this from have been were which their there also into than they when what will would could should about between these those such more most some each other only olan olarak için gibi daha kadar ancak veya ayrıca üzere göre bile hem ile bir çok".split(" ").map((w) => w.toLocaleLowerCase("tr").slice(0, 6)));
 const ta2Kok = (t: string): string[] => keysOf(String(t || "").replace(/\[[\d\s,–-]+\]/g, " ")).filter((k) => !TA2_DUR.has(k) && !/^\d+$/.test(k));
 const ta2Cumle = (t: string): string[] => String(t || "").split(/(?<=[.!?])\s+(?=\S)/).map((x) => x.trim()).filter((x) => x.length >= 12);
@@ -4703,6 +4756,8 @@ const ta2Duz = (l: string): string => String(l || "").replace(/\s*\[[\d\s,–-]+
 const ta2Kel = (t: string): string[] => ta2Duz(t).toLocaleLowerCase("tr").match(/[\p{L}\p{N}]+/gu) || [];
 const ta2Kucuk = (a: string, b: string): boolean => { const A = ta2Kel(a), Bk = ta2Kel(b), M = new Map<string, number>(); A.forEach((w) => M.set(w, (M.get(w) || 0) + 1)); let ort = 0;
   Bk.forEach((w) => { const n = M.get(w) || 0; if (n > 0) { M.set(w, n - 1); ort++; } }); const fark = A.length + Bk.length - 2 * ort; return fark <= 1 || (fark <= 2 && fark / Math.max(A.length, Bk.length, 1) < 0.2); };
+const ta2CumleSay = (t: string): number => (ta2Duz(t).match(/[.!?…]+(?=\s+\p{Lu}|\s*$)/gu) || []).length;
+const ta2YapiDegisti = (a: string, b: string): boolean => { if (ta2CumleSay(a) !== ta2CumleSay(b)) return true; const A = ta2Kel(a), Bk = ta2Kel(b); if (A.length !== Bk.length) return false; let f = 0; for (let n = 0; n < A.length; n++) if (A[n] !== Bk[n]) f++; return f >= 3 && [...A].sort().join() === [...Bk].sort().join(); };
 const ta2Es = (a: string, b: string): boolean => ta2Duz(a).toLocaleLowerCase("tr").replace(/[\s.,;:!?"'“”’()–—-]+/g, "") === ta2Duz(b).toLocaleLowerCase("tr").replace(/[\s.,;:!?"'“”’()–—-]+/g, "");
 /* sıra etiketi ("Step 2:", "Adım 3 –", "1)") sayı iddiası değildir (gerçek model denemesi: üç adım da "sayı kaynakta yok" diye düşüyordu) */
 const ta2Sayi = (t: string): string[] => taSayilar(String(t || "").replace(/^\s*(?:(?:step|adım|adim|aşama|asama|phase|stage|part|bölüm|bolum|madde|item)\s+)?\d{1,2}\s*[:.)–—-]\s+/iu, " ").replace(/(?<![\p{L}])(?:step|adım|adim|aşama|asama|phase|stage)\s+\d{1,2}\s*[:.)–—-]\s+/giu, " "));      /* REBUILD 01 (r1p): yuvanın ortasındaki "Adım 2 –" de sıra etiketidir */
@@ -4789,6 +4844,9 @@ const ta2Bag = (eski: string, yeni: string, hesapta?: string[]): boolean => { co
 const ta2Kis = (t: string): string[] => ta2Duz(t).match(/(?<![\p{L}\d])\p{Lu}[\p{Lu}\d]{1,7}(?![\p{L}\d])/gu) || [];
 /* yeniden yazım eski metinde olmayan neden/kesinlik/yön işareti ekliyorsa yeni bir iddiadır (kapsam, nedensellik, yön); kanıtsız kabul edilmez */
 const ta2Isaret = (duz: string, eD: string): boolean => [TA2_NEDEN, TA2_KESIN, TA2_YON].some((re) => onSay(re, duz) > onSay(re, eD));
+/* V2: yön sözcüğü SAYISI artışı ("grows with" → "grows as … increases") tek başına yeni iddia değildir; yön tersine dönmesi ta2Yon/kutup denetiminde ve hakemde. Neden/kesinlik eklenmesi kesin kalır. */
+const ta2IsaretKati = (duz: string, eD: string): boolean => [TA2_KESIN].some((re) => onSay(re, duz) > onSay(re, eD));
+const ta2NedenArtti = (duz: string, eD: string): boolean => onSay(TA2_NEDEN, duz) > onSay(TA2_NEDEN, eD);      /* V2: "so" → "Therefore" gibi eşdeğer bağlaçlar sözlükle ayırt edilemez: neden işareti artışı hakeme şüphe olarak gider */
 /* çekimserlik/nicelik işaretleri: olasılık (may, can, might, likely, -ebilir/-abilir, muhtemelen) ve nicelik (some, many, most, bazı, çoğu, genellikle); sayıları düşerse cümle kesinleşir/genelleşir */
 const TA2_CEKIMSER = /(?<![\p{L}])\p{L}*(?:ebil|abil)\p{L}*|(?<![\p{L}])(?:muhtemelen|muhtemel|olası|genellikle|çoğunlukla|çoğu|bazı|bazen|yaklaşık|görece)(?![\p{L}])|(?<![\p{L}])(?:may|might|can|could|often|generally|typically|tends?|likely|possibly|probably|potentially|appears?|seems?|suggests?|some|many|most|several)(?![\p{L}])/giu;
 const ta2Cekimser = (t: string): number => (ta2Duz(t).match(TA2_CEKIMSER) || []).length;
@@ -4897,7 +4955,7 @@ const ta2Yazim = (metinler: string[], B: any): number => { const V = new Set<str
   for (const t of metinler) for (const w of (String(t || "").toLocaleLowerCase("tr").match(TA2_HARF) || [])) { if (V.has(w) || gor.has(w)) continue; const r = M.get(ta2Kat(w)); if (r && r.every((x) => ta2Isr(x) > ta2Isr(w))) { n++; gor.add(w); } }
   return n; };
 /* v2 doğrulama. B.yuva varsa yeniden yazım (slots/add), yoksa yeni asetat (bullets). hakem: bekleyenleri karara bağlar (null dönerse çalışmadı). */
-async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<string, { k: string; kids: number[]; r?: string }> | null>): Promise<{ ok: true; slide: any; iz?: any[] } | { ok: false; neden: string; red?: any[]; iz?: any[] }> {
+async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<string, { k: string; kids: number[]; r?: string }> | null>, anlam?: Ta2AnlamFn): Promise<{ ok: true; slide: any; iz?: any[] } | { ok: false; neden: string; red?: any[]; iz?: any[] }> {
   if (!j || typeof j !== "object" || Array.isArray(j)) return { ok: false, neden: "zarf" };
   if (j.ok === false) return { ok: false, neden: "kanit_yok" };
   if (ta2Yazim([...(Array.isArray(j.slots) ? j.slots : []), ...(Array.isArray(j.add) ? j.add : []), ...(Array.isArray(j.bullets) ? j.bullets : [])].map((x: any) => typeof x === "string" ? x : x && x.text).concat(typeof j.notes === "string" ? [j.notes] : []), B) >= 2) return { ok: false, neden: "yazim" };
@@ -4912,9 +4970,9 @@ async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<s
       const dy = !!B.defter && ta2DUygunY(y);      /* AC-1 defter: kart/madde yuvası kesin korunan beş sınıfla denetlenir; model "keep" ya da metin vermek zorundadır */
       if (dy && (s.keep === true || s.durum === "zaten_sade")) { zaten.push(i); continue; }
       if (typeof s.text !== "string" || (ta2Es(s.text, y.metin) && ta2Atif(s.text).join() === ta2Atif(y.metin).join())) { if (dy && typeof s.text === "string") zaten.push(i); continue; }      /* aynı metin = değişiklik yok */
-      if (dy && ta2DZaten(y)) { zaten.push(i); continue; }      /* AC-1 (dev pilot d4/d6): kısa/hafif kartta (≤14 sözcük ya da kısa cümleli, uzun sözcüksüz) sözcük takası ya da tek sözcük silmek ("kişisel verilerin"→"veri") sadeleştirme değil, nüans/kapsam kaymasıdır: kart hiç değişmez, "zaten sade" (hak harcanmaz) */
+      if (dy && !B.anlam && ta2DZaten(y)) { zaten.push(i); continue; }      /* AC-1 (dev pilot d4/d6): kısa/hafif kartta (≤14 sözcük ya da kısa cümleli, uzun sözcüksüz) sözcük takası ya da tek sözcük silmek ("kişisel verilerin"→"veri") sadeleştirme değil, nüans/kapsam kaymasıdır: kart hiç değişmez, "zaten sade" (hak harcanmaz) */
       const dk = dy ? ta2DefterDeger(s.text, y.metin, B, i) : ta2Deger(s.text, y.metin, B, sayac, i);
-      if (dy && dk.karar !== "red" && !ta2DKazanc(y.metin, dk.metin)) { dk.karar = "red"; dk.neden = "defter_kazanc"; }      /* AC-1 (dev pilot r3): görünür kısalma yoksa kart değişmez; hedefli düzeltme "belirgin kısalt" ister */
+      if (dy && !B.anlam && dk.karar !== "red" && !ta2DKazanc(y.metin, dk.metin)) { dk.karar = "red"; dk.neden = "defter_kazanc"; }      /* AC-1 (dev pilot r3): görünür kısalma yoksa kart değişmez; hedefli düzeltme "belirgin kısalt" ister */
       K.push(dk); }
     if (B.defter) for (const y of ta2Uygun(B)) { if (K.some((k) => k.i === y.i) || sil.includes(y.i) || redL.some((r) => r.i === y.i)) continue;
       if (zaten.includes(y.i) && ta2DZaten(y)) continue;      /* "zaten sade" yalnız kısa/hafif kartta kabul */
@@ -4924,6 +4982,7 @@ async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<s
     const L = Array.isArray(j.bullets) ? j.bullets.filter((x: any) => typeof x === "string" && x.trim()) : []; if (j.ok !== true || L.length < 2 || L.length > 6) return { ok: false, neden: "bicim" };
     L.forEach((t: string, n: number) => K.push(ta2Deger(t, null, B, sayac, n)));
   }
+  let anSt: any = null; if (yeniden && B.anlam && anlam) anSt = await ta2AnlamUygula(K, B, anlam, zaten, B.ekGeri instanceof Map ? B.ekGeri : new Map());      /* V2: çift yönlü anlam hakemi + kurtarma adayları (kart başına en iyi aday) */
   const bek = K.filter((k) => k.karar === "bekle");
   if (bek.length) { const hk = await hakem(bek); bek.forEach((k, n) => { const v = hk ? hk[String(n)] : null, kids = v ? ta2Sec(v.kids.filter((x) => B.N.has(x)), k.at || []) : [];
     const y0 = k.i >= 0 && Array.isArray(B.yuva) ? (B.yuva as any[]).find((z) => z.i === k.i) : null, eA = y0 ? ta2Atif(y0.metin).filter((x) => B.N.has(x)) : [];
@@ -4932,7 +4991,7 @@ async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<s
     else if (v && v.k === "supported" && kids.length) { k.karar = "hakem"; k.kaynak = kids; k.metin = ta2Yaz(k.metin, kids); k.cik = (k.at || []).filter((n) => !v.kids.includes(n)).length; } else { k.karar = "red"; k.neden = !hk ? "destek_olculemedi" : v!.k === "contradicted" ? "celiski" : v!.k === "partially_supported" ? "destek_kismi" : "destek"; if (v && v.r) (k as any).hr = v.r; } }); }
   for (const k of K) if (k.karar !== "red" && k.i >= 0 && Array.isArray(B.yuva)) { const y = (B.yuva as any[]).find((z) => z.i === k.i); if (y && ta2Es(k.metin, y.metin) && ta2Atif(k.metin).join() === ta2Atif(y.metin).join()) { k.karar = "red"; k.neden = "ayni"; } }      /* sonuç özgünle aynıysa iyileştirme değildir */
   const NY = yeniden ? ta2Niyet(String(B.istek || "")) : [];      /* REBUILD 02: öğrencinin isteğine TERS değişiklik kabul edilmez (hak harcatmaz) */
-  if (NY.length) for (const k of K) if (k.karar !== "red") { const y = k.i >= 0 ? (B.yuva as any[]).find((z) => z.i === k.i) : null; if (y && y.bos) continue; const t = ta2Ters(NY, k.i >= 0 ? (y ? y.metin : null) : null, k.metin); if (t) { k.karar = "red"; k.neden = "niyet"; (k as any).nt = t; } }
+  if (NY.length) for (const k of K) if (k.karar !== "red") { const y = k.i >= 0 ? (B.yuva as any[]).find((z) => z.i === k.i) : null; if (y && y.bos) continue; const t = ta2Ters(NY, k.i >= 0 ? (y ? y.metin : null) : null, k.metin, !!B.anlam); if (t) { k.karar = "red"; k.neden = "niyet"; (k as any).nt = t; } }
   if (yeniden && Array.isArray(B.yuva)) {      /* sıra etiketi mirası: kabul edilen yuvalar etiketlendiyse reddedilen yuva yalnız etiketini alır (metni özgün kalır); dizi 1..n kesintisiz olmalı */
     const yv = (k: Ta2K) => (B.yuva as any[]).find((z) => z.i === k.i), sira = (t: string) => { const m = String(t || "").match(TA2_SIRA); return m ? { e: m[1], n: +m[2] } : null; };
     const aday = K.filter((k) => k.i >= 0 && yv(k) && !yv(k).kilit && !yv(k).bos && sira(k.metin) && !sira(String(yv(k).metin || ""))).sort((a, b) => a.i - b.i);
@@ -4941,8 +5000,8 @@ async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<s
       if (y.max && m.length > y.max) return; k.metin = m; k.kaynak = eskiAt; k.karar = "koru"; k.etiket = 1; });
   }
   K.filter((k) => k.karar === "red").forEach((k) => redL.push({ i: k.i, neden: k.neden || "destek" }));
-  const iz = K.filter((k) => k.karar === "red").map((k) => ({ i: k.i, neden: k.neden || "destek", metin: k.metin, ...((k as any).hr ? { hr: (k as any).hr } : {}), ...((k as any).nt ? { nt: (k as any).nt } : {}) }));      /* REBUILD 02: yalnız sunucu içi (hedefli düzeltme); yanıta girmez */
-  const iyi = K.filter((k) => k.karar !== "red"), kul = [...new Set(iyi.flatMap((k) => k.kaynak))], cik = (k: Ta2K) => ({ i: k.i, metin: k.metin, kaynak: k.kaynak, karar: k.karar, ...(k.agir ? { agir: 1 } : {}) });
+  const iz = K.filter((k) => k.karar === "red").map((k) => ({ i: k.i, neden: k.neden || "destek", metin: k.metin, ...((k as any).hr ? { hr: (k as any).hr } : {}), ...((k as any).nt ? { nt: (k as any).nt } : {}), ...((k as any).ky ? { ky: (k as any).ky } : {}), ...((k as any).ga ? { ga: (k as any).ga } : {}) }));      /* REBUILD 02: yalnız sunucu içi (hedefli düzeltme); yanıta girmez */
+  const iyi = K.filter((k) => k.karar !== "red"), kul = [...new Set(iyi.flatMap((k) => k.kaynak))], cik = (k: Ta2K) => ({ i: k.i, metin: k.metin, kaynak: k.kaynak, karar: k.karar, ...((k as any).ad ? { ad: (k as any).ad } : {}), ...((k as any).ky && (k as any).ky.length ? { ky: (k as any).ky } : {}), ...(k.agir ? { agir: 1 } : {}) });
   const hamNot = typeof j.notes === "string" ? j.notes.replace(ID_KONTROL, " ").replace(/\s+/g, " ").trim().slice(0, 900) : "", gS: string[] = B.girdi ? B.girdi.sayilar : [];
   const notKotu = !hamNot ? "" : ta2Atif(hamNot).some((n) => !B.N.has(n)) ? "atif" : taSayilar(hamNot).some((s) => !B.kayN.includes(s) && !gS.includes(s) && !(B.yuvaN || []).includes(s) && !(B.baglamN || []).includes(s)) ? "sayi" : yeniden ? ta2NotDayanak(hamNot, B) : "";      /* REBUILD 01: kilitli tablo/grafik/gösterge değerleri asetatta görünür; not onları anlatabilir */
   const not = notKotu ? "" : hamNot, ilk = ((redL.find((x) => x.neden !== "ayni") || redL[0]) || { neden: "" }).neden || "destek",      /* REBUILD 01: anlamlı ret nedeni "aynı" yuvaların ardında kalmaz */ atifCik = iyi.reduce((n, k) => n + (k.cik || 0), 0);      /* modelin desteklemeyen kaynağa yaptığı atıf sayısı (yazılmadı; öğrenciye söylenir) */
@@ -4951,14 +5010,14 @@ async function ta2Dogrula(j: any, B: any, hakem: (L: Ta2K[]) => Promise<Record<s
     const notYalniz = !!not && !!B.notMod && !ta2Es(not, String(B.notEski || ""));
     if (!iyi.length && !sil.length && !notYalniz) return { ok: false, neden: B.defter && zaten.length && !redL.some((x) => x.neden !== "ayni") ? "zaten_uygun" : redL.length ? ilk : notKotu ? "not_" + notKotu : "degisiklik_yok", red: redL, iz };
     /* REBUILD 01: görünür değişiklik yalnız bir-iki sözcükse (yeni yuva, ek madde, silinen yineleme ya da istenen not yoksa) öneri hak harcatmaz */
-    const anlamli = notYalniz || sil.length > 0 || iyi.some((k) => { if (k.i < 0) return true; if (k.etiket) return false; const y = Array.isArray(B.yuva) ? (B.yuva as any[]).find((z) => z.i === k.i) : null; return !y || !!y.bos || !ta2Kucuk(String(y.metin || ""), k.metin); });
+    const anlamli = notYalniz || sil.length > 0 || iyi.some((k) => { if (k.i < 0) return true; if (k.etiket) return false; const y = Array.isArray(B.yuva) ? (B.yuva as any[]).find((z) => z.i === k.i) : null; return !y || !!y.bos || !ta2Kucuk(String(y.metin || ""), k.metin) || (!!B.anlam && ta2YapiDegisti(String(y.metin || ""), k.metin)); });      /* V2: cümle bölme/birleştirme ya da sözcük sırası değişimi görünür bir değişikliktir (sözcük çoklu kümesi onu görmez); netlik kararı hakemde */
     if (!anlamli) return { ok: false, neden: redL.some((x) => x.neden !== "ayni") ? ilk : "iyilesme_yok", red: redL, iz };
     /* REBUILD 02: niyet ölçüsü (önizlemede öğrenciye; başarı göstergesi değil, ölçü): uygulanmış hâlin bütün yuvaları, önce/sonra; kapsam = değişen uygun yuva / uygun yuva */
     const yeniM = new Map(iyi.filter((k) => k.i >= 0).map((k) => [k.i, k.metin])), U = ta2Uygun(B);
     const once = ta2Olc((B.yuva as any[]).map((y) => y.metin).join("\n")), sonra = ta2Olc([...(B.yuva as any[]).filter((y) => !sil.includes(y.i)).map((y) => yeniM.has(y.i) ? yeniM.get(y.i) : y.metin), ...iyi.filter((k) => k.i < 0).map((k) => k.metin)].join("\n"));
     return { ok: true, iz, slide: { s: 2, id: B.plan.id, baslik: B.plan.baslik, yuva: iyi.filter((k) => k.i >= 0).map(cik), ek: iyi.filter((k) => k.i < 0).map(cik), sil, not, ...(notKotu ? { not_red: notKotu } : {}), redler: redL, kaynak: kul, atif_cik: atifCik,
-      ...(B.defter ? { zaten, kartlar: ta2Uygun(B).map((y) => { const k = K.find((q) => q.i === y.i); return { i: y.i, durum: sil.includes(y.i) ? "silindi" : k ? (k.karar === "red" ? "red" : "degisti") : "zaten", ...(k && k.karar === "red" ? { neden: k.neden } : {}) }; }) } : {}),
-      niyet: { t: NY, once: { k: once.k, c: once.c }, sonra: { k: sonra.k, c: sonra.c }, kapsam: [U.filter((y) => yeniM.has(y.i)).length, U.length] } } };
+      ...(B.defter ? { zaten, kartlar: ta2Uygun(B).map((y) => { const k = K.find((q) => q.i === y.i); return { i: y.i, durum: sil.includes(y.i) ? "silindi" : k ? (k.karar === "red" ? "red" : "degisti") : "zaten", ...(k && k.karar === "red" ? { neden: k.neden } : {}), ...(!k && anSt && anSt.azI.includes(y.i) ? { neden: "degisiklik_az" } : {}) }; }) } : {}),
+      ...(anSt ? { an: anSt } : {}), niyet: { t: NY, once: { k: once.k, c: once.c }, sonra: { k: sonra.k, c: sonra.c }, kapsam: [U.filter((y) => yeniM.has(y.i)).length, U.length] } } };
   }
   if (iyi.length < 2 || !kul.length) return { ok: false, neden: iyi.length < 2 ? ilk : "atifsiz", red: redL };      /* yalnız öğrenci verisini yineleyen asetat yazılmaz */
   return { ok: true, slide: { s: 2, id: B.plan.id, baslik: B.plan.baslik, maddeler: iyi.map((k) => k.metin), karar: iyi.map((k) => k.karar), not, ...(notKotu ? { not_red: notKotu } : {}), redler: redL, kaynak: kul, atif_cik: atifCik } };
@@ -5020,7 +5079,7 @@ const ta2Olc = (t: string) => { const d = ta2Duz(String(t || "")), W = d.match(/
   return { k: W.length, c: C ? Math.round((W.length / C) * 10) / 10 : 0, u: W.length ? W.filter((w) => w.replace(/[^\p{L}]/gu, "").length >= 12).length / W.length : 0 }; };
 const ta2Agir = (o: { c: number; u: number }) => o.c * (1 + 2 * o.u);
 /* yuva düzeyinde niyete TERS değişiklik ("" = ters değil). Hesap isteğinde yeni eşitlik taşıyan yuva ve ek madde serbesttir (adım eklemek uzatır). */
-const ta2Ters = (NY: string[], eski: string | null, yeni: string): string => {
+const ta2Ters = (NY: string[], eski: string | null, yeni: string, v2 = false): string => {
   if (!NY.length || NY.includes("bastan")) return ""; const kis = NY.includes("kisa") || NY.includes("okunur"), sad = NY.includes("sade"), det = NY.includes("detay"), hs = NY.includes("hesap");
   if (eski == null || !String(eski).trim()) return (kis || sad) && !det && !hs ? "ek" : "";
   if (hs) return "";      /* hesap adımı istendi: adım etiketi, işlem ve ara sonuç metni uzatır (S31: "Hesap adımlarını daha anlaşılır göster"); uzunluk ölçüsü uygulanmaz */
@@ -5028,6 +5087,8 @@ const ta2Ters = (NY: string[], eski: string | null, yeni: string): string => {
   if (det && !kis && !sad) return b.k <= a.k ? "detay" : "";
   if (kis && !det) return b.k >= a.k ? "kisa" : "";
   /* sadeleştir: belirgin uzama (≥ %15 ve ≥ 2 sözcük) ya da uzarken/uzun sözcük eklerken ≥ %10 ağırlaşma (K2: "olarak tanımlanmaktadır", "yaygınlaşmasına") */
+  /* AC-1 KART V2: sadeleştirme kısalmak değildir (cümle bölmek ya da edilgeni açmak birkaç sözcük ekleyebilir); uzunluk ölçüsü yardımcı göstergedir, KARAR değil: yalnız belirgin şişirme (≥ %60) reddedilir, netliği ve anlamı hakem söyler */
+  if (sad && !det && v2) return b.k > a.k * 1.6 && b.k - a.k >= 4 ? "sade" : "";
   if (sad && !det) { const uz = (o: { k: number; u: number }) => Math.round(o.u * o.k); return (b.k > a.k * 1.15 && b.k - a.k >= 2) || (ta2Agir(b) > ta2Agir(a) * 1.1 && (b.k > a.k || uz(b) > uz(a))) ? "sade" : ""; }
   if (NY.includes("akademik") && !kis && !sad) return b.k < a.k * 0.6 ? "akademik" : "";
   return ""; };
@@ -5070,7 +5131,7 @@ const ta2DIliski = (eski: string, yeni: string): boolean => {
 const ta2DBaslik = (t: string): boolean => { const W = String(t || "").replace(/\[[\d\s,–-]+\]/g, " ").split(/\s+/).filter((w) => /\p{L}/u.test(w)); return W.length >= 3 && W.filter((w) => /^[^\p{L}]*\p{Lu}/u.test(w)).length / W.length >= 0.75; };
 /* AC-1: üretimden kalan düz "\u03bcM" kaçışı gerçek karakterle ("μM") aynı birimdir; karşılaştırma önce kaçışı çözer (dev pilot d2: sayı/birim reddi) */
 const ta2UKac = (t: string): string => String(t || "").replace(/\\u([0-9a-fA-F]{4})/g, (_m, h) => String.fromCharCode(parseInt(h, 16)));
-const ta2Defter = (eski0: string, yeni0: string, B: any): { ok: boolean; neden?: string; agir?: boolean } => {
+const ta2Defter = (eski0: string, yeni0: string, B: any, yumusak = false): { ok: boolean; neden?: string; agir?: boolean; kal?: number; dusuk?: boolean; sus?: string[] } => {
   const eski = ta2UKac(eski0), yeni = ta2UKac(yeni0), eD = ta2Duz(eski), yD = ta2Duz(yeni), no = (neden: string) => ({ ok: false, neden });
   /* (1) sayı + birim: çoklu küme; yalnız "1-4" aralığının ucu aralıkla yeniden yazıldıysa (ta2Aralik) eksik sayılmaz */
   const cE = ta2DCift(eski), kalY = ta2DCift(yeni), eks: string[] = []; for (const c of cE) { const k = kalY.indexOf(c); if (k >= 0) kalY.splice(k, 1); else eks.push(c); }
@@ -5088,14 +5149,14 @@ const ta2Defter = (eski0: string, yeni0: string, B: any): { ok: boolean; neden?:
   if (!ta2Bag(eD, yD) || !ta2DIliski(eski, yeni)) return no("defter_iliski");
   const yo = ta2Yon(eD), yn = ta2Yon(yD); if (onSay(ON_OLUMSUZ, eD) !== onSay(ON_OLUMSUZ, yD) || onKutup(eD, yD) || (yo && yn && yo !== yn)) return no("defter_kutup");      /* artış ↔ azalış yönü de kutuptur */
   if (B96.anlamKoru(yD, eD)) return no("defter_anlam");
-  if (ta2Isaret(yD, eD) || ta2Cekimser(yD) < ta2Cekimser(eD)) return no("defter_isaret");      /* olasılık/nicelik çekimserliği (may, can, often, some, -ebilir, bazı) düşerse iddia güçlenir: dev pilot d1 "yaratabilir ve güçlendirebilir" → "güçlendirir" */
+  if ((yumusak ? ta2IsaretKati(yD, eD) : ta2Isaret(yD, eD)) || ta2Cekimser(yD) < ta2Cekimser(eD)) return no("defter_isaret");      /* olasılık/nicelik çekimserliği (may, can, often, some, -ebilir, bazı) düşerse iddia güçlenir: dev pilot d1 "yaratabilir ve güçlendirebilir" → "güçlendirir" */
   const eK = ta2Kok(eD), yK = ta2Kok(yD), yeniK = yK.filter((k) => !eK.includes(k)); if (yeniK.length > Math.max(3, Math.ceil(yK.length * 0.5)) || (!ta2DBaslik(eD) && ta2Ad(yD).some((a) => !ta2Ad(eD).includes(a)))) return no("defter_yeni");
   /* içerik korunumu: özgün içerik sözcüklerinden yeni metinde BULUNMAYANLAR, yeni metnin özgünde olmayan sözcükleriyle (eşanlamlı değişimi: produce→give) karşılanabildiği kadar kayıp sayılmaz */
   const eW = ta2DKel(eD), eksik = eW.filter((w) => !ta2DVar(yW, w)).length, yenis = yW.filter((w) => !ta2DVar(eW, w)).length, kal = eW.length ? 1 - Math.max(0, eksik - yenis) / eW.length : 1;
   /* AC-1 dev pilotu (d1, gerçek model): sade yazım istenen kart "stres yönetimi", "sosyal karşılaştırma döngüsü" gibi iddiaları SİLEREK kısaltıldı (eşanlamlı değişimi sayılmadan korunum 0,58–0,69) ve eski doğrulayıcı hepsini kabul etti.
      Sadeleştirme iddia silmez: ≥6 içerik sözcüklü kartta korunum <0,65 ise RED, <0,75 ise uygulanabilir ama "ağır kayıp" (önizlemede varsayılan işaretsiz; öğrenci bilerek seçer). */
-  if (eW.length >= 6 && kal < TA2_D_RET) return no("defter_icerik");
-  return { ok: true, agir: eW.length >= 6 && kal < TA2_D_AGIR, kal }; };
+  if (eW.length >= 6 && kal < TA2_D_RET && !yumusak) return no("defter_icerik");      /* V2: yumuşak kipte (anlam hakemi var) korunum ORANI ret değildir, hakeme gider */
+  return { ok: true, agir: eW.length >= 6 && kal < TA2_D_AGIR, kal, ...(yumusak && eW.length >= 6 && kal < TA2_D_RET ? { dusuk: true } : {}), ...(yumusak && ta2NedenArtti(yD, eD) ? { sus: ["cause_marker_added"] } : {}) }; };
 /* defter modunda uygun yuva: kilitsiz, dolu, metin rolü (kart/madde/metin/adım/düğüm); etiket/hücre/veri yuvaları ta2Deger'de kalır */
 const TA2_D_RET = 0.65, TA2_D_AGIR = 0.75;      /* içerik korunumu (eşanlamlı değişimi sayılmaz): altı = red, altı = ağır kayıp (önizlemede işaretsiz). Küçük dev kümesinden (d1 üç zararlı 0,58–0,69; kabul edilebilir ≥0,75) kalibre: sezgisel, kanıt değil */
 /* AC-1: sadeleştirme gerçekten GÖRÜNÜR mü? (≥ %10 daha az sözcük ya da ortalama cümle uzunluğu ≥ %25 kısalmış = uzun cümle bölünmüş; atıf işaretleri sayılmaz). "amacıyla→için", "idealize edilmiş→ideal" gibi eş uzunlukta takaslar kartı sadeleştirmez, nüans kaydırabilir. */
@@ -5103,13 +5164,13 @@ const ta2DKazanc = (eski: string, yeni: string): boolean => { const t = (x: stri
 const ta2DUygunY = (y: any): boolean => !!y && !y.kilit && !y.bos && TA2_METIN_ROL.includes(y.rol || "");
 const ta2DefterDeger = (ham: unknown, eski: string, B: any, i: number): Ta2K => {
   const l = typeof ham === "string" ? ham.replace(ID_KONTROL, " ").replace(/\s+/g, " ").trim() : "", red = (neden: string): Ta2K => ({ i, metin: l, kaynak: [], karar: "red", neden });
-  if (!l) return red("bicim"); if (l.length > 260) return red("uzun"); const yR = B.yuvaR ? B.yuvaR.get(i) : null; if (yR && yR.max && ta2Duz(l).length > yR.max) return red("uzun");
+  const yR = B.yuvaR ? B.yuvaR.get(i) : null; if (!l) return red("bicim"); if (l.length > Math.max(260, (B.anlam && yR && yR.max) || 0)) return red("uzun"); if (yR && yR.max && ta2Duz(l).length > yR.max) return red("uzun");
   if (!ta2Kok(ta2Duz(l)).length) return red("bicim");
-  const d = ta2Defter(eski, l, B); if (!d.ok) return red(d.neden || "defter_yeni");
-  return { i, metin: l, kaynak: ta2Atif(l).filter((n) => B.N.has(n)), karar: "koru", ...(d.agir ? { agir: 1 } : {}) }; };
+  const d = ta2Defter(eski, l, B, !!B.anlam); if (!d.ok) return red(d.neden || "defter_yeni");
+  return { i, metin: l, kaynak: ta2Atif(l).filter((n) => B.N.has(n)), karar: "koru", ...(d.agir && !B.anlam ? { agir: 1 } : {}), ...(d.sus ? { sus: d.sus } : {}) }; };
 /* "zaten sade" iddiası yalnız kısa/hafif kart için kabul edilir (uzun kartı tembelce geçemez) */
 const ta2DZaten = (y: any): boolean => { const o = ta2Olc(y.metin); return o.k <= 14 || (o.c <= 15 && o.u < 0.1); };
-const TA2_SISTEM_SADE = (dil: string) => "You SIMPLIFY the wording of the text cards of ONE slide. Input JSON: {slide:{id,title}, student_request, slots:[{i,text,role,max,locked}], lang}. " +
+const TA2_SISTEM_SADE_V1 = (dil: string) => "You SIMPLIFY the wording of the text cards of ONE slide. Input JSON: {slide:{id,title}, student_request, slots:[{i,text,role,max,locked}], lang}. " +
   "Rewrite every unlocked slot the way student_request asks (simpler words and shorter sentences, or shorter text). Locked slots are context only: never return them. " +
   "Make the change VISIBLE to a student: use short everyday words, split a sentence longer than about 18 words into two short ones, and cut filler words so a slot longer than 15 words ends up clearly shorter (aim for about 20-30% fewer words) while every idea stays. A tiny wording swap is not a simplification. " +
   "HARD RULES, checked by software; a slot that breaks one is thrown away: " +
@@ -5121,6 +5182,152 @@ const TA2_SISTEM_SADE = (dil: string) => "You SIMPLIFY the wording of the text c
   "(6) Each slot stays under its own heading: do not merge slots or move content between them. Never exceed a slot's max characters. " +
   "(7) Keep every hedge: never turn a possibility into a certainty (may/can/might/often/some/many, Turkish -ebilir/-abilir, bazı, genellikle stay). Keep EVERY idea, qualifier and listed item of the slot: simplify by plainer words and shorter sentences, NOT by deleting clauses. Do not drop a cause, an effect, a group name or a modifier (such as always, minority, social comparison): remove only filler and repetition. " +
   "For EVERY unlocked slot return exactly one of {\"i\":N,\"text\":\"the simpler text\"} or {\"i\":N,\"keep\":true} (only when the slot is already as simple as it can be); never leave an unlocked slot out. " +
+  "Return ONLY JSON {\"ok\":true,\"slots\":[...]}. Language: " + (dil === "en" ? "English" : "Turkish, with correct Turkish spelling (ç, ğ, ı, İ, ö, ş, ü)") + ".";
+/* ===================== AC-1 KART V2 (anlam hakemi · hizalama · kurtarma) =====================
+   Kök neden (AC-1 kabulü, 11 gerçek çift): içerik korunumu ORAN olarak ölçülüyordu; tek bir niteleyici, karşılaştırma derecesi, çekimserlik ya da bağımsız etken kaybı oranı
+   oynatmıyor, ve model + kapı birlikte sözcük silmeye itiyordu. V2: (1) yerel HİZALAMA gerçekleri (özgünde olup öneride olmayan / değişen / eklenen aralıklar; sözlük yok, yalnız
+   kapalı işlev sözcüğü kümesi), (2) ÇİFT YÖNLÜ anlam hakemi (yazardan FARKLI sağlayıcı, işlem başına tek toplu istek; her alıntı yerelde doğrulanır; hakem yalnız şüpheyi
+   kapatabilir, tek başına kabul kanıtı değildir), (3) kurtarma (yerel geri yerleştirme + en çok bir hedefli ikinci düzenleme; geri konan metin BÜTÜN olarak yeniden değerlendirilir),
+   (4) netlik kararı hakemin; sözcük sayısı/cümle uzunluğu yalnız yardımcı gösterge. Bayrak: SUNUM_ANLAM=kapali → AC-1 davranışı birebir. */
+const TA2_YALIN = new Set<string>(("the an of to in on at by for with from and as is are was were be been being it its this that these those which who there their they them has have had do does did into also such " +
+  "ve ile bir bu şu için gibi ise de da ki mi mı mu mü ya olan olarak").split(" "));
+/* derece / niceleyici / sıklık-kesinlik zarfları: KAPALI işlev sınıfı (alan sözlüğü değil). Bunlardan birinin başka bir derece sözcüğüyle karşılanmadan düşmesi yerel gerçektir. */
+const TA2_DERECE = new Set<string>(("more most less least very quite only just even much many few some all every each any none both several mostly generally often rarely usually typically consistently always never sometimes " +
+  "significantly substantially strongly highly largely partly slightly approximately roughly nearly almost too enough daha en çok az bazı her tüm bütün hiç yalnızca sadece sürekli genellikle çoğunlukla bazen nadiren genelde kısmen oldukça yaklaşık neredeyse hep asla").split(" "));
+type Ta2T = { w: string; a: number; b: number };
+type Ta2Bosluk = { k: number; tur: "sil" | "degis" | "ekle"; eski: string; yeni: string; sol: string; sag: string; derece: boolean; n: number; iL: number; iR: number; jL: number; jR: number };
+type Ta2Hiz = { E: Ta2T[]; N: Ta2T[]; boslar: Ta2Bosluk[] };
+const ta2Belirtec = (t: string): Ta2T[] => { const x = String(t || "").replace(/\[[\d\s,–-]+\]/g, (m) => " ".repeat(m.length)), out: Ta2T[] = [];
+  for (const m of x.matchAll(/[\p{L}\d][\p{L}\d'’-]*/gu)) { const w = m[0].toLocaleLowerCase("tr"); if (/^\d/.test(w) || TA2_YALIN.has(w) || (w.length < 3 && !TA2_DERECE.has(w))) continue; const a = m.index || 0; out.push({ w, a, b: a + m[0].length }); }
+  return out; };
+const ta2HE = (a: string, b: string): boolean => a === b || ta2DEs(a, b);
+/* Sıralı hizalama (LCS; kök eşitliği ta2DEs): eşleşmeyen özgün sözcük koşuları = silinen, eşleşmeyen yeni sözcük koşuları = eklenen, aynı boşlukta ikisi = değişen. */
+const ta2Hizala = (eski: string, yeni: string): Ta2Hiz => {
+  const E = ta2Belirtec(eski), N = ta2Belirtec(yeni), n = E.length, m = N.length, T: Int32Array[] = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = ta2HE(E[i].w, N[j].w) ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  const es: [number, number][] = []; let i = 0, j = 0;
+  while (i < n && j < m) { if (ta2HE(E[i].w, N[j].w)) { es.push([i, j]); i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+  es.push([n, m]);
+  /* TAŞINAN SÖZCÜKLER: sıralı hizalama yeniden sıralanan ifadeyi "silinen + eklenen" gösterir (cümle bölme/ters çevirme sadeleştirmenin meşru yöntemidir). Eşleşmeyen özgün
+     sözcüklerin eşleşmeyen yeni sözcüklerle (kök eşitliği, çoğul sayılarak) eşleşenleri "taşındı" sayılır: ne silinmiş ne eklenmiştir, derece/niceleyici kaybı sayılmaz. */
+  const kE = new Set(es.map((q) => q[0])), kN = new Set(es.map((q) => q[1])), tE = new Set<number>(), tN = new Set<number>();
+  for (let a = 0; a < n; a++) { if (kE.has(a)) continue; for (let b = 0; b < m; b++) { if (kN.has(b) || tN.has(b)) continue; if (ta2HE(E[a].w, N[b].w)) { tE.add(a); tN.add(b); break; } } }
+  const boslar: Ta2Bosluk[] = []; let pi = -1, pj = -1;
+  const ctx = (s: string, a: number, b: number): [string, string] => { const sol = s.slice(Math.max(0, a - 48), a).replace(/^\S*\s/, "").trim(), sag = s.slice(b, b + 48).replace(/\s\S*$/, "").trim(); return [sol, sag]; };
+  for (const [ei, ej] of es) {
+    if (ei - pi > 1 || ej - pj > 1) { const e0 = pi + 1, e1 = ei, n0 = pj + 1, n1 = ej;
+      const D = E.slice(e0, e1).filter((_, q) => !tE.has(e0 + q)).map((x) => x.w), I = N.slice(n0, n1).filter((_, q) => !tN.has(n0 + q)).map((x) => x.w);
+      if (D.length || I.length) {      /* yalnız taşınan sözcüklerden oluşan aralık değişiklik değildir */
+        const eT = e1 > e0 ? eski.slice(E[e0].a, E[e1 - 1].b) : "", yT = n1 > n0 ? yeni.slice(N[n0].a, N[n1 - 1].b) : "", [sol, sag] = e1 > e0 ? ctx(eski, E[e0].a, E[e1 - 1].b) : ctx(yeni, N[n0].a, N[n1 - 1].b);
+        boslar.push({ k: boslar.length, tur: e1 > e0 ? (n1 > n0 ? "degis" : "sil") : "ekle", eski: eT, yeni: yT, sol, sag, derece: D.some((w) => TA2_DERECE.has(w)) && !I.some((w) => TA2_DERECE.has(w)), n: D.length, iL: pi, iR: ei, jL: pj, jR: ej }); } }
+    pi = ei; pj = ej; }
+  return { E, N, boslar }; };
+/* Yerel geri yerleştirme: kaybolan aralığın iki yanındaki komşular yeni metinde BİREBİR (kök değil) bulunuyorsa, yeni metindeki o pencere özgün pencereyle (kayıp dahil) değiştirilir.
+   Yalnız özgün sözcük kullanılır (yeni iddia riski yok) AMA tek başına anlam ya da dilbilgisi garantisi DEĞİLDİR: sonuç aday olarak BÜTÜN metin hâlinde hakemden geçer. */
+const ta2GeriKoy = (eski: string, yeni: string, hedef: string[], B: any): string | null => {
+  let cur = yeni; const yap = new Set<string>(), nz = (s: string) => ta2YankiN(s);
+  for (let tur = 0; tur < 8; tur++) {
+    const H = ta2Hizala(eski, cur), g = H.boslar.find((x) => x.eski && hedef.includes(nz(x.eski)) && !yap.has(nz(x.eski))); if (!g) break; yap.add(nz(g.eski));
+    const sol = g.iL >= 0 && g.jL >= 0, sag = g.iR < H.E.length && g.jR < H.N.length; if (!sol && !sag) return null;
+    const tam = (!sol || H.E[g.iL].w === H.N[g.jL].w) && (!sag || H.E[g.iR].w === H.N[g.jR].w);
+    if (tam) { const oa = sol ? H.E[g.iL].a : 0, ob = sag ? H.E[g.iR].b : eski.length, na = sol ? H.N[g.jL].a : 0, nb = sag ? H.N[g.jR].b : cur.length;
+      cur = cur.slice(0, na) + eski.slice(oa, ob) + cur.slice(nb); }
+    else { /* komşu yalnız kök-eşit ("artırmaktadır" → "artırır"): komşunun YENİ çekimi kalır, yalnız kaybolan aralığın kendisi (iki komşu arasındaki özgün metin) geri konur; sözdizimi hakemde ("fluent") doğrulanır */
+      if (!sol || !sag) continue; const oa = H.E[g.iL].b, ob = H.E[g.iR].a, na = H.N[g.jL].b, nb = H.N[g.jR].a; if (ob <= oa || nb < na) continue;
+      cur = cur.slice(0, na) + eski.slice(oa, ob) + cur.slice(nb); } }
+  cur = cur.replace(/\s+/g, " ").trim(); if (cur === yeni || ta2Es(cur, yeni)) return null;
+  return ta2Defter(eski, cur, B, true).ok ? cur : null; };
+/* ---- hakem ---- */
+const TA2_DOLGU_MAX = 3;
+const TA2_AN_SINIF = new Set(["filler", "restated", "equivalent", "narrower", "changed", "lost", "new_claim"]);
+type Ta2V = { esdeger: "yes" | "no" | "unsure"; lost: string[]; added: string[]; cls: Map<number, { c: string; kept: string | null; mod?: string | null }>; clearer: "yes" | "no" | "unsure"; fluent: "yes" | "no" | "unsure" };
+type Ta2Aday = { i: number; kaynak: "ilk" | "geri"; eski: string; yeni: string; H: Ta2Hiz; sus?: string[] };
+const ta2AnInd = (t: string) => { const o = ta2Olc(t), u = ta2Olc(t).u; return { words: o.k, avg_sentence: o.c, long_words: Math.round(u * o.k) }; };
+const TA2_SISTEM_ANLAM = (dil: string) => "You are an independent checker of MEANING EQUIVALENCE for a student's slide editor. A writer model rewrote text cards so that a student can understand them more easily. You did not write them. " +
+  "For each card compare ORIGINAL and PROPOSAL in BOTH directions: (a) what ORIGINAL says that PROPOSAL no longer says (lost), (b) what PROPOSAL says that ORIGINAL did not say, or says more strongly or differently (added). " +
+  "Meaning that must survive: every independent factor, cause, effect or list item (\"A and B\" are two things); qualifiers of scope, time or type (initial, operational, annual, student); comparisons and their degree (more, higher, daha, en); hedges and the strength of a claim (\"contributes to\" is weaker than \"reduces\"; may, suggests, tends to, consistently, generally); conditions and exceptions; negation; direction; the meaning of a statistic. " +
+  "Pure filler (ceremonial or repeated words, padding such as \"it is possible to say that\") may go. Connectives and pronouns that only restate the same relation (so, therefore, as a result, this, these, \"bu durum\", \"ancak\"/\"however\") are not new information. List in lost ONLY real information that disappeared. A synonym is fine only if strength and scope stay identical. " +
+  "Each card lists CHANGES the software found: {k, kind: deleted|added|replaced, old, new, before, after}. Classify EVERY change: filler (carries no information and qualifies nothing), restated (the same meaning is still said elsewhere in PROPOSAL: give kept_as), equivalent (a replacement with identical meaning, strength and scope: give kept_as), narrower (a little less is said), changed (meaning, strength, scope or direction differs), lost (information disappeared), new_claim (information the original did not say). " +
+  "Copy every quote EXACTLY, letter for letter, from the text it comes from (old/lost words from ORIGINAL; kept_as and added words from PROPOSAL). Never invent a quote. If you are not sure, answer \"unsure\", never \"yes\". " +
+  "Also judge, for PROPOSAL as a WHOLE sentence text: is it grammatical and natural in its language (fluent yes/no/unsure)? A card may carry restored_by_software:true: software put original words back into the writer's text, which can leave a sentence ungrammatical or odd (a wrong verb, a broken agreement or suffix); read it as a native reader and answer fluent no or unsure if anything reads wrongly. Also judge for the student: is PROPOSAL clearer than ORIGINAL (clearer yes/no/unsure)? Shorter sentences, plainer or more direct wording and an explicit condition are clearer, even when the word count is the same. Swapping a few words without making the text easier to follow is \"no\". The indicators (word counts, sentence length) are only helpers; they decide nothing. " +
+  "For every deleted or replaced change also give modifies: when the old words qualified, restricted, quantified or scoped a word or phrase that STILL stands in PROPOSAL (an adjective, an adverb, a scope or time word, a degree word), quote that kept word or phrase exactly from PROPOSAL; otherwise null. Real filler never modifies anything. " +
+  "Return ONLY JSON {\"cards\":[{\"c\":N,\"equivalent\":\"yes|no|unsure\",\"lost\":[{\"quote\":\"…\"}],\"changes\":[{\"k\":N,\"class\":\"filler|restated|equivalent|narrower|changed|lost|new_claim\",\"kept_as\":\"…\" or null,\"modifies\":\"…\" or null}],\"clearer\":\"yes|no|unsure\",\"fluent\":\"yes|no|unsure\"}]}. Language of the cards: " + (dil === "en" ? "English" : "Turkish") + ".";
+const ta2AnlamIstek = (L: Ta2Aday[], istek: string, dil: string): string => JSON.stringify({ student_request: String(istek || "").slice(0, 240), lang: dil,
+  cards: L.map((a, c) => ({ c, original: a.eski, proposal: a.yeni, ...(a.kaynak === "geri" ? { restored_by_software: true } : {}), ...(a.sus && a.sus.length ? { software_notes: a.sus.map((x) => (x === "cause_marker_added" ? "PROPOSAL has more cause or consequence markers than ORIGINAL; decide whether a cause or consequence is really NEW (class new_claim) or the same relation in other words" : x)) } : {}), changes: a.H.boslar.slice(0, 8).map((g) => ({ k: g.k, kind: g.tur === "sil" ? "deleted" : g.tur === "ekle" ? "added" : "replaced", old: g.eski, new: g.yeni, before: g.sol, after: g.sag })),
+    ...(a.H.boslar.length > 8 ? { more_changes: a.H.boslar.length - 8 } : {}), indicators: { original: ta2AnInd(a.eski), proposal: ta2AnInd(a.yeni) } })) });
+/* Yanıt katı şemayla süzülür; alıntılar ilgili metinde BİREBİR bulunmalı (aksi hâlde yok sayılır: uydurma alıntı kanıt değildir). */
+const ta2AnlamCoz = (ham: unknown, L: Ta2Aday[]): (Ta2V | null)[] => {
+  const j = typeof ham === "string" ? jsonCoz(ham) : ham, A: any[] = j && typeof j === "object" && Array.isArray((j as any).cards) ? (j as any).cards : [], nz = (s: string) => ta2YankiN(s), out: (Ta2V | null)[] = L.map(() => null);
+  const Q = (x: any): string => (typeof x === "string" ? x : x && typeof x.quote === "string" ? x.quote : "");
+  for (const c of A) { const n = Math.floor(Number(c && c.c)); if (!(n >= 0 && n < L.length) || out[n]) continue; const a = L[n], eN = nz(a.eski), yN = nz(a.yeni);
+    const V: Ta2V = { esdeger: ["yes", "no", "unsure"].includes(String(c.equivalent)) ? c.equivalent : "unsure", lost: [], added: [], cls: new Map(), clearer: ["yes", "no", "unsure"].includes(String(c.clearer)) ? c.clearer : "unsure", fluent: ["yes", "no", "unsure"].includes(String(c.fluent)) ? c.fluent : "unsure" };
+    /* "kayıp" iddiası tutarlı olmalı: alıntının içerik sözcüklerinin çoğu (≥ %80, ≥ 3 sözcük) ÖNERİDE hâlâ varsa o ifade kaybolmamıştır (hakem cümleyi bölmeyi/yeniden dizmeyi kayıp sanmış); iddia düşer, kart "belirsiz" (işaretsiz) kalır */
+    const hala = (t: string): boolean => { const T = ta2Belirtec(t).map((x) => x.w), Yk = ta2Belirtec(a.yeni).map((x) => x.w); return T.length >= 3 && T.filter((w) => Yk.some((u) => ta2DEs(w, u))).length / T.length >= 0.8; };
+    for (const q of (Array.isArray(c.lost) ? c.lost : []).slice(0, 8)) { const t = Q(q); if (t.length >= 2 && nz(t).length >= 2 && eN.includes(nz(t)) && !hala(t)) V.lost.push(t); }
+    for (const q of (Array.isArray(c.added) ? c.added : []).slice(0, 8)) { const t = Q(q); if (t.length >= 2 && nz(t).length >= 2 && yN.includes(nz(t))) V.added.push(t); }
+    for (const ch of (Array.isArray(c.changes) ? c.changes : []).slice(0, 10)) { const k = Math.floor(Number(ch && ch.k)), s = String(ch && ch.class || ""); if (!a.H.boslar.some((g) => g.k === k) || !TA2_AN_SINIF.has(s) || V.cls.has(k)) continue;
+      const kt = typeof (ch as any).kept_as === "string" ? (ch as any).kept_as : ""; const md = typeof (ch as any).modifies === "string" ? (ch as any).modifies : ""; V.cls.set(k, { c: s, kept: kt.length >= 2 && yN.includes(nz(kt)) ? kt : null, mod: md.length >= 2 && yN.includes(nz(md)) ? md : null }); }
+    out[n] = V; }
+  return out; };
+type Ta2AnK = { durum: "temiz" | "incele" | "kayip" | "az"; sebep: string; ky: string[]; kayipK: number[] };
+/* Karar (kart adayı başına). Yerel gerçekler hakemden ÖNCE gelir: derece/niceleyici düşmesi hakem ne derse desin kayıptır; hakem yalnız yerel şüpheyi anchor'lu kapatabilir. */
+const ta2AnlamKarar = (a: Ta2Aday, v: Ta2V | null): Ta2AnK => {
+  const kayipK: number[] = [], dar: number[] = [], yok: number[] = [], B8 = a.H.boslar.slice(0, 8), nz = (s: string) => ta2YankiN(s);
+  for (const g of B8) { const c = v ? v.cls.get(g.k) : undefined;
+    if (g.derece && g.tur === "sil") { kayipK.push(g.k); continue; }
+    if (!c) { yok.push(g.k); continue; }
+    if (c.c === "lost" || c.c === "changed" || c.c === "new_claim") kayipK.push(g.k);
+    else if (c.c === "narrower") dar.push(g.k);
+    else if (c.c === "filler") { if (g.derece) kayipK.push(g.k); else if (c.mod) dar.push(g.k); else if (g.n >= TA2_DOLGU_MAX) yok.push(g.k); }      /* öneride kalan bir sözcüğü NİTELEYEN/kapsamlandıran sözcük dolgu olamaz (sözdizimsel işaret, sözlük değil) */      /* üç ya da daha çok içerik sözcüğünü "dolgu" diye atmak tek başına güvenilmez: hakemin tek sözüyle kabul edilmez, kullanıcıya gösterilir (yalnız temkinli yönde) */
+    else { if (!c.kept) yok.push(g.k); else if (g.yeni && !ta2Belirtec(g.yeni).some((t) => nz(c.kept!).includes(nz(t.w).slice(0, 5)))) yok.push(g.k); } }      /* restated/equivalent: alıntı öneride bulunmalı ve (değişen/eklenen aralıkta) aralığın yeni sözcüklerinden birini taşımalı */
+  if (a.H.boslar.length > 8) yok.push(-1);
+  const gm = (ks: number[]) => ks.map((k) => a.H.boslar.find((g) => g.k === k)).filter(Boolean).map((g) => (g!.tur === "ekle" ? "+" + g!.yeni : g!.eski)).filter(Boolean).slice(0, 4);
+  const lostE = v ? v.lost.filter((q) => ta2Belirtec(q).length >= 1) : [];      /* yalnız işlev sözcüğü ("and") kaybı kayıp değildir; "added" listesi yalnız bilgidir (bağlaç/zamir gürültüsü): yeni bilgi sınıf listesinde new_claim ile gelir */
+  if (kayipK.length || (v && lostE.length && v.esdeger === "no")) return { durum: "kayip", sebep: "kayip", kayipK, ky: [...gm(kayipK), ...lostE].slice(0, 4) };
+  if (!v) return a.H.boslar.length ? { durum: "incele", sebep: "denetlenmedi", kayipK, ky: gm(a.H.boslar.map((g) => g.k)) } : { durum: "temiz", sebep: "", kayipK, ky: [] };
+  if (v.esdeger === "no") return { durum: "incele", sebep: "belirsiz", kayipK, ky: [...gm([...dar, ...yok]), ...lostE].slice(0, 4) };
+  if (lostE.length) return { durum: "incele", sebep: "belirsiz", kayipK, ky: lostE.slice(0, 4) };      /* hakem "eşdeğer" dedi ama bir kaybı da yazdı: çelişki → işaretsiz inceleme */
+  if (dar.length || yok.length || v.esdeger !== "yes") return { durum: "incele", sebep: dar.length ? "dar" : "belirsiz", kayipK, ky: gm([...dar, ...yok]) };
+  if (v.fluent === "no") return { durum: "incele", sebep: "dilbilgisi", kayipK, ky: [] };      /* anlam aynı olsa da cümle dilbilgisel/doğal değilse (ör. yerine konan sözcük cümleyi bozdu) varsayılan seçili gelmez */
+  if (a.kaynak === "geri" && v.fluent !== "yes") return { durum: "incele", sebep: "geri_dil", kayipK, ky: [] };      /* yazılımın geri koyduğu bütün metin: anlam + dilbilgisi hakemce doğrulanmadıkça işaretsiz (yönetim düzeltmesi) */
+  if (v.clearer === "no") return { durum: "az", sebep: "degisiklik_az", kayipK, ky: [] };
+  if (v.clearer === "unsure") return { durum: "incele", sebep: "netlik", kayipK, ky: [] };
+  return { durum: "temiz", sebep: "", kayipK, ky: [] }; };
+const TA2_AN_SIRA: Record<string, number> = { temiz: 4, incele: 3, az: 2, kayip: 1 };
+type Ta2AnlamFn = (L: Ta2Aday[]) => Promise<(Ta2V | null)[]>;
+/* K içindeki defter-geçmiş kart önerilerini (ve varsa geri yerleştirme adaylarını) toplu hakemden geçirir; kart başına EN İYİ adayı seçer. */
+async function ta2AnlamUygula(K: Ta2K[], B: any, anlam: Ta2AnlamFn, zaten: number[], ekGeri: Map<number, string[]>): Promise<{ temiz: number; incele: number; kayip: number; az: number; geri: number; azI: number[] }> {
+  const st = { temiz: 0, incele: 0, kayip: 0, az: 0, geri: 0, azI: [] as number[] }, Y = new Map<number, any>((B.yuva as any[]).map((y) => [y.i, y])), A: Ta2Aday[] = [];
+  for (const k of K) { if (k.i < 0 || (k.karar !== "koru" && !(k.karar === "red" && ekGeri.has(k.i)))) continue; const y = Y.get(k.i); if (!y || !ta2DUygunY(y)) continue;
+    if (k.karar === "koru") A.push({ i: k.i, kaynak: "ilk", eski: y.metin, yeni: k.metin, H: ta2Hizala(y.metin, k.metin), ...((k as any).sus ? { sus: (k as any).sus } : {}) });
+    for (const g of ekGeri.get(k.i) || []) if (ta2Defter(y.metin, g, B, true).ok) A.push({ i: k.i, kaynak: "geri", eski: y.metin, yeni: g, H: ta2Hizala(y.metin, g) }); }
+  if (!A.length) return st;
+  const V = await anlam(A).catch(() => A.map(() => null));
+  for (const k of [...K]) { if (k.i < 0 || (k.karar !== "koru" && k.karar !== "red")) continue; const C = A.map((a, n) => ({ a, v: V[n] || null })).filter((x) => x.a.i === k.i); if (!C.length) continue;
+    const R = C.map((x) => ({ x, d: ta2AnlamKarar(x.a, x.v) })).sort((p, q) => (TA2_AN_SIRA[q.d.durum] - TA2_AN_SIRA[p.d.durum]) || (p.x.a.kaynak === "ilk" ? -1 : 1)), en = R[0], y = Y.get(k.i);
+    if (k.karar === "red") { if (en.d.durum !== "temiz" && en.d.durum !== "incele") continue; k.karar = "koru"; delete k.neden; k.metin = en.x.a.yeni; k.kaynak = ta2Atif(k.metin).filter((n) => B.N.has(n)); if (en.d.durum === "incele") { k.agir = 1; (k as any).ad = /^(geri_dil|dilbilgisi)$/.test(en.d.sebep) ? en.d.sebep : "geri"; (k as any).ky = en.d.ky; st.incele++; } else { (k as any).ad = "geri_temiz"; st.temiz++; } st.geri++; continue; }      /* ikinci tur: yalnız geri adayı kurtarabilir */
+    if (en.d.durum === "az") { K.splice(K.indexOf(k), 1); if (!zaten.includes(k.i)) zaten.push(k.i); st.az++; st.azI.push(k.i); continue; }
+    if (en.d.durum === "kayip") { const ilkR = R.find((r) => r.x.a.kaynak === "ilk") || en; k.karar = "red"; k.neden = "kayip_ayrinti"; (k as any).ky = ilkR.d.ky;
+      const hedef = ilkR.d.kayipK.map((q) => ilkR.x.a.H.boslar.find((g) => g.k === q)).filter(Boolean).map((g) => ta2YankiN(g!.eski)).filter(Boolean);
+      if (!(ekGeri.get(k.i) || []).length && hedef.length) { const ga = ta2GeriKoy(y.metin, k.metin, hedef, B); if (ga) (k as any).ga = ga; }
+      st.kayip++; continue; }
+    if (en.x.a.kaynak === "geri") { k.metin = en.x.a.yeni; k.kaynak = ta2Atif(k.metin).filter((n) => B.N.has(n)); st.geri++; }
+    if (en.d.durum === "incele") { k.agir = 1; (k as any).ad = en.x.a.kaynak === "geri" && !/^(geri_dil|dilbilgisi)$/.test(en.d.sebep) ? "geri" : en.d.sebep; (k as any).ky = en.d.ky; st.incele++; }
+    else { delete (k as any).ad; delete k.agir; if (en.x.a.kaynak === "geri") (k as any).ad = "geri_temiz"; st.temiz++; } }
+  return st; }
+const TA2_SISTEM_SADE = (dil: string) => "You EDIT the text cards of ONE slide so that a student can understand them more easily. Input JSON: {slide:{id,title}, student_request, slots:[{i,text,role,max,locked}], lang}. Locked slots are context only: never return them. " +
+  "What matters, in this order: (1) keep the academic meaning exactly; (2) do what student_request asks; (3) keep every independent piece of information; (4) make the wording easier to follow; (5) remove only empty filler; (6) shorten only when nothing is lost. " +
+  "Easier does NOT mean shorter. Useful moves: split a long sentence into two clear sentences; turn a heavy passive or noun chain into a plain active phrase; replace a rare word by a common one when the meaning is identical; state a hidden condition openly; keep the technical term (you may explain it in plain words beside it). The word count may stay the same or even grow a little. " +
+  "The student must SEE a difference. Rewrite a slot that has a sentence longer than about 20 words, a heavy form (passive voice, noun chains, a long relative clause; in Turkish the heavy -maktadır/-mektedir tense and long sentences joined by commas) or a rare word with a common synonym: split it into two or three short sentences and use plain active present tense, keeping every qualifier and item. Return keep ONLY for a slot whose sentences are all short (under about 15 words) and already plain. " +
+  "NEVER delete or weaken: a qualifier or scope word (initial, operational, annual, such as, e.g., only); a comparison or degree (more, higher, daha, en); a hedge or the strength of a claim (may, can, suggests, tends to, generally, consistently, -ebilir, \"contributes to\" is NOT \"reduces\"); an item of a list or a separate cause or factor (\"A and B\" stay two things); a condition or an exception; a negation or a direction. When two plain words differ even slightly, keep the original word. " +
+  "HARD RULES, checked by software; a slot that breaks one is thrown away: " +
+  "(1) Every number keeps its digits AND its unit exactly (\"15%\", \"40 hours\", \"$3.5 million\"); add no number and remove none. " +
+  "(2) Citation markers such as [2] stay exactly as in the slot, attached to the same claim; never add a citation to a slot that has none, never move one to another slot, never invent one. " +
+  "(3) If a slot offers alternatives (\"A or B\", \"A veya B\", \"A ya da B\"), keep ALL of them. " +
+  "(4) Keep every abbreviation, defined term, the term before a colon, and every quoted phrase exactly as written. " +
+  "(5) Add no new fact, claim, name, date or example; do not strengthen certainty, add a cause or a generalisation, flip a negation or reverse a direction (increase/decrease). Use only the slot's own content and plain synonyms. " +
+  "(6) Each slot stays under its own heading: do not merge slots or move content between them. Never exceed a slot's max characters. " +
+  "For EVERY unlocked slot return exactly one of {\"i\":N,\"text\":\"the clearer text\"} or {\"i\":N,\"keep\":true} (only when the slot is already as clear as it can safely be); never leave an unlocked slot out. " +
   "Return ONLY JSON {\"ok\":true,\"slots\":[...]}. Language: " + (dil === "en" ? "English" : "Turkish, with correct Turkish spelling (ç, ğ, ı, İ, ö, ş, ü)") + ".";
 const ta2DMesaj = (neden: string, eski: string, yeni: string): string => {
   const kay = ta2DCift(eski).map((c) => c.replace("|", " ").trim()).slice(0, 6);
@@ -5134,10 +5341,11 @@ const ta2DMesaj = (neden: string, eski: string, yeni: string): string => {
     case "defter_icerik": return "keep EVERY idea of the original: simplify by plainer words and shorter sentences, never by deleting a clause, a qualifier (e.g. always, minority, only) or a listed item; most content words of the original must stay";
     case "defter_kazanc": return "make it VISIBLY simpler: clearly shorter (at least 10% fewer words) or split into shorter sentences, using plainer words, while keeping every idea, number, citation marker and alternative; a one-word swap is not enough";
     case "defter_yeni": return "use only the original's own words and plain synonyms; add no new fact, name or example";
+    case "kayip_ayrinti": return "keep every qualifier, comparison, hedge and listed item of the original; simplify only the wording";
     case "adreslenmedi": return "you returned nothing for this slot: return either a simpler text or {\"i\":N,\"keep\":true}";
     default: return "follow the hard rules";
   } };
-const TA2_DEFTER_NEDEN = ["defter_sayi", "defter_atif", "defter_secenek", "defter_terim", "defter_iliski", "defter_kutup", "defter_anlam", "defter_isaret", "defter_yeni", "defter_icerik", "defter_kazanc", "adreslenmedi"];
+const TA2_DEFTER_NEDEN = ["defter_sayi", "defter_atif", "defter_secenek", "defter_terim", "defter_iliski", "defter_kutup", "defter_anlam", "defter_isaret", "defter_yeni", "defter_icerik", "defter_kazanc", "adreslenmedi", "kayip_ayrinti", "degisiklik_az"];
 /* hakem yanıtındaki iddia YANKISI: sonuç nesnesindeki "text"/"claim" gönderilen iddia metninin kendisiyse (boşluk, büyük harf, atıf ve son noktalama dışında aynı) bilgi
    taşımaz; atılır ve yanıt yine katı idDogrula'dan geçer. Başka her fazla alan (ya da iddiadan FARKLI metin) eskisi gibi o iddiayı geçersiz kılar. */
 const ta2YankiN = (t: string) => ta2Duz(String(t || "")).toLocaleLowerCase("tr").replace(/[\s"'“”’.,;:!?()–—-]+/g, " ").trim();
@@ -5174,6 +5382,7 @@ const ta2Revizyon = (j1: any, iz: any[], B: any, NY: string[], tum: boolean): { 
     else if (x.neden === "sayi" || x.neden === "atifsiz") m = "write no number that is not in the original slot, the slide or the passages";
     else if (x.neden === "genel") m = "state the finding the figures show (which is higher or lower, the trade-off), not what the table is";
     else if (x.neden === "bicim") m = "write one plain statement";
+    else if (x.neden === "kayip_ayrinti") m = "your first rewrite dropped meaning that must stay" + (Array.isArray(x.ky) && x.ky.length ? ": keep these expressions of the original exactly as written, in their place (everything else you may still make clearer): " + x.ky.map((t: string) => "«" + String(t).replace(/^\+/, "") + "»").join(" | ") : ": keep every qualifier, comparison, hedge and listed item of the original") + "; do not delete or weaken them";
     else if (TA2_DEFTER_NEDEN.includes(x.neden)) m = ta2DMesaj(x.neden, eski, yeni);      /* AC-1 defter: ret nedeni kesin ve kısa (hangi sayı/atıf/seçenek) */
     if (m) { L.push(`slot ${x.i}: ${m}`); R.add(x.i); } }
   if (tum) for (const y of ta2Uygun(B)) if (!ilk.has(y.i) && !R.has(y.i)) { L.push(`slot ${y.i}: the request applies to the whole slide; rewrite this slot the same way`); R.add(y.i); }
@@ -5186,6 +5395,7 @@ const TA2_OP_FIZ = 4;      /* işlem başına fiziksel çağrı tavanı: yazım 
 /* ---------- REBUILD 02 son (yardımcılar) ---------- */
 async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit: any; log: any }> {
   const rid = o.rid(), bos = (durum: string, ek: any = {}) => ({ yanit: Object.assign({ v: 1, durum, rid }, ek), log: { ev: "asetat_uret", rid, durum, ...ek } });
+  const ek2 = Number(body && body.ek2) === 1;      /* AC-2: yeni istemci (hak yalnız ONAYLI uygulamada harcanır); eski istemci eski kuralda (teslimde harcanır) */
   if (String(o.env("SUNUM_TEK_ASETAT") || "").trim().toLowerCase() === "kapali") return bos("kapali");
   const pl = body && body.plan, butce = Math.min(2, Math.max(0, Math.floor(Number(body && body.butce) || 0)));
   if (!body || Number(body.v) !== 1 || !pl || typeof pl.baslik !== "string" || !pl.baslik.trim() || !Array.isArray(body.kaynaklar) || (!body.kaynaklar.length && !(Number(body.s) === 2 && pl.mod === "yeniden"))) return bos("gecersiz");      /* REBUILD 01: kaynaksız asetat da yeniden yazılır (yalnız anlamı koruyan yeniden yazım; yeni iddia kabul edilmez) */
@@ -5211,7 +5421,7 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
     if (!sah || !sah.includes(n)) return bos("yetki", { neden: "kaynak" });
     if (kaynaklar.some((y: any) => y.n === kid)) return bos("yetki", { neden: "parca" }); kaynaklar.push({ n: kid, baslik, parca: ps }); }
   if (!bl.db && ekDurum.akis.has(bl.id)) return bos("suruyor");
-  const hak = Math.min(butce, bl.db ? ea.kalan : ekKalan(bl, o.simdi())); if (!hak) return bos("butce", { kalan: 0 });
+  const hak = Math.min(butce, bl.db ? ea.kalan : ekKalan(bl, o.simdi())); if (!hak) return bos("butce", { kalan: 0, hakKalan: ea.hak });
   const dil = body.dil === "en" ? "en" : "tr", B = { en: dil === "en", plan: { id: kp.id, baslik: kp.baslik, amac: YZ_ROL.includes(kp.amac as any) ? kp.amac : null },
     komsu: (Array.isArray(body.komsu) ? body.komsu : []).filter((x: any) => typeof x === "string").slice(0, 4).map((x: string) => x.slice(0, 120)),
     kaynaklar, girdi: null as null | { istek: string; veri: string[]; tablo: string[]; not: string; sayilar: string[] } } as any;
@@ -5247,6 +5457,8 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
     if (v.istek || v.veri.length || v.tablo.length || (!s2 && v.not)) B.girdi = Object.assign(v, { not: s2 && g.notOgrenci !== true ? "" : v.not, sayilar: taSayilar([v.istek, ...v.veri, ...v.tablo].join(" ")) }); } }
   const simdiki = yeniden ? (Array.isArray(body.mevcut) ? body.mevcut : []).filter((x: any) => typeof x === "string").slice(0, 6).map((x: string) => x.replace(/\s+/g, " ").trim().slice(0, 220)).filter(Boolean) : [];
   B.defter = !!(s2 && yeniden && Array.isArray(B.yuva) && B.istek && String(o.env("SUNUM_DEFTER") || "").trim().toLowerCase() !== "kapali" && (() => { const n = ta2Niyet(B.istek); return n.some((t) => t === "sade" || t === "kisa") && !n.some((t) => ["detay", "hesap", "bastan"].includes(t)); })() && ta2Uygun(B).length >= 1);      /* AC-1: kart sadeleştirme defteri */
+  B.anlam = !!(B.defter && String(o.env("SUNUM_ANLAM") || "").trim().toLowerCase() !== "kapali" && (() => { const n = ta2Niyet(B.istek); return n.includes("sade") && !n.includes("kisa"); })());      /* AC-1 KART V2: yalnız sadeleştirme kipi (kısaltma/özetleme/akademik/ayrıntı AC-1 ya da eski davranışta kalır) */
+  if (!B.anlam && Array.isArray(B.yuva)) for (const y of B.yuva as any[]) if (y.metin.length > 320) { y.metin = y.metin.slice(0, 320); y.kilit = true; y.max = Math.min(y.max, 320); }      /* 320'den uzun yuva yalnız V2 sadeleştirmede açık; öteki yollar eski sınırı korur */
   const user = B.defter ? JSON.stringify({ slide: { id: B.plan.id, title: B.plan.baslik }, student_request: B.istek, slots: B.yuva.map((y: any) => ({ i: y.i, text: y.metin, ...(y.kilit || !ta2DUygunY(y) ? { locked: true } : {}), ...(y.rol ? { role: y.rol } : {}), ...(!y.kilit && B.yuvaR.get(y.i)?.max ? { max: B.yuvaR.get(y.i)!.max } : {}) })), lang: dil })
     : s2 && yeniden ? JSON.stringify({ slide: { id: B.plan.id, title: B.plan.baslik, purpose: B.plan.amac || "context" }, problems: sorun.length ? sorun : [s2 && yeniden && !B.istek ? ta2GenelSec(B) : TA2_GENEL], ...(B.istek ? { student_request: B.istek } : {}), slots: B.yuva.map((y: any) => ({ i: y.i, text: y.metin, ...(y.kilit ? { locked: true } : {}), ...(y.rol ? { role: y.rol } : {}), ...(!y.kilit && B.yuvaR.get(y.i)?.max ? { max: B.yuvaR.get(y.i)!.max } : {}), ...(y.bos ? { empty: true, row: y.bag } : {}) })),
       ...(B.baglam && (B.baglam.konu || B.baglam.once || B.baglam.sonra || B.baglam.yapi.length) ? { context: { topic: B.baglam.konu || undefined, previous: B.baglam.once || undefined, next: B.baglam.sonra || undefined, locked_parts: B.baglam.yapi.length ? B.baglam.yapi : undefined } } : {}),
@@ -5260,10 +5472,10 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   if (iz.length >= ID_KULLANICI_N) return bos("sinir", { bekle_sn: Math.max(1, Math.ceil((ID_KULLANICI_MS - (simdi - Math.min(...iz))) / 1000)) });
   let sinirSay = false; const sayIsle = () => { if (sinirSay) return; sinirSay = true; const z = (taDurum.kullanici.get(kimlik) || []).filter((t) => o.simdi() - t < ID_KULLANICI_MS); z.push(o.simdi()); taDurum.kullanici.set(kimlik, z); };
   const cagri = async (op: EkOp) => { const ok = await ekCagri(o, bl, kimlik, op); if (ok) sayIsle(); return ok; };
-  const gk = String(o.env("GEMINI_API_KEY") || "").trim(), qk = String(o.env("GROQ_API_KEY") || "").trim(), deneme: any[] = [], sistem = B.defter ? TA2_SISTEM_SADE(dil) : s2 && yeniden ? TA2_SISTEM(dil, !!B.girdi) + TA2_EK(B) : TA_SISTEM(dil, yeniden, !!B.girdi);
+  const gk = String(o.env("GEMINI_API_KEY") || "").trim(), qk = String(o.env("GROQ_API_KEY") || "").trim(), deneme: any[] = [], sistem = B.defter ? (B.anlam ? TA2_SISTEM_SADE(dil) : TA2_SISTEM_SADE_V1(dil)) : s2 && yeniden ? TA2_SISTEM(dil, !!B.girdi) + TA2_EK(B) : TA_SISTEM(dil, yeniden, !!B.girdi);
   const po: PlanOrtam = { env: o.env, fetch: o.fetch, devreAcik: async () => false, simdi: o.simdi, rid: o.rid, zamanMs: o.zamanMs };
   let son: any = null, saglayici = "";
-  let opA: EkOp | null = null, hakemIz: any = null, ilk: { j: any; v: any } | null = null, hedefliIz: any = null;
+  let opA: EkOp | null = null, hakemIz: any = null, anIz: any = null, yazar = "", ilk: { j: any; v: any } | null = null, hedefliIz: any = null;
   /* ALE: hakem çağrısı da fiziksel sayaçtan (ekCagri); tavan dolduysa bekleyen metinler reddedilir (uydurma kabul yok).
      REBUILD 02: aynı metnin kararı işlem içinde önbellekte (hedefli düzeltmenin birleşik önerisi kabul edilmiş satırı yeniden sordurmaz); işlem başına fiziksel tavan TA2_OP_FIZ. */
   const hkOn = new Map<string, { k: string; kids: number[]; r?: string }>();
@@ -5275,15 +5487,29 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
     const out: Record<string, { k: string; kids: number[]; r?: string }> = {}; L.forEach((c, n) => { out[String(n)] = hkOn.get(ta2Duz(c.metin)) || { k: "donmedi", kids: [] }; }); return out; };
   /* REBUILD 02: ek (hedefli) çağrı için pay: işlem tavanı ve kalan her hak için en az 2 fiziksel çağrı (yazım + hakem) saklı kalır → ikinci hak aç kalmaz. Depo tavanı göçle
      (20261219) 8'e çıkar; göç yoksa depo 4 der (sunum_ek_al "tavan" alanı yok) ve hedefli deneme yalnız pay varsa yapılır. */
+  /* AC-1 KART V2: toplu çift yönlü anlam hakemi. YAZARDAN FARKLI sağlayıcı (Gemini yazdıysa Groq-120b, Groq yazdıysa Gemini); işlem içinde (eski, yeni) çifti başına önbellek;
+     fiziksel sayaçtan (cagri, TA2_OP_FIZ tavanı); çağrı yapılamazsa null (kart "doğrulanamadı" → işaretsiz). Hakem tek başına kabul kanıtı değildir (ta2AnlamKarar). */
+  const anOn = new Map<string, Ta2V | null>(), anah = (a: Ta2Aday) => ta2Duz(a.eski) + "\u0001" + ta2Duz(a.yeni);
+  const anlam: Ta2AnlamFn = async (L) => { const U = L.filter((a) => !anOn.has(anah(a)));
+    if (U.length) {
+      const gOk = !!gk && !aiGeride(o.simdi()), sg = yazar === "gemini" ? (qk ? "groq" : gOk ? "gemini" : "") : (gOk ? "gemini" : qk ? "groq" : "");
+      if (!sg || !opA || opA.f >= TA2_OP_FIZ || !(await cagri(opA))) { anIz = Object.assign(anIz || {}, { durum: sg ? "butce" : "saglayici_yok", n: ((anIz && anIz.n) || 0) + U.length }); }
+      else { const sA = TA2_SISTEM_ANLAM(dil), uA = ta2AnlamIstek(U, B.istek, dil), t0 = o.simdi();
+        const r = sg === "groq" ? await aiGroq(po, qk, sA, uA) : await gmCagir(po, gk, aiModel("onarim", o.env), sA, [{ text: uA }], { maxTok: 2400, zamanMs: TA_ZAMAN });
+        console.log(JSON.stringify(aiLog(sg, "tek_asetat_anlam", r)));
+        const V = r.durum === "tamam" ? ta2AnlamCoz(r.metin, U) : U.map(() => null), ok = V.filter((x) => !!x).length;
+        anIz = { durum: r.durum === "tamam" ? (ok === U.length ? "tamam" : "kismi") : r.durum, saglayici: sg, yazar: yazar || null, ayniAile: sg === yazar, ms: (anIz && anIz.ms || 0) + (o.simdi() - t0), n: ((anIz && anIz.n) || 0) + U.length, ok: ((anIz && anIz.ok) || 0) + ok, cagri: ((anIz && anIz.cagri) || 0) + 1 };
+        if (r.durum === "tamam") U.forEach((a, n) => anOn.set(anah(a), V[n])); } }
+    return L.map((a) => anOn.get(anah(a)) || null); };
   const ekPay = async (gerek: number) => { if (!opA || opA.f + gerek > TA2_OP_FIZ) return false;
-    if (!bl.db) { const v = ekDurum.harcanan.get(bl.id); return !!v && (v.f || 0) + gerek + 2 * Math.max(0, bl.n - v.n) <= EK_FIZIKSEL; }
+    if (!bl.db) { const v = ekDurum.harcanan.get(bl.id); return !!v && (v.f || 0) + gerek + 2 * Math.max(0, bl.n - v.n - 1) <= EK_FIZIKSEL; }      /* AC-2: v.n yalnız onaylı uygulamalar; şu anki işlem sayılmaz (-1) */
     const j = await ekRpc(o.depo, "sunum_ek_al", { p_id: bl.id }); if (!j) return false; const fz = Math.max(0, Math.floor(Number(j.fiziksel) || 0)), hr = Math.max(0, Math.floor(Number(j.harcanan) || 0));
-    return fz + gerek + 2 * Math.max(0, bl.n - hr) <= (Number(j.tavan) >= EK_FIZIKSEL ? EK_FIZIKSEL : 4); };
-  const isle = async (sg: string, r: any) => { deneme.push({ saglayici: sg, durum: r.durum, ms: r.ms }); sonuclar.push(r); if (r.durum !== "tamam") return; const jj = jsonCoz(r.metin), v: any = s2 ? await ta2Dogrula(jj, B, hakem) : taDogrula(jj, B); if (s2 && !ilk) ilk = { j: jj, v }; deneme[deneme.length - 1].karar = v.ok ? "ok" : v.neden; if (v.ok) { son = v.slide; saglayici = sg; } else if (!son) son = { red: v.neden, ...(v.red && v.red.length ? { ayr: v.red.slice(0, 12) } : {}) }; };
+    return fz + gerek + 2 * Math.max(0, bl.n - hr - (Number(j.defter) >= 1 ? 1 : 0)) <= (Number(j.tavan) >= EK_FIZIKSEL ? EK_FIZIKSEL : 4); };      /* göç 20261220: harcanan şu anki işlemi içermez (-1); eski göçte içerir */
+  const isle = async (sg: string, r: any) => { deneme.push({ saglayici: sg, durum: r.durum, ms: r.ms }); sonuclar.push(r); if (r.durum !== "tamam") return; yazar = sg; const jj = jsonCoz(r.metin), v: any = s2 ? await ta2Dogrula(jj, B, hakem, anlam) : taDogrula(jj, B); if (s2 && !ilk) ilk = { j: jj, v }; deneme[deneme.length - 1].karar = v.ok ? "ok" : v.neden; if (v.ok) { son = v.slide; saglayici = sg; } else if (!son) son = { red: v.neden, ...(v.red && v.red.length ? { ayr: v.red.slice(0, 12) } : {}) }; };
   if (!(await ekKilitAl(o, bl, kimlik))) return bos("suruyor");
   const sonuclar: any[] = []; let hakS = "harcandi";      /* MASTER V3 FIX-03: işlem başına tek hak (ayır → denemeler aynı işlemde → bir kez sonuçlandır) */
   try {
-    const op = await ekAyir(o, bl, kimlik); if (!op) return bos("butce", { kalan: await ekKalanSon(o, bl, kimlik) }); opA = op;
+    const op = await ekAyir(o, bl, kimlik); if (!op) { const hs = await ekHakSon(o, bl, kimlik); return bos("butce", { kalan: hs.kalan, hakKalan: hs.hak, ...(hs.kalan > 0 ? { neden: "onizleme" } : {}) }); } opA = op;      /* AC-2: hak var ama açık önizlemeler tuttu → "onizleme" (önce uygula ya da vazgeç) */
     try {
       if (gk && !aiGeride(simdi) && await cagri(op)) { const r = await gmCagir(po, gk, aiModel("onarim", o.env), sistem, [{ text: user }], { maxTok: 2000, zamanMs: TA_ZAMAN }); console.log(JSON.stringify(aiLog("gemini", "tek_asetat", r))); await isle("gemini", r); }
       const icerikRed = son && son.red && son.red !== "zarf" && son.red !== "yazim" && son.red !== "uzun";      /* içerik reddi (kanıt yok/sayı/atıf) yedekle yinelenmez: aynı kaynakla aynı karar; bozuk yazım ve uzunluk aşımı (REBUILD 01) içerik değildir */
@@ -5302,16 +5528,20 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
         if (rv && rv.R.size && sg2 && await ekPay(2) && await cagri(op)) {
           const r2 = sg2 === "gemini" ? await gmCagir(po, gk, aiModel("onarim", o.env), sistem, [{ text: user + rv.metin }], { maxTok: 2000, zamanMs: TA_ZAMAN }) : await aiGroq(po, qk, sistem, user + rv.metin);
           console.log(JSON.stringify(aiLog(sg2, "tek_asetat_hedefli", r2))); deneme.push({ saglayici: sg2, durum: r2.durum, ms: r2.ms, hedefli: 1 }); sonuclar.push(r2); hedefliIz = { yapildi: 1, istenen: rv.R.size, duzelen: 0 };
-          if (r2.durum === "tamam") { const v2: any = await ta2Dogrula(ta2Birlestir((ilk as any).j, jsonCoz(r2.metin), rv.R), B, hakem); deneme[deneme.length - 1].karar = v2.ok ? "ok" : v2.neden;
+          if (r2.durum === "tamam") { yazar = sg2; B.ekGeri = new Map<number, string[]>(iz0.filter((x: any) => x && x.ga).map((x: any) => [x.i, [String(x.ga)]])); const v2: any = await ta2Dogrula(ta2Birlestir((ilk as any).j, jsonCoz(r2.metin), rv.R), B, hakem, anlam); deneme[deneme.length - 1].karar = v2.ok ? "ok" : v2.neden;
             const say = (x: any) => (x && !x.red ? (x.yuva || []).length + (x.ek || []).length : 0), d2 = v2.ok ? v2.slide : null;
             if (d2 && say(d2) > 0 && (!son || son.red || say(d2) > say(son) || (say(d2) === say(son) && (d2.redler || []).length < (son.redler || []).length))) { hedefliIz.duzelen = (d2.yuva || []).filter((y: any) => rv!.R.has(y.i)).length; son = d2; saglayici = saglayici || sg2; } }
-          else hedefliIz.hata = r2.durum; } }
+          else hedefliIz.hata = r2.durum; }
+        else if (B.anlam && iz0.some((x: any) => x && x.ga) && await ekPay(1)) {      /* ikinci yazım yapılamadı/gerekmedi: yerel geri yerleştirme adayları yine BÜTÜN METİN olarak hakemden geçer (tek ek hakem çağrısı) */
+          B.ekGeri = new Map<number, string[]>(iz0.filter((x: any) => x && x.ga).map((x: any) => [x.i, [String(x.ga)]])); hedefliIz = { yapildi: 0, geri: 1, istenen: B.ekGeri.size, duzelen: 0 };
+          const v3: any = await ta2Dogrula((ilk as any).j, B, hakem, anlam), say3 = (x: any) => (x && !x.red ? (x.yuva || []).length + (x.ek || []).length : 0), d3 = v3.ok ? v3.slide : null;
+          if (d3 && say3(d3) > 0 && (!son || son.red || say3(d3) > say3(son) || (say3(d3) === say3(son) && (d3.redler || []).length < (son.redler || []).length))) { hedefliIz.duzelen = (d3.yuva || []).filter((y: any) => B.ekGeri.has(y.i)).length; son = d3; saglayici = saglayici || yazar; } } }
     /* ALE P1-01: v2'de hak yalnız kullanılabilir (denetimden geçmiş) öneri çıktıysa harcanır; sağlayıcı hatası, okunamayan çıktı ve denetim reddi iade. Fiziksel sayaç iade edilmez. */
-    } finally { const ia = s2 ? !(son && !son.red) : !son && sonuclar.every(ekIslenmedi); await ekSonuc(o, bl, kimlik, op, ia); if (ia) hakS = "iade"; }      /* son.red = model yanıt verdi → harcandı */
+    } finally { const ia = s2 ? !(son && !son.red) : !son && sonuclar.every(ekIslenmedi), mS = await ekSonuc(o, bl, kimlik, op, ia, !!(son && !son.red), ek2); if (mS) hakS = mS; else if (ia) hakS = "iade"; }      /* AC-2 (ek2): kullanılabilir öneri → "tutuldu" (hak uygulanınca harcanır), değilse "iade" (harcanmadı); eski kural: son.red = model yanıt verdi → harcandı */
   } finally { await ekKilitBirak(o, bl, kimlik); }
-  const kalan = await ekKalanSon(o, bl, kimlik);
-  if (son && !son.red) return { yanit: { v: 1, durum: "tamam", rid, saglayici, slide: son, deneme, kalan, hak: hakS, ...(hakemIz ? { hakem: hakemIz } : {}), ...(hedefliIz ? { hedefli: hedefliIz } : {}), ...(yeniden ? { mod: "yeniden" } : {}) }, log: { ev: "asetat_uret", rid, durum: "tamam", saglayici, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0, ...(hedefliIz ? { hedefli: hedefliIz } : {}), ...(s2 ? { s: 2, kabul: (son.yuva || son.maddeler || []).length + (son.ek || []).length, red: (son.redler || []).length } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(yeniden ? { mod: "yeniden" } : {}), ...(bl.db ? { depo: 1 } : {}) } };
-  return bos(son && son.red ? "red" : deneme.length ? "hata" : "anahtar_yok", { neden: son && son.red || null, ...(son && son.ayr ? { ayr: son.ayr } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(hedefliIz ? { hedefli: hedefliIz } : {}), deneme, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0, kalan, hak: hakS });
+  const { kalan, hak: hakKal } = await ekHakSon(o, bl, kimlik);
+  if (son && !son.red) return { yanit: { v: 1, durum: "tamam", rid, saglayici, slide: son, deneme, kalan, hakKalan: hakKal, hak: hakS, ...(hakS === "tutuldu" && opA ? { onay: { id: bl.id, op: (opA as EkOp).id } } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(anIz ? { anlam: anIz } : {}), ...(hedefliIz ? { hedefli: hedefliIz } : {}), ...(yeniden ? { mod: "yeniden" } : {}) }, log: { ev: "asetat_uret", rid, durum: "tamam", saglayici, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0, ...(hedefliIz ? { hedefli: hedefliIz } : {}), ...(s2 ? { s: 2, kabul: (son.yuva || son.maddeler || []).length + (son.ek || []).length, red: (son.redler || []).length } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(anIz ? { anlam: anIz } : {}), ...(yeniden ? { mod: "yeniden" } : {}), ...(bl.db ? { depo: 1 } : {}) } };
+  return bos(son && son.red ? "red" : deneme.length ? "hata" : "anahtar_yok", { neden: son && son.red || null, ...(son && son.ayr ? { ayr: son.ayr } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(anIz ? { anlam: anIz } : {}), ...(hedefliIz ? { hedefli: hedefliIz } : {}), deneme, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0, kalan, hakKalan: hakKal, hak: hakS });
 }
 
 /* ---------- #50 (Phase 8.2) İDDİA DOĞRULAMA: elle tetiklenen 'iddia_dogrula' eylemi (27.11.2026) ----------
@@ -5953,6 +6183,10 @@ Deno.serve(async (req) => {
         acik: async () => { try { const { data, error } = await sb.from("site_settings").select("value").eq("key", "icerik_onarim").maybeSingle(); if (error) return false; return idAcik((data as any)?.value, Date.now()); } catch { return false; } } });
       if (r.log) console.log(JSON.stringify(r.log));
       return J(r.yanit);
+    }
+    if (action === "ek_yenile" || action === "ek_bagla" || action === "ek_onayla" || action === "ek_vazgec") {      /* AC-2/AC-3: hak defteri; sağlayıcı çağrısı YOK */
+      if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi Acadia hak defterini kullanamaz; tam hesapla giriş yap." }, 403);
+      return J(await ekDefterIsle(action, body, u.user.id, { env: (k) => Deno.env.get(k), fetch, simdi: Date.now, rid: () => crypto.randomUUID().replace(/-/g, "").slice(0, 12), acik: async () => true, depo: ekDepoSec(sb) }));
     }
     if (action === "asetat_uret") {      /* #95-R2 §5: düşen tek plan öğesi, sınırlı sağlayıcı denemesi */
       if ((u.user as any).is_anonymous) return J({ error: "Misafir girişi Acadia tamamlamasını kullanamaz; tam hesapla giriş yap." }, 403);

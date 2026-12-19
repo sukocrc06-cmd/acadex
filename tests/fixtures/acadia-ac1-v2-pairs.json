@@ -1,0 +1,115 @@
+{
+ "not": "AC-1 kabulünün 11 gerçek (özgün → önerilen) kart çifti. Etiketler (B zararsız / C anlam kaybı) UYGULAYICI etiketidir, kör ya da bağımsız DEĞİL; metinler Gemini ile üretilmiş genel konulu sunumlardan, kişisel veri yok.",
+ "cift": [
+  {
+   "no": 1,
+   "islem": "op-K1-tr-uyku",
+   "kart": 5,
+   "dil": "tr",
+   "eski": "Yozgat Bozok Üniversitesi çalışmasına göre, akademik başarı düzeyi (GANO) ile uyku davranışları arasındaki farkların etki büyüklüğü düşüktür.",
+   "yeni": "Yozgat Bozok Üniversitesi çalışmasına göre, akademik başarı (GANO) ile uyku arasındaki farkın etkisi düşüktür.",
+   "sinif": "B",
+   "etiket_notu": "'etki büyüklüğü'→'etkisi', 'uyku davranışları'→'uyku' (terim/kapsam daraldı; gri)"
+  },
+  {
+   "no": 2,
+   "islem": "op-K7-en-yesil-alan",
+   "kart": 3,
+   "dil": "en",
+   "eski": "Quantitative research: Quantitative research on urban greening and well-being is limited with issues such as data heterogeneity, inconsistencies in methodologies and an overrepresentation of woodlands.",
+   "yeni": "Quantitative research: Data on urban greening and well-being is limited. Issues include mixed data, varied methods, and too much focus on woodlands.",
+   "sinif": "B",
+   "etiket_notu": "'Quantitative research'→'Data', 'heterogeneity'→'mixed data' (hafif)"
+  },
+  {
+   "no": 3,
+   "islem": "op-K2-tr-isi-adalari",
+   "kart": 1,
+   "dil": "tr",
+   "eski": "Uygulama alanı sınırlı olan dikey bahçeler, yapı cephelerinin taşıma kapasitesi, su drenaj sistemi entegrasyonu ve bakım gereksinimleri nedeniyle yüksek başlangıç maliyetleri ve operasyonel zorluklar ortaya çıkar; bu da geniş ölçekli benimsenmesini engelleyebilir. [1, 3]",
+   "yeni": "Dikey bahçelerin uygulama alanı sınırlıdır. Yapıların taşıma kapasitesi, su drenajı ve bakım gereksinimleri yüksek maliyetler ve zorluklar çıkarır. Bu durum geniş ölçekli kullanımını engelleyebilir. [1, 3]",
+   "sinif": "C",
+   "etiket_notu": "'yüksek başlangıç maliyetleri'→'yüksek maliyetler', 'operasyonel', 'yapı cepheleri'→'yapılar' (kapsam niteleyicisi düştü)"
+  },
+  {
+   "no": 4,
+   "islem": "op-K7-en-yesil-alan",
+   "kart": 1,
+   "dil": "en",
+   "eski": "Physical activity: Parks and tree-lined streets provide safe and inviting spaces for walking, cycling, and recreation, which in turn reduce risks of obesity, heart disease, and diabetes while supporting healthier lifestyles.",
+   "yeni": "Physical activity: Parks and tree-lined streets offer safe spaces for walking, cycling, and play. These cut risks of obesity, heart disease, and diabetes while supporting healthy habits.",
+   "sinif": "B",
+   "etiket_notu": "'inviting' düştü, 'recreation'→'play' (hafif)"
+  },
+  {
+   "no": 5,
+   "islem": "op-K7-en-yesil-alan",
+   "kart": 0,
+   "dil": "en",
+   "eski": "Stress reduction: A connection with nature helps lower stress hormone levels, reduces the tendency to anxiety and depression, and improves mood and emotional regulation through promoting calmness as well as cognitive and physiological restoration.",
+   "yeni": "Stress reduction: Nature links help lower stress hormones and ease anxiety and depression. They boost mood and emotional balance by bringing calm and mental and body recovery.",
+   "sinif": "B",
+   "etiket_notu": "eşanlamlı/kısaltma ('stress hormone levels'→'stress hormones', 'restoration'→'recovery')"
+  },
+  {
+   "no": 6,
+   "islem": "op-K3-tr-yz-egitim",
+   "kart": 0,
+   "dil": "tr",
+   "eski": "Yapay zekâ, insan zekâsını taklit eden ve öğrenme, problem çözme ile dil işleme gibi bilişsel işlevleri yerine getiren sistemlerdir.",
+   "yeni": "Yapay zekâ, insan zekâsını taklit eden ve öğrenme, problem çözme, dil işleme gibi zihinsel görevleri yapan sistemlerdir.",
+   "sinif": "B",
+   "etiket_notu": "'bilişsel işlevler'→'zihinsel görevler' (eşanlamlı)"
+  },
+  {
+   "no": 7,
+   "islem": "op-K5-en-gamification",
+   "kart": 1,
+   "dil": "en",
+   "eski": "Systematic reviews identify a short list of mechanics—e.g., streaks and progress rings—that consistently predict higher engagement when aligned with course outcomes.",
+   "yeni": "Systematic reviews show that streaks and progress rings predict higher engagement when they match course outcomes.",
+   "sinif": "C",
+   "etiket_notu": "'consistently' ve 'a short list of mechanics—e.g.' düştü; örnek listesi kesin iddiaya döndü"
+  },
+  {
+   "no": 8,
+   "islem": "op-K1-tr-uyku",
+   "kart": 3,
+   "dil": "tr",
+   "eski": "Uykusuzluk ve düşük uyku kalitesi, dikkat eksikliği ve hafıza zayıflığı yaratarak sınav performansında %20'ye varan düşüşlere yol açmaktadır. [1, 3, 5, 6]",
+   "yeni": "Uykusuzluk, dikkat eksikliği ve hafıza zayıflığı yapıp sınavda %20'ye varan düşüşe yol açar. [1, 3, 5, 6]",
+   "sinif": "C",
+   "etiket_notu": "'ve düşük uyku kalitesi' (ayrı etken) düştü; 'yaratarak'→'yapıp' dil bozuldu"
+  },
+  {
+   "no": 9,
+   "islem": "op-K5-en-gamification",
+   "kart": 0,
+   "dil": "en",
+   "eski": "Gamified elements such as points, badges and leaderboards foster active participation, increasing reported engagement levels in university courses.",
+   "yeni": "Points, badges and leaderboards encourage active participation, raising reported engagement levels in university courses.",
+   "sinif": "B",
+   "etiket_notu": "'Gamified elements such as'→ çıplak üç örnek (örnek ifadesi kayboldu; hafif)"
+  },
+  {
+   "no": 10,
+   "islem": "op-K2-tr-isi-adalari",
+   "kart": 0,
+   "dil": "tr",
+   "eski": "Dikey bahçeler, mikro vaha konseptinde yer alarak yüzey sıcaklıklarını düşürür, yağmur suyunun sünger etkisiyle zemine geçişini sağlar ve biyoçeşitliliği artırır; bu çoklu fayda, kentsel mikro iklimde ısı adası etkisini hafifletmeye katkıda bulunur.",
+   "yeni": "Dikey bahçeler mikro vaha oluşturarak yüzey sıcaklıklarını düşürür. Yağmur suyunu tutarak zemine geçişini sağlar ve biyoçeşitliliği artırır. Bu faydalar kentsel ısı adası etkisini hafifletir.",
+   "sinif": "C",
+   "etiket_notu": "'katkıda bulunur'→'hafifletir' (çekimserlik sertleşti); 'mikro iklimde' düştü"
+  },
+  {
+   "no": 11,
+   "islem": "op-K3-tr-yz-egitim",
+   "kart": 2,
+   "dil": "tr",
+   "eski": "Öğretim süreçlerini daha verimli kılmak, öğrenci motivasyonunu artırmak ve eğitimde fırsat eşitliğini desteklemek amacıyla stratejik politikalar geliştirilmektedir.",
+   "yeni": "Öğretim süreçlerini verimli kılmak, öğrenci motivasyonunu artırmak ve fırsat eşitliğini desteklemek için politikalar geliştiriliyor.",
+   "sinif": "C",
+   "etiket_notu": "'daha verimli'→'verimli', 'eğitimde fırsat eşitliği'→'fırsat eşitliği', 'stratejik' düştü"
+  }
+ ]
+}

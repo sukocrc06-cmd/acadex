@@ -26,6 +26,7 @@ const INK = readSource('js/acadex-ink.js');
 const MIG = '20261215_sunum_ek_bilet.sql';
 const SQL = readSource('supabase/migrations/' + MIG);
 const SQL_KOD = SQL.replace(/--[^\n]*/g, '');
+const SQL20_KOD = readSource('supabase/migrations/20261220_sunum_ek_defter.sql').replace(/--[^\n]*/g, '');      /* AC-2/AC-3: deftere dayalı yeni RPC'ler; bu dosyadaki depo düzeneği ESKİ göçle (20261215) koşar = geri uyum kanıtı, yeni sözleşme tests/acadia-ac2-ac3.js'te */
 const EK_HAK = +(/const EK_HAK = (\d+)/.exec(SRV_K) || [])[1];
 
 const U1 = '11111111-1111-4111-8111-111111111111', U2 = '22222222-2222-4222-8222-222222222222', U3 = '33333333-3333-4333-8333-333333333333', MISAFIR = '99999999-9999-4999-8999-999999999999';
@@ -56,7 +57,7 @@ const TO_IS = () => [IS('Bu madde aslında gereğinden uzun yazılmış bir aç�
 const TO_OK = (is) => JSON.stringify({ repairs: [{ issue_code: is[0].kod, proposal_type: 'wording_only', targets: [{ element_id: is[0].hedefler[0].element_id, expected_text_hash: is[0].hedefler[0].hash, replacement_text: 'Bu madde gereğinden uzun yazılmış bir açıklama cümlesidir ve kısaltılabilir.' }], evidence: [], preserved_facts: [], added_facts: [], reason: 'kısa', limitations: [] }] });
 
 /* ---------------- depo: PGlite üstünde gerçek işlevler (çağıranın kimliği oturumdan; PGlite rol değişimi eşzamanlı değil → sıralı) ---------------- */
-const TIP = { p_id: 'text', p_exp: 'bigint', p_kayit: 'jsonb', p_max: 'int', p_ms: 'int', p_op: 'text', p_iade: 'boolean' };
+const TIP = { p_sunum: 'uuid', p_sonuc: 'text', p_id: 'text', p_exp: 'bigint', p_kayit: 'jsonb', p_max: 'int', p_ms: 'int', p_op: 'text', p_iade: 'boolean' };
 const cagir = async (q, ad, arg) => { const k = Object.keys(arg);
   const r = await q('select public.' + ad + '(' + k.map((x, i) => x + ' => $' + (i + 1) + '::' + TIP[x]).join(', ') + ') as r', k.map((x) => (x === 'p_kayit' ? JSON.stringify(arg[x]) : arg[x])));
   return r.hata ? { data: null, error: { code: r.hata } } : { data: r.rows[0].r, error: null }; };
@@ -125,11 +126,12 @@ test('A1 göç güvenliği: RLS açık, politika yok, tabloya doğrudan yetki yo
 test('A2 sunucu ↔ göç: ekRpc ile çağrılan işlev adları ve parametre adları göçtekiyle birebir; ayrıcalıklı istemci yok (createClient tek, anon + kullanıcı oturumu); depo yalnız o.depo / ekBilet(…, ekDepoSec(sb))', () => {
   const kod = SRV_K.replace(/\/\*[\s\S]*?\*\//g, '');
   const cag = [...kod.matchAll(/ekRpcR?\([^,]+, "(\w+)", \{([^\n]*?)\}\)/g)].map((m) => [m[1], [...m[2].matchAll(/\b(p_\w+):/g)].map((x) => x[1]).sort()]);
-  const sql = Object.fromEntries([...SQL_KOD.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)].map((m) => [m[1], m[2].split(',').map((x) => x.trim().split(/\s+/)[0]).filter(Boolean).sort()]));
-  assert.deepEqual([...new Set(cag.map((x) => x[0]))].sort(), ['sunum_ek_al', 'sunum_ek_ayir', 'sunum_ek_birak', 'sunum_ek_cagri', 'sunum_ek_harca', 'sunum_ek_kaydet', 'sunum_ek_kilit', 'sunum_ek_sonuc']);      /* MASTER V3 FIX-03: harca yalnız eski taslak yedeği */
+  const sql = Object.fromEntries([...(SQL_KOD + SQL20_KOD).matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)].map((m) => [m[1], m[2].split(',').map((x) => x.trim().split(/\s+/)[0]).filter(Boolean).sort()]));
+  assert.deepEqual([...new Set(cag.map((x) => x[0]))].sort(), ['sunum_ek_al', 'sunum_ek_ayir', 'sunum_ek_bagla', 'sunum_ek_birak', 'sunum_ek_bitir', 'sunum_ek_cagri', 'sunum_ek_harca', 'sunum_ek_kaydet', 'sunum_ek_kilit', 'sunum_ek_sonuc', 'sunum_ek_yenile']);      /* MASTER V3 FIX-03: harca yalnız eski taslak yedeği; AC-2/AC-3: bitir/bagla/yenile 20261220'de; onayla/vazgec adı koşullu (aşağıda) */
   cag.forEach(([ad, k]) => assert.deepEqual(k, sql[ad], ad));
+  assert.match(kod, /kip === "onayla" \? "sunum_ek_onayla" : "sunum_ek_vazgec", \{ p_id: b\.id, p_op: op \}/); assert.deepEqual(sql.sunum_ek_onayla, ['p_id', 'p_op']); assert.deepEqual(sql.sunum_ek_vazgec, ['p_id', 'p_op']);
   assert.deepEqual((kod.match(/createClient\([^\n]*/g) || []).length, 1); assert.match(kod, /ekBilet\(gizli, u\.user\.id, Date\.now\(\), ekK, ekDepoSec\(sb\)\)/);
-  assert.equal((kod.match(/depo: ekDepoSec\(sb\)/g) || []).length, 2, 'asetat_uret + toplu_onar');
+  assert.equal((kod.match(/depo: ekDepoSec\(sb\)/g) || []).length, 3, 'asetat_uret + toplu_onar + defter eylemleri (AC-3)');
   assert.match(kod, /const ekDepoSec = \(sb: any\) => \(String\(Deno\.env\.get\("SUNUM_EK_DEPO"\) \|\| ""\)\.trim\(\)\.toLowerCase\(\) === "kapali" \? null : sb \|\| null\);/);
   assert.match(kod, /if \(x\.o !== EK_ORNEK && x\.o !== "db"\) return \{ red: "ornek" as const \};/);
 });
@@ -141,9 +143,14 @@ test('A3 istemci: süresi dolmuş bilet "sure", farklı derlemeli sunucu destesi
   assert.equal(f({ ekBilet: bil(Date.now() - 1) }), 'sure'); assert.equal(f({ ekBilet: bil(Date.now() + 60000) }), '');
   assert.equal(f({ ekBilet: bil(Date.now() + 60000), kapi: { uyumsuz: 1 } }), 'surum'); assert.equal(f({ ekBilet: bil(Date.now() + 60000), kapi: { eksik: 1 } }), 'surum');
   assert.equal(f({ ekBilet: { p: '{"v":1,"taklit":1}', sig: 'x' } }), '', 'okunamayan/taklit bilet: karar sunucunun');
-  assert.match(INK, /    if \(!y \|\| !y\.ekBilet\) return 'bilet';\n    var ebd = ekBiletDurum\(y\); if \(ebd\) return ebd;/);
+  assert.match(INK, /    if \(!y\) return 'bilet'; var ebd = ekDurumD\(d\); if \(ebd\) return ebd;/);      /* AC-3: eksik/süresi dolmuş bilet yalnız yenilenemeyen (kayıtsız ya da misafir) destede engel; 'surum' her zaman */
   assert.match(INK, /var ebd = ekBiletDurum\(y\); if \(ebd\) return Promise\.resolve\(\{ red: ebd \}\);/);
-  assert.match(INK, /if \(!y \|\| !y\.ekBilet \|\| ekBiletDurum\(y\) \|\| IM_EK_CAGRI/);
+  assert.match(INK, /if \(!y \|\| ekDurumD\(d\) \|\| IM_EK_CAGRI/);
+  { const g = INK.slice(INK.indexOf('  var ekYenilenebilir = function'), INK.indexOf('  var ekHazir = function')), isU = (x) => /^[0-9a-f]{8}-/.test(x);
+    const dd = vm.runInNewContext(b + '\n' + g + '; ekDurumD', { isUuid: isU, ekGecD: () => ({}) });
+    assert.equal(dd({ yol: { k: 'research', ekBilet: bil(Date.now() - 1) }, dbId: null }), 'sure', 'kayıtsız deste (sunum kimliği yok): yenilenemez'); assert.equal(dd({ yol: { k: 'research', ekBilet: bil(Date.now() - 1) }, dbId: '11111111-1111-4111-8111-111111111111' }), '', 'kayıtlı deste: kullanımda yenilenir');
+    assert.equal(dd({ yol: { k: 'research' }, dbId: '11111111-1111-4111-8111-111111111111' }), '', 'bilet hiç yok (başka tarayıcı): yenilenir'); assert.equal(dd({ yol: { k: 'research', kapi: { uyumsuz: 1 }, ekBilet: bil(Date.now() + 5e4) }, dbId: '11111111-1111-4111-8111-111111111111' }), 'surum', 'sürüm uyuşmazlığı yenilemeyle düzelmez');
+    assert.equal(dd({ yol: { k: 'local' }, dbId: '11111111-1111-4111-8111-111111111111' }), 'bilet', 'araştırma yolu dışındaki deste'); }
   assert.match(INK, / sure: 'Ek yapay zekâ işlemlerinin süresi doldu/); assert.match(INK, / surum: 'Sunum, uygulamanın bu sürümünden farklı/);
   assert.match(INK, / sure: 'The time window for extra AI actions has ended/); assert.match(INK, / surum: 'The presentation was generated by a different server version/);
   assert.equal(/var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1], /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1]);
@@ -230,7 +237,7 @@ test('C1 depo onay verince bilet o:"db" taşır; satırda sahip, imzalı kayıt 
   if (!(await pg())) return atla('C1');
   const A = sunucu({ ornek: 'a1a1a1a1a1a1a1a1' }), j = await A.uret(U1), b = bilgi(j); assert.equal(b.o, 'db');
   const s = await satir(b.id); assert.equal(s.user_id, U1); assert.equal(s.harcanan, 0); assert.match(s.kayit.s, /^[0-9a-f]{64}$/);
-  const k = JSON.parse(s.kayit.j); assert.deepEqual(Object.keys(k).sort(), ['dusen', 'parca', 'rev', 'uret']); assert.ok(k.dusen.length >= 1 && k.uret.length >= 1 && k.parca.length >= 1); assert.ok(k.parca.every((x) => Array.isArray(x) && x.length === 4 && /^[0-9a-f]{64}$/.test(x[0])));
+  const k = JSON.parse(s.kayit.j); assert.deepEqual(Object.keys(k).sort(), ['dusen', 'istek', 'parca', 'rev', 'uret']);      /* ALE P0-02'den beri kayıt istek metninin özetini de taşır (bu görev öncesi de kırıktı) */ assert.ok(k.dusen.length >= 1 && k.uret.length >= 1 && k.parca.length >= 1); assert.ok(k.parca.every((x) => Array.isArray(x) && x.length === 4 && /^[0-9a-f]{64}$/.test(x[0])));
   for (const [ad, o] of [['yok', { depo: yokRpc }], ['hata', { depo: hataRpc }], ['kapali', { env: { SUNUM_EK_DEPO: 'kapali' } }]]) {
     const X = sunucu(Object.assign({ ornek: 'b2b2b2b2b2b2b2b2' }, o)), jx = await X.uret(U1); assert.equal(bilgi(jx).o, 'b2b2b2b2b2b2b2b2', ad);
     if (ad === 'kapali') assert.equal(X.S.say.rpc.sunum_ek_kaydet, undefined, 'kapalıyken depoya yazma denemesi yok'); }
@@ -310,7 +317,7 @@ test('C-M mutasyon: depo sayacı atlanırsa (ekHarcaA hep true) örnekler arası
   const j0 = await A0.uret(U1); await A0.bir(U1, TA(j0)); await B0.bir(U1, TAY(j0)); await A0.bir(U1, TA(j0)); assert.equal(A0.S.say.g + B0.S.say.g, 0, 'yalnız ayırma atlanınca depo ayrılmamış işleme çağrı vermez');
   const m1 = degis(m0, CAG, '  op.f++; return true; };'), A = sunucu({ ornek: 'a1a1a1a1a1a1a1a1', kaynak: m1, gemini: () => gm(TA_OK) }), B = sunucu({ ornek: 'b9b9b9b9b9b9b9b9', kaynak: m1, gemini: () => gm(TA_OK) });
   const j = await A.uret(U1); await A.bir(U1, TA(j)); await B.bir(U1, TAY(j)); await A.bir(U1, TA(j)); assert.ok(A.S.say.g + B.S.say.g > 2, 'mutasyon ısırmadı (sayaç): ' + (A.S.say.g + B.S.say.g));
-  const IMZA = '  if (!(await crypto.subtle.verify("HMAC", b.anah, sig, new TextEncoder().encode(ekKayitIz(b.id, uid, b.exp, k.j))))) return null;';
+  const IMZA = '  if (!(await crypto.subtle.verify("HMAC", b.anah, sig, new TextEncoder().encode(ekKayitIz(b.id, uid, b.kx || b.exp, k.j))))) return null;';
   const m2 = degis(SRV_K, IMZA, ''), C = sunucu({ ornek: 'a1a1a1a1a1a1a1a1', kaynak: m2 }), D = sunucu({ ornek: 'bababababababab0', kaynak: m2, gemini: () => gm(TA_OK) });
   const j2 = await C.uret(U1); await P.kok("update public.sunum_ek_bilet set kayit = jsonb_set(kayit, '{s}', to_jsonb(repeat('0', 64))) where id = $1", [bilgi(j2).id]);
   assert.equal((await D.bir(U1, TA(j2))).j.durum, 'tamam', 'mutasyon ısırmadı (imza)');

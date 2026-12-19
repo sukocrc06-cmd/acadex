@@ -284,7 +284,10 @@ test('R3F-EK2 (§5) tek asetat yanıtı ek anlam denetimi ya da akademik onarım
   const fn = SRV_K.slice(SRV_K.indexOf('async function tekAsetat('), SRV_K.indexOf('/* ---------- #50 (Phase 8.2)'));
   /* REBUILD 02 (BİLEREK değişen sayı): tekAsetat içinde iki çağrı yeri daha var: aynı işlemin TEK hedefli düzeltmesi (Gemini ya da Groq). İkisi de deneme listesine ve
      fiziksel sayaca yazılır (yukarıdaki "HTTP sayısı = sağlayıcı denemesi" eşitliği sürer); başka sağlayıcı çağrısı (anlam denetimi, akademik onarım) yok. */
-  assert.equal((fn.match(/gmCagir\(|aiGroq\(|yardim\(|motorFetch\(|o\.fetch\(/g) || []).length, 4, 'tekAsetat içinde dört sağlayıcı çağrı yeri (Gemini, Groq yedeği, hedefli düzeltme Gemini/Groq)');
+  /* AC-1 KART V2 (BİLEREK değişen sayı): kart sadeleştirmede TEK toplu anlam hakemi (Gemini ya da Groq; yazardan farklı sağlayıcı) eklendi: iki çağrı yeri daha, ikisi de `anlam`
+     kapanışında ve fiziksel sayaçtan (cagri(opA), TA2_OP_FIZ tavanı) geçer; ilk sürüm (s=1) yolunda çağrılmaz (yukarıdaki n === 1). Başka sağlayıcı çağrısı yok. */
+  assert.equal((fn.match(/gmCagir\(|aiGroq\(|yardim\(|motorFetch\(|o\.fetch\(/g) || []).length, 6, 'tekAsetat içinde altı sağlayıcı çağrı yeri (Gemini, Groq yedeği, hedefli düzeltme Gemini/Groq, V2 anlam hakemi Gemini/Groq)');
+  const an = fn.slice(fn.indexOf('const anlam: Ta2AnlamFn'), fn.indexOf('const ekPay = async')); assert.equal((an.match(/gmCagir\(|aiGroq\(/g) || []).length, 2, 'hakem çağrı yerleri yalnız anlam kapanışında'); assert.match(an, /opA\.f >= TA2_OP_FIZ \|\| !\(await cagri\(opA\)\)/);
   const hd = fn.slice(fn.indexOf('REBUILD 02 HEDEFLİ DÜZELTME'), fn.indexOf('const v2: any = await ta2Dogrula')); assert.equal((hd.match(/gmCagir\(|aiGroq\(/g) || []).length, 2, 'ek iki çağrı yeri hedefli blokta'); assert.match(hd, /deneme\.push\(\{ saglayici: sg2[^}]*hedefli: 1/); assert.match(hd, /await ekPay\(2\) && await cagri\(op\)/);
   const ink = read('js/acadex-ink.js'), ak = ink.slice(ink.indexOf('  var imAkMetin = function'), ink.indexOf('  var imAkDuz = function')) + ink.slice(ink.indexOf('  var imAkDuz = function'), ink.indexOf('\n', ink.indexOf('  var imAkDuz = function') + 2000));
   assert.ok(!/\bfn\(|fetch\(|imTekCagir/.test(ak), 'akademik onarım (imAkDuz/imAkMetin) yereldir, sağlayıcı çağrısı yok');
@@ -301,7 +304,7 @@ test('R3-TA4 yetki ve girdi: oturumsuz 401, misafir 403, bozuk JSON / eksik plan
   assert.deepEqual(r.R.map((x) => x.j.durum), ['tamam', 'tamam', 'tamam', 'tamam', 'tamam', 'tamam', 'sinir', 'sinir']); assert.equal(gs, 6);
 });
 test('R3-TA-M mutasyon: sunucu sayacı (ekHarca) kaldırılırsa hak aşılır; kilit kaldırılırsa yinelenen eşzamanlı istek ikinci model çağrısı yapar (R3-TA2/R3-TA3 yakalar)', async () => {
-  let gs = 0; let m = derle(degis(SRV_K, ' v.n++; v.ops.set(op.id, "r");', ' v.ops.set(op.id, "r");'));      /* MASTER V3 FIX-03: hak sayacı ekAyir'da (işlem başına); kalkınca yalnız fiziksel tavan (4) kalır */
+  let gs = 0; let m = derle(degis(degis(SRV_K, 'if (v.n + ekTutma(v, o.simdi()) >= b.n || v.f >= EK_FIZIKSEL', 'if (v.f >= EK_FIZIKSEL'), 'v.ops.set(op.id, "c"); v.n++; return "harcandi";', 'v.ops.set(op.id, "c"); return "harcandi";'));      /* MASTER V3 FIX-03 / AC-2: hak sayacı ekAyir'da (harcanan + açık tutma < hak); kalkınca yalnız fiziksel tavan kalır */
   let r = await kos([TA(), TA({ butce: 99 }), TA({ butce: 99 })], { kaynak: m, geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.equal(gs, 3, 'sayaçsız: üç ek çağrı (mutasyon ısırdı)');
   gs = 0; m = derle(degis(degis(SRV_K, '  if (!bl.db && ekDurum.akis.has(bl.id)) return bos("suruyor");', ''), '  if (!(await ekKilitAl(o, bl, kimlik))) return bos("suruyor");', '  await ekKilitAl(o, bl, kimlik);'));      /* MASTER V3 F4: erken denetim + kilit alımı ikisi de kalkar */
   r = await kos([TA(), TA(), TA()], { kaynak: m, esZaman: true, geminiDiger: () => { gs++; return new Promise((ok) => setTimeout(() => ok(gm(TA_OK)), 60)); } }); assert.equal(gs, 2, 'kilitsiz: süren istek varken ikinci istek de model çağırır (sayaç yine ≤ 2 tutar)');
@@ -385,7 +388,7 @@ test('R4-B02c ortak hedefli bütçe (üretim başına ≤ 2 sağlayıcı denemes
 });
 test('R4-B02-M mutasyon: toplu onarımda bilet sayacı (ekHarca) kaldırılırsa Codex akışı (503 → Groq → otomatik toplu) 2\'yi aşar; kayıt bağı kaldırılırsa Codex sondası yeniden çağrı yapar', async () => {
   let gs = 0, qs = 0; const is = TO_IS();
-  const m = derle(degis(SRV_K, '  if (bl && !(op = await ekAyir(o, bl, kimlik))) return bos("butce", { kalan: await ekKalanSon(o, bl, kimlik) });', ''));      /* MASTER V3 FIX-03: sayaç ekAyir ile (işlem başına hak) */
+  const m = derle(degis(SRV_K, '  if (bl && !(op = await ekAyir(o, bl, kimlik))) { const hs = await ekHakSon(o, bl, kimlik); return bos("butce", { kalan: hs.kalan, hakKalan: hs.hak, ...(hs.kalan > 0 ? { neden: "onizleme" } : {}) }); }', ''));      /* MASTER V3 FIX-03 / AC-2: sayaç ekAyir ile (işlem başına hak; açık tutma dahil) */
   const r = await kos([TOP(), TOP(), TOP()], { kaynak: m, geminiDiger: () => { gs++; return gm(TO_OK(is)); } }); assert.ok(gs > 2, 'mutasyon ısırmadı (sayaç): ' + gs);
   const m2 = derle(degis(SRV_K, KOD_B02.plan, '  const kp = { id: pid, baslik: pb, amac: pl.amac };')); gs = 0;
   const y = await kos(TA({ plan: CODEX_B02.plan }), { kaynak: m2, geminiDiger: () => { gs++; return gm(TA_OK); } }); assert.equal(gs, 1, 'mutasyon ısırmadı (plan bağı)');
