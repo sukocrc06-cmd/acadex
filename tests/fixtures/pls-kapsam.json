@@ -1,0 +1,533 @@
+{
+ "aciklama": "Acadex PLS'in SmartPLS 4 yöntem ve özelliklerine yakınlığı (smartpls.com/documentation/algorithms-and-techniques listesi esas alındı). Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı. Ek Acadex özellikleri (Türkçe rehber, tarayıcıda çalışma, Stat/SEM köprüsü) sayılmaz.",
+ "guncel_faz": 1,
+ "ozellik": [
+  {
+   "grup": "Kestirim",
+   "ad": "PLS-SEM algoritması (Lohmöller yinelemesi)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "function kestir"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "İç ağırlık şemaları: yol, merkezsel, faktör",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "'centroid'"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Ölçüm modu A (yansıtıcı) ve B (biçimlendirici)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "Mod B"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Dış yükler ve dış ağırlıklar",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "yuk"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Yol katsayıları ve yol matrisi",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Yol katsayıları"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "R² ve düzeltilmiş R²",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Düzeltilmiş R²"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "İç ve dış VIF (eşdoğrusallık)",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Eşdoğrusallık"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Yapı puanları (görüntüle, indir, veriye ekle)",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "function puanEkle"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Yapı korelasyonları",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Yapı korelasyonları"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Eksik veri: ortalama ile değiştirme / liste boyu silme",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-motor.js",
+    "desen": "'liste'"
+   }
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Durdurma ölçütü ve azami yineleme ayarı, yakınsama raporu",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "aDur"
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Görsel model düzenleyici (yapı, gösterge, yol)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-tuval.js",
+    "desen": "function birak"
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Sonuçların diyagram üstünde gösterimi",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-tuval.js",
+    "desen": "R² "
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Veri içe aktarma (CSV, Excel, SPSS .sav)",
+   "agirlik": 3,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "ext === 'sav'"
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Proje kaydetme / açma, otomatik kayıt",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "acxpls"
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Örnek veri ve modeller",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/ornek-veri.js",
+    "desen": "const ORNEK"
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Çapraz yükler",
+   "agirlik": 2,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-cikti.js",
+    "desen": "Çapraz yükler"
+   }
+  },
+  {
+   "grup": "Arayüz",
+   "ad": "Diyagramı görüntü olarak dışa aktarma",
+   "agirlik": 1,
+   "faz": 1,
+   "durum": 1,
+   "kanit": {
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "function diyagramIndir"
+   }
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "Cronbach α",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "rho_A",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "Bileşik güvenirlik (rho_c)",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "AVE",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "Fornell-Larcker ölçütü",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "HTMT",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "HTMT güven aralığı (bootstrap)",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Ölçüm kalitesi",
+   "ad": "Gösterge tanımlayıcıları (ortalama, ss, çarpıklık, basıklık)",
+   "agirlik": 1,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yeniden örnekleme",
+   "ad": "Bootstrap (t, p, güven aralığı)",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yeniden örnekleme",
+   "ad": "Yüzdelik ve BCa güven aralıkları",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yapısal model",
+   "ad": "Toplam ve dolaylı etkiler",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yapısal model",
+   "ad": "Aracılık analizi (belirli dolaylı etkiler)",
+   "agirlik": 3,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yapısal model",
+   "ad": "f² etki büyüklüğü",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yapısal model",
+   "ad": "Blindfolding Q²",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Yapısal model",
+   "ad": "Model uyumu (SRMR, d_ULS, d_G, NFI)",
+   "agirlik": 2,
+   "faz": 2,
+   "durum": 0
+  },
+  {
+   "grup": "Tahmin",
+   "ad": "PLSpredict (Q²predict, RMSE/MAE, LM karşılaştırması)",
+   "agirlik": 3,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Tahmin",
+   "ad": "CVPAT",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Genişletilmiş ilişkiler",
+   "ad": "Düzenleyici etki (iki aşamalı, ürün göstergesi, ortogonal)",
+   "agirlik": 3,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Genişletilmiş ilişkiler",
+   "ad": "Basit eğim grafiği",
+   "agirlik": 2,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Genişletilmiş ilişkiler",
+   "ad": "Doğrusal olmayan (karesel) etki",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Genişletilmiş ilişkiler",
+   "ad": "Üst düzey yapılar (yinelenen gösterge, iki aşamalı)",
+   "agirlik": 2,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Tutarlı PLS (PLSc)",
+   "agirlik": 2,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Yeniden örnekleme",
+   "ad": "Tutarlı bootstrap",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Ağırlıklı PLS (WPLS)",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Model karşılaştırma",
+   "ad": "BIC, GM ve model seçimi",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Standartlaştırılmamış sonuçlar ve ikili/kontrol değişkenleri",
+   "agirlik": 1,
+   "faz": 3,
+   "durum": 0
+  },
+  {
+   "grup": "Heterojenlik",
+   "ad": "MICOM ölçme değişmezliği",
+   "agirlik": 2,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Heterojenlik",
+   "ad": "Permütasyon çok gruplu analiz",
+   "agirlik": 2,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Heterojenlik",
+   "ad": "Bootstrap MGA (Henseler, parametrik, Welch-Satterthwaite)",
+   "agirlik": 2,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Segmentasyon",
+   "ad": "FIMIX-PLS",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Segmentasyon",
+   "ad": "PLS-POS",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Tahmin",
+   "ad": "IPMA önem-performans",
+   "agirlik": 2,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Tahmin",
+   "ad": "cIPMA ve NCA",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "İçsellik",
+   "ad": "Gaussian copula",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Doğrulama",
+   "ad": "CTA-PLS",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Doğrulama",
+   "ad": "Doğrulayıcı bileşik analizi (CCA)",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Doğrulama",
+   "ad": "GoF",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "Temel bileşenler analizi (PCA)",
+   "agirlik": 1,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Heterojenlik",
+   "ad": "Gruplar oluşturma ve grup bazlı kestirim",
+   "agirlik": 2,
+   "faz": 4,
+   "durum": 0
+  },
+  {
+   "grup": "Regresyon",
+   "ad": "Doğrusal regresyon (+ bootstrap)",
+   "agirlik": 2,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Regresyon",
+   "ad": "Lojistik regresyon",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Regresyon",
+   "ad": "PROCESS modelleri",
+   "agirlik": 2,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Kestirim",
+   "ad": "GSCA",
+   "agirlik": 1,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "CB-SEM",
+   "ad": "CB-SEM (Acadex SEM köprüsü)",
+   "agirlik": 2,
+   "faz": 5,
+   "durum": 0
+  },
+  {
+   "grup": "Rapor",
+   "ad": "Rapor dışa aktarma (Word, Excel, APA 7)",
+   "agirlik": 3,
+   "faz": 6,
+   "durum": 0
+  },
+  {
+   "grup": "Rapor",
+   "ad": "Diyagram yayını (SVG/PNG, yüksek çözünürlük, tema)",
+   "agirlik": 1,
+   "faz": 6,
+   "durum": 0
+  },
+  {
+   "grup": "Planlama",
+   "ad": "Örneklem büyüklüğü / güç analizi",
+   "agirlik": 1,
+   "faz": 6,
+   "durum": 0
+  }
+ ]
+}
