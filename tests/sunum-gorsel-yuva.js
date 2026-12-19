@@ -156,7 +156,7 @@ test('G6 Sunucu: aday listesi (cands), alaka puanı, destede olanı eleme, eski 
 });
 
 test('G7 İstemci kuralları: düzen ayrılmaz, uçuş denetimi, künye bağı, PPTX ön indirme, kaçış, boş kutu, kayıt', () => {
-  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map'));
+  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map"));
   assert.ok(!/s\.img && s\.img\.entity\)\) return 0;|vSay\.fo|vSay\.qf/.test(vs), 'fotoğraf için düzen ayıran kural kaldı');
   assert.match(vs, /if \(!VSIRA\[kind\]\) return 0;/);
   // uçuş: imza değiştiyse konmaz

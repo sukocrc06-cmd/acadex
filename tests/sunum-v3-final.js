@@ -416,7 +416,12 @@ else {
       { id: 's1', lay: 'list', notes: '', src: ['w1'], els: [{ id: 'h1', type: 'h', text: 'Buy Option' }, { id: 'u1', type: 'ul', text: 'Cash flow timeline: Initial outflow of 120,000 USD with zero subsequent operating cash flows in this simplified case.\nLease payments of 30,000 USD per year for 5 years paid at year end.\nGlobal equipment leasing volume reached 1,340 billion USD in 2023 [1].\nLease payments of 30,000 USD per year for 7 years.' }] }] };
     const kod = `var o = {}; ${YUKLE(D)} var deck = X.ic('deck'); o.v = [0, 1, 2, 3].map(function (i) { return X.ic('onAraVarsayim')({ as: 1, elId: 'u1', satir: i, kod: 'UNVERIFIED_NUMBERS' }, deck); }); o.u = [0, 1, 2].map(function (i) { return X.ic('onAraUygun')({ as: 1, elId: 'u1', satir: i, kod: 'UNVERIFIED_NUMBERS' }, deck); }); R.o = o;`;
     const o = await kosC(kod); assert.deepEqual(o.v, [true, true, false, false], 'kullanıcı satırları varsayım; kaynak sayısı ve kullanıcıda olmayan 7 yıl değil'); assert.deepEqual(o.u, [false, false, true]);
-    const m = await kosC(kod, degisC(ink, "if (DV.length && AD.length && AD.some(", "if (false && DV.length && AD.length && AD.some(")); assert.deepEqual(m.v.slice(0, 2), [false, false], 'mutasyon: kuru koşuda görülen arama geri gelir');
+    /* ALE P0-02 (18.12.2026): aynı satırları artık İKİ bağımsız bekçi tutuyor (verilen değer eşleşmesi + sayı sahipliği kapanışı kuSatir); eski arama ancak ikisi de kalkınca geri gelir.
+       Tek bekçi kalkınca öteki tutar (kullanıcının vakası web'de aranmaz). */
+    const MUT1 = ["if (DV.length && AD.length && AD.some(", "if (false && DV.length && AD.length && AD.some("], MUT2 = ["if (kuV && kuSatir(kuV, sat, en, kuKomsu(kuV, kuAsetatSatir(s), en))) return true;", "if (false && kuV) return true;"];
+    const m1 = await kosC(kod, degisC(ink, MUT1[0], MUT1[1])); assert.deepEqual(m1.v, [true, true, false, false], 'ilk bekçi kalkınca sayı sahipliği tutar');
+    const m2 = await kosC(kod, degisC(ink, MUT2[0], MUT2[1])); assert.deepEqual(m2.v, [true, true, false, false], 'sayı sahipliği kalkınca ilk bekçi tutar');
+    const m = await kosC(kod, degisC(degisC(ink, MUT1[0], MUT1[1]), MUT2[0], MUT2[1])); assert.deepEqual(m.v.slice(0, 2), [false, false], 'mutasyon: kuru koşuda görülen arama geri gelir');
   });
   test('T18 FIX-05 yön bekçisi: gerçek RAG A08 kısaltmasında izlenen nesne ("kalite düşüşleri izlenir") yön iddiası değildir → onarım reddedilmez; nesneyi düşürmek serbest; nesneyi çevirmek / gerçek yön iddiası eklemek yine "yon"; mutasyonda eski yanlış red geri gelir', async () => {
     const ESKI = 'Değerlendirme döngüsü — Getirme ve üretim çıktıları recall@k, MRR ve faithfulness gibi ölçütlerle düzenli aralıklarla ölçülür ve kalite düşüşleri izlenir.';

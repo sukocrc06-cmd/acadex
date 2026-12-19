@@ -44,7 +44,7 @@ const statsOf = (bb) => (bb || []).map((x) => { const m = String(x).split(' — 
 const arr = (x) => (Array.isArray(x) ? x : []);
 const { VARY, VSIRA, LAILE } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'txt',
   ILK + cut("var TINT = ['#DCE6FF'", '/* ---------- özetten taşınan zenginlik') + ';return { VARY, VSIRA, LAILE };')(E, head, statsOf, '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], arr, (x) => String(x == null ? '' : x).trim());
-const VS = cut('var vSay = {}, vSec', 'push(); var made = strips.map');
+const VS = cut('var vSay = {}, vSec', "if (mode === 'append') push(); else pushUretim(); var made = strips.map");
 const NS = cut('  var newSlide = function (kind, t, b, c) {', '  /* ---------- rendering ---------- */');
 const LAY = {};
 ['list', 'time', 'stat', 'two', 'quote', 'chart', 'table', 'cover', 'end', 'refs'].forEach((k) => { LAY[k] = { f: (t, bb) => head(t).concat([E('ul', 90, 160, 780, 340, { text: arr(bb).join('\n') })]) }; });
@@ -99,7 +99,7 @@ test('A1 tablolar, sınıflandırıcı, bantlar ve haritalar dondurulmuş Revizy
   const a = i + '    var DZ = (function () {\n'.length, b = ink.indexOf('\n      // ---------- ölçüm:', a);
   const govde = ink.slice(a, b).split('\n').map((x) => x.replace(/^    /, '')).join('\n');
   assert.equal(sha(govde), '780442e071bc43318b9d05484342349017bd141f29fb07252d9abc03b075f0be');
-  assert.ok(ink.indexOf('var DZ = (function () {') > ink.indexOf('var vSay = {}, vSec') && ink.indexOf('var DZ = (function () {') < ink.indexOf('push(); var made = strips.map'), 'DZ, eski düzeneklerin kestiği dilimin içinde olmalı');
+  assert.ok(ink.indexOf('var DZ = (function () {') > ink.indexOf('var vSay = {}, vSec') && ink.indexOf('var DZ = (function () {') < ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map"), 'DZ, eski düzeneklerin kestiği dilimin içinde olmalı');
 });
 
 test('A2 altın seri: iki iç destede seçimler dondurulmuş tasarımla aynı', () => {

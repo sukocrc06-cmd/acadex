@@ -207,7 +207,7 @@ test('B2c Acadia öneri denetimi (onKayip, onDenetle) yazım çeşidini kimlik k
   assert.equal(OK.onKayip('CO2 salımı %5 düştü.', 'CO salımı %5 düştü.'), true, 'CO2 → CO kayıp');
   assert.deepEqual(yeni('DSC geni %12.', 'DSC2 geni %12.'), ['dsc2'], 'DSC → DSC2 yeni kimlik'); assert.equal(OK.onKayip('H5N1 virüsü %3.', 'H5N2 virüsü %3.'), true);
   const od = cut(ink, '  var onDenetle = function (P, T, d) {', "return 'ad';");
-  assert.match(od, /kbA = idKimAnah\((?:artSil\()?y\)?\), kaA = idKimAnah\((?:artSil\()?eski\)?\), kp = idKimAnah\(pm\)/); assert.match(od, /ka\.some\(function \(w\) \{ return kbA\.indexOf\(w\) < 0; \}\)/); assert.match(od, /kb\.some\(function \(w\) \{ return kaA\.indexOf\(w\) < 0 &&/);
+  assert.match(od, /kbA = idKimAnah\((?:artSil\()?y\)?\), kaA = idKimAnah\((?:artSil\()?eski\)?\), kp = idKimAnah\(pm\)/); assert.match(od, /ka\.some\(function \(w\) \{ return kbA\.indexOf\(w\) < 0(?: && acK\.eski\.indexOf\(w\) < 0)?; \}\)/);      /* 18.12 Acadia çözüm motoru: bağlamda tanımlı kısaltma (acK) ek koşulu; yazım çeşidi kuralı aynı */ assert.match(od, /kb\.some\(function \(w\) \{ return kaA\.indexOf\(w\) < 0 &&/);
 });
 /* ------------------------------ C: kanıt durumları ------------------------------ */
 const NEDENLER = ['butce', 'kota', 'sinir', 'zaman', 'hata', 'yanit', 'red', 'donmedi'];

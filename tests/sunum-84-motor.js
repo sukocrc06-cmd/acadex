@@ -282,7 +282,10 @@ test('R3F-EK2 (§5) tek asetat yanıtı ek anlam denetimi ya da akademik onarım
   let n = 0; const r = await kos(TA({ meaningCheck: true, expandNotes: true }), { geminiDiger: () => { n++; return gm(TA_OK); }, groqDiger: () => { n++; return gq('{}'); } });
   assert.equal(r.j.durum, 'tamam'); assert.equal(n, r.j.deneme.length, 'HTTP sayısı = sağlayıcı denemesi'); assert.equal(n, 1);
   const fn = SRV_K.slice(SRV_K.indexOf('async function tekAsetat('), SRV_K.indexOf('/* ---------- #50 (Phase 8.2)'));
-  assert.equal((fn.match(/gmCagir\(|aiGroq\(|yardim\(|motorFetch\(|o\.fetch\(/g) || []).length, 2, 'tekAsetat içinde yalnız iki sağlayıcı çağrı yeri (Gemini, Groq yedeği)');
+  /* REBUILD 02 (BİLEREK değişen sayı): tekAsetat içinde iki çağrı yeri daha var: aynı işlemin TEK hedefli düzeltmesi (Gemini ya da Groq). İkisi de deneme listesine ve
+     fiziksel sayaca yazılır (yukarıdaki "HTTP sayısı = sağlayıcı denemesi" eşitliği sürer); başka sağlayıcı çağrısı (anlam denetimi, akademik onarım) yok. */
+  assert.equal((fn.match(/gmCagir\(|aiGroq\(|yardim\(|motorFetch\(|o\.fetch\(/g) || []).length, 4, 'tekAsetat içinde dört sağlayıcı çağrı yeri (Gemini, Groq yedeği, hedefli düzeltme Gemini/Groq)');
+  const hd = fn.slice(fn.indexOf('REBUILD 02 HEDEFLİ DÜZELTME'), fn.indexOf('const v2: any = await ta2Dogrula')); assert.equal((hd.match(/gmCagir\(|aiGroq\(/g) || []).length, 2, 'ek iki çağrı yeri hedefli blokta'); assert.match(hd, /deneme\.push\(\{ saglayici: sg2[^}]*hedefli: 1/); assert.match(hd, /await ekPay\(2\) && await cagri\(op\)/);
   const ink = read('js/acadex-ink.js'), ak = ink.slice(ink.indexOf('  var imAkMetin = function'), ink.indexOf('  var imAkDuz = function')) + ink.slice(ink.indexOf('  var imAkDuz = function'), ink.indexOf('\n', ink.indexOf('  var imAkDuz = function') + 2000));
   assert.ok(!/\bfn\(|fetch\(|imTekCagir/.test(ak), 'akademik onarım (imAkDuz/imAkMetin) yereldir, sağlayıcı çağrısı yok');
 });
@@ -308,15 +311,15 @@ test('R3-TA-M mutasyon: sunucu sayacı (ekHarca) kaldırılırsa hak aşılır; 
    örnek içi kaydına bağlı; plan ve parça kayıttan kurulur, uyuşmazlık sağlayıcı çağrısından ÖNCE reddedilir. B02-B: tek asetat ve OTOMATİK toplu onarım aynı
    sunucu sayacını paylaşır (üretim başına ≤ 2 hedefli ek deneme); kullanıcının elle başlattığı toplu onarım kendi sözleşmesinde. */
 const KOD_B02 = { plan: '  const kp = yeniden ? (pid ? (kay.uret || []).find((x) => x.id === pid) : undefined) : kay.dusen.find((x) => x.baslik === pb && x.id === pid); if (!kp) return bos("yetki", { neden: "plan" });',      /* MASTER V3 F3-07: yeniden kipte üretilmiş öğe (kay.uret) */
-  parca: '    for (const x of P) { const z = kay.parca.get(await ekOzet(x)); if (!z || (kid >= 0 && z.kid !== kid)) return bos("yetki", { neden: "parca" }); kid = z.kid; baslik = z.baslik; ps.push(z.metin.slice(0, TA_PARCA)); }' };
+  parca: '    for (const x of P) { const z = kay.parca.get(await ekOzet(x)); if (!z) return bos("yetki", { neden: "parca" }); const own = [z.kid, ...(z.ek || []).map((e) => e.kid)]; bs.set(z.kid, z.baslik); (z.ek || []).forEach((e) => { if (!bs.has(e.kid)) bs.set(e.kid, e.baslik); }); sah = sah ? sah.filter((k) => own.includes(k)) : own; if (!sah.length) return bos("yetki", { neden: "parca" }); ps.push(z.metin.slice(0, TA_PARCA)); }' };
 const CODEX_B02 = { plan: { id: 'p2', baslik: 'Quarterly revenue of hospital groups', amac: 'evidence' }, kaynaklar: [{ n: 9, baslik: 'Invented source', parca: ['Hospital groups reported revenue growth in every quarter of the year.'] }] };
 const TA_9 = JSON.stringify({ ok: true, bullets: ['Hospital groups reported revenue growth in every quarter [9]', 'Revenue grew in every quarter of the year [9]'], notes: 'Revenue grew.' });
-const KOD_B02H = { kont: '    if (n !== kid) return bos("yetki", { neden: "kaynak" });\n', push: 'kaynaklar.push({ n: kid, baslik, parca: ps }); }' };
+const KOD_B02H = { kont: '    if (!sah || !sah.includes(n)) return bos("yetki", { neden: "kaynak" });\n', push: 'kaynaklar.push({ n: kid, baslik, parca: ps }); }' };
 const ESKI_B02H = (s) => degis(degis(s, KOD_B02H.kont, ''), KOD_B02H.push, 'kaynaklar.push({ n, baslik, parca: ps }); }');
 test('R4-B02a Codex sondası ve yetki: başka plan + uydurma parça + [9] → çağrısız "yetki" (eski kod: tamam, kaynak [9]); değiştirilmiş plan/parça, kayıtsız kaynak, karışık kaynak → çağrısız; doğru plan + doğru parça → tamam', async () => {
   let gs = 0; const g = (y) => () => { gs++; return gm(y || TA_OK); };
   /* eski davranış (bağ kaldırılınca, = R4 öncesi kod): Codex sondası tamam döner */
-  const eski = derle(degis(degis(ESKI_B02H(SRV_K), KOD_B02.plan, '  const kp = { id: pid, baslik: pb, amac: pl.amac };'), KOD_B02.parca, '    for (const x of P) { kid = 0; baslik = String(k.baslik || ""); ps.push(String(x).slice(0, TA_PARCA)); }'));
+  const eski = derle(degis(degis(ESKI_B02H(SRV_K), KOD_B02.plan, '  const kp = { id: pid, baslik: pb, amac: pl.amac };'), KOD_B02.parca, '    for (const x of P) { ps.push(String(x).slice(0, TA_PARCA)); } bs.set(n, String(k.baslik || ""));'));
   let r = await kos(TA(CODEX_B02), { kaynak: eski, geminiDiger: g(TA_9) }); assert.deepEqual([r.j.durum, r.j.slide && r.j.slide.kaynak, gs], ['tamam', [9], 1], 'eski davranış yeniden üretildi: ' + JSON.stringify(r.j).slice(0, 200));
   gs = 0; r = await kos(TA(CODEX_B02), { geminiDiger: g(TA_9) }); assert.deepEqual([r.j.durum, r.j.neden, gs], ['yetki', 'plan', 0], 'Codex sondası çağrısız red');
   const K = (R, ON) => ON[0].j.sources.filter((s) => s.parca.length).map((s) => ({ n: s.id, baslik: s.title, parca: s.parca.map((p) => p.metin) }));
@@ -363,9 +366,12 @@ test('R4-B02c ortak hedefli bütçe (üretim başına ≤ 2 sağlayıcı denemes
   /* 3) Gemini 429 (işlenmedi) + Groq 408 (ağ geçidi: işlenmiş olabilir) → işlem harcanmış; iki işlem sonra çağrı yok */
   gs = qs = 0; r = await kos([TOP(), TOP(), TA()], { geminiDiger: gem(() => hataY(429)), groqDiger: grq(() => hataY(408)) });
   assert.deepEqual(r.R.map((x) => [x.j.durum, x.j.hak || null]), [['kota', 'harcandi'], ['hata', 'harcandi'], ['butce', null]], JSON.stringify(r.R.map((x) => x.j))); assert.deepEqual(r.R[0].j.deneme.length, 2); assert.equal(top(), 3, '429 geri çekilmesinde ikinci işlem yalnız Groq');
-  /* 3b) FIX-03: Gemini 429 + Groq 503 (ikisi de kesin işlenmedi) → hak iade; fiziksel 4 dolunca hak kalsa da çağrı yok */
-  gs = qs = 0; r = await kos([TOP(), TOP(), TOP(), TOP()], { geminiDiger: gem(() => hataY(429)), groqDiger: grq(() => hataY(503)) });
-  assert.deepEqual(r.R.map((x) => [x.j.durum, x.j.hak || null, x.j.kalan]), [['kota', 'iade', 2], ['hata', 'iade', 1], ['hata', 'iade', 0], ['butce', null, 0]], JSON.stringify(r.R.map((x) => x.j))); assert.equal(top(), 4, 'iade fiziksel tavanı açmaz');
+  /* 3b) FIX-03: Gemini 429 + Groq 503 (ikisi de kesin işlenmedi) → hak iade; fiziksel tavan dolunca hak kalsa da çağrı yok.
+     REBUILD 02 (BİLEREK değişen sayı): bellek bileti tavanı 4 → 8 = TA2_OP_FIZ (yazım + hakem + hedefli + hakem) × EK_HAK; 4'te ilk işlemin hedefli düzeltmesi
+     ikinci hakkın yazım+hakem payını yiyordu. İade yine tavanı açmaz: 429'dan sonra Gemini geri çekilmede, her işlem yalnız Groq (1 fiziksel) → 2+1×6 = 8.
+     Toplu onarımın kendi kullanıcı sınırı (6 / 10 dk) olduğundan son işlemler tek asetat (ayrı sayaç, aynı bilet). */
+  gs = qs = 0; r = await kos([TOP(), TOP(), TOP(), TOP(), TA(), TA(), TA(), TA()], { geminiDiger: gem(() => hataY(429)), groqDiger: grq(() => hataY(503)) });
+  assert.deepEqual(r.R.map((x) => [x.j.durum, x.j.hak || null, x.j.kalan]), [['kota', 'iade', 2], ['hata', 'iade', 2], ['hata', 'iade', 2], ['hata', 'iade', 2], ['hata', 'iade', 2], ['hata', 'iade', 1], ['hata', 'iade', 0], ['butce', null, 0]], JSON.stringify(r.R.map((x) => x.j))); assert.equal(top(), 8, 'iade fiziksel tavanı açmaz');
   /* 4) eşzamanlı tek + toplu aynı bilet */
   gs = qs = 0; const yavas = () => new Promise((ok) => setTimeout(() => ok(null), 60));
   r = await kos([TA(), TOP()], { esZaman: true, geminiDiger: gem(async (us, sys) => { await yavas(); return istem(us, sys); }) });

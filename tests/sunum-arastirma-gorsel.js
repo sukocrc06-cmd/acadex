@@ -202,7 +202,7 @@ test('KAYNAKSIZ DOLDURMA KAPALI, KAPSAM İSKELETİ, ANLAM DENETİMİ (14.11.2026
   // zaman çizelgesiydi, asetat kaldı → en yakın listeye taşınır. Aynı destede kolon
   // düzeni hiç çıkmadı: yazar her asetata fotoğraf ipucu koyuyor, "!s.img" koşulu eliyordu.
   assert.match(sr, /Math\.abs\(j - i\)[^\n]*o\.y\.bullets\.length < 4\)\.sort/, 'tek madde yalnız bitişik listeye taşınıyor');
-  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map'));
+  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map"));
   assert.ok(!/var kol = [^\n]*s\.img/.test(vs), 'fotoğraf ipucu kolon düzenini engelliyor');
   assert.match(vs, /if \(kol && !vSay\.kol\) \{ vSay\.kol = 1; return 7; \}/, 'art arda kolon sınırı yok');
   assert.match(sr, /const dropAt = /, 'düşen asetata kurulan köprü cümlesi notta kalıyor');
@@ -707,7 +707,7 @@ test('ÇEŞİTLİLİK 14.11: her türün en az 3-4 hâli, aynı aile art arda ge
   assert.equal(VARY.list[9]('Gündem', ['x'.repeat(80), 'b', 'c'], {}), null);
   // sıra: gerçek vSec + newSlide ile 8 liste — aynı aile art arda gelmez, en az 5 ayrı görünüm
   const arr = (x) => (Array.isArray(x) ? x : []);
-  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map'));
+  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map"));
   const ns = ink.slice(ink.indexOf('  var newSlide = function (kind, t, b, c) {'), ink.indexOf('  /* ---------- rendering ---------- */'));
   const kur = new Function('VSIRA', 'VARY', 'LAILE', 'arr', 'LAY', 'uid', vs + ns + ';return function (s, kind) { var cx = { heads: s.heads }; cx.v = vSec(s, kind); cx.aile = vSay.aile || ""; cx.tek = vSay.tek; var sl = newSlide(kind, s.t, s.b, cx); if (kind === "list") vSay.aile = LAILE[sl.v || 0] || ""; return sl; };');
   const LAY = { list: { f: (t, bb) => head(t).concat([E('ul', 90, 160, 780, 340, { text: bb.join('\n') })]) }, quote: { f: (t, bb) => [E('h', 150, 150, 700, 210, { text: bb[0] }), E('t', 150, 396, 700, 40, { text: t })] } };
@@ -1187,7 +1187,7 @@ test('CANLI DESTE 25.11 (Semiconductor) — fotoğraf ipuçlu listeler dönüş�
   const head = (t) => [E('h', 70, 46, 820, 74, { text: t, size: 42 }), E('mark', 70, 118, 190, 16, {})];
   const arr = (x) => (Array.isArray(x) ? x : []);
   const { VARY, VSIRA, LAILE } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'chartVals', ink.slice(a, b) + ';return { VARY, VSIRA, LAILE };')(E, head, () => [], '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], arr, () => []);
-  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map'));
+  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map"));
   const ns = ink.slice(ink.indexOf('  var newSlide = function (kind, t, b, c) {'), ink.indexOf('  /* ---------- rendering ---------- */'));
   const LAY = { list: { f: (t, bb) => head(t).concat([E('ul', 90, 160, 780, 340, { text: bb.join('\n') })]) } };
   const yap = () => new Function('VSIRA', 'VARY', 'LAILE', 'arr', 'LAY', 'uid', 'ikonBag', 'ikonKul', vs + ns + ';return function (s, kind) { var cx = { heads: s.heads }; cx.v = vSec(s, kind); cx.aile = vSay.aile || ""; var sl = newSlide(kind, s.t, s.b, cx); if (kind === "list") vSay.aile = LAILE[sl.v || 0] || ""; return sl; };')(VSIRA, VARY, LAILE, arr, LAY, () => ++id, '', {});

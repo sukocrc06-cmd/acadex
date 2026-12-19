@@ -151,6 +151,8 @@ test('R4H2-AKIS asetat_uret notunun tek yolu: tek istek yeri, yanıt yalnız imT
   const dis = ink.slice(0, a) + ink.slice(b); assert.ok(!/\br\.slide\b|\bslide\.not\b|\.not_red\b/.test(dis), 'yanıt imTekAsetat dışında okunmuyor');
   const ic = ink.slice(a, b); assert.match(ic, /notRed = S\.not_red \? 'atif' : imTekNot\(not, N, kayN, B, K, dest\);/); assert.match(ic, /not: notRed \? '' : not, notRed: notRed \|\| null/);
   assert.equal((ic.match(/\bS\.not\b/g) || []).length, 2, 'S.not yalnız kapı satırında');
+  /* ALE v2 (yuva sözleşmesi): v2 yanıtının tek okuma yeri imTek2'dir (aynı bölgede, imTekAsetat çağırır); modelin notu yine yalnız imTekNot kapısından geçerse döner */
+  assert.match(ic, /var nr = V2\.not_red \? 'atif' : hedef \? null : imTekNot\(not, N, /);      /* REBUILD 01: yeni asetat yolunda not yine imTekNot'tan geçer; yeniden yazımda (hedef) dayanak sunucuda, hak düşmeden önce (ta2NotDayanak) */ assert.equal((ic.match(/\bV2\.not\b/g) || []).length, 2, 'V2.not yalnız kapı satırında'); assert.match(ic, /return \{ not: nr \? '' : not, red: nr \|\| null \};/);
   assert.match(ink, /y\.notes = is\.hazir && B\.not \? B\.not : is\.hazir \?/, 'desteye yazım yalnız kapıdan geçen B.not');
   assert.equal((ink.match(/hazir: h\b/g) || []).length, 1, 'hazir yalnız imTekAsetat sonucundan');
 });

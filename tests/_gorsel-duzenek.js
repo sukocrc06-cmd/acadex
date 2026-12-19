@@ -33,7 +33,7 @@ const sayfaKur = (o) => {
   const block = (start, end) => { const i = ink.indexOf('\n' + start); if (i < 0) throw new Error('bulunamadı: ' + start); const j = ink.indexOf(end, i + 1); if (j < 0) throw new Error('son bulunamadı: ' + end); return ink.slice(i + 1, j); };
   const SLICE = ink.slice(ink.indexOf("  var root = document.getElementById('sunum'); if (!root) return;"), ink.indexOf("  /* ---------- .pptx'ten şablon çıkarma"));
   const EXTRA = block('  var measureH = function (e, sl) {', '  var overflows = function') + '\n' + line('  var capOf = function (e) {');
-  const VS = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map'));
+  const VS = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map"));
   const FOTO = [
     block('  var titleOf = function (s) {', '  var fitThumbs'),
     line('  var GORSEL_EL = '), line('  var gorselVar = '), line('  var yerTutucu = '), line('  var bodyOf = '),

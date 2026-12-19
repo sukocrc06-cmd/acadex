@@ -40,7 +40,9 @@ test('AF01-1 gerçek Grup C (6 koşu): istek cümlesindeki biçim/yasak/üslup y
 });
 test('AF01-2 gerçek Grup C ilk desteleri: sahte SECTION_DROPPED 0/6 (canlıda 6/6); var olan başlığı olan bileşen en çok "içerik doğrulanmadı" (uyarı), "bölüm yok" (hata) değil', () => {
   KONU.forEach((k) => { const { E } = gerek(B, k); const R = AO.IST.gerekDegerle({ yol: { dusen: dusenOf(E) }, slides: FX.konu[k].ilkSlides }); assert.deepEqual(R.eksik, [], k + ' SECTION_DROPPED: ' + JSON.stringify(R.eksik)); });
-  const eskiSD = KONU.filter((k) => AO.IST.gerekDegerle({ yol: { dusen: FX.konu[k].canliDusen }, slides: FX.konu[k].ilkSlides }).eksik.length).length; assert.equal(eskiSD, 6, 'canlı kayıtta (eski sunucu kararı) 6/6 destede SECTION_DROPPED vardı');
+  /* ALE P0-01 (18.12.2026, BİLEREK değişen beklenti): eski sunucu kararıyla bile istemci artık betimleyici adı (≥4 kök) tek içerik asetatında ≥%60 görünen isteği "bölüm yok" saymıyor
+     (finans: "Lease payments of 30,000 USD…" asetat 4'te, "Ignore taxes and salvage value" Limitations asetatında). Kalan 5 kayıtta eski karar hâlâ SECTION_DROPPED verir: düzeltmenin asıl yeri sunucudur. */
+  const eskiSD = KONU.filter((k) => AO.IST.gerekDegerle({ yol: { dusen: FX.konu[k].canliDusen }, slides: FX.konu[k].ilkSlides }).eksik.length); assert.deepEqual(KONU.filter((k) => eskiSD.indexOf(k) < 0), ['finans'], 'canlı kayıtta (eski sunucu kararı) finans dışındaki 5 destede SECTION_DROPPED sürer: ' + JSON.stringify(eskiSD));
 });
 test('AF01-3 karşı örnek: GERÇEKTEN yazılmamış bölüm yakalanır (mimari "Limitations" asetatı çıkarılırsa ve tarih "Engeller" asetatı çıkarılırsa SECTION_DROPPED); yalnız başlıklı boş asetat sınırlılığı karşılamaz', () => {
   const sil = (k, re) => FX.konu[k].slides.filter((s) => !re.test(s.title));
@@ -261,7 +263,7 @@ test('AF04-3 anlamKoru (not genişletmesi bekçisi) izin/yasak kipini de sınar 
 });
 
 /* ---------- AF-05 ---------- */
-const YO = cut('  var IM_YO_YAPI', '  var IM_YO_KALITE_TR', INK), F5 = dnKur(INK, YO);
+const YO = cut('  var slaytMaddeleri = function (s) {', '  /* #70 (K6): düzen değişince [n] atıfı düşmez.', INK) + cut('  var IM_YO_YAPI', '  var IM_YO_KALITE_TR', INK), F5 = dnKur(INK, YO);      /* imYoKalite, Acadia Çözüm Motoru'ndan beri slaytMaddeleri kullanır (dilim eksikti) */
 test('AF05-1 gerçek Grup C mimari "yeniden oluştur" yanıtı (iki sütunlu karşılaştırma → 2 genel madde): bekçi yapı ve içerik kaybını söyler; imYoUygula kalite kaybı varken red("kalite") döner, yalnız açık zorla ile uygular; önizleme "eski asetatı koru" önerir', () => {
   const s = FX.konu.mimari.ilkSlides.find((z) => z.id === FX.mimariYeniden.sid); assert.ok(s, 'asetat');
   const k = F5.imYoKalite(s, { b: FX.mimariYeniden.bullets, not: FX.mimariYeniden.notes }); assert.ok(k.includes('yapi') && k.includes('icerik'), JSON.stringify(k));

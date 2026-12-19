@@ -319,8 +319,8 @@ test('E8 baskı bağlantısı: kkNumara kaynakKur\'dan sonra, kkSeritNo try/fina
   assert.match(ink, /var kyR = kaynakKur\(mode === 'append' \? deck\.kaynaklar : \[\], kaynakListe\(plotMeta\)\);/);
   assert.match(ink, /var kkN = kkNumara\(mode === 'append' \? deck\.kaynaklar : \[\], mode === 'append' \? deck\.slides : \[\], plotMeta\.cited, kyR\.harita\);/);
   assert.match(ink, /var kkGeri = kkSeritNo\(strips, plotMeta\.cited, kkN\.esle\); try \{/); assert.match(ink, /\} finally \{ kkGeri\(\); \}\n    var golgeCift/);
-  assert.ok(ink.indexOf('push(); var made = strips.map') > 0, 'eski düzeneklerin çapası duruyor');
-  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf('push(); var made = strips.map')); assert.ok(!/kk[A-Z]/.test(vs), 'seçici diliminde #52 kodu yok');
+  assert.ok(ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map") > 0, 'eski düzeneklerin çapası duruyor');
+  const vs = ink.slice(ink.indexOf('var vSay = {}, vSec'), ink.indexOf("if (mode === 'append') push(); else pushUretim(); var made = strips.map")); assert.ok(!/kk[A-Z]/.test(vs), 'seçici diliminde #52 kodu yok');
   assert.match(ink, /if \(refNo\[k\] && !kul\[k\]\) \{ add\('REF_UNUSED'/);
 });
 

@@ -70,7 +70,7 @@ const statsOf = (bb) => (bb || []).map((x) => { const m = String(x).split(' — 
 const ILK = "var deck = { lang: 'tr' };" + ink.match(/  var ilkBuyuk = function[^\n]+/)[0] + '\n';
 const { VARY, VSIRA, LAILE } = new Function('E', 'head', 'statsOf', 'NAVY', 'BLUE', 'SOFT', 'statBoy', 'arr', 'txt',
   ILK + cut(ink, "var TINT = ['#DCE6FF'", '/* ---------- özetten taşınan zenginlik') + ';return { VARY, VSIRA, LAILE };')(E, head, statsOf, '#0D1838', '#2F6BFF', '#6A7593', (ss, o) => o[3], arr, txt);
-const VS = cut(ink, 'var vSay = {}, vSec', 'push(); var made = strips.map');
+const VS = cut(ink, 'var vSay = {}, vSec', "if (mode === 'append') push(); else pushUretim(); var made = strips.map");
 const NS = cut(ink, '  var newSlide = function (kind, t, b, c) {', '  /* ---------- rendering ---------- */');
 const LAY = {};
 ['list', 'time', 'stat', 'two', 'quote', 'chart', 'table', 'cover', 'end', 'refs'].forEach((k) => { LAY[k] = { f: (t, bb) => head(t).concat([E('ul', 90, 160, 780, 340, { text: arr(bb).join('\n') })]) }; });

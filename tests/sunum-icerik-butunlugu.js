@@ -247,6 +247,12 @@ test('B5 bvBulgu desteyi değiştirmez (sid, cid, metin, iddia aynı)', () => {
 });
 
 /* ========== C. sentetik / harici ========== */
+test('C0 (ALE) formül atfı ≠ değer atfı: satırda görünür atıf sayının yan cümlesinde değilse öğenin kanıt kaydı tek başına SYNTHETIC_CITED yapmaz; atıf görünmüyorsa ya da değerin yanındaysa bulgu aynen', () => {
+  const dene = (metin) => { const D = kopya(FX.C.deste), e = D.slides[6].els.find((x) => x.id === 'mx11o0o6qb53'); assert.ok(e && e.iddia && e.iddia[0].kanit.length, 'öğe kanıt kaydı taşıyor'); e.text = metin; e.iddia[0].text = metin.replace(/\s*\[\d+\]/g, ''); return bulgu(D, FX.C.not).kod('SYNTHETIC_CITED', 7).filter((z) => z.el === e.id).length; };
+  assert.equal(dene('360 USD (2022) → 450 USD (2025) – marj ve churn iyileşmesiyle artıyor.'), 1, 'atıf görünmüyor, kanıt kaydı web kaynağında: bulgu kalır');
+  assert.equal(dene('LTV, müşteri başına gelirin brüt marj ve ömürle çarpımıdır [1]; kurgusal şirkette 360 USD (2022) → 450 USD (2025).'), 0, 'atıf formülün yan cümlesinde: değer kaynağa bağlanmış değil');
+  assert.equal(dene('Kurgusal şirkette 360 USD (2022) → 450 USD (2025) [1].'), 1, 'atıf değerin yanında: bulgu kalır');
+});
 test('C1 (9) kurgusal veri asetatı web kaynağına bağlanmaz; kavram asetatı bağlı kalır', () => {
   const o = uret(FX.C, 10);
   assert.ok(o.B.sentetik);

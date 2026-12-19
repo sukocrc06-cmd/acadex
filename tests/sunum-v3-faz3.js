@@ -146,14 +146,16 @@ else {
       ${TAKLIT({ v: 1, durum: 'red', neden: 'kanit_yok' })} h = await X.ic('imYoIste(deck, "m2")'); o.sunucu = h.red; o.sunucuAyni = JSON.stringify(${SLAYT}) === JSON.stringify(d2);
       ${TAKLIT(YO_OK())} X.ic('deck.yol.ekBilet = null; 1'); h = await X.ic('imYoIste(deck, "m2")'); o.bilet = h.red; o.biletCagri = window.__tek.length;
       ${YUKLE(REG())} ${TAKLIT(YO_OK())} X.ic('deck.yol.ekCagri = 2; 1'); h = await X.ic('imYoIste(deck, "m2")'); o.butce = h.red; o.butceCagri = window.__tek.length;
-      ${YUKLE(REG())} ${TAKLIT(YO_OK())} h = await X.ic('imYoIste(deck, "m3")'); o.tablo = h.red; o.tabloCagri = window.__tek.length;
+      ${YUKLE(REG())} ${TAKLIT(YO_OK())} var d3 = ${SLAYT}; h = await X.ic('imYoIste(deck, "m3")'); o.tablo = h.red; o.tabloCagri = window.__tek.length; o.tabloAyni = JSON.stringify(${SLAYT}) === JSON.stringify(d3);
       h = await X.ic('imYoIste(deck, "kc")'); o.kaynakca = h.red; h = await X.ic('imYoIste(deck, "yok")'); o.yok = h.red; R.o = o;`);
     assert.equal(o.geri, true, 'geri al birebir eski deste');
     assert.deepEqual([o.bayat, o.bayatAyni], ['degisti', true], 'arada düzenlenen asetata öneri uygulanmaz');
     assert.notEqual(o.sahte, 'GECTI', 'kaynakta olmayan sayı (40%) sahte başarı olmaz'); assert.equal(o.sahteAyni, true);
     assert.deepEqual([o.sunucu, o.sunucuAyni], ['kanit_yok', true]);
     assert.deepEqual([o.bilet, o.biletCagri], ['bilet', 0], 'biletsiz: çağrı yok'); assert.deepEqual([o.butce, o.butceCagri], ['butce', 0], 'bütçe bitmiş: çağrı yok (EK_HAK aşılmaz)');
-    assert.deepEqual([o.tablo, o.tabloCagri], ['veri', 0], 'tablo asetatı yeniden yazılmaz'); assert.equal(o.kaynakca, 'tur'); assert.equal(o.yok, 'tur');
+    /* REBUILD 01 (18.12.2026): tablo asetatı artık yeniden oluşturulabilir (yalnız açıklama hücreleri ya da konuşmacı notu; tablo verisi kilitli). Bu taklit yanıt
+       asetata uymuyor → öneri yok, sunum değişmez; istek gitti (eski sözleşme: 'veri', çağrı 0) */
+    assert.ok(o.tablo && o.tablo !== 'veri', 'tablo asetatı istemci kapısında kapalı değil: ' + o.tablo); assert.equal(o.tabloCagri, 1); assert.equal(o.tabloAyni, true, 'uymayan yanıt tabloyu değiştirmez'); assert.equal(o.kaynakca, 'tur'); assert.equal(o.yok, 'tur');
   });
   /* Arayüz akışı: hedefli onarımı olmayan bir bulgu (yol tablosunda yalnız engel) asetat 3'e (m2) bağlı. Bulgu kuralının kendisi bu testin konusu değil:
      liste bir bulgu eklenerek sarılır (taklit), panel, düğmeler ve uygulama gerçek koddur. */

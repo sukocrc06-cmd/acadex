@@ -1,0 +1,1304 @@
+{
+ "_aciklama": "REBUILD 01 RECHECK kabulündeki gerçek hedef asetatlar (ön kayıttaki ozgun JSON, 19.12.2026). Kimlik/bilet yok; yalnız asetat.",
+ "k2": {
+  "istek": "Daha anlaşılır hale getir",
+  "asetat": {
+   "id": "mxu57xlpr4fp",
+   "lay": "list",
+   "bg": "clear",
+   "notes": "Bu slaytta kentleşme olgusunun temel tanımı ve tarihsel arka planı ele alınmaktadır. Sanayi devrimi sonrasında kırdan kente göçün artması, aile kurumunun yapısını doğrudan etkilemiş ve geleneksel formlardan modern modellere geçişi tetiklemiştir. Kent yaşamının getirdiği ekonomik ve sosyal baskılar, bireylerin kurduğu ilişkileri yeniden şekillendirmektedir. Şimdi, bu dönüşümün en somut görünümlerinden biri olan geniş ve çekirdek aile yapıları arasındaki farkları inceleyelim.",
+   "els": [
+    {
+     "id": "mxu57xlpqkfn",
+     "type": "h",
+     "x": 70,
+     "y": 46,
+     "w": 820,
+     "h": 74,
+     "text": "Kentleşme ve Aile Kurumunun Tarihsel Dönüşüm Bağlamı",
+     "size": 34,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu57xlpg95x",
+     "type": "mark",
+     "x": 70,
+     "y": 118,
+     "w": 190,
+     "h": 16,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu57xlpp5td",
+     "type": "rect",
+     "x": 70,
+     "y": 164,
+     "w": 253,
+     "h": 5,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu57xlpqdpj",
+     "type": "t",
+     "x": 70,
+     "y": 184,
+     "w": 253,
+     "h": 66,
+     "text": "Temel tanım",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": true
+    },
+    {
+     "id": "mxu57xlp7it1",
+     "type": "rect",
+     "x": 70,
+     "y": 258,
+     "w": 44,
+     "h": 3,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#DCE6FF"
+    },
+    {
+     "id": "mxu57xlpg32i",
+     "type": "t",
+     "x": 70,
+     "y": 274,
+     "w": 253,
+     "h": 214,
+     "text": "Kentleşme, dar bir alanda büyük nüfus birikimi, karmaşık ilişkiler ağı ve yeni sosyal sistemlerin ortaya çıkmasıdır.",
+     "size": 20,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "iddia": [
+      {
+       "cid": "cvigkp01f2js4o",
+       "text": "Temel tanım: Kentleşme, dar bir alanda büyük nüfus birikimi, karmaşık ilişkiler ağı ve yeni sosyal sistemlerin ortaya çıkmasıdır.",
+       "h": "66suck1vot4wc",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1tfqp0916vri6x",
+         "pid": "p1yo2aws1n26pow",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu57xlpu0yt",
+     "type": "rect",
+     "x": 353,
+     "y": 164,
+     "w": 253,
+     "h": 5,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu57xlppfqw",
+     "type": "t",
+     "x": 353,
+     "y": 184,
+     "w": 253,
+     "h": 66,
+     "text": "Tarihsel süreç",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": true,
+     "iddia": [
+      {
+       "cid": "c1j9cw0fwt5nk1",
+       "text": "Tarihsel süreç: Sanayi devrimi ile birlikte kırdan kente göç hızlanmış, tarım toplumunun geniş aile yapısı yerini kentlerde çekirdek aileye bırakmıştır.",
+       "h": "w9jv9ovwcwry",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1s7ky1q1otcs3g",
+         "pid": "p8yfj55x0sx7j",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1tfqp0916vri6x",
+         "pid": "p1l6gy58vfx8ay",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu57xlp6zm9",
+     "type": "rect",
+     "x": 353,
+     "y": 258,
+     "w": 44,
+     "h": 3,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#DCE6FF"
+    },
+    {
+     "id": "mxu57xlpgrxy",
+     "type": "t",
+     "x": 353,
+     "y": 274,
+     "w": 253,
+     "h": 214,
+     "text": "Sanayi devrimi ile birlikte kırdan kente göç hızlanmış, tarım toplumunun geniş aile yapısı yerini kentlerde çekirdek aileye bırakmıştır.",
+     "size": 20,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu57xlpvkzh",
+     "type": "rect",
+     "x": 636,
+     "y": 164,
+     "w": 253,
+     "h": 5,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu57xlpulrq",
+     "type": "t",
+     "x": 636,
+     "y": 184,
+     "w": 253,
+     "h": 66,
+     "text": "Yapısal değişim",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": true,
+     "iddia": [
+      {
+       "cid": "cnmdeta17e5u02",
+       "text": "Yapısal değişim: Şehir yaşamının hızı ve ekonomik baskılar, aile içi rolleri ve kuşaklararası ilişkileri kökten dönüştürmektedir.",
+       "h": "16gkxuqw6ybt2",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1s7ky1q1otcs3g",
+         "pid": "p1h4svyj1d3vyb1",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1k20kjh17dhi85",
+         "pid": "poyfmval6sloq",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1tfqp0916vri6x",
+         "pid": "p1xxfjnazn8tsa",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu57xlps9w7",
+     "type": "rect",
+     "x": 636,
+     "y": 258,
+     "w": 44,
+     "h": 3,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#DCE6FF"
+    },
+    {
+     "id": "mxu57xlpdomr",
+     "type": "t",
+     "x": 636,
+     "y": 274,
+     "w": 253,
+     "h": 214,
+     "text": "Şehir yaşamının hızı ve ekonomik baskılar, aile içi rolleri ve kuşaklararası ilişkileri kökten dönüştürmektedir. [1, 2, 6]",
+     "size": 20,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    }
+   ],
+   "v": 7,
+   "plan": {
+    "id": "p1",
+    "amac": "definition",
+    "istenen": "list",
+    "tur": "list",
+    "tasarim": "cards"
+   },
+   "imgq": {
+    "q": "urban population growth city migration historical archive",
+    "entity": "Urbanization"
+   },
+   "gorsel": {
+    "q": "urban population growth city migration historical archive",
+    "entity": "Urbanization",
+    "durum": "miss:atanmadi"
+   },
+   "src": [
+    "w1s7ky1q1otcs3g",
+    "w1k20kjh17dhi85",
+    "w1tfqp0916vri6x"
+   ]
+  }
+ },
+ "k4": {
+  "istek": "Hesap adımlarını daha anlaşılır göster",
+  "asetat": {
+   "id": "mxu5epa0n79j",
+   "lay": "table",
+   "bg": "clear",
+   "notes": "Bu tabloda, kullanıcı tarafından sağlanan kurgusal veriler işlenmiştir.",
+   "els": [
+    {
+     "id": "mxu5epa0ayr2",
+     "type": "h",
+     "x": 70,
+     "y": 46,
+     "w": 820,
+     "h": 74,
+     "text": "Kurgusal Verilere Göre Adım Adım NBD Hesabı",
+     "size": 38,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5epa0a0d9",
+     "type": "mark",
+     "x": 70,
+     "y": 118,
+     "w": 190,
+     "h": 16,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5epa0dv71",
+     "type": "table",
+     "x": 70,
+     "y": 150,
+     "w": 820,
+     "h": 250,
+     "text": "",
+     "size": 19,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "table": {
+      "headers": [
+       "Yıl",
+       "Net Nakit (TL)",
+       "İskonto Faktörü (%10)",
+       "Bugünkü Değer (TL)"
+      ],
+      "rows": [
+       [
+        "0",
+        "-500.000",
+        "1,0000",
+        "-500.000"
+       ],
+       [
+        "1",
+        "160.000",
+        "0,9091",
+        "145.456"
+       ],
+       [
+        "2",
+        "160.000",
+        "0,8264",
+        "132.224"
+       ],
+       [
+        "3",
+        "160.000",
+        "0,7513",
+        "120.208"
+       ],
+       [
+        "4",
+        "160.000",
+        "0,6830",
+        "109.280"
+       ]
+      ]
+     },
+     "iddia": [
+      {
+       "cid": "c1jsoviv1i0hozj",
+       "text": "0 · -500.000 · 1,0000 · -500.000",
+       "h": "sm2ozjmr4znb",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": []
+      },
+      {
+       "cid": "c3kayei18rl86e",
+       "text": "1 · 160.000 · 0,9091 · 145.456",
+       "h": "p1rno2fhu1ra",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": []
+      },
+      {
+       "cid": "cmbwlct32krmv",
+       "text": "2 · 160.000 · 0,8264 · 132.224",
+       "h": "ruh4x3d7qakd",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": []
+      },
+      {
+       "cid": "c1fsb67e196y5m",
+       "text": "3 · 160.000 · 0,7513 · 120.208",
+       "h": "qjnvmn1yw3zp5",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": []
+      },
+      {
+       "cid": "c1g5rzro10c93ss",
+       "text": "4 · 160.000 · 0,6830 · 109.280",
+       "h": "1po2apg756fk2",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": []
+      }
+     ]
+    },
+    {
+     "id": "mxu5epa0sqk3",
+     "type": "ul",
+     "x": 70,
+     "y": 408,
+     "w": 820,
+     "h": 92,
+     "text": "Varsayımsal örnek: Başlangıç yatırımı 500.000 TL, 4 yıl boyunca yıllık net nakit girişi 160.000 TL ve iskonto oranı %10'dur [Kullanıcı Verisi].\nYıl 1-4 nakit akışlarının bugünkü değerleri formül uygulanarak tek tek hesaplanır [Kullanıcı Verisi].",
+     "size": 16,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "iddia": [
+      {
+       "cid": "cs6lvy41weldco",
+       "text": "Varsayımsal örnek: Başlangıç yatırımı 500.000 TL, 4 yıl boyunca yıllık net nakit girişi 160.000 TL ve iskonto oranı %10'dur [Kullanıcı Verisi].",
+       "h": "hvhqu8rgiez6",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": []
+      }
+     ]
+    }
+   ],
+   "plan": {
+    "id": "p4",
+    "amac": "comparison",
+    "istenen": "table",
+    "tur": "table",
+    "tasarim": "table"
+   }
+  }
+ },
+ "k6": {
+  "istek": "Şemayı daha okunabilir hale getir",
+  "asetat": {
+   "id": "mxu5c6votuaf",
+   "lay": "list",
+   "bg": "clear",
+   "notes": "Fotosentez süreci, ışığa bağımlı evrede üretilen enerji taşıyıcılarının ışıktan bağımsız evreye aktarılmasıyla ardışık olarak ilerler. İlk adımda suyun fotolizi ve enerji üretimi gerçekleşirken, son aşamada bu enerji organik bileşiklerin sentezinde kullanılır. Bu adımların her biri kloroplastın farklı alt birimlerinde koordine edilir. Bir sonraki slaytta bu iki evrenin karşılaştırmasına geçiyoruz.",
+   "els": [
+    {
+     "id": "mxu5c6vnvzk0",
+     "type": "h",
+     "x": 70,
+     "y": 46,
+     "w": 820,
+     "h": 74,
+     "text": "Fotosentez Reaksiyonlarının Adım Adım İşleyişi",
+     "size": 38,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6vnxp5t",
+     "type": "mark",
+     "x": 70,
+     "y": 118,
+     "w": 190,
+     "h": 16,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6voivv9",
+     "type": "rect",
+     "x": 70,
+     "y": 189,
+     "w": 179,
+     "h": 290,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#EEF3FF"
+    },
+    {
+     "id": "mxu5c6vowj8g",
+     "type": "rect",
+     "x": 70,
+     "y": 189,
+     "w": 179,
+     "h": 6,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vozwbd",
+     "type": "ellipse",
+     "x": 134,
+     "y": 161,
+     "w": 52,
+     "h": 52,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vo8bkr",
+     "type": "h",
+     "x": 134,
+     "y": 169,
+     "w": 52,
+     "h": 36,
+     "text": "1",
+     "size": 24,
+     "color": "#FFFFFF",
+     "align": "center",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6vob9su",
+     "type": "t",
+     "x": 84,
+     "y": 229,
+     "w": 151,
+     "h": 236,
+     "text": "Klorofil pigmentinin ışığı soğurması ve su moleküllerinin fotoliz ile elektron, proton ve oksijene ayrışması gerçekleşir.",
+     "size": 17,
+     "color": "#0D1838",
+     "align": "center",
+     "bold": false,
+     "va": "m",
+     "siraOn": "Adım 1: ",
+     "iddia": [
+      {
+       "cid": "c1fqy5fl119zsuj",
+       "text": "Adım 1: Klorofil pigmentinin ışığı soğurması ve su moleküllerinin fotoliz ile elektron, proton ve oksijene ayrışması gerçekleşir.",
+       "h": "17sdahymd8hnu",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1on3kv15b6wk7",
+         "pid": "p2nrneq1c269fa",
+         "rol": "aday"
+        },
+        {
+         "sid": "wlzrt191gmq87v",
+         "pid": "pxv4oqlr8gj2n",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1g3wxg150ecnd",
+         "pid": "p1qlgqpc1wunips",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1u39n15265i1r",
+         "pid": "p656komfa98mw",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu5c6vodpj1",
+     "type": "arrow",
+     "x": 253,
+     "y": 323,
+     "w": 26,
+     "h": 22,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6volucb",
+     "type": "rect",
+     "x": 283,
+     "y": 189,
+     "w": 179,
+     "h": 290,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#EEF3FF"
+    },
+    {
+     "id": "mxu5c6vofaal",
+     "type": "rect",
+     "x": 283,
+     "y": 189,
+     "w": 179,
+     "h": 6,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vop8o7",
+     "type": "ellipse",
+     "x": 347,
+     "y": 161,
+     "w": 52,
+     "h": 52,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vonabe",
+     "type": "h",
+     "x": 347,
+     "y": 169,
+     "w": 52,
+     "h": 36,
+     "text": "2",
+     "size": 24,
+     "color": "#FFFFFF",
+     "align": "center",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6vo5dgx",
+     "type": "t",
+     "x": 297,
+     "y": 229,
+     "w": 151,
+     "h": 236,
+     "text": "ETS üzerinden elektron aktarımı sağlanırken fotofosforilasyon ile ATP ve NADP+ indirgenmesiyle NADPH üretilir.",
+     "size": 17,
+     "color": "#0D1838",
+     "align": "center",
+     "bold": false,
+     "va": "m",
+     "siraOn": "Adım 2: ",
+     "iddia": [
+      {
+       "cid": "c1o5lwba1xt2npa",
+       "text": "Adım 2: ETS üzerinden elektron aktarımı sağlanırken fotofosforilasyon ile ATP ve NADP+ indirgenmesiyle NADPH üretilir.",
+       "h": "m6lmoj1gquh2f",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1on3kv15b6wk7",
+         "pid": "p2zphxqsbv5w4",
+         "rol": "aday"
+        },
+        {
+         "sid": "wlzrt191gmq87v",
+         "pid": "p1uhqefaxovky",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1g3wxg150ecnd",
+         "pid": "p1lb2ihd4g2z3n",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1u39n15265i1r",
+         "pid": "pgko7n6q40ck",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu5c6vom4g8",
+     "type": "arrow",
+     "x": 466,
+     "y": 323,
+     "w": 26,
+     "h": 22,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6vobf9r",
+     "type": "rect",
+     "x": 496,
+     "y": 189,
+     "w": 179,
+     "h": 290,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#EEF3FF"
+    },
+    {
+     "id": "mxu5c6vonsgk",
+     "type": "rect",
+     "x": 496,
+     "y": 189,
+     "w": 179,
+     "h": 6,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vo3lh5",
+     "type": "ellipse",
+     "x": 560,
+     "y": 161,
+     "w": 52,
+     "h": 52,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vo4pcp",
+     "type": "h",
+     "x": 560,
+     "y": 169,
+     "w": 52,
+     "h": 36,
+     "text": "3",
+     "size": 24,
+     "color": "#FFFFFF",
+     "align": "center",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6vol4m3",
+     "type": "t",
+     "x": 510,
+     "y": 229,
+     "w": 151,
+     "h": 236,
+     "text": "Işıktan bağımsız evrede ATP ve NADPH kullanılarak stromada karbondioksit özümlemesi ve PGAL sentezi yapılır.",
+     "size": 17,
+     "color": "#0D1838",
+     "align": "center",
+     "bold": false,
+     "va": "m",
+     "siraOn": "Adım 3: ",
+     "iddia": [
+      {
+       "cid": "c1omzvwa1i5xfoe",
+       "text": "Adım 3: Işıktan bağımsız evrede ATP ve NADPH kullanılarak stromada karbondioksit özümlemesi ve PGAL sentezi yapılır.",
+       "h": "1vx7z8h1lspxiz",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1on3kv15b6wk7",
+         "pid": "p1h7ek5rhgefl5",
+         "rol": "aday"
+        },
+        {
+         "sid": "wlzrt191gmq87v",
+         "pid": "pufr5lo18txqao",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1g3wxg150ecnd",
+         "pid": "ptz0z2mc5zor4",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1u39n15265i1r",
+         "pid": "p18tqzwr1u7xtk5",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu5c6vo09cl",
+     "type": "arrow",
+     "x": 679,
+     "y": 323,
+     "w": 26,
+     "h": 22,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6vob3pf",
+     "type": "rect",
+     "x": 709,
+     "y": 189,
+     "w": 179,
+     "h": 290,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#EEF3FF"
+    },
+    {
+     "id": "mxu5c6vodurh",
+     "type": "rect",
+     "x": 709,
+     "y": 189,
+     "w": 179,
+     "h": 6,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6vo8lt7",
+     "type": "ellipse",
+     "x": 773,
+     "y": 161,
+     "w": 52,
+     "h": 52,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "fill": "#2F6BFF"
+    },
+    {
+     "id": "mxu5c6voupgj",
+     "type": "h",
+     "x": 773,
+     "y": 169,
+     "w": 52,
+     "h": 36,
+     "text": "4",
+     "size": 24,
+     "color": "#FFFFFF",
+     "align": "center",
+     "bold": false
+    },
+    {
+     "id": "mxu5c6voda0z",
+     "type": "t",
+     "x": 723,
+     "y": 229,
+     "w": 151,
+     "h": 236,
+     "text": "PGAL moleküllerinden glikoz, nişasta, amino asit ve diğer organik bileşiklerin dönüşüm reaksiyonları tamamlanır. [1, 3, 4, 5]",
+     "size": 17,
+     "color": "#0D1838",
+     "align": "center",
+     "bold": false,
+     "va": "m",
+     "siraOn": "Adım 4: ",
+     "iddia": [
+      {
+       "cid": "cfygd0z1x7vam5",
+       "text": "Adım 4: PGAL moleküllerinden glikoz, nişasta, amino asit ve diğer organik bileşiklerin dönüşüm reaksiyonları tamamlanır.",
+       "h": "176q6rt1xpbidh",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "wlzrt191gmq87v",
+         "pid": "pq1qt081lvizow",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1g3wxg150ecnd",
+         "pid": "p1sgga091wxpk27",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1u39n15265i1r",
+         "pid": "p172336qzizidw",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "v": 12,
+   "plan": {
+    "id": "p2",
+    "amac": "mechanism",
+    "istenen": "list",
+    "tur": "list",
+    "tasarim": "process",
+    "neden": "istenen_gorsel"
+   },
+   "imgq": {
+    "q": "light dependent and independent reactions photosynthesis scheme",
+    "entity": "Photosynthesis"
+   },
+   "gorsel": {
+    "q": "light dependent and independent reactions photosynthesis scheme",
+    "entity": "Photosynthesis",
+    "durum": "miss:sigmaz"
+   },
+   "src": [
+    "w1on3kv15b6wk7",
+    "wlzrt191gmq87v",
+    "w1g3wxg150ecnd",
+    "w1u39n15265i1r"
+   ]
+  }
+ },
+ "k3": {
+  "istek": "Keep the table and improve the explanation.",
+  "asetat": {
+   "id": "mxu58xopn4z3",
+   "lay": "table",
+   "bg": "clear",
+   "notes": "This feature matrix compares sodium-ion and lithium-ion batteries across four key technical and economic dimensions for grid deployment. Lithium-ion batteries retain an advantage in energy density and upper-bound cycle life, making them suitable for space-constrained or high-frequency applications. Conversely, sodium-ion systems offer lower pack-level costs, broader operating temperature ranges, and reduced thermal runaway risk. These operational characteristics position sodium-ion as an effective solution for stationary storage where physical footprint is less constrained.",
+   "els": [
+    {
+     "id": "mxu58xopki63",
+     "type": "h",
+     "x": 70,
+     "y": 46,
+     "w": 820,
+     "h": 74,
+     "text": "Technical and Economic Comparison for Grid Storage",
+     "size": 34,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu58xopz0vv",
+     "type": "mark",
+     "x": 70,
+     "y": 118,
+     "w": 190,
+     "h": 16,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu58xopezgu",
+     "type": "table",
+     "x": 70,
+     "y": 207,
+     "w": 820,
+     "h": 207,
+     "text": "",
+     "size": 19,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "table": {
+      "headers": [
+       "Performance Metric",
+       "Sodium-Ion Battery",
+       "Lithium-Ion Battery"
+      ],
+      "rows": [
+       [
+        "Energy Density",
+        "90–160 Wh/kg",
+        "120–250 Wh/kg"
+       ],
+       [
+        "Cycle Life",
+        "2,000–6,000 cycles",
+        "3,000–10,000 cycles"
+       ],
+       [
+        "Pack Cost",
+        "$150–200/kWh",
+        "$180–250/kWh"
+       ],
+       [
+        "Thermal Safety",
+        "Low risk, non-flammable",
+        "Moderate risk, requires cooling"
+       ]
+      ]
+     },
+     "iddia": [
+      {
+       "cid": "cqaqsjzteefrl",
+       "text": "Energy Density · 90–160 Wh/kg · 120–250 Wh/kg",
+       "h": "14tx9evt2herx",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "wpe6u0v9i5cvh",
+         "pid": "p1dktqdz15vby0d",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1us1103mj78c1",
+         "pid": "p16cdwtjjpjes7",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1v3gxnd1g2t485",
+         "pid": "pzss92vuqu5tp",
+         "rol": "aday"
+        }
+       ]
+      },
+      {
+       "cid": "c2dnlu3nfeffr",
+       "text": "Cycle Life · 2,000–6,000 cycles · 3,000–10,000 cycles",
+       "h": "yrio611sic2vv",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "wpe6u0v9i5cvh",
+         "pid": "pavretyzil0e4",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1us1103mj78c1",
+         "pid": "p1327fn110f3f6z",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1v3gxnd1g2t485",
+         "pid": "pao2fqw1rzb8tu",
+         "rol": "aday"
+        }
+       ]
+      },
+      {
+       "cid": "c1djpyhn10tb471",
+       "text": "Pack Cost · $150–200/kWh · $180–250/kWh",
+       "h": "p1mlcv2vfezn",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1us1103mj78c1",
+         "pid": "psgjint1b8rtxh",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1v3gxnd1g2t485",
+         "pid": "p1e6yjibxgzl9n",
+         "rol": "aday"
+        }
+       ]
+      },
+      {
+       "cid": "c3usstrvgczx1",
+       "text": "Thermal Safety · Low risk, non-flammable · Moderate risk, requires cooling",
+       "h": "ywbioj1mwbmy5",
+       "tur": "tablo",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w1us1103mj78c1",
+         "pid": "pu9godz1e3nhx5",
+         "rol": "aday"
+        },
+        {
+         "sid": "w1v3gxnd1g2t485",
+         "pid": "priwoi6x6i754",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu58xopcb7v",
+     "type": "t",
+     "x": 70,
+     "y": 478,
+     "w": 820,
+     "h": 34,
+     "text": "Source: [1, 2, 4]",
+     "size": 15,
+     "color": "#6A7593",
+     "align": "left",
+     "bold": false,
+     "iddia": [
+      {
+       "cid": "c1o952e31p3vog3",
+       "text": "Source:",
+       "h": "1axatvq19e7fxs",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": []
+      }
+     ]
+    }
+   ],
+   "plan": {
+    "id": "p2",
+    "amac": "comparison",
+    "istenen": "table",
+    "tur": "table",
+    "tasarim": "table"
+   },
+   "src": [
+    "wpe6u0v9i5cvh",
+    "w1us1103mj78c1",
+    "w1v3gxnd1g2t485"
+   ]
+  }
+ },
+ "k5": {
+  "istek": "",
+  "asetat": {
+   "id": "mxu5b4ijlc5k",
+   "lay": "chart",
+   "bg": "clear",
+   "notes": "Recent World Health Organization and UNICEF estimates show that global DTP3 coverage reached 85 per cent in 2025, serving as a key marker for routine service delivery. Meanwhile, measles-containing vaccine coverage rose to 86 per cent, which remains below the threshold required to prevent widespread outbreaks. These figures highlight both ongoing recovery efforts and persistent immunity gaps. Let us now examine the absolute figures regarding unvaccinated infants.",
+   "els": [
+    {
+     "id": "mxu5b4ij7cb9",
+     "type": "h",
+     "x": 70,
+     "y": 46,
+     "w": 820,
+     "h": 74,
+     "text": "Global DTP3 and MCV1 Coverage Trends from WHO and UNICEF",
+     "size": 34,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5b4ijoa3g",
+     "type": "mark",
+     "x": 70,
+     "y": 118,
+     "w": 190,
+     "h": 16,
+     "text": "",
+     "size": 24,
+     "color": "#2F6BFF",
+     "align": "left",
+     "bold": false
+    },
+    {
+     "id": "mxu5b4ijuuza",
+     "type": "chart",
+     "x": 90,
+     "y": 146,
+     "w": 780,
+     "h": 316,
+     "text": "",
+     "size": 24,
+     "color": "#0D1838",
+     "align": "left",
+     "bold": false,
+     "chart": {
+      "type": "bar",
+      "labels": [
+       "DTP3 Coverage",
+       "MCV1 Coverage",
+       "MCV Target"
+      ],
+      "data": [
+       85,
+       86,
+       95
+      ],
+      "unit": "%",
+      "proj": [
+       2
+      ]
+     },
+     "iddia": [
+      {
+       "cid": "cugtt10scz98w",
+       "text": "DTP3 Coverage: 85",
+       "h": "1xpchhvv5mb1v",
+       "tur": "grafik",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w183x015g3e9vj",
+         "pid": "p1r56ydaqrp24s",
+         "rol": "aday"
+        }
+       ]
+      },
+      {
+       "cid": "c1s0t2101s2cq5w",
+       "text": "MCV1 Coverage: 86",
+       "h": "zqlsceazgvrk",
+       "tur": "grafik",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w183x015g3e9vj",
+         "pid": "phi5btv1b3psat",
+         "rol": "aday"
+        }
+       ]
+      },
+      {
+       "cid": "c1rmlkl9g6c0n7",
+       "text": "MCV Target: 95",
+       "h": "vt4g1uloc5wa",
+       "tur": "grafik",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w183x015g3e9vj",
+         "pid": "p4gyo0z1pe8jyt",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mxu5b4ij62r9",
+     "type": "t",
+     "x": 90,
+     "y": 470,
+     "w": 780,
+     "h": 40,
+     "text": "Global coverage: In 2025, global coverage of the third dose of diphtheria-tetanus-pertussis stood at 85 per cent according to WUENIC data. [3]",
+     "size": 16,
+     "color": "#6A7593",
+     "align": "left",
+     "bold": false,
+     "iddia": [
+      {
+       "cid": "capz8cz1lf37f5",
+       "text": "Global coverage: In 2025, global coverage of the third dose of diphtheria-tetanus-pertussis stood at 85 per cent according to WUENIC data.",
+       "h": "nz2jc21drj36c",
+       "tur": "madde",
+       "durum": "unverified",
+       "kanit": [
+        {
+         "sid": "w183x015g3e9vj",
+         "pid": "p15qojx81xawvns",
+         "rol": "aday"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "plan": {
+    "id": "p2",
+    "amac": "evidence",
+    "istenen": "chart",
+    "tur": "chart",
+    "tasarim": "chart"
+   },
+   "ekCeliski": 1,
+   "ekRed": [
+    "Measles tracer: Coverage of the first dose of measles-containing vaccine increased to 86 per cent in 2025, falling short of the 95 per cent target."
+   ],
+   "src": [
+    "w183x015g3e9vj"
+   ]
+  }
+ }
+}

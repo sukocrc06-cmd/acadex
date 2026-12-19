@@ -145,7 +145,7 @@ const obj = (ad) => new Function('return ' + cut(ink, '\n  var ' + ad + ' = {', 
 const YOL = (() => new Function(cut(ink, '  var IM_YOL = {', '  var imEngel = ') + '; return { IM_YOL: IM_YOL, TR: IM_ENGEL_TR, EN: IM_ENGEL_EN };')())();
 const STR = new Function('return ' + ink.match(/\n  var IM_STR = (\{[^\n]+\});/)[1])();
 test('C14 yol tablosu: QA_KRITIK ve YK_P1\'in HER kodu sıralı strateji listesine çıkar; her strateji uygulanmış bir işleve (IM_STR) ya da TR + EN metni olan açık engele karşılık gelir; kritik kodda onaysız yol yalnız kanıt denetimli stratejidir', () => {
-  const KR = Object.keys(obj('QA_KRITIK')), P1 = Object.keys(obj('YK_P1')); assert.equal(KR.length, 18); assert.equal(P1.length, 39);      /* #95-LIVE: +EVIDENCE_CHECK_INCOMPLETE / EVIDENCE_SUPPORT_UNCONFIRMED (yol engel:denetim); v1.0 akademik: +REQUIRED_DIMENSION_MISSING / REQUEST_LANGUAGE_UNVERIFIED (yol engel:bolum) */
+  const KR = Object.keys(obj('QA_KRITIK')), P1 = Object.keys(obj('YK_P1')); assert.equal(KR.length, 18); assert.equal(P1.length, 40);      /* STUDENT FIRST P0-02: +NUMERIC_CHECK_INCOMPLETE (kullanıcının sayıları bağımsız hesapla doğrulanamadı; yol engel:hesap, yeni sayı üretilmez). #95-LIVE: +EVIDENCE_CHECK_INCOMPLETE / EVIDENCE_SUPPORT_UNCONFIRMED (yol engel:denetim); v1.0 akademik: +REQUIRED_DIMENSION_MISSING / REQUEST_LANGUAGE_UNVERIFIED (yol engel:bolum) */
   const UY = Object.keys(obj('ON_UYUM'));
   KR.concat(P1).forEach((k) => { const y = YOL.IM_YOL[k]; assert.ok(Array.isArray(y) && y.length, 'yol yok: ' + k);
     y.forEach((s, i) => { if (s.indexOf('engel:') === 0) { const n = s.slice(6); assert.equal(i, y.length - 1, k + ': engel son çaredir'); assert.ok(YOL.TR[n] && YOL.EN[n], k + ' engel metni: ' + n); } else assert.ok(STR[s], k + ': uygulanmamış strateji ' + s); });
@@ -548,7 +548,7 @@ else {
     assert.deepEqual(r.s10.onaysiz, { yap: 0, bek: 1, atl: 0, geri: 0, coz: 0, red: 0, yeni: 0, t: U_GUC + ' [5]', hala: 1 }, 'onaysız uygulanmaz');
     assert.deepEqual(r.s10.onayli, { yap: 1, bek: 0, atl: 0, geri: 0, coz: 0, red: 0, yeni: 0, t: U_GUC2 + ' [5]', hala: 0 }, 'onayla uygulanır; sayı, birim ve atıf aynı; bulgu kalkar'); assert.equal(r.s10.geri, U_GUC + ' [5]');
     assert.deepEqual(r.s11.c, [], 'otomatik akış: sayı/uyum işi modele gitmez, arama yok'); assert.equal(r.s11.t8.split('\n')[0], U_GUC + ' [5]'); assert.ok(r.s11.qa.indexOf('METRIC_SOURCE_MISMATCH@9') >= 0);
-    assert.equal(r.engelHtml.engel, 'bolum'); assert.equal(r.engelHtml.elle, true); assert.match(r.engelHtml.html, /data-im-engel="bolum"><span>Teslim engeli:<\/span> <span>İstenen bölüm ya da içerik destede yok; Acadia kaynakta olmayan içeriği yazamaz\. Bu bölümü sohbet editöründen iste ya da asetatı elle ekle\.<\/span>/);
+    assert.equal(r.engelHtml.engel, 'bolum'); assert.equal(r.engelHtml.elle, true); assert.match(r.engelHtml.html, /data-im-engel="bolum"><span>Teslim engeli:<\/span> <span>İstenen bölüm ya da içerik destede yok; Acadia kaynakta olmayan içeriği yazamaz\. Asetatı elle ekle; var olan bir asetata sayı, formül ya da kaynaklı madde eklenmesini sohbet editöründen isteyebilirsin \(yeni asetat eklemez\)\.<\/span>/);
     assert.match(r.engelHtml.html2, /data-im-engel="bolum"><span>Teslim engeli:<\/span>/, 'ailede ilk bulgunun engeli yoksa kritik bulgunun nedeni yazılır (genel "otomatik düzeltme yok" değil)');
     assert.ok(!/data-im-engel/.test(r.html0.match(/<li data-im-aile="[^"]*"[^>]*>(?:(?!<\/li>).)*Acadia ile düzelt(?:(?!<\/li>).)*<\/li>/g).join('')), 'işi olan satırda engel yazmaz');
   });

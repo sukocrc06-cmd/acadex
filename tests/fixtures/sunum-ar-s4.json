@@ -1,0 +1,119 @@
+{
+ "aciklama": "Gerçek kabul S4: Groq 120B kısa istem yazımının kayıtlı çıktısı (kurgusal veri). Yanlış NBD değerleri bilerek korunur; test bunları sınar.",
+ "not": "Kurgusal veriler: A projesinin başlangıç yatırımı 500.000 TL; yıl sonu nakit girişleri 1. yıl 150.000 TL, 2. yıl 180.000 TL, 3. yıl 210.000 TL, 4. yıl 240.000 TL. B projesinin başlangıç yatırımı 650.000 TL; yıl sonu nakit girişleri 1. yıl 280.000 TL, 2. yıl 240.000 TL, 3. yıl 200.000 TL, 4. yıl 160.000 TL. İskonto oranı %15. Girdileri ve varsayımları, NBD formülünü, sayısal yerine koymayı ve ara hesaplamaları (her yılın bugünkü değeri) göster. İki projeyi bir tabloda karşılaştır. %10, %15 ve %20 iskonto oranları için duyarlılık analizi tablosu ekle. Sonuçları akademik olarak yorumla. Vergi ve hurda değeri yok sayılsın.",
+ "dil": "tr",
+ "slides": [
+  {
+   "title": "Net Bugünkü Değer (NBD) Formülü",
+   "kind": "list",
+   "bullets": [
+    "NBD = Σ (CFt ÷ (1+r)^t) – I₀",
+    "CFt: t-inci yılın nakit akışı",
+    "r: iskonto oranı",
+    "t: yıl sayısı (t=1…n)",
+    "I₀: başlangıç yatırımı"
+   ],
+   "notes": "Formül, paranın zaman değeri ilkesine dayanır. Gelecekte sağlanacak nakit girişleri ile katlanılacak nakit çıkışları, belirli bir iskonto oranı kullanılarak bugüne indirgenir."
+  },
+  {
+   "title": "A Projesi NBD Hesaplamaları (%15 iskonto)",
+   "kind": "list",
+   "bullets": [
+    "Başlangıç yatırımı I₀ = 500.000 TL (kurgusal)",
+    "Yıl 1 PV = 150.000 ÷ 1,15¹ = 130.435 TL",
+    "Yıl 2 PV = 180.000 ÷ 1,15² = 136.054 TL",
+    "Yıl 3 PV = 210.000 ÷ 1,15³ = 138.274 TL"
+   ],
+   "notes": "Tüm ara değerler %15 iskonto oranı ve verilen nakit akışlarıyla elde edilmiştir (kurgusal veri). Ayrıntı: Yıl 4 PV = 240.000 ÷ 1.15⁴ = 138.896 TL; Toplam PV = 543.659 TL; NBD = 543.659 – 500.000 = 43.659 TL."
+  },
+  {
+   "title": "B Projesi NBD Hesaplamaları (%15 iskonto)",
+   "kind": "list",
+   "bullets": [
+    "Başlangıç yatırımı I₀ = 650.000 TL (kurgusal)",
+    "Yıl 1 PV = 280.000 ÷ 1,15¹ = 243.478 TL",
+    "Yıl 2 PV = 240.000 ÷ 1,15² = 181.405 TL",
+    "Yıl 3 PV = 200.000 ÷ 1,15³ = 131.690 TL"
+   ],
+   "notes": "Negatif NBD, projenin %15 iskonto oranında kârlı olmadığını gösterir (kurgusal veri). Ayrıntı: Yıl 4 PV = 160.000 ÷ 1.15⁴ = 92.597 TL; Toplam PV = 649.170 TL; NBD = 649.170 – 650.000 = -830 TL."
+  },
+  {
+   "title": "Projeler Arasındaki NBD Karşılaştırması (%15)",
+   "kind": "table",
+   "bullets": [],
+   "table": {
+    "headers": [
+     "Proje",
+     "Başlangıç Yatırımı (TL)",
+     "Toplam PV (TL)",
+     "NBD (TL)"
+    ],
+    "rows": [
+     [
+      "A",
+      "500.000",
+      "543.659",
+      "43.659"
+     ],
+     [
+      "B",
+      "650.000",
+      "649.170",
+      "-830"
+     ]
+    ]
+   },
+   "notes": "A projesi pozitif NBD’ye sahip, B projesi negatif NBD’ye sahiptir; %15 iskonto oranında A tercih edilir."
+  },
+  {
+   "title": "İskonto Oranı Duyarlılık Analizi",
+   "kind": "table",
+   "bullets": [],
+   "table": {
+    "headers": [
+     "İskonto Oranı",
+     "A Projesi NBD (TL)",
+     "B Projesi NBD (TL)"
+    ],
+    "rows": [
+     [
+      "%10",
+      "71.429",
+      "-31.429"
+     ],
+     [
+      "%15",
+      "43.659",
+      "-830"
+     ],
+     [
+      "%20",
+      "22.222",
+      "-1.667"
+     ]
+    ]
+   },
+   "notes": "İskonto oranı düştükçe A’nın NBD’si artar, B’nin NBD’si ise negatif kalır; sonuçlar kurgusal verilere dayanmaktadır."
+  },
+  {
+   "title": "Akademik Yorum ve Tercih",
+   "kind": "list",
+   "bullets": [
+    "Pozitif NBD, projenin beklenen getirilerinin maliyetini aşması anlamına gelir [4].",
+    "A projesi tüm üç iskonto senaryosunda pozitif NBD ürettiğinden tercih edilir.",
+    "Duyarlılık analizi, kararın iskonto oranına duyarlılığını ortaya koyar."
+   ],
+   "notes": "NBD yöntemi, yatırım kararında en yaygın kullanılan ölçütlerden biridir. Pozitif bir değer, projenin beklenen nakit akışlarının bugünkü değerinin projenin maliyetinden büyük olduğunu gösterir. A projesi tüm üç iskonto senaryosunda pozitif NBD ürettiği için tercih edilir. Duyarlılık analizi, kararın iskonto oranına duyarlılığını açıkça ortaya koyar."
+  },
+  {
+   "title": "Sınırlamalar ve Kritik Notlar",
+   "kind": "list",
+   "bullets": [
+    "Tüm sayısal değerler kullanıcı tarafından sağlanan kurgusal verilerdir; gerçek piyasa koşullarını yansıtmaz.",
+    "Vergi, hurda değeri ve bakım maliyetleri göz ardı edilmiştir.",
+    "İskonto oranı sabit %15 olarak alınmış, değişken maliyet yapısı dikkate alınmamıştır."
+   ],
+   "notes": "Bu sınırlamalar, analiz sonuçlarının sadece örnekleme amaçlı olduğunu vurgular. Tüm sayısal değerler kullanıcı tarafından sağlanan kurgusal verilerdir ve gerçek piyasa koşullarını yansıtmaz. Vergi, hurda değeri ve bakım maliyetleri bu hesaplamalarda göz ardı edilmiştir. İskonto oranı sabit yüzde on beş olarak alınmış, değişken maliyet yapısı dikkate alınmamıştır."
+  }
+ ]
+}

@@ -1,0 +1,879 @@
+{
+"not": "ALE (18.12.2026) gerçek başabaş (N2) üretimlerinin kayıtları: istek, arama planının req çıktısı, yazım modelinin ham yanıtı, sunucunun döndürdüğü kaynak parçaları ve son asetatlar. Çağrısız yeniden oynatma içindir; anahtar/kimlik içermez.",
+"konu": {
+"dN6": {
+"istek": {
+"topic": "Bir üretim işletmesinde başabaş noktası analizi",
+"instructions": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL. Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap. Akademik kaynaklar kullan.",
+"language": "tr",
+"slideCount": 10,
+"contentCount": 7
+},
+"req": [
+{
+"kind": "data",
+"name": "aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL",
+"quote": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL."
+},
+{
+"kind": "calc",
+"name": "Başabaş noktasını adet ve TL cinsinden hesapla",
+"quote": "Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap."
+},
+{
+"kind": "topic",
+"name": "kâr-zarar yorumu",
+"quote": "ve kâr-zarar yorumunu yap.",
+"dims": [
+"consequences"
+]
+},
+{
+"kind": "rule",
+"name": "Akademik kaynaklar kullan",
+"quote": "Akademik kaynaklar kullan."
+}
+],
+"yazim": "{\n  \"title\": \"Üretim İşletmelerinde Başabaş Noktası Analizi\",\n  \"forms\": [\n    \"1: relation -> list\",\n    \"2: relation -> two\",\n    \"3: relation -> two\",\n    \"4: relation -> diagram\",\n    \"5: relation -> list\",\n    \"6: relation -> list\",\n    \"7: relation -> list\"\n  ],\n  \"cover_image\": {\n    \"q\": \"factory assembly line manufacturing production\",\n    \"entity\": \"Break-even\"\n  },\n  \"slides\": [\n    {\n      \"title\": \"Başabaş Noktası Analizi ve Temel İşlevi\",\n      \"kind\": \"list\",\n      \"design\": \"cards\",\n      \"role\": \"hook\",\n      \"notes\": \"Başabaş noktası analizi, toplam gelirlerin toplam maliyetleri tam karşıladığı sıfır kâr düzeyini belirleyen temel bir finansal tekniktir. Bu hesaplama sayesinde işletmeler zarardan korunmak için gerekli en düşük üretim miktarını netleştirir. Kullanılan kurgusal veriler doğrultusunda analiz aşamalarını akademik bir çerçevede inceleyeceğiz.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        1,\n        4\n      ],\n      \"bullets\": [\n        \"Başabaş Noktası: Toplam gelirlerin toplam maliyetlere eşitlendiği ve net kârın sıfır olduğu faaliyet düzeyidir.\",\n        \"Sıfır Kâr Eşiği: Bu seviyenin altındaki satışlar zarar, üzerindeki satışlar ise kâr alanı oluşturur.\",\n        \"Karar Güvencesi: İşletmenin faaliyetlerini zarardan koruyacak en düşük üretim miktarının saptanmasını sağlar.\"\n      ]\n    },\n    {\n      \"title\": \"Maliyet Yapısının Sınıflandırılması\",\n      \"kind\": \"two\",\n      \"heads\": [\n        \"Sabit Maliyetler\",\n        \"Değişken Maliyetler\"\n      ],\n      \"n1\": 2,\n      \"design\": \"comparison\",\n      \"role\": \"definition\",\n      \"notes\": \"Maliyet analizi yapılırken giderler hacme olan duyarlılıklarına göre iki temel gruba ayrılır. Sabit maliyetler kısa dönemde üretim hacminden bağımsızken, değişken maliyetler doğrudan üretim miktarıyla orantılı olarak değişir. Kurgusal örneğimizde aylık sabit gider 120.000 TL, birim değişken maliyet ise 50 TL olarak belirlenmiştir.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        1,\n        5\n      ],\n      \"bullets\": [\n        \"Üretim hacminden bağımsızdır: Kısa sürede etkinlik seviyesi değişse de katlanılan mutlak giderlerdir.\",\n        \"Kurgusal Değer: Uygulama örneğinde aylık toplam sabit gider 120.000 TL olarak dikkate alınmıştır.\",\n        \"Hacimle orantılı değişir: Üretim ve satış miktarına bağlı olarak artan veya azalan harcamalardır.\",\n        \"Kurgusal Değer: Uygulama örneğinde birim değişken maliyet 50 TL olarak tanımlanmıştır.\"\n      ]\n    },\n    {\n      \"title\": \"Katkı Payı ve Katkı Oranı Metrikleri\",\n      \"kind\": \"two\",\n      \"heads\": [\n        \"Birim Katkı Payı\",\n        \"Katkı Payı Oranı\"\n      ],\n      \"n1\": 2,\n      \"design\": \"comparison\",\n      \"role\": \"definition\",\n      \"notes\": \"Birim katkı payı, satılan her ürünün sabit giderleri karşılamaya sunduğu doğrudan parasal destektir. Katkı payı oranı ise bu katkının birim satış fiyatına olan oranını temsil eder. Birim satış fiyatının 80 TL ve birim değişken maliyetin 50 TL olduğu senaryoda katkı payı 30 TL, katkı oranı ise %37,5 olarak hesaplanır.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        2,\n        4\n      ],\n      \"bullets\": [\n        \"Metrik Tanımı: Satış fiyatından değişken maliyet çıkarıldıktan sonra kalan harcama karşılama tutarıdır.\",\n        \"Formül: Birim Katkı Payı = (Birim Satış Fiyatı) − (Birim Değişken Maliyet)\",\n        \"Metrik Tanımı: Birim katkı payının birim satış fiyatına bölünmesiyle elde edilen nispi orandır.\",\n        \"Formül: Katkı Payı Oranı = (Birim Katkı Payı) ÷ (Birim Satış Fiyatı)\"\n      ]\n    },\n    {\n      \"title\": \"Grafiksel Yöntemde Kesişim Başabaş Noktasıdır\",\n      \"kind\": \"diagram\",\n      \"diagram\": {\n        \"nodes\": [\n          \"Sıfır Üretim Hacmi\",\n          \"Sabit Gider Seviyesi\",\n          \"Gelir Ve Maliyet Kesişimi\",\n          \"Kâra Geçiş Alanı\"\n        ],\n        \"edges\": [\n          [\n            0,\n            1,\n            \"Sabit Maliyet Başlangıcı\"\n          ],\n          [\n            1,\n            2,\n            \"Üretim Artışı\"\n          ],\n          [\n            2,\n            3,\n            \"Başabaş Aşıldı\"\n          ]\n        ],\n        \"dir\": \"LR\"\n      },\n      \"design\": \"process\",\n      \"role\": \"mechanism\",\n      \"notes\": \"Başabaş noktasının grafiksel yönteminde toplam gelir doğrusu sıfırdan, toplam maliyet doğrusu ise sabit gider seviyesinden başlar. İki doğrunun kesiştiği nokta başabaş seviyesidir. Kesişimin solunda kalan bölge zararı, sağında kalan bölge ise kâra geçiş alanını gösterir.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        1,\n        4\n      ],\n      \"bullets\": [\n        \"Maliyet Doğrusu: Grafik üzerinde dikey eksende sabit gider tutarından başlayarak yukarı doğru ilerler.\",\n        \"Gelir Doğrusu: Orijinden başlar ve birim katkı payı eğimine bağlı olarak daha dik yükselir.\",\n        \"Başabaş Kesişimi: İki doğrunun çakıştığı nokta başabaş eşiğidir; sağ tarafı kâr, sol tarafı zarardır.\"\n      ]\n    },\n    {\n      \"title\": \"Adet ve Ciro Cinsinden Başabaş Hesaplaması\",\n      \"kind\": \"list\",\n      \"design\": \"cards\",\n      \"role\": \"evidence\",\n      \"calc\": {\n        \"inputs\": [\n          {\n            \"k\": \"SG\",\n            \"label\": \"Sabit Giderler\",\n            \"v\": 120000,\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"b\",\n            \"label\": \"Birim Satış Fiyatı\",\n            \"v\": 80,\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"d\",\n            \"label\": \"Birim Değişken Maliyet\",\n            \"v\": 50,\n            \"unit\": \"TL\"\n          }\n        ],\n        \"steps\": [\n          {\n            \"k\": \"KP\",\n            \"label\": \"Birim Katkı Payı\",\n            \"expr\": \"b - d\",\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"BBN_adet\",\n            \"label\": \"Başabaş Adedi\",\n            \"expr\": \"SG / KP\",\n            \"unit\": \"adet\"\n          },\n          {\n            \"k\": \"KPO\",\n            \"label\": \"Katkı Payı Oranı\",\n            \"expr\": \"KP / b\",\n            \"unit\": \"\"\n          },\n          {\n            \"k\": \"BBN_ciro\",\n            \"label\": \"Başabaş Cirosu\",\n            \"expr\": \"SG / KPO\",\n            \"unit\": \"TL\"\n          }\n        ],\n        \"reading\": \"Formül motoru işlem adımlarını otomatik doğrular.\"\n      },\n      \"notes\": \"Kurgusal verilerle yapılan matematiksel hesaplamada 120.000 TL sabit gider, 30 TL olan birim katkı payına bölündüğünde başabaş adedi 4.000 olarak bulunur. Bu adedin 80 TL birim fiyatla çarpılması veya sabit giderin %37,5 katkı oranına bölünmesi 320.000 TL başabaş cirosunu verir.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        1,\n        4\n      ],\n      \"bullets\": [\n        \"Girdi Değerleri: Aylık sabit gider 120.000 TL, satış fiyatı 80 TL, değişken maliyet 50 TL'dir.\",\n        \"Adet Hesabı: BBN (Adet) = 120.000 ÷ (80 − 50) = 4.000 adet olarak hesaplanır.\",\n        \"Ciro Hesabı: BBN (TL) = 120.000 ÷ [(80 − 50) ÷ 80] = 320.000 TL olarak gerçekleşir.\"\n      ]\n    },\n    {\n      \"title\": \"Hacim Değişiminin Kâr-Zarar Yapısına Etkisi\",\n      \"kind\": \"list\",\n      \"design\": \"cards\",\n      \"role\": \"critique\",\n      \"notes\": \"İşletmenin kâr-zarar analizi başabaş noktasının altındaki ve üstündeki hacimlere göre şekillenir. Aylık 4.000 adedin altındaki satışlarda işletme toplam sabit giderini karşılayamayarak zarar eder. 4.000 adedin üzerindeki her 1 adetik satış ise doğrudan 30 TL net kâr katkısı sağlar.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        1,\n        2,\n        4\n      ],\n      \"bullets\": [\n        \"Zarar Alanı: 4.000 adedin altındaki satış seviyelerinde toplam katkı payı sabit giderleri karşılamaz.\",\n        \"Sıfır Kâr Dengesi: 4.000 adet satışta 320.000 TL gelir elde edilir ve net kâr-zarar tam sıfırdır.\",\n        \"Kâr Alanı: 4.000 adedin üzerindeki her ek satış işletmeye 30 TL birim katkı payı kadar kâr ekler.\"\n      ]\n    },\n    {\n      \"title\": \"Başabaş Noktası Analizinin Stratejik Çıkarımları\",\n      \"kind\": \"list\",\n      \"design\": \"bento\",\n      \"role\": \"takeaway\",\n      \"notes\": \"Başabaş analizi, işletmelerin zarar etmeyeceği asgari üretim ve satış hacmini netleştirir. Kurgusal modelimizde 4.000 adet ve 320.000 TL ciro alt sınır olarak belirlenmiştir. Bu analiz, fiyatlama ve bütçeleme kararlarında temel karar desteği sağlar.\",\n      \"image\": {\n        \"q\": \"\",\n        \"entity\": \"\"\n      },\n      \"src\": [\n        1,\n        2,\n        4\n      ],\n      \"bullets\": [\n        \"Asgari Satış Sınırı: İşletme zarardan kaçınmak için ayda en az 4.000 adet ürün satmalıdır.\",\n        \"Kritik Ciro Eşiği: Faaliyet harcamalarının kapanması için gerekli minimum ciro 320.000 TL'dir.\",\n        \"Kârlılık Mekanizması: Eşik aşıldıktan sonra satılan her birim doğrudan 30 TL net kâr yaratır.\"\n      ]\n    }\n  ]\n}",
+"srcs": [
+{
+"id": 1,
+"title": "1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0",
+"url": "https://dokumanapi.bys.subu.edu.tr/File/2022/12/25/1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0.pdf",
+"site": "dokumanapi.bys.subu.edu.tr",
+"date": "2022",
+"text": "Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir.\n4 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Kara geçiş analizi, bir işletmenin toplam gelirlerinin, toplam maliyet ve giderlerinin tamamını karşılamaya başlandığı satış düzeyini (hasılatını) belirtir. Temel olarak sabit giderler, maliyet ve giderlerinin tamamını karşılamaya başlandığı satış düzeyini (hasılatını) belirtir. Temel olarak sabit giderler, değişken giderler, satışlar ve kar arasındaki ilişkilerin incelenmesinde kullanılan bir analiz tekniğidir.\nİşletmenin giderlerinin tamamının değişken giderlerden oluşması varsa üretim bileşimi değişmemektedir.\n6 Mühendislik Ekonomisi Başabaş Noktası Analizi Başabaş Analizinin Kullanıldığı Yerler İşletmelerin faaliyetlerini zarardan koruyacak en düşük hizmet sunumu ve üretim miktarının bulunması, Yeni yapılacak yatırımlarda en düşük kapasite kullanım oranının üretim kapasitesinin belirlenmesi.\n8 Mühendislik Ekonomisi Başabaş Noktası Analizi Başabaş Noktası Analizinin Unsurları Sabit Giderler: Kısa sürede etkinlik hacmindeki değişmelere karşın değişmeden kalan ve katlanılmak zorunda olunan giderlerdir. Kapasite giderleri olarak da anılan sabit Grafiksel Yöntem Matematiksel Yöntem Nakit Başabaş Analizi Satış Kapasitesinin Yüzdesi Olarak Başabaş Noktasının Bulunması Amaçlanan Kâr Miktarına Göre Başabaş Noktasının Bulunması Gelir Vergisinin Rolü Ders Planı 3 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Başabaş noktası, gelirlerinin, toplam maliyet ve giderlerinin tamamını karşılamaya başlandığı satış düzeyini (hasılatını) belirtir. Temel olarak sabit giderler, değişken giderler, satışlar ve kar arasındaki ilişkilerin incelenmesinde kullanılan bir analiz tekniğidir.\nİşletmenin giderlerinin tamamının değişken"
+},
+{
+"id": 2,
+"title": "Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi",
+"url": "https://www.kobipratik.com/pratik-kobi-rehberi/basabas-noktasi-analizi-kobiler-icin-2026-rehberi",
+"site": "kobipratik.com",
+"date": "2026",
+"text": "örneklerini bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), satıştan elde edilen toplam gelirin, sabit ve değişken maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı sıfırdır**. Bu seviyenin üzerindeki her satış kâr, - **Değişken maliyetler:** Her bir ürün/hizmet için doğan giderler. Hammadde, ambalaj, kargo, komisyon, satışa bağlı malzeme.\n- **Birim satış fiyatı:** Bir ürünü/hizmeti KDV hariç sattığınız fiyat.\n\n## Başabaş Noktası Nasıl Hesaplanır? (Formül)\n\nHesaplama önce **katkı payı** (contribution maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı sıfırdır**. Bu seviyenin üzerindeki her satış kâr, altındaki her satış ise zarar yaratır.\n\nHesabın üç temel bileşeni vardır:\n\n- **Sabit maliyetler:** Satış miktarından bağımsız olan giderler. Kira, personel ne olduğunu, nasıl hesaplandığını ve gerçek rakamlarla örneklerini bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), satıştan elde edilen toplam gelirin, sabit ve değişken maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı Kullanımı\n\nBaşabaş noktası tek seferlik bir hesap değil, sürekli kullanılan bir karar aracıdır:\n\n- **Fiyatlama:** Fiyatı düşürmeden önce başabaş adedinin ne kadar artacağını görürsünüz. Fiyatı %10 indirirseniz aynı kârı korumak için çoğu zaman %10'dan fazla satış artışı gerekir.\n- **Yeni eleman / Türkiye'deki KOBI sahipleri ve muhasebeciler için bu nokta, \"Ayda kaç adet satarsam zarar etmem?\" sorusunun matematiksel cevabıdır. Artan asgari ücret, SGK işveren maliyetleri ve kira giderleri karşısında 2026 yılında başabaş noktasını bilmek, fiyatlama ve büyüme kararlarının temelidir. Bu"
+},
+{
+"id": 4,
+"title": "Başabaş Noktası Nasıl Hesaplanır? Formül ve E-Ticaret Örneği",
+"url": "https://alisdijital.com/en/blog/basabas-noktasi-nasil-hesaplanir",
+"site": "alisdijital.com",
+"date": "",
+"text": "**Kısa cevap:** Başabaş noktası, toplam gelirin toplam gidere eşitlendiği, yani ne kâr ne zarar ettiğiniz satış seviyesidir. Adet olarak Sabit giderler ÷ (Birim satış fiyatı − Birim değişken gider), ciro olarak Sabit giderler ÷ Katkı payı oranı formülüyle bulunur. Örneğin aylık sabit gideriniz rakamlar anlatım için seçilmiş örnek rakamlardır; kendi işinize uygularken kendi verinizi kullanın.\n\n## Başabaş noktası nedir?\n\nBaşabaş noktası, satışlardan elde ettiğiniz katkının sabit giderlerinizi tam olarak karşıladığı, kârın sıfır olduğu satış miktarıdır. Bu noktanın altında her ay zarar değişken gider ödüyorsanız birim katkı payınız 200 TL, başabaş noktanız ayda 300 adet ya da 150.000 TL cirodur. E-ticarette değişken gidere ürün maliyetinin yanında pazaryeri komisyonunu, ödeme ücretini, kargoyu, ambalajı, iade payını ve sipariş başına reklam maliyetini eklemezseniz bulduğunuz sayı satış seviyesidir. Adet olarak Sabit giderler ÷ (Birim satış fiyatı − Birim değişken gider), ciro olarak Sabit giderler ÷ Katkı payı oranı formülüyle bulunur. Örneğin aylık sabit gideriniz 60.000 TL ise ve KDV hariç 500 TL'ye sattığınız ürün için birim başına 300 TL değişken gider başabaş noktası\n\nCiro cinsinden başabaş noktası = Sabit giderler ÷ Katkı payı oranı formülüyle hesaplanır. Katkı payı oranı, birim katkı payının satış fiyatına bölünmesidir. Bu formül özellikle çok ürünlü mağazalarda, adet yerine ciroyla hedef koyduğunuzda işe yarar.\n\nAynı örnekte katkı | Ürün alış ya da üretim maliyeti | Değişken | Her satılan birim için ayrıca ödenir. |\n| Pazaryeri komisyonu | Değişken | Satış tutarı üzerinden yüzde olarak kesilir. |\n| Ödeme altyapısı (sanal POS) ücreti | Değişken | Tahsil edilen tutar üzerinden kesilir. |\n| Kargo ve ambalaj | Değişken"
+},
+{
+"id": 5,
+"title": "Üretim Maliyeti Nasıl Hesaplanır?",
+"url": "https://armaganyoruk.com/uretim-maliyeti-nasil-hesaplanir",
+"site": "armaganyoruk.com",
+"date": "",
+"text": "Sabit giderler, üretim yapsanız da yapmasanız da ödemek zorunda olduğunuz kalemlerdir. Değişken giderler ise doğrudan üretim miktarıyla doğru orantılı olarak artar veya azalır. Bu iki grubu birbirinden ayırmak, birim maliyetin üretim hacmiyle nasıl değiştiğini görmenizi sağlar.\n\n- **Sabit profesyonel bakış açısıyla, bu verileri sadece birer sayı olarak değil, stratejik birer karar mekanizması olarak görmelisiniz.\n\n## Sabit ve Değişken Giderler Nelerdir?\n\nMaliyet yönetiminin temelini, giderlerin üretim hacmine olan duyarlılığı oluşturur. İşletmeler genellikle giderleri iki ana mesai sürelerini de denkleme dahil etmeniz gerekir. ![üretim maliyeti nasıl hesaplanır](https://armaganyoruk.com/assets/img/rehber/icerik/e5df30e265cbdaf1.webp) Maliyet kalemlerini doğru ayrıştırmak, hangi ürünün kârlı hangisinin ise sadece iş yükü yarattığını anlamanızı sağlar. Yanlış"
+}
+],
+"son": [
+{
+"title": "Başabaş Noktası Analizi ve Temel İşlevi",
+"kind": "list",
+"bullets": [
+"Başabaş Noktası: Toplam gelirlerin toplam maliyetlere eşitlendiği ve net kârın sıfır olduğu faaliyet düzeyidir.",
+"Sıfır Kâr Eşiği: Bu seviyenin altındaki satışlar zarar, üzerindeki satışlar ise kâr alanı oluşturur.",
+"Karar Güvencesi: İşletmenin faaliyetlerini zarardan koruyacak en düşük üretim miktarının saptanmasını sağlar."
+],
+"table": null,
+"notes": "Başabaş noktası analizi, toplam gelirlerin toplam maliyetleri tam karşıladığı sıfır kâr düzeyini belirleyen temel bir finansal tekniktir. Bu hesaplama sayesinde işletmeler zarardan korunmak için gerekli en düşük üretim miktarını netleştirir. Başabaş noktası, toplam gelirlerin toplam maliyetlere eşitlendiği ve net kârın sıfır olduğu faaliyet düzeyidir. Bu seviyenin altındaki satışlar zarar, üzerindeki satışlar ise kâr alanı oluşturur. Kara geçiş analizi, işletmenin toplam gelirlerinin toplam maliyet ve giderlerinin tamamını karşılamaya başladığı satış düzeyini belirtir. Kullanılan kurgusal veriler doğrultusunda analiz aşamalarını akademik bir çerçevede inceleyeceğiz."
+},
+{
+"title": "Maliyet Yapısının Sınıflandırılması",
+"kind": "two",
+"bullets": [
+"Üretim hacminden bağımsızdır: Kısa sürede etkinlik seviyesi değişse de katlanılan mutlak giderlerdir.",
+"Kurgusal Değer: Uygulama örneğinde aylık toplam sabit gider 120.000 TL olarak dikkate alınmıştır.",
+"Hacimle orantılı değişir: Üretim ve satış miktarına bağlı olarak artan veya azalan harcamalardır.",
+"Kurgusal Değer: Uygulama örneğinde birim değişken maliyet 50 TL olarak tanımlanmıştır."
+],
+"table": null,
+"notes": "Maliyet analizi yapılırken giderler hacme olan duyarlılıklarına göre iki temel gruba ayrılır. Sabit maliyetler kısa dönemde üretim hacminden bağımsızken, değişken maliyetler doğrudan üretim miktarıyla orantılı olarak değişir."
+},
+{
+"title": "Katkı Payı ve Katkı Oranı Metrikleri",
+"kind": "two",
+"bullets": [
+"Metrik Tanımı: Satış fiyatından değişken maliyet çıkarıldıktan sonra kalan harcama karşılama tutarıdır.",
+"Formül: Birim Katkı Payı = (Birim Satış Fiyatı) −",
+"Metrik Tanımı: Birim katkı payının birim satış fiyatına bölünmesiyle elde edilen nispi orandır.",
+"Formül: Katkı Payı Oranı = (Birim Katkı Payı) ÷ (Birim Satış Fiyatı)"
+],
+"table": null,
+"notes": "Birim katkı payı, satılan her ürünün sabit giderleri karşılamaya sunduğu doğrudan parasal destektir. Katkı payı oranı ise bu katkının birim satış fiyatına olan oranını temsil eder."
+},
+{
+"title": "Grafiksel Yöntemde Kesişim Başabaş Noktasıdır",
+"kind": "diagram",
+"bullets": [
+"Maliyet Doğrusu: Grafik üzerinde dikey eksende sabit gider tutarından başlayarak yukarı doğru ilerler.",
+"Gelir Doğrusu: Orijinden başlar ve birim katkı payı eğimine bağlı olarak daha dik yükselir.",
+"Başabaş Kesişimi: İki doğrunun çakıştığı nokta başabaş eşiğidir; sağ tarafı kâr, sol tarafı zarardır."
+],
+"table": null,
+"notes": "İki doğrunun kesiştiği nokta başabaş seviyesidir. Maliyet doğrusu dikey eksende sabit gider tutarından başlayarak yukarı doğru ilerler. Gelir doğrusu ise orijinden başlar ve birim katkı payı eğimine bağlı olarak daha dik yükselir. Yatay eksende satış adedi, dikey eksende ise tutar gösterilir. Kesişimin solunda kalan bölge zararı, sağında kalan bölge ise kâra geçiş alanını gösterir."
+},
+{
+"title": "Adet ve Ciro Cinsinden Başabaş Hesaplaması",
+"kind": "table",
+"bullets": [
+"Adet Hesabı: BBN (Adet) = 120.000 ÷ (80 − 50) = 4.000 adet olarak hesaplanır. Ciro Hesabı: BBN (TL) = 120.000 ÷ [(80 − 50) ÷ 80] = 320.000 TL olarak gerçekleşir."
+],
+"table": {
+"headers": [
+"Büyüklük",
+"Hesap",
+"Sonuç"
+],
+"rows": [
+[
+"Varsayımsal girdiler",
+"Sabit Giderler = 120.000 TL; Birim Satış Fiyatı = 80 TL; Birim Değişken Maliyet = 50 TL",
+""
+],
+[
+"Birim Katkı Payı",
+"b − d = 80 − 50",
+"30 TL"
+],
+[
+"Başabaş Adedi",
+"SG / KP = 120.000 / 30",
+"4.000 adet"
+],
+[
+"Katkı Payı Oranı",
+"KP / b = 30 / 80",
+"0,375"
+],
+[
+"Başabaş Cirosu",
+"SG / KPO = 120.000 / 0,375",
+"320.000 TL"
+],
+[
+"Okuma",
+"Formül motoru işlem adımlarını otomatik doğrular.",
+""
+]
+]
+},
+"notes": ""
+},
+{
+"title": "Hacim Değişiminin Kâr-Zarar Yapısına Etkisi",
+"kind": "list",
+"bullets": [
+"Zarar Alanı: 4.000 adedin altındaki satış seviyelerinde toplam katkı payı sabit giderleri karşılamaz.",
+"Sıfır Kâr Dengesi: 4.000 adet satışta 320.000 TL gelir elde edilir ve net kâr-zarar tam sıfırdır.",
+"Kâr Alanı: 4.000 adedin üzerindeki her ek satış işletmeye 30 TL birim katkı payı kadar kâr ekler."
+],
+"table": null,
+"notes": "İşletmenin kâr-zarar analizi başabaş noktasının altındaki ve üstündeki hacimlere göre şekillenir."
+},
+{
+"title": "Başabaş Noktası Analizinin Stratejik Çıkarımları",
+"kind": "list",
+"bullets": [
+"Asgari Satış Sınırı: İşletme zarardan kaçınmak için ayda en az 4.000 adet ürün satmalıdır.",
+"Kritik Ciro Eşiği: Faaliyet harcamalarının kapanması için gerekli minimum ciro 320.000 TL'dir.",
+"Kârlılık Mekanizması: Eşik aşıldıktan sonra satılan her birim doğrudan 30 TL net kâr yaratır."
+],
+"table": null,
+"notes": "Başabaş analizi, işletmelerin zarar etmeyeceği asgari üretim ve satış hacmini netleştirir. Bu analiz, fiyatlama ve bütçeleme kararlarında temel karar desteği sağlar."
+}
+]
+},
+"dN7": {
+"istek": {
+"topic": "Bir üretim işletmesinde başabaş noktası analizi",
+"instructions": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL. Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap. Akademik kaynaklar kullan.",
+"language": "tr",
+"slideCount": 10,
+"contentCount": 7
+},
+"req": [
+{
+"kind": "data",
+"name": "aylık sabit giderler 120.000 TL",
+"quote": "aylık sabit giderler 120.000 TL"
+},
+{
+"kind": "data",
+"name": "birim satış fiyatı 80 TL",
+"quote": "birim satış fiyatı 80 TL"
+},
+{
+"kind": "data",
+"name": "birim değişken maliyet 50 TL",
+"quote": "birim değişken maliyet 50 TL"
+},
+{
+"kind": "calc",
+"name": "Başabaş noktasını adet ve TL cinsinden hesapla",
+"quote": "Başabaş noktasını (adet ve TL cinsinden) hesapla",
+"out": [
+"calculation"
+]
+},
+{
+"kind": "topic",
+"name": "Kâr-zarar yorumu",
+"quote": "kâr-zarar yorumunu yap",
+"dims": [
+"consequences"
+]
+},
+{
+"kind": "rule",
+"name": "Akademik kaynaklar kullan",
+"quote": "Akademik kaynaklar kullan."
+}
+],
+"yazim": "{\n  \"title\": \"Üretim İşletmelerinde Başabaş Noktası Analizi\",\n  \"forms\": [\n    \"1: relation -> list\",\n    \"2: relation -> two\",\n    \"3: relation -> two\",\n    \"4: relation -> diagram\",\n    \"5: relation -> table\",\n    \"6: relation -> list\",\n    \"7: relation -> list\"\n  ],\n  \"cover_image\": {\n    \"q\": \"factory assembly line manufacturing unit\",\n    \"entity\": \"Break-even\"\n  },\n  \"slides\": [\n    {\n      \"title\": \"Maliyet-Hacim-Kâr Analizi ve Başabaş Noktası Eşiği\",\n      \"kind\": \"list\",\n      \"design\": \"cards\",\n      \"role\": \"hook\",\n      \"bullets\": [\n        \"Temel Tanım: Başabaş noktası, toplam gelirler ile toplam giderlerin birbirine eşitlendiği net sıfır kâr düzeyidir.\",\n        \"Stratejik Rol: İşletmenin zarardan korunması için gereken minimum faaliyet hacmini ve kâra geçiş sınırını belirler.\",\n        \"Karar Mekanizması: Fiyatlandırma, kapasite kullanımı ve yeni yatırım kararlarında temel analiz aracı olarak kullanılır.\"\n      ],\n      \"notes\": \"Başabaş noktası analizi, maliyet, faaliyet hacmi ve kâr arasındaki doğrusal ilişkileri inceleyerek işletmenin finansal dengesini ortaya koyar. Bu analiz sayesinde yöneticiler, işletmenin hangi satış düzeyinden itibaren kâr elde etmeye başlayacağını net olarak görebilirler. Bugünkü sunumumuzda, verilen kurgusal veriler doğrultusunda birim katkı payı, adet ve tutar bazında başabaş noktalarını adım adım hesaplayacağız.\",\n      \"image\": {\n        \"q\": \"industrial manufacturing plant interior\",\n        \"entity\": \"\"\n      },\n      \"src\": [1, 2, 3]\n    },\n    {\n      \"title\": \"Sabit ve Değişken Maliyet Unsurlarının Karşılaştırılması\",\n      \"kind\": \"two\",\n      \"heads\": [\n        \"Sabit Maliyetler (SG)\",\n        \"Değişken Maliyetler (DG)\"\n      ],\n      \"n1\": 2,\n      \"design\": \"comparison\",\n      \"role\": \"definition\",\n      \"bullets\": [\n        \"Hacimden Bağımsızlık: Üretim miktarından bağımsız olarak kısa dönemde toplam tutarı değişmeyen giderlerdir.\",\n        \"Gider Kalemleri: Üretim olsun ya da olmasın katlanılan kira, amortisman ve sabit personel giderlerini kapsar.\",\n        \"Hacimle Doğru Orantı: Üretim ve satış hacmine bağlı olarak toplam tutarı aynı oranda artan veya azalan giderlerdir.\",\n        \"Gider Kalemleri: Birim başına sabit kalan hammadde, doğrudan işçilik ve ambalaj giderlerinden oluşur.\"\n      ],\n      \"notes\": \"Başabaş noktasını hatasız hesaplayabilmek için maliyetlerin sabit ve değişken olarak kesin bir şekilde ayrıştırılması gerekir. Sabit maliyetler üretim hacmi ne olursa olsun değişmezken, birim değişken maliyetler üretimle birlikte toplamda artış gösterir. Kurgusal senaryomuzda aylık sabit giderler 120.000 TL, birim değişken maliyet ise 50 TL olarak belirlenmiştir.\",\n      \"image\": {\n        \"q\": \"factory warehouse raw materials\",\n        \"entity\": \"\"\n      },\n      \"src\": [1, 2, 4, 7]\n    },\n    {\n      \"title\": \"Birim Katkı Payı ve Katkı Oranı Kavramları\",\n      \"kind\": \"two\",\n      \"heads\": [\n        \"Birim Katkı Payı (BKP)\",\n        \"Katkı Payı Oranı (KPO)\"\n      ],\n      \"n1\": 2,\n      \"design\": \"comparison\",\n      \"role\": \"definition\",\n      \"bullets\": [\n        \"Tanım ve Anlamı: Bir birim ürünün satış fiyatından birim değişken maliyet çıkarıldıktan sonra kalan tutardır.\",\n        \"Formül: Birim Katkı Payı = Birim Satış Fiyatı (b) - Birim Değişken Gider (d)\",\n        \"Tanım ve Anlamı: Birim katkı payının birim satış fiyatına oranını ifade eden oransal göstergedir.\",\n        \"Formül: Katkı Payı Oranı = (Birim Satış Fiyatı - Birim Değişken Gider) / Birim Satış Fiyatı\"\n      ],\n      \"notes\": \"Birim katkı payı, satılan her bir ürünün işletmenin sabit maliyetlerini karşılamaya ne kadar katkı sağladığını gösterir. Katkı payı oranı ise elde edilen hasılatın yüzde kaçının sabit giderleri kapatmak ve ardından kâra dönüşmek üzere ayrıldığını gösterir. Formüllerde verilen birim satış fiyatı b, birim değişken gider ise d simgesiyle temsil edilmektedir.\",\n      \"image\": {\n        \"q\": \"financial calculation on desk chart\",\n        \"entity\": \"\"\n      },\n      \"src\": [1, 3, 6, 7]\n    },\n    {\n      \"title\": \"Kurgusal Verilerle Katkı Payı ve Başabaş Hesaplama Adımları\",\n      \"kind\": \"diagram\",\n      \"diagram\": {\n        \"nodes\": [\n          \"1. Birim Katkı Payı: 80 - 50 = 30 TL\",\n          \"2. Katkı Payı Oranı: 30 / 80 = %37.5\",\n          \"3. Adet BBN: 120.000 / 30 = 4.000 Adet\",\n          \"4. TL BBN: 120.000 / 0.375 = 320.000 TL\"\n        ],\n        \"edges\": [\n          [0, 1, \"Oranlama\"],\n          [0, 2, \"Adet Hesabı\"],\n          [1, 3, \"Tutar Hesabı\"]\n        ],\n        \"dir\": \"LR\"\n      },\n      \"design\": \"process\",\n      \"role\": \"mechanism\",\n      \"calc\": {\n        \"inputs\": [\n          {\n            \"k\": \"SG\",\n            \"label\": \"Aylık Sabit Maliyet\",\n            \"v\": 120000,\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"b\",\n            \"label\": \"Birim Satış Fiyatı\",\n            \"v\": 80,\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"d\",\n            \"label\": \"Birim Değişken Maliyet\",\n            \"v\": 50,\n            \"unit\": \"TL\"\n          }\n        ],\n        \"steps\": [\n          {\n            \"k\": \"BKP\",\n            \"label\": \"Birim Katkı Payı\",\n            \"expr\": \"b-d\",\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"KPO\",\n            \"label\": \"Katkı Payı Oranı\",\n            \"expr\": \"BKP/b\",\n            \"unit\": \"\"\n          },\n          {\n            \"k\": \"QB\",\n            \"label\": \"Başabaş Noktası (Adet)\",\n            \"expr\": \"SG/BKP\",\n            \"unit\": \"Adet\"\n          },\n          {\n            \"k\": \"R\",\n            \"label\": \"Başabaş Noktası (TL)\",\n            \"expr\": \"SG/KPO\",\n            \"unit\": \"TL\"\n          }\n        ],\n        \"reading\": \"\"\n      },\n      \"bullets\": [\n        \"Adım 1: Birim katkı payı 80 TL satış fiyatından 50 TL değişken maliyet çıkarılarak 30 TL bulunur.\",\n        \"Adım 2: Katkı payı oranı 30 TL katkı payının 80 TL satış fiyatına bölünmesiyle %37,5 (0,375) hesaplanır.\",\n        \"Adım 3: Adet cinsinden başabaş noktası 120.000 TL sabit giderin 30 TL katkı payına bölünmesiyle 4.000 adet bulunur.\",\n        \"Adım 4: TL cinsinden başabaş noktası 120.000 TL sabit giderin 0,375 oranına bölünmesiyle 320.000 TL olarak elde edilir.\"\n      ],\n      \"notes\": \"Kurgusal veriler doğrultusunda yapılan hesaplamalara göre, işletmenin kâra geçebilmesi için ayda en az 4.000 adet ürün satması gerekmektedir. Alternatif olarak, 4.000 adet ürünün 80 TL birim fiyatla çarpılması da 320.000 TL başabaş cirosunu doğrulamaktadır. Bu adımların ardından işletmenin kâr-zarar durumunun farklı satış hacimlerindeki davranışı incelenebilir.\",\n      \"image\": {\n        \"q\": \"calculator and financial spreadsheet\",\n        \"entity\": \"\"\n      },\n      \"src\": [2, 3, 6, 7]\n    },\n    {\n      \"title\": \"Satış Hacmine Göre Kâr-Zarar Durum Matrisi\",\n      \"kind\": \"table\",\n      \"table\": {\n        \"headers\": [\n          \"Satış Hacmi (Adet)\",\n          \"Toplam Gelir (TL)\",\n          \"Toplam Maliyet (TL)\",\n          \"Net Kâr / Zarar (TL)\",\n          \"Finansal Durum\"\n        ],\n        \"rows\": [\n          [\n            \"3.000 Adet\",\n            \"240.000 TL\",\n            \"270.000 TL\",\n            \"-30.000 TL\",\n            \"Zarar Bölgesi\"\n          ],\n          [\n            \"4.000 Adet\",\n            \"320.000 TL\",\n            \"320.000 TL\",\n            \"0 TL\",\n            \"Başabaş Noktası\"\n          ],\n          [\n            \"5.000 Adet\",\n            \"400.000 TL\",\n            \"370.000 TL\",\n            \"+30.000 TL\",\n            \"Kâr Bölgesi\"\n          ]\n        ]\n      },\n      \"design\": \"table\",\n      \"role\": \"evidence\",\n      \"bullets\": [\n        \"Zarar Bölgesi: 4.000 adedin altındaki satışlarda toplam gelirler sabit ve değişken giderleri karşılamaya yetmez.\",\n        \"Sıfır Kâr Eşiği: 4.000 adetlik satışta 320.000 TL gelir elde edilir ve net kâr-zarar tam olarak sıfırlanır.\",\n        \"Kâr Bölgesi: 4.000 adedin üzerindeki her 1 birim ek satış, işletmeye birim katkı payı kadar (30 TL) net kâr sağlar.\"\n      ],\n      \"notes\": \"Tabloda görüldüğü üzere, 3.000 adetlik satış hacminde 240.000 TL gelir elde edilirken toplam maliyet 270.000 TL'ye ulaşmakta ve 30.000 TL zarar oluşmaktadır. Başabaş noktası olan 4.000 adedin üzerine çıkılıp 5.000 adet satıldığında ise toplam gelir 400.000 TL, toplam maliyet 370.000 TL olmakta ve 30.000 TL net kâr elde edilmektedir.\",\n      \"image\": {\n        \"q\": \"business balance statement report sheet\",\n        \"entity\": \"\"\n      },\n      \"src\": [1, 2, 4, 5]\n    },\n    {\n      \"title\": \"Analizin Statik Varsayımları ve Risk Sınırlılıkları\",\n      \"kind\": \"list\",\n      \"design\": \"bento\",\n      \"role\": \"critique\",\n      \"bullets\": [\n        \"Doğrusallık Varsayımı: Satış fiyatı ve birim değişken maliyetlerin tüm faaliyet hacmi boyunca sabit kaldığı varsayılır.\",\n        \"Sabit Maliyet Sabitliği: Sabit maliyetlerin kapasite değişikliklerinden etkilenmeden tamamen sabit kaldığı kabul edilir.\",\n        \"Dinamik Piyasa Riskleri: Enflasyon, kur dalgalanmaları ve hammadde fiyat oynaklıkları analizin sık güncellenmesini gerektirir.\"\n      ],\n      \"notes\": \"Başabaş analizi son derece yararlı bir planlama aracı olmasına rağmen statik bir modeldir. Gerçek piyasa koşullarında hammadde fiyatlarındaki değişimler veya kapasite artışları sabit giderleri değiştirebilir. Bu kurgusal analiz dökümandaki akademik yöntemlerle hazırlanmış olup güncel reel piyasa verilerini yansıtmamaktadır.\",\n      \"image\": {\n        \"q\": \"risk analysis and charts printout\",\n        \"entity\": \"\"\n      },\n      \"src\": [1, 4, 5]\n    },\n    {\n      \"title\": \"Üretim İşletmeleri İçin Stratejik Değerlendirme ve Çıkarımlar\",\n      \"kind\": \"list\",\n      \"design\": \"cards\",\n      \"role\": \"takeaway\",\n      \"bullets\": [\n        \"Minimum Satış Hedefi: İşletme, zarara uğramamak için aylık 4.000 adetlik (320.000 TL) satış hacminin altına düşmemelidir.\",\n        \"Duyarlılık ve Yönetim: Değişken maliyetlerin düşürülmesi veya birim fiyatın artırılması başabaş eşiğini daha aşağı çeker.\",\n        \"Dinamik Planlama: Piyasa şartları ve maliyet artışları karşısında başabaş noktası analizleri dönemsel olarak yenilenmelidir.\"\n      ],\n      \"notes\": \"Özetle, kurgusal verilerimiz doğrultusunda işletmenin güvenli bir şekilde faaliyet göstermesi için 4.000 adetlik kritik üretim eşiğini aşması gerekmektedir. Birim katkı payı yüksek tutulduğu sürece kâra geçiş hızı da o kadar yüksek olacaktır. Katılımlarınız için teşekkür eder, sorularınızı almaktan memnuniyet duyarım.\",\n      \"image\": {\n        \"q\": \"corporate executive presentation meeting room\",\n        \"entity\": \"\"\n      },\n      \"src\": [1, 3, 5]\n    }\n  ]\n}",
+"srcs": [
+{
+"id": 1,
+"title": "Yapay zeka YouTube videolarını, makaleleri ve metinleri özetliyor — YaÖzet",
+"url": "https://yandex.com.tr/yaozet/education/maliyet-hacim-kar-analizi-egitim-videosu-video-id2-B43l04er",
+"site": "yandex.com.tr",
+"date": "",
+"text": "temel unsurlarını detaylı şekilde ele almaktadır. İlk bölümde maliyetler, faaliyet hacmi ve kar arasındaki ilişki açıklanırken, ikinci bölümde başabaş noktası, katkı payı ve katkı oranı kavramları incelenmektedir. Ayrıca analizin varsayımları, zorlukları ve statik yapısının dinamik hale katkı oranı, işletmenin satış denkleminden çıkar ve satış yüzdelerinden hesaplanır.\n\n  15:18Maliyet, Hacim, Kar Analizinde Dikkat Edilmesi Gerekenler\n  :   + Maliyet, hacim, kar analizinde piyasa şartları, kur farkları ve ithal girdilerin maliyetlerindeki oynamalar ciro ve karlılık üzerine Duyarlılığı\n  :   + Faaliyetlerle maliyetler arasında, kar arasında lineer bağlantı vardır.\n      + Değişken giderler üretim hacmine duyarlı olarak artıp azalan giderlerdir.\n      + Sabit giderler üretim hacmi ne kadar artarsa birim olarak o kadar düşer.\n\n  04:25Başabaş Analizi\n  :   + azalan giderlerdir.\n      + Sabit giderler üretim hacmi ne kadar artarsa birim olarak o kadar düşer.\n\n  04:25Başabaş Analizi\n  :   + Maliyetle, hacimle kar arasındaki bağlantı başabaş analizi şeklinde söylenmektedir.\n      + Faaliyet hacmi değiştiğinde sabit maliyetler değişmemekte, belirli bir Oranı Hesaplamaları\n  :   + Katkı payı, birim satış fiyatı ile birim değişken gider arasındaki farktır.\n      + Birim değişken giderden kastımız hammadde maliyeti, işçilik maliyeti ve değişken genel üretim giderleridir.\n      + Katkı payı oranı, katkı payı bölü fiyattır.\n\n  07:17Başabaş Noktasının edileceğinin hesabını daha doğru yapmamızı sağlar.\n\n  02:28Maliyetlerin Bileşenleri ve İş Hacmi Etkisi\n  :   + Maliyetin iki bileşeni vardır: değişken ve [sabit maliyet](https://yandex.com.tr/search?text=sabit%20maliyet&promo=force_neuro).\n      + İş hacmi arttıkça değişken maliyetler"
+},
+{
+"id": 2,
+"title": "1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0",
+"url": "https://dokumanapi.bys.subu.edu.tr/File/2022/12/25/1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0.pdf",
+"site": "dokumanapi.bys.subu.edu.tr",
+"date": "2022",
+"text": "Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir.\n4 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Kara geçiş analizi, bir işletmenin toplam gelirlerinin, toplam maliyet ve giderlerinin tamamını karşılamaya başlandığı satış düzeyini (hasılatını) belirtir. Temel olarak sabit giderler, Kapasite giderleri olarak da anılan sabit giderler belirli bir mamul üretimi için üretim birimlerinin hazır bulundurulması amacıyla yapılması gereken mutlak maliyet giderleridir.\nDeğişken Giderler: İşletmenin üretimi miktarına bağlı olarak değişen giderlerdir. Mevcut kapasite büyüklüğünde Kullanıldığı Yerler İşletmelerin faaliyetlerini zarardan koruyacak en düşük hizmet sunumu ve üretim miktarının bulunması, Yeni yapılacak yatırımlarda en düşük kapasite kullanım oranının bulunması, Çeşitli hizmet ve üretim miktarındaki işletme sermaye gereksinimini ve birim maliyetlerinin kadar değişmeyen belli bir düzeyden sonra artış gösteren giderlerdir. Yarı değişken giderlerin değişmez kısmı üretim mevcut olsa da olmasa da katlanılan giderlerdir.\n9 Mühendislik Ekonomisi Başabaş Noktası Analizi Geleneksel Başabaş Noktası Hesaplama Yöntemleri Grafiksel Yöntem: Sabit ve Geleneksel Başabaş Noktası Hesaplama Yöntemleri Örnek 1: Bir işletmenin toplam sabit giderleri (SG) 100.000.000 TL; birim değişken giderleri (d) 650 TL/birim ve satış fiyatı (b) 1.000 TL/birim olsun. Bu işletmenin başabaş noktasına ulaşması için satılacak mal miktarı ne olmalıdır?\n14 Mühendislik Mühendislik Ekonomisi Başabaş Noktası Analizi Satış Kapasitesinin Yüzdesi Olarak Başabaş Noktasının Bulunması Örnek 1’de üretim kapasitesinin (Q) 800.000 birim olması halinde; Kapasitenin yüzdesi olarak başabaş noktası = 𝑄𝑄𝐵𝐵 𝑄𝑄= 285.714 800.000 = %35,71  = 𝑆𝑆𝑆𝑆 𝑏𝑏.𝑄𝑄−𝑑𝑑.𝑄𝑄="
+},
+{
+"id": 3,
+"title": "Başabaş Noktası Nedir, Nasıl Hesaplanır?",
+"url": "https://gedik.com/yazilar/yatirim/basabas-noktasi-nedir-nasil-hesaplanir",
+"site": "gedik.com",
+"date": "2024",
+"text": "başabaş noktası nedir ve neden önemlidir detaylarıyla inceliyoruz.\n\n## Başabaş Noktası (Break Even Point) Nedir?\n\nBaşabaş noktası bir işletmenin toplam gelirlerinin toplam maliyetleri karşıladığı noktadır. Başabaş noktasındaki işletme ne kr ne de zarar etmiş olur ve işletmelerin finansal sağlığını başabaş eşiğini geçtiği andan itibaren kr elde etmeye başlıyor demektir.\n\nYatırımcılar için başabaş noktası yatırım maliyetlerini karşılamak için gereken minimum gelirin veya satış hacminin belirlenmesi anlamına gelir ve yatırımcıya yatırımın krlılığı ve sürdürülebilirliği hakkında önemli bilgiler * **Sabit Maliyetler:** İşletmenin sabit maliyetleridir.\n* **Değişken Maliyetler:** Ürün başına değişken maliyetlerdir.\n* **Satış Fiyatı:** Ürünün satış fiyatıdır.\n* **Başabaş Noktası:** İşletmenin toplam maliyetlerini karşılamak için satması gereken toplam ürün veya hizmet birim sayısıdır. toplam gelir ile dengelendiği noktayı gösterir. Bu formül şu şekilde ifade edilir:\n\nBaşabaş noktası (para) = sabit maliyetler / (satış fiyatı - değişken maliyetler)\n\nBu formülde:\n\n* **Sabit Maliyetler:** İşletmenin üretim veya satış hacminden bağımsız olarak sabit kalan maliyetlerdir. grafiği ve analizi sayesinde ürün fiyatlandırma stratejilerini belirleyebilir ve maliyet kontrolünü daha etkin şekilde yönetebilir. Sabit ve değişken maliyetlerin analizi sayesinde harcamaların toplamının azaltılması veya verimliliğin artırılması gibi farklı yöntemler geliştirebilir. Ayrıca # Başabaş Noktası Nedir, Nasıl Hesaplanır?\n\n## Başabaş Noktası Nedir, Nasıl Hesaplanır?\n\nYayınlanma Tarihi: 13.08.2024\n\nBir işletmenin kr-zarar hesaplaması ne zaman başlar? Ürün veya hizmet satışından elde edilen kazancın “kr” olması için ne gerekir? Bu soruların yanıtları hem start-up’lar hem de"
+},
+{
+"id": 4,
+"title": "Başabaş noktası nasıl hesaplanır: formül",
+"url": "https://tr.vogueindustry.com/17228810-how-to-calculate-the-break-even-point-formula",
+"site": "tr.vogueindustry.com",
+"date": "2025",
+"text": "\"başabaş yöntemi\") \n\nbaşabaş yöntemi\n\n  \n\n## Değişken maliyetler\n\nBu harcama kalemleri, sabit ana noktadan önemli ölçüde farklıdır: şirketteki üretim ve satış hacimlerine doğrudan bağımlılık. Yani satış hacimlerinin dinamikleri ile \"kurumsal başabaş noktası\") \n\nkurumsal başabaş noktası\n\n  \n\n## Sabit maliyetler\n\nBu maliyet kategorisi, şirketin üretim ve satış hacmine bağlı değildir. Bu maliyetler zaman içinde neredeyse değişmeden kalır veya değişiklik gösterir.biraz.\n\nSabit maliyetleri değiştirebilecek başlıca \"Ana Sayfa\")\n\n# Başabaş noktası nasıl hesaplanır: formül\n\n![Başabaş noktası nasıl hesaplanır: formül](https://i.vogueindustry.com/images/023/image-67344-j.webp \"Başabaş noktası nasıl hesaplanır: formül\") \n\nBaşabaş noktası nasıl hesaplanır: formül\n\n## İçindekiler:\n\n* [Konsept](#menu-1)\n* Son düzenleme: 2025-06-01 07:35:57\n\nHerhangi bir girişimcilik faaliyeti, girişimin (özellikle yeni açılmışsa) maliyetlerini karşılayabileceği ve mal sahipleri ve mal sahipleri için kar etmeye başlayacağı anın bir değerlendirmesini gerektirir. Bu amaçla şirketin"
+},
+{
+"id": 5,
+"title": "Sabit Maliyet, Değişken Maliyet ve Başabaş Noktası Nedir? Rehber",
+"url": "https://www.finis.com.tr/yazilar/sabit-maliyet-degisken-maliyet-ve-basabas-noktas-nedir",
+"site": "finis.com.tr",
+"date": "",
+"text": "[![](/static/img/logo.png)](/) \n[Kayıt Ol](https://panel.finis.com.tr/signup/)\n\n\n\n![](/media/yazi_resimleri/pexels-luis-gomes-166706-546819.webp)\n\n## Sabit Maliyet, Değişken Maliyet ve Başabaş Noktası Nedir?\n\n* [admin](blog-details.html)\n\n### İşletme yönetiminde, maliyet analizleri ve krlılık karşılayıp karşılayamayacağını gösterir.\n\n#### **Başabaş Noktası Hesaplama Formülü:**\n\nBaşabaş Noktası = Sabit Maliyetler ÷ (Birim Satış Fiyatı - Birim Değişken Maliyet)\n\n#### **Başabaş Noktası Önemlidir Çünkü:**\n\n* İşletmenin hangi satış seviyesinde kra geçeceğini gösterir,\n* Ürün bir kredi kullanılacaksa taksitlerin ödenmesi için gereken ek geliri hesaplamak, bu kavramlarla mümkündür.\n\nBu yazımızda, sabit ve değişken maliyetlerin tanımlarını, başabaş noktası analizinin neden önemli olduğunu ve bu analizleri yaparken nelere dikkat edilmesi gerektiğini detaylı şekilde ele"
+},
+{
+"id": 6,
+"title": "Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi",
+"url": "https://www.kobipratik.com/pratik-kobi-rehberi/basabas-noktasi-analizi-kobiler-icin-2026-rehberi",
+"site": "kobipratik.com",
+"date": "2026",
+"text": "örneklerini bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), satıştan elde edilen toplam gelirin, sabit ve değişken maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı sıfırdır**. Bu seviyenin üzerindeki her satış kâr, - **Değişken maliyetler:** Her bir ürün/hizmet için doğan giderler. Hammadde, ambalaj, kargo, komisyon, satışa bağlı malzeme.\n- **Birim satış fiyatı:** Bir ürünü/hizmeti KDV hariç sattığınız fiyat.\n\n## Başabaş Noktası Nasıl Hesaplanır? (Formül)\n\nHesaplama önce **katkı payı** (contribution 9%204.33464%201.66669H10.0013C10.7779%201.66669%2011.1662%201.66669%2011.4724%201.79355C11.8808%201.96271%2012.2053%202.28717%2012.3744%202.69555C12.5013%203.00183%2012.5013%203.39012%2012.5013%204.16669M10.168%2018.3334H15.668C16.6014%2018.3334%2017.0681%2018.3334%2017.4246%2018.1517C17.7382%2017.9 10%200C4.47715%200%200%204.47715%200%2010C0%2014.9912%203.65684%2019.1283%208.4375%2019.8785V12.8906H5.89844V10H8.4375V7.79688C8.4375%205.29063%209.93047%203.90625%2012.2146%203.90625C13.3084%203.90625%2014.4531%204.10156%2014.4531%204.10156V6.5625H13.1922C11.95%206.5625%2011.5625%207.3334%2011.5625 - Hakkımızda\n\n<!--THE END-->\n\n1. [](/)\n2. [Pratik Kobi Rehberi](/pratik-kobi-rehberi)\n3. Basabas Noktasi Analizi Kobiler Icin 2026 Rehberi\n\n# Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi\n\nBaşabaş noktası nedir, nasıl hesaplanır? KOBİ'ler için formül, 2026 örnekleri ve adım adım rehber. hesaplama aracını deneyin.\n\n![Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi](https://kobipratik-bucket.s3.amazonaws.com/blog/d88ec398-c765-4a99-bf19-2dd4b48cc664_blog-ph.jpg)\n\nİçeriği paylaş\n\n![Bağlantıyı"
+},
+{
+"id": 7,
+"title": "İşletmeler için Başabaş Noktası Hesaplama Rehberi",
+"url": "https://www.jobtogo.co/blogtogo/isletmeler-icin-basabas-noktasi-hesaplama-rehberi",
+"site": "jobtogo.co",
+"date": "",
+"text": "geçmeden önce kullanılacak terimleri açıklayalım:\n\n* **Sabit Giderler (Fixed Costs):** İşletmenin her ay ödediği, üretim/hizmet faaliyetlerinden bağımsız ortaya çıkan kira, sigorta primi, maaş, amortisman giderleridir.\n* **Birim Başı Satış Geliri (Unit Sales Revenue):** Ürün/hizmetlerin her yanı sıra planlama sırasında da önemli veriler sunar. Örneğin işletme açmak istediğinizde üretim maliyeti, kira, personel giderleri gibi farklı kalemleri hesaba katarak finansal durumunuzu belirleyebilirsiniz. Bu sayede henüz işletme faaliyete geçmemiş olsa bile zarara girmemenin ne kadar kazanca Cost):** Ürün/hizmet üretimi ve satışı sırasında ortaya çıkan değişken fiyatların birim başına değeridir. Fiyatların değişiminden dolayı malzeme, işçilik gibi farklı içerikler bu gruba dahildir.\n* **Katkı Marjı Oranı (Contribution Margin Ratio):** “(Net Satış Geliri – Değişken Maliyetler) / Satış Nasıl Hesaplanır?\n\nİşletmeler başabaş noktası hesaplama için farklı formülleri kullanır. Sabit giderler, birim başı satış geliri, birim başı değişken maliyet, katkı marjı oranı gibi farklı veriler kullanılarak başabaş noktası formülü yazılır. Formül ve örneklere geçmeden önce kullanılacak / (Birim Başı Satış Geliri – Birim Başı Değişken Maliyet)\n\n* **Toplam Maliyet:** Sabit Maliyetler + Değişken Maliyetler\n* **Toplam Gelir:** Ürün Fiyatı x Ürün Sayısı (satılan)\n* **Başabaş Noktası:** Toplam Maliyet = Toplam Gelir\n\nBirim ya da para cinsinden hesaplanabilen formülleri ile satılması değişken maliyet 2 TL olduğunda başabaş noktasında olmak için kaç TL kazanmalıdır?\n\n10 TL – 2 TL / 10 TL = 0.8 katkı marjı\n\n1000 TL / 0.8 = 1.250 TL işletmenin B. N.\n\n![Grafik Tasarımcı freelancer olarak hangi işleri"
+},
+{
+"id": 8,
+"title": "Sabit ve Değişken Maliyetlerin Yönetimi",
+"url": "https://kobitek.com/sabit-ve-degisken-maliyetlerin-yonetimi",
+"site": "kobitek.com",
+"date": "",
+"text": "gösterir:\n\n“Katkı Payı Oranı= Birim Katkı Payı / Birim Satış Fiyatı“\n\n**Örneğin:**\n\n* **Sabit Giderler:** 1.000.000 TL\n* **Birim Satış Fiyatı:** 80 TL\n* **Birim Değişken Maliyet:** 50 TL\n\nBu değerlerle işlemleri kontrol ettiğimizde;\n\n**Katkı Payı: (**Katkı Payı= Satış Fiyatı – **Değişken / Birim Katkı Payı)\n\n1.000.000/30=33.334 adet\n\n**Başabaş Noktası -Tutar:** (Toplam **Sabit** Maliyet / Katkı Payı Oranı)\n\n1.000.000 / 0.375 = 2.666.667 TL\n\nsonuçlarına ulaşırız.\n\n## İşletmeler Sabit ve Değişken Maliyetlerini Nasıl Tespit Eder?\n\nGörüldüğü üzere, işletmeler için maliyet Bu noktada, **otomasyon yatırımları ve dış kaynak tedarik süreçleri** maliyet optimizasyonuna önemli katkılar sağlayacaktır.\n\n## Krlılık Marjı, Başabaş Noktası ve Katkı Payı\n\nBir işletme için önemli bir referans noktası **krlılık marjıdır**. Bu marj, operasyonun ne kadar kr ile yapılmak istendiği"
+}
+],
+"son": [
+{
+"title": "Maliyet-Hacim-Kâr Analizi ve Başabaş Noktası Eşiği",
+"kind": "list",
+"bullets": [
+"Temel Tanım: Başabaş noktası, toplam gelirler ile toplam giderlerin birbirine eşitlendiği net sıfır kâr düzeyidir.",
+"Stratejik Rol: İşletmenin zarardan korunması için gereken minimum faaliyet hacmini ve kâra geçiş sınırını belirler.",
+"Karar Mekanizması: Fiyatlandırma, kapasite kullanımı ve yeni yatırım kararlarında temel analiz aracı olarak kullanılır."
+],
+"table": null,
+"notes": "Başabaş noktası analizi, maliyet, faaliyet hacmi ve kâr arasındaki doğrusal ilişkileri inceleyerek işletmenin finansal dengesini ortaya koyar. Bu analiz sayesinde yöneticiler, işletmenin hangi satış düzeyinden itibaren kâr elde etmeye başlayacağını net olarak görebilirler. Bugünkü sunumumuzda, verilen kurgusal veriler doğrultusunda birim katkı payı, adet ve tutar bazında başabaş noktalarını adım adım hesaplayacağız."
+},
+{
+"title": "Sabit ve Değişken Maliyet Unsurlarının Karşılaştırılması",
+"kind": "two",
+"bullets": [
+"Hacimden Bağımsızlık: Üretim miktarından bağımsız olarak kısa dönemde toplam tutarı değişmeyen giderlerdir.",
+"Gider Kalemleri: Üretim olsun ya da olmasın katlanılan kira, amortisman ve sabit personel giderlerini kapsar.",
+"Hacimle Doğru Orantı: Üretim ve satış hacmine bağlı olarak toplam tutarı aynı oranda artan veya azalan giderlerdir.",
+"Gider Kalemleri: Birim başına sabit kalan hammadde, doğrudan işçilik ve ambalaj giderlerinden oluşur."
+],
+"table": null,
+"notes": "Başabaş noktasını hatasız hesaplayabilmek için maliyetlerin sabit ve değişken olarak kesin bir şekilde ayrıştırılması gerekir. Sabit maliyetler üretim hacmi ne olursa olsun değişmezken, birim değişken maliyetler üretimle birlikte toplamda artış gösterir. Kurgusal senaryomuzda aylık sabit giderler 120.000 TL, birim değişken maliyet ise 50 TL olarak belirlenmiştir."
+},
+{
+"title": "Birim Katkı Payı ve Katkı Oranı Kavramları",
+"kind": "two",
+"bullets": [
+"Tanım ve Anlamı: Bir birim ürünün satış fiyatından birim değişken maliyet çıkarıldıktan sonra kalan tutardır.",
+"Formül: Birim Katkı Payı = Birim Satış Fiyatı (b) - Birim Değişken Gider (d)",
+"Tanım ve Anlamı: Birim katkı payının birim satış fiyatına oranını ifade eden oransal göstergedir.",
+"Formül: Katkı Payı Oranı = (Birim Satış Fiyatı - Birim Değişken Gider) / Birim Satış Fiyatı"
+],
+"table": null,
+"notes": "Birim katkı payı, satılan her bir ürünün işletmenin sabit maliyetlerini karşılamaya ne kadar katkı sağladığını gösterir. Katkı payı oranı ise elde edilen hasılatın yüzde kaçının sabit giderleri kapatmak ve ardından kâra dönüşmek üzere ayrıldığını gösterir. Formüllerde verilen birim satış fiyatı b, birim değişken gider ise d simgesiyle temsil edilmektedir."
+},
+{
+"title": "Kurgusal Verilerle Katkı Payı ve Başabaş Hesaplama Adımları",
+"kind": "list",
+"bullets": [
+"Adım 1: Birim katkı payı 80 TL satış fiyatından 50 TL değişken maliyet çıkarılarak 30 TL bulunur.",
+"Adım 2: Katkı payı oranı 30 TL katkı payının 80 TL satış fiyatına bölünmesiyle %37,5 (0,375) hesaplanır.",
+"Adım 3: Adet cinsinden başabaş noktası 120.000 TL sabit giderin 30 TL katkı payına bölünmesiyle 4.000 adet bulunur.",
+"Adım 4: TL cinsinden başabaş noktası 120.000 TL sabit giderin 0,375 oranına bölünmesiyle 320.000 TL olarak elde edilir."
+],
+"table": null,
+"notes": "Kurgusal veriler doğrultusunda yapılan hesaplamalara göre, işletmenin kâra geçebilmesi için ayda en az 4.000 adet ürün satması gerekmektedir. Alternatif olarak, 4.000 adet ürünün 80 TL birim fiyatla çarpılması da 320.000 TL başabaş cirosunu doğrulamaktadır. Bu adımların ardından işletmenin kâr-zarar durumunun farklı satış hacimlerindeki davranışı incelenebilir."
+},
+{
+"title": "Satış Hacmine Göre Kâr-Zarar Durum Matrisi",
+"kind": "table",
+"bullets": [
+"Zarar Bölgesi: 4.000 adedin altındaki satışlarda toplam gelirler sabit ve değişken giderleri karşılamaya yetmez.",
+"Sıfır Kâr Eşiği: 4.000 adetlik satışta 320.000 TL gelir elde edilir ve net kâr-zarar tam olarak sıfırlanır.",
+"Kâr Bölgesi: 4.000 adedin üzerindeki her 1 birim ek satış, işletmeye birim katkı payı kadar (30 TL) net kâr sağlar."
+],
+"table": {
+"headers": [
+"Satış Hacmi (Adet)",
+"Toplam Gelir (TL)",
+"Toplam Maliyet (TL)",
+"Net Kâr / Zarar (TL)",
+"Finansal Durum"
+],
+"rows": [
+[
+"3.000 Adet",
+"240.000 TL",
+"270.000 TL",
+"-30.000 TL",
+"Zarar Bölgesi"
+],
+[
+"4.000 Adet",
+"320.000 TL",
+"320.000 TL",
+"0 TL",
+"Başabaş Noktası"
+],
+[
+"5.000 Adet",
+"400.000 TL",
+"370.000 TL",
+"+30.000 TL",
+"Kâr Bölgesi"
+]
+]
+},
+"notes": "Tabloda görüldüğü üzere, 3.000 adetlik satış hacminde 240.000 TL gelir elde edilirken toplam maliyet 270.000 TL'ye ulaşmakta ve 30.000 TL zarar oluşmaktadır. Başabaş noktası olan 4.000 adedin üzerine çıkılıp 5.000 adet satıldığında ise toplam gelir 400.000 TL, toplam maliyet 370.000 TL olmakta ve 30.000 TL net kâr elde edilmektedir."
+},
+{
+"title": "Analizin Statik Varsayımları ve Risk Sınırlılıkları",
+"kind": "list",
+"bullets": [
+"Doğrusallık Varsayımı: Satış fiyatı ve birim değişken maliyetlerin tüm faaliyet hacmi boyunca sabit kaldığı varsayılır.",
+"Sabit Maliyet Sabitliği: Sabit maliyetlerin kapasite değişikliklerinden etkilenmeden tamamen sabit kaldığı kabul edilir.",
+"Dinamik Piyasa Riskleri: Enflasyon, kur dalgalanmaları ve hammadde fiyat oynaklıkları analizin sık güncellenmesini gerektirir."
+],
+"table": null,
+"notes": "Başabaş analizi son derece yararlı bir planlama aracı olmasına rağmen statik bir modeldir. Gerçek piyasa koşullarında hammadde fiyatlarındaki değişimler veya kapasite artışları sabit giderleri değiştirebilir. Bu kurgusal analiz dökümandaki akademik yöntemlerle hazırlanmış olup güncel reel piyasa verilerini yansıtmamaktadır."
+},
+{
+"title": "Üretim İşletmeleri İçin Stratejik Değerlendirme ve Çıkarımlar",
+"kind": "list",
+"bullets": [
+"Minimum Satış Hedefi: İşletme, zarara uğramamak için aylık 4.000 adetlik (320.000 TL) satış hacminin altına düşmemelidir.",
+"Duyarlılık ve Yönetim: Değişken maliyetlerin düşürülmesi veya birim fiyatın artırılması başabaş eşiğini daha aşağı çeker.",
+"Dinamik Planlama: Piyasa şartları ve maliyet artışları karşısında başabaş noktası analizleri dönemsel olarak yenilenmelidir."
+],
+"table": null,
+"notes": "Özetle, kurgusal verilerimiz doğrultusunda işletmenin güvenli bir şekilde faaliyet göstermesi için 4.000 adetlik kritik üretim eşiğini aşması gerekmektedir. Birim katkı payı yüksek tutulduğu sürece kâra geçiş hızı da o kadar yüksek olacaktır. Katılımlarınız için teşekkür eder, sorularınızı almaktan memnuniyet duyarım."
+}
+]
+},
+"dN10": {
+"istek": {
+"topic": "Bir üretim işletmesinde başabaş noktası analizi",
+"instructions": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL. Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap. Akademik kaynaklar kullan.",
+"language": "tr",
+"slideCount": 10,
+"contentCount": 7
+},
+"req": [
+{
+"kind": "data",
+"name": "aylık sabit giderler 120.000 TL",
+"quote": "aylık sabit giderler 120.000 TL",
+"dims": [],
+"out": []
+},
+{
+"kind": "data",
+"name": "birim satış fiyatı 80 TL",
+"quote": "birim satış fiyatı 80 TL",
+"dims": [],
+"out": []
+},
+{
+"kind": "data",
+"name": "birim değişken maliyet 50 TL",
+"quote": "birim değişken maliyet 50 TL",
+"dims": [],
+"out": []
+},
+{
+"kind": "calc",
+"name": "Başabaş noktasını adet ve TL cinsinden hesaplama",
+"quote": "Başabaş noktasını (adet ve TL cinsinden) hesapla",
+"dims": [],
+"out": [
+"calculation"
+]
+},
+{
+"kind": "topic",
+"name": "Kâr-zarar yorumu",
+"quote": "kâr-zarar yorumunu yap",
+"dims": [],
+"out": []
+},
+{
+"kind": "rule",
+"name": "Akademik kaynaklar kullan",
+"quote": "Akademik kaynaklar kullan.",
+"dims": [],
+"out": [
+"references"
+]
+}
+],
+"yazim": "{\n  \"title\": \"Üretim İşletmelerinde Başabaş Noktası Analizi\",\n  \"forms\": [\n    \"1: independent concepts -> cards\",\n    \"2: contrast of two concepts -> two\",\n    \"3: ordered mechanism -> process\",\n    \"4: four outcomes of two yes/no dimensions -> table\",\n    \"5: simple calculation formula and worked example -> list\",\n    \"6: independent concepts -> bento\",\n    \"7: summary of takeaways -> list\"\n  ],\n  \"cover_image\": {\n    \"q\": \"manufacturing plant financial planning accounting\",\n    \"entity\": \"Break-even\"\n  },\n  \"slides\": [\n    {\n      \"title\": \"Başabaş Noktası Analizinin Mantığı ve Kapsamı\",\n      \"kind\": \"list\",\n      \"heads\": [],\n      \"n1\": 0,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": null,\n      \"diagram\": null,\n      \"design\": \"cards\",\n      \"role\": \"definition\",\n      \"notes\": \"Maliyet-hacim-kâr analizi olarak da bilinen başabaş analizi, toplam gelirlerin toplam maliyetlere eşitlendiği sıfır kâr düzeyini belirler. Bu yöntem kısa vadeli bir planlama aracıdır çünkü uzun dönemde tüm maliyetler değişken hale gelir. Analiz, giderlerin sabit ve değişken olarak kesin bir şekilde ayrılabildiği varsayımına dayanır. Şimdi bu maliyet bileşenlerinin ayrıntılarına göz atalım.\",\n      \"image\": null,\n      \"calc\": null,\n      \"src\": [\n        1,\n        2,\n        4\n      ],\n      \"bullets\": [\n        \"Sıfır kâr noktası: Toplam gelirlerin toplam maliyetlere eşit olduğu ve kârın sıfırlandığı faaliyet seviyesidir.\",\n        \"Kısa vadeli nitelik: Tüm maliyetlerin değişken olduğu uzun dönemlerde değil, kısa vadeli planlamada kullanılır.\",\n        \"Ayrıştırılabilirlik kabulü: Analizin uygulanabilmesi için işletme giderlerinin sabit ve değişken olarak ayrılması gerekir.\"\n      ]\n    },\n    {\n      \"title\": \"Sabit ve Değişken Maliyet Davranışlarının Karşılaştırılması\",\n      \"kind\": \"two\",\n      \"heads\": [\n        \"Sabit Maliyetler\",\n        \"Değişken Maliyetler\"\n      ],\n      \"n1\": 2,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": null,\n      \"diagram\": null,\n      \"design\": \"comparison\",\n      \"role\": \"comparison\",\n      \"notes\": \"Sabit maliyetler kısa dönemde üretim hacminden bağımsızdır ve üretim olmasa dahi katlanılması zorunlu giderlerdir. Amortisman ve yönetici maaşları buna örnektir. Değişken maliyetler ise üretim miktarına paralel olarak artar; hammadde ve direkt işçilik gibi unsurlardan oluşur. Üretim hacmi arttıkça birim başına sabit maliyet düşerken birim değişken maliyet sabit kabul edilir. Sırada bu iki maliyetin birleşimiyle oluşan katkı payı mekanizması var.\",\n      \"image\": null,\n      \"calc\": null,\n      \"src\": [\n        1,\n        3,\n        4\n      ],\n      \"bullets\": [\n        \"Üretim hacminden bağımsızlık: Kısa dönemde faaliyet düzeyine bağlı olmaksızın sabit kalan giderlerdir.\",\n        \"Birim maliyet etkisi: Üretim miktarı arttıkça birim ürün başına düşen sabit maliyet payı azalır.\",\n        \"Hacme bağlı değişim: Üretim miktarına paralel olarak toplamda aynı oranda artan veya azalan giderlerdir.\",\n        \"Birim maliyet sabitliği: Toplam tutar hacimle değişirken birim başına değişken maliyet aynı kalır.\"\n      ]\n    },\n    {\n      \"title\": \"Katkı Payı Mekanizması ve Kâra Geçiş Süreci\",\n      \"kind\": \"list\",\n      \"heads\": [],\n      \"n1\": 0,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": null,\n      \"diagram\": null,\n      \"design\": \"process\",\n      \"role\": \"mechanism\",\n      \"notes\": \"Başabaş analizi adım adım çalışan bir katkı mekanizmasına dayanır. İlk olarak birim satış fiyatından birim değişken maliyet çıkarılarak birim katkı payı bulunur. Üretilen ve satılan her birim, elde edilen bu katkı payı kadar sabit maliyetleri karşılamaya başlar. Sabit maliyetlerin tamamı karşılandığında başabaş noktasına ulaşılır. Bu eşikten sonra satılan her ek birimin katkı payı doğrudan işletme kârı haline gelir.\",\n      \"image\": null,\n      \"calc\": null,\n      \"src\": [\n        1,\n        2,\n        6\n      ],\n      \"bullets\": [\n        \"Adım 1: Birim Katkı Payı Oluşumu — Birim satış fiyatından birim değişken maliyet düşülerek katkı payı hesaplanır.\",\n        \"Adım 2: Sabit Giderlerin Karşılanması — Satılan her birim ürün, elde edilen katkı payı tutarınca sabit giderleri eritir.\",\n        \"Adım 3: Başabaş Eşiğine Ulaşılması — Toplam katkı payı toplam sabit maliyetlere eşitlendiğinde sıfır kâr noktasına yakalanır.\",\n        \"Adım 4: Net Kâr Üretimi — Başabaş noktasından sonra satılan her ek birimin katkı payı doğrudan kâra dönüşür.\"\n      ]\n    },\n    {\n      \"title\": \"Maliyet Yapısının Başabaş Noktası Sınırlarına Etkisi\",\n      \"kind\": \"table\",\n      \"heads\": [\n        \"İşletme Yapısı\",\n        \"Katkı Payı Seviyesi\",\n        \"Başabaş Ulaşım Hızı\"\n      ],\n      \"n1\": 0,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": {\n        \"headers\": [\n          \"İşletme Yapısı\",\n          \"Katkı Payı Seviyesi\",\n          \"Başabaş Ulaşım Hızı\"\n        ],\n        \"rows\": [\n          [\n            \"Teknoloji Yoğun\",\n            \"Yüksek Birim Katkı\",\n            \"Geç (Yüksek Hacimde)\"\n          ],\n          [\n            \"Emek Yoğun\",\n            \"Düşük Birim Katkı\",\n            \"Erken (Düşük Hacimde)\"\n          ]\n        ]\n      },\n      \"diagram\": null,\n      \"design\": \"table\",\n      \"role\": \"comparison\",\n      \"notes\": \"İşletmenin maliyet yapısı, kâra geçiş hızını doğrudan etkiler. Teknoloji yoğun işletmelerde yüksek duran varlıklar nedeniyle sabit maliyetler yüksek, birim değişken maliyetler düşüktür; bu durum birim katkı payını artırsa da başabaş noktasına daha geç ulaşılmasına yol açar. Emek yoğun işletmelerde ise yüksek birim değişken maliyetler katkı payını düşürür ancak düşük sabit maliyetler sayesinde başabaş noktasına daha az satışla ulaşılır. Şimdi matematiksel hesaplamalara geçelim.\",\n      \"image\": null,\n      \"calc\": null,\n      \"src\": [\n        1\n      ],\n      \"bullets\": []\n    },\n    {\n      \"title\": \"Üretim İşletmesi Başabaş Noktası Hesaplaması\",\n      \"kind\": \"list\",\n      \"heads\": [],\n      \"n1\": 0,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": null,\n      \"diagram\": null,\n      \"design\": \"list\",\n      \"role\": \"evidence\",\n      \"notes\": \"Verilen kurgusal işletme parametreleriyle yapılan hesaplamada, birim katkı payı 30 TL olarak bulunur. 120.000 TL tutarındaki aylık sabit giderlerin karşılanması için ayda 4.000 adet ürün satılması gerekmektedir. Ciro bazında başabaş noktası ise 320.000 TL olarak hesaplanır. İşletme 4.000 adedin altında zarar ederken, bu seviyenin üzerindeki her bir satış adedi işletmeye 30 TL net kâr kazandıracaktır.\",\n      \"image\": null,\n      \"calc\": {\n        \"inputs\": [\n          {\n            \"k\": \"SG\",\n            \"label\": \"Sabit Giderler\",\n            \"v\": 120000,\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"F\",\n            \"label\": \"Satış Fiyatı\",\n            \"v\": 80,\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"BDM\",\n            \"label\": \"Değişken Maliyet\",\n            \"v\": 50,\n            \"unit\": \"TL\"\n          }\n        ],\n        \"steps\": [\n          {\n            \"k\": \"BKP\",\n            \"label\": \"Birim Katkı Payı\",\n            \"expr\": \"F-BDM\",\n            \"unit\": \"TL\"\n          },\n          {\n            \"k\": \"Q_BB\",\n            \"label\": \"Başabaş Adedi\",\n            \"expr\": \"SG/BKP\",\n            \"unit\": \"adet\"\n          },\n          {\n            \"k\": \"KPORAN\",\n            \"label\": \"Katkı Payı Oranı\",\n            \"expr\": \"BKP/F\",\n            \"unit\": \"\"\n          },\n          {\n            \"k\": \"TL_BB\",\n            \"label\": \"Başabaş Cirosu\",\n            \"expr\": \"SG/KPORAN\",\n            \"unit\": \"TL\"\n          }\n        ],\n        \"reading\": \"Aylık 120.000 TL sabit gider, 80 TL satış fiyatı ve 50 TL değişken maliyetle başabaş adedi 4.000, başabaş cirosu 320.000 TL'dir.\"\n      },\n      \"src\": [\n        1,\n        2,\n        4\n      ],\n      \"bullets\": [\n        \"Birim katkı payı formülü: Birim Katkı Payı = Birim Satış Fiyatı (80 TL) − Birim Değişken Maliyet (50 TL) = 30 TL\",\n        \"Başabaş adedi hesabı: Q = Sabit Giderler (120.000 TL) ÷ Birim Katkı Payı (30 TL) = 4.000 adet\",\n        \"Başabaş cirosu hesabı: TL = Sabit Giderler (120.000 TL) ÷ [1 − (50 ÷ 80)] = 320.000 TL\",\n        \"Kâr-zarar yorumu: Aylık 4.000 adet altındaki satışlar zarar yaratır; 4.001. birimden itibaren her satış 30 TL net kâr bırakır.\"\n      ]\n    },\n    {\n      \"title\": \"Modelin Varsayımları ve Analitik Sınırlılıkları\",\n      \"kind\": \"list\",\n      \"heads\": [],\n      \"n1\": 0,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": null,\n      \"diagram\": null,\n      \"design\": \"bento\",\n      \"role\": \"critique\",\n      \"notes\": \"Doğrusal başabaş analizi pratik bir kâr planlama aracı olmakla birlikte bazı varsayımsal kısıtlara sahiptir. Birim değişken maliyetin ve birim satış fiyatının hacim değişse de sabit kaldığı kabul edilir. Ayrıca üretilen tüm malın satıldığı ve verimliliğin değişmediği varsayılır. Gerçek piyasa koşullarında fiyat iskonto oranları ve doğrusal olmayan maliyet yapıları nedeniyle analizin dönemsel olarak güncellenmesi şarttır.\",\n      \"image\": null,\n      \"calc\": null,\n      \"src\": [\n        1,\n        3,\n        5\n      ],\n      \"bullets\": [\n        \"Doğrusallık varsayımı: Satış fiyatı ve birim değişken maliyetin tüm üretim hacimlerinde sabit kaldığı kabul edilir.\",\n        \"Stoksuzluk kabulü: Üretilen tüm ürünlerin aynı dönemde satıldığı ve stok değişimi olmadığı varsayılır.\",\n        \"Statik yapı kısıtı: Kur dalgalanmaları ve piyasa dinamikleri nedeniyle analiz sık aralıklarla güncellenmelidir.\"\n      ]\n    },\n    {\n      \"title\": \"Üretim İşletmeleri İçin Finansal Çıkarımlar\",\n      \"kind\": \"list\",\n      \"heads\": [],\n      \"n1\": 0,\n      \"stats\": [],\n      \"chart\": null,\n      \"table\": null,\n      \"diagram\": null,\n      \"design\": \"list\",\n      \"role\": \"takeaway\",\n      \"notes\": \"Özetlemek gerekirse, başabaş analizi işletmelerin finansal sağlığını korumak için asgari satış eşiğini gösteren temel bir karar destek aracıdır. Sabit maliyetlerin yapısı ve katkı payı oranı, işletmenin kâra geçiş hızını doğrudan belirler. Analizin dinamik piyasa şartlarına adapte edilebilmesi için düzenli güncellemeler yapılması finansal planlama açısından kritik önem taşır.\",\n      \"image\": null,\n      \"calc\": null,\n      \"src\": [\n        1,\n        3,\n        4\n      ],\n      \"bullets\": [\n        \"Başabaş noktası, toplam gelir ve maliyetlerin dengelendiği asgari üretim ve satış hacmi eşiğini belirler.\",\n        \"Katkı payı yüksek olan ürün ve maliyet yapıları, işletmelerin kâra geçiş hızını ve kârlılık potansiyelini artırır.\",\n        \"Kısa vadeli planlama aracı olan bu analiz, değişen piyasa ve maliyet koşullarına göre sürekli güncellenmelidir.\"\n      ]\n    }\n  ]\n}",
+"srcs": [
+{
+"id": 1,
+"title": "Ders Adı (44 punto, kalın, ortalı)‏",
+"url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=49856",
+"site": "acikders.ankara.edu.tr",
+"date": "",
+"text": "* Uzun vadede tüm giderler değişken olduğu için başabaş analizi kısa vadeli bir analiz veya planlama tekniğidir.\n\n# Başabaş Analizi\n\n* Başabaş noktası, gelirlerin (satış hasılatının) giderlere (maliyetlere) eşitlendiği (kârın ve zararın olmadığı) üretim veya satış düzeyidir.\n* Bu düzey, adet veya (gider) ayrımının yapılamayacağı uzun dönemler için kullanışlı değildir.\n* Uzun vadede tüm giderler değişken olduğu için başabaş analizi kısa vadeli bir analiz veya planlama tekniğidir.\n\n# Başabaş Analizi\n\n* Başabaş noktası, gelirlerin (satış hasılatının) giderlere (maliyetlere) eşitlendiği payını toplam sabit maliyetlere eşitleyen üretim veya satış düzeyidir.\n* Eğer, toplam katkı payını, “Toplam Sabit Maliyetler+Hedeflenen Kâr” düzeyine eşitleyecek üretim miktarı bulunursa, bu miktarda satış yapılarak hedeflenen kâr tutarı elde edilir.\n\n## Hedeflenen Kâr Tutarını Sağlayacak Yapılır?\n\n* Bir işletmenin satış kârı aşağıdaki gibi hesaplanabilir:\n* Satış Kârı = F x Q - [SM + (BDM x Q)] *F = Birim başı fiyatı,\n* Q = Üretim miktarını,\n* SM = Toplam Sabit maliyeti,\n* BDM = Birim değişken maliyeti ifade etmektedir.\n* Yukarıdaki formüle göre başabaş (kâra geçiş) noktasına tekniğidir.\n\n# Başabaş Analizi\n\n* Başabaş noktası, gelirlerin (satış hasılatının) giderlere (maliyetlere) eşitlendiği (kârın ve zararın olmadığı) üretim veya satış düzeyidir.\n* Bu düzey, adet veya tutar olarak saptanabilir.\n* Başabaş analizinde, esas olarak kâr üzerinde etkili olan faktörlerin satış kârı aşağıdaki gibi hesaplanabilir:\n* Satış Kârı = F x Q - [SM + (BDM x Q)] *F = Birim başı fiyatı,\n* Q = Üretim miktarını,\n* SM = Toplam Sabit maliyeti,\n* BDM = Birim değişken maliyeti ifade etmektedir.\n* Yukarıdaki formüle göre başabaş (kâra geçiş) noktasına ulaşmak için satılması * Başabaş noktası, gelirlerin (satış hasılatının) giderlere (maliyetlere) eşitlendiği (kârın ve zararın olmadığı) üretim veya satış düzeyidir. * Kâra geçiş noktası, kârın da zararında olmadığı toplam katkı payını toplam sabit maliyetlere eşitleyen üretim veya satış düzeyidir."
+},
+{
+"id": 2,
+"title": "Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi",
+"url": "https://www.kobipratik.com/pratik-kobi-rehberi/basabas-noktasi-analizi-kobiler-icin-2026-rehberi",
+"site": "kobipratik.com",
+"date": "2026",
+"text": "## Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi\n\n**Başabaş noktası**, bir işletmenin ne kâr ne zarar ettiği; yani toplam gelirin toplam maliyete tam olarak eşitlendiği satış seviyesidir. Türkiye'deki KOBI sahipleri ve muhasebeciler için bu nokta, \"Ayda kaç adet bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), satıştan elde edilen toplam gelirin, sabit ve değişken maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı sıfırdır**. Bu seviyenin üzerindeki her satış kâr, altındaki örneklerini bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), satıştan elde edilen toplam gelirin, sabit ve değişken maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı sıfırdır**. Bu seviyenin üzerindeki her satış kâr, & Yatırım\n- Pratik Araçlar\n- [Kredi Check-Up](/kredi-check-up)\n- [KOBİ Rehberi](/pratik-kobi-rehberi)\n- Hakkımızda\n\n<!--THE END-->\n\n1. [](/)\n2. [Pratik Kobi Rehberi](/pratik-kobi-rehberi)\n3. Basabas Noktasi Analizi Kobiler Icin 2026 Rehberi\n\n# Başabaş Noktası Analizi: KOBİ'ler İçin 2026 hesaplama aracını deneyin.\n\n![Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi](https://kobipratik-bucket.s3.amazonaws.com/blog/d88ec398-c765-4a99-bf19-2dd4b48cc664_blog-ph.jpg)\n\nİçeriği paylaş\n\n![Bağlantıyı - **Değişken maliyetler:** Her bir ürün/hizmet için doğan giderler. Hammadde, ambalaj, kargo, komisyon, satışa bağlı malzeme.\n- **Birim satış fiyatı:** Bir ürünü/hizmeti KDV hariç sattığınız fiyat.\n\n## Başabaş Noktası Nasıl Hesaplanır? (Formül)\n\nHesaplama önce **katkı payı** (contribution **Başabaş noktası**, bir işletmenin ne kâr ne zarar ettiği; yani toplam gelirin toplam maliyete tam olarak eşitlendiği satış seviyesidir. Bu seviyenin üzerindeki her satış kâr, altındaki her satış ise zarar yaratır."
+},
+{
+"id": 3,
+"title": "631071045 333 basabas ve kaldirac analizleri unite 4",
+"url": "https://abs.cu.edu.tr/Dokumanlar/2018/ISLZ305/631071045_333_basabas_ve_kaldirac_analizleri_unite_4.pdf",
+"site": "abs.cu.edu.tr",
+"date": "2018",
+"text": "Değişken giderler üretim miktarındaki değişmelere paralel olarak değişme gösterirler. Bu tür giderler, işletmenin üretim ve satış düzeyi arttıkça artar, düştükçe azalır. En önemli değişken gider kalemleri; hammadde, direkt işçilikle işletme malzemesi ve yardımcı madde gibi materyaldir. Değişken giderler, bir dönem içinde iş hacmine bağlı olarak değişiklik gösteren giderlerdir. Değişken giderler üretim miktarındaki değişmelere paralel olarak değişme gösterirler. Bu tür giderler, işletmenin üretim ve satış düzeyi arttıkça artar, düştükçe azalır. En önemli değişken gider ANALİZİNİN YARARLARI • Kâr hedeflerine ulaşmada gerekli iş hacminin belirlenmesi, • Çeşitli üretim düzeylerinde birim maliyetlerin ve en az satış fiyatının belirlenmesi, • Değişken giderler, sabit giderler ve/veya birim satış fiyatındaki değişikliklerin, işletmenin kâra geçiş noktası ve toplam noktası ve toplam kârına olabilecek etkilerinin incelenmesi, • En kârlı mamül türlerinin seçilmesi ve üretim bileşiminin buna göre düzenlenmesi, • Asgari satış fiyatının belirlenmesinde, • Çeşitli üretim düzeylerinde birim maliyetlerin hesaplanmasında vb. gibi. BAŞABAŞ ANALİZİNİN YARARLARI • Yeni BAŞABAŞ VE KALDIRAÇ ANALİZLERİ Prof. Dr.Yıldırım Beyazıt ÖNAL BAŞABAŞ ANALİZİNİN YARARLARI • Kâr planlamasının temel araçlarından birisi olan başabaş analizi; işletmenin değişik üretim düzeylerinde beklenen gelirleri, giderleri ve kârları arasındaki ilişkiyi ortaya koymaktadır. • Başabaş analizinde gider aynı kalmaktadır. • İşletmenin izlediği politikalarda değişiklik yoktur. • Satışlarla üretim arasında tam bir zaman uyumu vardır; Her üretilen mal veya hizmet satılmaktadır. • Üretim faktörlerinin verimliliği aynı kalmaktadır. • İşletme tek çeşit mal veya hizmet üretmektedir. İşletme"
+},
+{
+"id": 4,
+"title": "1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0",
+"url": "https://dokumanapi.bys.subu.edu.tr/File/2022/12/25/1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0.pdf",
+"site": "dokumanapi.bys.subu.edu.tr",
+"date": "2022",
+"text": "Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir.\n4 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Kara geçiş analizi, bir işletmenin toplam gelirlerinin, toplam maliyet ve giderlerinin tamamını karşılamaya başlandığı satış düzeyini (hasılatını) belirtir. Temel olarak sabit giderler, noktası, Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir.\n4 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Kara geçiş analizi, bir işletmenin toplam gelirlerinin, toplam maliyet ve giderlerinin tamamını karşılamaya başlandığı satış düzeyini (hasılatını) belirtir. Temel olarak sabit Göre Başabaş Noktasının Bulunması Gelir Vergisinin Rolü Ders Planı 3 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Başabaş noktası, üretim miktarı, maliyet akışları ve satış gelirleri arasındaki ilişkilere dayanarak, Giderler = Gelirler olduğu faaliyet düzeyini gösterir.\nKar ve Kullanıldığı Yerler Satış fiyatında, maliyet giderlerinde ve talep miktarında meydana gelen değişmelerinin kara geçiş noktasına ve toplam kara etkisinin bulunması, En karlı ürün türlerinin seçilmesi, karlı üretim birleşimlerinin oluşturulması, En düşük satış fiyatının belirlenmesi, Kar Grafiksel Yöntem Matematiksel Yöntem Nakit Başabaş Analizi Satış Kapasitesinin Yüzdesi Olarak Başabaş Noktasının Bulunması Amaçlanan Kâr Miktarına Göre Başabaş Noktasının Bulunması Gelir Vergisinin Rolü Ders Planı 3 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Başabaş noktası, Değişken maliyet giderleri, sunulan hizmet ve üretim miktarına bağlı olarak aynı oranda değişmekte, birim başına sabit kalmaktadır.\nBirim satış fiyatı değişmemektedir.\nTek tip mal ya da hizmet üretilmekte, birden fazla tip üretim varsa üretim bileşimi değişmemektedir.\n6 Mühendislik Ekonomisi Kar ve zararın sıfır olduğu bu noktaya, Sıfır kâr noktası, Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir."
+},
+{
+"id": 5,
+"title": "Yapay zeka YouTube videolarını, makaleleri ve metinleri özetliyor — YaÖzet",
+"url": "https://yandex.com.tr/yaozet/education/maliyet-hacim-kar-analizi-egitim-videosu-video-id2-B43l04er",
+"site": "yandex.com.tr",
+"date": "",
+"text": "elde edilir.\n\n  06:41Katkı Payı ve Katkı Oranı Hesaplamaları\n  :   + Katkı payı, birim satış fiyatı ile birim değişken gider arasındaki farktır.\n      + Birim değişken giderden kastımız hammadde maliyeti, işçilik maliyeti ve değişken genel üretim + Toplam katkı payını katkı payı oranına bölersek başabaş noktasını tutar olarak buluruz.\n      + Katkı payı, işletmenin yaptığı net satışlar ile değişken maliyetler arasındaki farktır ve başabaş noktasından sonra işletmelerin sağlayacağı karın katkı payına eşit olması önemli bir kavramdır. açıklanırken, ikinci bölümde başabaş noktası, katkı payı ve katkı oranı kavramları incelenmektedir. Ayrıca analizin varsayımları, zorlukları ve statik yapısının dinamik hale getirilmesi için sık güncelleme gerekliliği vurgulanmaktadır.\n  + Videoda başabaş noktasının hesaplanmasında kullanılan"
+},
+{
+"id": 6,
+"title": "Başabaş Noktası Nedir, Nasıl Hesaplanır?",
+"url": "https://gedik.com/yazilar/yatirim/basabas-noktasi-nedir-nasil-hesaplanir",
+"site": "gedik.com",
+"date": "2024",
+"text": "grafiği ve analizi sayesinde ürün fiyatlandırma stratejilerini belirleyebilir ve maliyet kontrolünü daha etkin şekilde yönetebilir. Sabit ve değişken maliyetlerin analizi sayesinde harcamaların toplamının azaltılması veya verimliliğin artırılması gibi farklı yöntemler geliştirebilir. Ayrıca # Başabaş Noktası Nedir, Nasıl Hesaplanır?\n\n## Başabaş Noktası Nedir, Nasıl Hesaplanır?\n\nYayınlanma Tarihi: 13.08.2024\n\nBir işletmenin kr-zarar hesaplaması ne zaman başlar? Ürün veya hizmet satışından elde edilen kazancın “kr” olması için ne gerekir? Bu soruların yanıtları hem start-up’lar hem de başabaş noktası nedir ve neden önemlidir detaylarıyla inceliyoruz.\n\n## Başabaş Noktası (Break Even Point) Nedir?\n\nBaşabaş noktası bir işletmenin toplam gelirlerinin toplam maliyetleri karşıladığı noktadır. Başabaş noktasındaki işletme ne kr ne de zarar etmiş olur ve işletmelerin finansal sağlığını"
+}
+],
+"son": [
+{
+"title": "Başabaş Noktası Analizinin Mantığı ve Kapsamı",
+"kind": "list",
+"bullets": [
+"Sıfır kâr noktası: Toplam gelirlerin toplam maliyetlere eşit olduğu ve kârın sıfırlandığı faaliyet seviyesidir.",
+"Kısa vadeli nitelik: Tüm maliyetlerin değişken olduğu uzun dönemlerde değil, kısa vadeli planlamada kullanılır.",
+"Ayrıştırılabilirlik kabulü: Analizin uygulanabilmesi için işletme giderlerinin sabit ve değişken olarak ayrılması gerekir."
+],
+"table": null,
+"notes": "Maliyet-hacim-kâr analizi olarak da bilinen başabaş analizi, toplam gelirlerin toplam maliyetlere eşitlendiği sıfır kâr düzeyini belirler. Bu yöntem kısa vadeli bir planlama aracıdır çünkü uzun dönemde tüm maliyetler değişken hale gelir. Analiz, giderlerin sabit ve değişken olarak kesin bir şekilde ayrılabildiği varsayımına dayanır. Şimdi bu maliyet bileşenlerinin ayrıntılarına göz atalım."
+},
+{
+"title": "Sabit ve Değişken Maliyet Davranışlarının Karşılaştırılması",
+"kind": "two",
+"bullets": [
+"Üretim hacminden bağımsızlık: Kısa dönemde faaliyet düzeyine bağlı olmaksızın sabit kalan giderlerdir.",
+"Birim maliyet etkisi: Üretim miktarı arttıkça birim ürün başına düşen sabit maliyet payı azalır.",
+"Hacme bağlı değişim: Üretim miktarına paralel olarak toplamda aynı oranda artan veya azalan giderlerdir.",
+"Birim maliyet sabitliği: Toplam tutar hacimle değişirken birim başına değişken maliyet aynı kalır."
+],
+"table": null,
+"notes": "Sabit maliyetler kısa dönemde üretim hacminden bağımsızdır ve üretim olmasa dahi katlanılması zorunlu giderlerdir. Amortisman ve yönetici maaşları buna örnektir. Değişken maliyetler ise üretim miktarına paralel olarak artar; hammadde ve direkt işçilik gibi unsurlardan oluşur. Üretim hacmi arttıkça birim başına sabit maliyet düşerken birim değişken maliyet sabit kabul edilir. Sırada bu iki maliyetin birleşimiyle oluşan katkı payı mekanizması var."
+},
+{
+"title": "Katkı Payı Mekanizması ve Kâra Geçiş Süreci",
+"kind": "list",
+"bullets": [
+"Adım 1: Birim Katkı Payı Oluşumu — Birim satış fiyatından birim değişken maliyet düşülerek katkı payı hesaplanır.",
+"Adım 2: Sabit Giderlerin Karşılanması — Satılan her birim ürün, elde edilen katkı payı tutarınca sabit giderleri eritir.",
+"Adım 3: Başabaş Eşiğine Ulaşılması — Toplam katkı payı toplam sabit maliyetlere eşitlendiğinde sıfır kâr noktasına yakalanır.",
+"Adım 4: Net Kâr Üretimi — Başabaş noktasından sonra satılan her ek birimin katkı payı doğrudan kâra dönüşür."
+],
+"table": null,
+"notes": "Başabaş analizi adım adım çalışan bir katkı mekanizmasına dayanır. İlk olarak birim satış fiyatından birim değişken maliyet çıkarılarak birim katkı payı bulunur. Üretilen ve satılan her birim, elde edilen bu katkı payı kadar sabit maliyetleri karşılamaya başlar. Sabit maliyetlerin tamamı karşılandığında başabaş noktasına ulaşılır. Bu eşikten sonra satılan her ek birimin katkı payı doğrudan işletme kârı haline gelir."
+},
+{
+"title": "Maliyet Yapısının Başabaş Noktası Sınırlarına Etkisi",
+"kind": "table",
+"bullets": [],
+"table": {
+"headers": [
+"İşletme Yapısı",
+"Katkı Payı Seviyesi",
+"Başabaş Ulaşım Hızı"
+],
+"rows": [
+[
+"Teknoloji Yoğun",
+"Yüksek Birim Katkı",
+"Geç (Yüksek Hacimde)"
+],
+[
+"Emek Yoğun",
+"Düşük Birim Katkı",
+"Erken (Düşük Hacimde)"
+]
+]
+},
+"notes": "İşletmenin maliyet yapısı, kâra geçiş hızını doğrudan etkiler. Teknoloji yoğun işletmelerde yüksek duran varlıklar nedeniyle sabit maliyetler yüksek, birim değişken maliyetler düşüktür; bu durum birim katkı payını artırsa da başabaş noktasına daha geç ulaşılmasına yol açar. Emek yoğun işletmelerde ise yüksek birim değişken maliyetler katkı payını düşürür ancak düşük sabit maliyetler sayesinde başabaş noktasına daha az satışla ulaşılır. Şimdi matematiksel hesaplamalara geçelim."
+},
+{
+"title": "Üretim İşletmesi Başabaş Noktası Hesaplaması",
+"kind": "table",
+"bullets": [
+"Birim katkı payı formülü: Birim Katkı Payı = Birim Satış Fiyatı (80 TL) − Birim Değişken Maliyet (50 TL) = 30 TL. Başabaş adedi hesabı: Q = Sabit Giderler (120.000 TL) ÷ Birim Katkı Payı (30 TL) = 4.000 adet."
+],
+"table": {
+"headers": [
+"Büyüklük",
+"Hesap",
+"Sonuç"
+],
+"rows": [
+[
+"Varsayımsal girdiler",
+"Sabit Giderler = 120.000 TL; Satış Fiyatı = 80 TL; Değişken Maliyet = 50 TL",
+""
+],
+[
+"Birim Katkı Payı",
+"F − BDM = 80 − 50",
+"30 TL"
+],
+[
+"Başabaş Adedi",
+"SG / BKP = 120.000 / 30",
+"4.000 adet"
+],
+[
+"Katkı Payı Oranı",
+"BKP / F = 30 / 80",
+"0,375"
+],
+[
+"Başabaş Cirosu",
+"SG / KPORAN = 120.000 / 0,375",
+"320.000 TL"
+],
+[
+"Okuma",
+"Aylık 120.000 TL sabit gider, 80 TL satış fiyatı ve 50 TL değişken maliyetle başabaş adedi 4.000, başabaş cirosu 320.000 TL'dir.",
+""
+]
+]
+},
+"notes": "Verilen kurgusal işletme parametreleriyle yapılan hesaplamada, birim katkı payı 30 TL olarak bulunur. 120.000 TL tutarındaki aylık sabit giderlerin karşılanması için ayda 4.000 adet ürün satılması gerekmektedir. Ciro bazında başabaş noktası ise 320.000 TL olarak hesaplanır. İşletme 4.000 adedin altında zarar ederken, bu seviyenin üzerindeki her bir satış adedi işletmeye 30 TL net kâr kazandıracaktır. Kâr-zarar yorumu: Aylık 4.000 adet altındaki satışlar zarar yaratır; 4.001. Birimden itibaren her satış 30 TL net kâr bırakır."
+},
+{
+"title": "Modelin Varsayımları ve Analitik Sınırlılıkları",
+"kind": "list",
+"bullets": [
+"Doğrusallık varsayımı: Satış fiyatı ve birim değişken maliyetin tüm üretim hacimlerinde sabit kaldığı kabul edilir.",
+"Stoksuzluk kabulü: Üretilen tüm ürünlerin aynı dönemde satıldığı ve stok değişimi olmadığı varsayılır.",
+"Statik yapı kısıtı: Kur dalgalanmaları ve piyasa dinamikleri nedeniyle analiz sık aralıklarla güncellenmelidir."
+],
+"table": null,
+"notes": "Doğrusal başabaş analizi pratik bir kâr planlama aracı olmakla birlikte bazı varsayımsal kısıtlara sahiptir. Birim değişken maliyetin ve birim satış fiyatının hacim değişse de sabit kaldığı kabul edilir. Ayrıca üretilen tüm malın satıldığı ve verimliliğin değişmediği varsayılır. Gerçek piyasa koşullarında fiyat iskonto oranları ve doğrusal olmayan maliyet yapıları nedeniyle analizin dönemsel olarak güncellenmesi şarttır."
+},
+{
+"title": "Üretim İşletmeleri İçin Finansal Çıkarımlar",
+"kind": "list",
+"bullets": [
+"Başabaş noktası, toplam gelir ve maliyetlerin dengelendiği asgari üretim ve satış hacmi eşiğini belirler.",
+"Katkı payı yüksek olan ürün ve maliyet yapıları, işletmelerin kâra geçiş hızını ve kârlılık potansiyelini artırır.",
+"Kısa vadeli planlama aracı olan bu analiz, değişen piyasa ve maliyet koşullarına göre sürekli güncellenmelidir."
+],
+"table": null,
+"notes": "Özetlemek gerekirse, başabaş analizi işletmelerin finansal sağlığını korumak için asgari satış eşiğini gösteren temel bir karar destek aracıdır. Sabit maliyetlerin yapısı ve katkı payı oranı, işletmenin kâra geçiş hızını doğrudan belirler. Analizin dinamik piyasa şartlarına adapte edilebilmesi için düzenli güncellemeler yapılması finansal planlama açısından kritik önem taşır."
+}
+]
+},
+"dN11": {
+"istek": {
+"topic": "Bir üretim işletmesinde başabaş noktası analizi",
+"instructions": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL. Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap. Akademik kaynaklar kullan.",
+"language": "tr",
+"slideCount": 10,
+"contentCount": 7
+},
+"req": [
+{
+"kind": "data",
+"name": "aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL",
+"quote": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL.",
+"dims": [],
+"out": []
+},
+{
+"kind": "calc",
+"name": "Başabaş noktasını adet ve TL cinsinden hesapla",
+"quote": "Başabaş noktasını (adet ve TL cinsinden) hesapla",
+"dims": [],
+"out": [
+"calculation"
+]
+},
+{
+"kind": "topic",
+"name": "Kâr-zarar yorumunu yap",
+"quote": "ve kâr-zarar yorumunu yap.",
+"dims": [
+"consequences"
+],
+"out": [
+"notes"
+]
+},
+{
+"kind": "rule",
+"name": "Akademik kaynaklar kullan",
+"quote": "Akademik kaynaklar kullan.",
+"dims": [],
+"out": [
+"references"
+]
+}
+],
+"yazim": "{\"title\":\"Üretim İşletmesinde Başabaş Noktası Analizi\",\"cover_image\":{\"q\":\"\",\"entity\":\"\"},\"slides\":[{\"title\":\"Sabit Giderler\",\"kind\":\"list\",\"bullets\":[\"Sabit giderler üretim miktarından bağımsız, dönemsel olarak sabit kalan maliyetlerdir.\"],\"design\":\"\",\"role\":\"\",\"notes\":\"Kaynak [4] sabit giderlerin kâr üzerindeki etkisini açıklar.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[4]},{\"title\":\"Değişken Maliyetler\",\"kind\":\"list\",\"bullets\":[\"Değişken maliyetler üretim birimi başına değişen, üretim hacmiyle doğru orantılı maliyetlerdir.\"],\"design\":\"\",\"role\":\"\",\"notes\":\"Kaynak [4] değişken giderlerin tanımını verir.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[4]},{\"title\":\"Birim Satış Fiyatı ve Katkı Payı\",\"kind\":\"stat\",\"stats\":[{\"value\":\"80 TL\",\"label\":\"Birim Satış Fiyatı\"},{\"value\":\"50 TL\",\"label\":\"Birim Değişken Maliyet\"},{\"value\":\"30 TL\",\"label\":\"Birim Katkı Payı (F‑d)\"}],\"design\":\"\",\"role\":\"\",\"notes\":\"Katkı payı formülü Kaynak [1] ve [5]’te aynı şekilde tanımlanmıştır.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[1,5]},{\"title\":\"Başabaş Noktası – Adet\",\"kind\":\"stat\",\"stats\":[{\"value\":\"4 000 adet\",\"label\":\"Başabaş Noktası (adet)\"}],\"calc\":{\"inputs\":[{\"k\":\"SG\",\"label\":\"Toplam Sabit Gider\",\"v\":120000,\"unit\":\"TL\"},{\"k\":\"F\",\"label\":\"Birim Satış Fiyatı\",\"v\":80,\"unit\":\"TL\"},{\"k\":\"d\",\"label\":\"Birim Değişken Maliyet\",\"v\":50,\"unit\":\"TL\"}],\"steps\":[{\"k\":\"Kp\",\"label\":\"Birim Katkı Payı\",\"expr\":\"F-d\",\"unit\":\"TL\"},{\"k\":\"Qbe\",\"label\":\"Başabaş Noktası (adet)\",\"expr\":\"SG/Kp\",\"unit\":\"adet\"}],\"reading\":\"\"},\"design\":\"\",\"role\":\"\",\"notes\":\"Formül Kaynak [5] ve [6]’da verilmiştir; kullanıcı verileri kurgusaldır.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[5,6]},{\"title\":\"Başabaş Noktası – Ciro\",\"kind\":\"stat\",\"stats\":[{\"value\":\"320 000 TL\",\"label\":\"Başabaş Cirosu (TL)\"}],\"design\":\"\",\"role\":\"\",\"notes\":\"Ciro = Başabaş adet × Birim Satış Fiyatı = 4 000 × 80 TL.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[5]},{\"title\":\"Kâr‑Zarar Yorumlaması\",\"kind\":\"list\",\"bullets\":[\"Başabaş noktasının altında her bir satılan birim 30 TL zarar eder (F‑d‑SG/Q).\",\"Başabaş noktasının üzerinde her bir birim 30 TL kâr getirir.\",\"Bu örnek için aylık sabit gider 120 000 TL olduğundan, 4 000 adetten sonra net kâr sıfırdır.\"],\"design\":\"\",\"role\":\"\",\"notes\":\"Kaynak [3] başabaş noktasının kâr‑zarar etkisini açıklar.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[3]},{\"title\":\"Sınırlamalar ve Riskler\",\"kind\":\"list\",\"bullets\":[\"Kullanılan veriler kurgusaldır; gerçek işletme koşullarını yansıtmaz.\",\"Katkı payı oranı sabit kabul edilmiştir; fiyat veya maliyet değişiklikleri sonucu değişir.\",\"Sabit ve değişken maliyetlerin tam ayrımı her zaman net olmayabilir.\"],\"design\":\"\",\"role\":\"\",\"notes\":\"Kaynak [4] maliyet‑hacim‑kâr analizinin sınırlamalarına değinir.\",\"image\":{\"q\":\"\",\"entity\":\"\"},\"src\":[4]}]}",
+"srcs": [
+{
+"id": 1,
+"title": "Ders Adı (44 punto, kalın, ortalı)‏",
+"url": "https://acikders.ankara.edu.tr/mod/resource/view.php?id=49856",
+"site": "acikders.ankara.edu.tr",
+"date": "",
+"text": "Örnek Uygulama\n\n- X ve Y işletmelerine ait bazı bilgiler aşağıdaki tabloda gösterildiği gibidir:\n**X İşletmesi (TL) Y İşletmesi (TL)** Sabit Maliyet 500 000 200 000 * Başabaş noktası, gelirlerin (satış hasılatının) giderlere (maliyetlere) eşitlendiği (kârın ve zararın olmadığı) üretim veya satış düzeyidir. * Yukarıdaki formüle göre başabaş (kâra geçiş) noktasına ulaşmak için satılması (üretilmesi) gereken ürün sayısı, satış kârını sıfır yapan üretim miktarı olarak tanımlanabilir."
+},
+{
+"id": 3,
+"title": "Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi",
+"url": "https://www.kobipratik.com/pratik-kobi-rehberi/basabas-noktasi-analizi-kobiler-icin-2026-rehberi",
+"site": "kobipratik.com",
+"date": "2026",
+"text": "maliyetleri ve kira giderleri karşısında 2026 yılında başabaş noktasını bilmek, fiyatlama ve büyüme kararlarının temelidir. Bu rehberde başabaş noktasının ne olduğunu, nasıl hesaplandığını ve gerçek rakamlarla örneklerini bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), ![Bağlantıyı kopyala](data:image/svg+xml,%3csvg%20width='20'%20height='20'%20viewBox='0%200%2020%2020'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url%28%23clip0_2662_297211%29'%3e%3cpath%20d='M4.16797%2012.5C3.3914%2012.5%203.00311%2012.5%202.69683%2012.3732C2.28845%20 - **Birim Katkı Payı** = Birim Satış Fiyatı − Birim Değişken Maliyet\n- **Başabaş Adedi** = Toplam Sabit Maliyet ÷ Birim Katkı Payı\n- **Başabaş Cirosu (TL)** = Başabaş Adedi × Birim Satış Fiyatı\n\nÇok ürünlü işletmelerde adet yerine **katkı payı oranı** kullanılır: Başabaş Cirosu = Toplam Sabit **Başabaş noktası**, bir işletmenin ne kâr ne zarar ettiği; yani toplam gelirin toplam maliyete tam olarak eşitlendiği satış seviyesidir. Bu seviyenin üzerindeki her satış kâr, altındaki her satış ise zarar yaratır."
+},
+{
+"id": 4,
+"title": "631071045 333 basabas ve kaldirac analizleri unite 4",
+"url": "https://abs.cu.edu.tr/Dokumanlar/2018/ISLZ305/631071045_333_basabas_ve_kaldirac_analizleri_unite_4.pdf",
+"site": "abs.cu.edu.tr",
+"date": "2018",
+"text": "göstermezler. Bu giderler üretim çalışmaları için yapılmış olmakla birlikte üretim düzeylerine bağlı olmaksızın, diğer bir deyişle, üretimden bağımsız olarak yapılan giderlerdir. Üretim olsa da olmasa da, üretimin miktarı artsa da, azalsa da hep aynı kalırlar. Faiz giderleri, amortismanlar, kaynaklanır. BAŞABAŞ ANALİZİNİN YARARLARI • Kâr hedeflerine ulaşmada gerekli iş hacminin belirlenmesi, • Çeşitli üretim düzeylerinde birim maliyetlerin ve en az satış fiyatının belirlenmesi, • Değişken giderler, sabit giderler ve/veya birim satış fiyatındaki değişikliklerin, işletmenin kâra olarak ayrılabilmesi bu analizin kullanımına olanak sağlamaktadır. Satışlardan elde edilen kâr, değişik üretim seviyelerinde, değişik şekillerde gerçekleşmekte; satış miktarındaki küçük bir değişme, kârlarda büyük bir değişmelere yol açabilmektedir. • İşletme kârında satış miktarındaki Bu giderler üretimin artması veya azalması ile doğrudan ilgili olmayan, yapılması zorunlu olan giderlerdir. • Sabit giderler içinde oldukça önemli yeri olan amortismanlar, sabit varlıkların aşınma ve yıpranma karşılığı olarak hesaplanan nakit çıkışı gerektirmeyen giderlerdendir."
+},
+{
+"id": 5,
+"title": "Sabit ve Değişken Maliyetlerin Yönetimi",
+"url": "https://kobitek.com/sabit-ve-degisken-maliyetlerin-yonetimi",
+"site": "kobitek.com",
+"date": "",
+"text": "gösterir:\n\n“Katkı Payı Oranı= Birim Katkı Payı / Birim Satış Fiyatı“\n\n**Örneğin:**\n\n* **Sabit Giderler:** 1.000.000 TL\n* **Birim Satış Fiyatı:** 80 TL\n* **Birim Değişken Maliyet:** 50 TL\n\nBu değerlerle işlemleri kontrol ettiğimizde;\n\n**Katkı Payı: (**Katkı Payı= Satış Fiyatı – **Değişken Katkı Payı / Birim Satış Fiyatı“\n\n**Örneğin:**\n\n* **Sabit Giderler:** 1.000.000 TL\n* **Birim Satış Fiyatı:** 80 TL\n* **Birim Değişken Maliyet:** 50 TL\n\nBu değerlerle işlemleri kontrol ettiğimizde;\n\n**Katkı Payı: (**Katkı Payı= Satış Fiyatı – **Değişken Maliyet****)**\n\n80−50=30 TL\n\n**Katkı Payı Maliyet:** 50 TL\n\nBu değerlerle işlemleri kontrol ettiğimizde;\n\n**Katkı Payı: (**Katkı Payı= Satış Fiyatı – **Değişken Maliyet****)**\n\n80−50=30 TL\n\n**Katkı Payı Oranı: (**Katkı Payı Oranı= Birim Katkı Payı / Birim Satış Fiyatı)\n\n30/80=0.375 (%37,5)\n\n**Başabaş Noktası - Adet: (**Toplam Bu noktada, **otomasyon yatırımları ve dış kaynak tedarik süreçleri** maliyet optimizasyonuna önemli katkılar sağlayacaktır.\n\n## Krlılık Marjı, Başabaş Noktası ve Katkı Payı\n\nBir işletme için önemli bir referans noktası **krlılık marjıdır**. Bu marj, operasyonun ne kadar kr ile yapılmak istendiği ve kr yaratmak için kullanılabileceğini gösterir:\n\n“Katkı Payı Oranı= Birim Katkı Payı / Birim Satış Fiyatı“\n\n**Örneğin:**\n\n* **Sabit Giderler:** 1.000.000 TL\n* **Birim Satış Fiyatı:** 80 TL\n* **Birim Değişken Maliyet:** 50 TL\n\nBu değerlerle işlemleri kontrol ettiğimizde;\n\n**Katkı Payı: (**Katkı"
+},
+{
+"id": 6,
+"title": "1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0",
+"url": "https://dokumanapi.bys.subu.edu.tr/File/2022/12/25/1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0.pdf",
+"site": "dokumanapi.bys.subu.edu.tr",
+"date": "2022",
+"text": "faaliyet düzeyini gösterir.\nKar ve zararın sıfır olduğu bu noktaya, Sıfır kâr noktası, Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir.\n4 Mühendislik Ekonomisi Başabaş Noktası Analizi Tanım Kara geçiş analizi, bir işletmenin toplam gelirlerinin, toplam maliyet ve giderlerinin tamamını Kar ve zararın sıfır olduğu bu noktaya, Sıfır kâr noktası, Ölü nokta, Kâr’a geçiş noktası gibi adlar da verilir."
+}
+],
+"son": [
+{
+"title": "Sabit Giderler",
+"kind": "list",
+"bullets": [
+"Sabit giderler üretim miktarından bağımsız, dönemsel olarak sabit kalan maliyetlerdir."
+],
+"table": null,
+"notes": "Kaynak sabit giderlerin kâr üzerindeki etkisini açıklar."
+},
+{
+"title": "Değişken Maliyetler",
+"kind": "list",
+"bullets": [
+"Değişken maliyetler üretim birimi başına değişen, üretim hacmiyle doğru orantılı maliyetlerdir."
+],
+"table": null,
+"notes": "Kaynak değişken giderlerin tanımını verir."
+},
+{
+"title": "Birim Satış Fiyatı ve Katkı Payı",
+"kind": "stat",
+"bullets": [],
+"table": null,
+"notes": "Katkı payı formülü Kaynak ve kaynakta aynı şekilde tanımlanmıştır. Birim satış fiyatı 80 TL, birim değişken maliyet 50 TL ve birim katkı payı 30 TL olarak verilmiştir."
+},
+{
+"title": "Başabaş Noktası – Adet",
+"kind": "list",
+"bullets": [
+"4 000 adet — Başabaş Noktası (adet)"
+],
+"table": null,
+"notes": "Formül Kaynak ve kaynakta verilmiştir; kullanıcı verileri kurgusaldır. Başabaş noktası 4 000 adet olarak belirlenmiştir."
+},
+{
+"title": "Kâr-Zarar Yorumlaması",
+"kind": "list",
+"bullets": [
+"Başabaş noktasının altında her bir satılan birim 30 TL zarar eder (F-d-SG/Q).",
+"Başabaş noktasının üzerinde her bir birim 30 TL kâr getirir.",
+"Bu örnek için aylık sabit gider 120 000 TL olduğundan, 4 000 adetten sonra net kâr sıfırdır.",
+"320 000 TL — Başabaş Cirosu (TL)"
+],
+"table": null,
+"notes": "Kaynak başabaş noktasının kâr‑zarar etkisini açıklar."
+},
+{
+"title": "Sınırlamalar ve Riskler",
+"kind": "list",
+"bullets": [
+"Kullanılan veriler kurgusaldır; gerçek işletme koşullarını yansıtmaz.",
+"Katkı payı oranı sabit kabul edilmiştir; fiyat veya maliyet değişiklikleri sonucu değişir.",
+"Sabit ve değişken maliyetlerin tam ayrımı her zaman net olmayabilir."
+],
+"table": null,
+"notes": "Kaynak maliyet‑hacim‑kâr analizinin sınırlamalarına değinir."
+}
+]
+},
+"dN12": {
+"istek": {
+"topic": "Bir üretim işletmesinde başabaş noktası analizi",
+"instructions": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL. Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap. Akademik kaynaklar kullan.",
+"language": "tr",
+"slideCount": 10,
+"contentCount": 7
+},
+"yazim": "{\"title\": \"Bir Üretim İşletmesinde Başabaş Noktası Analizi\", \"cover_image\": {\"q\": \"factory production line industrial machinery modern plant\", \"entity\": \"Break-even\"}, \"forms\": [\"1: definition -> cards\", \"2: mechanism -> process\", \"3: concept -> cards\", \"4: two measures -> two\", \"5: calculation -> stat\", \"6: interpretation -> list\", \"7: critique -> list\"], \"slides\": [{\"title\": \"Başabaş Noktası Analizinin Temel Kavramları ve Kapsamı\", \"kind\": \"list\", \"bullets\": [\"Başabaş analizi: Toplam gelirlerin toplam maliyetlere eşitlendiği, kâr ve zararın sıfır olduğu üretim düzeyini inceleyen kısa vadeli bir planlama tekniğidir [1].\", \"Kapsam sınırı: Uzun vadede tüm giderlerin değişken hale gelmesi nedeniyle, bu analiz kısa vadeli kararlar ve kâr planlaması için geçerlidir [1].\", \"Temel amaç: İşletmelerin faaliyetlerini zarardan koruyacak en düşük üretim miktarını ve satış hacmini belirlemesini sağlar [4].\", \"Yatırım değerlendirme: Yatırımcılar için başabaş noktası, yatırım maliyetlerini karşılamak için gereken minimum gelir seviyesini gösterir [7].\"], \"design\": \"cards\", \"role\": \"definition\", \"notes\": \"Bu slaytta başabaş analizi kavramının kısa vadeli yapısı ve temel amaçları ele alınmaktadır. Analiz, gelirlerin giderleri tam olarak karşıladığı eşiği belirleyerek yöneticilere yol gösterir. Uzun vadede tüm maliyetler değişkenleştiği için bu teknik yalnızca kısa dönemde anlamlıdır. Şimdi maliyet unsurlarının detaylarına geçelim.\", \"image\": {\"q\": \"business analytics financial report chart desk\", \"entity\": \"Break-even point (economics)\"}, \"src\": [1, 4, 7]}, {\"title\": \"Üretim Maliyetlerinin Sabit ve Değişken Olarak Ayrıştırılması\", \"kind\": \"list\", \"bullets\": [\"Adım 1: Giderler — Sabit giderler üretim hacminden bağımsız olarak katlanılan kira, sigorta ve yönetici maaşları gibi maliyetlerdir [3].\", \"Adım 2: Hacim ilişkisi — Değişken giderler, üretim miktarındaki değişmelere paralel olarak artan hammadde ve direkt işçilik maliyetleridir [3].\", \"Adım 3: Yarı değişkenler — Enerji veya bakım gibi karma giderlerin en yüksek ve en düşük üretim aylarından yararlanarak ayrıştırılması gerekir [5].\", \"Adım 4: Gelir tablosu — Klasik gelir tablosunun sabit ve değişken kalemler olarak yeniden düzenlenmesi analizin ilk adımıdır [3].\"], \"design\": \"process\", \"role\": \"mechanism\", \"notes\": \"Maliyetlerin doğru sınıflandırılması başabaş analizinin güvenilirliği için kritik bir adımdır. Sabit giderler üretimden bağımsızken, değişken giderler hacimle birlikte doğrudan artış gösterir. Karma giderlerin istatistiksel yöntemlerle ayrılması analitik doğruluğu artırır. Bir sonraki aşamada katkı payı kavramını inceleyeceğiz.\", \"image\": {\"q\": \"manufacturing factory warehouse assembly line workers\", \"entity\": \"Cost accounting\"}, \"src\": [3, 5]}, {\"title\": \"Katkı Payı ve Birim Ürün Başına Finansal Katkısı\", \"kind\": \"list\", \"bullets\": [\"Birim katkı payı: Birim satış fiyatının birim değişken maliyeti aşan kısmıdır ve sabit maliyetleri karşılamaya hizmet eder [1].\", \"Kâr oluşumu: Her birim üretim, satış kârının oluşumuna birim katkı payı tutarı kadar katkı sağlamaktadır [1].\", \"Eşik noktası: Başabaş noktasında, toplam katkı paylarının toplam sabit maliyetlere eşit olduğu görülmektedir [1].\", \"Kâr hedefi: Toplam katkı payı sabit maliyetler ile hedeflenen kârın toplamına ulaşıldığında istenen kâr elde edilir [1].\"], \"design\": \"cards\", \"role\": \"concept\", \"notes\": \"Katkı payı, her satışın sabit maliyetleri karşılama gücünü gösteren temel bir göstergedir. Satış fiyatı ile değişken maliyet arasındaki fark olarak hesaplanır ve başabaş noktasından sonraki her satış doğrudan kâr yaratır. Bu mekanizma işletmelerin kârlılık potansiyelini yönetmesini sağlar. Şimdi birim ve ciro bazlı hesaplama yöntemlerini karşılaştıralım.\", \"image\": {\"q\": \"financial calculator profit margin analysis paper\", \"entity\": \"Contribution margin\"}, \"src\": [1]}, {\"title\": \"Adet ve Ciro Cinsinden Başabaş Noktası Hesaplama Yöntemleri\", \"kind\": \"two\", \"heads\": [\"Birim Cinsinden Başabaş Noktası\", \"Ciro Cinsinden Başabaş Noktası\"], \"n1\": 2, \"bullets\": [\"Formül tanımı: Sabit giderlerin birim katkı payına bölünmesiyle üretilmesi gereken miktar bulunur [3].\", \"Kapsam: Tek ürün üreten işletmelerde fiziksel satış adedini net olarak ortaya koyar [3].\", \"Formül tanımı: Sabit giderlerin 1 eksiği alınan değişken maliyet oranına bölünmesiyle ciro hesaplanır [3].\", \"Kapsam: Çok ürünlü veya ciro odaklı analizlerde doğrudan para birimi cinsinden sonuç verir [3].\"], \"design\": \"comparison\", \"role\": \"comparison\", \"notes\": \"Başabaş noktası hem fiziksel ürün adedi hem de ciro tutarı olarak hesaplanabilir. Birim hesaplaması kaç adet satılması gerektiğini gösterirken, ciro hesaplaması para cinsinden eşiği verir. Bu iki yöntem birbirini tamamlayarak yöneticilere farklı perspektifler sunar. Şimdi verilen kurgusal verilerle somut bir hesaplama yapalım.\", \"image\": {\"q\": \"accounting ledger financial formulas calculator\", \"entity\": \"Break-even\"}, \"src\": [3]}, {\"title\": \"Kurgusal Verilerle Başabaş Noktası ve Kâr-Zarar Durumu\", \"kind\": \"stat\", \"stats\": [{\"value\": \"6.000 adet\", \"label\": \"Aylık başabaş satış adedi (120.000 ÷ [80 - 50])\"}, {\"value\": \"480.000 TL\", \"label\": \"Aylık başabaş ciro tutarı (6.000 adet × 80 TL)\"}, {\"value\": \"50 TL\", \"label\": \"Birim katkı payı (80 TL - 50 TL)\"}], \"design\": \"kpi\", \"role\": \"evidence\", \"notes\": \"Kurgusal verilere göre aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL ve birim değişken maliyet 50 TL olarak belirlenmiştir. Yapılan hesaplama sonucunda işletmenin başabaş noktası 6.000 adet ve 480.000 TL ciro olarak gerçekleşmektedir. Bu seviyenin altındaki satışlar zarar, üstündeki satışlar ise kâr üretir.\", \"image\": {\"q\": \"financial dashboard metrics screen business data\", \"entity\": \"Break-even\"}, \"src\": [1]}, {\"title\": \"Başabaş Noktası Üzerinden Kâr-Zarar Durumu ve Yorumu\", \"kind\": \"list\", \"bullets\": [\"Eşik analizi: Aylık satışlar 6.000 adedin altında kaldığında işletme zarar eder, bu seviyede ne kâr ne zarar söz konusudur [1].\", \"Kâr yaratma: Başabaş noktası aşıldıktan sonra satılan her bir ürün işletmeye 50 TL net kâr olarak yansımaktadır [1].\", \"Kapasite kullanımı: İşletme üretim kapasitesini başabaş noktasının üzerine çıkardığı ölçüde finansal güvenliğini artırır [4].\", \"Karar desteği: Fiyat indirimleri veya maliyet artışlarının başabaş noktasını nasıl etkileyeceği bu analizle öngörülür [3].\"], \"design\": \"cards\", \"role\": \"recommendation\", \"notes\": \"Başabaş noktası analizi, yöneticilere satış hacmindeki değişimlerin kârlılığa etkisini görme imkânı tanır. Eşik aşılmadığı sürece faaliyetler zararla sonuçlanırken, sonraki her birim doğrudan kârı artırır. Bu durum fiyatlama ve maliyet kontrol kararlarında temel rehberdir. Şimdi analizin varsayımlarını ve sınırlılıklarını ele alalım.\", \"image\": {\"q\": \"business strategy planning meeting office table\", \"entity\": \"Profit (accounting)\"}, \"src\": [1, 3, 4]}, {\"title\": \"Analizin Varsayımları, Sınırlılıkları ve Riskler\", \"kind\": \"list\", \"bullets\": [\"Doğrusallık varsayımı: Sabit giderlerin ve birim değişken maliyetlerin ilgili üretim aralığında sabit kaldığı kabul edilir [3].\", \"Fiyat istikrarı: Birim satış fiyatının ve girdi verimliliğinin incelenen dönem boyunca değişmediği varsayılmaktadır [3].\", \"Dinamik uyum: Piyasa koşullarındaki dalgalanmalar ve kur farkları analizin statik yapısını sınırlandırmaktadır [6].\", \"Güncelleme ihtiyacı: Varsayımların geçerliliğini yitirmemesi için maliyet modelinin düzenli aralıklarla güncellenmesi gerekir [6].\"], \"design\": \"cards\", \"role\": \"critique\", \"notes\": \"Başabaş analizi doğrusal varsayımlara dayanır ve pratik bir planlama aracıdır ancak bazı sınırlılıkları vardır. Uzun vadede maliyet yapıları ve fiyatlar değişebileceği için sonuçların statik kalmaması gerekir. Bu nedenle modelin güncel verilerle desteklenmesi finansal risklerin yönetimi açısından hayati önem taşır. Böylece analizi tamamlamış oluyoruz.\", \"image\": {\"q\": \"risk management strategy chess pieces business\", \"entity\": \"Risk\"}, \"src\": [3, 6]}], \"src\": [1, 2, 3, 4, 5, 6, 7]}"
+},
+"kFN2": {
+"istek": {
+"topic": "Bir üretim işletmesinde başabaş noktası analizi",
+"instructions": "Kurgusal veriler: aylık sabit giderler 120.000 TL, birim satış fiyatı 80 TL, birim değişken maliyet 50 TL. Başabaş noktasını (adet ve TL cinsinden) hesapla ve kâr-zarar yorumunu yap. Akademik kaynaklar kullan.",
+"language": "tr",
+"slideCount": 10,
+"contentCount": 7
+},
+"req": [
+{
+"kind": "calc",
+"name": "Başabaş noktası hesaplama",
+"quote": "Başabaş noktasını (adet ve TL cinsinden) hesapla",
+"alias": "Başabaş noktası hesaplama",
+"out": [
+"calculation"
+]
+}
+],
+"yazim": "{\n  \"title\":\"Üretim İşletmesinde Başabaş Noktası Analizi\",\n  \"cover_image\":{\"q\":\"\",\"entity\":\"\"},\n  \"slides\":[\n    {\n      \"title\":\"Başabaş Noktası Formülü\",\n      \"kind\":\"list\",\n      \"bullets\":[\"Başabaş (birim) = Sabit Giderler ÷ (Birim Satış Fiyatı – Birim Değişken Maliyet)\",\"Başabaş (para) = Sabit Giderler ÷ (Birim Satış Fiyatı – Birim Değişken Maliyet) × Birim Satış Fiyatı\"],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"Kaynak 1 ve 3, 7’de formül aynı şekilde verilmiştir.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[1,3,7]\n    },\n    {\n      \"title\":\"Kurgusal Veriler\",\n      \"kind\":\"list\",\n      \"bullets\":[\"Aylık sabit giderler: 120.000 TL (kurgusal)\",\"Birim satış fiyatı: 80 TL (kurgusal)\",\"Birim değişken maliyet: 50 TL (kurgusal)\"],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"Kullanıcı tarafından sağlanan hayali değerlerdir; gerçek veri değildir.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[]\n    },\n    {\n      \"title\":\"Birim Başabaş Miktarı\",\n      \"kind\":\"stat\",\n      \"stats\":[{\"value\":\"4.000\",\"label\":\"adet\"}],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"120.000 ÷ (80‑50) = 4.000 birim. 2026‑2027 dönemine ait kurgusal hesaplamadır.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[]\n    },\n    {\n      \"title\":\"Para Cinsinden Başabaş\",\n      \"kind\":\"stat\",\n      \"stats\":[{\"value\":\"320.000\",\"label\":\"TL\"}],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"4.000 adet × 80 TL = 320.000 TL. Bu tutar, gelirin maliyetleri tam karşılaması anlamına gelir.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[]\n    },\n    {\n      \"title\":\"Kâr‑Zarar Analizi (Örnek)\",\n      \"kind\":\"list\",\n      \"bullets\":[\"Satış 4.500 adet → Gelir = 4.500×80 = 360.000 TL\",\"Değişken maliyet = 4.500×50 = 225.000 TL\",\"Toplam maliyet = 120.000 + 225.000 = 345.000 TL\",\"Kâr = 360.000 – 345.000 = 15.000 TL\"],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"Başabaşın üzerindeki satışlarda kâr, altında satışlarda zarar oluşur.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[]\n    },\n    {\n      \"title\":\"Başabaş vs. 5.000 adet Karşılaştırması\",\n      \"kind\":\"two\",\n      \"heads\":[\"Başabaş (4.000 adet)\",\"5.000 adet\"],\n      \"n1\":2,\n      \"bullets\":[\"Gelir = 4.000×80 = 320.000 TL\",\"Kâr = 0 TL\",\"Gelir = 5.000×80 = 400.000 TL\",\"Kâr = (5.000‑4.000)×30 = 30.000 TL\"],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"5.000 adet satışta ek 1.000 adet katkı payı 30 TL → 30.000 TL kâr.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[]\n    },\n    {\n      \"title\":\"Sınırlamalar ve Riskler\",\n      \"kind\":\"list\",\n      \"bullets\":[\"Veriler kurgusaldır; gerçek piyasa koşulları farklı olabilir\",\"Sabit ve değişken maliyetlerin zaman içinde değişebileceği göz önünde bulundurulmalı\",\"Tek ürün üzerinden yapılan analiz, çok ürünlü işletmelerde ek karmaşıklık yaratır\"],\n      \"design\":\"\",\n      \"role\":\"\",\n      \"notes\":\"Kaynak 2,5,7’de gerçek örnekler vurgulanırken, burada hayali veri kullanılmıştır.\",\n      \"image\":{\"q\":\"\",\"entity\":\"\"},\n      \"src\":[2,5,7]\n    }\n  ]\n}",
+"srcs": [
+{
+"id": 1,
+"title": "1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0",
+"url": "https://dokumanapi.bys.subu.edu.tr/File/2022/12/25/1a0bdd9f-12a1-458b-aaee-de7eddd2a2a0.pdf",
+"site": "dokumanapi.bys.subu.edu.tr",
+"date": "2022",
+"text": "Ekonomisi Başabaş Noktası Analizi Tanım Başabaş noktası, üretim miktarı, maliyet akışları ve satış gelirleri arasındaki ilişkilere dayanarak, Giderler = Gelirler olduğu faaliyet düzeyini gösterir.\nKar ve zararın sıfır olduğu bu noktaya, Sıfır kâr noktası, Ölü nokta, Kâr’a geçiş noktası gibi Dr. Sedat Semih Çağlayan İnşaat Mühendisliği Bölümü Ders 11 Mühendislik Ekonomisi Mühendislik Ekonomisi Başabaş Noktası Analizi - Tanım Başabaş Noktası Analizinin Unsurları Geleneksel Başabaş Noktası Hesaplama Yöntemleri Grafiksel Yöntem Matematiksel Yöntem Nakit Başabaş Analizi Satış"
+},
+{
+"id": 2,
+"title": "Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi",
+"url": "https://www.kobipratik.com/pratik-kobi-rehberi/basabas-noktasi-analizi-kobiler-icin-2026-rehberi",
+"site": "kobipratik.com",
+"date": "2026",
+"text": "örneklerini bulacaksınız.\n\n## Başabaş Noktası Nedir?\n\nBaşabaş noktası (break-even point), satıştan elde edilen toplam gelirin, sabit ve değişken maliyetlerin toplamına eşit olduğu üretim/satış miktarıdır. Bu noktada işletmenin **net kârı sıfırdır**. Bu seviyenin üzerindeki her satış kâr, Değişken Maliyet\n- **Başabaş Adedi** = Toplam Sabit Maliyet ÷ Birim Katkı Payı\n- **Başabaş Cirosu (TL)** = Başabaş Adedi × Birim Satış Fiyatı\n\nÇok ürünlü işletmelerde adet yerine **katkı payı oranı** kullanılır: Başabaş Cirosu = Toplam Sabit Maliyet ÷ Katkı Payı Oranı. Katkı payı oranı = (Fiyat − # Başabaş Noktası Analizi: KOBİ'ler İçin 2026 Rehberi\n## Başabaş Noktası Nasıl Hesaplanır? (Formül)\nHesaplama önce katkı payı (contribution margin) üzerinden yapılır. Katkı payı, her satıştan sabit maliyetleri karşılamaya kalan tutardır:\n- Birim Katkı Payı = Birim Satış Fiyatı − Birim Değişken"
+},
+{
+"id": 3,
+"title": "Başabaş Noktası Nedir, Nasıl Hesaplanır?",
+"url": "https://gedik.com/yazilar/yatirim/basabas-noktasi-nedir-nasil-hesaplanir",
+"site": "gedik.com",
+"date": "2024",
+"text": "toplam gelir ile dengelendiği noktayı gösterir. Bu formül şu şekilde ifade edilir:\n\nBaşabaş noktası (para) = sabit maliyetler / (satış fiyatı - değişken maliyetler)\n\nBu formülde:\n\n* **Sabit Maliyetler:** İşletmenin üretim veya satış hacminden bağımsız olarak sabit kalan maliyetlerdir. # Başabaş Noktası Nedir, Nasıl Hesaplanır?\n\n## Başabaş Noktası Nedir, Nasıl Hesaplanır?\n\nYayınlanma Tarihi: 13.08.2024\n\nBir işletmenin kr-zarar hesaplaması ne zaman başlar? Ürün veya hizmet satışından elde edilen kazancın “kr” olması için ne gerekir? Bu soruların yanıtları hem start-up’lar hem de"
+},
+{
+"id": 5,
+"title": "Başabaş Noktası Analizi",
+"url": "https://ihracathub.com/araclar/basabas",
+"site": "ihracathub.com",
+"date": "",
+"text": "# Başabaş Noktası Analizi\n## Nasıl Hesaplanır?\nBaşabaş formülü: Başabaş Miktarı = Sabit Maliyetler / (Satış Fiyatı - Birim Değişken Maliyeti). Örneğin: Sabit = 100.000 TL, Satış = 120 TL, Değişken = 50 TL. Katkı Marjı = 120 - 50 = 70 TL/birim. Başabaş = 100.000 / 70 = 1.428,57 birim. 1.429 birim"
+},
+{
+"id": 7,
+"title": "Sabit Maliyet, Değişken Maliyet ve Başabaş Noktası Nedir? Rehber",
+"url": "https://www.finis.com.tr/yazilar/sabit-maliyet-degisken-maliyet-ve-basabas-noktas-nedir",
+"site": "finis.com.tr",
+"date": "",
+"text": "karşılayıp karşılayamayacağını gösterir.\n\n#### **Başabaş Noktası Hesaplama Formülü:**\n\nBaşabaş Noktası = Sabit Maliyetler ÷ (Birim Satış Fiyatı - Birim Değişken Maliyet)\n\n#### **Başabaş Noktası Önemlidir Çünkü:**\n\n* İşletmenin hangi satış seviyesinde kra geçeceğini gösterir,\n* Ürün Ol](https://panel.finis.com.tr/signup/)\n\n\n\n![](/media/yazi_resimleri/pexels-luis-gomes-166706-546819.webp)\n\n## Sabit Maliyet, Değişken Maliyet ve Başabaş Noktası Nedir?\n\n* [admin](blog-details.html)\n\n### İşletme yönetiminde, maliyet analizleri ve krlılık hesaplamaları, sürdürülebilir büyüme için * Yeni yatırımların geri dönüş süresini hesaplamada rehberlik eder.\n\n### **Başabaş Analizinde Dikkat Edilmesi Gerekenler**\n\n#### **1. Gerçekçi Verilerle Çalışın**\n\nBaşabaş analizinde kullanılan sabit ve değişken maliyetler ile satış fiyatı gibi verilerin gerçeğe uygun olması büyük önem taşır. bir kredi kullanılacaksa taksitlerin ödenmesi için gereken ek geliri hesaplamak, bu kavramlarla mümkündür.\n\nBu yazımızda, sabit ve değişken maliyetlerin tanımlarını, başabaş noktası analizinin neden önemli olduğunu ve bu analizleri yaparken nelere dikkat edilmesi gerektiğini detaylı şekilde ele # Sabit Maliyet, Değişken Maliyet ve Başabaş Noktası Nedir?\n## Değişken Maliyet Nedir?\n#### Değişken Maliyetlere Örnekler:\n* Hammadde ve malzeme maliyetleri,\n* İşçilik giderleri (üretime bağlı ücretler),\n* Ambalajlama ve nakliye masrafları,\n* Komisyon ve satış teşvikleri.\nDeğişken maliyetlerin"
+}
+]
+}
+}
+}

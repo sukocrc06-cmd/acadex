@@ -260,9 +260,16 @@ test('A06b / C06 kanıt yoksa: model yalnız istemcinin belirlediği doğrulanma
   assert.match(cut(ink, '  var imModel = function', '  /* uygulama: tek undo'), /if \(Q\.secimGerek \|\| Q\.sayiCikan\) m\.onay = 1;/, 'toplu akışta sayı çıkaran öneri onaysız uygulanmaz');
 });
 test('C06 çıkarılamayan sayılar: kullanıcının verdiği değer, kullanıcının istediği sayı (vaat), herhangi bir kaynak parçasında geçen değer ve yıl; uyarısız satırın sayısı', async () => {
-  for (const o of [{ butunluk: { seri: [], deger: [412], donem: [] } }, { butunluk: { seri: [{ ad: 'Otobüs', birim: 'adet', d: [380, 412] }], deger: [], donem: [] } }, { vaat: { istenen: 412 } }]) {
+  for (const o of [{ butunluk: { seri: [{ ad: 'Otobüs', birim: 'adet', d: [380, 412] }], deger: [], donem: [] } }, { vaat: { istenen: 412 } }]) {
     const { F, T, r } = await modelKos((g) => yanit(g, 'wording_only', cikarSil), o); assert.equal(F.onSayiCikar(T, F.deck), null, JSON.stringify(o)); assert.equal(F.fn.g[0].cikar, undefined, 'istekte cikar yok');
     assert.notEqual(r.durum, 'tamam', 'sayıyı çıkaran öneri reddedilir: ' + JSON.stringify(o)); }
+  /* ALE P0-02 (bilinçli sözleşme değişikliği, 18.12.2026): öğrencinin istekte VERDİĞİ değeri (butunluk.deger) taşıyan satır "doğrulanmamış sayı" bulgusu ALMAZ (sayı kaynak iddiası
+     değil; sunucu da kullanıcı sayısına uyarı yazmaz). Çıkarılamazlık sözleşmesi aynı: aynı hedef elle kurulunca sayı yine çıkarılamaz ve çıkaran öneri reddedilir. */
+  { const oD = { butunluk: { seri: [], deger: [412], donem: [] } }, F = hazir(otoDeste(oD), (g) => yanit(g, 'wording_only', cikarSil));
+    assert.deepEqual(bulgular(F, 'UNVERIFIED_NUMBERS'), [], 'öğrencinin verdiği değerin satırı doğrulanmamış sayı bulgusu almaz');
+    const B0 = bulgular(hazir(otoDeste({})), 'UNVERIFIED_NUMBERS')[0]; assert.ok(B0, 'aynı satır, değer öğrencinin değilken bulgu verir');
+    const T = F.onHedef(B0, F.deck); assert.equal(F.onSayiCikar(T, F.deck), null, JSON.stringify(oD)); const r = await F.onModel(T, F.deck); assert.equal(F.fn.g[0].cikar, undefined, 'istekte cikar yok');
+    assert.notEqual(r.durum, 'tamam', 'sayıyı çıkaran öneri reddedilir: ' + JSON.stringify(oD)); }
   const M18 = 'Metro hattı 2023 yılında 18 kilometre uzadı [1]'; let x = await modelKos((g) => yanit(g, 'wording_only', (t) => t.replace('18 kilometre', 'birkaç kilometre')), { satirlar: [M18, AG2] });
   assert.equal(x.F.onSayiCikar(x.T, x.F.deck), null, 'değer bir kaynak parçasında geçiyor: çıkarılmaz (yanlış atıf olabilir, kanıtsız değil)'); assert.notEqual(x.r.durum, 'tamam');
   x = await modelKos((g) => yanit(g, 'wording_only', (t) => t.replace('2023 yılında 412 yeni otobüs', 'yeni otobüsler'))); assert.notEqual(x.r.durum, 'tamam', 'yıl çıkarılabilir sayı değil');

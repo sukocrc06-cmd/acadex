@@ -149,6 +149,8 @@ if (!CHROME) {
     P12.push('supabase/migrations/20261210_review_open_not_gizliligi.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_geri.sql', 'supabase/rollback/20261210_review_open_not_gizliligi_yeniden_ac.sql');
     /* MASTER V3 F4 (15.12.2026): ürün sahibinin onayladığı (seçenek a) kalıcı ek bilet deposu; hazırlanır, çalıştırılmaz (sınama sunum-v3-faz4). Öteki migration/RPC yine yasak */
     P12.push('supabase/migrations/20261215_sunum_ek_bilet.sql');
+    /* ACADIA REBUILD 02 (19.12.2026): ek bilet deposunda fiziksel çağrı tavanı 4 → 8 (hedefli tek düzeltme + hakemi öğrencinin ikinci hakkını harcamadan); hazırlanır, çalıştırılmaz (sınama acadia-rebuild-02 H1). Öteki migration/RPC yine yasak */
+    P12.push('supabase/migrations/20261219_sunum_ek_fiziksel.sql');
     assert.deepEqual(degisen.filter((f) => f !== 'supabase/functions/sunum-research/index.ts' && f !== 'supabase/functions/acadia-presentation-director/index.ts' && !P12.includes(f)), [], 'supabase/ altında izinsiz değişiklik (migration, RPC ya da başka fonksiyon)');
   });
   summary();
