@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Acadex PLS · model tuvali (pls-tuval.js), Faz 1 · 19.12.2026
+   Acadex PLS · model tuvali (pls-tuval.js), Faz 1–3 · 19.12.2026
    SVG; IR'den her değişiklikte yeniden çizilir. Yapı = kapsül (yansıtıcı düz kenar, biçimlendirici çift kenar),
    gösterge = küçük kutu; göstergeler yapının çevresine kendiliğinden dizilir (yon: oto/sol/sağ/üst/alt).
    Yansıtıcıda oklar yapıdan göstergeye, biçimlendiricide göstergeden yapıya gider.
@@ -20,7 +20,7 @@ const TV = (() => {
   function sinir(y, tx, ty) { const b = boy(y), vx = tx - y.x, vy = ty - y.y, rx = b.w / 2, ry = b.h / 2; const t = 1 / Math.sqrt((vx / rx) ** 2 + (vy / ry) ** 2 || 1); return { x: y.x + vx * Math.min(t, 1e6), y: y.y + vy * Math.min(t, 1e6) }; }
   function kutuSinir(c, w, h, tx, ty) { const vx = tx - c.x, vy = ty - c.y, t = Math.min(w / 2 / Math.abs(vx || 1e-9), h / 2 / Math.abs(vy || 1e-9)); return { x: c.x + vx * t, y: c.y + vy * t }; }
   /* göstergelerin konumu */
-  function gYer(ir, y) { const yon = PM.yonu(ir, y), n = y.gostergeler.length, b = boy(y), out = [];
+  function gYer(ir, y) { if (y.tur) return []; const yon = PM.yonu(ir, y), n = y.gostergeler.length, b = boy(y), out = [];
     if (yon === 'sol' || yon === 'sag') { const ara = 32, x = y.x + (yon === 'sol' ? -1 : 1) * (b.w / 2 + 92); y.gostergeler.forEach((g, i) => out.push({ g, x, y: y.y + (i - (n - 1) / 2) * ara, w: GW(g), h: GH })); }
     else { const wTop = y.gostergeler.reduce((s, g) => s + GW(g) + 8, -8); let x = y.x - wTop / 2; const yy = y.y + (yon === 'ust' ? -1 : 1) * (b.h / 2 + 70); y.gostergeler.forEach((g) => { const w = GW(g); out.push({ g, x: x + w / 2, y: yy, w, h: GH }); x += w + 8; }); }
     return out; }
@@ -47,6 +47,11 @@ const TV = (() => {
       let t = ''; if (r) { const y = r.yollar.find((q) => q.k === a.ad && q.h === b.ad); if (y) { t = f3(y.b); const bt = son.boot && son.boot.yol && son.boot.yol[a.ad + '→' + b.ad]; if (bt && bt.p !== null) t += bt.p < 0.001 ? '***' : bt.p < 0.01 ? '**' : bt.p < 0.05 ? '*' : ''; } }
       const kal = r ? Math.min(5, 1.2 + 6 * Math.abs((r.yollar.find((q) => q.k === a.ad && q.h === b.ad) || {}).b || 0)) : null;
       h += `<g class="d-yol${sec}" data-p="${p.id}"><path class="vur" d="M${p1.x},${p1.y}L${p2.x},${p2.y}"/><path d="M${p1.x},${p1.y}L${p2.x},${p2.y}" marker-end="url(#${sec ? 'okS' : 'ok'})"${kal ? ` style="stroke-width:${kal.toFixed(2)}"` : ''}/>${etiket(mx, my, t, 'tah')}</g>`; }
+    /* üst düzey yapı bağları (yansıtıcı: üst → alt, biçimlendirici: alt → üst) ve etkileşim bağları (kesikli, oksuz) */
+    for (const u of ir.yapilar.filter((y) => y.tur === 'ust')) for (const aid of u.altlar) { const a = PM.yapi(ir, aid); if (!a) continue; const B = u.mod === 'B', p1 = B ? sinir(a, u.x, u.y) : sinir(u, a.x, a.y), p2 = B ? sinir(u, a.x, a.y) : sinir(a, u.x, u.y);
+      let t = ''; if (r) { const s0 = r.satir.find((q) => q.yapi === u.ad && q.gosterge === a.ad); if (s0) t = f3(B ? s0.agirlik : s0.yuk); }
+      h += `<g class="d-ust${B ? ' b' : ''}"><path d="M${p1.x},${p1.y}L${p2.x},${p2.y}" marker-end="url(#ok)"/>${etiket((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, t, B ? 'tah b' : 'tah')}</g>`; }
+    for (const e of ir.yapilar.filter((y) => y.tur === 'etkilesim')) for (const k of new Set([e.xId, e.mId])) { const a = PM.yapi(ir, k); if (!a) continue; const p1 = sinir(a, e.x, e.y), p2 = sinir(e, a.x, a.y); h += `<path class="d-etk" d="M${p1.x},${p1.y}L${p2.x},${p2.y}"/>`; }
     /* göstergeler ve ölçüm bağları */
     for (const y of ir.yapilar) { const yer = gYer(ir, y), B = y.mod === 'B';
       for (const o of yer) { const kp = sinir(y, o.x, o.y), gp = kutuSinir(o, o.w, o.h, y.x, y.y), [p1, p2] = B ? [gp, kp] : [kp, gp], sec = secG && secG.id === y.id && secG.g === o.g ? ' sec' : '';
@@ -54,7 +59,7 @@ const TV = (() => {
         const bagsiz = S.veri && !S.veri.vars.some((v) => v.name === o.g);
         h += `<g class="d-olc${B ? ' b' : ''}"><path d="M${p1.x},${p1.y}L${p2.x},${p2.y}" marker-end="url(#ok)"/>${etiket(p1.x * 0.45 + p2.x * 0.55, p1.y * 0.45 + p2.y * 0.55, t, B ? 'tah b' : 'tah')}</g><g class="d-gos${sec}${bagsiz ? ' bagsiz' : ''}" data-g="${esc(o.g)}" data-y="${y.id}"><rect x="${o.x - o.w / 2}" y="${o.y - o.h / 2}" width="${o.w}" height="${o.h}" rx="5"/><text x="${o.x}" y="${o.y}">${esc(o.g)}</text></g>`; } }
     /* yapılar */
-    for (const y of ir.yapilar) { const b = boy(y), cls = `d-yapi${y.mod === 'B' ? ' b' : ''}${secY.has(y.id) ? ' sec' : ''}${S.hedef === y.id ? ' hedef' : ''}${sorunlu.has(y.id) ? ' sorun' : ''}${PM.icsel(ir, y.id) ? ' icsel' : ''}`;
+    for (const y of ir.yapilar) { const b = boy(y), cls = `d-yapi${y.tur === 'etkilesim' ? ' etk' : y.tur === 'ust' ? ' ust' : ''}${y.mod === 'B' && y.tur !== 'etkilesim' ? ' b' : ''}${secY.has(y.id) ? ' sec' : ''}${S.hedef === y.id ? ' hedef' : ''}${sorunlu.has(y.id) ? ' sorun' : ''}${PM.icsel(ir, y.id) ? ' icsel' : ''}`;
       let sek = `<rect x="${y.x - b.w / 2}" y="${y.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="${b.h / 2}"/>`; if (y.mod === 'B') sek += `<rect class="ic" x="${y.x - b.w / 2 + 4}" y="${y.y - b.h / 2 + 4}" width="${b.w - 8}" height="${b.h - 8}" rx="${b.h / 2 - 4}"/>`;
       let r2 = ''; if (r) { const j = r.yapilar.indexOf(y.ad); if (j >= 0 && r.r2[j] !== null) r2 = 'R² ' + f3(r.r2[j]); }
       sek += `<text x="${y.x}" y="${y.y - (r2 ? 7 : 0)}">${esc(y.ad)}</text>${r2 ? `<text class="r2" x="${y.x}" y="${y.y + 11}">${r2}</text>` : ''}`;
@@ -97,12 +102,12 @@ const TV = (() => {
   function zum(k) { const r = svg.getBoundingClientRect(), mx = r.width / 2, my = r.height / 2, z0 = S.gor.z, z1 = Math.min(3, Math.max(0.2, z0 * k)); S.gor.x = mx - (mx - S.gor.x) * z1 / z0; S.gor.y = my - (my - S.gor.y) * z1 / z0; S.gor.z = z1; ciz(); }
   /* değişken listesinden bırakma: adlar dizisi */
   function birak(cx, cy, adlar) { if (!svg) return false; const r = svg.getBoundingClientRect(); if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return false; const t = hedefOf(document.elementFromPoint(cx, cy)), p = modele(cx, cy);
-    if (t && (t.tur === 'y' || t.tur === 'g')) { APP.islem(() => { let n = 0; adlar.forEach((a) => { if (PM.gostergeEkle(S.ir, t.id, a)) n++; }); if (!n) APP.toast('Bu göstergeler zaten bu yapıda.'); APP.sec({ tur: 'y', id: t.id }); }, 'Gösterge eklendi'); return true; }
+    if (t && (t.tur === 'y' || t.tur === 'g')) { const hy = PM.yapi(S.ir, t.id); if (hy && hy.tur) { APP.toast(hy.tur === 'etkilesim' ? 'Etkileşim teriminin göstergeleri kendiliğinden üretilir; değişken bırakılamaz.' : 'Üst düzey yapı alt yapılardan oluşur; değişkeni bir alt yapıya bırakın.'); return true; } APP.islem(() => { let n = 0; adlar.forEach((a) => { if (PM.gostergeEkle(S.ir, t.id, a)) n++; }); if (!n) APP.toast('Bu göstergeler zaten bu yapıda.'); APP.sec({ tur: 'y', id: t.id }); }, 'Gösterge eklendi'); return true; }
     APP.yapiYeni(p.x, p.y, adlar); return true; }
   /* dışa aktarma için bağımsız SVG */
   function svgMetni() { if (!S.ir.yapilar.length || !kok) return null; const k = kutu(), bs = baslikSvg(), x1 = k.x1, y1 = k.y1, x2 = Math.max(k.x2, bs.sag + 20), y2 = k.y2 + bs.boy;
     const cs = getComputedStyle(document.documentElement), v = (n) => cs.getPropertyValue(n).trim(), ic = kok.innerHTML.replace(/var\(--([a-z0-9]+)\)/g, (_, n) => v('--' + n));
-    const stil = `.d-baslik text{fill:${v('--ink')};font:600 13px Manrope,Arial,sans-serif}.d-yapi rect{fill:${v('--yapi')};stroke:${v('--acc')};stroke-width:1.8}.d-yapi rect.ic{fill:none;stroke-width:1.1}.d-yapi text{fill:${v('--ink')};font:800 13.5px Manrope,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}.d-yapi .r2{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--acc')}}.d-gos rect{fill:${v('--panel')};stroke:${v('--line2')};stroke-width:1.2}.d-gos text{fill:${v('--ink')};font:600 11px 'JetBrains Mono',monospace;text-anchor:middle;dominant-baseline:central}.d-yol path,.d-olc path{fill:none;stroke:${v('--ink')};stroke-width:1.5}.d-olc path{stroke:${v('--faint')};stroke-width:1.1}.d-yol .vur{stroke:none}.et rect{fill:${v('--bg')}}.et text{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--ink')};text-anchor:middle;dominant-baseline:central}.et.tah text{fill:${v('--acc')}}`;
+    const stil = `.d-baslik text{fill:${v('--ink')};font:600 13px Manrope,Arial,sans-serif}.d-yapi rect{fill:${v('--yapi')};stroke:${v('--acc')};stroke-width:1.8}.d-yapi rect.ic{fill:none;stroke-width:1.1}.d-yapi text{fill:${v('--ink')};font:800 13.5px Manrope,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}.d-yapi .r2{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--acc')}}.d-gos rect{fill:${v('--panel')};stroke:${v('--line2')};stroke-width:1.2}.d-gos text{fill:${v('--ink')};font:600 11px 'JetBrains Mono',monospace;text-anchor:middle;dominant-baseline:central}.d-yol path,.d-olc path{fill:none;stroke:${v('--ink')};stroke-width:1.5}.d-olc path{stroke:${v('--faint')};stroke-width:1.1}.d-yol .vur{stroke:none}.et rect{fill:${v('--bg')}}.et text{font:600 10.5px 'JetBrains Mono',monospace;fill:${v('--ink')};text-anchor:middle;dominant-baseline:central}.et.tah text{fill:${v('--acc')}}.d-yapi.etk rect{stroke-dasharray:6 4}.d-yapi.ust rect{stroke-width:3.2}.d-etk{fill:none;stroke:${v('--faint')};stroke-dasharray:3 4}.d-ust path{fill:none;stroke:${v('--ink')};stroke-dasharray:7 4}`;
     return `<svg xmlns="${NS}" viewBox="${x1} ${y1} ${x2 - x1} ${y2 - y1}" width="${x2 - x1}" height="${y2 - y1}"><defs><marker id="ok" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${v('--ink')}"/></marker><marker id="okS" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="${v('--ink')}"/></marker><style>${stil}</style></defs><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${v('--panel')}"/>${ic.replace(/ sec"/g, '"')}</svg>`; }
   return { kur, ciz, yerlestir, zum, birak, svgMetni, kutu, gYer, boy };
 })();
