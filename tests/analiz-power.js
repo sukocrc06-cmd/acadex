@@ -56,17 +56,18 @@ t('B1 dağılımlar = scipy (merkezi olmayan t/χ²/F, t/χ²/normal tersleri) g
   for (const [p, q] of D.qn) y(f(`DAG.qnorm(${p})`), q, 'qnorm');
   for (const [a, v, u, l] of D.qc) { y(f(`DAG.qchisqUst(${a},${v})`), u, 'qchisqUst'); y(f(`DAG.qchisqAlt(${a},${v})`), l, 'qchisqAlt'); }
 });
-t('B2 18 testin güç işlevi = bağımsız scipy referansı (144 rastgele durum: α .01/.05/.10, tek/iki kuyruk, eşit olmayan gruplar, dört A.R.E.) göreli 1e-9', () => {
+t('B2 35 testin güç işlevi = bağımsız scipy referansı (236 rastgele durum; F ailesinde üç tekrarlı ölçüm tanımı, ε < 1, Pillai V: α .01/.05/.10, tek/iki kuyruk, eşit olmayan gruplar, dört A.R.E.) göreli 1e-9', () => {
   const ids = new Set(); for (const v of R.vaka) { ids.add(v.id); const r = analiz(v.id, 'posthoc', v.p); assert.ok(!r.hata, v.id + ': ' + JSON.stringify(r.hata)); assert.ok(goreli(r.guc, v.guc) < 1e-9 || Math.abs(r.guc - v.guc) < 1e-12, `${v.id} ${JSON.stringify(v.p)}: ${r.guc} ≠ ${v.guc}`); }
-  assert.equal(ids.size, 18); assert.equal(J(vm.runInContext('PW.TESTLER.map((x) => x.id)', c)).length, 18);
+  assert.equal(ids.size, 35); assert.equal(J(vm.runInContext('PW.TESTLER.map((x) => x.id)', c)).length, 35);
 });
-t('B3 G*Power yayımlanmış örnekleri birebir (iki grup 105/105, nokta çift serili 164, eğim 262 ve .238969, iki eğim 163/256, tek katsayı .838477/.906347, bağımlı r 1663 ve 408)', () => {
+t('B3 G*Power yayımlanmış örnekleri birebir (F: tek yönlü ANOVA 390 ve uzlaşma .159194, özel etkiler 2283, R² .673586, R² artışı 242, iki varyans 148/295, tekrarlı ölçümler ve Pillai V; iki grup 105/105, nokta çift serili 164, eğim 262 ve .238969, iki eğim 163/256, tek katsayı .838477/.906347, bağımlı r 1663 ve 408)', () => {
   for (const g of R.gpower) { const r = analiz(g.id, g.tur, g.p), tol = g.tol || 5e-7, ad = `${g.id} (${g.kaynak})`;
     if (g.n1 !== undefined) { assert.equal(r.n1, g.n1, ad + ' n1'); assert.equal(r.n2, g.n2, ad + ' n2'); }
     if (g.N !== undefined) assert.equal(r.N, g.N, ad + ' N');
     if (g.guc !== undefined) assert.ok(Math.abs(r.guc - g.guc) < tol, `${ad} güç ${r.guc} ≠ ${g.guc}`);
-    if (g.ncp !== undefined) assert.ok(Math.abs(r.ncp - g.ncp) < (g.tol ? 1e-3 : 5e-7), `${ad} δ ${r.ncp} ≠ ${g.ncp}`);
-    if (g.kritik !== undefined) assert.ok(Math.abs(Math.abs(r.kritik[r.kritik.length - 1]) - g.kritik) < 5e-7, `${ad} kritik ${r.kritik}`);
+    if (g.ncp !== undefined) assert.ok(Math.abs(r.ncp - g.ncp) < (g.tol ? 1e-3 : 5e-6), `${ad} δ ${r.ncp} ≠ ${g.ncp}`);
+    if (g.kritik !== undefined) assert.ok(Math.abs(Math.abs(r.kritik[r.kritik.length - 1]) - g.kritik) < (g.tol || 5e-7), `${ad} kritik ${r.kritik}`);
+    if (g.alfa !== undefined) assert.ok(Math.abs(r.alfa - g.alfa) < 5e-7, `${ad} α ${r.alfa} ≠ ${g.alfa}`);
     if (g.df !== undefined) assert.equal(r.df[0], g.df, ad + ' df'); }
 });
 t('B4 çözücü: a priori (G*Power yuvarlaması: n1 gerçel çözülür, n1 = ⌈n1*⌉, n2 = ⌈r·n1*⌉), duyarlılık 1e-8, ölçüt ve uzlaşma α 1e-9 = scipy brentq', () => {

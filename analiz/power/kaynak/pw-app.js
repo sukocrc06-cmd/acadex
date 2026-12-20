@@ -7,13 +7,13 @@
    ========================================================================== */
 const APP = (() => {
   'use strict';
-  const SURUM = 'Acadex Power 0.1 · Faz 1';
+  const SURUM = 'Acadex Power 0.2 · Faz 2';
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const yaz = (t) => METIN.html(t, esc);
   const h = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
-  const COHEN = { d: [0.2, 0.5, 0.8], dz: [0.2, 0.5, 0.8], r: [0.1, 0.3, 0.5], f2: [0.02, 0.15, 0.35], w: [0.1, 0.3, 0.5], q: [0.1, 0.3, 0.5] };
-  const YAKINDA = [['F', 'Faz 2', 18, 'ANOVA, ANCOVA, tekrarlı ölçümler, MANOVA, Hotelling T², regresyon R² ve R² artışı, iki varyans'], ['exact', 'Faz 3', 9, 'Binom, McNemar, Fisher, koşulsuz testler, korelasyon (kesin), rastgele model regresyon'], ['z', 'Faz 3', 4, 'Lojistik ve Poisson regresyonu, tetrakorik korelasyon, iki bağımsız oran']];
+  const COHEN = { f: [0.1, 0.25, 0.4], d: [0.2, 0.5, 0.8], dz: [0.2, 0.5, 0.8], r: [0.1, 0.3, 0.5], f2: [0.02, 0.15, 0.35], w: [0.1, 0.3, 0.5], q: [0.1, 0.3, 0.5] };
+  const YAKINDA = [['exact', 'Faz 3', 9, 'Binom, McNemar, Fisher, koşulsuz testler, korelasyon (kesin), rastgele model regresyon'], ['z', 'Faz 3', 4, 'Lojistik ve Poisson regresyonu, tetrakorik korelasyon, iki bağımsız oran']];
   const S = { test: 't_bagimsiz', tur: 'apriori', giris: {}, dil: 'tr', sonuc: null, hata: null, protokol: [], ara: '' };
   /* ---------- kalıcılık ---------- */
   function yukle() { try { const j = JSON.parse(localStorage.getItem('acadexPower.durum') || 'null'); if (j && PW.testBul(j.test)) Object.assign(S, { test: j.test, tur: j.tur || 'apriori', giris: j.giris || {}, dil: j.dil === 'en' ? 'en' : 'tr', protokol: Array.isArray(j.protokol) ? j.protokol.slice(-200) : [] }); } catch (e) { /* yok */ }
@@ -96,7 +96,17 @@ const APP = (() => {
     ['t_regk', 'posthoc', { f2: 0.15, p: 3, N: 60, alfa: 0.05, kuyruk: 2 }, 'guc', 0.838477, 'Faul ve ark. (2009): tek katsayı'],
     ['t_egim1', 'apriori', { b: 0.2, b0: 0.4, sx: 1, sy: 1, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 262, 'Faul ve ark. (2009): eğim sabitten farkı'],
     ['z_rbag', 'apriori', { rac: 0.27, rab: 0.17, rbc: 0.17, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 1663, 'Faul ve ark. (2009): bağımlı korelasyonlar'],
-    ['z_rbag', 'apriori', { rac: 0.27, rab: 0.17, rbc: 0.8, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 408, 'Faul ve ark. (2009): ρ_bc = .80']];
+    ['z_rbag', 'apriori', { rac: 0.27, rab: 0.17, rbc: 0.8, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 408, 'Faul ve ark. (2009): ρ_bc = .80'],
+    ['f_anova1', 'apriori', { f: 0.25, k: 10, alfa: 0.05, hedef: 0.95 }, 'N', 390, 'Kılavuz bölüm 10: tek yönlü ANOVA, 10 grup'],
+    ['f_anova_ozel', 'apriori', { f: 0.1, df1: 8, k: 30, alfa: 0.05, hedef: 0.95 }, 'N', 2283, 'Kılavuz bölüm 11: A × C etkileşimi'],
+    ['f_anova_ozel', 'posthoc', { f: 0.2450722, df1: 4, k: 36, N: 108, alfa: 0.05 }, 'guc', 0.475635, 'Kılavuz bölüm 11: A × B, 3 × 3 × 4'],
+    ['f_r2', 'posthoc', { f2: 0.1111111, p: 5, N: 95, alfa: 0.05 }, 'guc', 0.673586, 'Kılavuz bölüm 13: R², 5 yordayıcı'],
+    ['f_r2artis', 'posthoc', { f2: 0.0714286, q: 4, p: 9, N: 90, alfa: 0.01 }, 'guc', 0.241297, 'Kılavuz bölüm 14: R² artışı'],
+    ['f_r2artis', 'apriori', { f2: 0.0714286, q: 4, p: 9, alfa: 0.01, hedef: 0.8 }, 'N', 242, 'Kılavuz bölüm 14: a priori'],
+    ['f_var2', 'apriori', { oranv: 1.5, oran: 2, kuyruk: 2, alfa: 0.05, hedef: 0.8 }, 'N', 443, 'Kılavuz bölüm 15: iki varyans, oran 2 (148 + 295)'],
+    ['f_rm_ic', 'posthoc', { f: 0.25, k: 2, m: 10, rho: 0.5, eps: 1, mod: 'gpower', N: 20, alfa: 0.05 }, 'guc', 0.951437, 'Faul ve ark. (2007): tekrarlı ölçümler, grup içi'],
+    ['f_rm_ic', 'apriori', { f: 0.229416, k: 1, m: 3, rho: 0.5, eps: 1, mod: 'gpower', alfa: 0.05, hedef: 0.8 }, 'N', 33, 'Kısmi η² = .05, 3 ölçüm: G*Power varsayılanı'],
+    ['f_rm_ic', 'apriori', { f: 0.229416, k: 1, m: 3, rho: 0.5, eps: 1, mod: 'cohen', alfa: 0.05, hedef: 0.8 }, 'N', 185, 'Aynı etki, "Cohen (1988) gibi" seçeneği']];
   function dogrulama() { const sat = DOGRU.map(([id, tur, p, k, bek, ad]) => { const r = PW.analiz(id, tur, p), v = r[k], ok = k === 'N' ? v === bek : Math.abs(v - bek) < 5e-7; return `<tr><td class="l">${esc(ad)}</td><td>${k === 'N' ? bek : bek.toFixed(6)}</td><td>${k === 'N' ? v : v.toFixed(6)}</td><td class="${ok ? 'ok' : 'kotu'}">${ok ? '✓' : '✗'}</td></tr>`; }).join('');
     dialog('Doğrulama: G*Power yayımlanmış örnekleri', `<p class="yard">Aşağıdaki değerler G*Power 3.1 kılavuzunda ve Faul ve ark. (2009) makalesinde yayımlanmış sonuçlardır; Acadex Power sütunu şu an bu tarayıcıda yeniden hesaplanmıştır. Ayrıca bütün testler scipy ile bağımsız bir referansa karşı 1e-9 düzeyinde sınanır (tests/analiz-power.js).</p><table class="pt dg"><tr><th class="l">Örnek</th><th>Yayımlanan</th><th>Acadex Power</th><th></th></tr>${sat}</table>`); }
   function kisayol() { dialog('Kısayollar', `<table class="pt"><tr><th>Ctrl + Enter</th><td>Hesapla ve protokole ekle</td></tr><tr><th>Ctrl + K</th><td>Test ara</td></tr><tr><th>Esc</th><td>Pencereyi kapat</td></tr></table><p class="yard">Girdi değiştikçe sonuç kendiliğinden yenilenir. Cohen (1988) düğmeleri etki büyüklüğünü küçük/orta/büyük değere ayarlar.</p>`); }

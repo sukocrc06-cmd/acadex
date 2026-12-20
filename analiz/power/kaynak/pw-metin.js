@@ -6,15 +6,20 @@
    ========================================================================== */
 const METIN = (() => {
   'use strict';
-  const ETKI = { d: 'd', dz: 'dz', r: '|ρ|', b: 'b', fark: '|Δb|', f2: 'f²', w: 'w', oranv: 'σ²/σ₀²', q: 'q', rac: 'ρ_ac', rcd: 'ρ_cd', m1: 'μ₁' };
-  const etkiAd = (T) => (T.etki === 'ncp' ? (T.aile === 'x2' ? 'λ' : 'δ') : ETKI[T.etki] || T.etki);
+  const ETKI = { f: 'f', f2V: 'f²(V)', D: 'Δ', d: 'd', dz: 'dz', r: '|ρ|', b: 'b', fark: '|Δb|', f2: 'f²', w: 'w', oranv: 'σ²/σ₀²', q: 'q', rac: 'ρ_ac', rcd: 'ρ_cd', m1: 'μ₁' };
+  const etkiAd = (T) => (T.etki === 'ncp' ? (T.aile === 'x2' || T.aile === 'F' ? 'λ' : 'δ') : ETKI[T.etki] || T.etki);
   const KISA = {
     t_bagimsiz: ['bağımsız örneklemler t testi', 'independent-samples t test'], t_bag: ['bağımlı örneklemler t testi', 'paired-samples t test'], t_ort1: ['tek örneklem t testi', 'one-sample t test'],
     t_nb: ['nokta çift serili korelasyon testi', 'point-biserial correlation test'], t_egim1: ['regresyon eğiminin sabitten farkı testi', 'test of a regression slope against a constant'], t_egim2: ['iki grubun regresyon eğimleri arasındaki fark testi', 'test of the difference between two regression slopes'],
     t_regk: ['çoklu regresyonda tek katsayı testi', 'test of a single coefficient in multiple regression'], w_ort1: ['tek örneklem Wilcoxon işaretli sıralar testi', 'one-sample Wilcoxon signed-rank test'], w_bag: ['eşleştirilmiş Wilcoxon işaretli sıralar testi', 'matched-pairs Wilcoxon signed-rank test'],
     w_mwu: ['Mann-Whitney U testi', 'Wilcoxon-Mann-Whitney test'], t_genel: ['genel t testi', 'generic t test'], k_uyum: ['χ² uyum iyiliği / olumsallık tablosu testi', 'χ² goodness-of-fit / contingency table test'], k_var: ['varyansın sabitten farkı χ² testi', 'χ² test of a variance against a constant'],
     k_genel: ['genel χ² testi', 'generic χ² test'], z_r2: ['iki bağımsız korelasyonun farkı z testi', 'z test of two independent correlations'], z_rbag: ['ortak indeksli iki bağımlı korelasyonun farkı testi', 'test of two dependent correlations with a common index'],
-    z_rbag0: ['ortak indeksi olmayan iki bağımlı korelasyonun farkı testi', 'test of two dependent correlations without a common index'], z_genel: ['genel z testi', 'generic z test'] };
+    z_rbag0: ['ortak indeksi olmayan iki bağımlı korelasyonun farkı testi', 'test of two dependent correlations without a common index'], z_genel: ['genel z testi', 'generic z test'],
+    f_anova1: ['tek yönlü varyans analizi (ANOVA)', 'one-way analysis of variance (ANOVA)'], f_anova_ozel: ['varyans analizinde ana etki / etkileşim F testi', 'F test of a main effect or interaction in ANOVA'], f_ancova: ['kovaryans analizi (ANCOVA)', 'analysis of covariance (ANCOVA)'],
+    f_rm_ara: ['tekrarlı ölçümler ANOVA gruplar arası etkisi', 'between-subjects effect in repeated-measures ANOVA'], f_rm_ic: ['tekrarlı ölçümler ANOVA grup içi etkisi', 'within-subjects effect in repeated-measures ANOVA'], f_rm_etk: ['tekrarlı ölçümler ANOVA iç-arası etkileşimi', 'within-between interaction in repeated-measures ANOVA'],
+    f_hot1: ['tek grup Hotelling T² testi', 'one-sample Hotelling T² test'], f_hot2: ['iki grup Hotelling T² testi', 'two-sample Hotelling T² test'], f_manova: ['MANOVA genel etkisi (Pillai V)', 'MANOVA global effect (Pillai V)'], f_manova_ozel: ['MANOVA özel etkisi (Pillai V)', 'MANOVA special effect (Pillai V)'],
+    f_rmm_ara: ['tekrarlı ölçümler MANOVA gruplar arası etkisi', 'between-subjects effect in repeated-measures MANOVA'], f_rmm_ic: ['tekrarlı ölçümler MANOVA grup içi etkisi', 'within-subjects effect in repeated-measures MANOVA'], f_rmm_etk: ['tekrarlı ölçümler MANOVA iç-arası etkileşimi', 'within-between interaction in repeated-measures MANOVA'],
+    f_r2: ['çoklu regresyonda R² testi', 'test of R² in multiple regression'], f_r2artis: ['çoklu regresyonda R² artışı testi', 'test of the R² increase in multiple regression'], f_var2: ['iki varyansın eşitliği F testi', 'F test of the equality of two variances'], f_genel: ['genel F testi', 'generic F test'] };
   /* *italik* işareti; "G*Power" adı işaret sayılmaz */
   const GP = '\u0001';
   const html = (m, esc) => esc(m.replace(/G\*Power/g, GP)).replace(/\*([^*]+)\*/g, '<i>$1</i>').split(GP).join('G*Power');
@@ -46,7 +51,7 @@ const METIN = (() => {
     if (r.tur !== 'apriori' && T.orn) { if (T.orn === 'iki') { ek(K.n1, String(r.n1)); ek(K.n2, String(r.n2)); } else ek(K.N, String(r.N)); }
     if (r.tur === 'duyarlilik') cik.push([`${K.etki} ${etkiAd(T)}`, etkiYaz(T, r.etki)]);
     if (r.tur === 'olcut' || r.tur === 'uzlasma') cik.push([K.alfa, alfaYaz(r.alfa)]);
-    if (r.ncp !== null && r.ncp !== undefined) cik.push([`${K.ncp} ${T.aile === 'x2' ? 'λ' : T.aile === 'z' ? 'm' : 'δ'}`, (+r.ncp).toFixed(6)]);
+    if (r.ncp !== null && r.ncp !== undefined) cik.push([`${K.ncp} ${T.aile === 'x2' || T.aile === 'F' ? 'λ' : T.aile === 'z' ? 'm' : 'δ'}`, (+r.ncp).toFixed(6)]);
     if (r.ek && r.ek.s !== undefined && Math.abs(r.ek.s - 1) > 1e-12) cik.push([K.H1sd, r.ek.s.toFixed(6)]);
     cik.push([`${K.kritik} ${ist(T)}`, r.kritik.map((c) => c.toFixed(6)).join(' / ')]);
     if (r.df && r.df.length) cik.push([K.df, r.df.map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(4))).join(', ')]);
@@ -62,6 +67,9 @@ const METIN = (() => {
     const nYaz2 = T.genel ? (r.df && r.df.length ? (en ? `df = ${+r.df[0].toFixed(4)}` : `sd = ${+r.df[0].toFixed(4)}`) : (en ? `SD under H1 = ${p.s1}` : `H1 altında SS = ${p.s1}`)) : nYaz;
     const yon = en ? 'using the noncentral-distribution approach also implemented in G*Power (Faul et al., 2007)' : "G*Power'da da kullanılan merkezi olmayan dağılımlar yaklaşımıyla (Faul ve ark., 2007)";
     const ekBilgi = T.are ? (en ? ` Power of the rank test was approximated with the asymptotic relative efficiency method (A.R.E. = ${PW.ARE[p.ana].toFixed(3)}, ${PW.ARE_AD[p.ana].en.toLowerCase()} parent distribution; Lehmann, 1975).` : ` Sıra testinin gücü asimptotik göreli etkinlik yöntemiyle yaklaşık olarak hesaplanmıştır (A.R.E. = ${PW.ARE[p.ana].toFixed(3).replace('.', ',')}, ${PW.ARE_AD[p.ana].tr.toLowerCase()} ana dağılım; Lehmann, 1975).`) : '';
+    const rmMod = { gpower: { tr: "G*Power'ın varsayılan tanımı", en: 'the G*Power default specification' }, spss: { tr: "SPSS'teki kısmi η²'ye karşılık gelen tanım", en: 'the specification corresponding to partial η² in SPSS' }, cohen: { tr: 'Cohen (1988) tanımı', en: 'the Cohen (1988) specification' } };
+    const rmBilgi = T.rm ? (en ? ` The design had ${p.k} group${p.k > 1 ? 's' : ''} and ${p.m} measurements${p.mod === 'gpower' ? `, with an assumed correlation among repeated measures of ρ = ${apa(p.rho, 2)}` : ''}${p.eps !== undefined && T.rm !== 'ara' ? ` and nonsphericity correction ε = ${s2(p.eps)}` : ''}; the effect size followed ${rmMod[p.mod].en}.` : ` Desen ${p.k} grup ve ${p.m} ölçümden oluşmakta${p.mod === 'gpower' ? `, ölçümler arası korelasyon ρ = ${apa(p.rho, 2)}` : ''}${p.eps !== undefined && T.rm !== 'ara' ? `, küresellik düzeltmesi ε = ${s2(p.eps)}` : ''} alınmıştır; etki büyüklüğü için ${rmMod[p.mod].tr} kullanılmıştır.`) : '';
+    const cokBilgi = T.cok ? (en ? ' Power was computed for Pillai\'s V with the O\'Brien and Shieh approach (Faul et al., 2007).' : " Güç, Pillai V istatistiği için O'Brien ve Shieh yaklaşımıyla hesaplanmıştır (Faul ve ark., 2007).") : '';
     const steiger = T.id === 'z_rbag' || T.id === 'z_rbag0' ? (en ? ' The test statistic is Steiger\'s (1980) Z.' : ' Test istatistiği Steiger\'in (1980) Z istatistiğidir.') : '';
     let m;
     if (r.tur === 'apriori') m = en ? `An a priori power analysis was conducted for the ${test} ${yon}. With an effect size of ${ea} = ${e}, α = ${a}${kuy ? ` (${kuy})` : ''}, and a target power of ${hedef}, the required sample size was ${nYaz2}; the actual power with this sample is ${g}.`
@@ -74,11 +82,13 @@ const METIN = (() => {
       : `${test.charAt(0).toUpperCase() + test.slice(1)} için ${yon} yapılan ölçüt analizine göre ${nYaz2}, ${ea} = ${e} ve ${hedef} güç için gereken anlamlılık düzeyi α = ${a}'tür.`;
     else m = en ? `A compromise power analysis for the ${test} ${yon} (β/α = ${p.q}; Erdfelder, 1984) with ${nYaz2} and ${ea} = ${e} yielded α = ${a} and power of ${g}.`
       : `${test.charAt(0).toUpperCase() + test.slice(1)} için ${yon} yapılan uzlaşma analizinde (β/α = ${p.q}; Erdfelder, 1984) ${nYaz2} ve ${ea} = ${e} ile α = ${a}, güç ${g} bulunmuştur.`;
-    return (m + ekBilgi + steiger).replace(/\s+/g, ' ').trim(); }
+    return (m + ekBilgi + rmBilgi + cokBilgi + steiger).replace(/\s+/g, ' ').trim(); }
   function uyarilar(r, dil) { const T = PW.testBul(r.test), en = dil === 'en', u = [];
     if (r.tur === 'posthoc') u.push(en ? 'Post hoc power computed from the observed effect size is a transformation of the p value and should not be used to interpret a nonsignificant result (Hoenig & Heisey, 2001). Report it, if at all, for an effect size chosen a priori.' : 'Gözlenen etki büyüklüğüyle hesaplanan post hoc güç p değerinin bir dönüşümüdür; anlamsız bir sonucu yorumlamak için kullanılmamalıdır (Hoenig ve Heisey, 2001). Raporlanacaksa önceden belirlenmiş bir etki büyüklüğüyle verilmelidir.');
     if (T.are) u.push(en ? 'The A.R.E. method is an asymptotic approximation; with small samples the actual power of the rank test may differ.' : 'A.R.E. yöntemi asimptotik bir yaklaşımdır; küçük örneklemlerde sıra testinin gerçek gücü farklı olabilir.');
     if (r.tur === 'apriori' && T.orn === 'iki' && r.girdi.oran !== 1) u.push(en ? 'Group sizes are rounded up separately (n₂ = ⌈r·n₁⌉), as in G*Power; the actual ratio may differ slightly from the requested one.' : 'Grup büyüklükleri G*Power gibi ayrı ayrı yukarı yuvarlanır (n₂ = ⌈r·n₁⌉); gerçekleşen oran istenen orandan biraz farklı olabilir.');
+    if (T.rm) u.push(en ? 'Repeated-measures effect sizes are defined differently across software: with the G*Power default, f does not contain the correlation ρ (it is entered separately); a partial η² reported by SPSS already contains it, so select "As in SPSS" when f is derived from SPSS output. The same f can imply very different sample sizes under the three specifications.' : 'Tekrarlı ölçümlerde etki büyüklüğünün tanımı yazılıma göre değişir: G*Power varsayılanında f ölçümler arası korelasyonu (ρ) içermez, ρ ayrıca girilir; SPSS\'in verdiği kısmi η² ise ρ\'yu zaten içerir. f değerini SPSS çıktısındaki kısmi η²\'den hesapladıysanız "SPSS\'teki gibi" seçeneğini kullanın. Aynı f üç tanımda çok farklı örneklem gerektirebilir.');
+    if (T.rm && T.rm !== 'ara' && r.girdi.eps < 1) u.push(en ? 'ε < 1 lowers both degrees of freedom and (G*Power default) the noncentrality; use a lower-bound or expected Greenhouse-Geisser ε from prior data.' : 'ε < 1 hem serbestlik derecelerini hem (G*Power varsayılanında) merkezi olmama parametresini düşürür; önceki verilerden beklenen Greenhouse-Geisser ε değerini kullanın.');
     return u; }
   function kaynaklar(r) { const T = PW.testBul(r.test), k = ['cohen', 'faul']; if (T.id.startsWith('z_rbag') || T.id === 't_egim1' || T.id === 't_egim2' || T.id === 't_regk') k.push('faul09'); if (T.are) k.push('lehmann'); if (T.id.startsWith('z_rbag')) k.push('steiger'); if (r.tur === 'posthoc') k.push('hoenig'); if (r.tur === 'uzlasma') k.push('erdfelder'); return k.map((x) => KAYNAK[x]).sort((a, b) => a.localeCompare(b, 'en')); }
   return { html, duz, KISA, protokol, paragraf, uyarilar, kaynaklar, etkiAd, etkiYaz, alfaYaz, apa, KAYNAK, L };

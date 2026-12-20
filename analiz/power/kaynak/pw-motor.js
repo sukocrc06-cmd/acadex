@@ -7,7 +7,9 @@
      duyarlilik — hedef güce ulaşan (en küçük, pozitif yönde) etki büyüklüğü
      olcut      — hedef güce ulaşan α (kritik değer)
      uzlasma    — β/α = q oranını sağlayan α (compromise; Erdfelder, 1984)
-   Faz 1 testleri (18): t ailesi 11, χ² 3, z 4. Bağımsız iki grup ve regresyon testleri G*Power kılavuzunun ve
+   Faz 1 testleri (18): t ailesi 11, χ² 3, z 4. Faz 2 (17): F ailesi — ANOVA (tek yönlü, özel etkiler), ANCOVA,
+   tekrarlı ölçümler ANOVA (arası, içi, etkileşim; ε; üç etki büyüklüğü tanımı), Hotelling T² (1–2 grup), MANOVA (genel, özel),
+   tekrarlı ölçümler MANOVA (arası, içi, etkileşim; Pillai V, O'Brien-Shieh), regresyon R² ve R² artışı, iki varyans, genel F. Bağımsız iki grup ve regresyon testleri G*Power kılavuzunun ve
    Faul ve ark. (2009) örneklerinin sayılarını birebir verir (tests/fixtures/power-ref.json).
    Wilcoxon testleri A.R.E. yöntemi: N yerine N·k ile t testi (k: ana dağılıma göre asimptotik göreli etkinlik;
    normal 3/π, lojistik π²/9, Laplace 3/2, en küçük A.R.E. 108/125).
@@ -17,7 +19,7 @@
    ========================================================================== */
 const PW = (() => {
   'use strict';
-  const D = DAG, SURUM = 'pw-motor 1.0';
+  const D = DAG, SURUM = 'pw-motor 2.0';
   const ARE = { normal: 3 / Math.PI, lojistik: (Math.PI * Math.PI) / 9, laplace: 1.5, minare: 108 / 125 };
   const ARE_AD = { normal: { tr: 'Normal', en: 'Normal' }, lojistik: { tr: 'Lojistik', en: 'Logistic' }, laplace: { tr: 'Laplace', en: 'Laplace' }, minare: { tr: 'En küçük A.R.E.', en: 'min ARE' } };
   /* ---------------- ortak güç işlevleri ---------------- */
@@ -29,6 +31,12 @@ const PW = (() => {
     if (kuyruk === 2) { const c = D.qnorm(1 - alfa / 2); return { guc: D.snorm((c - m) / s) + D.pnorm((-c - m) / s), kritik: [-c, c], dag: { tur: 'z', m, s, kritik: [-c, c] } }; }
     const c = D.qnorm(1 - alfa); if (m >= 0) return { guc: D.snorm((c - m) / s), kritik: [c], dag: { tur: 'z', m, s, kritik: [c] } };
     return { guc: D.pnorm((-c - m) / s), kritik: [-c], dag: { tur: 'z', m, s, kritik: [-c] } }; }
+  function fGuc(lam, df1, df2, alfa) { if (!(df1 > 0 && df2 > 0 && lam >= 0)) return null; const c = D.qfUst(alfa, df1, df2); return { guc: D.snf(c, df1, df2, lam), kritik: [c], dag: { tur: 'F', df1, df2, ncp: lam, kritik: [c] } }; }
+  /* tekrarlı ölçümlerde etki büyüklüğü tanımı (G*Power Options): gpower = varsayılan (ρ ile, Faul ve ark. 2007),
+     spss = SPSS'in kısmi η²'sinden gelen f (λ = f²·N·sd₁), cohen = Cohen (1988) (λ = f²·N·ε) */
+  const RM_MOD = [['gpower', { tr: 'G*Power varsayılanı (ρ ile)', en: 'G*Power default (with ρ)' }], ['spss', { tr: "SPSS'teki gibi (kısmi η²'den)", en: 'As in SPSS' }], ['cohen', { tr: 'Cohen (1988) gibi', en: 'As in Cohen (1988)' }]];
+  /* çok değişkenli genel doğrusal hipotez, Pillai V, O'Brien ve Shieh (1999): s = min(p, q), λ = N·s·f²(V), sd₁ = p·q, sd₂ = s(νe − p + s) */
+  function pillai(f2V, N, p, q, ve, alfa) { const s = Math.min(p, q), df1 = p * q, df2 = s * (ve - p + s); return Object.assign(fGuc(N * s * f2V, df1, df2, alfa) || { guc: NaN, kritik: [] }, { ncp: N * s * f2V, df: [df1, df2], ek: { s } }); }
   function x2Guc(lam, df, alfa) { const c = D.qchisqUst(alfa, df); return { guc: D.snchisq(c, df, lam), kritik: [c], dag: { tur: 'x2', df, ncp: lam, kritik: [c] } }; }
   /* Steiger (1980) ψ: iki bağımlı korelasyonun kovaryans terimi; ab ile cd (ortak indeks yoksa) */
   const psi2 = (ab, cd, ac, ad, bc, bd) => 0.5 * ((ac - ab * bc) * (bd - bc * cd) + (ad - ac * cd) * (bc - ab * ac) + (ac - ad * cd) * (bd - ab * ad) + (ad - ab * bd) * (bc - bd * cd));
@@ -76,6 +84,60 @@ const PW = (() => {
     { id: 't_genel', aile: 't', ad: { tr: 'Genel t testi', en: 'Generic t test' }, orn: null, etki: 'ncp', genel: true,
       girdi: [KUY, E('ncp', 'Merkezi olmama parametresi δ', 'Noncentrality parameter δ', 2, { etki: true, min: -1e3, max: 1e3, adim: 0.1 }), E('df', 'Serbestlik derecesi', 'Df', 20, { min: 0.01, max: 1e7, adim: 1 })],
       hesap: (p) => Object.assign(tGuc(p.ncp, p.df, p.alfa, p.kuyruk), { ncp: p.ncp, df: [p.df] }) },
+    /* ---------------- F ailesi (Faz 2) ---------------- */
+    { id: 'f_anova1', aile: 'F', ad: { tr: 'ANOVA: sabit etkiler, tek yönlü (omnibus)', en: 'ANOVA: Fixed effects, omnibus, one-way' }, orn: 'N', etki: 'f', nKat: (p) => p.k,   /* G*Power tek yönlü ANOVA'da toplam N'yi grup sayısının katına yuvarlar (eşit gruplar; kılavuz bölüm 10: 386 değil 390) */
+      girdi: [E('f', 'Etki büyüklüğü f', 'Effect size f', 0.25, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('k', 'Grup sayısı', 'Number of groups', 3, { min: 2, max: 1e4, adim: 1, tam: true })],
+      nAlt: (p) => p.k + 1, hesap: (p) => { const lam = p.f * p.f * p.N; return Object.assign(fGuc(lam, p.k - 1, p.N - p.k, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.k - 1, p.N - p.k] }); } },
+    { id: 'f_anova_ozel', aile: 'F', ad: { tr: 'ANOVA: sabit etkiler; özel, ana etkiler ve etkileşimler', en: 'ANOVA: Fixed effects, special, main effects and interactions' }, orn: 'N', etki: 'f',
+      girdi: [E('f', 'Etki büyüklüğü f', 'Effect size f', 0.25, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('df1', 'Pay serbestlik derecesi', 'Numerator df', 2, { min: 1, max: 1e5, adim: 1, tam: true }), E('k', 'Grup (hücre) sayısı', 'Number of groups', 6, { min: 2, max: 1e5, adim: 1, tam: true })],
+      nAlt: (p) => p.k + 1, hesap: (p) => { const lam = p.f * p.f * p.N; return Object.assign(fGuc(lam, p.df1, p.N - p.k, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.df1, p.N - p.k] }); } },
+    { id: 'f_ancova', aile: 'F', ad: { tr: 'ANCOVA: sabit etkiler; ana etkiler ve etkileşimler', en: 'ANCOVA: Fixed effects, main effects and interactions' }, orn: 'N', etki: 'f',
+      girdi: [E('f', 'Etki büyüklüğü f', 'Effect size f', 0.25, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('df1', 'Pay serbestlik derecesi', 'Numerator df', 2, { min: 1, max: 1e5, adim: 1, tam: true }), E('k', 'Grup (hücre) sayısı', 'Number of groups', 3, { min: 2, max: 1e5, adim: 1, tam: true }), E('cov', 'Kovaryat sayısı', 'Number of covariates', 1, { min: 1, max: 1e3, adim: 1, tam: true })],
+      nAlt: (p) => p.k + p.cov + 1, hesap: (p) => { const lam = p.f * p.f * p.N, df2 = p.N - p.k - p.cov; return Object.assign(fGuc(lam, p.df1, df2, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.df1, df2] }); } },
+    ...[['f_rm_ara', 'Tekrarlı ölçümler ANOVA: gruplar arası etki', 'ANOVA: Repeated measures, between factors', 'ara'], ['f_rm_ic', 'Tekrarlı ölçümler ANOVA: grup içi (zaman) etkisi', 'ANOVA: Repeated measures, within factors', 'ic'], ['f_rm_etk', 'Tekrarlı ölçümler ANOVA: iç-arası etkileşim', 'ANOVA: Repeated measures, within-between interaction', 'etk']].map(([id, tr, en, tur]) => ({ id, aile: 'F', ad: { tr, en }, orn: 'N', etki: 'f', rm: tur,
+      girdi: [E('f', 'Etki büyüklüğü f', 'Effect size f', 0.25, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('k', 'Grup sayısı', 'Number of groups', tur === 'ic' ? 1 : 2, { min: tur === 'ic' ? 1 : 2, max: 1e4, adim: 1, tam: true }), E('m', 'Ölçüm sayısı', 'Number of measurements', 3, { min: 2, max: 1e3, adim: 1, tam: true }), E('rho', 'Ölçümler arası korelasyon ρ', 'Corr among rep measures', 0.5, { min: -0.9999, max: 0.9999, adim: 0.05 }),
+        ...(tur === 'ara' ? [] : [E('eps', 'Küresellik düzeltmesi ε', 'Nonsphericity correction ε', 1, { min: 0.0001, max: 1, adim: 0.05 })]), E('mod', 'Etki büyüklüğü tanımı', 'Effect size specification', 'gpower', { secenek: RM_MOD })],
+      kisit: (p) => (p.eps !== undefined && p.eps < 1 / (p.m - 1) - 1e-12 ? { tr: `ε en az 1/(m − 1) = ${(1 / (p.m - 1)).toFixed(4)} olabilir.`, en: `ε must be at least 1/(m − 1) = ${(1 / (p.m - 1)).toFixed(4)}.` } : null),
+      nAlt: (p) => p.k + 1,
+      hesap: (p) => { const f2 = p.f * p.f, eps = p.eps === undefined ? 1 : p.eps; let lam, df1, df2;
+        if (tur === 'ara') { df1 = p.k - 1; df2 = p.N - p.k; lam = p.mod === 'gpower' ? (f2 * p.N * p.m) / (1 + (p.m - 1) * p.rho) : f2 * p.N; }
+        else { df1 = (tur === 'ic' ? 1 : p.k - 1) * (p.m - 1) * eps; df2 = (p.N - p.k) * (p.m - 1) * eps; lam = p.mod === 'gpower' ? (f2 * p.N * p.m * eps) / (1 - p.rho) : p.mod === 'spss' ? f2 * p.N * df1 : f2 * p.N * eps; }
+        return Object.assign(fGuc(lam, df1, df2, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [df1, df2] }); } })),
+    { id: 'f_hot1', aile: 'F', ad: { tr: 'Hotelling T²: tek grup ortalama vektörü', en: 'Hotelling T²: One group mean vector' }, orn: 'N', etki: 'D',
+      girdi: [E('D', 'Etki büyüklüğü Δ (Mahalanobis)', 'Effect size Δ', 0.5, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('p', 'Yanıt değişkeni sayısı', 'Number of response variables', 2, { min: 1, max: 1e3, adim: 1, tam: true })],
+      nAlt: (p) => p.p + 1, hesap: (p) => { const lam = p.D * p.D * p.N; return Object.assign(fGuc(lam, p.p, p.N - p.p, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.p, p.N - p.p] }); } },
+    { id: 'f_hot2', aile: 'F', ad: { tr: 'Hotelling T²: iki grup ortalama vektörü', en: 'Hotelling T²: Two group mean vectors' }, orn: 'iki', etki: 'D', nMin: 2,
+      girdi: [E('D', 'Etki büyüklüğü Δ (Mahalanobis)', 'Effect size Δ', 0.5, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('p', 'Yanıt değişkeni sayısı', 'Number of response variables', 2, { min: 1, max: 1e3, adim: 1, tam: true }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
+      hesap: (p) => { const { n1, n2 } = p, lam = (p.D * p.D * n1 * n2) / (n1 + n2), df2 = n1 + n2 - p.p - 1; return Object.assign(fGuc(lam, p.p, df2, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.p, df2] }); } },
+    { id: 'f_manova', aile: 'F', ad: { tr: 'MANOVA: genel etkiler', en: 'MANOVA: Global effects' }, orn: 'N', etki: 'f2V', cok: true,
+      girdi: [E('f2V', 'Etki büyüklüğü f²(V)', 'Effect size f²(V)', 0.0625, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('k', 'Grup sayısı', 'Number of groups', 3, { min: 2, max: 1e4, adim: 1, tam: true }), E('p', 'Yanıt değişkeni sayısı', 'Number of response variables', 2, { min: 1, max: 1e3, adim: 1, tam: true })],
+      nAlt: (p) => p.k + p.p - Math.min(p.p, p.k - 1) + 1, hesap: (p) => pillai(p.f2V, p.N, p.p, p.k - 1, p.N - p.k, p.alfa) },
+    { id: 'f_manova_ozel', aile: 'F', ad: { tr: 'MANOVA: özel etkiler ve etkileşimler', en: 'MANOVA: Special effects and interactions' }, orn: 'N', etki: 'f2V', cok: true,
+      girdi: [E('f2V', 'Etki büyüklüğü f²(V)', 'Effect size f²(V)', 0.0625, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('k', 'Grup (hücre) sayısı', 'Number of groups', 6, { min: 2, max: 1e4, adim: 1, tam: true }), E('p', 'Yanıt değişkeni sayısı', 'Number of response variables', 2, { min: 1, max: 1e3, adim: 1, tam: true }), E('q', 'Etkinin serbestlik derecesi', 'Number of predictors (effect df)', 2, { min: 1, max: 1e3, adim: 1, tam: true })],
+      nAlt: (p) => p.k + p.p - Math.min(p.p, p.q) + 1, hesap: (p) => pillai(p.f2V, p.N, p.p, p.q, p.N - p.k, p.alfa) },
+    ...[['f_rmm_ara', 'Tekrarlı ölçümler MANOVA: gruplar arası etki', 'MANOVA: Repeated measures, between factors', 'ara'], ['f_rmm_ic', 'Tekrarlı ölçümler MANOVA: grup içi etki', 'MANOVA: Repeated measures, within factors', 'ic'], ['f_rmm_etk', 'Tekrarlı ölçümler MANOVA: iç-arası etkileşim', 'MANOVA: Repeated measures, within-between interaction', 'etk']].map(([id, tr, en, tur]) => ({ id, aile: 'F', ad: { tr, en }, orn: 'N', etki: 'f2V', cok: true,
+      girdi: [E('f2V', 'Etki büyüklüğü f²(V)', 'Effect size f²(V)', 0.0625, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('k', 'Grup sayısı', 'Number of groups', tur === 'ic' ? 1 : 2, { min: tur === 'ic' ? 1 : 2, max: 1e4, adim: 1, tam: true }), E('m', 'Ölçüm sayısı', 'Number of measurements', 3, { min: 2, max: 1e3, adim: 1, tam: true })],
+      /* ölçümler dönüştürülür: arası p = 1 (toplam puan), q = k − 1; içi p = m − 1, q = 1; etkileşim p = m − 1, q = k − 1 */
+      nAlt: (p) => { const pp = tur === 'ara' ? 1 : p.m - 1, q = tur === 'ic' ? 1 : p.k - 1; return p.k + pp - Math.min(pp, q) + 1; },
+      hesap: (p) => pillai(p.f2V, p.N, tur === 'ara' ? 1 : p.m - 1, tur === 'ic' ? 1 : p.k - 1, p.N - p.k, p.alfa) })),
+    { id: 'f_r2', aile: 'F', ad: { tr: 'Çoklu doğrusal regresyon: sabit model, R² sıfırdan farkı', en: 'Linear multiple regression: Fixed model, R² deviation from zero' }, orn: 'N', etki: 'f2',
+      girdi: [E('f2', 'Etki büyüklüğü f²', 'Effect size f²', 0.15, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('p', 'Yordayıcı sayısı', 'Number of predictors', 3, { min: 1, max: 1e3, adim: 1, tam: true })],
+      nAlt: (p) => p.p + 2, hesap: (p) => { const lam = p.f2 * p.N, df2 = p.N - p.p - 1; return Object.assign(fGuc(lam, p.p, df2, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.p, df2] }); } },
+    { id: 'f_r2artis', aile: 'F', ad: { tr: 'Çoklu doğrusal regresyon: sabit model, R² artışı', en: 'Linear multiple regression: Fixed model, R² increase' }, orn: 'N', etki: 'f2',
+      girdi: [E('f2', 'Etki büyüklüğü f²', 'Effect size f²', 0.15, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('q', 'Sınanan yordayıcı sayısı', 'Number of tested predictors', 1, { min: 1, max: 1e3, adim: 1, tam: true }), E('p', 'Toplam yordayıcı sayısı', 'Total number of predictors', 3, { min: 1, max: 1e3, adim: 1, tam: true })],
+      kisit: (p) => (p.q > p.p ? { tr: 'Sınanan yordayıcı sayısı toplamdan büyük olamaz.', en: 'Tested predictors cannot exceed total predictors.' } : null),
+      nAlt: (p) => p.p + 2, hesap: (p) => { const lam = p.f2 * p.N, df2 = p.N - p.p - 1; return Object.assign(fGuc(lam, p.q, df2, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.q, df2] }); } },
+    { id: 'f_var2', aile: 'F', ad: { tr: 'Varyanslar: iki varyansın eşitliği', en: 'Variance: Test of equality (two sample case)' }, orn: 'iki', etki: 'oranv', nMin: 2,
+      girdi: [KUY, E('oranv', 'Varyans oranı σ₁²/σ₂²', 'Ratio var1/var0', 1.5, { etki: true, min: 1e-6, max: 1e6, adim: 0.05 }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
+      kisit: (p) => (Math.abs(p.oranv - 1) < 1e-3 ? { tr: 'Varyans oranı 1\'den farklı olmalı.', en: 'Variance ratio must differ from 1.' } : null),
+      etkiAralik: (p) => (p.oranv < 1 ? [1e-9, 1] : [1, 1e6]),
+      hesap: (p) => { const d1 = p.n2 - 1, d2 = p.n1 - 1, r = p.oranv;   /* G*Power: pay sd n₂ − 1 (kılavuz bölüm 15: oran 2'de 148 + 295) */ let guc, kritik;
+        if (p.kuyruk === 2) { const lo = D.qfAlt(p.alfa / 2, d1, d2), hi = D.qfUst(p.alfa / 2, d1, d2); kritik = [lo, hi]; guc = D.pf(lo / r, d1, d2) + D.sf(hi / r, d1, d2); }
+        else if (r > 1) { const hi = D.qfUst(p.alfa, d1, d2); kritik = [hi]; guc = D.sf(hi / r, d1, d2); } else { const lo = D.qfAlt(p.alfa, d1, d2); kritik = [lo]; guc = D.pf(lo / r, d1, d2); }
+        return { guc, kritik, ncp: null, df: [d1, d2], dag: { tur: 'Folc', df1: d1, df2: d2, olcek: r, kritik } }; } },
+    { id: 'f_genel', aile: 'F', ad: { tr: 'Genel F testi', en: 'Generic F test' }, orn: null, etki: 'ncp', genel: true,
+      girdi: [E('ncp', 'Merkezi olmama parametresi λ', 'Noncentrality parameter λ', 10, { etki: true, min: 0, max: 1e5, adim: 0.5 }), E('df1', 'Pay serbestlik derecesi', 'Numerator df', 2, { min: 0.01, max: 1e6, adim: 1 }), E('df2', 'Payda serbestlik derecesi', 'Denominator df', 60, { min: 0.01, max: 1e7, adim: 1 })],
+      hesap: (p) => Object.assign(fGuc(p.ncp, p.df1, p.df2, p.alfa) || { guc: NaN, kritik: [] }, { ncp: p.ncp, df: [p.df1, p.df2] }) },
     /* χ² */
     { id: 'k_uyum', aile: 'x2', ad: { tr: 'Uyum iyiliği testleri: olumsallık tabloları', en: 'Goodness-of-fit tests: contingency tables' }, orn: 'N', etki: 'w', nMin: 1,
       girdi: [E('w', 'Etki büyüklüğü w', 'Effect size w', 0.3, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('sd', 'Serbestlik derecesi', 'Df', 1, { min: 1, max: 1e5, adim: 1, tam: true })],
@@ -146,10 +208,11 @@ const PW = (() => {
       while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (tamam(m)) hi = m; else lo = m; }
       /* güç N'de tekdüze değilse (kesirli df'li yaklaşımlar) aşağıya doğru tarama: G*Power gibi en küçük N */
       for (let N = hi - 1, say = 0; N > nAlt(T, p) - 1 && say < 50; N--, say++) if (tamam(N)) hi = N;
+      if (T.nKat) { const k = T.nKat(p); hi = Math.ceil(hi / k) * k; }
       p = yap(hi); r = gucAl(T, p); } }
     else if (tur === 'duyarlilik') { const g = T.girdi.find((x) => x.k === T.etki); let [lo, hi] = T.etkiAralik ? T.etkiAralik(p) : [0, g.max];
       const f = (e) => { const q = Object.assign({}, p, { [T.etki]: e }); const gg = T.hesap(q); return (gg && isFinite(gg.guc) ? gg.guc : 0) - p.hedef; };
-      if (T.id === 'k_var' && p.oranv < 1) { lo = 1e-9; hi = 1 - 1e-9; const e = bolme((x) => -f(x), lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
+      if ((T.id === 'k_var' || T.id === 'f_var2') && p.oranv < 1) { lo = 1e-9; hi = 1 - 1e-9; const e = bolme((x) => -f(x), lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
       else { lo = lo + Math.max(KUCUK, Math.abs(lo) * 1e-12); if (f(hi) < 0) { let h2 = hi; for (let i = 0; i < 60 && f(h2) < 0 && h2 < g.max; i++) h2 = Math.min(g.max, h2 === 0 ? 1 : h2 * 2); hi = h2; if (f(hi) < 0) return { hata: { tr: 'Bu örneklemle hedef güce ulaşan etki büyüklüğü bulunamadı.', en: 'No effect size reaches the target power with this sample size.' } }; }
         if (f(lo) >= 0) return { hata: { tr: 'Hedef güç α düzeyinden küçük olduğu için etki büyüklüğü tanımsız.', en: 'Target power is below α; effect size undefined.' } };
         const e = bolme(f, lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
@@ -160,6 +223,6 @@ const PW = (() => {
     return Object.assign({ test: T.id, tur, girdi: p, alfa: p.alfa, beta: 1 - r.guc, N: p.N, n1: p.n1, n2: p.n2, etki: T.etki ? p[T.etki] : null, surum: SURUM }, r); }
   /* güç eğrisi: x ekseni N (ya da etki), her noktada güç */
   function egri(id, giris, eksen, xs) { const T = testBul(id), p0 = tamamla(T, giris); return xs.map((x) => { const p = Object.assign({}, p0); if (eksen === 'N') { p.N = x; if (T.orn === 'iki') Object.assign(p, ikiN(x, p.oran)); } else if (eksen === 'alfa') p.alfa = x; else p[eksen] = x; const r = T.hesap(p); return r && isFinite(r.guc) ? r.guc : null; }); }
-  return { SURUM, TESTLER, AILE, TUR, ARE, ARE_AD, testBul, turler, analiz, egri, ikiN, tGuc, zGuc, x2Guc, psi1, psi2 };
+  return { RM_MOD, fGuc, pillai, SURUM, TESTLER, AILE, TUR, ARE, ARE_AD, testBul, turler, analiz, egri, ikiN, tGuc, zGuc, x2Guc, psi1, psi2 };
 })();
 if (typeof module !== 'undefined') module.exports = PW;

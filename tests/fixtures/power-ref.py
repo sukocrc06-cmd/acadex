@@ -38,6 +38,33 @@ def guc(id, p):
         ab, cd = p['rab'], p['rcd']; o = (p['rac'], p['rad'], p['rbc'], p['rbd']); c0 = psi2(ab, ab, *o)/(1-ab*ab)**2; c1 = psi2(ab, cd, *o)/((1-ab*ab)*(1-cd*cd)); q = math.atanh(cd)-math.atanh(ab)
         return zpow(q*math.sqrt(N-3)/math.sqrt(2-2*c0), math.sqrt((2-2*c1)/(2-2*c0)), a, k)
     if id == 'z_genel': return zpow(p['m1'], p['s1'], a, k)
+    # --- F ailesi (Faz 2) ---
+    def fpow(lam, d1, d2): c = S.f.isf(a, d1, d2); return S.ncf.sf(c, d1, d2, lam)
+    if id == 'f_anova1': return fpow(p['f']**2*N, p['k']-1, N-p['k'])
+    if id == 'f_anova_ozel': return fpow(p['f']**2*N, p['df1'], N-p['k'])
+    if id == 'f_ancova': return fpow(p['f']**2*N, p['df1'], N-p['k']-p['cov'])
+    if id in ('f_rm_ara', 'f_rm_ic', 'f_rm_etk'):
+        f2, kk, m, rho, mod = p['f']**2, p['k'], p['m'], p['rho'], p['mod']; e = p.get('eps', 1)
+        if id == 'f_rm_ara': d1, d2 = kk-1, N-kk; lam = f2*N*m/(1+(m-1)*rho) if mod == 'gpower' else f2*N
+        else:
+            d1 = (1 if id == 'f_rm_ic' else kk-1)*(m-1)*e; d2 = (N-kk)*(m-1)*e
+            lam = f2*N*m*e/(1-rho) if mod == 'gpower' else (f2*N*d1 if mod == 'spss' else f2*N*e)
+        return fpow(lam, d1, d2)
+    if id == 'f_hot1': return fpow(p['D']**2*N, p['p'], N-p['p'])
+    if id == 'f_hot2': return fpow(p['D']**2*n1*n2/(n1+n2), p['p'], n1+n2-p['p']-1)
+    def pil(f2V, pp, q, ve): s_ = min(pp, q); return fpow(N*s_*f2V, pp*q, s_*(ve-pp+s_))
+    if id == 'f_manova': return pil(p['f2V'], p['p'], p['k']-1, N-p['k'])
+    if id == 'f_manova_ozel': return pil(p['f2V'], p['p'], p['q'], N-p['k'])
+    if id == 'f_rmm_ara': return pil(p['f2V'], 1, p['k']-1, N-p['k'])
+    if id == 'f_rmm_ic': return pil(p['f2V'], p['m']-1, 1, N-p['k'])
+    if id == 'f_rmm_etk': return pil(p['f2V'], p['m']-1, p['k']-1, N-p['k'])
+    if id == 'f_r2': return fpow(p['f2']*N, p['p'], N-p['p']-1)
+    if id == 'f_r2artis': return fpow(p['f2']*N, p['q'], N-p['p']-1)
+    if id == 'f_genel': return fpow(p['ncp'], p['df1'], p['df2'])
+    if id == 'f_var2':
+        d1, d2, r = n2-1, n1-1, p['oranv']
+        if k == 2: return S.f.cdf(S.f.ppf(a/2, d1, d2)/r, d1, d2) + S.f.sf(S.f.isf(a/2, d1, d2)/r, d1, d2)
+        return S.f.sf(S.f.isf(a, d1, d2)/r, d1, d2) if r > 1 else S.f.cdf(S.f.ppf(a, d1, d2)/r, d1, d2)
 rng = np.random.default_rng(20261220)
 VAKA = []
 def ekle(id, p): VAKA.append({'id': id, 'p': p, 'guc': float(guc(id, p))})
@@ -52,6 +79,15 @@ for _ in range(6):
     ekle('k_uyum', dict(alfa=a, N=N, w=abs(d)/4, sd=int(rng.integers(1, 12)))); ekle('k_genel', dict(alfa=a, ncp=abs(d)*12, df=3.5))
     ekle('k_var', dict(alfa=a, kuyruk=k, N=N, oranv=float(rng.choice([.5, .7, 1.4, 2.0])))); ekle('z_r2', dict(alfa=a, kuyruk=k, n1=n1, n2=n2, q=d/2))
     ekle('z_rbag', dict(alfa=a, kuyruk=k, N=N, rac=.45, rab=.2, rbc=float(rng.choice([.1, .3, .5])))); ekle('z_rbag0', dict(alfa=a, kuyruk=k, N=N, rcd=.5, rab=.25, rac=.3, rad=.2, rbc=.25, rbd=.35)); ekle('z_genel', dict(alfa=a, kuyruk=k, m1=d*2, s1=1.2))
+for _ in range(4):
+    a = float(rng.choice([.01, .05, .1])); k = int(rng.choice([1, 2])); N = int(rng.integers(40, 400)); n1, n2 = int(rng.integers(10, 200)), int(rng.integers(10, 200)); f = float(np.round(rng.uniform(.1, .5), 3))
+    ekle('f_anova1', dict(alfa=a, N=N, f=f, k=int(rng.integers(2, 8)))); ekle('f_anova_ozel', dict(alfa=a, N=N, f=f, df1=3, k=8)); ekle('f_ancova', dict(alfa=a, N=N, f=f, df1=2, k=3, cov=2))
+    for mod in ('gpower', 'spss', 'cohen'):
+        ekle('f_rm_ara', dict(alfa=a, N=N, f=f, k=3, m=4, rho=.4, mod=mod)); ekle('f_rm_ic', dict(alfa=a, N=N, f=f, k=2, m=4, rho=.6, eps=.8, mod=mod)); ekle('f_rm_etk', dict(alfa=a, N=N, f=f, k=3, m=3, rho=.3, eps=.75, mod=mod))
+    ekle('f_hot1', dict(alfa=a, N=N, D=f*2, p=3)); ekle('f_hot2', dict(alfa=a, n1=n1, n2=n2, D=f*2, p=4)); ekle('f_manova', dict(alfa=a, N=N, f2V=f*f, k=4, p=3)); ekle('f_manova_ozel', dict(alfa=a, N=N, f2V=f*f, k=6, p=3, q=2))
+    ekle('f_rmm_ara', dict(alfa=a, N=N, f2V=f*f, k=3, m=4)); ekle('f_rmm_ic', dict(alfa=a, N=N, f2V=f*f, k=2, m=5)); ekle('f_rmm_etk', dict(alfa=a, N=N, f2V=f*f, k=3, m=4))
+    ekle('f_r2', dict(alfa=a, N=N, f2=f*f, p=5)); ekle('f_r2artis', dict(alfa=a, N=N, f2=f*f, q=2, p=6)); ekle('f_genel', dict(alfa=a, ncp=f*40, df1=3.5, df2=55.5))
+    ekle('f_var2', dict(alfa=a, kuyruk=k, n1=n1, n2=n2, oranv=float(rng.choice([.6, 1.5, 2.2]))))
 # G*Power yayımlanmış çıktılar (kılavuz bölüm 12, 15–17, 20; Faul ve ark., 2009)
 GP = [
   {'id': 't_bagimsiz', 'tur': 'apriori', 'p': dict(d=.5, alfa=.05, hedef=.95, kuyruk=2, oran=1), 'n1': 105, 'n2': 105, 'ncp': 3.622844, 'kritik': 1.971435, 'df': 208, 'kaynak': 'G*Power kılavuzu, iki bağımsız ortalama'},
@@ -63,7 +99,32 @@ GP = [
   {'id': 't_regk', 'tur': 'posthoc', 'p': dict(f2=.15, p=3, N=60, alfa=.05, kuyruk=2), 'guc': .838477, 'kaynak': 'Faul ve ark. (2009)'},
   {'id': 't_regk', 'tur': 'posthoc', 'p': dict(f2=.15, p=3, N=60, alfa=.05, kuyruk=1), 'guc': .906347, 'kaynak': 'Faul ve ark. (2009)'},
   {'id': 'z_rbag', 'tur': 'apriori', 'p': dict(rac=.27, rab=.17, rbc=.17, alfa=.05, hedef=.95, kuyruk=1), 'N': 1663, 'kaynak': 'Faul ve ark. (2009)'},
-  {'id': 'z_rbag', 'tur': 'apriori', 'p': dict(rac=.27, rab=.17, rbc=.8, alfa=.05, hedef=.95, kuyruk=1), 'N': 408, 'kaynak': 'Faul ve ark. (2009)'}
+  {'id': 'z_rbag', 'tur': 'apriori', 'p': dict(rac=.27, rab=.17, rbc=.8, alfa=.05, hedef=.95, kuyruk=1), 'N': 408, 'kaynak': 'Faul ve ark. (2009)'},
+  {'id': 'f_anova1', 'tur': 'apriori', 'p': dict(f=.25, k=10, alfa=.05, hedef=.95), 'N': 390, 'ncp': 24.375, 'kritik': 1.904538, 'df': 9, 'guc': .952363, 'kaynak': 'G*Power kılavuzu bölüm 10 (eşit gruplar: N, k\'nın katı)'},
+  {'id': 'f_anova1', 'tur': 'uzlasma', 'p': dict(f=.25, k=10, N=200, q=1), 'alfa': .159194, 'kritik': 1.476210, 'guc': .840806, 'kaynak': 'G*Power kılavuzu bölüm 10, uzlaşma'},
+  {'id': 'f_anova_ozel', 'tur': 'posthoc', 'p': dict(f=.7066856, df1=2, k=36, N=108, alfa=.05), 'ncp': 53.935690, 'kritik': 3.123907, 'kaynak': 'Kılavuz bölüm 11, A ana etkisi'},
+  {'id': 'f_anova_ozel', 'tur': 'posthoc', 'p': dict(f=.2450722, df1=4, k=36, N=108, alfa=.05), 'ncp': 6.486521, 'kritik': 2.498919, 'guc': .475635, 'kaynak': 'Kılavuz bölüm 11, A × B'},
+  {'id': 'f_anova_ozel', 'tur': 'posthoc', 'p': dict(f=.3288016, df1=12, k=36, N=108, alfa=.05), 'ncp': 11.675933, 'kritik': 1.889242, 'guc': .513442, 'kaynak': 'Kılavuz bölüm 11, A × B × C'},
+  {'id': 'f_anova_ozel', 'tur': 'apriori', 'p': dict(f=.1, df1=8, k=30, alfa=.05, hedef=.95), 'N': 2283, 'kritik': 1.942507, 'guc': .950078, 'kaynak': 'Kılavuz bölüm 11, A × C (N grup sayısının katı değil)'},
+  {'id': 'f_anova_ozel', 'tur': 'posthoc', 'p': dict(f=.475164, df1=1, k=4, N=20, alfa=.05), 'ncp': 4.515617, 'kritik': 4.493998, 'guc': .514736, 'kaynak': 'Kılavuz bölüm 11, doğrusal eğilim karşıtlığı'},
+  {'id': 'f_r2', 'tur': 'posthoc', 'p': dict(f2=.1111111, p=5, N=95, alfa=.05), 'ncp': 10.555555, 'kritik': 2.316858, 'guc': .673586, 'kaynak': 'Kılavuz bölüm 13'},
+  {'id': 'f_r2', 'tur': 'posthoc', 'p': dict(f2=1/3, p=1, N=12, alfa=.05), 'guc': .439627, 'kaynak': 'Kılavuz bölüm 13, nokta çift serili denkliği'},
+  {'id': 'f_r2', 'tur': 'apriori', 'p': dict(f2=1, p=3, alfa=.05, hedef=.95), 'N': 22, 'kaynak': 'Faul ve ark. (2009)'},
+  {'id': 'f_r2artis', 'tur': 'posthoc', 'p': dict(f2=.0714286, q=4, p=9, N=90, alfa=.01), 'ncp': 6.428574, 'kritik': 3.563110, 'df': 4, 'guc': .241297, 'kaynak': 'Kılavuz bölüm 14'},
+  {'id': 'f_r2artis', 'tur': 'apriori', 'p': dict(f2=.0714286, q=4, p=9, alfa=.01, hedef=.8), 'N': 242, 'kaynak': 'Kılavuz bölüm 14, a priori'},
+  {'id': 'f_var2', 'tur': 'apriori', 'p': dict(oranv=1.5, oran=1, kuyruk=2, alfa=.05, hedef=.8), 'n1': 193, 'n2': 193, 'kritik': 1.328085, 'df': 192, 'guc': .800105, 'kaynak': 'Kılavuz bölüm 15'},
+  {'id': 'f_var2', 'tur': 'apriori', 'p': dict(oranv=1.5, oran=2, kuyruk=2, alfa=.05, hedef=.8), 'n1': 148, 'n2': 295, 'kaynak': 'Kılavuz bölüm 15, tahsis oranı 2'},
+  {'id': 'f_rm_ic', 'tur': 'posthoc', 'p': dict(f=.2572, k=3, m=3, rho=.3, eps=1, mod='gpower', N=90, alfa=.05), 'kritik': 3.048, 'df': 2, 'guc': .997, 'tol': 5e-4, 'kaynak': 'Faul ve ark. (2007), grup içi (3 basamak)'},
+  {'id': 'f_rm_etk', 'tur': 'posthoc', 'p': dict(f=.1532, k=3, m=3, rho=.3, eps=1, mod='gpower', N=90, alfa=.05), 'guc': .653, 'tol': 5e-4, 'kaynak': 'Faul ve ark. (2007), etkileşim'},
+  {'id': 'f_rm_ara', 'tur': 'posthoc', 'p': dict(f=.172, k=3, m=3, rho=.3, mod='gpower', N=90, alfa=.05), 'guc': .488, 'tol': 1e-3, 'kaynak': 'Faul ve ark. (2007), gruplar arası'},
+  {'id': 'f_rm_ara', 'tur': 'posthoc', 'p': dict(f=.25, k=2, m=10, rho=.5, mod='gpower', N=20, alfa=.05), 'guc': .30, 'tol': 5e-3, 'kaynak': 'Faul ve ark. (2007), k = 2, m = 10'},
+  {'id': 'f_rm_ic', 'tur': 'posthoc', 'p': dict(f=.25, k=2, m=10, rho=.5, eps=1, mod='gpower', N=20, alfa=.05), 'ncp': 25, 'df': 9, 'guc': .95, 'tol': 5e-3, 'kaynak': 'Faul ve ark. (2007), k = 2, m = 10'},
+  {'id': 'f_rm_ic', 'tur': 'apriori', 'p': dict(f=(.05/.95)**.5, k=1, m=3, rho=.5, eps=1, mod='gpower', alfa=.05, hedef=.8), 'N': 33, 'kaynak': 'PAMLj karşılaştırması: kısmi η² = .05, G*Power varsayılanı'},
+  {'id': 'f_rm_ic', 'tur': 'apriori', 'p': dict(f=(.05/.95)**.5, k=1, m=3, rho=.5, eps=1, mod='cohen', alfa=.05, hedef=.8), 'N': 185, 'kaynak': 'PAMLj karşılaştırması: "as in Cohen 1988"'},
+  {'id': 'f_rm_ic', 'tur': 'apriori', 'p': dict(f=.2525, k=1, m=3, rho=.5, eps=1, mod='spss', alfa=.05, hedef=.8), 'N': 78, 'kaynak': 'PAMLj karşılaştırması: "as in SPSS" (f = .2525)'},
+  {'id': 'f_rmm_ic', 'tur': 'posthoc', 'p': dict(f2V=.1791/(1-.1791), k=3, m=3, N=90, alfa=.05), 'guc': .980, 'tol': 5e-4, 'kaynak': 'Faul ve ark. (2007), Pillai V = .1791'},
+  {'id': 'f_hot1', 'tur': 'posthoc', 'p': dict(D=.380, p=2, N=100, alfa=.05), 'guc': .9282, 'tol': 5e-4, 'kaynak': 'Faul ve ark. (2007), Hotelling T² (Δ 3 basamak)'},
+  {'id': 't_bagimsiz', 'tur': 'apriori', 'p': dict(d=.5, alfa=.05, hedef=.95, kuyruk=1, oran=1), 'n1': 88, 'n2': 88, 'kaynak': 'Faul ve ark. (2007), tek yönlü'}
 ]
 # a priori / duyarlılık / ölçüt / uzlaşma referansı: scipy ile bağımsız çözüm
 def apriori(id, p, iki):
@@ -74,12 +135,12 @@ def apriori(id, p, iki):
         while guc(id, dict(p, n1=n1, n2=n2)) < p['hedef']: n1 += 1; n2 = math.ceil(p['oran']*n1 - 1e-9)
         return {'n1': n1, 'n2': n2}
     N = 3
-    while guc(id, dict(p, N=N)) < p['hedef']: N += 1
+    while not (guc(id, dict(p, N=N)) >= p['hedef']): N += 1   # nan (sd ≤ 0) = yetersiz
     return {'N': N}
 COZ = []
-for id, p, iki in [('t_bagimsiz', dict(d=.35, alfa=.05, hedef=.9, kuyruk=2, oran=1.5), 1), ('t_bag', dict(dz=.3, alfa=.01, hedef=.8, kuyruk=1), 0), ('w_mwu', dict(d=.6, ana='laplace', alfa=.05, hedef=.8, kuyruk=2, oran=2), 1), ('k_uyum', dict(w=.2, sd=3, alfa=.05, hedef=.8), 0), ('z_r2', dict(q=.25, alfa=.05, hedef=.9, kuyruk=2, oran=1), 1), ('k_var', dict(oranv=.6, alfa=.05, hedef=.9, kuyruk=1), 0)]:
+for id, p, iki in [('t_bagimsiz', dict(d=.35, alfa=.05, hedef=.9, kuyruk=2, oran=1.5), 1), ('t_bag', dict(dz=.3, alfa=.01, hedef=.8, kuyruk=1), 0), ('w_mwu', dict(d=.6, ana='laplace', alfa=.05, hedef=.8, kuyruk=2, oran=2), 1), ('k_uyum', dict(w=.2, sd=3, alfa=.05, hedef=.8), 0), ('z_r2', dict(q=.25, alfa=.05, hedef=.9, kuyruk=2, oran=1), 1), ('k_var', dict(oranv=.6, alfa=.05, hedef=.9, kuyruk=1), 0), ('f_rm_etk', dict(f=.2, k=3, m=4, rho=.5, eps=.8, mod='gpower', alfa=.05, hedef=.9), 0), ('f_manova', dict(f2V=.05, k=3, p=4, alfa=.05, hedef=.8), 0), ('f_hot2', dict(D=.6, p=3, alfa=.05, hedef=.9, oran=1.5), 1)]:
     COZ.append({'id': id, 'tur': 'apriori', 'p': p, **apriori(id, p, iki)})
-for id, p, ek, ar in [('t_bagimsiz', dict(alfa=.05, hedef=.8, kuyruk=2, n1=40, n2=60), 'd', (1e-6, 5)), ('t_nb', dict(alfa=.05, hedef=.9, kuyruk=1, N=80), 'r', (1e-6, .9999)), ('k_uyum', dict(alfa=.05, hedef=.95, N=150, sd=4), 'w', (1e-6, 5)), ('z_rbag', dict(alfa=.05, hedef=.8, kuyruk=2, N=300, rab=.2, rbc=.4), 'rac', (.2+1e-9, .95))]:
+for id, p, ek, ar in [('t_bagimsiz', dict(alfa=.05, hedef=.8, kuyruk=2, n1=40, n2=60), 'd', (1e-6, 5)), ('t_nb', dict(alfa=.05, hedef=.9, kuyruk=1, N=80), 'r', (1e-6, .9999)), ('k_uyum', dict(alfa=.05, hedef=.95, N=150, sd=4), 'w', (1e-6, 5)), ('z_rbag', dict(alfa=.05, hedef=.8, kuyruk=2, N=300, rab=.2, rbc=.4), 'rac', (.2+1e-9, .95)), ('f_rm_ic', dict(alfa=.05, hedef=.8, N=40, k=1, m=4, rho=.5, eps=1, mod='spss'), 'f', (1e-6, 3)), ('f_r2artis', dict(alfa=.05, hedef=.8, N=120, q=2, p=5), 'f2', (1e-8, 5))]:
     COZ.append({'id': id, 'tur': 'duyarlilik', 'p': p, 'etki': brentq(lambda e: guc(id, dict(p, **{ek: e})) - p['hedef'], *ar, xtol=1e-14)})
 for id, p in [('t_ort1', dict(d=.4, hedef=.8, kuyruk=2, N=40)), ('k_genel', dict(ncp=8, df=2, hedef=.7))]:
     COZ.append({'id': id, 'tur': 'olcut', 'p': p, 'alfa': brentq(lambda a: guc(id, dict(p, alfa=a)) - p['hedef'], 1e-12, 1-1e-9, xtol=1e-15)})
