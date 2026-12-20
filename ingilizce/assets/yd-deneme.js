@@ -167,6 +167,7 @@
       if (!a) { bitiyor = false; kok.innerHTML = '<div class="yd-yuk kagit"><b>Cevap anahtarı alınamadı.</b> Cevapların bu cihazda duruyor; bağlantını kontrol edip yeniden teslim et. <a class="btn" href="#deneme/' + id + '/sinav/' + n + '">Sınava dön</a></div>'; return; }
       var p = YD.puanla(sorular, a, tas.cevap), s = YD.durum(), kk = kayit(s, id);
       kk.gecmis.push({ t: Date.now(), d: p.dogru, y: p.yanlis, b: p.bos, puan: p.puan, tip: p.tip, cevap: tas.cevap, sn: Math.round((Math.min(Date.now(), tas.bitis) - tas.bas) / 1000) });
+      if (YD.tekrar) YD.tekrar.denemeAktar(s, id, p.soru, kk.gecmis[kk.gecmis.length - 1].t);   /* 21.12.2026: yanlışlar laboratuvardaki tekrar kutusuna */
       kk.gecmis = kk.gecmis.slice(-12); delete kk.taslak;
       YD.gunlukEkle(s, cevapSay(tas.cevap)); YD.durumYaz(s);
       YD.git('deneme/' + id + '/sonuc');

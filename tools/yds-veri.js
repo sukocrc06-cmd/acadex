@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const KOK = path.join(__dirname, '..');
 const CIKTI = path.join(KOK, 'supabase', 'migrations', '20261217b_yds_icerik_veri.sql');
+const LAB_CIKTI = path.join(KOK, 'supabase', 'migrations', '20261221_yds_lab.sql');
 const HARF = ['A', 'B', 'C', 'D', 'E'];
 const ROMA = ['I', 'II', 'III', 'IV', 'V'];
 
@@ -38,6 +39,8 @@ function ayir(liste, onek) {
     const no = i + 1, anah = onek ? onek + '-' + no : no;
     const q = { no: no, tip: s.tip, govde: s.govde, secenekler: s.secenekler };
     if (s.parca) q.parca = s.parca;
+    if (s.z) q.z = s.z;
+    if (s.konu) q.konu = s.konu;
     sorular.push(q); cevap[anah] = s.cevap; aciklama[anah] = s.aciklama;
   });
   return { sorular: sorular, cevap: cevap, aciklama: aciklama };
@@ -112,8 +115,27 @@ function denetle(liste) {
     const say = {}; d.sorular.forEach(function (s) { if (s.parca) say[s.parca] = (say[s.parca] || 0) + 1; });
     Object.keys(d.parcalar).forEach(function (k) { const b = k[0] === 'c' ? 5 : 4; if (say[k] !== b) hata.push(d.id + ': parça ' + k + ' soru sayısı ' + say[k]); });
   });
+  const KONU = ['zaman', 'edilgen', 'kosul', 'baglac', 'iliskili', 'isim', 'modal', 'fiilimsi', 'edat', 'karsilastirma', 'devrik', 'uyum'];
+  const labGovde = new Map();
   K.lab.lab.forEach(function (l) {
     sorulari(l.id, l.sorular, l.parcalar, false);
+    /* 21.12.2026 genişletme kuralları: zorluk, konu (dil bilgisi + tamamlama), parça başına soru, harf dengesi, yinelenme */
+    l.sorular.forEach(function (s, i) {
+      const yer = l.id + ' #' + (i + 1);
+      if (s.z && ZORLUK.indexOf(s.z) < 0) hata.push(yer + ': zorluk ' + s.z);
+      if ((l.tip === 'dilbilgisi' || l.tip === 'tamamlama') && KONU.indexOf(s.konu) < 0) hata.push(yer + ': konu yok/geçersiz ' + s.konu);
+      if (s.konu && l.tip !== 'dilbilgisi' && l.tip !== 'tamamlama') hata.push(yer + ': konu yalnız dil bilgisi/tamamlama');
+      if (s.parti && !s.z) hata.push(yer + ': partide zorluk zorunlu');
+      if (s.tip !== 'cloze' && s.tip !== 'okuma') { const g = s.govde.trim().toLowerCase(); if (govdeler.has(g)) hata.push(yer + ': gövde denemedeki ' + govdeler.get(g) + ' ile aynı'); if (labGovde.has(g)) hata.push(yer + ': gövde ' + labGovde.get(g) + ' ile aynı'); labGovde.set(g, yer); }
+    });
+    Object.keys(l.parcalar || {}).forEach(function (k) {
+      const p = l.parcalar[k], n = l.sorular.filter(function (s) { return s.parca === k; }).length, b = p.baslik.trim().toLowerCase();
+      if (basliklar.has(b)) hata.push(l.id + ': parça başlığı denemede de var: ' + b);
+      if (l.tip === 'cloze' && n !== 5) hata.push(l.id + ': cloze parçası ' + k + ' 5 soru değil (' + n + ')');
+      if (l.tip === 'okuma' && n !== 4) hata.push(l.id + ': okuma parçası ' + k + ' 4 soru değil (' + n + ')');
+      if (l.tip === 'okuma' && p.metin.split(/\s+/).length < 120) hata.push(l.id + ': okuma ' + k + ' kısa');
+    });
+    if (l.sorular.length >= 20) { const hs = {}; l.sorular.forEach(function (s) { hs[s.cevap] = (hs[s.cevap] || 0) + 1; }); HARF.forEach(function (h) { const o = (hs[h] || 0) / l.sorular.length; if (o < 0.12 || o > 0.28) hata.push(l.id + ': cevap ' + h + ' dengesiz (' + (hs[h] || 0) + '/' + l.sorular.length + ')'); }); }
     l.sorular.forEach(function (s, i) { const t = l.tip === 'ceviri' ? s.tip.slice(0, 6) : s.tip; if (t !== l.tip) hata.push(l.id + ' #' + (i + 1) + ': tip ' + s.tip); });
     if (l.sorular.length < 4) hata.push(l.id + ': en az 4 soru');
   });
@@ -164,7 +186,7 @@ function grupla(liste) {
   return { ana: ana, gruplar: gr };
 }
 
-module.exports = { satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
+module.exports = { LAB_CIKTI: LAB_CIKTI, satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
 
 if (require.main === module) {
   const L = satirlar(), h = denetle(L);
@@ -173,6 +195,10 @@ if (require.main === module) {
   if (process.argv.indexOf('--denetle') >= 0) { console.log('tamam: ' + L.length + ' satır, ' + say + ' soru'); process.exit(0); }
   const G = grupla(L);
   fs.writeFileSync(CIKTI, sql(G.ana));
+  /* 21.12.2026: laboratuvar satırları ayrıca tek dosyada (her yeni partide yeniden üretilir; yalnız bunu çalıştırmak yeter) */
+  const LABS = L.filter(function (r) { return r.bolum === 'lab'; }), labSay = LABS.reduce(function (t, r) { return t + r.veri.sorular.length; }, 0);
+  fs.writeFileSync(LAB_CIKTI, sql(LABS, '-- YDS laboratuvarları: ' + LABS.length + ' tip, ' + labSay + ' soru (genişletme partileri dahil). Her partide yeniden üretilir; yeniden çalıştırmak güvenli.\n'));
+  console.log('yazıldı: ' + path.relative(KOK, LAB_CIKTI) + ' (' + labSay + ' lab sorusu)');
   console.log('yazıldı: ' + path.relative(KOK, CIKTI) + ' (' + G.ana.length + ' satır)');
   Object.keys(G.gruplar).sort().forEach(function (ad) {
     const r = G.gruplar[ad];

@@ -230,4 +230,51 @@ test('erişilebilirlik ve hareket: optik form grubu, sayaç rolü, tanıtım diy
   assert.doesNotMatch(c, /(^|[^-\w])\.(on|ust|sec|dol)\b(?![-\w])\s*[{,]/m, 'çakışan çıplak sınıf yok');
 });
 
+/* --- 21.12.2026: laboratuvar genişletmesi (partiler, setler, konu, karışık pratik, tekrar kutusu) --- */
+const LABS = SATIR.filter((r) => r.bolum === 'lab');
+test('lab partileri: eski sorular yerinde (ilerleme numaraya bağlı), her parti zorluk taşır, dil bilgisi/tamamlama konulu, parça başına 5/4 soru, harf dengesi, SQL güncel', () => {
+  const eski = { 'lab-kelime': 8, 'lab-dilbilgisi': 8, 'lab-cloze': 5, 'lab-tamamlama': 6, 'lab-ceviri': 6, 'lab-okuma': 4, 'lab-diyalog': 5, 'lab-anlam': 5, 'lab-paragraf': 5, 'lab-bozan': 5 };
+  const kaynak = require(path.join(ROOT, 'supabase/yds/icerik-lab.js')).lab;
+  assert.equal(kaynak.find((l) => l.id === 'lab-kelime').sorular[0].govde, 'The new law is intended to ---- discrimination against workers with disabilities.');
+  for (const l of kaynak) { assert.ok(l.sorular.length > eski[l.id], l.id + ' büyümedi'); l.sorular.slice(eski[l.id]).forEach((q, i) => { assert.ok(['orta', 'sinav', 'zor'].includes(q.z), l.id + ' #' + (eski[l.id] + i + 1)); assert.ok(q.parti >= 1); }); }
+  for (const r of LABS) { if (['dilbilgisi', 'tamamlama'].includes(r.veri.tip)) assert.ok(r.veri.sorular.every((q) => q.konu), r.id + ' konusuz soru'); assert.ok(!/"cevap"|"aciklama"/.test(JSON.stringify(r.veri))); }
+  assert.equal(V.denetle(SATIR).length, 0, V.denetle(SATIR).join('\n'));
+  const sql = read('supabase/migrations/20261221_yds_lab.sql'); assert.equal(sql, V.sql(LABS, sql.split('\n')[0] + '\n'), '20261221_yds_lab.sql eski: node tools/yds-veri.js');
+  assert.equal((sql.match(/^insert into public\.yds_icerik/gm) || []).length, 10); assert.match(sql, /on conflict \(id\) do update/);
+});
+test('setler: en çok 10 soru, aynı parçanın soruları bölünmez, zorluk çoğunluktan; konu listesi; setBul', () => {
+  const YD = yukle(); yerlestir(YD);
+  for (const r of LABS) { const S = YD.lab.setler(r.veri); assert.equal(S.reduce((t, x) => t + x.nolar.length, 0), r.veri.sorular.length);
+    S.forEach((x) => { assert.ok(x.nolar.length <= 10 && x.nolar.length > 0); assert.ok(['orta', 'sinav', 'zor'].includes(x.z)); });
+    const parcaSet = {}; S.forEach((x) => x.nolar.forEach((n) => { const p = r.veri.sorular[n - 1].parca; if (p) { if (parcaSet[p] !== undefined) assert.equal(parcaSet[p], x.i, r.id + ' parça bölündü ' + p); parcaSet[p] = x.i; } })); }
+  const v = { sorular: [{ parca: 'a' }, { parca: 'a' }, { parca: 'a' }, { parca: 'a' }, { parca: 'b', z: 'zor' }, { parca: 'b', z: 'zor' }, { parca: 'b', z: 'zor' }, { parca: 'b', z: 'zor' }, { parca: 'c' }, { parca: 'c' }, { parca: 'c' }, { parca: 'c' }] };
+  const S = YD.lab.setler(v); assert.deepEqual(JSON.parse(JSON.stringify(S.map((x) => x.nolar.length))), [8, 4]); assert.equal(YD.lab.setBul(v, 9).set.i, 2); assert.equal(YD.lab.setBul(v, 1).sonraki.i, 2);
+  const K = YD.lab.konular(LABS.find((r) => r.id === 'lab-dilbilgisi').veri); assert.ok(K.zaman.length >= 2 && K.devrik.length >= 1); Object.keys(K).forEach((k) => assert.ok(YD.lab.KONU[k], k));
+});
+test('tekrar kutusu: yanlış → ertesi gün; doğru → 3 gün, 7 gün, sonra öğrenildi; yanlış başa döndürür; deneme yanlışları (boşlar değil) bir kez aktarılır', () => {
+  const YD = yukle(), st = YD.durum(), G = 864e5, t0 = new Date(2026, 11, 21, 15, 0).getTime(), gb = new Date(2026, 11, 21).getTime();
+  YD.tekrar.ekle(st, 'lab-kelime#3', 'kelime', t0); assert.equal(st.tekrar.kutu['lab-kelime#3'].v, gb + G); assert.equal(YD.tekrar.vadeli(st, t0).length, 0);
+  assert.equal(YD.tekrar.vadeli(st, gb + G).join(), 'lab-kelime#3');
+  YD.tekrar.sonuc(st, 'lab-kelime#3', true, gb + G); assert.equal(st.tekrar.kutu['lab-kelime#3'].v, gb + G + 3 * G);
+  YD.tekrar.sonuc(st, 'lab-kelime#3', false, gb + 4 * G); assert.equal(st.tekrar.kutu['lab-kelime#3'].k, 0); assert.equal(st.tekrar.kutu['lab-kelime#3'].v, gb + 5 * G);
+  ['a', 'b', 'c'].forEach(() => YD.tekrar.sonuc(st, 'lab-kelime#3', true, gb + 9 * G)); assert.equal(st.tekrar.kutu['lab-kelime#3'], undefined); assert.equal(st.tekrar.ogrenildi, 1);
+  const n = YD.tekrar.denemeAktar(st, 'deneme-4', { 1: { r: 'd', tip: 'kelime' }, 2: { r: 'y', tip: 'kelime' }, 44: { r: 'b', tip: 'okuma' }, 45: { r: 'y', tip: 'okuma' } }, 100, t0);
+  assert.equal(n, 2); assert.ok(st.tekrar.kutu['deneme-4#2'] && st.tekrar.kutu['deneme-4#45'] && !st.tekrar.kutu['deneme-4#44']); assert.equal(st.tekrar.kutu['deneme-4#45'].t, 'okuma');
+  assert.equal(YD.tekrar.denemeAktar(st, 'deneme-4', { 3: { r: 'y', tip: 'kelime' } }, 100, t0), 0, 'aynı teslim ikinci kez aktarılmaz');
+  assert.match(read('ingilizce/assets/yd-deneme.js'), /YD\.tekrar\.denemeAktar\(s, id, p\.soru/);
+  Object.values(st.tekrar.kutu).forEach((x) => { x.v = 0; }); const pl = YD.gunPlan(st, 0); assert.equal(pl[0].git, 'lab/tekrar'); assert.match(pl[0].ad, /^2 soru tekrar/); assert.equal(pl[1].git.indexOf('lab/'), 0);
+});
+test('karışık pratik: 20 soru, ÖSYM ağırlığında (okuma 3, dil bilgisi 3 …), önce çözülmemiş sorular; lobi bağlantıları ve rotalar', () => {
+  const YD = yukle(); yerlestir(YD); const st = YD.durum();
+  st.lab['lab-kelime'] = { cozum: {}, gecmis: [] }; for (let i = 1; i <= 18; i++) st.lab['lab-kelime'].cozum[i] = { s: 'A', ok: true, tip: 'kelime' };
+  let x = 1; const k = YD.lab.karisikKur(st, () => ((x = (x * 9301 + 49297) % 233280) / 233280));
+  assert.equal(k.liste.length, 20); const say = {}; k.liste.forEach((q) => { say[q.id] = (say[q.id] || 0) + 1; });
+  Object.keys(YD.lab.KARISIK).forEach((t) => assert.equal(say['lab-' + t], YD.lab.KARISIK[t], t));
+  assert.equal(k.liste.filter((q) => q.id === 'lab-kelime').map((q) => q.n).sort((a, b) => a - b).join(), '19,20', 'önce çözülmemiş');
+  const kok = { innerHTML: '', setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] };
+  YD.sayfa.lab(kok, []); assert.match(kok.innerHTML, /href="#lab\/karisik"/); assert.match(kok.innerHTML, /href="#lab\/tekrar"/); assert.match(kok.innerHTML, /set<\/span>/);
+  YD.sayfa.lab(kok, ['dilbilgisi']); assert.match(kok.innerHTML, /class="kagit yl-set/); assert.match(kok.innerHTML, /href="#lab\/dilbilgisi\/\d+\/zaman"/);
+  YD.sayfa.lab(kok, ['karisik']); assert.match(kok.innerHTML, /#lab\/karisik\/yeni/); YD.sayfa.lab(kok, ['tekrar']); assert.match(kok.innerHTML, /Tekrar kutusu/);
+});
+
 summary();

@@ -82,4 +82,9 @@ var LAB = [
   ] }
 ];
 
+/* 21.12.2026: eski soruların konu etiketleri (dil bilgisi, cümle tamamlama) + genişletme partileri (lab/parti-NN.js) */
+var KONU_ESKI = { dilbilgisi: ['zaman', 'fiilimsi', 'karsilastirma', 'baglac', 'kosul', 'edilgen', 'uyum', 'isim'], tamamlama: ['kosul', 'baglac', 'baglac', 'devrik', 'baglac', 'karsilastirma'] };
+LAB.forEach(function (l) { var k = KONU_ESKI[l.tip]; if (k) l.sorular.forEach(function (q, i) { q.konu = k[i]; }); });
+require('./lab/_ekle.js')(LAB);
+
 module.exports = { lab: LAB };

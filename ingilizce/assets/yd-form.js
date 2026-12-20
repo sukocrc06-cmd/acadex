@@ -79,6 +79,8 @@
       return oa - ob || YD.tipSay(b) - YD.tipSay(a);
     })[0];
     p.push({ id: 'lab', git: 'lab/' + zayif, ad: YD.TIP[zayif].ad + ' laboratuvarı', alt: is[zayif].n ? 'isabetin %' + Math.round(is[zayif].oran * 100) + ': en zayıf tipin' : 'henüz denemedin', renk: YD.TIP[zayif].renk, ikon: YD.TIP[zayif].ikon });
+    var soruTekrar = YD.tekrar ? YD.tekrar.vadeli(st).length : 0;   /* 21.12.2026: laboratuvar/deneme yanlışları (tekrar kutusu) önce */
+    if (soruTekrar > 0) p.unshift({ id: 'tekrar', git: 'lab/tekrar', ad: soruTekrar + ' soru tekrar kutusunda', alt: 'yanlış yaptığın sorular: 1 · 3 · 7 gün', renk: '#C93B2B', ikon: '↻' });
     if (tekrarSay > 0) p.push({ id: 'kelime', git: 'kelime/tekrar', ad: tekrarSay + ' kelime tekrarda', alt: 'aralıklı tekrar: unutmadan önce', renk: '#E3A80F', ikon: '🃏' });
     else p.push({ id: 'kelime', git: 'kelime', ad: 'Yeni deste aç', alt: '10 akademik kelime + kalıpları', renk: '#E3A80F', ikon: '🃏' });
     var sonDeneme = 0; Object.keys(st.deneme || {}).forEach(function (id) { (st.deneme[id].gecmis || []).forEach(function (g) { if (g.t > sonDeneme) sonDeneme = g.t; }); });
