@@ -393,7 +393,7 @@ t('J3 özet veri: kovaryans matrisinden kestirim = ham veriyle kestirim (HS, Wis
   assert.match(a, /oz && \(S\.ir\.ayar\.grup \|\| S\.ir\.ayar\.eksik === 'fiml' \|\| \['mlm', 'adf', 'dwls'\]\.includes/); assert.match(a, /oz && !oz\.ort && \(S\.ir\.ayar\.ortalama/); assert.match(a, /if \(!SEMM\.ic\.chol\(S2\)\) return 'Matris pozitif tanımlı değil/);
 });
 t('J4 yapay zekâ: SEM kartı uygulama:\'sem\' ile gider; istem SEM\'e göre; sayı bekçisi ve kota aynı yol', () => {
-  const fn = read('supabase/functions/analiz-acikla/index.ts'); assert.match(fn, /const sem = b\.uygulama === 'sem'/); assert.match(fn, /SISTEM\(dil, sem\)/); assert.match(fn, /değişiklik indekslerini kuram olmadan/);
+  const fn = read('supabase/functions/analiz-acikla/index.ts'); assert.match(fn, /const sem = b\.uygulama === 'sem'/); assert.match(fn, /SISTEM\(dil, sem(, pls)?\)/); assert.match(fn, /değişiklik indekslerini kuram olmadan/);
   const a = read(K + 'sem-app.js'); assert.match(a, /AI\.metin\[id\] = \{ imza: s\.imza/); assert.match(a, /m\.imza === ref\.imza/);
 });
 t('J5 bulut göçü: RLS açık, yazma yalnız sem_proje_yaz (insert/update politikası yok), anon yetkisiz, iyimser kilit, son 20 sürüm, 100 proje', () => {
@@ -591,6 +591,17 @@ t('P3 PROCESS kartı iki dilde: İngilizcede Türkçe kalmaz; APA paragrafı yal
   const a = read(K + 'sem-app.js'), b = read(K + 'birlestir.js'); assert.match(a, /\['PROCESS modelleri \(Hayes\)…', processDiyalog\]/); assert.match(a, /new Blob\(\[SEMM_KAYNAK, '\\n', PRC_KAYNAK, '\\n', PRC_ISCI\]/); assert.match(b, /const PRC_KAYNAK = /);
   assert.match(a, /P\.push\(\.\.\.prcParca\(\)\)/); assert.match(a, /\[\.\.\.\(S\.process \? \[S\.process\.kart\] : \[\]\), \.\.\.\(s \? s\.kartlar : \[\]\)\]/); assert.match(a, /function processAktar\(\)[^\n]*sozUygula\(soz\)/); assert.match(a, /function veriYukle\(v, ad\) \{ S\.process = null;/);
   assert.match(a, /isMiss\(vars\[j\], x\) \? null : x/, 'kullanıcı tanımlı eksik değer kodları PROCESS\'te de eksik');
+});
+t('T1 Türkiye araçları SEM\'de: Veri menüsü (anket, KVKK, evren, Harman), modelden bağımsız iki dilli kartlar (S.ek), Türkçe rehber; Word: ondalık virgül yalnız sayılarda, sözdizimi ve DOI değişmez, YÖK numarası', () => {
+  const app = read(K + 'sem-app.js'); assert.ok(B.SIRA.includes('../../ortak/tr-araclar.js'));
+  ["TRA.anketDiyalog(traApi)", "TRA.kvkkDiyalog(traApi, 'Acadex SEM')", "TRA.evrenDiyalog(traApi)", "TRA.harmanDiyalog(traApi", "TRA.wordAyarDiyalog(traApi)", "TRA.rehber('sem', k.id)", "...TRA.wordAyar() })", "ham: true }"].forEach((k) => assert.ok(app.includes(k), k));
+  assert.match(app, /const tumKart = \(\) => \[\.\.\.\(S\.ek \|\| \[\]\)/); assert.match(app, /data-dil="tr">\$\{tr\}<\/div><div data-dil="en" hidden>/);
+  const c = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Uint8Array, Uint32Array, TextEncoder, Date }; vm.createContext(c);
+  vm.runInContext(read(K + 'sem-rapor.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c);
+  c.P = [{ tur: 'paragraf', metin: 'β = .512 (https://doi.org/10.1037/a0012345)' }, { tur: 'tablo', baslik: 'Yol', bas: ['', 'β'], satirlar: [['F1.x', '0.512']], not: 'p < .001' }, { tur: 'not', metin: 'f1 =~ 0.5*x1', ham: true }];
+  const doc = (m) => { const z = vm.runInContext(`RAPOR.docx(P, ${JSON.stringify(m)})`, c), b = Buffer.from(z), i = b.indexOf('<w:document'); return b.slice(i, b.indexOf('</w:document>', i)).toString('utf8'); };
+  const v = doc({ ondalik: ',', bolum: '4' }); assert.match(v, /β = ,512/); assert.match(v, /10\.1037\/a0012345/); assert.match(v, />0,512</); assert.match(v, />F1\.x</); assert.match(v, /p &lt; ,001/); assert.match(v, /f1 =~ 0\.5\*x1/); assert.match(v, /Tablo 4\.1/);
+  const n = doc({}); assert.match(n, />0\.512</); assert.match(n, /Tablo 1</);
 });
 console.log(`\n${gec} geçti, ${kal} kaldı`);
 process.exit(kal ? 1 : 0);

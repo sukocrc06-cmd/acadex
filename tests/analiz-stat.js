@@ -41,7 +41,7 @@ t('A2 yükleme sırası: istatistik çekirdeği önce, app.js en son; klasördek
   assert.ok(S.indexOf('stats3.js') < S.indexOf('stats4.js') && S.indexOf('stats4.js') < S.indexOf('stats6a.js') && S.indexOf('stats6a.js') < S.indexOf('stats6b.js'));
   assert.ok(S.indexOf('analyses.js') < S.indexOf('analyses6.js') && S.indexOf('data5.js') < S.indexOf('analyses6.js'));
   const js = fs.readdirSync(path.join(kok, K)).filter((f) => f.endsWith('.js') && f !== 'birlestir.js').sort();
-  assert.deepEqual([...S].sort(), js);
+  assert.deepEqual(S.filter((f) => !f.startsWith('..')).sort(), js); assert.ok(S.indexOf('../../ortak/tr-araclar.js') < S.indexOf('ek12.js'));
 });
 t('A3 vercel.json: /analiz ve /analiz/stat sonuna / eklenir, /analiz/* önbelleksiz', () => {
   const v = JSON.parse(read('vercel.json'));
@@ -268,6 +268,38 @@ else {
     assert.equal(r.kesilen, 1); assert.match(r.text, /1\.240/); assert.match(r.text, /%62,5/); assert.doesNotMatch(r.text, /77,7/);
   });
 }
+
+/* --- T: Türkiye araçları (20.12.2026; analiz/ortak/tr-araclar.js, Stat + SEM + PLS ortak) --- */
+const TRA = require(path.join(kok, 'analiz/ortak/tr-araclar.js'));
+t('T1 KVKK: T.C. kimlik no denetim haneleriyle (yanlış hane reddedilir), telefon/e-posta/ad sütunları bulunur; sil/maskele/takma kod; beyan metni', () => {
+  assert.ok(TRA.tcGecerli('10000000146')); assert.ok(!TRA.tcGecerli('10000000147')); assert.ok(!TRA.tcGecerli('01234567890')); assert.ok(!TRA.tcGecerli('1000000014'));
+  const ds = { vars: [{ name: 'Adınız Soyadınız' }, { name: 'kimlik' }, { name: 'tel' }, { name: 'mail' }, { name: 'puan', type: 'numeric' }], cols: [['Ali Veli', 'Ayşe Kaya', 'Can Er'], ['10000000146', '10000000146', '10000000146'], ['0532 111 22 33', '05321112234', '+90 532 111 22 35'], ['a@b.com', 'c@d.org', 'e@f.net'], [1, 2, 3]] };
+  assert.deepEqual(TRA.kvkkTara(ds).map((b) => b.tur), ['ad', 'tc', 'telefon', 'eposta']);
+  const r = TRA.kvkkUygula(ds, [{ i: 0, islem: 'kodla' }, { i: 1, islem: 'sil' }, { i: 2, islem: 'maskele' }]); assert.deepEqual(r.vars.map((v) => v.name), ['Adınız Soyadınız', 'tel', 'mail', 'puan']); assert.deepEqual(r.cols[0], ['K0001', 'K0002', 'K0003']); assert.ok(r.cols[1].every((x) => x.includes('•'))); assert.deepEqual(ds.cols[0][0], 'Ali Veli');
+  const b = TRA.kvkkBeyan(r.ozet); assert.match(b, /6698 sayılı/); assert.match(b, /kimlik belirleyici alanlar \(kimlik\)/); assert.match(b, /sunucuya aktarılmamış/);
+});
+t('T2 anket: Google Forms zaman damgası ve kişisel sütun çıkar, ızgara başlığı kısa koda, Türkçe Likert sayıya (değer etiketleriyle); ön ekli sayı; bilinmeyen etiket dönüşmez', () => {
+  const ds = { vars: [{ name: 'Zaman damgası' }, { name: 'E-posta adresi' }, { name: 'İş Doyumu [İşimi severim]' }, { name: 'İş Doyumu [İşim bana anlam katar]' }, { name: 'Sıklık' }, { name: 'Görüş' }], cols: [['1', '2'], ['a@b.com', 'c@d.org'], ['Kesinlikle katılıyorum', 'Katılmıyorum'], ['Kararsızım', 'Katılıyorum'], ['Hiçbir zaman', 'Her zaman'], ['iyi', 'kötü değil']] };
+  const T = TRA.anketTani(ds); assert.deepEqual(T.sutun.map((x) => x.tur), ['zaman', 'kisisel', 'likert', 'likert', 'likert', 'metin']); assert.deepEqual(T.sutun.slice(2, 4).map((x) => x.yeniAd), ['ID1', 'ID2']);
+  const r = TRA.anketDonustur(ds, T); assert.deepEqual(r.vars.map((v) => v.name), ['ID1', 'ID2', 'Sıklık', 'Görüş']); assert.deepEqual(r.cols.slice(0, 3), [[5, 2], [3, 4], [1, 5]]); assert.equal(r.vars[0].valueLabels[5], 'Kesinlikle katılıyorum'); assert.equal(r.vars[0].label, 'İş Doyumu [İşimi severim]'); assert.deepEqual(r.cols[3], ['iyi', 'kötü değil']);
+  assert.deepEqual(TRA.likertCoz(['1 - Hiç', '5 - Tamamen']).harita, { '1 - Hiç': 1, '5 - Tamamen': 5 }); assert.equal(TRA.likertCoz(['Strongly agree', 'Disagree']).harita['Strongly agree'], 5); assert.equal(TRA.likertCoz(['evet', 'belki']), null);
+  let govde = ''; TRA.anketDiyalog({ ds: () => ({ vars: [{ name: 'x', type: 'numeric' }, ...ds.vars], cols: [[1, 2], ...ds.cols] }), dialog: (b, g) => (govde = g), toast: () => {} }); assert.match(govde, /<td>sayı<\/td>/); assert.match(govde, /Likert · Katılım \(5\)/);   /* sayısal sütun diyaloğu düşürüyordu (20.12.2026) */
+});
+t('T3 evren: n = N·z²·p·q / (d²(N−1) + z²·p·q) yayımlanmış tablolarla aynı (Krejcie ve Morgan, 1970; Yazıcıoğlu ve Erdoğan, 2004)', () => {
+  const ref = { 50: 44, 100: 80, 200: 132, 300: 169, 500: 217, 1000: 278, 10000: 370, 100000: 383, 1000000: 384 };
+  for (const [N, n] of Object.entries(ref)) assert.equal(TRA.evrenOrneklem(+N), n, 'N = ' + N); assert.equal(TRA.evrenOrneklem(Infinity), 384); assert.equal(TRA.evrenOrneklem(Infinity, { d: 0.03 }), 1067); assert.equal(TRA.evrenOrneklem(Infinity, { d: 0.1 }), 96);
+  const T = TRA.evrenTablo(); assert.equal(T.length, 15); assert.deepEqual(T.find((r) => r.N === 1000).n, [516, 278, 88]);
+});
+t('T4 Harman = numpy (korelasyon matrisinin ilk özdeğeri / p), tam vaka; ondalık virgül yalnız sayılarda; rehber ve Word ayarı', () => {
+  const sat = read('tests/fixtures/pls-gscam.csv').trim().split('\n'), cols = sat[0].split(',').map((_, j) => sat.slice(1).map((r) => +r.split(',')[j])), h = TRA.harman(cols);
+  assert.ok(Math.abs(h.ilk - 0.3137435797348489) < 1e-10, h.ilk); assert.equal(h.kaiser, 3); assert.ok(!h.sorun); cols[0][0] = null; assert.equal(TRA.harman(cols).N, sat.length - 2);
+  assert.equal(TRA.virgul('β = .512, p < .001; 12.5 ve 0.25'), 'β = ,512, p < ,001; 12,5 ve 0,25'); assert.match(TRA.rehber('pls', 'yol'), /<details class="rehber">/); assert.equal(TRA.rehber('pls', 'yok'), '');
+  assert.deepEqual(TRA.wordAyar(), { ondalik: '.', bolum: '' }); assert.equal(TRA.tabloNo(3), '3');
+});
+t('T5 Stat arayüzü: Veri ▸ KVKK, Dönüştür ▸ anket, Analiz ▸ evren ve Harman, Word biçimi; Word tablosunda ondalık virgül ve bölüm numarası', () => {
+  const app = read(K + 'app.js'), ek = read(K + 'ek12.js'), d5 = read(K + 'data5.js'); ["() => needDS() && dlgKvkk()", "() => needDS() && dlgAnket()", "openAnalysis('evren')", "openAnalysis('harman')", "TRA.wordAyarDiyalog(statTra)"].forEach((k) => assert.ok(app.includes(k), k));
+  assert.match(ek, /AN\.evren = \{/); assert.match(ek, /AN\.harman = \{/); assert.match(ek, /GERI\.kaydet\(\)/); assert.match(d5, /DOC_VRG = TRA\.wordAyar\(\)\.ondalik === ','/); assert.match(d5, /Tablo \$\{TRA\.tabloNo\(tno\)\}/);
+});
 
 console.log(`\n${gec} geçti, ${kal} kaldı${atla ? ', ' + atla + ' bölüm atlandı' : ''}`);
 process.exit(kal ? 1 : 0);

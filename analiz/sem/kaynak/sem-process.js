@@ -1,8 +1,9 @@
 /* ==========================================================================
    Acadex SEM · PROCESS tipi modeller (sem-process.js), Faz 8 · 19.12.2026
    Hayes'in PROCESS makrosunun (Hayes, 2022) karşılığı: gözlenen değişkenlerle, her denklem ayrı EKK (OLS) regresyonu.
-   Modeller: 1 (düzenleyici), 4 (paralel aracılık), 6 (seri aracılık), 7 (birinci aşama düzenlenmiş aracılık),
-             8 (7 + doğrudan etki düzenlenmiş), 14 (ikinci aşama), 15 (14 + doğrudan etki), 58 (iki aşama aynı W).
+   Modeller: 1 (düzenleyici), 2 (iki düzenleyici), 3 (üçlü etkileşim), 4 (paralel aracılık), 5 (doğrudan etki düzenlenmiş aracılık),
+             6 (seri aracılık), 7 (birinci aşama), 8 (7 + doğrudan), 14 (ikinci aşama), 15 (14 + doğrudan), 58 (iki aşama aynı W), 59 (bütün yollar aynı W).
+   (2, 3, 5, 59: 20.12.2026, Acadex PLS kapanış turu; referans tests/fixtures/sem-process.json J–M.)
    - Katsayı S.H.: EKK ya da HC3 (Long ve Ervin, 2000); model F'si seçilen kovaryansla Wald (EKK'da klasik F'ye eşit).
    - Etkileşim testi: R²-değişimi (terimsiz modelle) ve Wald F (EKK'da t²).
    - Koşullu etkiler: W ikili ise iki değeri; değilse 16./50./84. yüzdelik (Hyndman-Fan tip 7) ya da ort. ± SS.
@@ -17,15 +18,19 @@ const PRC = (() => {
   'use strict';
   const MODELLER = {
     1: { tr: 'Düzenleyici (moderatör) etki', en: 'Moderation', M: [0, 0], W: true },
+    2: { tr: 'İki düzenleyici (toplamsal: XW ve XZ)', en: 'Two moderators (additive: XW and XZ)', M: [0, 0], W: true, Z: true },
+    3: { tr: 'Üçlü etkileşim (düzenlenmiş düzenleme: XWZ)', en: 'Three-way interaction (moderated moderation: XWZ)', M: [0, 0], W: true, Z: true },
     4: { tr: 'Paralel aracılık', en: 'Parallel mediation', M: [1, 6], W: false },
+    5: { tr: 'Aracılık + doğrudan etki düzenlenmiş', en: 'Mediation with moderated direct effect', M: [1, 4], W: true },
     6: { tr: 'Seri aracılık', en: 'Serial mediation', M: [2, 4], W: false },
     7: { tr: 'Birinci aşama düzenlenmiş aracılık (X → M)', en: 'First-stage moderated mediation (X → M)', M: [1, 4], W: true },
     8: { tr: 'Birinci aşama + doğrudan etki düzenlenmiş', en: 'First-stage and direct-effect moderated mediation', M: [1, 4], W: true },
     14: { tr: 'İkinci aşama düzenlenmiş aracılık (M → Y)', en: 'Second-stage moderated mediation (M → Y)', M: [1, 4], W: true },
     15: { tr: 'İkinci aşama + doğrudan etki düzenlenmiş', en: 'Second-stage and direct-effect moderated mediation', M: [1, 4], W: true },
-    58: { tr: 'İki aşama aynı düzenleyiciyle düzenlenmiş aracılık', en: 'First- and second-stage moderated mediation (same W)', M: [1, 4], W: true }
+    58: { tr: 'İki aşama aynı düzenleyiciyle düzenlenmiş aracılık', en: 'First- and second-stage moderated mediation (same W)', M: [1, 4], W: true },
+    59: { tr: 'Bütün yollar aynı düzenleyiciyle düzenlenmiş (a, b, c′)', en: 'All paths moderated by the same W (a, b, c′)', M: [1, 4], W: true }
   };
-  const ILK = [7, 8, 58], IKINCI = [14, 15, 58], DOGRUDAN_W = [1, 8, 15];
+  const ILK = [7, 8, 58, 59], IKINCI = [14, 15, 58, 59], DOGRUDAN_W = [1, 5, 8, 15, 59], IKI_W = [2, 3], ARACISIZ = [1, 2, 3];
   /* ---------- sayısal yardımcılar ---------- */
   const uretec = (tohum) => { let a = tohum >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   const ptIki = (t, nu) => SEMM.ptIki(Math.abs(t), nu), pF = (f, d1, d2) => SEMM.pF(f, d1, d2);
@@ -58,8 +63,10 @@ const PRC = (() => {
   function denklemler(t) {
     const m = +t.model, M = t.m || [], W = t.w, cov = t.cov || [], D = [];
     if (m === 1) { D.push({ y: t.y, terim: [t.x, W, [t.x, W]], cov }); return D; }
+    if (m === 2) { D.push({ y: t.y, terim: [t.x, W, t.z, [t.x, W], [t.x, t.z]], cov }); return D; }
+    if (m === 3) { D.push({ y: t.y, terim: [t.x, W, t.z, [t.x, W], [t.x, t.z], [W, t.z], [t.x, W, t.z]], cov }); return D; }
     M.forEach((mi, i) => { const ter = [t.x]; if (m === 6) for (let j = 0; j < i; j++) ter.push(M[j]); if (ILK.includes(m)) ter.push(W, [t.x, W]); D.push({ y: mi, terim: ter, cov }); });
-    const ty = [t.x, ...M]; if ([8, 14, 15, 58].includes(m)) ty.push(W); if ([8, 15].includes(m)) ty.push([t.x, W]); if (IKINCI.includes(m)) M.forEach((mi) => ty.push([mi, W]));
+    const ty = [t.x, ...M]; if ([5, 8, 14, 15, 58, 59].includes(m)) ty.push(W); if ([5, 8, 15, 59].includes(m)) ty.push([t.x, W]); if (IKINCI.includes(m)) M.forEach((mi) => ty.push([mi, W]));
     D.push({ y: t.y, terim: ty, cov }); return D;
   }
   const terimAd = (x) => (Array.isArray(x) ? x.join(' × ') : x);
@@ -67,23 +74,23 @@ const PRC = (() => {
     const md = MODELLER[+t.model]; if (!md) return 'Model seçin.';
     const has = (a) => adlar.includes(a); if (!has(t.x) || !has(t.y)) return 'X ve Y seçilmeli.'; if (t.x === t.y) return 'X ile Y aynı değişken olamaz.';
     const M = t.m || []; if (M.length < md.M[0] || M.length > md.M[1]) return md.M[1] === 0 ? 'Model 1\'de aracı (M) olmaz.' : `Bu modelde ${md.M[0]}–${md.M[1]} aracı (M) seçilmeli.`;
-    if (md.W && !has(t.w)) return 'Düzenleyici (W) seçilmeli.'; const hepsi = [t.x, t.y, ...M, ...(md.W ? [t.w] : []), ...(t.cov || [])];
+    if (md.W && !has(t.w)) return 'Düzenleyici (W) seçilmeli.'; if (md.Z && !has(t.z)) return 'İkinci düzenleyici (Z) seçilmeli.'; const hepsi = [t.x, t.y, ...M, ...(md.W ? [t.w] : []), ...(md.Z ? [t.z] : []), ...(t.cov || [])];
     if (new Set(hepsi).size !== hepsi.length) return 'Bir değişken iki rolde kullanılamaz.'; return null;
   }
 
   /* ---------- tek örneklemde bütün denklemler (bootstrap için hızlı yol) ---------- */
-  function tasarim(D, sut, idx) { return D.map((d) => { const X = [], y = []; for (const i of idx) { const r = [1]; for (const tm of d.terim) r.push(Array.isArray(tm) ? sut[tm[0]][i] * sut[tm[1]][i] : sut[tm][i]); for (const c of d.cov) r.push(sut[c][i]); X.push(r); y.push(sut[d.y][i]); } return { X, y }; }); }
+  function tasarim(D, sut, idx) { return D.map((d) => { const X = [], y = []; for (const i of idx) { const r = [1]; for (const tm of d.terim) r.push(Array.isArray(tm) ? tm.reduce((p, a) => p * sut[a][i], 1) : sut[tm][i]); for (const c of d.cov) r.push(sut[c][i]); X.push(r); y.push(sut[d.y][i]); } return { X, y }; }); }
   const katsayi = (D, d, tm) => 1 + D[d].terim.findIndex((x) => terimAd(x) === terimAd(tm));
 
   /* hedef nicelikler: dolaylı (koşullu) etkiler ve indeksler; bs = denklem katsayı vektörleri */
   function hedefler(t, D, bs, wler) {
     const m = +t.model, M = t.m || [], W = t.w, yD = D.length - 1, out = [], k = (d, tm) => bs[d][katsayi(D, d, tm)];
-    if (m === 4) { let top = 0; M.forEach((mi, i) => { const v = k(i, t.x) * k(yD, mi); top += v; out.push({ tur: 'dolayli', ad: `${t.x} → ${mi} → ${t.y}`, m: mi, v }); }); if (M.length > 1) out.push({ tur: 'dolayli', ad: 'TOPLAM', m: null, v: top }); return out; }
+    if (m === 4 || m === 5) { let top = 0; M.forEach((mi, i) => { const v = k(i, t.x) * k(yD, mi); top += v; out.push({ tur: 'dolayli', ad: `${t.x} → ${mi} → ${t.y}`, m: mi, v }); }); if (M.length > 1) out.push({ tur: 'dolayli', ad: 'TOPLAM', m: null, v: top }); return out; }
     if (m === 6) { let top = 0; const n = M.length; for (let mask = 1; mask < 1 << n; mask++) { const yol = M.filter((_, i) => mask & (1 << i)); let v = k(M.indexOf(yol[0]), t.x); for (let j = 1; j < yol.length; j++) v *= k(M.indexOf(yol[j]), yol[j - 1]); v *= k(yD, yol[yol.length - 1]); top += v; out.push({ tur: 'dolayli', ad: [t.x, ...yol, t.y].join(' → '), m: yol.join(','), v, sira: yol.length * 100 + mask }); } out.sort((a, b) => a.sira - b.sira); out.push({ tur: 'dolayli', ad: 'TOPLAM', m: null, v: top }); return out; }
     M.forEach((mi, i) => {
       const a1 = k(i, t.x), a3 = ILK.includes(m) ? k(i, [t.x, W]) : 0, b1 = k(yD, mi), b3 = IKINCI.includes(m) ? k(yD, [mi, W]) : 0;
       wler.forEach((w, j) => out.push({ tur: 'kosullu', m: mi, w, j, v: (a1 + a3 * w) * (b1 + b3 * w) }));
-      if (m !== 58) out.push({ tur: 'indeks', m: mi, v: ILK.includes(m) ? a3 * b1 : a1 * b3 });
+      if (m !== 58 && m !== 59) out.push({ tur: 'indeks', m: mi, v: ILK.includes(m) ? a3 * b1 : a1 * b3 });
     });
     return out;
   }
@@ -91,13 +98,13 @@ const PRC = (() => {
   /* ---------- ana işlev ---------- */
   function calistir(veri, t, ilerle) {
     const adlar = veri.ad, hata = tanimDenetle(t, adlar); if (hata) throw new Error(hata);
-    const m = +t.model, md = MODELLER[m], M = t.m || [], W = md.W ? t.w : null, cov = t.cov || [], kullan = [t.x, t.y, ...M, ...(W ? [W] : []), ...cov];
+    const m = +t.model, md = MODELLER[m], M = t.m || [], W = md.W ? t.w : null, Zm = md.Z ? t.z : null, cov = t.cov || [], kullan = [t.x, t.y, ...M, ...(W ? [W] : []), ...(Zm ? [Zm] : []), ...cov];
     const ham = {}; kullan.forEach((a) => (ham[a] = veri.cols[adlar.indexOf(a)]));
     const N0 = ham[t.x].length, tam = []; for (let i = 0; i < N0; i++) if (kullan.every((a) => { const v = ham[a][i]; return v !== null && v !== undefined && v !== '' && isFinite(v); })) tam.push(i);
     const n = tam.length; if (n < kullan.length + 3) throw new Error('Tam vaka sayısı çok az.');
     const sut = {}; kullan.forEach((a) => (sut[a] = tam.map((i) => +ham[a][i])));
-    const merkez = {}; if (t.merkez) { const urun = new Set(); denklemler({ ...t, model: m, w: W }).forEach((d) => d.terim.forEach((x) => Array.isArray(x) && x.forEach((v) => urun.add(v)))); urun.forEach((a) => { const mu = ort(sut[a]); merkez[a] = mu; sut[a] = sut[a].map((v) => v - mu); }); }
-    const D = denklemler({ ...t, model: m, w: W }), idx = sut[t.x].map((_, i) => i), guven = t.guven || 0.95, tasA = tasarim(D, sut, idx);
+    const merkez = {}; if (t.merkez) { const urun = new Set(); denklemler({ ...t, model: m, w: W, z: Zm }).forEach((d) => d.terim.forEach((x) => Array.isArray(x) && x.forEach((v) => urun.add(v)))); urun.forEach((a) => { const mu = ort(sut[a]); merkez[a] = mu; sut[a] = sut[a].map((v) => v - mu); }); }
+    const D = denklemler({ ...t, model: m, w: W, z: Zm }), idx = sut[t.x].map((_, i) => i), guven = t.guven || 0.95, tasA = tasarim(D, sut, idx);
     const tc = (df) => qt(1 - (1 - guven) / 2, df);
     const den = D.map((d, j) => { const f = ekk(tasA[j].X, tasA[j].y, true, !!t.hc3); if (!f) throw new Error(`${d.y} denkleminde tasarım matrisi tekil (değişkenler doğrusal bağımlı).`); const ad = ['sabit', ...d.terim.map(terimAd), ...d.cov], t2 = tc(f.df2);
       const sat = ad.map((a, i) => { const tv = f.b[i] / f.se[i]; return { ad: a, b: f.b[i], se: f.se[i], t: tv, p: ptIki(tv, f.df2), ll: f.b[i] - t2 * f.se[i], ul: f.b[i] + t2 * f.se[i] }; });
@@ -108,11 +115,15 @@ const PRC = (() => {
     if (m === 4 || m === 6) { const X = idx.map((i) => [1, sut[t.x][i], ...cov.map((c) => sut[c][i])]), f = ekk(X, sut[t.y], true, !!t.hc3), tv = f.b[1] / f.se[1], t2 = tc(f.df2); sonuc.toplam = { b: f.b[1], se: f.se[1], t: tv, p: ptIki(tv, f.df2), ll: f.b[1] - t2 * f.se[1], ul: f.b[1] + t2 * f.se[1], R2: f.R2, df2: f.df2 }; }
     /* doğrudan etki (koşulsuz) */
     const yS = den[den.length - 1], dx = yS.sat.find((s) => s.ad === t.x);
-    if (!DOGRUDAN_W.includes(m)) sonuc.dogrudan = { ...dx };
+    if (!DOGRUDAN_W.includes(m) && !IKI_W.includes(m)) sonuc.dogrudan = { ...dx };
     /* düzenleyici değerleri */
     let wler = [], wTur = null;
     if (W) { const wv = sut[W], tek = [...new Set(wv)].sort((a, b) => a - b); if (tek.length <= 2) { wler = tek; wTur = 'ikili'; } else if (t.prob === 'ortsd') { const mu = ort(wv), s = ss(wv); wler = [mu - s, mu, mu + s]; wTur = 'ortsd'; } else { wler = [0.16, 0.5, 0.84].map((q) => yuzdelik(wv, q)); wTur = 'yuzdelik'; } }
     sonuc.wler = wler; sonuc.wTur = wTur;
+    /* Model 2 ve 3: X'in koşullu etkisi W × Z değerlerinin bütün birleşimlerinde; θ = b_X + b_XW·w + b_XZ·z (+ b_XWZ·w·z) */
+    if (IKI_W.includes(m)) { const zv = sut[Zm], zt = [...new Set(zv)].sort((a, b) => a - b); let zler, zTur; if (zt.length <= 2) { zler = zt; zTur = 'ikili'; } else if (t.prob === 'ortsd') { const mu = ort(zv), s0 = ss(zv); zler = [mu - s0, mu, mu + s0]; zTur = 'ortsd'; } else { zler = [0.16, 0.5, 0.84].map((q) => yuzdelik(zv, q)); zTur = 'yuzdelik'; }
+      sonuc.zler = zler; sonuc.zTur = zTur; const f = den[0]._f, tm = D[0].terim, ix = (a) => 1 + tm.findIndex((x) => terimAd(x) === terimAd(a)), iX = ix(t.x), iXW = ix([t.x, W]), iXZ = ix([t.x, Zm]), iXWZ = m === 3 ? ix([t.x, W, Zm]) : -1, t2 = tc(f.df2);
+      sonuc.kosullu = []; for (const w of wler) for (const z of zler) { const c = new Array(f.b.length).fill(0); c[iX] = 1; c[iXW] = w; c[iXZ] = z; if (iXWZ > 0) c[iXWZ] = w * z; const e = c.reduce((a, v, i) => a + v * f.b[i], 0); let vv = 0; for (let a = 0; a < c.length; a++) for (let b = 0; b < c.length; b++) vv += c[a] * c[b] * f.V[a][b]; const se = Math.sqrt(vv), tv = e / se; sonuc.kosullu.push({ w, z, etki: e, se, t: tv, p: ptIki(tv, f.df2), ll: e - t2 * se, ul: e + t2 * se }); } }
     /* koşullu doğrudan / odak etki (1, 8, 15) */
     if (DOGRUDAN_W.includes(m)) { const f = den[den.length - 1]._f, ix = 1 + D[D.length - 1].terim.findIndex((x) => x === t.x), iw = 1 + D[D.length - 1].terim.findIndex((x) => Array.isArray(x) && x[0] === t.x), t2 = tc(f.df2);
       const kos = (w) => { const e = f.b[ix] + f.b[iw] * w, se = Math.sqrt(f.V[ix][ix] + w * w * f.V[iw][iw] + 2 * w * f.V[ix][iw]), tv = e / se; return { w, etki: e, se, t: tv, p: ptIki(tv, f.df2), ll: e - t2 * se, ul: e + t2 * se }; };
@@ -126,7 +137,7 @@ const PRC = (() => {
         sonuc.egim = { xs, cizgi: wler.map((w) => ({ w, y: xs.map((x) => b[0] + b[ix] * x + b[1 + D[0].terim.findIndex((q) => q === W)] * w + b[iw] * x * w + cm.reduce((s, c, i) => s + c * b[1 + D[0].terim.length + i], 0)) })) }; }
     }
     /* bootstrap (dolaylı etkiler; Model 1'de yok) */
-    if (m !== 1) {
+    if (!ARACISIZ.includes(m)) {
       const B = Math.max(200, Math.min(50000, Math.round(t.B || 5000))), rnd = uretec((t.tohum >>> 0) || 1), birikim = []; let tamam = 0, kotu = 0; const bi = new Array(n);
       const orj = hedefler(t, D, den.map((d) => d.sat.map((s) => s.b)), wler);
       while (tamam < B) { for (let i = 0; i < n; i++) bi[i] = Math.floor(rnd() * n); const T = tasarim(D, sut, bi), bs = []; let ok = true; for (const x of T) { const f = ekk(x.X, x.y, false); if (!f) { ok = false; break; } bs.push(f.b); } if (!ok) { if (++kotu > B) throw new Error('Bootstrap örneklemleri tekrar tekrar tekil çıktı.'); continue; } birikim.push(hedefler(t, D, bs, wler).map((h) => h.v)); tamam++; if (ilerle && tamam % 500 === 0) ilerle(tamam, B); }
@@ -149,7 +160,7 @@ const PRC = (() => {
   function html(s, dil) {
     const T = L[dil], t = s.tanim, gp = Math.round(s.guven * 100), LL = dil === 'en' ? 'LLCI' : 'AGS', UL = dil === 'en' ? 'ULCI' : 'ÜGS', BLL = dil === 'en' ? 'BootLLCI' : 'BootAGS', BUL = dil === 'en' ? 'BootULCI' : 'BootÜGS', BSE = dil === 'en' ? 'BootSE' : 'BootS.H.';
     const adY = (a) => (a === 'sabit' ? T.sabit : esc(a));
-    let h = tab(T.bilgi, ['', ''], [[T.model, `PROCESS ${s.model} · ${esc(s.ad[dil])}`], ['Y', esc(t.y)], ['X', esc(t.x)], ...(t.m || []).map((mi, i) => [`M${(t.m.length > 1 ? i + 1 : '')}`, esc(mi)]), ...(s.ad.W ? [['W', esc(t.w)]] : []), ...((t.cov || []).length ? [[T.cov, t.cov.map(esc).join(', ')]] : []), [T.n, `${s.n}${s.dusen ? ` (${s.dusen} ${T.dus})` : ''}`], [T.yontem, `${T.ekk}; ${T.se}: ${t.hc3 ? T.hc3 : T.ekk}`], [T.merkez, Object.keys(s.merkez).length ? Object.keys(s.merkez).map(esc).join(', ') : T.yok], ...(s.wler.length ? [[T.prob, T[s.wTur]]] : []), ...(s.boot ? [[T.boot, `${s.boot.B} · ${dil === 'en' ? 'seed' : 'tohum'} ${s.boot.tohum} · ${dil === 'en' ? gp + '%' : '%' + gp}`]] : [])], '', true);
+    let h = tab(T.bilgi, ['', ''], [[T.model, `PROCESS ${s.model} · ${esc(s.ad[dil])}`], ['Y', esc(t.y)], ['X', esc(t.x)], ...(t.m || []).map((mi, i) => [`M${(t.m.length > 1 ? i + 1 : '')}`, esc(mi)]), ...(s.ad.W ? [['W', esc(t.w)]] : []), ...(s.ad.Z ? [['Z', esc(t.z)]] : []), ...((t.cov || []).length ? [[T.cov, t.cov.map(esc).join(', ')]] : []), [T.n, `${s.n}${s.dusen ? ` (${s.dusen} ${T.dus})` : ''}`], [T.yontem, `${T.ekk}; ${T.se}: ${t.hc3 ? T.hc3 : T.ekk}`], [T.merkez, Object.keys(s.merkez).length ? Object.keys(s.merkez).map(esc).join(', ') : T.yok], ...(s.wler.length ? [[T.prob, T[s.wTur]]] : []), ...(s.boot ? [[T.boot, `${s.boot.B} · ${dil === 'en' ? 'seed' : 'tohum'} ${s.boot.tohum} · ${dil === 'en' ? gp + '%' : '%' + gp}`]] : [])], '', true);
     for (const d of s.denklemler) {
       h += tab(`${T.sonuc}: ${esc(d.y)} · ${T.ozet}`, ['R', 'R²', 'MSE', 'F', 'df1', 'df2', 'p'].map((x, i) => (i === 0 ? x : x)), [[f4(d.R), f4(d.R2), f4(d.MSE), f4(d.F), d.df1, d.df2, pY(d.pF)]].map((r) => r));
       h += tab(`${T.sonuc}: ${esc(d.y)} · ${T.kats}`, [T.terim, dil === 'en' ? 'coeff' : 'katsayı', T.se, 't', 'p', LL, UL], d.sat.map((r) => [adY(r.ad), { v: f4(r.b), c: r.ad !== 'sabit' && r.p < 0.05 ? 'sig' : '' }, f4(r.se), f2(r.t), pY(r.p), f4(r.ll), f4(r.ul)]));
@@ -157,7 +168,7 @@ const PRC = (() => {
     }
     if (s.toplam) h += tab(T.toplam.replace('X', esc(t.x)).replace('Y', esc(t.y)), [T.etki, T.se, 't', 'p', LL, UL], [[{ v: f4(s.toplam.b), c: s.toplam.p < 0.05 ? 'sig' : '' }, f4(s.toplam.se), f2(s.toplam.t), pY(s.toplam.p), f4(s.toplam.ll), f4(s.toplam.ul)]].map((r) => ['c', ...r]));
     if (s.dogrudan) h += tab(T.dogrudan.replace('X', esc(t.x)).replace('Y', esc(t.y)), ['', T.etki, T.se, 't', 'p', LL, UL], [["c′", { v: f4(s.dogrudan.b), c: s.dogrudan.p < 0.05 ? 'sig' : '' }, f4(s.dogrudan.se), f2(s.dogrudan.t), pY(s.dogrudan.p), f4(s.dogrudan.ll), f4(s.dogrudan.ul)]]);
-    if (s.kosullu) h += tab((s.model === 1 ? T.kosD : T.kosDD).replace('X', esc(t.x)).replace('Y', esc(t.y)), [esc(t.w), T.etki, T.se, 't', 'p', LL, UL], s.kosullu.map((k) => [f4(k.w), { v: f4(k.etki), c: anl(k.ll, k.ul) }, f4(k.se), f2(k.t), pY(k.p), f4(k.ll), f4(k.ul)]));
+    if (s.kosullu) h += tab((ARACISIZ.includes(s.model) ? T.kosD : T.kosDD).replace('X', esc(t.x)).replace('Y', esc(t.y)), [esc(t.w), ...(s.ad.Z ? [esc(t.z)] : []), T.etki, T.se, 't', 'p', LL, UL], s.kosullu.map((k) => [f4(k.w), ...(s.ad.Z ? [f4(k.z)] : []), { v: f4(k.etki), c: anl(k.ll, k.ul) }, f4(k.se), f2(k.t), pY(k.p), f4(k.ll), f4(k.ul)]));
     if (s.jn) { h += s.jn.kokler.length ? tab(T.jn, [T.kok + ` (${esc(t.w)})`, T.alt, T.ust], s.jn.kokler.map((k) => [f4(k.w), f2(k.alt), f2(k.ust)]), dil === 'en' ? `Values of ${esc(t.w)} at which the conditional effect of ${esc(t.x)} crosses the ${gp}% significance boundary (observed range ${f4(s.jn.aralik[0])} to ${f4(s.jn.aralik[1])}).` : `${esc(t.x)}'in koşullu etkisinin %${gp} anlamlılık sınırını geçtiği ${esc(t.w)} değerleri (gözlenen aralık ${f4(s.jn.aralik[0])} – ${f4(s.jn.aralik[1])}).`) : `<div class="fn">${dil === 'en' ? `No Johnson-Neyman boundary within the observed range of ${esc(t.w)}: the conditional effect is ${s.kosullu.every((k) => k.p < 0.05) ? 'significant' : 'not significant'} across the whole range.` : `${esc(t.w)}'nin gözlenen aralığında Johnson-Neyman sınırı yok: koşullu etki bütün aralıkta ${s.kosullu.every((k) => k.p < 0.05) ? 'anlamlıdır' : 'anlamlı değildir'}.`}</div>`;
       h += tab(T.jnTab, [esc(t.w), T.etki, T.se, 't', 'p', LL, UL], s.jn.tablo.map((k) => [f4(k.w), { v: f4(k.etki), c: anl(k.ll, k.ul) }, f4(k.se), f2(k.t), pY(k.p), f4(k.ll), f4(k.ul)])) + jnSvg(s, dil); }
     if (s.egim) h += egimSvg(s, dil);
@@ -166,7 +177,7 @@ const PRC = (() => {
       if (dol.length) h += tab(T.dol.replace('X', esc(t.x)).replace('Y', esc(t.y)), [T.yol, T.etki, BSE, BLL, BUL], dol.map((x) => [x.ad === 'TOPLAM' ? (dil === 'en' ? 'TOTAL' : 'TOPLAM') : esc(x.ad), { v: f4(x.v), c: anl(x.ll, x.ul) }, f4(x.bootSE), f4(x.ll), f4(x.ul)]));
       if (kos.length) h += tab(T.kosDol.replace('X', esc(t.x)).replace('Y', esc(t.y)), [dil === 'en' ? 'Mediator' : 'Aracı', esc(t.w), T.etki, BSE, BLL, BUL], kos.map((x) => [esc(x.m), f4(x.w), { v: f4(x.v), c: anl(x.ll, x.ul) }, f4(x.bootSE), f4(x.ll), f4(x.ul)]));
       if (ind.length) h += tab(T.ind, [dil === 'en' ? 'Mediator' : 'Aracı', dil === 'en' ? 'Index' : 'İndeks', BSE, BLL, BUL], ind.map((x) => [esc(x.m), { v: f4(x.v), c: anl(x.ll, x.ul) }, f4(x.bootSE), f4(x.ll), f4(x.ul)]), s.model === 7 || s.model === 8 ? (dil === 'en' ? 'Index = a₃b (Hayes, 2015). A confidence interval that excludes zero indicates that the indirect effect depends linearly on W.' : 'İndeks = a₃b (Hayes, 2015). Sıfırı içermeyen güven aralığı dolaylı etkinin W\'ye doğrusal olarak bağlı olduğunu gösterir.') : (dil === 'en' ? 'Index = a·b₃ (Hayes, 2015). A confidence interval that excludes zero indicates that the indirect effect depends linearly on W.' : 'İndeks = a·b₃ (Hayes, 2015). Sıfırı içermeyen güven aralığı dolaylı etkinin W\'ye doğrusal olarak bağlı olduğunu gösterir.'));
-      if (s.model === 58) h += `<div class="fn">${dil === 'en' ? 'In Model 58 the indirect effect is a quadratic function of W, so there is no single index of moderated mediation; compare the conditional indirect effects (Hayes, 2022).' : 'Model 58\'de dolaylı etki W\'nin ikinci dereceden bir işlevidir; tek bir düzenlenmiş aracılık indeksi yoktur, koşullu dolaylı etkileri karşılaştırın (Hayes, 2022).'}</div>`;
+      if (s.model === 58 || s.model === 59) h += `<div class="fn">${dil === 'en' ? `In Model ${s.model} the indirect effect is a quadratic function of W, so there is no single index of moderated mediation; compare the conditional indirect effects (Hayes, 2022).` : `Model ${s.model}'de dolaylı etki W\'nin ikinci dereceden bir işlevidir; tek bir düzenlenmiş aracılık indeksi yoktur, koşullu dolaylı etkileri karşılaştırın (Hayes, 2022).`}</div>`;
     }
     h += `<div class="fn">${dil === 'en' ? `Each equation is estimated by ordinary least squares, as in PROCESS (Hayes, 2022). ${s.boot ? `Indirect effects: percentile bootstrap confidence intervals (${s.boot.B} resamples; seed ${s.boot.tohum}; the same seed gives the same result).` : ''} Coloured values: p < .05 or a confidence interval that excludes zero. Acadex add-on: equivalent to the PROCESS macro's output layout, computed in the browser.` : `Her denklem PROCESS'teki gibi en küçük kareler (EKK) ile kestirilir (Hayes, 2022). ${s.boot ? `Dolaylı etkiler: yüzdelik bootstrap güven aralığı (${s.boot.B} örneklem; tohum ${s.boot.tohum}; aynı tohum aynı sonucu verir).` : ''} Renkli değerler: p < .05 ya da sıfırı içermeyen güven aralığı. AGS/ÜGS: güven aralığının alt/üst sınırı. Acadex ek modülü: PROCESS makrosunun çıktı düzeninin karşılığı, tarayıcıda hesaplanır.`}</div>`;
     h += `<div class="apa"><span class="lbl">${dil === 'en' ? 'APA 7 · report draft' : 'APA 7 · rapor taslağı'}</span>${apa(s, dil)}</div>`;
@@ -183,6 +194,12 @@ const PRC = (() => {
         : `${w} değişkeninin ${x} ile ${y} arasındaki ilişkideki düzenleyici rolü PROCESS Model 1 ile test edilmiştir ${ref}. ${x} × ${w} etkileşimi ${r.p < 0.05 ? 'anlamlıdır' : 'anlamlı değildir'} (${kYaz(r, yD.df2)}, Δ<i>R</i>² = ${apaS(e.R2chng, 3)}). `;
       p += (en ? `The conditional effect of ${x} on ${y} was ` : `${x}'in ${y} üzerindeki koşullu etkisi `) + s.kosullu.map((k, i) => `${s.wTur === 'ikili' ? '' : duzey[i] + (en ? ' ' : ' ')}${en ? 'at ' : ''}(${wAd(k)}) <i>b</i> = ${apaS(k.etki)}, ${ga} [${apaS(k.ll)}, ${apaS(k.ul)}]`).join('; ') + (en ? '.' : ' olarak bulunmuştur.');
       if (s.jn && s.jn.kokler.length) p += en ? ` The Johnson-Neyman technique indicated region boundaries at ${w} = ${s.jn.kokler.map((k) => apaS(k.w)).join(' and ')}.` : ` Johnson-Neyman tekniği anlamlılık bölgesi sınırlarını ${w} = ${s.jn.kokler.map((k) => apaS(k.w)).join(' ve ')} olarak vermiştir.`;
+      return p; }
+    if (IKI_W.includes(s.model)) { const z = esc(t.z), et = yD.etkilesim, sat = (a) => kat(yD, a);
+      let p = en ? `The moderating roles of ${w} and ${z} in the relationship between ${x} and ${y} were tested with PROCESS Model ${s.model} ${ref}. ` : `${w} ve ${z} değişkenlerinin ${x} ile ${y} arasındaki ilişkideki düzenleyici rolleri PROCESS Model ${s.model} ile test edilmiştir ${ref}. `;
+      const yaz = (ad) => { const r = sat(ad), e = et.find((q) => q.terim === ad); return `${esc(ad)}: ${r.p < 0.05 ? (en ? 'significant' : 'anlamlı') : en ? 'not significant' : 'anlamlı değil'} (${kYaz(r, yD.df2)}${e ? `, Δ<i>R</i>² = ${apaS(e.R2chng, 3)}` : ''})`; };
+      p += (en ? 'Interactions: ' : 'Etkileşimler: ') + (s.model === 3 ? [`${t.x} × ${t.w} × ${t.z}`] : [`${t.x} × ${t.w}`, `${t.x} × ${t.z}`]).map(yaz).join('; ') + '. ';
+      p += (en ? `Conditional effects of ${x} on ${y}: ` : `${x}'in ${y} üzerindeki koşullu etkileri: `) + s.kosullu.map((k) => `${w} = ${apaS(k.w)}, ${z} = ${apaS(k.z)}: <i>b</i> = ${apaS(k.etki)}, ${ga} [${apaS(k.ll)}, ${apaS(k.ul)}]`).join('; ') + '.';
       return p; }
     let p = en ? `The model was tested with PROCESS Model ${s.model} ${ref}${bs}. ` : `Model, ${s.boot ? `${s.boot.B} bootstrap örneklemiyle ` : ''}PROCESS Model ${s.model} kullanılarak test edilmiştir ${ref}. `;
     const aYol = s.denklemler.slice(0, -1).map((d) => { const r = kat(d, t.x); return en ? `${x} → ${esc(d.y)}: ${kYaz(r, d.df2)}` : `${x} → ${esc(d.y)}: ${kYaz(r, d.df2)}`; });

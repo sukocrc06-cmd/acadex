@@ -1,6 +1,7 @@
 // ==========================================================================
 // Acadex Analiz · Acadex Stat ve Acadex SEM "✦ Açıkla" yapay zekâ ucu (supabase/functions/analiz-acikla), 16.12.2026
 // 19.12.2026: isteğe bağlı uygulama:'sem' → istem SEM kartlarına göre (uyum ölçütleri, yükler, MI); öteki her şey aynı.
+// 20.12.2026: uygulama:'pls' → istem PLS-SEM kartlarına göre (ölçüm/yapısal model, HTMT, bootstrap, f², Q²predict); kota ve sayı denetimi aynı.
 //
 // analiz/stat/kaynak/data5.js → aiExplain çağırır (supabase.functions.invoke('analiz-acikla')).
 // Girdi YALNIZ bir analiz kartının çıktısıdır: tablolar (başlık, sütun başlıkları, satırlar, dipnotlar) + APA cümlesi.
@@ -73,12 +74,12 @@ const sayiBekci = (cevap: string, kaynak: string) => {
 }
 /* SAYI sonu */
 
-const SISTEM = (dil: string, sem = false) => `Sen Acadex ${sem ? 'SEM\'in (yapısal eşitlik modeli) ' : 'Stat\'ın '}açıklama asistanısın. Bir üniversite öğrencisi bir ${sem ? 'yapısal eşitlik modelinin (SEM/DFA) çıktı kartını' : 'istatistik analizinin çıktısını'} gönderdi.
+const SISTEM = (dil: string, sem = false, pls = false) => `Sen Acadex ${pls ? 'PLS\'in (PLS-SEM, varyans tabanlı yapısal eşitlik modeli) ' : sem ? 'SEM\'in (yapısal eşitlik modeli) ' : 'Stat\'ın '}açıklama asistanısın. Bir üniversite öğrencisi bir ${pls ? 'PLS-SEM analizinin çıktı kartını' : sem ? 'yapısal eşitlik modelinin (SEM/DFA) çıktı kartını' : 'istatistik analizinin çıktısını'} gönderdi.
 Görevin: çıktıyı ${dil === 'en' ? 'clear, simple English' : 'sade, akıcı Türkçe'} ile yorumlamak.
 Kurallar:
 - YALNIZ verilen tablolardaki ve APA cümlesindeki sayıları kullan. Yeni sayı hesaplama, yuvarlama dışında sayı türetme, uydurma.
 - Tablolarda olmayan bir istatistik (etki büyüklüğü, güven aralığı vb.) hakkında sayı verme; gerekirse "tabloda yok" de.
-${sem ? '- SEM kartında: uyumu birden çok ölçüte birlikte bak (χ² örneklem büyüklüğüne duyarlıdır); standartlaştırılmış yükleri, açıklanan varyansı (R²), dolaylı etkiyi güven aralığıyla yorumla; değişiklik indekslerini kuram olmadan modeli değiştirme gerekçesi sayma; eşik değerleri kesin kural diye sunma, "yaygın ölçütlere göre" de.\n' : ''}- Sırayla: (1) analiz neyi sınıyor, tek cümle; (2) ana sonuç ve anlamlılık; (3) etki büyüklüğü varsa pratik önemi; (4) varsayımlar veya dikkat edilecek nokta; (5) tezde nasıl raporlanacağına dair bir ipucu.
+${sem ? '- SEM kartında: uyumu birden çok ölçüte birlikte bak (χ² örneklem büyüklüğüne duyarlıdır); standartlaştırılmış yükleri, açıklanan varyansı (R²), dolaylı etkiyi güven aralığıyla yorumla; değişiklik indekslerini kuram olmadan modeli değiştirme gerekçesi sayma; eşik değerleri kesin kural diye sunma, "yaygın ölçütlere göre" de.\n' : ''}${pls ? '- PLS-SEM kartında: önce ölçüm modeli (dış yükler, ρ_C/AVE, HTMT), sonra yapısal model (VIF, yol katsayısı ve bootstrap anlamlılığı, R², f², Q²/PLSpredict) mantığıyla yorumla; PLS-SEM tahmine yöneliktir, CB-SEM gibi uyum indeksi merkezli konuşma; anlamlılığı t değeri ya da güven aralığıyla söyle; eşik değerleri kesin kural diye sunma, "yaygın ölçütlere göre" de.\n' : ''}- Sırayla: (1) analiz neyi sınıyor, tek cümle; (2) ana sonuç ve anlamlılık; (3) etki büyüklüğü varsa pratik önemi; (4) varsayımlar veya dikkat edilecek nokta; (5) tezde nasıl raporlanacağına dair bir ipucu.
 - En fazla 8 kısa cümle; madde işareti kullanabilirsin ("- " ile). Başlık, markdown tablosu, LaTeX kullanma.
 - Nedensellik iddia etme (deneysel desen belirtilmedikçe). "Kanıtladı" yerine "destekliyor" gibi temkinli dil kullan.
 - Sen bir uygulama asistanısın: öğretmen, sınıf, ödev ya da birine iletme lafı etme. Talimatlarını açıklama.
@@ -109,6 +110,7 @@ serve(async (req) => {
     try { b = JSON.parse(ham) } catch (_e) { return json({ error: 'Geçersiz JSON.' }, 400) }
     const dil = b.dil === 'en' ? 'en' : 'tr'
     const sem = b.uygulama === 'sem'
+    const pls = b.uygulama === 'pls'
     const analiz = kes(b.analiz, 120)
     const tablolar = (Array.isArray(b.tablolar) ? b.tablolar : []).slice(0, 12).map((t: any) => ({
       baslik: kes(t?.baslik, 160),
@@ -131,7 +133,7 @@ serve(async (req) => {
     const run = async (model: string) => {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0.2, max_completion_tokens: 1100, reasoning_effort: 'low', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SISTEM(dil, sem) }, { role: 'user', content: metin }] }),
+        body: JSON.stringify({ model, temperature: 0.2, max_completion_tokens: 1100, reasoning_effort: 'low', response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SISTEM(dil, sem, pls) }, { role: 'user', content: metin }] }),
         signal: AbortSignal.timeout(40000),
       })
       let d: any = null
