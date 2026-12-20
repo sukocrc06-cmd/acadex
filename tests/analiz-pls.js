@@ -12,7 +12,7 @@
    H) Faz 4: MGA (Henseler/parametrik/Welch/permütasyon), MICOM, IPMA, NCA, Cramér-von Mises, FIMIX, POS, kopula, CTA, GoF, PCA (formül + özellik + sentetik geri kazanım)
    I) Faz 5: regresyon ve lojistik (statsmodels), PROCESS (Acadex SEM modülü ortak, sem-process.json), GSCA (bağımsız sayısal en küçükleme), CB-SEM köprüsü
    J) Faz 6: güç (scipy/statsmodels, tests/fixtures/pls-guc.json), uyumun bootstrap testi, Word/Excel raporu (sem-rapor.js ortak), APA 7 metni, diyagram yayını
-   K) Faz 7: GSCA_M (cSEM adımlarının numpy çevirisi), PLS-POS çoklu başlangıç, PROCESS 2/3/5/59, grup bazlı kestirim, CCA 8. adım, Türkiye araçları (analiz/ortak/tr-araclar.js)
+   K) Faz 7–8: PROCESS genel motoru (Özel model, 9–12, 16–19, 21, 74; tests/fixtures/sem-process-ozel-ref.py), grup başına bootstrap, GSCA_M (cSEM adımlarının numpy çevirisi), PLS-POS çoklu başlangıç, PROCESS 2/3/5/59, grup bazlı kestirim, CCA 8. adım, Türkiye araçları (analiz/ortak/tr-araclar.js)
    F) SmartPLS yakınlığı: tests/fixtures/pls-kapsam.json (ölçülür, her faz sonunda raporlanır)
    Çalıştır: node tests/analiz-pls.js
    Arayüz akışları (sürükle-bırak çoklu seçim, yol çizme, geri al, cihaz kaydı, puanı veriye ekleme, karanlık tema) Playwright ile koşuldu.
@@ -488,12 +488,40 @@ t('K2 PLS-POS çoklu başlangıç: her başlangıç tohumlu ve ayrı, seçilen �
 t('K3 PROCESS Model 2, 3, 5, 59: sem-process.json referansı (statsmodels) I5 içinde koşar; PLS ve SEM diyaloglarında Z (ikinci düzenleyici) seçimi', () => {
   const PF = JSON.parse(read('tests/fixtures/sem-process.json')), md = new Set(Object.entries(PF).filter(([k]) => k !== '_not').map(([, o]) => o.tanim.model)); [2, 3, 5, 59].forEach((n) => assert.ok(md.has(n), 'referansta yok: Model ' + n));
   const prc = read('analiz/sem/kaynak/sem-process.js'); assert.match(prc, /IKI_W = \[2, 3\]/); assert.match(prc, /ILK = \[7, 8, 58, 59\]/);
-  for (const f of [K + 'pls-app.js', 'analiz/sem/kaynak/sem-app.js']) { const a = read(f); assert.match(a, /data-prc-zsat/); assert.match(a, /if \(!PRC\.MODELLER\[yeni\.model\]\.Z\) calis\.z = '';/); }
+  for (const f of [K + 'pls-app.js', 'analiz/sem/kaynak/sem-app.js']) { const a = read(f); assert.match(a, /data-prc-zsat/); assert.match(a, /if \(!PRC\.MODELLER\[yeni\.model\]\.Z && yeni\.model !== 0\) calis\.z = '';/); }
 });
 t('K4 grup bazlı kestirim ve CCA 8. adım: grup değişkeninin her değerinde ayrı PLS kestirimi ve kart; CCA öngörü geçerliği PLSpredict Q²predict ile', () => {
   const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'); assert.match(app, /function grupDiyalog\(\)/); assert.match(app, /\['Grup bazlı kestirim…', grupDiyalog\]/); assert.match(app, /S\.sonuc\.gruplar = \{/);
   assert.match(ck, /id: 'gruplar'/); assert.match(ck, /8\. Öngörü geçerliği \(Q²predict > 0\)/);
   const a = crMod('yol'); assert.ok(a.yapilar.length >= 2); /* grup başına kestirim motorun kendisi: alt kümede aynı kestir çağrısı */ const yari = { ad: cr.ad, cols: cr.cols.map((c) => c.slice(0, 200)) }, b = PLSM.kestir(crM, yari, {}); assert.equal(b.satirIx.length <= 200, true);
+});
+t('K6 PROCESS genel motoru (Özel model + 9–12, 16–19, 21, 74): bağımsız statsmodels referansıyla (sem-process-ozel.json) katsayı, S.H., koşullu doğrudan etki ve bootstrap GA 1e-10; numaralı 4–8, 14, 15, 58, 59 aynı tanımla birebir; arayüz kurucusu', () => {
+  const cP = { console, Math, JSON, Float64Array, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp }; vm.createContext(cP);
+  for (const f of ['../../stat/kaynak/io.js', 'pls-ek.js', '../../sem/kaynak/sem-process.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cP, { filename: f });
+  cP.CSV = read('tests/fixtures/sem-process.csv'); const V = vm.runInContext(`(() => { const { rows } = IO.parseCSV(CSV, ','); const d = IO.fromMatrix(rows, { delim: ',' }); return { ad: d.vars.map((v) => v.name), cols: d.cols }; })()`, cP); cP.V = V;
+  const PF = JSON.parse(read('tests/fixtures/sem-process-ozel.json')); let en = 0, tip = new Set();
+  for (const [k, o] of Object.entries(PF)) { if (k === '_not') continue; cP.T = o.tanim; const s = vm.runInContext('PRC.calistir(V, T)', cP), r = o.ref; assert.equal(s.n, r.n, k); assert.ok(s.ozel);
+    r.denklemler.forEach((d, j) => { assert.equal(s.denklemler[j].sat.length, d.terim.length, k + ' terim'); d.terim.forEach((tm, i) => { const q = s.denklemler[j].sat.find((x) => x.ad === tm); assert.ok(q, k + ' ' + tm); en = Math.max(en, Math.abs(q.b - d.b[i]), Math.abs(q.se - d.se[i]), Math.abs(q.p - d.p[i])); }); });
+    if (r.hedef) { assert.equal(s.hedef.length, r.hedef.length, k + ' hedef'); r.hedef.forEach((h, i) => { tip.add(s.hedef[i].tur); en = Math.max(en, Math.abs(h.v - s.hedef[i].v), Math.abs(h.ll - s.hedef[i].ll), Math.abs(h.ul - s.hedef[i].ul), Math.abs(h.bootSE - s.hedef[i].bootSE)); }); }
+    if (r.kosullu) r.kosullu.forEach((q, i) => (en = Math.max(en, Math.abs(q.etki - s.kosullu[i].etki), Math.abs(q.se - s.kosullu[i].se), Math.abs(q.ll - s.kosullu[i].ll)))); if (r.dogrudan) en = Math.max(en, Math.abs(r.dogrudan.b - s.dogrudan.b), Math.abs(r.dogrudan.se - s.dogrudan.se));
+    assert.match(vm.runInContext('PRC.kart(PRC.calistir(V, T)).govde', cP), /Yollar ve düzenleme/); }
+  assert.ok(en < 1e-10, 'en büyük fark ' + en); assert.deepEqual([...tip].sort(), ['indeks', 'kindeks', 'kosullu']);
+  /* aynı tanım numaralı modellerin bağımsız referansını (sem-process.json) da verir: genel motor eski motorla aynı */
+  const ES = { 4: {}, 5: { c: 'W' }, 6: 'seri', 7: { a: 'W' }, 8: { a: 'W', c: 'W' }, 14: { b: 'W' }, 15: { b: 'W', c: 'W' }, 58: { a: 'W', b: 'W' }, 59: { a: 'W', b: 'W', c: 'W' } }, PN = JSON.parse(read('tests/fixtures/sem-process.json')); let en2 = 0, say = 0;
+  for (const [k, o] of Object.entries(PN)) { if (k === '_not' || !(o.tanim.model in ES)) continue; const M = o.tanim.m, sp = ES[o.tanim.model]; say++;
+    cP.T = Object.assign({}, o.tanim, { model: 0, yapi: sp === 'seri' ? { a: M.map(() => ''), b: M.map(() => ''), c: '', bag: M.flatMap((_, i) => M.map((__, j) => [i, j]).filter(([a, b]) => a < b)), d: {} } : { a: M.map(() => sp.a || ''), b: M.map(() => sp.b || ''), c: sp.c || '' } }); const s = vm.runInContext('PRC.calistir(V, T)', cP), srt = (x) => [...x].sort((a, b) => a - b);
+    if (o.ref.hedef) { const a = srt(o.ref.hedef.map((h) => h.v)), b = srt(s.hedef.map((h) => h.v)), c = srt(o.ref.hedef.map((h) => h.ul)), d2 = srt(s.hedef.map((h) => h.ul)); assert.equal(a.length, b.length, k); a.forEach((v, i) => (en2 = Math.max(en2, Math.abs(v - b[i]), Math.abs(c[i] - d2[i])))); }
+    if (o.ref.kosullu) o.ref.kosullu.forEach((q, i) => (en2 = Math.max(en2, Math.abs(q.etki - s.kosullu[i].etki), Math.abs(q.se - s.kosullu[i].se)))); }
+  assert.ok(say >= 9 && en2 < 1e-9, `${say} model, fark ${en2}`);
+  assert.throws(() => vm.runInContext("PRC.calistir(V, { model: 0, x: 'X', y: 'Y', m: ['M1'], w: 'W', yapi: { a: ['X'], b: [''], c: '' } })", cP), /yalnız M → Y/);
+  assert.match(vm.runInContext("PRC.ozelArayuz({}, ['M1', 'M2'])", cP), /data-oz-bag="0-1"/); assert.equal(vm.runInContext("PRC.sekil(74, null, 1)", cP), 'M = b₀ + X · Y = b₀ + X + M + MX');
+  for (const f of [K + 'pls-app.js', 'analiz/sem/kaynak/sem-app.js']) { const a = read(f); assert.match(a, /yeni\.yapi = PRC\.ozelOku\(dd, t\.m\)/); assert.match(a, /PRC\.ozelArayuz\(eski \|\| \{\}, t\.m\)/); }
+});
+t('K7 grup bazlı kestirimde her grupta bootstrap: MGA\'nın Worker işi (tur boot) grup alt kümesinde, özet PLSM.bootOzet; grup başına bootstrap = aynı alt kümede elle koşulan bootstrap', () => {
+  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'); assert.match(app, /async function grupBoot\(/); assert.match(app, /veri: \{ tur: 'boot', model, X: Xg, w: wg, gAd: H\.gAd, ayar: pa, K, tohum: tohum \+ 7919 \* gi/); assert.match(ck, /Grup başına bootstrap/);
+  const H = PLSM.hazirla(crM, cr, {}), j = H.satir.map((_, i) => i).filter((i) => i % 2 === 0), rg = PLSM.grupKestir(crM, H.X, H.gAd, H.w, {}, j), Kk = PLSM.anahtar(rg).filter((k) => k.tur === 'yol'), Xg = PLSM.altKume(H.X, j), B = 60;
+  const M = PLSM.bootParca(crM, Xg, H.gAd, {}, Kk, 3, 0, B), M2 = PLSM.bootParca(crM, Xg, H.gAd, {}, Kk, 3, 0, B); assert.deepEqual(Array.from(M), Array.from(M2)); const oz = PLSM.bootOzet(Kk, Kk.map((k) => PLSM.deger(rg, k)), M, B, { alfa: 0.05 });
+  oz.forEach((o, c) => { const v = Array.from({ length: B }, (_, b) => M[b * Kk.length + c]).filter(isFinite), m = v.reduce((a, x) => a + x, 0) / v.length, sd = Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / (v.length - 1)); assert.ok(Math.abs(o.ss - sd) < 1e-12 && Math.abs(o.t - o.tam / sd) < 1e-9 && o.alt <= o.ust); });
 });
 t('K5 Türkiye araçları PLS\'te: Veri menüsü (anket, KVKK, evren, Harman + tam eşdoğrusallık VIF), Word biçimi, ✦ Açıkla (uygulama: pls), Türkçe rehber; tam VIF = 1/(1 − R²) bağımsız regresyonla', () => {
   const app = read(K + 'pls-app.js'), TRA = require(path.join(kok, 'analiz/ortak/tr-araclar.js')); assert.ok(B.SIRA.includes('../../ortak/tr-araclar.js'));
@@ -515,7 +543,7 @@ t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur,
     else assert.ok(o.faz > k.guncel_faz || o.faz === 0, 'faz geçti ama yok: ' + o.ad);
     tw += o.agirlik; kw += o.agirlik * o.durum; n++; tam += o.durum; }
   const yuzde = (100 * kw) / tw, sayi = (100 * tam) / n; console.log(`    SmartPLS yakınlığı (Faz ${k.guncel_faz}): kullanım ağırlıklı %${yuzde.toFixed(1)}, özellik sayısı %${sayi.toFixed(1)} (${n} madde)`);
-  assert.ok(yuzde >= 99.5);
+  assert.ok(yuzde >= 100 - 1e-9);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`); if (kal) process.exit(1);

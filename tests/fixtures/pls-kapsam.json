@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex PLS'in SmartPLS 4 yöntem ve özelliklerine yakınlığı (smartpls.com/documentation/algorithms-and-techniques listesi esas alındı). Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı. Ek Acadex özellikleri (Türkçe rehber, tarayıcıda çalışma, Stat/SEM köprüsü) sayılmaz.",
- "guncel_faz": 7,
+ "guncel_faz": 8,
  "ozellik": [
   {
    "grup": "Kestirim",
@@ -626,13 +626,13 @@
    "grup": "Heterojenlik",
    "ad": "Gruplar oluşturma ve grup bazlı kestirim",
    "agirlik": 2,
-   "faz": 7,
-   "durum": 0.9,
+   "faz": 8,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/pls/kaynak/pls-app.js",
-    "desen": "function grupDiyalog"
+    "desen": "async function grupBoot\\("
    },
-   "not": "Grup değişkeninin her değerinde ayrı kestirim: yollar, R², ρ_C/AVE, yükler yan yana (Faz 7). Grup başına bootstrap ve bütün raporlar yok; anlamlılık için MGA"
+   "not": "Grup değişkeninin her değerinde ayrı kestirim (yollar, R², ρ_C/AVE, yükler) ve her grupta bootstrap (yol, dolaylı, toplam, yük, R² anlamlılığı) (Faz 7–8)"
   },
   {
    "grup": "Regresyon",
@@ -661,13 +661,13 @@
    "grup": "Regresyon",
    "ad": "PROCESS modelleri",
    "agirlik": 2,
-   "faz": 7,
-   "durum": 0.9,
+   "faz": 8,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/sem/kaynak/sem-process.js",
-    "desen": "IKI_W = \\[2, 3\\]"
+    "desen": "function ozelCalistir"
    },
-   "not": "Acadex SEM ile ortak modül: Model 1, 2, 3, 4, 5, 6, 7, 8, 14, 15, 58, 59 (Faz 7). Hayes’in 92 modelinin hepsi değil; en çok kullanılan 12 model"
+   "not": "Numaralı Model 1–12, 14–19, 21, 58, 59, 74 ve Özel model: her yol (a, b, c′, aracılar arası d) yok / W / Z / W+Z / W×Z ile, b yolu X ile düzenlenebilir; seri, paralel ve karışık aracı yapısı (6 aracıya kadar). Hayes şablonlarının kendi numarasıyla seçilemeyenleri Özel modelle kurulur (Faz 8)"
   },
   {
    "grup": "Kestirim",
