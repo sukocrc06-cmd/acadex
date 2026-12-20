@@ -1,5 +1,5 @@
 /* ==========================================================================
-   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–5 (20.12.2026)
+   tests/analiz-pls.js — Acadex Analiz · Acadex PLS, Faz 1–6 (20.12.2026)
    NEDEN VAR: PLS-SEM sonuçları (yol katsayısı, yük, ağırlık, R²) doğrudan tezlere girer; motor tarayıcıda ve bizim kodumuz.
    Referans: seminr (SmartPLS ile karşılaştırmalı doğrulanmış R paketi) kendi test beklentileri, tests/fixtures/pls-seminr/.
    Python plspm 0.5.7 referans olarak KULLANILMAZ: sonucu girdi ölçeğiyle değişiyor (sabit nokta değil), 19.12.2026'da denendi.
@@ -11,6 +11,7 @@
    G) Faz 3: PLSc, üst düzey yapı, PLSpredict LOOCV (seminr); düzenleyici etki, BIC, PLSpredict (SmartPLS 4 Primer); WPLS
    H) Faz 4: MGA (Henseler/parametrik/Welch/permütasyon), MICOM, IPMA, NCA, Cramér-von Mises, FIMIX, POS, kopula, CTA, GoF, PCA (formül + özellik + sentetik geri kazanım)
    I) Faz 5: regresyon ve lojistik (statsmodels), PROCESS (Acadex SEM modülü ortak, sem-process.json), GSCA (bağımsız sayısal en küçükleme), CB-SEM köprüsü
+   J) Faz 6: güç (scipy/statsmodels, tests/fixtures/pls-guc.json), uyumun bootstrap testi, Word/Excel raporu (sem-rapor.js ortak), APA 7 metni, diyagram yayını
    F) SmartPLS yakınlığı: tests/fixtures/pls-kapsam.json (ölçülür, her faz sonunda raporlanır)
    Çalıştır: node tests/analiz-pls.js
    Arayüz akışları (sürükle-bırak çoklu seçim, yol çizme, geri al, cihaz kaydı, puanı veriye ekleme, karanlık tema) Playwright ile koşuldu.
@@ -370,9 +371,9 @@ t('H9 arayüz: Hesapla menüsünde MGA, FIMIX, POS, IPMA, kopula, CTA, PCA; orta
   const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'), mt = read(K + 'pls-motor.js');
   for (const f of ['pls-app.js', 'pls-cikti.js', 'pls-motor.js', 'pls-model.js', 'pls-tuval.js']) new vm.Script(read(K + f), { filename: f }); /* sözdizimi: kaynak require edilmeyen dosyalar dahil derlenir */
   ['mgaDiyalog', 'fimixDiyalog', 'posDiyalog', 'ipmaDiyalog', 'kopulaDiyalog', 'ctaCalistir', 'pcaDiyalog'].forEach((f) => assert.match(app, new RegExp(`\\['[^']+', ${f}\\]`), f));
-  assert.match(app, /d\.tur === "perm"/); assert.match(app, /M\[d\.fn\]\.apply/); assert.match(app, /function isler\(/);
+  assert.match(app, /d\.tur === "perm"/); assert.doesNotMatch(app, /revokeObjectURL\(url\)/, 'ortak Worker adresi iptal edilmemeli (bootstraptan sonra MGA/uyum testi açılmıyordu)'); assert.match(app, /w\.onerror = \(e\) => \{ if \(iptal\) return;/); assert.match(app, /M\[d\.fn\]\.apply/); assert.match(app, /function isler\(/);
   ["id: 'mga'", "id: 'micom'", "id: 'ipma'", "cIPMA: gereklilik koşulları", "id: 'cca'", "id: 'standartsiz'", 'GoF (Tenenhaus', 'function ipmaSvg', "id: 'fimix'", "id: 'pos'", "id: 'kopula'", "id: 'cta'", "id: 'pca'"].forEach((k) => assert.ok(ck.includes(k), k));
-  assert.match(mt, /SURUM_MOTOR = 'pls-motor 4\.0'/); assert.ok(!/smartpls/i.test(read('analiz/pls/index.html').replace(/SmartPLS kullanıcılarına[^<]*/g, '').match(/<title>[^<]*<\/title>/)[0]));
+  assert.match(mt, /SURUM_MOTOR = 'pls-motor [4-9]\.0'/); assert.ok(!/smartpls/i.test(read('analiz/pls/index.html').replace(/SmartPLS kullanıcılarına[^<]*/g, '').match(/<title>[^<]*<\/title>/)[0]));
 });
 
 /* --- I: Faz 5 (regresyon, lojistik, PROCESS, GSCA, CB-SEM köprüsü) ---
@@ -431,6 +432,40 @@ t('I6 arayüz: Hesapla menüsünde regresyon, lojistik, PROCESS, GSCA; Dosya men
   ["id: 'regresyon'", "id: 'lojistik'", "id: 'gsca'", 'PRC.kart(E.process)', 'Hosmer-Lemeshow'].forEach((k) => assert.ok(ck.includes(k), k)); assert.match(html, /const EK_KAYNAK = "/);
 });
 
+/* --- J: Faz 6 (uyumun bootstrap testi, örneklem büyüklüğü/güç, rapor, diyagram yayını) --- */
+const GF6 = JSON.parse(read('tests/fixtures/pls-guc.json')), cC = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Date }; vm.createContext(cC);
+vm.runInContext(read(K + 'pls-cikti.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cC, { filename: 'pls-cikti.js' });
+t('J1 güç: merkezî olmayan F (λ = f²·N) scipy/statsmodels ile 1e-10; en az N 60 durumda birebir (f² = .15, k = 3, α = .05, güç .80 → 77); ters karekök (2,486 / β)²', () => {
+  let en = 0; GF6.guc.forEach((r) => { en = Math.max(en, Math.abs(PLSE.gucF(r.f2, r.k, r.N, r.alfa) - r.guc), Math.abs(r.guc - r.sm)); }); assert.ok(en < 1e-10, 'güç farkı ' + en);
+  GF6.enaz.forEach((r) => assert.equal(PLSE.orneklemF(r.f2, r.k, r.alfa, r.guc).N, r.N, JSON.stringify(r))); assert.equal(PLSE.orneklemF(0.15, 3, 0.05, 0.8).N, 77);
+  const tk = PLSE.tersKarekok(0.2); assert.ok(Math.abs(tk.z - 2.4865) < 1e-3); assert.equal(tk.N, 155); assert.ok(PLSE.tersKarekok(0.2, 0.05, 0.8, true).N > tk.N); assert.throws(() => PLSE.tersKarekok(0));
+  const mg = PLSE.modelGuc(crTam, 0.05, 0.8); assert.equal(mg.length, 4); mg.forEach((x) => { assert.ok(x.guc > 0 && x.guc <= 1 && Math.abs(x.f2 - x.r2 / (1 - x.r2)) < 1e-12); assert.ok(x.gereken <= crTam.N || x.guc < 0.8); });
+});
+t('J2 uyumun bootstrap testi: dönüştürülmüş verinin korelasyonu ima edilen matrise eşit (1e-10); doğru ortak faktör modeli PLSc ile reddedilmez, eksik yollu model reddedilir; parçadan bağımsız, belirlenimci', () => {
+  const rnd = PLSM.mulberry(5), nr = () => { let a = 0; while (!a) a = rnd(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rnd()); }, N = 300, cs = {}; ['a', 'b', 'c'].forEach((p) => [1, 2, 3].forEach((k) => (cs[p + k] = [])));
+  for (let i = 0; i < N; i++) { const A = nr(), Bq = 0.5 * A + Math.sqrt(0.75) * nr(), C = 0.5 * Bq + Math.sqrt(0.75) * nr(); [1, 2, 3].forEach((k) => { cs['a' + k].push(0.8 * A + 0.6 * nr()); cs['b' + k].push(0.8 * Bq + 0.6 * nr()); cs['c' + k].push(0.8 * C + 0.6 * nr()); }); }
+  const v = { ad: Object.keys(cs), cols: Object.values(cs) }, Y3 = ['A', 'B', 'C'].map((a) => ({ ad: a, mod: 'A', gostergeler: [1, 2, 3].map((k) => a.toLowerCase() + k) })), dog = { yapilar: Y3, yollar: [['A', 'B'], ['B', 'C']] }, yan = { yapilar: Y3, yollar: [['A', 'C']] };
+  const u1 = PLSM.uyumBoot(dog, v, { tutarli: true }, { B: 120, tohum: 3 }); let md = 0; u1.donusumKor.forEach((r, i) => r.forEach((x, j) => (md = Math.max(md, Math.abs(x - u1.Sg[i][j]))))); assert.ok(md < 1e-10);
+  const o1 = PLSM.uyumBootOzet([u1]), o2 = PLSM.uyumBootOzet([PLSM.uyumBoot(yan, v, { tutarli: true }, { B: 120, tohum: 3 })]), g = (o, a) => o.olcut.find((x) => x.ad === a);
+  assert.ok(g(o1, 'srmr').uyumlu95 && g(o1, 'duls').uyumlu95, 'doğru model'); assert.ok(!g(o2, 'srmr').uyumlu95 && !g(o2, 'duls').uyumlu95, 'yanlış model'); o1.olcut.forEach((x) => assert.ok(x.hi95 <= x.hi99));
+  const p1 = PLSM.uyumBoot(dog, v, { tutarli: true }, { B: 120, bas: 0, bit: 50, tohum: 3 }), p2 = PLSM.uyumBoot(dog, v, { tutarli: true }, { B: 120, bas: 50, bit: 120, tohum: 3 }); assert.deepEqual(PLSM.uyumBootOzet([p1, p2]).olcut, o1.olcut);
+  assert.throws(() => PLSM.uyumBoot(SC, cr, {}, { B: 5 }), /desteklen|Uyum/);
+});
+t('J3 rapor: Word ve Excel Acadex SEM\'in yazıcısıyla (sem-rapor.js ortak; oluşturan "Acadex PLS"); APA 7 sonuç metni yalnız hesaplanan sayılardan ve rapor başında; geçerli docx (zip)', () => {
+  assert.ok(B.SIRA.includes('../../sem/kaynak/sem-rapor.js')); const cR = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Uint8Array, Uint32Array, TextEncoder, Date }; vm.createContext(cR);
+  vm.runInContext(read('analiz/sem/kaynak/sem-rapor.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cR); cR.P = [{ tur: 'baslik', metin: 'Acadex PLS raporu' }, { tur: 'tablo', baslik: 'Yol', bas: ['', 'β'], satirlar: [['A → B', '0.512']], not: '' }];
+  const z = vm.runInContext('RAPOR.docx(P, { baslik: "Acadex PLS raporu", uygulama: "Acadex PLS" })', cR), txt = Buffer.from(z).toString('latin1'); assert.equal(txt.slice(0, 2), 'PK'); assert.match(txt, /<dc:creator>Acadex PLS<\/dc:creator>/); assert.match(txt, /word\/document\.xml/);
+  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'); assert.ok(app.includes("RAPOR.docx(P, { baslik: 'Acadex PLS raporu', zaman: new Date(), dil: 'tr', uygulama: 'Acadex PLS' })")); assert.match(app, /RAPOR\.xlsxKitap\(window\.XLSX/); assert.match(app, /const apa = K\.find\(\(k\) => k\.id === 'apa'\)/);
+  /* APA metni: kartın içindeki her sayı sonuçta var (uydurma sayı yok) */ cC.R = crTam; const apa = vm.runInContext("PC.kartlar({ r: R, model: null, zaman: new Date(), veriAd: 'x', ayar: {} }).find((k) => k.id === 'apa')", cC); assert.ok(apa, 'APA kartı');
+  const say = (apa.govde.replace(/<[^>]+>/g, ' ').match(/-?\d*\.\d{3}/g) || []).map((x) => +x), havuz = [...crTam.yollar.map((y) => y.b), ...crTam.r2.filter((x) => x !== null), ...crTam.satir.map((x) => x.yuk), ...crTam.nit.flatMap((n) => [n.alfa, n.rhoC, n.ave]), ...crTam.htmt.flat().filter((x) => x !== null)];
+  say.forEach((x) => assert.ok(havuz.some((h) => Math.abs(Math.abs(h) - Math.abs(x)) < 0.0006), 'kaynağı olmayan sayı ' + x)); assert.match(apa.govde, /Anlamlılık için bootstrap çalıştırın/);
+});
+t('J4 diyagram yayını: PNG 1–6× (4× ≈ 300 dpi), SVG, siyah-beyaz APA paleti, saydam zemin, model/sonuç kipi; tema geçici açığa alınır ve geri gelir; menüde Word/Excel', () => {
+  const tv = read(K + 'pls-tuval.js'), app = read(K + 'pls-app.js'); assert.match(tv, /function svgMetni\(o = \{\}\)/); assert.match(tv, /APA_RENK = \{ ink: '#000000'/); assert.match(tv, /o\.saydam \? ''/);
+  assert.match(app, /\[4, '4× \(≈ 300 dpi, baskı\)'\]/); assert.match(app, /if \(koyu\) d\.dataset\.theme = 'light'/); assert.match(app, /finally \{ if \(koyu\) d\.dataset\.theme = 'dark'; S\.mod = mod;/);
+  ["['Diyagramı yayımla (PNG / SVG, 300 dpi, APA)…', diyagramDiyalog]", "['Word raporu (.docx, APA 7)', raporDocx]", "['Excel çalışma kitabı (.xlsx)', raporXlsx]", "['Örneklem büyüklüğü ve güç…', gucDiyalog]", "['Model uyumu: bootstrap testi…', uyumBootDiyalog]"].forEach((k) => assert.ok(app.includes(k), k)); assert.ok(!/\(Faz 6\)'/.test(app));
+});
+
 /* --- F: SmartPLS yakınlığı --- */
 t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur, eksikler bir faza bağlı', () => {
   const k = JSON.parse(read('tests/fixtures/pls-kapsam.json')); let tw = 0, kw = 0, n = 0, tam = 0;
@@ -439,7 +474,7 @@ t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur,
     else assert.ok(o.faz > k.guncel_faz || o.faz === 0, 'faz geçti ama yok: ' + o.ad);
     tw += o.agirlik; kw += o.agirlik * o.durum; n++; tam += o.durum; }
   const yuzde = (100 * kw) / tw, sayi = (100 * tam) / n; console.log(`    SmartPLS yakınlığı (Faz ${k.guncel_faz}): kullanım ağırlıklı %${yuzde.toFixed(1)}, özellik sayısı %${sayi.toFixed(1)} (${n} madde)`);
-  assert.ok(yuzde >= 94);
+  assert.ok(yuzde >= 98);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`); if (kal) process.exit(1);

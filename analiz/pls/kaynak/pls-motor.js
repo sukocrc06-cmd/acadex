@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Acadex PLS · hesap motoru (pls-motor.js), Faz 1–2 · 19.12.2026
+   Acadex PLS · hesap motoru (pls-motor.js), Faz 1–6 · 19–20.12.2026 (Faz 3, 4, 6 blokları aşağıda başlıklarıyla)
    DOM'suz; tarayıcıda, Web Worker'da ve Node'da (testler) aynı kod koşar.
    PLS yol modeli (Wold, 1982; Lohmöller, 1989):
      1. Göstergeler ortalama 0, S.S. 1 (N − 1 bölen) yapılır; eksik değer ya ortalamayla doldurulur ya da vaka silinir.
@@ -17,7 +17,7 @@
    ========================================================================== */
 const PLSM = (() => {
   'use strict';
-  const SURUM_MOTOR = 'pls-motor 4.0';
+  const SURUM_MOTOR = 'pls-motor 6.0';
   /* ---------- küçük doğrusal cebir ---------- */
   const sifir = (r, c) => Array.from({ length: r }, () => new Array(c).fill(0));
   function cozum(A, b) { /* A x = b, kısmi pivotlu Gauss; tekilse null */ const n = A.length, M = A.map((r, i) => [...r, b[i]]); for (let k = 0; k < n; k++) { let p = k; for (let i = k + 1; i < n; i++) if (Math.abs(M[i][k]) > Math.abs(M[p][k])) p = i; if (Math.abs(M[p][k]) < 1e-12) return null; [M[k], M[p]] = [M[p], M[k]]; for (let i = k + 1; i < n; i++) { const f = M[i][k] / M[k][k]; if (!f) continue; for (let j = k; j <= n; j++) M[i][j] -= f * M[k][j]; } } const x = new Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; } return x; }
@@ -136,7 +136,7 @@ const PLSM = (() => {
       const L = chol(S), Ls = chol(Sg); let dg = null, chi2 = null; if (L && Ls) { const Li = ters(L), M = carp(carp(Li, Sg), Li.map((r, i) => r.map((_, j) => Li[j][i]))), e = ozdeger(M); dg = 0.5 * e.reduce((s, v) => s + Math.log(v) ** 2, 0);
         const SgI = ters(Sg); let tr = 0; for (let a = 0; a < p; a++) for (let c = 0; c < p; c++) tr += S[a][c] * SgI[c][a]; const F = logdet(Ls) + tr - logdet(L) - p; chi2 = (N - 1) * F; }
       const F0 = L ? -logdet(L) : null, nfi = chi2 !== null && F0 > 0 ? 1 - chi2 / ((N - 1) * F0) : null; return { srmr: Math.sqrt(ss / n), duls: du, dg, chi2, nfi }; };
-    return { doymus: olc(kur(Ry)), tahmin: olc(kur(Phi)), p }; }
+    const Sd = kur(Ry), St = kur(Phi); return { doymus: olc(Sd), tahmin: olc(St), p, ix, Sd, St }; }
   function chol(A) { const n = A.length, L = sifir(n, n); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; if (i === j) { if (s <= 1e-12) return null; L[i][i] = Math.sqrt(s); } else L[i][j] = s / L[j][j]; } return L; }
   const logdet = (L) => 2 * L.reduce((s, r, i) => s + Math.log(r[i]), 0);
   const carp = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
@@ -292,6 +292,23 @@ const PLSM = (() => {
     const tumu = gosterge.map((_, q) => q), cvpat = { genel: { ia: testEt(tumu, 'naif'), lm: testEt(tumu, 'lm') }, yapi: endo.map((j) => { const ids = tumu.filter((q) => hedef[q].j === j); return { yapi: Y[j].ad, ia: testEt(ids, 'naif'), lm: testEt(ids, 'lm') }; }) };
     gosterge.forEach((x) => delete x._e); return { teknik, k: loo ? 'loo' : k, tekrar, tohum, N, gosterge, cvpat }; }
 
+
+  /* ---------- uyumun bootstrap testi (Dijkstra ve Henseler, 2015; Bollen-Stine dönüşümü) ----------
+     Veri Z* = Z·S^(−1/2)·Σ̂^(1/2) ile modelin ima ettiği korelasyona (Σ̂: doymus = Sd, kestirilen = St) taşınır; bu "model doğru" evreninde
+     bootstrap örnekleri çekilir, her örnekte model yeniden kestirilir ve SRMR, d_ULS, d_G hesaplanır. HI95/HI99: dağılımın %95/%99'luk değeri.
+     Özgün değer HI95'ten küçükse model veriyle uyumlu (5% düzeyinde) sayılır. */
+  function simKok(A, us) { const e = ozvek(A); if (e.deger.some((v) => v <= 1e-10)) return null; const n = A.length; return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (__, j) => e.vek.reduce((s, v, k) => s + v[i] * Math.pow(e.deger[k], us) * v[j], 0))); }
+  function uyumBoot(model, veri, ayar = {}, sec = {}) { ozelYok(model, 'Uyum bootstrap testi'); const H = hazirla(model, veri, ayar), r0 = tamKestir(model, H.gAd, H.X, H.w, ayar, false), u = r0.uyum; if (!u) throw new Error('Uyum hesaplanamadı.');
+    const tur = sec.tur === 'doymus' ? 'doymus' : 'tahmin', Sg = tur === 'doymus' ? u.Sd : u.St, ix = u.ix, N = H.N, Zs = standart(ix.map((g) => H.X[g])), S = korMat(Zs), Si = simKok(S, -0.5), Sk = simKok(Sg, 0.5);
+    if (!Si || !Sk) throw new Error('Modelin ima ettiği korelasyon matrisi pozitif tanımlı değil; bootstrap uyum testi yapılamaz.');
+    const T = carp(Si, Sk), Xt = H.X.map((c) => c.slice()); ix.forEach((g, a) => { const yeni = new Array(N); for (let n = 0; n < N; n++) { let v = 0; for (let k = 0; k < ix.length; k++) v += Zs[k][n] * T[k][a]; yeni[n] = v; } Xt[g] = yeni; });
+    const B = sec.B || 1000, bas = sec.bas || 0, bit = sec.bit === undefined ? B : sec.bit, out = [];
+    for (let b = bas; b < bit; b++) { const rnd = mulberry(tohumOf(sec.tohum || 1, 800000 + b)), sat = Array.from({ length: N }, () => Math.floor(rnd() * N)); let v = [NaN, NaN, NaN];
+      try { const rb = tamKestir(model, H.gAd, Xt.map((c) => sat.map((i) => c[i])), H.w ? sat.map((i) => H.w[i]) : null, ayar, false), q = rb.uyum && rb.uyum[tur]; if (q) v = [q.srmr, q.duls, q.dg === null ? NaN : q.dg]; } catch { /* tekil örneklem */ }
+      out.push(v); if (sec.ilerle && (b - bas) % 10 === 9) sec.ilerle(b - bas + 1); }
+    return { tur, ozgun: u[tur], ornek: out, B, tohum: sec.tohum || 1, donusumKor: korMat(standart(ix.map((g) => Xt[g]))), Sg }; }
+  function uyumBootOzet(parcalar) { const tum = parcalar.flatMap((p) => p.ornek), q = (k, pr) => { const v = tum.map((r) => r[k]).filter((x) => isFinite(x)).sort((a, b) => a - b); if (!v.length) return null; const h = (v.length - 1) * pr, lo = Math.floor(h); return lo + 1 < v.length ? v[lo] + (h - lo) * (v[lo + 1] - v[lo]) : v[lo]; };
+    const o = parcalar[0].ozgun, ad = ['srmr', 'duls', 'dg']; return { tur: parcalar[0].tur, B: tum.length, gecerli: tum.filter((r) => isFinite(r[0])).length, olcut: ad.map((a, k) => ({ ad: a, ozgun: o[a], hi95: q(k, 0.95), hi99: q(k, 0.99), uyumlu95: o[a] !== null && q(k, 0.95) !== null ? o[a] <= q(k, 0.95) : null })) }; }
   /* =====================================================================
      FAZ 4 · heterojenlik, segmentasyon, IPMA/NCA, içsellik, doğrulama, PCA
      ===================================================================== */
@@ -480,6 +497,6 @@ const PLSM = (() => {
   function betacf(a, b, x) { let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - (qab * x) / qap; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d; for (let m = 1; m <= 300; m++) { const m2 = 2 * m; let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c; aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-16) break; } return h; }
   function ibeta(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? (bt * betacf(a, b, x)) / a : 1 - (bt * betacf(b, a, 1 - x)) / b; }
   const tCdf = (t, df) => { const x = df / (df + t * t), p = 0.5 * ibeta(df / 2, 0.5, x); return t >= 0 ? 1 - p : p; };
-  return { kestir, cekirdek, hazirla, korMat, regStd, vif, cozum, ters, kor, ort, sd, olcekle, nitelik, htmtHesap, etkiler, uyum, fkare, anahtar, deger, bootParca, jackParca, bootOzet, blindfold, plsPredict, tamKestir, hamGostergeler, grupKestir, mgaHenseler, mgaOzet, permParca, micomOzet, ipmaHesap, ncaD, ncaHesap, kopula, cvm, ctaHesap, pcaHesap, ozvek, varimaks, gof, fimix, plsPos, standart, altKume, mulberry, tohumOf, tCdf, pnorm, qnorm, ozdeger, SURUM_MOTOR };
+  return { kestir, cekirdek, hazirla, korMat, regStd, vif, cozum, ters, kor, ort, sd, olcekle, nitelik, htmtHesap, etkiler, uyum, fkare, anahtar, deger, bootParca, jackParca, bootOzet, blindfold, plsPredict, tamKestir, hamGostergeler, uyumBoot, uyumBootOzet, simKok, grupKestir, mgaHenseler, mgaOzet, permParca, micomOzet, ipmaHesap, ncaD, ncaHesap, kopula, cvm, ctaHesap, pcaHesap, ozvek, varimaks, gof, fimix, plsPos, standart, altKume, mulberry, tohumOf, tCdf, pnorm, qnorm, ozdeger, SURUM_MOTOR };
 })();
 if (typeof module !== 'undefined') module.exports = PLSM;

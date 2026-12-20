@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Acadex PLS · ek yöntemler (pls-ek.js), Faz 5 · 20.12.2026
+   Acadex PLS · ek yöntemler (pls-ek.js), Faz 5–6 · 20.12.2026
    SmartPLS 4'ün PLS-SEM dışındaki modüllerinin karşılığı (ürün adında SmartPLS geçmez):
    - Doğrusal regresyon (EKK; klasik ya da HC3 S.H.; standartlaştırılmış β, VIF; isteğe bağlı yüzdelik bootstrap)
    - İkili lojistik regresyon (Newton-Raphson / IRLS; Wald, olasılık oranı, LR χ², Cox-Snell, Nagelkerke, McFadden,
@@ -127,6 +127,21 @@ const PLSE = (() => {
       const guven = o.guven || 0.95; sonuc.boot = { B: o.B, gecerli: M.length, tohum: o.tohum || 1, guven }; sonuc.anahtar.forEach((k, i) => { const v = M.map((r_) => r_[i]); k.ort = ort(v); k.se = ss(v); k.t = k.se > 0 ? k.deger / k.se : null; k.p = k.t === null ? null : ptIki(k.t, v.length - 1); k.alt = yuzdelik(v, (1 - guven) / 2); k.ust = yuzdelik(v, 1 - (1 - guven) / 2); }); }
     return sonuc; }
 
+
+  /* ---------- örneklem büyüklüğü ve güç (Faz 6) ----------
+     F testi (Cohen, 1988; G*Power "R² sıfırdan sapma"): λ = f²·N, sd₁ = k, sd₂ = N − k − 1; güç = 1 − F'(F_kritik; sd₁, sd₂, λ).
+     Merkezî olmayan F dağılımı Poisson ağırlıklı eksik beta toplamıyla. Ters karekök yöntemi (Kock ve Hadaya, 2018):
+     N_min = ((z₁₋α + z_güç) / |β_min|)², α tek yönlü (yazarların önerisi: %5 tek yönlü, güç .80 → 2,486² / β²). */
+  function ncFcdf(x, d1, d2, lam) { if (x <= 0) return 0; const y = (d1 * x) / (d1 * x + d2), h = lam / 2; if (h < 1e-12) return betai(d1 / 2, d2 / 2, y);
+    const m = Math.floor(h), lw = (j) => -h + j * Math.log(h) - lgamma(j + 1); let s = 0;
+    for (let j = m; j < m + 2000; j++) { const w = Math.exp(lw(j)); s += w * betai(d1 / 2 + j, d2 / 2, y); if (w < 1e-16 && j > m + 10) break; }
+    for (let j = m - 1; j >= 0; j--) { const w = Math.exp(lw(j)); s += w * betai(d1 / 2 + j, d2 / 2, y); if (w < 1e-16) break; } return Math.min(1, s); }
+  function fKritik(alfa, d1, d2) { let lo = 0, hi = 1; while (pF(hi, d1, d2) > alfa) hi *= 2; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (pF(m, d1, d2) > alfa) lo = m; else hi = m; } return (lo + hi) / 2; }
+  function gucF(f2, k, N, alfa = 0.05) { const d2 = N - k - 1; if (d2 < 1) return 0; const fc = fKritik(alfa, k, d2); return 1 - ncFcdf(fc, k, d2, f2 * N); }
+  function orneklemF(f2, k, alfa = 0.05, guc = 0.8) { if (!(f2 > 0)) throw new Error('Etki büyüklüğü (f²) pozitif olmalı.'); let N = k + 2; while (gucF(f2, k, N, alfa) < guc) { N++; if (N > 1e6) throw new Error('Örneklem büyüklüğü bulunamadı (etki çok küçük).'); } return { N, guc: gucF(f2, k, N, alfa) }; }
+  function tersKarekok(bmin, alfa = 0.05, guc = 0.8, iki = false) { const b = Math.abs(bmin); if (!(b > 0 && b < 1)) throw new Error('En küçük yol katsayısı 0 ile 1 arasında olmalı.'); const z = qz(1 - (iki ? alfa / 2 : alfa)) + qz(guc); return { N: Math.ceil((z / b) ** 2), z }; }
+  /* modelin içsel yapıları için elde edilen güç ve gereken N (gözlenen R² ile f² = R²/(1 − R²)) */
+  function modelGuc(r, alfa = 0.05, guc = 0.8) { return r.yapilar.map((a, j) => { if (r.r2[j] === null) return null; const k = r.yapilar.filter((_, i) => r.D[i][j]).length, f2 = r.r2[j] / (1 - r.r2[j]); let ng = null; try { ng = orneklemF(f2, k, alfa, guc).N; } catch { ng = null; } return { yapi: a, k, r2: r.r2[j], f2, guc: gucF(f2, k, r.N, alfa), gereken: ng }; }).filter(Boolean); }
   /* ---------- CB-SEM köprüsü: PLS modelinden Acadex SEM (lavaan biçimi) sözdizimi ---------- */
   function cbSozdizimi(model) { const uyari = [], s = [], ozel = new Set(model.yapilar.filter((y) => y.tur === 'etkilesim').map((y) => y.ad));
     model.yapilar.forEach((y) => { if (y.tur === 'etkilesim') { uyari.push(`${y.ad}: etkileşim terimi CB-SEM'e aktarılmadı (Acadex SEM'de gizil etkileşim yok); ilgili yollar çıkarıldı.`); return; }
@@ -138,7 +153,7 @@ const PLSE = (() => {
     for (const [h, o] of hed) s.push(`${h} ~ ${o.join(' + ')}`);
     return { metin: s.join('\n'), uyari }; }
 
-  return { betai, ptIki, pF, pKi, pZIki, qt, qz, regresyon, lojistik, gsca, gscaCekirdek, gscaAnahtar, standartla, cbSozdizimi, ekk, ters };
+  return { ncFcdf, fKritik, gucF, orneklemF, tersKarekok, modelGuc, betai, ptIki, pF, pKi, pZIki, qt, qz, regresyon, lojistik, gsca, gscaCekirdek, gscaAnahtar, standartla, cbSozdizimi, ekk, ters };
 })();
 if (typeof globalThis !== 'undefined' && !globalThis.SEMM) globalThis.SEMM = { ptIki: PLSE.ptIki, pF: PLSE.pF };
 if (typeof module !== 'undefined') module.exports = PLSE;
