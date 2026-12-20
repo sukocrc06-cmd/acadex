@@ -52,9 +52,10 @@ const kopruKur = (INST, KIP) => {
     res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Headers', '*'); if (req.method === 'OPTIONS') return res.end();
     let g = null; try { g = JSON.parse(b); } catch (e) { g = null; } if (!g) return res.end('{}');
     const yaz = (st, j) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ st, j })); };
-    if (g.ctl) { if (g.ctl === 'probe') return yaz(200, await probeSatir(g.id)); if (g.ctl === 'mod') { KIP.mod = g.mod; return yaz(200, { mod: KIP.mod }); } if (g.ctl === 'ag') { CTL.ag = g.actions || []; return yaz(200, { ag: CTL.ag }); } if (g.ctl === 'son') return yaz(200, CTL.son); return yaz(400, null); }
+    if (g.ctl) { if (g.ctl === 'probe') return yaz(200, await probeSatir(g.id)); if (g.ctl === 'mod') { KIP.mod = g.mod; return yaz(200, { mod: KIP.mod }); } if (g.ctl === 'ag') { CTL.ag = g.actions || []; return yaz(200, { ag: CTL.ag }); } if (g.ctl === 'zorla') { CTL.zorla = g.durum || null; return yaz(200, { zorla: CTL.zorla }); } if (g.ctl === 'son') return yaz(200, CTL.son); return yaz(400, null); }
     const act = String(g.g && g.g.action || '?'); CTL.say[act] = (CTL.say[act] || 0) + 1;
-    if (CTL.ag.includes(act)) { req.socket.destroy(); return; }      /* ağ kesintisi: istek sunucuya hiç ulaşmaz */
+    if (CTL.ag.includes(act)) { req.socket.destroy(); return; }
+    if (act === 'ek_onayla' && CTL.zorla) return yaz(200, { v: 1, durum: CTL.zorla, rid: 'zorla', hak: 1, kalan: 1, fiziksel: 1 });      /* AC-4A kapanış S15: sunucu onayı kabul etmedi (kapasite/süre) */      /* ağ kesintisi: istek sunucuya hiç ulaşmaz */
     const S = INST[g.inst || 'A']; const r = await S.bir(g.uid, g.g); if (r.j && r.j.onay) CTL.son = r.j.onay; return yaz(r.status, r.j); }); });
   return { srv, CTL };
 };
@@ -117,6 +118,13 @@ const FAZ = {
   o.p1 = await probe(); o.eklendi = X.ic('deck.slides.filter(function (s) { return s.plan && s.plan.id === "p2"; }).length'); o.bekle = X.ic('(deck.yol.ekBekle || []).length'); o.teslim = X.ic('JSON.stringify(typeof teslimOzet === "function" ? teslimOzet(deck) : null)'); o.hak1 = hak();
   await ctl({ ctl: 'ag', actions: [] }); window.dispatchEvent(new Event('online')); await bitene('!(deck.yol.ekBekle && deck.yol.ekBekle.length)', 8000); o.p2 = await probe(); o.bekle2 = X.ic('(deck.yol.ekBekle || []).length'); o.hak2 = hak();
   window.dispatchEvent(new Event('online')); await bekle(900); o.p3 = await probe();`,
+  /* S15 (AC-4A kapanış): onay gecersiz → içerik kalır (uygulanmış), bekleyen onay SİLİNMEZ (uzlaşma), panelde dürüst iletişim; hak sayacı istemcide değişmez; Böyle kalsın = yerel onay */
+  g10: `await yerel(); X.ic('ekBagla(deck); 1'); await bekle(500); await ctl({ ctl: 'zorla', durum: 'gecersiz' }); o.t = await tikEk(); o.hakOnce = hak(); var u = document.querySelector('[data-im-yo-uygula]'); if (u) u.click(); await bekle(1500);
+  await bitene('(deck.yol.ekBekle || []).some(function (z) { return z.red; })', 8000); o.eklendi = X.ic('deck.slides.filter(function (s) { return s.plan && s.plan.id === "p2"; }).length'); o.bekle = X.ic('(deck.yol.ekBekle || []).length'); o.red = X.ic('(deck.yol.ekBekle || []).map(function (z) { return z.red || ""; }).join(",")');
+  o.teslim = X.ic('JSON.stringify(typeof teslimOzet === "function" ? teslimOzet(deck) : null)'); o.p1 = await probe(); o.hak1 = hak(); o.invOnay = window.__inv.filter(function (a) { return a === 'ek_onayla'; }).length;
+  X.ic('imPaint && imPaint(); 1'); await bekle(300); var uz = document.querySelector('[data-im-ekuz]'); o.uzVar = !!uz; o.uzMetin = uz ? uz.textContent.replace(/\\s+/g, ' ').slice(0, 300) : ''; o.geriDugme = !!document.querySelector('[data-im-ekgeri]');
+  window.dispatchEvent(new Event('online')); await bekle(900); o.invOnay2 = window.__inv.filter(function (a) { return a === 'ek_onayla'; }).length;      /* uzlaşma bekleyeni yeniden GÖNDERİLMEZ */
+  var gd = document.querySelector('[data-im-ekgeri]'); if (gd) { gd.click(); await bekle(600); } o.gerideSonra = X.ic('deck.slides.filter(function (s) { return s.plan && s.plan.id === "p2"; }).length'); o.bekle3 = X.ic('(deck.yol.ekBekle || []).length'); o.uzVar3 = !!document.querySelector('[data-im-ekuz]'); o.p2 = await probe();`,
 };
 
 const calistir = async (Z, kip, port, uid, inst, D, LID, faz) => {
@@ -217,5 +225,12 @@ test('M mutasyon: istemcide ek_vazgec kalkarsa S1\'in "vazgeçince tutma açıl�
   const Z2 = duzenek({ ink: m2 }); try { const L = await yeniDefter(O, 'AH', UX(10), 12), D = desteKur(L.j, L.pid, true); await bekleNode(1900); const o = await calistir(Z2, O.KIP, O.port, UX(10), 'A', D, L.id, 'g2');
     assert.ok(!o.t.pv && o.t.red, 'mutasyon ısırdı: yenileme olmadan süresi dolmuş biletle öneri alınamadı: ' + JSON.stringify(o.t)); } finally { Z2.temizle(); }
 });
+test('S15 onay gecersiz (AC-4A kapanış): içerik sessizce kaybolmaz, bekleyen onay silinmez, panelde dürüst iletişim; hak istemcide değişmez; yeniden gönderilmez; Geri al ekleneni geri alır, öğe kalkar', async () => {
+  const O = await ort(); if (!O) return; const Z = duzenek({ ink: INKK });
+  try { const L = await yeniDefter(O, 'A', UX(11), 15), D = desteKur(L.j, L.pid, true), o = await calistir(Z, O.KIP, O.port, UX(11), 'A', D, L.id, 'g10'); assert.ok(o.t && o.t.pv, 'önizleme: ' + JSON.stringify(o.t));
+    assert.equal(o.eklendi, 1, 'içerik uygulandı (kaybolmadı)'); assert.equal(o.bekle, 1, 'bekleyen onay silinmedi'); assert.equal(o.red, 'gecersiz', 'uzlaşma durumunda'); assert.match(o.teslim || '', /"red":"gecersiz"/, 'hesapla taşınır (red dahil)');
+    assert.deepEqual([o.p1.harcanan, o.p1.rezerv], [0, 1], 'hak sayacı sunucuda değişmedi (istemci iade/düşüş yapmadı): ' + JSON.stringify(o.p1)); assert.ok(o.uzVar, 'dürüst ileti görünür'); assert.match(o.uzMetin, /hak sayacına işlenemedi|could not be recorded/); assert.doesNotMatch(o.uzMetin, /başarı|başarılı|success/i, 'başarı gibi gösterilmez');
+    assert.ok(o.geriDugme, 'geri al sunulur (içerik ekledikten sonra değişmedi)'); assert.equal(o.invOnay2, o.invOnay, 'uzlaşma bekleyeni yeniden gönderilmez'); assert.equal(o.gerideSonra, 0, 'geri al eklenen asetatı kaldırdı'); assert.equal(o.bekle3, 0, 'öğe kalktı'); assert.ok(!o.uzVar3); assert.equal(o.p2.harcanan, 0);
+  } finally { Z.temizle(); } });
 test('kapanış', async () => { const O = await ort(); if (O) O.kapat(); });
 summary();

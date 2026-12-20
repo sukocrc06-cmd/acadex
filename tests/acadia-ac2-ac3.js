@@ -34,15 +34,15 @@ test('A1 göç: yalnız yeni işlev/sütun; hepsi security definer + sunum_ek_ki
   assert.match(SQL, /sunum_id uuid references public\.presentations\(id\) on delete cascade/); assert.match(SQL, /create unique index if not exists sunum_ek_bilet_sunum on public\.sunum_ek_bilet \(sunum_id\) where sunum_id is not null/);
   assert.match(SQL, /where exp_ms < t - 3600000 and not kalici;/); assert.match(SQL, /and not kalici and id in \(/);
   assert.match(SQL, /p\.user_id|x\.user_id = u|x\.user_id = auth\.uid\(\)/, 'bağlama/yenilemede sunumun gerçek sahibi sınanır'); assert.match(SQL, /for update/, 'onay satır kilidiyle');
-  assert.match(SQL, /b\.harcanan \+ public\.sunum_ek_rezerv\(.*?\) < least\(greatest\(coalesce\(p_max, 0\), 0\), 2\) and b\.fiziksel < 8/, 'tutmalar hakkı aşamaz, fiziksel tavan ayrı');
+  assert.match(SQL, /lim int := least\(greatest\(coalesce\(p_max, 0\), 0\), 2\)/); assert.match(SQL, /if b\.harcanan \+ r >= lim then return null; end if;/, 'tutmalar hakkı aşamaz'); assert.match(SQL, /b\.fiziksel >= 8/, 'fiziksel tavan ayrı');      /* AC-4A kapanış: ayır plpgsql (tutma salma) */
   assert.ok([...SQL.matchAll(/set fiziksel = ([^\n]{0,30})/g)].every((m) => /^b\.fiziksel \+ 1/.test(m[1])) && !/fiziksel\s*=\s*(0|least|greatest)/.test(SQL), 'fiziksel sayaç hiçbir yerde azaltılmaz/sıfırlanmaz');
 });
 test('A2 sunucu: ek_onayla / ek_vazgec / ek_bagla / ek_yenile misafire kapalı (403) ve hafif sınırlı; asetat_uret + toplu_onar yalnız ek2:1 gelince tutar (eski istemci eski davranış); onay yanıtta yalnız kimlik; istemci ek2 gönderir', () => {
   assert.match(SRV_K, /action === "ek_yenile" \|\| action === "ek_bagla" \|\| action === "ek_onayla" \|\| action === "ek_vazgec"/); assert.match(SRV_K, /ek2 = Number\(body && body\.ek2\) === 1;/); assert.match(SRV_K, /ek2 = Number\(body\.ek2\) === 1;/);
   assert.match(SRV_K, /EK_HAFIF_N = 120/); assert.match(SRV_K, /ekHafifSinir\(kimlik, o\.simdi\(\)\)/);
   assert.match(INK, /gv\.bilet = y\.ekBilet; gv\.ek2 = 1;/); assert.match(INK, /gv\.butce = ekAy; gv\.ek2 = 1; \}/);
-  assert.equal((INK.match(/ekOnayla\(d, on\)/g) || []).length >= 3, true, 'onay yalnız uygulama başarısından sonra çağrılır (ekYoUygula, ekBolumSon, ekPSon)');
-  assert.match(INK, /if \(r && r\.ok\) ekOnayla\(d, on\); else ekVazgec\(d, on\);/); assert.match(INK, /if \(m\) ekOnayla\(d, on\); else ekVazgec\(d, on\);/);
+  assert.equal((INK.match(/ekOnayla\(d, on[,)]/g) || []).length >= 3, true, 'onay yalnız uygulama başarısından sonra çağrılır (ekYoUygula, ekBolumSon, ekPSon)');
+  assert.match(INK, /if \(r && r\.ok\) ekOnayla\(d, on, r\.before\); else ekVazgec\(d, on\);/); assert.match(INK, /if \(m\) ekOnayla\(d, on, m && m\.before\); else ekVazgec\(d, on\);/);
   assert.match(INK, /sonuc\.modelUyg > 0\) \{ P\.onay = null; ekOnayla\(d, on\); \} else if \(!sonuc\.bekleyen\) \{ P\.onay = null; ekVazgec\(d, on\); \}/);
   assert.match(INK, /var ISTEMCI_DERLEME = '96-ac23'/); assert.match(SRV_K, /const SUNUM_DERLEME = "96-ac23"/);
 });
@@ -94,7 +94,7 @@ test('B3 tutma süresi: 60 dk sonra tutma düşer (yeni öneri alınabilir), sü
   await cagir(q1, 'sunum_ek_bitir', { p_id: id, p_op: op16(1), p_sonuc: 'p' });
   assert.equal((await cagir(q1, 'sunum_ek_ayir', { p_id: id, p_max: 2, p_op: op16(3) })).data, null);
   await P().kok("update public.sunum_ek_bilet set tut = (select jsonb_object_agg(k, (v::text::bigint - 3700000)) from jsonb_each(tut) as x(k, v)) where id = $1", [id]);      /* 61 dk geçti */
-  const o = (await cagir(q1, 'sunum_ek_onayla', { p_id: id, p_op: op16(1) })).data; assert.deepEqual([o.durum, o.harcanan], ['gecersiz', 0], 'süresi dolmuş tutma onaylanamaz (eski önizleme hak harcatamaz)');
+  const o = (await cagir(q1, 'sunum_ek_onayla', { p_id: id, p_op: op16(1) })).data; assert.deepEqual([o.durum, o.harcanan], ['tamam', 1], 'AC-4A kapanış: süresi dolmuş tutma, kapasite varsa GEÇ ONAYLANIR (ağ kesintisi); kapasite yoksa gecersiz → tests/acadia-ac2-ac3-kapanis.js K4'); assert.equal((await cagir(q1, 'sunum_ek_onayla', { p_id: id, p_op: op16(2) })).data.durum, 'gecersiz', 'ölü r (hiç p olmamış) onaylanamaz');
   assert.equal((await cagir(q1, 'sunum_ek_al', { p_id: id })).data.rezerv, 0); assert.ok((await cagir(q1, 'sunum_ek_ayir', { p_id: id, p_max: 2, p_op: op16(3) })).data >= 1, 'tutma düştü, yeni öneri alınabilir');
 });
 test('B4 sahiplik: başka kullanıcı/misafir/anon hiçbir RPC ile sayaca dokunamaz (onayla, vazgeç, bitir, ayır, bağla, yenile); tabloya doğrudan yetki yok; işlem kimliği tahmin edilse bile', async () => {

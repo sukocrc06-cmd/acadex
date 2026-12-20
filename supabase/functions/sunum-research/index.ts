@@ -4483,7 +4483,7 @@ async function topluOnar(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
   try { const E = toEsle(R, tmG); oneriler = tm.map((t, i) => { if (kRed.has(i)) return { i, hata: "kanit_yok" }; const gi = gIx.indexOf(i); if (E[gi] == null) return { i, hata: "eksik" }; const v = onDogrula(t, JSON.stringify(E[gi])); return "hata" in v ? { i, hata: v.hata } : { i, oneri: v.oneri }; }); }
   catch (e) { if (bl && op && ek2) await ekSonuc(o, bl, kimlik, op, true, false, true); throw e; }      /* tutma açık kalmasın */
   const kabul = oneriler.filter((x: any) => x.oneri).length, eksik = oneriler.filter((x: any) => x.hata === "eksik").length;
-  if (bl && op && ek2) { const mS = await ekSonuc(o, bl, kimlik, op, false, kabul > 0, true); hakS = mS || "iade"; }      /* AC-2: yalnız kabul edilen öneri varsa TUTMA; hak uygulanınca harcanır */
+  if (bl && op && ek2) { const mS = await ekSonuc(o, bl, kimlik, op, false, kabul > 0, true); hakS = mS || "iade"; if (!mS && kabul > 0 && !op.eski) oneriler.forEach((x: any) => { if (x.oneri) { delete x.oneri; x.hata = "sure"; } }); }      /* AC-4A: tutma başlamadıysa öneri teslim edilmez */      /* AC-2: yalnız kabul edilen öneri varsa TUTMA; hak uygulanınca harcanır */
   const kalanEk = await kalanSon();
   return { yanit: Object.assign({ v: 1, durum: "tamam", rid, saglayici, model, ms: o.simdi() - t0, oneriler, deneme, yedek: saglayici === "groq" }, neden ? { neden } : {}, kalanEk), log: { ev: "toplu_onar", rid, durum: "tamam", is: tm.length, kabul, eksik, saglayici, bayt, ...(neden ? { neden } : {}), ...(bl && bl.db ? { depo: 1 } : {}) } };
 }
@@ -4610,10 +4610,13 @@ const EK_IADE_KOD = new Set([400, 401, 403, 404, 413, 429, 500, 503]);
 const ekIslenmedi = (r: { durum?: string; kod?: number | null } | null | undefined) => !!r && ((r.durum === "model" && r.kod == null) || EK_IADE_KOD.has(Number(r.kod)));
 type EkOp = { id: string; f: number; eski?: number };
 const EK_TUT_MS = 3600_000;      /* AC-2: açık tutmanın ömrü (göçteki 3600000 ile aynı) */
-const ekTutma = (v: { ops?: Map<string, string>; tut?: Map<string, number> }, simdi: number) => { let n = 0; if (v.ops) for (const [k, st] of v.ops) if ((st === "r" || st === "p") && ((v.tut && v.tut.get(k)) || 0) > simdi - EK_TUT_MS) n++; return n; };
+const EK_R_MS = 300_000, EK_BOSTA_MS = 600_000;      /* AC-4A kapanış: 'r' (sağlayıcı çalışıyor) ömrü 5 dk (edge ≤150 sn; göçteki 300000); ≥10 dk boşta kalmış 'p' kapasite gerekince salınır (göçteki 600000) */
+const ekTutma = (v: { ops?: Map<string, string>; tut?: Map<string, number> }, simdi: number) => { let n = 0; if (v.ops) for (const [k, st] of v.ops) { const t = (v.tut && v.tut.get(k)) || 0; if ((st === "r" && t > simdi - EK_R_MS) || (st === "p" && t > simdi - EK_TUT_MS)) n++; } return n; };
 const ekAyir = async (o: IdOrtam, b: EkB, uid: string): Promise<EkOp | null> => { const op: EkOp = { id: crypto.randomUUID().replace(/-/g, "").slice(0, 16), f: 0 };
   if (!b.db) { ekKalan(b, o.simdi()); const v = ekDurum.harcanan.get(b.id) || { n: 0, exp: b.exp, f: 0, ops: new Map<string, string>(), tut: new Map<string, number>() }; if (!v.ops) v.ops = new Map(); if (!v.tut) v.tut = new Map(); if (v.f == null) v.f = 0;
-    if (v.n + ekTutma(v, o.simdi()) >= b.n || v.f >= EK_FIZIKSEL || v.ops.size >= 16) return null; v.ops.set(op.id, "r"); v.tut.set(op.id, o.simdi());      /* 16: depodaki işlem sınırıyla aynı. AC-2: ayırma hak HARCAMAZ, yalnız TUTAR (harcanan + açık tutma < n) */ ekDurum.harcanan.set(b.id, v); return op; }
+    const sn = o.simdi(); if (v.f >= EK_FIZIKSEL || v.ops.size >= 16) return null; let tu = ekTutma(v, sn);
+    while (v.n + tu >= b.n && v.n < b.n) { let k = "", en = Infinity; for (const [kk, st] of v.ops) { const t = v.tut.get(kk) || 0; if (st === "p" && t > sn - EK_TUT_MS && t <= sn - EK_BOSTA_MS && t < en) { k = kk; en = t; } } if (!k) break; v.tut.set(k, 0); tu--; }      /* AC-4A: terk edilmiş önizleme tutması salınır (hak iadesi DEĞİL) */
+    if (v.n + tu >= b.n) return null; v.ops.set(op.id, "r"); v.tut.set(op.id, sn);      /* 16: depodaki işlem sınırıyla aynı. AC-2: ayırma hak HARCAMAZ, yalnız TUTAR (harcanan + açık tutma < n) */ ekDurum.harcanan.set(b.id, v); return op; }
   const a = await ekRpcR(o.depo, "sunum_ek_ayir", { p_id: b.id, p_max: EK_HAK, p_op: op.id });
   if (a.eksik) { const e = await ekRpc(o.depo, "sunum_ek_harca", { p_id: b.id, p_max: EK_HAK }); if (!(typeof e === "number" && e >= 1)) return null; op.eski = 1; return op; }      /* eski göç: ilk deneme sayıldı */
   return typeof a.data === "number" && a.data >= 1 ? op : null; };      /* depo hak vermezse sağlayıcı çağrılmaz */
@@ -4625,7 +4628,8 @@ const ekCagri = async (o: IdOrtam, b: EkB, uid: string, op: EkOp): Promise<boole
    (ek2 yok) ya da göç 20261220 yok → eski kural (iade ? 'v' : hemen 'c', yani teslimde harcanır). Fiziksel sayaç hiçbir yolda iade edilmez. Dönen: "tutuldu" | "harcandi" | "iade" | "" (işlem bulunamadı) */
 const ekSonuc = async (o: IdOrtam, b: EkB, uid: string, op: EkOp | null, iade: boolean, oneri = false, ek2 = false): Promise<string> => { if (!op || op.eski) return "";
   if (!b.db) { const v = ekDurum.harcanan.get(b.id); if (!v || !v.ops || v.ops.get(op.id) !== "r") return "";
-    if (ek2) { v.ops.set(op.id, oneri ? "p" : "v"); if (oneri) { if (!v.tut) v.tut = new Map(); v.tut.set(op.id, o.simdi()); } return oneri ? "tutuldu" : "iade"; }
+    if (ek2) { const canli = ((v.tut && v.tut.get(op.id)) || 0) > o.simdi() - EK_R_MS; if (oneri && canli) { v.ops.set(op.id, "p"); if (!v.tut) v.tut = new Map(); v.tut.set(op.id, o.simdi()); return "tutuldu"; }      /* AC-4A: süresi dolmuş 'r' tutmayı yeniden başlatamaz */
+      v.ops.set(op.id, "v"); return oneri ? "" : "iade"; }
     if (iade) { v.ops.set(op.id, "v"); return "iade"; } v.ops.set(op.id, "c"); v.n++; return "harcandi"; }
   if (ek2) { const r = await ekRpcR(o.depo, "sunum_ek_bitir", { p_id: b.id, p_op: op.id, p_sonuc: oneri ? "p" : "v" }); if (!r.eksik) return r.data === true ? (oneri ? "tutuldu" : "iade") : ""; }
   return (await ekRpc(o.depo, "sunum_ek_sonuc", { p_id: b.id, p_op: op.id, p_iade: !!iade })) === true ? (iade ? "iade" : "harcandi") : ""; };
@@ -4635,7 +4639,7 @@ const ekOnay = async (o: IdOrtam, b: EkB, op: string, kip: "onayla" | "vazgec"):
   if (!/^[0-9a-f]{16}$/.test(op)) return { durum: "gecersiz" };
   if (!b.db) { const v = ekDurum.harcanan.get(b.id), st = v && v.ops && v.ops.get(op); if (!v || !st) return { durum: "bilinmiyor" }; const hak = () => Math.max(0, b.n - v.n);
     if (kip === "onayla") { if (st === "c") return { durum: "zaten", hak: hak(), fiz: v.f || 0 };
-      if (st === "p" && ((v.tut && v.tut.get(op)) || 0) > o.simdi() - EK_TUT_MS && v.n < b.n) { v.ops!.set(op, "c"); v.n++; return { durum: "tamam", hak: hak(), fiz: v.f || 0 }; } return { durum: "gecersiz", hak: hak(), fiz: v.f || 0 }; }
+      if (st === "p" && v.n < b.n && (((v.tut && v.tut.get(op)) || 0) > o.simdi() - EK_TUT_MS || v.n + ekTutma(v, o.simdi()) < b.n)) { v.ops!.set(op, "c"); v.n++; return { durum: "tamam", hak: hak(), fiz: v.f || 0 }; } return { durum: "gecersiz", hak: hak(), fiz: v.f || 0 }; }
     if (st === "p") { v.ops!.set(op, "v"); return { durum: "tamam", hak: hak(), fiz: v.f || 0 }; } return { durum: st === "c" ? "harcandi" : st === "v" ? "zaten" : "gecersiz", hak: hak(), fiz: v.f || 0 }; }
   const r = await ekRpcR(o.depo, kip === "onayla" ? "sunum_ek_onayla" : "sunum_ek_vazgec", { p_id: b.id, p_op: op });
   if (r.eksik) return { durum: "depo_yok" }; if (r.data === undefined) return { durum: "hata" }; if (r.data == null) return { durum: "bilinmiyor" };
@@ -5537,9 +5541,10 @@ async function tekAsetat(body: any, kimlik: string, o: IdOrtam): Promise<{ yanit
           const v3: any = await ta2Dogrula((ilk as any).j, B, hakem, anlam), say3 = (x: any) => (x && !x.red ? (x.yuva || []).length + (x.ek || []).length : 0), d3 = v3.ok ? v3.slide : null;
           if (d3 && say3(d3) > 0 && (!son || son.red || say3(d3) > say3(son) || (say3(d3) === say3(son) && (d3.redler || []).length < (son.redler || []).length))) { hedefliIz.duzelen = (d3.yuva || []).filter((y: any) => B.ekGeri.has(y.i)).length; son = d3; saglayici = saglayici || yazar; } } }
     /* ALE P1-01: v2'de hak yalnız kullanılabilir (denetimden geçmiş) öneri çıktıysa harcanır; sağlayıcı hatası, okunamayan çıktı ve denetim reddi iade. Fiziksel sayaç iade edilmez. */
-    } finally { const ia = s2 ? !(son && !son.red) : !son && sonuclar.every(ekIslenmedi), mS = await ekSonuc(o, bl, kimlik, op, ia, !!(son && !son.red), ek2); if (mS) hakS = mS; else if (ia) hakS = "iade"; }      /* AC-2 (ek2): kullanılabilir öneri → "tutuldu" (hak uygulanınca harcanır), değilse "iade" (harcanmadı); eski kural: son.red = model yanıt verdi → harcandı */
+    } finally { const ia = s2 ? !(son && !son.red) : !son && sonuclar.every(ekIslenmedi), mS = await ekSonuc(o, bl, kimlik, op, ia, !!(son && !son.red), ek2); if (mS) hakS = mS; else if (ia) hakS = "iade"; else if (ek2 && !(op as EkOp).eski) hakS = "sure"; }      /* AC-2 (ek2): kullanılabilir öneri → "tutuldu" (hak uygulanınca harcanır), değilse "iade" (harcanmadı); eski kural: son.red = model yanıt verdi → harcandı */
   } finally { await ekKilitBirak(o, bl, kimlik); }
   const { kalan, hak: hakKal } = await ekHakSon(o, bl, kimlik);
+  if (hakS === "sure") return bos("sure", { neden: "onizleme_sure", kalan, hakKalan: hakKal, hak: "iade", deneme, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0 });      /* AC-4A: tutma 'p' olamadı (işlem süresi doldu): öneri TESLİM EDİLMEZ (uygulansa da onay olmazdı); hak harcanmadı */
   if (son && !son.red) return { yanit: { v: 1, durum: "tamam", rid, saglayici, slide: son, deneme, kalan, hakKalan: hakKal, hak: hakS, ...(hakS === "tutuldu" && opA ? { onay: { id: bl.id, op: (opA as EkOp).id } } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(anIz ? { anlam: anIz } : {}), ...(hedefliIz ? { hedefli: hedefliIz } : {}), ...(yeniden ? { mod: "yeniden" } : {}) }, log: { ev: "asetat_uret", rid, durum: "tamam", saglayici, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0, ...(hedefliIz ? { hedefli: hedefliIz } : {}), ...(s2 ? { s: 2, kabul: (son.yuva || son.maddeler || []).length + (son.ek || []).length, red: (son.redler || []).length } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(anIz ? { anlam: anIz } : {}), ...(yeniden ? { mod: "yeniden" } : {}), ...(bl.db ? { depo: 1 } : {}) } };
   return bos(son && son.red ? "red" : deneme.length ? "hata" : "anahtar_yok", { neden: son && son.red || null, ...(son && son.ayr ? { ayr: son.ayr } : {}), ...(hakemIz ? { hakem: hakemIz } : {}), ...(anIz ? { anlam: anIz } : {}), ...(hedefliIz ? { hedefli: hedefliIz } : {}), deneme, cagri: deneme.length, fiziksel: opA ? (opA as EkOp).f : 0, kalan, hakKalan: hakKal, hak: hakS });
 }
