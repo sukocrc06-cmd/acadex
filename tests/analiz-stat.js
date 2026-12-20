@@ -353,6 +353,16 @@ t('Y7 Stat arayüzü: yeni gruplar menüde, analizler kayıtlı ve yardımlı; v
   ['ckkv', 'ahp', 'dematel', 'irt', 'fsqca', 'nitel', 'kelime', 'biblio'].forEach((k) => { const m = ek.match(new RegExp(`AN\\.${k} = \\{[\\s\\S]*?help: '([^']{200,})`)); assert.ok(m, k); });
   assert.ok(B.SIRA.indexOf('karar.js') < B.SIRA.indexOf('ek13.js') && B.SIRA.indexOf('ek13.js') < B.SIRA.indexOf('app.js')); assert.ok(!/module\.exports = KARAR/.test(B.uret())); assert.match(ek, /GERI\.kaydet\(\); persist\(\); renderAll\(\); APP\.toast\('Kodlar kaydedildi/);
   assert.match(ek, /setDataset\(IO\.fromMatrix\(m\), 'bibliyometri'\)/);
+  assert.match(ek, /KARAR\.biblio\.scopus\(IO\.parseCSV\(t\)\.rows\)/, 'IO.parseCSV {rows, delim} döner: Scopus CSV satırları .rows');
+});
+t('Y8 genel QA (20.12.2026): dar ekranda SEM/PLS/Power menüsüne "Menü" düğmesiyle erişilir; SEM/PLS menüsü Esc ile kapanır; boş protokol sessiz kalmaz; Stat paletinde kodlama aracı ve bibliyometri; kart başlığı sıkışmaz', () => {
+  for (const [m, app] of [['sem', 'sem-app.js'], ['pls', 'pls-app.js'], ['power', 'pw-app.js']]) { const sy = read(`analiz/${m}/kaynak/sayfa.html`), js = read(`analiz/${m}/kaynak/${app}`), css = read(`analiz/${m}/kaynak/style.css`);
+    assert.match(sy, /id="hamMenu"[^>]*aria-expanded="false"/, m); assert.match(js, /classList\.toggle\('mb-acik', ac\)/, m); assert.match(js, /\.mbtn'\)\) setTimeout\(\(\) => document\.body\.classList\.remove\('mb-acik'\), 0\); \}, true\)/, m + ': mbtn stopPropagation yapar, dinleyici yakalama evresinde olmalı');
+    assert.match(css, /@media \(max-width:860px\)\{\.hm-menu\{display:grid\}body\.mb-acik \.menubar\{display:flex/, m); }
+  for (const f of ['analiz/sem/kaynak/sem-app.js', 'analiz/pls/kaynak/pls-app.js']) assert.match(read(f), /if \(e\.key === 'Escape' && acik !== null\) kapa\(\)/, f);
+  assert.match(read('analiz/power/kaynak/pw-app.js'), /if \(b\.dataset\.pk !== 'sil' && !t\) return toast\(/);
+  const app = read(K + 'app.js'); assert.match(app, /l: 'Nitel kodlama aracı'[^}]*dlgKodlama\(\)/); assert.match(app, /l: 'Bibliyometrik veri aç \(WoS \/ Scopus\)'[^}]*dlgBiblio\(\)/);
+  assert.match(read(K + 'style.css'), /\.card-h \.tag\{white-space:nowrap;flex:none\}/); assert.match(read(K + 'ek13.js'), /yil: \['yil'\], yazar: \['yazarlar'\]/, 'içe aktarma sonrası bibliyometri alanları dolu açılır');
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı${atla ? ', ' + atla + ' bölüm atlandı' : ''}`);

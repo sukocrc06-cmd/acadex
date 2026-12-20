@@ -47,8 +47,9 @@ test('rapor sahnesi: hikaye ile ana menüye bağlı, varsayılan son durum, say�
   assert.match(an, /prefers-reduced-motion: no-preference/, 'animasyon yalnız hareket serbestken');
 });
 
-test('içerik: gelmeyen modüller "yakında", Stat yetenekleri ve doğrulama dürüst', () => {
-  for (const m of ['03 · Acadex SEM · yakında', '04 · Acadex PLS · yakında', '05 · Acadex Power · yakında']) assert.ok(an.includes(m), m);
+test('içerik: dört modül açık (beta; 20.12.2026 SEM, PLS, Power yayında), Stat yetenekleri ve doğrulama dürüst', () => {
+  for (const m of ['03 · Acadex SEM · beta', '04 · Acadex PLS · beta', '05 · Acadex Power · beta']) assert.ok(an.includes(m), m);
+  assert.doesNotMatch(an, /Acadex (SEM|PLS|Power) · yakında/, 'yayındaki modül "yakında" görünmez');
   assert.doesNotMatch(an, /açık kaynaklı istatistik kütüphanelerine dayanır/);
   assert.match(an, /SciPy, statsmodels, pingouin ve semopy/);
   assert.doesNotMatch(an, /<h4>Giriş yap<\/h4>/, 'Stat girişsiz açılır');

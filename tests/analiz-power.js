@@ -37,7 +37,7 @@ t('A1 analiz/power/index.html kaynaktan üretilmiş hâliyle birebir (değiştiy
   assert.ok(read('analiz/power/index.html') === B.uret().replace(/\r\n/g, '\n'), 'analiz/power/index.html kaynaktan farklı');
 });
 t('A2 sıra: ortak dosyalar (tr-araclar, marka, bilgi ⓘ, SEM rapor yazıcısı) önce, sonra dağılımlar, motor, kesin testler (PW.TESTLER\'e ekler), metin, grafik, uygulama en son; klasördeki her .js listede', () => {
-  assert.deepEqual(B.SIRA, ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js']);
+  assert.deepEqual(B.SIRA, ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js']);
   const js = fs.readdirSync(path.join(kok, K)).filter((f) => f.endsWith('.js') && f !== 'birlestir.js'); for (const f of js) assert.ok(B.SIRA.includes(f), f + ' SIRA dışında');
 });
 t('A3 yayın: /analiz/power → /analiz/power/, birleştirici yayına girmez; dış adres yalnız Google Fonts ve doi.org; ürün adı "Acadex Power"', () => {

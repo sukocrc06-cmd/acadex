@@ -328,3 +328,6 @@ a.brand{color:inherit;text-decoration:none}
 /* 20.12.2026 Türkiye araçları: kart rehberi, TR etiketi */
 details.rehber{margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;background:rgba(14,165,233,.05)}details.rehber summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--acc)}details.rehber p{margin:8px 0 2px;font-size:.84rem;line-height:1.55}
 .oz-acik{font-size:.8rem;color:var(--mute);line-height:1.5;margin-bottom:10px}.tkay{overflow-x:auto;max-width:100%}.prc-k{display:flex;align-items:center;gap:6px;font-size:.82rem;margin-top:8px}.dlg .inp{padding:5px 8px;font-size:.8rem}
+/* 20.12.2026 QA: kart başlığı sıkışmasın (etiket tek satır, başlık esnek; dar ekranda grup etiketi gizli) */
+.card-h .tag{white-space:nowrap;flex:none}.card-h h3{min-width:0;flex:1 1 auto}.card-h .bilgi-d{flex:none}
+@media (max-width:900px){.card-h .tag{display:none}.card-h{gap:6px;padding:10px 12px;flex-wrap:wrap}.card-h h3{flex:1 1 0}.card-h .acts{order:3;width:100%;margin-left:0;justify-content:flex-end;flex-wrap:wrap}}

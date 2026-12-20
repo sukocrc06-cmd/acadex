@@ -215,3 +215,7 @@ details.duz summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--
 .tez{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg2,transparent);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
 .tez h4{margin:0 0 8px;font-size:1rem}.tez h5{margin:14px 0 6px;font-size:.9rem}.tez p{margin:0 0 10px;text-align:justify}.tez p.kay{padding-left:1.5em;text-indent:-1.5em;font-size:.86rem}
 .fl-k{display:flex;gap:8px;align-items:center;font-size:.85rem;margin:8px 0}
+/* 20.12.2026 QA: dar ekranda menü çubuğu gizliyken "Menü" düğmesi (Dosya, Analiz… öğelerine erişim) */
+.hm-menu{display:none;width:auto!important;padding:0 11px;font-weight:700;font-size:.82rem}
+@media (max-width:860px){.hm-menu{display:grid}body.mb-acik .menubar{display:flex;flex-direction:column;position:fixed;top:56px;left:8px;z-index:59;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;gap:2px}body.mb-acik .menubar .mbtn{text-align:left;padding:11px 12px;border-radius:8px;font-size:.95rem}.menu{left:8px!important;right:8px;top:56px;max-width:calc(100vw - 16px)}.menu .mi{padding:11px 10px}.brand small{display:none}}
+@media (max-width:420px){.brand{font-size:0}.brand small{display:none}}

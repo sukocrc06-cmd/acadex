@@ -314,12 +314,17 @@ button.lnk{border:0;background:none;color:var(--faint);cursor:pointer;font-size:
 
 /* 20.12.2026 Türkiye araçları: kart rehberi, TR etiketi */
 details.rehber{margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;background:rgba(14,165,233,.05)}details.rehber summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--acc)}details.rehber p{margin:8px 0 2px;font-size:.84rem;line-height:1.55}
+/* 20.12.2026 QA: dar ekranda menü çubuğu gizliyken "Menü" düğmesi (Dosya, Analiz… öğelerine erişim) */
+.hm-menu{display:none;width:auto!important;padding:0 11px;font-weight:700;font-size:.82rem}
+@media (max-width:860px){.hm-menu{display:grid}body.mb-acik .menubar{display:flex;flex-direction:column;position:fixed;top:56px;left:8px;z-index:59;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;gap:2px}body.mb-acik .menubar .mbtn{text-align:left;padding:11px 12px;border-radius:8px;font-size:.95rem}.menu{left:8px!important;right:8px;top:56px;max-width:calc(100vw - 16px)}.menu .mi{padding:11px 10px}.brand small{display:none}}
+@media (max-width:420px){.brand{font-size:0}.brand small{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <button class="icon-btn ham" id="hamSol" title="Değişkenler">☰</button>
   <a class="brand" href="../" title="Acadex Analiz ana sayfası"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>SEM</small></a>
+  <button class="icon-btn ham hm-menu" id="hamMenu" title="Menü" aria-label="Menüyü aç" aria-expanded="false">Menü</button>
   <nav class="menubar" id="menubar"></nav>
   <div class="top-right">
     <button class="icon-btn" id="geriBtn" title="Geri al (Ctrl+Z)">↶</button>
@@ -3782,7 +3787,7 @@ const APP = (() => {
     ['Görünüm', [['Model', () => gorunum('model')], ['Çıktı', () => gorunum('cikti')], ['Veri', () => gorunum('veri')], '-', ['Karanlık / açık tema', tema], '-', [() => (dil() === 'tr' ? '✓ ' : '') + 'Çıktı dili: Türkçe', () => dilSec('tr')], [() => (dil() === 'en' ? '✓ ' : '') + 'Çıktı dili: English', () => dilSec('en')], '-', ['Doğrulama raporu (lavaan ile karşılaştır)…', dogrulamaRaporu]]]];
   function menuKur() { const mb = $('#menubar'); mb.innerHTML = MENU.map(([ad], i) => `<button class="mbtn" data-m="${i}">${ad}</button>`).join(''); let acik = null; const kapa = () => { $$('.menu').forEach((m) => m.remove()); $$('.mbtn').forEach((b) => b.classList.remove('open')); acik = null; };
     $$('.mbtn', mb).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const i = +b.dataset.m; if (acik === i) return kapa(); kapa(); acik = i; b.classList.add('open'); const r = b.getBoundingClientRect(), m = h(`<div class="menu" style="left:${r.left}px">${MENU[i][1].map((x, j) => (x === '-' ? '<div class="sep"></div>' : `<button class="mi${menuBilgi(x[0]) ? ' mi-bilgi-var' : ''}" data-j="${j}" ${x[1] ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(typeof x[0] === 'function' ? x[0]() : x[0])}${x[2] ? `<span class="k">${x[2]}</span>` : ''}${menuBilgi(x[0]) ? `<span class="bilgi-d" role="button" tabindex="-1" data-bilgi-mi="${menuBilgi(x[0])}" aria-label="Bilgi">ⓘ</span>` : ''}</button>`)).join('')}</div>`); document.body.appendChild(m); BILGI.stil(); $$('[data-j]', m).forEach((x) => (x.onclick = (ev) => { const f = MENU[i][1][+x.dataset.j][1], bi = ev.target.closest('[data-bilgi-mi]'); kapa(); if (bi) return BILGI.ac(BILGI.sem(bi.dataset.bilgiMi, MENU[i][1][+x.dataset.j][0] && (typeof MENU[i][1][+x.dataset.j][0] === 'function' ? MENU[i][1][+x.dataset.j][0]() : MENU[i][1][+x.dataset.j][0]).replace(/…$/, ''))); if (f) f(); })); }));
-    document.addEventListener('click', kapa); }
+    document.addEventListener('click', kapa); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && acik !== null) kapa(); }); /* 20.12.2026 QA: Esc menüyü kapatır */ }
   function tema() { const d = document.documentElement, yeni = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = yeni; try { localStorage.setItem('acadexSem.tema', yeni); } catch {} TV.ciz(); }
 
   /* ---------- klavye ---------- */
@@ -3800,7 +3805,7 @@ const APP = (() => {
   async function baslat() {
     try { const t = localStorage.getItem('acadexSem.tema'); if (t) document.documentElement.dataset.theme = t; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch {}
     menuKur(); $$('#gsek [data-g]').forEach((b) => (b.onclick = () => gorunum(b.dataset.g))); $('#calistir').onclick = calistir; $('#geriBtn').onclick = geri; $('#ileriBtn').onclick = ileri; $('#temaBtn').onclick = tema;
-    $('#hamSol').onclick = () => document.body.classList.toggle('sol-acik'); $('#hamSag').onclick = () => document.body.classList.toggle('sag-acik');
+    $('#hamSol').onclick = () => document.body.classList.toggle('sol-acik'); /* 20.12.2026 QA: dar ekran menüsü */ const hm = $('#hamMenu'), mbKapa = () => { document.body.classList.remove('mb-acik'); hm && hm.setAttribute('aria-expanded', 'false'); }; if (hm) { hm.onclick = (e) => { e.stopPropagation(); const ac = !document.body.classList.contains('mb-acik'); document.body.classList.toggle('mb-acik', ac); hm.setAttribute('aria-expanded', String(ac)); }; $('#menubar').addEventListener('click', (e) => { if (e.target.closest('.mbtn')) setTimeout(() => document.body.classList.remove('mb-acik'), 0); }, true); document.addEventListener('click', (e) => { if (!e.target.closest('#menubar, #hamMenu')) mbKapa(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') mbKapa(); }); } $('#hamSag').onclick = () => document.body.classList.toggle('sag-acik');
     document.addEventListener('keydown', klavye); document.addEventListener('keyup', (e) => { if (e.key === ' ') { APP.bosluk = false; const t = $('.tuval'); if (t) t.classList.remove('kaydir'); } });
     /* Stat'tan gelen veri önceliklidir; yoksa son proje */
     const q = new URLSearchParams(location.search); let stat = null;

@@ -226,12 +226,17 @@ details.duz summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--
 .tez{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg2,transparent);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
 .tez h4{margin:0 0 8px;font-size:1rem}.tez h5{margin:14px 0 6px;font-size:.9rem}.tez p{margin:0 0 10px;text-align:justify}.tez p.kay{padding-left:1.5em;text-indent:-1.5em;font-size:.86rem}
 .fl-k{display:flex;gap:8px;align-items:center;font-size:.85rem;margin:8px 0}
+/* 20.12.2026 QA: dar ekranda menü çubuğu gizliyken "Menü" düğmesi (Dosya, Analiz… öğelerine erişim) */
+.hm-menu{display:none;width:auto!important;padding:0 11px;font-weight:700;font-size:.82rem}
+@media (max-width:860px){.hm-menu{display:grid}body.mb-acik .menubar{display:flex;flex-direction:column;position:fixed;top:56px;left:8px;z-index:59;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;gap:2px}body.mb-acik .menubar .mbtn{text-align:left;padding:11px 12px;border-radius:8px;font-size:.95rem}.menu{left:8px!important;right:8px;top:56px;max-width:calc(100vw - 16px)}.menu .mi{padding:11px 10px}.brand small{display:none}}
+@media (max-width:420px){.brand{font-size:0}.brand small{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <button class="icon-btn ham" id="hamSol" title="Testler" aria-label="Test listesini aç">☰</button>
   <a class="brand" href="../" title="Acadex Analiz ana sayfası"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>Power</small></a>
+  <button class="icon-btn ham hm-menu" id="hamMenu" title="Menü" aria-label="Menüyü aç" aria-expanded="false">Menü</button>
   <nav class="menubar" id="menubar"></nav>
   <div class="top-right">
     <button class="icon-btn" id="temaBtn" title="Açık / karanlık tema" aria-label="Tema"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
@@ -1950,7 +1955,7 @@ const APP = (() => {
   function sagCiz() { const el = $('#sag');
     el.innerHTML = `<div class="sag-bas"><b>Protokol</b><span>${S.protokol.length}</span><div class="sag-acts"><button data-pk="kop" title="Bütün protokolü panoya kopyala">Kopyala</button><button data-pk="indir" title="Metin dosyası olarak indir">İndir</button><button data-pk="sil" title="Protokolü temizle">Temizle</button></div></div>
       <div class="pk-l">${S.protokol.length ? [...S.protokol].reverse().map((x, i) => `<div class="pk"><pre>${esc(protokolMetin(x))}</pre><button data-pk-sil="${S.protokol.length - 1 - i}" aria-label="Bu kaydı sil" title="Bu kaydı sil">✕</button></div>`).join('') : '<div class="pk-bos">▶ Hesapla ya da Ctrl+Enter her analizi buraya ekler (G*Power protokolü gibi). Girdi değiştikçe sonuç kendiliğinden yenilenir ama protokole yalnız siz eklersiniz.</div>'}</div>`;
-    $$('[data-pk]', el).forEach((b) => (b.onclick = () => { const t = S.protokol.map((x) => protokolMetin(x)).join('\n\n'); if (b.dataset.pk === 'kop') { if (t) kopyala(t); } else if (b.dataset.pk === 'indir') { if (t) indir('acadex-power-protokol.txt', t + '\n', 'text/plain;charset=utf-8'); } else if (S.protokol.length && confirm('Protokoldeki ' + S.protokol.length + ' kayıt silinsin mi?')) { S.protokol = []; sagCiz(); kaydet(); } }));
+    $$('[data-pk]', el).forEach((b) => (b.onclick = () => { const t = S.protokol.map((x) => protokolMetin(x)).join('\n\n'); if (b.dataset.pk !== 'sil' && !t) return toast(S.dil === 'en' ? 'The protocol is empty: add analyses with ▶ Calculate first.' : 'Protokol boş: önce ▶ Hesapla ile analiz ekleyin.'); if (b.dataset.pk === 'kop') kopyala(t); else if (b.dataset.pk === 'indir') indir('acadex-power-protokol.txt', t + '\n', 'text/plain;charset=utf-8'); else if (S.protokol.length && confirm('Protokoldeki ' + S.protokol.length + ' kayıt silinsin mi?')) { S.protokol = []; sagCiz(); kaydet(); } }));
     $$('[data-pk-sil]', el).forEach((b) => (b.onclick = () => { S.protokol.splice(+b.dataset.pkSil, 1); sagCiz(); kaydet(); })); }
   /* ---------- yardımcılar ---------- */
   function toast(m, ms = 2600) { $$('.toast').forEach((x) => x.remove()); const t = h(`<div class="toast" role="status">${esc(m)}</div>`); document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
@@ -2126,7 +2131,7 @@ const APP = (() => {
     menuCiz(); solCiz(); merkezCiz(); sagCiz(); hesapla(false);
     if (ak) { kaydet(); toast(`${ak.kaynak ? ak.kaynak + ' → ' : ''}${PW.testBul(ak.test).ad.tr} · ${PW.TUR[ak.tur].tr.split(':')[0]} aktarıldı. Değerleri kontrol edip ▶ Hesapla ile protokole ekleyin.`, 8000); }
     $('#hesapla').onclick = () => hesapla(true); $('#temaBtn').onclick = tema;
-    $('#hamSol').onclick = () => document.body.classList.toggle('sol-acik'); $('#hamSag').onclick = () => document.body.classList.toggle('sag-acik');
+    $('#hamSol').onclick = () => document.body.classList.toggle('sol-acik'); /* 20.12.2026 QA: dar ekran menüsü */ const hm = $('#hamMenu'), mbKapa = () => { document.body.classList.remove('mb-acik'); hm && hm.setAttribute('aria-expanded', 'false'); }; if (hm) { hm.onclick = (e) => { e.stopPropagation(); const ac = !document.body.classList.contains('mb-acik'); document.body.classList.toggle('mb-acik', ac); hm.setAttribute('aria-expanded', String(ac)); }; $('#menubar').addEventListener('click', (e) => { if (e.target.closest('.mbtn')) setTimeout(() => document.body.classList.remove('mb-acik'), 0); }, true); document.addEventListener('click', (e) => { if (!e.target.closest('#menubar, #hamMenu')) mbKapa(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') mbKapa(); }); } $('#hamSag').onclick = () => document.body.classList.toggle('sag-acik');
     document.addEventListener('click', menuKapa);
     document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); hesapla(true); } if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); const a = $('.ara'); if (a) a.focus(); } if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); projeKaydet(); } if ((e.ctrlKey || e.metaKey) && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); projeAc(); } if (e.key === 'Escape') menuKapa(); }); }
   if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslat); else baslat(); }
