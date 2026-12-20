@@ -180,9 +180,10 @@
       try {
         if (!sb) throw new Error('istemci');
         /* 18.12.2026: 30 deneme × 80 soru ~1,5 MB; denemelerin yalnız künyesi (meta) gelir, sorular açılınca (YD.denemeVeri) */
-        var r = await sb.from('yds_icerik').select('id,bolum,baslik,sira,veri').eq('aktif', true).neq('bolum', 'deneme').order('sira', { ascending: true });
+        /* 21.12.2026: kelime hazinesi (3.000+ kart) da aynı yol: kelime-1 dışındaki kelime satırlarının yalnız künyesi (YD.kelimeVeri) */
+        var r = await sb.from('yds_icerik').select('id,bolum,baslik,sira,veri').eq('aktif', true).neq('bolum', 'deneme').or('bolum.neq.kelime,id.eq.kelime-1').order('sira', { ascending: true });
         if (r.error) throw r.error;
-        var dn = await sb.from('yds_icerik').select('id,bolum,baslik,sira,meta:veri->meta').eq('aktif', true).eq('bolum', 'deneme').order('sira', { ascending: true });
+        var dn = await sb.from('yds_icerik').select('id,bolum,baslik,sira,meta:veri->meta').eq('aktif', true).in('bolum', ['deneme', 'kelime']).neq('id', 'kelime-1').order('sira', { ascending: true });
         if (dn.error) throw dn.error;
         YD.icerik = (Array.isArray(r.data) ? r.data : []).concat(Array.isArray(dn.data) ? dn.data : []); YD.hata = null;
       } catch (e) { YD.hata = e && e.message || 'yuklenemedi'; YD.icerik = []; yukleniyor = null; }
@@ -199,6 +200,7 @@
     var sb = istemci(); if (!sb) return null;
     try { var r = await sb.from('yds_icerik').select('veri').eq('id', id).eq('aktif', true).single(); if (r.error || !r.data) return null; d.veri = r.data.veri; d.meta = d.meta || d.veri.meta; return d.veri; } catch (e) { return null; }
   };
+  YD.kelimeVeri = YD.denemeVeri;   /* aynı tembel yükleme: satırın veri'si ilk istekte */
   YD.anahtar = async function (id) {
     if (YD.anahtarlar[id]) return YD.anahtarlar[id];
     var sb = istemci(); if (!sb) return null;

@@ -13,6 +13,9 @@ const path = require('path');
 const KOK = path.join(__dirname, '..');
 const CIKTI = path.join(KOK, 'supabase', 'migrations', '20261217b_yds_icerik_veri.sql');
 const LAB_CIKTI = path.join(KOK, 'supabase', 'migrations', '20261221_yds_lab.sql');
+const KEL_CIKTI = path.join(KOK, 'supabase', 'migrations', '20261221_yds_kelime.sql');
+/* 21.12.2026 kelime hazinesi: seviyeler (sekme sırası) ve partiler supabase/yds/kelime/parti-NN.js */
+const SEVIYELER = ['temel', 'akademik', 'ileri', 'uzman'];
 const HARF = ['A', 'B', 'C', 'D', 'E'];
 const ROMA = ['I', 'II', 'III', 'IV', 'V'];
 
@@ -25,6 +28,16 @@ function denemeDosyalari() {
   const kl = path.join(KOK, 'supabase', 'yds', 'denemeler');
   if (!fs.existsSync(kl)) return [];
   return fs.readdirSync(kl).filter((f) => /^deneme-\d{2}\.js$/.test(f)).sort().map((f) => require(path.join(kl, f)));
+}
+function kelimePartileri() {
+  const kl = path.join(KOK, 'supabase', 'yds', 'kelime');
+  if (!fs.existsSync(kl)) return [];
+  return fs.readdirSync(kl).filter((f) => /^parti-\d{2}\.js$/.test(f)).sort().map((f) => require(path.join(kl, f)));
+}
+/* kelime satırının künyesi (lobi yalnız bunu çeker; kartlar deste açılınca) */
+function kelimeKunye(seviye, desteler, phrasal) {
+  return { seviye: seviye, desteler: desteler.map(function (d) { return { ad: d.ad, renk: d.renk, n: d.kelimeler.length, ilk: d.kelimeler.slice(0, 3).map(function (w) { return w.w; }) }; }),
+    phrasalN: phrasal.length, phrasalIlk: phrasal.slice(0, 3).map(function (p) { return p.pv; }) };
 }
 function kaynak() {
   const k = (f) => require(path.join(KOK, 'supabase', 'yds', f));
@@ -60,6 +73,15 @@ function satirlar() {
     L.push({ id: l.id, bolum: 'lab', baslik: l.baslik, sira: ++sira, veri: v, anahtar: { cevap: a.cevap, aciklama: a.aciklama } });
   });
   L.push({ id: 'kelime-1', bolum: 'kelime', baslik: 'Akademik kelime desteleri', sira: ++sira, veri: { desteler: K.kel.desteler, phrasal: K.kel.phrasal }, anahtar: null });
+  /* kelime partileri: her parti × seviye bir satır (kelime-<seviye>-NN), ek phrasal kelime-phrasal-NN; sıra 1000+ */
+  kelimePartileri().forEach(function (P) {
+    const nn = String(P.no).padStart(2, '0');
+    SEVIYELER.forEach(function (sv, j) {
+      const ds = (P.seviyeler || {})[sv]; if (!ds || !ds.length) return;
+      L.push({ id: 'kelime-' + sv + '-' + nn, bolum: 'kelime', baslik: 'Kelime · ' + sv + ' · parti ' + P.no, sira: 1000 + P.no * 10 + j, veri: { meta: kelimeKunye(sv, ds, []), desteler: ds, phrasal: [] }, anahtar: null, parti: P.no });
+    });
+    if (P.phrasal && P.phrasal.length) L.push({ id: 'kelime-phrasal-' + nn, bolum: 'kelime', baslik: 'Phrasal verbs · parti ' + P.no, sira: 1000 + P.no * 10 + 9, veri: { meta: kelimeKunye('phrasal', [], P.phrasal), desteler: [], phrasal: P.phrasal }, anahtar: null, parti: P.no });
+  });
   const cevap = {}, aciklama = {};
   const konular = K.kel.dilbilgisi.map(function (g) {
     const a = ayir(g.sorular, g.id);
@@ -140,16 +162,39 @@ function denetle(liste) {
     if (l.sorular.length < 4) hata.push(l.id + ': en az 4 soru');
   });
   K.kel.dilbilgisi.forEach(function (g) { sorulari('dilbilgisi:' + g.id, g.sorular, null, false); if (g.kurallar.length < 3) hata.push(g.id + ': kural az'); });
-  const kelimeler = new Set();
+  const kelimeler = new Set(), turler = /^(n|v|adj|adv|prep|conj|phr v|n\/v|v\/n|adj\/n|n\/adj|adj\/adv|v\/adj|adj\/v)$/;
+  function kelimeDenetle(k, yer) {
+    if (kelimeler.has(k.w)) hata.push('kelime yineleniyor: ' + k.w + ' (' + yer + ')'); kelimeler.add(k.w);
+    if (!k.tr || !k.en || !k.trc || !k.es.length || !k.kalip.length || !k.t) hata.push('kelime eksik: ' + k.w);
+    if (!turler.test(k.t)) hata.push('sözcük türü tanınmıyor: ' + k.w + ' (' + k.t + ')');
+    if (k.en.toLowerCase().indexOf(k.w.slice(0, Math.max(4, k.w.length - 3)).toLowerCase()) < 0) hata.push('örnekte sözcük yok: ' + k.w);
+    if (!bosaltilir(k.en, k.w)) hata.push('örnekte boşluk açılamıyor (çekimli biçim?): ' + k.w);
+    if (!/[.?!]$/.test(k.en.trim()) || !/[.?!]$/.test(k.trc.trim())) hata.push('örnek cümle noktalı değil: ' + k.w);
+  }
   K.kel.desteler.forEach(function (d, i) {
     if (d.kelimeler.length !== 10) hata.push('deste ' + (i + 1) + ': 10 kelime değil');
-    d.kelimeler.forEach(function (k) {
-      if (kelimeler.has(k.w)) hata.push('kelime yineleniyor: ' + k.w); kelimeler.add(k.w);
-      if (!k.tr || !k.en || !k.trc || !k.es.length || !k.kalip.length) hata.push('kelime eksik: ' + k.w);
-      if (k.en.toLowerCase().indexOf(k.w.slice(0, Math.max(4, k.w.length - 3)).toLowerCase()) < 0) hata.push('örnekte sözcük yok: ' + k.w);
+    d.kelimeler.forEach(function (k) { kelimeDenetle(k, 'kelime-1'); });
+  });
+  const phr = new Set();
+  K.kel.phrasal.forEach(function (p) { if (!p.tr || !p.es || !p.en || !p.trc) hata.push('phrasal eksik: ' + p.pv); phr.add(p.pv); });
+  const desteAd = new Set(K.kel.desteler.map(function (d) { return d.ad; }));
+  kelimePartileri().forEach(function (P) {
+    if (!P.no) hata.push('kelime partisinde no yok');
+    Object.keys(P.seviyeler || {}).forEach(function (sv) { if (SEVIYELER.indexOf(sv) < 0) hata.push('kelime partisi ' + P.no + ': bilinmeyen seviye ' + sv); });
+    SEVIYELER.forEach(function (sv) {
+      ((P.seviyeler || {})[sv] || []).forEach(function (d) {
+        if (desteAd.has(d.ad)) hata.push('deste adı yineleniyor: ' + d.ad); desteAd.add(d.ad);
+        if (!/^#[0-9A-Fa-f]{6}$/.test(d.renk || '')) hata.push('deste rengi: ' + d.ad);
+        if (d.kelimeler.length !== 20) hata.push('deste ' + d.ad + ': 20 kelime değil (' + d.kelimeler.length + ')');
+        const trler = new Set();
+        d.kelimeler.forEach(function (k) { kelimeDenetle(k, 'parti ' + P.no + '/' + sv); if (trler.has(k.tr)) hata.push('destede aynı Türkçe karşılık: ' + k.tr); trler.add(k.tr); });
+      });
+    });
+    (P.phrasal || []).forEach(function (p) {
+      if (!p.tr || !p.es || !p.en || !p.trc) hata.push('phrasal eksik: ' + p.pv);
+      if (phr.has(p.pv)) hata.push('phrasal yineleniyor: ' + p.pv); phr.add(p.pv);
     });
   });
-  K.kel.phrasal.forEach(function (p) { if (!p.tr || !p.es || !p.en || !p.trc) hata.push('phrasal eksik: ' + p.pv); });
   liste.forEach(function (r) {
     if (!/^[a-z0-9-]+$/.test(r.id)) hata.push(r.id + ': id biçimi');
     if (idler.has(r.id)) hata.push(r.id + ': yinelenen id'); idler.add(r.id);
@@ -161,6 +206,11 @@ function denetle(liste) {
   return hata;
 }
 
+/* yd-kelime.js bosalt() ile aynı kural: test sorusunda sözcük örnek cümlede boşluğa çevrilebilmeli */
+function bosaltilir(en, w) {
+  const kok = w.split(' ')[0], govde = kok.length > 5 ? kok.slice(0, kok.length - (/[e]$/.test(kok) ? 1 : 2)) : kok;
+  return new RegExp('\\b' + govde.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*', 'i').test(en);
+}
 function sqlMetin(t) { return "'" + String(t).replace(/'/g, "''") + "'"; }
 function sqlJson(o) { return o == null ? 'null' : sqlMetin(JSON.stringify(o)) + '::jsonb'; }
 function sql(liste, bas2) {
@@ -173,6 +223,11 @@ function sql(liste, bas2) {
   }).join('\n') + '\n';
 }
 
+/* kelime partisi satırlarının dosyası */
+function kelimeSql(KELS) {
+  const kelSay = KELS.reduce(function (t, r) { return t + r.veri.desteler.reduce(function (x, d) { return x + d.kelimeler.length; }, 0); }, 0), phrSay = KELS.reduce(function (t, r) { return t + r.veri.phrasal.length; }, 0);
+  return sql(KELS, '-- YDS kelime hazinesi: ' + KELS.length + ' satır, ' + kelSay + ' sözcük + ' + phrSay + ' phrasal (kelime-1 dışında; kelime-1 20261217b\'de). Her partide yeniden üretilir; yeniden çalıştırmak güvenli.\n');
+}
 /* deneme 2+ satırları beşerli gruplara: [2–6], [7–11] … → dosya adı */
 function grupla(liste) {
   const ana = [], gr = {};
@@ -186,19 +241,23 @@ function grupla(liste) {
   return { ana: ana, gruplar: gr };
 }
 
-module.exports = { LAB_CIKTI: LAB_CIKTI, satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
+module.exports = { LAB_CIKTI: LAB_CIKTI, KEL_CIKTI: KEL_CIKTI, kelimeSql: kelimeSql, SEVIYELER: SEVIYELER, kelimePartileri: kelimePartileri, satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
 
 if (require.main === module) {
   const L = satirlar(), h = denetle(L);
   if (h.length) { console.error('İÇERİK HATALI:\n  ' + h.join('\n  ')); process.exit(1); }
   const say = L.reduce(function (t, r) { return t + ((r.veri.sorular || []).length) + ((r.veri.konular || []).reduce(function (x, k) { return x + k.sorular.length; }, 0)); }, 0);
   if (process.argv.indexOf('--denetle') >= 0) { console.log('tamam: ' + L.length + ' satır, ' + say + ' soru'); process.exit(0); }
-  const G = grupla(L);
+  /* 21.12.2026: kelime partisi satırları ayrı dosyada (17b'ye girmez) */
+  const KELS = L.filter(function (r) { return r.bolum === 'kelime' && r.parti; });
+  const G = grupla(L.filter(function (r) { return !(r.bolum === 'kelime' && r.parti); }));
   fs.writeFileSync(CIKTI, sql(G.ana));
   /* 21.12.2026: laboratuvar satırları ayrıca tek dosyada (her yeni partide yeniden üretilir; yalnız bunu çalıştırmak yeter) */
   const LABS = L.filter(function (r) { return r.bolum === 'lab'; }), labSay = LABS.reduce(function (t, r) { return t + r.veri.sorular.length; }, 0);
   fs.writeFileSync(LAB_CIKTI, sql(LABS, '-- YDS laboratuvarları: ' + LABS.length + ' tip, ' + labSay + ' soru (genişletme partileri dahil). Her partide yeniden üretilir; yeniden çalıştırmak güvenli.\n'));
   console.log('yazıldı: ' + path.relative(KOK, LAB_CIKTI) + ' (' + labSay + ' lab sorusu)');
+  fs.writeFileSync(KEL_CIKTI, kelimeSql(KELS));
+  console.log('yazıldı: ' + path.relative(KOK, KEL_CIKTI) + ' (' + KELS.length + ' kelime satırı)');
   console.log('yazıldı: ' + path.relative(KOK, CIKTI) + ' (' + G.ana.length + ' satır)');
   Object.keys(G.gruplar).sort().forEach(function (ad) {
     const r = G.gruplar[ad];

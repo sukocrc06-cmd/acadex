@@ -52,8 +52,10 @@ test('içerik geçerli: deneme 80 soru ÖSYM düzeninde, 10 laboratuvar, 8 deste
 });
 
 test('üretilmiş SQL kaynakla eşit (node tools/yds-veri.js yeniden çalıştırılmış)', () => {
-  const G = V.grupla(SATIR);
+  const G = V.grupla(SATIR.filter((r) => !(r.bolum === 'kelime' && r.parti)));
   assert.equal(read('supabase/migrations/20261217b_yds_icerik_veri.sql'), V.sql(G.ana));
+  assert.equal(read('supabase/migrations/20261221_yds_kelime.sql'), V.kelimeSql(SATIR.filter((r) => r.bolum === 'kelime' && r.parti)), 'kelime hazinesi SQL güncel');
+  assert.ok(!/"kelime-(temel|akademik|ileri|uzman|phrasal)-/.test(read('supabase/migrations/20261217b_yds_icerik_veri.sql')), 'parti satırları 17b\'ye girmez');
   Object.keys(G.gruplar).forEach((ad) => assert.equal(read('supabase/migrations/' + ad), V.sql(G.gruplar[ad], '-- YDS denemeleri ' + G.gruplar[ad].map((x) => x.veri.meta.no).join(', ') + ' (20261217b_yds_icerik_veri.sql\'den sonra)\n'), ad));
 });
 
@@ -78,7 +80,8 @@ test('denemeler: sıralı numara, künye (zorluk + tema), ÖSYM düzeni, cevap d
 
 test('denemeler istemcide tembel: lobi yalnız künye, sorular açılınca; üç zarf', () => {
   const c = read('ingilizce/assets/yd-cekirdek.js'), d = read('ingilizce/assets/yd-deneme.js');
-  assert.match(c, /\.neq\('bolum', 'deneme'\)/); assert.match(c, /select\('id,bolum,baslik,sira,meta:veri->meta'\)\.eq\('aktif', true\)\.eq\('bolum', 'deneme'\)/);
+  assert.match(c, /\.neq\('bolum', 'deneme'\)/); assert.match(c, /select\('id,bolum,baslik,sira,meta:veri->meta'\)\.eq\('aktif', true\)\.in\('bolum', \['deneme', 'kelime'\]\)\.neq\('id', 'kelime-1'\)/);
+  assert.match(c, /\.or\('bolum\.neq\.kelime,id\.eq\.kelime-1'\)/, 'kelime hazinesi satırları açılışta inmez'); assert.match(c, /YD\.kelimeVeri = YD\.denemeVeri/);
   assert.match(c, /YD\.denemeVeri = async function \(id\)/); assert.match(d, /YD\.denemeVeri\(id\)\.then/);
   /* lobi iki katlı: üç mühürlü zarf (orta · sinav · zor) → açılınca kompakt kartlar; geçiş hareket azaltmaya uyar */
   assert.match(d, /var KATLAR = \['orta', 'sinav', 'zor'\]/); assert.match(d, /data-yn-zarf="' \+ kt/); assert.match(d, /data-yn-katlar/); assert.match(d, /YD\.denemeKat/);
@@ -275,6 +278,44 @@ test('karışık pratik: 20 soru, ÖSYM ağırlığında (okuma 3, dil bilgisi 3
   YD.sayfa.lab(kok, []); assert.match(kok.innerHTML, /href="#lab\/karisik"/); assert.match(kok.innerHTML, /href="#lab\/tekrar"/); assert.match(kok.innerHTML, /set<\/span>/);
   YD.sayfa.lab(kok, ['dilbilgisi']); assert.match(kok.innerHTML, /class="kagit yl-set/); assert.match(kok.innerHTML, /href="#lab\/dilbilgisi\/\d+\/zaman"/);
   YD.sayfa.lab(kok, ['karisik']); assert.match(kok.innerHTML, /#lab\/karisik\/yeni/); YD.sayfa.lab(kok, ['tekrar']); assert.match(kok.innerHTML, /Tekrar kutusu/);
+});
+/* 21.12.2026: kelime hazinesi (hedef 3.000 sözcük + 300 phrasal, partiler hâlinde) */
+test('kelime hazinesi: seviye satırları künyeli, desteler 20 kart, sözcük yinelenmez, kelime-1 korunur; SQL ayrı', () => {
+  const kel = SATIR.filter((r) => r.bolum === 'kelime');
+  assert.equal(kel[0].id, 'kelime-1'); assert.equal(kel[0].veri.desteler.length, 8, 'eski 80 sözcük yerinde (ilerleme sözcüğe bağlı)');
+  const P = kel.filter((r) => r.parti); assert.ok(P.length >= 2);
+  P.forEach((r) => { assert.match(r.id, /^kelime-(temel|akademik|ileri|uzman|phrasal)-\d{2}$/); const m = r.veri.meta; assert.ok(m && m.seviye); assert.equal(m.desteler.length, r.veri.desteler.length); m.desteler.forEach((d, i) => { assert.equal(d.n, 20); assert.equal(d.ilk.join(), r.veri.desteler[i].kelimeler.slice(0, 3).map((w) => w.w).join()); }); });
+  const tum = []; kel.forEach((r) => r.veri.desteler.forEach((d) => d.kelimeler.forEach((w) => tum.push(w.w))));
+  assert.equal(new Set(tum).size, tum.length, 'sözcük iki kez yok'); assert.ok(tum.length >= 280);
+  const s = read('supabase/migrations/20261221_yds_kelime.sql'); assert.match(s, /^-- YDS kelime hazinesi: \d+ satır, \d+ sözcük/); assert.ok(!/"cevap"/.test(s));
+});
+test('kelime stüdyosu: seviye sekmeleri, künyeden desteler, karma test (anlam · boşluk · eşanlam · kalıp), günlük hedef, zayıf sözcükler', async () => {
+  const YD = yukle(); yerlestir(YD); const K = YD.kelime, st = YD.durum();
+  /* açılışta kelime-1 dışındaki satırlar yalnız künye: veri yok, meta var */
+  YD.icerik.forEach((r) => { if (r.bolum === 'kelime' && r.id !== 'kelime-1') { r.meta = r.veri.meta; r._v = r.veri; delete r.veri; } });
+  let istek = []; YD.kelimeVeri = async (id) => { istek.push(id); const r = YD.bul(id); r.veri = r._v; return r.veri; };
+  assert.equal(K.SEVIYE.map((s) => s.id).join(), 'temel,akademik,ileri,uzman,phrasal');
+  assert.equal(K.desteler('temel').length, 5); assert.ok(K.desteler('akademik').length >= 8); assert.equal(K.desteler('akademik')[0].id, 'kelime-1:0');
+  assert.equal(K.desteler('phrasal').map((d) => d.n).join(), '20,10'); assert.equal(istek.length, 0, 'künye için kart inmez');
+  const l = await K.desteKart('kelime-temel-01:2'); assert.equal(l.length, 20); assert.deepEqual(istek, ['kelime-temel-01']); assert.equal(l[0].r, 'kelime-temel-01');
+  assert.equal((await K.desteKart('3')).length, 10, 'eski #kelime/deste/3 bağlantısı'); assert.equal((await K.desteKart('phrasal')).length, 20);
+  const t = K.testUret(l, 42); assert.equal(t.length, 10);
+  t.forEach((q) => { assert.equal(q.secenekler.length, 5); assert.equal(new Set(q.secenekler).size, 5); assert.ok(q.dogru >= 0); if (q.tur === 'bosluk' || q.tur === 'kalip') assert.match(q.govde, /----/); });
+  const turler = new Set(t.map((q) => q.tur)); ['anlam', 'bosluk', 'esanlam', 'kalip'].forEach((x) => assert.ok(turler.has(x), x));
+  assert.equal(K.kalipBosalt({ w: 'comply', kalip: ['comply with'] }), '---- with'); assert.equal(K.kalipBosalt({ w: 'rate', kalip: ['rate'] }), null);
+  /* günlük hedef + zayıf */
+  assert.equal(K.hedef(st), 20); st.kelime.hedef = 30; assert.equal(K.hedef(st), 30); st.kelime.hedef = 7; assert.equal(K.hedef(st), 20, 'geçersiz hedef');
+  K.notla(st, 'amount', false, false, 'kelime-temel-01'); K.notla(st, 'average', true); assert.equal(K.bugunYeni(st), 2); assert.equal(st.kelime.kutu.amount.r, 'kelime-temel-01');
+  assert.equal(K.zayifSozcuk(st).length, 0); K.notla(st, 'amount', false); assert.equal(K.zayifSozcuk(st).join(), 'amount'); assert.equal(K.bugunYeni(st), 2, 'aynı sözcük ikinci kez yeni sayılmaz');
+  const b = await K.bugununListesi(st, 'temel', 5); assert.equal(b.length, 5); assert.ok(b.every((w) => !st.kelime.kutu[w.w]));
+  /* lobi: sekmeler, hedef, arama, eski ve yeni rotalar */
+  const kok = { innerHTML: '', setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] };
+  YD.sayfa.kelime(kok, ['s', 'ileri']); assert.equal(YD.durum().kelime.seviye, 'ileri');
+  assert.equal((kok.innerHTML.match(/role="tab"/g) || []).length, 5); assert.match(kok.innerHTML, /aria-selected="true" style="--t:#8A5CF6"/); assert.match(kok.innerHTML, /data-yk-ara/);
+  assert.match(kok.innerHTML, /href="#kelime\/deste\/kelime-ileri-01:0"/); assert.match(kok.innerHTML, /href="#kelime\/bugun"/); assert.match(kok.innerHTML, /href="#kelime\/zayif"/);
+  assert.equal((kok.innerHTML.match(/data-yk-hedef=/g) || []).length, 4);
+  YD.sayfa.kelime(kok, ['s', 'uzman']); assert.match(kok.innerHTML, /hazırlanıyor/);
+  const css = read('ingilizce/assets/yds.css'); ['.yk-sev', '.yk-pano', '.yk-hedef', '.yk-ara', '.yk-pd'].forEach((c) => assert.ok(css.indexOf(c) >= 0, c));
 });
 
 summary();
