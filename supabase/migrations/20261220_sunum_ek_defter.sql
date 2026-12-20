@@ -40,7 +40,8 @@ alter table public.sunum_ek_bilet add constraint sunum_ek_bilet_fiziksel_check c
 create or replace function public.sunum_ek_rezerv(p_ops jsonb, p_tut jsonb, p_t bigint)
 returns int language sql stable set search_path = public as $$
   select count(*)::int from jsonb_each_text(coalesce(p_ops, '{}'::jsonb)) o
-  where o.value in ('r', 'p') and coalesce((p_tut ->> o.key)::bigint, 0) > p_t - 3600000 $$;
+  where (o.value = 'r' and coalesce((p_tut ->> o.key)::bigint, 0) > p_t - 300000)      -- 'r': sağlayıcı çağrısı ≤150 sn sürer; 5 dk sonra ölü sayılır
+     or (o.value = 'p' and coalesce((p_tut ->> o.key)::bigint, 0) > p_t - 3600000) $$;      -- 'p': 60 dk (salınan tutmada tut[op] = 0)
 
 -- kayıt: 20261215 ile aynı + kayit_exp (kayıt imzasının bağlı olduğu ilk bitiş; bilet yenilense de değişmez) + kalıcı satırlar temizlenmez
 create or replace function public.sunum_ek_kaydet(p_id text, p_exp bigint, p_kayit jsonb)
@@ -66,14 +67,27 @@ returns jsonb language sql stable security definer set search_path = public as $
 -- ayırma: hak HARCAMAZ, yalnız TUTAR. Koşul: harcanan + açık tutma < 2 ve fiziksel < 8; işlem kimliği 16 hex, tek kullanımlık, bilet başına en çok 16 işlem.
 -- Dönen sayı = (harcanan + açık tutma), ≥ 1 (eski sunucu yalnız ≥ 1 arar)
 create or replace function public.sunum_ek_ayir(p_id text, p_max int, p_op text)
-returns int language sql volatile security definer set search_path = public as $$
-  update public.sunum_ek_bilet b set ops = b.ops || jsonb_build_object(p_op, 'r'),
-    tut = b.tut || jsonb_build_object(p_op, (extract(epoch from now()) * 1000)::bigint)
-  where b.id = p_id and b.user_id = public.sunum_ek_kim() and b.exp_ms > (extract(epoch from now()) * 1000)::bigint
-    and coalesce(p_op, '') ~ '^[0-9a-f]{16}$' and not (b.ops ? p_op)
-    and b.harcanan + public.sunum_ek_rezerv(b.ops, b.tut, (extract(epoch from now()) * 1000)::bigint) < least(greatest(coalesce(p_max, 0), 0), 2) and b.fiziksel < 8
-    and (select count(*) from jsonb_object_keys(b.ops)) < 16
-  returning b.harcanan + public.sunum_ek_rezerv(b.ops, b.tut, (extract(epoch from now()) * 1000)::bigint) $$;
+returns int language plpgsql volatile security definer set search_path = public as $$
+declare b public.sunum_ek_bilet%rowtype; u uuid := public.sunum_ek_kim(); t bigint := (extract(epoch from now()) * 1000)::bigint;
+  lim int := least(greatest(coalesce(p_max, 0), 0), 2); r int; k text; yeni jsonb;
+begin
+  if u is null or lim < 1 or coalesce(p_op, '') !~ '^[0-9a-f]{16}$' then return null; end if;
+  select * into b from public.sunum_ek_bilet where id = p_id and user_id = u and exp_ms > t for update;
+  if not found or b.ops ? p_op or b.fiziksel >= 8 or (select count(*) from jsonb_object_keys(b.ops)) >= 16 then return null; end if;
+  r := public.sunum_ek_rezerv(b.ops, b.tut, t); yeni := b.tut;
+  -- AC-4A kapanış: kapasite yalnız TERK EDİLMİŞ önizleme tutmalarıyla doluysa (≥10 dk boşta kalmış 'p'; hak harcanmamıştır) en eskisi SALINIR (tut[op] = 0):
+  -- durum 'p' kalır (geç onay mümkün, bkz. onayla), ama artık tutma sayılmaz. Salma hak iadesi değildir: harcanan değişmez, toplam hiçbir yolla artmaz.
+  while b.harcanan + r >= lim and b.harcanan < lim loop
+    select o.key into k from jsonb_each_text(b.ops) o
+      where o.value = 'p' and coalesce((yeni ->> o.key)::bigint, 0) > t - 3600000 and coalesce((yeni ->> o.key)::bigint, 0) <= t - 600000
+      order by (yeni ->> o.key)::bigint, o.key limit 1;
+    exit when k is null;
+    yeni := yeni || jsonb_build_object(k, 0); r := r - 1;
+  end loop;
+  if b.harcanan + r >= lim then return null; end if;
+  update public.sunum_ek_bilet set ops = ops || jsonb_build_object(p_op, 'r'), tut = yeni || jsonb_build_object(p_op, t) where id = p_id;
+  return b.harcanan + r + 1;
+end $$;
 
 -- fiziksel çağrı: yalnız 'r' durumundaki işlem için, fiziksel < 8 iken +1 (ATOMİK). İade edilmez. (20261219 ile aynı)
 create or replace function public.sunum_ek_cagri(p_id text, p_op text)
@@ -85,11 +99,20 @@ returns int language sql volatile security definer set search_path = public as $
 
 -- sağlayıcı bitti: 'r' → 'p' (kullanılabilir öneri teslim edildi; tutma yenilenir) ya da 'v' (hata/ret/boş). HAK HARCANMAZ.
 create or replace function public.sunum_ek_bitir(p_id text, p_op text, p_sonuc text)
-returns boolean language sql volatile security definer set search_path = public as $$
-  update public.sunum_ek_bilet b set ops = jsonb_set(b.ops, array[p_op], to_jsonb(case when p_sonuc = 'p' then 'p' else 'v' end)),
-    tut = case when p_sonuc = 'p' then b.tut || jsonb_build_object(p_op, (extract(epoch from now()) * 1000)::bigint) else b.tut end
-  where b.id = p_id and b.user_id = public.sunum_ek_kim() and coalesce(p_op, '') ~ '^[0-9a-f]{16}$' and b.ops->>p_op = 'r' and p_sonuc in ('p', 'v')
-  returning true $$;
+returns boolean language plpgsql volatile security definer set search_path = public as $$
+declare b public.sunum_ek_bilet%rowtype; u uuid := public.sunum_ek_kim(); t bigint := (extract(epoch from now()) * 1000)::bigint; canli boolean;
+begin
+  if u is null or coalesce(p_op, '') !~ '^[0-9a-f]{16}$' or p_sonuc not in ('p', 'v') then return null; end if;
+  select * into b from public.sunum_ek_bilet where id = p_id and user_id = u for update;
+  if not found or b.ops ->> p_op is distinct from 'r' then return null; end if;
+  -- AC-4A kapanış: süresi dolmuş ('r' ömrü 5 dk) işlem 'p' OLAMAZ (tutma yeniden başlatılamaz): 'v' olur, hak harcanmaz, DÖNÜŞ false → sunucu öneriyi teslim etmez.
+  canli := coalesce((b.tut ->> p_op)::bigint, 0) > t - 300000;
+  if p_sonuc = 'p' and canli then
+    update public.sunum_ek_bilet set ops = jsonb_set(ops, array[p_op], '"p"'::jsonb), tut = tut || jsonb_build_object(p_op, t) where id = p_id; return true;
+  end if;
+  update public.sunum_ek_bilet set ops = jsonb_set(ops, array[p_op], '"v"'::jsonb) where id = p_id;
+  return p_sonuc = 'v';
+end $$;
 
 -- ESKİ sunucu uyumu (20261215 imzası): iade → 'v' (hak harcanmaz); değilse hemen 'c' (eski "teslimde harcanır"). Yalnız süresi dolmamış 'r'.
 create or replace function public.sunum_ek_sonuc(p_id text, p_op text, p_iade boolean)
@@ -112,7 +135,8 @@ begin
   d := b.ops ->> p_op;
   if d is null then return null; end if;
   if d = 'c' then return jsonb_build_object('durum', 'zaten', 'harcanan', b.harcanan, 'fiziksel', b.fiziksel); end if;
-  if d = 'p' and coalesce((b.tut ->> p_op)::bigint, 0) > t - 3600000 and b.harcanan < 2 then
+  -- AC-4A kapanış (geç onay): tutması dolmuş/salınmış 'p' de onaylanır, ancak diğer açık tutmalarla birlikte harcanan 2'yi aşmayacaksa; aksi 'gecersiz' (istemci uzlaştırır).
+  if d = 'p' and b.harcanan < 2 and (coalesce((b.tut ->> p_op)::bigint, 0) > t - 3600000 or b.harcanan + public.sunum_ek_rezerv(b.ops, b.tut, t) < 2) then
     update public.sunum_ek_bilet set harcanan = harcanan + 1, ops = jsonb_set(ops, array[p_op], '"c"'::jsonb) where id = p_id returning * into b;
     return jsonb_build_object('durum', 'tamam', 'harcanan', b.harcanan, 'fiziksel', b.fiziksel);
   end if;

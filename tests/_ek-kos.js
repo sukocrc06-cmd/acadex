@@ -62,16 +62,18 @@ const sunucu = (o) => {
   const ENV = Object.assign({ GROQ_API_KEY: 'test-anahtar', TAVILY_API_KEY: 'test-tavily', SUPABASE_SERVICE_ROLE_KEY: 'test-gizli', GEMINI_API_KEY: 'test-gemini', SUNUM_GROQ_TPM: '30000', SUPABASE_URL: 'http://db.yerel', SUPABASE_ANON_KEY: 'anon' }, o.env || {});
   const S = { faz: 'ana', say: { g: 0, q: 0, rpc: {} }, log: [] }, rpc = (o.depo || pgRpc)(S.say);
   const f = async (url, init) => { url = String(url);
-    if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: SR_TA.map((s) => ({ url: s.url, title: s.title, content: s.snippet, raw_content: s.text, score: 0.8, published_date: s.date })) }) };
+    if (/api\.tavily\.com/.test(url)) return { ok: true, status: 200, json: async () => ({ results: (o.sr || SR_TA).map((s) => ({ url: s.url, title: s.title, content: s.snippet, raw_content: s.text, score: 0.8, published_date: s.date })) }) };
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sys = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
-      if (/SOURCES:/.test(us)) return gm(JSON.stringify(Y_TA));
+      if (/SOURCES:/.test(us)) return gm(JSON.stringify(o.yta || Y_TA));
       if (S.faz === 'once') return hataY(404);
+      if (o.gercek) { S.say.g++; return fetch(url, init); }      /* AC-4A kabul: model destekli işlemlerde GERÇEK Gemini (üretim aşaması taklit kalır; anahtar ortamdan, hiçbir yere yazılmaz) */
       S.say.g++; return o.gemini ? o.gemini(us, sys) : hataY(404); }
     if (!/api\.groq\.com/.test(url)) return hataY(404);
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
     if (/web research/i.test(sys)) return gq(JSON.stringify(F21.arama));
-    if (/SOURCES:/.test(us)) return gq(JSON.stringify(Y_TA));
+    if (/SOURCES:/.test(us)) return gq(JSON.stringify(o.yta || Y_TA));
     if (S.faz === 'once') return gq('{}');
+    if (o.gercek) { S.say.q++; return fetch(url, init); }
     S.say.q++; return o.groq ? o.groq(us, sys) : gq('{}'); };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
   const istemci = (u, k, opt) => { const uid = String((opt && opt.global && opt.global.headers && opt.global.headers.Authorization) || '').replace(/^Bearer /, '');
