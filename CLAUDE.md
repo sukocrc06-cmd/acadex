@@ -193,4 +193,4 @@ node tests/<dosya>.js          # iterasyon sırasında SADECE ilgili dosya
 
 - Log varsa **önce logu kodla eşleştir**, tahmin yürütme.
 - Edge function logunda zaman damgaları mikrosaniyedir; ilk `Istek alindi` satırını sıfır kabul edip çıkarırsan gerçek süre çizelgesi çıkar.
-- Bir UI hatasında "düzelttim" demeden önce o kodun **gerçekten ekrana çizen yol** olduğunu doğrula (bkz. Bölüm 4).
+- Bir UI hatasında "düzelttim" demeden önce o kodun **gerçekten ekrana çizen yol** olduğunu doğrula (bkz. Bölüm 4).
