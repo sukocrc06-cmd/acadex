@@ -14,6 +14,7 @@ const PRELUDE = PSON < 0 ? PRE : PRE.slice(0, PSON);
 const SON = '  if (me()) boot();\n\n  })();', INK = readSource('js/acadex-ink.js').replace(SON, "  window.__X = { ic: function (src) { return eval(src); } };\n" + SON);
 const PM = { title: 'AC4A', sub: 't', lang: 'tr', source: 'topic', sourceId: null, yol: { k: 'research', yedek: 0 }, sources: [], istek: 4 };
 const SL = [{ k: 'cover', t: 'AC4A', b: [] }, { k: 'list', t: 'Yer tutucu', b: ['a', 'b', 'c'] }, { k: 'end', t: 'Teşekkürler', b: [] }];
+const PPTX_EV = ` try { var P0 = window.PptxGenJS; window.__pptx = []; if (P0) P0.prototype.writeFile = function (q) { var me = this; return me.write({ outputType: 'base64' }).then(function (b) { window.__pptx.push({ ad: q && q.fileName, b64: b }); return q && q.fileName; }); }; await X.ic('exportPptx')(null); if (!window.__pptx.length) await X.ic('exportPptx')(null); o.pptx = window.__pptx.length ? window.__pptx[window.__pptx.length - 1].b64 : null; o.pptxN = window.__pptx.length; } catch (ep) { o.pptxHata = String(ep && ep.message || ep); }`;      /* eval kipinde de PPTX alınabilsin (AC-4B kapanış: eksen testleri) */
 /* op: { deste, slayt, istek, ekran } → tek sayfada tek işlem */
 const govde = (op) => PRELUDE + `
   await sakin(); d.querySelector('[data-newdeck]').click(); S.temaSec(TEMA); S.set(${JSON.stringify(SL)}, ${JSON.stringify(PM)}); S.bas('new'); await sakin(); await bekle(3000); await dur(1500);
@@ -23,7 +24,7 @@ const govde = (op) => PRELUDE + `
   var ol = function () { var el = X.ic('deck.slides[' + I + '].els.filter(function (e) { return e && e.type === "table"; })[0]'); return el; };
   d.querySelector('[data-thumbs] [data-go="' + I + '"]').click(); await bekle(600);
   var o = {}; o.once = ozet(); o.tumOnce = tum(); o.undo0 = X.ic('undoS.length'); var olc = function () { return X.ic('(function () { var e = ac4TabloEl(deck.slides[' + I + ']); return e ? JSON.stringify(ac4Olc(e, deck.slides[' + I + '])) : null; })()'); }; o.olc0 = (function () { try { return olc(); } catch (e) { return null; } })();
-  ${op.eval ? `var ev = ${JSON.stringify(op.eval)}, evS = []; for (var q = 0; q < ev.length; q++) { try { if (ev[q] === '@bekle') { await bekle(3000); evS.push(null); continue; } evS.push(X.ic(ev[q])); } catch (ee) { evS.push('HATA ' + (ee && ee.message)); } } o.ev = evS;` : ''}
+  ${op.eval ? `var ev = ${JSON.stringify(op.eval)}, evS = []; for (var q = 0; q < ev.length; q++) { try { if (ev[q] === '@bekle') { await bekle(3000); evS.push(null); continue; } evS.push(X.ic(ev[q])); } catch (ee) { evS.push('HATA ' + (ee && ee.message)); } } o.ev = evS;${op.pptx ? PPTX_EV : ''}` : ''}
   if (!o.ev) {
   d.querySelector('[data-yo-ac]').click(); await bekle(500); var g = d.querySelector('[data-yo]'); o.form = (g.textContent || '').replace(/\\s+/g, ' ').slice(0, 500);
   var ta = g.querySelector('[data-yo-ist]'); if (!ta) { o.hata = 'istek alanı yok'; R.o = o; } else {
