@@ -239,6 +239,9 @@ GP = [
   {'id': 'z_lojistik', 'tur': 'uzlasma', 'p': dict(p1=.7, p0=.3, R2=.4, xdag='ikili', xpi=.1, xort=0, xss=1, N=1386, kuyruk=2, q=1), 'kritik': 3.454879, 'tol': 2e-6, 'kaynak': 'Faul ve ark. (2009), lojistik (Demidenko, varyans düzeltmesiz)'},
   {'id': 'z_poisson', 'tur': 'apriori', 'p': dict(expb1=1.3, expb0=.85, t=1, R2=0, xdag='ikili', xpi=.5, xort=0, xss=1, yontem='signorini', kuyruk=1, alfa=.05, hedef=.95), 'N': 697, 'kaynak': 'Faul ve ark. (2009), Poisson (Signorini)'},
   {'id': 'z_poisson', 'tur': 'apriori', 'p': dict(expb1=1.3, expb0=.85, t=1, R2=0, xdag='ikili', xpi=.5, xort=0, xss=1, yontem='wald', kuyruk=1, alfa=.05, hedef=.95), 'N': 655, 'kaynak': 'Faul ve ark. (2009), Poisson (Demidenko)'},
+  {'id': 'w_bag', 'tur': 'posthoc', 'p': dict(dz=.5, ana='normal', kuyruk=1, alfa=0.008080933, N=101), 'ncp': 4.9103945, 'kritik': 2.4487178, 'guc': .9924504, 'tol': 1e-6, 'kaynak': 'G*Power çıktısı (ResearchGate öğretici PDF): Wilcoxon eşleştirilmiş, A.R.E., sd = N·k − 1 = 95.4478955'},
+  {'id': 'w_bag', 'tur': 'apriori', 'p': dict(dz=.5, ana='normal', kuyruk=1, alfa=0.008080933, hedef=0.9919191), 'N': 101, 'kaynak': 'Aynı G*Power çıktısı, a priori'},
+  {'id': 'f_rm_ic', 'tur': 'apriori', 'p': dict(f=.25, k=1, m=3, rho=.5, eps=1, mod='gpower', alfa=.05, hedef=.8), 'N': 28, 'ncp': 10.5, 'kritik': 3.168246, 'df': 2, 'guc': .8124546, 'kaynak': 'G*Power çıktısı (PMC4032680 Tablo 2): tekrarlı ölçümler, grup içi'},
   {'id': 'z_tetra', 'tur': 'apriori', 'p': dict(r=.334, r0=0, pa=.602, pb=.582, kuyruk=1, alfa=.05, hedef=.95), 'N': 229, 'Ntol': 1, 'kaynak': 'Faul ve ark. (2009), tetrakorik (Brown-Benedetti varyansı; bizim delta yöntemi N* = 229,04 → 230)'}
 ]
 # a priori / duyarlılık / ölçüt / uzlaşma referansı: scipy ile bağımsız çözüm
@@ -267,5 +270,30 @@ DAGILIM = {'nct': [[t, v, d, S.nct.cdf(t, v, d), S.nct.sf(t, v, d)] for t, v, d 
   'qt': [[a, v, S.t.isf(a, v)] for a, v in [(.025, 208), (.05, 5), (.0005, 3), (.4, 30), (1e-6, 12.5)]],
   'qn': [[p, S.norm.ppf(p)] for p in [1e-10, .025, .5, .975, .99999]],
   'qc': [[a, v, S.chi2.isf(a, v), S.chi2.ppf(a, v)] for a, v in [(.05, 1), (.001, 20), (.975, 9), (.5, 3.5)]]}
-json.dump({'dagilim': DAGILIM, '_not': 'Bağımsız referans: scipy %s (nct, ncx2, norm, chi2, brentq). "gpower" alanı G*Power 3.1 kılavuzu ve Faul ve ark. (2009) yayımlanmış örnekleri.' % __import__('scipy').__version__, 'vaka': VAKA, 'gpower': GP, 'coz': COZ}, open(os.path.join(K, 'power-ref.json'), 'w'), ensure_ascii=False, indent=0)
+# --- Faz 4: etki büyüklüğü hesaplayıcıları (bağımsız formüller) ve hesap makinesi ---
+BEL = []
+def bel(an, y, g, v): BEL.append({'an': an, 'y': y, 'g': g, 'deger': float(v)})
+bel('d', 'ort', dict(m1=10, m2=12.5, s1=4, s2=5, n1=0, n2=0), 2.5/math.sqrt((16+25)/2))
+bel('d', 'ort', dict(m1=10, m2=12.5, s1=4, s2=5, n1=20, n2=35), 2.5/math.sqrt((19*16+34*25)/53))
+bel('d', 't', dict(t=2.4, n1=25, n2=30), 2.4*math.sqrt(1/25+1/30)); bel('d', 'r', dict(r=.3), 2*.3/math.sqrt(1-.09)); bel('d', 'or', dict(**{'or': 2.5}), math.log(2.5)*math.sqrt(3)/math.pi); bel('d', 'eta', dict(eta2=.06), 2*math.sqrt(.06/.94))
+bel('d1', 'ort', dict(m=103, m0=100, s=15), .2); bel('d1', 't', dict(t=2.2, N=40), 2.2/math.sqrt(40))
+bel('dz', 'ort', dict(m1=10, m2=11.2, s1=2, s2=2.5, r=.6), 1.2/math.sqrt(4+6.25-2*.6*2*2.5)); bel('dz', 'fark', dict(md=1.1, sd=2.3), 1.1/2.3); bel('dz', 't', dict(t=3, N=36), .5); bel('dz', 'dav', dict(d=.5, r=.7), .5/math.sqrt(2*.3))
+bel('r', 'd', dict(d=.8, n1=40, n2=60), .8/math.sqrt(.64+100**2/(40*60))); bel('r', 'r2', dict(r2=.16), .4); bel('r', 't', dict(t=2.5, sd=40), 2.5/math.sqrt(6.25+40))
+m_ = np.array([2, 3, 2, 5.]); n_ = np.array([5, 6, 6, 5.]); mu = (m_*n_).sum()/n_.sum()
+bel('f', 'ort', dict(ort='2, 3, 2, 5', s=2, n='5, 6, 6, 5'), math.sqrt(((m_-mu)**2*n_).sum()/n_.sum())/2)
+bel('f', 'ort', dict(ort='1.5, 2, 3, 4', s=2, n=''), math.sqrt(((np.array([1.5, 2, 3, 4])-2.625)**2).mean())/2)
+bel('f', 'eta', dict(eta2=.06), math.sqrt(.06/.94)); bel('f', 'F', dict(F=4, df1=2, df2=60), math.sqrt((8/68)/(1-8/68)))
+bel('f2', 'R2', dict(R2=.1), .1/.9); bel('f2', 'artis', dict(R2t=.3, R2i=.25), .0714286); bel('f2', 'kismi', dict(pr2=.0666667), .0666667/(1-.0666667)); bel('f2', 'F', dict(F=4, df1=3, df2=96), .125)
+bel('w', 'oran', dict(p0='0.25, 0.25, 0.25, 0.25', p1='0.4, 0.2, 0.2, 0.2'), math.sqrt(((.15)**2+3*(.05)**2)/.25))
+P_ = np.array([[.3, .2], [.1, .4]]); ri = P_.sum(1); cj = P_.sum(0); bel('w', 'tablo', dict(t='0.3, 0.2; 0.1, 0.4'), math.sqrt((((P_-np.outer(ri, cj))**2)/np.outer(ri, cj)).sum()))
+bel('w', 'V', dict(V=.2, r=3, c=4), .2*math.sqrt(2)); bel('w', 'x2', dict(x2=10, N=200), math.sqrt(.05))
+bel('q', 'r', dict(r1=.5, r2=.3), math.atanh(.5)-math.atanh(.3)); bel('f2V', 'V', dict(V=.1791, s=1), .1791/(1-.1791)); bel('f2V', 'eta', dict(eta2=.1), .1/.9)
+Sg = np.array([[56.79, 11.98], [11.98, 29.28]]); dm = np.array([1.88, 1.88]); bel('D', 'mah', dict(m='1.88, 1.88', S='56.79, 11.98; 11.98, 29.28'), math.sqrt(dm @ np.linalg.solve(Sg, dm)))
+bel('oranv', 'ss', dict(s1=1.2, s0=1), 1.44); bel('g', 'p', dict(p=.65, p0=.5), .15); bel('OR', 'p', dict(p12=.08, p21=.32), .25)
+bel('p2', 'or', dict(p1=.3, **{'or': 2}), (2*.3/.7)/(1+2*.3/.7)); bel('p2', 'rr', dict(p1=.3, rr=1.5), .45); bel('p1', 'or', dict(p0=.1, **{'or': 1.5}), (1.5*.1/.9)/(1+1.5*.1/.9)); bel('expb1', 'oran', dict(l1=1.105, l0=.85), 1.3); bel('rho2', 'R2', dict(R2=.1), .1)
+HES = [['normal', 'cdf', 1.96, {}, S.norm.cdf(1.96)], ['normal', 'ters', .975, {}, S.norm.ppf(.975)], ['t', 'ust', 2.1, {'sd': 20}, S.t.sf(2.1, 20)], ['t', 'ters', .95, {'sd': 12}, S.t.ppf(.95, 12)], ['nt', 'cdf', 2, {'sd': 15, 'δ': 1.5}, S.nct.cdf(2, 15, 1.5)],
+  ['x2', 'ters', .95, {'sd': 4}, S.chi2.ppf(.95, 4)], ['nx2', 'ust', 9.49, {'sd': 4, 'λ': 6}, S.ncx2.sf(9.49, 4, 6)], ['F', 'ters', .95, {'sd1': 3, 'sd2': 40}, S.f.ppf(.95, 3, 40)], ['nF', 'ust', 2.84, {'sd1': 3, 'sd2': 40, 'λ': 10}, S.ncf.sf(2.84, 3, 40, 10)],
+  ['binom', 'cdf', 7, {'n': 20, 'π': .4}, S.binom.cdf(7, 20, .4)], ['binom', 'pdf', 7, {'n': 20, 'π': .4}, S.binom.pmf(7, 20, .4)], ['r', 'cdf', .2, {'ρ': .3, 'N': 30}, r_cdf(.2, .3, 30)]]
+HES = [[a, b, c, d, float(e)] for a, b, c, d, e in HES]
+json.dump({'belirle': BEL, 'hesap': HES, 'dagilim': DAGILIM, '_not': 'Bağımsız referans: scipy %s (nct, ncx2, norm, chi2, brentq). "gpower" alanı G*Power 3.1 kılavuzu ve Faul ve ark. (2009) yayımlanmış örnekleri.' % __import__('scipy').__version__, 'vaka': VAKA, 'gpower': GP, 'coz': COZ}, open(os.path.join(K, 'power-ref.json'), 'w'), ensure_ascii=False, indent=0)
 print(len(VAKA), len(GP), len(COZ)); print(COZ)

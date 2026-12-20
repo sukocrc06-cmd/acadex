@@ -197,3 +197,12 @@ details.kay div{padding-left:2em;text-indent:-2em;margin-top:4px}
 @media (max-width:1180px){.ana{grid-template-columns:250px 1fr}.sag{position:fixed;right:0;top:56px;bottom:0;width:min(340px,92vw);transform:translateX(100%);transition:transform .2s;z-index:40;box-shadow:var(--shadow)}.sag-acik .sag{transform:none}#hamSag{display:grid}}
 @media (max-width:860px){.ana{grid-template-columns:1fr}.sol{position:fixed;left:0;top:56px;bottom:0;width:min(300px,88vw);transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:var(--shadow)}.sol-acik .sol{transform:none}#hamSol{display:grid}.iki-sut{grid-template-columns:1fr}.turlar{grid-template-columns:repeat(2,1fr)}.menubar{display:none}.run-btn kbd{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Faz 4 */
+.cohen .belirle{border-style:dashed;color:var(--mod);border-color:var(--mod);margin-left:auto}
+.dlg.genis{width:min(980px,100%)}
+.dlg-alt{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.xy-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.xy-tab{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.sec-l{display:flex;flex-direction:column;gap:4px}
+.sec-l .tl-t{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
+.sec-l .tl-t small{color:var(--mute);font-weight:500}
