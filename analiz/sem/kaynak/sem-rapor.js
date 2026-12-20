@@ -54,8 +54,10 @@ const RAPOR = (() => {
   function docx(parcalar, meta = {}) {
     RDIL = meta.dil === 'en' ? 'en' : 'tr'; RVRG = meta.ondalik === ','; RBOL = /^\d{1,2}$/.test(String(meta.bolum || '')) ? String(meta.bolum) : '';
     let tNo = 0, rNo = 0; const resimler = [];
-    const govde = parcalar.map((p) => {
-      if (p.tur === 'baslik') return para(kosu(p.metin, { b: true, sz: 32 }), { stil: 'Heading1', sonra: 200 });
+    /* 20.12.2026 Acadex tasarımı (analiz/ortak/marka.js): meta.markaMod verilirse kapak + üst/alt bilgi; gövde ve tablolar APA olarak kalır */
+    const MK = meta.markaMod && typeof MARKA !== 'undefined' ? MARKA.word(meta.markaMod, Object.assign({}, meta, { icerik: parcalar.filter((p) => p.tur === 'altbaslik').map((p) => p.metin) })) : null;
+    const govde = (MK ? MK.kapak : '') + parcalar.map((p) => {
+      if (p.tur === 'baslik') return MK ? '' : para(kosu(p.metin, { b: true, sz: 32 }), { stil: 'Heading1', sonra: 200 });
       if (p.tur === 'altbaslik') return para(kosu(p.metin, { b: true, sz: 26 }), { stil: 'Heading2', once: 360, sonra: 120, sayfaSonu: !!p.sayfaSonu });
       if (p.tur === 'paragraf') return para(zengin(p.ham ? p.metin : vrg(p.metin)), { sonra: 160 });
       if (p.tur === 'not') return para(zengin(p.ham ? p.metin : vrg(p.metin), { sz: 18 }), { sonra: 120 });
@@ -64,13 +66,13 @@ const RAPOR = (() => {
       return '';
     }).join('');
     const ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
-    const belge = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${ns}><w:body>${govde}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const belge = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${ns}><w:body>${govde}<w:sectPr>${MK ? MK.bolum : ''}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
     const stil = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="${meta.dil === 'en' ? 'en-US' : 'tr-TR'}"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>`;
-    const tur = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
+    const tur = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${MK ? MK.turler : ''}</Types>`;
     const kok = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
-    const iliski = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStil" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${resimler.map((r) => `<Relationship Id="rIdResim${r.no}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/sekil${r.no}.png"/>`).join('')}</Relationships>`;
+    const iliski = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStil" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${MK ? MK.iliskiler : ''}${resimler.map((r) => `<Relationship Id="rIdResim${r.no}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/sekil${r.no}.png"/>`).join('')}</Relationships>`;
     const core = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(meta.baslik || 'Acadex SEM raporu')}</dc:title><dc:creator>${x(meta.uygulama || 'Acadex SEM')}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date(meta.zaman || Date.now()).toISOString().replace(/\.\d+Z$/, 'Z')}</dcterms:created></cp:coreProperties>`;
-    return zip([{ ad: '[Content_Types].xml', veri: tur }, { ad: '_rels/.rels', veri: kok }, { ad: 'docProps/core.xml', veri: core }, { ad: 'word/document.xml', veri: belge }, { ad: 'word/styles.xml', veri: stil }, { ad: 'word/_rels/document.xml.rels', veri: iliski }, ...resimler.map((r) => ({ ad: `word/media/sekil${r.no}.png`, veri: r.veri }))]);
+    return zip([{ ad: '[Content_Types].xml', veri: tur }, { ad: '_rels/.rels', veri: kok }, { ad: 'docProps/core.xml', veri: core }, { ad: 'word/document.xml', veri: belge }, { ad: 'word/styles.xml', veri: stil }, { ad: 'word/_rels/document.xml.rels', veri: iliski }, ...resimler.map((r) => ({ ad: `word/media/sekil${r.no}.png`, veri: r.veri })), ...(MK ? MK.dosyalar : [])]);
   }
   /* ---------- kart HTML'i → yapı (tarayıcıda; DOMParser) ---------- */
   const temiz = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -90,14 +92,7 @@ const RAPOR = (() => {
   /* metin hücresi → sayı (Excel): "0.123", "-1.5", ".05" → sayı; "***", "[a, b]" metin kalır */
   const sayiMi = (s) => /^[−-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(String(s).trim());
   const sayiya = (s) => (sayiMi(s) ? +String(s).trim().replace('−', '-') : s);
-  /* SheetJS çalışma kitabı: her kart bir sayfa (ad ≤ 31, yinelenmez) */
-  function xlsxKitap(XLSX, kartlar) {
-    const wb = XLSX.utils.book_new(), adlar = new Set();
-    for (const k of kartlar) { const aoa = [[k.baslik], []]; for (const p of k.parcalar) { if (p.tur === 'tablo') { if (p.baslik) aoa.push([p.baslik]); if (p.bas.length) aoa.push(p.bas); for (const r of p.satirlar) aoa.push(r.map(sayiya)); if (p.not) aoa.push(['Not: ' + p.not]); aoa.push([]); } else aoa.push([p.metin], []); }
-      let ad = k.baslik.replace(/[\\/?*[\]:]/g, ' ').slice(0, 28).trim() || 'Sayfa', n = 2; while (adlar.has(ad.toLowerCase())) ad = ad.slice(0, 26) + ' ' + n++; adlar.add(ad.toLowerCase());
-      const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 42 }, ...Array.from({ length: 12 }, () => ({ wch: 13 }))]; XLSX.utils.book_append_sheet(wb, ws, ad); }
-    return wb;
-  }
+  /* Excel çalışma kitabı artık analiz/ortak/marka.js (MARKA.xlsx) ile yazılır: biçimli, SheetJS gerekmez (20.12.2026) */
   /* ---------- şekil başlığı: AMOS metin makroları ---------- */
   const MAKRO = { cmin: 'χ²', df: 'sd', p: 'p', cmindf: 'χ²/sd', cfi: 'CFI', tli: 'TLI', nfi: 'NFI', rmsea: 'RMSEA', srmr: 'SRMR', gfi: 'GFI', agfi: 'AGFI', aic: 'AIC', bic: 'BIC', n: 'N', grup: 'grup', model: 'model', yontem: 'yöntem', tarih: 'tarih' };
   function makroDoldur(metin, u, ek = {}) {
@@ -105,6 +100,6 @@ const RAPOR = (() => {
     const deger = { cmin: u && u.chi2 != null ? (+u.chi2).toFixed(2) : '—', df: u && u.df != null ? String(u.df) : '—', p: u && u.p != null ? (u.p < 0.001 ? '< .001' : f(u.p)) : '—', cmindf: u ? f(u.cmindf, 2) : '—', cfi: u ? f(u.cfi) : '—', tli: u ? f(u.tli) : '—', nfi: u ? f(u.nfi) : '—', rmsea: u ? f(u.rmsea) : '—', srmr: u ? f(u.srmr) : '—', gfi: u ? f(u.gfi) : '—', agfi: u ? f(u.agfi) : '—', aic: u && u.aic != null ? (+u.aic).toFixed(2) : '—', bic: u && u.bicLL != null ? (+u.bicLL).toFixed(2) : '—', n: u && u.N != null ? String(u.N) : '—', grup: ek.grup || '', model: ek.model || '', yontem: ek.yontem || '', tarih: new Date().toLocaleDateString('tr-TR') };
     return String(metin).replace(/\\([a-z]+)/gi, (m, k) => (Object.prototype.hasOwnProperty.call(deger, k.toLowerCase()) ? deger[k.toLowerCase()] : m));
   }
-  return { zip, crc32, docx, kartParcala, xlsxKitap, makroDoldur, MAKRO, sayiya };
+  return { zip, crc32, docx, kartParcala, makroDoldur, MAKRO, sayiya };
 })();
 if (typeof module !== 'undefined') module.exports = RAPOR;

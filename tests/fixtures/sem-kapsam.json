@@ -559,8 +559,8 @@
    "faz": 6,
    "durum": 1,
    "kanit": {
-    "dosya": "analiz/sem/kaynak/sem-rapor.js",
-    "desen": "function docx[^]*function xlsxKitap"
+    "dosya": "analiz/sem/kaynak/sem-app.js",
+    "desen": "RAPOR\\.docx\\([^]*MARKA\\.xlsx\\('sem'"
    }
   },
   {
