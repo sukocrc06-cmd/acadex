@@ -65,6 +65,89 @@ def guc(id, p):
         d1, d2, r = n2-1, n1-1, p['oranv']
         if k == 2: return S.f.cdf(S.f.ppf(a/2, d1, d2)/r, d1, d2) + S.f.sf(S.f.isf(a/2, d1, d2)/r, d1, d2)
         return S.f.sf(S.f.isf(a, d1, d2)/r, d1, d2) if r > 1 else S.f.cdf(S.f.ppf(a, d1, d2)/r, d1, d2)
+# --- Faz 3: kesin testler ve genelleştirilmiş regresyon (bağımsız: scipy.stats binom/fisher_exact/barnard_exact, mpmath, quad) ---
+import mpmath as mp
+from scipy.integrate import quad
+from scipy.stats import fisher_exact, barnard_exact, multivariate_normal as MVN
+def r_cdf(x, rho, n):
+    mp.mp.dps = 30
+    f = lambda r: (n-2)*mp.gamma(n-1)*(1-rho**2)**((n-1)/2.)*(1-r*r)**((n-4)/2.)/(mp.sqrt(2*mp.pi)*mp.gamma(n-mp.mpf(1)/2)*(1-rho*r)**(n-mp.mpf(3)/2))*mp.hyp2f1(.5, .5, n-.5, (1+rho*r)/2)
+    return float(mp.quad(f, [-1, x]))
+def r_inv(p, rho, n): return brentq(lambda x: r_cdf(x, rho, n) - p, -0.999999, 0.999999, xtol=1e-12)
+def binkrit(n, p0, a, yon):
+    f = S.binom.pmf(np.arange(n+1), n, p0); lo, hi = -1, n+1; aa = a/2 if yon == 'iki' else a
+    if yon != 'alt':
+        s = 0
+        for x in range(n, -1, -1):
+            if s + f[x] > aa + 1e-15: break
+            s += f[x]; hi = x
+    if yon != 'ust':
+        s = 0
+        for x in range(n+1):
+            if s + f[x] > aa + 1e-15: break
+            s += f[x]; lo = x
+    return lo, hi
+def binpow(n, p0, p1, a, k):
+    lo, hi = binkrit(n, p0, a, 'iki' if k == 2 else ('ust' if p1 > p0 else 'alt'))
+    return S.binom.cdf(lo, n, p1) + (S.binom.sf(hi-1, n, p1) if hi <= n else 0)
+def guc3(id, p):
+    a, k = p.get('alfa'), p.get('kuyruk', 2); N = p.get('N'); n1, n2 = p.get('n1'), p.get('n2')
+    if id == 'e_r':
+        up = p['r'] > p['r0']
+        if k == 2: lo, hi = r_inv(a/2, p['r0'], N), r_inv(1-a/2, p['r0'], N); return r_cdf(lo, p['r'], N) + 1 - r_cdf(hi, p['r'], N)
+        if up: return 1 - r_cdf(r_inv(1-a, p['r0'], N), p['r'], N)
+        return r_cdf(r_inv(a, p['r0'], N), p['r'], N)
+    if id == 'e_regrast':
+        m = p['p']; v = (N-1)/2; b = (N-m-1)/2
+        def cdf(x, r2):
+            if r2 == 0: return S.beta.cdf(x, m/2, b)
+            ks = np.arange(0, 4000); w = S.nbinom.pmf(ks, v, 1-r2); return float(np.sum(w*S.beta.cdf(x, m/2+ks, b)))
+        def inv(q, r2): return brentq(lambda x: cdf(x, r2) - q, 1e-12, 1-1e-12, xtol=1e-14)
+        up = p['rho2'] > p['rho02']
+        if up: return 1 - cdf(inv(1-a, p['rho02']), p['rho2'])
+        return cdf(inv(a, p['rho02']), p['rho2'])
+    if id == 'e_binom': return binpow(N, p['p0'], p['p0']+p['g'], a, k)
+    if id == 'e_isaret': return binpow(N, .5, .5+p['g'], a, k)
+    if id == 'e_genel': return binpow(N, p['p0'], p['p1'], a, k)
+    if id == 'e_mcnemar':
+        p1 = p['OR']/(1+p['OR']); return float(sum(S.binom.pmf(nd, N, p['piD'])*binpow(nd, .5, p1, a, k) for nd in range(N+1)))
+    if id == 'e_fisher':
+        g = 0
+        for x1 in range(n1+1):
+            for x2 in range(n2+1):
+                alt = 'two-sided' if k == 2 else ('less' if p['p2'] > p['p1'] else 'greater')
+                if fisher_exact([[x1, x2], [n1-x1, n2-x2]], alternative=alt)[1] <= a*(1+1e-12): g += S.binom.pmf(x1, n1, p['p1'])*S.binom.pmf(x2, n2, p['p2'])
+        return g
+    if id == 'e_kosulsuz':
+        g = 0
+        for x1 in range(n1+1):
+            for x2 in range(n2+1):
+                alt = 'two-sided' if k == 2 else ('less' if p['p2'] > p['p1'] else 'greater')
+                if barnard_exact([[x1, x2], [n1-x1, n2-x2]], alternative=alt, n=64).pvalue <= a*(1+1e-9): g += S.binom.pmf(x1, n1, p['p1'])*S.binom.pmf(x2, n2, p['p2'])
+        return g
+    if id == 'z_oran2':
+        pb = (n1*p['p1']+n2*p['p2'])/(n1+n2); s0 = math.sqrt(pb*(1-pb)*(1/n1+1/n2)); s1 = math.sqrt(p['p1']*(1-p['p1'])/n1+p['p2']*(1-p['p2'])/n2); return zpow((p['p2']-p['p1'])/s0, s1/s0, a, k)
+    if id in ('z_lojistik', 'z_poisson'):
+        if id == 'z_lojistik': b0 = math.log(p['p0']/(1-p['p0'])); b1 = math.log(p['p1']/(1-p['p1'])) - b0; vf = lambda e: math.exp(-abs(e))/(1+math.exp(-abs(e)))**2
+        else: b0 = math.log(p['expb0']*p['t']); b1 = math.log(p['expb1']); vf = math.exp
+        def V(bb1):
+            if p['xdag'] == 'ikili': I = sum(w*vf(b0+bb1*x)*np.array([[1, x], [x, x*x]]) for x, w in [(0, 1-p['xpi']), (1, p['xpi'])])
+            else: I = np.array([[quad(lambda x: S.norm.pdf(x, p['xort'], p['xss'])*vf(b0+bb1*x)*x**(i+j), p['xort']-14*p['xss'], p['xort']+14*p['xss'], epsabs=1e-14, epsrel=1e-13, limit=200)[0] for j in (0, 1)] for i in (0, 1)])
+            return np.linalg.inv(I)[1, 1]
+        V1 = V(b1); V0 = V(0) if id == 'z_poisson' and p['yontem'] == 'signorini' else V1; Ne = N*(1-p['R2'])
+        return zpow(b1*math.sqrt(Ne/V0), math.sqrt(V1/V0), a, k)
+    if id == 'z_tetra':
+        def var(r):
+            pa, pb = p['pa'], p['pb']; h, kk = S.norm.ppf(pa), S.norm.ppf(pb); p11 = MVN(mean=[0, 0], cov=[[1, r], [r, 1]]).cdf([h, kk])
+            f2 = math.exp(-(h*h-2*r*h*kk+kk*kk)/(2*(1-r*r)))/(2*math.pi*math.sqrt(1-r*r)); s = math.sqrt(1-r*r)
+            g = np.array([1/f2, -(S.norm.cdf((kk-r*h)/s))/f2, -(S.norm.cdf((h-r*kk)/s))/f2]); P = np.array([p11, pa-p11, pb-p11, 1-pa-pb+p11]); C = np.diag(P)-np.outer(P, P)
+            A = np.array([[1, 0, 0, 0], [1, 1, 0, 0], [1, 0, 1, 0]]); return g @ A @ C @ A.T @ g
+        v0, v1 = var(p['r0']), var(p['r']); return zpow((p['r']-p['r0'])/math.sqrt(v0/N), math.sqrt(v1/v0), a, k)
+    if id == 't_kesisim':
+        se = p['s']*math.sqrt(1/n1+p['mx1']**2/(n1*p['sx1']**2)+1/n2+p['mx2']**2/(n2*p['sx2']**2)); return tpow(p['fark']/se, n1+n2-4, a, k)
+_guc12 = guc
+def guc(id, p): return guc3(id, p) if id[:2] == 'e_' or id in ('z_oran2', 'z_lojistik', 'z_poisson', 'z_tetra', 't_kesisim') else _guc12(id, p)
+
 rng = np.random.default_rng(20261220)
 VAKA = []
 def ekle(id, p): VAKA.append({'id': id, 'p': p, 'guc': float(guc(id, p))})
@@ -88,6 +171,22 @@ for _ in range(4):
     ekle('f_rmm_ara', dict(alfa=a, N=N, f2V=f*f, k=3, m=4)); ekle('f_rmm_ic', dict(alfa=a, N=N, f2V=f*f, k=2, m=5)); ekle('f_rmm_etk', dict(alfa=a, N=N, f2V=f*f, k=3, m=4))
     ekle('f_r2', dict(alfa=a, N=N, f2=f*f, p=5)); ekle('f_r2artis', dict(alfa=a, N=N, f2=f*f, q=2, p=6)); ekle('f_genel', dict(alfa=a, ncp=f*40, df1=3.5, df2=55.5))
     ekle('f_var2', dict(alfa=a, kuyruk=k, n1=n1, n2=n2, oranv=float(rng.choice([.6, 1.5, 2.2]))))
+rng3 = np.random.default_rng(20261221)
+for _ in range(3):
+    a = float(rng3.choice([.01, .05, .1])); k = int(rng3.choice([1, 2]))
+    ekle('e_r', dict(alfa=a, kuyruk=k, N=int(rng3.integers(8, 120)), r=float(rng3.choice([.1, .45, -.3])), r0=float(rng3.choice([0, .2]))))
+    ekle('e_regrast', dict(alfa=a, kuyruk=1, N=int(rng3.integers(30, 150)), rho2=float(rng3.choice([.05, .15, .3])), rho02=float(rng3.choice([0, .1])), p=int(rng3.integers(2, 6))))
+    ekle('e_binom', dict(alfa=a, kuyruk=k, N=int(rng3.integers(10, 200)), p0=.4, g=float(rng3.choice([.1, -.15, .2])))); ekle('e_isaret', dict(alfa=a, kuyruk=k, N=int(rng3.integers(10, 200)), g=float(rng3.choice([.1, -.12]))))
+    ekle('e_genel', dict(alfa=a, kuyruk=k, N=int(rng3.integers(10, 200)), p0=.3, p1=float(rng3.choice([.4, .2]))))
+    ekle('e_mcnemar', dict(alfa=a, kuyruk=k, kural='esit', N=int(rng3.integers(20, 150)), OR=float(rng3.choice([.3, 2.5])), piD=float(rng3.choice([.2, .45]))))
+    ekle('e_fisher', dict(alfa=a, kuyruk=k, n1=int(rng3.integers(5, 22)), n2=int(rng3.integers(5, 22)), p1=.2, p2=float(rng3.choice([.6, .7]))))
+    ekle('e_kosulsuz', dict(alfa=a, kuyruk=k, n1=int(rng3.integers(5, 12)), n2=int(rng3.integers(5, 12)), p1=.2, p2=float(rng3.choice([.6, .8]))))
+    ekle('z_oran2', dict(alfa=a, kuyruk=k, n1=int(rng3.integers(20, 200)), n2=int(rng3.integers(20, 200)), p1=.3, p2=float(rng3.choice([.45, .2]))))
+    for xd in ('ikili', 'normal'):
+        ekle('z_lojistik', dict(alfa=a, kuyruk=k, N=int(rng3.integers(100, 900)), p0=.2, p1=float(rng3.choice([.3, .12])), R2=float(rng3.choice([0, .3])), xdag=xd, xpi=.4, xort=.5, xss=1.3))
+        for y in ('signorini', 'wald'): ekle('z_poisson', dict(alfa=a, kuyruk=k, N=int(rng3.integers(100, 900)), expb0=.7, expb1=float(rng3.choice([1.25, .8])), t=1.5, R2=float(rng3.choice([0, .2])), xdag=xd, xpi=.3, xort=0, xss=1, yontem=y))
+    ekle('z_tetra', dict(alfa=a, kuyruk=k, N=int(rng3.integers(50, 600)), r=float(rng3.choice([.3, -.2])), r0=0., pa=.6, pb=.45))
+    ekle('t_kesisim', dict(alfa=a, kuyruk=k, n1=int(rng3.integers(20, 200)), n2=int(rng3.integers(20, 200)), fark=.4, s=1.1, mx1=1, mx2=2.5, sx1=1, sx2=1.4))
 # G*Power yayımlanmış çıktılar (kılavuz bölüm 12, 15–17, 20; Faul ve ark., 2009)
 GP = [
   {'id': 't_bagimsiz', 'tur': 'apriori', 'p': dict(d=.5, alfa=.05, hedef=.95, kuyruk=2, oran=1), 'n1': 105, 'n2': 105, 'ncp': 3.622844, 'kritik': 1.971435, 'df': 208, 'kaynak': 'G*Power kılavuzu, iki bağımsız ortalama'},
@@ -124,7 +223,23 @@ GP = [
   {'id': 'f_rm_ic', 'tur': 'apriori', 'p': dict(f=.2525, k=1, m=3, rho=.5, eps=1, mod='spss', alfa=.05, hedef=.8), 'N': 78, 'kaynak': 'PAMLj karşılaştırması: "as in SPSS" (f = .2525)'},
   {'id': 'f_rmm_ic', 'tur': 'posthoc', 'p': dict(f2V=.1791/(1-.1791), k=3, m=3, N=90, alfa=.05), 'guc': .980, 'tol': 5e-4, 'kaynak': 'Faul ve ark. (2007), Pillai V = .1791'},
   {'id': 'f_hot1', 'tur': 'posthoc', 'p': dict(D=.380, p=2, N=100, alfa=.05), 'guc': .9282, 'tol': 5e-4, 'kaynak': 'Faul ve ark. (2007), Hotelling T² (Δ 3 basamak)'},
-  {'id': 't_bagimsiz', 'tur': 'apriori', 'p': dict(d=.5, alfa=.05, hedef=.95, kuyruk=1, oran=1), 'n1': 88, 'n2': 88, 'kaynak': 'Faul ve ark. (2007), tek yönlü'}
+  {'id': 't_bagimsiz', 'tur': 'apriori', 'p': dict(d=.5, alfa=.05, hedef=.95, kuyruk=1, oran=1), 'n1': 88, 'n2': 88, 'kaynak': 'Faul ve ark. (2007), tek yönlü'},
+  {'id': 'e_r', 'tur': 'apriori', 'p': dict(r=.65, r0=.6, kuyruk=2, alfa=.05, hedef=.95), 'N': 1928, 'guc': .950028, 'kritik': .627920, 'kaynak': 'Kılavuz bölüm 3'},
+  {'id': 'e_r', 'tur': 'posthoc', 'p': dict(r=.3, r0=.8, kuyruk=2, alfa=.05, N=8), 'guc': .482927, 'kaynak': 'Kılavuz bölüm 3, N = 8'},
+  {'id': 'e_regrast', 'tur': 'posthoc', 'p': dict(rho2=.1, rho02=0, p=5, N=95, kuyruk=1, alfa=.05), 'guc': .662627, 'kritik': .115170, 'kaynak': 'Kılavuz bölüm 7'},
+  {'id': 'e_regrast', 'tur': 'posthoc', 'p': dict(rho2=.4, rho02=.3, p=5, N=100, kuyruk=1, alfa=.05), 'guc': .346482, 'kritik': .456625, 'kaynak': 'Kılavuz bölüm 7, ρ₀² = .30'},
+  {'id': 'e_regrast', 'tur': 'apriori', 'p': dict(rho2=.05, rho02=.2, p=5, kuyruk=1, alfa=.05, hedef=.9), 'N': 153, 'guc': .901051, 'kritik': .132309, 'kaynak': 'Kılavuz bölüm 7, alt kuyruk'},
+  {'id': 'e_binom', 'tur': 'posthoc', 'p': dict(g=.15, p0=.65, N=20, kuyruk=1, alfa=.05), 'guc': .411449, 'gercekAlfa': .044376, 'kritik': 17, 'kaynak': 'Kılavuz bölüm 4'},
+  {'id': 'e_mcnemar', 'tur': 'posthoc', 'p': dict(OR=.25, piD=.4, N=50, kuyruk=1, alfa=.05, kural='esit'), 'guc': .839343, 'gercekAlfa': .032578, 'tol': 2e-5, 'kaynak': 'Kılavuz bölüm 5, tek yönlü (G*Power toplamı kipten dışa kesiyor: 1,4e−5 fark)'},
+  {'id': 'e_mcnemar', 'tur': 'posthoc', 'p': dict(OR=.25, piD=.4, N=50, kuyruk=2, alfa=.05, kural='kucuk'), 'guc': .798241, 'kaynak': 'Kılavuz bölüm 5, iki yönlü küçük kuyruk'},
+  {'id': 'e_mcnemar', 'tur': 'posthoc', 'p': dict(OR=.25, piD=.4, N=75, kuyruk=2, alfa=.05, kural='kucuk'), 'guc': .930639, 'kaynak': 'Kılavuz bölüm 5'},
+  {'id': 'e_mcnemar', 'tur': 'posthoc', 'p': dict(OR=.25, piD=.4, N=100, kuyruk=2, alfa=.05, kural='kucuk'), 'guc': .980441, 'kaynak': 'Kılavuz bölüm 5'},
+  {'id': 'e_mcnemar', 'tur': 'posthoc', 'p': dict(OR=.25, piD=.4, N=125, kuyruk=2, alfa=.05, kural='kucuk'), 'guc': .994839, 'kaynak': 'Kılavuz bölüm 5'},
+  {'id': 'e_mcnemar', 'tur': 'posthoc', 'p': dict(OR=.25, piD=.4, N=150, kuyruk=2, alfa=.05, kural='kucuk'), 'guc': .998658, 'kaynak': 'Kılavuz bölüm 5'},
+  {'id': 'z_lojistik', 'tur': 'uzlasma', 'p': dict(p1=.7, p0=.3, R2=.4, xdag='ikili', xpi=.1, xort=0, xss=1, N=1386, kuyruk=2, q=1), 'kritik': 3.454879, 'tol': 2e-6, 'kaynak': 'Faul ve ark. (2009), lojistik (Demidenko, varyans düzeltmesiz)'},
+  {'id': 'z_poisson', 'tur': 'apriori', 'p': dict(expb1=1.3, expb0=.85, t=1, R2=0, xdag='ikili', xpi=.5, xort=0, xss=1, yontem='signorini', kuyruk=1, alfa=.05, hedef=.95), 'N': 697, 'kaynak': 'Faul ve ark. (2009), Poisson (Signorini)'},
+  {'id': 'z_poisson', 'tur': 'apriori', 'p': dict(expb1=1.3, expb0=.85, t=1, R2=0, xdag='ikili', xpi=.5, xort=0, xss=1, yontem='wald', kuyruk=1, alfa=.05, hedef=.95), 'N': 655, 'kaynak': 'Faul ve ark. (2009), Poisson (Demidenko)'},
+  {'id': 'z_tetra', 'tur': 'apriori', 'p': dict(r=.334, r0=0, pa=.602, pb=.582, kuyruk=1, alfa=.05, hedef=.95), 'N': 229, 'Ntol': 1, 'kaynak': 'Faul ve ark. (2009), tetrakorik (Brown-Benedetti varyansı; bizim delta yöntemi N* = 229,04 → 230)'}
 ]
 # a priori / duyarlılık / ölçüt / uzlaşma referansı: scipy ile bağımsız çözüm
 def apriori(id, p, iki):

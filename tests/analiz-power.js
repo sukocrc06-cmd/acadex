@@ -24,7 +24,7 @@ const B = require(path.join(kok, K, 'birlestir.js'));
 const R = JSON.parse(read('tests/fixtures/power-ref.json'));
 /* motor + metin + grafik vm'de (DOM yok) */
 const c = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, Date, String, Error, RegExp, Infinity, NaN }; vm.createContext(c);
-for (const f of ['pw-dagilim.js', 'pw-motor.js', 'pw-metin.js', 'pw-grafik.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: f });
+for (const f of ['pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-metin.js', 'pw-grafik.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: f });
 const J = (o) => JSON.parse(JSON.stringify(o));
 const analiz = (id, tur, p) => { c.__a = [id, tur, p]; return J(vm.runInContext('PW.analiz(...__a)', c)); };
 const goreli = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-300);
@@ -33,8 +33,8 @@ const goreli = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-300);
 t('A1 analiz/power/index.html kaynaktan üretilmiş hâliyle birebir (değiştiysen: node analiz/power/kaynak/birlestir.js)', () => {
   assert.ok(read('analiz/power/index.html') === B.uret().replace(/\r\n/g, '\n'), 'analiz/power/index.html kaynaktan farklı');
 });
-t('A2 sıra: dağılımlar önce, motor, metin, grafik, uygulama en son; klasördeki her .js listede', () => {
-  assert.deepEqual(B.SIRA, ['pw-dagilim.js', 'pw-motor.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js']);
+t('A2 sıra: dağılımlar önce, motor, kesin testler (PW.TESTLER\'e ekler), metin, grafik, uygulama en son; klasördeki her .js listede', () => {
+  assert.deepEqual(B.SIRA, ['pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js']);
   const js = fs.readdirSync(path.join(kok, K)).filter((f) => f.endsWith('.js') && f !== 'birlestir.js'); for (const f of js) assert.ok(B.SIRA.includes(f), f + ' SIRA dışında');
 });
 t('A3 yayın: /analiz/power → /analiz/power/, birleştirici yayına girmez; dış adres yalnız Google Fonts ve doi.org; ürün adı "Acadex Power"', () => {
@@ -56,14 +56,15 @@ t('B1 dağılımlar = scipy (merkezi olmayan t/χ²/F, t/χ²/normal tersleri) g
   for (const [p, q] of D.qn) y(f(`DAG.qnorm(${p})`), q, 'qnorm');
   for (const [a, v, u, l] of D.qc) { y(f(`DAG.qchisqUst(${a},${v})`), u, 'qchisqUst'); y(f(`DAG.qchisqAlt(${a},${v})`), l, 'qchisqAlt'); }
 });
-t('B2 35 testin güç işlevi = bağımsız scipy referansı (236 rastgele durum; F ailesinde üç tekrarlı ölçüm tanımı, ε < 1, Pillai V: α .01/.05/.10, tek/iki kuyruk, eşit olmayan gruplar, dört A.R.E.) göreli 1e-9', () => {
+t('B2 49 testin güç işlevi (ofsetli koşulsuz test hariç: bağımsız referansı yok) = bağımsız referans (287 rastgele durum; kesin testler scipy binom/fisher_exact/barnard_exact ve mpmath ₂F₁ tümlevi, lojistik/Poisson quad; F ailesinde üç tekrarlı ölçüm tanımı, ε < 1, Pillai V: α .01/.05/.10, tek/iki kuyruk, eşit olmayan gruplar, dört A.R.E.) göreli 1e-9', () => {
   const ids = new Set(); for (const v of R.vaka) { ids.add(v.id); const r = analiz(v.id, 'posthoc', v.p); assert.ok(!r.hata, v.id + ': ' + JSON.stringify(r.hata)); assert.ok(goreli(r.guc, v.guc) < 1e-9 || Math.abs(r.guc - v.guc) < 1e-12, `${v.id} ${JSON.stringify(v.p)}: ${r.guc} ≠ ${v.guc}`); }
-  assert.equal(ids.size, 35); assert.equal(J(vm.runInContext('PW.TESTLER.map((x) => x.id)', c)).length, 35);
+  assert.equal(ids.size, 48, 'ofsetli koşulsuz dışında her test referansta'); assert.equal(J(vm.runInContext('PW.TESTLER.map((x) => x.id)', c)).length, 49);
 });
-t('B3 G*Power yayımlanmış örnekleri birebir (F: tek yönlü ANOVA 390 ve uzlaşma .159194, özel etkiler 2283, R² .673586, R² artışı 242, iki varyans 148/295, tekrarlı ölçümler ve Pillai V; iki grup 105/105, nokta çift serili 164, eğim 262 ve .238969, iki eğim 163/256, tek katsayı .838477/.906347, bağımlı r 1663 ve 408)', () => {
+t('B3 G*Power yayımlanmış örnekleri birebir (kesin: korelasyon 1928, rastgele model 153/.662627, binom .411449, McNemar 5 iki yönlü değer; lojistik kritik z 3.454879, Poisson 697/655; tetrakorik ±1; F: tek yönlü ANOVA 390 ve uzlaşma .159194, özel etkiler 2283, R² .673586, R² artışı 242, iki varyans 148/295, tekrarlı ölçümler ve Pillai V; iki grup 105/105, nokta çift serili 164, eğim 262 ve .238969, iki eğim 163/256, tek katsayı .838477/.906347, bağımlı r 1663 ve 408)', () => {
   for (const g of R.gpower) { const r = analiz(g.id, g.tur, g.p), tol = g.tol || 5e-7, ad = `${g.id} (${g.kaynak})`;
     if (g.n1 !== undefined) { assert.equal(r.n1, g.n1, ad + ' n1'); assert.equal(r.n2, g.n2, ad + ' n2'); }
-    if (g.N !== undefined) assert.equal(r.N, g.N, ad + ' N');
+    if (g.N !== undefined) assert.ok(Math.abs(r.N - g.N) <= (g.Ntol || 0), `${ad} N ${r.N} ≠ ${g.N}`);
+    if (g.gercekAlfa !== undefined) assert.ok(Math.abs(r.gercekAlfa - g.gercekAlfa) < (g.tol || 5e-7), `${ad} gerçek α ${r.gercekAlfa}`);
     if (g.guc !== undefined) assert.ok(Math.abs(r.guc - g.guc) < tol, `${ad} güç ${r.guc} ≠ ${g.guc}`);
     if (g.ncp !== undefined) assert.ok(Math.abs(r.ncp - g.ncp) < (g.tol ? 1e-3 : 5e-6), `${ad} δ ${r.ncp} ≠ ${g.ncp}`);
     if (g.kritik !== undefined) assert.ok(Math.abs(Math.abs(r.kritik[r.kritik.length - 1]) - g.kritik) < (g.tol || 5e-7), `${ad} kritik ${r.kritik}`);
@@ -95,17 +96,18 @@ t('C1 APA paragrafı: sayılar sonuçla aynı (N, n1/n2, güç, α, etki), İngi
   const r = analiz('t_bagimsiz', 'apriori', { d: 0.5, alfa: 0.05, hedef: 0.95, kuyruk: 2, oran: 1 }); c.__r = r;
   const tr = vm.runInContext("METIN.paragraf(__r, 'tr')", c), en = vm.runInContext("METIN.paragraf(__r, 'en')", c);
   for (const m of [tr, en]) { assert.match(m, /\*N\* = 210 \(\*n\*₁ = 105, \*n\*₂ = 105\)/); assert.match(m, /\*d\* = 0\.50/); assert.match(m, /α = \.05/); assert.match(m, /\.950/); assert.match(m, /G\*Power/); }
-  assert.doesNotMatch(en, /[çğıöşüÇĞİÖŞÜ]/); assert.equal(vm.runInContext("METIN.html(METIN.paragraf(__r, 'tr'), (s) => s)", c).includes('G*Power'), true);
+  assert.doesNotMatch(en, /[çğıöşüÇĞİÖŞÜ]/);
+  assert.equal(vm.runInContext("['.954', '.950', '.05', '.046', '100', '.13'].map(METIN.ek).join(' ')", c), "'tür 'dir 'tir 'dır 'dür 'tür", 'Türkçe ek uyumu (sayı okunuşu)'); assert.equal(vm.runInContext("METIN.html(METIN.paragraf(__r, 'tr'), (s) => s)", c).includes('G*Power'), true);
   assert.doesNotMatch(vm.runInContext("METIN.html(METIN.paragraf(__r, 'tr'), (s) => s)", c), /G<i>/);
   c.__p = analiz('t_bagimsiz', 'posthoc', { d: 0.5, alfa: 0.05, kuyruk: 2, n1: 50, n2: 50 }); assert.match(vm.runInContext("METIN.uyarilar(__p, 'tr').join(' ')", c), /Hoenig ve Heisey/); assert.match(vm.runInContext("METIN.kaynaklar(__p).join(' ')", c), /10\.1198\/000313001300339897/);
   for (const v of R.vaka.slice(0, 30)) { c.__v = analiz(v.id, 'posthoc', v.p); const e = vm.runInContext("METIN.paragraf(__v, 'en') + METIN.uyarilar(__v, 'en').join(' ')", c); assert.doesNotMatch(e, /[çğıöşüÇĞİÖŞÜ]/, v.id); assert.doesNotMatch(e, /undefined|NaN/, v.id); }
 });
 t('C2 her test × her analiz türü varsayılan girdilerle çözülür; protokol ve iki grafik üretilir (undefined/NaN yok)', () => {
   const T = J(vm.runInContext('PW.TESTLER.map((x) => ({ id: x.id, tur: PW.turler(x), orn: x.orn }))', c));
-  for (const x of T) for (const tur of x.tur) { const p = { alfa: 0.05, hedef: 0.8, q: 1 }; if (tur !== 'apriori') { if (x.orn === 'iki') Object.assign(p, { n1: 60, n2: 60 }); else if (x.orn) p.N = 80; }
+  for (const x of T) for (const tur of x.tur) { const p = { alfa: 0.05, hedef: 0.8, q: 1 }; if (tur !== 'apriori') { if (x.orn === 'iki') Object.assign(p, { n1: 60, n2: 60 }); else if (x.orn) p.N = 300; }
     const r = analiz(x.id, tur, p); assert.ok(!r.hata, `${x.id} ${tur}: ${JSON.stringify(r.hata)}`); c.__r = r;
     const s = vm.runInContext("JSON.stringify(METIN.protokol(__r, 'tr')) + METIN.paragraf(__r, 'tr') + (__r.dag ? GRAF.dagilimSvg(__r.dag, 'tr') : '') + GRAF.egriSvg(__r, 'tr')", c);
-    assert.doesNotMatch(s, /undefined|NaN/, `${x.id} ${tur}`); assert.match(s, /<svg/); }
+    assert.doesNotMatch(s, /undefined|NaN/, `${x.id} ${tur}`); if (r.dag || vm.runInContext('PW.testBul(__r.test).egriNokta', c) !== 0) assert.match(s, /<svg/, `${x.id} ${tur} grafik`); }
 });
 t('C3 uygulama: menüde doğrulama penceresi, G*Power örnekleri tarayıcıda yeniden hesaplanır; protokol localStorage\'da, sunucu çağrısı yok', () => {
   const a = read(K + 'pw-app.js'); assert.match(a, /\['Doğrulama \(G\*Power örnekleri\)', dogrulama\]/); assert.match(a, /localStorage\.setItem\('acadexPower\.durum'/); assert.match(a, /e\.key === 'Enter'/);

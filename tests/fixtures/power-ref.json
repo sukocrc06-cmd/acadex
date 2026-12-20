@@ -2930,6 +2930,714 @@
 "oranv": 1.5
 },
 "guc": 0.21639411387440163
+},
+{
+"id": "e_r",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 61,
+"r": 0.1,
+"r0": 0.2
+},
+"guc": 0.20255722593338188
+},
+{
+"id": "e_regrast",
+"p": {
+"alfa": 0.1,
+"kuyruk": 1,
+"N": 122,
+"rho2": 0.15,
+"rho02": 0.0,
+"p": 4
+},
+"guc": 0.9818309274449899
+},
+{
+"id": "e_binom",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 22,
+"p0": 0.4,
+"g": 0.1
+},
+"guc": 0.1453111171722412
+},
+{
+"id": "e_isaret",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 152,
+"g": 0.1
+},
+"guc": 0.7823751361951985
+},
+{
+"id": "e_genel",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 163,
+"p0": 0.3,
+"p1": 0.2
+},
+"guc": 0.8749115534020816
+},
+{
+"id": "e_mcnemar",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"kural": "esit",
+"N": 63,
+"OR": 2.5,
+"piD": 0.45
+},
+"guc": 0.6992234727064611
+},
+{
+"id": "e_fisher",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"n1": 17,
+"n2": 8,
+"p1": 0.2,
+"p2": 0.6
+},
+"guc": 0.6061289659852612
+},
+{
+"id": "e_kosulsuz",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"n1": 8,
+"n2": 8,
+"p1": 0.2,
+"p2": 0.6
+},
+"guc": 0.4681766289801218
+},
+{
+"id": "z_oran2",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"n1": 89,
+"n2": 79,
+"p1": 0.3,
+"p2": 0.2
+},
+"guc": 0.4375645216657869
+},
+{
+"id": "z_lojistik",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 502,
+"p0": 0.2,
+"p1": 0.12,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.4,
+"xort": 0.5,
+"xss": 1.3
+},
+"guc": 0.7521341674728149
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 228,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.2,
+"xdag": "ikili",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini"
+},
+"guc": 0.4026669348366945
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 803,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.2,
+"xdag": "ikili",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "wald"
+},
+"guc": 0.8885703542525288
+},
+{
+"id": "z_lojistik",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 214,
+"p0": 0.2,
+"p1": 0.3,
+"R2": 0.0,
+"xdag": "normal",
+"xpi": 0.4,
+"xort": 0.5,
+"xss": 1.3
+},
+"guc": 0.9901625578351265
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 474,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.2,
+"xdag": "normal",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini"
+},
+"guc": 0.99776482208259
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 551,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "normal",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "wald"
+},
+"guc": 0.999924574400909
+},
+{
+"id": "z_tetra",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"N": 493,
+"r": 0.3,
+"r0": 0.0,
+"pa": 0.6,
+"pb": 0.45
+},
+"guc": 0.9965448496645013
+},
+{
+"id": "t_kesisim",
+"p": {
+"alfa": 0.1,
+"kuyruk": 2,
+"n1": 171,
+"n2": 59,
+"fark": 0.4,
+"s": 1.1,
+"mx1": 1,
+"mx2": 2.5,
+"sx1": 1,
+"sx2": 1.4
+},
+"guc": 0.3522881473279072
+},
+{
+"id": "e_r",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 47,
+"r": 0.45,
+"r0": 0.0
+},
+"guc": 0.8203655030607668
+},
+{
+"id": "e_regrast",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 88,
+"rho2": 0.15,
+"rho02": 0.1,
+"p": 4
+},
+"guc": 0.05212691074283271
+},
+{
+"id": "e_binom",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 132,
+"p0": 0.4,
+"g": -0.15
+},
+"guc": 0.9025712402856402
+},
+{
+"id": "e_isaret",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 157,
+"g": 0.1
+},
+"guc": 0.5475003683778951
+},
+{
+"id": "e_genel",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 86,
+"p0": 0.3,
+"p1": 0.2
+},
+"guc": 0.33134195745982525
+},
+{
+"id": "e_mcnemar",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"kural": "esit",
+"N": 73,
+"OR": 0.3,
+"piD": 0.45
+},
+"guc": 0.7550756191176693
+},
+{
+"id": "e_fisher",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"n1": 5,
+"n2": 8,
+"p1": 0.2,
+"p2": 0.6
+},
+"guc": 0.04173688995839996
+},
+{
+"id": "e_kosulsuz",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"n1": 9,
+"n2": 6,
+"p1": 0.2,
+"p2": 0.6
+},
+"guc": 0.1658141917839361
+},
+{
+"id": "z_oran2",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"n1": 181,
+"n2": 54,
+"p1": 0.3,
+"p2": 0.2
+},
+"guc": 0.16935485273159567
+},
+{
+"id": "z_lojistik",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 201,
+"p0": 0.2,
+"p1": 0.3,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.4,
+"xort": 0.5,
+"xss": 1.3
+},
+"guc": 0.23918481744637743
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 375,
+"expb0": 0.7,
+"expb1": 0.8,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini"
+},
+"guc": 0.39195896918859174
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 896,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "wald"
+},
+"guc": 0.8544716684919219
+},
+{
+"id": "z_lojistik",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 546,
+"p0": 0.2,
+"p1": 0.12,
+"R2": 0.0,
+"xdag": "normal",
+"xpi": 0.4,
+"xort": 0.5,
+"xss": 1.3
+},
+"guc": 0.9999463059847306
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 610,
+"expb0": 0.7,
+"expb1": 0.8,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "normal",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini"
+},
+"guc": 0.9996139262459535
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 309,
+"expb0": 0.7,
+"expb1": 0.8,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "normal",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "wald"
+},
+"guc": 0.9593656097862935
+},
+{
+"id": "z_tetra",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 299,
+"r": 0.3,
+"r0": 0.0,
+"pa": 0.6,
+"pb": 0.45
+},
+"guc": 0.8387794962176809
+},
+{
+"id": "t_kesisim",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"n1": 88,
+"n2": 142,
+"fark": 0.4,
+"s": 1.1,
+"mx1": 1,
+"mx2": 2.5,
+"sx1": 1,
+"sx2": 1.4
+},
+"guc": 0.22823835220173025
+},
+{
+"id": "e_r",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 50,
+"r": -0.3,
+"r0": 0.0
+},
+"guc": 0.32604154164823573
+},
+{
+"id": "e_regrast",
+"p": {
+"alfa": 0.01,
+"kuyruk": 1,
+"N": 143,
+"rho2": 0.15,
+"rho02": 0.1,
+"p": 2
+},
+"guc": 0.0839002938715454
+},
+{
+"id": "e_binom",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 46,
+"p0": 0.4,
+"g": -0.15
+},
+"guc": 0.25311330844148006
+},
+{
+"id": "e_isaret",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 116,
+"g": -0.12
+},
+"guc": 0.4588740913056838
+},
+{
+"id": "e_genel",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 26,
+"p0": 0.3,
+"p1": 0.4
+},
+"guc": 0.051786609718069254
+},
+{
+"id": "e_mcnemar",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"kural": "esit",
+"N": 138,
+"OR": 2.5,
+"piD": 0.45
+},
+"guc": 0.7767796611078199
+},
+{
+"id": "e_fisher",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"n1": 10,
+"n2": 15,
+"p1": 0.2,
+"p2": 0.6
+},
+"guc": 0.1760754390336182
+},
+{
+"id": "e_kosulsuz",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"n1": 9,
+"n2": 6,
+"p1": 0.2,
+"p2": 0.8
+},
+"guc": 0.39802326630400026
+},
+{
+"id": "z_oran2",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"n1": 177,
+"n2": 47,
+"p1": 0.3,
+"p2": 0.45
+},
+"guc": 0.27105603027683456
+},
+{
+"id": "z_lojistik",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 849,
+"p0": 0.2,
+"p1": 0.12,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.4,
+"xort": 0.5,
+"xss": 1.3
+},
+"guc": 0.6732932766048076
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 420,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini"
+},
+"guc": 0.3220460644540591
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 169,
+"expb0": 0.7,
+"expb1": 0.8,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "ikili",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "wald"
+},
+"guc": 0.09361739941898105
+},
+{
+"id": "z_lojistik",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 663,
+"p0": 0.2,
+"p1": 0.3,
+"R2": 0.3,
+"xdag": "normal",
+"xpi": 0.4,
+"xort": 0.5,
+"xss": 1.3
+},
+"guc": 0.9994835302615119
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 813,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.0,
+"xdag": "normal",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini"
+},
+"guc": 0.9999674091120473
+},
+{
+"id": "z_poisson",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 687,
+"expb0": 0.7,
+"expb1": 1.25,
+"t": 1.5,
+"R2": 0.2,
+"xdag": "normal",
+"xpi": 0.3,
+"xort": 0,
+"xss": 1,
+"yontem": "wald"
+},
+"guc": 0.9978262398048532
+},
+{
+"id": "z_tetra",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"N": 382,
+"r": 0.3,
+"r0": 0.0,
+"pa": 0.6,
+"pb": 0.45
+},
+"guc": 0.8801167538706016
+},
+{
+"id": "t_kesisim",
+"p": {
+"alfa": 0.01,
+"kuyruk": 2,
+"n1": 71,
+"n2": 94,
+"fark": 0.4,
+"s": 1.1,
+"mx1": 1,
+"mx2": 2.5,
+"sx1": 1,
+"sx2": 1.4
+},
+"guc": 0.10729309236325048
 }
 ],
 "gpower": [
@@ -3469,6 +4177,256 @@
 "n1": 88,
 "n2": 88,
 "kaynak": "Faul ve ark. (2007), tek yönlü"
+},
+{
+"id": "e_r",
+"tur": "apriori",
+"p": {
+"r": 0.65,
+"r0": 0.6,
+"kuyruk": 2,
+"alfa": 0.05,
+"hedef": 0.95
+},
+"N": 1928,
+"guc": 0.950028,
+"kritik": 0.62792,
+"kaynak": "Kılavuz bölüm 3"
+},
+{
+"id": "e_r",
+"tur": "posthoc",
+"p": {
+"r": 0.3,
+"r0": 0.8,
+"kuyruk": 2,
+"alfa": 0.05,
+"N": 8
+},
+"guc": 0.482927,
+"kaynak": "Kılavuz bölüm 3, N = 8"
+},
+{
+"id": "e_regrast",
+"tur": "posthoc",
+"p": {
+"rho2": 0.1,
+"rho02": 0,
+"p": 5,
+"N": 95,
+"kuyruk": 1,
+"alfa": 0.05
+},
+"guc": 0.662627,
+"kritik": 0.11517,
+"kaynak": "Kılavuz bölüm 7"
+},
+{
+"id": "e_regrast",
+"tur": "posthoc",
+"p": {
+"rho2": 0.4,
+"rho02": 0.3,
+"p": 5,
+"N": 100,
+"kuyruk": 1,
+"alfa": 0.05
+},
+"guc": 0.346482,
+"kritik": 0.456625,
+"kaynak": "Kılavuz bölüm 7, ρ₀² = .30"
+},
+{
+"id": "e_regrast",
+"tur": "apriori",
+"p": {
+"rho2": 0.05,
+"rho02": 0.2,
+"p": 5,
+"kuyruk": 1,
+"alfa": 0.05,
+"hedef": 0.9
+},
+"N": 153,
+"guc": 0.901051,
+"kritik": 0.132309,
+"kaynak": "Kılavuz bölüm 7, alt kuyruk"
+},
+{
+"id": "e_binom",
+"tur": "posthoc",
+"p": {
+"g": 0.15,
+"p0": 0.65,
+"N": 20,
+"kuyruk": 1,
+"alfa": 0.05
+},
+"guc": 0.411449,
+"gercekAlfa": 0.044376,
+"kritik": 17,
+"kaynak": "Kılavuz bölüm 4"
+},
+{
+"id": "e_mcnemar",
+"tur": "posthoc",
+"p": {
+"OR": 0.25,
+"piD": 0.4,
+"N": 50,
+"kuyruk": 1,
+"alfa": 0.05,
+"kural": "esit"
+},
+"guc": 0.839343,
+"gercekAlfa": 0.032578,
+"tol": 2e-05,
+"kaynak": "Kılavuz bölüm 5, tek yönlü (G*Power toplamı kipten dışa kesiyor: 1,4e−5 fark)"
+},
+{
+"id": "e_mcnemar",
+"tur": "posthoc",
+"p": {
+"OR": 0.25,
+"piD": 0.4,
+"N": 50,
+"kuyruk": 2,
+"alfa": 0.05,
+"kural": "kucuk"
+},
+"guc": 0.798241,
+"kaynak": "Kılavuz bölüm 5, iki yönlü küçük kuyruk"
+},
+{
+"id": "e_mcnemar",
+"tur": "posthoc",
+"p": {
+"OR": 0.25,
+"piD": 0.4,
+"N": 75,
+"kuyruk": 2,
+"alfa": 0.05,
+"kural": "kucuk"
+},
+"guc": 0.930639,
+"kaynak": "Kılavuz bölüm 5"
+},
+{
+"id": "e_mcnemar",
+"tur": "posthoc",
+"p": {
+"OR": 0.25,
+"piD": 0.4,
+"N": 100,
+"kuyruk": 2,
+"alfa": 0.05,
+"kural": "kucuk"
+},
+"guc": 0.980441,
+"kaynak": "Kılavuz bölüm 5"
+},
+{
+"id": "e_mcnemar",
+"tur": "posthoc",
+"p": {
+"OR": 0.25,
+"piD": 0.4,
+"N": 125,
+"kuyruk": 2,
+"alfa": 0.05,
+"kural": "kucuk"
+},
+"guc": 0.994839,
+"kaynak": "Kılavuz bölüm 5"
+},
+{
+"id": "e_mcnemar",
+"tur": "posthoc",
+"p": {
+"OR": 0.25,
+"piD": 0.4,
+"N": 150,
+"kuyruk": 2,
+"alfa": 0.05,
+"kural": "kucuk"
+},
+"guc": 0.998658,
+"kaynak": "Kılavuz bölüm 5"
+},
+{
+"id": "z_lojistik",
+"tur": "uzlasma",
+"p": {
+"p1": 0.7,
+"p0": 0.3,
+"R2": 0.4,
+"xdag": "ikili",
+"xpi": 0.1,
+"xort": 0,
+"xss": 1,
+"N": 1386,
+"kuyruk": 2,
+"q": 1
+},
+"kritik": 3.454879,
+"tol": 2e-06,
+"kaynak": "Faul ve ark. (2009), lojistik (Demidenko, varyans düzeltmesiz)"
+},
+{
+"id": "z_poisson",
+"tur": "apriori",
+"p": {
+"expb1": 1.3,
+"expb0": 0.85,
+"t": 1,
+"R2": 0,
+"xdag": "ikili",
+"xpi": 0.5,
+"xort": 0,
+"xss": 1,
+"yontem": "signorini",
+"kuyruk": 1,
+"alfa": 0.05,
+"hedef": 0.95
+},
+"N": 697,
+"kaynak": "Faul ve ark. (2009), Poisson (Signorini)"
+},
+{
+"id": "z_poisson",
+"tur": "apriori",
+"p": {
+"expb1": 1.3,
+"expb0": 0.85,
+"t": 1,
+"R2": 0,
+"xdag": "ikili",
+"xpi": 0.5,
+"xort": 0,
+"xss": 1,
+"yontem": "wald",
+"kuyruk": 1,
+"alfa": 0.05,
+"hedef": 0.95
+},
+"N": 655,
+"kaynak": "Faul ve ark. (2009), Poisson (Demidenko)"
+},
+{
+"id": "z_tetra",
+"tur": "apriori",
+"p": {
+"r": 0.334,
+"r0": 0,
+"pa": 0.602,
+"pb": 0.582,
+"kuyruk": 1,
+"alfa": 0.05,
+"hedef": 0.95
+},
+"N": 229,
+"Ntol": 1,
+"kaynak": "Faul ve ark. (2009), tetrakorik (Brown-Benedetti varyansı; bizim delta yöntemi N* = 229,04 → 230)"
 }
 ],
 "coz": [

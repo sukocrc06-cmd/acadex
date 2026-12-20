@@ -175,7 +175,7 @@ const PW = (() => {
   const AILE = { t: { tr: 't testleri', en: 't tests' }, F: { tr: 'F testleri', en: 'F tests' }, x2: { tr: 'χ² testleri', en: 'χ² tests' }, z: { tr: 'z testleri', en: 'z tests' }, exact: { tr: 'Kesin testler', en: 'Exact tests' } };
   const TUR = { apriori: { tr: 'A priori: gerekli örneklem büyüklüğü', en: 'A priori: compute required sample size' }, posthoc: { tr: 'Post hoc: gerçekleşen güç', en: 'Post hoc: compute achieved power' }, duyarlilik: { tr: 'Duyarlılık: saptanabilir etki büyüklüğü', en: 'Sensitivity: compute required effect size' }, olcut: { tr: 'Ölçüt: gerekli α', en: 'Criterion: compute required α' }, uzlasma: { tr: 'Uzlaşma: β/α oranına göre α ve güç', en: 'Compromise: compute implied α & power' } };
   const testBul = (id) => TESTLER.find((t) => t.id === id);
-  const turler = (T) => (T.genel ? ['posthoc', 'olcut', 'uzlasma'] : ['apriori', 'posthoc', 'duyarlilik', 'olcut', 'uzlasma']);
+  const turler = (T) => T.turlar || (T.genel ? ['posthoc', 'olcut', 'uzlasma'] : ['apriori', 'posthoc', 'duyarlilik', 'olcut', 'uzlasma']);
 
   /* ---------------- çözücü ---------------- */
   const KUCUK = 1e-12;
@@ -197,6 +197,11 @@ const PW = (() => {
     let p = tamamla(T, giris); const h = denetle(T, p, tur); if (h) return { hata: h };
     let r;
     if (tur === 'posthoc') r = gucAl(T, p);
+    else if (tur === 'apriori' && T.tarama) { /* kesikli testler: güç N'de tekdüze değil (testere dişi); G*Power gibi hedefi sağlayan EN KÜÇÜK N, baştan tarayarak.
+         Pahalı testlerde (koşulsuz) tarama yaklaşık çözümün biraz altından başlar: T.taramaBas */
+      const bas = Math.max(T.orn === 'iki' ? T.nMin || 2 : nAlt(T, p), T.taramaBas ? Math.floor(T.taramaBas(p)) : 0), ust = T.taramaUst || 20000; let bulundu = null;
+      for (let n = bas; n <= ust; n++) { const q = Object.assign({}, p); if (T.orn === 'iki') Object.assign(q, { n1: n, n2: Math.max(T.nMin || 2, Math.ceil(p.oran * n - 1e-9)) }, { N: n + Math.max(T.nMin || 2, Math.ceil(p.oran * n - 1e-9)) }); else q.N = n; const g = gucAl(T, q); if (g && g.guc >= p.hedef) { bulundu = q; r = g; break; } }
+      if (!bulundu) return { hata: { tr: `Gerekli örneklem ${T.orn === 'iki' ? 'grup başına ' : ''}${ust} sınırını aşıyor; etki büyüklüğünü ya da hedef gücü gözden geçirin.`, en: `Required sample size exceeds ${ust}${T.orn === 'iki' ? ' per group' : ''}.` } }; p = bulundu; }
     else if (tur === 'apriori') { const yap = (N) => { const q = Object.assign({}, p, { N }); if (T.orn === 'iki') Object.assign(q, ikiN(N, p.oran)); return q; }, tamam = (N) => { const q = yap(N); if (T.orn === 'iki' && (q.n1 < (T.nMin || 2) || q.n2 < (T.nMin || 2))) return false; const g = gucAl(T, q); return g && g.guc >= p.hedef; };
       if (T.orn === 'iki') { /* G*Power gibi: n1 gerçel sayı olarak çözülür (n2 = r·n1), sonra ikisi ayrı ayrı yukarı yuvarlanır */
         const g = (n1) => { const q = Object.assign({}, p, { n1, n2: p.oran * n1, N: n1 * (1 + p.oran) }); const r0 = T.hesap(q); return (r0 && isFinite(r0.guc) ? r0.guc : 0) - p.hedef; };
@@ -212,7 +217,15 @@ const PW = (() => {
       p = yap(hi); r = gucAl(T, p); } }
     else if (tur === 'duyarlilik') { const g = T.girdi.find((x) => x.k === T.etki); let [lo, hi] = T.etkiAralik ? T.etkiAralik(p) : [0, g.max];
       const f = (e) => { const q = Object.assign({}, p, { [T.etki]: e }); const gg = T.hesap(q); return (gg && isFinite(gg.guc) ? gg.guc : 0) - p.hedef; };
-      if ((T.id === 'k_var' || T.id === 'f_var2') && p.oranv < 1) { lo = 1e-9; hi = 1 - 1e-9; const e = bolme((x) => -f(x), lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
+      if (T.etkiAralik && !(T.id === 'k_var' || T.id === 'f_var2')) { /* sınırlı etki aralığı: H0 değerinden etki yönünde 96 noktalı tarama, hedefi ilk aşan noktada ikiye bölme.
+           Güç etki büyüklüğünde tekdüze olmayabilir (lojistik Wald testinde p → 1'de varyans patlar): tarama en küçük etkiyi bulur. */
+        const [a0, b0] = T.etkiAralik(p), az = T.azalan && T.azalan(p), bas = az ? b0 : a0, son = az ? a0 : b0, adim = (son - bas) / 96; let onc = bas + (az ? -1 : 1) * Math.max(KUCUK, Math.abs(bas) * 1e-12), bulundu = null;
+        if (f(onc) >= 0) return { hata: { tr: 'Hedef güç α düzeyinden küçük olduğu için etki büyüklüğü tanımsız.', en: 'Target power is below α; effect size undefined.' } };
+        for (let i = 1; i <= 96; i++) { const x = i === 96 ? son - (az ? -1 : 1) * Math.max(KUCUK, Math.abs(son) * 1e-12) : bas + i * adim; if (f(x) >= 0) { bulundu = bolme(f, onc, x); break; } onc = x; }
+        if (bulundu === null) return { hata: { tr: 'Bu örneklemle hedef güce ulaşan etki büyüklüğü bulunamadı.', en: 'No effect size reaches the target power with this sample size.' } };
+        p = Object.assign({}, p, { [T.etki]: bulundu }); }
+      else if (T.azalan && T.azalan(p)) { /* etki H0 değerinin altında: güç etki küçüldükçe artar */ const [a, b] = T.etkiAralik(p), lo2 = a + Math.max(KUCUK, Math.abs(a) * 1e-12), hi2 = b - Math.max(KUCUK, Math.abs(b) * 1e-12); if (f(lo2) < 0) return { hata: { tr: 'Bu örneklemle hedef güce ulaşan etki büyüklüğü bulunamadı.', en: 'No effect size reaches the target power with this sample size.' } }; if (f(hi2) >= 0) return { hata: { tr: 'Hedef güç α düzeyinden küçük olduğu için etki büyüklüğü tanımsız.', en: 'Target power is below α; effect size undefined.' } }; p = Object.assign({}, p, { [T.etki]: bolme(f, lo2, hi2) }); }
+      else if ((T.id === 'k_var' || T.id === 'f_var2') && p.oranv < 1) { lo = 1e-9; hi = 1 - 1e-9; const e = bolme((x) => -f(x), lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
       else { lo = lo + Math.max(KUCUK, Math.abs(lo) * 1e-12); if (f(hi) < 0) { let h2 = hi; for (let i = 0; i < 60 && f(h2) < 0 && h2 < g.max; i++) h2 = Math.min(g.max, h2 === 0 ? 1 : h2 * 2); hi = h2; if (f(hi) < 0) return { hata: { tr: 'Bu örneklemle hedef güce ulaşan etki büyüklüğü bulunamadı.', en: 'No effect size reaches the target power with this sample size.' } }; }
         if (f(lo) >= 0) return { hata: { tr: 'Hedef güç α düzeyinden küçük olduğu için etki büyüklüğü tanımsız.', en: 'Target power is below α; effect size undefined.' } };
         const e = bolme(f, lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
@@ -223,6 +236,6 @@ const PW = (() => {
     return Object.assign({ test: T.id, tur, girdi: p, alfa: p.alfa, beta: 1 - r.guc, N: p.N, n1: p.n1, n2: p.n2, etki: T.etki ? p[T.etki] : null, surum: SURUM }, r); }
   /* güç eğrisi: x ekseni N (ya da etki), her noktada güç */
   function egri(id, giris, eksen, xs) { const T = testBul(id), p0 = tamamla(T, giris); return xs.map((x) => { const p = Object.assign({}, p0); if (eksen === 'N') { p.N = x; if (T.orn === 'iki') Object.assign(p, ikiN(x, p.oran)); } else if (eksen === 'alfa') p.alfa = x; else p[eksen] = x; const r = T.hesap(p); return r && isFinite(r.guc) ? r.guc : null; }); }
-  return { RM_MOD, fGuc, pillai, SURUM, TESTLER, AILE, TUR, ARE, ARE_AD, testBul, turler, analiz, egri, ikiN, tGuc, zGuc, x2Guc, psi1, psi2 };
+  return { E, KUY, RM_MOD, fGuc, pillai, SURUM, TESTLER, AILE, TUR, ARE, ARE_AD, testBul, turler, analiz, egri, ikiN, tGuc, zGuc, x2Guc, psi1, psi2 };
 })();
 if (typeof module !== 'undefined') module.exports = PW;

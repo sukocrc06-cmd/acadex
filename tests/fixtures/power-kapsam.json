@@ -1,6 +1,6 @@
 {
 "_not": "G*Power 3.1.9.7 kapsamı (Faul ve ark., 2007, 2009; kılavuz içindekiler). Ağırlık 1–3: Türkiye'deki tez/makale kullanım sıklığı tahmini. Her faz sonunda durum ve kanıt güncellenir, guncel_faz artırılır. Acadex ekleri (SEM/PROCESS/PLS gücü, TOST, kayıp/küme) sayılmaz.",
-"guncel_faz": 2,
+"guncel_faz": 3,
 "madde": [
 {
 "id": "t_bagimsiz",
@@ -55,8 +55,8 @@
 "ad": "t: iki grupta kesişim farkı",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:t_kesisim",
+"durum": 1
 },
 {
 "id": "t_regk",
@@ -295,104 +295,104 @@
 "ad": "z: lojistik regresyon",
 "agirlik": 2,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:z_lojistik",
+"durum": 1
 },
 {
 "id": "z_poisson",
 "ad": "z: Poisson regresyonu",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:z_poisson",
+"durum": 1
 },
 {
 "id": "z_oran2",
 "ad": "z: iki bağımsız oran",
 "agirlik": 2,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:z_oran2",
+"durum": 1
 },
 {
 "id": "z_tetra",
 "ad": "z: tetrakorik korelasyon",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:z_tetra",
+"durum": 1
 },
 {
 "id": "e_r",
 "ad": "Kesin: korelasyon, iki değişkenli normal model",
 "agirlik": 2,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_r",
+"durum": 1
 },
 {
 "id": "e_regrast",
 "ad": "Kesin: çoklu regresyon, rastgele model",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_regrast",
+"durum": 1
 },
 {
 "id": "e_binom",
 "ad": "Kesin: oranın sabitten farkı (binom)",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_binom",
+"durum": 1
 },
 {
 "id": "e_mcnemar",
 "ad": "Kesin: McNemar",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_mcnemar",
+"durum": 1
 },
 {
 "id": "e_fisher",
 "ad": "Kesin: Fisher kesin testi",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_fisher",
+"durum": 1
 },
 {
 "id": "e_kosulsuz",
 "ad": "Kesin: iki bağımsız oran, koşulsuz",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_kosulsuz",
+"durum": 1
 },
 {
 "id": "e_kosulsuz_ofset",
 "ad": "Kesin: iki oran (ofsetli), koşulsuz",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_kosulsuz_ofset",
+"durum": 1
 },
 {
 "id": "e_isaret",
 "ad": "Kesin: işaret testi",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_isaret",
+"durum": 1
 },
 {
 "id": "e_genel",
 "ad": "Kesin: genel binom",
 "agirlik": 1,
 "faz": 3,
-"kanit": null,
-"durum": 0
+"kanit": "test:e_genel",
+"durum": 1
 },
 {
 "id": "tur_apriori",

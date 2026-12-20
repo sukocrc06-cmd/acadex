@@ -7,13 +7,13 @@
    ========================================================================== */
 const APP = (() => {
   'use strict';
-  const SURUM = 'Acadex Power 0.2 · Faz 2';
+  const SURUM = 'Acadex Power 0.3 · Faz 3';
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const yaz = (t) => METIN.html(t, esc);
   const h = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
   const COHEN = { f: [0.1, 0.25, 0.4], d: [0.2, 0.5, 0.8], dz: [0.2, 0.5, 0.8], r: [0.1, 0.3, 0.5], f2: [0.02, 0.15, 0.35], w: [0.1, 0.3, 0.5], q: [0.1, 0.3, 0.5] };
-  const YAKINDA = [['exact', 'Faz 3', 9, 'Binom, McNemar, Fisher, koşulsuz testler, korelasyon (kesin), rastgele model regresyon'], ['z', 'Faz 3', 4, 'Lojistik ve Poisson regresyonu, tetrakorik korelasyon, iki bağımsız oran']];
+  const YAKINDA = [];
   const S = { test: 't_bagimsiz', tur: 'apriori', giris: {}, dil: 'tr', sonuc: null, hata: null, protokol: [], ara: '' };
   /* ---------- kalıcılık ---------- */
   function yukle() { try { const j = JSON.parse(localStorage.getItem('acadexPower.durum') || 'null'); if (j && PW.testBul(j.test)) Object.assign(S, { test: j.test, tur: j.tur || 'apriori', giris: j.giris || {}, dil: j.dil === 'en' ? 'en' : 'tr', protokol: Array.isArray(j.protokol) ? j.protokol.slice(-200) : [] }); } catch (e) { /* yok */ }
@@ -36,7 +36,7 @@ const APP = (() => {
   function solCiz() { const el = $('#sol'), q = S.ara.toLocaleLowerCase('tr'), gr = {};
     for (const T of PW.TESTLER) { if (q && !(T.ad.tr + ' ' + T.ad.en).toLocaleLowerCase('tr').includes(q)) continue; (gr[T.aile] = gr[T.aile] || []).push(T); }
     el.innerHTML = `<div class="sol-ust"><div class="sol-bas">Testler <span>${PW.TESTLER.length}</span></div><input class="ara" type="search" placeholder="Test ara… (t, korelasyon, Wilcoxon)" value="${esc(S.ara)}" aria-label="Test ara"></div><div class="tl">${Object.keys(PW.AILE).filter((a) => gr[a]).map((a) => `<div class="tl-a">${esc(PW.AILE[a].tr)}</div>${gr[a].map((T) => `<button class="tl-t${T.id === S.test ? ' on' : ''}" data-test="${T.id}" title="${esc(T.ad.en)}">${esc(T.ad.tr)}</button>`).join('')}`).join('') || '<div class="tl-bos">Eşleşen test yok.</div>'}
-      <div class="tl-a">Yakında</div>${YAKINDA.map(([a, f, n, acik]) => `<div class="tl-y"><b>${esc(PW.AILE[a].tr)} · ${n} test</b><span>${f}</span><small>${esc(acik)}</small></div>`).join('')}</div>`;
+      ${YAKINDA.length ? '<div class="tl-a">Yakında</div>' : ''}${YAKINDA.map(([a, f, n, acik]) => `<div class="tl-y"><b>${esc(PW.AILE[a].tr)} · ${n} test</b><span>${f}</span><small>${esc(acik)}</small></div>`).join('')}</div>`;
     const ara = $('.ara', el); ara.oninput = () => { S.ara = ara.value; const pos = ara.selectionStart; solCiz(); const a2 = $('.ara', el); a2.focus(); a2.setSelectionRange(pos, pos); };
     $$('[data-test]', el).forEach((b) => (b.onclick = () => testSec(b.dataset.test))); }
   function testSec(id) { S.test = id; const T = PW.testBul(id); if (!PW.turler(T).includes(S.tur)) S.tur = PW.turler(T)[0]; document.body.classList.remove('sol-acik'); solCiz(); merkezCiz(); hesapla(false); }
@@ -71,7 +71,7 @@ const APP = (() => {
     const ana = S.tur === 'apriori' ? `<div class="buyuk"><span>Gerekli toplam örneklem</span><b>N = ${r.N}</b>${r.n1 !== undefined ? `<small>n₁ = ${r.n1} · n₂ = ${r.n2}</small>` : ''}</div>` : S.tur === 'posthoc' ? `<div class="buyuk"><span>Güç (1 − β)</span><b>${r.guc.toFixed(4)}</b></div>` : S.tur === 'duyarlilik' ? `<div class="buyuk"><span>Saptanabilir etki büyüklüğü</span><b>${esc(METIN.etkiAd(PW.testBul(r.test)))} = ${METIN.etkiYaz(PW.testBul(r.test), r.etki)}</b></div>` : `<div class="buyuk"><span>${S.tur === 'olcut' ? 'Gerekli α' : 'α ve güç'}</span><b>α = ${METIN.alfaYaz(r.alfa)}</b>${S.tur === 'uzlasma' ? `<small>güç ${r.guc.toFixed(4)} · β ${METIN.alfaYaz(r.beta)}</small>` : ''}</div>`;
     c.innerHTML = ana + `<table class="pt">${P.cikti.map(([a, b]) => `<tr class="${vurgu(a) ? 'v' : ''}"><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`;
     try { $('#gDag').innerHTML = r.dag ? GRAF.dagilimSvg(r.dag, 'tr') : ''; } catch (e) { $('#gDag').innerHTML = ''; }
-    try { $('#gEgri').innerHTML = GRAF.egriSvg(r, 'tr'); } catch (e) { $('#gEgri').innerHTML = ''; }
+    try { $('#gEgri').innerHTML = GRAF.egriSvg(r, 'tr') || '<div class="yard">Bu testte her nokta ayrı bir kesin hesap gerektirdiği için güç eğrisi çizilmez; farklı N değerlerini post hoc analizle deneyebilirsiniz.</div>'; } catch (e) { $('#gEgri').innerHTML = ''; }
     $('#apa').innerHTML = `<div class="apa" lang="${S.dil}"><span class="lbl">${S.dil === 'en' ? 'APA 7 · report draft' : 'APA 7 · rapor taslağı'}</span>${yaz(METIN.paragraf(r, S.dil))}</div>${METIN.uyarilar(r, S.dil).map((u) => `<div class="note">${yaz(u)}</div>`).join('')}<details class="kay"><summary>${S.dil === 'en' ? 'References' : 'Kaynakça'}</summary>${METIN.kaynaklar(r).map((k) => `<div>${esc(k)}</div>`).join('')}</details>`; }
   /* ---------- sağ: protokol ---------- */
   function protokolMetin(x, dil = 'tr') { const T = PW.testBul(x.test); const r = Object.assign({ test: x.test, tur: x.tur, girdi: x.girdi }, x.sonuc); const P = METIN.protokol(r, dil), L = METIN.L[dil];
@@ -106,7 +106,15 @@ const APP = (() => {
     ['f_var2', 'apriori', { oranv: 1.5, oran: 2, kuyruk: 2, alfa: 0.05, hedef: 0.8 }, 'N', 443, 'Kılavuz bölüm 15: iki varyans, oran 2 (148 + 295)'],
     ['f_rm_ic', 'posthoc', { f: 0.25, k: 2, m: 10, rho: 0.5, eps: 1, mod: 'gpower', N: 20, alfa: 0.05 }, 'guc', 0.951437, 'Faul ve ark. (2007): tekrarlı ölçümler, grup içi'],
     ['f_rm_ic', 'apriori', { f: 0.229416, k: 1, m: 3, rho: 0.5, eps: 1, mod: 'gpower', alfa: 0.05, hedef: 0.8 }, 'N', 33, 'Kısmi η² = .05, 3 ölçüm: G*Power varsayılanı'],
-    ['f_rm_ic', 'apriori', { f: 0.229416, k: 1, m: 3, rho: 0.5, eps: 1, mod: 'cohen', alfa: 0.05, hedef: 0.8 }, 'N', 185, 'Aynı etki, "Cohen (1988) gibi" seçeneği']];
+    ['f_rm_ic', 'apriori', { f: 0.229416, k: 1, m: 3, rho: 0.5, eps: 1, mod: 'cohen', alfa: 0.05, hedef: 0.8 }, 'N', 185, 'Aynı etki, "Cohen (1988) gibi" seçeneği'],
+    ['e_r', 'apriori', { r: 0.65, r0: 0.6, kuyruk: 2, alfa: 0.05, hedef: 0.95 }, 'N', 1928, 'Kılavuz bölüm 3: kesin korelasyon, ρ₀ = .60'],
+    ['e_r', 'posthoc', { r: 0.3, r0: 0.8, kuyruk: 2, alfa: 0.05, N: 8 }, 'guc', 0.482927, 'Kılavuz bölüm 3: N = 8'],
+    ['e_regrast', 'apriori', { rho2: 0.05, rho02: 0.2, p: 5, kuyruk: 1, alfa: 0.05, hedef: 0.9 }, 'N', 153, 'Kılavuz bölüm 7: rastgele model'],
+    ['e_regrast', 'posthoc', { rho2: 0.1, rho02: 0, p: 5, N: 95, kuyruk: 1, alfa: 0.05 }, 'guc', 0.662627, 'Kılavuz bölüm 7: ρ² = .10'],
+    ['e_binom', 'posthoc', { g: 0.15, p0: 0.65, N: 20, kuyruk: 1, alfa: 0.05 }, 'guc', 0.411449, 'Kılavuz bölüm 4: binom testi'],
+    ['e_mcnemar', 'posthoc', { OR: 0.25, piD: 0.4, N: 100, kuyruk: 2, alfa: 0.05, kural: 'kucuk' }, 'guc', 0.980441, 'Kılavuz bölüm 5: McNemar (O\'Brien tablosu)'],
+    ['z_poisson', 'apriori', { expb1: 1.3, expb0: 0.85, t: 1, R2: 0, xdag: 'ikili', xpi: 0.5, xort: 0, xss: 1, yontem: 'signorini', kuyruk: 1, alfa: 0.05, hedef: 0.95 }, 'N', 697, 'Faul ve ark. (2009): Poisson, Signorini'],
+    ['z_poisson', 'apriori', { expb1: 1.3, expb0: 0.85, t: 1, R2: 0, xdag: 'ikili', xpi: 0.5, xort: 0, xss: 1, yontem: 'wald', kuyruk: 1, alfa: 0.05, hedef: 0.95 }, 'N', 655, 'Faul ve ark. (2009): Poisson, Demidenko']];
   function dogrulama() { const sat = DOGRU.map(([id, tur, p, k, bek, ad]) => { const r = PW.analiz(id, tur, p), v = r[k], ok = k === 'N' ? v === bek : Math.abs(v - bek) < 5e-7; return `<tr><td class="l">${esc(ad)}</td><td>${k === 'N' ? bek : bek.toFixed(6)}</td><td>${k === 'N' ? v : v.toFixed(6)}</td><td class="${ok ? 'ok' : 'kotu'}">${ok ? '✓' : '✗'}</td></tr>`; }).join('');
     dialog('Doğrulama: G*Power yayımlanmış örnekleri', `<p class="yard">Aşağıdaki değerler G*Power 3.1 kılavuzunda ve Faul ve ark. (2009) makalesinde yayımlanmış sonuçlardır; Acadex Power sütunu şu an bu tarayıcıda yeniden hesaplanmıştır. Ayrıca bütün testler scipy ile bağımsız bir referansa karşı 1e-9 düzeyinde sınanır (tests/analiz-power.js).</p><table class="pt dg"><tr><th class="l">Örnek</th><th>Yayımlanan</th><th>Acadex Power</th><th></th></tr>${sat}</table>`); }
   function kisayol() { dialog('Kısayollar', `<table class="pt"><tr><th>Ctrl + Enter</th><td>Hesapla ve protokole ekle</td></tr><tr><th>Ctrl + K</th><td>Test ara</td></tr><tr><th>Esc</th><td>Pencereyi kapat</td></tr></table><p class="yard">Girdi değiştikçe sonuç kendiliğinden yenilenir. Cohen (1988) düğmeleri etki büyüklüğünü küçük/orta/büyük değere ayarlar.</p>`); }
