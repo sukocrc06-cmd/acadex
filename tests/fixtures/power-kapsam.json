@@ -1,6 +1,6 @@
 {
 "_not": "G*Power 3.1.9.7 kapsamı (Faul ve ark., 2007, 2009; kılavuz içindekiler). Ağırlık 1–3: Türkiye'deki tez/makale kullanım sıklığı tahmini. Her faz sonunda durum ve kanıt güncellenir, guncel_faz artırılır. Acadex ekleri (SEM/PROCESS/PLS gücü, TOST, kayıp/küme) sayılmaz. \"ekler\": G*Power'da olmayan Acadex ekleri (yüzdeye girmez).",
-"guncel_faz": 5,
+"guncel_faz": 6,
 "madde": [
 {
 "id": "t_bagimsiz",
@@ -546,6 +546,41 @@
 "faz": 5,
 "durum": 1,
 "kanit": "kod:donusturDiyalog"
+},
+{
+"id": "kopru_stat",
+"ad": "Acadex Stat kartlarından aktarım (duyarlılık / a priori)",
+"faz": 6,
+"durum": 1,
+"kanit": "kod:GUCK"
+},
+{
+"id": "kopru_sem",
+"ad": "Acadex SEM modelinden RMSEA gücü",
+"faz": 6,
+"durum": 1,
+"kanit": "kod:gucDiyalog"
+},
+{
+"id": "kopru_pls",
+"ad": "Acadex PLS örneklem diyaloğundan aktarım",
+"faz": 6,
+"durum": 1,
+"kanit": "kod:data-gpw"
+},
+{
+"id": "tez",
+"ad": "Tez yöntem bölümü (protokolden)",
+"faz": 6,
+"durum": 1,
+"kanit": "kod:METIN.tez"
+},
+{
+"id": "bulut",
+"ad": "Bulut projeleri (power_projeler)",
+"faz": 6,
+"durum": 1,
+"kanit": "kod:bulutKaydet"
 }
 ]
 }

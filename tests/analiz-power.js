@@ -7,6 +7,9 @@
    A) Yayın: analiz/power/index.html kaynaktan birebir; SIRA; yönlendirme; dış adresler
    B) Dağılımlar ve güç işlevleri (1e-9), G*Power örnekleri, beş analiz türünün çözücüsü
    C) Metin: APA paragrafı sayıları sonuçla aynı, İngilizcede Türkçe yok, post hoc uyarısı; girdi denetimi
+   F) Faz 5 Acadex ekleri (SEM/aracılık/PLS/TOST, kayıp-küme-α düzeltmeleri, dönüştürücü)
+   G) Faz 6: diğer uygulamalardan aktarım (#aktar=; Stat kart köprüsü gerçek ST çekirdeğiyle, SEM ve PLS), tez yöntem bölümü,
+      bulut SQL'i (RLS, yazma yalnız RPC), tanıtım sayfasında Power açık
    Çalıştır: node tests/analiz-power.js
    Arayüz (18 test × bütün analiz türleri, TR/EN, karanlık tema, 390 px) geliştirme sırasında Playwright ile koşuldu.
    ========================================================================== */
@@ -41,7 +44,7 @@ t('A3 yayın: /analiz/power → /analiz/power/, birleştirici yayına girmez; d�
   const v = JSON.parse(read('vercel.json')); assert.ok(v.redirects.some((r) => r.source === '/analiz/power' && r.destination === '/analiz/power/'));
   assert.match(read('.vercelignore'), /\/analiz\/power\/kaynak\/birlestir\.js/);
   const h = read('analiz/power/index.html'), url = [...h.matchAll(/https?:\/\/[^\s"'`)<]+/g)].map((m) => m[0]);
-  for (const u of url) assert.ok(/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|doi\.org)\b/.test(u) || /^https?:\/\/(schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)\//.test(u), 'beklenmeyen dış adres: ' + u);   /* XML ad alanları ağ isteği değildir */
+  for (const u of url) assert.ok(/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|doi\.org)\b/.test(u) || u === 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js' /* Faz 6: yalnız Buluta kaydet/aç tıklanınca yüklenir */ || /^https?:\/\/(schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)\//.test(u), 'beklenmeyen dış adres: ' + u);   /* XML ad alanları ağ isteği değildir */
   assert.match(h, /<title>Acadex Power/); assert.doesNotMatch(h, /<title>[^<]*G\*Power/);
   assert.doesNotMatch(h, /fetch\(|XMLHttpRequest|sendBeacon/, 'Power hiçbir şeyi sunucuya göndermez');
 });
@@ -178,6 +181,83 @@ t('F3 Acadex ekleri arayüzde: SEM/aracılık/PLS/TOST ailesi, dönüştürücü
   const a = read(K + 'pw-app.js'); for (const k of ['donusturDiyalog', "data-g=\"aY\"", "alan('kayip'", "alan('icc'", 'PWEK.duzelt(r', 'r.alfaDuz = alfaDuz']) assert.ok(a.includes(k), k);
   for (const [id, tur, p, re] of [['sem_rmsea', 'apriori', { ea: 0.08, e0: 0.05, df: 40, alfa: 0.05, hedef: 0.8 }, /MacCallum, Browne ve Sugawara.*yakın uyum/], ['mc_aracilik', 'posthoc', { a: 0.39, b: 0.39, c: 0, yontem: 'ortak', R: 500, tohum: 1, N: 75, alfa: 0.05 }, /Monte Carlo benzetimiyle.*ortak anlamlılık/], ['pls_kok', 'apriori', { pmin: 0.2, kuyruk: 1, alfa: 0.05, hedef: 0.8 }, /ters karekök/], ['t_tost2', 'apriori', { sinir: 0.5, d: 0, oran: 1, alfa: 0.05, hedef: 0.8 }, /Eşdeğerlik sınırları ±0\.50/]]) {
     c.__r = analiz(id, tur, p); const m = vm.runInContext("METIN.paragraf(__r, 'tr') + METIN.kaynaklar(__r).join(' ')", c), en = vm.runInContext("METIN.paragraf(__r, 'en') + METIN.uyarilar(__r, 'en').join(' ')", c); assert.match(m, re, id); assert.doesNotMatch(en, /[çğıöşüÇĞİÖŞÜ]/, id); }
+});
+
+/* --- G: Faz 6 köprüler, tez bölümü, bulut, yayın --- */
+const AK = (h) => J(vm.runInContext(`PWEK.aktarimOku(${JSON.stringify(h)})`, c));
+const adresAyikla = (u) => u.slice(u.indexOf('#'));
+t('G1 #aktar= çözümleyici: geçerli adres testi, analiz türünü ve girdileri verir; bilinmeyen test/anahtar, aralık dışı sayı, bozuk JSON reddedilir', () => {
+  const u = vm.runInContext("PWEK.aktarimAdres({ test: 't_bagimsiz', tur: 'duyarlilik', g: { n1: 30, n2: 32, alfa: 0.05, hedef: 0.8, kuyruk: 2, oran: 1.0667, kotu: 5, d: 99 }, kaynak: 'Acadex Stat · t' }, '../power/')", c);
+  assert.ok(u.startsWith('../power/#aktar=')); const a = AK(adresAyikla(u)); assert.equal(a.test, 't_bagimsiz'); assert.equal(a.tur, 'duyarlilik'); assert.deepEqual(a.g, { n1: 30, n2: 32, alfa: 0.05, hedef: 0.8, kuyruk: 2, oran: 1.0667 }); assert.equal(a.kaynak, 'Acadex Stat · t');
+  assert.equal(AK('#aktar=%7Bbozuk'), null); assert.equal(AK(''), null); assert.equal(AK('#baska=1'), null);
+  assert.equal(AK('#aktar=' + encodeURIComponent(JSON.stringify({ v: 1, test: 'yok_boyle', g: {} }))), null); assert.equal(AK('#aktar=' + encodeURIComponent(JSON.stringify({ v: 2, test: 't_bag' }))), null);
+  const b = AK('#aktar=' + encodeURIComponent(JSON.stringify({ v: 1, test: 'e_r', tur: 'uydurma', g: { r: 1.5, N: 1, alfa: 2, kuyruk: 3, aY: 'bonferroni', aK: 3 } })));
+  assert.equal(b.tur, 'apriori'); assert.deepEqual(b.g, { aY: 'bonferroni', aK: 3 });
+  const x = AK('#aktar=' + encodeURIComponent(JSON.stringify({ v: 1, test: 'sem_rmsea', tur: 'posthoc', g: { df: 24, N: 301, e0: 0.05, ea: 0.08, alfa: 0.05 }, kaynak: 'x'.repeat(500) }))); assert.equal(x.kaynak.length, 160);
+  const r = analiz(x.test, x.tur, x.g); assert.ok(r.guc > 0 && r.guc < 1); assert.equal(r.N, 301);
+  const ap = read(K + 'pw-app.js'); assert.match(ap, /PWEK\.aktarimOku\(location\.hash\)/); assert.match(ap, /history\.replaceState/);
+});
+/* Stat köprüsü: gerçek Stat çekirdeği (ST) + guc-kopru.js; AN ve EK en küçük taslaklar */
+const cs = { console, Math, JSON, Array, Number, Object, Set, Map, WeakMap, isFinite, isNaN, Date, String, Error, RegExp, Float64Array, Infinity, NaN }; vm.createContext(cs);
+for (const f of ['stats.js', 'stats2.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js', 'stats11.js']) vm.runInContext(read('analiz/stat/kaynak/' + f).replace("if (typeof module !== 'undefined') module.exports = ST;", ''), cs, { filename: f });
+vm.runInContext(`var A = [5.1,6.2,5.8,7.0,6.6,5.4,6.9,7.3,6.1,5.9,6.4,7.1], Bv = [4.2,5.0,5.6,4.9,5.3,6.0,4.4,5.1,5.8,4.7,5.2,4.6,5.5], G3 = [A, Bv, [6.8,7.4,7.9,7.2,6.5,8.0,7.7,7.1]];
+  var tabloSay = 0, AN = { tind: { run: () => [{ t: 'table' }, ST.ttestInd(A, Bv)] }, tpair: { run: () => [{ t: 'table' }, ST.ttestPaired(A, Bv.slice(0, 12))] }, t1: { run: () => [{ t: 'table' }, ST.ttestOne(A, 6)] },
+    anova: { run: () => [{ t: 'table' }, ST.anova1(G3)] }, corr: { run: () => { const k = A, l = Bv.slice(0, 12), m = A.map((v, i) => v * 0.3 + i); [[k, l], [l, k], [k, k], [k, m]].forEach((p) => ST.pearson(p[0], p[1])); return [{ t: 'table' }]; } },
+    linreg: { run: () => { const y = A.concat(Bv), X = y.map((_, i) => [i % 5, (i * 7) % 3]); const f1 = ST.linreg(y, X.map((r) => [r[0]]), ['a']), f2 = ST.linreg(y, X, ['a', 'b']); ST.linreg(f2.res.map((e) => e * e), X, ['a', 'b']); return [{ t: 'table' }]; } },
+    crosstab: { run: () => [{ t: 'table' }, ST.chiSquareTests([[20, 15, 5], [10, 25, 15]])] }, power: { run: () => [{ t: 'table' }] }, desc: { run: () => [{ t: 'table' }, ST.ttestInd(A, Bv)] } };
+  var EK = { bagla() {} };`, cs);
+vm.runInContext(read('analiz/stat/kaynak/guc-kopru.js'), cs, { filename: 'guc-kopru.js' });
+const oge = (aid, sp) => { cs.__sp = sp || { o: {} }; return J(vm.runInContext(`(() => { const out = AN['${aid}'].run(__sp); return GUCK.harita.get(out) || []; })()`, cs)); };
+t('G2 Stat köprüsü (gerçek ST çekirdeği): t (bağımsız, eşleştirilmiş, tek), ANOVA, korelasyon, regresyon, χ² sonuçları doğru etki ve n ile aktarılır; çekirdek sonuçları değişmez; desteklenmeyen analizde öğe yok', () => {
+  const ti = vm.runInContext('ST.ttestInd(A, Bv)', cs), o = oge('tind'); assert.equal(o.length, 1); assert.equal(o[0].test, 't_bagimsiz'); assert.equal(o[0].etki.d, +Math.abs(ti.cohenD).toFixed(4)); assert.deepEqual(o[0].n, { n1: 12, n2: 13 }); assert.equal(o[0].ek.oran, +(13 / 12).toFixed(4));
+  const tp = vm.runInContext('ST.ttestPaired(A, Bv.slice(0, 12))', cs); assert.equal(oge('tpair')[0].etki.dz, +Math.abs(tp.dz).toFixed(4));
+  const t1 = vm.runInContext('ST.ttestOne(A, 6)', cs), o1 = oge('t1')[0]; assert.equal(o1.test, 't_ort1'); assert.equal(o1.etki.d, +Math.abs(t1.d).toFixed(4)); assert.equal(o1.n.N, 12);
+  const an = vm.runInContext('ST.anova1(G3)', cs), oa = oge('anova')[0]; assert.equal(oa.test, 'f_anova1'); assert.equal(oa.ek.k, 3); assert.equal(oa.n.N, 33); assert.ok(Math.abs(oa.etki.f - Math.sqrt(an.eta2 / (1 - an.eta2))) < 1e-4);
+  const oc = oge('corr'); assert.equal(oc.length, 2, 'simetrik çift ve köşegen (r = 1) atılır'); assert.ok(oc.every((x) => x.test === 'e_r' && x.n.N === 12));
+  const ol = oge('linreg'); assert.equal(ol.length, 1); assert.equal(ol[0].ek.p, 2, 'son model (2 yordayıcı); Breusch-Pagan artık regresyonu sayılmaz'); const f2 = vm.runInContext("(() => { const y = A.concat(Bv), X = y.map((_, i) => [i % 5, (i * 7) % 3]); return ST.linreg(y, X, ['a','b']); })()", cs); assert.ok(Math.abs(ol[0].etki.f2 - f2.r2 / (1 - f2.r2)) < 1e-4);
+  const ox = oge('crosstab')[0]; assert.equal(ox.test, 'k_uyum'); assert.equal(ox.ek.sd, 2); assert.equal(ox.n.N, 90); assert.ok(Math.abs(ox.etki.w - Math.sqrt(9.843750000000002 / 90)) < 1e-4);
+  assert.equal(oge('desc').length, 0); assert.ok(Math.abs(vm.runInContext('ST.ttestInd(A, Bv).cohenD', cs) - ti.cohenD) < 1e-15);
+  const op = oge('power', { o: { test: 'anova', mode: 'power', es: '0,25', alpha: '0.05', pw: '0.80', n: '159', k: '3', tails: '2' } })[0]; assert.equal(op.tur, 'posthoc'); assert.equal(op.etki.f, 0.25); assert.equal(op.n.N, 159);
+});
+t('G3 Stat adresleri Power\'da açılır: duyarlılık n\'yi, a priori gözlenen etkiyi taşır (post hoc yok); her aktarılan analiz hesaplanır', () => {
+  for (const aid of ['tind', 'tpair', 't1', 'anova', 'corr', 'linreg', 'crosstab']) for (const tur of ['duyarlilik', 'apriori']) {
+    const x = oge(aid)[0]; cs.__x = x; const u = vm.runInContext(`GUCK.adres(__x, '${tur}', 0.05, 0.8, 'Acadex Stat · test')`, cs); assert.ok(u.startsWith('../power/#aktar='), u);
+    const a = AK(adresAyikla(u)); assert.equal(a.test, x.test); assert.equal(a.tur, tur); const T = J(vm.runInContext(`PW.testBul('${x.test}').etki`, c));
+    if (tur === 'duyarlilik') { assert.equal(a.g[T], undefined, aid + ' duyarlılıkta etki taşınmaz'); for (const [k, v] of Object.entries(x.n)) assert.equal(a.g[k], v); } else { assert.equal(a.g[T], x.etki[T]); assert.equal(a.g.N, undefined); }
+    const g = Object.assign({}, J(vm.runInContext(`Object.fromEntries(PW.testBul('${x.test}').girdi.map((q) => [q.k, q.var]))`, c)), a.g); if (tur === 'duyarlilik') delete g[T];
+    const r = analiz(a.test, a.tur, g); assert.ok(!r.hata, aid + ' ' + tur + ': ' + JSON.stringify(r.hata)); }
+  const k = read('analiz/stat/kaynak/guc-kopru.js'); assert.match(k, /Hoenig ve Heisey, 2001/); assert.doesNotMatch(k, /data-gt="posthoc"/);
+  assert.ok(B.SIRA && require(path.join(kok, 'analiz/stat/kaynak/birlestir.js')).SIRA.indexOf('guc-kopru.js') === require(path.join(kok, 'analiz/stat/kaynak/birlestir.js')).SIRA.indexOf('app.js') - 1);
+});
+t('G4 SEM ve PLS köprüleri: SEM model sd ve N → sem_rmsea (gözlenen RMSEA kullanılmaz), PLS ters karekök ve F testi; ürettikleri adresler çözümlenir ve hesaplanır', () => {
+  const se = read('analiz/sem/kaynak/sem-app.js'), pl = read('analiz/pls/kaynak/pls-app.js');
+  assert.match(se, /\['Güç analizi \(RMSEA; Acadex Power\)…', gucDiyalog\]/); assert.match(se, /powerAdres\('sem_rmsea'/); assert.doesNotMatch(se.slice(se.indexOf('function gucDiyalog'), se.indexOf('const MENU')), /uyum\.rmsea/);
+  assert.match(pl, /data-gpw="tk"/); assert.match(pl, /test: 'pls_kok'/); assert.match(pl, /test: 'f_r2'/);
+  for (const [test, tur, g] of [['sem_rmsea', 'posthoc', { df: 24, alfa: 0.05, N: 301, e0: 0.05, ea: 0.08 }], ['sem_rmsea', 'apriori', { df: 24, alfa: 0.05, e0: 0.05, ea: 0.01, hedef: 0.8 }], ['sem_rmsea', 'posthoc', { df: 24, alfa: 0.05, N: 301, e0: 0, ea: 0.05 }], ['pls_kok', 'apriori', { pmin: 0.197, kuyruk: 1, alfa: 0.05, hedef: 0.8 }], ['f_r2', 'apriori', { f2: 0.15, p: 3, alfa: 0.05, hedef: 0.8 }]]) {
+    const a = AK('#aktar=' + encodeURIComponent(JSON.stringify({ v: 1, test, tur, g, kaynak: 'k' }))); assert.deepEqual(a.g, g); const r = analiz(test, tur, g); assert.ok(!r.hata, test); if (test === 'pls_kok') assert.equal(r.N, 160); if (test === 'f_r2') assert.equal(r.N, 77); }
+});
+t('G5 tez yöntem bölümü: tekrarlar bir kez sayılır, hedef N en büyük a priori (düzeltilmiş N* öncelikli), kaynakça birleşik, İngilizcede Türkçe yok', () => {
+  const a1 = analiz('t_bagimsiz', 'apriori', { d: 0.5, kuyruk: 2, oran: 1, alfa: 0.05, hedef: 0.8 }), a2 = analiz('e_r', 'apriori', { r: 0.3, r0: 0, kuyruk: 2, alfa: 0.05, hedef: 0.8 }), d1 = analiz('f_anova1', 'duyarlilik', { k: 3, N: 120, alfa: 0.05, hedef: 0.8 });
+  c.__o = [a1, a2, a1, d1]; const Z = J(vm.runInContext("METIN.tez(__o, 'tr')", c)); assert.equal(Z.analizSay, 3); assert.equal(Z.hedefN, 128); assert.equal(Z.paragraflar.length, 5);
+  assert.match(Z.paragraflar[0], /3 güç analiziyle belirlenmiştir/); assert.match(Z.paragraflar[4], /en büyük örneklem gereksinimi bağımsız örneklemler t testi için hesaplanan N = 128'dir; .*en az 128 katılımcı/);
+  assert.ok(Z.kaynaklar.some((k) => /Faul/.test(k))); assert.equal(new Set(Z.kaynaklar).size, Z.kaynaklar.length);
+  c.__o = [Object.assign({}, a2, { ornekDuz: { N: 150 } }), a1]; assert.equal(J(vm.runInContext("METIN.tez(__o, 'tr')", c)).hedefN, 150);
+  c.__o = [a1]; const Z1 = J(vm.runInContext("METIN.tez(__o, 'tr')", c)); assert.match(Z1.paragraflar[0], /a priori güç analiziyle/); assert.match(Z1.paragraflar[2], /en az 128 katılımcıdır/);
+  c.__o = [a1, a2, d1]; const E = J(vm.runInContext("METIN.tez(__o, 'en')", c)); assert.doesNotMatch(E.paragraflar.join(' '), /[çğıöşüÇĞİÖŞÜ]/); assert.equal(E.baslik, 'Determination of sample size');
+  assert.equal(vm.runInContext('METIN.tez([], "tr")', c), null); assert.match(read(K + 'pw-app.js'), /\['Tez yöntem bölümü \(protokolden\)…', tezDiyalog\]/);
+});
+t('G6 bulut: SQL elle çalıştırılır; RLS açık, insert/update politikası yok, yazma yalnız security definer RPC (oturum, misafir, iyimser kilit, 100 proje, 1 MB); uygulama yalnız kullanıcı eylemiyle yazar', () => {
+  const q = read('supabase/migrations/20261220_power_bulut.sql');
+  assert.match(q, /enable row level security/); assert.doesNotMatch(q, /create policy[^;]*for (insert|update|all)/i); assert.match(q, /security definer set search_path = public/);
+  for (const k of ["'oturum'", "'misafir'", "'cakisma'", "'sinir'", "'boyut'", "'yok'", "acadex-power-proje"]) assert.ok(q.includes(k), k);
+  assert.match(q, /revoke all on function public\.power_proje_yaz\(uuid, text, jsonb, integer\) from public, anon/); assert.match(q, /grant execute on function public\.power_proje_yaz\(uuid, text, jsonb, integer\) to authenticated/);
+  const ap = read(K + 'pw-app.js'); assert.match(ap, /rpc\('power_proje_yaz'/); assert.match(ap, /\['Buluta kaydet…', bulutKaydet\], \['Buluttan aç…', bulutAc\]/); assert.match(ap, /betikYukle\('\/js\/supabase-config\.js'\)/);
+  assert.equal((ap.match(/\.rpc\(/g) || []).length, 1, 'tek yazma noktası'); assert.match(ap.slice(0, ap.indexOf('const APP')), /yalnız kullanıcı "Buluta kaydet" derse/);
+  c.__e = { message: 'relation "public.power_projeler" does not exist' }; const ctxApp = vm.runInContext('typeof APP', c); if (ctxApp !== 'undefined') assert.match(vm.runInContext('APP.bulutHata(__e)', c), /henüz etkin değil/);
+});
+t('G7 yayın: tanıtım sayfasında Power açık (kart ve paket "Aç →" power/, "yakında" kalmadı), sürüm 1.0 · Faz 6', () => {
+  const h = read('analiz/index.html'); assert.match(h, /<h4>Acadex Power<\/h4>[^\n]*<a href="power\/" class="btn btn-primary">Aç →<\/a>/); assert.match(h, /G\*Power kullanıcılarına tanıdık · şimdi açık/); assert.doesNotMatch(h, /yakında/i);
+  assert.match(h, /05 · Acadex Power · beta/); assert.match(read(K + 'pw-app.js'), /const SURUM = 'Acadex Power 1\.0 · Faz 6';/);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`);

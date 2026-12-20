@@ -134,6 +134,23 @@ const METIN = (() => {
     if (T.rm && T.rm !== 'ara' && r.girdi.eps < 1) u.push(en ? 'ε < 1 lowers both degrees of freedom and (G*Power default) the noncentrality; use a lower-bound or expected Greenhouse-Geisser ε from prior data.' : 'ε < 1 hem serbestlik derecelerini hem (G*Power varsayılanında) merkezi olmama parametresini düşürür; önceki verilerden beklenen Greenhouse-Geisser ε değerini kullanın.');
     return u; }
   function kaynaklar(r) { const T = PW.testBul(r.test), k = ['cohen', 'faul']; if (T.id.startsWith('z_rbag') || T.id === 't_egim1' || T.id === 't_egim2' || T.id === 't_regk') k.push('faul09'); if (T.are) k.push('lehmann'); if (T.id.startsWith('z_rbag')) k.push('steiger'); if (r.tur === 'posthoc') k.push('hoenig'); if (r.tur === 'uzlasma') k.push('erdfelder'); if (r.alfaDuz && r.alfaDuz.yontem === 'sidak') k.push('sidak'); if (r.ornekDuz && r.ornekDuz.kume) k.push('kish'); ({ sem_rmsea: ['maccallum96'], sem_fark: ['maccallum06'], mc_aracilik: ['schoemann', 'fritz', ...(r.girdi.yontem === 'mcci' ? ['preacher'] : [])], pls_kok: ['kock'], t_tost2: ['schuirmann', 'lakens17'], t_tost1: ['schuirmann', 'lakens17'], z_lojistik: ['demidenko', 'hsieh'], z_poisson: ['signorini', 'demidenko', 'hsieh'], z_tetra: ['brown'], e_kosulsuz: ['suissa'], e_kosulsuz_ofset: ['suissa', 'farrington'], e_regrast: ['lee', 'faul09'], e_r: ['faul09'] }[T.id] || []).forEach((x) => k.push(x)); return [...new Set(k)].map((x) => KAYNAK[x]).sort((a, b) => a.localeCompare(b, 'en')); return k.map((x) => KAYNAK[x]).sort((a, b) => a.localeCompare(b, 'en')); }
-  return { ek, html, duz, KISA, protokol, paragraf, uyarilar, kaynaklar, etkiAd, etkiYaz, alfaYaz, apa, KAYNAK, L };
+  /* Faz 6: tez yöntem bölümü — protokoldeki analizler tek metinde (aynı test/analiz/girdi tekrarları atılır, son hâli kalır).
+     Hedef N: a priori analizlerin en büyüğü (örneklem düzeltmesi varsa düzeltilmiş N*). Karar vermez; yalnız hesaplananı yazar. */
+  function tez(ogeler, dil) { const en = dil === 'en', gor = new Map();
+    for (const r of ogeler) gor.set(JSON.stringify([r.test, r.tur, r.girdi]), r);
+    const L2 = [...gor.values()], k = L2.length; if (!k) return null;
+    const ap = L2.filter((r) => r.tur === 'apriori' && Number.isFinite(r.N)), gerek = (r) => (r.ornekDuz ? r.ornekDuz.N : r.N), ad = (r) => KISA[r.test] ? KISA[r.test][en ? 1 : 0] : PW.testBul(r.test).ad[dil];
+    const tur = new Set(L2.map((r) => r.tur)), yalnizAp = tur.size === 1 && tur.has('apriori');
+    const giris = en ? `The sample size of the study was determined with ${k === 1 ? (yalnizAp ? 'an a priori power analysis' : 'a power analysis') : `${k} power analyses`} conducted for the planned statistical ${k === 1 ? 'analysis' : 'analyses'}. All computations were carried out with Acadex Power.`
+      : `Araştırmanın örneklem büyüklüğü, planlanan istatistiksel ${k === 1 ? 'analiz' : 'analizler'} için yürütülen ${k === 1 ? (yalnizAp ? 'a priori güç analiziyle' : 'güç analiziyle') : `${k} güç analiziyle`} belirlenmiştir. Hesaplamalar Acadex Power ile yapılmıştır.`;
+    const paragraflar = L2.map((r) => paragraf(r, dil));
+    let sonuc = '';
+    if (ap.length) { const enB = ap.reduce((a, b) => (gerek(b) > gerek(a) ? b : a)), N = gerek(enB), duz = !!enB.ornekDuz;
+      sonuc = ap.length > 1 ? (en ? `Among the analyses, the largest sample size requirement (N = ${N}${duz ? ', after adjustment for attrition and design effect' : ''}) was obtained for the ${ad(enB)}; the target sample size of the study was therefore set to at least ${N} participants, which also satisfies the requirements of the other analyses.`
+        : `Analizler arasında en büyük örneklem gereksinimi ${ad(enB)} için hesaplanan N = ${N}${ek(N)}${duz ? ' (kayıp ve desen etkisi düzeltmesiyle)' : ''}; bu nedenle araştırmanın hedef örneklem büyüklüğü, diğer analizlerin gereksinimlerini de karşılayacak biçimde en az ${N} katılımcı olarak belirlenmiştir.`)
+        : (en ? `Accordingly, the target sample size of the study is at least ${N} participants.` : `Bu doğrultuda araştırmanın hedef örneklem büyüklüğü en az ${N} katılımcıdır.`); }
+    const kay = new Set(); L2.forEach((r) => kaynaklar(r).forEach((x) => kay.add(x)));
+    return { baslik: en ? 'Determination of sample size' : 'Örneklem büyüklüğünün belirlenmesi', paragraflar: [giris, ...paragraflar, ...(sonuc ? [sonuc] : [])], kaynaklar: [...kay].sort((a, b) => a.localeCompare(b, 'en')), hedefN: ap.length ? gerek(ap.reduce((a, b) => (gerek(b) > gerek(a) ? b : a))) : null, analizSay: k }; }
+  return { ek, html, duz, KISA, protokol, paragraf, tez, uyarilar, kaynaklar, etkiAd, etkiYaz, alfaYaz, apa, KAYNAK, L };
 })();
 if (typeof module !== 'undefined') module.exports = METIN;

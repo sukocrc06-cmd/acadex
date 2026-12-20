@@ -134,6 +134,20 @@ const PWEK = (() => {
     else hata('Bilinmeyen kaynak', 'Unknown source');
     const o = { kaynak }; if (d !== null && Number.isFinite(d)) { const r = d / Math.sqrt(d * d + a); Object.assign(o, { d, r, OR: Math.exp((d * Math.PI) / Math.sqrt(3)), eta2: r * r, f: Math.abs(d) * Math.sqrt(1 / a), f2: (r * r) / (1 - r * r) }); if (df) o.g = d * (1 - 3 / (4 * df - 1)); }
     if (eta2 !== null) { o.eta2 = eta2; o.f = Math.sqrt(eta2 / (1 - eta2)); o.f2 = eta2 / (1 - eta2); } if (x.w !== undefined) o.w = x.w; return o; }
-  return { duzelt, alfaDuz, ALFA_DUZ, donustur, BELIRLE, ESLE, hesaplayici, belirle, xy, Y_TUR, HESAP, hesapla, SONUC, DESEN, ONERI, oner, projeYaz, projeOku };
+  /* Faz 6: diğer Acadex uygulamalarından aktarım. Adres: …/analiz/power/#aktar=<encodeURIComponent(JSON)>
+     JSON: { v: 1, test, tur, g: { girdi anahtarı: değer, alfa, hedef, N | n1, n2 }, kaynak: 'Acadex Stat · …' }
+     Yalnız testin kendi girdileri ve ortak alanlar kabul edilir; sayılar sonlu olmalı, seçenekler listede olmalı. Geçersizse null. */
+  const AKTAR_ORTAK = ['alfa', 'hedef', 'N', 'n1', 'n2', 'kayip', 'kume', 'icc', 'aK'];
+  function aktarimAdres(o, taban) { return (taban || '') + '#aktar=' + encodeURIComponent(JSON.stringify(Object.assign({ v: 1 }, o))); }
+  function aktarimOku(hash) { const m = /^#?aktar=(.+)$/.exec(String(hash || '')); if (!m) return null; let j; try { j = JSON.parse(decodeURIComponent(m[1])); } catch (e) { return null; }
+    if (!j || typeof j !== 'object' || j.v !== 1) return null; const T = PW.testBul(j.test); if (!T) return null; const turler = PW.turler(T), tur = turler.includes(j.tur) ? j.tur : turler[0], g = {};
+    for (const [k, v] of Object.entries(j.g || {})) { const G = T.girdi.find((x) => x.k === k);
+      if (G && G.secenek) { const s = G.secenek.find((x) => String(x[0]) === String(v)); if (s) g[k] = s[0]; continue; }
+      if (k === 'aY') { if (v === 'yok' || ALFA_DUZ[v]) g[k] = v; continue; }
+      if (!G && !AKTAR_ORTAK.includes(k)) continue; const n = +v; if (!Number.isFinite(n)) continue;
+      if (['N', 'n1', 'n2'].includes(k)) { if (n >= (T.nMin || 2) && n <= 1e7) g[k] = Math.round(n); continue; }
+      if ((k === 'alfa' || k === 'hedef') && !(n > 0 && n < 1)) continue; if (G && ((G.min !== undefined && n < G.min) || (G.max !== undefined && n > G.max))) continue; g[k] = n; }
+    return { test: T.id, tur, g, kaynak: typeof j.kaynak === 'string' ? j.kaynak.slice(0, 160) : '' }; }
+  return { aktarimOku, aktarimAdres, AKTAR_ORTAK, duzelt, alfaDuz, ALFA_DUZ, donustur, BELIRLE, ESLE, hesaplayici, belirle, xy, Y_TUR, HESAP, hesapla, SONUC, DESEN, ONERI, oner, projeYaz, projeOku };
 })();
 if (typeof module !== 'undefined') module.exports = PWEK;

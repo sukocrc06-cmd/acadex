@@ -48,9 +48,9 @@ t('A3 yayın: /analiz/pls sonuna / eklenir, /analiz/(.*) önbelleksiz; birleşti
   const s = read(K + 'sayfa.html'); assert.match(s, /<title>Acadex PLS · PLS-SEM<\/title>/); assert.match(s, /Veriniz cihazınızdan çıkmaz/);
   assert.match(read(K + 'pls-app.js'), /SmartPLS GmbH'nin tescilli markasıdır; Acadex PLS bağımsız bir üründür/);
 });
-t('A5 tanıtım sayfası (analiz/index.html) PLS\'i açık gösterir: kartta "Aç →" pls/ bağlantısı, "yakında" yalnız Power\'da kalır', () => {
+t('A5 tanıtım sayfası (analiz/index.html) PLS\'i açık gösterir: kartta "Aç →" pls/ bağlantısı; Power Faz 6\'dan beri dört modül de açık ("yakında" kalmadı)', () => {
   const h = read('analiz/index.html'); assert.match(h, /<h4>Acadex PLS<\/h4>[^\n]*<a href="pls\/" class="btn btn-primary">Aç →<\/a>/); assert.match(h, /04 · Acadex PLS · beta/);
-  assert.match(h, /SmartPLS kullanıcılarına tanıdık · şimdi açık/); assert.doesNotMatch(h, /Acadex PLS[^\n]*Yakında/); assert.match(h, /05 · Acadex Power · yakında/);
+  assert.match(h, /SmartPLS kullanıcılarına tanıdık · şimdi açık/); assert.doesNotMatch(h, /Acadex PLS[^\n]*Yakında/); assert.match(h, /05 · Acadex Power · beta/); assert.doesNotMatch(h, /yakında/i);
 });
 t('A4 örnek veriler benzetim olarak etiketli; seminr/kitap verisi uygulamaya gömülmez (yalnız testte)', () => {
   const o = read(K + 'ornek-veri.js'); assert.match(o, /BENZETİM verisidir/); assert.doesNotMatch(o, /IMAG1|qual_1|cusl_1/);
