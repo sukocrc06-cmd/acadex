@@ -24,6 +24,11 @@
       "source": "/analiz/pls",
       "destination": "/analiz/pls/",
       "permanent": true
+    },
+    {
+      "source": "/analiz/power",
+      "destination": "/analiz/power/",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -1,0 +1,486 @@
+{
+"_not": "G*Power 3.1.9.7 kapsamı (Faul ve ark., 2007, 2009; kılavuz içindekiler). Ağırlık 1–3: Türkiye'deki tez/makale kullanım sıklığı tahmini. Her faz sonunda durum ve kanıt güncellenir, guncel_faz artırılır. Acadex ekleri (SEM/PROCESS/PLS gücü, TOST, kayıp/küme) sayılmaz.",
+"guncel_faz": 4,
+"madde": [
+{
+"id": "t_bagimsiz",
+"ad": "t: iki bağımsız ortalama",
+"agirlik": 3,
+"faz": 1,
+"kanit": "test:t_bagimsiz",
+"durum": 1
+},
+{
+"id": "t_bag",
+"ad": "t: iki bağımlı ortalama",
+"agirlik": 3,
+"faz": 1,
+"kanit": "test:t_bag",
+"durum": 1
+},
+{
+"id": "t_ort1",
+"ad": "t: tek örneklem",
+"agirlik": 2,
+"faz": 1,
+"kanit": "test:t_ort1",
+"durum": 1
+},
+{
+"id": "t_nb",
+"ad": "t: nokta çift serili korelasyon",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:t_nb",
+"durum": 1
+},
+{
+"id": "t_egim1",
+"ad": "t: regresyon eğimi, tek grup",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:t_egim1",
+"durum": 1
+},
+{
+"id": "t_egim2",
+"ad": "t: iki grupta eğim farkı",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:t_egim2",
+"durum": 1
+},
+{
+"id": "t_kesisim",
+"ad": "t: iki grupta kesişim farkı",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:t_kesisim",
+"durum": 1
+},
+{
+"id": "t_regk",
+"ad": "t: çoklu regresyon tek katsayı",
+"agirlik": 2,
+"faz": 1,
+"kanit": "test:t_regk",
+"durum": 1
+},
+{
+"id": "w_ort1",
+"ad": "Wilcoxon işaretli sıralar: tek örneklem",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:w_ort1",
+"durum": 1
+},
+{
+"id": "w_bag",
+"ad": "Wilcoxon işaretli sıralar: eşleştirilmiş",
+"agirlik": 2,
+"faz": 1,
+"kanit": "test:w_bag",
+"durum": 1
+},
+{
+"id": "w_mwu",
+"ad": "Wilcoxon-Mann-Whitney",
+"agirlik": 2,
+"faz": 1,
+"kanit": "test:w_mwu",
+"durum": 1
+},
+{
+"id": "t_genel",
+"ad": "Genel t",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:t_genel",
+"durum": 1
+},
+{
+"id": "f_anova1",
+"ad": "F: tek yönlü ANOVA",
+"agirlik": 3,
+"faz": 2,
+"kanit": "test:f_anova1",
+"durum": 1
+},
+{
+"id": "f_anova_ozel",
+"ad": "F: ANOVA özel etkiler ve etkileşimler",
+"agirlik": 3,
+"faz": 2,
+"kanit": "test:f_anova_ozel",
+"durum": 1
+},
+{
+"id": "f_ancova",
+"ad": "F: ANCOVA",
+"agirlik": 2,
+"faz": 2,
+"kanit": "test:f_ancova",
+"durum": 1
+},
+{
+"id": "f_rm_ara",
+"ad": "F: tekrarlı ölçümler, gruplar arası",
+"agirlik": 2,
+"faz": 2,
+"kanit": "test:f_rm_ara",
+"durum": 1
+},
+{
+"id": "f_rm_ic",
+"ad": "F: tekrarlı ölçümler, grup içi",
+"agirlik": 3,
+"faz": 2,
+"kanit": "test:f_rm_ic",
+"durum": 1
+},
+{
+"id": "f_rm_etk",
+"ad": "F: tekrarlı ölçümler, iç-arası etkileşim",
+"agirlik": 3,
+"faz": 2,
+"kanit": "test:f_rm_etk",
+"durum": 1
+},
+{
+"id": "f_hot1",
+"ad": "F: Hotelling T² tek grup",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_hot1",
+"durum": 1
+},
+{
+"id": "f_hot2",
+"ad": "F: Hotelling T² iki grup",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_hot2",
+"durum": 1
+},
+{
+"id": "f_manova",
+"ad": "F: MANOVA genel etkiler",
+"agirlik": 2,
+"faz": 2,
+"kanit": "test:f_manova",
+"durum": 1
+},
+{
+"id": "f_manova_ozel",
+"ad": "F: MANOVA özel etkiler ve etkileşimler",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_manova_ozel",
+"durum": 1
+},
+{
+"id": "f_rmm_ara",
+"ad": "F: tekrarlı MANOVA, arası",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_rmm_ara",
+"durum": 1
+},
+{
+"id": "f_rmm_ic",
+"ad": "F: tekrarlı MANOVA, içi",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_rmm_ic",
+"durum": 1
+},
+{
+"id": "f_rmm_etk",
+"ad": "F: tekrarlı MANOVA, etkileşim",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_rmm_etk",
+"durum": 1
+},
+{
+"id": "f_r2",
+"ad": "F: çoklu regresyon R² sıfırdan farkı",
+"agirlik": 3,
+"faz": 2,
+"kanit": "test:f_r2",
+"durum": 1
+},
+{
+"id": "f_r2artis",
+"ad": "F: çoklu regresyon R² artışı",
+"agirlik": 3,
+"faz": 2,
+"kanit": "test:f_r2artis",
+"durum": 1
+},
+{
+"id": "f_var2",
+"ad": "F: iki varyans eşitliği",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_var2",
+"durum": 1
+},
+{
+"id": "f_genel",
+"ad": "Genel F",
+"agirlik": 1,
+"faz": 2,
+"kanit": "test:f_genel",
+"durum": 1
+},
+{
+"id": "k_uyum",
+"ad": "χ²: uyum iyiliği / olumsallık tabloları",
+"agirlik": 3,
+"faz": 1,
+"kanit": "test:k_uyum",
+"durum": 1
+},
+{
+"id": "k_var",
+"ad": "χ²: varyans sabitten farkı",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:k_var",
+"durum": 1
+},
+{
+"id": "k_genel",
+"ad": "Genel χ²",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:k_genel",
+"durum": 1
+},
+{
+"id": "z_r2",
+"ad": "z: iki bağımsız Pearson r",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:z_r2",
+"durum": 1
+},
+{
+"id": "z_rbag",
+"ad": "z: iki bağımlı r, ortak indeks",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:z_rbag",
+"durum": 1
+},
+{
+"id": "z_rbag0",
+"ad": "z: iki bağımlı r, ortak indeks yok",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:z_rbag0",
+"durum": 1
+},
+{
+"id": "z_genel",
+"ad": "Genel z",
+"agirlik": 1,
+"faz": 1,
+"kanit": "test:z_genel",
+"durum": 1
+},
+{
+"id": "z_lojistik",
+"ad": "z: lojistik regresyon",
+"agirlik": 2,
+"faz": 3,
+"kanit": "test:z_lojistik",
+"durum": 1
+},
+{
+"id": "z_poisson",
+"ad": "z: Poisson regresyonu",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:z_poisson",
+"durum": 1
+},
+{
+"id": "z_oran2",
+"ad": "z: iki bağımsız oran",
+"agirlik": 2,
+"faz": 3,
+"kanit": "test:z_oran2",
+"durum": 1
+},
+{
+"id": "z_tetra",
+"ad": "z: tetrakorik korelasyon",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:z_tetra",
+"durum": 1
+},
+{
+"id": "e_r",
+"ad": "Kesin: korelasyon, iki değişkenli normal model",
+"agirlik": 2,
+"faz": 3,
+"kanit": "test:e_r",
+"durum": 1
+},
+{
+"id": "e_regrast",
+"ad": "Kesin: çoklu regresyon, rastgele model",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_regrast",
+"durum": 1
+},
+{
+"id": "e_binom",
+"ad": "Kesin: oranın sabitten farkı (binom)",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_binom",
+"durum": 1
+},
+{
+"id": "e_mcnemar",
+"ad": "Kesin: McNemar",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_mcnemar",
+"durum": 1
+},
+{
+"id": "e_fisher",
+"ad": "Kesin: Fisher kesin testi",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_fisher",
+"durum": 1
+},
+{
+"id": "e_kosulsuz",
+"ad": "Kesin: iki bağımsız oran, koşulsuz",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_kosulsuz",
+"durum": 1
+},
+{
+"id": "e_kosulsuz_ofset",
+"ad": "Kesin: iki oran (ofsetli), koşulsuz",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_kosulsuz_ofset",
+"durum": 1
+},
+{
+"id": "e_isaret",
+"ad": "Kesin: işaret testi",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_isaret",
+"durum": 1
+},
+{
+"id": "e_genel",
+"ad": "Kesin: genel binom",
+"agirlik": 1,
+"faz": 3,
+"kanit": "test:e_genel",
+"durum": 1
+},
+{
+"id": "tur_apriori",
+"ad": "A priori analiz",
+"agirlik": 2,
+"faz": 1,
+"kanit": "tur:apriori",
+"durum": 1
+},
+{
+"id": "tur_posthoc",
+"ad": "Post hoc analiz",
+"agirlik": 2,
+"faz": 1,
+"kanit": "tur:posthoc",
+"durum": 1
+},
+{
+"id": "tur_duyarlilik",
+"ad": "Duyarlılık analizi",
+"agirlik": 2,
+"faz": 1,
+"kanit": "tur:duyarlilik",
+"durum": 1
+},
+{
+"id": "tur_olcut",
+"ad": "Ölçüt analizi",
+"agirlik": 2,
+"faz": 1,
+"kanit": "tur:olcut",
+"durum": 1
+},
+{
+"id": "tur_uzlasma",
+"ad": "Uzlaşma analizi",
+"agirlik": 2,
+"faz": 1,
+"kanit": "tur:uzlasma",
+"durum": 1
+},
+{
+"id": "dagilim",
+"ad": "H0/H1 dağılım çizimi (kritik değer, α ve β alanları)",
+"agirlik": 1,
+"faz": 1,
+"kanit": "kod:dagilimSvg",
+"durum": 1
+},
+{
+"id": "protokol",
+"ad": "Analiz protokolü (kopyala, indir)",
+"agirlik": 1,
+"faz": 1,
+"kanit": "kod:protokolMetin",
+"durum": 1
+},
+{
+"id": "xy",
+"ad": "X-Y güç grafiği (aralık, birden çok eğri, tablo)",
+"agirlik": 2,
+"faz": 4,
+"kanit": "kod:xySvg",
+"durum": 1
+},
+{
+"id": "etki_hesap",
+"ad": "Etki büyüklüğü hesaplayıcıları (\"Determine\")",
+"agirlik": 3,
+"faz": 4,
+"kanit": "kod:belirleDiyalog",
+"durum": 1
+},
+{
+"id": "tasarim",
+"ad": "Tasarım temelli seçim (test seçim yardımcısı)",
+"agirlik": 1,
+"faz": 4,
+"kanit": "kod:secimDiyalog",
+"durum": 1
+},
+{
+"id": "hesapmak",
+"ad": "Dağılım hesap makinesi (cdf/pdf/ters)",
+"agirlik": 1,
+"faz": 4,
+"kanit": "kod:hesapDiyalog",
+"durum": 1
+}
+]
+}
