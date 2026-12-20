@@ -114,6 +114,26 @@ const PWEK = (() => {
   function projeOku(metin) { let j; try { j = JSON.parse(metin); } catch (e) { hata('Dosya okunamadı (JSON değil).', 'File could not be read.'); } if (!j || j.tur !== 'acadex-power-proje') hata('Bu bir Acadex Power proje dosyası değil.', 'Not an Acadex Power project file.'); if (!PW.testBul(j.test)) hata('Projedeki test bu sürümde yok.', 'Unknown test in project.');
     const giris = {}; for (const [id, g] of Object.entries(j.girdiler || {})) if (PW.testBul(id) && g && typeof g === 'object') giris[id] = g;
     return { test: j.test, tur: PW.turler(PW.testBul(j.test)).includes(j.analiz) ? j.analiz : PW.turler(PW.testBul(j.test))[0], dil: j.dil === 'en' ? 'en' : 'tr', giris, protokol: Array.isArray(j.protokol) ? j.protokol.filter((x) => x && PW.testBul(x.test)).slice(-500) : [] }; }
-  return { BELIRLE, ESLE, hesaplayici, belirle, xy, Y_TUR, HESAP, hesapla, SONUC, DESEN, ONERI, oner, projeYaz, projeOku };
+  /* ---------- Faz 5: örneklem düzeltmeleri ve α düzeltmesi ---------- */
+  /* desen etkisi (Kish, 1965) DE = 1 + (m − 1)·ICC; kayıp oranı q: N_toplanacak = ⌈N·DE/(1 − q)⌉ (iki grupta her grup ayrı) */
+  function duzelt(r, o) { const q = Math.max(0, Math.min(0.95, +o.kayip || 0)), m = Math.max(1, +o.kume || 1), icc = Math.max(0, Math.min(1, +o.icc || 0)), DE = 1 + (m - 1) * icc, f = (n) => Math.ceil((n * DE) / (1 - q) - 1e-9);
+    if (r.n1 !== undefined && r.n2 !== undefined) { const n1 = f(r.n1), n2 = f(r.n2); return { DE, q, n1, n2, N: n1 + n2, kume: m > 1 ? { m, icc, kumeSay: Math.ceil((n1 + n2) / m) } : null }; }
+    const N = f(r.N); return { DE, q, N, kume: m > 1 ? { m, icc, kumeSay: Math.ceil(N / m) } : null }; }
+  const ALFA_DUZ = { bonferroni: { tr: 'Bonferroni', en: 'Bonferroni' }, sidak: { tr: 'Šidák', en: 'Šidák' } };
+  const alfaDuz = (alfa, k, y) => (!(k > 1) || !ALFA_DUZ[y] ? alfa : y === 'bonferroni' ? alfa / k : 1 - Math.pow(1 - alfa, 1 / k));
+  /* ---------- Faz 5: etki büyüklüğü dönüştürücü (literatürdeki istatistikten) ----------
+     iki grup ilişkileri: a = (n₁+n₂)²/(n₁n₂) (eşit gruplarda 4); r = d/√(d² + a); OR = exp(dπ/√3); η² = r²; f = √(η²/(1 − η²)); f² = f²;
+     Hedges g = J·d, J = 1 − 3/(4·sd − 1) (sd = n₁ + n₂ − 2); Borenstein ve ark. (2009), Lakens (2013). */
+  function donustur(kaynak, g) { const n1 = +g.n1 || 0, n2 = +g.n2 || 0, a = n1 > 0 && n2 > 0 ? (n1 + n2) ** 2 / (n1 * n2) : 4, df = n1 > 0 && n2 > 0 ? n1 + n2 - 2 : null; let d = null, eta2 = null, x = {};
+    if (kaynak === 'd') d = +g.d; else if (kaynak === 'g') { if (!df) hata('Hedges g\'den d için grup büyüklükleri gerekir.', 'Group sizes are required.'); d = +g.g / (1 - 3 / (4 * df - 1)); }
+    else if (kaynak === 't') { if (!(n1 > 0 && n2 > 0)) hata('t\'den d için iki grup büyüklüğü gerekir.', 'Both group sizes are required.'); d = Math.abs(+g.t) * Math.sqrt(1 / n1 + 1 / n2); }
+    else if (kaynak === 'r') { if (!(Math.abs(g.r) < 1)) hata('|r| < 1 olmalı.', '|r| must be < 1.'); d = (Math.sqrt(a) * g.r) / Math.sqrt(1 - g.r * g.r); }
+    else if (kaynak === 'or') d = (Math.log(pozitif(+g.or, 'OR')) * Math.sqrt(3)) / Math.PI;
+    else if (kaynak === 'eta2' || kaynak === 'F') { if (kaynak === 'F') { eta2 = (g.F * g.df1) / (g.F * g.df1 + pozitif(+g.df2, 'sd₂')); x.F = { F: +g.F, df1: +g.df1, df2: +g.df2 }; } else eta2 = +g.eta2; if (!(eta2 > 0 && eta2 < 1)) hata('η² 0 ile 1 arasında olmalı.', 'η² must be in (0, 1).'); if ((kaynak === 'F' && +g.df1 === 1) || kaynak === 'eta2') { const r = Math.sqrt(eta2); d = (Math.sqrt(a) * r) / Math.sqrt(1 - eta2); } }
+    else if (kaynak === 'chi2') { const w = Math.sqrt(+g.x2 / pozitif(+g.N, 'N')); x.w = w; if (+g.df === 1 || !g.df) { const r = w; d = (Math.sqrt(a) * r) / Math.sqrt(1 - r * r); } }
+    else hata('Bilinmeyen kaynak', 'Unknown source');
+    const o = { kaynak }; if (d !== null && Number.isFinite(d)) { const r = d / Math.sqrt(d * d + a); Object.assign(o, { d, r, OR: Math.exp((d * Math.PI) / Math.sqrt(3)), eta2: r * r, f: Math.abs(d) * Math.sqrt(1 / a), f2: (r * r) / (1 - r * r) }); if (df) o.g = d * (1 - 3 / (4 * df - 1)); }
+    if (eta2 !== null) { o.eta2 = eta2; o.f = Math.sqrt(eta2 / (1 - eta2)); o.f2 = eta2 / (1 - eta2); } if (x.w !== undefined) o.w = x.w; return o; }
+  return { duzelt, alfaDuz, ALFA_DUZ, donustur, BELIRLE, ESLE, hesaplayici, belirle, xy, Y_TUR, HESAP, hesapla, SONUC, DESEN, ONERI, oner, projeYaz, projeOku };
 })();
 if (typeof module !== 'undefined') module.exports = PWEK;

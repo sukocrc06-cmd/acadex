@@ -1,6 +1,6 @@
 {
-"_not": "G*Power 3.1.9.7 kapsamı (Faul ve ark., 2007, 2009; kılavuz içindekiler). Ağırlık 1–3: Türkiye'deki tez/makale kullanım sıklığı tahmini. Her faz sonunda durum ve kanıt güncellenir, guncel_faz artırılır. Acadex ekleri (SEM/PROCESS/PLS gücü, TOST, kayıp/küme) sayılmaz.",
-"guncel_faz": 4,
+"_not": "G*Power 3.1.9.7 kapsamı (Faul ve ark., 2007, 2009; kılavuz içindekiler). Ağırlık 1–3: Türkiye'deki tez/makale kullanım sıklığı tahmini. Her faz sonunda durum ve kanıt güncellenir, guncel_faz artırılır. Acadex ekleri (SEM/PROCESS/PLS gücü, TOST, kayıp/küme) sayılmaz. \"ekler\": G*Power'da olmayan Acadex ekleri (yüzdeye girmez).",
+"guncel_faz": 5,
 "madde": [
 {
 "id": "t_bagimsiz",
@@ -481,6 +481,71 @@
 "faz": 4,
 "kanit": "kod:hesapDiyalog",
 "durum": 1
+}
+],
+"ekler": [
+{
+"id": "sem_rmsea",
+"ad": "SEM RMSEA gücü (MacCallum ve ark., 1996)",
+"faz": 5,
+"durum": 1,
+"kanit": "test:sem_rmsea"
+},
+{
+"id": "sem_fark",
+"ad": "İç içe model farkı gücü (MacCallum ve ark., 2006)",
+"faz": 5,
+"durum": 1,
+"kanit": "test:sem_fark"
+},
+{
+"id": "mc_aracilik",
+"ad": "Aracılık Monte Carlo gücü",
+"faz": 5,
+"durum": 1,
+"kanit": "test:mc_aracilik"
+},
+{
+"id": "pls_kok",
+"ad": "PLS-SEM ters karekök",
+"faz": 5,
+"durum": 1,
+"kanit": "test:pls_kok"
+},
+{
+"id": "t_tost2",
+"ad": "TOST iki grup",
+"faz": 5,
+"durum": 1,
+"kanit": "test:t_tost2"
+},
+{
+"id": "t_tost1",
+"ad": "TOST eşleştirilmiş",
+"faz": 5,
+"durum": 1,
+"kanit": "test:t_tost1"
+},
+{
+"id": "duzelt",
+"ad": "Kayıp ve desen etkisi düzeltmesi",
+"faz": 5,
+"durum": 1,
+"kanit": "kod:PWEK.duzelt"
+},
+{
+"id": "alfaduz",
+"ad": "Çoklu karşılaştırma α düzeltmesi",
+"faz": 5,
+"durum": 1,
+"kanit": "kod:PWEK.alfaDuz"
+},
+{
+"id": "donustur",
+"ad": "Etki büyüklüğü dönüştürücü",
+"faz": 5,
+"durum": 1,
+"kanit": "kod:donusturDiyalog"
 }
 ]
 }

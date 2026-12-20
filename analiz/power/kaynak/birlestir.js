@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), A = __dirname;
 /* Faz 4: Word/Excel için Acadex ortak dosyaları (Stat/SEM/PLS ile aynı): tr-araclar (Word biçim ayarı), marka (kapak, Excel), SEM'in rapor yazıcısı.
    ortak/marka.js ya da sem/kaynak/sem-rapor.js değişirse Power'ı da yeniden üret. */
-const SIRA = ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js'];
+const SIRA = ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const temiz = (t) => t.replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '');

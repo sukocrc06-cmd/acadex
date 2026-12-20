@@ -7,7 +7,7 @@
    ========================================================================== */
 const APP = (() => {
   'use strict';
-  const SURUM = 'Acadex Power 0.4 · Faz 4';
+  const SURUM = 'Acadex Power 0.5 · Faz 5';
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const yaz = (t) => METIN.html(t, esc);
@@ -27,10 +27,12 @@ const APP = (() => {
     for (const x of T.girdi) if (!(S.tur === 'duyarlilik' && x.k === T.etki)) p[x.k] = x.secenek ? g[x.k] : +g[x.k];
     if (S.tur !== 'olcut' && S.tur !== 'uzlasma') p.alfa = +g.alfa; if (['apriori', 'duyarlilik', 'olcut'].includes(S.tur)) p.hedef = +g.hedef; if (S.tur === 'uzlasma') p.q = +g.q;
     if (S.tur !== 'apriori' && T.orn) { if (T.orn === 'iki') { p.n1 = +g.n1; p.n2 = +g.n2; } else p.N = +g.N; }
+    /* Faz 5: çoklu karşılaştırma α düzeltmesi (analizden önce) */ const aK = Math.round(+g.aK || 1), aY = g.aY || 'yok', alfaDuz = p.alfa !== undefined && aY !== 'yok' && aK > 1 ? { k: aK, yontem: aY, alfa0: p.alfa } : null; if (alfaDuz) p.alfa = PWEK.alfaDuz(p.alfa, aK, aY);
     let r; try { r = PW.analiz(S.test, S.tur, p); } catch (e) { r = { hata: { tr: e.message, en: e.message } }; }
+    if (!r.hata) { if (alfaDuz) r.alfaDuz = alfaDuz; if (S.tur === 'apriori' && T.orn && ((+g.kayip || 0) > 0 || (+g.kume || 1) > 1)) r.ornekDuz = PWEK.duzelt(r, { kayip: (+g.kayip || 0) / 100, kume: +g.kume || 1, icc: +g.icc || 0 }); }
     if (r.hata) { S.sonuc = null; S.hata = r.hata; } else { S.sonuc = r; S.hata = null; if (protokole) { S.protokol.push({ zaman: new Date().toISOString(), test: r.test, tur: r.tur, girdi: r.girdi, sonuc: ozetle(r) }); toast(S.dil === 'en' ? 'Added to the protocol.' : 'Protokole eklendi.'); } }
     sonucCiz(); if (protokole) sagCiz(); kaydet(); }
-  const ozetle = (r) => ({ guc: r.guc, alfa: r.alfa, beta: r.beta, N: r.N, n1: r.n1, n2: r.n2, etki: r.etki, ncp: r.ncp, kritik: r.kritik, df: r.df, ek: r.ek || null });
+  const ozetle = (r) => ({ guc: r.guc, alfa: r.alfa, beta: r.beta, N: r.N, n1: r.n1, n2: r.n2, etki: r.etki, ncp: r.ncp, kritik: r.kritik, df: r.df, ek: r.ek || null, gercekAlfa: r.gercekAlfa, alfaDuz: r.alfaDuz || null, ornekDuz: r.ornekDuz || null });
   let cT = null; const canli = () => { clearTimeout(cT); cT = setTimeout(() => hesapla(false), 180); };
   /* ---------- sol: test listesi ---------- */
   function solCiz() { const el = $('#sol'), q = S.ara.toLocaleLowerCase('tr'), gr = {};
@@ -48,9 +50,11 @@ const APP = (() => {
       const ch = x.k === T.etki && COHEN[x.k] ? `<div class="cohen" role="group" aria-label="Cohen ölçütleri">${COHEN[x.k].map((c, i) => `<button type="button" data-cohen="${c}" title="Cohen (1988) ${['küçük', 'orta', 'büyük'][i]} etki">${['küçük', 'orta', 'büyük'][i]} ${String(c).replace(/^0\./, '.')}</button>`).join('')}</div>` : '';
       const bl = x.k === T.etki && PWEK.hesaplayici(T) ? '<button type="button" class="belirle" data-belirle title="Etki büyüklüğünü ortalama/SS, t, F, η², R², oranlar… değerlerinden hesapla">Belirle…</button>' : '';
       parca.push(alan(x.k, esc(x.tr), g[x.k], { min: x.min, max: x.max, adim: x.adim, ek: (ch || bl) ? `<div class="cohen">${ch ? ch.replace(/^<div class="cohen"[^>]*>|<\/div>$/g, '') : ''}${bl}</div>` : '' })); }
-    if (S.tur !== 'olcut' && S.tur !== 'uzlasma') parca.push(alan('alfa', 'α hata olasılığı', g.alfa, { min: 0, max: 1, adim: 0.01 }));
+    if (S.tur !== 'olcut' && S.tur !== 'uzlasma') { parca.push(alan('alfa', 'α hata olasılığı', g.alfa, { min: 0, max: 1, adim: 0.01 }));
+      parca.push(`<details class="duz"${(g.aY && g.aY !== 'yok') ? ' open' : ''}><summary>Çoklu karşılaştırma düzeltmesi${g.aY && g.aY !== 'yok' && +g.aK > 1 ? ` · α = ${METIN.alfaYaz(PWEK.alfaDuz(+g.alfa, +g.aK, g.aY))}` : ''}</summary><div class="duz-g"><label class="fl"><span>Yöntem</span><select class="inp" data-g="aY"><option value="yok">yok</option>${Object.entries(PWEK.ALFA_DUZ).map(([k, v]) => `<option value="${k}"${g.aY === k ? ' selected' : ''}>${v.tr}</option>`).join('')}</select></label>${alan('aK', 'Test sayısı k', g.aK || 1, { min: 1, adim: 1 })}</div></details>`); }
     if (['apriori', 'duyarlilik', 'olcut'].includes(S.tur)) parca.push(alan('hedef', 'Hedef güç (1 − β)', g.hedef, { min: 0, max: 1, adim: 0.01 }));
     if (S.tur === 'uzlasma') parca.push(alan('q', 'β/α oranı', g.q, { min: 0, adim: 0.5, ipucu: 'Uzlaşma analizi: β hatasının α hatasına oranı (ör. 1 = iki hata eşit ağırlıkta, 4 = Cohen\'in .05/.20 oranı).' }));
+    if (S.tur === 'apriori' && T.orn) parca.push(`<details class="duz"${(+g.kayip > 0 || +g.kume > 1) ? ' open' : ''}><summary>Örneklem düzeltmeleri (kayıp, küme deseni)</summary><div class="duz-g">${alan('kayip', 'Beklenen kayıp / geri dönmeme (%)', g.kayip || 0, { min: 0, max: 95, adim: 5 })}${alan('kume', 'Küme büyüklüğü m (sınıf, okul…)', g.kume || 1, { min: 1, adim: 1 })}${alan('icc', 'Sınıf içi korelasyon (ICC)', g.icc || 0, { min: 0, max: 1, adim: 0.01 })}</div></details>`);
     if (S.tur !== 'apriori' && T.orn) { if (T.orn === 'iki') parca.push(alan('n1', 'Örneklem, 1. grup (n₁)', g.n1, { min: 2, adim: 1 }), alan('n2', 'Örneklem, 2. grup (n₂)', g.n2, { min: 2, adim: 1 })); else parca.push(alan('N', 'Toplam örneklem (N)', g.N, { min: 2, adim: 1 })); }
     return parca.join(''); }
   function merkezCiz() { const T = PW.testBul(S.test), el = $('#merkez');
@@ -71,7 +75,8 @@ const APP = (() => {
     if (!r) { c.innerHTML = `<div class="hata">${esc(S.hata ? S.hata.tr : '')}</div>`; $('#gDag').innerHTML = ''; $('#gEgri').innerHTML = ''; $('#apa').innerHTML = ''; return; }
     const P = METIN.protokol(r, 'tr'), vurgu = (et) => /örneklem|güç|Etki|α hata/.test(et);
     const ana = S.tur === 'apriori' ? `<div class="buyuk"><span>Gerekli toplam örneklem</span><b>N = ${r.N}</b>${r.n1 !== undefined ? `<small>n₁ = ${r.n1} · n₂ = ${r.n2}</small>` : ''}</div>` : S.tur === 'posthoc' ? `<div class="buyuk"><span>Güç (1 − β)</span><b>${r.guc.toFixed(4)}</b></div>` : S.tur === 'duyarlilik' ? `<div class="buyuk"><span>Saptanabilir etki büyüklüğü</span><b>${esc(METIN.etkiAd(PW.testBul(r.test)))} = ${METIN.etkiYaz(PW.testBul(r.test), r.etki)}</b></div>` : `<div class="buyuk"><span>${S.tur === 'olcut' ? 'Gerekli α' : 'α ve güç'}</span><b>α = ${METIN.alfaYaz(r.alfa)}</b>${S.tur === 'uzlasma' ? `<small>güç ${r.guc.toFixed(4)} · β ${METIN.alfaYaz(r.beta)}</small>` : ''}</div>`;
-    c.innerHTML = ana + `<table class="pt">${P.cikti.map(([a, b]) => `<tr class="${vurgu(a) ? 'v' : ''}"><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`;
+    const od = r.ornekDuz ? `<div class="buyuk duzb"><span>Ulaşılması gereken (kayıp${r.ornekDuz.kume ? ' + desen etkisi ' + r.ornekDuz.DE.toFixed(2) : ''})</span><b>N = ${r.ornekDuz.N}</b>${r.ornekDuz.n1 !== undefined ? `<small>n₁ = ${r.ornekDuz.n1} · n₂ = ${r.ornekDuz.n2}</small>` : ''}${r.ornekDuz.kume ? `<small>≈ ${r.ornekDuz.kume.kumeSay} küme</small>` : ''}</div>` : '';
+    c.innerHTML = ana + od + `<table class="pt">${P.cikti.map(([a, b]) => `<tr class="${vurgu(a) ? 'v' : ''}"><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`;
     try { $('#gDag').innerHTML = r.dag ? GRAF.dagilimSvg(r.dag, 'tr') : ''; } catch (e) { $('#gDag').innerHTML = ''; }
     try { $('#gEgri').innerHTML = GRAF.egriSvg(r, 'tr') || '<div class="yard">Bu testte her nokta ayrı bir kesin hesap gerektirdiği için güç eğrisi çizilmez; farklı N değerlerini post hoc analizle deneyebilirsiniz.</div>'; } catch (e) { $('#gEgri').innerHTML = ''; }
     $('#apa').innerHTML = `<div class="apa" lang="${S.dil}"><span class="lbl">${S.dil === 'en' ? 'APA 7 · report draft' : 'APA 7 · rapor taslağı'}</span>${yaz(METIN.paragraf(r, S.dil))}</div>${METIN.uyarilar(r, S.dil).map((u) => `<div class="note">${yaz(u)}</div>`).join('')}<details class="kay"><summary>${S.dil === 'en' ? 'References' : 'Kaynakça'}</summary>${METIN.kaynaklar(r).map((k) => `<div>${esc(k)}</div>`).join('')}</details>`; }
@@ -198,10 +203,29 @@ const APP = (() => {
   function excelRapor() { if (!S.protokol.length && !S.sonuc) return toast('Önce bir hesap yapın.'); const en = S.dil === 'en', ogeler = S.protokol.length ? S.protokol.map((x) => Object.assign({ test: x.test, tur: x.tur, girdi: x.girdi }, x.sonuc)) : [S.sonuc];
     const sayfalar = ogeler.map((r, i) => { const P = METIN.protokol(r, S.dil), T = PW.testBul(r.test); return { baslik: `${i + 1}. ${T.ad[S.dil]}`.slice(0, 31), parcalar: [{ tur: 'tablo', baslik: `${T.ad[S.dil]} · ${PW.TUR[r.tur][S.dil]}`, bas: [en ? 'Input' : 'Girdi', en ? 'Value' : 'Değer'], satirlar: P.girdi, not: '' }, { tur: 'tablo', baslik: en ? 'Output' : 'Çıktı', bas: [en ? 'Output' : 'Çıktı', en ? 'Value' : 'Değer'], satirlar: P.cikti, not: METIN.duz(METIN.paragraf(r, S.dil)) }] }; });
     indir('acadex-power-protokol.xlsx', MARKA.xlsx('power', Object.assign({ baslik: en ? 'Acadex Power protocol' : 'Acadex Power protokolü', veri: en ? `${ogeler.length} analyses` : `${ogeler.length} analiz`, zaman: new Date(), dil: S.dil, surum: SURUM.replace('Acadex Power ', '') }, typeof TRA !== 'undefined' ? TRA.wordAyar() : {}), sayfalar), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); toast('Excel çalışma kitabı indirildi (her analiz bir sayfa).'); }
+  /* Faz 5: etki büyüklüğü dönüştürücü (literatürden) */
+  function donusturDiyalog() { const KAY = { d: ['Cohen d', ['d']], g: ['Hedges g', ['g']], t: ['Bağımsız t', ['t']], r: ['Korelasyon r (nokta çift serili)', ['r']], or: ['Odds oranı', ['or']], eta2: ['η² (iki grup)', ['eta2']], F: ['F (sd₁, sd₂)', ['F', 'df1', 'df2']], chi2: ['χ² (N, sd)', ['x2', 'N', 'df']] };
+    const varsay = { d: 0.5, g: 0.48, t: 2.4, r: 0.3, or: 2.5, eta2: 0.06, F: 5, df1: 1, df2: 58, x2: 6, N: 100, df: 1 };
+    const d = dialog('Etki büyüklüğü dönüştürücü', `<p class="yard">Önceki bir çalışmada raporlanan istatistikten etki büyüklüklerini hesaplar (Borenstein ve ark., 2009; Lakens, 2013). İki grup ilişkilerinde grup büyüklükleri girilmezse eşit gruplar varsayılır.</p><div class="xy-g"><label class="fl"><span>Raporlanan istatistik</span><select class="inp" data-dk>${Object.entries(KAY).map(([k, v]) => `<option value="${k}">${esc(v[0])}</option>`).join('')}</select></label><span data-dg style="display:contents"></span>${['n1', 'n2'].map((k) => `<label class="fl"><span>${k === 'n1' ? 'n₁' : 'n₂'} (isteğe bağlı)</span><input class="inp mono" type="number" step="any" data-dn="${k}" value=""></label>`).join('')}</div><div data-ds></div><div class="dlg-alt"><button class="btn sm" data-dkop>Kaynak cümlesini kopyala</button><button class="btn sm pri" data-daktar>Bu teste aktar</button></div>`);
+    d.querySelector('.dlg').classList.add('genis'); let son = null;
+    const cumle = (k, g, o) => { const n = g.n1 && g.n2 ? ` (n₁ = ${g.n1}, n₂ = ${g.n2})` : ''; const kay = { d: `d = ${g.d}`, g: `Hedges g = ${g.g}`, t: `t = ${g.t}${n}`, r: `r = ${g.r}`, or: `OR = ${g.or}`, eta2: `η² = ${g.eta2}`, F: `F(${g.df1}, ${g.df2}) = ${g.F}`, chi2: `χ²(${g.df}) = ${g.x2}, N = ${g.N}` }[k];
+      const hedef = o.d !== undefined && Number.isFinite(o.d) ? `d = ${o.d.toFixed(2)}` : o.f !== undefined ? `f = ${o.f.toFixed(2)}` : `w = ${(o.w || 0).toFixed(2)}`;
+      return `Etki büyüklüğü, önceki çalışmada raporlanan ${kay} değerinden ${hedef} olarak hesaplanmıştır (Borenstein ve ark., 2009; Lakens, 2013).`; };
+    const hes = () => { const k = $('[data-dk]', d).value, g = {}; $$('[data-dv]', d).forEach((i) => (g[i.dataset.dv] = +i.value)); $$('[data-dn]', d).forEach((i) => (g[i.dataset.dn] = +i.value || 0));
+      try { son = Object.assign(PWEK.donustur(k, g), { girdi: g });
+        const sat = [['Cohen d', son.d], ['Hedges g', son.g], ['r', son.r], ['Odds oranı', son.OR], ['η²', son.eta2], ['Cohen f', son.f], ['Cohen f²', son.f2], ['Cohen w', son.w]].filter((x) => x[1] !== undefined && x[1] !== null && Number.isFinite(x[1]));
+        $('[data-ds]', d).innerHTML = `<table class="pt">${sat.map(([a, v]) => `<tr><th>${esc(a)}</th><td>${(+v).toFixed(4)}</td></tr>`).join('')}</table><div class="apa"><span class="lbl">Kaynak cümlesi</span>${esc(cumle(k, g, son))}</div>`; }
+      catch (e) { son = null; $('[data-ds]', d).innerHTML = `<div class="hata">${esc(e.message)}</div>`; } };
+    const ciz = () => { const k = $('[data-dk]', d).value; $('[data-dg]', d).innerHTML = KAY[k][1].map((x) => `<label class="fl"><span>${esc(x)}</span><input class="inp mono" type="number" step="any" data-dv="${x}" value="${varsay[x]}"></label>`).join(''); $$('[data-dv]', d).forEach((i) => (i.oninput = hes)); hes(); };
+    $('[data-dk]', d).onchange = ciz; $$('[data-dn]', d).forEach((i) => (i.oninput = hes)); ciz();
+    $('[data-dkop]', d).onclick = () => son && kopyala(cumle($('[data-dk]', d).value, son.girdi, son));
+    $('[data-daktar]', d).onclick = () => { if (!son) return; const T = PW.testBul(S.test), v = { d: son.d, r: son.r, f: son.f, f2: son.f2, w: son.w }[T.etki];
+      if (v === undefined || !Number.isFinite(v)) return toast(`Bu testin etki büyüklüğü (${METIN.etkiAd(T)}) bu dönüşümden doğrudan elde edilemiyor.`, 4500);
+      const g = girisAl(); g[T.etki] = +Math.abs(v).toPrecision(8); d.remove(); if (S.tur === 'duyarlilik') S.tur = 'apriori'; merkezCiz(); hesapla(false); toast(`${METIN.etkiAd(T)} = ${Math.abs(v).toFixed(4)} forma yazıldı.`); }; }
   /* ---------- menü ---------- */
   const MENU = () => [
     ['Dosya', [['Proje aç (.acxpow)…', projeAc, 'Ctrl+O'], ['Projeyi kaydet (.acxpow)', projeKaydet, 'Ctrl+S'], '-', ['Word raporu: bu analiz', () => wordRapor(false)], ['Word raporu: bütün protokol', () => wordRapor(true)], ['Excel: protokol', excelRapor], '-', ['Varsayılan değerlere dön', () => { delete S.giris[S.test]; merkezCiz(); hesapla(false); }], ['Protokolü kopyala', () => $('[data-pk="kop"]').click()], ['Protokolü indir (.txt)', () => $('[data-pk="indir"]').click()], '-', ['Acadex Analiz ana sayfası', () => { location.href = '../'; }]]],
-    ['Araçlar', [['Etki büyüklüğünü belirle…', () => (PWEK.hesaplayici(PW.testBul(S.test)) ? belirleDiyalog() : toast('Bu testte hesaplayıcı yok; etki büyüklüğünü doğrudan girin.'))], ['X-Y grafiği (değer aralığı)…', xyDiyalog], ['Dağılım hesap makinesi…', hesapDiyalog], ['Test seçim yardımcısı…', secimDiyalog]]],
+    ['Araçlar', [['Etki büyüklüğünü belirle…', () => (PWEK.hesaplayici(PW.testBul(S.test)) ? belirleDiyalog() : toast('Bu testte hesaplayıcı yok; etki büyüklüğünü doğrudan girin.'))], ['X-Y grafiği (değer aralığı)…', xyDiyalog], ['Dağılım hesap makinesi…', hesapDiyalog], ['Test seçim yardımcısı…', secimDiyalog], '-', ['Etki büyüklüğü dönüştürücü (literatürden)…', donusturDiyalog]]],
     ['Görünüm', [[`Rapor dili: ${S.dil === 'tr' ? 'Türkçe ✓' : 'Türkçe'}`, () => { S.dil = 'tr'; merkezCiz(); sonucCiz(); kaydet(); }], [`Rapor dili: ${S.dil === 'en' ? 'English ✓' : 'English'}`, () => { S.dil = 'en'; merkezCiz(); sonucCiz(); kaydet(); }], '-', ['Açık / karanlık tema', tema]]],
     ['Yardım', [['Doğrulama (G*Power örnekleri)', dogrulama], ['Kısayollar', kisayol]]]];
   function menuCiz() { const mb = $('#menubar'); mb.innerHTML = MENU().map(([ad], i) => `<button class="mbtn" data-m="${i}" aria-haspopup="true">${esc(ad)}</button>`).join('');

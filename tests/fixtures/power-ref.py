@@ -145,8 +145,23 @@ def guc3(id, p):
         v0, v1 = var(p['r0']), var(p['r']); return zpow((p['r']-p['r0'])/math.sqrt(v0/N), math.sqrt(v1/v0), a, k)
     if id == 't_kesisim':
         se = p['s']*math.sqrt(1/n1+p['mx1']**2/(n1*p['sx1']**2)+1/n2+p['mx2']**2/(n2*p['sx2']**2)); return tpow(p['fark']/se, n1+n2-4, a, k)
+def guc5(id, p):
+    a = p.get('alfa'); N = p.get('N'); n1, n2 = p.get('n1'), p.get('n2')
+    if id == 'sem_rmsea':
+        n = N-1; l0 = n*p['df']*p['e0']**2; la = n*p['df']*p['ea']**2
+        if p['ea'] > p['e0']:
+            c = S.ncx2.isf(a, p['df'], l0) if l0 > 0 else S.chi2.isf(a, p['df']); return S.ncx2.sf(c, p['df'], la)
+        c = S.ncx2.ppf(a, p['df'], l0); return S.ncx2.cdf(c, p['df'], la)
+    if id == 'sem_fark':
+        dfd = p['dfA']-p['dfB']; lam = (N-1)*(p['dfA']*p['eA']**2-p['dfB']*p['eB']**2); return S.ncx2.sf(S.chi2.isf(a, dfd), dfd, lam)
+    if id == 'pls_kok': return zpow(abs(p['pmin'])*math.sqrt(N), 1, a, p.get('kuyruk', 1))
+    if id in ('t_tost2', 't_tost1'):
+        k = 1/n1+1/n2 if id == 't_tost2' else 1/N; df = n1+n2-2 if id == 't_tost2' else N-1; tc = S.t.isf(a, df); D_ = p['sinir']; d = p['d']
+        # bağımsız: s ~ σ·√(χ²_df/df) üzerinden quad
+        f = lambda s_: max(0.0, S.norm.cdf((D_-tc*s_*math.sqrt(k)-d)/math.sqrt(k))-S.norm.cdf((-D_+tc*s_*math.sqrt(k)-d)/math.sqrt(k)))*S.chi.pdf(s_*math.sqrt(df), df)*math.sqrt(df)
+        return quad(f, 0, D_/(tc*math.sqrt(k)), limit=200, epsabs=1e-13, epsrel=1e-11)[0]
 _guc12 = guc
-def guc(id, p): return guc3(id, p) if id[:2] == 'e_' or id in ('z_oran2', 'z_lojistik', 'z_poisson', 'z_tetra', 't_kesisim') else _guc12(id, p)
+def guc(id, p): return guc5(id, p) if id in ('sem_rmsea', 'sem_fark', 'pls_kok', 't_tost2', 't_tost1') else guc3(id, p) if id[:2] == 'e_' or id in ('z_oran2', 'z_lojistik', 'z_poisson', 'z_tetra', 't_kesisim') else _guc12(id, p)
 
 rng = np.random.default_rng(20261220)
 VAKA = []
@@ -187,6 +202,27 @@ for _ in range(3):
         for y in ('signorini', 'wald'): ekle('z_poisson', dict(alfa=a, kuyruk=k, N=int(rng3.integers(100, 900)), expb0=.7, expb1=float(rng3.choice([1.25, .8])), t=1.5, R2=float(rng3.choice([0, .2])), xdag=xd, xpi=.3, xort=0, xss=1, yontem=y))
     ekle('z_tetra', dict(alfa=a, kuyruk=k, N=int(rng3.integers(50, 600)), r=float(rng3.choice([.3, -.2])), r0=0., pa=.6, pb=.45))
     ekle('t_kesisim', dict(alfa=a, kuyruk=k, n1=int(rng3.integers(20, 200)), n2=int(rng3.integers(20, 200)), fark=.4, s=1.1, mx1=1, mx2=2.5, sx1=1, sx2=1.4))
+rng5 = np.random.default_rng(20261222)
+for _ in range(4):
+    a = float(rng5.choice([.01, .05, .1]))
+    ekle('sem_rmsea', dict(alfa=a, N=int(rng5.integers(80, 800)), df=int(rng5.integers(5, 150)), e0=.05, ea=float(rng5.choice([.08, .1, .02, .01]))))
+    ekle('sem_rmsea', dict(alfa=a, N=int(rng5.integers(80, 800)), df=int(rng5.integers(5, 150)), e0=0., ea=float(rng5.choice([.03, .05]))))
+    ekle('sem_fark', dict(alfa=a, N=int(rng5.integers(100, 900)), dfA=30, dfB=27, eA=.06, eB=float(rng5.choice([.03, .05]))))
+    ekle('pls_kok', dict(alfa=a, N=int(rng5.integers(30, 400)), pmin=float(rng5.choice([.1, .2, .3])), kuyruk=int(rng5.choice([1, 2]))))
+    ekle('t_tost2', dict(alfa=a, n1=int(rng5.integers(20, 150)), n2=int(rng5.integers(20, 150)), sinir=float(rng5.choice([.3, .5, .8])), d=float(rng5.choice([0, .1]))))
+    ekle('t_tost1', dict(alfa=a, N=int(rng5.integers(20, 200)), sinir=float(rng5.choice([.3, .5])), d=float(rng5.choice([0, .05]))))
+# Monte Carlo aracılık: bağımsız numpy benzetimi (farklı üreteç; karşılaştırma Monte Carlo hatası içinde)
+def mc_med(a_, b_, c_, N, R, yontem, alfa, seed):
+    g = np.random.default_rng(seed); anl = 0
+    for _ in range(R):
+        X = g.standard_normal(N); M = a_*X + math.sqrt(1-a_*a_)*g.standard_normal(N); Y = c_*X + b_*M + math.sqrt(1-(c_*c_+b_*b_+2*a_*b_*c_))*g.standard_normal(N)
+        A1 = np.c_[np.ones(N), X]; ba, ra = np.linalg.lstsq(A1, M, rcond=None)[:2]; sea = math.sqrt(ra[0]/(N-2)*np.linalg.inv(A1.T@A1)[1, 1])
+        A2 = np.c_[np.ones(N), X, M]; bb, rb = np.linalg.lstsq(A2, Y, rcond=None)[:2]; seb = math.sqrt(rb[0]/(N-3)*np.linalg.inv(A2.T@A2)[2, 2])
+        if yontem == 'ortak': ok = abs(ba[1]/sea) > S.t.isf(alfa/2, N-2) and abs(bb[2]/seb) > S.t.isf(alfa/2, N-3)
+        else: ok = abs(ba[1]*bb[2]/math.sqrt(ba[1]**2*seb**2+bb[2]**2*sea**2)) > S.norm.isf(alfa/2)
+        anl += ok
+    return anl/R
+MC = [{'p': dict(a=a_, b=a_, c=c_, yontem=y, N=N, alfa=.05), 'guc': mc_med(a_, a_, c_, N, 4000, y, .05, 7)} for a_, c_, N, y in [(.39, 0, 75, 'ortak'), (.14, 0, 530, 'ortak'), (.26, .2, 150, 'sobel'), (.59, 0, 36, 'ortak')]]
 # G*Power yayımlanmış çıktılar (kılavuz bölüm 12, 15–17, 20; Faul ve ark., 2009)
 GP = [
   {'id': 't_bagimsiz', 'tur': 'apriori', 'p': dict(d=.5, alfa=.05, hedef=.95, kuyruk=2, oran=1), 'n1': 105, 'n2': 105, 'ncp': 3.622844, 'kritik': 1.971435, 'df': 208, 'kaynak': 'G*Power kılavuzu, iki bağımsız ortalama'},
@@ -242,6 +278,15 @@ GP = [
   {'id': 'w_bag', 'tur': 'posthoc', 'p': dict(dz=.5, ana='normal', kuyruk=1, alfa=0.008080933, N=101), 'ncp': 4.9103945, 'kritik': 2.4487178, 'guc': .9924504, 'tol': 1e-6, 'kaynak': 'G*Power çıktısı (ResearchGate öğretici PDF): Wilcoxon eşleştirilmiş, A.R.E., sd = N·k − 1 = 95.4478955'},
   {'id': 'w_bag', 'tur': 'apriori', 'p': dict(dz=.5, ana='normal', kuyruk=1, alfa=0.008080933, hedef=0.9919191), 'N': 101, 'kaynak': 'Aynı G*Power çıktısı, a priori'},
   {'id': 'f_rm_ic', 'tur': 'apriori', 'p': dict(f=.25, k=1, m=3, rho=.5, eps=1, mod='gpower', alfa=.05, hedef=.8), 'N': 28, 'ncp': 10.5, 'kritik': 3.168246, 'df': 2, 'guc': .8124546, 'kaynak': 'G*Power çıktısı (PMC4032680 Tablo 2): tekrarlı ölçümler, grup içi'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.01, e0=.05, df=2, alfa=.05, hedef=.8), 'N': 2382, 'kaynak': 'MacCallum, Browne ve Sugawara (1996) Tablo 4, yakın olmayan uyum, sd 2'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.01, e0=.05, df=10, alfa=.05, hedef=.8), 'N': 750, 'kaynak': 'MacCallum ve ark. (1996), sd 10'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.01, e0=.05, df=20, alfa=.05, hedef=.8), 'N': 474, 'kaynak': 'MacCallum ve ark. (1996), sd 20'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.01, e0=.05, df=40, alfa=.05, hedef=.8), 'N': 307, 'kaynak': 'MacCallum ve ark. (1996), sd 40'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.01, e0=.05, df=100, alfa=.05, hedef=.8), 'N': 178, 'kaynak': 'MacCallum ve ark. (1996), sd 100'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.08, e0=.05, df=10, alfa=.05, hedef=.8), 'N': 782, 'kaynak': 'MacCallum ve ark. (1996), yakın uyum, sd 10'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.08, e0=.05, df=100, alfa=.05, hedef=.8), 'N': 132, 'kaynak': 'MacCallum ve ark. (1996), yakın uyum, sd 100'},
+  {'id': 'sem_rmsea', 'tur': 'apriori', 'p': dict(ea=.08, e0=.05, df=2, alfa=.05, hedef=.8), 'N': 3488, 'Ntol': 8, 'kaynak': 'MacCallum ve ark. (1996), yakın uyum, sd 2 (tablo yaklaşık değerle hesaplanmış: 3494)'},
+  {'id': 'pls_kok', 'tur': 'apriori', 'p': dict(pmin=.197, kuyruk=1, alfa=.05, hedef=.8), 'N': 160, 'kaynak': 'Kock ve Hadaya (2018), p_min = .197'},
   {'id': 'z_tetra', 'tur': 'apriori', 'p': dict(r=.334, r0=0, pa=.602, pb=.582, kuyruk=1, alfa=.05, hedef=.95), 'N': 229, 'Ntol': 1, 'kaynak': 'Faul ve ark. (2009), tetrakorik (Brown-Benedetti varyansı; bizim delta yöntemi N* = 229,04 → 230)'}
 ]
 # a priori / duyarlılık / ölçüt / uzlaşma referansı: scipy ile bağımsız çözüm
@@ -295,5 +340,5 @@ HES = [['normal', 'cdf', 1.96, {}, S.norm.cdf(1.96)], ['normal', 'ters', .975, {
   ['x2', 'ters', .95, {'sd': 4}, S.chi2.ppf(.95, 4)], ['nx2', 'ust', 9.49, {'sd': 4, 'λ': 6}, S.ncx2.sf(9.49, 4, 6)], ['F', 'ters', .95, {'sd1': 3, 'sd2': 40}, S.f.ppf(.95, 3, 40)], ['nF', 'ust', 2.84, {'sd1': 3, 'sd2': 40, 'λ': 10}, S.ncf.sf(2.84, 3, 40, 10)],
   ['binom', 'cdf', 7, {'n': 20, 'π': .4}, S.binom.cdf(7, 20, .4)], ['binom', 'pdf', 7, {'n': 20, 'π': .4}, S.binom.pmf(7, 20, .4)], ['r', 'cdf', .2, {'ρ': .3, 'N': 30}, r_cdf(.2, .3, 30)]]
 HES = [[a, b, c, d, float(e)] for a, b, c, d, e in HES]
-json.dump({'belirle': BEL, 'hesap': HES, 'dagilim': DAGILIM, '_not': 'Bağımsız referans: scipy %s (nct, ncx2, norm, chi2, brentq). "gpower" alanı G*Power 3.1 kılavuzu ve Faul ve ark. (2009) yayımlanmış örnekleri.' % __import__('scipy').__version__, 'vaka': VAKA, 'gpower': GP, 'coz': COZ}, open(os.path.join(K, 'power-ref.json'), 'w'), ensure_ascii=False, indent=0)
+json.dump({'mc': MC, 'belirle': BEL, 'hesap': HES, 'dagilim': DAGILIM, '_not': 'Bağımsız referans: scipy %s (nct, ncx2, norm, chi2, brentq). "gpower" alanı G*Power 3.1 kılavuzu ve Faul ve ark. (2009) yayımlanmış örnekleri.' % __import__('scipy').__version__, 'vaka': VAKA, 'gpower': GP, 'coz': COZ}, open(os.path.join(K, 'power-ref.json'), 'w'), ensure_ascii=False, indent=0)
 print(len(VAKA), len(GP), len(COZ)); print(COZ)

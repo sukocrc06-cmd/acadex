@@ -206,3 +206,8 @@ details.kay div{padding-left:2em;text-indent:-2em;margin-top:4px}
 .sec-l{display:flex;flex-direction:column;gap:4px}
 .sec-l .tl-t{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
 .sec-l .tl-t small{color:var(--mute);font-weight:500}
+/* Faz 5 */
+details.duz{border:1px dashed var(--line2);border-radius:10px;padding:6px 10px}
+details.duz summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--mute)}
+.duz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.buyuk.duzb b{font-size:1.4rem;color:var(--ink)}
