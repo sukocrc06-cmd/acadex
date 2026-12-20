@@ -214,7 +214,8 @@ test('yds.html: iki kapı (beta + paket), betik sırası, noindex; hub ve paket 
   assert.match(h, /^<!doctype html>\n<html lang="tr" class="kapi pkapi" data-paket="yds">/);
   assert.match(h, /<meta name="robots" content="noindex">/);
   assert.match(h, /html\.pkapi body>\*:not\(#pkilit\):not\(#kilit\)\{visibility:hidden\}/);
-  const sira = ['../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js'].concat(DOSYALAR.map((f) => 'assets/' + f + '.js')).map((x) => h.indexOf('src="' + x + '"'));
+  const sira = ['../js/supabase-config.js', '../js/acadex-erisim.js', 'assets/kapi.js', 'assets/paket-kapi.js', 'assets/ing.js'].concat(DOSYALAR.map((f) => 'assets/' + f + '.js')).map((x) => h.indexOf('src="' + x + (/^assets\/yd-/.test(x) ? '?v=' : '"')));
+  assert.equal(new Set((h.match(/\?v=\d{8}/g) || [])).size, 1, 'yds.css ve yd-*.js aynı sürüm parametresiyle (önbellek: eski CSS + yeni JS karışmasın)');
   assert.ok(sira.every((x, i) => x > 0 && (i === 0 || x > sira[i - 1])), 'betik sırası: ' + sira);
   assert.match(h, /<main id="yd" aria-live="polite"><\/main>/);
   assert.equal((h.match(/data-yd-git="(form|tani|lab|deneme|kelime|dilbilgisi|karne)"/g) || []).length, 7);

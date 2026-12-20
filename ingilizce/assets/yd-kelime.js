@@ -152,7 +152,7 @@
       '<span class="etiket">kelime hazinesi · ' + toplam.toLocaleString('tr-TR') + ' kart</span><h1 class="disp">Sözcüğü ailesiyle, <span class="yd-alt">kalıbıyla öğren.</span></h1>' +
       '<p class="giris">Dört seviye ve phrasal verbs. Her kart: anlam, sözcük ailesi, kalıp, eşanlamlılar ve örnek cümle. Bildiğin kart kutu atlar; unuttuğun başa döner. ' + gorTop + ' sözcük görüldü, ' + ustaTop + ' usta.</p></div></section>' +
       '<section class="wrap yk-pano">' +
-        '<div class="kagit yk-hedef" data-gir="yukari"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" class="z"/><circle cx="32" cy="32" r="' + r + '" class="d" style="stroke-dasharray:' + (C * oran).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg>' +
+        '<div class="kagit yk-hedef" data-gir="yukari"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" class="z" fill="none" stroke="#E4DCC8" stroke-width="7"/><circle cx="32" cy="32" r="' + r + '" class="d" fill="none" stroke="#2C7A4B" stroke-width="7" style="stroke-dasharray:' + (C * oran).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg>' +
           '<div><small>bugünün hedefi</small><b>' + by + '/' + h + ' yeni sözcük</b><span class="yk-hedef-s">' + HEDEFLER.map(function (x) { return '<button type="button" data-yk-hedef="' + x + '" aria-pressed="' + (x === h) + '">' + x + '</button>'; }).join('') + '</span></div>' +
           '<a class="btn ana" href="#kelime/bugun">' + (by >= h ? 'Hedef tamam · devam et' : 'Bugünün sözcükleri') + ' →</a></div>' +
         '<div class="yk-pano-d">' +

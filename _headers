@@ -25,6 +25,10 @@
 /analiz/*
   Cache-Control: no-cache, must-revalidate
 
+# Orbis / İngilizce paneli (21.12.2026): assets sürüm parametresiz; eski CSS + yeni JS karışmasın
+/ingilizce/*
+  Cache-Control: no-cache, must-revalidate
+
 /kids/assets/kids-uzay3d.mjs
   Content-Type: text/javascript; charset=utf-8
 
