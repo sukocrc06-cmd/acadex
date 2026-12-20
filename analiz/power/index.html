@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Acadex Power: tarayıcıda çalışan güç analizi ve örneklem büyüklüğü hesabı. t, χ² ve z testleri; a priori, post hoc, duyarlılık, ölçüt ve uzlaşma analizleri; dağılım ve güç grafikleri, APA paragrafı.">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acadex Power · güç analizi ve örneklem büyüklüğü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>/* Acadex Power · stil (Stat/SEM/PLS ile ortak tasarım dili: belirteçler, üst çubuk, menü, tablo, diyalog aynen PLS'ten) */
+:root{
+  --mod:#b45309;--modbg:#fff4e0;--alfa:#be123c;--beta:#2563eb;
+  --bg:#f5f6fa;--panel:#fff;--panel2:#f9fafc;--ink:#101627;--mute:#5d6782;--faint:#8b94ad;--line:#e3e7ef;--line2:#d4dae6;
+  --acc:#0e7490;--acc2:#0891b2;--accbg:#e6f6fa;--warn:#b45309;--warnbg:#fff7ed;--bad:#be123c;--badbg:#fff1f3;--ok:#15803d;
+  --sel:#dff3f8;--shadow:0 10px 30px -12px rgba(16,22,39,.18);
+  --sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--serif:'Instrument Serif',Georgia,serif;
+  --rowH:30px;
+}
+[data-theme=dark]{
+  --mod:#ffc24d;--modbg:rgba(255,194,77,.1);--alfa:#fb7185;--beta:#60a5fa;
+  --bg:#0a0f1f;--panel:#111a31;--panel2:#0e162b;--ink:#e7ecfb;--mute:#97a2c4;--faint:#6b7699;--line:#1f2a47;--line2:#2a375a;
+  --acc:#4de8ff;--acc2:#22d3ee;--accbg:rgba(77,232,255,.1);--warn:#fbbf24;--warnbg:rgba(251,191,36,.08);--bad:#fb7185;--badbg:rgba(251,113,133,.08);--ok:#4ade80;
+  --sel:rgba(77,232,255,.12);--shadow:0 16px 40px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+.mono{font-family:var(--mono)}
+.hidden{display:none!important}
+
+/* ---------- üst çubuk ---------- */
+.top{height:56px;display:flex;align-items:center;gap:6px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;margin-right:14px;white-space:nowrap}
+.brand-mark{width:28px;height:28px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;background:var(--ink)}
+.brand-mark i{border-radius:2px;background:#4de8ff}.brand-mark i:nth-child(n+2){opacity:.25;background:#fff}
+.brand small{font-weight:600;color:var(--acc);font-size:.8rem}
+.menubar{display:flex;gap:2px}
+.mbtn{padding:7px 11px;border-radius:8px;color:var(--mute);font-weight:600;font-size:.9rem}
+.mbtn:hover,.mbtn.open{background:var(--panel2);color:var(--ink)}
+.menu{position:absolute;top:50px;min-width:250px;max-height:calc(100vh - 70px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:60}
+.menu .mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:.9rem}
+.menu .mi:hover{background:var(--sel)}
+.menu .mi .k{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--faint)}
+.menu .sep{height:1px;background:var(--line);margin:5px 4px}
+.menu .mh{font-size:.68rem;font-family:var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding:8px 10px 4px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search-btn{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--faint);min-width:220px;background:var(--panel2)}
+.search-btn kbd{margin-left:auto;font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute);border:1px solid var(--line)}
+.icon-btn:hover{color:var(--ink);background:var(--panel2)}
+.ham{display:none}
+
+.outwrap{position:absolute;inset:0;overflow:auto;padding:22px 22px 120px}
+.outcol{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card.active{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.card-h h3{font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.card-h .tag{font-family:var(--mono);font-size:.68rem;color:var(--acc);background:var(--accbg);padding:2px 8px;border-radius:99px}
+.card-h .acts{margin-left:auto;display:flex;gap:4px}
+.card-h .acts button{padding:5px 9px;border-radius:7px;font-size:.78rem;color:var(--mute);font-weight:600}
+.card-h .acts button:hover{background:var(--panel2);color:var(--ink)}
+.card-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:18px;overflow-x:auto}
+.card-f{padding:8px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.66rem;color:var(--faint);background:var(--panel2)}
+.blk-title{font-weight:800;font-size:.86rem;margin-bottom:8px}
+.blk-sub{font-weight:500;color:var(--mute)}
+table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
+.ot th,.ot td{padding:5px 12px;text-align:right;white-space:nowrap}
+.ot thead th{border-bottom:1px solid var(--ink);font-weight:700;font-size:.76rem;color:var(--ink);vertical-align:bottom}
+.ot thead tr:first-child th{border-top:2px solid var(--ink)}
+.ot thead th.grp{border-bottom:1px solid var(--line2);text-align:center}
+.ot tbody td{font-family:var(--mono);font-size:.78rem}
+.ot tbody td.rh{font-family:var(--sans);text-align:left;font-weight:600;font-size:.8rem}
+.ot tbody td.rh2{font-family:var(--sans);text-align:left;font-size:.8rem;color:var(--mute)}
+.ot tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+.ot tbody tr.sep td{border-top:1px solid var(--line2)}
+.ot td.sig{color:var(--acc);font-weight:700}
+.ot td.lb{color:var(--warn)}
+.fn{font-size:.74rem;color:var(--mute);margin-top:6px;max-width:760px}
+.apa{border-left:3px solid var(--acc);background:var(--accbg);padding:12px 14px;border-radius:0 10px 10px 0;font-size:.88rem}
+.apa .lbl{display:block;font-family:var(--mono);font-size:.66rem;color:var(--acc);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.84rem}
+.note.bad{background:var(--badbg);border-color:var(--bad)}
+.chart{max-width:640px}
+.chart svg{width:100%;height:auto;display:block}
+.chart.wide{max-width:none;overflow-x:auto}.chart.wide svg{min-width:var(--tw,640px);max-width:var(--tw,640px)}
+.empty-out{text-align:center;padding:70px 20px;color:var(--mute)}
+.empty-out h2{font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--ink);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font-weight:700;font-size:.88rem;border:1px solid var(--line2);background:var(--panel)}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-theme=dark] .btn.pri{background:var(--acc);color:#04121a;border-color:var(--acc)}
+.btn.sm{padding:6px 11px;font-size:.8rem}
+/* ---------- komut paleti & diyaloglar ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,15,31,.45);backdrop-filter:blur(2px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+.dlg{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:84vh}
+.dlg .dr-b{padding:16px 18px}
+.dlg label.f{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:700;color:var(--mute)}
+.dlg input[type=text],.dlg input[type=number],.dlg select,.dlg textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);outline:none;font-weight:500;color:var(--ink);font-size:.88rem}
+.dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:var(--acc)}
+.dlg textarea{font-family:var(--mono);min-height:74px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab-rows{display:flex;flex-direction:column;gap:6px}
+.lab-row{display:grid;grid-template-columns:90px 1fr 32px;gap:6px}
+.lab-row.r3{grid-template-columns:130px 1fr 1fr 32px}
+.err{color:var(--bad);font-size:.8rem;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.86rem;font-weight:600;z-index:99;box-shadow:var(--shadow);max-width:92vw}
+.busy{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,15,31,.3);z-index:98;color:#fff;font-weight:700}
+
+/* ======================= Acadex Power düzeni ======================= */
+a.brand{color:inherit;text-decoration:none}
+.brand small{color:var(--mod)}
+.brand-mark i{background:var(--mod)}
+.run-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 16px;border-radius:10px;font-weight:800;font-size:.88rem;background:var(--ink);color:var(--bg)}
+[data-theme=dark] .run-btn{background:var(--mod);color:#241600}
+.run-btn:hover{filter:brightness(1.1)}
+.run-btn kbd{font-family:var(--mono);font-size:.66rem;opacity:.7}
+.ana{display:grid;grid-template-columns:280px 1fr 330px;height:calc(100vh - 56px)}
+.sol,.sag{background:var(--panel);overflow:auto}
+.sol{border-right:1px solid var(--line)}
+.sag{border-left:1px solid var(--line)}
+.merkez{overflow:auto;position:relative}
+/* test listesi */
+.sol-ust{position:sticky;top:0;background:var(--panel);padding:14px 14px 10px;border-bottom:1px solid var(--line);z-index:2}
+.sol-bas{font-weight:800;font-size:.9rem;margin-bottom:8px;display:flex;justify-content:space-between}
+.sol-bas span{font-family:var(--mono);color:var(--faint);font-size:.75rem}
+.ara{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);outline:none}
+.ara:focus{border-color:var(--mod)}
+.tl{padding:6px 8px 30px}
+.tl-a{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);padding:12px 8px 4px}
+.tl-t{display:block;width:100%;text-align:left;padding:7px 9px;border-radius:8px;font-size:.82rem;line-height:1.3;color:var(--ink)}
+.tl-t:hover{background:var(--panel2)}
+.tl-t.on{background:var(--modbg);color:var(--mod);font-weight:700;box-shadow:inset 3px 0 0 var(--mod)}
+.tl-y{padding:7px 9px;border-radius:8px;font-size:.78rem;color:var(--mute);display:grid;grid-template-columns:1fr auto;gap:2px 6px;opacity:.8}
+.tl-y span{font-family:var(--mono);font-size:.66rem;color:var(--mod)}
+.tl-y small{grid-column:1/-1;color:var(--faint);font-size:.72rem}
+.tl-bos{padding:10px;color:var(--mute);font-size:.82rem}
+/* orta */
+.mz{max-width:1020px;margin:0 auto;padding:22px 22px 80px;display:flex;flex-direction:column;gap:16px}
+.mz-aile{font-family:var(--mono);font-size:.7rem;color:var(--mod);text-transform:uppercase;letter-spacing:.08em}
+.mz h1{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:2px}
+.mz-en{color:var(--faint);font-size:.8rem;margin-top:2px}
+.turlar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.turlar button{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 10px;text-align:left;font-weight:800;font-size:.84rem;display:flex;flex-direction:column;gap:2px}
+.turlar button small{font-weight:500;color:var(--mute);font-size:.72rem;line-height:1.25}
+.turlar button.on{border-color:var(--mod);background:var(--modbg);box-shadow:0 0 0 2px var(--modbg)}
+.turlar button:hover{border-color:var(--mod)}
+.iki-sut{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kart{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kart-h{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:.92rem}
+.kart-b{padding:14px 16px}
+.form{display:flex;flex-direction:column;gap:10px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--mute)}
+.fl em{font-style:normal;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line2);font-size:.62rem;cursor:help}
+.inp{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);outline:none;font-weight:500;color:var(--ink);font-size:.9rem;width:100%}
+.inp:focus{border-color:var(--mod)}
+.cohen{display:flex;gap:4px;margin-top:2px}
+.cohen button{font-size:.7rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);font-weight:600}
+.cohen button:hover{border-color:var(--mod);color:var(--mod)}
+.buyuk{display:flex;flex-direction:column;gap:2px;padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.buyuk span{font-size:.75rem;color:var(--mute);font-weight:700}
+.buyuk b{font-size:2rem;font-weight:800;letter-spacing:-.03em;color:var(--mod);font-family:var(--mono)}
+.buyuk small{font-family:var(--mono);color:var(--mute);font-size:.8rem}
+table.pt{border-collapse:collapse;width:100%;font-size:.82rem}
+.pt th{text-align:left;font-weight:600;color:var(--mute);padding:5px 8px 5px 0;font-size:.79rem}
+.pt td{text-align:right;font-family:var(--mono);padding:5px 0}
+.pt tr+tr th,.pt tr+tr td{border-top:1px solid var(--line)}
+.pt tr.v th{color:var(--ink)}
+.pt.dg td,.pt.dg th{text-align:right;padding:6px 8px}.pt .l{text-align:left!important}
+.pt td.ok{color:var(--ok);font-weight:800}.pt td.kotu{color:var(--bad);font-weight:800}
+.hata{color:var(--bad);font-weight:700;font-size:.86rem;padding:6px 0}
+.grafik svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.dil-sec{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dil-sec button{padding:3px 10px;font-size:.74rem;font-weight:700;color:var(--mute)}
+.dil-sec button.on{background:var(--mod);color:#fff}
+[data-theme=dark] .dil-sec button.on{color:#241600}
+.kop{font-size:.76rem;font-weight:700;color:var(--mute);padding:4px 9px;border-radius:7px}
+.kop:hover{background:var(--panel2);color:var(--ink)}
+#apa{display:flex;flex-direction:column;gap:10px}
+.apa{border-left-color:var(--mod);background:var(--modbg);line-height:1.6}
+.apa .lbl{color:var(--mod)}
+details.kay{font-size:.78rem;color:var(--mute)}
+details.kay summary{cursor:pointer;font-weight:700}
+details.kay div{padding-left:2em;text-indent:-2em;margin-top:4px}
+.dipnot{font-size:.72rem;color:var(--faint);text-align:center}
+/* protokol */
+.sag-bas{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;gap:8px;padding:14px;border-bottom:1px solid var(--line);z-index:2}
+.sag-bas>span{font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+.sag-acts{margin-left:auto;display:flex;gap:2px}
+.sag-acts button{font-size:.72rem;font-weight:700;color:var(--mute);padding:4px 7px;border-radius:7px}
+.sag-acts button:hover{background:var(--panel2);color:var(--ink)}
+.pk-l{padding:10px;display:flex;flex-direction:column;gap:8px}
+.pk{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.pk pre{font-family:var(--mono);font-size:.66rem;line-height:1.5;white-space:pre-wrap;padding:9px 26px 9px 10px;color:var(--ink)}
+.pk button{position:absolute;top:5px;right:6px;color:var(--faint);font-size:.75rem}
+.pk-bos{font-size:.8rem;color:var(--mute);padding:8px}
+/* diyalog */
+.dr-h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.dr-h .icon-btn{margin-left:auto;width:30px;height:30px}
+.dlg{width:min(720px,100%)}
+.dr-b{overflow:auto;display:flex;flex-direction:column;gap:12px}
+.yard{font-size:.82rem;color:var(--mute)}
+/* dar ekran */
+@media (max-width:1180px){.ana{grid-template-columns:250px 1fr}.sag{position:fixed;right:0;top:56px;bottom:0;width:min(340px,92vw);transform:translateX(100%);transition:transform .2s;z-index:40;box-shadow:var(--shadow)}.sag-acik .sag{transform:none}#hamSag{display:grid}}
+@media (max-width:860px){.ana{grid-template-columns:1fr}.sol{position:fixed;left:0;top:56px;bottom:0;width:min(300px,88vw);transform:translateX(-100%);transition:transform .2s;z-index:40;box-shadow:var(--shadow)}.sol-acik .sol{transform:none}#hamSol{display:grid}.iki-sut{grid-template-columns:1fr}.turlar{grid-template-columns:repeat(2,1fr)}.menubar{display:none}.run-btn kbd{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn ham" id="hamSol" title="Testler" aria-label="Test listesini aç">☰</button>
+  <a class="brand" href="../" title="Acadex Analiz ana sayfası"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>Acadex <small>Power</small></a>
+  <nav class="menubar" id="menubar"></nav>
+  <div class="top-right">
+    <button class="icon-btn" id="temaBtn" title="Açık / karanlık tema" aria-label="Tema"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button class="icon-btn ham" id="hamSag" title="Protokol" aria-label="Protokolü aç">≡</button>
+    <button class="run-btn" id="hesapla" title="Hesapla (Ctrl+Enter)">▶ Hesapla <kbd>Ctrl ↵</kbd></button>
+  </div>
+</header>
+<main class="ana">
+  <aside class="sol" id="sol"></aside>
+  <section class="merkez" id="merkez"></section>
+  <aside class="sag" id="sag"></aside>
+</main>
+<script>/* ==========================================================================
+   Acadex Power · olasılık dağılımları (pw-dagilim.js), Faz 1 · 20.12.2026
+   Merkezi ve merkezi olmayan t, χ², F; normal. Güç analizinin bütün sayısal temeli burada; DOM'suz, bağımlılıksız
+   (Node testleri vm ile yükler). Doğruluk hedefi: göreli 1e-10 (scipy.stats ile tests/fixtures/power-ref.json karşılaştırması).
+   - Tamamlanmamış beta: Lentz sürekli kesri (Numerical Recipes betacf), simetri ile hızlı yakınsayan yan.
+   - Tamamlanmamış gama: seri (x < a+1) ya da sürekli kesir.
+   - Normal: Φ tamamlanmamış gamadan (Φ(x) = ½·Q(½, x²/2), kuyrukta kayıpsız); Φ⁻¹ Acklam + iki Halley adımı.
+   - Merkezi olmayan t: Lenth (1989, AS 243) Poisson karışımı; terimler kipten (j = ⌊δ²/2⌋) iki yöne toplanır, büyük δ'da taşma yok.
+   - Merkezi olmayan χ² ve F: Poisson(λ/2) karışımı, yine kipten iki yöne.
+   - Ters işlevler (q*): üst kuyruk olasılığı için ikiye bölme + sekant; kuyrukta göreli doğruluk korunur.
+   ========================================================================== */
+const DAG = (() => {
+  'use strict';
+  const LN_SQRT_2PI = 0.9189385332046728, EPS = 1e-15;
+  /* ln Γ(x) — Lanczos (g = 7, n = 9), x > 0 */
+  const LC = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  function lgam(x) { if (x < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * x))) - lgam(1 - x); x -= 1; let a = LC[0]; const t = x + 7.5; for (let i = 1; i < 9; i++) a += LC[i] / (x + i); return LN_SQRT_2PI + (x + 0.5) * Math.log(t) - t + Math.log(a); }
+  /* düzenlenmiş tamamlanmamış beta I_x(a, b) */
+  function betacf(a, b, x) { const FP = 1e-300; let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - (qab * x) / qap; if (Math.abs(d) < FP) d = FP; d = 1 / d; let h = d;
+    for (let m = 1; m <= 3000; m++) { const m2 = 2 * m; let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; h *= d * c;
+      aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < FP) d = FP; c = 1 + aa / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-16) break; } return h; }
+  function lbetaOn(a, b, x) { return lgam(a + b) - lgam(a) - lgam(b) + a * Math.log(x) + b * Math.log1p(-x); }
+  function betai(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lbetaOn(a, b, x)); return x < (a + 1) / (a + b + 2) ? (bt * betacf(a, b, x)) / a : 1 - (bt * betacf(b, a, 1 - x)) / b; }
+  /* 1 − I_x(a, b) = I_{1−x}(b, a), kuyrukta kayıpsız */
+  function betaiUst(a, b, x) { if (x <= 0) return 1; if (x >= 1) return 0; return betai(b, a, 1 - x); }
+  /* düzenlenmiş tamamlanmamış gama P(a, x), Q(a, x) */
+  function gser(a, x) { let ap = a, s = 1 / a, d = s; for (let n = 1; n < 10000; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * EPS) break; } return s * Math.exp(-x + a * Math.log(x) - lgam(a)); }
+  function gcf(a, x) { const FP = 1e-300; let b = x + 1 - a, c = 1 / FP, d = 1 / b, h = d; for (let i = 1; i < 10000; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < FP) d = FP; c = b + an / c; if (Math.abs(c) < FP) c = FP; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break; } return Math.exp(-x + a * Math.log(x) - lgam(a)) * h; }
+  const gamP = (a, x) => (x <= 0 ? 0 : x < a + 1 ? gser(a, x) : 1 - gcf(a, x));
+  const gamQ = (a, x) => (x <= 0 ? 1 : x < a + 1 ? 1 - gser(a, x) : gcf(a, x));
+  /* normal */
+  const pnorm = (x) => (x >= 0 ? 1 - 0.5 * gamQ(0.5, (x * x) / 2) : 0.5 * gamQ(0.5, (x * x) / 2));
+  const snorm = (x) => pnorm(-x);
+  const dnorm = (x) => Math.exp(-0.5 * x * x - LN_SQRT_2PI);
+  function qnorm(p) { if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
+    const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.38357751867269e2, -3.066479806614716e1, 2.506628277459239], b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1], c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
+    let x; const pl = 0.02425; if (p < pl) { const q = Math.sqrt(-2 * Math.log(p)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    else if (p <= 1 - pl) { const q = p - 0.5, r = q * q; x = ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+    else { const q = Math.sqrt(-2 * Math.log(1 - p)); x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    for (let i = 0; i < 2; i++) { const e = (p < 0.5 ? pnorm(x) - p : -(snorm(x) - (1 - p))), u = e / dnorm(x); x = x - u / (1 + (x * u) / 2); } return x; }
+  /* merkezi t */
+  function pt(t, v) { if (!isFinite(v)) return pnorm(t); const x = v / (v + t * t), u = 0.5 * betai(v / 2, 0.5, x); return t >= 0 ? 1 - u : u; }
+  function st(t, v) { return pt(-t, v); }
+  /* merkezi olmayan t: P(T ≤ t; ν, δ) — Lenth (1989) */
+  function pnt(t, v, delta) { if (!delta) return pt(t, v); if (!isFinite(v)) return pnorm(t - delta);
+    if (t < 0) return 1 - pntPoz(-t, v, -delta); return pntPoz(t, v, delta); }
+  function pntPoz(t, v, delta) { /* t ≥ 0 */ const x = (t * t) / (t * t + v), lam = (delta * delta) / 2, b = v / 2; let toplam = 0;
+    if (x > 0) { const k = Math.max(0, Math.floor(lam)), terim = (j) => { const lp = -lam + j * Math.log(lam || 1e-300) - lgam(j + 1), lq = -lam + j * Math.log(lam || 1e-300) - lgam(j + 1.5); const p = lam === 0 ? (j === 0 ? 1 : 0) : Math.exp(lp), q = lam === 0 ? (j === 0 ? 1 / Math.exp(lgam(1.5)) : 0) : Math.exp(lq); return p * betai(j + 0.5, b, x) + (delta / Math.SQRT2) * q * betai(j + 1, b, x); };
+      for (let j = k; j < k + 100000; j++) { const s = terim(j); toplam += s; if (j > k + 5 && Math.abs(s) < 1e-17 * Math.max(1e-300, Math.abs(toplam))) break; if (j > k + 5 && Math.abs(s) < 1e-300) break; }
+      for (let j = k - 1; j >= 0; j--) { const s = terim(j); toplam += s; if (Math.abs(s) < 1e-17 * Math.max(1e-300, Math.abs(toplam))) break; } }
+    const r = pnorm(-delta) + 0.5 * toplam; return Math.min(1, Math.max(0, r)); }
+  const snt = (t, v, delta) => (t >= 0 ? 1 - pntPoz(t, v, delta) : pntPoz(-t, v, -delta));   /* P(T > t) */
+  /* χ² */
+  const pchisq = (x, v) => gamP(v / 2, x / 2), schisq = (x, v) => gamQ(v / 2, x / 2);
+  function poisKarisim(lam, f) { /* Σ_j Pois(j; lam) f(j), kipten iki yöne */ if (lam <= 0) return f(0); const k = Math.floor(lam), w = (j) => Math.exp(-lam + j * Math.log(lam) - lgam(j + 1)); let s = 0;
+    for (let j = k; j < k + 100000; j++) { const t = w(j) * f(j); s += t; if (j > k + 5 && w(j) < 1e-18) break; } for (let j = k - 1; j >= 0; j--) { const ww = w(j); s += ww * f(j); if (ww < 1e-18) break; } return s; }
+  const pnchisq = (x, v, lam) => (x <= 0 ? 0 : Math.min(1, poisKarisim(lam / 2, (j) => pchisq(x, v + 2 * j))));
+  const snchisq = (x, v, lam) => (x <= 0 ? 1 : Math.min(1, poisKarisim(lam / 2, (j) => schisq(x, v + 2 * j))));
+  /* F */
+  const pf = (x, d1, d2) => (x <= 0 ? 0 : betai(d1 / 2, d2 / 2, (d1 * x) / (d1 * x + d2))), sf = (x, d1, d2) => (x <= 0 ? 1 : betaiUst(d1 / 2, d2 / 2, (d1 * x) / (d1 * x + d2)));
+  const snf = (x, d1, d2, lam) => (x <= 0 ? 1 : Math.min(1, poisKarisim(lam / 2, (j) => betaiUst(d1 / 2 + j, d2 / 2, (d1 * x) / (d1 * x + d2)))));
+  const pnf = (x, d1, d2, lam) => 1 - snf(x, d1, d2, lam);
+  /* ters: üst kuyruk olasılığı a için x (s azalan) */
+  function tersUst(s, a, lo, hi) { let flo = s(lo) - a, fhi = s(hi) - a; let n = 0; while (fhi > 0 && n++ < 200) { lo = hi; flo = fhi; hi *= 2; fhi = s(hi) - a; }
+    for (let i = 0; i < 300; i++) { const m = 0.5 * (lo + hi), fm = s(m) - a; if (fm > 0) lo = m; else hi = m; if (hi - lo <= 1e-15 * Math.max(1, Math.abs(m))) break; } return 0.5 * (lo + hi); }
+  function qt(p, v) { /* alt kuyruk p */ if (p === 0.5) return 0; if (!isFinite(v)) return qnorm(p); if (p < 0.5) return -qt(1 - p, v); const a = 1 - p; let lo = 0, hi = Math.max(1, Math.abs(qnorm(p)) * 2); return tersUst((x) => st(x, v), a, lo, hi); }
+  const qtUst = (a, v) => (a > 0.5 ? -qtUst(1 - a, v) : tersUst((x) => st(x, v), a, 0, Math.max(1, -qnorm(a) * 2)));
+  const qchisqUst = (a, v) => tersUst((x) => schisq(x, v), a, 0, Math.max(1, v + 10 * Math.sqrt(2 * v)));
+  const qchisqAlt = (a, v) => tersUst((x) => -pchisq(x, v), -a, 0, Math.max(1, v + 10 * Math.sqrt(2 * v)));
+  const qfUst = (a, d1, d2) => tersUst((x) => sf(x, d1, d2), a, 0, 10);
+  const qfAlt = (a, d1, d2) => tersUst((x) => -pf(x, d1, d2), -a, 0, 10);
+  return { lgam, betai, betaiUst, gamP, gamQ, pnorm, snorm, dnorm, qnorm, pt, st, qt, qtUst, pnt, snt, pchisq, schisq, pnchisq, snchisq, qchisqUst, qchisqAlt, pf, sf, pnf, snf, qfUst, qfAlt, poisKarisim };
+})();
+
+
+/* ==========================================================================
+   Acadex Power · güç analizi motoru (pw-motor.js), Faz 1 · 20.12.2026
+   G*Power'ın (Faul ve ark., 2007, 2009) kullandığı dağılım temelli yaklaşım: her test bir güç işlevi
+   guc(p) = P(H1 altında test istatistiği ret bölgesinde) olarak tanımlanır; beş analiz türü aynı işlevin çözümüdür:
+     apriori    — en küçük N (iki grupta toplam N; n1 = ⌈N/(1+r)⌉, n2 = N − n1, r = n2/n1 tahsis oranı) öyle ki güç ≥ hedef
+     posthoc    — verilen N ile güç
+     duyarlilik — hedef güce ulaşan (en küçük, pozitif yönde) etki büyüklüğü
+     olcut      — hedef güce ulaşan α (kritik değer)
+     uzlasma    — β/α = q oranını sağlayan α (compromise; Erdfelder, 1984)
+   Faz 1 testleri (18): t ailesi 11, χ² 3, z 4. Bağımsız iki grup ve regresyon testleri G*Power kılavuzunun ve
+   Faul ve ark. (2009) örneklerinin sayılarını birebir verir (tests/fixtures/power-ref.json).
+   Wilcoxon testleri A.R.E. yöntemi: N yerine N·k ile t testi (k: ana dağılıma göre asimptotik göreli etkinlik;
+   normal 3/π, lojistik π²/9, Laplace 3/2, en küçük A.R.E. 108/125).
+   Bağımlı korelasyonlar Steiger (1980) Z₁* ve Z₂*: istatistik H0 altında ölçeklenir, H1 altında ortalama
+   q√(N−3)/√(2−2c₀), SS √((2−2c₁)/(2−2c₀)) (c₀ H0'da, c₁ H1'de; Faul ve ark. 2009 örnekleri 1663 ve 408 ile birebir).
+   DOM'suz; Node'da da çalışır.
+   ========================================================================== */
+const PW = (() => {
+  'use strict';
+  const D = DAG, SURUM = 'pw-motor 1.0';
+  const ARE = { normal: 3 / Math.PI, lojistik: (Math.PI * Math.PI) / 9, laplace: 1.5, minare: 108 / 125 };
+  const ARE_AD = { normal: { tr: 'Normal', en: 'Normal' }, lojistik: { tr: 'Lojistik', en: 'Logistic' }, laplace: { tr: 'Laplace', en: 'Laplace' }, minare: { tr: 'En küçük A.R.E.', en: 'min ARE' } };
+  /* ---------------- ortak güç işlevleri ---------------- */
+  function tGuc(delta, df, alfa, kuyruk) { if (!(df > 0)) return null;
+    if (kuyruk === 2) { const c = D.qtUst(alfa / 2, df); return { guc: D.snt(c, df, delta) + D.pnt(-c, df, delta), kritik: [-c, c], dag: { tur: 't', df, ncp: delta, kritik: [-c, c] } }; }
+    const c = D.qtUst(alfa, df); if (delta >= 0) return { guc: D.snt(c, df, delta), kritik: [c], dag: { tur: 't', df, ncp: delta, kritik: [c] } };
+    return { guc: D.pnt(-c, df, delta), kritik: [-c], dag: { tur: 't', df, ncp: delta, kritik: [-c] } }; }
+  function zGuc(m, s, alfa, kuyruk) { /* H0: N(0,1); H1: N(m, s²) */
+    if (kuyruk === 2) { const c = D.qnorm(1 - alfa / 2); return { guc: D.snorm((c - m) / s) + D.pnorm((-c - m) / s), kritik: [-c, c], dag: { tur: 'z', m, s, kritik: [-c, c] } }; }
+    const c = D.qnorm(1 - alfa); if (m >= 0) return { guc: D.snorm((c - m) / s), kritik: [c], dag: { tur: 'z', m, s, kritik: [c] } };
+    return { guc: D.pnorm((-c - m) / s), kritik: [-c], dag: { tur: 'z', m, s, kritik: [-c] } }; }
+  function x2Guc(lam, df, alfa) { const c = D.qchisqUst(alfa, df); return { guc: D.snchisq(c, df, lam), kritik: [c], dag: { tur: 'x2', df, ncp: lam, kritik: [c] } }; }
+  /* Steiger (1980) ψ: iki bağımlı korelasyonun kovaryans terimi; ab ile cd (ortak indeks yoksa) */
+  const psi2 = (ab, cd, ac, ad, bc, bd) => 0.5 * ((ac - ab * bc) * (bd - bc * cd) + (ad - ac * cd) * (bc - ab * ac) + (ac - ad * cd) * (bd - ab * ad) + (ad - ab * bd) * (bc - bd * cd));
+  /* ortak indeks a: r_ab ile r_ac, r_bc */
+  const psi1 = (ab, ac, bc) => bc * (1 - ab * ab - ac * ac) - 0.5 * ab * ac * (1 - ab * ab - ac * ac - bc * bc);
+  const atanh = (r) => 0.5 * Math.log((1 + r) / (1 - r));
+  const ikiN = (N, oran) => { const n1 = Math.ceil(N / (1 + oran) - 1e-9); return { n1, n2: N - n1 }; };
+
+  /* ---------------- test kataloğu ----------------
+     girdi: { k, tr, en, min, max, adim, var (varsayılan), etki: true (duyarlılıkta çözülen), secenek: [[değer, {tr,en}]] }
+     orn: 'N' (tek örneklem büyüklüğü) | 'iki' (n1, n2 + tahsis oranı) | null (genel testler: N yok) */
+  const E = (k, tr, en, varsayilan, o = {}) => Object.assign({ k, tr, en, var: varsayilan }, o);
+  const KUY = E('kuyruk', 'Kuyruk', 'Tails', 2, { secenek: [[1, { tr: 'Tek', en: 'One' }], [2, { tr: 'İki', en: 'Two' }]] });
+  const TESTLER = [
+    { id: 't_bagimsiz', aile: 't', ad: { tr: 'Ortalamalar: iki bağımsız grup farkı', en: 'Means: difference between two independent means (two groups)' }, orn: 'iki', etki: 'd', nMin: 2,
+      girdi: [KUY, E('d', 'Etki büyüklüğü d', 'Effect size d', 0.5, { etki: true, min: -10, max: 10, adim: 0.01 }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
+      hesap: (p) => { const { n1, n2 } = p, delta = p.d * Math.sqrt((n1 * n2) / (n1 + n2)); return Object.assign(tGuc(delta, n1 + n2 - 2, p.alfa, p.kuyruk), { ncp: delta, df: [n1 + n2 - 2] }); } },
+    { id: 't_bag', aile: 't', ad: { tr: 'Ortalamalar: iki bağımlı ortalama farkı (eşleştirilmiş)', en: 'Means: difference between two dependent means (matched pairs)' }, orn: 'N', etki: 'dz', nMin: 2,
+      girdi: [KUY, E('dz', 'Etki büyüklüğü dz', 'Effect size dz', 0.5, { etki: true, min: -10, max: 10, adim: 0.01 })],
+      hesap: (p) => { const delta = p.dz * Math.sqrt(p.N); return Object.assign(tGuc(delta, p.N - 1, p.alfa, p.kuyruk), { ncp: delta, df: [p.N - 1] }); } },
+    { id: 't_ort1', aile: 't', ad: { tr: 'Ortalama: sabitten fark (tek örneklem)', en: 'Means: difference from constant (one sample case)' }, orn: 'N', etki: 'd', nMin: 2,
+      girdi: [KUY, E('d', 'Etki büyüklüğü d', 'Effect size d', 0.5, { etki: true, min: -10, max: 10, adim: 0.01 })],
+      hesap: (p) => { const delta = p.d * Math.sqrt(p.N); return Object.assign(tGuc(delta, p.N - 1, p.alfa, p.kuyruk), { ncp: delta, df: [p.N - 1] }); } },
+    { id: 't_nb', aile: 't', ad: { tr: 'Korelasyon: nokta çift serili model', en: 'Correlation: point biserial model' }, orn: 'N', etki: 'r', nMin: 3,
+      girdi: [KUY, E('r', 'Etki büyüklüğü |ρ|', 'Effect size |ρ|', 0.3, { etki: true, min: -0.9999, max: 0.9999, adim: 0.01 })],
+      hesap: (p) => { const delta = Math.sign(p.r) * Math.sqrt((p.r * p.r * p.N) / (1 - p.r * p.r)); return Object.assign(tGuc(delta, p.N - 2, p.alfa, p.kuyruk), { ncp: delta, df: [p.N - 2] }); } },
+    { id: 't_egim1', aile: 't', ad: { tr: 'Doğrusal iki değişkenli regresyon: tek grup, eğim büyüklüğü', en: 'Linear bivariate regression: one group, size of slope' }, orn: 'N', etki: 'b', nMin: 3,
+      girdi: [KUY, E('b', 'Eğim H1', 'Slope H1', 0.15, { etki: true, min: -1e6, max: 1e6, adim: 0.01 }), E('b0', 'Eğim H0', 'Slope H0', 0, { min: -1e6, max: 1e6, adim: 0.01 }), E('sx', 'σ (X)', 'Std dev σ_x', 1, { min: 1e-9, max: 1e9, adim: 0.1 }), E('sy', 'σ (Y)', 'Std dev σ_y', 1, { min: 1e-9, max: 1e9, adim: 0.1 })],
+      kisit: (p) => (Math.abs((p.b * p.sx) / p.sy) >= 1 ? { tr: '|b·σx/σy| < 1 olmalı (ρ = b·σx/σy).', en: '|b·σx/σy| must be < 1 (ρ = b·σx/σy).' } : null),
+      etkiAralik: (p) => { const u = (p.sy / p.sx) * (1 - 1e-12); return [p.b0, u]; },
+      hesap: (p) => { const rho = (p.b * p.sx) / p.sy, sig = p.sy * Math.sqrt(1 - rho * rho), delta = (Math.sqrt(p.N) * p.sx * (p.b - p.b0)) / sig; return Object.assign(tGuc(delta, p.N - 2, p.alfa, p.kuyruk), { ncp: delta, df: [p.N - 2], ek: { rho } }); } },
+    { id: 't_egim2', aile: 't', ad: { tr: 'Doğrusal iki değişkenli regresyon: iki grup, eğimler arası fark', en: 'Linear bivariate regression: two groups, difference between slopes' }, orn: 'iki', etki: 'fark', nMin: 3,
+      girdi: [KUY, E('fark', '|Δ eğim|', '|Δ slope|', 0.5, { etki: true, min: 1e-9, max: 1e6, adim: 0.01 }), E('s', 'Artık σ (ortak)', 'Std dev residual σ', 1, { min: 1e-9, max: 1e9, adim: 0.1 }), E('sx1', 'σ (X), grup 1', 'Std dev σ_X1', 1, { min: 1e-9, max: 1e9, adim: 0.1 }), E('sx2', 'σ (X), grup 2', 'Std dev σ_X2', 1, { min: 1e-9, max: 1e9, adim: 0.1 }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
+      hesap: (p) => { const { n1, n2 } = p, delta = p.fark / (p.s * Math.sqrt(1 / (n1 * p.sx1 * p.sx1) + 1 / (n2 * p.sx2 * p.sx2))); return Object.assign(tGuc(delta, n1 + n2 - 4, p.alfa, p.kuyruk), { ncp: delta, df: [n1 + n2 - 4] }); } },
+    { id: 't_regk', aile: 't', ad: { tr: 'Çoklu doğrusal regresyon: sabit model, tek katsayı', en: 'Linear multiple regression: fixed model, single regression coefficient' }, orn: 'N', etki: 'f2', nMin: null,
+      girdi: [KUY, E('f2', 'Etki büyüklüğü f²', 'Effect size f²', 0.15, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('p', 'Toplam yordayıcı sayısı', 'Number of predictors', 3, { min: 1, max: 1000, adim: 1, tam: true })],
+      nAlt: (p) => p.p + 2,
+      hesap: (p) => { const delta = Math.sqrt(p.f2 * p.N); return Object.assign(tGuc(delta, p.N - p.p - 1, p.alfa, p.kuyruk), { ncp: delta, df: [p.N - p.p - 1] }); } },
+    ...[['w_ort1', 'Wilcoxon işaretli sıralar: sabitten fark (tek örneklem)', 'Wilcoxon signed-rank test: means, difference from constant (one sample case)', 'd'], ['w_bag', 'Wilcoxon işaretli sıralar: eşleştirilmiş çiftler', 'Wilcoxon signed-rank test: matched pairs', 'dz']].map(([id, tr, en, ek]) => ({ id, aile: 't', ad: { tr, en }, orn: 'N', etki: ek, nMin: 2, are: true,
+      girdi: [KUY, E(ek, `Etki büyüklüğü ${ek}`, `Effect size ${ek}`, 0.5, { etki: true, min: -10, max: 10, adim: 0.01 }), E('ana', 'Ana dağılım', 'Parent distribution', 'lojistik', { secenek: Object.keys(ARE).map((a) => [a, ARE_AD[a]]) })],
+      hesap: (p) => { const k = ARE[p.ana], Nk = p.N * k, delta = p[ek] * Math.sqrt(Nk); return Object.assign(tGuc(delta, Nk - 1, p.alfa, p.kuyruk), { ncp: delta, df: [Nk - 1], ek: { are: k } }); } })),
+    { id: 'w_mwu', aile: 't', ad: { tr: 'Wilcoxon-Mann-Whitney: iki bağımsız grup', en: 'Wilcoxon-Mann-Whitney test (two groups)' }, orn: 'iki', etki: 'd', nMin: 2, are: true,
+      girdi: [KUY, E('d', 'Etki büyüklüğü d', 'Effect size d', 0.5, { etki: true, min: -10, max: 10, adim: 0.01 }), E('ana', 'Ana dağılım', 'Parent distribution', 'lojistik', { secenek: Object.keys(ARE).map((a) => [a, ARE_AD[a]]) }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
+      hesap: (p) => { const k = ARE[p.ana], { n1, n2 } = p, delta = p.d * Math.sqrt((k * n1 * n2) / (n1 + n2)), df = (n1 + n2) * k - 2; return Object.assign(tGuc(delta, df, p.alfa, p.kuyruk), { ncp: delta, df: [df], ek: { are: k } }); } },
+    { id: 't_genel', aile: 't', ad: { tr: 'Genel t testi', en: 'Generic t test' }, orn: null, etki: 'ncp', genel: true,
+      girdi: [KUY, E('ncp', 'Merkezi olmama parametresi δ', 'Noncentrality parameter δ', 2, { etki: true, min: -1e3, max: 1e3, adim: 0.1 }), E('df', 'Serbestlik derecesi', 'Df', 20, { min: 0.01, max: 1e7, adim: 1 })],
+      hesap: (p) => Object.assign(tGuc(p.ncp, p.df, p.alfa, p.kuyruk), { ncp: p.ncp, df: [p.df] }) },
+    /* χ² */
+    { id: 'k_uyum', aile: 'x2', ad: { tr: 'Uyum iyiliği testleri: olumsallık tabloları', en: 'Goodness-of-fit tests: contingency tables' }, orn: 'N', etki: 'w', nMin: 1,
+      girdi: [E('w', 'Etki büyüklüğü w', 'Effect size w', 0.3, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('sd', 'Serbestlik derecesi', 'Df', 1, { min: 1, max: 1e5, adim: 1, tam: true })],
+      hesap: (p) => { const lam = p.w * p.w * p.N; return Object.assign(x2Guc(lam, p.sd, p.alfa), { ncp: lam, df: [p.sd] }); } },
+    { id: 'k_var', aile: 'x2', ad: { tr: 'Varyans: sabitten fark (tek örneklem)', en: 'Variance: difference from constant (one sample case)' }, orn: 'N', etki: 'oranv', nMin: 2,
+      girdi: [KUY, E('oranv', 'Varyans oranı σ²/σ₀²', 'Ratio var1/var0', 1.5, { etki: true, min: 1e-6, max: 1e6, adim: 0.05 })],
+      kisit: (p) => (Math.abs(p.oranv - 1) < 1e-3 ? { tr: 'Varyans oranı 1\'den farklı olmalı.', en: 'Variance ratio must differ from 1.' } : null),
+      etkiAralik: (p) => (p.oranv < 1 ? [1e-9, 1] : [1, 1e6]),
+      hesap: (p) => { const df = p.N - 1, r = p.oranv; let guc, kritik;
+        if (p.kuyruk === 2) { const lo = D.qchisqAlt(p.alfa / 2, df), hi = D.qchisqUst(p.alfa / 2, df); kritik = [lo, hi]; guc = D.pchisq(lo / r, df) + D.schisq(hi / r, df); }
+        else if (r > 1) { const hi = D.qchisqUst(p.alfa, df); kritik = [hi]; guc = D.schisq(hi / r, df); } else { const lo = D.qchisqAlt(p.alfa, df); kritik = [lo]; guc = D.pchisq(lo / r, df); }
+        return { guc, kritik, ncp: null, df: [df], dag: { tur: 'x2olc', df, olcek: r, kritik } }; } },
+    { id: 'k_genel', aile: 'x2', ad: { tr: 'Genel χ² testi', en: 'Generic χ² test' }, orn: null, etki: 'ncp', genel: true,
+      girdi: [E('ncp', 'Merkezi olmama parametresi λ', 'Noncentrality parameter λ', 10, { etki: true, min: 0, max: 1e5, adim: 0.5 }), E('df', 'Serbestlik derecesi', 'Df', 5, { min: 0.01, max: 1e6, adim: 1 })],
+      hesap: (p) => Object.assign(x2Guc(p.ncp, p.df, p.alfa), { ncp: p.ncp, df: [p.df] }) },
+    /* z */
+    { id: 'z_r2', aile: 'z', ad: { tr: 'Korelasyon: iki bağımsız Pearson r farkı', en: 'Correlations: two independent Pearson r\'s' }, orn: 'iki', etki: 'q', nMin: 4,
+      girdi: [KUY, E('q', 'Etki büyüklüğü q', 'Effect size q', 0.3, { etki: true, min: -20, max: 20, adim: 0.01 }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
+      hesap: (p) => { const { n1, n2 } = p, m = p.q / Math.sqrt(1 / (n1 - 3) + 1 / (n2 - 3)); return Object.assign(zGuc(m, 1, p.alfa, p.kuyruk), { ncp: m, df: [] }); } },
+    { id: 'z_rbag', aile: 'z', ad: { tr: 'Korelasyon: iki bağımlı Pearson r farkı (ortak indeks)', en: 'Correlations: two dependent Pearson r\'s (common index)' }, orn: 'N', etki: 'rac', nMin: 4,
+      girdi: [KUY, E('rac', 'H1 korelasyonu ρ_ac', 'H1 corr ρ_ac', 0.4, { etki: true, min: -0.9999, max: 0.9999, adim: 0.01 }), E('rab', 'H0 korelasyonu ρ_ab', 'H0 corr ρ_ab', 0.2, { min: -0.9999, max: 0.9999, adim: 0.01 }), E('rbc', 'Korelasyon ρ_bc', 'Corr ρ_bc', 0.5, { min: -0.9999, max: 0.9999, adim: 0.01 })],
+      kisit: (p) => { const d = 1 - p.rab ** 2 - p.rac ** 2 - p.rbc ** 2 + 2 * p.rab * p.rac * p.rbc; return d <= 0 ? { tr: 'Üç korelasyon birlikte olanaksız (korelasyon matrisi pozitif tanımlı değil).', en: 'The three correlations are not jointly possible (matrix not positive definite).' } : null; },
+      etkiAralik: (p) => [p.rab, p.rab * p.rbc + Math.sqrt((1 - p.rab * p.rab) * (1 - p.rbc * p.rbc)) - 1e-9],   /* üst sınır: korelasyon matrisi pozitif tanımlı */
+      hesap: (p) => { const c0 = psi1(p.rab, p.rab, p.rbc) / (1 - p.rab * p.rab) ** 2, c1 = psi1(p.rab, p.rac, p.rbc) / ((1 - p.rab * p.rab) * (1 - p.rac * p.rac)), q = atanh(p.rac) - atanh(p.rab), m = (q * Math.sqrt(p.N - 3)) / Math.sqrt(2 - 2 * c0), s = Math.sqrt((2 - 2 * c1) / (2 - 2 * c0));
+        return Object.assign(zGuc(m, s, p.alfa, p.kuyruk), { ncp: m, df: [], ek: { q, s } }); } },
+    { id: 'z_rbag0', aile: 'z', ad: { tr: 'Korelasyon: iki bağımlı Pearson r farkı (ortak indeks yok)', en: 'Correlations: two dependent Pearson r\'s (no common index)' }, orn: 'N', etki: 'rcd', nMin: 4,
+      girdi: [KUY, E('rcd', 'H1 korelasyonu ρ_cd', 'H1 corr ρ_cd', 0.5, { etki: true, min: -0.9999, max: 0.9999, adim: 0.01 }), E('rab', 'H0 korelasyonu ρ_ab', 'H0 corr ρ_ab', 0.3, { min: -0.9999, max: 0.9999, adim: 0.01 }), E('rac', 'Korelasyon ρ_ac', 'Corr ρ_ac', 0.3, { min: -0.9999, max: 0.9999, adim: 0.01 }), E('rad', 'Korelasyon ρ_ad', 'Corr ρ_ad', 0.3, { min: -0.9999, max: 0.9999, adim: 0.01 }), E('rbc', 'Korelasyon ρ_bc', 'Corr ρ_bc', 0.3, { min: -0.9999, max: 0.9999, adim: 0.01 }), E('rbd', 'Korelasyon ρ_bd', 'Corr ρ_bd', 0.3, { min: -0.9999, max: 0.9999, adim: 0.01 })],
+      etkiAralik: (p) => [p.rab, 0.9999],
+      hesap: (p) => { const c0 = psi2(p.rab, p.rab, p.rac, p.rad, p.rbc, p.rbd) / (1 - p.rab * p.rab) ** 2, c1 = psi2(p.rab, p.rcd, p.rac, p.rad, p.rbc, p.rbd) / ((1 - p.rab * p.rab) * (1 - p.rcd * p.rcd)), q = atanh(p.rcd) - atanh(p.rab), m = (q * Math.sqrt(p.N - 3)) / Math.sqrt(2 - 2 * c0), s = Math.sqrt((2 - 2 * c1) / (2 - 2 * c0));
+        if (!(2 - 2 * c0 > 0 && 2 - 2 * c1 > 0)) return null; return Object.assign(zGuc(m, s, p.alfa, p.kuyruk), { ncp: m, df: [], ek: { q, s } }); } },
+    { id: 'z_genel', aile: 'z', ad: { tr: 'Genel z testi', en: 'Generic z test' }, orn: null, etki: 'm1', genel: true,
+      girdi: [KUY, E('m1', 'H1 ortalaması', 'Mean H1', 2, { etki: true, min: -1e3, max: 1e3, adim: 0.1 }), E('s1', 'H1 standart sapması', 'SD H1', 1, { min: 1e-6, max: 1e3, adim: 0.1 })],
+      hesap: (p) => Object.assign(zGuc(p.m1, p.s1, p.alfa, p.kuyruk), { ncp: p.m1, df: [] }) }
+  ];
+  const AILE = { t: { tr: 't testleri', en: 't tests' }, F: { tr: 'F testleri', en: 'F tests' }, x2: { tr: 'χ² testleri', en: 'χ² tests' }, z: { tr: 'z testleri', en: 'z tests' }, exact: { tr: 'Kesin testler', en: 'Exact tests' } };
+  const TUR = { apriori: { tr: 'A priori: gerekli örneklem büyüklüğü', en: 'A priori: compute required sample size' }, posthoc: { tr: 'Post hoc: gerçekleşen güç', en: 'Post hoc: compute achieved power' }, duyarlilik: { tr: 'Duyarlılık: saptanabilir etki büyüklüğü', en: 'Sensitivity: compute required effect size' }, olcut: { tr: 'Ölçüt: gerekli α', en: 'Criterion: compute required α' }, uzlasma: { tr: 'Uzlaşma: β/α oranına göre α ve güç', en: 'Compromise: compute implied α & power' } };
+  const testBul = (id) => TESTLER.find((t) => t.id === id);
+  const turler = (T) => (T.genel ? ['posthoc', 'olcut', 'uzlasma'] : ['apriori', 'posthoc', 'duyarlilik', 'olcut', 'uzlasma']);
+
+  /* ---------------- çözücü ---------------- */
+  const KUCUK = 1e-12;
+  function tamamla(T, p) { const q = Object.assign({}, p); for (const g of T.girdi) if (q[g.k] === undefined) q[g.k] = g.var; if (T.orn === 'iki' && q.N !== undefined && (q.n1 === undefined || q.n2 === undefined)) Object.assign(q, ikiN(q.N, q.oran)); if (T.orn === 'iki' && q.n1 !== undefined && q.n2 !== undefined) q.N = q.n1 + q.n2; return q; }
+  function gucAl(T, p) { const r = T.hesap(p); return r && isFinite(r.guc) ? r : null; }
+  const nAlt = (T, p) => (T.nAlt ? T.nAlt(p) : T.orn === 'iki' ? Math.max(2 * (T.nMin || 2), 4) : T.nMin || 2);
+  function denetle(T, p, tur) { for (const g of T.girdi) { const v = p[g.k]; if (g.secenek) continue; if (!(typeof v === 'number' && isFinite(v))) return { tr: `"${g.tr}" bir sayı olmalı.`, en: `"${g.en}" must be a number.` }; if ((g.min !== undefined && v < g.min) || (g.max !== undefined && v > g.max)) return { tr: `"${g.tr}" ${g.min} ile ${g.max} arasında olmalı.`, en: `"${g.en}" must be between ${g.min} and ${g.max}.` }; if (g.tam && !Number.isInteger(v)) return { tr: `"${g.tr}" tam sayı olmalı.`, en: `"${g.en}" must be an integer.` }; }
+    if (tur !== 'olcut' && tur !== 'uzlasma' && !(p.alfa > 0 && p.alfa < 1)) return { tr: 'α 0 ile 1 arasında olmalı.', en: 'α must be between 0 and 1.' };
+    if ((tur === 'apriori' || tur === 'duyarlilik' || tur === 'olcut') && !(p.hedef > 0 && p.hedef < 1)) return { tr: 'Hedef güç 0 ile 1 arasında olmalı.', en: 'Power must be between 0 and 1.' };
+    if (tur === 'uzlasma' && !(p.q > 0)) return { tr: 'β/α oranı pozitif olmalı.', en: 'β/α ratio must be positive.' };
+    if (tur !== 'duyarlilik' && T.kisit) { const k = T.kisit(p); if (k) return k; }
+    if (tur !== 'duyarlilik' && T.etki && p[T.etki] === 0 && !T.genel) return { tr: 'Etki büyüklüğü 0 olamaz.', en: 'Effect size cannot be 0.' };
+    if (T.orn && tur !== 'apriori') { if (T.orn === 'iki') { if (!(Number.isInteger(p.n1) && Number.isInteger(p.n2) && p.n1 >= (T.nMin || 2) && p.n2 >= (T.nMin || 2))) return { tr: `Grup büyüklükleri en az ${T.nMin || 2} olan tam sayılar olmalı.`, en: `Group sizes must be integers ≥ ${T.nMin || 2}.` }; }
+      else if (!(Number.isInteger(p.N) && p.N >= nAlt(T, p))) return { tr: `Toplam örneklem en az ${nAlt(T, p)} olan bir tam sayı olmalı.`, en: `Total sample size must be an integer ≥ ${nAlt(T, p)}.` }; }
+    return null; }
+  function bolme(f, lo, hi, n = 200) { let flo = f(lo); for (let i = 0; i < n; i++) { const m = 0.5 * (lo + hi), fm = f(m); if ((fm > 0) === (flo > 0)) { lo = m; flo = fm; } else hi = m; if (Math.abs(hi - lo) <= 1e-13 * Math.max(1, Math.abs(m))) break; } return 0.5 * (lo + hi); }
+  /* tek çağrıda analiz: tur ∈ TUR; p: girdiler + alfa, hedef (güç), q (β/α), N ya da n1/n2 */
+  function analiz(id, tur, giris) { const T = testBul(id); if (!T) throw new Error('Bilinmeyen test: ' + id); if (!turler(T).includes(tur)) throw new Error('Bu test için analiz türü yok: ' + tur);
+    let p = tamamla(T, giris); const h = denetle(T, p, tur); if (h) return { hata: h };
+    let r;
+    if (tur === 'posthoc') r = gucAl(T, p);
+    else if (tur === 'apriori') { const yap = (N) => { const q = Object.assign({}, p, { N }); if (T.orn === 'iki') Object.assign(q, ikiN(N, p.oran)); return q; }, tamam = (N) => { const q = yap(N); if (T.orn === 'iki' && (q.n1 < (T.nMin || 2) || q.n2 < (T.nMin || 2))) return false; const g = gucAl(T, q); return g && g.guc >= p.hedef; };
+      if (T.orn === 'iki') { /* G*Power gibi: n1 gerçel sayı olarak çözülür (n2 = r·n1), sonra ikisi ayrı ayrı yukarı yuvarlanır */
+        const g = (n1) => { const q = Object.assign({}, p, { n1, n2: p.oran * n1, N: n1 * (1 + p.oran) }); const r0 = T.hesap(q); return (r0 && isFinite(r0.guc) ? r0.guc : 0) - p.hedef; };
+        let a = Math.max(T.nMin || 2, (T.nMin || 2) / p.oran) + 1e-9, b = Math.max(a * 2, 8); if (g(a) >= 0) b = a; else { while (g(b) < 0) { a = b; b *= 2; if (b > 2e8) return { hata: { tr: 'Gerekli örneklem 100 milyonu aşıyor; etki büyüklüğünü ya da hedef gücü gözden geçirin.', en: 'Required N exceeds 100 million; check effect size or power.' } }; } b = bolme(g, a, b); }
+        const n1 = Math.max(T.nMin || 2, Math.ceil(b - 1e-9)), n2 = Math.max(T.nMin || 2, Math.ceil(p.oran * b - 1e-9)); p = Object.assign({}, p, { n1, n2, N: n1 + n2 }); r = gucAl(T, p);
+        if (r && r.guc < p.hedef) { let k = 0; while (r && r.guc < p.hedef && k++ < 1000) { const m1 = p.n1 + 1; p = Object.assign({}, p, { n1: m1, n2: Math.ceil(p.oran * m1 - 1e-9) }); p.N = p.n1 + p.n2; r = gucAl(T, p); } } }
+      else {
+      let lo = nAlt(T, p) - 1, hi = Math.max(lo + 1, 4); while (!tamam(hi)) { lo = hi; hi *= 2; if (hi > 2e8) return { hata: { tr: 'Gerekli örneklem 100 milyonu aşıyor; etki büyüklüğünü ya da hedef gücü gözden geçirin.', en: 'Required N exceeds 100 million; check effect size or power.' } }; }
+      while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (tamam(m)) hi = m; else lo = m; }
+      /* güç N'de tekdüze değilse (kesirli df'li yaklaşımlar) aşağıya doğru tarama: G*Power gibi en küçük N */
+      for (let N = hi - 1, say = 0; N > nAlt(T, p) - 1 && say < 50; N--, say++) if (tamam(N)) hi = N;
+      p = yap(hi); r = gucAl(T, p); } }
+    else if (tur === 'duyarlilik') { const g = T.girdi.find((x) => x.k === T.etki); let [lo, hi] = T.etkiAralik ? T.etkiAralik(p) : [0, g.max];
+      const f = (e) => { const q = Object.assign({}, p, { [T.etki]: e }); const gg = T.hesap(q); return (gg && isFinite(gg.guc) ? gg.guc : 0) - p.hedef; };
+      if (T.id === 'k_var' && p.oranv < 1) { lo = 1e-9; hi = 1 - 1e-9; const e = bolme((x) => -f(x), lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
+      else { lo = lo + Math.max(KUCUK, Math.abs(lo) * 1e-12); if (f(hi) < 0) { let h2 = hi; for (let i = 0; i < 60 && f(h2) < 0 && h2 < g.max; i++) h2 = Math.min(g.max, h2 === 0 ? 1 : h2 * 2); hi = h2; if (f(hi) < 0) return { hata: { tr: 'Bu örneklemle hedef güce ulaşan etki büyüklüğü bulunamadı.', en: 'No effect size reaches the target power with this sample size.' } }; }
+        if (f(lo) >= 0) return { hata: { tr: 'Hedef güç α düzeyinden küçük olduğu için etki büyüklüğü tanımsız.', en: 'Target power is below α; effect size undefined.' } };
+        const e = bolme(f, lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
+      r = gucAl(T, p); }
+    else if (tur === 'olcut') { const f = (a) => { const g = T.hesap(Object.assign({}, p, { alfa: a })); return (g ? g.guc : 0) - p.hedef; }; if (f(1 - 1e-9) < 0) return { hata: { tr: 'α 1\'e yaklaşsa bile hedef güce ulaşılamıyor.', en: 'Target power cannot be reached for any α.' } }; if (f(1e-12) > 0) { p.alfa = 1e-12; } else p.alfa = bolme(f, 1e-12, 1 - 1e-9); r = gucAl(T, p); }
+    else if (tur === 'uzlasma') { const f = (a) => { const g = T.hesap(Object.assign({}, p, { alfa: a })); return (1 - (g ? g.guc : 0)) / a - p.q; }; p.alfa = bolme(f, 1e-14, 1 - 1e-12); r = gucAl(T, p); }
+    if (!r) return { hata: { tr: 'Bu girdilerle güç hesaplanamadı.', en: 'Power could not be computed with these inputs.' } };
+    return Object.assign({ test: T.id, tur, girdi: p, alfa: p.alfa, beta: 1 - r.guc, N: p.N, n1: p.n1, n2: p.n2, etki: T.etki ? p[T.etki] : null, surum: SURUM }, r); }
+  /* güç eğrisi: x ekseni N (ya da etki), her noktada güç */
+  function egri(id, giris, eksen, xs) { const T = testBul(id), p0 = tamamla(T, giris); return xs.map((x) => { const p = Object.assign({}, p0); if (eksen === 'N') { p.N = x; if (T.orn === 'iki') Object.assign(p, ikiN(x, p.oran)); } else if (eksen === 'alfa') p.alfa = x; else p[eksen] = x; const r = T.hesap(p); return r && isFinite(r.guc) ? r.guc : null; }); }
+  return { SURUM, TESTLER, AILE, TUR, ARE, ARE_AD, testBul, turler, analiz, egri, ikiN, tGuc, zGuc, x2Guc, psi1, psi2 };
+})();
+
+
+/* ==========================================================================
+   Acadex Power · metin (pw-metin.js), Faz 1 · 20.12.2026
+   Sonuç → G*Power düzeninde girdi/çıktı tablosu (protokol) ve APA 7 paragrafı (Türkçe / İngilizce).
+   Sayılar yalnız motorun sonucundan; metin taslaktır. Post hoc güçte yorum uyarısı (Hoenig ve Heisey, 2001) her zaman eklenir.
+   İşaret: *italik* (Word yazıcısı ve ekran aynı işareti kullanır). DOM'suz.
+   ========================================================================== */
+const METIN = (() => {
+  'use strict';
+  const ETKI = { d: 'd', dz: 'dz', r: '|ρ|', b: 'b', fark: '|Δb|', f2: 'f²', w: 'w', oranv: 'σ²/σ₀²', q: 'q', rac: 'ρ_ac', rcd: 'ρ_cd', m1: 'μ₁' };
+  const etkiAd = (T) => (T.etki === 'ncp' ? (T.aile === 'x2' ? 'λ' : 'δ') : ETKI[T.etki] || T.etki);
+  const KISA = {
+    t_bagimsiz: ['bağımsız örneklemler t testi', 'independent-samples t test'], t_bag: ['bağımlı örneklemler t testi', 'paired-samples t test'], t_ort1: ['tek örneklem t testi', 'one-sample t test'],
+    t_nb: ['nokta çift serili korelasyon testi', 'point-biserial correlation test'], t_egim1: ['regresyon eğiminin sabitten farkı testi', 'test of a regression slope against a constant'], t_egim2: ['iki grubun regresyon eğimleri arasındaki fark testi', 'test of the difference between two regression slopes'],
+    t_regk: ['çoklu regresyonda tek katsayı testi', 'test of a single coefficient in multiple regression'], w_ort1: ['tek örneklem Wilcoxon işaretli sıralar testi', 'one-sample Wilcoxon signed-rank test'], w_bag: ['eşleştirilmiş Wilcoxon işaretli sıralar testi', 'matched-pairs Wilcoxon signed-rank test'],
+    w_mwu: ['Mann-Whitney U testi', 'Wilcoxon-Mann-Whitney test'], t_genel: ['genel t testi', 'generic t test'], k_uyum: ['χ² uyum iyiliği / olumsallık tablosu testi', 'χ² goodness-of-fit / contingency table test'], k_var: ['varyansın sabitten farkı χ² testi', 'χ² test of a variance against a constant'],
+    k_genel: ['genel χ² testi', 'generic χ² test'], z_r2: ['iki bağımsız korelasyonun farkı z testi', 'z test of two independent correlations'], z_rbag: ['ortak indeksli iki bağımlı korelasyonun farkı testi', 'test of two dependent correlations with a common index'],
+    z_rbag0: ['ortak indeksi olmayan iki bağımlı korelasyonun farkı testi', 'test of two dependent correlations without a common index'], z_genel: ['genel z testi', 'generic z test'] };
+  /* *italik* işareti; "G*Power" adı işaret sayılmaz */
+  const GP = '\u0001';
+  const html = (m, esc) => esc(m.replace(/G\*Power/g, GP)).replace(/\*([^*]+)\*/g, '<i>$1</i>').split(GP).join('G*Power');
+  const duz = (m) => m.replace(/G\*Power/g, GP).replace(/\*([^*]+)\*/g, '$1').split(GP).join('G*Power');
+  const sinirli = new Set(['r', 'rac', 'rcd', 'q']);
+  const s2 = (v, d = 2) => (typeof v === 'number' && isFinite(v) ? v.toFixed(d) : '—');
+  const apa = (v, d = 3) => (typeof v === 'number' && isFinite(v) ? v.toFixed(d).replace(/^(-?)0\./, '$1.') : '—');
+  const etkiYaz = (T, v) => (sinirli.has(T.etki) ? apa(v, Math.abs(v) < 0.1 ? 3 : 2) : s2(v, Math.abs(v) < 0.1 ? 3 : 2));
+  const alfaYaz = (a) => { if (!(a > 0)) return '—'; if (a < 0.001) return a.toExponential(2); for (const d of [2, 3, 4]) if (Math.abs(+a.toFixed(d) - a) < 1e-12) return apa(a, d); return apa(a, a < 0.01 ? 4 : 3); };
+  const KAYNAK = {
+    cohen: 'Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates.',
+    faul: 'Faul, F., Erdfelder, E., Lang, A.-G., & Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior Research Methods, 39(2), 175–191. https://doi.org/10.3758/BF03193146',
+    faul09: 'Faul, F., Erdfelder, E., Buchner, A., & Lang, A.-G. (2009). Statistical power analyses using G*Power 3.1: Tests for correlation and regression analyses. Behavior Research Methods, 41(4), 1149–1160. https://doi.org/10.3758/BRM.41.4.1149',
+    hoenig: 'Hoenig, J. M., & Heisey, D. M. (2001). The abuse of power: The pervasive fallacy of power calculations for data analysis. The American Statistician, 55(1), 19–24. https://doi.org/10.1198/000313001300339897',
+    steiger: 'Steiger, J. H. (1980). Tests for comparing elements of a correlation matrix. Psychological Bulletin, 87(2), 245–251. https://doi.org/10.1037/0033-2909.87.2.245',
+    lehmann: 'Lehmann, E. L. (1975). Nonparametrics: Statistical methods based on ranks. Holden-Day.',
+    erdfelder: 'Erdfelder, E. (1984). Zur Bedeutung und Kontrolle des beta-Fehlers bei der inferenzstatistischen Prüfung log-linearer Modelle. Zeitschrift für Sozialpsychologie, 15(1), 18–32.'
+  };
+  const L = {
+    tr: { girdi: 'Girdi', cikti: 'Çıktı', tur: 'Analiz', kuyruk: 'Kuyruk', tek: 'tek', iki: 'iki', alfa: 'α hata olasılığı', hedef: 'Hedef güç (1 − β)', q: 'β/α oranı', N: 'Toplam örneklem', n1: 'Örneklem 1. grup', n2: 'Örneklem 2. grup', guc: 'Güç (1 − β)', guc2: 'Gerçekleşen güç', ncp: 'Merkezi olmama parametresi', kritik: 'Kritik değer', df: 'Serbestlik derecesi', beta: 'β hata olasılığı', etki: 'Etki büyüklüğü', ana: 'Ana dağılım', are: 'A.R.E.', H1sd: 'H1 altında SS' },
+    en: { girdi: 'Input', cikti: 'Output', tur: 'Analysis', kuyruk: 'Tail(s)', tek: 'one', iki: 'two', alfa: 'α err prob', hedef: 'Power (1 − β err prob)', q: 'β/α ratio', N: 'Total sample size', n1: 'Sample size group 1', n2: 'Sample size group 2', guc: 'Power (1 − β)', guc2: 'Actual power', ncp: 'Noncentrality parameter', kritik: 'Critical value', df: 'Df', beta: 'β err prob', etki: 'Effect size', ana: 'Parent distribution', are: 'A.R.E.', H1sd: 'SD under H1' }
+  };
+  const ist = (T) => ({ t: 't', x2: 'χ²', z: 'z', F: 'F' }[T.aile]);
+  /* G*Power protokolü düzeninde iki tablo */
+  function protokol(r, dil) { const T = PW.testBul(r.test), K = L[dil], p = r.girdi, gir = [], cik = [], ek = (a, b) => gir.push([a, b]);
+    if (p.kuyruk) ek(K.kuyruk, p.kuyruk === 2 ? K.iki : K.tek);
+    for (const g of T.girdi) { if (g.k === 'kuyruk' || g.k === 'oran' && false) continue; if (g.k === T.etki && r.tur === 'duyarlilik') continue; const v = p[g.k]; ek(g[dil], g.secenek ? (g.secenek.find((s) => s[0] === v) || [, { [dil]: String(v) }])[1][dil] : g.k === T.etki ? etkiYaz(T, v) : String(+v.toFixed(6))); }
+    if (r.tur !== 'olcut' && r.tur !== 'uzlasma') ek(K.alfa, alfaYaz(p.alfa)); if (['apriori', 'duyarlilik', 'olcut'].includes(r.tur)) ek(K.hedef, apa(p.hedef, 2)); if (r.tur === 'uzlasma') ek(K.q, String(p.q));
+    if (r.tur !== 'apriori' && T.orn) { if (T.orn === 'iki') { ek(K.n1, String(r.n1)); ek(K.n2, String(r.n2)); } else ek(K.N, String(r.N)); }
+    if (r.tur === 'duyarlilik') cik.push([`${K.etki} ${etkiAd(T)}`, etkiYaz(T, r.etki)]);
+    if (r.tur === 'olcut' || r.tur === 'uzlasma') cik.push([K.alfa, alfaYaz(r.alfa)]);
+    if (r.ncp !== null && r.ncp !== undefined) cik.push([`${K.ncp} ${T.aile === 'x2' ? 'λ' : T.aile === 'z' ? 'm' : 'δ'}`, (+r.ncp).toFixed(6)]);
+    if (r.ek && r.ek.s !== undefined && Math.abs(r.ek.s - 1) > 1e-12) cik.push([K.H1sd, r.ek.s.toFixed(6)]);
+    cik.push([`${K.kritik} ${ist(T)}`, r.kritik.map((c) => c.toFixed(6)).join(' / ')]);
+    if (r.df && r.df.length) cik.push([K.df, r.df.map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(4))).join(', ')]);
+    if (T.orn === 'iki' && r.tur === 'apriori') { cik.push([K.n1, String(r.n1)], [K.n2, String(r.n2)]); }
+    if (T.orn && r.tur === 'apriori') cik.push([K.N, String(r.N)]);
+    if (r.tur === 'uzlasma') cik.push([K.beta, alfaYaz(r.beta)]);
+    cik.push([r.tur === 'apriori' ? K.guc2 : K.guc, r.guc.toFixed(6)]);
+    return { girdi: gir, cikti: cik }; }
+
+  /* APA 7 paragrafı */
+  function paragraf(r, dil) { const T = PW.testBul(r.test), p = r.girdi, en = dil === 'en', ea = `*${etkiAd(T)}*`, e = etkiYaz(T, r.etki), a = alfaYaz(r.alfa), kuy = p.kuyruk ? (en ? (p.kuyruk === 2 ? 'two-tailed' : 'one-tailed') : p.kuyruk === 2 ? 'iki yönlü' : 'tek yönlü') : '';
+    const test = KISA[T.id] ? KISA[T.id][en ? 1 : 0] : T.ad[dil], g = apa(r.guc), hedef = apa(p.hedef, 2), nYaz = T.orn === 'iki' ? (en ? `*N* = ${r.N} (*n*₁ = ${r.n1}, *n*₂ = ${r.n2})` : `*N* = ${r.N} (*n*₁ = ${r.n1}, *n*₂ = ${r.n2})`) : `*N* = ${r.N}`;
+    const nYaz2 = T.genel ? (r.df && r.df.length ? (en ? `df = ${+r.df[0].toFixed(4)}` : `sd = ${+r.df[0].toFixed(4)}`) : (en ? `SD under H1 = ${p.s1}` : `H1 altında SS = ${p.s1}`)) : nYaz;
+    const yon = en ? 'using the noncentral-distribution approach also implemented in G*Power (Faul et al., 2007)' : "G*Power'da da kullanılan merkezi olmayan dağılımlar yaklaşımıyla (Faul ve ark., 2007)";
+    const ekBilgi = T.are ? (en ? ` Power of the rank test was approximated with the asymptotic relative efficiency method (A.R.E. = ${PW.ARE[p.ana].toFixed(3)}, ${PW.ARE_AD[p.ana].en.toLowerCase()} parent distribution; Lehmann, 1975).` : ` Sıra testinin gücü asimptotik göreli etkinlik yöntemiyle yaklaşık olarak hesaplanmıştır (A.R.E. = ${PW.ARE[p.ana].toFixed(3).replace('.', ',')}, ${PW.ARE_AD[p.ana].tr.toLowerCase()} ana dağılım; Lehmann, 1975).`) : '';
+    const steiger = T.id === 'z_rbag' || T.id === 'z_rbag0' ? (en ? ' The test statistic is Steiger\'s (1980) Z.' : ' Test istatistiği Steiger\'in (1980) Z istatistiğidir.') : '';
+    let m;
+    if (r.tur === 'apriori') m = en ? `An a priori power analysis was conducted for the ${test} ${yon}. With an effect size of ${ea} = ${e}, α = ${a}${kuy ? ` (${kuy})` : ''}, and a target power of ${hedef}, the required sample size was ${nYaz2}; the actual power with this sample is ${g}.`
+      : `Gerekli örneklem büyüklüğü, ${test} için ${yon} a priori güç analiziyle belirlenmiştir. Etki büyüklüğü ${ea} = ${e}, α = ${a}${kuy ? ` (${kuy})` : ''} ve hedef güç ${hedef} alındığında gerekli örneklem ${nYaz2} olarak bulunmuştur; bu örneklemle gerçekleşen güç ${g}'dir.`;
+    else if (r.tur === 'posthoc') m = en ? `A post hoc power analysis for the ${test} ${yon} showed that, with ${nYaz2}, ${ea} = ${e}, and α = ${a}${kuy ? ` (${kuy})` : ''}, the power was ${g}.`
+      : `${test.charAt(0).toUpperCase() + test.slice(1)} için ${yon} yapılan post hoc güç analizine göre ${nYaz2}, ${ea} = ${e} ve α = ${a}${kuy ? ` (${kuy})` : ''} ile testin gücü ${g}'dir.`;
+    else if (r.tur === 'duyarlilik') m = en ? `A sensitivity power analysis for the ${test} ${yon} showed that, with ${nYaz2}, α = ${a}${kuy ? ` (${kuy})` : ''}, and power of ${hedef}, the smallest detectable effect size was ${ea} = ${e}.`
+      : `${test.charAt(0).toUpperCase() + test.slice(1)} için ${yon} yapılan duyarlılık analizine göre ${nYaz2}, α = ${a}${kuy ? ` (${kuy})` : ''} ve ${hedef} güçle saptanabilecek en küçük etki büyüklüğü ${ea} = ${e}'dir.`;
+    else if (r.tur === 'olcut') m = en ? `A criterion power analysis for the ${test} ${yon} showed that, with ${nYaz2}, ${ea} = ${e}, and power of ${hedef}, the required significance level was α = ${a}.`
+      : `${test.charAt(0).toUpperCase() + test.slice(1)} için ${yon} yapılan ölçüt analizine göre ${nYaz2}, ${ea} = ${e} ve ${hedef} güç için gereken anlamlılık düzeyi α = ${a}'tür.`;
+    else m = en ? `A compromise power analysis for the ${test} ${yon} (β/α = ${p.q}; Erdfelder, 1984) with ${nYaz2} and ${ea} = ${e} yielded α = ${a} and power of ${g}.`
+      : `${test.charAt(0).toUpperCase() + test.slice(1)} için ${yon} yapılan uzlaşma analizinde (β/α = ${p.q}; Erdfelder, 1984) ${nYaz2} ve ${ea} = ${e} ile α = ${a}, güç ${g} bulunmuştur.`;
+    return (m + ekBilgi + steiger).replace(/\s+/g, ' ').trim(); }
+  function uyarilar(r, dil) { const T = PW.testBul(r.test), en = dil === 'en', u = [];
+    if (r.tur === 'posthoc') u.push(en ? 'Post hoc power computed from the observed effect size is a transformation of the p value and should not be used to interpret a nonsignificant result (Hoenig & Heisey, 2001). Report it, if at all, for an effect size chosen a priori.' : 'Gözlenen etki büyüklüğüyle hesaplanan post hoc güç p değerinin bir dönüşümüdür; anlamsız bir sonucu yorumlamak için kullanılmamalıdır (Hoenig ve Heisey, 2001). Raporlanacaksa önceden belirlenmiş bir etki büyüklüğüyle verilmelidir.');
+    if (T.are) u.push(en ? 'The A.R.E. method is an asymptotic approximation; with small samples the actual power of the rank test may differ.' : 'A.R.E. yöntemi asimptotik bir yaklaşımdır; küçük örneklemlerde sıra testinin gerçek gücü farklı olabilir.');
+    if (r.tur === 'apriori' && T.orn === 'iki' && r.girdi.oran !== 1) u.push(en ? 'Group sizes are rounded up separately (n₂ = ⌈r·n₁⌉), as in G*Power; the actual ratio may differ slightly from the requested one.' : 'Grup büyüklükleri G*Power gibi ayrı ayrı yukarı yuvarlanır (n₂ = ⌈r·n₁⌉); gerçekleşen oran istenen orandan biraz farklı olabilir.');
+    return u; }
+  function kaynaklar(r) { const T = PW.testBul(r.test), k = ['cohen', 'faul']; if (T.id.startsWith('z_rbag') || T.id === 't_egim1' || T.id === 't_egim2' || T.id === 't_regk') k.push('faul09'); if (T.are) k.push('lehmann'); if (T.id.startsWith('z_rbag')) k.push('steiger'); if (r.tur === 'posthoc') k.push('hoenig'); if (r.tur === 'uzlasma') k.push('erdfelder'); return k.map((x) => KAYNAK[x]).sort((a, b) => a.localeCompare(b, 'en')); }
+  return { html, duz, KISA, protokol, paragraf, uyarilar, kaynaklar, etkiAd, etkiYaz, alfaYaz, apa, KAYNAK, L };
+})();
+
+
+/* ==========================================================================
+   Acadex Power · grafikler (pw-grafik.js), Faz 1 · 20.12.2026
+   SVG dizesi üretir (DOM'suz): (1) H0 ve H1 altında test istatistiğinin dağılımı, kritik değer(ler), α (kırmızı) ve β (mavi)
+   alanları — G*Power'ın ana penceresindeki çizimin karşılığı; (2) güç eğrisi: güç ~ toplam örneklem (genel testlerde ~ δ/λ),
+   hedef güç çizgisi ve hesaplanan nokta. Yoğunluklar dağılım işlevinin sayısal türevinden (merkezi olmayan t/χ² yoğunluğu ayrıca yazılmadı).
+   ========================================================================== */
+const GRAF = (() => {
+  'use strict';
+  const D = DAG, f = (v) => (+v).toFixed(1);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function yogunluklar(dag) { /* {x0, x1, h0(x), h1(x)} */
+    const turev = (F) => (x) => { const h = 1e-4 * Math.max(1, Math.abs(x)); return Math.max(0, (F(x + h) - F(x - h)) / (2 * h)); };
+    if (dag.tur === 't') { const s = 1, lo = Math.min(-4.5, dag.ncp - 4.5 * s), hi = Math.max(4.5, dag.ncp + 4.5 * s); return { x0: Math.max(lo, -60), x1: Math.min(hi, 60), h0: turev((x) => D.pt(x, dag.df)), h1: turev((x) => D.pnt(x, dag.df, dag.ncp)) }; }
+    if (dag.tur === 'z') { const lo = Math.min(-4.2, dag.m - 4.2 * dag.s), hi = Math.max(4.2, dag.m + 4.2 * dag.s); return { x0: lo, x1: hi, h0: (x) => D.dnorm(x), h1: (x) => D.dnorm((x - dag.m) / dag.s) / dag.s }; }
+    if (dag.tur === 'x2') { const sd1 = Math.sqrt(2 * (dag.df + 2 * dag.ncp)), hi = Math.max(dag.kritik[0] * 1.6, dag.df + dag.ncp + 4.5 * sd1); return { x0: dag.df <= 2 ? hi * 0.012 : 0, x1: hi, h0: turev((x) => (x <= 0 ? 0 : D.pchisq(x, dag.df))), h1: turev((x) => (x <= 0 ? 0 : D.pnchisq(x, dag.df, dag.ncp))) }; }   /* sd ≤ 2'de yoğunluk 0'da sonsuz: eksen çok az sağdan başlar */
+    if (dag.tur === 'x2olc') { const r = dag.olcek, hi = Math.max(...dag.kritik, dag.df) * Math.max(1.6, r * 1.5); return { x0: 0, x1: hi, h0: turev((x) => (x <= 0 ? 0 : D.pchisq(x, dag.df))), h1: turev((x) => (x <= 0 ? 0 : D.pchisq(x / r, dag.df))) }; }
+    return null; }
+  /* ret bölgesi: x kritik değerlerin dışında mı */
+  const retMi = (dag, x) => { const k = dag.kritik; if (k.length === 2) return x <= k[0] || x >= k[1]; if (dag.tur === 'x2olc') return dag.olcek > 1 ? x >= k[0] : x <= k[0]; return k[0] >= 0 && dag.tur !== 'x2olc' ? x >= k[0] : x <= k[0]; };
+  function dagilimSvg(dag, dil) { const Y = yogunluklar(dag); if (!Y) return ''; const G = 640, H = 230, sol = 16, sag = 16, ust = 18, alt = 34, n = 220;
+    const xs = Array.from({ length: n + 1 }, (_, i) => Y.x0 + ((Y.x1 - Y.x0) * i) / n), y0 = xs.map(Y.h0), y1 = xs.map(Y.h1), uc = Y.x0 + (Y.x1 - Y.x0) * 0.04, ym = Math.max(...y1, ...y0.filter((_, i) => dag.tur.startsWith('x2') ? xs[i] > uc : true)) * 1.12 || 1;   /* χ²(1) yoğunluğu 0'da sonsuz: ölçek uçtan hesaplanır, eğri kırpılır */
+    const px = (x) => sol + ((x - Y.x0) / (Y.x1 - Y.x0)) * (G - sol - sag), py = (y) => H - alt - (Math.min(y, ym) / ym) * (H - alt - ust);
+    const yol = (ys) => xs.map((x, i) => `${i ? 'L' : 'M'}${f(px(x))},${f(py(ys[i]))}`).join('');
+    const alan = (ys, kosul) => { let d = '', acik = false; xs.forEach((x, i) => { if (kosul(x)) { if (!acik) { d += `M${f(px(x))},${f(py(0))}`; acik = true; } d += `L${f(px(x))},${f(py(ys[i]))}`; } else if (acik) { d += `L${f(px(xs[i - 1]))},${f(py(0))}Z`; acik = false; } }); if (acik) d += `L${f(px(xs[n]))},${f(py(0))}Z`; return d; };
+    const alfaA = alan(y0, (x) => retMi(dag, x)), betaA = alan(y1, (x) => !retMi(dag, x));
+    const ad = dag.tur === 't' ? 't' : dag.tur === 'z' ? 'z' : 'χ²', en = dil === 'en';
+    const kr = dag.kritik.filter((c) => c >= Y.x0 && c <= Y.x1).map((c) => `<line x1="${f(px(c))}" y1="${ust - 4}" x2="${f(px(c))}" y2="${H - alt}" stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="1.2"/><text x="${f(px(c))}" y="${ust - 6}" text-anchor="middle" font-size="10" fill="var(--ink)">${en ? 'critical' : 'kritik'} ${ad} = ${c.toFixed(3)}</text>`).join('');
+    const eks = []; const adim = (Y.x1 - Y.x0) / 8; for (let i = 0; i <= 8; i++) { const x = Y.x0 + i * adim; eks.push(`<text x="${f(px(x))}" y="${H - alt + 14}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${Math.abs(x) >= 100 ? x.toFixed(0) : x.toFixed(1)}</text>`); }
+    return `<svg viewBox="0 0 ${G} ${H}" role="img" aria-label="${en ? 'Distributions under H0 and H1' : 'H0 ve H1 altında dağılımlar'}"><path d="${betaA}" fill="var(--beta)" opacity=".28"/><path d="${alfaA}" fill="var(--alfa)" opacity=".38"/><path d="${yol(y0)}" fill="none" stroke="var(--alfa)" stroke-width="1.8"/><path d="${yol(y1)}" fill="none" stroke="var(--beta)" stroke-width="1.8"/><line x1="${sol}" y1="${H - alt}" x2="${G - sag}" y2="${H - alt}" stroke="var(--line2)"/>${eks.join('')}${kr}
+      <g font-size="10.5" font-weight="700"><rect x="${G - 214}" y="${ust + 2}" width="10" height="10" fill="var(--alfa)" opacity=".7"/><text x="${G - 199}" y="${ust + 11}" fill="var(--ink)">H0 · α</text><rect x="${G - 140}" y="${ust + 2}" width="10" height="10" fill="var(--beta)" opacity=".6"/><text x="${G - 125}" y="${ust + 11}" fill="var(--ink)">H1 · β</text></g>
+      <text x="${G / 2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="var(--mute)">${en ? 'test statistic' : 'test istatistiği'} ${ad}</text></svg>`; }
+  /* güç eğrisi */
+  function egriSvg(r, dil) { const T = PW.testBul(r.test), en = dil === 'en', G = 640, H = 240, sol = 44, sag = 16, ust = 14, alt = 36; let xs, eksen, xEt, nokta;
+    if (T.orn) { const n0 = Math.max(T.orn === 'iki' ? 8 : 4, (T.nAlt ? T.nAlt(r.girdi) : T.nMin || 2)), Nmax = Math.max(n0 + 10, Math.ceil(r.N * 2.2)); eksen = 'N'; xs = []; const say = 60; for (let i = 0; i <= say; i++) xs.push(Math.round(n0 + ((Nmax - n0) * i) / say)); xs = [...new Set(xs)]; xEt = en ? 'Total sample size N' : 'Toplam örneklem N'; nokta = r.N; }
+    else { eksen = T.etki; const v = Math.abs(r.girdi[T.etki]) || 1, top = Math.max(v * 2.2, 1); xs = Array.from({ length: 61 }, (_, i) => (top * i) / 60); xEt = en ? `Noncentrality ${T.aile === 'x2' ? 'λ' : T.aile === 'z' ? 'm' : 'δ'}` : `Merkezi olmama ${T.aile === 'x2' ? 'λ' : T.aile === 'z' ? 'm' : 'δ'}`; nokta = Math.abs(r.girdi[T.etki]); }
+    const giris = Object.assign({}, r.girdi, { alfa: r.alfa }), ys = PW.egri(r.test, giris, eksen, xs), x0 = xs[0], x1 = xs[xs.length - 1];
+    const px = (x) => sol + ((x - x0) / (x1 - x0 || 1)) * (G - sol - sag), py = (y) => H - alt - y * (H - alt - ust);
+    const d = xs.map((x, i) => (ys[i] === null ? '' : `${i ? 'L' : 'M'}${f(px(x))},${f(py(ys[i]))}`)).join('').replace(/^L/, 'M');
+    const izgara = [0, 0.2, 0.4, 0.6, 0.8, 1].map((y) => `<line x1="${sol}" y1="${f(py(y))}" x2="${G - sag}" y2="${f(py(y))}" stroke="var(--line)"/><text x="${sol - 6}" y="${f(py(y) + 3)}" text-anchor="end" font-size="9.5" fill="var(--mute)">${y.toFixed(1)}</text>`).join('');
+    const xt = Array.from({ length: 7 }, (_, i) => x0 + ((x1 - x0) * i) / 6).map((x) => `<text x="${f(px(x))}" y="${H - alt + 14}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${eksen === 'N' ? Math.round(x) : x.toFixed(2)}</text>`).join('');
+    const hedef = r.girdi.hedef && ['apriori', 'duyarlilik', 'olcut'].includes(r.tur) ? `<line x1="${sol}" y1="${f(py(r.girdi.hedef))}" x2="${G - sag}" y2="${f(py(r.girdi.hedef))}" stroke="var(--mod)" stroke-dasharray="5 4"/>` : '';
+    const nk = nokta >= x0 && nokta <= x1 ? `<circle cx="${f(px(nokta))}" cy="${f(py(r.guc))}" r="5" fill="var(--mod)" stroke="var(--panel)" stroke-width="2"/><text x="${f(px(nokta) + 8)}" y="${f(py(r.guc) + 14)}" font-size="10.5" font-weight="700" fill="var(--ink)">${eksen === 'N' ? 'N' : ''}${eksen === 'N' ? ' = ' + nokta : ''} · ${en ? 'power' : 'güç'} ${r.guc.toFixed(3)}</text>` : '';
+    return `<svg viewBox="0 0 ${G} ${H}" role="img" aria-label="${en ? 'Power curve' : 'Güç eğrisi'}">${izgara}${hedef}<path d="${d}" fill="none" stroke="var(--mod)" stroke-width="2.2"/>${nk}${xt}<text x="${(G + sol) / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--mute)">${esc(xEt)}</text><text x="12" y="${(H - alt + ust) / 2}" transform="rotate(-90 12 ${(H - alt + ust) / 2})" text-anchor="middle" font-size="10" fill="var(--mute)">${en ? 'Power (1 − β)' : 'Güç (1 − β)'}</text></svg>`; }
+  return { dagilimSvg, egriSvg, yogunluklar, retMi };
+})();
+
+
+/* ==========================================================================
+   Acadex Power · uygulama (pw-app.js), Faz 1 · 20.12.2026
+   Sol: test listesi (aileye göre, arama). Orta: analiz türü, girdi formu, çıktı tablosu, dağılım ve güç eğrisi grafikleri,
+   APA paragrafı (TR/EN). Sağ: protokol (G*Power'daki gibi; ▶ Hesapla ya da Ctrl+Enter her hesabı ekler, girdi değiştikçe
+   sonuç kendiliğinden yenilenir ama protokole eklenmez). Durum localStorage 'acadexPower.durum' (yalnız bu tarayıcı).
+   Hiçbir veri sunucuya gitmez.
+   ========================================================================== */
+const APP = (() => {
+  'use strict';
+  const SURUM = 'Acadex Power 0.1 · Faz 1';
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const yaz = (t) => METIN.html(t, esc);
+  const h = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+  const COHEN = { d: [0.2, 0.5, 0.8], dz: [0.2, 0.5, 0.8], r: [0.1, 0.3, 0.5], f2: [0.02, 0.15, 0.35], w: [0.1, 0.3, 0.5], q: [0.1, 0.3, 0.5] };
+  const YAKINDA = [['F', 'Faz 2', 18, 'ANOVA, ANCOVA, tekrarlı ölçümler, MANOVA, Hotelling T², regresyon R² ve R² artışı, iki varyans'], ['exact', 'Faz 3', 9, 'Binom, McNemar, Fisher, koşulsuz testler, korelasyon (kesin), rastgele model regresyon'], ['z', 'Faz 3', 4, 'Lojistik ve Poisson regresyonu, tetrakorik korelasyon, iki bağımsız oran']];
+  const S = { test: 't_bagimsiz', tur: 'apriori', giris: {}, dil: 'tr', sonuc: null, hata: null, protokol: [], ara: '' };
+  /* ---------- kalıcılık ---------- */
+  function yukle() { try { const j = JSON.parse(localStorage.getItem('acadexPower.durum') || 'null'); if (j && PW.testBul(j.test)) Object.assign(S, { test: j.test, tur: j.tur || 'apriori', giris: j.giris || {}, dil: j.dil === 'en' ? 'en' : 'tr', protokol: Array.isArray(j.protokol) ? j.protokol.slice(-200) : [] }); } catch (e) { /* yok */ }
+    if (!PW.turler(PW.testBul(S.test)).includes(S.tur)) S.tur = PW.turler(PW.testBul(S.test))[0]; }
+  let kT = null; const kaydet = () => { clearTimeout(kT); kT = setTimeout(() => { try { localStorage.setItem('acadexPower.durum', JSON.stringify({ test: S.test, tur: S.tur, giris: S.giris, dil: S.dil, protokol: S.protokol })); } catch (e) { /* dolu ya da kapalı */ } }, 300); };
+  /* testin girdileri: önce kayıtlı, yoksa varsayılan */
+  const ortak = { alfa: 0.05, hedef: 0.95, q: 1, N: 100, n1: 50, n2: 50 };
+  function girisAl() { const T = PW.testBul(S.test), g = S.giris[S.test] || (S.giris[S.test] = {}); for (const x of T.girdi) if (g[x.k] === undefined) g[x.k] = x.var; for (const [k, v] of Object.entries(ortak)) if (g[k] === undefined) g[k] = v; return g; }
+  /* ---------- hesap ---------- */
+  function hesapla(protokole) { const T = PW.testBul(S.test), g = girisAl(), p = {};
+    for (const x of T.girdi) if (!(S.tur === 'duyarlilik' && x.k === T.etki)) p[x.k] = x.secenek ? g[x.k] : +g[x.k];
+    if (S.tur !== 'olcut' && S.tur !== 'uzlasma') p.alfa = +g.alfa; if (['apriori', 'duyarlilik', 'olcut'].includes(S.tur)) p.hedef = +g.hedef; if (S.tur === 'uzlasma') p.q = +g.q;
+    if (S.tur !== 'apriori' && T.orn) { if (T.orn === 'iki') { p.n1 = +g.n1; p.n2 = +g.n2; } else p.N = +g.N; }
+    let r; try { r = PW.analiz(S.test, S.tur, p); } catch (e) { r = { hata: { tr: e.message, en: e.message } }; }
+    if (r.hata) { S.sonuc = null; S.hata = r.hata; } else { S.sonuc = r; S.hata = null; if (protokole) { S.protokol.push({ zaman: new Date().toISOString(), test: r.test, tur: r.tur, girdi: r.girdi, sonuc: ozetle(r) }); toast(S.dil === 'en' ? 'Added to the protocol.' : 'Protokole eklendi.'); } }
+    sonucCiz(); if (protokole) sagCiz(); kaydet(); }
+  const ozetle = (r) => ({ guc: r.guc, alfa: r.alfa, beta: r.beta, N: r.N, n1: r.n1, n2: r.n2, etki: r.etki, ncp: r.ncp, kritik: r.kritik, df: r.df, ek: r.ek || null });
+  let cT = null; const canli = () => { clearTimeout(cT); cT = setTimeout(() => hesapla(false), 180); };
+  /* ---------- sol: test listesi ---------- */
+  function solCiz() { const el = $('#sol'), q = S.ara.toLocaleLowerCase('tr'), gr = {};
+    for (const T of PW.TESTLER) { if (q && !(T.ad.tr + ' ' + T.ad.en).toLocaleLowerCase('tr').includes(q)) continue; (gr[T.aile] = gr[T.aile] || []).push(T); }
+    el.innerHTML = `<div class="sol-ust"><div class="sol-bas">Testler <span>${PW.TESTLER.length}</span></div><input class="ara" type="search" placeholder="Test ara… (t, korelasyon, Wilcoxon)" value="${esc(S.ara)}" aria-label="Test ara"></div><div class="tl">${Object.keys(PW.AILE).filter((a) => gr[a]).map((a) => `<div class="tl-a">${esc(PW.AILE[a].tr)}</div>${gr[a].map((T) => `<button class="tl-t${T.id === S.test ? ' on' : ''}" data-test="${T.id}" title="${esc(T.ad.en)}">${esc(T.ad.tr)}</button>`).join('')}`).join('') || '<div class="tl-bos">Eşleşen test yok.</div>'}
+      <div class="tl-a">Yakında</div>${YAKINDA.map(([a, f, n, acik]) => `<div class="tl-y"><b>${esc(PW.AILE[a].tr)} · ${n} test</b><span>${f}</span><small>${esc(acik)}</small></div>`).join('')}</div>`;
+    const ara = $('.ara', el); ara.oninput = () => { S.ara = ara.value; const pos = ara.selectionStart; solCiz(); const a2 = $('.ara', el); a2.focus(); a2.setSelectionRange(pos, pos); };
+    $$('[data-test]', el).forEach((b) => (b.onclick = () => testSec(b.dataset.test))); }
+  function testSec(id) { S.test = id; const T = PW.testBul(id); if (!PW.turler(T).includes(S.tur)) S.tur = PW.turler(T)[0]; document.body.classList.remove('sol-acik'); solCiz(); merkezCiz(); hesapla(false); }
+  /* ---------- orta ---------- */
+  const alan = (k, et, v, o = {}) => `<label class="fl"><span>${et}${o.ipucu ? ` <em title="${esc(o.ipucu)}">?</em>` : ''}</span><input class="inp mono" data-g="${k}" type="number" value="${esc(v)}" ${o.min !== undefined ? `min="${o.min}"` : ''} ${o.max !== undefined ? `max="${o.max}"` : ''} step="${o.adim || 'any'}" inputmode="decimal">${o.ek || ''}</label>`;
+  function formCiz() { const T = PW.testBul(S.test), g = girisAl(), parca = [];
+    for (const x of T.girdi) { if (S.tur === 'duyarlilik' && x.k === T.etki) continue; if (x.oran && S.tur !== 'apriori') continue;
+      if (x.secenek) { parca.push(`<label class="fl"><span>${esc(x.tr)}</span><select class="inp" data-g="${x.k}">${x.secenek.map(([v, ad]) => `<option value="${esc(v)}"${String(g[x.k]) === String(v) ? ' selected' : ''}>${esc(ad.tr)}</option>`).join('')}</select></label>`); continue; }
+      const ch = x.k === T.etki && COHEN[x.k] ? `<div class="cohen" role="group" aria-label="Cohen ölçütleri">${COHEN[x.k].map((c, i) => `<button type="button" data-cohen="${c}" title="Cohen (1988) ${['küçük', 'orta', 'büyük'][i]} etki">${['küçük', 'orta', 'büyük'][i]} ${String(c).replace(/^0\./, '.')}</button>`).join('')}</div>` : '';
+      parca.push(alan(x.k, esc(x.tr), g[x.k], { min: x.min, max: x.max, adim: x.adim, ek: ch })); }
+    if (S.tur !== 'olcut' && S.tur !== 'uzlasma') parca.push(alan('alfa', 'α hata olasılığı', g.alfa, { min: 0, max: 1, adim: 0.01 }));
+    if (['apriori', 'duyarlilik', 'olcut'].includes(S.tur)) parca.push(alan('hedef', 'Hedef güç (1 − β)', g.hedef, { min: 0, max: 1, adim: 0.01 }));
+    if (S.tur === 'uzlasma') parca.push(alan('q', 'β/α oranı', g.q, { min: 0, adim: 0.5, ipucu: 'Uzlaşma analizi: β hatasının α hatasına oranı (ör. 1 = iki hata eşit ağırlıkta, 4 = Cohen\'in .05/.20 oranı).' }));
+    if (S.tur !== 'apriori' && T.orn) { if (T.orn === 'iki') parca.push(alan('n1', 'Örneklem, 1. grup (n₁)', g.n1, { min: 2, adim: 1 }), alan('n2', 'Örneklem, 2. grup (n₂)', g.n2, { min: 2, adim: 1 })); else parca.push(alan('N', 'Toplam örneklem (N)', g.N, { min: 2, adim: 1 })); }
+    return parca.join(''); }
+  function merkezCiz() { const T = PW.testBul(S.test), el = $('#merkez');
+    el.innerHTML = `<div class="mz"><div class="mz-bas"><div><div class="mz-aile">${esc(PW.AILE[T.aile].tr)}${T.genel ? ' · genel' : ''}</div><h1>${esc(T.ad.tr)}</h1><div class="mz-en">${esc(T.ad.en)}</div></div></div>
+      <div class="turlar" role="tablist" aria-label="Analiz türü">${PW.turler(T).map((t) => `<button role="tab" aria-selected="${t === S.tur}" class="${t === S.tur ? 'on' : ''}" data-tur="${t}" title="${esc(PW.TUR[t].en)}">${esc(PW.TUR[t].tr.split(':')[0])}<small>${esc(PW.TUR[t].tr.split(': ')[1] || '')}</small></button>`).join('')}</div>
+      <div class="iki-sut"><section class="kart"><div class="kart-h">Girdi parametreleri</div><div class="kart-b form" id="form">${formCiz()}</div></section><section class="kart"><div class="kart-h">Çıktı parametreleri</div><div class="kart-b" id="cikti"></div></section></div>
+      <section class="kart"><div class="kart-h">H0 ve H1 altında dağılımlar</div><div class="kart-b grafik" id="gDag"></div></section>
+      <section class="kart"><div class="kart-h">Güç eğrisi</div><div class="kart-b grafik" id="gEgri"></div></section>
+      <section class="kart"><div class="kart-h">Rapor paragrafı <div class="dil-sec" role="group" aria-label="Çıktı dili"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" aria-pressed="${S.dil === 'tr'}">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" aria-pressed="${S.dil === 'en'}">English</button></div><button class="kop" data-kopyala title="Paragrafı ve kaynakçayı panoya kopyala">Kopyala</button></div><div class="kart-b" id="apa"></div></section>
+      <div class="dipnot">Hesaplar bu tarayıcıda yapılır; hiçbir değer sunucuya gönderilmez. ${esc(SURUM)} · motor ${esc(PW.SURUM)}</div></div>`;
+    $$('[data-tur]', el).forEach((b) => (b.onclick = () => { S.tur = b.dataset.tur; merkezCiz(); hesapla(false); }));
+    formBagla(); $$('[data-dil]', el).forEach((b) => (b.onclick = () => { S.dil = b.dataset.dil; $$('[data-dil]', el).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); sonucCiz(); kaydet(); }));
+    $('[data-kopyala]', el).onclick = () => { if (!S.sonuc) return; const m = [METIN.paragraf(S.sonuc, S.dil), ...METIN.uyarilar(S.sonuc, S.dil), '', S.dil === 'en' ? 'References' : 'Kaynakça', ...METIN.kaynaklar(S.sonuc)].join('\n'); kopyala(METIN.duz(m)); }; }
+  function formBagla() { const el = $('#form'); $$('[data-g]', el).forEach((x) => { const ev = x.tagName === 'SELECT' ? 'change' : 'input'; x.addEventListener(ev, () => { const g = girisAl(); g[x.dataset.g] = x.tagName === 'SELECT' ? (isNaN(+x.value) ? x.value : +x.value) : x.value === '' ? '' : +x.value; canli(); }); });
+    $$('[data-cohen]', el).forEach((b) => (b.onclick = () => { const T = PW.testBul(S.test), inp = $(`[data-g="${T.etki}"]`, el), g = girisAl(), isaret = +g[T.etki] < 0 ? -1 : 1; inp.value = isaret * +b.dataset.cohen; g[T.etki] = +inp.value; canli(); })); }
+  function sonucCiz() { const c = $('#cikti'); if (!c) return; const r = S.sonuc;
+    if (!r) { c.innerHTML = `<div class="hata">${esc(S.hata ? S.hata.tr : '')}</div>`; $('#gDag').innerHTML = ''; $('#gEgri').innerHTML = ''; $('#apa').innerHTML = ''; return; }
+    const P = METIN.protokol(r, 'tr'), vurgu = (et) => /örneklem|güç|Etki|α hata/.test(et);
+    const ana = S.tur === 'apriori' ? `<div class="buyuk"><span>Gerekli toplam örneklem</span><b>N = ${r.N}</b>${r.n1 !== undefined ? `<small>n₁ = ${r.n1} · n₂ = ${r.n2}</small>` : ''}</div>` : S.tur === 'posthoc' ? `<div class="buyuk"><span>Güç (1 − β)</span><b>${r.guc.toFixed(4)}</b></div>` : S.tur === 'duyarlilik' ? `<div class="buyuk"><span>Saptanabilir etki büyüklüğü</span><b>${esc(METIN.etkiAd(PW.testBul(r.test)))} = ${METIN.etkiYaz(PW.testBul(r.test), r.etki)}</b></div>` : `<div class="buyuk"><span>${S.tur === 'olcut' ? 'Gerekli α' : 'α ve güç'}</span><b>α = ${METIN.alfaYaz(r.alfa)}</b>${S.tur === 'uzlasma' ? `<small>güç ${r.guc.toFixed(4)} · β ${METIN.alfaYaz(r.beta)}</small>` : ''}</div>`;
+    c.innerHTML = ana + `<table class="pt">${P.cikti.map(([a, b]) => `<tr class="${vurgu(a) ? 'v' : ''}"><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`;
+    try { $('#gDag').innerHTML = r.dag ? GRAF.dagilimSvg(r.dag, 'tr') : ''; } catch (e) { $('#gDag').innerHTML = ''; }
+    try { $('#gEgri').innerHTML = GRAF.egriSvg(r, 'tr'); } catch (e) { $('#gEgri').innerHTML = ''; }
+    $('#apa').innerHTML = `<div class="apa" lang="${S.dil}"><span class="lbl">${S.dil === 'en' ? 'APA 7 · report draft' : 'APA 7 · rapor taslağı'}</span>${yaz(METIN.paragraf(r, S.dil))}</div>${METIN.uyarilar(r, S.dil).map((u) => `<div class="note">${yaz(u)}</div>`).join('')}<details class="kay"><summary>${S.dil === 'en' ? 'References' : 'Kaynakça'}</summary>${METIN.kaynaklar(r).map((k) => `<div>${esc(k)}</div>`).join('')}</details>`; }
+  /* ---------- sağ: protokol ---------- */
+  function protokolMetin(x, dil = 'tr') { const T = PW.testBul(x.test); const r = Object.assign({ test: x.test, tur: x.tur, girdi: x.girdi }, x.sonuc); const P = METIN.protokol(r, dil), L = METIN.L[dil];
+    return [`[${new Date(x.zaman).toLocaleString(dil === 'en' ? 'en-GB' : 'tr-TR')}] ${PW.AILE[T.aile][dil]} – ${T.ad[dil]}`, `${L.tur}: ${PW.TUR[x.tur][dil]}`, `${L.girdi}:`, ...P.girdi.map(([a, b]) => `  ${a}  =  ${b}`), `${L.cikti}:`, ...P.cikti.map(([a, b]) => `  ${a}  =  ${b}`)].join('\n'); }
+  function sagCiz() { const el = $('#sag');
+    el.innerHTML = `<div class="sag-bas"><b>Protokol</b><span>${S.protokol.length}</span><div class="sag-acts"><button data-pk="kop" title="Bütün protokolü panoya kopyala">Kopyala</button><button data-pk="indir" title="Metin dosyası olarak indir">İndir</button><button data-pk="sil" title="Protokolü temizle">Temizle</button></div></div>
+      <div class="pk-l">${S.protokol.length ? [...S.protokol].reverse().map((x, i) => `<div class="pk"><pre>${esc(protokolMetin(x))}</pre><button data-pk-sil="${S.protokol.length - 1 - i}" aria-label="Bu kaydı sil" title="Bu kaydı sil">✕</button></div>`).join('') : '<div class="pk-bos">▶ Hesapla ya da Ctrl+Enter her analizi buraya ekler (G*Power protokolü gibi). Girdi değiştikçe sonuç kendiliğinden yenilenir ama protokole yalnız siz eklersiniz.</div>'}</div>`;
+    $$('[data-pk]', el).forEach((b) => (b.onclick = () => { const t = S.protokol.map((x) => protokolMetin(x)).join('\n\n'); if (b.dataset.pk === 'kop') { if (t) kopyala(t); } else if (b.dataset.pk === 'indir') { if (t) indir('acadex-power-protokol.txt', t + '\n', 'text/plain;charset=utf-8'); } else if (S.protokol.length && confirm('Protokoldeki ' + S.protokol.length + ' kayıt silinsin mi?')) { S.protokol = []; sagCiz(); kaydet(); } }));
+    $$('[data-pk-sil]', el).forEach((b) => (b.onclick = () => { S.protokol.splice(+b.dataset.pkSil, 1); sagCiz(); kaydet(); })); }
+  /* ---------- yardımcılar ---------- */
+  function toast(m, ms = 2600) { $$('.toast').forEach((x) => x.remove()); const t = h(`<div class="toast" role="status">${esc(m)}</div>`); document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
+  function kopyala(t) { const ok = () => toast(S.dil === 'en' ? 'Copied.' : 'Panoya kopyalandı.'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => yedek()); else yedek(); function yedek() { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('Kopyalanamadı.'); } a.remove(); } }
+  function indir(ad, icerik, tur) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([icerik], { type: tur })); a.download = ad; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function dialog(baslik, govde) { const s = h(`<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(baslik)}"><div class="dr-h"><b>${esc(baslik)}</b><button class="icon-btn" data-x aria-label="Kapat">✕</button></div><div class="dr-b">${govde}</div></div></div>`); document.body.appendChild(s); const kapa = () => s.remove(); $$('[data-x]', s).forEach((b) => (b.onclick = kapa)); s.addEventListener('mousedown', (e) => { if (e.target === s) kapa(); }); s.addEventListener('keydown', (e) => { if (e.key === 'Escape') kapa(); }); const x = $('[data-x]', s); if (x) x.focus(); return s; }
+  /* G*Power'ın yayımlanmış örnekleriyle canlı karşılaştırma (tarayıcıda yeniden hesaplanır) */
+  const DOGRU = [
+    ['t_bagimsiz', 'apriori', { d: 0.5, alfa: 0.05, hedef: 0.95, kuyruk: 2, oran: 1 }, 'N', 210, 'G*Power kılavuzu: iki bağımsız ortalama, d = 0.5'],
+    ['t_nb', 'apriori', { r: 0.25, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 164, 'Kılavuz bölüm 16: nokta çift serili'],
+    ['t_egim1', 'posthoc', { b: -0.0667, b0: 0, sx: 7.5, sy: 4, N: 100, alfa: 0.05, kuyruk: 2 }, 'guc', 0.238969, 'Kılavuz bölüm 12: eğim (Dupont ve Plummer)'],
+    ['t_egim2', 'apriori', { fark: 0.01592, s: 0.5578413, sx1: 9.02914, sx2: 11.86779, oran: 1.571428, alfa: 0.05, hedef: 0.8, kuyruk: 2 }, 'N', 419, 'Kılavuz bölüm 17: iki eğim farkı (163 + 256)'],
+    ['t_egim2', 'posthoc', { fark: 0.57, s: 0.8, sx1: 1, sx2: 1, n1: 30, n2: 30, alfa: 0.05, kuyruk: 1 }, 'guc', 0.860165, 'Faul ve ark. (2009)'],
+    ['t_regk', 'posthoc', { f2: 0.15, p: 3, N: 60, alfa: 0.05, kuyruk: 2 }, 'guc', 0.838477, 'Faul ve ark. (2009): tek katsayı'],
+    ['t_egim1', 'apriori', { b: 0.2, b0: 0.4, sx: 1, sy: 1, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 262, 'Faul ve ark. (2009): eğim sabitten farkı'],
+    ['z_rbag', 'apriori', { rac: 0.27, rab: 0.17, rbc: 0.17, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 1663, 'Faul ve ark. (2009): bağımlı korelasyonlar'],
+    ['z_rbag', 'apriori', { rac: 0.27, rab: 0.17, rbc: 0.8, alfa: 0.05, hedef: 0.95, kuyruk: 1 }, 'N', 408, 'Faul ve ark. (2009): ρ_bc = .80']];
+  function dogrulama() { const sat = DOGRU.map(([id, tur, p, k, bek, ad]) => { const r = PW.analiz(id, tur, p), v = r[k], ok = k === 'N' ? v === bek : Math.abs(v - bek) < 5e-7; return `<tr><td class="l">${esc(ad)}</td><td>${k === 'N' ? bek : bek.toFixed(6)}</td><td>${k === 'N' ? v : v.toFixed(6)}</td><td class="${ok ? 'ok' : 'kotu'}">${ok ? '✓' : '✗'}</td></tr>`; }).join('');
+    dialog('Doğrulama: G*Power yayımlanmış örnekleri', `<p class="yard">Aşağıdaki değerler G*Power 3.1 kılavuzunda ve Faul ve ark. (2009) makalesinde yayımlanmış sonuçlardır; Acadex Power sütunu şu an bu tarayıcıda yeniden hesaplanmıştır. Ayrıca bütün testler scipy ile bağımsız bir referansa karşı 1e-9 düzeyinde sınanır (tests/analiz-power.js).</p><table class="pt dg"><tr><th class="l">Örnek</th><th>Yayımlanan</th><th>Acadex Power</th><th></th></tr>${sat}</table>`); }
+  function kisayol() { dialog('Kısayollar', `<table class="pt"><tr><th>Ctrl + Enter</th><td>Hesapla ve protokole ekle</td></tr><tr><th>Ctrl + K</th><td>Test ara</td></tr><tr><th>Esc</th><td>Pencereyi kapat</td></tr></table><p class="yard">Girdi değiştikçe sonuç kendiliğinden yenilenir. Cohen (1988) düğmeleri etki büyüklüğünü küçük/orta/büyük değere ayarlar.</p>`); }
+  /* ---------- menü ---------- */
+  const MENU = () => [
+    ['Dosya', [['Varsayılan değerlere dön', () => { delete S.giris[S.test]; merkezCiz(); hesapla(false); }], ['Protokolü kopyala', () => $('[data-pk="kop"]').click()], ['Protokolü indir (.txt)', () => $('[data-pk="indir"]').click()], '-', ['Acadex Analiz ana sayfası', () => { location.href = '../'; }]]],
+    ['Görünüm', [[`Rapor dili: ${S.dil === 'tr' ? 'Türkçe ✓' : 'Türkçe'}`, () => { S.dil = 'tr'; merkezCiz(); sonucCiz(); kaydet(); }], [`Rapor dili: ${S.dil === 'en' ? 'English ✓' : 'English'}`, () => { S.dil = 'en'; merkezCiz(); sonucCiz(); kaydet(); }], '-', ['Açık / karanlık tema', tema]]],
+    ['Yardım', [['Doğrulama (G*Power örnekleri)', dogrulama], ['Kısayollar', kisayol]]]];
+  function menuCiz() { const mb = $('#menubar'); mb.innerHTML = MENU().map(([ad], i) => `<button class="mbtn" data-m="${i}" aria-haspopup="true">${esc(ad)}</button>`).join('');
+    $$('.mbtn', mb).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const acik = b.classList.contains('open'); menuKapa(); if (acik) return; b.classList.add('open'); const [, ogeler] = MENU()[+b.dataset.m], r = b.getBoundingClientRect(), m = h(`<div class="menu" role="menu" style="left:${r.left}px">${ogeler.map((o, j) => (o === '-' ? '<div class="sep"></div>' : `<button class="mi" role="menuitem" data-i="${j}">${esc(o[0])}</button>`)).join('')}</div>`); document.body.appendChild(m); $$('.mi', m).forEach((x) => (x.onclick = () => { menuKapa(); ogeler[+x.dataset.i][1](); })); })); }
+  const menuKapa = () => { $$('.menu').forEach((m) => m.remove()); $$('.mbtn.open').forEach((b) => b.classList.remove('open')); };
+  function tema() { const k = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = k; try { localStorage.setItem('acadexPower.tema', k); } catch (e) { /* yok */ } if (S.sonuc) sonucCiz(); }
+  function baslat() { try { const t = localStorage.getItem('acadexPower.tema'); if (t) document.documentElement.dataset.theme = t; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) { /* yok */ }
+    yukle(); menuCiz(); solCiz(); merkezCiz(); sagCiz(); hesapla(false);
+    $('#hesapla').onclick = () => hesapla(true); $('#temaBtn').onclick = tema;
+    $('#hamSol').onclick = () => document.body.classList.toggle('sol-acik'); $('#hamSag').onclick = () => document.body.classList.toggle('sag-acik');
+    document.addEventListener('click', menuKapa);
+    document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); hesapla(true); } if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); const a = $('.ara'); if (a) a.focus(); } if (e.key === 'Escape') menuKapa(); }); }
+  if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslat); else baslat(); }
+  return { S, hesapla, testSec, DOGRU };
+})();
+</script>
+</body>
+</html>
