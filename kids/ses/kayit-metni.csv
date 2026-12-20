@@ -35,6 +35,7 @@ tr/turkcesine-bak-i-ngilizcesini-sec-2f45df.mp3;tr;"Türkçesine bak, İngilizce
 tr/cumleye-uyan-kelimeyi-sec-6b7d0e.mp3;tr;"Cümleye uyan kelimeyi seç.";yönerge
 tr/acadia-soruyor-dogru-cevabi-sec-55145e.mp3;tr;"Acadia soruyor. Doğru cevabı seç.";yönerge
 tr/aferin-duragi-bitirdin-d58ca3.mp3;tr;"Aferin! Durağı bitirdin!";yönerge
+tr/soyledigimi-bul-769522.mp3;tr;"Söylediğimi bul!";yönerge
 en/let-s-learn-our-class-words-543539.mp3;en;"Let's learn our class words!";övgü / oyun
 en/great-job-our-class-words-done-7e801c.mp3;en;"Great job! Our class words, done!";övgü / oyun
 en/find-the-pairs-c6d0ea.mp3;en;"Find the pairs!";övgü / oyun
@@ -381,6 +382,18 @@ en/and-f4586b.mp3;en;"and";colours · şarkı kelimesi
 en/look-1fc5c4.mp3;en;"look";colours · şarkı kelimesi
 en/at-7ccfec.mp3;en;"at";colours · şarkı kelimesi
 en/me-c476a1.mp3;en;"me";colours · şarkı kelimesi
+en/pink-pink-like-a-flower-33dc9d.mp3;en;"Pink, pink, like a flower!";colours · şarkı
+en/like-912011.mp3;en;"like";colours · şarkı kelimesi
+en/a-404813.mp3;en;"a";colours · şarkı kelimesi
+en/flower-871176.mp3;en;"flower";colours · şarkı kelimesi
+en/brown-brown-like-the-earth-0b6022.mp3;en;"Brown, brown, like the earth!";colours · şarkı
+en/earth-c2a268.mp3;en;"earth";colours · şarkı kelimesi
+en/black-black-like-the-night-9123e5.mp3;en;"Black, black, like the night!";colours · şarkı
+en/night-279395.mp3;en;"night";colours · şarkı kelimesi
+en/white-white-like-the-snow-9a4b9b.mp3;en;"White, white, like the snow!";colours · şarkı
+en/snow-5e68ad.mp3;en;"snow";colours · şarkı kelimesi
+en/grey-grey-like-a-cloud-8638a5.mp3;en;"Grey, grey, like a cloud!";colours · şarkı
+en/cloud-ecb953.mp3;en;"cloud";colours · şarkı kelimesi
 en/colours-colours-one-two-three-04e5eb.mp3;en;"Colours, colours, one, two, three!";colours · şarkı
 en/colours-b9d042.mp3;en;"colours";colours · şarkı kelimesi
 en/one-25e4b0.mp3;en;"one";colours · şarkı kelimesi
@@ -913,7 +926,6 @@ en/count-4750f9.mp3;en;"count";numbers · şarkı kelimesi
 en/with-8eccd6.mp3;en;"with";numbers · şarkı kelimesi
 en/four-and-five-give-me-a-high-five-9ec2c2.mp3;en;"Four and five, give me a high five!";numbers · şarkı
 en/give-f79d5c.mp3;en;"give";numbers · şarkı kelimesi
-en/a-404813.mp3;en;"a";numbers · şarkı kelimesi
 en/high-0ed190.mp3;en;"high";numbers · şarkı kelimesi
 en/six-and-seven-reach-the-sky-9bcc85.mp3;en;"Six and seven, reach the sky!";numbers · şarkı
 en/reach-a843cb.mp3;en;"reach";numbers · şarkı kelimesi
@@ -921,9 +933,19 @@ en/sky-7f73bf.mp3;en;"sky";numbers · şarkı kelimesi
 en/eight-nine-ten-let-s-count-again-7befcc.mp3;en;"Eight, nine, ten, let's count again!";numbers · şarkı
 en/let-s-65035a.mp3;en;"let's";numbers · şarkı kelimesi
 en/again-2c7f11.mp3;en;"again";numbers · şarkı kelimesi
+en/eleven-and-twelve-almost-there-625bfa.mp3;en;"Eleven and twelve, almost there!";numbers · şarkı
+en/almost-2627fd.mp3;en;"almost";numbers · şarkı kelimesi
+en/there-b37e8f.mp3;en;"there";numbers · şarkı kelimesi
+en/thirteen-to-sixteen-count-some-more-b7bbbc.mp3;en;"Thirteen to sixteen, count some more!";numbers · şarkı
+en/to-7c508f.mp3;en;"to";numbers · şarkı kelimesi
+en/some-369f91.mp3;en;"some";numbers · şarkı kelimesi
+en/more-3c2acd.mp3;en;"more";numbers · şarkı kelimesi
+en/seventeen-to-twenty-we-re-all-done-3a3a4d.mp3;en;"Seventeen to twenty, we're all done!";numbers · şarkı
+en/we-re-3eaeda.mp3;en;"we're";numbers · şarkı kelimesi
+en/all-aa4e23.mp3;en;"all";numbers · şarkı kelimesi
+en/done-206f20.mp3;en;"done";numbers · şarkı kelimesi
 en/numbers-numbers-one-to-ten-86b507.mp3;en;"Numbers, numbers, one to ten!";numbers · şarkı
 en/numbers-488a6c.mp3;en;"numbers";numbers · şarkı kelimesi
-en/to-7c508f.mp3;en;"to";numbers · şarkı kelimesi
 en/how-many-3802d7.mp3;en;"How many?";numbers · veli köşesi
 en/one-two-three-f7ca61.mp3;en;"One, two, three!";numbers · veli köşesi
 en/i-am-five-51f268.mp3;en;"I am five.";numbers · veli köşesi
@@ -1466,11 +1488,9 @@ en/find-the-neighbour-3d6160.mp3;en;"Find the neighbour!";family · balon
 en/point-to-the-neighbour-fcaf65.mp3;en;"Point to the neighbour!";family · akıllı tahta
 en/mum-and-me-we-like-to-play-4deeb3.mp3;en;"Mum and me, we like to play!";family · şarkı
 en/we-1643fb.mp3;en;"we";family · şarkı kelimesi
-en/like-912011.mp3;en;"like";family · şarkı kelimesi
 en/play-9b4c6f.mp3;en;"play";family · şarkı kelimesi
 en/dad-and-me-we-laugh-all-day-fd3437.mp3;en;"Dad and me, we laugh all day!";family · şarkı
 en/laugh-b47987.mp3;en;"laugh";family · şarkı kelimesi
-en/all-aa4e23.mp3;en;"all";family · şarkı kelimesi
 en/day-bea05a.mp3;en;"day";family · şarkı kelimesi
 en/baby-is-small-hello-hello-19d927.mp3;en;"Baby is small, hello, hello!";family · şarkı
 en/small-d7061a.mp3;en;"small";family · şarkı kelimesi
@@ -1968,9 +1988,25 @@ en/party-eeb48b.mp3;en;"party";food · şarkı kelimesi
 en/carrots-are-orange-good-for-me-b9a1e2.mp3;en;"Carrots are orange, good for me!";food · şarkı
 en/carrots-6726ee.mp3;en;"carrots";food · şarkı kelimesi
 en/good-74ae5a.mp3;en;"good";food · şarkı kelimesi
+en/strawberries-are-red-and-sweet-09d9c9.mp3;en;"Strawberries are red and sweet!";food · şarkı
+en/strawberries-694a56.mp3;en;"strawberries";food · şarkı kelimesi
+en/sweet-66f999.mp3;en;"sweet";food · şarkı kelimesi
+en/pizza-pizza-hot-and-round-4090cb.mp3;en;"Pizza, pizza, hot and round!";food · şarkı
+en/hot-425213.mp3;en;"hot";food · şarkı kelimesi
+en/round-b5ab52.mp3;en;"round";food · şarkı kelimesi
+en/cookies-cookies-one-more-please-c7d3d3.mp3;en;"Cookies, cookies, one more please!";food · şarkı
+en/cookies-4f10f1.mp3;en;"cookies";food · şarkı kelimesi
+en/please-50c802.mp3;en;"please";food · şarkı kelimesi
+en/chicken-chicken-yummy-for-me-58f6ce.mp3;en;"Chicken, chicken, yummy for me!";food · şarkı
+en/yummy-c293a6.mp3;en;"yummy";food · şarkı kelimesi
+en/pasta-pasta-round-and-round-8db90c.mp3;en;"Pasta, pasta, round and round!";food · şarkı
+en/honey-honey-sweet-and-gold-9bc5b8.mp3;en;"Honey, honey, sweet and gold!";food · şarkı
+en/gold-e87b36.mp3;en;"gold";food · şarkı kelimesi
+en/chocolate-chocolate-what-a-treat-8cfbf2.mp3;en;"Chocolate, chocolate, what a treat!";food · şarkı
+en/what-a71812.mp3;en;"what";food · şarkı kelimesi
+en/treat-00fbf5.mp3;en;"treat";food · şarkı kelimesi
 en/i-like-food-food-yummy-food-d9688e.mp3;en;"I like food, food, yummy food!";food · şarkı
 en/food-5083ac.mp3;en;"food";food · şarkı kelimesi
-en/yummy-c293a6.mp3;en;"yummy";food · şarkı kelimesi
 en/i-like-apples-93e484.mp3;en;"I like apples.";food · veli köşesi
 en/i-m-hungry-426b8c.mp3;en;"I'm hungry!";food · veli köşesi
 en/yummy-3e2c64.mp3;en;"Yummy!";food · veli köşesi
@@ -2603,7 +2639,6 @@ en/put-on-your-coat-it-s-cold-today-ad3f26.mp3;en;"Put on your coat, it's cold t
 en/cold-d8713b.mp3;en;"cold";clothes · şarkı kelimesi
 en/shoes-and-socks-let-s-go-and-play-94f88b.mp3;en;"Shoes and socks, let's go and play!";clothes · şarkı
 en/scarf-and-gloves-the-snow-is-here-f34223.mp3;en;"Scarf and gloves, the snow is here!";clothes · şarkı
-en/snow-5e68ad.mp3;en;"snow";clothes · şarkı kelimesi
 en/here-0b8379.mp3;en;"here";clothes · şarkı kelimesi
 en/boots-in-the-rain-splash-splash-splash-d79948.mp3;en;"Boots in the rain, splash, splash, splash!";clothes · şarkı
 en/rain-100bee.mp3;en;"rain";clothes · şarkı kelimesi
@@ -2898,7 +2933,6 @@ en/say-curtains-21a346.mp3;en;"Say: curtains";home · söyle
 en/pop-the-curtains-64f00b.mp3;en;"Pop the curtains!";home · balon
 en/point-to-the-curtains-110d10.mp3;en;"Point to the curtains!";home · akıllı tahta
 en/this-is-my-bed-good-night-sleep-tight-0fd4bc.mp3;en;"This is my bed, good night, sleep tight!";home · şarkı
-en/night-279395.mp3;en;"night";home · şarkı kelimesi
 en/sleep-e7d39b.mp3;en;"sleep";home · şarkı kelimesi
 en/sit-on-the-sofa-one-two-three-25ccf2.mp3;en;"Sit on the sofa, one, two, three!";home · şarkı
 en/sit-ed0388.mp3;en;"sit";home · şarkı kelimesi
@@ -3362,7 +3396,6 @@ en/it-s-snowy-c22fc1.mp3;en;"It's snowy!";weather · izle
 en/say-snowy-86d189.mp3;en;"Say: snowy";weather · söyle
 en/pop-the-snowy-balloon-d8c2ce.mp3;en;"Pop the snowy balloon!";weather · balon
 en/point-to-snowy-c8df68.mp3;en;"Point to snowy!";weather · akıllı tahta
-en/hot-425213.mp3;en;"hot";weather · kelime
 en/hot-ab5bef.mp3;en;"hot.";weather · izle
 en/hot-51e40c.mp3;en;"hot!";weather · balon doğru
 en/it-s-hot-b0c773.mp3;en;"It's hot!";weather · izle
@@ -3402,7 +3435,6 @@ en/look-at-the-sun-4a7aec.mp3;en;"Look at the sun!";weather · izle
 en/say-sun-c62bfd.mp3;en;"Say: sun";weather · söyle
 en/pop-the-sun-balloon-37447d.mp3;en;"Pop the sun balloon!";weather · balon
 en/point-to-sun-61c1b4.mp3;en;"Point to sun!";weather · akıllı tahta
-en/cloud-ecb953.mp3;en;"cloud";weather · kelime
 en/cloud-f857ec.mp3;en;"cloud.";weather · izle
 en/cloud-4cb537.mp3;en;"cloud!";weather · balon doğru
 en/look-a-cloud-7d794f.mp3;en;"Look, a cloud!";weather · izle
@@ -3958,8 +3990,6 @@ en/say-quince-1b2e85.mp3;en;"Say: quince";fruits · söyle
 en/pop-the-quince-422313.mp3;en;"Pop the quince!";fruits · balon
 en/point-to-the-quince-48011f.mp3;en;"Point to the quince!";fruits · akıllı tahta
 en/orange-orange-round-and-sweet-cd0de0.mp3;en;"Orange, orange, round and sweet!";fruits · şarkı
-en/round-b5ab52.mp3;en;"round";fruits · şarkı kelimesi
-en/sweet-66f999.mp3;en;"sweet";fruits · şarkı kelimesi
 en/purple-grapes-one-two-three-1d9f9b.mp3;en;"Purple grapes, one, two, three!";fruits · şarkı
 en/yellow-lemon-sour-sour-sour-4a4adf.mp3;en;"Yellow lemon, sour, sour, sour!";fruits · şarkı
 en/sour-a73ab5.mp3;en;"sour";fruits · şarkı kelimesi
@@ -4833,7 +4863,6 @@ en/the-firefighter-is-brave-and-strong-6959df.mp3;en;"The firefighter is brave a
 en/the-farmer-drives-a-big-tractor-e15702.mp3;en;"The farmer drives a big tractor!";jobs · şarkı
 en/drives-5203f0.mp3;en;"drives";jobs · şarkı kelimesi
 en/what-do-you-want-to-be-you-can-be-anythi-c6ae37.mp3;en;"What do you want to be? You can be anything!";jobs · şarkı
-en/what-a71812.mp3;en;"what";jobs · şarkı kelimesi
 en/want-ce70d2.mp3;en;"want";jobs · şarkı kelimesi
 en/be-fa7906.mp3;en;"be";jobs · şarkı kelimesi
 en/anything-728830.mp3;en;"anything";jobs · şarkı kelimesi
@@ -5116,7 +5145,6 @@ en/it-s-winter-7ca7cc.mp3;en;"It's winter!";seasons · izle
 en/say-winter-abc917.mp3;en;"Say: winter";seasons · söyle
 en/pop-the-winter-f29fb5.mp3;en;"Pop the winter!";seasons · balon
 en/point-to-winter-17dcd6.mp3;en;"Point to winter!";seasons · akıllı tahta
-en/flower-871176.mp3;en;"flower";seasons · kelime
 en/flower-c8e7b4.mp3;en;"flower.";seasons · izle
 en/flower-6ec0de.mp3;en;"flower!";seasons · balon doğru
 en/flowers-grow-in-spring-f23f92.mp3;en;"Flowers grow in spring!";seasons · izle
@@ -5294,8 +5322,6 @@ en/thursday-b7a040.mp3;en;"thursday";days · şarkı kelimesi
 en/learn-134d5d.mp3;en;"learn";days · şarkı kelimesi
 en/friday-friday-almost-there-052c6a.mp3;en;"Friday, Friday, almost there!";days · şarkı
 en/friday-924f27.mp3;en;"friday";days · şarkı kelimesi
-en/almost-2627fd.mp3;en;"almost";days · şarkı kelimesi
-en/there-b37e8f.mp3;en;"there";days · şarkı kelimesi
 en/saturday-sunday-fun-all-day-2ba10b.mp3;en;"Saturday, Sunday, fun all day!";days · şarkı
 en/saturday-b25477.mp3;en;"saturday";days · şarkı kelimesi
 en/sunday-4a273c.mp3;en;"sunday";days · şarkı kelimesi
@@ -5651,6 +5677,42 @@ en/colour-the-hat-black-3f930a.mp3;en;"Colour the hat black.";colours · boyama
 en/black-hat-5dcdd8.mp3;en;"black hat!";colours · boyama doğru
 en/colour-the-flower-pink-d64419.mp3;en;"Colour the flower pink.";colours · boyama
 en/pink-flower-b755ca.mp3;en;"pink flower!";colours · boyama doğru
+en/colour-the-boat-red-908f25.mp3;en;"Colour the boat red.";colours · boyama
+en/red-boat-7155af.mp3;en;"red boat!";colours · boyama doğru
+en/colour-the-fish-orange-1269ea.mp3;en;"Colour the fish orange.";colours · boyama
+en/orange-fish-699b7b.mp3;en;"orange fish!";colours · boyama doğru
+en/colour-the-starfish-yellow-b7378a.mp3;en;"Colour the starfish yellow.";colours · boyama
+en/yellow-starfish-ad1ae4.mp3;en;"yellow starfish!";colours · boyama doğru
+en/colour-the-seaweed-green-89c3f1.mp3;en;"Colour the seaweed green.";colours · boyama
+en/green-seaweed-e49cb7.mp3;en;"green seaweed!";colours · boyama doğru
+en/colour-the-octopus-purple-54d8d6.mp3;en;"Colour the octopus purple.";colours · boyama
+en/purple-octopus-936f92.mp3;en;"purple octopus!";colours · boyama doğru
+en/colour-the-car-blue-1091bb.mp3;en;"Colour the car blue.";colours · boyama
+en/blue-car-0a3c5b.mp3;en;"blue car!";colours · boyama doğru
+en/colour-the-kite-red-4c25cc.mp3;en;"Colour the kite red.";colours · boyama
+en/red-kite-c754a4.mp3;en;"red kite!";colours · boyama doğru
+en/colour-the-butterfly-purple-0dfa66.mp3;en;"Colour the butterfly purple.";colours · boyama
+en/purple-butterfly-c4642b.mp3;en;"purple butterfly!";colours · boyama doğru
+en/colour-the-carrot-orange-adf018.mp3;en;"Colour the carrot orange.";colours · boyama
+en/orange-carrot-c0f47d.mp3;en;"orange carrot!";colours · boyama doğru
+en/colour-the-frog-green-a3b9cc.mp3;en;"Colour the frog green.";colours · boyama
+en/green-frog-2ec035.mp3;en;"green frog!";colours · boyama doğru
+en/colour-the-pig-pink-2a9859.mp3;en;"Colour the pig pink.";colours · boyama
+en/pink-pig-591cac.mp3;en;"pink pig!";colours · boyama doğru
+en/colour-the-bear-brown-e4613f.mp3;en;"Colour the bear brown.";colours · boyama
+en/brown-bear-838127.mp3;en;"brown bear!";colours · boyama doğru
+en/colour-the-cat-black-9de203.mp3;en;"Colour the cat black.";colours · boyama
+en/black-cat-079064.mp3;en;"black cat!";colours · boyama doğru
+en/colour-the-mouse-grey-e44133.mp3;en;"Colour the mouse grey.";colours · boyama
+en/grey-mouse-3561af.mp3;en;"grey mouse!";colours · boyama doğru
+en/colour-the-cake-pink-84a52a.mp3;en;"Colour the cake pink.";colours · boyama
+en/pink-cake-d0e1fc.mp3;en;"pink cake!";colours · boyama doğru
+en/colour-the-box-brown-15da76.mp3;en;"Colour the box brown.";colours · boyama
+en/brown-box-a9107e.mp3;en;"brown box!";colours · boyama doğru
+en/colour-the-umbrella-black-03e498.mp3;en;"Colour the umbrella black.";colours · boyama
+en/black-umbrella-54ac4a.mp3;en;"black umbrella!";colours · boyama doğru
+en/colour-the-rock-grey-c85f7d.mp3;en;"Colour the rock grey.";colours · boyama
+en/grey-rock-efcbee.mp3;en;"grey rock!";colours · boyama doğru
 en/how-many-apples-267a94.mp3;en;"How many apples?";numbers · say
 en/how-many-stars-c9ac53.mp3;en;"How many stars?";numbers · say
 en/how-many-balls-6816c7.mp3;en;"How many balls?";numbers · say
@@ -5804,6 +5866,7 @@ en/great-you-matched-every-shadow-6e822f.mp3;en;"Great! You matched every shadow
 en/what-letter-is-missing-bbe63a.mp3;en;"What letter is missing?";park / anlatım
 en/choo-choo-well-done-3e1326.mp3;en;"Choo, choo! Well done!";park / anlatım
 en/repeat-after-me-b435c1.mp3;en;"Repeat after me!";park / anlatım
+en/who-is-it-2cb941.mp3;en;"Who is it?";izle · gölge (Gümüş)
 en/pick-a-picture-d0bd74.mp3;en;"Pick a picture!";sahne kur
 en/big-53b83c.mp3;en;"Big!";sahne kur
 en/small-843b21.mp3;en;"Small!";sahne kur
@@ -7318,7 +7381,6 @@ en/the-hungry-bear-526c95.mp3;en;"The Hungry Bear";kitap · ayi
 en/bear-is-very-hungry-7f56bc.mp3;en;"Bear is very hungry.";kitap · ayi
 en/very-d18bc3.mp3;en;"very";kitap kelimesi
 en/yum-yum-i-want-more-3e63d7.mp3;en;"Yum, yum! I want more!";kitap · ayi
-en/more-3c2acd.mp3;en;"more";kitap kelimesi
 en/he-eats-one-apple-a8fb63.mp3;en;"He eats one apple.";kitap · ayi
 en/he-571614.mp3;en;"he";kitap kelimesi
 en/he-eats-bread-and-cheese-7eeb7e.mp3;en;"He eats bread and cheese.";kitap · ayi
@@ -7534,7 +7596,6 @@ en/kitten-5d8fe2.mp3;en;"kitten";kitap kelimesi
 en/tree-66d66f.mp3;en;"tree";kitap kelimesi
 en/meow-help-i-can-t-come-down-a51cdc.mp3;en;"Meow! Help! I can't come down!";kitap · buyuyunce
 en/the-chef-comes-here-kitten-some-fish-066905.mp3;en;"The chef comes. Here, kitten! Some fish!";kitap · buyuyunce
-en/some-369f91.mp3;en;"some";kitap kelimesi
 en/but-the-kitten-is-too-scared-to-move-d29e66.mp3;en;"But the kitten is too scared to move.";kitap · buyuyunce
 en/the-doctor-comes-don-t-worry-kitten-b1666c.mp3;en;"The doctor comes. Don't worry, kitten!";kitap · buyuyunce
 en/don-t-2ca531.mp3;en;"don't";kitap kelimesi
