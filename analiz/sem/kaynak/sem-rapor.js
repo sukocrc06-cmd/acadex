@@ -8,7 +8,9 @@
    ========================================================================== */
 const RAPOR = (() => {
   'use strict';
-  let RDIL = 'tr';   /* Faz 7: docx() çağrısının dili (Tablo/Table, Şekil/Figure, Not./Note., w:lang) */
+  let RDIL = 'tr', RVRG = false, RBOL = '';   /* 20.12.2026 Türkçe tez biçimi: meta.ondalik === ',' → ondalık virgül (yalnız sayılarda), meta.bolum → YÖK numarası (Tablo 4.1, Şekil 4.1) */
+  const vrg = (s) => (RVRG ? String(s ?? '').split(/(\s+)/).map((t) => (/https?:|doi|www\.|^10\.\d{4,}|\bv\d/i.test(t) ? t : t.replace(/(^|[^\w.,])(-?\d*)\.(\d)/g, (m, a, b, c) => `${a}${b},${c}`))).join('') : s);
+  const noYaz = (no) => (RBOL ? `${RBOL}.${no}` : String(no));   /* Faz 7: docx() çağrısının dili (Tablo/Table, Şekil/Figure, Not./Note., w:lang) */
   /* ---------- ZIP (STORE) ---------- */
   const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -35,28 +37,28 @@ const RAPOR = (() => {
   const para = (icerik, o = {}) => `<w:p><w:pPr>${o.stil ? `<w:pStyle w:val="${o.stil}"/>` : ''}${o.hizala ? `<w:jc w:val="${o.hizala}"/>` : ''}<w:spacing w:before="${o.once ?? 0}" w:after="${o.sonra ?? 120}"/>${o.sayfaSonu ? '<w:pageBreakBefore/>' : ''}</w:pPr>${icerik}</w:p>`;
   function tabloXml(t, no) {
     const kol = Math.max(...[t.bas, ...t.satirlar].map((r) => r.length)), cizgi = (ust, alt) => `<w:tcBorders>${ust ? '<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>' : ''}${alt ? '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>' : ''}</w:tcBorders>`;
-    const hucre = (v, i, ust, alt, kalin) => `<w:tc><w:tcPr>${cizgi(ust, alt)}</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="${i === 0 ? 'left' : 'right'}"/></w:pPr>${kosu(v, { b: kalin, sz: 18 })}</w:p></w:tc>`;
+    const hucre = (v, i, ust, alt, kalin) => `<w:tc><w:tcPr>${cizgi(ust, alt)}</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="${i === 0 ? 'left' : 'right'}"/></w:pPr>${kosu(i === 0 || kalin ? v : vrg(v), { b: kalin, sz: 18 })}</w:p></w:tc>`;
     const satir = (r, ust, alt, kalin) => `<w:tr>${Array.from({ length: kol }, (_, i) => hucre(r[i] ?? '', i, ust, alt, kalin)).join('')}</w:tr>`;
     const n = t.satirlar.length;
-    return para(kosu(`${RDIL === 'en' ? 'Table' : 'Tablo'} ${no}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(t.baslik, { i: true }), { sonra: 60 })
+    return para(kosu(`${RDIL === 'en' ? 'Table' : 'Tablo'} ${noYaz(no)}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(t.baslik, { i: true }), { sonra: 60 })
       + `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLook w:val="0000"/></w:tblPr>${t.bas.length ? satir(t.bas, true, true, false) : ''}${t.satirlar.map((r, i) => satir(r, !t.bas.length && i === 0, i === n - 1, false)).join('')}</w:tbl>`
-      + (t.not ? para(zengin((RDIL === 'en' ? '*Note.* ' : '*Not.* ') + t.not, { sz: 18 }), { once: 60 }) : '');
+      + (t.not ? para(zengin((RDIL === 'en' ? '*Note.* ' : '*Not.* ') + vrg(t.not), { sz: 18 }), { once: 60 }) : '');
   }
   function resimXml(r, no) {
     const emu = 9525, cx = Math.round(r.gen * emu), cy = Math.round(r.yuk * emu);
-    return para(kosu(`${RDIL === 'en' ? 'Figure' : 'Şekil'} ${no}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(r.baslik, { i: true }), { sonra: 60 })
+    return para(kosu(`${RDIL === 'en' ? 'Figure' : 'Şekil'} ${noYaz(no)}`, { b: true }), { once: 240, sonra: 0 }) + para(kosu(r.baslik, { i: true }), { sonra: 60 })
       + para(`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${no}" name="Şekil ${no}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${no}" name="sekil${no}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdResim${no}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`, { hizala: 'center' })
       + (r.not ? para(zengin((RDIL === 'en' ? '*Note.* ' : '*Not.* ') + r.not, { sz: 18 })) : '');
   }
   /* parcalar: [{tur:'baslik'|'altbaslik'|'paragraf'|'not'|'tablo'|'resim', ...}] → Uint8Array (.docx) */
   function docx(parcalar, meta = {}) {
-    RDIL = meta.dil === 'en' ? 'en' : 'tr';
+    RDIL = meta.dil === 'en' ? 'en' : 'tr'; RVRG = meta.ondalik === ','; RBOL = /^\d{1,2}$/.test(String(meta.bolum || '')) ? String(meta.bolum) : '';
     let tNo = 0, rNo = 0; const resimler = [];
     const govde = parcalar.map((p) => {
       if (p.tur === 'baslik') return para(kosu(p.metin, { b: true, sz: 32 }), { stil: 'Heading1', sonra: 200 });
       if (p.tur === 'altbaslik') return para(kosu(p.metin, { b: true, sz: 26 }), { stil: 'Heading2', once: 360, sonra: 120, sayfaSonu: !!p.sayfaSonu });
-      if (p.tur === 'paragraf') return para(zengin(p.metin), { sonra: 160 });
-      if (p.tur === 'not') return para(zengin(p.metin, { sz: 18 }), { sonra: 120 });
+      if (p.tur === 'paragraf') return para(zengin(p.ham ? p.metin : vrg(p.metin)), { sonra: 160 });
+      if (p.tur === 'not') return para(zengin(p.ham ? p.metin : vrg(p.metin), { sz: 18 }), { sonra: 120 });
       if (p.tur === 'tablo') return tabloXml(p, ++tNo);
       if (p.tur === 'resim') { rNo++; resimler.push({ no: rNo, veri: p.png }); return resimXml(p, rNo); }
       return '';

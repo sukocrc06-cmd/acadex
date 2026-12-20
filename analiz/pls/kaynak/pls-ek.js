@@ -128,6 +128,55 @@ const PLSE = (() => {
     return sonuc; }
 
 
+  /* ---------- GSCA_M (Hwang, Takane ve Jung, 2017): eşsizlik terimli GSCA, ortak faktör modelinde ölçüm hatasını ayırır ----------
+     Z = ΓC + UD (+ yapısal Γ = ΓB). Algoritma cSEM'in calculateWeightsGSCAm uygulamasının (makale eki) yolunu izler:
+     Z sütunları birim uzunluk; U = (Z D − P_Γ Z D)'nin kutupsal çarpanı (U′U = I, Γ′U = 0), D = köşegen(U′Z);
+     X = Z − UD; ağırlık deseni WW = C′(CC′ + (I − B)(I − B)′)⁻¹, blokta normlanır; B ve C Γ'den EKK. Yalnız yansıtıcı (Mod A) bloklar. */
+  function simTersKok(A) { const n = A.length, M = A.map((r) => r.slice()), V = A.map((_, i) => A.map((__, j) => (i === j ? 1 : 0)));
+    for (let sw = 0; sw < 100; sw++) { let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += M[i][j] ** 2; if (off < 1e-24) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { if (Math.abs(M[p][q]) < 1e-300) continue; const th = (M[q][q] - M[p][p]) / (2 * M[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const a = M[k][p], b = M[k][q]; M[k][p] = c * a - s * b; M[k][q] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = M[p][k], b = M[q][k]; M[p][k] = c * a - s * b; M[q][k] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = V[k][p], b = V[k][q]; V[k][p] = c * a - s * b; V[k][q] = s * a + c * b; } } }
+    return V.map((r, i) => V.map((r2, j) => r.reduce((s, v, k) => s + v * (M[k][k] > 1e-12 ? 1 / Math.sqrt(M[k][k]) : 0) * r2[k], 0))); }
+  /* simetrik özdeğer ayrışımı (Jacobi): vek[k] = k. özvektör */
+  function PLSM_OZVEK(A0) { const n = A0.length, A = A0.map((r) => r.slice()), V = A.map((_, i) => A.map((__, j) => (i === j ? 1 : 0)));
+    for (let sw = 0; sw < 100; sw++) { let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] ** 2; if (off < 1e-26) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { if (Math.abs(A[p][q]) < 1e-300) continue; const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const a = A[k][p], b = A[k][q]; A[k][p] = c * a - s * b; A[k][q] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = A[p][k], b = A[q][k]; A[p][k] = c * a - s * b; A[q][k] = s * a + c * b; } for (let k = 0; k < n; k++) { const a = V[k][p], b = V[k][q]; V[k][p] = c * a - s * b; V[k][q] = s * a + c * b; } } }
+    return { deger: A.map((r, i) => r[i]), vek: A.map((_, k) => V.map((r) => r[k])) }; }
+  /* tAB(A, B) = AᵀB satır düzenli N×a ve N×b için hızlı döngüyle (GSCA_M'de bootstrap süresinin çoğu buradaydı) */
+  const tAB = (A, B) => { const a = A[0].length, b = B[0].length, R = Array.from({ length: a }, () => new Float64Array(b)); for (let n = 0; n < A.length; n++) { const x = A[n], y = B[n]; for (let i = 0; i < a; i++) { const v = x[i]; if (v === 0) continue; const r = R[i]; for (let j = 0; j < b; j++) r[j] += v * y[j]; } } return R.map((r) => Array.from(r)); };
+  const mT = (A) => A[0].map((_, j) => A.map((r) => r[j])), mC = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+  function gscamCekirdek(model, Zc, gAd, o = {}) { const Y = model.yapilar, P = Y.length, N = Zc[0].length; if (Y.some((y) => y.mod === 'B')) throw new Error('GSCA_M yalnız yansıtıcı (Mod A) bloklarla çalışır; biçimlendirici blok var.');
+    const yi = new Map(Y.map((y, j) => [y.ad, j])), ind = [...new Set(Y.flatMap((y) => y.gostergeler))], J = ind.length, blk = Y.map((y) => y.gostergeler.map((g) => ind.indexOf(g))), ait = new Array(J); blk.forEach((b, p) => b.forEach((k) => (ait[k] = p)));
+    const s0 = Math.sqrt(N - 1), Z = Array.from({ length: N }, (_, n) => ind.map((g) => Zc[gAd.indexOf(g)][n] / s0)), Bp = Y.map(() => new Array(P).fill(0)); model.yollar.forEach(([a, b]) => (Bp[yi.get(a)][yi.get(b)] = 1));
+    let B = Bp.map((r) => r.slice()), C = Y.map((_, p) => ind.map((_, k) => (ait[k] === p ? 1 : 0))), W = ind.map((_, k) => Y.map((_, p) => (ait[k] === p ? 1 : 0)));
+    let G = mC(Z, W), D = new Array(J).fill(1), U;
+    /* U: (I − P_Γ)ZD'nin kutupsal çarpanı (Procrustes: U′U = I, Γ′U = 0). İlk adımda Γ ⊂ uzay(Z) olduğundan matris rank kaybeder;
+       sıfır tekil değerli yönler Γ'ya ve öteki sütunlara dik, belirlenimci (tohumlu) birim vektörlerle tamamlanır (cSEM'in eski QR yolu ile aynı çözüm kümesi). */
+    const rnd = uretec(o.tohum || 20171), dik = (v, taban) => { for (const q of taban) { const d = v.reduce((s, x, n) => s + x * q[n], 0); for (let n = 0; n < v.length; n++) v[n] -= d * q[n]; } const nr = Math.sqrt(v.reduce((s, x) => s + x * x, 0)); return nr > 1e-12 ? v.map((x) => x / nr) : null; };
+    const benzersiz = () => { const Q = []; for (let p = 0; p < P; p++) { const q = dik(G.map((r) => r[p]), Q); if (q) Q.push(q); }
+      const ZD = Z.map((r) => r.map((v, k) => v * D[k])), M3 = ZD.map((r) => r.slice()); for (const q of Q) { const d = new Array(J).fill(0); for (let n = 0; n < N; n++) { const z = ZD[n], x = q[n]; for (let k = 0; k < J; k++) d[k] += x * z[k]; } for (let n = 0; n < N; n++) { const m = M3[n], x = q[n]; for (let k = 0; k < J; k++) m[k] -= d[k] * x; } }
+      const e = PLSM_OZVEK(tAB(M3, M3)), mx = Math.max(...e.deger), uu = new Array(J), iyi = [];
+      e.vek.forEach((v, k) => { if (e.deger[k] > 1e-10 * mx) { const s0 = Math.sqrt(e.deger[k]); uu[k] = M3.map((r) => r.reduce((t, x, a) => t + x * v[a], 0) / s0); iyi.push(uu[k]); } });
+      e.vek.forEach((v, k) => { if (!uu[k]) { let w = null; while (!w) w = dik(Array.from({ length: N }, () => rnd() - 0.5), [...Q, ...iyi]); uu[k] = w; iyi.push(w); } });
+      U = Array.from({ length: N }, (_, n) => { const r = new Array(J).fill(0); for (let k = 0; k < J; k++) { const u = uu[k][n], v = e.vek[k]; for (let a = 0; a < J; a++) r[a] += u * v[a]; } return r; }); D = new Array(J).fill(0); for (let n = 0; n < N; n++) for (let k = 0; k < J; k++) D[k] += U[n][k] * Z[n][k]; };
+    benzersiz(); let it = 0, est0 = null; const maxIt = o.maxIter || 1000, tol = o.tol || 1e-9;
+    for (; it < maxIt; it++) { const X = Z.map((r, n) => r.map((v, k) => v - U[n][k] * D[k])), IB = Y.map((_, i) => Y.map((__, j) => (i === j ? 1 : 0) - B[i][j])), Mx = mC(C, mT(C)).map((r, i) => r.map((v, j) => v + mC(IB, mT(IB))[i][j])), WW = mC(mT(C), ters(Mx) || Mx);
+      for (let p = 0; p < P; p++) { const b = blk[p]; let w = b.map((k) => WW[k][p]); const g = Array.from({ length: N }, (_, n) => b.reduce((s, k, a) => s + X[n][k] * w[a], 0)); let nr = Math.sqrt(g.reduce((s, v) => s + v * v, 0)); if (b.length === 1) { w = [1]; nr = Math.sqrt(X.reduce((s, r) => s + r[b[0]] ** 2, 0)); } b.forEach((k, a) => (W[k] = Y.map((_, q) => (q === p ? w[a] / nr : 0)))); for (let n = 0; n < N; n++) G[n][p] = (b.length === 1 ? X[n][b[0]] : g[n]) / nr; }
+      const V = tAB(G, G); for (let h = 0; h < P; h++) { const oo = []; for (let i = 0; i < P; i++) if (Bp[i][h]) oo.push(i); if (!oo.length) continue; const bb = cozum(oo.map((a) => oo.map((c) => V[a][c])), oo.map((a) => V[a][h])) || oo.map(() => 0); oo.forEach((a, q) => (B[a][h] = bb[q])); }
+      const GX = tAB(G, X); C = Y.map((_, p) => ind.map((_, k) => (ait[k] === p ? GX[p][k] / V[p][p] : 0)));
+      benzersiz(); const est = [...C.flat().filter((v, i) => v !== 0), ...B.flat().filter((_, i) => Bp.flat()[i])]; if (est0 && est.reduce((s, v, i) => s + Math.abs(v - est0[i]), 0) < tol) { it++; break; } est0 = est; }
+    const R2 = Y.map((_, h) => { const oo = Y.map((__, i) => i).filter((i) => Bp[i][h]); if (!oo.length) return null; let e = 0; for (let n = 0; n < N; n++) { let r = G[n][h]; for (const i of oo) r -= B[i][h] * G[n][i]; e += r * r; } return 1 - e; });
+    /* ağırlıklar raporda standart göstergelerden kurulan bileşik birim varyanslı olacak biçimde ölçeklenir (cSEM scaleWeights) */
+    const Wr = blk.map((b, p) => { const w = b.map((k) => W[k][p]); let v = 0; b.forEach((k, a) => b.forEach((q, c) => { let r = 0; for (let n = 0; n < N; n++) r += Z[n][k] * Z[n][q]; v += w[a] * w[c] * r; })); return w.map((x) => x / Math.sqrt(v)); });
+    return { C: C.map((r, p) => blk[p].map((k) => r[k])), B, W: Wr, D, R2, iter: it, yakinsadi: it < maxIt, yapilar: Y.map((y) => y.ad), refl: Y.map(() => true) }; }
+  const cozum = (A, b) => { const I = ters(A); return I ? I.map((r) => r.reduce((s, v, j) => s + v * b[j], 0)) : null; };
+  function gscam(model, veri, o = {}) { if (model.yapilar.some((y) => y.tur)) throw new Error('GSCA_M etkileşim ve üst düzey yapıları desteklemiyor.'); const gAd = [...new Set(model.yapilar.flatMap((y) => y.gostergeler))], { sat, C } = sutunlar(veri, gAd), N = sat.length; if (N < 10) throw new Error('GSCA_M için yeterli tam vaka yok.');
+    const st = (cols) => cols.map((c) => { const m = ort(c), s = ss(c) || 1; return c.map((v) => (v - m) / s); }), r = gscamCekirdek(model, st(C), gAd, o), K = gscaAnahtar(model), deg = (rr, k) => gscaDeger(rr, model, k), d0 = K.map((k) => deg(r, k));
+    const sonuc = { tur: 'gscam', N, eksik: veri.cols[0].length - N, iter: r.iter, yakinsadi: r.yakinsadi, R2: r.yapilar.map((a, j) => ({ yapi: a, r2: r.R2[j] })).filter((x) => x.r2 !== null), anahtar: K.map((k, i) => Object.assign({}, k, { deger: d0[i] })), essizlik: gAd.map((g, k) => ({ gosterge: g, d: r.D[k] })) };
+    if (o.B > 0) { const rnd = uretec(o.tohum || 1), M = []; for (let b = 0; b < o.B; b++) { const ix = Array.from({ length: N }, () => Math.floor(rnd() * N)); try { const rb = gscamCekirdek(model, st(C.map((c) => ix.map((i) => c[i]))), gAd, o); M.push(K.map((k) => deg(rb, k))); } catch { /* tekil */ } if (o.ilerle && b % 10 === 9) o.ilerle(b + 1, o.B); }
+      const guven = o.guven || 0.95; sonuc.boot = { B: o.B, gecerli: M.length, tohum: o.tohum || 1, guven }; sonuc.anahtar.forEach((k, i) => { const v = M.map((x) => x[i]); k.ort = ort(v); k.se = ss(v); k.t = k.se > 0 ? k.deger / k.se : null; k.p = k.t === null ? null : ptIki(k.t, v.length - 1); k.alt = yuzdelik(v, (1 - guven) / 2); k.ust = yuzdelik(v, 1 - (1 - guven) / 2); }); }
+    return sonuc; }
   /* ---------- örneklem büyüklüğü ve güç (Faz 6) ----------
      F testi (Cohen, 1988; G*Power "R² sıfırdan sapma"): λ = f²·N, sd₁ = k, sd₂ = N − k − 1; güç = 1 − F'(F_kritik; sd₁, sd₂, λ).
      Merkezî olmayan F dağılımı Poisson ağırlıklı eksik beta toplamıyla. Ters karekök yöntemi (Kock ve Hadaya, 2018):
@@ -153,7 +202,7 @@ const PLSE = (() => {
     for (const [h, o] of hed) s.push(`${h} ~ ${o.join(' + ')}`);
     return { metin: s.join('\n'), uyari }; }
 
-  return { ncFcdf, fKritik, gucF, orneklemF, tersKarekok, modelGuc, betai, ptIki, pF, pKi, pZIki, qt, qz, regresyon, lojistik, gsca, gscaCekirdek, gscaAnahtar, standartla, cbSozdizimi, ekk, ters };
+  return { ncFcdf, fKritik, gucF, orneklemF, tersKarekok, modelGuc, betai, ptIki, pF, pKi, pZIki, qt, qz, regresyon, lojistik, gsca, gscaCekirdek, gscam, gscamCekirdek, gscaAnahtar, standartla, cbSozdizimi, ekk, ters };
 })();
 if (typeof globalThis !== 'undefined' && !globalThis.SEMM) globalThis.SEMM = { ptIki: PLSE.ptIki, pF: PLSE.pF };
 if (typeof module !== 'undefined') module.exports = PLSE;

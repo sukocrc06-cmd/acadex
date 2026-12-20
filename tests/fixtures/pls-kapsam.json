@@ -1,6 +1,6 @@
 {
  "aciklama": "Acadex PLS'in SmartPLS 4 yöntem ve özelliklerine yakınlığı (smartpls.com/documentation/algorithms-and-techniques listesi esas alındı). Ağırlık: 3 çekirdek, 2 sık, 1 nadir. durum: 0 yok, 1 tam, arası kısmi. Durumu > 0 olan her maddenin kod kanıtı test tarafından aranır. faz 0 = planlanmadı. Ek Acadex özellikleri (Türkçe rehber, tarayıcıda çalışma, Stat/SEM köprüsü) sayılmaz.",
- "guncel_faz": 6,
+ "guncel_faz": 7,
  "ozellik": [
   {
    "grup": "Kestirim",
@@ -536,13 +536,13 @@
    "grup": "Segmentasyon",
    "ad": "PLS-POS",
    "agirlik": 1,
-   "faz": 4,
-   "durum": 0.75,
+   "faz": 7,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/pls/kaynak/pls-motor.js",
-    "desen": "function plsPos"
+    "desen": "function plsPosTek"
    },
-   "not": "Tek başlangıçlı tepe tırmanma; SmartPLS'in çoklu başlangıç ve bölünmüş arama seçenekleri yok"
+   "not": "Çoklu başlangıç (varsayılan 10, tohumlu), en iyi amaç değerli çözüm seçilir; kaç başlangıcın aynı çözüme vardığı raporlanır (Faz 7)"
   },
   {
    "grup": "Tahmin",
@@ -592,13 +592,13 @@
    "grup": "Doğrulama",
    "ad": "Doğrulayıcı bileşik analizi (CCA)",
    "agirlik": 1,
-   "faz": 4,
-   "durum": 0.75,
+   "faz": 7,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/pls/kaynak/pls-cikti.js",
-    "desen": "Doğrulayıcı bileşik analizi \\(CCA\\)"
+    "desen": "8\\. Öngörü geçerliği"
    },
-   "not": "Var olan sonuçlarla kontrol listesi (SmartPLS'te de ayrı algoritma yok)"
+   "not": "Hair, Howard ve Nitzl (2020) adımlarının hepsi; 8. adım öngörü geçerliği PLSpredict Q²predict ile (Faz 7)"
   },
   {
    "grup": "Doğrulama",
@@ -626,13 +626,13 @@
    "grup": "Heterojenlik",
    "ad": "Gruplar oluşturma ve grup bazlı kestirim",
    "agirlik": 2,
-   "faz": 4,
-   "durum": 0.75,
+   "faz": 7,
+   "durum": 0.9,
    "kanit": {
-    "dosya": "analiz/pls/kaynak/pls-motor.js",
-    "desen": "function grupKestir"
+    "dosya": "analiz/pls/kaynak/pls-app.js",
+    "desen": "function grupDiyalog"
    },
-   "not": "Grup başına kestirim MGA içinde; SmartPLS'teki gibi ayrı grup tanımlama ve grup başına bütün raporlar yok"
+   "not": "Grup değişkeninin her değerinde ayrı kestirim: yollar, R², ρ_C/AVE, yükler yan yana (Faz 7). Grup başına bootstrap ve bütün raporlar yok; anlamlılık için MGA"
   },
   {
    "grup": "Regresyon",
@@ -661,25 +661,25 @@
    "grup": "Regresyon",
    "ad": "PROCESS modelleri",
    "agirlik": 2,
-   "faz": 5,
-   "durum": 0.75,
+   "faz": 7,
+   "durum": 0.9,
    "kanit": {
-    "dosya": "analiz/pls/kaynak/pls-app.js",
-    "desen": "function processDiyalog"
+    "dosya": "analiz/sem/kaynak/sem-process.js",
+    "desen": "IKI_W = \\[2, 3\\]"
    },
-   "not": "Acadex SEM ile ortak modül: Model 1, 4, 6, 7, 8, 14, 15, 58 (SmartPLS 4 PROCESS’in tam model listesi değil; en çok kullanılanlar)"
+   "not": "Acadex SEM ile ortak modül: Model 1, 2, 3, 4, 5, 6, 7, 8, 14, 15, 58, 59 (Faz 7). Hayes’in 92 modelinin hepsi değil; en çok kullanılan 12 model"
   },
   {
    "grup": "Kestirim",
    "ad": "GSCA",
    "agirlik": 1,
-   "faz": 5,
-   "durum": 0.75,
+   "faz": 7,
+   "durum": 1,
    "kanit": {
     "dosya": "analiz/pls/kaynak/pls-ek.js",
-    "desen": "function gsca\\("
+    "desen": "function gscamCekirdek"
    },
-   "not": "Temel GSCA (ALS); GSCA_M (ölçüm hatalı) yok"
+   "not": "Temel GSCA (ALS) ve GSCA_M (eşsizlik terimli, Hwang, Takane ve Jung, 2017; cSEM algoritmasının numpy çevirisiyle 1e-15 doğrulandı) (Faz 7)"
   },
   {
    "grup": "CB-SEM",

@@ -12,23 +12,26 @@ def mulberry32(seed):
         t ^= (t + (((t ^ (t >> 7)) * (t | 61)) & 0xffffffff)) & 0xffffffff
         return ((t ^ (t >> 14)) & 0xffffffff) / 4294967296
     return nxt
-ILK, IKI, DW = [7, 8, 58], [14, 15, 58], [1, 8, 15]
+ILK, IKI, DW = [7, 8, 58, 59], [14, 15, 58, 59], [1, 5, 8, 15, 59]  # 20.12.2026: 2, 3, 5, 59 eklendi
 def denk(sp):
     m, M, w = sp['model'], sp.get('m', []), sp.get('w')
     if m == 1: return [(sp['y'], [sp['x'], w, (sp['x'], w)])]
+    z = sp.get('z')
+    if m == 2: return [(sp['y'], [sp['x'], w, z, (sp['x'], w), (sp['x'], z)])]
+    if m == 3: return [(sp['y'], [sp['x'], w, z, (sp['x'], w), (sp['x'], z), (w, z), (sp['x'], w, z)])]
     D = []
     for i, mi in enumerate(M):
         t = [sp['x']] + (M[:i] if m == 6 else []) + ([w, (sp['x'], w)] if m in ILK else [])
         D.append((mi, t))
-    ty = [sp['x']] + M + ([w] if m in (8, 14, 15, 58) else []) + ([(sp['x'], w)] if m in (8, 15) else []) + ([(mi, w) for mi in M] if m in IKI else [])
+    ty = [sp['x']] + M + ([w] if m in (5, 8, 14, 15, 58, 59) else []) + ([(sp['x'], w)] if m in (5, 8, 15, 59) else []) + ([(mi, w) for mi in M] if m in IKI else [])
     D.append((sp['y'], ty)); return D
 def tasarim(df, yy, terim, cov):
-    X = np.column_stack([np.ones(len(df))] + [df[a[0]].values * df[a[1]].values if isinstance(a, tuple) else df[a].values for a in terim] + [df[c].values for c in cov])
+    X = np.column_stack([np.ones(len(df))] + [np.prod([df[q].values for q in a], axis=0) if isinstance(a, tuple) else df[a].values for a in terim] + [df[c].values for c in cov])
     return X, df[yy].values
 def ad(a): return ' × '.join(a) if isinstance(a, tuple) else a
 def calis(sp):
     m = sp['model']; M = sp.get('m', []); w = sp.get('w'); cov = sp.get('cov', [])
-    kul = [sp['x'], sp['y']] + M + ([w] if w else []) + cov
+    kul = [sp['x'], sp['y']] + M + ([w] if w else []) + ([sp['z']] if sp.get('z') else []) + cov
     df = d[kul].dropna().reset_index(drop=True).astype(float)
     D = denk(sp)
     if sp.get('merkez'):
@@ -72,14 +75,26 @@ def calis(sp):
                 if va == 0: kok.append(a)
                 elif va * vb < 0: kok.append(optimize.brentq(g, a, b2, xtol=1e-12))
             out['jn'] = [{'w': r, 'alt': float((df[w] < r).mean() * 100), 'ust': float((df[w] > r).mean() * 100)} for r in kok]
+    if m in (2, 3):
+        f, t = fits[-1]; k = len(f.params); zz = sp['z']; zvals = df[zz].values; uz = np.unique(zvals)
+        if len(uz) <= 2: zv = uz.tolist()
+        elif sp.get('prob') == 'ortsd': mu, s0 = zvals.mean(), zvals.std(ddof=1); zv = [mu - s0, mu, mu + s0]
+        else: zv = np.percentile(zvals, [16, 50, 84]).tolist()
+        ix = lambda a: 1 + t.index(a); out['kosullu'] = []
+        for wv_ in wv:
+            for zv_ in zv:
+                c = np.zeros(k); c[ix(sp['x'])] = 1; c[ix((sp['x'], w))] = wv_; c[ix((sp['x'], zz))] = zv_
+                if m == 3: c[ix((sp['x'], w, zz))] = wv_ * zv_
+                r = f.t_test(c); ci = r.conf_int(1 - guven)[0]
+                out['kosullu'].append({'w': wv_, 'z': zv_, 'etki': float(r.effect[0]), 'se': float(r.sd[0][0]), 'p': float(r.pvalue), 'll': float(ci[0]), 'ul': float(ci[1])})
     if m in (4, 6):
         X = np.column_stack([np.ones(n), df[sp['x']].values] + [df[c].values for c in cov]); f = fit(X, df[sp['y']].values)
         out['toplam'] = {'b': float(f.params[1]), 'se': float(f.bse[1]), 'p': float(f.pvalues[1])}
     # bootstrap (Model 1 dışı)
-    if m != 1:
+    if m not in (1, 2, 3):
         def hedef(bs):
             yD = len(D) - 1; co = lambda di, a: bs[di][1 + D[di][1].index(a)]
-            if m == 4:
+            if m in (4, 5):
                 v = [co(i, sp['x']) * co(yD, mi) for i, mi in enumerate(M)]; return v + ([sum(v)] if len(M) > 1 else [])
             if m == 6:
                 res = []; nM = len(M)
@@ -93,7 +108,7 @@ def calis(sp):
             for i, mi in enumerate(M):
                 a1 = co(i, sp['x']); a3 = co(i, (sp['x'], w)) if m in ILK else 0; b1 = co(yD, mi); b3 = co(yD, (mi, w)) if m in IKI else 0
                 res += [(a1 + a3 * v) * (b1 + b3 * v) for v in wv]
-                if m != 58: res.append(a3 * b1 if m in ILK else a1 * b3)
+                if m not in (58, 59): res.append(a3 * b1 if m in ILK else a1 * b3)
             return res
         Xs = [tasarim(df, yy, t, cov) for yy, t in D]
         orj = hedef([np.linalg.lstsq(X, y, rcond=None)[0] for X, y in Xs])
@@ -121,6 +136,10 @@ SP = {
  'G': {'model': 14, 'x': 'X', 'y': 'Y', 'm': ['M1'], 'w': 'D', 'B': 800, 'tohum': 2},
  'H': {'model': 15, 'x': 'X', 'y': 'Y', 'm': ['M1'], 'w': 'W', 'B': 800, 'tohum': 9, 'prob': 'ortsd', 'hc3': True},
  'I': {'model': 58, 'x': 'X', 'y': 'Y', 'm': ['M1'], 'w': 'W', 'B': 800, 'tohum': 4, 'cov': ['C']},
+ 'J': {'model': 2, 'x': 'X', 'y': 'Y', 'w': 'W', 'z': 'D', 'cov': ['C']},
+ 'K': {'model': 3, 'x': 'X', 'y': 'Y', 'w': 'W', 'z': 'M2', 'merkez': True, 'hc3': True},
+ 'L': {'model': 5, 'x': 'X', 'y': 'Y', 'm': ['M1', 'M2'], 'w': 'W', 'B': 600, 'tohum': 8},
+ 'M': {'model': 59, 'x': 'X', 'y': 'Y', 'm': ['M1'], 'w': 'D', 'B': 600, 'tohum': 6, 'cov': ['C']},
 }
 R = {k: {'tanim': v, 'ref': calis(v)} for k, v in SP.items()}
 R['_not'] = 'Bağımsız referans (statsmodels 0.15 OLS/HC3 use_t, wald_test, t_test; numpy percentile tip 7; scipy brentq ile JN; bootstrap dizinleri mulberry32, Hayes yüzdelik GA). tests/fixtures/sem-process.csv benzetim verisi (numpy, tohum 20261219), gerçek çalışma değil.'

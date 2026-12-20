@@ -12,6 +12,7 @@
    H) Faz 4: MGA (Henseler/parametrik/Welch/permütasyon), MICOM, IPMA, NCA, Cramér-von Mises, FIMIX, POS, kopula, CTA, GoF, PCA (formül + özellik + sentetik geri kazanım)
    I) Faz 5: regresyon ve lojistik (statsmodels), PROCESS (Acadex SEM modülü ortak, sem-process.json), GSCA (bağımsız sayısal en küçükleme), CB-SEM köprüsü
    J) Faz 6: güç (scipy/statsmodels, tests/fixtures/pls-guc.json), uyumun bootstrap testi, Word/Excel raporu (sem-rapor.js ortak), APA 7 metni, diyagram yayını
+   K) Faz 7: GSCA_M (cSEM adımlarının numpy çevirisi), PLS-POS çoklu başlangıç, PROCESS 2/3/5/59, grup bazlı kestirim, CCA 8. adım, Türkiye araçları (analiz/ortak/tr-araclar.js)
    F) SmartPLS yakınlığı: tests/fixtures/pls-kapsam.json (ölçülür, her faz sonunda raporlanır)
    Çalıştır: node tests/analiz-pls.js
    Arayüz akışları (sürükle-bırak çoklu seçim, yol çizme, geri al, cihaz kaydı, puanı veriye ekleme, karanlık tema) Playwright ile koşuldu.
@@ -455,7 +456,7 @@ t('J3 rapor: Word ve Excel Acadex SEM\'in yazıcısıyla (sem-rapor.js ortak; ol
   assert.ok(B.SIRA.includes('../../sem/kaynak/sem-rapor.js')); const cR = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Uint8Array, Uint32Array, TextEncoder, Date }; vm.createContext(cR);
   vm.runInContext(read('analiz/sem/kaynak/sem-rapor.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cR); cR.P = [{ tur: 'baslik', metin: 'Acadex PLS raporu' }, { tur: 'tablo', baslik: 'Yol', bas: ['', 'β'], satirlar: [['A → B', '0.512']], not: '' }];
   const z = vm.runInContext('RAPOR.docx(P, { baslik: "Acadex PLS raporu", uygulama: "Acadex PLS" })', cR), txt = Buffer.from(z).toString('latin1'); assert.equal(txt.slice(0, 2), 'PK'); assert.match(txt, /<dc:creator>Acadex PLS<\/dc:creator>/); assert.match(txt, /word\/document\.xml/);
-  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'); assert.ok(app.includes("RAPOR.docx(P, { baslik: 'Acadex PLS raporu', zaman: new Date(), dil: 'tr', uygulama: 'Acadex PLS' })")); assert.match(app, /RAPOR\.xlsxKitap\(window\.XLSX/); assert.match(app, /const apa = K\.find\(\(k\) => k\.id === 'apa'\)/);
+  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'); assert.ok(app.includes("RAPOR.docx(P, { baslik: 'Acadex PLS raporu', zaman: new Date(), dil: 'tr', uygulama: 'Acadex PLS', ...TRA.wordAyar() })")); assert.match(app, /RAPOR\.xlsxKitap\(window\.XLSX/); assert.match(app, /const apa = K\.find\(\(k\) => k\.id === 'apa'\)/);
   /* APA metni: kartın içindeki her sayı sonuçta var (uydurma sayı yok) */ cC.R = crTam; const apa = vm.runInContext("PC.kartlar({ r: R, model: null, zaman: new Date(), veriAd: 'x', ayar: {} }).find((k) => k.id === 'apa')", cC); assert.ok(apa, 'APA kartı');
   const say = (apa.govde.replace(/<[^>]+>/g, ' ').match(/-?\d*\.\d{3}/g) || []).map((x) => +x), havuz = [...crTam.yollar.map((y) => y.b), ...crTam.r2.filter((x) => x !== null), ...crTam.satir.map((x) => x.yuk), ...crTam.nit.flatMap((n) => [n.alfa, n.rhoC, n.ave]), ...crTam.htmt.flat().filter((x) => x !== null)];
   say.forEach((x) => assert.ok(havuz.some((h) => Math.abs(Math.abs(h) - Math.abs(x)) < 0.0006), 'kaynağı olmayan sayı ' + x)); assert.match(apa.govde, /Anlamlılık için bootstrap çalıştırın/);
@@ -466,6 +467,46 @@ t('J4 diyagram yayını: PNG 1–6× (4× ≈ 300 dpi), SVG, siyah-beyaz APA pal
   ["['Diyagramı yayımla (PNG / SVG, 300 dpi, APA)…', diyagramDiyalog]", "['Word raporu (.docx, APA 7)', raporDocx]", "['Excel çalışma kitabı (.xlsx)', raporXlsx]", "['Örneklem büyüklüğü ve güç…', gucDiyalog]", "['Model uyumu: bootstrap testi…', uyumBootDiyalog]"].forEach((k) => assert.ok(app.includes(k), k)); assert.ok(!/\(Faz 6\)'/.test(app));
 });
 
+/* --- K: Faz 7 (20.12.2026): kalan maddeler (PLS-POS çoklu başlangıç, CCA 8. adım, grup bazlı kestirim, PROCESS 2/3/5/59, GSCA_M) ve Türkiye araçları --- */
+t('K1 GSCA_M = cSEM calculateWeightsGSCAm adımlarının bağımsız numpy çevirisi (tests/fixtures/pls-gscam.json): yük, yol, ağırlık, eşsizlik 1e-6; yakınsar; bootstrap belirlenimci', () => {
+  const satir = read('tests/fixtures/pls-gscam.csv').trim().split('\n'), ad = satir[0].split(','), cols = ad.map((_, j) => satir.slice(1).map((r) => +r.split(',')[j])), v = { ad, cols };
+  const m = { yapilar: ['a', 'b', 'c'].map((p) => ({ ad: p.toUpperCase(), mod: 'A', gostergeler: [1, 2, 3, 4].map((i) => p + i) })), yollar: [['A', 'B'], ['B', 'C']] }, F = JSON.parse(read('tests/fixtures/pls-gscam.json')), G = PLSE.gscam(m, v, {});
+  assert.equal(G.tur, 'gscam'); assert.ok(G.yakinsadi); let en = 0;
+  G.anahtar.forEach((k) => { const y = m.yapilar.findIndex((q) => q.ad === k.h), gi = y * 4 + (m.yapilar[Math.max(y, 0)].gostergeler.indexOf(k.k)), ref = k.tur === 'yol' ? F.yol[k.h === 'B' ? 0 : 1] : k.tur === 'yuk' ? F.yuk[gi] : F.agirlik[gi]; en = Math.max(en, Math.abs(k.deger - ref)); });
+  G.essizlik.forEach((e, i) => (en = Math.max(en, Math.abs(e.d - F.essizlik[i])))); assert.ok(en < 1e-6, 'en büyük fark ' + en);
+  const b1 = PLSE.gscam(m, v, { B: 20, tohum: 4 }), b2 = PLSE.gscam(m, v, { B: 20, tohum: 4 }); assert.deepEqual(b1.anahtar.map((k) => k.se), b2.anahtar.map((k) => k.se)); assert.ok(b1.boot.gecerli >= 18);
+  const ck = read(K + 'pls-cikti.js'), app = read(K + 'pls-app.js'); assert.match(ck, /G\.tur === 'gscam'/); assert.match(ck, /Hwang, Takane ve Jung \(2017\)/); assert.match(app, /fn: g\.y/);
+});
+t('K2 PLS-POS çoklu başlangıç: her başlangıç tohumlu ve ayrı, seçilen çözüm en yüksek amaçlı, tek başlangıç eskisiyle aynı; diyalogda başlangıç sayısı', () => {
+  const rnd = PLSM.mulberry(11), nrm = () => { let a = 0; while (!a) a = rnd(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * rnd()); }, N = 240, cols = {}; ['x', 'y'].forEach((p) => [1, 2, 3].forEach((k) => (cols[p + k] = [])));
+  for (let i = 0; i < N; i++) { const X = nrm(), Y = (i < N / 2 ? 0.8 : -0.4) * X + nrm() * 0.5; [1, 2, 3].forEach((k) => { cols['x' + k].push(X * 0.85 + nrm() * 0.5); cols['y' + k].push(Y * 0.85 + nrm() * 0.5); }); }
+  const v = { ad: Object.keys(cols), cols: Object.values(cols) }, m = { yapilar: [{ ad: 'X', mod: 'A', gostergeler: ['x1', 'x2', 'x3'] }, { ad: 'Y', mod: 'A', gostergeler: ['y1', 'y2', 'y3'] }], yollar: [['X', 'Y']] }, sec = { K: 2, maxIter: 10, derinlik: 20, tohum: 5 };
+  const Q = PLSM.plsPos(m, v, {}, Object.assign({ tekrar: 4 }, sec)); assert.equal(Q.tekrar, 4); assert.equal(Q.amaclar.length, 4); assert.equal(Q.amac, Math.max(...Q.amaclar.filter(isFinite)));
+  const tek = PLSM.plsPos(m, v, {}, Object.assign({ tekrar: 1 }, sec)), Q2 = PLSM.plsPos(m, v, {}, Object.assign({ tekrar: 4 }, sec)); assert.equal(tek.amaclar.length, 1); assert.ok(Q.amac >= tek.amac - 1e-12); assert.deepEqual(Q.sinif, Q2.sinif);
+  assert.match(read(K + 'pls-app.js'), /tekrar: Rr/); assert.match(read(K + 'pls-cikti.js'), /başlangıç/);
+});
+t('K3 PROCESS Model 2, 3, 5, 59: sem-process.json referansı (statsmodels) I5 içinde koşar; PLS ve SEM diyaloglarında Z (ikinci düzenleyici) seçimi', () => {
+  const PF = JSON.parse(read('tests/fixtures/sem-process.json')), md = new Set(Object.entries(PF).filter(([k]) => k !== '_not').map(([, o]) => o.tanim.model)); [2, 3, 5, 59].forEach((n) => assert.ok(md.has(n), 'referansta yok: Model ' + n));
+  const prc = read('analiz/sem/kaynak/sem-process.js'); assert.match(prc, /IKI_W = \[2, 3\]/); assert.match(prc, /ILK = \[7, 8, 58, 59\]/);
+  for (const f of [K + 'pls-app.js', 'analiz/sem/kaynak/sem-app.js']) { const a = read(f); assert.match(a, /data-prc-zsat/); assert.match(a, /if \(!PRC\.MODELLER\[yeni\.model\]\.Z\) calis\.z = '';/); }
+});
+t('K4 grup bazlı kestirim ve CCA 8. adım: grup değişkeninin her değerinde ayrı PLS kestirimi ve kart; CCA öngörü geçerliği PLSpredict Q²predict ile', () => {
+  const app = read(K + 'pls-app.js'), ck = read(K + 'pls-cikti.js'); assert.match(app, /function grupDiyalog\(\)/); assert.match(app, /\['Grup bazlı kestirim…', grupDiyalog\]/); assert.match(app, /S\.sonuc\.gruplar = \{/);
+  assert.match(ck, /id: 'gruplar'/); assert.match(ck, /8\. Öngörü geçerliği \(Q²predict > 0\)/);
+  const a = crMod('yol'); assert.ok(a.yapilar.length >= 2); /* grup başına kestirim motorun kendisi: alt kümede aynı kestir çağrısı */ const yari = { ad: cr.ad, cols: cr.cols.map((c) => c.slice(0, 200)) }, b = PLSM.kestir(crM, yari, {}); assert.equal(b.satirIx.length <= 200, true);
+});
+t('K5 Türkiye araçları PLS\'te: Veri menüsü (anket, KVKK, evren, Harman + tam eşdoğrusallık VIF), Word biçimi, ✦ Açıkla (uygulama: pls), Türkçe rehber; tam VIF = 1/(1 − R²) bağımsız regresyonla', () => {
+  const app = read(K + 'pls-app.js'), TRA = require(path.join(kok, 'analiz/ortak/tr-araclar.js')); assert.ok(B.SIRA.includes('../../ortak/tr-araclar.js'));
+  ["TRA.anketDiyalog(traApi)", "TRA.kvkkDiyalog(traApi, 'Acadex PLS')", "TRA.evrenDiyalog(traApi)", "TRA.harmanDiyalog(traApi", "TRA.wordAyarDiyalog(traApi)", "TRA.tamVifHtml(TRA.tamVif(S.sonuc.r.puan, S.sonuc.r.yapilar))", "TRA.rehber('pls', k.id)"].forEach((k) => assert.ok(app.includes(k), k));
+  const gov = app.slice(app.indexOf('function aiGovde'), app.indexOf('async function aiAcikla')); assert.match(gov, /uygulama: 'pls'/); assert.doesNotMatch(gov, /S\.veri|cols/); assert.deepEqual([...app.matchAll(/functions\.invoke\(([^,]+)/g)].map((m) => m[1]), ['AI.FN']);
+  const fn = read('supabase/functions/analiz-acikla/index.ts'); assert.match(fn, /const pls = b\.uygulama === 'pls'/); assert.match(fn, /SISTEM\(dil, sem, pls\)/); assert.match(fn, /öğretmen, sınıf, ödev ya da birine iletme lafı etme/);
+  const r = crMod('yol'), V = TRA.tamVif(r.puan, r.yapilar), N = r.puan[0].length;
+  r.puan.forEach((y, j) => { const xs = r.puan.filter((_, i) => i !== j), X = Array.from({ length: N }, (_, n) => [1, ...xs.map((c) => c[n])]), p = X[0].length, XtX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, row) => s + row[a] * row[b], 0))), Xty = Array.from({ length: p }, (_, a) => X.reduce((s, row, n) => s + row[a] * y[n], 0));
+    const A = XtX.map((row, i) => [...row, Xty[i]]); for (let c = 0; c < p; c++) { let q = c; for (let i = c + 1; i < p; i++) if (Math.abs(A[i][c]) > Math.abs(A[q][c])) q = i; [A[c], A[q]] = [A[q], A[c]]; for (let i = 0; i < p; i++) if (i !== c) { const f = A[i][c] / A[c][c]; for (let k = c; k <= p; k++) A[i][k] -= f * A[c][k]; } }
+    const b = A.map((row, i) => row[p] / row[i]), yh = X.map((row) => row.reduce((s, x, i) => s + x * b[i], 0)), m = y.reduce((s, x) => s + x, 0) / N, r2 = 1 - y.reduce((s, x, n) => s + (x - yh[n]) ** 2, 0) / y.reduce((s, x) => s + (x - m) ** 2, 0);
+    assert.ok(Math.abs(V[j].vif - 1 / (1 - r2)) < 1e-8, `${V[j].yapi}: ${V[j].vif} ≠ ${1 / (1 - r2)}`); });
+});
+
 /* --- F: SmartPLS yakınlığı --- */
 t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur, eksikler bir faza bağlı', () => {
   const k = JSON.parse(read('tests/fixtures/pls-kapsam.json')); let tw = 0, kw = 0, n = 0, tam = 0;
@@ -474,7 +515,7 @@ t('F1 SmartPLS yakınlık ölçüsü: her "var" maddesinin kod kanıtı bulunur,
     else assert.ok(o.faz > k.guncel_faz || o.faz === 0, 'faz geçti ama yok: ' + o.ad);
     tw += o.agirlik; kw += o.agirlik * o.durum; n++; tam += o.durum; }
   const yuzde = (100 * kw) / tw, sayi = (100 * tam) / n; console.log(`    SmartPLS yakınlığı (Faz ${k.guncel_faz}): kullanım ağırlıklı %${yuzde.toFixed(1)}, özellik sayısı %${sayi.toFixed(1)} (${n} madde)`);
-  assert.ok(yuzde >= 98);
+  assert.ok(yuzde >= 99.5);
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`); if (kal) process.exit(1);
