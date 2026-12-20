@@ -6463,6 +6463,183 @@ const MARKA = (() => {
 
 
 /* ==========================================================================
+   Acadex Analiz · bilgi (ⓘ) düğmesi (analiz/ortak/bilgi.js), 20.12.2026 — Stat, SEM, PLS ve Power ortak
+   Her analizin / menü öğesinin / çıktı kartının yanında ⓘ: "Ne işe yarar? · Ne zaman kullanılır? · Varsayımlar ve dikkat ·
+   Nasıl okunur? · Kaynak" penceresi. Pencere tek (BILGI.ac), içerik uygulamaya göre:
+   - Stat: her analizin kendi yardım metni (AN[k].help) + grubu; menüde openAnalysis('k') çağıran her öğeye ⓘ eklenir.
+   - SEM / PLS: aşağıdaki SEM / PLS sözlüğü (kart kimliğiyle) + "Nasıl okunur?" için TRA.REHBER (tek kaynak, yinelenmez).
+   - Power: test kimliğiyle POWER sözlüğü + analiz türleri (TUR) + test ailesinin varsayımları.
+   Metinler genel yöntem bilgisidir; sayı üretmez, hesap yapmaz. DOM'a yalnız açılan pencere için dokunur (Node testleri vm ile yükler).
+   Test: node tests/analiz-stat.js (B bölümü), tests/analiz-sem.js, tests/analiz-pls.js
+   ========================================================================== */
+const BILGI = (() => {
+  'use strict';
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const B = { ne: 'Ne işe yarar?', zaman: 'Ne zaman kullanılır?', varsayim: 'Varsayımlar ve dikkat', okuma: 'Nasıl okunur?', kaynak: 'Kaynak' };
+
+  /* ---------------- PLS (kart kimliği → içerik) ---------------- */
+  const PLS = {
+    ozet: { ne: 'Kestirilen modelin künyesi: gözlem, yapı, gösterge ve yol sayısı, algoritma ayarları, yakınsama.', zaman: 'Her analizden sonra önce buraya bakın: model yakınsadı mı, kaç gözlemle kestirildi?', varsayim: 'Yakınsamayan (300 yinelemede durma ölçütüne ulaşmayan) modelin sonuçları yorumlanmaz; gösterge ya da yapı tanımını gözden geçirin.' },
+    dis: { ne: 'Her göstergenin kendi yapısıyla ilişkisi: yansıtıcı yapılarda yük, biçimlendirici yapılarda ağırlık.', zaman: 'Ölçüm modelini değerlendirmenin ilk adımı (gösterge güvenirliği).', varsayim: 'Yük çıkarma kararı yalnız sayıya göre verilmez; kapsam geçerliğini bozmamalıdır.' },
+    guv: { ne: 'İç tutarlılık güvenirliği (Cronbach α, ρ_A, ρ_C) ve yakınsak geçerlik (AVE).', zaman: 'Yansıtıcı ölçüm modellerinde; biçimlendirici yapılarda anlamsızdır.', varsayim: 'α tüm yüklerin eşit olduğunu varsayar ve güvenirliği düşük gösterebilir; ρ_C üstten, ρ_A ikisinin arasında yer alır.' },
+    ayirt: { ne: 'Yapıların birbirinden ayrı kavramları ölçtüğünün kanıtı: HTMT oranı ve Fornell-Larcker ölçütü.', zaman: 'Yansıtıcı yapılar arasında, ölçüm modeli değerlendirmesinin son adımı.', varsayim: 'HTMT güven aralığı için bootstrap çalıştırın.' },
+    vif: { ne: 'Eşdoğrusallık: bir yordayıcının ötekilerle ne kadar örtüştüğü (varyans şişme faktörü).', zaman: 'Biçimlendirici göstergelerde ve yapısal modelde, yol katsayılarını yorumlamadan önce.', varsayim: 'Yüksek VIF katsayıları kararsız yapar ve işaretlerini değiştirebilir.' },
+    yol: { ne: 'Yapılar arası standartlaştırılmış etkiler (β) ve bootstrap ile anlamlılıkları.', zaman: 'Hipotez testi: her yol bir hipoteze karşılık gelir.', varsayim: 'PLS-SEM dağılım varsaymaz; anlamlılık yalnız bootstrap ile (en az 5.000 örneklem) sınanır.' },
+    r2: { ne: 'İçsel yapıların açıklanan varyansı (R² ve düzeltilmiş R²).', zaman: 'Yapısal modelin açıklama gücünü raporlamak için.', varsayim: 'R² yordayıcı eklendikçe artar; modelleri karşılaştırırken düzeltilmiş R² ya da bilgi ölçütlerine bakın.' },
+    f2: { ne: 'Bir yordayıcının R²’ye katkısı (Cohen f²).', zaman: 'Anlamlı yolların pratik önemini göstermek için.', varsayim: 'f² anlamlılık testi değildir; etki büyüklüğüdür.' },
+    q2: { ne: 'Blindfolding ile örneklem dışı yordama gücü (Stone-Geisser Q²).', zaman: 'Eski raporlama düzeninde; yeni çalışmalarda PLSpredict tercih edilir.', varsayim: 'Atlama uzaklığı gözlem sayısını tam bölmemelidir.' },
+    etki: { ne: 'Toplam etki = doğrudan + dolaylı; her yapı çifti için.', zaman: 'Aracı yapılar olan modellerde, bir yapının hedef üzerindeki bütün etkisini görmek için.', varsayim: 'Dolaylı etkinin anlamlılığı bootstrap güven aralığıyla okunur.' },
+    arac: { ne: 'Belirli dolaylı etkiler (X → M → Y zincirleri) ve aracılık türü.', zaman: 'Aracılık hipotezlerini test etmek için.', varsayim: 'Sobel testi yerine bootstrap güven aralığı kullanılır.' },
+    uyum: { ne: 'SRMR, d_ULS, d_G, NFI gibi model uyumu ölçütleri.', zaman: 'Hakem istediğinde ya da teyit amaçlı.', varsayim: 'PLS-SEM tahmine yöneliktir; uyum indeksleri CB-SEM’deki gibi ana karar ölçütü değildir.' },
+    tahmin: { ne: 'PLSpredict (k katlı çapraz geçerleme ile örneklem dışı tahmin) ve CVPAT.', zaman: 'Modelin tahmin gücünü raporlamak için (Shmueli ve ark., 2019).', varsayim: 'Kat sayısı ve tekrar sonuçları etkiler; varsayılan 10 kat, 10 tekrar.' },
+    micom: { ne: 'Ölçme değişmezliği: iki grupta yapıların aynı biçimde ölçüldüğü.', zaman: 'MGA’dan önce zorunludur.', varsayim: 'Permütasyon testidir; grup başına yeterli gözlem gerekir.' },
+    mga: { ne: 'Çok gruplu analiz: yol katsayılarının iki grupta farklı olup olmadığı.', zaman: 'Cinsiyet, sektör, ülke gibi gruplar arası karşılaştırmada.', varsayim: 'Önce MICOM ile en az kısmi ölçme değişmezliği gösterilmelidir.' },
+    ipma: { ne: 'Önem-performans haritası: hangi yapının hedefi en çok etkilediği ve ne kadar iyi performans gösterdiği.', zaman: 'Yönetsel öneri üretmek için (öncelik belirleme).', varsayim: 'Göstergelerin ölçek yönü aynı olmalı ve alt/üst sınırlar doğru girilmelidir.' },
+    cca: { ne: 'Doğrulayıcı bileşik analizi: yansıtıcı ölçüm modelinin adım adım doğrulanması.', zaman: 'Ölçek geliştirme ya da uyarlama çalışmalarında DFA’ya PLS karşılığı olarak.', varsayim: 'Adımların biri sağlanmazsa ölçüm modeli doğrulanmış sayılmaz.' },
+    bilgi: { ne: 'BIC, AIC, GM gibi model seçim ölçütleri.', zaman: 'Kuramsal olarak birbirine rakip modelleri karşılaştırırken.', varsayim: 'Küçük değer daha iyidir; ölçütler yalnız aynı veride karşılaştırılabilir.' },
+    cta: { ne: 'CTA-PLS: ölçüm modelinin yansıtıcı mı biçimlendirici mi olması gerektiğini sınayan kaybolan dörtlüler testi.', zaman: 'Ölçüm türü kuramsal olarak belirsiz olduğunda.', varsayim: 'Her yapıda en az 4 gösterge gerekir; sonuç kuramsal kararın yerini tutmaz.' },
+    fimix: { ne: 'Gözlenmeyen heterojenlik: veride farklı yapısal ilişkilere sahip gizli segmentler.', zaman: 'Tek modelin herkese uymadığından şüphelenildiğinde.', varsayim: 'Segment sayısı bilgi ölçütleriyle seçilir; segmentleri açıklayan değişken bulunmalıdır.' },
+    pos: { ne: 'PLS-POS: R²’yi en büyütecek biçimde gözlemleri segmentlere ayıran yöntem.', zaman: 'FIMIX’e tamamlayıcı olarak, biçimlendirici yapılar da varken.', varsayim: 'Yerel en iyiye takılabilir; çoklu başlangıç kullanılır.' },
+    kopula: { ne: 'Gauss kopula ile içsellik testi: bir yordayıcının hata terimiyle ilişkili olup olmadığı.', zaman: 'Hakem içsellik sorunu sorduğunda (Hult ve ark., 2018).', varsayim: 'Yordayıcı normal dağılmamalıdır; normal ise test çalışmaz.' },
+    gsca: { ne: 'Genelleştirilmiş yapılandırılmış bileşen analizi; GSCA_M ölçüm hatasını ayırır.', zaman: 'PLS-SEM’e alternatif bileşen temelli bir kestirim istendiğinde.', varsayim: 'GSCA_M yalnız yansıtıcı yapılarla çalışır.' },
+    gruplar: { ne: 'Grup değişkeninin her değeri için ayrı PLS kestirimi ve isteğe bağlı bootstrap.', zaman: 'Grupların sonuçlarını yan yana görmek için.', varsayim: 'İki grubun farkının anlamlılığı için MGA kullanılır.' },
+    guc: { ne: 'En az örneklem büyüklüğü (ters karekök) ve güç.', zaman: 'Veri toplamadan önce ya da örneklemin yeterliğini savunmak için.', varsayim: 'En küçük beklenen yol katsayısı gerçekçi girilmelidir.' },
+    tanim: { ne: 'Göstergelerin ortalama, standart sapma, çarpıklık, basıklık ve eksik değer sayıları.', zaman: 'Veriyi tanıtmak için (yöntem bölümü).', varsayim: 'PLS-SEM normallik varsaymaz; aşırı çarpıklık yine de bootstrap’ı etkileyebilir.' },
+    kor: { ne: 'Yapı puanları arasındaki korelasyonlar.', zaman: 'Fornell-Larcker tablosu ve betimsel bilgi için.', varsayim: '' },
+    puan: { ne: 'Her gözlemin yapı puanları.', zaman: 'Başka analizlerde (regresyon, kümeleme) kullanmak için.', varsayim: 'Puanlar standartlaştırılmıştır.' },
+    standartsiz: { ne: 'Ölçeğin kendi birimindeki (standartlaştırılmamış) yol katsayıları ve yükler.', zaman: 'Etkiyi göstergelerin özgün biriminde yorumlamak için.', varsayim: '' },
+    asama1: { ne: 'Üst düzey yapıların birinci aşama ölçüm modeli.', zaman: 'İki aşamalı yaklaşımla üst düzey yapı kurulduğunda.', varsayim: 'Alt boyutların güvenirlik ve geçerliği önce bu aşamada sağlanmalıdır.' },
+    pca: { ne: 'Göstergelerin temel bileşenler analizi.', zaman: 'Keşfedici amaçla ya da tek boyutluluğu yoklamak için.', varsayim: 'Doğrulayıcı analiz yerine geçmez.' },
+    regresyon: { ne: 'Gözlenen değişkenlerle EKK doğrusal regresyon.', zaman: 'Model gizil yapı içermediğinde.', varsayim: 'Doğrusallık, hataların bağımsızlığı ve sabit varyans.' },
+    lojistik: { ne: 'İkili bağımlı değişken için lojistik regresyon.', zaman: 'Sonuç evet/hayır biçimindeyse.', varsayim: 'Gözlemler bağımsız; olay başına yeterli gözlem.' },
+    process: { ne: 'Hayes PROCESS koşullu süreç analizi: aracılık, düzenleyicilik ve ikisinin birleşimi.', zaman: 'Gözlenen (ölçek puanı) değişkenlerle aracılık / düzenleyicilik hipotezlerinde.', varsayim: 'EKK varsayımları; dolaylı etkiler yüzdelik bootstrap ile sınanır.' },
+    apa: { ne: 'Hesaplanan sayılardan kurulan APA 7 bulgular metni taslağı.', zaman: 'Bulgular bölümünü yazmaya başlarken.', varsayim: 'Yorum ve kuramsal bağlam sizin; metin yalnız sayıları aktarır.' },
+    iz: { ne: 'Kestirimin adım adım hesap izi (yineleme, ağırlıklar).', zaman: 'Sonucu denetlemek ya da öğretmek için.', varsayim: '' },
+    'tra-harman': { ne: 'Ortak yöntem varyansı: Harman tek faktör testi ve tam eşdoğrusallık VIF.', zaman: 'Bütün değişkenler aynı anketle aynı kişilerden toplandıysa.', varsayim: 'Test asgari bir denetimdir; anket tasarımındaki önlemleri de yazın.' },
+    'tra-evren': { ne: 'Evren büyüklüğüne göre gerekli örneklem (oran kestirimi).', zaman: 'Yöntem bölümünde örneklemi gerekçelendirmek için.', varsayim: 'Model testleri için güç analizi ayrıca gerekir.' },
+    'tra-kvkk': { ne: 'KVKK ve etik beyanı metni.', zaman: 'Yöntem bölümü için.', varsayim: 'Etik kurul bilgisini kendiniz ekleyin.' }
+  };
+  /* ---------------- SEM ---------------- */
+  const SEM = {
+    ozet: { ne: 'Modelin künyesi: gözlem, serbest parametre, serbestlik derecesi, kestirim yöntemi ve χ².', zaman: 'Her kestirimden sonra önce buraya bakın.', varsayim: 'sd < 0 ise model tanımlanmamıştır; sd = 0 ise uyum test edilemez.' },
+    uyum: { ne: 'Mutlak, artırmalı ve yalınlık uyum indeksleri (χ²/sd, CFI, TLI, RMSEA, SRMR…).', zaman: 'Ölçüm ve yapısal modelin veriye uyumunu raporlamak için.', varsayim: 'Eşikler kesin kural değildir; birkaç ölçüt birlikte değerlendirilir.' },
+    olcut: { ne: 'Uyum ölçütlerinin yayımlanmış eşik değerleri ve kaynakları.', zaman: 'Yöntem bölümünde ölçüt gerekçesi verirken.', varsayim: '' },
+    tahmin: { ne: 'Regresyon ağırlıkları, kovaryanslar, varyanslar; standart hata, C.R. ve p.', zaman: 'Faktör yüklerini ve yol katsayılarını yorumlamak için.', varsayim: 'ML kestirimi çok değişkenli normallik varsayar; ihlalde bootstrap ya da sağlam düzeltme kullanın.' },
+    gecer: { ne: 'Yakınsak ve ayırt edici geçerlik: CR, AVE, MSV, HTMT, Fornell-Larcker.', zaman: 'DFA sonrasında ölçüm modelinin geçerliğini raporlarken.', varsayim: '' },
+    araci: { ne: 'Dolaylı, doğrudan ve toplam etkiler ile bootstrap güven aralıkları.', zaman: 'Aracılık hipotezlerinde.', varsayim: 'Bootstrap gerektirir (Analiz › Bootstrap).' },
+    etki: { ne: 'Doğrudan, dolaylı ve toplam etki matrisleri.', zaman: 'Karmaşık yol modellerinde etkileri ayrıştırmak için.', varsayim: '' },
+    mi: { ne: 'Değişiklik indeksleri: hangi parametre serbest bırakılırsa χ² ne kadar düşer.', zaman: 'Uyum zayıfsa olası kuramsal gerekçeli değişiklikleri görmek için.', varsayim: 'Kuramsız değişiklik modeli veriye özgü kılar (aşırı uyum).' },
+    normal: { ne: 'Tek ve çok değişkenli normallik (çarpıklık, basıklık, Mardia) ve Mahalanobis uç değerleri.', zaman: 'ML kestirimi öncesinde varsayım denetimi için.', varsayim: '' },
+    degismez: { ne: 'Ölçme değişmezliği: biçimsel, metrik, skaler, katı modeller ve farkları.', zaman: 'Grupları (cinsiyet, ülke) karşılaştırmadan önce.', varsayim: 'Grup ortalamalarını karşılaştırmak için en az skaler değişmezlik gerekir.' },
+    hipotez: { ne: 'Hipotezlere karşılık gelen yolların özet tablosu (desteklendi / desteklenmedi).', zaman: 'Bulgular bölümünde hipotez sonuçlarını özetlemek için.', varsayim: '' },
+    boot: { ne: 'Bootstrap standart hataları ve güven aralıkları (yüzdelik ve yanlılığı düzeltilmiş).', zaman: 'Normallik ihlalinde ve dolaylı etkilerde.', varsayim: 'En az 2.000 örneklem önerilir.' },
+    bayes: { ne: 'Bayesçi kestirim: sonsal dağılım özetleri ve güvenilir aralıklar.', zaman: 'Küçük örneklemde ya da önsel bilgi kullanılacaksa.', varsayim: 'Önsel dağılım seçimi raporlanmalıdır.' },
+    karsi: { ne: 'İç içe modellerin χ² farkı ve bilgi ölçütleriyle karşılaştırılması.', zaman: 'Rakip modeller arasında seçim yaparken.', varsayim: 'χ² farkı yalnız iç içe modellerde geçerlidir.' },
+    eksik: { ne: 'Eksik veri örüntüsü ve FIML kestirimi.', zaman: 'Veride eksik değer varsa.', varsayim: 'FIML, verinin rastgele eksik (MAR) olduğunu varsayar.' },
+    coklu: { ne: 'Çoklu atama ile kestirim ve Rubin kurallarıyla birleştirme.', zaman: 'Eksik veriyi FIML dışında ele almak için.', varsayim: 'MAR varsayımı.' },
+    saglam: { ne: 'Satorra-Bentler ölçeklenmiş χ² ve sağlam standart hatalar.', zaman: 'Normallik ihlal edildiğinde.', varsayim: '' },
+    sirali: { ne: 'Sıralı (Likert) göstergeler için WLSMV kestirimi.', zaman: '5 ve daha az kategorili, çarpık Likert verisinde.', varsayim: 'Yeterli örneklem gerekir.' },
+    karisim: { ne: 'Gizil sınıf / karışım modeli.', zaman: 'Gözlenmeyen alt gruplar arandığında.', varsayim: 'Sınıf sayısı bilgi ölçütleri ve entropiyle seçilir.' },
+    arama: { ne: 'Belirtim araması: aday modellerin otomatik karşılaştırılması.', zaman: 'Keşfedici aşamada.', varsayim: 'Bulunan model kuramla desteklenmeli ve yeni veride sınanmalıdır.' },
+    moment: { ne: 'Örneklem ve modelin öngördüğü kovaryans / ortalama matrisleri.', zaman: 'Uyumsuzluğun nerede olduğunu görmek için.', varsayim: '' },
+    artik: { ne: 'Artık (kalıntı) kovaryanslar.', zaman: 'Uyum bozukluğunun kaynağını bulmak için.', varsayim: 'Standartlaştırılmış artıklarda |2,58| üstü dikkat ister.' },
+    ortalama: { ne: 'Ortalamalar ve kesişimler.', zaman: 'Ortalama yapısı içeren modellerde (değişmezlik, gizil ortalama).', varsayim: '' },
+    puan: { ne: 'Faktör puanı ağırlıkları.', zaman: 'Gizil değişken puanı hesaplamak için.', varsayim: '' },
+    tanim: { ne: 'Kullanıcının tanımladığı parametreler (ör. dolaylı etki = a*b).', zaman: 'Özel etkileri test etmek için.', varsayim: 'Anlamlılık için bootstrap kullanın.' },
+    kararlilik: { ne: 'Yinelemeli (geri beslemeli) modellerin kararlılık indeksi.', zaman: 'Karşılıklı nedensellik içeren modellerde.', varsayim: '1’den küçük olmalıdır.' },
+    kovest: { ne: 'Kestirimlerin kovaryans ve korelasyon matrisi.', zaman: 'Parametreler arası bağımlılığı denetlemek için.', varsayim: '' },
+    notlar: { ne: 'Kestirim uyarıları ve model notları.', zaman: 'Her zaman göz atın: Heywood durumu, tanımlanma sorunları burada görünür.', varsayim: '' },
+    soz: { ne: 'Modelin lavaan sözdizimi.', zaman: 'R’de yeniden üretmek ya da ek olarak sunmak için.', varsayim: '' },
+    program: { ne: 'Program çıktısı.', zaman: '', varsayim: '' },
+    process: PLS.process,
+    'ek-harman': PLS['tra-harman'], 'ek-evren': PLS['tra-evren'], 'ek-kvkk': PLS['tra-kvkk']
+  };
+  /* ---------------- Power: analiz türleri, aileler, testler ---------------- */
+  const TUR = { apriori: 'İstenen güce (çoğunlukla .80) ulaşmak için gereken en az örneklem büyüklüğü. Veri toplamadan önce yapılır; tezlerde en çok kullanılan türdür.', posthoc: 'Elde edilen örneklem ve etki büyüklüğüyle ulaşılan güç. Yalnız gözlenen etkiden hesaplanan "gözlenen güç" bilgi vermez; kuramsal ya da önceki çalışmalardan gelen etki kullanın.', duyarlilik: 'Mevcut örneklemle istenen güçte saptanabilecek en küçük etki büyüklüğü. Örneklem önceden belli olduğunda (ör. bir okulun tüm öğrencileri) en dürüst raporlama budur.', olcut: 'Belirli bir güç için gereken α düzeyi.', uzlasma: 'β/α oranına göre α ve gücü birlikte belirler; örneklem sınırlıyken kullanılır.' };
+  const AILE = { t: 'Ortalamalar ve regresyon katsayıları; normal dağılım ve (bağımsız gruplarda) varyans eşitliği varsayılır.', F: 'Varyans analizi ve regresyon; normallik, varyansların eşitliği ve gözlemlerin bağımsızlığı varsayılır.', x2: 'Olumsallık tabloları ve varyans testleri; beklenen frekansların yeterince büyük olduğu varsayılır.', z: 'Büyük örneklem yaklaşımı (korelasyon farkları, oranlar, lojistik ve Poisson regresyon).', exact: 'Kesin (binom) dağılıma dayanan testler; küçük örneklemde ve oranlarda.', sem: 'Yapısal eşitlik modeli, aracılık ve eşdeğerlik testleri için güç.' };
+  const POWER = {
+    t_bagimsiz: ['İki bağımsız grubun ortalamaları farklı mı (bağımsız örneklem t testi)?', 'Deney ve kontrol grubu, kadın ve erkek karşılaştırması.'],
+    t_bag: ['Aynı kişilerin iki ölçümü arasında fark var mı (eşleştirilmiş t testi)?', 'Ön test ve son test karşılaştırması.'],
+    t_ort1: ['Bir grubun ortalaması belirli bir değerden farklı mı?', 'Ölçek ortalamasının orta noktadan (ör. 3) farkı.'],
+    t_nb: ['İkili bir değişkenle sürekli bir değişken arasındaki nokta çift serili korelasyon.', 'Cinsiyet ile başarı puanı ilişkisi.'],
+    t_egim1: ['Tek yordayıcılı regresyonda eğimin sıfırdan farkı.', 'Çalışma süresinin başarıyı yordaması.'],
+    t_egim2: ['İki grubun regresyon eğimleri farklı mı?', 'Bir etkinin iki ülkede aynı güçte olup olmadığı.'],
+    t_regk: ['Çoklu regresyonda tek bir katsayının sıfırdan farkı.', 'Diğer değişkenler sabitken bir yordayıcının katkısı.'],
+    w_ort1: ['Tek örneklem Wilcoxon işaretli sıralar testi (normal olmayan veri).', 'Ortanca değerin belirli bir değerden farkı.'],
+    w_bag: ['Eşleştirilmiş Wilcoxon testi (normal olmayan ön-son test).', 'Küçük ve çarpık ön-son test verisi.'],
+    w_mwu: ['Mann-Whitney U testi (iki bağımsız grup, normal olmayan veri).', 'Sıralı ya da çarpık veride iki grup karşılaştırması.'],
+    t_genel: ['Merkezî olmayan t dağılımı parametresinden genel güç.', 'Özel tasarımlarda, parametre biliniyorsa.'],
+    f_anova1: ['Tek yönlü ANOVA: k grubun ortalamaları eşit mi?', 'Üç ya da daha fazla öğretim yönteminin karşılaştırılması.'],
+    f_anova_ozel: ['Çok faktörlü ANOVA’da ana etkiler ve etkileşimler.', '2 × 3 deneysel desen.'],
+    f_ancova: ['Ortak değişkenle düzeltilmiş ANOVA (ANCOVA).', 'Ön test puanı kontrol edilerek son test karşılaştırması.'],
+    f_rm_ara: ['Tekrarlı ölçümler ANOVA’da gruplar arası etki.', 'Deney ve kontrol grubunun tüm ölçümlerdeki ortalama farkı.'],
+    f_rm_ic: ['Tekrarlı ölçümler ANOVA’da zaman (grup içi) etkisi.', 'Üç ölçüm zamanı arasında değişim.'],
+    f_rm_etk: ['Tekrarlı ölçümler ANOVA’da grup × zaman etkileşimi.', 'Değişimin gruplar arasında farklı olup olmadığı (deneysel tezlerin ana sorusu).'],
+    f_hot1: ['Hotelling T²: tek grubun ortalama vektörü.', 'Birden çok bağımlı değişkenin birlikte test edilmesi.'],
+    f_hot2: ['Hotelling T²: iki grubun ortalama vektörleri.', 'İki grubun birden çok değişkende birlikte karşılaştırılması.'],
+    f_manova: ['MANOVA genel etkiler.', 'Birden çok bağımlı değişkenli grup karşılaştırması.'],
+    f_manova_ozel: ['MANOVA özel etkiler ve etkileşimler.', 'Çok faktörlü MANOVA desenleri.'],
+    f_rmm_ara: ['Tekrarlı ölçümler MANOVA: gruplar arası etki.', 'Çok değişkenli tekrarlı ölçümler.'],
+    f_rmm_ic: ['Tekrarlı ölçümler MANOVA: grup içi etki.', 'Çok değişkenli tekrarlı ölçümler.'],
+    f_rmm_etk: ['Tekrarlı ölçümler MANOVA: iç-arası etkileşim.', 'Çok değişkenli tekrarlı ölçümler.'],
+    f_r2: ['Çoklu regresyonda R² sıfırdan farklı mı?', 'Birkaç yordayıcının birlikte bağımlı değişkeni açıklaması.'],
+    f_r2artis: ['Hiyerarşik regresyonda eklenen değişkenlerin R² artışı.', 'Kontrol değişkenlerinden sonra ana değişkenlerin katkısı.'],
+    f_var2: ['İki varyans eşit mi (F testi)?', 'İki grubun puan dağılımının yayılımı.'],
+    f_genel: ['Merkezî olmayan F dağılımından genel güç.', 'Özel tasarımlar.'],
+    k_uyum: ['Ki-kare uyum iyiliği ve bağımsızlık testleri.', 'Kategorik değişkenler arası ilişki (çapraz tablo).'],
+    k_var: ['Bir varyansın belirli bir değerden farkı.', 'Ölçüm tutarlılığının bir standarda göre sınanması.'],
+    k_genel: ['Merkezî olmayan χ² dağılımından genel güç.', 'Özel tasarımlar.'],
+    z_r2: ['İki bağımsız grubun korelasyon katsayıları farklı mı?', 'İki ülkede aynı ilişkinin gücü.'],
+    z_rbag: ['Aynı örneklemde ortak bir değişkeni paylaşan iki korelasyon farklı mı?', 'X’in Y ile ve Z’nin Y ile ilişkisinin karşılaştırılması.'],
+    z_rbag0: ['Aynı örneklemde ortak değişkeni olmayan iki korelasyonun farkı.', 'İki ayrı değişken çiftinin ilişki gücü.'],
+    z_genel: ['Normal dağılımdan genel güç.', 'Özel tasarımlar.'],
+    t_kesisim: ['İki grubun regresyon kesişimlerinin farkı.', 'Eğimler eşitken gruplar arası düzey farkı.'],
+    e_r: ['Korelasyonun sıfırdan (ya da bir değerden) farkı; kesin dağılımla.', 'İki ölçek puanı arasındaki ilişki (korelasyonel tezler).'],
+    e_regrast: ['Rastgele yordayıcılı çoklu regresyon (kesin).', 'Yordayıcıların da örneklemden geldiği gözlemsel çalışmalar.'],
+    e_binom: ['Bir oranın belirli bir değerden farkı (binom testi).', 'Bir uygulamayı tercih edenlerin oranının %50’den farkı.'],
+    e_isaret: ['İşaret testi.', 'Eşleştirilmiş veride yalnız artış / azalış yönü.'],
+    e_genel: ['Genel binom testi.', 'Özel tasarımlar.'],
+    e_mcnemar: ['Eşleştirilmiş iki oran (McNemar).', 'Eğitimden önce ve sonra "evet" diyenlerin oranı.'],
+    e_fisher: ['İki bağımsız oranın farkı (Fisher kesin testi).', 'Küçük örneklemde 2 × 2 tablo.'],
+    e_kosulsuz: ['İki bağımsız oran, koşulsuz kesin test.', 'Fisher testine göre daha güçlü küçük örneklem karşılaştırması.'],
+    e_kosulsuz_ofset: ['İki bağımsız oranda üstünlük / eşit olmama testi.', 'Yeni yöntemin eskisinden belirli bir paydan daha kötü olmadığını göstermek.'],
+    z_oran2: ['İki bağımsız oranın farkı (büyük örneklem).', 'İki grupta bir davranışın görülme oranı.'],
+    z_lojistik: ['Lojistik regresyonda bir yordayıcının etkisi (odds oranı).', 'Risk faktörünün ikili bir sonucu yordaması.'],
+    z_poisson: ['Poisson regresyonunda bir yordayıcının etkisi.', 'Sayım verisi (olay sayısı).'],
+    z_tetra: ['Tetrakorik korelasyon.', 'İki ikili değişkenin altında yatan sürekli ilişkiler.'],
+    sem_rmsea: ['SEM’de RMSEA’ya dayalı model uyum testinin gücü (MacCallum, Browne ve Sugawara, 1996).', 'DFA ve yapısal model içeren tezlerde örneklemi gerekçelendirmek.'],
+    sem_fark: ['İç içe iki SEM modelinin farkını saptama gücü.', 'Rakip modellerin karşılaştırılması.'],
+    mc_aracilik: ['Basit aracılık modelinde dolaylı etki için Monte Carlo güç.', 'Aracılık hipotezi olan tezler.'],
+    pls_kok: ['PLS-SEM için en az örneklem (ters karekök yöntemi).', 'PLS-SEM kullanan tezlerde örneklemi gerekçelendirmek.'],
+    t_tost2: ['Eşdeğerlik testi (TOST): iki grubun pratik olarak aynı olduğunu göstermek.', 'Yeni yöntemin eskisi kadar etkili olduğunu iddia etmek.'],
+    t_tost1: ['Eşleştirilmiş / tek örneklem eşdeğerlik testi.', 'Ön ve son ölçümün eşdeğer olduğunu göstermek.']
+  };
+  const POWER_KART = { girdi: 'Testin girdileri: etki büyüklüğü, α (I. tip hata), güç (1 − β) ve tasarıma özgü parametreler. Etki büyüklüğünü önceki çalışmalardan ya da Cohen’in (1988) ölçütlerinden alın; "Belirle" düğmesi ortalama ve SS’den hesaplar.', cikti: 'Seçilen analiz türüne göre hesaplanan değerler: merkezî olmama parametresi, kritik değer, serbestlik dereceleri, toplam örneklem ve gerçek güç.', dagilim: 'H0 (kırmızı) ve H1 (mavi) altındaki dağılımlar; kritik değerin sağında kalan H1 alanı güçtür.', egri: 'Örneklem büyüklüğü (ya da etki) değiştikçe gücün nasıl değiştiği; tezde örneklem gerekçesi olarak sunulabilir.', rapor: 'Yöntem bölümüne konulacak paragraf ve kaynakça; sayılar hesaplanan değerlerdir.', protokol: 'Yapılan bütün hesapların kaydı; rapora ve ek dosyaya aktarılabilir.' };
+
+  /* ---------------- pencere ---------------- */
+  const CSS = `.bilgi-d{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line,#ccd);background:transparent;color:var(--mute,#667);font:600 11px/1 system-ui,sans-serif;cursor:pointer;padding:0;margin-left:6px;flex:none;vertical-align:middle}.bilgi-d:hover,.bilgi-d:focus-visible{color:var(--acc,#06c);border-color:var(--acc,#06c);outline:none}
+.bilgi-s{position:fixed;inset:0;z-index:9999;background:rgba(10,14,25,.45);display:flex;align-items:center;justify-content:center;padding:16px}.bilgi-k{background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccd);border-radius:14px;box-shadow:var(--shadow,0 20px 60px rgba(0,0,0,.3));max-width:560px;width:100%;max-height:82vh;overflow:auto;padding:18px 20px 16px;font-size:.9rem;line-height:1.55}
+.bilgi-k .bk-u{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc,#06c);font-weight:700}.bilgi-k h3{margin:2px 0 10px;font-size:1.08rem}.bilgi-k h4{margin:12px 0 2px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mute,#667)}.bilgi-k p{margin:2px 0}.bilgi-k .bk-x{float:right;border:0;background:transparent;color:var(--mute,#667);font-size:1.1rem;cursor:pointer}.bilgi-k .bk-a{margin-top:14px;font-size:.75rem;color:var(--faint,#889)}
+.mi .bilgi-d{margin-left:auto;margin-right:-2px}.mi-bilgi-var{display:flex!important;align-items:center;gap:6px}`;
+  let cssTamam = false;
+  function stil() { if (cssTamam || typeof document === 'undefined') return; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); cssTamam = true; }
+  const dugme = (veri, etiket) => `<button type="button" class="bilgi-d" ${veri} aria-label="${esc(etiket || 'Bilgi')}" title="${esc(etiket || 'Bilgi')}">ⓘ</button>`;
+  /* o: { ust, baslik, ne, zaman, varsayim, okuma, kaynak, html } (html varsa bölümlerin önüne konur, HTML olarak) */
+  function html(o) { const bol = (k) => (o[k] ? `<h4>${B[k]}</h4><p>${esc(o[k])}</p>` : '');
+    return `<button class="bk-x" data-bk-x aria-label="Kapat">✕</button>${o.ust ? `<div class="bk-u">${esc(o.ust)}</div>` : ''}<h3>${esc(o.baslik || '')}</h3>${o.html || ''}${bol('ne')}${bol('zaman')}${bol('varsayim')}${bol('okuma')}${bol('kaynak')}<div class="bk-a">Bu açıklama genel yöntem bilgisidir; tezinizde danışmanınızın ve kaynaklarınızın önerisine uyun.</div>`; }
+  function ac(o) { if (typeof document === 'undefined' || !o) return; stil(); kapat(); const s = document.createElement('div'); s.className = 'bilgi-s'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.innerHTML = `<div class="bilgi-k">${html(o)}</div>`;
+    const once = document.activeElement; s.onclick = (e) => { if (e.target === s || e.target.closest('[data-bk-x]')) kapat(); }; s._tus = (e) => { if (e.key === 'Escape') kapat(); }; document.addEventListener('keydown', s._tus); s._once = once; document.body.appendChild(s); const x = s.querySelector('[data-bk-x]'); x && x.focus(); }
+  function kapat() { if (typeof document === 'undefined') return; document.querySelectorAll('.bilgi-s').forEach((s) => { document.removeEventListener('keydown', s._tus); s.remove(); if (s._once && s._once.focus) s._once.focus(); }); }
+  /* uygulamaya göre içerik */
+  function pls(id, baslik) { const k = PLS[id] || (String(id).startsWith('tra-') ? PLS[id] : null); if (!k) return null; return Object.assign({ ust: 'Acadex PLS', baslik }, k, { okuma: (typeof TRA !== 'undefined' && TRA.REHBER.pls[id]) || k.okuma || '' }); }
+  function sem(id, baslik) { const k = SEM[id]; if (!k) return null; return Object.assign({ ust: 'Acadex SEM', baslik }, k, { okuma: (typeof TRA !== 'undefined' && TRA.REHBER.sem[id]) || k.okuma || '' }); }
+  function power(T, tur) { const p = POWER[T.id] || ['', '']; return { ust: 'Acadex Power · ' + ((typeof PW !== 'undefined' && PW.AILE[T.aile] && PW.AILE[T.aile].tr) || ''), baslik: T.ad.tr, ne: p[0], zaman: p[1] ? 'Örnek: ' + p[1] : '', varsayim: AILE[T.aile] || '', okuma: tur && TUR[tur] ? `${(typeof PW !== 'undefined' && PW.TUR[tur] ? PW.TUR[tur].tr : tur)}: ${TUR[tur]}` : '', kaynak: 'Faul, Erdfelder, Lang ve Buchner (2007, 2009); Cohen (1988).' }; }
+  function stat(def) { if (!def) return null; return { ust: 'Acadex Stat · ' + (def.group || ''), baslik: def.title, html: `<div class="bk-h">${def.help || ''}</div>` }; }
+  return { ac, kapat, html, dugme, stil, pls, sem, power, stat, PLS, SEM, POWER, POWER_KART, TUR, AILE };
+})();
+
+
+/* ==========================================================================
    Acadex Stat · Türkiye araçları arayüzü (ek12.js), 20.12.2026
    Çekirdek ortak dosyada: analiz/ortak/tr-araclar.js (TRA; SEM ve PLS de kullanır).
    Veri ▸ KVKK anonimleştirme · Dönüştür ▸ Anket dosyasını dönüştür · Analiz ▸ Evrene göre örneklem, Harman tek faktör.
@@ -6507,6 +6684,433 @@ const statTra = {
 };
 function dlgKvkk() { TRA.kvkkDiyalog(statTra, 'Acadex Stat'); }
 function dlgAnket() { TRA.anketDiyalog(statTra); }
+
+/* ==========================================================================
+   Acadex Stat · yeni yöntem çekirdekleri (karar.js), 20.12.2026 — DOM'suz, saf hesap (Node testleri vm ile yükler)
+   KARAR.ckkv : çok kriterli karar verme — ağırlık (Entropi, CRITIC, AHP), sıralama (TOPSIS, VIKOR, MOORA), DEMATEL
+   KARAR.irt  : Madde Tepki Kuramı — Rasch (a = 1), 1PL (ortak a), 2PL, Aşamalı Tepki Modeli (GRM); MML-EM, EAP, infit/outfit
+   KARAR.qca  : fsQCA — doğrudan kalibrasyon, gereklilik, doğruluk tablosu, Quine–McCluskey (karmaşık / yalın / ara çözüm)
+   KARAR.nitel: nitel kodlama — kod sıklığı, tema-kod tablosu, eş oluşum, kodlayıcılar arası uyum (Cohen κ, Miles-Huberman), kelime sıklığı
+   KARAR.biblio: bibliyometri — WoS düz metin / Scopus CSV okuma, yıllık üretim, Lotka, Bradford, h-indeks, ortak yazarlık / anahtar kelime ağı
+   Arayüz: ek13.js. Doğrulama: tests/analiz-stat.js (Y bölümü) + tests/fixtures/stat-karar-ref.py (bağımsız Python hesabı).
+   ========================================================================== */
+const KARAR = (() => {
+  'use strict';
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const sira = (v, artan) => { const ix = v.map((_, i) => i).sort((a, b) => (artan ? v[a] - v[b] : v[b] - v[a])); const r = new Array(v.length); let i = 0; while (i < ix.length) { let j = i; while (j + 1 < ix.length && Math.abs(v[ix[j + 1]] - v[ix[i]]) < 1e-12) j++; for (let k = i; k <= j; k++) r[ix[k]] = (i + j) / 2 + 1; i = j + 1; } return r; };
+  const spearman = (a, b) => { const ra = sira(a, true), rb = sira(b, true), n = a.length, ma = sum(ra) / n, mb = sum(rb) / n; let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < n; i++) { sab += (ra[i] - ma) * (rb[i] - mb); saa += (ra[i] - ma) ** 2; sbb += (rb[i] - mb) ** 2; } return sab / Math.sqrt(saa * sbb); };
+  function ters(A) { const n = A.length, M = A.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+    for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-14) throw new Error('Matris tekil (tersi alınamıyor).'); [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c]; for (let j = 0; j < 2 * n; j++) M[c][j] /= d; for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; } }
+    return M.map((r) => r.slice(n)); }
+  const carp = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+  /* "1/3", "0,5", 3 → sayı */
+  const kesir = (x) => { if (typeof x === 'number') return x; const s = String(x ?? '').trim().replace(',', '.'); const m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); return m ? +m[1] / +m[2] : s === '' ? NaN : +s; };
+
+  /* ======================= ÇKKV ======================= */
+  /* X: m × n (seçenek × ölçüt), yon: n öğe (+1 fayda, −1 maliyet) */
+  function entropi(X) { const m = X.length, n = X[0].length, k = 1 / Math.log(m), e = [], d = [];
+    for (let j = 0; j < n; j++) { const col = X.map((r) => r[j]); if (col.some((v) => v < 0)) throw new Error('Entropi yöntemi negatif değer kabul etmez (ölçüt ' + (j + 1) + ').'); const s = sum(col); if (!(s > 0)) throw new Error('Entropi: ölçüt ' + (j + 1) + ' sütun toplamı 0.'); let h = 0; col.forEach((v) => { const p = v / s; if (p > 0) h += p * Math.log(p); }); e.push(-k * h); d.push(1 + k * h); }
+    const D = sum(d); return { w: d.map((v) => v / D), e, d }; }
+  function critic(X, yon) { const m = X.length, n = X[0].length, N = X.map((r) => r.slice());
+    for (let j = 0; j < n; j++) { const col = X.map((r) => r[j]), mx = Math.max(...col), mn = Math.min(...col), r = mx - mn || 1; for (let i = 0; i < m; i++) N[i][j] = yon[j] > 0 ? (X[i][j] - mn) / r : (mx - X[i][j]) / r; }
+    const ort = [], sd = []; for (let j = 0; j < n; j++) { const c = N.map((r) => r[j]), mu = sum(c) / m; ort.push(mu); sd.push(Math.sqrt(sum(c.map((v) => (v - mu) ** 2)) / (m - 1))); }
+    const R = Array.from({ length: n }, (_, a) => Array.from({ length: n }, (_, b) => { if (a === b) return 1; let s = 0; for (let i = 0; i < m; i++) s += (N[i][a] - ort[a]) * (N[i][b] - ort[b]); return s / ((m - 1) * sd[a] * sd[b] || NaN); }));
+    const C = sd.map((s, j) => s * sum(R[j].map((r) => 1 - (isFinite(r) ? r : 0)))), T = sum(C); return { w: C.map((c) => c / T), sd, C, R, N }; }
+  function topsis(X, w, yon) { const m = X.length, n = X[0].length, V = X.map((r) => r.slice());
+    for (let j = 0; j < n; j++) { const q = Math.sqrt(sum(X.map((r) => r[j] ** 2))) || 1; for (let i = 0; i < m; i++) V[i][j] = (w[j] * X[i][j]) / q; }
+    const art = [], eks = []; for (let j = 0; j < n; j++) { const c = V.map((r) => r[j]); art.push(yon[j] > 0 ? Math.max(...c) : Math.min(...c)); eks.push(yon[j] > 0 ? Math.min(...c) : Math.max(...c)); }
+    const Sp = V.map((r) => Math.sqrt(sum(r.map((v, j) => (v - art[j]) ** 2)))), Sm = V.map((r) => Math.sqrt(sum(r.map((v, j) => (v - eks[j]) ** 2)))), C = Sp.map((s, i) => Sm[i] / (s + Sm[i]));
+    return { V, art, eks, Sp, Sm, C, sira: sira(C, false) }; }
+  function vikor(X, w, yon, v = 0.5) { const m = X.length, n = X[0].length, en = [], ek = [];
+    for (let j = 0; j < n; j++) { const c = X.map((r) => r[j]); en.push(yon[j] > 0 ? Math.max(...c) : Math.min(...c)); ek.push(yon[j] > 0 ? Math.min(...c) : Math.max(...c)); }
+    const terim = X.map((r) => r.map((x, j) => (en[j] === ek[j] ? 0 : (w[j] * (en[j] - x)) / (en[j] - ek[j])))), S = terim.map(sum), R = terim.map((t) => Math.max(...t));
+    const s0 = Math.min(...S), s1 = Math.max(...S), r0 = Math.min(...R), r1 = Math.max(...R), Q = S.map((s, i) => v * (s1 === s0 ? 0 : (s - s0) / (s1 - s0)) + (1 - v) * (r1 === r0 ? 0 : (R[i] - r0) / (r1 - r0)));
+    const sq = sira(Q, true), ix = Q.map((_, i) => i).sort((a, b) => Q[a] - Q[b]), DQ = 1 / (m - 1), a1 = ix[0], a2 = ix[1];
+    const k1 = m < 2 ? true : Q[a2] - Q[a1] >= DQ - 1e-12, k2 = S[a1] <= Math.min(...S) + 1e-12 || R[a1] <= Math.min(...R) + 1e-12;
+    let uzlasma = [a1]; if (!k1) { uzlasma = ix.filter((i) => Q[i] - Q[a1] < DQ - 1e-12); } else if (!k2) uzlasma = [a1, a2];
+    return { S, R, Q, sira: sq, sS: sira(S, true), sR: sira(R, true), DQ, k1, k2, uzlasma, v }; }
+  function moora(X, w, yon) { const m = X.length, n = X[0].length, Y = new Array(m).fill(0);
+    for (let j = 0; j < n; j++) { const q = Math.sqrt(sum(X.map((r) => r[j] ** 2))) || 1; for (let i = 0; i < m; i++) Y[i] += (yon[j] * w[j] * X[i][j]) / q; }
+    return { Y, sira: sira(Y, false) }; }
+  const RI = [0, 0, 0, 0.58, 0.9, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49, 1.51, 1.48, 1.56, 1.57, 1.59];
+  /* AHP: A k×k karşılaştırma matrisi; özvektör (kuvvet yöntemi) */
+  function ahpTek(A) { const k = A.length; let w = new Array(k).fill(1 / k);
+    for (let it = 0; it < 1000; it++) { const y = A.map((r) => sum(r.map((v, j) => v * w[j]))), s = sum(y), yn = y.map((v) => v / s); const fark = Math.max(...yn.map((v, i) => Math.abs(v - w[i]))); w = yn; if (fark < 1e-13) break; }
+    const Aw = A.map((r) => sum(r.map((v, j) => v * w[j]))), lmax = sum(Aw.map((v, i) => v / w[i])) / k, CI = k > 2 ? (lmax - k) / (k - 1) : 0, ri = RI[k] ?? 1.59, CR = k > 2 ? CI / ri : 0;
+    const terslik = []; for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) if (Math.abs(A[i][j] * A[j][i] - 1) > 0.02) terslik.push([i, j]);
+    return { w, lmax, CI, RI: ri, CR, terslik }; }
+  /* birden çok uzman: elemanların geometrik ortalaması (Aczél ve Saaty, 1983) */
+  function ahp(mats) { const k = mats[0].length, G = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => Math.exp(sum(mats.map((M) => Math.log(M[i][j]))) / mats.length)));
+    return { birlesik: ahpTek(G), G, uzman: mats.map(ahpTek) }; }
+  function dematel(mats) { const n = mats[0].length, X = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => sum(mats.map((M) => M[i][j])) / mats.length));
+    const s = Math.max(...X.map(sum), ...X[0].map((_, j) => sum(X.map((r) => r[j])))); if (!(s > 0)) throw new Error('Doğrudan etki matrisi boş.');
+    const N = X.map((r) => r.map((v) => v / s)), IN = N.map((r, i) => r.map((v, j) => (i === j ? 1 : 0) - v)), T = carp(N, ters(IN));
+    const D = T.map(sum), R = T[0].map((_, j) => sum(T.map((r) => r[j]))), alfa = sum(T.map(sum)) / (n * n);
+    return { X, N, T, D, R, DR: D.map((d, i) => d + R[i]), DmR: D.map((d, i) => d - R[i]), alfa, s, w: (() => { const p = D.map((d, i) => Math.sqrt((d + R[i]) ** 2 + (d - R[i]) ** 2)), t = sum(p); return p.map((v) => v / t); })() }; }
+  /* kare blokları satırlardan: rows m × k, m = uzman × k */
+  function bloklar(rows, k) { if (!rows.length || rows.length % k) throw new Error(`Satır sayısı (${rows.length}) ölçüt sayısının (${k}) katı değil: her uzman için ${k} satırlık kare matris girin.`); const out = []; for (let b = 0; b < rows.length; b += k) out.push(rows.slice(b, b + k)); return out; }
+
+  /* ======================= IRT ======================= */
+  /* Gauss–Hermite yerine eşit aralıklı ızgara (−6…6, 61 nokta) üzerinde N(0,1) ağırlıkları: MML için yaygın ve yeterli (Bock ve Aitkin, 1981) */
+  const IZ = (() => { const q = [], w = []; for (let i = 0; i < 61; i++) { const t = -6 + (12 * i) / 60; q.push(t); w.push(Math.exp(-t * t / 2)); } const s = sum(w); return { q, w: w.map((v) => v / s) }; })();
+  const lg = (z) => 1 / (1 + Math.exp(-z));
+  /* kategori olasılıkları: GRM, a ve b[0..K-2] artan */
+  function grmP(a, b, t) { const K = b.length + 1, ps = [1, ...b.map((bk) => lg(a * (t - bk))), 0], P = []; for (let k = 0; k < K; k++) P.push(Math.max(ps[k] - ps[k + 1], 1e-300)); return P; }
+  /* veri: n × J, her madde 0..K_j−1 tam sayı ya da null; model: 'rasch' | '1pl' | '2pl' | 'grm' */
+  function irt(Y, model = '2pl', ops = {}) { const n = Y.length, J = Y[0].length, K = Array.from({ length: J }, (_, j) => Math.max(...Y.map((r) => (r[j] == null ? 0 : r[j]))) + 1), Q = IZ.q.length;
+    if (K.some((k) => k < 2)) throw new Error('Her maddede en az iki yanıt kategorisi olmalı.');
+    if (model !== 'grm' && K.some((k) => k > 2)) throw new Error('Bu model yalnız iki kategorili (0/1) maddeler içindir; çok kategorili maddeler için Aşamalı Tepki Modeli (GRM) seçin.');
+    let a = new Array(J).fill(1), b = K.map((k, j) => { const ort = Y.reduce((s, r) => s + (r[j] ?? 0), 0) / n; return Array.from({ length: k - 1 }, (_, m) => (m - (k - 2) / 2) * 0.8 - (k === 2 ? Math.log(ort / (1 - ort + 1e-9) + 1e-9) : 0)); });
+    const lli = (j, aj, bj, r) => { let s = 0; for (let q = 0; q < Q; q++) { const P = grmP(aj, bj, IZ.q[q]); for (let k = 0; k < K[j]; k++) if (r[q][k]) s += r[q][k] * Math.log(P[k]); } return s; };
+    let post, iter = 0, ll = -Infinity, yak = false;
+    for (iter = 1; iter <= (ops.maks || 500); iter++) {
+      /* E adımı */
+      post = Y.map((y) => { const L = IZ.w.slice(); for (let q = 0; q < Q; q++) { for (let j = 0; j < J; j++) if (y[j] != null) L[q] *= grmP(a[j], b[j], IZ.q[q])[y[j]]; } const s = sum(L); return { L: L.map((v) => v / s), m: s }; });
+      const llYeni = sum(post.map((p) => Math.log(p.m)));
+      const r = Array.from({ length: J }, (_, j) => Array.from({ length: Q }, () => new Array(K[j]).fill(0)));
+      Y.forEach((y, i) => { for (let j = 0; j < J; j++) if (y[j] != null) for (let q = 0; q < Q; q++) r[j][q][y[j]] += post[i].L[q]; });
+      /* M adımı: madde başına Newton (sayısal türev); 1PL'de ortak a ayrıca */
+      let fark = 0;
+      for (let j = 0; j < J; j++) { const serbestA = model === '2pl' || model === 'grm', x0 = serbestA ? [a[j], ...b[j]] : b[j].slice();
+        const f = (x) => { const aj = serbestA ? x[0] : a[j], bj = serbestA ? x.slice(1) : x; for (let k = 1; k < bj.length; k++) if (bj[k] <= bj[k - 1]) return -1e300; if (aj <= 0.01) return -1e300; return lli(j, aj, bj, r[j]); };
+        const x = newton(f, x0); fark = Math.max(fark, ...x.map((v, k) => Math.abs(v - x0[k]))); if (serbestA) { a[j] = x[0]; b[j] = x.slice(1); } else b[j] = x; }
+      if (model === '1pl') { const f = (x) => (x[0] <= 0.01 ? -1e300 : sum(b.map((bj, j) => lli(j, x[0], bj, r[j])))), x = newton(f, [a[0]]); fark = Math.max(fark, Math.abs(x[0] - a[0])); a = a.map(() => x[0]); }
+      if (Math.abs(llYeni - ll) < 1e-7 && fark < 1e-5) { ll = llYeni; yak = true; break; } ll = llYeni; }
+    /* EAP ve son E adımı */
+    post = Y.map((y) => { const L = IZ.w.slice(); for (let q = 0; q < Q; q++) for (let j = 0; j < J; j++) if (y[j] != null) L[q] *= grmP(a[j], b[j], IZ.q[q])[y[j]]; const s = sum(L); return { L: L.map((v) => v / s), m: s }; });
+    ll = sum(post.map((p) => Math.log(p.m)));
+    const teta = post.map((p) => sum(p.L.map((v, q) => v * IZ.q[q]))), psd = post.map((p, i) => Math.sqrt(sum(p.L.map((v, q) => v * (IZ.q[q] - teta[i]) ** 2))));
+    const mt = sum(teta) / n, vt = sum(teta.map((t) => (t - mt) ** 2)) / (n - 1), ep = sum(psd.map((s) => s * s)) / n, guv = vt / (vt + ep);
+    /* uyum: EAP θ ile infit / outfit MNSQ */
+    const uyum = Array.from({ length: J }, (_, j) => { let o = 0, nu = 0, pay = 0, payda = 0; Y.forEach((y, i) => { if (y[j] == null) return; const P = grmP(a[j], b[j], teta[i]), E = sum(P.map((p, k) => k * p)), W = sum(P.map((p, k) => (k - E) ** 2 * p)); o += (y[j] - E) ** 2 / W; nu++; pay += (y[j] - E) ** 2; payda += W; }); return { outfit: o / nu, infit: pay / payda, n: nu }; });
+    const np = model === 'rasch' ? sum(K.map((k) => k - 1)) : model === '1pl' ? sum(K.map((k) => k - 1)) + 1 : sum(K.map((k) => k)); const AIC = -2 * ll + 2 * np, BIC = -2 * ll + np * Math.log(n);
+    return { model, a, b, K, teta, psd, guv, ll, AIC, BIC, np, iter, yak, uyum, n, J, bilgi: (t) => a.map((aj, j) => maddeBilgi(aj, b[j], t)) }; }
+  function maddeBilgi(a, b, t) { const ps = [1, ...b.map((bk) => lg(a * (t - bk))), 0], d = ps.map((p) => a * p * (1 - p)); let I = 0; for (let k = 0; k < ps.length - 1; k++) { const P = Math.max(ps[k] - ps[k + 1], 1e-300), dP = d[k] - d[k + 1]; I += (dP * dP) / P; } return I; }
+  /* çok boyutlu Newton–Raphson (merkezî fark türevleri, adım yarılama) */
+  function newton(f, x0) { let x = x0.slice(), fx = f(x); const p = x.length, h = 1e-4;
+    for (let it = 0; it < 30; it++) { const g = new Array(p), H = Array.from({ length: p }, () => new Array(p));
+      for (let i = 0; i < p; i++) { const xp = x.slice(), xm = x.slice(); xp[i] += h; xm[i] -= h; const fp = f(xp), fm = f(xm); g[i] = (fp - fm) / (2 * h); H[i][i] = (fp - 2 * fx + fm) / (h * h); }
+      for (let i = 0; i < p; i++) for (let k = i + 1; k < p; k++) { const a = x.slice(), b2 = x.slice(), c = x.slice(), d = x.slice(); a[i] += h; a[k] += h; b2[i] += h; b2[k] -= h; c[i] -= h; c[k] += h; d[i] -= h; d[k] -= h; H[i][k] = H[k][i] = (f(a) - f(b2) - f(c) + f(d)) / (4 * h * h); }
+      let adim; try { adim = ters(H.map((r) => r.map((v) => -v))).map((r) => sum(r.map((v, k) => v * g[k]))); } catch (e) { adim = g.map((v) => v * 0.01); }
+      if (adim.some((v) => !isFinite(v))) adim = g.map((v) => v * 0.01);
+      let s = 1, xn, fn; for (let k = 0; k < 20; k++) { xn = x.map((v, i) => v + s * adim[i]); fn = f(xn); if (fn >= fx) break; s /= 2; }
+      if (!(fn >= fx)) break; const deg = Math.max(...xn.map((v, i) => Math.abs(v - x[i]))); x = xn; fx = fn; if (deg < 1e-8) break; }
+    return x; }
+
+  /* ======================= fsQCA ======================= */
+  /* doğrudan kalibrasyon (Ragin, 2008): tam dışı → log-odds −3, geçiş → 0, tam içi → +3 */
+  function kalibre(x, dis, gec, ici) { if (x == null || !isFinite(x)) return null; const ters2 = ici < dis, d = ters2 ? -1 : 1; const lo = d * (x - gec) >= 0 ? (3 * (x - gec)) / (ici - gec) : (-3 * (gec - x)) / (gec - dis); return Math.exp(lo) / (1 + Math.exp(lo)); }
+  const mn = (a, b) => (a < b ? a : b);
+  function gereklilik(X, Y) { const sy = sum(Y), sx = sum(X), si = sum(X.map((x, i) => mn(x, Y[i]))); return { tutarlilik: si / sy, kapsama: si / sx, ron: sum(X.map((x) => 1 - x)) / sum(X.map((x, i) => 1 - mn(x, Y[i]))) }; }
+  function yeterlilik(T, Y) { const st = sum(T), si = sum(T.map((t, i) => mn(t, Y[i]))), sy = sum(Y), sni = sum(T.map((t, i) => mn(t, mn(Y[i], 1 - Y[i])))); return { tutarlilik: si / st, kapsama: si / sy, pri: (si - sni) / (st - sni) }; }
+  /* koşul matrisi C: n × k üyelik; satır (0/1 dizgesi) üyeliği */
+  const satirUye = (c, kod) => c.reduce((m, x, j) => mn(m, kod[j] === '1' ? x : 1 - x), 1);
+  function dogruluk(C, Y, ops = {}) { const n = C.length, k = C[0].length, frek = ops.frek ?? 1, tut = ops.tut ?? 0.8, pri = ops.pri ?? 0, satirlar = [];
+    for (let r = 0; r < 2 ** k; r++) { const kod = r.toString(2).padStart(k, '0'), M = C.map((c) => satirUye(c, kod)), vakalar = M.map((m, i) => (m > 0.5 ? i : -1)).filter((i) => i >= 0), y = yeterlilik(M, Y);
+      satirlar.push({ kod, n: vakalar.length, vakalar, tut: y.tutarlilik, pri: y.pri, sonuc: vakalar.length >= frek ? (y.tutarlilik >= tut - 1e-12 && y.pri >= pri - 1e-12 ? 1 : 0) : null }); }
+    return satirlar; }
+  /* Quine–McCluskey: terimler '0','1','-' dizgeleri */
+  function asalCikar(birler, umursanmaz) { let grup = [...new Set([...birler, ...umursanmaz])], asal = new Set();
+    while (grup.length) { const kul = new Set(), yeni = new Set(); for (let i = 0; i < grup.length; i++) for (let j = i + 1; j < grup.length; j++) { const a = grup[i], b = grup[j]; let fark = -1, say = 0; for (let t = 0; t < a.length; t++) if (a[t] !== b[t]) { say++; fark = t; if (say > 1) break; } if (say === 1 && a[fark] !== '-' && b[fark] !== '-') { yeni.add(a.slice(0, fark) + '-' + a.slice(fark + 1)); kul.add(a); kul.add(b); } }
+      grup.forEach((g) => { if (!kul.has(g)) asal.add(g); }); grup = [...yeni]; }
+    return [...asal]; }
+  const kapsar = (terim, kod) => [...terim].every((c, i) => c === '-' || c === kod[i]);
+  /* asal içerenler tablosu: en az terimli bütün kapsamalar (Petrick, sınırlı arama) */
+  function kapsamaSec(asallar, birler) { const ilgili = asallar.filter((p) => birler.some((m) => kapsar(p, m))); if (!birler.length) return [[]];
+    const zorunlu = new Set(); birler.forEach((m) => { const c = ilgili.filter((p) => kapsar(p, m)); if (c.length === 1) zorunlu.add(c[0]); });
+    const kalan = birler.filter((m) => ![...zorunlu].some((p) => kapsar(p, m))), aday = ilgili.filter((p) => !zorunlu.has(p) && kalan.some((m) => kapsar(p, m)));
+    if (!kalan.length) return [[...zorunlu]];
+    const literal = (p) => [...p].filter((c) => c !== '-').length;
+    for (let boy = 1; boy <= Math.min(aday.length, 8); boy++) { const sonuc = []; const gez = (bas, sec) => { if (sec.length === boy) { if (kalan.every((m) => sec.some((p) => kapsar(p, m)))) sonuc.push(sec.slice()); return; } for (let i = bas; i < aday.length; i++) { sec.push(aday[i]); gez(i + 1, sec); sec.pop(); } }; gez(0, []);
+      if (sonuc.length) { const enAz = Math.min(...sonuc.map((s) => sum(s.map(literal)))); return sonuc.filter((s) => sum(s.map(literal)) === enAz).slice(0, 8).map((s) => [...zorunlu, ...s]); } }
+    return [[...zorunlu, ...aday]]; }
+  function terimUye(C, t) { return C.map((c) => [...t].reduce((m, ch, j) => (ch === '-' ? m : mn(m, ch === '1' ? c[j] : 1 - c[j])), 1)); }
+  function cozumOlc(C, Y, terimler) { const uyeler = terimler.map((t) => terimUye(C, t)), cozum = C.map((_, i) => Math.max(0, ...uyeler.map((u) => u[i]))), sy = sum(Y), cy = sum(cozum.map((v, i) => mn(v, Y[i])));
+    return { terimler: terimler.map((t, k) => { const y = yeterlilik(uyeler[k], Y), digeri = C.map((_, i) => Math.max(0, ...uyeler.filter((_, m) => m !== k).map((u) => u[i]))); return { t, tut: y.tutarlilik, kap: y.kapsama, tek: (cy - sum(digeri.map((v, i) => mn(v, Y[i])))) / sy, vakalar: uyeler[k].map((u, i) => (u > 0.5 && Y[i] > 0.5 ? i : -1)).filter((i) => i >= 0) }; }), tut: cy / sum(cozum), kap: cy / sy }; }
+  /* ara çözüm (Ragin ve Sonnett, 2005): karmaşık terim ∪ onu kapsayan yalın asaldan; beklentiye ters düşen literaller atılır */
+  function araCozum(karmasik, yalin, beklenti) { const sonuc = new Set();
+    karmasik.forEach((c) => { const ustler = yalin.filter((p) => kapsarTerim(p, c)); (ustler.length ? ustler : [c]).forEach((p) => { let t = ''; for (let j = 0; j < c.length; j++) { const l = c[j], e = beklenti[j]; t += l === '-' ? '-' : p[j] !== '-' ? l : e === '1' || e === '0' ? (l === e ? l : '-') : l; } sonuc.add(t); }); });
+    const L = [...sonuc]; return L.filter((t) => !L.some((u) => u !== t && kapsarTerim(u, t))); }
+  const kapsarTerim = (ust, alt) => [...ust].every((c, i) => c === '-' || c === alt[i]);
+  function fsqca(C, Y, adlar, ops = {}) { const TT = dogruluk(C, Y, ops), birler = TT.filter((r) => r.sonuc === 1).map((r) => r.kod), sifir = TT.filter((r) => r.sonuc === 0).map((r) => r.kod), kalan = TT.filter((r) => r.sonuc === null).map((r) => r.kod);
+    if (!birler.length) return { TT, birler, sifir, kalan, bos: true };
+    const kA = asalCikar(birler, []), yA = asalCikar(birler, kalan).filter((p) => !sifir.some((z) => kapsar(p, z)));
+    const kSec = kapsamaSec(kA, birler), ySec = kapsamaSec(yA, birler); const bek = ops.beklenti || adlar.map(() => '-');
+    const ara = kSec.map((k) => { const a = araCozum(k, ySec[0], bek); return kapsamaSec(a, birler)[0]; });
+    const olc = (L) => L.map((terimler) => Object.assign(cozumOlc(C, Y, terimler), { yazi: terimler.map((t) => yaz(t, adlar)).join(' + ') }));
+    return { TT, birler, sifir, kalan, karmasik: olc(kSec), yalin: olc(ySec), ara: olc(ara), yaz: (t) => yaz(t, adlar) }; }
+  const yaz = (t, adlar) => [...t].map((c, j) => (c === '-' ? null : c === '1' ? adlar[j] : '~' + adlar[j])).filter(Boolean).join('*') || '1';
+
+  /* ======================= Nitel ======================= */
+  const DUR = new Set('ve veya ile ama fakat ancak çünkü ki de da bu şu o bir iki için gibi kadar daha çok en ne mi mı mu mü ise ya yani hem her hiç bazı biz siz onlar ben sen olan olarak oldu olduğu olur olması var yok değil diye göre sonra önce şey şekilde kendi bunu şunu onu bunun onun ayrıca sadece yalnız tüm bütün the and or of to in a an is are for on with that this it as be by'.split(' '));
+  const kodlar = (s, ayr = /[;|\n]/) => String(s ?? '').split(ayr).map((x) => x.trim()).filter(Boolean);
+  const tema = (kod, ayr = ':') => { const i = kod.indexOf(ayr); return i > 0 ? [kod.slice(0, i).trim(), kod.slice(i + ayr.length).trim()] : ['(Temasız)', kod]; };
+  function kodSiklik(K1, kisi) { const m = new Map(); K1.forEach((ks, i) => [...new Set(ks)].forEach((k) => { if (!m.has(k)) m.set(k, { n: 0, kisi: new Set() }); const o = m.get(k); o.n++; if (kisi) o.kisi.add(kisi[i]); })); return [...m.entries()].map(([k, o]) => ({ kod: k, n: o.n, kisi: o.kisi.size })).sort((a, b) => b.n - a.n || a.kod.localeCompare(b.kod, 'tr')); }
+  function esOlusum(K1, liste) { const ix = new Map(liste.map((k, i) => [k, i])), M = liste.map(() => new Array(liste.length).fill(0)); K1.forEach((ks) => { const u = [...new Set(ks)].filter((k) => ix.has(k)); u.forEach((a) => u.forEach((b) => { M[ix.get(a)][ix.get(b)]++; })); }); return M; }
+  function uyum(K1, K2) { const liste = [...new Set([...K1.flat(), ...K2.flat()])].sort((a, b) => a.localeCompare(b, 'tr')), n = K1.length;
+    const kod = liste.map((k) => { let a = 0, b = 0, c = 0, d = 0; for (let i = 0; i < n; i++) { const x = K1[i].includes(k), y = K2[i].includes(k); if (x && y) a++; else if (x) b++; else if (y) c++; else d++; } const po = (a + d) / n, pe = ((a + b) * (a + c) + (c + d) * (b + d)) / (n * n); return { kod: k, a, b, c, d, po, kappa: pe === 1 ? (po === 1 ? 1 : 0) : (po - pe) / (1 - pe) }; });
+    let uz = 0, ay = 0; for (let i = 0; i < n; i++) { const s1 = new Set(K1[i]), s2 = new Set(K2[i]); s1.forEach((k) => (s2.has(k) ? uz++ : ay++)); s2.forEach((k) => { if (!s1.has(k)) ay++; }); }
+    return { kod, mh: uz + ay ? uz / (uz + ay) : 1, uzlasma: uz, ayrilik: ay, ortKappa: kod.length ? sum(kod.map((x) => x.kappa)) / kod.length : NaN }; }
+  const kucuk = (s) => String(s).toLocaleLowerCase('tr');
+  function kelimeler(metin, ops = {}) { const min = ops.min ?? 3, dur = ops.dur || DUR; return kucuk(metin).replace(/[^\p{L}\p{N}\s'’-]/gu, ' ').split(/\s+/).map((w) => w.replace(/^['’-]+|['’-]+$/g, '').replace(/['’].*$/, '')).filter((w) => w.length >= min && !dur.has(w) && !/^\d+$/.test(w)); }
+  function kelimeSiklik(metinler, ops = {}) { const m = new Map(), bi = new Map(); metinler.forEach((t) => { const w = kelimeler(t, ops); w.forEach((x) => m.set(x, (m.get(x) || 0) + 1)); for (let i = 0; i + 1 < w.length; i++) { const k = w[i] + ' ' + w[i + 1]; bi.set(k, (bi.get(k) || 0) + 1); } }); const s = (M) => [...M.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr')); return { tek: s(m), cift: s(bi).filter((x) => x[1] > 1), toplam: sum([...m.values()]) }; }
+
+  /* ======================= Bibliyometri ======================= */
+  const ULKE = { 'peoples r china': 'China', 'pr china': 'China', 'usa': 'USA', 'united states': 'USA', 'england': 'United Kingdom', 'scotland': 'United Kingdom', 'wales': 'United Kingdom', 'north ireland': 'United Kingdom', 'u arab emirates': 'United Arab Emirates', 'turkey': 'Türkiye', 'turkiye': 'Türkiye', 'türkiye': 'Türkiye', 'south korea': 'South Korea', 'republic of korea': 'South Korea', 'russian federation': 'Russia' };
+  function ulkeAl(adres) { let s = String(adres || '').replace(/\[[^\]]*\]/g, '').trim().replace(/\.$/, ''); const parca = s.split(',').map((x) => x.trim()).filter(Boolean); if (!parca.length) return null; let u = parca[parca.length - 1]; if (/\bUSA$/i.test(u) || /^[A-Z]{2} \d{5}/.test(u)) return 'USA'; u = u.replace(/^\d+\s*/, ''); const k = u.toLowerCase(); return ULKE[k] || u.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(Of|And)\b/g, (c) => c.toLowerCase()); }
+  /* WoS düz metin (FN/VR … ER) */
+  function wos(metin) { const kayit = []; let o = null, son = null; String(metin).replace(/\r/g, '').split('\n').forEach((sat) => { if (/^ER\b/.test(sat)) { if (o) kayit.push(o); o = null; return; } const m = sat.match(/^([A-Z][A-Z0-9]) (.*)$/); if (m) { if (m[1] === 'PT') o = {}; if (!o) return; son = m[1]; (o[son] = o[son] || []).push(m[2]); } else if (o && son && /^ {3}/.test(sat)) o[son].push(sat.trim()); });
+    return kayit.map((r) => { const j = (t, ay = '; ') => (r[t] || []).join(ay); const adres = (r.C1 || []).map((a) => a.replace(/^\[[^\]]*\]\s*/, ''));
+      return { yazar: (r.AU || []).map((x) => x.trim()), baslik: j('TI', ' '), kaynak: j('SO', ' '), yil: +(r.PY || [''])[0] || null, anahtar: kodlar(j('DE', ' '), /;/), ek: kodlar(j('ID', ' '), /;/), atif: +((r.TC || r.Z9 || ['0'])[0]) || 0, doi: j('DI', ''), tur: j('DT', ''), ulke: [...new Set(adres.map(ulkeAl).filter(Boolean))] }; }); }
+  /* Scopus CSV (satır dizisi, ilk satır başlık) */
+  function scopus(satirlar) { const H = satirlar[0].map((h) => String(h).replace(/^\uFEFF/, '').trim().toLowerCase()), s = (r, ad) => { const i = H.indexOf(ad); return i >= 0 ? String(r[i] ?? '').trim() : ''; };
+    if (!H.includes('title') || !H.includes('year')) throw new Error('Scopus CSV başlıkları bulunamadı (Title, Year).');
+    return satirlar.slice(1).filter((r) => r.length > 1 && s(r, 'title')).map((r) => { const au = s(r, 'authors'); const yazar = au.includes(';') ? au.split(';').map((x) => x.trim()).filter(Boolean) : au.split(/\.,\s+/).map((x, i, a) => (i < a.length - 1 ? x + '.' : x).trim()).filter(Boolean);
+      return { yazar: yazar.filter((x) => !/^\[No author/i.test(x)), baslik: s(r, 'title'), kaynak: s(r, 'source title'), yil: +s(r, 'year') || null, anahtar: kodlar(s(r, 'author keywords'), /;/), ek: kodlar(s(r, 'index keywords'), /;/), atif: +s(r, 'cited by') || 0, doi: s(r, 'doi'), tur: s(r, 'document type'), ulke: [...new Set(s(r, 'affiliations').split(';').map(ulkeAl).filter(Boolean))] }; }); }
+  const say = (dizi) => { const m = new Map(); dizi.forEach((x) => m.set(x, (m.get(x) || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'tr')); };
+  function hIndeks(atiflar) { const s = atiflar.slice().sort((a, b) => b - a); let h = 0; while (h < s.length && s[h] >= h + 1) h++; let g = 0, t = 0; for (let i = 0; i < s.length; i++) { t += s[i]; if (t >= (i + 1) ** 2) g = i + 1; } return { h, g }; }
+  /* Lotka: yazar başına yayın sayısı dağılımı; Bradford: kaynakları üç eşit makale bölgesine ayırma */
+  function lotka(yazarlar) { const n = say(yazarlar.flat()).map((x) => x[1]), d = say(n).sort((a, b) => a[0] - b[0]), y1 = (d.find((x) => x[0] === 1) || [1, 0])[1]; return d.map(([k, f]) => ({ yayin: k, yazar: f, oran: f / n.length, beklenen: y1 / (k * k) })); }
+  function bradford(kaynaklar) { const s = say(kaynaklar.filter(Boolean)), T = sum(s.map((x) => x[1])); let t = 0; return s.map(([ad, f], i) => { const once = t; t += f; return { ad, f, sira: i + 1, bolge: once < T / 3 - 1e-9 ? 1 : once < (2 * T) / 3 - 1e-9 ? 2 : 3 }; }); }
+  function esAg(kayitAlan, ust = 30, esik = 1) { const top = say(kayitAlan.flat()).slice(0, ust).map((x) => x[0]), ix = new Map(top.map((k, i) => [k, i])), M = new Map();
+    kayitAlan.forEach((L) => { const u = [...new Set(L)].filter((k) => ix.has(k)); for (let i = 0; i < u.length; i++) for (let j = i + 1; j < u.length; j++) { const a = ix.get(u[i]), b = ix.get(u[j]), k = a < b ? a + ',' + b : b + ',' + a; M.set(k, (M.get(k) || 0) + 1); } });
+    const kenar = [...M.entries()].filter((e) => e[1] >= esik).map(([k, w]) => { const [a, b] = k.split(',').map(Number); return { a, b, w }; }), freq = new Map(say(kayitAlan.flat())); return { dugum: top.map((k) => ({ ad: k, n: freq.get(k) })), kenar }; }
+  /* kuvvete dayalı yerleşim (Fruchterman–Reingold, tohumlu: her çizimde aynı) */
+  function yerlesim(ag, W = 640, H = 420) { const n = ag.dugum.length; let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647); const P = ag.dugum.map((_, i) => ({ x: W / 2 + (W / 3) * Math.cos((2 * Math.PI * i) / n) + rnd() * 10, y: H / 2 + (H / 3) * Math.sin((2 * Math.PI * i) / n) + rnd() * 10 })), k = Math.sqrt((W * H) / Math.max(n, 1)) * 0.6;
+    for (let it = 0; it < 250; it++) { const t = 30 * (1 - it / 250) + 1, D = P.map(() => ({ x: 0, y: 0 })); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = Math.max(Math.hypot(dx, dy), 0.1), f = (k * k) / d; D[i].x += (dx / d) * f; D[i].y += (dy / d) * f; D[j].x -= (dx / d) * f; D[j].y -= (dy / d) * f; }
+      ag.kenar.forEach(({ a, b, w }) => { const dx = P[a].x - P[b].x, dy = P[a].y - P[b].y, d = Math.max(Math.hypot(dx, dy), 0.1), f = ((d * d) / k) * Math.min(1 + Math.log(w), 3); D[a].x -= (dx / d) * f; D[a].y -= (dy / d) * f; D[b].x += (dx / d) * f; D[b].y += (dy / d) * f; });
+      P.forEach((p, i) => { const d = Math.max(Math.hypot(D[i].x, D[i].y), 0.1); p.x += (D[i].x / d) * Math.min(d, t); p.y += (D[i].y / d) * Math.min(d, t); p.x = Math.min(W - 40, Math.max(40, p.x)); p.y = Math.min(H - 20, Math.max(20, p.y)); }); }
+    return P; }
+
+  return { sum, sira, spearman, ters, kesir, ckkv: { entropi, critic, topsis, vikor, moora, ahp, ahpTek, dematel, bloklar, RI }, irt: { irt, grmP, maddeBilgi, IZ }, qca: { kalibre, gereklilik, yeterlilik, dogruluk, asalCikar, kapsamaSec, araCozum, cozumOlc, fsqca, yaz }, nitel: { kodlar, tema, kodSiklik, esOlusum, uyum, kelimeler, kelimeSiklik, DUR }, biblio: { wos, scopus, ulkeAl, say, hIndeks, lotka, bradford, esAg, yerlesim } };
+})();
+
+
+/* ==========================================================================
+   Acadex Stat · yeni yöntem grupları (ek13.js), 20.12.2026 — hesap çekirdeği karar.js (KARAR)
+   Analiz ▸ Çok Kriterli Karar Verme: ÇKKV (Entropi/CRITIC/eşit/elle ağırlık + TOPSIS, VIKOR, MOORA), AHP, DEMATEL
+   Analiz ▸ Madde Tepki Kuramı: Rasch, 1PL, 2PL, GRM (MML-EM; madde parametreleri, infit/outfit, test bilgi eğrisi, θ)
+   Analiz ▸ Bulanık Küme (fsQCA): kalibrasyon, gereklilik, doğruluk tablosu, karmaşık / yalın / ara çözüm
+   Analiz ▸ Nitel Analiz: kod/tema tablosu, eş oluşum, kodlayıcılar arası uyum, kelime sıklığı + kelime bulutu; Kodlama aracı (Veri ▸ Nitel kodlama)
+   Analiz ▸ Bibliyometri: WoS/Scopus içe aktarma (Dosya ▸ Bibliyometrik veri), yıllık üretim, Lotka, Bradford, h-indeks, ağlar
+   Veri yalnız kullanıcının tıklamasıyla değişir (kodlama aracı "Kaydet", içe aktarma "Aç"); Geri al çalışır.
+   ========================================================================== */
+const G13 = { ck: 'Çok Kriterli Karar Verme', mtk: 'Madde Tepki Kuramı', qca: 'Bulanık Küme (fsQCA)', nit: 'Nitel Analiz', bib: 'Bibliyometri' };
+const k13 = (x, d = 3) => (isFinite(x) ? x.toFixed(d) : '—');
+const kolon13 = (adlar, sayisal) => { const its = adlar.map((n) => DS.get(n)).filter(Boolean), rows = allRows(); return { its, rows, deger: (it, r) => { const v = it.col[r]; if (DS.isMiss(it.v, v)) return null; return sayisal ? (typeof v === 'number' ? v : KARAR.kesir(v)) : v; } }; };
+const adlar13 = (its) => its.map((x) => x.v.name);
+/* renk (açık / koyu tema): CSS değişkenlerinden, SVG'ye satır içi yazılır (PNG indirme için) */
+const renk13 = () => { const cs = getComputedStyle(document.documentElement), g = (k) => cs.getPropertyValue(k).trim(); return { acc: g('--acc') || '#0e7490', ink: g('--ink') || '#111', mute: g('--mute') || '#667', line: g('--line') || '#ccd', seri: document.documentElement.dataset.theme === 'dark' ? ['#4de8ff', '#ff5ca8', '#b6ff5c', '#ffc24d', '#a78bfa', '#fb923c', '#34d399', '#f472b6'] : ['#0e7490', '#be185d', '#4d7c0f', '#b45309', '#6d28d9', '#c2410c', '#047857', '#9d174d'] }; };
+
+/* ---------------- ÇKKV ---------------- */
+function yonOku13(s, n) { const t = String(s || '').replace(/fayda/gi, '+').replace(/maliyet/gi, '-').replace(/[−–]/g, '-').match(/[+-]/g) || []; if (t.length && t.length !== n) throw new Error(`Yön sayısı (${t.length}) ölçüt sayısına (${n}) eşit değil.`); return t.length ? t.map((c) => (c === '-' ? -1 : 1)) : new Array(n).fill(1); }
+AN.ckkv = {
+  title: 'ÇKKV: Ağırlıklandırma ve Sıralama (TOPSIS, VIKOR, MOORA)', group: G13.ck, icon: 'ÇKKV', keys: 'çkkv mcdm çok kriterli karar verme topsis vikor moora entropi critic ağırlık sıralama seçenek alternatif ölçüt kriter tedarikçi seçimi lojistik performans',
+  help: '<p><b>Ne işe yarar?</b> Birden çok ölçüte göre değerlendirilen seçenekleri (tedarikçi, şehir, şirket, liman…) sıralar. Önce ölçüt ağırlıkları bulunur (nesnel: Entropi, CRITIC; ya da eşit / sizin verdiğiniz), sonra TOPSIS, VIKOR ve MOORA ile sıralama yapılır; yöntemlerin sıralamaları Spearman korelasyonuyla karşılaştırılır.</p><p><b>Veri düzeni:</b> Her satır bir seçenek, her sütun bir ölçüt. Seçenek adı için metin sütunu seçebilirsiniz. Yönleri sırayla yazın: <code>- + + +</code> (− maliyet: küçük iyi; + fayda: büyük iyi).</p><p><b>Dikkat:</b> Entropi negatif değer kabul etmez. Farklı ağırlık ve yöntemler farklı sıralama verebilir; sonuçların duyarlılığını raporlamak iyi uygulamadır. Ağırlıkları uzman görüşüyle belirlemek için AHP kullanın.</p><p><b>Kaynak:</b> Hwang ve Yoon (1981) TOPSIS; Opricovic ve Tzeng (2004) VIKOR; Brauers ve Zavadskas (2006) MOORA; Shannon (1948) entropi; Diakoulaki ve ark. (1995) CRITIC.</p>',
+  fields: [{ key: 'alt', label: 'Seçenek adı (isteğe bağlı)', multi: false, min: 0, opt: true }, { key: 'crit', label: 'Ölçütler', multi: true, min: 2, numeric: true }],
+  opts: [{ key: 'yon', label: 'Ölçüt yönleri (sırayla + fayda / − maliyet; boş = hepsi fayda)', type: 'text', def: '' }, { key: 'ag', label: 'Ağırlık yöntemi', type: 'select', def: 'entropi', choices: [['entropi', 'Entropi (nesnel)'], ['critic', 'CRITIC (nesnel)'], ['esit', 'Eşit'], ['elle', 'Elle (aşağıdaki kutu)']] }, { key: 'w', label: 'Elle ağırlıklar (sırayla, ör. 0,3 0,2 0,5)', type: 'text', def: '' }, { key: 'v', label: 'VIKOR v (strateji ağırlığı)', type: 'text', def: '0.5' }],
+  run(sp) { const K = kolon13(sp.f.crit, true), A = sp.f.alt && sp.f.alt[0] ? DS.get(sp.f.alt[0]) : null; const sat = K.rows.filter((r) => K.its.every((it) => isFinite(K.deger(it, r))));
+    if (sat.length < 2) return [{ t: 'note', text: 'En az iki tam dolu seçenek (satır) gerekir.' }];
+    const X = sat.map((r) => K.its.map((it) => K.deger(it, r))), ad = sat.map((r, i) => (A ? String(DS.lab(A.v, A.col[r])) : 'S' + (i + 1))), cn = K.its.map((it) => DS.title(it.v)); let yon, w, ek = [];
+    try { yon = yonOku13(sp.o.yon, cn.length);
+      if (sp.o.ag === 'entropi') { const e = KARAR.ckkv.entropi(X); w = e.w; ek = [{ t: 'table', title: 'Entropi ağırlıkları', head: [['Ölçüt', 'Entropi (e)', 'Ayrışma (d = 1 − e)', 'Ağırlık']], rows: cn.map((c, j) => [cell(c, 'rh'), k13(e.e[j], 4), k13(e.d[j], 4), cell(k13(w[j], 4), 'sig')]) }]; }
+      else if (sp.o.ag === 'critic') { const c = KARAR.ckkv.critic(X, yon); w = c.w; ek = [{ t: 'table', title: 'CRITIC ağırlıkları', head: [['Ölçüt', 'SS (normalize)', 'C = SS·Σ(1 − r)', 'Ağırlık']], rows: cn.map((x, j) => [cell(x, 'rh'), k13(c.sd[j], 4), k13(c.C[j], 4), cell(k13(w[j], 4), 'sig')]) }]; }
+      else if (sp.o.ag === 'elle') { const t = String(sp.o.w || '').replace(/,/g, '.').match(/-?\d+(\.\d+)?/g) || []; if (t.length !== cn.length) throw new Error(`Elle ağırlık sayısı (${t.length}) ölçüt sayısına (${cn.length}) eşit değil.`); const s = t.reduce((a, v) => a + +v, 0); w = t.map((v) => +v / s); ek = [{ t: 'note', text: 'Elle verilen ağırlıklar toplamı 1 olacak biçimde ölçeklendi.' }]; }
+      else w = cn.map(() => 1 / cn.length);
+    } catch (e) { return [{ t: 'note', text: e.message }]; }
+    const v = Math.min(1, Math.max(0, parseNum(sp.o.v, 0.5))), T = KARAR.ckkv.topsis(X, w, yon), V = KARAR.ckkv.vikor(X, w, yon, v), M = KARAR.ckkv.moora(X, w, yon), sr = (s) => String(s % 1 ? s.toFixed(1) : s);
+    const bir = (s) => ad[s.indexOf(1)] || ad[s.indexOf(Math.min(...s))];
+    const out = [{ t: 'table', title: 'Karar matrisi', head: [['Seçenek', ...cn.map((c, j) => `${c} (${yon[j] > 0 ? '+' : '−'})`)]], rows: X.map((r, i) => [cell(ad[i], 'rh'), ...r.map((x) => fmtN(x, 3))]) }, ...ek,
+      { t: 'table', title: 'Ölçüt ağırlıkları', head: [['', ...cn]], rows: [[cell('Ağırlık', 'rh'), ...w.map((x) => k13(x, 4))]] },
+      { t: 'chart', title: 'Ölçüt ağırlıkları', svg: CH.bars(cn, w, 'Ölçüt', 'Ağırlık') },
+      { t: 'table', title: 'Sıralama sonuçları', head: [['Seçenek', 'TOPSIS C*', 'Sıra', 'VIKOR S', 'VIKOR R', 'VIKOR Q', 'Sıra', 'MOORA y*', 'Sıra']], rows: ad.map((a, i) => [cell(a, 'rh'), k13(T.C[i], 4), cell(sr(T.sira[i]), T.sira[i] === 1 ? 'sig' : ''), k13(V.S[i], 4), k13(V.R[i], 4), k13(V.Q[i], 4), cell(sr(V.sira[i]), V.sira[i] === 1 ? 'sig' : ''), k13(M.Y[i], 4), cell(sr(M.sira[i]), M.sira[i] === 1 ? 'sig' : '')]) },
+      { t: 'table', title: 'TOPSIS ideal çözümler', head: [['', ...cn]], rows: [[cell('Pozitif ideal (A⁺)', 'rh'), ...T.art.map((x) => k13(x, 4))], [cell('Negatif ideal (A⁻)', 'rh'), ...T.eks.map((x) => k13(x, 4))]] },
+      { t: 'note', text: `VIKOR (v = ${v}): kabul edilebilir avantaj koşulu (Q₂ − Q₁ ≥ ${k13(V.DQ, 3)}) ${V.k1 ? 'sağlandı' : 'sağlanmadı'}; kabul edilebilir karar kararlılığı (ilk seçenek S ya da R'ye göre de en iyi) ${V.k2 ? 'sağlandı' : 'sağlanmadı'}. Uzlaşık çözüm: ${V.uzlasma.map((i) => ad[i]).join(', ')}.` },
+      { t: 'table', title: 'Yöntemlerin sıralama uyumu (Spearman ρ)', head: [['', 'TOPSIS', 'VIKOR', 'MOORA']], rows: [['TOPSIS', T.sira], ['VIKOR', V.sira], ['MOORA', M.sira]].map(([n, s]) => [cell(n, 'rh'), ...[T.sira, V.sira, M.sira].map((u) => k13(KARAR.spearman(s, u), 3))]) },
+      { t: 'chart', title: 'TOPSIS yakınlık katsayısı', svg: CH.bars(ad, T.C, 'Seçenek', 'C*') },
+      { t: 'apa', text: `${ad.length} seçenek ${cn.length} ölçüte göre değerlendirilmiştir. Ölçüt ağırlıkları ${{ entropi: 'Entropi', critic: 'CRITIC', esit: 'eşit ağırlık', elle: 'araştırmacı tarafından belirlenen ağırlıklar' }[sp.o.ag] || 'Entropi'} yöntemiyle belirlenmiş; en yüksek ağırlık ${cn[w.indexOf(Math.max(...w))]} ölçütüne (${k13(Math.max(...w), 3)}) aittir. TOPSIS sıralamasında ${bir(T.sira)} (C* = ${k13(Math.max(...T.C), 3)}), VIKOR sıralamasında ${bir(V.sira)}, MOORA sıralamasında ${bir(M.sira)} ilk sırada yer almıştır. TOPSIS ile VIKOR sıralamaları arasındaki Spearman korelasyonu ρ = ${k13(KARAR.spearman(T.sira, V.sira), 2)} olarak bulunmuştur.` }];
+    return out; }
+};
+const blok13 = (sp, ad) => { const K = kolon13(sp.f.crit, true), k = K.its.length, M = K.rows.map((r) => K.its.map((it) => K.deger(it, r))).filter((r) => r.some((x) => x != null)); if (M.some((r) => r.some((x) => !isFinite(x)))) throw new Error(`Boş ya da sayı olmayan hücre var (${ad}: her hücreye sayı ya da 1/3 gibi kesir yazın).`); return { mats: KARAR.ckkv.bloklar(M, k), cn: K.its.map((it) => DS.title(it.v)), k }; };
+AN.ahp = {
+  title: 'AHP (Analitik Hiyerarşi Süreci)', group: G13.ck, icon: 'AHP', keys: 'ahp analitik hiyerarşi süreci saaty ikili karşılaştırma tutarlılık oranı cr uzman ağırlık',
+  help: '<p><b>Ne işe yarar?</b> Uzmanların ölçütleri ikişer ikişer karşılaştırmasından (Saaty 1–9 ölçeği) ölçüt ağırlıklarını bulur ve yargıların tutarlılığını (CR) sınar.</p><p><b>Veri düzeni:</b> Her ölçüt bir sütun; her uzman için k satırlık kare karşılaştırma matrisi alt alta. Hücreye 3, 1/3 ya da 0,333 yazabilirsiniz. Birden çok uzmanın yargıları hücre hücre geometrik ortalamayla birleştirilir.</p><p><b>Okuma:</b> CR < 0,10 ise yargılar kabul edilebilir tutarlılıktadır. Tutarsız uzmanın yargılarını yeniden gözden geçirmesini isteyin.</p><p><b>Kaynak:</b> Saaty (1980); Aczél ve Saaty (1983).</p>',
+  fields: [{ key: 'crit', label: 'Ölçüt sütunları (k sütun)', multi: true, min: 2 }], opts: [],
+  run(sp) { let B; try { B = blok13(sp, 'AHP'); } catch (e) { return [{ t: 'note', text: e.message }]; } const r = KARAR.ckkv.ahp(B.mats), b = r.birlesik;
+    const out = [{ t: 'table', title: B.mats.length > 1 ? `Birleşik karşılaştırma matrisi (${B.mats.length} uzman, geometrik ortalama)` : 'Karşılaştırma matrisi', head: [['', ...B.cn]], rows: r.G.map((row, i) => [cell(B.cn[i], 'rh'), ...row.map((x) => k13(x, 3))]) },
+      { t: 'table', title: 'Ölçüt ağırlıkları ve tutarlılık', head: [['Ölçüt', 'Ağırlık', 'Sıra']], rows: B.cn.map((c, i) => [cell(c, 'rh'), cell(k13(b.w[i], 4), 'sig'), String(KARAR.sira(b.w, false)[i])]).concat([[cell('λmaks', 'rh'), k13(b.lmax, 4), ''], [cell('CI', 'rh'), k13(b.CI, 4), ''], [cell('RI', 'rh'), k13(b.RI, 2), ''], [cell('CR', 'rh'), cell(k13(b.CR, 4), b.CR < 0.1 ? 'sig' : 'lb'), '']]) },
+      { t: 'chart', title: 'AHP ağırlıkları', svg: CH.bars(B.cn, b.w, 'Ölçüt', 'Ağırlık') }];
+    if (B.mats.length > 1) out.push({ t: 'table', title: 'Uzman bazında tutarlılık', head: [['Uzman', 'λmaks', 'CR', 'Durum', ...B.cn]], rows: r.uzman.map((u, i) => [cell('Uzman ' + (i + 1), 'rh'), k13(u.lmax, 3), cell(k13(u.CR, 3), u.CR < 0.1 ? '' : 'lb'), u.CR < 0.1 ? 'Tutarlı' : 'Tutarsız (CR ≥ 0,10)', ...u.w.map((x) => k13(x, 3))]) });
+    const ters = r.uzman.flatMap((u, i) => u.terslik.map(([a, c]) => `Uzman ${i + 1}: ${B.cn[a]}–${B.cn[c]}`)); if (ters.length) out.push({ t: 'note', text: 'Karşılıklılık bozuk (aᵢⱼ · aⱼᵢ ≠ 1) hücreler: ' + ters.slice(0, 12).join('; ') + '. Alt üçgen üst üçgenin tersi olmalı.' });
+    out.push({ t: 'apa', text: `Ölçüt ağırlıkları ${B.mats.length > 1 ? B.mats.length + ' uzmanın yargılarının geometrik ortalamasıyla birleştirildiği ' : ''}Analitik Hiyerarşi Süreci ile belirlenmiştir (Saaty, 1980). En yüksek ağırlık ${B.cn[b.w.indexOf(Math.max(...b.w))]} ölçütüne (${k13(Math.max(...b.w), 3)}) aittir. Tutarlılık oranı CR = ${k13(b.CR, 3)} olup ${b.CR < 0.1 ? '0,10 eşiğinin altındadır; yargılar tutarlıdır' : '0,10 eşiğini aşmaktadır; yargıların gözden geçirilmesi gerekir'}.` });
+    return out; }
+};
+AN.dematel = {
+  title: 'DEMATEL (neden-sonuç ilişkileri)', group: G13.ck, icon: 'DEM', keys: 'dematel neden sonuç etki ilişki uzman matris d+r d-r etkileyen etkilenen',
+  help: '<p><b>Ne işe yarar?</b> Ölçütler arasındaki etkileşimi inceler: hangi ölçüt "neden" (etkileyen), hangisi "sonuç" (etkilenen) grubundadır, hangisi sistemde en önemlidir.</p><p><b>Veri düzeni:</b> Her uzman için n × n doğrudan etki matrisi (0 etki yok … 4 çok yüksek etki), alt alta. Uzmanlar aritmetik ortalamayla birleştirilir.</p><p><b>Okuma:</b> D + R (önem): ölçütün sistemdeki toplam ilişkisi; D − R > 0 neden, < 0 sonuç grubu. Eşiği (ortalama) aşan toplam etkiler etki ilişki haritasında gösterilir.</p><p><b>Kaynak:</b> Gabus ve Fontela (1972); Tzeng ve ark. (2007).</p>',
+  fields: [{ key: 'crit', label: 'Ölçüt sütunları (n sütun)', multi: true, min: 2, numeric: true }], opts: [],
+  run(sp) { let B, r; try { B = blok13(sp, 'DEMATEL'); r = KARAR.ckkv.dematel(B.mats); } catch (e) { return [{ t: 'note', text: e.message }]; }
+    const n = B.k, il = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && r.T[i][j] > r.alfa) il.push([B.cn[i], B.cn[j], r.T[i][j]]);
+    return [{ t: 'table', title: `Ortalama doğrudan etki matrisi (${B.mats.length} uzman)`, head: [['', ...B.cn]], rows: r.X.map((row, i) => [cell(B.cn[i], 'rh'), ...row.map((x) => k13(x, 3))]) },
+      { t: 'table', title: 'Toplam etki matrisi T = N(I − N)⁻¹', head: [['', ...B.cn]], rows: r.T.map((row, i) => [cell(B.cn[i], 'rh'), ...row.map((x) => cell(k13(x, 4), x > r.alfa ? 'sig' : ''))]) },
+      { t: 'table', title: 'Neden-sonuç grupları', head: [['Ölçüt', 'D', 'R', 'D + R (önem)', 'D − R', 'Grup', 'Ağırlık']], rows: B.cn.map((c, i) => [cell(c, 'rh'), k13(r.D[i], 4), k13(r.R[i], 4), k13(r.DR[i], 4), k13(r.DmR[i], 4), r.DmR[i] > 0 ? 'Neden' : 'Sonuç', k13(r.w[i], 4)]) },
+      { t: 'chart', title: 'Etki ilişki haritası (D + R, D − R)', svg: CH.labeled(B.cn.map((c, i) => ({ x: r.DR[i], y: r.DmR[i], label: c })), 'D + R (önem)', 'D − R (ilişki)') },
+      { t: 'note', text: `Eşik değer (T'nin ortalaması) α = ${k13(r.alfa, 4)}. Eşiği aşan etkiler (${il.length}): ${il.sort((a, b) => b[2] - a[2]).slice(0, 15).map(([a, b, x]) => `${a} → ${b} (${k13(x, 3)})`).join('; ') || 'yok'}. Normalleştirme katsayısı s = ${k13(r.s, 3)}.` },
+      { t: 'apa', text: `Ölçütler arasındaki neden-sonuç ilişkileri DEMATEL yöntemiyle incelenmiştir (Gabus ve Fontela, 1972). Neden grubunda ${B.cn.filter((_, i) => r.DmR[i] > 0).join(', ') || 'hiçbir ölçüt'}, sonuç grubunda ${B.cn.filter((_, i) => r.DmR[i] <= 0).join(', ') || 'hiçbir ölçüt'} yer almıştır. En yüksek önem değeri (D + R = ${k13(Math.max(...r.DR), 3)}) ${B.cn[r.DR.indexOf(Math.max(...r.DR))]} ölçütüne aittir.` }]; }
+};
+
+/* ---------------- Madde Tepki Kuramı ---------------- */
+AN.irt = {
+  title: 'Madde Tepki Kuramı (Rasch / 1PL / 2PL / GRM)', group: G13.mtk, icon: 'IRT', keys: 'madde tepki kuramı irt rasch 1pl 2pl grm samejima aşamalı tepki madde güçlüğü ayırt edicilik test bilgi fonksiyonu infit outfit yetenek theta ölçek geliştirme',
+  help: '<p><b>Ne işe yarar?</b> Maddelerin güçlüğünü (b) ve ayırt ediciliğini (a) bireylerin örtük özelliğiyle (θ) aynı ölçek üzerinde kestirir. Klasik test kuramından farklı olarak parametreler örnekleme daha az bağımlıdır; testin hangi yetenek düzeyinde en iyi ölçtüğünü test bilgi eğrisi gösterir.</p><p><b>Model seçimi:</b> Doğru/yanlış (0/1) maddelerde Rasch (a = 1), 1PL (ortak a) ya da 2PL; Likert maddelerde Aşamalı Tepki Modeli (GRM, Samejima). Modeller AIC/BIC ile karşılaştırılabilir.</p><p><b>Varsayımlar:</b> Tek boyutluluk (önce AFA/DFA ile sınayın), yerel bağımsızlık, monotonluk. Kestirim marjinal en çok olabilirlik (MML-EM, 61 noktalı N(0,1) ızgara); θ beklenen sonsal (EAP).</p><p><b>Okuma:</b> b: maddeyi %50 olasılıkla geçmek için gereken θ; a > 0,65 orta, > 1,35 yüksek ayırt edicilik (Baker, 2001). Infit/outfit MNSQ 0,5–1,5 arası üretken uyum (Linacre, 2002); burada EAP θ ile hesaplanır, Winsteps (JMLE) değerlerinden biraz farklı olabilir.</p><p><b>Kaynak:</b> Bock ve Aitkin (1981); Samejima (1969); Embretson ve Reise (2000).</p>',
+  fields: [{ key: 'vars', label: 'Maddeler (en az 3)', multi: true, min: 3, numeric: true }],
+  opts: [{ key: 'model', label: 'Model', type: 'select', def: 'auto', choices: [['auto', 'Otomatik (0/1 → 2PL, çok kategorili → GRM)'], ['rasch', 'Rasch (a = 1)'], ['1pl', '1PL (ortak a)'], ['2pl', '2PL'], ['grm', 'Aşamalı Tepki Modeli (GRM)']] }, { key: 'kars', label: 'Modelleri karşılaştır (AIC/BIC)', def: false }],
+  run(sp) { const K = kolon13(sp.f.vars, true), J = K.its.length; const ham = K.rows.map((r) => K.its.map((it) => { const v = K.deger(it, r); return v == null || !isFinite(v) ? null : v; })).filter((r) => r.some((v) => v != null));
+    const kat = K.its.map((_, j) => [...new Set(ham.map((r) => r[j]).filter((v) => v != null))].sort((a, b) => a - b)), Y = ham.map((r) => r.map((v, j) => (v == null ? null : kat[j].indexOf(v))));
+    if (Y.length < 30) return [{ t: 'note', text: `Kestirim için yanıt sayısı az (n = ${Y.length}). IRT için en az birkaç yüz yanıtlayıcı önerilir.` }];
+    const ikili = kat.every((k) => k.length === 2), model = sp.o.model === 'auto' || !sp.o.model ? (ikili ? '2pl' : 'grm') : sp.o.model; let m;
+    try { m = KARAR.irt.irt(Y, model); } catch (e) { return [{ t: 'note', text: e.message }]; }
+    const cn = K.its.map((it) => DS.title(it.v)), Kmax = Math.max(...m.K), adM = { rasch: 'Rasch (a = 1)', '1pl': '1PL', '2pl': '2PL', grm: 'Aşamalı Tepki Modeli (GRM)' }[model];
+    const uy = (x) => cell(k13(x, 2), x < 0.5 || x > 1.5 ? 'lb' : ''), tg = Array.from({ length: 33 }, (_, i) => -4 + i * 0.25), TI = tg.map((t) => m.bilgi(t).reduce((a, v) => a + v, 0)), mx = tg[TI.indexOf(Math.max(...TI))];
+    const out = [{ t: 'table', title: 'Model özeti', head: [['', 'Değer']], rows: [['Model', adM], ['Yanıtlayıcı (n)', String(m.n)], ['Madde (J)', String(J)], ['Kategori sayısı', m.K.join(', ')], ['Yineleme', `${m.iter}${m.yak ? '' : ' (yakınsamadı)'}`], ['−2 log L', k13(-2 * m.ll, 2)], ['Parametre sayısı', String(m.np)], ['AIC', k13(m.AIC, 2)], ['BIC', k13(m.BIC, 2)], ['Marjinal güvenirlik (EAP)', k13(m.guv, 3)]].map(([a, b]) => [cell(a, 'rh'), b]) },
+      { t: 'table', title: 'Madde parametreleri ve uyum', head: [['Madde', 'a (ayırt edicilik)', ...(Kmax === 2 ? ['b (güçlük)'] : Array.from({ length: Kmax - 1 }, (_, k) => `b${k + 1}`)), 'Infit MNSQ', 'Outfit MNSQ']], rows: cn.map((c, j) => [cell(c, 'rh'), k13(m.a[j], 3), ...Array.from({ length: Kmax - 1 }, (_, k) => (m.b[j][k] != null ? k13(m.b[j][k], 3) : '')), uy(m.uyum[j].infit), uy(m.uyum[j].outfit)]) },
+      { t: 'chart', title: 'Test bilgi fonksiyonu ve standart hata', svg: CH.lines(tg.map((t) => (Number.isInteger(t) ? String(t) : '')), [{ name: 'Bilgi', values: TI }, { name: 'SH', values: TI.map((v) => 1 / Math.sqrt(v)) }], 'θ', 'Değer', '') },
+      { t: 'chart', title: 'Kestirilen θ (EAP) dağılımı', svg: CH.histogram(m.teta, 'θ (EAP)') },
+      { t: 'note', text: `Test en çok bilgiyi θ ≈ ${k13(mx, 1)} düzeyinde veriyor. Infit/outfit 0,5–1,5 dışındaki değerler kırmızıyla işaretlendi: > 1,5 öngörülemeyen yanıtlar (gürültü), < 0,5 aşırı öngörülebilir yanıtlar. Kategoriler gözlenen değerlerin sırasıyla 0, 1, 2… olarak kodlandı.${m.yak ? '' : ' Model 500 yinelemede yakınsamadı; sonuçları dikkatle yorumlayın.'}` }];
+    if (sp.o.kars && ikili) { const L = ['rasch', '1pl', '2pl'].map((md) => (md === model ? m : KARAR.irt.irt(Y, md))); out.push({ t: 'table', title: 'Model karşılaştırma', head: [['Model', '−2 log L', 'Parametre', 'AIC', 'BIC']], rows: L.map((x) => [cell({ rasch: 'Rasch', '1pl': '1PL', '2pl': '2PL' }[x.model], 'rh'), k13(-2 * x.ll, 2), String(x.np), k13(x.AIC, 2), cell(k13(x.BIC, 2), x.BIC === Math.min(...L.map((y) => y.BIC)) ? 'sig' : '')]) }); }
+    const zor = cn[m.b.map((b) => b.reduce((a, v) => a + v, 0) / b.length).reduce((bi, v, j, a) => (v > a[bi] ? j : bi), 0)], kotu = cn.filter((_, j) => m.uyum[j].infit > 1.5 || m.uyum[j].outfit > 1.5 || m.uyum[j].infit < 0.5 || m.uyum[j].outfit < 0.5);
+    out.push({ t: 'apa', text: `${J} maddelik ölçme aracının ${m.n} yanıtlayıcıdan elde edilen verileri ${adM} ile analiz edilmiştir; parametreler marjinal en çok olabilirlik yöntemiyle kestirilmiştir (Bock ve Aitkin, 1981). Ayırt edicilik parametreleri ${k13(Math.min(...m.a), 2)} ile ${k13(Math.max(...m.a), 2)} arasında değişmiş; en güç madde ${zor} olmuştur. ${kotu.length ? `Uyum istatistikleri 0,5–1,5 aralığı dışında kalan madde(ler): ${kotu.join(', ')}.` : 'Bütün maddelerin infit ve outfit değerleri 0,5–1,5 aralığındadır.'} Test bilgi fonksiyonu en yüksek değerine θ ≈ ${k13(mx, 1)} düzeyinde ulaşmış; marjinal güvenirlik ${k13(m.guv, 2)} olarak bulunmuştur.` });
+    return out; }
+};
+
+/* ---------------- fsQCA ---------------- */
+const yuzde13 = (v, p) => { const s = v.slice().sort((a, b) => a - b), h = (s.length - 1) * p, l = Math.floor(h); return s[l] + (s[Math.min(l + 1, s.length - 1)] - s[l]) * (h - l); };
+AN.fsqca = {
+  title: 'fsQCA (bulanık küme nitel karşılaştırmalı analiz)', group: G13.qca, icon: 'QCA', keys: 'fsqca qca bulanık küme nitel karşılaştırmalı analiz ragin kalibrasyon gereklilik yeterlilik doğruluk tablosu truth table karmaşık yalın ara çözüm konfigürasyon eş sonuçluluk',
+  help: '<p><b>Ne işe yarar?</b> Bir sonuca yol açan koşul <i>bileşimlerini</i> (konfigürasyonları) bulur. Regresyondan farklı olarak aynı sonuca birden çok yoldan ulaşılabileceğini (eş sonuçluluk) ve koşulların birlikte etkisini gösterir; küçük ve orta örneklemlerde (10–100 vaka) de kullanılır.</p><p><b>Adımlar:</b> (1) Ham değerler 0–1 üyelik derecesine kalibre edilir (tam dışı, geçiş noktası, tam içi). (2) Gereklilik analizi: tutarlılığı ≥ 0,90 olan koşul gereklidir. (3) Doğruluk tablosu: sıklık ve tutarlılık eşiklerini geçen satırlar sonuca götürür. (4) Boole indirgemesi ile karmaşık, yalın ve ara çözümler.</p><p><b>Eşikler:</b> Kalibrasyonu kuramla yapmanız en iyisidir; elle yazın. Otomatik seçenek yüzdelikleri (5/50/95 ya da 10/50/90) kullanır. Tam 0,5 üyelik 0,501 yapılır. Tutarlılık eşiği genellikle 0,80, PRI için 0,70 önerilir.</p><p><b>Ara çözüm:</b> Her koşul için beklentinizi sırayla yazın: 1 (varlığı sonuca katkı yapar), 0 (yokluğu), - (fark etmez).</p><p><b>Kaynak:</b> Ragin (2008); Schneider ve Wagemann (2012); Fiss (2011).</p>',
+  fields: [{ key: 'y', label: 'Sonuç', multi: false, min: 1, numeric: true }, { key: 'x', label: 'Koşullar (2–8)', multi: true, min: 1, numeric: true }],
+  opts: [{ key: 'kal', label: 'Kalibrasyon', type: 'select', def: 'y95', choices: [['y95', 'Otomatik: yüzdelik 5 / 50 / 95'], ['y90', 'Otomatik: yüzdelik 10 / 50 / 90'], ['elle', 'Elle eşikler (aşağıdaki kutu)'], ['ham', 'Veriler zaten 0–1 üyelik derecesi']] }, { key: 'esik', label: 'Elle eşikler: sonuç dahil sırayla "tam dışı; geçiş; tam içi", değişkenler | ile ayrılır', type: 'text', def: '' },
+    { key: 'frek', label: 'Sıklık eşiği', type: 'text', def: '1' }, { key: 'tut', label: 'Tutarlılık eşiği', type: 'text', def: '0.8' }, { key: 'pri', label: 'PRI eşiği (0 = kullanma)', type: 'text', def: '0.7' }, { key: 'bek', label: 'Ara çözüm beklentileri (her koşul için 1 / 0 / -)', type: 'text', def: '' }],
+  run(sp) { const ad = [...sp.f.y, ...sp.f.x], K = kolon13(ad, true); if (sp.f.x.length > 8) return [{ t: 'note', text: 'En çok 8 koşul (2⁸ = 256 satırlık doğruluk tablosu).' }];
+    const sat = K.rows.filter((r) => K.its.every((it) => isFinite(K.deger(it, r)))), H = sat.map((r) => K.its.map((it) => K.deger(it, r))), cn = K.its.map((it) => it.v.name);
+    if (sat.length < 4) return [{ t: 'note', text: 'En az 4 tam dolu vaka gerekir.' }];
+    let esik = []; const kalTablo = [];
+    if (sp.o.kal === 'ham') { if (H.flat().some((v) => v < 0 || v > 1)) return [{ t: 'note', text: '"Zaten 0–1" seçildi ama 0–1 dışında değer var. Kalibrasyon yöntemini değiştirin.' }]; }
+    else if (sp.o.kal === 'elle') { const p = String(sp.o.esik || '').split('|').map((g) => (g.replace(/,/g, '.').match(/-?\d+(\.\d+)?/g) || []).map(Number)); if (p.length !== cn.length || p.some((g) => g.length !== 3)) return [{ t: 'note', text: `Elle eşik: ${cn.length} değişken için (önce sonuç) "dışı; geçiş; içi" üçlüleri gerekli, | ile ayırın. Ör.: 10; 20; 30 | 2; 5; 8` }]; esik = p; }
+    else { const [a, c] = sp.o.kal === 'y90' ? [0.1, 0.9] : [0.05, 0.95]; esik = cn.map((_, j) => { const v = H.map((r) => r[j]); return [yuzde13(v, a), yuzde13(v, 0.5), yuzde13(v, c)]; }); }
+    let duzelt = 0; const U = H.map((r) => r.map((x, j) => { let m = esik.length ? KARAR.qca.kalibre(x, ...esik[j]) : x; if (Math.abs(m - 0.5) < 1e-9) { m = 0.501; duzelt++; } return m; }));
+    if (esik.some((e) => !(e[0] !== e[1] && e[1] !== e[2] && (e[0] - e[1]) * (e[1] - e[2]) > 0))) return [{ t: 'note', text: 'Eşikler sıralı olmalı (dışı < geçiş < içi ya da tersi) ve birbirinden farklı olmalı. Otomatik yüzdelikler eşit çıktıysa elle eşik girin.' }];
+    const Y = U.map((r) => r[0]), C = U.map((r) => r.slice(1)), xn = cn.slice(1), bekT = String(sp.o.bek || '').match(/[01-]/g) || [], bek = xn.map((_, j) => bekT[j] || '-');
+    const ops = { frek: Math.max(1, Math.round(parseNum(sp.o.frek, 1))), tut: parseNum(sp.o.tut, 0.8), pri: parseNum(sp.o.pri, 0) }, f = KARAR.qca.fsqca(C, Y, xn, Object.assign({ beklenti: bek }, ops));
+    const vk = (i) => String(sat[i] + 1);
+    const out = [];
+    if (esik.length) out.push({ t: 'table', title: 'Kalibrasyon eşikleri (doğrudan yöntem, Ragin 2008)', head: [['Değişken', 'Tam dışı (0,05)', 'Geçiş (0,50)', 'Tam içi (0,95)']], rows: cn.map((c, j) => [cell(c + (j ? '' : ' (sonuç)'), 'rh'), k13(esik[j][0], 3), k13(esik[j][1], 3), k13(esik[j][2], 3)]) });
+    out.push({ t: 'table', title: 'Gereklilik analizi', head: [['Koşul', 'Tutarlılık', 'Kapsama', 'RoN']], rows: xn.flatMap((c, j) => [0, 1].map((ng) => { const x = C.map((r) => (ng ? 1 - r[j] : r[j])), g = KARAR.qca.gereklilik(x, Y); return [cell((ng ? '~' : '') + c, 'rh'), cell(k13(g.tutarlilik, 3), g.tutarlilik >= 0.9 ? 'sig' : ''), k13(g.kapsama, 3), k13(g.ron, 3)]; })) });
+    const TT = f.TT.filter((r) => r.n > 0).sort((a, b) => b.tut - a.tut);
+    out.push({ t: 'table', title: `Doğruluk tablosu (vaka içeren ${TT.length} / ${f.TT.length} satır)`, head: [[...xn, 'n', 'Tutarlılık', 'PRI', 'Sonuç', 'Vakalar (satır no)']], rows: TT.map((r) => [...[...r.kod].map((c) => c), String(r.n), k13(r.tut, 3), k13(r.pri, 3), cell(r.sonuc === 1 ? '1' : r.sonuc === 0 ? '0' : '— (eşik altı)', r.sonuc === 1 ? 'sig' : ''), r.vakalar.slice(0, 12).map(vk).join(', ') + (r.vakalar.length > 12 ? '…' : '')]) });
+    if (f.bos) { out.push({ t: 'note', text: 'Eşikleri geçen satır yok: çözüm üretilemedi. Tutarlılık/PRI eşiklerini ya da kalibrasyonu gözden geçirin.' }); return out; }
+    const coz = (bas, L, aciklama) => L.forEach((s, k) => out.push({ t: 'table', title: `${bas}${L.length > 1 ? ` (model ${k + 1}/${L.length})` : ''}: ${s.yazi}`, head: [['Konfigürasyon', 'Ham kapsama', 'Tekil kapsama', 'Tutarlılık', 'Vakalar']], rows: s.terimler.map((t) => [cell(f.yaz(t.t), 'rh'), k13(t.kap, 3), k13(t.tek, 3), k13(t.tut, 3), t.vakalar.slice(0, 10).map(vk).join(', ') + (t.vakalar.length > 10 ? '…' : '')]).concat([[cell('Çözüm', 'rh'), cell(k13(s.kap, 3), 'sig'), '', cell(k13(s.tut, 3), 'sig'), aciklama]]) }));
+    coz('Karmaşık çözüm', f.karmasik, 'artık satır yok'); coz('Yalın çözüm', f.yalin, 'bütün artıklar'); coz('Ara çözüm', f.ara, 'yalnız kolay karşı olgular');
+    out.push({ t: 'note', text: `Eşikler: sıklık ≥ ${ops.frek}, tutarlılık ≥ ${ops.tut}${ops.pri ? `, PRI ≥ ${ops.pri}` : ''}. Sonuca götüren ${f.birler.length}, götürmeyen ${f.sifir.length}, mantıksal artık ${f.kalan.length} satır. Ara çözüm beklentileri: ${xn.map((c, j) => `${c} = ${bek[j]}`).join(', ')}. ${duzelt ? `Tam 0,5 olan ${duzelt} üyelik 0,501 yapıldı.` : ''} "~" koşulun yokluğu, "*" VE anlamındadır. Vaka numaraları veri setindeki satır numaralarıdır.` });
+    const a = f.ara[0]; out.push({ t: 'apa', text: `Sonuca ilişkin yeterli konfigürasyonlar bulanık küme nitel karşılaştırmalı analiz (fsQCA) ile belirlenmiştir (Ragin, 2008). Doğruluk tablosunda sıklık eşiği ${ops.frek}, tutarlılık eşiği ${ops.tut}${ops.pri ? ` ve PRI eşiği ${ops.pri}` : ''} kullanılmıştır. Ara çözüm ${a.terimler.length} konfigürasyondan oluşmaktadır (${a.yazi}); çözüm tutarlılığı ${k13(a.tut, 2)}, çözüm kapsaması ${k13(a.kap, 2)} olarak bulunmuştur.` });
+    return out; }
+};
+
+/* ---------------- Nitel ---------------- */
+const metinOku13 = (sp, key) => { const it = sp.f[key] && sp.f[key][0] ? DS.get(sp.f[key][0]) : null; return it ? allRows().map((r) => (DS.isMiss(it.v, it.col[r]) ? '' : String(DS.lab(it.v, it.col[r])))) : null; };
+AN.nitel = {
+  title: 'Nitel Kodlama Analizi (tema-kod tablosu, uyum)', group: G13.nit, icon: 'KOD', keys: 'nitel veri analizi kodlama tema kod içerik analizi betimsel analiz görüşme miles huberman kodlayıcılar arası güvenirlik kappa eş oluşum maxqda nvivo',
+  help: '<p><b>Ne işe yarar?</b> Görüşme ya da açık uçlu yanıtlara verdiğiniz kodları özetler: kod sıklıkları, tema-kod tablosu (tezlerdeki "Tema / Kod / f" tablosu), aynı yanıtta birlikte görülen kodlar ve iki kodlayıcı varsa kodlayıcılar arası uyum.</p><p><b>Veri düzeni:</b> Her satır bir yanıt ya da metin parçası. Kod sütununda birden çok kod <code>;</code> ile ayrılır; tema için <code>Tema: Kod</code> yazın. Kodlamayı Veri ▸ Nitel kodlama aracı ile yapabilirsiniz.</p><p><b>Uyum:</b> Miles ve Huberman (1994) uzlaşma oranı = uzlaşma / (uzlaşma + ayrılık), %70 ve üstü kabul edilir; kod bazında Cohen κ (≥ 0,60 iyi; Landis ve Koch, 1977).</p><p><b>Not:</b> Nitel analiz yorumlayıcıdır; sayılar yalnız sizin kodlamanızı özetler.</p>',
+  fields: [{ key: 'kod', label: 'Kodlar (1. kodlayıcı)', multi: false, min: 1 }, { key: 'kod2', label: 'Kodlar (2. kodlayıcı, isteğe bağlı)', multi: false, min: 0, opt: true }, { key: 'kisi', label: 'Katılımcı kimliği (isteğe bağlı)', multi: false, min: 0, opt: true }, { key: 'metin', label: 'Metin (örnek alıntılar için, isteğe bağlı)', multi: false, min: 0, opt: true }],
+  opts: [{ key: 'ayr', label: 'Tema ayırıcı', type: 'text', def: ':' }],
+  run(sp) { const K1 = metinOku13(sp, 'kod').map((s) => KARAR.nitel.kodlar(s)), K2 = metinOku13(sp, 'kod2'), kisi = metinOku13(sp, 'kisi'), metin = metinOku13(sp, 'metin'), ayr = sp.o.ayr || ':';
+    const dolu = K1.filter((k) => k.length).length; if (!dolu) return [{ t: 'note', text: 'Kod sütununda kod yok. Kodları ";" ile ayırarak yazın ya da Veri ▸ Nitel kodlama aracını kullanın.' }];
+    const S = KARAR.nitel.kodSiklik(K1, kisi), top = S.reduce((a, x) => a + x.n, 0), nKisi = kisi ? new Set(kisi.filter((x, i) => x && K1[i].length)).size : 0, temalar = new Map();
+    S.forEach((x) => { const [t, k] = KARAR.nitel.tema(x.kod, ayr); if (!temalar.has(t)) temalar.set(t, []); temalar.get(t).push(Object.assign({ ad: k }, x)); });
+    const out = [{ t: 'table', title: 'Tema-kod tablosu', head: [['Tema', 'Kod', 'f', '%', ...(kisi ? ['Katılımcı (n)'] : []), ...(metin ? ['Örnek alıntı'] : [])]], rows: [...temalar.entries()].sort((a, b) => b[1].reduce((s, x) => s + x.n, 0) - a[1].reduce((s, x) => s + x.n, 0)).flatMap(([t, L]) => [[cell(t, 'rh'), cell('Toplam', 'rh'), cell(String(L.reduce((s, x) => s + x.n, 0)), 'sig'), k13((100 * L.reduce((s, x) => s + x.n, 0)) / top, 1), ...(kisi ? [''] : []), ...(metin ? [''] : [])], ...L.map((x) => { const ix = K1.findIndex((k) => k.includes(x.kod)), al = metin && ix >= 0 ? metin[ix] : ''; return ['', x.ad, String(x.n), k13((100 * x.n) / top, 1), ...(kisi ? [String(x.kisi)] : []), ...(metin ? [al.length > 140 ? al.slice(0, 140) + '…' : al] : [])]; })]) },
+      { t: 'chart', title: 'En sık kodlar', svg: CH.bars(S.slice(0, 15).map((x) => KARAR.nitel.tema(x.kod, ayr)[1]), S.slice(0, 15).map((x) => x.n), 'Kod', 'f') }];
+    const L = S.slice(0, 12).map((x) => x.kod), M = KARAR.nitel.esOlusum(K1, L); if (L.length > 1) out.push({ t: 'table', title: 'Kod eş oluşum matrisi (aynı yanıtta birlikte, en sık 12 kod)', head: [['', ...L.map((k) => KARAR.nitel.tema(k, ayr)[1])]], rows: M.map((r, i) => [cell(KARAR.nitel.tema(L[i], ayr)[1], 'rh'), ...r.map((v, j) => (i === j ? cell(String(v), 'rh') : v ? String(v) : ''))]) });
+    if (K2) { const U = KARAR.nitel.uyum(K1, K2.map((s) => KARAR.nitel.kodlar(s))); out.push({ t: 'table', title: 'Kodlayıcılar arası uyum (kod bazında)', head: [['Kod', 'İkisi de', 'Yalnız 1.', 'Yalnız 2.', 'İkisi de değil', 'Uyum %', 'Cohen κ']], rows: U.kod.map((x) => [cell(x.kod, 'rh'), String(x.a), String(x.b), String(x.c), String(x.d), k13(100 * x.po, 1), cell(k13(x.kappa, 3), x.kappa >= 0.6 ? 'sig' : x.kappa < 0.4 ? 'lb' : '')]) },
+      { t: 'note', text: `Miles-Huberman uzlaşma oranı: ${U.uzlasma} / (${U.uzlasma} + ${U.ayrilik}) = %${k13(100 * U.mh, 1)} (${U.mh >= 0.7 ? '%70 eşiğinin üstünde' : '%70 eşiğinin altında: kod tanımlarını birlikte gözden geçirin'}). Ortalama Cohen κ = ${k13(U.ortKappa, 3)}.` });
+      out.push({ t: 'apa', text: `Verilerin kodlanmasında iki araştırmacının kodlamaları karşılaştırılmış; Miles ve Huberman (1994) formülüyle hesaplanan uzlaşma oranı %${k13(100 * U.mh, 1).replace('.', ',')}, kod bazında ortalama Cohen kappa değeri ${k13(U.ortKappa, 2).replace('.', ',')} olarak bulunmuştur.` }); }
+    out.push({ t: 'apa', text: `${dolu} yanıt${nKisi ? ` (${nKisi} katılımcı)` : ''} içerik analiziyle kodlanmış; ${temalar.size} tema altında ${S.length} kod ve toplam ${top} kodlama elde edilmiştir. En sık görülen kod "${KARAR.nitel.tema(S[0].kod, ayr)[1]}" (f = ${S[0].n}) olmuştur.` });
+    return out; }
+};
+function bulut13(L) { const R = renk13(), W = 640, H = 360, mx = L[0] ? L[0][1] : 1, mn2 = L.length ? L[L.length - 1][1] : 1, kutu = []; let s = '';
+  L.forEach(([w, f], i) => { const fs = Math.round(12 + (34 * (f - mn2)) / Math.max(mx - mn2, 1)), gw = w.length * fs * 0.58, gh = fs; for (let t = 0; t < 2000; t += 1) { const a = t * 0.35, r = 2.2 * t * 0.35, x = W / 2 + r * Math.cos(a) - gw / 2, y = H / 2 + r * 0.62 * Math.sin(a); if (x < 4 || x + gw > W - 4 || y - gh < 4 || y > H - 4) continue; if (kutu.some((b) => x < b[0] + b[2] && x + gw > b[0] && y - gh < b[1] && y > b[1] - b[3])) continue; kutu.push([x, y, gw, gh]); s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" font-weight="${i < 5 ? 700 : 500}" fill="${R.seri[i % R.seri.length]}" font-family="system-ui,sans-serif"><title>${CH.esc(w)}: ${f}</title>${CH.esc(w)}</text>`; break; } });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kelime bulutu">${s}</svg>`; }
+AN.kelime = {
+  title: 'Kelime Sıklığı ve Kelime Bulutu', group: G13.nit, icon: 'Aa', keys: 'kelime sıklığı kelime bulutu word cloud metin madenciliği açık uçlu yanıt frekans ikili kelime bigram',
+  help: '<p><b>Ne işe yarar?</b> Açık uçlu yanıtlarda ya da görüşme dökümlerinde en sık geçen kelimeleri ve kelime çiftlerini sayar, kelime bulutu çizer. Bağlaçlar ve sık kullanılan işlev kelimeleri (ve, ile, bu…) çıkarılır; kendi listenizi ekleyebilirsiniz.</p><p><b>Dikkat:</b> Türkçe ekleri ayırmaz (kök bulma yapmaz): "öğrenci" ile "öğrenciler" ayrı sayılır. Kelime sıklığı keşif içindir; tema oluşturmanın yerine geçmez.</p>',
+  fields: [{ key: 'metin', label: 'Metin sütunu', multi: false, min: 1 }], opts: [{ key: 'min', label: 'En kısa kelime uzunluğu', type: 'text', def: '3' }, { key: 'top', label: 'Gösterilecek kelime sayısı', type: 'text', def: '40' }, { key: 'ek', label: 'Çıkarılacak ek kelimeler (boşlukla)', type: 'text', def: '' }],
+  run(sp) { const M = metinOku13(sp, 'metin').filter(Boolean), dur = new Set([...KARAR.nitel.DUR, ...String(sp.o.ek || '').toLocaleLowerCase('tr').split(/[\s,;]+/).filter(Boolean)]), top = Math.max(5, Math.min(150, Math.round(parseNum(sp.o.top, 40))));
+    const r = KARAR.nitel.kelimeSiklik(M, { min: Math.max(1, Math.round(parseNum(sp.o.min, 3))), dur }); if (!r.tek.length) return [{ t: 'note', text: 'Sayılacak kelime bulunamadı.' }];
+    return [{ t: 'chart', title: 'Kelime bulutu', svg: bulut13(r.tek.slice(0, top)) },
+      { t: 'table', title: `En sık ${Math.min(top, r.tek.length)} kelime`, head: [['Sıra', 'Kelime', 'f', '% (toplam ' + r.toplam + ')']], rows: r.tek.slice(0, top).map(([w, f], i) => [cell(String(i + 1), 'rh'), w, String(f), k13((100 * f) / r.toplam, 2)]) },
+      ...(r.cift.length ? [{ t: 'table', title: 'En sık kelime çiftleri', head: [['Kelime çifti', 'f']], rows: r.cift.slice(0, 20).map(([w, f]) => [cell(w, 'rh'), String(f)]) }] : []),
+      { t: 'note', text: `${M.length} metin, ${r.toplam} kelime (işlev kelimeleri hariç), ${r.tek.length} farklı kelime.` }]; }
+};
+/* Kodlama aracı: satır satır metin oku, kod ver; yalnız "Kaydet"te veri değişir */
+function dlgKodlama() { const ds = S.ds, metinV = ds.vars.filter((v) => v.type === 'string'); if (!metinV.length) return APP.toast('Veri setinde metin (dize) sütunu yok.');
+  const sec = (ad, L) => `<select data-k="${ad}">${L.map((v) => `<option value="${esc(v.name)}">${esc(DS.title(v))}</option>`).join('')}</select>`;
+  const g = `<div class="kd13"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label>Metin ${sec('m', metinV)}</label><label>Kod sütunu <input data-k="kad" value="kodlar" style="width:120px"></label><span class="mute" data-k="say"></span></div>
+    <div data-k="metin" style="margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;min-height:90px;max-height:220px;overflow:auto;white-space:pre-wrap;line-height:1.5"></div>
+    <input data-k="kod" placeholder="Kodlar: Tema: Kod; Tema: Kod2  (Enter → sonraki)" style="width:100%"><div data-k="cip" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;max-height:110px;overflow:auto"></div>
+    <div style="display:flex;gap:6px;margin-top:10px"><button class="btn" data-k="geri">◀ Önceki</button><button class="btn" data-k="ileri">Sonraki ▶</button><button class="btn" data-k="bos">Sonraki boş</button></div></div>`;
+  let i = 0, kodlar = []; const el = dialog('Nitel kodlama aracı', g, () => { const kad = $('[data-k=kad]', el).value.trim() || 'kodlar'; let j = DS.idx(kad); if (j >= 0 && ds.vars[j].type !== 'string') return `"${kad}" sayısal bir sütun; başka ad verin.`; const yaz = kodlar.map((k) => (k.length ? k.join('; ') : null));
+    if (j < 0) APP.addVar({ name: kad, label: 'Nitel kodlar', type: 'string', decimals: 0, measure: 'nominal', valueLabels: {}, missing: { values: [], range: null }, width: 60 }, yaz); else { ds.cols[j] = yaz; DS._cache.clear(); } logCmd(`* Nitel kodlama: ${kad} sütunu kaydedildi.`); GERI.kaydet(); persist(); renderAll(); APP.toast('Kodlar kaydedildi. Analiz ▸ Nitel Analiz ile özetleyin.'); }, 'Kaydet', true);
+  const mk = () => ds.vars.find((v) => v.name === $('[data-k=m]', el).value), N = ds.cols[0].length;
+  const yukle = () => { const kad = $('[data-k=kad]', el).value.trim(), j = DS.idx(kad); kodlar = Array.from({ length: N }, (_, r) => (j >= 0 ? KARAR.nitel.kodlar(ds.cols[j][r]) : [])); };
+  const ciz = () => { const v = mk(), c = ds.cols[DS.idx(v.name)]; $('[data-k=metin]', el).textContent = c[i] == null ? '(boş)' : String(c[i]); $('[data-k=kod]', el).value = kodlar[i].join('; '); $('[data-k=say]', el).textContent = `Satır ${i + 1} / ${N} · kodlanan ${kodlar.filter((k) => k.length).length}`;
+    const tum = KARAR.nitel.kodSiklik(kodlar); $('[data-k=cip]', el).innerHTML = tum.map((x) => `<button class="pill-btn" data-cip="${esc(x.kod)}" title="Ekle">${esc(x.kod)} · ${x.n}</button>`).join('');
+    $$('[data-cip]', el).forEach((b) => (b.onclick = () => { const k = b.dataset.cip; if (!kodlar[i].includes(k)) kodlar[i].push(k); ciz(); })); $('[data-k=kod]', el).focus(); };
+  const al = () => { kodlar[i] = KARAR.nitel.kodlar($('[data-k=kod]', el).value); };
+  $('[data-k=geri]', el).onclick = () => { al(); i = Math.max(0, i - 1); ciz(); }; $('[data-k=ileri]', el).onclick = () => { al(); i = Math.min(N - 1, i + 1); ciz(); };
+  $('[data-k=bos]', el).onclick = () => { al(); const k = kodlar.findIndex((x, r) => r > i && !x.length); i = k >= 0 ? k : i; ciz(); };
+  $('[data-k=kod]', el).onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('[data-k=ileri]', el).click(); } };
+  $('[data-k=kod]', el).onchange = al; $('[data-k=m]', el).onchange = ciz; $('[data-k=kad]', el).onchange = () => { yukle(); ciz(); };
+  yukle(); ciz(); }
+
+/* ---------------- Bibliyometri ---------------- */
+function ag13(ag) { const R = renk13(), W = 640, H = 420, P = KARAR.biblio.yerlesim(ag, W, H), mx = Math.max(1, ...ag.dugum.map((d) => d.n)), wm = Math.max(1, ...ag.kenar.map((k) => k.w));
+  const ke = ag.kenar.map(({ a, b, w }) => `<line x1="${P[a].x.toFixed(1)}" y1="${P[a].y.toFixed(1)}" x2="${P[b].x.toFixed(1)}" y2="${P[b].y.toFixed(1)}" stroke="${R.mute}" stroke-opacity="${(0.2 + (0.6 * w) / wm).toFixed(2)}" stroke-width="${(0.6 + (3 * w) / wm).toFixed(2)}"/>`).join('');
+  const du = ag.dugum.map((d, i) => { const r = 4 + 12 * Math.sqrt(d.n / mx); return `<g><title>${CH.esc(d.ad)}: ${d.n}</title><circle cx="${P[i].x.toFixed(1)}" cy="${P[i].y.toFixed(1)}" r="${r.toFixed(1)}" fill="${R.seri[i % R.seri.length]}" fill-opacity=".85"/><text x="${P[i].x.toFixed(1)}" y="${(P[i].y - r - 3).toFixed(1)}" font-size="10.5" text-anchor="middle" fill="${R.ink}" font-family="system-ui,sans-serif">${CH.esc(d.ad.length > 24 ? d.ad.slice(0, 23) + '…' : d.ad)}</text></g>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ağ haritası">${ke}${du}</svg>`; }
+const liste13 = (sp, key) => { const t = metinOku13(sp, key); return t ? t.map((s) => KARAR.nitel.kodlar(s, /;/)) : null; };
+AN.biblio = {
+  title: 'Bibliyometrik Analiz (WoS / Scopus)', group: G13.bib, icon: 'BİB', keys: 'bibliyometri bibliyometrik analiz web of science scopus yayın atıf h indeks ortak yazarlık anahtar kelime ağ haritası lotka bradford vosviewer biblioshiny literatür',
+  help: '<p><b>Ne işe yarar?</b> Bir konudaki yayınların yıllara göre dağılımını, en üretken yazar / dergi / ülkeleri, en çok atıf alan çalışmaları, Lotka ve Bradford yasalarını, ortak yazarlık ve anahtar kelime eş oluşum ağlarını çıkarır.</p><p><b>Veri:</b> Dosya ▸ Bibliyometrik veri aç ile Web of Science "düz metin" (Full Record) ya da Scopus CSV dışa aktarımını açın; birden çok dosya birleştirilir, DOI / başlığa göre yinelenenler atılır. Ayırıcı ";" olan liste sütunları (yazarlar, anahtar kelimeler, ülkeler) beklenir.</p><p><b>Dikkat:</b> Yazar adları veritabanında yazıldığı gibi sayılır (aynı kişinin farklı yazımları birleştirilmez); anahtar kelimelerde eş anlamlılar birleştirilmez. Raporlamada arama sorgusunu, tarihini ve veritabanını yazın (PRISMA).</p><p><b>Kaynak:</b> Lotka (1926); Bradford (1934); Hirsch (2005); Zupic ve Čater (2015).</p>',
+  fields: [{ key: 'yil', label: 'Yayın yılı', multi: false, min: 1, numeric: true }, { key: 'yazar', label: 'Yazarlar (; ile)', multi: false, min: 0, opt: true }, { key: 'kaynak', label: 'Kaynak (dergi)', multi: false, min: 0, opt: true }, { key: 'anahtar', label: 'Anahtar kelimeler (; ile)', multi: false, min: 0, opt: true }, { key: 'ulke', label: 'Ülkeler (; ile)', multi: false, min: 0, opt: true }, { key: 'atif', label: 'Atıf sayısı', multi: false, min: 0, opt: true, numeric: true }, { key: 'baslik', label: 'Başlık', multi: false, min: 0, opt: true }],
+  opts: [{ key: 'top', label: 'Listelerde gösterilecek sayı', type: 'text', def: '10' }, { key: 'ag', label: 'Ağdaki düğüm sayısı', type: 'text', def: '30' }],
+  run(sp) { const Y = DS.get(sp.f.yil[0]), rows = allRows().filter((r) => validNum(Y, r)), yil = rows.map((r) => Y.col[r]); if (!yil.length) return [{ t: 'note', text: 'Yayın yılı olan kayıt yok.' }];
+    const top = Math.max(3, Math.min(50, Math.round(parseNum(sp.o.top, 10)))), agN = Math.max(5, Math.min(80, Math.round(parseNum(sp.o.ag, 30)))), al = (key) => { const L = liste13(sp, key); return L ? rows.map((r) => L[r]) : null; };
+    const yaz = al('yazar'), anah = al('anahtar'), ulke = al('ulke'), kay = sp.f.kaynak && sp.f.kaynak[0] ? metinOku13(sp, 'kaynak') : null, kaynak = kay ? rows.map((r) => kay[r]) : null, A = sp.f.atif && sp.f.atif[0] ? DS.get(sp.f.atif[0]) : null, atif = A ? rows.map((r) => (validNum(A, r) ? A.col[r] : 0)) : null, bas = sp.f.baslik && sp.f.baslik[0] ? metinOku13(sp, 'baslik') : null;
+    const yy = KARAR.biblio.say(yil).sort((a, b) => a[0] - b[0]), y0 = yy[0][0], y1 = yy[yy.length - 1][0], yillar = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i), yf = yillar.map((y) => (yy.find((x) => x[0] === y) || [y, 0])[1]);
+    const ilk = yf.find((v) => v > 0), son = yf[yf.length - 1], cagr = y1 > y0 && ilk > 0 && son > 0 ? (Math.pow(son / ilk, 1 / (y1 - y0)) - 1) * 100 : NaN;
+    const ozet = [['Kayıt sayısı', String(rows.length)], ['Zaman aralığı', `${y0}–${y1}`], ['Yıllık büyüme oranı (CAGR)', isFinite(cagr) ? '%' + k13(cagr, 2) : '—']];
+    if (yaz) { const u = new Set(yaz.flat()); ozet.push(['Farklı yazar', String(u.size)], ['Yayın başına yazar', k13(yaz.reduce((a, l) => a + l.length, 0) / rows.length, 2)], ['Tek yazarlı yayın', String(yaz.filter((l) => l.length === 1).length)]); }
+    if (kaynak) ozet.push(['Farklı kaynak', String(new Set(kaynak.filter(Boolean)).size)]);
+    if (atif) { const hg = KARAR.biblio.hIndeks(atif); ozet.push(['Toplam atıf', String(atif.reduce((a, b) => a + b, 0))], ['Yayın başına atıf', k13(atif.reduce((a, b) => a + b, 0) / rows.length, 2)], ['h-indeks / g-indeks', `${hg.h} / ${hg.g}`]); }
+    const out = [{ t: 'table', title: 'Veri seti özeti', head: [['', 'Değer']], rows: ozet.map(([a, b]) => [cell(a, 'rh'), b]) }, { t: 'chart', title: 'Yıllara göre yayın sayısı', svg: CH.bars(yillar.map(String), yf, 'Yıl', 'Yayın') }];
+    const liste = (bas2, L, sutun) => out.push({ t: 'table', title: bas2, head: [['Sıra', sutun, 'Yayın']], rows: L.slice(0, top).map(([k, f], i) => [cell(String(i + 1), 'rh'), k, String(f)]) });
+    if (yaz) { liste(`En üretken ${top} yazar`, KARAR.biblio.say(yaz.flat()), 'Yazar'); const lt = KARAR.biblio.lotka(yaz); out.push({ t: 'table', title: 'Lotka yasası: yazar üretkenliği', head: [['Yayın sayısı', 'Yazar sayısı', 'Gözlenen oran', 'Beklenen (1/n²)']], rows: lt.slice(0, 10).map((x) => [cell(String(x.yayin), 'rh'), String(x.yazar), k13(x.oran, 3), k13(x.beklenen / lt.reduce((a, y) => a + y.yazar, 0), 3)]) }); }
+    if (kaynak) { liste(`En çok yayın yapılan ${top} kaynak`, KARAR.biblio.say(kaynak.filter(Boolean)), 'Kaynak'); const bf = KARAR.biblio.bradford(kaynak); out.push({ t: 'table', title: 'Bradford yasası: kaynak bölgeleri', head: [['Bölge', 'Kaynak sayısı', 'Yayın', 'Örnek kaynaklar']], rows: [1, 2, 3].map((z) => { const L = bf.filter((x) => x.bolge === z); return [cell(z === 1 ? '1 (çekirdek)' : String(z), 'rh'), String(L.length), String(L.reduce((a, x) => a + x.f, 0)), L.slice(0, 3).map((x) => x.ad).join('; ')]; }) }); }
+    if (ulke) liste(`En çok yayın yapan ${top} ülke`, KARAR.biblio.say(ulke.flat()), 'Ülke');
+    if (anah) { const kn = anah.map((l) => l.map((x) => x.toLocaleLowerCase('tr'))); liste(`En sık ${top} anahtar kelime`, KARAR.biblio.say(kn.flat()), 'Anahtar kelime'); }
+    if (atif && bas) { const ix = rows.map((_, i) => i).sort((a, b) => atif[b] - atif[a]).slice(0, top); out.push({ t: 'table', title: `En çok atıf alan ${top} yayın`, head: [['Sıra', 'Başlık', 'Yıl', ...(yaz ? ['İlk yazar'] : []), 'Atıf']], rows: ix.map((i, k) => [cell(String(k + 1), 'rh'), (bas[rows[i]] || '').slice(0, 120), String(yil[i]), ...(yaz ? [yaz[i][0] || ''] : []), String(atif[i])]) }); }
+    if (yaz) { const ag = KARAR.biblio.esAg(yaz, agN); if (ag.kenar.length) out.push({ t: 'chart', title: `Ortak yazarlık ağı (en üretken ${ag.dugum.length} yazar)`, svg: ag13(ag) }); }
+    if (anah) { const ag = KARAR.biblio.esAg(anah.map((l) => l.map((x) => x.toLocaleLowerCase('tr'))), agN); if (ag.kenar.length) out.push({ t: 'chart', title: `Anahtar kelime eş oluşum ağı (en sık ${ag.dugum.length} kelime)`, svg: ag13(ag) }); }
+    if (ulke) { const ag = KARAR.biblio.esAg(ulke, Math.min(agN, 25)); if (ag.kenar.length) out.push({ t: 'chart', title: 'Ülkeler arası iş birliği ağı', svg: ag13(ag) }); }
+    out.push({ t: 'note', text: 'Ağlarda düğüm büyüklüğü yayın sayısını, çizgi kalınlığı birlikte görülme sayısını gösterir; yerleşim kuvvete dayalıdır (Fruchterman ve Reingold, 1991) ve her çizimde aynıdır. Daha ayrıntılı kümeleme için verileri VOSviewer’a da aktarabilirsiniz.' });
+    out.push({ t: 'apa', text: `Çalışmada ${y0}–${y1} yılları arasında yayımlanmış ${rows.length} kayıt bibliyometrik yöntemle incelenmiştir.${isFinite(cagr) ? ` Yıllık yayın sayısının bileşik büyüme oranı %${k13(cagr, 2).replace('.', ',')} olarak hesaplanmıştır.` : ''}${yaz ? ` Kayıtlarda ${new Set(yaz.flat()).size} farklı yazar yer almaktadır.` : ''}${atif ? ` Veri setinin h-indeksi ${KARAR.biblio.hIndeks(atif).h} olarak bulunmuştur (Hirsch, 2005).` : ''}` });
+    return out; }
+};
+/* içe aktarma: WoS .txt ve Scopus .csv; birden çok dosya, yinelenenler atılır; "Aç" ile yeni veri seti */
+function dlgBiblio() { const el = dialog('Bibliyometrik veri aç (Web of Science / Scopus)', `<p style="margin:0 0 8px">Web of Science: <b>Dışa aktar ▸ Düz metin dosyası (Full Record)</b>. Scopus: <b>Export ▸ CSV</b> (bütün alanlar). Birden çok dosya seçebilirsiniz; DOI ya da başlığa göre yinelenenler bir kez sayılır. Dosyalar tarayıcıda okunur, hiçbir yere gönderilmez.</p><input type="file" data-k="d" accept=".txt,.csv,text/plain,text/csv" multiple><div data-k="d2" class="mute" style="margin-top:8px"></div>`, () => {
+    if (!kayit.length) return 'Önce dosya seçin.';
+    const m = [['yil', 'baslik', 'yazarlar', 'kaynak', 'anahtar', 'ek_anahtar', 'ulkeler', 'atif', 'doi', 'tur'], ...kayit.map((k) => [k.yil ?? '', k.baslik, k.yazar.join('; '), k.kaynak, k.anahtar.join('; '), k.ek.join('; '), k.ulke.join('; '), k.atif, k.doi, k.tur])];
+    setDataset(IO.fromMatrix(m), 'bibliyometri'); setTimeout(() => openAnalysis('biblio'), 50); }, 'Veri seti olarak aç', true);
+  let kayit = []; $('[data-k=d]', el).onchange = async (e) => { kayit = []; const gor = new Set(), bilgi = []; for (const f of e.target.files) { try { const t = await f.text(); const L = /^\s*(FN |PT )/.test(t) || /\nER\b/.test(t) ? KARAR.biblio.wos(t) : KARAR.biblio.scopus(IO.parseCSV(t, ',')); let y = 0; L.forEach((k) => { const a = (k.doi || '').toLowerCase() || k.baslik.toLowerCase().replace(/\W+/g, ''); if (gor.has(a)) { y++; return; } gor.add(a); kayit.push(k); }); bilgi.push(`${f.name}: ${L.length} kayıt${y ? `, ${y} yinelenen` : ''}`); } catch (er) { bilgi.push(`${f.name}: okunamadı (${er.message})`); } } $('[data-k=d2]', el).textContent = bilgi.join(' · ') + ` → toplam ${kayit.length} kayıt.`; }; }
 
 /* ==========================================================================
    Acadex Stat · Acadex Power köprüsü (guc-kopru.js), 20.12.2026 (Power Faz 6)
@@ -6682,6 +7286,11 @@ const MENUS = {
     '#Tahminleme (Zaman Serisi)', ['Otokorelasyonlar (ACF / PACF)', () => openAnalysis('tsacf')], ['Üstel düzeltme', () => openAnalysis('expsm')], ['ARIMA', () => openAnalysis('arima')], ['Mevsimsel ayrıştırma', () => openAnalysis('seasdec')],
     '#Eksik Değerler', ['Eksik değer analizi (Little MCAR)', () => openAnalysis('mva')], ['Çoklu atama (MICE)', () => openAnalysis('mi')],
     '#Ölçekleme ve Tablolar', ['Uyum analizi', () => openAnalysis('corresp')], ['Çok boyutlu ölçekleme', () => openAnalysis('mds')], ['Uzaklıklar', () => openAnalysis('dist')], ['Pivot tablo (katmanlı, sürükle-bırak)', () => openAnalysis('pivot')], ['Özel tablolar', () => openAnalysis('ctables')], ['Çoklu yanıt analizi', () => openAnalysis('mrset')], ['TURF analizi', () => openAnalysis('turf')],
+    '#Çok Kriterli Karar Verme', ['ÇKKV: ağırlık + TOPSIS / VIKOR / MOORA', () => openAnalysis('ckkv')], ['AHP (ikili karşılaştırma, tutarlılık)', () => openAnalysis('ahp')], ['DEMATEL (neden-sonuç)', () => openAnalysis('dematel')],
+    '#Madde Tepki Kuramı', ['Rasch / 1PL / 2PL / GRM', () => openAnalysis('irt')],
+    '#Bulanık Küme (fsQCA)', ['fsQCA: kalibrasyon, doğruluk tablosu, çözümler', () => openAnalysis('fsqca')],
+    '#Nitel Analiz', ['Tema-kod tablosu ve kodlayıcı uyumu', () => openAnalysis('nitel')], ['Kelime sıklığı ve kelime bulutu', () => openAnalysis('kelime')], ['Nitel kodlama aracı…', () => needDS() && dlgKodlama()],
+    '#Bibliyometri', ['Bibliyometrik veri aç (WoS / Scopus)…', () => dlgBiblio()], ['Bibliyometrik analiz', () => openAnalysis('biblio')],
     '#Meta-Analiz', ['Hazır etki büyüklükleri (etki + SH)', () => openAnalysis('meta_es')], ['Ortalama farkı (Hedges g)', () => openAnalysis('meta_smd')], ['Korelasyon (Fisher z)', () => openAnalysis('meta_kor')], ['Odds oranı (2×2 tablolar)', () => openAnalysis('meta_or')],
     '#Karmaşık Örneklem', ['Betimsel istatistikler (ağırlık, tabaka, küme)', () => openAnalysis('cs_desc')], ['Doğrusal regresyon (tasarım tabanlı)', () => openAnalysis('cs_reg')],
     '#Diğer', ['Runs (akış) testi', () => openAnalysis('runs')], ['Oran istatistikleri', () => openAnalysis('ratio')], ['Bootstrap (yeniden örnekleme)', () => openAnalysis('boot')], ['Güç analizi (örneklem büyüklüğü)', () => openAnalysis('power')], ['Evrene göre örneklem büyüklüğü (tez tablosu)', () => openAnalysis('evren')]],
@@ -6710,10 +7319,11 @@ function menuHTML(items) {
     if (it === '-') return '<div class="sep"></div>';
     if (typeof it === 'string' && it[0] === '#') return `<div class="mh">${esc(it.slice(1))}</div>`;
     if (it.length === 1 && it[0][0] === '#') return `<div class="mh">${esc(it[0].slice(1))}</div>`;
-    const [l, fn, k] = it; return `<button class="mi" ${fn ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(l)}${k ? `<span class="k">${k}</span>` : ''}</button>`;
+    const [l, fn, k] = it, an = fn && (String(fn).match(/openAnalysis\('(\w+)'\)/) || [])[1];   /* 20.12.2026: analize giden her öğeye ⓘ (analiz/ortak/bilgi.js) */
+    return `<button class="mi${an && AN[an] ? ' mi-bilgi-var' : ''}" ${fn ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(l)}${k ? `<span class="k">${k}</span>` : ''}${an && AN[an] ? `<span class="bilgi-d" role="button" tabindex="-1" data-bilgi-an="${an}" aria-label="Bilgi: ${esc(AN[an].title)}">ⓘ</span>` : ''}</button>`;
   }).join('');
 }
-function bindMenu(el, items) { const real = items.filter(it => it !== '-' && !(typeof it === 'string') && !(it.length === 1)); $$('.mi', el).forEach((b, i) => { const fn = real[i][1]; if (fn) b.onclick = () => { closeMenus(); fn(); }; }); }
+function bindMenu(el, items) { BILGI.stil(); const real = items.filter(it => it !== '-' && !(typeof it === 'string') && !(it.length === 1)); $$('.mi', el).forEach((b, i) => { const fn = real[i][1]; if (fn) b.onclick = (e) => { const bi = e.target.closest('[data-bilgi-an]'); closeMenus(); if (bi) return BILGI.ac(BILGI.stat(AN[bi.dataset.bilgiAn])); fn(); }; }); }
 function closeMenus() { $$('.menu').forEach(m => m.remove()); $$('.mbtn.open').forEach(b => b.classList.remove('open')); }
 function openMenu(btn, name) {
   const was = btn.classList.contains('open'); closeMenus(); if (was) return;
@@ -7033,12 +7643,13 @@ function blockHTML(b, k) {
 }
 function cardHTML(o) {
   const def = AN[o.aid]; const n = DS.n();
-  return `<div class="card-h"><span class="tag">${esc(def.group)}</span><h3>${esc(def.title)}</h3><div class="acts"><button data-a="edit">⚙ <span class="t">Ayarlar</span></button><button data-a="cmd" title="Bu analizin komutunu göster">⌘ <span class="t">Komut</span></button><button data-a="ai" title="Yapay zekâ ile sade dilde açıkla">✦ <span class="t">Açıkla</span></button><button data-a="copy">⧉ <span class="t">Word'e kopyala</span></button><button data-a="not" title="Bu çıktıya not ekle">✎ <span class="t">Not</span></button><button data-a="dup">＋ <span class="t">Kopya</span></button><button data-a="del">✕</button></div></div>
+  return `<div class="card-h"><span class="tag">${esc(def.group)}</span><h3>${esc(def.title)}</h3>${BILGI.dugme('data-a="bilgi"', 'Bu analiz ne işe yarar?')}<div class="acts"><button data-a="edit">⚙ <span class="t">Ayarlar</span></button><button data-a="cmd" title="Bu analizin komutunu göster">⌘ <span class="t">Komut</span></button><button data-a="ai" title="Yapay zekâ ile sade dilde açıkla">✦ <span class="t">Açıkla</span></button><button data-a="copy">⧉ <span class="t">Word'e kopyala</span></button><button data-a="not" title="Bu çıktıya not ekle">✎ <span class="t">Not</span></button><button data-a="dup">＋ <span class="t">Kopya</span></button><button data-a="del">✕</button></div></div>
     ${NOT8.html(o)}<div class="card-b">${(o.blocks || []).map((b0, k) => { const b = EK.duzen(o, b0, k); if (b.gizli) return b0.t === 'pivot' ? `<div class="blk-wrap" data-blk="${k}">${PIV.tepsi(o, b0, k)}</div>` : ''; if (b0.t === 'pivot') return `<div class="blk-wrap" data-blk="${k}">${PIV.tepsi(o, b0, k)}${EK.tabloAraclari(o, b, k).replace('data-pv="cev"', 'data-pv="cev" style="display:none"')}${blockHTML(b, k)}</div>`; const ar = b.t === 'table' ? EK.tabloAraclari(o, b0, k) : b.t === 'chart' ? EK.grafikAraclari(k) : ''; return ar ? `<div class="blk-wrap" data-blk="${k}"${b.boy ? ` style="max-width:${b.boy}%"` : ''}>${ar}${blockHTML(b, k)}</div>` : blockHTML(b, k); }).join('')}</div>${DENET.html(o)}<div class="card-f">${VERSION} · ${esc(S.ds.name)} · N = ${n}${S.ds.filter ? ' (filtreli)' : ''}${S.ds.weight ? ' (ağırlıklı: ' + esc(S.ds.weight) + ')' : ''} · ${new Date(o.ts).toLocaleString('tr-TR')}</div>`;
 }
 function paintCard(o) {
   const el = $(`.card[data-id="${o.id}"]`); if (!el) return; el.innerHTML = cardHTML(o); el.classList.toggle('active', S.active === o.id);
   $('[data-a=edit]', el).onclick = e => { e.stopPropagation(); openDrawer(o.id); };
+  $('[data-a=bilgi]', el).onclick = e => { e.stopPropagation(); BILGI.ac(BILGI.stat(AN[o.aid])); };
   $('[data-a=copy]', el).onclick = e => { e.stopPropagation(); copyCard(o); };
   $('[data-a=cmd]', el).onclick = e => { e.stopPropagation(); syntaxWindow(cmdFor(o)); };
   $('[data-a=ai]', el).onclick = e => { e.stopPropagation(); aiExplain(o); };
@@ -7091,13 +7702,13 @@ function openDrawer(id) {
   $$('.card').forEach(c => c.classList.toggle('active', c.dataset.id === id));
   const card = $(`.card[data-id="${id}"]`); card && card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const d = $('.drawer'); d.classList.add('open'); if (innerWidth >= 1280) document.body.classList.add('drawer-dock');
-  d.innerHTML = `<div class="dr-h"><span style="font-size:1.2rem;color:var(--acc)">${def.icon}</span><h3>${esc(def.title)}</h3><button class="icon-btn" id="hb" title="Bu analiz ne işe yarar?" style="margin-left:auto">?</button><button class="icon-btn" id="dx">✕</button></div>
+  d.innerHTML = `<div class="dr-h"><span style="font-size:1.2rem;color:var(--acc)">${def.icon}</span><h3>${esc(def.title)}</h3><button class="icon-btn" id="hb" title="Bu analiz ne işe yarar?" aria-label="Bu analiz ne işe yarar?" style="margin-left:auto">ⓘ</button><button class="icon-btn" id="dx">✕</button></div>
     <div class="dr-b"><div class="help hidden" id="hp">${def.help}</div>
     <div class="vpick"><div class="vlist"><input placeholder="Değişken ara…" id="vs">${EK.vCipler()}<div class="items" id="vitems"></div></div><div class="fields">${def.fields.map(f => `<div class="field" data-f="${f.key}"><div class="fl">${esc(f.label)} ${f.numeric ? '<small>sayısal</small>' : ''}${f.multi ? '' : ' <small>tek</small>'}</div><div class="fbox"></div></div>`).join('')}</div></div>
     <div class="opts">${def.opts.map(op => op.g ? `<div class="opt-g">${esc(op.g)}</div>` : op.type === 'select' ? `<label class="sel-row">${esc(op.label)}<select data-o="${op.key}">${op.choices.map(([k, l]) => `<option value="${k}" ${o.sp.o[op.key] === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : op.type === 'text' ? `<label class="sel-row">${esc(op.label)}<input type="text" data-o="${op.key}" value="${esc(o.sp.o[op.key] ?? '')}"></label>` : `<label class="chk"><input type="checkbox" data-o="${op.key}" ${o.sp.o[op.key] ? 'checked' : ''}>${esc(op.label)}</label>`).join('')}
     ${(def.actions || []).map((a, i) => `<button class="btn sm" data-act="${i}" style="margin-top:8px;align-self:flex-start">${esc(a.label)}</button>`).join('')}</div></div>
     <div class="dr-f"><span style="margin-right:auto;font-size:.76rem;color:var(--faint)">Sonuç değiştikçe güncellenir</span><button class="btn sm pri" id="dok">Tamam</button></div>`;
-  $('#dx').onclick = closeDrawer; $('#dok').onclick = closeDrawer; $('#hb').onclick = () => $('#hp').classList.toggle('hidden');
+  $('#dx').onclick = closeDrawer; $('#dok').onclick = closeDrawer; $('#hb').onclick = () => BILGI.ac(BILGI.stat(def));
   $$('[data-o]', d).forEach(inp => { const f = () => { o.sp.o[inp.dataset.o] = inp.type === 'checkbox' ? inp.checked : inp.value; liveUpdate(o); }; inp.onchange = f; if (inp.type === 'text') inp.oninput = f; });
   $$('[data-act]', d).forEach(b => b.onclick = () => def.actions[+b.dataset.act].fn(o.sp));
   const drawList = () => {

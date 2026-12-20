@@ -301,5 +301,59 @@ t('T5 Stat arayüzü: Veri ▸ KVKK, Dönüştür ▸ anket, Analiz ▸ evren ve
   assert.match(ek, /AN\.evren = \{/); assert.match(ek, /AN\.harman = \{/); assert.match(ek, /GERI\.kaydet\(\)/); assert.match(d5, /DOC_VRG = TRA\.wordAyar\(\)\.ondalik === ','/); assert.match(d5, /Tablo \$\{TRA\.tabloNo\(tno\)\}/);
 });
 
+/* ---- 20.12.2026: ⓘ bilgi penceresi (analiz/ortak/bilgi.js) + yeni yöntemler (karar.js, ek13.js); başvuru tests/fixtures/stat-karar-ref.py ---- */
+const KARAR = require(path.join(kok, 'analiz/stat/kaynak/karar.js')), BILGI = require(path.join(kok, 'analiz/ortak/bilgi.js')), KR = JSON.parse(read('tests/fixtures/stat-karar.json'));
+const fk = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+t('Y1 ⓘ bilgi: dört panelin birleştiricisinde, Stat menüde / çekmecede / kartta; PLS ve SEM kartlarının hepsine açıklama; içerik sayı üretmez', () => {
+  ['stat', 'sem', 'pls', 'power'].forEach((m) => assert.ok(require(path.join(kok, `analiz/${m}/kaynak/birlestir.js`)).SIRA.includes('../../ortak/bilgi.js'), m));
+  const app = read(K + 'app.js'); assert.match(app, /data-bilgi-an="\$\{an\}"/); assert.match(app, /BILGI\.ac\(BILGI\.stat\(AN\[o\.aid\]\)\)/); assert.match(app, /\$\('#hb'\)\.onclick = \(\) => BILGI\.ac\(BILGI\.stat\(def\)\)/);
+  ['ozet', 'dis', 'guv', 'ayirt', 'vif', 'yol', 'r2', 'f2', 'q2', 'etki', 'arac', 'uyum', 'tahmin', 'micom', 'mga', 'ipma', 'cca', 'fimix', 'pos', 'kopula', 'gsca', 'process', 'tra-harman'].forEach((k) => assert.ok(BILGI.pls(k, 'x').ne, 'pls ' + k));
+  ['ozet', 'uyum', 'tahmin', 'gecer', 'araci', 'mi', 'normal', 'degismez', 'boot', 'bayes', 'process', 'ek-harman'].forEach((k) => assert.ok(BILGI.sem(k, 'x').ne, 'sem ' + k));
+  assert.equal(BILGI.pls('yok', 'x'), null); assert.ok(Object.keys(BILGI.TUR).length === 5 && BILGI.power({ id: 't_bagimsiz', aile: 't', ad: { tr: 'x' } }, 'apriori').okuma.length > 20);
+  assert.match(BILGI.html({ baslik: '<b>', ne: 'a & b' }), /&lt;b&gt;[\s\S]*a &amp; b/); assert.ok(!/\d\.\d{3,}(?!\s*örneklem)/.test(JSON.stringify([BILGI.PLS, BILGI.SEM, BILGI.POWER]).replace(/\d\.000/g, '')), 'açıklamada hesaplanmış sayı olmamalı');
+});
+t('Y2 ÇKKV = pymcdm 1.4.1 / numpy: Entropi, CRITIC, TOPSIS, VIKOR Q, MOORA; AHP (geometrik ortalama, özvektör, CR); DEMATEL T, D, R', () => {
+  const c = KR.ckkv, C = KARAR.ckkv; assert.ok(fk(C.entropi(c.X).w, c.entropi) < 1e-10); assert.ok(fk(C.critic(c.X, c.yon).w, c.critic) < 1e-10); assert.ok(fk(C.topsis(c.X, c.w, c.yon).C, c.topsis) < 1e-10); assert.ok(fk(C.vikor(c.X, c.w, c.yon).Q, c.vikorQ) < 1e-10); assert.ok(fk(C.moora(c.X, c.w, c.yon).Y, c.moora) < 1e-10);
+  const a = C.ahp([KR.ahp.A1, KR.ahp.A2]); assert.ok(fk(a.birlesik.w, KR.ahp.birlesik.w) < 1e-9 && Math.abs(a.birlesik.CR - KR.ahp.birlesik.CR) < 1e-9); assert.ok(fk(a.uzman[1].w, KR.ahp.u2.w) < 1e-9 && Math.abs(a.uzman[0].lmax - KR.ahp.u1.lmax) < 1e-9);
+  const d = C.dematel([KR.dematel.D1, KR.dematel.D2]); assert.ok(fk(d.T.flat(), KR.dematel.T.flat()) < 1e-10 && fk(d.R, KR.dematel.R) < 1e-10 && Math.abs(d.alfa - KR.dematel.alfa) < 1e-12);
+  assert.equal(KARAR.kesir('1/3'), 1 / 3); assert.equal(KARAR.kesir('0,5'), 0.5); assert.throws(() => C.bloklar([[1], [2], [3]], 2), /katı değil/); assert.throws(() => C.entropi([[1, -2], [3, 4]]), /negatif/);
+  const v = C.vikor([[1, 1], [1, 1], [2, 2]], [0.5, 0.5], [1, 1]); assert.deepEqual(v.uzlasma, [2]); assert.equal(KARAR.spearman([1, 2, 3], [3, 2, 1]), -1);
+});
+t('Y3 IRT (MML-EM) = girth: 2PL a/b, 1PL ortak a, Rasch b, GRM (500 yanıtlayıcı); EAP güvenirliği ve uyum aralıkta; ikili model çok kategoriyi reddeder', () => {
+  const I = KARAR.irt, r = KR.irt, m2 = I.irt(r.Yd, '2pl'); assert.ok(m2.yak); assert.ok(fk(m2.a, r.twopl.a) < 0.01, 'a ' + fk(m2.a, r.twopl.a)); assert.ok(fk(m2.b.map((b) => b[0]), r.twopl.b) < 0.01);
+  const m1 = I.irt(r.Yd, '1pl'); assert.ok(Math.abs(m1.a[0] - r.onepl.a) < 0.005 && fk(m1.b.map((b) => b[0]), r.onepl.b) < 0.01); assert.ok(fk(I.irt(r.Yd, 'rasch').b.map((b) => b[0]), r.rasch.b) < 0.02);
+  const g = I.irt(r.Yg, 'grm'); assert.ok(fk(g.a, r.grm.a) < 0.02 && fk(g.b.flat(), r.grm.b.flat()) < 0.04, 'grm ' + fk(g.b.flat(), r.grm.b.flat())); assert.ok(g.guv > 0.5 && g.guv < 1); g.uyum.forEach((u) => assert.ok(u.infit > 0.6 && u.infit < 1.5));
+  assert.ok(m2.AIC < m1.AIC + 50 && m2.np === 16 && m1.np === 9); assert.throws(() => I.irt(r.Yg, '2pl'), /iki kategorili/); assert.ok(Math.abs(I.maddeBilgi(1.5, [0], 0) - 1.5 * 1.5 * 0.25) < 1e-6);
+});
+t('Y4 fsQCA = bağımsız Python: kalibrasyon (Ragin 2008), gereklilik, doğruluk tablosu (n, tutarlılık, PRI), karmaşık ve yalın çözüm kaba kuvvetle aynı; ara çözüm alt/üst küme', () => {
+  const q = KR.qca, Q = KARAR.qca, C = q.ham.map((r) => r.map((x, j) => Q.kalibre(x, ...q.esik[j]))); assert.ok(fk(C.flat(), q.C.flat()) < 1e-12); assert.ok(Math.abs(Q.kalibre(16, 8, 16, 26) - 0.5) < 1e-12 && Math.abs(Q.kalibre(26, 8, 16, 26) - 0.9526) < 1e-4);
+  const C3 = q.C.map((r) => r.slice(0, 3)); q.nec.forEach((o) => { const g = Q.gereklilik(C3.map((r) => (o.neg ? 1 - r[o.j] : r[o.j])), q.Y); assert.ok(Math.abs(g.tutarlilik - o.tut) < 1e-12 && Math.abs(g.kapsama - o.kap) < 1e-12); });
+  const TT = Q.dogruluk(C3, q.Y, { frek: 1, tut: 0.8 }); TT.forEach((r, i) => { assert.equal(r.n, q.rows[i].n); assert.ok(Math.abs(r.tut - q.rows[i].tut) < 1e-12 && Math.abs(r.pri - q.rows[i].pri) < 1e-12); });
+  const f = Q.fsqca(C3, q.Y, ['A', 'B', 'C'], { frek: 1, tut: 0.8 }), srt = (L) => JSON.stringify(L.map((s) => s.slice().sort()).sort()); assert.equal(srt(f.karmasik.map((s) => s.terimler.map((x) => x.t))), srt(q.karmasik)); assert.equal(srt(f.yalin.map((s) => s.terimler.map((x) => x.t))), srt(q.yalin));
+  assert.deepEqual(Q.araCozum(['1-0'], ['1--'], ['1', '1', '1']), ['1--']); assert.deepEqual(Q.araCozum(['1-0'], ['1--'], ['1', '1', '0']), ['1-0']); assert.deepEqual(Q.araCozum(['110'], ['1--'], ['-', '-', '-']), ['110']);
+  assert.equal(Q.yaz('1-0', ['A', 'B', 'C']), 'A*~C');
+});
+t('Y5 nitel: kod bazında Cohen κ = sklearn; Miles-Huberman oranı; tema ayrımı; Türkçe kelime sıklığı (işlev kelimesi atılır, büyük İ → i)', () => {
+  const U = KARAR.nitel.uyum(KR.nitel.K1, KR.nitel.K2); U.kod.forEach((x) => assert.ok(Math.abs(x.kappa - KR.nitel.kappa[x.kod]) < 1e-12, x.kod)); assert.equal(U.uzlasma, 11); assert.equal(U.ayrilik, 4); assert.ok(Math.abs(U.mh - 11 / 15) < 1e-12);
+  assert.deepEqual(KARAR.nitel.tema('Destek: öğretmen'), ['Destek', 'öğretmen']); assert.deepEqual(KARAR.nitel.kodlar('a; b|c\n'), ['a', 'b', 'c']);
+  const k = KARAR.nitel.kelimeSiklik(['İletişim ve iletişim becerisi', 'Öğretmenin iletişimi']); assert.deepEqual(k.tek[0], ['iletişim', 2]); assert.ok(!k.tek.some((x) => x[0] === 've'));
+});
+t('Y6 bibliyometri: WoS düz metin (devam satırı, C1 ülke), Scopus CSV (; ve eski , yazar ayırıcı), h/g-indeks, Lotka, Bradford, eş oluşum ağı, tohumlu yerleşim', () => {
+  const B = KARAR.biblio, w = B.wos('FN x\nPT J\nAU Yilmaz, A\n   Kaya, B\nTI Bir\n   baslik\nSO J X\nDE a; b\nC1 [Yilmaz, A] Ankara Univ, Ankara, Turkey.\n   [Kaya, B] MIT, Cambridge, MA 02139 USA.\nTC 7\nPY 2022\nER\n');
+  assert.deepEqual(w[0].yazar, ['Yilmaz, A', 'Kaya, B']); assert.equal(w[0].baslik, 'Bir baslik'); assert.deepEqual(w[0].ulke, ['Türkiye', 'USA']); assert.equal(w[0].atif, 7); assert.equal(B.ulkeAl('Fudan Univ, Shanghai, Peoples R China.'), 'China');
+  const s = B.scopus([['Authors', 'Title', 'Year', 'Source title', 'Cited by', 'Author Keywords', 'Affiliations'], ['Smith J.; Doe A.', 'T1', '2020', 'S', '5', 'x; y', 'U, Ankara, Turkey'], ['Smith J., Lee K.', 'T2', '2021', 'S', '', '', '']]);
+  assert.deepEqual(s[0].yazar, ['Smith J.', 'Doe A.']); assert.deepEqual(s[1].yazar, ['Smith J.', 'Lee K.']); assert.deepEqual(s[0].ulke, ['Türkiye']); assert.throws(() => B.scopus([['a']]), /Scopus/);
+  assert.deepEqual(B.hIndeks([10, 8, 5, 4, 3]), { h: 4, g: 5 }); assert.deepEqual(B.lotka([['a', 'b'], ['a'], ['c']]).map((x) => [x.yayin, x.yazar]), [[1, 2], [2, 1]]);
+  assert.deepEqual(B.bradford(['A', 'A', 'A', 'B', 'B', 'C']).map((x) => x.bolge), [1, 2, 3]); const ag = B.esAg([['a', 'b', 'c'], ['a', 'b']], 10); assert.equal(ag.kenar.find((k) => k.w === 2) ? 1 : 0, 1);
+  assert.deepEqual(B.yerlesim(ag), B.yerlesim(ag));
+});
+t('Y7 Stat arayüzü: yeni gruplar menüde, analizler kayıtlı ve yardımlı; veri yalnız Kaydet / Aç ile değişir (Geri al); birleştirici karar.js modül satırını atar', () => {
+  const app = read(K + 'app.js'), ek = read(K + 'ek13.js'), B = require(path.join(kok, K + 'birlestir.js'));
+  ["'#Çok Kriterli Karar Verme'", "openAnalysis('ckkv')", "openAnalysis('ahp')", "openAnalysis('dematel')", "openAnalysis('irt')", "openAnalysis('fsqca')", "openAnalysis('nitel')", "openAnalysis('kelime')", "openAnalysis('biblio')", 'dlgKodlama()', 'dlgBiblio()'].forEach((k) => assert.ok(app.includes(k), k));
+  ['ckkv', 'ahp', 'dematel', 'irt', 'fsqca', 'nitel', 'kelime', 'biblio'].forEach((k) => { const m = ek.match(new RegExp(`AN\\.${k} = \\{[\\s\\S]*?help: '([^']{200,})`)); assert.ok(m, k); });
+  assert.ok(B.SIRA.indexOf('karar.js') < B.SIRA.indexOf('ek13.js') && B.SIRA.indexOf('ek13.js') < B.SIRA.indexOf('app.js')); assert.ok(!/module\.exports = KARAR/.test(B.uret())); assert.match(ek, /GERI\.kaydet\(\); persist\(\); renderAll\(\); APP\.toast\('Kodlar kaydedildi/);
+  assert.match(ek, /setDataset\(IO\.fromMatrix\(m\), 'bibliyometri'\)/);
+});
+
 console.log(`\n${gec} geçti, ${kal} kaldı${atla ? ', ' + atla + ' bölüm atlandı' : ''}`);
 process.exit(kal ? 1 : 0);

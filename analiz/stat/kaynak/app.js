@@ -116,6 +116,11 @@ const MENUS = {
     '#Tahminleme (Zaman Serisi)', ['Otokorelasyonlar (ACF / PACF)', () => openAnalysis('tsacf')], ['Üstel düzeltme', () => openAnalysis('expsm')], ['ARIMA', () => openAnalysis('arima')], ['Mevsimsel ayrıştırma', () => openAnalysis('seasdec')],
     '#Eksik Değerler', ['Eksik değer analizi (Little MCAR)', () => openAnalysis('mva')], ['Çoklu atama (MICE)', () => openAnalysis('mi')],
     '#Ölçekleme ve Tablolar', ['Uyum analizi', () => openAnalysis('corresp')], ['Çok boyutlu ölçekleme', () => openAnalysis('mds')], ['Uzaklıklar', () => openAnalysis('dist')], ['Pivot tablo (katmanlı, sürükle-bırak)', () => openAnalysis('pivot')], ['Özel tablolar', () => openAnalysis('ctables')], ['Çoklu yanıt analizi', () => openAnalysis('mrset')], ['TURF analizi', () => openAnalysis('turf')],
+    '#Çok Kriterli Karar Verme', ['ÇKKV: ağırlık + TOPSIS / VIKOR / MOORA', () => openAnalysis('ckkv')], ['AHP (ikili karşılaştırma, tutarlılık)', () => openAnalysis('ahp')], ['DEMATEL (neden-sonuç)', () => openAnalysis('dematel')],
+    '#Madde Tepki Kuramı', ['Rasch / 1PL / 2PL / GRM', () => openAnalysis('irt')],
+    '#Bulanık Küme (fsQCA)', ['fsQCA: kalibrasyon, doğruluk tablosu, çözümler', () => openAnalysis('fsqca')],
+    '#Nitel Analiz', ['Tema-kod tablosu ve kodlayıcı uyumu', () => openAnalysis('nitel')], ['Kelime sıklığı ve kelime bulutu', () => openAnalysis('kelime')], ['Nitel kodlama aracı…', () => needDS() && dlgKodlama()],
+    '#Bibliyometri', ['Bibliyometrik veri aç (WoS / Scopus)…', () => dlgBiblio()], ['Bibliyometrik analiz', () => openAnalysis('biblio')],
     '#Meta-Analiz', ['Hazır etki büyüklükleri (etki + SH)', () => openAnalysis('meta_es')], ['Ortalama farkı (Hedges g)', () => openAnalysis('meta_smd')], ['Korelasyon (Fisher z)', () => openAnalysis('meta_kor')], ['Odds oranı (2×2 tablolar)', () => openAnalysis('meta_or')],
     '#Karmaşık Örneklem', ['Betimsel istatistikler (ağırlık, tabaka, küme)', () => openAnalysis('cs_desc')], ['Doğrusal regresyon (tasarım tabanlı)', () => openAnalysis('cs_reg')],
     '#Diğer', ['Runs (akış) testi', () => openAnalysis('runs')], ['Oran istatistikleri', () => openAnalysis('ratio')], ['Bootstrap (yeniden örnekleme)', () => openAnalysis('boot')], ['Güç analizi (örneklem büyüklüğü)', () => openAnalysis('power')], ['Evrene göre örneklem büyüklüğü (tez tablosu)', () => openAnalysis('evren')]],
@@ -144,10 +149,11 @@ function menuHTML(items) {
     if (it === '-') return '<div class="sep"></div>';
     if (typeof it === 'string' && it[0] === '#') return `<div class="mh">${esc(it.slice(1))}</div>`;
     if (it.length === 1 && it[0][0] === '#') return `<div class="mh">${esc(it[0].slice(1))}</div>`;
-    const [l, fn, k] = it; return `<button class="mi" ${fn ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(l)}${k ? `<span class="k">${k}</span>` : ''}</button>`;
+    const [l, fn, k] = it, an = fn && (String(fn).match(/openAnalysis\('(\w+)'\)/) || [])[1];   /* 20.12.2026: analize giden her öğeye ⓘ (analiz/ortak/bilgi.js) */
+    return `<button class="mi${an && AN[an] ? ' mi-bilgi-var' : ''}" ${fn ? '' : 'disabled style="opacity:.45;cursor:default"'}>${esc(l)}${k ? `<span class="k">${k}</span>` : ''}${an && AN[an] ? `<span class="bilgi-d" role="button" tabindex="-1" data-bilgi-an="${an}" aria-label="Bilgi: ${esc(AN[an].title)}">ⓘ</span>` : ''}</button>`;
   }).join('');
 }
-function bindMenu(el, items) { const real = items.filter(it => it !== '-' && !(typeof it === 'string') && !(it.length === 1)); $$('.mi', el).forEach((b, i) => { const fn = real[i][1]; if (fn) b.onclick = () => { closeMenus(); fn(); }; }); }
+function bindMenu(el, items) { BILGI.stil(); const real = items.filter(it => it !== '-' && !(typeof it === 'string') && !(it.length === 1)); $$('.mi', el).forEach((b, i) => { const fn = real[i][1]; if (fn) b.onclick = (e) => { const bi = e.target.closest('[data-bilgi-an]'); closeMenus(); if (bi) return BILGI.ac(BILGI.stat(AN[bi.dataset.bilgiAn])); fn(); }; }); }
 function closeMenus() { $$('.menu').forEach(m => m.remove()); $$('.mbtn.open').forEach(b => b.classList.remove('open')); }
 function openMenu(btn, name) {
   const was = btn.classList.contains('open'); closeMenus(); if (was) return;
@@ -467,12 +473,13 @@ function blockHTML(b, k) {
 }
 function cardHTML(o) {
   const def = AN[o.aid]; const n = DS.n();
-  return `<div class="card-h"><span class="tag">${esc(def.group)}</span><h3>${esc(def.title)}</h3><div class="acts"><button data-a="edit">⚙ <span class="t">Ayarlar</span></button><button data-a="cmd" title="Bu analizin komutunu göster">⌘ <span class="t">Komut</span></button><button data-a="ai" title="Yapay zekâ ile sade dilde açıkla">✦ <span class="t">Açıkla</span></button><button data-a="copy">⧉ <span class="t">Word'e kopyala</span></button><button data-a="not" title="Bu çıktıya not ekle">✎ <span class="t">Not</span></button><button data-a="dup">＋ <span class="t">Kopya</span></button><button data-a="del">✕</button></div></div>
+  return `<div class="card-h"><span class="tag">${esc(def.group)}</span><h3>${esc(def.title)}</h3>${BILGI.dugme('data-a="bilgi"', 'Bu analiz ne işe yarar?')}<div class="acts"><button data-a="edit">⚙ <span class="t">Ayarlar</span></button><button data-a="cmd" title="Bu analizin komutunu göster">⌘ <span class="t">Komut</span></button><button data-a="ai" title="Yapay zekâ ile sade dilde açıkla">✦ <span class="t">Açıkla</span></button><button data-a="copy">⧉ <span class="t">Word'e kopyala</span></button><button data-a="not" title="Bu çıktıya not ekle">✎ <span class="t">Not</span></button><button data-a="dup">＋ <span class="t">Kopya</span></button><button data-a="del">✕</button></div></div>
     ${NOT8.html(o)}<div class="card-b">${(o.blocks || []).map((b0, k) => { const b = EK.duzen(o, b0, k); if (b.gizli) return b0.t === 'pivot' ? `<div class="blk-wrap" data-blk="${k}">${PIV.tepsi(o, b0, k)}</div>` : ''; if (b0.t === 'pivot') return `<div class="blk-wrap" data-blk="${k}">${PIV.tepsi(o, b0, k)}${EK.tabloAraclari(o, b, k).replace('data-pv="cev"', 'data-pv="cev" style="display:none"')}${blockHTML(b, k)}</div>`; const ar = b.t === 'table' ? EK.tabloAraclari(o, b0, k) : b.t === 'chart' ? EK.grafikAraclari(k) : ''; return ar ? `<div class="blk-wrap" data-blk="${k}"${b.boy ? ` style="max-width:${b.boy}%"` : ''}>${ar}${blockHTML(b, k)}</div>` : blockHTML(b, k); }).join('')}</div>${DENET.html(o)}<div class="card-f">${VERSION} · ${esc(S.ds.name)} · N = ${n}${S.ds.filter ? ' (filtreli)' : ''}${S.ds.weight ? ' (ağırlıklı: ' + esc(S.ds.weight) + ')' : ''} · ${new Date(o.ts).toLocaleString('tr-TR')}</div>`;
 }
 function paintCard(o) {
   const el = $(`.card[data-id="${o.id}"]`); if (!el) return; el.innerHTML = cardHTML(o); el.classList.toggle('active', S.active === o.id);
   $('[data-a=edit]', el).onclick = e => { e.stopPropagation(); openDrawer(o.id); };
+  $('[data-a=bilgi]', el).onclick = e => { e.stopPropagation(); BILGI.ac(BILGI.stat(AN[o.aid])); };
   $('[data-a=copy]', el).onclick = e => { e.stopPropagation(); copyCard(o); };
   $('[data-a=cmd]', el).onclick = e => { e.stopPropagation(); syntaxWindow(cmdFor(o)); };
   $('[data-a=ai]', el).onclick = e => { e.stopPropagation(); aiExplain(o); };
@@ -525,13 +532,13 @@ function openDrawer(id) {
   $$('.card').forEach(c => c.classList.toggle('active', c.dataset.id === id));
   const card = $(`.card[data-id="${id}"]`); card && card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const d = $('.drawer'); d.classList.add('open'); if (innerWidth >= 1280) document.body.classList.add('drawer-dock');
-  d.innerHTML = `<div class="dr-h"><span style="font-size:1.2rem;color:var(--acc)">${def.icon}</span><h3>${esc(def.title)}</h3><button class="icon-btn" id="hb" title="Bu analiz ne işe yarar?" style="margin-left:auto">?</button><button class="icon-btn" id="dx">✕</button></div>
+  d.innerHTML = `<div class="dr-h"><span style="font-size:1.2rem;color:var(--acc)">${def.icon}</span><h3>${esc(def.title)}</h3><button class="icon-btn" id="hb" title="Bu analiz ne işe yarar?" aria-label="Bu analiz ne işe yarar?" style="margin-left:auto">ⓘ</button><button class="icon-btn" id="dx">✕</button></div>
     <div class="dr-b"><div class="help hidden" id="hp">${def.help}</div>
     <div class="vpick"><div class="vlist"><input placeholder="Değişken ara…" id="vs">${EK.vCipler()}<div class="items" id="vitems"></div></div><div class="fields">${def.fields.map(f => `<div class="field" data-f="${f.key}"><div class="fl">${esc(f.label)} ${f.numeric ? '<small>sayısal</small>' : ''}${f.multi ? '' : ' <small>tek</small>'}</div><div class="fbox"></div></div>`).join('')}</div></div>
     <div class="opts">${def.opts.map(op => op.g ? `<div class="opt-g">${esc(op.g)}</div>` : op.type === 'select' ? `<label class="sel-row">${esc(op.label)}<select data-o="${op.key}">${op.choices.map(([k, l]) => `<option value="${k}" ${o.sp.o[op.key] === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>` : op.type === 'text' ? `<label class="sel-row">${esc(op.label)}<input type="text" data-o="${op.key}" value="${esc(o.sp.o[op.key] ?? '')}"></label>` : `<label class="chk"><input type="checkbox" data-o="${op.key}" ${o.sp.o[op.key] ? 'checked' : ''}>${esc(op.label)}</label>`).join('')}
     ${(def.actions || []).map((a, i) => `<button class="btn sm" data-act="${i}" style="margin-top:8px;align-self:flex-start">${esc(a.label)}</button>`).join('')}</div></div>
     <div class="dr-f"><span style="margin-right:auto;font-size:.76rem;color:var(--faint)">Sonuç değiştikçe güncellenir</span><button class="btn sm pri" id="dok">Tamam</button></div>`;
-  $('#dx').onclick = closeDrawer; $('#dok').onclick = closeDrawer; $('#hb').onclick = () => $('#hp').classList.toggle('hidden');
+  $('#dx').onclick = closeDrawer; $('#dok').onclick = closeDrawer; $('#hb').onclick = () => BILGI.ac(BILGI.stat(def));
   $$('[data-o]', d).forEach(inp => { const f = () => { o.sp.o[inp.dataset.o] = inp.type === 'checkbox' ? inp.checked : inp.value; liveUpdate(o); }; inp.onchange = f; if (inp.type === 'text') inp.oninput = f; });
   $$('[data-act]', d).forEach(b => b.onclick = () => def.actions[+b.dataset.act].fn(o.sp));
   const drawList = () => {

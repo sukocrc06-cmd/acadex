@@ -10,7 +10,7 @@
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname;
-const SIRA = ['../../stat/kaynak/io.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-process.js', 'sem-rapor.js', 'sem-program.js', 'sem-tuval.js', 'sem-app.js'];
+const SIRA = ['../../stat/kaynak/io.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-process.js', 'sem-rapor.js', 'sem-program.js', 'sem-tuval.js', 'sem-app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const temiz = (t) => t.replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '');

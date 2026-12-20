@@ -27,7 +27,7 @@ const B = require(path.join(kok, K, 'birlestir.js'));
 const R = JSON.parse(read('tests/fixtures/power-ref.json'));
 /* motor + metin + grafik vm'de (DOM yok) */
 const c = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, Date, String, Error, RegExp, Infinity, NaN, TextEncoder, Buffer }; vm.createContext(c);
-for (const f of ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: f });
+for (const f of ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: f });
 const J = (o) => JSON.parse(JSON.stringify(o));
 const analiz = (id, tur, p) => { c.__a = [id, tur, p]; return J(vm.runInContext('PW.analiz(...__a)', c)); };
 const goreli = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-300);
@@ -36,7 +36,7 @@ const goreli = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-300);
 t('A1 analiz/power/index.html kaynaktan üretilmiş hâliyle birebir (değiştiysen: node analiz/power/kaynak/birlestir.js)', () => {
   assert.ok(read('analiz/power/index.html') === B.uret().replace(/\r\n/g, '\n'), 'analiz/power/index.html kaynaktan farklı');
 });
-t('A2 sıra: ortak dosyalar (tr-araclar, marka, SEM rapor yazıcısı) önce, sonra dağılımlar, motor, kesin testler (PW.TESTLER\'e ekler), metin, grafik, uygulama en son; klasördeki her .js listede', () => {
+t('A2 sıra: ortak dosyalar (tr-araclar, marka, bilgi ⓘ, SEM rapor yazıcısı) önce, sonra dağılımlar, motor, kesin testler (PW.TESTLER\'e ekler), metin, grafik, uygulama en son; klasördeki her .js listede', () => {
   assert.deepEqual(B.SIRA, ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js']);
   const js = fs.readdirSync(path.join(kok, K)).filter((f) => f.endsWith('.js') && f !== 'birlestir.js'); for (const f of js) assert.ok(B.SIRA.includes(f), f + ' SIRA dışında');
 });
