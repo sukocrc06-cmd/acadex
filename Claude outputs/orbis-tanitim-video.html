@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbis · çizgi film tanıtım</title>
+<style>
+:root{--ink:#1A2A5C;--kagit:#F5EFE2;--yds:#E3A80F;--ielts:#C93B2B;--toefl:#2D5BD3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0F1733;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink)}
+body{display:grid;place-items:center}
+.kutu{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--kagit);border-radius:10px;box-shadow:0 20px 60px #0008}
+#sahne{position:absolute;inset:0}
+#sahne svg{width:100%;height:100%;display:block}
+#alt{position:absolute;left:0;right:0;bottom:0;padding:0 5% 3.2%;display:flex;justify-content:center;pointer-events:none}
+#alt p{margin:0;background:#1A2A5CEE;color:#FFF6DC;padding:.55em 1.2em;border-radius:14px;font-weight:700;font-size:clamp(14px,2.5vw,32px);line-height:1.3;text-align:center;max-width:90%;box-shadow:0 4px 0 #0006;opacity:0;transform:translateY(12px);transition:.35s}
+#alt p.on{opacity:1;transform:none}
+#ctl{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px 14px;background:linear-gradient(#1A2A5C99,transparent);opacity:0;transition:.3s}
+.kutu:hover #ctl,.kutu.dur #ctl{opacity:1}
+#ctl button{border:2px solid #fff;background:#1A2A5C;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:14px}
+#bar{flex:1;height:8px;background:#fff4;border-radius:9px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#FFD86B}
+#basla{position:absolute;inset:0;display:grid;place-items:center;background:#1A2A5CCC;color:#fff;text-align:center;cursor:pointer;z-index:5}
+#basla div{display:grid;gap:14px;justify-items:center}
+#basla b{font-size:clamp(28px,5vw,64px);letter-spacing:-.02em}
+#basla span{font-size:clamp(14px,1.8vw,22px);opacity:.85}
+#basla button{border:3px solid #fff;background:#FFD86B;color:var(--ink);font-weight:800;font-size:clamp(16px,2.2vw,28px);padding:.5em 1.4em;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 #0006}
+/* animasyonlar */
+.pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.yuk{transform-box:fill-box;transform-origin:center bottom;opacity:0;animation:yuk .6s ease-out forwards}
+@keyframes yuk{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sol{opacity:0;animation:sol .7s ease-out forwards}
+@keyframes sol{from{transform:translateX(-300px);opacity:0}to{transform:none;opacity:1}}
+.sag{opacity:0;animation:sag .7s ease-out forwards}
+@keyframes sag{from{transform:translateX(300px);opacity:0}to{transform:none;opacity:1}}
+.sal{transform-box:fill-box;transform-origin:center;animation:sal 2.4s ease-in-out infinite}
+@keyframes sal{50%{transform:translateY(-14px) rotate(3deg)}}
+.titre{transform-box:fill-box;transform-origin:center;animation:titre .35s ease-in-out infinite}
+@keyframes titre{50%{transform:translateX(4px) rotate(1.5deg)}}
+.zipla{transform-box:fill-box;transform-origin:center bottom;animation:zipla .9s ease-in-out infinite}
+@keyframes zipla{50%{transform:translateY(-26px) scaleY(1.05)}}
+.ciz{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 1.4s ease-in-out forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+.goz{transform-box:fill-box;transform-origin:center;animation:goz 3.4s infinite}
+@keyframes goz{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.damla{animation:damla 1.2s ease-in infinite}
+@keyframes damla{from{transform:translateY(0);opacity:1}to{transform:translateY(60px);opacity:0}}
+.parla{animation:parla 1.2s ease-in-out infinite}
+@keyframes parla{50%{filter:brightness(1.35) drop-shadow(0 0 14px #FFD86B)}}
+.konf{animation:konf 2.6s linear infinite}
+@keyframes konf{from{transform:translateY(-80px) rotate(0)}to{transform:translateY(820px) rotate(540deg)}}
+.yürü{animation:yur 2.2s ease-in-out forwards}
+@keyframes yur{from{transform:translateY(240px)}to{transform:translateY(0)}}
+.nabiz{transform-box:fill-box;transform-origin:center;animation:nabiz 1s ease-in-out infinite}
+@keyframes nabiz{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<div class="kutu" id="kutu">
+  <div id="sahne"></div>
+  <div id="alt"><p id="yazi"></p></div>
+  <div id="ctl"><button id="oyn">❚❚</button><button id="bas">↺ Baştan</button><button id="ses">🔊 Seslendirme: açık</button><div id="bar"><i></i></div></div>
+  <div id="basla"><div><b>Orbis nedir?</b><span>Acadex'in sınav hazırlık dünyası · çizgi film tanıtım · yaklaşık 55 sn</span><button id="go">▶ Oynat</button></div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="acadia" viewBox="-62 -62 124 124">
+    <path d="M0 -52 C7 -19 19 -7 52 0 C19 7 7 19 0 52 C-7 19 -19 7 -52 0 C-19 -7 -7 -19 0 -52 Z" fill="#FFD86B" stroke="#1A2A5C" stroke-width="4" stroke-linejoin="round"/>
+    <g class="goz"><ellipse cx="-14" cy="6" rx="4.5" ry="6.5" fill="#1A2A5C"/><ellipse cx="14" cy="6" rx="4.5" ry="6.5" fill="#1A2A5C"/></g>
+    <path d="M-10 18 q10 9 20 0" fill="none" stroke="#1A2A5C" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="-24" cy="16" rx="5" ry="3" fill="#F28B7B" opacity=".7"/><ellipse cx="24" cy="16" rx="5" ry="3" fill="#F28B7B" opacity=".7"/>
+  </symbol>
+  <pattern id="nokta" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1.5" fill="#1A2A5C" opacity=".13"/></pattern>
+</defs></svg>
+
+<script>
+var INK='#1A2A5C', RN={yds:'#E3A80F',ielts:'#C93B2B',toefl:'#2D5BD3'};
+function bg(c){return '<rect width="1280" height="720" fill="'+(c||'#F5EFE2')+'"/><rect width="1280" height="720" fill="url(#nokta)"/>'}
+function svg(inner,c){return '<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">'+bg(c)+inner+'</svg>'}
+function acadia(x,y,s,cls,d){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g class="'+(cls||'pop')+'" style="animation-delay:'+(d||0)+'s"><use href="#acadia" x="-62" y="-62" width="124" height="124"/></g></g>'}
+/* öğrenci: mood = stres | mutlu | sapka */
+function ogr(x,y,s,mood,cls,d){
+  var agiz=mood==='stres'?'<path d="M-14 38 q7 -9 14 0 q7 9 14 0" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>':'<path d="M-16 32 q16 22 32 0 z" fill="#fff" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>';
+  var goz=mood==='stres'?'<circle cx="-18" cy="10" r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="18" cy="10" r="6" fill="#fff" stroke="'+INK+'" stroke-width="3"/><circle cx="-18" cy="11" r="2.5" fill="'+INK+'"/><circle cx="18" cy="11" r="2.5" fill="'+INK+'"/>':'<g class="goz"><ellipse cx="-18" cy="10" rx="5" ry="7" fill="'+INK+'"/><ellipse cx="18" cy="10" rx="5" ry="7" fill="'+INK+'"/></g>';
+  var ust=mood==='sapka'?'<path d="M-70 -44 L0 -72 L70 -44 L0 -16 Z" fill="#1A2A5C" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><path d="M-36 -34 v22 q36 18 72 0 v-22" fill="#2A3F85" stroke="'+INK+'" stroke-width="4"/><path d="M70 -44 v36" stroke="#FFD86B" stroke-width="5"/><circle cx="70" cy="-4" r="7" fill="#FFD86B" stroke="'+INK+'" stroke-width="3"/>':'<path d="M-52 -6 C-56 -60 56 -60 52 -6 C34 -30 -34 -30 -52 -6 Z" fill="#3B2A22" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/>';
+  var ter=mood==='stres'?'<g class="damla"><path d="M64 -10 q-9 16 0 22 q9 -6 0 -22z" fill="#8EC8F5" stroke="'+INK+'" stroke-width="3"/></g>':'';
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><g class="'+(cls||'pop')+'" style="animation-delay:'+(d||0)+'s">'+
+   '<path d="M-62 150 q0 -70 62 -70 q62 0 62 70 z" fill="#2D5BD3" stroke="'+INK+'" stroke-width="4"/>'+
+   '<rect x="-12" y="52" width="24" height="34" fill="#F2C79B" stroke="'+INK+'" stroke-width="4"/>'+
+   '<circle cx="0" cy="8" r="56" fill="#F2C79B" stroke="'+INK+'" stroke-width="4"/>'+ust+goz+agiz+ter+'</g></g>'}
+function kitap(x,y,w,h,c,d,rot){return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')"><g class="yuk" style="animation-delay:'+d+'s"><rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="'+h+'" rx="6" fill="'+c+'" stroke="'+INK+'" stroke-width="4"/><rect x="'+(-w/2+12)+'" y="'+(-h/2-4)+'" width="'+(w-24)+'" height="8" rx="4" fill="#fff" opacity=".75"/></g></g>'}
+function levha(x,y,txt,c,d,tc){return '<g transform="translate('+x+' '+y+')"><g class="pop" style="animation-delay:'+d+'s"><rect x="-10" y="40" width="20" height="120" fill="#8A6A3E" stroke="'+INK+'" stroke-width="4"/><rect x="-100" y="-40" width="200" height="86" rx="16" fill="'+c+'" stroke="'+INK+'" stroke-width="5"/><text y="22" text-anchor="middle" font-size="52" font-weight="900" fill="'+(tc||'#fff')+'" stroke="'+INK+'" stroke-width="1.5" font-family="system-ui,Segoe UI,sans-serif">'+txt+'</text></g></g>'}
+function yaz(x,y,t,sz,c,w,d,an){return '<g transform="translate('+x+' '+y+')"><g class="'+(an||'pop')+'" style="animation-delay:'+(d||0)+'s"><text text-anchor="middle" font-size="'+sz+'" font-weight="'+(w||900)+'" fill="'+(c||INK)+'" font-family="system-ui,Segoe UI,sans-serif">'+t+'</text></g></g>'}
+function kart(x,y,ik,ad,c,d){return '<g transform="translate('+x+' '+y+')"><g class="yuk" style="animation-delay:'+d+'s"><rect x="-150" y="-34" width="300" height="68" rx="16" fill="#FBF8F1" stroke="'+INK+'" stroke-width="4"/><rect x="-150" y="-34" width="16" height="68" rx="8" fill="'+c+'"/><text x="-112" y="13" font-size="36">'+ik+'</text><text x="-66" y="9" font-size="19" font-weight="800" fill="'+INK+'" font-family="system-ui,Segoe UI,sans-serif">'+ad+'</text></g></g>'}
+function yildiz(x,y,s,d,c){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g class="pop" style="animation-delay:'+d+'s"><path d="M0 -20 C3 -7 7 -3 20 0 C7 3 3 7 0 20 C-3 7 -7 3 -20 0 C-7 -3 -3 -7 0 -20Z" fill="'+(c||'#FFD86B')+'" stroke="'+INK+'" stroke-width="2.5"/></g></g>'}
+
+var SAHNELER=[
+/* 1 · açılış */
+{s:6,t:'Merhaba! Ben Acadia. Bugün seni Orbis ile tanıştıracağım!',
+ h:function(){
+  var L=['O','r','b','i','s'],C=[RN.yds,RN.ielts,RN.toefl,RN.yds,RN.ielts],o='';
+  L.forEach(function(l,i){o+='<g transform="translate('+(430+i*104)+' 560)"><g class="pop" style="animation-delay:'+(1.2+i*.18)+'s"><text text-anchor="middle" font-size="190" font-weight="900" fill="'+C[i]+'" stroke="'+INK+'" stroke-width="7" paint-order="stroke" font-family="system-ui,Segoe UI,sans-serif">'+l+'</text></g></g>'});
+  var y='';[[200,180,1.4,.5],[1080,200,1.8,.7],[300,420,1,.9],[990,430,1.2,1.1],[560,110,1,1.3],[760,120,1.3,1.5]].forEach(function(a){y+=yildiz(a[0],a[1],a[2],a[3])});
+  return svg(y+'<g class="sal">'+acadia(640,260,2.7,'pop',.1)+'</g>'+o+yaz(640,640,'by Acadex',34,'#4A5470',700,2.4))}},
+/* 2 · sorun */
+{s:8,t:'Üç sınav var: YDS, IELTS, TOEFL. Kitap dağı, soru işaretleri… Nereden başlayacaksın?',
+ h:function(){
+  var k='';[[0,170,40,'#E3A80F',0],[10,170,36,'#C93B2B',.15],[-6,170,38,'#2D5BD3',.3],[4,170,34,'#6AA84F',.45],[-8,170,40,'#E3A80F',.6],[6,170,34,'#C93B2B',.75]].forEach(function(a,i){k+=kitap(330+a[0],560-i*34,a[1]+60,a[2],a[3],a[4]+.2,a[0]/2)});
+  var q='';[[560,260,80,1.6],[640,180,60,1.9],[470,160,70,2.2]].forEach(function(a){q+='<g class="sal">'+yaz(a[0],a[1],'?',a[2],'#C93B2B',900,a[3])+'</g>'});
+  return svg(k+'<g class="titre">'+ogr(640,330,1.5,'stres','pop',.9)+'</g>'+q+levha(990,200,'YDS',RN.yds,2.6,INK)+levha(1150,330,'IELTS',RN.ielts,3.4)+levha(960,430,'TOEFL',RN.toefl,4.2))}},
+/* 3 · Orbis geliyor, yol ayrımı */
+{s:8,t:'Orbis her sınav için ayrı bir yol açıyor. Acadia seni kavşakta karşılıyor!',
+ h:function(){
+  var yol='';
+  [['M640 740 L640 430',INK,56,0],['M640 430 C640 330 300 330 250 190',INK,56,.6],['M640 430 L640 190',INK,56,.8],['M640 430 C640 330 980 330 1030 190',INK,56,1]].forEach(function(a){yol+='<path class="ciz" pathLength="1" d="'+a[0]+'" fill="none" stroke="'+a[1]+'" stroke-width="'+a[2]+'" stroke-linecap="round" style="animation-delay:'+a[3]+'s"/>'});
+  var sr='';[['M640 740 L640 430',0],['M640 430 C640 330 300 330 250 190',.6],['M640 430 L640 190',.8],['M640 430 C640 330 980 330 1030 190',1]].forEach(function(a){sr+='<path class="ciz" pathLength="1" d="'+a[0]+'" fill="none" stroke="#E7DCC3" stroke-width="40" stroke-linecap="round" style="animation-delay:'+(a[1]+.05)+'s"/>'});
+  var bd=function(x,y,t,c,d,tc){return '<g transform="translate('+x+' '+y+')"><g class="pop" style="animation-delay:'+d+'s"><rect x="-96" y="-42" width="192" height="84" rx="18" fill="'+c+'" stroke="'+INK+'" stroke-width="5"/><text y="18" text-anchor="middle" font-size="50" font-weight="900" fill="'+(tc||'#fff')+'" font-family="system-ui,Segoe UI,sans-serif">'+t+'</text></g></g>'};
+  return svg(yol+sr+bd(250,150,'YDS',RN.yds,2.4,INK)+bd(640,120,'IELTS',RN.ielts,2.7)+bd(1030,150,'TOEFL',RN.toefl,3)+
+   '<g class="yürü">'+'<g transform="translate(0 0)">'+acadia(640,450,1.5,'zipla',0)+'</g></g>'+'')}},
+/* 4 · paneller */
+{s:10,t:'Her yolda dört panel: sınavın kendi bölümleri, soru tipleri ve süreleriyle.',
+ h:function(){
+  var cols=[['YDS',RN.yds,INK,[['🔤','Kelime ve dil bilgisi'],['🧩','Cloze, cümle tamamlama'],['📖','Okuma ve paragraf'],['🔁','Çeviri ve anlam']]],
+            ['IELTS',RN.ielts,'#fff',[['🎧','Dinleme'],['📖','Okuma'],['✍️','Yazma'],['🎤','Konuşma']]],
+            ['TOEFL',RN.toefl,'#fff',[['📖','Reading'],['🎧','Listening'],['🎤','Speaking'],['✍️','Writing']]]],o='';
+  cols.forEach(function(c,i){var x=230+i*410;
+   o+='<g transform="translate('+x+' 110)"><g class="pop" style="animation-delay:'+(.2+i*.3)+'s"><rect x="-120" y="-44" width="240" height="88" rx="20" fill="'+c[1]+'" stroke="'+INK+'" stroke-width="5"/><text y="20" text-anchor="middle" font-size="56" font-weight="900" fill="'+c[2]+'" font-family="system-ui,Segoe UI,sans-serif">'+c[0]+'</text></g></g>';
+   c[3].forEach(function(k,j){o+=kart(x,215+j*90,k[0],k[1],c[1],1.2+i*.4+j*.35)})});
+  return svg(o)}},
+/* 5 · konuşma */
+{s:8,t:'Konuşursun, Orbis dinler. Akıcılık ve telaffuz için ipuçları verir. Defne Hoca da yanında!',
+ h:function(){
+  var def='<g transform="translate(980 400)"><g class="sag"><path d="M-62 150 q0 -70 62 -70 q62 0 62 70z" fill="#C93B2B" stroke="'+INK+'" stroke-width="4"/><rect x="-12" y="52" width="24" height="34" fill="#E7B58A" stroke="'+INK+'" stroke-width="4"/><circle cx="0" cy="8" r="56" fill="#E7B58A" stroke="'+INK+'" stroke-width="4"/><path d="M-58 14 C-70 -70 70 -70 58 14 C50 -20 -50 -20 -58 14Z" fill="#6B3E26" stroke="'+INK+'" stroke-width="4"/><circle cx="-24" cy="10" r="17" fill="none" stroke="'+INK+'" stroke-width="3.5"/><circle cx="24" cy="10" r="17" fill="none" stroke="'+INK+'" stroke-width="3.5"/><path d="M-7 10h14" stroke="'+INK+'" stroke-width="3.5"/><circle cx="-24" cy="10" r="4.5" fill="'+INK+'"/><circle cx="24" cy="10" r="4.5" fill="'+INK+'"/><path d="M-14 34 q14 14 28 0" fill="none" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/></g></g>';
+  var bal=function(x,y,w,t,c,d,tx){return '<g transform="translate('+x+' '+y+')"><g class="pop" style="animation-delay:'+d+'s"><rect x="'+(-w/2)+'" y="-40" width="'+w+'" height="80" rx="26" fill="'+c+'" stroke="'+INK+'" stroke-width="4.5"/><text y="12" text-anchor="middle" font-size="30" font-weight="800" fill="'+(tx||INK)+'" font-family="system-ui,Segoe UI,sans-serif">'+t+'</text></g></g>'};
+  var dalga='';[0,1,2].forEach(function(i){dalga+='<path class="ciz" pathLength="1" d="M'+(420+i*30)+' '+(300-i*22)+' q40 '+(22+i*10)+' 0 '+(44+i*22)+'" fill="none" stroke="'+RN.ielts+'" stroke-width="7" stroke-linecap="round" style="animation-delay:'+(1.6+i*.3)+'s;animation-iteration-count:infinite"/>'});
+  return svg('<g transform="translate(0 -75)">'+ogr(300,400,1.5,'mutlu','sol',0)+def+'<g class="nabiz"><g transform="translate(470 320)"><rect x="-22" y="-50" width="44" height="76" rx="22" fill="#fff" stroke="'+INK+'" stroke-width="5"/><path d="M-36 -2 q36 60 72 0" fill="none" stroke="'+INK+'" stroke-width="5"/><path d="M0 40 v28" stroke="'+INK+'" stroke-width="5"/></g></g>'+dalga+
+   bal(430,130,540,'"Tell me about your hometown."','#fff',1.2)+bal(850,215,520,'İpucu: “th” sesini tekrar dene 👍','#FFD86B',3)+acadia(660,560,1.1,'pop',2.4)+yaz(980,620,'Defne Hoca',30,INK,800,1.4)+'</g>')}},
+/* 6 · seri & radar */
+{s:8,t:'Her gün bir alıştırma, kâğıda bir damla mürekkep. Serin görünür, becerilerin radarda büyür!',
+ h:function(){
+  var g='';var renk=[RN.yds,RN.ielts,RN.toefl];
+  for(var i=0;i<28;i++){var cx=130+(i%7)*78,cy=170+Math.floor(i/7)*92,on=i<21&&i%5!==3;
+   g+='<g transform="translate('+cx+' '+cy+')"><g class="pop" style="animation-delay:'+(.3+i*.06)+'s"><rect x="-32" y="-32" width="64" height="64" rx="14" fill="#FBF8F1" stroke="'+INK+'" stroke-width="3.5"/>'+(on?'<circle r="17" fill="'+renk[i%3]+'" stroke="'+INK+'" stroke-width="3"/>':'')+'</g></g>'}
+  var pts=[[0,-1],[.95,-.31],[.59,.81],[-.59,.81],[-.95,-.31]],val=[.9,.7,.85,.6,.8],poly=pts.map(function(p,i){return (p[0]*val[i]*150)+','+(p[1]*val[i]*150)}).join(' '),
+   rad='<g transform="translate(1000 330)"><g class="pop" style="animation-delay:1.6s"><polygon points="'+pts.map(function(p){return (p[0]*150)+','+(p[1]*150)}).join(' ')+'" fill="#FBF8F1" stroke="'+INK+'" stroke-width="4"/><polygon points="'+pts.map(function(p){return (p[0]*75)+','+(p[1]*75)}).join(' ')+'" fill="none" stroke="'+INK+'" stroke-width="2" opacity=".4"/><polygon class="nabiz" points="'+poly+'" fill="#2D5BD355" stroke="'+RN.toefl+'" stroke-width="6" stroke-linejoin="round"/></g></g>';
+  return svg(yaz(330,100,'Seri kâğıtta görünür',38,INK,900,.1)+g+yaz(1000,100,'Beş beceri, tek bakış',38,INK,900,1.5)+rad+yaz(1000,560,'Puanlar kendi kayıtlarından gelir',22,'#4A5470',600,2.6))}},
+/* 7 · final */
+{s:9,t:'Sınavın belli, dosyan hazır. Orbis · by Acadex. Hadi başlayalım!',
+ h:function(){
+  var k='';for(var i=0;i<26;i++){var c=[RN.yds,RN.ielts,RN.toefl,'#FFD86B'][i%4];k+='<rect class="konf" x="'+(30+i*48)+'" y="0" width="14" height="22" rx="3" fill="'+c+'" stroke="'+INK+'" stroke-width="2" style="animation-delay:'+((i*.37)%2.6)+'s;animation-duration:'+(2.2+(i%5)*.3)+'s"/>'}
+  var L=['O','r','b','i','s'],C=[RN.yds,RN.ielts,RN.toefl,RN.yds,RN.ielts],o='';
+  L.forEach(function(l,i){o+='<g transform="translate('+(750+i*74)+' 320)"><g class="pop" style="animation-delay:'+(.8+i*.15)+'s"><text text-anchor="middle" font-size="130" font-weight="900" fill="'+C[i]+'" stroke="'+INK+'" stroke-width="6" paint-order="stroke" font-family="system-ui,Segoe UI,sans-serif">'+l+'</text></g></g>'});
+  return svg(k+'<g class="zipla">'+ogr(330,330,1.7,'sapka','pop',.2)+'</g>'+acadia(560,200,1.1,'sal',.5)+o+yaz(900,400,'Sınavın belli, dosyan hazır.',42,INK,800,1.9)+
+   '<g transform="translate(900 500)"><g class="pop nabiz" style="animation-delay:2.6s"><rect x="-210" y="-42" width="420" height="84" rx="42" fill="#FFD86B" stroke="'+INK+'" stroke-width="5"/><text y="14" text-anchor="middle" font-size="38" font-weight="900" fill="'+INK+'" font-family="system-ui,Segoe UI,sans-serif">Orbis · by Acadex</text></g></g>')}}
+];
+
+/* oynatıcı */
+var T=SAHNELER.reduce(function(a,s){return a+s.s},0),$=function(i){return document.getElementById(i)},
+    cur=-1,t0=0,gec=0,calisiyor=false,raf=0,ses=true,kutu=$('kutu');
+function sahneAc(i){cur=i;var s=SAHNELER[i];$('sahne').innerHTML=s.h();var y=$('yazi');y.classList.remove('on');y.textContent=s.t;setTimeout(function(){y.classList.add('on')},300);
+  if(ses&&'speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(s.t);u.lang='tr-TR';u.rate=1.02;u.pitch=1.25;speechSynthesis.speak(u)}}
+function kare(ts){if(!calisiyor)return;var el=gec+(ts-t0)/1000,a=0,i=0;
+  if(el>=T){calisiyor=false;$('oyn').textContent='▶';kutu.classList.add('dur');$('bar').firstChild.style.width='100%';return}
+  for(i=0;i<SAHNELER.length;i++){if(el<a+SAHNELER[i].s)break;a+=SAHNELER[i].s}
+  if(i!==cur)sahneAc(i);$('bar').firstChild.style.width=(el/T*100)+'%';raf=requestAnimationFrame(kare)}
+function oynat(){calisiyor=true;t0=performance.now();$('oyn').textContent='❚❚';kutu.classList.remove('dur');if(cur>=0&&ses&&'speechSynthesis' in window)speechSynthesis.resume();raf=requestAnimationFrame(kare)}
+function durdur(){if(!calisiyor)return;gec+=(performance.now()-t0)/1000;calisiyor=false;cancelAnimationFrame(raf);$('oyn').textContent='▶';kutu.classList.add('dur');if('speechSynthesis' in window)speechSynthesis.pause()}
+function bastan(){cancelAnimationFrame(raf);if('speechSynthesis' in window)speechSynthesis.cancel();gec=0;cur=-1;oynat()}
+$('go').onclick=function(){$('basla').style.display='none';bastan()};
+$('oyn').onclick=function(){calisiyor?durdur():(gec>=T?bastan():oynat())};
+$('bas').onclick=bastan;
+$('ses').onclick=function(){ses=!ses;this.textContent='🔊 Seslendirme: '+(ses?'açık':'kapalı');if(!ses&&'speechSynthesis' in window)speechSynthesis.cancel()};
+document.addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();$('oyn').click()}});
+</script>
+</body>
+</html>

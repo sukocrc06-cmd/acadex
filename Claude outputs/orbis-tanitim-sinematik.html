@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbis · sinematik tanıtım</title>
+<style>
+html,body{margin:0;height:100%;background:#05081c;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:#fff}
+body{display:grid;place-items:center}
+.k{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:#0A1030;box-shadow:0 30px 120px #000a;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+#ov{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a2a9a88,#05081cee);text-align:center;z-index:3}
+#ov div{display:grid;gap:18px;justify-items:center}
+#ov h1{margin:0;font-size:clamp(34px,6vw,92px);letter-spacing:-.03em;font-weight:800;background:linear-gradient(90deg,#FFC21A,#FF5A4A,#4C7DFF);-webkit-background-clip:text;color:transparent}
+#ov p{margin:0;opacity:.75;font-size:clamp(13px,1.6vw,22px)}
+.b{border:1px solid #ffffff55;background:#ffffff18;backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:.7em 1.6em;font-weight:700;font-size:clamp(14px,1.7vw,22px);cursor:pointer}
+.b.p{background:linear-gradient(90deg,#FFC21A,#FF8A3A);color:#1A1030;border:0}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#000a);opacity:0;transition:.3s;z-index:2}
+.k:hover #bar{opacity:1}
+#bar .b{padding:.35em 1em;font-size:14px}
+#pr{flex:1;align-self:center;height:5px;background:#fff3;border-radius:9px;overflow:hidden}#pr i{display:block;height:100%;width:0;background:#FFC21A}
+</style></head><body>
+<div class="k"><canvas id="c" width="1920" height="1080"></canvas>
+<div id="ov"><div><h1>Orbis nedir?</h1><p>Acadex · YDS · IELTS · TOEFL · sinematik tanıtım (≈52 sn, müzikli)</p><button class="b p" id="go">▶ Oynat</button></div></div>
+<div id="bar"><button class="b" id="re">↺ Baştan</button><button class="b" id="mu">🔊 Ses</button><button class="b" id="rc">⏺ WebM olarak kaydet</button><div id="pr"><i></i></div></div></div>
+<script>
+const W=1920,H=1080,cv=document.getElementById('c'),g=cv.getContext('2d'),$=i=>document.getElementById(i);
+const C={yds:'#FFC21A',ielts:'#FF5A4A',toefl:'#4C7DFF',gold:'#FFD86B'};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const E={o3:t=>1-Math.pow(1-cl(t),3),io:t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},b:t=>{t=cl(t);const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+const R=rnd(11),P=Array.from({length:170},()=>({x:R()*W,y:R()*H,a:R()*6.283,r:180+R()*300,s:1.5+R()*3.5,c:[C.yds,C.ielts,C.toefl,'#fff'][Math.floor(R()*4)]}));
+const PAP=Array.from({length:16},()=>({x:R()*W,y:R()*H,r:R()*6,v:20+R()*40,w:120+R()*100,q:R()<.6}));
+let now=0;
+/* ---------- yardımcılar ---------- */
+function T(s,x,y,sz,col,o={}){g.save();g.globalAlpha*=(o.a??1);g.font=`${o.w||800} ${sz}px "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif`;g.textAlign=o.al||'center';g.textBaseline='middle';if(o.ls)g.letterSpacing=o.ls+'px';if(o.glow){g.shadowColor=o.glow;g.shadowBlur=o.gb||40}g.fillStyle=col;g.fillText(s,x,y);g.restore()}
+function star(x,y,s,rot=0,face=true){g.save();g.translate(x,y);g.scale(s,s);g.rotate(rot);g.shadowColor='#FFD86B';g.shadowBlur=70;
+ const p=new Path2D('M0 -52 C7 -19 19 -7 52 0 C19 7 7 19 0 52 C-7 19 -19 7 -52 0 C-19 -7 -7 -19 0 -52 Z'),gr=g.createLinearGradient(0,-52,0,52);gr.addColorStop(0,'#FFF4BE');gr.addColorStop(1,'#FFB300');
+ g.fillStyle=gr;g.fill(p);g.shadowBlur=0;g.lineWidth=2.5;g.strokeStyle='#ffffffaa';g.stroke(p);
+ if(face){const bl=(now/3.4)%1>.94?.15:1;g.fillStyle='#1A2A5C';[-14,14].forEach(ex=>{g.beginPath();g.ellipse(ex,6,4.5,6.5*bl,0,0,7);g.fill()});g.lineWidth=3.2;g.lineCap='round';g.strokeStyle='#1A2A5C';g.beginPath();g.moveTo(-10,18);g.quadraticCurveTo(0,27,10,18);g.stroke();g.fillStyle='#FF8F7A99';[-25,25].forEach(ex=>{g.beginPath();g.ellipse(ex,16,5,3,0,0,7);g.fill()})}
+ g.restore()}
+function card(x,y,w,h,col,a=1,r=26){g.save();g.globalAlpha*=a;g.shadowColor='#0008';g.shadowBlur=40;g.shadowOffsetY=16;g.beginPath();g.roundRect(x,y,w,h,r);const gr=g.createLinearGradient(x,y,x,y+h);gr.addColorStop(0,'rgba(255,255,255,.14)');gr.addColorStop(1,'rgba(255,255,255,.05)');g.fillStyle=gr;g.fill();g.shadowColor='transparent';g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.25)';g.stroke();if(col){g.save();g.clip();g.fillStyle=col;g.fillRect(x,y,12,h);g.restore()}g.restore()}
+function bg(t){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#090F2E');gr.addColorStop(1,'#1A1150');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ [[C.toefl,.5,.28,0],[C.ielts,.85,.8,2],[C.yds,.12,.85,4]].forEach(([c,x,y,p])=>{const cx=W*x+Math.sin(t*.3+p)*180,cy=H*y+Math.cos(t*.25+p)*110,rg=g.createRadialGradient(cx,cy,0,cx,cy,700);rg.addColorStop(0,c+'48');rg.addColorStop(1,c+'00');g.fillStyle=rg;g.fillRect(0,0,W,H)});
+ g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=1;g.beginPath();for(let x=0;x<W;x+=90){g.moveTo(x,0);g.lineTo(x,H)}for(let y=0;y<H;y+=90){g.moveTo(0,y);g.lineTo(W,y)}g.stroke();
+ const v=g.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,H*.95);v.addColorStop(0,'#0000');v.addColorStop(1,'#000b');g.fillStyle=v;g.fillRect(0,0,W,H)}
+function bez(p,u){const[a,b,c,d]=p,m=1-u;return[m*m*m*a[0]+3*m*m*u*b[0]+3*m*u*u*c[0]+u*u*u*d[0],m*m*m*a[1]+3*m*m*u*b[1]+3*m*u*u*c[1]+u*u*u*d[1]]}
+function road(p,u,col){if(u<=0)return;const pts=[];for(let i=0;i<=60;i++)pts.push(bez(p,u*i/60));
+ [[44,col+'33'],[20,col+'88'],[7,'#fff']].forEach(([w,c])=>{g.save();g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.strokeStyle=c;if(w===44){g.shadowColor=col;g.shadowBlur=50}g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.restore()})}
+function badge(x,y,w,h,txt,col,a,tc){if(a<=0)return;g.save();g.translate(x,y);const s=E.b(a);g.scale(s,s);g.globalAlpha*=cl(a*2);g.shadowColor=col;g.shadowBlur=50;g.beginPath();g.roundRect(-w/2,-h/2,w,h,h/2);g.fillStyle=col;g.fill();g.shadowBlur=0;T(txt,0,3,h*.55,tc||'#fff',{w:900,ls:1});g.restore()}
+function typed(s,lt,st,sp){return s.slice(0,Math.max(0,Math.min(s.length,Math.floor((lt-st)*sp))))}
+/* ---------- sahneler ---------- */
+const OR=[['O',C.yds],['r',C.ielts],['b',C.toefl],['i',C.yds],['s',C.ielts]];
+function orbisYaz(cx,cy,sz,lt,st,sp=.12){g.save();g.font=`900 ${sz}px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif`;const ws=OR.map(o=>g.measureText(o[0]).width+sz*.02),tot=ws.reduce((a,b)=>a+b,0);g.restore();let x=cx-tot/2;
+ OR.forEach((o,i)=>{const p=E.b((lt-st-i*sp)/.7),a=cl((lt-st-i*sp)/.3);T(o[0],x+ws[i]/2,cy+(1-p)*140,sz,o[1],{al:'center',a,glow:o[1],gb:60});x+=ws[i]})}
+const S=[
+{d:6,c:[[2.8,5.8,'Merhaba, ben Acadia. Bugün seni Orbis ile tanıştıracağım.']],f(lt){
+ const pr=E.io((lt-.2)/2.2);P.forEach(p=>{const tx=960+Math.cos(p.a+lt)*(90*(1-pr)+8),ty=380+Math.sin(p.a+lt)*(90*(1-pr)+8),sx=lerp(p.x,tx,pr),sy=lerp(p.y,ty,pr),a=cl(1-(lt-2.3)/.6);if(a>0){g.globalAlpha=a*.9;g.fillStyle=p.c;g.beginPath();g.arc(sx,sy,p.s,0,7);g.fill()}});g.globalAlpha=1;
+ if(lt>2.2){const k=lt-2.2,fl=cl(1-k/.7);g.strokeStyle=`rgba(255,216,107,${fl})`;g.lineWidth=14*fl;g.beginPath();g.arc(960,380,k*700,0,7);g.stroke();star(960,380,3.3*E.b(k/.8),Math.sin(lt*1.2)*.08+(1-E.o3(k/1.2))*3,true)}
+ orbisYaz(960,690,250,lt,2.9);T('by Acadex  ·  sınav hazırlığının yeni hali',960,880,40,'#C9D2F5',{w:500,ls:6,a:E.o3((lt-4.4)/.7)})}},
+{d:7,c:[[.6,6.8,'Üç sınav, yüzlerce kaynak… Nereden başlamalı?']],f(lt){
+ PAP.forEach(p=>{g.save();g.translate((p.x+lt*p.v)%(W+300)-150,(p.y+Math.sin(lt+p.r)*60+H)%H);g.rotate(p.r+lt*.2);g.globalAlpha=.16;g.fillStyle='#fff';g.beginPath();g.roundRect(-p.w/2,-p.w*.65/2,p.w,p.w*.65,12);g.fill();if(p.q)T('?',0,0,p.w*.5,'#fff',{a:1});g.restore()});
+ [['YDS.',C.yds,400,.5],['IELTS.',C.ielts,960,1.3],['TOEFL.',C.toefl,1520,2.1]].forEach(([t,c,x,st])=>{const k=lt-st;if(k<0)return;const sc=lerp(1.7,1,E.o3(k/.35)),sh=Math.max(0,1-k/.4)*18*Math.sin(k*70);g.save();g.translate(x+sh,430);g.scale(sc,sc);T(t,0,0,160,c,{a:cl(k/.15),glow:c,gb:70});g.restore()});
+ T('Üç sınav. Yüzlerce kaynak.',960,700,76,'#fff',{a:E.o3((lt-3.8)/.6),w:700});T('Hangi yoldan gitmeli?',960,810,76,C.gold,{a:E.o3((lt-5)/.6),w:800,glow:C.gold,gb:40})}},
+{d:8,c:[[.6,7.6,'Orbis her sınav için ayrı bir yol açıyor. Acadia seni kavşakta karşılıyor.']],f(lt){
+ T('Her sınav için ayrı yol',960,110,80,'#fff',{a:E.o3((lt-.2)/.6),ls:-1});
+ const A=[[960,1010],[960,900],[960,780],[960,650]],L=[[960,650],[960,500],[560,520],[330,290]],M=[[960,650],[960,520],[960,400],[960,270]],Rr=[[960,650],[960,500],[1360,520],[1590,290]];
+ road(A,E.io((lt-.1)/1.4),'#8A7BFF');road(L,E.io((lt-2.4)/1.6),C.yds);road(M,E.io((lt-2.7)/1.6),C.ielts);road(Rr,E.io((lt-3)/1.6),C.toefl);
+ badge(330,250,280,120,'YDS',C.yds,(lt-4)/.6,'#1A1030');badge(960,225,280,120,'IELTS',C.ielts,(lt-4.3)/.6);badge(1590,250,280,120,'TOEFL',C.toefl,(lt-4.6)/.6);
+ const u=E.io((lt-.3)/2),pt=bez(A,u);star(pt[0],pt[1]-(u<1?0:Math.sin(lt*3)*8)-20,1.6+Math.sin(lt*3)*.06,Math.sin(lt*2)*.12)}},
+{d:10,c:[[.6,9.4,'Her yolda dört panel: sınavın kendi bölümleri, soru tipleri ve süreleriyle.']],f(lt){
+ T('Dört panel. Her sınavın kendi dilinde.',960,95,72,'#fff',{a:E.o3((lt-.1)/.6),ls:-1});
+ const cols=[['YDS',C.yds,'#1A1030',[['🔤','Kelime ve dil bilgisi'],['🧩','Cloze, cümle tamamlama'],['📖','Okuma ve paragraf'],['🔁','Çeviri ve anlam']]],['IELTS',C.ielts,'#fff',[['🎧','Dinleme'],['📖','Okuma'],['✍️','Yazma'],['🎤','Konuşma']]],['TOEFL',C.toefl,'#fff',[['📖','Reading'],['🎧','Listening'],['🎤','Speaking'],['✍️','Writing']]]];
+ cols.forEach((c,i)=>{const x=130+i*580,ha=E.o3((lt-.4-i*.25)/.6);g.save();g.globalAlpha=ha;g.translate(0,(1-ha)*50);g.shadowColor=c[1];g.shadowBlur=50;g.beginPath();g.roundRect(x,170,520,96,48);g.fillStyle=c[1];g.fill();g.restore();T(c[0],x+260,220+(1-ha)*50,58,c[2],{a:ha,ls:2});
+  c[3].forEach((k,j)=>{const a=E.o3((lt-1.1-i*.3-j*.3)/.6),y=300+j*140+(1-a)*60;card(x,y,520,112,c[1],a);T(k[0],x+80,y+58,52,'#fff',{a,w:400});T(k[1],x+140,y+58,34,'#fff',{al:'left',a,w:700})})});
+ T('3 sınav  ·  12 panel',960,900,50,C.gold,{a:E.o3((lt-6)/.7),glow:C.gold,gb:40,ls:3})}},
+{d:8,c:[[.6,7.6,'Konuşursun, Orbis dinler. Akıcılık ve telaffuz için ipucu verir. Defne Hoca da yanında.']],f(lt){
+ T('Konuş. Orbis dinlesin.',960,100,76,'#fff',{a:E.o3((lt-.1)/.6),ls:-1});
+ const a0=E.o3((lt-.3)/.7);card(140,190,740,620,null,a0);
+ g.save();g.globalAlpha=a0;const cg=g.createLinearGradient(260,250,360,350);cg.addColorStop(0,'#FF8A7A');cg.addColorStop(1,'#C93B2B');g.fillStyle=cg;g.beginPath();g.arc(300,300,54,0,7);g.fill();g.restore();T('DH',300,302,40,'#fff',{a:a0});T('Defne Hoca',380,285,40,'#fff',{al:'left',a:a0});T('Konuşma oturumu',380,332,26,'#C9D2F5',{al:'left',a:a0,w:500});
+ if(lt>.9){const r=.6+.4*Math.sin(lt*6);g.fillStyle=`rgba(255,90,74,${r})`;g.beginPath();g.arc(780,300,12,0,7);g.fill();T('REC',815,300,24,'#FF9A8F',{al:'left'})}
+ for(let i=0;i<34;i++){const amp=lt>1?(.35+.65*Math.abs(Math.sin(lt*5+i*.7)*Math.sin(lt*2.3+i*.3)))*(lt<6.2?1:.2):.05,h=40+amp*230,x=190+i*20.5,cc=[C.ielts,C.yds,C.toefl][i%3];g.fillStyle=cc;g.globalAlpha=a0*.9;g.beginPath();g.roundRect(x,640-h/2,11,h,6);g.fill()}g.globalAlpha=1;
+ const b1=E.o3((lt-.8)/.5);card(960,200,860,140,C.ielts,b1);T(typed('“Tell me about your hometown.”',lt,1,22),1000,270,40,'#fff',{al:'left',a:b1,w:600});
+ const b2=E.o3((lt-3)/.5);card(1020,380,800,200,C.yds,b2);T(typed('“I grew up in a small town by the sea. We spent every summer on the beach…”',lt,3.3,24).slice(0,34),1060,440,38,'#fff',{al:'left',a:b2,w:600});T(typed('“I grew up in a small town by the sea. We spent every summer on the beach…”',lt,3.3,24).slice(34),1060,510,38,'#fff',{al:'left',a:b2,w:600});
+ const b3=E.b((lt-5.6)/.6);if(b3>0){g.save();g.translate(1390,690);g.scale(b3,b3);g.shadowColor='#3DDC97';g.shadowBlur=40;g.beginPath();g.roundRect(-400,-52,800,104,52);g.fillStyle='#1FBF7A';g.fill();g.shadowBlur=0;T('İpucu: “th” sesini tekrar dene  👍',0,4,38,'#06281A',{w:800});g.restore()}}},
+{d:7,c:[[.6,6.5,'Her alıştırma bir damla mürekkep. Serin ve becerilerin tek bakışta görünür.']],f(lt){
+ T('Her gün bir damla.',560,120,72,'#fff',{a:E.o3((lt-.1)/.6),ls:-1});T('Beş beceri, tek bakış.',1400,120,72,'#fff',{a:E.o3((lt-1.2)/.6),ls:-1});
+ for(let i=0;i<28;i++){const cx=200+(i%7)*128,cy=270+Math.floor(i/7)*135,a=E.b((lt-.4-i*.07)/.5),on=i<22&&i%5!==3;if(a<=0)continue;g.save();g.translate(cx,cy);g.scale(a,a);g.beginPath();g.roundRect(-52,-52,104,104,24);g.fillStyle='rgba(255,255,255,.07)';g.fill();g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=2;g.stroke();if(on){const c=[C.yds,C.ielts,C.toefl][i%3];g.shadowColor=c;g.shadowBlur=36;g.fillStyle=c;g.beginPath();g.arc(0,0,26,0,7);g.fill()}g.restore()}
+ const cx=1400,cy=560,rr=290,k=5,ang=i=>-Math.PI/2+i*2*Math.PI/k,ra=E.o3((lt-1.6)/.7),val=[.92,.72,.86,.62,.82];g.save();g.globalAlpha=ra;
+ [1,.66,.33].forEach(f=>{g.beginPath();for(let i=0;i<k;i++)g.lineTo(cx+Math.cos(ang(i))*rr*f,cy+Math.sin(ang(i))*rr*f);g.closePath();g.strokeStyle='rgba(255,255,255,'+(f===1?.35:.15)+')';g.lineWidth=2;g.stroke()});
+ const gp=E.o3((lt-2.3)/1.6);g.beginPath();val.forEach((v,i)=>{const r=rr*v*gp;g.lineTo(cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r)});g.closePath();g.fillStyle='rgba(76,125,255,.35)';g.shadowColor=C.toefl;g.shadowBlur=40;g.fill();g.lineWidth=6;g.strokeStyle=C.toefl;g.stroke();g.restore();
+ ['Okuma','Dinleme','Konuşma','Yazma','Kelime'].forEach((s,i)=>T(s,cx+Math.cos(ang(i))*(rr+60),cy+Math.sin(ang(i))*(rr+44),28,'#C9D2F5',{a:ra,w:600}))}},
+{d:6.2,c:[[.8,5.2,'Sınavın belli, dosyan hazır. Orbis · by Acadex.']],f(lt){
+ const rg=g.createRadialGradient(960,430,0,960,430,800);rg.addColorStop(0,'rgba(255,216,107,.25)');rg.addColorStop(1,'rgba(255,216,107,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ star(960,250,2.4*E.b(lt/.8),Math.sin(lt*1.5)*.1);orbisYaz(960,520,230,lt,.4);
+ T('Sınavın belli, dosyan hazır.',960,705,72,'#fff',{a:E.o3((lt-1.6)/.7),ls:-1});
+ const pa=E.b((lt-2.6)/.6);if(pa>0){g.save();g.translate(960,835);g.scale(pa,pa);g.shadowColor='#FFB300';g.shadowBlur=50;g.beginPath();g.roundRect(-250,-52,500,104,52);const gg=g.createLinearGradient(-250,0,250,0);gg.addColorStop(0,C.yds);gg.addColorStop(1,'#FF8A3A');g.fillStyle=gg;g.fill();g.shadowBlur=0;T('Orbis · by Acadex',0,4,44,'#1A1030',{w:900});g.restore()}}}
+];
+const TOT=S.reduce((a,s)=>a+s.d,0),ST=[];S.reduce((a,s,i)=>(ST[i]=a,a+s.d),0);
+/* ---------- çizim ---------- */
+function draw(t){now=t;g.globalAlpha=1;bg(t);let i=ST.findIndex((s,j)=>t<s+S[j].d);if(i<0)i=S.length-1;const lt=t-ST[i],d=S[i].d;
+ const a=E.o3(lt/.5)*(i===S.length-1?E.o3((TOT-t)/.8):E.o3((d-lt)/.5)),z=1+(1-E.o3(lt/.9))*.04+lt/d*.02;
+ g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);g.globalAlpha=a;S[i].f(lt);g.restore();g.globalAlpha=1;
+ S[i].c.forEach(([s,e,tx])=>{if(lt>=s&&lt<=e){const k=Math.min(E.o3((lt-s)/.4),E.o3((e-lt)/.4));g.save();g.font='600 40px "Segoe UI",system-ui,sans-serif';const w=Math.min(1700,g.measureText(tx).width+90);g.globalAlpha=k;g.translate(0,(1-k)*20);g.beginPath();g.roundRect(W/2-w/2,945,w,92,46);g.fillStyle='rgba(8,12,40,.72)';g.fill();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=2;g.stroke();g.restore();T(tx,W/2,992+(1-k)*20,40,'#fff',{w:600,a:k})}});
+ $('pr').firstChild.style.width=(t/TOT*100)+'%'}
+/* ---------- ses ---------- */
+let ac,mg,dest,t0=0,run=false,mr,chunks=[],kayit=false,muted=false;
+function noise(){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function ses(){ac=new (window.AudioContext||window.webkitAudioContext)();dest=ac.createMediaStreamDestination();mg=ac.createGain();mg.gain.value=muted?0:.55;mg.connect(ac.destination);mg.connect(dest);const b=ac.currentTime+.15;t0=b;
+ const ch=[[110,220,261.6,329.6],[87.3,174.6,220,261.6],[130.8,196,261.6,329.6],[98,196,246.9,293.7]],nb=noise();
+ for(let s=0;s<TOT;s+=4){ch[(s/4)%4].forEach((f,i)=>{const o=ac.createOscillator(),gn=ac.createGain(),lp=ac.createBiquadFilter();o.type=i?'sawtooth':'sine';o.frequency.value=f;o.detune.value=i*4;lp.type='lowpass';lp.frequency.value=900;gn.gain.setValueAtTime(0,b+s);gn.gain.linearRampToValueAtTime(i?.045:.16,b+s+1);gn.gain.linearRampToValueAtTime(0,b+s+4.2);o.connect(lp).connect(gn).connect(mg);o.start(b+s);o.stop(b+s+4.3)})}
+ for(let s=13;s<46;s+=.5){const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(150,b+s);o.frequency.exponentialRampToValueAtTime(42,b+s+.22);gn.gain.setValueAtTime(.55,b+s);gn.gain.exponentialRampToValueAtTime(.001,b+s+.28);o.connect(gn).connect(mg);o.start(b+s);o.stop(b+s+.3)}
+ for(let s=21;s<46;s+=.25){const n=ac.createBufferSource(),hp=ac.createBiquadFilter(),gn=ac.createGain();n.buffer=nb;hp.type='highpass';hp.frequency.value=7000;gn.gain.setValueAtTime(s%.5?.05:.02,b+s);gn.gain.exponentialRampToValueAtTime(.001,b+s+.06);n.connect(hp).connect(gn).connect(mg);n.start(b+s);n.stop(b+s+.08)}
+ ST.forEach(s=>{const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),gn=ac.createGain();n.buffer=nb;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(300,b+s);bp.frequency.exponentialRampToValueAtTime(5000,b+s+.7);gn.gain.setValueAtTime(0,b+s);gn.gain.linearRampToValueAtTime(.2,b+s+.25);gn.gain.linearRampToValueAtTime(0,b+s+.8);n.connect(bp).connect(gn).connect(mg);n.start(b+s);n.stop(b+s+1)});
+ [2.2,2.9,3.1,3.3,3.5].forEach((s,i)=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=[880,1320,1760,1318,1760][i];gn.gain.setValueAtTime(.12,b+s);gn.gain.exponentialRampToValueAtTime(.001,b+s+.6);o.connect(gn).connect(mg);o.start(b+s);o.stop(b+s+.7)});
+ mg.gain.setValueAtTime(muted?0:.55,b+TOT-1.6);mg.gain.linearRampToValueAtTime(0,b+TOT-.1)}
+function loop(){if(!run)return;const t=ac.currentTime-t0;if(t>=TOT){draw(TOT-.01);run=false;if(mr&&mr.state!=='inactive')mr.stop();$('ov').style.display='grid';$('go').textContent='↺ Tekrar oynat';return}draw(Math.max(0,t));requestAnimationFrame(loop)}
+function play(rec){if(ac)ac.close();ses();$('ov').style.display='none';run=true;if(rec){const mt=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));chunks=[];mr=new MediaRecorder(new MediaStream([...cv.captureStream(60).getVideoTracks(),...dest.stream.getAudioTracks()]),{mimeType:mt,videoBitsPerSecond:14e6});mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='orbis-tanitim.webm';a.click()};mr.start(500)}else mr=null;loop()}
+$('go').onclick=()=>play(false);$('re').onclick=()=>play(false);$('rc').onclick=()=>play(true);
+$('mu').onclick=()=>{muted=!muted;$('mu').textContent=muted?'🔇 Ses':'🔊 Ses';if(mg)mg.gain.value=muted?0:.55};
+window.__draw=draw;window.__TOT=TOT;window.__ST=ST;draw(3.4);
+</script></body></html>
