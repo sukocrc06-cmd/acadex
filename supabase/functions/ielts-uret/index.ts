@@ -11,7 +11,6 @@
 //   { islem: 'parca', bolum: 'reading'|'listening', parca: 1..3|1..4, taslak_id?, konu? }
 //       → çok parçalı denemenin bir parçası (her çağrı bir metin/bölüm; 150 sn sınırına sığar)
 //   { islem: 'tek', bolum: 'task1'|'task2'|'speaking', tur?, konu? }
-//   { islem: 'konu', bolum: 'reading'|'listening' } → { konu: [{ n, secenekler: [{ baslik, aci, tr, alan, konu, uyari }] }] } (22.12.2026; taslak yazmaz)
 // Yanıt: { taslak: { id, durum, hatalar, … } }
 // Yayın: Supabase panelinden elle (CLAUDE.md §5). Gizli anahtarlar: GROQ_API_KEY (zorunlu),
 // GEMINI_API_KEY (isteğe bağlı), SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY.
@@ -833,94 +832,6 @@ Mix the cards like the real test: a person, an object, an event or experience, a
   return { model: r.model, hatalar: r.hatalar, veri: r.veri, baslik: 'Speaking · ' + (konu || 'yeni kartlar').slice(0, 80) }
 }
 
-/* ---------------- konu (22.12.2026) ---------------- */
-/* ---------- konu: taksonomi + uygunluk (22.12.2026) ----------
-   Yönetim ekranındaki (js/admin-ielts.js) KONU_ALAN / KONU_YASAK / KONU_UYUM / konuDenetle ile aynı (tests/ielts-konu.js denetler).
-   IELTS Academic Reading: genel ilgi alanı, P1 betimleyici → P3 soyut/tartışmalı; Listening: S1 günlük işlem
-   diyaloğu, S2 kamusal bilgi monoloğu, S3 akademik ödev tartışması, S4 ders. Üzücü/tartışmalı alanlar kullanılmaz. */
-const KONU_ALAN: any = {
-  reading: {
-    1: [['natural history and animal behaviour', 'doğa tarihi, hayvan davranışı'], ['plant science and botany', 'bitki bilimi'], ['history of an invention or technology', 'bir icadın tarihi'], ['archaeology and ancient everyday life', 'arkeoloji, antik gündelik yaşam'], ['geology, landscapes and oceans', 'jeoloji, yer şekilleri, okyanuslar'], ['history of food, crops or trade goods', 'gıda, ürün, ticaret malı tarihi'], ['transport and engineering history', 'ulaşım ve mühendislik tarihi'], ['traditional crafts and materials', 'geleneksel zanaat ve malzemeler']],
-    2: [['environmental management and conservation', 'çevre yönetimi, koruma'], ['urban planning and city life', 'kent planlama, şehir yaşamı'], ['public health and nutrition', 'halk sağlığı, beslenme'], ['education and how schools work', 'eğitim, okullar'], ['work, business and the workplace', 'iş dünyası, iş yeri'], ['energy and resources', 'enerji, kaynaklar'], ['agriculture and food production', 'tarım, gıda üretimi'], ['tourism and its effects', 'turizm ve etkileri'], ['design, architecture and buildings', 'tasarım, mimari']],
-    3: [['psychology and cognition', 'psikoloji, biliş'], ['language and linguistics', 'dil ve dilbilim'], ['philosophy and history of science', 'bilim felsefesi ve tarihi'], ['behavioural economics and decision making', 'davranışsal iktisat, karar verme'], ['music, art and perception', 'müzik, sanat, algı'], ['anthropology and human societies', 'antropoloji, toplumlar'], ['animal minds and intelligence', 'hayvan zihni, zekâ'], ['memory, learning and creativity', 'bellek, öğrenme, yaratıcılık']]
-  },
-  listening: {
-    1: [['booking accommodation or a holiday', 'konaklama/tatil rezervasyonu'], ['joining a club, gym or library', 'kulüp, spor salonu, kütüphane üyeliği'], ['enrolling on a short course', 'kısa kursa kayıt'], ['reporting lost property', 'kayıp eşya bildirimi'], ['renting a flat or a room', 'ev/oda kiralama'], ['hiring equipment or a vehicle', 'ekipman/araç kiralama'], ['arranging a delivery or a repair', 'teslimat/onarım ayarlama'], ['booking tickets for an event', 'etkinlik bileti']],
-    2: [['a guided tour of a museum, garden or historic site', 'müze, bahçe, tarihî yer turu'], ['a local festival or community event', 'yerel festival, topluluk etkinliği'], ['a volunteer programme', 'gönüllü programı'], ['facilities at a new sports or leisure centre', 'yeni spor/eğlence merkezi'], ['changes to local transport or services', 'yerel ulaşım/hizmet değişikliği'], ['a nature reserve or national park visit', 'doğa koruma alanı, milli park'], ['orientation for new staff or students', 'yeni çalışan/öğrenci tanıtımı']],
-    3: [['planning a group research project', 'grup araştırma projesi planı'], ['feedback on a draft assignment', 'ödev taslağına geri bildirim'], ['preparing a presentation', 'sunum hazırlığı'], ['analysing survey or field-trip data', 'anket/saha verisi çözümleme'], ['choosing a topic for a dissertation', 'tez konusu seçimi'], ['reviewing a work placement', 'staj değerlendirmesi']],
-    4: [['marine biology', 'deniz biyolojisi'], ['ecology and habitat restoration', 'ekoloji, habitat onarımı'], ['history of a technology', 'bir teknolojinin tarihi'], ['materials science', 'malzeme bilimi'], ['child language development', 'çocukta dil gelişimi'], ['architecture and urban history', 'mimarlık ve kent tarihi'], ['economic history of a trade', 'bir ticaretin iktisat tarihi'], ['animal communication', 'hayvan iletişimi']]
-  }
-};
-/* engel: sınav yapıcıların kaçındığı alanlar (İngilizce + Türkçe kök) */
-const KONU_YASAK: string[] = ['war', 'wars', 'warfare', 'military', 'weapon', 'army', 'terror', 'terrorism', 'religion', 'religious', 'god', 'politics', 'political', 'election', 'death', 'dying', 'funeral', 'suicide', 'murder', 'crime', 'violence', 'abortion', 'sex', 'sexual', 'drug', 'drugs', 'addiction', 'alcohol', 'gambling', 'racism', 'slavery', 'genocide', 'pandemic', 'cancer', 'savaş', 'askeri', 'silah', 'terör', 'din', 'dini', 'siyaset', 'siyasi', 'seçim', 'ölüm', 'intihar', 'cinayet', 'suç', 'şiddet', 'kürtaj', 'cinsel', 'uyuşturucu', 'bağımlılık', 'alkol', 'kumar', 'ırkçılık', 'kölelik', 'soykırım', 'salgın', 'kanser'];
-/* bölüm uyumu: Listening S1/S2 gündelik, S3/S4 akademik */
-const KONU_UYUM: any = {
-  akademik: ['theory', 'research', 'hypothesis', 'evolution', 'cognitive', 'molecular', 'lecture', 'economics', 'linguistics', 'kuram', 'araştırma', 'hipotez', 'evrim', 'ders'],
-  gundelik: ['booking', 'reservation', 'membership', 'rent', 'ticket', 'enquiry', 'delivery', 'rezervasyon', 'üyelik', 'kira', 'bilet', 'teslimat']
-};
-const konuKelime = function (t: any) { return String(t || '').toLocaleLowerCase('tr').split(/[^a-zçğıöşü0-9]+/).filter(Boolean); };
-/* {engel: [...], uyari: [...]} — engel varsa üretilmez; uyarı yalnız bilgi */
-const konuDenetle = function (konu: any, bolum: any, n: any, mevcut: any) {
-  var k = String(konu || '').trim(), out: any = { engel: [], uyari: [] }; if (!k) return out;
-  var w = konuKelime(k);
-  var yasak = w.filter(function (x: any) { return KONU_YASAK.indexOf(x) >= 0 || KONU_YASAK.indexOf(x.replace(/s$/, '')) >= 0; });
-  if (yasak.length) out.engel.push('IELTS üzücü/tartışmalı alanlardan kaçınır: "' + yasak.join(', ') + '"');
-  if (w.length > 14) out.uyari.push('konu çok uzun: bir başlık ve bir açı yeter');
-  if (w.length === 1 && w[0].length < 5) out.uyari.push('konu çok genel: bir açı ekle (ör. "bees: how colonies choose a new home")');
-  var tk: string[] = k.split(/\s+/), buyuk = function (x: any) { return /^[A-ZÇĞİÖŞÜ][a-zçğıöşü]/.test(x); };
-  if (tk.some(function (x: any, i: any) { return i < tk.length - 1 && buyuk(x) && buyuk(tk[i + 1]); }) && !tk.every(function (x: any) { return x.length <= 3 || buyuk(x); })) out.uyari.push('gerçek kişi/marka adı olabilir: yaşayan kişi ve marka kullanılmaz (tarihî kişi olabilir)');
-  if (bolum === 'listening' && (n === 1 || n === 2) && w.some(function (x: any) { return KONU_UYUM.akademik.indexOf(x) >= 0; })) out.uyari.push('Part ' + n + ' gündelik bir bağlamdır; bu konu ders gibi duruyor (Part 3–4\'e daha uygun)');
-  if (bolum === 'listening' && (n === 3 || n === 4) && w.some(function (x: any) { return KONU_UYUM.gundelik.indexOf(x) >= 0; })) out.uyari.push('Part ' + n + ' akademik bir bağlamdır; bu konu gündelik işlem gibi duruyor (Part 1\'e daha uygun)');
-  var oz = function (t: any) { return konuKelime(t).filter(function (x: any) { return x.length >= 4; }); }, a = oz(k);
-  (mevcut || []).some(function (b: any) {
-    var bb = oz(b), ortak = a.filter(function (x: any) { return bb.indexOf(x) >= 0; }).length;
-    if (ortak >= 2 && ortak / Math.max(1, Math.min(a.length, bb.length)) >= 0.6) { out.uyari.push('yayındaki/taslaktaki bir konuya çok benziyor: "' + b + '"'); return true; }
-    return false;
-  });
-  return out;
-};
-
-/* konu önerisi: her parçaya taksonomiden (parçalar arası farklı) 3 alan, model her alana taze bir başlık + açı yazar;
-   engelli öneri atılır, uyarılar karta yazılır. Taslağa yazmaz (yalnız öneri döner). */
-function karistirKonu(a: any[]) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = b[i]; b[i] = b[j]; b[j] = x } return b }
-function konuIstek(bolum: string) {
-  const max = bolum === 'reading' ? 3 : 4, kullanilan = new Set<string>(), istek: any[] = []
-  for (let n = 1; n <= max; n++) {
-    const al = karistirKonu(KONU_ALAN[bolum][n]).filter((x: any) => !kullanilan.has(x[0])).slice(0, 3)
-    al.forEach((x: any) => kullanilan.add(x[0])); istek.push({ n, alanlar: al })
-  }
-  return istek
-}
-const KONU_YER: any = {
-  reading: ['Passage 1: factual and descriptive, general interest (easiest)', 'Passage 2: a process, problem or debate in society, with some argument', 'Passage 3: an abstract academic topic with a detailed argument and competing views (hardest)'],
-  listening: ['Part 1: a phone conversation about an everyday arrangement', 'Part 2: a monologue about a local place, event or service', 'Part 3: two students discussing an academic project or assignment', 'Part 4: a university lecture on a specific topic']
-}
-function konuAyikla(ham: any, istek: any[], bolum: string, mevcut: string[]) {
-  const dizi = Array.isArray(ham?.oneriler) ? ham.oneriler : Array.isArray(ham?.topics) ? ham.topics : Array.isArray(ham) ? ham : []
-  const liste = istek.map((x: any) => ({ n: x.n, secenekler: [] as any[] }))
-  const gorulen = new Set<string>()
-  dizi.forEach((o: any) => {
-    const n = Number(o?.n ?? o?.part ?? o?.passage), baslik = String(o?.baslik ?? o?.title ?? '').trim().slice(0, 90), aci = String(o?.aci ?? o?.angle ?? '').trim().slice(0, 240)
-    const yer = liste.find((l: any) => l.n === n); if (!yer || !baslik || yer.secenekler.length >= 3 || gorulen.has(baslik.toLowerCase())) return
-    if (konuDenetle(baslik + ' ' + aci, bolum, n, []).engel.length) return
-    gorulen.add(baslik.toLowerCase())
-    const alan = (KONU_ALAN[bolum][n].find((a: any) => a[0] === String(o?.alan ?? o?.field ?? '')) || [])[1] || ''
-    yer.secenekler.push({ baslik, aci, tr: String(o?.tr ?? '').trim().slice(0, 200), alan, konu: (baslik + (aci ? ' — ' + aci : '')).slice(0, 160), uyari: konuDenetle(baslik, bolum, n, mevcut).uyari })
-  })
-  return liste
-}
-async function konuOner(bolum: string, mevcut: string[]) {
-  const istek = konuIstek(bolum), birim = bolum === 'reading' ? 'passage' : 'part'
-  const istem = `Suggest fresh, original topics for an IELTS Academic ${bolum === 'reading' ? 'Reading test (3 passages)' : 'Listening test (4 parts)'}.
-For EACH line below write exactly one topic for each listed field (3 topics per ${birim}):
-${istek.map((x: any) => KONU_YER[bolum][x.n - 1] + ' — fields: ' + x.alanlar.map((a: any) => a[0]).join(' | ')).join('\n')}
-Rules: general-interest topics that an educated non-specialist can follow; a specific angle, not a broad subject ("how honeybee swarms choose a new nest site", not "bees"); the ${birim} must fit its description above; no war, religion, politics, death, crime, drugs, tragic illness or sex; no living people, companies or brands; not close to these existing topics: ${mevcut.slice(0, 60).join('; ') || 'none'}.
-Return {"oneriler":[{"n":1,"alan":"the field exactly as given","baslik":"working title in English, max 8 words","aci":"one English sentence: the angle, what the text will explain","tr":"Türkçe kısa açıklama (bir cümle)"}]}`
-  const r = await uret(SISTEM, istem, 2500)
-  if (!r) return { hata: 'model cevap vermedi (' + (SON_HATA || 'bilinmiyor') + ')' }
-  return { model: r.model, liste: konuAyikla(r.veri, istek, bolum, mevcut) }
-}
-
 /* ---------------- parça üretimi ----------------
    Taslak yoksa açılır; parçanın konusu/kaynağı taslakta saklanır (veri.konular[n], veri.kaynaklar[n]):
    yeniden üretim aynı konuyu kullanır. Dönen r: { hata } ya da { hatalar, metin, … } (parçanın kendi hataları). */
@@ -985,18 +896,6 @@ serve(async (req) => {
     const konu = String(b.konu || '').slice(0, 160)
     const { data: mevcut } = await db.from('ielts_icerik').select('bolum,baslik,veri').in('bolum', ['reading', 'listening'])
     const kacin = (mevcut || []).flatMap((r: any) => (r.veri?.metinler || []).map((m: any) => m.baslik)).slice(0, 60)
-
-    if (b.islem === 'konu' && (b.bolum === 'reading' || b.bolum === 'listening')) {
-      const { data: tsl } = await db.from('ielts_taslak').select('konu,konular:veri->konular').eq('bolum', b.bolum).limit(60)
-      const mevcut = kacin.concat((tsl || []).flatMap((t: any) => [t.konu].concat(Object.values(t.konular || {})))).filter((x: any) => typeof x === 'string' && x.trim())
-      const r: any = await konuOner(b.bolum, mevcut)
-      if (r.hata) return json({ error: r.hata }, 502)
-      return json({ konu: r.liste, model: r.model })
-    }
-    /* konu uygunluğu (Reading/Listening): engelli konuyla üretim yok (istemci de aynı kuralla uyarır).
-       Writing Task 2 kapsam dışı: suç, hükûmet gibi temalar orada olağan. */
-    const engel = (b.bolum !== 'reading' && b.bolum !== 'listening') ? [] : [konu, typeof b.parcaKonu === 'string' ? b.parcaKonu : ''].flatMap((k: string) => konuDenetle(k, b.bolum, Number(b.parca), []).engel)
-    if (engel.length) return json({ error: 'konu uygun değil: ' + engel[0] }, 400)
 
     if (b.islem === 'parca' && (b.bolum === 'reading' || b.bolum === 'listening')) {
       const n = Number(b.parca), max = b.bolum === 'reading' ? 3 : 4
