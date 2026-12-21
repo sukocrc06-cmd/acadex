@@ -197,8 +197,16 @@ const istemci = (port, gecik) => `<script>
 })();
 </script>`;
 
+/* RELEASE BLOCKER FIX P1-01: ürün dosyasında çalışma zamanı bayrağı YOK (window.ACADIA_MODEL_ACIK kaldırıldı). ACADIA_MODEL_ACIK=1 ortam değişkeni donmuş model dalını açar,
+   ama yalnız bu düzeneğin yüklediği KAYNAK KOPYASINDA (sabit model:false → true); yayın dosyası değişmez. Sabit bulunamazsa test sessizce kapalı koşmasın diye hata verir. */
+const kapsamAc = (ink) => {
+  if (process.env.ACADIA_MODEL_ACIK !== '1') return ink;
+  const k = 'var ACADIA_SURUM_KAPSAMI = { model: false };';
+  if (ink.indexOf(k) < 0) throw new Error('düzenek: ACADIA_SURUM_KAPSAMI sabiti bulunamadı (model dalı açılamadı)');
+  return ink.replace(k, 'var ACADIA_SURUM_KAPSAMI = { model: true };');
+};
 const duzenek = (o) => {      /* o.ink: başka bir acadex-ink.js metni (#56 önce/sonra ölçümü) */
-  const ink = (o && o.ink) || read('js/acadex-ink.js'), html = read('dashboard.html').split('\n'), izle = read('izle.html');
+  const ink = kapsamAc((o && o.ink) || read('js/acadex-ink.js')), html = read('dashboard.html').split('\n'), izle = read('izle.html');
   const i0 = html.findIndex((l) => l.includes('<section id="acadexsunum-view"')), i1 = html.findIndex((l, i) => i > i0 && l.includes('<div id="axu-layer">'));
   const ma = ink.indexOf("  (function () {\n  var root = document.getElementById('sunum'); if (!root) return;"), son = '  if (me()) boot();\n\n  })();', mb = ink.indexOf(son, ma);
   if (i0 < 0 || i1 < 0 || ma < 0 || mb < 0) throw new Error('düzenek: dilim sınırları bulunamadı');

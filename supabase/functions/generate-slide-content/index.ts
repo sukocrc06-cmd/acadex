@@ -26,6 +26,13 @@ const corsHeaders = {
 }
 
 const ALLOWED_ACTIONS = ['enrich', 'rewrite', 'regenerate', 'question', 'tone', 'notes', 'notes_all', 'new_slide', 'shorten']
+/* RELEASE BLOCKER FIX (21.12.2026) P1-01: KARARLI SÜRÜM KAPSAMI — açık izin listesi (sunucu tarafı ikinci kilit).
+   Kararlı Acadex Sunum editörü bu işlevden YALNIZ enrich / shorten / notes / question çağırır (js/acadex-ink.js: Acadia düğmeleri, şerit doldurma, ilk üretim doldur).
+   rewrite / regenerate / tone / new_slide / notes_all yalnız eski acadex-sunum.html'de vardı: serbest model yazımı kararlı sürümde ERTELENDİ (AC-5 kabulü NOT READY).
+   Bu eylemler oturum ve sağlayıcı anahtarına bakılmadan, hiçbir sağlayıcı çağrısı yapılmadan reddedilir; eski sekmeler ve doğrudan API çağrıları da kapanır.
+   Yeniden açmak = bu iki listeyi değiştirip işlevi yeniden dağıtmak (başka ayar yok). Kapalı istek 403 + durum:'kapali' döner (istemci iletisi: eski sayfa 'kapalı' der). */
+const STABIL_EYLEMLER = ['enrich', 'shorten', 'notes', 'question']
+const KAPSAM_DISI_EYLEMLER = ['rewrite', 'regenerate', 'tone', 'new_slide', 'notes_all']
 
 const TONE_HINTS: Record<string, string> = {
   academic: 'Akademik bir dille yazın; kavramları net tanımlayın, terminolojiye özen gösterin — ama gerçek, spesifik bilgiden asla sapmayın.',
@@ -91,6 +98,12 @@ serve(async (req) => {
       })
     }
 
+    if (!STABIL_EYLEMLER.includes(action)) {      /* P1-01: kapsam dışı eylem — sağlayıcıya/oturuma bakmadan 403 */
+      return new Response(JSON.stringify({ error: 'Bu düzenleme işlemi bu sürümde kapalı', durum: 'kapali', action }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      })
+    }
     const topic = String(body?.topic || '').trim().slice(0, 200) || 'Genel konu'
     const slideTitle = String(body?.slideTitle || '').trim().slice(0, 150)
     const currentText = String(body?.currentText || '').trim().slice(0, 2000)
