@@ -20,6 +20,9 @@ const derle = (src, id) => { assert.equal(src.split(ORNEK_SATIR).length, 2, 'EK_
 const degis = (src, a, b) => { assert.equal(src.split(a).length, 2, 'mutasyon tek yerde: ' + a.slice(0, 70)); return src.split(a).join(b); };
 const zincir = () => { const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'maybeSingle' || p === 'single' ? async () => ({ data: null, error: null }) : () => q) }); return q; };
 
+/* AC-5: isteğe bağlı site_settings (kapı anahtarları): { akilli_editor: { acik: true } } — verilmezse eski davranış (hep boş) */
+const siteZincir = (M) => { let k = null; const q = new Proxy(function () {}, { get: (t, p) => (p === 'then' ? (a) => a({ data: null, error: null }) : p === 'eq' ? (c, v) => { if (c === 'key') k = v; return q; } : p === 'maybeSingle' || p === 'single' ? async () => ({ data: k && Object.prototype.hasOwnProperty.call(M, k) ? { value: M[k] } : null, error: null }) : () => q) }); return q; };
+
 /* ---------------- sağlayıcı taklitleri (tests/sunum-84-motor.js ile aynı tarama konulu üretim: düşen plan öğesi p2, parçalar sunucudan) ---------------- */
 const F21 = B413['21'];
 const TX_TA = 'Screening tests can produce false positives, which lead to unnecessary follow-up procedures. Low prevalence lowers the positive predictive value even when specificity is 95%. Overdiagnosis finds conditions that would never cause symptoms in a patient lifetime. Screening programmes also need trained staff and follow-up capacity in every region.';
@@ -66,7 +69,7 @@ const sunucu = (o) => {
     if (/generativelanguage/.test(url)) { const g = JSON.parse(init.body), us = g.contents[0].parts.map((p) => p.text || '').join(''), sys = (g.systemInstruction && g.systemInstruction.parts[0].text) || '';
       if (/SOURCES:/.test(us)) return gm(JSON.stringify(o.yta || Y_TA));
       if (S.faz === 'once') return hataY(404);
-      if (o.gercek) { S.say.g++; return fetch(url, init); }      /* AC-4A kabul: model destekli işlemlerde GERÇEK Gemini (üretim aşaması taklit kalır; anahtar ortamdan, hiçbir yere yazılmaz) */
+      if (o.gercek) { S.say.g++; if (process.env.AC5_MODEL_KAYIT) return fetch(url, init).then((rs) => rs.text().then((tx) => { try { require('node:fs').appendFileSync(process.env.AC5_MODEL_KAYIT, JSON.stringify({ model: (url.match(/models\/([^:]+):/) || [])[1] || '', us, yanit: tx.slice(0, 6000) }) + '\n'); } catch (e) { /* kayıt isteğe bağlı */ } return new Response(tx, { status: rs.status, headers: rs.headers }); })); return fetch(url, init); }      /* AC-5 kapanış: AC5_MODEL_KAYIT=<dosya> ham model isteği/yanıtı (anahtar yok) */      /* AC-4A kabul: model destekli işlemlerde GERÇEK Gemini (üretim aşaması taklit kalır; anahtar ortamdan, hiçbir yere yazılmaz) */
       S.say.g++; return o.gemini ? o.gemini(us, sys) : hataY(404); }
     if (!/api\.groq\.com/.test(url)) return hataY(404);
     const g = JSON.parse(init.body), sys = g.messages[0].content, us = g.messages[1].content;
@@ -77,10 +80,10 @@ const sunucu = (o) => {
     S.say.q++; return o.groq ? o.groq(us, sys) : gq('{}'); };
   let h = null; const Deno = { serve: (x) => { h = x; }, env: { get: (x) => ENV[x] || '' } };
   const istemci = (u, k, opt) => { const uid = String((opt && opt.global && opt.global.headers && opt.global.headers.Authorization) || '').replace(/^Bearer /, '');
-    return { auth: { getUser: async () => (uid ? { data: { user: { id: uid, is_anonymous: uid === MISAFIR } }, error: null } : { data: { user: null }, error: { message: 'yok' } }) }, from: () => zincir(), rpc: (ad, arg) => rpc(uid, ad, arg) }; };
+    return { auth: { getUser: async () => (uid ? { data: { user: { id: uid, is_anonymous: uid === MISAFIR } }, error: null } : { data: { user: null }, error: { message: 'yok' } }) }, from: (tab) => (tab === 'site_settings' && o.siteAyar ? siteZincir(o.siteAyar) : zincir()), rpc: (ad, arg) => rpc(uid, ad, arg) }; };
   new Function('createClient', 'Deno', 'fetch', derle(o.kaynak || SRV_K, o.ornek))(istemci, Deno, f);
   const bir = async (uid, g) => { sus(1); KAYIT.push(S.log);
-    try { const x = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + uid }, body: JSON.stringify(Object.assign({ meaningCheck: false, expandNotes: false }, g)) }));
+    try { const x = await h(new Request('http://yerel/sunum-research', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + uid }, body: JSON.stringify(g && g.action === 'sohbet_duzenle' ? g : Object.assign({ meaningCheck: false, expandNotes: false }, g)) }));      /* AC-5: sohbet isteği katı alan listesi ister; araştırma varsayılanları eklenmez */
       let j = null; try { j = await x.json(); } catch (e) { j = null; } return { status: x.status, j }; } finally { KAYIT.splice(KAYIT.lastIndexOf(S.log), 1); sus(-1); } };
   const uret = async (uid) => { S.faz = 'once'; try { const r = await bir(uid, URET()); assert.equal(r.status, 200, JSON.stringify(r.j).slice(0, 300)); assert.ok(r.j.engine && r.j.engine.ek, 'üretim bileti yok'); return r.j; } finally { S.faz = 'ana'; } };
   return { bir, uret, S };

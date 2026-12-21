@@ -11,6 +11,9 @@
         kanıt yeterli → 12 anlamlı asetat, plan kimliği korunur; taklit sunucu yanıtı kanıt yok → 11 açık taslak. O5/O6 aynı doğrulamaları bu yoldan sınar.
      O3 mutasyon: akduz uygulaması, panel düğmesi kaldırılınca O1/O2 düşer; eski otomatik tek asetat geri gelirse O2'nin "teslim öncesi istek yok" denetimi ısırır.
    NE SINAMAZ: canlı Gemini/Groq; taklit yanıt kalitesi canlı başarı değildir. Chrome yoksa ATLANDI. */
+/* RELEASE SCOPE FREEZE: bu dosya DONMUŞ modelli dalı sınar (asetat_uret / toplu_onar / icerik_onar / sohbet_duzenle). Sürümde `ACADIA_SURUM_KAPSAMI.model = false` iken bu dal kapalıdır; dal silinmedi, kapı açılınca (window.ACADIA_MODEL_ACIK) aynen çalışır — bu test o geri açılabilirliği kanıtlar. Kapalı davranışı `tests/surum-kapsami.js` sınar. */
+process.env.ACADIA_MODEL_ACIK = process.env.ACADIA_MODEL_ACIK || '1';
+
 const assert = require('node:assert/strict');
 const { makeRunner } = require('./_ts-extract.js');
 const { test, summary } = makeRunner();

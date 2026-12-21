@@ -11,6 +11,9 @@
    Çalıştırma: node tests/sunum-84-motor.js   (Chrome yoksa C bölümü ATLANDI — geçti sayılmaz)
    ========================================================================== */
 'use strict';
+/* RELEASE SCOPE FREEZE: bu dosya DONMUŞ modelli dalı sınar (asetat_uret / toplu_onar / icerik_onar / sohbet_duzenle). Sürümde `ACADIA_SURUM_KAPSAMI.model = false` iken bu dal kapalıdır; dal silinmedi, kapı açılınca (window.ACADIA_MODEL_ACIK) aynen çalışır — bu test o geri açılabilirliği kanıtlar. Kapalı davranışı `tests/surum-kapsami.js` sınar. */
+process.env.ACADIA_MODEL_ACIK = process.env.ACADIA_MODEL_ACIK || '1';
+
 const assert = require('node:assert/strict');
 const ts = require('typescript');
 const { makeRunner, readSource } = require('./_ts-extract.js');

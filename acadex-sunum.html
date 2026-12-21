@@ -468,6 +468,11 @@
       <!-- AI Content Injector Panel — genişletilmiş -->
       <div>
         <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">AI Asistanı</h3>
+        <div id="kapsamNotu" data-kapsam-notu="1" class="mb-3 rounded-lg border border-amber-800/50 bg-amber-950/30 p-2.5 text-[10px] leading-snug text-amber-200">
+          Bu eski sunum ekranıdır. Serbest yeniden yazım, yeniden üretim, ton değiştirme, yeni slayt ve toplu not üretimi bu sürümde kapalı;
+          kayıtlı sunumların açılması, görüntülenmesi ve yerel düzenleme işlevleri çalışır.
+          <a href="dashboard.html#acadexsunum" class="font-semibold underline text-amber-100" data-kapsam-baglanti="1">Güncel Acadex Sunum'a git →</a>
+        </div>
         <div class="flex flex-col gap-2">
           <div id="aiTopicBadge" class="hidden text-[10px] text-sky-300/90 bg-sky-950/40 border border-sky-800/40 rounded-lg px-2.5 py-1.5 leading-snug">
             <span class="opacity-70">Aktif konu:</span>
@@ -5837,7 +5842,13 @@
       setTimeout(() => t.remove(), isError ? 3600 : 1700);
     }
 
+    /* RELEASE BLOCKER FIX (21.12.2026) P1-01: kararlı sürüm kapsamı. Kararlı editörün kullandığı enrich/shorten/notes/question açık kalır;
+       rewrite/regenerate/tone/new_slide/notes_all (serbest model yazımı) ertelendi: ağa HİÇ çıkılmaz, sunucu da (generate-slide-content izin listesi) 403 döner.
+       Kayıtlı sunumların açılması/görüntülenmesi/yerel düzenleme işlevleri bu korumadan etkilenmez. */
+    const KAPSAM_DISI_EYLEMLER = ['rewrite', 'regenerate', 'tone', 'new_slide', 'notes_all'];
+    const KAPSAM_DISI_IL = 'Bu düzenleme işlemi bu sürümde kapalı. Güncel Acadex Sunum düzenleyicisini kullanabilirsin.';
     async function callSlideAI(action, payload) {
+      if (KAPSAM_DISI_EYLEMLER.indexOf(action) >= 0) throw new Error(KAPSAM_DISI_IL);
       const { data: { session } } = await acadexSupabase.auth.getSession();
       if (!session) {
         throw new Error('Oturum bulunamadı. Lütfen Acadex paneline giriş yaptığınızdan emin olun.');
@@ -5853,6 +5864,7 @@
       });
       const data = await response.json();
       if (!response.ok) {
+        if (data && data.durum === 'kapali') throw new Error(KAPSAM_DISI_IL);
         throw new Error(data?.error || 'AI içerik üretimi başarısız oldu.');
       }
       return data;
@@ -6897,6 +6909,20 @@
   </div>
 
   </div><!-- /#editorRoot -->
+
+  <script id="kapsam-bekci">
+    /* RELEASE BLOCKER FIX (21.12.2026) P1-01: kapsam dışı eylemlerin düğmeleri devre dışı (ağ çağrısı callSlideAI'de ve sunucuda da kapalı).
+       Kayıtlı sunum açma, görüntüleme ve yerel düzenleme düğmelerine DOKUNMAZ. Test: tests/surum-kapsami-eski-sayfa.js (bu blok vm'de çalıştırılır). */
+    (function (doc) {
+      var KAPALI = ['btnTriggerAICode', 'btnRegenSlide', 'btnRewriteTopic', 'btnToneAcademic', 'btnToneCorporate', 'btnToneSummary', 'btnToneCreative', 'btnGenAllNotes'];
+      var ILETI = 'Bu düzenleme işlemi bu sürümde kapalı. Güncel Acadex Sunum düzenleyicisini kullanabilirsin.';
+      KAPALI.forEach(function (id) {
+        var b = doc.getElementById(id); if (!b) return;
+        b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.setAttribute('data-kapsam', 'kapali'); b.title = ILETI;
+        if (b.classList) { b.classList.add('opacity-40'); b.classList.add('cursor-not-allowed'); }
+      });
+    })(document);
+  </script>
 
 </body>
 </html>

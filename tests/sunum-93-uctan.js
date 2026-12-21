@@ -41,6 +41,9 @@
    NE SINAMAZ: canlı Gemini/Groq/Tavily çağrısı YOK; taklit model kalite kanıtı değildir; fixture'lar canlı v92 destelerinin PPTX'inden geri
    kurulmuş SENTETİK pasajlı yanıtlardır (yerel kanıt, canlı başarı değildir). PDF için Chrome'un yazdırma çıktısı değil yazdırma KUTUSUNUN metni
    okunur. Chrome yoksa U/H bölümleri, pptxgenjs paketi yoksa PPTX karşılaştırmaları ATLANDI yazar ve GEÇTİ sayılmaz. */
+/* RELEASE SCOPE FREEZE: bu dosya DONMUŞ modelli dalı sınar (asetat_uret / toplu_onar / icerik_onar / sohbet_duzenle). Sürümde `ACADIA_SURUM_KAPSAMI.model = false` iken bu dal kapalıdır; dal silinmedi, kapı açılınca (window.ACADIA_MODEL_ACIK) aynen çalışır — bu test o geri açılabilirliği kanıtlar. Kapalı davranışı `tests/surum-kapsami.js` sınar. */
+process.env.ACADIA_MODEL_ACIK = process.env.ACADIA_MODEL_ACIK || '1';
+
 const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { pathToFileURL } = require('url');

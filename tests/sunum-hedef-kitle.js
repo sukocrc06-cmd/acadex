@@ -20,6 +20,9 @@
    ========================================================================== */
 'use strict';
 
+/* RELEASE SCOPE FREEZE: bu dosya DONMUŞ modelli dalı sınar (asetat_uret / toplu_onar / icerik_onar / sohbet_duzenle). Sürümde `ACADIA_SURUM_KAPSAMI.model = false` iken bu dal kapalıdır; dal silinmedi, kapı açılınca (window.ACADIA_MODEL_ACIK) aynen çalışır — bu test o geri açılabilirliği kanıtlar. Kapalı davranışı `tests/surum-kapsami.js` sınar. */
+process.env.ACADIA_MODEL_ACIK = process.env.ACADIA_MODEL_ACIK || '1';
+
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');

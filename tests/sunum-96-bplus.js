@@ -535,7 +535,7 @@ test('P0-5 yayın bütünlüğü: istemci ve Edge aynı #96 derleme kimliği ve 
   assert.equal(id, '96-ac23'); const kur2 = (cd) => { const S = { dedi: [], plotMeta: {} }; S.f = new Function('plotMeta', 'say', 'gqDil', 'location', 'ISTEMCI_SURUM', 'ISTEMCI_DERLEME', INK.slice(a, b) + '; return arSurum;')(S.plotMeta, (t) => S.dedi.push(t), () => 'tr', { href: 'http://x/#y' }, is, cd); return S; };
   S = kur2('v3-ff'); S.f({ engine: { surum: 96, derleme: '96-rc1' } }); assert.deepEqual([S.plotMeta.surum.uyumsuz, S.dedi.length], [1, 1], 'eski sekme (v3-ff) + yeni Edge (96-rc1): uyumsuz, bir kez yenile');
   S = kur2('96-rc1'); S.f({ engine: { surum: 96, derleme: 'v3-ff' } }); assert.equal(S.plotMeta.surum.uyumsuz, 1, 'yeni istemci + eski Edge (v3-ff): uyumsuz (kapi.uyumsuz → hazır teslim yok; ileti "yenile" der: deploy sırası önce Edge)');
-  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121796'));
+  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026122196'));
   assert.ok(!readSource('dashboard.html').includes('acadex-ink.js?v=2026121296'), 'son yayınlanan (HEAD) önbellek adresi kalmadı');
 });
 
@@ -631,7 +631,7 @@ test('E2E-6 kesilmiş özgün belge (Codex karşı örneği): 400 parça ya da 4
 });
 test('E2E-7s derleme kimliği: istemci ve Edge aynı yeni #96 kimliği; dashboard varlık eki tarih + sürüm biçiminde kalır', () => {
   const sd = /const SUNUM_DERLEME = "([^"]+)";/.exec(SRV_K)[1], id = /var ISTEMCI_DERLEME = '([^']+)';/.exec(INK)[1]; assert.equal(sd, id); assert.equal(sd, '96-ac23');      /* RC-06 */      /* MASTER V3 F4: bilet deposuyla derleme v3-f4 */
-  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026121796') && readSource('dashboard.html').includes('css/acadex-ink.css?v=2026121796'));
+  assert.ok(readSource('dashboard.html').includes('js/acadex-ink.js?v=2026122196') && readSource('dashboard.html').includes('css/acadex-ink.css?v=2026122196'));
 });
 
 /* ====================== #96-M (12.12.2026): ortak mekanizmaların belge yolunda yeniden kullanımı (sunucu) ====================== */
