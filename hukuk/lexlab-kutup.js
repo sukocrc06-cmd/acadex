@@ -90,7 +90,7 @@ var sahne = function () {
 
 /* ---------------- katalogu zenginleştir ---------------- */
 var zengin = function (M) {
-  var bas = $('.lx-kut-bas', M); if (!bas || bas.classList.contains('kt')) return;
+  var bas = $('.lx-kut-bas', M); if (!bas || bas.classList.contains('kt') || bas.closest('.lx-da')) return;   /* dilekçe atölyesinin kendi başlığı var */
   var g = $('.lx-kut-bas', M).parentNode;
   /* sayılar */
   var T = 0, OK = 0; (L.DERS2 || []).forEach(function (d) { konular(d).forEach(function (k) { T++; if (okundu(k.id)) OK++; }); });

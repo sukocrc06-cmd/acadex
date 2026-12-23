@@ -1145,7 +1145,7 @@
   };
 
   /* Finans bölümü ayrı dosyada (js/admin-finans.js): ortak yardımcılar */
-  window.AXADM = { VIEWS: VIEWS, rpc: rpc, sb: sb, X: X, NF: NF, DT: DT, AGO: AGO, toast: toast, errMsg: errMsg, openDrawer: openDrawer, closeDrawer: closeDrawer, confirmBox: confirmBox, csv: csv, $: $, $$: $$, me: function () { return ME; }, finOnly: FIN_ONLY, go: function (k) { go(k); }, sayac: function (k, n) { COUNTS[k] = n; paintNav(); },
+  window.AXADM = { ACTION: ACTION, VIEWS: VIEWS, rpc: rpc, sb: sb, X: X, NF: NF, DT: DT, AGO: AGO, toast: toast, errMsg: errMsg, openDrawer: openDrawer, closeDrawer: closeDrawer, confirmBox: confirmBox, csv: csv, $: $, $$: $$, me: function () { return ME; }, finOnly: FIN_ONLY, go: function (k) { go(k); }, sayac: function (k, n) { COUNTS[k] = n; paintNav(); },
     /* 21.12.2026: cam tema + yeni Genel bakış + komut paleti (js/admin-cam.js) */
     counts: function () { return COUNTS; }, test: function () { return TEST; }, refreshCounts: refreshCounts, dept: dept, NAV: NAV, TITLES: TITLES, IC: IC, userDetail: function (id) { return userDetail(id); }, cur: function () { return CUR; } };
 

@@ -9,6 +9,8 @@
    Sütun henüz yoksa (SQL çalışmadıysa) bu dosya kimseyi kilitlemez.
    ========================================================================== */
 (function () {
+  /* 23.12.2026: süreli deneme hesabı (kalan süre rozeti, bitiş ekranı) aynı sayfalarda çalışsın */
+  try { var ben = document.currentScript && document.currentScript.src; if (ben) { var dn = document.createElement('script'); dn.src = ben.replace(/acadex-erisim\.js.*$/, 'acadex-deneme.js'); dn.defer = true; document.head.appendChild(dn); } } catch (e) { /* yok */ }
   var DEF = { enabled: false, message: '' };
   var MSG = 'Acadex şu an geliştirme aşamasında. Yeni kayıtlar kısa bir süreliğine kapalı; yalnızca davet edilen hesaplar girebilir.';
   var fp = null;

@@ -129,4 +129,43 @@ test('alt kısım adliye kanatları + moot court girişi: dosya klasörleri, olg
   assert.match(mcss, /\.mf-cek\.sakin \.mf-deste,\.mf-cek\.sakin \.mf-kapak\{display:none\}/);
 });
 
+test('modern adliye ve çalışma masam (lexlab-masa): en son yüklenir, plan gerçek ilerlemeden işaretlenir', () => {
+  const yer = (x) => PAGE.indexOf(x);
+  assert.ok(yer('<script src="lexlab-masa.js"></script>') > yer('<script src="lexlab-moot2.js"></script>') && yer('<script src="lexlab-bulut.js"></script>') > yer('<script src="lexlab-masa.js"></script>'));
+  assert.ok(yer('href="lexlab-masa.css"') > yer('href="lexlab-moot2.css"'));
+  const kod = read('hukuk/lexlab-masa.js'), css = read('hukuk/lexlab-masa.css');
+  assert.match(css, /body\.lx-tam\{color:var\(--ink\)\}/, '.lx-tam (yeşil "tamam") holü boyamaz');
+  const depo = {}; const konu = (id) => ({ id, ad: 'Konu ' + id });
+  const D2 = [{ id: 'medeni', ad: 'Medeni Hukuk', konuSay: 3, kitap: [{ b: 'B', k: [konu('m0'), konu('m1'), konu('m2')] }] }];
+  const sb = { document: { body: { classList: { contains: () => true } } }, matchMedia: null };
+  sb.window = sb;
+  sb.LX = { L: { DERS2: D2, GOREV: [{ id: 1 }], ATOLYE: [{}], MOOT: [{}], DOSYA: [], KAT: [], PAKET_LISTE: { medeni: { konu: 5 } } }, K: { rol: 'stajyer', kut: { ok: {}, tekrar: {} }, hm: { seri: {}, kutu: {} }, hikaye: { puan: {} }, dosya: {} }, S: { ekran: 'kat' }, RM: true, $: () => null, $$: () => [], X: String, ls: { get: (k, d) => (k in depo ? JSON.parse(depo[k]) : d), set: (k, v) => { depo[k] = JSON.stringify(v); } }, ciz() {}, simAc() { return 'g'; }, ekran() {} };
+  vm.createContext(sb); vm.runInContext(kod, sb);
+  const M = sb.LX.masa, K = sb.LX.K;
+  let P = M.planYap(); assert.deepEqual(Array.from(P, (x) => x.k), ['ders', 'soru', 'uygula']); assert.ok(P.every((x) => !x.ok));
+  K.kut.ok.m0 = Date.now(); P = M.planYap(); assert.equal(P[0].ok, true, 'konu okununca işaretlenir'); assert.match(P[0].s, /Konu m1/, 'sıradaki konu');
+  const g = M.baz() && JSON.parse(depo.masa).g; K.hm.seri[g] = 19; assert.equal(M.planYap()[1].ok, false); K.hm.seri[g] = 20; assert.equal(M.planYap()[1].ok, true);
+  K.kut.tekrar.m0 = { n: 0, t: 1 }; assert.match(M.planYap()[2].b, /^1 tekrar bekliyor/);
+  assert.deepEqual(Array.from(M.karne().konu), [1, 5], 'toplam, paket listesindeki konu sayısından');
+  depo.usul = JSON.stringify({ gecmis: [{ ad: 'Geçmiş', son: '2020-01-01' }, { ad: 'Bugün', son: g }] });
+  assert.deepEqual(Array.from(M.sureler(), (x) => x.ad), ['Bugün'], 'geçmiş süre gösterilmez'); assert.equal(M.kalan(0), 'bugün son gün');
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.mz-sahne \*/);
+});
+
+test('bulut kaydı (lexlab-bulut): karar tablosu, birleştirme ilerleme kaybetmez, SQL yalnız sahibine açık', () => {
+  const sb = {}; sb.window = sb; sb.document = {}; vm.createContext(sb); vm.runInContext(read('hukuk/lexlab-bulut.js'), sb);
+  const B = sb.LXBULUT, y = { rol: 'stajyer' }, oz = B.ozetle(y);
+  assert.equal(B.karar({}, null, null, 'u'), 'yok'); assert.equal(B.karar(y, null, null, 'u'), 'gonder'); assert.equal(B.karar({}, { surum: 1 }, null, 'u'), 'al');
+  assert.equal(B.karar(y, { surum: 1 }, null, 'u'), 'birlestir');
+  const k = { uid: 'u', surum: 2, ozet: oz };
+  assert.equal(B.karar(y, { surum: 2 }, k, 'u'), 'yok'); assert.equal(B.karar(y, { surum: 3 }, k, 'u'), 'al'); assert.equal(B.karar({ rol: 'aday' }, { surum: 2 }, k, 'u'), 'gonder'); assert.equal(B.karar({ rol: 'aday' }, { surum: 3 }, k, 'u'), 'birlestir');
+  assert.equal(B.karar({}, { surum: 2 }, k, 'u'), 'gonder', 'kullanıcı sıfırladıysa buluttan geri gelmez');
+  assert.equal(B.karar(y, { surum: 9 }, k, 'baska'), 'al'); assert.equal(B.karar(y, null, k, 'baska'), 'baskasi', 'başka hesabın kaydı bu hesaba yazılmaz');
+  const s = JSON.parse(JSON.stringify(B.hepsiniBirlestir({ kut: { ok: { a: 5 }, tekrar: { a: { n: 1, t: 10 } } }, dil: { puan: { x: 80 } }, hmgs: [{ t: 2, d: 1 }] }, { kut: { ok: { b: 6 }, tekrar: { a: { n: 0, t: 20 } } }, dil: { puan: { x: 60, y: 50 } }, hmgs: [{ t: 1, d: 3 }, { t: 2, d: 1 }], moot: { puan: { m: 70 } } })));
+  assert.deepEqual(s.kut, { ok: { a: 5, b: 6 }, tekrar: { a: { n: 0, t: 20 } } }); assert.deepEqual(s.dil.puan, { x: 80, y: 50 }); assert.deepEqual(s.hmgs.map((x) => x.t), [1, 2]); assert.equal(s.moot.puan.m, 70);
+  const sql = read('supabase/migrations/20261222_lexlab_bulut.sql');
+  assert.match(sql, /enable row level security/); assert.match(sql, /set search_path = ''/); assert.match(sql, /revoke all on function public\.lexlab_ilerleme_yaz\(jsonb, integer\) from public, anon/); assert.doesNotMatch(sql, /for (insert|update|all)/);
+  assert.match(read('js/auth.js'), /hukuk: 'hukuk\/'/, 'girişten sonra LexLab\'a dönüş');
+});
+
 summary();

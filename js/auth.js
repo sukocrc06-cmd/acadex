@@ -27,7 +27,7 @@ function getMsg(key, defaultVal) {
 // Yalnız listedeki hedefler kabul edilir (açık yönlendirme yok).
 // #62 (B1): ?sonra=inceleme: dashboard.html (axGirisAdresi) inceleme belirtecini bu sekmenin
 // sessionStorage'ına koyar; girişten sonra bir kez okunup silinir ve panelin inceleme adresine dönülür.
-const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/', cad: 'cad/', atolye: 'cad/atolye/' }; /* cad, atolye: 02.12.2026 */
+const SONRA_HEDEF = { ingilizce: 'ingilizce/', formulo: 'formulo/', cad: 'cad/', atolye: 'cad/atolye/', hukuk: 'hukuk/' }; /* cad, atolye: 02.12.2026; hukuk: 22.12.2026 */
 (function () {
   try { const s = new URLSearchParams(window.location.search).get('sonra'); if (s && (SONRA_HEDEF[s] || s === 'inceleme')) sessionStorage.setItem('acadex.sonra', s); } catch (e) { /* gizli pencere */ }
 })();
@@ -126,6 +126,10 @@ function getFriendlyError(message) {
   }
   if (msg.includes("database error") || msg.includes("unexpected_failure")) {
     return "A server error occurred while creating the account. Please try again in a moment, or contact support if this keeps happening.";
+  }
+  /* 23.12.2026: süresi dolan ya da kapatılan deneme hesabı (auth.users.banned_until) */
+  if (msg.includes("banned")) {
+    return "Bu hesabın kullanım süresi doldu ya da hesap kapatıldı. Çalışmaların silinmedi; süreni uzatmak için Acadex ekibine yaz.";
   }
   if (msg.includes("rate limit")) {
     return "Too many signup attempts right now. Please wait a few minutes and try again.";

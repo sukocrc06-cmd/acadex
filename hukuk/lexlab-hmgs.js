@@ -394,6 +394,8 @@ G.hmgs = function (sekme, arg) {
     var bek = tekrarBekleyen().length, db = $('[data-hs="defter"]', g); if (db && bek && !$('em', db)) db.insertAdjacentHTML('beforeend', '<em>' + bek + '</em>');
   });
 };
+/* çalışma masası (lexlab-masa.js) için ders istatistiği; soru bankası gerekirse yüklenir */
+G.hmgsOzet = function (cb) { bankaHazirla(function () { cb({ st: dersIstat(), tahmin: tahmin() }); }); };
 var git = function (M) { $$('[data-git-s]', M).forEach(function (b) { b.onclick = function () { G.hmgs(b.getAttribute('data-git-s'), b.getAttribute('data-arg') || undefined); }; }); };
 
 /* ---------------- sınav başlatıcılar ---------------- */
@@ -461,7 +463,8 @@ var dersDetay = function (M, id) {
 };
 
 /* ---------------- ÖĞRENEREK ÇÖZ ---------------- */
-var ogren = function (M) {
+var ogren = function (M, arg) {
+  if (arg && DERSLER.some(function (d) { return d.id === arg; })) { konuSec(M, arg); return; }
   var st = dersIstat();
   M.innerHTML = '<div class="hm-ogren"><div class="hm-bas"><h3>Öğrenerek çöz</h3><p class="hm-alt">Her sorudan sonra çeldiriciler tek tek elenir, dayanak madde ve kural adım adım açılır; ders paketlerinden gelen sorularda konu ipucu ve tuzağı da gösterilir.</p></div>' +
     '<div class="hm-dersler">' + DERSLER.map(function (d, i) { var k = st[d.id], p = k ? oran(k.d, k.n) : null; return '<button type="button" data-od="' + d.id + '" style="--c:' + dersRenk(d.id) + ';--i:' + i + '"><b>' + X(d.ad) + '</b><small>' + dersHavuz(d.id).length + ' soru · ' + d.w + ' HMGS</small>' + (p != null ? '<em class="' + sinif(p) + '">%' + p + '</em>' : '') + '</button>'; }).join('') + '</div></div>';
