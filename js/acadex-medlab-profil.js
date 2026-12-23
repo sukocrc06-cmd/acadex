@@ -10,6 +10,7 @@
      Odyoloji Lab     acadex.odyo.kabinDone ×10 · vakaDone ×20
      Farmakope        acadex.farmakope.ogren (mühürlenen ilaç) ×3 · vaka ×10 · rozet ×20
      Dentis Lab       acadex.dentis.ilerleme: bütün bölüm puanlarının (0–100) toplamı ÷ 10
+     Anatomi Zillisi  acadex.zilli.bildi: tanınan yapı ×3 · gunler: günün zillisi ×10 · gecmis: biten sınav ×5 (en çok 60)
    DKT, Eczacılık ve Hemşirelik vakaları Medica üzerinden açıldığında Medica'ya sayılır.
    Kullanım: AXPROFIL.hesap() → { xp, unvan, sonraki, oran, lab: {anatomi, medica, ...} }
    Dashboard'da #medlab-view içindeki [data-medlab-profil] kartını da çizer (varsa).
@@ -30,7 +31,7 @@
     { id: 'docent', ad: 'Doçent', xp: 5000, renk: '#C9483B' },
     { id: 'profesor', ad: 'Profesör', xp: 9000, renk: '#C99A2E' }
   ];
-  var LAB_AD = { anatomi: 'Anatomi ve Fizyo', medica: 'Medica hastanesi', depo: 'Cihaz Deposu', diyet: 'Diyet Lab', odyo: 'Odyoloji Lab', farmakope: 'Farmakope', dentis: 'Dentis Lab' };
+  var LAB_AD = { anatomi: 'Anatomi ve Fizyo', medica: 'Medica hastanesi', depo: 'Cihaz Deposu', diyet: 'Diyet Lab', odyo: 'Odyoloji Lab', farmakope: 'Farmakope', dentis: 'Dentis Lab', zilli: 'Anatomi Zillisi' };
 
   function unvanOf(xp) { var u = UNVAN[0]; for (var i = 0; i < UNVAN.length; i++) if (xp >= UNVAN[i].xp) u = UNVAN[i]; return u; }
   function sira(id) { for (var i = 0; i < UNVAN.length; i++) if (UNVAN[i].id === id) return i; return -1; }
@@ -57,6 +58,7 @@
     var dn = g('acadex.dentis.ilerleme', {}) || {}, dt = 0;
     Object.keys(dn).forEach(function (m) { var o = dn[m] || {}; Object.keys(o).forEach(function (k) { dt += Math.max(0, Math.min(100, +o[k] || 0)); }); });
     x.dentis = Math.round(dt / 10);
+    x.zilli = say(g('acadex.zilli.bildi', {})) * 3 + say(g('acadex.zilli.gunler', {})) * 10 + Math.min(60, say(g('acadex.zilli.gecmis', []))) * 5;
     return x;
   }
   function hesap(o) {
@@ -92,7 +94,7 @@
   if (D && D.querySelector) {
     var t = null, sonra = function () { clearTimeout(t); t = setTimeout(ciz, 150); };
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', ciz); else ciz();
-    W.addEventListener('storage', function (e) { if (!e.key || /^(axAnat2|acadex\.(medica|depo|diyet|odyo|farmakope|dentis))\./.test(e.key)) sonra(); });
+    W.addEventListener('storage', function (e) { if (!e.key || /^(axAnat2|acadex\.(medica|depo|diyet|odyo|farmakope|dentis|zilli))\./.test(e.key)) sonra(); });
     W.addEventListener('focus', sonra);
     D.addEventListener('visibilitychange', function () { if (!D.hidden) sonra(); });
     W.addEventListener('acadex:medlab-kapandi', sonra);

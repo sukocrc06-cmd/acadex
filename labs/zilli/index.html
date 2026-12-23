@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomi Zillisi · Acadex MedLab</title>
+<meta name="description" content="3B ameliyathanede zilli sınav: iğneli yapıyı tanı, Latince yaz, zil çalınca sıradaki istasyona geç.">
+<meta name="theme-color" content="#0A131A">
+<script>/* MedLab köprüsü */if(window.parent!==window&&/[?&]medlab=1(&|$)/.test(location.search))document.documentElement.classList.add('axm-embed')</script>
+<script>/* three.js importmap (Anatomi Lab ile aynı sürüm). Yerel deneme için ?t3=/aynı-kökten/yol/ */(function(){var m=/[?&]t3=([^&#]+)/.exec(location.search),y=m&&decodeURIComponent(m[1]),b=y&&/^\/(?!\/)[\w\-\/.]+\/$/.test(y)&&y.indexOf('..')<0?y:'https://cdn.jsdelivr.net/npm/three@0.160.0/',s=document.createElement('script');s.type='importmap';s.textContent=JSON.stringify({imports:{three:b+'build/three.module.js','three/addons/':b+'examples/jsm/'}});document.currentScript.after(s)})()</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="zilli.css">
+</head>
+<body data-ekran="lobi">
+<div class="zl-gl" id="gl" aria-hidden="true"></div>
+<div class="zl-golge" aria-hidden="true"></div>
+
+<header class="zl-ust">
+  <button type="button" class="zl-marka" data-is="lobi" aria-label="Anatomi Zillisi ana ekran"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c7 0 11 5 11 12v7l4 5H5l4-5v-7C9 10 13 5 20 5z" fill="#E3B04B"/><path d="M15 32a5 5 0 0 0 10 0z" fill="#E5342B"/><path d="M14 11c-2 2-2.4 4-2.4 7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/></svg><b>Anatomi Zillisi</b></button>
+  <ol class="zl-ist" id="ist" aria-label="İstasyonlar"></ol>
+  <div class="zl-sag">
+    <div class="zl-sure" id="sure" hidden role="timer" aria-label="Kalan süre"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle id="halka" cx="22" cy="22" r="19" pathLength="1"/></svg><b id="sn">45</b></div>
+    <button type="button" class="zl-ik" data-is="ses" aria-pressed="true" aria-label="Ses"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="dalga" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button type="button" class="zl-ik zl-kal" data-is="kalite" aria-label="Görüntü kalitesi"><span id="kalAd">dengeli</span></button>
+    <button type="button" class="zl-ik zl-cik" data-is="cik" aria-label="Sınavdan çık" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="zl-lobi" id="lobi" aria-labelledby="lb"></section>
+  <aside class="zl-kagit" id="kagit" aria-label="Cevap kâğıdı" hidden></aside>
+  <div class="zl-kumanda" id="kumanda" role="group" aria-label="Preparat kumandası" hidden>
+    <button type="button" data-is="sol" aria-label="Sola döndür"><svg viewBox="0 0 24 24"><path d="M8 7L3.5 11.5 8 16M4 11.5h9a6 6 0 0 1 6 6"/></svg></button>
+    <button type="button" data-is="yukari" aria-label="Yukarı döndür"><svg viewBox="0 0 24 24"><path d="M7 11l5-5 5 5M12 6v12"/></svg></button>
+    <button type="button" data-is="ortala" aria-label="İlk görünüme dön"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></button>
+    <button type="button" data-is="asagi" aria-label="Aşağı döndür"><svg viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M12 18V6"/></svg></button>
+    <button type="button" data-is="sag" aria-label="Sağa döndür"><svg viewBox="0 0 24 24"><path d="M16 7l4.500 4.500L16 16M20 11.500h-9a6 6 0 0 0-6 6"/></svg></button>
+    <i></i>
+    <button type="button" data-is="yakin" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button type="button" data-is="uzak" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+  </div>
+  <p class="zl-soz" id="soz" role="status" aria-live="polite"></p>
+  <section class="zl-karne" id="karne" aria-label="Sınav karnesi" hidden></section>
+</main>
+<div class="zl-yuk" id="yuk" role="status"><svg viewBox="0 0 220 60" aria-hidden="true"><path pathLength="1" d="M0 34H40L48 24L56 34H70L78 6L88 56L96 34H116L124 26L132 34H220"/></svg><p id="yukT">salon hazırlanıyor…</p></div>
+<dialog class="zl-dlg" id="dlg"></dialog>
+<p class="zl-kaynak">3B model: Z-Anatomy · BodyParts3D (DBCLS) · CC BY-SA 4.0</p>
+
+<script src="../../js/acadex-medlab-profil.js"></script>
+<script src="zl-banka.js"></script>
+<script src="data/zl-igne.js"></script>
+<script src="data/zl-kart.js"></script>
+<script src="zl-sinav.js"></script>
+<script type="module" src="zl-app.js"></script>
+</body>
+</html>

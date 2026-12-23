@@ -9,6 +9,7 @@
   var LABS = {
     medica: { t: 'Acadex Medica', src: 'labs/medica/index.html' }, /* eğitim hastanesi: bütün klinik vakalar (labs/klinik senaryoları), lab'lara devir */
     anatomi: { t: 'Anatomi Lab', src: 'labs/anatomi/index.html' },
+    zilli: { t: 'Anatomi Zillisi', src: 'labs/zilli/index.html' }, /* 3B ameliyathanede zilli (istasyon) sınavı; 3B veriyi ../anatomi/data/ yolundan paylaşır (labs/zilli/) */
     fizyo: { t: 'Fizyo Lab', src: 'labs/fizyo/index.html' }, /* 3B veriyi ../anatomi/data/ yolundan paylaşır */
     odyoloji: { t: 'Odyoloji Lab', src: 'labs/odyoloji/index.html' }, /* kabin, 3B kulak (data/ax-kulak.js), vaka masası */
     diyet: { t: 'Diyet Lab', src: 'labs/diyet/index.html' }, /* tabak & menü (data/besin.js, USDA SR28), antropometri, vaka, enteral/parenteral */

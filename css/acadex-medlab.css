@@ -457,3 +457,17 @@ body.axl-spot #acadia-panel,body.axl-spot .acadia-fab-wrap{display:none!importan
 @keyframes dns-pir{0%,100%{transform:scale(.6) rotate(0);opacity:.4}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
 @keyframes dns-isik{0%,100%{opacity:.45}50%{opacity:.2}}
 @keyframes dns-tara{0%{transform:translateY(0)}50%{transform:translateY(98px)}100%{transform:translateY(0)}}
+
+/* ---------- Anatomi Zillisi (24.12.2026): kapak, 3B kampüs görünümünde bant ---------- */
+#medlab-view.axm .axm-cover-zl{background:#0A131A}
+#medlab-view.axm .axm-cover-zl img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#medlab-view.axm button.axm-labb:hover .axm-cover-zl img,#medlab-view.axm button.axm-labb:focus-visible .axm-cover-zl img{transform:scale(1.04)}
+#medlab-view.axm .axm-zl-bant{position:relative;display:flex;align-items:center;gap:18px;width:100%;min-height:168px;margin:0 0 14px;padding:18px 24px;border:0;border-radius:20px;overflow:hidden;background:#0A131A;color:#EAF2F7;text-align:left;cursor:pointer;isolation:isolate}
+#medlab-view.axm .axm-zl-bant img{position:absolute;inset:0 0 0 auto;width:62%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+#medlab-view.axm .axm-zl-bant::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0A131A 38%,rgba(10,19,26,.25) 78%)}
+#medlab-view.axm .axm-zl-bant:hover img{transform:scale(1.04)}
+#medlab-view.axm .axm-zl-y{flex:1;max-width:46ch;font:500 15px/1.45 'Instrument Sans',system-ui,sans-serif;color:#C5D4DF}
+#medlab-view.axm .axm-zl-y b{display:block;margin-bottom:4px;font-size:27px;line-height:1.05;color:#fff}
+#medlab-view.axm .axm-zl-g{margin-left:auto;flex:none;padding:12px 18px;border-radius:13px;background:#E9B850;color:#221803;font:700 14.5px 'Instrument Sans',system-ui,sans-serif}
+#medlab-view.axm .axm-zl-bant:focus-visible{outline:3px solid #2E64B8;outline-offset:3px}
+@media (max-width:640px){#medlab-view.axm .axm-zl-bant{flex-wrap:wrap;padding:16px}#medlab-view.axm .axm-zl-bant img{width:100%;opacity:.42}#medlab-view.axm .axm-zl-g{margin-left:0}}
