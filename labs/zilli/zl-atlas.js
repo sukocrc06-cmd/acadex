@@ -16,28 +16,37 @@ const taban = (n) => n.replace(/\.(l|r)$/, ''), yan = (n) => (/\.l$/.test(n) ? '
 
 /* ---------- malzemeler ---------- */
 const NOISE = `
+
 float axh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float axn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(axh(i),axh(i+vec3(1,0,0)),f.x),mix(axh(i+vec3(0,1,0)),axh(i+vec3(1,1,0)),f.x),f.y),mix(mix(axh(i+vec3(0,0,1)),axh(i+vec3(1,0,1)),f.x),mix(axh(i+vec3(0,1,1)),axh(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float axf(vec3 p){return .55*axn(p)+.28*axn(p*2.07)+.17*axn(p*4.13);}`;
+float axf(vec3 p){
+#ifdef AXSADE
+return axn(p);
+#else
+return .55*axn(p)+.28*axn(p*2.07)+.17*axn(p*4.13);
+#endif
+}`;
 const BUMP = `
 {vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition);float hx=dFdx(axH),hy=dFdy(axH);vec3 r1=cross(dpy,normal),r2=cross(normal,dpx);float det=dot(dpx,r1);vec3 g=sign(det)*(hx*r1+hy*r2);normal=normalize(abs(det)*normal-uBump*g*AXK);}`;
+const AKIS = { value: 0 }; let sadeM = false;
 const VURGU = { value: 0 }, VRENK = { value: new THREE.Color('#39E6B8') };
 const onbellek = new Map();
 function malzeme(tur, renk, o = {}) {
+  if (sadeM) o = Object.assign({}, o, { cc: 0, sheen: 0, bump: 0 });
   const k = tur + renk + JSON.stringify(o); if (onbellek.has(k)) return onbellek.get(k);
   const yap = (hedef) => {
-    const m = new THREE.MeshPhysicalMaterial({ color: renk, roughness: o.r ?? .55, metalness: 0, clearcoat: o.cc || 0, clearcoatRoughness: .32, sheen: o.sheen || 0, sheenColor: new THREE.Color('#ff9a8a'), sheenRoughness: .5, transparent: !!o.ince, opacity: o.ince || 1, depthWrite: !o.ince, side: o.cift ? THREE.DoubleSide : THREE.FrontSide });
+    const m = new (sadeM ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial)({ color: renk, roughness: o.r ?? .55, metalness: 0, ...(sadeM ? {} : { clearcoat: o.cc || 0, clearcoatRoughness: .32, sheen: o.sheen || 0, sheenColor: new THREE.Color('#ff9a8a'), sheenRoughness: .5 }), transparent: !!o.ince, opacity: o.ince || 1, depthWrite: !o.ince, side: o.cift ? THREE.DoubleSide : THREE.FrontSide });
     m.onBeforeCompile = (s) => {
       s.uniforms.uVur = hedef ? VURGU : { value: 0 }; s.uniforms.uVrenk = VRENK; s.uniforms.uBump = { value: o.bump || 0 }; s.uniforms.uTen = { value: new THREE.Color(o.kiris || '#E6DDCB') };
-      const lif = tur === 'kas';
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;' + (lif ? 'attribute vec4 aFib;varying vec4 vFib;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP=position;' + (lif ? 'vFib=aFib;' : ''));
-      let f = s.fragmentShader.replace('#include <common>', '#include <common>\n#define AXK 1.\nvarying vec3 vOP;uniform float uBump,uVur;uniform vec3 uTen,uVrenk;' + (lif ? 'varying vec4 vFib;' : '') + NOISE + '\nfloat axH;float axT;');
+      const lif = tur === 'kas', dam = tur === 'dm'; s.uniforms.uAkis = AKIS;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;' + (lif ? 'attribute vec4 aFib;varying vec4 vFib;' : '') + (dam ? 'attribute vec2 aAk;varying vec2 vAk;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP=position;' + (lif ? 'vFib=aFib;' : '') + (dam ? 'vAk=aAk;' : ''));
+      let f = s.fragmentShader.replace('#include <common>', '#include <common>\n#define AXK 1.\n' + (sadeM ? '#define AXSADE\n' : '') + 'varying vec3 vOP;uniform float uBump,uVur;uniform vec3 uTen,uVrenk;' + (lif ? 'varying vec4 vFib;' : '') + (dam ? 'varying vec2 vAk;uniform float uAkis;' : '') + NOISE + '\nfloat axH;float axT;');
       const v = (o.vary || 0).toFixed(3), q = (o.freq || 300).toFixed(1);
       f = lif ? f.replace('#include <color_fragment>', `#include <color_fragment>\n{vec3 ax=normalize(vFib.xyz+1e-5);vec3 qq=vOP*${q};vec3 qp=qq-ax*dot(qq,ax)*.96;axH=axf(qp)*.8+axn(qq*.08)*.2;axT=clamp(smoothstep(.13,.03,vFib.w)+smoothstep(.87,.97,vFib.w),0.,1.);diffuseColor.rgb*=mix(1.-${v},1.+${v}*.4,axH);diffuseColor.rgb=mix(diffuseColor.rgb,uTen,axT*.9);}`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.3,axT);')
         : f.replace('#include <color_fragment>', `#include <color_fragment>\naxH=axf(vOP*${q});diffuseColor.rgb*=mix(1.-${v},1.+${v}*.3,axH);${tur === 'kemik' ? 'diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.66,.48),smoothstep(.52,.82,axn(vOP*38.))*.38);' : ''}`);
       if (o.bump) f = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>' + BUMP);
-      f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),1.6);totalEmissiveRadiance+=uVrenk*uVur*(.10+.75*fr);}');
+      f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),1.6);totalEmissiveRadiance+=uVrenk*uVur*(.10+.75*fr);' + (dam ? 'float q=fract(vAk.x*17.-uAkis*.85);totalEmissiveRadiance+=diffuseColor.rgb*vAk.y*(1.-uVur)*.55*smoothstep(.45,.95,q)*smoothstep(1.,.95,q);' : '') + '}');
       s.fragmentShader = f;
     };
     m.customProgramCacheKey = () => tur + (o.bump ? 'b' : '') + (o.freq || 0) + (o.vary || 0); return m;
@@ -71,11 +80,13 @@ function lifYonu(g) {
   let mn = 1e9, mx = -1e9; const t = new Float32Array(n); for (let i = 0; i < n; i++) { t[i] = (p[i * 3] - c[0]) * v[0] + (p[i * 3 + 1] - c[1]) * v[1] + (p[i * 3 + 2] - c[2]) * v[2]; mn = Math.min(mn, t[i]); mx = Math.max(mx, t[i]); }
   const a = new Float32Array(n * 4), L = mx - mn || 1; for (let i = 0; i < n; i++) { a[i * 4] = v[0]; a[i * 4 + 1] = v[1]; a[i * 4 + 2] = v[2]; a[i * 4 + 3] = (t[i] - mn) / L; } g.setAttribute('aFib', new THREE.BufferAttribute(a, 4));
 }
-function tup(yol) {
-  if (yol.length < 2) return null; const pts = yol.map((p) => new THREE.Vector3(p[0], p[1], p[2])), rad = yol.map((p) => p[3]), eg = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), L = eg.getLength(), sg = Math.max(2, Math.min(140, Math.ceil(L / .006))), rm = Math.max(...rad), rd = rm > .003 ? 10 : rm > .0012 ? 8 : 6, fr = eg.computeFrenetFrames(sg, false), P = [], N = [], I = [];
-  for (let i = 0; i <= sg; i++) { const u = i / sg, p = eg.getPointAt(u), f = u * (rad.length - 1), k = Math.min(rad.length - 2, Math.floor(f)), r = rad[k] + (rad[k + 1] - rad[k]) * (f - k), n = fr.normals[i], b = fr.binormals[i]; for (let j = 0; j <= rd; j++) { const a = j / rd * Math.PI * 2, s = Math.sin(a), c = -Math.cos(a), x = c * n.x + s * b.x, y = c * n.y + s * b.y, z = c * n.z + s * b.z; P.push(p.x + r * x, p.y + r * y, p.z + r * z); N.push(x, y, z); } }
+/* akış yönü: atardamar kalpten uzağa, toplardamar kalbe (KALP: atlas koordinatı) */
+const KALP = [.01, 1.27, .02];
+function tup(yol, tpl) {
+  if (yol.length < 2) return null; const pts = yol.map((p) => new THREE.Vector3(p[0], p[1], p[2])), rad = yol.map((p) => p[3]), eg = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), L = eg.getLength(), sg = Math.max(2, Math.min(140, Math.ceil(L / .006))), rm = Math.max(...rad), uz = (p) => Math.hypot(p[0] - KALP[0], p[1] - KALP[1], p[2] - KALP[2]), ters = (uz(yol[0]) > uz(yol[yol.length - 1])) !== !!tpl, rd = rm > .003 ? 10 : rm > .0012 ? 8 : 6, fr = eg.computeFrenetFrames(sg, false), P = [], N = [], I = [], A = [];
+  for (let i = 0; i <= sg; i++) { const u = i / sg, p = eg.getPointAt(u), f = u * (rad.length - 1), k = Math.min(rad.length - 2, Math.floor(f)), r = rad[k] + (rad[k + 1] - rad[k]) * (f - k), n = fr.normals[i], b = fr.binormals[i]; for (let j = 0; j <= rd; j++) { const a = j / rd * Math.PI * 2, s = Math.sin(a), c = -Math.cos(a), x = c * n.x + s * b.x, y = c * n.y + s * b.y, z = c * n.z + s * b.z; P.push(p.x + r * x, p.y + r * y, p.z + r * z); N.push(x, y, z); A.push(ters ? L - u * L : u * L, 1); } }
   for (let i = 0; i < sg; i++) for (let j = 0; j < rd; j++) { const a = i * (rd + 1) + j, b = a + rd + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
-  return { P, N, I };
+  return { P, N, I, A };
 }
 /* ---------- dizin ve çözme ---------- */
 const DIZIN = new Map(), cozulen = new Map();   /* taban ad → [{n, sis, it|tup}] */
@@ -100,8 +111,8 @@ function coz(k) {
   if (k.it) {
     const it = k.it, Qv = new Uint16Array(it.nv * 4); MeshoptDecoder.decodeVertexBuffer(new Uint8Array(Qv.buffer), it.nv, 8, k.buf.subarray(k.base + it.vo, k.base + it.vo + it.vl)); const I = new Uint32Array(it.ni); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(I.buffer), it.ni, 4, k.buf.subarray(k.base + it.io, k.base + it.io + it.il));
     const P = new Float32Array(it.nv * 3); for (let v = 0; v < it.nv; v++) for (let q = 0; q < 3; q++) P[v * 3 + q] = it.mn[q] + Qv[v * 4 + q] / 65535 * it.ex[q]; sargi(P, I); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals();
-  } else { const P = [], N = [], I = []; k.tup.map(tup).filter(Boolean).forEach((t) => { const o = P.length / 3; for (const v of t.P) P.push(v); for (const v of t.N) N.push(v); for (const v of t.I) I.push(v + o); }); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); }
-  g.computeBoundingBox(); g.computeBoundingSphere(); const mz = bicim(k.n, k.sis); if (mz.normal.customProgramCacheKey().startsWith('kas')) lifYonu(g); g.userData = { malz: mz }; cozulen.set(k, g); return g;
+  } else { const P = [], N = [], I = [], A = [], tpl = /vein|venous|sinus|vena cava/i.test(k.n); k.tup.map((y) => tup(y, tpl)).filter(Boolean).forEach((t) => { const o = P.length / 3; for (const v of t.A) A.push(v); for (const v of t.P) P.push(v); for (const v of t.N) N.push(v); for (const v of t.I) I.push(v + o); }); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); if (k.sis === 'damar') g.setAttribute('aAk', new THREE.Float32BufferAttribute(A, 2)); g.setIndex(I); }
+  if (k.sis === 'damar' && !g.attributes.aAk) g.setAttribute('aAk', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); g.computeBoundingBox(); g.computeBoundingSphere(); const mz = bicim(k.n, k.sis); if (mz.normal.customProgramCacheKey().startsWith('kas')) lifYonu(g); g.userData = { malz: mz }; cozulen.set(k, g); return g;
 }
 /* ad: taban ad; yan: 'L' yalnız sol + ortadaki, 'hepsi' iki yan */
 function parca(b, taraf) { const L = (DIZIN.get(b) || []).filter((k) => taraf === 'hepsi' || yan(k.n) !== 'R'); return L.map((k) => { const g = coz(k), m = new THREE.Mesh(g, g.userData.malz.normal); m.name = k.n; m.userData = { sis: k.sis, malz: g.userData.malz, taban: b, tup: !!k.tup }; m.castShadow = m.receiveShadow = true; return m; }); }
@@ -112,4 +123,4 @@ function gerekenSistem(soru, GRUP) { if (soru.kemik) return ['iskelet']; const g
 async function hazirla(sisler, ilerle) { let n = 0; ilerle && ilerle(0, sisler.length); for (const s of sisler) { await sisYukle(s); ilerle && ilerle(++n, sisler.length); } }
 async function noktalar() { const m = JSON.parse(new TextDecoder().decode(await b64(await betik('meta')))); return m.landmarks; }
 function bosalt() { cozulen.forEach((g) => g.dispose()); cozulen.clear(); }
-export const ATLAS = { SIS, hazirla, parca, grupAdlari, noktalar, gerekenSistem, bosalt, DIZIN, taban, yan, VURGU, VRENK, coz };
+export const ATLAS = { SIS, hazirla, parca, grupAdlari, noktalar, gerekenSistem, bosalt, DIZIN, taban, yan, VURGU, VRENK, AKIS, coz, sade(b) { sadeM = !!b; } };

@@ -41,4 +41,12 @@ test('MedLab bağlantısı: katalog, kart, kampüs bandı, paketler, Acadia adı
   const P = { localStorage: { getItem: () => null, setItem() {} } }; P.window = P; vm.createContext(P); vm.runInContext(read('js/acadex-medlab-profil.js'), P); assert.equal(P.AXPROFIL.labXP({ 'acadex.zilli.bildi': { a: 1, b: 2 }, 'acadex.zilli.gunler': { x: 80 }, 'acadex.zilli.gecmis': [1, 2] }).zilli, 26); assert.equal(P.AXPROFIL.LAB_AD.zilli, 'Anatomi Zillisi');
   const h = read('labs/zilli/index.html'); assert.match(h, /Z-Anatomy · BodyParts3D \(DBCLS\) · CC BY-SA 4\.0/); assert.match(h, /three@0\.160\.0/); assert.match(read('labs/zilli/zl-app.js'), /'acadex\.zilli\.' \+ k/);
 });
+test('5 saniye: önce bak sonra yaz, ek soru yok; kendi zillini kurda da 10 saniye ve altı aynı kipe girer', () => {
+  const s = Q.kur({ mod: 'simsek', n: 10, sure: 5, zorluk: 3, ikinci: false, taraf: false }, 's'); assert.equal(s.ist.length, 10); s.ist.forEach((x) => { assert.ok(!x.ikinci && !x.taraf); assert.equal(Q.puanla(x, { ad: Z.ILE[x.id].la }).puan, 10); });
+  const a = read('labs/zilli/zl-app.js'); assert.match(a, /FLAS = \(a\) => a\.sure > 0 && a\.sure <= 10/); assert.match(a, /mod === 'simsek'\) return Q\.kur\(\{ mod, n: 10, sure: 5, zorluk: 3, ikinci: false, taraf: false/); assert.match(a, /FLAS\(kurAyar\) \? \{ ikinci: false, taraf: false \}/); assert.match(a, /st\.alt === 'bak' \? kapat\(\) : gec\(true\)/);
+});
+test('akıcılık: oto kademe var ve kaydediliyor, bulanık cam (backdrop-filter) yok, hareket azaltma girişi ve alkışı kapatır', () => {
+  const s = read('labs/zilli/zl-sahne.js'), a = read('labs/zilli/zl-app.js'); assert.equal((/export const KADEME = \[(.*?)\];/.exec(s)[1].match(/\{ d:/g) || []).length, 5); assert.match(a, /ayar\.oto = kayit/); assert.match(a, /kademe: ayar\.oto/); assert.ok(!/backdrop-filter/.test(read('labs/zilli/zilli.css')));
+  assert.match(s, /giris\(sure = 3\.8\) \{ return new Promise\(\(coz\) => \{ if \(sakin\) return coz\(\)/); assert.match(s, /not >= 50 && !sakin/); assert.match(s, /from '\.\/zl-efekt\.js'/); assert.ok(fs.existsSync(path.join(ROOT, 'labs/zilli/zl-efekt.js')));
+});
 console.log('\n' + n + ' test gecti' + (kotu ? ' (BASARISIZ olanlar var)' : '')); process.exit(kotu ? 1 : 0);
