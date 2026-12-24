@@ -86,6 +86,12 @@ const fabKur = (src) => {
   return new Function(...FAB_ARG, KS + KB + IB + K52 + B53 + QA + BVS + STUB + ATF + BIR + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') + ', get deck() { return deck; } };');
 };
 const FAB = fabKur(ink);
+/* INTEGRITY RECOVERY v3.1: #93 MEKANİZMA testleri (belgelenen sınır + mutasyon) v2 anlam-kayması katmanından ÖNCEKİ idKarar'ı sınar (katman izolasyonu: katman örtüşmesi mutantı öldürmeyi
+   engeller, 'belgelenen sınır' ise v2'nin KASITLI olarak kapattığı yanlış-özne durumudur). Birleşik davranış (doğru iddia düşürülmez, yanlış özne bayraklanır): tests/sunum-v31-anlam-kaymasi.js */
+const V2_SARMAL = "return typeof idKaymaUygula === 'function' ? idKaymaUygula(r, metin, sec) : r;";
+assert.equal(ink.split(V2_SARMAL).length, 2, 'v2 sarmalayıcısı tek yerde');
+const inkTemel = ink.replace(V2_SARMAL, 'return r;'), FABT = fabKur(inkTemel);
+
 const sahteFn = () => { const f = () => { f.n++; return Promise.reject(new Error('ağ yok')); }; f.n = 0; return f; };
 const kur = (o) => { o = o || {}; const W = { AX_EN: { t: {} } }; const F = (o.fab || FAB)(arr, txt, titleOf, DECOR, kunyeSahibi, o.deck || { slides: [] }, o.fn || sahteFn(), () => (o.deck && o.deck.lang) || 'tr', X, W, ICERIK, () => []); return F; };
 const F0 = kur(), H = F0.kyHash;
@@ -120,7 +126,7 @@ const mevcut = (F, l) => F.onMevcutKanit(F.deck, l, F.kyKayit(F.deck));
 const atifdz = (F) => { const T = F.onHedef(bulgular(F, 'UNVERIFIED_NUMBERS')[0], F.deck), P = F.onYerel(T, F.deck); return arr(P).filter((p) => p.secenek === 'atifdz')[0] || null; };
 
 test('DN-F1a sonda KB/p1–p2: aynı değer parçanın BAŞKA cümlesinde başka konu için (güneş ↔ rüzgâr, ihracat ↔ ithalat, solar ↔ wind) → #50 kararı değişmez (destek var) ama tam değil: onaysız atıf adayı yok (tek: false, tekKaynak: 0)', () => {
-  F1_YANLIS.forEach(([l, p, dil]) => { const F = kur({ deck: tekDeste(l, p, dil) }), mk = mevcut(F, l);
+  F1_YANLIS.forEach(([l, p, dil]) => { const F = kur({ fab: FABT, deck: tekDeste(l, p, dil) }), mk = mevcut(F, l);
     assert.ok(mk, 'idKarar desteği korunur (öneri onaylı kalır): ' + l); assert.equal(mk.tam, false, 'tam değil: ' + l); assert.equal(mk.tek, false, 'tek değil: ' + l);
     assert.ok(F.idCumleKapsam(l, p) < 1, 'cümle kapsamı < 1: ' + l);
     const a = atifdz(F); assert.ok(a, 'atıf seçeneği yine sunulur (onayla): ' + l); assert.equal(a.tekKaynak, 0, 'onaysız değil: ' + l); });
@@ -143,13 +149,13 @@ test('DN-F1c yan cümle: cümlede başka bir ölçü de varsa ("accuracy 95% and
 test('DN-F1d sonda KB/p6: CITATION_MISMATCH taşıması (imAtifDuz) yanlış cümleli kaynağa ONAYLA kurulur (onay: 1); karşı örnek: konusu aynı cümlede olan tek kaynağa onaysız (onay: 0)', () => {
   const S = 'Güneş enerjisi kurulu gücü 27 GW seviyesinde. [2]', CM = { id: 'CITATION_MISMATCH@2', code: 'CITATION_MISMATCH', severity: 'warning', slideIndex: 1, els: ['u1'], why: [], sources: ['content'], fix: { sat: S, cik: ['2'], ekle: ['1'] } };
   const dk = (p1) => uyar(deste([OTEKI, S], [kay('https://a.org/1', [p1]), kay('https://b.org/2', ['Depolama yatırımları için teşvik açıklandı.'])]), [S]);
-  let F = kur({ deck: dk('Güneş enerjisi yatırımları hızlandı. Rüzgâr enerjisi kurulu gücü 27 GW seviyesinde.') }), is = F.imAtifDuz(F.deck, CM);
+  let F = kur({ fab: FABT, deck: dk('Güneş enerjisi yatırımları hızlandı. Rüzgâr enerjisi kurulu gücü 27 GW seviyesinde.') }), is = F.imAtifDuz(F.deck, CM);
   assert.ok(is && is.tur === 'atifduz', JSON.stringify(is)); assert.equal(is.onay, 1, 'yanlış cümle: onay ister');
-  F = kur({ deck: dk('Rüzgâr enerjisi yatırımları hızlandı. Güneş enerjisi kurulu gücü 27 GW seviyesinde.') }); is = F.imAtifDuz(F.deck, CM);
+  F = kur({ fab: FABT, deck: dk('Rüzgâr enerjisi yatırımları hızlandı. Güneş enerjisi kurulu gücü 27 GW seviyesinde.') }); is = F.imAtifDuz(F.deck, CM);
   assert.ok(is && is.onay === 0, 'aynı cümle: onaysız ' + JSON.stringify(is));
 });
 test('DN-F1-M mutasyon: onKaynakDestek kapsamı yeniden parçanın bütününden (idKapsam) ölçülürse "güneş ↔ rüzgâr" onaysız atıf adayı olur (DN-F1a yakalar)', () => {
-  const m = degis(ink, [['v = pp && ck.length ? idCumleKapsam(m, pp.metin) : 0;', 'v = pp && ck.length ? idKapsam(ck, pp.metin) : 0;']]);
+  const m = degis(inkTemel, [['v = pp && ck.length ? idCumleKapsam(m, pp.metin) : 0;', 'v = pp && ck.length ? idKapsam(ck, pp.metin) : 0;']]);
   const FM = fabKur(m);
   F1_YANLIS.forEach(([l, p, dil]) => { const mk = mevcut(kur({ deck: tekDeste(l, p, dil), fab: FM }), l); assert.ok(mk && mk.tam === true && mk.tek === true, 'eski davranış: ' + l + ' → ' + JSON.stringify(mk)); });
 });
@@ -175,7 +181,7 @@ test('DN-F1e sonda KB/p7: birim düzeltmesi başka ölçünün (kurulu güç ↔
   const r = birimIs(...BIRIM_DOGRU); assert.equal(r.y.yeni, 'Batarya depolama kapasitesi 500 MWh olarak planlandı.'); assert.equal(r.onaysiz, true, 'aynı ölçü: onaysız');
 });
 test('DN-F1e-M mutasyon: imBirimDestek yeniden yalnız #50 desteğine (kd) bakarsa kurulu güç / rüzgâr / güç ↔ kapasite düzeltmeleri onaysız uygulanır (DN-F1e yakalar)', () => {
-  const m = degis(ink, [['return !!(kd && kd.tam); } catch (e) { return false; } };', 'return !!kd; } catch (e) { return false; } };']]);
+  const m = degis(inkTemel, [['return !!(kd && kd.tam); } catch (e) { return false; } };', 'return !!kd; } catch (e) { return false; } };']]);
   /* ilk sonda girdisinde #50 desteği de yoktu (eski kodda da onaylıydı); öteki üçü düzeltmenin yakaladığı hatadır */
   const FM = fabKur(m); BIRIM_YANLIS.slice(1).forEach(([l, p]) => assert.equal(birimIs(l, p, FM).onaysiz, true, 'eski davranış: ' + l));
 });

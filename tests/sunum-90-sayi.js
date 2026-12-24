@@ -308,7 +308,7 @@ test('C2 EN: yeni etiket, lejant ve neden metinlerinin karşılığı var', asyn
 test('C3 rozet kanıt payı: bakılmadı alt kümeleri ayrı yazılır; hiçbiri yokken metin birebir eskisi', async () => {
   const BP = new Function('arr', cut(ink, '  var BY_KANIT = ', '  var boyutOzet = ') + 'return boyutParca;')(arr);
   const bo = (k) => ({ kanit: Object.assign({ durum: 'eksik', toplam: 5, destek: 1, kismi: 1, celiski: 1, desteksiz: 0, bakilmadi: 2, kullanici: 0, olguDegil: 0 }, k), kapsam: { durum: 'istek_yok' } });
-  const eski = BP(bo({})); assert.equal(eski[0], 'kanıt: 1/5 iddia kaynakla doğrulandı · 1 çelişki · 2 bakılmadı'); assert.ok(!eski.some((x) => /bekliyor|reddedildi|yapılamadı/.test(x)), 'alt küme yokken bileşenler aynı');
+  const eski = BP(bo({})); assert.equal(eski[0], 'kanıt: 1/5 iddia kaynak metniyle uyumlu · 1 çelişki · 2 bakılmadı'); assert.ok(!eski.some((x) => /bekliyor|reddedildi|yapılamadı/.test(x)), 'alt küme yokken bileşenler aynı');
   const yeni = BP(bo({ bekliyor: 1, yapilamadi: 0, reddedildi: 1 })); assert.equal(yeni[0], eski[0], 'kanıt satırı aynı (S4)');
   assert.deepEqual(yeni.filter((x) => /bekliyor|reddedildi|yapılamadı/.test(x)), ['1 iddia bekliyor (kota, sıklık ya da bütçe; sonraki kontrolde gider)', '1 iddiada model sonucu reddedildi (yanlış demek değildir)']);
   assert.ok(BP(bo({ bakilmadi: 3, yapilamadi: 1 })).includes('1 iddiada kontrol yapılamadı (hizmet hatası)'));

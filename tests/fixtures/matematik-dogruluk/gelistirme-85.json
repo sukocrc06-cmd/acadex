@@ -1,0 +1,2848 @@
+[
+ {
+  "id": "DW01",
+  "kategori": "W",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Operating costs were 42,000 USD for salaries, 18,500 USD for rent and 9,300 USD for utilities. Total operating costs: 70,300 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 42000.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 18500.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 9300.0,
+    "birim": "USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 69800.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 70300.0,
+   "birim": "USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DW02",
+  "kategori": "W",
+  "alan": "isletme",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Q1 satışları 1.250 adet, Q2 satışları 1.480 adet ve Q3 satışları 1.320 adet olarak gerçekleşti. Üç çeyrekte toplam 4.150 adet satıldı."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 1250.0,
+    "birim": "adet"
+   },
+   {
+    "deger": 1480.0,
+    "birim": "adet"
+   },
+   {
+    "deger": 1320.0,
+    "birim": "adet"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 4050.0,
+   "birim": "adet"
+  },
+  "sunulan_sonuc": {
+   "deger": 4150.0,
+   "birim": "adet"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DW03",
+  "kategori": "W",
+  "alan": "yonetim bilisim",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "The server handled 12,800 requests, of which 1,950 failed. The number of successful requests was 10,650."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 12800.0,
+    "birim": "istek"
+   },
+   {
+    "deger": 1950.0,
+    "birim": "istek"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 10850.0,
+   "birim": "requests"
+  },
+  "sunulan_sonuc": {
+   "deger": 10650.0,
+   "birim": "requests"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DW04",
+  "kategori": "W",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Ülkenin ihracatı 85 milyar dolar, ithalatı 112 milyar dolar. Dış ticaret açığı 25 milyar dolar."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 112.0,
+    "birim": "milyar USD"
+   },
+   {
+    "deger": 85.0,
+    "birim": "milyar USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 27.0,
+   "birim": "milyar USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 25.0,
+   "birim": "milyar USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DW05",
+  "kategori": "W",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "Each pallet carries 48 cartons; with 35 pallets the shipment holds 1,580 cartons."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "girdiler": [
+   {
+    "deger": 48.0,
+    "birim": "carton"
+   },
+   {
+    "deger": 35.0,
+    "birim": "pallet"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 1680.0,
+   "birim": "cartons"
+  },
+  "sunulan_sonuc": {
+   "deger": 1580.0,
+   "birim": "cartons"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DW06",
+  "kategori": "W",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Her koli 12 şişe içerir; 25 kolide toplam 320 şişe vardır."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "girdiler": [
+   {
+    "deger": 12.0,
+    "birim": "şişe"
+   },
+   {
+    "deger": 25.0,
+    "birim": "koli"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 300.0,
+   "birim": "şişe"
+  },
+  "sunulan_sonuc": {
+   "deger": 320.0,
+   "birim": "şişe"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DW07",
+  "kategori": "W",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Exam scores were 55, 72, 81 and 64. The average score was 70."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "girdiler": [
+   {
+    "deger": 55.0,
+    "birim": ""
+   },
+   {
+    "deger": 72.0,
+    "birim": ""
+   },
+   {
+    "deger": 81.0,
+    "birim": ""
+   },
+   {
+    "deger": 64.0,
+    "birim": ""
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 68.0,
+   "birim": ""
+  },
+  "sunulan_sonuc": {
+   "deger": 70.0,
+   "birim": ""
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "mean"
+ },
+ {
+  "id": "DW08",
+  "kategori": "W",
+  "alan": "isletme",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Haftalık satışlar 120, 150, 90 ve 140 TL idi. Ortalama haftalık satış 130 TL'dir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "girdiler": [
+   {
+    "deger": 120.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 150.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 90.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 140.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 125.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 130.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "mean"
+ },
+ {
+  "id": "DW09",
+  "kategori": "W",
+  "alan": "muhendislik",
+  "dil": "en",
+  "aile": "speed",
+  "satirlar": [
+   "The cyclist rode 90 km in 3 hours, an average speed of 25 km/h."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "speed",
+  "girdiler": [
+   {
+    "deger": 90.0,
+    "birim": "km"
+   },
+   {
+    "deger": 3.0,
+    "birim": "h"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 30.0,
+   "birim": "km/h"
+  },
+  "sunulan_sonuc": {
+   "deger": 25.0,
+   "birim": "km/h"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DW10",
+  "kategori": "W",
+  "alan": "muhendislik",
+  "dil": "tr",
+  "aile": "speed",
+  "satirlar": [
+   "Araç 150 km yolu 2,5 saatte aldı; ortalama hızı 70 km/saat."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "speed",
+  "girdiler": [
+   {
+    "deger": 150.0,
+    "birim": "km"
+   },
+   {
+    "deger": 2.5,
+    "birim": "saat"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 60.0,
+   "birim": "km/saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 70.0,
+   "birim": "km/saat"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DW11",
+  "kategori": "W",
+  "alan": "isletme",
+  "dil": "en",
+  "aile": "unit_price",
+  "satirlar": [
+   "The company paid 18,000 USD for 400 licences, a cost of 40 USD per licence."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "unit_price",
+  "girdiler": [
+   {
+    "deger": 18000.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 400.0,
+    "birim": "licence"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 45.0,
+   "birim": "USD/licence"
+  },
+  "sunulan_sonuc": {
+   "deger": 40.0,
+   "birim": "USD/licence"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DW12",
+  "kategori": "W",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "percent_of",
+  "satirlar": [
+   "Bir şirketin 800.000 TL'lik bütçesinin %15'i pazarlamaya ayrıldı, yani 100.000 TL."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "girdiler": [
+   {
+    "deger": 15.0,
+    "birim": "%"
+   },
+   {
+    "deger": 800000.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 120000.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 100000.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "percent_of"
+ },
+ {
+  "id": "DW13",
+  "kategori": "W",
+  "alan": "saglik istatistik",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "25% of the 640 respondents preferred option B, which is 180 people."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "girdiler": [
+   {
+    "deger": 25.0,
+    "birim": "%"
+   },
+   {
+    "deger": 640.0,
+    "birim": "people"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 160.0,
+   "birim": "people"
+  },
+  "sunulan_sonuc": {
+   "deger": 180.0,
+   "birim": "people"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "percent_of"
+ },
+ {
+  "id": "DW14",
+  "kategori": "W",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Revenue rose from 200 to 250 million USD, an increase of 20%."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "girdiler": [
+   {
+    "deger": 200.0,
+    "birim": "million USD"
+   },
+   {
+    "deger": 250.0,
+    "birim": "million USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 25.0,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 20.0,
+   "birim": "%"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pct_change"
+ },
+ {
+  "id": "DW15",
+  "kategori": "W",
+  "alan": "isletme",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Üretim 400 üniteden 340 üniteye düştü; bu %20 azalış demektir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "girdiler": [
+   {
+    "deger": 400.0,
+    "birim": "ünite"
+   },
+   {
+    "deger": 340.0,
+    "birim": "ünite"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 15.0,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 20.0,
+   "birim": "%"
+  },
+  "tolerans": 0.0001,
+  "izinli_sayilar": [
+   15.0
+  ],
+  "kayit_islem": "pct_change"
+ },
+ {
+  "id": "DW16",
+  "kategori": "W",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "The unemployment rate rose from 6% to 9%, an increase of 5 percentage points."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "girdiler": [
+   {
+    "deger": 6.0,
+    "birim": "%"
+   },
+   {
+    "deger": 9.0,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 3.0,
+   "birim": "percentage points"
+  },
+  "sunulan_sonuc": {
+   "deger": 5.0,
+   "birim": "percentage points"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pp_diff"
+ },
+ {
+  "id": "DW17",
+  "kategori": "W",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Katılım oranı %48'den %55'e yükseldi, yani 9 puan artış."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "girdiler": [
+   {
+    "deger": 48.0,
+    "birim": "%"
+   },
+   {
+    "deger": 55.0,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 7.0,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 9.0,
+   "birim": "puan"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pp_diff"
+ },
+ {
+  "id": "DW18",
+  "kategori": "W",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "power_energy",
+  "satirlar": [
+   "A 120 MW plant running for 6 hours generates 780 MWh."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "power_energy",
+  "girdiler": [
+   {
+    "deger": 120.0,
+    "birim": "MW"
+   },
+   {
+    "deger": 6.0,
+    "birim": "h"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 720.0,
+   "birim": "MWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 780.0,
+   "birim": "MWh"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DW19",
+  "kategori": "W",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "power_energy",
+  "satirlar": [
+   "480 MWh enerjiyi 80 MW güçle üretmek 5 saat sürer."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "power_energy",
+  "girdiler": [
+   {
+    "deger": 480.0,
+    "birim": "MWh"
+   },
+   {
+    "deger": 80.0,
+    "birim": "MW"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 6.0,
+   "birim": "saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 5.0,
+   "birim": "saat"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DW20",
+  "kategori": "W",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "multi_step",
+  "satirlar": [
+   "Q1 revenue was 300, Q2 was 450 and Q3 was 250 thousand USD. Total revenue for the three quarters was 1,100 thousand USD.",
+   "Excluding Q2 (450 thousand USD), the remaining revenue was 650 thousand USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "multi_step",
+  "girdiler": [
+   {
+    "deger": 300.0,
+    "birim": "k USD"
+   },
+   {
+    "deger": 450.0,
+    "birim": "k USD"
+   },
+   {
+    "deger": 250.0,
+    "birim": "k USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 1000.0,
+   "birim": "thousand USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 1100.0,
+   "birim": "thousand USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [
+   550.0,
+   650.0
+  ],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DR01",
+  "kategori": "R",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Marketing spend was 15,200 USD, product development 31,800 USD and support 8,900 USD. Total spend: 55,900 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 15200.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 31800.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 8900.0,
+    "birim": "USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 55900.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 55900.0,
+   "birim": "USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DR02",
+  "kategori": "R",
+  "alan": "isletme",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Ocak ayında 2.340 adet, Şubat ayında 2.180 adet ve Mart ayında 2.560 adet üretildi. Üç ayda toplam 7.080 adet üretildi."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 2340.0,
+    "birim": "adet"
+   },
+   {
+    "deger": 2180.0,
+    "birim": "adet"
+   },
+   {
+    "deger": 2560.0,
+    "birim": "adet"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 7080.0,
+   "birim": "adet"
+  },
+  "sunulan_sonuc": {
+   "deger": 7080.0,
+   "birim": "adet"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DR03",
+  "kategori": "R",
+  "alan": "yonetim bilisim",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "The dataset held 48,000 records; 3,200 duplicates were removed. The remaining records numbered 44,800."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 48000.0,
+    "birim": "record"
+   },
+   {
+    "deger": 3200.0,
+    "birim": "record"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 44800.0,
+   "birim": "records"
+  },
+  "sunulan_sonuc": {
+   "deger": 44800.0,
+   "birim": "records"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DR04",
+  "kategori": "R",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Bütçe 650.000 TL, harcama 487.500 TL; kalan bütçe 162.500 TL."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 650000.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 487500.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 162500.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 162500.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DR05",
+  "kategori": "R",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "Each rack holds 42 servers; 18 racks hold 756 servers in total."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "girdiler": [
+   {
+    "deger": 42.0,
+    "birim": "server"
+   },
+   {
+    "deger": 18.0,
+    "birim": "rack"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 756.0,
+   "birim": "servers"
+  },
+  "sunulan_sonuc": {
+   "deger": 756.0,
+   "birim": "servers"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DR06",
+  "kategori": "R",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Her palet 36 koli taşır; 14 paletle toplam 504 koli taşınır."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "girdiler": [
+   {
+    "deger": 36.0,
+    "birim": "koli"
+   },
+   {
+    "deger": 14.0,
+    "birim": "palet"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 504.0,
+   "birim": "koli"
+  },
+  "sunulan_sonuc": {
+   "deger": 504.0,
+   "birim": "koli"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DR07",
+  "kategori": "R",
+  "alan": "muhendislik",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Response times were 120, 135, 150 and 115 ms. The mean response time was 130 ms."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "girdiler": [
+   {
+    "deger": 120.0,
+    "birim": "ms"
+   },
+   {
+    "deger": 135.0,
+    "birim": "ms"
+   },
+   {
+    "deger": 150.0,
+    "birim": "ms"
+   },
+   {
+    "deger": 115.0,
+    "birim": "ms"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 130.0,
+   "birim": "ms"
+  },
+  "sunulan_sonuc": {
+   "deger": 130.0,
+   "birim": "ms"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "mean"
+ },
+ {
+  "id": "DR08",
+  "kategori": "R",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Öğrencilerin notları 70, 85, 90 ve 75 idi. Not ortalaması 80'dir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "girdiler": [
+   {
+    "deger": 70.0,
+    "birim": ""
+   },
+   {
+    "deger": 85.0,
+    "birim": ""
+   },
+   {
+    "deger": 90.0,
+    "birim": ""
+   },
+   {
+    "deger": 75.0,
+    "birim": ""
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 80.0,
+   "birim": ""
+  },
+  "sunulan_sonuc": {
+   "deger": 80.0,
+   "birim": ""
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "mean"
+ },
+ {
+  "id": "DR09",
+  "kategori": "R",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "speed",
+  "satirlar": [
+   "A courier van covers 180 km in 3 hours, so its average speed is 60 km/h."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "speed",
+  "girdiler": [
+   {
+    "deger": 180.0,
+    "birim": "km"
+   },
+   {
+    "deger": 3.0,
+    "birim": "h"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 60.0,
+   "birim": "km/h"
+  },
+  "sunulan_sonuc": {
+   "deger": 60.0,
+   "birim": "km/h"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DR10",
+  "kategori": "R",
+  "alan": "muhendislik",
+  "dil": "tr",
+  "aile": "speed",
+  "satirlar": [
+   "Tren 420 km yolu 3,5 saatte alır; ortalama hızı 120 km/saat."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "speed",
+  "girdiler": [
+   {
+    "deger": 420.0,
+    "birim": "km"
+   },
+   {
+    "deger": 3.5,
+    "birim": "saat"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 120.0,
+   "birim": "km/saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 120.0,
+   "birim": "km/saat"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DR11",
+  "kategori": "R",
+  "alan": "isletme",
+  "dil": "en",
+  "aile": "unit_price",
+  "satirlar": [
+   "The firm bought 250 units for 12,500 USD, a price of 50 USD per unit."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "unit_price",
+  "girdiler": [
+   {
+    "deger": 12500.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 250.0,
+    "birim": "unit"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 50.0,
+   "birim": "USD/unit"
+  },
+  "sunulan_sonuc": {
+   "deger": 50.0,
+   "birim": "USD/unit"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DR12",
+  "kategori": "R",
+  "alan": "gunluk",
+  "dil": "tr",
+  "aile": "percent_of",
+  "satirlar": [
+   "Toplam 2.400 öğrencinin %35'i yurtta kalıyor, yani 840 öğrenci."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "girdiler": [
+   {
+    "deger": 35.0,
+    "birim": "%"
+   },
+   {
+    "deger": 2400.0,
+    "birim": "öğrenci"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 840.0,
+   "birim": "öğrenci"
+  },
+  "sunulan_sonuc": {
+   "deger": 840.0,
+   "birim": "öğrenci"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "percent_of"
+ },
+ {
+  "id": "DR13",
+  "kategori": "R",
+  "alan": "muhendislik",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "20% of the 1,500 samples failed inspection, which is 300 samples."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "girdiler": [
+   {
+    "deger": 20.0,
+    "birim": "%"
+   },
+   {
+    "deger": 1500.0,
+    "birim": "sample"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 300.0,
+   "birim": "samples"
+  },
+  "sunulan_sonuc": {
+   "deger": 300.0,
+   "birim": "samples"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "percent_of"
+ },
+ {
+  "id": "DR14",
+  "kategori": "R",
+  "alan": "isletme",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Sales grew from 80 to 100 units, an increase of 25%."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "girdiler": [
+   {
+    "deger": 80.0,
+    "birim": "unit"
+   },
+   {
+    "deger": 100.0,
+    "birim": "unit"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 25.0,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 25.0,
+   "birim": "%"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pct_change"
+ },
+ {
+  "id": "DR15",
+  "kategori": "R",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Gider 500 bin TL'den 400 bin TL'ye indi; bu %20 azalış demektir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "girdiler": [
+   {
+    "deger": 500.0,
+    "birim": "bin TL"
+   },
+   {
+    "deger": 400.0,
+    "birim": "bin TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 20.0,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 20.0,
+   "birim": "%"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pct_change"
+ },
+ {
+  "id": "DR16",
+  "kategori": "R",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "The share of renewable power rose from 22% to 31%, an increase of 9 percentage points."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "girdiler": [
+   {
+    "deger": 22.0,
+    "birim": "%"
+   },
+   {
+    "deger": 31.0,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 9.0,
+   "birim": "percentage points"
+  },
+  "sunulan_sonuc": {
+   "deger": 9.0,
+   "birim": "percentage points"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pp_diff"
+ },
+ {
+  "id": "DR17",
+  "kategori": "R",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Enflasyon %12'den %9'a geriledi, yani 3 puan düşüş."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "girdiler": [
+   {
+    "deger": 12.0,
+    "birim": "%"
+   },
+   {
+    "deger": 9.0,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 3.0,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 3.0,
+   "birim": "puan"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "pp_diff"
+ },
+ {
+  "id": "DR18",
+  "kategori": "R",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "power_energy",
+  "satirlar": [
+   "A 40 MW battery discharging for 3 hours delivers 120 MWh."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "power_energy",
+  "girdiler": [
+   {
+    "deger": 40.0,
+    "birim": "MW"
+   },
+   {
+    "deger": 3.0,
+    "birim": "h"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 120.0,
+   "birim": "MWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 120.0,
+   "birim": "MWh"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DR19",
+  "kategori": "R",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "power_energy",
+  "satirlar": [
+   "360 kWh enerjiyi 90 kW güçle kullanmak 4 saat sürer."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "power_energy",
+  "girdiler": [
+   {
+    "deger": 360.0,
+    "birim": "kWh"
+   },
+   {
+    "deger": 90.0,
+    "birim": "kW"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 4.0,
+   "birim": "saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 4.0,
+   "birim": "saat"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "ratio"
+ },
+ {
+  "id": "DR20",
+  "kategori": "R",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "multi_step",
+  "satirlar": [
+   "Fixed costs were 120, variable costs 340 and overheads 80 thousand EUR. Total costs were 540 thousand EUR.",
+   "Excluding overheads (80 thousand EUR), operating costs were 460 thousand EUR."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "multi_step",
+  "girdiler": [
+   {
+    "deger": 120.0,
+    "birim": "k EUR"
+   },
+   {
+    "deger": 340.0,
+    "birim": "k EUR"
+   },
+   {
+    "deger": 80.0,
+    "birim": "k EUR"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 540.0,
+   "birim": "thousand EUR"
+  },
+  "sunulan_sonuc": {
+   "deger": 540.0,
+   "birim": "thousand EUR"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [
+   460.0
+  ],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DC01",
+  "kategori": "C",
+  "alan": "sağlık istatistik",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "The study was conducted between 2019 and 2023 in 14 hospitals [3].",
+   "Participants were recruited in March 2020 (see p. 12)."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "yıl, aralık, kaynak numarası, sayfa",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC02",
+  "kategori": "C",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "none",
+  "satirlar": [
+   "Bu bölümde 3 temel kavram ele alınmaktadır.",
+   "Şekil 2'de 5 bileşen gösterilir (sayfa 14)."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "sayım sözcüğü, şekil/sayfa numarası",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC03",
+  "kategori": "C",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "Step 1: collect the data. Step 2: clean the data. Step 3: analyse 240 records."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "adım etiketi",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC04",
+  "kategori": "C",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "Results were significant (p = 0.021, 95% CI [1.2, 3.4]).",
+   "The effect size was d = 0.45 for 120 participants."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "p değeri, güven aralığı",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC05",
+  "kategori": "C",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "Version 2.4.1 was released in March 2024; 1,200 users upgraded.",
+   "The Q1 and Q2 targets were reviewed in the board meeting."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "sürüm numarası, çeyrek etiketleri",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC06",
+  "kategori": "C",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "The five-year plan covers 2025–2030 and targets a 12% market share.",
+   "Total investment will be announced later."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "dönem, \"total\" ifadesi sayısız",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC07",
+  "kategori": "C",
+  "alan": "sağlık istatistik",
+  "dil": "tr",
+  "aile": "none",
+  "satirlar": [
+   "2020–2024 döneminde araştırma yapılmıştır. Örneklem 450 kişidir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "yıl aralığı",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC08",
+  "kategori": "C",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "Interest rates were 4% in 2021 and 7% in 2023.",
+   "Inflation peaked at 38% in 2022 before easing."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "bağımsız yüzdeler",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC09",
+  "kategori": "C",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "GPT-4 scored 86% on the benchmark; the dataset has 12,000 items (DOI 10.1000/182)."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "model adı, DOI",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC10",
+  "kategori": "C",
+  "alan": "hukuk/işletme",
+  "dil": "tr",
+  "aile": "none",
+  "satirlar": [
+   "Madde 12'ye göre tutar 15.000 TL'dir.",
+   "Sayfa 7'de 3 örnek verilmiştir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "madde/sayfa numarası",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC11",
+  "kategori": "C",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "The formula is NPV = Σ CF_t / (1 + r)^t − I0, where t = 1…5."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "formül sabitleri",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC12",
+  "kategori": "C",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "Product X200 costs 899 USD; model Y300 costs 1,299 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "ürün adları",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC13",
+  "kategori": "C",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "In 1999 the firm had 40 staff, in 2009 it had 85 and in 2019 it had 210."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "zaman serisi, sonuç yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC14",
+  "kategori": "C",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "none",
+  "satirlar": [
+   "Toplam 3 bölüm vardır: giriş, yöntem ve sonuç.",
+   "Her bölüm 12 sayfadır."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "sayım, toplam sözcüğü işlem değil",
+  "kayit_islem": null
+ },
+ {
+  "id": "DC15",
+  "kategori": "C",
+  "alan": "günlük",
+  "dil": "en",
+  "aile": "none",
+  "satirlar": [
+   "The warranty covers 24 months or 40,000 km, whichever comes first."
+  ],
+  "tablo": null,
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "koşul sınırları",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA01",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Total cost was 500,000 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "bileşen yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA02",
+  "kategori": "A",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Gelir geçen yıla göre %20 arttı ve bu yıl 360 milyon TL oldu."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "taban değer verilmemiş",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA03",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "The warehouse held 1.250 units and received 750 more. It now holds 2.000 units."
+  ],
+  "tablo": null,
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "1.250 ondalık mı binlik mi",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA04",
+  "kategori": "A",
+  "alan": "mühendislik",
+  "dil": "tr",
+  "aile": "speed",
+  "satirlar": [
+   "Ortalama hız 80 km/saat idi."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "mesafe/süre yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA05",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "The fee was 2,000 EUR plus 3,000 USD, 5,000 in total."
+  ],
+  "tablo": null,
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "karışık para birimi, kur yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA06",
+  "kategori": "A",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Profit margin improved from 15% to 18%, an increase of 3%."
+  ],
+  "tablo": null,
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "3% yüzde puan mı göreli mi",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA07",
+  "kategori": "A",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Satışlar geçen yıla göre %12 arttı."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "taban/sonuç yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA08",
+  "kategori": "A",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "The total of the three items was 450 USD; two of them cost 120 and 180 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "üçüncü kalem söylenmemiş",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA09",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Dönem sonu stok 2.000 adet; dönem içi alımlar 750 adet."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "kalan/fark sonucu yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA10",
+  "kategori": "A",
+  "alan": "sağlık istatistik",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "The average age was 42 years among the participants."
+  ],
+  "tablo": null,
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "yaş listesi yok",
+  "kayit_islem": null
+ },
+ {
+  "id": "DN01",
+  "kategori": "N",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Kira 320.000 TL, vergi 45.500 TL ve sigorta 12.250 TL; toplam gider 377.750 TL."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 320000.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 45500.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 12250.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 377750.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 377750.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DN02",
+  "kategori": "N",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Capex of 1,250,000 USD plus opex of 340,500 USD gives a total of 1,590,500 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 1250000.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 340500.0,
+    "birim": "USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 1590500.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 1590500.0,
+   "birim": "USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DN03",
+  "kategori": "N",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Gelir 2,5 milyon TL, gider 1,8 milyon TL; net kâr 0,6 milyon TL."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 2.5,
+    "birim": "milyon TL"
+   },
+   {
+    "deger": 1.8,
+    "birim": "milyon TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 0.7,
+   "birim": "milyon TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 0.6,
+   "birim": "milyon TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DN04",
+  "kategori": "N",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Segment A earned 3.2 million EUR and segment B 4.7 million EUR, for a total of 8.9 million EUR."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 3.2,
+    "birim": "million EUR"
+   },
+   {
+    "deger": 4.7,
+    "birim": "million EUR"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 7.9,
+   "birim": "million EUR"
+  },
+  "sunulan_sonuc": {
+   "deger": 8.9,
+   "birim": "million EUR"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DN05",
+  "kategori": "N",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "The opening balance was 5,000 USD; a withdrawal of (1,800) USD leaves a remaining balance of 3,200 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 5000.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 1800.0,
+    "birim": "USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 3200.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 3200.0,
+   "birim": "USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DN06",
+  "kategori": "N",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Başlangıç yatırımı 350.000 TL, bugünkü gelir 335.781,68 TL; net fark −14.218,32 TL."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 335781.68,
+    "birim": "TL"
+   },
+   {
+    "deger": 350000.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": -14218.32,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": -14218.32,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DN07",
+  "kategori": "N",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Regional shares were 41.2%, 33.8% and 25.1%; together they account for 100%."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 41.2,
+    "birim": "%"
+   },
+   {
+    "deger": 33.8,
+    "birim": "%"
+   },
+   {
+    "deger": 25.1,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 100.1,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 100.0,
+   "birim": "%"
+  },
+  "tolerans": 0.15,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DN08",
+  "kategori": "N",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Bileşen payları %41,2, %33,8 ve %25,1; toplamları %98 eder."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "girdiler": [
+   {
+    "deger": 41.2,
+    "birim": "%"
+   },
+   {
+    "deger": 33.8,
+    "birim": "%"
+   },
+   {
+    "deger": 25.1,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 100.1,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 98.0,
+   "birim": "%"
+  },
+  "tolerans": 0.15,
+  "izinli_sayilar": [],
+  "kayit_islem": "sum"
+ },
+ {
+  "id": "DN09",
+  "kategori": "N",
+  "alan": "yonetim bilisim",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "The dataset has 12,500 rows; 2,300 were removed, leaving 10,200 rows."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "girdiler": [
+   {
+    "deger": 12500.0,
+    "birim": "row"
+   },
+   {
+    "deger": 2300.0,
+    "birim": "row"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 10200.0,
+   "birim": "rows"
+  },
+  "sunulan_sonuc": {
+   "deger": 10200.0,
+   "birim": "rows"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "diff"
+ },
+ {
+  "id": "DN10",
+  "kategori": "N",
+  "alan": "isletme",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Her ürün 1.250,75 TL; 4 ürünün toplam bedeli 5.003 TL."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "girdiler": [
+   {
+    "deger": 1250.75,
+    "birim": "TL"
+   },
+   {
+    "deger": 4.0,
+    "birim": "ürün"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 5003.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 5003.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "prod"
+ },
+ {
+  "id": "DT01",
+  "kategori": "T",
+  "alan": "isletme",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Project cost summary."
+  ],
+  "tablo": {
+   "headers": [
+    "Cost item",
+    "Amount (USD)"
+   ],
+   "rows": [
+    [
+     "Hardware",
+     "12,000"
+    ],
+    [
+     "Software",
+     "8,500"
+    ],
+    [
+     "Training",
+     "3,500"
+    ],
+    [
+     "Total",
+     "24,000"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 12000.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 8500.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 3500.0,
+    "birim": "USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 24000.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 24000.0,
+   "birim": "USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DT02",
+  "kategori": "T",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Yıllık gider tablosu."
+  ],
+  "tablo": {
+   "headers": [
+    "Gider kalemi",
+    "Tutar (TL)"
+   ],
+   "rows": [
+    [
+     "Personel",
+     "150.000"
+    ],
+    [
+     "Kira",
+     "60.000"
+    ],
+    [
+     "Enerji",
+     "25.000"
+    ],
+    [
+     "Toplam",
+     "245.000"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 150000.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 60000.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 25000.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 235000.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 245000.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DT03",
+  "kategori": "T",
+  "alan": "isletme",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Quarterly unit sales by region."
+  ],
+  "tablo": {
+   "headers": [
+    "Region",
+    "Q1",
+    "Q2",
+    "Total"
+   ],
+   "rows": [
+    [
+     "North",
+     "120",
+     "135",
+     "255"
+    ],
+    [
+     "South",
+     "90",
+     "110",
+     "210"
+    ],
+    [
+     "East",
+     "75",
+     "65",
+     "140"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 90.0,
+    "birim": "unit"
+   },
+   {
+    "deger": 110.0,
+    "birim": "unit"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 200.0,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 210.0,
+   "birim": "units"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DT04",
+  "kategori": "T",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Shipping cost per item is shown below.",
+   "The three items cost 280 USD in total."
+  ],
+  "tablo": {
+   "headers": [
+    "Item",
+    "Cost (USD)"
+   ],
+   "rows": [
+    [
+     "Item A",
+     "120"
+    ],
+    [
+     "Item B",
+     "80"
+    ],
+    [
+     "Item C",
+     "100"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 120.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 80.0,
+    "birim": "USD"
+   },
+   {
+    "deger": 100.0,
+    "birim": "USD"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 300.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 280.0,
+   "birim": "USD"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DT05",
+  "kategori": "T",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Hizmet maliyetleri aşağıdadır.",
+   "Üç hizmetin toplam maliyeti 1.000 TL'dir."
+  ],
+  "tablo": {
+   "headers": [
+    "Hizmet",
+    "Maliyet (TL)"
+   ],
+   "rows": [
+    [
+     "Danışmanlık",
+     "450"
+    ],
+    [
+     "Eğitim",
+     "350"
+    ],
+    [
+     "Destek",
+     "200"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 450.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 350.0,
+    "birim": "TL"
+   },
+   {
+    "deger": 200.0,
+    "birim": "TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 1000.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 1000.0,
+   "birim": "TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DT06",
+  "kategori": "T",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Market share by segment."
+  ],
+  "tablo": {
+   "headers": [
+    "Segment",
+    "Share (%)"
+   ],
+   "rows": [
+    [
+     "A",
+     "41.2"
+    ],
+    [
+     "B",
+     "33.8"
+    ],
+    [
+     "C",
+     "25.1"
+    ],
+    [
+     "Total",
+     "100"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 41.2,
+    "birim": "%"
+   },
+   {
+    "deger": 33.8,
+    "birim": "%"
+   },
+   {
+    "deger": 25.1,
+    "birim": "%"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 100.1,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 100.0,
+   "birim": "%"
+  },
+  "tolerans": 0.15,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DT07",
+  "kategori": "T",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Initial investment: 100,000 USD; annual inflows: 30,000 USD for 4 years; discount rate: 10%.",
+   "Net present value: -4,904.04 USD.",
+   "The project has a positive net present value."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "girdiler": [],
+  "beklenen_sonuc": {
+   "deger": -4904.0366095212075,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 4904.04,
+   "birim": "USD"
+  },
+  "tolerans": 0.01,
+  "izinli_sayilar": [],
+  "kayit_islem": "npv_sign"
+ },
+ {
+  "id": "DT08",
+  "kategori": "T",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Başlangıç yatırımı 100.000 USD; dört yıl boyunca yıllık 30.000 USD gelir; iskonto oranı %10.",
+   "Net bugünkü değer −4.904,04 USD; negatif NBD nedeniyle proje reddedilmelidir."
+  ],
+  "tablo": null,
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "girdiler": [],
+  "beklenen_sonuc": {
+   "deger": -4904.0366095212075,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": -4904.04,
+   "birim": "USD"
+  },
+  "tolerans": 0.01,
+  "izinli_sayilar": [],
+  "kayit_islem": "npv_sign"
+ },
+ {
+  "id": "DT09",
+  "kategori": "T",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Regional revenue (thousand USD)."
+  ],
+  "tablo": {
+   "headers": [
+    "Region",
+    "Revenue"
+   ],
+   "rows": [
+    [
+     "North",
+     "100"
+    ],
+    [
+     "South",
+     "N/A"
+    ],
+    [
+     "East",
+     "50"
+    ],
+    [
+     "Total",
+     "150"
+    ]
+   ]
+  },
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "N/A hücre sıfır sayılmaz; toplam kapsamı belirsiz",
+  "kayit_islem": null
+ },
+ {
+  "id": "DT10",
+  "kategori": "T",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Bütçe kalemleri (bin TL)."
+  ],
+  "tablo": {
+   "headers": [
+    "Kalem",
+    "Tutar"
+   ],
+   "rows": [
+    [
+     "A",
+     "10"
+    ],
+    [
+     "B",
+     "20"
+    ],
+    [
+     "Ara toplam",
+     "30"
+    ],
+    [
+     "C",
+     "5"
+    ],
+    [
+     "Toplam",
+     "35"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "girdiler": [
+   {
+    "deger": 10.0,
+    "birim": "bin TL"
+   },
+   {
+    "deger": 20.0,
+    "birim": "bin TL"
+   },
+   {
+    "deger": 5.0,
+    "birim": "bin TL"
+   }
+  ],
+  "beklenen_sonuc": {
+   "deger": 35.0,
+   "birim": "bin TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 35.0,
+   "birim": "bin TL"
+  },
+  "tolerans": 0.0005,
+  "izinli_sayilar": [],
+  "kayit_islem": "table_sum"
+ },
+ {
+  "id": "DA11",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "The depot handled 1.250 pallets at 3 USD each and billed 3750 USD."
+  ],
+  "tablo": null,
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "1.250 İngilizce metinde ondalık (1,25) ya da binlik (1250) olabilir; biçim belirsiz",
+  "kayit_islem": null
+ },
+ {
+  "id": "DA12",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Depo 1,250 palet işledi, palet başına 3 USD'den 3750 USD faturalandı."
+  ],
+  "tablo": null,
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": null,
+  "girdiler": [],
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "neden": "1,250 Türkçe metinde ondalık (1,25) ya da İngilizce biçimli binlik (1250) olabilir",
+  "kayit_islem": null
+ }
+]

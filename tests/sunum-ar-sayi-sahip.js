@@ -122,8 +122,8 @@ test('E1: istem bloğu — USER-DATA COMPUTATION: değerler destenin dilinde yaz
   assert.ok(tr.length < 2200, 'Groq kısa istem bütçesi: ' + tr.length);
 });
 test('E2: bağlantı — istem kullanıcı iletisine (bütün sağlayıcılar) girer, belge yolunda girmez; uygulayıcı üretimin son geçişlerinden önce çalışır; kapıya yalnız sayı/durum yazılır', () => {
-  assert.match(SRV, /B96\.finIstem\(niyet\.talimat \|\| "", lang\) \+ \(docText \? "" : B96\.npvIstem\(niyet\.talimat \|\| "", lang\)\) \+ up\.satir/);
-  const i = SRV.indexOf('B96.npvUygula(niyet.talimat'), j = SRV.indexOf('noteFit(x, lang)', i); assert.ok(i > 0 && j > i, 'sıra: dropEchoes → npvUygula → noteFit');
+  assert.match(SRV, /B96\.finIstem\(niyet\.talimat \|\| "", lang\) \+ \(docText \? "" : B96\.npvIstem\(B96\.npvMetin\(topic, niyet\.talimat\), lang\)\) \+ up\.satir/);
+  const i = SRV.indexOf('B96.npvUygula(B96.npvMetin(topic, niyet.talimat)'), j = SRV.indexOf('noteFit(x, lang)', i); assert.ok(i > 0 && j > i, 'sıra: dropEchoes → npvUygula → noteFit');
   assert.match(SRV, /kapi\.sayiSahip = \{ durum: npvIz\.durum, kontrol: npvIz\.kontrol, duzeltilen: npvIz\.duzeltilen, yorum: npvIz\.yorum, yorumDuzeltilen: npvIz\.yorumDuzeltilen, eslesmeyen: npvIz\.eslesmeyen \}/);
 });
 test('E3: aritmetik eşliği — sunucu npvHesap iki bağımsız yolla (kapalı biçim ve akHesap) uyuşmazsa değer basılmaz', () => {
@@ -154,7 +154,7 @@ test('G2: karşı örnekler — doğrulanmamış durumlar, kontrol 0, senaryosuz
   assert.equal(B96.npvTemizle(EN, T, { durum: 'dogrulandi', kontrol: 6 }), 1, 'yalnız doğru PV satırı; yanlış değer ve kaynaksız %12 uyarılı kalır ("1.095" tek ayraç+3 hane gerçek çarpana eşit olduğundan tanınır)'); assert.deepEqual(T[0].warn, [1, 2]);
 });
 test('G3: sunucu bağlantısı — kapıya uyariTemizlenen yazılır; yalnız kapi.sayiSahip içinde sayı olarak', () => {
-  assert.match(SRV, /const ut = B96\.npvTemizle\(niyet\.talimat \|\| "", slides, npvIz\); if \(ut > 0\) kapi\.sayiSahip\.uyariTemizlenen = ut;/);
+  assert.match(SRV, /const ut = B96\.npvTemizle\(B96\.npvMetin\(topic, niyet\.talimat\), slides, npvIz\); if \(ut > 0\) kapi\.sayiSahip\.uyariTemizlenen = ut;/);
 });
 
 summary();

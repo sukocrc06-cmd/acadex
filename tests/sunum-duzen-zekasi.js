@@ -29,7 +29,9 @@ const { makeRunner } = require('./_ts-extract.js');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
-const ink = read('js/acadex-ink.js');
+/* EASY CLOSURE (21.12.2026) B1: F13 "Soru ekle" düğmesinin (DONMUŞ model yolu + yerel yedek) fitAktar davranışını sınar. Sürümde `ACADIA_SURUM_KAPSAMI.model = false` iken o düğme
+   öğrenciye sunulmaz (kapalı davranış: tests/surum-kapsami-duzenleme.js); kod silinmedi, kapı açılınca aynen çalışır — bu dosya yalnız KENDİ yüklediği kaynak kopyasında kapıyı açar. */
+const ink = (() => { const k = 'var ACADIA_SURUM_KAPSAMI = { model: false };', t = read('js/acadex-ink.js'); if (t.indexOf(k) < 0) throw new Error('düzenek: ACADIA_SURUM_KAPSAMI sabiti bulunamadı'); return t.replace(k, 'var ACADIA_SURUM_KAPSAMI = { model: true };'); })();
 /* #38: düzenler ilk harfi deste dilinde büyütür (ilkBuyuk); dilimli düzeneğe gerçek tanım + Türkçe deste verilir */
 const ILK = "var deck = { lang: 'tr' };" + ink.match(/  var ilkBuyuk = function[^\n]+/)[0] + '\n';
 const { test, summary } = makeRunner();

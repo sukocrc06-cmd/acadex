@@ -268,6 +268,12 @@ const fabKur = (src) => {
   return new Function(...FAB_ARG, KS + KB + IB + K52 + B53 + QA + ELI + BVS + STUB + ATF + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') + ', get deck() { return deck; } };');
 };
 const FAB = fabKur(ink);
+/* INTEGRITY RECOVERY v3.1: #93 MEKANİZMA testleri (belgelenen sınır + mutasyon) v2 anlam-kayması katmanından ÖNCEKİ idKarar'ı sınar (katman izolasyonu: katman örtüşmesi mutantı öldürmeyi
+   engeller, 'belgelenen sınır' ise v2'nin KASITLI olarak kapattığı yanlış-özne durumudur). Birleşik davranış (doğru iddia düşürülmez, yanlış özne bayraklanır): tests/sunum-v31-anlam-kaymasi.js */
+const V2_SARMAL = "return typeof idKaymaUygula === 'function' ? idKaymaUygula(r, metin, sec) : r;";
+assert.equal(ink.split(V2_SARMAL).length, 2, 'v2 sarmalayıcısı tek yerde');
+const inkTemel = ink.replace(V2_SARMAL, 'return r;'), FABT = fabKur(inkTemel);
+
 const sahteFn = () => { const f = () => { f.n++; return Promise.reject(new Error('ağ yok')); }; f.n = 0; return f; };
 const kur = (d, fab) => (fab || FAB)(arr, txt, titleOf, DECOR, kunyeSahibi, d || { slides: [] }, sahteFn(), () => (d && d.lang) || 'tr', X, { AX_EN: { t: {} } }, ICERIK, () => []);
 const F0 = kur(), H = F0.kyHash;
@@ -337,11 +343,11 @@ const dRA4 = (l, p, dil) => uyar(deste([l, D4], [kay('https://www.ornek.gov.tr/a
 const modelDestek = (F, l) => { const r = iddiaOf(F, F.deck.slides[1].els[1], l), s = F.idParcaSec(r, F.kyKayit(F.deck));
   const det = F.idBekci(r.text, s, { karar: 'supported', kanit: s.parcalar.map((p) => ({ sid: p.sid, pid: p.pid, iliski: 'supports' })), neden: 'x' }); r.kontrol = F.idKayit(r, s, det, 'model', ''); return det; };
 test('K5-4c #93 kalan-2 (RA-04): sayısız iddiada modelin "destekliyor"u, parçanın iddiayı en çok kapsayan cümlesi onu olumsuzluyor / yalanlıyorsa bekçiden geçmez (unverified): QA uyarısı ve düzenleme işareti kalır; karşı örnek (aynı kutup / olumlu parça) desteklenir, uyarı kalkar', () => {
-  RA4.forEach(([l, p, dil]) => { const F = kur(dRA4(l, p, dil)); assert.equal(F.idKarar(l, F.idParcaSec(iddiaOf(F, F.deck.slides[1].els[1], l), F.kyKayit(F.deck))).kod, 'sayi_yok_iddia', 'yerel karar yok: ' + l);
+  RA4.forEach(([l, p, dil]) => { const F = kur(dRA4(l, p, dil), FABT); assert.equal(F.idKarar(l, F.idParcaSec(iddiaOf(F, F.deck.slides[1].els[1], l), F.kyKayit(F.deck))).kod, 'sayi_yok_iddia', 'yerel karar yok: ' + l);
     assert.equal(qaSay(F), 1, 'önce uyarı: ' + l); const det = modelDestek(F, l); assert.equal(det.durum, 'unverified', l); assert.equal(det.kod, 'bekci', l);
     assert.equal(qaSay(F), 1, 'uyarı kalır: ' + l); assert.equal(isaret(F.elInner(F.deck.slides[1].els[1], true), l), 'warn', 'işaret kalır: ' + l); });
-  RA4_B.forEach(([l, p, dil]) => { const det = modelDestek(kur(dRA4(l, p, dil)), l); assert.deepEqual([det.durum, det.kod], ['unverified', 'bekci'], l); });
-  RA4_K.forEach(([l, p, dil]) => { const F = kur(dRA4(l, p, dil)); const det = modelDestek(F, l); assert.equal(det.durum, 'supported', 'karşı örnek: ' + l);
+  RA4_B.forEach(([l, p, dil]) => { const det = modelDestek(kur(dRA4(l, p, dil), FABT), l); assert.deepEqual([det.durum, det.kod], ['unverified', 'bekci'], l); });
+  RA4_K.forEach(([l, p, dil]) => { const F = kur(dRA4(l, p, dil), FABT); const det = modelDestek(F, l); assert.equal(det.durum, 'supported', 'karşı örnek: ' + l);
     assert.equal(qaSay(F), 0, 'uyarı kalkar: ' + l); assert.equal(isaret(F.elInner(F.deck.slides[1].els[1], true), l), 'yok', 'işaretsiz: ' + l); });
 });
 test('K5-4c-M mutasyon: bekçinin sayısız kutup koşulu (kutupOk) kaldırılırsa modelin hatalı desteği kabul edilir ve (tek cümlelik parçada) uyarı ile işaret düşer (R1 sonda RA/p16)', () => {

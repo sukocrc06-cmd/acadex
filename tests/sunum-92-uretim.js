@@ -144,7 +144,7 @@ test('E1 yazım sözleşmesi: öğretim biçimleri, akademik dil ve yazım denet
 });
 test('E2 kaynak türü: hesaplama aracı ve sınav hazırlık sayfası geri düşer (engel değil); istemci = sunucu; DOI\'li makale, kurumsal alan ve yalnız "calculate" geçen başlık etkilenmez', () => {
   const kn = new Function(['hostOf', 'TRUSTED', 'doiOf'].map((n) => sliceDeclaration(TSJ, n)).join('\n') + '\n' + dj('const KN_KULLANICI = ', '// yayın yılı:') + '\nreturn { knSinif, knSirala };')();
-  const kk = new Function(satir(ink, '  var KK_GUVEN = ') + '\n' + cut(ink, '  var KK_KULLANICI = ', '  /* ajans imzası') + '\nreturn kkNitelik;')();
+  const kk = new Function(satir(ink, '  var KK_GUVEN = ') + '\n' + satir(ink, '  var KK_RESMI = ') + '\n' + satir(ink, '  var KK_AKADEMIK = ') + '\n' + cut(ink, '  var KK_KULLANICI = ', '  /* ajans imzası') + '\nreturn kkNitelik;')();
   const ist = (u, t) => { const U = new URL(u); return kk(U.hostname.replace(/^www\./, ''), U.pathname, t); };
   [['https://www.mdcalc.com/calc/1234/ppv-calculator', 'PPV Calculator', 'arac'], ['https://example-health.com/tools/screening', 'Sensitivity and Specificity Calculator', 'arac'], ['https://www.mcat-prep.com/biostatistics/ppv', 'PPV and NPV explained', 'sinav'],
     ['https://learn.example.org/usmle/step1/screening', 'Screening tests', 'sinav'], ['https://ornek.com.tr/saglik/test', 'Tanı testi hesaplayıcı', 'arac'], ['https://ornek.com.tr/tus', 'TUS sınavına hazırlık notları', 'sinav'],
@@ -155,7 +155,7 @@ test('E2 kaynak türü: hesaplama aracı ve sınav hazırlık sayfası geri dü�
   assert.equal(kn.knSirala('https://www.mdcalc.com/calc/1234/ppv-calculator', 'PPV Calculator', ''), 'arac');
   const m = (re) => { const x = SRV.match(re); assert.ok(x, String(re)); return x[1]; }, ic = (re) => { const x = ink.match(re); assert.ok(x, String(re)); return x[1]; };
   assert.equal(ic(/var KK_ARAC = (\/[^\n]+?\/), KK_SINAV/), m(/const KN_ARAC = (\/[^\n]+?\/), KN_SINAV/)); assert.equal(ic(/KK_SINAV = (\/[^\n]+?\/);/), m(/KN_SINAV = (\/[^\n]+?\/);/));
-  assert.match(ink, /KK_ZAYIF = \{[^}]*arac: 1, sinav: 1 \}/); assert.match(ink, /SOURCE_WEAK_TYPE: \['info'/, 'yalnız bilgi: tür tek başına bilgiyi yanlış yapmaz');
+  assert.match(ink, /KK_ZAYIF = \{[^}]*\barac: 1\b[^}]*\bsinav: 1\b[^}]*\}/, 'arac ve sinav zayıf sınıf (listeye başka sınıf eklenebilir)'); assert.match(ink, /SOURCE_WEAK_TYPE: \['info'/, 'yalnız bilgi: tür tek başına bilgiyi yanlış yapmaz');
 });
 test('E3 görsel: destenin ortak konu sözcüğü tek başına eşleşme değildir (canlı Rönesans 3: kaşık koleksiyonu); ayırt edici kök uyuyorsa ya da sorgu yalnız konudan ibaretse eski kural', () => {
   const G = new Function(GDEP.map((n) => sliceDeclaration(TSJ, n)).join('\n') + '\nreturn { gorselAyirt, gorselKok, gorselOzne };')();
@@ -186,7 +186,7 @@ test('E5 sürüm: istemci = sunucu = önbellek sürümü, ≥ 92; kaynak kalite 
   assert.ok(vi >= 92, 'sürüm ≥ 92'); assert.equal(vi, vs, 'istemci = sunucu');
   const h = read('dashboard.html'), mj = h.match(/acadex-ink\.js\?v=(\d{8})(\d{2})"/), mc = h.match(/acadex-ink\.css\?v=(\d{8})(\d{2})"/);
   assert.ok(mj && mc, 'betik ve stil adresi sürümlü'); assert.equal(+mj[2], vi, 'betik önbellek eki = sürüm'); assert.equal(+mc[2], vi, 'stil önbellek eki = sürüm'); assert.equal(mj[1], mc[1], 'betik ve stil aynı tarih damgası');
-  assert.match(ink, /var KK_SURUM = 6;/);      /* MASTER V3 FIX-07: kaynak türü genişledi (geri/yz/parazit/topluluk), eski kayıt yeniden hesaplanır */
+  assert.match(ink, /var KK_SURUM = 8;/);      /* KAYNAK GÜVENİLİRLİĞİ v3.0: 6 → 8 */      /* MASTER V3 FIX-07: kaynak türü genişledi (geri/yz/parazit/topluluk), eski kayıt yeniden hesaplanır */
 });
 
 /* ---------- C: gerçek Chrome + üretim hattı ---------- */

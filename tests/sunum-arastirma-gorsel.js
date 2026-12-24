@@ -184,7 +184,7 @@ test('KAYNAKSIZ DOLDURMA KAPALI, KAPSAM İSKELETİ, ANLAM DENETİMİ (14.11.2026
   assert.match(sr, /!numTokens\(b\)\.length \|\| verified\(b, idxF\)/, 'fill: kaynakta geçmeyen sayılı madde atılmıyor');
   assert.match(sr, /apa: apa\(s, lang, accessed\), ctx: s\.snippet\.slice\(0, 1200\)/, 'kaynak paragrafı istemciye dönmüyor');
   assert.match(ink, /if \(kaynakli\(\)\) return fn\('sunum-research', \{ action: 'fill'/, 'araştırmalı destede şerit kaynaksız yazılıyor');
-  assert.equal((ink.match(/action: 'enrich', language: curLang\(\), topic: topic, slideTitle: ns\.t/g) || []).length, 1,
+  assert.equal((ink.match(/action: 'enrich', kaynak: 'uretim-doldur', language: curLang\(\), topic: topic, slideTitle: ns\.t/g) || []).length, 1,
     'kaynaksız zenginleştirme tek yerde (doldur) kalmalı');
   assert.match(ink, /if \(kalan && kaynakli\(\)\) for \(var i = strips\.length - 1; i >= 0; i--\) if \(bosSerit\(strips\[i\]\)\) strips\.splice\(i, 1\)/,
     'kaynaklardan yazılamayan şerit yer tutucuyla basılıyor');
@@ -369,7 +369,7 @@ test('DÜZEN ÇEŞİTLERİ: aynı tür art arda farklı görünümle basılır (
    21,5 milyar $) beş asetatta tekrarladı, kurum adlarının listesini "alıntı"
    diye bastı, kaynakçaya adresteki yıl aralığından "(2015)" yazdı. Kalite
    puanı yine de 92 çıktı — yani bunu ölçen bir şey yoktu. */
-const SR = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'sameStory', 'keysOf', 'ECHO_YENI_KOK', 'REPEAT_AYRINTI', 'ZEMIN_PAY', 'zeminKur', 'zeminVar', 'dropRepeats', 'isSentence', 'seriesOf', 'timeOk', 'trDec', 'AY', 'findYear']);
+const SR = require('./_ts-extract.js').loadFromSource('supabase/functions/sunum-research/index.ts', ['SAYI_RE', 'SAYI_AD', 'baslikSayi', 'vaatKorunur', 'numTokens', 'pctOf', 'sigNums', 'yakinKopya', 'sameStory', 'keysOf', 'ECHO_YENI_KOK', 'REPEAT_AYRINTI', 'ZEMIN_PAY', 'zeminKur', 'zeminVar', 'dropRepeats', 'isSentence', 'seriesOf', 'timeOk', 'trDec', 'AY', 'findYear']);
 
 test('KAYNAK: aynı ajans haberinin kopyası ikinci kaynak sayılmaz', () => {
   const aa = 'Türkiye 10 yılda güneş ve rüzgardan 442,2 teravatsaat elektrik üretti. 21,5 milyar dolar ithalat önlendi, 354 milyon ton emisyon engellendi.';

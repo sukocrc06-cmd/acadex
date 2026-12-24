@@ -1,0 +1,129 @@
+{
+ "ST-01": {
+  "basla": [
+   "DROP[tablo]",
+   "VIS[tablo istendi]"
+  ],
+  "adim": {}
+ },
+ "ST-02": {
+  "basla": [],
+  "adim": {}
+ },
+ "ST-03": {
+  "basla": [
+   "VIS[tablo istendi]"
+  ],
+  "adim": {}
+ },
+ "ST-04": {
+  "basla": [],
+  "adim": {}
+ },
+ "ST-05": {
+  "basla": [
+   "DIM[karşılaştırma istend]"
+  ],
+  "adim": {}
+ },
+ "ST-06": {
+  "basla": [
+   "DROP[tablo]",
+   "VIS[tablo istendi]"
+  ],
+  "adim": {}
+ },
+ "ST-07": {
+  "basla": [
+   "DROP[tablo]",
+   "VIS[tablo istendi]"
+  ],
+  "adim": {
+   "not": [
+    "DROP[tablo]",
+    "VIS[tablo istendi]"
+   ]
+  }
+ },
+ "ST-08": {
+  "basla": [
+   "DROP[tablo]",
+   "VIS[tablo istendi]"
+  ],
+  "adim": {
+   "ekle": []
+  }
+ },
+ "ST-09": {
+  "basla": [],
+  "adim": {
+   "sil": [
+    "DROP[tablo]",
+    "VIS[tablo istendi]"
+   ]
+  }
+ },
+ "ST-10": {
+  "basla": [
+   "DROP[tablo]",
+   "VIS[tablo istendi]"
+  ],
+  "adim": {
+   "ekle": [],
+   "geri al": [
+    "DROP[tablo]",
+    "VIS[tablo istendi]"
+   ]
+  }
+ },
+ "ST-11": {
+  "basla": [
+   "DIM[karşılaştırma istend]",
+   "DROP[tablo]",
+   "VIS[tablo istendi]"
+  ],
+  "adim": {}
+ },
+ "ST-12": {
+  "basla": [
+   "DROP[grafik]",
+   "VIS[grafik istendi]"
+  ],
+  "adim": {}
+ },
+ "ST-13": {
+  "basla": [
+   "DIM[karşılaştırma istend]",
+   "DROP[tablo, grafik]",
+   "VIS[grafik ve tablo istendi]"
+  ],
+  "adim": {
+   "ekle": [
+    "DROP[grafik]",
+    "VIS[grafik istendi]"
+   ],
+   "sil": [
+    "DIM[karşılaştırma istend]",
+    "DROP[tablo, grafik]",
+    "VIS[grafik ve tablo istendi]"
+   ],
+   "ekle2": [
+    "DROP[grafik]",
+    "VIS[grafik istendi]"
+   ],
+   "geri al": [
+    "DIM[karşılaştırma istend]",
+    "DROP[tablo, grafik]",
+    "VIS[grafik ve tablo istendi]"
+   ],
+   "yinele": [
+    "DROP[grafik]",
+    "VIS[grafik istendi]"
+   ],
+   "kaydet-ac": [
+    "DROP[grafik]",
+    "VIS[grafik istendi]"
+   ]
+  }
+ }
+}

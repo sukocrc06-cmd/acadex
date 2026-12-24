@@ -80,7 +80,7 @@ test('A2 sunucu listeleriyle birebir: KK_GUVEN = TRUSTED, KK_ENGEL = BLOCK (sunu
 test('A3 sürüm/imza: kayıtlı kalite tazeyse aynen okunur; adres/tarih/tür değişince yeniden hesaplanır; kaynakKur kalitesi #49 biçiminde kalır', () => {
   const k = kay('https://www.tuik.gov.tr/x', ['a b c']); C.kkKaydet([k]);
   assert.deepEqual(Object.keys(k.kalite).sort(), ['doi', 'durum', 'guvenilir', 'imza', 'kunye', 'sendika', 'surum', 'tarih', 'tur', 'yil', 'yontem']);
-  assert.equal(k.kalite.surum, 6);      /* #81: ISSN yıl kuralı sürümü 3 yaptı; #90: kaynak niteliği türü (kkNitelik) ve .edu blogu 4 yaptı; #92: hesaplama aracı / sınav hazırlık türü 5 yaptı; MASTER V3 FIX-07: geri çekilmiş / yapay zekâ ansiklopedisi / tuzak sayfa / topluluk vikisi 6 yaptı */
+  assert.equal(k.kalite.surum, 8);      /* KAYNAK GÜVENİLİRLİĞİ v3.0: 6 → 8 */      /* #81: ISSN yıl kuralı sürümü 3 yaptı; #90: kaynak niteliği türü (kkNitelik) ve .edu blogu 4 yaptı; #92: hesaplama aracı / sınav hazırlık türü 5 yaptı; MASTER V3 FIX-07: geri çekilmiş / yapay zekâ ansiklopedisi / tuzak sayfa / topluluk vikisi 6 yaptı */
   assert.equal(C.kkKalite(k), k.kalite, 'taze: aynı nesne');
   const k2 = Object.assign({}, k, { url: 'https://www.ornek-site.com/a' }); assert.equal(C.kkKalite(k2).durum, 'unknown', 'adres değişti: bayat → yeniden');
   const k3 = Object.assign({}, k, { kalite: Object.assign({}, k.kalite, { surum: 0, durum: 'blocked' }) }); assert.equal(C.kkKalite(k3).durum, 'official', 'eski sürüm yeniden hesaplanır');
@@ -91,9 +91,9 @@ test('A3 sürüm/imza: kayıtlı kalite tazeyse aynen okunur; adres/tarih/tür d
 const mutC = (a, b) => { assert.equal(K52.split(a).length, 2, 'mutant yeri: ' + a.slice(0, 50)); return new Function('arr', 'txt', 'titleOf', 'DECOR', 'kunyeSahibi', 'deck', 'fn', 'dirty', 'gqDil', 'X', 'window', 'ICERIK', KS + KB + IB + K52.replace(a, b) + UI + ';return {' + ADLAR.map((x) => x + ':' + x).join(',') + '};')(arr, txt, () => '', {}, () => null, { slides: [] }, () => Promise.reject(new Error('ağ yok')), () => {}, () => 'tr', X, {}, ICERIK); };
 const A5 = (Cx) => { const q = (u, ps, o) => Cx.kaliteKur(kay(u, ps || [], o));
   const D = [['https://cs.stanford.edu/p', 'academic_site', 'akademik_kurum'], ['https://www.nature.com/', 'academic_site', 'akademik_kurum'], ['https://dergipark.org.tr/tr/pub/abc', 'academic_site', 'akademik_kurum'],
-    ['https://www.nature.com/articles/s41586-024-07000-1', 'academic', 'akademik'], ['https://www.sciencedirect.com/science/article/pii/S0048969724000011', 'academic', 'akademik'], ['https://arxiv.org/abs/2401.00001', 'academic', 'akademik'],
+    ['https://www.nature.com/articles/s41586-024-07000-1', 'academic', 'akademik'], ['https://www.sciencedirect.com/science/article/pii/S0048969724000011', 'academic', 'akademik'], ['https://arxiv.org/abs/2401.00001', 'unknown', 'onbaski']      /* v3.0 (yönetim §10): ön baskı hakemli/akademik sayılmaz; ESKİ beklenti 'academic'/'akademik' */,
     ['https://doi.org/10.1016/j.scitotenv.2024.170001', 'academic', 'akademik'], ['https://dergipark.org.tr/tr/pub/abc/issue/123/456', 'academic', 'akademik']];
-  D.forEach(([u, d, t]) => { const k = q(u); assert.equal(k.durum, d, u); assert.equal(k.tur, t, u); assert.equal(k.guvenilir, true, u + ': alan adı listesi güveni değişmedi'); });
+  D.forEach(([u, d, t]) => { const k = q(u); assert.equal(k.durum, d, u); assert.equal(k.tur, t, u); assert.equal(k.guvenilir, t === 'onbaski' ? null : true, u + ': alan adı listesi güveni değişmedi (ön baskı: v3.0 politikası, güvenilir işareti verilmez)'); });
   const dp = q('https://www.ornek-yayinevi.com/x', ['Atıf: Yılmaz, A. (2023). Dergi 4(2). https://doi.org/10.5555/abc.2023.12.']);
   assert.equal(dp.doi, '10.5555/abc.2023.12', 'DOI parçadan birebir'); assert.equal(dp.durum, 'academic'); assert.equal(dp.guvenilir, null, 'DOI güven listesi değildir');
   assert.equal(q('https://www.ornek-site.com/a', ['Bu sayfa 10 yıl önce açıldı; 10.000 ziyaret.']).doi, null, 'DOI uydurulmaz');
