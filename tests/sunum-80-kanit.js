@@ -111,7 +111,7 @@ test('K5 kanıt boyutu: olgu olmayan ve kullanıcı verisi paydaya girmez; deste
   o = F.boyutlar(d, null, null);
   assert.equal(o.kanit.olguDegil, 1); assert.equal(o.kanit.kullanici, 1); assert.equal(o.kanit.toplam, 2); assert.equal(o.kanit.destek, 1); assert.equal(o.kanit.bakilmadi, 1);
   assert.equal(o.kanit.durum, 'eksik', 'kullanıcı verisi ve etiket çıkınca kalan dış iddia bakılmamış: tamam değil');
-  const p = F.boyutParca(o); assert.ok(/1\/2 iddia kaynakla doğrulandı/.test(p[0]) && /1 kullanıcı verisi \(dış kaynakla doğrulanmaz\)/.test(p[0]), p[0]); assert.ok(p.some((x) => /otomatik değil/.test(x)));
+  const p = F.boyutParca(o); assert.ok(/1\/2 iddia kaynak metniyle uyumlu/.test(p[0]) && /1 kullanıcı verisi \(dış kaynakla doğrulanmaz\)/.test(p[0]), p[0]); assert.ok(p.some((x) => /otomatik değil/.test(x)));
   /* EN sözlükte iki yeni bileşen */
   const YS = cut(INK, '  var yayinSozluk = function', '\n  };');
   ['kanıt kontrolü otomatik değil (QA penceresinde "Kanıtları kontrol et")', '{#} kullanıcı verisi (dış kaynakla doğrulanmaz)'].forEach((t) => assert.ok(YS.includes(JSON.stringify(t).slice(1, -1)) || YS.includes(t), 'EN: ' + t));
@@ -119,7 +119,7 @@ test('K5 kanıt boyutu: olgu olmayan ve kullanıcı verisi paydaya girmez; deste
 
 /* ------------------------------ L: kaynak bütçesi ve DOI (sunucu) ------------------------------ */
 const SRV_JS = ts.transpileModule(readSource(SRV_PATH), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-const SAD = ['hostOf', 'TRUSTED', 'knParazit', 'AKADEMIK_YER', 'doiOf', 'kaynakTemiz', 'aspHit', 'sameStory', 'sigNums', 'pctOf', 'SAYI_RE', 'numTokens', 'pickPassages', 'gqTok', 'GQ_TPM', 'GQ_HARF_TOK', 'gqGroq', 'kaynakSec', 'yearOf', 'adresOku', 'baslikTemiz', 'apa'];
+const SAD = ['hostOf', 'TRUSTED', 'knParazit', 'AKADEMIK_YER', 'doiOf', 'kaynakTemiz', 'aspHit', 'yakinKopya', 'sameStory', 'sigNums', 'pctOf', 'SAYI_RE', 'numTokens', 'pickPassages', 'gqTok', 'GQ_TPM', 'GQ_HARF_TOK', 'gqGroq', 'kaynakSec', 'yearOf', 'adresOku', 'baslikTemiz', 'apa'];
 const sunucu = (js) => new Function(SAD.map((n) => sliceDeclaration(js, n)).join('\n') + '\nreturn {' + SAD.join(',') + '};')();
 const S = sunucu(SRV_JS);
 const kay = (id, site, title, text, yol) => ({ id, title, url: 'https://' + site + (yol || '/a'), site, date: '', text, snippet: text.slice(0, 1400) });

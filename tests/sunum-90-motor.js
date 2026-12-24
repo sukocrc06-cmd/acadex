@@ -100,7 +100,7 @@ test('B2 kaynak niteliği genel sınıflarla (konu listesi değil): satış/ür�
   const kb = [...ic(/var KK_BASLIK = (\[[^\n]+\]);/).matchAll(/\['(\w+)', (\/.+?\/i)\]/g)].map((x) => [x[1], x[2]]), sb = [...m(/const KN_BASLIK: \[string, RegExp\]\[\] = (\[[^\n]+\]);/).matchAll(/\["(\w+)", (\/.+?\/i)\]/g)].map((x) => [x[1], x[2]]);
   assert.deepEqual(kb, sb); assert.equal(kb.length, 5);      /* #92: + arac, sinav (istemci = sunucu; sunum-92 E bölümü karşı örnekleriyle) */
   assert.ok(/"slideshare\.net", "prezi\.com"\]/.test(SRV) && /"slideshare\.net", "prezi\.com"\]/.test(ink), 'prezi kullanıcı sunumu: iki engel listesinde birlikte');
-  assert.match(SRV, /- KN_CEZA \* \(\(b\._kn \? 1 : 0\) - \(a\._kn \? 1 : 0\)\)\)/, 'yalnız sıralama cezası (silme yok)');
+  assert.match(SRV, /- KN_CEZA \* \(\(b\._kn \? 1 : 0\) - \(a\._kn \? 1 : 0\)\)/, 'sıralama cezası (başka sıralama terimi eklenebilir: v3.1 konu dışı cezası)'); { const i0 = SRV.indexOf('const web = tek.liste'), zincir = SRV.slice(i0, SRV.indexOf('/* v1.0 P02-KS:', i0)); assert.ok(zincir.length > 800, 'web zinciri dilimi'); assert.doesNotMatch(zincir, /\.filter\(\(r: any[^)]*\) => [^\n]*!r\._kn\b/, 'zayıf kaynak SİLİNMEZ (yalnız geri düşer; yalnız geri çekilmiş yayın aday dışı)'); }
   const kod = cut(TSJ, 'const KN_KULLANICI', 'const knSinif') + cut(TSJ, 'const knSinif', '\n};\n') + '\n};\n; return knSinif;';
   const TRUSTED = /\.(gov|edu)(\.[a-z]{2})?$|wikipedia\.org$/;
   const knSinif = new Function('hostOf', 'TRUSTED', kod)((u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }, TRUSTED);
@@ -124,7 +124,7 @@ test('B2 kaynak niteliği genel sınıflarla (konu listesi değil): satış/ür�
   assert.equal(knSinif('https://www.example.org/a', 'SATIN AL – Konteyner'), 'ticari'); assert.equal(knSinif('https://www.example.org/a', 'BUY NOW – Container'), 'ticari');
 });
 test('B3 istemci kalite: zayıf tür yalnız bilgi (SOURCE_WEAK_TYPE info), "güvenilmez" yazılmaz (guvenilir true|null); kalite sürümü 4; kaynakça notu "her bilgi bu kaynaklardan" diye yanlış güvence vermez', () => {
-  assert.match(ink, /var KK_SURUM = 6;/);      /* #92: tür kümesi genişledi (arac, sinav), eski kayıt yeniden hesaplanır; MASTER V3 FIX-07: geri/yz/parazit/topluluk → 6 */
+  assert.match(ink, /var KK_SURUM = 8;/);      /* KAYNAK GÜVENİLİRLİĞİ v3.0: 6 → 8 (bağımsız sinyal anlaşması, ön baskı, ipucu; eski kayıt yeniden hesaplanır) */      /* #92: tür kümesi genişledi (arac, sinav), eski kayıt yeniden hesaplanır; MASTER V3 FIX-07: geri/yz/parazit/topluluk → 6 */
   assert.match(ink, /SOURCE_WEAK_TYPE: \['info',/);
   assert.match(ink, /guv = !!h && KK_GUVEN\.test\(h\) && !nit/);
   assert.doesNotMatch(ink, /every fact and number in the deck comes from these sources|Sunumdaki her bilgi ve rakamın bu kaynaklardan geldiğini|bütün verilerin bu kaynaklardan geldiğini|every figure in the deck comes from these sources/);

@@ -44,7 +44,7 @@ test('A2 sunucu: ek_onayla / ek_vazgec / ek_bagla / ek_yenile misafire kapalı (
   assert.equal((INK.match(/ekOnayla\(d, on[,)]/g) || []).length >= 3, true, 'onay yalnız uygulama başarısından sonra çağrılır (ekYoUygula, ekBolumSon, ekPSon)');
   assert.match(INK, /if \(r && r\.ok\) ekOnayla\(d, on, r\.before\); else ekVazgec\(d, on\);/); assert.match(INK, /if \(m\) ekOnayla\(d, on, m && m\.before\); else ekVazgec\(d, on\);/);
   assert.match(INK, /sonuc\.modelUyg > 0\) \{ P\.onay = null; ekOnayla\(d, on\); \} else if \(!sonuc\.bekleyen\) \{ P\.onay = null; ekVazgec\(d, on\); \}/);
-  assert.match(INK, /var ISTEMCI_DERLEME = '96-ac23'/); assert.match(SRV_K, /const SUNUM_DERLEME = "96-ac23"/);
+  assert.match(INK, /var ISTEMCI_DERLEME = '96-v1'/); assert.match(SRV_K, /const SUNUM_DERLEME = "96-v1"/);
 });
 test('A3 istemci: kart sadeleştirme (sade/kisa) yazımları HİÇBİR kartı varsayılan işaretli getirmez; öteki niyetler eski gibi; uygula düğmesi seçim yokken kapalı', () => {
   const A = (x) => (Array.isArray(x) ? x : []); const imYoSecKur = new Function('arr', INK.match(/  var imYoSecKur = function[^\n]+/)[0] + '; return imYoSecKur;')(A), imYoKartOneri = new Function('arr', INK.match(/  var imYoKartOneri = function[^\n]+/)[0] + '; return imYoKartOneri;')(A);

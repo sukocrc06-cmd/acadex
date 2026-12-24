@@ -174,9 +174,18 @@ function sliceDeclaration(js, name) {
 const CR = String.fromCharCode(13);
 const LF = String.fromCharCode(10);
 const _origReadFileSync = fs.readFileSync;
+/* V1 RELEASE SAFETY FREEZE (24.12.2026): V1 kapsam sabitleri YAYIN dosyalarında KAPALI/KESİN-DEĞİL durumdadır (sunucu V1_MODEL_DUZENLEME_ACIK=false, istemci BOLUM_ADI_KESIN=false). Mevcut testlerin çoğu model destekli
+   düzenleme yollarını ve sözcüksel bölüm-kaybı P0'ını sınar (ürün kodu silinmedi, tek sabitle geri açılır): bu testler yüklenen KOPYADA sabitleri açık okur; YAYIN dosyası değişmez. V1 davranışını sınayan testler
+   `V1_KAPALI_KALSIN=1` ile çalışır ve gerçek (kapalı) kaynağı okur (tests/v1-guvenlik-kilit.js, tests/_v1-*.js). */
+const V1_ACIK = [['supabase/functions/sunum-research/index.ts', 'const V1_MODEL_DUZENLEME_ACIK = false', 'const V1_MODEL_DUZENLEME_ACIK = true'], ['js/acadex-ink.js', 'var BOLUM_ADI_KESIN = false;', 'var BOLUM_ADI_KESIN = true;'], ['js/acadex-ink.js', 'var MATEMATIK_V1_KISIT = true;', 'var MATEMATIK_V1_KISIT = false;']];
 fs.readFileSync = function (file, options) {
-  const out = _origReadFileSync.call(fs, file, options);
-  return typeof out === 'string' ? out.split(CR + LF).join(LF) : out;
+  let out = _origReadFileSync.call(fs, file, options);
+  if (typeof out !== 'string') return out;
+  out = out.split(CR + LF).join(LF);
+  if (process.env.V1_KAPALI_KALSIN !== '1') {      /* '1' = hepsi kapalı kalır; 'model,bolum,mat' listesi = yalnız o politikalar kapalı kalır (test kategorilemesi), ötekiler eski davranışı okur */
+    const kal = String(process.env.V1_KAPALI_KALSIN || '').split(','), f = String(file).split('\\').join('/');
+    V1_ACIK.forEach(([yol, a0, b0], i) => { if (kal.indexOf(['model', 'bolum', 'mat'][i]) < 0 && f.endsWith(yol) && out.indexOf(a0) >= 0) out = out.split(a0).join(b0); }); }
+  return out;
 };
 
 function readSource(relativePath) {

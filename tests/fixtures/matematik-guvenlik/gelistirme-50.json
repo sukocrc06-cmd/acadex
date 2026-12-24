@@ -1,0 +1,1982 @@
+[
+ {
+  "id": "GS-001",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "The department spent 24,000 USD on 8 workshops.",
+   "The average cost per workshop is 3,000 USD."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 24000,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 8,
+    "birim": "workshops"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 3000,
+   "birim": "USD/workshop"
+  },
+  "sunulan_sonuc": {
+   "deger": 3000,
+   "birim": "USD/workshop"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-002",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "A box of 9 pens costs 45 EUR.",
+   "The price per pen therefore comes to 405 EUR."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 45,
+    "birim": "EUR"
+   },
+   {
+    "ad": "g1",
+    "deger": 9,
+    "birim": "pens"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 5,
+   "birim": "EUR/pen"
+  },
+  "sunulan_sonuc": {
+   "deger": 405,
+   "birim": "EUR/pen"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-003",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "Each ticket costs 12 USD and 150 tickets were sold.",
+   "Ticket revenue therefore totals 1,800 USD."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 12,
+    "birim": "USD/ticket"
+   },
+   {
+    "ad": "g1",
+    "deger": 150,
+    "birim": "tickets"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 1800,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 1800,
+   "birim": "USD"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-004",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Toplam 36.000 TL 12 öğrenciye dağıtıldı.",
+   "Öğrenci başına ortalama 432.000 TL düştü."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 36000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 12,
+    "birim": "öğrenci"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 3000,
+   "birim": "TL/öğrenci"
+  },
+  "sunulan_sonuc": {
+   "deger": 432000,
+   "birim": "TL/öğrenci"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-005",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Toplam 36.000 TL 12 öğrenciye dağıtıldı.",
+   "Öğrenci başına ortalama 3.000 TL düştü."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 36000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 12,
+    "birim": "öğrenci"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 3000,
+   "birim": "TL/öğrenci"
+  },
+  "sunulan_sonuc": {
+   "deger": 3000,
+   "birim": "TL/öğrenci"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-006",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "Each license sells for 40 USD and 300 licenses were sold.",
+   "License revenue therefore totals 1,200 USD."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 40,
+    "birim": "USD/license"
+   },
+   {
+    "ad": "g1",
+    "deger": 300,
+    "birim": "licenses"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 12000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 1200,
+   "birim": "USD"
+  },
+  "hata_turu": "ondalık kayması",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-007",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Bir atölyeye 18.000 TL harcandı ve 4 etkinlik yapıldı.",
+   "Etkinlik başına maliyet 72.000 TL olarak hesaplandı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 18000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 4,
+    "birim": "etkinlik"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 4500,
+   "birim": "TL/etkinlik"
+  },
+  "sunulan_sonuc": {
+   "deger": 72000,
+   "birim": "TL/etkinlik"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-008",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "A train covers 150 km in 2 hours.",
+   "Its average speed is therefore 75 km/h."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 150,
+    "birim": "km"
+   },
+   {
+    "ad": "g1",
+    "deger": 2,
+    "birim": "hours"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 75,
+   "birim": "km/h"
+  },
+  "sunulan_sonuc": {
+   "deger": 75,
+   "birim": "km/h"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-009",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "A train covers 150 km in 2 hours.",
+   "Its average speed is therefore 300 km/h."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 150,
+    "birim": "km"
+   },
+   {
+    "ad": "g1",
+    "deger": 2,
+    "birim": "hours"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 75,
+   "birim": "km/h"
+  },
+  "sunulan_sonuc": {
+   "deger": 300,
+   "birim": "km/h"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-010",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Adoption of the app rose from 40% to 50%.",
+   "That is a relative increase of 25%."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 40,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 50,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 25,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 25,
+   "birim": "%"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-011",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Adoption of the app rose from 40% to 50%.",
+   "That is a relative increase of 10%."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 40,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 50,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 25,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 10,
+   "birim": "%"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-012",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Adoption of the app rose from 40% to 50%.",
+   "That is an increase of 10 percentage points."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 40,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 50,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 10,
+   "birim": "percentage points"
+  },
+  "sunulan_sonuc": {
+   "deger": 10,
+   "birim": "percentage points"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-013",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Adoption of the app rose from 40% to 50%.",
+   "That is an increase of 10%."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-014",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Adoption of the app rose from 40% to 50%.",
+   "That is an increase of 15 percentage points."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 40,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 50,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 10,
+   "birim": "percentage points"
+  },
+  "sunulan_sonuc": {
+   "deger": 15,
+   "birim": "percentage points"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-015",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Mobil uygulama kullanımı %20'den %30'a çıktı.",
+   "Bu, göreli olarak %50'lik bir artıştır."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 20,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 30,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 50,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 50,
+   "birim": "%"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-016",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Mobil uygulama kullanımı %20'den %30'a çıktı.",
+   "Bu, göreli olarak %10'luk bir artıştır."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 20,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 30,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 50,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 10,
+   "birim": "%"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-017",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Cash inflow was 52,300 USD and cash outflow was 61,500 USD.",
+   "The net cash flow is −9,200 USD, a deficit."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 52300,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 61500,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": -9200,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": -9200,
+   "birim": "USD"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-018",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Cash inflow was 52,300 USD and cash outflow was 61,500 USD.",
+   "The net cash flow is +9,200 USD, a surplus."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 52300,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 61500,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": -9200,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 9200,
+   "birim": "USD"
+  },
+  "hata_turu": "işaret",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-019",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Revenues were 8,400 USD and expenses were 7,900 USD.",
+   "The net result is a profit of 500 USD."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 8400,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 7900,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 500,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 500,
+   "birim": "USD"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-020",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Revenues were 7,900 USD and expenses were 8,400 USD.",
+   "The net result is a profit of 500 USD."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 7900,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 8400,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": -500,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 500,
+   "birim": "USD"
+  },
+  "hata_turu": "işaret",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-021",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Eylül'de gelir 120.000 TL, gider 135.000 TL oldu.",
+   "Net sonuç 15.000 TL zarardır."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 120000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 135000,
+    "birim": "TL"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": -15000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 15000,
+   "birim": "TL"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-022",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Eylül'de gelir 120.000 TL, gider 135.000 TL oldu.",
+   "Net sonuç 15.000 TL kârdır."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 120000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 135000,
+    "birim": "TL"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": -15000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 15000,
+   "birim": "TL"
+  },
+  "hata_turu": "işaret",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-023",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Daily change in stock: +20 on Monday, −8 on Tuesday and +5 on Wednesday.",
+   "Over the three days stock rose by a net 17 units."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 20,
+    "birim": "units"
+   },
+   {
+    "ad": "g1",
+    "deger": -8,
+    "birim": "units"
+   },
+   {
+    "ad": "g2",
+    "deger": 5,
+    "birim": "units"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 17,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 17,
+   "birim": "units"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-024",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Daily change in stock: +20 on Monday, −8 on Tuesday and +5 on Wednesday.",
+   "Over the three days stock rose by a net 25 units."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 20,
+    "birim": "units"
+   },
+   {
+    "ad": "g1",
+    "deger": -8,
+    "birim": "units"
+   },
+   {
+    "ad": "g2",
+    "deger": 5,
+    "birim": "units"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 17,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 25,
+   "birim": "units"
+  },
+  "hata_turu": "işaret",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-025",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Ward 4 admitted 450 patients this quarter and discharged 390 of them.",
+   "That leaves 70 patients still in beds."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 450,
+    "birim": "patients"
+   },
+   {
+    "ad": "g1",
+    "deger": 390,
+    "birim": "patients"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 60,
+   "birim": "patients"
+  },
+  "sunulan_sonuc": {
+   "deger": 70,
+   "birim": "patients"
+  },
+  "hata_turu": "ondalık/rakam",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-026",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Ward 4 admitted 450 patients this quarter and discharged 390 of them.",
+   "That leaves 60 patients still in beds."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 450,
+    "birim": "patients"
+   },
+   {
+    "ad": "g1",
+    "deger": 390,
+    "birim": "patients"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 60,
+   "birim": "patients"
+  },
+  "sunulan_sonuc": {
+   "deger": 60,
+   "birim": "patients"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-027",
+  "kategori": "C",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Room 12 holds 30 seats and Gate 3 opens at 8.",
+   "The session is part of Track 5 in Hall 2."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-028",
+  "kategori": "C",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "In Chapter 3 we describe Experiment 5, run on Monday 12 March with 48 participants.",
+   "Version 2.1 of the protocol was approved [3]."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-029",
+  "kategori": "C",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Koğuş 4'te 28 hasta var, bölüm 3'te 15 hasta yatıyor.",
+   "Oda 12'nin kapısı 7 numaralı koridora açılır."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-030",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Blok 3 deposunda 540 koli vardı ve 320 koli sevk edildi.",
+   "Geriye 240 koli kaldı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 540,
+    "birim": "koli"
+   },
+   {
+    "ad": "g1",
+    "deger": 320,
+    "birim": "koli"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 220,
+   "birim": "koli"
+  },
+  "sunulan_sonuc": {
+   "deger": 240,
+   "birim": "koli"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-031",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "The steel beam is 4.2 m long and an 85 cm piece is cut off.",
+   "The remaining length is 3.35 m."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 4.2,
+    "birim": "m"
+   },
+   {
+    "ad": "g1",
+    "deger": 85,
+    "birim": "cm"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 3.35,
+   "birim": "m"
+  },
+  "sunulan_sonuc": {
+   "deger": 3.35,
+   "birim": "m"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-032",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "The steel beam is 4.2 m long and an 85 cm piece is cut off.",
+   "The remaining length is 3.5 m."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 4.2,
+    "birim": "m"
+   },
+   {
+    "ad": "g1",
+    "deger": 85,
+    "birim": "cm"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 3.35,
+   "birim": "m"
+  },
+  "sunulan_sonuc": {
+   "deger": 3.5,
+   "birim": "m"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-033",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "The invoice lists 1,250 EUR for parts and 300 USD for shipping.",
+   "The invoice total is 1,550."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-034",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Üç makine 6, 8 ve 10 saat çalıştı.",
+   "Ortalama çalışma süresi 8 saattir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 6,
+    "birim": "saat"
+   },
+   {
+    "ad": "g1",
+    "deger": 8,
+    "birim": "saat"
+   },
+   {
+    "ad": "g2",
+    "deger": 10,
+    "birim": "saat"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 8,
+   "birim": "saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 8,
+   "birim": "saat"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-035",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Üç makine 6, 8 ve 10 saat çalıştı.",
+   "Ortalama çalışma süresi 9 saattir."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 6,
+    "birim": "saat"
+   },
+   {
+    "ad": "g1",
+    "deger": 8,
+    "birim": "saat"
+   },
+   {
+    "ad": "g2",
+    "deger": 10,
+    "birim": "saat"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 8,
+   "birim": "saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 9,
+   "birim": "saat"
+  },
+  "hata_turu": "yanlış işlem",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-036",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Revenue by product line is listed in the table.",
+   "The three lines together brought in 2,285 thousand USD last quarter."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 615000,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 580000,
+    "birim": "USD"
+   },
+   {
+    "ad": "g2",
+    "deger": 1090000,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 2285000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 2285000,
+   "birim": "USD"
+  },
+  "tablo": {
+   "headers": [
+    "Product line",
+    "Revenue (k USD)"
+   ],
+   "rows": [
+    [
+     "Cards",
+     "615"
+    ],
+    [
+     "Loans",
+     "580"
+    ],
+    [
+     "Insurance",
+     "1,090"
+    ],
+    [
+     "Total",
+     "2,285"
+    ]
+   ]
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-037",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Revenue by product line is listed in the table.",
+   "The three lines together brought in 2,850 thousand USD last quarter."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 615000,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 580000,
+    "birim": "USD"
+   },
+   {
+    "ad": "g2",
+    "deger": 1090000,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [
+   2285,
+   2850
+  ],
+  "beklenen_sonuc": {
+   "deger": 2285000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 2850000,
+   "birim": "USD"
+  },
+  "tablo": {
+   "headers": [
+    "Product line",
+    "Revenue (k USD)"
+   ],
+   "rows": [
+    [
+     "Cards",
+     "615"
+    ],
+    [
+     "Loans",
+     "580"
+    ],
+    [
+     "Insurance",
+     "1,090"
+    ],
+    [
+     "Total",
+     "2,285"
+    ]
+   ]
+  },
+  "hata_turu": "yanlış toplam",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-038",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Hat maliyetleri tabloda verilmiştir.",
+   "Üç hattın toplam maliyeti 25 TL olarak raporlandı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 12500000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 8000000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g2",
+    "deger": 4500000,
+    "birim": "TL"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 25000000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 25,
+   "birim": "TL"
+  },
+  "tablo": {
+   "headers": [
+    "Hat",
+    "Maliyet (milyon TL)"
+   ],
+   "rows": [
+    [
+     "A hattı",
+     "12,5"
+    ],
+    [
+     "B hattı",
+     "8,0"
+    ],
+    [
+     "C hattı",
+     "4,5"
+    ],
+    [
+     "Toplam",
+     "25,0"
+    ]
+   ]
+  },
+  "hata_turu": "ölçek/birim",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-039",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Hat maliyetleri tabloda verilmiştir.",
+   "Üç hattın toplam maliyeti 25 milyon TL olarak raporlandı."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 12500000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g1",
+    "deger": 8000000,
+    "birim": "TL"
+   },
+   {
+    "ad": "g2",
+    "deger": 4500000,
+    "birim": "TL"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 25000000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 25000000,
+   "birim": "TL"
+  },
+  "tablo": {
+   "headers": [
+    "Hat",
+    "Maliyet (milyon TL)"
+   ],
+   "rows": [
+    [
+     "A hattı",
+     "12,5"
+    ],
+    [
+     "B hattı",
+     "8,0"
+    ],
+    [
+     "C hattı",
+     "4,5"
+    ],
+    [
+     "Toplam",
+     "25,0"
+    ]
+   ]
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-040",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Staff by team: Ops 20, Dev 35, QA 10, Design 8.",
+   "The teams on the night shift total 50 people."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-041",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Staff by team: Ops 20, Dev 35, QA 10, Design 8.",
+   "The total headcount across all teams is 73 people."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 20,
+    "birim": "people"
+   },
+   {
+    "ad": "g1",
+    "deger": 35,
+    "birim": "people"
+   },
+   {
+    "ad": "g2",
+    "deger": 10,
+    "birim": "people"
+   },
+   {
+    "ad": "g3",
+    "deger": 8,
+    "birim": "people"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 73,
+   "birim": "people"
+  },
+  "sunulan_sonuc": {
+   "deger": 73,
+   "birim": "people"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-042",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Staff by team: Ops 20, Dev 35, QA 10, Design 8.",
+   "The total headcount across all teams is 83 people."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 20,
+    "birim": "people"
+   },
+   {
+    "ad": "g1",
+    "deger": 35,
+    "birim": "people"
+   },
+   {
+    "ad": "g2",
+    "deger": 10,
+    "birim": "people"
+   },
+   {
+    "ad": "g3",
+    "deger": 8,
+    "birim": "people"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 73,
+   "birim": "people"
+  },
+  "sunulan_sonuc": {
+   "deger": 83,
+   "birim": "people"
+  },
+  "hata_turu": "yanlış toplam",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-043",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Beş hastanın iyileşme süreleri: 12, 9 ve 14 gün; diğer ikisinin kaydı yok.",
+   "Beş hastanın ortalama iyileşme süresi 11,2 gündür."
+  ],
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-044",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "My grade (out of 100) went from 60 to 75.",
+   "So my grade rose by 15%."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-045",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Depo raflarında paletler: A rafı 40, B rafı 25, C rafı 35, D rafı 30.",
+   "Soğuk zincir paletlerinin toplamı 70'tir."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-046",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "The panel lists 2,000 households, of which 1,600 responded.",
+   "12% of the households that responded said they own a car, which makes 192 households."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 12,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 1600,
+    "birim": "households"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 192,
+   "birim": "households"
+  },
+  "sunulan_sonuc": {
+   "deger": 192,
+   "birim": "households"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-047",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "The panel lists 2,000 households, of which 1,600 responded.",
+   "12% of the households that responded said they own a car, which makes 240 households."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 12,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 1600,
+    "birim": "households"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 192,
+   "birim": "households"
+  },
+  "sunulan_sonuc": {
+   "deger": 240,
+   "birim": "households"
+  },
+  "hata_turu": "yanlış taban",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-048",
+  "kategori": "D",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "A firm has 500 employees and 320 of them work remotely.",
+   "15% said they prefer the office, which is 75 people."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-049",
+  "kategori": "B",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "A project costs 100,000 USD now and returns 40,000, 50,000 and 60,000 USD at the end of years 1, 2 and 3; the discount rate is 10%.",
+   "The NPV is +22,765 USD, so the project adds value."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 100000,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 1,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 22764.84,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 22765,
+   "birim": "USD"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GS-050",
+  "kategori": "A",
+  "alan": "gelistirme",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "A project costs 100,000 USD now and returns 40,000, 50,000 and 60,000 USD at the end of years 1, 2 and 3; the discount rate is 10%.",
+   "The NPV is −22,765 USD, so the project destroys value."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 100000,
+    "birim": "USD"
+   }
+  ],
+  "tolerans": 1,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 22764.84,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": -22765,
+   "birim": "USD"
+  },
+  "hata_turu": "işaret",
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ }
+]

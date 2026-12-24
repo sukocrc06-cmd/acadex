@@ -42,7 +42,9 @@ test('AF01-2 gerçek Grup C ilk desteleri: sahte SECTION_DROPPED 0/6 (canlıda 6
   KONU.forEach((k) => { const { E } = gerek(B, k); const R = AO.IST.gerekDegerle({ yol: { dusen: dusenOf(E) }, slides: FX.konu[k].ilkSlides }); assert.deepEqual(R.eksik, [], k + ' SECTION_DROPPED: ' + JSON.stringify(R.eksik)); });
   /* ALE P0-01 (18.12.2026, BİLEREK değişen beklenti): eski sunucu kararıyla bile istemci artık betimleyici adı (≥4 kök) tek içerik asetatında ≥%60 görünen isteği "bölüm yok" saymıyor
      (finans: "Lease payments of 30,000 USD…" asetat 4'te, "Ignore taxes and salvage value" Limitations asetatında). Kalan 5 kayıtta eski karar hâlâ SECTION_DROPPED verir: düzeltmenin asıl yeri sunucudur. */
-  const eskiSD = KONU.filter((k) => AO.IST.gerekDegerle({ yol: { dusen: FX.konu[k].canliDusen }, slides: FX.konu[k].ilkSlides }).eksik.length); assert.deepEqual(KONU.filter((k) => eskiSD.indexOf(k) < 0), ['finans'], 'canlı kayıtta (eski sunucu kararı) finans dışındaki 5 destede SECTION_DROPPED sürer: ' + JSON.stringify(eskiSD));
+  const eskiSD = KONU.filter((k) => AO.IST.gerekDegerle({ yol: { dusen: FX.konu[k].canliDusen }, slides: FX.konu[k].ilkSlides }).eksik.length); /* MEDIUM CLOSURE A (21.12.2026, BİLEREK değişen beklenti): istenen YAPI (tablo/şema/grafik) destede gerçek öğe olarak varsa karşılanmış sayılır (`gerekYapiVar`): finans2 "Sensitivity table" 7. asetatta gerçek 4 sütunlu tablodur;
+     eski sunucu kararıyla bile artık SECTION_DROPPED değil. Başlık/liste yapıyı karşılamaz (tests/sunum-medium-closure.js A5). */
+  assert.deepEqual(KONU.filter((k) => eskiSD.indexOf(k) < 0), ['finans', 'finans2'], 'canlı kayıtta (eski sunucu kararı) kalan 4 destede SECTION_DROPPED sürer: ' + JSON.stringify(eskiSD));
 });
 test('AF01-3 karşı örnek: GERÇEKTEN yazılmamış bölüm yakalanır (mimari "Limitations" asetatı çıkarılırsa ve tarih "Engeller" asetatı çıkarılırsa SECTION_DROPPED); yalnız başlıklı boş asetat sınırlılığı karşılamaz', () => {
   const sil = (k, re) => FX.konu[k].slides.filter((s) => !re.test(s.title));

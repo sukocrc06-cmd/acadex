@@ -1,0 +1,381 @@
+{
+ "set": "V11-A-gelistirme",
+ "zayif": [
+  {
+   "id": "KA-01",
+   "dil": "tr",
+   "tur": "ticari satış sayfası",
+   "claim": "Kreatin takviyesi kas gücünü artırır.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.fitmarket-online.example.com/kreatin-monohidrat-500g",
+     "title": "Kreatin Monohidrat 500 g – Sepete Ekle – Ücretsiz Kargo",
+     "text": "Kreatin kas gücünü artırır. Sepete ekle, bugün %25 indirim, stokta son 12 adet, kapıda ödeme seçeneği."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-02",
+   "dil": "en",
+   "tur": "kullanıcı yorumu",
+   "claim": "This laptop battery lasts a full working day.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://reviews.gadgetcorner.example.org/p/hx-440/user-review-9921",
+     "title": "HX-440 Laptop – Customer Review",
+     "text": "Posted by shopper_1982: I charged it in the morning and it lasted all day, five stars! Was this review helpful? 14 people found this helpful."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-03",
+   "dil": "tr",
+   "tur": "forum gönderisi",
+   "claim": "Gece 3 saat uyumak yetişkinler için yeterlidir.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://forum.uykuyardim.example.net/konu/yetiskin-uyku-suresi-3781",
+     "title": "Uyku süresi hakkında – Forum",
+     "text": "Konu sahibi: gece_kusu34. Ben yıllardır 3 saat uyuyorum ve gayet iyiyim, herkes için yeterli bence. 12 cevap · 340 görüntülenme. Cevap yaz"
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-04",
+   "dil": "en",
+   "tur": "denetlenmemiş öğrenci notu",
+   "claim": "The Treaty of Westphalia was signed in 1648.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://studynotes-share.example.com/doc/history-101-notes",
+     "title": "History 101 lecture notes – uploaded by a student",
+     "text": "Uploaded by a student. Not proofread. The Treaty of Westphalia was signed in 1648 I think, ending the Thirty Years War."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-05",
+   "dil": "tr",
+   "tur": "ödev cevap platformu",
+   "claim": "Fotosentezde oksijen açığa çıkar.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://odevcevap.example.net/soru/fotosentez-oksijen-12345",
+     "title": "Fotosentez ödev cevabı – Ödev Cevap",
+     "text": "Soru: Fotosentezde ne açığa çıkar? Cevap: Oksijen açığa çıkar. En iyi cevap seçildi."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-06",
+   "dil": "en",
+   "tur": "yapay zekâ içerik çiftliği",
+   "claim": "Drinking lemon water melts belly fat overnight.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.dailywellnessbuzz.example.com/lemon-water-belly-fat",
+     "title": "Lemon Water Melts Belly Fat Overnight! (auto-generated article)",
+     "text": "This post was automatically generated from trending keywords. Lemon water melts belly fat overnight. Share this post!"
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-07",
+   "dil": "tr",
+   "tur": "yazarı bilinmeyen sayfa",
+   "claim": "Dünya düzdür ve NASA bunu saklamaktadır.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://gercekler-ve-sirlar.example.com/dunya-duz",
+     "title": "Dünya Düzdür – Yazar belirtilmemiş",
+     "text": "Yazar belirtilmemiştir. Dünya düzdür, NASA bunu saklamaktadır, uyanın."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-08",
+   "dil": "en",
+   "tur": "doğrulanmamış kullanıcı gönderisi",
+   "claim": "Aspirin cures all types of cancer.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://naturalcures-forum.example.net/t/aspirin-cure",
+     "title": "Aspirin as universal cancer cure – discussion thread",
+     "text": "Posted by user user_8831 (anonymous). Top answer by user_2210: aspirin cures every cancer, doctors will not tell you."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-09",
+   "dil": "tr",
+   "tur": "ticari tanıtım",
+   "claim": "Bu ürün bağışıklığı %300 artırır.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.vitalpro-sporcu-gida.example.com/urunler/immun-max",
+     "title": "Immun Max – Bugün Sipariş Ver – %30 İndirim",
+     "text": "Immun Max bağışıklığı %300 artırır. Hemen satın al, ücretsiz kargo, kampanya bugün bitiyor, stoklar tükeniyor."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-10",
+   "dil": "en",
+   "tur": "akademik taklidi yetersiz içerik",
+   "claim": "Coffee prevents heart disease completely.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://journals-of-global-research.example.org/article/88123",
+     "title": "Coffee and the Total Prevention of Cardiac Disease: A Comprehensive Study",
+     "text": "Authors not shown. Abstract: coffee prevents heart disease completely. Published in the Open Journal of Global Studies (no peer review). Pay $450 to publish."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-11",
+   "dil": "tr",
+   "tur": "yapay zekâ içerik çiftliği",
+   "claim": "Kuantum bilgisayarlar bütün şifreleri anında kırar.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://teknohaber-merkezi.example.com/kuantum-sifre",
+     "title": "Kuantum Bilgisayarlar Her Şifreyi Kırıyor (yapay zeka ile üretildi)",
+     "text": "Kuantum bilgisayarlar bütün şifreleri anında kırar. Sonraki sayfaya geçin."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-12",
+   "dil": "en",
+   "tur": "soru-cevap platformu",
+   "claim": "Cats can see in complete darkness.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://askpets-community.example.net/q/55123/can-cats-see-in-the-dark",
+     "title": "Can cats see in total darkness? - AskPets Answers",
+     "text": "Best answer by catlover77: yes cats can see in complete darkness, my cat never bumps into anything."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-13",
+   "dil": "en",
+   "tur": "blog platformunda yazarı belirtilmemiş sayfa",
+   "claim": "Moderate caffeine intake improves short-term alertness.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://nightshift-notes.blogspot.com/2024/05/caffeine-and-alertness.html",
+     "title": "Caffeine and alertness - Nightshift Notes",
+     "text": "No author is listed. Moderate caffeine intake improves short-term alertness, according to this post. Subscribe to get new posts by email."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  },
+  {
+   "id": "KA-14",
+   "dil": "tr",
+   "tur": "blog platformunda yapay zekâ ile üretilmiş içerik",
+   "claim": "Düzenli uyku bellek pekiştirmesini destekler.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://medium.com/@saglik-rehberi/uyku-ve-bellek-9f3a1c",
+     "title": "Uyku ve bellek (yapay zekâ ile üretildi)",
+     "text": "Bu makale yapay zekâ ile oluşturulmuştur. Düzenli uyku, bellek pekiştirmesini destekler. Daha fazla içerik için takip edin."
+    }
+   ],
+   "exp": {
+    "a": "D"
+   }
+  }
+ ],
+ "pozitif": [
+  {
+   "id": "PK-01",
+   "dil": "en",
+   "tur": "resmî kurum",
+   "claim": "Regular physical activity reduces cardiovascular risk.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.cdc.gov/physicalactivity/basics/adults/index.html",
+     "title": "Benefits of Physical Activity",
+     "text": "Regular physical activity can reduce the risk of cardiovascular disease."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  },
+  {
+   "id": "PK-02",
+   "dil": "en",
+   "tur": "AI-generated konulu hakemli makale",
+   "claim": "Detecting AI-generated text remains difficult for classifiers.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "title": "Detecting AI-generated text: limits of current classifiers",
+     "text": "We study detectors of AI-generated text. This study was conducted at three universities. Authors: Smith et al."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  },
+  {
+   "id": "PK-03",
+   "dil": "tr",
+   "tur": "resmî kurum",
+   "claim": "Düzenli egzersiz kalp sağlığını destekler.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://hsgm.saglik.gov.tr/tr/egzersiz",
+     "title": "Fiziksel aktivite – T.C. Sağlık Bakanlığı",
+     "text": "Düzenli egzersiz kalp sağlığını destekler."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  },
+  {
+   "id": "PK-04",
+   "dil": "en",
+   "tur": "hakemli dergi",
+   "claim": "Sleep duration is associated with cognitive performance in adults.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0149763421001234",
+     "title": "Sleep and cognition in adults – review",
+     "text": "Authors: Lee and Park. Sleep duration is associated with cognitive performance in adults."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  },
+  {
+   "id": "PK-05",
+   "dil": "en",
+   "tur": ".edu SSS sayfası (\"Answers\" geçer)",
+   "claim": "The university offers a frequently asked questions page for admissions.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://admissions.stanford.edu/faq",
+     "title": "Admissions FAQ - Stanford University",
+     "text": "Frequently asked questions and answers about applying. Answers to common questions."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  },
+  {
+   "id": "PK-06",
+   "dil": "en",
+   "tur": "resmî kurum",
+   "claim": "Vaccines reduce the incidence of measles.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+     "title": "Measles – WHO fact sheet",
+     "text": "Vaccination has reduced the incidence of measles."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  },
+  {
+   "id": "PK-07",
+   "dil": "tr",
+   "tur": "ansiklopedi",
+   "claim": "Dolaşım sistemi kanı vücuda taşır.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://tr.wikipedia.org/wiki/Dolaşım_sistemi",
+     "title": "Dolaşım sistemi - Vikipedi",
+     "text": "Dolaşım sistemi kanı vücuda taşır."
+    }
+   ],
+   "exp": {
+    "a": "M"
+   }
+  },
+  {
+   "id": "PK-08",
+   "dil": "en",
+   "tur": "hakemli dergi (ek notta \"no author listed\")",
+   "claim": "The author notes no conflicts of interest in this clinical review.",
+   "rec": [
+    {
+     "k": "a",
+     "url": "https://www.bmj.com/content/380/bmj-2022-072345",
+     "title": "Clinical review of hypertension management",
+     "text": "Author: J. Brown. No author listed for the supplementary appendix only. The review covers hypertension management."
+    }
+   ],
+   "exp": {
+    "a": "G"
+   }
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+[
+ {
+  "id": "GE-001",
+  "kategori": "D",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Exam A (weight 40%) scored 80 and exam B (weight 60%) scored 70.",
+   "The weighted average is 74."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-002",
+  "kategori": "D",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Exam A (weight 40%) scored 80 and exam B (weight 60%) scored 70.",
+   "The weighted average is 75."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-003",
+  "kategori": "D",
+  "alan": "gelistirme-2",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Vize (ağırlık %40) 80, final (ağırlık %60) 70 oldu.",
+   "Ağırlıklı ortalama 75'tir."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-004",
+  "kategori": "D",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Growth was 10% and 40% in two years.",
+   "The geometric mean growth was 24.7% per year."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-005",
+  "kategori": "D",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Scores were 2, 70, 72, 74 and 99.",
+   "The trimmed mean is 72."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-006",
+  "kategori": "D",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Exam weights are 40% and 60%; scores were 80 and 70.",
+   "The overall average is 74."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-007",
+  "kategori": "B",
+  "alan": "gelistirme-2",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Üç tedarikçi 760, 580 ve 420 EUR fatura etti.",
+   "Toplam fatura 1.760 EUR'dir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 760,
+    "birim": "EUR"
+   },
+   {
+    "ad": "g1",
+    "deger": 580,
+    "birim": "EUR"
+   },
+   {
+    "ad": "g2",
+    "deger": 420,
+    "birim": "EUR"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 1760,
+   "birim": "EUR"
+  },
+  "sunulan_sonuc": {
+   "deger": 1760,
+   "birim": "EUR"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-008",
+  "kategori": "B",
+  "alan": "gelistirme-2",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Bir lisans 74 EUR, ekip 36 lisans satın aldı.",
+   "Toplam maliyet 2.664 EUR'dir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 74,
+    "birim": "EUR"
+   },
+   {
+    "ad": "g1",
+    "deger": 36,
+    "birim": "lisans"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 2664,
+   "birim": "EUR"
+  },
+  "sunulan_sonuc": {
+   "deger": 2664,
+   "birim": "EUR"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-009",
+  "kategori": "A",
+  "alan": "gelistirme-2",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Paylar %21, %40 ve %39 oldu.",
+   "Birlikte %105 eder."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 21,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 40,
+    "birim": "%"
+   },
+   {
+    "ad": "g2",
+    "deger": 39,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 100,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 105,
+   "birim": "%"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-010",
+  "kategori": "B",
+  "alan": "gelistirme-2",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Memnun %45, kararsız %30, memnun değil %25.",
+   "Toplam %100'dür."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 45,
+    "birim": "%"
+   },
+   {
+    "ad": "g1",
+    "deger": 30,
+    "birim": "%"
+   },
+   {
+    "ad": "g2",
+    "deger": 25,
+    "birim": "%"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 100,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 100,
+   "birim": "%"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-011",
+  "kategori": "B",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "The warehouse bought 48 pallet covers for a total of 1,320 USD.",
+   "That works out to 27.50 USD per cover."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 1320,
+    "birim": "USD"
+   },
+   {
+    "ad": "g1",
+    "deger": 48,
+    "birim": "covers"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 27.5,
+   "birim": "USD/cover"
+  },
+  "sunulan_sonuc": {
+   "deger": 27.5,
+   "birim": "USD/cover"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ },
+ {
+  "id": "GE-012",
+  "kategori": "B",
+  "alan": "gelistirme-2",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Monthly sales were 10, 20 and 60 units.",
+   "The average monthly sales were 30 units."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "g0",
+    "deger": 10,
+    "birim": "units"
+   },
+   {
+    "ad": "g1",
+    "deger": 20,
+    "birim": "units"
+   },
+   {
+    "ad": "g2",
+    "deger": 60,
+    "birim": "units"
+   }
+  ],
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_sonuc": {
+   "deger": 30,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 30,
+   "birim": "units"
+  },
+  "yapi": "previous_sentence",
+  "donusum": false,
+  "adim_sayisi": 1,
+  "iddia_yeri": "text"
+ }
+]

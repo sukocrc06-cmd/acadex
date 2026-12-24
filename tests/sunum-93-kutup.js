@@ -87,6 +87,12 @@ const fabKur = (src, on) => {      /* on: başa eklenen dilim (yer sözlüğü: 
   return new Function(...FAB_ARG, (on || '') + KS + KB + IB + K52 + B53 + QA + BVS + STUB + ATF + BIR + ';return {' + ADLAR.map((a) => a + ':' + a).join(',') + ', get deck() { return deck; } };');
 };
 const FAB = fabKur(ink);
+/* INTEGRITY RECOVERY v3.1: #93 MEKANİZMA testleri (belgelenen sınır + mutasyon) v2 anlam-kayması katmanından ÖNCEKİ idKarar'ı sınar (katman izolasyonu: katman örtüşmesi mutantı öldürmeyi
+   engeller, 'belgelenen sınır' ise v2'nin KASITLI olarak kapattığı yanlış-özne durumudur). Birleşik davranış (doğru iddia düşürülmez, yanlış özne bayraklanır): tests/sunum-v31-anlam-kaymasi.js */
+const V2_SARMAL = "return typeof idKaymaUygula === 'function' ? idKaymaUygula(r, metin, sec) : r;";
+assert.equal(ink.split(V2_SARMAL).length, 2, 'v2 sarmalayıcısı tek yerde');
+const inkTemel = ink.replace(V2_SARMAL, 'return r;'), FABT = fabKur(inkTemel);
+
 const sahteFn = () => { const f = () => { f.n++; return Promise.reject(new Error('ağ yok')); }; f.n = 0; return f; };
 const kur = (o) => { o = o || {}; const W = { AX_EN: { t: {} } }; const F = (o.fab || FAB)(arr, txt, titleOf, DECOR, kunyeSahibi, o.deck || { slides: [] }, o.fn || sahteFn(), () => (o.deck && o.deck.lang) || 'tr', X, W, ICERIK, () => []); F.W = W; return F; };
 const F0 = kur(), H = F0.kyHash;
@@ -305,16 +311,16 @@ test('KT-94d RB-08 olumsuzlayan parça + yalnız dönemi eksik parça → "olums
   assert.equal(krr(F0, m, ['Exports were not 255 billion dollars in 2023.', 'Exports were 255 billion dollars in 2023.']), 'null/karisik');
 });
 test('KT-94-M mutasyon: RA-05 kip, RA-06 kanon yedeği ve önek eki, RB-06 bilinen yer süzgeci, RB-08 dalı geri alınınca ilgili örnekler eski sonucu verir', () => {
-  const M1 = kur({ fab: fabKur(degis(ink, [['|likely to|may|can|mumkun[a-z]*|muhtemel[a-z]*)', '|likely to)'], ['|only when|as long as|so long as|in case|scenario[a-z]*|senaryo[a-z]*|', '|']])) });
+  const M1 = kur({ fab: fabKur(degis(inkTemel, [['|likely to|may|can|mumkun[a-z]*|muhtemel[a-z]*)', '|likely to)'], ['|only when|as long as|so long as|in case|scenario[a-z]*|senaryo[a-z]*|', '|']])) });
   assert.equal(krr(M1, 'Exports reached 255 billion dollars in 2025.', ['Exports may reach 255 billion dollars in 2025.']), 'supported/eslesti');
   assert.equal(krr(M1, 'PPV is 77%.', ['PPV is 77% only when prevalence is 50%.']), 'supported/eslesti');
-  const F2 = kur({ fab: fabKur(degis(ink, [['if (a.c === a.w) return false; ', '']]), YER_ES_K1) });
+  const F2 = kur({ fab: fabKur(degis(inkTemel, [['if (a.c === a.w) return false; ', '']]), YER_ES_K1) });
   assert.equal(F2.idCumleKapsam('Sudan’s inflation rate was 77% in 2023.', 'South Sudan’s inflation rate was 77% in 2023.'), 1);
-  const F3 = kur({ fab: fabKur(degis(ink, [["if (x.w.indexOf(w) !== 0 || !ID_AD_EK.test(x.w.slice(w.length))) return;", 'if (x.w.indexOf(w) !== 0) return;']]), YER_ES_K1) });
+  const F3 = kur({ fab: fabKur(degis(inkTemel, [["if (x.w.indexOf(w) !== 0 || !ID_AD_EK.test(x.w.slice(w.length))) return;", 'if (x.w.indexOf(w) !== 0) return;']]), YER_ES_K1) });
   assert.equal(F3.idCumleKapsam('Niger’s GDP growth was 2.4% in 2023.', 'Nigeria’s GDP growth was 2.4% in 2023.'), 1);
-  const F4 = kur({ fab: fabKur(degis(ink, [['|| (bilinen && !BV_YER_ES[idAdK(ad)])', '']]), YER_K1) });
+  const F4 = kur({ fab: fabKur(degis(inkTemel, [['|| (bilinen && !BV_YER_ES[idAdK(ad)])', '']]), YER_K1) });
   assert.equal(krr(F4, 'Britain’s inflation averaged 6.7% in 2023.', ['UK inflation averaged 6.7% in 2023, according to Hunt’s autumn statement.']), 'partially_supported/yer');
-  const F5 = kur({ fab: fabKur(degis(ink, [["destek || celiski ? 'karisik' : 'olumsuz'", "destek || celiski || kismi ? 'karisik' : 'olumsuz'"]])) });
+  const F5 = kur({ fab: fabKur(degis(inkTemel, [["destek || celiski ? 'karisik' : 'olumsuz'", "destek || celiski || kismi ? 'karisik' : 'olumsuz'"]])) });
   assert.equal(krr(F5, 'Exports were 255 billion dollars in 2023.', ['Exports were not 255 billion dollars in 2023.', 'Exports were 255 billion dollars.']), 'null/karisik');
 });
 test('KT-K1g ID_OLUMSUZ / ID_OLUMSUZ_FIIL (#50 kopyası) = #53 ON_OLUMSUZ / ON_FIIL (birebir); biri değişirse öteki de', () => {
@@ -328,13 +334,13 @@ test('KT-K1h başarım: 20 kB tek sözcük / sözcük yığını / 540 sayılı 
     F0.idCumleKapsam('Australia’s exports were 255 billion dollars.', p); F0.idYanlar(p); const ms = Date.now() - t0; assert.ok(ms < 600, t.slice(0, 20) + '… ' + ms + ' ms'); });
 });
 test('KT-K1-M mutasyon: kutup hesabı / idCumleKapsam ikinci katı / ID_YAN çapası / uygulayıcı eki geri alınırsa K1a, K1e, K1h, K1b2 düşer', () => {
-  const m1 = degis(ink, [['ktD = idKutup(metin, mBas, cl.t, qK(r), cl.c, idSonraki(CL, ci));', 'ktD = null;']]), F1 = kur({ fab: fabKur(m1) });
+  const m1 = degis(inkTemel, [['ktD = idKutup(metin, mBas, cl.t, qK(r), cl.c, idSonraki(CL, ci));', 'ktD = null;']]), F1 = kur({ fab: fabKur(m1) });
   assert.ok(K1_TERS.every(([m, p]) => krr(F1, m, [p]) === 'supported/eslesti'), 'eski davranış: hepsi destek');
-  const m2 = degis(ink, [['if (v > en && !(y && idKutup(m, MB, t, [y.bas], t, idSonraki(CL, ci)))) en = v;', 'if (v > en) en = v;']]);
+  const m2 = degis(inkTemel, [['if (v > en && !(y && idKutup(m, MB, t, [y.bas], t, idSonraki(CL, ci)))) en = v;', 'if (v > en) en = v;']]);
   const r = uzlasma('İhracat 255 milyar dolar oldu [1]', 'İhracat 255 milyar dolar olmadı.', 'Kaynakta yok.', 'tr', fabKur(m2), true); assert.deepEqual([r.once, r.sonra], [1, 0], 'eski davranış: eski kayıtla uyarı sessizce kalkar');
-  const m3 = degis(ink, [['|(?<![\\p{L}])\\p{L}{2,}[ry]ken\\s/giu;', '|\\p{L}{2,}[ry]ken\\s/giu;']]), F3 = kur({ fab: fabKur(m3) }), t0 = Date.now(); F3.idYanlar('A' + 'a'.repeat(20000) + '’s 5%');
+  const m3 = degis(inkTemel, [['|(?<![\\p{L}])\\p{L}{2,}[ry]ken\\s/giu;', '|\\p{L}{2,}[ry]ken\\s/giu;']]), F3 = kur({ fab: fabKur(m3) }), t0 = Date.now(); F3.idYanlar('A' + 'a'.repeat(20000) + '’s 5%');
   assert.ok(Date.now() - t0 > 600, 'çapasız ID_YAN 20 kB tek sözcükte karesel');
-  const m4 = degis(ink, [['!ID_OLUMSUZ_DEGIL.test(w) && !ID_OLUMSUZ_EN.test(w) && ID_OLUMSUZ_FIIL.test(w)', '!ID_OLUMSUZ_DEGIL.test(w) && ID_OLUMSUZ_FIIL.test(w)'],
+  const m4 = degis(inkTemel, [['!ID_OLUMSUZ_DEGIL.test(w) && !ID_OLUMSUZ_EN.test(w) && ID_OLUMSUZ_FIIL.test(w)', '!ID_OLUMSUZ_DEGIL.test(w) && ID_OLUMSUZ_FIIL.test(w)'],
     ['hypothetical[a-z]*|in the event|only when|', 'hypothetical[a-z]*|in the event|would|only when|'], ['!ID_KOSUL_DEGIL[w] && !ID_KOSUL_EN.test(w) && ID_KOSUL_FIIL.test(w)', '!ID_KOSUL_DEGIL[w] && ID_KOSUL_FIIL.test(w)']]);
   const F4 = kur({ fab: fabKur(m4) });
   assert.deepEqual(K1_EN.map(([m, p]) => krr(F4, m, [p])), ['null/olumsuz', 'null/olumsuz', 'null/olumsuz', 'partially_supported/kosul', 'supported/eslesti', 'partially_supported/kosul'],
@@ -349,8 +355,9 @@ const K2_AYRI = [
   ['Solar installed capacity reached 27 GW.', 'Solar investment accelerated. Wind installed capacity reached 27 GW.', 'en']];
 const G20 = ["Köprü 1915'te açıldı.", 'Köprü 1915 yılında hizmete girdi.'];      /* tests/sunum-iddia-dogrulama.js G kümesi madde 20 (beklenen supported) */
 test('KT-K2a konu boşluğu (belgelenen sınır): ayrı cümlede yakın özne → idKarar destek kalır AMA onaysız atıf / uyarı uzlaşması yok (idCumleKapsam < 1)', () => {
-  K2_AYRI.forEach(([l, p, dil]) => { assert.equal(krr(F0, l, [p]), 'supported/eslesti', 'idKarar değişmedi (sınır): ' + l); assert.ok(F0.idCumleKapsam(l, p) < 1, 'cümle kapsamı < 1: ' + l);
-    const F = kur({ deck: tekDeste(l, p, dil) }), mk = mevcut(F, l); assert.ok(mk && mk.tam === false && mk.tek === false, 'onaysız değil: ' + l); assert.equal(atifdz(F).tekKaynak, 0, 'onayla: ' + l); });
+  const FT0 = kur({ fab: FABT });
+  K2_AYRI.forEach(([l, p, dil]) => { assert.equal(krr(FT0, l, [p]), 'supported/eslesti', 'idKarar değişmedi (sınır): ' + l); assert.ok(FT0.idCumleKapsam(l, p) < 1, 'cümle kapsamı < 1: ' + l);
+    const F = kur({ fab: FABT, deck: tekDeste(l, p, dil) }), mk = mevcut(F, l); assert.ok(mk && mk.tam === false && mk.tek === false, 'onaysız değil: ' + l); assert.equal(atifdz(F).tekKaynak, 0, 'onayla: ' + l); });
 });
 test('KT-K2b gerekçe: idKarar kapısı sıkılaşırsa (kapsam ≥ 0,5 → ≥ 1) konu boşluğu kapanırdı AMA G20 parafrazı ("açıldı" ↔ "hizmete girdi") desteğini yitirir; bu yüzden kapı değişmedi', () => {
   assert.equal(krr(F0, G20[0], [G20[1]]), 'supported/eslesti', 'G20 bugün destekli');
@@ -389,9 +396,9 @@ test('KT-K4b R1-06 onaysız atıf: özel ad birebir değilse cümle tam kapsamaz
     .forEach(([m, q]) => assert.equal(FY.idCumleKapsam(m, q), 1, m));
 });
 test('KT-K4-M mutasyon: iyelik bvYerler\'e geri, özel ad denetimi kaldırılırsa K4a/K4b düşer', () => {
-  const m1 = degis(ink, [['var Yc = idYerler(metin), bil = typeof BV_YER_ES !== \'undefined\' && Yc.every(function (y) { return BV_YER_ES[idAdK(y)]; }); if (Yc.length && idYerler(cumle, bil).length', 'var Yc = bvYerler(metin); if (Yc.length && bvYerler(cumle).length']]), F1 = kur({ fab: fabKur(m1, YER_K1) });
+  const m1 = degis(inkTemel, [['var Yc = idYerler(metin), bil = typeof BV_YER_ES !== \'undefined\' && Yc.every(function (y) { return BV_YER_ES[idAdK(y)]; }); if (Yc.length && idYerler(cumle, bil).length', 'var Yc = bvYerler(metin); if (Yc.length && bvYerler(cumle).length']]), F1 = kur({ fab: fabKur(m1, YER_K1) });
   assert.ok(K4_YER.every(([m, p]) => krr(F1, m, [p]) === 'supported/eslesti'), 'eski davranış: iyelik görülmez');
-  const m2 = degis(ink, [['      if (AD.length && !idAdVar(AD, t, m)) return;', '']]), F2 = kur({ fab: fabKur(m2, YER_ES_K1) });
+  const m2 = degis(inkTemel, [['      if (AD.length && !idAdVar(AD, t, m)) return;', '']]), F2 = kur({ fab: fabKur(m2, YER_ES_K1) });
   assert.equal(F2.idCumleKapsam('Australia: unemployment rate 5.1%.', 'Austria unemployment rate was 5.1%.'), 1, 'eski davranış: başlık');
   assert.equal(F2.idCumleKapsam('Australia’s unemployment rate was 5.1%.', 'Austria’s unemployment rate was 5.1%.'), 1, 'eski davranış: kokEs öneki');
 });

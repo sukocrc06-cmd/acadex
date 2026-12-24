@@ -208,7 +208,7 @@ test('FIX-07 sunucu ↔ istemci kopyaları birebir (KN_YZ/KK_YZ, başlık, toplu
   const kp = cut('const knParazit = ', 'const knSinif = ', SRV_TS), yol = kp.slice(kp.indexOf('  if (/') + 6, kp.indexOf('.test(p)) return true;')); assert.ok(yol.length > 8, 'sunucu tuzak yol kuralı'); assert.equal(String(KK.KK_PARAZIT_YOL), yol);
   [['https://covid.fabriciano.mg.gov.br/official-origin/npv-and-irr-in-excel-a-quick-guide-1767648042', 'NPV'], ['https://grokipedia.com/page/X', 'X — Grokipedia'], ['https://enipedia.org/wiki/x', 'x'], ['https://pubmed.ncbi.nlm.nih.gov/1/', 'RETRACTED: X'], ['https://www.energy.gov/a', 'A'], ['https://docs.python.org/3/', 'Docs']]
     .forEach(([u, t]) => { const U = new URL(u); assert.equal(KK.kkNitelik(U.hostname.replace(/^www\./, ''), U.pathname, t), KN.knSinif(u, t, ''), 'istemci ≠ sunucu: ' + u); });      /* istemci imzası (alan adı, yol, başlık) */
-  assert.match(INK, /\n  var KK_SURUM = 6;/, 'KK_SURUM 6 (eski kalite kaydı yeniden hesaplanır)'); ['yz', 'topluluk', 'parazit'].forEach((k) => assert.equal(KK.KK_ZAYIF[k], 1, k)); assert.ok(!KK.KK_ZAYIF.geri, 'geri çekilmiş "zayıf tür" değil, ayrı uyarı');
+  assert.match(INK, /\n  var KK_SURUM = 8;/, 'KK_SURUM 8 (eski kalite kaydı yeniden hesaplanır; v3.0: 6 → 8)'); ['yz', 'topluluk', 'parazit'].forEach((k) => assert.equal(KK.KK_ZAYIF[k], 1, k)); assert.ok(!KK.KK_ZAYIF.geri, 'geri çekilmiş "zayıf tür" değil, ayrı uyarı');
   assert.match(INK, /SOURCE_RETRACTED: \['warning'/); assert.match(INK, /SOURCE_WEAK_TYPE: \['info'/);
 });
 test('FIX-07 künye başlığı: başlık yerine gelen adres / %-kodlu yol okunur hâle gelir (ek ve kimlik numarası atılır); okunur başlık değişmez; harf kalmazsa alan adı', () => {
@@ -363,7 +363,7 @@ test('T19/T20 FIX-07 aday sıralaması (gerçek işleyici): geri çekilmiş yay�
 
 test('T19-M mutasyon: FIX-07 geri çekilme süzgeci kaldırılırsa geri çekilmiş yayın yazım istemine girer', async () => {
   const K2 = [kaynak('RETRACTED: Finite element accuracy study', 'https://pubs.example.org/fe-retracted', 1.0), kaynak('Finite element method lecture notes', 'https://ocw.example.edu/fem-notes', 0.9), kaynak('Finite volume method', 'https://b.example/fv', 0.9), kaynak('Finite difference method', 'https://c.example/fd', 0.9)];
-  const S = HZ.degis(HZ.derle(HZ.SRV_K), '.filter((r) => r._kn !== "geri")', '.filter((r) => true)');
+  const S = HZ.degis(HZ.derle(HZ.SRV_K), '.filter((r) => r._kn !== "geri" && !KN_DAYANAK_DISI.has(r._kn))', '.filter((r) => true)')      /* v3.0: süzgeç dayanak-dışı sınıfla birleşti; mutasyon iki koşulu birlikte kaldırır (yalnız geri çekilme kanıtı için aynı etki) */;
   const r = await HZ.kos(GOV, { yazim: YZ([FE, FV, FD, OZ]), anlam: 'ok', kaynaklar: K2, srv: S }); const us = (r.iz.find((x) => x.p === 'gemini' && x.gorev === 'yazim') || {}).us || '';
   assert.ok(/RETRACTED: Finite element/.test(us), 'mutasyonda geri çekilmiş yayın modele gider');
 });

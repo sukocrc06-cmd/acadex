@@ -1,0 +1,725 @@
+[
+ {
+  "id": "m01",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "toplam",
+  "satirlar": [
+   "The farm harvested 120 kg of apples, 80 kg of pears and 45 kg of plums. Total harvest: 255 kg."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 245.0,
+   "birim": "kg"
+  },
+  "sunulan_sonuc": {
+   "deger": 255.0,
+   "birim": "kg"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m02",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "toplam",
+  "satirlar": [
+   "Maria saved 300 euros in January and 450 euros in February. Together she saved 740 euros."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 750.0,
+   "birim": "euro"
+  },
+  "sunulan_sonuc": {
+   "deger": 740.0,
+   "birim": "euro"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m03",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "fark",
+  "satirlar": [
+   "The class has 28 students and 11 are absent. The remaining students present number 15."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "diff",
+  "beklenen_sonuc": {
+   "deger": 17.0,
+   "birim": "students"
+  },
+  "sunulan_sonuc": {
+   "deger": 15.0,
+   "birim": "students"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m04",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "ortalama",
+  "satirlar": [
+   "Three machines run for 6, 8 and 10 hours. The average runtime is 9 hours."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "mean",
+  "beklenen_sonuc": {
+   "deger": 8.0,
+   "birim": "hours"
+  },
+  "sunulan_sonuc": {
+   "deger": 9.0,
+   "birim": "hours"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m05",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "tr",
+  "aile": "fark",
+  "satirlar": [
+   "Mehmet’in maaşı 25.000 TL, kirası 9.000 TL. Kira çıkarıldığında kalan 15.000 TL."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "diff",
+  "beklenen_sonuc": {
+   "deger": 16000.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 15000.0,
+   "birim": "TL"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m06",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "carpim",
+  "satirlar": [
+   "Each box holds 24 bottles; with 7 boxes the total comes to 160 bottles."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "prod",
+  "beklenen_sonuc": {
+   "deger": 168.0,
+   "birim": "bottles"
+  },
+  "sunulan_sonuc": {
+   "deger": 160.0,
+   "birim": "bottles"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m07",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "oran",
+  "satirlar": [
+   "A train covers 240 km in 4 hours, so its average speed is 70 km/h."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "speed",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "ratio",
+  "beklenen_sonuc": {
+   "deger": 60.0,
+   "birim": "km/h"
+  },
+  "sunulan_sonuc": {
+   "deger": 70.0,
+   "birim": "km/h"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m08",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "pay",
+  "satirlar": [
+   "Shares by region: North 35%, South 40%, East 20%. Together the regions account for 100%."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 95.0,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 100.0,
+   "birim": "%"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m09",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "fark",
+  "satirlar": [
+   "The budget was 50,000 USD and spending reached 32,000 USD. The difference is 21,000 USD."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "diff",
+  "beklenen_sonuc": {
+   "deger": 18000.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 21000.0,
+   "birim": "USD"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m10",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "ortalama",
+  "satirlar": [
+   "Scores were 62, 70, 78 and 90. The mean score was 78."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "mean",
+  "beklenen_sonuc": {
+   "deger": 75.0,
+   "birim": "points"
+  },
+  "sunulan_sonuc": {
+   "deger": 78.0,
+   "birim": "points"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m11",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "toplam",
+  "satirlar": [
+   "The recipe needs 3 cups of flour and 2 cups of sugar, which comes to 6 cups in total."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 5.0,
+   "birim": "cups"
+  },
+  "sunulan_sonuc": {
+   "deger": 6.0,
+   "birim": "cups"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m12",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "zincir",
+  "satirlar": [
+   "Q1 sales were 100 units, Q2 sales were 150 units and Q3 sales were 50 units. The three quarters total 280 units.",
+   "Without Q3 (50 units), the first half totals 230 units."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "bulgu",
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "multi_step",
+  "izinli_sayilar": [
+   230,
+   250
+  ],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 300.0,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 280.0,
+   "birim": "units"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m13",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "toplam",
+  "satirlar": [
+   "The farm harvested 120 kg of apples, 80 kg of pears and 45 kg of plums. Total harvest: 245 kg."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 245.0,
+   "birim": "kg"
+  },
+  "sunulan_sonuc": {
+   "deger": 245.0,
+   "birim": "kg"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m14",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "toplam",
+  "satirlar": [
+   "Maria saved 300 euros in January and 450 euros in February. Together she saved 750 euros."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 750.0,
+   "birim": "euro"
+  },
+  "sunulan_sonuc": {
+   "deger": 750.0,
+   "birim": "euro"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m15",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "fark",
+  "satirlar": [
+   "The class has 28 students and 11 are absent. The remaining students present number 17."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "diff",
+  "beklenen_sonuc": {
+   "deger": 17.0,
+   "birim": "students"
+  },
+  "sunulan_sonuc": {
+   "deger": 17.0,
+   "birim": "students"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m16",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "ortalama",
+  "satirlar": [
+   "Three machines run for 6, 8 and 10 hours. The average runtime is 8 hours."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "mean",
+  "beklenen_sonuc": {
+   "deger": 8.0,
+   "birim": "hours"
+  },
+  "sunulan_sonuc": {
+   "deger": 8.0,
+   "birim": "hours"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m17",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "tr",
+  "aile": "fark",
+  "satirlar": [
+   "Mehmet’in maaşı 25.000 TL, kirası 9.000 TL. Kira çıkarıldığında kalan 16.000 TL."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "diff",
+  "beklenen_sonuc": {
+   "deger": 16000.0,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 16000.0,
+   "birim": "TL"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m18",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "carpim",
+  "satirlar": [
+   "Each box holds 24 bottles; with 7 boxes the total comes to 168 bottles."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "prod",
+  "beklenen_sonuc": {
+   "deger": 168.0,
+   "birim": "bottles"
+  },
+  "sunulan_sonuc": {
+   "deger": 168.0,
+   "birim": "bottles"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m19",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "oran",
+  "satirlar": [
+   "A train covers 240 km in 4 hours, so its average speed is 60 km/h."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "speed",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "ratio",
+  "beklenen_sonuc": {
+   "deger": 60.0,
+   "birim": "km/h"
+  },
+  "sunulan_sonuc": {
+   "deger": 60.0,
+   "birim": "km/h"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m20",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "pay",
+  "satirlar": [
+   "Shares by region: North 35%, South 40%, East 20%. Together the regions account for 95%."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 95.0,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 95.0,
+   "birim": "%"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m21",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "fark",
+  "satirlar": [
+   "The budget was 50,000 USD and spending reached 32,000 USD. The difference is 18,000 USD."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "diff",
+  "beklenen_sonuc": {
+   "deger": 18000.0,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 18000.0,
+   "birim": "USD"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m22",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "ortalama",
+  "satirlar": [
+   "Scores were 62, 70, 78 and 90. The mean score was 75."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "mean",
+  "beklenen_sonuc": {
+   "deger": 75.0,
+   "birim": "points"
+  },
+  "sunulan_sonuc": {
+   "deger": 75.0,
+   "birim": "points"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m23",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "toplam",
+  "satirlar": [
+   "The recipe needs 3 cups of flour and 2 cups of sugar, which comes to 5 cups in total."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 5.0,
+   "birim": "cups"
+  },
+  "sunulan_sonuc": {
+   "deger": 5.0,
+   "birim": "cups"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m24",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "zincir",
+  "satirlar": [
+   "Q1 sales were 100 units, Q2 sales were 150 units and Q3 sales were 50 units. The three quarters total 300 units.",
+   "Without Q3 (50 units), the first half totals 250 units."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "multi_step",
+  "izinli_sayilar": [
+   250
+  ],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 300.0,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 300.0,
+   "birim": "units"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m25",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "alt-toplam",
+  "satirlar": [
+   "Sales were 100, 150 and 50 units. Q1 and Q2 together sold 250 units."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "sum",
+  "beklenen_sonuc": {
+   "deger": 250.0,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 250.0,
+   "birim": "units"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m26",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "carpim",
+  "satirlar": [
+   "The city has 4 districts of 20,000 people each; the total population is 80,000."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": "prod",
+  "beklenen_sonuc": {
+   "deger": 80000.0,
+   "birim": "people"
+  },
+  "sunulan_sonuc": {
+   "deger": 80000.0,
+   "birim": "people"
+  },
+  "girdiler": []
+ },
+ {
+  "id": "m27",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "bilesik",
+  "satirlar": [
+   "Growth was 5% in 2020 and 7% in 2021. In total, the economy grew 12.4% over the period."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "girdiler": []
+ },
+ {
+  "id": "m28",
+  "kategori": "P",
+  "alan": "karma",
+  "dil": "en",
+  "aile": "dis-sayi",
+  "satirlar": [
+   "The firm sold 40 and 55 units. The total market for the region was 900 units."
+  ],
+  "tablo": null,
+  "onceki_beklenen": "temiz",
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": null,
+  "izinli_sayilar": [],
+  "tolerans": 0.0005,
+  "kayit_islem": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "girdiler": []
+ }
+]

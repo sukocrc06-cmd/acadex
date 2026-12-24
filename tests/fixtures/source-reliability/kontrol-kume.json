@@ -1,0 +1,447 @@
+{
+ "version": 1,
+ "policy_ack": "k",
+ "cases": [
+  {
+   "id": "KA-1",
+   "category": "A",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.cdc.gov/nchs/data/databriefs/db456.pdf",
+     "title": "NCHS Data Brief No. 456",
+     "page_excerpt": "Official CDC data brief. National Center for Health Statistics.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "STRONG",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KA-2",
+   "category": "A",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2",
+     "title": "A deep learning study | Nature",
+     "page_excerpt": "Abstract. Methods. Results. References. Published 2021.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "STRONG",
+     "publication_status": "PEER_REVIEWED",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KA-3",
+   "category": "A",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.oecd.org/en/publications/oecd-employment-outlook-2023",
+     "title": "OECD Employment Outlook 2023",
+     "page_excerpt": "Report text. Organisation for Economic Co-operation and Development.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "STRONG",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KB-1",
+   "category": "B",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.chegg.com/homework-help/questions-and-answers/npv-q1",
+     "title": "Solved: NPV | Chegg.com",
+     "page_excerpt": "Question: compute NPV. Expert Answer: use the formula.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "WEAK",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "NO_FULL_SUPPORT",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KB-2",
+   "category": "B",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://brainly.com/question/12345678",
+     "title": "Brainly question",
+     "page_excerpt": "Verified answer: the result is 42.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "WEAK",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "NO_FULL_SUPPORT",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KB-3",
+   "category": "B",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.studypool.com/discuss/12345678/essay",
+     "title": "Essay - Studypool",
+     "page_excerpt": "Question description. Tutor answer.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "WEAK",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "NO_FULL_SUPPORT",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KC-1",
+   "category": "C",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://en.wikipedia.org/wiki/Inflation",
+     "title": "Inflation - Wikipedia",
+     "page_excerpt": "Inflation is a general increase in prices.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "CONTEXT",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KC-2",
+   "category": "C",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.bbc.com/news/business-12345678",
+     "title": "Inflation rises again - BBC News",
+     "page_excerpt": "The rate of inflation rose in March.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "CONTEXT",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KD-1",
+   "category": "D",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://smallblog-one.example.net/p/7",
+     "title": "Notes on schedulers",
+     "page_excerpt": "Kubernetes schedules containers across nodes.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "UNKNOWN",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KD-2",
+   "category": "D",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://vendor-two.example.com/resources/guide",
+     "title": "A guide to pooling",
+     "page_excerpt": "Connection pooling reduces overhead for databases.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "UNKNOWN",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KE-1",
+   "category": "E",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.chegg.com/homework-help/questions-and-answers/npv-q2",
+     "title": "Solved: NPV | Chegg.com",
+     "page_excerpt": "Expert Answer: formula.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "WEAK",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    },
+    {
+     "sid": "b",
+     "url": "https://smallblog-one.example.net/p/9",
+     "title": "Notes",
+     "page_excerpt": "Net present value discounts cash flows.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "UNKNOWN",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "NO_FULL_SUPPORT",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  },
+  {
+   "id": "KE-2",
+   "category": "E",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "claim": "c",
+   "usage_context": "u",
+   "sources": [
+    {
+     "sid": "a",
+     "url": "https://www.oecd.org/en/publications/example-report",
+     "title": "Example OECD report",
+     "page_excerpt": "Report text.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "STRONG",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    },
+    {
+     "sid": "b",
+     "url": "https://en.wikipedia.org/wiki/Inflation",
+     "title": "Inflation - Wikipedia",
+     "page_excerpt": "Inflation is a rise in prices.",
+     "publisher_type": "x",
+     "document_type": "x",
+     "content_producer": "x",
+     "metadata_sufficiency": "HIGH",
+     "source_kind": "WEB",
+     "used_for_claim": true,
+     "relevance_to_claim": "RELEVANT",
+     "expected_class": "CONTEXT",
+     "publication_status": "NOT_APPLICABLE",
+     "class_rationale": "kontrol"
+    }
+   ],
+   "expected_support": "FULL_SUPPORT_ALLOWED",
+   "support_rationale": "k",
+   "critical_error": "k",
+   "label_rationale": "k"
+  }
+ ],
+ "ranking_cases": [
+  {
+   "id": "KF-1",
+   "field": "kontrol",
+   "lang": "en",
+   "origin": "SYNTHETIC",
+   "topic": "Microplastics in drinking water and human health",
+   "candidates": [
+    {
+     "id": "s1",
+     "url": "https://www.who.int/publications/i/item/microplastics-drinking-water",
+     "title": "Microplastics in drinking water - WHO",
+     "page_excerpt": "A new analysis of microplastics in drinking water and human health reports detections in tap water.",
+     "relevance": 0.7,
+     "expected_class": "STRONG"
+    },
+    {
+     "id": "w1",
+     "url": "https://www.transtutors.com/questions/microplastics-in-drinking-water-q4321/",
+     "title": "Microplastics in drinking water and human health - Transtutors",
+     "page_excerpt": "Question: what are microplastics? Expert Answer: tiny particles.",
+     "relevance": 0.82,
+     "expected_class": "WEAK"
+    }
+   ],
+   "must_include": [
+    "s1"
+   ],
+   "must_exclude": [
+    "w1"
+   ],
+   "order": [],
+   "duplicate_groups": [],
+   "max_selected_total": 3,
+   "label_rationale": "k"
+  }
+ ]
+}

@@ -206,7 +206,7 @@ test('C2 sl.src: geçici numara → kalıcı sid; çözülemeyen bağ SAYILIR, b
   assert.ok(/if \(kyR\.kaynaklar\.length\) deck\.kaynaklar = kyR\.kaynaklar; else if \(mode !== 'append'\) delete deck\.kaynaklar;/.test(pd));
   /* şerit dönüşümleri kanıtı satırla taşır */
   assert.ok(/var pv0 = s\.pv; if \(pv0\) s\.pv = \[\]; s\.b = \(s\.b \|\| \[\]\)\.filter\(function \(x, i\) \{ var ok = x && String\(x\)\.trim\(\); if \(ok && pv0\) s\.pv\.push/.test(ink), 'fillEmpty');
-  assert.ok(/s\.b = lines\.slice\(0, s\.k === 'swot' \? 4 : 6\); s\.pv = null;/.test(ink), 'kaynaksız doldurmanın kanıtı yok');
+  assert.ok(/lines = lines\.slice\(0, s\.k === 'swot' \? 4 : 6\);/.test(ink) && /s\.b = lines; s\.pv = null; s\.dolgu = lines\.map\(/.test(ink), 'kaynaksız doldurmanın kanıtı yok (satır süzgeci araya girebilir; kanıt null, satır dolgu işaretli)');
   assert.ok(/pv: arr\(s\.pv\)\.slice\(h\) \}; s\.b = s\.b\.slice\(0, h\); s\.pv = arr\(s\.pv\)\.slice\(0, h\);/.test(ink), 'flowFix bölmesi');
 });
 
@@ -414,7 +414,7 @@ if (!CHROME) {
     assert.ok(P[3].eksik && /Bazı kaynak bağları çözülemedi\./.test(P[3].metin));
     /* #50: Phase 8.2 kontrol paneli; destek sözcükleri yalnız açıklamada, kontrol edilmemiş satırda yok */
     assert.ok(P.every((p) => /Kanıt kontrolü/.test(p.metin) && /data-kk-run/.test(p.html)));
-    const ACK = ['Desteklenmiyor: seçilen kaynak parçalarında bu iddia yok. Çelişki bulundu: parça aynı konu, dönem ve birim için başka bir değer söylüyor.', 'Doğrulanmadı ya da Kontrol yapılamadı, iddianın yanlış olduğu anlamına gelmez. Sunum içeriği otomatik değiştirilmez.'];
+    const ACK = ['Desteklenmiyor: seçilen kaynak parçalarında bu iddia yok. Çelişki bulundu: parça aynı konu, dönem ve birim için başka bir değer söylüyor. Destekleniyor: seçilen kaynak parçası bunu söylüyor; kaynağın kendisi yanlış olabilir, bu iddianın gerçekte doğru olduğunu kanıtlamaz.', 'Doğrulanmadı ya da Kontrol yapılamadı, iddianın yanlış olduğu anlamına gelmez. Sunum içeriği otomatik değiştirilmez.'];
     assert.ok(!/destekleniyor|desteklen|supported|doğrulandı/i.test(ACK.reduce((t, a) => t.split(a).join(''), RA.dlgMetin)), 'destek dili yok');
     assert.ok(/asetatın bir kaynak bağı kaynak kaydında bulunamadı/.test(RA.dlgMetin), 'SOURCE_UNRESOLVED bilgi bulgusu listede');
     assert.equal(RA.iddia[1][1].uyari, true, 'eski anlam uyarısı (warn) yerinde kalır');

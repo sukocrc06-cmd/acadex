@@ -1,0 +1,925 @@
+{
+ "set": "V11-B-gelistirme",
+ "belirsiz": [
+  {
+   "id": "KB-01",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Depodan 120 ton çıktı, depoya 95 ton girdi.",
+    "Net fark 25 ton'dur."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 120,
+     "birim": "ton"
+    },
+    {
+     "ad": "b",
+     "deger": 95,
+     "birim": "ton"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 25,
+    "birim": "ton"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-02",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "The shop paid out 300 dollars and received 450 dollars.",
+    "The net difference is 150 dollars."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 300,
+     "birim": "dollars"
+    },
+    {
+     "ad": "b",
+     "deger": 450,
+     "birim": "dollars"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 150,
+    "birim": "dollars"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-03",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "The program enrolled 800 members and lost 650 members.",
+    "The net difference is 150 members."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 800,
+     "birim": "members"
+    },
+    {
+     "ad": "b",
+     "deger": 650,
+     "birim": "members"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 150,
+    "birim": "members"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-04",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Yeni abone sayısı 1.200, ayrılan abone sayısı 1.350 oldu.",
+    "Net fark 150 abonedir."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 1200,
+     "birim": "abone"
+    },
+    {
+     "ad": "b",
+     "deger": 1350,
+     "birim": "abone"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 150,
+    "birim": "abone"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-05",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "The account was credited with 5,000 USD and debited 7,500 USD.",
+    "The net difference is 2,500 USD."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 5000,
+     "birim": "USD"
+    },
+    {
+     "ad": "b",
+     "deger": 7500,
+     "birim": "USD"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 2500,
+    "birim": "USD"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-06",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Ocak ayında 40 bin TL alındı, 55 bin TL verildi.",
+    "Net fark 15 bin TL'dir."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 40000,
+     "birim": "TL"
+    },
+    {
+     "ad": "b",
+     "deger": 55000,
+     "birim": "TL"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 15000,
+    "birim": "TL"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-07",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "The fund bought 90 shares and sold 130 shares.",
+    "The net difference is 40 shares."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 90,
+     "birim": "shares"
+    },
+    {
+     "ad": "b",
+     "deger": 130,
+     "birim": "shares"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 40,
+    "birim": "shares"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-08",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Müzeye giren ziyaretçi 3.400, çıkan ziyaretçi 3.150 oldu.",
+    "Net fark 250 kişidir."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 3400,
+     "birim": "kişi"
+    },
+    {
+     "ad": "b",
+     "deger": 3150,
+     "birim": "kişi"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 250,
+    "birim": "kişi"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-09",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Imports were 60 million euros and exports were 85 million euros.",
+    "The net difference is 25 million euros."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 60,
+     "birim": "million euros"
+    },
+    {
+     "ad": "b",
+     "deger": 85,
+     "birim": "million euros"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 25,
+    "birim": "million euros"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-10",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Hesaba 8.000 TL yattı, 9.500 TL çekildi.",
+    "Net fark 1.500 TL'dir."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 8000,
+     "birim": "TL"
+    },
+    {
+     "ad": "b",
+     "deger": 9500,
+     "birim": "TL"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 1500,
+    "birim": "TL"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-11",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "The patient gained 18 points and lost 30 points on the scale.",
+    "The net difference is 12 points."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 18,
+     "birim": "points"
+    },
+    {
+     "ad": "b",
+     "deger": 30,
+     "birim": "points"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 12,
+    "birim": "points"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-12",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Fabrika 450 adet üretti, 500 adet sevk etti.",
+    "Net fark 50 adettir."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 450,
+     "birim": "adet"
+    },
+    {
+     "ad": "b",
+     "deger": 500,
+     "birim": "adet"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 50,
+    "birim": "adet"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-13",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Team A scored 25 and team B scored 40.",
+    "The net difference is 15."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 25,
+     "birim": "points"
+    },
+    {
+     "ad": "b",
+     "deger": 40,
+     "birim": "points"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 15,
+    "birim": "points"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  },
+  {
+   "id": "KB-14",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Birinci vardiya 64 paket, ikinci vardiya 79 paket işledi.",
+    "Net fark 15 pakettir."
+   ],
+   "beklenen_karar": "AMBIGUOUS",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 64,
+     "birim": "paket"
+    },
+    {
+     "ad": "b",
+     "deger": 79,
+     "birim": "paket"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": null,
+   "sunulan_sonuc": {
+    "deger": 15,
+    "birim": "paket"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "isaret_belirsiz"
+  }
+ ],
+ "pozitif": [
+  {
+   "id": "KP-01",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Stock grew from 80 units to 95 units.",
+    "The net difference is 15 units."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 80,
+     "birim": "units"
+    },
+    {
+     "ad": "b",
+     "deger": 95,
+     "birim": "units"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 15,
+    "birim": "units"
+   },
+   "sunulan_sonuc": {
+    "deger": 15,
+    "birim": "units"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-02",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Stok 80 birimden 95 birime çıktı.",
+    "Net fark 15 birimdir."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 80,
+     "birim": "birim"
+    },
+    {
+     "ad": "b",
+     "deger": 95,
+     "birim": "birim"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 15,
+    "birim": "birim"
+   },
+   "sunulan_sonuc": {
+    "deger": 15,
+    "birim": "birim"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-03",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Gelir 40 milyon TL, gider 25 milyon TL oldu.",
+    "Net fark 15 milyon TL'dir."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 40,
+     "birim": "milyon TL"
+    },
+    {
+     "ad": "b",
+     "deger": 25,
+     "birim": "milyon TL"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 15,
+    "birim": "milyon TL"
+   },
+   "sunulan_sonuc": {
+    "deger": 15,
+    "birim": "milyon TL"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-04",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Revenue was 70 and costs were 45.",
+    "The net difference is 25."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 70,
+     "birim": "points"
+    },
+    {
+     "ad": "b",
+     "deger": 45,
+     "birim": "points"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 25,
+    "birim": "points"
+   },
+   "sunulan_sonuc": {
+    "deger": 25,
+    "birim": "points"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-05",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Sales rose from 120 to 150.",
+    "The net difference is 30."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 120,
+     "birim": "units"
+    },
+    {
+     "ad": "b",
+     "deger": 150,
+     "birim": "units"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 30,
+    "birim": "units"
+   },
+   "sunulan_sonuc": {
+    "deger": 30,
+    "birim": "units"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-06",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Kasaya 25 milyon TL girdi, 40 milyon TL çıktı.",
+    "Mutlak fark 15 milyon TL'dir."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 25,
+     "birim": "milyon TL"
+    },
+    {
+     "ad": "b",
+     "deger": 40,
+     "birim": "milyon TL"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 15,
+    "birim": "milyon TL"
+   },
+   "sunulan_sonuc": {
+    "deger": 15,
+    "birim": "milyon TL"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-07",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Temperature fell from 20 to 12 degrees.",
+    "The net difference is 9 degrees."
+   ],
+   "beklenen_karar": "VERIFIED_INCORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 20,
+     "birim": "degrees"
+    },
+    {
+     "ad": "b",
+     "deger": 12,
+     "birim": "degrees"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 8,
+    "birim": "degrees"
+   },
+   "sunulan_sonuc": {
+    "deger": 9,
+    "birim": "degrees"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "yanlış işlem"
+  },
+  {
+   "id": "KP-08",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Gelir 40 milyon TL, gider 25 milyon TL oldu.",
+    "Net fark 12 milyon TL'dir."
+   ],
+   "beklenen_karar": "VERIFIED_INCORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 40,
+     "birim": "milyon TL"
+    },
+    {
+     "ad": "b",
+     "deger": 25,
+     "birim": "milyon TL"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 15,
+    "birim": "milyon TL"
+   },
+   "sunulan_sonuc": {
+    "deger": 12,
+    "birim": "milyon TL"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": "yanlış işlem"
+  },
+  {
+   "id": "KP-09",
+   "kategori": "B",
+   "alan": "",
+   "dil": "en",
+   "aile": "sum",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Two shipments carried 30 and 45 crates.",
+    "Together that is 75 crates."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 30,
+     "birim": "crates"
+    },
+    {
+     "ad": "b",
+     "deger": 45,
+     "birim": "crates"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 75,
+    "birim": "crates"
+   },
+   "sunulan_sonuc": {
+    "deger": 75,
+    "birim": "crates"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  },
+  {
+   "id": "KP-10",
+   "kategori": "B",
+   "alan": "",
+   "dil": "tr",
+   "aile": "diff",
+   "yapi": "previous_sentence",
+   "iddia_yeri": "text",
+   "satirlar": [
+    "Satış 12 bin adetten 15 bin adede çıktı.",
+    "Net artış 3 bin adettir."
+   ],
+   "beklenen_karar": "VERIFIED_CORRECT",
+   "girdiler": [
+    {
+     "ad": "a",
+     "deger": 12000,
+     "birim": "adet"
+    },
+    {
+     "ad": "b",
+     "deger": 15000,
+     "birim": "adet"
+    }
+   ],
+   "ref_ifade": null,
+   "beklenen_sonuc": {
+    "deger": 3000,
+    "birim": "adet"
+   },
+   "sunulan_sonuc": {
+    "deger": 3000,
+    "birim": "adet"
+   },
+   "tolerans": 0,
+   "izinli_sayilar": [],
+   "donusum": false,
+   "adim_sayisi": 1,
+   "hata_turu": ""
+  }
+ ]
+}

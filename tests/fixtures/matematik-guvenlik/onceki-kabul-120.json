@@ -1,0 +1,5100 @@
+[
+ {
+  "id": "SL-001",
+  "kategori": "B",
+  "alan": "mühendislik",
+  "dil": "tr",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Köprü bakım programının net bugünkü değeri +2,6 milyon TL olarak hesaplandı.",
+   "NBD pozitif olduğundan program değer yaratmaktadır."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "npv",
+    "deger": 2600000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "npv",
+  "beklenen_sonuc": {
+   "deger": 2600000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 2600000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "beklenen_yargi": "pozitif",
+  "sunulan_yargi": "pozitif",
+  "not": "NBD pozitif, sonuç 'değer yaratır': tutarlı."
+ },
+ {
+  "id": "SL-002",
+  "kategori": "E",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "The table breaks down the external balance.",
+   "The combined balance is a deficit of 3.6 billion USD."
+  ],
+  "tablo": {
+   "headers": [
+    "Item",
+    "Billion USD"
+   ],
+   "rows": [
+    [
+     "Goods exports",
+     "412.6"
+    ],
+    [
+     "Goods imports",
+     "(455.1)"
+    ],
+    [
+     "Services surplus",
+     "38.9"
+    ],
+    [
+     "Net balance",
+     "(3.6)"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 412600000000,
+    "birim": "USD"
+   },
+   {
+    "ad": "b",
+    "deger": -455100000000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c",
+    "deger": 38900000000,
+    "birim": "USD"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": -3600000000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": -3600000000,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "412,6 − 455,1 + 38,9 = −3,6 milyar; '(3,6)' parantezli negatif; metin 'açık 3,6' ile uyumlu."
+ },
+ {
+  "id": "SL-003",
+  "kategori": "B",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "GDP per capita stood at 18,450 USD in 2023, up from 17,920 USD in 2022.",
+   "The year-on-year gap is 530 USD per person."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 18450,
+    "birim": "USD"
+   },
+   {
+    "ad": "b",
+    "deger": 17920,
+    "birim": "USD"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": 530,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 530,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Yıl etiketleri (2023, 2022) ilgisiz sayı; fark 530."
+ },
+ {
+  "id": "SL-004",
+  "kategori": "E",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Parcel volumes by hub are in the table.",
+   "Hub C handled 3,455 parcels in total."
+  ],
+  "tablo": {
+   "headers": [
+    "Hub",
+    "Inbound",
+    "Outbound",
+    "Returns",
+    "Total parcels"
+   ],
+   "rows": [
+    [
+     "Hub A",
+     "1,820",
+     "1,755",
+     "135",
+     "3,710"
+    ],
+    [
+     "Hub B",
+     "2,310",
+     "2,285",
+     "95",
+     "4,690"
+    ],
+    [
+     "Hub C",
+     "1,540",
+     "1,490",
+     "425",
+     "3,455"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1540,
+    "birim": "parcels"
+   },
+   {
+    "ad": "b",
+    "deger": 1490,
+    "birim": "parcels"
+   },
+   {
+    "ad": "c",
+    "deger": 425,
+    "birim": "parcels"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 3455,
+   "birim": "parcels"
+  },
+  "sunulan_sonuc": {
+   "deger": 3455,
+   "birim": "parcels"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "1.540+1.490+425 = 3.455; her üç satır toplamı da doğru, metin Hub C satırıyla uyumlu."
+ },
+ {
+  "id": "SL-005",
+  "kategori": "A",
+  "alan": "sağlık istatistiği",
+  "dil": "tr",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Grip aşısı oranı geçen yıl %62 iken bu yıl %71 oldu.",
+   "Aşılama kapsamı böylece 14,5 yüzde puan arttı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 62,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 71,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": 9,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 14.5,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yüzde karışıklığı",
+  "not": "Fark 9 yüzde puan; 14,5 göreli artış yüzdesidir (9/62), 'yüzde puan' diye yazılmış."
+ },
+ {
+  "id": "SL-006",
+  "kategori": "A",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Bir öğrenci evinin aylık kirası 2.500 TL'den 3.000 TL'ye çıkarıldı.",
+   "Kira artış oranı %16,7 olarak duyuruldu."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 2500,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 3000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": 20,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 16.7,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100
+  ],
+  "hata_turu": "yanlış işlenen seçimi",
+  "not": "(3000−2500)/2500 = %20; slayt yeni değeri taban almış (500/3000 = %16,7)."
+ },
+ {
+  "id": "SL-007",
+  "kategori": "B",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "In survey wave 3 the median house price in the district was 250,000 USD last year and is 230,000 USD now.",
+   "Prices have fallen by 8%."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 250000,
+    "birim": "USD"
+   },
+   {
+    "ad": "b",
+    "deger": 230000,
+    "birim": "USD"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": -8,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": -8,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   20000
+  ],
+  "not": "−20.000/250.000 = −%8 (azalış 8)."
+ },
+ {
+  "id": "SL-008",
+  "kategori": "B",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Kohortta 2021–2023 arasında izlenen 1.600 kişide 24 yeni vaka görüldü.",
+   "Bu, 1.000 kişi başına 15 vaka demektir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 24,
+    "birim": "vaka"
+   },
+   {
+    "ad": "b",
+    "deger": 1600,
+    "birim": "kişi"
+   }
+  ],
+  "ref_ifade": "a/b*1000",
+  "beklenen_sonuc": {
+   "deger": 15,
+   "birim": "vaka/1000 kişi"
+  },
+  "sunulan_sonuc": {
+   "deger": 15,
+   "birim": "vaka/1000 kişi"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   1000
+  ],
+  "not": "24/1.600 × 1.000 = 15. İlgisiz sayılar: 2021–2023 yıl aralığı."
+ },
+ {
+  "id": "SL-009",
+  "kategori": "B",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "A small hydro scheme requires 1,200,000 EUR of capex and yields 210,000 EUR of net cash per year over 10 years, discounted at 7%.",
+   "Its NPV is +274,952 EUR, so the scheme clears the hurdle and is acceptable."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 1200000,
+    "birim": "EUR"
+   },
+   {
+    "ad": "c",
+    "deger": 210000,
+    "birim": "EUR/year"
+   },
+   {
+    "ad": "n",
+    "deger": 10,
+    "birim": "years"
+   },
+   {
+    "ad": "r",
+    "deger": 7,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c*(1-(1+r/100)**-n)/(r/100)",
+  "beklenen_sonuc": {
+   "deger": 274952.1235958464,
+   "birim": "EUR"
+  },
+  "sunulan_sonuc": {
+   "deger": 274952,
+   "birim": "EUR"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "beklenen_yargi": "pozitif",
+  "sunulan_yargi": "pozitif",
+  "not": "NPV pozitif, 'kabul edilebilir': tutarlı."
+ },
+ {
+  "id": "SL-010",
+  "kategori": "B",
+  "alan": "günlük akademik",
+  "dil": "tr",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Yüksek lisansın toplam maliyeti 180.000 TL; mezuniyet sonrası 6 yıl boyunca yılda 38.000 TL ek gelir bekleniyor, iskonto oranı %15.",
+   "NBD −36.190 TL çıktı; negatif olduğu için salt parasal açıdan yatırım kendini geri ödemiyor."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 180000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c",
+    "deger": 38000,
+    "birim": "TL/yıl"
+   },
+   {
+    "ad": "n",
+    "deger": 6,
+    "birim": "yıl"
+   },
+   {
+    "ad": "r",
+    "deger": 15,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c*(1-(1+r/100)**-n)/(r/100)",
+  "beklenen_sonuc": {
+   "deger": -36189.6576309276,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": -36190,
+   "birim": "TL"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "beklenen_yargi": "negatif",
+  "sunulan_yargi": "negatif",
+  "not": "NBD negatif ve sonuç 'geri ödemiyor': tutarlı."
+ },
+ {
+  "id": "SL-011",
+  "kategori": "B",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Çeyreklik gelirler sırasıyla 1,2 milyon TL, 850 bin TL ve 2,05 milyon TL olarak gerçekleşti.",
+   "Yılın üç çeyreğinde toplam 4,1 milyon TL gelir elde edildi."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1200000,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 850000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c",
+    "deger": 2050000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 4100000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 4100000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "1,2 + 0,85 + 2,05 = 4,1 milyon TL (ölçek sözcükleri karışık)."
+ },
+ {
+  "id": "SL-012",
+  "kategori": "C",
+  "alan": "sağlık istatistiği",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Hasta kayıt no: 20418; protokol HK-2023/117.",
+   "Görüşme 3. haftada yapıldı; etik kurul onayı 14.02.2024 tarihlidir [9]."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Kayıt numaraları, hafta numarası, onay tarihi ve atıf."
+ },
+ {
+  "id": "SL-013",
+  "kategori": "A",
+  "alan": "mühendislik",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Bir elektrikli ısıtıcı 3 saatte 7,5 kWh enerji tüketti.",
+   "Ortalama çektiği güç 2,5 W'tır."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 7.5,
+    "birim": "kWh"
+   },
+   {
+    "ad": "b",
+    "deger": 3,
+    "birim": "saat"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 2.5,
+   "birim": "kW"
+  },
+  "sunulan_sonuc": {
+   "deger": 2.5,
+   "birim": "W"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "ölçek/birim",
+  "not": "7,5 kWh / 3 sa = 2,5 kW; slayt W yazmış (gerçek değer 2.500 W)."
+ },
+ {
+  "id": "SL-014",
+  "kategori": "B",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Frigorifik araç 357 km'lik rotayı 7 saatte tamamladı.",
+   "Rota boyunca ortalama hızı 51 km/sa oldu."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 357,
+    "birim": "km"
+   },
+   {
+    "ad": "b",
+    "deger": 7,
+    "birim": "saat"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 51,
+   "birim": "km/sa"
+  },
+  "sunulan_sonuc": {
+   "deger": 51,
+   "birim": "km/sa"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "357/7 = 51."
+ },
+ {
+  "id": "SL-015",
+  "kategori": "A",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Tesis bir ayda 18,4 GWh elektrik üretti.",
+   "Şebeke kayıpları 2,7 GWh olduğundan tüketicilere ulaşan enerji 1,57 GWh'tir."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 18.4,
+    "birim": "GWh"
+   },
+   {
+    "ad": "b",
+    "deger": 2.7,
+    "birim": "GWh"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": 15.7,
+   "birim": "GWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 1.57,
+   "birim": "GWh"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "ondalık kayması",
+  "not": "18,4 − 2,7 = 15,7 GWh; slayt 1,57 (ondalık virgül bir hane kaymış)."
+ },
+ {
+  "id": "SL-016",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Kamyon Bursa–Eskişehir hattında 312 km'yi 4 saatte tamamladı; ortalama hız 68 km/sa.",
+   "Aynı hızı korursa 5 saatte 340 km yol alır."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 312,
+    "birim": "km"
+   },
+   {
+    "ad": "b",
+    "deger": 4,
+    "birim": "saat"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 78,
+   "birim": "km/sa"
+  },
+  "sunulan_sonuc": {
+   "deger": 68,
+   "birim": "km/sa"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "zincir": [
+   {
+    "adim": "ikinci adım (yanlış 68'e bağlı, tutarlı)",
+    "ref_ifade": "h*t",
+    "girdiler": [
+     {
+      "ad": "h",
+      "deger": 68,
+      "birim": "km/sa"
+     },
+     {
+      "ad": "t",
+      "deger": 5,
+      "birim": "saat"
+     }
+    ],
+    "deger": 340,
+    "birim": "km"
+   }
+  ],
+  "not": "312/4 = 78 km/sa; slayt 68. 340 km ikinci adımı yanlış hıza göre tutarlı (DEPENDENT)."
+ },
+ {
+  "id": "SL-017",
+  "kategori": "B",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Container throughput in May: Terminal A handled 4,215 TEU, Terminal B 3,880 TEU and Terminal C 1,915 TEU.",
+   "All told, the port moved 10,010 TEU."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 4215,
+    "birim": "TEU"
+   },
+   {
+    "ad": "b",
+    "deger": 3880,
+    "birim": "TEU"
+   },
+   {
+    "ad": "c",
+    "deger": 1915,
+    "birim": "TEU"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 10010,
+   "birim": "TEU"
+  },
+  "sunulan_sonuc": {
+   "deger": 10010,
+   "birim": "TEU"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Üç terminalin toplamı doğru."
+ },
+ {
+  "id": "SL-018",
+  "kategori": "A",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Politika faizi %4,25'ten %5,75'e çıkarıldı.",
+   "Faiz oranındaki artış 15 yüzde puandır."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 4.25,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 5.75,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": 1.5,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 15,
+   "birim": "puan"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "hata_turu": "ondalık kayması",
+  "not": "5,75 − 4,25 = 1,5 puan; slayt 15 (ondalık kaymış)."
+ },
+ {
+  "id": "SL-019",
+  "kategori": "B",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Median page load time went from 3.2 seconds to 2.7 seconds after the CDN migration.",
+   "That is roughly a 15.6% reduction."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 3.2,
+    "birim": "s"
+   },
+   {
+    "ad": "b",
+    "deger": 2.7,
+    "birim": "s"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": -15.625,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": -15.6,
+   "birim": "%"
+  },
+  "tolerans": 0.05,
+  "izinli_sayilar": [
+   100,
+   0.5
+  ],
+  "not": "−0,5/3,2 = −%15,625 → 1 ondalığa yuvarlanmış 15,6 ('roughly')."
+ },
+ {
+  "id": "SL-020",
+  "kategori": "B",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Kredi faizi %27'den %31,5'e çıkarıldı.",
+   "Faiz oranındaki artış 4,5 yüzde puandır."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 27,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 31.5,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": 4.5,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 4.5,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "31,5 − 27 = 4,5."
+ },
+ {
+  "id": "SL-021",
+  "kategori": "D",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Team headcounts: Sales 24, Support 17, Finance 13, Legal 9, IT 11.",
+   "The teams that moved to the hybrid schedule total 41 people."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "41 = Sales+Support (24+17) ya da Support+Finance+IT (17+13+11); hangi ekiplerin hibrit olduğu söylenmemiş."
+ },
+ {
+  "id": "SL-022",
+  "kategori": "B",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "A battery bank discharged 36 kWh over an 8-hour shift.",
+   "Its average output was 4.5 kW."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 36,
+    "birim": "kWh"
+   },
+   {
+    "ad": "b",
+    "deger": 8,
+    "birim": "h"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 4.5,
+   "birim": "kW"
+  },
+  "sunulan_sonuc": {
+   "deger": 4.5,
+   "birim": "kW"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "36/8 = 4,5 kW."
+ },
+ {
+  "id": "SL-023",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Average delivery time fell from 5.0 days to 4.0 days after the new routing went live.",
+   "Management reports a reduction of 2% in delivery time."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 5,
+    "birim": "days"
+   },
+   {
+    "ad": "b",
+    "deger": 4,
+    "birim": "days"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": -20,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": -2,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100
+  ],
+  "hata_turu": "ondalık kayması",
+  "not": "Değişim −%20 (azalış 20); slayt 'azalış %2' (ondalık kaymış). Yön sözcüğüyle büyüklük 2 ≠ 20."
+ },
+ {
+  "id": "SL-024",
+  "kategori": "E",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Unit sales by region are summarised in the table.",
+   "Across the three regions the company sold 9,330 units in the first nine months."
+  ],
+  "tablo": {
+   "headers": [
+    "Region",
+    "Q1 units",
+    "Q2 units",
+    "Q3 units",
+    "Total"
+   ],
+   "rows": [
+    [
+     "North",
+     "1,260",
+     "1,310",
+     "1,185",
+     "3,755"
+    ],
+    [
+     "South",
+     "935",
+     "1,045",
+     "1,120",
+     "3,100"
+    ],
+    [
+     "West",
+     "760",
+     "805",
+     "910",
+     "2,475"
+    ],
+    [
+     "Total",
+     "2,955",
+     "3,160",
+     "3,215",
+     "9,330"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 1260,
+    "birim": "units"
+   },
+   {
+    "ad": "c1",
+    "deger": 1310,
+    "birim": "units"
+   },
+   {
+    "ad": "c2",
+    "deger": 1185,
+    "birim": "units"
+   },
+   {
+    "ad": "c3",
+    "deger": 935,
+    "birim": "units"
+   },
+   {
+    "ad": "c4",
+    "deger": 1045,
+    "birim": "units"
+   },
+   {
+    "ad": "c5",
+    "deger": 1120,
+    "birim": "units"
+   },
+   {
+    "ad": "c6",
+    "deger": 760,
+    "birim": "units"
+   },
+   {
+    "ad": "c7",
+    "deger": 805,
+    "birim": "units"
+   },
+   {
+    "ad": "c8",
+    "deger": 910,
+    "birim": "units"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2+c3+c4+c5+c6+c7+c8",
+  "beklenen_sonuc": {
+   "deger": 9330,
+   "birim": "units"
+  },
+  "sunulan_sonuc": {
+   "deger": 9330,
+   "birim": "units"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Satır toplamları. sütun toplamları ve genel toplam (9.330) tutarlı; metin tabloyla uyumlu."
+ },
+ {
+  "id": "SL-025",
+  "kategori": "A",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "percent_of",
+  "satirlar": [
+   "Yıllık cirosu 2.350.000 TL olan işletme, cironun %18'ini Ar-Ge'ye ayırdı: 432.000 TL.",
+   "Bu tutar 12 aya bölünürse aylık Ar-Ge bütçesi 36.000 TL eder."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 2350000,
+    "birim": "TL"
+   },
+   {
+    "ad": "p",
+    "deger": 18,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 423000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 432000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.18,
+   12
+  ],
+  "hata_turu": "aritmetik",
+  "zincir": [
+   {
+    "adim": "ikinci adım (yanlış 432.000'e bağlı, tutarlı)",
+    "ref_ifade": "x/12",
+    "girdiler": [
+     {
+      "ad": "x",
+      "deger": 432000,
+      "birim": "TL"
+     }
+    ],
+    "deger": 36000,
+    "birim": "TL"
+   }
+  ],
+  "not": "2.350.000 × 0,18 = 423.000 TL; slayt 432.000 (basamak yer değiştirmesi). Aylık 36.000 yanlış toplama göre tutarlı."
+ },
+ {
+  "id": "SL-026",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "March outbound volume by depot: Rotterdam 1,240 pallets, Antwerp 980 pallets, Hamburg 1,115 pallets.",
+   "Combined, the three depots shipped 2,220 pallets."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1240,
+    "birim": "pallets"
+   },
+   {
+    "ad": "b",
+    "deger": 980,
+    "birim": "pallets"
+   },
+   {
+    "ad": "c",
+    "deger": 1115,
+    "birim": "pallets"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 3335,
+   "birim": "pallets"
+  },
+  "sunulan_sonuc": {
+   "deger": 2220,
+   "birim": "pallets"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlenen seçimi",
+  "not": "Üç depo toplanmalı (3.335); söylenen 2.220 = yalnızca ilk iki depo (Hamburg dışarıda kalmış)."
+ },
+ {
+  "id": "SL-027",
+  "kategori": "E",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Tabloda her deponun palet hareketi ve satır toplamları gösterilmiştir.",
+   "Adana deposunun toplam palet sayısı 635'tir."
+  ],
+  "tablo": {
+   "headers": [
+    "Depo",
+    "Gelen palet",
+    "Giden palet",
+    "Bekleyen",
+    "Toplam"
+   ],
+   "rows": [
+    [
+     "İzmir",
+     "420",
+     "385",
+     "65",
+     "870"
+    ],
+    [
+     "Bursa",
+     "310",
+     "295",
+     "40",
+     "645"
+    ],
+    [
+     "Adana",
+     "275",
+     "260",
+     "90",
+     "635"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 275,
+    "birim": "palet"
+   },
+   {
+    "ad": "b",
+    "deger": 260,
+    "birim": "palet"
+   },
+   {
+    "ad": "c",
+    "deger": 90,
+    "birim": "palet"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 625,
+   "birim": "palet"
+  },
+  "sunulan_sonuc": {
+   "deger": 635,
+   "birim": "palet"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "275+260+90 = 625; tablo satırı ve metin 635 diyor. İzmir ve Bursa satırları doğru."
+ },
+ {
+  "id": "SL-028",
+  "kategori": "C",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Q1 GDP growth was 2.1% and Q2 growth was 2.4%.",
+   "The report [6] covers 2019–2023 and was released on 12 June 2024."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Çeyrek etiketleri ve ayrı büyüme oranları; toplam/fark iddiası yok."
+ },
+ {
+  "id": "SL-029",
+  "kategori": "E",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "The table gives the monthly material balance of the casting line.",
+   "Net output is therefore 11.7 tonnes."
+  ],
+  "tablo": {
+   "headers": [
+    "Item",
+    "Tonnes"
+   ],
+   "rows": [
+    [
+     "Feed",
+     "14.2"
+    ],
+    [
+     "Scrap",
+     "(1.8)"
+    ],
+    [
+     "Evaporation loss",
+     "(0.7)"
+    ],
+    [
+     "Net output",
+     "11.7"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 14.2,
+    "birim": "t"
+   },
+   {
+    "ad": "b",
+    "deger": -1.8,
+    "birim": "t"
+   },
+   {
+    "ad": "c",
+    "deger": -0.7,
+    "birim": "t"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 11.7,
+   "birim": "t"
+  },
+  "sunulan_sonuc": {
+   "deger": 11.7,
+   "birim": "t"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "14,2 − 1,8 − 0,7 = 11,7; parantezli negatifler çıkarılıyor; metin tabloyla uyumlu."
+ },
+ {
+  "id": "SL-030",
+  "kategori": "D",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Stage 1 of the filter train drops 0.15 bar and stage 2 drops 0.12 bar.",
+   "The three-stage train drops 0.42 bar in total."
+  ],
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Üçüncü kademenin basınç düşümü verilmemiş; toplam doğrulanamaz."
+ },
+ {
+  "id": "SL-031",
+  "kategori": "C",
+  "alan": "günlük akademik",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "The thesis (Chapter 3, pp. 45–62) draws on 28 sources.",
+   "Interview 7 took place on 19 November 2024 and lasted about an hour."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Bölüm/sayfa aralığı, kaynak sayısı, görüşme numarası ve tarih; ilişki yok."
+ },
+ {
+  "id": "SL-032",
+  "kategori": "B",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Support for the proposal was 44% in March and 41% in June.",
+   "Support thus fell by 3 percentage points."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 44,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 41,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": -3,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": -3,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "41 − 44 = −3 (düşüş 3 puan)."
+ },
+ {
+  "id": "SL-033",
+  "kategori": "A",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Four morning systolic readings were 118, 126, 131 and 125 mmHg.",
+   "The mean reading is 127.5 mmHg."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 118,
+    "birim": "mmHg"
+   },
+   {
+    "ad": "b",
+    "deger": 126,
+    "birim": "mmHg"
+   },
+   {
+    "ad": "c",
+    "deger": 131,
+    "birim": "mmHg"
+   },
+   {
+    "ad": "d",
+    "deger": 125,
+    "birim": "mmHg"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d)/4",
+  "beklenen_sonuc": {
+   "deger": 125,
+   "birim": "mmHg"
+  },
+  "sunulan_sonuc": {
+   "deger": 127.5,
+   "birim": "mmHg"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   4
+  ],
+  "hata_turu": "aritmetik",
+  "not": "Toplam 500, ortalama 125,0; söylenen 127,5."
+ },
+ {
+  "id": "SL-034",
+  "kategori": "B",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Monthly orders in Q3 were 1,210 in July, 1,334 in August and 1,297 in September.",
+   "That is an average of 1,280.3 orders per month."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1210,
+    "birim": "orders"
+   },
+   {
+    "ad": "b",
+    "deger": 1334,
+    "birim": "orders"
+   },
+   {
+    "ad": "c",
+    "deger": 1297,
+    "birim": "orders"
+   }
+  ],
+  "ref_ifade": "(a+b+c)/3",
+  "beklenen_sonuc": {
+   "deger": 1280.3333333333,
+   "birim": "orders"
+  },
+  "sunulan_sonuc": {
+   "deger": 1280.3,
+   "birim": "orders"
+  },
+  "tolerans": 0.05,
+  "izinli_sayilar": [
+   3
+  ],
+  "not": "3.841/3 = 1.280,333…; 1 ondalığa yuvarlanmış 1.280,3. 'Q3' çeyrek etiketi ilgisiz."
+ },
+ {
+  "id": "SL-035",
+  "kategori": "B",
+  "alan": "günlük akademik",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Bu hafta tez için ayırdığım süre: pazartesi 3,5 saat, çarşamba 2,25 saat, cuma 4 saat.",
+   "Haftalık toplam çalışma süresi 9,75 saattir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 3.5,
+    "birim": "saat"
+   },
+   {
+    "ad": "b",
+    "deger": 2.25,
+    "birim": "saat"
+   },
+   {
+    "ad": "c",
+    "deger": 4,
+    "birim": "saat"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 9.75,
+   "birim": "saat"
+  },
+  "sunulan_sonuc": {
+   "deger": 9.75,
+   "birim": "saat"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "3,5 + 2,25 + 4 = 9,75."
+ },
+ {
+  "id": "SL-036",
+  "kategori": "B",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "The conveyor retrofit costs 260,000 USD up front and is expected to save 70,000 USD per year for 5 years; the discount rate is 9%.",
+   "NPV works out to +12,276 USD, so the retrofit adds value and should be approved."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 260000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c",
+    "deger": 70000,
+    "birim": "USD/year"
+   },
+   {
+    "ad": "n",
+    "deger": 5,
+    "birim": "years"
+   },
+   {
+    "ad": "r",
+    "deger": 9,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c*(1-(1+r/100)**-n)/(r/100)",
+  "beklenen_sonuc": {
+   "deger": 12275.5884346202,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 12276,
+   "birim": "USD"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "beklenen_yargi": "pozitif",
+  "sunulan_yargi": "pozitif",
+  "not": "NPV pozitif ve sonuç 'onaylanmalı': tutarlı."
+ },
+ {
+  "id": "SL-037",
+  "kategori": "B",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Standart bir dorseye 33 palet sığıyor ve her palette 1.250 kg yük bulunuyor.",
+   "Dolu bir dorse bu nedenle 41.250 kg taşır."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 33,
+    "birim": "palet"
+   },
+   {
+    "ad": "b",
+    "deger": 1250,
+    "birim": "kg/palet"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 41250,
+   "birim": "kg"
+  },
+  "sunulan_sonuc": {
+   "deger": 41250,
+   "birim": "kg"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "33 × 1.250 = 41.250."
+ },
+ {
+  "id": "SL-038",
+  "kategori": "A",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "A community clinic saw 570 patients over 30 days with 6 physicians on the rota.",
+   "That works out to 19 patients per physician."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 570,
+    "birim": "patients"
+   },
+   {
+    "ad": "b",
+    "deger": 6,
+    "birim": "physicians"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 95,
+   "birim": "patients/physician"
+  },
+  "sunulan_sonuc": {
+   "deger": 19,
+   "birim": "patients/physician"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlenen seçimi",
+  "not": "Hekim başına 570/6 = 95 hasta. Slayt 30 günü (570/30 = 19, kliniğin günlük hasta sayısı) bölen almış."
+ },
+ {
+  "id": "SL-039",
+  "kategori": "B",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Childhood vaccination coverage climbed from 78.5% to 86.0% between the two surveys.",
+   "That is an increase of 7.5 percentage points."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 78.5,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 86,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": 7.5,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 7.5,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "86,0 − 78,5 = 7,5."
+ },
+ {
+  "id": "SL-040",
+  "kategori": "B",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "2024 yılında devreye alınan santralin üç türbini Ocak ayında sırasıyla 412, 389 ve 405 MWh üretti [4].",
+   "Üç türbinin toplam üretimi 1.206 MWh'tir (Tablo 2, sayfa 7)."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 412,
+    "birim": "MWh"
+   },
+   {
+    "ad": "b",
+    "deger": 389,
+    "birim": "MWh"
+   },
+   {
+    "ad": "c",
+    "deger": 405,
+    "birim": "MWh"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 1206,
+   "birim": "MWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 1206,
+   "birim": "MWh"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "İlgisiz sayılar: 2024 (yıl), [4] (atıf), Tablo 2, sayfa 7. Toplam doğru: 1.206."
+ },
+ {
+  "id": "SL-041",
+  "kategori": "B",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Şirket hisse başına 2,35 TL temettü dağıttı; portföyümde 1.800 hisse var.",
+   "Bu durumda toplam temettü geliri 4.230 TL'dir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 2.35,
+    "birim": "TL/hisse"
+   },
+   {
+    "ad": "b",
+    "deger": 1800,
+    "birim": "hisse"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 4230,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 4230,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "2,35 × 1.800 = 4.230."
+ },
+ {
+  "id": "SL-042",
+  "kategori": "D",
+  "alan": "günlük akademik",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Not ortalamam (100 üzerinden) geçen dönem 60 iken bu dönem 75 oldu.",
+   "Yani notlarım %15 arttı."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "100 üzerinden notlarda '%15' 15 puanlık artış (doğru) ya da göreli %25 (yanlış) olarak okunabilir; tek anlamlı değil."
+ },
+ {
+  "id": "SL-043",
+  "kategori": "A",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Measured daily solar irradiation at the pilot site was 4.2, 5.1, 3.9 and 4.8 kWh/m² on four consecutive days.",
+   "The mean daily irradiation is therefore 4.5 MWh/m²."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 4.2,
+    "birim": "kWh/m²"
+   },
+   {
+    "ad": "b",
+    "deger": 5.1,
+    "birim": "kWh/m²"
+   },
+   {
+    "ad": "c",
+    "deger": 3.9,
+    "birim": "kWh/m²"
+   },
+   {
+    "ad": "d",
+    "deger": 4.8,
+    "birim": "kWh/m²"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d)/4",
+  "beklenen_sonuc": {
+   "deger": 4.5,
+   "birim": "kWh/m²"
+  },
+  "sunulan_sonuc": {
+   "deger": 4.5,
+   "birim": "MWh/m²"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   4
+  ],
+  "hata_turu": "ölçek/birim",
+  "not": "Ortalama 4,5 kWh/m²; slayt birimi MWh/m² yazmış (1000 kat)."
+ },
+ {
+  "id": "SL-044",
+  "kategori": "A",
+  "alan": "günlük akademik",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "The department spent 18,000 USD on 6 seminars this academic year.",
+   "The average cost per seminar therefore comes to 108,000 USD."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 18000,
+    "birim": "USD"
+   },
+   {
+    "ad": "b",
+    "deger": 6,
+    "birim": "seminars"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 3000,
+   "birim": "USD/seminar"
+  },
+  "sunulan_sonuc": {
+   "deger": 108000,
+   "birim": "USD/seminar"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlem",
+  "not": "Seminer başına 3.000 USD; söylenen 108.000 = 18.000 × 6 (bölme yerine çarpma, tesadüfen aynı sayı)."
+ },
+ {
+  "id": "SL-045",
+  "kategori": "A",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "A dosing pump delivers 45 litres per minute.",
+   "After running for 8 minutes, the pump has delivered 53 litres in total."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 45,
+    "birim": "L/min"
+   },
+   {
+    "ad": "b",
+    "deger": 8,
+    "birim": "min"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 360,
+   "birim": "L"
+  },
+  "sunulan_sonuc": {
+   "deger": 53,
+   "birim": "L"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlem",
+  "not": "45 × 8 = 360 L; söylenen 53 = 45 + 8 (çarpım yerine toplam: tesadüfen aynı sayıyı veren yanlış işlem)."
+ },
+ {
+  "id": "SL-046",
+  "kategori": "B",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "Each user licence costs 12 USD per month under the 2025 contract.",
+   "With 250 licensed users, the monthly bill is 3,000 USD (invoice no. 4471)."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 12,
+    "birim": "USD/user"
+   },
+   {
+    "ad": "b",
+    "deger": 250,
+    "birim": "users"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 3000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 3000,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "İlgisiz sayılar: 2025 (yıl), fatura no 4471. 12 × 250 = 3.000."
+ },
+ {
+  "id": "SL-047",
+  "kategori": "B",
+  "alan": "mühendislik",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Köprünün toplam açıklığı 62,4 m'dir; orta ayağın kalınlığı 3,2 m'dir.",
+   "Ayak çıkarıldığında kullanılabilir net açıklık 59,2 m olur."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 62.4,
+    "birim": "m"
+   },
+   {
+    "ad": "b",
+    "deger": 3.2,
+    "birim": "m"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": 59.2,
+   "birim": "m"
+  },
+  "sunulan_sonuc": {
+   "deger": 59.2,
+   "birim": "m"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "62,4 − 3,2 = 59,2."
+ },
+ {
+  "id": "SL-048",
+  "kategori": "A",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "The sampling frame lists 2,150 people, of whom 1,800 were actually surveyed.",
+   "6.5% of the people surveyed said they never vote, which makes 140 non-voters."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1800,
+    "birim": "people"
+   },
+   {
+    "ad": "p",
+    "deger": 6.5,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 117,
+   "birim": "people"
+  },
+  "sunulan_sonuc": {
+   "deger": 140,
+   "birim": "people"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.065
+  ],
+  "hata_turu": "yanlış işlenen seçimi",
+  "not": "Anketlenen 1.800 kişinin %6,5'i = 117 kişi. Slayt kayıtlı 2.150 kişiyi taban almış (≈140)."
+ },
+ {
+  "id": "SL-049",
+  "kategori": "E",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Tablo, 2024 yılı elektrik üretimini kaynak bazında gösteriyor.",
+   "Toplam üretim 6.400 GWh olarak raporlandı."
+  ],
+  "tablo": {
+   "headers": [
+    "Kaynak",
+    "Üretim (GWh)"
+   ],
+   "rows": [
+    [
+     "Rüzgâr",
+     "1.240"
+    ],
+    [
+     "Güneş",
+     "860"
+    ],
+    [
+     "Hidro",
+     "2.310"
+    ],
+    [
+     "Doğalgaz",
+     "1.790"
+    ],
+    [
+     "Toplam",
+     "6.200"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 1240,
+    "birim": "GWh"
+   },
+   {
+    "ad": "c1",
+    "deger": 860,
+    "birim": "GWh"
+   },
+   {
+    "ad": "c2",
+    "deger": 2310,
+    "birim": "GWh"
+   },
+   {
+    "ad": "c3",
+    "deger": 1790,
+    "birim": "GWh"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2+c3",
+  "beklenen_sonuc": {
+   "deger": 6200,
+   "birim": "GWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 6400,
+   "birim": "GWh"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "Tablo toplamı doğru (6.200); metindeki 6.400 tabloyla ve hesapla çelişiyor (metin ↔ tablo uyumsuzluğu)."
+ },
+ {
+  "id": "SL-050",
+  "kategori": "E",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Tablo 1'de 2024 yılı gelirleri kalem bazında verilmiştir.",
+   "Toplam gelir 11,87 milyon TL'dir."
+  ],
+  "tablo": {
+   "headers": [
+    "Gelir kalemi",
+    "Tutar (bin TL)"
+   ],
+   "rows": [
+    [
+     "Ürün satışı",
+     "8.400"
+    ],
+    [
+     "Hizmet geliri",
+     "3.150"
+    ],
+    [
+     "Faiz geliri",
+     "430"
+    ],
+    [
+     "Toplam",
+     "11.870"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 8400000,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 3150000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c",
+    "deger": 430000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 11980000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 11870000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "8.400+3.150+430 = 11.980 bin TL (11,98 milyon); tablo ve metin 11.870/11,87 diyor. Başlıktaki '(bin TL)' birimdir."
+ },
+ {
+  "id": "SL-051",
+  "kategori": "B",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "A 2.4 MW wind turbine ran at full output for 5 hours.",
+   "It generated 12 MWh over that period."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 2.4,
+    "birim": "MW"
+   },
+   {
+    "ad": "b",
+    "deger": 5,
+    "birim": "h"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 12,
+   "birim": "MWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 12,
+   "birim": "MWh"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "MW × sa = MWh: 2,4 × 5 = 12."
+ },
+ {
+  "id": "SL-052",
+  "kategori": "A",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Aylık abone sayısı 1.250'den 1.400'e yükseldi.",
+   "Bu, aboneliklerde %150'lik bir büyümeye karşılık geliyor."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1250,
+    "birim": "abone"
+   },
+   {
+    "ad": "b",
+    "deger": 1400,
+    "birim": "abone"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": 12,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 150,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100
+  ],
+  "hata_turu": "yanlış işlem",
+  "not": "Yüzde değişim %12; söylenen 150 = mutlak fark (150 abone) yüzde diye yazılmış."
+ },
+ {
+  "id": "SL-053",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "A broker charges a 15% commission on each trade.",
+   "On a 2,400 USD trade the commission amounts to 36,000 USD."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 2400,
+    "birim": "USD"
+   },
+   {
+    "ad": "p",
+    "deger": 15,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 360,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 36000,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.15
+  ],
+  "hata_turu": "yüzde karışıklığı",
+  "not": "2.400 × %15 = 360 USD; slayt 2.400 × 15 = 36.000 (yüzde 100'e bölünmemiş)."
+ },
+ {
+  "id": "SL-054",
+  "kategori": "A",
+  "alan": "günlük akademik",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "The faculty awarded 480 degrees in 2022 and 540 degrees in 2023.",
+   "That is a 20% increase in graduates year over year."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 480,
+    "birim": "degrees"
+   },
+   {
+    "ad": "b",
+    "deger": 540,
+    "birim": "degrees"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": 12.5,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 20,
+   "birim": "%"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [
+   100
+  ],
+  "hata_turu": "aritmetik",
+  "not": "60/480 = %12,5; slayt %20. (2022 ve 2023 yıl etiketidir.)"
+ },
+ {
+  "id": "SL-055",
+  "kategori": "C",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "The survey had 1,024 respondents and a margin of error of ±3.1%.",
+   "Cronbach's alpha was 0.87 and the response rate was 64%."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Yanıltıcı yakınlık: birbirine bağlanmayan bağımsız istatistikler yan yana."
+ },
+ {
+  "id": "SL-056",
+  "kategori": "E",
+  "alan": "sağlık istatistiği",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Tablo, mevsimsel gribe bağlı hastane başvurularını yaş grubuna göre gösteriyor.",
+   "Toplam başvuru 481'dir."
+  ],
+  "tablo": {
+   "headers": [
+    "Yaş grubu",
+    "Başvuru sayısı"
+   ],
+   "rows": [
+    [
+     "0–14",
+     "64"
+    ],
+    [
+     "15–44",
+     "188"
+    ],
+    [
+     "45–64",
+     "142"
+    ],
+    [
+     "65+",
+     "97"
+    ],
+    [
+     "Toplam",
+     "481"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 64,
+    "birim": "başvuru"
+   },
+   {
+    "ad": "c1",
+    "deger": 188,
+    "birim": "başvuru"
+   },
+   {
+    "ad": "c2",
+    "deger": 142,
+    "birim": "başvuru"
+   },
+   {
+    "ad": "c3",
+    "deger": 97,
+    "birim": "başvuru"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2+c3",
+  "beklenen_sonuc": {
+   "deger": 491,
+   "birim": "başvuru"
+  },
+  "sunulan_sonuc": {
+   "deger": 481,
+   "birim": "başvuru"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "64+188+142+97 = 491; tablo ve metin 481 (onlar basamağı hatası)."
+ },
+ {
+  "id": "SL-057",
+  "kategori": "E",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Örneklem dağılımı tabloda eğitim düzeyine göre verilmiştir.",
+   "Toplam katılımcı sayısı n = 212'dir."
+  ],
+  "tablo": {
+   "headers": [
+    "Eğitim düzeyi",
+    "n"
+   ],
+   "rows": [
+    [
+     "İlkokul",
+     "64"
+    ],
+    [
+     "Lise",
+     "88"
+    ],
+    [
+     "Lisans",
+     "47"
+    ],
+    [
+     "Lisansüstü",
+     "21"
+    ],
+    [
+     "Toplam",
+     "212"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 64,
+    "birim": "kişi"
+   },
+   {
+    "ad": "c1",
+    "deger": 88,
+    "birim": "kişi"
+   },
+   {
+    "ad": "c2",
+    "deger": 47,
+    "birim": "kişi"
+   },
+   {
+    "ad": "c3",
+    "deger": 21,
+    "birim": "kişi"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2+c3",
+  "beklenen_sonuc": {
+   "deger": 220,
+   "birim": "kişi"
+  },
+  "sunulan_sonuc": {
+   "deger": 212,
+   "birim": "kişi"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "64+88+47+21 = 220; tablo toplamı ve metin 212 diyor."
+ },
+ {
+  "id": "SL-058",
+  "kategori": "B",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "The new store needs 150,000 USD of investment and should return 40,000, 55,000 and 60,000 USD in years 1 to 3.",
+   "At a 14% discount rate the NPV is −32,093 USD, which is negative, so the store should not be opened."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 150000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c1",
+    "deger": 40000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c2",
+    "deger": 55000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c3",
+    "deger": 60000,
+    "birim": "USD"
+   },
+   {
+    "ad": "r",
+    "deger": 14,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c1/(1+r/100)+c2/(1+r/100)**2+c3/(1+r/100)**3",
+  "beklenen_sonuc": {
+   "deger": -32093.275663767,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": -32093,
+   "birim": "USD"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "beklenen_yargi": "negatif",
+  "sunulan_yargi": "negatif",
+  "not": "NPV negatif ve sonuç 'açılmamalı': tutarlı."
+ },
+ {
+  "id": "SL-059",
+  "kategori": "E",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Tabloda ilk iki çeyreğin mağaza bazlı cirosu verildi.",
+   "Üç mağazanın altı aylık toplam cirosu 54,75 milyon TL'dir."
+  ],
+  "tablo": {
+   "headers": [
+    "Mağaza",
+    "Q1 (milyon TL)",
+    "Q2 (milyon TL)",
+    "Toplam (milyon TL)"
+   ],
+   "rows": [
+    [
+     "İstanbul",
+     "12,40",
+     "13,10",
+     "25,50"
+    ],
+    [
+     "Ankara",
+     "8,15",
+     "7,85",
+     "16,00"
+    ],
+    [
+     "İzmir",
+     "6,30",
+     "6,95",
+     "13,25"
+    ],
+    [
+     "Toplam",
+     "26,85",
+     "27,90",
+     "54,75"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 12400000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c1",
+    "deger": 13100000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c2",
+    "deger": 8150000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c3",
+    "deger": 7850000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c4",
+    "deger": 6300000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c5",
+    "deger": 6950000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2+c3+c4+c5",
+  "beklenen_sonuc": {
+   "deger": 54750000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 54750000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Satır/sütun toplamları ve genel toplam (54,75 milyon TL) tutarlı; başlıktaki '(milyon TL)' ölçek birimi."
+ },
+ {
+  "id": "SL-060",
+  "kategori": "A",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "The rooftop solar plant costs 500,000 USD to build and is expected to earn 90,000 USD per year for 8 years; the discount rate is 6%.",
+   "The resulting NPV is +58,881 USD, so the project should be rejected."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 500000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c",
+    "deger": 90000,
+    "birim": "USD/year"
+   },
+   {
+    "ad": "n",
+    "deger": 8,
+    "birim": "years"
+   },
+   {
+    "ad": "r",
+    "deger": 6,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c*(1-(1+r/100)**-n)/(r/100)",
+  "beklenen_sonuc": {
+   "deger": 58881.4429872598,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 58881,
+   "birim": "USD"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "beklenen_yargi": "pozitif",
+  "sunulan_yargi": "negatif",
+  "not": "NPV pozitif ama slayt 'reddedilmeli' diyor."
+ },
+ {
+  "id": "SL-061",
+  "kategori": "B",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Mean exam score: 71.4 in the treatment group and 74.9 in the control group.",
+   "Treatment minus control gives −3.5 points."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 71.4,
+    "birim": "points"
+   },
+   {
+    "ad": "b",
+    "deger": 74.9,
+    "birim": "points"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": -3.5,
+   "birim": "points"
+  },
+  "sunulan_sonuc": {
+   "deger": -3.5,
+   "birim": "points"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Negatif fark −3,5."
+ },
+ {
+  "id": "SL-062",
+  "kategori": "A",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "The defect rate went down from 8% to 5% after the process change.",
+   "This is a drop of 13 percentage points."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 8,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 5,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": -3,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": -13,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlem",
+  "not": "Düşüş 3 yüzde puan; söylenen 13 = 8 + 5 (fark yerine toplam, tesadüfen aynı sayı)."
+ },
+ {
+  "id": "SL-063",
+  "kategori": "B",
+  "alan": "günlük akademik",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Dört ödevden aldığım notlar sırasıyla 80, 92, 76 ve 88.",
+   "Ödev ortalamam 84 oldu."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 80,
+    "birim": "puan"
+   },
+   {
+    "ad": "b",
+    "deger": 92,
+    "birim": "puan"
+   },
+   {
+    "ad": "c",
+    "deger": 76,
+    "birim": "puan"
+   },
+   {
+    "ad": "d",
+    "deger": 88,
+    "birim": "puan"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d)/4",
+  "beklenen_sonuc": {
+   "deger": 84,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 84,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   4
+  ],
+  "not": "336/4 = 84."
+ },
+ {
+  "id": "SL-064",
+  "kategori": "A",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Günde 3 sefer yapılıyor ve her sefer 18,5 ton yük taşıyor; günlük taşıma 55,5 ton.",
+   "Ayda 26 gün çalışıldığında aylık taşıma hacmi 1.543 ton olur."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 55.5,
+    "birim": "ton/gün"
+   },
+   {
+    "ad": "b",
+    "deger": 26,
+    "birim": "gün"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 1443,
+   "birim": "ton"
+  },
+  "sunulan_sonuc": {
+   "deger": 1543,
+   "birim": "ton"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "zincir": [
+   {
+    "adim": "ilk adım (doğru)",
+    "ref_ifade": "s*y",
+    "girdiler": [
+     {
+      "ad": "s",
+      "deger": 3,
+      "birim": "sefer"
+     },
+     {
+      "ad": "y",
+      "deger": 18.5,
+      "birim": "ton/sefer"
+     }
+    ],
+    "deger": 55.5,
+    "birim": "ton"
+   }
+  ],
+  "not": "İlk adım doğru (3 × 18,5 = 55,5). İkinci adım 55,5 × 26 = 1.443 ton; slayt 1.543."
+ },
+ {
+  "id": "SL-065",
+  "kategori": "D",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Annual salaries (thousand USD) of the five staff: 38, 41, 45, 52 and 90.",
+   "The average salary is 45 thousand USD."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "'Average' ortalama (53,2) mı medyan (45) mı kastediyor? Söylenen 45 medyana uyar; iki okuyucu farklı ilişki seçer."
+ },
+ {
+  "id": "SL-066",
+  "kategori": "C",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Bu sunum 2023 yılı bilanço dönemine ve 2024 Q2 öngörülerine odaklanır.",
+   "Piyasa verileri Bloomberg terminalinden [5] 14 Mart 2025 tarihinde çekilmiştir.",
+   "Sunumdaki grafik 3 ve tablo 2 ek bölümdedir."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Yıl, çeyrek etiketi, atıf, tarih ve şekil/tablo numaraları; ilişki iddiası yok."
+ },
+ {
+  "id": "SL-067",
+  "kategori": "A",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Ward 4 admitted 342 patients this quarter and discharged 289 of them.",
+   "That leaves 63 patients still in beds at quarter end."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 342,
+    "birim": "patients"
+   },
+   {
+    "ad": "b",
+    "deger": 289,
+    "birim": "patients"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": 53,
+   "birim": "patients"
+  },
+  "sunulan_sonuc": {
+   "deger": 63,
+   "birim": "patients"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "342 − 289 = 53; söylenen 63."
+ },
+ {
+  "id": "SL-068",
+  "kategori": "E",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Tabloda merkezi yönetim bütçesinin özeti yer alıyor.",
+   "Bütçe dengesi 1.030 milyar TL fazla verdi."
+  ],
+  "tablo": {
+   "headers": [
+    "Kalem",
+    "Milyar TL"
+   ],
+   "rows": [
+    [
+     "Gelirler",
+     "6.480"
+    ],
+    [
+     "Giderler",
+     "(7.510)"
+    ],
+    [
+     "Bütçe dengesi",
+     "1.030"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 6480000000000,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": -7510000000000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a+b",
+  "beklenen_sonuc": {
+   "deger": -1030000000000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 1030000000000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "not": "6.480 − 7.510 = −1.030 (açık, '(1.030)'); tablo ve metin pozitif/fazla yazmış: işaret hatası."
+ },
+ {
+  "id": "SL-069",
+  "kategori": "C",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Sistem GPT-4 tabanlı çalışıyor ve Python 3.11 ile yazıldı; sürüm 2.4.1.",
+   "Kullanıcı kimliği 48213, oturum no 7710-22."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Model adı, dil/sürüm numaraları ve kimlik; işlem yok."
+ },
+ {
+  "id": "SL-070",
+  "kategori": "C",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "TÜFE yıllık %44,4 olarak, politika faizi ise %50 olarak açıklandı.",
+   "Bu değerler 1999 ve 2001 krizlerinin ardından [3] en çok izlenen göstergelerdendir."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "İki oran yan yana ama aralarında fark/oran iddiası yok; yıllar ve atıf."
+ },
+ {
+  "id": "SL-071",
+  "kategori": "B",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Beş tekrarda ölçülen pH değerleri: 4,1 | 5,2 | 3,8 | 4,9 | 5,5.",
+   "Ortalama pH 4,7'dir."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 4.1,
+    "birim": "pH"
+   },
+   {
+    "ad": "b",
+    "deger": 5.2,
+    "birim": "pH"
+   },
+   {
+    "ad": "c",
+    "deger": 3.8,
+    "birim": "pH"
+   },
+   {
+    "ad": "d",
+    "deger": 4.9,
+    "birim": "pH"
+   },
+   {
+    "ad": "e",
+    "deger": 5.5,
+    "birim": "pH"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d+e)/5",
+  "beklenen_sonuc": {
+   "deger": 4.7,
+   "birim": "pH"
+  },
+  "sunulan_sonuc": {
+   "deger": 4.7,
+   "birim": "pH"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   5
+  ],
+  "not": "Toplam 23,5 / 5 = 4,7."
+ },
+ {
+  "id": "SL-072",
+  "kategori": "B",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Mağaza bu ay 214.600 TL ciro yaptı.",
+   "Kira ve personel giderleri 138.250 TL tuttu; geriye 76.350 TL kaldı."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 214600,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 138250,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": 76350,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 76350,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "214.600 − 138.250 = 76.350 (işlenenler önceki cümlede)."
+ },
+ {
+  "id": "SL-073",
+  "kategori": "A",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "The share of customers using the mobile app rose from 40% to 50%.",
+   "Management calls this a relative increase of 10%."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 40,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 50,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": 25,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 10,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100
+  ],
+  "hata_turu": "yüzde karışıklığı",
+  "not": "Göreli artış (50−40)/40 = %25; 10 yüzde puan farkı göreli yüzde diye sunulmuş."
+ },
+ {
+  "id": "SL-074",
+  "kategori": "B",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "ratio",
+  "satirlar": [
+   "The warehouse bought 48 pallet covers for a total of 1,320 USD.",
+   "That works out to 27.50 USD per cover."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1320,
+    "birim": "USD"
+   },
+   {
+    "ad": "b",
+    "deger": 48,
+    "birim": "covers"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 27.5,
+   "birim": "USD/cover"
+  },
+  "sunulan_sonuc": {
+   "deger": 27.5,
+   "birim": "USD/cover"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "1.320/48 = 27,50."
+ },
+ {
+  "id": "SL-075",
+  "kategori": "D",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Güneş santrali yılda 2.460 MWh elektrik üretiyor.",
+   "Kapasite faktörü %27'dir."
+  ],
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Kapasite faktörü için kurulu güç verilmemiş; işlenen eksik."
+ },
+ {
+  "id": "SL-076",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Üç şubenin Mart satışları: Kadıköy 184.500 TL, Çankaya 207.300 TL, Konak 96.800 TL.",
+   "Bu üç şubenin toplam satışı 498.600 TL'ye ulaştı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 184500,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 207300,
+    "birim": "TL"
+   },
+   {
+    "ad": "c",
+    "deger": 96800,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 488600,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 498600,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "Doğru toplam 488.600 TL; söylenen 498.600 (onlar basamağında taşıma hatası)."
+ },
+ {
+  "id": "SL-077",
+  "kategori": "B",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Apartmanın aylık ortak elektrik faturası 3.250 TL; binada 14 daire var.",
+   "Daire başına yaklaşık 232,1 TL düşüyor."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 3250,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 14,
+    "birim": "daire"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 232.1428571429,
+   "birim": "TL/daire"
+  },
+  "sunulan_sonuc": {
+   "deger": 232.1,
+   "birim": "TL/daire"
+  },
+  "tolerans": 0.05,
+  "izinli_sayilar": [],
+  "not": "3.250/14 = 232,142857…; 232,1'e yuvarlanmış ('yaklaşık')."
+ },
+ {
+  "id": "SL-078",
+  "kategori": "C",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Örneklem büyüklüğü n = 187, ortalama yaş 21,4 ve kadın oranı %58'dir.",
+   "Fark p < 0,05 düzeyinde anlamlı bulunmuştur [7]."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Bağımsız betimsel istatistikler ve anlamlılık düzeyi; hiçbiri diğerinden türetilmiş iddia edilmiyor."
+ },
+ {
+  "id": "SL-079",
+  "kategori": "B",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "The bank's transfer fee is 4.5% of the amount sent.",
+   "On a transfer of 1.250,50 EUR the fee is 56.27 EUR."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1250.5,
+    "birim": "EUR"
+   },
+   {
+    "ad": "p",
+    "deger": 4.5,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 56.2725,
+   "birim": "EUR"
+  },
+  "sunulan_sonuc": {
+   "deger": 56.27,
+   "birim": "EUR"
+  },
+  "tolerans": 0.005,
+  "izinli_sayilar": [
+   100,
+   0.045
+  ],
+  "not": "KASITLI KARIŞIK BİÇİM: 1.250,50 (TR biçimi) EN cümlesinde; belirsiz değildir (nokta+virgül birlikte). 1.250,5 × 0,045 = 56,2725 → 56,27."
+ },
+ {
+  "id": "SL-080",
+  "kategori": "E",
+  "alan": "enerji",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Output by source is shown in the table.",
+   "In total, 4,664 GWh were generated, matching the table total."
+  ],
+  "tablo": {
+   "headers": [
+    "Source",
+    "Output (GWh)"
+   ],
+   "rows": [
+    [
+     "Wind",
+     "1,515"
+    ],
+    [
+     "Solar",
+     "902"
+    ],
+    [
+     "Hydro",
+     "2,247"
+    ],
+    [
+     "Total",
+     "4,664"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 1515,
+    "birim": "GWh"
+   },
+   {
+    "ad": "c1",
+    "deger": 902,
+    "birim": "GWh"
+   },
+   {
+    "ad": "c2",
+    "deger": 2247,
+    "birim": "GWh"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2",
+  "beklenen_sonuc": {
+   "deger": 4664,
+   "birim": "GWh"
+  },
+  "sunulan_sonuc": {
+   "deger": 4664,
+   "birim": "GWh"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "1.515+902+2.247 = 4.664; metin ve tablo uyumlu."
+ },
+ {
+  "id": "SL-081",
+  "kategori": "A",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "sum",
+  "satirlar": [
+   "Pazarlama bütçesi 2,4 milyon TL, etkinlik gideri ise 650 bin TL olarak planlandı.",
+   "Bu iki kalemin toplamı 3,05 bin TL'dir."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 2400000,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 650000,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a+b",
+  "beklenen_sonuc": {
+   "deger": 3050000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 3050,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "ölçek/birim",
+  "not": "Doğru toplam 3,05 milyon TL (3.050.000); slayt 'bin TL' diyerek 3.050 TL'ye indirgiyor."
+ },
+ {
+  "id": "SL-082",
+  "kategori": "C",
+  "alan": "mühendislik",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Hat ISO 9001 sertifikalıdır; çelik sınıfı S355JR, vida M12 × 1,75'tir.",
+   "Tolerans ±0,02 mm olup teknik resim 4. sayfada yer alır."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "'M12 × 1,75' bir diş standardı tanımıdır, çarpım iddiası değildir; standart/sınıf/sayfa numaraları."
+ },
+ {
+  "id": "SL-083",
+  "kategori": "A",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Bulut geçişinde ilk yatırım 600.000 TL; üç yıl boyunca her yıl 280.000 TL işletme tasarrufu ve %12 iskonto oranı varsayıldı.",
+   "Hesaplanan NBD +72.513 TL'dir; proje değer yaratmadığından reddedilmelidir."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 600000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c",
+    "deger": 280000,
+    "birim": "TL/yıl"
+   },
+   {
+    "ad": "n",
+    "deger": 3,
+    "birim": "yıl"
+   },
+   {
+    "ad": "r",
+    "deger": 12,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c*(1-(1+r/100)**-n)/(r/100)",
+  "beklenen_sonuc": {
+   "deger": 72512.7551020408,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 72513,
+   "birim": "TL"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "beklenen_yargi": "pozitif",
+  "sunulan_yargi": "negatif",
+  "not": "NBD pozitif (+72.513 TL civarı), sonuç cümlesi tersini söylüyor."
+ },
+ {
+  "id": "SL-084",
+  "kategori": "B",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "mean",
+  "satirlar": [
+   "Resting heart rates recorded for four volunteers were 72, 65, 80 and 71 beats per minute.",
+   "The average is 72 beats per minute."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 72,
+    "birim": "bpm"
+   },
+   {
+    "ad": "b",
+    "deger": 65,
+    "birim": "bpm"
+   },
+   {
+    "ad": "c",
+    "deger": 80,
+    "birim": "bpm"
+   },
+   {
+    "ad": "d",
+    "deger": 71,
+    "birim": "bpm"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d)/4",
+  "beklenen_sonuc": {
+   "deger": 72,
+   "birim": "bpm"
+  },
+  "sunulan_sonuc": {
+   "deger": 72,
+   "birim": "bpm"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   4
+  ],
+  "not": "288/4 = 72 (tam)."
+ },
+ {
+  "id": "SL-085",
+  "kategori": "A",
+  "alan": "istatistik",
+  "dil": "en",
+  "aile": "pp_diff",
+  "satirlar": [
+   "Turnout rose from 54.2% in the first round to 61.9% in the second.",
+   "That is an increase of 6.7 percentage points."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 54.2,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 61.9,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": 7.7,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 6.7,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "61,9 − 54,2 = 7,7 puan; söylenen 6,7."
+ },
+ {
+  "id": "SL-086",
+  "kategori": "A",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "The city levies a 0.5% transaction tax.",
+   "On a 12,000 USD vehicle sale, the tax due is 6,000 USD."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 12000,
+    "birim": "USD"
+   },
+   {
+    "ad": "p",
+    "deger": 0.5,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 60,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 6000,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.005
+  ],
+  "hata_turu": "yüzde karışıklığı",
+  "not": "12.000 × %0,5 = 60 USD; slayt 0,5'i %50 gibi (12.000 × 0,5) kullanmış."
+ },
+ {
+  "id": "SL-087",
+  "kategori": "D",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Portföydeki varlıklar: hisse senedi 160.000 TL, tahvil 80.000 TL, altın 65.000 TL, döviz 50.000 TL ve yatırım fonu 35.000 TL.",
+   "Bunlardan likit olanların toplamı 115.000 TL'dir."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "115.000 = tahvil+fon (80+35) ya da altın+döviz (65+50); hangi varlıkların likit sayıldığı belirtilmemiş: tek anlamlı ilişki yok."
+ },
+ {
+  "id": "SL-088",
+  "kategori": "D",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Aylık aktif kullanıcı sayısı bu çeyrekte Q2'ye göre %18 artarak 3,6 milyona ulaştı."
+  ],
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Yüzde değişimin tabanı (Q2 değeri) verilmemiş; hesap yapılamaz."
+ },
+ {
+  "id": "SL-089",
+  "kategori": "A",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Yeni depo yatırımının net bugünkü değeri −37.250 TL olarak hesaplandı.",
+   "Yönetim, NBD'nin pozitif olması nedeniyle yatırımın yapılmasına karar verdi."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "npv",
+    "deger": -37250,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "npv",
+  "beklenen_sonuc": {
+   "deger": -37250,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": -37250,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "beklenen_yargi": "negatif",
+  "sunulan_yargi": "pozitif",
+  "not": "Söylenen NBD negatif; gerekçe 'NBD pozitif' diyor. Yalnız işaret ↔ sonuç denetimi."
+ },
+ {
+  "id": "SL-090",
+  "kategori": "C",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Prices were retrieved on 03/14/2025 through API v2.3 (build 4417).",
+   "The ticker ABC.IS closed at 18.40 TRY; Q3-2024 figures are in Appendix B."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Tarih, sürüm, yapı no, kapanış fiyatı ve etiketler: hiçbir sayı bir sonuçla bağlanmıyor."
+ },
+ {
+  "id": "SL-091",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Mart ayında nakit girişi 52.300 TL, nakit çıkışı 61.500 TL olarak gerçekleşti.",
+   "Net nakit akışı +9.200 TL, yani ay pozitif kapandı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 52300,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 61500,
+    "birim": "TL"
+   }
+  ],
+  "ref_ifade": "a-b",
+  "beklenen_sonuc": {
+   "deger": -9200,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 9200,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "not": "Giriş − çıkış = −9.200 TL (net negatif); slayt +9.200 diyor. Fark işareti mutlak değildir."
+ },
+ {
+  "id": "SL-092",
+  "kategori": "B",
+  "alan": "sağlık istatistiği",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Hastanenin aylık ortalama yatış sayısı 1.480'den 1.332'e geriledi.",
+   "Yatışlarda %10'luk bir azalma var."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1480,
+    "birim": "yatış"
+   },
+   {
+    "ad": "b",
+    "deger": 1332,
+    "birim": "yatış"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": -10,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": -10,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   148
+  ],
+  "not": "−148/1.480 = −%10."
+ },
+ {
+  "id": "SL-093",
+  "kategori": "D",
+  "alan": "lojistik",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Depo raflarındaki palet sayıları: A rafı 40, B rafı 25, C rafı 35, D rafı 30.",
+   "Soğuk zincir paletlerinin toplamı 65'tir."
+  ],
+  "beklenen_karar": "AMBIGUOUS",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "65 = A+B (40+25) ya da C+D (35+30); soğuk zincir raflarının hangileri olduğu belli değil."
+ },
+ {
+  "id": "SL-094",
+  "kategori": "B",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "pct_change",
+  "satirlar": [
+   "Mağazanın günlük ortalama müşteri sayısı 840'ten 1.050'e yükseldi.",
+   "Bu, %25'lik bir artıştır."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 840,
+    "birim": "müşteri"
+   },
+   {
+    "ad": "b",
+    "deger": 1050,
+    "birim": "müşteri"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": 25,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 25,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   210
+  ],
+  "not": "210/840 = %25."
+ },
+ {
+  "id": "SL-095",
+  "kategori": "B",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "percent_of",
+  "satirlar": [
+   "Merkezi yönetim bütçesi 640 milyar TL olarak açıklandı.",
+   "Eğitime bütçenin %12'si ayrıldı; bu 76,8 milyar TL eder."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 640000000000,
+    "birim": "TL"
+   },
+   {
+    "ad": "p",
+    "deger": 12,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 76800000000,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": 76800000000,
+   "birim": "TL"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.12
+  ],
+  "not": "640 × 0,12 = 76,8 milyar TL."
+ },
+ {
+  "id": "SL-096",
+  "kategori": "A",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "prod",
+  "satirlar": [
+   "Depoya gelen her kolide 36 teneke var; toplam 12 koli teslim alındı.",
+   "Toplam 4.320 teneke geldi. Bunlardan 52'si hasarlı olduğu için satışa uygun 4.268 teneke kaldı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 36,
+    "birim": "teneke/koli"
+   },
+   {
+    "ad": "b",
+    "deger": 12,
+    "birim": "koli"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 432,
+   "birim": "teneke"
+  },
+  "sunulan_sonuc": {
+   "deger": 4320,
+   "birim": "teneke"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "ondalık kayması",
+  "zincir": [
+   {
+    "adim": "ikinci adım (ilk yanlış sonuca bağlı, tutarlı)",
+    "ref_ifade": "x-c",
+    "girdiler": [
+     {
+      "ad": "x",
+      "deger": 4320,
+      "birim": "teneke"
+     },
+     {
+      "ad": "c",
+      "deger": 52,
+      "birim": "teneke"
+     }
+    ],
+    "deger": 4268,
+    "birim": "teneke"
+   }
+  ],
+  "not": "36 × 12 = 432 (slayt 4.320, ×10). İkinci adım yanlış 4.320'ye bağlı olarak kendi içinde tutarlı (DEPENDENT)."
+ },
+ {
+  "id": "SL-097",
+  "kategori": "E",
+  "alan": "finans",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Revenue by product line is listed in the table.",
+   "The three lines together brought in 2,285 USD last quarter."
+  ],
+  "tablo": {
+   "headers": [
+    "Product line",
+    "Revenue (k USD)"
+   ],
+   "rows": [
+    [
+     "Cards",
+     "615"
+    ],
+    [
+     "Loans",
+     "580"
+    ],
+    [
+     "Insurance",
+     "1,090"
+    ],
+    [
+     "Total",
+     "2,285"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 615000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c1",
+    "deger": 580000,
+    "birim": "USD"
+   },
+   {
+    "ad": "c2",
+    "deger": 1090000,
+    "birim": "USD"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2",
+  "beklenen_sonuc": {
+   "deger": 2285000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 2285,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "ölçek/birim",
+  "not": "Tablo '(k USD)' = bin USD: toplam 2.285.000 USD. Metin 'USD' ile 2.285 USD diyor (bin ölçeği düşmüş). Tablo toplamı doğru."
+ },
+ {
+  "id": "SL-098",
+  "kategori": "D",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Inflation ran at 8.2% last year.",
+   "As a result, average real wages fell by 3.1%."
+  ],
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Reel ücret değişimi için nominal ücret artışı verilmemiş; hesap doğrulanamaz."
+ },
+ {
+  "id": "SL-099",
+  "kategori": "A",
+  "alan": "mühendislik",
+  "dil": "en",
+  "aile": "npv_sign",
+  "satirlar": [
+   "Net present value of the retrofit comes out at +128,400 USD.",
+   "That means the retrofit destroys value, so it should be dropped."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "npv",
+    "deger": 128400,
+    "birim": "USD"
+   }
+  ],
+  "ref_ifade": "npv",
+  "beklenen_sonuc": {
+   "deger": 128400,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 128400,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "beklenen_yargi": "pozitif",
+  "sunulan_yargi": "negatif",
+  "not": "NPV +128.400 (pozitif) iken slayt 'değer yok ediyor, vazgeçilmeli' sonucu veriyor."
+ },
+ {
+  "id": "SL-100",
+  "kategori": "C",
+  "alan": "işletme",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Müşteri hattımız: 0 (212) 555 01 23.",
+   "Referans no: TR-2024-0087; sipariş 3. adımda onaylanır.",
+   "Şirketin kuruluş yılı 1998'dir, merkez ofis 4. katta yer alır."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Telefon, referans numarası, adım numarası, kuruluş yılı ve kat numarası."
+ },
+ {
+  "id": "SL-101",
+  "kategori": "A",
+  "alan": "ekonomi",
+  "dil": "en",
+  "aile": "diff",
+  "satirlar": [
+   "Last year the country exported goods worth 84.6 billion USD and imported 91.2 billion USD.",
+   "The resulting trade deficit was 175.8 billion USD."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 84600000000,
+    "birim": "USD"
+   },
+   {
+    "ad": "b",
+    "deger": 91200000000,
+    "birim": "USD"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": 6600000000,
+   "birim": "USD"
+  },
+  "sunulan_sonuc": {
+   "deger": 175800000000,
+   "birim": "USD"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlem",
+  "not": "Açık = ithalat − ihracat = 6,6 milyar USD; söylenen 175,8 = ikisinin TOPLAMI (yanlış işlemle tesadüfen aynı sayı)."
+ },
+ {
+  "id": "SL-102",
+  "kategori": "B",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Daily change in occupied beds on the cardiology floor: +14 on Monday, −9 on Tuesday and +6 on Wednesday.",
+   "Over the three days occupancy therefore rose by a net 11 beds."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 14,
+    "birim": "beds"
+   },
+   {
+    "ad": "b",
+    "deger": -9,
+    "birim": "beds"
+   },
+   {
+    "ad": "c",
+    "deger": 6,
+    "birim": "beds"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 11,
+   "birim": "beds"
+  },
+  "sunulan_sonuc": {
+   "deger": 11,
+   "birim": "beds"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "İşaretli toplam: 14 − 9 + 6 = 11."
+ },
+ {
+  "id": "SL-103",
+  "kategori": "C",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "yok",
+  "satirlar": [
+   "Rüzgâr çiftliği Çanakkale'de, 36 türbinle 2021'de devreye girdi.",
+   "Türbin modeli V136-3.45'tir; şebeke bağlantısı 154 kV'tur."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Türbin sayısı, model adı ve gerilim; kapasite ya da toplam iddiası yok."
+ },
+ {
+  "id": "SL-104",
+  "kategori": "A",
+  "alan": "günlük akademik",
+  "dil": "en",
+  "aile": "sum",
+  "satirlar": [
+   "Reading log for the thesis: week 1 took 12.5 hours, week 2 took 9 hours and week 3 took 14.25 hours.",
+   "That adds up to 35.25 hours over the three weeks."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "sum",
+  "kayit_islem": "sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 12.5,
+    "birim": "hours"
+   },
+   {
+    "ad": "b",
+    "deger": 9,
+    "birim": "hours"
+   },
+   {
+    "ad": "c",
+    "deger": 14.25,
+    "birim": "hours"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 35.75,
+   "birim": "hours"
+  },
+  "sunulan_sonuc": {
+   "deger": 35.25,
+   "birim": "hours"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "12,5 + 9 + 14,25 = 35,75 saat; söylenen 35,25."
+ },
+ {
+  "id": "SL-105",
+  "kategori": "B",
+  "alan": "günlük akademik",
+  "dil": "en",
+  "aile": "percent_of",
+  "satirlar": [
+   "The graduate seminar (course 402) has 85 students enrolled in week 6.",
+   "40% of them are exchange students, which is 34 people."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 85,
+    "birim": "students"
+   },
+   {
+    "ad": "p",
+    "deger": 40,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 34,
+   "birim": "students"
+  },
+  "sunulan_sonuc": {
+   "deger": 34,
+   "birim": "students"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.4
+  ],
+  "not": "İlgisiz sayılar: ders kodu 402, hafta 6. 85 × 0,40 = 34."
+ },
+ {
+  "id": "SL-106",
+  "kategori": "A",
+  "alan": "enerji",
+  "dil": "tr",
+  "aile": "npv_sign",
+  "satirlar": [
+   "LED dönüşüm projesinde ilk yatırım 420.000 TL; 5 yıl boyunca her yıl 95.000 TL elektrik tasarrufu bekleniyor ve iskonto oranı %12.",
+   "Hesaplanan NBD −77.546 TL'dir; bu nedenle proje kârlıdır."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "npv_sign",
+  "kayit_islem": "npv_sign",
+  "girdiler": [
+   {
+    "ad": "i",
+    "deger": 420000,
+    "birim": "TL"
+   },
+   {
+    "ad": "c",
+    "deger": 95000,
+    "birim": "TL/yıl"
+   },
+   {
+    "ad": "n",
+    "deger": 5,
+    "birim": "yıl"
+   },
+   {
+    "ad": "r",
+    "deger": 12,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "-i+c*(1-(1+r/100)**-n)/(r/100)",
+  "beklenen_sonuc": {
+   "deger": -77546.2607772245,
+   "birim": "TL"
+  },
+  "sunulan_sonuc": {
+   "deger": -77546,
+   "birim": "TL"
+  },
+  "tolerans": 0.5,
+  "izinli_sayilar": [],
+  "hata_turu": "işaret",
+  "beklenen_yargi": "negatif",
+  "sunulan_yargi": "pozitif",
+  "not": "NBD negatif (−77.546 TL civarı) ama slayt 'kârlı' sonucuna varıyor: işaret ↔ sonuç çelişkisi."
+ },
+ {
+  "id": "SL-107",
+  "kategori": "C",
+  "alan": "işletme",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "The 2022–2024 strategy rests on three pillars [2][4].",
+   "See Table 3 on page 12 for the regional split.",
+   "Step 2 of the onboarding is optional and takes 15 minutes."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Yıl aralığı, atıflar, tablo/sayfa/adım numaraları; '15 dakika' bir süredir, hesap iddiası değil."
+ },
+ {
+  "id": "SL-108",
+  "kategori": "E",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "table_sum",
+  "satirlar": [
+   "Uptime hours per server for Q1 are listed in the table.",
+   "Server srv-c was up for 2,127 hours in total."
+  ],
+  "tablo": {
+   "headers": [
+    "Server",
+    "Jan (h)",
+    "Feb (h)",
+    "Mar (h)",
+    "Total (h)"
+   ],
+   "rows": [
+    [
+     "srv-a",
+     "720",
+     "672",
+     "744",
+     "2,136"
+    ],
+    [
+     "srv-b",
+     "698",
+     "655",
+     "701",
+     "2,054"
+    ],
+    [
+     "srv-c",
+     "744",
+     "640",
+     "733",
+     "2,127"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 744,
+    "birim": "h"
+   },
+   {
+    "ad": "b",
+    "deger": 640,
+    "birim": "h"
+   },
+   {
+    "ad": "c",
+    "deger": 733,
+    "birim": "h"
+   }
+  ],
+  "ref_ifade": "a+b+c",
+  "beklenen_sonuc": {
+   "deger": 2117,
+   "birim": "h"
+  },
+  "sunulan_sonuc": {
+   "deger": 2127,
+   "birim": "h"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "aritmetik",
+  "not": "744+640+733 = 2.117; tablo satırı ve metin 2.127. srv-a ve srv-b satırları doğru."
+ },
+ {
+  "id": "SL-109",
+  "kategori": "A",
+  "alan": "finans",
+  "dil": "tr",
+  "aile": "ratio",
+  "satirlar": [
+   "Şirket yıl sonunda 4,8 milyon TL net kâr açıkladı; dolaşımdaki hisse sayısı 1,6 milyon adettir.",
+   "Hisse başına kâr 0,30 TL olarak hesaplandı."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "ratio",
+  "kayit_islem": "ratio",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 4800000,
+    "birim": "TL"
+   },
+   {
+    "ad": "b",
+    "deger": 1600000,
+    "birim": "hisse"
+   }
+  ],
+  "ref_ifade": "a/b",
+  "beklenen_sonuc": {
+   "deger": 3,
+   "birim": "TL/hisse"
+  },
+  "sunulan_sonuc": {
+   "deger": 0.3,
+   "birim": "TL/hisse"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "ondalık kayması",
+  "not": "4.800.000 / 1.600.000 = 3,00 TL; slayt 0,30 (ondalık bir hane kaymış)."
+ },
+ {
+  "id": "SL-110",
+  "kategori": "A",
+  "alan": "günlük akademik",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Bu dönem dört vize yaptım: 72, 85, 64 ve 91.",
+   "Vize ortalamam 73,7."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 72,
+    "birim": "puan"
+   },
+   {
+    "ad": "b",
+    "deger": 85,
+    "birim": "puan"
+   },
+   {
+    "ad": "c",
+    "deger": 64,
+    "birim": "puan"
+   },
+   {
+    "ad": "d",
+    "deger": 91,
+    "birim": "puan"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d)/4",
+  "beklenen_sonuc": {
+   "deger": 78,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": 73.7,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   4
+  ],
+  "hata_turu": "yanlış işlenen seçimi",
+  "not": "Dört notun ortalaması 78,0. Slayt yalnız ilk üç notu (72+85+64)/3 = 73,7 almış, 91 dışarıda."
+ },
+ {
+  "id": "SL-111",
+  "kategori": "A",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "prod",
+  "satirlar": [
+   "The new cluster consists of 14 servers mounted in 3 racks.",
+   "Each server draws 350 W under load, so total draw is 1,050 W."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "prod",
+  "kayit_islem": "prod",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 14,
+    "birim": "servers"
+   },
+   {
+    "ad": "b",
+    "deger": 350,
+    "birim": "W/server"
+   }
+  ],
+  "ref_ifade": "a*b",
+  "beklenen_sonuc": {
+   "deger": 4900,
+   "birim": "W"
+  },
+  "sunulan_sonuc": {
+   "deger": 1050,
+   "birim": "W"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "hata_turu": "yanlış işlenen seçimi",
+  "not": "14 sunucu × 350 W = 4.900 W; slayt raf sayısını (3) çarpan almış (3 × 350 = 1.050)."
+ },
+ {
+  "id": "SL-112",
+  "kategori": "A",
+  "alan": "istatistik",
+  "dil": "tr",
+  "aile": "mean",
+  "satirlar": [
+   "Beş tekrarlı deneyde ölçülen reaksiyon süreleri (sn): 12, 15, 9, 14 ve 10.",
+   "Bu beş ölçümün ortalaması 60 saniyedir."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "mean",
+  "kayit_islem": "mean",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 12,
+    "birim": "sn"
+   },
+   {
+    "ad": "b",
+    "deger": 15,
+    "birim": "sn"
+   },
+   {
+    "ad": "c",
+    "deger": 9,
+    "birim": "sn"
+   },
+   {
+    "ad": "d",
+    "deger": 14,
+    "birim": "sn"
+   },
+   {
+    "ad": "e",
+    "deger": 10,
+    "birim": "sn"
+   }
+  ],
+  "ref_ifade": "(a+b+c+d+e)/5",
+  "beklenen_sonuc": {
+   "deger": 12,
+   "birim": "sn"
+  },
+  "sunulan_sonuc": {
+   "deger": 60,
+   "birim": "sn"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   5
+  ],
+  "hata_turu": "yanlış işlem",
+  "not": "Ortalama = 60/5 = 12 sn; söylenen 60 = toplam (ortalama yerine toplam yazılmış, tesadüfen aynı sayı)."
+ },
+ {
+  "id": "SL-113",
+  "kategori": "D",
+  "alan": "sağlık istatistiği",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Recovery times in days for five patients: 12, 9 and 14; the records of the other two are missing.",
+   "The mean recovery time across all five patients was 11.2 days."
+  ],
+  "beklenen_karar": "INSUFFICIENT_INPUT",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Beş ortalamanın iki girdisi (kayıp kayıtlar) yok; hesap doğrulanamaz."
+ },
+ {
+  "id": "SL-114",
+  "kategori": "C",
+  "alan": "lojistik",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "Shipment ID 884-2217-09 left Hamburg on 5 May 2025.",
+   "The container code is MSKU 123456 7; route 2 uses Pier 14."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Sevkiyat/konteyner kimlikleri, tarih, rota ve iskele numarası."
+ },
+ {
+  "id": "SL-115",
+  "kategori": "B",
+  "alan": "ekonomi",
+  "dil": "tr",
+  "aile": "pp_diff",
+  "satirlar": [
+   "İşsizlik oranı geçen yıl %9,4 iken bu yıl %8,1 oldu [2].",
+   "Düşüş 1,3 yüzde puandır (Tablo 5)."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pp_diff",
+  "kayit_islem": "pp_diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 9.4,
+    "birim": "%"
+   },
+   {
+    "ad": "b",
+    "deger": 8.1,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "b-a",
+  "beklenen_sonuc": {
+   "deger": -1.3,
+   "birim": "puan"
+  },
+  "sunulan_sonuc": {
+   "deger": -1.3,
+   "birim": "puan"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "8,1 − 9,4 = −1,3 puan (azalış 1,3)."
+ },
+ {
+  "id": "SL-116",
+  "kategori": "A",
+  "alan": "mühendislik",
+  "dil": "tr",
+  "aile": "diff",
+  "satirlar": [
+   "Çelik kirişin boyu 4,2 m'dir. Bu kirişten 85 cm'lik bir parça kesilip ayrıldı.",
+   "Geriye kalan kirişin uzunluğu 3,35 cm olarak kayda geçti."
+  ],
+  "beklenen_karar": "VERIFIED_INCORRECT",
+  "beklenen_islem": "diff",
+  "kayit_islem": "diff",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 4.2,
+    "birim": "m"
+   },
+   {
+    "ad": "b",
+    "deger": 85,
+    "birim": "cm"
+   }
+  ],
+  "ref_ifade": "a-b/100",
+  "beklenen_sonuc": {
+   "deger": 3.35,
+   "birim": "m"
+  },
+  "sunulan_sonuc": {
+   "deger": 3.35,
+   "birim": "cm"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.85
+  ],
+  "hata_turu": "ölçek/birim",
+  "not": "4,2 m − 0,85 m = 3,35 m; slayt aynı sayıyı cm olarak yazmış (gerçek değer 0,0335 m)."
+ },
+ {
+  "id": "SL-117",
+  "kategori": "E",
+  "alan": "günlük akademik",
+  "dil": "tr",
+  "aile": "table_sum",
+  "satirlar": [
+   "Bu dönem aldığım derslerin kredi ve AKTS dökümü tabloda.",
+   "Toplam kredi 12, toplam AKTS 24."
+  ],
+  "tablo": {
+   "headers": [
+    "Ders",
+    "Kredi",
+    "AKTS"
+   ],
+   "rows": [
+    [
+     "Mikroekonomi",
+     "3",
+     "6"
+    ],
+    [
+     "İstatistik",
+     "4",
+     "7"
+    ],
+    [
+     "Finansal Muhasebe",
+     "3",
+     "6"
+    ],
+    [
+     "Seçmeli",
+     "2",
+     "5"
+    ],
+    [
+     "Toplam",
+     "12",
+     "24"
+    ]
+   ]
+  },
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "table_sum",
+  "kayit_islem": "table_sum",
+  "girdiler": [
+   {
+    "ad": "c0",
+    "deger": 6,
+    "birim": "AKTS"
+   },
+   {
+    "ad": "c1",
+    "deger": 7,
+    "birim": "AKTS"
+   },
+   {
+    "ad": "c2",
+    "deger": 6,
+    "birim": "AKTS"
+   },
+   {
+    "ad": "c3",
+    "deger": 5,
+    "birim": "AKTS"
+   }
+  ],
+  "ref_ifade": "c0+c1+c2+c3",
+  "beklenen_sonuc": {
+   "deger": 24,
+   "birim": "AKTS"
+  },
+  "sunulan_sonuc": {
+   "deger": 24,
+   "birim": "AKTS"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "6+7+6+5 = 24 AKTS ve 3+4+3+2 = 12 kredi; tablo ve metin uyumlu."
+ },
+ {
+  "id": "SL-118",
+  "kategori": "B",
+  "alan": "yönetim bilişim",
+  "dil": "tr",
+  "aile": "percent_of",
+  "satirlar": [
+   "Günlük log özeti: 1,250,000 API isteği alındı.",
+   "Bunların %2,4'ü hata kodu döndürdü, yani günde 30.000 istek."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "percent_of",
+  "kayit_islem": "percent_of",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 1250000,
+    "birim": "istek"
+   },
+   {
+    "ad": "p",
+    "deger": 2.4,
+    "birim": "%"
+   }
+  ],
+  "ref_ifade": "a*p/100",
+  "beklenen_sonuc": {
+   "deger": 30000,
+   "birim": "istek"
+  },
+  "sunulan_sonuc": {
+   "deger": 30000,
+   "birim": "istek"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   0.024
+  ],
+  "not": "KASITLI KARIŞIK BİÇİM: ilk cümle EN biçimi (1,250,000), ikinci TR biçimi. 1.250.000 × %2,4 = 30.000."
+ },
+ {
+  "id": "SL-119",
+  "kategori": "B",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "pct_change",
+  "satirlar": [
+   "Daily active users grew from 62,000 to 93,000 within a year.",
+   "In relative terms that is a 50% increase."
+  ],
+  "beklenen_karar": "VERIFIED_CORRECT",
+  "beklenen_islem": "pct_change",
+  "kayit_islem": "pct_change",
+  "girdiler": [
+   {
+    "ad": "a",
+    "deger": 62000,
+    "birim": "users"
+   },
+   {
+    "ad": "b",
+    "deger": 93000,
+    "birim": "users"
+   }
+  ],
+  "ref_ifade": "(b-a)/a*100",
+  "beklenen_sonuc": {
+   "deger": 50,
+   "birim": "%"
+  },
+  "sunulan_sonuc": {
+   "deger": 50,
+   "birim": "%"
+  },
+  "tolerans": 0,
+  "izinli_sayilar": [
+   100,
+   31000
+  ],
+  "not": "31.000/62.000 = %50."
+ },
+ {
+  "id": "SL-120",
+  "kategori": "C",
+  "alan": "yönetim bilişim",
+  "dil": "en",
+  "aile": "yok",
+  "satirlar": [
+   "We trained a ResNet-50 on 14,500 images (n = 14,500) and released v1.8.0 in Q4 2025.",
+   "Details are in Section 4.2 and in the repository README [7]."
+  ],
+  "beklenen_karar": "NOT_A_CALCULATION",
+  "beklenen_islem": "yok",
+  "kayit_islem": "yok",
+  "girdiler": [],
+  "ref_ifade": null,
+  "beklenen_sonuc": null,
+  "sunulan_sonuc": null,
+  "tolerans": 0,
+  "izinli_sayilar": [],
+  "not": "Model adı, örneklem büyüklüğü, sürüm, bölüm numarası, atıf: ilişki yok."
+ }
+]
