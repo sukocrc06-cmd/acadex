@@ -126,6 +126,14 @@ SOFTWARE.
   (https://humanatlas.io): CC BY 4.0. Kadın üreme organları ve kadın mesanesi (labs/anatomi/data/ax-kadin.js);
   parça seçimi, üçgen azaltma ve kalça kemiğine göre ölçekleme yapıldı. Sayfadaki kaynak satırı kaldırılmaz.
 
+## CAD yapı motoru (cad/yapi/uc.js)
+
+- three.js 0.160.0 (Copyright 2010-2023 three.js authors): MIT
+- three-mesh-bvh 0.7.3 (Copyright 2018 Garrett Johnson): MIT
+
+MIT metni yukarıdakiyle aynıdır. Paket `node tools/cad-yapi/uc.js` ile üretilir; dokular, mobilya ve
+ağaç modelleri Acadex'in kendi çizimidir, dışarıdan model ya da fotoğraf alınmadı.
+
 ## Alınmayanlar
 
 - unDraw: lisansı çizimlerin başka bir uygulamaya kütüphane olarak eklenmesini

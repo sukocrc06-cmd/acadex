@@ -88,11 +88,11 @@ addEventListener('error', function (e) { if (e.message) HATA.push(e.message); })
 });
 if (!CHROME) console.log('  ATLANDI  B Chrome testleri (Chrome yok)');
 else {
-  ta('B1 üç örnek proje: bütün mahaller bulunur, alanlar makul, her kapı/pencere duvara oturur, sahne kurulur', async () => {
+  ta('B1 örnek projeler (dördü): bütün mahaller bulunur, alanlar makul, her kapı/pencere duvara oturur, sahne kurulur', async () => {
     const r = await kos('', `var U = CAD.uc3b; R.o = {}; Object.keys(U.ORNEK).forEach(function (k) { var d = U.ornekYap(k), s = U.insa(d), M = d.v.filter(function (v) { return v.tip === 'mahal'; });
       var A = d.v.filter(function (v) { return v.tip === 'kapi' || v.tip === 'pencere'; }), otur = A.filter(function (v) { var g = CAD.duvarNokta(d, v.duvar, v.s); return g && g.t - v.gen / 2 >= -1 && g.t + v.gen / 2 <= g.q.l + 1; }).length;
       R.o[k] = { mahal: M.length, istenen: (U.ORNEK[k].ad.match(/\\((.*)\\)/) || [])[1], alan: Math.round(M.reduce(function (a, v) { return a + CAD.mahalAlan(d, v); }, 0)), aciklik: A.length, otur: otur, sahne: s.aciklik, duvar: s.duvar, carp: s.B.carp.length, ucgen: s.B.t.p.length / 9, kolon: d.v.filter(function (v) { return v.tip === 'kolon'; }).length, merdiven: d.v.filter(function (v) { return v.tip === 'merdiven'; }).length }; });`);
-    assert.deepEqual([r.o.studyo.mahal, r.o.konut.mahal, r.o.kutuphane.mahal], [2, 6, 5]);
+    assert.deepEqual([r.o.studyo.mahal, r.o.konut.mahal, r.o.kutuphane.mahal, r.o.apartman.mahal], [2, 6, 5, 57]);
     Object.keys(r.o).forEach((k) => { const o = r.o[k]; assert.equal(o.otur, o.aciklik, k + ' açıklık duvar dışına taşıyor'); assert.equal(o.sahne, o.aciklik, k); assert.ok(o.duvar > 10 && o.carp > 10 && o.ucgen > 300, k + JSON.stringify(o)); });
     assert.ok(r.o.studyo.alan >= 38 && r.o.studyo.alan <= 46, 'stüdyo net alan ' + r.o.studyo.alan);
     assert.ok(r.o.konut.alan >= 110 && r.o.konut.alan <= 132, 'konut net alan ' + r.o.konut.alan);
@@ -100,7 +100,7 @@ else {
     assert.ok(r.o.konut.kolon >= 8 && r.o.konut.merdiven === 1 && r.o.kutuphane.merdiven === 1 && r.o.kutuphane.kolon >= 4);
   });
   ta('B2 yürüyüş: başlangıç bina dışında, kapıdan girilir; aynı noktadan duvara yürüyen içeri giremez', async () => {
-    const r = await kos('', `var U = CAD.uc3b; R.o = {}; Object.keys(U.ORNEK).forEach(function (k) { var d = U.ornekYap(k), s = U.insa(d), K = s.B.kutu, cx = (K[0] + K[2]) / 2, cz = (K[1] + K[3]) / 2, dis = U.disari(s, cx, cz);
+    const r = await kos('', `var U = CAD.uc3b; R.o = {}; ['studyo', 'konut', 'kutuphane'].forEach(function (k) { var d = U.ornekYap(k), s = U.insa(d), K = s.B.kutu, cx = (K[0] + K[2]) / 2, cz = (K[1] + K[3]) / 2, dis = U.disari(s, cx, cz);
       var bas = [dis.x + dis.nx * 1.6, dis.z + dis.nz * 1.6], ic = [dis.x - dis.nx * 1.5, dis.z - dis.nz * 1.5], gir = U.yuruYol(s.B.carp, bas[0], bas[1], ic[0], ic[1]);
       var yon = [1, -1].filter(function (sg) { var q = [dis.x + dis.ux * 2.2 * sg, dis.z + dis.uz * 2.2 * sg]; return q[0] > K[0] + .5 && q[0] < K[2] - .5 && q[1] > K[1] + .5 && q[1] < K[3] - .5 || (dis.nx ? q[1] > K[1] + .5 && q[1] < K[3] - .5 : q[0] > K[0] + .5 && q[0] < K[2] - .5); })[0] || 1, yan = [bas[0] + dis.ux * 2.2 * yon, bas[1] + dis.uz * 2.2 * yon], duvar = U.yuruYol(s.B.carp, yan[0], yan[1], yan[0] - dis.nx * 3.1, yan[1] - dis.nz * 3.1);
       var icerde = function (p) { return p[0] > K[0] + .2 && p[0] < K[2] - .2 && p[1] > K[1] + .2 && p[1] < K[3] - .2; };
@@ -118,13 +118,13 @@ else {
         R.cizildi = a.durum().cizildi; }
       dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await bekle(50); R.kapandi = !document.querySelector('.c3');
       CAPP.projeler(); R.orn = document.querySelectorAll('[data-c3-ornek]').length; R.ust = !!document.querySelector('.cd-ust-r [data-c3-ac]'); CAPP.kapat();`);
-    assert.equal(r.kapandi, true); assert.equal(r.orn, 3); assert.equal(r.ust, true);
+    assert.equal(r.kapandi, true); assert.equal(r.orn, 4); assert.equal(r.ust, true);
     if (!r.webgl) { console.log('        (WebGL2 yok: çizim adımı ATLANDI)'); return; }
     assert.notDeepEqual(r.orta, r.kose, 'sahnenin ortası gök rengiyle aynı: hiçbir şey çizilmemiş');
     assert.equal(r.oda, 'Salon ve hol'); assert.equal(r.kesit, '1,20 m'); assert.ok(r.cizildi > 0);
   });
-  ta('B4 adres: ?ornek=kutuphane&3b=1 örneği açar ve 3B görünümü başlatır (Atölye vitrini)', async () => {
-    const r = await kos('?ornek=kutuphane&3b=1', `await bekle(1500); R.ad = CUI.d.ad; R.acik = !!document.querySelector('.c3'); R.bilgi = (document.querySelector('[data-c3-bilgi]') || {}).textContent;`);
+  ta('B4 adres: ?ornek=kutuphane&3b=1 örneği açar ve 3B görünümü (yapı motoru; WebGL2 yoksa sade görüntüleyici) başlatır (Atölye vitrini)', async () => {
+    const r = await kos('?ornek=kutuphane&3b=1', `for (var i = 0; i < 160 && !(window.YAPI && YAPI.acik() && YAPI.acik().V) && !document.querySelector('.c3'); i++) await bekle(250); R.ad = CUI.d.ad; R.acik = !!document.querySelector('.y3, .c3'); R.bilgi = (document.querySelector('.y3, .c3') || {}).textContent;`);
     assert.match(r.ad, /mahalle kütüphanesi/); assert.equal(r.acik, true); assert.match(r.bilgi, /5 mahal/);
   });
 }

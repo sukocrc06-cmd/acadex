@@ -506,7 +506,9 @@ var disari = function (sahne, cx, cz) {
   if ((x + nx - cx) * (x + nx - cx) + (z + nz - cz) * (z + nz - cz) < (x - nx - cx) * (x - nx - cx) + (z - nz - cz) * (z - nz - cz)) { nx = -nx; nz = -nz; }
   return { x: x, z: z, nx: nx, nz: nz, ux: g.u[0], uz: -g.u[1] };
 };
-var uc3bAc = function (d) {
+/* yapı motoru (cad/yapi/) yüklüyse o açılır; WebGL2 yoksa ya da motor inmezse aşağıdaki sade görüntüleyici */
+var uc3bAc = function (d) { if (C.yapi && C.yapi.ac) return C.yapi.ac(d, uc3bSade); return uc3bSade(d); };
+var uc3bSade = function (d) {
   d = d || (U && U.d) || C.belge(); if (ac) ac.kapat(); stil();
   var kok = D.createElement('div'); kok.className = 'c3'; kok.setAttribute('role', 'dialog'); kok.setAttribute('aria-modal', 'true'); kok.setAttribute('aria-label', '3B görünüm: ' + (d.ad || ''));
   kok.innerHTML = '<canvas class="c3-t" tabindex="0" aria-label="3B sahne"></canvas><div class="c3-et" aria-hidden="true"></div>' +
@@ -745,6 +747,7 @@ var ORNEK = {
 };
 var ornekYap = function (tur) {
   var t = ORNEK[tur]; if (!t) return null;
+  if (t.yap) return t.yap();                              /* katlı örnekler: cad/yapi/yapi-ornek.js */
   var d = C.yeniBelge({ ad: t.ad, profil: 'mimari', ders: t.ders, birim: 'cm' });
   var kat = function (ad) { return C.mimariKatman ? C.mimariKatman(d, ad) : ad; };
   var duvar = function (p, kal, kapali, malz) { return C.ekle(d, { tip: 'duvar', k: kat('DUVAR'), p: p, t: kal, hiza: 'o', kapali: !!kapali, malz: malz || 'tugla' }); };
@@ -844,10 +847,10 @@ if (eskiProjeler) A.projeler = function () {
 /* ?ornek=konut&3b=1 (Atölye vitrini) */
 try {
   var q = new URLSearchParams(location.search), o = q.get('ornek');
-  if (o && ORNEK[o] && A && A.belgeAc) setTimeout(function () { var d = ornekYap(o); C.projeYeni(d); A.belgeAc(d); if (q.get('3b')) setTimeout(function () { uc3bAc(d); }, 200); }, 400);
+  if (o && A && A.belgeAc) setTimeout(function () { if (!ORNEK[o]) return; var d = ornekYap(o); C.projeYeni(d); A.belgeAc(d); if (q.get('3b')) setTimeout(function () { uc3bAc(d); }, 200); }, 400);
   else if (q.get('3b')) setTimeout(function () { uc3bAc(); }, 600);
 } catch (e) { /* yok */ }
 
-C.uc3b = { insa: insa, insaCizgi: insaCizgi, sinifBul: sinifBul, ucgenle: ucgenle, gunes: gunes, carpis: carpis, yuruYol: yuruYol, disari: disari, ornekYap: ornekYap, ORNEK: ORNEK, ac: uc3bAc, zeminRengi: zeminRengi, durum: function () { return ac && ac.durum(); }, acik: function () { return ac; } };
+C.uc3b = { ic: { parcaHazirla: parcaHazirla, adaylar: adaylar, gore: gore, olcekKestir: olcekKestir }, insa: insa, insaCizgi: insaCizgi, sinifBul: sinifBul, ucgenle: ucgenle, gunes: gunes, carpis: carpis, yuruYol: yuruYol, disari: disari, ornekYap: ornekYap, ORNEK: ORNEK, ac: uc3bSade, gez: uc3bAc, zeminRengi: zeminRengi, durum: function () { return ac && ac.durum(); }, acik: function () { return ac; } };
 if (A) A.uc3bAc = uc3bAc;
 })();
