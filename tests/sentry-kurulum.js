@@ -50,7 +50,7 @@ test('A2 Session Replay yok; örnekleme canlıda %10, yerelde %100; kişisel ver
   const yerel = calistir('localhost').ctx.initOpts;
   for (const o of [canli, yerel]) {
     assert.ok(!('replaysSessionSampleRate' in o) && !('replaysOnErrorSampleRate' in o), 'Replay örneklemesi var');
-    assert.ok(!(o.integrations && JSON.stringify(o.integrations).includes('eplay')), 'Replay entegrasyonu var');
+    assert.ok(!(o.integrations && String(o.integrations).includes('eplay')), 'Replay entegrasyonu var');   // integrations artık süzgeç işlevi (BrowserSession kapalı): işlev metni Replay anmaz
     assert.equal(o.sendDefaultPii, false);
     assert.equal(o.enableLogs, true);
   }
