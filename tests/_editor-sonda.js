@@ -2,6 +2,9 @@
    Model çağrıları TAKLİT (sadik / bozuk / yok = ağ hatası): taklit gerçek model kalitesini kanıtlamaz, yalnız istemci yollarını sınar.
    Tek başına: node tests/_editor-sonda.js <etiket> <yer|mesaj|env|ai|sel|kalan|pq|pq2|ed|veri> → geçici klasöre p70-<etiket>-<kip>.json */
 'use strict';
+/* EASY CLOSURE (21.12.2026) B1: bu dosya "Kısalt / Zenginleştir / Konuşmacı notu yaz / Soru ekle" düğmelerinin DONMUŞ model yolunu sınar. Sürümde `ACADIA_SURUM_KAPSAMI.model = false` iken
+   bu dört düğme öğrenciye sunulmaz ve generate-slide-content çağrılmaz (kapalı davranış: tests/surum-kapsami-duzenleme.js); kod silinmedi, kapı açılınca aynen çalışır — bu dosya o geri açılabilirliği kanıtlar. */
+process.env.ACADIA_MODEL_ACIK = process.env.ACADIA_MODEL_ACIK || '1';
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFile } = require('node:child_process');

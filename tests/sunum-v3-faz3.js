@@ -54,7 +54,8 @@ test('F3-03 kanıt yetersizken seçenekler eylem adıyla ayırt edilir (temkinli
 });
 test('F3-09/F3-10 öğrenci arayüzüne puan dönmez; yeniden oluşturma tek yetki yolunu kullanır (imTekAsetat → asetat_uret), ikinci çağrı yeri yok', () => {
   const f3 = blok('  /* MASTER V3 F3-07 ASETATI YENİDEN OLUŞTUR', '  /* P03 A: MEVCUT bileşendeki') + blok('  var imYoOnizle = function', '  var imOnizle = function');
-  assert.doesNotMatch(f3, /puan|\/100|score|kalite N/i, 'yeni arayüz metninde puan yok');
+  const f3m = f3.split('\n').filter((l) => !/^  var AC4_[A-Z_]+ = /.test(l)).join('\n');      /* MEDIUM TARGETED (21.12.2026): bölümleme aralığı AC-4A kodunu da kapsar; öğrenciye görünmeyen kural sabitleri (ör. "puan başına" ayıklayan AC4_PARCA_DISI) arayüz metni değildir */
+  assert.doesNotMatch(f3m, /puan|\/100|score|kalite N/i, 'yeni arayüz metninde puan yok');
   assert.equal((f3.match(/imTekAsetat\(/g) || []).length, 1, 'tek çağrı yeri'); assert.doesNotMatch(f3, /\bfn\('sunum-research'|imTekCagir\(|functions\.invoke/, 'doğrudan ağ çağrısı yok');
   assert.match(f3, /if \(imYoImza\(s\) !== o\.imza\) return \{ red: 'degisti' \};/, 'imza denetimi uygulamadan önce');
   assert.match(f3, /if \(imTasar\(s\)\) \{ s\.lay = Y\.lay;/, 'taşarsa eski asetat yerine konur');

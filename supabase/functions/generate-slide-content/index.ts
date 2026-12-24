@@ -26,13 +26,17 @@ const corsHeaders = {
 }
 
 const ALLOWED_ACTIONS = ['enrich', 'rewrite', 'regenerate', 'question', 'tone', 'notes', 'notes_all', 'new_slide', 'shorten']
-/* RELEASE BLOCKER FIX (21.12.2026) P1-01: KARARLI SÜRÜM KAPSAMI — açık izin listesi (sunucu tarafı ikinci kilit).
-   Kararlı Acadex Sunum editörü bu işlevden YALNIZ enrich / shorten / notes / question çağırır (js/acadex-ink.js: Acadia düğmeleri, şerit doldurma, ilk üretim doldur).
-   rewrite / regenerate / tone / new_slide / notes_all yalnız eski acadex-sunum.html'de vardı: serbest model yazımı kararlı sürümde ERTELENDİ (AC-5 kabulü NOT READY).
-   Bu eylemler oturum ve sağlayıcı anahtarına bakılmadan, hiçbir sağlayıcı çağrısı yapılmadan reddedilir; eski sekmeler ve doğrudan API çağrıları da kapanır.
-   Yeniden açmak = bu iki listeyi değiştirip işlevi yeniden dağıtmak (başka ayar yok). Kapalı istek 403 + durum:'kapali' döner (istemci iletisi: eski sayfa 'kapalı' der). */
-const STABIL_EYLEMLER = ['enrich', 'shorten', 'notes', 'question']
-const KAPSAM_DISI_EYLEMLER = ['rewrite', 'regenerate', 'tone', 'new_slide', 'notes_all']
+/* RELEASE BLOCKER FIX (21.12.2026) P1-01 + EASY CLOSURE (21.12.2026) B1: KARARLI SÜRÜM KAPSAMI — açık izin listesi (sunucu tarafı ikinci kilit).
+   Model destekli DÜZENLEME eylemlerinin hepsi bu sürümde ERTELENDİ (son canlı kabul: Kısalt 1/2, Zenginleştir 0/2, Not 0/2, Soru 1/2; serbest yeniden yazım NOT READY):
+   rewrite / regenerate / tone / new_slide / notes_all / shorten / notes / question ve ZENGİNLEŞTİR düğmesinin enrich'i. Bu eylemler oturuma ve sağlayıcı anahtarına
+   bakılmadan, hiçbir sağlayıcı çağrısı ve hiçbir kullanıcı hakkı kullanılmadan 403 ile reddedilir; eski sekmeler ve doğrudan API çağrıları da kapanır.
+   TEK İSTİSNA: ilk sunum üretiminin boş şerit doldurması (js/acadex-ink.js fillEmpty/doldur) enrich'i KAYNAK İŞARETİYLE çağırır: action 'enrich' + kaynak 'uretim-doldur'.
+   İşaretsiz enrich (eski istemci Zenginleştir düğmesi dahil) kapalıdır. Bu işaret yetki değil niyet bildirimidir (oturum denetimi aşağıda aynen sürer); işaretli çağrıda
+   sourceText/maxBullets/maxWords dikkate alınmaz (düğme biçimindeki istek genel doldurmaya indirgenir).
+   Yeniden açmak = bu iki sabiti değiştirip işlevi yeniden dağıtmak (başka ayar yok). Kapalı istek 403 + durum:'kapali' döner (istemci iletisi: eski sayfa 'kapalı' der). */
+const STABIL_EYLEMLER = ['enrich']
+const STABIL_KAYNAK = 'uretim-doldur'
+const KAPSAM_DISI_EYLEMLER = ['rewrite', 'regenerate', 'tone', 'new_slide', 'notes_all', 'shorten', 'notes', 'question']
 
 const TONE_HINTS: Record<string, string> = {
   academic: 'Akademik bir dille yazın; kavramları net tanımlayın, terminolojiye özen gösterin — ama gerçek, spesifik bilgiden asla sapmayın.',
@@ -98,7 +102,8 @@ serve(async (req) => {
       })
     }
 
-    if (!STABIL_EYLEMLER.includes(action)) {      /* P1-01: kapsam dışı eylem — sağlayıcıya/oturuma bakmadan 403 */
+    const uretimDoldur = STABIL_EYLEMLER.includes(action) && body?.kaynak === STABIL_KAYNAK
+    if (!uretimDoldur) {      /* P1-01 + EASY CLOSURE: kapsam dışı eylem (ya da işaretsiz enrich) — sağlayıcıya/oturuma/kullanıcı hakkına bakmadan 403 */
       return new Response(JSON.stringify({ error: 'Bu düzenleme işlemi bu sürümde kapalı', durum: 'kapali', action }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
@@ -109,9 +114,9 @@ serve(async (req) => {
     const currentText = String(body?.currentText || '').trim().slice(0, 2000)
     const tone = TONE_HINTS[body?.tone] ? body.tone : 'academic'
     const language = (body?.language === 'en') ? 'en' : 'tr'
-    const maxB = Math.max(2, Math.min(6, Number(body?.maxBullets) || 5))
-    const maxW = Math.max(6, Math.min(18, Number(body?.maxWords) || 14))
-    const sourceText = String(body?.sourceText || '').trim().slice(0, 8000)
+    const maxB = Math.max(2, Math.min(6, Number(uretimDoldur ? 0 : body?.maxBullets) || 5))
+    const maxW = Math.max(6, Math.min(18, Number(uretimDoldur ? 0 : body?.maxWords) || 14))
+    const sourceText = uretimDoldur ? '' : String(body?.sourceText || '').trim().slice(0, 8000)
     const SOURCE_RULE = sourceText ? `KAYNAK KURALI: Aşağıda sunumun kaynak metni var. YALNIZCA bu kaynakta geçen bilgileri kullan; kaynakta olmayan sayı, tarih, isim EKLEME.` : ''
     const sourceBlock = sourceText ? `\n\nKAYNAK METİN:\n${sourceText}` : ''
     const langLine = language === 'tr' ? 'Türkçe' : 'English'

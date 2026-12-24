@@ -16,7 +16,8 @@ const { test, summary } = makeRunner();
 const { CHROME, calistir, INK } = require('./_ac5-surucu.js');
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'js', 'acadex-ink.js'), 'utf8').replace(/\r\n/g, '\n');
 const KAPALI_EYLEM = ['asetat_uret', 'toplu_onar', 'icerik_onar', 'sohbet_duzenle'];
-const ACIK_EYLEM = ['research', 'fill', 'notes', 'illustrate', 'images', 'plan', 'plan_sonuc', 'coach', 'iddia_dogrula', 'final_qa', 'gorsel_qa', 'kanit_ara', 'ek_yenile', 'ek_onayla', 'ek_bagla', 'ek_vazgec',
+/* v3.1: 'anlam_dogrula' (hibrit anlam doğrulama) DOĞRULAMA eylemidir, düzenleme değil: kapalı dört model-düzenleme eyleminin dışında; sunucuda kendi kapısı (site_settings.anlam_dogrulama, satır yoksa KAPALI), istemcide HB_ETKIN=false ve canlı arayüze bağlı değil (tests/sunum-v31-hibrit.js). */
+const ACIK_EYLEM = ['research', 'fill', 'notes', 'illustrate', 'images', 'plan', 'plan_sonuc', 'coach', 'iddia_dogrula', 'anlam_dogrula', 'final_qa', 'gorsel_qa', 'kanit_ara', 'ek_yenile', 'ek_onayla', 'ek_bagla', 'ek_vazgec',
   'generate', 'enrich', 'shorten', 'question', 'critique', 'check', 'start', 'finish', 'info', 'track'];
 const ACIK_INK = INK.replace('var ACADIA_SURUM_KAPSAMI = { model: false };', 'var ACADIA_SURUM_KAPSAMI = { model: true };');
 const MODELA = /(?:^|:)(asetat_uret|toplu_onar|icerik_onar|sohbet_duzenle)$/;

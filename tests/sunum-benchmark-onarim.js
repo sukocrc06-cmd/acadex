@@ -350,7 +350,7 @@ test('M6 payda atlanırsa (HS_PAYDA hiç eşleşmez) 18 METRIC_SOURCE_MISMATCH@4
 });
 test('M7 bölüm koruması kaldırılırsa (SA_YASAK hiç eşleşmez) 14 SECTION_DROPPED geri gelir; "vs" kuralı kaldırılırsa 18 SECTION_DROPPED', () => {
   const m = kur([['  var SA_YASAK = /', '  var SA_YASAK = /(?!)/u, SA_YASAK_M = /']]); assert.ok(m.kodlar('14').some((k) => /^SECTION_DROPPED/.test(k)), m.kodlar('14').join(' '));
-  const v = kur([["if (grp[0] === 'karşılaştır' && /(?:^|[^\\p{L}])(?:vs\\.?|versus)(?=\\s)/u.test(ys)) return false;", '']]); assert.ok(v.kodlar('18').some((k) => /^SECTION_DROPPED/.test(k)), v.kodlar('18').join(' '));
+  const v = kur([["if (grp[0] === 'karşılaştır' && /(?:^|[^\\p{L}])(?:vs\\.?|versus)(?=\\s)/u.test(ys)) return false;", '']]); assert.ok(v.kodlar('18').some((k) => /^(?:SECTION_DROPPED|REQUIRED_DIMENSION_MISSING)/.test(k)), v.kodlar('18').join(' '));      /* SECTION COVERAGE: fiil biçimli "karşılaştır" bir görevdir, bölüm adı değil: koruma kalkınca görünür karşılaştırma yokluğu artık P0 SECTION_DROPPED değil uyarı (REQUIRED_DIMENSION_MISSING) olarak döner; mutasyon yine davranışı değiştirir */
 });
 test('M8 sayım düzeltmesi kaldırılırsa 03 yol.tam 0 kalır (SLIDE_COUNT_UNDER susar)', () => {
   const pm = { gundem: 0, sayi: { istek: 10, toplam: 7, serit: 7, eksik: 3 } }; assert.equal(sayimUygula(pm, new Array(6).fill({}), ';'), 0);

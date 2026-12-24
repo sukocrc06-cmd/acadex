@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/acadex-sentry.js"></script>
   <title>Acadex Sunum</title>
   
   <!-- Tailwind CSS & Google Fonts -->
@@ -469,7 +470,7 @@
       <div>
         <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">AI Asistanı</h3>
         <div id="kapsamNotu" data-kapsam-notu="1" class="mb-3 rounded-lg border border-amber-800/50 bg-amber-950/30 p-2.5 text-[10px] leading-snug text-amber-200">
-          Bu eski sunum ekranıdır. Serbest yeniden yazım, yeniden üretim, ton değiştirme, yeni slayt ve toplu not üretimi bu sürümde kapalı;
+          Bu eski sunum ekranıdır. Serbest yeniden yazım, yeniden üretim, ton değiştirme, yeni slayt, zenginleştirme, konuşmacı notu ve soru üretimi bu sürümde kapalı;
           kayıtlı sunumların açılması, görüntülenmesi ve yerel düzenleme işlevleri çalışır.
           <a href="dashboard.html#acadexsunum" class="font-semibold underline text-amber-100" data-kapsam-baglanti="1">Güncel Acadex Sunum'a git →</a>
         </div>
@@ -1888,7 +1889,8 @@
       }
 
       if (loaded) {
-        // Load the stored slide index
+        // Load the stored slide index (bozuk/eski kayıtta aralık dışıysa son asetata kırp; sessizce boş tuvalde kalma)
+        currentSlideIndex = Math.min(Math.max(currentSlideIndex, 0), slides.length - 1);
         loadSlide(currentSlideIndex);
       } else {
         // Add default elements to first page so it's not empty
@@ -1904,7 +1906,8 @@
         canvas.setActiveObject(initialText);
         canvas.renderAll();
 
-        // Trigger carousel update
+        // Trigger carousel update (kayıtlı durum yok: bu ilk asetat şu an çizilen içeriğin sahibidir)
+        editorHazir = true;
         saveSlideState();
         updateCarouselUI();
         updateIndicator();
@@ -1950,10 +1953,11 @@
 
       canvas.on('object:modified', () => {
         clearGuidelines();
+        v1KayitPlanla();
       });
 
-      canvas.on('object:added', () => { updateLayersList(); updateCanvasEmptyState(); });
-      canvas.on('object:removed', () => { updateLayersList(); updateCanvasEmptyState(); });
+      canvas.on('object:added', () => { updateLayersList(); updateCanvasEmptyState(); v1KayitPlanla(); });
+      canvas.on('object:removed', () => { updateLayersList(); updateCanvasEmptyState(); v1KayitPlanla(); });
 
       // Render guides layer
       canvas.on('after:render', drawGuidelines);
@@ -1973,42 +1977,82 @@
       wrapper.classList.toggle('is-canvas-empty', canvas.getObjects().length === 0);
     }
 
+    // ==========================================
+    // TUVAL SAHİPLİĞİ (EASY CLOSURE · Görev A · veri bütünlüğü)
+    // Kök neden: loadSlide her çağrıda önce saveSlideState() yapıyor ve tuvalin "şu an slides[currentSlideIndex]'in içeriği" olduğunu
+    // varsayıyordu. Açılışta tuval henüz boştu (not alanı da) → kayıtlı etkin asetat boş içerikle ezilip KALICI yazılıyordu. Aynı
+    // varsayım asetat silmede (tuval silineni gösterir, indeks sonrakini), PDF dışa aktarmada (tuval son asetatı gösterir) ve
+    // yükleme sürerken asetat değiştirmede (yarım tuval) de yanlış asetata yazıyordu.
+    // Çözüm: tuvalin GERÇEK sahibi izlenir; asetat geçişinde tuval yalnız sahibine yazılır (sahip yok/silinmiş/yükleniyor ise yazılmaz);
+    // yükleme sürerken ikinci yükleme sıraya alınır; olağan düzenleme kaydı yüklenmemiş/yabancı tuvali yazmaz.
+    // Kullanıcının bilinçli boşaltması korunur: tuval yüklenmiş ve sahibi bilindiği sürece boş içerik de kaydedilir.
+    // ==========================================
+    let tuvalSahibi = null;        // tuvalin içeriğini taşıdığı asetat nesnesi (yok / yükleniyor / bilinmiyor: null)
+    let tuvalYukleniyor = false;   // loadFromJSON bitmedi: tuval yarım
+    let editorHazir = false;       // açılışta kayıtlı durum ve not/geçiş alanları kuruldu mu
+    let asetatGeciste = false;     // saveSlideState şu an loadSlide'ın geçiş kaydı mı
+    let yuklemeJetonu = 0;
+    let bekleyenAsetat = -1;       // yükleme sürerken gelen son asetat isteği
+
+    // Tuval + not/geçiş alanları + küçük önizleme → verilen asetat
+    function asetataYaz(s) {
+      s.canvasData = canvas.toJSON(['entranceAnim']);
+      s.bgColor = canvas.backgroundColor;
+      s.transition = document.getElementById('selectSlideTransition').value;
+      s.notes = document.getElementById('txtPresenterNotes').value;
+
+      // Capture a small live preview for the bottom carousel thumbnail.
+      // Kept in-memory only (excluded below before persisting to
+      // localStorage) since base64 snapshots would otherwise bloat the
+      // saved payload considerably for longer presentations.
+      try {
+        s.thumbDataUrl = canvas.toDataURL({ format: 'jpeg', quality: 0.55, multiplier: 0.22 });
+      } catch (e) {}
+    }
+
+    // Auto-save to localStorage (without the in-memory-only thumbnails)
+    function kaliciYaz() {
+      const data = {
+        slides: slides.map(s => {
+          const copy = Object.assign({}, s);
+          delete copy.thumbDataUrl;
+          return copy;
+        }),
+        currentSlideIndex: currentSlideIndex
+      };
+      localStorage.setItem("acadia_presentation_data", JSON.stringify(data));
+
+      // Update presentation history metadata
+      updatePresentationHistory();
+    }
+
     function saveSlideState() {
       if (canvas && slides[currentSlideIndex]) {
-        slides[currentSlideIndex].canvasData = canvas.toJSON(['entranceAnim']);
-        slides[currentSlideIndex].bgColor = canvas.backgroundColor;
-        slides[currentSlideIndex].transition = document.getElementById('selectSlideTransition').value;
-        slides[currentSlideIndex].notes = document.getElementById('txtPresenterNotes').value;
-
-        // Capture a small live preview for the bottom carousel thumbnail.
-        // Kept in-memory only (excluded below before persisting to
-        // localStorage) since base64 snapshots would otherwise bloat the
-        // saved payload considerably for longer presentations.
-        try {
-          slides[currentSlideIndex].thumbDataUrl = canvas.toDataURL({ format: 'jpeg', quality: 0.55, multiplier: 0.22 });
-        } catch (e) {}
-
-        // Auto-save to localStorage (without the in-memory-only thumbnails)
-        const data = {
-          slides: slides.map(s => {
-            const copy = Object.assign({}, s);
-            delete copy.thumbDataUrl;
-            return copy;
-          }),
-          currentSlideIndex: currentSlideIndex
-        };
-        localStorage.setItem("acadia_presentation_data", JSON.stringify(data));
-
-        // Update presentation history metadata
-        updatePresentationHistory();
+        const s = slides[currentSlideIndex];
+        if (editorHazir && !tuvalYukleniyor) {
+          if (asetatGeciste) {
+            // Asetat geçişi: indeks çağıran tarafından değişmiş olabilir (silme, çoğaltma…); tuval YALNIZ gerçek sahibine yazılır.
+            if (tuvalSahibi && slides.indexOf(tuvalSahibi) >= 0) asetataYaz(tuvalSahibi);
+          } else if (tuvalSahibi === s || s.canvasData == null) {
+            // Olağan kayıt: tuval etkin asetatın içeriğini taşıyor (ya da asetat yeni/boş ve içerik şimdi çiziliyor).
+            // Kayıtlı içeriği olan bir asetata, içeriği tuvale gelmemişken (açılış/yükleme hatası/dışa aktarma) yazılmaz.
+            asetataYaz(s);
+            tuvalSahibi = s;
+          }
+        }
+        kaliciYaz();
       }
     }
 
     function loadSlide(index) {
       if (index < 0 || index >= slides.length) return;
 
-      // Save previous state
-      saveSlideState();
+      // Önceki yükleme bitmeden ikincisi başlatılmaz: yarım tuval kaydedilmez, geç gelen eski yükleme yeni asetatın tuvalini ezmez.
+      if (tuvalYukleniyor) { bekleyenAsetat = index; return; }
+
+      // Save previous state (tuvalin gerçek sahibine; açılışta sahip yoktur → hiçbir şey ezilmez)
+      asetatGeciste = true;
+      try { saveSlideState(); } finally { asetatGeciste = false; }
 
       currentSlideIndex = index;
       const targetSlide = slides[index];
@@ -2017,27 +2061,58 @@
       slideColorPicker.value = targetSlide.bgColor || '#ffffff';
       document.getElementById('selectSlideTransition').value = targetSlide.transition || 'none';
       document.getElementById('txtPresenterNotes').value = targetSlide.notes || '';
+      editorHazir = true;
+
+      const jeton = ++yuklemeJetonu;
+      tuvalYukleniyor = true;
+      tuvalSahibi = null;
+      const bitir = (hata) => {
+        if (jeton !== yuklemeJetonu) return;       // zaman aşımıyla bırakılmış eski yükleme
+        tuvalYukleniyor = false;
+        tuvalSahibi = hata ? null : targetSlide;   // yükleme başarısızsa tuval kimseye ait değildir: kayıtlı asetat korunur
+        updateIndicator();
+        updateCarouselUI();
+        if (bekleyenAsetat >= 0) {
+          const b = bekleyenAsetat;
+          bekleyenAsetat = -1;
+          if (b !== index) loadSlide(b);
+        }
+      };
+      // Hiç dönmeyen yükleme (örn. yanıt vermeyen görsel adresi) editörü kilitlemesin; tuval sahipsiz kalır, kayıtlı asetat ezilmez.
+      setTimeout(() => {
+        if (jeton === yuklemeJetonu && tuvalYukleniyor) {
+          console.warn('acadex-sunum: asetat yüklemesi zaman aşımına uğradı; kayıtlı içerik korunuyor');
+          yuklemeJetonu++;
+          tuvalYukleniyor = false;
+          tuvalSahibi = null;
+          if (bekleyenAsetat >= 0) { const b = bekleyenAsetat; bekleyenAsetat = -1; if (b !== index) loadSlide(b); }
+        }
+      }, 20000);
 
       canvas.clear();
-      
+
       // Load background color
       canvas.setBackgroundColor(targetSlide.bgColor || '#ffffff', () => {
         // Load objects JSON
         if (targetSlide.canvasData) {
-          canvas.loadFromJSON(targetSlide.canvasData, () => {
-            canvas.renderAll();
-            updateIndicator();
-            updateCarouselUI();
-          });
+          try {
+            canvas.loadFromJSON(targetSlide.canvasData, () => {
+              canvas.renderAll();
+              bitir(false);
+            });
+          } catch (err) {
+            console.error('acadex-sunum: asetat yüklenemedi', err);
+            bitir(true);
+          }
         } else {
           canvas.renderAll();
-          updateIndicator();
-          updateCarouselUI();
+          bitir(false);
         }
       });
     }
 
     function createNewSlide() {
+      if (tuvalYukleniyor) return;      // yükleme sürerken yeni asetat eklenmez (yarım tuval yeni asetata taşınmasın)
       saveSlideState();
       
       const newSlide = {
@@ -2051,8 +2126,13 @@
       slides.push(newSlide);
       currentSlideIndex = slides.length - 1;
 
+      // Yeni asetat boş notla/geçişle başlar (alan önceki asetatın metnini taşıyıp yeni asetata kopyalanmasın)
+      document.getElementById('selectSlideTransition').value = 'none';
+      document.getElementById('txtPresenterNotes').value = '';
+
       // Load clean white slide template
       canvas.clear();
+      tuvalSahibi = newSlide;
       canvas.setBackgroundColor('#ffffff', () => {
         canvas.renderAll();
         slideColorPicker.value = '#ffffff';
@@ -2347,6 +2427,7 @@
       const file = e.target.files[0];
       if (!file) return;
 
+      const hedefAsetat = slides[currentSlideIndex];   // görsel çözülürken kullanıcı başka asetata geçebilir
       const reader = new FileReader();
       reader.onload = (event) => {
         fabric.Image.fromURL(event.target.result, (img) => {
@@ -2355,9 +2436,22 @@
             left: 200,
             top: 200
           });
-          canvas.add(img);
-          canvas.setActiveObject(img);
-          canvas.renderAll();
+          const ekle = () => {
+            if (slides.indexOf(hedefAsetat) < 0) return;                       // asetat bu arada silindi
+            if (tuvalYukleniyor) { setTimeout(ekle, 120); return; }            // tuval yarım: bitince
+            if (slides[currentSlideIndex] === hedefAsetat && tuvalSahibi === hedefAsetat) {
+              canvas.add(img);
+              canvas.setActiveObject(img);
+              canvas.renderAll();
+            } else {
+              // kullanıcı bu arada başka asetata geçti: görsel doğru asetatın KAYDINA eklenir (başka asetatın tuvaline değil)
+              const d = hedefAsetat.canvasData || { version: fabric.version, objects: [] };
+              d.objects = (d.objects || []).concat([img.toObject(['entranceAnim'])]);
+              hedefAsetat.canvasData = d;
+              kaliciYaz();
+            }
+          };
+          ekle();
         });
       };
       reader.readAsDataURL(file);
@@ -2835,6 +2929,8 @@
     btnExportPdf.addEventListener('click', async () => {
       // Save current active slide state
       saveSlideState();
+      // Döngü tuvale sırayla başka asetatları yükler: bitişteki loadSlide, tuvali etkin asetata YAZMASIN
+      tuvalSahibi = null;
 
       // Show loader text in PDF download button
       const btnText = btnExportPdf.querySelector('span');
@@ -3722,7 +3818,17 @@
       if (slides[currentSlideIndex]) {
         slides[currentSlideIndex].notes = document.getElementById('txtPresenterNotes').value;
       }
+      v1KayitPlanla();
     });
+
+    // V1 RELEASE SAFETY FREEZE (24.12.2026): SON DEĞİŞİKLİK KAYBI KORUMASI. Şekil/nesne ekleme-düzenleme ve konuşmacı notu yazma yalnız bellekte tutuluyordu;
+    // kalıcı kayıt (localStorage) bir sonraki asetat geçişi gibi başka bir olayda yazılıyordu: ekledikten/yazdıktan sonra sekmeyi kapatan öğrenci son değişikliğini yitiriyordu.
+    // Artık değişiklikten kısa süre sonra (debounce) ve sayfa gizlenirken/kapanırken saveSlideState çalışır (tuvalSahibi/tuvalYukleniyor korumaları saveSlideState içinde aynen sürer).
+    var _v1KayitZamani = null;
+    function v1KayitPlanla() { clearTimeout(_v1KayitZamani); _v1KayitZamani = setTimeout(v1KayitHemen, 400); }
+    function v1KayitHemen() { clearTimeout(_v1KayitZamani); try { if (editorHazir && !tuvalYukleniyor) saveSlideState(); } catch (e) {} }
+    window.addEventListener('pagehide', v1KayitHemen);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') v1KayitHemen(); });
 
     // ==========================================
     // PRESENTATION HISTORY ENGINE (SUNUM HAFIZASI)
@@ -5842,10 +5948,11 @@
       setTimeout(() => t.remove(), isError ? 3600 : 1700);
     }
 
-    /* RELEASE BLOCKER FIX (21.12.2026) P1-01: kararlı sürüm kapsamı. Kararlı editörün kullandığı enrich/shorten/notes/question açık kalır;
-       rewrite/regenerate/tone/new_slide/notes_all (serbest model yazımı) ertelendi: ağa HİÇ çıkılmaz, sunucu da (generate-slide-content izin listesi) 403 döner.
+    /* RELEASE BLOCKER FIX (21.12.2026) P1-01 + EASY CLOSURE (21.12.2026) B1: kararlı sürüm kapsamı. Model destekli düzenleme eylemlerinin HEPSİ ertelendi:
+       rewrite/regenerate/tone/new_slide/notes_all (serbest model yazımı) ve enrich/shorten/notes/question (Zenginleştir, Kısalt, Konuşmacı notu, Soru: son kabul 2/8).
+       Ağa HİÇ çıkılmaz; sunucu da (generate-slide-content) 403 döner. Bu sayfanın "Kısalt" ve "Maddeye çevir" düğmeleri YEREL çalışır (model çağırmaz) ve açıktır.
        Kayıtlı sunumların açılması/görüntülenmesi/yerel düzenleme işlevleri bu korumadan etkilenmez. */
-    const KAPSAM_DISI_EYLEMLER = ['rewrite', 'regenerate', 'tone', 'new_slide', 'notes_all'];
+    const KAPSAM_DISI_EYLEMLER = ['rewrite', 'regenerate', 'tone', 'new_slide', 'notes_all', 'enrich', 'shorten', 'notes', 'question'];
     const KAPSAM_DISI_IL = 'Bu düzenleme işlemi bu sürümde kapalı. Güncel Acadex Sunum düzenleyicisini kullanabilirsin.';
     async function callSlideAI(action, payload) {
       if (KAPSAM_DISI_EYLEMLER.indexOf(action) >= 0) throw new Error(KAPSAM_DISI_IL);
@@ -6573,9 +6680,13 @@
         }
         currentSlideIndex = Math.min(snap.slideIndex, slides.length - 1);
         canvas.clear();
+        tuvalSahibi = null;
+        tuvalYukleniyor = true;
         canvas.setBackgroundColor(snap.bgColor || '#ffffff', () => {
           canvas.loadFromJSON(snap.canvasJSON, () => {
             canvas.renderAll();
+            tuvalYukleniyor = false;
+            tuvalSahibi = slides[currentSlideIndex] || null;
             const notesEl = document.getElementById('txtPresenterNotes');
             if (notesEl) notesEl.value = snap.notes || '';
             if (slides[currentSlideIndex]) {
@@ -6591,6 +6702,7 @@
         });
       } catch (e) {
         console.warn('history restore', e);
+        tuvalYukleniyor = false;
         _hist.locked = false;
       }
     }
@@ -6914,7 +7026,7 @@
     /* RELEASE BLOCKER FIX (21.12.2026) P1-01: kapsam dışı eylemlerin düğmeleri devre dışı (ağ çağrısı callSlideAI'de ve sunucuda da kapalı).
        Kayıtlı sunum açma, görüntüleme ve yerel düzenleme düğmelerine DOKUNMAZ. Test: tests/surum-kapsami-eski-sayfa.js (bu blok vm'de çalıştırılır). */
     (function (doc) {
-      var KAPALI = ['btnTriggerAICode', 'btnRegenSlide', 'btnRewriteTopic', 'btnToneAcademic', 'btnToneCorporate', 'btnToneSummary', 'btnToneCreative', 'btnGenAllNotes'];
+      var KAPALI = ['btnTriggerAICode', 'btnRegenSlide', 'btnRewriteTopic', 'btnToneAcademic', 'btnToneCorporate', 'btnToneSummary', 'btnToneCreative', 'btnGenAllNotes', 'btnEnrichSlide', 'btnGenNotes', 'btnAddQuestion'];
       var ILETI = 'Bu düzenleme işlemi bu sürümde kapalı. Güncel Acadex Sunum düzenleyicisini kullanabilirsin.';
       KAPALI.forEach(function (id) {
         var b = doc.getElementById(id); if (!b) return;

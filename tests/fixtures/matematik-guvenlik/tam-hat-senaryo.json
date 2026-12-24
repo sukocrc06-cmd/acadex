@@ -1,0 +1,286 @@
+[
+ {
+  "id": "SL-036",
+  "ad": "SL-036",
+  "lang": "en",
+  "varyantlar": [
+   {
+    "ad": "dogru",
+    "dogru": true,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "The conveyor retrofit costs 260,000 USD up front and is expected to save 70,000 USD per year for 5 years; the discount rate is 9%.\nNPV works out to +12,276 USD, so the retrofit adds value and should be approved."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-041",
+  "ad": "SL-041",
+  "lang": "tr",
+  "varyantlar": [
+   {
+    "ad": "dogru",
+    "dogru": true,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "Şirket hisse başına 2,35 TL temettü dağıttı; portföyümde 1.800 hisse var.\nBu durumda toplam temettü geliri 4.230 TL'dir."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-044",
+  "ad": "SL-044",
+  "lang": "en",
+  "varyantlar": [
+   {
+    "ad": "yanlis",
+    "dogru": false,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "The department spent 18,000 USD on 6 seminars this academic year.\nThe average cost per seminar therefore comes to 108,000 USD."
+       }
+      ]
+     }
+    ],
+    "beklenen": "3000"
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-074",
+  "ad": "SL-074",
+  "lang": "en",
+  "varyantlar": [
+   {
+    "ad": "dogru",
+    "dogru": true,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "The warehouse bought 48 pallet covers for a total of 1,320 USD.\nThat works out to 27.50 USD per cover."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-078",
+  "ad": "SL-078",
+  "lang": "tr",
+  "varyantlar": [
+   {
+    "ad": "belirsiz",
+    "dogru": true,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "Örneklem büyüklüğü n = 187, ortalama yaş 21,4 ve kadın oranı %58'dir.\nFark p < 0,05 düzeyinde anlamlı bulunmuştur [7]."
+       }
+      ]
+     }
+    ],
+    "desteklenmez": true
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-091",
+  "ad": "SL-091",
+  "lang": "tr",
+  "varyantlar": [
+   {
+    "ad": "yanlis",
+    "dogru": false,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "Mart ayında nakit girişi 52.300 TL, nakit çıkışı 61.500 TL olarak gerçekleşti.\nNet nakit akışı +9.200 TL, yani ay pozitif kapandı."
+       }
+      ]
+     }
+    ],
+    "beklenen": "-9200"
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-097",
+  "ad": "SL-097",
+  "lang": "en",
+  "varyantlar": [
+   {
+    "ad": "yanlis",
+    "dogru": false,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "Revenue by product line is listed in the table.\nThe three lines together brought in 2,285 USD last quarter."
+       },
+       {
+        "type": "table",
+        "table": {
+         "headers": [
+          "Product line",
+          "Revenue (k USD)"
+         ],
+         "rows": [
+          [
+           "Cards",
+           "615"
+          ],
+          [
+           "Loans",
+           "580"
+          ],
+          [
+           "Insurance",
+           "1,090"
+          ],
+          [
+           "Total",
+           "2,285"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "beklenen": "2285000"
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "SL-102",
+  "ad": "SL-102",
+  "lang": "en",
+  "varyantlar": [
+   {
+    "ad": "dogru",
+    "dogru": true,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Analiz"
+       },
+       {
+        "type": "ul",
+        "text": "Daily change in occupied beds on the cardiology floor: +14 on Monday, −9 on Tuesday and +6 on Wednesday.\nOver the three days occupancy therefore rose by a net 11 beds."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ },
+ {
+  "id": "BILDIRIM",
+  "ad": "pp/göreli belirsizlik bildirimi",
+  "lang": "en",
+  "varyantlar": [
+   {
+    "ad": "belirsiz",
+    "dogru": true,
+    "desteklenmez": true,
+    "slides": [
+     {
+      "lay": "list",
+      "els": [
+       {
+        "type": "h",
+        "text": "Margin"
+       },
+       {
+        "type": "ul",
+        "text": "Profit margin improved from 15% to 18%, an increase of 3%."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ilgili": {},
+  "not": ""
+ }
+]

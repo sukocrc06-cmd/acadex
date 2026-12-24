@@ -1,5 +1,12 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
+import * as Sentry from "npm:@sentry/deno@^8"
+
+// Sentry (24.12.2026, proje acadex-server): SENTRY_DSN secret'ı yoksa SDK kapalı kalır, fonksiyon eskisi gibi çalışır.
+// Sentry Deno SDK'sı Deno.serve'ü izlemez (istekler arası kapsam ayrımı yok): varsayılan entegrasyonlar kapalı,
+// hatalar aşağıda elle yakalanıp flush edilir. Kullanıcı kimliği/mesaj içeriği gönderilmez.
+Sentry.init({ dsn: Deno.env.get('SENTRY_DSN'), defaultIntegrations: false, sendDefaultPii: false, tracesSampleRate: 0.1 })
+Sentry.setTag('function', 'acadia-chat')
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -88,6 +95,8 @@ serve(async (req) => {
     const groqData = await groqResponse.json()
     if (!groqResponse.ok) {
       console.error("Acadia Groq API call failed: ", groqData)
+      Sentry.captureMessage('acadia-chat: Groq API call failed', { level: 'error', extra: { status: groqResponse.status, code: groqData?.error?.code } })
+      await Sentry.flush(2000)
       return new Response(JSON.stringify({ error: 'Acadia is temporarily unavailable. Please try again in a moment.' }), {
         status: 502,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
@@ -103,6 +112,8 @@ serve(async (req) => {
 
   } catch (err) {
     console.error("acadia-chat exception: ", err)
+    Sentry.captureException(err)
+    await Sentry.flush(2000)
     return new Response(JSON.stringify({ error: 'Internal server error occurred' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }

@@ -171,7 +171,12 @@ test('A01c altı anlamsal durum mevcut sözleşmenin tek eşlemesidir (idSemanti
   E.forEach(([k, b]) => assert.equal(F0.idSemantikK(k), b, JSON.stringify(k)));
   assert.equal(F0.idSemantik(null, {}, {}), 'NOT_CHECKED'); assert.equal(F0.idSemantik({ bayat: 1, kontrol: { durum: 'supported' } }, {}, {}), 'NOT_CHECKED', 'bayat kayıt destekli sayılmaz');
   const blok = cut(ink, '  var idSemantikK = function', '  var idSatirDestek = function'); ['SUPPORTED', 'PARTIALLY_SUPPORTED', 'CONTRADICTED', 'INSUFFICIENT_EVIDENCE', 'NOT_APPLICABLE', 'NOT_CHECKED'].forEach((s) => assert.ok(blok.includes("'" + s + "'"), s));
-  assert.doesNotMatch(ink.replace(blok, ''), /'(?:INSUFFICIENT_EVIDENCE|PARTIALLY_SUPPORTED|NOT_CHECKED)'/, 'anlamsal durum adları yalnız eşleme işlevinde; desteye/kayda yazılmaz');
+  /* v3.1: model SÖZLEŞMESİ sabitleri (HB_KARAR: modelin döndürdüğü karar adları) kendi hibrit blokta tanımlıdır; öğretilen kural aynı: bu adlar desteye/kayda YAZILMAZ (birleştirme durumu mevcut
+     'partially_supported' sözlüğüne çevirir). Hibrit bloğu çıkarınca kural AYNEN sürer; blokta adların yalnız HB_KARAR tanımında ve karşılaştırmada geçtiği, durum alanına yazılmadığı sınanır. */
+  const hbBlok = ink.slice(ink.indexOf('v3.1 HİBRİT ANLAM DOĞRULAMA — İSTEMCİ'), ink.indexOf('/* ---------- ACADEMIC INTEGRITY son'));
+  assert.ok(hbBlok.length > 3000, 'hibrit blok bulundu');
+  assert.doesNotMatch(ink.replace(blok, '').replace(hbBlok, ''), /'(?:INSUFFICIENT_EVIDENCE|PARTIALLY_SUPPORTED|NOT_CHECKED)'/, 'anlamsal durum adları yalnız eşleme işlevinde; desteye/kayda yazılmaz');
+  assert.doesNotMatch(hbBlok, /durum\s*[:=]\s*'(?:SUPPORTED|PARTIALLY_SUPPORTED|CONTRADICTED|INSUFFICIENT_EVIDENCE|UNVERIFIABLE)'/, 'model karar adı hiçbir kayıt durumuna yazılmaz');
 });
 
 
