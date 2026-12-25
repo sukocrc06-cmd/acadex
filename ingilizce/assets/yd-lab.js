@@ -260,7 +260,7 @@
     var m = /^(.+)#(\d+)$/.exec(a); if (!m) return null; var id = m[1], n = +m[2], v;
     if (/^lab-/.test(id)) { var l = YD.bul(id); v = l && l.veri; } else v = await YD.denemeVeri(id);
     if (!v || !v.sorular || !v.sorular[n - 1]) return null;
-    var q = v.sorular[n - 1]; return { id: id, n: n, q: q, parca: q.parca && v.parcalar ? v.parcalar[q.parca] : null, kaynak: /^lab-/.test(id) ? 'laboratuvar' : (YD.bul(id) || {}).baslik || id };
+    var q = v.sorular[n - 1]; return { id: id, n: n, q: q, parca: q.parca && v.parcalar ? v.parcalar[q.parca] : null, kaynak: /^lab-/.test(id) ? 'laboratuvar' : YD.denemeAd(YD.bul(id)) || id };
   }
   function tekrarSayfa(kok, p) {
     var st = YD.durum(), T = tk(st), V = tekrar.vadeli(st);

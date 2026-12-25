@@ -3,7 +3,7 @@
    Kaynak: supabase/yds/icerik.js, icerik-lab.js, icerik-kelime.js (yayına girmez)
    Çıktı:  supabase/migrations/20261217b_yds_icerik_veri.sql (deneme 1 + lab + kelime + dil bilgisi)
            supabase/migrations/20261218_yds_denemeler_NN_MM.sql (denemeler/ klasörü, beşerli gruplar:
-           2–6, 7–11, 12–16, 17–21, 22–26, 27–30; SQL Editor'da tek tek çalıştırılır, yeniden çalıştırmak güvenli)
+           2–6, 7–11, 12–16, 17–21, 22–26, 27–30, 31–35 …; SQL Editor'da tek tek çalıştırılır, yeniden çalıştırmak güvenli)
    Denemeler: supabase/yds/denemeler/deneme-NN.js → { id, baslik, meta: { no, zorluk, temalar }, parcalar, sorular }
    Kullanım: node tools/yds-veri.js          (yazar)
              node tools/yds-veri.js --denetle (yalnız doğrular, dosyaya dokunmaz) */
@@ -92,6 +92,21 @@ function satirlar() {
   return L;
 }
 
+/* 25.12.2026 uzunluk ipucu ölçümü. "Hep en uzun şıkkı seç" taktiğinin puanı (beraberlikte pay) ve doğru şıkkın
+   27–75. sorularda uzunluk sırası (0 = en uzun). Sınır: taktik ≤ 30 puan (rastgele = 20), tek sıra ≤ %55 */
+function uzunlukIpucu(sorular) {
+  let b = 0; const sira = [0, 0, 0, 0, 0];
+  sorular.forEach(function (s, i) {
+    if (s.tip === 'bozan') { b += 0.2; return; }
+    const L = s.secenekler.map(function (x) { return x.length; }), m = Math.max.apply(null, L), c = L[HARF.indexOf(s.cevap)];
+    if (c === m) b += 1 / L.filter(function (x) { return x === m; }).length;
+    if (i >= 26) sira[L.filter(function (x) { return x > c; }).length]++;
+  });
+  return { puan: b * 100 / sorular.length, sira: sira };
+}
+/* zarf ölçütleri (yalnız 31+ yeni denemeler): okuma parçası sözcük aralığı ve en az tema çeşidi */
+const OKUMA_BOY = { orta: [130, 160], sinav: [160, 190], zor: [190, 230] };
+
 function denetle(liste) {
   const hata = [], idler = new Set(), K = kaynak();
   const sorulari = function (id, dizi, parcalar, kontrolTip) {
@@ -131,6 +146,14 @@ function denetle(liste) {
     Object.keys(d.parcalar).forEach(function (k) { const b = d.parcalar[k].baslik.trim().toLowerCase(); if (basliklar.has(b)) hata.push(d.id + ': parça başlığı yineleniyor ' + b); else basliklar.set(b, d.id); });
     /* tamamlama/paragraf/diyalog/anlam/çeviri seçenekleri yinelenmesin; okuma parçası en az 120 sözcük */
     Object.keys(d.parcalar).forEach(function (k) { const n = d.parcalar[k].metin.split(/\s+/).length; if (k[0] === 'o' && n < 120) hata.push(d.id + ': okuma ' + k + ' kısa (' + n + ')'); });
+    const ip = uzunlukIpucu(d.sorular), top = ip.sira.reduce(function (t, x) { return t + x; }, 0);
+    if (ip.puan > 30) hata.push(d.id + ': "en uzun şıkkı seç" taktiği ' + ip.puan.toFixed(1) + ' puan alıyor (en çok 30)');
+    ip.sira.forEach(function (x, r) { if (x / top > 0.55) hata.push(d.id + ': doğru şık ' + x + '/' + top + ' soruda uzunluk sırası ' + (r + 1)); });
+    if (m.no > 30) {
+      const ob = OKUMA_BOY[m.zorluk] || [0, 999];
+      Object.keys(d.parcalar).forEach(function (k) { const n = d.parcalar[k].metin.split(/\s+/).length; if (k[0] === 'o' && (n < ob[0] || n > ob[1])) hata.push(d.id + ': okuma ' + k + ' ' + n + ' sözcük (' + m.zorluk + ' ' + ob.join('–') + ')'); });
+      if (new Set(m.temalar).size < 7) hata.push(d.id + ': 7 parça 7 ayrı alandan olmalı (temalar)');
+    }
     if (d.sorular.length !== 80) hata.push(d.id + ': 80 soru değil (' + d.sorular.length + ')');
     sorulari(d.id, d.sorular, d.parcalar, true);
     /* okuma: her parçaya 4 soru; cloze: her parçaya 5 */
@@ -234,14 +257,14 @@ function grupla(liste) {
   liste.forEach(function (r) {
     const no = r.bolum === 'deneme' && r.veri.meta ? r.veri.meta.no : 1;
     if (no <= 1) { ana.push(r); return; }
-    const g = Math.floor((no - 2) / 5), a = 2 + g * 5, b = Math.min(30, a + 4);
+    const g = Math.floor((no - 2) / 5), a = no > 30 ? 31 + Math.floor((no - 31) / 5) * 5 : 2 + g * 5, b = no > 30 ? a + 4 : Math.min(30, a + 4);
     const ad = '20261218_yds_denemeler_' + String(a).padStart(2, '0') + '_' + String(b).padStart(2, '0') + '.sql';
     (gr[ad] = gr[ad] || []).push(r);
   });
   return { ana: ana, gruplar: gr };
 }
 
-module.exports = { LAB_CIKTI: LAB_CIKTI, KEL_CIKTI: KEL_CIKTI, kelimeSql: kelimeSql, SEVIYELER: SEVIYELER, kelimePartileri: kelimePartileri, satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
+module.exports = { uzunlukIpucu: uzunlukIpucu, OKUMA_BOY: OKUMA_BOY, LAB_CIKTI: LAB_CIKTI, KEL_CIKTI: KEL_CIKTI, kelimeSql: kelimeSql, SEVIYELER: SEVIYELER, kelimePartileri: kelimePartileri, satirlar: satirlar, denetle: denetle, sql: sql, grupla: grupla, DUZEN: DUZEN, duzenTip: duzenTip };
 
 if (require.main === module) {
   const L = satirlar(), h = denetle(L);

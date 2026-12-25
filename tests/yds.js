@@ -66,7 +66,7 @@ test('denemeler: sıralı numara, künye (zorluk + tema), ÖSYM düzeni, cevap d
   D.forEach((d, i) => {
     assert.equal(d.id, 'deneme-' + (i + 1)); assert.equal(d.veri.meta.no, i + 1);
     const z = i + 1 <= 10 ? 'orta' : i + 1 <= 22 ? 'sinav' : 'zor';
-    assert.equal(d.veri.meta.zorluk, z, d.id + ' zorluk');
+    if (i < 30) assert.equal(d.veri.meta.zorluk, z, d.id + ' zorluk'); else assert.ok(['orta', 'sinav', 'zor'].includes(d.veri.meta.zorluk), d.id);
     assert.equal(d.veri.sorular.length, 80);
     d.veri.sorular.forEach((q) => assert.equal(q.tip.replace(/-(et|te)$/, ''), V.duzenTip(q.no).replace(/-(et|te)$/, ''), d.id + ' #' + q.no));
     const say = {}; Object.values(d.anahtar.cevap).forEach((h) => { say[h] = (say[h] || 0) + 1; });
@@ -76,6 +76,27 @@ test('denemeler: sıralı numara, künye (zorluk + tema), ÖSYM düzeni, cevap d
   const g = new Set(); D.forEach((d) => d.veri.sorular.forEach((q) => { if (q.tip === 'cloze' || q.tip === 'okuma') return; assert.ok(!g.has(q.govde), 'yinelenen: ' + q.govde.slice(0, 50)); g.add(q.govde); }));
   /* deneme verisinde anahtar/açıklama yok, künye var */
   D.forEach((d) => { assert.doesNotMatch(JSON.stringify(d.veri), /"cevap"|"aciklama"|"dogruIlk"/); assert.ok(d.veri.meta.temalar.length >= 4); });
+});
+
+/* 25.12.2026: hedef zarf başına 25; eski kimlikler ve puanlar korunur, numara zarf içi sıradır */
+test('zarf numarası: Orta/Sınav ayarı/Zor 1\'den başlar, kimlik değişmez; zarfta en çok 25', () => {
+  const YD = yukle(); yerlestir(YD);
+  YD.icerik.forEach((r) => { if (r.bolum === 'deneme') { r.meta = r.veri.meta; delete r.veri; } });
+  assert.equal(YD.denemeAd(YD.bul('deneme-1')), 'Orta 1'); assert.equal(YD.denemeAd(YD.bul('deneme-11')), 'Sınav ayarı 1'); assert.equal(YD.denemeAd(YD.bul('deneme-23')), 'Zor 1');
+  assert.equal(YD.denemeAd(YD.bul('deneme-31')), 'Orta 11'); assert.equal(YD.denemeAd(YD.bul('deneme-32')), 'Sınav ayarı 13'); assert.equal(YD.denemeAd(YD.bul('deneme-33')), 'Zor 9');
+  ['orta', 'sinav', 'zor'].forEach((z) => assert.ok(YD.bolum('deneme').filter((d) => d.meta.zorluk === z).length <= 25, z));
+  const d = read('ingilizce/assets/yd-deneme.js');
+  assert.doesNotMatch(d, /esc\(d\.baslik\)|esc\(oneri\.baslik\)/, 'ekranda zarf adı'); assert.match(d, /delete g\.cevap/, 'eski turların işaretleri tutulmaz (1 MB sınırı)');
+});
+
+test('uzunluk ipucu yok: "hep en uzun şıkkı seç" taktiği hiçbir denemede 30 puanı geçmez, doğru şık tek bir uzunluk sırasında yığılmaz', () => {
+  SATIR.filter((r) => r.bolum === 'deneme').forEach((d) => {
+    const u = V.uzunlukIpucu(d.veri.sorular.map((q) => ({ tip: q.tip, secenekler: q.secenekler, cevap: d.anahtar.cevap[q.no] })));
+    assert.ok(u.puan <= 30, d.id + ' ' + u.puan); const n = u.sira.reduce((a, b) => a + b, 0); assert.ok(Math.max(...u.sira) / n <= 0.55, d.id + ' ' + u.sira);
+  });
+  /* mutasyon: doğru şıkları uzatınca ölçüm yakalar */
+  const d = SATIR.find((r) => r.id === 'deneme-12'), bozuk = d.veri.sorular.map((q) => ({ tip: q.tip, cevap: d.anahtar.cevap[q.no], secenekler: q.secenekler.map((x, i) => 'ABCDE'[i] === d.anahtar.cevap[q.no] ? x + ' '.repeat(60) : x) }));
+  assert.ok(V.uzunlukIpucu(bozuk).puan > 60);
 });
 
 test('denemeler istemcide tembel: lobi yalnız künye, sorular açılınca; üç zarf', () => {

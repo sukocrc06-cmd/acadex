@@ -194,6 +194,11 @@
   };
   YD.bul = function (id) { return YD.icerik.filter(function (x) { return x.id === id; })[0] || null; };
   YD.bolum = function (b) { return YD.icerik.filter(function (x) { return x.bolum === b; }).sort(function (a, c) { return a.sira - c.sira; }); };
+  /* 25.12.2026: her zarf kendi içinde 1'den numaralanır (Orta 7, Zor 12). Kimlik (deneme-NN) değişmez, puanlar ona bağlıdır; numara zarftaki sıradır */
+  YD.ZARF = { orta: 'Orta', sinav: 'Sınav ayarı', zor: 'Zor' };
+  function zorluk(d) { return ((d && (d.meta || (d.veri || {}).meta)) || {}).zorluk || ''; }
+  YD.denemeNo = function (d) { var z = zorluk(d), i = YD.bolum('deneme').filter(function (x) { return zorluk(x) === z; }).map(function (x) { return x.id; }).indexOf(d && d.id); return i + 1; };
+  YD.denemeAd = function (d) { var n = YD.denemeNo(d), z = YD.ZARF[zorluk(d)]; return z && n ? z + ' ' + n : (d && d.baslik) || ''; };
   /* deneme sorularını gerektiğinde iste (lobi yalnız künyeyi bilir) */
   YD.denemeVeri = async function (id) {
     var d = YD.bul(id); if (!d) return null; if (d.veri) return d.veri;

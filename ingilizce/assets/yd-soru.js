@@ -16,7 +16,7 @@
   function parcaHtml(p, aktif) {
     if (!p) return '';
     var m = esc(p.metin).replace(/\((\d+)\) -{4}/g, function (_, n) { return '<mark class="ys-cz' + (String(aktif) === n ? ' on' : '') + '" data-cz="' + n + '">(' + n + ')<span class="ys-bos"></span></mark>'; });
-    return '<article class="ys-parca kagit"><span class="etiket">' + esc(p.baslik || 'parça') + '</span><p>' + m + '</p></article>';
+    return '<article class="ys-parca kagit"><span class="etiket" lang="en">' + esc(p.baslik || 'parça') + '</span><p>' + m + '</p></article>';
   }
   function govdeHtml(q) {
     var t = YD.tipAna(q.tip);

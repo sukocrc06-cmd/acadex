@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ORBIS (eski Acadingo) · YDS · tam deneme (assets/yd-deneme.js), 16.12.2026 · 18.12.2026 30 deneme, üç zarf
+   ORBIS (eski Acadingo) · YDS · tam deneme (assets/yd-deneme.js), 16.12.2026 · 18.12.2026 üç zarf · 25.12.2026 zarf başına 1–25
    #deneme                         üç mühürlü zarf (orta · sınav · zor) → açılınca kompakt kartlar, son puanlar, yarım kalan
    #deneme/<id>/sinav[/<n>]        180 dk; süre taslak.bitis'ten (yenilense de sürer, dolunca kendiliğinden biter)
                                    yanda optik form (sinav kipi), bayrak = "sonra dön", eleme ✕, klavye A–E / ← →
@@ -24,18 +24,19 @@
   var ZOR = { orta: ['Orta', 'ısınma · ~60–70 puan seviyesi'], sinav: ['Sınav ayarı', 'gerçek YDS zorluğu'], zor: ['Zor', 'sınavdan zor · 85+ hedefi'] };
   var KATLAR = ['orta', 'sinav', 'zor'], KAT_HARF = { orta: 'O', sinav: 'S', zor: 'Z' };
   function enIyi(k) { return k.gecmis.reduce(function (mx, g) { return Math.max(mx, g.puan); }, -1); }
-  function aralik(dz) { var n = dz.map(function (d) { return (d.meta || {}).no; }).filter(Boolean); return n.length ? Math.min.apply(null, n) + '–' + Math.max.apply(null, n) : ''; }
+  function aralik(dz) { return dz.length > 1 ? '1–' + dz.length : dz.length ? '1' : ''; }
 
   function lobi(kok, gecis) {
     var st = YD.durum(), ler = YD.bolum('deneme'), kat = YD.denemeKat;
     if (kat && KATLAR.indexOf(kat) < 0) kat = YD.denemeKat = null;
+    ler = ler.slice().sort(function (a, b) { return KATLAR.indexOf((a.meta || {}).zorluk) - KATLAR.indexOf((b.meta || {}).zorluk) || a.sira - b.sira; });   /* sıradaki öneri zarf sırasıyla */
     var coz = ler.filter(function (d) { return kayit(st, d.id).gecmis.length; }), en = -1, oneri = null;
     ler.forEach(function (d) { var k = kayit(st, d.id); k.gecmis.forEach(function (g) { en = Math.max(en, g.puan); }); if (!oneri && !k.gecmis.length && !(k.taslak && k.taslak.bitis)) oneri = d; });
     var ust = '<section class="yd-ust-bas"><div class="wrap">' +
       '<span class="etiket">tam deneme · sınav salonu</span><h1 class="disp">Mührü kır, <span class="yd-alt">saati başlat.</span></h1>' +
       '<p class="giris">80 soru, 180 dakika, ÖSYM sırası. Saat sayfayı yenilesen de işler. Her doğru 1,25 puan; yanlış götürmez, o yüzden boş bırakma.</p>' +
       (ler.length ? '<div class="yn-ozet"><span><b>' + ler.length + '</b> deneme</span><span><b>' + coz.length + '</b> çözüldü</span>' + (en >= 0 ? '<span><b>' + YD.puanYaz(en) + '</b> en iyi puan</span>' : '') +
-        (oneri ? '<button type="button" class="btn ana" data-yn-basla="' + esc(oneri.id) + '">Sıradaki: ' + esc(oneri.baslik) + '</button>' : '') + '</div>' : '') +
+        (oneri ? '<button type="button" class="btn ana" data-yn-basla="' + esc(oneri.id) + '">Sıradaki: ' + esc(YD.denemeAd(oneri)) + '</button>' : '') + '</div>' : '') +
       '</div></section>';
     kok.innerHTML = ust + (!ler.length ? '<section class="wrap"><div class="yd-yuk kagit">Henüz deneme yok.</div></section>' : kat ? katCiz(st, ler, kat, gecis) : zarfCiz(st, ler, gecis));
     if (W.ACX && W.ACX.girisler) W.ACX.girisler(kok);   /* yeniden çizilince data-gir öğeleri görünür olsun */
@@ -87,7 +88,7 @@
         '<li>Soruları istediğin sırayla çöz; takıldığına <b>bayrak</b> koy, sonra dön.</li>' +
         '<li>Seçeneğin yanındaki <b>✕</b> ile yanlışları ele; elemek cevap sayılmaz.</li>' +
         '<li>Okuma 20 soru: süreyi oraya sakla. Önerilen dağılım YDS\'yi tanı sayfasında.</li>' +
-        '<li>Zarflar kolaydan zora: <b>orta</b> 1–10, <b>sınav ayarı</b> 11–22, <b>zor</b> 23–30.</li>' +
+        '<li>Zarflar kolaydan zora: ' + KATLAR.map(function (kt) { var s = ler.filter(function (d) { return (d.meta || {}).zorluk === kt; }).length; return s ? '<b>' + ZOR[kt][0].toLocaleLowerCase('tr') + '</b> ' + s : ''; }).filter(Boolean).join(', ') + ' deneme.</li>' +
         '<li>Süre dolunca kâğıt kendiliğinden toplanır.</li></ul></aside></section>';
   }
 
@@ -103,8 +104,8 @@
       '<div class="yn-raf kompakt">' + dz.map(function (d, i) {
         var m = d.meta || {}, k = kayit(st, d.id), son = k.gecmis[k.gecmis.length - 1], enD = enIyi(k), yarim = k.taslak && k.taslak.bitis;
         var kalan = yarim ? Math.max(0, k.taslak.bitis - Date.now()) : 0, orta = (n - 1) / 2;
-        return '<article class="yn-kart kagit" data-zorluk="' + kat + '" style="--i:' + i + ';--fr:' + ((i - orta) * 4).toFixed(1) + 'deg;--fx:' + ((i - orta) * -26).toFixed(0) + 'px">' +
-          '<div class="yn-kart-bas"><span class="mono">NO ' + String(m.no || i + 1).padStart(2, '0') + '</span><b>' + esc(d.baslik) + '</b>' +
+        return '<article class="yn-kart kagit" data-zorluk="' + kat + '" style="--i:' + i + ';--fr:' + ((i - orta) * Math.min(4, 40 / n)).toFixed(1) + 'deg;--fx:' + ((i - orta) * -Math.min(26, 260 / n)).toFixed(0) + 'px">' +
+          '<div class="yn-kart-bas"><span class="mono">NO ' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(YD.denemeAd(d)) + '</b>' +
             '<span class="yn-muhur' + (k.gecmis.length || yarim ? ' kirik' : '') + '" aria-hidden="true"><i>A</i></span></div>' +
           (m.temalar && m.temalar.length ? '<p class="yn-tema">' + m.temalar.map(esc).join(' · ') + '</p>' : '') +
           '<p class="yn-kart-bil">80 soru · 180 dk' + (k.gecmis.length ? ' · <b>' + k.gecmis.length + '</b>× çözüldü' : '') + (enD >= 0 ? ' · en iyi <b>' + YD.puanYaz(enD) + '</b>' : '') + '</p>' +
@@ -137,7 +138,7 @@
               ust: '<button type="button" class="yn-bayrak' + (tas.bayrak[n] ? ' on' : '') + '" data-yn-bayrak aria-pressed="' + !!tas.bayrak[n] + '">⚑ sonra dön</button>' }) +
             '<div class="yn-gez">' + (n > 1 ? '<button type="button" class="btn" data-yn-git="' + (n - 1) + '">← ' + (n - 1) + '</button>' : '<span></span>') +
               (n < top ? '<button type="button" class="btn ana" data-yn-git="' + (n + 1) + '">' + (n + 1) + ' →</button>' : '<button type="button" class="btn ana" data-yn-bitir>Teslim et</button>') + '</div></div>' +
-          '<aside class="yn-form" aria-label="Optik form">' + YD.form.html({ kip: 'sinav', dolu: tas.cevap, aktif: n, bayrak: tas.bayrak, kod: esc(d.baslik) }) + '</aside>' +
+          '<aside class="yn-form" aria-label="Optik form">' + YD.form.html({ kip: 'sinav', dolu: tas.cevap, aktif: n, bayrak: tas.bayrak, kod: YD.denemeAd(d) }) + '</aside>' +
         '</div></div>';
       var akt = kok.querySelector('.yf-s.aktif'); if (akt && formAcik && akt.scrollIntoView) akt.scrollIntoView({ block: 'nearest' });
       tikla();
@@ -169,6 +170,7 @@
       kk.gecmis.push({ t: Date.now(), d: p.dogru, y: p.yanlis, b: p.bos, puan: p.puan, tip: p.tip, cevap: tas.cevap, sn: Math.round((Math.min(Date.now(), tas.bitis) - tas.bas) / 1000) });
       if (YD.tekrar) YD.tekrar.denemeAktar(s, id, p.soru, kk.gecmis[kk.gecmis.length - 1].t);   /* 21.12.2026: yanlışlar laboratuvardaki tekrar kutusuna */
       kk.gecmis = kk.gecmis.slice(-12); delete kk.taslak;
+      kk.gecmis.slice(0, -1).forEach(function (g) { delete g.cevap; });   /* 75 deneme 1 MB ilerleme sınırına sığsın: işaretler yalnız son turda (inceleme onu okur) */
       YD.gunlukEkle(s, cevapSay(tas.cevap)); YD.durumYaz(s);
       YD.git('deneme/' + id + '/sonuc');
     }
@@ -198,7 +200,7 @@
     kok.innerHTML = '<section class="wrap yn-sonuc">' +
       '<a class="yd-geri" href="#deneme">← denemeler</a>' +
       '<div class="yn-s-ust">' +
-        '<div class="kagit yn-s-puan" data-gir="dus" style="--r:-1deg"><span class="etiket">' + esc(d.baslik) + ' · sonuç belgesi</span>' +
+        '<div class="kagit yn-s-puan" data-gir="dus" style="--r:-1deg"><span class="etiket">' + esc(YD.denemeAd(d)) + ' · sonuç belgesi</span>' +
           '<b class="yn-s-b" data-yn-puan>0</b><span class="yn-s-alt">puan · 100 üzerinden</span>' +
           '<ul class="yn-s-dyb"><li class="d"><b>' + g.d + '</b> doğru</li><li class="y"><b>' + g.y + '</b> yanlış</li><li class="b"><b>' + g.b + '</b> boş</li><li><b>' + YD.sure(g.sn) + '</b> süre</li></ul>' +
           (once ? '<p class="yn-s-fark ' + (g.puan >= once.puan ? 'iyi' : '') + '">Önceki denemeye göre ' + (g.puan >= once.puan ? '+' : '−') + YD.puanYaz(Math.abs(g.puan - once.puan)) + '</p>' : '') +
