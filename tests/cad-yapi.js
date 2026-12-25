@@ -22,11 +22,11 @@ const ta = (ad, fn) => bekleyen.push([ad, fn]);
 
 /* --- A: statik --- */
 t('A1 index.html yapı motorunu cad-3b.js\'ten sonra, model → örnek → arayüz sırasıyla yükler; ağır paket ilk açılışta inmez', () => {
-  const h = read('cad/index.html'), s = ['cad-3b.js', 'yapi/yapi-model.js', 'yapi/yapi-ornek.js', 'yapi/yapi-arayuz.js', 'yapi/yapi-duzelt.js'].map((x) => h.indexOf('src="' + x));
+  const h = read('cad/index.html'), s = ['cad-3b.js', 'yapi/yapi-model.js', 'yapi/yapi-ornek.js', 'yapi/yapi-arayuz.js', 'yapi/yapi-duzelt.js', 'yapi/yapi-juri.js'].map((x) => h.indexOf('src="' + x));
   s.forEach((x, i) => assert.ok(x > 0 && (!i || x > s[i - 1]), String(s))); assert.doesNotMatch(h, /<script[^>]+yapi\/(uc|yapi-goruntu)\.js/);
 });
 t('A2 dış adres yok; three.js ve three-mesh-bvh lisansı pakette ve üçüncü taraf listesinde', () => {
-  ['model', 'ornek', 'arayuz', 'duzelt', 'goruntu', 'sahne', 'malzeme'].forEach((a) => assert.doesNotMatch(read('cad/yapi/yapi-' + a + '.js'), /https?:\/\//, a));
+  ['model', 'ornek', 'arayuz', 'duzelt', 'juri', 'goruntu', 'sahne', 'malzeme'].forEach((a) => assert.doesNotMatch(read('cad/yapi/yapi-' + a + '.js'), /https?:\/\//, a));
   assert.match(read('cad/yapi/uc.js'), /SPDX-License-Identifier: MIT/); assert.match(read('THIRD-PARTY-LICENSES.md'), /three-mesh-bvh/);
 });
 t('A3 yayın paketi cad/yapi/ dosyalarını alır, tools/cad-yapi/ dışarıda kalır', () => {
@@ -153,6 +153,27 @@ else {
   ta('B6 DXF\'te önce sorar: "Hangi plan hangi kat?" 4 kat önerir, Vazgeç hiçbir şey kaydetmez', async () => {
     const r = await kos('', `var d = dxfApartman(); CAD.uc3b.gez(d); await bekle(600); var k = document.querySelector('.y3-kr'); R.b = k && k.textContent; R.dug = k && k.querySelector('[data-t]').textContent; Array.prototype.filter.call(k.querySelectorAll('button'), function (b) { return /Vazgeç/.test(b.textContent); })[0].click(); await bekle(300); R.kap = !document.querySelector('.y3-kr'); R.yapi = !!d.yapi;`);
     assert.match(r.b, /Hangi plan hangi kat/); assert.match(r.dug, /4 katlı binayı kur/); assert.equal(r.kap, true); assert.equal(r.yapi, false);
+  });
+  /* 25.12.2026: L ve döner merdiven, jüri paftası */
+  ta('B13 L ve döner merdiven: CAD nesnesi 3B\'de üst kata yürünür; ayrı çizgilerden ve "ters" yönle de tanınır; aynalama yönü çevirir', async () => {
+    const r = await kos('', `var C = CAD, cins = [{ tur: 'l', x: 120, y: 120 }, { tur: 'l', x: 120, y: 420, ters: true }, { tur: 'l', x: 120, y: 120, kama: true }, { tur: 'sarmal', x: 400, y: 400, gen: 85, bos: 16, g: 26 }], bina = function (m, coz) { var d = C.yeniBelge({ ad: 'x', profil: 'temel', birim: 'cm' }), dik = function (x, y, w, h) { C.ekle(d, { tip: 'pline', k: 'DUVAR', kapali: true, p: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] }); }; ['DUVAR', 'MERDIVEN'].forEach(function (n) { d.katman.push({ ad: n, renk: '#ccc', tip: 'surekli', kal: .2, gorunur: true, kilit: false }); }); dik(0, 0, 1300, 20); dik(0, 880, 1300, 20); dik(0, 20, 20, 860); dik(1280, 20, 20, 860); m = Object.assign({ tip: 'merdiven', k: 'MERDIVEN', n: 17, g: 28, r: 300 / 17, gen: 100, bos: 0, a: 0 }, m); if (coz) C.acil(d, m).forEach(function (q) { q = JSON.parse(JSON.stringify(q)); delete q.id; if (q.tip !== 'dolgu') C.ekle(d, q); }); else C.ekle(d, m); return d; };
+      R.cizgi = cins.map(function (m) { var d = bina(m, 1), q = YAPI.kur(d, YAPI.oner(d)).katlar[0].merdiven; return q.map(function (z) { return z.tur + (z.kama ? '+kama' : ''); }).join(); });
+      var a = { tip: 'merdiven', tur: 'l', x: 0, y: 0, n: 17, g: 28, r: 17, gen: 100, bos: 0, a: 0 }; a = C.aynala(a, 0, 0, 0, 10) || a; R.ters = !!a.ters;
+      var d2 = C.yeniBelge({ ad: 'M', profil: 'mimari', birim: 'cm' }); [0, 1].forEach(function (i) { var X = i * 2000; C.ekle(d2, { tip: 'duvar', k: '0', p: [[X, 0], [X + 1200, 0], [X + 1200, 800], [X, 800]], kal: 20, kapali: true, hiza: 'orta' }); }); [{ tur: 'l', x: 120, y: 120 }, { tur: 'sarmal', x: 750, y: 500, gen: 85, bos: 16, g: 26 }].forEach(function (m) { C.ekle(d2, Object.assign({ tip: 'merdiven', k: '0', n: 17, g: 28, r: 300 / 17, gen: 100, bos: 0, a: 0 }, m)); });
+      d2.yapi = { katlar: [0, 1].map(function (i) { return { ad: i ? '1. kat' : 'Zemin kat', bolge: [i * 2000 - 100, -100, i * 2000 + 1300, 900], taban: [i * 2000 + 600, 400], H: 3, tekrar: 1 }; }), cati: 'duz', malz: {}, sinif: {} };
+      YAPI.ac(d2); for (var i = 0; i < 400 && !(YAPI.acik() && YAPI.acik().V); i++) await bekle(200); R.gl = !!(YAPI.acik() && YAPI.acik().V); if (R.gl) { var V = YAPI.acik().V, o = V.oyuncu; document.querySelector('[data-mod=yuru]').click(); V.R.setPixelRatio(.2); R.cik = V.B.katlar[0].merdiven.map(function (m) { var yol = YAPI.merdivenYol(m); V.yerles(yol[0], V.B.katlar[0].y, 0); var ck = YAPI.merdivenCikis(m), or = ck[Math.floor(ck.length / 2)]; if (ck.length === 2) or = [(ck[0][0] + ck[1][0]) / 2, (ck[0][1] + ck[1][1]) / 2]; var so = yol[yol.length - 1], u = Math.hypot(or[0] - so[0], or[1] - so[1]) || 1; yol.concat([or, [or[0] + (or[0] - so[0]) / u * .5, or[1] + (or[1] - so[1]) / u * .5]]).forEach(function (g) { for (var i = 0; i < 300; i++) { var dx = g[0] - o.p.x, dz = g[1] - o.p.z; if (Math.hypot(dx, dz) < .1) break; o.yaw = Math.atan2(-dx, -dz); V.tus.w = true; V.yuruAdim(1 / 60); } V.tus.w = false; }); return [m.tur, +(o.p.y - V.B.katlar[0].y).toFixed(2)]; }); YAPI.acik().kapat(); }`);
+    assert.deepEqual(r.cizgi, ['l', 'l', 'l+kama', 'sarmal']); assert.equal(r.ters, true);
+    if (!r.gl) { console.log('        (WebGL2 yok: yürüyüş ATLANDI)'); return; } r.cik.forEach((q) => assert.ok(Math.abs(q[1] - 3) < .06, JSON.stringify(r.cik)));
+  });
+  ta('B14 jüri paftası: aynı planlı katlar tek plan, standart ölçek, görünüm durumu bozulmaz, PDF kâğıt boyutu doğru, eklenen açı saklanır', async () => {
+    const r = await kos('', `var d = CAD.uc3b.ornekYap('apartman'); YAPI.ac(d); for (var i = 0; i < 500 && !(YAPI.acik() && YAPI.acik().V); i++) await bekle(200); R.gl = !!(YAPI.acik() && YAPI.acik().V);
+      var z = YAPI.juriPlanDuzen(4, 380, 120, 22, 14, 5, 5); R.olcek = z.o; R.sigar = 22 * 1000 / z.o <= z.hw && 14 * 1000 / z.o <= z.hh; var b = [-5, 0, -4, 5, 12, 4], s = YAPI.juriSigdir(.6, .2, 34, 1.5, b, .9); R.uzak = Math.hypot(s.c[0], s.c[2]) > 8;
+      if (R.gl) { var A = YAPI.acik(), V = A.V, once = JSON.stringify([V.D.saat, V.D.ay, V.D.mod, V.D.kat, V.D.kesX, V.D.kesZ, V.D.cevre]); V.R.setPixelRatio(.2); document.querySelector('[data-jp]').click(); await bekle(200); document.querySelector('[data-k=boyut][data-v="A3"]').click(); for (i = 0; i < 900 && A.juri.bekliyor(); i++) await bekle(200); R.durum = once === JSON.stringify([V.D.saat, V.D.ay, V.D.mod, V.D.kat, V.D.kesX, V.D.kesZ, V.D.cevre]);
+        document.querySelector('[data-ek]').click(); R.gizli = getComputedStyle(A.juri.kok).display === 'none'; document.querySelector('.y3-jb input').value = 'Bahçe'; document.querySelector('.y3-jb .t').click(); document.querySelector('.y3-jb [data-d]').click(); R.geri = getComputedStyle(A.juri.kok).display !== 'none'; R.kare = d.yapi.juri.kare.map(function (q) { return q.ad; }); A.juri.kapat(); R.kapandi = !document.querySelector('.y3-jp') && !document.querySelector('.y3-jb'); A.kapat(); }
+      var c = document.createElement('canvas'); c.width = 420; c.height = 297; c.getContext('2d').fillRect(0, 0, 9, 9); var by = Uint8Array.from(atob(c.toDataURL('image/jpeg').split(',')[1]), function (q) { return q.charCodeAt(0); }), pdf = YAPI.juriPdf(by, 420, 297, 420, 297), me = new TextDecoder('latin1').decode(pdf instanceof Blob ? await pdf.arrayBuffer() : pdf); R.kutu = (/MediaBox \\[([^\\]]+)/.exec(me) || [])[1]; R.xref = +(/startxref\\s+(\\d+)/.exec(me) || [])[1] === me.lastIndexOf('xref', me.indexOf('startxref') - 1);`);
+    assert.ok([20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000].includes(r.olcek)); assert.equal(r.sigar, true); assert.equal(r.uzak, true); assert.equal(r.kutu, '0 0 1190.55 841.89'); assert.equal(r.xref, true);
+    if (!r.gl) { console.log('        (WebGL2 yok: ATLANDI)'); return; }
+    assert.equal(r.durum, true, '3B görünüm durumu geri gelmedi'); assert.equal(r.gizli, true, 'açı eklerken stüdyo gizlenir'); assert.equal(r.geri, true); assert.deepEqual(r.kare, ['Bahçe']); assert.equal(r.kapandi, true);
   });
 }
 

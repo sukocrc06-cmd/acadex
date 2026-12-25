@@ -679,6 +679,7 @@ C.aynala = function (v, x1, y1, x2, y2) {
   if (v.tip === 'hatch') v.aci = G.norm(2 * G.ac(dx, dy) - (v.aci || 0));
   if (v.tip === 'insert') { v.a = G.norm(2 * G.ac(dx, dy) - (v.a || 0)); v.ayna = !v.ayna; }
   if (v.tip === 'datum') v.a = G.norm(2 * G.ac(dx, dy) - (v.a || 0));
+  if (v.tip === 'merdiven') { v.a = G.norm(2 * G.ac(dx, dy) - (v.a || 0)); v.ters = !v.ters; }
 };
 /* öteleme (offset): yan noktası hangi tarafa olduğunu belirler */
 C.otele = function (v, dist, px, py) {
@@ -4694,6 +4695,8 @@ C.merdivenHesap = function (o) {
   var g = Math.max(26, Math.min(32, 63 - 2 * r)), adim = 2 * r + g;
   return { n: n, r: r, g: g, adim: adim, boy: (n - 1) * g, blondel: adim >= 60 && adim <= 64 };
 };
+/* döner merdivenin toplam açısı (derece): basamak genişliği yürüme çizgisinde (iç kenardan %60) ölçülür; baş boşluğu için en çok 345° */
+C.merdivenAci = function (v) { var ri = (v.bos || 0) / 2, yc = ri + v.gen * .6; return Math.max(90, Math.min(345, (Math.max(2, v.n | 0) - 1) * v.g / yc * 180 / Math.PI)); };
 var merdivenAc = function (d, v) {
   var out = [], k = v.k, a = G.rad(v.a || 0), u = [Math.cos(a), Math.sin(a)], nn = sol(u), o = [v.x, v.y], n = Math.max(2, v.n | 0), g = v.g, W = v.gen, h = yaziH(d);
   var P = function (x, y) { return add(add(o, mul(u, x)), mul(nn, y)); };
@@ -4702,6 +4705,24 @@ var merdivenAc = function (d, v) {
     for (var i = 1; i < adet; i++) out.push(L(k, P(x0 + i * g, y0), P(x0 + i * g, y0 + W)));
     void ters; return Lk;
   };
+  if (v.tur === 'sarmal') {
+    var ri = Math.max((v.bos || 0) / 2, W * .02), ro = (v.bos || 0) / 2 + W, tA = C.merdivenAci(v), yo = v.ters ? -1 : 1, ad = tA / (n - 1), Q = function (t, y) { var z = G.rad((v.a || 0) + yo * t); return [v.x + Math.cos(z) * y, v.y + Math.sin(z) * y]; };
+    out.push({ tip: 'circle', k: k, cx: v.x, cy: v.y, r: ro }, { tip: 'circle', k: k, cx: v.x, cy: v.y, r: ri });
+    for (var is = 0; is <= n - 1; is++) out.push(L(k, Q(is * ad, ri), Q(is * ad, ro)));
+    var ym = ri + (ro - ri) * .6, yl = []; for (var iy = 0; iy <= 24; iy++) yl.push(Q(ad * .4 + (tA - ad * .8) * iy / 24, ym)); out.push({ tip: 'pline', k: k, p: yl }); var u1 = yl[24], u0 = yl[23], ul = Math.hypot(u1[0] - u0[0], u1[1] - u0[1]) || 1;
+    C.okPrim(u1, [(u1[0] - u0[0]) / ul, (u1[1] - u0[1]) / ul], h * 1.2, 'dolu', k).forEach(function (q) { out.push(q); }); out.push({ tip: 'circle', k: k, cx: yl[0][0], cy: yl[0][1], r: h * .35 });
+    out.push(T(k, [v.x - ro, v.y - ro - h * 1.6], h * .8, n + ' rıht' + (v.r != null ? ' × ' + birimCm(d, v.r).toFixed(1).replace('.', ',') + ' cm' : '') + ' · Ø ' + birimCm(d, 2 * ro).toFixed(0) + ' cm', 0));
+    return out;
+  }
+  if (v.ters) nn = mul(nn, -1);
+  if (v.tur === 'l') {
+    var icb = n - (v.kama ? 4 : 2), m1 = Math.ceil(icb / 2), m2 = icb - m1, A1 = m1 * g, A2 = m2 * g; kol(0, 0, m1);
+    out.push({ tip: 'pline', k: k, kapali: true, p: [P(A1, 0), P(A1 + W, 0), P(A1 + W, W), P(A1, W)] }, { tip: 'pline', k: k, kapali: true, p: [P(A1, W), P(A1 + W, W), P(A1 + W, W + A2), P(A1, W + A2)] });
+    for (var il = 1; il < m2; il++) out.push(L(k, P(A1, W + il * g), P(A1 + W, W + il * g)));
+    if (v.kama) { var tk = W * Math.tan(Math.PI / 6); out.push(L(k, P(A1, W), P(A1 + tk, 0)), L(k, P(A1, W), P(A1 + W, W - tk))); }
+    var yL = [P(g * .3, W / 2), P(A1 + W / 2, W / 2), P(A1 + W / 2, W + A2 - g * .2)]; out.push({ tip: 'pline', k: k, p: yL }); C.okPrim(yL[2], nn, h * 1.2, 'dolu', k).forEach(function (q) { out.push(q); }); out.push({ tip: 'circle', k: k, cx: yL[0][0], cy: yL[0][1], r: h * .35 });
+    out.push(T(k, P(g * .3, -h * 1.6), h * .8, n + ' rıht' + (v.r != null ? ' × ' + birimCm(d, v.r).toFixed(1).replace('.', ',') + ' cm' : '') + ' · basamak ' + birimCm(d, g).toFixed(0) + ' cm', v.a || 0)); return out;
+  }
   if (v.tur === 'u') {
     var n1 = Math.ceil((n - 1) / 2), n2 = (n - 1) - n1, bos = v.bos || 0, L1 = n1 * g, L2 = n2 * g, sah = W;
     kol(0, 0, n1); kol(W + bos, L1 - L2, n2);
@@ -4720,7 +4741,7 @@ var merdivenAc = function (d, v) {
   out.push(T(k, P(g * .3, -h * 1.6), h * .8, n + ' rıht' + (rr ? ' × ' + birimCm(d, rr).toFixed(1).replace('.', ',') + ' cm' : '') + ' · basamak ' + birimCm(d, g).toFixed(0) + ' cm', v.a || 0));
   return out;
 };
-C.tipEkle('merdiven', { ad: 'Merdiven', alan: ['x', 'y', 'a', 'gen', 'n', 'g', 'r', 'tur', 'bos'], ac: merdivenAc, aci: true, olcek: ['gen', 'g', 'r', 'bos'] });
+C.tipEkle('merdiven', { ad: 'Merdiven', alan: ['x', 'y', 'a', 'gen', 'n', 'g', 'r', 'tur', 'bos', 'ters', 'kama'], ac: merdivenAc, aci: true, olcek: ['gen', 'g', 'r', 'bos'] });
 
 /* ---------------- KOLON ---------------- */
 var kolonAc = function (d, v) {
@@ -4872,21 +4893,21 @@ A.merdivenAc = function (ok, iptal) {
   var son = A._merdSon || { H: 300, gen: 120, hedef: 17, tur: 'duz', bos: 20 };
   var k = A.modal('<span class="k">merdiven hesaplayıcı</span><h2>Merdiven</h2><div class="cd-mt-a">' +
     '<label class="cd-alan"><span>Kat yüksekliği (cm)</span><input data-mr="H" inputmode="decimal" value="' + son.H + '"></label><label class="cd-alan"><span>Kol genişliği (cm)</span><input data-mr="gen" inputmode="decimal" value="' + son.gen + '"></label>' +
-    '<label class="cd-alan"><span>Hedef rıht (cm)</span><input data-mr="hedef" inputmode="decimal" value="' + son.hedef + '"></label><label class="cd-alan"><span>Tür</span><select data-mr-t><option value="duz"' + (son.tur === 'duz' ? ' selected' : '') + '>Tek kollu (düz)</option><option value="u"' + (son.tur === 'u' ? ' selected' : '') + '>İki kollu (U, sahanlıklı)</option></select></label>' +
-    '<label class="cd-alan"><span>Kollar arası boşluk (cm, U)</span><input data-mr="bos" inputmode="decimal" value="' + son.bos + '"></label></div><div class="cd-mr-s" data-mr-s></div>' +
+    '<label class="cd-alan"><span>Hedef rıht (cm)</span><input data-mr="hedef" inputmode="decimal" value="' + son.hedef + '"></label><label class="cd-alan"><span>Tür</span><select data-mr-t><option value="duz"' + (son.tur === 'duz' ? ' selected' : '') + '>Tek kollu (düz)</option><option value="u"' + (son.tur === 'u' ? ' selected' : '') + '>İki kollu (U, sahanlıklı)</option><option value="l"' + (son.tur === 'l' && !son.kama ? ' selected' : '') + '>L (sahanlıklı)</option><option value="lk"' + (son.tur === 'l' && son.kama ? ' selected' : '') + '>L (dönel basamaklı)</option><option value="sarmal"' + (son.tur === 'sarmal' ? ' selected' : '') + '>Döner (sarmal)</option></select></label><label class="cd-alan"><span>Dönüş yönü (L, döner)</span><select data-mr-y><option value=""' + (son.ters ? '' : ' selected') + '>Sola</option><option value="1"' + (son.ters ? ' selected' : '') + '>Sağa</option></select></label>' +
+    '<label class="cd-alan"><span>Kollar arası boşluk (U) ya da göbek çapı (döner), cm</span><input data-mr="bos" inputmode="decimal" value="' + son.bos + '"></label></div><div class="cd-mr-s" data-mr-s></div>' +
     '<p class="cd-not">Rıht (r) ve basamak (g) 2r + g ≈ 63 cm adım kuralıyla bulunur (60–64 aralığı). Yönetmelik sınırları için Yönetmelik kontrolüne bak; değerler taslak niteliğindedir.</p>' +
     '<div class="cd-row"><button type="button" class="cd-btn pri" data-mr-ok>Yerleştir</button><button type="button" class="cd-btn ince" data-kapat>Vazgeç</button></div>');
   var bitti = false; var gozle = new MutationObserver(function () { if (k.closest('.cd-modal').hidden) { gozle.disconnect(); if (!bitti) iptal(); } }); gozle.observe(k.closest('.cd-modal'), { attributes: true, attributeFilter: ['hidden'] });
-  var oku = function () { var o = {}; $$('[data-mr]', k).forEach(function (i) { o[i.getAttribute('data-mr')] = K.sayi(i.value); }); o.tur = $('[data-mr-t]', k).value; return o; };
+  var oku = function () { var o = {}; $$('[data-mr]', k).forEach(function (i) { o[i.getAttribute('data-mr')] = K.sayi(i.value); }); o.tur = $('[data-mr-t]', k).value; o.kama = o.tur === 'lk'; if (o.kama) o.tur = 'l'; o.ters = !!$('[data-mr-y]', k).value; return o; };
   var goster = function () { var o = oku(); if (!(o.H > 0)) return; var r = C.merdivenHesap(o);
-    $('[data-mr-s]', k).innerHTML = '<dl class="cd-bilgi"><dt>Rıht sayısı</dt><dd>' + r.n + '</dd><dt>Rıht yüksekliği</dt><dd>' + r.r.toFixed(2).replace('.', ',') + ' cm</dd><dt>Basamak genişliği</dt><dd>' + r.g.toFixed(1).replace('.', ',') + ' cm</dd><dt>2r + g</dt><dd>' + r.adim.toFixed(1).replace('.', ',') + ' cm ' + (r.blondel ? '✓' : '⚠') + '</dd><dt>Kol boyu (plan)</dt><dd>' + (o.tur === 'u' ? (Math.ceil((r.n - 1) / 2) * r.g / 100).toFixed(2).replace('.', ',') + ' m + sahanlık' : (r.boy / 100).toFixed(2).replace('.', ',') + ' m') + '</dd></dl>'; };
+    $('[data-mr-s]', k).innerHTML = '<dl class="cd-bilgi"><dt>Rıht sayısı</dt><dd>' + r.n + '</dd><dt>Rıht yüksekliği</dt><dd>' + r.r.toFixed(2).replace('.', ',') + ' cm</dd><dt>Basamak genişliği</dt><dd>' + r.g.toFixed(1).replace('.', ',') + ' cm</dd><dt>2r + g</dt><dd>' + r.adim.toFixed(1).replace('.', ',') + ' cm ' + (r.blondel ? '✓' : '⚠') + '</dd><dt>Kol boyu (plan)</dt><dd>' + (o.tur === 'sarmal' ? 'Ø ' + ((2 * o.gen + (o.bos || 0)) / 100).toFixed(2).replace('.', ',') + ' m, ' + Math.round(C.merdivenAci({ bos: o.bos || 0, gen: o.gen, n: r.n, g: r.g })) + '° dönüş' : o.tur === 'l' ? [Math.ceil((r.n - (o.kama ? 4 : 2)) / 2), Math.floor((r.n - (o.kama ? 4 : 2)) / 2)].map(function (z) { return ((z * r.g + o.gen) / 100).toFixed(2).replace('.', ','); }).join(' × ') + ' m' : o.tur === 'u' ? (Math.ceil((r.n - 1) / 2) * r.g / 100).toFixed(2).replace('.', ',') + ' m + sahanlık' : (r.boy / 100).toFixed(2).replace('.', ',') + ' m') + '</dd></dl>'; };
   $$('input, select', k).forEach(function (i) { i.addEventListener('input', goster); }); goster();
   $('[data-mr-ok]', k).onclick = function () { var o = oku(); if (!(o.H > 0 && o.gen > 0)) { log('Kat yüksekliği ve genişlik pozitif olmalı.', 'hata'); return; } A._merdSon = o; bitti = true; A.kapat(); ok(o, C.merdivenHesap(o)); };
 };
-I.tanimla({ ad: 'MERDIVEN', tr: 'Merdiven', kisa: ['STAIR', 'MRD', 'MERDİVEN'], grup: 'mimari', aciklama: 'Kat yüksekliğinden rıht/basamak hesaplar (2r + g ≈ 63) ve planda tek ya da iki kollu merdiveni, yürüme çizgisi ve okla çizer.', satir: 'MERDIVEN → (hesap) → (başlangıç) → (çıkış yönü)', adimlar: ['Kat yüksekliği, genişlik ve türü gir', 'Merdivenin başlangıç köşesi', 'Çıkış yönünü tıkla'],
+I.tanimla({ ad: 'MERDIVEN', tr: 'Merdiven', kisa: ['STAIR', 'MRD', 'MERDİVEN'], grup: 'mimari', aciklama: 'Kat yüksekliğinden rıht/basamak hesaplar (2r + g ≈ 63) ve planda düz, U, L ya da döner (sarmal) merdiveni, yürüme çizgisi ve okla çizer.', satir: 'MERDIVEN → (hesap) → (başlangıç) → (çıkış yönü)', adimlar: ['Kat yüksekliği, genişlik ve türü gir', 'Merdivenin başlangıç köşesi', 'Çıkış yönünü tıkla'],
   basla: function (c) { var d = U.d, o = null, r = null, p = null; c.istem('Merdiven penceresi açık'); c.son = function () { return p; };
-    A.merdivenAc(function (a, b) { o = a; r = b; c.istem('Başlangıç köşesi (ilk basamağın sağ alt köşesi)'); }, function () { c.bitir(); });
-    var v = function (q) { return { tip: 'merdiven', k: d.aktif, x: p[0], y: p[1], a: q ? G.ac(q[0] - p[0], q[1] - p[1]) : 0, gen: cm(d, o.gen), n: r.n, g: cm(d, r.g), r: cm(d, r.r), tur: o.tur, bos: cm(d, o.bos || 0) }; };
+    A.merdivenAc(function (a, b) { o = a; r = b; c.istem(o.tur === 'sarmal' ? 'Merdivenin merkezi' : 'Başlangıç köşesi (ilk basamağın sağ alt köşesi)'); }, function () { c.bitir(); });
+    var v = function (q) { return { tip: 'merdiven', k: d.aktif, x: p[0], y: p[1], a: q ? G.ac(q[0] - p[0], q[1] - p[1]) : 0, gen: cm(d, o.gen), n: r.n, g: cm(d, r.g), r: cm(d, r.r), tur: o.tur, bos: cm(d, o.bos || 0), ters: o.ters && (o.tur === 'l' || o.tur === 'sarmal') ? true : undefined, kama: o.kama || undefined }; };
     c.nokta = function (q) { if (!o) return; if (!p) { p = q; c.istem('Çıkış yönü'); return; } var m = v(q); islem('Merdiven', function (dd) { m.k = katAl(dd, 'MERDIVEN'); C.ekle(dd, m); }); log('Merdiven: ' + r.n + ' rıht × ' + r.r.toFixed(1).replace('.', ',') + ' cm, basamak ' + r.g.toFixed(0) + ' cm.', 'ok'); c.bitir(); };
     c.onizle = function (q) { if (!o) return null; if (!p) { p = q; var m0 = v(null); p = null; return [m0]; } return [v(q)]; }; } });
 
@@ -4930,7 +4951,7 @@ A.ozellikEkler = (A.ozellikEkler || []).concat([function (p, s) {
   else if (v.tip === 'kesitis') h = metinAlan('ad', 'Harf') + secAlan('yon', 'Bakış', [['1', 'Bir taraf'], ['-1', 'Öbür taraf']]);
   else if (v.tip === 'gorunus') h = metinAlan('ad', 'Numara');
   else if (v.tip === 'mahal') { h = metinAlan('ad', 'Mahal adı') + metinAlan('no', 'Mahal no') + metinAlan('zemin', 'Zemin'); bilgi = [['Net alan', C.alanMetin(C.mahalAlan(d, v))], ['Çevre', v.sinir ? (birimCm(d, G.uzunluk({ tip: 'pline', kapali: true, p: v.sinir })) / 100).toFixed(2).replace('.', ',') + ' m' : '—']]; h += '<div class="cd-row"><button type="button" class="cd-btn ince" data-mah-g>Sınırı yeniden bul</button></div>'; }
-  else if (v.tip === 'merdiven') { h = sayiAlan('gen', 'Genişlik (cm)', true) + '<label class="cd-alan"><span>Rıht sayısı</span><input data-mm="n" inputmode="numeric" value="' + v.n + '"></label>' + sayiAlan('g', 'Basamak (cm)', true) + secAlan('tur', 'Tür', [['duz', 'Tek kollu'], ['u', 'İki kollu (U)']]); bilgi = [['Rıht', v.r != null ? birimCm(d, v.r).toFixed(2).replace('.', ',') + ' cm' : '—'], ['2r + g', v.r != null ? (2 * birimCm(d, v.r) + birimCm(d, v.g)).toFixed(1).replace('.', ',') + ' cm' : '—']]; }
+  else if (v.tip === 'merdiven') { h = sayiAlan('gen', 'Genişlik (cm)', true) + '<label class="cd-alan"><span>Rıht sayısı</span><input data-mm="n" inputmode="numeric" value="' + v.n + '"></label>' + sayiAlan('g', 'Basamak (cm)', true) + secAlan('tur', 'Tür', [['duz', 'Tek kollu'], ['u', 'İki kollu (U)'], ['l', 'L'], ['sarmal', 'Döner (sarmal)']]); bilgi = [['Rıht', v.r != null ? birimCm(d, v.r).toFixed(2).replace('.', ',') + ' cm' : '—'], ['2r + g', v.r != null ? (2 * birimCm(d, v.r) + birimCm(d, v.g)).toFixed(1).replace('.', ',') + ' cm' : '—']]; }
   else if (v.tip === 'kolon') h = sayiAlan('b', v.yuv ? 'Çap (cm)' : 'En (cm)', true) + (v.yuv ? '' : sayiAlan('h2', 'Boy (cm)', true));
   else return;
   p.insertAdjacentHTML('beforeend', h + (bilgi.length ? '<dl class="cd-bilgi">' + bilgi.map(function (b) { return '<dt>' + b[0] + '</dt><dd>' + b[1] + '</dd>'; }).join('') + '</dl>' : ''));
@@ -5925,12 +5946,13 @@ window.CKOM.logCb('Acadex CAD hazır. Komut yaz (ör. L) ya da soldan bir araç 
 </script>
 <script src="cad-ek.js?v=1"></script>
 <script src="cad-ek2.js?v=1"></script>
-<script src="cad-3b.js?v=2"></script>
+<script src="cad-3b.js?v=3"></script>
 <!-- yapı motoru: katlı bina modeli, plan tanıma, three.js görüntüleyici (görüntüleyici 3B açılınca iner) -->
-<script src="yapi/yapi-model.js?v=4"></script>
+<script src="yapi/yapi-model.js?v=5"></script>
 <script src="yapi/yapi-ornek.js?v=1"></script>
-<script src="yapi/yapi-arayuz.js?v=4"></script>
-<script src="yapi/yapi-duzelt.js?v=2"></script>
+<script src="yapi/yapi-arayuz.js?v=5"></script>
+<script src="yapi/yapi-duzelt.js?v=3"></script>
+<script src="yapi/yapi-juri.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../js/supabase-config.js"></script>
 <script src="cad-bulut.js?v=1"></script>

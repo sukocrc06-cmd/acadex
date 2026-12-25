@@ -169,6 +169,9 @@ var insa = function (d, o) {
     var P = function (x, y) { return w([o0[0] + u[0] * x + nn[0] * y, o0[1] + u[1] * x + nn[1] * y]); };
     var ux = u[0], uz = -u[1];
     var basamak = function (x0, x1, y0, y1, kot) { var c = P((x0 + x1) / 2, (y0 + y1) / 2); B.kutu_(c[0], kot / 2, c[1], ux, uz, M(Math.abs(x1 - x0)), kot, M(Math.abs(y1 - y0)), RENK.merdiven); };
+    if (v.tur === 'sarmal') { var sr = v.gen + (v.bos || 0) / 2, sa = (C.merdivenAci ? C.merdivenAci(v) : 300) * Math.PI / 180 / (n - 1) * (v.ters ? -1 : 1); for (var q = 0; q < n - 1; q++) { var qa = a + sa * (q + .5), qc = w([v.x + Math.cos(qa) * sr * .55, v.y + Math.sin(qa) * sr * .55]); B.kutu_(qc[0], r * (q + 1) - .03, qc[1], Math.cos(qa), -Math.sin(qa), M(sr * .85), .06, M(sr * .6 * Math.abs(sa)), RENK.merdiven); } return; }
+    if (v.ters) nn = [-nn[0], -nn[1]];
+    if (v.tur === 'l') { var l1 = Math.ceil((n - 2) / 2), l2 = n - 2 - l1; for (var e = 0; e < l1; e++) basamak(e * g, (e + 1) * g, 0, Wd, r * (e + 1)); basamak(l1 * g, l1 * g + Wd, 0, Wd, r * (l1 + 1)); for (e = 0; e < l2; e++) basamak(l1 * g, l1 * g + Wd, Wd + e * g, Wd + (e + 1) * g, r * (l1 + 2 + e)); return; }
     if (v.tur === 'u') {
       var n1 = Math.ceil((n - 1) / 2), n2 = (n - 1) - n1, bos = v.bos || 0, L1 = n1 * g;
       for (var i = 0; i < n1; i++) basamak(i * g, (i + 1) * g, 0, Wd, r * (i + 1));
