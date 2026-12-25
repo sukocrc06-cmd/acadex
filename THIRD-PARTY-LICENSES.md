@@ -134,6 +134,10 @@ SOFTWARE.
 MIT metni yukarıdakiyle aynıdır. Paket `node tools/cad-yapi/uc.js` ile üretilir; dokular, mobilya ve
 ağaç modelleri Acadex'in kendi çizimidir, dışarıdan model ya da fotoğraf alınmadı.
 
+## Test çizimleri (tests/fixtures/plan-2arti1.dxf, plan-1arti1.dxf)
+
+- plan-to-walkthrough-demo, Copyright (c) 2026 Bartu Ozasci: MIT. Yalnız testlerde kullanılır, yayına girmez.
+
 ## Alınmayanlar
 
 - unDraw: lisansı çizimlerin başka bir uygulamaya kütüphane olarak eklenmesini
