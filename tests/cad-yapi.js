@@ -35,6 +35,21 @@ t('A3 yayın paketi cad/yapi/ dosyalarını alır, tools/cad-yapi/ dışarıda k
   assert.notEqual(neden('tools/cad-yapi/uc.js', () => ''), null);
 });
 
+/* --- A: saf model (vm) --- */
+const Y0 = (() => { const w = { CAD: { uc3b: { ic: {} } }, Math, console, document: {} }; w.window = w; vm.createContext(w); vm.runInContext(read('cad/yapi/yapi-model.js'), w); return w.YAPI; })();
+t('A4 çatı iskeleti: yüzlerin iz düşümü saçak dahil tabanı tam örter (L, T, U, artı, altıgen ve 300 rastgele biçim; kırma ve beşik)', () => {
+  const B = [[[0, 0], [12, 0], [12, 8], [0, 8]], [[0, 0], [9, 0], [9, 9], [0, 9]], [[0, 0], [14, 0], [14, 6], [7, 6], [7, 12], [0, 12]], [[0, 0], [15, 0], [15, 6], [10, 6], [10, 13], [5, 13], [5, 6], [0, 6]], [[0, 0], [16, 0], [16, 12], [11, 12], [11, 5], [5, 5], [5, 12], [0, 12]], [[4, 0], [8, 0], [8, 4], [12, 4], [12, 8], [8, 8], [8, 12], [4, 12], [4, 8], [0, 8], [0, 4], [4, 4]], [[0, 4], [6, 0], [16, 0], [22, 4], [16, 12], [6, 12]]];
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 300; i++) { let x = 0; const u = []; for (let j = 2 + (r() * 4 | 0); j > 0; j--) { const g = 2.5 + r() * 6, h = 4 + r() * 8; u.push([x, h], [x + g, h]); x += g; } const a = r() * 6.28; B.push([[0, 0], [x, 0]].concat(u.reverse()).map((p) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)])); }
+  B.forEach((P, i) => ['kirma', 'besik'].forEach((tip) => { const c = Y0.catiIskelet(P, { tip, sacak: .6, yon: 0 }), top = c.I.yuz.reduce((a, f) => a + (c.I.E[f.e].w ? Math.abs(Y0.alan([f.a, f.b, f.c, f.d])) : 0), 0), al = Math.abs(Y0.alan(c.taban.P)); assert.ok(Math.abs(top / al - 1) < .006, i + ' ' + tip + ' ' + top + '/' + al); }));
+  const d = Y0.catiIskelet(B[0], { tip: 'kirma', sacak: 0 }); assert.ok(Math.abs(d.I.enc - 4) < 1e-6, 'mahya kısa kenarın yarısında'); assert.equal(Y0.kalkan(B[0], 0).length, 2);
+});
+t('A5 kesit kotları: kat yükseklikleri, subasman ve mahya; ölçü yazısı ve ölçeksiz liste kot sayılmaz', () => {
+  const kes = [['±0.00', 0], ['+0.60', .6], ['+3.60', 3.6], ['+6.40', 6.4], ['+8.10 (mahya)', 8.1]].map(([m, v], i) => ({ m, x: 40 + i * .1, y: 5 + v }));
+  const k = Y0.kotOku(kes.concat([{ m: '3.60', x: 41, y: 9 }, { m: '12.45', x: 44, y: 5 }]), 1, 2, 0); assert.deepEqual([Array.from(k.Z), Array.from(k.H), k.sub, k.mahya], [[.6, 3.6, 6.4], [3, 2.8], .6, 1.7]);
+  assert.equal(Y0.kotOku([['+0.60', 1], ['+3.60', 2], ['+6.60', 3]].map(([m, y]) => ({ m, x: 0, y })), 1, 2, 0), null, 'tablodaki kotlar kesit değildir');
+  const cm = Y0.kotOku(kes.map((q) => ({ m: q.m, x: q.x * 100, y: q.y * 100 })), .01, 2, 0); assert.deepEqual(Array.from(cm.H), [3, 2.8]);
+});
+
 /* --- B: gerçek Chrome --- */
 const CHROME = [process.env.CHROME_PATH, '/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].filter(Boolean).find((p) => fs.existsSync(p));
 const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -111,6 +126,20 @@ else {
     assert.equal(r.ilk.m.length, 5); assert.equal(r.duvar.m.length, 6); assert.equal(r.kapi.kapi, r.ilk.kapi + 1); assert.equal(r.kapi.m.length, 6); assert.equal(r.cevir.kapi, r.ilk.kapi); assert.equal(r.cevir.pen, r.ilk.pen + 1);
     assert.deepEqual(r.sil.m, r.ilk.m); assert.ok(r.ad.m.some((q) => q[0] === 'Çalışma odası')); assert.equal(r.kapat.pen, r.ilk.pen - 1); assert.equal(r.kapat.m.length, 5); assert.ok(r.yonler >= 2, 'kapı yönleri çizimden okunmuyor');
     assert.deepEqual([r.ekran, r.geri, r.yinele, r.son, r.kayit, r.silindi, r.vazgec, r.ayni], [6, 5, 6, true, 1, 5, [false, 1], true]);
+  });
+  ta('B11 çok katlı pafta: kesintisiz duvar çizgisi üstünde kapı/pencere, "P1 160/130" etiketinden yükseklik, tek çizgi arsa sınırı bina değil, kesitten kat yükseklikleri ve çatı', async () => {
+    const r = await kos('', OZET + 'var d = dxfCokKat(); R.d = ozet(d); var y = YAPI.oner(d), B = YAPI.kur(d, y); R.H = y.katlar.map(function (k) { return k.H; }); R.sub = B.sub; R.cati = B.cati.tip; R.mahya = B.cati.mahya; R.pen = B.katlar[1].pencere.map(function (o) { return [+o.gen.toFixed(2), +o.y0.toFixed(2), +o.y1.toFixed(2)]; }); R.dis = B.katlar[0].kapi.filter(function (o) { return o.dis; }).length;'), K = r.d.kat;
+    assert.deepEqual(K.map((k) => k.ad), ['Zemin kat', '1. kat', '2. kat']); assert.deepEqual(r.H, [3, 3, 2.8]); assert.equal(r.sub, .45); assert.deepEqual([r.cati, r.mahya], ['kirma', 1.6]);
+    K.forEach((k) => { assert.ok(k.hat[0] > 76 && k.hat[0] < 84, k.ad + ' ' + k.hat); assert.deepEqual(k.mahal.map((m) => m[0]).sort(), ['Mutfak', 'Salon', 'Yatak Odası']); assert.equal(k.pencere, 3, k.ad + ' pencere'); assert.equal(k.kapi, k.ad === 'Zemin kat' ? 3 : 2, k.ad + ' kapı'); });
+    r.pen.forEach((p) => assert.ok(Math.abs(p[2] - p[1] - 1.3) < .02 && Math.abs(p[2] - 2.2) < .02, String(p))); assert.equal(r.dis, 1);
+  });
+  ta('B12 galeri ve çatı ekranda: boşluk iki katı birleştirir, korkuluk düşmeyi önler; kırma çatı seçilince mahya yüksekliği eklenir, seçim projede kalır', async () => {
+    const r = await kos('', `var d = dxfCokKat(), yp = YAPI.oner(d); d.yapi = yp; yp.cati = { tip: 'duz' }; yp.sub = 0; var k1 = YAPI.kur(d, yp).katlar[1], s = k1.mahal.filter(function (m) { return m.ad === 'Salon'; })[0], b = YAPI.kutu(s.p), T = yp.katlar[1].taban, g = function (x, z) { return [x / yp.k + T[0], -z / yp.k + T[1]]; }; yp.katlar[1].duz = [{ i: 'galeri', a: g(b[0] + 1.6, b[1] + 1.2), b: g(b[2] - 1.2, b[3] - 1.2) }];
+      CAD.uc3b.gez(d); for (var i = 0; i < 700 && !(YAPI.acik() && YAPI.acik().V) && !document.querySelector('.c3'); i++) await bekle(200); R.gl = !!(YAPI.acik() && YAPI.acik().V); if (R.gl) { var V = YAPI.acik().V, K = V.B.katlar[1], q = YAPI.kutu(K.bosAlan[0]), cz = (q[1] + q[3]) / 2; document.querySelector('[data-mod=yuru]').click(); V.R.setPixelRatio(.2); R.zemin = [V.zeminBul((q[0] + q[2]) / 2, K.y + 1, cz), V.zeminBul(q[0] - .8, K.y + 1, cz)].map(function (v) { return +(v - K.y).toFixed(2); });
+        V.yerles([q[0] - .9, cz], K.y, 0); V.oyuncu.yaw = -Math.PI / 2; V.tus.w = true; for (i = 0; i < 200; i++) V.yuruAdim(1 / 60); V.tus.w = false; R.dustu = V.oyuncu.p.y < K.y - .5; R.ilerledi = +(V.oyuncu.p.x - q[0]).toFixed(2);
+        document.querySelector('[data-mod=maket]').click(); document.querySelector('[data-ct=kirma]').click(); await bekle(300); for (i = 0; i < 300 && !(YAPI.acik() && YAPI.acik().V); i++) await bekle(200); R.mahya = YAPI.acik().V.B.mahya; R.tip = d.yapi.cati.tip; YAPI.acik().kapat(); }`);
+    if (!r.gl) { console.log('        (WebGL2 yok: ATLANDI)'); return; }
+    assert.ok(r.zemin[0] < -2 && Math.abs(r.zemin[1]) < .05, 'boşlukta döşeme var: ' + r.zemin); assert.equal(r.dustu, false); assert.ok(r.ilerledi < 0 && r.ilerledi > -.6, 'korkuluğa kadar yürür: ' + r.ilerledi); assert.ok(r.mahya > .8); assert.equal(r.tip, 'kirma');
   });
   ta('B5 gezinti: sokaktan girilir, merdivenle 1. kata yürüyerek çıkılır; kata inince kişi o katta kalır; geri dönünce kapanır', async () => {
     const r = await kos('', `CAD.uc3b.gez(CAD.uc3b.ornekYap('apartman')); for (var i = 0; i < 700 && !(YAPI.acik() && YAPI.acik().V) && !document.querySelector('.c3'); i++) await bekle(200); R.gl = !!(YAPI.acik() && YAPI.acik().V); if (R.gl) { var V = YAPI.acik().V, o = V.oyuncu; document.querySelector('[data-mod=yuru]').click(); V.R.setPixelRatio(.2);
