@@ -78,8 +78,8 @@ test('PDF belgesi: sayfa 1280x720, arka plan basılır, sunucuya betik gitmez', 
   assert.match(fn, /preferCSSPageSize: true/); assert.match(fn, /printBackground: true/);
   assert.match(fn, /buf\[0\] === 0x25 && buf\[1\] === 0x50/, 'yanıt gerçekten PDF mi');
 });
-test('sığdırma: taşan küçülür (en az 0.7), boş kalan en çok 1.2 büyür', () => {
-  assert.match(js, /var K_EN_AZ = 0\.7, K_EN_COK = 1\.2, PAY = 48;/);
+test('sığdırma: taşan küçülür (en az 0.7), boş kalan en çok 1.5 büyür', () => {
+  assert.match(js, /var K_EN_AZ = 0\.7, K_EN_COK = 1\.5, PAY = 48;/);
   assert.match(A.CSS, /\.oz-govde\{margin-top:24px;zoom:var\(--k\)\}/);
   assert.match(js, /class="oz-s oz-t-' \+ s\.tur/, 'slayt sınıfı içerik sınıflarıyla çakışmaz (oz-harita grid oluyordu)');
 });
@@ -101,13 +101,13 @@ test('sunucu: önbellek, günlük sınır, yalnız sahibi kaydeder', () => {
   assert.match(mig, /add column if not exists slayt jsonb/); assert.match(mig, /ozet_slayt_kullanim enable row level security/);
   assert.ok(!/create policy/i.test(mig), 'istemciye izin yok');
 });
-test('panel: slaytlar düğmesi, PDF slayta gider, klasik A4 duruyor', () => {
+test('panel: slaytlar düğmesi, PDF slayta gider, A4 ders notu zengin desteden', () => {
   const html = read('dashboard.html'), d = read('js/dashboard.js');
   assert.match(html, /id="btn-study-slides"/); assert.match(html, /<script src="js\/ozet-slayt\.js\?v=\d{8}"><\/script>/);
   assert.match(html, /<script src="js\/dashboard\.js\?v=\d{8}"><\/script>/, 'eski dashboard.js tarayıcı önbelleğinden gelmesin (canlıda 4 saat max-age)');
   assert.match(d, /window\.AcadexOzetSlayt\.ac\(currentActiveStudyCard, \{ indir: true \}\);\n\s+return;/);
   assert.match(d, /await exportStudyCardToPDF\(currentActiveStudyCard\);/, 'eski yol yedek olarak duruyor');
-  assert.match(js, /exportStudyCardToPDF\(kart\)/, 'görüntüleyicide Klasik A4 PDF');
+  assert.doesNotMatch(js, /exportStudyCardToPDF|Klasik A4 PDF</, 'görüntüleyicide düz döküm yok (26.12: kartın yanlış sayılarını taşıyordu)'); assert.match(js, /data-ozv-a4/);
   assert.equal(W.__tik && W.__tik.c, true, 'yakalama evresinde dinlenir');
   let durdu = false; const olay = (id) => ({ target: { closest: () => ({ id }) }, preventDefault() { durdu = true; }, stopImmediatePropagation() { durdu = true; } });
   W.__tik.f(olay('btn-export-pdf')); assert.equal(durdu, false, 'açık özet yoksa dashboard.js kendi uyarısını verir');

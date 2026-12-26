@@ -76,6 +76,7 @@ export function desteNormalize(d: any, varsayilan: { kaynak?: string; ikidil?: b
       yildiz: yildizSay(s.yildiz), not: not_(s.not)
     }
     if (str(s.kaynak, 20)) x.kaynak = str(s.kaynak, 20)
+    if (str(s.bolum, 100)) x.bolum = str(s.bolum, 100)
     if (s.tur === 'harita') x.ogeler = dizi(s.ogeler, 10).map((o) => ({ simge: str(o?.simge, 8), baslik: str(o?.baslik, 70), tr: str(o?.tr, 90), yildiz: yildizSay(o?.yildiz) })).filter((o) => o.baslik)
     if (s.tur === 'kartlar') { x.kartlar = dizi(s.kartlar, 4).map(kart).filter((k) => k.baslik); x.ornek = str(s.ornek, 420) }
     if (s.tur === 'surec') {
@@ -1099,6 +1100,7 @@ export function desteDiz(plan: any, konuSlayt: any[], son: any, r: Rapor, ikidil
   /* konunun alıştırması hep o konunun sonunda */
   const govde: any[] = []; for (let k = 0; k < plan.konular.length; k++) { const t = sirali.filter((s) => s.konu === k); govde.push(...t.filter((s) => s.tur !== 'alistirma').flatMap(kartBol), ...t.filter((s) => s.tur === 'alistirma')) }
   const cevaplar: any[] = []; let no = 0
+  for (const s of govde) s.bolum = `${ikidil ? 'Topic' : 'Konu'} ${s.konu + 1}/${plan.konular.length} · ${plan.konular[s.konu]?.ad || ''}`
   for (const s of govde) if (s.tur === 'alistirma') for (const q of s.sorular) { q.no = ++no; cevaplar.push({ no, konu: plan.konular[s.konu]?.ad || '', cevap: q.cevap, hesap: q.kontrol === 'hesap' ? q.hesap : '' }) }
   const dikkat = [...r.celiski, ...plan.celiskiler.map((c: any) => ({ metin: c.metin, tr: c.tr, kaynak: c.sayfa ? 'p.' + c.sayfa : '' }))].filter((c, i, a) => a.findIndex((x) => x.metin === c.metin) === i).slice(0, 6)
   const cv: any[] = []; for (let i = 0; i < cevaplar.length; i += 8) cv.push({ tur: 'cevaplar', ...L('Answer Key', 'Cevap Anahtarı'), ...B('Practice answers', 'Alıştırmaların cevapları'), cevaplar: cevaplar.slice(i, i + 8) })
