@@ -38,8 +38,12 @@ G.kenar = function (g) {
   return K;
 };
 /* bir duvardaki pencereler: oran = cephenin cam payı (0–1). [{a, b, y0, y1}] duvar boyunca metre */
-G.pencere = function (L, kh, oran, kapi) {
-  var S = [], pay = .55, net = L - 2 * pay; if (net < .9) return S;
+G.pencere = function (L, kh, oran, kapi, bicim) {
+  var S = [], pay = .55, net = L - 2 * pay; if (net < .9 || oran < .02) return S;
+  /* şerit: tek kesintisiz bant; cam payı bandın yüksekliğini belirler. Kapının iki yanı boş kalır */
+  if (bicim === 'serit') { var h = Math.max(.6, Math.min(kh - .75, oran * L * kh / net)), a0 = Math.max(.3, Math.min(.9, kh - .45 - h)); return (kapi == null ? [[pay, L - pay]] : [[pay, kapi - 1.35], [kapi + 1.35, L - pay]]).filter(function (q) { return q[1] - q[0] > .6; }).map(function (q) { return { a: q[0], b: q[1], y0: a0, y1: a0 + h }; }); }
+  /* düşey: döşemeden tavana dar pencereler; cam payı sayılarını belirler */
+  if (bicim === 'dusey') { var y2 = .15, y3 = kh - .5, g = .8, ad = Math.max(1, Math.min(Math.floor(net / (g + .45)), Math.round(oran * L * kh / (g * (y3 - y2))))), ar = net / ad; for (var q = 0; q < ad; q++) { var o = pay + ar * (q + .5); if (kapi != null && Math.abs(o - kapi) < g / 2 + 1.35) continue; S.push({ a: o - g / 2, b: o + g / 2, y0: y2, y1: y3 }); } return S; }
   var y0 = oran > .45 ? .35 : .9, y1 = Math.max(y0 + .9, Math.min(kh - .45, Math.max(2.35, kh * .8))), n = Math.max(1, Math.round(net / 2.9)), m = net / n, gen = Math.min(m - .35, Math.max(.7, m * oran * kh / (y1 - y0)));
   for (var i = 0; i < n; i++) { var c = pay + m * (i + .5); if (kapi != null && Math.abs(c - kapi) < gen / 2 + 1.35) continue; S.push({ a: c - gen / 2, b: c + gen / 2, y0: y0, y1: y1 }); }
   return S;
@@ -86,6 +90,45 @@ G.asan = function (b, kh, dg, hmax) {
     if (h > hmax + e) { var ya = Math.max(b.y, dg[1]), yb = Math.min(y1, dg[3]); if (yb > ya + e) S.push({ x: xa, y: ya, w: xb - xa, d: yb - ya, z0: hmax, z1: h }); }
   }
   return S;
+};
+/* ---------------- çevre: komşu yapılar ----------------
+   Projenin kimliğinden üretilir (her açılışta aynı): yol ve manzara tarafı boş kalır. [{x, y, w, d, h, yon}] */
+G.komsu = function (p) {
+  var a = p.arsa, h = 7, S = [], hm = (p.imar && p.imar.hmax) || 9; String(p.id || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 2147483647; }); h = h || 1;
+  var r = function () { h = h * 48271 % 2147483647; return h / 2147483647; };
+  ['K', 'D', 'G', 'B'].forEach(function (y) {
+    if (y === a.yol || y === a.yol2 || y === a.manzara) return; var yat = y === 'K' || y === 'G', L = yat ? a.G : a.D, t = r() * 3;
+    while (t < L - 5) { var w = Math.min(L - t, 7 + r() * 6), d = 6.5 + r() * 2.5, kat = Math.max(1, Math.min(Math.round(hm / 3), 1 + Math.floor(r() * Math.max(1, hm / 3)))), o = 6.5 + r() * .8, b = { w: yat ? w : d, d: yat ? d : w, h: kat * 3, yon: y }; b.x = yat ? t : y === 'D' ? a.G + o : -o - d; b.y = yat ? (y === 'G' ? a.D + o : -o - d) : t; S.push(b); t += w + 3 + r() * 3; }
+  });
+  return S;
+};
+/* ---------------- güneş haritası ----------------
+   Ayın 21'inde açık havada her yüzeyin doğrudan güneş aldığı saat. Bloklar ve komşular gölge verir; yansıma ve bulut hesaba katılmaz.
+   q: nokta [x, yukarı, y], n: yüzeyin dış yönü (aynı sırada) */
+G.gunesSaat = function (q, n, K, yonler, adim) {
+  var s = 0; for (var i = 0; i < yonler.length; i++) { var u = yonler[i]; if (u[0] * n[0] + u[1] * n[1] + u[2] * n[2] <= .02) continue; var ac = true;
+    for (var j = 0; j < K.length && ac; j++) { var k = K[j], t0 = 0, t1 = 1e9, A = [k.x, 0, k.y], B = [k.x + k.w, k.h, k.y + k.d]; for (var e = 0; e < 3; e++) { var o = q[e] + n[e] * .03; if (Math.abs(u[e]) < 1e-9) { if (o < A[e] || o > B[e]) { t0 = 1; t1 = 0; } } else { var a = (A[e] - o) / u[e], b = (B[e] - o) / u[e]; if (a > b) { var c = a; a = b; b = c; } if (a > t0) t0 = a; if (b < t1) t1 = b; } } if (t1 > t0 + 1e-4) ac = false; }
+    if (ac) s += adim; }
+  return s;
+};
+G.gunesHarita = function (p, B, kh, ay, o) {
+  o = o || {}; var en = G.ENLEM[p.sehir] || 39, g = G.gunes(en, ay, 12), ad = o.adim || .5, Y = [], K = B.map(function (b) { return { x: b.x, y: b.y, w: b.w, d: b.d, h: b.kat * kh }; }).concat(o.komsusuz ? [] : G.komsu(p)), S = [], bo = o.boy || 1.25, N = B.reduce(function (m, b) { return Math.max(m, b.kat); }, 0), a = p.arsa;
+  for (var t = Math.ceil(g.dogus / ad) * ad + ad / 2; t < g.batis; t += ad) { var u = G.gunes(en, ay, t); if (u.yukseklik > 1) Y.push(u.yon); }
+  var ekle = function (tur, yon, m, n, w, h, dik) { S.push({ tur: tur, yon: yon, m: m, n: n, w: w, h: h, dik: dik, saat: G.gunesSaat(m, n, K, Y, ad) }); };
+  var zg = G.izgara(B, 0), nx = Math.max(1, Math.round(a.G / bo)), ny = Math.max(1, Math.round(a.D / bo)), i, j, f;
+  for (i = 0; i < nx; i++) for (j = 0; j < ny; j++) { var x = (i + .5) * a.G / nx, y = (j + .5) * a.D / ny; if (!G.dolu(zg, x, y)) ekle('zemin', '', [x, 0, y], [0, 1, 0], a.G / nx, a.D / ny); }
+  for (f = 0; f < N; f++) {
+    var gz = G.izgara(B, f);
+    G.kenar(gz).forEach(function (k) { var c = Math.max(1, Math.round(k.L / bo)), r = Math.max(1, Math.round(kh / 1.6)); for (var i = 0; i < c; i++) for (var j = 0; j < r; j++) { var s = (i + .5) / c; ekle('duvar', k.nx > 0 ? 'D' : k.nx < 0 ? 'B' : k.ny > 0 ? 'G' : 'K', [k.x0 + (k.x1 - k.x0) * s, (f + (j + .5) / r) * kh, k.y0 + (k.y1 - k.y0) * s], [k.nx, 0, k.ny], k.L / c, kh / r, [(k.x1 - k.x0) / k.L, (k.y1 - k.y0) / k.L]); } });
+    G.dortgen(gz, f + 1 < N ? G.izgara(B, f + 1) : null).forEach(function (q) { var c = Math.max(1, Math.round(q.w / bo)), r = Math.max(1, Math.round(q.d / bo)); for (var i = 0; i < c; i++) for (var j = 0; j < r; j++) ekle('cati', '', [q.x + (i + .5) * q.w / c, (f + 1) * kh, q.y + (j + .5) * q.d / r], [0, 1, 0], q.w / c, q.d / r); });
+  }
+  var ort = function (F) { var t = 0, m = 0; S.forEach(function (q) { if (F(q)) { var A = q.w * q.h; t += A * q.saat; m += A; } }); return m ? t / m : 0; };
+  return { yuzey: S, gun: Y.length * ad, bahce: ort(function (q) { return q.tur === 'zemin'; }), cati: ort(function (q) { return q.tur === 'cati'; }), yon: { G: ort(function (q) { return q.yon === 'G'; }), K: ort(function (q) { return q.yon === 'K'; }), D: ort(function (q) { return q.yon === 'D'; }), B: ort(function (q) { return q.yon === 'B'; }) } };
+};
+/* bir kütle seçeneğinin sayıları (alternatif karşılaştırma) */
+G.ozet = function (B, kh) {
+  var N = B.reduce(function (m, b) { return Math.max(m, b.kat); }, 0), t = 0, ins = 0, dv = { G: 0, K: 0, D: 0, B: 0 }, f; for (f = 0; f < N; f++) { var g = G.izgara(B, f), m2 = G.dortgen(g).reduce(function (s, q) { return s + q.w * q.d; }, 0); if (!f) t = m2; ins += m2; G.kenar(g).forEach(function (k) { dv[k.nx > 0 ? 'D' : k.nx < 0 ? 'B' : k.ny > 0 ? 'G' : 'K'] += k.L * kh; }); }
+  var D = dv.G + dv.K + dv.D + dv.B; return { taban: t, insaat: ins, kat: N, duvar: dv, kabuk: D + t, hacim: ins * kh, kompakt: ins ? (D + t) / (ins * kh) : 0 };
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = G;
 })(typeof window !== 'undefined' ? window : {});
