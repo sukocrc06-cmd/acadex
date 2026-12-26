@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açımlayıcı Faktör Analizi (AFA): KMO, Faktör Sayısı ve Madde Çıkarma</title>
+<meta name="description" content="AFA adım adım: KMO ve Bartlett testi, faktör sayısına karar, döndürme seçimi, faktör yükü sınırı, binişik madde ve APA raporu.">
+<link rel="canonical" href="https://www.acadex.com.tr/analiz/rehber/acimlayici-faktor-analizi/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../../analiz.webmanifest">
+<meta name="theme-color" content="#0b1226">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acadex">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Açımlayıcı Faktör Analizi (AFA): KMO, Faktör Sayısı ve Madde Çıkarma">
+<meta property="og:description" content="AFA adım adım: KMO ve Bartlett testi, faktör sayısına karar, döndürme seçimi, faktör yükü sınırı, binişik madde ve APA raporu.">
+<meta property="og:url" content="https://www.acadex.com.tr/analiz/rehber/acimlayici-faktor-analizi/">
+<meta property="og:image" content="https://www.acadex.com.tr/assets/analiz/og-rehber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.acadex.com.tr/analiz/rehber/acimlayici-faktor-analizi/#sayfa","url":"https://www.acadex.com.tr/analiz/rehber/acimlayici-faktor-analizi/","inLanguage":"tr-TR","image":"https://www.acadex.com.tr/assets/analiz/og-rehber.png","publisher":{"@id":"https://www.acadex.com.tr/#org"},"@type":"Article","headline":"Açımlayıcı Faktör Analizi (AFA): KMO, Faktör Sayısı ve Madde Çıkarma","description":"AFA adım adım: KMO ve Bartlett testi, faktör sayısına karar, döndürme seçimi, faktör yükü sınırı, binişik madde ve APA raporu.","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://www.acadex.com.tr/#org"},"mainEntityOfPage":"https://www.acadex.com.tr/analiz/rehber/acimlayici-faktor-analizi/"},{"@type":"Organization","@id":"https://www.acadex.com.tr/#org","name":"Acadex","url":"https://www.acadex.com.tr/","logo":"https://www.acadex.com.tr/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acadex Analiz","item":"https://www.acadex.com.tr/analiz/"},{"@type":"ListItem","position":2,"name":"Rehber","item":"https://www.acadex.com.tr/analiz/rehber/"},{"@type":"ListItem","position":3,"name":"Açımlayıcı faktör analizi (AFA)","item":"https://www.acadex.com.tr/analiz/rehber/acimlayici-faktor-analizi/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../rehber/rehber.css?v=20261226">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="sar"><a class="logo" href="../../"><img src="../../logo.svg" width="28" height="28" alt="">Acadex <small>Analiz</small></a><nav aria-label="Ana menü"><a href="../../rehber/">Rehber</a><a href="../../dogruluk/">Doğruluk</a><a class="dg1" href="../../stat/?ac=efa">Acadex Stat'ı aç</a></nav></div></header>
+<main id="icerik" class="sar">
+<nav class="iz2" aria-label="Sayfa yolu"><a href="/analiz/">Acadex Analiz</a> <i>/</i> <a href="/analiz/rehber/">Rehber</a> <i>/</i> <span aria-current="page">Açımlayıcı faktör analizi (AFA)</span></nav>
+<article>
+<h1>Açımlayıcı faktör analizi (AFA)</h1>
+<p class="kun">Acadex Analiz ekibi · Güncelleme: <time datetime="2026-12-26">26 Aralık 2026</time></p>
+<div class="kisa"><b>Kısa cevap</b><p>Açımlayıcı faktör analizi (AFA), çok sayıda maddenin altında yatan az sayıdaki boyutu ortaya çıkarır ve yeni bir ölçek geliştirirken kullanılır. Önce verinin uygunluğuna bakılır: KMO .60'ın üstünde, Bartlett testi anlamlı olmalıdır (Kaiser, 1974). Faktör sayısı yalnız &quot;özdeğer &gt; 1&quot; kuralıyla değil, paralel analizle belirlenmelidir (Horn, 1965).</p></div>
+<div class="iki"><div class="govde">
+<section id="ne-zaman"><h2>Ne zaman kullanılır?</h2><ul><li>Yeni bir ölçek geliştiriyorsunuz.</li><li>Ölçeğin yapısını kuramsal olarak önceden bilmiyorsunuz.</li><li>Yapı biliniyorsa doğrulayıcı faktör analizi (DFA) yapılır.</li></ul></section>
+<section id="varsayimlar"><h2>Varsayımlar</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Varsayım</th><th scope="col">Nasıl bakılır?</th><th scope="col">Sağlanmazsa</th></tr></thead><tbody><tr><th scope="row">Yeterli örneklem</th><td>Yaygın öneri: madde başına 5-10 kişi, en az 200</td><td>Yükler yüksek ve boyut başına madde çoksa daha azı yetebilir</td></tr><tr><th scope="row">Maddeler arası ilişki</th><td>KMO ≥ .60 ve Bartlett p &lt; .05</td><td>Hiçbir maddeyle ilişkisi olmayan maddeleri çıkarın</td></tr><tr><th scope="row">Çoklu bağlantı olmaması</th><td>.90 üstü korelasyon</td><td>Neredeyse aynı olan maddelerden birini çıkarın</td></tr></tbody></table></div></section>
+<section id="adimlar"><h2>Adım adım</h2><ol><li>KMO ve Bartlett testine bakın.</li><li>Faktör sayısını paralel analiz ve yamaç grafiğiyle belirleyin.</li><li>Çıkarma yöntemini seçin: gizil yapı aranıyorsa temel eksenler ya da en çok olabilirlik.</li><li>Döndürme seçin: boyutlar ilişkili olabilirse eğik (oblimin, promax), ilişkisizse dik (varimaks).</li><li>Yükü .30-.40'ın altında kalan ve birden çok faktöre yakın yük veren maddeleri tek tek çıkarıp analizi yineleyin.</li><li>Faktörleri içerdiği maddelere göre adlandırın; her biri için güvenirlik hesaplayın.</li></ol></section>
+<section id="yorum"><h2>Sonuç nasıl okunur?</h2><ul><li>KMO: .60 zayıf ama kabul edilebilir, .70 orta, .80 iyi, .90 çok iyi (Kaiser, 1974).</li><li>Faktör yükü .32 altı genellikle dikkate alınmaz (Costello ve Osborne, 2005).</li><li>Bir madde iki faktöre de .32 ve üstü yükleniyorsa binişiktir; kuramsal gerekçe yoksa çıkarılır (Costello ve Osborne, 2005).</li></ul></section>
+<section id="apa"><h2>APA 7'ye göre nasıl yazılır?</h2><blockquote class="apa">Örneklemin faktör analizine uygun olduğu görülmüştür (KMO = .87; Bartlett χ²(66) = 1284.35, p &lt; .001). Paralel analiz iki faktörlü yapıyı desteklemiştir. Oblimin döndürmesi sonrasında 12 maddenin yükleri .48 ile .81 arasında değişmiş, iki faktör toplam varyansın %52.4'ünü açıklamıştır.</blockquote><p class="tn">Örnekteki sayılar kurgusaldır.</p></section>
+<section id="hatalar"><h2>Sık yapılan hatalar</h2><ul><li>Temel bileşenler analizini &quot;faktör analizi&quot; diye raporlamak. Temel bileşenler veriyi özetler, gizil yapı kestirmez.</li><li>Yalnız &quot;özdeğer &gt; 1&quot; kuralına uymak; çoğunlukla gereğinden çok faktör verir.</li><li>Birden çok maddeyi aynı anda çıkarmak. Her çıkarmada yükler değişir.</li><li>AFA ve DFA'yı aynı örneklemde yapıp yapının doğrulandığını yazmak.</li></ul></section>
+<section id="sorular"><h2>Sık sorulan sorular</h2><h3>Kaç faktör seçmeliyim?</h3><p>Paralel analiz, yamaç grafiği ve kuram birlikte değerlendirilir. Çelişirlerse iki çözümü de inceleyip yorumlanabilir olanı seçin ve bunu yazın.</p><h3>Hazır ölçekte AFA mı DFA mı?</h3><p>Yapısı daha önce belirlenmiş bir ölçekte DFA ile başlanır. Uyum kötüyse ya da ölçek yeni bir kültüre uyarlanıyorsa AFA gerekebilir.</p></section>
+<section id="kaynakca"><h2>Kaynakça</h2><ul class="kay"><li>Costello, A. B. ve Osborne, J. W. (2005). Best practices in exploratory factor analysis: Four recommendations for getting the most from your analysis. Practical Assessment, Research, and Evaluation, 10, 7. <a href="https://doi.org/10.7275/jyj1-4868" rel="noopener">https://doi.org/10.7275/jyj1-4868</a></li><li>Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. Psychometrika, 30(2), 179–185. <a href="https://doi.org/10.1007/BF02289447" rel="noopener">https://doi.org/10.1007/BF02289447</a></li><li>Kaiser, H. F. (1974). An index of factorial simplicity. Psychometrika, 39(1), 31–36. <a href="https://doi.org/10.1007/BF02291575" rel="noopener">https://doi.org/10.1007/BF02291575</a></li></ul></section>
+<section class="cagri"><h2>Kendi verinizle deneyin</h2><p>Acadex Stat bu analizi açık getirir; veriniz yoksa örnek veriyle başlar. Tablo ve bulgular paragrafı APA 7 biçiminde gelir. Hesap tarayıcınızda yapılır, kurulum gerekmez.</p><p><a class="dg1" href="../../stat/?ac=efa">Acadex Stat'ı aç</a></p></section>
+<nav class="ilg" aria-label="İlgili rehberler"><h2>İlgili rehberler</h2><ul><li><a href="../dogrulayici-faktor-analizi/">Doğrulayıcı faktör analizi (DFA)</a></li><li><a href="../cronbach-alfa/">Cronbach alfa</a></li></ul></nav>
+</div><aside class="ick" aria-label="Bu sayfada"><b>Bu sayfada</b><a href="#ne-zaman">Ne zaman kullanılır?</a><a href="#varsayimlar">Varsayımlar</a><a href="#adimlar">Adım adım</a><a href="#yorum">Sonuç nasıl okunur?</a><a href="#apa">APA 7'ye göre nasıl yazılır?</a><a href="#hatalar">Sık yapılan hatalar</a><a href="#sorular">Sık sorulan sorular</a><a href="#kaynakca">Kaynakça</a></aside></div>
+</article>
+</main>
+<footer class="alt"><div class="sar"><p><b>Acadex Analiz</b> · <a href="../../stat/">Stat</a> · <a href="../../sem/">SEM</a> · <a href="../../pls/">PLS</a> · <a href="../../power/">Power</a> · <a href="../../rehber/">Rehber</a> · <a href="../../dogruluk/">Doğruluk</a></p><p>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güç Analizi Nedir? A Priori, Post Hoc ve Duyarlılık Farkı</title>
+<meta name="description" content="İstatistiksel güç nedir, neden .80 istenir, a priori ile post hoc farkı ne? G*Power'daki beş analiz türü sade Türkçeyle ve tez için örnek metin.">
+<link rel="canonical" href="https://www.acadex.com.tr/analiz/rehber/guc-analizi/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../../analiz.webmanifest">
+<meta name="theme-color" content="#0b1226">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acadex">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Güç Analizi Nedir? A Priori, Post Hoc ve Duyarlılık Farkı">
+<meta property="og:description" content="İstatistiksel güç nedir, neden .80 istenir, a priori ile post hoc farkı ne? G*Power'daki beş analiz türü sade Türkçeyle ve tez için örnek metin.">
+<meta property="og:url" content="https://www.acadex.com.tr/analiz/rehber/guc-analizi/">
+<meta property="og:image" content="https://www.acadex.com.tr/assets/analiz/og-rehber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.acadex.com.tr/analiz/rehber/guc-analizi/#sayfa","url":"https://www.acadex.com.tr/analiz/rehber/guc-analizi/","inLanguage":"tr-TR","image":"https://www.acadex.com.tr/assets/analiz/og-rehber.png","publisher":{"@id":"https://www.acadex.com.tr/#org"},"@type":"Article","headline":"Güç Analizi Nedir? A Priori, Post Hoc ve Duyarlılık Farkı","description":"İstatistiksel güç nedir, neden .80 istenir, a priori ile post hoc farkı ne? G*Power'daki beş analiz türü sade Türkçeyle ve tez için örnek metin.","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://www.acadex.com.tr/#org"},"mainEntityOfPage":"https://www.acadex.com.tr/analiz/rehber/guc-analizi/"},{"@type":"Organization","@id":"https://www.acadex.com.tr/#org","name":"Acadex","url":"https://www.acadex.com.tr/","logo":"https://www.acadex.com.tr/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acadex Analiz","item":"https://www.acadex.com.tr/analiz/"},{"@type":"ListItem","position":2,"name":"Rehber","item":"https://www.acadex.com.tr/analiz/rehber/"},{"@type":"ListItem","position":3,"name":"Güç analizi","item":"https://www.acadex.com.tr/analiz/rehber/guc-analizi/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../rehber/rehber.css?v=20261226">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="sar"><a class="logo" href="../../"><img src="../../logo.svg" width="28" height="28" alt="">Acadex <small>Analiz</small></a><nav aria-label="Ana menü"><a href="../../rehber/">Rehber</a><a href="../../dogruluk/">Doğruluk</a><a class="dg1" href="../../power/">Acadex Power'ı aç</a></nav></div></header>
+<main id="icerik" class="sar">
+<nav class="iz2" aria-label="Sayfa yolu"><a href="/analiz/">Acadex Analiz</a> <i>/</i> <a href="/analiz/rehber/">Rehber</a> <i>/</i> <span aria-current="page">Güç analizi</span></nav>
+<article>
+<h1>Güç analizi</h1>
+<p class="kun">Acadex Analiz ekibi · Güncelleme: <time datetime="2026-12-26">26 Aralık 2026</time></p>
+<div class="kisa"><b>Kısa cevap</b><p>İstatistiksel güç, gerçekten var olan bir etkiyi araştırmanın yakalama olasılığıdır (1 − β). .80 yaygın en düşük hedeftir (Cohen, 1988): etki gerçekten varsa benzer 100 çalışmanın yaklaşık 80'i onu anlamlı bulur. Güç analizi veri toplamadan önce yapıldığında (a priori) kaç kişi gerektiğini söyler.</p></div>
+<div class="iki"><div class="govde">
+<section id="ne-zaman"><h2>Ne zaman gerekir?</h2><ul><li>Örneklemi gerekçelendirmek için: a priori.</li><li>Örneklem zaten belliyse saptanabilecek en küçük etkiyi bulmak için: duyarlılık.</li><li>Başkasının çalışmasının gücünü, kuramsal bir etkiyle değerlendirmek için: post hoc.</li></ul></section>
+<section id="olcutler"><h2>Beş analiz türü</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Analiz türü</th><th scope="col">Ne verirsiniz?</th><th scope="col">Ne bulursunuz?</th><th scope="col">Ne zaman?</th></tr></thead><tbody><tr><th scope="row">A priori</th><td>etki, α, güç</td><td>örneklem</td><td>Veri toplamadan önce</td></tr><tr><th scope="row">Duyarlılık</th><td>örneklem, α, güç</td><td>saptanabilir en küçük etki</td><td>Örneklem sabitse</td></tr><tr><th scope="row">Post hoc</th><td>örneklem, etki, α</td><td>güç</td><td>Etki dışarıdan geliyorsa</td></tr><tr><th scope="row">Ölçüt</th><td>örneklem, etki, güç</td><td>α</td><td>Seyrek</td></tr><tr><th scope="row">Uzlaşma</th><td>örneklem, etki, β/α oranı</td><td>α ve güç</td><td>Seyrek</td></tr></tbody></table></div><p class="tn"><i>Not.</i> Türlerin adları G*Power belgelerindeki sınıflamaya dayanır (Faul ve ark., 2007).</p></section>
+<section id="adimlar"><h2>Adım adım</h2><ol><li>Testi seçin.</li><li>Analiz türünü seçin; tez önerisinde &quot;a priori&quot;.</li><li>Etki büyüklüğü, α ve gücü girin.</li><li>Sonuçtaki toplam örneklemi ve kullandığınız bütün girdileri rapora yazın.</li></ol></section>
+<section id="yorum"><h2>Sonuç nasıl okunur?</h2><ul><li>Güç dört şeyle artar: daha çok kişi, daha büyük etki, daha yüksek α, daha az ölçüm hatası.</li><li>Güç .50 ise çalışma var olan etkiyi yazı tura şansıyla yakalar.</li></ul></section>
+<section id="apa"><h2>APA 7'ye göre nasıl yazılır?</h2><blockquote class="apa">Örneklem kurumdaki bütün çalışanlardan oluştuğu için (n₁ = n₂ = 60) duyarlılık analizi yapılmıştır. Bu örneklem, α = .05 ve .80 güçle en az d = 0.52 büyüklüğündeki bir farkı saptayabilmektedir.</blockquote></section>
+<section id="hatalar"><h2>Sık yapılan hatalar</h2><ul><li>Sonuç anlamsız çıkınca kendi verisinden &quot;gözlenen güç&quot; hesaplamak. Gözlenen güç p değerinden doğrudan türetilir, yeni bilgi vermez (Hoenig ve Heisey, 2001).</li><li>Yalnız &quot;G*Power ile hesaplandı&quot; yazmak. Test, etki büyüklüğü, α, güç ve yön belirtilmelidir.</li><li>G*Power'ın .95 olan başlangıç güç değerini fark etmeden bırakmak.</li></ul></section>
+<section id="sorular"><h2>Sık sorulan sorular</h2><h3>Güç neden .80?</h3><p>Cohen (1988), I. tip hatayı II. tip hatadan dört kat önemli sayarak .05'e karşı .20 oranını önermiştir. Bu bir uzlaşıdır; yanlış negatifin pahalı olduğu çalışmalarda .90 ya da .95 seçilir.</p><h3>Anlamsız sonuç &quot;etki yok&quot; demek mi?</h3><p>Hayır. Güç düşükse var olan etki kaçmış olabilir. Etkinin güven aralığını verin; &quot;fark yok&quot; demek istiyorsanız eşdeğerlik testi (TOST) yapın.</p></section>
+<section id="kaynakca"><h2>Kaynakça</h2><ul class="kay"><li>Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2. baskı). Lawrence Erlbaum Associates.</li><li>Faul, F., Erdfelder, E., Lang, A.-G. ve Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behavior Research Methods, 39(2), 175–191. <a href="https://doi.org/10.3758/BF03193146" rel="noopener">https://doi.org/10.3758/BF03193146</a></li><li>Hoenig, J. M. ve Heisey, D. M. (2001). The abuse of power: The pervasive fallacy of power calculations for data analysis. The American Statistician, 55(1), 19–24. <a href="https://doi.org/10.1198/000313001300339897" rel="noopener">https://doi.org/10.1198/000313001300339897</a></li></ul></section>
+<section class="cagri"><h2>Kendi verinizle deneyin</h2><p>Acadex Power 55 testte örneklem ve güç hesaplar; her alanın yanında ne yazacağınızı anlatan bilgi düğmesi vardır. Hesap tarayıcınızda yapılır, kurulum gerekmez.</p><p><a class="dg1" href="../../power/">Acadex Power'ı aç</a></p></section>
+<nav class="ilg" aria-label="İlgili rehberler"><h2>İlgili rehberler</h2><ul><li><a href="../orneklem-buyuklugu-hesaplama/">Örneklem büyüklüğü hesaplama</a></li><li><a href="../etki-buyuklugu/">Etki büyüklüğü</a></li></ul></nav>
+</div><aside class="ick" aria-label="Bu sayfada"><b>Bu sayfada</b><a href="#ne-zaman">Ne zaman gerekir?</a><a href="#olcutler">Beş analiz türü</a><a href="#adimlar">Adım adım</a><a href="#yorum">Sonuç nasıl okunur?</a><a href="#apa">APA 7'ye göre nasıl yazılır?</a><a href="#hatalar">Sık yapılan hatalar</a><a href="#sorular">Sık sorulan sorular</a><a href="#kaynakca">Kaynakça</a></aside></div>
+</article>
+</main>
+<footer class="alt"><div class="sar"><p><b>Acadex Analiz</b> · <a href="../../stat/">Stat</a> · <a href="../../sem/">SEM</a> · <a href="../../pls/">PLS</a> · <a href="../../power/">Power</a> · <a href="../../rehber/">Rehber</a> · <a href="../../dogruluk/">Doğruluk</a></p><p>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir.</p></div></footer>
+</body>
+</html>

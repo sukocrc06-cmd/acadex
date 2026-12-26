@@ -144,7 +144,18 @@ a.brand{color:inherit;text-decoration:none}
 .kart-b{padding:14px 16px}
 .form{display:flex;flex-direction:column;gap:10px}
 .fl{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--mute)}
-.fl em{font-style:normal;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line2);font-size:.62rem;cursor:help}
+.fl-u{display:flex;align-items:center;gap:2px;min-height:20px}
+/* 26.12.2026 ⓘ alan ve çıktı düğmeleri: görünen daire küçük, dokunma alanı geniş */
+.ana .bilgi-d{position:relative;color:var(--mod)}
+.ana .bilgi-d::after{content:'';position:absolute;inset:-9px}
+.tur-bas{display:flex;align-items:center;font-size:.78rem;font-weight:700;color:var(--mute);margin-bottom:-8px}
+.uy:empty{display:none}
+.uy{display:flex;align-items:flex-start;gap:8px;font-size:.76rem;font-weight:500;line-height:1.4;padding:7px 9px;border-radius:9px;background:var(--warnbg);color:var(--ink);border-left:3px solid var(--warn)}
+.uy.uy-hata{background:var(--badbg);border-left-color:var(--bad);color:var(--ink)}.uy span{flex:1}
+.uy button,.hata-y button{flex:none;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px;border:1px solid currentColor;color:var(--mod);background:var(--panel)}
+.inp.uy-h{border-color:var(--bad)}
+.hata-y{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border-radius:11px;background:var(--badbg);font-size:.84rem}.hata-y button{padding:6px 14px}
+.bel-n:empty{display:none}.bel-n{padding:8px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);margin:8px 0}
 .inp{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);outline:none;font-weight:500;color:var(--ink);font-size:.9rem;width:100%}
 .inp:focus{border-color:var(--mod)}
 .cohen{display:flex;gap:4px;margin-top:2px}

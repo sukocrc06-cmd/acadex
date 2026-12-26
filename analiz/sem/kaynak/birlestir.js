@@ -10,7 +10,7 @@
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname;
-const SIRA = ['../../stat/kaynak/io.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-process.js', 'sem-rapor.js', 'sem-program.js', 'sem-tuval.js', 'sem-app.js'];
+const SIRA = ['../../stat/kaynak/io.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/kurulum.js', '../../ortak/bilgi.js', 'ornek-veri.js', 'sem-motor.js', 'sem-model.js', 'sem-cikti.js', 'sem-olcut.js', 'sem-dil.js', 'sem-process.js', 'sem-rapor.js', 'sem-program.js', 'sem-tuval.js', 'sem-app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const temiz = (t) => t.replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '');
@@ -21,7 +21,7 @@ const uret = () => {
   const prc = 'const PRC_KAYNAK = ' + JSON.stringify(temiz(oku('sem-process.js'))).replace(/<\//g, '<\\/') + ';';
   const js = motor + '\n' + model + '\n' + prc + '\n' + temiz(SIRA.map(oku).join('\n'));
   if (/<\/script/i.test(js)) throw new Error('betik içinde </script> var');
-  const sayfa = oku('sayfa.html');
+  const sayfa = require('../../../tools/analiz-tanit.js').uygula('sem', oku('sayfa.html')); /* 26.12.2026: arama başlığı, paylaşım kartı, #tanit metni */
   if (!sayfa.includes('/*CSS*/') || !sayfa.includes('/*JS*/')) throw new Error('şablon işareti eksik');
   return sayfa.replace('/*CSS*/', () => oku('style.css')).replace('/*JS*/', () => js);
 };

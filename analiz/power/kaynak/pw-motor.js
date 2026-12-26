@@ -182,10 +182,12 @@ const PW = (() => {
   function tamamla(T, p) { const q = Object.assign({}, p); for (const g of T.girdi) if (q[g.k] === undefined) q[g.k] = g.var; if (T.orn === 'iki' && q.N !== undefined && (q.n1 === undefined || q.n2 === undefined)) Object.assign(q, ikiN(q.N, q.oran)); if (T.orn === 'iki' && q.n1 !== undefined && q.n2 !== undefined) q.N = q.n1 + q.n2; return q; }
   function gucAl(T, p) { const r = T.hesap(p); return r && isFinite(r.guc) ? r : null; }
   const nAlt = (T, p) => (T.nAlt ? T.nAlt(p) : T.orn === 'iki' ? Math.max(2 * (T.nMin || 2), 4) : T.nMin || 2);
+  /* β/α oranı: qBA (26.12.2026). Eski çağrılar 'q' yollar; korelasyon farkı, MANOVA özel ve R² artışında 'q' testin KENDİ girdisidir, orada qBA şart */
+  const oranBA = (p) => (p.qBA !== undefined ? p.qBA : p.q);
   function denetle(T, p, tur) { for (const g of T.girdi) { const v = p[g.k]; if (g.secenek) continue; if (!(typeof v === 'number' && isFinite(v))) return { tr: `"${g.tr}" bir sayı olmalı.`, en: `"${g.en}" must be a number.` }; if ((g.min !== undefined && v < g.min) || (g.max !== undefined && v > g.max)) return { tr: `"${g.tr}" ${g.min} ile ${g.max} arasında olmalı.`, en: `"${g.en}" must be between ${g.min} and ${g.max}.` }; if (g.tam && !Number.isInteger(v)) return { tr: `"${g.tr}" tam sayı olmalı.`, en: `"${g.en}" must be an integer.` }; }
     if (tur !== 'olcut' && tur !== 'uzlasma' && !(p.alfa > 0 && p.alfa < 1)) return { tr: 'α 0 ile 1 arasında olmalı.', en: 'α must be between 0 and 1.' };
     if ((tur === 'apriori' || tur === 'duyarlilik' || tur === 'olcut') && !(p.hedef > 0 && p.hedef < 1)) return { tr: 'Hedef güç 0 ile 1 arasında olmalı.', en: 'Power must be between 0 and 1.' };
-    if (tur === 'uzlasma' && !(p.q > 0)) return { tr: 'β/α oranı pozitif olmalı.', en: 'β/α ratio must be positive.' };
+    if (tur === 'uzlasma' && !(oranBA(p) > 0)) return { tr: 'β/α oranı pozitif olmalı.', en: 'β/α ratio must be positive.' };
     if (tur !== 'duyarlilik' && T.kisit) { const k = T.kisit(p); if (k) return k; }
     if (tur !== 'duyarlilik' && T.etki && p[T.etki] === 0 && !T.genel) return { tr: 'Etki büyüklüğü 0 olamaz.', en: 'Effect size cannot be 0.' };
     if (T.orn && tur !== 'apriori') { if (T.orn === 'iki') { if (!(Number.isInteger(p.n1) && Number.isInteger(p.n2) && p.n1 >= (T.nMin || 2) && p.n2 >= (T.nMin || 2))) return { tr: `Grup büyüklükleri en az ${T.nMin || 2} olan tam sayılar olmalı.`, en: `Group sizes must be integers ≥ ${T.nMin || 2}.` }; }
@@ -231,7 +233,7 @@ const PW = (() => {
         const e = bolme(f, lo, hi); p = Object.assign({}, p, { [T.etki]: e }); }
       r = gucAl(T, p); }
     else if (tur === 'olcut') { const f = (a) => { const g = T.hesap(Object.assign({}, p, { alfa: a })); return (g ? g.guc : 0) - p.hedef; }; if (f(1 - 1e-9) < 0) return { hata: { tr: 'α 1\'e yaklaşsa bile hedef güce ulaşılamıyor.', en: 'Target power cannot be reached for any α.' } }; if (f(1e-12) > 0) { p.alfa = 1e-12; } else p.alfa = bolme(f, 1e-12, 1 - 1e-9); r = gucAl(T, p); }
-    else if (tur === 'uzlasma') { const f = (a) => { const g = T.hesap(Object.assign({}, p, { alfa: a })); return (1 - (g ? g.guc : 0)) / a - p.q; }; p.alfa = bolme(f, 1e-14, 1 - 1e-12); r = gucAl(T, p); }
+    else if (tur === 'uzlasma') { const f = (a) => { const g = T.hesap(Object.assign({}, p, { alfa: a })); return (1 - (g ? g.guc : 0)) / a - oranBA(p); }; p.alfa = bolme(f, 1e-14, 1 - 1e-12); r = gucAl(T, p); }
     if (!r) return { hata: { tr: 'Bu girdilerle güç hesaplanamadı.', en: 'Power could not be computed with these inputs.' } };
     return Object.assign({ test: T.id, tur, girdi: p, alfa: p.alfa, beta: 1 - r.guc, N: p.N, n1: p.n1, n2: p.n2, etki: T.etki ? p[T.etki] : null, surum: SURUM }, r); }
   /* güç eğrisi: x ekseni N (ya da etki), her noktada güç */

@@ -27,7 +27,7 @@ const B = require(path.join(kok, K, 'birlestir.js'));
 const R = JSON.parse(read('tests/fixtures/power-ref.json'));
 /* motor + metin + grafik vm'de (DOM yok) */
 const c = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, Date, String, Error, RegExp, Infinity, NaN, TextEncoder, Buffer }; vm.createContext(c);
-for (const f of ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: f });
+for (const f of ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-bilgi.js']) vm.runInContext(read(K + f).replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), c, { filename: f });
 const J = (o) => JSON.parse(JSON.stringify(o));
 const analiz = (id, tur, p) => { c.__a = [id, tur, p]; return J(vm.runInContext('PW.analiz(...__a)', c)); };
 const goreli = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-300);
@@ -37,14 +37,14 @@ t('A1 analiz/power/index.html kaynaktan üretilmiş hâliyle birebir (değiştiy
   assert.ok(read('analiz/power/index.html') === B.uret().replace(/\r\n/g, '\n'), 'analiz/power/index.html kaynaktan farklı');
 });
 t('A2 sıra: ortak dosyalar (tr-araclar, marka, bilgi ⓘ, SEM rapor yazıcısı) önce, sonra dağılımlar, motor, kesin testler (PW.TESTLER\'e ekler), metin, grafik, uygulama en son; klasördeki her .js listede', () => {
-  assert.deepEqual(B.SIRA, ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-app.js']);
+  assert.deepEqual(B.SIRA, ['../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/kurulum.js', '../../ortak/bilgi.js', '../../sem/kaynak/sem-rapor.js', 'pw-dagilim.js', 'pw-motor.js', 'pw-kesin.js', 'pw-sem.js', 'pw-ek.js', 'pw-metin.js', 'pw-grafik.js', 'pw-bilgi.js', 'pw-app.js']);
   const js = fs.readdirSync(path.join(kok, K)).filter((f) => f.endsWith('.js') && f !== 'birlestir.js'); for (const f of js) assert.ok(B.SIRA.includes(f), f + ' SIRA dışında');
 });
 t('A3 yayın: /analiz/power → /analiz/power/, birleştirici yayına girmez; dış adres yalnız Google Fonts ve doi.org; ürün adı "Acadex Power"', () => {
   const v = JSON.parse(read('vercel.json')); assert.ok(v.redirects.some((r) => r.source === '/analiz/power' && r.destination === '/analiz/power/'));
   assert.match(read('.vercelignore'), /\/analiz\/power\/kaynak\/birlestir\.js/);
   const h = read('analiz/power/index.html'), url = [...h.matchAll(/https?:\/\/[^\s"'`)<]+/g)].map((m) => m[0]);
-  for (const u of url) assert.ok(/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|doi\.org)\b/.test(u) || u === 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js' /* Faz 6: yalnız Buluta kaydet/aç tıklanınca yüklenir */ || /^https?:\/\/(schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)\//.test(u), 'beklenmeyen dış adres: ' + u);   /* XML ad alanları ağ isteği değildir */
+  for (const u of url) assert.ok(/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|doi\.org|www\.acadex\.com\.tr|schema\.org)\b/.test(u) /* son ikisi: arama başlığı (tools/analiz-tanit.js) */ || u === 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js' /* Faz 6: yalnız Buluta kaydet/aç tıklanınca yüklenir */ || /^https?:\/\/(schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)\//.test(u), 'beklenmeyen dış adres: ' + u);   /* XML ad alanları ağ isteği değildir */
   assert.match(h, /<title>Acadex Power/); assert.doesNotMatch(h, /<title>[^<]*G\*Power/);
   assert.doesNotMatch(h, /fetch\(|XMLHttpRequest|sendBeacon/, 'Power hiçbir şeyi sunucuya göndermez');
 });
@@ -258,6 +258,49 @@ t('G6 bulut: SQL elle çalıştırılır; RLS açık, insert/update politikası 
 t('G7 yayın: tanıtım sayfasında Power açık (kart ve paket "Aç →" power/, "yakında" kalmadı), sürüm 1.0 · Faz 6', () => {
   const h = read('analiz/index.html'); assert.match(h, /<h4>Acadex Power<\/h4>[^\n]*<a href="power\/" class="btn btn-primary">Aç →<\/a>/); assert.match(h, /G\*Power kullanıcılarına tanıdık · şimdi açık/); assert.doesNotMatch(h, /yakında/i);
   assert.match(h, /05 · Acadex Power · beta/); assert.match(read(K + 'pw-app.js'), /const SURUM = 'Acadex Power 1\.0 · Faz 6';/);
+});
+
+/* --- H: 26.12.2026 alan bilgisi ⓘ ve akıllı uyarılar (pw-bilgi.js) --- */
+const PWT = J(vm.runInContext("PW.TESTLER.map((T) => ({ id: T.id, etki: T.etki, orn: T.orn, genel: !!T.genel, tarama: !!T.tarama, turler: PW.turler(T), girdi: T.girdi.map((x) => ({ k: x.k, tr: x.tr, var: x.var, min: x.min, max: x.max, tam: !!x.tam, sec: !!x.secenek })) }))", c));
+const bil = (test, k) => { c.__b = [test, k]; const x = vm.runInContext('PWBILGI.alan(...__b)', c); return x ? J(x) : null; };
+const uy = (test, k, v, ek = {}, tur = 'apriori') => { c.__u = [test, k, v, ek, tur]; const x = vm.runInContext('PWBILGI.uyari(__u[0], __u[1], __u[2], PW.testBul(__u[0]), Object.assign(Object.fromEntries(PW.testBul(__u[0]).girdi.map((q) => [q.k, q.var])), __u[3]), __u[4])', c); return x ? J(x) : null; };
+const varsayilan = (T, tur) => { const p = {}; for (const x of T.girdi) if (!(tur === 'duyarlilik' && x.k === T.etki)) p[x.k] = x.var; if (tur !== 'olcut' && tur !== 'uzlasma') p.alfa = 0.05; if (['apriori', 'duyarlilik', 'olcut'].includes(tur)) p.hedef = 0.8; if (tur === 'uzlasma') { p.qBA = 1; if (p.q === undefined) p.q = 1; } if (tur !== 'apriori' && T.orn) { if (T.orn === 'iki') { p.n1 = 50; p.n2 = 50; } else p.N = 100; } return p; };
+t('H1 her testin HER girdi alanında ve ortak alanlarda ⓘ içeriği var: nedir + ne yazmalıyım + sık hata; açık metinde "öğretmen/ödev" özelliği yok', () => {
+  let say = 0; for (const T of PWT) for (const x of T.girdi) { const b = bil(T.id, x.k); assert.ok(b && b.ne && b.yaz && b.hata && b.ornek, T.id + '.' + x.k); say++; if (!x.sec) assert.ok(b.bos, 'boş alan yönlendirmesi: ' + T.id + '.' + x.k); }
+  assert.ok(say > 190); for (const k of ['_alfa', '_hedef', '_oranba', '_aY', '_aK', '_kayip', '_kume', '_icc', '_n1', '_n2', '_N']) assert.ok(bil('t_bagimsiz', k).ne, k);
+  assert.match(bil('t_bagimsiz', 'oran').bos, /eşit.*1/); assert.notEqual(bil('f_manova', 'p').ne, bil('f_r2', 'p').ne); assert.notEqual(bil('z_r2', 'q').ne, bil('f_r2artis', 'q').ne); assert.match(bil('f_rm_ic', 'k').bos, /2/); assert.match(bil('f_anova_ozel', 'k').ne, /hücre/);
+});
+t('H2 her testte her analiz türünün HER çıktı satırında ⓘ içeriği var', () => {
+  const AGIR = ['mc_aracilik', 'e_r', 'e_fisher', 'e_kosulsuz', 'e_kosulsuz_ofset']; /* pahalı kesin / benzetim testleri yalnız post hoc */
+  for (const T of PWT) for (const tur of T.turler) { if (AGIR.includes(T.id) && tur !== 'posthoc') continue; const r = analiz(T.id, tur, varsayilan(T, tur)); assert.ok(!r.hata, T.id + '/' + tur + ' ' + JSON.stringify(r.hata)); c.__r = r; for (const [et] of J(vm.runInContext("METIN.protokol(__r, 'tr').cikti", c))) { c.__e = et; assert.ok(vm.runInContext('!!PWBILGI.cikti(__e)', c), T.id + ' · ' + et); } }
+  assert.ok(vm.runInContext("!!PWBILGI.cikti('Ulaşılması gereken kişi sayısı')", c));
+});
+t('H3 "büyüdükçe kişi sayısı artar/azalır" cümleleri motorla doğrulanır (değer değiştirilip N yeniden hesaplanır)', () => {
+  let say = 0; const N = (id, p) => { const r = analiz(id, 'apriori', p); assert.ok(!r.hata, id + JSON.stringify(r.hata)); return r.N; };
+  for (const T of PWT) { if (!T.turler.includes('apriori') || ['mc_aracilik', 'e_r', 'sem_rmsea', 'e_fisher', 'e_kosulsuz', 'e_kosulsuz_ofset'].includes(T.id)) continue; const p0 = varsayilan(T, 'apriori');
+    for (const x of T.girdi) { const b = bil(T.id, x.k); if (!b.yon || x.sec) continue; let az, cok;
+      if (b.uzak !== undefined) { const u = typeof b.uzak === 'string' ? p0[b.uzak] : b.uzak; az = u + (x.var - u) * 0.8; cok = x.var; } else if (x.k === 'eps') { az = 0.6; cok = 1; } else if (x.k === 'R2') { az = 0; cok = 0.5; } else if (x.k === 'd') { const tost = /^t_tost/.test(T.id); az = tost ? 0 : 0.4; cok = tost ? 0.2 : 0.5; }
+      else if (Number.isInteger(x.var) && x.min >= 1) { az = x.var + (x.k === 'q' ? 0 : 1); cok = az + (T.id === 'f_r2artis' ? 1 : 3); } else { az = x.var * 0.8; cok = x.var; }
+      const a = N(T.id, Object.assign({}, p0, { [x.k]: az })), y = N(T.id, Object.assign({}, p0, { [x.k]: cok })); assert.ok(b.yon > 0 ? y > a : y < a, `${T.id}.${x.k}: ${az} → ${a}, ${cok} → ${y}`); say++; } }
+  assert.ok(say > 60, String(say)); const g = (h, a) => N('t_bagimsiz', { d: 0.5, kuyruk: 2, oran: 1, alfa: a, hedef: h }); assert.ok(g(0.9, 0.05) > g(0.8, 0.05)); assert.ok(g(0.8, 0.05) < g(0.8, 0.01));
+});
+t('H4 akıllı uyarı: varsayılan değerlerde susar; boş alanda ne yazılacağını söyler ve önerdiği değer geçerlidir; yüzde yazımı, sınır dışı, ham fark, eşdeğerlik ve küme uyarıları', () => {
+  for (const T of PWT) for (const x of T.girdi) { assert.equal(uy(T.id, x.k, x.var), null, T.id + '.' + x.k); if (x.sec) continue; const b = uy(T.id, x.k, ''); assert.equal(b.tur, 'hata'); if (b.oner !== undefined && x.k !== 'd') { const s = uy(T.id, x.k, b.oner); assert.ok(!s || s.tur !== 'hata', `${T.id}.${x.k} önerisi ${b.oner}: ${s && s.m}`); } }
+  let u = uy('t_bagimsiz', 'oran', ''); assert.match(u.m, /Gruplar eşit büyüklükteyse 1 yazın/); assert.equal(u.oner, 1);
+  u = uy('t_bagimsiz', '_hedef', 80); assert.match(u.m, /%80 yerine 0\.8/); assert.equal(u.oner, 0.8); assert.equal(uy('t_bagimsiz', '_alfa', 5).oner, 0.05); assert.equal(uy('z_oran2', 'p1', 30).oner, 0.3);
+  assert.equal(uy('t_bagimsiz', '_alfa', 0.05), null); assert.equal(uy('t_bagimsiz', '_alfa', 0.2).tur, 'dikkat'); assert.equal(uy('t_bagimsiz', '_hedef', 0.6).tur, 'dikkat'); assert.equal(uy('t_bagimsiz', '_hedef', 0.8), null);
+  assert.equal(uy('t_bagimsiz', 'd', 3).tur, 'dikkat'); assert.equal(uy('t_bagimsiz', 'd', 0).tur, 'hata'); assert.match(uy('z_oran2', 'p2', 0.3, { p1: 0.3 }).m, /aynı/); assert.match(uy('f_var2', 'oranv', 1).m, /etki yok/);
+  assert.equal(uy('t_tost2', 'd', 0.6, { sinir: 0.5 }).tur, 'hata'); assert.equal(uy('t_tost2', 'd', 0, { sinir: 0.5 }), null); assert.match(uy('t_bagimsiz', '_icc', 0, { kume: 25 }).m, /küme etkisi/); assert.equal(uy('t_bagimsiz', '_kayip', 0.2).oner, 20); assert.equal(uy('f_rm_ic', 'eps', 0.3, { m: 3 }).tur, 'hata');
+  assert.match(uy('f_rm_ic', 'eps', 1.2).m, /arasında/);
+});
+t('H5 uzlaşma analizi β/α oranı testin kendi "q" girdisini ezmez (korelasyon farkı, MANOVA özel, R² artışı): qBA ayrı; "q" yollayan eski çağrı aynı sonucu verir', () => {
+  for (const id of ['z_r2', 'f_manova_ozel', 'f_r2artis']) { const T = PWT.find((x) => x.id === id), p = varsayilan(T, 'uzlasma'); for (const o of [1, 4]) { const r = analiz(id, 'uzlasma', Object.assign({}, p, { qBA: o })); assert.ok(!r.hata); assert.ok(Math.abs(r.beta / r.alfa - o) < 1e-6, id + ' ' + r.beta / r.alfa); assert.equal(r.girdi.q, p.q); c.__r = r; const P = J(vm.runInContext("METIN.protokol(__r, 'tr').girdi", c)); assert.ok(P.some(([a, b]) => /β\/α/.test(a) && b === String(o))); } }
+  const g = { d: 0.5, kuyruk: 2, n1: 30, n2: 30 }; assert.equal(analiz('t_bagimsiz', 'uzlasma', Object.assign({ q: 4 }, g)).alfa, analiz('t_bagimsiz', 'uzlasma', Object.assign({ qBA: 4, q: 4 }, g)).alfa);
+  const ap = read(K + 'pw-app.js'); assert.match(ap, /alan\('qBA'/); assert.doesNotMatch(ap, /alan\('q',/);
+});
+t('H6 "Belirle…" penceresinde her yöntemin "Nereden bulurum?" açıklaması var; analiz türlerinin hepsi açıklanır', () => {
+  const y = J(vm.runInContext('Object.values(PWEK.BELIRLE).flat().map((x) => x.id)', c)); for (const id of y) { c.__i = id; assert.ok(vm.runInContext('PWBILGI.BEL[__i]', c), id); }
+  for (const k of ['apriori', 'posthoc', 'duyarlilik', 'olcut', 'uzlasma']) { c.__i = k; assert.ok(vm.runInContext('PWBILGI.TURLER[__i]', c), k); }
 });
 
 console.log(`\n${gec} geçti, ${kal} kaldı`);

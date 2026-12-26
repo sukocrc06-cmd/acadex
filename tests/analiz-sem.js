@@ -42,7 +42,7 @@ t('A3 yayın: /analiz/sem sonuna / eklenir, /analiz/(.*) önbelleksiz; birleşti
 });
 t('A4 dışarıya giden yollar sayılı: yazı tipi, tembel SheetJS/supabase-js; Açıkla yalnız kart tablosu, bulut yalnız işaretliyse veri', () => {
   const html = read('analiz/sem/index.html'), uzak = new Set([...html.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]));
-  for (const u of uzak) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/doi\.org$/, u);   /* doi.org: Faz 7 kaynakçasında yalnız metin (istek yok) */
+  for (const u of uzak) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/doi\.org$|^https:\/\/(www\.acadex\.com\.tr|schema\.org)$/, u);   /* doi.org: Faz 7 kaynakçasında yalnız metin (istek yok) */
   const app = read(K + 'sem-app.js'); assert.doesNotMatch(app, /fetch\(|XMLHttpRequest/);
   assert.deepEqual([...app.matchAll(/functions\.invoke\(([^,]+)/g)].map((m) => m[1]), ['AI.FN']); assert.match(app, /FN: 'analiz-acikla'/);
   const gov = app.slice(app.indexOf('function aiGovde'), app.indexOf('async function aiAcikla')); assert.doesNotMatch(gov, /S\.veri|cols/); assert.match(gov, /uygulama: 'sem'/);

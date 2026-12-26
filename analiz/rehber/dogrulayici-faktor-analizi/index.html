@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doğrulayıcı Faktör Analizi (DFA): Uyum İndeksleri Kaç Olmalı?</title>
+<meta name="description" content="DFA nedir, CFI, TLI, RMSEA ve SRMR kaç olmalı, faktör yükü ve AVE nasıl yorumlanır? Adımlar, sınır değerleri tablosu ve APA 7 raporu.">
+<link rel="canonical" href="https://www.acadex.com.tr/analiz/rehber/dogrulayici-faktor-analizi/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../../analiz.webmanifest">
+<meta name="theme-color" content="#0b1226">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acadex">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Doğrulayıcı Faktör Analizi (DFA): Uyum İndeksleri Kaç Olmalı?">
+<meta property="og:description" content="DFA nedir, CFI, TLI, RMSEA ve SRMR kaç olmalı, faktör yükü ve AVE nasıl yorumlanır? Adımlar, sınır değerleri tablosu ve APA 7 raporu.">
+<meta property="og:url" content="https://www.acadex.com.tr/analiz/rehber/dogrulayici-faktor-analizi/">
+<meta property="og:image" content="https://www.acadex.com.tr/assets/analiz/og-rehber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.acadex.com.tr/analiz/rehber/dogrulayici-faktor-analizi/#sayfa","url":"https://www.acadex.com.tr/analiz/rehber/dogrulayici-faktor-analizi/","inLanguage":"tr-TR","image":"https://www.acadex.com.tr/assets/analiz/og-rehber.png","publisher":{"@id":"https://www.acadex.com.tr/#org"},"@type":"Article","headline":"Doğrulayıcı Faktör Analizi (DFA): Uyum İndeksleri Kaç Olmalı?","description":"DFA nedir, CFI, TLI, RMSEA ve SRMR kaç olmalı, faktör yükü ve AVE nasıl yorumlanır? Adımlar, sınır değerleri tablosu ve APA 7 raporu.","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://www.acadex.com.tr/#org"},"mainEntityOfPage":"https://www.acadex.com.tr/analiz/rehber/dogrulayici-faktor-analizi/"},{"@type":"Organization","@id":"https://www.acadex.com.tr/#org","name":"Acadex","url":"https://www.acadex.com.tr/","logo":"https://www.acadex.com.tr/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acadex Analiz","item":"https://www.acadex.com.tr/analiz/"},{"@type":"ListItem","position":2,"name":"Rehber","item":"https://www.acadex.com.tr/analiz/rehber/"},{"@type":"ListItem","position":3,"name":"Doğrulayıcı faktör analizi (DFA)","item":"https://www.acadex.com.tr/analiz/rehber/dogrulayici-faktor-analizi/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../rehber/rehber.css?v=20261226">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="sar"><a class="logo" href="../../"><img src="../../logo.svg" width="28" height="28" alt="">Acadex <small>Analiz</small></a><nav aria-label="Ana menü"><a href="../../rehber/">Rehber</a><a href="../../dogruluk/">Doğruluk</a><a class="dg1" href="../../sem/">Acadex SEM'i aç</a></nav></div></header>
+<main id="icerik" class="sar">
+<nav class="iz2" aria-label="Sayfa yolu"><a href="/analiz/">Acadex Analiz</a> <i>/</i> <a href="/analiz/rehber/">Rehber</a> <i>/</i> <span aria-current="page">Doğrulayıcı faktör analizi (DFA)</span></nav>
+<article>
+<h1>Doğrulayıcı faktör analizi (DFA)</h1>
+<p class="kun">Acadex Analiz ekibi · Güncelleme: <time datetime="2026-12-26">26 Aralık 2026</time></p>
+<div class="kisa"><b>Kısa cevap</b><p>Doğrulayıcı faktör analizi (DFA), maddelerin önceden belirlenmiş boyutlara gerçekten ait olup olmadığını sınar. Yaygın ölçütlere göre CFI ve TLI .95'e, RMSEA .06'ya, SRMR .08'e yakın ya da daha iyi olmalıdır (Hu ve Bentler, 1999). Uyum indeksleri yanında standart yükler, birleşik güvenirlik (CR) ve açıklanan ortalama varyans (AVE) raporlanır.</p></div>
+<div class="iki"><div class="govde">
+<section id="ne-zaman"><h2>Ne zaman kullanılır?</h2><ul><li>Yapısı bilinen bir ölçeği kendi verinizde doğruluyorsunuz.</li><li>Yapısal eşitlik modelinden önce ölçüm modelini sınıyorsunuz.</li></ul></section>
+<section id="varsayimlar"><h2>Varsayımlar</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Varsayım</th><th scope="col">Nasıl bakılır?</th><th scope="col">Sağlanmazsa</th></tr></thead><tbody><tr><th scope="row">Yeterli örneklem</th><td>Yaygın öneri en az 200; RMSEA'ya dayalı güç analiziyle hesaplanabilir</td><td>Modeli sadeleştirin</td></tr><tr><th scope="row">Çok değişkenli normallik</th><td>Mardia katsayısı</td><td>Sağlam (Satorra-Bentler) kestirim ya da bootstrap</td></tr><tr><th scope="row">Sıralı maddelerde yeterli kategori</th><td>5 ve daha çok kategoride ML yaygındır</td><td>Az kategorili maddelerde WLSMV</td></tr></tbody></table></div></section>
+<section id="olcutler"><h2>Ölçütler tablosu</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">İndeks</th><th scope="col">Kabul edilebilir</th><th scope="col">İyi uyum</th></tr></thead><tbody><tr><th scope="row">χ²/sd</th><td>5'ten küçük</td><td>3'ten küçük</td></tr><tr><th scope="row">CFI</th><td>.90 ve üstü</td><td>.95 ve üstü</td></tr><tr><th scope="row">TLI</th><td>.90 ve üstü</td><td>.95 ve üstü</td></tr><tr><th scope="row">RMSEA</th><td>.08 ve altı</td><td>.06 ve altı</td></tr><tr><th scope="row">SRMR</th><td>.10 ve altı</td><td>.08 ve altı</td></tr><tr><th scope="row">Standart yük</th><td>.50 ve üstü</td><td>.70 ve üstü</td></tr><tr><th scope="row">CR</th><td>.70 ve üstü</td><td>.80 ve üstü</td></tr><tr><th scope="row">AVE</th><td>.50 ve üstü</td><td></td></tr></tbody></table></div><p class="tn"><i>Not.</i> CFI, TLI, RMSEA ve SRMR'nin iyi uyum değerleri Hu ve Bentler (1999); AVE ölçütü Fornell ve Larcker (1981). Öteki sınırlar yaygın kullanımdır; kaynaklar arasında değişir.</p></section>
+<section id="adimlar"><h2>Adım adım</h2><ol><li>Her maddeyi kuramdaki boyutuna bağlayın; boyutları birbiriyle ilişkilendirin.</li><li>Modeli çalıştırın ve önce standart yüklere bakın (eksi varyans ya da 1'den büyük yük var mı?).</li><li>Uyum indekslerini değerlendirin.</li><li>Uyum yetersizse değişiklik indekslerini inceleyin; yalnız kuramsal gerekçesi olan ve aynı boyuttaki maddeler arasında hata kovaryansı ekleyin.</li><li>CR, AVE ve ayırt edici geçerliği raporlayın.</li></ol></section>
+<section id="yorum"><h2>Sonuç nasıl okunur?</h2><ul><li>χ² büyük örneklemde neredeyse her zaman anlamlı çıkar; tek başına modeli reddettirmez.</li><li>Tek bir indekse değil, birkaçına birlikte bakın (CFI, RMSEA, SRMR).</li><li>AVE'nin karekökü boyutlar arası korelasyonlardan büyükse ayırt edici geçerlik desteklenir (Fornell ve Larcker, 1981).</li></ul></section>
+<section id="apa"><h2>APA 7'ye göre nasıl yazılır?</h2><blockquote class="apa">Üç faktörlü ölçüm modeli veriye iyi uyum göstermiştir, χ²(51) = 98.42, p &lt; .001, CFI = .97, TLI = .96, RMSEA = .05 [.04, .07], SRMR = .04. Standart faktör yükleri .61 ile .86 arasındadır; birleşik güvenirlik değerleri .80'in, AVE değerleri .50'nin üzerindedir.</blockquote><p class="tn">Örnekteki sayılar kurgusaldır.</p></section>
+<section id="hatalar"><h2>Sık yapılan hatalar</h2><ul><li>Uyum düzelene kadar hata kovaryansı eklemek.</li><li>Sınır değerleri kesin kural saymak. Hu ve Bentler'in önerileri belirli modellerin benzetiminden gelir.</li><li>Yalnız iyi çıkan indeksleri raporlamak.</li></ul></section>
+<section id="sorular"><h2>Sık sorulan sorular</h2><h3>Kaç kişi gerekir?</h3><p>RMSEA'ya dayalı güç analizi modelin serbestlik derecesine bağlıdır. sd = 50, H0 = .05, H1 = .08, α = .05 ve %80 güç için 214 kişi gerekir (MacCallum ve ark., 1996).</p><h3>Faktör yükü .50'nin altında kalan maddeyi çıkarmalı mıyım?</h3><p>Önce maddenin kapsam için önemine bakın. Çıkarıyorsanız gerekçesini ve çıkarmadan önceki uyum değerlerini yazın.</p></section>
+<section id="kaynakca"><h2>Kaynakça</h2><ul class="kay"><li>Fornell, C. ve Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. Journal of Marketing Research, 18(1), 39–50. <a href="https://doi.org/10.1177/002224378101800104" rel="noopener">https://doi.org/10.1177/002224378101800104</a></li><li>Hu, L. ve Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. Structural Equation Modeling, 6(1), 1–55. <a href="https://doi.org/10.1080/10705519909540118" rel="noopener">https://doi.org/10.1080/10705519909540118</a></li><li>MacCallum, R. C., Browne, M. W. ve Sugawara, H. M. (1996). Power analysis and determination of sample size for covariance structure modeling. Psychological Methods, 1(2), 130–149. <a href="https://doi.org/10.1037/1082-989X.1.2.130" rel="noopener">https://doi.org/10.1037/1082-989X.1.2.130</a></li></ul></section>
+<section class="cagri"><h2>Kendi verinizle deneyin</h2><p>Acadex SEM'de modelinizi çizin, çalıştırın; tablolar ve rapor metni hazır gelir. Hesap tarayıcınızda yapılır, kurulum gerekmez.</p><p><a class="dg1" href="../../sem/">Acadex SEM'i aç</a></p></section>
+<nav class="ilg" aria-label="İlgili rehberler"><h2>İlgili rehberler</h2><ul><li><a href="../acimlayici-faktor-analizi/">Açımlayıcı faktör analizi (AFA)</a></li><li><a href="../yapisal-esitlik-modeli/">Yapısal eşitlik modeli (YEM / SEM)</a></li><li><a href="../cronbach-alfa/">Cronbach alfa</a></li><li><a href="../pls-sem/">PLS-SEM</a></li></ul></nav>
+</div><aside class="ick" aria-label="Bu sayfada"><b>Bu sayfada</b><a href="#ne-zaman">Ne zaman kullanılır?</a><a href="#varsayimlar">Varsayımlar</a><a href="#olcutler">Ölçütler tablosu</a><a href="#adimlar">Adım adım</a><a href="#yorum">Sonuç nasıl okunur?</a><a href="#apa">APA 7'ye göre nasıl yazılır?</a><a href="#hatalar">Sık yapılan hatalar</a><a href="#sorular">Sık sorulan sorular</a><a href="#kaynakca">Kaynakça</a></aside></div>
+</article>
+</main>
+<footer class="alt"><div class="sar"><p><b>Acadex Analiz</b> · <a href="../../stat/">Stat</a> · <a href="../../sem/">SEM</a> · <a href="../../pls/">PLS</a> · <a href="../../power/">Power</a> · <a href="../../rehber/">Rehber</a> · <a href="../../dogruluk/">Doğruluk</a></p><p>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir.</p></div></footer>
+</body>
+</html>

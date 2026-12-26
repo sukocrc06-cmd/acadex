@@ -29,6 +29,21 @@
       "source": "/analiz/power",
       "destination": "/analiz/power/",
       "permanent": true
+    },
+    {
+      "source": "/analiz/rehber",
+      "destination": "/analiz/rehber/",
+      "permanent": true
+    },
+    {
+      "source": "/analiz/rehber/:slug([a-z0-9-]+)",
+      "destination": "/analiz/rehber/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/analiz/dogruluk",
+      "destination": "/analiz/dogruluk/",
+      "permanent": true
     }
   ],
   "rewrites": [

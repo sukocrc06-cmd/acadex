@@ -126,7 +126,7 @@ const MENUS = {
     '#Diğer', ['Runs (akış) testi', () => openAnalysis('runs')], ['Oran istatistikleri', () => openAnalysis('ratio')], ['Bootstrap (yeniden örnekleme)', () => openAnalysis('boot')], ['Güç analizi (örneklem büyüklüğü)', () => openAnalysis('power')], ['Evrene göre örneklem büyüklüğü (tez tablosu)', () => openAnalysis('evren')]],
   Rapor: [['✦ Ölçek uyarlama sihirbazı (geçerlik + güvenirlik)…', () => dlgOlcekSihirbazi()], '-', ['Bulgular bölümü oluştur (tez / APA)…', () => needDS() && dlgBulgular()], ['Yöntem bölümü taslağı (kaynakçalı)…', () => needDS() && dlgYontem()], '-', ['Analiz denetimi (tüm çıktılar)', () => needDS() && dlgDenetim()], ['Denetçi notlarını kartlarda göster / gizle', () => { DENET.acik = !DENET.acik; try { localStorage.setItem('acadexStat.denet', DENET.acik ? '1' : '0'); } catch { } if (S.view === 'output') renderAll(); APP.toast(DENET.acik ? 'Denetçi notları gösteriliyor.' : 'Denetçi notları gizlendi.'); }], '-', ['Yeniden üretilebilir paket (.zip)', () => reproPaket()]],
   Grafikler: [['✦ Grafik oluşturucu (sürükle-bırak)', () => openAnalysis('gb')], '-', ['Histogram', () => openAnalysis('c_hist')], ['Çubuk grafik', () => openAnalysis('c_bar')], ['Kutu grafiği', () => openAnalysis('c_box')], ['Saçılım grafiği', () => openAnalysis('c_scatter')], ['Pasta grafik', () => openAnalysis('c_pie')], '-', ['Çizgi grafik', () => openAnalysis('c_line')], ['Hata çubuğu grafiği', () => openAnalysis('c_err')], ['Yığılmış çubuk (%)', () => openAnalysis('c_stack')], ['Saçılım matrisi', () => openAnalysis('c_spm')]],
-  'Yardım': [['Acadex Stat\'a atıf (APA / BibTeX)', () => dlgAtif()], ['Doğrulama raporu', () => dlgDogrulama()], ['Klavye kısayolları', () => dlgKisayol()]]
+  'Yardım': [['Program hakkında ve sorular', () => BILGI.tanit()], ['Acadex Stat\'a atıf (APA / BibTeX)', () => dlgAtif()], ['Doğrulama raporu', () => dlgDogrulama()], ['Klavye kısayolları', () => dlgKisayol()]]
 };
 /* Acadex SEM köprüsü (18.12.2026): etkin veri setini aynı tarayıcıda IndexedDB 'acadex-analiz'/'aktar' anahtarı 'stat'e yazar ve SEM'i açar.
    Veri sunucuya gitmez; SEM açılışta okur ve kaydı siler (analiz/sem/kaynak/sem-app.js → baslat). Filtre/ağırlık uygulanmaz, bütün vakalar gider. */
@@ -597,6 +597,8 @@ function init() {
   document.addEventListener('dragover', e => { e.preventDefault(); const d = $('#drop'); d && d.classList.add('over'); });
   document.addEventListener('dragleave', e => { if (!e.relatedTarget) { const d = $('#drop'); d && d.classList.remove('over'); } });
   document.addEventListener('drop', e => { if (e.target.closest && e.target.closest('.fbox')) return; e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadFile(f); });
+  /* 26.12.2026: rehber sayfalarından ?ac=<analiz>: açık veri yoksa örnek veriyle analizi açar */
+  const ac = new URLSearchParams(location.search).get('ac'); if (ac && Object.prototype.hasOwnProperty.call(AN, ac)) { try { history.replaceState(null, '', location.pathname); } catch { } if (!S.ds) sampleData(); openAnalysis(ac); }
   window.addEventListener('resize', () => { if ($('.drawer.open') && innerWidth >= 1280) document.body.classList.add('drawer-dock'); else document.body.classList.remove('drawer-dock'); });
 }
 init();

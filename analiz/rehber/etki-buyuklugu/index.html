@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etki Büyüklüğü Nedir? Cohen d, η², f, f², r ve w Tablosu</title>
+<meta name="description" content="Etki büyüklüğü neden raporlanır, hangi testte hangisi kullanılır, küçük orta büyük sınırları nedir? Cohen d, eta kare, f², r, w ve Cramér V tablosu.">
+<link rel="canonical" href="https://www.acadex.com.tr/analiz/rehber/etki-buyuklugu/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../../analiz.webmanifest">
+<meta name="theme-color" content="#0b1226">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acadex">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Etki Büyüklüğü Nedir? Cohen d, η², f, f², r ve w Tablosu">
+<meta property="og:description" content="Etki büyüklüğü neden raporlanır, hangi testte hangisi kullanılır, küçük orta büyük sınırları nedir? Cohen d, eta kare, f², r, w ve Cramér V tablosu.">
+<meta property="og:url" content="https://www.acadex.com.tr/analiz/rehber/etki-buyuklugu/">
+<meta property="og:image" content="https://www.acadex.com.tr/assets/analiz/og-rehber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.acadex.com.tr/analiz/rehber/etki-buyuklugu/#sayfa","url":"https://www.acadex.com.tr/analiz/rehber/etki-buyuklugu/","inLanguage":"tr-TR","image":"https://www.acadex.com.tr/assets/analiz/og-rehber.png","publisher":{"@id":"https://www.acadex.com.tr/#org"},"@type":"Article","headline":"Etki Büyüklüğü Nedir? Cohen d, η², f, f², r ve w Tablosu","description":"Etki büyüklüğü neden raporlanır, hangi testte hangisi kullanılır, küçük orta büyük sınırları nedir? Cohen d, eta kare, f², r, w ve Cramér V tablosu.","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://www.acadex.com.tr/#org"},"mainEntityOfPage":"https://www.acadex.com.tr/analiz/rehber/etki-buyuklugu/"},{"@type":"Organization","@id":"https://www.acadex.com.tr/#org","name":"Acadex","url":"https://www.acadex.com.tr/","logo":"https://www.acadex.com.tr/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acadex Analiz","item":"https://www.acadex.com.tr/analiz/"},{"@type":"ListItem","position":2,"name":"Rehber","item":"https://www.acadex.com.tr/analiz/rehber/"},{"@type":"ListItem","position":3,"name":"Etki büyüklüğü","item":"https://www.acadex.com.tr/analiz/rehber/etki-buyuklugu/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../rehber/rehber.css?v=20261226">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="sar"><a class="logo" href="../../"><img src="../../logo.svg" width="28" height="28" alt="">Acadex <small>Analiz</small></a><nav aria-label="Ana menü"><a href="../../rehber/">Rehber</a><a href="../../dogruluk/">Doğruluk</a><a class="dg1" href="../../power/">Acadex Power'ı aç</a></nav></div></header>
+<main id="icerik" class="sar">
+<nav class="iz2" aria-label="Sayfa yolu"><a href="/analiz/">Acadex Analiz</a> <i>/</i> <a href="/analiz/rehber/">Rehber</a> <i>/</i> <span aria-current="page">Etki büyüklüğü</span></nav>
+<article>
+<h1>Etki büyüklüğü</h1>
+<p class="kun">Acadex Analiz ekibi · Güncelleme: <time datetime="2026-12-26">26 Aralık 2026</time></p>
+<div class="kisa"><b>Kısa cevap</b><p>Etki büyüklüğü, bir farkın ya da ilişkinin örneklem büyüklüğünden bağımsız olarak ne kadar güçlü olduğunu gösterir. p değeri &quot;şans mı?&quot; sorusuna, etki büyüklüğü &quot;ne kadar önemli?&quot; sorusuna cevap arar. t testinde Cohen d, ANOVA'da η², korelasyonda r, regresyonda R² ya da f², ki-karede Cramér V kullanılır.</p></div>
+<div class="iki"><div class="govde">
+<section id="ne-zaman"><h2>Ne zaman gerekir?</h2><ul><li>Her anlamlılık testinin yanında (APA 7 bunu bekler).</li><li>Güç analizi yaparken girdi olarak.</li><li>Çalışmaları karşılaştırırken ve meta-analizde.</li></ul></section>
+<section id="olcutler"><h2>Ölçütler tablosu</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Ölçü</th><th scope="col">Test</th><th scope="col">Küçük</th><th scope="col">Orta</th><th scope="col">Büyük</th></tr></thead><tbody><tr><th scope="row">Cohen d</th><td>t testi</td><td>0.20</td><td>0.50</td><td>0.80</td></tr><tr><th scope="row">Cohen f</th><td>ANOVA</td><td>0.10</td><td>0.25</td><td>0.40</td></tr><tr><th scope="row">η²</th><td>ANOVA</td><td>.01</td><td>.06</td><td>.14</td></tr><tr><th scope="row">r</th><td>Korelasyon</td><td>.10</td><td>.30</td><td>.50</td></tr><tr><th scope="row">f²</th><td>Regresyon</td><td>0.02</td><td>0.15</td><td>0.35</td></tr><tr><th scope="row">w</th><td>Ki-kare</td><td>0.10</td><td>0.30</td><td>0.50</td></tr></tbody></table></div><p class="tn"><i>Not.</i> Cohen (1988). Bu sınırlar alanda başka bilgi yoksa kullanılacak genel ölçütlerdir.</p></section>
+<section id="formuller"><h2>Sık kullanılan dönüşümler</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Ölçü</th><th scope="col">Formül</th></tr></thead><tbody><tr><th scope="row">Cohen d</th><td>(Ort.₁ − Ort.₂) / birleşik SS</td></tr><tr><th scope="row">Bağımsız t'den d</th><td>t × √(1/n₁ + 1/n₂)</td></tr><tr><th scope="row">η²'den f</th><td>√(η² / (1 − η²))</td></tr><tr><th scope="row">R²'den f²</th><td>R² / (1 − R²)</td></tr><tr><th scope="row">χ²'den w</th><td>√(χ² / N)</td></tr><tr><th scope="row">Mann-Whitney ve Wilcoxon için r</th><td>|z| / √N</td></tr></tbody></table></div></section>
+<section id="yorum"><h2>Sonuç nasıl okunur?</h2><ul><li>d = 0.50, iki ortalamanın yarım standart sapma uzakta olduğunu söyler.</li><li>Büyük örneklemde p &lt; .001 olup d = 0.10 çıkabilir: fark gerçektir ama küçüktür.</li><li>Küçük etki önemsiz demek değildir; çok kişiyi etkileyen ucuz bir uygulamada anlamlı olabilir.</li></ul></section>
+<section id="apa"><h2>APA 7'ye göre nasıl yazılır?</h2><blockquote class="apa">Gruplar arasındaki fark anlamlıdır, t(118) = 2.74, p = .007, d = 0.50, %95 GA [0.14, 0.86].</blockquote><p class="tn">Örnekteki sayılar kurgusaldır.</p></section>
+<section id="hatalar"><h2>Sık yapılan hatalar</h2><ul><li>η² ile kısmi η²'yi karıştırmak. SPSS kısmi η² verir (Lakens, 2013).</li><li>Cohen'in sınırlarını alan bilgisinin yerine koymak.</li><li>Anlamsız sonuçta etki büyüklüğünü yazmamak.</li></ul></section>
+<section id="sorular"><h2>Sık sorulan sorular</h2><h3>Cohen d mi, Hedges g mi?</h3><p>Hedges g küçük örneklemdeki sapmayı düzeltir. Grup başına 20 kişiden azsa g raporlamak daha uygundur; büyük örneklemde ikisi neredeyse aynıdır (Lakens, 2013).</p><h3>Etki büyüklüğü eksi olabilir mi?</h3><p>d ve r eksi olabilir; işaret yalnız yönü gösterir. Yorumda mutlak değere bakılır.</p></section>
+<section id="kaynakca"><h2>Kaynakça</h2><ul class="kay"><li>Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2. baskı). Lawrence Erlbaum Associates.</li><li>Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. Frontiers in Psychology, 4, 863. <a href="https://doi.org/10.3389/fpsyg.2013.00863" rel="noopener">https://doi.org/10.3389/fpsyg.2013.00863</a></li></ul></section>
+<section class="cagri"><h2>Kendi verinizle deneyin</h2><p>Acadex Power 55 testte örneklem ve güç hesaplar; her alanın yanında ne yazacağınızı anlatan bilgi düğmesi vardır. Hesap tarayıcınızda yapılır, kurulum gerekmez.</p><p><a class="dg1" href="../../power/">Acadex Power'ı aç</a></p></section>
+<nav class="ilg" aria-label="İlgili rehberler"><h2>İlgili rehberler</h2><ul><li><a href="../guc-analizi/">Güç analizi</a></li><li><a href="../orneklem-buyuklugu-hesaplama/">Örneklem büyüklüğü hesaplama</a></li><li><a href="../bagimsiz-orneklem-t-testi/">Bağımsız örneklem t testi</a></li></ul></nav>
+</div><aside class="ick" aria-label="Bu sayfada"><b>Bu sayfada</b><a href="#ne-zaman">Ne zaman gerekir?</a><a href="#olcutler">Ölçütler tablosu</a><a href="#formuller">Sık kullanılan dönüşümler</a><a href="#yorum">Sonuç nasıl okunur?</a><a href="#apa">APA 7'ye göre nasıl yazılır?</a><a href="#hatalar">Sık yapılan hatalar</a><a href="#sorular">Sık sorulan sorular</a><a href="#kaynakca">Kaynakça</a></aside></div>
+</article>
+</main>
+<footer class="alt"><div class="sar"><p><b>Acadex Analiz</b> · <a href="../../stat/">Stat</a> · <a href="../../sem/">SEM</a> · <a href="../../pls/">PLS</a> · <a href="../../power/">Power</a> · <a href="../../rehber/">Rehber</a> · <a href="../../dogruluk/">Doğruluk</a></p><p>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir.</p></div></footer>
+</body>
+</html>

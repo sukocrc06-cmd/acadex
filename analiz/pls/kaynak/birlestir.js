@@ -11,7 +11,7 @@
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname;
-const SIRA = ['../../stat/kaynak/io.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', 'ornek-veri.js', 'pls-motor.js', 'pls-ek.js', '../../sem/kaynak/sem-process.js', '../../sem/kaynak/sem-rapor.js', 'pls-model.js', 'pls-cikti.js', 'pls-tuval.js', 'pls-app.js'];
+const SIRA = ['../../stat/kaynak/io.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/kurulum.js', '../../ortak/bilgi.js', 'ornek-veri.js', 'pls-motor.js', 'pls-ek.js', '../../sem/kaynak/sem-process.js', '../../sem/kaynak/sem-rapor.js', 'pls-model.js', 'pls-cikti.js', 'pls-tuval.js', 'pls-app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const temiz = (t) => t.replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, '');
@@ -20,7 +20,7 @@ const uret = () => {
   const ek = 'const EK_KAYNAK = ' + JSON.stringify(temiz(oku('pls-ek.js')) + '\n' + temiz(oku('../../sem/kaynak/sem-process.js'))).replace(/<\//g, '<\\/') + ';';
   const js = motor + '\n' + ek + '\n' + temiz(SIRA.map(oku).join('\n'));
   if (/<\/script/i.test(js)) throw new Error('betik içinde </script> var');
-  const sayfa = oku('sayfa.html');
+  const sayfa = require('../../../tools/analiz-tanit.js').uygula('pls', oku('sayfa.html')); /* 26.12.2026: arama başlığı, paylaşım kartı, #tanit metni */
   if (!sayfa.includes('/*CSS*/') || !sayfa.includes('/*JS*/')) throw new Error('şablon işareti eksik');
   return sayfa.replace('/*CSS*/', () => oku('style.css')).replace('/*JS*/', () => js);
 };

@@ -8,7 +8,7 @@
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname;
-const SIRA = ['stats.js', 'stats2.js', 'io.js', 'charts.js', 'analyses.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js', 'stats11.js', 'analyses2.js', 'analyses3.js', 'analyses4.js', 'data5.js', 'analyses6.js', 'analyses7.js', 'analyses9.js', 'analyses10.js', 'analyses11.js', 'ek7.js', 'ek8.js', 'ek11.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/bilgi.js', 'ek12.js', 'karar.js', 'ek13.js', 'guc-kopru.js', 'app.js'];
+const SIRA = ['stats.js', 'stats2.js', 'io.js', 'charts.js', 'analyses.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js', 'stats11.js', 'analyses2.js', 'analyses3.js', 'analyses4.js', 'data5.js', 'analyses6.js', 'analyses7.js', 'analyses9.js', 'analyses10.js', 'analyses11.js', 'ek7.js', 'ek8.js', 'ek11.js', '../../ortak/tr-araclar.js', '../../ortak/marka.js', '../../ortak/kurulum.js', '../../ortak/bilgi.js', 'ek12.js', 'karar.js', 'ek13.js', 'guc-kopru.js', 'app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const js = SIRA.map(oku).join('\n')
@@ -19,7 +19,7 @@ const uret = () => {
     .replace("if (typeof module !== 'undefined') module.exports = BILGI;", '')
     .replace("if (typeof module !== 'undefined') module.exports = KARAR;", '');
   if (/<\/script/i.test(js)) throw new Error('betik içinde </script> var');
-  const sayfa = oku('sayfa.html');
+  const sayfa = require('../../../tools/analiz-tanit.js').uygula('stat', oku('sayfa.html')); /* 26.12.2026: arama başlığı, paylaşım kartı, #tanit metni */
   if (!sayfa.includes('/*CSS*/') || !sayfa.includes('/*JS*/')) throw new Error('şablon işareti eksik');
   return sayfa.replace('/*CSS*/', () => oku('style.css')).replace('/*JS*/', () => js);
 };

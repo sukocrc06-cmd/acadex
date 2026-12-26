@@ -72,7 +72,7 @@ t('A7 tarayıcı uygulaması: ham veri sunucuya gitmez (yalnız tablolar + APA),
   assert.match(d, /functions\.invoke\(AI\.FN/); assert.match(d, /FN: 'analiz-acikla'/); assert.match(d, /aiYukle\('\/js\/supabase-config\.js'\)/);
   const html = read('analiz/stat/index.html'), uzak = [...html.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]);
   /* acadex.com.tr yalnız metin olarak geçer (Faz 8 kaynakça girdisi ve paket BENIOKU'su); yükleme değildir */
-  for (const u of new Set(uzak)) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/acadex\.com\.tr$/, u);
+  for (const u of new Set(uzak)) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/(www\.)?acadex\.com\.tr$|^https:\/\/schema\.org$/, u); /* www. ve schema.org: arama başlığı (tools/analiz-tanit.js), yükleme değil */
   assert.doesNotMatch(html, /(src|href)=["'`]https:\/\/acadex\.com\.tr/);
 });
 

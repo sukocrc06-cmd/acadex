@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapısal Eşitlik Modeli (YEM / SEM): Adım Adım Rehber</title>
+<meta name="description" content="Yapısal eşitlik modellemesi nedir, ölçüm modeli ile yapısal model farkı ne, CB-SEM mi PLS-SEM mi seçilir? İki aşamalı yaklaşım ve raporlama.">
+<link rel="canonical" href="https://www.acadex.com.tr/analiz/rehber/yapisal-esitlik-modeli/">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../../analiz.webmanifest">
+<meta name="theme-color" content="#0b1226">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Acadex">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Yapısal Eşitlik Modeli (YEM / SEM): Adım Adım Rehber">
+<meta property="og:description" content="Yapısal eşitlik modellemesi nedir, ölçüm modeli ile yapısal model farkı ne, CB-SEM mi PLS-SEM mi seçilir? İki aşamalı yaklaşım ve raporlama.">
+<meta property="og:url" content="https://www.acadex.com.tr/analiz/rehber/yapisal-esitlik-modeli/">
+<meta property="og:image" content="https://www.acadex.com.tr/assets/analiz/og-rehber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.acadex.com.tr/analiz/rehber/yapisal-esitlik-modeli/#sayfa","url":"https://www.acadex.com.tr/analiz/rehber/yapisal-esitlik-modeli/","inLanguage":"tr-TR","image":"https://www.acadex.com.tr/assets/analiz/og-rehber.png","publisher":{"@id":"https://www.acadex.com.tr/#org"},"@type":"Article","headline":"Yapısal Eşitlik Modeli (YEM / SEM): Adım Adım Rehber","description":"Yapısal eşitlik modellemesi nedir, ölçüm modeli ile yapısal model farkı ne, CB-SEM mi PLS-SEM mi seçilir? İki aşamalı yaklaşım ve raporlama.","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@id":"https://www.acadex.com.tr/#org"},"mainEntityOfPage":"https://www.acadex.com.tr/analiz/rehber/yapisal-esitlik-modeli/"},{"@type":"Organization","@id":"https://www.acadex.com.tr/#org","name":"Acadex","url":"https://www.acadex.com.tr/","logo":"https://www.acadex.com.tr/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acadex Analiz","item":"https://www.acadex.com.tr/analiz/"},{"@type":"ListItem","position":2,"name":"Rehber","item":"https://www.acadex.com.tr/analiz/rehber/"},{"@type":"ListItem","position":3,"name":"Yapısal eşitlik modeli (YEM / SEM)","item":"https://www.acadex.com.tr/analiz/rehber/yapisal-esitlik-modeli/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../rehber/rehber.css?v=20261226">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="sar"><a class="logo" href="../../"><img src="../../logo.svg" width="28" height="28" alt="">Acadex <small>Analiz</small></a><nav aria-label="Ana menü"><a href="../../rehber/">Rehber</a><a href="../../dogruluk/">Doğruluk</a><a class="dg1" href="../../sem/">Acadex SEM'i aç</a></nav></div></header>
+<main id="icerik" class="sar">
+<nav class="iz2" aria-label="Sayfa yolu"><a href="/analiz/">Acadex Analiz</a> <i>/</i> <a href="/analiz/rehber/">Rehber</a> <i>/</i> <span aria-current="page">Yapısal eşitlik modeli (YEM / SEM)</span></nav>
+<article>
+<h1>Yapısal eşitlik modeli (YEM / SEM)</h1>
+<p class="kun">Acadex Analiz ekibi · Güncelleme: <time datetime="2026-12-26">26 Aralık 2026</time></p>
+<div class="kisa"><b>Kısa cevap</b><p>Yapısal eşitlik modellemesi (YEM, SEM), ölçek boyutları gibi doğrudan ölçülemeyen değişkenler arasındaki ilişkileri ölçüm hatasını ayırarak tek modelde sınar. Yaygın yol iki aşamalıdır: önce ölçüm modeli (DFA) doğrulanır, sonra hipotezlerdeki yollar eklenir (Anderson ve Gerbing, 1988).</p></div>
+<div class="iki"><div class="govde">
+<section id="ne-zaman"><h2>Ne zaman kullanılır?</h2><ul><li>Hipotezlerinizde birden çok bağımlı değişken var.</li><li>Değişkenler çok maddeli ölçeklerle ölçülüyor.</li><li>Aracılık içeren zincirler sınanıyor.</li></ul></section>
+<section id="varsayimlar"><h2>Varsayımlar</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Varsayım</th><th scope="col">Nasıl bakılır?</th><th scope="col">Sağlanmazsa</th></tr></thead><tbody><tr><th scope="row">Kuramsal temel</th><td>Her ok bir hipoteze dayanmalı</td><td>Veriden model aramak keşfediciliktir; böyle raporlayın</td></tr><tr><th scope="row">Tanımlı model</th><td>Serbestlik derecesi sıfır ya da büyük olmalı</td><td>Boyut başına en az üç gösterge kullanın</td></tr><tr><th scope="row">Yeterli örneklem</th><td>Yaygın öneri en az 200; karmaşık modelde daha çok</td><td>Güç analizi yapın</td></tr><tr><th scope="row">Çok değişkenli normallik</th><td>Mardia katsayısı</td><td>Bootstrap ya da sağlam kestirim</td></tr></tbody></table></div></section>
+<section id="olcutler"><h2>CB-SEM mi, PLS-SEM mi?</h2><div class="tk"><table class="metin"><thead><tr><th scope="col">Soru</th><th scope="col">CB-SEM (Acadex SEM)</th><th scope="col">PLS-SEM (Acadex PLS)</th></tr></thead><tbody><tr><th scope="row">Amaç</th><td>Kuramı sınamak ve doğrulamak</td><td>Yordamak, kuram geliştirmek</td></tr><tr><th scope="row">Model uyumu</th><td>χ², CFI, RMSEA, SRMR temel ölçüttür</td><td>R², yordama gücü öne çıkar</td></tr><tr><th scope="row">Biçimlendirici yapı</th><td>Kurulması zordur</td><td>Doğrudan kurulur</td></tr><tr><th scope="row">Dağılım</th><td>ML normallik varsayar; sağlam yöntemler var</td><td>Normallik varsaymaz, bootstrap kullanır</td></tr></tbody></table></div><p class="tn"><i>Not.</i> Seçim örneklem küçüklüğüyle değil, araştırma amacıyla gerekçelendirilmelidir (Hair ve ark., 2019).</p></section>
+<section id="adimlar"><h2>Adım adım</h2><ol><li>Modeli kurama göre çizin.</li><li>Ölçüm modelini (DFA) sınayın: yükler, CR, AVE, ayırt edici geçerlik.</li><li>Hipotez yollarını ekleyip yapısal modeli çalıştırın.</li><li>Uyum indekslerini, standart yol katsayılarını (β) ve R² değerlerini okuyun.</li><li>Dolaylı etkileri bootstrap güven aralığıyla sınayın.</li></ol></section>
+<section id="yorum"><h2>Sonuç nasıl okunur?</h2><ul><li>Önce uyum, sonra yollar okunur. Uyumu kötü modelin katsayıları yorumlanmaz.</li><li>β standart yoldur: öncüldeki 1 standart sapmalık artışa karşılık sonuçtaki değişim.</li><li>Anlamlı yol nedensellik kanıtı değildir; nedenselliği araştırma deseni destekler.</li></ul></section>
+<section id="apa"><h2>APA 7'ye göre nasıl yazılır?</h2><blockquote class="apa">Yapısal model veriye iyi uyum göstermiştir, χ²(52) = 104.35, p &lt; .001, CFI = .96, RMSEA = .05, SRMR = .05. Algılanan kalite memnuniyeti (β = .58, p &lt; .001), memnuniyet de sadakati (β = .47, p &lt; .001) olumlu yönde yordamıştır. Model sadakatteki değişimin %22'sini açıklamaktadır.</blockquote><p class="tn">Örnekteki sayılar kurgusaldır.</p></section>
+<section id="hatalar"><h2>Sık yapılan hatalar</h2><ul><li>Ölçüm modelini sınamadan yapısal modele geçmek.</li><li>Eşit uyum veren başka modellerin olabileceğini görmezden gelmek.</li><li>Uyumu düzeltmek için kuramsız ok eklemek.</li></ul></section>
+<section id="sorular"><h2>Sık sorulan sorular</h2><h3>AMOS şart mı?</h3><p>Hayır. Aynı kestirim yöntemini (en çok olabilirlik) kullanan programlar aynı sonuçları verir. Hangi yazılımı ve sürümünü kullandığınızı yazmanız yeterlidir.</p><h3>Küçük örneklemde PLS-SEM seçilebilir mi?</h3><p>Yalnız küçük örneklem gerekçesi artık yeterli sayılmaz. PLS-SEM'de de en az örneklem hesaplanmalıdır.</p></section>
+<section id="kaynakca"><h2>Kaynakça</h2><ul class="kay"><li>Anderson, J. C. ve Gerbing, D. W. (1988). Structural equation modeling in practice: A review and recommended two-step approach. Psychological Bulletin, 103(3), 411–423. <a href="https://doi.org/10.1037/0033-2909.103.3.411" rel="noopener">https://doi.org/10.1037/0033-2909.103.3.411</a></li><li>Hair, J. F., Risher, J. J., Sarstedt, M. ve Ringle, C. M. (2019). When to use and how to report the results of PLS-SEM. European Business Review, 31(1), 2–24. <a href="https://doi.org/10.1108/EBR-11-2018-0203" rel="noopener">https://doi.org/10.1108/EBR-11-2018-0203</a></li></ul></section>
+<section class="cagri"><h2>Kendi verinizle deneyin</h2><p>Acadex SEM'de modelinizi çizin, çalıştırın; tablolar ve rapor metni hazır gelir. Hesap tarayıcınızda yapılır, kurulum gerekmez.</p><p><a class="dg1" href="../../sem/">Acadex SEM'i aç</a></p></section>
+<nav class="ilg" aria-label="İlgili rehberler"><h2>İlgili rehberler</h2><ul><li><a href="../dogrulayici-faktor-analizi/">Doğrulayıcı faktör analizi (DFA)</a></li><li><a href="../pls-sem/">PLS-SEM</a></li><li><a href="../araci-degisken-analizi/">Aracı değişken analizi</a></li></ul></nav>
+</div><aside class="ick" aria-label="Bu sayfada"><b>Bu sayfada</b><a href="#ne-zaman">Ne zaman kullanılır?</a><a href="#varsayimlar">Varsayımlar</a><a href="#olcutler">CB-SEM mi, PLS-SEM mi?</a><a href="#adimlar">Adım adım</a><a href="#yorum">Sonuç nasıl okunur?</a><a href="#apa">APA 7'ye göre nasıl yazılır?</a><a href="#hatalar">Sık yapılan hatalar</a><a href="#sorular">Sık sorulan sorular</a><a href="#kaynakca">Kaynakça</a></aside></div>
+</article>
+</main>
+<footer class="alt"><div class="sar"><p><b>Acadex Analiz</b> · <a href="../../stat/">Stat</a> · <a href="../../sem/">SEM</a> · <a href="../../pls/">PLS</a> · <a href="../../power/">Power</a> · <a href="../../rehber/">Rehber</a> · <a href="../../dogruluk/">Doğruluk</a></p><p>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir.</p></div></footer>
+</body>
+</html>

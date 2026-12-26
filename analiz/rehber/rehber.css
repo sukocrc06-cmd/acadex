@@ -1,0 +1,47 @@
+/* Acadex Analiz · rehber ve doğruluk sayfaları (26.12.2026). Okuma sayfası: açık zemin, koyu tema sistem tercihine göre. */
+:root{--bg:#f7f8fc;--panel:#fff;--ink:#121a2f;--mute:#56607c;--line:#dfe4ef;--acc:#0b6f8a;--acbg:#e4f4f8;--c1:#0b7f9c;--c2:#d6336c;--c3:#b45309;--serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1020;--panel:#111a31;--ink:#e8edfb;--mute:#a0abcb;--line:#26324f;--acc:#5fdcf2;--acbg:#10273a;--c1:#4de8ff;--c2:#ff7ab5;--c3:#ffc24d}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.sar{max-width:1120px;margin:0 auto;padding:0 22px}
+.atla{position:absolute;left:-999px}.atla:focus{left:12px;top:12px;background:var(--panel);padding:10px 16px;z-index:9}
+.ust{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.ust .sar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}.logo small{color:var(--acc);font-weight:700}
+.ust nav{display:flex;align-items:center;gap:20px;font-size:.92rem;font-weight:700}.ust nav a:not(.dg1){color:var(--ink);text-decoration:none}
+.dg1,.dg2{display:inline-block;border-radius:10px;padding:10px 18px;font-weight:800;font-size:.92rem;text-decoration:none}
+.dg1{background:var(--ink);color:var(--bg)}.dg2{border:1.5px solid var(--acc);color:var(--acc)}
+.iz2{font-size:.85rem;color:var(--mute);padding:26px 0 0}.iz2 a{color:var(--mute)}.iz2 i{opacity:.5;font-style:normal;margin:0 3px}
+h1{font:400 clamp(2.1rem,5vw,3.3rem)/1.1 var(--serif);letter-spacing:-.01em;margin:14px 0 10px;max-width:22ch;text-wrap:balance}
+article h1{max-width:24ch}
+.kun{color:var(--mute);font-size:.9rem;margin-bottom:22px}
+.gir{font-size:1.12rem;color:var(--mute);max-width:62ch;margin-bottom:22px}
+.kisa{background:var(--acbg);border-radius:16px;padding:20px 24px;max-width:780px;font-size:1.08rem}.kisa b{color:var(--acc);font-size:.9rem}
+.iki{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:70px;align-items:start}
+.govde{min-width:0}
+section{margin-top:46px}h2{font:400 1.9rem/1.2 var(--serif);margin-bottom:14px}h3{font-size:1.05rem;font-weight:800;margin:22px 0 4px}
+p+p{margin-top:12px}ul,ol{padding-left:1.3em}li{margin:7px 0}li::marker{color:var(--acc);font-weight:700}
+.hip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.hip div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.hip dt{font-weight:800;font-size:.85rem}.hip dd{color:var(--mute);font-size:.96rem}
+table:not(.metin) td{white-space:nowrap}.dg1,.dg2{white-space:nowrap}
+.tk{overflow-x:auto;margin:14px 0 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.93rem;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+th,td{padding:9px 12px 9px 0;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}thead th{border-bottom:1px solid var(--ink);font-weight:800;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}tbody th{font-weight:600}
+table.metin th,table.metin td{text-align:left}table.metin tr+tr>*{border-top:1px solid var(--line)}
+.tn{font-size:.87rem;color:var(--mute);margin-top:9px}
+.kur{color:var(--mute);font-size:.9rem}
+.veri{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}.veri summary{cursor:pointer;font-weight:700;font-size:.92rem}.veri div{margin-top:8px}.veri dt{font-weight:700;font-size:.85rem}.veri dd{font:400 .86rem/1.6 var(--mono);color:var(--mute);overflow-wrap:anywhere}
+.gr{margin:20px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.gr svg{display:block;width:100%;height:auto}.gr text{font:500 12.5px var(--sans);fill:var(--mute)}.gr .et{font-weight:700;fill:var(--ink)}.gr .dg{font-weight:800;fill:var(--ink)}.gr .ic{font-weight:800;font-size:16px;fill:var(--bg)}.gr .iz{stroke:var(--line)}.gr figcaption{font-size:.85rem;color:var(--mute);padding:8px 4px 0}
+.apa{font:400 1.2rem/1.65 var(--serif);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.kay{list-style:none;padding:0;font-size:.93rem}.kay li{padding-left:1.8em;text-indent:-1.8em;overflow-wrap:anywhere}
+.cagri{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 28px}.cagri p+p{margin-top:16px}
+.ilg{margin:46px 0 0}.ilg ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.ilg li{margin:0}.ilg a{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:700;font-size:.92rem;text-decoration:none}
+.ick{position:sticky;top:92px;margin-top:46px;display:flex;flex-direction:column;gap:9px;font-size:.89rem}.ick a{color:var(--mute);text-decoration:none}.ick a:hover{color:var(--acc)}
+.dog{max-width:860px}
+.gb h2{margin-bottom:6px}.kl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}.kl li{margin:0;border-top:1px solid var(--line)}.kl a{display:block;padding:15px 0;text-decoration:none;color:var(--ink)}.kl b{display:block;color:var(--acc)}.kl span{color:var(--mute);font-size:.93rem;line-height:1.5;display:block}
+.alt{margin-top:80px;border-top:1px solid var(--line);padding:30px 0 44px;font-size:.87rem;color:var(--mute)}
+@media (max-width:940px){.iki{grid-template-columns:1fr;gap:0}.ick{display:none}}
+@media (max-width:640px){body{font-size:16px}.ust nav{gap:14px;font-size:.86rem}.ust nav a:not(.dg1){display:none}.ust nav a:first-child{display:inline}.dg1{padding:9px 14px}.hip,.kl{grid-template-columns:1fr}.kisa{padding:16px 18px}h2{font-size:1.65rem}table.metin{min-width:560px}.gr{overflow-x:auto}.gr svg{min-width:500px}.gr figcaption{position:sticky;left:0}section{margin-top:38px}}
+@media print{.ust,.ick,.cagri,.ilg,.alt{display:none}body{background:#fff;color:#000}}
