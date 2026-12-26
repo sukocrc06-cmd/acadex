@@ -13,8 +13,8 @@ U.css(`
 .st-kart{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:20px;background:var(--kart);border:1.5px solid var(--line);overflow:hidden;transition:transform .25s var(--spring),box-shadow .25s;color:var(--ink)}
 .st-kart:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(14,33,64,.16)}
 .st-kart .im{position:relative;background:linear-gradient(180deg,#EAF0F6,#F4F0E4);border-bottom:1px solid var(--line)}
-.st-kart .im svg{display:block;width:100%;height:auto}
-.st-kart .im .ax-halka{position:absolute;right:10px;top:10px;background:var(--kart);border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.st-kart .im .st-yapi,.st-kart .im img{display:block;width:100%;height:auto;aspect-ratio:360/220;object-fit:cover}
+.st-kart .im .ax-halka{position:absolute;width:54px;height:54px;color:var(--ink);right:10px;top:10px;background:var(--kart);border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .st-kart .bi{display:grid;gap:3px;padding:14px 16px 16px}
 .st-kart .bi b{font:800 18px/1.2 var(--bas);color:var(--lac)}
 .st-kart .bi small{color:var(--muted);font-size:13px}
@@ -98,7 +98,51 @@ U.css(`
 .st-vinc{animation:stVinc 6s ease-in-out infinite alternate;transform-origin:0 0}
 @keyframes stVinc{to{transform:translateX(-14px)}}
 @media (max-width:980px){.st-p,.st-iki{grid-template-columns:1fr}.st-sah{position:static}}
+/* 26.12.2026 · 3B maket masası (studyo-3b.js) */
+.st-kart .im img{animation:s3Gel .5s var(--ease)}@keyframes s3Gel{from{opacity:0}}
+.s3-kap{position:relative;border-radius:16px;overflow:hidden;margin:12px 0 0;background:#DFE6EA}
+.s3-kap.var{height:clamp(320px,56vh,560px)}.s3-kap.var>.st-yapi{display:none}
+.s3-tuval{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:0}.s3-tuval.tut{cursor:grabbing}
+.s3-yuk,.s3-hud,.s3-et{z-index:2}
+.s3-yuk{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(14,33,64,.78);color:#fff;font:600 12px var(--mono)}
+.s3-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink)}
+.s3-bar label{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}.s3-bar input[type=range]{flex:1;min-width:80px;accent-color:#D9A23A}
+.s3-bar output{min-width:104px;font:600 12.5px var(--mono);color:var(--muted)}
+.s3-bar select{padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--kart);color:var(--ink);font:600 13px "Instrument Sans",sans-serif}
+.s3-bar .at-btn{min-height:36px;padding:6px 12px}
+.st-sonuc .s3-kap.var{height:clamp(260px,42vh,400px);margin:0 0 12px}
+.s3-sek{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.s3-sek button{padding:8px 13px;min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:var(--kart);color:var(--ink);font-weight:600;font-size:13px}
+.s3-sek button[aria-pressed=true]{background:#16325C;border-color:#16325C;color:#fff}.s3-sek button:disabled{opacity:.45}.s3-sek i{flex:1}
+.s3-duz .s3-kap{margin:0}.s3-duz .s3-kap.var{height:clamp(340px,60vh,580px)}
+.s3-hud{position:absolute;left:12px;top:12px;display:grid;gap:6px;width:min(230px,56%);padding:10px 12px;border-radius:12px;background:rgba(14,33,64,.8);color:#fff;font-size:12px;pointer-events:none}
+.s3-hud div{display:grid;gap:3px}.s3-hud span{display:flex;justify-content:space-between;gap:8px}.s3-hud b{font:700 12px var(--mono)}
+.s3-hud i{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}.s3-hud i::after{content:'';display:block;height:100%;width:var(--p);background:#4CC38A;transition:width .2s}
+.s3-hud .no i::after{background:#FF6A4D}.s3-hud .no b{color:#FFB3A3}
+.s3-et{position:absolute;transform:translate(-50%,-130%);padding:5px 10px;border-radius:8px;background:#16325C;color:#fff;font:700 12.5px var(--mono);white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (max-width:640px){.s3-hud{width:176px;padding:7px 9px;gap:4px;font-size:10.5px;white-space:nowrap}.s3-hud b{font-size:10.5px}.s3-kap.var{height:clamp(270px,84vw,400px)}.s3-duz .s3-kap.var{height:clamp(320px,104vw,460px)}.st-sonuc .s3-kap.var{height:clamp(240px,72vw,320px)}}
+/* koyu tema: --lac zeminle aynı ton; stüdyoda yazı ve seçili durum okunur kalsın */
+body[data-tema="koyu"] .ax-sek button[aria-selected=true],body[data-tema="koyu"] .st-kat button[aria-pressed=true],body[data-tema="koyu"] .s3-sek button[aria-pressed=true]{background:#3F6FD8;border-color:#3F6FD8;color:#fff}
+body[data-tema="koyu"] :is(.st-kart .bi b,.st-kart.yeni b,.st-kunye h3,.st-kunye summary,.st-sah-a b,.st-eb h2,.st-son-in b,.st-hik,.kr-ust h3,.kr-bol h3){color:#A9C4F0!important}
+body[data-tema="koyu"] .st-kart.yeni{border-color:#3B557F}body[data-tema="koyu"] :is(.st-kart.yeni i,.st-ev .simdi i,.st-evre-et span.on){background:#3F6FD8;color:#fff}
+body[data-tema="koyu"] .st-ev i{color:#A9C4F0}body[data-tema="koyu"] .st-ev .ok i{color:#fff}body[data-tema="koyu"] :is(.st-ev .simdi,.st-ev button:hover:not(:disabled),.st-son-in){border-color:#3F6FD8}
+body[data-tema="koyu"] .st-sah{background:linear-gradient(180deg,#1B2740,#161D2B)}body[data-tema="koyu"] .st-hik{background:#2A2A22}
+body[data-tema="koyu"] .ax-halka[style*="16325C"]{--hr:#7FA6E8!important}body[data-tema="koyu"] .st-bl b{filter:brightness(1.7)}
+body[data-tema="koyu"] .ax-olc div.ok{background:#14291F}body[data-tema="koyu"] .ax-olc div.no{background:#2E1B18}
+body[data-tema="koyu"] .st-evre-et span:not(.on){background:rgba(255,255,255,.07)}
+body[data-tema="koyu"] :is(.st-tip button,.st-q button,.st-kav button,.st-lst button,.st-bl button,.st-sis button){background:#111722;color:var(--ink)}
+body[data-tema="koyu"] :is(.st-tip button,.st-q button,.st-kav button,.st-sis button)[aria-pressed=true],body[data-tema="koyu"] .st-lst button.sec{background:#20345A;border-color:#3F6FD8;box-shadow:none}
+body[data-tema="koyu"] .st-q button.iyi{background:#173A2A;border-color:#2E8A5A}body[data-tema="koyu"] .st-q button.zay{background:#45201C;border-color:#C8573A}
 `);
+/* 3B maket: yalnız gerekince iner; WebGL2 yoksa, dosya inmezse ya da bağlam koparsa izometrik çizim (yapi) yerinde kalır */
+var U3 = null, U3S = null, AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], YOL3 = (document.currentScript && document.currentScript.src || 'studyo.js').replace(/[^\/]*$/, '') + 'studyo-3b.js?v=1';
+var gl2 = (function () { var v = null; return function () { if (v == null) { try { v = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { v = false; } } return v; }; })();
+var u3 = function () { if (!U3S) U3S = !gl2() || !window.STGEO ? Promise.resolve(null) : import(YOL3).then(function (m) { U3 = m; return m; }, function (e) { if (window.console) console.warn('[stüdyo 3B]', e && e.message); return null; }); return U3S; };
+/* kap içine maketi kurar; f(api) hazır olunca. oynat: açılınca canlandırılacak evre */
+var maket = function (kap, p, o, f) {
+  o = o || {}; if (!kap || !gl2()) return; var y = document.createElement('span'); y.className = 's3-yuk'; y.textContent = '3B maket hazırlanıyor…'; kap.appendChild(y); kap.classList.add('var');
+  u3().then(function (m) { y.remove(); if (!kap.isConnected) return; var api = null; try { api = m && m.pano(kap, p, { kh: khOf(p), u: o.u, degis: o.degis, basla: o.basla, filmBitti: o.filmBitti, hata: function () { kap.classList.remove('var'); } }); } catch (e) { if (window.console) console.warn('[stüdyo 3B]', e); } if (!api) { kap.classList.remove('var'); return; } if (f) f(api); if (o.oynat) api.oynat(o.oynat); });
+};
 
 /* ---------------- veri: şehirler, iklim, yapı tipleri, taşıyıcı sistemler ---------------- */
 var SEHIR = [['Diyarbakır', 'sk'], ['Şanlıurfa', 'sk'], ['Mardin', 'sk'], ['Antalya', 'sn'], ['Mersin', 'sn'], ['Adana', 'sn'], ['İstanbul', 'il'], ['İzmir', 'il'], ['Bursa', 'il'], ['Trabzon', 'il'], ['Ankara', 'ka'], ['Konya', 'ka'], ['Eskişehir', 'ka'], ['Erzurum', 'so'], ['Kars', 'so'], ['Sivas', 'so']];
@@ -344,11 +388,12 @@ var basl = function (p, i) { var e = EV[i]; return '<header class="st-eb"><butto
 var evKaydet = function (p, id, veri, puan) { veri.p = Math.max(0, Math.min(100, Math.round(puan))); p.ev[id] = veri; p.son = Date.now(); kaydet(); return veri.p; };
 var sonuc = function (g, p, i, puan, notlar) {
   var k = $('.st-sonuc', g); k.hidden = false;
-  k.innerHTML = '<div class="st-son-in">' + U.halka(puan / 100, 84, puan >= 70 ? '#2E8A5A' : puan >= 50 ? '#D9A23A' : '#C8573A') + '<div style="flex:1"><span class="k">evre kaydedildi</span><b style="display:block;font:800 22px var(--bas);color:var(--lac)">' + X(EV[i].ad) + ': %' + puan + '</b><ul>' + notlar.map(function (n) { return '<li class="' + (n[0] ? '' : 'no') + '">' + X(n[1]) + '</li>'; }).join('') + '</ul><div class="at-row">' + (i < EV.length - 1 ? '<button type="button" class="at-btn pri" data-sonraki>Sonraki evre: ' + X(EV[i + 1].ad) + ' →</button>' : '') + '<button type="button" class="at-btn" data-pano>Proje panosu</button><button type="button" class="at-btn ince" data-tekrar>Bu evreyi yeniden yap</button></div></div></div>';
+  k.innerHTML = '<div class="s3-kap" data-s3>' + yapi(p, { w: 640, h: 300 }) + '</div><div class="st-son-in">' + U.halka(puan / 100, 84, puan >= 70 ? '#2E8A5A' : puan >= 50 ? '#D9A23A' : '#C8573A') + '<div style="flex:1"><span class="k">evre kaydedildi</span><b style="display:block;font:800 22px var(--bas);color:var(--lac)">' + X(EV[i].ad) + ': %' + puan + '</b><ul>' + notlar.map(function (n) { return '<li class="' + (n[0] ? '' : 'no') + '">' + X(n[1]) + '</li>'; }).join('') + '</ul><div class="at-row">' + (i < EV.length - 1 ? '<button type="button" class="at-btn pri" data-sonraki>Sonraki evre: ' + X(EV[i + 1].ad) + ' →</button>' : '') + '<button type="button" class="at-btn" data-pano>Proje panosu</button><button type="button" class="at-btn ince" data-tekrar>Bu evreyi yeniden yap</button></div></div></div>';
   var sn = $('[data-sonraki]', k); if (sn) sn.onclick = function () { evreAc(p, i + 1); };
   $('[data-tekrar]', k).onclick = function () { evreAc(p, i); };
   $$('[data-pano]', k).forEach(function (b) { b.onclick = function () { pano(p); }; });
   if (puan >= 70) A.damga('%' + puan);
+  maket($('[data-s3]', k), p, { oynat: EV[i].id, u: 3.3 });
   try { k.scrollIntoView({ behavior: A.RM ? 'auto' : 'smooth', block: 'center' }); } catch (e) { }
 };
 
@@ -425,9 +470,11 @@ EVF.kutle = function (g, p, i) {
   var a = p.arsa, I = p.imar, T = TIP[p.tip], V = gor(a.G, a.D), dg = yyDogru(p), Aa = a.G * a.D, br = brutAlan(p);
   var B = bloklar(p).map(function (b) { return { x: b.x, y: b.y, w: b.w, d: b.d, kat: b.kat }; });
   var RENK = ['#2E5E78', '#C8573A', '#4E7A4A', '#7A4A7A'];
-  g.innerHTML = basl(p, i) + '<div class="st-iki"><div><svg class="ax-tuval st-svg" viewBox="0 0 720 480">' + zemin(p, V) + '<rect x="' + V.x(dg[0]) + '" y="' + V.y(dg[1]) + '" width="' + (dg[2] - dg[0]) * V.s + '" height="' + (dg[3] - dg[1]) * V.s + '" fill="rgba(217,162,58,.1)" stroke="#C8573A" stroke-dasharray="8 5" stroke-width="1.6"/><g class="st-bk"></g></svg><p class="at-not">Boş alanda sürükleyerek blok çiz (en çok 4). Bloğu tutup taşı, sağ alt köşeden boyutlandır. 0,5 m ızgaraya oturur.</p><div class="ax-olc st-o"></div></div>' +
-    '<div class="st-yanp"><div class="st-q"><p>Bloklar</p><div class="st-bl"></div></div><div class="st-q" style="padding:6px"><div class="st-iso"></div></div><div class="st-q"><p>Program</p><p class="at-not" style="margin:0">Net ' + netAlan(p) + ' m² + %20 dolaşım = <b>brüt ' + br + ' m²</b>. Kat yüksekliği ' + tr(T.kh, 1) + ' m kabul edilir.</p></div><button type="button" class="at-btn pri" data-kontrol>Kütleyi kaydet</button></div></div><div class="st-sonuc" hidden></div>';
-  var svg = $('svg', g), Gk = $('.st-bk', svg);
+  g.innerHTML = basl(p, i) + '<div class="st-iki"><div><div class="s3-duz" hidden><div class="s3-sek"><button type="button" data-ar="cek" aria-pressed="true">↕ Çek-it</button><button type="button" data-ar="tasi" aria-pressed="false">✥ Taşı</button><button type="button" data-ar="ekle" aria-pressed="false">+ Blok çiz</button><button type="button" data-geri disabled>↶ Geri al</button><button type="button" data-ust>Üstten bak</button><i></i><button type="button" data-g2>2B plana geç</button></div><div class="s3-kap" data-s3></div><p class="at-not" data-a3></p></div><div class="s3-iki"><div class="s3-sek" data-s2 hidden><i></i><button type="button" data-g3>3B makete geç</button></div><svg class="ax-tuval st-svg" viewBox="0 0 720 480">' + zemin(p, V) + '<rect x="' + V.x(dg[0]) + '" y="' + V.y(dg[1]) + '" width="' + (dg[2] - dg[0]) * V.s + '" height="' + (dg[3] - dg[1]) * V.s + '" fill="rgba(217,162,58,.1)" stroke="#C8573A" stroke-dasharray="8 5" stroke-width="1.6"/><g class="st-bk"></g></svg><p class="at-not">Boş alanda sürükleyerek blok çiz (en çok 4). Bloğu tutup taşı, sağ alt köşeden boyutlandır. 0,5 m ızgaraya oturur.</p></div><div class="ax-olc st-o"></div></div>' +
+    '<div class="st-yanp"><div class="st-q"><p>Bloklar</p><div class="st-bl"></div></div><div class="st-q" data-isok style="padding:6px"><div class="st-iso"></div></div><div class="st-q"><p>Program</p><p class="at-not" style="margin:0">Net ' + netAlan(p) + ' m² + %20 dolaşım = <b>brüt ' + br + ' m²</b>. Kat yüksekliği ' + tr(T.kh, 1) + ' m kabul edilir.</p></div><button type="button" class="at-btn pri" data-kontrol>Kütleyi kaydet</button></div></div><div class="st-sonuc" hidden></div>';
+  var svg = $('.st-svg', g), Gk = $('.st-bk', svg), d3 = null, gec = [], uc = false;
+  var kop = function () { return B.map(function (b) { return { x: b.x, y: b.y, w: b.w, d: b.d, kat: b.kat }; }); };
+  var gecYaz = function (e) { gec.push(e); if (gec.length > 40) gec.shift(); $('[data-geri]', g).disabled = false; };
   var olc = function () {
     var PA = zr(p) === 'zor' ? .95 : zr(p) === 'kolay' ? .8 : .9, PB = zr(p) === 'zor' ? 1.25 : zr(p) === 'kolay' ? 1.6 : 1.35, tb = taban(B), ins = insaat(B), ks = katSay(B), hh = ks * T.kh, ic = B.every(function (b) { return b.x >= dg[0] - .01 && b.y >= dg[1] - .01 && b.x + b.w <= dg[2] + .01 && b.y + b.d <= dg[3] + .01; });
     return [['Taban alanı', tr(tb, 0) + ' / ' + tr(Aa * I.taks, 0) + ' m²', B.length && tb <= Aa * I.taks + .01, 'TAKS ' + tr(I.taks)], ['İnşaat alanı', tr(ins, 0) + ' / ' + tr(Aa * I.kaks, 0) + ' m²', B.length && ins <= Aa * I.kaks + .01, 'KAKS ' + tr(I.kaks)], ['Program', tr(ins, 0) + ' / ' + br + ' m²', ins >= br * PA && ins <= br * PB, '%' + Math.round(PA * 100) + '–' + Math.round(PB * 100) + ' arası'], ['Yükseklik', tr(hh, 1) + ' / ' + tr(I.hmax, 1) + ' m', B.length && hh <= I.hmax, ks + ' kat'], ['Sınır içinde', ic ? 'evet' : 'hayır', B.length && ic, 'yapı yaklaşma']].concat(a.agac ? [['Korunan ağaç', agacCak(B, a) ? 'taca giriyor' : 'korunuyor', B.length && !agacCak(B, a), 'taç alanı boş']] : []);
@@ -436,11 +483,21 @@ EVF.kutle = function (g, p, i) {
     Gk.innerHTML = B.map(function (b, j) { var x = V.x(b.x), y = V.y(b.y), w = b.w * V.s, h = b.d * V.s; return '<g><rect class="st-blok" data-b="' + j + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + RENK[j] + '" fill-opacity=".28" stroke="' + RENK[j] + '" stroke-width="2.4"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 - 2) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + RENK[j] + '" pointer-events="none">' + 'ABCD'[j] + ' · ' + b.kat + ' kat</text><text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 14) + '" text-anchor="middle" font-size="11" fill="#1B2433" pointer-events="none">' + tr(b.w, 1) + ' × ' + tr(b.d, 1) + ' m</text><rect class="st-tut" data-r="' + j + '" x="' + (x + w - 9) + '" y="' + (y + h - 9) + '" width="16" height="16" rx="3" fill="#fff" stroke="' + RENK[j] + '" stroke-width="2.4"/></g>'; }).join('');
     $('.st-bl', g).innerHTML = B.length ? B.map(function (b, j) { return '<div><span><b style="color:' + RENK[j] + '">Blok ' + 'ABCD'[j] + '</b> ' + tr(b.w, 1) + ' × ' + tr(b.d, 1) + ' m</span><button type="button" data-kat="' + j + ':-1" aria-label="Kat azalt">−</button><b>' + b.kat + ' kat</b><button type="button" data-kat="' + j + ':1" aria-label="Kat artır">+</button><button type="button" data-bs="' + j + '" aria-label="Bloğu sil">✕</button></div>'; }).join('') : '<p class="at-not" style="margin:0">Henüz blok yok. Arsada sürükleyerek çiz.</p>';
     $('.st-o', g).innerHTML = olc().map(function (o) { return '<div class="' + (o[2] ? 'ok' : 'no') + '"><small>' + X(o[0]) + ' · ' + X(o[3]) + '</small><b>' + X(o[1]) + '</b></div>'; }).join('');
-    $('.st-iso', g).innerHTML = yapi(p, { B: B, w: 320, h: 240 });
-    $$('[data-kat]', g).forEach(function (bt) { bt.onclick = function () { var v = bt.getAttribute('data-kat').split(':'), b = B[+v[0]]; b.kat = Math.max(1, Math.min(6, b.kat + (+v[1]))); ciz(); }; });
-    $$('[data-bs]', g).forEach(function (bt) { bt.onclick = function () { B.splice(+bt.getAttribute('data-bs'), 1); ciz(); }; });
+    if (!uc) $('.st-iso', g).innerHTML = yapi(p, { B: B, w: 320, h: 240 });
+    if (d3) { d3.ciz(); hud(); }
+    $$('[data-kat]', g).forEach(function (bt) { bt.onclick = function () { var v = bt.getAttribute('data-kat').split(':'), b = B[+v[0]]; gecYaz(kop()); b.kat = Math.max(1, Math.min(6, b.kat + (+v[1]))); ciz(); }; });
+    $$('[data-bs]', g).forEach(function (bt) { bt.onclick = function () { gecYaz(kop()); B.splice(+bt.getAttribute('data-bs'), 1); ciz(); }; });
   };
+  /* 3B kütle kurma: aynı B üstünde çalışır; 2B plan yanında durur */
+  var hud = function () { var k = $('.s3-hud', g); if (!k) return; var O = olc(), oran = [taban(B) / (Aa * I.taks), insaat(B) / (Aa * I.kaks), insaat(B) / br, katSay(B) * T.kh / I.hmax]; k.innerHTML = [0, 1, 2, 3].map(function (j) { return '<div class="' + (O[j][2] ? '' : 'no') + '"><span>' + ['Taban (TAKS)', 'İnşaat (KAKS)', 'Program', 'Yükseklik'][j] + '<b>' + X(O[j][1]) + '</b></span><i style="--p:' + Math.min(100, Math.round(oran[j] * 100)) + '%"></i></div>'; }).join(''); };
+  var AN = { cek: 'Bir yüzeyi tutup çek: yan yüz bloğu uzatır, üst yüz kat ekler. Boşluktan sürükleyince maket döner. Saydam kutu imar sınırıdır; aşan yer kızarır.', tasi: 'Bloğu tutup arsada kaydır.', ekle: 'Arsanın üstünde sürükleyerek yeni blok çiz (en çok 4).' };
+  var arac = function (v) { if (d3) d3.arac(v); $$('[data-ar]', g).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ar') === v); }); $('[data-a3]', g).textContent = AN[v]; };
+  var gecis = function (v) { uc = v; $('.s3-duz', g).hidden = !v; $('.s3-iki', g).hidden = v; $('[data-isok]', g).hidden = v; $('[data-s2]', g).hidden = false; if (!v) { if (d3) { d3.kapat(); d3 = null; } ciz(); return; } var kap = $('[data-s3]', g); kap.classList.add('var'); kap.innerHTML = '<div class="s3-hud"></div>'; d3 = U3.duzenle(kap, { p: p, B: function () { return B; }, yaz: function (y) { B = y; }, kh: T.kh, sinir: dg, hmax: I.hmax, enCok: 4, katlar: Math.min(T.kat[1], 2), toast: A.toast, gecmis: function (e) { gecYaz(e); ciz(); }, aracBitti: arac, degis: hud, hata: function () { gecis(false); $('[data-s2]', g).hidden = true; } }); arac(B.length ? 'cek' : 'ekle'); ciz(); };
+  $$('[data-ar]', g).forEach(function (b) { b.onclick = function () { arac(b.getAttribute('data-ar')); }; });
+  $('[data-geri]', g).onclick = function () { if (!gec.length) return; B = gec.pop(); this.disabled = !gec.length; ciz(); };
+  $('[data-ust]', g).onclick = function () { if (d3) d3.ust(); }; $('[data-g2]', g).onclick = function () { gecis(false); }; $('[data-g3]', g).onclick = function () { gecis(true); };
   ciz();
+  u3().then(function (m) { if (!m || !svg.isConnected) return; try { gecis(true); g._s3 = d3; } catch (e) { if (window.console) console.warn('[stüdyo 3B]', e); d3 = null; gecis(false); $('[data-s2]', g).hidden = true; } });
   var mod = null;
   svg.addEventListener('pointerdown', function (e) {
     var c = U.nokta(svg, e), mx = snap(V.mx(c[0])), my = snap(V.my(c[1])), t = e.target;
@@ -461,6 +518,7 @@ EVF.kutle = function (g, p, i) {
     if (!B.length) { A.toast('Önce en az bir blok çiz.'); return; }
     var O = olc(), puan = O.filter(function (o) { return o[2]; }).length / O.length * 100;
     if (p.ev.kutle) { delete p.ev.plan; delete p.ev.aks; delete p.ev.imar; }   /* kütle değişti: geometriye bağlı evreler yeniden yapılmalı */
+    if (d3) { d3.kapat(); d3 = null; uc = false; $('.s3-duz', g).hidden = true; $('.s3-iki', g).hidden = false; $('[data-s2]', g).hidden = true; ciz(); }
     evKaydet(p, 'kutle', { B: B.map(function (b) { return { x: b.x, y: b.y, w: b.w, d: b.d, kat: b.kat }; }) }, puan);
     sonuc(g, p, i, Math.round(puan), O.map(function (o) { return [o[2], o[0] + ': ' + o[1] + ' (' + o[3] + ')']; }));
   };
@@ -702,10 +760,21 @@ var pano = function (p) {
   var g = A.simAc(p.ad, TIP[p.tip].ad + ' · ' + p.sehir, '#16325C'), n = tamam(p), simdi = EV.findIndex(function (e) { return !p.ev[e.id]; });
   A.puanYaz(n + '/9');
   g.innerHTML = '<div class="st-p"><aside class="st-yan">' + kunye(p) + '<ol class="st-ev">' + EV.map(function (e, j) { var v = p.ev[e.id], ac2 = acik(p, j); return '<li><button type="button" data-ev="' + j + '" class="' + (v ? 'ok' : j === simdi ? 'simdi' : '') + '"' + (ac2 ? '' : ' disabled') + '><i>' + (v ? '✓' : j + 1) + '</i><span><b>' + X(e.ad) + '</b><small>' + X(e.alt) + '</small></span><em>' + (v ? '%' + v.p : ac2 ? '' : '🔒') + '</em></button></li>'; }).join('') + '</ol><div class="at-row"><button type="button" class="at-btn ince" data-sil>Projeyi sil</button></div></aside>' +
-    '<section class="st-sah"><div class="st-sah-a"><div><span class="k">şantiye · evre ' + n + ' / 9</span><b>' + (p.bitti ? 'Yapı tamamlandı' : simdi >= 0 ? 'Sıradaki: ' + X(EV[simdi].ad) : '') + '</b></div>' + U.halka(n / 9, 64, '#16325C', n + '/9') + '</div>' + yapi(p, { w: 640, h: 500 }) + '<div class="st-evre-et">' + ['arsa', 'eskiz', 'hacim', 'şema', 'plan', 'iskelet', 'cephe', 'imar', 'ruhsat'].map(function (t, j) { return '<span class="' + (p.ev[EV[j].id] ? 'on' : '') + '">' + t + '</span>'; }).join('') + '</div>' + (simdi >= 0 ? '<div class="at-row"><button type="button" class="at-btn pri" data-ev="' + simdi + '">' + X(EV[simdi].ad) + ' evresine başla →</button></div>' : '<div class="at-row"><button type="button" class="at-btn pri" data-ev="8">Paftaya bak</button><button type="button" class="at-btn" data-yeni>Yeni proje aç</button></div>') + '</section></div>';
+    '<section class="st-sah"><div class="st-sah-a"><div><span class="k">şantiye · evre ' + n + ' / 9</span><b>' + (p.bitti ? 'Yapı tamamlandı' : simdi >= 0 ? 'Sıradaki: ' + X(EV[simdi].ad) : '') + '</b></div>' + U.halka(n / 9, 64, '#16325C', n + '/9') + '</div><div class="s3-kap" data-s3>' + yapi(p, { w: 640, h: 500 }) + '</div><div class="s3-bar" hidden><label><button type="button" class="at-btn ince" data-gun aria-label="Günü oynat">▶</button><input type="range" min="4" max="23" step="0.25" value="15" data-saat aria-label="Günün saati"></label><output data-gs></output><select data-ay aria-label="Ay">' + AY.map(function (t, j) { return '<option value="' + (j + 1) + '"' + (j === 5 ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' + (n ? '<button type="button" class="at-btn ince" data-oyn>↻ Yapımı izle</button>' : '') + '</div><div class="st-evre-et">' + ['arsa', 'eskiz', 'hacim', 'şema', 'plan', 'iskelet', 'cephe', 'imar', 'ruhsat'].map(function (t, j) { return '<span class="' + (p.ev[EV[j].id] ? 'on' : '') + '">' + t + '</span>'; }).join('') + '</div>' + (simdi >= 0 ? '<div class="at-row"><button type="button" class="at-btn pri" data-ev="' + simdi + '">' + X(EV[simdi].ad) + ' evresine başla →</button></div>' : '<div class="at-row"><button type="button" class="at-btn pri" data-ev="8">Paftaya bak</button><button type="button" class="at-btn" data-yeni>Yeni proje aç</button></div>') + '</section></div>';
   $$('[data-ev]', g).forEach(function (b) { b.onclick = function () { evreAc(p, +b.getAttribute('data-ev')); }; });
   $('[data-sil]', g).onclick = function () { A.modal('<span class="k">dikkat</span><h2>Proje silinsin mi?</h2><p>"' + X(p.ad) + '" ve bütün evreleri bu cihazdan kalıcı olarak silinir. Geri alınamaz.</p><div class="at-row"><button type="button" class="at-btn pri" data-evet>Evet, sil</button><button type="button" class="at-btn" data-kapat>Vazgeç</button></div>'); var m = document.querySelector('.at-modal [data-evet]'); if (m) m.onclick = function () { K.st.splice(K.st.indexOf(p), 1); kaydet(); document.querySelector('.at-modal').remove(); A.simKapat(); }; };
   var y = $('[data-yeni]', g); if (y) y.onclick = function () { A.simKapat(); setTimeout(yeniModal, 50); };
+  /* 3B maket + gün ve gece */
+  var bar = $('.s3-bar', g), sa = $('[data-saat]', g), gb = $('[data-gun]', g), oyn = false, api = null;
+  var yaz = function () { var o = api.oku(), s = Math.floor(o.saat), dk = Math.round((o.saat - s) * 60); if (dk === 60) { s++; dk = 0; } sa.value = o.saat; $('[data-gs]', g).textContent = (s < 10 ? '0' : '') + s + ':' + (dk < 10 ? '0' : '') + dk + (o.gun.yukseklik > 0 ? ' · güneş ' + Math.round(o.gun.yukseklik) + '°' : ' · güneş battı'); };
+  var dur = function () { oyn = false; if (api) api.gunOyna(false); gb.textContent = '▶'; };
+  maket($('[data-s3]', g), p, { degis: function () { yaz(); }, basla: function (e) { var i = EV.map(function (x) { return x.id; }).indexOf(e); $$('.st-evre-et span', g).forEach(function (s, j) { s.classList.toggle('on', j <= i); }); }, filmBitti: function () { $$('.st-evre-et span', g).forEach(function (s, j) { s.classList.toggle('on', !!p.ev[EV[j].id]); }); } }, function (a) {
+    api = a; bar.hidden = false; yaz();
+    sa.oninput = function () { dur(); api.zaman(+sa.value); yaz(); };
+    $('[data-ay]', g).onchange = function () { api.zaman(null, +this.value); yaz(); };
+    gb.onclick = function () { if (oyn) { dur(); return; } oyn = true; gb.textContent = '❚❚'; api.gunOyna(true); };
+    var ob = $('[data-oyn]', g); if (ob) ob.onclick = function () { dur(); api.oynat(EV.map(function (e) { return e.id; }).filter(function (id) { return p.ev[id]; })); };
+  });
 };
 var evreAc = function (p, i) {
   if (!acik(p, i)) { A.toast('Önce "' + EV[i - 1].ad + '" evresini bitir.'); return; }
@@ -728,6 +797,13 @@ var yeniModal = function () {
   $('[data-olustur]', w).onclick = function () { var p = yeniProje(tip, zorluk); K.st.unshift(p); kaydet(); w.remove(); A.damga('Yeni proje'); pano(p); };
 };
 
+/* portföy kartları: maket görseli arka planda sırayla çekilir (bellekte; proje değişince yenilenir) */
+var RES = {}, resA = function (p) { return p.id + ':' + p.son + ':' + (p.bitti ? 1 : 0); };
+var kartResim = function (I, L) {
+  var is_ = L.filter(function (p) { return !RES[resA(p)]; }).slice(0, 24); if (!is_.length || !gl2()) return;
+  u3().then(function (m) { if (!m) return; var adim = function () { if (!I.isConnected || !is_.length) return; var p = is_.shift(), u = null; try { u = m.resim(p, 360, 220, { kh: khOf(p) }); } catch (e) { return; } if (!u) return; RES[resA(p)] = u; var k = $('[data-im="' + p.id + '"]', I), s = k && $('.st-yapi', k); if (s) { var r = new Image(); r.alt = ''; r.src = u; s.replaceWith(r); } setTimeout(adim, 30); }; adim(); });
+};
+
 /* ---------------- ekran: proje stüdyosu (portföy) + kariyer yolu ---------------- */
 var kEski = A.EKRAN.kampanya;
 A.EKRAN.kampanya = function (M, arg) {
@@ -739,9 +815,10 @@ A.EKRAN.kampanya = function (M, arg) {
   else if (sek === 'kariyer') { var d = document.createElement('div'); I.appendChild(d); kEski(d); var h = $('.at-bas', d); if (h) h.querySelector('h1').textContent = 'Kariyer yolu'; }
   else {
     var srt = L.slice().sort(function (a, b) { return b.son - a.son; });
-    I.innerHTML = '<div class="st-pf"><button type="button" class="st-kart yeni" data-yeni><i>+</i><b>Yeni proje</b><small>' + Object.keys(TIP).length + ' yapı tipi · kolay, orta, zor · sınırsız brief</small></button>' + srt.map(function (p) { var n = tamam(p), s = EV.findIndex(function (e) { return !p.ev[e.id]; }); return '<button type="button" class="st-kart" data-pr="' + p.id + '"><div class="im">' + yapi(p, { w: 360, h: 220 }) + U.halka(n / 9, 54, p.bitti ? '#2E8A5A' : '#16325C', p.bitti ? '%' + ort(p) : n + '/9') + '</div><div class="bi"><em><span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;color:#fff;background:' + ZOR[zr(p)].renk + '">' + ZOR[zr(p)].ad + '</span>' + X(TIP[p.tip].ad) + ' · ' + X(p.sehir) + '</em><b>' + X(p.ad) + '</b><small>' + (p.bitti ? 'tamamlandı · ' + (ort(p) >= 60 ? 'onaylandı' : 'revizyon') : 'sıradaki: ' + X(EV[s].ad)) + '</small></div></button>'; }).join('') + '</div>' +
+    I.innerHTML = '<div class="st-pf"><button type="button" class="st-kart yeni" data-yeni><i>+</i><b>Yeni proje</b><small>' + Object.keys(TIP).length + ' yapı tipi · kolay, orta, zor · sınırsız brief</small></button>' + srt.map(function (p) { var n = tamam(p), s = EV.findIndex(function (e) { return !p.ev[e.id]; }); return '<button type="button" class="st-kart" data-pr="' + p.id + '"><div class="im" data-im="' + p.id + '">' + (RES[resA(p)] ? '<img alt="" src="' + RES[resA(p)] + '">' : yapi(p, { w: 360, h: 220 })) + U.halka(n / 9, 54, p.bitti ? '#2E8A5A' : '#16325C', p.bitti ? '%' + ort(p) : n + '/9') + '</div><div class="bi"><em><span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;color:#fff;background:' + ZOR[zr(p)].renk + '">' + ZOR[zr(p)].ad + '</span>' + X(TIP[p.tip].ad) + ' · ' + X(p.sehir) + '</em><b>' + X(p.ad) + '</b><small>' + (p.bitti ? 'tamamlandı · ' + (ort(p) >= 60 ? 'onaylandı' : 'revizyon') : 'sıradaki: ' + X(EV[s].ad)) + '</small></div></button>'; }).join('') + '</div>' +
       (L.length ? '' : '<p class="at-not" style="text-align:center;margin-top:18px">İlk projeni başlat. Arsanı okuyacak, eskizini çizecek, kütleni kuracaksın; yapı her evrede gözünün önünde büyüyecek.</p>');
     $$('[data-pr]', I).forEach(function (b) { b.onclick = function () { A.studyoAc(b.getAttribute('data-pr')); }; });
+    kartResim(I, srt);
   }
   $$('[data-yeni]', M).forEach(function (b) { b.onclick = yeniModal; });
   var dv = $('[data-devam]', M); if (dv) dv.onclick = function () { var p = L.slice().sort(function (a, b) { return b.son - a.son; })[0]; pano(p); };

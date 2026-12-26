@@ -27,7 +27,7 @@ var KURAL = {
   kamp: function (a, b) { return Math.max(+a || 0, +b || 0); },
   sira: function (a, b) { return Math.max(+a || 0, +b || 0); },
   gun: function (a, b) { a = nesne(a); b = nesne(b); return (b.seri || 0) > (a.seri || 0) || ((b.seri || 0) === (a.seri || 0) && String(b.son || '') > String(a.son || '')) ? b : a; },
-  studyo: function (a, b) { var m = {}; (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(function (p) { if (!p || !p.id) return; var x = m[p.id]; if (!x || (p.t || p.guncel || 0) > (x.t || x.guncel || 0)) m[p.id] = p; }); return Object.keys(m).map(function (k) { return m[k]; }); },
+  studyo: function (a, b) { var m = {}; (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(function (p) { if (!p || !p.id) return; var x = m[p.id]; if (!x || (p.son || p.t || p.guncel || 0) > (x.son || x.t || x.guncel || 0)) m[p.id] = p; });   /* 26.12.2026: projenin zaman alanı `son` (studyo.js); eskiden olmayan alanlara bakılıyor, öteki cihazdaki yeni hâl siliniyordu */ return Object.keys(m).map(function (k) { return m[k]; }); },
   'ek.not': function (a, b) { return zamanla(a, b, 't'); },
   'ek.srs': function (a, b) { return { k: zamanla(nesne(a).k, nesne(b).k, 'son') }; },
   'ek.gunluk': function (a, b) { a = nesne(a); b = nesne(b); var g = maksAnah(a.gun, b.gun); return { gun: g, sonXp: null, hedef: a.hedef || b.hedef || 30, rekor: Math.max(a.rekor || 0, b.rekor || 0) }; },
