@@ -1,0 +1,12 @@
+/* Yönetim paneli · Google Arama (26.12.2026); renkler admin.css değişkenlerinden, iki temada da çalışır */
+#gar-kok>.card{margin:0 0 16px}
+#gar-kok[aria-busy=true]{opacity:.6;transition:opacity .2s}
+.gar-ust{align-items:center;justify-content:space-between}.gar-gun{display:flex;gap:6px;flex-wrap:wrap}
+.gar-d{color:var(--muted)}.gar-d.iyi{color:var(--green)}.gar-d.kotu{color:var(--red)}
+.gar-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.gar-iki .card{margin:0}
+.gar-l{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}.gar-l span{display:inline-flex;align-items:center;gap:6px}.gar-l i{width:16px;border-top:2.5px solid var(--blue)}.gar-l i.o{border-top:2px dashed var(--muted)}
+.gar-sv{position:relative}.gar-sv svg{display:block;width:100%;height:auto;touch-action:pan-y}.gar-sv text{font:500 12px 'JetBrains Mono',monospace;fill:var(--muted)}.gar-sv .iz{stroke:var(--line)}.gar-sv path{fill:none;stroke-linejoin:round;stroke-linecap:round}.gar-sv .yb{stroke:var(--blue);stroke-width:2.5}.gar-sv .ob{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 5;opacity:.75}.gar-sv .im{stroke:var(--line2)}.gar-sv .nk{fill:var(--blue);stroke:var(--card);stroke-width:2}.gar-sv [hidden]{display:none}
+.gar-ip{position:absolute;top:0;transform:translateX(14px);pointer-events:none;display:flex;flex-direction:column;padding:7px 11px;border-radius:10px;background:#0D1838;color:#fff;font-size:12.5px;line-height:1.4;white-space:nowrap}.gar-ip.sol{transform:translateX(calc(-100% - 14px))}.gar-ip[hidden]{display:none}.gar-ip span{font-size:16px;font-weight:800}.gar-ip small{color:#C9D0EC}
+th.gar-s,td.gar-s{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.gar-ad{overflow-wrap:anywhere;min-width:150px}.gar-ne{min-width:230px;font-size:13px}
+.gar-bos{margin:0}.gar-dh{margin-top:12px}.gar-not{font-size:12.5px;margin:12px 0 0}.gar-h{margin:12px 0 0}
+@media (max-width:900px){.gar-iki{grid-template-columns:minmax(0,1fr)}}
