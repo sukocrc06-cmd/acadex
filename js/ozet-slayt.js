@@ -42,6 +42,8 @@
   /* Model çıktısı bozuk gelse de çizim patlamasın: türü bilinmeyen slayt atılır,
      dizi alanları kırpılır, metinler dizgeye çevrilir. Sunucudaki normalize ile
      aynı sınırlar (supabase/functions/ozet-slayt/index.ts → desteNormalize). */
+  function adimYaz(a) { return a && typeof a === 'object' ? [a.baslik != null ? a.baslik : a.adim, a.metin != null ? a.metin : a.aciklama != null ? a.aciklama : a.islem, a.neden].map(function (x) { return str(x, 200); }).filter(Boolean).join(': ').slice(0, 260) : str(a, 260); }
+  function satirYaz(r) { return (Array.isArray(r) ? r : r && typeof r === 'object' ? Object.keys(r).map(function (k) { return r[k]; }) : []).slice(0, 5).map(function (c) { return str(c, 60); }); }
   function normalize(d) {
     d = d && typeof d === 'object' ? d : {};
     var not_ = function (n) { return n && typeof n === 'object' && str(n.metin) ? { tur: /^(uyari|bilgi)$/.test(n.tur) ? n.tur : 'ipucu', simge: str(n.simge, 8), baslik: str(n.baslik, 60), metin: str(n.metin, 360), tr: str(n.tr, 300) } : null; };
@@ -84,9 +86,9 @@
         x.degiskenler = dizi(s.degiskenler, 8).map(function (d) { return { sembol: str(d && d.sembol, 20), anlam: str(d && d.anlam, 120), tr: str(d && d.tr, 90) }; }).filter(function (d) { return d.sembol; });
       }
       if (s.tur === 'cozum') {
-        var v = s.veri && typeof s.veri === 'object' ? s.veri : {};
-        x.veri = { sutunlar: dizi(v.sutunlar, 5).map(function (c) { return str(c, 40); }), satirlar: dizi(v.satirlar, 7).map(function (r) { return dizi(r, 5).map(function (c) { return str(c, 60); }); }).filter(function (r) { return r.length; }) };
-        x.soru = str(s.soru, 260); x.adimlar = dizi(s.adimlar, 6).map(function (a) { return str(a, 200); }).filter(Boolean);
+        var v = Array.isArray(s.veri) ? { satirlar: s.veri } : s.veri && typeof s.veri === 'object' ? s.veri : {};
+        x.veri = { sutunlar: dizi(v.sutunlar, 5).map(function (c) { return str(c, 40); }), satirlar: dizi(v.satirlar, 12).map(satirYaz).filter(function (r) { return r.length; }) };
+        x.soru = str(s.soru, 260); x.adimlar = dizi(s.adimlar, 6).map(adimYaz).filter(Boolean);
         x.sonuc = str(s.sonuc, 260); x.sonuc_tr = str(s.sonuc_tr, 200); x.kaynak = str(s.kaynak, 60);
         x.hesap = str(s.hesap, 300); x.birim = str(s.birim, 12); x.kontrol = /^(hesap|kaynak|farkli)$/.test(s.kontrol) ? s.kontrol : '';
       }
@@ -97,7 +99,7 @@
       if (s.tur === 'cevaplar') x.cevaplar = dizi(s.cevaplar, 8).map(function (c) { c = c || {}; return { no: Math.round(Number(c.no) || 0), konu: str(c.konu, 80), cevap: str(c.cevap, 260), hesap: str(c.hesap, 300) }; }).filter(function (c) { return c.no && c.cevap; });
       if (s.tur === 'dikkat') x.maddeler = dizi(s.maddeler, 6).map(function (m) { m = m || {}; return { metin: str(m.metin, 260), tr: str(m.tr, 220), kaynak: str(m.kaynak, 20) }; }).filter(function (m) { return m.metin; });
       var bos = (x.tur === 'hata' && !x.satirlar.length) || (x.tur === 'olay' && x.kutular.length < 2) || (x.tur === 'alistirma' && !x.sorular.length) || (x.tur === 'cevaplar' && !x.cevaplar.length) || (x.tur === 'dikkat' && !x.maddeler.length) || (x.tur === 'harita' && !x.ogeler.length) || (x.tur === 'kartlar' && !x.kartlar.length) || (x.tur === 'surec' && !x.adimlar.length) ||
-        (x.tur === 'tablo' && !x.satirlar.length) || (x.tur === 'vurgu' && x.maddeler.length < 2) || (x.tur === 'liste' && x.maddeler.length < 3) || (x.tur === 'formul' && !x.formul) || (x.tur === 'cozum' && (!x.adimlar.length || !x.sonuc)) || (x.tur === 'ornek' && !x.metin) || (x.tur === 'sorular' && !x.sorular.length) || (x.tur === 'tekrar' && !x.kutular.length);
+        (x.tur === 'tablo' && !x.satirlar.length) || (x.tur === 'vurgu' && x.maddeler.length < 2) || (x.tur === 'liste' && x.maddeler.length < 3) || (x.tur === 'formul' && !x.formul) || (x.tur === 'cozum' && (!x.adimlar.length || !(x.sonuc || x.hesap))) || (x.tur === 'ornek' && !x.metin) || (x.tur === 'sorular' && !x.sorular.length) || (x.tur === 'tekrar' && !x.kutular.length);
       if (!bos && x.baslik) out.slaytlar.push(x);
     });
     return out;

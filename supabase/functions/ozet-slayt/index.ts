@@ -51,8 +51,11 @@ function str(v: unknown, n = 400): string { return typeof v === 'string' ? v.tri
 function dizi(v: unknown, n: number): any[] { return Array.isArray(v) ? v.slice(0, n) : [] }
 function yildizSay(v: unknown): number { const n = Math.round(Number(v) || 0); return n < 0 ? 0 : (n > 3 ? 3 : n) }
 
+/* Model çözüm adımını bazen nesne yazar ({baslik, metin}) ya da veriyi "ad: değer" listesi yapar; eskiden slayt sessizce düşüyordu */
 export function desteNormalize(d: any, varsayilan: { kaynak?: string; ikidil?: boolean } = {}): any {
   d = d && typeof d === 'object' ? d : {}
+  const adimYaz = (a: any): string => { return a && typeof a === 'object' ? [a.baslik ?? a.adim, a.metin ?? a.aciklama ?? a.islem, a.neden].map((x) => str(x, 200)).filter(Boolean).join(': ').slice(0, 260) : str(a, 260) }
+  const satirYaz = (r: any): string[] => { return (Array.isArray(r) ? r : r && typeof r === 'object' ? Object.values(r) : []).slice(0, 5).map((c: any) => str(c, 60)) }
   const not_ = (n: any) => n && typeof n === 'object' && str(n.metin) ? { tur: /^(uyari|bilgi)$/.test(n.tur) ? n.tur : 'ipucu', simge: str(n.simge, 8), baslik: str(n.baslik, 60), metin: str(n.metin, 360), tr: str(n.tr, 300) } : null
   const kart = (k: any) => ({ simge: str(k?.simge, 8), baslik: str(k?.baslik, 80), alt: str(k?.alt, 40), maddeler: dizi(k?.maddeler, 5).map((m) => str(m, 180)).filter(Boolean), metin: str(k?.metin, 460), tr: str(k?.tr, 260) })
   const out: any = {
@@ -99,9 +102,9 @@ export function desteNormalize(d: any, varsayilan: { kaynak?: string; ikidil?: b
       x.degiskenler = dizi(s.degiskenler, 8).map((d) => ({ sembol: str(d?.sembol, 20), anlam: str(d?.anlam, 120), tr: str(d?.tr, 90) })).filter((d) => d.sembol)
     }
     if (s.tur === 'cozum') {
-      const v = s.veri && typeof s.veri === 'object' ? s.veri : {}
-      x.veri = { sutunlar: dizi(v.sutunlar, 5).map((c) => str(c, 40)), satirlar: dizi(v.satirlar, 7).map((r) => dizi(r, 5).map((c) => str(c, 60))).filter((r) => r.length) }
-      x.soru = str(s.soru, 260); x.adimlar = dizi(s.adimlar, 6).map((a) => str(a, 200)).filter(Boolean)
+      const v = Array.isArray(s.veri) ? { satirlar: s.veri } : s.veri && typeof s.veri === 'object' ? s.veri : {}
+      x.veri = { sutunlar: dizi(v.sutunlar, 5).map((c) => str(c, 40)), satirlar: dizi(v.satirlar, 12).map(satirYaz).filter((r) => r.length) }
+      x.soru = str(s.soru, 260); x.adimlar = dizi(s.adimlar, 6).map(adimYaz).filter(Boolean)
       x.sonuc = str(s.sonuc, 260); x.sonuc_tr = str(s.sonuc_tr, 200); x.kaynak = str(s.kaynak, 60)
       x.hesap = str(s.hesap, 300); x.birim = str(s.birim, 12); x.kontrol = /^(hesap|kaynak|farkli)$/.test(s.kontrol) ? s.kontrol : ''
     }
@@ -112,7 +115,7 @@ export function desteNormalize(d: any, varsayilan: { kaynak?: string; ikidil?: b
     if (s.tur === 'cevaplar') x.cevaplar = dizi(s.cevaplar, 8).map((c) => ({ no: Math.round(Number(c?.no) || 0), konu: str(c?.konu, 80), cevap: str(c?.cevap, 260), hesap: str(c?.hesap, 300) })).filter((c) => c.no && c.cevap)
     if (s.tur === 'dikkat') x.maddeler = dizi(s.maddeler, 6).map((m) => ({ metin: str(m?.metin, 260), tr: str(m?.tr, 220), kaynak: str(m?.kaynak, 20) })).filter((m) => m.metin)
     const bos = (x.tur === 'hata' && !x.satirlar.length) || (x.tur === 'olay' && x.kutular.length < 2) || (x.tur === 'alistirma' && !x.sorular.length) || (x.tur === 'cevaplar' && !x.cevaplar.length) || (x.tur === 'dikkat' && !x.maddeler.length) || (x.tur === 'harita' && !x.ogeler.length) || (x.tur === 'kartlar' && !x.kartlar.length) || (x.tur === 'surec' && !x.adimlar.length) ||
-      (x.tur === 'tablo' && !x.satirlar.length) || (x.tur === 'vurgu' && x.maddeler.length < 2) || (x.tur === 'liste' && x.maddeler.length < 3) || (x.tur === 'formul' && !x.formul) || (x.tur === 'cozum' && (!x.adimlar.length || !x.sonuc)) || (x.tur === 'ornek' && !x.metin) || (x.tur === 'sorular' && !x.sorular.length) || (x.tur === 'tekrar' && !x.kutular.length)
+      (x.tur === 'tablo' && !x.satirlar.length) || (x.tur === 'vurgu' && x.maddeler.length < 2) || (x.tur === 'liste' && x.maddeler.length < 3) || (x.tur === 'formul' && !x.formul) || (x.tur === 'cozum' && (!x.adimlar.length || !(x.sonuc || x.hesap))) || (x.tur === 'ornek' && !x.metin) || (x.tur === 'sorular' && !x.sorular.length) || (x.tur === 'tekrar' && !x.kutular.length)
     if (!bos && x.baslik) out.slaytlar.push(x)
   }
   if (!out.ikidil) out.slaytlar.forEach((s: any) => { s.etiket_tr = ''; s.baslik_tr = ''; if (s.tur === 'cozum') s.sonuc_tr = '' })
@@ -737,6 +740,7 @@ const ISLEV: Record<string, (a: HD[]) => number> = (() => {
     PV: s((r, n, p, fv = 0, ty = 0) => r === 0 ? -(fv + p * n) : -(fv + p * (1 + r * ty) * (Math.pow(1 + r, n) - 1) / r) / Math.pow(1 + r, n)),
     NPER: s((r, p, pv, fv = 0, ty = 0) => { const q = p * (1 + r * ty) / r; return r === 0 ? -(pv + fv) / p : Math.log((q - fv) / (pv + q)) / Math.log(1 + r) }),
     RATE: s((n, p, pv, fv = 0, ty = 0) => kokBul((r) => Math.abs(r) < 1e-12 ? pv + p * n + fv : pv * Math.pow(1 + r, n) + p * (1 + r * ty) * (Math.pow(1 + r, n) - 1) / r + fv, -0.5, 1.5)),
+    DATE: s((y, m, d) => Number.isInteger(y) && m >= 1 && m <= 12 && d >= 1 && d <= 31 ? Math.round(Date.UTC(y, m - 1, d) / 864e5) : NaN),
     EFFECT: s((r, n) => Math.pow(1 + r / n, n) - 1),
     NPV: (a) => { const [r, ...v] = duzle(a); return v.reduce((t, x, i) => t + x / Math.pow(1 + r, i + 1), 0) },
     IRR: (a) => { const v = duzle([a[0]]); return v.some((x) => x > 0) && v.some((x) => x < 0) ? kokBul((r) => v.reduce((t, x, i) => t + x / Math.pow(1 + r, i), 0)) : NaN },
@@ -866,7 +870,7 @@ export function slaytDogrula(s: any, kume: Kume, r: Rapor, iki = true): any | nu
         s.not = { tur: 'uyari', simge: '⚠️', baslik: iki ? 'Check this result' : 'Bu sonucu kontrol et', metin: iki ? `The lecture prints ${k}, but these inputs give ${y}. Redo the steps yourself.` : `Ders notunda ${k} yazıyor ama bu verilerle ${y} çıkıyor. Adımları kendin de yap.`, tr: iki ? `Ders notunda ${k} yazıyor, bu verilerle ${y} çıkıyor.` : '' }
         r.celiski.push({ metin: iki ? `${s.baslik}: the lecture prints ${k}; the same inputs give ${y}.` : `${s.baslik}: ders notunda ${k}; aynı verilerle ${y} çıkıyor.`, tr: iki ? `Ders notundaki sonuç ${k}, aynı verilerle hesap ${y}.` : '', kaynak: s.kaynak })
       } else { s.sonuc = (iki ? 'Result: ' : 'Sonuç: ') + sayiYaz(v, s.birim); s.sonuc_tr = ''; s.kontrol = 'hesap'; r.hesap++ }
-    } else { s.hesap = ''; if (!var_(s.sonuc)) { r.atilan.push(s.sonuc.slice(0, 160)); return null } s.kontrol = ss.length ? 'kaynak' : '' }
+    } else { s.hesap = ''; if (!s.sonuc || !var_(s.sonuc)) { r.atilan.push(s.sonuc.slice(0, 160)); return null } s.kontrol = ss.length ? 'kaynak' : '' }
     s.sonuc_tr = tr(s.sonuc_tr)
     if (s.not && s.kontrol !== 'farkli') { s.not.metin = uzun(s.not.metin); if (!s.not.metin) s.not = null }
     return s
@@ -1024,7 +1028,7 @@ SLIDE TYPES
 - "kartlar": 2-4 cards {simge, baslik, alt, metin (2-3 full sentences: what it is, how it works, why it matters), maddeler (2-4 concrete points, max 18 words), tr}; optional ornek (exam-ready definition).
 - "tablo": sutunlar 2-4, satirlar 3-8 (cells max 20 words, informative, no one-word cells unless codes), satir_tr.
 - "formul": formul (exact syntax/formula), ad, degiskenler [{sembol, anlam (what to enter/what it means, max 16 words), tr}] for EVERY symbol, ne_zaman (1-2 sentences), ornek (one filled-in use with numbers of the lecture).
-- "cozum": a solved example of the lecture. soru (all given data), veri {sutunlar, satirlar} (the given data, real numbers), adimlar (3-6 steps, each says what is done AND why, with the numbers), hesap (see CALCULATION), birim ("$", "%", "years"... or empty), sonuc (the result and what it means, one sentence), sonuc_tr, kaynak.
+- "cozum": a solved example of the lecture. soru (all given data), veri {sutunlar, satirlar} (the given data, real numbers), adimlar (3-6 plain strings, each says what is done AND why, with the numbers), hesap (see CALCULATION), birim ("$", "%", "years"... or empty), sonuc (the result and what it means, one sentence; if the lecture's result is not readable leave it "" and the program fills it from hesap), sonuc_tr, kaynak. Shape: {"konu": 2, "tur": "cozum", "baslik": "...", "soru": "...", "veri": {"sutunlar": ["Input", "Value"], "satirlar": [["Rate", "6%"]]}, "adimlar": ["...", "..."], "hesap": "...", "birim": "$", "sonuc": "..."}
 - "hata": common mistakes. satirlar 2-5 [{yanlis (what students do or the condition), dogru (the correct way or the resulting error and fix), neden (why, max 18 words)}].
 - "surec": adimlar 3-6 {baslik, metin (max 24 words), tr, vurgu}; for sequences and cause → effect chains.
 - "olay": a case from the lecture. kutular exactly 3-4 {baslik ("What happened", "Why", "Result", "Lesson"), metin (1-3 sentences), tr}.
@@ -1074,11 +1078,12 @@ export function bitirTalimati(tur: string, uzunluk: string, ikidil: boolean): st
  "sorular": {"tur": "sorular", "etiket", "etiket_tr", "baslik", "baslik_tr", "sorular": [${tam ? '6' : '4'} likely exam questions {"soru", "tr", "ipucu": keywords of the answer, "yildiz"}]},
  "tekrar": {"tur": "tekrar", "etiket", "etiket_tr", "baslik", "baslik_tr", "kutular": [8-12 {"simge", "baslik" (1-3 words), "metin" (max 22 words: the rule itself, not "important"), "tr" (max 7 words)}; last box = exam tips]}}
 RULES
+- Every missing "ornek" becomes a full "cozum" slide (or "olay" if it has no numbers). These come first.
 - The MISSING items must really appear on the "ek" slides, in full. Group related ones; at most ${tam ? '8' : '3'} slides.
 - Only facts and numbers of the plan. ${ikidil ? 'Main language = the language of the lecture; "tr" fields natural Turkish.' : 'Everything in Turkish; "tr" fields EMPTY.'} JSON only, no teacher names, no markdown except **bold**.`
 }
 export function bitirIstemi(plan: any, eksik: any[], slaytlar: any[]): string {
-  return `COURSE: ${plan.ders} — ${plan.baslik}\n\n=== MISSING ITEMS (not on any slide yet) ===\n${eksik.slice(0, 40).map((e) => `- [konu ${e.konu}, ${e.tur}${e.sayfa ? ', p.' + e.sayfa : ''}] ${e.metin}`).join('\n') || '(none)'}\n\n=== PLAN ===\n${plan.konular.map((k: any, i: number) => JSON.stringify({ konu: i, ...k })).join('\n').slice(0, 40000)}\n\n=== SLIDES ALREADY WRITTEN ===\n${slaytlar.map((s) => `- (konu ${s.konu}) ${s.tur}: ${s.baslik}`).join('\n')}`
+  return `COURSE: ${plan.ders} — ${plan.baslik}\n\n=== MISSING ITEMS (not on any slide yet) ===\n${[...eksik].sort((a, b) => (a.tur === 'ornek' ? 0 : 1) - (b.tur === 'ornek' ? 0 : 1)).slice(0, 40).map((e) => `- [konu ${e.konu}, ${e.tur}${e.sayfa ? ', p.' + e.sayfa : ''}] ${e.metin}`).join('\n') || '(none)'}\n\n=== PLAN ===\n${plan.konular.map((k: any, i: number) => JSON.stringify({ konu: i, ...k })).join('\n').slice(0, 40000)}\n\n=== SLIDES ALREADY WRITTEN ===\n${slaytlar.map((s) => `- (konu ${s.konu}) ${s.tur}: ${s.baslik}`).join('\n')}`
 }
 /** Yoğun kart slaydı ikiye bölünür (yazı küçülmesin): 3-4 kart ve toplam metin sınırı aşınca. */
 export function kartBol(s: any): any[] {
@@ -1111,6 +1116,18 @@ async function imza(metin: string): Promise<string> {
 const biletYaz = async (uid: string, kart: string, uz: string, plan: string) => { const son = Date.now() + 30 * 60e3; return `${son}.${await imza([son, uid, kart, uz, plan].join('|'))}` }
 const biletGecerli = async (b: string, uid: string, kart: string, uz: string, plan: string) => { const [son, z] = String(b || '').split('.'); if (!(+son > Date.now()) || !z) return false; const d = await imza([son, uid, kart, uz, plan].join('|')); let f = d.length ^ z.length; for (let i = 0; i < d.length; i++) f |= d.charCodeAt(i) ^ (z.charCodeAt(i) || 0); return f === 0 }
 const BILET_SAYAC = new Map<string, number>()
+/* ORTAK DESTE (26.12.2026): aynı ders dosyasını yükleyen ikinci öğrenci için model çağrılmaz.
+   Anahtar, sunucunun çıkardığı ders METNİNİN özetidir (dosya adı/istemci hash'i değil: başka içerikle doldurulamaz).
+   Kullanıcı kimliği ve dosya adı saklanmaz. Yalnız kapsaması iyi, çözümlü örnekleri düşmemiş deste paylaşılır. */
+const ORTAK_SURUM = 1
+export async function ortakAnahtar(belge: string, uz: string, ikidil: boolean): Promise<string> {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(belge.replace(/\s+/g, ' ').trim())))
+  return [ORTAK_SURUM, uz, ikidil ? 'iki' : 'tr', [...h].map((x) => x.toString(16).padStart(2, '0')).join('')].join(':')
+}
+export function paylasilir(plan: any, deste: any, kp: { bulunan: number; islenen: number; eksik: { tur: string }[] }, uz: string): boolean {
+  const orn = plan.konular.reduce((t: number, k: any) => t + k.ornekler.filter((o: any) => !/not readable/i.test(o.soru)).length, 0)
+  return deste.slaytlar.length >= (uz === 'tam' ? 12 : 7) && kp.bulunan > 0 && kp.islenen / kp.bulunan >= (uz === 'tam' ? 0.85 : 0.5) && (uz !== 'tam' || kp.eksik.filter((e) => e.tur === 'ornek').length <= orn / 3) && deste.slaytlar.some((s: any) => s.tur === 'tekrar')
+}
 /* ZENGİN DESTE SONU */
 
 /* ---------------- sunucu ---------------- */
@@ -1244,15 +1261,34 @@ serve(async (req) => {
         const v = [card.slayt, card.slayt?.diger].find((x: any) => x?.surum === 2 && x?.uzunluk === uz && x?.deste)
         if (v) return json({ deste: v.deste, uretildi: v.uretildi, model: v.model, uzunluk: uz, onbellek: true })
       }
-      if (islem === 'plan' && await gunlukSay('uret') >= GUNLUK_URET) return json({ mesaj: 'Bugün çok slayt ürettin; yarın yeniden dene.' }, 429)
       const docIds: string[] = card.is_merged && Array.isArray(card.source_documents) ? card.source_documents.map((d: any) => d?.id).filter(Boolean) : (card.document_id ? [card.document_id] : [])
       const { data: docs } = docIds.length ? await service.from('documents').select('id, file_name, storage_path, mime_type, file_size').in('id', docIds) : { data: [] }
       const { data: pr } = docIds.length ? await service.from('document_chunks').select('text, chunk_index, document_id, page_start').in('document_id', docIds).order('document_id').order('chunk_index', { ascending: true }).limit(400) : { data: [] }
       const belge = belgeKur(pr || [])
       if (belge.length < 300) return json({ mesaj: 'Ders dosyasının metni bulunamadı.', eski: true }, 422)
       const ikidil = card.summary_language !== 'tr' || kaynakDili(belge) === 'en', dosya = (docs || []).map((d: any) => d.file_name).filter(Boolean).join(', ')
+      const anahtar = docIds.length === 1 ? await ortakAnahtar(belge, uz, ikidil) : ''
+      const kartaYaz = async (kayit: any) => {
+        if (card.user_id !== kullanici.id) return
+        const eski = [card.slayt, card.slayt?.diger].find((x: any) => x?.surum === 2 && x?.uzunluk && x.uzunluk !== uz)
+        if (eski) { const { diger: _d, ...y } = eski; kayit.diger = y }
+        const { error } = await service.from('study_cards').update({ slayt: kayit }).eq('id', card.id)
+        if (error) console.warn('slayt kaydedilemedi:', error.message)
+      }
 
       if (islem === 'plan') {
+        if (anahtar && !govde?.yenile) {
+          const { data: o } = await service.from('slayt_ortak').select('deste, model, kullanim').eq('anahtar', anahtar).maybeSingle()
+          if (o?.deste?.slaytlar?.length) {
+            const kayit: any = { surum: 2, uzunluk: uz, uretildi: new Date().toISOString(), model: o.model, deste: { ...o.deste, kaynak: dosya.slice(0, 140) } }
+            await kartaYaz(kayit)
+            const { error } = await service.from('slayt_ortak').update({ kullanim: (Number(o.kullanim) || 0) + 1, son_kullanim: new Date().toISOString() }).eq('anahtar', anahtar)
+            if (error) console.warn('slayt_ortak sayaci yazilamadi:', error.message)
+            console.log(`ozet-slayt ortak deste: kart ${card.id}, ${uz}, model cagrisi yok`)
+            return json({ deste: kayit.deste, uretildi: kayit.uretildi, model: kayit.model, uzunluk: uz, onbellek: true })
+          }
+        }
+        if (await gunlukSay('uret') >= GUNLUK_URET) return json({ mesaj: 'Bugün çok slayt ürettin; yarın yeniden dene.' }, 429)
         const env = kaynakEnvanteri(belge), islevler = islevBul(belge), g = await gorselTopla(service, docs || [])
         const istem = `FILE: ${dosya || '-'}\n\n=== LECTURE TEXT ===\n${belge}${envanterDokumu(env)}${islevler.length ? '\n\nFUNCTION SYNTAX FOUND:\n' + islevler.map((f) => '- ' + f.ifade).join('\n') : ''}\n\n=== STUDY SUMMARY (another AI wrote it; may contain mistakes) ===\n${kartDokumuTam(card)}`
         const s = await geminiUret(gKey, PLAN_TALIMATI, istem, { parcalar: g.parcalar, enCok: 30000, bitis, isi: 0.2 })
@@ -1269,10 +1305,10 @@ serve(async (req) => {
       if (planMetni.length > 400_000 || !await biletGecerli(govde?.bilet, kullanici.id, kartId, uz, planMetni)) return json({ mesaj: 'Bu hazırlık zaman aşımına uğradı. Yeniden başlat.' }, 409)
       const sayac = (BILET_SAYAC.get(govde.bilet) || 0) + 1; if (sayac > 16) return json({ mesaj: 'Çok fazla deneme. Yeniden başlat.' }, 429)
       if (BILET_SAYAC.size > 500) BILET_SAYAC.clear(); BILET_SAYAC.set(govde.bilet, sayac)
-      const plan = JSON.parse(planMetni), kume = kumeKur(belge, ...plan.gorseller.map((x: any) => x.okunan)), rapor: Rapor = { atilan: [], hesap: 0, celiski: [] }
+      const plan = JSON.parse(planMetni), kume = kumeKur(belge, ...plan.gorseller.map((x: any) => x.okunan)), rapor: Rapor = { atilan: [], hesap: 0, celiski: [] }, dusen: string[] = []
       /* model çıktısı → konu numaralı, normalize edilmiş, sayıları doğrulanmış slaytlar */
       const isle = (ham: any[], izinli: (s: any) => boolean, ek = false) => ham.flatMap((h: any) => {
-        const [x] = desteNormalize({ slaytlar: [h] }, { ikidil }).slaytlar; if (!x) return []
+        const [x] = desteNormalize({ slaytlar: [h] }, { ikidil }).slaytlar; if (!x) { dusen.push(String(h?.tur || '?').slice(0, 12)); return [] }
         const konu = Math.round(Number(h?.konu)); const s = slaytDogrula({ ...x, konu }, kume, rapor, ikidil)
         return s && izinli(s) ? [ek ? { ...s, ek: 1 } : s] : []
       })
@@ -1284,7 +1320,7 @@ serve(async (req) => {
         const s = await geminiUret(gKey, bolumTalimati(plan.ders_turu, uz, ikidil), bolumIstemi(plan, nolar, belge), { enCok: 32000, bitis, isi: 0.35 })
         if ('hata' in s) return json({ mesaj: 'Bir bölüm hazırlanamadı.' }, 502)
         const slaytlar = isle(dizi(s.veri?.slaytlar, 40), (x) => nolar.includes(x.konu) && KONU_TUR.includes(x.tur))
-        console.log(`ozet-slayt bolum: kart ${card.id}, konu ${nolar.join(',')}, ${slaytlar.length} slayt, hesap ${rapor.hesap}, atilan ${rapor.atilan.length}, ${s.model}`)
+        console.log(`ozet-slayt bolum: kart ${card.id}, konu ${nolar.join(',')}, ${slaytlar.length} slayt, cozum ${slaytlar.filter((x) => x.tur === 'cozum').length}, hesap ${rapor.hesap}, atilan ${rapor.atilan.length}, bozuk ${dusen.join('/') || 0}, ${s.model}`)
         return json({ slaytlar, rapor: { hesap: rapor.hesap, celiski: rapor.celiski } })
       }
 
@@ -1301,13 +1337,13 @@ serve(async (req) => {
       const hepsi = [...gelen, ...ekler], kp = kapsamaOlc(plan, [...hepsi, son.vurgu, ...son.ornek, son.tekrar].filter(Boolean))
       const deste = desteNormalize({ ders: plan.ders, baslik: plan.baslik, baslik_tr: plan.baslik_tr, alt: plan.alt, simge: plan.simge, slaytlar: desteDiz(plan, hepsi, son, rapor, ikidil), kapsama: { bulunan: kp.bulunan, islenen: kp.islenen, hesap: rapor.hesap, gorsel: plan.gorseller.length } }, { kaynak: dosya, ikidil })
       const kayit: any = { surum: 2, uzunluk: uz, uretildi: new Date().toISOString(), model: 'hata' in s ? '' : s.model, deste }
-      if (card.user_id === kullanici.id) {
-        const eski = [card.slayt, card.slayt?.diger].find((x: any) => x?.surum === 2 && x?.uzunluk && x.uzunluk !== uz)
-        if (eski) { const { diger: _d, ...y } = eski; kayit.diger = y }
-        const { error } = await service.from('study_cards').update({ slayt: kayit }).eq('id', card.id)
-        if (error) console.warn('slayt kaydedilemedi:', error.message)
+      await kartaYaz(kayit)
+      const ortak = !!anahtar && !('hata' in s) && paylasilir(plan, deste, kp, uz)
+      if (ortak) {
+        const { error } = await service.from('slayt_ortak').upsert({ anahtar, model: kayit.model, deste: { ...deste, kaynak: '' }, kapsama: kp.islenen / kp.bulunan }, { onConflict: 'anahtar' })
+        if (error) console.warn('slayt_ortak yazilamadi:', error.message)
       }
-      console.log(`ozet-slayt bitir: kart ${card.id}, ${deste.slaytlar.length} slayt, kapsama ${once.islenen}→${kp.islenen}/${kp.bulunan}, hesap ${rapor.hesap}, celiski ${rapor.celiski.length}, atilan ${rapor.atilan.length}`)
+      console.log(`ozet-slayt bitir: kart ${card.id}, ${deste.slaytlar.length} slayt, kapsama ${once.islenen}→${kp.islenen}/${kp.bulunan}, hesap ${rapor.hesap}, celiski ${rapor.celiski.length}, atilan ${rapor.atilan.length}, bozuk ${dusen.join('/') || 0}, cozum ${deste.slaytlar.filter((x: any) => x.tur === 'cozum').length}, eksik ornek ${kp.eksik.filter((e) => e.tur === 'ornek').length}, ortak ${ortak ? 'evet' : 'hayir'}`)
       return json({ deste, uretildi: kayit.uretildi, model: kayit.model, uzunluk: uz })
     }
 
