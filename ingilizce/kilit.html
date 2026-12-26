@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kilit ekranına günün İngilizce kelimesi · Orbis by Acadex</title>
+<meta name="description" content="iPhone kilit ekranında her gün yeni bir İngilizce kelime: anlamı ve örnek cümlesiyle. Uygulama yok, üyelik yok, ücretsiz. Bir kez kur, her sabah kendiliğinden değişsin.">
+<link rel="canonical" href="https://www.acadex.com.tr/ingilizce/kilit">
+<meta name="theme-color" content="#0A1233">
+<meta property="og:title" content="Kilit ekranında her gün yeni bir kelime · Orbis">
+<meta property="og:description" content="Uygulama yok, üyelik yok, ücretsiz. iPhone'una bir kez kur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.acadex.com.tr/ingilizce/kilit">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<!-- Herkese açık sayfa: kapi.js (giriş kapısı) bilerek YOK. Görsel: gunun/<seviye>/001.jpg… (derlemede tools/kilit-ekrani paketlerinden açılır);
+     telefonun her sabah açtığı adres: /kelime/<seviye> (functions/kelime/[seviye].js). -->
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;src:url(../assets/landing/fonts/bricolage-latin-ext.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;src:url(../assets/landing/fonts/bricolage-latin.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(../assets/landing/fonts/instrument-latin-ext.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(../assets/landing/fonts/instrument-latin.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:500;src:url(../assets/landing/fonts/jbmono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:500;src:url(../assets/landing/fonts/jbmono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Caveat';font-style:normal;font-display:swap;font-weight:500 600;src:url(../assets/landing/fonts/caveat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Caveat';font-style:normal;font-display:swap;font-weight:500 600;src:url(../assets/landing/fonts/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--gece:#0A1233;--gece2:#142157;--kagit:#F5EFE2;--kagit2:#FBF8F1;--ink:#1A2A5C;--ink2:#3F4A68;--sari:#FFD56B;--sari2:#E3A80F;--mavi:#6E93FF;--kir:#FF6A57;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:Caveat,cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.6 var(--body);color:var(--ink);background:var(--kagit)}
+.wrap{width:min(1080px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sari2);outline-offset:3px;border-radius:8px}
+.gece{position:relative;overflow:hidden;color:#EEF2FF;background:radial-gradient(90% 80% at 76% 46%,#23398C 0,var(--gece2) 46%,var(--gece) 100%);padding:22px 0 78px}
+.gece .gk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gece .wrap{position:relative}
+.marka{display:inline-flex;align-items:baseline;gap:9px;text-decoration:none;font:800 27px/1 var(--disp);letter-spacing:-.03em}
+.marka small{font:500 21px/1 var(--hand);color:#C5D0F7;letter-spacing:0}
+.or i{font-style:normal}.or i:nth-child(1),.or i:nth-child(5){color:var(--sari2)}.or i:nth-child(2),.or i:nth-child(4){color:var(--kir)}.or i:nth-child(3){color:var(--mavi)}
+.kah{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center;margin-top:44px}
+.kah h1{font-size:clamp(39px,6.1vw,70px);font-weight:800}
+.kah h1 em{font-style:normal;color:var(--sari)}
+.kah .giris{font-size:20px;color:#D3DCFB;margin:20px 0 30px;max-width:31em}
+.sev{border:0;padding:0;margin:0 0 24px}
+.sev legend{font:500 14px var(--mono);color:#B4C2F3;padding:0;margin-bottom:12px}
+.sev div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.sev label{position:relative;display:block}
+.sev input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sev span{display:block;padding:13px 14px;border:2px solid #4B62B4;border-radius:14px;background:rgba(10,18,51,.45);transition:border-color .2s,background .2s}
+.sev b{display:block;font:800 21px/1.15 var(--disp);letter-spacing:-.02em}
+.sev small{font-size:14px;color:#C5D0F7}
+.sev input:checked+span{border-color:var(--sari);background:rgba(255,213,107,.15)}
+.sev input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.dug{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--kagit2);color:var(--ink);font-weight:650;text-decoration:none;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn.ana{background:var(--sari);border-color:var(--sari)}
+.gece .btn:not(.ana){background:transparent;border-color:#7F95E3;color:#fff}
+/* telefon */
+.tel{position:relative;width:min(300px,78vw);aspect-ratio:1290/2796;margin:0 auto;border-radius:48px;overflow:hidden;background:var(--gece);box-shadow:0 0 0 3px #46527F,0 0 0 11px #050A1F,0 0 0 13px #33406F,0 40px 80px rgba(0,0,0,.5);container-type:inline-size}
+.tel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.tel img.bek{opacity:0}
+.tel .ada{position:absolute;top:1.7%;left:50%;width:29%;height:3.9%;margin-left:-14.5%;border-radius:99px;background:#000}
+.tel .st{position:absolute;top:9%;left:0;right:0;text-align:center;color:#fff;font:600 5.2cqw/1.2 -apple-system,system-ui,sans-serif}
+.tel .st b{display:block;font-size:25cqw;line-height:1.02;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums}
+.tel .dp{position:absolute;bottom:5%;width:12.5%;aspect-ratio:1;border-radius:50%;background:rgba(5,10,31,.55);display:grid;place-items:center}
+.tel .dp svg{width:46%}
+.altn{text-align:center;font-size:15px;color:#C5D0F7;margin:30px 0 0}
+/* adımlar */
+.kur{padding:76px 0 30px}
+.kur h2,.sss h2{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+.kur>.wrap>p{font-size:19px;color:var(--ink2);max-width:38em;margin:14px 0 0}
+.ad{list-style:none;margin:42px 0 0;padding:0;counter-reset:a}
+.ad>li{counter-increment:a;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px;align-items:center;padding:38px 0;border-top:2px solid #D9CDB4}
+.ad h3{font-size:28px;font-weight:800;display:flex;gap:14px;align-items:baseline}
+.ad h3::before{content:counter(a);font:800 28px/1 var(--disp);color:#B07D00}
+.ad p{margin:12px 0 0;color:var(--ink2)}
+.ad ol{margin:14px 0 0;padding:0 0 0 22px}.ad ol li{margin:7px 0;padding-left:4px}
+.ad b,.sss b{font-weight:650;color:var(--ink)}
+.ad .btn{margin-top:18px}
+.ing{font-size:15.5px}
+.lnk{display:flex;margin-top:18px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--kagit2);max-width:540px}
+.lnk input{flex:1;min-width:0;border:0;background:transparent;padding:14px;font:500 15px var(--mono);color:var(--ink);text-overflow:ellipsis;font-variant-ligatures:none}
+.lnk button{border:0;border-left:2px solid var(--ink);background:var(--sari);color:var(--ink);font-weight:700;padding:0 20px;min-height:52px}
+/* çizilmiş telefon ekranı */
+.ek{justify-self:center;width:min(290px,100%);background:#ECEDF3;border-radius:30px;border:7px solid var(--ink);padding:20px 13px 24px;font:400 14.5px/1.35 -apple-system,system-ui,sans-serif;color:#1C1C1E}
+.ek .bs{display:flex;justify-content:space-between;align-items:center;font-weight:650;margin:0 5px 12px}
+.ek .bs i{font-style:normal;color:#1F6BEB;font-weight:500}
+.ek .k{background:#fff;border-radius:13px;margin-bottom:10px}
+.ek .k>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-top:1px solid #E6E6EB}
+.ek .k>div:first-child{border-top:0}
+.ek .k em{font-style:normal;color:#1F6BEB;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ek .vur{box-shadow:0 0 0 3px var(--sari2);border-radius:12px}
+.ek u{flex:none;width:42px;height:26px;border-radius:99px;background:#CFCFD6;position:relative}
+.ek u::after{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff}
+.ek .kk{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;text-align:center}
+.ek .kk img{width:100%;aspect-ratio:1290/2796;object-fit:cover;border-radius:16px;display:block;margin-bottom:7px;background:var(--gece)}
+.not{margin:8px 0 0;padding:18px 22px;background:#FFE9A8;border-radius:14px;color:var(--ink)}
+.sss{padding:56px 0 84px}
+.sss details{border-top:2px solid #D9CDB4}.sss details:last-of-type{border-bottom:2px solid #D9CDB4}
+.sss summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:19px 2px;font:700 21px/1.3 var(--disp);letter-spacing:-.02em}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";font-weight:500;font-size:27px;line-height:1}
+.sss details[open] summary::after{content:"–"}
+.sss details p{margin:0;padding:0 2px 21px;color:var(--ink2);max-width:42em}
+.dip{background:var(--gece);color:#C5D0F7;padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:15px}
+.dip .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+.bil{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100% - 40px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:14px;transition:.25s;z-index:9}
+.bil.gor{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){body{font-size:17px}.kah,.ad>li{grid-template-columns:minmax(0,1fr)}.kah{gap:46px;margin-top:34px}.kah .giris{font-size:18px}.ad>li{gap:26px;padding:32px 0}.gece{padding-bottom:58px}.kur{padding-top:56px}.dug .btn{flex:1 1 100%}.sev span{padding:12px 10px}.sev small{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="gece">
+  <svg class="gk" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <a class="marka" href="../index.html#acadingo" aria-label="Orbis by Acadex, ana sayfa"><span class="or"><i>O</i><i>r</i><i>b</i><i>i</i><i>s</i></span><small>by Acadex</small></a>
+    <div class="kah">
+      <div>
+        <h1>Kilit ekranında her gün <em>yeni bir kelime.</em></h1>
+        <p class="giris">Telefonuna her baktığında günün İngilizce kelimesi, anlamı ve örnek cümlesi. Uygulama yok, üyelik yok, ücretsiz. iPhone'una bir kez kur, her sabah kendiliğinden değişsin.</p>
+        <fieldset class="sev" id="seviye"><legend>Seviyeni seç</legend><div>
+          <label><input type="radio" name="sev" value="kolay"><span><b>Kolay</b><small>A2–B1</small></span></label>
+          <label><input type="radio" name="sev" value="orta" checked><span><b>Orta</b><small>B2</small></span></label>
+          <label><input type="radio" name="sev" value="ileri"><span><b>İleri</b><small>C1–C2</small></span></label>
+        </div></fieldset>
+        <div class="dug"><a class="btn ana" href="#kur">iPhone'uma kur</a><button type="button" class="btn" data-kaydet>Bugünün görselini kaydet</button></div>
+      </div>
+      <div>
+        <div class="tel" role="img" aria-label="Kilit ekranı önizlemesi"><img data-gorsel alt=""><span class="ada"></span><div class="st"><span data-tarih></span><b data-saat></b></div>
+          <span class="dp" style="left:10%"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 2h10v3l-3 4v13h-4V9L7 5z"/></svg></span><span class="dp" style="right:10%"><svg viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd"><path d="M8 5l1.5-2h5L16 5h5v15H3V5zM12 8.500a4 4 0 1 0 .01 0z"/></svg></span></div>
+        <p class="altn" data-alt aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="kur" id="kur"><div class="wrap">
+  <h2>Beş adımda kur</h2>
+  <p>iPhone'da hazır gelen Kestirmeler uygulaması her sabah Orbis'ten günün görselini alıp kilit ekranına koyar. Bir kez kurman yeterli.</p>
+  <ol class="ad">
+    <li><div><h3>Bugünün görselini duvar kâğıdı yap</h3>
+      <p>iPhone yalnız fotoğraftan yapılmış bir duvar kâğıdını kendiliğinden değiştirebiliyor. O yüzden ilkini elle koyuyorsun.</p>
+      <ol><li>Aşağıdaki düğmeye dokun, <b>Görseli Kaydet</b>'i seç.</li><li>Fotoğraflar'da görseli aç, paylaş düğmesinden <b>Duvar Kâğıdı Olarak Kullan</b>'a dokun ve ekle.</li></ol>
+      <button type="button" class="btn ana" data-kaydet>Bugünün görselini kaydet</button></div>
+      <div class="ek" aria-hidden="true"><div class="bs"><span>Duvar kâğıdı</span><i>Ekle</i></div><div class="kk"><div class="vur" style="padding:6px"><img data-gorsel alt="">Kilitli ekran</div><div style="padding:6px"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 280'%3E%3Crect width='129' height='280' fill='%23b9c3dc'/%3E%3Cg fill='%23fff' opacity='.75'%3E%3Crect x='14' y='34' width='20' height='20' rx='5'/%3E%3Crect x='41' y='34' width='20' height='20' rx='5'/%3E%3Crect x='68' y='34' width='20' height='20' rx='5'/%3E%3Crect x='95' y='34' width='20' height='20' rx='5'/%3E%3Crect x='14' y='64' width='20' height='20' rx='5'/%3E%3Crect x='41' y='64' width='20' height='20' rx='5'/%3E%3C/g%3E%3C/svg%3E">Ana ekran</div></div></div></li>
+    <li><div><h3>Her sabah çalışan bir otomasyon aç</h3>
+      <ol><li><b>Kestirmeler</b> uygulamasını aç, <b>Otomasyon</b>'a dokun, <b>+</b> ile yeni otomasyon ekle.</li><li><b>Günün Saati</b>'ni seç. Saati 07.00, yinelemeyi <b>her gün</b> yap.</li><li>Sormadan çalışması için <b>Hemen Çalıştır</b>'ı işaretle. Eski sürümlerde bunun yerine <b>Çalıştırmadan Önce Sor</b>'u kapatırsın.</li><li>İlerle ve <b>yeni boş kestirme</b> oluştur.</li></ol></div>
+      <div class="ek" aria-hidden="true"><div class="bs"><i>İptal</i><span>Günün Saati</span><i>Sonraki</i></div><div class="k"><div>Saat <em>07.00</em></div></div><div class="k"><div>Her gün <em>✓</em></div><div>Her hafta</div><div>Her ay</div></div><div class="k vur"><div>Hemen Çalıştır <em>✓</em></div></div></div></li>
+    <li><div><h3>Bağlantını yapıştır</h3>
+      <p>Arama kutusuna "URL" yaz, <b>URL İçeriğini Al</b> eylemini ekle. URL alanına bu bağlantıyı yapıştır:</p>
+      <div class="lnk"><input type="text" readonly data-adres aria-label="Orbis kelime bağlantın"><button type="button" data-kopya>Kopyala</button></div>
+      <p class="ing">Bağlantı <b data-sevad>orta</b> seviye için. Başka seviye istersen <a href="#seviye">yukarıdan değiştir</a>.</p></div>
+      <div class="ek" aria-hidden="true"><div class="bs"><span>Yeni kestirme</span><i>▶</i></div><div class="k vur"><div>URL İçeriğini Al</div><div><em data-adres2></em></div></div><div class="k"><div style="color:#8E8E93">Eylem ara</div></div></div></li>
+    <li><div><h3>Duvar kâğıdına bağla</h3>
+      <ol><li>Bu kez "duvar" diye ara, <b>Duvar Kâğıdı Fotoğrafı Ayarla</b> eylemini ekle.</li><li>Eylemdeki duvar kâğıdı adına dokunup 1. adımda eklediğini seç; ekran olarak yalnız <b>kilitli ekranı</b> bırak.</li><li>Eylemin yanındaki oka dokun, açılan <b>anahtarların hepsini kapat</b>. Açık kalırlarsa iPhone görseli kırpar ya da her sabah onay ister.</li></ol></div>
+      <div class="ek" aria-hidden="true"><div class="k"><div>URL İçeriğini Al</div></div><div class="k vur"><div><span>Duvar kâğıdını <em>URL İçeriği</em> yap: <em>Kilitli Ekran</em></span></div><div>Önizleme <u></u></div><div>Özneye göre kırpma <u></u></div><div>Okunurluk bulanıklığı <u></u></div></div></div></li>
+    <li><div><h3>Dene ve bırak</h3>
+      <p>Alttaki <b>▶</b> düğmesine bas. İzin sorarsa <b>Her Zaman İzin Ver</b>'i seç. Telefonu kilitleyip bak: günün kelimesi oradaysa kurulum bitti, <b>Bitti</b>'ye dokun.</p></div>
+      <div class="ek" aria-hidden="true"><div class="k"><div style="display:block"><b>acadex.com.tr</b> adresine bağlanılsın mı?</div><div class="vur"><em>Her Zaman İzin Ver</em></div><div><em>Bir Kez İzin Ver</em></div><div><em>İzin Verme</em></div></div></div></li>
+  </ol>
+  <p class="not">Düğme adları iOS sürümüne göre biraz değişebilir. Telefonun İngilizceyse eylemlerin adı <b>Get Contents of URL</b> ve <b>Set Wallpaper Photo</b>.</p>
+</div></section>
+
+<section class="sss"><div class="wrap">
+  <h2 style="margin-bottom:30px">Merak edilenler</h2>
+  <details><summary>Android'de çalışır mı?</summary><p>Android'de her gün kendiliğinden değiştiren hazır bir yol yok. "Bugünün görselini kaydet" ile görseli indirip kilit ekranına elle koyabilirsin.</p></details>
+  <details><summary>Nasıl durdururum?</summary><p>Kestirmeler uygulamasında Otomasyon'a gir, Günün Saati otomasyonunu sil. Sonra kilit ekranına istediğin duvar kâğıdını koy.</p></details>
+  <details><summary>Seviyemi sonradan değiştirebilir miyim?</summary><p>Evet. Bu sayfada yeni seviyeni seç, bağlantıyı kopyala ve kestirmedeki eski bağlantının yerine yapıştır.</p></details>
+  <details><summary>Sabah internetim yoksa?</summary><p>O gün görsel değişmez, dünkü kelime kalır. İnternetin gelince otomasyonu açıp ▶ ile elle çalıştırabilirsin.</p></details>
+  <details><summary>Kelimeler bitince ne oluyor?</summary><p>Kolay ve ileri listede 120, orta listede 60 kelime var. Liste bitince başa döner, yani her kelimeyi yeniden görürsün.</p></details>
+  <details><summary>Saatin rengini değiştirebilir miyim?</summary><p>Evet. Kilit ekranına basılı tut, Özelleştir'e dokun, saate dokunup rengini seç. Açık sarı ve beyaz bu gökyüzünde en iyi okunanlar.</p></details>
+  <details><summary>Hakkımda bilgi topluyor musunuz?</summary><p>Hayır, bu özellik için hesap açmıyorsun ve senden bilgi istemiyoruz. Telefonun yalnız günün görselini indirir.</p></details>
+</div></section>
+</main>
+<footer class="dip"><div class="wrap"><span>© 2026 Orbis · by Acadex</span><span><a href="index.html">Orbis çalışma panelleri</a> · <a href="../kvkk.html">KVKK</a></span></div></footer>
+<div class="bil" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var D = document, q = function (s) { return Array.prototype.slice.call(D.querySelectorAll(s)); };
+  /* gün hesabı functions/kelime/[seviye].js ile aynı olmalı (tests/kilit-ekrani.js denetler) */
+  var ADET = { kolay: 120, orta: 60, ileri: 120 }, BAS = 20814, AD = { kolay: 'kolay', orta: 'orta', ileri: 'ileri' };
+  var sira = function (seviye, ms) { var n = ADET[seviye], g = Math.floor((ms + 3 * 36e5) / 864e5) - BAS; return ((g % n) + n) % n + 1; };
+  var sev = 'orta', dosya = null, liste = null, son = '';
+  try { var k = localStorage.getItem('orbis.kilit.seviye'); if (ADET[k]) sev = k; } catch (e) {}
+  var p = (/[?&]s=(\w+)/.exec(location.search) || [])[1]; if (Object.prototype.hasOwnProperty.call(ADET, p || '')) sev = p;
+  var kok = /acadex\.com\.tr$/.test(location.hostname) ? location.origin : 'https://www.acadex.com.tr';
+
+  var bilT, bil = function (m) { var b = D.querySelector('.bil'); b.textContent = m; b.classList.add('gor'); clearTimeout(bilT); bilT = setTimeout(function () { b.classList.remove('gor'); }, 2800); };
+  var adres = function () { return kok + '/kelime/' + sev; };
+  var altYaz = function () {
+    var w = liste && liste[sev] && liste[sev][sira(sev, Date.now()) - 1];
+    D.querySelector('[data-alt]').textContent = w ? 'Bugünün kelimesi: ' + w[0] + ', ' + w[2] : '';
+    D.querySelector('.tel').setAttribute('aria-label', 'Kilit ekranı önizlemesi' + (w ? '. ' + w[0] + ': ' + w[2] + '. ' + w[3] : ''));
+  };
+  var ciz = function () {
+    var u = 'gunun/' + sev + '/' + ('00' + sira(sev, Date.now())).slice(-3) + '.jpg';
+    q('input[name=sev]').forEach(function (i) { i.checked = i.value === sev; });
+    D.querySelector('[data-adres]').value = adres(); D.querySelector('[data-adres2]').textContent = 'acadex.com.tr/kelime/' + sev;
+    D.querySelector('[data-sevad]').textContent = AD[sev]; altYaz();
+    if (u === son) return; son = u; dosya = null;
+    q('img[data-gorsel]').forEach(function (g) { g.classList.add('bek'); g.onload = function () { g.classList.remove('bek'); }; g.src = u; });
+    /* paylaş menüsü dokunuşla aynı anda açılmalı; dosya önceden hazır dursun */
+    fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b && u === son && window.File) dosya = new File([b], 'orbis-gunun-kelimesi.jpg', { type: 'image/jpeg' }); }).catch(function () {});
+  };
+  var indir = function () { var a = D.createElement('a'); a.href = son; a.download = 'orbis-gunun-kelimesi.jpg'; D.body.appendChild(a); a.click(); a.remove(); bil('Görsel indiriliyor'); };
+  q('[data-kaydet]').forEach(function (b) { b.addEventListener('click', function () {
+    var dokun = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    if (dokun && dosya && navigator.canShare && navigator.canShare({ files: [dosya] })) navigator.share({ files: [dosya] }).catch(function (e) { if (!e || e.name !== 'AbortError') indir(); });
+    else indir();
+  }); });
+  D.querySelector('[data-kopya]').addEventListener('click', function () {
+    var i = D.querySelector('[data-adres]'), eski = function () { i.focus(); i.setSelectionRange(0, 999); var t = false; try { t = D.execCommand('copy'); } catch (e) {} bil(t ? 'Bağlantı kopyalandı' : 'Bağlantıyı basılı tutup kopyala'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(adres()).then(function () { bil('Bağlantı kopyalandı'); }, eski); else eski();
+  });
+  q('input[name=sev]').forEach(function (i) { i.addEventListener('change', function () { sev = i.value; try { localStorage.setItem('orbis.kilit.seviye', sev); } catch (e) {} ciz(); }); });
+
+  var saat = function () { var t = new Date(); D.querySelector('[data-saat]').textContent = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+    D.querySelector('[data-tarih]').textContent = t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }); };
+  saat(); setInterval(function () { saat(); ciz(); }, 20000);
+  fetch('gunun/kelimeler.json').then(function (r) { return r.json(); }).then(function (j) { liste = j; altYaz(); }).catch(function () {});
+  ciz();
+
+  /* gökyüzü: sabit yıldızlar + iki yörünge */
+  var s = '', x = 7, r = function () { x = (x * 16807) % 2147483647; return x / 2147483647; };
+  for (var n = 0; n < 90; n++) s += '<circle cx="' + (r() * 1440).toFixed(0) + '" cy="' + (r() * 900).toFixed(0) + '" r="' + (0.6 + r() * r() * 2).toFixed(1) + '" fill="' + (r() > 0.85 ? '#FFD56B' : '#C9D6FF') + '" opacity="' + (0.25 + r() * 0.5).toFixed(2) + '"/>';
+  s += '<g fill="none" stroke-width="2"><ellipse cx="1090" cy="470" rx="470" ry="330" stroke="#6E93FF" opacity=".28" transform="rotate(24 1090 470)"/><ellipse cx="1090" cy="470" rx="420" ry="370" stroke="#E3A80F" opacity=".24" transform="rotate(-20 1090 470)"/></g>';
+  D.querySelector('.gk').innerHTML = s;
+})();
+</script>
+</body>
+</html>

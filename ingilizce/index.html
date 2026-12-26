@@ -51,6 +51,12 @@ body{--c:var(--mavi)}
 .a4 .gok .gunes{box-shadow:inset -14px -4px 0 #2A3A6E}
 @media (max-width:860px){.gok{aspect-ratio:4/5}.gok .kart2{grid-template-columns:1fr;gap:6px}.gok .kart2 .saat{justify-self:start}}
 
+/* kilit ekranı şeridi (kilit.html) */
+.kilit-serit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:20px 24px;border:2px solid var(--ink);border-radius:14px;background:radial-gradient(80% 160% at 12% 50%,#23398C,#142157 60%,#0A1233);color:#EEF2FF;text-decoration:none;box-shadow:var(--golge)}
+.kilit-serit b{display:block;font:800 23px/1.15 var(--disp);letter-spacing:-.02em}.kilit-serit small{font-size:16px;color:#C5D0F7}.kilit-serit em{font:700 17px var(--body);color:#FFD56B;white-space:nowrap}
+.ks-gez{display:flex;align-items:center;gap:7px}.ks-gez i{border-radius:50%;width:26px;height:26px;background:#E3A80F}.ks-gez i:nth-child(2){width:19px;height:19px;background:#C93B2B}.ks-gez i:nth-child(3){width:15px;height:15px;background:#6E93FF}
+@media (max-width:560px){.kilit-serit{grid-template-columns:minmax(0,1fr) auto;gap:14px}.ks-gez{display:none}}
+
 .mektup{max-width:680px;margin:0 auto;padding:30px 32px;background-color:#FFFDF8;background-image:repeating-linear-gradient(transparent 0 33px,#D6E0F0 33px 34px);font-size:18px;line-height:34px;transform:rotate(-.6deg)}
 .mektup p{margin:0 0 0}
 .mektup .el{font-size:26px;color:var(--mavi)}
@@ -132,6 +138,7 @@ body{--c:var(--mavi)}
     <a class="gp" href="speaking.html" style="--t:var(--speaking)"><b>Speaking</b><span>konuşma</span><small>Aç →</small></a>
     <a class="gp" href="writing.html" style="--t:var(--writing)"><b>Writing</b><span>yazma</span><small>Aç →</small></a>
   </nav>
+  <a class="kilit-serit" href="kilit.html"><span class="ks-gez" aria-hidden="true"><i></i><i></i><i></i></span><span><b>Kilit ekranına günün kelimesi</b><small>iPhone'una bir kez kur, her sabah yeni bir kelime gelsin.</small></span><em>Kur →</em></a>
 </div></section>
 
 <section class="bolum" id="beceri" style="padding-top:0"><div class="wrap">

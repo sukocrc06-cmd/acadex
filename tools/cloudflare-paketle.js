@@ -76,6 +76,26 @@ const tara = (k, rel, cik) => {
   return cik;
 };
 
+/* Orbis · kilit ekranına günün kelimesi (26.12.2026): 300 hazır görsel depoda üç pakette durur (tools/kilit-ekrani/<seviye>.paket),
+   derlemede dist/ingilizce/gunun/<seviye>/001.jpg… olarak açılır. Paket: 'ORB1' · adet (uint32 LE) · her görselin boyu · görseller. */
+const kilitAc = (kaynak, hedef) => {
+  if (!fs.existsSync(kaynak)) return 0;
+  let n = 0;
+  for (const a of fs.readdirSync(kaynak).filter((x) => /^[a-z]+\.paket$/.test(x)).sort()) {
+    const b = fs.readFileSync(path.join(kaynak, a)), adet = b.length > 8 ? b.readUInt32LE(4) : 0, k = path.join(hedef, a.replace('.paket', ''));
+    if (b.toString('latin1', 0, 4) !== 'ORB1' || !adet || adet > 999) throw new Error('kilit ekranı paketi bozuk: ' + a);
+    fs.mkdirSync(k, { recursive: true });
+    let y = 8 + 4 * adet;
+    for (let i = 0; i < adet; i++) {
+      const u = b.readUInt32LE(8 + 4 * i), g = b.subarray(y, y + u); y += u;
+      if (g.length !== u || g[0] !== 0xFF || g[1] !== 0xD8) throw new Error('kilit ekranı paketi bozuk: ' + a + ' #' + (i + 1));
+      fs.writeFileSync(path.join(k, String(i + 1).padStart(3, '0') + '.jpg'), g); n++;
+    }
+    if (y !== b.length) throw new Error('kilit ekranı paketi bozuk (uzunluk): ' + a);
+  }
+  return n;
+};
+
 if (require.main === module) {
   const T = tara(KOK, '', []), al = T.filter((x) => x[1] === null), dis = T.filter((x) => x[1] !== null);
   const sizinti = al.filter(([r]) => GIZLI_METIN.test(r)).map(([r]) => [r, gizliTara(fs.readFileSync(path.join(KOK, r), 'utf8'))]).filter((x) => x[1].length);
@@ -88,10 +108,11 @@ if (require.main === module) {
     fs.mkdirSync(path.dirname(path.join(HEDEF, r)), { recursive: true });
     fs.copyFileSync(path.join(KOK, r), path.join(HEDEF, r)); boyut += sz;
   }
+  const kilit = kilitAc(path.join(__dirname, 'kilit-ekrani'), path.join(HEDEF, 'ingilizce', 'gunun'));
   for (const f of ['_headers', '_redirects', 'index.html', 'sw.js']) if (!fs.existsSync(path.join(HEDEF, f))) throw new Error(f + ' eksik');
-  if (al.length > 20000) throw new Error('Cloudflare Pages 20.000 dosya sınırı aşıldı: ' + al.length);
+  if (al.length + kilit > 20000) throw new Error('Cloudflare Pages 20.000 dosya sınırı aşıldı: ' + (al.length + kilit));
   const say = {}; dis.forEach((x) => { say[x[1]] = (say[x[1]] || 0) + 1; });
-  console.log('dist/ hazır: ' + al.length + ' dosya, ' + (boyut / 1048576).toFixed(1) + ' MB · dışarıda: ' + JSON.stringify(say));
+  console.log('dist/ hazır: ' + al.length + ' dosya + ' + kilit + ' kilit ekranı görseli, ' + (boyut / 1048576).toFixed(1) + ' MB · dışarıda: ' + JSON.stringify(say));
   if (process.argv.includes('--liste')) { al.forEach((x) => console.log('+ ' + x[0])); dis.forEach((x) => console.log('- ' + x[0] + '  [' + x[1] + ']')); }
 }
-module.exports = { neden, tara, gizliTara, KOK_DOSYA, KOK_KLASOR };
+module.exports = { neden, tara, gizliTara, kilitAc, KOK_DOSYA, KOK_KLASOR };
