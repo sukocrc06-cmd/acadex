@@ -99,6 +99,14 @@ test('uzunluk ipucu yok: "hep en uzun şıkkı seç" taktiği hiçbir denemede 3
   assert.ok(V.uzunlukIpucu(bozuk).puan > 60);
 });
 
+test('"so + sıfat ----" tamamlamasında ikinci doğru yok: devrik olmayan gövdede çeldirici "because" ile başlamaz (o da geçerli cümle kurar)', () => {
+  SATIR.filter((r) => r.bolum === 'deneme').forEach((d) => d.veri.sorular.filter((q) => q.tip === 'tamamlama').forEach((q) => {
+    const c = d.anahtar.cevap[q.no], dogru = q.secenekler['ABCDE'.indexOf(c)];
+    if (!/^that /.test(dogru) || !/\b(so|such)\b[^.]*----/i.test(q.govde) || /^(so|such)\b/i.test(q.govde)) return;
+    q.secenekler.forEach((x) => assert.doesNotMatch(x, /^because\b/, d.id + ' #' + q.no + ' ' + x));
+  }));
+});
+
 test('denemeler istemcide tembel: lobi yalnız künye, sorular açılınca; üç zarf', () => {
   const c = read('ingilizce/assets/yd-cekirdek.js'), d = read('ingilizce/assets/yd-deneme.js');
   assert.match(c, /\.neq\('bolum', 'deneme'\)/); assert.match(c, /select\('id,bolum,baslik,sira,meta:veri->meta'\)\.eq\('aktif', true\)\.in\('bolum', \['deneme', 'kelime'\]\)\.neq\('id', 'kelime-1'\)/);
