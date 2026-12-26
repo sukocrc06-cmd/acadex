@@ -27,10 +27,11 @@ const gecici = () => fs.mkdtempSync(path.join(os.tmpdir(), 'kilit-'));
   const M = await import('data:text/javascript;base64,' + Buffer.from(read('functions/kelime/[seviye].js')).toString('base64'));
   const ilk = Date.parse('2026-12-27T00:00:00+03:00'), GUN = 864e5;
 
-  await test('1 paketler derlemede açılır: 600 görsel, 1290×2796, dosya başına 25 MB altında', () => {
-    const k = gecici(); assert.equal(kilitAc(KLASOR, k), 600);
-    for (const s in ADET) { const L = fs.readdirSync(path.join(k, s)).sort(); assert.equal(L.length, ADET[s], s); assert.equal(L[0], '001.jpg'); assert.equal(L[L.length - 1], String(ADET[s]).padStart(3, '0') + '.jpg');
+  await test('1 paketler derlemede açılır: 900 görsel, 1290×2796, dosya başına 25 MB altında', () => {
+    const k = gecici(); assert.equal(kilitAc(KLASOR, k), 900);
+    for (const s0 in ADET) for (const s of [s0, s0 + '-bar']) { const L = fs.readdirSync(path.join(k, s)).sort(); assert.equal(L.length, ADET[s0], s); assert.equal(L[0], '001.jpg'); assert.equal(L[L.length - 1], String(ADET[s0]).padStart(3, '0') + '.jpg');
       L.forEach((f) => { const b = fs.readFileSync(path.join(k, s, f)); assert.deepEqual(olcu(b), [1290, 2796], s + '/' + f); assert.ok(b.length > 4e4 && b.length < 6e5, f); });
+      if (s !== s0) continue;
       const P = fs.readdirSync(path.join(k, s + '-foto')).sort(); assert.equal(P.length, ADET[s]); assert.equal(P[0], '001.png');
       P.forEach((f) => { const b = fs.readFileSync(path.join(k, s + '-foto', f)); assert.equal(b.toString('latin1', 1, 4), 'PNG'); assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1290, 2796], f); assert.ok(b[25] === 6 || b.includes('tRNS'), 'saydam: ' + f); assert.ok(b.length < 12e4, f); }); }
     assert.equal(kilitAc(path.join(k, 'yok'), k), 0, 'klasör yoksa derleme sürer');
@@ -56,6 +57,7 @@ const gecici = () => fs.mkdtempSync(path.join(os.tmpdir(), 'kilit-'));
     assert.equal(istek[0], '/ingilizce/gunun/orta/' + String(M.sira('orta', Date.now())).padStart(3, '0') + '.jpg');
     assert.equal((await git('ILERI.jpg')).status, 200); r = await git('kolay', 'HEAD'); assert.equal(r.status, 200); assert.equal(await r.text(), '');
     r = await git('orta-foto', 'GET', env('image/png')); assert.equal(r.headers.get('content-type'), 'image/png'); assert.equal(istek[istek.length - 1], '/ingilizce/gunun/orta-foto/' + String(M.sira('orta', Date.now())).padStart(3, '0') + '.png');
+    r = await git('ileri-bar'); assert.equal(r.status, 200); assert.equal(istek[istek.length - 1], '/ingilizce/gunun/ileri-bar/' + String(M.sira('ileri', Date.now())).padStart(3, '0') + '.jpg');
     for (const x of ['zor', '', '-foto', 'zor-foto', '__proto__', 'constructor']) assert.equal((await git(x)).status, 404, x);
     assert.equal((await git('orta', 'POST')).status, 405); assert.equal((await git('orta', 'GET', env('text/html'))).status, 503); assert.equal((await git('orta', 'GET', env('image/jpeg', false))).status, 503);
   });

@@ -53,7 +53,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .sev small{font-size:14px;color:#C5D0F7}
 .sev input:checked+span{border-color:var(--sari);background:rgba(255,213,107,.15)}
 .sev input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.gor{margin-bottom:18px}.gor label,.gor span{height:100%}.gor div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gor{margin-bottom:18px}.gor label,.gor span{height:100%}.gor b{font-size:19px}.gor small{display:block;line-height:1.35;margin-top:3px}
 .foto-ay{max-width:520px;margin:0 0 22px;display:grid;gap:14px}
 .foto-ay label.kay{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;font-size:16px;color:#D3DCFB}
 .foto-ay input[type=range]{width:100%;accent-color:#FFD56B;height:32px;margin:0}
@@ -120,7 +120,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .dip .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
 .bil{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100% - 40px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:14px;transition:.25s;z-index:9}
 .bil.gor{opacity:1;transform:translate(-50%,0)}
-@media (max-width:820px){body{font-size:17px}.kah,.ad>li{grid-template-columns:minmax(0,1fr)}.kah{gap:46px;margin-top:34px}.kah .giris{font-size:18px}.ad>li{gap:26px;padding:32px 0}.gece{padding-bottom:58px}.kur{padding-top:56px}.dug .btn{flex:1 1 100%}.mod{display:flex}.mod button{flex:1;padding:10px 8px}.sev span{padding:12px 10px}.sev small{font-size:13px}}
+@media (max-width:820px){body{font-size:17px}.kah,.ad>li{grid-template-columns:minmax(0,1fr)}.kah{gap:46px;margin-top:34px}.kah .giris{font-size:18px}.ad>li{gap:26px;padding:32px 0}.gece{padding-bottom:58px}.kur{padding-top:56px}.dug .btn{flex:1 1 100%}.mod{display:flex}.mod button{flex:1;padding:10px 8px}.sev span{padding:12px 10px}.sev small{font-size:13px}.gor b{font-size:16px}.gor span{padding:12px 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -133,9 +133,10 @@ a{color:inherit}button{font:inherit;cursor:pointer}
       <div>
         <h1>Kilit ekranında her gün <em>yeni bir kelime.</em></h1>
         <p class="giris">Telefonuna her baktığında günün İngilizce kelimesi, anlamı ve örnek cümlesi. Uygulama yok, üyelik yok, ücretsiz. iPhone'una bir kez kur, her sabah kendiliğinden değişsin.</p>
-        <fieldset class="sev gor" id="arka"><legend>Arka plan</legend><div>
-          <label><input type="radio" name="gor" value="gok" checked><span><b>Orbis gökyüzü</b><small>kelime ortada, büyük</small></span></label>
-          <label><input type="radio" name="gor" value="foto"><span><b>Kendi fotoğrafım</b><small>saatin altında kart</small></span></label>
+        <fieldset class="sev gor" id="arka"><legend>Görünüm</legend><div>
+          <label><input type="radio" name="gor" value="bar" checked><span><b>Üst bar</b><small>saatin altında kart</small></span></label>
+          <label><input type="radio" name="gor" value="gok"><span><b>Tam ekran</b><small>kelime ortada, büyük</small></span></label>
+          <label><input type="radio" name="gor" value="foto"><span><b>Fotoğrafım</b><small>kart, kendi fotoğrafında</small></span></label>
         </div></fieldset>
         <fieldset class="sev" id="seviye"><legend>Seviyeni seç</legend><div>
           <label><input type="radio" name="sev" value="kolay"><span><b>Kolay</b><small>A2–B1</small></span></label>
@@ -164,7 +165,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 <section class="kur" id="kur"><div class="wrap">
   <h2><span data-kacadim>Beş</span> adımda kur</h2>
   <p>iPhone'da hazır gelen Kestirmeler uygulaması her sabah Orbis'ten günün görselini alıp kilit ekranına koyar. Bir kez kurman yeterli.</p>
-  <div class="mod" role="group" aria-label="Hangi arka plan için?"><button type="button" data-mod="gok" aria-pressed="true">Orbis gökyüzü</button><button type="button" data-mod="foto" aria-pressed="false">Kendi fotoğrafım</button></div>
+  <div class="mod" role="group" aria-label="Hangi görünüm için?"><button type="button" data-mod="bar" aria-pressed="true">Üst bar</button><button type="button" data-mod="gok" aria-pressed="false">Tam ekran</button><button type="button" data-mod="foto" aria-pressed="false">Fotoğrafım</button></div>
   <ol class="ad">
     <li data-gok><div><h3>Bugünün görselini duvar kâğıdı yap</h3>
       <p>iPhone yalnız fotoğraftan yapılmış bir duvar kâğıdını kendiliğinden değiştirebiliyor. O yüzden ilkini elle koyuyorsun.</p>
@@ -177,8 +178,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}
       <p class="ing">Albümde yalnız bu görsel dursun; kart her sabah onun üstüne konur.</p></div>
       <div class="ek" aria-hidden="true"><div class="bs"><i>‹ Albümler</i><span>Orbis</span><i>Seç</i></div><div class="kk"><div class="vur" style="padding:6px"><canvas width="258" height="559" data-kucuk style="width:100%;border-radius:16px;display:block;margin-bottom:7px"></canvas>1 fotoğraf</div><div></div></div></div></li>
     <li><div><h3>Her sabah çalışan bir otomasyon aç</h3>
-      <ol><li><b>Kestirmeler</b> uygulamasını aç, <b>Otomasyon</b>'a dokun, <b>+</b> ile yeni otomasyon ekle.</li><li><b>Günün Saati</b>'ni seç. Saati 07.00, yinelemeyi <b>her gün</b> yap.</li><li>Sormadan çalışması için <b>Hemen Çalıştır</b>'ı işaretle. Eski sürümlerde bunun yerine <b>Çalıştırmadan Önce Sor</b>'u kapatırsın.</li><li><b>İleri</b>'ye dokun, <b>yeni boş</b> bir otomasyon oluştur.</li></ol>
-      <p class="ing">iOS 27'de sıra değişti: önce yeni kestirme açılıyor, Günün Saati onun içine ekleniyor. Saat tekerleğini bir kez çevir, yoksa saat kaydolmuyor.</p></div>
+      <ol><li><b>Kestirmeler</b> uygulamasını aç, <b>Otomasyon</b>'a dokun, <b>+</b> ile yeni otomasyon ekle.</li><li><b>Günün Saati</b>'ni (yeni sürümde <b>Günün belirli bir saati</b>) seç. Saati 07.00, yinelemeyi <b>her gün</b> yap.</li><li>Sormadan çalışması için <b>Hemen Çalıştır</b>'ı işaretle. Telefonunda <b>Çalıştırmadan Önce Onayla</b> ya da <b>Çalıştırmadan Önce Sor</b> yazıyorsa onu kapat.</li><li><b>İleri</b>'ye dokun, <b>yeni boş</b> bir otomasyon oluştur.</li></ol>
+      <p class="ing">iOS 27'de sıra değişti: önce yeni kestirme açılıyor, Günün Saati onun içine ekleniyor. Mavi <b>Saat</b> yazısına dokunup tekerleği bir kez çevir, yoksa saat kaydolmuyor.</p></div>
       <div class="ek" aria-hidden="true"><div class="bs"><i>İptal</i><span>Günün Saati</span><i>İleri</i></div><div class="k"><div>Saat <em>07.00</em></div></div><div class="k"><div>Her gün <em>✓</em></div><div>Her hafta</div><div>Her ay</div></div><div class="k vur"><div>Hemen Çalıştır <em>✓</em></div></div></div></li>
     <li><div><h3>Bağlantını yapıştır</h3>
       <p>Arama kutusuna "URL" yaz, <b>URL İçeriğini Al</b> eylemini ekle. URL alanına bu bağlantıyı yapıştır:</p>
@@ -186,7 +187,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
       <p class="ing">Bağlantı <b data-sevad>orta</b> seviye için. Başka seviye istersen <a href="#seviye">yukarıdan değiştir</a>.</p></div>
       <div class="ek" aria-hidden="true"><div class="bs"><span>Yeni kestirme</span><i>▶</i></div><div class="k vur"><div>URL İçeriğini Al</div><div><em data-adres2></em></div></div><div class="k"><div style="color:#8E8E93">Eylem ara</div></div></div></li>
     <li data-gok><div><h3>Duvar kâğıdına bağla</h3>
-      <ol><li>Bu kez "duvar" diye ara, <b>Duvar Kâğıdı Fotoğrafını Ayarla</b> eylemini ekle.</li><li>Eylemdeki <b>Duvar Kâğıdı</b> sözcüğüne dokunup 1. adımda eklediğini seç; ekran olarak yalnız <b>Kilit Ekranı</b>'nı bırak.</li><li>Eylemin yanındaki oka dokun, <b>Önizlemeyi Göster</b> ve <b>Konuyu Kırp</b> dahil <b>anahtarların hepsini kapat</b>. Açık kalırlarsa iPhone görseli kırpar ya da her sabah onay ister.</li></ol></div>
+      <ol><li>Bu kez "duvar" diye ara, <b>Duvar Kâğıdı Fotoğrafını Ayarla</b> eylemini ekle. Görüntü olarak <b>URL İçeriği</b> yazmalı; "Görüntü" yazıyorsa ona basılı tutup değişkenlerden URL İçeriği'ni seç.</li><li>Eylemdeki <b>Duvar Kâğıdı</b> sözcüğüne dokunup 1. adımda eklediğini seç; ekran olarak yalnız <b>Kilit Ekranı</b>'nı bırak.</li><li>Eylemin yanındaki oka dokun, <b>Önizlemeyi Göster</b> ve <b>Konuyu Kırp</b> dahil <b>anahtarların hepsini kapat</b>. Açık kalırlarsa iPhone görseli kırpar ya da her sabah onay ister.</li></ol></div>
       <div class="ek" aria-hidden="true"><div class="k"><div>URL İçeriğini Al</div></div><div class="k vur"><div><span>Duvar kâğıdını <em>URL İçeriği</em> yap: <em>Kilit Ekranı</em></span></div><div>Önizlemeyi Göster <u></u></div><div>Konuyu Kırp <u></u></div><div>Okunurluk bulanıklığı <u></u></div></div></div></li>
     <li data-foto hidden><div><h3>Kartı fotoğrafının üstüne koy</h3>
       <ol><li>"Fotoğraf" diye ara, <b>Fotoğrafları Bul</b> eylemini ekle. <b>Filtre Ekle</b>'ye dokunup <b>Albüm</b>, <b>Orbis</b> seç. Sınırı aç, 1 yap.</li><li>"Görüntü" diye ara, bir görüntüyü ötekinin üstüne bindiren eylemi ekle (İngilizcesi <b>Overlay Image</b>).</li><li>İlk boşluğa <b>URL İçeriği</b>'ni, ikinci boşluğa <b>Fotoğraflar</b>'ı koy.</li><li>Eylemin okuna dokun: görüntü düzenleyiciyi göster seçeneğini <b>kapat</b>, konumu <b>orta</b> yap. Genişlik ve yükseklik otomatik kalsın.</li></ol></div>
@@ -203,10 +204,11 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 
 <section class="sss"><div class="wrap">
   <h2 style="margin-bottom:30px">Merak edilenler</h2>
+  <details><summary>Kelime çok büyük duruyor, kenarlardan taşıyor</summary><p>iPhone görseli büyütmüş. Duvar kâğıdı eyleminin okuna dokunup <b>Konuyu Kırp</b>'ı kapat ve ▶ ile yeniden çalıştır. Düzelmezse kilit ekranına basılı tut, Özelleştir'e gir ve görseli iki parmakla küçültüp ekrana sığdır.</p></details>
   <details><summary>Fotoğrafım bir yere yükleniyor mu?</summary><p>Hayır. Fotoğrafını bu sayfa telefonunun içinde kırpar, sonra Fotoğraflar'ına kaydeder. Her sabah inen yalnız kelime kartıdır; kartı fotoğrafının üstüne telefonun kendisi koyar.</p></details>
   <details><summary>Fotoğrafımı sonradan nasıl değiştiririm?</summary><p>Yeni fotoğrafını bu sayfada hazırlayıp kaydet, Orbis albümüne ekle ve eskisini albümden çıkar. Ertesi sabah kart yenisinin üstüne gelir; hemen görmek istersen kestirmeyi ▶ ile çalıştır.</p></details>
-  <details><summary>Saatin altında araç takımlarım var, sorun olur mu?</summary><p>Kelime kartı saatin altında durduğu için araç takımlarıyla üst üste gelebilir. Kartı kullanacaksan o alanı boş bırak ya da Orbis gökyüzünü seç.</p></details>
-  <details><summary>Android'de çalışır mı?</summary><p>Android'de her gün kendiliğinden değiştiren hazır bir yol yok. Orbis gökyüzünü seçip "Bugünün görselini kaydet" ile görseli indirebilir, kilit ekranına elle koyabilirsin.</p></details>
+  <details><summary>Saatin altında araç takımlarım var, sorun olur mu?</summary><p>Kelime kartı saatin altında durduğu için araç takımlarıyla üst üste gelebilir. Kartı kullanacaksan o alanı boş bırak ya da Tam ekran görünümünü seç.</p></details>
+  <details><summary>Android'de çalışır mı?</summary><p>Android'de her gün kendiliğinden değiştiren hazır bir yol yok. Üst bar ya da Tam ekran seçip "Bugünün görselini kaydet" ile görseli indirebilir, kilit ekranına elle koyabilirsin.</p></details>
   <details><summary>Nasıl durdururum?</summary><p>Kestirmeler uygulamasında Otomasyon'a gir, Günün Saati otomasyonunu sil. Sonra kilit ekranına istediğin duvar kâğıdını koy.</p></details>
   <details><summary>Seviyemi sonradan değiştirebilir miyim?</summary><p>Evet. Bu sayfada yeni seviyeni seç, bağlantıyı kopyala ve kestirmedeki eski bağlantının yerine yapıştır.</p></details>
   <details><summary>Sabah internetim yoksa?</summary><p>O gün görsel değişmez, dünkü kelime kalır. İnternetin gelince otomasyonu açıp ▶ ile elle çalıştırabilirsin.</p></details>
@@ -225,14 +227,14 @@ a{color:inherit}button{font:inherit;cursor:pointer}
   /* gün hesabı functions/kelime/[seviye].js ile aynı olmalı (tests/kilit-ekrani.js denetler) */
   var ADET = { kolay: 120, orta: 60, ileri: 120 }, BAS = 20814, AD = { kolay: 'kolay', orta: 'orta', ileri: 'ileri' };
   var sira = function (seviye, ms) { var n = ADET[seviye], g = Math.floor((ms + 3 * 36e5) / 864e5) - BAS; return ((g % n) + n) % n + 1; };
-  var sev = 'orta', gor = 'gok', dosya = null, liste = null, son = '';
-  try { var k = localStorage.getItem('orbis.kilit.seviye'); if (ADET[k]) sev = k; if (localStorage.getItem('orbis.kilit.gorunum') === 'foto') gor = 'foto'; } catch (e) {}
+  var sev = 'orta', gor = 'bar', dosya = null, liste = null, son = '';
+  try { var k = localStorage.getItem('orbis.kilit.seviye'); if (ADET[k]) sev = k; var kg = localStorage.getItem('orbis.kilit.gorunum'); if (kg === 'foto' || kg === 'gok') gor = kg; } catch (e) {}
   var p = (/[?&]s=(\w+)/.exec(location.search) || [])[1]; if (Object.prototype.hasOwnProperty.call(ADET, p || '')) sev = p;
   if (/[?&]g=foto/.test(location.search)) gor = 'foto';
   var kok = /acadex\.com\.tr$/.test(location.hostname) ? location.origin : 'https://www.acadex.com.tr';
 
   var bilT, bil = function (m) { var b = D.querySelector('.bil'); b.textContent = m; b.classList.add('gor'); clearTimeout(bilT); bilT = setTimeout(function () { b.classList.remove('gor'); }, 2800); };
-  var ek = function () { return sev + (gor === 'foto' ? '-foto' : ''); };
+  var ek = function () { return sev + (gor === 'gok' ? '' : '-' + gor); };
   var adres = function () { return kok + '/kelime/' + ek(); };
   var altYaz = function () {
     var w = liste && liste[sev] && liste[sev][sira(sev, Date.now()) - 1];
@@ -240,7 +242,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
     D.querySelector('.tel').setAttribute('aria-label', 'Kilit ekranı önizlemesi' + (w ? '. ' + w[0] + ': ' + w[2] + '. ' + w[3] : ''));
   };
   var ciz = function () {
-    var no = ('00' + sira(sev, Date.now())).slice(-3), tam = 'gunun/' + sev + '/' + no + '.jpg', u = 'gunun/' + ek() + '/' + no + (gor === 'foto' ? '.png' : '.jpg');
+    var no = ('00' + sira(sev, Date.now())).slice(-3), tam = 'gunun/' + sev + (gor === 'gok' ? '' : '-bar') + '/' + no + '.jpg', u = 'gunun/' + ek() + '/' + no + (gor === 'foto' ? '.png' : '.jpg');
     q('[data-foto]').forEach(function (e) { e.hidden = gor !== 'foto'; }); q('[data-gok]').forEach(function (e) { e.hidden = gor === 'foto'; }); q('[data-ayar]').forEach(function (e) { e.hidden = !F.im; });
     q('input[name=gor]').forEach(function (i) { i.checked = i.value === gor; }); q('[data-mod]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mod === gor)); });
     D.querySelector('[data-kacadim]').textContent = gor === 'foto' ? 'Altı' : 'Beş'; D.querySelector('.tel').classList.toggle('tut', gor === 'foto' && !!F.im);
@@ -250,7 +252,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
     if (u === son) return; son = u; dosya = null; D.querySelector('img[data-tam]').src = tam;
     q('img[data-gorsel]').forEach(function (g) { g.classList.add('bek'); g.onload = function () { g.classList.remove('bek'); }; g.src = u; });
     /* paylaş menüsü dokunuşla aynı anda açılmalı; dosya önceden hazır dursun */
-    if (gor === 'gok') fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b && u === son && window.File) dosya = new File([b], 'orbis-gunun-kelimesi.jpg', { type: 'image/jpeg' }); }).catch(function () {});
+    if (gor !== 'foto') fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b && u === son && window.File) dosya = new File([b], 'orbis-gunun-kelimesi.jpg', { type: 'image/jpeg' }); }).catch(function () {});
   };
   var indir = function (adr, ad) { var a = D.createElement('a'); a.href = adr; a.download = ad; D.body.appendChild(a); a.click(); a.remove(); bil('Görsel indiriliyor'); };
   /* telefonda paylaş menüsü ("Görseli Kaydet" orada), bilgisayarda indirme */

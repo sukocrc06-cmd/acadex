@@ -76,7 +76,7 @@ const tara = (k, rel, cik) => {
   return cik;
 };
 
-/* Orbis · kilit ekranına günün kelimesi (26.12.2026): 600 hazır görsel depoda altı pakette durur (tools/kilit-ekrani/<seviye>.paket tam ekran JPEG,
+/* Orbis · kilit ekranına günün kelimesi (26.12.2026): 900 hazır görsel depoda dokuz pakette durur (tools/kilit-ekrani/<seviye>.paket tam ekran ve <seviye>-bar.paket üst bar JPEG,
    <seviye>-foto.paket kişinin kendi fotoğrafının üstüne binen saydam PNG kart),
    derlemede dist/ingilizce/gunun/<seviye>/001.jpg… olarak açılır. Paket: 'ORB1' · adet (uint32 LE) · her görselin boyu · görseller. */
 const kilitAc = (kaynak, hedef) => {
