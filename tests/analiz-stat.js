@@ -72,7 +72,7 @@ t('A7 tarayıcı uygulaması: ham veri sunucuya gitmez (yalnız tablolar + APA),
   assert.match(d, /functions\.invoke\(AI\.FN/); assert.match(d, /FN: 'analiz-acikla'/); assert.match(d, /aiYukle\('\/js\/supabase-config\.js'\)/);
   const html = read('analiz/stat/index.html'), uzak = [...html.matchAll(/https:\/\/[a-z0-9.-]+/g)].map((m) => m[0]);
   /* acadex.com.tr yalnız metin olarak geçer (Faz 8 kaynakça girdisi ve paket BENIOKU'su); yükleme değildir */
-  for (const u of new Set(uzak)) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/(www\.)?acadex\.com\.tr$|^https:\/\/schema\.org$/, u); /* www. ve schema.org: arama başlığı (tools/analiz-tanit.js), yükleme değil */
+  for (const u of new Set(uzak)) assert.match(u, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|^https:\/\/(www\.)?acadex\.com\.tr$|^https:\/\/schema\.org$|^https:\/\/doi\.org$/, u); /* doi.org: ISO 690 / MLA kaynakça metni (ortak/kaynakca.js); www. ve schema.org: arama başlığı (tools/analiz-tanit.js), yükleme değil */
   assert.doesNotMatch(html, /(src|href)=["'`]https:\/\/acadex\.com\.tr/);
 });
 
@@ -109,7 +109,7 @@ t('B6 dağılım fonksiyonları: t, χ², F kuyrukları ve normal ters = scipy',
   yakin(2 * (1 - R('ST.pt(2.1,15)')), 0.053055256152042776, 1e-9, 'pt'); yakin(R('ST.pchisqUpper(7.3,3)'), 0.06292623645904312, 1e-9, 'χ²');
   yakin(R('ST.pfUpper(3.4,2,27)'), 0.04819870417887412, 1e-9, 'F'); yakin(R('ST.qnorm(.975)'), 1.959963984540054, 1e-9, 'z');
 });
-t('B7 güç analizi: d = .5, α = .05 çift yönlü, %80 güç → grup başına 64 (G*Power ile aynı)', () => {
+t('B7 güç analizi: d = .5, α = .05 çift yönlü, %80 güç → grup başına 64 (Power Analysis ile aynı)', () => {
   const n = R('ST.solveN(n => ST.power.tInd(.5, n, n, .05, 2), .8, 2)'); assert.equal(n, 64);
   yakin(R('ST.power.tInd(.5,64,64,.05,2)'), 0.8014596, 1e-5, 'güç');
 });

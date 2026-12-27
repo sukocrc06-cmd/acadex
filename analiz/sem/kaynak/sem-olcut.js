@@ -76,6 +76,10 @@ const OLC = (() => {
     const kim = set === 'kl' ? `klasik ölçütlere (${KL_ATIF.tr}) göre` : `${IYELIK[set]} önerdiği ölçütlere göre`;
     return `Model uyumu ${kim} değerlendirilmiştir: ${olc}.${chi ? ` Ki-kare testi sonucu ${chi} olarak bulunmuştur.` : ''} Bu ölçütlere göre ${sira.map((d) => `${liste(grup[d])} ${d === 'disi' ? 'önerilen aralığın dışında' : DURUM[d].tr + ' aralığında'}`).join('; ')}dır.${rCI} Kline (2016), uyum indekslerinin tek başına karar ölçütü olarak değil, ki-kare testi ve artıklarla birlikte değerlendirilmesini önermektedir.`;
   }
+  /* 27.12.2026 kaynakça biçimi: APA 7 · MLA 9 · ISO 690 (ortak/kaynakca.js); modül yoksa APA cümlesi olduğu gibi */
+  const KB = typeof KAYNAKCA !== 'undefined' ? KAYNAKCA : null;
+  const kyn = (set, dil) => (KB ? KB.liste(kaynakca(set), { dil, egik: ['\u0001', '\u0002'] }).map((m) => esc(m).replace(/\u0001/g, '<i>').replace(/\u0002/g, '</i>')) : kaynakca(set).map(esc)).join('<br>');
+  const atf = (m) => (KB ? KB.atif(m, Object.values(KAYNAK).map((k) => k.tam)) : m);
   function kaynakca(set) { const S = SETLER[set] || SETLER.hb; return [...new Set([...S.kaynak, 'kl'])].map((k) => KAYNAK[k].tam).sort((a, b) => a.localeCompare(b, 'en')); }
 
   /* kart: üç kaynak yan yana + seçilen kaynağa göre paragraf (TR ve EN; sem-dil.js görünmeyen dili çıkarır) */
@@ -89,10 +93,10 @@ const OLC = (() => {
     const hucre = (k, s, dil) => { const c = SETLER[s].o[k]; if (!c) return '<td style="color:var(--faint)">—</td>'; const d = durum(c, u[k]); return `<td class="olc-h ${d ? SINIF[d] : ''}">${d ? `<b>${KISA[d][dil]}</b> ` : ''}<small>${olcutMetni(k, c, dil)}</small></td>`; };
     const tabloYap = (dil) => `<div data-dil="${dil}"${dil === 'en' ? ' hidden' : ''}><div class="blk-title">${T[dil].bas}</div><div style="overflow-x:auto"><table class="ot"><thead><tr><th style="text-align:left">${T[dil].ind}</th><th>${T[dil].deg}</th>${ks.map((s) => `<th style="text-align:left">${esc(s === 'kl' ? T[dil].kl : SETLER[s].ad[dil])}</th>`).join('')}</tr></thead><tbody>${satirlar.map((k) => `<tr><td class="rh">${AD[k][dil]}${k === 'tli' ? ' (NNFI)' : ''}</td><td>${sayi(k, u[k])}</td>${ks.map((s) => hucre(k, s, dil)).join('')}</tr>`).join('')}</tbody></table></div><div class="fn">${T[dil].not}</div></div>`;
     const tablo = tabloYap('tr') + tabloYap('en');
-    const secim = `<div class="olc-sec"><label>Paragrafta esas alınan kaynak <select data-olcut-set>${ks.map((s) => `<option value="${s}"${s === set ? ' selected' : ''}>${esc(SETLER[s].ad.tr)}</option>`).join('')}</select></label></div>`;
+    const secim = `<div class="olc-sec"><label>Paragrafta esas alınan kaynak <select data-olcut-set>${ks.map((s) => `<option value="${s}"${s === set ? ' selected' : ''}>${esc(SETLER[s].ad.tr)}</option>`).join('')}</select></label>${KB ? ` <label>Kaynakça biçimi <select data-kaynakca-sec>${Object.entries(KB.BICIM).map(([k, v]) => `<option value="${k}"${k === KB.bicim() ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}</div>`;
     const md = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i>$1</i>');
-    const par = `<div class="apa" data-dil="tr"><span class="lbl">Tez paragrafı · taslak</span>${md(paragraf(u, set, 'tr'))}</div><div class="apa" data-dil="en" hidden><span class="lbl">Thesis paragraph · draft</span>${md(paragraf(u, set, 'en'))}</div>`;
-    const kc = `<div class="fn olc-kc" data-dil="tr"><b>Kaynakça</b><br>${kaynakca(set).map(esc).join('<br>')}</div><div class="fn olc-kc" data-dil="en" hidden><b>References</b><br>${kaynakca(set).map(esc).join('<br>')}</div>`;
+    const par = `<div class="apa" data-dil="tr"><span class="lbl">Tez paragrafı · taslak</span>${md(atf(paragraf(u, set, 'tr')))}</div><div class="apa" data-dil="en" hidden><span class="lbl">Thesis paragraph · draft</span>${md(atf(paragraf(u, set, 'en')))}</div>`;
+    const kc = `<div class="fn olc-kc" data-dil="tr"><b>Kaynakça</b><br>${kyn(set, 'tr')}</div><div class="fn olc-kc" data-dil="en" hidden><b>${KB && KB.bicim() === 'mla' ? 'Works Cited' : 'References'}</b><br>${kyn(set, 'en')}</div>`;
     return { id: 'olcut', baslik: 'Uyum ölçütleri ve kaynakları', tag: 'Acadex ek modülü', govde: secim + tablo + par + kc };
   }
   return { KAYNAK, SETLER, SIRA, durum, degerlendir, paragraf, kaynakca, kart, olcutMetni };

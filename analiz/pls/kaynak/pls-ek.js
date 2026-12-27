@@ -178,7 +178,7 @@ const PLSE = (() => {
       const guven = o.guven || 0.95; sonuc.boot = { B: o.B, gecerli: M.length, tohum: o.tohum || 1, guven }; sonuc.anahtar.forEach((k, i) => { const v = M.map((x) => x[i]); k.ort = ort(v); k.se = ss(v); k.t = k.se > 0 ? k.deger / k.se : null; k.p = k.t === null ? null : ptIki(k.t, v.length - 1); k.alt = yuzdelik(v, (1 - guven) / 2); k.ust = yuzdelik(v, 1 - (1 - guven) / 2); }); }
     return sonuc; }
   /* ---------- örneklem büyüklüğü ve güç (Faz 6) ----------
-     F testi (Cohen, 1988; G*Power "R² sıfırdan sapma"): λ = f²·N, sd₁ = k, sd₂ = N − k − 1; güç = 1 − F'(F_kritik; sd₁, sd₂, λ).
+     F testi (Cohen, 1988; Power Analysis "R² sıfırdan sapma"): λ = f²·N, sd₁ = k, sd₂ = N − k − 1; güç = 1 − F'(F_kritik; sd₁, sd₂, λ).
      Merkezî olmayan F dağılımı Poisson ağırlıklı eksik beta toplamıyla. Ters karekök yöntemi (Kock ve Hadaya, 2018):
      N_min = ((z₁₋α + z_güç) / |β_min|)², α tek yönlü (yazarların önerisi: %5 tek yönlü, güç .80 → 2,486² / β²). */
   function ncFcdf(x, d1, d2, lam) { if (x <= 0) return 0; const y = (d1 * x) / (d1 * x + d2), h = lam / 2; if (h < 1e-12) return betai(d1 / 2, d2 / 2, y);

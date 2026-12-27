@@ -1,10 +1,10 @@
 /* ==========================================================================
    Acadex Power · Faz 4 araçları (pw-ek.js), 20.12.2026 — DOM'suz
-   BELIRLE  etki büyüklüğü hesaplayıcıları (G*Power'daki "Determine" penceresinin karşılığı): etki anahtarına göre yöntemler;
+   BELIRLE  etki büyüklüğü hesaplayıcıları (Power Analysis'teki "Determine" penceresinin karşılığı): etki anahtarına göre yöntemler;
             her yöntem { id, ad, girdi, hesap(g) → { deger, ek?, not? } }. Formüller Cohen (1988), Faul ve ark. (2007, 2009),
             Lakens (2013) ve Borenstein ve ark. (2009) ile aynı; testler bağımsız Python hesabına karşı (tests/fixtures/power-ref.json "belirle").
    XY       X-Y grafiği: y ∈ {güç, N, etki, α}, x ∈ {N, etki, α, hedef güç}, en çok 6 seri (bir parametrenin farklı değerleri).
-   HESAP    dağılım hesap makinesi (G*Power "calculator" işlevleri): yoğunluk/olasılık, alt/üst kuyruk, ters.
+   HESAP    dağılım hesap makinesi (Power Analysis "calculator" işlevleri): yoğunluk/olasılık, alt/üst kuyruk, ters.
    SECIM    tasarım temelli test seçimi: sonuç değişkeni × desen → önerilen test(ler).
    PROJE    .acxpow proje dosyası (JSON; sürüm, testler, girdiler, protokol, dil).
    ========================================================================== */
@@ -21,7 +21,7 @@ const PWEK = (() => {
   /* ---------- etki büyüklüğü yöntemleri ---------- */
   const dYontem = [
     { id: 'ort', ad: { tr: 'İki grubun ortalaması ve standart sapması', en: 'Means and SDs of two groups' }, girdi: [E('m1', 'Ortalama, 1. grup', 'Mean group 1', 0), E('m2', 'Ortalama, 2. grup', 'Mean group 2', 1), E('s1', 'SS, 1. grup', 'SD group 1', 1), E('s2', 'SS, 2. grup', 'SD group 2', 1), E('n1', 'n₁ (isteğe bağlı)', 'n1 (optional)', 0), E('n2', 'n₂ (isteğe bağlı)', 'n2 (optional)', 0)],
-      hesap: (g) => { pozitif(g.s1, 'SS'); pozitif(g.s2, 'SS'); const s = g.n1 > 1 && g.n2 > 1 ? kok(((g.n1 - 1) * g.s1 ** 2 + (g.n2 - 1) * g.s2 ** 2) / (g.n1 + g.n2 - 2)) : kok((g.s1 ** 2 + g.s2 ** 2) / 2); return { deger: Math.abs(g.m2 - g.m1) / s, ek: { sOrtak: s }, not: g.n1 > 1 && g.n2 > 1 ? { tr: 'Ortak SS, n ağırlıklı (Cohen d_s).', en: 'Pooled SD weighted by n (Cohen d_s).' } : { tr: 'Ortak SS = √((s₁² + s₂²)/2) (G*Power gibi).', en: 'Pooled SD = √((s1² + s2²)/2), as in G*Power.' } }; } },
+      hesap: (g) => { pozitif(g.s1, 'SS'); pozitif(g.s2, 'SS'); const s = g.n1 > 1 && g.n2 > 1 ? kok(((g.n1 - 1) * g.s1 ** 2 + (g.n2 - 1) * g.s2 ** 2) / (g.n1 + g.n2 - 2)) : kok((g.s1 ** 2 + g.s2 ** 2) / 2); return { deger: Math.abs(g.m2 - g.m1) / s, ek: { sOrtak: s }, not: g.n1 > 1 && g.n2 > 1 ? { tr: 'Ortak SS, n ağırlıklı (Cohen d_s).', en: 'Pooled SD weighted by n (Cohen d_s).' } : { tr: 'Ortak SS = √((s₁² + s₂²)/2).', en: 'Pooled SD = √((s1² + s2²)/2).' } }; } },
     { id: 't', ad: { tr: 'Bağımsız t değeri ve grup büyüklükleri', en: 't statistic and group sizes' }, girdi: [E('t', 't', 't', 2.5), E('n1', 'n₁', 'n1', 30), E('n2', 'n₂', 'n2', 30)], hesap: (g) => ({ deger: Math.abs(g.t) * kok(1 / pozitif(g.n1, 'n₁') + 1 / pozitif(g.n2, 'n₂')) }) },
     { id: 'r', ad: { tr: 'Korelasyondan (r)', en: 'From a correlation r' }, girdi: [E('r', 'r', 'r', 0.3)], hesap: (g) => { if (!(Math.abs(g.r) < 1)) hata('|r| < 1 olmalı.', '|r| must be < 1.'); return { deger: Math.abs((2 * g.r) / kok(1 - g.r * g.r)) }; } },
     { id: 'or', ad: { tr: 'Odds oranından (lojistik dönüşüm)', en: 'From an odds ratio (logit method)' }, girdi: [E('or', 'Odds oranı', 'Odds ratio', 2)], hesap: (g) => ({ deger: Math.abs(Math.log(pozitif(g.or, 'OR')) * Math.sqrt(3)) / Math.PI, not: { tr: 'd = ln(OR)·√3/π (Borenstein ve ark., 2009).', en: 'd = ln(OR)·√3/π (Borenstein et al., 2009).' } }) },

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Acadex Power · Acadex ekleri (pw-sem.js), Faz 5 · 20.12.2026 — G*Power'da olmayan testler; PW.TESTLER'e eklenir. DOM'suz.
+   Acadex Power · Acadex ekleri (pw-sem.js), Faz 5 · 20.12.2026 — Power Analysis'te olmayan testler; PW.TESTLER'e eklenir. DOM'suz.
    sem_rmsea   SEM uyum testi gücü (MacCallum, Browne ve Sugawara, 1996): λ = (N − 1)·sd·ε²; yakın uyum (H0 ε ≤ ε₀, üst kuyruk),
                yakın olmayan uyum (H0 ε ≥ ε₀, alt kuyruk), tam uyum (ε₀ = 0). MacCallum ve ark. Tablo 4 değerleriyle sınanır.
    sem_fark    iç içe iki modelin farkı (MacCallum, Browne ve Cai, 2006): λ = (N − 1)(sd_A ε_A² − sd_B ε_B²), sd_A − sd_B serbestlik.

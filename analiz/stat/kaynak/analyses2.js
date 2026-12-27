@@ -2,7 +2,7 @@
 const numVals = (it, rows) => rows.map(r => it.col[r]);
 const validNum = (it, r) => typeof it.col[r] === 'number' && !DS.isMiss(it.v, it.col[r]);
 const allRows = () => [...Array(DS.n()).keys()];
-const effTxt = (lab, v) => `${lab === 'd' ? '' : ''}${ST.effLabel[lab](v)} düzeyde`;
+const effTxt = (lab, v) => DL`${lab === 'd' ? '' : ''}${ST.effLabel[lab](v)} düzeyde`;
 const sigWord = p => p < .05;
 const titleL = v => CH.esc(DS.title(v));
 function parseNum(s, def) { const n = Number(String(s ?? '').replace(',', '.')); return isFinite(n) && String(s ?? '').trim() !== '' ? n : def; }
@@ -14,7 +14,7 @@ function twoGroups(g, o) {
     const a = pick(o.g1), b = pick(o.g2); return { a, b, la: DS.lab(g.v, a), lb: DS.lab(g.v, b) };
   }
   if (cats.length === 2) return { a: cats[0].x, b: cats[1].x, la: cats[0].label, lb: cats[1].label };
-  return { err: `Gruplama değişkeninde ${cats.length} kategori var. Karşılaştırılacak iki grubun kodlarını "Grup 1" ve "Grup 2" kutularına yazın (ör. 1 ve 2) ya da 3+ grup için Tek Yönlü ANOVA kullanın.` };
+  return { err: DL`Gruplama değişkeninde ${cats.length} kategori var. Karşılaştırılacak iki grubun kodlarını "Grup 1" ve "Grup 2" kutularına yazın (ör. 1 ve 2) ya da 3+ grup için Tek Yönlü ANOVA kullanın.` };
 }
 // varsayım danışmanı
 function normalityRows(label, vals) {
@@ -43,7 +43,7 @@ AN.means = {
       if (o.median) cols.push(['Medyan', d => fmtN(d.median)]); if (o.se) cols.push(['Ort. SH', d => fmtN(d.se)]); if (o.minmax) { cols.push(['Minimum', d => fmtN(d.min)]); cols.push(['Maksimum', d => fmtN(d.max)]); }
       const D = grs.map(G => ST.describe(G.rows.map(r => dv.col[r]))), T = ST.describe(rows.map(r => dv.col[r]));
       const tr = grs.map((G, i) => [cell(G.label, 'rh'), ...cols.map(c => c[1](D[i]))]); tr.push([cell('Toplam', 'rh'), ...cols.map(c => c[1](T))]);
-      out.push({ t: 'table', title: `${DS.title(dv.v)} — ${DS.title(g.v)} grubuna göre`, head: [[DS.title(g.v), ...cols.map(c => c[0])]], rows: tr, rh: 1, sep: [tr.length - 1] });
+      out.push({ t: 'table', title: DL`${DS.title(dv.v)} — ${DS.title(g.v)} grubuna göre`, head: [[DS.title(g.v), ...cols.map(c => c[0])]], rows: tr, rh: 1, sep: [tr.length - 1] });
       if (o.anova && grs.length > 1) {
         const a = ST.anova1(grs.map(G => G.rows.map(r => dv.col[r])));
         out.push({ t: 'table', title: 'ANOVA Tablosu', head: [['', 'Kareler toplamı', 'sd', 'Kareler ort.', 'F', 'p']], rows: [[cell('Gruplar arası', 'rh'), fmtN(a.ssb), a.dfb, fmtN(a.msb), fmtN(a.F), cell(fmtP(a.p), a.p < .05 ? 'sig' : '')], [cell('Gruplar içi', 'rh'), fmtN(a.ssw), a.dfw, fmtN(a.msw), '', ''], [cell('Toplam', 'rh'), fmtN(a.sst), a.dfb + a.dfw, '', '', '']], rh: 1 });
@@ -64,9 +64,9 @@ AN.t1 = {
     const mu = parseNum(sp.o.mu, NaN); if (!isFinite(mu)) return [{ t: 'note', text: 'Geçerli bir test değeri girin.' }];
     const its = sp.f.vars.map(DS.get).filter(x => x && x.v.type === 'numeric'), R = its.map(it => ({ it, r: ST.ttestOne(allRows().filter(r => validNum(it, r)).map(r => it.col[r]), mu) })).filter(x => x.r.n > 1);
     const out = [{ t: 'table', title: 'Tek Örneklem İstatistikleri', head: [['', 'N', 'Ortalama', 'Std. sapma', 'Ort. SH']], rows: R.map(x => [cell(DS.title(x.it.v), 'rh'), x.r.n, fmtN(x.r.m), fmtN(x.r.sd), fmtN(x.r.se)]), rh: 1 },
-      { t: 'table', title: `Tek Örneklem Testi (test değeri = ${mu})`, head: [['', 't', 'sd', 'p (2-yönlü)', 'Ort. farkı', '%95 GA alt', '%95 GA üst', 'Cohen d']], rows: R.map(x => [cell(DS.title(x.it.v), 'rh'), fmtN(x.r.t), x.r.df, cell(fmtP(x.r.p), x.r.p < .05 ? 'sig' : ''), fmtN(x.r.md), fmtN(x.r.lo), fmtN(x.r.hi), fmtN(x.r.d)]), rh: 1 }];
+      { t: 'table', title: DL`Tek Örneklem Testi (test değeri = ${mu})`, head: [['', 't', 'sd', 'p (2-yönlü)', 'Ort. farkı', '%95 GA alt', '%95 GA üst', 'Cohen d']], rows: R.map(x => [cell(DS.title(x.it.v), 'rh'), fmtN(x.r.t), x.r.df, cell(fmtP(x.r.p), x.r.p < .05 ? 'sig' : ''), fmtN(x.r.md), fmtN(x.r.lo), fmtN(x.r.hi), fmtN(x.r.d)]), rh: 1 }];
     if (sp.o.assump) out.push(...assumptionBlock(R.map(x => normalityRows(x.it.v.name, allRows().filter(r => validNum(x.it, r)).map(r => x.it.col[r])))));
-    out.push({ t: 'apa', text: R.map(x => `${titleL(x.it.v)} ortalaması (<i>M</i> = ${apaN(x.r.m)}, <i>SS</i> = ${apaN(x.r.sd)}) test değeri ${mu} ile karşılaştırıldığında ${sigWord(x.r.p) ? 'anlamlı düzeyde ' + (x.r.md > 0 ? 'yüksektir' : 'düşüktür') : 'anlamlı bir fark bulunmamıştır'}, <i>t</i>(${x.r.df}) = ${apaN(x.r.t)}, ${apaP(x.r.p)}, <i>d</i> = ${apaN(x.r.d)} (${ST.effLabel.d(x.r.d)} etki).`).join('<br><br>') });
+    out.push({ t: 'apa', text: R.map(x => DL`${titleL(x.it.v)} ortalaması (<i>M</i> = ${apaN(x.r.m)}, <i>SS</i> = ${apaN(x.r.sd)}) test değeri ${mu} ile karşılaştırıldığında ${sigWord(x.r.p) ? 'anlamlı düzeyde ' + (x.r.md > 0 ? 'yüksektir' : 'düşüktür') : 'anlamlı bir fark bulunmamıştır'}, <i>t</i>(${x.r.df}) = ${apaN(x.r.t)}, ${apaP(x.r.p)}, <i>d</i> = ${apaN(x.r.d)} (${ST.effLabel.d(x.r.d)} etki).`).join('<br><br>') });
     return out;
   }
 };
@@ -91,10 +91,10 @@ AN.tind = {
     if (sp.o.eff) out.push({ t: 'table', title: 'Etki Büyüklükleri', head: [['', 'Ölçü', 'Değer', '%95 GA alt', '%95 GA üst', 'Yorum']], rows: R.flatMap(x => [[cell(DS.title(x.it.v), 'rh'), cell('Cohen d', 'rh2'), fmtN(x.r.cohenD), fmtN(x.r.dLo), fmtN(x.r.dHi), ST.effLabel.d(x.r.cohenD)], [cell('', 'rh'), cell('Hedges g', 'rh2'), fmtN(x.r.hedgesG), '', '', ST.effLabel.d(x.r.hedgesG)], [cell('', 'rh'), cell('Glass Δ', 'rh2'), fmtN(x.r.glass), '', '', '']]), rh: 2, foot: ['Cohen d için havuzlanmış standart sapma kullanılmıştır. GA yaklaşık (Hedges ve Olkin). Yorum: .20 küçük, .50 orta, .80 büyük (Cohen, 1988).'] });
     if (sp.o.assump) R.forEach(x => out.push(...assumptionBlock([normalityRows(`${x.it.v.name} · ${gd.la}`, x.A), normalityRows(`${x.it.v.name} · ${gd.lb}`, x.B)], null)));
     const notes = R.filter(x => { const small = Math.min(x.r.n1, x.r.n2) < 30; const nA = normalityRows('', x.A), nB = normalityRows('', x.B); return small && (!nA.ok || !nB.ok); });
-    if (notes.length) out.push({ t: 'note', text: `<b>Varsayım uyarısı:</b> ${notes.map(x => CH.esc(x.it.v.name)).join(', ')} için gruplardan en az birinde normallik sağlanmıyor ve örneklem küçük. Sonucu <b>Mann-Whitney U</b> testiyle doğrulamanız önerilir.` });
-    out.push({ t: 'apa', text: R.map(x => { const eq = x.r.levene.p >= .05, T = eq ? x.r.pooled : x.r.welch; return (eq ? '' : `Varyansların homojenliği varsayımı karşılanmadığından (Levene <i>F</i>(1, ${x.r.levene.df2}) = ${apaN(x.r.levene.F)}, ${apaP(x.r.levene.p)}) Welch düzeltmeli <i>t</i> testi sonuçları raporlanmıştır. `) +
-      `${titleL(x.it.v)} puanları bakımından ${CH.esc(gd.la)} (<i>M</i> = ${apaN(x.r.m1)}, <i>SS</i> = ${apaN(x.r.sd1)}) ve ${CH.esc(gd.lb)} (<i>M</i> = ${apaN(x.r.m2)}, <i>SS</i> = ${apaN(x.r.sd2)}) grupları arasında ${sigWord(T.p) ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, <i>t</i>(${eq ? T.df : apaN(T.df)}) = ${apaN(T.t)}, ${apaP(T.p)}, <i>d</i> = ${apaN(x.r.cohenD)}` + (sigWord(T.p) ? `; fark ${ST.effLabel.d(x.r.cohenD)} etki büyüklüğündedir.` : '.'); }).join('<br><br>') });
-    if (sp.o.chart) R.forEach(x => { const a = ST.describe(x.A), b = ST.describe(x.B); out.push({ t: 'chart', title: `Ortalama ${DS.title(x.it.v)} (%95 GA)`, svg: CH.bars([gd.la, gd.lb], [a.mean, b.mean], DS.title(g.v), 'Ortalama', { err: [[a.ciLo, a.ciHi], [b.ciLo, b.ciHi]], showVals: v => v.toFixed(2) }) }); });
+    if (notes.length) out.push({ t: 'note', text: DL`<b>Varsayım uyarısı:</b> ${notes.map(x => CH.esc(x.it.v.name)).join(', ')} için gruplardan en az birinde normallik sağlanmıyor ve örneklem küçük. Sonucu <b>Mann-Whitney U</b> testiyle doğrulamanız önerilir.` });
+    out.push({ t: 'apa', text: R.map(x => { const eq = x.r.levene.p >= .05, T = eq ? x.r.pooled : x.r.welch; return (eq ? '' : DL`Varyansların homojenliği varsayımı karşılanmadığından (Levene <i>F</i>(1, ${x.r.levene.df2}) = ${apaN(x.r.levene.F)}, ${apaP(x.r.levene.p)}) Welch düzeltmeli <i>t</i> testi sonuçları raporlanmıştır. `) +
+      DL`${titleL(x.it.v)} puanları bakımından ${CH.esc(gd.la)} (<i>M</i> = ${apaN(x.r.m1)}, <i>SS</i> = ${apaN(x.r.sd1)}) ve ${CH.esc(gd.lb)} (<i>M</i> = ${apaN(x.r.m2)}, <i>SS</i> = ${apaN(x.r.sd2)}) grupları arasında ${sigWord(T.p) ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, <i>t</i>(${eq ? T.df : apaN(T.df)}) = ${apaN(T.t)}, ${apaP(T.p)}, <i>d</i> = ${apaN(x.r.cohenD)}` + (sigWord(T.p) ? DL`; fark ${ST.effLabel.d(x.r.cohenD)} etki büyüklüğündedir.` : '.'); }).join('<br><br>') });
+    if (sp.o.chart) R.forEach(x => { const a = ST.describe(x.A), b = ST.describe(x.B); out.push({ t: 'chart', title: DL`Ortalama ${DS.title(x.it.v)} (%95 GA)`, svg: CH.bars([gd.la, gd.lb], [a.mean, b.mean], DS.title(g.v), 'Ortalama', { err: [[a.ciLo, a.ciHi], [b.ciLo, b.ciHi]], showVals: v => v.toFixed(2) }) }); });
     return out;
   }
 };
@@ -113,8 +113,8 @@ AN.tpair = {
     const out = [{ t: 'table', title: 'Eşleştirilmiş Örneklem İstatistikleri', head: [['', '', 'Ortalama', 'N', 'Std. sapma', 'Ort. SH']], rows: R.flatMap((x, i) => [[cell('Çift ' + (i + 1), 'rh'), cell(DS.title(x.A.v), 'rh2'), fmtN(x.r.m1), x.r.n, fmtN(x.r.sd1), fmtN(x.r.sd1 / Math.sqrt(x.r.n))], [cell('', 'rh'), cell(DS.title(x.B.v), 'rh2'), fmtN(x.r.m2), x.r.n, fmtN(x.r.sd2), fmtN(x.r.sd2 / Math.sqrt(x.r.n))]]), rh: 2 },
       { t: 'table', title: 'Eşleştirilmiş Örneklem Korelasyonları', head: [['', '', 'N', 'Korelasyon', 'p']], rows: R.map((x, i) => [cell('Çift ' + (i + 1), 'rh'), cell(nm(x), 'rh2'), x.r.n, fmtN(x.r.r), fmtP(x.r.pr)]), rh: 2 },
       { t: 'table', title: 'Eşleştirilmiş Örneklem Testi', head: [[{ v: '', cs: 2 }, { v: 'Eşleştirilmiş farklar', cs: 5, cls: 'grp' }, '', '', '', ''], [{ v: '', cs: 2 }, 'Ortalama', 'Std. sapma', 'Ort. SH', '%95 GA alt', '%95 GA üst', 't', 'sd', 'p (2-yönlü)', 'Cohen dz']], rows: R.map((x, i) => [cell('Çift ' + (i + 1), 'rh'), cell(nm(x), 'rh2'), fmtN(x.r.md), fmtN(x.r.sd), fmtN(x.r.se), fmtN(x.r.lo), fmtN(x.r.hi), fmtN(x.r.t), x.r.df, cell(fmtP(x.r.p), x.r.p < .05 ? 'sig' : ''), fmtN(x.r.dz)]), rh: 2, foot: ['Fark = 1. ölçüm − 2. ölçüm. Cohen dz = fark ortalaması / farkların standart sapması.'] }];
-    if (sp.o.assump) out.push(...assumptionBlock(R.map(x => normalityRows(`Fark: ${nm(x)}`, x.rows.map(r => x.A.col[r] - x.B.col[r])))));
-    out.push({ t: 'apa', text: R.map(x => `${titleL(x.A.v)} (<i>M</i> = ${apaN(x.r.m1)}, <i>SS</i> = ${apaN(x.r.sd1)}) ile ${titleL(x.B.v)} (<i>M</i> = ${apaN(x.r.m2)}, <i>SS</i> = ${apaN(x.r.sd2)}) puanları arasında ${sigWord(x.r.p) ? 'anlamlı bir fark vardır' : 'anlamlı bir fark yoktur'}, <i>t</i>(${x.r.df}) = ${apaN(x.r.t)}, ${apaP(x.r.p)}, <i>d<sub>z</sub></i> = ${apaN(x.r.dz)}${sigWord(x.r.p) ? ` (${ST.effLabel.d(x.r.dz)} etki)` : ''}.`).join('<br><br>') });
+    if (sp.o.assump) out.push(...assumptionBlock(R.map(x => normalityRows(DL`Fark: ${nm(x)}`, x.rows.map(r => x.A.col[r] - x.B.col[r])))));
+    out.push({ t: 'apa', text: R.map(x => DL`${titleL(x.A.v)} (<i>M</i> = ${apaN(x.r.m1)}, <i>SS</i> = ${apaN(x.r.sd1)}) ile ${titleL(x.B.v)} (<i>M</i> = ${apaN(x.r.m2)}, <i>SS</i> = ${apaN(x.r.sd2)}) puanları arasında ${sigWord(x.r.p) ? 'anlamlı bir fark vardır' : 'anlamlı bir fark yoktur'}, <i>t</i>(${x.r.df}) = ${apaN(x.r.t)}, ${apaP(x.r.p)}, <i>d<sub>z</sub></i> = ${apaN(x.r.dz)}${sigWord(x.r.p) ? DL` (${ST.effLabel.d(x.r.dz)} etki)` : ''}.`).join('<br><br>') });
     return out;
   }
 };
@@ -131,15 +131,15 @@ AN.anova = {
     const out = [], apa = [];
     deps.forEach(dv => {
       const rows = allRows().filter(r => validNum(dv, r) && !DS.isMiss(f.v, f.col[r])); const grs = groupRows(f, rows).filter(G => G.rows.length > 0);
-      if (grs.length < 2) { out.push({ t: 'note', text: `${CH.esc(dv.v.name)}: en az iki grup gerekir.` }); return; }
-      if (grs.some(G => G.rows.length < 2)) { out.push({ t: 'note', text: `${CH.esc(dv.v.name)}: her grupta en az iki gözlem olmalı (${grs.filter(G => G.rows.length < 2).map(G => CH.esc(G.label)).join(', ')} grubunda yetersiz).` }); return; }
+      if (grs.length < 2) { out.push({ t: 'note', text: DL`${CH.esc(dv.v.name)}: en az iki grup gerekir.` }); return; }
+      if (grs.some(G => G.rows.length < 2)) { out.push({ t: 'note', text: DL`${CH.esc(dv.v.name)}: her grupta en az iki gözlem olmalı (${grs.filter(G => G.rows.length < 2).map(G => CH.esc(G.label)).join(', ')} grubunda yetersiz).` }); return; }
       if (grs.length > 30) { out.push({ t: 'note', text: 'Faktörde 30\'dan fazla grup var; sürekli bir değişken mi seçildi?' }); return; }
       const X = grs.map(G => G.rows.map(r => dv.col[r])), a = ST.anova1(X), lev = ST.levene(X), levm = ST.levene(X, 'median'), D = X.map(ST.describe), T = ST.describe(X.flat());
       const T_ = DS.title(dv.v);
       if (o.desc) { const tr = grs.map((G, i) => [cell(G.label, 'rh'), D[i].n, fmtN(D[i].mean), fmtN(D[i].sd), fmtN(D[i].se), fmtN(D[i].ciLo), fmtN(D[i].ciHi), fmtN(D[i].min), fmtN(D[i].max)]); tr.push([cell('Toplam', 'rh'), T.n, fmtN(T.mean), fmtN(T.sd), fmtN(T.se), fmtN(T.ciLo), fmtN(T.ciHi), fmtN(T.min), fmtN(T.max)]);
-        out.push({ t: 'table', title: `Betimsel İstatistikler — ${T_}`, head: [['', 'N', 'Ortalama', 'Std. sapma', 'Std. hata', '%95 GA alt', '%95 GA üst', 'Min.', 'Maks.']], rows: tr, rh: 1, sep: [tr.length - 1] }); }
+        out.push({ t: 'table', title: DL`Betimsel İstatistikler — ${T_}`, head: [['', 'N', 'Ortalama', 'Std. sapma', 'Std. hata', '%95 GA alt', '%95 GA üst', 'Min.', 'Maks.']], rows: tr, rh: 1, sep: [tr.length - 1] }); }
       if (o.homog) out.push({ t: 'table', title: 'Varyansların Homojenliği Testi', head: [['', 'Levene F', 'sd1', 'sd2', 'p']], rows: [[cell('Ortalamaya göre', 'rh'), fmtN(lev.F), lev.df1, lev.df2, cell(fmtP(lev.p), lev.p < .05 ? 'lb' : '')], [cell('Medyana göre', 'rh'), fmtN(levm.F), levm.df1, levm.df2, cell(fmtP(levm.p), levm.p < .05 ? 'lb' : '')]], rh: 1 });
-      out.push({ t: 'table', title: `ANOVA — ${T_}`, head: [['', 'Kareler toplamı', 'sd', 'Kareler ort.', 'F', 'p']], rows: [[cell('Gruplar arası', 'rh'), fmtN(a.ssb), a.dfb, fmtN(a.msb), fmtN(a.F), cell(fmtP(a.p), a.p < .05 ? 'sig' : '')], [cell('Gruplar içi', 'rh'), fmtN(a.ssw), a.dfw, fmtN(a.msw), '', ''], [cell('Toplam', 'rh'), fmtN(a.sst), a.dfb + a.dfw, '', '', '']], rh: 1 });
+      out.push({ t: 'table', title: DL`ANOVA — ${T_}`, head: [['', 'Kareler toplamı', 'sd', 'Kareler ort.', 'F', 'p']], rows: [[cell('Gruplar arası', 'rh'), fmtN(a.ssb), a.dfb, fmtN(a.msb), fmtN(a.F), cell(fmtP(a.p), a.p < .05 ? 'sig' : '')], [cell('Gruplar içi', 'rh'), fmtN(a.ssw), a.dfw, fmtN(a.msw), '', ''], [cell('Toplam', 'rh'), fmtN(a.sst), a.dfb + a.dfw, '', '', '']], rh: 1 });
       const W = ST.welchAnova(X), BF = ST.brownForsythe(X);
       if (o.robust) out.push({ t: 'table', title: 'Ortalamaların Eşitliği İçin Dayanıklı Testler', head: [['', 'İstatistik', 'sd1', 'sd2', 'p']], rows: [[cell('Welch', 'rh'), fmtN(W.F), W.df1, fmtN(W.df2), cell(fmtP(W.p), W.p < .05 ? 'sig' : '')], [cell('Brown-Forsythe', 'rh'), fmtN(BF.F), BF.df1, fmtN(BF.df2), cell(fmtP(BF.p), BF.p < .05 ? 'sig' : '')]], rh: 1, foot: ['Asimptotik F dağılımı.'] });
       if (o.eff) out.push({ t: 'table', title: 'ANOVA Etki Büyüklükleri', head: [['', 'Değer', 'Yorum']], rows: [[cell('Eta kare (η²)', 'rh'), fmtN(a.eta2), ST.effLabel.eta(a.eta2)], [cell('Epsilon kare (ε²)', 'rh'), fmtN(a.eps2), ''], [cell('Omega kare (ω²)', 'rh'), fmtN(a.omega2), ST.effLabel.eta(Math.max(0, a.omega2))]], rh: 1, foot: ['Yorum: .01 küçük, .06 orta, .14 büyük (Cohen, 1988).'] });
@@ -148,15 +148,15 @@ AN.anova = {
       if (ph !== 'none' && grs.length > 2) {
         const P = ST.postHoc(X, ph), name = { tukey: 'Tukey HSD', bonferroni: 'Bonferroni', gh: 'Games-Howell' }[ph] || (ST.PH_AD && ST.PH_AD[ph]);
         const tr = []; const sep = []; grs.forEach((G, i) => { if (i) sep.push(tr.length); P.filter(x => x.i === i).forEach((x, k) => { tr.push([cell(k ? '' : G.label, 'rh'), cell(grs[x.j].label, 'rh2'), fmtN(x.d) + (x.p < .05 ? '*' : ''), fmtN(x.se), cell(fmtP(x.p), x.p < .05 ? 'sig' : ''), fmtN(x.lo), fmtN(x.hi)]); if (x.p < .05 && x.i < x.j) sigPairs.push(x); }); });
-        out.push({ t: 'table', title: `Çoklu Karşılaştırmalar — ${name}`, sub: T_, head: [['(I) ' + DS.title(f.v), '(J) ' + DS.title(f.v), 'Ort. farkı (I−J)', 'Std. hata', 'p', '%95 GA alt', '%95 GA üst']], rows: tr, rh: 2, sep, foot: ['* Ortalama farkı .05 düzeyinde anlamlıdır.' + (o.ph === 'auto' ? ` Levene ${unequal ? 'anlamlı olduğundan (varyanslar eşit değil) Games-Howell' : 'anlamlı olmadığından Tukey HSD'} seçildi.` : '')] });
+        out.push({ t: 'table', title: DL`Çoklu Karşılaştırmalar — ${name}`, sub: T_, head: [['(I) ' + DS.title(f.v), '(J) ' + DS.title(f.v), 'Ort. farkı (I−J)', 'Std. hata', 'p', '%95 GA alt', '%95 GA üst']], rows: tr, rh: 2, sep, foot: ['* Ortalama farkı .05 düzeyinde anlamlıdır.' + (o.ph === 'auto' ? DL` Levene ${unequal ? 'anlamlı olduğundan (varyanslar eşit değil) Games-Howell' : 'anlamlı olmadığından Tukey HSD'} seçildi.` : '')] });
       }
       const useW = unequal, F_ = useW ? W : a, sig = F_.p < .05;
-      apa.push((useW ? `Varyansların homojenliği varsayımı karşılanmadığından (Levene <i>F</i>(${lev.df1}, ${lev.df2}) = ${apaN(lev.F)}, ${apaP(lev.p)}) Welch ANOVA sonucu raporlanmıştır. ` : '') +
-        `${titleL(dv.v)} puanlarının ${titleL(f.v)} değişkenine göre farklılaşıp farklılaşmadığı tek yönlü ANOVA ile incelenmiştir. Gruplar arasında ${sig ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, <i>F</i>(${F_.df1 ?? a.dfb}, ${useW ? apaN(W.df2) : a.dfw}) = ${apaN(F_.F)}, ${apaP(F_.p)}, η² = ${apaR(a.eta2)}${sig ? ` (${ST.effLabel.eta(a.eta2)} etki)` : ''}.` +
-        (sig && sigPairs.length ? ` Post hoc karşılaştırmalara göre ${sigPairs.map(x => `${CH.esc(grs[x.i].label)} (<i>M</i> = ${apaN(D[x.i].mean)}) ile ${CH.esc(grs[x.j].label)} (<i>M</i> = ${apaN(D[x.j].mean)})`).join('; ')} grupları arasındaki farklar anlamlıdır.` : sig && grs.length > 2 ? ' Post hoc testlerde ikili gruplar arasında anlamlı fark saptanmamıştır.' : ''));
-      if (o.chart) out.push({ t: 'chart', title: `Ortalama ${T_} (%95 GA)`, svg: CH.bars(grs.map(G => G.label), D.map(d => d.mean), DS.title(f.v), 'Ortalama ' + T_, { err: D.map(d => [d.ciLo, d.ciHi]), showVals: v => v.toFixed(2) }) });
+      apa.push((useW ? DL`Varyansların homojenliği varsayımı karşılanmadığından (Levene <i>F</i>(${lev.df1}, ${lev.df2}) = ${apaN(lev.F)}, ${apaP(lev.p)}) Welch ANOVA sonucu raporlanmıştır. ` : '') +
+        DL`${titleL(dv.v)} puanlarının ${titleL(f.v)} değişkenine göre farklılaşıp farklılaşmadığı tek yönlü ANOVA ile incelenmiştir. Gruplar arasında ${sig ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, <i>F</i>(${F_.df1 ?? a.dfb}, ${useW ? apaN(W.df2) : a.dfw}) = ${apaN(F_.F)}, ${apaP(F_.p)}, η² = ${apaR(a.eta2)}${sig ? DL` (${ST.effLabel.eta(a.eta2)} etki)` : ''}.` +
+        (sig && sigPairs.length ? DL` Post hoc karşılaştırmalara göre ${sigPairs.map(x => DL`${CH.esc(grs[x.i].label)} (<i>M</i> = ${apaN(D[x.i].mean)}) ile ${CH.esc(grs[x.j].label)} (<i>M</i> = ${apaN(D[x.j].mean)})`).join('; ')} grupları arasındaki farklar anlamlıdır.` : sig && grs.length > 2 ? ' Post hoc testlerde ikili gruplar arasında anlamlı fark saptanmamıştır.' : ''));
+      if (o.chart) out.push({ t: 'chart', title: DL`Ortalama ${T_} (%95 GA)`, svg: CH.bars(grs.map(G => G.label), D.map(d => d.mean), DS.title(f.v), 'Ortalama ' + T_, { err: D.map(d => [d.ciLo, d.ciHi]), showVals: v => v.toFixed(2) }) });
       const smallNonNormal = grs.some((G, i) => G.rows.length < 30 && !normalityRows('', X[i]).ok);
-      if (smallNonNormal) out.push({ t: 'note', text: `<b>Varsayım uyarısı (${CH.esc(dv.v.name)}):</b> En az bir grupta n < 30 ve normallik sağlanmıyor. Sonucu <b>Kruskal-Wallis</b> testiyle doğrulamanız önerilir.` });
+      if (smallNonNormal) out.push({ t: 'note', text: DL`<b>Varsayım uyarısı (${CH.esc(dv.v.name)}):</b> En az bir grupta n < 30 ve normallik sağlanmıyor. Sonucu <b>Kruskal-Wallis</b> testiyle doğrulamanız önerilir.` });
     });
     if (apa.length) out.push({ t: 'apa', text: apa.join('<br><br>') });
     return out;
@@ -186,8 +186,8 @@ AN.corr = {
         tr.push([cell('', 'rh'), cell('p (2-yönlü)', 'rh2'), ...its.map((b, j) => i === j ? '' : M[i][j] ? fmtP(M[i][j].p) : '')]);
         tr.push([cell('', 'rh'), cell('N', 'rh2'), ...nn]); });
       out.push({ t: 'table', title, head: [[{ v: '', cs: 2 }, ...its.map(it => it.v.name)]], rows: tr, rh: 2, sep, foot: ['** Korelasyon .01 düzeyinde anlamlıdır (2-yönlü).', '* Korelasyon .05 düzeyinde anlamlıdır (2-yönlü).'] });
-      if (o.apaTable && its.length > 2) out.push({ t: 'table', title: `APA Korelasyon Tablosu (${sym})`, head: [['Değişken', ...its.map((_, j) => String(j + 1))]], rows: its.map((a, i) => [cell(`${i + 1}. ${DS.title(a.v)}`, 'rh'), ...its.map((b, j) => j < i ? (M[i][j] ? apaR(M[i][j].r) + star(M[i][j]) : '') : j === i ? '—' : '')]), rh: 1, foot: ['* p < .05. ** p < .01.'] });
-      if (ki === 0) for (let i = 0; i < its.length; i++) for (let j = i + 1; j < its.length; j++) { const x = M[i][j]; if (!x) continue; apa.push(`${titleL(its[i].v)} ile ${titleL(its[j].v)} arasında ${x.p < .05 ? `${x.r > 0 ? 'pozitif' : 'negatif'} yönde ${ST.effLabel.r(x.r)} düzeyde anlamlı bir ilişki vardır` : 'anlamlı bir ilişki yoktur'}, <i>${sym === 'r' ? 'r' : sym === 'rho' ? 'r<sub>s</sub>' : 'τ<sub>b</sub>'}</i>${sym === 'τ' ? '' : `(${x.n - 2})`} = ${apaR(x.r)}, ${apaP(x.p)}.`); }
+      if (o.apaTable && its.length > 2) out.push({ t: 'table', title: DL`APA Korelasyon Tablosu (${sym})`, head: [['Değişken', ...its.map((_, j) => String(j + 1))]], rows: its.map((a, i) => [cell(`${i + 1}. ${DS.title(a.v)}`, 'rh'), ...its.map((b, j) => j < i ? (M[i][j] ? apaR(M[i][j].r) + star(M[i][j]) : '') : j === i ? '—' : '')]), rh: 1, foot: ['* p < .05. ** p < .01.'] });
+      if (ki === 0) for (let i = 0; i < its.length; i++) for (let j = i + 1; j < its.length; j++) { const x = M[i][j]; if (!x) continue; apa.push(DL`${titleL(its[i].v)} ile ${titleL(its[j].v)} arasında ${x.p < .05 ? DL`${x.r > 0 ? 'pozitif' : 'negatif'} yönde ${ST.effLabel.r(x.r)} düzeyde anlamlı bir ilişki vardır` : 'anlamlı bir ilişki yoktur'}, <i>${sym === 'r' ? 'r' : sym === 'rho' ? 'r<sub>s</sub>' : 'τ<sub>b</sub>'}</i>${sym === 'τ' ? '' : `(${x.n - 2})`} = ${apaR(x.r)}, ${apaP(x.p)}.`); }
     });
     if (!kinds.length) return [{ t: 'note', text: 'En az bir korelasyon katsayısı seçin.' }];
     if (apa.length && apa.length <= 15) out.push({ t: 'apa', text: apa.join(' ') });
@@ -206,8 +206,8 @@ AN.pcorr = {
     its.forEach((a, i) => { if (i) sep.push(tr.length); const P = its.map((b, j) => i === j ? null : ST.partialCorr(col(a), col(b), cs.map(col)));
       tr.push([cell(DS.title(a.v), 'rh'), cell('Korelasyon', 'rh2'), ...P.map(x => x ? cell(fmtN(x.r), x.p < .05 ? 'sig' : '') : '1')]); tr.push([cell('', 'rh'), cell('p (2-yönlü)', 'rh2'), ...P.map(x => x ? fmtP(x.p) : '')]); tr.push([cell('', 'rh'), cell('sd', 'rh2'), ...P.map(x => x ? x.df : '0')]); });
     if (sp.o.zero) { const t0 = []; its.forEach((a, i) => { t0.push([cell(DS.title(a.v), 'rh'), ...its.map((b, j) => i === j ? '1' : fmtN(ST.pearson(col(a), col(b)).r))]); }); out.push({ t: 'table', title: 'Sıfırıncı Derece (Kontrolsüz) Korelasyonlar', head: [['', ...its.map(x => x.v.name)]], rows: t0, rh: 1 }); }
-    out.push({ t: 'table', title: `Kısmi Korelasyonlar (kontrol: ${ctl})`, head: [[{ v: '', cs: 2 }, ...its.map(x => x.v.name)]], rows: tr, rh: 2, sep });
-    const apa = []; for (let i = 0; i < its.length; i++) for (let j = i + 1; j < its.length; j++) { const x = ST.partialCorr(col(its[i]), col(its[j]), cs.map(col)), z = ST.pearson(col(its[i]), col(its[j])); apa.push(`${CH.esc(ctl)} kontrol edildiğinde ${titleL(its[i].v)} ile ${titleL(its[j].v)} arasındaki ilişki <i>r</i>(${z.n - 2}) = ${apaR(z.r)} düzeyinden <i>r</i><sub>kısmi</sub>(${x.df}) = ${apaR(x.r)}, ${apaP(x.p)} düzeyine ${Math.abs(x.r) < Math.abs(z.r) ? 'gerilemiştir' : 'yükselmiştir'}.`); }
+    out.push({ t: 'table', title: DL`Kısmi Korelasyonlar (kontrol: ${ctl})`, head: [[{ v: '', cs: 2 }, ...its.map(x => x.v.name)]], rows: tr, rh: 2, sep });
+    const apa = []; for (let i = 0; i < its.length; i++) for (let j = i + 1; j < its.length; j++) { const x = ST.partialCorr(col(its[i]), col(its[j]), cs.map(col)), z = ST.pearson(col(its[i]), col(its[j])); apa.push(DL`${CH.esc(ctl)} kontrol edildiğinde ${titleL(its[i].v)} ile ${titleL(its[j].v)} arasındaki ilişki <i>r</i>(${z.n - 2}) = ${apaR(z.r)} düzeyinden <i>r</i><sub>kısmi</sub>(${x.df}) = ${apaR(x.r)}, ${apaP(x.p)} düzeyine ${Math.abs(x.r) < Math.abs(z.r) ? 'gerilemiştir' : 'yükselmiştir'}.`); }
     out.push({ t: 'apa', text: apa.join(' ') }); return out;
   }
 };
@@ -225,7 +225,7 @@ AN.mw = {
     if (!R.length) return [{ t: 'note', text: 'Gruplarda geçerli gözlem bulunamadı.' }];
     return [{ t: 'table', title: 'Sıralar', head: [['', DS.title(g.v), 'N', 'Sıra ortalaması', 'Sıra toplamı', ...(sp.o.med ? ['Medyan'] : [])]], rows: R.flatMap(x => [[cell(DS.title(x.it.v), 'rh'), cell(gd.la, 'rh2'), x.r.n1, fmtN(x.r.meanR1, 2), fmtN(x.r.R1, 2), ...(sp.o.med ? [fmtN(ST.median(x.A))] : [])], [cell('', 'rh'), cell(gd.lb, 'rh2'), x.r.n2, fmtN(x.r.meanR2, 2), fmtN(x.r.R2, 2), ...(sp.o.med ? [fmtN(ST.median(x.B))] : [])]]), rh: 2 },
       { t: 'table', title: 'Test İstatistikleri', head: [['', 'Mann-Whitney U', 'Wilcoxon W', 'z', 'Asimp. p (2-yönlü)', 'Kesin p', 'Etki r']], rows: R.map(x => [cell(DS.title(x.it.v), 'rh'), fmtN(x.r.U), fmtN(x.r.W), fmtN(x.r.z), cell(fmtP(x.r.p), x.r.p < .05 ? 'sig' : ''), x.r.exact !== null ? fmtP(x.r.exact) : '', fmtN(x.r.r)]), rh: 1, foot: ['z bağlı sıra düzeltmesiyle hesaplanmıştır. Kesin p, bağlı değer yoksa ve N ≤ 60 ise verilir. r = |z| / √N.'] },
-      { t: 'apa', text: R.map(x => `Mann-Whitney U testi sonuçlarına göre ${titleL(x.it.v)} puanları ${CH.esc(gd.la)} (<i>Mdn</i> = ${apaN(ST.median(x.A))}, sıra ort. = ${apaN(x.r.meanR1)}) ve ${CH.esc(gd.lb)} (<i>Mdn</i> = ${apaN(ST.median(x.B))}, sıra ort. = ${apaN(x.r.meanR2)}) grupları arasında ${sigWord(x.r.p) ? 'anlamlı düzeyde farklılaşmaktadır' : 'anlamlı düzeyde farklılaşmamaktadır'}, <i>U</i> = ${apaN(x.r.U, 1)}, <i>z</i> = ${apaN(x.r.z)}, ${apaP(x.r.p)}, <i>r</i> = ${apaR(x.r.r)}.`).join('<br><br>') }];
+      { t: 'apa', text: R.map(x => DL`Mann-Whitney U testi sonuçlarına göre ${titleL(x.it.v)} puanları ${CH.esc(gd.la)} (<i>Mdn</i> = ${apaN(ST.median(x.A))}, sıra ort. = ${apaN(x.r.meanR1)}) ve ${CH.esc(gd.lb)} (<i>Mdn</i> = ${apaN(ST.median(x.B))}, sıra ort. = ${apaN(x.r.meanR2)}) grupları arasında ${sigWord(x.r.p) ? 'anlamlı düzeyde farklılaşmaktadır' : 'anlamlı düzeyde farklılaşmamaktadır'}, <i>U</i> = ${apaN(x.r.U, 1)}, <i>z</i> = ${apaN(x.r.z)}, ${apaP(x.r.p)}, <i>r</i> = ${apaR(x.r.r)}.`).join('<br><br>') }];
   }
 };
 AN.wil = {
@@ -239,7 +239,7 @@ AN.wil = {
     const nm = x => `${x.B.v.name} – ${x.A.v.name}`;
     return [{ t: 'table', title: 'Sıralar', head: [['', '', 'N', 'Sıra ortalaması', 'Sıra toplamı']], rows: R.flatMap(x => [[cell(nm(x), 'rh'), cell('Negatif sıralar', 'rh2'), x.r.nNeg, fmtN(x.r.meanNeg, 2), fmtN(x.r.Wn, 2)], [cell('', 'rh'), cell('Pozitif sıralar', 'rh2'), x.r.nPos, fmtN(x.r.meanPos, 2), fmtN(x.r.Wp, 2)], [cell('', 'rh'), cell('Eşitler', 'rh2'), x.r.ties, '', ''], [cell('', 'rh'), cell('Toplam', 'rh2'), x.r.nNeg + x.r.nPos + x.r.ties, '', '']]), rh: 2, foot: [`Negatif: 2. ölçüm < 1. ölçüm; pozitif: 2. ölçüm > 1. ölçüm.`] },
       { t: 'table', title: 'Test İstatistikleri', head: [['', 'z', 'Asimp. p (2-yönlü)', 'Etki r']], rows: R.map(x => [cell(nm(x), 'rh'), fmtN(x.r.z) + (x.r.Wp < x.r.Wn ? 'ᵃ' : 'ᵇ'), cell(fmtP(x.r.p), x.r.p < .05 ? 'sig' : ''), fmtN(x.r.r)]), rh: 1, foot: ['a. Pozitif sıralara dayalı. b. Negatif sıralara dayalı. r = |z| / √N.'] },
-      { t: 'apa', text: R.map(x => `Wilcoxon işaretli sıralar testi sonuçlarına göre ${titleL(x.A.v)} (<i>Mdn</i> = ${apaN(ST.median(x.a))}) ile ${titleL(x.B.v)} (<i>Mdn</i> = ${apaN(ST.median(x.b))}) arasında ${sigWord(x.r.p) ? 'anlamlı bir fark vardır' : 'anlamlı bir fark yoktur'}, <i>z</i> = ${apaN(x.r.z)}, ${apaP(x.r.p)}, <i>r</i> = ${apaR(x.r.r)}.`).join('<br><br>') }];
+      { t: 'apa', text: R.map(x => DL`Wilcoxon işaretli sıralar testi sonuçlarına göre ${titleL(x.A.v)} (<i>Mdn</i> = ${apaN(ST.median(x.a))}) ile ${titleL(x.B.v)} (<i>Mdn</i> = ${apaN(ST.median(x.b))}) arasında ${sigWord(x.r.p) ? 'anlamlı bir fark vardır' : 'anlamlı bir fark yoktur'}, <i>z</i> = ${apaN(x.r.z)}, ${apaP(x.r.p)}, <i>r</i> = ${apaR(x.r.r)}.`).join('<br><br>') }];
   }
 };
 AN.kw = {
@@ -251,11 +251,11 @@ AN.kw = {
     sp.f.vars.map(DS.get).filter(Boolean).forEach(it => {
       const rows = allRows().filter(r => validNum(it, r) && !DS.isMiss(g.v, g.col[r])), grs = groupRows(g, rows); if (grs.length < 2) return;
       const X = grs.map(G => G.rows.map(r => it.col[r])), r = ST.kruskal(X);
-      out.push({ t: 'table', title: `Sıralar — ${DS.title(it.v)}`, head: [[DS.title(g.v), 'N', 'Sıra ortalaması', 'Medyan']], rows: [...grs.map((G, i) => [cell(G.label, 'rh'), X[i].length, fmtN(r.meanRanks[i], 2), fmtN(ST.median(X[i]))]), [cell('Toplam', 'rh'), r.N, '', '']], rh: 1, sep: [grs.length] });
+      out.push({ t: 'table', title: DL`Sıralar — ${DS.title(it.v)}`, head: [[DS.title(g.v), 'N', 'Sıra ortalaması', 'Medyan']], rows: [...grs.map((G, i) => [cell(G.label, 'rh'), X[i].length, fmtN(r.meanRanks[i], 2), fmtN(ST.median(X[i]))]), [cell('Toplam', 'rh'), r.N, '', '']], rh: 1, sep: [grs.length] });
       out.push({ t: 'table', title: 'Test İstatistikleri', head: [['', 'Kruskal-Wallis H', 'sd', 'Asimp. p', 'η²(H)']], rows: [[cell(DS.title(it.v), 'rh'), fmtN(r.H), r.df, cell(fmtP(r.p), r.p < .05 ? 'sig' : ''), fmtN(Math.max(0, r.eta2H))]], rh: 1, foot: ['Bağlı sıra düzeltmesi uygulanmıştır. η²(H) = (H − k + 1) / (N − k).'] });
       let sp_ = [];
       if (sp.o.pairs && grs.length > 2) { out.push({ t: 'table', title: 'İkili Karşılaştırmalar (Dunn)', head: [['Örnek 1 – Örnek 2', 'Test ist.', 'Std. hata', 'z', 'p', 'Düzeltilmiş p']], rows: r.pairs.map(x => [cell(`${grs[x.i].label} – ${grs[x.j].label}`, 'rh'), fmtN(x.diff), fmtN(x.se), fmtN(x.z), fmtP(x.p), cell(fmtP(x.padj), x.padj < .05 ? 'sig' : '')]), rh: 1, foot: ['Anlamlılık değerleri çoklu test için Bonferroni düzeltmesiyle ayarlanmıştır.'] }); sp_ = r.pairs.filter(x => x.padj < .05); }
-      apa.push(`Kruskal-Wallis H testi sonuçlarına göre ${titleL(it.v)} puanları ${titleL(g.v)} gruplarına göre ${sigWord(r.p) ? 'anlamlı düzeyde farklılaşmaktadır' : 'anlamlı düzeyde farklılaşmamaktadır'}, <i>H</i>(${r.df}) = ${apaN(r.H)}, ${apaP(r.p)}, η²<sub>H</sub> = ${apaR(Math.max(0, r.eta2H))}.` + (sp_.length ? ` Dunn-Bonferroni testine göre ${sp_.map(x => `${CH.esc(grs[x.i].label)} ile ${CH.esc(grs[x.j].label)}`).join('; ')} arasındaki farklar anlamlıdır.` : ''));
+      apa.push(DL`Kruskal-Wallis H testi sonuçlarına göre ${titleL(it.v)} puanları ${titleL(g.v)} gruplarına göre ${sigWord(r.p) ? 'anlamlı düzeyde farklılaşmaktadır' : 'anlamlı düzeyde farklılaşmamaktadır'}, <i>H</i>(${r.df}) = ${apaN(r.H)}, ${apaP(r.p)}, η²<sub>H</sub> = ${apaR(Math.max(0, r.eta2H))}.` + (sp_.length ? DL` Dunn-Bonferroni testine göre ${sp_.map(x => DL`${CH.esc(grs[x.i].label)} ile ${CH.esc(grs[x.j].label)}`).join('; ')} arasındaki farklar anlamlıdır.` : ''));
     });
     if (apa.length) out.push({ t: 'apa', text: apa.join('<br><br>') }); return out;
   }
@@ -269,7 +269,7 @@ AN.fried = {
     const C = its.map(it => rows.map(r => it.col[r])), r = ST.friedman(C);
     return [{ t: 'table', title: 'Sıralar', head: [['', 'Sıra ortalaması', 'Medyan']], rows: its.map((it, i) => [cell(DS.title(it.v), 'rh'), fmtN(r.meanRanks[i], 2), fmtN(ST.median(C[i]))]), rh: 1 },
       { t: 'table', title: 'Test İstatistikleri', head: [['N', 'Ki-kare', 'sd', 'Asimp. p', 'Kendall W']], rows: [[r.n, fmtN(r.Q), r.df, cell(fmtP(r.p), r.p < .05 ? 'sig' : ''), fmtN(r.W)]], rh: 0 },
-      { t: 'apa', text: `Friedman testi sonuçlarına göre ölçümler arasında ${sigWord(r.p) ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, χ²(${r.df}, <i>N</i> = ${r.n}) = ${apaN(r.Q)}, ${apaP(r.p)}, Kendall <i>W</i> = ${apaR(r.W)}.` }];
+      { t: 'apa', text: DL`Friedman testi sonuçlarına göre ölçümler arasında ${sigWord(r.p) ? 'anlamlı bir fark bulunmuştur' : 'anlamlı bir fark bulunmamıştır'}, χ²(${r.df}, <i>N</i> = ${r.n}) = ${apaN(r.Q)}, ${apaP(r.p)}, Kendall <i>W</i> = ${apaR(r.W)}.` }];
   }
 };
 AN.gof = {
@@ -278,11 +278,11 @@ AN.gof = {
   fields: [{ key: 'x', label: 'Test değişkeni', multi: false, min: 1 }], opts: [{ key: 'exp', label: 'Beklenen oranlar (boş = eşit)', type: 'text', def: '' }],
   run(sp) {
     const it = DS.get(sp.f.x[0]); if (!it) return []; const c = DS.cats(it.v, it.col); if (c.length < 2) return [{ t: 'note', text: 'En az iki kategori olmalı.' }];
-    let P = c.map(() => 1 / c.length); if (String(sp.o.exp || '').trim()) { const v = String(sp.o.exp).split(/[;,\s]+/).filter(Boolean).map(x => parseNum(x, NaN)); if (v.length !== c.length || v.some(x => !(x > 0))) return [{ t: 'note', text: `${c.length} kategori için ${c.length} pozitif oran girin.` }]; const s = ST.sum(v); P = v.map(x => x / s); }
+    let P = c.map(() => 1 / c.length); if (String(sp.o.exp || '').trim()) { const v = String(sp.o.exp).split(/[;,\s]+/).filter(Boolean).map(x => parseNum(x, NaN)); if (v.length !== c.length || v.some(x => !(x > 0))) return [{ t: 'note', text: DL`${c.length} kategori için ${c.length} pozitif oran girin.` }]; const s = ST.sum(v); P = v.map(x => x / s); }
     const r = ST.chiGOF(c.map(x => x.n), P); const low = r.E.filter(e => e < 5).length;
     return [{ t: 'table', title: DS.title(it.v), head: [['', 'Gözlenen N', 'Beklenen N', 'Artık']], rows: [...c.map((x, i) => [cell(x.label, 'rh'), x.n, fmtN(r.E[i], 1), fmtN(x.n - r.E[i], 1)]), [cell('Toplam', 'rh'), r.N, '', '']], rh: 1, sep: [c.length] },
-      { t: 'table', title: 'Test İstatistikleri', head: [['', 'Ki-kare', 'sd', 'Asimp. p']], rows: [[cell(DS.title(it.v), 'rh'), fmtN(r.chi), r.df, cell(fmtP(r.p), r.p < .05 ? 'sig' : '')]], rh: 1, foot: [`${low} hücrenin (%${(100 * low / c.length).toFixed(1)}) beklenen frekansı 5'ten küçüktür. En küçük beklenen frekans ${Math.min(...r.E).toFixed(1)}.`] },
-      { t: 'apa', text: `${titleL(it.v)} dağılımı beklenen dağılımdan ${sigWord(r.p) ? 'anlamlı düzeyde farklıdır' : 'anlamlı düzeyde farklı değildir'}, χ²(${r.df}, <i>N</i> = ${r.N}) = ${apaN(r.chi)}, ${apaP(r.p)}.` }];
+      { t: 'table', title: 'Test İstatistikleri', head: [['', 'Ki-kare', 'sd', 'Asimp. p']], rows: [[cell(DS.title(it.v), 'rh'), fmtN(r.chi), r.df, cell(fmtP(r.p), r.p < .05 ? 'sig' : '')]], rh: 1, foot: [DL`${low} hücrenin (%${(100 * low / c.length).toFixed(1)}) beklenen frekansı 5'ten küçüktür. En küçük beklenen frekans ${Math.min(...r.E).toFixed(1)}.`] },
+      { t: 'apa', text: DL`${titleL(it.v)} dağılımı beklenen dağılımdan ${sigWord(r.p) ? 'anlamlı düzeyde farklıdır' : 'anlamlı düzeyde farklı değildir'}, χ²(${r.df}, <i>N</i> = ${r.N}) = ${apaN(r.chi)}, ${apaP(r.p)}.` }];
   }
 };
 AN.binom = {
@@ -293,10 +293,10 @@ AN.binom = {
     const it = DS.get(sp.f.x[0]); if (!it) return []; const p0 = parseNum(sp.o.p0, NaN); if (!(p0 > 0 && p0 < 1)) return [{ t: 'note', text: 'Test oranı 0 ile 1 arasında olmalı.' }];
     let g1, g2, l1, l2; const cut = parseNum(sp.o.cut, null);
     if (cut !== null && it.v.type === 'numeric') { const v = it.col.filter(x => typeof x === 'number' && !DS.isMiss(it.v, x)); g1 = v.filter(x => x <= cut).length; g2 = v.length - g1; l1 = `≤ ${cut}`; l2 = `> ${cut}`; }
-    else { const c = DS.cats(it.v, it.col); if (c.length !== 2) return [{ t: 'note', text: `Değişkende ${c.length} kategori var; binom testi için tam iki kategori gerekir veya sayısal değişkenlerde bir kesme noktası girin.` }]; g1 = c[0].n; g2 = c[1].n; l1 = c[0].label; l2 = c[1].label; }
+    else { const c = DS.cats(it.v, it.col); if (c.length !== 2) return [{ t: 'note', text: DL`Değişkende ${c.length} kategori var; binom testi için tam iki kategori gerekir veya sayısal değişkenlerde bir kesme noktası girin.` }]; g1 = c[0].n; g2 = c[1].n; l1 = c[0].label; l2 = c[1].label; }
     const n = g1 + g2, r = ST.binom(g1, n, p0), useTwo = Math.abs(p0 - .5) < 1e-9, p = useTwo ? r.two : (g1 / n <= p0 ? r.le : r.ge);
     return [{ t: 'table', title: 'Binom Testi', head: [['', 'Kategori', 'N', 'Gözlenen oran', 'Test oranı', useTwo ? 'Kesin p (2-yönlü)' : 'Kesin p (1-yönlü)']], rows: [[cell(DS.title(it.v), 'rh'), cell('Grup 1: ' + l1, 'rh2'), g1, fmtN(g1 / n, 2), fmtN(p0, 2), cell(fmtP(p), p < .05 ? 'sig' : '')], [cell('', 'rh'), cell('Grup 2: ' + l2, 'rh2'), g2, fmtN(g2 / n, 2), '', ''], [cell('', 'rh'), cell('Toplam', 'rh2'), n, '1.00', '', '']], rh: 2 },
-      { t: 'apa', text: `${CH.esc(String(l1))} oranı (${(g1 / n).toFixed(2).replace(/^0/, '')}) test oranı ${String(p0).replace(/^0/, '')} değerinden ${sigWord(p) ? 'anlamlı düzeyde farklıdır' : 'anlamlı düzeyde farklı değildir'}, kesin binom ${apaP(p)}${useTwo ? '' : ' (tek yönlü)'}.` }];
+      { t: 'apa', text: DL`${CH.esc(String(l1))} oranı (${(g1 / n).toFixed(2).replace(/^0/, '')}) test oranı ${String(p0).replace(/^0/, '')} değerinden ${sigWord(p) ? 'anlamlı düzeyde farklıdır' : 'anlamlı düzeyde farklı değildir'}, kesin binom ${apaP(p)}${useTwo ? '' : ' (tek yönlü)'}.` }];
   }
 };
 AN.ks1 = {
@@ -319,7 +319,7 @@ AN.mcn = {
     const T = [[0, 0], [0, 0]]; rows.forEach(r => T[keys.indexOf(A.col[r])][keys.indexOf(B.col[r])]++); const m = ST.mcnemar(T[0][1], T[1][0]); const L = k => DS.lab(A.v, k);
     return [{ t: 'table', title: `${DS.title(A.v)} × ${DS.title(B.v)}`, head: [['', ...keys.map(k => String(DS.lab(B.v, k)))]], rows: keys.map((k, i) => [cell(String(L(k)), 'rh'), T[i][0], T[i][1]]), rh: 1 },
       { t: 'table', title: 'Test İstatistikleri', head: [['', 'N', 'Kesin p (2-yönlü)']], rows: [[cell('McNemar testi', 'rh'), rows.length, cell(fmtP(m.exact), m.exact < .05 ? 'sig' : '')]], rh: 1, foot: ['Binom dağılımı kullanılmıştır (uyumsuz çiftler: ' + (m.b + m.c) + ').'] },
-      { t: 'apa', text: `McNemar testi sonuçlarına göre iki ölçüm arasındaki değişim ${sigWord(m.exact) ? 'anlamlıdır' : 'anlamlı değildir'}, kesin ${apaP(m.exact)} (uyumsuz çift sayısı = ${m.b + m.c}).` }];
+      { t: 'apa', text: DL`McNemar testi sonuçlarına göre iki ölçüm arasındaki değişim ${sigWord(m.exact) ? 'anlamlıdır' : 'anlamlı değildir'}, kesin ${apaP(m.exact)} (uyumsuz çift sayısı = ${m.b + m.c}).` }];
   }
 };
 AN.cochq = {
@@ -332,6 +332,6 @@ AN.cochq = {
     const r = ST.cochranQ(rows.map(rr => its.map(it => it.col[rr])));
     return [{ t: 'table', title: 'Frekanslar', head: [['', '0', '1']], rows: its.map((it, i) => [cell(DS.title(it.v), 'rh'), rows.length - r.C[i], r.C[i]]), rh: 1 },
       { t: 'table', title: 'Test İstatistikleri', head: [['N', 'Cochran Q', 'sd', 'Asimp. p']], rows: [[rows.length, fmtN(r.Q), r.df, cell(fmtP(r.p), r.p < .05 ? 'sig' : '')]], rh: 0 },
-      { t: 'apa', text: `Cochran Q testine göre ölçümler arasında oranlar bakımından ${sigWord(r.p) ? 'anlamlı bir fark vardır' : 'anlamlı bir fark yoktur'}, <i>Q</i>(${r.df}) = ${apaN(r.Q)}, ${apaP(r.p)}.` }];
+      { t: 'apa', text: DL`Cochran Q testine göre ölçümler arasında oranlar bakımından ${sigWord(r.p) ? 'anlamlı bir fark vardır' : 'anlamlı bir fark yoktur'}, <i>Q</i>(${r.df}) = ${apaN(r.Q)}, ${apaP(r.p)}.` }];
   }
 };

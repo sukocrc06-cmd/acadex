@@ -1,6 +1,6 @@
 /* ==========================================================================
    Acadex Power · güç analizi motoru (pw-motor.js), Faz 1 · 20.12.2026
-   G*Power'ın (Faul ve ark., 2007, 2009) kullandığı dağılım temelli yaklaşım: her test bir güç işlevi
+   Power Analysis'in (Faul ve ark., 2007, 2009) kullandığı dağılım temelli yaklaşım: her test bir güç işlevi
    guc(p) = P(H1 altında test istatistiği ret bölgesinde) olarak tanımlanır; beş analiz türü aynı işlevin çözümüdür:
      apriori    — en küçük N (iki grupta toplam N; n1 = ⌈N/(1+r)⌉, n2 = N − n1, r = n2/n1 tahsis oranı) öyle ki güç ≥ hedef
      posthoc    — verilen N ile güç
@@ -9,7 +9,7 @@
      uzlasma    — β/α = q oranını sağlayan α (compromise; Erdfelder, 1984)
    Faz 1 testleri (18): t ailesi 11, χ² 3, z 4. Faz 2 (17): F ailesi — ANOVA (tek yönlü, özel etkiler), ANCOVA,
    tekrarlı ölçümler ANOVA (arası, içi, etkileşim; ε; üç etki büyüklüğü tanımı), Hotelling T² (1–2 grup), MANOVA (genel, özel),
-   tekrarlı ölçümler MANOVA (arası, içi, etkileşim; Pillai V, O'Brien-Shieh), regresyon R² ve R² artışı, iki varyans, genel F. Bağımsız iki grup ve regresyon testleri G*Power kılavuzunun ve
+   tekrarlı ölçümler MANOVA (arası, içi, etkileşim; Pillai V, O'Brien-Shieh), regresyon R² ve R² artışı, iki varyans, genel F. Bağımsız iki grup ve regresyon testleri Power Analysis kılavuzunun ve
    Faul ve ark. (2009) örneklerinin sayılarını birebir verir (tests/fixtures/power-ref.json).
    Wilcoxon testleri A.R.E. yöntemi: N yerine N·k ile t testi (k: ana dağılıma göre asimptotik göreli etkinlik;
    normal 3/π, lojistik π²/9, Laplace 3/2, en küçük A.R.E. 108/125).
@@ -32,9 +32,9 @@ const PW = (() => {
     const c = D.qnorm(1 - alfa); if (m >= 0) return { guc: D.snorm((c - m) / s), kritik: [c], dag: { tur: 'z', m, s, kritik: [c] } };
     return { guc: D.pnorm((-c - m) / s), kritik: [-c], dag: { tur: 'z', m, s, kritik: [-c] } }; }
   function fGuc(lam, df1, df2, alfa) { if (!(df1 > 0 && df2 > 0 && lam >= 0)) return null; const c = D.qfUst(alfa, df1, df2); return { guc: D.snf(c, df1, df2, lam), kritik: [c], dag: { tur: 'F', df1, df2, ncp: lam, kritik: [c] } }; }
-  /* tekrarlı ölçümlerde etki büyüklüğü tanımı (G*Power Options): gpower = varsayılan (ρ ile, Faul ve ark. 2007),
+  /* tekrarlı ölçümlerde etki büyüklüğü tanımı (Power Analysis Options): gpower = varsayılan (ρ ile, Faul ve ark. 2007),
      spss = SPSS'in kısmi η²'sinden gelen f (λ = f²·N·sd₁), cohen = Cohen (1988) (λ = f²·N·ε) */
-  const RM_MOD = [['gpower', { tr: 'G*Power varsayılanı (ρ ile)', en: 'G*Power default (with ρ)' }], ['spss', { tr: "SPSS'teki gibi (kısmi η²'den)", en: 'As in SPSS' }], ['cohen', { tr: 'Cohen (1988) gibi', en: 'As in Cohen (1988)' }]];
+  const RM_MOD = [['gpower', { tr: 'Power Analysis varsayılanı (ρ ile)', en: 'Power Analysis default (with ρ)' }], ['spss', { tr: "SPSS'teki gibi (kısmi η²'den)", en: 'As in SPSS' }], ['cohen', { tr: 'Cohen (1988) gibi', en: 'As in Cohen (1988)' }]];
   /* çok değişkenli genel doğrusal hipotez, Pillai V, O'Brien ve Shieh (1999): s = min(p, q), λ = N·s·f²(V), sd₁ = p·q, sd₂ = s(νe − p + s) */
   function pillai(f2V, N, p, q, ve, alfa) { const s = Math.min(p, q), df1 = p * q, df2 = s * (ve - p + s); return Object.assign(fGuc(N * s * f2V, df1, df2, alfa) || { guc: NaN, kritik: [] }, { ncp: N * s * f2V, df: [df1, df2], ek: { s } }); }
   function x2Guc(lam, df, alfa) { const c = D.qchisqUst(alfa, df); return { guc: D.snchisq(c, df, lam), kritik: [c], dag: { tur: 'x2', df, ncp: lam, kritik: [c] } }; }
@@ -85,7 +85,7 @@ const PW = (() => {
       girdi: [KUY, E('ncp', 'Merkezi olmama parametresi δ', 'Noncentrality parameter δ', 2, { etki: true, min: -1e3, max: 1e3, adim: 0.1 }), E('df', 'Serbestlik derecesi', 'Df', 20, { min: 0.01, max: 1e7, adim: 1 })],
       hesap: (p) => Object.assign(tGuc(p.ncp, p.df, p.alfa, p.kuyruk), { ncp: p.ncp, df: [p.df] }) },
     /* ---------------- F ailesi (Faz 2) ---------------- */
-    { id: 'f_anova1', aile: 'F', ad: { tr: 'ANOVA: sabit etkiler, tek yönlü (omnibus)', en: 'ANOVA: Fixed effects, omnibus, one-way' }, orn: 'N', etki: 'f', nKat: (p) => p.k,   /* G*Power tek yönlü ANOVA'da toplam N'yi grup sayısının katına yuvarlar (eşit gruplar; kılavuz bölüm 10: 386 değil 390) */
+    { id: 'f_anova1', aile: 'F', ad: { tr: 'ANOVA: sabit etkiler, tek yönlü (omnibus)', en: 'ANOVA: Fixed effects, omnibus, one-way' }, orn: 'N', etki: 'f', nKat: (p) => p.k,   /* Power Analysis tek yönlü ANOVA'da toplam N'yi grup sayısının katına yuvarlar (eşit gruplar; kılavuz bölüm 10: 386 değil 390) */
       girdi: [E('f', 'Etki büyüklüğü f', 'Effect size f', 0.25, { etki: true, min: 1e-9, max: 100, adim: 0.01 }), E('k', 'Grup sayısı', 'Number of groups', 3, { min: 2, max: 1e4, adim: 1, tam: true })],
       nAlt: (p) => p.k + 1, hesap: (p) => { const lam = p.f * p.f * p.N; return Object.assign(fGuc(lam, p.k - 1, p.N - p.k, p.alfa) || { guc: NaN, kritik: [] }, { ncp: lam, df: [p.k - 1, p.N - p.k] }); } },
     { id: 'f_anova_ozel', aile: 'F', ad: { tr: 'ANOVA: sabit etkiler; özel, ana etkiler ve etkileşimler', en: 'ANOVA: Fixed effects, special, main effects and interactions' }, orn: 'N', etki: 'f',
@@ -131,7 +131,7 @@ const PW = (() => {
       girdi: [KUY, E('oranv', 'Varyans oranı σ₁²/σ₂²', 'Ratio var1/var0', 1.5, { etki: true, min: 1e-6, max: 1e6, adim: 0.05 }), E('oran', 'Tahsis oranı n2/n1', 'Allocation ratio N2/N1', 1, { min: 0.01, max: 100, adim: 0.1, oran: true })],
       kisit: (p) => (Math.abs(p.oranv - 1) < 1e-3 ? { tr: 'Varyans oranı 1\'den farklı olmalı.', en: 'Variance ratio must differ from 1.' } : null),
       etkiAralik: (p) => (p.oranv < 1 ? [1e-9, 1] : [1, 1e6]),
-      hesap: (p) => { const d1 = p.n2 - 1, d2 = p.n1 - 1, r = p.oranv;   /* G*Power: pay sd n₂ − 1 (kılavuz bölüm 15: oran 2'de 148 + 295) */ let guc, kritik;
+      hesap: (p) => { const d1 = p.n2 - 1, d2 = p.n1 - 1, r = p.oranv;   /* Power Analysis: pay sd n₂ − 1 (kılavuz bölüm 15: oran 2'de 148 + 295) */ let guc, kritik;
         if (p.kuyruk === 2) { const lo = D.qfAlt(p.alfa / 2, d1, d2), hi = D.qfUst(p.alfa / 2, d1, d2); kritik = [lo, hi]; guc = D.pf(lo / r, d1, d2) + D.sf(hi / r, d1, d2); }
         else if (r > 1) { const hi = D.qfUst(p.alfa, d1, d2); kritik = [hi]; guc = D.sf(hi / r, d1, d2); } else { const lo = D.qfAlt(p.alfa, d1, d2); kritik = [lo]; guc = D.pf(lo / r, d1, d2); }
         return { guc, kritik, ncp: null, df: [d1, d2], dag: { tur: 'Folc', df1: d1, df2: d2, olcek: r, kritik } }; } },
@@ -199,13 +199,13 @@ const PW = (() => {
     let p = tamamla(T, giris); const h = denetle(T, p, tur); if (h) return { hata: h };
     let r;
     if (tur === 'posthoc') r = gucAl(T, p);
-    else if (tur === 'apriori' && T.tarama) { /* kesikli testler: güç N'de tekdüze değil (testere dişi); G*Power gibi hedefi sağlayan EN KÜÇÜK N, baştan tarayarak.
+    else if (tur === 'apriori' && T.tarama) { /* kesikli testler: güç N'de tekdüze değil (testere dişi); Power Analysis gibi hedefi sağlayan EN KÜÇÜK N, baştan tarayarak.
          Pahalı testlerde (koşulsuz) tarama yaklaşık çözümün biraz altından başlar: T.taramaBas */
       const bas = Math.max(T.orn === 'iki' ? T.nMin || 2 : nAlt(T, p), T.taramaBas ? Math.floor(T.taramaBas(p)) : 0), ust = T.taramaUst || 20000; let bulundu = null;
       for (let n = bas; n <= ust; n++) { const q = Object.assign({}, p); if (T.orn === 'iki') Object.assign(q, { n1: n, n2: Math.max(T.nMin || 2, Math.ceil(p.oran * n - 1e-9)) }, { N: n + Math.max(T.nMin || 2, Math.ceil(p.oran * n - 1e-9)) }); else q.N = n; const g = gucAl(T, q); if (g && g.guc >= p.hedef) { bulundu = q; r = g; break; } }
       if (!bulundu) return { hata: { tr: `Gerekli örneklem ${T.orn === 'iki' ? 'grup başına ' : ''}${ust} sınırını aşıyor; etki büyüklüğünü ya da hedef gücü gözden geçirin.`, en: `Required sample size exceeds ${ust}${T.orn === 'iki' ? ' per group' : ''}.` } }; p = bulundu; }
     else if (tur === 'apriori') { const yap = (N) => { const q = Object.assign({}, p, { N }); if (T.orn === 'iki') Object.assign(q, ikiN(N, p.oran)); return q; }, tamam = (N) => { const q = yap(N); if (T.orn === 'iki' && (q.n1 < (T.nMin || 2) || q.n2 < (T.nMin || 2))) return false; const g = gucAl(T, q); return g && g.guc >= p.hedef; };
-      if (T.orn === 'iki') { /* G*Power gibi: n1 gerçel sayı olarak çözülür (n2 = r·n1), sonra ikisi ayrı ayrı yukarı yuvarlanır */
+      if (T.orn === 'iki') { /* Power Analysis gibi: n1 gerçel sayı olarak çözülür (n2 = r·n1), sonra ikisi ayrı ayrı yukarı yuvarlanır */
         const g = (n1) => { const q = Object.assign({}, p, { n1, n2: p.oran * n1, N: n1 * (1 + p.oran) }); const r0 = T.hesap(q); return (r0 && isFinite(r0.guc) ? r0.guc : 0) - p.hedef; };
         let a = Math.max(T.nMin || 2, (T.nMin || 2) / p.oran) + 1e-9, b = Math.max(a * 2, 8); if (g(a) >= 0) b = a; else { while (g(b) < 0) { a = b; b *= 2; if (b > 2e8) return { hata: { tr: 'Gerekli örneklem 100 milyonu aşıyor; etki büyüklüğünü ya da hedef gücü gözden geçirin.', en: 'Required N exceeds 100 million; check effect size or power.' } }; } b = bolme(g, a, b); }
         const n1 = Math.max(T.nMin || 2, Math.ceil(b - 1e-9)), n2 = Math.max(T.nMin || 2, Math.ceil(p.oran * b - 1e-9)); p = Object.assign({}, p, { n1, n2, N: n1 + n2 }); r = gucAl(T, p);
@@ -213,7 +213,7 @@ const PW = (() => {
       else {
       let lo = nAlt(T, p) - 1, hi = Math.max(lo + 1, 4); while (!tamam(hi)) { lo = hi; hi *= 2; if (hi > 2e8) return { hata: { tr: 'Gerekli örneklem 100 milyonu aşıyor; etki büyüklüğünü ya da hedef gücü gözden geçirin.', en: 'Required N exceeds 100 million; check effect size or power.' } }; }
       while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (tamam(m)) hi = m; else lo = m; }
-      /* güç N'de tekdüze değilse (kesirli df'li yaklaşımlar) aşağıya doğru tarama: G*Power gibi en küçük N */
+      /* güç N'de tekdüze değilse (kesirli df'li yaklaşımlar) aşağıya doğru tarama: Power Analysis gibi en küçük N */
       for (let N = hi - 1, say = 0; N > nAlt(T, p) - 1 && say < 50; N--, say++) if (tamam(N)) hi = N;
       if (T.nKat) { const k = T.nKat(p); hi = Math.ceil(hi / k) * k; }
       p = yap(hi); r = gucAl(T, p); } }

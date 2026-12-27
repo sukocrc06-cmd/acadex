@@ -441,6 +441,7 @@ const APP = (() => {
     $$('[data-kar-ekle]', el).forEach((b) => (b.onclick = () => karisimUyeEkle()));
     $$('[data-dil-sec]', el).forEach((b) => (b.onclick = () => { if (b.dataset.dilSec !== dil()) dilSec(b.dataset.dilSec); }));
     $$('[data-olcut-set]', el).forEach((x) => { x.onclick = (e) => e.stopPropagation(); x.onchange = () => olcutSec(x.value); });
+    $$('[data-kaynakca-sec]', el).forEach((x) => { x.onclick = (e) => e.stopPropagation(); x.onchange = () => { KAYNAKCA.sec(x.value); olcutSec($('[data-olcut-set]', el).value); }; });
     $$('[data-kop]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const k = tumKart().find((x) => x.id === b.dataset.kop); navigator.clipboard && navigator.clipboard.writeText(SC.metne(kartDil(k).govde)); toast('Tablolar kopyalandı (Excel/Word\'e yapıştırılabilir).'); }));
     $$('[data-mi]', el).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); miEkle(s.mi[+b.dataset.mi]); }));
     $$('[data-boot="basla"]', el).forEach((b) => (b.onclick = () => { const f = b.closest('.bootf'), v = (k) => $(`[data-bt="${k}"]`, f); const B = +v('B').value, tohum = Math.max(0, Math.floor(+v('tohum').value || 0)); bootBasla({ B, guven: +v('guven').value, tohum, bollenStine: v('bs').checked }); }));

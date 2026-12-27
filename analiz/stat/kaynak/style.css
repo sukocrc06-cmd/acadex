@@ -331,3 +331,7 @@ details.rehber{margin-top:12px;border:1px dashed var(--line);border-radius:10px;
 /* 20.12.2026 QA: kart başlığı sıkışmasın (etiket tek satır, başlık esnek; dar ekranda grup etiketi gizli) */
 .card-h .tag{white-space:nowrap;flex:none}.card-h h3{min-width:0;flex:1 1 auto}.card-h .bilgi-d{flex:none}
 @media (max-width:900px){.card-h .tag{display:none}.card-h{gap:6px;padding:10px 12px;flex-wrap:wrap}.card-h h3{flex:1 1 0}.card-h .acts{order:3;width:100%;margin-left:0;justify-content:flex-end;flex-wrap:wrap}}
+/* 27.12.2026 çıktı dili + kaynakça biçimi seçicisi */
+.cikti-sec{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:flex-end}.cs-g{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.cs-g>span{font-size:.74rem;font-weight:600;color:var(--mute);padding:0 8px}.cs-g button{border:0;background:none;color:var(--mute);font:600 .78rem/1 inherit;font-family:inherit;padding:7px 11px;border-radius:8px;cursor:pointer;min-height:30px}.cs-g button:hover{color:var(--ink)}.cs-g button.on{background:var(--acc);color:var(--panel)}.cs-g button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media print{.cikti-sec{display:none}}
+@media (max-width:640px){.cikti-sec{justify-content:flex-start}.cs-g button{min-height:38px}}

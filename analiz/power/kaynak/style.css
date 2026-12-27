@@ -175,6 +175,7 @@ table.pt{border-collapse:collapse;width:100%;font-size:.82rem}
 .hata{color:var(--bad);font-weight:700;font-size:.86rem;padding:6px 0}
 .grafik svg{width:100%;height:auto;display:block;font-family:var(--sans)}
 .dil-sec{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dil-sec.kb-sec{margin-left:6px}@media (max-width:640px){.dil-sec.kb-sec{margin-left:0}}
 .dil-sec button{padding:3px 10px;font-size:.74rem;font-weight:700;color:var(--mute)}
 .dil-sec button.on{background:var(--mod);color:#fff}
 [data-theme=dark] .dil-sec button.on{color:#241600}

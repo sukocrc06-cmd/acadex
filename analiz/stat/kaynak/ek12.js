@@ -12,9 +12,9 @@ AN.evren = {
   run(sp) { const o = sp.o, N = parseNum(o.N, NaN), p = parseNum(o.p, 0.5), d = +o.d || 0.05, g = +o.g || 0.95; if (!(p > 0 && p < 1)) return [{ t: 'note', text: 'p 0 ile 1 arasında olmalı.' }];
     const ok = isFinite(N) && N > 0, n = TRA.evrenOrneklem(ok ? N : Infinity, { p, d, guven: g }), T = TRA.evrenTablo({ p, guven: g }), f = (x) => (x >= 1e8 ? '∞' : x.toLocaleString('tr-TR'));
     return [{ t: 'table', title: 'Gerekli örneklem büyüklüğü', head: [['Evren (N)', 'Hata payı', 'Güven', 'p', 'En az n']], rows: [[cell(ok ? f(N) : 'bilinmiyor (∞)', 'rh'), '±%' + String(100 * d).replace('.', ','), '%' + Math.round(100 * g), String(p), cell(String(n), 'sig')]] },
-      { t: 'table', title: `Hazır tablo (%${Math.round(100 * g)} güven, p = ${p})`, head: [['N', '±%3', '±%5', '±%10']], rows: T.map((r) => [cell(f(r.N), 'rh'), ...r.n.map(String)]) },
+      { t: 'table', title: DL`Hazır tablo (%${Math.round(100 * g)} güven, p = ${p})`, head: [['N', '±%3', '±%5', '±%10']], rows: T.map((r) => [cell(f(r.N), 'rh'), ...r.n.map(String)]) },
       { t: 'note', text: 'n = N·z²·p·q / (d²·(N − 1) + z²·p·q). p = q = .5 en büyük (temkinli) n\'yi verir; sonuç yayımlanmış tablolarla aynı biçimde yuvarlanır. Bu formül betimsel ankette oran kestirimi içindir.' },
-      { t: 'apa', text: `Evren büyüklüğü ${ok ? f(N) : 'bilinmeyen (sonsuz)'} olmak üzere %${Math.round(100 * g)} güven düzeyi, ±%${String(100 * d).replace('.', ',')} hata payı ve p = ${p} için gerekli en az örneklem büyüklüğü ${n} olarak hesaplanmıştır (Yazıcıoğlu ve Erdoğan, 2004).` }]; }
+      { t: 'apa', text: DL`Evren büyüklüğü ${ok ? f(N) : 'bilinmeyen (sonsuz)'} olmak üzere %${Math.round(100 * g)} güven düzeyi, ±%${String(100 * d).replace('.', ',')} hata payı ve p = ${p} için gerekli en az örneklem büyüklüğü ${n} olarak hesaplanmıştır (Yazıcıoğlu ve Erdoğan, 2004).` }]; }
 };
 AN.harman = {
   title: 'Ortak Yöntem Varyansı (Harman Tek Faktör)', group: 'Ölçek ve Boyut İndirgeme', icon: 'CMV', keys: 'harman tek faktör ortak yöntem varyansı common method bias cmb cmv podsakoff yanlılık',
@@ -26,7 +26,7 @@ AN.harman = {
     return [{ t: 'table', title: 'Harman tek faktör testi', head: [['', 'Değer']], rows: [[cell('Madde sayısı (p)', 'rh'), String(h.p)], [cell('N (liste bazında tam vaka)', 'rh'), String(h.N)], [cell('İlk faktörün açıkladığı varyans', 'rh'), cell('%' + y(h.ilk), h.sorun ? 'lb' : 'sig')], [cell('Özdeğeri 1\'den büyük bileşen', 'rh'), String(h.kaiser)]] },
       { t: 'table', title: 'Döndürülmemiş bileşenler (ilk 10)', head: [['Bileşen', 'Özdeğer', 'Varyans %', 'Birikimli %']], rows: kum.map((k, i) => [cell(String(i + 1), 'rh'), fmtN(h.ozdeger[i]), y(h.ozdeger[i] / h.p), y(k)]) },
       { t: 'note', text: h.sorun ? 'İlk faktör %50 eşiğini aşıyor: ortak yöntem yanlılığı bir sorun olabilir. Ölçüm araçlarını, yanıt düzenini ve gizil yöntem faktörü (SEM) gibi daha güçlü denetimleri değerlendirin.' : 'İlk faktör %50 eşiğinin altında. Test zayıf bir denetimdir; tek başına yanlılığın olmadığını kanıtlamaz.' },
-      { t: 'apa', text: `Ortak yöntem varyansı Harman tek faktör testiyle incelenmiştir (Podsakoff ve ark., 2003). Döndürülmemiş tek faktör toplam varyansın %${y(h.ilk).replace('.', ',')}'ini açıklamış${h.sorun ? '; bu değer %50 eşiğini aştığından ortak yöntem yanlılığı bir sorun olabilir' : ' ve %50 eşiğinin altında kalmıştır; ortak yöntem yanlılığının ciddi bir sorun olmadığı söylenebilir'}.` }]; }
+      { t: 'apa', text: DL`Ortak yöntem varyansı Harman tek faktör testiyle incelenmiştir (Podsakoff ve ark., 2003). Döndürülmemiş tek faktör toplam varyansın %${y(h.ilk).replace('.', ',')}'ini açıklamış${h.sorun ? '; bu değer %50 eşiğini aştığından ortak yöntem yanlılığı bir sorun olabilir' : ' ve %50 eşiğinin altında kalmıştır; ortak yöntem yanlılığının ciddi bir sorun olmadığı söylenebilir'}.` }]; }
 };
 AN.kvkkbeyan = {
   title: 'KVKK ve Etik Beyanı', group: 'Rapor', icon: 'KVKK', keys: 'kvkk etik beyan kişisel veri anonimleştirme 6698 yöntem',

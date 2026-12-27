@@ -3,20 +3,20 @@
    PW.TESTLER'e eklenir (pw-motor.js'ten sonra yüklenir). DOM'suz.
    Kesin (exact):
      e_r        korelasyon, iki değişkenli normal model: örneklem r'nin kesin dağılımı (Hotelling yoğunluğu, ₂F₁ serisi),
-                z = atanh(r) uzayında bileşik Gauss-Legendre tümlevi; iki yönlüde α/2 her kuyrukta (G*Power kılavuzu bölüm 3)
+                z = atanh(r) uzayında bileşik Gauss-Legendre tümlevi; iki yönlüde α/2 her kuyrukta (Power Analysis kılavuzu bölüm 3)
      e_regrast  çoklu regresyon, rastgele model: R²'nin kesin dağılımı = negatif binom ağırlıklı Beta karışımı (Lee, 1971)
-     e_binom, e_isaret, e_genel  binom testleri: kritik değer gerçek α ≤ nominal α; iki yönlüde α/2 her kuyruk (G*Power varsayılanı)
+     e_binom, e_isaret, e_genel  binom testleri: kritik değer gerçek α ≤ nominal α; iki yönlüde α/2 her kuyruk (Power Analysis varsayılanı)
      e_mcnemar  McNemar, koşulsuz kesin: N_D ~ B(N, π_D), koşullu binom testinin gücü ağırlıklı toplanır (kılavuz bölüm 5)
      e_fisher   Fisher kesin testi: bütün tablolar sayılır; tek yönlüde T = x₂ hipergeometrik kritik değeri, iki yönlüde
                 Fisher ölçütü (olasılığı gözlenenden büyük olmayan tablolar; 1 + 1e−7 göreli tolerans, scipy ile aynı)
      e_kosulsuz iki bağımsız oran, koşulsuz (Suissa ve Shuster, 1985): birleşik z istatistiği; ret bölgesi, sıkıntı parametresi π
                 üzerinden en büyük I. tür hata ≤ α olacak biçimde (Barnard yaklaşımı; scipy.stats.barnard_exact ile aynı tanım)
-     e_kosulsuz_ofset  aynı, H0: π₂ − π₁ = δ₀ (Farrington-Manning kısıtlı en çok olabilirlik varyansı); G*Power ile karşılaştırılmadı
+     e_kosulsuz_ofset  aynı, H0: π₂ − π₁ = δ₀ (Farrington-Manning kısıtlı en çok olabilirlik varyansı); Power Analysis ile karşılaştırılmadı
    z: z_oran2 (iki bağımsız oran; H0 birleşik, H1 ayrık varyans), z_lojistik (Demidenko, 2007, Wald, varyans düzeltmesiz;
       X ikili ya da normal; diğer yordayıcılarla R² → N(1 − R²), Hsieh ve ark., 1998), z_poisson (Signorini, 1991 ve Demidenko
       Wald; maruz kalma süresi), z_tetra (tetrakorik korelasyon, Wald z, asimptotik varyans delta yöntemiyle; Brown ve Benedetti, 1977).
    t: t_kesisim (iki grupta kesişim farkı; Armitage ve ark., 2002 yaklaşımı: Var(â) = σ²(1/n + μx²/(n σx²)), sd n₁ + n₂ − 4).
-   Doğrulama: tests/fixtures/power-ref.json (scipy/mpmath bağımsız referans + G*Power yayımlanmış örnekleri).
+   Doğrulama: tests/fixtures/power-ref.json (scipy/mpmath bağımsız referans + Power Analysis yayımlanmış örnekleri).
    ========================================================================== */
 (() => {
   'use strict';
@@ -58,7 +58,7 @@
   function mcnemar(N, OR, piD, alfa, kuyruk, kural) { const wN = binomPmf(N, piD), p1 = OR / (1 + OR); let g = 0, a = 0;
     for (let nd = 0; nd <= N; nd++) { const w = wN[nd]; if (w < 1e-16 && nd > N * piD) break; if (w < 1e-16) continue; const k = kuyruk === 2 && kural === 'kucuk' ? kucukKuyruk(nd, 0.5, alfa, p1 > 0.5) : binomKritik(nd, 0.5, alfa, yonBul(kuyruk, p1 > 0.5)); g += w * binomGucK(nd, p1, k); a += w * k.a; }
     return { guc: g, gercekAlfa: a, kritik: [], ncp: null, df: [], dag: null, ek: { p12: (OR * piD) / (1 + OR), p21: piD / (1 + OR) } }; }
-  /* iki yönlü, "küçük kuyruğa α/2, kalanı büyük kuyruğa" (G*Power seçeneği 2): simetrik H0'da (p = ½) kuyruklar eşittir;
+  /* iki yönlü, "küçük kuyruğa α/2, kalanı büyük kuyruğa" (Power Analysis seçeneği 2): simetrik H0'da (p = ½) kuyruklar eşittir;
      önce bir kuyruk α/2 ile kurulur, gerçekleşen α'sı a₁; öteki kuyruk α − a₁ ile kurulur */
   function kucukKuyruk(n, p0, alfa, buyuk) { /* küçük kuyruk = etkinin ters yönü */ const f = binomPmf(n, p0);
     if (buyuk) { const ilk = binomKritik(n, p0, alfa / 2, 'alt'); let s = 0, hi = n + 1; for (let x = n; x > ilk.lo; x--) { if (s + f[x] > alfa - ilk.a + 1e-15) break; s += f[x]; hi = x; } return { lo: ilk.lo, hi, a: ilk.a + s }; }

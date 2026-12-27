@@ -56,6 +56,27 @@ test('içerik: dört modül açık (beta; 20.12.2026 SEM, PLS, Power yayında), 
   assert.doesNotMatch(an, /Ali İhsan|Çetin/);
 });
 
+test('27.12.2026 giriş: dört satırlık öz, üç kaynakça biçimi, paketler girişten hemen sonra; G*Power adı geçmez', () => {
+  const s = (x) => an.indexOf(x);
+  for (const m of ['Modern arayüz', 'Türkçe ve İngilizce destek', 'Kurulum yok', 'Akademik hayat için yepyeni özellikler']) assert.ok(an.includes(`<li>${m}</li>`), m);
+  assert.match(an, /<strong>APA · MLA · ISO 690<\/strong>kaynakça biçimi/); assert.doesNotMatch(an, /veri desteği/);
+  assert.ok(s('class="hero"') < s('id="paketler"') && s('id="paketler"') < s('id="hikaye"') && s('id="hikaye"') < s('id="rapor"'), 'sıra');
+  assert.match(an, /<nav class="nav-links" id="navLinks">\s*<a href="#paketler">Paketler<\/a>/); assert.doesNotMatch(an, /G\*Power/);
+});
+
+test('canlı laboratuvar: beş sahne, sayılar elle yazılmamış, duraklatılabilir, hareketi azalt ayarına uyar', () => {
+  const l = read('analiz/ortak/canli-lab.js'); assert.match(an, /<script src="ortak\/canli-lab\.js"><\/script>/);
+  assert.equal((l.match(/\{ h: h\d, renk/g) || []).length, 5); assert.match(l, /prefers-reduced-motion/); assert.match(l, /durdu = !durdu/); assert.match(l, /document\.hidden/); assert.match(l, /IntersectionObserver/);
+  assert.match(l, /s: \(\) => `β = \$\{k2\(rAB\)\}/, 'sonuç satırı hesaplanan değerden');
+});
+
+test('İngilizce sayfa: metin düğümlerinin hepsinin karşılığı var (Türkçe harfli cümle çevirisiz kalmaz)', () => {
+  const { EN } = require('../analiz/ortak/tanit-dil.js'), govde = an.slice(an.indexOf('<body>'), an.indexOf('<script src="ortak/canli-lab.js">')).replace(/<div class="lab hero-fade"[\s\S]*?<\/button><\/div><\/div>/, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+  const eksik = [...govde.matchAll(/>([^<>]+)</g)].map((m) => m[1].replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()).filter((t) => /[çğışÇĞİŞöüÖÜ]/.test(t) && !(t in EN));
+  assert.deepEqual([...new Set(eksik)], []);
+  for (const [k, v] of Object.entries(EN)) assert.doesNotMatch(v, /[çğışÇĞİŞ]/, k);
+});
+
 test('ana sayfa: geri alınan Stat sahnesi ve bölüm rayı yüklenmez', () => {
   const ix = read('index.html');
   assert.doesNotMatch(ix, /acadex-stat-tanitim|acadex-bolum-ray|id="stat"/);

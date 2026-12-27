@@ -1,7 +1,7 @@
 /* ==========================================================================
    Acadex Power · grafikler (pw-grafik.js), Faz 1 · 20.12.2026
    SVG dizesi üretir (DOM'suz): (1) H0 ve H1 altında test istatistiğinin dağılımı, kritik değer(ler), α (kırmızı) ve β (mavi)
-   alanları — G*Power'ın ana penceresindeki çizimin karşılığı; (2) güç eğrisi: güç ~ toplam örneklem (genel testlerde ~ δ/λ),
+   alanları — Power Analysis'in ana penceresindeki çizimin karşılığı; (2) güç eğrisi: güç ~ toplam örneklem (genel testlerde ~ δ/λ),
    hedef güç çizgisi ve hesaplanan nokta. Yoğunluklar dağılım işlevinin sayısal türevinden (merkezi olmayan t/χ² yoğunluğu ayrıca yazılmadı).
    ========================================================================== */
 const GRAF = (() => {

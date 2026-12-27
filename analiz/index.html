@@ -33,6 +33,7 @@
   --serif:'Instrument Serif',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -64,7 +65,7 @@ main,header,footer{position:relative;z-index:1}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:42px;height:42px;font-size:1.2rem}
 
 /* HERO */
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:72px;position:relative}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 0 44px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;color:var(--mute);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:28px}
 .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--pls);box-shadow:0 0 12px var(--pls)}
@@ -72,16 +73,24 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,7.2vw,6.2rem)
 h1 em{font-style:italic;background:linear-gradient(90deg,var(--stat),var(--sem) 40%,var(--pls) 70%,var(--pow));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--mute);max-width:520px;margin:26px 0 34px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero-stats{display:flex;gap:34px;margin-top:48px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
 .hero-stats div{font-family:var(--mono);font-size:.78rem;color:var(--mute)}
 .hero-stats strong{display:block;font-family:var(--sans);font-size:1.5rem;color:var(--ink);font-weight:800}
-.scatter-box{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--bg2),var(--bg));overflow:hidden}
-.scatter-box svg{width:100%;height:100%;display:block}
-.scatter-cap{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-size:.72rem;color:var(--mute)}
-.scatter-cap span{color:var(--stat)}
-.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--mute),transparent);animation:drip 1.8s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* 27.12.2026 canlı laboratuvar (ortak/canli-lab.js) + dört satırlık öz + dil düğmesi */
+.hero-oz{list-style:none;display:grid;gap:9px;margin:24px 0 30px;font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:600}
+.hero-oz li{display:flex;align-items:center;gap:13px}.hero-oz li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--stat)}
+.hero-oz li:nth-child(2)::before{background:var(--sem)}.hero-oz li:nth-child(3)::before{background:var(--pls)}.hero-oz li:nth-child(4)::before{background:var(--pow)}
+.lab{--lc:var(--stat);position:relative;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--bg2),var(--bg));overflow:hidden}
+.lab svg{width:100%;height:auto;display:block}.lab circle{transition:fill .9s}
+.lab-k{opacity:0;transition:opacity .45s}.lab-k.on{opacity:1;transition:opacity .7s .85s}
+.lab-c{stroke-dasharray:1;stroke-dashoffset:1}.lab-k.on .lab-c{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1) 1.05s}
+.lab-alt{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px 20px 18px;border-top:1px solid var(--line);min-height:104px}
+.lab-m{min-width:0}.lab-m span{display:block;font-family:var(--mono);font-size:.72rem;color:var(--lc);transition:color .6s}.lab-m b{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.01em}.lab-m i{display:block;font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.lab.gec .lab-m b,.lab.gec .lab-m i{animation:labY .7s cubic-bezier(.2,.8,.2,1) both}.lab.gec .lab-m i{animation-delay:.12s}@keyframes labY{from{opacity:0;transform:translateY(8px)}}
+.lab-k-d{display:flex;align-items:center;gap:8px;flex:none}.lab-dug{display:flex}.lab-dug button{width:24px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.lab-dug button::before{content:"";width:8px;height:8px;border-radius:99px;background:#3a4670;transition:width .35s,background .35s}.lab-dug button.on::before{width:20px;background:var(--lc)}
+.lab-dur{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:.62rem;cursor:pointer}.lab-dur:hover{color:var(--ink)}
+.dil-t{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}.dil-t button{border:0;background:none;color:var(--mute);font:700 .78rem var(--sans);padding:7px 11px;border-radius:999px;cursor:pointer}.dil-t button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lab button:focus-visible,.dil-t button:focus-visible{outline:2px solid var(--stat);outline-offset:2px}
 
 /* MARQUEE */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:rgba(15,24,48,.4)}
@@ -276,8 +285,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,10,24,.97);border-bottom:1px solid var(--line)}
   .nav-links.open a{padding:16px 4vw;border-top:1px solid var(--line)}
   .hero-grid{grid-template-columns:1fr}
-  .scatter-box{max-width:420px;width:100%;margin:0 auto}
-  .scroll-hint{display:none}
+  .lab{max-width:520px;width:100%;margin:0 auto}
   section{padding:90px 0}
   .story-grid{grid-template-columns:1fr;gap:0}
   .stage-col{order:-1;position:sticky;top:72px;z-index:2;height:0;overflow:visible}
@@ -288,13 +296,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .layer{padding:16px}
   .how{grid-template-columns:1fr}
   .how-step{border-right:none;border-bottom:1px solid var(--line)}
-  .trust{grid-template-columns:1fr}
+  .trust{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
   .mods,.pk-grid{grid-template-columns:1fr}
   .pk-all{padding:26px 22px}
   .pk-all ul{grid-template-columns:1fr}
   .hero-stats{gap:22px}
+  .lab-alt{flex-direction:column;align-items:stretch;gap:8px}.lab-m{min-height:76px}.lab-k-d{justify-content:space-between}
+  .nav .wrap{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -311,14 +321,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <a href="./" class="logo" aria-label="Acadex Analiz ana sayfa"><svg class="logo-svg" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="axA" x1="4" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4de8ff"/><stop offset=".4" stop-color="#ff5ca8"/><stop offset=".72" stop-color="#ffc24d"/><stop offset="1" stop-color="#b6ff5c"/></linearGradient></defs><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#0f1830" stroke="rgba(150,175,255,.22)"/><path class="lg-m" d="M16 6.5V25.5" stroke="#e9eeff" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="1.4 1.9"/><path class="lg-c" pathLength="1" d="M4 25.5C9 25.5 11.2 6.5 16 6.5S23 25.5 28 25.5" fill="none" stroke="url(#axA)" stroke-width="2.6" stroke-linecap="round"/><path class="lg-x" d="M10 19H22" stroke="#e9eeff" stroke-width="2.1" stroke-linecap="round"/></svg>Acadex <small>Analiz</small></a>
     <nav class="nav-links" id="navLinks">
+      <a href="#paketler">Paketler</a>
       <a href="#hikaye">Nasıl Görünür</a>
       <a href="#rapor">Rapor</a>
       <a href="#moduller">Modüller</a>
       <a href="#dogruluk">Doğruluk</a>
       <a href="rehber/">Rehber</a>
-      <a href="#paketler">Paketler</a>
       <a href="/dashboard.html">Acadex'e dön</a>
     </nav>
+    <div class="dil-t" role="group" aria-label="Dil / Language"><button type="button" data-dil="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button><button type="button" data-dil="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
     <a href="stat/" class="btn btn-primary">Acadex Stat'ı aç</a>
     <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
   </div>
@@ -329,30 +340,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><b></b>Yeni · ÇKKV, Madde Tepki Kuramı, fsQCA, nitel analiz ve bibliyometri</div>
+      <div class="eyebrow"><b></b>Yeni · İngilizce çıktı ve üç kaynakça biçimi</div>
       <h1 class="hero-title"><span class="split-line"><span>Dört analiz programı.</span></span><span class="split-line"><span><em>Tek panel.</em></span></span></h1>
-      <p class="lead hero-fade">İstatistik, kovaryans tabanlı SEM, PLS-SEM ve güç analizi tek bir tarayıcı panelinde. Dört modül de açık: 100'den fazla analiz, yapısal eşitlik modelleri, APA 7 tablolar ve hazır bulgular paragrafı. Kurulum yok; veri tarayıcında kalır.</p>
+      <ul class="hero-oz hero-fade"><li>Modern arayüz</li><li>Türkçe ve İngilizce destek</li><li>Kurulum yok</li><li>Akademik hayat için yepyeni özellikler</li></ul>
       <div class="hero-ctas hero-fade">
         <a href="stat/" class="btn btn-primary">Acadex Stat'ı başlat →</a>
-        <a href="#hikaye" class="btn btn-ghost">Nasıl çalıştığını gör</a>
+        <a href="#paketler" class="btn btn-ghost">Paketleri gör</a>
       </div>
       <div class="hero-stats hero-fade">
         <div><strong>100+</strong>analiz</div>
         <div><strong>APA 7</strong>otomatik rapor</div>
-        <div><strong>.sav .xlsx .csv</strong>veri desteği</div>
+        <div><strong>APA · MLA · ISO 690</strong>kaynakça biçimi</div>
       </div>
     </div>
-    <div class="scatter-box hero-fade">
-      <svg id="scatter" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="scatter-cap">kaydır → <span id="rVal">r = 0.00</span></div>
+    <div class="lab hero-fade" id="lab">
+      <svg id="labSvg" viewBox="0 0 400 380" role="img" aria-label="Canlı örnek"></svg>
+      <div class="lab-alt"><div class="lab-m"><span data-lab-m>Acadex Stat</span><b data-lab-ad>Doğrusal regresyon</b><i data-lab-s></i></div><div class="lab-k-d"><div class="lab-dug"></div><button type="button" class="lab-dur" aria-label="Animasyonu duraklat">❚❚</button></div></div>
     </div>
   </div>
-  <div class="scroll-hint">kaydır<i></i></div>
 </section>
 
 <div class="marquee"><div class="marquee-track" id="marquee">
   <span>t-Testi</span><span>ANOVA</span><span>Regresyon</span><span>Açımlayıcı Faktör Analizi</span><span>Doğrulayıcı Faktör Analizi</span><span>Yapısal Eşitlik Modeli</span><span>PLS-SEM</span><span>Bootstrap</span><span>Aracı Değişken</span><span>Düzenleyici Değişken</span><span>Cronbach α</span><span>Ki-Kare</span><span>Güç Analizi</span><span>Örneklem Büyüklüğü</span><span>Meta-Analiz</span><span>Bayes Faktörü</span><span>Karma Modeller</span><span>Lojistik Regresyon</span><span>ROC Eğrisi</span><span>Kapsam Geçerliği</span>
 </div></div>
+
+<!-- PRICING -->
+<section id="paketler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Paketler</div>
+      <h2 class="reveal-h">İhtiyacın olanı seç, <em>ya da hepsini al.</em></h2>
+      <p>Her modül ayrı bir paket olacak. Acadex Stat, Acadex SEM, Acadex PLS ve Acadex Power beta olarak açık.</p>
+    </div>
+    <div class="pk-grid">
+      <div class="pk" style="--c:var(--stat)"><div class="dot"></div><h4>Acadex Stat</h4><div class="pk-like">istatistik · 100+ analiz</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Betimsel ve çıkarımsal testler</li><li>AFA, DFA, güvenirlik, meta-analiz</li><li>APA 7 tablo, bulgular, yöntem</li></ul><a href="stat/" class="btn btn-primary">Aç →</a></div>
+      <div class="pk" style="--c:var(--sem)"><div class="dot"></div><h4>Acadex SEM</h4><div class="pk-like">kovaryans tabanlı SEM</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Path diyagramı tuvali</li><li>DFA ve yapısal model</li><li>Uyum indeksleri (AMOS düzeni)</li></ul><a href="sem/" class="btn btn-primary">Aç →</a></div>
+      <div class="pk" style="--c:var(--pls)"><div class="dot"></div><h4>Acadex PLS</h4><div class="pk-like">PLS-SEM</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Bootstrap ve aracılık</li><li>HTMT, AVE, R², f², Q²</li><li>Ölçüm modeli raporu</li></ul><a href="pls/" class="btn btn-primary">Aç →</a></div>
+      <div class="pk" style="--c:var(--pow)"><div class="dot"></div><h4>Acadex Power</h4><div class="pk-like">güç analizi</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Örneklem hesabı</li><li>Güç eğrileri</li><li>SEM/PLS örneklem</li></ul><a href="power/" class="btn btn-primary">Aç →</a></div>
+    </div>
+    <div class="pk-all">
+      <div><span class="pk-badge">EN AVANTAJLI</span><h4>Tam Paket</h4><p>Dört modül, tek abonelik. Aynı veriyle modüller arasında serbestçe geç.</p></div>
+      <ul><li>Acadex Stat</li><li>Acadex SEM</li><li>Acadex PLS</li><li>Acadex Power</li><li>Ortak veri alanı</li><li>Birleşik rapor</li></ul>
+      <a href="stat/" class="btn btn-primary">Şimdilik Acadex Stat'ı aç →</a>
+    </div>
+  </div>
+</section>
 
 <!-- STORY -->
 <section class="story" id="hikaye">
@@ -470,7 +502,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="sec-head" style="margin-bottom:0">
       <div class="sec-kicker">Çıktıdan teze</div>
       <h2 class="reveal-h">Tablo hazır, paragraf hazır, <em>kaynakça hazır.</em></h2>
-      <p>Acadex Stat çıktıyı bırakıp gitmez: tabloyu APA 7 biçiminde, bulgular paragrafını Türkçe, yöntem bölümünü kaynakçasıyla yazar. Sen yalnız kontrol edersin.</p>
+      <p>Acadex Stat çıktıyı bırakıp gitmez: tabloyu APA 7 biçiminde, bulgular paragrafını Türkçe, yöntem bölümünü APA 7, MLA 9 ya da ISO 690 kaynakçasıyla yazar. İstersen çıktının tamamını İngilizce verir. Sen yalnız kontrol edersin.</p>
     </div>
   </div>
   <div class="rp-pin" id="rpPin">
@@ -558,7 +590,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <article class="mod-card" style="--c:var(--pow)">
         <div class="mod-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20c4-1 6-14 9-14s4 9 9 9"/><path d="M3 9h18" stroke-dasharray="2 3"/></svg></div>
         <h3>Acadex <span>Power</span></h3>
-        <div class="mod-like">G*Power kullanıcılarına tanıdık · şimdi açık</div>
+        <div class="mod-like">Örneklem büyüklüğü ve güç · Power Analysis</div>
         <p>Çalışmayı başlatmadan önce örneklem büyüklüğünü planla.</p>
         <ul><li>a priori, post hoc, duyarlılık, ölçüt, uzlaşma</li><li>t, F, χ², z ve kesin testler (55 test)</li><li>SEM, aracılık ve PLS için örneklem hesabı</li><li>Tez yöntem bölümü, Word ve Excel</li></ul>
       </article>
@@ -593,7 +625,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="trust-list">
       <div class="trust-item"><div class="ti">01</div><div><h4>Referans yazılımlarla karşılaştırma</h4><p>Hesaplar kendi kodumuz; her sürümde aynı veri setlerinde SciPy, statsmodels, pingouin ve semopy sonuçlarıyla otomatik testlerde karşılaştırılır.</p></div></div>
       <div class="trust-item"><div class="ti">02</div><div><h4>Doğrulama raporu panelde</h4><p>Yardım › Doğrulama raporu, her analizin hangi referansla karşılaştırıldığını gösterir. Bilinen farklar ve yaklaşık yöntemler açıkça yazılır.</p></div></div>
-      <div class="trust-item"><div class="ti">03</div><div><h4>Denetçi ve kaynakça</h4><p>Analiz denetçisi varsayım ihlallerini ve yanlış test seçimini işaretler; yöntem taslağı yalnız kullandığın testlerin APA 7 kaynakçasıyla gelir.</p></div></div>
+      <div class="trust-item"><div class="ti">03</div><div><h4>Denetçi ve kaynakça</h4><p>Analiz denetçisi varsayım ihlallerini ve yanlış test seçimini işaretler; yöntem taslağı yalnız kullandığın testlerin kaynakçasıyla, seçtiğin biçimde (APA 7, MLA 9, ISO 690) gelir.</p></div></div>
       <p><a href="dogruluk/" class="btn btn-ghost">Karşılaştırma tablolarını gör</a></p>
     </div>
   </div>
@@ -625,28 +657,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="paketler">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Paketler</div>
-      <h2 class="reveal-h">İhtiyacın olanı seç, <em>ya da hepsini al.</em></h2>
-      <p>Her modül ayrı bir paket olacak. Acadex Stat, Acadex SEM, Acadex PLS ve Acadex Power beta olarak açık.</p>
-    </div>
-    <div class="pk-grid">
-      <div class="pk" style="--c:var(--stat)"><div class="dot"></div><h4>Acadex Stat</h4><div class="pk-like">istatistik · 100+ analiz</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Betimsel ve çıkarımsal testler</li><li>AFA, DFA, güvenirlik, meta-analiz</li><li>APA 7 tablo, bulgular, yöntem</li></ul><a href="stat/" class="btn btn-primary">Aç →</a></div>
-      <div class="pk" style="--c:var(--sem)"><div class="dot"></div><h4>Acadex SEM</h4><div class="pk-like">kovaryans tabanlı SEM</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Path diyagramı tuvali</li><li>DFA ve yapısal model</li><li>Uyum indeksleri (AMOS düzeni)</li></ul><a href="sem/" class="btn btn-primary">Aç →</a></div>
-      <div class="pk" style="--c:var(--pls)"><div class="dot"></div><h4>Acadex PLS</h4><div class="pk-like">PLS-SEM</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Bootstrap ve aracılık</li><li>HTMT, AVE, R², f², Q²</li><li>Ölçüm modeli raporu</li></ul><a href="pls/" class="btn btn-primary">Aç →</a></div>
-      <div class="pk" style="--c:var(--pow)"><div class="dot"></div><h4>Acadex Power</h4><div class="pk-like">güç analizi</div><div class="price">Beta</div><div class="price-sub">şimdi açık · tarayıcıda çalışır</div><ul><li>Örneklem hesabı</li><li>Güç eğrileri</li><li>SEM/PLS örneklem</li></ul><a href="power/" class="btn btn-primary">Aç →</a></div>
-    </div>
-    <div class="pk-all">
-      <div><span class="pk-badge">EN AVANTAJLI</span><h4>Tam Paket</h4><p>Dört modül, tek abonelik. Aynı veriyle modüller arasında serbestçe geç.</p></div>
-      <ul><li>Acadex Stat</li><li>Acadex SEM</li><li>Acadex PLS</li><li>Acadex Power</li><li>Ortak veri alanı</li><li>Birleşik rapor</li></ul>
-      <a href="stat/" class="btn btn-primary">Şimdilik Acadex Stat'ı aç →</a>
-    </div>
-  </div>
-</section>
-
 <section class="cta">
   <div class="wrap">
     <h2 class="reveal-h">Analizin hazır olsun, <em>sen yazmaya odaklan.</em></h2>
@@ -659,10 +669,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <div class="logo" style="font-size:.95rem"><svg class="logo-svg" style="width:24px;height:24px" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="axB" x1="4" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4de8ff"/><stop offset=".4" stop-color="#ff5ca8"/><stop offset=".72" stop-color="#ffc24d"/><stop offset="1" stop-color="#b6ff5c"/></linearGradient></defs><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#0f1830" stroke="rgba(150,175,255,.22)"/><path class="lg-m" d="M16 6.5V25.5" stroke="#e9eeff" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="1.4 1.9"/><path class="lg-c" pathLength="1" d="M4 25.5C9 25.5 11.2 6.5 16 6.5S23 25.5 28 25.5" fill="none" stroke="url(#axB)" stroke-width="2.6" stroke-linecap="round"/><path class="lg-x" d="M10 19H22" stroke="#e9eeff" stroke-width="2.1" stroke-linecap="round"/></svg>© 2026 Acadex · Acadex Analiz</div>
-    <div class="disclaimer"><a href="rehber/">Rehber</a> · <a href="dogruluk/">Doğruluk raporu</a><br>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; G*Power, ilgili geliştiricilerinin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.</div>
+    <div class="disclaimer"><a href="rehber/">Rehber</a> · <a href="dogruluk/">Doğruluk raporu</a><br>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.</div>
   </div>
 </footer>
 
+<script src="ortak/canli-lab.js"></script>
+<script src="ortak/tanit-dil.js"></script>
 <script src="ortak/kurulum.js"></script>
 <script>
 (() => { const b = document.getElementById('kurBtn'), y = document.getElementById('kurYol'); if (!b || typeof KURULUM === 'undefined' || !KURULUM.kur) return;
@@ -688,21 +700,6 @@ document.getElementById('menuBtn').addEventListener('click', () => links.classLi
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
 /* ---------- build visuals ---------- */
-// Hero scatter: random cloud -> correlated line
-const sc = document.getElementById('scatter');
-for (let i = 40; i <= 360; i += 40) { el('line', { x1: i, y1: 20, x2: i, y2: 380, stroke: 'rgba(150,175,255,.07)' }, sc); el('line', { x1: 20, y1: i, x2: 380, y2: i, stroke: 'rgba(150,175,255,.07)' }, sc); }
-const cols = ['#4de8ff', '#ff5ca8', '#b6ff5c', '#ffc24d'];
-const pts = [];
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-for (let i = 0; i < 70; i++) {
-  const x = 50 + rnd() * 300;
-  const ty = 340 - (x - 50) * 0.9 + gauss() * 18;
-  const c = el('circle', { cx: 50 + rnd() * 300, cy: 50 + rnd() * 300, r: 4.5, fill: cols[i % 4], opacity: .85 }, sc);
-  pts.push({ c, tx: x, ty: Math.max(30, Math.min(370, ty)) });
-}
-const regLine = el('line', { x1: 50, y1: 340, x2: 350, y2: 70, stroke: '#e9eeff', 'stroke-width': 2, 'stroke-dasharray': 420, 'stroke-dashoffset': 420, opacity: .8 }, sc);
-
 // SEM diagram
 const sem = document.getElementById('semSvg');
 const gInd = sem.querySelector('.sem-ind'), gLines = sem.querySelector('.sem-lines'), gLat = sem.querySelector('.sem-lat'), gFit = sem.querySelector('.sem-fit');
@@ -783,7 +780,8 @@ const m2 = el('text', { x: px(128) + 28, y: py(powF(128)) + 52, fill: '#8d99c2',
 const powTitle = el('text', { x: PX0, y: 30, fill: '#e9eeff', 'font-family': 'Manrope', 'font-weight': 700, 'font-size': 14 }, pow); powTitle.textContent = 'Güç eğrisi';
 
 /* ---------- motion ---------- */
-if (typeof gsap === 'undefined') { pts.forEach(p => { p.c.setAttribute('cx', p.tx); p.c.setAttribute('cy', p.ty); }); return; }
+if (typeof TANIT_DIL !== 'undefined') TANIT_DIL.cevir(document.getElementById('stage')); /* betikle çizilen SVG yazıları */
+if (typeof gsap === 'undefined') return;
 gsap.registerPlugin(ScrollTrigger);
 
 // Smooth scroll (desktop only, not for reduced motion)
@@ -796,22 +794,13 @@ if (!reduce && !isTouch && typeof Lenis !== 'undefined') {
 }
 
 if (reduce) {
-  pts.forEach(p => { p.c.setAttribute('cx', p.tx); p.c.setAttribute('cy', p.ty); });
-  regLine.setAttribute('stroke-dashoffset', 0); curve.style.strokeDashoffset = 0; marker.setAttribute('opacity', 1);
+  curve.style.strokeDashoffset = 0; marker.setAttribute('opacity', 1);
 }
 
 // Hero intro
 if (!reduce) {
   gsap.from('.hero-title .split-line > span', { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .12 });
   gsap.from('.hero-fade', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: .35 });
-}
-
-// Hero scatter: scroll scrubs points into a correlated cloud
-const rEl = document.getElementById('rVal');
-if (!reduce) {
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: 1, onUpdate: s => rEl.textContent = 'r = ' + (s.progress * 0.87).toFixed(2) } });
-  pts.forEach((p, i) => tl.to(p.c, { attr: { cx: p.tx, cy: p.ty }, ease: 'power2.inOut', duration: 1 }, i * 0.004));
-  tl.to(regLine, { attr: { 'stroke-dashoffset': 0 }, duration: .6, ease: 'none' }, .55);
 }
 
 // Marquee

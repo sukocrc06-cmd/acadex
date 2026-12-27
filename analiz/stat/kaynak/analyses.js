@@ -78,7 +78,7 @@ AN.freq = {
     }
     if (o.table) items.forEach(it => {
       const { v, col } = it; const N = col.length; const cats = DS.cats(v, col); const valid = cats.reduce((a, c) => a + c.n, 0);
-      if (cats.length > 200) { out.push({ t: 'note', text: `<b>${CH.esc(v.name)}</b> değişkeninde ${cats.length} farklı değer var; frekans tablosu gösterilmedi. Sürekli değişkenler için Betimsel veya Keşfet analizini kullanın.` }); return; }
+      if (cats.length > 200) { out.push({ t: 'note', text: DL`<b>${CH.esc(v.name)}</b> değişkeninde ${cats.length} farklı değer var; frekans tablosu gösterilmedi. Sürekli değişkenler için Betimsel veya Keşfet analizini kullanın.` }); return; }
       const rows = []; let cum = 0;
       cats.forEach((c, i) => { cum += c.n; rows.push([cell(i ? '' : 'Geçerli', 'rh'), cell(c.label, 'rh2'), c.n, pct(c.n, N), pct(c.n, valid), pct(cum, valid)]); });
       rows.push([cell('', 'rh'), cell('Toplam', 'rh'), valid, pct(valid, N), '100.0', '']);
@@ -98,7 +98,7 @@ AN.freq = {
       if (o.chart === 'hist' && v.type === 'numeric') out.push({ t: 'chart', title: DS.title(v), svg: CH.histogram(col.filter(x => typeof x === 'number' && !DS.isMiss(v, x)), DS.title(v)) });
       if (cats.length && cats.length <= 12) {
         const parts = cats.map(c => `${CH.esc(String(c.label))} (<i>n</i> = ${c.n}, %${pct(c.n, valid)})`);
-        out.push({ t: 'apa', text: `Katılımcıların ${CH.esc(DS.title(v).toLocaleLowerCase('tr'))} dağılımı şöyledir: ${parts.join(', ')}.` + (miss ? ` ${miss} katılımcıda bu bilgi eksiktir.` : '') });
+        out.push({ t: 'apa', text: DL`Katılımcıların ${CH.esc(DS.title(v).toLocaleLowerCase('tr'))} dağılımı şöyledir: ${parts.join(', ')}.` + (miss ? DL` ${miss} katılımcıda bu bilgi eksiktir.` : '') });
       }
     });
     return out;
@@ -127,7 +127,7 @@ AN.desc = {
     rows.push([cell('Geçerli N (liste bazında)', 'rh'), lw, ...cols.slice(1).map(() => '')]);
     const out = [{ t: 'table', title: 'Betimsel İstatistikler', head: [['', ...cols.map(c => c[0])]], rows, rh: 1, sep: [rows.length - 1] }];
     const flag = D.filter(x => x.d.n > 3 && (Math.abs(x.d.skew) > 1.5 || Math.abs(x.d.kurt) > 1.5));
-    out.push({ t: 'apa', text: D.filter(x => x.d.n).map(x => `${CH.esc(DS.title(x.it.v))} (<i>M</i> = ${apaN(x.d.mean)}, <i>SS</i> = ${apaN(x.d.sd)})`).join('; ') + '.' + (o.st_skew && o.st_kurt ? (flag.length ? ` Çarpıklık veya basıklık değeri ±1,5 aralığının dışında kalan değişken(ler): ${flag.map(x => CH.esc(x.it.v.name)).join(', ')}; bu değişkenlerde normallik varsayımını Keşfet analiziyle kontrol edin.` : ' Tüm değişkenlerin çarpıklık ve basıklık değerleri ±1,5 aralığındadır (Tabachnick ve Fidell, 2013).') : '') });
+    out.push({ t: 'apa', text: D.filter(x => x.d.n).map(x => DL`${CH.esc(DS.title(x.it.v))} (<i>M</i> = ${apaN(x.d.mean)}, <i>SS</i> = ${apaN(x.d.sd)})`).join('; ') + '.' + (o.st_skew && o.st_kurt ? (flag.length ? DL` Çarpıklık veya basıklık değeri ±1,5 aralığının dışında kalan değişken(ler): ${flag.map(x => CH.esc(x.it.v.name)).join(', ')}; bu değişkenlerde normallik varsayımını Keşfet analiziyle kontrol edin.` : ' Tüm değişkenlerin çarpıklık ve basıklık değerleri ±1,5 aralığındadır (Tabachnick ve Fidell, 2013).') : '') });
     return out;
   }
 };
@@ -181,11 +181,11 @@ AN.explore = {
         const ks = ST.lilliefors(z.g.rows.map(r => z.d.col[r])), sw = ST.shapiroWilk(z.g.rows.map(r => z.d.col[r]));
         if (ks && ks.lowerBound) lb = true;
         rows.push([cell(gi ? '' : DS.title(z.d.v), 'rh'), ...(factor ? [cell(z.g.label, 'rh2')] : []), ks ? fmtN(ks.D) : '', ks ? ks.df : '', ks ? cell(fmtP(ks.p) + (ks.lowerBound ? '*' : ''), ks.p < .05 ? 'lb' : '') : '', sw ? fmtN(sw.W) : '', sw ? sw.df : '', sw ? cell(fmtP(sw.p), sw.p < .05 ? 'lb' : '') : '']);
-        const who = CH.esc(DS.title(z.d.v)) + (factor ? ` (${CH.esc(z.g.label)} grubu)` : '');
+        const who = CH.esc(DS.title(z.d.v)) + (factor ? DL` (${CH.esc(z.g.label)} grubu)` : '');
         const nn = z.x.n, useSW = nn < 50 && sw, t = useSW ? sw : ks;
         if (t) {
           const normal = t.p >= .05; const sk = z.x.skew, ku = z.x.kurt, skOk = Math.abs(sk) <= 1.5 && Math.abs(ku) <= 1.5;
-          texts.push(`${who} için ${useSW ? `Shapiro-Wilk testi, <i>W</i>(${sw.df}) = ${apaR(sw.W, 3)}, ${apaP(sw.p)}` : `Kolmogorov-Smirnov testi (Lilliefors düzeltmeli), <i>D</i>(${ks.df}) = ${apaR(ks.D, 3)}, ${ks.lowerBound ? '<i>p</i> > .200' : apaP(ks.p)}`}; dağılım normal dağılımdan ${normal ? 'anlamlı düzeyde farklı değildir' : 'anlamlı düzeyde farklıdır'}. Çarpıklık = ${apaN(sk)}, basıklık = ${apaN(ku)}${skOk ? ' (±1,5 aralığında)' : ' (±1,5 aralığının dışında)'}.` + (!normal && skOk && nn >= 50 ? ' Büyük örneklemlerde normallik testleri küçük sapmalara karşı çok duyarlıdır; çarpıklık-basıklık değerleri ve grafikler birlikte değerlendirildiğinde dağılım normale yakın kabul edilebilir.' : ''));
+          texts.push(DL`${who} için ${useSW ? DL`Shapiro-Wilk testi, <i>W</i>(${sw.df}) = ${apaR(sw.W, 3)}, ${apaP(sw.p)}` : DL`Kolmogorov-Smirnov testi (Lilliefors düzeltmeli), <i>D</i>(${ks.df}) = ${apaR(ks.D, 3)}, ${ks.lowerBound ? '<i>p</i> > .200' : apaP(ks.p)}`}; dağılım normal dağılımdan ${normal ? 'anlamlı düzeyde farklı değildir' : 'anlamlı düzeyde farklıdır'}. Çarpıklık = ${apaN(sk)}, basıklık = ${apaN(ku)}${skOk ? ' (±1,5 aralığında)' : ' (±1,5 aralığının dışında)'}.` + (!normal && skOk && nn >= 50 ? ' Büyük örneklemlerde normallik testleri küçük sapmalara karşı çok duyarlıdır; çarpıklık-basıklık değerleri ve grafikler birlikte değerlendirildiğinde dağılım normale yakın kabul edilebilir.' : ''));
         }
       }));
       out.push({ t: 'table', title: 'Normallik Testleri', head: [[{ v: '', cs: factor ? 2 : 1 }, { v: 'Kolmogorov-Smirnovᵃ', cs: 3, cls: 'grp' }, { v: 'Shapiro-Wilk', cs: 3, cls: 'grp' }], [{ v: '', cs: factor ? 2 : 1 }, 'İstatistik', 'sd', 'p', 'İstatistik', 'sd', 'p']], rows, rh: factor ? 2 : 1, foot: ['a. Lilliefors anlamlılık düzeltmesi', ...(lb ? ['* Gerçek anlamlılığın alt sınırıdır.'] : []), 'Shapiro-Wilk testi n = 3–5000 için hesaplanır.'] });
@@ -193,9 +193,9 @@ AN.explore = {
     }
     deps.forEach(d => {
       const G = groups.map(g => ({ label: g.label, vals: g.rows.map(r => d.col[r]) }));
-      if (o.hist) G.forEach(g => out.push({ t: 'chart', title: `Histogram — ${DS.title(d.v)}${factor ? ' · ' + g.label : ''}`, svg: CH.histogram(g.vals, DS.title(d.v)) }));
-      if (o.qq) G.forEach(g => out.push({ t: 'chart', title: `Normal Q-Q — ${DS.title(d.v)}${factor ? ' · ' + g.label : ''}`, svg: CH.qq(g.vals, DS.title(d.v)) }));
-      if (o.box) out.push({ t: 'chart', title: `Kutu grafiği — ${DS.title(d.v)}`, svg: CH.boxplot(G.map(g => ({ label: g.label || DS.title(d.v), sorted: ST.sortNum(g.vals) })), factor ? DS.title(factor.v) : '', DS.title(d.v)) });
+      if (o.hist) G.forEach(g => out.push({ t: 'chart', title: DL`Histogram — ${DS.title(d.v)}${factor ? ' · ' + g.label : ''}`, svg: CH.histogram(g.vals, DS.title(d.v)) }));
+      if (o.qq) G.forEach(g => out.push({ t: 'chart', title: DL`Normal Q-Q — ${DS.title(d.v)}${factor ? ' · ' + g.label : ''}`, svg: CH.qq(g.vals, DS.title(d.v)) }));
+      if (o.box) out.push({ t: 'chart', title: DL`Kutu grafiği — ${DS.title(d.v)}`, svg: CH.boxplot(G.map(g => ({ label: g.label || DS.title(d.v), sorted: ST.sortNum(g.vals) })), factor ? DS.title(factor.v) : '', DS.title(d.v)) });
     });
     return out;
   }
@@ -223,13 +223,13 @@ AN.crosstab = {
     // çapraz tablo
     const kinds = [['Sayı', (i, j) => T[i][j], i => X.rt[i], j => X.ct[j], X.N]];
     if (o.expected) kinds.push(['Beklenen', (i, j) => X.E[i][j].toFixed(1), i => X.rt[i].toFixed(1), j => X.ct[j].toFixed(1), X.N.toFixed(1)]);
-    if (o.prow) kinds.push([`% (${DS.title(A.v)} içinde)`, (i, j) => pct(T[i][j], X.rt[i]) + '%', () => '100.0%', j => pct(X.ct[j], X.N) + '%', '100.0%']);
-    if (o.pcol) kinds.push([`% (${DS.title(B.v)} içinde)`, (i, j) => pct(T[i][j], X.ct[j]) + '%', i => pct(X.rt[i], X.N) + '%', () => '100.0%', '100.0%']);
+    if (o.prow) kinds.push([DL`% (${DS.title(A.v)} içinde)`, (i, j) => pct(T[i][j], X.rt[i]) + '%', () => '100.0%', j => pct(X.ct[j], X.N) + '%', '100.0%']);
+    if (o.pcol) kinds.push([DL`% (${DS.title(B.v)} içinde)`, (i, j) => pct(T[i][j], X.ct[j]) + '%', i => pct(X.rt[i], X.N) + '%', () => '100.0%', '100.0%']);
     if (o.ptot) kinds.push(['% (toplam)', (i, j) => pct(T[i][j], X.N) + '%', i => pct(X.rt[i], X.N) + '%', j => pct(X.ct[j], X.N) + '%', '100.0%']);
     const trows = [], sep = [];
     ra.forEach((c, i) => { if (i) sep.push(trows.length); kinds.forEach((k, ki) => trows.push([cell(ki ? '' : c.label, 'rh'), cell(k[0], 'rh2'), ...cb.map((_, j) => k[1](i, j)), k[2](i)])); });
     sep.push(trows.length); kinds.forEach((k, ki) => trows.push([cell(ki ? '' : 'Toplam', 'rh'), cell(k[0], 'rh2'), ...cb.map((_, j) => k[3](j)), k[4]]));
-    out.push({ t: 'table', title: `${DS.title(A.v)} × ${DS.title(B.v)} Çapraz Tablosu`, head: [[{ v: '', cs: 2 }, { v: DS.title(B.v), cs: cb.length, cls: 'grp' }, ''], [{ v: '', cs: 2 }, ...cb.map(c => String(c.label)), 'Toplam']], rows: trows, rh: 2, sep });
+    out.push({ t: 'table', title: DL`${DS.title(A.v)} × ${DS.title(B.v)} Çapraz Tablosu`, head: [[{ v: '', cs: 2 }, { v: DS.title(B.v), cs: cb.length, cls: 'grp' }, ''], [{ v: '', cs: 2 }, ...cb.map(c => String(c.label)), 'Toplam']], rows: trows, rh: 2, sep });
     const is22 = ra.length === 2 && cb.length === 2, bad = X.below5 / X.cells > .2;
     if (o.chi) {
       const r = [[cell('Pearson Ki-Kare', 'rh'), fmtN(X.chi), X.df, cell(fmtP(X.pChi), X.pChi < .05 ? 'sig' : ''), '', '']];
@@ -239,12 +239,12 @@ AN.crosstab = {
       if (X.lbl !== undefined) r.push([cell('Doğrusal-Doğrusal İlişki', 'rh'), fmtN(X.lbl), 1, fmtP(X.pLbl), '', '']);
       r.push([cell('Geçerli vaka sayısı', 'rh'), X.N, '', '', '', '']);
       out.push({ t: 'table', title: 'Ki-Kare Testleri', head: [['', 'Değer', 'sd', 'Asimp. p (2-yönlü)', 'Kesin p (2-yönlü)', 'Kesin p (1-yönlü)']], rows: r, rh: 1, sep: [r.length - 1],
-        foot: [`a. ${X.below5} hücrenin (%${(100 * X.below5 / X.cells).toFixed(1)}) beklenen frekansı 5'ten küçüktür. En küçük beklenen frekans ${X.minE.toFixed(2)}'dir.`, ...(is22 ? ['b. Yalnızca 2×2 tablo için hesaplanmıştır.'] : [])] });
+        foot: [DL`a. ${X.below5} hücrenin (%${(100 * X.below5 / X.cells).toFixed(1)}) beklenen frekansı 5'ten küçüktür. En küçük beklenen frekans ${X.minE.toFixed(2)}'dir.`, ...(is22 ? ['b. Yalnızca 2×2 tablo için hesaplanmıştır.'] : [])] });
       if (bad) out.push({ t: 'note', text: is22 ? 'Hücrelerin %20\'sinden fazlasında beklenen frekans 5\'in altında. Pearson ki-kare yerine <b>Fisher\'in kesin testi</b> sonucunu raporlayın.' : 'Hücrelerin %20\'sinden fazlasında beklenen frekans 5\'in altında; ki-kare sonucu güvenilir olmayabilir. Seyrek kategorileri birleştirmeyi (Dönüştür → Yeniden kodla) düşünün.' });
     }
     if (o.meas) out.push({ t: 'table', title: 'Simetrik Ölçüler', head: [['', '', 'Değer', 'Yaklaşık p']], rows: [[cell('Nominal × Nominal', 'rh'), cell('Phi', 'rh2'), fmtN(X.phi), fmtP(X.pChi)], [cell('', 'rh'), cell('Cramér V', 'rh2'), fmtN(X.cramerV), fmtP(X.pChi)], [cell('', 'rh'), cell('Kontenjans katsayısı', 'rh2'), fmtN(X.contC), fmtP(X.pChi)], [cell('Geçerli vaka sayısı', 'rh'), cell('', 'rh2'), X.N, '']], rh: 2 });
     const useF = is22 && bad, sig = useF ? X.fisher2 < .05 : X.pChi < .05;
-    out.push({ t: 'apa', text: `${CH.esc(DS.title(A.v))} ile ${CH.esc(DS.title(B.v))} arasındaki ilişki ${useF ? 'Fisher\'in kesin testiyle' : 'ki-kare bağımsızlık testiyle'} incelenmiştir. İki değişken arasında ${sig ? '' : 'istatistiksel olarak '}anlamlı bir ilişki ${sig ? 'bulunmuştur' : 'bulunmamıştır'}, ${useF ? `Fisher kesin <i>p</i> ${X.fisher2 < .001 ? '< .001' : '= ' + X.fisher2.toFixed(3).replace(/^0/, '')}` : `χ²(${X.df}, <i>N</i> = ${X.N}) = ${apaN(X.chi)}, ${apaP(X.pChi)}`}, Cramér <i>V</i> = ${apaR(X.cramerV)}.` });
+    out.push({ t: 'apa', text: DL`${CH.esc(DS.title(A.v))} ile ${CH.esc(DS.title(B.v))} arasındaki ilişki ${useF ? 'Fisher\'in kesin testiyle' : 'ki-kare bağımsızlık testiyle'} incelenmiştir. İki değişken arasında ${sig ? '' : 'istatistiksel olarak '}anlamlı bir ilişki ${sig ? 'bulunmuştur' : 'bulunmamıştır'}, ${useF ? DL`Fisher kesin <i>p</i> ${X.fisher2 < .001 ? '< .001' : '= ' + X.fisher2.toFixed(3).replace(/^0/, '')}` : `χ²(${X.df}, <i>N</i> = ${X.N}) = ${apaN(X.chi)}, ${apaP(X.pChi)}`}, Cramér <i>V</i> = ${apaR(X.cramerV)}.` });
     if (o.chart) out.push({ t: 'chart', title: 'Kümelenmiş çubuk grafik', svg: CH.groupedBars(ra.map(c => c.label), cb.map(c => c.label), T, DS.title(A.v), 'Sayı', DS.title(B.v)) });
     return out;
   }
@@ -266,15 +266,15 @@ AN.quality = {
       if (v.type === 'numeric' && v.measure === 'scale') { const vals = col.filter(x => typeof x === 'number' && !DS.isMiss(v, x)); if (vals.length > 2) { const m = ST.mean(vals), s = Math.sqrt(ST.variance(vals)); if (s > 0) out = vals.filter(x => Math.abs((x - m) / s) > zc).length; } }
       const miss = sys + um;
       rows.push([cell(v.name, 'rh'), cell({ nominal: 'Nominal', ordinal: 'Sıralı', scale: 'Ölçek' }[v.measure] || '', 'rh2'), n - miss, cell(miss ? `${miss} (%${pct(miss, n)})` : '0', miss / n > .05 ? 'lb' : ''), set.size, unl ? cell(unl, 'lb') : '0', out ? cell(out, 'lb') : (v.measure === 'scale' ? '0' : '—')]);
-      if (miss / n > .05) issues.push(`<b>${CH.esc(v.name)}</b>: eksik veri oranı %${pct(miss, n)} (> %5).`);
-      if (set.size === 1) issues.push(`<b>${CH.esc(v.name)}</b>: tüm geçerli değerler aynı (sabit değişken).`);
-      if (unl) issues.push(`<b>${CH.esc(v.name)}</b>: ${unl} hücrede değer etiketi tanımlanmamış bir kod var (olası veri girişi hatası).`);
-      if (out) issues.push(`<b>${CH.esc(v.name)}</b>: ${out} olası aykırı değer (|z| > ${String(zc).replace('.', ',')}).`);
-      if (v.type === 'string' && set.size > 0 && [...set].every(s => /^-?\d+([.,]\d+)?$/.test(s))) issues.push(`<b>${CH.esc(v.name)}</b>: metin olarak saklanmış ama değerlerin hepsi sayı. Değişken Görünümü'nde türünü "Sayısal" yapın.`);
+      if (miss / n > .05) issues.push(DL`<b>${CH.esc(v.name)}</b>: eksik veri oranı %${pct(miss, n)} (> %5).`);
+      if (set.size === 1) issues.push(DL`<b>${CH.esc(v.name)}</b>: tüm geçerli değerler aynı (sabit değişken).`);
+      if (unl) issues.push(DL`<b>${CH.esc(v.name)}</b>: ${unl} hücrede değer etiketi tanımlanmamış bir kod var (olası veri girişi hatası).`);
+      if (out) issues.push(DL`<b>${CH.esc(v.name)}</b>: ${out} olası aykırı değer (|z| > ${String(zc).replace('.', ',')}).`);
+      if (v.type === 'string' && set.size > 0 && [...set].every(s => /^-?\d+([.,]\d+)?$/.test(s))) issues.push(DL`<b>${CH.esc(v.name)}</b>: metin olarak saklanmış ama değerlerin hepsi sayı. Değişken Görünümü'nde türünü "Sayısal" yapın.`);
     });
     const key = r => items.map(it => String(it.col[r])).join('\u0001'); const seen = new Map(); let dup = 0;
     for (let r = 0; r < n; r++) { const k = key(r); if (seen.has(k)) dup++; else seen.set(k, r); }
-    if (dup) issues.push(`${dup} vaka, seçili değişkenlerde başka bir vakayla birebir aynı (yinelenen kayıt olabilir).`);
+    if (dup) issues.push(DL`${dup} vaka, seçili değişkenlerde başka bir vakayla birebir aynı (yinelenen kayıt olabilir).`);
     let complete = 0; for (let r = 0; r < n; r++) if (items.every(it => !DS.isMiss(it.v, it.col[r]))) complete++;
     const outb = [{ t: 'table', title: 'Değişken Bazında Kalite Özeti', head: [['Değişken', 'Ölçüm', 'Geçerli', 'Eksik', 'Farklı değer', 'Etiket dışı', 'Aykırı']], rows, rh: 2, foot: ['Aykırı değerler yalnızca ölçek düzeyindeki değişkenler için z puanına göre hesaplanır.'] }];
     outb.push({ t: 'table', title: 'Veri Seti Özeti', head: [['', 'Değer']], rows: [[cell('Vaka sayısı', 'rh'), n], [cell('Değişken sayısı', 'rh'), items.length], [cell('Eksiksiz vaka', 'rh'), `${complete} (%${pct(complete, n)})`], [cell('Yinelenen vaka', 'rh'), dup]], rh: 1 });
@@ -297,7 +297,7 @@ AN.c_bar = { title: 'Çubuk Grafik', group: 'Grafikler', icon: '▦', keys: 'çu
     if (!y) { const c = DS.cats(a.v, a.col); if (c.length > 40) return [{ t: 'note', text: 'Çok fazla kategori var (40+).' }]; const tot = c.reduce((s, x) => s + x.n, 0); const vals = c.map(x => sp.o.pctv ? 100 * x.n / tot : x.n); return [{ t: 'chart', title: 'Çubuk grafik — ' + DS.title(a.v), svg: CH.bars(c.map(x => x.label), vals, DS.title(a.v), sp.o.pctv ? 'Yüzde' : 'Sayı', { showVals: v => sp.o.pctv ? v.toFixed(1) : v }) }]; }
     const rows = []; for (let r = 0; r < n; r++) if (!DS.isMiss(a.v, a.col[r]) && typeof y.col[r] === 'number' && !DS.isMiss(y.v, y.col[r])) rows.push(r);
     const g = groupRows(a, rows); const D = g.map(G => ST.describe(G.rows.map(r => y.col[r])));
-    return [{ t: 'chart', title: `Ortalama ${DS.title(y.v)} — ${DS.title(a.v)}`, svg: CH.bars(g.map(G => G.label), D.map(d => d.mean), DS.title(a.v), 'Ortalama ' + DS.title(y.v), { err: sp.o.err ? D.map(d => [d.ciLo, d.ciHi]) : null, showVals: v => v.toFixed(2) }) },
+    return [{ t: 'chart', title: DL`Ortalama ${DS.title(y.v)} — ${DS.title(a.v)}`, svg: CH.bars(g.map(G => G.label), D.map(d => d.mean), DS.title(a.v), 'Ortalama ' + DS.title(y.v), { err: sp.o.err ? D.map(d => [d.ciLo, d.ciHi]) : null, showVals: v => v.toFixed(2) }) },
       { t: 'table', title: 'Grafik verisi', head: [['', 'N', 'Ortalama', 'SS', '%95 GA alt', '%95 GA üst']], rows: g.map((G, i) => [cell(G.label, 'rh'), D[i].n, fmtN(D[i].mean), fmtN(D[i].sd), fmtN(D[i].ciLo), fmtN(D[i].ciHi)]), rh: 1 }];
   } };
 AN.c_box = { title: 'Kutu Grafiği', group: 'Grafikler', icon: '⊟', keys: 'kutu box plot aykırı', chart: true,
@@ -307,7 +307,7 @@ AN.c_box = { title: 'Kutu Grafiği', group: 'Grafikler', icon: '⊟', keys: 'kut
     const items = sp.f.vars.map(DS.get).filter(x => x && x.v.type === 'numeric'), by = sp.f.by && sp.f.by[0] ? DS.get(sp.f.by[0]) : null, n = DS.n();
     if (!by) return [{ t: 'chart', title: 'Kutu grafiği', svg: CH.boxplot(items.map(it => ({ label: it.v.name, sorted: ST.sortNum(it.col.filter(x => typeof x === 'number' && !DS.isMiss(it.v, x))) })), '', 'Değer') }];
     return items.map(it => { const rows = []; for (let r = 0; r < n; r++) if (!DS.isMiss(by.v, by.col[r]) && typeof it.col[r] === 'number' && !DS.isMiss(it.v, it.col[r])) rows.push(r);
-      return { t: 'chart', title: `Kutu grafiği — ${DS.title(it.v)}`, svg: CH.boxplot(groupRows(by, rows).map(g => ({ label: g.label, sorted: ST.sortNum(g.rows.map(r => it.col[r])) })), DS.title(by.v), DS.title(it.v)) }; });
+      return { t: 'chart', title: DL`Kutu grafiği — ${DS.title(it.v)}`, svg: CH.boxplot(groupRows(by, rows).map(g => ({ label: g.label, sorted: ST.sortNum(g.rows.map(r => it.col[r])) })), DS.title(by.v), DS.title(it.v)) }; });
   } };
 AN.c_scatter = { title: 'Saçılım Grafiği', group: 'Grafikler', icon: '⁘', keys: 'saçılım scatter dağılım ilişki korelasyon grafik', chart: true,
   help: '<p>İki sayısal değişken arasındaki ilişkinin yönünü ve biçimini gösterir. Uyum çizgisi doğrusal ilişkiyi ve R² değerini verir.</p>',
@@ -329,6 +329,6 @@ function saveZ(names) {
     const z = col.map(x => typeof x === 'number' && !DS.isMiss(v, x) ? (x - m) / s : null);
     APP.addVar({ name: uniqueName('Z' + v.name), label: 'Z puanı: ' + DS.title(v), type: 'numeric', decimals: 5, measure: 'scale', valueLabels: {}, missing: { values: [], range: null } }, z); made++;
   });
-  APP.toast(made ? `${made} Z puanı değişkeni eklendi.` : 'Z puanı oluşturulamadı.');
+  APP.toast(made ? DL`${made} Z puanı değişkeni eklendi.` : 'Z puanı oluşturulamadı.');
 }
 function uniqueName(base) { let n = base, k = 2; const has = x => S.ds.vars.some(v => v.name.toLowerCase() === x.toLowerCase()); while (has(n)) n = base + '_' + k++; return n; }
