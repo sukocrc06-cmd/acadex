@@ -56,7 +56,8 @@ main,header,footer{position:relative;z-index:1}
 .logo-mark i:nth-child(1){background:var(--stat)}.logo-mark i:nth-child(2){background:var(--sem)}
 .logo-mark i:nth-child(3){background:var(--pls)}.logo-mark i:nth-child(4){background:var(--pow)}
 .logo small{font-weight:500;color:var(--mute);font-size:.8rem;margin-left:2px}
-.nav-links{display:flex;gap:30px;font-size:.92rem;color:var(--mute)}
+.nav-links{display:flex;gap:clamp(18px,2vw,30px);white-space:nowrap;font-size:.92rem;color:var(--mute)}
+.nav .btn-primary{white-space:nowrap}
 .nav-links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -70,7 +71,7 @@ main,header,footer{position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;color:var(--mute);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:28px}
 .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--pls);box-shadow:0 0 12px var(--pls)}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,7.2vw,6.2rem);line-height:.98;letter-spacing:-.02em}
-h1 em{font-style:italic;background:linear-gradient(90deg,var(--stat),var(--sem) 40%,var(--pls) 70%,var(--pow));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:italic;padding:0 .08em .22em 0;margin-bottom:-.22em;display:inline-block;background:linear-gradient(90deg,var(--stat),var(--sem) 40%,var(--pls) 70%,var(--pow));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--mute);max-width:520px;margin:26px 0 34px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
@@ -104,7 +105,7 @@ section{padding:130px 0}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5vw,4rem);line-height:1.02;letter-spacing:-.015em}
 h2 em{font-style:italic;color:var(--mute)}
 .sec-head p{color:var(--mute);margin-top:20px;font-size:1.05rem}
-.split-line{display:block;overflow:hidden}
+.split-line{display:block;overflow:hidden;padding:.06em .08em .24em 0;margin-bottom:-.2em}
 .split-line > span{display:inline-block}
 
 /* STORY (scrollytelling) */
@@ -282,15 +283,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .disclaimer{font-size:.74rem;color:#5a6690;max-width:640px}
 
 /* RESPONSIVE */
+@media (max-width:1260px){
+  .nav-links,.nav .btn-primary{display:none}
+  .menu-btn{display:block}
+  .nav .dil-t{margin-left:auto;margin-right:12px}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,10,24,.97);border-bottom:1px solid var(--line)}
+  .nav-links.open a{padding:16px 4vw;border-top:1px solid var(--line)}
+}
 @media (max-width:1024px){
   .mods,.pk-grid{grid-template-columns:repeat(2,1fr)}
   .pk-all{grid-template-columns:1fr}
 }
 @media (max-width:900px){
-  .nav-links,.nav .btn-primary{display:none}
-  .menu-btn{display:block}
-  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,10,24,.97);border-bottom:1px solid var(--line)}
-  .nav-links.open a{padding:16px 4vw;border-top:1px solid var(--line)}
   .hero-grid{grid-template-columns:1fr}
   .lab{max-width:520px;width:100%;margin:0 auto}
   section{padding:90px 0}
@@ -349,7 +353,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap hero-grid">
     <div>
       <a class="eyebrow" href="convert/" style="text-decoration:none"><b></b>Yeni · Acadex Convert, ücretsiz dosya dönüştürücü</a>
-      <h1 class="hero-title"><span class="split-line"><span>Dört analiz programı.</span></span><span class="split-line"><span><em>Tek panel.</em></span></span></h1>
+      <h1 class="hero-title"><span class="split-line"><span>Tüm analizler,</span></span><span class="split-line"><span><em>tek platformda.</em></span></span></h1>
       <ul class="hero-oz hero-fade"><li>Modern arayüz</li><li>Türkçe ve İngilizce destek</li><li>Kurulum yok</li><li>Akademik hayat için yepyeni özellikler</li></ul>
       <div class="hero-ctas hero-fade">
         <a href="stat/" class="btn btn-primary">Acadex Stat'ı başlat →</a>
