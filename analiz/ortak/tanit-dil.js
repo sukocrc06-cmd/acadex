@@ -17,7 +17,7 @@ const TANIT_DIL = (() => {
     "Rehber": "Guides",
     "Acadex'e dön": "Back to Acadex",
     "Acadex Stat'ı aç": "Open Acadex Stat",
-    "Yeni · İngilizce çıktı ve üç kaynakça biçimi": "New · English output and three citation styles",
+    "Yeni · Acadex Convert, ücretsiz dosya dönüştürücü": "New · Acadex Convert, a free file converter",
     "Dört analiz programı.": "Four analysis programs.",
     "Tek panel.": "One panel.",
     "Modern arayüz": "Modern interface",
@@ -232,7 +232,14 @@ const TANIT_DIL = (() => {
     "© 2026 Acadex · Acadex Analiz": "© 2026 Acadex · Acadex Analiz",
     "Doğruluk raporu": "Accuracy report",
     "SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.": "SPSS and AMOS are trademarks of IBM Corp.; SmartPLS is a trademark of SmartPLS GmbH. Acadex Analiz is not affiliated with these companies; the names are mentioned only for comparison.",
-    "Aynı 60 gözlem, beş analiz": "The same 60 observations, five analyses"
+    "Aynı 60 gözlem, beş analiz": "The same 60 observations, five analyses",
+    "Ücretsiz": "Free",
+    "Word, Excel, PDF, PowerPoint ve SPSS dosyalarını birbirine çevir. Dosyan bilgisayarından çıkmaz.": "Convert between Word, Excel, PDF, PowerPoint and SPSS files. Your file never leaves your computer.",
+    "PDF ve Word tablolarını Excel'e aktarır": "Moves tables from PDF and Word into Excel",
+    "Excel verisini etiketli SPSS dosyası yapar": "Turns Excel data into a labelled SPSS file",
+    "Taranmış sayfayı Türkçe okur": "Reads scanned pages in English and Turkish",
+    "RIS ve BibTeX kaydından kaynakça hazırlar": "Builds a reference list from RIS and BibTeX",
+    "Dosyanı dönüştür →": "Convert your file →"
   };
   const NIT = { 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
   if (typeof document === 'undefined') return { EN };

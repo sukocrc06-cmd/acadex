@@ -44,6 +44,8 @@ const GIZLI = [['google', /AIza[0-9A-Za-z_-]{35}/], ['groq', /gsk_[A-Za-z0-9]{20
 const gizliTara = (metin) => { const t = String(metin || ''), o = GIZLI.filter(([, re]) => re.test(t)).map(([k]) => k);
   (t.match(/eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g) || []).forEach((j) => { try { const p = JSON.parse(Buffer.from(j.split('.')[1], 'base64url').toString('utf8')); if (p && p.role === 'service_role' && o.indexOf('supabase-service-role') < 0) o.push('supabase-service-role'); } catch (e) { /* JWT değil */ } });
   return o; };
+/* Acadex Convert'in hazır motorları (27.12.2026): Emscripten/pdf.js/Tesseract dosyaları Node dalı da içerir ve .pfb/.gz uzantılıdır; tarayıcıya sunulur. Gizli anahtar taraması yine uygulanır. */
+const MOTOR = /^analiz\/convert\/motor\/[\w./-]+\.(js|mjs|wasm|bin|json|gz|pfb|ttf|txt)$/;
 const NODE = /require\(\s*['"](?:node:)?(fs|child_process|vm|path|os)['"]\s*\)|process\.env\b|Deno\.env\b/;
 
 /* yol (dist'e göre, "/" ayraçlı) → null (yayında) ya da dışlanma nedeni */
@@ -53,6 +55,7 @@ const neden = (rel, oku) => {
   if (p.length === 1) return KOK_DOSYA.has(ad) || /^[\w-]+\.html$/.test(ad) ? null : 'kok';
   if (!KOK_KLASOR.has(p[0])) return 'kok';
   if (YASAK_KLASOR.test(rel)) return 'gelistirme-klasoru';
+  if (MOTOR.test(rel)) return null;
   if (!UZANTI.test(ad)) return 'uzanti';
   const uz = ad.split('.').pop().toLowerCase();
   if (DAR[uz] && !DAR[uz].test(rel)) return 'belge/veri';
@@ -76,7 +79,7 @@ const tara = (k, rel, cik) => {
   return cik;
 };
 
-/* Orbis · kilit ekranına günün kelimesi (26.12.2026): 900 hazır görsel depoda dokuz pakette durur (tools/kilit-ekrani/<seviye>.paket tam ekran ve <seviye>-bar.paket üst bar JPEG,
+/* Orbis · kilit ekranına günün kelimesi (26.12.2026): 600 hazır görsel depoda altı pakette durur (tools/kilit-ekrani/<seviye>.paket tam ekran JPEG,
    <seviye>-foto.paket kişinin kendi fotoğrafının üstüne binen saydam PNG kart),
    derlemede dist/ingilizce/gunun/<seviye>/001.jpg… olarak açılır. Paket: 'ORB1' · adet (uint32 LE) · her görselin boyu · görseller. */
 const kilitAc = (kaynak, hedef) => {

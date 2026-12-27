@@ -25,6 +25,12 @@
 /analiz/*
   Cache-Control: no-cache, must-revalidate
 
+# Acadex Convert (27.12.2026): ofis motoru (WebAssembly iş parçacıkları) için sayfa yalıtılmış olmalı; yalnız bu klasör
+/analiz/convert/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+
 # Orbis / İngilizce paneli (21.12.2026): assets sürüm parametresiz; eski CSS + yeni JS karışmasın
 /ingilizce/*
   Cache-Control: no-cache, must-revalidate

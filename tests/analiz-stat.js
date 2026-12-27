@@ -205,7 +205,7 @@ t('G3 söz dizimi blokları (DO IF, LOOP, DO REPEAT, VECTOR) ve yeni komutlar (C
   const ek = read(K + 'ek7.js'), io = read(K + 'io.js'), d5 = read(K + 'data5.js');
   for (const k of ['DO\\s+IF', 'LOOP', 'DO\\s+REPEAT', 'VECTOR']) assert.ok(ek.includes(`/^${k}\\b/i.test(st)`), k);
   for (const k of ['COUNT', 'AGGREGATE', 'VARSTOCASES', 'CASESTOVARS', 'NUMERIC']) assert.ok(ek.includes(`basla('${k}')`), k);
-  assert.match(io, /v\.fmt = 'tarih'/); assert.match(d5, /v\.fmt === 'tarih' \? \(20 << 16\) \| \(11 << 8\)/); assert.match(d5, /GERI\.kaydet\(\)/);
+  assert.match(io, /v\.fmt = 'tarih'/); assert.match(read('analiz/ortak/sav-yaz.js'), /v\.fmt === 'tarih' \? \(20 << 16\) \| \(11 << 8\)/); assert.match(d5, /GERI\.kaydet\(\)/);
 });
 
 /* --- H: Faz 11 --- */

@@ -158,7 +158,7 @@ function dogruluk() { const D = dizi('analiz/power/kaynak/pw-app.js', 'DOGRU').m
 ` + son('../'); }
 
 /* ---------- site haritası: /analiz/ satırları burada, öbürlerine dokunulmaz ---------- */
-function harita(eski) { const U = [['/analiz/', '0.9'], ['/analiz/stat/', '0.8'], ['/analiz/sem/', '0.8'], ['/analiz/pls/', '0.8'], ['/analiz/power/', '0.8'], ['/analiz/rehber/', '0.8'], ...R.map((r) => [`/analiz/rehber/${r.slug}/`, '0.7', r.guncel]), ['/analiz/dogruluk/', '0.6']];
+function harita(eski) { const U = [['/analiz/', '0.9'], ['/analiz/stat/', '0.8'], ['/analiz/sem/', '0.8'], ['/analiz/pls/', '0.8'], ['/analiz/power/', '0.8'], ['/analiz/convert/', '0.8'], ['/analiz/rehber/', '0.8'], ...R.map((r) => [`/analiz/rehber/${r.slug}/`, '0.7', r.guncel]), ['/analiz/dogruluk/', '0.6']];
   const t = eski.split('\n').filter((l) => !/<loc>https:\/\/www\.acadex\.com\.tr\/analiz\//.test(l)).join('\n'); return t.replace('</urlset>', U.map(([y, o, g]) => `  <url><loc>${SITE}${y}</loc><lastmod>${g || GUNCEL}</lastmod><priority>${o}</priority></url>\n`).join('') + '</urlset>'); }
 
 function uret() { const d = { 'analiz/rehber/index.html': rehberAna(), 'analiz/dogruluk/index.html': dogruluk(), 'sitemap.xml': harita(oku('sitemap.xml')) }; for (const r of R) d[`analiz/rehber/${r.slug}/index.html`] = rehberSayfa(r); return d; }

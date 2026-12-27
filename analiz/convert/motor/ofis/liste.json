@@ -1,0 +1,19 @@
+{
+ "soffice.wasm": {
+  "parca": [
+   "lo-wasm-1.bin",
+   "lo-wasm-2.bin"
+  ],
+  "boy": 35553868,
+  "acik": 147416331,
+  "ozet": "ea3d8f3b69bd1e58"
+ },
+ "soffice.data": {
+  "parca": [
+   "lo-data-1.bin"
+  ],
+  "boy": 5769375,
+  "acik": 38129590,
+  "ozet": "e1e190c8b316929a"
+ }
+}

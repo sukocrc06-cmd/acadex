@@ -136,6 +136,15 @@ function semeGonder() {
   ac.onsuccess = () => { const tx = ac.result.transaction('aktar', 'readwrite'); tx.objectStore('aktar').put({ ad: S.ds.name || 'Acadex Stat verisi', vars: S.ds.vars.map((v) => ({ name: v.name, label: v.label || '', type: v.type, measure: v.measure, valueLabels: v.valueLabels || {}, missing: v.missing || { values: [], range: null } })), cols: S.ds.cols, t: Date.now() }, 'stat');
     tx.oncomplete = () => { const w = window.open('../sem/?veri=stat', '_blank'); if (!w) location.href = '../sem/?veri=stat'; APP.toast(`${S.ds.vars.length} değişken Acadex SEM'e gönderildi.` + (S.ds.filter || S.ds.weight ? ' Filtre ve ağırlık SEM\'de uygulanmaz; bütün vakalar gönderildi.' : '')); }; };
 }
+/* Acadex Convert köprüsü (27.12.2026): 'aktar' anahtarı 'convert' okunur ve silinir. Açık çalışma varsa üstüne yazmadan önce sorulur. */
+function converttanAl() {
+  const ac = indexedDB.open('acadex-analiz', 1); ac.onupgradeneeded = () => ac.result.createObjectStore('aktar');
+  ac.onerror = () => APP.toast('Veri alınamadı: tarayıcı depolaması kullanılamıyor.');
+  ac.onsuccess = () => { const d = ac.result.transaction('aktar', 'readwrite').objectStore('aktar'), g = d.get('convert');
+    g.onsuccess = () => { const j = g.result; if (!j || !Array.isArray(j.vars) || !j.vars.length) return; d.delete('convert');
+      const al = () => { setDataset({ vars: j.vars, cols: j.cols }, j.ad); APP.toast(`${j.vars.length} değişken Acadex Convert'ten alındı.`); };
+      if (!S.ds) al(); else dialog('Yeni veri açılsın mı?', `<p>Açık olan "${esc(S.ds.name)}" verisi ve çıktıları kapanacak, yerine "${esc(j.ad)}" açılacak. Saklamak istiyorsanız önce vazgeçip Dosya › Projeyi kaydet deyin.</p>`, () => { al(); }, 'Yeni veriyi aç'); }; };
+}
 /* Acadex PLS köprüsü (19.12.2026): SEM köprüsüyle aynı yol, anahtar 'pls'. PLS açılışta okur ve siler (analiz/pls/kaynak/pls-app.js → baslat). */
 function plseGonder() {
   const ac = indexedDB.open('acadex-analiz', 1); ac.onupgradeneeded = () => ac.result.createObjectStore('aktar');
@@ -619,6 +628,7 @@ function init() {
   document.addEventListener('drop', e => { if (e.target.closest && e.target.closest('.fbox')) return; e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadFile(f); });
   /* 26.12.2026: rehber sayfalarından ?ac=<analiz>: açık veri yoksa örnek veriyle analizi açar */
   const ac = new URLSearchParams(location.search).get('ac'); if (ac && Object.prototype.hasOwnProperty.call(AN, ac)) { try { history.replaceState(null, '', location.pathname); } catch { } if (!S.ds) sampleData(); openAnalysis(ac); }
+  if (new URLSearchParams(location.search).get('veri') === 'convert') { try { history.replaceState(null, '', location.pathname); } catch { } converttanAl(); }
   window.addEventListener('resize', () => { if ($('.drawer.open') && innerWidth >= 1280) document.body.classList.add('drawer-dock'); else document.body.classList.remove('drawer-dock'); });
 }
 init();

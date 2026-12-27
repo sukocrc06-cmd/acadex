@@ -29,7 +29,7 @@
 :root{
   --bg:#060a18; --bg2:#0b1226; --panel:#0f1830; --line:rgba(150,175,255,.12);
   --ink:#e9eeff; --mute:#8d99c2;
-  --stat:#4de8ff; --sem:#ff5ca8; --pls:#b6ff5c; --pow:#ffc24d;
+  --stat:#4de8ff; --sem:#ff5ca8; --pls:#b6ff5c; --pow:#ffc24d; --cnv:#93a7ff;
   --serif:'Instrument Serif',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -262,6 +262,13 @@ h2 em{font-style:italic;color:var(--mute)}
   background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(90deg,var(--stat),var(--sem),var(--pls),var(--pow)) border-box}
 .pk-all h4{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1.05}
 .pk-all p{color:var(--mute);font-size:.94rem;margin-top:8px}
+.cv-k{display:grid;grid-template-columns:1.05fr 1fr;gap:46px;align-items:center;padding:42px 46px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(15,24,48,.8),rgba(6,10,24,.6))}
+.cv-k h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}.cv-k h2 span{color:var(--cnv)}
+.cv-b{display:inline-block;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;background:var(--cnv);color:#0b1333;margin-bottom:16px}
+.cv-k p{color:var(--mute);margin:14px 0 18px;max-width:46ch}.cv-k ul{list-style:none;display:grid;gap:9px;font-size:.94rem;margin-bottom:26px}.cv-k li{display:flex;gap:10px}.cv-k li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--cnv);margin-top:.62em}
+.cv-s{width:100%;height:auto}.cv-t rect{fill:var(--bg2);stroke:var(--k);stroke-width:1.4}.cv-t text{fill:var(--k);font:600 15px var(--mono);text-anchor:middle}
+.cv-p{opacity:.65;stroke-dasharray:5 7;animation:cvak 1.6s linear infinite}@keyframes cvak{to{stroke-dashoffset:-24}}
+@media (max-width:900px){.cv-k{grid-template-columns:1fr;padding:28px 22px;gap:28px}}@media (prefers-reduced-motion:reduce){.cv-p{animation:none}}
 .pk-badge{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);margin-bottom:12px}
 .pk-all ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.88rem}
 .pk-all li::before{content:"✓ ";color:var(--pls)}
@@ -324,6 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#paketler">Paketler</a>
       <a href="#hikaye">Nasıl Görünür</a>
       <a href="#rapor">Rapor</a>
+      <a href="#convert">Convert</a>
       <a href="#moduller">Modüller</a>
       <a href="#dogruluk">Doğruluk</a>
       <a href="rehber/">Rehber</a>
@@ -340,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><b></b>Yeni · İngilizce çıktı ve üç kaynakça biçimi</div>
+      <a class="eyebrow" href="convert/" style="text-decoration:none"><b></b>Yeni · Acadex Convert, ücretsiz dosya dönüştürücü</a>
       <h1 class="hero-title"><span class="split-line"><span>Dört analiz programı.</span></span><span class="split-line"><span><em>Tek panel.</em></span></span></h1>
       <ul class="hero-oz hero-fade"><li>Modern arayüz</li><li>Türkçe ve İngilizce destek</li><li>Kurulum yok</li><li>Akademik hayat için yepyeni özellikler</li></ul>
       <div class="hero-ctas hero-fade">
@@ -382,6 +390,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><span class="pk-badge">EN AVANTAJLI</span><h4>Tam Paket</h4><p>Dört modül, tek abonelik. Aynı veriyle modüller arasında serbestçe geç.</p></div>
       <ul><li>Acadex Stat</li><li>Acadex SEM</li><li>Acadex PLS</li><li>Acadex Power</li><li>Ortak veri alanı</li><li>Birleşik rapor</li></ul>
       <a href="stat/" class="btn btn-primary">Şimdilik Acadex Stat'ı aç →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERT (27.12.2026) -->
+<section id="convert" style="padding-top:0">
+  <div class="wrap">
+    <div class="cv-k">
+      <div><span class="cv-b">Ücretsiz</span><h2>Acadex <span>Convert</span></h2><p>Word, Excel, PDF, PowerPoint ve SPSS dosyalarını birbirine çevir. Dosyan bilgisayarından çıkmaz.</p><ul><li>PDF ve Word tablolarını Excel'e aktarır</li><li>Excel verisini etiketli SPSS dosyası yapar</li><li>Taranmış sayfayı Türkçe okur</li><li>RIS ve BibTeX kaydından kaynakça hazırlar</li></ul><a href="convert/" class="btn btn-primary">Dosyanı dönüştür →</a></div>
+      <svg class="cv-s" viewBox="0 0 440 330" aria-hidden="true"><g fill="none" stroke-width="1.6"><path class="cv-p" stroke="#ff8080" d="M118 45C230 45 210 105 322 105"/><path class="cv-p" stroke="#ff8080" d="M118 45C230 45 210 165 322 165"/><path class="cv-p" stroke="#4ade80" d="M118 125C230 125 210 225 322 225"/><path class="cv-p" stroke="#7aa7ff" d="M118 205C230 205 210 45 322 45"/><path class="cv-p" stroke="#4de8ff" d="M118 285C230 285 210 105 322 105"/><path class="cv-p" stroke="#7aa7ff" d="M118 205C230 205 210 285 322 285"/></g><g class="cv-t"><g style="--k:#ff8080"><rect x="16" y="24" width="102" height="42" rx="11"/><text x="67" y="50">PDF</text></g><g style="--k:#4ade80"><rect x="16" y="104" width="102" height="42" rx="11"/><text x="67" y="130">XLSX</text></g><g style="--k:#7aa7ff"><rect x="16" y="184" width="102" height="42" rx="11"/><text x="67" y="210">DOCX</text></g><g style="--k:#4de8ff"><rect x="16" y="264" width="102" height="42" rx="11"/><text x="67" y="290">JPG</text></g><g style="--k:#ff8080"><rect x="322" y="26" width="102" height="38" rx="11"/><text x="373" y="50">PDF</text></g><g style="--k:#7aa7ff"><rect x="322" y="86" width="102" height="38" rx="11"/><text x="373" y="110">DOCX</text></g><g style="--k:#4ade80"><rect x="322" y="146" width="102" height="38" rx="11"/><text x="373" y="170">XLSX</text></g><g style="--k:#b89cff"><rect x="322" y="206" width="102" height="38" rx="11"/><text x="373" y="230">SAV</text></g><g style="--k:#93a7ff"><rect x="322" y="266" width="102" height="38" rx="11"/><text x="373" y="290">APA 7</text></g></g></svg>
     </div>
   </div>
 </section>
@@ -669,7 +687,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <div class="logo" style="font-size:.95rem"><svg class="logo-svg" style="width:24px;height:24px" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="axB" x1="4" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4de8ff"/><stop offset=".4" stop-color="#ff5ca8"/><stop offset=".72" stop-color="#ffc24d"/><stop offset="1" stop-color="#b6ff5c"/></linearGradient></defs><rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#0f1830" stroke="rgba(150,175,255,.22)"/><path class="lg-m" d="M16 6.5V25.5" stroke="#e9eeff" stroke-opacity=".38" stroke-width="1.1" stroke-dasharray="1.4 1.9"/><path class="lg-c" pathLength="1" d="M4 25.5C9 25.5 11.2 6.5 16 6.5S23 25.5 28 25.5" fill="none" stroke="url(#axB)" stroke-width="2.6" stroke-linecap="round"/><path class="lg-x" d="M10 19H22" stroke="#e9eeff" stroke-width="2.1" stroke-linecap="round"/></svg>© 2026 Acadex · Acadex Analiz</div>
-    <div class="disclaimer"><a href="rehber/">Rehber</a> · <a href="dogruluk/">Doğruluk raporu</a><br>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.</div>
+    <div class="disclaimer"><a href="convert/">Convert</a> · <a href="rehber/">Rehber</a> · <a href="dogruluk/">Doğruluk raporu</a><br>SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.</div>
   </div>
 </footer>
 
