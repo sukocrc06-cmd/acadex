@@ -493,9 +493,18 @@ function paintCard(o) {
 }
 /* 27.12.2026 çıktı dili (stat-dil.js) ve kaynakça biçimi (ortak/kaynakca.js) */
 function ciktiDili(d) { DIL.sec(d); rerunAll(); if (S.view === 'output') renderAll(); APP.toast(DIL.en ? 'Çıktılar İngilizce: tablolar, grafikler, APA cümleleri, Word, Excel, bulgular ve yöntem bölümü. Menüler Türkçe kalır.' : 'Çıktılar Türkçe.', 4500); }
+/* adlar ve etiketler: { metin, tur }; Türkçe harfi ya da hazır karşılığı olanlar önce */
+function enAdListe() { const M = new Map(); S.ds.vars.forEach(v => { const l = String(v.label || '').trim(), n = String(v.name || '').trim(); if (l && !M.has(l)) M.set(l, 'Değişken'); else if (!l && n && !M.has(n)) M.set(n, 'Değişken'); });
+  S.ds.vars.forEach(v => Object.values(v.valueLabels || {}).forEach(e => { e = String(e ?? '').trim(); if (/\p{L}/u.test(e) && !M.has(e)) M.set(e, 'Seçenek'); })); return [...M].map(([m, t]) => ({ m, t })); }
+const enAdEksik = () => enAdListe().filter(x => !((S.ds.enAd || {})[x.m] || DIL.adOner(x.m)) && /\p{L}{3}/u.test(x.m)).length;
+function dlgEnAd() { const L = enAdListe(), E = S.ds.enAd || {}, bos = x => !(E[x.m] || DIL.adOner(x.m)); L.sort((a, b) => bos(b) - bos(a));
+  dialog('İngilizce adlar', `<div class="help">İngilizce çıktıda değişken adları ve yanıt seçenekleri burada yazdığınız biçimde görünür. Yaygın olanlar hazır gelir; boş bıraktıklarınız Türkçe kalır. Verinizdeki adlar değişmez.</div><div class="en-ad">${L.map((x, i) => `<label><span>${esc(x.m)}<small>${x.t}</small></span><input type="text" lang="en" data-ea="${i}" value="${esc(E[x.m] || DIL.adOner(x.m))}" placeholder="Türkçe kalır"></label>`).join('')}</div>`, s => {
+    const Y = {}; $$('[data-ea]', s).forEach(q => { const m = L[+q.dataset.ea].m, y = q.value.trim(), o = DIL.adOner(m); if (y && y !== o) Y[m] = y; else if (!y && o) Y[m] = m; }); S.ds.enAd = Y; setTimeout(() => { rerunAll(); persist(); renderAll(); }, 0);
+  }, 'Kaydet', true); }
 function ciktiAyar() {
   const seg = (ad, L, sec) => `<div class="cs-g" role="group" aria-label="${ad}"><span>${ad}</span>${L.map(([k, t]) => `<button data-${ad[0] === 'K' ? 'kb' : 'cd'}="${k}" class="${k === sec ? 'on' : ''}" aria-pressed="${k === sec}">${t}</button>`).join('')}</div>`;
-  const e = h(`<div class="cikti-sec">${seg('Çıktı dili', [['tr', 'Türkçe'], ['en', 'English']], DIL.dil)}${seg('Kaynakça', Object.entries(KAYNAKCA.BICIM), KAYNAKCA.bicim())}</div>`);
+  const e = h(`<div class="cikti-sec">${seg('Çıktı dili', [['tr', 'Türkçe'], ['en', 'English']], DIL.dil)}${seg('Kaynakça', Object.entries(KAYNAKCA.BICIM), KAYNAKCA.bicim())}${DIL.en ? `<button type="button" class="btn sm" data-enad>İngilizce adlar${enAdEksik() ? ` (${enAdEksik()} eksik)` : ''}</button>` : ''}</div>`);
+  const ea = $('[data-enad]', e); if (ea) ea.onclick = dlgEnAd;
   $$('[data-cd]', e).forEach(b => b.onclick = () => { if (b.dataset.cd !== DIL.dil) ciktiDili(b.dataset.cd); });
   $$('[data-kb]', e).forEach(b => b.onclick = () => { KAYNAKCA.sec(b.dataset.kb); e.replaceWith(ciktiAyar()); APP.toast(`Kaynakça biçimi: ${KAYNAKCA.BICIM[KAYNAKCA.bicim()]}. Yöntem ve bulgular bölümünde metin içi atıflar ve kaynakça bu biçimde yazılır; tablolar APA 7 düzeninde kalır.`, 4500); });
   return e;

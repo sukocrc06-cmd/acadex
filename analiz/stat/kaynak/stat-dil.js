@@ -14,7 +14,7 @@ const DIL = CIKTIDILI('acadex.stat.cikti-dili', {
   "Varyans": "Variance",
   "Maksimum": "Maximum",
   "Aralık": "Range",
-  "Toplam": "Sum",
+  "Toplam": "Total",
   "Çeyrekler (25, 50, 75)": "Quartiles (25, 50, 75)",
   "Çarpıklık": "Skewness",
   "Basıklık": "Kurtosis",
