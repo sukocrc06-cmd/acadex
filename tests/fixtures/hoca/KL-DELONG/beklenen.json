@@ -1,0 +1,20 @@
+{
+ "id": "KL-DELONG",
+ "baslik": "İki bağımlı ROC eğrisinin DeLong karşılaştırması",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 25 hasta, 35 sağlıklı, iki belirteç (tohum 202).",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "EAA_1": 0.817143,
+  "EAA_2": 0.682857,
+  "se_1": 0.0548801,
+  "se_2": 0.0691313,
+  "kovaryans": 0.000927643,
+  "z": 1.74299,
+  "p": 0.0813353
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "eğri altı alanlar scikit-learn roc_auc_score ile doğrulandı. Varyans ve z yalnızca belge formülü (R pROC ile ayrıca doğrulanmalı)",
+ "en_buyuk_fark": 0.0
+}

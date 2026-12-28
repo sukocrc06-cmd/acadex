@@ -221,6 +221,7 @@ table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
 .pal .res{max-height:52vh;overflow:auto;padding:6px}
 .pal .pi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer}
 .pal .pi.on{background:var(--sel)}
+.pal .pi em{display:block;font-style:normal;font-size:.78rem;color:var(--mute);margin-top:2px}
 .pal .pi small{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint)}
 .dlg{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:84vh}
 .dlg .dr-b{padding:16px 18px}
@@ -1996,7 +1997,6 @@ const DIL = CIKTIDILI('acadex.stat.cikti-dili', {
   "Bilgi Ölçütleri": "Information Criteria",
   "−2 Kısıtlı log olabilirlik": "−2 Restricted log likelihood",
   "Sabit Etkilerin Tahminleri": "Estimates of Fixed Effects",
-  "Testler Wald z istatistiğine dayalıdır. SPSS Satterthwaite serbestlik derecesiyle t testi kullanır; grup sayısı azsa p değerleri hafif farklı olabilir.": "Tests are based on the Wald z statistic. SPSS uses t tests with Satterthwaite degrees of freedom; p values may differ slightly when there are few groups.",
   "Kovaryans Parametrelerinin Tahminleri": "Estimates of Covariance Parameters",
   "Kesişim varyansı [{0}]": "Intercept variance [{0}]",
   "ICC = kesişim varyansı / (kesişim varyansı + artık varyans).": "ICC = intercept variance / (intercept variance + residual variance).",
@@ -2531,7 +2531,6 @@ const DIL = CIKTIDILI('acadex.stat.cikti-dili', {
   "Eğim varyansı ({0}) [{1}]": "Slope variance ({0}) [{1}]",
   "Rastgele etkiler (kesişim + {0})": "Random effects (intercept + {0})",
   "REML; bilgi ölçütleri kovaryans parametreleri sayısıyla hesaplanır (SPSS ile aynı).": "REML; information criteria are computed with the number of covariance parameters (as in SPSS).",
-  "Wald z testleri. SPSS Satterthwaite serbestlik derecesiyle t verir; büyük örneklemde sonuçlar çok yakındır.": "Wald z tests. SPSS gives t with Satterthwaite degrees of freedom; results are very close in large samples.",
   "kovaryansı": "covariance",
   "Kesişim ile eğim arasındaki korelasyon r = {0}.": "Correlation between intercept and slope r = {0}.",
   "Varyans bileşenleri için tek yönlü Wald testi sınırda (0) kabaca yorumlanmalıdır; model karşılaştırmasında olabilirlik oranı tercih edilir.": "The one-tailed Wald test for variance components should be interpreted only roughly at the boundary (0); prefer the likelihood ratio for model comparison.",
@@ -3277,7 +3276,122 @@ const DIL = CIKTIDILI('acadex.stat.cikti-dili', {
   "sd2": "df2",
   " filtre <b>": " filter <b>",
   " · bölme <b>": " · split <b>",
-  " · ağırlık <b>": " · weight <b>"
+  " · ağırlık <b>": " · weight <b>",
+  "hesaplanamadı": "not computed",
+  "Duyarlılık (sensitivite)": "Sensitivity",
+  "Özgüllük (spesifite)": "Specificity",
+  "Pozitif öngörü değeri (PPD)": "Positive predictive value (PPV)",
+  "Negatif öngörü değeri (NPD)": "Negative predictive value (NPV)",
+  "Doğruluk": "Accuracy",
+  "Pozitif olabilirlik oranı (LR+)": "Positive likelihood ratio (LR+)",
+  "Negatif olabilirlik oranı (LR−)": "Negative likelihood ratio (LR−)",
+  "Tanısal odds oranı": "Diagnostic odds ratio",
+  "PPD, yaygınlık %{0} iken": "PPV at a prevalence of {0}%",
+  "NPD, yaygınlık %{0} iken": "NPV at a prevalence of {0}%",
+  "Oranlarda Wilson (1927), olabilirlik oranları ile odds oranında logaritmik güven aralığı.": "Wilson (1927) confidence intervals for proportions; logarithmic confidence intervals for the likelihood ratios and the odds ratio.",
+  "Öngörü değerleri hastalığın örneklemdeki sıklığına (%{0}) bağlıdır; toplumdaki yaygınlık farklıysa yaygınlık alanını doldurun.": "Predictive values depend on the frequency of the condition in the sample ({0}%); if the population prevalence differs, fill in the prevalence field.",
+  "Karşılaştırma ve tanı ölçütleri": "Comparison and diagnostic measures",
+  "Eğrileri karşılaştır (DeLong; en az 2 test değişkeni)": "Compare the curves (DeLong; at least 2 test variables)",
+  "Kesim noktasında tanı ölçütleri (PPD, NPD, LR)": "Diagnostic measures at the cutoff (PPV, NPV, LR)",
+  "ROC Eğrilerinin Karşılaştırılması (DeLong)": "Comparison of ROC Curves (DeLong)",
+  "Karşılaştırma": "Comparison",
+  "Alan farkı": "Area difference",
+  "Holm p": "Holm p",
+  "Eğriler aynı kişilerden elde edildiği için aralarındaki bağımlılık hesaba katılır (DeLong vd., 1988).": "Because the curves come from the same participants, the dependence between them is taken into account (DeLong et al., 1988).",
+  "{0} (AUC = {1}) ile {2} (AUC = {3}) eğrileri arasındaki fark {4}, <i>z</i> = {5}, {6}{7}.": "The difference between the curves of {0} (AUC = {1}) and {2} (AUC = {3}) {4}, <i>z</i> = {5}, {6}{7}.",
+  " (Holm düzeltmeli)": " (Holm-adjusted)",
+  "Tanı Ölçütleri — {0} (kesim {1} {2})": "Diagnostic Measures — {0} (cutoff {1} {2})",
+  "Tanı Testi Doğruluk Ölçütleri": "Diagnostic Test Accuracy Measures",
+  "Tanı Ölçütleri": "Diagnostic Measures",
+  "Hem test sonucu hem gerçek durum sütununu seçin.": "Select both the test result and the true status column.",
+  "Test sonucu ile gerçek durum sütunlarını seçin ya da dört hücre sayısını yazın.": "Select the test result and true status columns, or type the four cell counts.",
+  "Dört hücre de sıfır ya da pozitif tam sayı olmalı.": "All four cells must be zero or a positive whole number.",
+  "Gerçek durumda hem pozitif hem negatif kişi bulunmalı; pozitif kodu kontrol edin.": "The true status must include both positive and negative cases; check the positive code.",
+  "%95 GA [{0}, {1}]": "95% CI [{0}, {1}]",
+  "Test Sonucu × Gerçek Durum": "Test Result × True Status",
+  "Durum pozitif": "Condition positive",
+  "Durum negatif": "Condition negative",
+  "Test pozitif": "Test positive",
+  "Test negatif": "Test negative",
+  "Testin duyarlılığı {0} ({1}), özgüllüğü {2} ({3}) bulunmuştur (<i>N</i> = {4}).": "The sensitivity of the test was {0} ({1}) and its specificity was {2} ({3}) (<i>N</i> = {4}).",
+  " Pozitif öngörü değeri {0}, negatif öngörü değeri {1} olarak hesaplanmıştır.": " The positive predictive value was {0} and the negative predictive value was {1}.",
+  " Olabilirlik oranları LR+ = {0} ve LR− = {1} düzeyindedir.": " The likelihood ratios were LR+ = {0} and LR− = {1}.",
+  "Çok Puanlayıcılı Uyum (Fleiss κ, Krippendorff α)": "Multi-Rater Agreement (Fleiss κ, Krippendorff α)",
+  "Seçilme oranı": "Proportion",
+  "Sınıflama (nominal)": "Nominal",
+  "Sıralama (ordinal)": "Ordinal",
+  "Aralık (interval)": "Interval",
+  "Oran (ratio)": "Ratio",
+  "Puanlayıcı sütunlarının hepsi aynı türde (sayısal ya da metin) olmalı.": "All rater columns must be of the same type (numeric or text).",
+  "Sıralama, aralık ve oran düzeyi için sütunlar sayısal olmalı.": "The columns must be numeric for the ordinal, interval and ratio levels.",
+  "En az iki birimde iki ya da daha çok puan bulunmalı.": "At least two units must have two or more ratings.",
+  "Bütün puanlar aynı kategoride; uyum katsayısı tanımsızdır.": "All ratings fall in the same category; the agreement coefficient is undefined.",
+  "şans düzeyinin altında": "below-chance",
+  "Puanlayıcı sayısı": "Number of raters",
+  "Birim sayısı (en az iki puanı olan)": "Number of units (with at least two ratings)",
+  "Eksiksiz puanlanan birim (Fleiss kappa)": "Fully rated units (Fleiss kappa)",
+  "Hesaba katılmayan satır": "Excluded rows",
+  "Fleiss Kappa": "Fleiss Kappa",
+  "Gözlenen uyum": "Observed agreement",
+  "Beklenen uyum": "Expected agreement",
+  "Bütün kategoriler": "All categories",
+  "Standart hata, uyumun yalnız şansa bağlı olduğu varsayımı altında hesaplanır (Fleiss vd., 1979).": "The standard error is computed under the assumption that agreement is due to chance alone (Fleiss et al., 1979).",
+  "Kategori Bazında Kappa": "Kappa by Category",
+  "Fleiss kappa için bütün puanlayıcıların puanladığı ve en az iki farklı kategori içeren birimler gerekir; bu veride yalnız Krippendorff alfa verildi.": "Fleiss kappa requires units rated by all raters with at least two different categories; only Krippendorff alpha is reported for these data.",
+  "Krippendorff Alfa": "Krippendorff Alpha",
+  "Ölçüm düzeyi": "Level of measurement",
+  "Gözlenen uyumsuzluk": "Observed disagreement",
+  "Beklenen uyumsuzluk": "Expected disagreement",
+  "Güven aralığı: birimler üzerinden yüzdelik bootstrap (B = {0}, tohum = {1}).": "Confidence interval: percentile bootstrap over units (B = {0}, seed = {1}).",
+  "Ölçüt: α ≥ .80 güvenilir, .667–.80 temkinli yorum (Krippendorff, 2004).": "Criterion: α ≥ .80 reliable, .667–.80 tentative conclusions (Krippendorff, 2004).",
+  "{0} puanlayıcının {1} birim üzerindeki uyumu Fleiss kappa katsayısıyla incelenmiştir, κ = {2}, <i>z</i> = {3}, {4}. Landis ve Koch (1977) ölçütlerine göre uyum {5} düzeydedir. ": "Agreement among {0} raters on {1} units was examined with Fleiss kappa, κ = {2}, <i>z</i> = {3}, {4}. According to the criteria of Landis and Koch (1977), agreement was {5}. ",
+  "Krippendorff alfa katsayısı ({0} düzeyi, {1} birim) {2}{3} bulunmuştur; bu değer {4} işaret eder.": "The Krippendorff alpha coefficient ({0} level, {1} units) was {2}{3}; this value indicates {4}.",
+  " (%95 GA [{0}, {1}])": " (95% CI [{0}, {1}])",
+  "yeterli güvenirliğe": "adequate reliability",
+  "yalnız temkinli sonuçlara izin veren bir güvenirliğe": "reliability that permits only tentative conclusions",
+  "yetersiz güvenirliğe": "insufficient reliability",
+  "sınıflama": "nominal",
+  "sıralama": "ordinal",
+  "aralık": "interval",
+  "oran": "ratio",
+  "Kapsam Geçerliği (Lawshe KGO / KGİ, Aiken V)": "Content Validity (Lawshe CVR / CVI, Aiken V)",
+  "En yüksek puan en düşük puandan büyük olmalı ve puanlar birer birer artmalı.": "The highest score must exceed the lowest score, and scores must increase in steps of one.",
+  "Bazı puanlar {0}–{1} ölçeğinin dışında ya da ara değer. En düşük ve en yüksek puanı kontrol edin.": "Some ratings are outside the {0}–{1} scale or are in-between values. Check the lowest and highest scores.",
+  "Aiken V Katsayıları": "Aiken V Coefficients",
+  "korunur": "retain",
+  "V = Σ(puan − {0}) / [uzman sayısı × {1}] (Aiken, 1985). p, puanların rastgele verildiği varsayımı altında tek yönlü kesin olasılıktır; güven aralığı Penfield ve Giacobbi (2004) yöntemiyledir.": "V = Σ(rating − {0}) / [number of experts × {1}] (Aiken, 1985). p is the exact one-tailed probability under random rating; the confidence interval follows Penfield and Giacobbi (2004).",
+  "Kapsam geçerliği için {0} uzmanın {1}–{2} arası puanlarından Aiken V katsayıları hesaplanmıştır. Katsayılar {3} ile {4} arasında değişmiş, ortalama {5} bulunmuştur; {6} maddeden {7} madde .05 düzeyinde anlamlıdır (Aiken, 1985).": "For content validity, Aiken V coefficients were computed from the ratings of {0} experts on a {1}–{2} scale. The coefficients ranged from {3} to {4} with a mean of {5}; {7} of {6} items were significant at the .05 level (Aiken, 1985).",
+  "p değerleri düzeltilmiştir; güven aralıkları düzeltilmemiş (LSD) aralıklardır.": "p values are adjusted; the confidence intervals are unadjusted (LSD) intervals.",
+  "Çoklu Test Düzeltmesi (Bonferroni, Holm, BH)": "Multiple Testing Correction (Bonferroni, Holm, BH)",
+  "Test {0}": "Test {0}",
+  "p değerlerini kutuya yazın (ör. 0.012 0.030 0.041) ya da p değerlerinin bulunduğu sütunu seçin.": "Type the p values in the box (e.g. 0.012 0.030 0.041) or select the column that contains them.",
+  "p değerleri 0 ile 1 arasında olmalı.": "p values must be between 0 and 1.",
+  "Düzeltme için en az iki p değeri gerekir.": "At least two p values are needed for the correction.",
+  "Düzeltilmiş p Değerleri": "Adjusted p Values",
+  "Ham p": "Raw p",
+  "{0} test. Bonferroni ve Holm aile düzeyinde hata oranını, Benjamini-Hochberg yanlış keşif oranını denetler.": "{0} tests. Bonferroni and Holm control the family-wise error rate; Benjamini-Hochberg controls the false discovery rate.",
+  "Anlamlı Kalan Test Sayısı": "Number of Tests Remaining Significant",
+  "Anlamlı test": "Significant tests",
+  "Düzeltmesiz": "Unadjusted",
+  "Aynı anda {0} hipotez sınandığından p değerleri {1} yöntemiyle düzeltilmiştir. Düzeltme öncesinde {2} test, düzeltme sonrasında {3} test {4} düzeyinde anlamlı bulunmuştur.": "Because {0} hypotheses were tested simultaneously, p values were adjusted with the {1} method. At the {4} level, {2} tests were significant before and {3} after the adjustment.",
+  "Bir varyans parametresi sıfır sınırında kestirildi; serbestlik derecesi hesabına katılmadı.": "A variance parameter was estimated at the zero boundary and was excluded from the degrees-of-freedom computation.",
+  "Satterthwaite serbestlik derecesi bu modelde hesaplanamadı; Wald z sonuçları verildi.": "Satterthwaite degrees of freedom could not be computed for this model; Wald z results are reported.",
+  "Serbestlik dereceleri Satterthwaite yöntemiyle hesaplanmıştır (R lmerTest ve SPSS ile aynı yaklaşım). Acadex Stat 2.0 ve önceki sürümler Wald z kullanıyordu; eski çıktılardaki p değerleri bu nedenle farklı olabilir.": "Degrees of freedom were computed with the Satterthwaite method (the same approach as R lmerTest and SPSS). Acadex Stat 2.0 and earlier versions used Wald z, so p values in older outputs may differ.",
+  "Testler Wald z istatistiğine dayalıdır; grup sayısı azsa p değerleri olduğundan küçük çıkar.": "Tests are based on the Wald z statistic; with few groups the p values are too small.",
+  "Sabit Etkilerin Testleri (Tip III)": "Tests of Fixed Effects (Type III)",
+  " Eğriler aynı yöntemle birbiriyle karşılaştırılmıştır.": " The curves were compared with each other using the same method.",
+  "Kapsam geçerliği uzman puanlarından hesaplanan Aiken V katsayılarıyla (Aiken, 1985) incelenmiş, güven aralıkları Penfield ve Giacobbi (2004) yöntemiyle hesaplanmıştır.": "Content validity was examined with Aiken V coefficients computed from expert ratings (Aiken, 1985), with confidence intervals following Penfield and Giacobbi (2004).",
+  "Karma modellerde sabit etkiler Satterthwaite serbestlik derecesi yaklaşımıyla (Satterthwaite, 1946; Kuznetsova vd., 2017) sınanmıştır.": "In the mixed models, fixed effects were tested using the Satterthwaite approximation for degrees of freedom (Kuznetsova et al., 2017; Satterthwaite, 1946).",
+  "Puanlayıcılar arası uyum Fleiss kappa (Fleiss, 1971) ve Krippendorff alfa (Krippendorff, 2004) katsayılarıyla incelenmiştir.": "Inter-rater agreement was examined with Fleiss kappa (Fleiss, 1971) and Krippendorff alpha (Krippendorff, 2004).",
+  "Tanı testinin duyarlılığı, özgüllüğü ve öngörü değerleri Wilson (1927) güven aralıklarıyla, olabilirlik oranlarıyla birlikte raporlanmıştır.": "The sensitivity, specificity and predictive values of the diagnostic test were reported with Wilson (1927) confidence intervals, together with the likelihood ratios.",
+  "puanlayıcılar arası uyum analizi": "inter-rater agreement analysis",
+  "tanı testi doğruluk analizi": "diagnostic test accuracy analysis",
+  "çoklu test düzeltmesi": "multiple testing correction",
+  "Çoklu testler için p değerleri Benjamini-Hochberg yöntemiyle (Benjamini ve Hochberg, 1995) düzeltilmiştir.": "p values for multiple tests were adjusted with the Benjamini-Hochberg method (Benjamini & Hochberg, 1995).",
+  "Çoklu testler için p değerleri Bonferroni yöntemiyle düzeltilmiştir.": "p values for multiple tests were adjusted with the Bonferroni method.",
+  "Çoklu testler için p değerleri Holm yöntemiyle (Holm, 1979) düzeltilmiştir.": "p values for multiple tests were adjusted with the Holm method (Holm, 1979).",
+  "Benjamini-Hochberg": "Benjamini-Hochberg",
+  "Holm": "Holm"
 });
 const DL = DIL.DL;
 
@@ -4401,7 +4515,9 @@ Object.assign(ST, (() => {
     const Ci = LA.inv(Hm.map(r => r.map(v => -v)));
     const coefs = best.b.map((v, j) => { const se = Math.sqrt(best.Ai[j][j] * s2e), zz = v / se; return { name: j ? names[j - 1] : '(Sabit)', b: v, se, z: zz, p: 2 * (1 - pnorm(Math.abs(zz))), lo: v - z * se, hi: v + z * se }; });
     const m2 = -2 * best.reml, k = p + 2;
-    return { coefs, s2e, s2u, seE: Ci ? Math.sqrt(Math.max(0, Ci[0][0])) : NaN, seU: Ci ? Math.sqrt(Math.max(0, Ci[1][1])) : NaN, icc: s2u / (s2u + s2e), m2, aic: m2 + 4, bic: m2 + 2 * Math.log(n - p), G: G.length, n, p };
+    return { coefs, s2e, s2u, seE: Ci ? Math.sqrt(Math.max(0, Ci[0][0])) : NaN, seU: Ci ? Math.sqrt(Math.max(0, Ci[1][1])) : NaN, icc: s2u / (s2u + s2e), m2, aic: m2 + 4, bic: m2 + 2 * Math.log(n - p), G: G.length, n, p,
+      /* 28.12.2026 Satterthwaite: parametreler (σ², θ), σu² = θ²σ² (stats12.js) */
+      sat: () => ST.satter([s2e, Math.sqrt(best.gam)], q => -2 * remlAt(q[0], q[1] * q[1] * q[0]), q => fit(q[1] * q[1]).Ai.map(r => Array.from(r, v => v * q[0])), best.b) };
   }
 
   /* ---------- eğri tahmini ---------- */
@@ -4927,12 +5043,13 @@ Object.assign(ST, (() => {
     const Lam = lamOf(opt.x), s = cozum(Lam), s2 = s.Q / (N - p), D = Lam.map(r => r.map(v => v * s2)), m2 = opt.f;
     /* kovaryans parametrelerinin SH'si: −2 log L_R'nin (σ², D) üzerinden sayısal Hessian'ı */
     const par = yapi === 'un' ? [s2, D[0][0], D[0][1], D[1][1]] : [s2, D[0][0], D[1][1]];
-    const m2p = q => { const sg = q[0], Dm = yapi === 'un' ? [[q[1], q[2]], [q[2], q[3]]] : [[q[1], 0], [0, q[2]]]; if (sg <= 0) return 1e300; const r = cozum(Dm.map(row => row.map(v => v / sg))); if (!r) return 1e300; return (N - p) * Math.log(2 * Math.PI) + (N - p) * Math.log(sg) + r.ldV + r.ldX - p * Math.log(sg) + r.Q / sg; };
+    const m2p = q => { const sg = q[0], Dm = yapi === 'un' ? [[q[1], q[2]], [q[2], q[3]]] : [[q[1], 0], [0, q[2]]]; if (sg <= 0) return 1e300; const r = cozum(Dm.map(row => row.map(v => v / sg))); if (!r) return 1e300; return (N - p) * Math.log(2 * Math.PI) + (N - p) * Math.log(sg) + r.ldV + r.ldX + r.Q / sg; };   /* 28.12.2026: p·log(σ²) iki kez düşülüyordu; varyans SH'leri düzeltildi */
     const k = par.length, H = Array.from({ length: k }, () => new Array(k).fill(0)), hh = par.map(v => 1e-4 * Math.max(Math.abs(v), 1e-3));
     for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { const e = (a, c) => { const q = par.slice(); q[i] += a; q[j] += c; return m2p(q); }; H[i][j] = (e(hh[i], hh[j]) - e(hh[i], -hh[j]) - e(-hh[i], hh[j]) + e(-hh[i], -hh[j])) / (4 * hh[i] * hh[j]); }
     const Hi = LA.inv(H), seP = par.map((_, i) => Hi ? Math.sqrt(Math.max(0, 2 * Hi[i][i])) : NaN);
     const coefs = s.b.map((v, j) => { const se = Math.sqrt(s2 * s.XVXi[j][j]), zz = v / se; return { name: names[j], b: v, se, z: zz, p: 2 * (1 - pnorm(Math.abs(zz))), lo: v - 1.959963984540054 * se, hi: v + 1.959963984540054 * se }; });
-    const npar = p + k; return { coefs, s2, D, seP, par, m2, aic: m2 + 2 * k, bic: m2 + k * Math.log(N - p), N, G: G.length, p, k, yapi };
+    const npar = p + k; return { coefs, s2, D, seP, par, m2, aic: m2 + 2 * k, bic: m2 + k * Math.log(N - p), N, G: G.length, p, k, yapi,
+      sat: () => ST.satter([s2, ...opt.x], q => { const r = cozum(lamOf(q.slice(1))); return r ? (N - p) * Math.log(2 * Math.PI * q[0]) + r.ldV + r.ldX + r.Q / q[0] : NaN; }, q => cozum(lamOf(q.slice(1))).XVXi.map(r => Array.from(r, v => v * q[0])), s.b) };
   }
 
   /* ---------- ARIMA: kesin en çok olabilirlik ---------- */
@@ -5191,6 +5308,100 @@ Object.assign(ST, (() => {
     return { coefs: r.b.map((b, j) => ({ name: j ? ad[j - 1] : '(Kesişim)', b, se: se[j], z: b / se[j], p: 2 * (1 - pnorm(Math.abs(b / se[j]))), lo: b - Z * se[j], hi: b + Z * se[j] })), t2, QM, dfM: p - 1, pM: pchisqUpper(QM, p - 1), QE, dfE: k - p, pE: pchisqUpper(QE, k - p), R2: t20 > 0 ? Math.max(0, (t20 - t2) / t20) : 0 }; }
   function birakBir(y, v, opt) { return y.map((_, i) => { const yy = y.filter((_, j) => j !== i), vv = v.filter((_, j) => j !== i); return meta(yy, vv, opt); }); }
   return { esSMD, esCor, esOR, meta, tauDL, tauPM, tauREML, egger, begg, kirpDoldur, altGrup, metaReg, birakBir };
+})());
+
+/* ===== Acadex Stat — Faz 12 istatistik çekirdeği: hoca incelemesi, 1. tur (28.12.2026) =====
+   satter    : REML karma modelde Satterthwaite serbestlik derecesi (tek katsayı t, çok katsayı F; Fai ve Cornelius, 1996)
+   delong    : aynı kişilerde ölçülen iki ROC eğrisinin karşılaştırılması (DeLong vd., 1988)
+   wilson, tani : tanı testi ölçütleri; oranlarda Wilson, LR ve odds oranında logaritmik güven aralığı
+   fleiss, kripp, aiken : çok puanlayıcılı uyum ve kapsam geçerliği
+   pDuzelt   : Bonferroni, Holm, Benjamini-Hochberg
+   Referans: R lmerTest 3.1-3, pROC 1.18.5, Python krippendorff, statsmodels; tests/analiz-hoca.js */
+Object.assign(ST, (() => {
+  'use strict';
+  const { pnorm, pt, qt, pfUpper, variance, mean } = ST, Z = 1.959963984540054, sq = x => x * x;
+
+  /* par: [σ², göreli Cholesky öğeleri θ…]; m2(par) = −2 kısıtlı log olabilirlik; C(par) = sabit etkilerin kovaryans matrisi.
+     θ = 0 sınırında sapma işlevi θ'ya göre çifttir: gradyan sıfırdır, tekil yön özdeğerle ayıklanır. */
+  function satter(par, m2, C, b) {
+    const k = par.length, tm = Math.max(...par.slice(1).map(Math.abs), 1e-3), h0 = par.map((v, i) => 1e-3 * (i ? Math.max(Math.abs(v), .1 * tm) : v));
+    const kay = d => par.map((v, i) => v + (d[i] || 0)), Hh = c => { const h = h0.map(x => x * c), H = LA.zeros(k, k), f0 = m2(par);
+      for (let i = 0; i < k; i++) for (let j = 0; j <= i; j++) { let v; if (i === j) v = (m2(kay({ [i]: h[i] })) - 2 * f0 + m2(kay({ [i]: -h[i] }))) / sq(h[i]);
+        else v = (m2(kay({ [i]: h[i], [j]: h[j] })) - m2(kay({ [i]: h[i], [j]: -h[j] })) - m2(kay({ [i]: -h[i], [j]: h[j] })) + m2(kay({ [i]: -h[i], [j]: -h[j] }))) / (4 * h[i] * h[j]);
+        H[i][j] = H[j][i] = v; } return H; };
+    const H1 = Hh(1), H2 = Hh(2), sc = par.map((v, i) => i ? tm : v), Hs = H1.map((r, i) => Array.from(r, (v, j) => ((4 * v - H2[i][j]) / 3) * sc[i] * sc[j])); if (Hs.some(r => r.some(v => !isFinite(v)))) return null;
+    const ez = LA.eigSym(Hs), mx = ez.values[0]; if (!(mx > 0)) return null;
+    const A = Array.from({ length: k }, () => new Array(k).fill(0)); let tekil = 0;
+    ez.values.forEach((l, q) => { if (!(l > 1e-5 * mx)) { tekil++; return; } for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) A[i][j] += 2 * ez.vectors[q][i] * ez.vectors[q][j] / l * sc[i] * sc[j]; });
+    const C0 = C(par), dC = par.map((_, i) => { const t = c => { const h = h0[i] * c, u = C(kay({ [i]: h })), d = C(kay({ [i]: -h })); return u.map((r, a) => Array.from(r, (v, z) => (v - d[a][z]) / (2 * h))); }, t1 = t(1), t2 = t(2); return t1.map((r, a) => r.map((v, z) => (4 * v - t2[a][z]) / 3)); });
+    const kare = (M, l) => { let s = 0; for (let i = 0; i < l.length; i++) if (l[i]) for (let j = 0; j < l.length; j++) if (l[j]) s += l[i] * M[i][j] * l[j]; return s; };
+    const nu = l => { const f = kare(C0, l), g = dC.map(M => kare(M, l)); let v = 0; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) v += g[i] * A[i][j] * g[j]; return v > 0 ? 2 * f * f / v : Infinity; };
+    const p = b.length, birim = j => Array.from({ length: p }, (_, i) => i === j ? 1 : 0);
+    const F = ix => { const q = ix.length, ol = Math.max(...ix.map(i => C0[i][i])), e = LA.eigSym(ix.map(i => ix.map(j => C0[i][j] / ol))), vs = []; let T = 0; if (!(e.values[q - 1] > 1e-12 * e.values[0])) return null;
+      for (let m = 0; m < q; m++) { const l = new Array(p).fill(0); ix.forEach((i, a) => { l[i] = e.vectors[m][a]; }); const lb = l.reduce((s, x, i) => s + x * b[i], 0); T += lb * lb / (e.values[m] * ol); vs.push(nu(l)); }
+      let df; if (q === 1) df = vs[0]; else if (vs.every(v => Math.abs(v - vs[0]) < 1e-8 * vs[0])) df = vs[0]; else if (vs.some(v => v <= 2)) df = 2; else { const E = vs.reduce((s, v) => s + (isFinite(v) ? v / (v - 2) : 1), 0); df = E > q ? 2 * E / (E - q) : Infinity; }
+      const Fv = T / q; return { F: Fv, df1: q, df2: df, p: pfUpper(Fv, q, Math.min(df, 1e7)) }; };
+    return { df: b.map((_, j) => nu(birim(j))), F, tekil };
+  }
+  const satterKatsayi = (coefs, S) => coefs.map((c, j) => { const df = Math.min(S.df[j], 1e7), t = c.b / c.se, q = qt(.975, df); return Object.assign({}, c, { df: S.df[j], t, p: 2 * (1 - pt(Math.abs(t), df)), lo: c.b - q * c.se, hi: c.b + q * c.se }); });
+
+  /* ---------- ROC eğrilerinin karşılaştırılması ---------- */
+  function delong(pos, neg) { // pos[t][i], neg[t][j]: aynı kişilerin t. testteki değerleri (sıra her testte aynı)
+    const T = pos.length, m = pos[0].length, n = neg[0].length, V10 = [], V01 = [], A = [];
+    for (let t = 0; t < T; t++) { const a = new Array(m).fill(0), c = new Array(n).fill(0); for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const s = pos[t][i] > neg[t][j] ? 1 : pos[t][i] === neg[t][j] ? .5 : 0; a[i] += s; c[j] += s; } V10.push(a.map(x => x / n)); V01.push(c.map(x => x / m)); A.push(mean(V10[t])); }
+    const kov = (x, y) => { const a = mean(x), c = mean(y); return x.reduce((s, v, i) => s + (v - a) * (y[i] - c), 0) / (x.length - 1); };
+    const S = A.map((_, a) => A.map((_, c) => kov(V10[a], V10[c]) / m + kov(V01[a], V01[c]) / n)), cift = [];
+    for (let a = 0; a < T; a++) for (let c = a + 1; c < T; c++) { const d = A[a] - A[c], v = S[a][a] + S[c][c] - 2 * S[a][c], se = Math.sqrt(Math.max(0, v)), z = se > 1e-12 ? d / se : NaN; cift.push({ a, c, d, se, z, p: 2 * (1 - pnorm(Math.abs(z))), lo: d - Z * se, hi: d + Z * se }); }
+    return { auc: A, S, cift };
+  }
+
+  /* ---------- tanı testi ölçütleri ---------- */
+  const wilson = (k, n) => { if (!(n > 0)) return { v: NaN, lo: NaN, hi: NaN }; const p = k / n, z2 = Z * Z, o = p + z2 / (2 * n), y = Z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)), d = 1 + z2 / n; return { v: p, lo: Math.max(0, (o - y) / d), hi: Math.min(1, (o + y) / d) }; };
+  function tani(DP, YN, YP, DN, pi) {
+    const H = DP + YN, S = DN + YP, n = H + S, duy = wilson(DP, H), ozg = wilson(DN, S), u = (v, se) => ({ v, lo: isFinite(se) ? v * Math.exp(-Z * se) : NaN, hi: isFinite(se) ? v * Math.exp(Z * se) : NaN }), yok = { v: NaN, lo: NaN, hi: NaN };
+    const r = { n, H, S, duy, ozg, ppd: wilson(DP, DP + YP), npd: wilson(DN, DN + YN), dogru: wilson(DP + DN, n), J: duy.v + ozg.v - 1, sik: H / n,
+      lrA: YP > 0 && H > 0 ? u(duy.v / (1 - ozg.v), Math.sqrt(1 / DP - 1 / H + 1 / YP - 1 / S)) : yok, lrE: DN > 0 && H > 0 ? u((1 - duy.v) / ozg.v, Math.sqrt(1 / YN - 1 / H + 1 / DN - 1 / S)) : yok,
+      or: DP && YN && YP && DN ? u(DP * DN / (YP * YN), Math.sqrt(1 / DP + 1 / YN + 1 / YP + 1 / DN)) : yok };
+    if (pi > 0 && pi < 1) { r.pi = pi; r.ppdPi = duy.v * pi / (duy.v * pi + (1 - ozg.v) * (1 - pi)); r.npdPi = ozg.v * (1 - pi) / ((1 - duy.v) * pi + ozg.v * (1 - pi)); }
+    return r;
+  }
+
+  /* ---------- çok puanlayıcılı uyum ---------- */
+  function fleiss(M) { // M: birim × puanlayıcı, eksiksiz
+    const N = M.length, k = M[0].length, kat = [...new Set(M.flat())], ni = M.map(r => kat.map(c => r.filter(x => x === c).length)), Pi = ni.map(r => (r.reduce((s, v) => s + v * v, 0) - k) / (k * (k - 1)));
+    const Po = mean(Pi), pj = kat.map((_, j) => ni.reduce((s, r) => s + r[j], 0) / (N * k)), Pe = pj.reduce((s, v) => s + v * v, 0), pq = pj.map(v => v * (1 - v)), top = pq.reduce((a, c) => a + c, 0);
+    const K = (Po - Pe) / (1 - Pe), se0 = Math.sqrt(2 * (top * top - pj.reduce((s, v) => s + v * (1 - v) * (1 - 2 * v), 0)) / (N * k * (k - 1))) / top, z = K / se0;
+    const sej = Math.sqrt(2 / (N * k * (k - 1))), kj = kat.map((c, j) => { const v = 1 - ni.reduce((s, r) => s + r[j] * (k - r[j]), 0) / (N * k * (k - 1) * pq[j]); return { c, oran: pj[j], k: v, z: v / sej, p: 2 * (1 - pnorm(Math.abs(v / sej))) }; });
+    return { k: K, Po, Pe, se0, z, p: 2 * (1 - pnorm(Math.abs(z))), kat: kj, N, r: k };
+  }
+  function kripp(U, duzey = 'nominal') { // U: birim başına geçerli puanlar dizisi (eksikler çıkarılmış)
+    const B = U.filter(u => u.length > 1); if (!B.length) return null; const kat = [...new Set(B.flat())]; if (duzey !== 'nominal') kat.sort((a, b) => a - b); const q = kat.length, ix = new Map(kat.map((c, i) => [c, i])), o = Array.from({ length: q }, () => new Float64Array(q));
+    B.forEach(u => { const f = new Map(); u.forEach(x => f.set(ix.get(x), (f.get(ix.get(x)) || 0) + 1)); f.forEach((a, i) => f.forEach((b, j) => { o[i][j] += (i === j ? a * (a - 1) : a * b) / (u.length - 1); })); });
+    const nc = o.map(r => r.reduce((a, b) => a + b, 0)), n = nc.reduce((a, b) => a + b, 0), kum = []; nc.reduce((s, v, i) => (kum[i] = s + v), 0);
+    const d2 = (i, j) => i === j ? 0 : duzey === 'nominal' ? 1 : duzey === 'ordinal' ? sq(kum[Math.max(i, j)] - (Math.min(i, j) ? kum[Math.min(i, j) - 1] : 0) - (nc[i] + nc[j]) / 2) : duzey === 'ratio' ? (kat[i] + kat[j] ? sq((kat[i] - kat[j]) / (kat[i] + kat[j])) : 0) : sq(kat[i] - kat[j]);
+    let Do = 0, De = 0; for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) if (i !== j) { const d = d2(i, j); Do += o[i][j] * d; De += nc[i] * nc[j] * d; } Do /= n; De /= n * (n - 1);
+    return { a: De > 0 ? 1 - Do / De : NaN, Do, De, n, birim: B.length, q };
+  }
+  function krippBoot(U, duzey, B, seed) { const r = ST.rng(seed), D = U.filter(u => u.length > 1), n = D.length, a = []; for (let b = 0; b < B; b++) { const x = kripp(Array.from({ length: n }, () => D[Math.floor(r() * n)]), duzey); if (x && isFinite(x.a)) a.push(x.a); } a.sort((x, y) => x - y); return a.length < B / 2 ? null : { lo: a[Math.round(.025 * (a.length - 1))], hi: a[Math.round(.975 * (a.length - 1))], B: a.length }; }
+
+  /* ---------- Aiken V ---------- */
+  function aiken(v, lo, hi) { // v: bir maddeye verilen puanlar; güven aralığı: Penfield ve Giacobbi (2004); p: eş olasılıklı puanlamada kesin üst kuyruk (Aiken, 1985)
+    const k = v.length, c = Math.round(hi - lo) + 1, S = v.reduce((s, x) => s + (x - lo), 0), m = k * (c - 1), V = S / m, z2 = Z * Z, kk = Z * Math.sqrt(4 * m * V * (1 - V) + z2), alt = (2 * m * V + z2 - kk) / (2 * (m + z2)), ust = (2 * m * V + z2 + kk) / (2 * (m + z2));
+    let f = [1]; for (let i = 0; i < k; i++) { const g = new Array(f.length + c - 1).fill(0); f.forEach((p, a) => { for (let j = 0; j < c; j++) g[a + j] += p / c; }); f = g; }
+    return { V, lo: Math.max(0, alt), hi: Math.min(1, ust), p: Math.min(1, f.slice(Math.round(S)).reduce((a, b) => a + b, 0)), k, c };
+  }
+
+  /* ---------- p değeri düzeltmeleri ---------- */
+  function pDuzelt(P) {
+    const m = P.length, s = P.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]), holm = new Array(m), bh = new Array(m); let u = 0;
+    s.forEach(([p, i], r) => { u = Math.max(u, (m - r) * p); holm[i] = Math.min(1, u); }); u = 1; for (let r = m - 1; r >= 0; r--) { u = Math.min(u, m / (r + 1) * s[r][0]); bh[s[r][1]] = u; }
+    return { bonf: P.map(p => Math.min(1, m * p)), holm, bh, m };
+  }
+  /* tek yönlü ANOVA çoklu karşılaştırmaları: LSD p'lerine Holm / BH */
+  Object.assign(ST.PH_AD, { holm: 'Holm', bh: 'Benjamini-Hochberg' }); const _ph2 = ST.postHoc;
+  function postHoc(groups, method, alpha, ctrl) { if (method !== 'holm' && method !== 'bh') return _ph2(groups, method, alpha, ctrl);
+    const L = _ph2(groups, 'lsd', alpha), tek = L.filter(x => x.i < x.j), d = pDuzelt(tek.map(x => x.p))[method], m = new Map(tek.map((x, q) => [x.i + '|' + x.j, d[q]])); return L.map(x => Object.assign({}, x, { p: m.get(Math.min(x.i, x.j) + '|' + Math.max(x.i, x.j)) })); }
+  return { satter, satterKatsayi, delong, wilson, tani, fleiss, kripp, krippBoot, aiken, pDuzelt, postHoc };
 })());
 
 /* ===== Acadex Stat — Faz 2 analizleri ===== */
@@ -6321,7 +6532,7 @@ const WIZ = {
   cmpP: { q: 'Ölçüm türü ve sayısı?', o: [['R:tpair|wil', 'Sürekli, 2 ölçüm', ''], ['R:rmanova|fried', 'Sürekli, 3+ ölçüm (gruplar arası faktör olabilir)', ''], ['R:mcn', 'İkili (evet/hayır), 2 ölçüm', ''], ['R:cochq', 'İkili, 3+ ölçüm', ''], ['R:gee', 'Ölçüm sayısı kişiden kişiye değişiyor ya da sonuç sayım/ikili', 'GEE (uzun veri)']] },
   rel: { q: 'Değişkenlerin türü?', o: [['R:corr', 'İkisi de sürekli veya sıralı', 'Pearson / Spearman'], ['R:crosstab', 'İkisi de kategorik', 'ki-kare, Cramér V'], ['R:pcorr', 'Bir üçüncü değişkeni kontrol ederek', 'kısmi korelasyon']] },
   pred: { q: 'Yordanacak (bağımlı) değişkenin türü?', o: [['R:linreg', 'Sürekli', 'doğrusal (çoklu / hiyerarşik) regresyon'], ['R:logit', 'İki kategorili', 'ikili lojistik regresyon'], ['R:mnlogit', '3+ sırasız kategori', 'multinomial lojistik'], ['R:ordreg', 'Sıralı kategoriler', 'sıralı lojistik'], ['R:genlin', 'Sayım (0, 1, 2…) veya çarpık pozitif', 'Poisson / Gamma genelleştirilmiş model'], ['R:mixed', 'Gözlemler gruplar içinde (sınıf, okul)', 'karma (çok düzeyli) model'], ['R:catreg', 'Bağımlı ve yordayıcılar sıralı (Likert) ya da nominal', 'kategorik regresyon (CATREG)']] },
-  scale: { q: 'Ölçekle ilgili hangi soruyu yanıtlıyorsunuz?', o: [['R:reliab', 'Maddeler tutarlı mı? (güvenirlik)', 'Cronbach α, madde-toplam'], ['R:efa', 'Kaç alt boyut var? (yapı geçerliği)', 'açımlayıcı faktör analizi'], ['R:cfa', 'Önceden belirlenen yapı veride doğrulanıyor mu?', 'doğrulayıcı faktör analizi (DFA)'], ['R:madde', 'Maddeler ayırt edici mi?', '%27 alt–üst grup madde analizi'], ['R:kgo', 'Uzmanlar maddeleri gerekli buluyor mu?', 'Lawshe kapsam geçerliği']] },
+  scale: { q: 'Ölçekle ilgili hangi soruyu yanıtlıyorsunuz?', o: [['R:reliab', 'Maddeler tutarlı mı? (güvenirlik)', 'Cronbach α, madde-toplam'], ['R:efa', 'Kaç alt boyut var? (yapı geçerliği)', 'açımlayıcı faktör analizi'], ['R:cfa', 'Önceden belirlenen yapı veride doğrulanıyor mu?', 'doğrulayıcı faktör analizi (DFA)'], ['R:madde', 'Maddeler ayırt edici mi?', '%27 alt–üst grup madde analizi'], ['R:kgo', 'Uzmanlar maddeleri gerekli buluyor mu?', 'Lawshe, KGİ, Aiken V'], ['R:uyumk', 'İkiden çok kodlayıcı ya da gözlemci uyuşuyor mu?', 'Fleiss kappa, Krippendorff alfa']] },
   med: { q: 'Hangi model?', o: [['R:proc4', 'X, Y\'yi M üzerinden etkiliyor mu? (aracılık)', 'PROCESS Model 4'], ['R:proc1', 'X\'in Y\'ye etkisi W\'ye göre değişiyor mu? (düzenleyicilik)', 'PROCESS Model 1']] },
   desc: { q: 'Değişkenin türü?', o: [['R:freq', 'Kategorik (cinsiyet, fakülte)', 'frekans tablosu'], ['R:desc', 'Sürekli — kısa özet', 'ortalama, standart sapma'], ['R:explore', 'Sürekli — normallik ve uç değerler', 'Shapiro-Wilk, kutu grafiği']] },
   cls: { q: 'Grupları biliyor musunuz?', o: [['R:discrim', 'Evet — bilinen grupları ayırt eden değişkenler', 'diskriminant analizi'], ['R:kmeans', 'Hayır — küme sayısını biliyorum', 'k-ortalamalar'], ['R:hclust', 'Hayır — küme sayısını keşfetmek istiyorum', 'hiyerarşik kümeleme'], ['R:twostep', 'Hayır — sürekli ve kategorik değişkenler birlikte, küme sayısı otomatik', 'iki aşamalı kümeleme'], ['R:tree|mlp', 'Bir sonucu kurallarla / makine öğrenmesiyle tahmin etmek', 'karar ağacı, yapay sinir ağı'], ['R:roc', 'Bir ölçümün iki grubu ayırt etme gücü', 'ROC eğrisi, kesme noktası']] }
@@ -6463,20 +6674,32 @@ AN.genlin = {
       { t: 'apa', text: DL`${famT} dağılımlı ve ${link} bağlantılı genelleştirilmiş doğrusal model ${ST.pchisqUpper(lr, df) < .05 ? 'anlamlıdır' : 'anlamlı değildir'}, LR χ²(${df}) = ${apaN(lr)}, ${apaP(ST.pchisqUpper(lr, df))}. ` + (m.coefs.slice(1).filter(c => c.p < .05).map(c => `${CH.esc(c.name)} (<i>B</i> = ${apaN(c.b)}${logL ? DL`, Exp(<i>B</i>) = ${apaN(c.eb)}` : ''}, ${apaP(c.p)})`).join('; ') || 'Anlamlı yordayıcı bulunmamıştır') + '.' }];
   }
 };
+/* 28.12.2026 sabit etki testleri: Satterthwaite t / F (varsayılan) ya da Wald z. Dönen: { coefs, blok, ist(c) } */
+const KARMA_TEST = { key: 'test', label: 'Sabit etki testleri', type: 'select', def: 'satt', choices: [['satt', 'Satterthwaite serbestlik derecesi (t ve F)'], ['wald', 'Wald z (eski sürümlerdeki yöntem)']] };
+function sabitEtkiler(m, sp, groups) {
+  const S = sp.o.test === 'wald' ? null : m.sat(), st = !!S, coefs = st ? ST.satterKatsayi(m.coefs, S) : m.coefs, sdY = v => isFinite(v) && v < 1e6 ? fmtN(v) : '∞';
+  const foot = [st ? 'Serbestlik dereceleri Satterthwaite yöntemiyle hesaplanmıştır (R lmerTest ve SPSS ile aynı yaklaşım). Acadex Stat 2.0 ve önceki sürümler Wald z kullanıyordu; eski çıktılardaki p değerleri bu nedenle farklı olabilir.' : 'Testler Wald z istatistiğine dayalıdır; grup sayısı azsa p değerleri olduğundan küçük çıkar.'];
+  if (st && S.tekil) foot.push('Bir varyans parametresi sıfır sınırında kestirildi; serbestlik derecesi hesabına katılmadı.');
+  const blok = [{ t: 'table', title: 'Sabit Etkilerin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', ...(st ? ['sd', 't'] : ['z']), 'p', '%95 GA alt', '%95 GA üst']], rows: coefs.map(c => [cell(c.name, 'rh'), fmtN(c.b), fmtN(c.se), ...(st ? [sdY(c.df), fmtN(c.t)] : [fmtN(c.z)]), sigC(c.p), fmtN(c.lo), fmtN(c.hi)]), rh: 1, foot }];
+  if (st && groups.some(g => g.n > 1)) { let off = 1; const R = groups.map(g => { const ix = Array.from({ length: g.n }, (_, i) => off + i); off += g.n; return { g, F: S.F(ix) }; }).filter(x => x.F);
+    if (R.length) blok.unshift({ t: 'table', title: 'Sabit Etkilerin Testleri (Tip III)', head: [['Etki', 'sd1', 'sd2', 'F', 'p']], rows: R.map(x => [cell(x.g.name, 'rh'), x.F.df1, sdY(x.F.df2), fmtN(x.F.F), sigC(x.F.p)]), rh: 1 }); }
+  if (sp.o.test !== 'wald' && !st) blok.push({ t: 'note', text: 'Satterthwaite serbestlik derecesi bu modelde hesaplanamadı; Wald z sonuçları verildi.' });
+  return { coefs, blok, ist: c => st ? `<i>t</i>(${isFinite(c.df) && c.df < 1e6 ? apaN(c.df, 1) : '∞'}) = ${apaN(c.t)}` : `<i>z</i> = ${apaN(c.z)}` };
+}
 AN.mixed = {
   title: 'Karma Doğrusal Model (rastgele kesişim)', group: G6.glz, icon: 'u₀', keys: 'karma model mixed çok düzeyli multilevel hiyerarşik doğrusal rastgele etki icc sınıf okul',
-  help: '<p><b>Ne zaman?</b> Gözlemler gruplar içinde iç içe geçmişse (öğrenciler sınıflarda, ölçümler kişilerde). Grup farklılıkları rastgele kesişim olarak modellenir; ICC, varyansın ne kadarının gruplar arasında olduğunu gösterir.</p><p>Tahmin yöntemi REML (SPSS varsayılanı). Bu sürüm rastgele kesişimli modelleri destekler.</p>',
-  fields: [{ key: 'dep', label: 'Bağımlı değişken', multi: false, min: 1, numeric: true }, { key: 'grp', label: 'Gruplama (denekler / kümeler)', multi: false, min: 1 }, { key: 'fac', label: 'Sabit faktörler', multi: true, min: 0, opt: true }, { key: 'cov', label: 'Sabit kovaryatlar', multi: true, min: 0, opt: true, numeric: true }], opts: [],
+  help: '<p><b>Ne zaman?</b> Gözlemler gruplar içinde iç içe geçmişse (öğrenciler sınıflarda, ölçümler kişilerde). Grup farklılıkları rastgele kesişim olarak modellenir; ICC, varyansın ne kadarının gruplar arasında olduğunu gösterir.</p><p>Tahmin yöntemi REML (SPSS varsayılanı). Sabit etkiler Satterthwaite serbestlik dereceli t ve F testiyle sınanır; isterseniz Wald z seçilebilir.</p>',
+  fields: [{ key: 'dep', label: 'Bağımlı değişken', multi: false, min: 1, numeric: true }, { key: 'grp', label: 'Gruplama (denekler / kümeler)', multi: false, min: 1 }, { key: 'fac', label: 'Sabit faktörler', multi: true, min: 0, opt: true }, { key: 'cov', label: 'Sabit kovaryatlar', multi: true, min: 0, opt: true, numeric: true }], opts: [KARMA_TEST],
   run(sp) {
     const Y = DS.get(sp.f.dep[0]), Gv = DS.get(sp.f.grp[0]), fac = (sp.f.fac || []).map(DS.get).filter(Boolean), cov = (sp.f.cov || []).map(DS.get).filter(Boolean); if (!Y || !Gv) return [];
     const rows = allRows().filter(r => validNum(Y, r) && okRow(Gv, r) && cov.every(it => validNum(it, r)) && fac.every(it => okRow(it, r))); const D = designMatrix(fac, cov, rows), g = rows.map(r => String(Gv.col[r]));
     if (new Set(g).size < 3) return [{ t: 'note', text: 'En az 3 grup gerekir.' }];
-    const m = ST.mixedRI(nums(Y, rows), D.X, D.names, g), z = m.coefs;
+    const m = ST.mixedRI(nums(Y, rows), D.X, D.names, g), E = sabitEtkiler(m, sp, D.S.groups), z = E.coefs;
     return [{ t: 'table', title: 'Model Boyutu', head: [['', 'Düzey sayısı', 'Parametre sayısı']], rows: [[cell('Sabit etkiler', 'rh'), '', m.p], [cell(DL`Rastgele kesişim (${Gv.v.name})`, 'rh'), m.G, 1], [cell('Artık', 'rh'), '', 1], [cell('Toplam N', 'rh'), m.n, m.p + 2]], rh: 1 },
       { t: 'table', title: 'Bilgi Ölçütleri', head: [['', 'Değer']], rows: [[cell('−2 Kısıtlı log olabilirlik', 'rh'), fmtN(m.m2)], [cell('Akaike (AIC)', 'rh'), fmtN(m.aic)], [cell('Schwarz (BIC)', 'rh'), fmtN(m.bic)]], rh: 1 },
-      { t: 'table', title: 'Sabit Etkilerin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', 'z', 'p', '%95 GA alt', '%95 GA üst']], rows: z.map(c => [cell(c.name, 'rh'), fmtN(c.b), fmtN(c.se), fmtN(c.z), sigC(c.p), fmtN(c.lo), fmtN(c.hi)]), rh: 1, foot: ['Testler Wald z istatistiğine dayalıdır. SPSS Satterthwaite serbestlik derecesiyle t testi kullanır; grup sayısı azsa p değerleri hafif farklı olabilir.'] },
+      ...E.blok,
       { t: 'table', title: 'Kovaryans Parametrelerinin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', 'Wald Z', 'p']], rows: [[cell('Artık', 'rh'), fmtN(m.s2e), fmtN(m.seE), fmtN(m.s2e / m.seE), fmtP(2 * (1 - ST.pnorm(m.s2e / m.seE)))], [cell(DL`Kesişim varyansı [${Gv.v.name}]`, 'rh'), fmtN(m.s2u), fmtN(m.seU), fmtN(m.s2u / m.seU), fmtP(2 * (1 - ST.pnorm(m.s2u / m.seU)))], [cell('ICC', 'rh'), cell(fmtN(m.icc), 'sig'), '', '', '']], rh: 1, foot: ['ICC = kesişim varyansı / (kesişim varyansı + artık varyans).'] },
-      { t: 'apa', text: DL`${titleL(Y.v)} için ${titleL(Gv.v)} düzeyinde rastgele kesişimli karma doğrusal model REML ile tahmin edilmiştir (<i>N</i> = ${m.n}, ${m.G} grup). Sınıf içi korelasyon ICC = ${apaR(m.icc)}; toplam varyansın yüzde ${(100 * m.icc).toFixed(1)} kadarı gruplar arasındadır. ` + (z.slice(1).filter(c => c.p < .05).map(c => DL`${CH.esc(c.name)} (<i>b</i> = ${apaN(c.b)}, <i>SH</i> = ${apaN(c.se)}, ${apaP(c.p)})`).join('; ') || 'Sabit etkilerden hiçbiri anlamlı değildir') + '.' }];
+      { t: 'apa', text: DL`${titleL(Y.v)} için ${titleL(Gv.v)} düzeyinde rastgele kesişimli karma doğrusal model REML ile tahmin edilmiştir (<i>N</i> = ${m.n}, ${m.G} grup). Sınıf içi korelasyon ICC = ${apaR(m.icc)}; toplam varyansın yüzde ${(100 * m.icc).toFixed(1)} kadarı gruplar arasındadır. ` + (z.slice(1).filter(c => c.p < .05).map(c => DL`${CH.esc(c.name)} (<i>b</i> = ${apaN(c.b)}, <i>SH</i> = ${apaN(c.se)}, ${E.ist(c)}, ${apaP(c.p)})`).join('; ') || 'Sabit etkilerden hiçbiri anlamlı değildir') + '.' }];
   }
 };
 
@@ -7183,14 +7406,14 @@ AN.gee = {
     const covN = [...new Set([rs, ...(sp.f.cov || [])])], fac = (sp.f.fac || []).map(DS.get).filter(Boolean), cov = covN.map(DS.get).filter(Boolean);
     const rows = allRows().filter(r => validNum(Y, r) && okRow(Gv, r) && cov.every(it => validNum(it, r)) && fac.every(it => okRow(it, r))), D = designMatrix(fac, cov, rows), g = rows.map(r => String(Gv.col[r]));
     if (new Set(g).size < 5) return [{ t: 'note', text: 'Rastgele eğim için en az 5 grup gerekir (güvenilir kestirim için 20 ve üzeri önerilir).' }];
-    const m = ST.mixedRS(nums(Y, rows), D.X, D.names, g, nums(Z, rows), sp.o.rcov || 'un'), un = m.yapi === 'un', zz = 1.959963984540054;
+    const m = ST.mixedRS(nums(Y, rows), D.X, D.names, g, nums(Z, rows), sp.o.rcov || 'un'), un = m.yapi === 'un', E = sabitEtkiler(m, sp, D.S.groups);
     const cp = [[`Artık`, m.par[0], m.seP[0]], [DL`Kesişim varyansı [${Gv.v.name}]`, m.D[0][0], m.seP[1]], ...(un ? [[`Kesişim–eğim kovaryansı`, m.D[0][1], m.seP[2]]] : []), [DL`Eğim varyansı (${rs}) [${Gv.v.name}]`, m.D[1][1], m.seP[un ? 3 : 2]]];
-    const rr = un && m.D[0][0] > 0 && m.D[1][1] > 0 ? m.D[0][1] / Math.sqrt(m.D[0][0] * m.D[1][1]) : null, sig = m.coefs.slice(1).filter(c => c.p < .05);
+    const rr = un && m.D[0][0] > 0 && m.D[1][1] > 0 ? m.D[0][1] / Math.sqrt(m.D[0][0] * m.D[1][1]) : null, sig = E.coefs.slice(1).filter(c => c.p < .05);
     return [{ t: 'table', title: 'Model Boyutu', head: [['', 'Düzey sayısı', 'Parametre sayısı']], rows: [[cell('Sabit etkiler', 'rh'), '', m.p], [cell(DL`Rastgele etkiler (kesişim + ${rs})`, 'rh'), m.G, un ? 3 : 2], [cell('Artık', 'rh'), '', 1], [cell('Toplam N', 'rh'), m.N, m.p + m.k]], rh: 1 },
       { t: 'table', title: 'Bilgi Ölçütleri', head: [['', 'Değer']], rows: [[cell('−2 Kısıtlı log olabilirlik', 'rh'), fmtN(m.m2)], [cell('Akaike (AIC)', 'rh'), fmtN(m.aic)], [cell('Schwarz (BIC)', 'rh'), fmtN(m.bic)]], rh: 1, foot: ['REML; bilgi ölçütleri kovaryans parametreleri sayısıyla hesaplanır (SPSS ile aynı).'] },
-      { t: 'table', title: 'Sabit Etkilerin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', 'z', 'p', '%95 GA alt', '%95 GA üst']], rows: m.coefs.map(c => [cell(c.name, 'rh'), fmtN(c.b), fmtN(c.se), fmtN(c.z), sigC(c.p), fmtN(c.lo), fmtN(c.hi)]), rh: 1, foot: ['Wald z testleri. SPSS Satterthwaite serbestlik derecesiyle t verir; büyük örneklemde sonuçlar çok yakındır.'] },
+      ...E.blok,
       { t: 'table', title: 'Kovaryans Parametrelerinin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', 'Wald Z', 'p']], rows: cp.map(([ad, v, se]) => [cell(ad, 'rh'), fmtN(v), fmtN(se), fmtN(v / se), fmtP(ad.includes('kovaryansı') ? 2 * (1 - ST.pnorm(Math.abs(v / se))) : 1 - ST.pnorm(v / se))]), rh: 1, foot: [rr !== null ? DL`Kesişim ile eğim arasındaki korelasyon r = ${fmtN(rr)}.` : '', 'Varyans bileşenleri için tek yönlü Wald testi sınırda (0) kabaca yorumlanmalıdır; model karşılaştırmasında olabilirlik oranı tercih edilir.'] },
-      { t: 'apa', text: DL`${titleL(Y.v)} için ${titleL(Gv.v)} düzeyinde rastgele kesişim ve ${esc(rs)} için rastgele eğim içeren karma doğrusal model REML ile tahmin edilmiştir (<i>N</i> = ${m.N}, ${m.G} grup). ${esc(rs)} etkisinin gruplar arası varyansı ${apaN(m.D[1][1], 3)} bulunmuştur${rr !== null ? DL`; kesişim ile eğim arasındaki korelasyon ${apaR(rr)}` : ''}. ` + (sig.length ? sig.map(c => DL`${esc(c.name)} için <i>b</i> = ${apaN(c.b)}, <i>z</i> = ${apaN(c.z)}, ${apaP(c.p)}.`).join(' ') : 'Sabit etkilerin hiçbiri anlamlı değildir.') }];
+      { t: 'apa', text: DL`${titleL(Y.v)} için ${titleL(Gv.v)} düzeyinde rastgele kesişim ve ${esc(rs)} için rastgele eğim içeren karma doğrusal model REML ile tahmin edilmiştir (<i>N</i> = ${m.N}, ${m.G} grup). ${esc(rs)} etkisinin gruplar arası varyansı ${apaN(m.D[1][1], 3)} bulunmuştur${rr !== null ? DL`; kesişim ile eğim arasındaki korelasyon ${apaR(rr)}` : ''}. ` + (sig.length ? sig.map(c => DL`${esc(c.name)} için <i>b</i> = ${apaN(c.b)}, ${E.ist(c)}, ${apaP(c.p)}.`).join(' ') : 'Sabit etkilerin hiçbiri anlamlı değildir.') }];
   }; })();
 
 /* ---------- ARIMA: kesin en çok olabilirlik ---------- */
@@ -7558,6 +7781,114 @@ AN.gb = { title: 'Grafik Oluşturucu', group: G11.gr, icon: '▥', keys: 'grafik
       out.push({ t: 'chart', title: bas(`${yT} — ${DS.title(X.v)}${R ? ` × ${DS.title(R.v)}` : ''}`), svg: gbCiz(tur, kx.map(c => c.label), seriler, DS.title(X.v), yT, R ? DS.title(R.v) : '', hata) });
       if (!pn.ad || paneller.length === 1) out.push({ t: 'table', title: 'Grafik verisi', head: [[DS.title(X.v), ...seriler.map(s => s.ad)]], rows: kx.map((c, i) => [cell(c.label, 'rh'), ...seriler.map(s => isFinite(s.d[i]) ? fmtN(s.d[i]) : '')]), rh: 1, foot: hata ? [DL`Hata çubukları: ${{ ci: '%95 güven aralığı', se: '±1 standart hata', sd: '±1 standart sapma' }[sp.o.hata]}.`] : [] }); });
     return out; }
+};
+
+/* ===== Acadex Stat — Faz 12 analizleri: hoca incelemesi, 1. tur (28.12.2026) =====
+   ROC: eğri karşılaştırma (DeLong) ve kesim noktasında tanı ölçütleri · AN.tani: tanı testi doğruluk ölçütleri
+   AN.uyumk: Fleiss kappa + Krippendorff alfa · Kapsam geçerliği: Aiken V · AN.pduz: Bonferroni / Holm / Benjamini-Hochberg
+   ANOVA çoklu karşılaştırmalarında Holm ve Benjamini-Hochberg. Çekirdek: stats12.js; doğrulama: tests/analiz-hoca.js */
+const sayiY = x => isFinite(x) ? fmtN(x) : 'hesaplanamadı';
+const gaY = u => [sayiY(u.v), isFinite(u.lo) ? fmtN(u.lo) : '—', isFinite(u.hi) ? fmtN(u.hi) : '—'];
+/* yaygınlık alanı: "5", "%5" ve "0,05" aynı şeydir */
+const yayginlik = s => { const x = parseNum(String(s || '').replace('%', '').trim(), NaN); return !(x > 0) ? NaN : /%/.test(s) || x >= 1 ? x / 100 : x; };
+function taniTablo(T, baslik) {
+  const r = [['Duyarlılık (sensitivite)', T.duy], ['Özgüllük (spesifite)', T.ozg], ['Pozitif öngörü değeri (PPD)', T.ppd], ['Negatif öngörü değeri (NPD)', T.npd], ['Doğruluk', T.dogru], ['Pozitif olabilirlik oranı (LR+)', T.lrA], ['Negatif olabilirlik oranı (LR−)', T.lrE], ['Tanısal odds oranı', T.or]].map(([a, u]) => [cell(a, 'rh'), ...gaY(u)]);
+  r.push([cell('Youden J', 'rh'), sayiY(T.J), '', '']);
+  if (T.pi) r.push([cell(DL`PPD, yaygınlık %${+(100 * T.pi).toFixed(2)} iken`, 'rh'), sayiY(T.ppdPi), '', ''], [cell(DL`NPD, yaygınlık %${+(100 * T.pi).toFixed(2)} iken`, 'rh'), sayiY(T.npdPi), '', '']);
+  return { t: 'table', title: baslik, head: [['Ölçüt', 'Değer', '%95 GA alt', '%95 GA üst']], rows: r, rh: 1, foot: ['Oranlarda Wilson (1927), olabilirlik oranları ile odds oranında logaritmik güven aralığı.', DL`Öngörü değerleri hastalığın örneklemdeki sıklığına (%${(100 * T.sik).toFixed(1)}) bağlıdır; toplumdaki yaygınlık farklıysa yaygınlık alanını doldurun.`] };
+}
+
+/* ---------- ROC ekleri ---------- */
+(() => { const d = AN.roc; d.keys += ' delong iki roc karşılaştırma auc farkı ppv npv olabilirlik oranı prediktif öngörü değeri likelihood ratio';
+  d.opts.push({ g: 'Karşılaştırma ve tanı ölçütleri' }, { key: 'delong', label: 'Eğrileri karşılaştır (DeLong; en az 2 test değişkeni)', def: true }, { key: 'olcut', label: 'Kesim noktasında tanı ölçütleri (PPD, NPD, LR)', def: true }, { key: 'kesim', label: 'Kesim noktası (boş = Youden)', type: 'text', def: '' }, { key: 'yay', label: 'Toplumdaki yaygınlık % (isteğe bağlı)', type: 'text', def: '' });
+  d.help += '<p><b>İki eğriyi karşılaştırma:</b> Aynı kişilerde ölçülen iki ya da daha çok testi seçerseniz eğri altındaki alanlar DeLong testiyle karşılaştırılır.</p>';
+  const r0 = d.run; d.run = function (sp) { const out = r0.call(this, sp), o = sp.o; if (!out.some(b => b.t === 'table')) return out;
+    const St = DS.get(sp.f.state[0]), tests = sp.f.test.map(DS.get).filter(Boolean), pv = St.v.type === 'numeric' ? parseNum(o.posv, 1) : String(o.posv).trim(), sgn = o.dir === 'small' ? -1 : 1;
+    const rows = allRows().filter(r => !DS.isMiss(St.v, St.col[r]) && tests.every(t => validNum(t, r))), P = rows.filter(r => St.col[r] === pv), N = rows.filter(r => St.col[r] !== pv), ek = [], apa = [];
+    if (o.delong && tests.length > 1 && P.length > 1 && N.length > 1) { const D = ST.delong(tests.map(t => P.map(r => sgn * t.col[r])), tests.map(t => N.map(r => sgn * t.col[r]))), cok = D.cift.length > 1, holm = cok ? ST.pDuzelt(D.cift.map(c => isFinite(c.p) ? c.p : 1)).holm : null, ad = t => DS.title(tests[t].v);
+      ek.push({ t: 'table', title: 'ROC Eğrilerinin Karşılaştırılması (DeLong)', head: [['Karşılaştırma', 'Alan farkı', 'Std. hata', 'z', 'p', ...(cok ? ['Holm p'] : []), '%95 GA alt', '%95 GA üst']], rows: D.cift.map((c, i) => [cell(`${ad(c.a)} – ${ad(c.c)}`, 'rh'), fmtN(c.d), fmtN(c.se), sayiY(c.z), isFinite(c.p) ? sigC(c.p) : '—', ...(cok ? [isFinite(c.p) ? sigC(holm[i]) : '—'] : []), fmtN(c.lo), fmtN(c.hi)]), rh: 1, foot: ['Eğriler aynı kişilerden elde edildiği için aralarındaki bağımlılık hesaba katılır (DeLong vd., 1988).'] });
+      D.cift.forEach((c, i) => { if (!isFinite(c.p)) return; const p = cok ? holm[i] : c.p; apa.push(DL`${titleL(tests[c.a].v)} (AUC = ${apaR(D.auc[c.a], 3)}) ile ${titleL(tests[c.c].v)} (AUC = ${apaR(D.auc[c.c], 3)}) eğrileri arasındaki fark ${p < .05 ? 'anlamlıdır' : 'anlamlı değildir'}, <i>z</i> = ${apaN(c.z)}, ${apaP(p)}${cok ? ' (Holm düzeltmeli)' : ''}.`); }); }
+    if (o.olcut) { const el = String(o.kesim || '').trim() ? parseNum(o.kesim, NaN) : NaN, pi = yayginlik(o.yay);
+      tests.forEach(t => { const kes = isFinite(el) ? sgn * el : ST.roc(P.map(r => sgn * t.col[r]), N.map(r => sgn * t.col[r])).best.c, poz = r => sgn * t.col[r] >= kes, DP = P.filter(poz).length, YP = N.filter(poz).length;
+        ek.push(taniTablo(ST.tani(DP, P.length - DP, YP, N.length - YP, pi), DL`Tanı Ölçütleri — ${DS.title(t.v)} (kesim ${sgn > 0 ? '≥' : '≤'} ${fmtN(sgn * kes)})`)); }); }
+    const i = out.findIndex(b => b.t === 'apa'); if (apa.length) out[i] = Object.assign({}, out[i], { text: out[i].text + '<br><br>' + apa.join(' ') }); out.splice(i, 0, ...ek); return out; };
+})();
+
+/* ---------- tanı testi ölçütleri ---------- */
+AN.tani = {
+  title: 'Tanı Testi Doğruluk Ölçütleri', group: G7.cl, icon: 'LR', noData: true, keys: 'tanı testi duyarlılık özgüllük ppv npv ppd npd pozitif negatif öngörü değeri prediktif olabilirlik oranı likelihood ratio lr odds oranı doğruluk accuracy wilson youden 2x2 altın standart',
+  help: '<p><b>Ne zaman?</b> Sonucu pozitif / negatif olan bir testi altın standartla karşılaştırırken. Duyarlılık, özgüllük, öngörü değerleri, olabilirlik oranları ve tanısal odds oranı güven aralıklarıyla verilir.</p><p><b>İki yol:</b> Test sonucu ve gerçek durum sütunlarını seçin ya da makaledeki dört hücre sayısını doğrudan yazın.</p>',
+  fields: [{ key: 'test', label: 'Test sonucu (iki kategorili)', multi: false, min: 0, opt: true }, { key: 'state', label: 'Gerçek durum (altın standart)', multi: false, min: 0, opt: true }],
+  opts: [{ key: 'tp', label: 'Testte pozitif kod', type: 'text', def: '1' }, { key: 'sp', label: 'Gerçek durumda pozitif kod', type: 'text', def: '1' }, { key: 'yay', label: 'Toplumdaki yaygınlık % (isteğe bağlı)', type: 'text', def: '' }, { g: 'Ya da hücre sayıları (sütun seçilmediğinde)' }, { key: 'dp', label: 'Doğru pozitif', type: 'text', def: '' }, { key: 'yn', label: 'Yanlış negatif', type: 'text', def: '' }, { key: 'yp', label: 'Yanlış pozitif', type: 'text', def: '' }, { key: 'dn', label: 'Doğru negatif', type: 'text', def: '' }],
+  run(sp) {
+    const o = sp.o, A = DS.get((sp.f.test || [])[0]), B = DS.get((sp.f.state || [])[0]); let H;
+    if (A && B) { const kod = (it, s) => it.v.type === 'numeric' ? parseNum(s, 1) : String(s).trim(), a = kod(A, o.tp), b = kod(B, o.sp), rows = allRows().filter(r => !DS.isMiss(A.v, A.col[r]) && !DS.isMiss(B.v, B.col[r])), say = (x, y) => rows.filter(r => (A.col[r] === a) === x && (B.col[r] === b) === y).length; H = [say(true, true), say(false, true), say(true, false), say(false, false)]; }
+    else if (A || B) return [{ t: 'note', text: 'Hem test sonucu hem gerçek durum sütununu seçin.' }];
+    else { H = ['dp', 'yn', 'yp', 'dn'].map(k => String(o[k] ?? '').trim() === '' ? NaN : parseNum(o[k], NaN)); if (H.every(x => !isFinite(x))) return [{ t: 'hint', text: 'Test sonucu ile gerçek durum sütunlarını seçin ya da dört hücre sayısını yazın.' }]; if (H.some(x => !(x >= 0) || Math.round(x) !== x)) return [{ t: 'note', text: 'Dört hücre de sıfır ya da pozitif tam sayı olmalı.' }]; }
+    const [DP, YN, YP, DN] = H; if (!(DP + YN) || !(YP + DN)) return [{ t: 'note', text: 'Gerçek durumda hem pozitif hem negatif kişi bulunmalı; pozitif kodu kontrol edin.' }];
+    const T = ST.tani(DP, YN, YP, DN, yayginlik(o.yay)), ga = u => DL`%95 GA [${apaR(u.lo, 3)}, ${apaR(u.hi, 3)}]`;
+    return [{ t: 'table', title: 'Test Sonucu × Gerçek Durum', head: [['', 'Durum pozitif', 'Durum negatif', 'Toplam']], rows: [[cell('Test pozitif', 'rh'), DP, YP, DP + YP], [cell('Test negatif', 'rh'), YN, DN, YN + DN], [cell('Toplam', 'rh'), T.H, T.S, T.n]], rh: 1, sep: [2] }, taniTablo(T, 'Tanı Ölçütleri'),
+      { t: 'apa', text: DL`Testin duyarlılığı ${apaR(T.duy.v, 3)} (${ga(T.duy)}), özgüllüğü ${apaR(T.ozg.v, 3)} (${ga(T.ozg)}) bulunmuştur (<i>N</i> = ${T.n}).` + (isFinite(T.ppd.v) && isFinite(T.npd.v) ? DL` Pozitif öngörü değeri ${apaR(T.ppd.v, 3)}, negatif öngörü değeri ${apaR(T.npd.v, 3)} olarak hesaplanmıştır.` : '') + (isFinite(T.lrA.v) && isFinite(T.lrE.v) ? DL` Olabilirlik oranları LR+ = ${apaN(T.lrA.v)} ve LR− = ${apaN(T.lrE.v)} düzeyindedir.` : '') }];
+  }
+};
+
+/* ---------- çok puanlayıcılı uyum ---------- */
+AN.uyumk = {
+  title: 'Çok Puanlayıcılı Uyum (Fleiss κ, Krippendorff α)', group: 'Ölçek ve Boyut İndirgeme', icon: 'κ', keys: 'fleiss kappa krippendorff alfa alpha puanlayıcılar arası uyum kodlayıcı güvenirliği gözlemci inter rater reliability ikiden çok üç kodlayıcı hakem',
+  help: '<p><b>Ne zaman?</b> İkiden çok kişi (kodlayıcı, gözlemci, hakem) aynı birimleri puanladığında. İki kodlayıcıda da çalışır.</p><p><b>Veri düzeni:</b> Her satır bir birim (makale, görüntü, yanıt), her sütun bir puanlayıcı.</p><p><b>Hangisi?</b> Fleiss kappa kategorik kararlar içindir ve eksiksiz satır ister. Krippendorff alfa eksik puanı kabul eder; sıralı ve aralıklı ölçeklerde ölçüm düzeyini seçin. Alfa için yaygın ölçüt: .80 ve üzeri güvenilir, .667–.80 arası temkinli yorum (Krippendorff, 2004).</p>',
+  fields: [{ key: 'puan', label: 'Puanlayıcı sütunları', multi: true, min: 2 }],
+  opts: [{ key: 'duzey', label: 'Ölçüm düzeyi (Krippendorff)', type: 'select', def: 'nominal', choices: [['nominal', 'Sınıflama'], ['ordinal', 'Sıralama'], ['interval', 'Aralık'], ['ratio', 'Oran']] }, { key: 'kat', label: 'Kategori bazında kappa', def: true }, { key: 'B', label: 'Alfa güven aralığı için bootstrap sayısı', type: 'text', def: '1000' }, { key: 'seed', label: 'Rastgele tohum', type: 'text', def: '1' }],
+  run(sp) {
+    const o = sp.o, U = (sp.f.puan || []).map(DS.get).filter(Boolean); if (U.length < 2) return [];
+    if (new Set(U.map(x => x.v.type)).size > 1) return [{ t: 'note', text: 'Puanlayıcı sütunlarının hepsi aynı türde (sayısal ya da metin) olmalı.' }];
+    if (o.duzey !== 'nominal' && U.some(x => x.v.type !== 'numeric')) return [{ t: 'note', text: 'Sıralama, aralık ve oran düzeyi için sütunlar sayısal olmalı.' }];
+    const deg = r => U.map(it => DS.isMiss(it.v, it.col[r]) ? null : typeof it.col[r] === 'string' ? it.col[r].trim() : it.col[r]), D = allRows().map(deg), cok = D.map(r => r.filter(x => x !== null && x !== '')), tam = cok.filter(r => r.length === U.length), kul = cok.filter(r => r.length > 1);
+    if (kul.length < 2) return [{ t: 'note', text: 'En az iki birimde iki ya da daha çok puan bulunmalı.' }]; if (new Set(kul.flat()).size < 2) return [{ t: 'note', text: 'Bütün puanlar aynı kategoride; uyum katsayısı tanımsızdır.' }];
+    const F = tam.length > 1 && new Set(tam.flat()).size > 1 ? ST.fleiss(tam) : null, a = ST.kripp(kul, o.duzey), B = Math.min(10000, Math.max(0, parseInt(o.B) || 0)), seed = parseInt(o.seed) || 1, ga = B >= 100 ? ST.krippBoot(kul, o.duzey, B, seed) : null, ad = { nominal: 'sınıflama', ordinal: 'sıralama', interval: 'aralık', ratio: 'oran' }[o.duzey];
+    const yor = k => k < 0 ? 'şans düzeyinin altında' : k < .2 ? 'zayıf' : k < .4 ? 'düşük-orta' : k < .6 ? 'orta' : k < .8 ? 'iyi' : 'çok iyi', L = c => DS.lab(U[0].v, c);
+    const out = [{ t: 'table', title: 'Vaka İşleme Özeti', head: [['', 'Değer']], rows: [[cell('Puanlayıcı sayısı', 'rh'), U.length], [cell('Birim sayısı (en az iki puanı olan)', 'rh'), kul.length], [cell('Eksiksiz puanlanan birim (Fleiss kappa)', 'rh'), tam.length], [cell('Hesaba katılmayan satır', 'rh'), D.length - kul.length]], rh: 1 }];
+    if (F) { out.push({ t: 'table', title: 'Fleiss Kappa', head: [['', 'κ', 'Std. hata', 'z', 'p', 'Gözlenen uyum', 'Beklenen uyum']], rows: [[cell('Bütün kategoriler', 'rh'), fmtN(F.k), fmtN(F.se0), fmtN(F.z), sigC(F.p), fmtN(F.Po), fmtN(F.Pe)]], rh: 1, foot: ['Standart hata, uyumun yalnız şansa bağlı olduğu varsayımı altında hesaplanır (Fleiss vd., 1979).'] });
+      if (o.kat) out.push({ t: 'table', title: 'Kategori Bazında Kappa', head: [['Kategori', 'Seçilme oranı', 'κ', 'z', 'p']], rows: F.kat.slice().sort((x, y) => typeof x.c === 'number' ? x.c - y.c : String(x.c).localeCompare(String(y.c), 'tr')).map(x => [cell(L(x.c), 'rh'), fmtN(x.oran), fmtN(x.k), fmtN(x.z), sigC(x.p)]), rh: 1 }); }
+    else out.push({ t: 'note', text: 'Fleiss kappa için bütün puanlayıcıların puanladığı ve en az iki farklı kategori içeren birimler gerekir; bu veride yalnız Krippendorff alfa verildi.' });
+    out.push({ t: 'table', title: 'Krippendorff Alfa', head: [['Ölçüm düzeyi', 'α', ...(ga ? ['%95 GA alt', '%95 GA üst'] : []), 'Gözlenen uyumsuzluk', 'Beklenen uyumsuzluk']], rows: [[cell({ nominal: 'Sınıflama (nominal)', ordinal: 'Sıralama (ordinal)', interval: 'Aralık (interval)', ratio: 'Oran (ratio)' }[o.duzey], 'rh'), fmtN(a.a), ...(ga ? [fmtN(ga.lo), fmtN(ga.hi)] : []), fmtN(a.Do), fmtN(a.De)]], rh: 1, foot: [ga ? DL`Güven aralığı: birimler üzerinden yüzdelik bootstrap (B = ${ga.B}, tohum = ${seed}).` : '', 'Ölçüt: α ≥ .80 güvenilir, .667–.80 temkinli yorum (Krippendorff, 2004).'].filter(Boolean) });
+    out.push({ t: 'apa', text: (F ? DL`${U.length} puanlayıcının ${F.N} birim üzerindeki uyumu Fleiss kappa katsayısıyla incelenmiştir, κ = ${apaR(F.k)}, <i>z</i> = ${apaN(F.z)}, ${apaP(F.p)}. Landis ve Koch (1977) ölçütlerine göre uyum ${yor(F.k)} düzeydedir. ` : '') + DL`Krippendorff alfa katsayısı (${ad} düzeyi, ${a.birim} birim) ${apaR(a.a)}${ga ? DL` (%95 GA [${apaR(ga.lo)}, ${apaR(ga.hi)}])` : ''} bulunmuştur; bu değer ${a.a >= .8 ? 'yeterli güvenirliğe' : a.a >= .667 ? 'yalnız temkinli sonuçlara izin veren bir güvenirliğe' : 'yetersiz güvenirliğe'} işaret eder.` });
+    return out;
+  }
+};
+
+/* ---------- kapsam geçerliği: Aiken V ---------- */
+(() => { const d = AN.kgo; d.title = 'Kapsam Geçerliği (Lawshe KGO / KGİ, Aiken V)'; d.keys += ' aiken v'; d.opts.find(x => x.key === 'yon').choices.push(['aiken', 'Aiken V (dereceli puan)']);
+  d.opts.push({ key: 'alt', label: 'Aiken: ölçeğin en düşük puanı', type: 'text', def: '1' }, { key: 'ust', label: 'Aiken: ölçeğin en yüksek puanı', type: 'text', def: '4' });
+  d.help += '<p><b>Aiken V:</b> Uzmanların 1–4 ya da 1–5 gibi dereceli puanlarından madde başına 0 ile 1 arasında bir katsayı üretir. Ölçeğinizin en düşük ve en yüksek puanını yazın.</p>';
+  const r0 = d.run; d.run = function (sp) { if (sp.o.yon !== 'aiken') return r0.call(this, sp); const U = (sp.f.uz || []).map(DS.get).filter(Boolean), A = (sp.f.ad || []).map(DS.get)[0], lo = parseNum(sp.o.alt, 1), hi = parseNum(sp.o.ust, 4); if (U.length < 2) return [];
+    if (!(hi > lo) || Math.round(hi - lo) !== hi - lo) return [{ t: 'note', text: 'En yüksek puan en düşük puandan büyük olmalı ve puanlar birer birer artmalı.' }];
+    const rows = allRows().filter(r => U.some(it => validNum(it, r))), V = rows.map(r => U.filter(it => validNum(it, r)).map(it => it.col[r])); if (!rows.length) return [];
+    if (V.some(v => v.some(x => x < lo || x > hi || Math.round(x - lo) !== x - lo))) return [{ t: 'note', text: DL`Bazı puanlar ${lo}–${hi} ölçeğinin dışında ya da ara değer. En düşük ve en yüksek puanı kontrol edin.` }];
+    const R = V.map((v, i) => Object.assign({ r: rows[i] }, ST.aiken(v, lo, hi))), ort = ST.mean(R.map(x => x.V)), iyi = R.filter(x => x.p < .05).length;
+    return [{ t: 'table', title: 'Aiken V Katsayıları', head: [['Madde', 'Uzman', 'V', '%95 GA alt', '%95 GA üst', 'p', 'Karar']], rows: R.map(x => [cell(A ? String(DS.lab(A.v, A.col[x.r])) : DL`Madde ${x.r + 1}`, 'rh'), x.k, fmtN(x.V), fmtN(x.lo), fmtN(x.hi), sigC(x.p), cell(x.p < .05 ? 'korunur' : 'gözden geçir', x.p < .05 ? '' : 'bad')]), rh: 1, foot: [DL`V = Σ(puan − ${lo}) / [uzman sayısı × ${hi - lo}] (Aiken, 1985). p, puanların rastgele verildiği varsayımı altında tek yönlü kesin olasılıktır; güven aralığı Penfield ve Giacobbi (2004) yöntemiyledir.`] },
+      { t: 'apa', text: DL`Kapsam geçerliği için ${U.length} uzmanın ${lo}–${hi} arası puanlarından Aiken V katsayıları hesaplanmıştır. Katsayılar ${apaR(Math.min(...R.map(x => x.V)))} ile ${apaR(Math.max(...R.map(x => x.V)))} arasında değişmiş, ortalama ${apaR(ort)} bulunmuştur; ${R.length} maddeden ${iyi} madde .05 düzeyinde anlamlıdır (Aiken, 1985).` }]; };
+})();
+
+/* ---------- p değeri düzeltmeleri ---------- */
+AN.anova.opts.find(x => x.key === 'ph').choices.splice(3, 0, ['holm', 'Holm'], ['bh', 'Benjamini-Hochberg (yanlış keşif oranı)']); AN.anova.keys += ' holm benjamini hochberg fdr';
+(() => { const d = AN.anova, r0 = d.run; d.run = function (sp) { const out = r0.call(this, sp); if (['holm', 'bh'].includes(sp.o.ph)) out.forEach(b => { if (b.t === 'table' && b.sub && b.rh === 2 && b.foot) b.foot = [...b.foot, 'p değerleri düzeltilmiştir; güven aralıkları düzeltilmemiş (LSD) aralıklardır.']; }); return out; }; })();
+AN.pduz = {
+  title: 'Çoklu Test Düzeltmesi (Bonferroni, Holm, BH)', group: 'Ortalamaları Karşılaştır', icon: 'p*', noData: true, keys: 'p değeri düzeltme düzeltilmiş çoklu karşılaştırma bonferroni holm benjamini hochberg fdr yanlış keşif oranı tip 1 hata adjusted p value',
+  help: '<p><b>Ne zaman?</b> Aynı çalışmada birden çok test yaptığınızda. Test sayısı arttıkça yalnız şansla anlamlı sonuç çıkma olasılığı büyür; bu araç p değerlerini buna göre düzeltir.</p><p><b>Hangisi?</b> Holm, Bonferroni kadar güvenli ama daha güçlüdür; çoğu tezde Holm yeterlidir. Benjamini-Hochberg çok sayıda testte (ör. onlarca değişken) yanlış keşif oranını denetler.</p><p>p değerlerini kutuya yazın ya da veri sütunundan seçin.</p>',
+  fields: [{ key: 'p', label: 'p değerleri sütunu (isteğe bağlı)', multi: false, min: 0, opt: true, numeric: true }, { key: 'ad', label: 'Test adları sütunu (isteğe bağlı)', multi: false, min: 0, opt: true }],
+  opts: [{ key: 'liste', label: 'p değerleri (boşluk ya da noktalı virgülle)', type: 'text', def: '' }, { key: 'yon', label: 'Yorumda kullanılacak yöntem', type: 'select', def: 'holm', choices: [['holm', 'Holm'], ['bonf', 'Bonferroni'], ['bh', 'Benjamini-Hochberg']] }, { key: 'a', label: 'Anlamlılık düzeyi', type: 'select', def: '0.05', choices: [['0.05', '.05'], ['0.01', '.01'], ['0.1', '.10']] }],
+  run(sp) {
+    const o = sp.o, a = +o.a || .05, C = DS.get((sp.f.p || [])[0]), A = DS.get((sp.f.ad || [])[0]); let P, ad;
+    if (C) { const r = allRows().filter(q => validNum(C, q)); P = r.map(q => C.col[q]); ad = r.map((q, i) => A && !DS.isMiss(A.v, A.col[q]) ? String(DS.lab(A.v, A.col[q])) : DL`Test ${i + 1}`); }
+    else { /* "0,012; .03" ve "0.012, 0.03" yazımlarının ikisi de okunur; "<.001" → .001 */
+      const s = String(o.liste || '').trim(), par = (/[;\s]/.test(s) ? s.split(/[;\s]+/) : /\./.test(s) || (s.match(/,/g) || []).length > 1 ? s.split(',') : [s]).map(x => x.replace(/^[<=p]+/i, '').replace(/,$/, '').replace(',', '.')).filter(Boolean); P = par.map(Number); ad = P.map((_, i) => DL`Test ${i + 1}`); }
+    if (!P.length) return [{ t: 'hint', text: 'p değerlerini kutuya yazın (ör. 0.012 0.030 0.041) ya da p değerlerinin bulunduğu sütunu seçin.' }];
+    if (P.some(p => !(p >= 0 && p <= 1))) return [{ t: 'note', text: 'p değerleri 0 ile 1 arasında olmalı.' }]; if (P.length < 2) return [{ t: 'note', text: 'Düzeltme için en az iki p değeri gerekir.' }];
+    const D = ST.pDuzelt(P), s = x => cell(fmtP(x), x < a ? 'sig' : ''), ham = P.filter(p => p < a).length, kal = D[o.yon].filter(p => p < a).length, yad = { holm: 'Holm', bonf: 'Bonferroni', bh: 'Benjamini-Hochberg' }[o.yon];
+    return [{ t: 'table', title: 'Düzeltilmiş p Değerleri', head: [['Test', 'Ham p', 'Bonferroni', 'Holm', 'Benjamini-Hochberg']], rows: P.map((p, i) => [cell(ad[i], 'rh'), s(p), s(D.bonf[i]), s(D.holm[i]), s(D.bh[i])]), rh: 1, foot: [DL`${D.m} test. Bonferroni ve Holm aile düzeyinde hata oranını, Benjamini-Hochberg yanlış keşif oranını denetler.`] },
+      { t: 'table', title: 'Anlamlı Kalan Test Sayısı', head: [['Yöntem', 'Anlamlı test']], rows: [['Düzeltmesiz', ham], ['Bonferroni', D.bonf.filter(p => p < a).length], ['Holm', D.holm.filter(p => p < a).length], ['Benjamini-Hochberg', D.bh.filter(p => p < a).length]].map(([x, n]) => [cell(x, 'rh'), `${n} / ${D.m}`]), rh: 1 },
+      { t: 'apa', text: DL`Aynı anda ${D.m} hipotez sınandığından p değerleri ${yad} yöntemiyle düzeltilmiştir. Düzeltme öncesinde ${ham} test, düzeltme sonrasında ${kal} test ${String(a).replace(/^0/, '')} düzeyinde anlamlı bulunmuştur.` }];
+  }
 };
 
 /* ===== Acadex Stat — Faz 7 arayüz (16.12.2026) =====
@@ -8080,7 +8411,7 @@ DK.proc4 = (f, op, ek) => { if (+op.boot < 5000) ek('h', `Bootstrap örnek sayı
 DK.proc1 = (f, op, ek) => { if (!op.center) ek('h', 'Etkileşim terimi için X ve W ortalamadan arındırılmadığında alt etkilerin yorumu zorlaşır; "ortalamadan arındır" seçeneğini düşünün.'); };
 
 /* ---------- rapor üretimi ---------- */
-const TEST_ADI = { tind: 'bağımsız örneklem t-testi', tpair: 'eşleştirilmiş örneklem t-testi', t1: 'tek örneklem t-testi', anova: 'tek yönlü varyans analizi (ANOVA)', glmuni: 'faktöriyel varyans analizi', manova: 'çok değişkenli varyans analizi (MANOVA)', rmanova: 'tekrarlı ölçümler varyans analizi', rm2: 'iki faktörlü tekrarlı ölçümler varyans analizi', mw: 'Mann-Whitney U testi', wil: 'Wilcoxon işaretli sıralar testi', kw: 'Kruskal-Wallis H testi', fried: 'Friedman testi', crosstab: 'Pearson ki-kare bağımsızlık testi', gof: 'ki-kare uyum iyiliği testi', corr: 'korelasyon analizi', pcorr: 'kısmi korelasyon analizi', linreg: 'çoklu doğrusal regresyon analizi', logit: 'ikili lojistik regresyon analizi', mnlogit: 'multinomial lojistik regresyon analizi', ordreg: 'sıralı lojistik regresyon analizi', reliab: 'güvenirlik analizi', efa: 'açımlayıcı faktör analizi', proc4: 'aracı değişken analizi (PROCESS Model 4)', proc1: 'düzenleyici değişken analizi (PROCESS Model 1)', km: 'Kaplan-Meier sağkalım analizi', cox: 'Cox regresyon analizi', roc: 'ROC analizi', icc: 'sınıf içi korelasyon analizi', means: 'ortalamalar analizi', meta_es: 'meta-analiz', meta_smd: 'meta-analiz (Hedges g)', meta_kor: 'meta-analiz (korelasyon)', meta_or: 'meta-analiz (odds oranı)', pivot: 'pivot tablo', gb: 'grafik', cfa: 'doğrulayıcı faktör analizi (DFA)', madde: 'madde analizi', kgo: 'kapsam geçerliği analizi', gee: 'genelleştirilmiş tahmin denklemleri (GEE)', twostep: 'iki aşamalı kümeleme analizi', catreg: 'kategorik regresyon (CATREG)', catpca: 'kategorik temel bileşenler analizi (CATPCA)', cs_desc: 'karmaşık örneklem betimsel analizi', cs_reg: 'karmaşık örneklem regresyon analizi', mixed: 'karma doğrusal model analizi', desc: 'betimsel istatistikler', freq: 'frekans analizi', explore: 'keşfedici veri analizi' };
+const TEST_ADI = { tind: 'bağımsız örneklem t-testi', tpair: 'eşleştirilmiş örneklem t-testi', t1: 'tek örneklem t-testi', anova: 'tek yönlü varyans analizi (ANOVA)', glmuni: 'faktöriyel varyans analizi', manova: 'çok değişkenli varyans analizi (MANOVA)', rmanova: 'tekrarlı ölçümler varyans analizi', rm2: 'iki faktörlü tekrarlı ölçümler varyans analizi', mw: 'Mann-Whitney U testi', wil: 'Wilcoxon işaretli sıralar testi', kw: 'Kruskal-Wallis H testi', fried: 'Friedman testi', crosstab: 'Pearson ki-kare bağımsızlık testi', gof: 'ki-kare uyum iyiliği testi', corr: 'korelasyon analizi', pcorr: 'kısmi korelasyon analizi', linreg: 'çoklu doğrusal regresyon analizi', logit: 'ikili lojistik regresyon analizi', mnlogit: 'multinomial lojistik regresyon analizi', ordreg: 'sıralı lojistik regresyon analizi', reliab: 'güvenirlik analizi', efa: 'açımlayıcı faktör analizi', proc4: 'aracı değişken analizi (PROCESS Model 4)', proc1: 'düzenleyici değişken analizi (PROCESS Model 1)', km: 'Kaplan-Meier sağkalım analizi', cox: 'Cox regresyon analizi', roc: 'ROC analizi', icc: 'sınıf içi korelasyon analizi', means: 'ortalamalar analizi', meta_es: 'meta-analiz', meta_smd: 'meta-analiz (Hedges g)', meta_kor: 'meta-analiz (korelasyon)', meta_or: 'meta-analiz (odds oranı)', pivot: 'pivot tablo', gb: 'grafik', cfa: 'doğrulayıcı faktör analizi (DFA)', madde: 'madde analizi', kgo: 'kapsam geçerliği analizi', uyumk: 'puanlayıcılar arası uyum analizi', tani: 'tanı testi doğruluk analizi', pduz: 'çoklu test düzeltmesi', gee: 'genelleştirilmiş tahmin denklemleri (GEE)', twostep: 'iki aşamalı kümeleme analizi', catreg: 'kategorik regresyon (CATREG)', catpca: 'kategorik temel bileşenler analizi (CATPCA)', cs_desc: 'karmaşık örneklem betimsel analizi', cs_reg: 'karmaşık örneklem regresyon analizi', mixed: 'karma doğrusal model analizi', desc: 'betimsel istatistikler', freq: 'frekans analizi', explore: 'keşfedici veri analizi' };
 const RAPOR = {
   baslik(o) { if (o.baslik) return o.baslik; const f = o.sp.f, A = n => R8.ad(n), J = a => a.map(A).join(', '); const d = (f.dep || f.vars || [])[0], g = (f.g || f.f || f.ind || f.fac || [])[0];
     switch (o.aid) {
@@ -8154,9 +8485,12 @@ const RAPOR = {
     if (var1('proc4') || var1('proc1')) { P.push(DL`${var1('proc4') ? 'Aracılık' : 'Düzenleyicilik'}${var1('proc4') && var1('proc1') ? ' ve düzenleyicilik' : ''} etkileri Hayes'in (2022) regresyon temelli yaklaşımıyla sınanmış;${var1('proc4') ? ' dolaylı etkinin anlamlılığı yüzdelik bootstrap güven aralığıyla değerlendirilmiştir (güven aralığı sıfırı içermediğinde etki anlamlı kabul edilmiştir).' : ' koşullu etkiler düzenleyicinin farklı düzeylerinde incelenmiştir.'}`); cite('hayes'); }
     if (var1('km')) { P.push('Olaya kadar geçen süre Kaplan-Meier yöntemiyle (Kaplan ve Meier, 1958) kestirilmiş, gruplar log-rank testiyle karşılaştırılmıştır.'); cite('km'); }
     if (var1('cox')) { P.push('Süreyi etkileyen değişkenler Cox orantılı tehlikeler regresyonuyla (Cox, 1972) incelenmiştir.'); cite('cox'); }
-    if (var1('roc')) { P.push('Tanısal doğruluk ROC eğrisi altında kalan alanla değerlendirilmiş, standart hatası DeLong yöntemiyle (DeLong vd., 1988) hesaplanmıştır.'); cite('delong'); }
+    if (var1('roc')) { P.push('Tanısal doğruluk ROC eğrisi altında kalan alanla değerlendirilmiş, standart hatası DeLong yöntemiyle (DeLong vd., 1988) hesaplanmıştır.' + (S.outputs.some(o => o.aid === 'roc' && o.sp.o.delong && (o.sp.f.test || []).length > 1) ? ' Eğriler aynı yöntemle birbiriyle karşılaştırılmıştır.' : '')); cite('delong'); }
+    if (var1('tani')) { P.push('Tanı testinin duyarlılığı, özgüllüğü ve öngörü değerleri Wilson (1927) güven aralıklarıyla, olabilirlik oranlarıyla birlikte raporlanmıştır.'); cite('wilson'); }
+    if (var1('uyumk')) { P.push('Puanlayıcılar arası uyum Fleiss kappa (Fleiss, 1971) ve Krippendorff alfa (Krippendorff, 2004) katsayılarıyla incelenmiştir.'); cite('fleiss', 'kripp'); }
+    if (var1('pduz')) { const y = S.outputs.find(o => o.aid === 'pduz').sp.o.yon; P.push(y === 'bh' ? 'Çoklu testler için p değerleri Benjamini-Hochberg yöntemiyle (Benjamini ve Hochberg, 1995) düzeltilmiştir.' : y === 'bonf' ? 'Çoklu testler için p değerleri Bonferroni yöntemiyle düzeltilmiştir.' : 'Çoklu testler için p değerleri Holm yöntemiyle (Holm, 1979) düzeltilmiştir.'); if (y === 'bh') cite('bh'); else if (y !== 'bonf') cite('holm'); }
     if (var1('icc') || S.outputs.some(o => o.aid === 'reliab' && o.sp.o.icc)) { P.push('Ölçümler arası uyum sınıf içi korelasyon katsayısıyla (McGraw ve Wong, 1996) hesaplanmış, Koo ve Li (2016) ölçütlerine göre yorumlanmıştır.'); cite('mcgraw', 'koo'); }
-    if (var1('kgo')) { const d = S.outputs.find(o => o.aid === 'kgo').sp.o.yon === 'davis'; P.push(d ? 'Kapsam geçerliği uzman görüşleriyle madde ve ölçek düzeyi kapsam geçerlik indeksleri (Davis, 1992; Polit ve Beck, 2006) hesaplanarak incelenmiştir.' : 'Kapsam geçerliği Lawshe (1975) tekniğiyle incelenmiş; uzman sayısına göre kritik kapsam geçerlik oranı kesin binom dağılımından belirlenmiştir (Ayre ve Scally, 2014).'); d ? cite('davis', 'polit') : cite('lawshe', 'ayre'); }
+    if (var1('kgo')) { const ky = S.outputs.find(o => o.aid === 'kgo').sp.o.yon, d = ky === 'davis'; if (ky === 'aiken') { P.push('Kapsam geçerliği uzman puanlarından hesaplanan Aiken V katsayılarıyla (Aiken, 1985) incelenmiş, güven aralıkları Penfield ve Giacobbi (2004) yöntemiyle hesaplanmıştır.'); cite('aiken', 'penfield'); } else P.push(d ? 'Kapsam geçerliği uzman görüşleriyle madde ve ölçek düzeyi kapsam geçerlik indeksleri (Davis, 1992; Polit ve Beck, 2006) hesaplanarak incelenmiştir.' : 'Kapsam geçerliği Lawshe (1975) tekniğiyle incelenmiş; uzman sayısına göre kritik kapsam geçerlik oranı kesin binom dağılımından belirlenmiştir (Ayre ve Scally, 2014).'); if (ky !== 'aiken') d ? cite('davis', 'polit') : cite('lawshe', 'ayre'); }
     if (var1('madde')) { P.push('Maddelerin ayırt ediciliği düzeltilmiş madde-toplam korelasyonları ve toplam puana göre belirlenen alt ve üst %27\'lik grupların bağımsız örneklem t-testiyle karşılaştırılmasıyla (Kelley, 1939) incelenmiştir.'); cite('kelley'); }
     if (var1('cfa')) { P.push('Ölçme modeli en çok olabilirlik kestirimiyle doğrulayıcı faktör analiziyle sınanmıştır. Model uyumu χ²/sd, CFI, TLI, RMSEA ve SRMR indeksleriyle değerlendirilmiş, Hu ve Bentler (1999) ile Kline (2016) ölçütleri esas alınmıştır. Yakınsak geçerlik birleşik güvenirlik (CR) ve ortalama açıklanan varyans (AVE) değerleriyle, ayırt edici geçerlik Fornell ve Larcker (1981) ölçütü ve HTMT oranlarıyla (Henseler vd., 2015) incelenmiştir.'); cite('hu', 'kline', 'fornell', 'henseler'); }
     const MA = S.outputs.filter(o => /^meta_/.test(o.aid)); if (MA.length) { const yon = new Set(MA.map(o => o.sp.o.model)), ad = { REML: 'kısıtlı en çok olabilirlik (REML; Viechtbauer, 2005)', DL: 'DerSimonian-Laird (1986)', PM: 'Paule-Mandel (1982)' };
@@ -8168,13 +8502,14 @@ const RAPOR = {
       if (MA.some(o => (o.sp.f.grup || []).length || (o.sp.f.mod || []).length)) { t += ' Heterojenliğin kaynakları alt grup analizleri ve karma etkiler meta-regresyonuyla incelenmiştir (Borenstein vd., 2009).'; cite('borenstein'); } P.push(t); }
     if (var1('gee')) { const c = new Set(S.outputs.filter(o => o.aid === 'gee').map(o => ({ exch: 'değiştirilebilir', ind: 'bağımsız', ar1: 'AR(1)' })[o.sp.o.corr])); P.push(DL`Aynı katılımcıdan alınan tekrarlı ölçümler genelleştirilmiş tahmin denklemleriyle (GEE; Liang ve Zeger, 1986) analiz edilmiş; ${[...c].join(' / ')} çalışan korelasyon yapısı ve sağlam (sandviç) standart hatalar kullanılmıştır.`); cite('liang'); }
     if (S.outputs.some(o => o.aid === 'mixed' && (o.sp.f.rsl || []).length)) P.push('Gruplar arası farklılıkları modellemek için rastgele kesişim ve rastgele eğim içeren karma doğrusal modeller kısıtlı en çok olabilirlik (REML) yöntemiyle kestirilmiştir.');
+    if (S.outputs.some(o => o.aid === 'mixed' && o.sp.o.test !== 'wald')) { P.push('Karma modellerde sabit etkiler Satterthwaite serbestlik derecesi yaklaşımıyla (Satterthwaite, 1946; Kuznetsova vd., 2017) sınanmıştır.'); cite('satter', 'kuznet'); }
     if (S.outputs.some(o => o.aid === 'arima' && o.sp.o.est !== 'css')) { P.push('Zaman serisi ARIMA modelleriyle (Box vd., 2015) kesin en çok olabilirlik yöntemiyle modellenmiştir.'); cite('box'); }
     if (var1('twostep')) { P.push('Katılımcılar iki aşamalı kümeleme analiziyle (Chiu vd., 2001) gruplandırılmış; küme sayısı Schwarz Bayes ölçütü (BIC) ve uzaklık oranlarına göre belirlenmiştir.'); cite('chiu'); }
     if (var1('catreg') || var1('catpca')) { P.push(DL`Sıralı ve nominal değişkenler optimal ölçeklemeyle nicelleştirilmiş; ${[var1('catreg') ? 'kategorik regresyon (CATREG; van der Kooij, 2007)' : '', var1('catpca') ? 'kategorik temel bileşenler analizi (CATPCA; Linting vd., 2007)' : ''].filter(Boolean).join(' ve ')} uygulanmıştır.`); if (var1('catreg')) cite('kooij'); if (var1('catpca')) cite('linting'); }
     if (var1('cs_desc') || var1('cs_reg')) { P.push('Örneklem tasarımı (ağırlık, tabaka ve küme) dikkate alınarak tahminler ağırlıklandırılmış, standart hatalar Taylor doğrusallaştırmasıyla hesaplanmış ve tasarım etkileri (DEFF; Kish, 1965) raporlanmıştır.'); cite('kish'); }
     const by = S.outputs.filter(o => o.sp.o.bayes); if (by.length) { const t = [], a = new Set(by.map(o => o.aid)); if (['tind', 'tpair', 't1'].some(x => a.has(x))) { t.push('t-testlerinde etki büyüklüğü için Cauchy önseli (r = √2/2; Rouder vd., 2009)'); cite('rouder09'); } if (a.has('corr')) { t.push('korelasyonda tekdüze önsel (κ = 1; Ly vd., 2016)'); cite('ly'); } if (a.has('anova')) { t.push('varyans analizinde r = 1/2 ölçekli önsel (Rouder vd., 2012)'); cite('rouder12'); } if (a.has('crosstab')) { t.push('çapraz tablolarda Gunel ve Dickey (1974) önseli'); cite('gunel'); }
       P.push(DL`Sıfır hipotezi lehine kanıtı da değerlendirebilmek için Bayes faktörleri (BF₁₀) hesaplanmıştır; ${t.join(', ')} kullanılmış, değerler Lee ve Wagenmakers'ın (2013) sınıflamasıyla yorumlanmıştır.`); cite('leewag'); }
-    const diger = [...ais].filter(a => !/^meta_/.test(a) && !['pivot', 'gb', 'cfa', 'madde', 'kgo', 'gee', 'twostep', 'catreg', 'catpca', 'cs_desc', 'cs_reg', 'mixed', 'arima', 'tind', 'tpair', 'anova', 'glmuni', 'rmanova', 'rm2', 'mw', 'kw', 'wil', 'fried', 'crosstab', 'corr', 'pcorr', 'linreg', 'logit', 'reliab', 'efa', 'proc4', 'proc1', 'km', 'cox', 'roc', 'icc', 'mi', 'mva', 'freq', 'desc', 'explore', 'quality', 'power'].includes(a) && !/^c_/.test(a) && AN[a]);
+    const diger = [...ais].filter(a => !/^meta_/.test(a) && !['pivot', 'gb', 'cfa', 'madde', 'kgo', 'uyumk', 'tani', 'pduz', 'gee', 'twostep', 'catreg', 'catpca', 'cs_desc', 'cs_reg', 'mixed', 'arima', 'tind', 'tpair', 'anova', 'glmuni', 'rmanova', 'rm2', 'mw', 'kw', 'wil', 'fried', 'crosstab', 'corr', 'pcorr', 'linreg', 'logit', 'reliab', 'efa', 'proc4', 'proc1', 'km', 'cox', 'roc', 'icc', 'mi', 'mva', 'freq', 'desc', 'explore', 'quality', 'power'].includes(a) && !/^c_/.test(a) && AN[a]);
     if (diger.length) P.push(DL`Ayrıca ${diger.map(a => TEST_ADI[a] || (DIL.en ? AN[a].title : AN[a].title.toLocaleLowerCase('tr'))).join(', ')} uygulanmıştır.`);
     if (['tind', 'tpair', 'anova', 'corr', 'glmuni'].some(var1)) { P.push('Etki büyüklükleri Cohen\'in (1988) ölçütlerine göre yorumlanmıştır.'); cite('cohen88'); }
     if (S.outputs.length >= 6 && ay.coklu) { P.push('Birden fazla hipotez sınandığından tip I hata oranını kontrol etmek için Holm düzeltmesi (Holm, 1979) uygulanmıştır. [UYGULAMADIYSANIZ BU CÜMLEYİ SİLİN]'); cite('holm'); }
@@ -8260,6 +8595,14 @@ const KAYNAK = {
   hu: 'Hu, L. ve Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. Structural Equation Modeling, 6(1), 1–55.',
   kelley: 'Kelley, T. L. (1939). The selection of upper and lower groups for the validation of test items. Journal of Educational Psychology, 30(1), 17–24.',
   kline: 'Kline, R. B. (2016). Principles and practice of structural equation modeling (4. baskı). Guilford Press.',
+  aiken: 'Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131–142.',
+  bh: 'Benjamini, Y. ve Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society: Series B, 57(1), 289–300.',
+  fleiss: 'Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378–382.',
+  kripp: 'Krippendorff, K. (2004). Content analysis: An introduction to its methodology (2. baskı). Sage.',
+  kuznet: 'Kuznetsova, A., Brockhoff, P. B. ve Christensen, R. H. B. (2017). lmerTest package: Tests in linear mixed effects models. Journal of Statistical Software, 82(13), 1–26.',
+  penfield: 'Penfield, R. D. ve Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken’s item content-relevance index. Measurement in Physical Education and Exercise Science, 8(4), 213–225.',
+  satter: 'Satterthwaite, F. E. (1946). An approximate distribution of estimates of variance components. Biometrics Bulletin, 2(6), 110–114.',
+  wilson: 'Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. Journal of the American Statistical Association, 22(158), 209–212.',
   lawshe: 'Lawshe, C. H. (1975). A quantitative approach to content validity. Personnel Psychology, 28(4), 563–575.',
   polit: 'Polit, D. F. ve Beck, C. T. (2006). The content validity index: Are you sure you know what’s being reported? Critique and recommendations. Research in Nursing & Health, 29(5), 489–497.',
   begg: 'Begg, C. B. ve Mazumdar, M. (1994). Operating characteristics of a rank correlation test for publication bias. Biometrics, 50(4), 1088–1101.',
@@ -8384,11 +8727,12 @@ const DOGRULAMA = [
   ['ROC AUC, Cohen kappa (ASE), Mantel-Haenszel, Breslow-Day', 'SciPy, statsmodels', '1e−8'], ['ICC (McGraw-Wong) tek/ortalama, rastgele/karma', 'NumPy kapalı formüller', '1e−12'], ['İşaret testi, iki örneklem K-S, Dunnett', 'SciPy', '1e−6 / 2e−3'],
   ['Bayes faktörleri: JZS t, korelasyon, ANOVA (k = 2)', 'pingouin; yüksek doğruluklu SciPy integrali', '1e−7'], ['GEE (normal, binom, Poisson; bağımsız, değiştirilebilir)', 'statsmodels GEE', 'katsayı 1e−6, SH 1e−5'],
   ['Karma model: rastgele kesişim + eğim (REML)', 'statsmodels MixedLM', 'sabit etki 1e−5, varyans 1e−3'], ['ARIMA kesin en çok olabilirlik ve öngörü', 'statsmodels ARIMA', 'log olabilirlik 1e−8'], ['Karmaşık örneklem ortalama ve regresyon SH (Taylor)', 'NumPy; statsmodels küme-sağlam SH', '1e−8'],
+  ['Karma modelde Satterthwaite serbestlik derecesi, t ve F testleri', 'R lmerTest 3.1', 'sd 1e−4'], ['ROC eğrilerinin DeLong karşılaştırması', 'R pROC 1.18', '1e−8'], ['Holm ve Benjamini-Hochberg', 'R p.adjust, statsmodels', '1e−10'], ['Krippendorff alfa (dört ölçüm düzeyi), Fleiss kappa', 'Python krippendorff, statsmodels', '1e−10'], ['Tanı ölçütleri ve Wilson aralığı', 'statsmodels', '1e−6'],
   ['CATPCA / CATREG (sayısal düzeyde)', 'NumPy PCA / EKK', '1e−8'], ['Doğrulayıcı faktör analizi (ML), CFI, TLI, χ²', 'semopy 2.3', 'F_min ≤ referans, yük 2e−3'], ['Lawshe kritik KGO', 'Ayre ve Scally (2014) tablosu', '1.5e−3'],
   ['Meta-analiz: Hedges g, sabit ve rastgele etkiler (DL, PM, REML), Knapp-Hartung, Egger, meta-regresyon', 'statsmodels combine_effects / effectsize_smd; SciPy REML', '1e−8']];
 function dlgDogrulama() { const satir = DOGRULAMA.map(([a, b, c]) => `<tr><td style="text-align:left">${esc(a)}</td><td style="text-align:left">${esc(b)}</td><td>${esc(c)}</td></tr>`).join(''), tablo = `<table class="ot" style="width:100%"><thead><tr><th style="text-align:left">Analiz</th><th style="text-align:left">Referans</th><th>Tolerans</th></tr></thead><tbody>${satir}</tbody></table>`;
   const metin = `<p>Acadex Stat ${esc(SURUM())} sürümündeki hesaplamalar, açık kaynak istatistik kütüphanelerinin aynı veri üzerinde ürettiği değerlerle otomatik testlerle karşılaştırılmaktadır (proje deposunda <span class="mono">tests/analiz-stat.js</span>). Aşağıdaki her satır en az bir otomatik testle güvence altındadır; tolerans, referans değerden izin verilen en büyük göreli farktır.</p>`;
-  const s = dialog('Doğrulama raporu', metin + tablo + `<div class="help" style="margin-top:10px">Bilinen farklar: karma modelde testler Wald z (SPSS Satterthwaite t verir), DFA kategorik (WLSMV) kestirim içermez, AR(1) GEE α'sı ve TwoStep siluet değeri yaklaşıktır. SPSS ile birebir karşılaştırma için örnek verinizi iki programda çalıştırıp tabloları karşılaştırmanız önerilir.</div>`, () => null, 'Kapat', true);
+  const s = dialog('Doğrulama raporu', metin + tablo + `<div class="help" style="margin-top:10px">Bilinen farklar: DFA kategorik (WLSMV) kestirim içermez, AR(1) GEE α'sı ve TwoStep siluet değeri yaklaşıktır. SPSS ile birebir karşılaştırma için örnek verinizi iki programda çalıştırıp tabloları karşılaştırmanız önerilir.</div>`, () => null, 'Kapat', true);
   $('[data-c]', s).remove(); $('[data-ok]', s).onclick = () => $('.x', s).click(); const f = $('.dr-f', s), b = h('<button class="btn sm">Raporu indir (.html)</button>'); f.insertBefore(b, f.children[1]);
   b.onclick = () => download(`acadex_stat_${SURUM()}_dogrulama.html`, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Acadex Stat ${esc(SURUM())} doğrulama raporu</title><style>body{font-family:Georgia,serif;max-width:900px;margin:40px auto;padding:0 20px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #999;padding:6px 8px;text-align:left;font-size:14px}</style></head><body><h1>Acadex Stat ${esc(SURUM())} — doğrulama raporu</h1><p>${new Date().toLocaleDateString('tr-TR')}</p>${metin}${tablo}</body></html>`, 'text/html'); }
 function dlgKisayol() { const s = dialog('Klavye kısayolları', `<table class="ot" style="width:100%"><tbody>${[['Ctrl+K', 'Analiz / komut ara'], ['Ctrl+O', 'Dosya aç'], ['Ctrl+J', 'Komut penceresi'], ['Ctrl+Z / Ctrl+Y', 'Veri işlemini geri al / yinele'], ['Enter / F2', 'Hücreyi düzenle (veri görünümü)'], ['Ok tuşları, Tab', 'Hücreler arasında gezin'], ['Esc', 'Paneli / diyaloğu kapat']].map(([a, b]) => `<tr><td class="rh mono">${a}</td><td style="text-align:left">${b}</td></tr>`).join('')}</tbody></table>`, () => null, 'Kapat'); $('[data-c]', s).remove(); $('[data-ok]', s).onclick = () => $('.x', s).click(); }
@@ -9598,7 +9942,7 @@ const GUCK = (() => {
 })();
 
 /* ===== Acadex Stat — uygulama ===== */
-const VERSION = 'Acadex Stat 2.0 · Faz 11';
+const VERSION = 'Acadex Stat 2.1 · Faz 12';
 let S = { ds: null, outputs: [], view: 'data', labels: false, active: null, pick: new Set(), cur: { r: 0, c: 0 } };
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -9701,14 +10045,14 @@ const MENUS = {
   Veri: [['Değişken ekle', () => needDS() && addVariable()], ['Vaka (satır) ekle', () => needDS() && addRows(1)], '-', ['Vakaları seç / filtrele', () => needDS() && dlgSelect()], ['Dosyayı böl (split file)', () => needDS() && dlgSplit()], ['Vakaları ağırlıklandır', () => needDS() && dlgWeight()], ['Vakaları sırala', () => needDS() && dlgSort()], ['Rastgele vaka örneklemi seç', () => needDS() && dlgRastgele()], ['Yinelenen vakaları bul', () => needDS() && dlgYinelenen()], '-', ['Dosya birleştir: vaka ekle', () => needDS() && mergeCases()], ['Dosya birleştir: değişken ekle (anahtarla)', () => needDS() && mergeVars()], ['Toplulaştır (aggregate)', () => needDS() && dlgAggregate()], ['Yeniden yapılandır (geniş ↔ uzun)', () => needDS() && dlgRestructure()], '-', ['Acadex SEM\'e gönder (yapısal eşitlik modeli)', () => needDS() && semeGonder()], ['Acadex PLS\'e gönder (PLS-SEM)', () => needDS() && plseGonder()], '-', ['Değişken kümeleri', () => needDS() && dlgKumeler()], ['Veri kalite kontrolü', () => openAnalysis('quality')], ['KVKK: kişisel verileri bul ve anonimleştir…', () => needDS() && dlgKvkk()]],
   'Dönüştür': [['Anket dosyasını dönüştür (Google / Microsoft Forms, SurveyMonkey)…', () => needDS() && dlgAnket()], '-', ['Değişken hesapla (formül)', () => needDS() && dlgCompute()], ['Ölçek puanı hesapla', () => needDS() && dlgScale()], ['Ters kodla (Likert)', () => needDS() && dlgReverse()], '-', ['Aynı değişkene yeniden kodla', () => needDS() && dlgRecode(true)], ['Farklı değişkene yeniden kodla', () => needDS() && dlgRecode()], ['Otomatik yeniden kodla', () => needDS() && dlgAutorecode()], ['Görsel gruplama (binning)', () => needDS() && dlgBin()], '-', ['Vakalar içinde değerleri say', () => needDS() && dlgCount()], ['Vaka sıralama (rank)', () => needDS() && dlgRank()], ['Eksik değerleri değiştir', () => needDS() && dlgReplace()], '-', ['Tarih ve saat sihirbazı', () => needDS() && dlgTarih()], ['Zaman serisi oluştur (gecikme / fark)', () => needDS() && dlgZamanSerisi()]],
   Analiz: [['✦ Test seçici (hangi analizi yapmalıyım?)', () => needDS() && wizard()], '#Betimsel İstatistikler', ['Frekanslar', () => openAnalysis('freq')], ['Betimsel İstatistikler', () => openAnalysis('desc')], ['Keşfet (Normallik)', () => openAnalysis('explore')], ['Çapraz Tablolar (Ki-Kare)', () => openAnalysis('crosstab')],
-    '#Ortalamaları Karşılaştır', ['Ortalamalar', () => openAnalysis('means')], ['Tek örneklem t-testi', () => openAnalysis('t1')], ['Bağımsız örneklem t-testi', () => openAnalysis('tind')], ['Eşleştirilmiş örneklem t-testi', () => openAnalysis('tpair')], ['Tek yönlü ANOVA', () => openAnalysis('anova')],
+    '#Ortalamaları Karşılaştır', ['Ortalamalar', () => openAnalysis('means')], ['Tek örneklem t-testi', () => openAnalysis('t1')], ['Bağımsız örneklem t-testi', () => openAnalysis('tind')], ['Eşleştirilmiş örneklem t-testi', () => openAnalysis('tpair')], ['Tek yönlü ANOVA', () => openAnalysis('anova')], ['Çoklu test düzeltmesi (Bonferroni, Holm, BH)', () => openAnalysis('pduz')],
     '#Korelasyon', ['İki değişkenli korelasyon', () => openAnalysis('corr')], ['Kısmi korelasyon', () => openAnalysis('pcorr')],
     '#Parametrik Olmayan Testler', ['Mann-Whitney U (2 bağımsız grup)', () => openAnalysis('mw')], ['Wilcoxon (2 ilişkili ölçüm)', () => openAnalysis('wil')], ['Kruskal-Wallis H (k bağımsız grup)', () => openAnalysis('kw')], ['Friedman (k ilişkili ölçüm)', () => openAnalysis('fried')], ['Ki-kare uyum iyiliği', () => openAnalysis('gof')], ['Binom testi', () => openAnalysis('binom')], ['Tek örneklem Kolmogorov-Smirnov', () => openAnalysis('ks1')], ['McNemar', () => openAnalysis('mcn')], ['Cochran Q', () => openAnalysis('cochq')], ['Medyan testi (k bağımsız grup)', () => openAnalysis('medtest')], ['Jonckheere-Terpstra (sıralı gruplar)', () => openAnalysis('jt')], ['İki örneklem Kolmogorov-Smirnov', () => openAnalysis('ks2')], ['Moses uç tepki testi', () => openAnalysis('moses')], ['İşaret testi (2 ilişkili ölçüm)', () => openAnalysis('sign')],
     '#Genel Doğrusal Model', ['Faktöriyel ANOVA / ANCOVA', () => openAnalysis('glmuni')], ['Çok değişkenli (MANOVA)', () => openAnalysis('manova')], ['Tekrarlı ölçümler / karma desen', () => openAnalysis('rmanova')], ['İki iç-denek faktörlü tekrarlı ölçümler', () => openAnalysis('rm2')],
     '#Regresyon', ['Doğrusal regresyon', () => openAnalysis('linreg')], ['İkili lojistik regresyon', () => openAnalysis('logit')], ['Multinomial lojistik regresyon', () => openAnalysis('mnlogit')], ['Sıralı lojistik regresyon', () => openAnalysis('ordreg')], ['Eğri tahmini', () => openAnalysis('curve')], ['Doğrusal olmayan regresyon', () => openAnalysis('nlr')], ['Ağırlık tahmini (WLS)', () => openAnalysis('wls')], ['İki aşamalı EKK (2SLS)', () => openAnalysis('tsls')], ['Kategorik regresyon (CATREG)', () => openAnalysis('catreg')],
-    '#Ölçek ve Boyut İndirgeme', ['Güvenirlik analizi (Cronbach α)', () => openAnalysis('reliab')], ['Faktör analizi (AFA / TBA)', () => openAnalysis('efa')], ['Ortak yöntem varyansı (Harman tek faktör)', () => openAnalysis('harman')], ['Doğrulayıcı faktör analizi (DFA)', () => openAnalysis('cfa')], ['Madde analizi (%27 alt–üst grup)', () => openAnalysis('madde')], ['Kapsam geçerliği (Lawshe KGO / KGİ)', () => openAnalysis('kgo')], ['✦ Ölçek uyarlama sihirbazı…', () => dlgOlcekSihirbazi()], ['Sınıf içi korelasyon (ICC)', () => openAnalysis('icc')], ['Kategorik temel bileşenler (CATPCA)', () => openAnalysis('catpca')],
+    '#Ölçek ve Boyut İndirgeme', ['Güvenirlik analizi (Cronbach α)', () => openAnalysis('reliab')], ['Faktör analizi (AFA / TBA)', () => openAnalysis('efa')], ['Ortak yöntem varyansı (Harman tek faktör)', () => openAnalysis('harman')], ['Doğrulayıcı faktör analizi (DFA)', () => openAnalysis('cfa')], ['Madde analizi (%27 alt–üst grup)', () => openAnalysis('madde')], ['Kapsam geçerliği (Lawshe, KGİ, Aiken V)', () => openAnalysis('kgo')], ['Çok puanlayıcılı uyum (Fleiss, Krippendorff)', () => openAnalysis('uyumk')], ['✦ Ölçek uyarlama sihirbazı…', () => dlgOlcekSihirbazi()], ['Sınıf içi korelasyon (ICC)', () => openAnalysis('icc')], ['Kategorik temel bileşenler (CATPCA)', () => openAnalysis('catpca')],
     '#Aracı / Düzenleyici (PROCESS)', ['Aracı değişken analizi (Model 4)', () => openAnalysis('proc4')], ['Düzenleyici değişken analizi (Model 1)', () => openAnalysis('proc1')],
-    '#Sınıflama', ['K-ortalamalar kümeleme', () => openAnalysis('kmeans')], ['Hiyerarşik kümeleme', () => openAnalysis('hclust')], ['Diskriminant analizi', () => openAnalysis('discrim')], ['ROC eğrisi', () => openAnalysis('roc')],
+    '#Sınıflama', ['K-ortalamalar kümeleme', () => openAnalysis('kmeans')], ['Hiyerarşik kümeleme', () => openAnalysis('hclust')], ['Diskriminant analizi', () => openAnalysis('discrim')], ['ROC eğrisi ve karşılaştırma (DeLong)', () => openAnalysis('roc')], ['Tanı testi ölçütleri (duyarlılık, PPD, LR)', () => openAnalysis('tani')],
     ['İki aşamalı kümeleme (TwoStep)', () => openAnalysis('twostep')], ['Otomatik küme sayısı (k-ortalamalar + BIC)', () => openAnalysis('autoclus')], ['Karar ağacı (CRT)', () => openAnalysis('tree')], ['En yakın komşu (KNN)', () => openAnalysis('knn')], ['Yapay sinir ağı (MLP)', () => openAnalysis('mlp')],
     '#Genelleştirilmiş ve Karma Modeller', ['Genelleştirilmiş doğrusal model (Poisson, Gamma…)', () => openAnalysis('genlin')], ['Genelleştirilmiş tahmin denklemleri (GEE)', () => openAnalysis('gee')], ['Karma doğrusal model (rastgele kesişim / eğim)', () => openAnalysis('mixed')],
     '#Sağkalım', ['Kaplan-Meier', () => openAnalysis('km')], ['Cox regresyonu', () => openAnalysis('cox')], ['Yaşam tabloları', () => openAnalysis('lifetab')],
@@ -10196,19 +10540,29 @@ function openDrawer(id) {
 function closeDrawer() { $('.drawer').classList.remove('open'); document.body.classList.remove('drawer-dock'); S.active = null; $$('.card.active').forEach(c => c.classList.remove('active')); }
 
 /* ---------- komut paleti ---------- */
+/* 28.12.2026: arama pencerenin içini de tarar (alan, seçenek ve seçenek değerleri). Ad ve anahtar sözcük eşleşmesi önce gelir;
+   yalnız pencere içinde geçen terimde eşleşen seçenek satırın altında yazılır. */
+const icAra = a => [...a.fields.map(f => f.label), ...a.opts.flatMap(o => o.g ? [o.g] : [o.label, ...(o.choices || []).map(c => (o.label ? o.label + ': ' : '') + c[1])]), ...(a.actions || []).map(x => x.label)].filter(Boolean).map(x => ({ x, n: norm(x) }));
+function paletSuz(items, soru) {
+  const w = norm(soru).split(/\s+/).filter(Boolean); if (!w.length) return items.map(it => ({ it }));
+  const ad = [], anahtar = [], ic = [];
+  items.forEach(it => { const l = norm(it.l), t = l + ' ' + norm(it.g + ' ' + (it.k || '')); if (w.every(s => l.includes(s))) return ad.push({ it }); if (w.every(s => t.includes(s))) return anahtar.push({ it });
+    const kalan = w.filter(s => !t.includes(s)), b = (it.ic || []).filter(y => kalan.every(s => y.n.includes(s))).sort((p, q) => p.n.length - q.n.length)[0]; if (b) ic.push({ it, b: b.x }); });
+  return [...ad, ...anahtar, ...ic];
+}
 function palette() {
   if ($('.pal')) return;
-  const items = [...Object.entries(AN).map(([k, a]) => ({ l: a.title, g: a.group, k: a.keys, fn: () => openAnalysis(k) })),
+  const items = [...Object.entries(AN).map(([k, a]) => ({ l: a.title, g: a.group, k: a.keys, ic: icAra(a), fn: () => openAnalysis(k) })),
     { l: 'Ters kodla (Likert)', g: 'Dönüştür', k: 'ters reverse', fn: () => needDS() && dlgReverse() }, { l: 'Ölçek puanı hesapla', g: 'Dönüştür', k: 'ortalama toplam puan ölçek', fn: () => needDS() && dlgScale() },
     { l: 'Değişken hesapla (formül)', g: 'Dönüştür', k: 'compute hesapla formül', fn: () => needDS() && dlgCompute() }, { l: 'Farklı değişkene yeniden kodla', g: 'Dönüştür', k: 'recode grupla', fn: () => needDS() && dlgRecode() },
     { l: 'Veri dosyası aç', g: 'Dosya', k: 'aç open sav excel csv', fn: () => openFilePicker() }, { l: 'Örnek veri setini yükle', g: 'Dosya', k: 'örnek demo', fn: sampleData }, { l: 'Projeyi kaydet', g: 'Dosya', k: 'kaydet save', fn: () => needDS() && saveProject() },
     { l: 'Nitel kodlama aracı', g: 'Nitel Analiz', k: 'kodlama kod tema nitel görüşme içerik analizi', fn: () => needDS() && dlgKodlama() }, { l: 'Bibliyometrik veri aç (WoS / Scopus)', g: 'Bibliyometri', k: 'web of science scopus bibliyometri içe aktar yayın', fn: () => dlgBiblio() }, { l: 'Test seçici sihirbazı', g: 'Yardım', k: 'hangi test analiz seç öneri sihirbaz', fn: () => needDS() && wizard() }, { l: 'Vakaları seç / filtrele', g: 'Veri', k: 'filtre select if koşul', fn: () => needDS() && dlgSelect() }, { l: 'Dosyayı böl', g: 'Veri', k: 'split file grup', fn: () => needDS() && dlgSplit() }, { l: 'Vakaları ağırlıklandır', g: 'Veri', k: 'weight ağırlık', fn: () => needDS() && dlgWeight() }, { l: 'Vakaları sırala', g: 'Veri', k: 'sort sırala', fn: () => needDS() && dlgSort() }, { l: 'Dosya birleştir: vaka ekle', g: 'Veri', k: 'merge add cases birleştir', fn: () => needDS() && mergeCases() }, { l: 'Dosya birleştir: değişken ekle', g: 'Veri', k: 'merge match files anahtar', fn: () => needDS() && mergeVars() }, { l: 'Toplulaştır', g: 'Veri', k: 'aggregate grup ortalaması', fn: () => needDS() && dlgAggregate() }, { l: 'Değerleri say', g: 'Dönüştür', k: 'count say', fn: () => needDS() && dlgCount() }, { l: 'Vaka sıralama (rank)', g: 'Dönüştür', k: 'rank sıra yüzdelik çeyrek ntile', fn: () => needDS() && dlgRank() }, { l: 'Otomatik yeniden kodla', g: 'Dönüştür', k: 'autorecode metin kod', fn: () => needDS() && dlgAutorecode() }, { l: 'Görsel gruplama', g: 'Dönüştür', k: 'binning grupla kategori kesim', fn: () => needDS() && dlgBin() }, { l: 'Eksik değerleri değiştir', g: 'Dönüştür', k: 'eksik doldur ortalama replace missing', fn: () => needDS() && dlgReplace() }, { l: 'Aynı değişkene yeniden kodla', g: 'Dönüştür', k: 'recode same', fn: () => needDS() && dlgRecode(true) }, { l: 'Veriyi .sav olarak kaydet', g: 'Dosya', k: 'spss sav kaydet', fn: () => needDS() && saveSav() }, { l: 'Çıktıyı Word\'e aktar', g: 'Dosya', k: 'word docx rapor', fn: () => needDS() && exportDocx() }, { l: 'Çıktıyı Excel\'e aktar', g: 'Dosya', k: 'excel xlsx', fn: () => needDS() && exportXlsx() }, { l: 'Komut penceresi', g: 'Dosya', k: 'syntax komut', fn: () => needDS() && syntaxWindow() },
     { l: 'KVKK: kişisel verileri anonimleştir', g: 'Veri', k: 'kvkk kişisel veri anonim tc kimlik telefon e-posta ad soyad gizlilik etik', fn: () => needDS() && dlgKvkk() }, { l: 'Anket dosyasını dönüştür', g: 'Dönüştür', k: 'anket google forms microsoft forms surveymonkey likert katılıyorum dönüştür içe aktar', fn: () => needDS() && dlgAnket() }, { l: 'Ölçek uyarlama sihirbazı', g: 'Rapor', k: 'ölçek uyarlama geliştirme geçerlik güvenirlik dfa afa sihirbaz', fn: () => dlgOlcekSihirbazi() }, { l: 'Bulgular bölümü oluştur', g: 'Rapor', k: 'bulgular rapor tez apa tablo word', fn: () => needDS() && dlgBulgular() }, { l: 'Yöntem bölümü taslağı', g: 'Rapor', k: 'yöntem method kaynakça verilerin analizi', fn: () => needDS() && dlgYontem() }, { l: 'Analiz denetimi', g: 'Rapor', k: 'denetçi hakem uyarı kontrol varsayım', fn: () => needDS() && dlgDenetim() }, { l: 'Yeniden üretilebilir paket', g: 'Rapor', k: 'osf paylaşım zip yeniden üret', fn: () => reproPaket() }, { l: 'Geri al', g: 'Düzenle', k: 'undo geri ctrl z', fn: () => GERI.geri() }, { l: 'Yinele', g: 'Düzenle', k: 'redo yinele', fn: () => GERI.yinele() }, { l: 'Tarih ve saat sihirbazı', g: 'Dönüştür', k: 'tarih date yaş fark gün ay yıl', fn: () => needDS() && dlgTarih() }, { l: 'Zaman serisi oluştur', g: 'Dönüştür', k: 'lag lead gecikme fark diff create', fn: () => needDS() && dlgZamanSerisi() }, { l: 'Yinelenen vakaları bul', g: 'Veri', k: 'duplicate yinelenen tekrar', fn: () => needDS() && dlgYinelenen() }, { l: 'Rastgele vaka örneklemi', g: 'Veri', k: 'random sample örneklem', fn: () => needDS() && dlgRastgele() }, { l: 'Değişken kümeleri', g: 'Veri', k: 'variable sets küme', fn: () => needDS() && dlgKumeler() },
     { l: 'Veri görünümü', g: 'Görünüm', k: 'tablo data', fn: () => { S.view = 'data'; renderAll(); } }, { l: 'Değişken görünümü', g: 'Görünüm', k: 'variable view etiket', fn: () => { S.view = 'vars'; renderAll(); } }, { l: 'Koyu / açık tema', g: 'Görünüm', k: 'tema dark', fn: toggleTheme }, { l: 'Çıktı dili: Türkçe', g: 'Görünüm', k: 'dil turkish language', fn: () => ciktiDili('tr') }, { l: 'Çıktı dili: English', g: 'Görünüm', k: 'dil ingilizce english language output', fn: () => ciktiDili('en') }];
-  const s = h(`<div class="scrim"><div class="pal"><input placeholder="Analiz veya komut ara… (ör. ki kare, normallik, ters kodla)"><div class="res"></div></div></div>`); document.body.appendChild(s);
+  const s = h(`<div class="scrim"><div class="pal"><input placeholder="Analiz veya komut ara… (ör. ki kare, normallik, meta-regresyon)"><div class="res"></div></div></div>`); document.body.appendChild(s);
   const inp = $('input', s), res = $('.res', s); let sel = 0, list = [];
-  const draw = () => { const q = norm(inp.value); list = items.filter(it => !q || q.split(/\s+/).every(w => norm(it.l + ' ' + it.g + ' ' + it.k).includes(w))); sel = Math.min(sel, Math.max(0, list.length - 1)); res.innerHTML = list.map((it, i) => `<div class="pi ${i === sel ? 'on' : ''}" data-i="${i}">${esc(it.l)}<small>${esc(it.g)}</small></div>`).join('') || '<div class="pi">Sonuç yok</div>'; $$('.pi[data-i]', res).forEach(p => p.onclick = () => go(+p.dataset.i)); };
-  const close = () => s.remove(), go = i => { close(); list[i] && list[i].fn(); };
+  const draw = () => { list = paletSuz(items, inp.value); sel = Math.min(sel, Math.max(0, list.length - 1)); res.innerHTML = list.map((it, i) => `<div class="pi ${i === sel ? 'on' : ''}" data-i="${i}"><span>${esc(it.it.l)}${it.b ? `<em>↳ ${esc(it.b)}</em>` : ''}</span><small>${esc(it.it.g)}</small></div>`).join('') || '<div class="pi">Sonuç yok</div>'; $$('.pi[data-i]', res).forEach(p => p.onclick = () => go(+p.dataset.i)); };
+  const close = () => s.remove(), go = i => { close(); list[i] && list[i].it.fn(); };
   inp.oninput = () => { sel = 0; draw(); }; inp.onkeydown = e => { if (e.key === 'ArrowDown') { sel = Math.min(list.length - 1, sel + 1); draw(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); } else if (e.key === 'Enter') go(sel); else if (e.key === 'Escape') close(); };
   s.onclick = e => { if (e.target === s) close(); }; draw(); inp.focus();
 }

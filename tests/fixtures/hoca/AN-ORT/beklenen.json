@@ -1,0 +1,25 @@
+{
+ "id": "AN-ORT",
+ "baslik": "Tasarım tabanlı ortalama, Taylor varyansı ve tasarım etkisi",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 3 tabaka, tabaka başına 4 birincil örnekleme birimi, birim başına 6 gözlem, toplam 72 (tohum 141). Sonlu evren düzeltmesi uygulanmaz.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "agirlikli_ortalama": 20.6765,
+  "standart_hata": 0.451112,
+  "tasarim_sd": 9,
+  "GA_95": [
+   19.6561,
+   21.697
+  ],
+  "agirlikli_varyans_s2": 7.96193,
+  "deff": 1.84027,
+  "deft": 1.35657,
+  "etkin_orneklem": 39.1246,
+  "Kish_deff_agirlik": 1.1386
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "samplics TaylorEstimator (ortalama ve standart hata)",
+ "en_buyuk_fark": 0.0
+}

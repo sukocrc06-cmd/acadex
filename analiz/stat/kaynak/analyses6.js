@@ -85,20 +85,32 @@ AN.genlin = {
       { t: 'apa', text: DL`${famT} dağılımlı ve ${link} bağlantılı genelleştirilmiş doğrusal model ${ST.pchisqUpper(lr, df) < .05 ? 'anlamlıdır' : 'anlamlı değildir'}, LR χ²(${df}) = ${apaN(lr)}, ${apaP(ST.pchisqUpper(lr, df))}. ` + (m.coefs.slice(1).filter(c => c.p < .05).map(c => `${CH.esc(c.name)} (<i>B</i> = ${apaN(c.b)}${logL ? DL`, Exp(<i>B</i>) = ${apaN(c.eb)}` : ''}, ${apaP(c.p)})`).join('; ') || 'Anlamlı yordayıcı bulunmamıştır') + '.' }];
   }
 };
+/* 28.12.2026 sabit etki testleri: Satterthwaite t / F (varsayılan) ya da Wald z. Dönen: { coefs, blok, ist(c) } */
+const KARMA_TEST = { key: 'test', label: 'Sabit etki testleri', type: 'select', def: 'satt', choices: [['satt', 'Satterthwaite serbestlik derecesi (t ve F)'], ['wald', 'Wald z (eski sürümlerdeki yöntem)']] };
+function sabitEtkiler(m, sp, groups) {
+  const S = sp.o.test === 'wald' ? null : m.sat(), st = !!S, coefs = st ? ST.satterKatsayi(m.coefs, S) : m.coefs, sdY = v => isFinite(v) && v < 1e6 ? fmtN(v) : '∞';
+  const foot = [st ? 'Serbestlik dereceleri Satterthwaite yöntemiyle hesaplanmıştır (R lmerTest ve SPSS ile aynı yaklaşım). Acadex Stat 2.0 ve önceki sürümler Wald z kullanıyordu; eski çıktılardaki p değerleri bu nedenle farklı olabilir.' : 'Testler Wald z istatistiğine dayalıdır; grup sayısı azsa p değerleri olduğundan küçük çıkar.'];
+  if (st && S.tekil) foot.push('Bir varyans parametresi sıfır sınırında kestirildi; serbestlik derecesi hesabına katılmadı.');
+  const blok = [{ t: 'table', title: 'Sabit Etkilerin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', ...(st ? ['sd', 't'] : ['z']), 'p', '%95 GA alt', '%95 GA üst']], rows: coefs.map(c => [cell(c.name, 'rh'), fmtN(c.b), fmtN(c.se), ...(st ? [sdY(c.df), fmtN(c.t)] : [fmtN(c.z)]), sigC(c.p), fmtN(c.lo), fmtN(c.hi)]), rh: 1, foot }];
+  if (st && groups.some(g => g.n > 1)) { let off = 1; const R = groups.map(g => { const ix = Array.from({ length: g.n }, (_, i) => off + i); off += g.n; return { g, F: S.F(ix) }; }).filter(x => x.F);
+    if (R.length) blok.unshift({ t: 'table', title: 'Sabit Etkilerin Testleri (Tip III)', head: [['Etki', 'sd1', 'sd2', 'F', 'p']], rows: R.map(x => [cell(x.g.name, 'rh'), x.F.df1, sdY(x.F.df2), fmtN(x.F.F), sigC(x.F.p)]), rh: 1 }); }
+  if (sp.o.test !== 'wald' && !st) blok.push({ t: 'note', text: 'Satterthwaite serbestlik derecesi bu modelde hesaplanamadı; Wald z sonuçları verildi.' });
+  return { coefs, blok, ist: c => st ? `<i>t</i>(${isFinite(c.df) && c.df < 1e6 ? apaN(c.df, 1) : '∞'}) = ${apaN(c.t)}` : `<i>z</i> = ${apaN(c.z)}` };
+}
 AN.mixed = {
   title: 'Karma Doğrusal Model (rastgele kesişim)', group: G6.glz, icon: 'u₀', keys: 'karma model mixed çok düzeyli multilevel hiyerarşik doğrusal rastgele etki icc sınıf okul',
-  help: '<p><b>Ne zaman?</b> Gözlemler gruplar içinde iç içe geçmişse (öğrenciler sınıflarda, ölçümler kişilerde). Grup farklılıkları rastgele kesişim olarak modellenir; ICC, varyansın ne kadarının gruplar arasında olduğunu gösterir.</p><p>Tahmin yöntemi REML (SPSS varsayılanı). Bu sürüm rastgele kesişimli modelleri destekler.</p>',
-  fields: [{ key: 'dep', label: 'Bağımlı değişken', multi: false, min: 1, numeric: true }, { key: 'grp', label: 'Gruplama (denekler / kümeler)', multi: false, min: 1 }, { key: 'fac', label: 'Sabit faktörler', multi: true, min: 0, opt: true }, { key: 'cov', label: 'Sabit kovaryatlar', multi: true, min: 0, opt: true, numeric: true }], opts: [],
+  help: '<p><b>Ne zaman?</b> Gözlemler gruplar içinde iç içe geçmişse (öğrenciler sınıflarda, ölçümler kişilerde). Grup farklılıkları rastgele kesişim olarak modellenir; ICC, varyansın ne kadarının gruplar arasında olduğunu gösterir.</p><p>Tahmin yöntemi REML (SPSS varsayılanı). Sabit etkiler Satterthwaite serbestlik dereceli t ve F testiyle sınanır; isterseniz Wald z seçilebilir.</p>',
+  fields: [{ key: 'dep', label: 'Bağımlı değişken', multi: false, min: 1, numeric: true }, { key: 'grp', label: 'Gruplama (denekler / kümeler)', multi: false, min: 1 }, { key: 'fac', label: 'Sabit faktörler', multi: true, min: 0, opt: true }, { key: 'cov', label: 'Sabit kovaryatlar', multi: true, min: 0, opt: true, numeric: true }], opts: [KARMA_TEST],
   run(sp) {
     const Y = DS.get(sp.f.dep[0]), Gv = DS.get(sp.f.grp[0]), fac = (sp.f.fac || []).map(DS.get).filter(Boolean), cov = (sp.f.cov || []).map(DS.get).filter(Boolean); if (!Y || !Gv) return [];
     const rows = allRows().filter(r => validNum(Y, r) && okRow(Gv, r) && cov.every(it => validNum(it, r)) && fac.every(it => okRow(it, r))); const D = designMatrix(fac, cov, rows), g = rows.map(r => String(Gv.col[r]));
     if (new Set(g).size < 3) return [{ t: 'note', text: 'En az 3 grup gerekir.' }];
-    const m = ST.mixedRI(nums(Y, rows), D.X, D.names, g), z = m.coefs;
+    const m = ST.mixedRI(nums(Y, rows), D.X, D.names, g), E = sabitEtkiler(m, sp, D.S.groups), z = E.coefs;
     return [{ t: 'table', title: 'Model Boyutu', head: [['', 'Düzey sayısı', 'Parametre sayısı']], rows: [[cell('Sabit etkiler', 'rh'), '', m.p], [cell(DL`Rastgele kesişim (${Gv.v.name})`, 'rh'), m.G, 1], [cell('Artık', 'rh'), '', 1], [cell('Toplam N', 'rh'), m.n, m.p + 2]], rh: 1 },
       { t: 'table', title: 'Bilgi Ölçütleri', head: [['', 'Değer']], rows: [[cell('−2 Kısıtlı log olabilirlik', 'rh'), fmtN(m.m2)], [cell('Akaike (AIC)', 'rh'), fmtN(m.aic)], [cell('Schwarz (BIC)', 'rh'), fmtN(m.bic)]], rh: 1 },
-      { t: 'table', title: 'Sabit Etkilerin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', 'z', 'p', '%95 GA alt', '%95 GA üst']], rows: z.map(c => [cell(c.name, 'rh'), fmtN(c.b), fmtN(c.se), fmtN(c.z), sigC(c.p), fmtN(c.lo), fmtN(c.hi)]), rh: 1, foot: ['Testler Wald z istatistiğine dayalıdır. SPSS Satterthwaite serbestlik derecesiyle t testi kullanır; grup sayısı azsa p değerleri hafif farklı olabilir.'] },
+      ...E.blok,
       { t: 'table', title: 'Kovaryans Parametrelerinin Tahminleri', head: [['Parametre', 'Tahmin', 'SH', 'Wald Z', 'p']], rows: [[cell('Artık', 'rh'), fmtN(m.s2e), fmtN(m.seE), fmtN(m.s2e / m.seE), fmtP(2 * (1 - ST.pnorm(m.s2e / m.seE)))], [cell(DL`Kesişim varyansı [${Gv.v.name}]`, 'rh'), fmtN(m.s2u), fmtN(m.seU), fmtN(m.s2u / m.seU), fmtP(2 * (1 - ST.pnorm(m.s2u / m.seU)))], [cell('ICC', 'rh'), cell(fmtN(m.icc), 'sig'), '', '', '']], rh: 1, foot: ['ICC = kesişim varyansı / (kesişim varyansı + artık varyans).'] },
-      { t: 'apa', text: DL`${titleL(Y.v)} için ${titleL(Gv.v)} düzeyinde rastgele kesişimli karma doğrusal model REML ile tahmin edilmiştir (<i>N</i> = ${m.n}, ${m.G} grup). Sınıf içi korelasyon ICC = ${apaR(m.icc)}; toplam varyansın yüzde ${(100 * m.icc).toFixed(1)} kadarı gruplar arasındadır. ` + (z.slice(1).filter(c => c.p < .05).map(c => DL`${CH.esc(c.name)} (<i>b</i> = ${apaN(c.b)}, <i>SH</i> = ${apaN(c.se)}, ${apaP(c.p)})`).join('; ') || 'Sabit etkilerden hiçbiri anlamlı değildir') + '.' }];
+      { t: 'apa', text: DL`${titleL(Y.v)} için ${titleL(Gv.v)} düzeyinde rastgele kesişimli karma doğrusal model REML ile tahmin edilmiştir (<i>N</i> = ${m.n}, ${m.G} grup). Sınıf içi korelasyon ICC = ${apaR(m.icc)}; toplam varyansın yüzde ${(100 * m.icc).toFixed(1)} kadarı gruplar arasındadır. ` + (z.slice(1).filter(c => c.p < .05).map(c => DL`${CH.esc(c.name)} (<i>b</i> = ${apaN(c.b)}, <i>SH</i> = ${apaN(c.se)}, ${E.ist(c)}, ${apaP(c.p)})`).join('; ') || 'Sabit etkilerden hiçbiri anlamlı değildir') + '.' }];
   }
 };
 

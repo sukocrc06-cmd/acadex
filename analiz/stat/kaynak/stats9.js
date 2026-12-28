@@ -85,12 +85,13 @@ Object.assign(ST, (() => {
     const Lam = lamOf(opt.x), s = cozum(Lam), s2 = s.Q / (N - p), D = Lam.map(r => r.map(v => v * s2)), m2 = opt.f;
     /* kovaryans parametrelerinin SH'si: −2 log L_R'nin (σ², D) üzerinden sayısal Hessian'ı */
     const par = yapi === 'un' ? [s2, D[0][0], D[0][1], D[1][1]] : [s2, D[0][0], D[1][1]];
-    const m2p = q => { const sg = q[0], Dm = yapi === 'un' ? [[q[1], q[2]], [q[2], q[3]]] : [[q[1], 0], [0, q[2]]]; if (sg <= 0) return 1e300; const r = cozum(Dm.map(row => row.map(v => v / sg))); if (!r) return 1e300; return (N - p) * Math.log(2 * Math.PI) + (N - p) * Math.log(sg) + r.ldV + r.ldX - p * Math.log(sg) + r.Q / sg; };
+    const m2p = q => { const sg = q[0], Dm = yapi === 'un' ? [[q[1], q[2]], [q[2], q[3]]] : [[q[1], 0], [0, q[2]]]; if (sg <= 0) return 1e300; const r = cozum(Dm.map(row => row.map(v => v / sg))); if (!r) return 1e300; return (N - p) * Math.log(2 * Math.PI) + (N - p) * Math.log(sg) + r.ldV + r.ldX + r.Q / sg; };   /* 28.12.2026: p·log(σ²) iki kez düşülüyordu; varyans SH'leri düzeltildi */
     const k = par.length, H = Array.from({ length: k }, () => new Array(k).fill(0)), hh = par.map(v => 1e-4 * Math.max(Math.abs(v), 1e-3));
     for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { const e = (a, c) => { const q = par.slice(); q[i] += a; q[j] += c; return m2p(q); }; H[i][j] = (e(hh[i], hh[j]) - e(hh[i], -hh[j]) - e(-hh[i], hh[j]) + e(-hh[i], -hh[j])) / (4 * hh[i] * hh[j]); }
     const Hi = LA.inv(H), seP = par.map((_, i) => Hi ? Math.sqrt(Math.max(0, 2 * Hi[i][i])) : NaN);
     const coefs = s.b.map((v, j) => { const se = Math.sqrt(s2 * s.XVXi[j][j]), zz = v / se; return { name: names[j], b: v, se, z: zz, p: 2 * (1 - pnorm(Math.abs(zz))), lo: v - 1.959963984540054 * se, hi: v + 1.959963984540054 * se }; });
-    const npar = p + k; return { coefs, s2, D, seP, par, m2, aic: m2 + 2 * k, bic: m2 + k * Math.log(N - p), N, G: G.length, p, k, yapi };
+    const npar = p + k; return { coefs, s2, D, seP, par, m2, aic: m2 + 2 * k, bic: m2 + k * Math.log(N - p), N, G: G.length, p, k, yapi,
+      sat: () => ST.satter([s2, ...opt.x], q => { const r = cozum(lamOf(q.slice(1))); return r ? (N - p) * Math.log(2 * Math.PI * q[0]) + r.ldV + r.ldX + r.Q / q[0] : NaN; }, q => cozum(lamOf(q.slice(1))).XVXi.map(r => Array.from(r, v => v * q[0])), s.b) };
   }
 
   /* ---------- ARIMA: kesin en çok olabilirlik ---------- */

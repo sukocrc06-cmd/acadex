@@ -1,0 +1,28 @@
+{
+ "id": "KL-TANI",
+ "baslik": "Tanı testi doğruluk ölçütleri (2x2 tablo)",
+ "veri_notu": "Yapay veri: doğru pozitif 45, yanlış negatif 5, yanlış pozitif 10, doğru negatif 90.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "duyarlilik": 0.9,
+  "duyarlilik_Wilson_GA": [
+   0.786398,
+   0.956524
+  ],
+  "ozgulluk": 0.9,
+  "ozgulluk_Wilson_GA": [
+   0.825634,
+   0.944771
+  ],
+  "PPD": 0.818182,
+  "NPD": 0.947368,
+  "LR_arti": 9.0,
+  "LR_eksi": 0.111111,
+  "dogruluk": 0.9,
+  "Youden_J": 0.8,
+  "tanisal_odds_orani": 81.0
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "Wilson aralıkları statsmodels proportion_confint ile doğrulandı",
+ "en_buyuk_fark": 1.11e-16
+}

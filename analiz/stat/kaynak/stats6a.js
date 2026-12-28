@@ -114,7 +114,9 @@ Object.assign(ST, (() => {
     const Ci = LA.inv(Hm.map(r => r.map(v => -v)));
     const coefs = best.b.map((v, j) => { const se = Math.sqrt(best.Ai[j][j] * s2e), zz = v / se; return { name: j ? names[j - 1] : '(Sabit)', b: v, se, z: zz, p: 2 * (1 - pnorm(Math.abs(zz))), lo: v - z * se, hi: v + z * se }; });
     const m2 = -2 * best.reml, k = p + 2;
-    return { coefs, s2e, s2u, seE: Ci ? Math.sqrt(Math.max(0, Ci[0][0])) : NaN, seU: Ci ? Math.sqrt(Math.max(0, Ci[1][1])) : NaN, icc: s2u / (s2u + s2e), m2, aic: m2 + 4, bic: m2 + 2 * Math.log(n - p), G: G.length, n, p };
+    return { coefs, s2e, s2u, seE: Ci ? Math.sqrt(Math.max(0, Ci[0][0])) : NaN, seU: Ci ? Math.sqrt(Math.max(0, Ci[1][1])) : NaN, icc: s2u / (s2u + s2e), m2, aic: m2 + 4, bic: m2 + 2 * Math.log(n - p), G: G.length, n, p,
+      /* 28.12.2026 Satterthwaite: parametreler (σ², θ), σu² = θ²σ² (stats12.js) */
+      sat: () => ST.satter([s2e, Math.sqrt(best.gam)], q => -2 * remlAt(q[0], q[1] * q[1] * q[0]), q => fit(q[1] * q[1]).Ai.map(r => Array.from(r, v => v * q[0])), best.b) };
   }
 
   /* ---------- eğri tahmini ---------- */

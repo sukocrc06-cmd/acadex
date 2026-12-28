@@ -1,0 +1,40 @@
+{
+ "id": "DG-METAREG",
+ "baslik": "Karma etkili meta-regresyon, tek moderatör",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 10 çalışma, bir sürekli moderatör.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "Q_E": 17.3221,
+  "tau2_DL": 0.0216686,
+  "katsayilar_DL": [
+   -0.162035,
+   0.158283
+  ],
+  "se_DL": [
+   0.139001,
+   0.0349264
+  ],
+  "tau2_REML": 0.02088,
+  "katsayilar_REML": [
+   -0.161914,
+   0.158185
+  ],
+  "se_REML": [
+   0.137794,
+   0.0346246
+  ],
+  "Knapp_Hartung_s2": 0.921064,
+  "se_REML_Knapp_Hartung": [
+   0.132244,
+   0.03323
+  ],
+  "Q_moderatorsuz": 54.1682,
+  "tau2_moderatorsuz_DL": 0.094932,
+  "R2_DL": 0.771746
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "PyMARE DerSimonianLaird ve VarianceBasedLikelihoodEstimator(REML)",
+ "en_buyuk_fark": 6.16e-09
+}

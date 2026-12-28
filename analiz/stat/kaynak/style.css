@@ -196,6 +196,7 @@ table.ot{border-collapse:collapse;font-size:.82rem;min-width:280px}
 .pal .res{max-height:52vh;overflow:auto;padding:6px}
 .pal .pi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer}
 .pal .pi.on{background:var(--sel)}
+.pal .pi em{display:block;font-style:normal;font-size:.78rem;color:var(--mute);margin-top:2px}
 .pal .pi small{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--faint)}
 .dlg{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:84vh}
 .dlg .dr-b{padding:16px 18px}

@@ -1,0 +1,69 @@
+{
+ "id": "GR-MIMIC",
+ "baslik": "MIMIC modeli ve doğrudan etki (madde yanlılığı) testi",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 400 gözlem, tek gizil değişken, dört gösterge (y1 işaretleyici, yükü 1), iki ortak değişken (grup 0/1 ve x2), tohum 2027. Kovaryans matrisi N-1 bölenli, ki-kare = (N-1) x F. M1 modeli grup değişkeninden y4 göstergesine doğrudan yol ekler.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "yukler_y2_y3_y4": [
+   0.845509,
+   1.16502,
+   1.02204
+  ],
+  "gamma_grup_x2": [
+   0.614721,
+   0.218554
+  ],
+  "se_gamma": [
+   0.0837067,
+   0.0383566
+  ],
+  "z_gamma": [
+   7.34375,
+   5.69796
+  ],
+  "p_gamma": [
+   2.07692e-13,
+   1.21251e-08
+  ],
+  "psi": 0.563993,
+  "hata_varyanslari": [
+   0.426813,
+   0.318583,
+   0.353975,
+   0.309242
+  ],
+  "std_yukler": [
+   0.791097,
+   0.784647,
+   0.855822,
+   0.840753
+  ],
+  "std_gamma": [
+   0.364157,
+   0.278556
+  ],
+  "R2_gizil": 0.209974,
+  "ki_kare": 18.9034,
+  "sd": 8,
+  "p": 0.0153847,
+  "ki_kare_N_carpanli": 18.9508,
+  "CFI": 0.9889,
+  "RMSEA": 0.0584454,
+  "temel_model_ki_kare": 996.255,
+  "temel_model_sd": 14,
+  "M1_dogrudan_etki_grup_y4": 0.261923,
+  "M1_se": 0.0691962,
+  "M1_z": 3.78522,
+  "M1_p": 0.000153572,
+  "M1_ki_kare": 4.9424,
+  "M1_sd": 7,
+  "fark_ki_kare": 13.961,
+  "fark_sd": 1,
+  "fark_p": 0.000186639
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "iki ayrı hesap yolu (kovaryans yapısı ve ham veriden koşullu olabilirlik) birbiriyle karşılaştırıldı, tek faktörlü DFA özel durumunda yükler ve hata varyansları scikit-learn FactorAnalysis ile karşılaştırıldı (en büyük fark 5.7e-08). MIMIC sonuçları R lavaan ile ayrıca doğrulanmalı",
+ "en_buyuk_fark": 1.08e-07
+}

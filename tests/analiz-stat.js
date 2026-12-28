@@ -298,7 +298,7 @@ t('T4 Harman = numpy (korelasyon matrisinin ilk özdeğeri / p), tam vaka; ondal
 });
 t('T5 Stat arayüzü: Veri ▸ KVKK, Dönüştür ▸ anket, Analiz ▸ evren ve Harman, Word biçimi; Word tablosunda ondalık virgül ve bölüm numarası', () => {
   const app = read(K + 'app.js'), ek = read(K + 'ek12.js'), d5 = read(K + 'data5.js'); ["() => needDS() && dlgKvkk()", "() => needDS() && dlgAnket()", "openAnalysis('evren')", "openAnalysis('harman')", "TRA.wordAyarDiyalog(statTra)"].forEach((k) => assert.ok(app.includes(k), k));
-  assert.match(ek, /AN\.evren = \{/); assert.match(ek, /AN\.harman = \{/); assert.match(ek, /GERI\.kaydet\(\)/); assert.match(d5, /DOC_VRG = TRA\.wordAyar\(\)\.ondalik === ','/); assert.match(d5, /Tablo \$\{TRA\.tabloNo\(tno\)\}/);
+  assert.match(ek, /AN\.evren = \{/); assert.match(ek, /AN\.harman = \{/); assert.match(ek, /GERI\.kaydet\(\)/); assert.match(d5, /DOC_VRG = !DIL\.en && TRA\.wordAyar\(\)\.ondalik === ','/); assert.match(d5, /\$\{TRA\.tabloNo\(tno\)\}/);
 });
 
 /* ---- 20.12.2026: ⓘ bilgi penceresi (analiz/ortak/bilgi.js) + yeni yöntemler (karar.js, ek13.js); başvuru tests/fixtures/stat-karar-ref.py ---- */
