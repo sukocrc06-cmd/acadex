@@ -1,0 +1,31 @@
+{
+ "id": "KL-BA",
+ "baslik": "Bland-Altman uyum analizi",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: aynı 20 örnekte iki ölçüm yöntemi (tohum 101). Fark = yontem_a eksi yontem_b.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "yanlilik": -6.15,
+  "sd_fark": 6.81032,
+  "alt_sinir": -19.4982,
+  "ust_sinir": 7.19824,
+  "yanlilik_GA": [
+   -9.33733,
+   -2.96267
+  ],
+  "alt_sinir_GA": [
+   -25.0189,
+   -13.9776
+  ],
+  "ust_sinir_GA": [
+   1.67762,
+   12.7189
+  ],
+  "oransal_yanlilik_egim": -0.0222871,
+  "oransal_yanlilik_p": 0.647406
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "tek örneklem t güven aralığı scipy ile doğrulandı",
+ "en_buyuk_fark": 0.0
+}

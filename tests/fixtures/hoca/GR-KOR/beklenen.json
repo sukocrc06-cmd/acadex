@@ -1,0 +1,48 @@
+{
+ "id": "GR-KOR",
+ "baslik": "Korelasyonların karşılaştırılması: bağımsız gruplar (Fisher z) ve bağımlı korelasyonlar (Williams t)",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: üç bağımsız grup (50, 65 ve 80 gözlem, tohum 2030) ve bağımlı korelasyonlar için 90 gözlemli ayrı bir örneklem (y, x1, x2).",
+ "veri_dosyalari": [
+  "veri.csv",
+  "bagimli.csv"
+ ],
+ "beklenen": {
+  "n": [
+   50,
+   65,
+   80
+  ],
+  "r": [
+   0.42319,
+   0.647809,
+   0.646513
+  ],
+  "fisher_z": [
+   0.451572,
+   0.771514,
+   0.769285
+  ],
+  "iki_grup_z": -1.65426,
+  "iki_grup_p": 0.0980751,
+  "fark_r1_eksi_r2": -0.224619,
+  "fark_GA_Zou": [
+   -0.51102,
+   0.0400447
+  ],
+  "uc_grup_ki_kare": 3.56783,
+  "uc_grup_sd": 2,
+  "uc_grup_p": 0.167979,
+  "ortak_r": 0.597819,
+  "bagimli_r_y_x1": 0.59994,
+  "bagimli_r_y_x2": 0.236779,
+  "bagimli_r_x1_x2": 0.244452,
+  "Williams_t": 3.36478,
+  "Williams_sd": 87,
+  "Williams_p": 0.00114134,
+  "benzetim_H0_ret_orani": 0.0501,
+  "benzetim_tekrar": 20000
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "iki ve üç grup istatistikleri statsmodels combine_effects homojenlik testiyle doğrulandı. Zou güven aralığı ve Williams t yalnızca belge formülü. Williams t ayrıca benzetimle denetlendi (H0 altında yüzde 5 düzeyinde ret oranı)",
+ "en_buyuk_fark": 2.61e-15
+}

@@ -1,0 +1,26 @@
+{
+ "id": "KL-PB",
+ "baslik": "Passing-Bablok regresyonu",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: aynı 20 örnekte iki ölçüm yöntemi (tohum 101). x = yontem_a, y = yontem_b. Veri KL-BA klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "egim_sayisi_N": 190,
+  "K": 8,
+  "egim": 1.00821,
+  "kesisim": 4.16499,
+  "C": 60.4101,
+  "M1": 65,
+  "M2": 126,
+  "egim_GA": [
+   0.917981,
+   1.16019
+  ],
+  "kesisim_GA": [
+   -13.707,
+   15.4691
+  ]
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok (R mcr ile ayrıca doğrulanmalı)",
+ "en_buyuk_fark": null
+}

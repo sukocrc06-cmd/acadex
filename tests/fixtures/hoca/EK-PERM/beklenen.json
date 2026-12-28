@@ -1,0 +1,18 @@
+{
+ "id": "EK-PERM",
+ "baslik": "Kesin permütasyon testi ve Yuen budanmış ortalama testi",
+ "veri_notu": "Yapay veri: grup 1 = 12.1, 14.3, 11.8, 15.2, 13.9, 16.4. Grup 2 = 10.2, 11.5, 12.9, 9.8, 11.1, 10.7. Budama oranı 0.2.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "ortalama_farki": 2.91667,
+  "permutasyon_sayisi": 924,
+  "uc_deger_sayisi": 10,
+  "p_permutasyon": 0.0108225,
+  "Yuen_t": 3.0339,
+  "Yuen_sd": 4.03545,
+  "Yuen_p": 0.0381919
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "scipy permutation_test (kesin) ve ttest_ind (trim=0.2, equal_var=False)",
+ "en_buyuk_fark": 0.0
+}

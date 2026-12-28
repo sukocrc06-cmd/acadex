@@ -1,0 +1,18 @@
+{
+ "id": "DG-DIF",
+ "baslik": "Mantel-Haenszel DIF analizi",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 puan katmanı, tek madde.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "alfa_MH": 2.20062,
+  "ki_kare_MH": 8.66299,
+  "p": 0.00324737,
+  "delta_MH": -1.85354,
+  "ETS_sinifi": "C"
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels StratifiedTable (oddsratio_pooled, test_null_odds correction=True)",
+ "en_buyuk_fark": 6.15e-16
+}

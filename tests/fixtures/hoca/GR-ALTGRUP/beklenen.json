@@ -1,0 +1,78 @@
+{
+ "id": "GR-ALTGRUP",
+ "baslik": "Alt grup analizi: alt grup etkileri, etkileşim testi ve heterojenlik",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 300 gözlem, ikili tedavi, üç düzeyli alt grup (A referans), sürekli sonuç y ve ikili sonuç olay, tohum 2028.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "altgrup_n_A_B_C": [
+   134,
+   99,
+   67
+  ],
+  "etki_A_B_C": [
+   -1.99659,
+   6.162,
+   8.02728
+  ],
+  "se_A_B_C": [
+   1.75827,
+   2.0425,
+   2.51374
+  ],
+  "GA_alt_A_B_C": [
+   -5.45697,
+   2.14223,
+   3.08007
+  ],
+  "GA_ust_A_B_C": [
+   1.4638,
+   10.1818,
+   12.9745
+  ],
+  "etkilesim_F": 7.23324,
+  "etkilesim_sd": [
+   2,
+   294
+  ],
+  "etkilesim_p": 0.000857995,
+  "genel_etki": 2.9131,
+  "genel_etki_se": 1.20188,
+  "ayri_kestirim_etki_A_B_C": [
+   -1.99659,
+   6.162,
+   8.02728
+  ],
+  "ayri_kestirim_se_A_B_C": [
+   1.73579,
+   1.98801,
+   2.67234
+  ],
+  "Cochran_Q": 14.3221,
+  "Q_sd": 2,
+  "Q_p": 0.000776221,
+  "I2": 0.860356,
+  "lojistik_OR_A_B_C": [
+   0.881119,
+   2.22506,
+   2.30769
+  ],
+  "lojistik_OR_GA_alt": [
+   0.441036,
+   0.991429,
+   0.851149
+  ],
+  "lojistik_OR_GA_ust": [
+   1.76033,
+   4.99371,
+   6.25677
+  ],
+  "lojistik_etkilesim_LR": 3.91142,
+  "lojistik_etkilesim_sd": 2,
+  "lojistik_etkilesim_p": 0.141464
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels OLS ve Logit (t_test, compare_f_test, olabilirlik oranı) ve combine_effects (Q)",
+ "en_buyuk_fark": 7.32e-15
+}

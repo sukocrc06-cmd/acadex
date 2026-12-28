@@ -1,0 +1,66 @@
+{
+ "id": "GR-CHOW",
+ "baslik": "Regresyonun iki grup arasında karşılaştırılması: Chow testi ve eğimlerin eşitliği",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: iki grup (60 ve 70 gözlem), iki açıklayıcı, tohum 2029. Sabit dahil katsayı sayısı 3.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "n1": 60,
+  "n2": 70,
+  "katsayilar_grup1": [
+   2.13324,
+   1.33764,
+   -0.613455
+  ],
+  "katsayilar_grup2": [
+   2.97828,
+   0.844069,
+   -0.707343
+  ],
+  "KT_havuz": 177.707,
+  "KT_grup1": 65.4688,
+  "KT_grup2": 78.7159,
+  "KT_ortak_egim": 153.266,
+  "Chow_F": 9.6098,
+  "Chow_sd": [
+   3,
+   124
+  ],
+  "Chow_p": 9.43044e-06,
+  "egim_esitligi_F": 3.90487,
+  "egim_esitligi_sd": [
+   2,
+   124
+  ],
+  "egim_esitligi_p": 0.0226674,
+  "katsayi_farki_sabit_x1_x2": [
+   0.845036,
+   -0.493573,
+   -0.0938884
+  ],
+  "fark_se": [
+   0.190224,
+   0.178227,
+   0.209098
+  ],
+  "fark_t": [
+   4.44233,
+   -2.76935,
+   -0.449016
+  ],
+  "fark_p": [
+   1.94733e-05,
+   0.00648013,
+   0.654204
+  ],
+  "ayri_varyansli_z": [
+   4.44631,
+   -2.77117,
+   -0.448974
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels OLS (etkileşimli model, compare_f_test). Ayrı varyanslı z yalnızca belge formülü",
+ "en_buyuk_fark": 3.18e-15
+}

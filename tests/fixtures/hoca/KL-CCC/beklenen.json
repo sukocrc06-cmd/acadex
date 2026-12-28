@@ -1,0 +1,14 @@
+{
+ "id": "KL-CCC",
+ "baslik": "Lin uyum korelasyon katsayısı",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: aynı 20 örnekte iki ölçüm yöntemi (tohum 101). Varyans ve kovaryanslar N bölenlidir. Veri KL-BA klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "CCC": 0.962213,
+  "Pearson_r": 0.979544,
+  "yanlilik_duzeltme_Cb": 0.982307
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

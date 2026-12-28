@@ -8,7 +8,7 @@
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname;
-const SIRA = ['stats.js', 'stats2.js', 'io.js', '../../ortak/cikti-dili.js', 'stat-dil.js', 'charts.js', 'analyses.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js', 'stats11.js', 'stats12.js', 'analyses2.js', 'analyses3.js', 'analyses4.js', '../../ortak/sav-yaz.js', 'data5.js', 'analyses6.js', 'analyses7.js', 'analyses9.js', 'analyses10.js', 'analyses11.js', 'analyses12.js', 'ek7.js', 'ek8.js', 'ek11.js', '../../ortak/tr-araclar.js', '../../ortak/kaynakca.js', '../../ortak/marka.js', '../../ortak/kurulum.js', '../../ortak/bilgi.js', 'ek12.js', 'karar.js', 'ek13.js', 'guc-kopru.js', 'app.js'];
+const SIRA = ['stats.js', 'stats2.js', 'io.js', '../../ortak/cikti-dili.js', 'stat-dil.js', 'charts.js', 'analyses.js', 'stats3.js', 'stats4.js', 'stats6a.js', 'stats6b.js', 'stats7.js', 'stats9.js', 'stats10.js', 'stats11.js', 'stats12.js', 'stats13.js', 'analyses2.js', 'analyses3.js', 'analyses4.js', '../../ortak/sav-yaz.js', 'data5.js', 'analyses6.js', 'analyses7.js', 'analyses9.js', 'analyses10.js', 'analyses11.js', 'analyses12.js', 'analyses13.js', 'ek7.js', 'ek8.js', 'ek11.js', '../../ortak/tr-araclar.js', '../../ortak/kaynakca.js', '../../ortak/marka.js', '../../ortak/kurulum.js', '../../ortak/bilgi.js', 'ek12.js', 'karar.js', 'ek13.js', 'guc-kopru.js', 'app.js'];
 const oku = (f) => fs.readFileSync(path.join(A, f), 'utf8').replace(/\r\n/g, '\n');
 const uret = () => {
   const js = SIRA.map(oku).join('\n')

@@ -1,0 +1,25 @@
+{
+ "id": "KL-TOST",
+ "baslik": "Eşdeğerlik testi (TOST), Welch",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: iki bağımsız grup (25 ve 30 gözlem, tohum 303). Eşdeğerlik sınırları -4 ve 4.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "fark": -0.156,
+  "se": 1.62641,
+  "sd": 51.5554,
+  "t_alt": 2.36348,
+  "t_ust": -2.55532,
+  "p_alt": 0.010955,
+  "p_ust": 0.00680012,
+  "p_TOST": 0.010955,
+  "GA_90": [
+   -2.88016,
+   2.56816
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels ttost_ind (usevar=unequal)",
+ "en_buyuk_fark": 5.64e-15
+}

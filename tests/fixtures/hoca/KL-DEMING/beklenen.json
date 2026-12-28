@@ -1,0 +1,14 @@
+{
+ "id": "KL-DEMING",
+ "baslik": "Deming regresyonu, hata varyansı oranı 1",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: aynı 20 örnekte iki ölçüm yöntemi (tohum 101). x = yontem_a, y = yontem_b. Veri KL-BA klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "egim": 1.02278,
+  "kesisim": 3.1973,
+  "egim_jackknife_se": 0.0399435
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "scipy.odr ortogonal regresyon",
+ "en_buyuk_fark": 0.000101
+}

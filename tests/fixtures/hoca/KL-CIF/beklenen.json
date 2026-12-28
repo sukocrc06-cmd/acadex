@@ -1,0 +1,19 @@
+{
+ "id": "KL-CIF",
+ "baslik": "Kümülatif insidans işlevi (olay türü 1)",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 30 kişi, bağ yok, durum 0 sansür, 1 ilgilenilen olay, 2 yarışan olay (tohum 404).",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "CIF_15_gozlemden_sonra": 0.306866,
+  "CIF_son": 0.886984,
+  "olay1_sayisi": 14,
+  "olay2_sayisi": 3,
+  "sansur_sayisi": 13,
+  "tum_olaylar_KM_son": 0.0
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "lifelines AalenJohansenFitter",
+ "en_buyuk_fark": 1.11e-16
+}

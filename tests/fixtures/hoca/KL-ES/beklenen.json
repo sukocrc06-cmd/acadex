@@ -1,0 +1,34 @@
+{
+ "id": "KL-ES",
+ "baslik": "Eğilim skoru eşleştirme (1:1, yerine koymadan, kaliper 0.2 sd) ve ters olasılık ağırlığı",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 150 kişi, 3 ortak değişken (tohum 505). Eşleştirme sırası: tedavi grubu eğilim skoruna göre büyükten küçüğe, her biri için logit uzaklığı en küçük boştaki kontrol, eşitlikte ilk sıradaki.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "lojistik_katsayilar": [
+   -0.558168,
+   0.961783,
+   -0.551867,
+   0.414958
+  ],
+  "kaliper": 0.238372,
+  "tedavi_sayisi": 57,
+  "eslesen_cift": 43,
+  "SMD_once": [
+   0.780916,
+   -0.415486,
+   0.34574
+  ],
+  "SMD_sonra": [
+   0.0246847,
+   -0.102392,
+   -0.127706
+  ],
+  "ATT_eslestirme": 1.71526,
+  "ATE_IPTW_Hajek": 2.10129
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "lojistik katsayılar statsmodels Logit ile kestirildi. Eşleştirme adımları yalnızca belge algoritması (R MatchIt ile ayrıca doğrulanmalı)",
+ "en_buyuk_fark": null
+}

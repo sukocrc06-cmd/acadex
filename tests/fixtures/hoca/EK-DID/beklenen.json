@@ -1,0 +1,17 @@
+{
+ "id": "EK-DID",
+ "baslik": "Fark-farklar kestirimi (2x2)",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 2 grup, 2 dönem, hücre başına 20 gözlem (tohum 131).",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "etki": 1.9145,
+  "se": 0.849061,
+  "t": 2.25484,
+  "dort_ortalamadan_etki": 1.9145
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "regresyon katsayısı dört grup ortalamasından hesaplanan farkla doğrulandı",
+ "en_buyuk_fark": 1.04e-15
+}
