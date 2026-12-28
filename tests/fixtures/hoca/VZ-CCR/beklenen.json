@@ -1,0 +1,91 @@
+{
+ "id": "VZ-CCR",
+ "baslik": "CCR ve BCC, girdi yönelimli",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 6 karar birimi, 2 girdi, 2 çıktı, iki dönem (ikinci dönem sütunları d2 ekiyle). Birinci dönem kullanılır.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "theta_CCR": [
+   1.0,
+   1.0,
+   0.9375,
+   1.0,
+   0.757576,
+   1.0
+  ],
+  "theta_BCC": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.909091,
+   1.0
+  ],
+  "olcek_etkinligi": [
+   1.0,
+   1.0,
+   0.9375,
+   1.0,
+   0.833333,
+   1.0
+  ],
+  "getiri_yonu": "sabit, sabit, artan, sabit, artan, sabit",
+  "referans_kumesi": "1 | 2 | 4 | 4 | 1 | 6",
+  "girdi_aylaklari": [
+   [
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.4375
+   ],
+   [
+    0.0,
+    -4.9738e-15
+   ],
+   [
+    0.0,
+    4.9738e-15
+   ],
+   [
+    -0.0,
+    0.0
+   ]
+  ],
+  "cikti_aylaklari": [
+   [
+    0.0,
+    1.33333
+   ],
+   [
+    -0.0,
+    -0.0
+   ],
+   [
+    2.5,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    2.11111
+   ],
+   [
+    -0.0,
+    -0.0
+   ]
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "zarflama biçimi, çarpan (dual) biçimiyle doğrulandı",
+ "en_buyuk_fark": 1.11e-16
+}

@@ -1,0 +1,42 @@
+{
+ "id": "KV-EDAS",
+ "baslik": "EDAS",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20.",
+ "veri_dosyalari": [
+  "karar_matrisi.csv",
+  "agirliklar.csv"
+ ],
+ "beklenen": {
+  "SP": [
+   0.00483871,
+   0.078,
+   0.114747,
+   0.0597926,
+   0.055
+  ],
+  "SN": [
+   0.008,
+   0.0743088,
+   0.09,
+   0.035,
+   0.105069
+  ],
+  "AS": [
+   0.483014,
+   0.486261,
+   0.571711,
+   0.593985,
+   0.239659
+  ],
+  "sira": [
+   4,
+   3,
+   2,
+   1,
+   5
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm EDAS",
+ "en_buyuk_fark": 2.78e-17
+}

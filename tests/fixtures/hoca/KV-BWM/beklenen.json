@@ -1,0 +1,25 @@
+{
+ "id": "KV-BWM",
+ "baslik": "BWM doğrusal model",
+ "veri_notu": "Yapay veri: 4 ölçüt, en iyi ölçüt 1, en kötü ölçüt 3. En iyinin diğerlerine üstünlüğü 1, 2, 6, 3. Diğerlerinin en kötüye üstünlüğü 6, 4, 1, 2.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "w": [
+   0.4875,
+   0.2625,
+   0.075,
+   0.175
+  ],
+  "xi": 0.0375,
+  "CR_girdi_temelli": 0.0666667,
+  "CR_j": [
+   0.0,
+   0.0666667,
+   0.0,
+   0.0
+  ]
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok. Çözüm bütün kısıtları sağlıyor (en büyük ihlal 6.2e-17)",
+ "en_buyuk_fark": null
+}

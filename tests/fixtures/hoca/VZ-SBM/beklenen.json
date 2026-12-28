@@ -1,0 +1,28 @@
+{
+ "id": "VZ-SBM",
+ "baslik": "SBM (sabit getiri) ve süper etkinlik",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 6 karar birimi, 2 girdi, 2 çıktı, iki dönem (ikinci dönem sütunları d2 ekiyle). Veri VZ-CCR klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "rho_SBM": [
+   0.947368,
+   1.0,
+   0.723529,
+   1.0,
+   0.636146,
+   1.0
+  ],
+  "super_etkinlik_CCR": [
+   1.0,
+   1.06452,
+   0.9375,
+   1.09195,
+   0.757576,
+   1.22222
+  ],
+  "SBM_kucuk_esit_CCR": true
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok. SBM skoru hiçbir birimde CCR skorunu aşmıyor (kuramsal özellik sağlandı)",
+ "en_buyuk_fark": null
+}

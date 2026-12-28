@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/analiz/karar",
+      "destination": "/analiz/karar/",
+      "permanent": true
+    },
+    {
       "source": "/analiz/convert",
       "destination": "/analiz/convert/",
       "permanent": true

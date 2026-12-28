@@ -1,0 +1,68 @@
+{
+ "id": "VZ-MALMQUIST",
+ "baslik": "Malmquist endeksi, girdi yönelimli CCR skorlarıyla",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 6 karar birimi, 2 girdi, 2 çıktı, iki dönem (ikinci dönem sütunları d2 ekiyle). D_a_b: b döneminin verisi a döneminin sınırına göre. Veri VZ-CCR klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "D_t_t": [
+   1.0,
+   1.0,
+   0.9375,
+   1.0,
+   0.757576,
+   1.0
+  ],
+  "D_t_t1": [
+   1.13359,
+   1.05882,
+   0.833333,
+   1.17857,
+   0.928826,
+   1.05515
+  ],
+  "D_t1_t": [
+   0.893617,
+   0.972014,
+   0.795455,
+   0.893617,
+   0.676983,
+   1.0
+  ],
+  "D_t1_t1": [
+   1.0,
+   1.0,
+   0.707071,
+   1.0,
+   0.823373,
+   1.0
+  ],
+  "EC": [
+   1.0,
+   1.0,
+   0.754209,
+   1.0,
+   1.08685,
+   1.0
+  ],
+  "TC": [
+   1.12629,
+   1.0437,
+   1.17857,
+   1.14842,
+   1.12355,
+   1.0272
+  ],
+  "M": [
+   1.12629,
+   1.0437,
+   0.888889,
+   1.14842,
+   1.22113,
+   1.0272
+  ],
+  "carpim_denetimi": 2.22045e-16
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok. M = EC x TC özdeşliği sağlandı",
+ "en_buyuk_fark": null
+}

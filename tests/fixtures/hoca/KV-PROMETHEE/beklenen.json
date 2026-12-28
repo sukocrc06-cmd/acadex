@@ -1,0 +1,53 @@
+{
+ "id": "KV-PROMETHEE",
+ "baslik": "PROMETHEE II, olağan ve doğrusal tercih işlevi",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Doğrusal işlevde kayıtsızlık eşikleri q = 10, 0.5, 0.5, 10 ve tercih eşikleri p = 60, 3, 4, 80. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "olagan_phi_arti": [
+   0.45,
+   0.575,
+   0.45,
+   0.525,
+   0.5
+  ],
+  "olagan_phi_eksi": [
+   0.55,
+   0.425,
+   0.55,
+   0.475,
+   0.5
+  ],
+  "olagan_phi": [
+   -0.1,
+   0.15,
+   -0.1,
+   0.05,
+   5.55112e-17
+  ],
+  "olagan_sira": [
+   4,
+   1,
+   5,
+   2,
+   3
+  ],
+  "dogrusal_phi": [
+   -0.0357143,
+   0.10125,
+   -0.100536,
+   0.0267857,
+   0.00821429
+  ],
+  "dogrusal_sira": [
+   4,
+   1,
+   5,
+   2,
+   3
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm PROMETHEE_II (usual ve vshape_2)",
+ "en_buyuk_fark": 0.0
+}

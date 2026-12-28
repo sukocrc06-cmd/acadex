@@ -22,7 +22,7 @@ function sampleData() { if (EKO_PANEL.has(EKO_ILK) && !S.ds) ornekPanel(); else 
 
 /* ---------- menüler ---------- */
 MENUS.Dosya = MENUS.Dosya.flatMap((x) => (x[0] === 'Örnek veri setini yükle' ? [['Örnek zaman serisini yükle', () => ornekZaman()], ['Örnek panel verisini yükle', () => ornekPanel()]] : [x]));
-MENUS.Veri = MENUS.Veri.filter((x) => !/SEM'e|PLS'e|Ekonometri|ağırlıklandır/i.test(x[0])); MENUS['Dönüştür'] = MENUS['Dönüştür'].filter((x) => !/Likert|Ölçek|Anket/.test(x[0])); MENUS.Rapor = MENUS.Rapor.filter((x) => !/Ölçek/.test(x[0]));
+MENUS.Veri = MENUS.Veri.filter((x) => !/SEM'e|PLS'e|Acadex |ağırlıklandır/i.test(x[0])); MENUS['Dönüştür'] = MENUS['Dönüştür'].filter((x) => !/Likert|Ölçek|Anket/.test(x[0])); MENUS.Rapor = MENUS.Rapor.filter((x) => !/Ölçek/.test(x[0]));
 [MENUS.Veri, MENUS['Dönüştür'], MENUS.Rapor].forEach((m) => { while (m[0] === '-') m.shift(); while (m[m.length - 1] === '-') m.pop(); for (let i = m.length - 1; i > 0; i--) if (m[i] === '-' && m[i - 1] === '-') m.splice(i, 1); });
 MENUS.Analiz = [['✦ Test seçici (hangi analizi yapmalıyım?)', () => needDS() && wizard()],
   '#Durağanlık', ['Birim kök testleri (ADF, PP, KPSS)', () => openAnalysis('birimkok')], ['Yapısal kırılmalı birim kök (Zivot-Andrews)', () => openAnalysis('za')], ['Otokorelasyonlar (ACF / PACF)', () => openAnalysis('tsacf')],

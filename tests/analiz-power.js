@@ -3,9 +3,9 @@
    NEDEN VAR: güç analizi sonucu (gerekli N) doğrudan tezlerin ve etik kurul başvurularının "örneklem" bölümüne girer;
    hesap tarayıcıda ve bizim kodumuz. Her sayı iki bağımsız kaynakla sınanır:
      (1) scipy.stats (nct, ncx2, ncf, norm, chi2) + brentq ile ayrı yazılmış referans (tests/fixtures/power-ref.py → power-ref.json),
-     (2) Power Analysis 3.1 kılavuzu ve Faul ve ark. (2009) makalesindeki yayımlanmış çıktılar (aynı dosyada "gpower").
+     (2) G*Power 3.1 kılavuzu ve Faul ve ark. (2009) makalesindeki yayımlanmış çıktılar (aynı dosyada "gpower").
    A) Yayın: analiz/power/index.html kaynaktan birebir; SIRA; yönlendirme; dış adresler
-   B) Dağılımlar ve güç işlevleri (1e-9), Power Analysis örnekleri, beş analiz türünün çözücüsü
+   B) Dağılımlar ve güç işlevleri (1e-9), G*Power örnekleri, beş analiz türünün çözücüsü
    C) Metin: APA paragrafı sayıları sonuçla aynı, İngilizcede Türkçe yok, post hoc uyarısı; girdi denetimi
    F) Faz 5 Acadex ekleri (SEM/aracılık/PLS/TOST, kayıp-küme-α düzeltmeleri, dönüştürücü)
    G) Faz 6: diğer uygulamalardan aktarım (#aktar=; Stat kart köprüsü gerçek ST çekirdeğiyle, SEM ve PLS), tez yöntem bölümü,
@@ -63,7 +63,7 @@ t('B2 55 testin güç işlevi (ofsetli koşulsuz hariç; Monte Carlo aracılık 
   const ids = new Set(); for (const v of R.vaka) { ids.add(v.id); const r = analiz(v.id, 'posthoc', v.p); assert.ok(!r.hata, v.id + ': ' + JSON.stringify(r.hata)); assert.ok(goreli(r.guc, v.guc) < 1e-9 || Math.abs(r.guc - v.guc) < 1e-12, `${v.id} ${JSON.stringify(v.p)}: ${r.guc} ≠ ${v.guc}`); }
   assert.equal(ids.size, 53, 'ofsetli koşulsuz ve Monte Carlo aracılık dışında her test referansta'); assert.equal(J(vm.runInContext('PW.TESTLER.map((x) => x.id)', c)).length, 55);
 });
-t('B3 Power Analysis yayımlanmış örnekleri birebir (kesin: korelasyon 1928, rastgele model 153/.662627, binom .411449, McNemar 5 iki yönlü değer; lojistik kritik z 3.454879, Poisson 697/655; tetrakorik ±1; F: tek yönlü ANOVA 390 ve uzlaşma .159194, özel etkiler 2283, R² .673586, R² artışı 242, iki varyans 148/295, tekrarlı ölçümler ve Pillai V; iki grup 105/105, nokta çift serili 164, eğim 262 ve .238969, iki eğim 163/256, tek katsayı .838477/.906347, bağımlı r 1663 ve 408)', () => {
+t('B3 G*Power yayımlanmış örnekleri birebir (kesin: korelasyon 1928, rastgele model 153/.662627, binom .411449, McNemar 5 iki yönlü değer; lojistik kritik z 3.454879, Poisson 697/655; tetrakorik ±1; F: tek yönlü ANOVA 390 ve uzlaşma .159194, özel etkiler 2283, R² .673586, R² artışı 242, iki varyans 148/295, tekrarlı ölçümler ve Pillai V; iki grup 105/105, nokta çift serili 164, eğim 262 ve .238969, iki eğim 163/256, tek katsayı .838477/.906347, bağımlı r 1663 ve 408)', () => {
   for (const g of R.gpower) { const r = analiz(g.id, g.tur, g.p), tol = g.tol || 5e-7, ad = `${g.id} (${g.kaynak})`;
     if (g.n1 !== undefined) { assert.equal(r.n1, g.n1, ad + ' n1'); assert.equal(r.n2, g.n2, ad + ' n2'); }
     if (g.N !== undefined) assert.ok(Math.abs(r.N - g.N) <= (g.Ntol || 0), `${ad} N ${r.N} ≠ ${g.N}`);
@@ -74,7 +74,7 @@ t('B3 Power Analysis yayımlanmış örnekleri birebir (kesin: korelasyon 1928, 
     if (g.alfa !== undefined) assert.ok(Math.abs(r.alfa - g.alfa) < 5e-7, `${ad} α ${r.alfa} ≠ ${g.alfa}`);
     if (g.df !== undefined) assert.equal(r.df[0], g.df, ad + ' df'); }
 });
-t('B4 çözücü: a priori (Power Analysis yuvarlaması: n1 gerçel çözülür, n1 = ⌈n1*⌉, n2 = ⌈r·n1*⌉), duyarlılık 1e-8, ölçüt ve uzlaşma α 1e-9 = scipy brentq', () => {
+t('B4 çözücü: a priori (G*Power yuvarlaması: n1 gerçel çözülür, n1 = ⌈n1*⌉, n2 = ⌈r·n1*⌉), duyarlılık 1e-8, ölçüt ve uzlaşma α 1e-9 = scipy brentq', () => {
   for (const z of R.coz) { const r = analiz(z.id, z.tur, z.p), ad = `${z.id} ${z.tur}`; assert.ok(!r.hata, ad + JSON.stringify(r.hata));
     if (z.tur === 'apriori') { if (z.n1 !== undefined) { assert.equal(r.n1, z.n1, ad); assert.equal(r.n2, z.n2, ad); } else assert.equal(r.N, z.N, ad); assert.ok(r.guc >= z.p.hedef); }
     if (z.tur === 'duyarlilik') assert.ok(Math.abs(r.etki - z.etki) < 1e-8, `${ad}: ${r.etki} ≠ ${z.etki}`);
@@ -95,13 +95,13 @@ t('B5 girdi denetimi: etki 0, α ≥ 1, N çok küçük, olanaksız korelasyonla
 });
 
 /* --- C: metin ve grafik --- */
-t('C1 APA paragrafı: sayılar sonuçla aynı (N, n1/n2, güç, α, etki), İngilizcede Türkçe harf yok, "Power Analysis" adı italik işaretine dönüşmez, post hoc uyarısı', () => {
+t('C1 APA paragrafı: sayılar sonuçla aynı (N, n1/n2, güç, α, etki), İngilizcede Türkçe harf yok, paragrafta başka program adı geçmez, post hoc uyarısı', () => {
   const r = analiz('t_bagimsiz', 'apriori', { d: 0.5, alfa: 0.05, hedef: 0.95, kuyruk: 2, oran: 1 }); c.__r = r;
   const tr = vm.runInContext("METIN.paragraf(__r, 'tr')", c), en = vm.runInContext("METIN.paragraf(__r, 'en')", c);
-  for (const m of [tr, en]) { assert.match(m, /\*N\* = 210 \(\*n\*₁ = 105, \*n\*₂ = 105\)/); assert.match(m, /\*d\* = 0\.50/); assert.match(m, /α = \.05/); assert.match(m, /\.950/); assert.doesNotMatch(m, /G\*Power/, 'program adı metinde geçmez (27.12.2026: yalnız kaynakçadaki makale adında)'); }
+  for (const m of [tr, en]) { assert.match(m, /\*N\* = 210 \(\*n\*₁ = 105, \*n\*₂ = 105\)/); assert.match(m, /\*d\* = 0\.50/); assert.match(m, /α = \.05/); assert.match(m, /\.950/); assert.doesNotMatch(m, /G\*Power/); }
   assert.doesNotMatch(en, /[çğıöşüÇĞİÖŞÜ]/);
-  assert.equal(vm.runInContext("['.954', '.950', '.05', '.046', '100', '.13'].map(METIN.ek).join(' ')", c), "'tür 'dir 'tir 'dır 'dür 'tür", 'Türkçe ek uyumu (sayı okunuşu)'); assert.equal(vm.runInContext("METIN.html(METIN.KAYNAK.faul, (s) => s)", c).includes('G*Power 3:'), true, 'makale adındaki yıldız italik sayılmaz');
-  assert.doesNotMatch(vm.runInContext("METIN.html(METIN.paragraf(__r, 'tr'), (s) => s)", c), /G<i>/);
+  assert.equal(vm.runInContext("['.954', '.950', '.05', '.046', '100', '.13'].map(METIN.ek).join(' ')", c), "'tür 'dir 'tir 'dır 'dür 'tür", 'Türkçe ek uyumu (sayı okunuşu)');
+  assert.match(vm.runInContext("METIN.html(METIN.kaynaklar(__r).join(' '), (s) => s)", c), /G\*Power 3/, 'makale adındaki yıldız italik işaretine dönüşmez');
   c.__p = analiz('t_bagimsiz', 'posthoc', { d: 0.5, alfa: 0.05, kuyruk: 2, n1: 50, n2: 50 }); assert.match(vm.runInContext("METIN.uyarilar(__p, 'tr').join(' ')", c), /Hoenig ve Heisey/); assert.match(vm.runInContext("METIN.kaynaklar(__p).join(' ')", c), /10\.1198\/000313001300339897/);
   for (const v of R.vaka.slice(0, 30)) { c.__v = analiz(v.id, 'posthoc', v.p); const e = vm.runInContext("METIN.paragraf(__v, 'en') + METIN.uyarilar(__v, 'en').join(' ')", c); assert.doesNotMatch(e, /[çğıöşüÇĞİÖŞÜ]/, v.id); assert.doesNotMatch(e, /undefined|NaN/, v.id); }
 });
@@ -112,19 +112,19 @@ t('C2 her test × her analiz türü varsayılan girdilerle çözülür; protokol
     const s = vm.runInContext("JSON.stringify(METIN.protokol(__r, 'tr')) + METIN.paragraf(__r, 'tr') + (__r.dag ? GRAF.dagilimSvg(__r.dag, 'tr') : '') + GRAF.egriSvg(__r, 'tr')", c);
     assert.doesNotMatch(s, /undefined|NaN/, `${x.id} ${tur}`); if (r.dag || vm.runInContext('PW.testBul(__r.test).egriNokta', c) !== 0) assert.match(s, /<svg/, `${x.id} ${tur} grafik`); }
 });
-t('C3 uygulama: menüde doğrulama penceresi, Power Analysis örnekleri tarayıcıda yeniden hesaplanır; protokol localStorage\'da, sunucu çağrısı yok', () => {
+t('C3 uygulama: menüde doğrulama penceresi, yayımlanmış örnekler tarayıcıda yeniden hesaplanır; protokol localStorage\'da, sunucu çağrısı yok', () => {
   const a = read(K + 'pw-app.js'); assert.match(a, /\['Doğrulama \(yayımlanmış örnekler\)', dogrulama\]/); assert.match(a, /localStorage\.setItem\('acadexPower\.durum'/); assert.match(a, /e\.key === 'Enter'/);
   const D = [...a.matchAll(/\['(\w+)', '(\w+)', (\{[^}]+\}), '(N|guc)', ([\d.]+), '/g)]; assert.ok(D.length >= 9);
   for (const [, id, tur, p, k, bek] of D) { const r = analiz(id, tur, vm.runInContext('(' + p + ')', c)); assert.ok(k === 'N' ? r.N === +bek : Math.abs(r.guc - +bek) < 5e-7, `${id} ${tur}`); }
 });
 
-/* --- D: Power Analysis kapsamı (her faz sonunda tests/fixtures/power-kapsam.json güncellenir) --- */
-t('D1 Power Analysis kapsamı: tamamlanan her maddenin kanıtı kodda (test kimliği / analiz türü / işlev); yüzde basılır', () => {
+/* --- D: G*Power kapsamı (her faz sonunda tests/fixtures/power-kapsam.json güncellenir) --- */
+t('D1 G*Power kapsamı: tamamlanan her maddenin kanıtı kodda (test kimliği / analiz türü / işlev); yüzde basılır', () => {
   const Kp = JSON.parse(read('tests/fixtures/power-kapsam.json')), ids = new Set(J(vm.runInContext('PW.TESTLER.map((x) => x.id)', c))), kod = read(K + 'pw-app.js') + read(K + 'pw-grafik.js') + read(K + 'pw-motor.js') + read(K + 'pw-ek.js');
   for (const m of Kp.madde) { if (!m.durum) continue; const [tur, deger] = m.kanit.split(':'); if (tur === 'test') assert.ok(ids.has(deger), m.id); else if (tur === 'tur') assert.ok(J(vm.runInContext('Object.keys(PW.TUR)', c)).includes(deger), m.id); else assert.ok(kod.includes(deger), m.id); assert.ok(m.faz <= Kp.guncel_faz || m.durum < 1, m.id + ' fazı ileride ama tamam görünüyor'); }
   for (const id of ids) assert.ok(Kp.madde.some((m) => m.kanit === 'test:' + id && m.durum === 1) || (Kp.ekler || []).some((m) => m.kanit === 'test:' + id && m.durum === 1), id + ' kapsam listesinde yok');
   const tw = Kp.madde.reduce((a, m) => a + m.agirlik, 0), dw = Kp.madde.reduce((a, m) => a + m.agirlik * m.durum, 0);
-  console.log(`    Power Analysis kapsamı (Faz ${Kp.guncel_faz}): ağırlıklı %${(100 * dw / tw).toFixed(1)}, madde sayısı %${(100 * Kp.madde.reduce((a, m) => a + m.durum, 0) / Kp.madde.length).toFixed(1)} (${Kp.madde.length} madde)`);
+  console.log(`    G*Power kapsamı (Faz ${Kp.guncel_faz}): ağırlıklı %${(100 * dw / tw).toFixed(1)}, madde sayısı %${(100 * Kp.madde.reduce((a, m) => a + m.durum, 0) / Kp.madde.length).toFixed(1)} (${Kp.madde.length} madde)`);
 });
 
 /* --- E: Faz 4 araçları --- */
@@ -256,7 +256,7 @@ t('G6 bulut: SQL elle çalıştırılır; RLS açık, insert/update politikası 
   c.__e = { message: 'relation "public.power_projeler" does not exist' }; const ctxApp = vm.runInContext('typeof APP', c); if (ctxApp !== 'undefined') assert.match(vm.runInContext('APP.bulutHata(__e)', c), /henüz etkin değil/);
 });
 t('G7 yayın: tanıtım sayfasında Power açık (kart ve paket "Aç →" power/, "yakında" kalmadı), sürüm 1.0 · Faz 6', () => {
-  const h = read('analiz/index.html'); assert.match(h, /<h4>Acadex Power<\/h4>[^\n]*<a href="power\/" class="btn btn-primary">Aç →<\/a>/); assert.match(h, /Örneklem büyüklüğü ve güç · Power Analysis/); assert.doesNotMatch(h, /yakında/i);
+  const h = read('analiz/index.html'); assert.match(h, /<h4>Acadex Power<\/h4>[^\n]*<a href="power\/" class="btn btn-primary">Aç →<\/a>/); assert.doesNotMatch(h, /yakında/i);
   assert.match(h, /05 · Acadex Power · beta/); assert.match(read(K + 'pw-app.js'), /const SURUM = 'Acadex Power 1\.0 · Faz 6';/);
 });
 

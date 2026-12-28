@@ -240,7 +240,7 @@ const TANIT_DIL = (() => {
     "Taranmış sayfayı Türkçe okur": "Reads scanned pages in English and Turkish",
     "RIS ve BibTeX kaydından kaynakça hazırlar": "Builds a reference list from RIS and BibTeX",
     "Dosyanı dönüştür →": "Convert your file →",
-    "Yeni · Acadex Ekonometri, zaman serisi ve panel veri": "New · Acadex Ekonometri, time series and panel data",
+    "Yeni · Acadex Ekonometri ve Acadex Karar": "New · Acadex Ekonometri and Acadex Karar",
     "Yeni · Beta": "New · Beta",
     "Ekonometri": "Ekonometri",
     "Zaman serisi ve panel veri analizleri tarayıcında. Seriyi yükle, hangi testin gerektiğini test seçici söylesin.": "Time series and panel data analysis in your browser. Load your series and let the test selector tell you which test you need.",
@@ -248,9 +248,16 @@ const TANIT_DIL = (() => {
     "VAR, Granger ve Toda-Yamamoto nedenselliği": "VAR, Granger and Toda-Yamamoto causality",
     "GARCH ile oynaklık modeli ve öngörüsü": "Volatility modelling and forecasting with GARCH",
     "Sabit ve rastgele etkiler, Hausman, Arellano-Bond": "Fixed and random effects, Hausman, Arellano-Bond",
-    "Acadex Ekonometri'yi aç →": "Open Acadex Ekonometri →"
+    "Acadex Ekonometri'yi aç →": "Open Acadex Ekonometri →",
+    "Karar": "Karar",
+    "Seçenekleri sırala, etkinliği ölç, en iyi planı bul. Her yöntem hazır bir örnekle açılır.": "Rank alternatives, measure efficiency and find the best plan. Every method opens with a ready example.",
+    "TOPSIS ve VIKOR dahil 11 sıralama yöntemi": "11 ranking methods, including TOPSIS and VIKOR",
+    "AHP, BWM, SWARA ve bulanık yöntemler": "AHP, BWM, SWARA and fuzzy methods",
+    "Veri zarflama ve Malmquist endeksi": "Data envelopment analysis and the Malmquist index",
+    "Doğrusal programlama, CPM, stok ve kuyruk": "Linear programming, CPM, inventory and queueing",
+    "Acadex Karar'ı aç →": "Open Acadex Karar →"
   };
-  const NIT = { 'Örnek getiri serisi ve GARCH oynaklık bandı': 'Sample return series with a GARCH volatility band', 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
+  const NIT = { 'Örnek getiri serisi ve GARCH oynaklık bandı': 'Sample return series with a GARCH volatility band', 'Doğrusal programın grafik çözümü: uygun bölge ve en iyi nokta': 'Graphical solution of a linear program: feasible region and optimal point', 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
   if (typeof document === 'undefined') return { EN };
   const KEY = 'acadex.analiz.dil', par = new URLSearchParams(location.search).get('lang'); let dil = 'tr';
   try { dil = localStorage.getItem(KEY) || 'tr'; } catch (e) { /* depolama kapalı */ } if (par === 'en' || par === 'tr') dil = par; if (dil !== 'en') dil = 'tr';

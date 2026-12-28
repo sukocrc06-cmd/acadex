@@ -1,0 +1,39 @@
+{
+ "id": "KV-WASPAS",
+ "baslik": "WASPAS, lambda 0.5",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "Q1": [
+   0.812879,
+   0.839091,
+   0.84697,
+   0.839394,
+   0.784921
+  ],
+  "Q2": [
+   0.812151,
+   0.823924,
+   0.833562,
+   0.835143,
+   0.764884
+  ],
+  "Q": [
+   0.812515,
+   0.831507,
+   0.840266,
+   0.837268,
+   0.774902
+  ],
+  "sira": [
+   4,
+   3,
+   1,
+   2,
+   5
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm WASPAS",
+ "en_buyuk_fark": 1.11e-16
+}

@@ -1,0 +1,46 @@
+{
+ "id": "KV-COPRAS",
+ "baslik": "COPRAS",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "S_arti": [
+   0.0984,
+   0.0930286,
+   0.113143,
+   0.108571,
+   0.0868571
+  ],
+  "S_eksi": [
+   0.0990323,
+   0.0922903,
+   0.108194,
+   0.103613,
+   0.096871
+  ],
+  "Q": [
+   0.199075,
+   0.201058,
+   0.205293,
+   0.204796,
+   0.189778
+  ],
+  "U": [
+   96.9711,
+   97.937,
+   100.0,
+   99.7576,
+   92.4426
+  ],
+  "sira": [
+   4,
+   3,
+   1,
+   2,
+   5
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm COPRAS (fayda derecesi U/100)",
+ "en_buyuk_fark": 1.11e-16
+}

@@ -1,0 +1,60 @@
+{
+ "id": "KV-COCOSO",
+ "baslik": "CoCoSo, lambda 0.5",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "S": [
+   0.475,
+   0.565,
+   0.45,
+   0.5325,
+   0.4925
+  ],
+  "P": [
+   3.30908,
+   2.5909,
+   2.0,
+   3.37052,
+   2.68973
+  ],
+  "k_a": [
+   0.229683,
+   0.191554,
+   0.148708,
+   0.236902,
+   0.193152
+  ],
+  "k_b": [
+   2.71009,
+   2.55101,
+   2.0,
+   2.86859,
+   2.43931
+  ],
+  "k_c": [
+   0.961519,
+   0.801903,
+   0.622535,
+   0.991742,
+   0.808592
+  ],
+  "k": [
+   2.14317,
+   1.91326,
+   1.49371,
+   2.2425,
+   1.87195
+  ],
+  "sira": [
+   2,
+   3,
+   5,
+   1,
+   4
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm COCOSO",
+ "en_buyuk_fark": 0.0
+}

@@ -1,0 +1,34 @@
+{
+ "id": "KV-DUYARLILIK",
+ "baslik": "Ağırlık duyarlılığı ve sıra uyumu",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Birinci ölçütün ağırlığı 0.35 değerinden 0.50 değerine çıkarılır. Kendall W: EDAS, CoCoSo, MARCOS, PROMETHEE II, ARAS, WASPAS, COPRAS sıralamaları.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "yeni_agirliklar": [
+   0.5,
+   0.230769,
+   0.115385,
+   0.153846
+  ],
+  "EDAS_sira_ilk": [
+   4,
+   3,
+   2,
+   1,
+   5
+  ],
+  "EDAS_sira_yeni": [
+   3,
+   1,
+   5,
+   2,
+   4
+  ],
+  "sira_degistiren_alternatif": 5,
+  "Spearman_EDAS_MARCOS": 0.9,
+  "Kendall_W_yedi_yontem": 0.522449
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "Spearman katsayısı scipy spearmanr ile doğrulandı",
+ "en_buyuk_fark": 2.22e-16
+}

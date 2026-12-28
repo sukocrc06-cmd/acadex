@@ -1,0 +1,22 @@
+{
+ "id": "EK-KONTROL",
+ "baslik": "X-ortalama ve R kontrol grafikleri, süreç yeterliliği",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 12 alt grup, alt grup büyüklüğü 5 (tohum 121). Sabitler: A2 = 0.577, D3 = 0, D4 = 2.114, d2 = 2.326. Şartname sınırları 42 ve 58.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "genel_ortalama": 49.7813,
+  "ortalama_aralik": 5.0475,
+  "Xbar_UKS": 52.6937,
+  "Xbar_AKS": 46.8689,
+  "R_UKS": 10.6704,
+  "R_AKS": 0.0,
+  "sigma_tahmini": 2.17003,
+  "Cp": 1.22886,
+  "Cpk": 1.19527
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

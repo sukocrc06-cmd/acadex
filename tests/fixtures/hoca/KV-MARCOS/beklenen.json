@@ -1,0 +1,48 @@
+{
+ "id": "KV-MARCOS",
+ "baslik": "MARCOS",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "S": [
+   0.812879,
+   0.839091,
+   0.84697,
+   0.839394,
+   0.784921
+  ],
+  "S_AI": 1.0,
+  "S_AAI": 0.663636,
+  "K_eksi": [
+   1.22489,
+   1.26438,
+   1.27626,
+   1.26484,
+   1.18276
+  ],
+  "K_arti": [
+   0.812879,
+   0.839091,
+   0.84697,
+   0.839394,
+   0.784921
+  ],
+  "f_K": [
+   0.642729,
+   0.663455,
+   0.669685,
+   0.663695,
+   0.620623
+  ],
+  "sira": [
+   4,
+   3,
+   1,
+   2,
+   5
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm MARCOS",
+ "en_buyuk_fark": 2.22e-16
+}

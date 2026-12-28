@@ -1,0 +1,33 @@
+{
+ "id": "KV-ARAS",
+ "baslik": "ARAS",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "S0": 0.195566,
+  "S": [
+   0.158688,
+   0.163385,
+   0.166056,
+   0.164028,
+   0.152277
+  ],
+  "K": [
+   0.81143,
+   0.835447,
+   0.849102,
+   0.838733,
+   0.778649
+  ],
+  "sira": [
+   4,
+   3,
+   1,
+   2,
+   5
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "pymcdm ARAS",
+ "en_buyuk_fark": 2.22e-16
+}

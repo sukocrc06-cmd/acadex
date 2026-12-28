@@ -1,0 +1,34 @@
+{
+ "id": "EK-YONEYLEM",
+ "baslik": "Doğrusal programlama, ekonomik sipariş miktarı ve kuyruk modelleri",
+ "veri_notu": "Doğrusal program: enbüyükle 3x + 5y, kısıtlar x <= 4, 2y <= 12, 3x + 2y <= 18. Stok: yıllık talep 12000, sipariş maliyeti 100, birim elde tutma maliyeti 2.4. Kuyruk M/M/1: geliş 8, hizmet 10. M/M/c: geliş 8, hizmet 5, sunucu 2.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "DP_cozum": [
+   2.0,
+   6.0
+  ],
+  "DP_amac": 36.0,
+  "DP_golge_fiyatlar": [
+   0.0,
+   1.5,
+   1.0
+  ],
+  "EOQ": 1000.0,
+  "EOQ_yillik_maliyet": 2400.0,
+  "siparis_sayisi": 12.0,
+  "MM1_rho": 0.8,
+  "MM1_L": 4.0,
+  "MM1_Lq": 3.2,
+  "MM1_W": 0.5,
+  "MM1_Wq": 0.4,
+  "MMc_P0": 0.111111,
+  "MMc_Lq": 2.84444,
+  "MMc_Wq": 0.355556,
+  "MMc_L": 4.44444,
+  "MMc_bekleme_olasiligi": 0.711111
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "doğrusal program scipy linprog (HiGHS) ile çözüldü. Kuyruk ve stok formülleri yalnızca belge formülü",
+ "en_buyuk_fark": 0.0
+}

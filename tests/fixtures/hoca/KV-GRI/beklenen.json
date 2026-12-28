@@ -1,0 +1,31 @@
+{
+ "id": "KV-GRI",
+ "baslik": "Gri ilişkisel analiz, ayırt edici katsayı 0.5",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5 alternatif, 4 ölçüt (maliyet ve teslim süresi maliyet yönlü, kalite ve kapasite fayda yönlü), ağırlıklar 0.35, 0.30, 0.15, 0.20. Veri KV-EDAS klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "gri_iliski_katsayilari_A1": [
+   0.5,
+   0.5,
+   0.555556,
+   0.416667
+  ],
+  "gri_iliski_derecesi": [
+   0.491667,
+   0.645,
+   0.633333,
+   0.547143,
+   0.591026
+  ],
+  "sira": [
+   5,
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "EK-PORTFOY",
+ "baslik": "En küçük varyanslı ve teğet portföy (açığa satış serbest)",
+ "veri_notu": "Yapay veri: beklenen getiriler 0.10, 0.14, 0.08. Kovaryans matrisi satırları (0.040, 0.012, 0.006), (0.012, 0.090, 0.009), (0.006, 0.009, 0.025). Risksiz oran 0.03.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "w_en_kucuk_varyans": [
+   0.320163,
+   0.0923341,
+   0.587503
+  ],
+  "getiri_ekv": 0.0919433,
+  "sd_ekv": 0.132059,
+  "w_teget": [
+   0.357646,
+   0.257982,
+   0.384373
+  ],
+  "getiri_teget": 0.102632,
+  "sd_teget": 0.142999,
+  "Sharpe_teget": 0.507917
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

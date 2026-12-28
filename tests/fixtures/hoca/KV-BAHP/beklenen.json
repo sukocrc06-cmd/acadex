@@ -1,0 +1,55 @@
+{
+ "id": "KV-BAHP",
+ "baslik": "Bulanık AHP, Buckley geometrik ortalama",
+ "veri_notu": "Yapay veri: 3 ölçüt. Üst üçgen karşılaştırmalar (2,3,4), (4,5,6), (1,2,3). Alt üçgen bunların karşılıklarıdır.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "r_geometrik": [
+   [
+    2.0,
+    2.46621,
+    2.8845
+   ],
+   [
+    0.629961,
+    0.87358,
+    1.14471
+   ],
+   [
+    0.381571,
+    0.464159,
+    0.629961
+   ]
+  ],
+  "bulanik_agirlik": [
+   [
+    0.429261,
+    0.648329,
+    0.957818
+   ],
+   [
+    0.135209,
+    0.229651,
+    0.38011
+   ],
+   [
+    0.0818968,
+    0.12202,
+    0.209183
+   ]
+  ],
+  "durulastirilmis": [
+   0.678469,
+   0.248323,
+   0.1377
+  ],
+  "w": [
+   0.637364,
+   0.233279,
+   0.129357
+  ]
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

@@ -1,0 +1,34 @@
+{
+ "id": "KV-BTOPSIS",
+ "baslik": "Bulanık TOPSIS, Chen yöntemi",
+ "veri_notu": "Yapay veri: 3 alternatif, 3 ölçüt (ilk ikisi fayda, üçüncüsü maliyet). Üçgen değerler ve bulanık ağırlıklar test klasöründeki girdi tablolarındadır.",
+ "veri_dosyalari": [
+  "girdi.csv",
+  "agirlik.csv"
+ ],
+ "beklenen": {
+  "d_yildiz": [
+   1.86279,
+   1.74956,
+   1.88737
+  ],
+  "d_eksi": [
+   1.4777,
+   1.48,
+   1.3128
+  ],
+  "CC": [
+   0.44236,
+   0.458268,
+   0.410227
+  ],
+  "sira": [
+   2,
+   1,
+   3
+  ]
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

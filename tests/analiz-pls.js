@@ -434,7 +434,7 @@ t('I6 arayüz: Hesapla menüsünde regresyon, lojistik, PROCESS, GSCA; Dosya men
 });
 
 /* --- J: Faz 6 (uyumun bootstrap testi, örneklem büyüklüğü/güç, rapor, diyagram yayını) --- */
-const GF6 = JSON.parse(read('tests/fixtures/pls-guc.json')), cC = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Date }; vm.createContext(cC);
+const GF6 = JSON.parse(read('tests/fixtures/pls-guc.json')), cC = { console, Math, JSON, Array, Number, Object, Set, Map, isFinite, isNaN, String, Error, RegExp, Date }; vm.createContext(cC); vm.runInContext("const DL = (s, ...v) => String.raw({ raw: s.map((q) => q) }, ...v);", cC); /* çıktı dili şablonu: Türkçe metin aynen */
 vm.runInContext(read(K + 'pls-cikti.js').replace(/^if \(typeof module !== 'undefined'\) module\.exports = [A-Z]+;$/gm, ''), cC, { filename: 'pls-cikti.js' });
 t('J1 güç: merkezî olmayan F (λ = f²·N) scipy/statsmodels ile 1e-10; en az N 60 durumda birebir (f² = .15, k = 3, α = .05, güç .80 → 77); ters karekök (2,486 / β)²', () => {
   let en = 0; GF6.guc.forEach((r) => { en = Math.max(en, Math.abs(PLSE.gucF(r.f2, r.k, r.N, r.alfa) - r.guc), Math.abs(r.guc - r.sm)); }); assert.ok(en < 1e-10, 'güç farkı ' + en);
