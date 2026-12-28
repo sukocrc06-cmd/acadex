@@ -1,0 +1,25 @@
+{
+ "id": "MO-OLCUT",
+ "baslik": "Sınıflama başarım ölçütleri",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 40 gözlem, eşik 0.5 (tohum 606).",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "TP": 18,
+  "TN": 17,
+  "FP": 5,
+  "FN": 0,
+  "kesinlik": 0.782609,
+  "duyarlilik": 1.0,
+  "F1": 0.878049,
+  "MCC": 0.777652,
+  "dengeli_dogruluk": 0.886364,
+  "LogLoss": 0.331876,
+  "Brier": 0.0997571,
+  "EAA": 0.994949
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "scikit-learn metrics",
+ "en_buyuk_fark": 1.11e-16
+}

@@ -1,0 +1,28 @@
+{
+ "id": "MO-SHAP",
+ "baslik": "SHAP değerleri: ağaç modeli (tüm alt kümeler üzerinden kesin hesap) ve doğrusal model",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 200 gözlem, 4 açıklayıcı (tohum 909). Model: 30 ağaçlı, derinliği 3 gradyan artırma regresyonu (random_state 0). Açıklanan gözlem 101. satır, arka plan ilk 30 satır.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "agac_phi": [
+   -0.560701,
+   0.286577,
+   0.0493374,
+   -0.0134209
+  ],
+  "agac_phi0": -0.171475,
+  "agac_kestirim": -0.409682,
+  "toplamsallik_farki": 1.66533e-16,
+  "dogrusal_phi": [
+   -0.574069,
+   0.00175517,
+   -0.191425,
+   -0.0156448
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "shap TreeExplainer (interventional, arka plan 30 gözlem) ve LinearExplainer",
+ "en_buyuk_fark": 0.068
+}

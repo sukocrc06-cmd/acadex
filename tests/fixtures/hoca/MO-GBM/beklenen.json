@@ -1,0 +1,21 @@
+{
+ "id": "MO-GBM",
+ "baslik": "Gradyan artırma, lojistik kayıp, ilk ağaç",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 60 gözlem, 3 açıklayıcı (tohum 812). Bölünme noktası scikit-learn ağacından alınmış, yaprak değerleri belge formülüyle hesaplanmıştır.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "olay_orani": 0.716667,
+  "F0": 0.927987,
+  "bolunme_degiskeni": 1,
+  "bolunme_esigi": -0.005,
+  "sol_yaprak_gamma": -1.06703,
+  "sag_yaprak_gamma": 0.933653,
+  "F1_sol": 0.821284,
+  "F1_sag": 1.02135
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "scikit-learn GradientBoostingClassifier (n_estimators=1, max_depth=1, learning_rate=0.1) decision_function",
+ "en_buyuk_fark": 0.0
+}

@@ -1,0 +1,40 @@
+{
+ "id": "MO-ENET",
+ "baslik": "Ridge, lasso ve elastik ağ (standartlaştırılmış açıklayıcılar, lambda 0.1)",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 80 gözlem, 6 açıklayıcı (tohum 707). Açıklayıcılar N bölenli standart sapmayla standartlaştırılır, y merkezlenir. Katsayılar standartlaştırılmış ölçektedir.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "elastik_ag_alfa05": [
+   1.79115,
+   0.240165,
+   -1.45438,
+   0.160032,
+   0.463003,
+   0.0613354
+  ],
+  "lasso": [
+   2.06086,
+   0.0,
+   -1.48255,
+   0.120933,
+   0.451463,
+   0.0
+  ],
+  "ridge": [
+   1.54433,
+   0.482922,
+   -1.42684,
+   0.19441,
+   0.476294,
+   0.11986
+  ],
+  "sabit": 1.26222,
+  "lambda_max_alfa05": 4.49047,
+  "yineleme_sayisi": 12
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "scikit-learn ElasticNet, Lasso ve Ridge(alpha = n x lambda)",
+ "en_buyuk_fark": 3.01e-13
+}
