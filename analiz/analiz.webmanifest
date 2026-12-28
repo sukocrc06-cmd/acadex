@@ -23,6 +23,7 @@
     { "name": "Acadex Power", "short_name": "Power", "description": "Örneklem büyüklüğü ve güç", "url": "/analiz/power/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
     { "name": "Acadex Ekonometri", "short_name": "Ekonometri", "description": "Zaman serisi ve panel veri", "url": "/analiz/ekonometri/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
     { "name": "Acadex Karar", "short_name": "Karar", "description": "Karar verme ve yöneylem", "url": "/analiz/karar/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Acadex Nitel", "short_name": "Nitel", "description": "Görüşme kodlama ve nitel analiz", "url": "/analiz/nitel/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
     { "name": "Acadex Convert", "short_name": "Convert", "description": "Ücretsiz dosya dönüştürücü", "url": "/analiz/convert/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] }
   ],
   "screenshots": [

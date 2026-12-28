@@ -3049,6 +3049,27 @@ const DIL = CIKTIDILI('acadex.stat.cikti-dili', {
   "Karıştırılınca {0} artışı": "Increase in {0} when permuted",
   "Sıfır ya da eksi değer, yordayıcının görülmemiş gözlemlerin kestirimine katkı vermediğini gösterir. Birbiriyle yüksek ilişkili yordayıcılar önemi paylaşır.": "A zero or negative value indicates that the predictor does not help predict unseen observations. Highly correlated predictors share importance.",
   "{0} değişkeni destek vektör {1} ({2} çekirdek, C = {3}{4}; <i>N</i> = {5}, {6} yordayıcı). {7} katlı çapraz doğrulamada {8} bulunmuştur.": "{0} was modeled with a support vector {1} ({2} kernel, C = {3}{4}; <i>N</i> = {5}, {6} predictors). In {7}-fold cross-validation, {8}.",
-  "Kestirim için destek vektör makinesi (Cortes ve Vapnik, 1995) kullanılmış; model LIBSVM (Chang ve Lin, 2011) ile çözülmüş, başarım çapraz doğrulamayla ölçülmüştür.": "A support vector machine (Cortes & Vapnik, 1995) was used for prediction; the model was solved with LIBSVM (Chang & Lin, 2011), and performance was measured with cross-validation."
+  "Kestirim için destek vektör makinesi (Cortes ve Vapnik, 1995) kullanılmış; model LIBSVM (Chang ve Lin, 2011) ile çözülmüş, başarım çapraz doğrulamayla ölçülmüştür.": "A support vector machine (Cortes & Vapnik, 1995) was used for prediction; the model was solved with LIBSVM (Chang & Lin, 2011), and performance was measured with cross-validation.",
+  /* Faz 18 · Cusum doğrusallık testi, ağırlık kırpma (28.12.2026) */
+  "Doğrusallık Testi (Cusum)": "Linearity Test (Cusum)",
+  "Doğrunun üstünde": "Above the line",
+  "Doğrunun altında": "Below the line",
+  "En büyük |Cusum|": "Maximum |Cusum|",
+  "doğrusallıktan sapma var": "deviation from linearity",
+  "doğrusallık reddedilmedi": "linearity not rejected",
+  "H₀: iki yöntem arasındaki ilişki doğrusaldır (Passing ve Bablok, 1983). H = en büyük |Cusum| / √(doğrunun altındaki nokta sayısı + 1).": "H₀: the relationship between the two methods is linear (Passing & Bablok, 1983). H = maximum |Cusum| / √(number of points below the line + 1).",
+  "İlişki doğrusal görünmüyor. Passing-Bablok ve Deming sonuçlarını kullanmayın; ölçüm aralığını daraltmayı ya da dönüşümü deneyin.": "The relationship does not appear linear. Do not use the Passing-Bablok and Deming results; try a narrower measurement range or a transformation.",
+  "Cusum testine göre doğrusallık varsayımı {0} (H = {1}, {2}).": "According to the Cusum test, the linearity assumption {0} (H = {1}, {2}).",
+  "sağlanmamıştır": "was not met",
+  "reddedilmemiştir": "was not rejected",
+  "Ağırlık Düzeltme (raking, kalibrasyon, kırpma)": "Weight Adjustment (raking, calibration, trimming)",
+  "Yalnız kırpma için başlangıç ağırlığı sütununu seçin.": "Select the initial weight column for trimming only.",
+  "Bu sınırla kırpma yapılamadı. Sınırı yükseltin.": "Trimming was not possible with this bound. Raise the bound.",
+  "Alt sınır 0 ile 1 arasında olmalı (ortalama ağırlığın katı).": "The lower bound must be between 0 and 1 (a multiple of the mean weight).",
+  "Bu sınırlarla hedefler birlikte sağlanamadı. Sınırları gevşetin.": "The targets could not be met within these bounds. Relax the bounds.",
+  "{0} gözlemin ağırlığı üst sınıra çekildi (ortalamanın {1} katı); fark ötekilere oranlı dağıtıldı ve ağırlık toplamı korundu.": "The weights of {0} observations were set to the upper bound ({1} times the mean); the excess was distributed proportionally to the others and the total weight was preserved.",
+  "Sınırlı doğrusal kalibrasyon: {0} ağırlık üst, {1} ağırlık alt sınırda kaldı; hedefler tam sağlandı.": "Bounded linear calibration: {0} weights at the upper and {1} at the lower bound; the targets were met exactly.",
+  "Kırpma varyansı azaltır, ama ağırlığın düzelttiği sapmanın bir kısmını geri getirebilir. Sonuçları kırpmasız ağırlıkla da karşılaştırın.": "Trimming reduces variance but may bring back part of the bias corrected by the weights. Also compare the results with the untrimmed weights.",
+  "Ortalamanın {0} katını aşan {1} ağırlık kırpılmıştır. Kish tasarım etkisi {2} değerinden {3} değerine inmiş, etkin örneklem büyüklüğü {4} olmuştur (<i>n</i> = {5}).": "The {1} weights exceeding {0} times the mean were trimmed. The Kish design effect decreased from {2} to {3}, and the effective sample size was {4} (<i>n</i> = {5})."
 });
 const DL = DIL.DL;

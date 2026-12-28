@@ -23,6 +23,8 @@ Object.assign(ST, (() => {
     S.sort((a, b) => a - b); const N = S.length, K = S.filter(s => s < -1).length, al = i => S[Math.max(0, Math.min(N - 1, i + K - 1))], b = N % 2 ? al((N + 1) / 2) : (al(N / 2) + al(N / 2 + 1)) / 2, kes = q => ort2(y.map((v, i) => v - q * x[i]));
     const C = Z * Math.sqrt(n * (n - 1) * (2 * n + 5) / 18), M1 = Math.round((N - C) / 2), M2 = N - M1 + 1, lo = al(M1), hi = al(M2); return { n, N, K, b, a: kes(b), C, M1, M2, bGA: [lo, hi], aGA: [kes(hi), kes(lo)] };
   }
+  /* Passing ve Bablok (1983) doğrusallık testi: puanlar doğru boyunca sıralanır, artı / eksi puanların birikimli toplamı; H = max|cusum| / √(L + 1), L: doğrunun altındaki nokta sayısı; p: Kolmogorov dağılımı */
+  function pbCusum(x, y, a, b) { const e = y.map((v, i) => v - a - b * x[i]), k = 1e-10 * Math.max(...y.map(Math.abs), 1), l = e.filter(v => v > k).length, L = e.filter(v => v < -k).length; if (!l || !L || !(b > 0)) return null; const ix = x.map((_, i) => i).sort((p, q) => (y[p] + x[p] / b) - (y[q] + x[q] / b)); let c = 0, mx = 0; const iz = ix.map(i => { c += e[i] > k ? Math.sqrt(L / l) : e[i] < -k ? -Math.sqrt(l / L) : 0; mx = Math.max(mx, Math.abs(c)); return c; }), H = mx / Math.sqrt(L + 1); let p = 0; if (H < .2) p = 1; else for (let j = 1; j < 200; j++) { const t = 2 * (j % 2 ? 1 : -1) * Math.exp(-2 * j * j * H * H); p += t; if (Math.abs(t) < 1e-16) break; } return { l, L, mx, H, p: Math.min(1, Math.max(0, p)), iz }; }
   function deming(x, y, delta = 1) {
     const f = (X, Y) => { const a = variance(X), b = variance(Y), c = kov(X, Y), u = b - delta * a, s = (u + Math.sqrt(u * u + 4 * delta * c * c)) / (2 * c); return [s, mean(Y) - s * mean(X)]; };
     const n = x.length, [b, a] = f(x, y), J = x.map((_, i) => f(x.filter((_, j) => j !== i), y.filter((_, j) => j !== i))), se = k => { const v = J.map(r => r[k]), m = mean(v); return Math.sqrt((n - 1) / n * sum(v.map(q => sq(q - m)))); }, sb = se(0), sa = se(1), t = qt(.975, n - 2);
@@ -153,5 +155,5 @@ Object.assign(ST, (() => {
     return { al, chi, p, dl, se, snf, ets: buy < 1 || p >= .05 ? 'A' : buy >= 1.5 && (buy - 1) / se > 1.6448536269514722 ? 'C' : 'B', K: T.length };
   }
   function difLoj(u, puan, g) { const f = X => ST.logit(u, X, X[0].map((_, i) => 'v' + i)), a = f(puan.map(p => [p])), b = f(puan.map((p, i) => [p, g[i]])), c = f(puan.map((p, i) => [p, g[i], p * g[i]])), x1 = Math.max(0, 2 * (b.ll - a.ll)), x2 = Math.max(0, 2 * (c.ll - b.ll)); return { x1, p1: pchisqUpper(x1, 1), x2, p2: pchisqUpper(x2, 1), r1: b.nag - a.nag, r2: c.nag - b.nag, b: b.coefs[2].b }; }
-  return { blandAltman, passingBablok, deming, linCCC, tostWelch, tostEsli, egilim, ateBoot, cif, gray, fineGray, weibull, altGrupEtki, chow, korBagimsiz, williams, permTest, yuen, did, didOlay, ekkKume, difMH, difLoj };
+  return { blandAltman, passingBablok, pbCusum, deming, linCCC, tostWelch, tostEsli, egilim, ateBoot, cif, gray, fineGray, weibull, altGrupEtki, chow, korBagimsiz, williams, permTest, yuen, did, didOlay, ekkKume, difMH, difLoj };
 })());

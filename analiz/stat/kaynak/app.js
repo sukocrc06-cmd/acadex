@@ -1,5 +1,5 @@
 /* ===== Acadex Stat — uygulama ===== */
-const VERSION = 'Acadex Stat 2.5 · Faz 17';
+const VERSION = 'Acadex Stat 2.5 · Faz 18';
 let S = { ds: null, outputs: [], view: 'data', labels: false, active: null, pick: new Set(), cur: { r: 0, c: 0 } };
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -127,7 +127,7 @@ const MENUS = {
     '#Nitel Analiz', ['Tema-kod tablosu ve kodlayıcı uyumu', () => openAnalysis('nitel')], ['Kelime sıklığı ve kelime bulutu', () => openAnalysis('kelime')], ['Nitel kodlama aracı…', () => needDS() && dlgKodlama()],
     '#Bibliyometri', ['Bibliyometrik veri aç (WoS / Scopus)…', () => dlgBiblio()], ['Bibliyometrik analiz', () => openAnalysis('biblio')],
     '#Meta-Analiz', ['Hazır etki büyüklükleri (etki + SH)', () => openAnalysis('meta_es')], ['Ortalama farkı (Hedges g)', () => openAnalysis('meta_smd')], ['Korelasyon (Fisher z)', () => openAnalysis('meta_kor')], ['Odds oranı (2×2 tablolar)', () => openAnalysis('meta_or')],
-    '#Karmaşık Örneklem', ['Betimsel istatistikler (ağırlık, tabaka, küme)', () => openAnalysis('cs_desc')], ['Çapraz tablo ve Rao-Scott testi', () => openAnalysis('cs_rs')], ['Doğrusal regresyon (tasarım tabanlı)', () => openAnalysis('cs_reg')], ['Lojistik regresyon (tasarım tabanlı)', () => openAnalysis('cs_log')], ['Ağırlık düzeltme (raking, kalibrasyon)', () => openAnalysis('cs_rake')], ['Örneklem büyüklüğü ve tabakalara dağıtım', () => openAnalysis('orndag')],
+    '#Karmaşık Örneklem', ['Betimsel istatistikler (ağırlık, tabaka, küme)', () => openAnalysis('cs_desc')], ['Çapraz tablo ve Rao-Scott testi', () => openAnalysis('cs_rs')], ['Doğrusal regresyon (tasarım tabanlı)', () => openAnalysis('cs_reg')], ['Lojistik regresyon (tasarım tabanlı)', () => openAnalysis('cs_log')], ['Ağırlık düzeltme (raking, kalibrasyon, kırpma)', () => openAnalysis('cs_rake')], ['Örneklem büyüklüğü ve tabakalara dağıtım', () => openAnalysis('orndag')],
     '#Diğer', ['Runs (akış) testi', () => openAnalysis('runs')], ['Oran istatistikleri', () => openAnalysis('ratio')], ['Bootstrap (yeniden örnekleme)', () => openAnalysis('boot')], ['Güç analizi (örneklem büyüklüğü)', () => openAnalysis('power')], ['Evrene göre örneklem büyüklüğü (tez tablosu)', () => openAnalysis('evren')]],
   Rapor: [['✦ Ölçek uyarlama sihirbazı (geçerlik + güvenirlik)…', () => dlgOlcekSihirbazi()], '-', ['Bulgular bölümü oluştur (tez / APA)…', () => needDS() && dlgBulgular()], ['Yöntem bölümü taslağı (kaynakçalı)…', () => needDS() && dlgYontem()], '-', ['Analiz denetimi (tüm çıktılar)', () => needDS() && dlgDenetim()], ['Denetçi notlarını kartlarda göster / gizle', () => { DENET.acik = !DENET.acik; try { localStorage.setItem('acadexStat.denet', DENET.acik ? '1' : '0'); } catch { } if (S.view === 'output') renderAll(); APP.toast(DENET.acik ? 'Denetçi notları gösteriliyor.' : 'Denetçi notları gizlendi.'); }], '-', ['Yeniden üretilebilir paket (.zip)', () => reproPaket()]],
   Grafikler: [['✦ Grafik oluşturucu (sürükle-bırak)', () => openAnalysis('gb')], '-', ['Histogram', () => openAnalysis('c_hist')], ['Çubuk grafik', () => openAnalysis('c_bar')], ['Kutu grafiği', () => openAnalysis('c_box')], ['Saçılım grafiği', () => openAnalysis('c_scatter')], ['Pasta grafik', () => openAnalysis('c_pie')], '-', ['Çizgi grafik', () => openAnalysis('c_line')], ['Hata çubuğu grafiği', () => openAnalysis('c_err')], ['Yığılmış çubuk (%)', () => openAnalysis('c_stack')], ['Saçılım matrisi', () => openAnalysis('c_spm')]],
@@ -147,7 +147,7 @@ function converttanAl() {
   ac.onerror = () => APP.toast('Veri alınamadı: tarayıcı depolaması kullanılamıyor.');
   ac.onsuccess = () => { const d = ac.result.transaction('aktar', 'readwrite').objectStore('aktar'), g = d.get('convert');
     g.onsuccess = () => { const j = g.result; if (!j || !Array.isArray(j.vars) || !j.vars.length) return; d.delete('convert');
-      const al = () => { setDataset({ vars: j.vars, cols: j.cols }, j.ad); APP.toast(`${j.vars.length} değişken Acadex Convert'ten alındı.`); };
+      const al = () => { setDataset({ vars: j.vars, cols: j.cols }, j.ad); APP.toast(`${j.vars.length} değişken alındı (${j.kay === 'Acadex Nitel' ? j.kay : 'Acadex Convert'}).`); };
       if (!S.ds) al(); else dialog('Yeni veri açılsın mı?', `<p>Açık olan "${esc(S.ds.name)}" verisi ve çıktıları kapanacak, yerine "${esc(j.ad)}" açılacak. Saklamak istiyorsanız önce vazgeçip Dosya › Projeyi kaydet deyin.</p>`, () => { al(); }, 'Yeni veriyi aç'); }; };
 }
 /* Acadex PLS köprüsü (19.12.2026): SEM köprüsüyle aynı yol, anahtar 'pls'. PLS açılışta okur ve siler (analiz/pls/kaynak/pls-app.js → baslat). */

@@ -231,7 +231,7 @@ const TANIT_DIL = (() => {
     "Acadex Stat'ı aç →": "Open Acadex Stat →",
     "© 2026 Acadex · Acadex Analiz": "© 2026 Acadex · Acadex Analiz",
     "Doğruluk raporu": "Accuracy report",
-    "SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.": "SPSS and AMOS are trademarks of IBM Corp.; SmartPLS is a trademark of SmartPLS GmbH. Acadex Analiz is not affiliated with these companies; the names are mentioned only for comparison.",
+    "SPSS ve AMOS, IBM Corp.’un; SmartPLS, SmartPLS GmbH’nin; NVivo, Lumivero’nun; MAXQDA, VERBI Software’in markalarıdır. Acadex Analiz bu kuruluşlarla bağlantılı değildir; isimler yalnızca karşılaştırma amacıyla anılmıştır.": "SPSS and AMOS are trademarks of IBM Corp.; SmartPLS is a trademark of SmartPLS GmbH; NVivo is a trademark of Lumivero; MAXQDA is a trademark of VERBI Software. Acadex Analiz is not affiliated with these companies; the names are mentioned only for comparison.",
     "Aynı 60 gözlem, beş analiz": "The same 60 observations, five analyses",
     "Ücretsiz": "Free",
     "Word, Excel, PDF, PowerPoint ve SPSS dosyalarını birbirine çevir. Dosyan bilgisayarından çıkmaz.": "Convert between Word, Excel, PDF, PowerPoint and SPSS files. Your file never leaves your computer.",
@@ -240,7 +240,7 @@ const TANIT_DIL = (() => {
     "Taranmış sayfayı Türkçe okur": "Reads scanned pages in English and Turkish",
     "RIS ve BibTeX kaydından kaynakça hazırlar": "Builds a reference list from RIS and BibTeX",
     "Dosyanı dönüştür →": "Convert your file →",
-    "Yeni · Acadex Ekonometri ve Acadex Karar": "New · Acadex Ekonometri and Acadex Karar",
+    "Yeni · Acadex Nitel, Ekonometri ve Karar": "New · Acadex Nitel, Ekonometri and Karar",
     "Yeni · Beta": "New · Beta",
     "Ekonometri": "Ekonometri",
     "Zaman serisi ve panel veri analizleri tarayıcında. Seriyi yükle, hangi testin gerektiğini test seçici söylesin.": "Time series and panel data analysis in your browser. Load your series and let the test selector tell you which test you need.",
@@ -255,9 +255,26 @@ const TANIT_DIL = (() => {
     "AHP, BWM, SWARA ve bulanık yöntemler": "AHP, BWM, SWARA and fuzzy methods",
     "Veri zarflama ve Malmquist endeksi": "Data envelopment analysis and the Malmquist index",
     "Doğrusal programlama, CPM, stok ve kuyruk": "Linear programming, CPM, inventory and queueing",
-    "Acadex Karar'ı aç →": "Open Acadex Karar →"
+    "Acadex Karar'ı aç →": "Open Acadex Karar →",
+    "Nitel": "Nitel",
+    "Görüşme metinlerini oku, kodla, temalarını bul. Metinler bilgisayarından çıkmaz.": "Read your interviews, code them, find your themes. Texts never leave your computer.",
+    "Seçerek kodlama, alt kodlu kod ağacı ve notlar": "Select-to-code, a code tree with subcodes, and memos",
+    "Kod matrisi, kod haritası ve kelime ağacı": "Code matrix, code map and word tree",
+    "İki kodlayıcı arasında kappa ile uyum": "Agreement between two coders with kappa",
+    "NVivo ve MAXQDA için ortak proje dosyası (.qdpx)": "A shared project file for NVivo and MAXQDA (.qdpx)",
+    "Acadex Nitel'i aç →": "Open Acadex Nitel →",
+    "Yolda geçen iki saat bana kaldı.": "I got back two commuting hours.",
+    "Ama bir süre sonra": "But after a while",
+    "işin nerede bittiğini anlayamaz": "I could no longer tell where",
+    "oldum.": "work ended.",
+    "Eşimle konuştuk ve": "We talked and",
+    "kapıyı kapatmaya karar verdik.": "decided to close the door.",
+    "Kapı kapanınca iş bitiyor.": "When it closes, work is over.",
+    "Kazanımlar": "Gains",
+    "İşin bitmemesi": "Work never ends",
+    "Sınır koyma": "Boundaries"
   };
-  const NIT = { 'Örnek getiri serisi ve GARCH oynaklık bandı': 'Sample return series with a GARCH volatility band', 'Doğrusal programın grafik çözümü: uygun bölge ve en iyi nokta': 'Graphical solution of a linear program: feasible region and optimal point', 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
+  const NIT = { 'Örnek getiri serisi ve GARCH oynaklık bandı': 'Sample return series with a GARCH volatility band', 'Doğrusal programın grafik çözümü: uygun bölge ve en iyi nokta': 'Graphical solution of a linear program: feasible region and optimal point', 'Kodlanmış bir görüşme metni ve kenarındaki kodlar': 'A coded interview text with codes in the margin', 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
   if (typeof document === 'undefined') return { EN };
   const KEY = 'acadex.analiz.dil', par = new URLSearchParams(location.search).get('lang'); let dil = 'tr';
   try { dil = localStorage.getItem(KEY) || 'tr'; } catch (e) { /* depolama kapalı */ } if (par === 'en' || par === 'tr') dil = par; if (dil !== 'en') dil = 'tr';
