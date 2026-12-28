@@ -1,0 +1,19 @@
+{
+ "id": "DG-KANTIL",
+ "baslik": "Kantil regresyon, tau 0.5 ve 0.9",
+ "veri_notu": "Engel hane halkı gıda harcaması verisi (statsmodels engel, 235 gözlem). Bağımlı: gida_harcamasi, açıklayıcı: gelir.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "tau50_sabit": 81.4822,
+  "tau50_egim": 0.560181,
+  "tau90_sabit": 67.3509,
+  "tau90_egim": 0.686299,
+  "R1_tau50": 0.620556,
+  "amac_degeri_tau50": 8779.97
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels QuantReg (çözüm doğrusal programlamayla bulundu)",
+ "en_buyuk_fark": 3.17e-07
+}

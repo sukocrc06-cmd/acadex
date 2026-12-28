@@ -1,0 +1,26 @@
+{
+ "id": "DG-MORAN",
+ "baslik": "Küresel ve yerel Moran I",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: 5x5 ızgara, kenar komşuluğu (rook), satır standartlaştırılmış ağırlıklar (tohum 111).",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "I": 0.239381,
+  "beklenen": -0.0416667,
+  "varyans_normallik": 0.0225712,
+  "z": 1.87069,
+  "p_iki_yonlu": 0.061388,
+  "yerel_I_ilk5": [
+   0.884165,
+   -0.160278,
+   0.0413271,
+   0.0159056,
+   -0.0267792
+  ],
+  "yerel_I_ortalama": 0.239381
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "esda Moran (transformation=r)",
+ "en_buyuk_fark": 5.93e-16
+}
