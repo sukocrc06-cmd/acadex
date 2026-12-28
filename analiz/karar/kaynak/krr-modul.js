@@ -32,8 +32,6 @@ function krOrnek(aid) { const [D, f, o] = KR_ORNEK[aid](); if (D) setDataset({ v
 function sampleData() { const [D] = KR_ORNEK.krsira(); setDataset({ vars: D.vars, cols: D.cols }, D.ad); }
 /* veri açık değilken seçilen analiz kendi örneğiyle açılır */
 const _krAc = openAnalysis; openAnalysis = function (aid) { if (!S.ds && KR_ORNEK[aid]) { krOrnek(aid); if (!KR_BOS.has(aid)) APP.toast('Örnek veriyle açıldı. Kendi verinizi Dosya menüsünden yükleyin.'); return; } _krAc(aid); };
-/* metin alanı (doğrusal program modeli): çekmecedeki kutu */
-const krAlan = (op, o) => `<label class="f" style="display:block">${esc(op.label)}<textarea class="syn" rows="9" spellcheck="false" data-o="${op.key}" style="width:100%;min-height:170px">${esc(o.sp.o[op.key] ?? '')}</textarea></label>`;
 
 /* ---------- menüler ---------- */
 MENUS.Dosya = MENUS.Dosya.filter((x) => x[0] !== 'Örnek veri setini yükle'); MENUS.Veri = MENUS.Veri.filter((x) => !/SEM'e|PLS'e|Acadex |ağırlıklandır/i.test(x[0])); MENUS['Dönüştür'] = MENUS['Dönüştür'].filter((x) => !/Likert|Ölçek|Anket|Zaman serisi/.test(x[0])); MENUS.Rapor = MENUS.Rapor.filter((x) => !/Ölçek/.test(x[0]));

@@ -1,0 +1,35 @@
+{
+ "id": "AN-RS",
+ "baslik": "Rao-Scott düzeltmeli ki-kare (2x3 tablo)",
+ "veri_notu": "AN-ORT verisi; beklenen değerler el kitabından",
+ "beklenen": {
+  "agirlikli_hucre_oranlari": [
+   [
+    0.221967,
+    0.277697,
+    0.114506
+   ],
+   [
+    0.186616,
+    0.106249,
+    0.0929653
+   ]
+  ],
+  "X2_duzeltmesiz": 2.25713,
+  "genellestirilmis_tasarim_etkileri": [
+   0.474991,
+   0.310735
+  ],
+  "delta_ortalama": 0.392863,
+  "a_kare": 0.043702,
+  "X2_birinci_derece": 5.74534,
+  "X2_ikinci_derece": 5.50477,
+  "sd_ikinci_derece": 1.91626,
+  "F": 2.87267,
+  "F_sd": [
+   1.91626,
+   17.2463
+  ],
+  "F_p": 0.0855778
+ }
+}

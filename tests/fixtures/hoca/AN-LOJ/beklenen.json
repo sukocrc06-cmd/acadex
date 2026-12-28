@@ -1,0 +1,33 @@
+{
+ "id": "AN-LOJ",
+ "baslik": "Tasarım tabanlı lojistik regresyon",
+ "veri_notu": "AN-ORT verisi. Bağımlı: ikili. Açıklayıcılar: sabit, (yas - 40) / 10, tabaka 2 göstergesi.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "katsayilar": [
+   -0.72945,
+   0.093306,
+   0.51076
+  ],
+  "se_tasarim": [
+   0.456971,
+   0.28156,
+   0.606486
+  ],
+  "odds_oranlari": [
+   0.482174,
+   1.0978,
+   1.66656
+  ],
+  "Wald_iki_katsayi": 1.69373,
+  "duzeltilmis_F": 0.752767,
+  "F_sd": [
+   2,
+   8
+  ],
+  "F_p": 0.501711
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "katsayılar statsmodels GLM (ağırlıklı) ile doğrulandı. Sandviç standart hatalar yalnızca belge formülü (R survey svyglm ile ayrıca doğrulanmalı)",
+ "en_buyuk_fark": 4.72e-13
+}

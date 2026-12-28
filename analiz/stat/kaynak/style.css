@@ -337,3 +337,5 @@ details.rehber{margin-top:12px;border:1px dashed var(--line);border-radius:10px;
 .en-ad{display:grid;gap:6px;margin-top:12px}.en-ad label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;font-size:.86rem}.en-ad small{display:block;color:var(--mute);font-size:.72rem}.en-ad input{width:100%}
 @media print{.cikti-sec{display:none}}
 @media (max-width:640px){.cikti-sec{justify-content:flex-start}.cs-g button{min-height:38px}}
+textarea[data-o]{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 .82rem/1.55 "JetBrains Mono",monospace;resize:vertical}
+textarea[data-o]:focus-visible{outline:2px solid var(--acc);outline-offset:1px}

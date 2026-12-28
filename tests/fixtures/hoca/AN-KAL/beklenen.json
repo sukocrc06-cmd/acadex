@@ -1,0 +1,25 @@
+{
+ "id": "AN-KAL",
+ "baslik": "Raking ve doğrusal kalibrasyon ağırlıkları",
+ "veri_notu": "AN-ORT verisi; beklenen değerler el kitabından",
+ "beklenen": {
+  "raking_yineleme": 12,
+  "raking_agirlik_ilk3": [
+   44.7468,
+   60.9348,
+   48.5503
+  ],
+  "raking_agirlikli_ortalama_y": 20.4996,
+  "kalibrasyon_lambda": [
+   -0.19547,
+   0.00761508
+  ],
+  "kalibrasyon_agirlik_ilk3": [
+   42.9602,
+   51.2412,
+   39.1016
+  ],
+  "kalibrasyon_toplam_y": 70360.6,
+  "GREG_toplam_y": 70360.6
+ }
+}
