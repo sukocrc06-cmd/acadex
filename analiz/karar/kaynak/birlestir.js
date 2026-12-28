@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname, SK = path.join(A, '../../stat/kaynak');
 const STAT = require('../../stat/kaynak/birlestir.js'), VER = 'Acadex Karar 1.0 · Faz 1';
-const MOTOR = ['krr-motor.js', 'krr-analiz.js', 'krr-yoneylem.js'], SIRA = STAT.SIRA.flatMap((f) => (f === 'stat-dil.js' ? [f, 'krr:krr-dil.js'] : f === 'ek13.js' ? [f, ...MOTOR.map((m) => 'krr:' + m)] : [f]));
+const MOTOR = ['krr-motor.js', 'krr-analiz.js', 'krr-yoneylem.js'], SIRA = STAT.SIRA.filter((f) => f !== 'libsvm.js').flatMap((f) => (f === 'stat-dil.js' ? [f, 'krr:krr-dil.js'] : f === 'ek13.js' ? [f, ...MOTOR.map((m) => 'krr:' + m)] : [f]));
 const oku = (f) => (f.startsWith('krr:') ? fs.readFileSync(path.join(A, f.slice(4)), 'utf8') : fs.readFileSync(path.join(SK, f), 'utf8')).replace(/\r\n/g, '\n');
 const cevir = (s, L) => { L.forEach(([a, b, enaz]) => { const n = s.split(a).length - 1; if (n < enaz) throw new Error('birlestir: kabukta beklenen metin yok: ' + a); s = s.split(a).join(b); }); return s; };
 const uret = () => {

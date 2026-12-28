@@ -13,8 +13,8 @@ Object.assign(ST, (() => {
   const iki = (t, df) => 2 * (1 - pt(Math.abs(t), df));
 
   /* ---------- ölçüm yöntemi uyumu ---------- */
-  function blandAltman(a, b) {
-    const d = a.map((v, i) => v - b[i]), m = a.map((v, i) => (v + b[i]) / 2), n = d.length, y = mean(d), s = Math.sqrt(variance(d)), t = qt(.975, n - 1), e1 = t * s / Math.sqrt(n), e2 = t * Math.sqrt(3 * s * s / n), alt = y - 1.96 * s, ust = y + 1.96 * s;
+  function blandAltman(a, b, gd = .95) { /* gd: üç güven aralığının düzeyi */
+    const d = a.map((v, i) => v - b[i]), m = a.map((v, i) => (v + b[i]) / 2), n = d.length, y = mean(d), s = Math.sqrt(variance(d)), t = qt((1 + gd) / 2, n - 1), e1 = t * s / Math.sqrt(n), e2 = t * Math.sqrt(3 * s * s / n), alt = y - 1.96 * s, ust = y + 1.96 * s;
     const g = variance(m) > 0 ? ST.linreg(d, m.map(v => [v]), ['m']) : null;
     return { n, d, m, yan: y, sd: s, alt, ust, yanGA: [y - e1, y + e1], altGA: [alt - e2, alt + e2], ustGA: [ust - e2, ust + e2], egim: g ? g.coefs[1].b : NaN, egimP: g ? g.coefs[1].p : NaN, t: y / (s / Math.sqrt(n)), p: iki(y / (s / Math.sqrt(n)), n - 1) };
   }
@@ -40,15 +40,15 @@ Object.assign(ST, (() => {
 
   /* ---------- eğilim skoru ---------- */
   const smd = (x, T) => { const a = x.filter((_, i) => T[i]), b = x.filter((_, i) => !T[i]), s = Math.sqrt((variance(a) + variance(b)) / 2); return s > 0 ? (mean(a) - mean(b)) / s : 0; };
-  function egilim(T, X, y, kat = .2) {
+  function egilim(T, X, y, kat = .2, oran = 1) { /* oran: tedavi kişisi başına en çok kontrol; kontroller tur tur dağıtılır */
     const m = ST.logit(T, X, X[0].map((_, j) => 'x' + j)), e = m.prob, l = X.map(r => m.b[0] + r.reduce((s, v, j) => s + v * m.b[j + 1], 0)), kal = kat > 0 ? kat * Math.sqrt(variance(l)) : Infinity;
-    const ted = T.map((_, i) => i).filter(i => T[i]).sort((a, b) => e[b] - e[a] || a - b), bos = new Set(T.map((_, i) => i).filter(i => !T[i])), cift = [];
-    ted.forEach(i => { let en = -1, u = Infinity; bos.forEach(j => { const d = Math.abs(l[i] - l[j]); if (d < u) { u = d; en = j; } }); if (en >= 0 && u <= kal) { cift.push([i, en]); bos.delete(en); } });
-    const sut = X[0].map((_, j) => X.map(r => r[j])), sec = cift.flat(), Ts = sec.map(i => T[i]), once = sut.map(x => smd(x, T)), sonra = cift.length > 1 ? sut.map(x => smd(sec.map(i => x[i]), Ts)) : sut.map(() => NaN);
+    const ted = T.map((_, i) => i).filter(i => T[i]).sort((a, b) => e[b] - e[a] || a - b), bos = new Set(T.map((_, i) => i).filter(i => !T[i])), kume = new Map();
+    for (let tur = 0; tur < oran; tur++) ted.forEach(i => { if (tur && (!kume.has(i) || kume.get(i).length < tur)) return; let en = -1, u = Infinity; bos.forEach(j => { const d = Math.abs(l[i] - l[j]); if (d < u) { u = d; en = j; } }); if (en >= 0 && u <= kal) { if (!tur) kume.set(i, []); kume.get(i).push(en); bos.delete(en); } }); const cift = [...kume].map(([i, J]) => [i, J[0]]);
+    const sut = X[0].map((_, j) => X.map(r => r[j])), once = sut.map(x => smd(x, T)), kk = [...kume].flatMap(([, J]) => J.map(j => [j, 1 / J.length])), W1 = kume.size, W2 = sum(kk.map(q => q[1] * q[1])), sonra = kume.size > 1 ? sut.map(x => { const a = [...kume.keys()].map(i => x[i]), mb = sum(kk.map(([j, q]) => q * x[j])) / W1, vb = sum(kk.map(([j, q]) => q * sq(x[j] - mb))) / (W1 - W2 / W1), s = Math.sqrt((variance(a) + vb) / 2); return s > 0 ? (mean(a) - mb) / s : 0; }) : sut.map(() => NaN);
     /* ağırlıklı denge: payda eşleştirmeden önceki standart sapma */
     const w = e.map((p, i) => T[i] ? 1 / p : 1 / (1 - p)), wo = (x, g) => { let a = 0, b = 0; x.forEach((v, i) => { if (T[i] === g) { a += w[i] * v; b += w[i]; } }); return a / b; }, agir = sut.map(x => { const s = Math.sqrt((variance(x.filter((_, i) => T[i])) + variance(x.filter((_, i) => !T[i]))) / 2); return s > 0 ? (wo(x, 1) - wo(x, 0)) / s : 0; });
-    const r = { m, e, l, kal, cift, ted: ted.length, kont: T.length - ted.length, once, sonra, agir, w, uc: e.filter(p => p < .01 || p > .99).length };
-    if (y) { const d = cift.map(([i, j]) => y[i] - y[j]), n = d.length; if (n > 1) { const a = mean(d), se = Math.sqrt(variance(d) / n), q = qt(.975, n - 1); r.att = { v: a, se, df: n - 1, t: a / se, p: iki(a / se, n - 1), lo: a - q * se, hi: a + q * se }; } r.ate = wo(y, 1) - wo(y, 0); }
+    const r = { m, e, l, kal, cift, kume: [...kume], eslK: kk.length, ted: ted.length, kont: T.length - ted.length, once, sonra, agir, w, uc: e.filter(p => p < .01 || p > .99).length };
+    if (y) { const d = [...kume].map(([i, J]) => y[i] - mean(J.map(j => y[j]))), n = d.length; if (n > 1) { const a = mean(d), se = Math.sqrt(variance(d) / n), q = qt(.975, n - 1); r.att = { v: a, se, df: n - 1, t: a / se, p: iki(a / se, n - 1), lo: a - q * se, hi: a + q * se }; } r.ate = wo(y, 1) - wo(y, 0); }
     return r;
   }
   function ateBoot(T, X, y, B, seed) { const r = ST.rng(seed), n = T.length, v = []; for (let b = 0; b < B; b++) { const ix = Array.from({ length: n }, () => Math.floor(r() * n)), t = ix.map(i => T[i]), s = sum(t); if (s < 2 || s > n - 2) continue; const m = ST.logit(t, ix.map(i => X[i]), X[0].map((_, j) => 'x' + j)); if (!m.conv) continue; let a = 0, b1 = 0, c = 0, d = 0; ix.forEach((i, k) => { if (t[k]) { a += y[i] / m.prob[k]; b1 += 1 / m.prob[k]; } else { c += y[i] / (1 - m.prob[k]); d += 1 / (1 - m.prob[k]); } }); v.push(a / b1 - c / d); } v.sort((a, b) => a - b); return v.length < B / 2 ? null : { se: Math.sqrt(variance(v)), lo: v[Math.round(.025 * (v.length - 1))], hi: v[Math.round(.975 * (v.length - 1))], B: v.length }; }
@@ -60,6 +60,17 @@ Object.assign(ST, (() => {
     /* Aalen türü varyans (delta yöntemi) */
     R.forEach((r, k) => { let v = 0; for (let j = 0; j <= k; j++) { const q = R[j], f = r.F - q.F; if (q.n > q.d) v += f * f * q.d / (q.n * (q.n - q.d)); v += sq(q.S0) * q.d1 * (q.n - q.d1) / q.n ** 3 - 2 * f * q.S0 * q.d1 / sq(q.n); } r.se = Math.sqrt(Math.max(0, v)); });
     return { rows: R, n: t.length, n1: ev.filter(x => x === 1).length, n2: ev.filter(x => x > 1).length };
+  }
+  /* Gray (1988): K grubun kümülatif insidans eğrilerinin eşitliği (ρ = 0). Skor: gruptaki olay sayısı − beklenen; beklenen, R = n(1 − F₁)/S ağırlıklı.
+     Varyans: F₁'in etki işlevi, ortak F₁ kestirimiyle; aynı andaki olaylar için sonlu örneklem düzeltmesi. Referans: R cmprsk (cuminc) */
+  function gray(t, ev, g, K) {
+    const z = [...new Set(t.filter((_, i) => ev[i]))].sort((a, b) => a - b), S = new Array(K).fill(1), F = new Array(K).fill(0), m = K - 1, U = new Array(m).fill(0), V = LA.zeros(m, m), R = []; let F0 = 0;
+    z.forEach(tk => { const Y = new Array(K).fill(0), d1 = Y.slice(), d2 = Y.slice(); t.forEach((x, i) => { if (x >= tk) { Y[g[i]]++; if (x === tk && ev[i]) (ev[i] === 1 ? d1 : d2)[g[i]]++; } }); const S0 = S.slice(), h = Y.map((y, k) => (y ? y / S0[k] : 0)), r = h.map((q, k) => q * (1 - F[k])), rT = sum(r), hT = sum(h), D = sum(d1), dF = D / hT, G0 = 1 - F0;
+      for (let k = 0; k < m; k++) if (Y[k]) U[k] += d1[k] - (rT > 0 ? r[k] * D / rT : 0); for (let k = 0; k < K; k++) if (Y[k]) { F[k] += S0[k] * d1[k] / Y[k]; S[k] *= 1 - (d1[k] + d2[k]) / Y[k]; } F0 += dF; R.push({ Y, d2, S0, S1: S.slice(), h, hT, D, dF, G0, G1: 1 - F0 }); });
+    const dk = (r, k, q) => (r.Y[k] && r.Y[q] ? r.h[k] * ((k === q ? 1 : 0) - r.h[q] / r.hT) : 0);
+    for (let q = 0; q < K; q++) { const c = U.map((_, k) => { let s = 0; return R.map(r => (s += dk(r, k, q) * r.dF / r.G0)); });
+      R.forEach((r, j) => { if (!r.Y[q]) return; const f = r.S1[q] > 1e-12 ? r.G1 / r.S1[q] : 0, e = c.map(x => x[x.length - 1] - x[j]), a = e.map((x, k) => dk(r, k, q) + (1 - f) * x), b = e.map(x => f * x), w1 = r.dF * (r.D > 1 ? 1 - (r.D - 1) / (r.hT * r.S0[q] - 1) : 1) / r.h[q], w2 = r.S0[q] * r.d2[q] / r.Y[q] * (r.d2[q] > 1 ? 1 - (r.d2[q] - 1) / (r.Y[q] - 1) : 1) / r.h[q]; for (let x = 0; x < m; x++) for (let y = 0; y < m; y++) V[x][y] += a[x] * a[y] * w1 + b[x] * b[y] * w2; }); }
+    const Vi = LA.inv(V); if (!Vi) return null; let X = 0; for (let a = 0; a < m; a++) for (let b = 0; b < m; b++) X += U[a] * Vi[a][b] * U[b]; return isFinite(X) && X >= 0 ? { chi: X, df: m, p: pchisqUpper(X, m), U } : null;
   }
   /* Fine ve Gray (1999): alt dağılım tehlikesi. Yarışan olay yaşayanlar risk kümesinde G(t−)/G(X−) ağırlığıyla kalır;
      G: sansür dağılımının Kaplan-Meier kestirimi (aynı anda olay ve sansür varsa olay önce). Bağlar Breslow; sağlam (sandviç) SH. */
@@ -89,9 +100,10 @@ Object.assign(ST, (() => {
   }
 
   /* ---------- alt grup etkileri ---------- */
-  function altGrupEtki(y, T, G, K, X, tip) { // G: 0…K−1 kod; X: ortak değişkenler; tip: 'surekli' | 'ikili'
+  function altGrupEtki(y, T, G, K, X, tip, olay) { // G: 0…K−1 kod; X: ortak değişkenler; tip: 'surekli' | 'ikili' | 'sag' (y süre, olay 0/1: Cox)
     const D = i => Array.from({ length: K - 1 }, (_, k) => G[i] === k + 1 ? 1 : 0), tam = y.map((_, i) => [T[i], ...D(i), ...D(i).map(v => v * T[i]), ...X[i]]), ind = y.map((_, i) => [T[i], ...D(i), ...X[i]]), ad = r => r[0].map((_, j) => 'v' + j), say = k => { const ix = G.map((_, i) => i).filter(i => G[i] === k); return { n: ix.length, n1: ix.filter(i => T[i]).length }; };
     const sec = k => { const c = new Array(1 + tam[0].length).fill(0); c[1] = 1; if (k) c[1 + K - 1 + k] = 1; return c; }, bil = (b, V, c) => { let v = 0, s = 0; c.forEach((x, i) => { v += x * b[i]; if (x) c.forEach((q, j) => { s += x * q * V[i][j]; }); }); return [v, Math.sqrt(s)]; };
+    if (tip === 'sag') { const a = ST.cox(y, olay, tam, ad(tam)), r = ST.cox(y, olay, ind, ad(ind)); if (!a.cov || !r.cov || !a.conv) return null; const chi = 2 * (a.ll - r.ll), g = r.coefs[0]; return { et: Array.from({ length: K }, (_, k) => { const [v, se] = bil(a.coefs.map(c => c.b), a.cov, sec(k).slice(1)); return Object.assign(say(k), { olay: sum(olay.filter((_, i) => G[i] === k)), v, se, lo: v - Z * se, hi: v + Z * se }); }), chi, df1: K - 1, p: pchisqUpper(chi, K - 1), genel: { v: g.b, se: g.se, lo: g.b - Z * g.se, hi: g.b + Z * g.se } }; }
     if (tip === 'ikili') { const a = ST.logit(y, tam, ad(tam)), r = ST.logit(y, ind, ad(ind)); if (!a.cov || !r.cov) return null; const chi = 2 * (a.ll - r.ll), g = r.coefs[1]; return { et: Array.from({ length: K }, (_, k) => { const [v, se] = bil(Array.from(a.b), a.cov, sec(k)); return Object.assign(say(k), { v, se, lo: v - Z * se, hi: v + Z * se }); }), chi, df1: K - 1, p: pchisqUpper(chi, K - 1), genel: { v: g.b, se: g.se, lo: g.b - Z * g.se, hi: g.b + Z * g.se }, ayr: a.sepWarn }; }
     const a = ST.linreg(y, tam, ad(tam)), r = ST.linreg(y, ind, ad(ind)); if (!a || !r) return null; const XX = tam.map(v => Float64Array.from([1, ...v])), V = LA.inv(LA.crossp(XX, XX)); if (!V) return null; const b = a.coefs.map(c => c.b), F = (r.sse - a.sse) / (K - 1) / a.mse, q = qt(.975, a.dfe), g = r.coefs[1];
     return { et: Array.from({ length: K }, (_, k) => { const [v, s] = bil(b, V, sec(k)), se = s * Math.sqrt(a.mse); return Object.assign(say(k), { v, se, lo: v - q * se, hi: v + q * se }); }), F, df1: K - 1, df2: a.dfe, p: pfUpper(F, K - 1, a.dfe), genel: { v: g.b, se: g.se, lo: g.lo, hi: g.hi } };
@@ -141,5 +153,5 @@ Object.assign(ST, (() => {
     return { al, chi, p, dl, se, snf, ets: buy < 1 || p >= .05 ? 'A' : buy >= 1.5 && (buy - 1) / se > 1.6448536269514722 ? 'C' : 'B', K: T.length };
   }
   function difLoj(u, puan, g) { const f = X => ST.logit(u, X, X[0].map((_, i) => 'v' + i)), a = f(puan.map(p => [p])), b = f(puan.map((p, i) => [p, g[i]])), c = f(puan.map((p, i) => [p, g[i], p * g[i]])), x1 = Math.max(0, 2 * (b.ll - a.ll)), x2 = Math.max(0, 2 * (c.ll - b.ll)); return { x1, p1: pchisqUpper(x1, 1), x2, p2: pchisqUpper(x2, 1), r1: b.nag - a.nag, r2: c.nag - b.nag, b: b.coefs[2].b }; }
-  return { blandAltman, passingBablok, deming, linCCC, tostWelch, tostEsli, egilim, ateBoot, cif, fineGray, weibull, altGrupEtki, chow, korBagimsiz, williams, permTest, yuen, did, didOlay, ekkKume, difMH, difLoj };
+  return { blandAltman, passingBablok, deming, linCCC, tostWelch, tostEsli, egilim, ateBoot, cif, gray, fineGray, weibull, altGrupEtki, chow, korBagimsiz, williams, permTest, yuen, did, didOlay, ekkKume, difMH, difLoj };
 })());

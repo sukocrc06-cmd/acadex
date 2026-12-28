@@ -8,7 +8,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), A = __dirname, SK = path.join(A, '../../stat/kaynak');
 const STAT = require('../../stat/kaynak/birlestir.js'), VER = 'Acadex Ekonometri 1.0 · Faz 1';
-const MOTOR = ['eko-tablo.js', 'eko-motor.js', 'eko-panel.js', 'eko-analiz.js', 'eko-panel-analiz.js'], SIRA = STAT.SIRA.flatMap((f) => (f === 'stat-dil.js' ? [f, 'eko:eko-dil.js'] : f === 'analyses13.js' ? [f, ...MOTOR.map((m) => 'eko:' + m)] : [f]));
+const MOTOR = ['eko-tablo.js', 'eko-motor.js', 'eko-panel.js', 'eko-analiz.js', 'eko-panel-analiz.js'], SIRA = STAT.SIRA.filter((f) => f !== 'libsvm.js').flatMap((f) => (f === 'stat-dil.js' ? [f, 'eko:eko-dil.js'] : f === 'analyses13.js' ? [f, ...MOTOR.map((m) => 'eko:' + m)] : [f]));
 const oku = (f) => (f.startsWith('eko:') ? fs.readFileSync(path.join(A, f.slice(4)), 'utf8') : fs.readFileSync(path.join(SK, f), 'utf8')).replace(/\r\n/g, '\n');
 const cevir = (s, L) => { L.forEach(([a, b, enaz]) => { const n = s.split(a).length - 1; if (n < enaz) throw new Error('birlestir: kabukta beklenen metin yok: ' + a); s = s.split(a).join(b); }); return s; };
 const uret = () => {

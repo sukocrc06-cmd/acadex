@@ -66,7 +66,7 @@ Object.assign(ST, (() => {
     let cur = evalLL(b); const ll0 = cur.ll; let conv = false;
     for (let it = 0; it < 30; it++) { const Hi = LA.inv(cur.H); if (!Hi) break; const st = Hi.map(r => r.reduce((s, v, j) => s + v * cur.g[j], 0)); let tt = 1, nb, nc; for (let h = 0; h < 20; h++) { nb = b.map((v, j) => v + tt * st[j]); nc = evalLL(nb); if (nc.ll >= cur.ll - 1e-10) break; tt /= 2; } const d = nc.ll - cur.ll; b = Float64Array.from(nb); cur = nc; if (Math.abs(d) < 1e-10) { conv = true; break; } }
     const cov = LA.inv(cur.H), z = 1.959963984540054;
-    return { ll: cur.ll, ll0, chi: 2 * (cur.ll - ll0), df: p, p: pchisqUpper(2 * (cur.ll - ll0), p), conv, coefs: Array.from(b, (v, j) => { const se = Math.sqrt(cov[j][j]), w = sq(v / se); return { name: names[j], b: v, se, wald: w, p: pchisqUpper(w, 1), hr: Math.exp(v), lo: Math.exp(v - z * se), hi: Math.exp(v + z * se) }; }) };
+    return { ll: cur.ll, ll0, chi: 2 * (cur.ll - ll0), df: p, p: pchisqUpper(2 * (cur.ll - ll0), p), conv, cov, coefs: Array.from(b, (v, j) => { const se = Math.sqrt(cov[j][j]), w = sq(v / se); return { name: names[j], b: v, se, wald: w, p: pchisqUpper(w, 1), hr: Math.exp(v), lo: Math.exp(v - z * se), hi: Math.exp(v + z * se) }; }) };
   }
 
   /* ---------- genelleştirilmiş doğrusal model ---------- */
