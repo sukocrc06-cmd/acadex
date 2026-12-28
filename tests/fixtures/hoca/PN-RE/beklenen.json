@@ -1,0 +1,19 @@
+{
+ "id": "PN-RE",
+ "baslik": "Rastgele etkiler, Swamy-Arora",
+ "veri_notu": "Grunfeld yatırım verisi (statsmodels grunfeld, 11 firma, 20 yıl, 220 gözlem). Bağımlı: yatirim, açıklayıcılar: deger, sermaye. Veri PN-FE klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "sabit": -53.9436,
+  "katsayi_deger": 0.109305,
+  "katsayi_sermaye": 0.308036,
+  "se_deger": 0.00991381,
+  "se_sermaye": 0.0163873,
+  "sigma2_e": 2530.04,
+  "sigma2_mu": 6201.93,
+  "theta": 0.858616
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "linearmodels RandomEffects",
+ "en_buyuk_fark": 4.33e-14
+}

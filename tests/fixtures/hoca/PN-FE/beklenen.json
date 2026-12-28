@@ -1,0 +1,21 @@
+{
+ "id": "PN-FE",
+ "baslik": "Sabit etkiler (grup içi) kestirimi",
+ "veri_notu": "Grunfeld yatırım verisi (statsmodels grunfeld, 11 firma, 20 yıl, 220 gözlem). Bağımlı: yatirim, açıklayıcılar: deger, sermaye.",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "katsayi_deger": 0.110129,
+  "katsayi_sermaye": 0.310033,
+  "se_deger": 0.0112998,
+  "se_sermaye": 0.0165405,
+  "sigma2_e": 2530.04,
+  "RSS": 523719.0,
+  "sd": 207,
+  "R2_grup_ici": 0.766671
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels OLS ile kukla değişkenli (LSDV) regresyon",
+ "en_buyuk_fark": 6.25e-14
+}

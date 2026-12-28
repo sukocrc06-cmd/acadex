@@ -1,0 +1,17 @@
+{
+ "id": "ZS-PP",
+ "baslik": "Phillips-Perron testi, sabit ve trend, bant genişliği 4",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Seri: ln_gsyh. Veri ZS-ADF klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "Z_t": -1.8407,
+  "Z_rho": -8.50663,
+  "rho": 0.98152,
+  "etkin_gozlem": 202,
+  "p_degeri_Z_t": 0.687064,
+  "kritik_5_Z_t": -3.43248
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "arch PhillipsPerron (lags=4, trend=ct)",
+ "en_buyuk_fark": 2.84e-10
+}

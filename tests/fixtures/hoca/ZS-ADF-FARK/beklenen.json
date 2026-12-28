@@ -1,0 +1,15 @@
+{
+ "id": "ZS-ADF-FARK",
+ "baslik": "ADF testi, birinci fark, sabitli, gecikme 2",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Seri: ln_gsyh birinci farkı. Veri ZS-ADF klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "tau": -6.29027,
+  "etkin_gozlem": 199,
+  "p_degeri_MacKinnon": 3.61369e-08,
+  "kritik_5": -2.87618
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels adfuller (regression=c, maxlag=2, autolag=None)",
+ "en_buyuk_fark": 9.46e-15
+}

@@ -1,0 +1,32 @@
+{
+ "id": "ZS-VAR",
+ "baslik": "VAR(2) ve Granger nedenselliği",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Değişkenler: ln_gsyh ve ln_tuketim birinci farkları. Katsayı sırası: sabit, gsyh(t-1), tüketim(t-1), gsyh(t-2), tüketim(t-2). Veri ZS-ADF klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "gsyh_denklemi_katsayilar": [
+   0.00102397,
+   -0.0964771,
+   0.571453,
+   -0.0384613,
+   0.352325
+  ],
+  "tuketim_denklemi_katsayilar": [
+   0.00466847,
+   0.0518468,
+   0.194414,
+   0.0136994,
+   0.181398
+  ],
+  "Wald_tuketimden_gsyhye": 38.0706,
+  "p_tuketimden_gsyhye": 5.40837e-09,
+  "Wald_gsyhden_tuketime": 0.486194,
+  "p_gsyhden_tuketime": 0.784195,
+  "F_tuketimden_gsyhye": 19.0353,
+  "ln_det_Sigma": -20.3297,
+  "AIC": -20.2497
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels VAR.fit(2) ve test_causality(kind=wald)",
+ "en_buyuk_fark": 6.72e-15
+}

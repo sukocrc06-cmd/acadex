@@ -1,0 +1,15 @@
+{
+ "id": "ZS-KPSS",
+ "baslik": "KPSS testi, bant genişliği 4",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Seri: ln_gsyh. Veri ZS-ADF klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "eta_duzey": 4.11227,
+  "eta_trend": 0.354688,
+  "kritik_5_duzey": 0.463,
+  "kritik_5_trend": 0.146
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels kpss (nlags=4)",
+ "en_buyuk_fark": 6.82e-14
+}

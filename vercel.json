@@ -31,6 +31,11 @@
       "permanent": true
     },
     {
+      "source": "/analiz/ekonometri",
+      "destination": "/analiz/ekonometri/",
+      "permanent": true
+    },
+    {
       "source": "/analiz/convert",
       "destination": "/analiz/convert/",
       "permanent": true

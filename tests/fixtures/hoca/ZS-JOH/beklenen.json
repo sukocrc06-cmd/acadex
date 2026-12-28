@@ -1,0 +1,37 @@
+{
+ "id": "ZS-JOH",
+ "baslik": "Johansen testi, üç değişken, sabitli, gecikmeli fark sayısı 1",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Değişkenler: ln_gsyh, ln_tuketim, ln_yatirim (düzey). Veri ZS-ADF klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "ozdegerler": [
+   0.0830383,
+   0.0430879,
+   0.012807
+  ],
+  "iz_r0_r1_r2": [
+   28.8682,
+   11.4436,
+   2.59084
+  ],
+  "enbuyuk_ozdeger_r0_r1_r2": [
+   17.4246,
+   8.85279,
+   2.59084
+  ],
+  "etkin_gozlem": 201,
+  "iz_kritik_5": [
+   29.7961,
+   15.4943,
+   3.8415
+  ],
+  "enbuyuk_kritik_5": [
+   21.1314,
+   14.2639,
+   3.8415
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels coint_johansen (det_order=0, k_ar_diff=1)",
+ "en_buyuk_fark": 1.72e-12
+}

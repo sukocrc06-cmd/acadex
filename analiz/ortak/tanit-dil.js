@@ -239,9 +239,18 @@ const TANIT_DIL = (() => {
     "Excel verisini etiketli SPSS dosyası yapar": "Turns Excel data into a labelled SPSS file",
     "Taranmış sayfayı Türkçe okur": "Reads scanned pages in English and Turkish",
     "RIS ve BibTeX kaydından kaynakça hazırlar": "Builds a reference list from RIS and BibTeX",
-    "Dosyanı dönüştür →": "Convert your file →"
+    "Dosyanı dönüştür →": "Convert your file →",
+    "Yeni · Acadex Ekonometri, zaman serisi ve panel veri": "New · Acadex Ekonometri, time series and panel data",
+    "Yeni · Beta": "New · Beta",
+    "Ekonometri": "Ekonometri",
+    "Zaman serisi ve panel veri analizleri tarayıcında. Seriyi yükle, hangi testin gerektiğini test seçici söylesin.": "Time series and panel data analysis in your browser. Load your series and let the test selector tell you which test you need.",
+    "Birim kök, eşbütünleşme ve ARDL sınır testi": "Unit root, cointegration and ARDL bounds tests",
+    "VAR, Granger ve Toda-Yamamoto nedenselliği": "VAR, Granger and Toda-Yamamoto causality",
+    "GARCH ile oynaklık modeli ve öngörüsü": "Volatility modelling and forecasting with GARCH",
+    "Sabit ve rastgele etkiler, Hausman, Arellano-Bond": "Fixed and random effects, Hausman, Arellano-Bond",
+    "Acadex Ekonometri'yi aç →": "Open Acadex Ekonometri →"
   };
-  const NIT = { 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
+  const NIT = { 'Örnek getiri serisi ve GARCH oynaklık bandı': 'Sample return series with a GARCH volatility band', 'Dil / Language': 'Language', 'Acadex Analiz ana sayfa': 'Acadex Analiz home page', 'Menü': 'Menu', 'Örnek bulgular sayfası': 'Sample results page', 'Örnek yöntem ve kaynakça sayfası': 'Sample method and references page' };
   if (typeof document === 'undefined') return { EN };
   const KEY = 'acadex.analiz.dil', par = new URLSearchParams(location.search).get('lang'); let dil = 'tr';
   try { dil = localStorage.getItem(KEY) || 'tr'; } catch (e) { /* depolama kapalı */ } if (par === 'en' || par === 'tr') dil = par; if (dil !== 'en') dil = 'tr';

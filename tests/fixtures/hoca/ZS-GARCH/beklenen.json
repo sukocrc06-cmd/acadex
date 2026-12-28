@@ -1,0 +1,36 @@
+{
+ "id": "ZS-GARCH",
+ "baslik": "GARCH(1,1) olabilirliği ve ARCH-LM testi",
+ "veri_notu": "Yapay veri, gerçek gözlem değildir: GARCH(1,1) sürecinden 1500 gözlem (mu=0.03, omega=0.05, alfa=0.08, beta=0.90, tohum 20261227). Sabit parametre mu=0.03, omega=0.05, alfa=0.08, beta=0.90. Başlangıç varyansı artıkların örneklem varyansı (N bölenli).",
+ "veri_dosyalari": [
+  "veri.csv"
+ ],
+ "beklenen": {
+  "logL_sabit_parametrede": -2613.61,
+  "kosullu_varyans_ilk3": [
+   2.06994,
+   2.16854,
+   2.57105
+  ],
+  "kestirim_mu_omega_alfa_beta": [
+   0.0286154,
+   0.0701719,
+   0.0993357,
+   0.86867
+  ],
+  "logL_enbuyuk": -2612.16,
+  "kalicilik": 0.968006,
+  "ARCH_LM_q5": 62.0912,
+  "ARCH_LM_p": 4.48985e-12,
+  "arch_paketi_mu_omega_alfa_beta": [
+   0.0287746,
+   0.069814,
+   0.0991344,
+   0.869083
+  ],
+  "arch_paketi_logL": -2612.23
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "ARCH-LM statsmodels het_arch ile birebir. GARCH parametreleri arch paketiyle yaklaşık karşılaştırıldı (başlangıç varyansı kuralı farklı)",
+ "en_buyuk_fark": 0.0
+}

@@ -1,0 +1,15 @@
+{
+ "id": "PN-KUME",
+ "baslik": "Firma düzeyinde kümelenmiş standart hatalar (sabit etkiler)",
+ "veri_notu": "Grunfeld yatırım verisi (statsmodels grunfeld, 11 firma, 20 yıl, 220 gözlem). Bağımlı: yatirim, açıklayıcılar: deger, sermaye. Veri PN-FE klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "se_deger_duzeltmesiz": 0.0143392,
+  "se_sermaye_duzeltmesiz": 0.0498015,
+  "se_deger_N_bolu_N_eksi_1": 0.0150391,
+  "se_sermaye_N_bolu_N_eksi_1": 0.0522323
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "düzeltmesiz sandviç linearmodels PanelOLS (clustered, debiased=False) ile doğrulandı",
+ "en_buyuk_fark": 5.55e-17
+}

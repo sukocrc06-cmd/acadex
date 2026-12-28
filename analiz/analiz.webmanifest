@@ -21,6 +21,7 @@
     { "name": "Acadex SEM", "short_name": "SEM", "description": "Yapısal eşitlik modeli", "url": "/analiz/sem/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
     { "name": "Acadex PLS", "short_name": "PLS", "description": "PLS-SEM", "url": "/analiz/pls/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
     { "name": "Acadex Power", "short_name": "Power", "description": "Örneklem büyüklüğü ve güç", "url": "/analiz/power/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Acadex Ekonometri", "short_name": "Ekonometri", "description": "Zaman serisi ve panel veri", "url": "/analiz/ekonometri/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] },
     { "name": "Acadex Convert", "short_name": "Convert", "description": "Ücretsiz dosya dönüştürücü", "url": "/analiz/convert/", "icons": [{ "src": "/assets/analiz/icon-192.png", "sizes": "192x192" }] }
   ],
   "screenshots": [

@@ -1,0 +1,19 @@
+{
+ "id": "ZS-ARDL",
+ "baslik": "ARDL(2,2) sınır testi, durum 3 (kısıtsız sabit, trend yok)",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Bağımlı: ln_tuketim, açıklayıcı: ln_gsyh. Veri ZS-ADF klasöründe. Sınır değerleri statsmodels yaklaşık dağılımından.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "F": 2.18041,
+  "rho": -0.0469577,
+  "delta": 0.0495387,
+  "uzun_donem_katsayi": 1.05496,
+  "t_rho": -1.73772,
+  "etkin_gozlem": 201,
+  "alt_sinir_5": 3.80226,
+  "ust_sinir_5": 4.81169
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels UECM(lags=2, order=2, trend=c).bounds_test(case=3)",
+ "en_buyuk_fark": 5.41e-13
+}

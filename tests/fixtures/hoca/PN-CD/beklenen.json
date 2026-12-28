@@ -1,0 +1,17 @@
+{
+ "id": "PN-CD",
+ "baslik": "Pesaran CD ve Breusch-Pagan LM yatay kesit bağımlılığı testleri",
+ "veri_notu": "Grunfeld yatırım verisi (statsmodels grunfeld, 11 firma, 20 yıl, 220 gözlem). Bağımlı: yatirim, açıklayıcılar: deger, sermaye. Sabit etkiler modelinin artıkları kullanılır. Veri PN-FE klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "CD": 5.82282,
+  "CD_p": 5.7862e-09,
+  "LM": 274.852,
+  "LM_sd": 55,
+  "LM_p": 5.60114e-31,
+  "ortalama_korelasyon": 0.175565
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok",
+ "en_buyuk_fark": null
+}

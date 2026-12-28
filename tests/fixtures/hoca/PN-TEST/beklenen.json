@@ -1,0 +1,20 @@
+{
+ "id": "PN-TEST",
+ "baslik": "F, Breusch-Pagan LM ve Hausman testleri",
+ "veri_notu": "Grunfeld yatırım verisi (statsmodels grunfeld, 11 firma, 20 yıl, 220 gözlem). Bağımlı: yatirim, açıklayıcılar: deger, sermaye. Veri PN-FE klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "F": 49.2071,
+  "F_sd1": 10,
+  "F_sd2": 207,
+  "F_p": 2.58792e-49,
+  "LM": 874.752,
+  "LM_p": 3.02351e-192,
+  "Hausman": 3.96753,
+  "Hausman_sd": 2,
+  "Hausman_p": 0.13755
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "F testi linearmodels f_pooled ile doğrulandı. LM ve Hausman yalnızca belge formülü",
+ "en_buyuk_fark": 0.0
+}

@@ -4,7 +4,7 @@
 'use strict';
 const DEPO = 'acadex-analiz-1', ESKI = /^acadex-analiz-/;
 const KOK = new URL('./', self.location).pathname;
-const PROGRAM = ['', 'stat/', 'sem/', 'pls/', 'power/', 'convert/'], EK = ['logo.svg', 'analiz.webmanifest', 'ortak/kurulum.js'];
+const PROGRAM = ['', 'stat/', 'sem/', 'pls/', 'power/', 'ekonometri/', 'convert/'], EK = ['logo.svg', 'analiz.webmanifest', 'ortak/kurulum.js'];
 const CDN = ['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'];
 const sabitMi = (u) => u.origin === 'https://fonts.gstatic.com' || u.origin === 'https://fonts.googleapis.com' || (u.origin === 'https://cdn.jsdelivr.net' && /^\/npm\/(gsap|lenis|xlsx)@\d/.test(u.pathname));
 const bizdenMi = (u) => u.origin === self.location.origin && u.pathname.startsWith(KOK) && u.pathname !== KOK + 'sw.js' && !/\/convert\/motor\/ofis\/[^/]+\.bin$/.test(u.pathname); /* ofis motorunun 41 MB'lık parçalarını Convert kendi deposunda saklar */

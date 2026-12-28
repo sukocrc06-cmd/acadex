@@ -1,0 +1,69 @@
+{
+ "id": "ZS-IRF",
+ "baslik": "Dikgenleştirilmiş etki-tepki ve varyans ayrıştırması",
+ "veri_notu": "ZS-VAR modeli. Sıra: GSYH, tüketim. Artık kovaryansı T-k bölenlidir. Theta_h satırı tepki veren, sütunu şok veren değişkendir.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "Cholesky_P": [
+   [
+    0.00755004,
+    0.0
+   ],
+   [
+    0.00395521,
+    0.00523
+   ]
+  ],
+  "Theta_1": [
+   [
+    0.00153181,
+    0.0029887
+   ],
+   [
+    0.00116039,
+    0.00101678
+   ]
+  ],
+  "Theta_2": [
+   [
+    0.00161846,
+    0.00213536
+   ],
+   [
+    0.00112591,
+    0.00130135
+   ]
+  ],
+  "FEVD_gsyh_h1_h3_h6": [
+   [
+    1.0,
+    0.0
+   ],
+   [
+    0.821204,
+    0.178796
+   ],
+   [
+    0.811684,
+    0.188316
+   ]
+  ],
+  "FEVD_tuketim_h1_h3_h6": [
+   [
+    0.363835,
+    0.636165
+   ],
+   [
+    0.377712,
+    0.622288
+   ],
+   [
+    0.379206,
+    0.620794
+   ]
+  ]
+ },
+ "durum": "kütüphane ile doğrulandı",
+ "karsilastirma": "statsmodels VARResults.irf (orth_irfs) ve fevd",
+ "en_buyuk_fark": 6.66e-16
+}

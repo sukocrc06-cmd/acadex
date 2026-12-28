@@ -1,0 +1,15 @@
+{
+ "id": "ZS-TY",
+ "baslik": "Toda-Yamamoto, p=2, d_max=1",
+ "veri_notu": "ABD üç aylık makro verisi 1959Ç1-2009Ç3 (statsmodels macrodata, 203 gözlem), reel GSYH, tüketim ve yatırımın doğal logaritması. Düzey değişkenleri ln_gsyh ve ln_tuketim ile VAR(3) kestirilir, Wald yalnızca ilk 2 gecikmeye uygulanır. Veri ZS-ADF klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "Wald_tuketimden_gsyhye": 42.9977,
+  "p_tuketimden_gsyhye": 4.60425e-10,
+  "Wald_gsyhden_tuketime": 0.322027,
+  "p_gsyhden_tuketime": 0.85128
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok, VAR çekirdeği ZS-VAR ile doğrulandı",
+ "en_buyuk_fark": null
+}

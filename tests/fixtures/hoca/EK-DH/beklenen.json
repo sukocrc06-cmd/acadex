@@ -1,0 +1,21 @@
+{
+ "id": "EK-DH",
+ "baslik": "Dumitrescu-Hurlin panel nedensellik testi, gecikme 1",
+ "veri_notu": "Grunfeld yatırım verisi (statsmodels grunfeld, 11 firma, 20 yıl, 220 gözlem). Bağımlı: yatirim, açıklayıcılar: deger, sermaye. Sınanan yön: deger, yatirim değişkeninin nedeni midir. T, gecikme sonrası etkin dönem sayısıdır. Veri PN-FE klasöründe.",
+ "veri_dosyalari": [],
+ "beklenen": {
+  "W_ortalama": 3.07393,
+  "Z_bar": 4.86381,
+  "Z_bar_p": 1.1515e-06,
+  "Z_tilde": 3.54433,
+  "Z_tilde_p": 0.000393616,
+  "bireysel_Wald_ilk3": [
+   3.58698,
+   11.5958,
+   3.28535
+  ]
+ },
+ "durum": "yalnızca belge formülü",
+ "karsilastirma": "kütüphane karşılığı yok (R plm pgrangertest ile ayrıca doğrulanmalı)",
+ "en_buyuk_fark": null
+}
