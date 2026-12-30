@@ -48,7 +48,7 @@ CS.ac = function (id, gez, kh) {
   var p = CS.proje(id); if (!p || !p.ev || !p.ev.kutle || !p.ev.plan) { log('Stüdyo projesi bu cihazda bulunamadı ya da plan şeması yapılmamış. Atölyede projeyi açıp yeniden dene.', 'hata'); return Promise.resolve(null); }
   var im = CS.imza(p), PR = C.depo.projeler, es = Object.keys(PR).filter(function (k) { var d = PR[k].d; return d && d.studyo && d.studyo.id === id; }), ayni = es.filter(function (k) { return PR[k].d.studyo.imza === im; })[0], bit = function (d) { donus(id); if (gez && C.uc3b) setTimeout(function () { gezin(d); }, 150); return d; };
   if (ayni) { C.depo.aktif = ayni; C.depoYaz(); var e = C.kopya(PR[ayni].d); A.belgeAc(e, true); log('“' + p.ad + '” CAD’de kaldığın yerden açıldı.'); return Promise.resolve(bit(e)); }
-  return yukle('atolye/studyo-geo.js?v=3').then(function () { return yukle('atolye/studyo-plan.js?v=1'); }).then(function () {
+  return yukle('atolye/studyo-geo.js?v=4').then(function () { return yukle('atolye/studyo-plan.js?v=2'); }).then(function () {
     var d = CS.belge(p, W.STPLAN, (p.ev.kesit && p.ev.kesit.kh) || kh || null); if (es.length) d.ad += ' (' + (es.length + 1) + ')'; C.projeYeni(d); A.belgeAc(d); log('Stüdyodaki “' + p.ad + '” projesi ' + d.yapi.katlar.length + ' kat planı olarak açıldı.' + (es.length ? ' Önceki çizimin Projeler’de duruyor.' : '')); return bit(d);
   }).catch(function (x) { log('Stüdyo projesi çizime çevrilemedi: ' + (x && x.message || x), 'hata'); return null; });
 };

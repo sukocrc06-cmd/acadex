@@ -98,7 +98,7 @@ t('A13 Atölye gezinmesiyle çakışan öznitelik yok (data-git menü düğmesi 
 const CHROME = [process.env.CHROME_PATH, '/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].filter(Boolean).find((p) => fs.existsSync(p));
 const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 /* örnek proje: bit'ten önceki bütün evreler dolu */
-const VERI = `var ornek = function (bit) {const p=ATL.K.st[0],a=p.arsa,c=a.cek,x0=c.B,y0=c.K,W=a.G-c.B-c.D,D=a.D-c.K-c.G,s=v=>Math.floor(v*2)/2;
+const VERI = `var ornek = function (bit) {const p=ATL.K.st[0],a=p.arsa,gv=p.gv&&(p.gv={n:0,p:90}),c=a.cek,x0=c.B,y0=c.K,W=a.G-c.B-c.D,D=a.D-c.K-c.G,s=v=>Math.floor(v*2)/2;
 p.ev.arsa={p:90};const iz=[];for(let q=0;q<5;q++){const L=[];for(let t=0;t<30;t++)L.push([x0+W*(.2+q*.12)+Math.sin(t*.3+q)*2,y0+D*t/30]);L.w=2.4;iz.push(L)}p.ev.kavram={p:70,k:'avlu',c:'deneme',iz};
 const w=s(W*.55),d=s(D);p.ev.kutle={p:80,B:[{x:x0,y:y0,w,d:s(d*.6),kat:2},{x:x0+w-2,y:y0+s(d*.3),w:s(W-w),d:s(d*.6),kat:1}]};
 p.ev.ilis={p:75,pos:p.prog.map((q,i)=>[120+(i*157)%480,90+(i*97)%300])};let cx=x0,cy=y0,rh=0,f=0;const B0=p.ev.kutle.B[0];

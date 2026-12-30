@@ -15,7 +15,7 @@ P.HAZIR = { sk: { m: 'tas_kum', cam: { G: .24, K: .2, D: .16, B: .14 } }, sn: { 
 P.cephe = function (p) {
   var c = (p.ev && p.ev.cephe) || {}, h = P.HAZIR[p.iklim] || P.HAZIR.il, cam = {}, kir = {};
   'GKDB'.split('').forEach(function (y) { cam[y] = c.cam && c.cam[y] != null ? c.cam[y] : h.cam[y]; kir[y] = (c.kir && c.kir[y]) || 'yok'; });
-  return { m: c.m || h.m, cam: cam, kir: kir, pen: c.pen || 'kare', cati: c.cati || 'duz' };
+  return { m: c.m || h.m, cam: cam, kir: kir, pen: c.pen || 'kare', cati: p.ozelCati ? 'duz' : c.cati || 'duz' }; /* özel çatılı projede (studyo-parca.js) beşik/kırma kurulmaz */
 };
 var bl = function (p) { return (p.ev && p.ev.kutle && p.ev.kutle.B) || []; };
 P.katSayisi = function (p) { return bl(p).reduce(function (m, b) { return Math.max(m, b.kat); }, 0); };

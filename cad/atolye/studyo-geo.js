@@ -94,6 +94,7 @@ G.asan = function (b, kh, dg, hmax) {
 /* ---------------- çevre: komşu yapılar ----------------
    Projenin kimliğinden üretilir (her açılışta aynı): yol ve manzara tarafı boş kalır. [{x, y, w, d, h, yon}] */
 G.komsu = function (p) {
+  if (/^(kiyi|yamac|orman|dag|kir|kazi)$/.test(p.arsa.yer || '')) return []; /* kır, kıyı ve orman arsalarında komşu yapı yok */
   var a = p.arsa, h = 7, S = [], hm = (p.imar && p.imar.hmax) || 9; String(p.id || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 2147483647; }); h = h || 1;
   var r = function () { h = h * 48271 % 2147483647; return h / 2147483647; };
   ['K', 'D', 'G', 'B'].forEach(function (y) {

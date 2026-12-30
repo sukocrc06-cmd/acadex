@@ -27,6 +27,18 @@ U.css(`
 .st-tip button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
 .st-tip button[aria-pressed=true]{border-color:var(--lac);background:#E8EEF7;box-shadow:inset 0 0 0 1px var(--lac)}
 .st-tip b{font-size:14px}.st-tip small{font-size:11.5px;color:var(--muted)}
+/* proje seçici: gruplar, arama, küçük maketler */
+.at-modal .st-ara{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.st-ara input[type=search]{flex:1 1 220px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--kart);color:var(--ink);font:500 15px "Instrument Sans",sans-serif}
+.st-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;margin:8px 0 4px}
+.st-sec button{display:flex;flex-direction:column;padding:0;text-align:left;border-radius:14px;border:1.5px solid var(--line);background:var(--kart);color:var(--ink);overflow:hidden}
+.st-sec button:hover{border-color:var(--lac3)}.st-sec button[aria-pressed=true]{border-color:#D9A23A;box-shadow:0 0 0 2px #D9A23A}
+.st-sec .bos{display:block;width:100%;aspect-ratio:8/5;background-color:#DFE6EA}.st-sec div{display:grid;gap:2px;padding:9px 11px 11px}
+.st-sec b{font-size:14.5px;line-height:1.25}.st-sec small{font-size:12px;line-height:1.35;color:var(--muted)}.st-sec em{font:600 11.5px "Instrument Sans",sans-serif;display:flex;align-items:center;gap:6px;margin-top:3px;color:var(--muted)}.st-sec em i{width:8px;height:8px;border-radius:50%;flex:none}
+.st-gb{margin:18px 0 0;font:800 17px var(--bas);color:var(--lac)}.st-gb small{font:500 13px "Instrument Sans",sans-serif;color:var(--muted);margin-left:6px}
+.st-alt-b{position:sticky;bottom:-26px;z-index:3;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--kart);padding:12px 0;border-top:1px solid var(--line);margin-top:14px}.st-alt-b span{flex:1 1 180px;font-size:14px}.st-alt-b span b{display:block}
+.st-gv{border-color:#2E8A5A;background:rgba(46,138,90,.1)}.st-gv form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.st-gv input{width:130px;min-height:44px}.st-gv p{margin:0;flex-basis:100%;line-height:1.5}
+@media (max-width:640px){.st-sec{grid-template-columns:1fr 1fr;gap:9px}.at-modal [data-grp],.at-modal [data-zfl]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px}.at-modal [data-grp] button{white-space:nowrap;flex:none}.st-alt-b{padding:9px 0;gap:8px}.st-alt-b:not(.sec)>.st-kat,.st-alt-b:not(.sec)>label{display:none}.st-alt-b:not(.sec)>span{flex-basis:120px}.st-alt-b.sec>span{flex-basis:100%}.st-alt-b.sec>span b{display:inline;margin-right:6px}}
+body[data-tema="koyu"] .st-gb{color:#A9C4F0}
 .st-p{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:20px;max-width:1300px;margin:0 auto;align-items:start}
 .st-yan{display:grid;gap:14px}
 .st-kunye{padding:16px;border-radius:16px;background:var(--kart);border:1px solid var(--line)}
@@ -147,7 +159,7 @@ body[data-tema="koyu"] :is(.st-tip button,.st-q button,.st-kav button,.st-sis bu
 body[data-tema="koyu"] .st-q button.iyi{background:#173A2A;border-color:#2E8A5A}body[data-tema="koyu"] .st-q button.zay{background:#45201C;border-color:#C8573A}
 `);
 /* 3B maket: yalnız gerekince iner; WebGL2 yoksa, dosya inmezse ya da bağlam koparsa izometrik çizim (yapi) yerinde kalır */
-var U3 = null, U3S = null, AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], YOL3 = (document.currentScript && document.currentScript.src || 'studyo.js').replace(/[^\/]*$/, '') + 'studyo-3b.js?v=3';
+var U3 = null, U3S = null, AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], YOL3 = (document.currentScript && document.currentScript.src || 'studyo.js').replace(/[^\/]*$/, '') + 'studyo-3b.js?v=4';
 var gl2 = (function () { var v = null; return function () { if (v == null) { try { v = !!(window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { v = false; } } return v; }; })();
 var u3 = function () { if (!U3S) U3S = !gl2() || !window.STGEO || !window.STPLAN ? Promise.resolve(null) : import(YOL3).then(function (m) { U3 = m; return m; }, function (e) { if (window.console) console.warn('[stüdyo 3B]', e && e.message); return null; }); return U3S; };
 /* kap içine maketi kurar; f(api) hazır olunca. oynat: açılınca canlandırılacak evre */
@@ -229,6 +241,7 @@ var YENI = {
   kampus: { sv: 'zor', ad: 'Meslek yüksekokulu', kisa: 'Yüksekokulu', kh: 4.0, kat: [3, 4], ot: 60, ozet: 'derslikler, laboratuvarlar, amfi, kafeterya', hik: 'Bir meslek yüksekokulu: derslik ve laboratuvarlar, 200 kişilik amfi, kütüphane ve kafeterya. Laboratuvarların tesisatı ve havalandırması, dersliklerin gün ışığı birlikte çözülmeli.', pr: [['Giriş holü', 100, 'giris'], ['Derslikler', 400, 'ortak', 'g'], ['Laboratuvarlar', 300, 'ozel', 'n'], ['Amfi (200 kişi)', 220, 'ortak'], ['Kütüphane', 150, 'ozel', 'n'], ['Kafeterya', 150, 'ortak', 'g'], ['Akademik ofisler', 160, 'ozel'], ['İdare', 80, 'ozel'], ['WC', 80, 'servis', 'i'], ['Teknik hacim', 80, 'servis']], rel: [[0, 3], [0, 5], [0, 7], [1, 2], [6, 1], [0, 4], [2, 9], [0, 8]] }
 };
 Object.keys(YENI).forEach(function (k) { TIP[k] = YENI[k]; });
+/* 29.12.2026 · 108 proje: 81 yeni tip + bütün tiplere grup, kendi taşıyıcısı, arsası, 3B parçaları ve görevi (studyo-tip.js, studyo-tip2.js) */
 [['konut', 'kolay'], ['afet', 'kolay'], ['pavyon', 'kolay'], ['atolye', 'orta'], ['anaokulu', 'orta'], ['saglik', 'orta'], ['ofis', 'orta'], ['kutuphane', 'orta'], ['genclik', 'zor'], ['galeri', 'zor']].forEach(function (x) { TIP[x[0]].sv = x[1]; });
 var ZOR = { kolay: { ad: 'Kolay', tol: 1.6, renk: '#2E8A5A', f: .75, not: 'küçük program, düz arsa, geniş toleranslar' }, orta: { ad: 'Orta', tol: 1, renk: '#D9A23A', f: 1, not: 'standart brief ve toleranslar' }, zor: { ad: 'Zor', tol: .7, renk: '#C8573A', f: 1.35, not: 'köşe parsel, korunan ağaç, eğim, yangın hesabı, dar tolerans' } };
 var zr = function (p) { return p.zorluk || (p.olcek === 'buyuk' ? 'zor' : 'orta'); };
@@ -243,6 +256,7 @@ var SIS = {
   ah: { ad: 'Ahşap kolon-kiriş / CLT', ac: [3, 6], kat: [1, 4], h: 15, dos: 25, neden: 'Hafif, karbon depolayan, prefabrik üretime uygun; az katlı ve orta açıklıklı yapılar için.' },
   yi: { ad: 'Yığma (taşıyıcı duvar)', ac: [3, 5], kat: [1, 2], h: 12, dos: 30, neden: 'Küçük ve az katlı yapılarda yerel malzemeyle ekonomik; ancak açıklık, boşluk oranı ve kat sayısı sınırlıdır.' }
 };
+if (window.STTIP && STTIP.kat) STTIP.kat(TIP, SIS);
 var KAV = [['avlu', 'Avlu', 'mekânlar bir iç boşluğun etrafında toplanır'], ['esik', 'Eşik', 'dışarıdan içeriye katmanlı geçiş'], ['kabuk', 'Kabuk', 'tek bir örtü altında akan mekân'], ['teras', 'Teraslanma', 'kütle eğimle basamaklanır'], ['kopru', 'Köprü', 'iki kütle bir bağlantıyla birleşir'], ['cerceve', 'Çerçeve', 'manzara bir çerçeveyle yakalanır'], ['koy', 'Parçalı köy', 'küçük kütleler bir sokak çevresinde'], ['kesisim', 'Kesişim', 'iki eksen ya da kütle kesişir']];
 
 var EV = [
@@ -283,22 +297,23 @@ var agacCak = function (B, a) { var g = a.agac; return !!g && B.some(function (b
 var tamam = function (p) { return EV.filter(function (e) { return p.ev[e.id]; }).length; };
 /* olaylar ve jüri için proje hesapları (studyo-olay.js) */
 var OY = { taban: function (B) { return taban(B); }, insaat: function (B) { return insaat(B); }, katSay: katSay, bloklar: bloklar, brut: function (p) { return brutAlan(p); }, kh: khOf, tr: tr, olc: function (p) { return cepheOlc(p, STPLAN.cephe(p)); } };
-/* ortalama: evreler; cevaplanan sürpriz olaylar birlikte bir evre sayılır */
-var ort = function (p) { var L = EV.filter(function (e) { return p.ev[e.id]; }).map(function (e) { return p.ev[e.id].p; }), o = STOLAY.puan(p); if (o != null) L.push(o); return L.length ? Math.round(L.reduce(function (s, v) { return s + v; }, 0) / L.length) : 0; };
+/* ortalama: evreler; cevaplanan sürpriz olaylar birlikte, projeye özel görev tek başına bir evre sayılır */
+var ort = function (p) { var L = EV.filter(function (e) { return p.ev[e.id]; }).map(function (e) { return p.ev[e.id].p; }), o = STOLAY.puan(p); if (o != null) L.push(o); if (p.gv && p.gv.p != null) L.push(p.gv.p); return L.length ? Math.round(L.reduce(function (s, v) { return s + v; }, 0) / L.length) : 0; };
 var acik = function (p, i) { return i === 0 || !!p.ev[EV[i].id] || !!p.ev[EV[i - 1].id]; };
 var kaydet = function () { A.kaydet(); A.ustCiz(); };
 
 /* ---------------- yeni proje (tohumlu brief) ---------------- */
+var CATI_DOLU = /^(fener|baca|panel|sogutma|terasbahce|heli|kulecik|renkkutu|anten|yarik|kutukaydir)$/;
 var yeniProje = function (tipId, zorluk, surpriz) {
   var seed = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), r = U.rng(seed), RR = function (a, b) { return a + r() * (b - a); };
   if (!TIP[tipId]) tipId = U.sec(Object.keys(TIP).filter(function (k) { return !zorluk || TIP[k].sv === zorluk; }), r);
   var T = TIP[tipId]; zorluk = ZOR[zorluk] ? zorluk : (T.sv || 'orta'); var Z = ZOR[zorluk], zor = zorluk === 'zor', kolay = zorluk === 'kolay';
   var prog = T.pr.map(function (x) { return { ad: x[0], m: Math.max(3, Math.round(x[1] * Z.f * RR(.9, 1.15))), z: x[2], f: x[3] || '' }; });
   var net = prog.reduce(function (s, x) { return s + x.m; }, 0), brut = Math.round(net * 1.2);
-  var sh = U.sec(SEHIR, r), maxKat = Math.min(6, T.kat[1] + (zor && T.kat[1] > 1 ? 1 : 0));
+  var YR = (window.STTIP && STTIP.YER[T.yer]) || [], sh = U.sec(YR[2] ? SEHIR.filter(function (s) { return YR[2].indexOf(s[0]) >= 0; }) : SEHIR, r), maxKat = Math.min(6, T.kat[1] + (zor && T.kat[1] > 1 ? 1 : 0));
   var tarihi = zor && maxKat > 1 && r() < .4; if (tarihi) maxKat--; var hmax = snap(maxKat * T.kh + .5, .5);
   var taks = kolay ? U.sec([.4, .45, .5], r) : U.sec([.3, .35, .4, .45, .5], r), kaks = Math.max(taks, Math.round(taks * maxKat * RR(.8, 1) * 100) / 100);
-  var Aa = Math.max(brut / (kaks * .85), (brut / maxKat) / (taks * .9)) * RR(kolay ? 1.2 : 1.02, kolay ? 1.4 : 1.25);
+  var Aa = Math.max(brut / (kaks * .85), (brut / maxKat) / (taks * .9)) * RR(kolay ? 1.2 : 1.02, kolay ? 1.4 : 1.25) * (T.bah || 1);
   var q = RR(.7, 1.4), G = snap(Math.sqrt(Aa * q), .5), D = snap(Aa / G, .5);
   var KAR = { G: 'K', K: 'G', D: 'B', B: 'D' }, YAN = { G: ['D', 'B'], K: ['D', 'B'], D: ['G', 'K'], B: ['G', 'K'] };
   var yol = U.sec(['G', 'K', 'D', 'B'], r), yol2 = zor ? U.sec(YAN[yol], r) : null;
@@ -306,6 +321,7 @@ var yeniProje = function (tipId, zorluk, surpriz) {
   for (var t = 0; t < 40; t++) { var bw = G - cek.B - cek.D, bd = D - cek.K - cek.G; if (bw >= 7 && bd >= 7 && bw * bd >= (brut / maxKat) * (zor ? 1.45 : 1.25)) break; G = snap(G * 1.06, .5); D = snap(D * 1.06, .5); }
   var digerYon = ['G', 'K', 'D', 'B'].filter(function (y) { return y !== yol && y !== yol2; });
   var arsa = { G: G, D: D, yol: yol, yol2: yol2, manzara: U.sec(digerYon, r), egim: Math.round(kolay ? RR(0, 3) : zor ? RR(8, 20) : RR(0, 12)), cek: cek };
+  if (T.yer) { arsa.yer = T.yer; if (YR[1]) arsa.egim = Math.round(RR(YR[1][0], YR[1][1])); }
   /* zor: yapı yaklaşma alanının bir köşesine yakın korunan ağaç (r = taç yarıçapı) */
   if (zor) { var x0 = cek.B, x1 = G - cek.D, y0 = cek.K, y1 = D - cek.G, kx = r() < .5, ky = r() < .5, ar = snap(RR(2.5, 3.5), .5); arsa.agac = { x: snap(kx ? x0 + (x1 - x0) * .2 : x1 - (x1 - x0) * .2, .5), y: snap(ky ? y0 + (y1 - y0) * .22 : y1 - (y1 - y0) * .22, .5), r: ar }; }
   var p = {
@@ -314,6 +330,8 @@ var yeniProje = function (tipId, zorluk, surpriz) {
     arsa: arsa, imar: { taks: taks, kaks: kaks, hmax: hmax, nizam: 'ayrık', tarihi: tarihi },
     prog: prog, rel: T.rel.slice(), ev: {}
   };
+  /* projeye özgü yapı: taşıyıcı (so), 3B parçalar (pc), kendi çatısı ve hesap görevi (gv) */
+  if (T.pc) { p.so = T.so; p.pc = JSON.parse(JSON.stringify(T.pc)); p.gv = { n: 0 }; var oc = STTIP.ozelCati(T); if (oc) p.ozelCati = oc; if (T.pc.some(function (q) { return CATI_DOLU.test(q[0]); })) p.catiDolu = 1; }
   if (surpriz !== false) p.olay = { plan: STOLAY.sec(r, zorluk), d: {} };
   return p;
 };
@@ -656,14 +674,15 @@ EVF.plan = function (g, p, i) {
 EVF.aks = function (g, p, i) {
   var B = bloklar(p), nk = katSay(B), kay = p.ev.aks || {}, bx0 = Math.min.apply(null, B.map(function (b) { return b.x; })), by0 = Math.min.apply(null, B.map(function (b) { return b.y; })), W = Math.max.apply(null, B.map(function (b) { return b.x + b.w; })) - bx0, L = Math.max.apply(null, B.map(function (b) { return b.y + b.d; })) - by0;
   var nx = kay.nx || Math.max(1, Math.round(W / 5)), ny = kay.ny || Math.max(1, Math.round(L / 5)), sis = kay.sis || null;
+  var SK = Object.keys(SIS).filter(function (k) { return !SIS[k].oz || k === p.so || k === sis; }); if (p.so) SK.sort(function (a, b) { return (b === p.so) - (a === p.so); });
   var buyuk = p.prog.reduce(function (m, x) { return Math.max(m, x.m); }, 0), buyukAc = Math.sqrt(buyuk / 1.25), oranMax = zr(p) === 'zor' ? 1.3 : zr(p) === 'kolay' ? 1.8 : 1.5;
   var V = gor(W + 4, L + 4, 720, 440, 40), px = function (v) { return V.x(v - bx0 + 2); }, py = function (v) { return V.y(v - by0 + 2); };
   g.innerHTML = basl(p, i) + '<div class="st-iki"><div><svg class="ax-tuval" viewBox="0 0 720 440"><rect width="720" height="440" fill="#FBF8F0"/><g class="st-ak"></g></svg><div class="ax-sl" style="margin-top:8px"><span>X yönünde açıklık sayısı</span><input type="range" min="1" max="12" value="' + nx + '" data-nx><output data-onx></output></div><div class="ax-sl" style="margin-top:6px"><span>Y yönünde açıklık sayısı</span><input type="range" min="1" max="12" value="' + ny + '" data-ny><output data-ony></output></div><div class="ax-olc st-o" style="margin-top:8px"></div></div>' +
-    '<div class="st-yanp"><div class="st-q"><p>Taşıyıcı sistem</p><div class="st-sis">' + Object.keys(SIS).map(function (k) { var s = SIS[k]; return '<button type="button" data-sis="' + k + '" aria-pressed="' + (sis === k) + '"><b>' + X(s.ad) + '</b><small>ekonomik açıklık ' + tr(s.ac[0], 1) + '–' + tr(s.ac[1], 1) + ' m · ' + s.kat[0] + '–' + s.kat[1] + ' kat</small></button>'; }).join('') + '</div></div><div class="st-q"><p>Projende</p><p class="at-not" style="margin:0">' + nk + ' kat · en büyük mekân ' + X(p.prog.filter(function (x) { return x.m === buyuk; })[0].ad) + ' (' + buyuk + ' m², yaklaşık ' + tr(buyukAc, 1) + ' m açıklık ister). TBDY 2018’e göre düzenli, simetrik ve sürekli aks deprem davranışını iyileştirir.</p></div><button type="button" class="at-btn pri" data-kontrol>Taşıyıcı sistemi kaydet</button></div></div><div class="st-sonuc" hidden></div>';
+    '<div class="st-yanp"><div class="st-q"><p>Taşıyıcı sistem</p><div class="st-sis">' + SK.map(function (k) { var s = SIS[k]; return '<button type="button" data-sis="' + k + '" aria-pressed="' + (sis === k) + '"><b>' + X(s.ad) + (k === p.so ? ' <span style="color:#2E8A5A">· bu projenin yapısı</span>' : '') + '</b><small>ekonomik açıklık ' + tr(s.ac[0], 1) + '–' + tr(s.ac[1], 1) + ' m · ' + s.kat[0] + '–' + s.kat[1] + ' kat</small></button>'; }).join('') + '</div></div><div class="st-q"><p>Projende</p><p class="at-not" style="margin:0">' + nk + ' kat · en büyük mekân ' + X(p.prog.filter(function (x) { return x.m === buyuk; })[0].ad) + ' (' + buyuk + ' m², yaklaşık ' + tr(buyukAc, 1) + ' m açıklık ister). TBDY 2018’e göre düzenli, simetrik ve sürekli aks deprem davranışını iyileştirir.</p></div><button type="button" class="at-btn pri" data-kontrol>Taşıyıcı sistemi kaydet</button></div></div><div class="st-sonuc" hidden></div>';
   var olc = function () {
     var lx = W / nx, ly = L / ny, S = SIS[sis] || null, mx = Math.max(lx, ly);
     var acOk = S ? [lx, ly].filter(function (l) { return l >= S.ac[0] - .01 && l <= S.ac[1] + .01; }).length / 2 : 0;
-    var katOk = S ? nk >= S.kat[0] && nk <= S.kat[1] : false, salon = S ? (buyukAc <= S.ac[1] + 1.5 || sis === 'ce') : false;
+    var katOk = S ? nk >= S.kat[0] && nk <= S.kat[1] : false, salon = S ? (buyukAc <= S.ac[1] + 1.5 || sis === 'ce' || sis === p.so) : false;
     var oran = Math.max(lx, ly) / Math.min(lx, ly);
     return { lx: lx, ly: ly, S: S, acOk: acOk, katOk: katOk, salon: salon, oran: oran, kh: S ? mx / S.h : 0, dos: S ? Math.max(.12, mx / S.dos) : 0 };
   };
@@ -677,7 +696,7 @@ EVF.aks = function (g, p, i) {
     h += '<text x="' + ((px(bx0) + px(bx0 + W / nx)) / 2) + '" y="' + (py(by0 + L) + 26) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2433">' + tr(o.lx) + ' m</text><text x="' + (px(bx0 + W) + 24) + '" y="' + ((py(by0) + py(by0 + L / ny)) / 2 + 4) + '" font-size="11" font-weight="700" fill="#1B2433">' + tr(o.ly) + ' m</text>';
     $('.st-ak', g).innerHTML = h;
     $('[data-onx]', g).textContent = nx + ' × ' + tr(o.lx) + ' m'; $('[data-ony]', g).textContent = ny + ' × ' + tr(o.ly) + ' m';
-    $('.st-o', g).innerHTML = [['Sistem', o.S ? o.S.ad : 'seçilmedi', !!o.S], ['Açıklık aralığı', o.S ? Math.round(o.acOk * 100) + '%' : '–', o.acOk >= 1], ['Kat sayısına uygun', o.S ? (o.katOk ? 'evet' : 'hayır') : '–', o.katOk], ['Büyük mekân', o.S ? (o.salon ? 'geçilebilir' : 'zor') : '–', o.salon], ['Açıklık oranı', tr(o.oran) + ' (≤ ' + tr(oranMax, 1) + ')', o.oran <= oranMax], ['Kolon sayısı (kat başı)', kn, true], ['Kiriş h ≈ L/' + (o.S ? o.S.h : '–'), o.S ? tr(o.kh * 100, 0) + ' cm' : '–', true], ['Döşeme ≈', o.S ? tr(o.dos * 100, 0) + ' cm' : '–', true]].map(function (r) { return '<div class="' + (r[2] ? 'ok' : 'no') + '"><small>' + X(r[0]) + '</small><b>' + X(r[1]) + '</b></div>'; }).join('');
+    $('.st-o', g).innerHTML = [['Sistem', o.S ? o.S.ad : 'seçilmedi', !!o.S], ['Açıklık aralığı', o.S ? Math.round(o.acOk * 100) + '%' : '–', o.acOk >= 1], ['Kat sayısına uygun', o.S ? (o.katOk ? 'evet' : 'hayır') : '–', o.katOk], ['Büyük mekân', o.S ? (o.salon ? 'geçilebilir' : 'zor') : '–', o.salon], ['Açıklık oranı', tr(o.oran) + ' (≤ ' + tr(oranMax, 1) + ')', o.oran <= oranMax], ['Kolon sayısı (kat başı)', kn, true], [(o.S && o.S.hAd || 'Kiriş h') + ' ≈ L/' + (o.S ? o.S.h : '–'), o.S ? tr(o.kh * 100, 0) + ' cm' : '–', true], ['Döşeme ≈', o.S ? tr(o.dos * 100, 0) + ' cm' : '–', true]].map(function (r) { return '<div class="' + (r[2] ? 'ok' : 'no') + '"><small>' + X(r[0]) + '</small><b>' + X(r[1]) + '</b></div>'; }).join('');
   };
   ciz();
   $('[data-nx]', g).oninput = function () { nx = +this.value; ciz(); };
@@ -740,7 +759,7 @@ var cepheOlc = function (p, c) {
     ['Kuzey camı', '%' + tr(pay('K') * 100, 0), pay('K') <= I.kuzey + .005, 'Bu iklimde kuzeyde en çok %' + Math.round(I.kuzey * 100) + ': güneş almaz, ısı kaybeder', 10, Math.max(0, Math.min(1, 1 - (pay('K') - I.kuzey) * 4))],
     ['Manzaraya açılma (' + YON[mz] + ')', '%' + tr(pay(mz) * 100, 0), pay(mz) >= .195, 'Manzara yönünde duvarın en az %20’si cam olsun', 10, Math.min(1, pay(mz) / .2)],
     ['Malzeme', (MZ.filter(function (m) { return m[0] === c.m; })[0] || ['', ''])[1], I.mz.indexOf(c.m) >= 0, 'İklim notu: ' + I.mzN, 15, I.mz.indexOf(c.m) >= 0 ? 1 : .3],
-    ['Çatı', CATI.filter(function (m) { return m[0] === c.cati; })[0][1], I.cati.indexOf(c.cati) >= 0, 'İklim notu: ' + I.cN, 15, I.cati.indexOf(c.cati) >= 0 ? 1 : .3]
+    p.ozelCati ? ['Çatı', p.ozelCati, true, 'Bu projenin çatısı kendi yapısından gelir', 15, 1] : ['Çatı', CATI.filter(function (m) { return m[0] === c.cati; })[0][1], I.cati.indexOf(c.cati) >= 0, 'İklim notu: ' + I.cN, 15, I.cati.indexOf(c.cati) >= 0 ? 1 : .3]
   ];
 };
 EVF.cephe = function (g, p, i) {
@@ -749,7 +768,7 @@ EVF.cephe = function (g, p, i) {
     '<div class="st-q"><p>Cephe malzemesi</p><div class="st-mz">' + MZ.map(function (m) { return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (m[0] === c.m) + '"><i style="background-color:' + STDOSYA.RENK[m[0]] + '"></i>' + m[1] + '</button>'; }).join('') + '</div></div>' +
     '<div class="st-q"><p>Pencere biçimi</p><div class="st-kat">' + PEN.map(function (m) { return '<button type="button" data-pn="' + m[0] + '" aria-pressed="' + (m[0] === c.pen) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
     '<div class="st-q"><p>Cam oranı ve güneş kırıcı</p>' + ['G', 'D', 'K', 'B'].map(function (y) { return '<div class="st-yn"><b data-dn="' + y + '" role="button" tabindex="0">' + YON[y] + '</b><input type="range" min="0" max="70" step="2" value="' + Math.round(c.cam[y] * 100) + '" data-cm="' + y + '" aria-label="' + YON[y] + ' cam oranı"><output data-oc="' + y + '"></output><select data-kr="' + y + '" aria-label="' + YON[y] + ' güneş kırıcı">' + KIR.map(function (k) { return '<option value="' + k[0] + '"' + (c.kir[y] === k[0] ? ' selected' : '') + '>' + k[1] + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div>' +
-    '<div class="st-q"><p>Çatı</p><div class="st-kat">' + CATI.map(function (m) { return '<button type="button" data-ct="' + m[0] + '" aria-pressed="' + (m[0] === c.cati) + '">' + m[1] + '</button>'; }).join('') + '</div></div><button type="button" class="at-btn pri" data-kontrol>Cepheyi kaydet</button></div></div><div class="st-sonuc" hidden></div>';
+    (p.ozelCati ? '<div class="st-q"><p>Çatı: ' + X(p.ozelCati) + '</p><p class="at-not" style="margin:0">Bu projenin çatısı kendi yapısından gelir; makette gördüğün biçim kütlene göre kurulur.</p></div>' : '<div class="st-q"><p>Çatı</p><div class="st-kat">' + CATI.map(function (m) { return '<button type="button" data-ct="' + m[0] + '" aria-pressed="' + (m[0] === c.cati) + '">' + m[1] + '</button>'; }).join('') + '</div></div>') + '<button type="button" class="at-btn pri" data-kontrol>Cepheyi kaydet</button></div></div><div class="st-sonuc" hidden></div>';
   var yaz = function () {
     ['G', 'D', 'K', 'B'].forEach(function (y) { $('[data-oc="' + y + '"]', g).textContent = '%' + Math.round(c.cam[y] * 100); });
     $('.st-o', g).innerHTML = cepheOlc(p, c).map(function (r) { return '<div class="' + (r[2] ? 'ok' : 'no') + '" title="' + X(r[3]) + '"><small>' + X(r[0]) + '</small><b>' + X(r[1]) + '</b></div>'; }).join('');
@@ -847,19 +866,35 @@ EVF.juri = function (g, p, i) {
   sor();
 };
 
+/* ---------------- projeye özel görev: her yapı tipinin kendi hesabı (STTIP.gorev) ----------------
+   p.gv = { n: yanlış sayısı, p: puan, c: cevap }. İlk denemede 100, ikincide 60; ikinci yanlışta çözüm gösterilir (20). Jüriden önce çözülür. */
+var gorevAl = function (p) { return p.gv && window.STTIP ? STTIP.gorev(TIP[p.tip], p, U.rng(p.id + 'gv')) : null; };
+var gorevKart = function (p) {
+  var q = gorevAl(p); if (!q) return ''; var v = p.gv;
+  return '<div class="st-olay st-gv" data-gv><div><span class="k">bu projeye özel görev</span><b>' + X(q.ad) + (v.p != null ? ' · %' + v.p : '') + '</b></div><p>' + X(q.s) + '</p>' + (v.p != null ? '<p><b>Cevap: ' + X(q.yaz(q.c)) + '</b><small>Çözüm: ' + X(q.a) + '</small></p>' : '<form><input class="ax-inp" inputmode="decimal" autocomplete="off" aria-label="Cevabın" placeholder="cevap"><span>' + X(q.b) + '</span><button class="at-btn pri">Kontrol et</button></form>' + (v.n ? '<p><small>Olmadı, bir hakkın daha var (en çok 60 puan). Birimi ve soruda verilen kabulleri yeniden oku.</small></p>' : '')) + '</div>';
+};
+var gorevBagla = function (g, p) {
+  var k = $('[data-gv]', g), f = k && $('form', k); if (!f) return;
+  f.onsubmit = function (e) {
+    e.preventDefault(); var q = gorevAl(p), ham = String($('input', f).value).trim(), s = ham.replace(/\s/g, ''), v = parseFloat(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(',', '.')); if (!isFinite(v)) { A.toast('Bir sayı yaz.'); return; }
+    var ok = STTIP.dogru(q, v); if (ok) { p.gv.p = p.gv.n ? 60 : 100; p.gv.c = v; A.damga('%' + p.gv.p); } else { p.gv.n++; if (p.gv.n > 1) { p.gv.p = 20; p.gv.c = v; } }
+    p.son = Date.now(); kaydet(); var y = document.createElement('div'); y.innerHTML = gorevKart(p); var yk = y.firstChild; k.replaceWith(yk); gorevBagla(g, p); var i = $('input', yk); if (i) i.focus(); else A.toast(ok ? 'Görev tamam.' : 'Çözümü incele; aynı hesabı bir sonraki projede yeniden göreceksin.');
+  };
+};
+
 /* ---------------- proje panosu ---------------- */
 var kunye = function (p) {
   var a = p.arsa, I = p.imar, T = TIP[p.tip];
-  return '<div class="st-kunye"><span class="k">' + X(T.ad) + ' · ' + ZOR[zr(p)].ad + ' seviye</span><h3>' + X(p.ad) + '</h3><dl><dt>Şehir</dt><dd>' + X(p.sehir) + ' · ' + X(IKLIM[p.iklim].ad) + ' iklim</dd><dt>Arsa</dt><dd>' + tr(a.G, 1) + ' × ' + tr(a.D, 1) + ' m = ' + tr(a.G * a.D, 0) + ' m²</dd><dt>Yol</dt><dd>' + YON[a.yol] + (a.yol2 ? ' ve ' + YON[a.yol2] + ' (köşe parsel)' : ' cephesi') + ' · manzara ' + YON[a.manzara] + '</dd>' + (a.agac ? '<dt>Koruma</dt><dd>tescilli çınar, taç Ø' + tr(a.agac.r * 2, 1) + ' m: taca yapı giremez</dd>' : '') + (I.tarihi ? '<dt>Doku</dt><dd>tarihi doku, düşük Hmax</dd>' : '') + '<dt>Eğim</dt><dd>%' + a.egim + '</dd><dt>İmar</dt><dd>TAKS ' + tr(I.taks) + ' · KAKS ' + tr(I.kaks) + ' · Hmax ' + tr(I.hmax, 1) + ' m</dd><dt>Program</dt><dd>net ' + netAlan(p) + ' m² · brüt ≈ ' + brutAlan(p) + ' m²</dd></dl>' +
+  return '<div class="st-kunye"><span class="k">' + X(T.ad) + ' · ' + ZOR[zr(p)].ad + ' seviye</span><h3>' + X(p.ad) + '</h3><dl><dt>Şehir</dt><dd>' + X(p.sehir) + ' · ' + X(IKLIM[p.iklim].ad) + ' iklim</dd><dt>Arsa</dt><dd>' + tr(a.G, 1) + ' × ' + tr(a.D, 1) + ' m = ' + tr(a.G * a.D, 0) + ' m²</dd><dt>Yol</dt><dd>' + YON[a.yol] + (a.yol2 ? ' ve ' + YON[a.yol2] + ' (köşe parsel)' : ' cephesi') + ' · manzara ' + YON[a.manzara] + '</dd>' + (a.agac ? '<dt>Koruma</dt><dd>tescilli çınar, taç Ø' + tr(a.agac.r * 2, 1) + ' m: taca yapı giremez</dd>' : '') + (I.tarihi ? '<dt>Doku</dt><dd>tarihi doku, düşük Hmax</dd>' : '') + '<dt>Eğim</dt><dd>%' + a.egim + '</dd>' + (a.yer && STTIP.YER[a.yer] ? '<dt>Yer</dt><dd>' + X(STTIP.YER[a.yer][0]) + '</dd>' : '') + (p.so && SIS[p.so] ? '<dt>Yapısı</dt><dd>' + X(SIS[p.so].ad) + (p.ozelCati ? ' · ' + X(p.ozelCati) : '') + '</dd>' : '') + '<dt>İmar</dt><dd>TAKS ' + tr(I.taks) + ' · KAKS ' + tr(I.kaks) + ' · Hmax ' + tr(I.hmax, 1) + ' m</dd><dt>Program</dt><dd>net ' + netAlan(p) + ' m² · brüt ≈ ' + brutAlan(p) + ' m²</dd></dl>' +
     '<p class="st-hik">' + X(T.hik) + '</p><details><summary>Alan programı (' + p.prog.length + ' mekân)</summary><table class="st-prog"><tbody>' + p.prog.map(function (x) { return '<tr><td><i style="background:' + ZON[x.z][0] + '"></i>' + X(x.ad) + (x.f.indexOf('g') >= 0 ? ' ☀' : '') + (x.f.indexOf('n') >= 0 ? ' ◐' : '') + (x.f.indexOf('i') >= 0 ? ' 💧' : '') + '</td><td>' + x.m + ' m²</td></tr>'; }).join('') + '</tbody></table><p class="at-not">☀ güneş ister · ◐ kuzey ışığı ister · 💧 ıslak hacim</p></details></div>';
 };
 var pano = function (p) {
   var g = A.simAc(p.ad, TIP[p.tip].ad + ' · ' + p.sehir, '#16325C'), n = tamam(p), simdi = EV.findIndex(function (e) { return !p.ev[e.id]; });
   A.puanYaz(n + '/' + EV.length);
   g.innerHTML = '<div class="st-p"><aside class="st-yan">' + kunye(p) + '<ol class="st-ev">' + EV.map(function (e, j) { var v = p.ev[e.id], ac2 = acik(p, j); return '<li><button type="button" data-ev="' + j + '" class="' + (v ? 'ok' : j === simdi ? 'simdi' : '') + '"' + (ac2 ? '' : ' disabled') + '><i>' + (v ? '✓' : j + 1) + '</i><span><b>' + X(e.ad) + '</b><small>' + X(e.alt) + '</small></span><em>' + (v ? '%' + v.p : ac2 ? '' : '🔒') + '</em></button></li>'; }).join('') + '</ol><div class="at-row"><button type="button" class="at-btn ince" data-sil>Projeyi sil</button></div></aside>' +
-    '<section class="st-sah"><div class="st-sah-a"><div><span class="k">şantiye · evre ' + n + ' / ' + EV.length + '</span><b>' + (p.bitti ? 'Yapı tamamlandı' : simdi >= 0 ? 'Sıradaki: ' + X(EV[simdi].ad) : '') + '</b></div>' + U.halka(n / EV.length, 64, '#16325C', n + '/' + EV.length) + '</div><div class="s3-kap" data-s3>' + yapi(p, { w: 640, h: 500 }) + '</div><div class="s3-bar" hidden><label><button type="button" class="at-btn ince" data-gun aria-label="Günü oynat">▶</button><input type="range" min="4" max="23" step="0.25" value="15" data-saat aria-label="Günün saati"></label><output data-gs></output><select data-ay aria-label="Ay">' + AY.map(function (t, j) { return '<option value="' + (j + 1) + '"' + (j === 5 ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' + '<button type="button" class="at-btn ince" data-hr aria-pressed="false">☀ Güneş haritası</button>' + (n ? '<button type="button" class="at-btn ince" data-oyn>↻ Yapımı izle</button><button type="button" class="at-btn ince" data-film hidden>🎬 Yapım filmi</button>' : '') + '</div><div class="s3-lej" data-lj hidden></div><div class="st-evre-et">' + ['arsa', 'eskiz', 'hacim', 'şema', 'plan', 'iskelet', 'merdiven', 'cephe', 'imar', 'ruhsat'].map(function (t, j) { return '<span class="' + (p.ev[EV[j].id] ? 'on' : '') + '">' + t + '</span>'; }).join('') + '</div>' + (simdi >= 0 ? '<div class="at-row"><button type="button" class="at-btn pri" data-ev="' + simdi + '">' + X(EV[simdi].ad) + ' evresine başla →</button></div>' : '<div class="at-row"><button type="button" class="at-btn pri" data-ev="' + (EV.length - 1) + '">Paftaya bak</button><button type="button" class="at-btn" data-yeni>Yeni proje aç</button></div>') + STOLAY.acik(p).map(function (o) { return olayKart(p, o); }).join('') + (p.ev.plan && window.STPLAN ? '<div class="st-cik"><span class="k">plandan yapıya</span><p>Plan şeman gerçek duvar, kapı, pencere ve merdivenle kat planına çevrildi.</p><div class="at-row"><button type="button" class="at-btn" data-pl>Kat planlarını gör</button><a class="at-btn" href="../index.html?studyo=' + encodeURIComponent(p.id) + '&amp;kh=' + khOf(p) + '&amp;gez=1">İçinde gez</a><a class="at-btn" href="../index.html?studyo=' + encodeURIComponent(p.id) + '&amp;kh=' + khOf(p) + '">Acadex CAD’de aç</a><button type="button" class="at-btn" data-dosya>Proje dosyası (PDF)</button></div></div>' : '') + '</section></div>';
+    '<section class="st-sah"><div class="st-sah-a"><div><span class="k">şantiye · evre ' + n + ' / ' + EV.length + '</span><b>' + (p.bitti ? 'Yapı tamamlandı' : simdi >= 0 ? 'Sıradaki: ' + X(EV[simdi].ad) : '') + '</b></div>' + U.halka(n / EV.length, 64, '#16325C', n + '/' + EV.length) + '</div><div class="s3-kap" data-s3>' + yapi(p, { w: 640, h: 500 }) + '</div><div class="s3-bar" hidden><label><button type="button" class="at-btn ince" data-gun aria-label="Günü oynat">▶</button><input type="range" min="4" max="23" step="0.25" value="15" data-saat aria-label="Günün saati"></label><output data-gs></output><select data-ay aria-label="Ay">' + AY.map(function (t, j) { return '<option value="' + (j + 1) + '"' + (j === 5 ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' + '<button type="button" class="at-btn ince" data-hr aria-pressed="false">☀ Güneş haritası</button>' + (n ? '<button type="button" class="at-btn ince" data-oyn>↻ Yapımı izle</button><button type="button" class="at-btn ince" data-film hidden>🎬 Yapım filmi</button>' : '') + '</div><div class="s3-lej" data-lj hidden></div><div class="st-evre-et">' + ['arsa', 'eskiz', 'hacim', 'şema', 'plan', 'iskelet', 'merdiven', 'cephe', 'imar', 'ruhsat'].map(function (t, j) { return '<span class="' + (p.ev[EV[j].id] ? 'on' : '') + '">' + t + '</span>'; }).join('') + '</div>' + (simdi >= 0 ? '<div class="at-row"><button type="button" class="at-btn pri" data-ev="' + simdi + '">' + X(EV[simdi].ad) + ' evresine başla →</button></div>' : '<div class="at-row"><button type="button" class="at-btn pri" data-ev="' + (EV.length - 1) + '">Paftaya bak</button><button type="button" class="at-btn" data-yeni>Yeni proje aç</button></div>') + gorevKart(p) + STOLAY.acik(p).map(function (o) { return olayKart(p, o); }).join('') + (p.ev.plan && window.STPLAN ? '<div class="st-cik"><span class="k">plandan yapıya</span><p>Plan şeman gerçek duvar, kapı, pencere ve merdivenle kat planına çevrildi.</p><div class="at-row"><button type="button" class="at-btn" data-pl>Kat planlarını gör</button><a class="at-btn" href="../index.html?studyo=' + encodeURIComponent(p.id) + '&amp;kh=' + khOf(p) + '&amp;gez=1">İçinde gez</a><a class="at-btn" href="../index.html?studyo=' + encodeURIComponent(p.id) + '&amp;kh=' + khOf(p) + '">Acadex CAD’de aç</a><button type="button" class="at-btn" data-dosya>Proje dosyası (PDF)</button></div></div>' : '') + '</section></div>';
   if ($('[data-pl]', g)) { $('[data-pl]', g).onclick = function () { planEkran(p); }; $('[data-dosya]', g).onclick = function () { dosyaAc(p, this); }; }
-  olayBagla(g, p);
+  olayBagla(g, p); gorevBagla(g, p);
   $$('[data-ev]', g).forEach(function (b) { b.onclick = function () { evreAc(p, +b.getAttribute('data-ev')); }; });
   $('[data-sil]', g).onclick = function () { A.modal('<span class="k">dikkat</span><h2>Proje silinsin mi?</h2><p>"' + X(p.ad) + '" ve bütün evreleri bu cihazdan kalıcı olarak silinir. Geri alınamaz.</p><div class="at-row"><button type="button" class="at-btn pri" data-evet>Evet, sil</button><button type="button" class="at-btn" data-kapat>Vazgeç</button></div>'); var m = document.querySelector('.at-modal [data-evet]'); if (m) m.onclick = function () { K.st.splice(K.st.indexOf(p), 1); kaydet(); document.querySelector('.at-modal').remove(); A.simKapat(); }; };
   var y = $('[data-yeni]', g); if (y) y.onclick = function () { A.simKapat(); setTimeout(yeniModal, 50); };
@@ -909,6 +944,7 @@ var dosyaKunye = function (p, gorsel) {
   };
 };
 var evreAc = function (p, i) {
+  if (EV[i].id === 'juri' && !p.ev.juri && p.gv && p.gv.p == null && gorevAl(p)) { A.toast('Jüriden önce projeye özel görevi çöz.'); pano(p); var gk = document.querySelector('[data-gv]'); if (gk) gk.scrollIntoView({ block: 'center' }); return; }
   if (EV[i].id === 'juri' && STOLAY.acik(p).length) { A.toast('Jüriden önce sürpriz gelişmeyi cevapla.'); olayAc(p, STOLAY.acik(p)[0]); return; }
   if (!acik(p, i)) { A.toast('Önce "' + EV[i - 1].ad + '" evresini bitir.'); return; }
   var g = A.simAc('Evre ' + (i + 1) + ' · ' + EV[i].ad, p.ad, ['#16325C', '#C8573A', '#2E5E78', '#7A4A7A', '#4E7A4A', '#5A6B7E', '#8A6A3E', '#7A4A3A', '#2E8A5A', '#16325C'][i]);
@@ -948,15 +984,33 @@ A.studyoAc = function (id) { var p = K.st.filter(function (x) { return x.id === 
 
 /* ---------------- yeni proje modalı ---------------- */
 var yeniModal = function () {
-  var tip = null, zorluk = 'orta';
-  var grup = function (z) { return '<h4 style="margin:14px 0 4px;color:' + ZOR[z].renk + '">' + ZOR[z].ad + ' projeler <small style="font:500 12px var(--bas);color:var(--muted)">· ' + ZOR[z].not + '</small></h4><div class="st-tip">' + Object.keys(TIP).filter(function (k) { return TIP[k].sv === z; }).map(function (k) { return '<button type="button" data-tp="' + k + '" data-sv="' + z + '" aria-pressed="false"><b>' + X(TIP[k].ad) + '</b><small>' + X(TIP[k].ozet) + '</small></button>'; }).join('') + '</div>'; };
-  var w = A.modal('<span class="k">yeni proje · ' + Object.keys(TIP).length + ' yapı tipi</span><h2>Ne tasarlayacaksın?</h2><p class="at-not">Her projede şehir, iklim, arsa, imar durumu ve alan programı yeniden üretilir. Tip seçince önerilen zorluk gelir; istersen değiştir.</p><div class="st-kat" style="margin-top:10px">' + ['kolay', 'orta', 'zor'].map(function (z) { return '<button type="button" data-zr="' + z + '" aria-pressed="' + (z === zorluk) + '" style="border-color:' + ZOR[z].renk + '">' + ZOR[z].ad + '</button>'; }).join('') + '<button type="button" data-tp="" aria-pressed="true">🎲 Sürpriz tip</button></div><p class="at-not" data-zn>' + ZOR.orta.not + '</p><label style="display:flex;gap:10px;align-items:center;margin:4px 0 6px;font-size:14px"><input type="checkbox" data-srp checked style="width:20px;height:20px"> Sürpriz gelişmeler olsun (kazı buluntusu, bütçe kesintisi, komşu itirazı…)</label>' + ['kolay', 'orta', 'zor'].map(grup).join('') + '<div class="at-row" style="position:sticky;bottom:-26px;background:var(--kart);padding:10px 0"><button type="button" class="at-btn pri" data-olustur>Projeyi başlat →</button></div>');
-  w.querySelector('.at-mk').style.width = 'min(820px,100%)';
-  var zSec = function (z) { zorluk = z; $$('[data-zr]', w).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-zr') === z); }); $('[data-zn]', w).textContent = ZOR[z].not; };
-  $$('[data-tp]', w).forEach(function (b) { b.onclick = function () { tip = b.getAttribute('data-tp') || null; $$('[data-tp]', w).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); if (b.getAttribute('data-sv')) zSec(b.getAttribute('data-sv')); }; });
-  $$('[data-zr]', w).forEach(function (b) { b.onclick = function () { zSec(b.getAttribute('data-zr')); }; });
-  $('[data-olustur]', w).onclick = function () { var p = yeniProje(tip, zorluk, $('[data-srp]', w).checked); K.st.unshift(p); kaydet(); w.remove(); A.damga('Yeni proje'); pano(p); };
+  var tip = null, zorluk = 'orta', grp = '', zf = '', ara = '', GR = window.STTIP ? STTIP.GRUP : [], N_ = Object.keys(TIP).length, kuc = function (t) { return String(t).toLocaleLowerCase('tr-TR'); };
+  var gorsel = function (el) { el.style.backgroundImage = 'url("' + YOL3.replace(/studyo-3b\.js.*$/, '') + 'tip/' + el.getAttribute('data-gr') + '.webp?v=1")'; }, izle = window.IntersectionObserver ? new IntersectionObserver(function (L) { L.forEach(function (q) { if (q.isIntersecting) { gorsel(q.target); izle.unobserve(q.target); } }); }, { rootMargin: '300px' }) : null;
+  /* küçük maketler grup başına tek şeritte (4 sütun, TIP sırası); yaklaşınca iner */
+  var kart = function (k) { var T = TIP[k], G = Object.keys(TIP).filter(function (q) { return TIP[q].gr === T.gr; }), sira = G.indexOf(k), sat = Math.ceil(G.length / 4); return '<button type="button" data-tp="' + k + '" aria-pressed="' + (tip === k) + '"><span class="bos" data-gr="' + T.gr + '" style="background-position:' + (sira % 4) * 100 / 3 + '% ' + (sat > 1 ? Math.floor(sira / 4) * 100 / (sat - 1) : 0) + '%;background-size:400% ' + sat * 100 + '%"></span><div><b>' + X(T.ad) + '</b><small>' + X(T.ozet) + '</small><em><i style="background:' + ZOR[T.sv].renk + '"></i>' + ZOR[T.sv].ad + (T.so && SIS[T.so] ? ' · ' + X(SIS[T.so].ad) : '') + '</em></div></button>'; };
+  var w = A.modal('<span class="k">yeni proje · ' + N_ + ' farklı proje</span><h2>Ne tasarlayacaksın?</h2><p class="at-not">Her projenin kendi işlevi, yapısı ve arsası var. Şehir, arsa ölçüsü, imar durumu ve alanlar her seferinde yeniden üretilir.</p><div class="st-ara"><input type="search" data-ara placeholder="Proje ara: cami, sera, kubbe, orman…" aria-label="Proje ara"><button type="button" class="at-btn" data-zar>🎲 Bana sen seç</button></div><div class="st-kat" style="margin-top:10px" data-grp></div><div class="st-kat" style="margin-top:8px" data-zfl></div><div data-liste aria-live="polite"></div><div class="st-alt-b"><span data-sc></span><div class="st-kat">' + ['kolay', 'orta', 'zor'].map(function (z) { return '<button type="button" data-zr="' + z + '">' + ZOR[z].ad + '</button>'; }).join('') + '</div><label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" data-srp checked style="width:20px;height:20px"> Sürpriz gelişmeler</label><button type="button" class="at-btn pri" data-olustur disabled>Projeyi başlat →</button></div>');
+  w.querySelector('.at-mk').style.width = 'min(1080px,100%)';
+  var uygun = function (k) { var T = TIP[k]; if (grp && T.gr !== grp || zf && T.sv !== zf) return false; if (!ara) return true; var m = kuc([T.ad, T.ozet, T.hik, T.so && SIS[T.so] ? SIS[T.so].ad : '', T.yer && STTIP.YER[T.yer] ? STTIP.YER[T.yer][0] : '', window.STTIP && STTIP.ozelCati(T) || ''].join(' ')); return ara.split(/\s+/).every(function (q) { return m.indexOf(q) >= 0; }); };
+  var alt = function () { $('[data-sc]', w).innerHTML = tip ? '<b>' + X(TIP[tip].ad) + '</b>' + X(ZOR[zorluk].not) : 'Bir proje seç ya da sana ben seçeyim.'; $('[data-olustur]', w).disabled = !tip; $('.st-alt-b', w).classList.toggle('sec', !!tip); $$('[data-zr]', w).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-zr') === zorluk); }); $$('[data-tp]', w).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-tp') === tip); }); };
+  var ciz = function () {
+    var L = Object.keys(TIP).filter(uygun);
+    $('[data-grp]', w).innerHTML = [['', 'Hepsi']].concat(GR).map(function (q) { return '<button type="button" data-g="' + q[0] + '" aria-pressed="' + (grp === q[0]) + '">' + X(q[1]) + ' · ' + (q[0] ? Object.keys(TIP).filter(function (k) { return TIP[k].gr === q[0]; }).length : N_) + '</button>'; }).join('');
+    $('[data-zfl]', w).innerHTML = [['', 'Her zorluk']].concat(['kolay', 'orta', 'zor'].map(function (z) { return [z, ZOR[z].ad]; })).map(function (q) { return '<button type="button" data-zf="' + q[0] + '" aria-pressed="' + (zf === q[0]) + '">' + q[1] + '</button>'; }).join('');
+    $('[data-liste]', w).innerHTML = GR.map(function (q) { var S = L.filter(function (k) { return TIP[k].gr === q[0]; }); return S.length ? '<h4 class="st-gb">' + X(q[1]) + '<small>' + S.length + ' proje</small></h4><div class="st-sec">' + S.map(kart).join('') + '</div>' : ''; }).join('') || '<p class="at-not" style="margin:18px 0">Bu aramaya uyan proje yok. Aramayı kısalt ya da süzgeci kaldır.</p>';
+    $$('[data-liste] .bos', w).forEach(function (m) { if (izle) izle.observe(m); else gorsel(m); });
+    $$('[data-g]', w).forEach(function (b) { b.onclick = function () { grp = b.getAttribute('data-g'); ciz(); }; });
+    $$('[data-zf]', w).forEach(function (b) { b.onclick = function () { zf = b.getAttribute('data-zf'); ciz(); }; });
+    $$('[data-tp]', w).forEach(function (b) { b.onclick = function () { tip = b.getAttribute('data-tp'); zorluk = TIP[tip].sv; alt(); }; });
+    alt();
+  };
+  $('[data-ara]', w).oninput = function () { ara = kuc(this.value).trim(); ciz(); };
+  $('[data-zar]', w).onclick = function () { var L = Object.keys(TIP).filter(uygun); if (!L.length) return; tip = L[Math.floor(Math.random() * L.length)]; zorluk = TIP[tip].sv; alt(); var b = $('[data-tp="' + tip + '"]', w); if (b) b.scrollIntoView({ block: 'center', behavior: A.RM ? 'auto' : 'smooth' }); };
+  $$('[data-zr]', w).forEach(function (b) { b.onclick = function () { zorluk = b.getAttribute('data-zr'); alt(); }; });
+  $('[data-olustur]', w).onclick = function () { if (!tip) return; var p = yeniProje(tip, zorluk, $('[data-srp]', w).checked); K.st.unshift(p); kaydet(); w.remove(); A.damga('Yeni proje'); pano(p); };
+  ciz();
 };
+/* test ve küçük maket üretimi (tools/atolye-tip-resim.js) */
+A.studyoTip = { TIP: TIP, SIS: SIS, yeni: yeniProje };
 
 /* portföy kartları: maket görseli arka planda sırayla çekilir (bellekte; proje değişince yenilenir) */
 var RES = {}, resA = function (p) { return p.id + ':' + p.son + ':' + (p.bitti ? 1 : 0); };
@@ -976,7 +1030,7 @@ A.EKRAN.kampanya = function (M, arg) {
   else if (sek === 'kariyer') { var d = document.createElement('div'); I.appendChild(d); kEski(d); var h = $('.at-bas', d); if (h) h.querySelector('h1').textContent = 'Kariyer yolu'; }
   else {
     var srt = L.slice().sort(function (a, b) { return b.son - a.son; });
-    I.innerHTML = '<div class="st-pf"><button type="button" class="st-kart yeni" data-yeni><i>+</i><b>Yeni proje</b><small>' + Object.keys(TIP).length + ' yapı tipi · kolay, orta, zor · sınırsız brief</small></button>' + srt.map(function (p) { var n = tamam(p), s = EV.findIndex(function (e) { return !p.ev[e.id]; }); return '<button type="button" class="st-kart" data-pr="' + p.id + '"><div class="im" data-im="' + p.id + '">' + (RES[resA(p)] ? '<img alt="" src="' + RES[resA(p)] + '">' : yapi(p, { w: 360, h: 220 })) + U.halka(n / EV.length, 54, p.bitti ? '#2E8A5A' : '#16325C', p.bitti ? '%' + ort(p) : n + '/' + EV.length) + '</div><div class="bi"><em><span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;color:#fff;background:' + ZOR[zr(p)].renk + '">' + ZOR[zr(p)].ad + '</span>' + X(TIP[p.tip].ad) + ' · ' + X(p.sehir) + '</em><b>' + X(p.ad) + '</b><small>' + (p.bitti ? 'tamamlandı · ' + (ort(p) >= 60 ? 'onaylandı' : 'revizyon') : 'sıradaki: ' + X(EV[s].ad)) + '</small></div></button>'; }).join('') + '</div>' +
+    I.innerHTML = '<div class="st-pf"><button type="button" class="st-kart yeni" data-yeni><i>+</i><b>Yeni proje</b><small>' + Object.keys(TIP).length + ' farklı proje · kolay, orta, zor</small></button>' + srt.map(function (p) { var n = tamam(p), s = EV.findIndex(function (e) { return !p.ev[e.id]; }); return '<button type="button" class="st-kart" data-pr="' + p.id + '"><div class="im" data-im="' + p.id + '">' + (RES[resA(p)] ? '<img alt="" src="' + RES[resA(p)] + '">' : yapi(p, { w: 360, h: 220 })) + U.halka(n / EV.length, 54, p.bitti ? '#2E8A5A' : '#16325C', p.bitti ? '%' + ort(p) : n + '/' + EV.length) + '</div><div class="bi"><em><span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;color:#fff;background:' + ZOR[zr(p)].renk + '">' + ZOR[zr(p)].ad + '</span>' + X(TIP[p.tip].ad) + ' · ' + X(p.sehir) + '</em><b>' + X(p.ad) + '</b><small>' + (p.bitti ? 'tamamlandı · ' + (ort(p) >= 60 ? 'onaylandı' : 'revizyon') : 'sıradaki: ' + X(EV[s].ad)) + '</small></div></button>'; }).join('') + '</div>' +
       (L.length ? '' : '<p class="at-not" style="text-align:center;margin-top:18px">İlk projeni başlat. Arsanı okuyacak, eskizini çizecek, kütleni kuracaksın; yapı her evrede gözünün önünde büyüyecek.</p>');
     $$('[data-pr]', I).forEach(function (b) { b.onclick = function () { A.studyoAc(b.getAttribute('data-pr')); }; });
     kartResim(I, srt);
