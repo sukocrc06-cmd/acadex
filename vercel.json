@@ -51,6 +51,11 @@
       "permanent": true
     },
     {
+      "source": "/ceviri",
+      "destination": "/ceviri/",
+      "permanent": true
+    },
+    {
       "source": "/analiz/rehber",
       "destination": "/analiz/rehber/",
       "permanent": true
@@ -127,6 +132,15 @@
     },
     {
       "source": "/hukuk/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/ceviri/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

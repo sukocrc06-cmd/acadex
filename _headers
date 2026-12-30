@@ -35,6 +35,10 @@
 /ingilizce/*
   Cache-Control: no-cache, must-revalidate
 
+# Acadex Çeviri (30.12.2026): güncelleme hemen görünsün; model dosyalarını tarayıcı ayrıca kendi saklar
+/ceviri/*
+  Cache-Control: no-cache, must-revalidate
+
 /kids/assets/kids-uzay3d.mjs
   Content-Type: text/javascript; charset=utf-8
 

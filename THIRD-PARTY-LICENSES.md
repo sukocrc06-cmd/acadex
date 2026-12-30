@@ -138,6 +138,15 @@ ağaç modelleri Acadex'in kendi çizimidir, dışarıdan model ya da fotoğraf 
 
 - plan-to-walkthrough-demo, Copyright (c) 2026 Bartu Ozasci: MIT. Yalnız testlerde kullanılır, yayına girmez.
 
+## Acadex Çeviri (30.12.2026)
+
+- Bergamot Translator (`ceviri/motor/bergamot.js`, `bergamot-wasm.gz.bin`; @browsermt/bergamot-translator 0.4.9): MPL-2.0, değiştirilmedi (yalnız sıkıştırıldı).
+  Kaynak: https://github.com/browsermt/bergamot-translator
+- Mozilla Firefox Translations modelleri en-tr 1.0 ve tr-en 1.0 (`ceviri/model/`): MPL-2.0, değiştirilmedi (yalnız sıkıştırıldı).
+  Kaynak: https://github.com/mozilla/translations · Metin: `ceviri/model/LICENSE-MPL-2.0.txt`
+- Whitaker's WORDS sözlük ve ek verisi (`ceviri/latince/veri.js`): © William A. Whitaker; her amaçla serbest kullanım izni.
+  Kaynak: https://github.com/mk270/whitakers-words
+
 ## Alınmayanlar
 
 - unDraw: lisansı çizimlerin başka bir uygulamaya kütüphane olarak eklenmesini
