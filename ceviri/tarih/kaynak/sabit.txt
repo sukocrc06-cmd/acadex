@@ -1,0 +1,345 @@
+# yazım|okunuş(/ikinci okunuş)|anlam — sık geçen, yazımı okunuşunu tek başına vermeyen sözcükler
+و|ve/ü|ve
+بر|bir|bir
+بو|bu|bu
+او|o/ev|o
+اول|evvel/ol|önce; ilk (ol: o)
+شو|şu|şu
+اشبو|işbu|bu, işte bu
+ایله|ile/eyle|ile
+یله|ile|ile
+ده|de|de, da
+دخی|dahi|dahi, de
+كه|ki|ki
+کی|ki|ki
+نه|ne|ne
+هر|her|her
+هپ|hep|hep
+هیچ|hiç|hiç
+ایچون|için|için
+ایچین|için|için
+كبی|gibi|gibi
+كیبی|gibi|gibi
+قدر|kadar/kadr|kadar; değer
+كندی|kendi|kendi
+كندو|kendi|kendi
+بن|ben|ben
+سن|sen|sen
+بز|biz|biz
+سز|siz|siz
+آنلر|onlar|onlar
+انلر|onlar|onlar
+اونلر|onlar|onlar
+آنك|onun|onun
+انك|onun|onun
+آنی|onu|onu
+انی|onu|onu
+آكا|ona|ona
+اكا|ona|ona
+اوكا|ona|ona
+آنده|onda|onda; orada
+انده|onda|onda; orada
+آندن|ondan|ondan; sonra
+اندن|ondan|ondan; sonra
+بكا|bana|bana
+سكا|sana|sana
+بوكا|buna|buna
+شوكا|şuna|şuna
+بنم|benim|benim
+سنك|senin|senin
+اولان|olan|olan
+اولوب|olup|olup
+اولمق|olmak/ölmek|olmak
+اولماق|olmak|olmak
+اولمك|ölmek|ölmek
+اولدی|oldu|oldu
+اولور|olur|olur
+اولنور|olunur|olunur
+اولنان|olunan|olunan
+اولنه‌رق|olunarak|olunarak
+اولنوب|olunup|olunup
+اولنمش|olunmuş|olunmuş
+اولنمق|olunmak|olunmak
+اولدیغی|olduğu|olduğu
+اولدیغنی|olduğunu|olduğunu
+اولدیغندن|olduğundan|olduğundan
+اولدقده|oldukta|olunca
+اوله‌رق|olarak|olarak
+اولرق|olarak|olarak
+اولمش|olmuş|olmuş
+اولمیان|olmayan|olmayan
+اولمایان|olmayan|olmayan
+ایدی|idi|idi
+ایمش|imiş|imiş
+ایسه|ise|ise
+ایكن|iken|iken
+ایتمك|etmek|etmek
+ایتمه|etme|etme
+ایدوب|edip|edip
+ایدوپ|edip|edip
+ایدر|eder|eder
+ایدن|eden|eden
+ایده‌رك|ederek|ederek
+ایدرك|ederek|ederek
+ایدیور|ediyor|ediyor
+ایتدی|etti|etti
+ایتدیكی|ettiği|ettiği
+ایدیلن|edilen|edilen
+ایدیله‌رك|edilerek|edilerek
+ایدلمك|edilmek|edilmek
+ایدلمش|edilmiş|edilmiş
+ایدیلمش|edilmiş|edilmiş
+ایلمك|eylemek|etmek
+ایلدی|eyledi|etti
+ایلدیكی|eylediği|ettiği
+ایلیه|eyleye|etsin
+ویرمك|vermek|vermek
+ویرر|verir|verir
+ویردی|verdi|verdi
+دیمك|demek|demek
+دیو|diye/deyu|diye
+دیه|diye|diye
+دیه‌رك|diyerek|diyerek
+دیر|der|der
+دیدی|dedi|dedi
+دییه|diye|diye
+دیدكلری|dedikleri|dedikleri
+وار|var|var
+یوق|yok|yok
+یوقدر|yoktur|yoktur
+واردر|vardır|vardır
+دكل|değil|değil
+دكلدر|değildir|değildir
+صوكره|sonra|sonra
+صوكرا|sonra|sonra
+صكره|sonra|sonra
+صوك|son|son
+اوزره|üzere|üzere
+اوزرینه|üzerine|üzerine
+اوزرنده|üzerinde|üzerinde
+اوزرندن|üzerinden|üzerinden
+اوزری|üzeri|üzeri
+طرفندن|tarafından|tarafından
+طرفنه|tarafına|tarafına
+كوره|göre|göre
+چونكه|çünkü|çünkü
+چونكی|çünkü|çünkü
+آنجق|ancak|ancak
+انجق|ancak|ancak
+لكن|lâkin|ama
+لاكن|lâkin|ama
+فقط|fakat|fakat
+اما|amma|ama
+یعنی|yani|yani
+حتی|hatta|hatta
+بیله|bile|bile
+هم|hem|hem
+یا|ya|ya
+یاخود|yahut|yahut
+یاخوت|yahut|yahut
+اكر|eğer|eğer
+شمدی|şimdi|şimdi
+شیمدی|şimdi|şimdi
+بویله|böyle|böyle
+اویله|öyle|öyle
+شویله|şöyle|şöyle
+ناصل|nasıl|nasıl
+نصل|nasıl|nasıl
+نیچون|niçin|niçin
+هانكی|hangi|hangi
+قنغی|hangi|hangi
+اك|en|en
+پك|pek|pek
+چوق|çok|çok
+آز|az|az
+زیاده|ziyade|çok, fazla
+یكی|yeni|yeni
+كون|gün|gün
+كونی|günü|günü
+كونلر|günler|günler
+كوز|göz/güz|göz
+سوز|söz|söz
+یوز|yüz|yüz
+یل|yıl/yel|yıl
+سنه|sene|yıl
+آی|ay|ay
+یر|yer|yer
+دولت|devlet|devlet
+بیك|bin|bin
+بیوك|büyük|büyük
+بویوك|büyük|büyük
+كوچك|küçük|küçük
+كوچوك|küçük|küçük
+كوزل|güzel|güzel
+اوغلو|oğlu|oğlu
+اوغلی|oğlu|oğlu
+اوغل|oğul|oğul
+قز|kız|kız
+آدم|adam/Âdem|adam
+ادم|adam|adam
+بك|bey/bin|bey
+بكلر|beyler|beyler
+پاشا|paşa|paşa
+افندی|efendi|efendi
+آغا|ağa|ağa
+خان|han|han
+سلطان|sultan|sultan
+پادشاه|padişah|padişah
+الله|Allah|Allah
+محمد|Muhammed/Mehmed|Muhammed; Mehmet (kişi adı)
+احمد|Ahmed|Ahmet
+مصطفی|Mustafa|Mustafa
+علی|Ali|Ali
+حسن|Hasan/hüsn|Hasan; hüsn: güzellik
+حسین|Hüseyin|Hüseyin
+ابراهیم|İbrahim|İbrahim
+سلیمان|Süleyman|Süleyman
+عثمان|Osman|Osman
+عثمانیه|Osmaniye|Osmanlı
+عثمانلی|Osmanlı|Osmanlı
+استانبول|İstanbul|İstanbul
+آناطولی|Anadolu|Anadolu
+اناطولی|Anadolu|Anadolu
+مجلس|meclis|meclis
+ملت|millet|millet
+وطن|vatan|vatan
+وقت|vakit|vakit
+وقتی|vakti|vakti
+حال|hâl|durum
+حالده|hâlde|durumda; -dığı hâlde
+حقنده|hakkında|hakkında
+حقی|hakkı|hakkı
+حق|hak|hak; gerçek
+كیم|kim|kim
+كیمسه|kimse|kimse
+كیمسه‌نك|kimsenin|kimsenin
+بری|biri/beri|biri; beri
+بعض|bazı|bazı
+بعضی|bazı|bazı
+بتون|bütün|bütün
+بوتون|bütün|bütün
+جمله|cümle|bütün, hepsi; cümle
+دیكر|diğer|diğer
+غیر|gayr|başka; değil
+غیری|gayrı|artık; başka
+كذلك|kezalik|aynı şekilde
+كرك|gerek|gerek
+لازم|lâzım|gerekli
+ممكن|mümkün|mümkün
+تعالی|teala|yüce
+باب|bab|kapı; bölüm
+عالی|âlî|yüksek, yüce
+طوغری|doğru|doğru
+قارشو|karşı|karşı
+قارشی|karşı|karşı
+ایچنده|içinde|içinde
+ایچنه|içine|içine
+ایچندن|içinden|içinden
+ایچروسنده|içerisinde|içerisinde
+اره‌سنده|arasında|arasında
+آره‌سنده|arasında|arasında
+اوچ|üç/uç|üç
+درت|dört|dört
+دورت|dört|dört
+بش|beş|beş
+آلتی|altı|altı
+یدی|yedi|yedi
+سكز|sekiz|sekiz
+طقوز|dokuz|dokuz
+اون|on|on
+یكرمی|yirmi|yirmi
+اوتوز|otuz|otuz
+قرق|kırk|kırk
+اللی|elli|elli
+ایكی|iki|iki
+ایكنجی|ikinci|ikinci
+برنجی|birinci|birinci
+اوچنجی|üçüncü|üçüncü
+كیجه|gece|gece
+كیدر|gider|gider
+كلور|gelir|gelir
+كلیر|gelir|gelir
+كلن|gelen|gelen
+كلدی|geldi|geldi
+كورمك|görmek|görmek
+كورلمك|görülmek|görülmek
+طورمق|durmak|durmak
+طوتمق|tutmak|tutmak
+طاغ|dağ|dağ
+طاش|taş|taş
+طاغلر|dağlar|dağlar
+طوپ|top|top
+طوپراق|toprak|toprak
+شهر|şehir/şehr|şehir
+عمر|ömür/Ömer|ömür; Ömer
+عصر|asır|yüzyıl
+كوك|gök/kök|gök; kök
+كول|gül/göl/kül|gül; göl; kül
+اولو|ulu/ölü|ulu; ölü
+اوده|evde/oda|evde
+اولر|evler|evler
+اوی|evi|evi
+اوینه|evine|evine
+اوینده|evinde|evinde
+اولاد|evlat|çocuk
+اولادی|evladı|çocuğu
+دها|daha|daha
+ای|ey/ay|ey
+ا|a|a
+آه|ah|ah
+اه|ah|ah
+خالده|Halide/hâlde|Halide (kişi adı)
+خانم|hanım|hanım
+علم|ilim/alem/âlem|bilim; bayrak
+عالم|âlem/âlim|dünya; bilgin
+قلم|kalem|kalem
+كتاب|kitap|kitap
+بولنمق|bulunmak|bulunmak
+كبیر|kebir|büyük
+قولی|kolu/kulu|kolu; kulu
+قول|kul/kol/kavl|kul; söz (kavl)
+اوغرنده|uğrunda|uğrunda
+والله|vallahi|vallahi
+اودر|odur|odur
+بودر|budur|budur
+باش|baş|baş
+باشی|başı|başı
+دنیا|dünya|dünya
+انسان|insan|insan
+خلق|halk|halk
+تاریخ|tarih|tarih
+حكومت|hükûmet|hükümet
+خسته|hasta|hasta
+ذات|zat|kişi, öz
+منور|münevver|aydın
+منوره|münevvere|nurlu, aydın
+اولنه‌ماز|olunamaz|olunamaz
+اولنه‌مز|olunamaz|olunamaz
+ایدیله‌مز|edilemez|edilemez
+عزم|azim|kararlılık
+قانونا|kanunen|yasaca
+قلما|kalemen|yazıyla
+قالا|kâlen|sözle
+رسما|resmen|resmî olarak
+حقیقة|hakikaten|gerçekten
+عادتا|âdeta|neredeyse; alışılmış biçimde
+مثلا|mesela|örneğin
+اولا|evvela|önce, ilk olarak
+ثانیا|saniyen|ikinci olarak
+ثالثا|salisen|üçüncü olarak
+بناء|binaen|dayanarak
+خصوصا|hususan|özellikle
+عموما|umumen|genellikle
+موقتا|muvakkaten|geçici olarak
+تحریرا|tahriren|yazılı olarak
+شفاها|şifahen|sözlü olarak
+جبرا|cebren|zorla
+فعلا|fiilen|gerçekte, eylemli olarak
+كاملا|kâmilen|tümüyle
+تماما|tamamen|tümüyle
+غالبا|galiba|sanırım
+اصلا|asla|hiçbir zaman
+قطعیا|katiyen|kesinlikle
+سنوی|senevî|yıllık
+سنه‌سی|senesi|yılı
+ینه|yine|yine

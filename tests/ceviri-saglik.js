@@ -1,0 +1,12 @@
+// Acadex Çeviri · sağlık Latincesi · node tests/ceviri-saglik.js
+const assert = require('assert'), path = require('path'), K = path.join(__dirname, '..', 'ceviri', 'saglik'), M = require(K + '/motor.js').Motor(require(K + '/veri.js'));
+let g = 0, k = 0; const t = (ad, f) => { try { f(); g++; console.log('  ok    ' + ad); } catch (e) { k++; console.log('  KALDI ' + ad + '\n        ' + e.message); } };
+const an = (w) => M.coz(w).parca.map((p) => (p.bilinmez ? '?' : p.an.split(/[;,(]/)[0].trim())).join(' + ');
+t('A1 yaygın terimler doğru ayrılır', () => Object.entries({ gastroenterit: 'mide + bağırsak + iltihap', gastroenteritis: 'mide + bağırsak + iltihap', perikardit: 'çevresinde + kalp + iltihap', trombositopeni: 'pıhtı + hücre + azlık', disfaji: 'bozuk + yutma', hidrosefali: 'su + baş', kardiyomiyopati: 'kalp + kas + hastalık', intravenöz: 'içinde + toplardamar + dolu', bradikardi: 'yavaş + kalp durumu', ötiroid: 'iyi + kalkan bezi', nefrolitiyaz: 'böbrek + taş + durum' }).forEach(([w, b]) => assert.equal(an(w), b, w)));
+t('A2 bilinmeyen parça uydurulmaz', () => assert.equal(M.coz('vjkbtr').tam, false));
+t('B1 bütün anatomi terimlerinin her sözcüğü çözülür, yinelenen yok', () => { const y = new Set(); M.TERIM.forEach((x) => M.tamlama(x.l).sozcuk.forEach((w) => w.yok && y.add(w.w))); assert.equal([...y].join(' '), ''); assert.equal(new Set(M.TERIM.map((x) => x.l)).size, M.TERIM.length); assert.ok(M.TERIM.length >= 800); });
+t('B2 musculus biceps brachii: ad, uyan sıfat, tamlayan', () => { const s = M.tamlama('musculus biceps brachii').sozcuk; assert.equal(s[1].uyar, 'musculus'); assert.equal(s[2].h, 'T'); assert.equal(s[2].l, 'brachium'); });
+t('B3 çoğul uyum: venae pulmonales', () => { const s = M.tamlama('venae pulmonales').sozcuk; assert.equal(s[0].sayi, 'çoğul'); assert.equal(s[1].uyar, 'venae'); });
+t('B4 çekim: foramen, os, canalis, nervus', () => { const c = (x) => { const r = M.cekim(x); return [r.tt, r.yc, r.tc].join(' '); }; assert.equal(c('foramen'), 'foraminis foramina foraminum'); assert.equal(c('os'), 'ossis ossa ossium'); assert.equal(c('canalis'), 'canalis canales canalium'); assert.equal(c('nervus'), 'nervi nervi nervorum'); });
+t('C1 reçete: en az 150 kısaltma; tehlikeliler uyarılı', () => { assert.ok(M.RX.length >= 150); ['q.d.', 'q.o.d.', 'u.', 'I.U.', 'µg', 'h.s.', 's.c.'].forEach((x) => assert.ok(M.RX.find((r) => r.k === x).u, x)); assert.equal(M.recete('bid')[0].t, 'günde iki kez'); });
+console.log('\n' + g + ' geçti, ' + k + ' kaldı'); process.exit(k ? 1 : 0);

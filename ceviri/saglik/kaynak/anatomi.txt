@@ -1,0 +1,939 @@
+# == küme · latin|Türkçe adı ·  "avn: sıfat|Türkçe" satırı arteria/vena/nervus üçünü üretir (av, an, a, v, n de olur)
+== Yön ve düzlem
+anterior|ön
+posterior|arka
+superior|üst
+inferior|alt
+medialis|iç yan (orta çizgiye yakın)
+lateralis|dış yan
+medianus|tam orta çizgide
+proximalis|gövdeye yakın
+distalis|gövdeden uzak
+cranialis|kafaya yakın
+caudalis|kuyruğa yakın
+ventralis|karın tarafında
+dorsalis|sırt tarafında
+superficialis|yüzeysel
+profundus|derin
+internus|iç
+externus|dış
+dexter|sağ
+sinister|sol
+palmaris|avuç tarafı
+plantaris|taban tarafı
+radialis|başparmak tarafı (önkol)
+ulnaris|serçe parmak tarafı (önkol)
+tibialis|bacakta iç yan
+fibularis|bacakta dış yan
+planum medianum|orta düzlem
+planum sagittale|sagittal (ok) düzlem
+planum frontale|frontal (alın) düzlem
+planum transversum|enine (yatay) düzlem
+flexio|bükme
+extensio|açma, germe
+abductio|orta çizgiden uzaklaştırma
+adductio|orta çizgiye yaklaştırma
+rotatio|kendi ekseninde döndürme
+circumductio|çember çizdirme
+pronatio|avuç içini arkaya çevirme
+supinatio|avuç içini öne çevirme
+elevatio|yukarı kaldırma
+depressio|aşağı indirme
+inversio|ayak tabanını içe çevirme
+eversio|ayak tabanını dışa çevirme
+oppositio|başparmağı öbür parmaklara karşılaştırma
+== Kemikler: baş ve gövde
+cranium|kafatası
+calvaria|kafatası kubbesi
+basis cranii|kafa tabanı
+os frontale|alın kemiği
+os parietale|yan kafa kemiği
+os temporale|şakak kemiği
+os occipitale|artkafa kemiği
+os sphenoidale|temel (kama) kemik
+os ethmoidale|kalbur kemik
+os nasale|burun kemiği
+os lacrimale|gözyaşı kemiği
+os zygomaticum|elmacık kemiği
+os palatinum|damak kemiği
+os hyoideum|dil kemiği
+vomer|sapan kemiği
+concha nasalis inferior|alt burun boynuzcuğu
+maxilla|üst çene kemiği
+mandibula|alt çene kemiği
+caput mandibulae|alt çene başı
+angulus mandibulae|alt çene köşesi
+processus coronoideus|karga gagası çıkıntı (alt çene, dirsek kemiği)
+processus mastoideus|kulak arkası (mastoid) çıkıntı
+processus styloideus|kalemsi çıkıntı
+processus zygomaticus|elmacık çıkıntısı
+foramen magnum|artkafa büyük deliği
+foramen ovale|oval delik
+foramen rotundum|yuvarlak delik
+foramen spinosum|dikensi delik
+foramen mentale|çene ucu deliği
+foramen jugulare|şah toplardamarı deliği
+foramen mandibulae|alt çene deliği
+canalis opticus|görme siniri kanalı
+canalis caroticus|şahdamarı kanalı
+meatus acusticus externus|dış kulak yolu
+meatus acusticus internus|iç kulak yolu
+fissura orbitalis superior|üst göz çukuru yarığı
+sella turcica|Türk eyeri (hipofiz yuvası)
+sutura coronalis|taç dikişi
+sutura sagittalis|ok dikişi
+sutura lambdoidea|lambda dikişi
+fonticulus anterior|ön bıngıldak
+fonticulus posterior|arka bıngıldak
+sinus frontalis|alın sinüsü
+sinus maxillaris|üst çene sinüsü
+sinus sphenoidalis|kama kemiği sinüsü
+columna vertebralis|omurga
+vertebra cervicalis|boyun omuru
+vertebra thoracica|sırt (göğüs) omuru
+vertebra lumbalis|bel omuru
+vertebra prominens|7. boyun omuru
+atlas|1. boyun omuru
+axis|2. boyun omuru
+dens axis|eksen omurunun dişi
+corpus vertebrae|omur gövdesi
+arcus vertebrae|omur kemeri
+foramen vertebrale|omur deliği
+foramen intervertebrale|omurlar arası delik
+canalis vertebralis|omurga kanalı
+processus spinosus|dikensi çıkıntı
+processus transversus|enine çıkıntı
+processus articularis superior|üst eklem çıkıntısı
+processus articularis inferior|alt eklem çıkıntısı
+discus intervertebralis|omurlar arası disk
+nucleus pulposus|diskin yumuşak çekirdeği
+anulus fibrosus|diskin lifli halkası
+os sacrum|sağrı kemiği
+promontorium|sağrı kemiği burnu
+os coccygis|kuyruk sokumu kemiği
+thorax|göğüs kafesi
+sternum|göğüs kemiği
+manubrium sterni|göğüs kemiği sapı
+corpus sterni|göğüs kemiği gövdesi
+processus xiphoideus|kılıçsı çıkıntı
+angulus sterni|göğüs kemiği açısı (Louis)
+costa|kaburga
+costae verae|gerçek kaburgalar (1–7)
+costae spuriae|yalancı kaburgalar (8–12)
+costae fluctuantes|yüzen kaburgalar (11–12)
+caput costae|kaburga başı
+sulcus costae|kaburga oluğu
+arcus costalis|kaburga kavsi
+spatium intercostale|kaburgalar arası aralık
+== Kemikler: kol
+clavicula|köprücük kemiği
+scapula|kürek kemiği
+spina scapulae|kürek kemiği dikeni
+acromion|omuz çıkıntısı
+processus coracoideus|kürek kemiğinin karga gagası çıkıntısı
+cavitas glenoidalis|kürek kemiğinin eklem yuvası
+fossa supraspinata|diken üstü çukur
+fossa infraspinata|diken altı çukur
+fossa subscapularis|kürek altı çukur
+incisura scapulae|kürek kemiği çentiği
+humerus|kol kemiği
+caput humeri|kol kemiği başı
+collum anatomicum|anatomik boyun
+collum chirurgicum|cerrahi boyun
+tuberculum majus|büyük kabartı
+tuberculum minus|küçük kabartı
+sulcus intertubercularis|kabartılar arası oluk
+tuberositas deltoidea|delta kasının tutunma yeri
+epicondylus medialis|iç lokma üstü çıkıntı
+epicondylus lateralis|dış lokma üstü çıkıntı
+trochlea humeri|kol kemiği makarası
+capitulum humeri|kol kemiği başçığı
+sulcus nervi ulnaris|dirsek siniri oluğu
+fossa olecrani|dirsek çıkıntısı çukuru
+radius|döner kemik
+caput radii|döner kemik başı
+collum radii|döner kemik boynu
+tuberositas radii|döner kemik kabartısı
+ulna|dirsek kemiği
+olecranon|dirsek çıkıntısı
+caput ulnae|dirsek kemiği başı
+membrana interossea antebrachii|önkol kemikler arası zarı
+ossa carpi|el bileği kemikleri
+os scaphoideum|kayıksı kemik
+os lunatum|aysı kemik
+os triquetrum|üçköşe kemik
+os pisiforme|bezelyemsi kemik
+os trapezium|yamuk kemik
+os trapezoideum|yamuksu kemik
+os capitatum|başlı kemik
+os hamatum|çengelli kemik
+hamulus ossis hamati|çengelli kemiğin çengeli
+ossa metacarpi|el tarak kemikleri
+ossa digitorum|parmak kemikleri
+phalanx proximalis|parmağın ilk kemiği
+phalanx media|parmağın orta kemiği
+phalanx distalis|parmağın uç kemiği
+ossa sesamoidea|susamsı kemikler
+== Kemikler: bacak
+os coxae|kalça kemiği
+os ilium|kalça kemiğinin üst bölümü
+os ischii|oturga kemiği
+os pubis|çatı kemiği
+acetabulum|kalça eklem yuvası
+foramen obturatum|tıkalı delik
+crista iliaca|kalça kemiği ibiği
+spina iliaca anterior superior|ön üst kalça dikeni
+spina iliaca anterior inferior|ön alt kalça dikeni
+spina iliaca posterior superior|arka üst kalça dikeni
+spina ischiadica|oturga dikeni
+tuber ischiadicum|oturga kabartısı
+incisura ischiadica major|büyük oturga çentiği
+incisura ischiadica minor|küçük oturga çentiği
+tuberculum pubicum|çatı kabartısı
+symphysis pubica|çatı bitişmesi
+femur|uyluk kemiği
+caput femoris|uyluk kemiği başı
+collum femoris|uyluk kemiği boynu
+corpus femoris|uyluk kemiği gövdesi
+fovea capitis femoris|uyluk başı çukurcuğu
+trochanter major|büyük çıkıntı
+trochanter minor|küçük çıkıntı
+linea aspera|pürtüklü çizgi
+condylus medialis|iç lokma
+condylus lateralis|dış lokma
+fossa intercondylaris|lokmalar arası çukur
+patella|diz kapağı
+tibia|kaval kemiği
+tuberositas tibiae|kaval kemiği kabartısı
+eminentia intercondylaris|lokmalar arası yükselti
+malleolus medialis|iç ayak bileği çıkıntısı
+malleolus lateralis|dış ayak bileği çıkıntısı
+fibula|iğne kemiği
+caput fibulae|iğne kemiği başı
+collum fibulae|iğne kemiği boynu
+ossa tarsi|ayak bileği kemikleri
+talus|aşık kemiği
+trochlea tali|aşık kemiği makarası
+calcaneus|topuk kemiği
+tuber calcanei|topuk kabartısı
+sustentaculum tali|aşık kemiği dayanağı
+os naviculare|kayıksı kemik (ayak)
+os cuboideum|küpsü kemik
+os cuneiforme mediale|iç kamamsı kemik
+os cuneiforme intermedium|orta kamamsı kemik
+os cuneiforme laterale|dış kamamsı kemik
+ossa metatarsi|ayak tarak kemikleri
+arcus pedis longitudinalis|uzunlamasına ayak kemeri
+arcus pedis transversus|enine ayak kemeri
+== Eklemler ve bağlar
+articulatio temporomandibularis|çene eklemi
+articulatio atlantooccipitalis|atlas-artkafa eklemi
+articulatio sternoclavicularis|göğüs-köprücük eklemi
+articulatio acromioclavicularis|omuz çıkıntısı-köprücük eklemi
+articulatio humeri|omuz eklemi
+articulatio cubiti|dirsek eklemi
+articulatio radiocarpalis|el bileği eklemi
+articulatio radioulnaris proximalis|üst önkol eklemi
+articulatio radioulnaris distalis|alt önkol eklemi
+articulatio sacroiliaca|sağrı-kalça eklemi
+articulatio coxae|kalça eklemi
+articulatio genus|diz eklemi
+articulatio talocruralis|ayak bileği eklemi
+articulatio subtalaris|aşık altı eklem
+capsula articularis|eklem kapsülü
+cavitas articularis|eklem boşluğu
+cartilago articularis|eklem kıkırdağı
+membrana synovialis|eklem iç zarı
+bursa synovialis|eklem kesesi
+meniscus medialis|iç menisküs
+meniscus lateralis|dış menisküs
+labrum acetabuli|kalça yuvası dudağı
+labrum glenoidale|omuz yuvası dudağı
+ligamentum cruciatum anterius|ön çapraz bağ
+ligamentum cruciatum posterius|arka çapraz bağ
+ligamentum collaterale tibiale|iç yan bağ (diz)
+ligamentum collaterale fibulare|dış yan bağ (diz)
+ligamentum patellae|diz kapağı bağı
+ligamentum capitis femoris|uyluk başı bağı
+ligamentum iliofemorale|kalça-uyluk bağı
+ligamentum inguinale|kasık bağı
+ligamentum flavum|sarı bağ
+ligamentum nuchae|ense bağı
+ligamentum longitudinale anterius|ön uzunlamasına bağ
+ligamentum longitudinale posterius|arka uzunlamasına bağ
+ligamentum anulare radii|döner kemik halka bağı
+ligamentum deltoideum|delta bağı (iç bilek)
+ligamentum talofibulare anterius|ön aşık-iğne kemiği bağı
+ligamentum calcaneofibulare|topuk-iğne kemiği bağı
+ligamentum coracoacromiale|karga gagası-omuz çıkıntısı bağı
+ligamentum sacrotuberale|sağrı-oturga kabartısı bağı
+ligamentum sacrospinale|sağrı-oturga dikeni bağı
+retinaculum flexorum|bükücü kiriş bandı
+retinaculum extensorum|açıcı kiriş bandı
+== Kaslar: baş, boyun, gövde
+musculus frontalis|alın kası
+musculus orbicularis oculi|göz çember kası
+musculus orbicularis oris|ağız çember kası
+musculus buccinator|yanak kası
+musculus zygomaticus major|büyük elmacık kası (gülme)
+musculus zygomaticus minor|küçük elmacık kası
+musculus masseter|çiğneme kası
+musculus temporalis|şakak kası
+musculus pterygoideus medialis|iç kanatsı kas
+musculus pterygoideus lateralis|dış kanatsı kas
+musculus levator palpebrae superioris|üst göz kapağını kaldıran kas
+musculus rectus superior|gözün üst düz kası
+musculus rectus inferior|gözün alt düz kası
+musculus rectus medialis|gözün iç düz kası
+musculus rectus lateralis|gözün dış düz kası
+musculus obliquus superior|gözün üst eğik kası
+musculus obliquus inferior|gözün alt eğik kası
+platysma|boyun deri kası
+musculus sternocleidomastoideus|göğüs-köprücük-mastoid kası
+musculus digastricus|iki karınlı kas
+musculus mylohyoideus|alt çene-dil kemiği kası
+musculus sternohyoideus|göğüs-dil kemiği kası
+musculus omohyoideus|omuz-dil kemiği kası
+musculus scalenus anterior|ön skalen kas
+musculus scalenus medius|orta skalen kas
+musculus scalenus posterior|arka skalen kas
+musculus trapezius|trapez kası
+musculus latissimus dorsi|geniş sırt kası
+musculus rhomboideus major|büyük baklava kası
+musculus rhomboideus minor|küçük baklava kası
+musculus levator scapulae|kürek kemiğini kaldıran kas
+musculus erector spinae|omurgayı dikleştiren kas
+musculus iliocostalis|kalça-kaburga kası
+musculus longissimus|uzun sırt kası
+musculus spinalis|dikensi çıkıntı kası
+musculus multifidus|çok parçalı kas
+musculus splenius capitis|başın sargı kası
+musculus pectoralis major|büyük göğüs kası
+musculus pectoralis minor|küçük göğüs kası
+musculus serratus anterior|ön testere kas
+musculus subclavius|köprücük altı kası
+musculi intercostales externi|dış kaburgalar arası kaslar
+musculi intercostales interni|iç kaburgalar arası kaslar
+diaphragma|diyafram
+hiatus oesophageus|diyaframda yemek borusu geçidi
+hiatus aorticus|diyaframda aort geçidi
+musculus rectus abdominis|düz karın kası
+musculus obliquus externus abdominis|karnın dış eğik kası
+musculus obliquus internus abdominis|karnın iç eğik kası
+musculus transversus abdominis|enine karın kası
+musculus quadratus lumborum|belin dört köşe kası
+linea alba|ak çizgi
+canalis inguinalis|kasık kanalı
+musculus levator ani|makatı kaldıran kas
+musculus sphincter ani externus|dış makat büzücü kası
+musculus sphincter ani internus|iç makat büzücü kası
+== Kaslar: kol
+musculus deltoideus|delta kası
+musculus supraspinatus|diken üstü kas
+musculus infraspinatus|diken altı kas
+musculus teres minor|küçük yuvarlak kas
+musculus teres major|büyük yuvarlak kas
+musculus subscapularis|kürek altı kas
+musculus biceps brachii|kolun iki başlı kası
+caput longum musculi bicipitis brachii|iki başlı kol kasının uzun başı
+caput breve musculi bicipitis brachii|iki başlı kol kasının kısa başı
+musculus triceps brachii|kolun üç başlı kası
+musculus brachialis|kol kası
+musculus coracobrachialis|karga gagası-kol kası
+musculus anconeus|dirsek kası
+musculus brachioradialis|kol-döner kemik kası
+musculus pronator teres|yuvarlak içe döndüren kas
+musculus pronator quadratus|kare içe döndüren kas
+musculus supinator|dışa döndüren kas
+musculus flexor carpi radialis|bileği büken döner kemik tarafı kas
+musculus flexor carpi ulnaris|bileği büken dirsek tarafı kas
+musculus palmaris longus|uzun avuç kası
+musculus flexor digitorum superficialis|parmakları büken yüzeysel kas
+musculus flexor digitorum profundus|parmakları büken derin kas
+musculus flexor pollicis longus|başparmağı büken uzun kas
+musculus flexor pollicis brevis|başparmağı büken kısa kas
+musculus extensor carpi radialis longus|bileği açan uzun döner kemik tarafı kas
+musculus extensor carpi radialis brevis|bileği açan kısa döner kemik tarafı kas
+musculus extensor carpi ulnaris|bileği açan dirsek tarafı kas
+musculus extensor digitorum|parmakları açan kas
+musculus extensor digiti minimi|serçe parmağı açan kas
+musculus extensor indicis|işaret parmağını açan kas
+musculus extensor pollicis longus|başparmağı açan uzun kas
+musculus extensor pollicis brevis|başparmağı açan kısa kas
+musculus abductor pollicis longus|başparmağı uzaklaştıran uzun kas
+musculus abductor pollicis brevis|başparmağı uzaklaştıran kısa kas
+musculus adductor pollicis|başparmağı yaklaştıran kas
+musculus opponens pollicis|başparmağı karşılaştıran kas
+musculus abductor digiti minimi|serçe parmağı uzaklaştıran kas
+musculi lumbricales|solucansı kaslar
+musculi interossei palmares|avuç kemikler arası kasları
+musculi interossei dorsales|sırt kemikler arası kasları
+fossa cubitalis|dirsek ön çukuru
+fossa axillaris|koltuk altı çukuru
+canalis carpi|el bileği kanalı (karpal tünel)
+== Kaslar: bacak
+musculus iliopsoas|kalça-bel kası
+musculus psoas major|büyük bel kası
+musculus psoas minor|küçük bel kası
+musculus iliacus|kalça kemiği kası
+musculus gluteus maximus|büyük kaba et kası
+musculus gluteus medius|orta kaba et kası
+musculus gluteus minimus|küçük kaba et kası
+musculus tensor fasciae latae|geniş kılıfı geren kas
+musculus piriformis|armutsu kas
+musculus obturator internus|iç tıkayıcı kas
+musculus obturator externus|dış tıkayıcı kas
+musculus gemellus superior|üst ikiz kas
+musculus gemellus inferior|alt ikiz kas
+musculus quadratus femoris|uyluğun dört köşe kası
+musculus sartorius|terzi kası
+musculus quadriceps femoris|uyluğun dört başlı kası
+musculus rectus femoris|uyluğun düz kası
+musculus vastus lateralis|dış geniş kas
+musculus vastus medialis|iç geniş kas
+musculus vastus intermedius|orta geniş kas
+musculus pectineus|tarak kası
+musculus adductor longus|uzun yaklaştıran kas
+musculus adductor brevis|kısa yaklaştıran kas
+musculus adductor magnus|büyük yaklaştıran kas
+musculus gracilis|ince kas
+musculus biceps femoris|uyluğun iki başlı kası
+musculus semitendinosus|yarı kirişli kas
+musculus semimembranosus|yarı zarsı kas
+musculus popliteus|diz arkası kası
+musculus gastrocnemius|baldır kası
+musculus soleus|dil balığı kası
+musculus plantaris|taban kası
+musculus triceps surae|baldırın üç başlı kası
+tendo calcaneus|topuk (Aşil) kirişi
+musculus tibialis anterior|ön kaval kası
+musculus tibialis posterior|arka kaval kası
+musculus fibularis longus|uzun iğne kemiği kası
+musculus fibularis brevis|kısa iğne kemiği kası
+musculus extensor hallucis longus|ayak başparmağını açan uzun kas
+musculus extensor digitorum longus|ayak parmaklarını açan uzun kas
+musculus flexor hallucis longus|ayak başparmağını büken uzun kas
+musculus flexor digitorum longus|ayak parmaklarını büken uzun kas
+musculus abductor hallucis|ayak başparmağını uzaklaştıran kas
+aponeurosis plantaris|ayak tabanı zarı
+trigonum femorale|uyluk üçgeni
+canalis adductorius|yaklaştıran kas kanalı
+fossa poplitea|diz arkası çukuru
+fascia lata|uyluğun geniş kılıfı
+tractus iliotibialis|kalça-kaval bandı
+== Kalp ve damarlar
+cor|kalp
+apex cordis|kalp tepesi
+basis cordis|kalp tabanı
+atrium dextrum|sağ kulakçık
+atrium sinistrum|sol kulakçık
+ventriculus dexter|sağ karıncık
+ventriculus sinister|sol karıncık
+auricula dextra|sağ kulakçık uzantısı
+auricula sinistra|sol kulakçık uzantısı
+septum interatriale|kulakçıklar arası bölme
+septum interventriculare|karıncıklar arası bölme
+fossa ovalis|oval çukur
+valva atrioventricularis dextra|sağ kapak (triküspit)
+valva atrioventricularis sinistra|sol kapak (mitral)
+valva mitralis|mitral kapak
+valva tricuspidalis|triküspit kapak
+valva aortae|aort kapağı
+valva trunci pulmonalis|akciğer atardamarı kapağı
+musculi papillares|papiller kaslar
+chordae tendineae|kirişsi iplikler
+pericardium|kalp dış zarı
+epicardium|kalp üst zarı
+myocardium|kalp kası
+endocardium|kalp iç zarı
+nodus sinuatrialis|sinüs düğümü
+nodus atrioventricularis|kulakçık-karıncık düğümü
+fasciculus atrioventricularis|His demeti
+sinus coronarius|koroner sinüs
+arteria coronaria dextra|sağ koroner atardamar
+arteria coronaria sinistra|sol koroner atardamar
+ramus interventricularis anterior|ön karıncıklar arası dal
+ramus circumflexus|dolanan dal
+aorta|ana atardamar
+aorta ascendens|çıkan aort
+arcus aortae|aort kemeri
+aorta descendens|inen aort
+aorta thoracica|göğüs aortu
+aorta abdominalis|karın aortu
+truncus pulmonalis|akciğer atardamarı kökü
+truncus brachiocephalicus|kol-baş atardamar kökü
+truncus coeliacus|çölyak kök
+venae pulmonales|akciğer toplardamarları
+ductus arteriosus|atardamar kanalı (fetüs)
+ductus venosus|toplardamar kanalı (fetüs)
+vena cava superior|üst ana toplardamar
+vena cava inferior|alt ana toplardamar
+vena portae hepatis|kapı toplardamarı
+vena azygos|tek toplardamar
+vena brachiocephalica|kol-baş toplardamarı
+vena jugularis interna|iç şah toplardamarı
+vena jugularis externa|dış şah toplardamarı
+vena cephalica|kolun dış yüzeysel toplardamarı
+vena basilica|kolun iç yüzeysel toplardamarı
+vena mediana cubiti|dirsek önü toplardamarı (kan alma)
+vena saphena magna|bacağın büyük yüzeysel toplardamarı
+vena saphena parva|bacağın küçük yüzeysel toplardamarı
+arteria carotis communis|ortak şahdamarı
+arteria carotis interna|iç şahdamarı
+arteria carotis externa|dış şahdamarı
+sinus caroticus|şahdamarı sinüsü
+circulus arteriosus cerebri|beyin atardamar halkası (Willis)
+arteria basilaris|taban atardamarı
+arteria cerebri anterior|beynin ön atardamarı
+arteria cerebri media|beynin orta atardamarı
+arteria cerebri posterior|beynin arka atardamarı
+arteria thoracica interna|iç göğüs atardamarı
+arteria dorsalis pedis|ayak sırtı atardamarı
+arcus palmaris superficialis|yüzeysel avuç kemeri
+arcus palmaris profundus|derin avuç kemeri
+arcus plantaris profundus|derin taban kemeri
+av: vertebralis|omur
+av: subclavia|köprücük altı
+av: axillaris|koltuk altı
+av: brachialis|kol
+av: radialis|döner kemik
+av: ulnaris|dirsek kemiği
+av: iliaca communis|ortak kalça
+av: iliaca interna|iç kalça
+av: iliaca externa|dış kalça
+av: femoralis|uyluk
+av: profunda femoris|derin uyluk
+av: poplitea|diz arkası
+av: tibialis anterior|ön kaval
+av: tibialis posterior|arka kaval
+av: fibularis|iğne kemiği
+av: renalis|böbrek
+av: suprarenalis media|orta böbrek üstü
+av: testicularis|erbezi
+av: ovarica|yumurtalık
+av: uterina|rahim
+av: splenica|dalak
+av: gastrica sinistra|sol mide
+av: gastrica dextra|sağ mide
+av: mesenterica superior|üst bağırsak askısı
+av: mesenterica inferior|alt bağırsak askısı
+av: colica media|orta kalın bağırsak
+av: ileocolica|kıvrım-kalın bağırsak
+av: epigastrica inferior|alt karın duvarı
+av: epigastrica superior|üst karın duvarı
+av: facialis|yüz
+av: lingualis|dil
+av: thyroidea superior|üst kalkan bezi
+av: thyroidea inferior|alt kalkan bezi
+av: temporalis superficialis|yüzeysel şakak
+av: maxillaris|üst çene
+av: occipitalis|artkafa
+av: ophthalmica superior|üst göz
+av: pulmonalis dextra|sağ akciğer
+av: pulmonalis sinistra|sol akciğer
+av: pudenda interna|iç genital
+av: obturatoria|tıkayıcı
+av: glutea superior|üst kaba et
+av: glutea inferior|alt kaba et
+a: hepatica communis|ortak karaciğer
+a: hepatica propria|öz karaciğer
+a: cystica|safra kesesi
+a: gastroduodenalis|mide-onikiparmak
+a: phrenica inferior|alt diyafram
+a: intercostalis posterior|arka kaburgalar arası
+a: meningea media|orta beyin zarı
+a: centralis retinae|ağ tabaka merkez
+v: hepaticae|karaciğer
+== Lenf ve bağışıklık
+nodus lymphaticus|lenf düğümü
+ductus thoracicus|göğüs lenf kanalı
+ductus lymphaticus dexter|sağ lenf kanalı
+cisterna chyli|lenf sarnıcı
+nodi lymphatici axillares|koltuk altı lenf düğümleri
+nodi lymphatici inguinales superficiales|yüzeysel kasık lenf düğümleri
+nodi lymphatici cervicales profundi|derin boyun lenf düğümleri
+thymus|timus
+splen|dalak
+hilum splenicum|dalak göbeği
+tonsilla palatina|damak bademciği
+tonsilla pharyngea|yutak bademciği
+tonsilla lingualis|dil bademciği
+medulla ossium rubra|kırmızı kemik iliği
+medulla ossium flava|sarı kemik iliği
+== Solunum
+nasus|burun
+nares|burun delikleri
+cavitas nasi|burun boşluğu
+septum nasi|burun bölmesi
+vestibulum nasi|burun girişi
+sinus paranasales|burun çevresi sinüsleri
+choanae|arka burun delikleri
+pharynx|yutak
+pars nasalis pharyngis|yutağın burun bölümü
+pars oralis pharyngis|yutağın ağız bölümü
+pars laryngea pharyngis|yutağın gırtlak bölümü
+larynx|gırtlak
+cartilago thyroidea|kalkan kıkırdak
+prominentia laryngea|âdemelması
+cartilago cricoidea|yüzük kıkırdak
+cartilago arytenoidea|ibriksi kıkırdak
+epiglottis|gırtlak kapağı
+plica vocalis|ses teli
+plica vestibularis|yalancı ses teli
+rima glottidis|ses aralığı
+ligamentum cricothyroideum medianum|yüzük-kalkan orta bağı
+trachea|soluk borusu
+bifurcatio tracheae|soluk borusu çatalı
+carina tracheae|soluk borusu mahmuzu
+bronchus principalis dexter|sağ ana bronş
+bronchus principalis sinister|sol ana bronş
+bronchus lobaris|lop bronşu
+bronchiolus terminalis|uç bronşçuk
+alveoli pulmonis|akciğer hava kesecikleri
+pulmo dexter|sağ akciğer
+pulmo sinister|sol akciğer
+apex pulmonis|akciğer tepesi
+basis pulmonis|akciğer tabanı
+hilum pulmonis|akciğer göbeği
+lobus superior|üst lop
+lobus medius|orta lop
+lobus inferior|alt lop
+fissura obliqua|eğik yarık
+fissura horizontalis|yatay yarık
+lingula pulmonis sinistri|sol akciğer dilciği
+pleura visceralis|akciğeri saran zar
+pleura parietalis|göğüs duvarını döşeyen zar
+cavitas pleuralis|zarlar arası boşluk
+recessus costodiaphragmaticus|kaburga-diyafram girintisi
+mediastinum|göğüs orta bölmesi
+== Sindirim
+cavitas oris|ağız boşluğu
+labium superius|üst dudak
+labium inferius|alt dudak
+palatum durum|sert damak
+palatum molle|yumuşak damak
+uvula palatina|küçük dil
+lingua|dil
+radix linguae|dil kökü
+apex linguae|dil ucu
+frenulum linguae|dil bağı
+papillae linguales|dil papillaları
+dentes incisivi|kesici dişler
+dentes canini|köpek dişleri
+dentes premolares|küçük azı dişleri
+dentes molares|büyük azı dişleri
+dens serotinus|yirmi yaş dişi
+corona dentis|diş tacı
+radix dentis|diş kökü
+pulpa dentis|diş özü
+gingiva|diş eti
+glandula parotidea|kulak önü tükürük bezi
+glandula submandibularis|çene altı tükürük bezi
+glandula sublingualis|dil altı tükürük bezi
+oesophagus|yemek borusu
+gaster|mide
+cardia|mide girişi
+fundus gastricus|mide kubbesi
+corpus gastricum|mide gövdesi
+antrum pyloricum|mide çıkış boşluğu
+pylorus|mide kapısı
+curvatura major|büyük eğrilik
+curvatura minor|küçük eğrilik
+plicae gastricae|mide kıvrımları
+omentum majus|büyük karın örtüsü
+omentum minus|küçük karın örtüsü
+intestinum tenue|ince bağırsak
+duodenum|onikiparmak bağırsağı
+papilla duodeni major|büyük onikiparmak papillası (Vater)
+flexura duodenojejunalis|onikiparmak-boş bağırsak dönemeci
+jejunum|boş bağırsak
+ileum|kıvrım bağırsak
+villi intestinales|bağırsak tüycükleri
+intestinum crassum|kalın bağırsak
+caecum|kör bağırsak
+ostium ileale|kıvrım bağırsak ağzı
+appendix vermiformis|solucansı çıkıntı (apandis)
+colon ascendens|çıkan kalın bağırsak
+colon transversum|enine kalın bağırsak
+colon descendens|inen kalın bağırsak
+colon sigmoideum|S biçimli kalın bağırsak
+flexura coli dextra|sağ kalın bağırsak dönemeci
+flexura coli sinistra|sol kalın bağırsak dönemeci
+taeniae coli|kalın bağırsak şeritleri
+rectum|düz bağırsak
+canalis analis|makat kanalı
+anus|makat
+hepar|karaciğer
+lobus hepatis dexter|karaciğerin sağ lobu
+lobus hepatis sinister|karaciğerin sol lobu
+lobus caudatus|kuyruklu lop
+lobus quadratus|dört köşe lop
+porta hepatis|karaciğer kapısı
+ligamentum falciforme hepatis|karaciğerin orak bağı
+ligamentum teres hepatis|karaciğerin yuvarlak bağı
+vesica biliaris|safra kesesi
+ductus cysticus|safra kesesi kanalı
+ductus hepaticus communis|ortak karaciğer kanalı
+ductus choledochus|ana safra kanalı
+pancreas|pankreas
+caput pancreatis|pankreas başı
+corpus pancreatis|pankreas gövdesi
+cauda pancreatis|pankreas kuyruğu
+ductus pancreaticus|pankreas kanalı
+peritoneum parietale|karın duvarı zarı
+peritoneum viscerale|organ üstü karın zarı
+mesenterium|bağırsak askısı
+bursa omentalis|karın örtüsü kesesi
+excavatio rectouterina|rahim-düz bağırsak çukuru (Douglas)
+== Boşaltım ve üreme
+ren|böbrek
+capsula fibrosa renis|böbreğin lifli kapsülü
+cortex renalis|böbrek kabuğu
+medulla renalis|böbrek özü
+pyramides renales|böbrek piramitleri
+papilla renalis|böbrek papillası
+calyx renalis major|büyük böbrek çanağı
+calyx renalis minor|küçük böbrek çanağı
+pelvis renalis|böbrek leğenceği
+hilum renale|böbrek göbeği
+glomerulus|damar yumağı
+ureter|idrar borusu
+vesica urinaria|mesane
+trigonum vesicae|mesane üçgeni
+ostium ureteris|idrar borusu ağzı
+urethra masculina|erkekte dış idrar yolu
+urethra feminina|kadında dış idrar yolu
+testis|erbezi
+epididymis|erbezi üstü
+ductus deferens|tohum kanalı
+funiculus spermaticus|tohum kordonu
+glandula seminalis|meni kesesi
+ductus ejaculatorius|boşaltma kanalı
+prostata|prostat
+penis|erkeklik organı
+glans penis|penis başı
+preputium penis|sünnet derisi
+corpus cavernosum penis|penisin mağarasal cismi
+corpus spongiosum penis|penisin süngersi cismi
+scrotum|torba
+ovarium|yumurtalık
+folliculi ovarici|yumurtalık kesecikleri
+corpus luteum|sarı cisim
+tuba uterina|rahim tüpü
+ampulla tubae uterinae|rahim tüpü geniş bölümü
+fimbriae tubae uterinae|rahim tüpü saçakları
+uterus|rahim
+fundus uteri|rahim tepesi
+corpus uteri|rahim gövdesi
+cervix uteri|rahim boynu
+ostium uteri|rahim ağzı
+endometrium|rahim iç zarı
+myometrium|rahim kası
+perimetrium|rahim dış zarı
+ligamentum latum uteri|rahmin geniş bağı
+ligamentum teres uteri|rahmin yuvarlak bağı
+vagina|döl yolu
+fornix vaginae|döl yolu kubbesi
+vulva|kadın dış genital bölgesi
+labium majus pudendi|büyük dudak
+labium minus pudendi|küçük dudak
+clitoris|klitoris
+perineum|apış arası
+mamma|meme
+papilla mammaria|meme ucu
+areola mammae|meme ucu çevresi
+glandula mammaria|süt bezi
+placenta|son, plasenta
+funiculus umbilicalis|göbek kordonu
+== Sinir sistemi
+systema nervosum centrale|merkezî sinir sistemi
+systema nervosum periphericum|çevresel sinir sistemi
+encephalon|beyin (tümü)
+cerebrum|beyin
+hemispherium cerebri|beyin yarımküresi
+cortex cerebri|beyin kabuğu
+lobus frontalis|alın lobu
+lobus parietalis|yan kafa lobu
+lobus temporalis|şakak lobu
+lobus occipitalis|artkafa lobu
+insula|adacık lobu
+sulcus centralis|merkez oluk
+sulcus lateralis|yan oluk
+gyrus precentralis|merkez önü kıvrım (hareket)
+gyrus postcentralis|merkez arkası kıvrım (duyu)
+gyrus cinguli|kuşak kıvrım
+hippocampus|denizatı
+corpus amygdaloideum|bademsi cisim
+corpus callosum|nasırsı cisim
+capsula interna|iç kapsül
+nuclei basales|taban çekirdekleri
+nucleus caudatus|kuyruklu çekirdek
+putamen|kabuk çekirdek
+globus pallidus|soluk küre
+substantia nigra|kara madde
+substantia grisea|boz madde
+substantia alba|ak madde
+thalamus|talamus
+hypothalamus|hipotalamus
+hypophysis|hipofiz
+glandula pinealis|epifiz bezi
+truncus encephali|beyin sapı
+mesencephalon|orta beyin
+pons|köprü
+medulla oblongata|soğanilik
+formatio reticularis|ağsı oluşum
+cerebellum|beyincik
+vermis cerebelli|beyincik solucanı
+ventriculus lateralis|yan karıncık (beyin)
+ventriculus tertius|üçüncü karıncık
+ventriculus quartus|dördüncü karıncık
+aqueductus mesencephali|beyin su yolu
+liquor cerebrospinalis|beyin-omurilik sıvısı
+plexus choroideus|damar ağı (sıvı yapan)
+meninges|beyin zarları
+dura mater|sert zar
+arachnoidea mater|örümceksi zar
+pia mater|ince zar
+falx cerebri|beyin orağı
+tentorium cerebelli|beyincik çadırı
+spatium subarachnoideum|örümceksi zar altı aralık
+sinus sagittalis superior|üst ok sinüsü
+sinus cavernosus|mağaramsı sinüs
+sinus transversus|enine sinüs
+confluens sinuum|sinüslerin birleşme yeri
+medulla spinalis|omurilik
+conus medullaris|omurilik konisi
+cauda equina|at kuyruğu
+cornu anterius|ön boynuz
+cornu posterius|arka boynuz
+radix anterior|ön kök
+radix posterior|arka kök
+ganglion spinale|omurilik sinir düğümü
+tractus corticospinalis|kabuk-omurilik yolu
+truncus sympathicus|sempatik gövde
+nervus olfactorius|I. koku siniri
+nervus opticus|II. görme siniri
+nervus oculomotorius|III. gözü hareket ettiren sinir
+nervus trochlearis|IV. makara siniri
+nervus trigeminus|V. üçüz sinir
+nervus ophthalmicus|V1. göz siniri
+nervus maxillaris|V2. üst çene siniri
+nervus mandibularis|V3. alt çene siniri
+nervus abducens|VI. uzaklaştıran sinir
+nervus facialis|VII. yüz siniri
+nervus vestibulocochlearis|VIII. denge ve işitme siniri
+nervus glossopharyngeus|IX. dil-yutak siniri
+nervus vagus|X. gezgin sinir
+nervus accessorius|XI. yardımcı sinir
+nervus hypoglossus|XII. dil altı siniri
+chiasma opticum|görme çaprazı
+plexus cervicalis|boyun sinir ağı
+plexus brachialis|kol sinir ağı
+plexus lumbalis|bel sinir ağı
+plexus sacralis|sağrı sinir ağı
+nervus phrenicus|diyafram siniri
+nervus axillaris|koltuk altı siniri
+nervus musculocutaneus|kas-deri siniri
+nervus medianus|orta sinir
+nervus ulnaris|dirsek siniri
+nervus radialis|döner kemik siniri
+nervus suprascapularis|kürek üstü siniri
+nervus thoracicus longus|uzun göğüs siniri
+nervus thoracodorsalis|göğüs-sırt siniri
+nervus intercostalis|kaburgalar arası sinir
+nervus femoralis|uyluk siniri
+nervus obturatorius|tıkayıcı sinir
+nervus ischiadicus|siyatik sinir
+nervus tibialis|kaval siniri
+nervus fibularis communis|ortak iğne kemiği siniri
+nervus fibularis superficialis|yüzeysel iğne kemiği siniri
+nervus fibularis profundus|derin iğne kemiği siniri
+nervus suralis|baldır siniri
+nervus saphenus|yüzeysel bacak siniri
+nervus gluteus superior|üst kaba et siniri
+nervus gluteus inferior|alt kaba et siniri
+nervus pudendus|genital sinir
+nervus laryngeus recurrens|geri dönen gırtlak siniri
+nervus cutaneus femoris lateralis|uyluğun dış deri siniri
+nervus ilioinguinalis|kalça-kasık siniri
+nervus lingualis|dil siniri
+nervus alveolaris inferior|alt diş siniri
+== Duyu organları ve deri
+bulbus oculi|göz yuvarı
+cornea|saydam tabaka
+sclera|göz akı
+choroidea|damar tabaka
+iris|iris
+pupilla|göz bebeği
+corpus ciliare|kirpiksi cisim
+lens|mercek
+corpus vitreum|camsı cisim
+humor aquosus|ön kamara sıvısı
+retina|ağ tabaka
+macula lutea|sarı leke
+fovea centralis|merkez çukurcuk
+discus nervi optici|görme siniri başı (kör nokta)
+camera anterior bulbi|gözün ön kamarası
+camera posterior bulbi|gözün arka kamarası
+tunica conjunctiva|konjonktiva
+palpebra superior|üst göz kapağı
+palpebra inferior|alt göz kapağı
+glandula lacrimalis|gözyaşı bezi
+ductus nasolacrimalis|gözyaşı-burun kanalı
+auris externa|dış kulak
+auris media|orta kulak
+auris interna|iç kulak
+auricula|kulak kepçesi
+membrana tympanica|kulak zarı
+cavitas tympani|orta kulak boşluğu
+malleus|çekiç
+incus|örs
+stapes|üzengi
+tuba auditiva|östaki borusu
+cochlea|salyangoz
+canales semicirculares|yarım daire kanalları
+labyrinthus osseus|kemik labirent
+labyrinthus membranaceus|zar labirent
+fenestra vestibuli|oval pencere
+fenestra cochleae|yuvarlak pencere
+cutis|deri
+epidermis|üst deri
+dermis|alt deri
+tela subcutanea|deri altı dokusu
+stratum corneum|boynuzsu tabaka
+stratum basale|taban tabaka
+pili|kıllar
+unguis|tırnak
+glandula sebacea|yağ bezi
+glandula sudorifera|ter bezi
+== İç salgı bezleri
+glandula thyroidea|kalkan bezi
+isthmus glandulae thyroideae|kalkan bezi köprüsü
+lobus pyramidalis|piramit lop
+glandula parathyroidea superior|üst kalkan yanı bezi
+glandula parathyroidea inferior|alt kalkan yanı bezi
+glandula suprarenalis|böbrek üstü bezi
+cortex glandulae suprarenalis|böbrek üstü bezi kabuğu
+medulla glandulae suprarenalis|böbrek üstü bezi özü
+insulae pancreaticae|pankreas adacıkları
+lobus anterior hypophysis|hipofizin ön lobu
+lobus posterior hypophysis|hipofizin arka lobu
+infundibulum|huni (hipofiz sapı)
+== Bölgeler
+regio frontalis|alın bölgesi
+regio temporalis|şakak bölgesi
+regio buccalis|yanak bölgesi
+regio cervicalis anterior|ön boyun bölgesi
+regio cervicalis lateralis|yan boyun bölgesi
+trigonum caroticum|şahdamarı üçgeni
+regio pectoralis|göğüs bölgesi
+regio axillaris|koltuk altı bölgesi
+regio epigastrica|mide üstü bölgesi
+regio hypochondriaca|kaburga altı bölgesi
+regio umbilicalis|göbek bölgesi
+regio lateralis|yan karın bölgesi
+regio pubica|çatı bölgesi
+regio inguinalis|kasık bölgesi
+regio lumbalis|bel bölgesi
+regio glutealis|kaba et bölgesi
+regio perinealis|apış arası bölgesi

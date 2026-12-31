@@ -80,6 +80,8 @@ window.AX_EN = {
 "eğitim hastanesi ve vakalar": "teaching hospital and cases",
 "şirket ve finans laboratuvarı": "company and finance lab",
 "yükle, özetle, kartlaştır": "upload, summarize, make cards",
+"makale çevirisi, Osmanlıca ve Latince": "paper translation, Ottoman and Latin",
+"Acadex Çeviri": "Acadex Translate",
 "bölümünün paylaştıkları": "shared by your department",
 "belgeden sunum hazırla": "build a presentation from a document",
 "deneme sınavı ve puanlama": "practice exams and grading",

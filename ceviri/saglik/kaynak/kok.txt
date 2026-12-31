@@ -1,0 +1,613 @@
+# biçimler (virgülle; Grekçe/Latince yazım, Türkçe ve İngilizce yazım kendiliğinden eşlenir)|tür: O ön ek, K kök, S son ek|Türkçe anlam|örnek
+a,an|O|yokluk, -sız|anemi, afazi
+ab|O|uzağa, -den|abdüksiyon
+ad|O|-e doğru|addüksiyon
+af|O|-e doğru|afferent
+ambi|O|iki yanlı|ambidekster
+amfi,amphi|O|iki yan, çevre|amfiartroz
+ana|O|yukarı, yeniden|anabolizma
+ante|O|ön, önce|antefleksiyon, antepartum
+anti|O|karşı|antibiyotik
+apo|O|uzak, ayrı|apofiz
+auto,oto|O|kendi|otoimmün
+bi|O|iki|bilateral
+bis|O|iki|bisferin
+brady|O|yavaş|bradikardi
+brachy,braki|O|kısa|brakisefali
+kata,cata|O|aşağı, yıkım|katabolizma
+circum,sirkum|O|çevresinde|sirkumsizyon
+con,com,kon,kom|O|birlikte|kontraksiyon
+contra,kontra|O|karşı|kontralateral
+de|O|uzaklaştırma, eksilme|dehidratasyon
+deci|O|onda bir|desilitre
+dextro,dekstro|O|sağ|dekstrokardi
+di|O|iki|diplopi
+dia|O|boyunca, içinden|diyafram
+dys|O|bozuk, güç, ağrılı|disfaji, dispne
+dis|O|ayrılma|diseksiyon
+ec,ek|O|dışarı|ektopik
+ecto,ekto|O|dış|ektoderm
+em|O|içinde|embolizm
+en|O|içinde|ensefalon
+endo|O|iç|endokard
+ento|O|iç|entoderm
+epi|O|üstünde|epidermis
+equi,ekui|O|eşit|ekinoks
+eso,ezo|O|içe|ezotropya
+eu,ö|O|iyi, normal|ötiroid
+ex|O|dışarı|ekstraksiyon
+exo,ekzo|O|dış|ekzokrin
+extra,ekstra|O|dışında|ekstraselüler
+hemi|O|yarım|hemipleji
+hetero|O|farklı|heterojen
+holo|O|bütün|holosistolik
+homo|O|aynı|homojen
+homeo|O|benzer|homeostaz
+hyper|O|aşırı, yüksek|hipertansiyon
+hypo|O|az, düşük, altında|hipoglisemi
+infra|O|altında|infraorbital
+inter|O|arasında|interkostal
+intra|O|içinde|intravenöz
+intro|O|içeri|introitus
+iso,izo|O|eşit|izotonik
+juxta,juksta|O|bitişiğinde|jukstaglomerüler
+macro,makro|O|büyük|makrosefali
+mega|O|çok büyük|megakolon
+megalo|O|büyük|megaloblast
+meso,mezo|O|orta|mezoderm
+meta|O|sonra, öte|metastaz
+micro,mikro|O|küçük|mikrosefali
+milli,mili|O|binde bir|miligram
+mono|O|tek|mononükleer
+multi|O|çok|multipar
+neo|O|yeni|neoplazi
+non|O|değil|noninvaziv
+nulli|O|hiç|nullipar
+oligo|O|az|oligüri
+omni|O|bütün|omnivor
+ortho|O|düz, doğru|ortopedi
+pan|O|bütün|pansitopeni
+para|O|yanında|paratiroid
+per|O|boyunca, içinden|perkütan
+peri|O|çevresinde|perikard
+poly|O|çok|poliüri
+post|O|sonra|postoperatif
+pre|O|önce|prenatal
+primi|O|ilk|primipar
+pro|O|önde, ileri|prognoz
+proto|O|ilk|prototip
+pseudo,psödo|O|yalancı|psödokist
+quadri,kuadri|O|dört|kuadriseps
+re|O|yeniden, geri|rezeksiyon
+retro|O|arkasında|retroperitoneal
+semi|O|yarım|semilunar
+sub|O|altında|subkütan
+super|O|üstünde|süperfisyel
+supra|O|üstünde|suprapubik
+sym,sim|O|birlikte|simfiz
+syn,sin|O|birlikte|sinerji
+tachy|O|hızlı|taşikardi
+taşi|O|hızlı|taşikardi
+tetra|O|dört|tetrapleji
+trans|O|karşıya, içinden|transplantasyon
+tri|O|üç|triseps
+ultra|O|ötesinde|ultrason
+uni|O|tek|unilateral
+sinistro|O|sol|sinistral
+levo|O|sol|levokardi
+abdomin|K|karın|abdominal
+acet|K|sirke, asit|asetabulum
+acr|K|uç (el, ayak)|akromegali
+actin,aktin|K|ışın|aktinik
+acu,aku|K|sivri, iğne|akupunktur
+acust,akust|K|işitme|akustik
+aden|K|bez|adenom
+adip|K|yağ|adipöz
+adren,adrenal|K|böbreküstü bezi|adrenalektomi
+aer|K|hava|aerobik
+aesthe,este|K|duyu|anestezi
+agglutin,aglutin|K|yapışma|aglütinasyon
+alb|K|beyaz|albinizm
+alg|K|ağrı|nevralji
+alveol|K|hava keseciği|alveolit
+ambly|K|zayıf, donuk|ambliyopi
+amni|K|amnios zarı|amniyosentez
+amyl|K|nişasta|amilaz
+andr|K|erkek|androjen
+aneurysm,anevrizma|K|damar genişlemesi|anevrizma
+angi|K|damar|anjiyografi
+anjiyo,anjio|K|damar|anjiyografi
+ankyl|K|bükük, yapışık|ankiloz
+anthrop|K|insan|antropoloji
+aort|K|aort|aortik
+append,apend,appendic,apandis|K|apandis|apandisit
+aque|K|su|aköz
+arachn|K|örümcek|araknoid
+arter,arteri|K|atardamar|arteriyoskleroz
+arthr|K|eklem|artrit
+ather|K|yağlı plak|ateroskleroz
+atri|K|kulakçık|atriyal
+audi,odi|K|işitme|odyometri
+aur|K|kulak|aurikula
+axill,aksill|K|koltuk altı|aksiller
+azot|K|azot, üre|azotemi
+bacteri,bakteri|K|bakteri|bakteriyemi
+balan|K|penis başı|balanit
+bar|K|ağırlık, basınç|bariatri
+bili|K|safra|bilirubin
+bio|K|yaşam|biyopsi
+blast|K|tomurcuk, öncü hücre|blastosit
+blephar|K|göz kapağı|blefarit
+brachi|K|kol|brakiyal
+bronch,bronş|K|bronş|bronşit
+bronkiol,bronchiol|K|bronşçuk|bronşiyolit
+bucc,bukk|K|yanak|bukkal
+burs|K|bursa (kese)|bursit
+calc,kalsi|K|kalsiyum|hiperkalsemi
+cancer,kanser|K|kanser|kanser
+capn,kapn|K|karbondioksit|hiperkapni
+carcin|K|kanser|karsinom
+cardi|K|kalp|kardiyoloji
+carp|K|el bileği|karpal
+caud|K|kuyruk|kaudal
+cec|K|çekum (kör bağırsak)|çekum
+cel|K|karın boşluğu|çölyak
+cephal,sefal,sefali|K|baş|hidrosefali
+encephal,ensefal|K|beyin|ensefalit
+cerebell,serebell|K|beyincik|serebellar
+cerebr,serebr|K|beyin|serebral
+cervic,servik|K|boyun, rahim boynu|servikal
+cheil|K|dudak|keilit
+chir|K|el|kiropraksi
+chlor|K|yeşil, klor|kloroz
+chol|K|safra|kolesistit
+cholangi|K|safra yolu|kolanjit
+kolanj|K|safra yolu|kolanjit
+cholecyst,kolesist|K|safra kesesi|kolesistektomi
+choledoch,koledok|K|ana safra kanalı|koledokolitiyaz
+chondr|K|kıkırdak|kondrit
+chori|K|koryon|koryon
+chrom|K|renk|kromozom
+chron|K|zaman|kronik
+circul,sirkül|K|dolaşım|sirkülasyon
+cirrh|K|sarı-turuncu; sertleşmiş karaciğer|siroz
+clavicul|K|köprücük kemiği|klaviküler
+cochle|K|salyangoz (iç kulak)|koklea
+coll|K|boyun|kollum
+col,colon|K|kalın bağırsak|kolit
+colp|K|vajina|kolposkopi
+coni|K|toz|pnömokonyoz
+conjunctiv,konjonktiv|K|konjonktiva|konjonktivit
+corne|K|kornea|korneal
+coron|K|taç; koroner|koroner
+cor|K|göz bebeği; kalp|korektopi
+cortic,kortik|K|kabuk|kortikal
+cost|K|kaburga|interkostal
+crani|K|kafatası|kranyotomi
+crin,krin|K|salgılama|endokrin
+cry,kriy|K|soğuk|kriyoterapi
+crypt|K|gizli|kriptorşidizm
+cutane,kutan|K|deri|subkütan
+cyan|K|mavi, morarma|siyanoz
+cycl|K|çember, silyer cisim|siklopleji
+cyst,kist|K|kese, mesane|sistit
+cyt|K|hücre|sitoloji
+dacry|K|gözyaşı|dakriyosistit
+dactyl|K|parmak|polidaktili
+dent|K|diş|dentin
+derm,dermat|K|deri|dermatit
+desm|K|bağ|dezmoid
+diabet|K|şeker hastalığı|diyabet
+diaphor|K|terleme|diyaforez
+digit|K|parmak|dijital
+dips|K|susama|polidipsi
+dist|K|uzak|distal
+dors|K|sırt|dorsal
+duoden|K|onikiparmak bağırsağı|duodenit
+dur|K|sert; sert beyin zarı|dural
+dynam|K|güç|hemodinamik
+ectas|K|genişleme|bronşektazi
+eczem,ekzem|K|egzama|egzama
+electr|K|elektrik|elektrokardiyografi
+embol|K|tıkaç|emboli
+embry|K|embriyo|embriyoloji
+enter|K|bağırsak|enterit
+eosin|K|eozin; pembe boyanan|eozinofil
+epiglott|K|gırtlak kapağı|epiglottit
+episi|K|vulva|epizyotomi
+erg|K|iş|ergometre
+erythem|K|kızarıklık|eritem
+erythr|K|kırmızı|eritrosit
+esophag,özofag|K|yemek borusu|özofajit
+esthes,estez|K|duyu|anestezi
+eti|K|neden|etiyoloji
+faci,fasi|K|yüz|fasiyal
+fasci,fasya|K|fasya|fasyit
+febr|K|ateş|febril
+femor|K|uyluk|femoral
+fet,föt|K|cenin|fetal
+fibr|K|lif|fibroz
+fibrin|K|fibrin|fibrinojen
+fibul|K|baldır kemiği (dış)|fibula
+flex,fleks|K|bükme|fleksiyon
+fluor|K|flor; ışıma|florografi
+foll,follicul|K|folikül|folikülit
+front|K|alın|frontal
+fung|K|mantar|fungisid
+galact|K|süt|galaktore
+gangli|K|sinir düğümü|gangliyon
+gastr|K|mide|gastrit
+gen|K|üretme, köken|patojen
+genit|K|üreme|genital
+ger,geront|K|yaşlı|geriatri
+gingiv|K|diş eti|jinjivit
+jinjiv|K|diş eti|jinjivit
+glauc|K|gri-yeşil|glokom
+gli|K|glia (sinir destek dokusu)|gliom
+glomerul|K|glomerül|glomerülonefrit
+gloss|K|dil|glossit
+gluc,glyc,glik|K|şeker|glikoz
+glute|K|kalça|gluteal
+gnath|K|çene|prognatizm
+gnos|K|bilme|diagnoz
+gonad|K|eşey bezi|gonad
+goni|K|açı|gonyoskopi
+gravid|K|gebe|gravida
+gynec,jinek|K|kadın|jinekoloji
+haem,hem,hemat|K|kan|hematom
+em|K|kan|anemi
+hal|K|soluk|inhalasyon
+hepat|K|karaciğer|hepatit
+herni|K|fıtık|herniyografi
+hist|K|doku|histoloji
+hormon|K|hormon|hormonal
+humer|K|kol kemiği|humerus
+hydr|K|su|hidrosefali
+hidr|K|ter|anhidroz
+hyster|K|rahim|histerektomi
+iatr|K|hekim, tedavi|pediatri
+icter,ikter|K|sarılık|ikterik
+idi|K|kendine özgü|idiyopatik
+ile|K|kıvrım bağırsak (ileum)|ileit
+ili|K|kalça kemiği (ilium)|iliyak
+immun|K|bağışıklık|immünoloji
+inguin|K|kasık|inguinal
+insul|K|ada|insülin
+irid,ir|K|iris|iridektomi
+isch|K|tutma, engelleme|iskemi
+ischi|K|oturga kemiği|iskiyum
+jejun|K|boş bağırsak|jejunum
+kal|K|potasyum|hipokalemi
+kary|K|çekirdek|karyotip
+kerat|K|boynuzsu; kornea|keratit
+ket|K|keton|ketoz
+kin,kines|K|hareket|kinezyoloji
+kyph|K|kambur|kifoz
+labi|K|dudak|labial
+lacrim|K|gözyaşı|lakrimal
+lact|K|süt|laktasyon
+lapar|K|karın duvarı|laparotomi
+laryng|K|gırtlak|larenjit
+larenj|K|gırtlak|larenjit
+later|K|yan|lateral
+leiomy|K|düz kas|leiomiyom
+leuk,leuc,lök,lös|K|beyaz|lökosit
+lingu|K|dil|sublingual
+lip|K|yağ|lipom
+lith|K|taş|litotripsi
+lob|K|lob|lobektomi
+lord|K|öne eğik|lordoz
+lumb|K|bel|lumbal
+lymph,lenf|K|lenf|lenfoma
+lymphaden|K|lenf düğümü|lenfadenit
+mamm|K|meme|mamografi
+man|K|el|manuel
+mandibul|K|alt çene|mandibula
+mast|K|meme|mastektomi
+mastoid|K|mastoid çıkıntı|mastoidit
+maxill|K|üst çene|maksiller
+medi|K|orta|medial
+medull|K|ilik, öz|medüller
+melan|K|siyah|melanom
+men,menstru|K|âdet, ay|amenore
+mening,menenj|K|beyin zarı|menenjit
+ment|K|zihin; çene ucu|mental
+metr|K|rahim|endometrit
+morph|K|biçim|morfoloji
+muc,mük|K|mukus, sümük|mukoza
+muscul|K|kas|musküler
+my|K|kas|miyalji
+myc,mik,mycet|K|mantar|mikoz
+myel|K|omurilik; kemik iliği|miyelit
+mydri|K|göz bebeği genişliği|midriyazis
+myring|K|kulak zarı|miringotomi
+myx|K|mukus|miksödem
+narc|K|uyku, uyuşma|narkolepsi
+nas|K|burun|nazal
+nat|K|doğum|neonatal
+natr|K|sodyum|hiponatremi
+necr|K|ölü|nekroz
+nephr|K|böbrek|nefrit
+neur|K|sinir|nöroloji
+nev|K|sinir|nevralji
+noci|K|zarar, ağrı|nosiseptör
+noct|K|gece|noktüri
+nyct|K|gece|niktalopi
+nucle|K|çekirdek|nükleus
+ocul|K|göz|oküler
+odont|K|diş|ortodonti
+onc|K|tümör|onkoloji
+onych|K|tırnak|onikomikoz
+oophor|K|yumurtalık|ooforektomi
+ophthalm,oftalm|K|göz|oftalmoloji
+opt|K|görme|optik
+or|K|ağız|oral
+orbit|K|göz çukuru|orbital
+orch,orchi,orchid|K|testis|orşit
+orş|K|testis|orşit
+os,osse|K|kemik|osseöz
+osm|K|koku; geçişme|anozmi
+osmia,ozmi|S|koku alma durumu|anozmi
+oste|K|kemik|osteoporoz
+ot|K|kulak|otit
+ov|K|yumurta|ovum
+ovar|K|yumurtalık|overyan
+ox,oxy,oksi|K|oksijen|hipoksi
+palat|K|damak|palatal
+palpebr|K|göz kapağı|palpebral
+pancreat|K|pankreas|pankreatit
+papill|K|meme ucu biçimi çıkıntı|papillom
+part|K|doğurma|postpartum
+path|K|hastalık|patoloji
+pector|K|göğüs|pektoral
+ped|K|çocuk; ayak|pediatri
+pelv|K|leğen|pelvik
+pen|K|penis|penil
+peps,pept|K|sindirim|peptik
+periton,peritone|K|karın zarı|peritonit
+petr|K|taş|petröz
+phac|K|mercek|fakoemülsifikasyon
+phag|K|yeme|fagositoz
+phalang|K|parmak kemiği|falanks
+pharmac|K|ilaç|farmakoloji
+pharyng|K|yutak|farenjit
+farenj|K|yutak|farenjit
+phas|K|konuşma|afazi
+phleb|K|toplardamar|flebit
+fob|K|korku|fotofobi
+phon|K|ses|fonasyon
+phot|K|ışık|fotofobi
+phren|K|diyafram; zihin|frenik
+physi|K|doğa, işlev|fizyoloji
+plant|K|ayak tabanı|plantar
+plasm|K|biçimlenen sıvı|plazma
+pleur|K|akciğer zarı|plörit
+pneum,pneumon,pnöm|K|akciğer, hava|pnömoni
+pod|K|ayak|podiatri
+polio|K|gri (madde)|poliomiyelit
+popliteal,poplite|K|diz arkası|popliteal
+prax,praks|K|eylem|apraksi
+presby|K|yaşlılık|presbiyopi
+proct|K|makat, rektum|proktoloji
+prostat|K|prostat|prostatit
+proxim|K|yakın|proksimal
+prurit|K|kaşıntı|pruritus
+pseud|K|yalancı|psödokist
+psych|K|ruh, zihin|psikoloji
+pub|K|çatı kemiği|pubik
+pulm,pulmon|K|akciğer|pulmoner
+pupill|K|göz bebeği|pupilla
+purpur|K|mor|purpura
+py|K|irin|piyüri
+pyel|K|böbrek leğenceği|piyelonefrit
+pylor|K|mide kapısı|pilorik
+pyr,pyret|K|ateş|antipiretik
+rachi|K|omurga|raşitizm
+radi|K|ışın; önkol kemiği|radyoloji
+radicul|K|kök (sinir)|radikülopati
+rect|K|rektum|rektal
+ren|K|böbrek|renal
+respir|K|solunum|respirasyon
+reticul|K|ağ|retikülosit
+retin|K|retina|retinit
+rhabdomy|K|çizgili kas|rabdomiyoliz
+rheumat|K|akış; romatizma|romatoloji
+rhin|K|burun|rinit
+rhythm|K|ritim|aritmi
+sacr|K|kuyruk sokumu üstü|sakral
+salping|K|tüp (rahim tüpü)|salpenjit
+sarc|K|et, bağ dokusu|sarkom
+scapul|K|kürek kemiği|skapular
+scler|K|sert; göz akı|skleroz
+scoli|K|eğri|skolyoz
+seb|K|yağ bezi salgısı|sebore
+semen,semin|K|meni|seminal
+seps,sept|K|çürüme, mikroplu|sepsis
+ser|K|serum|serolojik
+sial|K|tükürük|siyaladenit
+sinus|K|boşluk, sinüs|sinüzit
+somat|K|beden|somatik
+somn|K|uyku|insomni
+son|K|ses|sonografi
+spasm|K|kasılma|spazm
+spermat,sperm|K|sperm|spermatosit
+sphygm|K|nabız|sfigmomanometre
+spin|K|diken, omurga|spinal
+spir|K|soluk|spirometri
+splen|K|dalak|splenektomi
+spondyl|K|omur|spondilit
+staphyl|K|üzüm salkımı|stafilokok
+stern|K|göğüs kemiği|sternal
+steth|K|göğüs|stetoskop
+stomat,stom|K|ağız|stomatit
+strept|K|bükülmüş, zincir|streptokok
+syring|K|boru, kanal|siringomiyeli
+tars|K|ayak bileği; göz kapağı kıkırdağı|tarsal
+ten,tendin|K|kiriş|tendinit
+test|K|testis|testiküler
+thalam|K|talamus|talamik
+therap|K|tedavi|kemoterapi
+therm|K|ısı|termometre
+thorac|K|göğüs kafesi|torasik
+toraks|K|göğüs kafesi|pnömotoraks
+thromb|K|pıhtı|tromboz
+thym|K|timus|timektomi
+thyr,thyroid|K|kalkan bezi|tiroidit
+tibi|K|kaval kemiği|tibial
+toc,tok|K|doğum|distosi
+ton|K|gerilim|hipotoni
+tonsill|K|bademcik|tonsillit
+top|K|yer|ektopik
+tox,toxic|K|zehir|toksik
+trache|K|soluk borusu|trakeit
+traumat|K|yara|travmatoloji
+trich|K|kıl|trikofiti
+trigon|K|üçgen|trigonit
+troph|K|beslenme|atrofi
+tub|K|boru|tubal
+tympan|K|kulak zarı|timpanoplasti
+typhl|K|kör bağırsak|tiflit
+uln|K|dirsek kemiği|ulnar
+ungu|K|tırnak|unguis
+ur|K|idrar|üremi
+ureter|K|idrar borusu (böbrekten mesaneye)|üreterit
+urethr|K|dış idrar yolu|üretrit
+urin|K|idrar|üriner
+uter|K|rahim|uterin
+uve|K|uvea|üveit
+vagin|K|vajina|vajinit
+vajin|K|vajina|vajinit
+valv,valvul|K|kapakçık|valvülit
+varic|K|varis|varikosel
+vas|K|damar, kanal|vazodilatasyon
+vascul|K|damar|vaskülit
+ven|K|toplardamar|venöz
+ventr|K|karın yanı|ventral
+ventricul|K|karıncık|ventriküler
+vertebr|K|omur|vertebral
+vertig|K|dönme|vertigo
+vesic|K|kese, mesane|vezikal
+vir|K|virüs|viremi
+viscer|K|iç organ|viseral
+vit|K|yaşam|vital
+xanth|K|sarı|ksantom
+xer|K|kuru|kserostomi
+zo|K|hayvan|zoonoz
+zyg|K|çift, boyunduruk|zigomatik
+kem,kemo,chem|K|kimyasal|kemoterapi
+opsi,ops|K|bakma|biyopsi
+glos|K|dil|hipoglossal
+ac,ic,ik|S|ile ilgili|kardiyak, gastrik
+al|S|ile ilgili|renal
+ar,er|S|ile ilgili|musküler
+ary,ari|S|ile ilgili|pulmoner
+algi,algia,alji|S|ağrı|miyalji
+ase,az|S|enzim|amilaz
+asthenia,asteni|S|güçsüzlük|miyasteni
+atresia,atrezi|S|açıklığın yokluğu|biliyer atrezi
+cele,sel|S|fıtık, kese|varikosel
+centesis,sentez|S|iğneyle sıvı alma|amniyosentez
+cid,sid|S|öldürücü|bakterisid
+clasia,klazi|S|kırma|osteoklazi
+clast,klast|S|yıkan hücre|osteoklast
+coccus,kok|S|yuvarlak bakteri|streptokok
+crit,krit|S|ayırma|hematokrit
+cytosis,sitoz|S|hücre artışı|lökositoz
+sit,cyte|S|hücre|lökosit
+desis,dez|S|dondurma, bağlama|artrodez
+dyni,dyniya,dini|S|ağrı|mastodini
+ectasis,ektazi|S|genişleme|bronşektazi
+ectomy,ektomi|S|cerrahi çıkarma|apendektomi
+ectopia,ektopi|S|yer dışılık|ektopi
+edema,ödem|S|sıvı toplanması|lenfödem
+emesis,emez|S|kusma|hematemez
+emia,emi|S|kan durumu|anemi
+ferent|S|taşıyan|afferent
+form|S|biçiminde|filiform
+genesis,genez|S|oluşum|patogenez
+genic,jenik,jen|S|üreten, kaynaklanan|patojen
+gram|S|kayıt, çekim|elektrokardiyogram
+graph,graf|S|kaydeden aygıt|kardiyograf
+graphy,grafi|S|kayıt, görüntüleme|anjiyografi
+ia,i|S|durum|afazi
+iasis,yaz,yazis|S|durum, hastalık|kolelitiyaz
+iatry,yatri|S|hekimlik dalı|psikiyatri
+in|S|madde|insülin
+ism,izm|S|durum|hipertiroidizm
+ist|S|uzman|kardiyolojist
+itis,it|S|iltihap|gastrit
+kines,kinezi|S|hareket|diskinezi
+lepsy,lepsi|S|nöbet|epilepsi
+lizis,lysis,liz|S|yıkım, ayrışma|hemoliz
+log|S|uzman|kardiyolog
+logy,loji|S|bilim|patoloji
+malacia,malazi|S|yumuşama|osteomalazi
+mani|S|taşkınlık, düşkünlük|kleptomani
+megaly,megali|S|büyüme|hepatomegali
+meter,metre|S|ölçer|termometre
+metry,metri|S|ölçüm|spirometri
+oid|S|benzeyen|mukoid
+oma,om|S|tümör, şişlik|lipom
+opia,opi|S|görme durumu|miyopi
+osis,oz|S|hastalık durumu, artış|skleroz
+ous,öz|S|dolu, ile ilgili|fibröz
+paresis,parezi|S|kısmi felç|hemiparezi
+par|S|doğurmuş|multipar
+pathy,pati|S|hastalık|nöropati
+penia,peni|S|azlık|trombositopeni
+pexy,peksi|S|cerrahi sabitleme|orşiopeksi
+fagi,faji,phagia|S|yutma, yeme|disfaji
+phasia,fazi|S|konuşma|afazi
+phil,fil|S|seven, boyanan|nötrofil
+philia,fili|S|yatkınlık|hemofili
+phobia,fobi|S|korku|fotofobi
+phoria,fori|S|taşıma, duygu|öfori
+physis,fiz|S|büyüme, çıkıntı|epifiz
+plasia,plazi|S|gelişme, çoğalma|hiperplazi
+plasty,plasti|S|cerrahi onarım|rinoplasti
+plegia,pleji|S|felç|hemipleji
+pnea,pne|S|soluk|dispne, apne
+poiesis,poez|S|yapım|hematopoez
+porosis,poroz|S|gözeneklilik|osteoporoz
+praxia,praksi|S|eylem yapma|apraksi
+ptosis,ptoz|S|düşme|nefroptoz
+ptysis,ptizi|S|tükürme|hemoptizi
+rrhage,raji|S|kanama, fışkırma|hemoraji
+rrhaphy,rafi|S|dikiş|herniorafi
+rrhea,re|S|akıntı|diyare, rinore
+rrhexis,reksi|S|yırtılma|karyoreksi
+schisis,şizis|S|yarık|palatoşizis
+sclerosis,skleroz|S|sertleşme|ateroskleroz
+scope,skop|S|bakma aygıtı|stetoskop
+scopy,skopi|S|içini görme|endoskopi
+sepsis|S|mikrobik bozulma|asepsi
+sis|S|süreç|diyaliz
+stasis,staz|S|durma, denge|hemostaz
+stenosis,stenoz|S|darlık|darlık
+stomy,stomi|S|ağızlaştırma|kolostomi
+terapi,therapy|S|tedavi|kemoterapi
+thorax,toraks|S|göğüs boşluğu|pnömotoraks
+tom|S|kesen aygıt|mikrotom
+tomy,tomi|S|kesme|trakeotomi
+tripsy,tripsi|S|ezme, kırma|litotripsi
+trophy,trofi|S|beslenme, gelişme|hipertrofi
+tropic,tropik|S|yönelen|gonadotropik
+um,us|S|Latince ad eki|duodenum
+uria,üri|S|idrar durumu|hematüri
+yon,sion,tion,siyon|S|işlem, eylem|inspeksiyon
+kardi,cardia|S|kalp durumu|taşikardi
+tansiyon,tension|S|basınç, gerilim|hipertansiyon
+glisemi,glycemia|S|kan şekeri|hipoglisemi
+natremi,natremia|S|kan sodyumu|hiponatremi
+kalemi,kalemia|S|kan potasyumu|hiperkalemi
+kalsemi,calcemia|S|kan kalsiyumu|hipokalsemi
+lipidemi,lipidemia|S|kan yağı|hiperlipidemi
+volemi,volemia|S|kan hacmi|hipovolemi
+oksi,oxia|S|oksijen durumu|hipoksi
+kapni,capnia|S|karbondioksit durumu|hiperkapni
+estezi,esthesia|S|duyu|parestezi
+gezi,gesia|S|ağrı duyusu|analjezi
+aljezi,algesia|S|ağrı duyusu|analjezi
+mnezi,mnesia|S|bellek|amnezi
+menore,menorrhea|S|âdet kanaması|amenore
+tiroidi|S|tiroid işlevi durumu|hipotiroidi

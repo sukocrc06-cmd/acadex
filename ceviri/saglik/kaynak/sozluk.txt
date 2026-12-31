@@ -1,0 +1,769 @@
+# ad: yalın, tamlayan (genitivus), cins (m f n), çoğul tamlayan son eki farklıysa + | anlam   ·   sıfat: eril dişil nötr | anlam
+musculus musculi m|kas
+os ossis n|kemik
+os(ağız) oris n|ağız
+arteria arteriae f|atardamar
+vena venae f|toplardamar
+nervus nervi m|sinir
+ramus rami m|dal
+ligamentum ligamenti n|bağ
+articulatio articulationis f|eklem
+caput capitis n|baş
+collum colli n|boyun
+corpus corporis n|gövde, cisim
+cauda caudae f|kuyruk
+cervix cervicis f|boyun
+fundus fundi m|dip
+basis basis f|taban
+apex apicis m|tepe, uç
+facies faciei f|yüz, yüzey
+margo marginis m|kenar
+angulus anguli m|açı, köşe
+processus processus m|çıkıntı
+spina spinae f|dikensi çıkıntı, omurga
+tuber tuberis n|kabartı
+tuberculum tuberculi n|küçük kabartı
+tuberositas tuberositatis f|pürtüklü kabartı
+trochanter trochanteris m|iri çıkıntı (uyluk)
+condylus condyli m|lokma (eklem çıkıntısı)
+epicondylus epicondyli m|lokma üstü çıkıntı
+crista cristae f|ibik, sırt
+linea lineae f|çizgi
+fossa fossae f|çukur
+fovea foveae f|küçük çukur
+foramen foraminis n|delik
+canalis canalis m|kanal
+meatus meatus m|geçit, kanal
+sulcus sulci m|oluk
+incisura incisurae f|çentik
+fissura fissurae f|yarık
+hiatus hiatus m|yarık, açıklık
+sinus sinus m|boşluk, sinüs
+cavitas cavitatis f|boşluk
+cavum cavi n|boşluk
+septum septi n|bölme
+paries parietis m|duvar
+membrana membranae f|zar
+tunica tunicae f|tabaka, gömlek
+fascia fasciae f|fasya (kas kılıfı)
+aponeurosis aponeurosis f|yassı kiriş
+tendo tendinis m|kiriş
+vagina vaginae f|kılıf; döl yolu
+bursa bursae f|kese
+capsula capsulae f|kapsül
+discus disci m|disk
+meniscus menisci m|menisküs
+cartilago cartilaginis f|kıkırdak
+sutura suturae f|dikiş
+symphysis symphysis f|bitişme eklemi
+cranium cranii n|kafatası
+calvaria calvariae f|kafatası kubbesi
+frons frontis f|alın
+occiput occipitis n|artkafa
+tempora temporum n|şakaklar
+nasus nasi m|burun
+naris naris f|burun deliği
+oculus oculi m|göz
+bulbus bulbi m|yuvar, soğan biçimli
+orbita orbitae f|göz çukuru
+palpebra palpebrae f|göz kapağı
+auris auris f|kulak
+auricula auriculae f|kulak kepçesi; kulakçık
+bucca buccae f|yanak
+labium labii n|dudak
+lingua linguae f|dil
+dens dentis m|diş
+gingiva gingivae f|diş eti
+palatum palati n|damak
+uvula uvulae f|küçük dil
+tonsilla tonsillae f|bademcik
+glandula glandulae f|bez
+mentum menti n|çene ucu
+mandibula mandibulae f|alt çene kemiği
+maxilla maxillae f|üst çene kemiği
+pharynx pharyngis m|yutak
+larynx laryngis m|gırtlak
+trachea tracheae f|soluk borusu
+bronchus bronchi m|bronş
+pulmo pulmonis m|akciğer
+pleura pleurae f|akciğer zarı
+diaphragma diaphragmatis n|diyafram
+thorax thoracis m|göğüs kafesi
+pectus pectoris n|göğüs
+mamma mammae f|meme
+papilla papillae f|meme ucu biçimli çıkıntı
+sternum sterni n|göğüs kemiği
+manubrium manubrii n|sap
+costa costae f|kaburga
+clavicula claviculae f|köprücük kemiği
+scapula scapulae f|kürek kemiği
+acromion acromii n|omuz çıkıntısı
+humerus humeri m|kol kemiği
+brachium brachii n|kol
+antebrachium antebrachii n|önkol
+cubitus cubiti m|dirsek
+radius radii m|döner kemik (önkol dış)
+ulna ulnae f|dirsek kemiği (önkol iç)
+olecranon olecrani n|dirsek çıkıntısı
+carpus carpi m|el bileği
+metacarpus metacarpi m|el tarağı
+manus manus f|el
+palma palmae f|avuç
+digitus digiti m|parmak
+pollex pollicis m|başparmak
+hallux hallucis m|ayak başparmağı
+index indicis m|işaret parmağı
+phalanx phalangis f|parmak kemiği
+unguis unguis m|tırnak
+axilla axillae f|koltuk altı
+dorsum dorsi n|sırt
+vertebra vertebrae f|omur
+columna columnae f|sütun
+atlas atlantis m|atlas (1. boyun omuru)
+axis axis m|eksen (2. boyun omuru)
+arcus arcus m|kemer, yay
+lamina laminae f|ince levha
+pediculus pediculi m|sapçık
+sacrum sacri n|sağrı kemiği
+coccyx coccygis m|kuyruk sokumu kemiği
+pelvis pelvis f|leğen
+coxa coxae f|kalça
+ilium ilii n|kalça kemiği (üst)
+ischium ischii n|oturga kemiği
+pubes pubis f|çatı, edep yeri
+acetabulum acetabuli n|kalça eklemi yuvası
+femur femoris n|uyluk kemiği
+genu genus n|diz
+patella patellae f|diz kapağı
+poples poplitis m|diz arkası
+crus cruris n|bacak (baldır)
+tibia tibiae f|kaval kemiği
+fibula fibulae f|iğne kemiği (baldır dış)
+malleolus malleoli m|ayak bileği çıkıntısı
+tarsus tarsi m|ayak bileği; göz kapağı kıkırdağı
+metatarsus metatarsi m|ayak tarağı
+pes pedis m|ayak
+planta plantae f|ayak tabanı
+calcaneus calcanei m|topuk kemiği
+talus tali m|aşık kemiği
+hamulus hamuli m|kancacık
+abdomen abdominis n|karın
+umbilicus umbilici m|göbek
+inguen inguinis n|kasık
+peritoneum peritonei n|karın zarı
+omentum omenti n|yağlı karın örtüsü
+mesenterium mesenterii n|bağırsak askısı
+oesophagus oesophagi m|yemek borusu
+ventriculus ventriculi m|karıncık; mide
+gaster gastris f|mide
+cardia cardiae f|mide girişi
+pylorus pylori m|mide çıkışı
+curvatura curvaturae f|eğrilik, kavis
+intestinum intestini n|bağırsak
+duodenum duodeni n|onikiparmak bağırsağı
+jejunum jejuni n|boş bağırsak
+ileum ilei n|kıvrım bağırsak
+caecum caeci n|kör bağırsak
+appendix appendicis f|ek, apandis
+colon coli n|kalın bağırsak
+rectum recti n|düz bağırsak
+anus ani m|makat
+hepar hepatis n|karaciğer
+jecur jecoris n|karaciğer
+vesica vesicae f|kese; mesane
+fel fellis n|safra
+ductus ductus m|kanal
+pancreas pancreatis n|pankreas
+splen splenis m|dalak
+lien lienis m|dalak
+lobus lobi m|lop
+lobulus lobuli m|lopçuk
+porta portae f|kapı
+hilum hili n|göbek (damar giriş yeri)
+ren renis m|böbrek
+cortex corticis m|kabuk
+medulla medullae f|öz, ilik
+ureter ureteris m|idrar borusu
+urethra urethrae f|dış idrar yolu
+prostata prostatae f|prostat
+testis testis m|erbezi
+epididymis epididymidis f|erbezi üstü
+scrotum scroti n|torba
+penis penis m|erkeklik organı
+ovarium ovarii n|yumurtalık
+tuba tubae f|boru
+uterus uteri m|rahim
+ostium ostii n|ağız, açıklık
+clitoris clitoridis f|klitoris
+vulva vulvae f|dış genital bölge
+cor cordis n|kalp
+atrium atrii n|kulakçık; ön boşluk
+valva valvae f|kapak
+valvula valvulae f|küçük kapak
+cuspis cuspidis f|kapakçık, sivri uç
+aorta aortae f|ana atardamar
+truncus trunci m|gövde, kök damar
+pericardium pericardii n|kalp dış zarı
+myocardium myocardii n|kalp kası
+endocardium endocardii n|kalp iç zarı
+vas vasis n|damar
+nodus nodi m|düğüm
+nodulus noduli m|düğümcük
+plexus plexus m|ağ, sinir/damar ağı
+ganglion ganglii n|sinir düğümü
+radix radicis f|kök
+fasciculus fasciculi m|demet
+funiculus funiculi m|kordon
+tractus tractus m|yol, demet
+nucleus nuclei m|çekirdek
+cerebrum cerebri n|beyin
+cerebellum cerebelli n|beyincik
+encephalon encephali n|beyin (tümü)
+pons pontis m|köprü
+bulla bullae f|kabarcık
+gyrus gyri m|beyin kıvrımı
+hemispherium hemispherii n|yarımküre
+thalamus thalami m|talamus
+hypothalamus hypothalami m|hipotalamus
+hypophysis hypophysis f|hipofiz
+chiasma chiasmatis n|çapraz
+meninx meningis f|beyin zarı
+mater matris f|ana (zar adlarında)
+cisterna cisternae f|sarnıç, geniş boşluk
+liquor liquoris m|sıvı
+retina retinae f|ağ tabaka
+cornea corneae f|saydam tabaka
+sclera sclerae f|göz akı
+iris iridis f|iris
+pupilla pupillae f|göz bebeği
+lens lentis f|mercek
+macula maculae f|leke
+cochlea cochleae f|salyangoz
+tympanum tympani n|kulak zarı; orta kulak
+malleus mallei m|çekiç kemiği
+incus incudis f|örs kemiği
+stapes stapedis m|üzengi kemiği
+cutis cutis f|deri
+epidermis epidermidis f|üst deri
+dermis dermis f|alt deri
+pilus pili m|kıl
+capillus capilli m|saç
+cilium cilii n|kirpik
+supercilium supercilii n|kaş
+regio regionis f|bölge
+trigonum trigoni n|üçgen
+flexura flexurae f|dönemeç
+isthmus isthmi m|dar geçit
+fibra fibrae f|lif
+arteriola arteriolae f|küçük atardamar
+venula venulae f|küçük toplardamar
+extremitas extremitatis f|uç
+membrum membri n|uzuv
+truncus trunci m|gövde
+stratum strati n|tabaka
+canaliculus canaliculi m|kanalcık
+flexor flexoris m|büken (kas)
+extensor extensoris m|geren, açan (kas)
+abductor abductoris m|uzaklaştıran (kas)
+adductor adductoris m|yaklaştıran (kas)
+levator levatoris m|kaldıran (kas)
+depressor depressoris m|aşağı çeken (kas)
+rotator rotatoris m|döndüren (kas)
+tensor tensoris m|geren (kas)
+supinator supinatoris m|dışa döndüren (kas)
+pronator pronatoris m|içe döndüren (kas)
+sphincter sphincteris m|büzücü (kas)
+constrictor constrictoris m|daraltan (kas)
+dilatator dilatatoris m|genişleten (kas)
+opponens opponentis m|karşılaştıran (kas)
+erector erectoris m|dikleştiren (kas)
+obturator obturatoris m|tıkayan
+masseter masseteris m|çiğneme kası
+buccinator buccinatoris m|yanak kası
+magnus magna magnum|büyük
+major major majus|daha büyük
+maximus maxima maximum|en büyük
+parvus parva parvum|küçük
+minor minor minus|daha küçük
+minimus minima minimum|en küçük
+medius media medium|orta
+longus longa longum|uzun
+longissimus longissima longissimum|en uzun
+brevis brevis breve|kısa
+latus lata latum|geniş
+latissimus latissima latissimum|en geniş
+gracilis gracilis gracile|ince
+rectus recta rectum|düz
+obliquus obliqua obliquum|eğik
+transversus transversa transversum|enine
+rotundus rotunda rotundum|yuvarlak
+ovalis ovalis ovale|oval
+teres teres teres|yuvarlak, silindirik
+quadratus quadrata quadratum|kare biçimli
+biceps biceps biceps|iki başlı
+triceps triceps triceps|üç başlı
+quadriceps quadriceps quadriceps|dört başlı
+deltoideus deltoidea deltoideum|üçgen (delta) biçimli
+trapezius trapezia trapezium|yamuk biçimli
+rhomboideus rhomboidea rhomboideum|baklava biçimli
+serratus serrata serratum|testere dişli
+piriformis piriformis piriforme|armut biçimli
+soleus solea soleum|dil balığı biçimli
+sartorius sartoria sartorium|terziye ait
+lumbricalis lumbricalis lumbricale|solucan biçimli
+anterior anterior anterius|ön
+posterior posterior posterius|arka
+superior superior superius|üst
+inferior inferior inferius|alt
+medialis medialis mediale|iç yan
+lateralis lateralis laterale|dış yan
+dexter dextra dextrum|sağ
+sinister sinistra sinistrum|sol
+internus interna internum|iç
+externus externa externum|dış
+superficialis superficialis superficiale|yüzeysel
+profundus profunda profundum|derin
+proximalis proximalis proximale|yakın
+distalis distalis distale|uzak
+cranialis cranialis craniale|kafaya yakın, kafaya ait
+caudalis caudalis caudale|kuyruğa yakın
+ventralis ventralis ventrale|karın tarafı
+dorsalis dorsalis dorsale|sırt tarafı
+medianus mediana medianum|orta çizgi
+sagittalis sagittalis sagittale|ok yönünde
+frontalis frontalis frontale|alın ile ilgili, ön
+coronalis coronalis coronale|taç ile ilgili
+horizontalis horizontalis horizontale|yatay
+verticalis verticalis verticale|dikey
+communis communis commune|ortak
+proprius propria proprium|öz, kendine ait
+accessorius accessoria accessorium|yardımcı, ek
+ascendens ascendens ascendens|çıkan
+descendens descendens descendens|inen
+recurrens recurrens recurrens|geri dönen
+perforans perforans perforans|delen
+primus prima primum|birinci
+secundus secunda secundum|ikinci
+tertius tertia tertium|üçüncü
+quartus quarta quartum|dördüncü
+quintus quinta quintum|beşinci
+albus alba album|beyaz
+griseus grisea griseum|gri
+niger nigra nigrum|siyah
+ruber rubra rubrum|kırmızı
+flavus flava flavum|sarı
+luteus lutea luteum|sarı
+durus dura durum|sert
+mollis mollis molle|yumuşak
+pius pia pium|ince, narin
+cavus cava cavum|içi boş
+verus vera verum|gerçek
+spurius spuria spurium|yalancı
+liber libera liberum|serbest
+fluctuans fluctuans fluctuans|yüzen, serbest
+crassus crassa crassum|kalın
+tenuis tenuis tenue|ince
+occipitalis occipitalis occipitale|artkafa ile ilgili
+parietalis parietalis parietale|duvar ile ilgili; yan kafa
+temporalis temporalis temporale|şakak ile ilgili
+nasalis nasalis nasale|burun ile ilgili
+lacrimalis lacrimalis lacrimale|gözyaşı ile ilgili
+zygomaticus zygomatica zygomaticum|elmacık ile ilgili
+sphenoidalis sphenoidalis sphenoidale|kama biçimli
+ethmoidalis ethmoidalis ethmoidale|kalbur biçimli
+palatinus palatina palatinum|damak ile ilgili
+maxillaris maxillaris maxillare|üst çene ile ilgili
+mandibularis mandibularis mandibulare|alt çene ile ilgili
+hyoideus hyoidea hyoideum|dil kemiği ile ilgili (U biçimli)
+mastoideus mastoidea mastoideum|meme biçimli
+styloideus styloidea styloideum|kalem biçimli
+pterygoideus pterygoidea pterygoideum|kanat biçimli
+coronoideus coronoidea coronoideum|karga gagası biçimli
+coracoideus coracoidea coracoideum|karga gagası biçimli (kürek)
+xiphoideus xiphoidea xiphoideum|kılıç biçimli
+opticus optica opticum|görme ile ilgili
+oculomotorius oculomotoria oculomotorium|gözü hareket ettiren
+olfactorius olfactoria olfactorium|koku ile ilgili
+trochlearis trochlearis trochleare|makara ile ilgili
+trigeminus trigemina trigeminum|üçüz
+abducens abducens abducens|uzaklaştıran
+facialis facialis faciale|yüz ile ilgili
+vestibulocochlearis vestibulocochlearis vestibulocochleare|denge-işitme ile ilgili
+glossopharyngeus glossopharyngea glossopharyngeum|dil-yutak ile ilgili
+vagus vaga vagum|gezgin
+hypoglossus hypoglossa hypoglossum|dil altı
+lingualis lingualis linguale|dil ile ilgili
+sublingualis sublingualis sublinguale|dil altı
+submandibularis submandibularis submandibulare|alt çene altı
+submentalis submentalis submentale|çene ucu altı
+parotideus parotidea parotideum|kulak önü
+parotis parotis parotis|kulak önü
+thyroideus thyroidea thyroideum|kalkan biçimli
+parathyroideus parathyroidea parathyroideum|kalkan yanı
+cricoideus cricoidea cricoideum|yüzük biçimli
+arytenoideus arytenoidea arytenoideum|ibrik biçimli
+cervicalis cervicalis cervicale|boyun ile ilgili
+thoracicus thoracica thoracicum|göğüs ile ilgili
+lumbalis lumbalis lumbale|bel ile ilgili
+lumborum lumborum lumborum|bellerin
+sacralis sacralis sacrale|sağrı ile ilgili
+coccygeus coccygea coccygeum|kuyruk sokumu ile ilgili
+spinalis spinalis spinale|omurga, omurilik ile ilgili
+spinosus spinosa spinosum|dikensi
+intervertebralis intervertebralis intervertebrale|omurlar arası
+vertebralis vertebralis vertebrale|omur ile ilgili
+intercostalis intercostalis intercostale|kaburgalar arası
+costalis costalis costale|kaburga ile ilgili
+pectoralis pectoralis pectorale|göğüs ile ilgili
+axillaris axillaris axillare|koltuk altı ile ilgili
+subclavius subclavia subclavium|köprücük altı
+suprascapularis suprascapularis suprascapulare|kürek üstü
+subscapularis subscapularis subscapulare|kürek altı
+supraspinatus supraspinata supraspinatum|diken üstü
+infraspinatus infraspinata infraspinatum|diken altı
+brachialis brachialis brachiale|kol ile ilgili
+brachiocephalicus brachiocephalica brachiocephalicum|kol-baş ile ilgili
+brachioradialis brachioradialis brachioradiale|kol-döner kemik ile ilgili
+cephalicus cephalica cephalicum|baş ile ilgili
+basilicus basilica basilicum|(kolun iç yüzeysel toplardamarı)
+radialis radialis radiale|döner kemik ile ilgili
+ulnaris ulnaris ulnare|dirsek kemiği ile ilgili
+cubitalis cubitalis cubitale|dirsek ile ilgili
+carpalis carpalis carpale|el bileği ile ilgili
+metacarpalis metacarpalis metacarpale|el tarağı ile ilgili
+palmaris palmaris palmare|avuç ile ilgili
+digitalis digitalis digitale|parmak ile ilgili
+scaphoideus scaphoidea scaphoideum|kayık biçimli
+lunatus lunata lunatum|ay biçimli
+triquetrus triquetra triquetrum|üç köşeli
+pisiformis pisiformis pisiforme|bezelye biçimli
+trapezoideus trapezoidea trapezoideum|yamuğa benzer
+capitatus capitata capitatum|başlı
+hamatus hamata hamatum|kancalı
+gluteus glutea gluteum|kaba et ile ilgili
+iliacus iliaca iliacum|kalça kemiği ile ilgili
+ischiadicus ischiadica ischiadicum|oturga ile ilgili (siyatik)
+pubicus pubica pubicum|çatı ile ilgili
+obturatorius obturatoria obturatorium|tıkayan delik ile ilgili
+femoralis femoralis femorale|uyluk ile ilgili
+popliteus poplitea popliteum|diz arkası ile ilgili
+cruciatus cruciata cruciatum|çapraz
+collateralis collateralis collaterale|yan, eşlik eden
+tibialis tibialis tibiale|kaval kemiği ile ilgili
+fibularis fibularis fibulare|iğne kemiği ile ilgili
+peroneus peronea peroneum|iğne kemiği ile ilgili
+suralis suralis surale|baldır ile ilgili
+saphenus saphena saphenum|görünen (yüzeysel bacak damarı)
+gastrocnemius gastrocnemia gastrocnemium|baldır karnı
+plantaris plantaris plantare|ayak tabanı ile ilgili
+tarsalis tarsalis tarsale|ayak bileği ile ilgili
+metatarsalis metatarsalis metatarsale|ayak tarağı ile ilgili
+navicularis navicularis naviculare|kayık biçimli
+cuboideus cuboidea cuboideum|küp biçimli
+cuneiformis cuneiformis cuneiforme|kama biçimli
+calcaneus(sıfat) calcanea calcaneum|topuk ile ilgili
+sesamoideus sesamoidea sesamoideum|susam biçimli
+carotis carotis carotis|şah (damarı)
+jugularis jugularis jugulare|boyun ile ilgili (şah toplardamarı)
+coronarius coronaria coronarium|taç biçimli
+pulmonalis pulmonalis pulmonale|akciğer ile ilgili
+bronchialis bronchialis bronchiale|bronş ile ilgili
+phrenicus phrenica phrenicum|diyafram ile ilgili
+mitralis mitralis mitrale|piskopos başlığı biçimli (iki kapakçıklı)
+bicuspidalis bicuspidalis bicuspidale|iki kapakçıklı
+tricuspidalis tricuspidalis tricuspidale|üç kapakçıklı
+semilunaris semilunaris semilunare|yarımay biçimli
+sinuatrialis sinuatrialis sinuatriale|sinüs-kulakçık
+atrioventricularis atrioventricularis atrioventriculare|kulakçık-karıncık
+interventricularis interventricularis interventriculare|karıncıklar arası
+interatrialis interatrialis interatriale|kulakçıklar arası
+circumflexus circumflexa circumflexum|dolanan
+arteriosus arteriosa arteriosum|atardamar ile ilgili
+venosus venosa venosum|toplardamar ile ilgili
+lymphaticus lymphatica lymphaticum|lenf ile ilgili
+coeliacus coeliaca coeliacum|karın boşluğu ile ilgili
+gastricus gastrica gastricum|mide ile ilgili
+gastroomentalis gastroomentalis gastroomentale|mide-karın örtüsü ile ilgili
+hepaticus hepatica hepaticum|karaciğer ile ilgili
+splenicus splenica splenicum|dalak ile ilgili
+lienalis lienalis lienale|dalak ile ilgili
+pancreaticus pancreatica pancreaticum|pankreas ile ilgili
+mesentericus mesenterica mesentericum|bağırsak askısı ile ilgili
+ileocaecalis ileocaecalis ileocaecale|kıvrım-kör bağırsak
+sigmoideus sigmoidea sigmoideum|S biçimli
+vermiformis vermiformis vermiforme|solucan biçimli
+choledochus choledocha choledochum|safra taşıyan
+cysticus cystica cysticum|safra kesesi ile ilgili
+biliaris biliaris biliare|safra ile ilgili
+felleus fellea felleum|safra ile ilgili
+biliferus bilifera biliferum|safra taşıyan
+duodenalis duodenalis duodenale|onikiparmak ile ilgili
+colicus colica colicum|kalın bağırsak ile ilgili
+rectalis rectalis rectale|düz bağırsak ile ilgili
+analis analis anale|makat ile ilgili
+renalis renalis renale|böbrek ile ilgili
+suprarenalis suprarenalis suprarenale|böbrek üstü
+urinarius urinaria urinarium|idrar ile ilgili
+vesicalis vesicalis vesicale|mesane ile ilgili
+testicularis testicularis testiculare|erbezi ile ilgili
+ovaricus ovarica ovaricum|yumurtalık ile ilgili
+uterinus uterina uterinum|rahim ile ilgili
+seminalis seminalis seminale|meni ile ilgili
+deferens deferens deferens|dışarı taşıyan
+spermaticus spermatica spermaticum|tohum ile ilgili
+pudendus pudenda pudendum|edep yeri ile ilgili
+mammarius mammaria mammarium|meme ile ilgili
+abdominalis abdominalis abdominale|karın ile ilgili
+umbilicalis umbilicalis umbilicale|göbek ile ilgili
+inguinalis inguinalis inguinale|kasık ile ilgili
+epigastricus epigastrica epigastricum|mide üstü ile ilgili
+cerebralis cerebralis cerebrale|beyin ile ilgili
+cerebellaris cerebellaris cerebellare|beyincik ile ilgili
+basilaris basilaris basilare|taban ile ilgili
+meningeus meningea meningeum|beyin zarı ile ilgili
+oblongatus oblongata oblongatum|uzamış
+callosus callosa callosum|nasırsı, sert
+centralis centralis centrale|merkez ile ilgili
+corticalis corticalis corticale|kabuk ile ilgili
+sympathicus sympathica sympathicum|sempatik
+ophthalmicus ophthalmica ophthalmicum|göz ile ilgili
+retinalis retinalis retinale|ağ tabaka ile ilgili
+vitreus vitrea vitreum|camsı
+ciliaris ciliaris ciliare|kirpiksi
+orbicularis orbicularis orbiculare|çember biçimli
+auditivus auditiva auditivum|işitme ile ilgili
+acusticus acustica acusticum|işitme ile ilgili
+tympanicus tympanica tympanicum|kulak zarı ile ilgili
+petrosus petrosa petrosum|taş gibi
+sternocleidomastoideus sternocleidomastoidea sternocleidomastoideum|göğüs-köprücük-meme çıkıntısı
+scalenus scalena scalenum|eşit olmayan kenarlı
+omohyoideus omohyoidea omohyoideum|omuz-dil kemiği
+sternohyoideus sternohyoidea sternohyoideum|göğüs-dil kemiği
+mylohyoideus mylohyoidea mylohyoideum|alt çene-dil kemiği
+digastricus digastrica digastricum|iki karınlı
+semitendinosus semitendinosa semitendinosum|yarı kirişli
+semimembranosus semimembranosa semimembranosum|yarı zarsı
+coracobrachialis coracobrachialis coracobrachiale|karga gagası-kol
+iliocostalis iliocostalis iliocostale|kalça-kaburga
+iliopsoas iliopsoas iliopsoas|kalça-bel
+psoas psoas psoas|bel kası
+vastus vasta vastum|çok büyük
+pectineus pectinea pectineum|tarak ile ilgili
+acromioclavicularis acromioclavicularis acromioclaviculare|omuz çıkıntısı-köprücük
+sternoclavicularis sternoclavicularis sternoclaviculare|göğüs-köprücük
+temporomandibularis temporomandibularis temporomandibulare|şakak-alt çene
+sacroiliacus sacroiliaca sacroiliacum|sağrı-kalça
+radiocarpalis radiocarpalis radiocarpale|döner kemik-bilek
+talocruralis talocruralis talocrurale|aşık-baldır
+glenoidalis glenoidalis glenoidale|sığ yuva biçimli
+nutriens nutriens nutriens|besleyen
+subcutaneus subcutanea subcutaneum|deri altı
+cutaneus cutanea cutaneum|deri ile ilgili
+mucosus mucosa mucosum|sümüksü
+serosus serosa serosum|serumsu
+muscularis muscularis musculare|kas ile ilgili
+fibrosus fibrosa fibrosum|lifli
+synovialis synovialis synoviale|eklem sıvısı ile ilgili
+articularis articularis articulare|eklem ile ilgili
+epiploicus epiploica epiploicum|karın örtüsü ile ilgili
+perinealis perinealis perineale|apış arası ile ilgili
+nuchae nuchae nuchae|ensenin
+planum plani n|düzlem
+flexio flexionis f|bükme
+extensio extensionis f|açma
+abductio abductionis f|uzaklaştırma
+adductio adductionis f|yaklaştırma
+rotatio rotationis f|döndürme
+circumductio circumductionis f|çember çizdirme
+pronatio pronationis f|içe döndürme
+supinatio supinationis f|dışa döndürme
+elevatio elevationis f|kaldırma
+depressio depressionis f|indirme
+inversio inversionis f|içe çevirme
+eversio eversionis f|dışa çevirme
+oppositio oppositionis f|karşılaştırma
+vomer vomeris m|sapan kemiği
+concha conchae f|kabuk biçimli yapı, boynuzcuk
+sella sellae f|eyer, oturak
+fonticulus fonticuli m|bıngıldak
+anulus anuli m|halka
+promontorium promontorii n|burun, çıkıntı
+spatium spatii n|aralık
+trochlea trochleae f|makara
+capitulum capituli n|başçık
+eminentia eminentiae f|yükselti
+sustentaculum sustentaculi n|dayanak
+labrum labri n|dudak biçimli kenar
+retinaculum retinaculi n|tutan bant
+platysma platysmatis n|boyun deri kası
+flexorum flexorum m|bükücüler
+sura surae f|baldır
+chorda chordae f|ip, tel
+epicardium epicardii n|kalp üst zarı
+circulus circuli m|halka
+chylus chyli m|lenf sıvısı (kilüs)
+thymus thymi m|timus
+vestibulum vestibuli n|giriş, ön oda
+choana choanae f|arka burun deliği
+pars partis f|bölüm
+prominentia prominentiae f|çıkıntı
+epiglottis epiglottidis f|gırtlak kapağı
+plica plicae f|kıvrım
+rima rimae f|aralık
+glottis glottidis f|ses aygıtı
+bifurcatio bifurcationis f|çatal
+carina carinae f|mahmuz, omurga
+bronchiolus bronchioli m|bronşçuk
+alveolus alveoli m|kesecik
+lingula lingulae f|dilcik
+recessus recessus m|girinti
+mediastinum mediastini n|göğüs orta bölmesi
+frenulum frenuli n|küçük bağ
+corona coronae f|taç
+pulpa pulpae f|öz, yumuşak doku
+antrum antri n|mağara, boşluk
+villus villi m|tüycük
+taenia taeniae f|şerit
+excavatio excavationis f|çukur
+pyramis pyramidis f|piramit
+calyx calycis m|çanak
+glomerulus glomeruli m|yumakçık
+glans glandis f|palamut, uç
+preputium preputii n|sünnet derisi
+folliculus folliculi m|kesecik
+ampulla ampullae f|genişlemiş bölüm
+fimbria fimbriae f|saçak
+endometrium endometrii n|rahim iç zarı
+myometrium myometrii n|rahim kası
+perimetrium perimetrii n|rahim dış zarı
+fornix fornicis m|kubbe, kemer
+perineum perinei n|apış arası
+areola areolae f|halka alan
+placenta placentae f|plasenta
+systema systematis n|sistem
+insula insulae f|ada
+cingulum cinguli n|kuşak
+hippocampus hippocampi m|denizatı
+putamen putaminis n|kabuk
+globus globi m|küre
+substantia substantiae f|madde
+mesencephalon mesencephali n|orta beyin
+formatio formationis f|oluşum
+vermis vermis m|solucan
+aqueductus aqueductus m|su yolu
+falx falcis f|orak
+tentorium tentorii n|çadır
+confluens confluentis m|birleşme yeri
+conus coni m|koni
+cornu cornus n|boynuz
+humor humoris m|sıvı
+camera camerae f|oda
+labyrinthus labyrinthi m|labirent
+fenestra fenestrae f|pencere
+tela telae f|doku
+infundibulum infundibuli n|huni
+arachnoidea arachnoideae f|örümceksi zar
+choroidea choroideae f|damar tabaka
+conjunctiva conjunctivae f|göz birleştirici zarı
+mentalis mentalis mentale|çene ucu ile ilgili
+caroticus carotica caroticum|şahdamarı ile ilgili
+orbitalis orbitalis orbitale|göz çukuru ile ilgili
+turcicus turcica turcicum|Türk
+lambdoideus lambdoidea lambdoideum|lambda (Λ) biçimli
+prominens prominens prominens|çıkıntılı
+pulposus pulposa pulposum|yumuşak, etli
+anatomicus anatomica anatomicum|anatomik
+chirurgicus chirurgica chirurgicum|cerrahi
+intertubercularis intertubercularis intertuberculare|kabartılar arası
+interosseus interossea interosseum|kemikler arası
+obturatus obturata obturatum|tıkalı
+asper aspera asperum|pürtüklü
+intercondylaris intercondylaris intercondylare|lokmalar arası
+intermedius intermedia intermedium|ara, orta
+longitudinalis longitudinalis longitudinale|uzunlamasına
+atlantooccipitalis atlantooccipitalis atlantooccipitale|atlas-artkafa
+radioulnaris radioulnaris radioulnare|döner kemik-dirsek kemiği
+subtalaris subtalaris subtalare|aşık kemiği altı
+iliofemoralis iliofemoralis iliofemorale|kalça-uyluk
+anularis anularis anulare|halka biçimli
+talofibularis talofibularis talofibulare|aşık-iğne kemiği
+calcaneofibularis calcaneofibularis calcaneofibulare|topuk-iğne kemiği
+coracoacromialis coracoacromialis coracoacromiale|karga gagası-omuz çıkıntısı
+sacrotuberalis sacrotuberalis sacrotuberale|sağrı-oturga kabartısı
+sacrospinalis sacrospinalis sacrospinale|sağrı-oturga dikeni
+multifidus multifida multifidum|çok parçalı
+splenius splenia splenium|sargı biçimli
+oesophageus oesophagea oesophageum|yemek borusu ile ilgili
+aorticus aortica aorticum|aort ile ilgili
+anconeus anconea anconeum|dirsek ile ilgili
+gemellus gemella gemellum|ikiz
+adductorius adductoria adductorium|yaklaştıran kaslarla ilgili
+iliotibialis iliotibialis iliotibiale|kalça-kaval kemiği
+papillaris papillaris papillare|papilla biçimli
+tendineus tendinea tendineum|kirişsi
+azygos azygos azygos|tek, eşsiz
+ileocolicus ileocolica ileocolicum|kıvrım-kalın bağırsak
+gastroduodenalis gastroduodenalis gastroduodenale|mide-onikiparmak
+pharyngeus pharyngea pharyngeum|yutak ile ilgili
+paranasalis paranasalis paranasale|burun çevresi
+oralis oralis orale|ağız ile ilgili
+laryngeus laryngea laryngeum|gırtlak ile ilgili
+vocalis vocalis vocale|ses ile ilgili
+vestibularis vestibularis vestibulare|giriş ile ilgili
+cricothyroideus cricothyroidea cricothyroideum|yüzük-kalkan
+principalis principalis principale|ana
+lobaris lobaris lobare|lop ile ilgili
+terminalis terminalis terminale|uç
+visceralis visceralis viscerale|iç organ ile ilgili
+pleuralis pleuralis pleurale|akciğer zarı ile ilgili
+costodiaphragmaticus costodiaphragmatica costodiaphragmaticum|kaburga-diyafram
+incisivus incisiva incisivum|kesici
+caninus canina caninum|köpek
+premolaris premolaris premolare|küçük azı
+molaris molaris molare|azı, öğüten
+serotinus serotina serotinum|geç çıkan
+pyloricus pylorica pyloricum|mide çıkışı ile ilgili
+duodenojejunalis duodenojejunalis duodenojejunale|onikiparmak-boş bağırsak
+intestinalis intestinalis intestinale|bağırsak ile ilgili
+ilealis ilealis ileale|kıvrım bağırsak ile ilgili
+caudatus caudata caudatum|kuyruklu
+falciformis falciformis falciforme|orak biçimli
+omentalis omentalis omentale|karın örtüsü ile ilgili
+rectouterinus rectouterina rectouterinum|düz bağırsak-rahim
+masculinus masculina masculinum|erkeğe ait
+femininus feminina femininum|kadına ait
+ejaculatorius ejaculatoria ejaculatorium|boşaltan
+cavernosus cavernosa cavernosum|mağaramsı
+spongiosus spongiosa spongiosum|süngersi
+nervosus nervosa nervosum|sinir ile ilgili
+periphericus peripherica periphericum|çevresel
+precentralis precentralis precentrale|merkez önü
+postcentralis postcentralis postcentrale|merkez arkası
+amygdaloideus amygdaloidea amygdaloideum|badem biçimli
+basalis basalis basale|taban ile ilgili
+pallidus pallida pallidum|soluk
+pinealis pinealis pineale|kozalak biçimli
+reticularis reticularis reticulare|ağsı
+cerebrospinalis cerebrospinalis cerebrospinale|beyin-omurilik
+choroideus choroidea choroideum|damar tabaka ile ilgili
+arachnoideus arachnoidea arachnoideum|örümcek ağı biçimli
+subarachnoideus subarachnoidea subarachnoideum|örümceksi zar altı
+medullaris medullaris medullare|öz, omurilik ile ilgili
+equinus equina equinum|at ile ilgili
+corticospinalis corticospinalis corticospinale|kabuk-omurilik
+musculocutaneus musculocutanea musculocutaneum|kas-deri
+thoracodorsalis thoracodorsalis thoracodorsale|göğüs-sırt
+ilioinguinalis ilioinguinalis ilioinguinale|kalça-kasık
+alveolaris alveolaris alveolare|diş yuvası ile ilgili
+aquosus aquosa aquosum|sulu
+nasolacrimalis nasolacrimalis nasolacrimale|burun-gözyaşı
+semicircularis semicircularis semicirculare|yarım daire biçimli
+osseus ossea osseum|kemiksi
+membranaceus membranacea membranaceum|zarsı
+corneus cornea corneum|boynuzsu
+sebaceus sebacea sebaceum|yağ ile ilgili
+sudorifer sudorifera sudoriferum|ter taşıyan
+pyramidalis pyramidalis pyramidale|piramit biçimli
+buccalis buccalis buccale|yanak ile ilgili
+hypochondriacus hypochondriaca hypochondriacum|kaburga altı ile ilgili
+glutealis glutealis gluteale|kaba et ile ilgili

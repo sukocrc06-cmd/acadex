@@ -1,0 +1,154 @@
+# kısaltma|açılım|Türkçe|küme|uyarı (karıştırılması tehlikeliyse)
+Rp.|recipe|al (eczacıya: şu ilaçları al)|yapı
+D.|da / detur|ver, verilsin|yapı
+S.|signa / signetur|yaz, etiketle: kullanım tarifi|yapı
+Sig.|signa|kullanım tarifini yaz|yapı
+D.S.|da, signa|ver ve üzerine yaz|yapı
+M.|misce|karıştır|yapı
+M.f.|misce, fiat|karıştır, … yapılsın|yapı
+M.D.S.|misce, da, signa|karıştır, ver, tarifini yaz|yapı
+f.|fiat / fiant|yapılsın|yapı
+d.t.d.|da tales doses|bu dozlardan ver|yapı
+div. in p. aeq.|divide in partes aequales|eşit parçalara böl|yapı
+No.|numero|sayı, adet|yapı
+aa|ana partes aequales|her birinden eşit miktarda|miktar
+q.s.|quantum satis|yeterli miktar|miktar
+q.s. ad|quantum satis ad|… tamamlanıncaya dek yeterli miktar|miktar
+ad|ad|-e kadar, tamamla|miktar
+ad lib.|ad libitum|istendiği kadar|miktar
+gtt.|guttae|damla (çoğul)|miktar
+gt.|gutta|damla (tekil)|miktar
+ss|semis|yarım|miktar|"55" ya da "sliding scale" ile karışır; "yarım" yazılması önerilir
+c̄|cum|ile|miktar
+s̄|sine|-sız|miktar
+comp.|compositus|bileşik|miktar
+conc.|concentratus|derişik|miktar
+dil.|dilutus|seyreltik|miktar
+part. aeq.|partes aequales|eşit parçalar|miktar
+a.c.|ante cibum|yemekten önce|zaman
+p.c.|post cibum|yemekten sonra|zaman
+i.c.|inter cibos|yemek aralarında|zaman
+c.c.|cum cibo|yemekle birlikte|zaman|"cc" (santimetreküp) ile karışır
+a.m.|ante meridiem|öğleden önce|zaman
+p.m.|post meridiem|öğleden sonra|zaman
+h.s.|hora somni|yatarken|zaman|"half strength" (yarım güç) ile karışır; açık yazılması önerilir
+n.|nocte|gece|zaman
+mane|mane|sabah|zaman
+noct.|nocte|gece|zaman
+vesp.|vespere|akşam|zaman
+m. et n.|mane et nocte|sabah ve gece|zaman
+q.d.|quaque die|günde bir kez|sıklık|"q.i.d." ile karışır; Joint Commission "kullanma" listesinde, "günde bir" yazılır
+o.d.|omni die|her gün|sıklık|"oculus dexter" (sağ göz) ile karışır
+b.i.d.|bis in die|günde iki kez|sıklık
+t.i.d.|ter in die|günde üç kez|sıklık
+q.i.d.|quater in die|günde dört kez|sıklık
+b.d.|bis die|günde iki kez|sıklık
+t.d.s.|ter die sumendum|günde üç kez alınacak|sıklık
+q.h.|quaque hora|saatte bir|sıklık
+q.4h.|quaque quarta hora|dört saatte bir|sıklık
+q.6h.|quaque sexta hora|altı saatte bir|sıklık
+q.8h.|quaque octava hora|sekiz saatte bir|sıklık
+q.12h.|quaque duodecima hora|on iki saatte bir|sıklık
+q.o.d.|quaque altera die|gün aşırı|sıklık|"q.d." ve "q.i.d." ile karışır; Joint Commission "kullanma" listesinde, "gün aşırı" yazılır
+a.d.|alternis diebus|gün aşırı|sıklık|"auris dextra" (sağ kulak) ile karışır
+alt. d.|alternis diebus|gün aşırı|sıklık
+alt. h.|alternis horis|saat aşırı|sıklık
+p.r.n.|pro re nata|gerektiğinde|sıklık
+s.o.s.|si opus sit|gerekirse|sıklık
+stat.|statim|hemen|sıklık
+semel|semel|bir kez|sıklık
+rep.|repetatur|yinelensin|sıklık
+non rep.|non repetatur|yinelenmesin|sıklık
+ne rep.|ne repetatur|yinelenmesin|sıklık
+p.o.|per os|ağızdan|yol
+p.r.|per rectum|makattan|yol
+p.v.|per vaginam|vajinadan|yol
+i.v.|intra venam|damar içine|yol
+i.m.|intra musculum|kas içine|yol
+s.c.|sub cutem|deri altına|yol|"s.l." (dil altı) ile karışır; "deri altı" yazılması önerilir
+i.d.|intra dermam|deri içine|yol
+s.l.|sub lingua|dil altına|yol|"s.c." ile karışır
+i.th.|intra thecam|omurilik zarı içine|yol|başka yolla verilmesi ölümcül olabilir; açık yazılır
+i.a.|intra arteriam|atardamar içine|yol
+i.art.|intra articulationem|eklem içine|yol
+i.n.|intra nasum|burun içine|yol|"i.v." ve "i.m." ile karışır
+i.p.|intra peritoneum|karın zarı içine|yol
+top.|topice|yerel, üzerine|yol
+inh.|inhalatio|soluyarak|yol
+ext.|ad usum externum|dıştan kullanım|yol
+ad us. ext.|ad usum externum|dıştan kullanım içindir|yol
+ad us. int.|ad usum internum|içten kullanım içindir|yol
+ad us. vet.|ad usum veterinarium|hayvanlarda kullanım içindir|yol
+o.s.|oculus sinister|sol göz|yer|"per os" (ağızdan) ile karışır; "sol göz" yazılması önerilir
+o.d. (göz)|oculus dexter|sağ göz|yer|"omni die" (her gün) ile karışır; "sağ göz" yazılması önerilir
+o.u.|oculus uterque|her iki göz|yer|"sağ göz" kısaltmasıyla karışır; açık yazılması önerilir
+a.d. (kulak)|auris dextra|sağ kulak|yer|"o.d." ile karışır
+a.s.|auris sinistra|sol kulak|yer|"o.s." ile karışır
+a.u.|auris utraque|her iki kulak|yer|"o.u." ile karışır
+l.a.|lege artis|sanat kurallarına göre|yer
+l.dol.|loco dolenti|ağrıyan yere|yer
+tab.|tabuletta|tablet|biçim
+caps.|capsula|kapsül|biçim
+cp.|compressi|tablet (komprime)|biçim
+amp.|ampulla|ampul|biçim
+supp.|suppositorium|fitil|biçim
+ung.|unguentum|merhem|biçim
+crem.|cremor|krem|biçim
+past.|pasta|pat|biçim
+gel.|gelatum|jel|biçim
+sol.|solutio|çözelti|biçim
+susp.|suspensio|süspansiyon|biçim
+syr.|sirupus|şurup|biçim
+tinct.|tinctura|tentür|biçim
+tct.|tinctura|tentür|biçim
+pulv.|pulvis|toz|biçim
+pil.|pilula|hap|biçim
+emuls.|emulsio|emülsiyon|biçim
+lot.|lotio|losyon|biçim
+collyr.|collyrium|göz damlası|biçim
+collut.|collutorium|gargara, ağız suyu|biçim
+garg.|gargarisma|gargara|biçim
+infus.|infusum|demleme|biçim
+decoct.|decoctum|kaynatma|biçim
+extr.|extractum|özüt|biçim
+gran.|granulum|granül|biçim
+inj.|injectio|enjeksiyon|biçim
+clysm.|clysma|lavman|biçim
+linim.|linimentum|liniment|biçim
+spir.|spiritus|ispirto|biçim
+aq.|aqua|su|madde
+aq. dest.|aqua destillata|damıtılmış su|madde
+aq. bidest.|aqua bidestillata|iki kez damıtılmış su|madde
+aq. pro inj.|aqua pro injectione|enjeksiyonluk su|madde
+ol.|oleum|yağ|madde
+acid.|acidum|asit|madde
+alc.|alcohol|alkol|madde
+vasel.|vaselinum|vazelin|madde
+sacch.|saccharum|şeker|madde
+rad.|radix|kök|madde
+fol.|folium|yaprak|madde
+flor.|flores|çiçekler|madde
+sem.|semen|tohum|madde
+cort.|cortex|kabuk|madde
+herb.|herba|ot|madde
+fruct.|fructus|meyve|madde
+cito!|cito|çabuk|not
+citissime!|citissime|çok ivedi|not
+p.a.|pro analysi|analiz saflığında|not
+p.i.|pro infantibus|çocuklar için|not
+p. adult.|pro adultis|yetişkinler için|not
+pro auct.|pro auctore|hekimin kendi kullanımı için|not
+c.f.|cum formula|formülüyle birlikte|not
+u.|unitas|ünite|miktar|"0", "4" ya da "cc" okunabilir; Joint Commission "kullanma" listesinde, "ünite" yazılır
+I.U.|unitas internationalis|uluslararası ünite|miktar|"i.v." ya da "10" okunabilir; "uluslararası ünite" yazılır
+µg|microgramma|mikrogram|miktar|"mg" okunabilir (bin kat fark); "mikrogram" yazılır
+dos.|dosis|doz|miktar
+max.|maximum|en çok|miktar
+min.|minimum|en az|miktar
+aequ.|aequalis|eşit|miktar
+in vitr.|in vitro|cam (şişe) içinde|not
+in vit. fusc.|in vitro fusco|koyu renkli şişede|not
+agit.|agita|çalkala|not
+a.u.a.|agita ante usum|kullanmadan önce çalkala|not
+serv.|serva / servetur|sakla|not
+loc. frig.|loco frigido|serin yerde|not

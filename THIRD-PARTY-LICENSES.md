@@ -146,6 +146,12 @@ ağaç modelleri Acadex'in kendi çizimidir, dışarıdan model ya da fotoğraf 
   Kaynak: https://github.com/mozilla/translations · Metin: `ceviri/model/LICENSE-MPL-2.0.txt`
 - Whitaker's WORDS sözlük ve ek verisi (`ceviri/latince/veri.js`): © William A. Whitaker; her amaçla serbest kullanım izni.
   Kaynak: https://github.com/mk270/whitakers-words
+- Osmanlıca sözlük verisi (`ceviri/tarih/sozluk.js`) bir bütün olarak **CC BY-SA 4.0** ile dağıtılır; ayrı dosyadır, uygulama koduna karışmaz. Kaynakları:
+  joom/dilacar `ottoDict.csv` (MIT, © 2019 Joomy Korkut, https://github.com/joom/dilacar) · İngilizce Vikisözlük katkıcıları ve Türkçe karşılıklar için Bengü katkıcıları (CC BY-SA 4.0, https://github.com/MiracLight/bengu-sozluk) · Zemberek sözlüğü (Apache-2.0, https://github.com/ahmetaa/zemberek-nlp) · FrequencyWords tr (CC BY-SA 4.0, https://github.com/hermitdave/FrequencyWords) · UD Ottoman Turkish-BOUN (CC BY-SA 4.0, https://github.com/UniversalDependencies/UD_Ottoman_Turkish-BOUN).
+  Değişiklik: yazım birleştirildi, seçildi, Acadex karşılıkları eklendi. Aynı depodaki Kanar ve Devellioğlu verisi telifli olduğundan ALINMADI.
+- `tests/veri/osmanlica-ud.json`: UD Ottoman Turkish-BOUN, CC BY-SA 4.0; yayınlanmaz.
+- Kanun-ı Esasi maddelerinin dizgisi tillgrallert/kanun-i-esasi (CC BY-SA 4.0) ile, Farsça beyitler ganjoor/ganjoor-data ile karşılaştırıldı; metinler kamu malıdır.
+- Yazı tipleri Amiri ve Noto Serif Ottoman Siyaq: SIL OFL 1.1 (Google Fonts'tan yüklenir).
 
 ## Alınmayanlar
 

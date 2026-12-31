@@ -133,6 +133,10 @@ html.ax-dark #home-view .ax-pg-i svg{filter:invert(1) hue-rotate(180deg)}
 .ax-pg-t:hover .ic-akis .ks.s2,.ax-pg-t:focus-visible .ic-akis .ks.s2{animation-delay:.12s}
 .ax-pg-t:hover .ic-akis .ks.s3,.ax-pg-t:focus-visible .ic-akis .ks.s3{animation-delay:.24s}
 /* sunum: perdedeki sütunlar değişir */
+/* Acadex Çeviri (30.12.2026): iki sayfa birbirinden ayrılır */
+.ic-ceviri .p{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ax-pg-t:hover .ic-ceviri .sf1,.ax-pg-t:focus-visible .ic-ceviri .sf1{transform:translate(-2px,-2px)}
+.ax-pg-t:hover .ic-ceviri .sf2,.ax-pg-t:focus-visible .ic-ceviri .sf2{transform:translate(2px,2px)}
 .ic-sunum .sb{transform-origin:50% 100%}
 .ax-pg-t:hover .ic-sunum .sb,.ax-pg-t:focus-visible .ic-sunum .sb{animation:pgSlayt .9s ease-in-out}
 .ax-pg-t:hover .ic-sunum .sb.s2,.ax-pg-t:focus-visible .ic-sunum .sb.s2{animation-direction:reverse}

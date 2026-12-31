@@ -1,0 +1,510 @@
+# @kimlik|bölüm|başlık|yazar|dönem|tür|tanıtım
+# her birim üç satır: Arap harfli / okunuş / günümüz Türkçesi. Günümüz Türkçeleri Acadex çevirisidir (taslak, hoca onayı bekliyor).
+# Farsça metinler ganjoor/ganjoor-data ile karşılaştırıldı. Osmanlıca metinlerin Arap harfli dizgisi Acadex'indir; yazma ya da ilk baskıyla karşılaştırılmadı.
+@kanun-8|tarih|Kanun-ı Esasi, 8. madde|Resmî metin|1876|Yasa|İlk Osmanlı anayasasının Osmanlılığı tanımlayan maddesi. Tanzimat ve Meşrutiyet derslerinde en çok okunan maddelerden.
+دولت عثمانیه تابعیتنده بولنان افرادك جمله‌سنه هر قنغی دین و مذهبدن اولور ایسه اولسون بلا استثنا عثمانلی تعبیر اولنور
+Devlet-i Osmaniye tâbiiyetinde bulunan efrâdın cümlesine her hangi din ve mezhepten olur ise olsun bilâ-istisnâ Osmanlı tabir olunur
+Osmanlı Devleti uyruğundaki bireylerin tümüne, hangi din ve mezhepten olursa olsun, ayrım gözetilmeden Osmanlı denir
+
+و عثمانلی صفتی قانونا معین اولان احواله كوره استحصال و اضاعه ایدیلور
+ve Osmanlı sıfatı kanunen muayyen olan ahvâle göre istihsâl ve izâa edilir
+ve Osmanlı niteliği yasada belirlenmiş durumlara göre kazanılır ve yitirilir
+
+@kanun-9|tarih|Kanun-ı Esasi, 9 ve 10. maddeler|Resmî metin|1876|Yasa|Kişi özgürlüğünü güvenceye alan iki madde.
+عثمانلیلرك كافه‌سی حریت شخصیه‌لرینه مالك و آخرك حقوق حریتنه تجاوز ایتمامكله مكلفدر
+Osmanlıların kâffesi hürriyet-i şahsiyelerine mâlik ve âharın hukuk-ı hürriyetine tecavüz etmemekle mükelleftir
+Osmanlıların hepsi kişisel özgürlüğüne sahiptir ve başkasının özgürlük haklarına saldırmamakla yükümlüdür
+
+حریت شخصیه هر درلو تعرضدن مصوندر
+Hürriyet-i şahsiye her türlü taarruzdan masûndur
+Kişi özgürlüğü her türlü saldırıdan korunmuştur
+
+هیچ كیمسه قانونك تعیین ایتدیكی سبب و صورتدن ماعدا بر بهانه ایله مجازات اولنه‌ماز
+Hiç kimse kanunun tayin ettiği sebep ve sûretten mâadâ bir bahane ile mücâzât olunamaz
+Hiç kimse yasanın belirlediği neden ve biçim dışında bir bahaneyle cezalandırılamaz
+
+@gulhane|tarih|Gülhane Hatt-ı Hümayunu, giriş|Resmî metin (Mustafa Reşid Paşa)|1839|Hatt-ı hümayun|Tanzimat'ı başlatan belge. Giriş cümlesi devletin eski gücünü ve gerileme nedenini anlatır.
+جمله‌یه معلوم اولدیغی اوزره دولت علیه‌مزك بدایت ظهورندن برو احكام جلیلۀ قرآنیه و قوانین شرعیه‌یه كمالیله رعایت اولندیغندن
+Cümleye malûm olduğu üzere Devlet-i Aliyyemizin bidâyet-i zuhûrundan beru ahkâm-ı celîle-i Kur'âniyye ve kavânîn-i şer'iyyeye kemâliyle riâyet olunduğundan
+Herkesçe bilindiği gibi, yüce devletimizin ortaya çıkışından beri Kur'an'ın ulu hükümlerine ve şeriat yasalarına tam olarak uyulduğundan
+
+سلطنت سنیه‌مزك قوت و مكنت و بالجمله تبعه‌سنك رفاه و معموریتی رتبۀ غایته واصل اولمشكن
+saltanat-ı seniyyemizin kuvvet ve miknet ve bi'l-cümle tebaasının refâh ve ma'mûriyeti rütbe-i gâyete vâsıl olmuşken
+yüce saltanatımızın gücü ve bütün uyruğunun gönenci ile bayındırlığı en yüksek dereceye ulaşmışken
+
+@mecelle|tarih|Mecelle, genel kurallar (seçme)|Ahmed Cevdet Paşa kurulu|1869–1876|Hukuk|Osmanlı medeni hukukunun ilk yüz maddesinden, bugün de atasözü gibi anılan kurallar. Hukuk tarihi derslerinin temel metni.
+بر ایشدن مقصد نه ایسه حكم آكا كوره‌در
+Bir işten maksat ne ise hüküm ona göredir
+Bir işin hükmü, onunla güdülen amaca göre verilir
+
+شك ایله یقین زائل اولماز
+Şek ile yakîn zâil olmaz
+Kesin bilinen bir şey kuşkuyla ortadan kalkmaz
+
+برائت ذمت اصلدر
+Berâet-i zimmet asıldır
+Aslolan, kişinin borçsuz ve suçsuz sayılmasıdır
+
+ضرر و مقابله بالضرر یوقدر
+Zarar ve mukabele bi'z-zarar yoktur
+Zarar vermek de zarara zararla karşılık vermek de yoktur
+
+ضرر ازاله اولنور
+Zarar izâle olunur
+Zarar giderilir
+
+ازمانك تغیری ایله احكامك تغیری انكار اولنه‌ماز
+Ezmânın tagayyürü ile ahkâmın tagayyürü inkâr olunamaz
+Zaman değişince hükümlerin de değişeceği yadsınamaz
+
+@sinasi|tarih|Tercüman-ı Ahval mukaddimesi, giriş|İbrahim Şinasi|1860|Gazete yazısı|İlk özel Türkçe gazetenin ön sözü. Halkın düşüncesini açıklama hakkını savunur.
+مادام كه بر هیئت اجتماعیه‌ده یاشایان خلق بونجه وظائف قانونیه ایله مكلفدر
+Mâdem ki bir heyet-i ictimaiyede yaşayan halk bunca vezâif-i kanuniye ile mükelleftir
+Madem ki bir toplumda yaşayan halk bunca yasal görevle yükümlüdür
+
+البته قالا و قلما كندی وطننك منافعنه دائر بیان افكار ایتمكی جملۀ حقوق مكتسبه‌سندن عد ایلر
+elbette kâlen ve kalemen kendi vatanının menâfiine dair beyân-ı efkâr etmeyi cümle-i hukuk-ı müktesebesinden addeyler
+elbette kendi vatanının yararına ilişkin düşüncelerini sözle ve yazıyla açıklamayı kazanılmış haklarından sayar
+
+@amasya|tarih|Amasya Genelgesi (seçme)|Mustafa Kemal|1919|Genelge|Millî Mücadele'nin gerekçesini ve yöntemini ilan eden maddelerden.
+وطنك تمامیتی ملتك استقلالی تهلكه‌ده‌در
+Vatanın tamamiyeti milletin istiklâli tehlikededir
+Vatanın bütünlüğü, milletin bağımsızlığı tehlikededir
+
+ملتك استقلالنی ینه ملتك عزم و قراری قورتاره‌جقدر
+Milletin istiklâlini yine milletin azim ve kararı kurtaracaktır
+Milletin bağımsızlığını yine milletin azmi ve kararı kurtaracaktır
+
+@nutuk|tarih|Nutuk, ilk cümleler|Mustafa Kemal Atatürk|1927|Söylev|1927'de Arap harfleriyle basılan Nutuk'un açılışı. Cumhuriyet tarihi derslerinin ana metni.
+١٩١٩ سنه‌سی مایسنك ١٩ نجی كونی صامسونه چیقدم
+1919 senesi Mayısının 19 uncu günü Samsun'a çıktım
+1919 yılı Mayıs ayının 19. günü Samsun'a çıktım
+
+وضعیت و منظرۀ عمومیه
+Vaziyet ve manzara-i umumiye
+Durum ve genel görünüş
+
+عثمانلی دولتنك داخل بولندیغی غروپ حرب عمومیده مغلوب اولمش
+Osmanlı Devletinin dahil bulunduğu grup Harb-i Umumîde mağlup olmuş
+Osmanlı Devleti'nin içinde bulunduğu grup Birinci Dünya Savaşı'nda yenilmiş
+
+عثمانلی اردوسی هر طرفده زده‌لنمش شرائطی آغیر بر متاركه‌نامه امضالانمش
+Osmanlı ordusu her tarafta zedelenmiş şerâiti ağır bir mütarekename imzalanmış
+Osmanlı ordusu her yerde yıpranmış, koşulları ağır bir ateşkes imzalanmış
+
+@hitabe|tarih|Gençliğe Hitabe, giriş|Mustafa Kemal Atatürk|1927|Söylev|Nutuk'un son bölümü.
+ای تورك كنجلكی
+Ey Türk gençliği
+Ey Türk gençliği
+
+برنجی وظیفه‌ك تورك استقلالنی تورك جمهوریتنی الی الابد محافظه و مدافعه ایتمكدر
+Birinci vazifen Türk istiklâlini Türk cumhuriyetini ilelebet muhafaza ve müdafaa etmektir
+Birinci görevin Türk bağımsızlığını, Türk cumhuriyetini sonsuza dek korumak ve savunmaktır
+
+موجودیتكك و استقبالكك یكانه تملی بودر
+Mevcudiyetinin ve istikbalinin yegâne temeli budur
+Varlığının ve geleceğinin biricik temeli budur
+
+@k-ferman|belge|Ferman girişi: nişan formülü|Kalıp örneği|16–19. yüzyıl|Ferman, berat|Gerçek bir belge değil, ferman ve beratlarda tuğradan hemen sonra gelen kalıbın örneği. Tuğranın altında "bu nişanın hükmü şudur" anlamı taşır.
+نشان شریف عالیشان سامی مكان سلطانی و طغرای غرای جهانستان خاقانی حكمی اولدر كه
+Nişân-ı şerîf-i âlîşân-ı sâmî-mekân-ı sultânî ve tuğrâ-yı garrâ-yı cihân-sitân-ı hâkânî hükmü oldur ki
+Sultana ait şanlı ve yüce mührün, hakana ait cihanı tutan parlak tuğranın buyruğu şudur ki
+
+@k-hukum|belge|Mühimme defterinden hüküm kalıbı|Kalıp örneği|16–17. yüzyıl|Hüküm|Gerçek bir belge değil. Mühimme kayıtları "… hüküm ki" ile kime yazıldığını söyler, olayı özetler, "buyurdum ki" ile buyruğa geçer.
+بوسنه بكلربكیسنه حكم كه
+Bosna beylerbeyisine hüküm ki
+Bosna beylerbeyine buyruktur ki
+
+مكتوب كوندروب قلعه‌نك تعمیره محتاج اولدیغنی بیلدرمشسین
+mektup gönderip kalenin tamire muhtaç olduğunu bildirmişsin
+mektup gönderip kalenin onarım gerektirdiğini bildirmişsin
+
+بیوردم كه حكم شریفم واردقده تأخیر ایتمیوب تعمیر ایتدیره‌سین
+buyurdum ki hükm-i şerîfim vardıkta tehir etmeyip tamir ettiresin
+buyurdum ki yüce buyruğum ulaşınca geciktirmeyip onartasın
+
+@k-berat|belge|Berat kalıbı: görev verme|Kalıp örneği|16–19. yüzyıl|Berat|Gerçek bir belge değil. Berat bir görevi, geliri ya da ayrıcalığı belli bir kişiye verir.
+بو برات همایونی ویردم و بیوردم كه
+bu berât-ı hümâyûnu verdim ve buyurdum ki
+bu padişah beratını verdim ve buyurdum ki
+
+مزبور علی واروب امام اولوب خدمتنی اداء ایلدكدن صكره
+mezbûr Ali varıp imam olup hizmetini edâ eyledikten sonra
+adı geçen Ali gidip imam olarak görevini yerine getirdikten sonra
+
+تعیین اولنان وظیفه‌سنه متصرف اوله
+tayin olunan vazifesine mutasarrıf ola
+belirlenen ücretini alsın
+
+@k-huccet|belge|Hüccet kalıbı: ev satışı|Kalıp örneği|16–19. yüzyıl|Hüccet (şer'iyye sicili)|Gerçek bir kayıt değil. Hüccet, kadının önünde yapılan işi yazıya geçirir ama hüküm içermez.
+محلۀ مزبوره ساكنلرندن احمد بن محمد مجلس شرعده اقرار ایدوب
+mahalle-i mezbûre sâkinlerinden Ahmed bin Mehmed meclis-i şer'de ikrar edip
+adı geçen mahallede oturanlardan Mehmet oğlu Ahmet mahkemede kabul ederek
+
+ملك منزلمی ایكی بیك اقچه‌یه علی یه بیع ایدوب ثمننی قبض ایلدم دیدكده
+mülk menzilimi iki bin akçeye Ali'ye bey' edip semenini kabz eyledim dedikte
+mülküm olan evimi iki bin akçeye Ali'ye satıp parasını aldım deyince
+
+ما وقع بالطلب كتب اولندی
+mâ-vaka'a bi't-taleb ketb olundu
+olan biten istek üzerine yazıldı
+
+@k-arzuhal|belge|Arzuhal kalıbı: giriş ve bitiş|Kalıp örneği|18–20. yüzyıl|Arzuhal|Gerçek bir dilekçe değil. Dilekçenin saygı girişi ve değişmez bitiş cümlesi.
+معروض چاكر كمینه‌لریدر كه
+ma'rûz-ı çâker-i kemîneleridir ki
+bu değersiz kulunuzun dileğidir ki
+
+حالمه مرحمت بیوریلوب معاش تخصیصی باننده
+hâlime merhamet buyurulup maaş tahsisi bâbında
+durumuma acınıp aylık bağlanması konusunda
+
+امر و فرمان حضرت من له الامركدر
+emr ü fermân hazret-i men lehü'l-emrindir
+buyruk, buyurma yetkisi olanındır
+
+@k-fetva|belge|Fetva kalıbı: Zeyd ile Amr|Kalıp örneği|16–19. yüzyıl|Fetva|Gerçek bir fetva değil. Soruda kişi adı yerine Zeyd, Amr, Hind gibi simge adlar kullanılır; yanıt çoğu kez tek sözcüktür.
+زید عمره بورجلی ایكن فوت اولسه عمرو آلاجغنی تركه‌سندن آلمغه قادر اولورمی
+Zeyd Amr'a borçlu iken fevt olsa Amr alacağını terekesinden almaya kâdir olur mu
+Zeyd, Amr'a borçluyken ölse, Amr alacağını onun mirasından alabilir mi
+
+الجواب اولور
+el-cevâb olur
+Yanıt: Alabilir
+
+@k-tahrir|belge|Tahrir defteri kaydı kalıbı|Kalıp örneği|15–16. yüzyıl|Tahrir defteri|Gerçek bir kayıt değil. Köyün hane, bekâr ve vergi toplamını veren özet satırların düzeni.
+قریۀ یكیجه تابع بروسه
+karye-i Yenice tâbi-i Bursa
+Yenice köyü, Bursa'ya bağlı
+
+خانه ٣٤ مجرد ٧ حاصل ٤٥٠٠
+hâne 34 mücerred 7 hâsıl 4500
+34 hane, 7 bekâr erkek, 4500 akçe gelir
+
+@k-tarih|belge|Tarih formülü|Kalıp örneği|Her dönem|Belge sonu|Belgenin sonunda ay üçe bölünür: evâil ilk on, evâsıt orta on, evâhir son on gün.
+تحریرا فی اوائل شهر محرم الحرام سنه ١٢٤٠
+Tahrîren fî evâil-i şehr-i Muharremü'l-harâm sene 1240
+1240 yılı Muharrem ayının ilk on gününde yazıldı
+
+@yunus|edebiyat|Bana seni gerek seni|Yunus Emre|13–14. yüzyıl|İlahi|Eski Anadolu Türkçesinin duru söyleyişi. Nüshalara göre küçük farklar vardır.
+عشقك آلدی بندن بنی بكا سنی كرك سنی
+Aşkın aldı benden beni bana seni gerek seni
+Aşkın beni benden aldı, bana yalnız sen gereksin
+
+بن یانارم دون و كونی بكا سنی كرك سنی
+Ben yanarım dün ü günü bana seni gerek seni
+Gece gündüz yanarım, bana yalnız sen gereksin
+
+@mevlid|edebiyat|Mevlid (Vesîletü'n-necât), giriş|Süleyman Çelebi|1409|Mesnevi|Yalın 15. yüzyıl Türkçesi; dinî-edebî metin derslerinin ilk metinlerinden.
+الله آدین ذكر ایده‌لم اولا
+Allah adın zikredelim evvelâ
+Önce Allah'ın adını analım
+
+واجب اولدر جمله ایشده هر قوله
+Vâcib oldur cümle işte her kula
+Her kula her işte gereken budur
+
+@avni|edebiyat|İmtisâl-i câhidû|Avnî (Fatih Sultan Mehmed)|15. yüzyıl|Gazel|Padişahın kendi mahlasıyla yazdığı gazelin ilk beyti.
+امتثال جاهدوا فی الله اولوبدر نیتم
+İmtisâl-i câhidû fi'llâh olupdur niyyetim
+Niyetim, "Allah yolunda savaşın" buyruğuna uymaktır
+
+دین اسلامك مجرد غیرتیدر غیرتم
+Dîn-i İslâmın mücerred gayretidir gayretim
+Çabam yalnızca İslam dininin çabasıdır
+
+@necati|edebiyat|Döne döne|Necâtî Bey|15. yüzyıl|Gazel|Halk söyleyişini divan şiirine taşıyan gazelin ilk beyti.
+چیقالی كوكلره آهم شرری دونه دونه
+Çıkalı göklere âhım şereri döne döne
+Âhımın kıvılcımı döne döne göklere çıkalı
+
+یاندی قندیل سپهرك جكری دونه دونه
+Yandı kandîl-i sipihrin ciğeri döne döne
+Göğün kandilinin (güneşin) bağrı döne döne yandı
+
+@fuzuli-su|edebiyat|Su Kasidesi, ilk beyitler|Fuzûlî|16. yüzyıl|Kaside (na't)|Edebiyat bölümlerinin en çok şerh edilen kasidesi. Redif: su.
+صاچمه ای كوز اشكدن كوكلمده‌كی اودلره صو
+Saçma ey göz eşkden gönlümdeki odlara su
+Ey göz, gönlümdeki ateşlere gözyaşından su serpme
+
+كیم بو دكلو طوتشان اودلره قیلماز چاره صو
+Kim bu denli tutuşan odlara kılmaz çâre su
+Çünkü bu kadar tutuşan ateşlere su çare olmaz
+
+آبكوندر كنبد دوار رنكی بیلمزم
+Âb-gûndur günbed-i devvâr rengi bilmezem
+Dönen gök kubbenin rengi su rengi midir, bilmem
+
+یا محیط اولمش كوزمدن كنبد دواره صو
+Yâ muhît olmuş gözümden günbed-i devvâra su
+Yoksa gözümden akan su mu gök kubbeyi sarmıştır
+
+@fuzuli-usanmaz|edebiyat|Usanmaz mı|Fuzûlî|16. yüzyıl|Gazel|Musammat gazel: dizeler ortadan bölününce dörtlük gibi okunur.
+بنی جاندن اوصاندردی جفادن یار اوصانمزمی
+Beni candan usandırdı cefâdan yâr usanmaz mı
+Sevgili beni canımdan bezdirdi, eziyet etmekten bıkmaz mı
+
+فلكلر یاندی آهمدن مرادم شمعی یانمزمی
+Felekler yandı âhımdan murâdım şem'i yanmaz mı
+Âhımdan gökler yandı, dileğimin mumu yanmaz mı
+
+قمو بیمارینه جانان دوای درد ایدر احسان
+Kamu bîmârına cânân devâ-yı derd eder ihsân
+Sevgili bütün hastalarına derdinin ilacını bağışlar
+
+نیچون قیلماز بكا درمان بنی بیمار صانمزمی
+Niçün kılmaz bana dermân beni bîmâr sanmaz mı
+Bana niçin derman olmaz, beni hasta saymaz mı
+
+@muhibbi|edebiyat|Halk içinde muteber|Muhibbî (Kanunî Sultan Süleyman)|16. yüzyıl|Gazel|"Devlet" sözcüğü hem devlet hem mutluluk anlamına gelir; beyit bu iki anlam üzerine kuruludur.
+خلق ایچنده معتبر بر نسنه یوق دولت كبی
+Halk içinde mu'teber bir nesne yok devlet gibi
+Halkın gözünde devlet (güç, makam) kadar değerli bir şey yok
+
+اولمایه دولت جهانده بر نفس صحت كبی
+Olmaya devlet cihânda bir nefes sıhhat gibi
+Oysa dünyada bir nefes sağlık gibi mutluluk olmaz
+
+@baki-hazan|edebiyat|Hazan gazeli|Bâkî|16. yüzyıl|Gazel|Sonbaharda yaprağını döken ağaçlar, dünyadan el çeken dervişlere benzetilir.
+نام و نشانه قالمدی فصل بهاردن
+Nâm u nişâne kalmadı fasl-ı bahârdan
+Bahar mevsiminden ad da iz de kalmadı
+
+دوشدی چمنده برك درخت اعتباردن
+Düştü çemende berk-i dıraht i'tibârdan
+Çimende ağaç yaprağı gözden düştü
+
+اشجار باغ خرقۀ تجریده كیردیلر
+Eşcâr-ı bâğ hırka-i tecrîde girdiler
+Bahçenin ağaçları, dünyadan soyunma hırkasını giydiler
+
+باد خزان چمنده ال آلدی چناردن
+Bâd-ı hazân çemende el aldı çenârdan
+Güz rüzgârı çimende çınardan el aldı (izin aldı)
+
+@baki-mersiye|edebiyat|Kanunî Mersiyesi, giriş|Bâkî|1566|Terkib-i bend|Padişahın ölümü üzerine yazılan ağıt; dünyaya bağlananlara seslenerek başlar.
+ای پای بند دامكه قید نام و ننك
+Ey pây-bend-i dâmgeh-i kayd-ı nâm u neng
+Ey şan ve şeref kaygısının tuzağına ayağından bağlı kişi
+
+تا كی هوای مشغلۀ دهر بی درنك
+Tâ key hevâ-yı meşgale-i dehr-i bî-direng
+Durmayan dünyanın uğraşına bu heves ne zamana dek
+
+@nefi|edebiyat|Bahar kasidesi, giriş|Nef'î|17. yüzyıl|Kaside|İç kafiyeli, ses gücü yüksek bir bahar tasviri (nesib).
+اسدی نسیم نوبهار آچلدی كللر صبحدم
+Esti nesîm-i nevbahâr açıldı güller subhdem
+İlkbahar yeli esti, sabah vakti güller açıldı
+
+آچسون بزم ده كوكلمز ساقی مدد صون جام جم
+Açsın bizim de gönlümüz sâkî meded sun câm-ı Cem
+Bizim de gönlümüzü açsın; saki, yetiş, Cem'in kadehini sun
+
+@naili|edebiyat|Gideriz|Nâilî|17. yüzyıl|Gazel|Sebk-i Hindî'nin örneklerinden; ince ve kapalı anlatım.
+هوای عشقه اویوب كوی یاره دك كیدرز
+Hevâ-yı aşka uyup kûy-ı yâre dek gideriz
+Aşk hevesine uyup sevgilinin mahallesine kadar gideriz
+
+نسیم صبحه رفیقز بهاره دك كیدرز
+Nesîm-i subha refîkiz bahâra dek gideriz
+Sabah yeline yoldaşız, bahara kadar gideriz
+
+@nabi|edebiyat|Görmüşüz|Nâbî|17. yüzyıl|Gazel|Hikemî (düşünce) şiirin tanınmış örneği; güç ve servetin geçiciliği.
+باغ دهرك هم خزانن هم بهارن كورمشز
+Bâğ-ı dehrin hem hazânın hem bahârın görmüşüz
+Dünya bahçesinin hem güzünü hem baharını görmüşüz
+
+بز نشاطك ده غمك ده روزكارن كورمشز
+Biz neşâtın da gamın da rûzgârın görmüşüz
+Biz sevincin de üzüntünün de zamanını görmüşüz
+
+چوق ده مغرور اولمه كیم میخانۀ اقبالده
+Çok da mağrûr olma kim meyhâne-i ikbâlde
+Çok da gururlanma, çünkü talih meyhanesinde
+
+بز هزاران مست مغرورك خمارن كورمشز
+Biz hezârân mest-i mağrûrun humârın görmüşüz
+Biz binlerce kibirli sarhoşun ayılma sıkıntısını görmüşüz
+
+@nedim|edebiyat|İstanbul kasidesi, giriş|Nedîm|18. yüzyıl|Kaside|Lale Devri'nin İstanbul övgüsü.
+بو شهر ستانبول كه بی مثل و بهادر
+Bu şehr-i Stanbul ki bî-misl ü bahâdır
+Bu İstanbul şehri ki benzersizdir, değer biçilemez
+
+بر سنكنه یكپاره عجم ملكی فدادر
+Bir sengine yekpâre Acem mülkü fedâdır
+Bir taşına bütün İran ülkesi feda olsun
+
+@galib|edebiyat|Hoşça bak zâtına|Şeyh Gâlib|18. yüzyıl|Terci-i bend|İnsanı evrenin özü ve göz bebeği sayan tasavvufî beyit.
+خوشجه باق ذاتكه كیم زبدۀ عالمسین سن
+Hoşça bak zâtına kim zübde-i âlemsin sen
+Kendine saygıyla bak, çünkü sen evrenin özüsün
+
+مردم دیدۀ اكوان اولان آدمسین سن
+Merdüm-i dîde-i ekvân olan âdemsin sen
+Sen varlıkların göz bebeği olan insansın
+
+@ziya|edebiyat|Terkib-i Bend'den|Ziya Paşa|1870|Terkib-i bend|Atasözü gibi yaygınlaşmış beyit.
+آیینه‌سی ایشدر كیشینك لافه باقلماز
+Âyînesi iştir kişinin lâfa bakılmaz
+Kişinin aynası yaptığı iştir, sözüne bakılmaz
+
+شخصك كورینور رتبۀ عقلی اثرنده
+Şahsın görünür rütbe-i aklı eserinde
+Kişinin akıl derecesi eserinde görünür
+
+@kemal|edebiyat|Hürriyet Kasidesi, giriş|Namık Kemal|19. yüzyıl|Kaside|Kaside biçiminin padişah övgüsünden özgürlük düşüncesine çevrilmesi.
+كوروب احكام عصری منحرف صدق و سلامتدن
+Görüp ahkâm-ı asrı münharif sıdk u selâmetten
+Çağın hükümlerinin doğruluktan ve esenlikten saptığını görüp
+
+چكلدك عزت و اقبال ایله باب حكومتدن
+Çekildik izzet ü ikbâl ile bâb-ı hükûmetten
+Hükümet kapısından onurumuzla ve kendi isteğimizle çekildik
+
+اوصانمز كندینی انسان بیلنلر خلقه خدمتدن
+Usanmaz kendini insan bilenler halka hizmetten
+Kendini insan bilenler halka hizmet etmekten bıkmaz
+
+مروتمند اولان مظلومه ال چكمز اعانتدن
+Mürüvvetmend olan mazlûma el çekmez iânetten
+İyiliksever olan, ezilene yardımdan el çekmez
+
+@fikret|edebiyat|Sis, giriş|Tevfik Fikret|1902|Servet-i Fünun şiiri|Servet-i Fünun dilinin yoğun Farsça tamlamalarını görmek için iyi bir örnek.
+صارمش ینه آفاقكی بر دود معند
+Sarmış yine âfâkını bir dûd-ı muannid
+İnatçı bir duman ufuklarını yine sarmış
+
+بر ظلمت بیضا كه پیاپی متزاید
+Bir zulmet-i beyzâ ki peyâpey mütezâyid
+Durmadan artan bir beyaz karanlık
+
+@hasim|edebiyat|Merdiven, giriş|Ahmed Hâşim|1921|Şiir|Harf devriminden önce yazılmış, dili bugüne yakın bir metin; okumaya yeni başlayanlara uygundur.
+آغیر آغیر چیقه‌جقسین بو مردیونلردن
+Ağır ağır çıkacaksın bu merdivenlerden
+Bu merdivenlerden ağır ağır çıkacaksın
+
+اتكلركده كونش رنكی بر ییغین یاپراق
+Eteklerinde güneş rengi bir yığın yaprak
+Eteklerinde güneş renginde bir yığın yaprak
+
+@akif|edebiyat|İstiklal Marşı, ilk kıta|Mehmed Âkif|1921|Marş|İlk kez Arap harfleriyle yayımlandı; ezbere bilindiği için harfleri öğrenirken en kolay okunan metindir.
+قورقمه سونمز بو شفقلرده یوزن آل سنجاق
+Korkma sönmez bu şafaklarda yüzen al sancak
+Korkma, bu şafaklarda dalgalanan al bayrak sönmez
+
+سونمه‌دن یوردمك اوستنده توتن اك صوك اوجاق
+Sönmeden yurdumun üstünde tüten en son ocak
+Yurdumun üstünde tüten en son ocak sönmedikçe
+
+@f-gulistan|farsca|Gülistan: İnsanoğlu|Sa'dî|1258|Mesnevi beyitleri|Gülistan'ın birinci babından, dünyada en çok alıntılanan Farsça beyitler.
+بنی آدم اعضای یکدیگرند
+Benî Âdem a'zâ-yı yekdîgerend
+İnsanoğulları birbirinin organlarıdır
+
+که در آفرینش ز یک گوهرند
+Ki der âferîniş zi yek gevherend
+Çünkü yaratılışta tek bir özdendirler
+
+@f-gulistan2|farsca|Gülistan: Güçlü ve zayıf|Sa'dî|1258|Kıta|Birinci babın onuncu hikâyesinden.
+به بازوان توانا و قوت سر دست
+Be bâzuvân-ı tüvânâ vü kuvvet-i ser-i dest
+Güçlü kollarla ve pençenin kuvvetiyle
+
+خطاست پنجه مسکین ناتوان بشکست
+Hatâst pençe-i miskîn-i nâtüvân bi-şikest
+Güçsüz zavallının pençesini kırmak yanlıştır
+
+@f-bostan|farsca|Bostan, giriş|Sa'dî|1257|Mesnevi|Farsça derslerinin ilk manzum metinlerinden.
+به نام خداوند جان آفرین
+Be nâm-ı Hudâvend-i cân-âferîn
+Canı yaratan Tanrı'nın adıyla
+
+حکیم سخن در زبان آفرین
+Hakîm-i sühan der zebân-âferîn
+Dilde sözü yaratan bilgenin adıyla
+
+خداوند بخشنده دستگیر
+Hudâvend-i bahşende-i dest-gîr
+Bağışlayan, elden tutan Tanrı
+
+کریم خطابخش پوزش پذیر
+Kerîm-i hatâ-bahş-ı pûziş-pezîr
+Yanlışı bağışlayan, özrü kabul eden cömert
+
+@f-mesnevi|farsca|Mesnevî, ilk beyitler|Mevlânâ Celâleddîn-i Rûmî|13. yüzyıl|Mesnevi|"Neynâme" diye anılan açılış. Eski nüshalarda "bişnev în ney", yaygın baskılarda "bişnev ez ney" okunur.
+بشنو این نی چون شکایت می‌کند
+Bişnev în ney çün şikâyet mî-küned
+Dinle bu ney nasıl yakınıyor
+
+از جدایی‌ها حکایت می‌کند
+Ez cüdâyîhâ hikâyet mî-küned
+Ayrılıkları nasıl anlatıyor
+
+کز نیستان تا مرا ببریده‌اند
+K'ez neyistân tâ merâ bübrîde-end
+Beni kamışlıktan kestiklerinden beri
+
+در نفیرم مرد و زن نالیده‌اند
+Der nefîrem merd ü zen nâlîde-end
+Feryadımla erkek de kadın da inledi
+
+سینه خواهم شرحه شرحه از فراق
+Sîne hâhem şerha şerha ez firâk
+Ayrılıktan parça parça olmuş bir göğüs isterim
+
+تا بگویم شرح درد اشتیاق
+Tâ bi-gûyem şerh-i derd-i iştiyâk
+Ki özlem derdini ona açabileyim
+
+@f-hafiz|farsca|Divan, ilk gazel|Hâfız-ı Şîrâzî|14. yüzyıl|Gazel|Divanın açılış gazeli; ilk dizesi Arapçadır.
+الا یا ایها الساقی ادر کاسا و ناولها
+Elâ yâ eyyühe's-sâkî edir ke'sen ve nâvilhâ
+Ey saki, kadehi dolaştır ve sun
+
+که عشق آسان نمود اول ولی افتاد مشکل‌ها
+Ki ışk âsân nümûd evvel velî üftâd müşkilhâ
+Çünkü aşk önce kolay göründü ama güçlükler çıktı
+
+@f-hafiz2|farsca|Şirazlı Türk|Hâfız-ı Şîrâzî|14. yüzyıl|Gazel|Hâfız'ın en ünlü beyitlerinden.
+اگر آن ترک شیرازی به دست آرد دل ما را
+Eger ân Türk-i Şîrâzî be dest âred dil-i mâ râ
+O Şirazlı Türk (güzel) gönlümüzü ele alırsa
+
+به خال هندویش بخشم سمرقند و بخارا را
+Be hâl-i hindûyeş bahşem Semerkand ü Buhârâ râ
+Onun kara benine Semerkant'ı ve Buhara'yı bağışlarım
+
+@f-hayyam|farsca|Rubai: Cemşid'in sarayı|Ömer Hayyâm'a atfedilir|11–12. yüzyıl|Rubai|"Gûr" sözcüğünün iki anlamı (yaban eşeği, mezar) üzerine kurulu söz oyunu.
+آن قصر که جمشید در او جام گرفت
+Ân kasr ki Cemşîd der û câm girift
+Cemşid'in içinde kadeh kaldırdığı o sarayda
+
+آهو بچه کرد و روبه آرام گرفت
+Âhû beçe kerd ü rûbeh ârâm girift
+Ceylan yavruladı, tilki yuva tuttu
+
+بهرام که گور می‌گرفتی همه عمر
+Behrâm ki gûr mî-griftî heme ömr
+Ömrü boyunca yaban eşeği (gûr) avlayan Behram'ı
+
+دیدی که چگونه گور بهرام گرفت
+Dîdî ki çigûne gûr Behrâm girift
+Gördün mü, mezar (gûr) nasıl avladı
+
+@f-firdevsi|farsca|Şehnâme, giriş|Firdevsî|yaklaşık 1010|Mesnevi (destan)|Tanrı'yı "can ve akıl" ile anarak başlayan açılış beyti.
+به نام خداوند جان و خرد
+Be nâm-ı Hudâvend-i cân ü hıred
+Canın ve aklın Tanrısı'nın adıyla
+
+کز این برتر اندیشه بر نگذرد
+K'ez în berter endîşe ber ne-güzered
+Ki düşünce bundan yukarısına geçemez
+
+@f-attar|farsca|Pendnâme, giriş|Ferîdüddîn Attâr|13. yüzyıl|Mesnevi|Osmanlı medreselerinde yüzyıllarca Farsça ders kitabı olarak okutuldu.
+حمد بی حد آن خدای پاک را
+Hamd-i bî-had ân Hudâ-yı pâk râ
+Sınırsız övgü o temiz Tanrı'ya
+
+آنکه ایمان داد مشتی خاک را
+Ân ki îmân dâd müştî hâk râ
+O ki bir avuç toprağa iman verdi

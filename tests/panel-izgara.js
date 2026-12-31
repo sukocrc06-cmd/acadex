@@ -65,15 +65,15 @@ test('her panel menüde bir grupta, hiçbiri kaybolmadı', () => {
   assert.equal((nav.match(/<h4>/g) || []).length, 5, 'dar menü ve tur için grup başlıkları korunur');
 });
 
-test('ızgara: 11 panelin her biri menüdeki elemana bağlı ve kendi ikonuna sahip', () => {
+test('ızgara: 12 panelin her biri menüdeki elemana bağlı ve kendi ikonuna sahip', () => {
   const { api } = yukle();
   const ids = Array.from(api.PANEL, (p) => p.id);
-  assert.equal(ids.length, 11); assert.equal(new Set(ids).size, 11);  /* 06.12.2026: Acadex Finans kaldırıldı */
+  assert.equal(ids.length, 12); assert.equal(new Set(ids).size, 12); /* 30.12.2026: Acadex Çeviri eklendi */  /* 06.12.2026: Acadex Finans kaldırıldı */
   assert.ok(!ids.includes('finans'), 'Finans paneli kaldırıldı');
   for (const p of api.PANEL) {
     assert.ok(HTML.includes('id="side-' + p.id + '"'), p.id + ' menüde yok');
     assert.match(api.IKON[p.id] || '', /^<svg class="ic-[a-z]+" viewBox="0 0 48 48" aria-hidden="true"/, p.id + ' ikonu');
-    assert.equal(grupOf(p.id), p.g, p.id + ' grubu menüyle aynı');
+    assert.equal(grupOf(p.id), p.id === 'ceviri' ? 'yok' /* Formulo'nun altında ayrı satır */ : p.g, p.id + ' grubu menüyle aynı');
     assert.ok(p.d.length > 5 && p.d.length < 40, p.id + ' kısa açıklama');
   }
   /* her ikonun hareketi CSS'te tanımlı (yalnız üzerine gelince/odakta) */
