@@ -164,26 +164,42 @@
     s += '<g class="pencereler" fill="#FFE7A0">' + [[.05, .2], [.16, .1], [.28, .26], [.4, .06], [.5, .18], [.64, .12], [.78, .24], [.9, .08]].map(function (p) { return '<rect x="' + (x + p[0] * w).toFixed(1) + '" y="' + (b - p[1] * h - 4).toFixed(1) + '" width="4" height="4"/>'; }).join('') + '</g></g>';
     return s;
   };
-  /* koridorda yürüyen personel: hemşire (mavi forma), doktor (önlük), sedye iten hasta bakıcı */
+  /* koridor personeli: yandan yürür, yüzü bize dönük; arada durup öne döner ve el sallar. Hareket koridorBasla ile (K.yurut) */
   var yuruyen = function (o) {
-    var k = K.kisi({ x: 0, y: 0, cins: o.cins, ten: o.ten, sac: o.sac, kiyafet: o.kiyafet, rol: o.rol, ic: o.ic, flip: o.flip, gorunum: 'yetiskin' });
-    return '<g class="yuru ' + o.cls + '" aria-hidden="true"><g transform="translate(0 ' + o.y + ') scale(' + o.sc + ')"><g class="adim">' + k + '</g></g></g>';
+    return '<g class="yuru" data-yr="' + (o.yon || 1) + '" data-sc="' + o.sc + '" data-x="' + o.x + '" aria-hidden="true" style="transform:translateX(' + o.x + 'px)"><g transform="translate(0 ' + o.y + ') scale(' + o.sc + ')"><g class="yon">' +
+      K.kisi(Object.assign({}, o, { x: 0, y: 0 })) + '</g></g></g>';
   };
   var sedye = function (o) {
     var h = K.yatan({ x: 0, y: 0, ifade: 'normal', ortu: '#9CC6E8', sac: '#5A3A22' });
-    return '<g class="yuru ' + o.cls + '" aria-hidden="true"><g transform="translate(0 ' + o.y + ') scale(' + o.sc + ')"><g class="adim">' +
-      K.kisi({ x: -60, y: 0, cins: 'E', kiyafet: '#3E8E7E', sac: '#2E241C' }) +
-      '<g transform="translate(0 -60)"><rect x="-20" y="0" width="480" height="18" rx="6" fill="#F1F4FA" stroke="#C7CFDD" stroke-width="3"/><rect x="-26" y="-40" width="10" height="70" rx="4" fill="#9AA6BC"/><path d="M40 18 L60 58 M400 18 L380 58" stroke="#9AA6BC" stroke-width="6"/><circle cx="60" cy="62" r="7" fill="#38425C"/><circle cx="380" cy="62" r="7" fill="#38425C"/>' +
-      '<g transform="translate(40 2)">' + h + '</g></g><rect x="-42" y="-160" width="24" height="10" rx="4" fill="#9AA6BC"/></g></g></g>';
+    return '<g class="yuru" data-yr="1" data-sc="' + o.sc + '" data-sedye="1" data-x="-260" aria-hidden="true" style="transform:translateX(-260px)"><g transform="translate(0 ' + o.y + ') scale(' + o.sc + ')">' +
+      K.kisi({ x: -92, y: 0, cins: 'E', meslek: 'bakici', iten: true, sac: '#2E241C', ten: '#E8B48A' }) +
+      '<g transform="translate(0 -60)"><rect x="-20" y="0" width="480" height="18" rx="6" fill="#F1F4FA" stroke="#C7CFDD" stroke-width="3"/><path d="M-20 8 C-34 -30 -34 -70 -30 -112" stroke="#9AA6BC" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 18 L60 58 M400 18 L380 58" stroke="#9AA6BC" stroke-width="6"/><circle cx="60" cy="62" r="7" fill="#38425C"/><circle cx="380" cy="62" r="7" fill="#38425C"/>' +
+      '<g transform="translate(40 2)">' + h + '</g></g></g></g>';
   };
   var canliLobi = function () {
-    return yuruyen({ cls: 'y-hem', y: 442, sc: 0.6, cins: 'K', kiyafet: '#5E9BD8', sac: '#5A3A22' }) +
-      yuruyen({ cls: 'y-dr ters', y: 442, sc: 0.6, cins: 'E', rol: 'mentor', ic: '#7FA6E0', flip: true, sac: '#2E241C', ten: '#D49A6A' });
+    return yuruyen({ x: 150, yon: 1, y: 426, sc: 0.6, cins: 'K', meslek: 'hemsire', sac: '#5A3A22' }) + yuruyen({ x: 1090, yon: -1, y: 426, sc: 0.6, cins: 'E', rol: 'mentor', ic: '#7FA6E0', sac: '#2E241C', ten: '#D49A6A', sacTip: 'yan' });
   };
+  var KATMES = { fizyo: 'fizyo', ecz: 'eczaci', hem: 'hemsire' };
   var canliKat = function (kat, servis) {
-    return yuruyen({ cls: 'y-hem', y: 436, sc: 0.58, cins: 'K', kiyafet: kat.renk, sac: '#2E241C', ten: '#E8B48A' }) +
-      yuruyen({ cls: 'y-dr ters', y: 436, sc: 0.58, cins: 'E', rol: 'mentor', ic: '#7FA6E0', flip: true, sac: '#5A3A22' }) +
-      (servis ? sedye({ cls: 'y-sedye', y: 552, sc: 0.42 }) : '');
+    return yuruyen({ x: 60, yon: 1, y: 436, sc: 0.58, cins: 'K', meslek: 'hemsire', ic: kat.renk, sac: '#2E241C', ten: '#E8B48A' }) + yuruyen({ x: 1090, yon: -1, y: 436, sc: 0.58, cins: kat.no % 2 ? 'E' : 'K', meslek: kat.no % 3 ? 'doktor' : 'temizlik', ic: kat.no % 3 ? '#7FA6E0' : undefined, sac: '#5A3A22', sacTip: kat.no % 2 ? 'kivircik' : 'kuyruk', gozluk: kat.no % 2 }) + (servis ? sedye({ y: 552, sc: 0.42 }) : '');
+  };
+  /* yürüyüş döngüsü: sahne ekrandan kalkınca kendiliğinden durur; sekme gizliyken beklenir */
+  var koridorBasla = function (sv) {
+    if (!sv || RM) return; var bekle = function (g, f, ms) { setTimeout(function () { if (!sv.isConnected) return; if (D.hidden || D.querySelector('.axk')) return bekle(g, f, 900); f(); }, ms); };
+    $$('.yuru', sv).forEach(function (g, sira) {
+      var sc = +g.getAttribute('data-sc'), sed = g.hasAttribute('data-sedye'), yon = +g.getAttribute('data-yr'), x = +g.getAttribute('data-x'), ic = $('.yon', g), a = sed ? 1.25 : 1 + sira * .08, sol = sed ? -260 : -90, sag = sed ? 1190 : 1090;
+      var git = function (h, son) { if (ic) ic.setAttribute('transform', 'scale(' + (h > x ? 1 : -1) + ' 1)'); var x0 = x; x = h; K.yurut(g, x0, h, sc, a, function () { if (sv.isConnected) son(); }); };
+      var tur = function () { var hedef = yon > 0 ? sag : sol, yol = hedef - x, dur = !sed && Math.abs(yol) > 420 && Math.random() < .75; if (!dur) return git(hedef, don); git(Math.round(x + yol * (.3 + Math.random() * .4)), function () { if (ic) ic.setAttribute('transform', 'scale(1 1)'); g.classList.add('selam'); bekle(g, function () { g.classList.remove('selam'); bekle(g, function () { git(hedef, don); }, 420); }, 1900); }); };
+      var don = function () { if (!sed) yon = -yon; else x = sol; bekle(g, tur, (sed ? 14000 : 2500) + Math.random() * 6000); };
+      bekle(g, tur, sed ? 5000 : 500 + sira * 1800);
+    });
+    /* bakış: herkes imleci izler, imleç durunca önüne döner */
+    var son = 0, z = 0, kisiler = null, bak = function (h) { kisiler = kisiler || $$('.kisi', sv); kisiler.forEach(function (k) { var b = $('.bas', k) || $('.blink', k), bb = $$('.bebek', k); if (!b || !bb.length) return; var dx = 0, dy = 0; if (h) { var r = b.getBoundingClientRect(); if (!r.width) return; var vx = h.x - r.left - r.width / 2, vy = h.y - r.top - r.height * .45, L = Math.sqrt(vx * vx + vy * vy); if (L > 6) { var m = k.getScreenCTM && k.getScreenCTM(); dx = vx / L * (m && m.a < 0 ? -1 : 1); dy = vy / L; } } bb.forEach(function (e) { e.setAttribute('transform', 'translate(' + (dx * 2.2).toFixed(2) + ' ' + (dy * 1.4).toFixed(2) + ')'); }); }); };
+    sv.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var n = Date.now(); if (n - son < 80) return; son = n; bak({ x: e.clientX, y: e.clientY }); clearTimeout(z); z = setTimeout(function () { bak(null); }, 2200); });
+    /* üstüne gelinen el sallar; kat sorumlusu girişte de sallar */
+    var selam = function (g, ms) { g.classList.add('selam'); clearTimeout(g._s); g._s = setTimeout(function () { g.classList.remove('selam'); }, ms); };
+    $$('.hb,[data-who="kat-mentor"],.sabit', sv).forEach(function (g) { g.addEventListener('pointerenter', function () { selam(g, 1500); }); g.addEventListener('focus', function () { selam(g, 1500); }); });
+    var km = $('[data-who="kat-mentor"]', sv); if (km) setTimeout(function () { selam(km, 2000); }, 900);
   };
 
   /* ---------- giriş (lobi) ---------- */
@@ -210,6 +226,7 @@
       V.KAT.slice().reverse().map(function (k, i) { return '<g transform="translate(12 ' + (40 + i * ph) + ')"><rect width="24" height="' + (ph - 4) + '" rx="5" fill="' + k.renk + '"/><text x="12" y="' + (ph - 8) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#fff">' + k.no + '</text><text x="32" y="' + (ph - 8) + '" font-size="11.5" font-weight="700" fill="#0D1838" font-family="Instrument Sans,sans-serif">' + X(k.ad.length > 15 ? k.ad.slice(0, 14) + '…' : k.ad) + '</text></g>'; }).join('') + '</g>';
     s += asansorKapi(846, 176, 'G');
     s += bitki(296, 430, .9) + bitki(990, 430, .8);
+    s += '<g class="sabit"><g transform="translate(292 474) scale(.72)">' + K.kisi({ x: 0, y: 0, cins: 'E', meslek: 'guvenlik', ten: '#E8B48A', sac: '#2E241C', sakal: 1, yan: false }) + '</g></g>';
     s += ela({ x: 520, y: 520, sc: 1.05, cls: 'gelis' });
     s += '<rect class="vakit-ton" width="1000" height="560" pointer-events="none"/>';
     return s + '</svg>';
@@ -253,14 +270,14 @@
       var trR = nb.indexOf(sen.id) >= 0 ? V.TRIYAJ_RENK[V.triyaj(sen).renk].renk : null, zr = V.zincir(sen.id), svk = zr && zr.i > 0 && sevkAcik(sen.id) && !g;
       var ad = sen.hasta.hitap || sen.hasta.ad;
       s += '<g class="hb' + (g ? ' gor' : '') + (sirada === sen ? ' sirada' : '') + '" data-sen="' + sen.id + '" tabindex="0" role="button" aria-label="' + X('Sıra ' + no + ': ' + ad + ', ' + sen.baslik + (g ? ', görüldü' : '') + '. Odaya çağır') + '">' +
-        '<g class="hb-k"><g transform="translate(' + x + ' 500) scale(.8) translate(' + (-x) + ' -500)">' + K.kisi(h) + '</g></g>' +
+        '<g class="hb-k"><g transform="translate(' + x + ' 500) scale(.8) translate(' + (-x) + ' -500)">' + K.kisi(Object.assign({}, h, K.cesit(sen, h), { poz: 'otur', x: x, y: 500 })) + '</g></g>' +
         '<g transform="translate(' + (x + 6) + ' ' + (sen.hasta.gorunum === 'cocuk' ? 288 : 212) + ')"><rect x="-26" y="-16" width="52" height="24" rx="6" fill="' + (g ? '#2E8E5B' : '#FFFFFF') + '" stroke="' + kat.renk + '" stroke-width="2.5"/><text x="0" y="1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="' + (g ? '#fff' : '#0D1838') + '">' + (g ? '✓ ' : '') + no + '</text>' +
         (trR ? '<circle cx="-26" cy="-16" r="7" fill="' + trR + '" stroke="#fff" stroke-width="2"/>' : '') + (svk ? '<g class="svk"><rect x="-24" y="-40" width="48" height="18" rx="9" fill="#0D1838"/><text x="0" y="-27" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#FFB547">SEVK</text></g>' : '') + '</g></g>';
     });
     if (otur.length > gor.length) s += '<g transform="translate(360 548)"><text text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#46506A">+' + (otur.length - gor.length) + ' hasta daha listede</text></g>';
     /* katın sorumlusu kapının yanında */
-    s += '<g data-who="kat-mentor">' + K.kisi({ x: 958, y: 520, rol: 'mentor', cins: kat.mcins || 'K', ic: kat.renk, flip: true }) + '</g>';
-    if (yat.length) s += sedye({ cls: 'y-sedye', y: 556, sc: 0.42 });
+    s += '<g data-who="kat-mentor">' + K.kisi({ x: 926, y: 520, meslek: KATMES[kat.id] || 'doktor', cins: kat.mcins || 'K', ic: kat.renk, flip: true }) + '</g>';
+    if (yat.length) s += sedye({ y: 541, sc: 0.42 });
     s += '<rect class="vakit-ton" width="1000" height="560" pointer-events="none"/>';
     return s + '</svg>';
   };
@@ -306,6 +323,7 @@
   var lobi = function (m) {
     m.className = 'md-ekran lobi';
     m.innerHTML = '<div class="md-sahne-k">' + lobiSVG() + '</div><div class="md-panel" data-panel aria-live="polite"></div>';
+    koridorBasla($('.sahne', m));
     if (dar()) $('.sahne', m).setAttribute('viewBox', '270 30 600 530');              /* telefonda Dr. Ela'ya ve danışmaya yaklaş */
     if (W.AXKARIYER) { var bk = S.bolum && V.katBul(S.bolum); $('.md-sahne-k', m).insertAdjacentHTML('beforeend', W.AXKARIYER.yakaHtml(null, bk ? bk.bolum : null)); }   /* 28.11.2026: asılı yaka kartı → kariyer ve başarım vitrini */
     var panel = $('[data-panel]', m), ad = V.REHBER.unvan + ' ' + V.REHBER.ad;
@@ -347,6 +365,7 @@
       '<div class="md-nobet-k" data-nk></div>' +
       (otur.length ? '<h3>Bekleme salonu</h3><ol class="md-hl">' + otur.map(function (s) { return hastaKart(kat, L, s); }).join('') + '</ol>' : '') +
       (yat.length ? '<h3 id="md-servis">Serviste yatan</h3><ol class="md-hl">' + yat.map(function (s) { return hastaKart(kat, L, s); }).join('') + '</ol>' : '') + '</aside>';
+    koridorBasla($('.sahne', m));
     if (dar()) $('.sahne', m).setAttribute('viewBox', '20 20 690 540');               /* telefonda bekleme bankına yaklaş */
     nobetKutu(kat);
     var panel = $('[data-panel]', m), kmAd = kat.mentor;
@@ -394,16 +413,18 @@
   };
 
   /* =========================== hasta çağırma ve sahne =========================== */
+  var cagriAn = 0;
   var cagir = function (sen, nobetten) {
+    if (Date.now() - cagriAn < 1700) return; cagriAn = Date.now();   /* hasta yürürken ikinci çağrı iki sahne açmasın */
     var kat = V.katBul(S.kat), L = hastalar(kat), no = V.sira(kat, L.indexOf(sen));
     bip(880, 0.25); bip(660, 0.35, 0.22);
     var pano = $('.pano-no'); if (pano) { pano.textContent = no; pano.classList.remove('flas'); void pano.getBoundingClientRect(); pano.classList.add('flas'); }
-    var hb = $('.sahne [data-sen="' + sen.id + '"]'); if (hb) hb.classList.add('kalk');
+    var hb = $('.sahne [data-sen="' + sen.id + '"]'); if (hb) { hb.classList.add('kalk'); var hk = $('.hb-k', hb), hv = K.cesit(sen, sen.hasta), kx = KOLTUK[Math.max(0, $$('.sahne .hb').indexOf(hb))]; if (hk && !RM && !hv.tekerlekli) { hk.innerHTML = '<g transform="translate(' + kx + ' 508) scale(.8)"><g class="kyr">' + K.kisi(Object.assign({}, hv, { x: 0, y: 0, poz: 'ayakta' })) + '</g></g>'; K.yurut($('.kyr', hk), 0, 900, 1, .85); } }
     /* sinematik: kamera çağrılan hastaya yaklaşır, sahne odaya geçer (klinik.js kapıdan içeri süzülür) */
     var sh = $('#md-main .sahne');
     if (sh && hb && !RM) { try { var bb = hb.getBBox(), vb = sh.viewBox.baseVal; sh.style.transformOrigin = ((bb.x + bb.width / 2 - vb.x) / vb.width * 100).toFixed(1) + '% ' + ((bb.y + bb.height / 2 - vb.y) / vb.height * 100).toFixed(1) + '%'; } catch (e) {} setTimeout(function () { sh.classList.add('yaklas'); }, 350); setTimeout(function () { sh.classList.remove('yaklas'); }, 2600); }
     live('Sıra ' + no + ', ' + (sen.hasta.hitap || sen.hasta.ad) + ' odaya çağrıldı.');
-    setTimeout(function () { sahne(sen, !!nobetten); }, RM ? 0 : 900);
+    setTimeout(function () { sahne(sen, !!nobetten); }, RM ? 0 : 1500);
   };
   var sahne = function (sen, nobetten) {
     S.aktif = { sen: sen, sahne: null, lab: null, nobet: nobetten };

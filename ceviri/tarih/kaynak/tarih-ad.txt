@@ -615,7 +615,6 @@
 روى|rûy|yüz
 و يا|veya|veya
 ويا|veya|veya
-عليه|aliyye|yüce (dişil)
 حكومت|hükûmet
 صورت|suret|biçim, yol
 صورتله|suretle|yoldan, biçimde
@@ -654,3 +653,11 @@
 امداد|imdad|yardım
 اعانه|iane|yardım
 خيلى|hayli
+عثمانيه|Osmaniye|Osmanlı (dişil sıfat)
+نقديه|nakdiye|para ile ilgili (dişil sıfat)
+جميله|cemile|güzel (dişil sıfat)
+ماليه|maliye|mali (dişil sıfat)
+عدليه|adliye|adli (dişil sıfat)
+عسكريه|askeriye|askerî (dişil sıfat)
+ملكيه|mülkiye|sivil yönetimle ilgili (dişil sıfat)
+عليه|aliye|yüce (dişil sıfat)

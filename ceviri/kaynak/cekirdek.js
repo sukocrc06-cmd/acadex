@@ -39,6 +39,8 @@ const CEV = (() => {
 
   /* ---------- terim listesi ---------- */
   function terimOku(m) { return String(m || '').split('\n').map((l) => l.trim()).filter((l) => l && l[0] !== '#' && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i).trim().toLowerCase(), l.slice(i + 1).trim()]; }).filter((x) => x[0] && x[1]); }
+  /* belgenin alanı: paketlerden en çok farklı terimi geçen. Az kanıt varsa ya da iki alan başa başsa boş döner (genel liste kullanılır) */
+  function alanBul(m, P) { const S = Object.entries(P).map(([k, L]) => { const G = new Set(), re = terimDerle(L).re; if (re) for (const x of String(m).matchAll(re)) G.add(x[1].toLowerCase().replace(/[\s-]+/g, ' ')); return [k, G.size]; }).sort((a, b) => b[1] - a[1]); return S[0] && S[0][1] >= 3 && S[0][1] >= 1.4 * (S[1] ? S[1][1] : 0) ? S[0][0] : ''; }
   function terimDerle(L) { const M = new Map(); L.forEach(([a, b]) => M.set(a, b)); const k = [...M.keys()].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]").replace(/[\s-]+/g, '[\\s-]+')); return { M, re: k.length ? new RegExp('(?<![\\p{L}\\p{N}])(' + k.join('|') + ')(s|es)?(?![\\p{L}\\p{N}])', 'giu') : null }; }
 
   /* ---------- koruma ---------- */
@@ -129,6 +131,6 @@ const CEV = (() => {
       is.forEach((s) => { if (dil === 'en') s.h = duzelt(s.k, s.h); if (/^\p{Lu}/u.test(s.k)) s.h = s.h.replace(/^\p{Ll}/u, (x) => x.toLocaleUpperCase(dil === 'en' ? 'tr' : 'en')); s.u = denetle(s.k, s.h, { dil, kayip: s.kayip }); delete s.K; delete s.kayip; }); }
     return S;
   }
-  return { cumleler, ekle, cogul, terimOku, terimDerle, koru, geriKoy, denetle, sayilar, sayiFark, cevrilir, baslik, dilBul, cevir, duzelt, KAYNAKCA };
+  return { cumleler, ekle, cogul, terimOku, terimDerle, alanBul, koru, geriKoy, denetle, sayilar, sayiFark, cevrilir, baslik, dilBul, cevir, duzelt, KAYNAKCA };
 })();
 if (typeof module !== 'undefined') module.exports = CEV;

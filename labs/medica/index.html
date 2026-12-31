@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sahne .hb.gor .hb-k{opacity:.62}
 .sahne .hb.sirada>g:last-child rect{animation:bilet 1.4s ease-in-out infinite}
 @keyframes bilet{50%{fill:#FFF3D2}}
-.sahne .hb.kalk .hb-k{transform:translate(220px,-12px)!important;opacity:0;transition:transform .9s ease-in,opacity .9s ease-in}
+.sahne .hb.kalk .hb-k{transform:none!important;filter:none!important}.sahne .hb.kalk>g:last-child{opacity:0;transition:opacity .3s}
 .sahne .pano-no.flas{animation:flas .25s steps(2) 6}
 @keyframes flas{50%{fill:#0D1838}}
 .sahne .pano-led,.sahne .oda-led{animation:nb 2s ease-in-out infinite}
@@ -240,14 +240,6 @@ body.md-labda{overflow:hidden}
 .sahne[data-vakit="gece"] .vakit-ton{fill:rgba(18,28,72,.14)}
 .sahne[data-vakit="gece"] .isik{opacity:.6;animation:none}
 .sahne .yuru{pointer-events:none}
-.sahne .yuru .adim{animation:adim .55s ease-in-out infinite alternate}
-@keyframes adim{to{transform:translateY(-6px)}}
-.sahne .y-hem{animation:yuruG 26s linear infinite;animation-delay:-4s}
-.sahne .y-dr{animation:yuruT 34s linear infinite;animation-delay:-20s}
-.sahne .y-sedye{animation:sedyeG 46s linear infinite;animation-delay:-8s}
-@keyframes yuruG{0%{transform:translateX(-140px)}62%,100%{transform:translateX(1140px)}}
-@keyframes yuruT{0%,30%{transform:translateX(1140px)}100%{transform:translateX(-140px)}}
-@keyframes sedyeG{0%{transform:translateX(-260px)}45%,100%{transform:translateX(1180px)}}
 .sahne .svk{animation:nb 1.2s ease-in-out infinite}
 .md-anons{position:absolute;left:50%;top:10px;z-index:3;display:flex;align-items:center;gap:10px;max-width:min(92%,640px);padding:8px 16px 8px 8px;border-radius:999px;background:rgba(13,24,56,.92);color:#fff;font-size:14px;font-weight:600;box-shadow:0 12px 26px -14px rgba(0,0,0,.6);transform:translate(-50%,-140%);opacity:0;transition:transform .5s var(--spring),opacity .4s;pointer-events:none}
 .md-anons.on{transform:translate(-50%,0);opacity:1}

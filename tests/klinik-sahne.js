@@ -118,4 +118,25 @@ test('odalar ve erişilebilirlik', () => {
   assert.match(src, /if \(RM\) \{ bitir\(\); return box; \}/, 'hareket azaltmada daktilo efekti yok');
 });
 
+test('karakterler (31.12.2026): meslek kıyafeti, ön/yan görünüş, çeşitlilik ve yürüyüş', () => {
+  const W = { matchMedia: () => ({ matches: false }) }, D = { createElement: () => ({ set textContent(v) {} }), head: { appendChild() {} }, getElementById: () => null }, self = {};
+  new Function('self', 'window', 'document', 'module', read('labs/klinik/klinik.js'))(self, W, D, undefined); const K = self.AXKLINIK;
+  for (const m of ['doktor', 'eczaci', 'hemsire', 'bakici', 'cerrah', 'fizyo', 'guvenlik', 'temizlik']) {
+    const s = K.kisi({ x: 0, y: 0, cins: 'E', meslek: m });
+    assert.match(s, /class="k2-on"/); assert.match(s, /class="k2-yan"/); assert.doesNotMatch(s, /undefined|NaN/, m);
+  }
+  assert.notEqual(K.kisi({ x: 0, y: 0, cins: 'K', meslek: 'doktor' }).replace(/kq\d+/g, ''), K.kisi({ x: 0, y: 0, cins: 'K', meslek: 'hemsire' }).replace(/kq\d+/g, ''));
+  const h = { ad: 'A', yas: 45, cins: 'E', gorunum: 'yetiskin' };
+  assert.deepEqual(K.cesit({ id: 'x-1' }, h), K.cesit({ id: 'x-1-taburcu' }, h), 'hasta taburculukta da aynı görünür');
+  assert.equal(K.cesit({ id: 'x-1' }, Object.assign({ sakal: 7 }, h)).sakal, 7, 'senaryonun kendi alanı önceliklidir');
+  assert.equal(K.cesit({ id: 'fz-asil' }, h).tekerlekli, 1);
+  const tur = new Set(); for (let i = 0; i < 40; i++) { const v = K.cesit({ id: 'v' + i }, h); tur.add([v.sacTip, v.giysi, v.sakal, v.gozluk].join()); }
+  assert.ok(tur.size >= 10, 'hastalar birbirine benzemez: ' + tur.size);
+  const c = [].concat(K.KISI_CSS).join('');
+  assert.match(c, /\.yuruyor \.k2-yan\{opacity:1/); assert.match(c, /prefers-reduced-motion/); assert.match(c, /\.selam/);
+  const src = read('labs/klinik/klinik.js');
+  assert.match(src, /var giris = function \(\) \{\n      if \(RM\) return 0;/, 'hareket azaltmada hasta doğrudan oturur');
+  assert.match(read('labs/medica/medica.js'), /if \(!sv \|\| RM\) return;/, 'hareket azaltmada koridor durur');
+});
+
 summary();

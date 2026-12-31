@@ -23,4 +23,8 @@ t('D2 noktası yanlış okunan harf sözlükle düzelir', () => { const m = 'ط�
 t('D3 sözlükte olmayan sözcük uydurulmaz: harfleri kalır, okunuşu (?) olur', () => { const m = 'ژغپثظخ'; assert.strictEqual(OSB.satir(izle(m)).map((x) => x.y).join(''), m); assert.ok(oku(m).includes('(?)')); });
 t('D4 tarih adları: Kırım, Rusyalının, Kaynarca, Katerina', () => { const r = oku('قریم روسیه‌لونك قینارجه قترینه'); ['Kırım', 'Rusyalının', 'Kaynarca', 'Katerina'].forEach((x) => assert.ok(r.includes(x), x + ': ' + r)); });
 t('D5 iki okumadan biri harfi atlamışsa birleştirince geri gelir', () => { const m = 'مباحثه', a = izle(m), b = izle(m); b.splice(2, 1); assert.strictEqual(OSB.satir(OSB.birles([a, b, a])).map((x) => x.y).join(' '), m); });
+const sd = (x) => M.sade(M.satir(x)).metin;
+t('E1 tamlama kurulur: sıfatlı ve adlı', () => { for (const [a, b] of [['افكار عمومیه', 'Efkâr-ı umûmiye'], ['ارباب دانش', 'Erbab-ı dâniş'], ['مشكلات عظیمه‌دن', 'Müşkilât-ı azîmeden'], ['كسب نفوذ ایتدی', 'Kesb-i nüfuz etti']]) assert.equal(oku(a), b); });
+t('E2 günümüz Türkçesinde sıra döner, son sözcüğün eki tamlanana geçer', () => { assert.equal(sd('افكار عمومیه'), 'Genel düşünceler'); assert.equal(sd('ارباب دانش'), 'Bilgi sahipleri'); assert.equal(sd('مشكلات عظیمه‌دن'), 'Büyük güçlüklerden'); });
+t('E3 Türkçe tamlamaya ve düz cümleye -ı eklenmez', () => { for (const x of ['روسیه دولتی', 'بو كتابی اوقودم', 'قریم اهالیسنك']) assert.ok(!/-y?[ıi]( |$)/.test(oku(x)), oku(x)); });
 console.log('\n' + g + ' geçti, ' + k + ' kaldı'); process.exit(k ? 1 : 0);
