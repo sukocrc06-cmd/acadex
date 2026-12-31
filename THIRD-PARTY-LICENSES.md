@@ -149,6 +149,8 @@ ağaç modelleri Acadex'in kendi çizimidir, dışarıdan model ya da fotoğraf 
 - Osmanlıca sözlük verisi (`ceviri/tarih/sozluk.js`) bir bütün olarak **CC BY-SA 4.0** ile dağıtılır; ayrı dosyadır, uygulama koduna karışmaz. Kaynakları:
   joom/dilacar `ottoDict.csv` (MIT, © 2019 Joomy Korkut, https://github.com/joom/dilacar) · İngilizce Vikisözlük katkıcıları ve Türkçe karşılıklar için Bengü katkıcıları (CC BY-SA 4.0, https://github.com/MiracLight/bengu-sozluk) · Zemberek sözlüğü (Apache-2.0, https://github.com/ahmetaa/zemberek-nlp) · FrequencyWords tr (CC BY-SA 4.0, https://github.com/hermitdave/FrequencyWords) · UD Ottoman Turkish-BOUN (CC BY-SA 4.0, https://github.com/UniversalDependencies/UD_Ottoman_Turkish-BOUN).
   Değişiklik: yazım birleştirildi, seçildi, Acadex karşılıkları eklendi. Aynı depodaki Kanar ve Devellioğlu verisi telifli olduğundan ALINMADI.
+- Osmanlıca okuma modeli (`ceviri/osr/satir.onnx.gz.bin`): PP-OCRv5 arabic rec, © PaddlePaddle Authors, Apache-2.0 (https://github.com/PaddlePaddle/PaddleOCR); DEĞİŞTİRİLDİ, Acadex yapay Osmanlıca satırlarla yeniden eğitti (metin kaynakları arasında CC BY-SA 4.0 UD Turkish Kenet/BOUN/Penn/Tourism; yazı tipleri OFL).
+- ONNX Runtime Web 1.31.1 (`ceviri/osr/ort.wasm.bundle.min.mjs`, `ort-wasm.gz.bin`): MIT, © Microsoft Corporation.
 - `tests/veri/osmanlica-ud.json`: UD Ottoman Turkish-BOUN, CC BY-SA 4.0; yayınlanmaz.
 - Kanun-ı Esasi maddelerinin dizgisi tillgrallert/kanun-i-esasi (CC BY-SA 4.0) ile, Farsça beyitler ganjoor/ganjoor-data ile karşılaştırıldı; metinler kamu malıdır.
 - Yazı tipleri Amiri ve Noto Serif Ottoman Siyaq: SIL OFL 1.1 (Google Fonts'tan yüklenir).

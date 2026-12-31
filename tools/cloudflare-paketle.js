@@ -45,7 +45,7 @@ const gizliTara = (metin) => { const t = String(metin || ''), o = GIZLI.filter((
   (t.match(/eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g) || []).forEach((j) => { try { const p = JSON.parse(Buffer.from(j.split('.')[1], 'base64url').toString('utf8')); if (p && p.role === 'service_role' && o.indexOf('supabase-service-role') < 0) o.push('supabase-service-role'); } catch (e) { /* JWT değil */ } });
   return o; };
 /* Acadex Convert'in hazır motorları (27.12.2026): Emscripten/pdf.js/Tesseract dosyaları Node dalı da içerir ve .pfb/.gz uzantılıdır; tarayıcıya sunulur. Gizli anahtar taraması yine uygulanır. */
-const MOTOR = /^(?:analiz\/convert\/motor|ceviri\/motor|ceviri\/model)\/[\w./-]+\.(js|mjs|wasm|bin|json|gz|pfb|ttf|txt)$/;
+const MOTOR = /^(?:analiz\/convert\/motor|ceviri\/motor|ceviri\/model|ceviri\/osr)\/[\w./-]+\.(js|mjs|wasm|bin|json|gz|pfb|ttf|txt)$/;
 const NODE = /require\(\s*['"](?:node:)?(fs|child_process|vm|path|os)['"]\s*\)|process\.env\b|Deno\.env\b/;
 
 /* yol (dist'e göre, "/" ayraçlı) → null (yayında) ya da dışlanma nedeni */
