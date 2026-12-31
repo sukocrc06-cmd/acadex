@@ -1,0 +1,656 @@
+# yazım|okunuş|günümüz karşılığı — tarih metinlerinde geçen kişi, yer, devlet, makam ve kalıplar · Acadex derlemesi, uzman onayı bekliyor
+خليل|Halil
+حميد|Hamid
+عبدالحميد|Abdülhamid
+محمد|Mehmed
+احمد|Ahmed
+مصطفى|Mustafa
+سليم|Selim
+سليمان|Süleyman
+سلیمان|Süleyman
+مراد|Murad
+بايزيد|Bayezid
+عثمان|Osman
+اورخان|Orhan
+ابراهيم|İbrahim
+محمود|Mahmud
+عبدالمجيد|Abdülmecid
+عبدالعزيز|Abdülaziz
+على|Ali
+حسن|Hasan
+حسين|Hüseyin
+عمر|Ömer
+ابوبكر|Ebubekir
+يوسف|Yusuf
+يعقوب|Yakub
+اسماعيل|İsmail
+اسحق|İshak
+موسى|Musa
+عيسى|İsa
+داود|Davud
+ادريس|İdris
+الياس|İlyas
+خضر|Hızır
+صالح|Salih
+يحيى|Yahya
+زكريا|Zekeriya
+شعبان|Şaban
+رمضان|Ramazan
+رجب|Receb
+راغب|Ragıb
+عاكف|Akif
+عاصم|Asım
+واصف|Vâsıf
+انورى|Enverî
+راشد|Raşid
+نعيما|Naima
+جودت|Cevdet
+صبحى|Subhî
+عزى|İzzî
+لطفى|Lütfî
+رشيد|Reşid
+مدحت|Midhat
+فؤاد|Fuad
+عالى|Âlî
+كامل|Kâmil
+نديم|Nedim
+نابى|Nâbî
+باقى|Bâkî
+فضولى|Fuzûlî
+سنان|Sinan
+صوقوللى|Sokullu
+كوپريلى|Köprülü
+رستم|Rüstem
+سياوش|Siyavuş
+قاسم|Kasım
+طورسون|Tursun
+طورغود|Turgud
+خيرالدين|Hayreddin
+بارباروس|Barbaros
+شمس الدين|Şemseddin
+تيمور|Timur
+چنگيز|Cengiz
+هلاكو|Hülâgû
+كراى|Giray
+شاهين|Şahin
+شاهينكراى|Şahingiray
+دولتكراى|Devletgiray
+سليمكراى|Selimgiray
+صاحبكراى|Sahibgiray
+قاپلانكراى|Kaplangiray
+مسعود|Mesud
+قترينه|Katerina|Katerina (Rus çariçesi)
+قاترينه|Katerina|Katerina (Rus çariçesi)
+پترو|Petro|Petro (Rus çarı)
+مارى|Mari
+ترز|Terez
+يوزف|Yozef
+فرانسوا|Fransuva
+ناپوليون|Napolyon
+بوناپارت|Bonapart
+لويى|Lui
+شارل|Şarl
+فردريك|Frederik
+پوتمكين|Potemkin
+رومانچوف|Rumyantsev
+قريم|Kırım
+قريملو|Kırımlı|Kırımlı
+قريملى|Kırımlı
+روسيه|Rusya
+روسيا|Rusya
+روسيه لو|Rusyalı|Rus
+روسيه‌لو|Rusyalı|Rus
+روسيه‌لى|Rusyalı|Rus
+روس|Rus
+مسقو|Moskov|Moskof, Rus
+مسقوف|Moskof|Rus
+نمچه|Nemçe|Avusturya
+نمچه‌لو|Nemçeli|Avusturyalı
+آوستريا|Avusturya
+اوستريا|Avusturya
+پروسيا|Prusya
+پروسيه|Prusya
+فرانسه|Fransa
+فرانسز|Fransız
+فرنسه|Fransa
+انكلتره|İngiltere
+انكليز|İngiliz
+اسپانيا|İspanya
+اسپانيه|İspanya
+ايتاليا|İtalya
+ونديك|Venedik
+جنويز|Ceneviz
+فلمنك|Felemenk|Hollanda
+لهستان|Lehistan|Polonya
+له|Leh|Polonyalı
+لهلو|Lehli|Polonyalı
+مجار|Macar
+مجارستان|Macaristan
+اسوج|İsveç
+دانيمارقه|Danimarka
+يونان|Yunan
+يونانستان|Yunanistan
+روم|Rum
+رومايلى|Rumeli
+روم ايلى|Rumeli
+روملى|Rumeli
+آناطولى|Anadolu
+اناطولى|Anadolu
+آناطولي|Anadolu
+آوروپا|Avrupa
+اوروپا|Avrupa
+اوروپالو|Avrupalı
+اوروپالى|Avrupalı
+آسيا|Asya
+آفريقا|Afrika
+افريقا|Afrika
+آمريقا|Amerika
+امريقا|Amerika
+ايران|İran
+عجم|Acem|İranlı
+توران|Turan
+هندستان|Hindistan
+چين|Çin
+تاتار|Tatar
+تاتارستان|Tataristan
+چركس|Çerkes
+چركستان|Çerkesistan
+كرجستان|Gürcistan
+كرجى|Gürcü
+داغستان|Dağıstan
+قفقاس|Kafkas
+قفقاسيه|Kafkasya
+ارمنستان|Ermenistan
+ارمنى|Ermeni
+كرد|Kürd
+كردستان|Kürdistan
+عرب|Arab
+عربستان|Arabistan
+عراق|Irak
+مصر|Mısır
+شام|Şam
+حلب|Haleb
+بغداد|Bağdad
+بصره|Basra
+موصل|Musul
+حجاز|Hicaz
+يمن|Yemen
+مكه|Mekke
+مدينه|Medine
+قدس|Kudüs
+تونس|Tunus
+جزاير|Cezayir
+طرابلس|Trablus
+آقكرمان|Akkerman
+اوزى|Özi
+بندر|Bender
+خوتين|Hotin
+اسماعيل|İsmail
+ازاق|Azak
+آزاق|Azak
+كفه|Kefe
+كرچ|Kerç
+يكيقلعه|Yenikale
+قلبرون|Kılburun
+باغچه سراى|Bahçesaray
+باغچه‌سراى|Bahçesaray
+طونه|Tuna
+طورله|Turla
+پروت|Prut
+قينارجه|Kaynarca
+قاينارجه|Kaynarca
+كوچك قينارجه|Küçük Kaynarca
+قوبان|Kuban
+قبارطاى|Kabartay
+بوجاق|Bucak
+بغدان|Boğdan
+افلاق|Eflâk
+اردل|Erdel
+بلغراد|Belgrad
+بوسنه|Bosna
+هرسك|Hersek
+صربستان|Sırbistan
+صرب|Sırb
+قره طاغ|Karadağ
+بلغارستان|Bulgaristan
+بلغار|Bulgar
+آرناود|Arnavud
+ارناود|Arnavud
+آرناودلق|Arnavudluk
+موره|Mora
+كريد|Girit
+قبرص|Kıbrıs
+رودس|Rodos
+سلانيك|Selânik
+ادرنه|Edirne
+بروسه|Bursa
+استانبول|İstanbul
+اسلامبول|İslâmbol
+قسطنطنيه|Kostantiniye|İstanbul
+درسعادت|Dersaadet|İstanbul
+در سعادت|Dersaadet|İstanbul
+آستانه|Âsitane|İstanbul
+اسكدار|Üsküdar
+غلطه|Galata
+بك اوغلى|Beyoğlu
+ايوب|Eyüb
+آيينه لى قواق|Aynalıkavak
+آيينه‌لى|Aynalı
+آينه‌لى|Aynalı
+قواق|kavak
+ازمير|İzmir
+قونيه|Konya
+انقره|Ankara
+آنقره|Ankara
+سيواس|Sivas
+ارضروم|Erzurum
+طربزون|Trabzon
+وان|Van
+قارص|Kars
+ديار بكر|Diyarbekir
+دياربكر|Diyarbekir
+آماسيه|Amasya
+قيصريه|Kayseri
+مرعش|Maraş
+آدنه|Adana
+ارزنجان|Erzincan
+كوتاهيه|Kütahya
+وارنه|Varna
+سلستره|Silistre
+روسجق|Rusçuk
+شمنى|Şumnu
+شوملى|Şumnu
+ويدين|Vidin
+نيكبولى|Niğbolu
+ياش|Yaş
+بكرش|Bükreş
+ويانه|Viyana
+پارس|Paris
+لوندره|Londra
+پترسبورغ|Petersburg
+موسقوه|Moskova
+وارشوه|Varşova
+برلين|Berlin
+قارلوفچه|Karlofça
+پساروفچه|Pasarofça
+زشتوى|Ziştovi
+قره دكز|Karadeniz
+قره‌دكز|Karadeniz
+بحر سياه|Bahr-ı Siyah|Karadeniz
+بحر سفيد|Bahr-ı Sefid|Akdeniz
+آق دكز|Akdeniz
+سوريه|Suriye
+لبنان|Lübnan
+فلسطين|Filistin
+دولت عليه|Devlet-i Aliyye|Osmanlı Devleti
+دولتعليه|Devlet-i Aliyye|Osmanlı Devleti
+دولت علیهٔ عثمانیه|Devlet-i Aliyye-i Osmaniye|Osmanlı Devleti
+سلطنت سنيه|Saltanat-ı Seniyye|Osmanlı saltanatı
+باب عالى|Bâb-ı Âli|hükümet merkezi
+بابعالى|Bâb-ı Âli|hükümet merkezi
+ممالك محروسه|Memâlik-i Mahrûse|Osmanlı ülkesi
+دولتين|devleteyn|iki devlet
+طرفين|tarafeyn|iki taraf
+جانبين|canibeyn|iki taraf
+رئيس افندى|reis efendi|dışişleri işlerine bakan reisülküttap
+رئيس الكتاب|reisülküttab|dışişleri işlerine bakan görevli
+رئيسالكتاب|reisülküttab|dışişleri işlerine bakan görevli
+رئيس|reis|başkan
+صدر اعظم|sadrazam|başbakan
+صدراعظم|sadrazam|başbakan
+صدارت|sadaret|sadrazamlık
+سر عسكر|serasker|başkomutan
+سرعسكر|serasker|başkomutan
+شيخ الاسلام|şeyhülislâm|şeyhülislam
+شيخالاسلام|şeyhülislâm|şeyhülislam
+قپودان|kapudan|kaptan
+قپودان دريا|kapudan-ı derya|donanma komutanı
+دفتردار|defterdar|maliye görevlisi
+قائم مقام|kaimmakam|vekil, kaymakam
+قائممقام|kaimmakam|vekil, kaymakam
+كتخدا|kethüda|vekil, kâhya
+يكيچرى|yeniçeri
+يكيچريلر|yeniçeriler
+سپاهى|sipahi
+اوجاق|ocak
+آغا|ağa
+پاشا|paşa
+بك|bey
+بكلربكى|beylerbeyi
+سنجاق|sancak
+ايالت|eyalet
+ايلچى|elçi
+ايلچيسى|elçisi
+مرخص|murahhas|delege
+ترجمان|tercüman
+پادشاه|padişah
+خنكار|hünkâr
+سلطان|sultan
+خاقان|hakan
+خان|han
+خانلق|hanlık
+خاقانيه|hâkaniye
+قرال|kral
+قراليچه|kraliçe
+چار|çar
+چاريچه|çariçe
+ايمپراطور|imparator
+ايمپراطورلق|imparatorluk
+ايمپراطوريچه|imparatoriçe
+ايمپراطوريچه‌سى|imparatoriçesi
+حكمدار|hükümdar
+محضر|mahzar|toplu dilekçe
+محضرجى|mahzarcı|toplu dilekçe getiren
+تنقيحنامه|tenkihname|düzeltme belgesi
+معاهده|muahede|antlaşma
+معاهده‌نامه|muahedename|antlaşma belgesi
+عهدنامه|ahidname|antlaşma belgesi
+مصالحه|musalaha|barış
+متاركه|mütareke|ateşkes
+مقاوله|mukavele|sözleşme
+مكالمه|mükâleme|görüşme
+مباحثه|mübahase|tartışma
+مناقشه|münakaşa|tartışma
+مذاكره|müzakere|görüşme
+مخابره|muhabere|haberleşme
+محاربه|muharebe|savaş
+محاربات|muharebat|savaşlar
+مخاصمه|muhasama|düşmanlık
+مخاصمت|muhasamat|düşmanlık
+منافرت|münaferet|soğukluk, nefret
+مخالفت|muhalefet|karşı çıkma
+موافقت|muvafakat|uygun bulma
+مداخله|müdahale
+محافظه|muhafaza|koruma
+محاصره|muhasara|kuşatma
+مطالعه|mütalaa|düşünce, görüş
+ملاحظه|mülâhaza|düşünce
+مقدم|mukaddem|önce
+مقدما|mukaddema|önceden
+مؤخرا|muahharan|sonradan
+تقرير|takrir|yazılı bildiri
+تقارير|takarir|bildiriler
+قطعه|kıt'a|adet; parça
+مفصل|mufassal|ayrıntılı
+مشروح|meşruh|açıklamalı
+مضمون|mazmun|anlam, içerik
+مذكور|mezkûr|adı geçen
+مزبور|mezbur|adı geçen
+مرقوم|merkum|adı geçen
+موما اليه|mumaileyh|adı geçen
+مومى اليه|mumaileyh|adı geçen
+مشار اليه|müşarünileyh|adı geçen
+مسطور|mestur|yazılı
+ارباب|erbab|sahipler, bilenler
+دانش|dâniş|bilgi
+بينش|biniş|görüş
+بينش|bîniş|görüş, kavrayış
+آشكار|aşikâr|açık
+واضح|vazıh|açık
+عند|ind|yan, kat
+استصحاب|istishab|yanına alma
+استيلا|istilâ
+تسخير|teshir|ele geçirme
+تملك|temellük|sahip olma
+ضبط|zabt|ele geçirme
+عنوة|anveten|zorla
+دفعة|defaten|bir anda
+سربستيت|serbestiyet|bağımsızlık
+سربستى|serbestî|bağımsızlık
+استقلاليت|istiklâliyet|bağımsızlık
+شروط|şurut|şartlar
+شرائط|şerait|şartlar
+منافى|münafi|aykırı
+موجب|mucib|gerektiren
+حسبيله|hasebiyle|nedeniyle
+مبنى|mebnî|dayanarak
+مبنياً|mebniyyen|dayanarak
+بناءعليه|binaenaleyh|bundan dolayı
+بناء عليه|binaenaleyh|bundan dolayı
+بالاخره|bilâhare|sonunda
+بالآخره|bilâhare|sonunda
+مع مافيه|mamafih|bununla birlikte
+معمافيه|mamafih|bununla birlikte
+مع ذلك|maazalik|bununla birlikte
+على الخصوص|alelhusus|özellikle
+خصوصا|hususa|özellikle
+مثللو|misillü|gibi
+مثللى|misilli|gibi
+طولابى|dolabı|dolabı, düzeni
+طولاب|dolab|dolap, düzen
+تار و پود|târ u pûd|dokunun çözgü ve atkısı
+تار|târ|tel, çözgü
+پود|pûd|atkı ipliği
+قماش|kumaş
+سوء قصد|suikasd|kötü niyet
+سوء|sû'|kötü
+معنوى|manevî|manevi
+بنا|bina|yapı
+امنيه|ümniye|istek, amaç
+اصليه|asliye|asıl (dişil)
+وصول|vusul|varma
+امر طبيعى|emr-i tabiî|doğal iş
+احتمالكه|ihtimal ki|belki
+غلبات|galebat|üstünlükler
+غلبه|galebe|üstünlük
+خطه|hıtta|ülke, bölge
+اهالى|ahali|halk
+اقتضاسنجه|iktizasınca|gereğince
+ربقه|rıbka|bağ
+كردنداده|gerdendâde|boyun eğmiş
+وسعت|vüs'at|genişlik
+كسب|kesb|kazanma
+نفوذ|nüfuz|etki
+سطوت|satvet|ezici güç
+شكوه|şükûh|ululuk
+شوكت|şevket|büyüklük
+فر|fer|parlaklık
+ازاله|izale|giderme
+احتياطكارانه|ihtiyatkârane|temkinlice
+بى قيدى|bîkaydî|ilgisizlik
+بيقيدى|bîkaydî|ilgisizlik
+مشكلات|müşkilât|güçlükler
+ممانعت|mümanaat|engelleme
+مانع|mâni|engel
+مساعد|müsait|uygun
+مجبور|mecbur
+تأنى|teennî|ağırdan alma
+توقف|tevakkuf|durma
+سيل العرم|seylü'l-arim|büyük sel
+سيل|seyl|sel
+حرص|hırs
+طمع|tama|açgözlülük
+سد|sedd|engel
+داعيه|dâiye|istek, niyet
+خميرمايه|hamîrmâye|asıl, maya
+فساد|fesad|bozgunculuk
+انعقاد|in'ikad|yapılma, bağlanma
+قراركير|karargir|kararlaşmış
+كيفيت|keyfiyet|durum
+وجهله|vechile|biçimde
+اولوجهله|ol vechile|o biçimde
+بووجهله|bu vechile|bu biçimde
+اولوقت|ol vakit|o zaman
+اولبابده|ol babda|o konuda
+حقنده|hakkında
+حقيقى|hakikî|gerçek
+حل|hall|çözüm; durum
+حال|hâl|durum
+حالت|hâlet|durum
+بيننده|beyninde|arasında
+طرفندن|tarafından
+سكسان|seksen
+طقسان|doksan
+يتمش|yetmiş
+التمش|altmış
+اون|on
+يكرمى|yirmi
+اوتوز|otuz
+قرق|kırk
+اللى|elli
+يوز|yüz
+بيك|bin
+محرم|Muharrem
+صفر|Safer
+ربيع الاول|Rebiülevvel
+ربيع الاخر|Rebiülâhir
+جمادى الاولى|Cemaziyelevvel
+جمادى الاخره|Cemaziyelâhir
+شوال|Şevval
+ذى القعده|Zilkade
+ذى الحجه|Zilhicce
+ذيالقعده|Zilkade
+ذيالحجه|Zilhicce
+سنه|sene
+غره|gurre|ayın ilk günü
+سلخ|selh|ayın son günü
+اواخر|evâhir|sonları
+اوائل|evâil|başları
+اواسط|evâsıt|ortaları
+قلعه|kal'a|kale
+قلاع|kılâ'|kaleler
+حدود|hudud|sınır
+عساكر|asâkir|askerler
+عسكر|asker
+اردو|ordu
+اردوى همايون|ordu-yı hümayun|padişahın ordusu
+دوننما|donanma
+سفر|sefer
+سفاين|sefâin|gemiler
+سفينه|sefîne|gemi
+محافظ|muhafız
+محافظلق|muhafızlık
+فتح|feth|alma
+غنيمت|ganimet
+مهمات|mühimmat|savaş gereçleri
+ذخيره|zahire|yiyecek
+طوپ|top
+خزينه|hazine
+فرمان|ferman
+خط همايون|hatt-ı hümayun|padişah yazısı
+خط شريف|hatt-ı şerif|padişah yazısı
+تنظيمات|Tanzimat
+مشروطيت|meşrutiyet
+كلنجيه‌دك|gelinceye dek|gelinceye kadar
+وقته‌دك|vakte dek|vakte kadar
+دك|dek|kadar
+كندوسى|kendisi
+كندوسنك|kendisinin
+كندوسنه|kendisine
+كندولرى|kendileri
+كندو|kendi
+اولق|olmak
+ايتدكدنصكره|ettikten sonra
+اولدقدنصكره|olduktan sonra
+صكره|sonra
+صكرا|sonra
+انك|onun
+آنك|onun
+انى|onu
+آنى|onu
+اكا|ona
+آكا|ona
+انده|onda
+بونك|bunun
+بوكا|buna
+بونى|bunu
+شويله|şöyle
+بويله|böyle
+اويله|öyle
+ايكن|iken
+ايدى|idi
+ايمش|imiş
+ديو|diyü|diye
+ديمكله|demekle
+ايله|ile
+اليه|ele
+اله|ele
+كتورمك|getirmek
+كوتورمك|götürmek
+اوخشامق|okşamak
+اوخشه‌مق|okşamak
+كوسترمك|göstermek
+چيقارمق|çıkarmak
+چيقمق|çıkmak
+طوقومق|dokumak
+طوقيمق|dokumak
+چالشمق|çalışmak
+قزانمق|kazanmak
+دوشورمك|düşürmek
+كوندرمك|göndermek
+ويرمك|vermek
+ايشلتمك|işletmek
+اويالامق|oyalamak
+كلمك|gelmek
+كيتمك|gitmek
+بولنمق|bulunmak
+آلمق|almak
+آلنمق|alınmak
+قالمق|kalmak
+كورمك|görmek
+كورنمك|görünmek
+كورشمك|görüşmek
+ايتدرمك|ettirmek
+ايتديرمك|ettirmek
+اولنمق|olunmak
+ايدلمك|edilmek
+قيلمق|kılmak
+بيلمك|bilmek
+بيلدرمك|bildirmek
+طورمق|durmak
+طوتمق|tutmak
+صورمق|sormak
+سويلمك|söylemek
+يازمق|yazmak
+ياپمق|yapmak
+وارمق|varmak
+كچمك|geçmek
+قويمق|koymak
+اورمق|vurmak
+باصمق|basmak
+قاچمق|kaçmak
+كيرمك|girmek
+ايرشمك|erişmek
+طمع|tama|açgözlülük
+روى|rûy|yüz
+و يا|veya|veya
+ويا|veya|veya
+عليه|aliyye|yüce (dişil)
+حكومت|hükûmet
+صورت|suret|biçim, yol
+صورتله|suretle|yoldan, biçimde
+قصد|kasd|niyet
+اثنا|esna|sıra
+اثناسنده|esnasında|sırasında
+جهت|cihet|yön
+سبب|sebeb|neden
+سببيله|sebebiyle|nedeniyle
+واسطه|vasıta|araç
+تعيين|tayin|atama
+نصب|nasb|atama
+عزل|azl|görevden alma
+قتل|katl|öldürme
+وفات|vefat|ölüm
+جلوس|cülûs|tahta çıkma
+خلع|hal'|tahttan indirme
+وزير|vezir
+وزرا|vüzera|vezirler
+علما|ulema|bilginler
+رجال|ricâl|ileri gelenler
+اعيان|âyan|ileri gelenler
+اشرار|eşrar|kötüler
+اختلال|ihtilâl|ayaklanma
+عصيان|isyan|ayaklanma
+بغى|bağy|ayaklanma
+هجوم|hücum
+مهاجمه|muhaceme|saldırı
+انهزام|inhizam|bozgun
+هزيمت|hezimet|bozgun
+ظفر|zafer
+مظفريت|muzafferiyet|zafer
+اسير|esir
+اسرا|üsera|esirler
+تلفات|telefat|kayıplar
+امداد|imdad|yardım
+اعانه|iane|yardım
+خيلى|hayli

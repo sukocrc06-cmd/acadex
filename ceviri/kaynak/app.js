@@ -50,7 +50,7 @@
 
   /* ================= bölümler ================= */
   let B = null, kosu = 0, bekle = null; const kosuyor = () => !!$('.dur') || !!B;
-  const UY = { $, $$, X, oku, yazK, bildir, ana, deftere: (k) => deftere(k), indir: (...a) => indir(...a), git: (s) => git(s) }, TA = TARIHUI(UY), SA = SAGLIKUI(UY);
+  const UY = { $, $$, X, oku, yazK, bildir, ana, deftere: (k) => deftere(k), indir: (...a) => indir(...a), git: (s) => git(s), hesap: () => HESAP }, TA = TARIHUI(UY), SA = SAGLIKUI(UY);
   const SEK = { ceviri: girisCiz, tarih: (b) => TA.ciz(b), latince: latinceCiz, saglik: (b) => SA.ciz(b), defter: defterCiz, belgeler: belgelerCiz }; let yolKapat = null; const yolKur = () => { yolKapat?.(); const e = $('#yol'); yolKapat = e ? YOL.kur(e) : null; };
   function git(s) { kosu++; B = null; yolKapat?.(); yolKapat = null; $('#kutu')?.remove(); const [bs, ic] = String(s).split('/'); $$('#sek button').forEach((b) => (b.dataset.s === bs ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); (SEK[bs] || girisCiz)(ic); $('#sek [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); window.scrollTo(0, 0); if (location.hash !== '#' + s) history.replaceState(null, '', '#' + s); }
 

@@ -3,3 +3,4 @@
 Gerçek baskı satırları (OpenITI arabic_print_data) yalnız ölçüm için kullanıldı, eğitime girmedi; lisansı belirsiz olduğundan depoya konmadı.
 `ort.wasm.bundle.min.mjs`, `ort-wasm.gz.bin`: ONNX Runtime Web (MIT). `sayfa.js`: sayfayı satırlara ayıran kendi kodumuz.
 Matbu nesih içindir; el yazısını (rika, divanî, siyakat) okumaz.
+2. eğitim (31.12.2026): sıkışık dizgi ve küçük/bulanık resim (satır 14–30 piksel) benzetimi eklendi. Sözcükleri `../tarih/bol.js` ayırır.
