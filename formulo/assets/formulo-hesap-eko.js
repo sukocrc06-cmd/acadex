@@ -6,7 +6,7 @@
 (function (W) {
   'use strict';
   var H = W.FORMULO_HESAP, FO = W.FORMULO, DG = FO.dag, A = H.arac, L = A.L, f = A.f, esc = A.esc;
-  var ORNEK = 'satis reklam fiyat\n54 10 9\n55 12 9\n66 15 8\n50 11 10\n68 20 8\n69 18 9\n80 22 7\n57 14 9\n76 25 7\n75 21 8\n60 16 9\n84 27 7';
+  var ORNEK = 'SALES ADS PRICE\n54 10 9\n55 12 9\n66 15 8\n50 11 10\n68 20 8\n69 18 9\n80 22 7\n57 14 9\n76 25 7\n75 21 8\n60 16 9\n84 27 7';
   function oku(m) {
     var S = A.satirlar(m).map(function (s) { return s.split(/[\s;\t]+/).filter(Boolean); }); if (!S.length) A.hata('Veriyi yapıştır.', 'Paste the data.');
     var ad = S[0].some(function (x) { return isNaN(H.sayi(x)); }) ? S.shift() : null, k = S[0] ? S[0].length : 0; if (k < 2) A.hata('En az iki sütun olmalı: önce Y, sonra X.', 'At least two columns are needed: Y first, then X.'); if (k > 6) A.hata('En çok 5 açıklayıcı değişken girebilirsin.', 'Use at most 5 regressors.');

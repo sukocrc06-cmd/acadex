@@ -102,7 +102,7 @@
     app.querySelectorAll('[data-fh-sec]').forEach(function (b) { b.addEventListener('click', function () { sec = b.getAttribute('data-fh-sec'); app.querySelectorAll('[data-fh-sec]').forEach(function (y) { y.setAttribute('aria-pressed', y === b); }); hesapla(); }); });
     q('[data-fh-kopya]').addEventListener('click', function () { if (!son) return; var m = [son.bas].concat(son.sat).map(function (r) { return r.join('\t'); }).join('\n'), b = this, es = b.textContent, t = function () { b.textContent = L('Kopyalandı', 'Copied'); setTimeout(function () { b.textContent = es; }, 1600); }; if (W.navigator.clipboard) W.navigator.clipboard.writeText(m).then(t, function () {}); });
     q('[data-fh-yaz]').addEventListener('click', function () { W.print(); });
-    hesapla();
+    if (x.kur) x.kur(app, form, hesapla); hesapla();   /* x.kur: araca özel arayüz (formulo-hesap-inv.js) */
   }
   W.FORMULO_HESAP = { T: T, bul: bul, html: html, kur: kur, dersIcin: dersIcin, kartHTML: kartHTML, sayi: sayi, ivo: ivo, arac: { L: L, f: f, hata: hata, satirlar: satirlar, esc: esc, dil: dil } };
 })(window);
