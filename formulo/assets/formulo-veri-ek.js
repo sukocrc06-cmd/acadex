@@ -590,7 +590,7 @@
     var D = W.document, t = D.createElement('div'); t.innerHTML = f.h;
     t.querySelectorAll('.fv').forEach(function (e) {
       var k = e.getAttribute('data-v'); if (v[k] == null || !f.v || !f.v[k]) return;
-      var s = sayi(f.v[k].oran ? v[k] / 100 : v[k]);   /* % birimli değişken formüle ondalık girer: 25 % → 0,25 */ if (v[k] < 0) s = '(' + s + ')';
+      var s = sayi(v[k]); if (v[k] < 0) s = '(' + s + ')';
       e.innerHTML = '<span class="' + sinif + '">' + s + '</span>'; e.classList.add('fv-yerine');
       var p = e.previousSibling; while (p && p.nodeType === 3 && !p.textContent.trim()) p = p.previousSibling;
       var carp = false;

@@ -65,7 +65,7 @@ test('dashboard: Formulo kartı Acadingo\'dan sonra, saatlerden önce; bağlant�
   assert.ok(sira[0] > 0 && sira[0] < sira[1] && sira[1] < sira[2]);
   const k = read('formulo/assets/formulo-kart.js');
   assert.match(k, /var KOK = el\.getAttribute\('data-fok-kok'\) \|\| ''/);
-  assert.equal((k.match(/KOK \+ 'index\.html/g) || []).length, 4, 'günün formülü, kaldığın yer (ders yüklü ya da değil) ve boş durum bağlantıları');
+  assert.equal((k.match(/KOK \+ 'index\.html/g) || []).length, 3, 'günün formülü, kaldığın yer ve boş durum bağlantıları');
   assert.match(read('formulo/assets/formulo-kart.css'), /@font-face\{font-family:'LM Roman'[^}]*fonts\/lm-regular\.woff/);
 });
 

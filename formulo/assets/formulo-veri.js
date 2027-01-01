@@ -396,21 +396,5 @@
     newton: { tr: 'Newton-Raphson adımları', en: 'Newton–Raphson steps', d: 'say' }
   };
 
-  /* bölümler ve okudukları dersler (01.01.2027). p: profiles.department değeri. Ders kimlikleri
-     formulo-veri-iktisat*.js, -isletme.js, -finans.js içinde; yüklenmemişse masa onları atlar. */
-  var MUH = ['calc1', 'calc2', 'fiz1', 'fiz2', 'lin', 'dif', 'ist', 'say'];
-  var BOLUMLER = [
-    { id: 'muh', tr: 'Mühendislik', en: 'Engineering', d: MUH, p: ['Computer Engineering', 'Software Engineering', 'Electrical and Electronics Engineering', 'Mechanical Engineering', 'Civil Engineering'] },
-    { id: 'endustri', tr: 'Endüstri Mühendisliği', en: 'Industrial Engineering', d: MUH.concat(['mik', 'mal', 'ure', 'kar', 'fin']), p: ['Industrial Engineering'] },
-    { id: 'iktisat', tr: 'İktisat', en: 'Economics', d: ['ikm', 'ist', 'mik', 'mak', 'eko', 'para', 'uik', 'buy', 'kam', 'fin'], p: ['Economics'] },
-    { id: 'maliye', tr: 'Maliye', en: 'Public Finance', d: ['ikm', 'ist', 'mik', 'mak', 'muh', 'kam', 'ver', 'para', 'fin'], p: ['Public Finance'] },
-    { id: 'isletme', tr: 'İşletme', en: 'Business Administration', d: ['ikm', 'ist', 'mik', 'mak', 'muh', 'paz', 'mal', 'ure', 'kur', 'fin', 'kar'], p: ['Business Administration', 'Accounting and Financial Management'] },
-    { id: 'finans', tr: 'Finans ve Bankacılık', en: 'Finance and Banking', d: ['ikm', 'ist', 'mik', 'mak', 'muh', 'fin', 'kur', 'eko', 'yat', 'tur', 'ban', 'para'], p: ['Banking and Finance'] },
-    { id: 'uticaret', tr: 'Uluslararası Ticaret ve İşletmecilik', en: 'International Trade and Business', d: ['ikm', 'ist', 'mik', 'mak', 'muh', 'uik', 'dis', 'kur', 'paz', 'ure'], p: ['International Trade and Business'] },
-    { id: 'lojistik', tr: 'Uluslararası Ticaret ve Lojistik', en: 'International Trade and Logistics', d: ['ikm', 'ist', 'mik', 'mak', 'muh', 'dis', 'ure', 'uik', 'kar', 'fin'], p: [] },
-    { id: 'ybs', tr: 'Yönetim Bilişim Sistemleri', en: 'Management Information Systems', d: ['ikm', 'ist', 'mik', 'mak', 'muh', 'kur', 'ure', 'kar', 'eko', 'paz'], p: ['Management Information Systems'] },
-    { id: 'siyasal', tr: 'Siyaset Bilimi ve Uluslararası İlişkiler', en: 'Political Science and International Relations', d: ['mik', 'mak', 'ist', 'kam', 'uik', 'buy'], p: ['Political Science and Public Administration', 'International Relations'] }
-  ];
-
-  W.FORMULO = { bolumler: BOLUMLER, dersler: DERSLER, formuller: FORMULLER, lablar: LABLAR, comb: comb, fact: fact, h: { V: V, F: F, R: R, S: S, B: B, OP: OP, u: u, x: x, t: t, f: f, deg: deg } };
+  W.FORMULO = { dersler: DERSLER, formuller: FORMULLER, lablar: LABLAR, comb: comb, fact: fact, h: { V: V, F: F, R: R, S: S, B: B, OP: OP, u: u, x: x, t: t, f: f, deg: deg } };
 })(window);

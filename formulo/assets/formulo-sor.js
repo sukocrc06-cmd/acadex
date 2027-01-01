@@ -48,7 +48,6 @@
     if (!dizin) dizinKur();
     soru = soru.replace(/[A-Za-zθωλμσρ₀-₉′]+[0-9]?\s*[=:]\s*-?[0-9.,e]+/g, ' ');
     var ws = kelimeler(soru); if (!ws.length) return [];
-    /* dersten sonra önce aynı bölümün dersleri */
     return dizin.map(function (x) {
       var p = 0; ws.forEach(function (w) { var kok = w.length > 5 ? w.slice(0, w.length - 2) : w; if (x.ad.indexOf(kok) > -1) p += 3; else if (x.yan.indexOf(kok) > -1) p += 1; });
       if (sade(x.ad).indexOf(sade(soru)) > -1) p += 4; if (x.f.d === ders) p *= 1.5; return { f: x.f, p: p };

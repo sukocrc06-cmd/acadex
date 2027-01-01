@@ -16,11 +16,11 @@
     if (!isFinite(n)) return '—';
     var a = Math.abs(n), s;
     if (a !== 0 && (a >= 1e6 || a < 1e-3)) { var e = Math.floor(Math.log10(a)); s = (+(n / Math.pow(10, e)).toFixed(3)) + ' × 10' + String(e).replace(/-/g, '⁻').replace(/\d/g, function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]; }); }
-    else { s = String(+n.toPrecision(a >= 1000 ? 6 : 4)); if (a >= 1e4) s = s.replace(/^(-?\d+?)(\d{3})(?=\.|$)/, '$1\u202f$2'); }
+    else s = String(+n.toPrecision(4));
     return s.replace('.', ',');
   }
   function gunun(ofset) {
-    var bl = (FO.bolumler || []).filter(function (b) { return b.id === al('bolum', null); })[0], hes = FO.formuller.filter(function (f) { return f.o && (!bl || bl.d.indexOf(f.d) > -1); }), d = new Date(), gun = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+    var hes = FO.formuller.filter(function (f) { return f.o; }), d = new Date(), gun = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
     return hes[((gun * 7 + (ofset || 0)) % hes.length + hes.length) % hes.length];
   }
   function dersBul(id) { return FO.dersler.filter(function (d) { return d.id === id; })[0]; }
@@ -36,18 +36,9 @@
     say: '<path class="e" d="M6 56 C 60 54, 110 34, 154 4"/><path class="t" d="M140 12 L104 46"/>'
   };
 
-  /* İktisat, işletme ve finans verisi yalnız o bölümü seçmiş öğrencide iner (panel hızlı kalsın) */
-  var EK_VERI = ['formulo-veri-iktisat', 'formulo-veri-iktisat-2', 'formulo-veri-isletme', 'formulo-veri-finans'];
-  function ekYukle(kok, son) {
-    var bl = (FO.bolumler || []).filter(function (b) { return b.id === al('bolum', null); })[0]; if (!bl || FO.kur || bl.id === 'muh' || !D.createElement || !D.head) return son();
-    var i = 0, sonra = function () { if (i >= EK_VERI.length) return son(); var s = D.createElement('script'); s.src = kok + 'assets/' + EK_VERI[i++] + '.js'; s.onload = sonra; s.onerror = son; D.head.appendChild(s); }; sonra();
-  }
   function kur() {
     var el = D.querySelector('[data-fok]'); if (!el || !FO) return;
     var KOK = el.getAttribute('data-fok-kok') || ''; /* Acadex masasında: formulo/ */
-    ekYukle(KOK, function () { doldur(el, KOK); });
-  }
-  function doldur(el, KOK) {
     var ofset = 0, f, deg;
     function ciz(anim) {
       f = gunun(ofset); var d = dersBul(f.d);
@@ -83,7 +74,6 @@
     function sonYaz() {
       var s = al('son', null), kut = el.querySelector('[data-fok-son]');
       var ff = s && FO.formuller.filter(function (x) { return x.id === s.id; })[0];
-      if (!ff && s && s.ad && s.dAd) { kut.href = KOK + 'index.html#/' + encodeURIComponent(s.d) + '/' + encodeURIComponent(s.id); kut.innerHTML = '<i style="--c:' + (/^#[0-9A-F]{6}$/i.test(s.renk) ? s.renk : '#0E6F7C') + '"></i><span><small>kaldığın yer</small><b>' + esc(s.dAd) + ' · ' + esc(s.kAd || '') + '</b><span>' + esc(s.ad) + '</span></span><em>→</em>'; return; }   /* dersin verisi panelde yüklü değil */
       if (!ff) { kut.innerHTML = '<span class="fok-son-bos">Henüz çalışmadın. Calculus I ile başla →</span>'; kut.href = KOK + 'index.html#/calc1'; return; }
       var d = dersBul(ff.d), k = d.konular.filter(function (x) { return x.id === ff.k; })[0];
       kut.href = KOK + 'index.html?f=' + ff.id + '#/' + d.id;

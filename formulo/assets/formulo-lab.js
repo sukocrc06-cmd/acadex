@@ -488,5 +488,5 @@
     return S;
   };
 
-  W.FOLAB = LAB; W.FOLAB_fmt = fmt; W.FOLAB_kur = iskelet; W.FOLAB_RENK = RENK;   /* formulo-lab-ek.js */
+  W.FOLAB = LAB; W.FOLAB_fmt = fmt;
 })(window);
