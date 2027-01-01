@@ -1,0 +1,502 @@
+# yazım|okunuş|günümüz karşılığı — Osmanlı tarih nesrinin sık sözcükleri, fiil gövdeleri ve kalıpları (bütün eserlerde geçerli) · Acadex derlemesi, hoca onayı bekliyor
+اولنمق|olunmak|
+اولمق|olmak|
+ایتمك|etmek|
+ایلمك|eylemek|etmek
+ایدلمك|edilmek|
+ایتدرمك|ettirmek|
+اولندرمق|olundurmak|
+بولنمق|bulunmak|
+بیورلمق|buyurulmak|emredilmek
+بیورمق|buyurmak|emretmek
+ویرلمك|verilmek|
+كوندرمك|göndermek|
+كوندرلمك|gönderilmek|
+قالمق|kalmak|
+اوتورمق|oturmak|
+كورنمك|görünmek|
+كورلمك|görülmek|
+كتورمك|getirmek|
+كتورلمك|getirilmek|
+چیقارمق|çıkarmak|
+چیقمق|çıkmak|
+كوسترمك|göstermek|
+كوسترلمك|gösterilmek|
+طوتمق|tutmak|
+طوتلمق|tutulmak|
+آلدانمق|aldanmak|
+الدانمق|aldanmak|
+براقمق|bırakmak|
+دوشورمك|düşürmek|
+قاریشمق|karışmak|
+یازمق|yazmak|
+یازلمق|yazılmak|
+سویلمك|söylemek|
+دینلمك|denilmek|
+ایستمك|istemek|
+كیتمك|gitmek|
+كلمك|gelmek|
+وارمق|varmak|
+آرامق|aramak|
+ارامق|aramak|
+اویاندرمق|uyandırmak|
+یوریمك|yürümek|
+باقمق|bakmak|
+چاغرمق|çağırmak|
+كچمك|geçmek|
+كچورمك|geçirmek|
+قویمق|koymak|
+قویلمق|konulmak|
+اوكرنمك|öğrenmek|
+آكلامق|anlamak|
+اكلامق|anlamak|
+آكلاشلمق|anlaşılmak|
+اكلاشلمق|anlaşılmak|
+باشلامق|başlamak|
+باشلانمق|başlanmak|
+صایلمق|sayılmak|
+طورمق|durmak|
+یاپمق|yapmak|
+یاپلمق|yapılmak|
+آچمق|açmak|
+آچلمق|açılmak|
+دوكمك|dökmek|
+صوقمق|sokmak|
+صوقلمق|sokulmak|
+قاچمق|kaçmak|
+كوره|göre|
+كوندنبرو|günden beri|günden beri
+برو|beri|beri
+صكره|sonra|
+اوكجه|önce|
+اول وقت|ol vakit|o zaman
+امر|emr|buyruk, iş
+كلام|kelâm|söz
+قلعه|kale|
+بك|bey|
+محمد|Mehmed|
+قائمقام|kaymakam|vekil
+مومی الیه|mûmâ-ileyh|adı geçen
+مومی الیها|mûmâ-ileyhâ|adı geçen (kadın)
+مشار الیه|müşârün-ileyh|adı geçen (yüksek rütbeli)
+مرقوم|merkum|adı geçen
+مرقومه|merkume|adı geçen
+مذكور|mezkûr|adı geçen
+مذكوره|mezkûre|adı geçen
+مزبور|mezbur|adı geçen
+مسفور|mesfur|adı geçen (gayrimüslim)
+محافظ|muhafız|kale komutanı
+قومندان|kumandan|komutan
+ایلچی|elçi|
+ترجمان|tercüman|
+مأمور|me'mur|görevli
+مأموریت|me'muriyet|görev
+افاده|ifade|
+تفهیم|tefhim|anlatma
+مسموع|mesmu|işitilmiş
+منافی|münafî|aykırı
+خلاف|hilâf|aykırı
+طور|tavr|davranış
+اطوار|etvar|davranışlar
+حركات|harekât|hareketler
+حركت|hareket|
+ورود|vürud|gelme, ulaşma
+وفا|vefa|sözünde durma
+اقرار|ikrar|kabul, itiraf
+اعتراف|i'tiraf|
+رعایت|riayet|uyma
+لایقیله|lâyıkıyla|gereği gibi
+مراجعت|müracaat|başvurma; dönme
+عهدنامه|ahidname|antlaşma metni
+عهد|ahd|antlaşma, söz|X
+عهدا|ahden|antlaşma gereği
+شرعا|şer'an|dince
+شرع|şer'|din kuralları
+شرعیه|şer'iye|dinle ilgili (dişil sıfat)
+شریعت|şeriat|
+صلح|sulh|barış
+خلیفة المؤمنین|halîfetü'l-mü'minîn|müminlerin halifesi
+امام المسلمین|imâmü'l-müslimîn|Müslümanların imamı
+امیر المؤمنین|emîrü'l-mü'minîn|müminlerin emiri
+شیخ الاسلام|şeyhülislâm|
+رئیس الكتاب|reisülküttab|dışişlerinden sorumlu yüksek görevli
+رئیس|reis|başkan
+خلافتپناه|hilâfet-penah|halifeliğin sığınağı, padişah
+خلافتپناهی|hilâfet-penahî|padişaha ait
+پادشاه|padişah|
+شوكتلو|şevketlü|yüce
+نظارت|nezaret|gözetim
+دیانت|diyanet|dindarlık
+معاملات|muamelât|işlemler, davranışlar
+معامله|muamele|işlem, davranış
+اثنا|esnâ|sıra, an
+قرار|karar|
+ایفا|ifa|yerine getirme
+تعدی|taaddî|saldırı, haksızlık
+تعدیات|taaddiyat|saldırılar
+طاقت|takat|güç|X
+عرض|arz|sunma
+ذات|zat|kişi
+حقیقیه|hakikiye|gerçek (dişil sıfat)
+حقیقی|hakikî|gerçek
+مقتضا|muktezâ|gerek
+اقدام|ikdam|çalışma, girişme
+دفع|def'|uzaklaştırma
+حق|hakk|
+موجب|mucib|sebep olan, gerektiren
+اصل|asl|asıl
+اوان|avan|zamanlar
+آوان|avan|zamanlar
+سربستی|serbestî|serbestlik
+استقلال|istiklâl|bağımsızlık
+حكومت|hükûmet|
+عنوان|unvan|
+ظاهری|zahirî|görünüşteki
+جاسوس|casus|
+واسطه|vasıta|
+فساد|fesad|bozgunculuk
+شكایت|şikâyet|
+ظهور|zuhur|ortaya çıkma
+اختلال|ihtilâl|karışıklık
+فتنه|fitne|
+مداخله|müdahale|karışma
+جانب|canib|taraf
+ماده|madde|mesele
+جهت|cihet|yön, sebep
+بوجهتله|bu cihetle|bu yüzden
+اولجهتله|ol cihetle|o yüzden
+مثللو|misillü|gibi
+كاه|gâh|bazen
+شرق|şark|doğu
+غرب|garb|batı
+مساعد|müsaid|uygun
+وفات|vefat|ölme
+والده|valide|anne
+احتیاط|ihtiyat|tedbir
+احتیاطكار|ihtiyatkâr|tedbirli
+ملاحظه|mülâhaza|düşünce
+ممالك|memalik|ülkeler
+مملكت|memleket|ülke
+تقسیم|taksim|bölme
+صورت|suret|biçim
+خیال|hayal|
+خیالات|hayalât|hayaller
+ضبط|zabt|ele geçirme
+استیلا|istilâ|ele geçirme
+مناسب|münasib|uygun
+قصد|kasd|niyet
+سوء|sû'|kötü
+اجرا|icra|yapma
+مجلس|meclis|toplantı
+مشاوره|müşavere|danışma
+وكیل|vekil|
+وكلا|vükelâ|vekiller, bakanlar
+اتفاقی|ittifakî|
+قبول|kabul|
+تصدیق|tasdik|onaylama
+كدر|keder|üzüntü
+مزاج|mizac|huy, sağlık
+مدت|müddet|süre
+مقدما|mukaddema|daha önce
+ترك|terk|bırakma
+محل|mahal|yer
+عزیمت|azimet|gidiş
+دعوت|davet|
+مذاكره|müzakere|görüşme
+هجوم|hücum|saldırı
+جمهور|cumhur|topluluk; cumhuriyet
+قدیمی|kadimî|eski
+استمداد|istimdad|yardım isteme
+اعانت|ianet|yardım
+معاهده‌نامه|muahedename|antlaşma metni
+باطله|bâtıla|boş, geçersiz
+مقاوله|mukavele|sözleşme
+غایت|gayet|çok
+اوائل|evail|başlar, ilk günler
+اواسط|evasıt|ortalar
+اواخر|evahir|sonlar
+امضا|imza|
+تدارك|tedarik|hazırlama
+تداركات|tedarikat|hazırlıklar
+تشبث|teşebbüs|girişme
+التفات|iltifat|
+اكرام|ikram|
+اهالی|ahali|halk
+نفرت|nefret|
+جسارت|cesaret|
+عسكر|asker|
+بهانه|bahane|
+تعیین|tayin|atama
+تحریك|tahrik|kışkırtma
+تشویق|teşvik|özendirme
+قرنداش|karındaş|kardeş
+قرنداشی|karındaşı|kardeşi
+برادر|birader|kardeş
+مجبور|mecbur|
+حقیقت|hakikat|gerçek|X
+درحال|derhal|hemen
+درون|derun|iç
+خیلی|hayli|çok
+جیش|ceyş|ordu
+عساكر|asakir|askerler
+سردار|serdar|başkomutan
+سرعسكر|serasker|
+وزیر|vezir|
+وزرا|vüzera|vezirler
+صدر|sadr|baş, sadrazam
+صدر اعظم|sadrazam|başbakan
+كتخدا|kethüda|yardımcı, vekil
+دفتردار|defterdar|maliye sorumlusu
+ترسانه|tersane|
+سفیر|sefir|elçi
+سفارت|sefaret|elçilik
+متاركه|mütareke|ateşkes
+محاربه|muharebe|savaş
+محاربات|muharebat|savaşlar
+محاصره|muhasara|kuşatma
+غلبه|galebe|üstün gelme
+هزیمت|hezimet|yenilgi
+مغلوبیت|mağlubiyet|yenilgi
+مظفر|muzaffer|üstün gelmiş
+فتح|feth|
+فتوحات|fütuhat|fetihler
+قتل|katl|öldürme
+اعدام|idam|öldürme
+اسیر|esir|
+اسرا|üsera|esirler
+حبس|habs|hapis
+نفی|nefy|sürgün
+عزل|azl|görevden alma
+معزول|mazul|görevden alınmış
+منصوب|mansub|atanmış
+توجیه|tevcih|verme (rütbe)
+احسان|ihsan|bağış
+انعام|in'am|bağış
+تقدیم|takdim|sunma
+عرضحال|arzuhal|dilekçe
+فرمان|ferman|
+برات|berat|
+مكتوب|mektub|
+نامه|name|mektup
+جواب|cevab|
+سؤال|sual|soru|X
+خبر|haber|
+حوادث|havadis|haberler
+كیفیت|keyfiyet|durum
+احوال|ahval|durumlar
+وقعه|vak'a|olay
+وقایع|vekayi|olaylar
+سنه|sene|yıl
+شهر|şehr|ay
+كون|gün|
+كیجه|gece|
+سفر|sefer|
+موسم|mevsim|
+شتا|şita|kış
+بهار|bahar|
+انقضا|inkıza|sona erme
+ممكن|mümkün|
+محال|muhal|imkânsız
+لازم|lâzım|gerekli
+لزوم|lüzum|gereklilik
+واجب|vacib|gerekli
+تقدیر|takdir|
+تدبیر|tedbir|
+تردد|tereddüd|kararsızlık
+تعلل|taallül|bahane bulma
+مخالفت|muhalefet|karşı çıkma
+موافقت|muvafakat|onaylama
+متابعت|mütabaat|uyma
+اطاعت|itaat|
+عصیان|isyan|
+شقاوت|şekavet|eşkıyalık
+اشقیا|eşkıya|
+رعایا|reaya|halk, uyruk
+تبعه|tebaa|uyruk
+مسلمان|müslüman|
+نصارا|nasara|Hristiyanlar
+كفار|küffar|kâfirler
+دشمن|düşman|
+اعدا|a'dâ|düşmanlar
+دوست|dost|
+دوستانه|dostane|dostça
+خفیه|hafiye|gizli (dişil sıfat)
+علنا|alenen|açıkça
+رسما|resmen|
+حالا|hâlâ|şimdi, hâlâ
+بعده|ba'dehu|sonra
+بعد|ba'd|sonra
+قبل|kabl|önce
+عقبنده|akabinde|hemen ardından
+متعاقبا|müteakiben|ardından
+بالجمله|bi'l-cümle|bütün
+بالآخره|bi'l-âhire|sonunda
+بالكلیه|bi'l-külliye|tümüyle (dişil sıfat)
+فی الحقیقه|fi'l-hakika|gerçekten
+فی الحال|fi'l-hâl|hemen
+فی الجمله|fi'l-cümle|az çok
+علی الخصوص|ale'l-husus|özellikle
+من بعد|min ba'd|bundan sonra
+مع ما فیه|mamafih|bununla birlikte
+عبارت|ibaret|
+مناسبت|münasebet|ilgi
+مملو|memlû|dolu
+متفق|müttefik|
+متفقا|müttefikan|birlikte
+عموم|umum|bütün
+عمومیه|umûmiye|genel (dişil sıfat)
+خصوصیه|hususiye|özel (dişil sıfat)
+اصلیه|asliye|asıl (dişil sıfat)
+سیاسیه|siyasiye|siyasi (dişil sıfat)
+عسكریه|askeriye|askerî (dişil sıfat)
+بحریه|bahriye|denizle ilgili (dişil sıfat)
+علیه عثمانیه|aliye-i Osmaniye|
+دولت علیه|Devlet-i Aliyye|Osmanlı Devleti
+طرف دولت علیه|taraf-ı Devlet-i Aliyye|Osmanlı Devleti tarafı
+باب عالی|Bâbıâlî|hükümet merkezi
+دار السعاده|Dârüssaâde|
+آستانه|Âsitane|İstanbul
+صوغوجق|Soğucak|Kuzey Kafkasya'da bir kale
+طمان|Taman|
+قوبان|Kuban|
+نوغای|Nogay|
+نوغایلو|Nogaylı|
+ینی قلعه|Yenikale|
+یكی قلعه|Yenikale|
+كرش|Kerş|Kerç
+كفه|Kefe|
+اور|Or|
+آزاق|Azak|
+اوزی|Özi|
+بندر|Bender|
+خوتین|Hotin|
+اقكرمان|Akkerman|
+بوغدان|Boğdan|
+افلاق|Eflâk|
+اردل|Erdel|
+بوسنه|Bosna|
+بلغراد|Belgrad|
+موره|Mora|
+كرجستان|Gürcistan|
+داغستان|Dağıstan|
+چركس|Çerkes|
+آبازه|Abaza|
+تاتار|Tatar|
+قازان|Kazan|
+موسقو|Moskov|Rus
+موسقوف|Moskof|Rus
+پترسبورغ|Petersburg|
+قترینه|Katerina|
+پوتمكین|Potemkin|
+ژوزف|Jozef|
+فردریق|Fredrik|
+پروسیا|Prusya|
+اوستریا|Avusturya|
+فرانسه|Fransa|
+انكلتره|İngiltere|
+انكلیز|İngiliz|
+اسپانیا|İspanya|
+ایتالیا|İtalya|
+ونديك|Venedik|
+ونـدیك|Venedik|
+له|Leh|Polonya
+اسوج|İsveç|
+دانیمارقه|Danimarka|
+فلمنك|Felemenk|Hollanda
+امریقا|Amerika|
+اوروپا|Avrupa|
+آوروپا|Avrupa|
+یونان|Yunan|
+روم|Rum|
+بحر سیاه|Bahr-i Siyah|Karadeniz
+بالطق|Baltık|
+طونه|Tuna|
+علیهنده|aleyhinde|karşısında, zararına
+علیهنه|aleyhine|zararına
+علیهمزده|aleyhimizde|
+هرنه|her ne|
+هرنه‌كه|her ne ki|
+هر نه كه|her ne ki|
+بروجهه|bervech-i|... biçimde
+بینلرنده|beyinlerinde|aralarında
+بینلرندن|beyinlerinden|aralarından
+بیننده|beyninde|arasında
+اوزر|üzer|üst
+اوزره|üzere|
+اوزرینه|üzerine|
+اوزرنده|üzerinde|
+كندو|kendi|
+كندوسی|kendisi|
+كندوسنه|kendisine|
+كندوسندن|kendisinden|
+كندوسنك|kendisinin|
+كندوسنی|kendisini|
+بوكا|buna|
+اكا|ona|
+انك|onun|
+آنك|onun|
+انلر|onlar|
+انلرك|onların|
+بونك|bunun|
+شول|şol|şu
+قنغی|hangi|
+نیچون|niçin|
+زیرا|zira|çünkü
+چونكه|çünkü|
+لكن|lâkin|ama
+اما|amma|ama
+یا|ya|
+یاخود|yahud|ya da
+بلكه|belki|
+مكر|meğer|
+اكر|eğer|
+اكرچه|egerçi|her ne kadar
+حتی|hattâ|
+ایمدی|imdi|şimdi, öyleyse
+شمدی|şimdi|
+جمله|cümle|bütün
+نقل|nakl|taşıma, anlatma
+قایق|kayık|
+قایغ|kayığ|
+كاغد|kâğıd|
+ایدیلر|idiler|
+ایمش|imiş|
+سزلر|sizler|
+بزلر|bizler|
+خطابا|hitaben|seslenerek
+مالنده|mealinde|anlamında
+مألنده|mealinde|anlamında
+مآلنده|mealinde|anlamında
+اول اثناده|ol esnada|o sırada
+اول وقته|ol vakte|o zamana
+اول وجهله|ol vechile|o biçimde
+اول طرف|ol taraf|o taraf
+اول طرفده|ol tarafta|o tarafta
+اول طرفدن|ol taraftan|o taraftan
+اول كون|ol gün|o gün
+اول محل|ol mahal|o yer
+اول بابده|ol babda|o konuda
+بو بابده|bu babda|bu konuda
+بوبابده|bu babda|bu konuda
+اول امرده|evvel emirde|ilk önce
+بوكره|bu kere|bu kez
+بو كره|bu kere|bu kez
+بوكیفیت|bu keyfiyet|bu durum
+متصرف|mutasarrıf|sancak yöneticisi
+سنجاق|sancak|
+مدیر|müdür|
+اصدار|ısdar|çıkarma (ferman)
+مضمون|mazmun|içerik
+تابع|tâbi|bağlı
+كیمسه|kimse|
+برقاچ|birkaç|
+نهر|nehr|ırmak
+نظام|nizam|düzen
+جائز|caiz|uygun
+نفوس|nüfus|
+نفر|nefer|kişi
+قدر|kadar|
+امور|umur|işler
+حادثه|hâdise|olay
+كلیت|külliyet|bütünlük
+دفعه|defa|kez

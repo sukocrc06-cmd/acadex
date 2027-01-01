@@ -177,7 +177,7 @@
 قز|kız|kız
 آدم|adam/Âdem|adam
 ادم|adam|adam
-بك|bey/bin|bey
+بك|bey|bey
 بكلر|beyler|beyler
 پاشا|paşa|paşa
 افندی|efendi|efendi
@@ -186,7 +186,7 @@
 سلطان|sultan|sultan
 پادشاه|padişah|padişah
 الله|Allah|Allah
-محمد|Muhammed/Mehmed|Muhammed; Mehmet (kişi adı)
+محمد|Mehmed/Muhammed|Muhammed; Mehmet (kişi adı)
 احمد|Ahmed|Ahmet
 مصطفی|Mustafa|Mustafa
 علی|Ali|Ali
@@ -343,3 +343,4 @@
 سنوی|senevî|yıllık
 سنه‌سی|senesi|yılı
 ینه|yine|yine
+قلعه|kale|kale
