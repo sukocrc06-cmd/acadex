@@ -1,7 +1,8 @@
 /* ==========================================================================
    FORMULO · uygulama (formulo/assets/formulo.js), 08.11.2026
    Görünümler: #/ masa (paftalar) · #/<ders>[/<formül>] ders sayfası · #/deste kayıtlı kartlar
-   · #/hesap[/<tablo>] hesap tabloları (formulo-hesap.js) · #/vaka/<ders> çözümlü vaka (formulo-vaka.js).
+   · #/hesap[/<tablo>] hesap tabloları (formulo-hesap.js) · #/vaka/<ders> çözümlü vaka (formulo-vaka.js)
+   · #/cikti/<ders> program çıktısı okuma (formulo-cikti.js).
    Canlı formül kartı: değişkene dokun → anlamı ve birimi; kaydırıcı → sonuç;
    "kendini dene" → rastgele değerle soru; yıldız → desteye ekle; lab → yan panel.
    Dil TR/EN (localStorage formulo.dil), deste (formulo.deste), son çalışılan (formulo.son).
@@ -15,9 +16,9 @@
   var dil = al('dil', 'tr'), deste = al('deste', []);
   var Y = {
     tr: { anlat: 'Acadia anlatsın', sekF: 'Formüller', sekS: 'Soru havuzu', sekA: 'Acadia’ya sor', masa: 'Masa', deste: 'Deste', formul: 'formül', lab: 'lab', geri: '← Masa', kitap: 'Kaynak kitaplar', konular: 'Konular', hepsi: 'Hepsi', labAc: 'Labda aç', dene: 'Kendini dene', kontrol: 'Kontrol et', yeni: 'Yeni soru', vazgec: 'Kapat', dogru: 'Doğru!', yanlis: 'Olmadı. Doğrusu', cevap: 'Cevabın', ekle: 'Desteye ekle', cikar: 'Desteden çıkar', bos: 'Destende henüz kart yok. Bir formülün yıldızına dokun.', labBos: 'Bir formülde "Labda aç"a dokun ya da aşağıdan bir lab seç.', lablar: 'Lablar', degisken: 'değişkene dokun: anlamı ve birimi', sonuc: 'sonuç', tablo: 'tablo', kapat: 'Kapat',
-      bas1: 'Formül atölyesi', bas2: 'Formüller,', bas3: 'canlı.', vaka: 'Çözümlü vaka', hesapB: 'Hesap tabloları', basP: 'Mühendisliğin sekiz ortak dersi ve finansın iki dersi. Her formülün harfine dokun, değeri kaydır, sonucu ve grafiği anında gör.', ders: 'ders', ac: 'Paftayı aç', antet: ['PROJE', 'ÇİZEN', 'ÖLÇEK', 'TARİH', 'PAFTA'] },
+      bas1: 'Formül atölyesi', bas2: 'Formüller,', bas3: 'canlı.', vaka: 'Çözümlü vaka', cikti: 'Çıktı okuma', hesapB: 'Hesap tabloları', basP: 'Mühendisliğin sekiz ortak dersi ve finansın dört dersi. Her formülün harfine dokun, değeri kaydır, sonucu ve grafiği anında gör.', ders: 'ders', ac: 'Paftayı aç', antet: ['PROJE', 'ÇİZEN', 'ÖLÇEK', 'TARİH', 'PAFTA'] },
     en: { anlat: 'Acadia explains', sekF: 'Formulas', sekS: 'Question pool', sekA: 'Ask Acadia', masa: 'Desk', deste: 'Deck', formul: 'formulas', lab: 'labs', geri: '← Desk', kitap: 'Textbooks', konular: 'Topics', hepsi: 'All', labAc: 'Open in lab', dene: 'Test yourself', kontrol: 'Check', yeni: 'New question', vazgec: 'Close', dogru: 'Correct!', yanlis: 'Not quite. Answer', cevap: 'Your answer', ekle: 'Add to deck', cikar: 'Remove from deck', bos: 'Your deck is empty. Tap a formula’s star.', labBos: 'Tap "Open in lab" on a formula, or pick a lab below.', lablar: 'Labs', degisken: 'tap a variable: meaning and unit', sonuc: 'result', tablo: 'table', kapat: 'Close',
-      bas1: 'Formula workshop', bas2: 'Formulas,', bas3: 'alive.', vaka: 'Worked case', hesapB: 'Calculators', basP: 'Eight shared engineering courses, plus two finance courses. Tap any symbol, slide a value, and watch the result and the graph update.', ders: 'courses', ac: 'Open sheet', antet: ['PROJECT', 'DRAWN BY', 'SCALE', 'DATE', 'SHEET'] }
+      bas1: 'Formula workshop', bas2: 'Formulas,', bas3: 'alive.', vaka: 'Worked case', cikti: 'Read the output', hesapB: 'Calculators', basP: 'Eight shared engineering courses, plus four finance courses. Tap any symbol, slide a value, and watch the result and the graph update.', ders: 'courses', ac: 'Open sheet', antet: ['PROJECT', 'DRAWN BY', 'SCALE', 'DATE', 'SHEET'] }
   };
   var t = function (k) { return Y[dil][k]; };
   var ad = function (o) { return dil === 'en' ? (o.en || o.tr) : o.tr; };
@@ -45,6 +46,8 @@
     dif: '<g class="sm-alan"><path d="M20 30 l10 -6 M50 30 l10 -4 M80 30 l10 0 M110 30 l10 4 M140 30 l10 6 M20 60 l10 -3 M50 60 l10 -1 M80 60 l10 2 M110 60 l10 5 M140 60 l10 8 M20 90 l10 0 M50 90 l10 2 M80 90 l10 5 M110 90 l10 8 M140 90 l10 10"/></g><path class="sm-e sm-coz" d="M14 70 C 60 66, 110 60, 186 20"/>',
     ist: '<path class="sm-e" d="M10 96 C 60 96, 70 14, 100 14 S 140 96, 190 96"/><path class="sm-dolu" d="M70 96 C 78 60, 86 14, 100 14 S 122 60, 130 96 Z"/>',
     say: '<path class="sm-e" d="M10 100 C 70 98, 120 70, 190 10"/><line class="sm-z" x1="6" y1="80" x2="196" y2="80"/><path class="sm-t sm-nr" d="M170 24 L118 80 M118 58 L96 80"/><circle class="sm-n" cx="96" cy="80" r="5"/>',
+    ec1: '<path class="sm-e" d="M16 94L186 20"/><circle class="sm-n" cx="38" cy="72" r="4"/><circle class="sm-n" cx="64" cy="86" r="4"/><circle class="sm-n" cx="94" cy="48" r="4"/><circle class="sm-n" cx="126" cy="60" r="4"/><circle class="sm-n" cx="160" cy="20" r="4"/><path class="sm-z" d="M38 72V84M64 86V73M94 48V60M126 60V46M160 20V31"/>',
+    ec2: '<path class="sm-z" d="M12 60H190"/><path class="sm-e" d="M12 62L26 50L40 42L54 48L68 34L82 40L96 58L110 72L124 66L138 84L152 80L166 92L180 70L190 60"/><circle class="sm-n" cx="68" cy="34" r="5"/>',
     fm: '<circle class="sm-t" cx="100" cy="56" r="40"/><path class="sm-e" d="M66 35A40 40 0 0 1 134 35M126 24L135 36L121 40M134 77A40 40 0 0 1 66 77M74 88L65 76L79 72"/><path class="sm-e" d="M92 42V72M84 54L106 44M84 62L106 52M92 72C106 72 112 66 112 58"/>',
     cf: '<line class="sm-z" x1="12" y1="66" x2="190" y2="66"/><path class="sm-e" d="M28 66V100M66 66V42M104 66V34M142 66V26M178 66V16M22 94L28 102L34 94M60 48L66 40L72 48M98 40L104 32L110 40M136 32L142 24L148 32M172 22L178 14L184 22"/>'
   };
@@ -201,7 +204,7 @@
     var h = '<nav class="fo-yol"><a href="#/">' + t('geri') + '</a><span>' + d.kod + '</span></nav>' +
       '<header class="fo-ders-bas" style="--c:' + d.renk + '"><div><span class="fo-eyb">' + esc(sinifAd(d)) + ' · ' + fs.length + ' ' + t('formul') + '</span><h1 class="fo-h1 fo-h1-k">' + esc(ad(d)) + ' <span>' + esc(altAd(d)) + '</span></h1></div>' +
       '<div class="fo-kitap"><small>' + t('kitap') + '</small>' + d.kitap.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div></header>' +
-      (W.FORMULO_HESAP && W.FORMULO_HESAP.dersIcin(d.id).length ? '<div class="fc-dersh">' + (d.vaka ? '<a class="fc-vaka-ac" href="#/vaka/' + d.vaka + '">' + t('vaka') + '</a>' : '') + '<b>' + t('hesapB') + '</b>' + W.FORMULO_HESAP.dersIcin(d.id).map(function (x) { return '<a href="#/hesap/' + x.id + '">' + esc(ad(x)) + '</a>'; }).join('') + '</div>' : '') +
+      (W.FORMULO_HESAP && W.FORMULO_HESAP.dersIcin(d.id).length ? '<div class="fc-dersh">' + (d.vaka ? '<a class="fc-vaka-ac" href="#/vaka/' + d.vaka + '">' + t('vaka') + '</a>' : '') + (d.cikti ? '<a class="fc-vaka-ac" href="#/cikti/' + d.id + '">' + t('cikti') + '</a>' : '') + '<b>' + t('hesapB') + '</b>' + W.FORMULO_HESAP.dersIcin(d.id).map(function (x) { return '<a href="#/hesap/' + x.id + '">' + esc(ad(x)) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="fo-ders" style="--c:' + d.renk + '"><aside class="fo-konular" aria-label="' + t('konular') + '"><b>' + t('konular') + '</b><button type="button" class="fo-kn" data-kn="" aria-pressed="true">' + t('hepsi') + ' <i>' + fs.length + '</i></button>' +
       d.konular.map(function (k) { var n = fs.filter(function (f) { return f.k === k.id; }).length; return '<button type="button" class="fo-kn" data-kn="' + k.id + '" aria-pressed="false">' + esc(ad(k)) + ' <i>' + n + '</i></button>' + (d.ara && d.ara[k.id] ? '<span class="fc-sinav">' + esc(d.ara[k.id][dil === 'en' ? 1 : 0]) + '</span>' : ''); }).join('') + '</aside>' +
       '<div class="fo-orta"><div class="fo-sekmeler" role="tablist">' + [['F', 'sekF'], ['S', 'sekS'], ['A', 'sekA']].map(function (x, n) { return '<button type="button" role="tab" id="sek-' + x[0] + '" aria-controls="pan-' + x[0] + '" aria-selected="' + (n === 0) + '" data-sekme="' + x[0] + '">' + t(x[1]) + '</button>'; }).join('') + '</div>' + (W.FOPLUS && W.FORMULO_SORU ? W.FOPLUS.sinavBarHTML(d) : '') +
@@ -242,6 +245,7 @@
     else if (yol === 'deste') { app.innerHTML = desteGor(); app.dataset.gorunum = 'deste'; }
     else if (bol[0] === 'hesap' && W.FORMULO_HESAP) { app.innerHTML = W.FORMULO_HESAP.html(bol[1]); app.dataset.gorunum = 'hesap'; W.FORMULO_HESAP.kur(app, bol[1]); }
     else if (bol[0] === 'vaka' && W.FORMULO_VAKA && W.FORMULO_VAKA.D[bol[1]]) { app.innerHTML = W.FORMULO_VAKA.html(bol[1]); app.dataset.gorunum = 'vaka'; W.FORMULO_VAKA.kur(app, bol[1]); }
+    else if (bol[0] === 'cikti' && W.FORMULO_CIKTI && W.FORMULO_CIKTI.D[bol[1]]) { app.innerHTML = W.FORMULO_CIKTI.html(bol[1]); app.dataset.gorunum = 'cikti'; W.FORMULO_CIKTI.kur(app, bol[1]); }
     else { app.innerHTML = masa(); app.dataset.gorunum = 'masa'; }
     if (W.FORMULO_TANITIM) { W.FORMULO_TANITIM.dur(); if (app.dataset.gorunum === 'masa') W.FORMULO_TANITIM.kur(app); }
     app.querySelectorAll('.fo-kart').forEach(kartKur);

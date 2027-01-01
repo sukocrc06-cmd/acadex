@@ -84,7 +84,7 @@
       '<div class="fh" data-fh="' + x.id + '"><form class="fh-form" data-fh-form>' + (x.sec ? '<div class="fh-sec" role="group">' + x.sec.slice(1).map(function (s, i) { return '<button type="button" data-fh-sec="' + s[0] + '" aria-pressed="' + (i === 0) + '">' + esc(L(s[1], s[2])) + '</button>'; }).join('') + '</div>' : '') +
       x.al.map(function (s) { var p = s.split('|'), b = p[3].split('/'); if (p[3] === 'TL/$') b = [p[3]]; return '<label class="fh-al"><span>' + esc(L(p[1], p[2])) + '</span><span class="fh-gir"><input type="text" inputmode="decimal" autocomplete="off" name="' + p[0] + '" value="' + esc(dil() === 'en' ? p[4].replace(',', '.') : p[4]) + '"><em>' + esc(L(b[0], b[1] || b[0])) + '</em></span></label>'; }).join('') +
       (x.m ? '<label class="fh-al fh-metin"><span>' + esc(L(x.m[1], x.m[2])) + '</span><textarea name="' + x.m[0] + '" rows="' + Math.max(3, x.m[3].split('\n').length + 1) + '" spellcheck="false">' + esc(dil() === 'en' ? x.m[3].replace(/(\d),(\d)/g, '$1.$2') : x.m[3]) + '</textarea></label>' : '') +
-      '<p class="fh-hata" data-fh-hata role="alert" hidden></p></form><div class="fh-son"><div class="fh-oz" data-fh-oz aria-live="polite"></div><div class="fh-tab" data-fh-tab tabindex="0"></div><p class="fo-not" data-fh-not hidden></p><div class="fo-kart-alt"><button type="button" class="fo-btn" data-fh-kopya>' + L('Tabloyu kopyala', 'Copy table') + '</button><button type="button" class="fo-btn fo-btn-ince" data-fh-yaz>' + L('Yazdır / PDF', 'Print / PDF') + '</button></div></div></div>' +
+      '<p class="fh-hata" data-fh-hata role="alert" hidden></p></form><div class="fh-son"><div class="fh-oz" data-fh-oz aria-live="polite"></div><div class="fh-tab" data-fh-tab tabindex="0"></div><p class="fo-not" data-fh-not hidden></p><div class="fh-ek" data-fh-ek></div><div class="fo-kart-alt"><button type="button" class="fo-btn" data-fh-kopya>' + L('Tabloyu kopyala', 'Copy table') + '</button><button type="button" class="fo-btn fo-btn-ince" data-fh-yaz>' + L('Yazdır / PDF', 'Print / PDF') + '</button></div></div></div>' +
       '<section class="fh-ilgili"><h2>' + L('İlgili dersler', 'Related courses') + '</h2>' + x.d.map(function (i) { var d = FO.dersler.filter(function (q) { return q.id === i; })[0]; return d ? '<a class="fo-btn fo-btn-ince" href="#/' + i + '">' + esc(L(d.tr, d.en)) + '</a>' : ''; }).join('') + '</section>';
   }
   function kur(app, id) {
@@ -96,7 +96,7 @@
       app.querySelector('.fh-son').classList.remove('fh-soluk');
       q('[data-fh-oz]').innerHTML = son.oz.map(function (o) { return '<span><small>' + esc(o[0]) + '</small><b>' + esc(o[1]) + '</b></span>'; }).join('');
       q('[data-fh-tab]').innerHTML = '<table><thead><tr>' + son.bas.map(function (b) { return '<th scope="col">' + esc(b) + '</th>'; }).join('') + '</tr></thead><tbody>' + son.sat.map(function (r, i) { return '<tr' + (son.vurgu && son.vurgu.indexOf(i) > -1 ? ' class="fh-v"' : '') + '>' + r.map(function (c, j) { return (j ? '<td>' : '<th scope="row">') + esc(c) + (j ? '</td>' : '</th>'); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
-      var n = q('[data-fh-not]'); n.hidden = !son.not; n.textContent = son.not || '';
+      var n = q('[data-fh-not]'); n.hidden = !son.not; n.textContent = son.not || ''; q('[data-fh-ek]').innerHTML = son.ek || '';   /* ek: hazır HTML (formulo-hesap-eko.js, değerler esc'ten geçer) */
     }
     form.addEventListener('input', hesapla); form.addEventListener('submit', function (e) { e.preventDefault(); });
     app.querySelectorAll('[data-fh-sec]').forEach(function (b) { b.addEventListener('click', function () { sec = b.getAttribute('data-fh-sec'); app.querySelectorAll('[data-fh-sec]').forEach(function (y) { y.setAttribute('aria-pressed', y === b); }); hesapla(); }); });
@@ -104,5 +104,5 @@
     q('[data-fh-yaz]').addEventListener('click', function () { W.print(); });
     hesapla();
   }
-  W.FORMULO_HESAP = { T: T, bul: bul, html: html, kur: kur, dersIcin: dersIcin, kartHTML: kartHTML, sayi: sayi, ivo: ivo };
+  W.FORMULO_HESAP = { T: T, bul: bul, html: html, kur: kur, dersIcin: dersIcin, kartHTML: kartHTML, sayi: sayi, ivo: ivo, arac: { L: L, f: f, hata: hata, satirlar: satirlar, esc: esc, dil: dil } };
 })(window);

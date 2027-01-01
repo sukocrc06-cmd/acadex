@@ -27,7 +27,7 @@
         if (f && f.o && f.v) {
           var d = {}; Object.keys(f.v).forEach(function (k) { d[k] = f.v[k].val; }); r = f.o.f(v); r0 = f.o.f(d);
           if (isFinite(r)) { var o = Z(Math.abs(r) / (Math.abs(r) + Math.abs(r0 || 1))), b = 140 * o;
-            h += '<g data-r="sonuc"><rect class="fs-cizgi fs-kesik" x="298" y="24" width="12" height="140" rx="2"/><rect class="fs-dik fs-dik-on" x="299" y="' + (164 - b).toFixed(1) + '" width="10" height="' + b.toFixed(1) + '"/>' + yz(318, 182, FO.os(f.o.s).replace(/<sub>/g, '<tspan font-size="9">').replace(/<\/sub>/g, '</tspan>'), 'end') + '</g>'; }
+            h += '<g data-r="sonuc"><rect class="fs-cizgi fs-kesik" x="298" y="24" width="12" height="140" rx="2"/><rect class="fs-dik fs-dik-on" x="299" y="' + (164 - b).toFixed(1) + '" width="10" height="' + b.toFixed(1) + '"/>' + yz(318, 182, FO.os(f.o.s).replace(/<span[^>]*>(.)<\/span>/g, '$1').replace(/<sub>/g, '<tspan font-size="9">').replace(/<\/sub>/g, '</tspan>'), 'end') + '</g>'; }
         }
         return h;
       }, an: an };
@@ -80,6 +80,15 @@
   ekle('getiri', ['Yatay eksen vade, dikey eksen faiz. Beklenti değişince eğri döner.', 'Maturity runs across, yield runs up. When expectations change, the curve tilts.'],
     function () { return eksen(L('vade', 'maturity'), L('faiz', 'yield')) + cz('M44 120C100 80 180 70 276 66', 'fs-cizgi', 'e') + top(276, 66, 'n', 5); },
     function (s, v, t) { var k = Math.cos(t * .7), y = 96 - 42 * k, b = 96 + 30 * k; set($a(s, 'e'), { d: 'M44 ' + b.toFixed(1) + 'C100 ' + (96 - 20 * k).toFixed(1) + ' 180 ' + (y + 6).toFixed(1) + ' 276 ' + y.toFixed(1) }); set($a(s, 'n'), { cy: y }); });
+  ekle('tepe', ['Değer önce artıyor, tepeye varıyor, sonra düşüyor. Tepede teğet yatay: eğim sıfır.', 'The value rises, peaks, then falls. At the top the tangent is flat: slope zero.'],
+    function () { return eksen(' ', '') + egri(function (x) { return 166 - 130 * (1 - Math.pow((x - 160) / 122, 2)); }, 38, 282) + cz('M130 36H190', 'fs-ar', 'tg') + top(160, 36, 'n', 6); },
+    function (s, v, t) { var x = 160 + 100 * Math.cos(t * .8), y = 166 - 130 * (1 - Math.pow((x - 160) / 122, 2)), m = 260 * (x - 160) / 122 / 122; set($a(s, 'n'), { cx: x, cy: y }); set($a(s, 'tg'), { d: 'M' + (x - 26).toFixed(1) + ' ' + (y - 26 * m).toFixed(1) + 'L' + (x + 26).toFixed(1) + ' ' + (y + 26 * m).toFixed(1) }); });
+  ekle('zamanseri', ['Seri zamanla dalgalanıyor; düz çizgi ortalamayı, sarı nokta bugünü gösteriyor.', 'The series fluctuates over time; the straight line is its mean and the dot is today.'],
+    function () { return eksen('t', 'y') + cz('M34 92H284', 'fs-ar fs-kesik') + cz('M34 92', 'fs-cizgi', 'e') + top(34, 92, 'n', 5); },
+    function (s, v, t) { var n = Math.max(0, Math.min(60, (t % 8) * 10)), d2 = '', x, y; for (var i = 0; i <= n; i++) { x = 34 + 250 * i / 60; y = 92 - 26 * Math.sin(i * .42) - 14 * Math.sin(i * 1.3 + 1); d2 += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } set($a(s, 'e'), { d: d2 || 'M34 92' }); set($a(s, 'n'), { cx: x, cy: y }); });
+  ekle('sigmoid', ['Olasılık 0 ile 1 arasında kalıyor; ortada hızlı, uçlarda yavaş değişiyor.', 'Probability stays between 0 and 1: fast in the middle, slow at the ends.'],
+    function () { return eksen('x', 'P') + cz('M34 30H284M34 160H284', 'fs-ar fs-kesik') + egri(function (x) { return 160 - 130 / (1 + Math.exp(-(x - 160) / 22)); }, 36, 284) + yz(28, 34, '1', 'end') + yz(28, 164, '0', 'end') + top(160, 95, 'n', 6); },
+    function (s, v, t) { var x = 160 + 110 * Math.sin(t * .8); set($a(s, 'n'), { cx: x, cy: 160 - 130 / (1 + Math.exp(-(x - 160) / 22)) }); });
   var NK = [[50, 140], [76, 128], [98, 138], [120, 108], [142, 116], [166, 88], [190, 96], [214, 62], [240, 70], [264, 44]];
   ekle('npvegri', ['İskonto oranı arttıkça NPV düşüyor. Eğrinin sıfırı kestiği yer IRR.', 'As the discount rate rises, NPV falls. Where the curve crosses zero is the IRR.'],
     function () { return cz('M34 14V176M34 110H284', 'fs-zemin') + yz(30, 26, 'NPV', 'end') + yz(284, 126, 'r', 'end') + egri(function (x) { return 150 - 11000 / (x + 50); }, 40, 280) + cz('M40 110V28', 'fs-ar fs-kesik', 'iz') + top(40, 28, 'n', 6) + top(225, 110, '', 5) + yz(225, 100, 'IRR', 'middle'); },
@@ -96,4 +105,22 @@
   ekle('basamak', ['Ucuz kaynak bitince sıradaki daha pahalı. Sermaye maliyeti basamak basamak yükseliyor.', 'When cheap funds run out, the next source costs more. The cost of capital climbs in steps.'],
     function () { return eksen(L('yeni sermaye', 'new capital'), 'WACC') + cz('M34 132H124V92H204V52H284') + cz('M124 132V170M204 92V170', 'fs-ar fs-kesik') + top(34, 132, 'n', 6); },
     function (s, v, t) { var x = 34 + 246 * yum(Z((t % 8) / 6.5)); set($a(s, 'n'), { cx: x, cy: x < 124 ? 132 : x < 204 ? 92 : 52 }); });
+  ekle('ret', ['İki kuyruktaki taralı alan ret bölgesi. İstatistik oraya düşerse sıfır hipotezi reddedilir.', 'The shaded tails are the rejection region. If the statistic lands there, the null is rejected.'],
+    function () { var g = function (x) { return 166 - 130 * Math.exp(-Math.pow((x - 159) / 46, 2) / 2); }, k = function (a, b) { var s = 'M' + a + ' 166'; for (var x = a; x <= b; x += 4) s += 'L' + x + ' ' + g(x).toFixed(1); return s + 'L' + b + ' 166Z'; }; return cz('M30 166H290', 'fs-zemin') + dolu(k(30, 70)) + dolu(k(248, 288)) + egri(g, 30, 288) + yz(159, 184, '0', 'middle') + yz(48, 142, L('ret', 'reject'), 'middle') + yz(272, 142, L('ret', 'reject'), 'middle') + cz('M159 166V40', 'fs-ar fs-kesik') + top(159, 166, 'n', 6); },
+    function (s, v, t) { set($a(s, 'n'), { cx: 159 + 112 * Math.sin(t * .7) }); });
+  ekle('yelpaze', ['Noktalar sağa doğru yelpaze gibi açılıyor: hata varyansı sabit değil, büyüyor.', 'The points fan out to the right: the error variance is not constant, it grows.'],
+    function () { var h = eksen('X', 'Y') + cz('M40 140L280 60') + cz('M40 138L280 14M40 142L280 108', 'fs-ar fs-kesik'), e = [.4, -.7, .6, -.3, .9, -.8, .2, -.9, .8, -.5, .95, -.85, .3, -.4]; e.forEach(function (_, i) { h += top(48 + i * 17, 100, 'p' + i, 4); }); return h; },
+    function (s, v, t) { var e = [.4, -.7, .6, -.3, .9, -.8, .2, -.9, .8, -.5, .95, -.85, .3, -.4], u = yum(Z((t % 7) / 3)); e.forEach(function (q, i) { var x = 48 + i * 17; set($a(s, 'p' + i), { cy: 140 - (x - 40) / 3 - q * (2 + (x - 40) * .18) * u }); }); });
+  ekle('gecikme', ['İlk etki en büyük; sonraki dönemlerde küçülerek sürüyor. Çubukların toplamı uzun dönem etkisi.', 'The first effect is largest; later ones fade. The bars add up to the long-run effect.'],
+    function () { var h = cz('M30 168H288', 'fs-zemin') + yz(284, 184, L('dönem', 'period'), 'end'); for (var i = 0; i < 8; i++) h += '<rect class="fs-dik' + (i ? '' : ' fs-dik-on') + '" data-a="b' + i + '" x="' + (38 + i * 30) + '" y="168" width="20" height="0"/>'; return h; },
+    function (s, v, t) { for (var i = 0; i < 8; i++) { var hh = 130 * Math.pow(.66, i) * yum(Z(t % 8 - i * .5)); set($a(s, 'b' + i), { y: 168 - hh, height: hh }); } });
+  ekle('doygun', ['Eğri önce hızlı, sonra yavaş değişiyor: aynı artışın etkisi giderek küçülüyor.', 'The curve changes fast at first, then slowly: the same increase matters less and less.'],
+    function () { return eksen('X', 'Y') + egri(function (x) { return 166 - 27 * Math.log(1 + (x - 34) / 3); }, 34, 284) + top(34, 166, 'n', 6) + cz('M34 166', 'fs-ar fs-kesik', 'iz'); },
+    function (s, v, t) { var x = 40 + 238 * dal(t, 9), y = 166 - 27 * Math.log(1 + (x - 34) / 3); set($a(s, 'n'), { cx: x, cy: y }); set($a(s, 'iz'), { d: 'M34 ' + y.toFixed(1) + 'H' + x.toFixed(1) + 'V170' }); });
+  ekle('did', ['Kesikli çizgi, uygulama olmasaydı gidilecek yol. Aradaki fark uygulamanın etkisi.', 'The dashed line is the path without the treatment. The gap is the treatment effect.'],
+    function () { return eksen(L('zaman', 'time'), 'Y') + cz('M50 150L260 116') + cz('M50 110L155 93L260 30') + cz('M155 93L260 76', 'fs-ar fs-kesik') + cz('M155 20V170', 'fs-ar fs-kesik') + yz(54, 164, L('karşılaştırma', 'control')) + yz(54, 90, L('uygulanan', 'treated')) + cz('M268 76V34', 'fs-ok', 'o') + yz(262, 64, L('etki', 'effect'), 'end'); },
+    function (s, v, t) { set($a(s, 'o'), { d: 'M268 76V' + (76 - 42 * yum(Z((t % 5) / 2))).toFixed(1) }); });
+  ekle('arac', ['Araç yalnız X üzerinden Y’ye ulaşır. Gizli etken hem X’i hem Y’yi oynatır ama araca dokunmaz.', 'The instrument reaches Y only through X. The hidden factor moves both X and Y but does not touch the instrument.'],
+    function () { return kutu(18, 110, 56, 36, 'Z') + kutu(118, 110, 56, 36, 'X') + kutu(222, 110, 56, 36, 'Y') + yz(46, 164, L('araç', 'instrument'), 'middle') + '<circle class="fs-cizgi fs-kesik" cx="198" cy="40" r="20"/>' + yz(198, 45, 'u', 'middle') + yz(226, 30, L('gizli etken', 'hidden factor')) + cz('M76 128H114M176 128H218', 'fs-ok') + cz('M184 55L152 106M212 55L244 106', 'fs-ar fs-kesik') + top(76, 128, 'n', 5); },
+    function (s, v, t) { var u = (t * .4) % 1; set($a(s, 'n'), { cx: 76 + 142 * u, cy: 128 }); });
 })(window);

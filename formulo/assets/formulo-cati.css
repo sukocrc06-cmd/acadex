@@ -93,3 +93,37 @@
 .fvk-adim .fh-tab{margin:0}
 @media (max-width:900px){.fvk{grid-template-columns:minmax(0,1fr)}.fvk-dosya{position:static}.fc-sinav{flex:none;align-self:center;margin:0}}
 @media print{.fvk{display:block}.fvk-adim form{display:none}}
+/* kendi verinle regresyon: ek tablolar ve saçılım */
+.fh-ek:empty{display:none}
+.fh-ek{min-width:0;margin-top:8px}
+.fh-alt{margin:24px 0 10px;font:700 17px/1.3 'Bricolage Grotesque',sans-serif}
+.fh-svg{display:block;width:100%;max-width:720px;border:1px solid var(--kenar);border-radius:10px;background:var(--yuzey)}
+.fh-svg path{fill:none;stroke-width:1.5}.fh-svg .e{stroke:var(--soluk)}.fh-svg .a{stroke:#E07035;stroke-dasharray:3 3}.fh-svg .d{stroke:#7C6BC4;stroke-width:3}
+.fh-svg circle{fill:#2A9BB5;stroke:#fff;stroke-width:1.5}.fh-svg text{font:500 13px 'JetBrains Mono',monospace;fill:var(--soluk)}
+/* çıktı okuma */
+.fck{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+.fck-kagit{position:sticky;top:86px;display:grid;gap:14px;padding:18px;border:1px solid var(--kenar);border-radius:10px;background:var(--yuzey);min-width:0}
+.fck-oz{margin:0;font-size:15px;line-height:1.55}
+.fck-sar{overflow-x:auto;padding:14px 16px;background:#fff;border:1px solid var(--kenar);border-radius:4px;color:#1E2A44}
+.fck-ust{margin:0 0 10px;font:500 13px/1.6 'JetBrains Mono',monospace}
+.fck-t{width:100%;border-collapse:collapse;font:500 13px/1.5 'JetBrains Mono',monospace;border-top:3px double #1E2A44;white-space:nowrap}
+.fck-t + .fck-t{margin-top:12px}
+.fck-t caption{text-align:left;padding:4px 0;font-weight:700}
+.fck-t thead th{border-bottom:1px solid #1E2A44}
+.fck-t th,.fck-t td{padding:4px 8px;text-align:right;font-weight:500}
+.fck-t th[scope=row],.fck-t th:first-child{text-align:left}
+.fck-bos{display:inline-block;min-width:30px;padding:1px 9px;border-radius:5px;background:var(--fosfor);color:var(--fosfor-y);font:700 14px 'JetBrains Mono',monospace;text-align:center}
+.fck-dolu{background:rgba(47,163,107,.18);color:#1c7a4c}
+.fck-satir{display:grid;gap:8px;padding:10px 0;border-top:1px dashed var(--kenar)}
+.fck-satir:first-of-type{border-top:0;padding-top:0}
+.fck-soru{display:grid;gap:8px;margin:0;padding:12px 0 4px;border:0;border-top:1px dashed var(--kenar);min-width:0}
+.fck-soru legend{float:left;width:100%;padding:0;font-weight:700;font-size:15.5px;line-height:1.45}
+.fck-soru button{min-height:44px;padding:9px 14px;text-align:left;border:1px solid var(--kenar);border-radius:8px;background:var(--zit);color:var(--murekkep);font-size:14.5px;line-height:1.4;cursor:pointer}
+.fck-soru button:hover{border-color:var(--murekkep)}
+.fck-soru .fck-d{border-color:#2FA36B;background:rgba(47,163,107,.14)}.fck-soru .fck-y{border-color:#C2521D;background:rgba(194,82,29,.1)}
+@media (max-width:1000px){.fck{grid-template-columns:minmax(0,1fr)}.fck-kagit{position:static}}
+@media (max-width:760px){.fck-t{font-size:12px}.fck-sar{padding:10px}}
+/* şapkalı ve çizgili harfler (β̂, X̄) */
+.fc-u{position:relative;display:inline-block;line-height:1}
+.fc-u::after{content:attr(data-u);position:absolute;left:0;right:-.06em;bottom:.24em;text-align:center;font-style:normal;line-height:1;pointer-events:none}
+.fc-u[data-u="¯"]::after{bottom:.2em}

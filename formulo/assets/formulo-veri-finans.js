@@ -26,6 +26,9 @@
     }
     return o;
   }
+  /* β̂, X̄ gibi şapkalı ve çizgili harfler: yazı tipi birleşik işareti kaydırdığı için işaret CSS ile konur (.fc-u) */
+  function sapka(s) { return s.replace(/([^<>&;\s])([\u0302\u0304])/g, function (_, c, u) { return '<span class="fc-u" data-u="' + (u === '\u0302' ? 'ˆ' : '¯') + '">' + c + '</span>'; }); }
+  if (FO.os) { var os0 = FO.os; FO.os = function (s) { return sapka(os0(s)); }; }
   function iki(s) { var p = s.split('|'); return { tr: p[0], en: p[1] || p[0] }; }
   function birim(o, u) { var p = u.split('|'); o.u = p[0]; if (p[1]) o.uu = p; if (u === '%') o.oran = true; }
   /* ders ekle: FO.kur(ders, [[id, hafta, tr, en, formül, değişkenler, [s, tr, en, birim, f], ek], …]) */
@@ -33,7 +36,7 @@
     FO.dersler.push(d);
     L.forEach(function (a) {
       var ek = a[7] || {}, f = { id: d.id + '-' + a[0], d: d.id, k: a[1], tr: a[2], en: a[3] };
-      if (a[4]) f.h = yaz(a[4]);
+      if (a[4]) f.h = sapka(yaz(a[4]));
       if (a[5]) { f.v = {}; a[5].split(';').forEach(function (s) { var p = s.trim().split(':'), v = { tr: p[1], en: p[2], min: +p[4], max: +p[5], st: +p[6], val: +p[7] }; birim(v, p[3]); f.v[p[0]] = v; }); }
       if (a[6]) { f.o = { s: a[6][0], tr: a[6][1], en: a[6][2], f: a[6][4] }; birim(f.o, a[6][3]); delete f.o.oran; }
       if (ek.a) f.anl = ek.a.split('#').map(iki);

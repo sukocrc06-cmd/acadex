@@ -93,4 +93,5 @@
     function (v, L, f) { var a = af(v)(v.g), i = bk(v); return [[L('AFN (bu yılki satışın yüzdesi)', 'AFN (% of this year’s sales)'), f(a, 1) + '%'], [L('dış kaynaksız en hızlı büyüme', 'fastest growth without outside funds'), i >= 0 && isFinite(i) ? f(i, 1) + '%' : L('sınırsız', 'unlimited')], [L('durum', 'status'), a > 0 ? L('dış kaynak gerekli', 'outside funds needed') : L('fazla nakit', 'surplus')]]; });
   function af(v) { return function (g) { return (v.A - v.L) * g / 100 - v.m * v.b * (1 + g / 100); }; }
   function bk(v) { var k = v.m * v.b; return v.A - v.L - k > 0 ? 100 * k / (v.A - v.L - k) : Infinity; }
+  W.FOLAB_tanim = lab;   /* formulo-lab-eko.js */
 })(window);
