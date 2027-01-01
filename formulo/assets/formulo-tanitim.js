@@ -14,7 +14,7 @@
   function dil() { return (W.FORMULO_APP && W.FORMULO_APP.dil()) || 'tr'; }
   var Y = {
     tr: { adimlar: [
-        ['mutlu', 'selam', 'Merhaba! Ben Profesör Acadia. Formulo’da mühendisliğin ortak derslerini birlikte çalışacağız.'],
+        ['mutlu', 'selam', 'Merhaba! Ben Profesör Acadia. Formulo’da derslerini birlikte çalışacağız.'],
         ['odakli', 'isaret', 'Her formülü tahtaya yazar, şeklini çizer, adım adım anlatırım.'],
         ['odakli', 'isaret', 'Değerleri kaydır; sonuç da şekil de anında değişir.'],
         ['dusunuyor', 'dusun', 'Soru havuzu bitmez: kolaydan zora, ipucu ve adım adım çözümle.'],
@@ -22,7 +22,7 @@
         ['kutlama', 'zipla', 'Hazırsan bir ders seç, başlayalım!']],
       atla: 'Atla', izle: 'Tanıtımı izle', basla: 'Başla', soru: 'v₀ iki katına çıkarsa R ne olur?', sen: 'menzil nedir?', cevap: 'Yatay menzil: aynı yüksekliğe düşen atışta topun gittiği uzaklık.', orta: 'Orta', hadi: 'Hadi başlayalım!', etiket: 'Formulo tanıtımı' },
     en: { adimlar: [
-        ['mutlu', 'selam', 'Hi! I’m Professor Acadia. In Formulo we’ll study the shared engineering courses together.'],
+        ['mutlu', 'selam', 'Hi! I’m Professor Acadia. In Formulo we’ll study your courses together.'],
         ['odakli', 'isaret', 'I write each formula on the board, draw its figure and explain it step by step.'],
         ['odakli', 'isaret', 'Slide the values; the result and the figure change instantly.'],
         ['dusunuyor', 'dusun', 'The question pool never runs out: easy to hard, with hints and worked solutions.'],

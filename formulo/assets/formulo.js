@@ -1,6 +1,7 @@
 /* ==========================================================================
    FORMULO · uygulama (formulo/assets/formulo.js), 08.11.2026
-   Görünümler: #/ masa (8 pafta) · #/<ders> ders sayfası · #/deste kayıtlı kartlar.
+   Görünümler: #/ masa (paftalar) · #/<ders>[/<formül>] ders sayfası · #/deste kayıtlı kartlar
+   · #/hesap[/<tablo>] hesap tabloları (formulo-hesap.js) · #/vaka/<ders> çözümlü vaka (formulo-vaka.js).
    Canlı formül kartı: değişkene dokun → anlamı ve birimi; kaydırıcı → sonuç;
    "kendini dene" → rastgele değerle soru; yıldız → desteye ekle; lab → yan panel.
    Dil TR/EN (localStorage formulo.dil), deste (formulo.deste), son çalışılan (formulo.son).
@@ -14,21 +15,21 @@
   var dil = al('dil', 'tr'), deste = al('deste', []);
   var Y = {
     tr: { anlat: 'Acadia anlatsın', sekF: 'Formüller', sekS: 'Soru havuzu', sekA: 'Acadia’ya sor', masa: 'Masa', deste: 'Deste', formul: 'formül', lab: 'lab', geri: '← Masa', kitap: 'Kaynak kitaplar', konular: 'Konular', hepsi: 'Hepsi', labAc: 'Labda aç', dene: 'Kendini dene', kontrol: 'Kontrol et', yeni: 'Yeni soru', vazgec: 'Kapat', dogru: 'Doğru!', yanlis: 'Olmadı. Doğrusu', cevap: 'Cevabın', ekle: 'Desteye ekle', cikar: 'Desteden çıkar', bos: 'Destende henüz kart yok. Bir formülün yıldızına dokun.', labBos: 'Bir formülde "Labda aç"a dokun ya da aşağıdan bir lab seç.', lablar: 'Lablar', degisken: 'değişkene dokun: anlamı ve birimi', sonuc: 'sonuç', tablo: 'tablo', kapat: 'Kapat',
-      bas1: 'Mühendislik formül atölyesi', bas2: 'Formüller,', bas3: 'canlı.', basP: 'Calculus’tan sayısal yöntemlere sekiz ortak ders. Her formülün harfine dokun, değeri kaydır, sonucu ve grafiği anında gör.', ders: 'ders', ac: 'Paftayı aç', antet: ['PROJE', 'ÇİZEN', 'ÖLÇEK', 'TARİH', 'PAFTA'] },
+      bas1: 'Formül atölyesi', bas2: 'Formüller,', bas3: 'canlı.', vaka: 'Çözümlü vaka', hesapB: 'Hesap tabloları', basP: 'Mühendisliğin sekiz ortak dersi ve finansın Corporate Finance dersi. Her formülün harfine dokun, değeri kaydır, sonucu ve grafiği anında gör.', ders: 'ders', ac: 'Paftayı aç', antet: ['PROJE', 'ÇİZEN', 'ÖLÇEK', 'TARİH', 'PAFTA'] },
     en: { anlat: 'Acadia explains', sekF: 'Formulas', sekS: 'Question pool', sekA: 'Ask Acadia', masa: 'Desk', deste: 'Deck', formul: 'formulas', lab: 'labs', geri: '← Desk', kitap: 'Textbooks', konular: 'Topics', hepsi: 'All', labAc: 'Open in lab', dene: 'Test yourself', kontrol: 'Check', yeni: 'New question', vazgec: 'Close', dogru: 'Correct!', yanlis: 'Not quite. Answer', cevap: 'Your answer', ekle: 'Add to deck', cikar: 'Remove from deck', bos: 'Your deck is empty. Tap a formula’s star.', labBos: 'Tap "Open in lab" on a formula, or pick a lab below.', lablar: 'Labs', degisken: 'tap a variable: meaning and unit', sonuc: 'result', tablo: 'table', kapat: 'Close',
-      bas1: 'Engineering formula workshop', bas2: 'Formulas,', bas3: 'alive.', basP: 'Eight shared courses, from Calculus to numerical methods. Tap any symbol, slide a value, and watch the result and the graph update.', ders: 'courses', ac: 'Open sheet', antet: ['PROJECT', 'DRAWN BY', 'SCALE', 'DATE', 'SHEET'] }
+      bas1: 'Formula workshop', bas2: 'Formulas,', bas3: 'alive.', vaka: 'Worked case', hesapB: 'Calculators', basP: 'Eight shared engineering courses, plus Corporate Finance for finance students. Tap any symbol, slide a value, and watch the result and the graph update.', ders: 'courses', ac: 'Open sheet', antet: ['PROJECT', 'DRAWN BY', 'SCALE', 'DATE', 'SHEET'] }
   };
   var t = function (k) { return Y[dil][k]; };
   var ad = function (o) { return dil === 'en' ? (o.en || o.tr) : o.tr; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   function sayi(n, sig) {
-    if (n == null || !isFinite(n)) return '—';
+    if (n == null || !isFinite(n)) return '—'; if (n === 0) return '0';
     var a = Math.abs(n), s;
     if (a !== 0 && (a >= 1e6 || a < 1e-3)) {
       var e = Math.floor(Math.log10(a)), m = n / Math.pow(10, e), sup = String(e).replace(/-/g, '⁻').replace(/\d/g, function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]; });
       s = (+m.toFixed(3)) + ' × 10' + sup;
-    } else s = String(+n.toPrecision(sig || 4));
+    } else { s = String(+n.toPrecision(sig || (a >= 1000 ? 6 : 4))); if (a >= 1e4) s = s.replace(/^(-?\d+?)(\d{3})(?=\.|$)/, '$1\u202f$2'); }   /* 120 000 */
     return dil === 'en' ? s : s.replace('.', ',');
   }
   function dersBul(id) { for (var i = 0; i < FO.dersler.length; i++) if (FO.dersler[i].id === id) return FO.dersler[i]; return null; }
@@ -43,7 +44,8 @@
     lin: '<g class="sm-izg"><path class="sm-e" d="M30 20 L30 100 M60 20 L60 100 M90 20 L90 100 M120 20 L120 100 M150 20 L150 100 M20 40 L170 40 M20 70 L170 70 M20 95 L170 95"/></g><path class="sm-t sm-kare" d="M60 70 L90 70 L90 40 L60 40 Z"/>',
     dif: '<g class="sm-alan"><path d="M20 30 l10 -6 M50 30 l10 -4 M80 30 l10 0 M110 30 l10 4 M140 30 l10 6 M20 60 l10 -3 M50 60 l10 -1 M80 60 l10 2 M110 60 l10 5 M140 60 l10 8 M20 90 l10 0 M50 90 l10 2 M80 90 l10 5 M110 90 l10 8 M140 90 l10 10"/></g><path class="sm-e sm-coz" d="M14 70 C 60 66, 110 60, 186 20"/>',
     ist: '<path class="sm-e" d="M10 96 C 60 96, 70 14, 100 14 S 140 96, 190 96"/><path class="sm-dolu" d="M70 96 C 78 60, 86 14, 100 14 S 122 60, 130 96 Z"/>',
-    say: '<path class="sm-e" d="M10 100 C 70 98, 120 70, 190 10"/><line class="sm-z" x1="6" y1="80" x2="196" y2="80"/><path class="sm-t sm-nr" d="M170 24 L118 80 M118 58 L96 80"/><circle class="sm-n" cx="96" cy="80" r="5"/>'
+    say: '<path class="sm-e" d="M10 100 C 70 98, 120 70, 190 10"/><line class="sm-z" x1="6" y1="80" x2="196" y2="80"/><path class="sm-t sm-nr" d="M170 24 L118 80 M118 58 L96 80"/><circle class="sm-n" cx="96" cy="80" r="5"/>',
+    cf: '<line class="sm-z" x1="12" y1="66" x2="190" y2="66"/><path class="sm-e" d="M28 66V100M66 66V42M104 66V34M142 66V26M178 66V16M22 94L28 102L34 94M60 48L66 40L72 48M98 40L104 32L110 40M136 32L142 24L148 32M172 22L178 14L184 22"/>'
   };
 
   /* ---------- üst çubuk ---------- */
@@ -58,6 +60,9 @@
   }
 
   /* ---------- MASA ---------- */
+  var ALAN = { muh: ['Mühendislik ortak dersleri', 'Shared engineering courses'], finans: ['Finans ve Bankacılık', 'Finance and Banking'] };
+  function sinifAd(d) { return dil === 'en' ? (d.sinifEn || d.sinif) : d.sinif; }
+  function altAd(d) { var a = dil === 'en' ? (d.tr === d.en ? d.alt : d.tr) : d.alt; return a === ad(d) ? '' : a; }
   function masa() {
     var labSay = Object.keys(FO.lablar).length, bugun = new Date();
     var tarih = ('0' + bugun.getDate()).slice(-2) + '.' + ('0' + (bugun.getMonth() + 1)).slice(-2) + '.' + bugun.getFullYear();
@@ -65,21 +70,22 @@
       '<h1 class="fo-h1">' + t('bas2') + ' <em>' + t('bas3') + '</em></h1><p class="fo-p">' + t('basP') + '</p>' +
       '<ul class="fo-sayac"><li><b>' + FO.dersler.length + '</b> ' + t('ders') + '</li><li><b>' + FO.formuller.length + '</b> ' + t('formul') + '</li><li><b>' + labSay + '</b> ' + t('lab') + '</li></ul></div>' +
       '<div class="fo-tanitim">' + (W.FORMULO_TANITIM ? W.FORMULO_TANITIM.html() : '') + '</div></section>';
-    h += '<section class="fo-paftalar" aria-label="' + (dil === 'en' ? 'Courses' : 'Dersler') + '">';
-    FO.dersler.forEach(function (d, i) {
+    ['muh', 'finans'].forEach(function (a) { var ds = FO.dersler.filter(function (d) { return (d.alan || 'muh') === a; }), ba = ALAN[a][dil === 'en' ? 1 : 0]; if (!ds.length) return;
+    h += '<h2 class="fc-raf">' + ba + '</h2><section class="fo-paftalar" aria-label="' + ba + '">';
+    ds.forEach(function (d) { var i = FO.dersler.indexOf(d);
       var fs = FO.formuller.filter(function (f) { return f.d === d.id; }), ls = {}; fs.forEach(function (f) { if (f.lab) ls[f.lab] = 1; });
       h += '<a class="fo-pafta" href="#/' + d.id + '" style="--c:' + d.renk + ';--i:' + i + '">' +
-        '<span class="fo-pafta-kod">' + d.kod + ' · ' + esc(d.sinif) + '</span>' +
-        '<b class="fo-pafta-ad">' + esc(ad(d)) + '</b><span class="fo-pafta-alt">' + esc(dil === 'en' ? (d.tr === d.en ? d.alt : d.tr) : d.alt) + '</span>' +
+        '<span class="fo-pafta-kod">' + d.kod + ' · ' + esc(sinifAd(d)) + '</span>' +
+        '<b class="fo-pafta-ad">' + esc(ad(d)) + '</b><span class="fo-pafta-alt">' + esc(altAd(d)) + '</span>' +
         '<svg class="fo-sema fo-sema-' + d.id + '" viewBox="0 0 200 110" aria-hidden="true">' + SEMA[d.id] + '</svg>' +
         '<span class="fo-pafta-say">' + fs.length + ' ' + t('formul') + ' · ' + Object.keys(ls).length + ' ' + t('lab') + '</span>' +
         (W.FOPLUS ? W.FOPLUS.paftaHTML(d) : '') +
         '<span class="fo-pafta-kitap">' + esc(d.kitap[0]) + '</span>' +
-        '<span class="fo-pafta-no">' + ('0' + (i + 1)).slice(-2) + '/08</span></a>';
+        '<span class="fo-pafta-no">' + ('0' + (i + 1)).slice(-2) + '/' + ('0' + FO.dersler.length).slice(-2) + '</span></a>';
     });
-    h += '</section>';
+    h += '</section>'; });
     if (W.FOPLUS) h += W.FOPLUS.rafHTML();   /* rozetler ve seri: formulo-plus.js */
-    h += '<section class="fo-antet" aria-hidden="true"><span><small>' + t('antet')[0] + '</small>Formulo</span><span><small>' + t('antet')[1] + '</small>Acadia</span><span><small>' + t('antet')[2] + '</small>1:1</span><span><small>' + t('antet')[3] + '</small>' + tarih + '</span><span><small>' + t('antet')[4] + '</small>A0 · 8</span></section>';
+    h += '<section class="fo-antet" aria-hidden="true"><span><small>' + t('antet')[0] + '</small>Formulo</span><span><small>' + t('antet')[1] + '</small>Acadia</span><span><small>' + t('antet')[2] + '</small>1:1</span><span><small>' + t('antet')[3] + '</small>' + tarih + '</span><span><small>' + t('antet')[4] + '</small>A0 · ' + FO.dersler.length + '</span></section>';
     return h;
   }
   /* ---------- FORMÜL KARTI ---------- */
@@ -97,7 +103,7 @@
       h += '<div class="fo-kay">';
       Object.keys(f.v).forEach(function (key) {
         var v = f.v[key];
-        h += '<label class="fo-k" data-k="' + key + '"><span class="fo-k-ad"><b>' + sembol(f, key) + '</b> ' + esc(ad(v)) + '</span>' +
+        h += '<label class="fo-k" data-k="' + key + '"><span class="fo-k-ad"><b>' + sembol(f, key) + '</b> ' + esc(ad(v)) + (d.terim && dil === 'tr' && v.en !== v.tr ? ' <small lang="en">' + esc(v.en) + '</small>' : '') + '</span>' +
           '<input type="range" min="' + v.min + '" max="' + v.max + '" step="' + v.st + '" value="' + v.val + '" aria-label="' + esc(ad(v)) + '">' +
           '<span class="fo-k-deg"><output>' + sayi(v.val) + '</output> ' + esc(v.u) + '</span></label>';
       });
@@ -185,17 +191,18 @@
     var lb = el.querySelector('[data-lab]');
     if (lb) lb.addEventListener('click', function () { labAc(lb.getAttribute('data-lab'), true); sonKaydet(f); });
   }
-  function sonKaydet(f) { koy('son', { d: f.d, k: f.k, id: f.id, ts: Date.now() }); }
+  function sonKaydet(f) { var d = dersBul(f.d), k = d.konular.filter(function (x) { return x.id === f.k; })[0]; koy('son', { d: f.d, k: f.k, id: f.id, ts: Date.now(), ad: f.tr, dAd: d.tr, kAd: k.tr, renk: d.renk }); }   /* adlar: panel kartı o dersin verisini yüklemeden gösterebilsin */
 
   /* ---------- DERS ---------- */
   var aktifLab = null, labId = null;
   function ders(d) {
     var fs = FO.formuller.filter(function (f) { return f.d === d.id; }), ls = []; fs.forEach(function (f) { if (f.lab && ls.indexOf(f.lab) < 0) ls.push(f.lab); });
     var h = '<nav class="fo-yol"><a href="#/">' + t('geri') + '</a><span>' + d.kod + '</span></nav>' +
-      '<header class="fo-ders-bas" style="--c:' + d.renk + '"><div><span class="fo-eyb">' + esc(d.sinif) + ' · ' + fs.length + ' ' + t('formul') + '</span><h1 class="fo-h1 fo-h1-k">' + esc(ad(d)) + ' <span>' + esc(dil === 'en' ? (d.tr === d.en ? d.alt : d.tr) : d.alt) + '</span></h1></div>' +
+      '<header class="fo-ders-bas" style="--c:' + d.renk + '"><div><span class="fo-eyb">' + esc(sinifAd(d)) + ' · ' + fs.length + ' ' + t('formul') + '</span><h1 class="fo-h1 fo-h1-k">' + esc(ad(d)) + ' <span>' + esc(altAd(d)) + '</span></h1></div>' +
       '<div class="fo-kitap"><small>' + t('kitap') + '</small>' + d.kitap.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div></header>' +
+      (W.FORMULO_HESAP && W.FORMULO_HESAP.dersIcin(d.id).length ? '<div class="fc-dersh">' + (d.vaka ? '<a class="fc-vaka-ac" href="#/vaka/' + d.vaka + '">' + t('vaka') + '</a>' : '') + '<b>' + t('hesapB') + '</b>' + W.FORMULO_HESAP.dersIcin(d.id).map(function (x) { return '<a href="#/hesap/' + x.id + '">' + esc(ad(x)) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="fo-ders" style="--c:' + d.renk + '"><aside class="fo-konular" aria-label="' + t('konular') + '"><b>' + t('konular') + '</b><button type="button" class="fo-kn" data-kn="" aria-pressed="true">' + t('hepsi') + ' <i>' + fs.length + '</i></button>' +
-      d.konular.map(function (k) { var n = fs.filter(function (f) { return f.k === k.id; }).length; return '<button type="button" class="fo-kn" data-kn="' + k.id + '" aria-pressed="false">' + esc(ad(k)) + ' <i>' + n + '</i></button>'; }).join('') + '</aside>' +
+      d.konular.map(function (k) { var n = fs.filter(function (f) { return f.k === k.id; }).length; return '<button type="button" class="fo-kn" data-kn="' + k.id + '" aria-pressed="false">' + esc(ad(k)) + ' <i>' + n + '</i></button>' + (d.ara && d.ara[k.id] ? '<span class="fc-sinav">' + esc(d.ara[k.id][dil === 'en' ? 1 : 0]) + '</span>' : ''); }).join('') + '</aside>' +
       '<div class="fo-orta"><div class="fo-sekmeler" role="tablist">' + [['F', 'sekF'], ['S', 'sekS'], ['A', 'sekA']].map(function (x, n) { return '<button type="button" role="tab" id="sek-' + x[0] + '" aria-controls="pan-' + x[0] + '" aria-selected="' + (n === 0) + '" data-sekme="' + x[0] + '">' + t(x[1]) + '</button>'; }).join('') + '</div>' + (W.FOPLUS && W.FORMULO_SORU ? W.FOPLUS.sinavBarHTML(d) : '') +
       '<div class="fo-kartlar" role="tabpanel" id="pan-F" aria-labelledby="sek-F">' + fs.map(kart).join('') + '</div>' +
       '<div class="fo-panel" role="tabpanel" id="pan-S" aria-labelledby="sek-S" data-pan-s hidden></div><div class="fo-panel" role="tabpanel" id="pan-A" aria-labelledby="sek-A" data-pan-a hidden></div></div>' +
@@ -227,11 +234,13 @@
   var io = null;
   function goster() {
     if (aktifLab) { aktifLab.dur(); aktifLab = null; }
-    D.body.classList.remove('fo-sheet');
-    var app = D.getElementById('fo-app'), yol = (location.hash || '#/').replace(/^#\/?/, '');
-    var d = dersBul(yol), lablar = [];
+    D.body.classList.remove('fo-sheet'); if (FO.birimDil) FO.birimDil(dil);
+    var app = D.getElementById('fo-app'), yol = (location.hash || '#/').replace(/^#\/?/, ''), bol = yol.split('/');
+    var d = dersBul(bol[0]), lablar = [];
     if (d) { var r = ders(d); app.innerHTML = r.html; lablar = r.lablar; app.dataset.gorunum = 'ders'; koy('sonDers', d.id); }
     else if (yol === 'deste') { app.innerHTML = desteGor(); app.dataset.gorunum = 'deste'; }
+    else if (bol[0] === 'hesap' && W.FORMULO_HESAP) { app.innerHTML = W.FORMULO_HESAP.html(bol[1]); app.dataset.gorunum = 'hesap'; W.FORMULO_HESAP.kur(app, bol[1]); }
+    else if (bol[0] === 'vaka' && W.FORMULO_VAKA && dersBul(bol[1])) { app.innerHTML = W.FORMULO_VAKA.html(); app.dataset.gorunum = 'vaka'; W.FORMULO_VAKA.kur(app); }
     else { app.innerHTML = masa(); app.dataset.gorunum = 'masa'; }
     if (W.FORMULO_TANITIM) { W.FORMULO_TANITIM.dur(); if (app.dataset.gorunum === 'masa') W.FORMULO_TANITIM.kur(app); }
     app.querySelectorAll('.fo-kart').forEach(kartKur);
@@ -268,8 +277,8 @@
     /* geniş ekranda ilk labı kendiliğinden aç */
     if (d && lablar.length && W.matchMedia('(min-width:1100px)').matches) labAc(lablar[0], false);
     /* hedef karta kaydır */
-    var hedef = (location.search.match(/[?&]f=([\w-]+)/) || [])[1];
-    if (hedef && d) { var el = D.getElementById('f-' + hedef); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('fo-vurgu'); } }
+    var hedef = (d && bol[1]) || (location.search.match(/[?&]f=([\w-]+)/) || [])[1];
+    if (hedef && d) { var el = D.getElementById('f-' + hedef); if (el) { el.scrollIntoView({ block: el.offsetHeight > W.innerHeight * .7 ? 'start' : 'center' }); el.classList.add('fo-vurgu'); } }
     else W.scrollTo(0, 0);
     ust();
   }

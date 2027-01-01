@@ -74,6 +74,7 @@
     function sonYaz() {
       var s = al('son', null), kut = el.querySelector('[data-fok-son]');
       var ff = s && FO.formuller.filter(function (x) { return x.id === s.id; })[0];
+      if (!ff && s && s.ad && s.dAd) { kut.href = KOK + 'index.html#/' + encodeURIComponent(s.d) + '/' + encodeURIComponent(s.id); kut.innerHTML = '<i style="--c:' + (/^#[0-9A-F]{6}$/i.test(s.renk) ? s.renk : '#0E6F7C') + '"></i><span><small>kaldığın yer</small><b>' + esc(s.dAd) + ' · ' + esc(s.kAd || '') + '</b><span>' + esc(s.ad) + '</span></span><em>→</em>'; return; }   /* dersin verisi panelde yüklü değil */
       if (!ff) { kut.innerHTML = '<span class="fok-son-bos">Henüz çalışmadın. Calculus I ile başla →</span>'; kut.href = KOK + 'index.html#/calc1'; return; }
       var d = dersBul(ff.d), k = d.konular.filter(function (x) { return x.id === ff.k; })[0];
       kut.href = KOK + 'index.html?f=' + ff.id + '#/' + d.id;
