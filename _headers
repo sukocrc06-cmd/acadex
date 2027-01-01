@@ -31,6 +31,10 @@
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
 
+# Formulo (01.01.2027): dosyaları birbirine bağlı; eski ve yeni kopya karışmasın
+/formulo/*
+  Cache-Control: no-cache, must-revalidate
+
 # Orbis / İngilizce paneli (21.12.2026): assets sürüm parametresiz; eski CSS + yeni JS karışmasın
 /ingilizce/*
   Cache-Control: no-cache, must-revalidate

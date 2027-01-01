@@ -202,3 +202,5 @@
 [data-fh="istest"] .fh-sec,[data-fh="dagilim"] .fh-sec{display:flex;flex-wrap:wrap}
 [data-fh="istest"] .fh-sec button,[data-fh="dagilim"] .fh-sec button{flex:1 1 auto;white-space:nowrap}
 .fs-adim + .fo-ipucu,.fh-svg + .fo-ipucu{margin-top:8px}
+.fo-eksik{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;margin:0;padding:10px 16px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(31,42,68,.18);background:#fff;border:1.5px dashed #C0763A;border-radius:8px;font-weight:600}
+.fo-eksik button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:#1F2A44;color:#fff;font:inherit;cursor:pointer}

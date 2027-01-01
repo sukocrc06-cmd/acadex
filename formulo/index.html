@@ -7,6 +7,7 @@
 <script>/* kapı: son 30 dk içinde doğrulandıysa açık başla (assets/kapi.js yine denetler) */try{if(Date.now()-(+sessionStorage.getItem('acx.kapi')||0)<18e5)document.documentElement.classList.remove('kapi')}catch(e){}</script>
 <title>Formulo · by Acadex</title>
 <meta name="description" content="Formulo: mühendislik ve finans derslerinin canlı formül kartları, Profesör Acadia'nın tahtada anlatımı ve sınırsız soru havuzu.">
+<script>/* eksik dosya (yayın anı, kopan bağlantı): sayfa bir kez kendiliğinden yenilenir, yine eksikse uyarı çıkar */(function(w,d){var e=[];w.addEventListener('error',function(x){var t=x.target,u=t&&(t.src||t.href);if(u&&/^(SCRIPT|LINK)$/.test(t.tagName)&&/\/formulo\/assets\//.test(u))e.push(u)},true);w.addEventListener('load',function(){if(!e.length)return;var k='fo.yenile',s=Date.now(),o=s;try{o=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,s)}catch(x){}if(s-o>6e4){location.reload();return}var en=d.documentElement.lang==='en',p=d.createElement('p');p.className='fo-eksik';p.setAttribute('role','alert');p.innerHTML=(en?'Some files did not load. ':'Bazı dosyalar yüklenemedi. ')+'<button type="button">'+(en?'Reload':'Yenile')+'</button>';p.querySelector('button').onclick=function(){location.reload()};d.body.insertBefore(p,d.getElementById('fo-app'))})})(window,document)</script>
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">

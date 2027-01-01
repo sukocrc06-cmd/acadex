@@ -8,6 +8,7 @@
 (function (W) {
   'use strict';
   var FO = W.FORMULO, DG = FO.dag, Phi = DG.Phi, zt = FO.ters, ln = Math.log, ex = Math.exp, pw = Math.pow, kk = Math.sqrt, ab = Math.abs;
+  if (!zt) zt = FO.ters = function (p) { var a = -8, b = 8, i, m; for (i = 0; i < 70; i++) { m = (a + b) / 2; if (Phi(m) < p) a = m; else b = m; } return (a + b) / 2; };   /* kredi dersinin dosyası (-veri-kr.js) gelmese de istatistik çalışsın */
   function lf(n) { for (var s = 0, i = 2; i <= n; i++) s += ln(i); return s; }
   function kom(n, r) { return r < 0 || r > n ? 0 : Math.round(ex(lf(n) - lf(r) - lf(n - r))); }
   function lkom(n, r) { return lf(n) - lf(r) - lf(n - r); }

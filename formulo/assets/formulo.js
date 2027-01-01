@@ -261,7 +261,8 @@ st1: '<path class="sm-z" d="M14 98H190"/><path class="sm-e" d="M16 96C58 94 66 2
     else if (bol[0] === 'komite' && W.FORMULO_KOMITE && W.FORMULO_KOMITE.D[bol[1]]) { app.innerHTML = ''; app.dataset.gorunum = 'komite'; W.FORMULO_KOMITE.kur(app, bol[1]); }
     else { app.innerHTML = masa(); app.dataset.gorunum = 'masa'; }
     if (W.FORMULO_TANITIM) { W.FORMULO_TANITIM.dur(); if (app.dataset.gorunum === 'masa') W.FORMULO_TANITIM.kur(app); }
-    app.querySelectorAll('.fo-kart').forEach(kartKur);
+    /* bir kart hata verse de ötekiler kurulur ve sayfa görünür (01.01.2027: eksik dosya bütün kartları gizliyordu) */
+    app.querySelectorAll('.fo-kart').forEach(function (k) { try { kartKur(k); } catch (e) { if (W.console) console.error('Formulo kart: ' + k.getAttribute('data-f'), e); } });
     /* görünür olunca tebeşirle yazılır */
     if (io) io.disconnect();
     if (!SAKIN && 'IntersectionObserver' in W) {

@@ -78,4 +78,13 @@ test('İngilizcede Türkçe kalmaz; sahne, lab, yol ve ürün kuralı', () => {
   assert.doesNotMatch(E.FORMULO_VAKA.html('st2'), TRH); const X = E.FORMULO_ARAC; assert.doesNotMatch(X.ornekleme.html({ k: 'i', n: 20, M: Array(50).fill(50), son: [50] }), TRH); const s = { m: 'a', d: 0, n: 0, r: 0, yol: ['b'] }; X.testsec.SN.forEach(() => { X.testsec.yeni(s); assert.doesNotMatch(X.testsec.html(s).replace(/İzmir/g, ''), TRH); s.c = s.q[0]; assert.doesNotMatch(X.testsec.html(s).replace(/İzmir/g, ''), TRH); }); s.m = 'y'; assert.doesNotMatch(X.testsec.html(s), TRH);
   ['veri-st', 'lab-st', 'hesap-st', 'vaka-st', 'arac-st'].forEach((x) => assert.doesNotMatch(read('formulo/assets/formulo-' + x + '.js'), /öğretmene ilet|teacher|ödev|my_classes|assignment|fetch\(|supabase/i, x)); const h = read('formulo/index.html'); ['formulo-veri-muh', 'formulo-veri-st', 'formulo-lab-muh', 'formulo-lab-st', 'formulo-hesap-muh', 'formulo-hesap-st', 'formulo-vaka', 'formulo-vaka-st', 'formulo-arac-st', 'formulo'].map((x) => h.indexOf('assets/' + x + '.js"')).reduce((a, b) => { assert.ok(b > a && a >= 0); return b; }, 0); assert.match(read('formulo/assets/formulo.js'), /bol\[0\] === 'arac'/); assert.match(read('supabase/functions/formulo-hoca/index.ts'), /İşletme İstatistiği/);
 });
+test('dayanıklılık (01.01.2027): kredi dosyası gelmese de istatistik hesaplar; tek kart hatası sayfayı gizlemez; eksik dosyada sayfa bir kez yenilenir', () => {
+  const X = { matchMedia: () => ({ matches: false }), document: { createElement: () => ({}) }, localStorage: { getItem: () => null } }; X.window = X; const c = vm.createContext(X);
+  ['formulo-veri', 'formulo-veri-ek', 'formulo-veri-finans', 'formulo-veri-fm', 'formulo-veri-eko', 'formulo-veri-st'].forEach((f) => vm.runInContext(read('formulo/assets/' + f + '.js'), c));
+  X.FORMULO.formuller.filter((f) => /^st/.test(f.d) && f.o).forEach((f) => { const d = {}; Object.keys(f.v).forEach((k) => { d[k] = f.v[k].val; }); assert.ok(Number.isFinite(f.o.f(d)), f.id); assert.ok(Math.abs(f.o.f(d) - bul(f.id).o.f(d)) < 1e-9, f.id); });
+  assert.match(read('formulo/assets/formulo.js'), /try \{ kartKur\(k\); \} catch/);
+  const h = read('formulo/index.html'); assert.ok(h.indexOf("'fo.yenile'") > 0 && h.indexOf("'fo.yenile'") < h.indexOf('<link rel="stylesheet"'), 'dinleyici ilk dosyadan önce');
+  [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m) => new vm.Script(m[1]));   /* satır içi betikler sözdizimce geçerli */
+  assert.match(read('_headers'), /\n\/formulo\/\*\n {2}Cache-Control: no-cache, must-revalidate/);
+});
 summary();
