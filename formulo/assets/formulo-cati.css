@@ -141,3 +141,44 @@
 .fh-svg .k{fill:rgba(47,163,107,.16);stroke:none}.fh-svg .z{fill:rgba(194,82,29,.14);stroke:none}.fh-svg .kes{stroke:var(--soluk);stroke-dasharray:4 4}
 .fh-svg .n1{fill:#2FA36B}.fh-svg .n2{fill:#C2649A}.fh-svg .n3{fill:#D08A2E}
 .fop + label[hidden]{display:none}
+/* kredi dosyası masası ve komite */
+.fk-grup{display:block;margin:8px 0 -2px;font:700 15px/1.3 'Bricolage Grotesque',sans-serif}
+.fk-kar{display:grid;gap:4px;margin:16px 0;padding:14px 16px;border:1px dashed var(--sari);border-radius:8px;background:rgba(255,227,110,.16);font-size:15.5px;line-height:1.55}
+.fk-iki{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fk-iki ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.5}
+.fk-iki p{margin:0;color:var(--soluk)}
+.fk-karar{display:flex;flex-wrap:wrap;gap:10px}
+.fk-son{display:grid;gap:16px;min-width:0}.fk-son>*{min-width:0}.fk-son .fk-kar{margin:0}
+@media (max-width:700px){.fk-iki{grid-template-columns:minmax(0,1fr)}.fk-karar .fo-btn{width:100%}}
+/* muhasebe: T hesapları, kayıt satırı, yevmiye alıştırması */
+.fm-defter{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fm-t{padding:10px 12px;border:1px solid var(--kenar);border-radius:8px;background:var(--yuzey);min-width:0}
+.fm-t h4{margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--murekkep);font-size:13px;line-height:1.3;text-align:center}
+.fm-t div{display:grid;grid-template-columns:1fr 1fr}
+.fm-t ul{list-style:none;margin:0;padding:0 4px;font:500 13px/1.7 'JetBrains Mono',monospace;text-align:right}
+.fm-t ul + ul{border-left:2px solid var(--murekkep)}
+.fm-t li{display:flex;justify-content:space-between;gap:6px}.fm-t small{color:var(--soluk);font-size:11px}
+.fm-t .fm-b{justify-content:flex-end;border-top:1px solid var(--kenar);font-weight:700}
+.fm-kayit{grid-template-columns:repeat(6,minmax(0,1fr)) 34px}
+.fm-kayit label:not(.g3){grid-column:1/7}.fop-bacak.fm-kayit button{grid-row:1/4}
+.fh-tab td.fm-sol{text-align:left;white-space:normal}
+.fy{display:grid;gap:16px;max-width:900px;padding:20px;border:1px solid var(--kenar);border-left:4px solid var(--c);border-radius:10px;background:var(--yuzey)}
+.fy p{margin:0}.fy-gr{margin:0 0 16px}
+.fy-puan{font-size:14px;color:var(--soluk)}.fy-puan b{color:var(--murekkep);font-family:'JetBrains Mono',monospace}
+.fy-soru{font:600 20px/1.45 'Bricolage Grotesque',sans-serif}
+.fy-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.fy-s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;margin:0;padding:10px 12px;border:1px solid var(--kenar);border-radius:8px;background:var(--zit);min-width:0}
+.fy-s legend{float:left;grid-column:1/-1;padding:0;font-weight:600;font-size:14.5px;line-height:1.35}
+.fy-s label{position:relative;display:block;cursor:pointer}
+.fy-s input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fy-s label span{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--kenar);border-radius:6px;background:var(--yuzey);font-size:14px}
+.fy-s input:checked + span{border-color:var(--murekkep);background:var(--murekkep);color:var(--yuzey);font-weight:600}
+.fy-s input[value=""]:checked + span{background:transparent;color:var(--soluk);border-style:dashed;font-weight:400}
+.fy-s input:focus-visible + span{outline:3px solid var(--sari);outline-offset:2px}
+.fy-s small{grid-column:1/-1;font-size:13.5px;line-height:1.4;color:var(--soluk)}
+.fy-d{border-color:#2FA36B;background:rgba(47,163,107,.1)}.fy-y{border-color:#C2521D;background:rgba(194,82,29,.08)}
+.fy-ic{padding-left:34px!important}
+@media (max-width:760px){.fy{padding:14px}.fy-l{grid-template-columns:minmax(0,1fr)}.fy-soru{font-size:18px}}
+.fm-liste{display:grid;gap:8px;max-height:620px;overflow:auto;padding:2px}
+.fh-ek .fh-tab th,.fh-ek .fh-tab td:not(:last-child),.fy-k th{white-space:normal}
+@media (max-width:760px){.fm-liste{max-height:420px}.fy-k th,.fy-k td{padding:8px 6px;font-size:13px}.fy-ic{padding-left:18px!important}}

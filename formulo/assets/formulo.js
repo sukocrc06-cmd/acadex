@@ -2,7 +2,8 @@
    FORMULO · uygulama (formulo/assets/formulo.js), 08.11.2026
    Görünümler: #/ masa (paftalar) · #/<ders>[/<formül>] ders sayfası · #/deste kayıtlı kartlar
    · #/hesap[/<tablo>] hesap tabloları (formulo-hesap.js) · #/vaka/<ders> çözümlü vaka (formulo-vaka.js)
-   · #/cikti/<ders> program çıktısı okuma (formulo-cikti.js).
+   · #/cikti/<ders> program çıktısı okuma (formulo-cikti.js) · #/komite/<ders> kredi komitesi (formulo-komite.js)
+   · #/yevmiye/<ders> yevmiye alıştırması (formulo-yevmiye.js).
    Canlı formül kartı: değişkene dokun → anlamı ve birimi; kaydırıcı → sonuç;
    "kendini dene" → rastgele değerle soru; yıldız → desteye ekle; lab → yan panel.
    Dil TR/EN (localStorage formulo.dil), deste (formulo.deste), son çalışılan (formulo.son).
@@ -16,9 +17,9 @@
   var dil = al('dil', 'tr'), deste = al('deste', []);
   var Y = {
     tr: { anlat: 'Acadia anlatsın', sekF: 'Formüller', sekS: 'Soru havuzu', sekA: 'Acadia’ya sor', masa: 'Masa', deste: 'Deste', formul: 'formül', lab: 'lab', geri: '← Masa', kitap: 'Kaynak kitaplar', konular: 'Konular', hepsi: 'Hepsi', labAc: 'Labda aç', dene: 'Kendini dene', kontrol: 'Kontrol et', yeni: 'Yeni soru', vazgec: 'Kapat', dogru: 'Doğru!', yanlis: 'Olmadı. Doğrusu', cevap: 'Cevabın', ekle: 'Desteye ekle', cikar: 'Desteden çıkar', bos: 'Destende henüz kart yok. Bir formülün yıldızına dokun.', labBos: 'Bir formülde "Labda aç"a dokun ya da aşağıdan bir lab seç.', lablar: 'Lablar', degisken: 'değişkene dokun: anlamı ve birimi', sonuc: 'sonuç', tablo: 'tablo', kapat: 'Kapat',
-      bas1: 'Formül atölyesi', bas2: 'Formüller,', bas3: 'canlı.', vaka: 'Çözümlü vaka', cikti: 'Çıktı okuma', hesapB: 'Hesap tabloları', basP: 'Mühendisliğin sekiz ortak dersi ve finansın beş dersi. Her formülün harfine dokun, değeri kaydır, sonucu ve grafiği anında gör.', ders: 'ders', ac: 'Paftayı aç', antet: ['PROJE', 'ÇİZEN', 'ÖLÇEK', 'TARİH', 'PAFTA'] },
+      bas1: 'Formül atölyesi', bas2: 'Formüller,', bas3: 'canlı.', vaka: 'Çözümlü vaka', cikti: 'Çıktı okuma', komite: 'Kredi komitesi', yevmiye: 'Yevmiye alıştırması', hesapB: 'Hesap tabloları', basP: 'Mühendisliğin sekiz ortak dersi ve finansın sekiz dersi. Her formülün harfine dokun, değeri kaydır, sonucu ve grafiği anında gör.', ders: 'ders', ac: 'Paftayı aç', antet: ['PROJE', 'ÇİZEN', 'ÖLÇEK', 'TARİH', 'PAFTA'] },
     en: { anlat: 'Acadia explains', sekF: 'Formulas', sekS: 'Question pool', sekA: 'Ask Acadia', masa: 'Desk', deste: 'Deck', formul: 'formulas', lab: 'labs', geri: '← Desk', kitap: 'Textbooks', konular: 'Topics', hepsi: 'All', labAc: 'Open in lab', dene: 'Test yourself', kontrol: 'Check', yeni: 'New question', vazgec: 'Close', dogru: 'Correct!', yanlis: 'Not quite. Answer', cevap: 'Your answer', ekle: 'Add to deck', cikar: 'Remove from deck', bos: 'Your deck is empty. Tap a formula’s star.', labBos: 'Tap "Open in lab" on a formula, or pick a lab below.', lablar: 'Labs', degisken: 'tap a variable: meaning and unit', sonuc: 'result', tablo: 'table', kapat: 'Close',
-      bas1: 'Formula workshop', bas2: 'Formulas,', bas3: 'alive.', vaka: 'Worked case', cikti: 'Read the output', hesapB: 'Calculators', basP: 'Eight shared engineering courses, plus five finance courses. Tap any symbol, slide a value, and watch the result and the graph update.', ders: 'courses', ac: 'Open sheet', antet: ['PROJECT', 'DRAWN BY', 'SCALE', 'DATE', 'SHEET'] }
+      bas1: 'Formula workshop', bas2: 'Formulas,', bas3: 'alive.', vaka: 'Worked case', cikti: 'Read the output', komite: 'Credit committee', yevmiye: 'Journal practice', hesapB: 'Calculators', basP: 'Eight shared engineering courses, plus eight finance courses. Tap any symbol, slide a value, and watch the result and the graph update.', ders: 'courses', ac: 'Open sheet', antet: ['PROJECT', 'DRAWN BY', 'SCALE', 'DATE', 'SHEET'] }
   };
   var t = function (k) { return Y[dil][k]; };
   var ad = function (o) { return dil === 'en' ? (o.en || o.tr) : o.tr; };
@@ -46,6 +47,9 @@
     dif: '<g class="sm-alan"><path d="M20 30 l10 -6 M50 30 l10 -4 M80 30 l10 0 M110 30 l10 4 M140 30 l10 6 M20 60 l10 -3 M50 60 l10 -1 M80 60 l10 2 M110 60 l10 5 M140 60 l10 8 M20 90 l10 0 M50 90 l10 2 M80 90 l10 5 M110 90 l10 8 M140 90 l10 10"/></g><path class="sm-e sm-coz" d="M14 70 C 60 66, 110 60, 186 20"/>',
     ist: '<path class="sm-e" d="M10 96 C 60 96, 70 14, 100 14 S 140 96, 190 96"/><path class="sm-dolu" d="M70 96 C 78 60, 86 14, 100 14 S 122 60, 130 96 Z"/>',
     say: '<path class="sm-e" d="M10 100 C 70 98, 120 70, 190 10"/><line class="sm-z" x1="6" y1="80" x2="196" y2="80"/><path class="sm-t sm-nr" d="M170 24 L118 80 M118 58 L96 80"/><circle class="sm-n" cx="96" cy="80" r="5"/>',
+    acc1: '<path class="sm-e" d="M30 26H172M101 26V100"/><path class="sm-t" d="M42 44H86M42 60H74M116 44H160M116 60H150M116 76H142"/><circle class="sm-n" cx="101" cy="26" r="5"/>',
+    acc2: '<path class="sm-z" d="M22 100H182"/><path class="sm-e" d="M36 100V72H66V100M66 100V72H96V100M51 72V44H81V72M118 100V84H136V100M136 100V62H154V100M154 100V36H172V100"/><circle class="sm-n" cx="163" cy="36" r="5"/>',
+    kr: '<path class="sm-z" d="M14 100H190"/><path class="sm-e" d="M40 14H112L132 34V100H40ZM112 14V34H132"/><path class="sm-t" d="M54 46H104M54 60H92M54 74H98"/><path class="sm-e" d="M122 74L138 90L172 46"/><circle class="sm-n" cx="138" cy="90" r="5"/>',
     inv: '<path class="sm-z" d="M14 98H190"/><path class="sm-e" d="M150 98C60 82 40 62 78 44S150 22 188 14"/><path class="sm-t" d="M14 78L150 8"/><circle class="sm-n" cx="86" cy="41" r="5.5"/>',
     ec1: '<path class="sm-e" d="M16 94L186 20"/><circle class="sm-n" cx="38" cy="72" r="4"/><circle class="sm-n" cx="64" cy="86" r="4"/><circle class="sm-n" cx="94" cy="48" r="4"/><circle class="sm-n" cx="126" cy="60" r="4"/><circle class="sm-n" cx="160" cy="20" r="4"/><path class="sm-z" d="M38 72V84M64 86V73M94 48V60M126 60V46M160 20V31"/>',
     ec2: '<path class="sm-z" d="M12 60H190"/><path class="sm-e" d="M12 62L26 50L40 42L54 48L68 34L82 40L96 58L110 72L124 66L138 84L152 80L166 92L180 70L190 60"/><circle class="sm-n" cx="68" cy="34" r="5"/>',
@@ -64,6 +68,8 @@
     D.documentElement.lang = dil;
   }
 
+  /* karta sığmayan uzun formülü en çok üçte bir küçült; yine sığmazsa yana kayar */
+  function sigdir() { var F = D.querySelectorAll('.fo-kart .fo-f'), L = [], i; for (i = 0; i < F.length; i++) F[i].style.fontSize = ''; for (i = 0; i < F.length; i++) if (F[i].clientWidth && F[i].scrollWidth > F[i].clientWidth + 1) L.push([F[i], parseFloat(getComputedStyle(F[i]).fontSize) * Math.max(.64, F[i].clientWidth / F[i].scrollWidth * .985)]); L.forEach(function (x) { x[0].style.fontSize = x[1].toFixed(1) + 'px'; }); }
   /* ---------- MASA ---------- */
   var ALAN = { muh: ['Mühendislik ortak dersleri', 'Shared engineering courses'], finans: ['Finans ve Bankacılık', 'Finance and Banking'] };
   function sinifAd(d) { return dil === 'en' ? (d.sinifEn || d.sinif) : d.sinif; }
@@ -206,7 +212,7 @@
       '<header class="fo-ders-bas" style="--c:' + d.renk + '"><div><span class="fo-eyb">' + esc(sinifAd(d)) + ' · ' + fs.length + ' ' + t('formul') + '</span><h1 class="fo-h1 fo-h1-k">' + esc(ad(d)) + ' <span>' + esc(altAd(d)) + '</span></h1></div>' +
       '<div class="fo-kitap"><small>' + t('kitap') + '</small>' + d.kitap.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '</div></header>' +
       (d.uyari ? '<p class="fc-uyari">' + esc(d.uyari[dil === 'en' ? 1 : 0]) + '</p>' : '') +
-      (W.FORMULO_HESAP && W.FORMULO_HESAP.dersIcin(d.id).length ? '<div class="fc-dersh">' + (d.vaka ? '<a class="fc-vaka-ac" href="#/vaka/' + d.vaka + '">' + t('vaka') + '</a>' : '') + (d.cikti ? '<a class="fc-vaka-ac" href="#/cikti/' + d.id + '">' + t('cikti') + '</a>' : '') + '<b>' + t('hesapB') + '</b>' + W.FORMULO_HESAP.dersIcin(d.id).map(function (x) { return '<a href="#/hesap/' + x.id + '">' + esc(ad(x)) + '</a>'; }).join('') + '</div>' : '') +
+      (W.FORMULO_HESAP && W.FORMULO_HESAP.dersIcin(d.id).length ? '<div class="fc-dersh">' + (d.vaka ? '<a class="fc-vaka-ac" href="#/vaka/' + d.vaka + '">' + t('vaka') + '</a>' : '') + (d.cikti ? '<a class="fc-vaka-ac" href="#/cikti/' + d.id + '">' + t('cikti') + '</a>' : '') + (d.komite ? '<a class="fc-vaka-ac" href="#/komite/' + d.id + '">' + t('komite') + '</a>' : '') + (d.yevmiye ? '<a class="fc-vaka-ac" href="#/yevmiye/' + d.id + '">' + t('yevmiye') + '</a>' : '') + '<b>' + t('hesapB') + '</b>' + W.FORMULO_HESAP.dersIcin(d.id).map(function (x) { return '<a href="#/hesap/' + x.id + '">' + esc(ad(x)) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="fo-ders" style="--c:' + d.renk + '"><aside class="fo-konular" aria-label="' + t('konular') + '"><b>' + t('konular') + '</b><button type="button" class="fo-kn" data-kn="" aria-pressed="true">' + t('hepsi') + ' <i>' + fs.length + '</i></button>' +
       d.konular.map(function (k) { var n = fs.filter(function (f) { return f.k === k.id; }).length; return '<button type="button" class="fo-kn" data-kn="' + k.id + '" aria-pressed="false">' + esc(ad(k)) + ' <i>' + n + '</i></button>' + (d.ara && d.ara[k.id] ? '<span class="fc-sinav">' + esc(d.ara[k.id][dil === 'en' ? 1 : 0]) + '</span>' : ''); }).join('') + '</aside>' +
       '<div class="fo-orta"><div class="fo-sekmeler" role="tablist">' + [['F', 'sekF'], ['S', 'sekS'], ['A', 'sekA']].map(function (x, n) { return '<button type="button" role="tab" id="sek-' + x[0] + '" aria-controls="pan-' + x[0] + '" aria-selected="' + (n === 0) + '" data-sekme="' + x[0] + '">' + t(x[1]) + '</button>'; }).join('') + '</div>' + (W.FOPLUS && W.FORMULO_SORU ? W.FOPLUS.sinavBarHTML(d) : '') +
@@ -240,7 +246,7 @@
   var io = null;
   function goster() {
     if (aktifLab) { aktifLab.dur(); aktifLab = null; }
-    D.body.classList.remove('fo-sheet'); if (FO.birimDil) FO.birimDil(dil);
+    D.body.classList.remove('fo-sheet'); if (FO.birimDil) FO.birimDil(dil); setTimeout(sigdir, 0);
     var app = D.getElementById('fo-app'), yol = (location.hash || '#/').replace(/^#\/?/, ''), bol = yol.split('/');
     var d = dersBul(bol[0]), lablar = [];
     if (d) { var r = ders(d); app.innerHTML = r.html; lablar = r.lablar; app.dataset.gorunum = 'ders'; koy('sonDers', d.id); }
@@ -248,6 +254,8 @@
     else if (bol[0] === 'hesap' && W.FORMULO_HESAP) { app.innerHTML = W.FORMULO_HESAP.html(bol[1]); app.dataset.gorunum = 'hesap'; W.FORMULO_HESAP.kur(app, bol[1]); }
     else if (bol[0] === 'vaka' && W.FORMULO_VAKA && W.FORMULO_VAKA.D[bol[1]]) { app.innerHTML = W.FORMULO_VAKA.html(bol[1]); app.dataset.gorunum = 'vaka'; W.FORMULO_VAKA.kur(app, bol[1]); }
     else if (bol[0] === 'cikti' && W.FORMULO_CIKTI && W.FORMULO_CIKTI.D[bol[1]]) { app.innerHTML = W.FORMULO_CIKTI.html(bol[1]); app.dataset.gorunum = 'cikti'; W.FORMULO_CIKTI.kur(app, bol[1]); }
+    else if (bol[0] === 'yevmiye' && W.FORMULO_YEVMIYE && W.FORMULO_YEVMIYE.D[bol[1]]) { app.innerHTML = ''; app.dataset.gorunum = 'yevmiye'; W.FORMULO_YEVMIYE.kur(app, bol[1]); }
+    else if (bol[0] === 'komite' && W.FORMULO_KOMITE && W.FORMULO_KOMITE.D[bol[1]]) { app.innerHTML = ''; app.dataset.gorunum = 'komite'; W.FORMULO_KOMITE.kur(app, bol[1]); }
     else { app.innerHTML = masa(); app.dataset.gorunum = 'masa'; }
     if (W.FORMULO_TANITIM) { W.FORMULO_TANITIM.dur(); if (app.dataset.gorunum === 'masa') W.FORMULO_TANITIM.kur(app); }
     app.querySelectorAll('.fo-kart').forEach(kartKur);
@@ -302,7 +310,7 @@
       D.querySelectorAll('.fo-kart[data-f]').forEach(function (c) { var y = c.querySelector('[data-yildiz]'); if (!y) return; var on = deste.indexOf(c.getAttribute('data-f')) > -1; y.setAttribute('aria-pressed', on); y.setAttribute('aria-label', t(on ? 'cikar' : 'ekle')); y.title = t(on ? 'cikar' : 'ekle'); });
       if ((location.hash || '').replace(/^#\/?/, '') === 'deste') goster();   /* deste görünümü baştan çizilir; ders sayfası yerinde kalır */
     });
-    goster();
+    goster(); W.addEventListener('resize', sigdir); if (D.fonts && D.fonts.ready) D.fonts.ready.then(sigdir);
   }
   W.FORMULO_APP = { sayi: sayi, dil: function () { return dil; }, esc: esc, ad: ad, sembol: sembol, formulBul: formulBul, dersBul: dersBul };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', kur); else kur();
