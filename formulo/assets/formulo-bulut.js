@@ -19,7 +19,7 @@
   'use strict';
   if (W.FOBULUT) return;
   var D = W.document;
-  var ANAH = ['deste', 'hata', 'skor', 'seri', 'son', 'istat', 'calisilan', 'rozet', 'sinavlar'];   /* son dördü: formulo-plus.js (rozet, sınav) */
+  var ANAH = ['deste', 'hata', 'skor', 'seri', 'son', 'istat', 'calisilan', 'rozet', 'sinavlar', 'bolum'];   /* son dördü: formulo-plus.js (rozet, sınav) */
   var TABLO = 'formulo_ilerleme';
   function al(k, v) { try { var x = localStorage.getItem('formulo.' + k); return x ? JSON.parse(x) : v; } catch (e) { return v; } }
   function yaz(k, v) { try { if (v == null) localStorage.removeItem('formulo.' + k); else localStorage.setItem('formulo.' + k, JSON.stringify(v)); } catch (e) { } }
@@ -40,6 +40,7 @@
     istat: function (y, u) { var s = {}; [y || {}, u || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { s[k] = Math.max(+s[k] || 0, +o[k] || 0); }); }); return s; },
     calisilan: function (y, u) { return ILK.deste(y, u); },
     rozet: function (y, u) { var s = {}; [y || {}, u || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { s[k] = s[k] ? Math.min(s[k], o[k]) : o[k]; }); }); return s; },
+    bolum: function (y, u) { return y || u || null; },   /* masadaki bölüm seçimi */
     sinavlar: function (y, u) { var gor = {}, s = []; (Array.isArray(y) ? y : []).concat(Array.isArray(u) ? u : []).forEach(function (x) { if (!x || gor[x.ts + '|' + x.d]) return; gor[x.ts + '|' + x.d] = 1; s.push(x); }); return s.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 30); }
   };
   /* yerel: {veri, zaman}, uzak: {veri, zaman}; zaman[k] = o anahtarın son değişim anı (ms) */

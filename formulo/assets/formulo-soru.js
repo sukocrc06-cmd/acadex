@@ -65,7 +65,7 @@
   }
   function verilenHTML(f, v, haric, onceki) { return Object.keys(v).filter(function (k) { return k !== haric && !(onceki && onceki[k] === v[k]); }).map(function (k) { return '<span><i class="fq-s">' + sembol(f, k) + '</i> = ' + esc(birimli(f, k, v[k])) + '</span>'; }).join(''); }
   function siSatir(f, v) {
-    var s = []; Object.keys(v).forEach(function (k) { var u = f.v[k].u, c = SI[u]; if (c) s.push('<span><i class="fq-s">' + sembol(f, k) + '</i> = ' + esc(sayi(v[k]) + ' ' + u) + ' = ' + esc(sayi(v[k] * c[0]) + ' ' + c[1]) + '</span>'); });
+    var s = []; if (f.oranliBirim) return ''; Object.keys(v).forEach(function (k) { var u = f.v[k].u, c = SI[u]; if (c) s.push('<span><i class="fq-s">' + sembol(f, k) + '</i> = ' + esc(sayi(v[k]) + ' ' + u) + ' = ' + esc(sayi(v[k] * c[0]) + ' ' + c[1]) + '</span>'); });
     return s.join('');
   }
   function yerineHTML(f, v) { return FO.yerine(f, v, sayi, 'fq-d'); }
