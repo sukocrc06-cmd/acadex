@@ -23,9 +23,9 @@ function yukle(dil) {
   const div = () => ({ set innerHTML(v) { this._h = v; }, get innerHTML() { return this._h; }, querySelector: () => null, querySelectorAll: () => [] });
   const W = { matchMedia: () => ({ matches: false }), document: { createElement: div }, localStorage: { getItem: () => null, setItem: () => {} }, console, FORMULO_APP: { dil: () => dil || 'tr' } };
   W.window = W; const ctx = vm.createContext(W);
-  ['formulo-veri', 'formulo-veri-ek', 'formulo-veri-finans', 'formulo-lab', 'formulo-lab-ek', 'formulo-hesap', 'formulo-vaka'].forEach((f) => vm.runInContext(read('formulo/assets/' + f + '.js'), ctx)); return W;
+  ['formulo-veri', 'formulo-veri-ek', 'formulo-veri-finans', 'formulo-veri-fm', 'formulo-lab', 'formulo-lab-ek', 'formulo-hesap', 'formulo-vaka', 'formulo-vaka-fm'].forEach((f) => vm.runInContext(read('formulo/assets/' + f + '.js'), ctx)); return W;
 }
-const W = yukle(), FO = W.FORMULO, H = W.FORMULO_HESAP, VK = W.FORMULO_VAKA;
+const W = yukle(), FO = W.FORMULO, H = W.FORMULO_HESAP, VK = W.FORMULO_VAKA.D.cf;
 const CF = FO.formuller.filter((f) => f.d === 'cf'), D = FO.dersler.find((d) => d.id === 'cf');
 const bul = (id) => CF.find((f) => f.id === 'cf-' + id);
 const hes = (id, v) => { const f = bul(id), u = {}; Object.keys(f.v).forEach((k) => { u[k] = f.v[k].val; }); return f.o.f(Object.assign(u, v)); };
@@ -34,7 +34,7 @@ const giris = (x, d) => { const v = {}; x.al.forEach((s) => { const p = s.split(
 const sayi = (s) => H.sayi(String(s).replace(/[^\d.,−-]/g, ''));
 
 test('mühendislik dersleri aynen duruyor, üstüne Corporate Finance eklendi', () => {
-  assert.equal(FO.dersler.length, 9); assert.equal(FO.formuller.length - CF.length, 219); assert.equal(CF.length, 70); assert.equal(D.kod, 'BF307');
+  assert.equal(FO.formuller.filter((f) => !FO.dersler.find((d) => d.id === f.d).alan).length, 219); assert.equal(CF.length, 70); assert.equal(D.kod, 'BF307');
 });
 test('haftalar izlenceyle aynı: 8. hafta vize, 14. hafta tekrar, öteki haftaların hepsinde formül var', () => {
   assert.deepEqual(Array.from(D.konular, (k) => k.hf), ['1', '2', '3', '4', '5–6', '7', '9', '10', '11', '12', '13']);
@@ -73,15 +73,15 @@ test('İngilizcede Türkçe harf kalmaz; Türkçeye dönünce birimler aynı', (
   const ilk = JSON.stringify(CF.map((f) => f.o && f.o.u)); FO.birimDil('en');
   CF.forEach((f) => { const t = [f.h.replace(/<[^>]+>/g, ''), f.en, f.o ? f.o.s + f.o.u + f.o.en : '', ...(f.v ? Object.values(f.v).map((x) => x.u + x.en) : []), ...f.anl.map((a) => a.en), f.bag ? f.bag.en : '', f.not ? f.not.en : ''].join(' '); assert.doesNotMatch(t, /[çğışÇĞİŞöÖüÜ]|milyon|bin /, f.id + ': ' + t); });
   FO.birimDil('tr'); assert.equal(JSON.stringify(CF.map((f) => f.o && f.o.u)), ilk);
-  const E = yukle('en'); E.FORMULO_HESAP.T.forEach((x) => assert.doesNotMatch(JSON.stringify(x.hesap(giris(x))), /[çğışÇĞİŞöÖüÜ]/, x.id)); assert.doesNotMatch(E.FORMULO_VAKA.html(), /[çğışÇĞİŞöÖüÜ]|milyon|yıl/);
+  const E = yukle('en'); E.FORMULO_HESAP.T.forEach((x) => assert.doesNotMatch(JSON.stringify(x.hesap(giris(x))), /[çğışÇĞİŞöÖüÜ]/, x.id)); assert.doesNotMatch(E.FORMULO_VAKA.html('cf'), /[çğışÇĞİŞöÖüÜ]|milyon|yıl/);
 });
 test('her formülün sahnesi, her lab adının çizimi var', () => {
   const sah = read('formulo/assets/formulo-sahne.js') + read('formulo/assets/formulo-sahne-ek.js');
   CF.forEach((f) => assert.ok(f.sh && (sah.includes("ekle('" + f.sh + "'") || new RegExp('^    ' + f.sh + ': \\{', 'm').test(sah)), f.id + ' sahne ' + f.sh)); FO.formuller.forEach((f) => { if (f.lab) { assert.ok(W.FOLAB[f.lab], f.id); assert.ok(FO.lablar[f.lab], f.lab); } });
   assert.equal(new Set(CF.map((f) => f.lab).filter(Boolean)).size, 10);
 });
-test('hesap tabloları: 4 tablo çalışır; kredi kapanır, proje ve değerleme elle hesapla aynı', () => {
-  assert.deepEqual(Array.from(H.T, (x) => x.id), ['kredi', 'proje', 'wacc', 'degerleme']);
+test('hesap tabloları çalışır; kredi kapanır, proje ve değerleme elle hesapla aynı', () => {
+  assert.deepEqual(Array.from(H.dersIcin('cf'), (x) => x.id), ['kredi', 'proje', 'wacc', 'degerleme']);
   H.T.forEach((x) => { const r = x.hesap(giris(x)); r.sat.forEach((s) => assert.equal(s.length, r.bas.length, x.id)); assert.doesNotMatch(JSON.stringify(r), /NaN|undefined|Infinity/, x.id); });
   const k = H.bul('kredi'); ['esit', 'ana'].forEach((y) => { const r = k.hesap(giris(k, { y, v: 30 })); assert.equal(r.sat[r.sat.length - 1][5], '0', y); });
   /* 1 yıllık proje: FCF₀ = −1000 − 100; FCF₁ = (1600 − 100 − 1000)(1 − 0,25) + 1000 + 100 */
@@ -91,7 +91,7 @@ test('hesap tabloları: 4 tablo çalışır; kredi kapanır, proje ve değerleme
 test('vaka: hesap tablosu ve formül kartlarıyla aynı sonuç; yeni sayılar hep anlamlı', () => {
   const v = VK.ilk, r = VK.hesap(v); yakin(r.bu, hes('bu', { E: 60, D: 40, e: v.bk, d: v.bd })); yakin(r.re, hes('capm', { f: v.rf, b: r.be, m: v.rf + v.mrp })); yakin(r.w, hes('wacc', { E: 75, D: 25, e: r.re, d: v.rd, t: v.t })); yakin(r.F[0], hes('fcf', { E: r.E[0], t: v.t, A: v.A[0], Y: v.Y[0], n: v.W[0] }));
   const d = H.bul('degerleme').hesap({ a: r.F.join(' ').replace(/\./g, ','), k: r.w, g: v.g, C: v.C, D: r.D, N: v.N }); yakin(sayi(d.oz[2][1]), r.P, 1e-3); yakin(r.hisse(r.w, v.g), r.P);
-  const A = VK.adimlar(v); assert.equal(A.length, 8); A.forEach((a) => assert.ok(bul(a[6]), 'kart ' + a[6])); assert.match(VK.html(), /uydurma bir şirket/);
+  const A = VK.adimlar(v, r); assert.equal(A.length, 8); A.forEach((a) => assert.ok(bul(a[6]), 'kart ' + a[6])); assert.match(W.FORMULO_VAKA.html('cf'), /uydurma bir şirket/);
   for (let i = 0; i < 400; i++) { const y = VK.yeni(), q = VK.hesap(y); assert.ok(q.w - 2 > y.g + 2 && q.F.every((x) => x > 0) && q.P > 5 && Number.isFinite(q.P), JSON.stringify(y)); }
 });
 test('sayfa: betik sırası, yollar, panel kartı; bölüm seçimi ve arama yok', () => {

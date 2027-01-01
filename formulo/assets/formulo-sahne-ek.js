@@ -74,6 +74,12 @@
   ekle('nufus', ['Her nokta bir kişi. Renkli olanların bütüne oranı aradığımız sayı.', 'Each dot is a person. The coloured share of the whole is the number we want.'],
     function () { var h = ''; for (var i = 0; i < 50; i++) h += '<circle class="fs-top" data-a="p' + i + '" cx="' + (36 + (i % 10) * 26) + '" cy="' + (34 + Math.floor(i / 10) * 30) + '" r="7" opacity=".25"/>'; return h; },
     function (s, v, t) { var g = s.querySelector('[data-r="sonuc"] .fs-dik'), o = g ? +g.getAttribute('height') / 140 : .4, n = Math.round(50 * o * yum(Z((t % 7) / 2.5))); if (s.__n === n) return; s.__n = n; for (var i = 0; i < 50; i++) set($a(s, 'p' + i), { opacity: i < n ? '1' : '.25' }); });
+  ekle('testere', ['Depo bir anda doluyor, her gün azalıyor, sipariş gelince yeniden doluyor. Ortalaması yarısı.', 'Stock fills at once, runs down daily and refills when an order arrives. The average is half.'],
+    function () { return eksen(L('zaman', 'time'), 'Q') + cz('M34 50L96 160V50L158 160V50L220 160V50L282 160') + cz('M34 105H284', 'fs-ar fs-kesik') + yz(280, 100, L('ortalama', 'average'), 'end') + top(34, 50, 'n', 6); },
+    function (s, v, t) { var u = (t * .35) % 1, x = 34 + 248 * u, w = (u * 4) % 1; set($a(s, 'n'), { cx: x, cy: 50 + 110 * w }); });
+  ekle('getiri', ['Yatay eksen vade, dikey eksen faiz. Beklenti değişince eğri döner.', 'Maturity runs across, yield runs up. When expectations change, the curve tilts.'],
+    function () { return eksen(L('vade', 'maturity'), L('faiz', 'yield')) + cz('M44 120C100 80 180 70 276 66', 'fs-cizgi', 'e') + top(276, 66, 'n', 5); },
+    function (s, v, t) { var k = Math.cos(t * .7), y = 96 - 42 * k, b = 96 + 30 * k; set($a(s, 'e'), { d: 'M44 ' + b.toFixed(1) + 'C100 ' + (96 - 20 * k).toFixed(1) + ' 180 ' + (y + 6).toFixed(1) + ' 276 ' + y.toFixed(1) }); set($a(s, 'n'), { cy: y }); });
   var NK = [[50, 140], [76, 128], [98, 138], [120, 108], [142, 116], [166, 88], [190, 96], [214, 62], [240, 70], [264, 44]];
   ekle('npvegri', ['İskonto oranı arttıkça NPV düşüyor. Eğrinin sıfırı kestiği yer IRR.', 'As the discount rate rises, NPV falls. Where the curve crosses zero is the IRR.'],
     function () { return cz('M34 14V176M34 110H284', 'fs-zemin') + yz(30, 26, 'NPV', 'end') + yz(284, 126, 'r', 'end') + egri(function (x) { return 150 - 11000 / (x + 50); }, 40, 280) + cz('M40 110V28', 'fs-ar fs-kesik', 'iz') + top(40, 28, 'n', 6) + top(225, 110, '', 5) + yz(225, 100, 'IRR', 'middle'); },
@@ -87,4 +93,7 @@
   ekle('pasta', ['Şirket bir pasta. Borç ile özkaynağın payı değişiyor, pastanın büyüklüğü aynı kalıyor.', 'The firm is a pie. The split between debt and equity changes; the size of the pie does not.'],
     function () { return '<circle class="fs-cizgi" cx="150" cy="96" r="70"/>' + dolu('M150 96Z', 'd') + yz(238, 40, L('borç', 'debt')) + yz(64, 150, L('özkaynak', 'equity'), 'end') + yz(150, 186, L('toplam değer sabit', 'total value fixed'), 'middle'); },
     function (s, v, t) { var a = 2 * Math.PI * (.15 + .5 * dal(t, 8)), x = 150 + 70 * Math.sin(a), y = 96 - 70 * Math.cos(a); set($a(s, 'd'), { d: 'M150 96L150 26A70 70 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Z' }); });
+  ekle('basamak', ['Ucuz kaynak bitince sıradaki daha pahalı. Sermaye maliyeti basamak basamak yükseliyor.', 'When cheap funds run out, the next source costs more. The cost of capital climbs in steps.'],
+    function () { return eksen(L('yeni sermaye', 'new capital'), 'WACC') + cz('M34 132H124V92H204V52H284') + cz('M124 132V170M204 92V170', 'fs-ar fs-kesik') + top(34, 132, 'n', 6); },
+    function (s, v, t) { var x = 34 + 246 * yum(Z((t % 8) / 6.5)); set($a(s, 'n'), { cx: x, cy: x < 124 ? 132 : x < 204 ? 92 : 52 }); });
 })(window);
