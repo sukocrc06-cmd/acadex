@@ -6,7 +6,7 @@
 (function (k, f) { if (typeof module === 'object' && module.exports) module.exports = f; else k.OSB = f; })(typeof self !== 'undefined' ? self : this, function (OSM, M, V, AY) {
   'use strict';
   const { SOZ, TAM, OBEK, BILGI, EK, sik } = M._, norm = (x) => (x === 'ئ' ? 'ى' : OSM.norm(x)), HRF = /[\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06D5]/;
-  const A = Object.assign({ harf: 2.461, tavan: 21.87, ekle: 12.758, atla: 12.758, bos: 1.6, taban: 0.08, ek: 3.654, bil: 4, bilH: 0.9, sz: 0.549, kok: 3, tek: 3, fiil: 1.5, yaz: 2.2, uzun: 2, tar: 4.074, acB: .08, vavB: .2, acT: .9, isin: 90, genis: 14 }, AY);
+  const A = Object.assign({ harf: 4.9, tavan: 43, ekle: 20.4, atla: 20.4, bos: 1.6, taban: 0.08, ek: 3.654, bil: 4, bilH: 0.9, sz: 0.549, kok: 3, tek: 3, fiil: 1.5, yaz: 2.2, uzun: 2, tar: 4.074, acB: .08, vavB: .2, acT: .9, isin: 90, genis: 20 }, AY);
   /* aynı gövdeyi paylaşan, yalnız noktası ayrılan harfler */
   const GOV = {}; ['بپتثنى', 'جچحخ', 'دذ', 'رزژ', 'سش', 'صض', 'طظ', 'عغ', 'فق', 'اآ'].forEach((g, i) => [...g].forEach((c) => { GOV[c] = i + 1; }));
   const YAKIN = new Set(['كل', 'رد', 'رو', 'دو', 'قو', 'فو', 'هم', 'هد', 'فع', 'غف', 'عم', 'مه', 'لا', 'نر', 'ىر', 'زن', 'نز', 'ذن', 'غق', 'قغ'].flatMap((x) => [x, x[1] + x[0]]));
@@ -68,6 +68,6 @@
   const guzel = (w) => (w.n ? w.y : (w.p || w.y).replace(/ه\|(?=[^|])/g, 'ه\u200c').replace(/\|/g, '').replace(/ه(?=(رق|رك|جق|جك|جغ)[^ه]{0,6}$)/, 'ه\u200c').replace(/ى/g, 'ی'));
   const metin = (L) => L.map(guzel).join(' ').replace(/ ([،؛؟.:!)])/g, '$1');
   /* baskıdaki boşluklara ne kadar güvenilir? Kararsız aralık oranı sıkışık/bulanık sayfada ~.16, temiz sayfada .05–.11 (23 sayfada ölçüldü). Temizse baskı boşluğu esas alınır. */
-  function ayarla(IZ) { let n = 0, k = 0; for (const iz of IZ) for (const z of iz) { n++; if (z.bos > .03 && z.bos < .9) k++; } const u = Math.max(0, Math.min(1, (k / Math.max(1, n) - .11) / .04)), ara = (a, b) => a + (b - a) * u; A.bos = ara(3.5, 1.6); A.taban = ara(.01, .08); A.bil = ara(3, 4); A.bilH = ara(.741, .9); return u; }
+  function ayarla(IZ) { let n = 0, k = 0; for (const iz of IZ) for (const z of iz) { n++; if (z.bos > .03 && z.bos < .9) k++; } const u = Math.max(0, Math.min(1, (k / Math.max(1, n) - .11) / .04)), ara = (a, b) => a + (b - a) * u; A.bos = ara(3.5, 1.6); A.taban = ara(.01, .08); A.bil = ara(3.9, 5.2); /* 02.01.2027: yeni okuma modeliyle Cevdet'te VE başka kitaplarda birlikte ölçüldü; yalnız birine göre ayarlama, ötekini bozar (boşluk güvenini artırmak Cevdet'i %13'ten %22'ye çıkardı) */ A.bilH = ara(.741, .9); return u; }
   return { ayarla, coz, satir, sec, birles, guzel, metin, A, TUREV };
 });

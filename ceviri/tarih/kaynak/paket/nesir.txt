@@ -500,3 +500,25 @@
 حادثه|hâdise|olay
 كلیت|külliyet|bütünlük
 دفعه|defa|kez
+آخر|âhar|başka
+قائممقام|kaymakam|vekil
+باشلیوب|başlayıp|
+باشلیه‌رق|başlayarak|
+سویلیوب|söyleyip|
+ایشلیوب|işleyip|
+اكلیوب|anlayıp|
+آكلیوب|anlayıp|
+دیكلیوب|dinleyip|
+بولمغله|bulmakla|
+اولمغله|olmakla|
+ایتمكله|etmekle|
+ایشتمك|işitmek|
+ایشتدیكمه|işittiğime|
+سكبان|sekban|bir asker sınıfı
+طرفین|tarafeyn|iki taraf
+طرفیندن|tarafeynden|iki taraftan
+نزاع|nizâ|çekişme
+طرفینه|tarafeyne|iki tarafa
+تجار|tüccar|
+اولنمغله|olunmakla|
+اولنمغین|olunmağın|olunduğundan
