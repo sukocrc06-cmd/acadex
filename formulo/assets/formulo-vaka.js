@@ -35,7 +35,7 @@
     ['S', 'A', 'Y', 'W'].forEach(function (x) { o[x] = v0[x].map(function (q) { return Math.round(q * k / (x === 'S' ? 10 : 1)) * (x === 'S' ? 10 : 1); }); });
     return o;
   }
-  /* adım: [başlık, açıklama, sonucun adı, birim, doğru, çözüm satırı, formül kartı, ek] */
+  /* adım: [başlık, açıklama, sonucun adı, birim, doğru, çözüm satırı, formül kartı ('#st1-se' başka dersin kartı), ek] */
   function adimlar(v, r) {
     var y = '%', M = L('milyon TL', 'million TL'), d = v.dv / 100;
     return [
@@ -70,7 +70,7 @@
     return '<nav class="fo-yol"><a href="#/' + id + '">← ' + L(ders.tr, ders.en) + '</a></nav><header class="fo-ders-bas"><div><span class="fo-eyb">' + d.ust + '</span><h1 class="fo-h1 fo-h1-k">' + d.bas + '</h1></div></header>' +
       '<div class="fvk" style="--c:' + ders.renk + '"><aside class="fvk-dosya"><h2>' + L('Dosya', 'The file') + '</h2><p>' + d.oz + '</p><dl>' + d.kalem + '</dl><button type="button" class="fo-btn" data-fvk-yeni>' + L('Yeni sayılarla', 'New numbers') + '</button></aside>' +
       '<div class="fvk-adimlar"><section class="fvk-adim"><h2>' + d.tabBas + '</h2>' + d.tab + '</section>' +
-      T.map(function (a, i) { return '<section class="fvk-adim" data-fvk="' + i + '"' + (i ? ' hidden' : '') + '><h2 tabindex="-1"><i>' + (i + 1) + '/' + T.length + '</i>' + a[0] + '</h2><p>' + alt(a[1]) + '</p><form><label class="fvk-gir"><span>' + alt(a[2]) + ' =</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="' + a[2] + '">' + (a[3] ? '<span>' + a[3] + '</span>' : '') + '</label><button type="submit" class="fo-btn">' + L('Kontrol et', 'Check') + '</button><button type="button" class="fo-btn fo-btn-ince" data-fvk-coz>' + L('Çözümü göster', 'Show solution') + '</button><a class="fo-btn fo-btn-ince" href="#/' + id + '/' + id + '-' + a[6] + '">' + L('Formül kartı', 'Formula card') + '</a></form><p class="fo-dene-c" aria-live="polite"></p><div class="fvk-coz" hidden>' + alt(a[5]) + '</div>' + (a[7] ? '<div data-fvk-son hidden>' + X.son(v, r) + '</div>' : '') + '</section>'; }).join('') + '</div></div>';
+      T.map(function (a, i) { return '<section class="fvk-adim" data-fvk="' + i + '"' + (i ? ' hidden' : '') + '><h2 tabindex="-1"><i>' + (i + 1) + '/' + T.length + '</i>' + a[0] + '</h2><p>' + alt(a[1]) + '</p><form><label class="fvk-gir"><span>' + alt(a[2]) + ' =</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="' + a[2] + '">' + (a[3] ? '<span>' + a[3] + '</span>' : '') + '</label><button type="submit" class="fo-btn">' + L('Kontrol et', 'Check') + '</button><button type="button" class="fo-btn fo-btn-ince" data-fvk-coz>' + L('Çözümü göster', 'Show solution') + '</button><a class="fo-btn fo-btn-ince" href="#/' + (a[6][0] === '#' ? a[6].slice(1).split('-')[0] + '/' + a[6].slice(1) : id + '/' + id + '-' + a[6]) + '">' + L('Formül kartı', 'Formula card') + '</a></form><p class="fo-dene-c" aria-live="polite"></p><div class="fvk-coz" hidden>' + alt(a[5]) + '</div>' + (a[7] ? '<div data-fvk-son hidden>' + X.son(v, r) + '</div>' : '') + '</section>'; }).join('') + '</div></div>';
   }
   function kur(app, id) {
     var X = D[id], T = X.adimlar(X.v, X.hesap(X.v));
