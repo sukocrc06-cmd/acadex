@@ -1,5 +1,5 @@
 /* Acadex Çeviri: internetsiz açılış. Önce ağ, ağ yoksa bu cihazdaki kopya. Model dosyalarını işçi kendi saklar (acadex-ceviri-model-1). Belge metni buradan geçmez. */
-var AD = 'acadex-ceviri-kabuk-12';
+var AD = 'acadex-ceviri-kabuk-13';
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(AD).then(function (c) { return c.addAll(['./', 'motor/isci.js?v=1', 'motor/bergamot.js', 'latince/motor.js?v=2', 'latince/turkce.js?v=2', 'tarih/motor.js?v=8', 'tarih/sozluk.js?v=6', 'tarih/bol.js?v=4', 'tarih/arac.js?v=1', 'tarih/metinler.js?v=1', 'tarih/sayfalar.js?v=2', 'tarih/eski.js?v=1', 'tarih/eski-sozluk.js?v=2', 'tarih/tani.js?v=1', 'saglik/motor.js?v=1', 'saglik/veri.js?v=1', 'osr/isci.js?v=4', 'osr/ort.wasm.bundle.min.mjs', 'osr/sayfa.js?v=4', 'osr/harf.json']); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (L) { return Promise.all(L.filter(function (k) { return /^acadex-ceviri-kabuk-/.test(k) && k !== AD; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
