@@ -1,0 +1,473 @@
+# yazım|okunuş|bugünkü karşılığı — Eski Anadolu Türkçesinin (13–15. yy) ortak sözcükleri ve fiil gövdeleri. Eserden bağımsız genel dil bilgisidir. Birden çok yazım / ile · Acadex derlemesi, hoca onayı bekliyor
+# fiil gövdeleri
+اتمك/ایتمك|itmek|etmek
+اتدرمك/ایتدرمك|itdürmek|ettirmek
+ایلمك/ایلهمك|eylemek|etmek
+ایتمك|eyitmek|söylemek
+ویرمك/ورمك|virmek|vermek
+ویرلمك/ورلمك|virilmek|verilmek
+دیمك/دمك|dimek|demek
+دینمك/دنلمك|dinmek|denmek
+ییمك|yimek|yemek
+اشتمك/ایشتمك|işitmek|işitmek
+اولمق/المق|olmak|olmak
+اولنمق/اولونمق|olınmak|olunmak
+الدرمق/اولدرمك/اولدورمك|öldürmek|öldürmek
+اولمك|ölmek|ölmek
+المق/آلمق|almak|almak
+النمق/آلنمق|alınmak|alınmak
+كلمك|gelmek|gelmek
+كترمك/كتورمك|getürmek|getirmek
+كتمك/كیتمك|gitmek|gitmek
+كیدرمك/كدرمك|gidermek|gidermek
+كورمك/كرمك|görmek|görmek
+كورنمك/كرنمك|görinmek|görünmek
+كورشمك|görişmek|görüşmek
+كوسترمك/كسترمك|göstermek|göstermek
+كوندرمك/كندرمك|göndermek|göndermek
+كوندرلمك/كندرلمك|gönderilmek|gönderilmek
+كیرمك/كرمك|girmek|girmek
+كیمك|geymek|giymek
+كچمك|geçmek|geçmek
+كچرمك/كچورمك|geçürmek|geçirmek
+كزمك|gezmek|gezmek
+كسمك|kesmek|kesmek
+كسلمك|kesilmek|kesilmek
+كوچمك/كچمك|göçmek|göçmek
+كوزتمك/كوزدمك|gözetmek|gözetmek
+كلمك/كولمك|gülmek|gülmek
+قاچمق/قچمق|kaçmak|kaçmak
+قالقمق/قلقمق|kalkmak|kalkmak
+قالدرمق/قلدرمق|kaldurmak|kaldırmak
+قالمق/قلمق|kalmak|kalmak
+قلمق/قیلمق|kılmak|kılmak
+قیرمق/قرمق|kırmak|kırmak
+قومق|komak|koymak
+قونمق/قنمق|konmak|konmak
+قوندرمق|kondurmak|kondurmak
+قوغمق/قومق|koğmak|kovmak
+قوشمق/قشمق|koşmak|koşmak
+قورتلمق/قرتلمق|kurtulmak|kurtulmak
+قوپمق|kopmak|kopmak
+قورقمق/قرقمق|korkmak|korkmak
+قاقیمق/قاقمق|kakımak|kızmak
+چقمق/چیقمق|çıkmak|çıkmak
+چقرمق/چقارمق|çıkarmak|çıkarmak
+چالمق/چلمق|çalmak|çalmak
+چكمك|çekmek|çekmek
+چوزمك/چزمك|çözmek|çözmek
+چغرمق/چاغرمق|çağırmak|çağırmak
+وارمق/ورمق|varmak|varmak
+واریرمق/ویریبیمك/وربیمك/ویرمبیمك|viribimek|göndermek
+اورمق/ارمق|urmak|vurmak
+اوترمق/اوتورمق|oturmak|oturmak
+اوقیمق/اوقمق|okımak|okumak
+اوغرامق/اوغرمق|uğramak|uğramak
+اوپمك|öpmek|öpmek
+ایرمك/ارمك|irmek|ermek
+ایرشمك/ارشمك|irişmek|erişmek
+ایندرمك/اندرمك|indürmek|indirmek
+اینمك/انمك|inmek|inmek
+ایلتمك/الدمك/ایلدمك/التمك|iletmek|götürmek
+استمك/ایستمك|istemek|istemek
+انمق/آكمق|añmak|anmak
+اكلامق/اكلمق|añlamak|anlamak
+اغلامق/اغلمق|ağlamak|ağlamak
+اتلنمق/آتلنمق|atlanmak|ata binmek
+اتمق/آتمق|atmak|atmak
+اچمق/آچمق|açmak|açmak
+ارمق/آرمق|aramak|aramak
+باقمق/بقمق|bakmak|bakmak
+باصمق/بصمق|basmak|basmak
+باغلمق/بغلمق/باغلامق|bağlamak|bağlamak
+باشلمق/بشلمق/باشلامق|başlamak|başlamak
+بیلمك/بلمك|bilmek|bilmek
+بیلدرمك/بلدرمك|bildürmek|bildirmek
+بینمك/بنمك|binmek|binmek
+براقمق/برقمق|bırakmak|bırakmak
+بیورمق/بیرمق|buyurmak|buyurmak
+بولمق/بلمق|bulmak|bulmak
+بولنمق/بلنمق|bulınmak|bulunmak
+بولشمق/بلشمق|bulışmak|buluşmak
+بوزمق/بزمق|bozmak|bozmak
+بكزمك|beñzemek|benzemek
+بكنمك|begenmek|beğenmek
+پشرمك/بشرمك|bişürmek|pişirmek
+دكمك|degmek|değmek
+دلمك/دیلمك|dilemek|dilemek
+دونمك/دنمك|dönmek|dönmek
+دوندرمك/دندرمك|döndürmek|döndürmek
+دوشمك/دشمك|düşmek|düşmek
+دوزمك/دزمك|düzmek|düzmek
+دوكمك/دكمك|dökmek|dökmek
+دپمك|depmek|tepmek
+دوكشمك|dögişmek|dövüşmek
+طورمق/طرمق/دورمق|turmak|durmak
+طوتمق/طتمق|tutmak|tutmak
+طوتلمق/طتلمق|tutılmak|tutulmak
+طوقشمق/طقشمق|tokışmak|vuruşmak
+طولمق|tolmak|dolmak
+طولشمق|tolaşmak|dolaşmak
+طوغمق/طغمق|toğmak|doğmak
+طاغلمق/طغلمق|tağılmak|dağılmak
+طانشمق/طنشمق|tanışmak|danışmak
+طپمق/طاپمق|tapmak|boyun eğmek
+طویمق|toymak|doymak
+طویمق/دویمق|tuymak|duymak
+صانمق/صنمق|sanmak|sanmak
+صورمق/صرمق|sormak|sormak
+صقلمق/صاقلامق|saklamak|saklamak
+صغنمق|sığınmak|sığınmak
+صیمق/صمق/صومق|sımak|bozguna uğratmak
+صنمق|sınmak|bozguna uğramak
+صنمق/صینمق|sınmak|bozulmak
+سورمك/سرمك|sürmek|sürmek
+سویلمك/سیلمك/سوزلمك|söylemek|söylemek
+سومك|sevmek|sevmek
+سونمك|sevinmek|sevinmek
+سونمق/صونمق/صنمق|sunmak|sunmak
+سونشمق/صونشمق/صنشمق|sunışmak|uzatmak
+یاپمق/یپمق|yapmak|yapmak
+یاقمق/یقمق|yakmak|yakmak
+ییقمق/یقمق|yıkmak|yıkmak
+یازمق/یزمق|yazmak|yazmak
+یازلمق/یزلمق|yazılmak|yazılmak
+یاتمق/یتمق|yatmak|yatmak
+یانمق/ینمق|yanmak|yanmak
+یرمق/یارمق|yarmak|yarmak
+یلوارمق/یالوارمق/یلورمق|yalvarmak|yalvarmak
+یتمك|yitmek|yetmek
+یتشمك/یتیشمك|yetişmek|yetişmek
+یوریمك/یرمك/یورمك|yürimek|yürümek
+یوریمق/یورمق|yorımak|yürümek
+یورتمق|yortmak|hızlı gitmek
+یغمق/ییغمق|yığmak|yığmak
+# gövdeden görülmeyen sık biçimler
+ایدب/ادب/ایدوب|idüb|edip
+ایلیب/ایلیوب|eyleyüb|edip
+دیب/دیوب|diyüb|deyip
+دیو/دیوا|diyü|diye
+اولب/الب/اولوب|olub|olup
+كلب/كلوب|gelüb|gelip
+ویرب/ورب/ویروب|virüb|verip
+الب/الوب/آلب|alub|alıp
+ایتدی|eyitdi|dedi
+ایتدیلر/ایتدلر|eyitdiler|dediler
+ایتدیكه|eyitdi ki|dedi ki
+ایتدیلركه/ایتدلركه|eyitdiler ki|dediler ki
+اتدی|itdi|etti
+اتدیلر/اتدلر|itdiler|ettiler
+اولدیكه|oldı ki|oldu ki
+اولدیلر/اولدلر|oldılar|oldular
+ایدی|idi|idi
+ایكن|iken|iken
+ایمش|imiş|imiş
+ایسه|ise|ise
+ایدر|ider|eder
+ایدرلر|iderler|ederler
+ایدن|iden|eden
+ایده|ide|ede
+ایدهلم|idelüm|edelim
+ایدهوز|idevüz|edelim
+ایدرسه|iderse|ederse
+ایدیجك/ادیجك|idicek|edince
+اولیجق/اولجق|olıcak|olunca
+كوریجك/كورجك|göricek|görünce
+اولمز|olmaz|olmaz
+دكلدر/دكلدور|degüldür|değildir
+دكل|degül|değil
+كركدر|gerekdür|gerektir
+كرك|gerek|gerek
+# zamirler, edatlar, zarflar
+و|ve/ü|ve
+اول|ol/evvel|o
+اولكه|ol ki|o ki
+شول|şol|şu
+شولكه|şol ki|şu ki
+اوش|üş|işte
+بن|ben|ben
+بنم|benüm|benim
+بنی|beni|beni
+بكا|baña|bana
+سن|sen|sen
+سنك|senüñ|senin
+سنی|seni|seni
+سكا|saña|sana
+انك|anuñ|onun
+انی|anı|onu
+اكا|aña|ona
+انده|anda|orada
+اندن|andan|ondan sonra
+انلر/آنلر|anlar|onlar
+انلرك|anlaruñ|onların
+انلری|anları|onları
+انلره|anlara|onlara
+انكله|anuñla|onunla
+انكچون|anuñçün|onun için
+بونك/بنك|bunuñ|bunun
+بونی/بنی|bunı|bunu
+بوكا|buña|buna
+بوندن|bundan|bundan
+بونده/بنده|bunda|burada
+بونلر/بنلر|bunlar|bunlar
+بونلرك|bunlaruñ|bunların
+بونلری|bunları|bunları
+بونلره|bunlara|bunlara
+بونكله/بنكله|bunuñla|bununla
+بونككبی|bunuñ gibi|bunun gibi
+بز|biz|biz
+بزم|bizüm|bizim
+بزی|bizi|bizi
+بزه|bize|bize
+سز|siz|siz
+سزك|sizüñ|sizin
+سزی|sizi|sizi
+كندو|kendü|kendi
+كندونك|kendünüñ|kendisinin
+كندویه/كندویی|kendüye|kendine
+كندوسی|kendüsi|kendisi
+كندوی|kendüyi|kendini
+كندولر|kendüler|kendileri
+كم/كیم|kim|ki
+كه|ki|ki
+نه|ne|ne
+نیجه/نجه|nice|nasıl
+نیچون/نچون|niçün|niçin
+نیره|nire|nere
+نیرهیه|nireye|nereye
+قنقی|kankı|hangi
+قنده|kanda|nerede
+قاچان/قچان|kaçan|ne zaman
+هر|her|her
+هیچ/هیج|hîç|hiç
+هب|hep|hep
+چون|çün|çünkü, ne zaman ki
+چونكه|çünki|çünkü
+ایچون/ایچن|içün|için
+ایله|ile|ile
+برله/بیرله|birle|ile
+بیله/بله|bile|birlikte
+دخی|dahı|de, dahi
+كبی|gibi|gibi
+دك/دكن|degin|değin
+طك|tañ|tan
+كیرو/كرو|girü|geri
+بری|berü|beri
+ایلرو/الرو/ایلری|ilerü|ileri
+ایچرو/اچرو|içerü|içeri
+طشره/طاشره|taşra|dışarı
+یوقارو/یقرو|yukaru|yukarı
+قارشو/قرشو|karşu|karşı
+قپو/قاپو|kapu|kapı
+صكره/صوكره|soñra|sonra
+شمدی/شیمدی|şimdi|şimdi
+شمدنكرو/شمدنكیرو|şimdengirü|bundan sonra
+امدی/ایمدی|imdi|şimdi
+ینه|yine|yine
+ایو/ایكو|eyü|iyi
+یاوز/یوز|yavuz|kötü
+الو/اولو|ulu|büyük
+كیچی/كچی|kiçi|küçük
+یكی|yeñi|yeni
+یكا|yaña|yana
+كچه/كیجه|gice|gece
+كوندز|gündüz|gündüz
+كون|gün|gün
+برقاچ/برقچ|bir kaç|birkaç
+برقچكون/برقاچكون|bir kaç gün|birkaç gün
+شویله/شیله|şöyle|şöyle
+اویله/ایله|öyle|öyle
+بویله/بیله|böyle|böyle
+همان|hemân|hemen
+ایركن|irken|erken
+ارته|irte|ertesi gün
+یرنده|yirinde|yerinde
+یر|yir|yer
+یردن|yirden|yerden
+یره|yire|yere
+یرده|yirde|yerde
+ییل|yıl|yıl
+ایكی|iki|iki
+بیك/بك|biñ|bin
+یكرمی|yigirmi|yirmi
+آد|ad|ad
+آدلو|adlu|adlı
+اتلو/آتلو|atlu|atlı
+اوزره|üzre|üzere
+اوزرنه/اوزرینه|üzerine|üzerine
+اوزرنده|üzerinde|üzerinde
+اچنده/ایچنده|içinde|içinde
+اچنه/ایچنه|içine|içine
+اردنجه|ardınca|ardınca
+اراسنده|arasında|arasında
+قاتنه/قتنه|katına|yanına
+قاتنده/قتنده|katında|yanında
+یاننده|yanında|yanında
+اوكنه|öñine|önüne
+اوكجه|öñce|önce
+اولكی|evvelki|ilk
+الی/آلی|alı|alı
+# adlar
+دكز/دكیز|deñiz|deniz
+طاغ/طغ|tağ|dağ
+طاش|taş|taş
+طاوار/طوار|tavar|mal, davar
+قرنداش/قرداش|karındaş|kardeş
+قلج/قلیج|kılıç|kılıç
+چری|çeri|asker
+لشكر|leşker|asker
+جری|çeri|asker
+سرور|server|önder
+سرورلر|serverler|önderler
+پهلوان|pehlivân|yiğit
+بهادر|bahâdır|yiğit
+كیشی/كشی|kişi|kişi
+كمسنه|kimesne|kimse
+نسنه/نسه|nesne|şey
+كوز|göz|göz
+كوكل|göñül|gönül
+اغز/آغز|ağız|ağız
+ایاق/ایق|ayak|ayak
+قول|kul|kul
+اوغل/اوغول|oğul|oğul
+اوغلی|oğlı|oğlu
+اوغلان|oğlan|oğlan
+اوغلنلری|oğlanları|oğulları
+قیز/قز|kız|kız
+بك|beg/biñ|bey
+بكلر|begler|beyler
+بكلری|begleri|beyleri
+بكلك|beglik|beylik
+اتا/آتا|ata|baba
+اتاسی/اتسی|atası|babası
+انا/آنا|ana|ana
+الله|Allah|Allah
+الله الله|Allah Allah|Allah Allah
+تكری/تنكری|Tañrı|Tanrı
+حق|Hak|Allah
+خان|Hân|han
+خنكار/خونكار|hünkâr|padişah
+ال|el/il|el
+ایل|il|il, ülke
+المزده|elümüzde|elimizde
+ایلچی/ایلجی|ilçi|elçi
+یراق|yarağ|hazırlık
+یولداش|yoldaş|yoldaş
+یول|yol|yol
+سوز|söz|söz
+سوزی/سزی|sözi|sözü
+اود|od|ateş
+او|ev|ev
+قیش/قش|kış|kış
+یاز|yaz|yaz
+كوز|güz|güz
+اصی|assı|yarar
+اسن|esen|sağ
+اكسك|eksük|eksik
+بیوك|büyük|büyük
+چوق|çok|çok
+آز|az|az
+بلوك|bölük|bölük
+یغی|yağı|düşman
+دشمن|düşman|düşman
+حصار|hisâr|kale
+قلعه|kal'a|kale
+شهر|şehr|şehir
+كوی|köy|köy
+یارمز|yaramaz|kötü
+یاریندكی|yarındası|ertesi gün
+روم|Rûm|Anadolu
+روم ایلی|Rûm ili|Rumeli
+اناطولی|Anatolı|Anadolu
+قرمان|Karaman|Karaman
+قرمان اوغلی|Karaman oğlı|Karamanoğlu
+كرمیان|Germiyan|Germiyan
+كرمیان اوغلی|Germiyan oğlı|Germiyanoğlu
+آیدین/ایدین|Aydın|Aydın
+صروخان|Saruhan|Saruhan
+منتشا|Menteşâ|Menteşe
+تكه|Teke|Teke
+قرهسی/قرسی|Karesi|Karesi
+بروسه/بروسا/بروسیه|Burusa|Bursa
+ادرنه|Edrene|Edirne
+كلیبولی|Gelibolı|Gelibolu
+استانبول/استنبول|İstanbul|İstanbul
+توقات/طوقات|Tokat|Tokat
+اماسیه|Amasiyye|Amasya
+سیواس|Sîvâs|Sivas
+انكوری/انكوریه|Engüri|Ankara
+ازنیق|İznik|İznik
+ازمیر|İzmîr|İzmir
+قسطمونی|Kastamonı|Kastamonu
+قونیه|Konya|Konya
+سلطان|sultan|sultan
+سلطان محمد|Sultan Muhammed|Sultan Mehmed
+محمد|Muhammed|Mehmed
+مراد|Murâd|Murad
+بایزید|Bâyezîd|Bayezid
+یلدرم|Yıldırım|Yıldırım
+موسی|Mûsâ|Musa
+عیسی|'Îsâ|İsa
+سلیمان|Süleymân|Süleyman
+امیر|Emîr|emir
+تیمور/تمور|Temür|Timur
+یعقوب|Ya'kûb|Yakub
+عثمان|'Osman|Osman
+اورخان|Orhan|Orhan
+كندوز|Gündüz|Gündüz
+ذو القدر|Zü'lkadr|Dulkadir
+# kalıplar ve sık Arapça–Farsça sözcükler
+جمع|cem'|
+جمله|cümle|bütün
+جملهسی|cümlesi|hepsi
+بیحد|bî-hadd|sınırsız
+بینهایت|bî-nihâyet|sonsuz
+بیجان|bî-cân|cansız
+نابدید|nâ-bedîd|kayıp
+نامعلوم|nâ-ma'lûm|bilinmeyen
+بغایت|be-gâyet|pek çok
+الله تعالی|Allah Te'âlâ|yüce Allah
+حق تعالی|Hak Te'âlâ|yüce Allah
+انشاالله/انشاءالله|inşâallâh|inşallah
+انشاالله العزیز/انشاءالله العزیز|inşâallâhü'l-'Azîz|inşallah
+اخر الامر/آخر الامر|âhirü'l-emr|sonunda
+فی الحال/فیالحال|fi'l-hâl|hemen
+اولی|evlâ|daha iyi
+خلق|halk|halk
+خدمت/خذمت|hıdmet|hizmet
+وقت|vakt|vakit
+صبر|sabr|sabır
+شكر|şükr|şükür
+حكم|hükm|hüküm
+وقف|vakf|vakıf
+فكر|fikr|fikir
+عدو|'adû|düşman
+مقدار|mikdâr|miktar
+مقداری|mikdârı|kadar
+معاونت|mu'âvenet|yardım
+چلبی|Çelebi|Çelebi
+اوكرمك|öğürmek|öğürmek
+كمی|gemi|gemi
+اكلمك/اكلنمك|eglenmek|eğlenmek
+چالنمق/چلنمق|çalınmak|çalınmak
+ایده ممك/ایدهممك|idememek|edememek
+ایشاه|i şâh|ey padişah
+ای|ey|ey
+باش/بش|baş/beş|baş
+باشن|başın|başını
+سوكنمك|sögünmek|sönmek
+طوكمك|dögmek|dövmek
+اویله|öyle|öğle
+ایكن|iken|iken
+صو باشی/صوباشی|subaşı|subaşı
+صو باشیه/صوباشیه|subaşıya|subaşıya
+سر لشكر|ser-leşker|komutan
+طاپو/طپو|tapu|huzur
+اجلدن|ecilden|sebepten
+اغزنی|ağzını|ağzını
+بیلوك|bölük|bölük
+# özel adların bugünkü yazılışı
+عیسی|'Îsî|İsa
+موسی|Mûsî|Musa
+ازمیر|İzmîr|İzmir
+امیر|Emîr|Emir
