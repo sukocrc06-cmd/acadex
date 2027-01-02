@@ -471,3 +471,11 @@
 موسی|Mûsî|Musa
 ازمیر|İzmîr|İzmir
 امیر|Emîr|Emir
+# sık tamlamalar
+جنك سلطانی|ceng-i sultânî|büyük savaş
+جنك عظیم|ceng-i 'azîm|büyük savaş
+شاه عالم|şâh-ı 'âlem|dünyanın şahı
+شاه جهان|şâh-ı cihân|dünyanın şahı
+سلطان عالم|sultân-ı 'âlem|dünyanın sultanı
+تحت تصرف|taht-ı tasarruf|yönetimi altında
+تحت تصرفكزده|taht-ı tasarrufuñuzda|yönetiminizde

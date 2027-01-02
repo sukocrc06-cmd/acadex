@@ -1,0 +1,22 @@
+# Farsça tamlamanın sık başları (tamlanan) ve sonları (sıfat ya da tamlayan). Genel Osmanlı nesri bilgisi · Acadex derlemesi, hoca onayı bekliyor
+# izafet.js öğrenirken ve motor.js okurken ipucu sayılır; tek başına karar vermez
+[bas]
+abd adem ahali ahkâm ahval ahz akd akvam alâmet âlem âmâl arz asar asab ashab asker atebe avam ayan azm
+bab badi bahs baki bakiye bedel beka beyan beyt bidayet bina berây ber-vech bervech bila bina bünyan
+canib cebel celb cem cemiyet cenab cereyan cevab cihet cild cümle daire darb defter delil derece derun devlet devr divan düvel
+ecza ef'al efkâr efrad efvah ehl ehli ekser elfaz emr emval enva erbab erkân esas esbab eshab evail evâhir evâsıt evham evkat evlad evrak evsaf evza eyyam ezhan
+fasl feth ferman fesh fevt fıkra fikr fitne gaile gayret gaza gurre gürûh hâdise hakk hâl halât hamd harb harekât hareket hasb haseb havadis hazret heyet hıfz hıyanet hicret hidemat hilâf hikmet hilât hissiyat hitam hiyn hukuk hulâsa hulûs husul huzur hüccet hücum hükm hükûmet hüsn
+icra idare idam ifa ihtilâf ihtilâl ihtiyar ihya ilân ilm ilka imza in'ikad inkâr inşa intizam irade irsal ispat istihsal istilâ istimal istirdat itibar itmam izhar izale
+kabail kabil kaffe kaide kal'a kanun kasd kavaid kaza kaziye kelâm kemal kesb kesret kıllet kısm kıymet kudret kurb kuvve küll kütüb kethüda
+levazım leyl lisan liva maaş maddet mahal mahrem mahsulât makam maksad mal malik mana mansıb matlub mebde mecalis meclis mecmua medar mehâm mehd melik memalik memur menafi menba merasim merkez mertebe mesail mesalih meslek mevadd mevki mezak mikdar millet mir misal muahede mucib mucip muceb mugayir muhafaza muhalif muharebat muhasamat muhasara mukabil mukaddeme mukaddime mukteza muktezâ murad muvafık müddet mülk münafi münasib münteha müstahak müşkilât mütalâa mütehayyizan
+nakd nam name nazar nefs netice nevi neşr nısf nisbet niyet nizam nokta nufuz nutk re'y rabıta raht reis ribka rica rical rikab rivayet ruh ruy rütbe
+sadr sahib saye sebeb sedd sened seyf silk sinn sûk suret sû' suver süfera şan şart şedaid şekl şerait şeref şiddet şurut
+tabakat tabir tac tahdid tahrik tahsil tahsis taht talim taraf tarih tarik tasdik tavaif tayin te'dib tebdil tedabir tedbir tefrik tekâlif teklif temellük temin tenfir tenkih terakki şehir haber havadis ahbar belde tersane tertib teşebbüs tevarih tevsi tezkire
+uhud ulema umur usul ümera ümmet vakayi vakit vakt vasıta vazife vech vefat vekâlet vekil vesait vezaif vilayet vuku vusul vükelâ vülât
+zabt zahir zat zeval zevk zikr zimmet ziyade zuhur züll niza meslek ferr semt sudur tarh tav terk sarf nakz nakl def ref red cerh men cebr celb kat halk mazmun merasim nüvvab esna icab iktiza lâzime sekene kura bilad sevahil hudud kılâ ekber adüvv ceng leşker hikâyet şâh sultan etraf hamle âsitâne feth
+[son]
+âli aliye âliye aliyye âzam a'zam azam âhir âhire âmire âmme aslî asliye askeriye atîk atika azîm azîme batıl bâtıla beyza cedid cedide cesim cesime celil celile cemil cemile dahiliye daimî daimiye devlet devran din diniye dünya düvel
+edebiye ekber ekrem enâm esasiye esliha evvel evvelin evveliye fâsid fâside fasid faside fevkalâde fikriye garbiye hâl hal hakikî hakikiye haliye halk haricî hariciye hasene hasıla hayriye hazıra hümayun hümâyûn hususiye hükûmet
+ihtiyar ihtiyatiye ilâhî ilâhiye ilmiye insan insaniye ittifak ittihad kadim kadime kâmil kâmile kanuniye kaviye kebir kebire kerim kerime kesir kesire küllî külliye lâyık lâzım lâzıme lâzımeye lisaniye
+maddiye mahsus mahsusa maliye malûm malûme manevî maneviye mebhus medeniye memleket memleketeyn merhum merkum merkume mesrud meşhur meşrua meşruh meşrute meşveret mezbur mezbure mezkûr mezkûre mezkûrin millet millî milliye mua'llâ muhtelif muhtelife muharrer muhalefet mukaddes mukaddese musalaha mu'tad mutlak mutlaka mübarek müessese mühim mühimme mülk mülkiye mümtaze müstakil müşavere müteaddide mütenevvia
+nâs nebeviye nefret nefs nizam nüfuz osmanî osmaniye padişahî pâdişahî resmî resmiye sabık sâbıka sadaret sâlif sâlis saltanat sâmi samiye sânî saniye sarih saadet selâtin seniyye seniye seferiye serbestiyet siyasî siyasiye sulh sulhiye sultan şahane şâhâne şerif şerife şerifeyn şer'iye tabiî tabiiye tam tamme tarihiye tarafeyn umumî umumiye vâhid vâhide vaka vaki vatan zâhirî zaman zevâl ziraiye mekârim hak saltanat bahrî bahriye berriye ahd ahali asr cihan âlem islâm islâmiye emval evlad harb hücum garet sultânî hamîde

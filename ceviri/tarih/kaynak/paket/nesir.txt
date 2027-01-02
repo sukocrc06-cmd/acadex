@@ -522,3 +522,35 @@
 تجار|tüccar|
 اولنمغله|olunmakla|
 اولنمغین|olunmağın|olunduğundan
+# tamlamada sık geçenler (02.01.2027)
+سوء قصد|sû'-i kasd|kötü niyet
+سوء نیت|sû'-i niyyet|kötü niyet
+سوء ظن|sû'-i zan|kötü sanı
+سوء استعمال|sû'-i istimal|kötüye kullanma
+حسن نیت|hüsn-i niyyet|iyi niyet
+حسن معامله|hüsn-i muamele|iyi davranış
+ترسانۀ عامره|Tersâne-i Âmire|Osmanlı tersanesi
+خزینۀ عامره|Hazîne-i Âmire|devlet hazinesi
+مطبعۀ عامره|Matbaa-i Âmire|devlet basımevi
+صدر اعظم|sadrazam|başbakan
+قطعه|kıt'a|parça
+بادی|bâdî|sebep olan
+كتخدا|kethüda|kâhya, vekil
+كافه|kâffe|bütün
+اكرم|ekrem|çok değerli
+اكبر|ekber|en büyük
+وقایع|vekayi|olaylar
+انتخابیه|intihabiye|seçimle ilgili (dişil sıfat)
+احتیاطیه|ihtiyatiye|önlem niteliğinde (dişil sıfat)
+الهیه|ilâhiye|ilâhî (dişil sıfat)
+ملكیه|mülkiye|yönetimle ilgili (dişil sıfat)
+صلحیه|sulhiye|barışla ilgili (dişil sıfat)
+سربستیت|serbestiyet|serbestlik, özgürlük
+معلومات|malûmat|bilgiler, haberler
+ازعان|iz'an|anlayış
+اذعان|iz'an|anlayış
+بارز|bariz|belirgin
+حامل|hâmil|taşıyan
+اول وقت|ol vakit|o zaman
+اول وقته|ol vakte|o zamana
+اول وقته‌دك|ol vakte dek|o zamana kadar
